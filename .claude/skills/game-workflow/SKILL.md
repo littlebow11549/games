@@ -31,6 +31,12 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 - 操作鍵：WASD 移動、J 普攻、Q/E/R 小招、F 大招、Space 變身／爆氣、Shift 閃避。
 - 預覽開關：`?scene=claude`（1-0 實驗場景），可與 `?dev=all` 同時使用。
 
+## 2b. 素材驗收（3D 模型）
+
+- `node 02_brave_guy/tools/qa/validate-glb.mjs <檔案或資料夾> --max-tris 3000 --size 寬x高x深 [--tolerance 0.25] [--max-texture 1024] [--static|--rigged]`
+- 檢查面數、材質數、貼圖尺寸、底部是否在地面、原點是否置中、實際尺寸（公尺）與骨架有無；不合格結束碼 1。規格依 `02_brave_guy/assets/records/brave_guy_record03_models_3d.md`（主角／守關者 ≤15,000 面、小怪 ≤3,000、道具 ≤1,500、貼圖 1024）。
+- 已知：現役 `BraveGuy_Toon_Actions_Runtime.glb` 為 19,128 面、4096 貼圖，超出規格，是首關載入量的主要來源；替換需使用者同意。
+
 ## 3. 程式規則
 
 - **版本字串**：同一模組只能有一種 `?v=`；改了被引用的檔案，就沿引用鏈往上更新版本（直到 `play.html`、`index.html`）。勇氣超人有 `tools/module-version.test.mjs` 把關。
