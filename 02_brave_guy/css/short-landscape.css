@@ -1,0 +1,22 @@
+/* Landscape phones: shrink the HUD clusters instead of letting the minimap, lock buttons
+   and quest panel collide. Heights: ~390 bare landscape, 250-360 with browser toolbars. */
+@media (orientation:landscape) and (max-height:460px){
+  body.game-art #hud .hud-top-left{transform:scale(.9);transform-origin:left top}
+  body.game-art #hud .quest{top:calc(68px + var(--safe-t));transform:scale(.9);transform-origin:left top}
+  body.game-art #hud .actions{transform:scale(.88);transform-origin:right bottom}
+  body.game-art #hud #minimap,body.game-art #hud #minimap.campus-radar{top:calc(6px + var(--safe-t));right:calc(170px + var(--safe-r));left:auto;width:60px;height:60px}
+  body.game-art #hud #minimap.big{width:118px;height:118px}
+  body.game-art #hud #btn-quick-clear{position:fixed;top:auto;right:auto;left:50%;bottom:calc(6px + var(--safe-b));transform:translateX(-50%);width:auto;min-height:32px;padding:4px 12px 4px 46px;font-size:12px}
+  /* Transform gem joins the lock row instead of climbing into the sound/pause corner. */
+  body.game-art #hud .actions.base-form .act.transform{right:166px;bottom:128px}
+  body.game-art #hud .actions.base-form .act.lock,body.game-art #hud .actions.base-form .act.cycle-lock{bottom:128px}
+}
+@media (orientation:landscape) and (max-height:360px){
+  body.game-art #hud .hud-top-left{transform:scale(.82)}
+  body.game-art #hud .quest{top:calc(60px + var(--safe-t));transform:scale(.85)}
+  body.game-art #hud .actions{transform:scale(.78)}
+  body.game-art #hud #minimap,body.game-art #hud #minimap.campus-radar{width:56px;height:56px}
+}
+@media (orientation:landscape) and (max-height:300px){
+  body.game-art #hud .actions{transform:scale(.74)}
+}
