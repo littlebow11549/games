@@ -4,7 +4,8 @@
 
 1. [AGENTS.md：素材設計與替換鐵則](AGENTS.md#asset-design-rules)——全專案唯一的設計準則主文，Claude、Codex及人工接手均適用。
 2. [docs/HANDOFF.md](docs/HANDOFF.md)——最新實作、驗證、待辦及發布狀態。
-3. 目標專案的 `assets/records/*_asset-index.md`、`*_asset-inventory.json`、`*_asset-renames.json`，以及相關製作報告。
+3. [docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)——遊戲開發生產線：站點、閘門、功能全開評測模式；操作細節見 `.claude/skills/game-workflow`。
+4. 目標專案的 `assets/records/*_asset-index.md`、`*_asset-inventory.json`、`*_asset-renames.json`，以及相關製作報告。
 
 核心要求：按角色／用途整合圖集、固定用途ID與取圖規格、能直接換圖並沿用角色參考製作新風格、區分定案／現役／備選、原檔與版本可追溯。整理規則不依賴聊天記憶；若與舊規格衝突，以AGENTS最新鐵則及使用者後續明確指示為準。
 
