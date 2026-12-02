@@ -109,23 +109,48 @@ export function activeBurstRoster(hero,game){
  return hero.form==='brave'&&((hero.mode==='burst'&&hero.burstT>0)||(hero.mode==='courage'&&hero.burstAuraUntil>game.time))?'brave':null;
 }
 
-const FLASH_PERIOD=.42,WHITE=new THREE.Color(0xffffff);
+const FLASH_PERIOD=.42;
+// Fluorescent body colors: the character glows in its own neon hue and brightens on each flicker.
+const NEON={brave:0xffc21a,angel:0xff36cf,nightmare:0x6f45ff};
 const calmMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 
+// Rim radiance on the body itself: edges facing away from the camera glow in neon while
+// the interior keeps its own colours.
+function addRim(material,uniforms){
+ material.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,uniforms);
+  shader.fragmentShader=shader.fragmentShader
+   .replace('#include <common>','#include <common>\nuniform vec3 rimColor;uniform float rimStrength;')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=rimColor*rimStrength*pow(1.-saturate(dot(normal,normalize(vViewPosition))),1.6);');
+ };
+ material.customProgramCacheKey=()=>'burst-rim';
+ material.needsUpdate=true;
+}
+
+// Soft neon halo behind the character, so light seems to pour outward.
+function haloTexture(){
+ const c=document.createElement('canvas');c.width=c.height=128;
+ const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
+ r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.75)');r.addColorStop(.7,'rgba(255,255,255,.22)');r.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=r;g.fillRect(0,0,128,128);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
 export function makeBurstAura(scene){
- let visual=null,group=null,key=null,started=0,lastTime=-1,body=[],materials=[],tint;
+ let visual=null,group=null,key=null,started=0,lastTime=-1,body=[],materials=[],tint,neon,rim=null,halo=null;
  function clear(){
   if(!group)return;
   group.removeFromParent();
   for(const o of group.children)o.geometry.dispose();
   for(const material of materials)material.dispose();
   for(const b of body){if(b.mesh.material===b.clone)b.mesh.material=b.original;b.clone.dispose();}
+  if(halo){halo.removeFromParent();halo.material.map.dispose();halo.material.dispose();halo=null;}rim=null;
   body=[];materials=[];visual=null;group=null;key=null;lastTime=-1;
  }
  function begin(next,look,time){
   visual=look; key=next; started=time; lastTime=-1;
   const [outer,core,skin,height]=PALETTES[key];
-  tint=new THREE.Color(skin);
+  tint=new THREE.Color(skin);neon=new THREE.Color(NEON[key]);
   group=new THREE.Group();group.name='Burst | sustained '+key+' aura';
   group.scale.setScalar(height/2.1);scene.add(group);
   const material=(fragmentShader,seed=0,vertexShader=vtx,side=THREE.DoubleSide)=>{
@@ -152,6 +177,10 @@ export function makeBurstAura(scene){
    if(!mesh.isMesh||!original?.color||original.opacity<.6||mesh.userData.keepEmissive)return;
    const clone=original.clone();mesh.material=clone;body.push({mesh,original,clone});
   });
+  rim={rimColor:{value:neon},rimStrength:{value:2.4}};
+  for(const {clone} of body)if(clone.isMeshStandardMaterial||clone.isMeshPhysicalMaterial||clone.isMeshToonMaterial||clone.isMeshLambertMaterial||clone.isMeshPhongMaterial)addRim(clone,rim);
+  halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTexture(),color:neon,transparent:true,depthWrite:false,toneMapped:false,fog:false}));
+  halo.renderOrder=-1;halo.scale.setScalar(height*1.45);group.parent.add(halo);
  }
  function update(hero,game){
   const next=activeBurstRoster(hero,game);
@@ -161,18 +190,18 @@ export function makeBurstAura(scene){
   if(lastTime===game.time)return;
   lastTime=game.time;
   const age=Math.max(0,game.time-started);
-  const pulse=.035+.29*Math.pow(.5+.5*Math.sin(age*13.2),1.9);
-  // Body flicker: a sharp white-hot flash about 2.4 times a second (under the 3 Hz
-  // photosensitivity limit), softened when the player prefers reduced motion.
+  // Constant radiance with a gentle shimmer (about 2.4 Hz, never dark). Softer with
+  // reduced motion.
   const phase=(age/FLASH_PERIOD)%1;
   const flash=Math.pow(Math.max(0,1-phase/.32),2)*(calmMotion.matches?.35:1);
   for(const m of materials)m.uniforms.clock.value=age;
+  rim.rimStrength.value=3.4+1.6*flash;
+  halo.material.opacity=.82+.18*flash;
+  halo.scale.setScalar(PALETTES[key][3]*(1.65+.12*flash));
+  halo.position.set(hero.pos.x,hero.pos.y+PALETTES[key][3]*.62,hero.pos.z);
   for(const {original,clone} of body){
-   clone.color.copy(original.color).lerp(tint,pulse).lerp(WHITE,flash*.62);
-   if(original.emissive){
-    clone.emissive.copy(original.emissive).lerp(tint,Math.max(pulse*.26,flash));
-    clone.emissiveIntensity=original.emissiveIntensity*(.67+pulse*.35)+pulse*.21+flash*1.15;
-   }
+   clone.color.copy(original.color);
+   if(clone.emissive){clone.emissive.copy(neon);clone.emissiveIntensity=.18+.12*flash;}
   }
  }
  return {update,clear};

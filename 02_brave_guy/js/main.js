@@ -12,7 +12,7 @@ import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261127
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261120assets';
 import { createGuestCombat } from './guest-combat.js?v=20261127cleancues';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
-import { makeBurstAura } from './burst-aura.js?v=20261202burstflash';
+import { makeBurstAura } from './burst-aura.js?v=20261202radiance';
 import { placeSpeech } from './speech-layout.js?v=20261120assets';
 import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261202bubbles';
 import { createSecretToggle } from './secret-toggle.js?v=20261120assets';
@@ -990,7 +990,6 @@ function startGuestBurst(){
   if(!guest()||game.final||hero.guilt<hero.guiltMax||hero.guestBurstT>0)return;
   hero.guilt=0;hero.guestBurstT=8;hero.state='free';hero.invuln=Math.max(hero.invuln,.6);
   const color=hero.character==='angel'?0xff9de0:0xb080ff;
-  hero.visual.glow(true,color);
   shockwaveVisual(hero.pos, TRANSFORM_RELEASE_RADIUS, color);
   audio.sfx('guilt_burst');popup(hero.pos,2.8,tr('爆氣！','BURST!','覚醒！'),'good');
 }
