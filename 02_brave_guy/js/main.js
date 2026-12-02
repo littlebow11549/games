@@ -500,7 +500,8 @@ const junxiongModel = stage => stage.map===3 ? "junxiong_office" : "junxiong";
 const OFFICE_BOSS_MODELS={qianBiz:'qian_manager',lanMgr:'lan_manager'};
 const ARCHIVE_STAGE_BOSSES=new Set(['hell','guan']);
 const guestSpiritSlots={student_spirit:"student",brave_spirit:"brave"};
-const deferredModelKinds=new Set([...Object.keys(guestSpiritSlots),'student','worker','angel_playable','nightmare','qian_school','lan_school','folaidi','jiasen','jiamang','junxiong','junxiong_office','incubus','incubus_final',...BOSS_GROUPS.duo,...Object.values(OFFICE_BOSS_MODELS),'kaban','kabanKing',...ARCHIVE_STAGE_BOSSES,...GANQIAO_MODELS]);
+// 'brave' (largest GLB) is only seen after transforming, so it loads behind the menu instead of blocking it.
+const deferredModelKinds=new Set([...Object.keys(guestSpiritSlots),'brave','student','worker','angel_playable','nightmare','qian_school','lan_school','folaidi','jiasen','jiamang','junxiong','junxiong_office','incubus','incubus_final',...BOSS_GROUPS.duo,...Object.values(OFFICE_BOSS_MODELS),'kaban','kabanKing',...ARCHIVE_STAGE_BOSSES,...GANQIAO_MODELS]);
 const deferredModels=new Map(), deferredModelLoads=new Map();
 function prepareStageModel(kind) {
   if (!deferredModels.has(kind)) return deferredModelLoads.get(kind);
@@ -536,6 +537,7 @@ function startStage(index, character=null) {
   const needsArt=stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
   const pack=needsArt?stageArt.preparedStageArt(stageId):null;
   const stageVisualKinds=selectedCharacter==='angel'?['angel_playable','student_spirit']:selectedCharacter==='nightmare'?['nightmare','brave_spirit']:[STAGES[index].form];
+  if(selectedCharacter!=='angel'&&selectedCharacter!=='nightmare')stageVisualKinds.push('brave');
   if (STAGES[index].boss==='nightmare'&&!stageVisualKinds.includes('nightmare')) stageVisualKinds.push('nightmare');
   const campusModel=STAGES[index].boss==='qian'?'qian_school':STAGES[index].boss==='lan'?'lan_school':null;
   if(campusModel)stageVisualKinds.push(campusModel);
@@ -3031,6 +3033,7 @@ async function boot() {
   $('btn-mute').classList.toggle('off', audio.muted);
   if (!models.length) document.getElementById('ov-load').dataset.i18n = '3D 角色目前使用佔位模型';
   showMenu();
+  setTimeout(()=>prepareStageModel('brave')?.catch(()=>{}),0);
   window.__booted = true; // 讓 index.html 的載入逾時提示知道已經開好了
   progress(100, '完成');
   document.getElementById('boot-scene').hidden=true;
