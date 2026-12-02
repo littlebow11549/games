@@ -27,6 +27,7 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 - **自動 QA（優先使用）**：`node 02_brave_guy/tools/qa/smoke.mjs [--stages 1-0,3-2,4-1] [--views 390x844,844x390] [--character brave|angel|nightmare] [--query "&scene=claude"] [--out <dir>]`。自帶靜態伺服器，不需另開；逐組進關、打 6 秒、截圖，檢查 console 錯誤與同模組重複版本，輸出 `report.json`，有問題時結束碼 1。截圖預設寫到系統暫存資料夾，不進 repo。
 - **功能全開**：`play.html?dev=all`。所有關卡、招式、可玩角色開放；使用獨立存檔 `braveguy.save.dev`，不動正式進度，不計入紀錄；畫面底部顯示「評測模式」；「跳到魔王」按鈕常駐。
 - **`window.__dev`（僅評測模式）**：`stages()`、`start(id, character)`、`skipDialog()`、`fill()`（勇氣與罪惡感填滿，可立即變身／爆氣）、`jumpToBoss()`、`hero()`（螢幕座標、血量、型態）、`state()`（階段、關卡、場上怪數 `enemies`、已進入戰鬥 `fighting`、遊戲時間 `time`、對話中）。
+- 手機／平板橫拿時，選單、劇情對話、過場會被直式閘門攔住（Codex `orientation-gate.js`），只有戰鬥可橫式；腳本要先以直式進關、過完對話再 `setViewportSize` 轉橫式（`smoke.mjs` 已如此處理）。
 - 軟體 WebGL 下遊戲時間約為實際時間的 1/3，怪物出場與動畫都會變慢；判斷時看 `state().time`，不要以實際秒數推論。
 - 操作鍵：WASD 移動、J 普攻、Q/E/R 小招、F 大招、Space 變身／爆氣、Shift 閃避。
 - 預覽開關：`?scene=claude`（1-0 實驗場景），可與 `?dev=all` 同時使用。

@@ -42,7 +42,10 @@ const browser = await playwright.chromium.launch({ args: ['--use-gl=swiftshader'
 const report = [];
 let failed = false;
 for (const [w, h] of views) for (const id of stages) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  // Handheld menus, dialogue and cutscenes are portrait-only (orientation gate); like a
+  // player, enter the stage upright and rotate to landscape only for combat.
+  const upright = w > h ? { width: h, height: w } : { width: w, height: h };
+  const ctx = await browser.newContext({ viewport: upright, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   const errors = [], modules = new Map();
   let bytes = 0;
@@ -63,6 +66,7 @@ for (const [w, h] of views) for (const id of stages) {
     await page.evaluate(([s, c]) => window.__dev.start(s, c), [id, character]);
     await page.waitForFunction(() => { window.__dev.skipDialog(); const s = window.__dev.state(); return s.phase === 'playing' && !s.dialog; }, null, { timeout: 120000, polling: 500 });
     row.stageMB = +((bytes / 1e6) - row.menuMB).toFixed(1);
+    if (w > h) { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(1500); }
     await page.keyboard.down('j'); await page.waitForTimeout(6000); await page.keyboard.up('j');
     Object.assign(row, await page.evaluate(() => window.__dev.state()));
     row.shot = join(out, `${id}_${w}x${h}_${character}.png`);

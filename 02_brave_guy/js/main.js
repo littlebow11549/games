@@ -38,8 +38,9 @@ import { Fx } from './fx.js?v=20261127impactpriority';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
-import { createCinematics } from './cinematics.js?v=20261202dedupe';
-import { createOpening } from './opening.js?v=20261127cutscenepaper';
+import { createCinematics } from './cinematics.js?v=20261202portraitgate';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261202portraitgate';
+import { createOpening } from './opening.js?v=20261202portraitgate';
 import { createMenuMotion } from './menu-motion.js?v=20261120castfix';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261120assets';
 import { Input, lockViewport } from './input.js?v=20261127joystick';
@@ -270,11 +271,22 @@ const CAM_OFFSET = new THREE.Vector3(0, 13, 12.5);
 let { sun } = buildWorld(scene, 'corridor', Q());
 const fx = new Fx(scene);
 lockViewport();
+const landscapeViewport = matchMedia('(orientation: landscape)');
+const orientationGate = createOrientationGate({
+  root: $('portrait-gate'), title: $('portrait-gate-title'), copy: $('portrait-gate-copy'),
+  input: window, getLang: () => lang,
+  getState: () => ({
+    handheld: handheldViewport(window, navigator), landscape: landscapeViewport.matches,
+    phase: game.phase, paused: game.paused, opening: opening.active,
+    cinematic: cinematics.active, menu: !$('overlay').hidden || !$('pause-menu').hidden || rosterPicker.open || unlockNotice.open,
+  }),
+  onBlock: () => { input.resetMovement(); input.takeActions(); input.keys.clear(); input.held.clear(); audio.stopLoops(); },
+});
 const input = new Input();
 let audio = new GameAudio(null);
-const cinematics = createCinematics(renderer, () => audio);
+const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked);
 const menuMotion = createMenuMotion();
-const opening = createOpening(() => audio);
+const opening = createOpening(() => audio, () => orientationGate.blocked);
 progress(76, '讀取設定');
 
 function resize() {
@@ -646,10 +658,12 @@ function runDialog(lines, done, cls = '') {
   game.phase = 'dialog';
   applyBgm();
   $('dialog').className = `dialog ${cls}`;
-  $('dialog').hidden = false;
   showLine();
 }
 function showLine() {
+  dialog.pendingLine = orientationGate.blocked;
+  if (dialog.pendingLine) return;
+  $('dialog').hidden = false;
   const [who, text, art] = dialog.lines[dialog.i];
   const transformation = dialog.lines === FIRST_TRANSFORM;
   transformArt.show(transformation ? art : null,
@@ -663,7 +677,7 @@ function showLine() {
   $('dialog').dataset.who = who === '小天使' ? 'angel' : who === '主角' ? 'hero' : who ? 'other' : '';
 }
 function advanceDialog(skip = false) {
-  if (!dialog) return;
+  if (!dialog || orientationGate.blocked) return;
   dialog.i = skip ? dialog.lines.length : dialog.i + 1;
   if (dialog.i < dialog.lines.length) { showLine(); return; }
   const d = dialog;
@@ -2973,6 +2987,8 @@ function frame(now) {
   const rawDt = (now - last) / 1000;
   const dt = Math.min(0.05, rawDt);
   last = now;
+  if (orientationGate.sync()) { requestAnimationFrame(frame); return; }
+  if (dialog?.pendingLine) showLine();
   if (document.hidden||game.phase==='loading'||game.phase==='loading-assets') { requestAnimationFrame(frame); return; }
   if (opening.active) { requestAnimationFrame(frame); return; }
   const firstTransformActive = game.phase === 'dialog' && dialog?.lines === FIRST_TRANSFORM && hero.state === 'transforming';

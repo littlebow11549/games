@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-02 勇氣超人手機／平板直式選單與過場、戰鬥可直橫切換：[交接與驗證](handoffs/2026-12-02-brave-guy-portrait-gate.md)。
+
 - 2026-12-02 遊戲開發生產線（站點、閘門、功能全開評測模式）：[流程](GAME_DEV_PROCESS.md)；操作入口 `.claude/skills/game-workflow`。勇氣超人已加 `?dev=all` 評測模式與 `tools/qa/smoke.mjs`（1-0／3-2／4-1 × 直式／橫式 6 組 PASS，僅本機軟體 WebGL）。另加 3D 素材驗收腳本 `tools/qa/validate-glb.mjs`；發現現役主角變身模型 19,128 面＋4096 貼圖，超出規格（待使用者決定是否重出）。
 
 - 2026-12-02 勇氣超人 Claude 評測（69 分）、85 分策略、開發經驗總結、重複模組載入／泡泡避讓／主選單提速：[報告](handoffs/2026-12-02-brave-guy-evaluation-retro.md)。
