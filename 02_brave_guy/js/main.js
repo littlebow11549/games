@@ -2075,7 +2075,7 @@ function updateAmbush(dt) {
       a.done = true; a.t = 0;
       a.visual.root.position.y = 0; audio.sfx('junxiong_pop');
       if (a.visual.actions?.attack) a.visual.play('attack',.9);
-      popup(a.pos, 2.2, '蛤～～～', 'shout','angel');
+      popup(a.pos, 2.2, '蛤～～～', 'shout','junxiong');
       fx.ring(a.pos, 0.5, 4.5, 0x4a4458, 0.5);
       if (d < 4.5 && stunHero(0.8, '嚇！')) { hero.courage = Math.max(0, hero.courage - 10); hero.guilt += 6; say('scared'); }
     }
@@ -3376,6 +3376,7 @@ if (DEV_ALL) {
     skipDialog: () => { for (let i = 0; dialog && i < 50; i++) advanceDialog(true); return !dialog; },
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
+    ambush: () => { game.ambushT = 0; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });

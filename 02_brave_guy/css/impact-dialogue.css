@@ -46,6 +46,7 @@
 .game-art :is(#cinema,.battle-shout)[data-voice="incubus"]{--voice-ink:#bef482}
 .game-art :is(#cinema,.battle-shout)[data-voice="baguashe"]{--voice-ink:#f5a8e8}
 .game-art :is(#cinema,.battle-shout)[data-voice="xinji"]{--voice-ink:#ffe17c}
+.game-art :is(#cinema,.battle-shout)[data-voice="junxiong"]{--voice-ink:#dce8f4}
 .game-art :is(#cinema,.battle-shout):is([data-voice="lan"],[data-voice="lanMgr"]){--voice-ink:#b3dcff}
 .game-art :is(#cinema,.battle-shout):is([data-voice="hell"],[data-voice="ganqiaoFull"]){--voice-ink:#ffae9c}
 .game-art :is(#cinema,.battle-shout):is([data-voice="kabanKing"],[data-voice="jiamangKing"]){--voice-ink:#acf2c9}
