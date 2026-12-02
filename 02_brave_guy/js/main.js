@@ -4,6 +4,10 @@ import {bossHealthRows} from './boss-health.js?v=20261127burstframe';
 import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
+// Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
+const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
+let dreamDorm=null;
+if(SCENE_VARIANT==='claude')import('./stage-art/dream-dorm.js?v=20261202dreamdorm2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));
 const stageArtReady=import('./stage-art/catalog.js?v=20261202dedupe').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
@@ -587,7 +591,9 @@ function startStage(index, character=null) {
     hallArt = pack.dressCampus3D(THREE,scene,{world:sun.parent,maze,sun,camera,hero,quality:Q(),radius:ARENA_RADIUS});
     hallFx = pack.createHallwayFx(THREE,scene);
   }
-  stageArt?.applyStageGrade(st.id,scene,sun);
+  const previewScene=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm&&maze&&pack;
+  if(previewScene){hallArt?.dispose();hallArt=dreamDorm.dressDreamDorm(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows});}
+  stageArt?.applyStageGrade(previewScene?'scene-preview':st.id,scene,sun);
   // 有小怪波次的關卡最後多一波「狂潮」：前面出過的怪全部再來一次，數量再多三成
   game.waves = st.waves.slice();
   if (st.waves.length && !st.rules.tutorial && st.id !== '3-0') {
