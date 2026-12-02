@@ -14,6 +14,7 @@ import { createGuestCombat } from './guest-combat.js?v=20261127cleancues';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
 import { makeBurstAura } from './burst-aura.js?v=20261127flamework';
 import { placeSpeech } from './speech-layout.js?v=20261120assets';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261202bubbles';
 import { createSecretToggle } from './secret-toggle.js?v=20261120assets';
 import { createProgressReset } from './progress-reset.js?v=20261120assets';
 import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261120nightcast';
@@ -1502,10 +1503,22 @@ function enemySay(e, text, dur = 2.0) {
   taunt.last = e;
 }
 
+// Screen boxes already taken by bubbles and the hero; a new speaker must avoid them.
+function speechRoom() {
+  const occupied = [];
+  for (const e of enemies) if (e.sayEl) occupied.push(e.sayEl.getBoundingClientRect());
+  if (hero.sayEl) occupied.push(hero.sayEl.getBoundingClientRect());
+  for (const b of document.querySelectorAll('#world-ui .battle-shout')) occupied.push(b.getBoundingClientRect());
+  return { occupied, hero: heroRect(screenPos(hero.pos, 0), screenPos(hero.pos, 2.2)) };
+}
+const roomFor = (e, room) => speechSlotFree(screenPos(e.pos, e.def.height + 0.9 + e.y), room.occupied, room.hero);
+
 function onScreen(e) { const p = screenPos(e.pos, e.def.height); return p.visible && p.x > 60 && p.x < innerWidth - 60 && p.y > 70 && p.y < innerHeight - 40; }
 
 function updateTaunts(dt) {
   let talking = 0;
+  const placed = [];
+  const heroBox = heroRect(screenPos(hero.pos, 0), screenPos(hero.pos, 2.2));
   for (const e of enemies) {
     if (!e.sayEl) continue;
     e.sayT -= dt;
@@ -1513,6 +1526,10 @@ function updateTaunts(dt) {
     if (e.sayT <= 0 || e.state === 'dead' || !p.visible) { e.sayEl.remove(); e.sayEl = null; continue; }
     talking++;
     placeSpeech(e.sayEl, p);
+    // Speakers keep moving; a bubble that drifts onto the hero or another bubble ends early.
+    const box = { w: e.sayEl.offsetWidth, h: e.sayEl.offsetHeight };
+    if (!speechSlotFree(p, placed, heroBox, box)) { e.sayEl.remove(); e.sayEl = null; talking--; }
+    else placed.push(bubbleRect(p, box));
   }
   if (hero.sayEl) {
     hero.sayT -= dt;
@@ -1526,7 +1543,8 @@ function updateTaunts(dt) {
   taunt.t -= dt;
   if (taunt.t > 0 || talking >= D().bubbles || game.phase !== 'playing') return; // 同時開口的上限看難度
   taunt.t = rand(0.55, 1.1) * D().tauntGap;                                          // 每句之間的間隔
-  const pool = enemies.filter((e) => alive(e) && e !== taunt.last && !e.sayEl && e.y === 0 && !e.def.boss && TAUNTS[e.kind] && dist2d(e.pos, hero.pos) < 18 && onScreen(e));
+  const room = speechRoom();
+  const pool = enemies.filter((e) => alive(e) && e !== taunt.last && !e.sayEl && e.y === 0 && !e.def.boss && TAUNTS[e.kind] && dist2d(e.pos, hero.pos) < 18 && onScreen(e) && roomFor(e, room));
   if (!pool.length) return;
   const e = pool[Math.floor(Math.random() * pool.length)];
   enemySay(e, pickLine(hero.form === 'brave' ? TAUNTS_SCARED : TAUNTS[e.kind]));
@@ -1541,7 +1559,8 @@ function updateTaunts(dt) {
 // 事件觸發的嘲諷：找一隻附近、沒在講話的怪來講
 function tauntFrom(lines, chance = 1) {
   if (Math.random() > chance) return;
-  const pool = enemies.filter((e) => alive(e) && !e.sayEl && !e.def.boss && e.y === 0 && dist2d(e.pos, hero.pos) < 12);
+  const room = speechRoom();
+  const pool = enemies.filter((e) => alive(e) && !e.sayEl && !e.def.boss && e.y === 0 && dist2d(e.pos, hero.pos) < 12 && roomFor(e, room));
   if (pool.length) { enemySay(pool[Math.floor(Math.random() * pool.length)], pickLine(lines)); taunt.t = Math.max(taunt.t, 0.7); }
 }
 
