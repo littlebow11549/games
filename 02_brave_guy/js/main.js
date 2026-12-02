@@ -391,6 +391,16 @@ const supportName = () => hero.character === 'angel' ? '主角' : hero.character
 function renderSupportLine(line) {
   const theme=hero.character==='angel'?'student':hero.character==='nightmare'?'brave':'angel';
   showSupportBubble($('angel-bubble'),t(supportName()),line,theme);
+  clearTauntsUnder(angelBox());
+}
+// Remove enemy taunts the moment a support line covers them, not a frame later.
+function clearTauntsUnder(box) {
+  if (!box) return;
+  for (const e of enemies) {
+    if (!e.sayEl) continue;
+    const r = e.sayEl.getBoundingClientRect();
+    if (r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top) { e.sayEl.remove(); e.sayEl = null; }
+  }
 }
 const guestCombat = createGuestCombat({scene,hero,enemies:()=>enemies,fx,audio:{sfx:name=>audio.sfx(name)},arena:ARENA_RADIUS,
   hit:(e,m,o)=>{const result=damageEnemy(e,m,o);tally([result],false,true);return result;},
@@ -914,6 +924,7 @@ function updateHud() {
   if (!b.hidden) {
     const p = screenPos(angel.pos, 2.9);
     placeSpeech(b, p);
+    clearTauntsUnder(b.getBoundingClientRect()); // the bubble follows the angel after taunts were placed
   }
 }
 
@@ -1529,8 +1540,14 @@ function enemySay(e, text, dur = 2.0) {
 }
 
 // Screen boxes already taken by bubbles and the hero; a new speaker must avoid them.
+// The angel's support bubble carries tutorial and story hints, so taunts always yield to it.
+function angelBox() {
+  const b = $('angel-bubble');
+  return !b.hidden && b.getClientRects().length ? b.getBoundingClientRect() : null;
+}
 function speechRoom() {
   const occupied = [];
+  const angelRect = angelBox(); if (angelRect) occupied.push(angelRect);
   for (const e of enemies) if (e.sayEl) occupied.push(e.sayEl.getBoundingClientRect());
   if (hero.sayEl) occupied.push(hero.sayEl.getBoundingClientRect());
   for (const b of document.querySelectorAll('#world-ui .battle-shout')) occupied.push(b.getBoundingClientRect());
@@ -1543,6 +1560,7 @@ function onScreen(e) { const p = screenPos(e.pos, e.def.height); return p.visibl
 function updateTaunts(dt) {
   let talking = 0;
   const placed = [];
+  const angelRect = angelBox(); if (angelRect) placed.push(angelRect);
   const heroBox = heroRect(screenPos(hero.pos, 0), screenPos(hero.pos, 2.2));
   for (const e of enemies) {
     if (!e.sayEl) continue;
