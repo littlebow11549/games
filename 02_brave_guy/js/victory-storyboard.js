@@ -1,4 +1,4 @@
-import { createPictureFilm } from './picture-film.js?v=20261120assets';
+import { createPictureFilm } from './picture-film.js?v=20261127finalcrop';
 export const VICTORY_KEYS=['folaidiKing','qian','qianBiz','jiamangKing','lan','nightmare','midKing','hell','kabanKing','xinji','baguashe','lanMgr','ganqiaoFull','guan','incubus'];
 export function createVictoryStoryboard(root){
  const film=createPictureFilm(root,'victory-storyboard');let kinds=[];

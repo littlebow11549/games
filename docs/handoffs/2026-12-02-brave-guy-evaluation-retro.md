@@ -75,7 +75,14 @@
 | 3D 生成 | Tripo 網頁版生成需使用者電腦上的工作階段；雲端工作階段只負責後處理、接入與驗證。API 金鑰已接上但點數為 0，需另外儲值才可由 API 生成 | 本文件 |
 | 工具 | `.claude/skills/` 已加入遊戲 skill；`threejs-qa-release`、`threejs-debug-profiler` 可用於自動試玩與效能量測，但規則仍以 AGENTS.md 為準 | `docs/handoffs/2026-12-02-game-dev-skills.md` |
 
-## 6. 未完成
+## 6. 已修正：重複模組載入（2026-12-02）
+- 成因：同一模組被不同 `?v=` 引用。`picture-film.js` 由 `cinematics.js`（finalcrop）與 `victory-storyboard.js`（舊 20261120assets）各載一次，舊鍵可能讓回訪玩家的勝利分鏡沿用快取中的舊裁切程式；`story-quality-kit.js` 由 `solid-landmarks.js` 以無版本網址另載一次；`play.html` 的 `world.js`、`visuals.js` modulepreload 無版本，預載白費。
+- 修正：統一上述引用的版本鍵；被改內容的上游鏈（victory-storyboard → cinematics → main、solid-landmarks → 三個 landmarks → story-polish → catalog → main → play.html → index.html）改用 `20261202dedupe`。未改任何遊戲邏輯、數值或素材。
+- 防再犯：新增 `02_brave_guy/tools/module-version.test.mjs`，同一模組出現兩種版本鍵即失敗（修正前此測試抓到上述 2 處）。
+- 驗證：`node --test 02_brave_guy/tools/*.test.mjs` 73 項全過；本機 Chromium 經 `index.html?unlock=all` 進 3-2 戰鬥，84 個 JS 模組無重複請求、console 無錯誤、HUD 正常顯示。未在真機與正式站驗證。
+- 觀察（非本次造成）：`index.html` 以 9:16 外框置中顯示遊戲，手機橫放時遊戲只剩約 220 px 寬的直欄，小地圖、搖桿、閃避鍵互相重疊。此外框寫在 `index.html` 的 `#viewport { aspect-ratio: 9/16 }`，本次修改前的首頁截圖已是直欄。是否支援橫式需使用者決定。
+
+## 7. 未完成
 - 真機 FPS、聲音實聽、Boss 戰動態、完整通關、真人試玩均未驗證。
-- 重複模組載入只證實發生，尚未修正，也未確認是否造成狀態錯誤。
+- 修正只在分支 `claude/sleepy-euler-4tka6l`，正式站尚未更新。
 - 本文件的策略尚未經使用者確認排程。

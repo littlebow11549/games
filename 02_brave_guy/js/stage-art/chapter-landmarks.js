@@ -1,4 +1,4 @@
-import {mountLandmarks} from './solid-landmarks.js?v=20261127landmarks';
+import {mountLandmarks} from './solid-landmarks.js?v=20261202dedupe';
 
 const C={ink:0x49364f,deep:0x333143,paper:0xffedca,wood:0xc18974,leaf:0x91b6a1,
  mint:0x87cbc2,rose:0xd692a7,amber:0xffcd7d,blue:0x7fa8c8,glass:0xb8dce3,violet:0xa78bb9,slate:0x6c677e};
