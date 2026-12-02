@@ -158,7 +158,10 @@ const BOSS_DEBUFF = { folaidiKing: ['sleepy'], qian: ['extort'], qianBiz: ['exto
   kabanKing: ['tired', 'sleepy'], xinji: ['mute'], baguashe: ['confuse'], lanMgr: ['weak', 'mute'], ganqiaoFull: ['burn', 'mute'], guan: ['blind', 'extort'], incubus: ['confuse', 'guilty', 'weak'] };
 
 const MAX_ATTACKERS = 6;      // 同時出手的小怪上限，避免被圍毆到無法反應
-const SAVE_KEY = 'braveguy.save.v1';
+// Evaluation mode (?dev=all): every stage, ability and playable character open, a
+// separate save so real progress is untouched, and window.__dev for QA scripts.
+const DEV_ALL = new URLSearchParams(location.search).get('dev') === 'all';
+const SAVE_KEY = DEV_ALL ? 'braveguy.save.dev' : 'braveguy.save.v1';
 
 // 小天使的吐槽（節錄自 SCRIPT.md 附錄 A）
 const ANGEL = {
@@ -290,11 +293,12 @@ resize();
 const game = { phase: 'loading', time: 0, kills: 0, wave: -1, waveTimer: 0, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0, fails: 0, easy: false,
   stage: 0, rules: {}, abilities: new Set(), bossSpawned: false, midDone: false, suanle: 0, ambushT: 8, caught: 0, queue: [], queueT: 0, bossFodderT: 0 };
 let save = { cleared: [], seenTransform: false, seenOpening: false, rounds: 0, freshRun: false };
+if (DEV_ALL) Object.assign(save, { seenOpening: true, seenTransform: true, secretCharacters: ['angel', 'nightmare'] });
 try { save = { ...save, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; } catch { /* 存檔壞掉就從頭 */ }
 // 正式逐關解鎖；?unlock=all 僅供選關預覽，不贈送招式。
 const DEV_UNLOCK = false;
 const unlockParam = new URLSearchParams(location.search).get('unlock');
-const unlockAll = unlockParam === 'all' || (DEV_UNLOCK && unlockParam !== 'off');
+const unlockAll = DEV_ALL || unlockParam === 'all' || (DEV_UNLOCK && unlockParam !== 'off');
 save.cleared=Array.isArray(save.cleared)?save.cleared.filter(id=>STAGES.some(s=>s.id===id)):[];
 restoreEnding(save,STAGES.at(-1).id);
 save.secretCharacters=Array.isArray(save.secretCharacters)?[...new Set(save.secretCharacters.filter(id=>['angel','nightmare'].includes(id)))]:[];
@@ -355,7 +359,7 @@ function buildMaze(st) {
 // 開發期間（關卡全開）每一關都能用全部招式；正式流程才照劇情逐關取得
 const ALL_ABILITIES=['transform','skill1','skill2','skill3','ult','hp','qi'];
 // 天下無敵（godMode）即使從序章重玩也維持全招式開掛
-const stageAbilities=index=>(godMode()||save.cleared.includes(STAGES.at(-1).id))?new Set(ALL_ABILITIES):abilitiesFor(index,save.cleared);
+const stageAbilities=index=>(DEV_ALL||godMode()||save.cleared.includes(STAGES.at(-1).id))?new Set(ALL_ABILITIES):abilitiesFor(index,save.cleared);
 // 輪迴（New Game+）：每破關一輪強度升一階，最多 +3 階；超過三次＝天下無敵（開掛模式）
 const roundTier = () => Math.min(save.rounds || 0, 3);          // 0,1,2,3
 const roundCrowd = () => 1 + roundTier() * 0.5;                 // 怪量倍率 1 / 1.5 / 2 / 2.5
@@ -821,7 +825,7 @@ function updateHud() {
   $('guilt').classList.toggle('heavy', g >= GAUGE.guiltHesitate);
   $('portrait').classList.toggle('brave', brave);
   $('portrait').classList.toggle('worker', hero.form === 'worker');
-  boolIfChanged($('btn-quick-clear'),'hidden',!secretToggle.enabled || game.phase !== 'playing' || game.paused || !!dialog || cinematics.active);
+  boolIfChanged($('btn-quick-clear'),'hidden',!(secretToggle.enabled||DEV_ALL) || game.phase !== 'playing' || game.paused || !!dialog || cinematics.active);
   const jumpToBoss = stage().boss && !game.bossSpawned;
   textIfChanged('btn-quick-clear', jumpToBoss
     ? (lang === 'ja' ? 'ボスへ' : lang === 'en' ? 'Jump to boss' : '跳到魔王')
@@ -3224,7 +3228,7 @@ const secretToggle = createSecretToggle({
   labels:()=>({name:tr('小天使','Little Angel','小天使'),question:tr('要開啟秘技嗎？','Enable cheats?','秘技を有効にする？'),no:tr('取消','Cancel','キャンセル'),yes:tr('開啟','Enable','有効にする')})
 });
 $('btn-quick-clear').addEventListener('click', () => {
-  if (!secretToggle.enabled || game.phase !== 'playing' || game.paused || dialog || cinematics.active) return;
+  if (!(secretToggle.enabled||DEV_ALL) || game.phase !== 'playing' || game.paused || dialog || cinematics.active) return;
   audio.unlock();
   runs.invalidate();
   if (beam) endUlt();
@@ -3323,3 +3327,21 @@ window.__game = { camera, updateHud, nightmareBossSkills, COMBO, guestCombat, ro
 enableCameraZoom({camera,game});
 requestAnimationFrame(frame);
 boot().catch(err=>window.__fail?.(err.message));
+
+if (DEV_ALL) {
+  runs.invalidate();
+  const badge = document.createElement('div');
+  badge.id = 'dev-badge'; badge.textContent = '評測模式';
+  badge.style.cssText = 'position:fixed;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:2px 8px;border-radius:8px;background:rgba(20,10,40,.72);color:#ffe17a;font:700 11px sans-serif;pointer-events:none';
+  document.body.append(badge);
+  const index = id => STAGES.findIndex(s => s.id === id);
+  window.__dev = Object.freeze({
+    stages: () => STAGES.map(s => s.id),
+    start: (id, character = 'brave') => { const i = index(id); if (i < 0) throw new Error('Unknown stage ' + id); return startStage(i, character); },
+    skipDialog: () => { for (let i = 0; dialog && i < 50; i++) advanceDialog(true); return !dialog; },
+    fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
+    jumpToBoss: () => $('btn-quick-clear').click(),
+    hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
+    state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
+  });
+}

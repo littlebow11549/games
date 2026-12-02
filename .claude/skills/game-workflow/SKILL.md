@@ -22,16 +22,14 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 - 載入量：`requestfinished` + `request.sizes().responseBodySize`（不要用 `response.body()`，快取命中會重複計算）。
 - 截圖：給使用者看的用 `deviceScaleFactor:2`；自己檢查用 1。固定寬度：390×844 直式（主要體驗）、844×390 橫式、320 寬抽樣。
 
-### 勇氣超人（02_brave_guy）進關方式
+### 勇氣超人（02_brave_guy）評測模式與自動 QA
 
-- 正式入口 `index.html` 以 9:16 外框載入 `play.html`（iframe）；測試可直接開 `play.html`。
-- 存檔鍵 `braveguy.save.v1`；`addInitScript` 寫入 `{seenOpening:true,seenTransform:true,cleared:[],secretCharacters:['angel','nightmare']}` 可跳過開場並開放換角。
-- `?unlock=all` 只開放選關（不給招式）；等 `window.__booted===true` → 點文字「選關」→ `button.stage` 內 `<i>` 文字等於關卡 ID（如 `1-0`）。
-- 有秘密角色時會跳換角視窗：`button.roster-card[data-character=angel|nightmare|brave]`。
-- 進戰鬥判定：`#hud` 顯示且 `#dialog` 隱藏；期間點畫面下方或按 Enter 跳過對話。
-- 操作：WASD 移動、J 普攻、Q/E/R 小招、F 大招、Space 變身／爆氣、Shift 閃避。
-- 需要讀內部狀態（主角座標、填滿計量）時，目前只能用 `page.route` 在 `js/main.js` 尾端附加測試函式（不改 repo）；功能全開模式完成後改用其正式入口。
-- 預覽開關：`?scene=claude`（1-0 實驗場景）。
+- **自動 QA（優先使用）**：`node 02_brave_guy/tools/qa/smoke.mjs [--stages 1-0,3-2,4-1] [--views 390x844,844x390] [--character brave|angel|nightmare] [--query "&scene=claude"] [--out <dir>]`。自帶靜態伺服器，不需另開；逐組進關、打 6 秒、截圖，檢查 console 錯誤與同模組重複版本，輸出 `report.json`，有問題時結束碼 1。截圖預設寫到系統暫存資料夾，不進 repo。
+- **功能全開**：`play.html?dev=all`。所有關卡、招式、可玩角色開放；使用獨立存檔 `braveguy.save.dev`，不動正式進度，不計入紀錄；畫面底部顯示「評測模式」；「跳到魔王」按鈕常駐。
+- **`window.__dev`（僅評測模式）**：`stages()`、`start(id, character)`、`skipDialog()`、`fill()`（勇氣與罪惡感填滿，可立即變身／爆氣）、`jumpToBoss()`、`hero()`（螢幕座標、血量、型態）、`state()`（階段、關卡、場上怪數 `enemies`、已進入戰鬥 `fighting`、遊戲時間 `time`、對話中）。
+- 軟體 WebGL 下遊戲時間約為實際時間的 1/3，怪物出場與動畫都會變慢；判斷時看 `state().time`，不要以實際秒數推論。
+- 操作鍵：WASD 移動、J 普攻、Q/E/R 小招、F 大招、Space 變身／爆氣、Shift 閃避。
+- 預覽開關：`?scene=claude`（1-0 實驗場景），可與 `?dev=all` 同時使用。
 
 ## 3. 程式規則
 

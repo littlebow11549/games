@@ -1,6 +1,6 @@
 # 專案交接入口
 
-- 2026-12-02 遊戲開發生產線（站點、閘門、功能全開評測模式）：[流程](GAME_DEV_PROCESS.md)；操作入口 `.claude/skills/game-workflow`。下一步：勇氣超人功能全開模式與自動 QA 腳本、素材驗收腳本。
+- 2026-12-02 遊戲開發生產線（站點、閘門、功能全開評測模式）：[流程](GAME_DEV_PROCESS.md)；操作入口 `.claude/skills/game-workflow`。勇氣超人已加 `?dev=all` 評測模式與 `tools/qa/smoke.mjs`（1-0／3-2／4-1 × 直式／橫式 6 組 PASS，僅本機軟體 WebGL）。下一步：素材驗收腳本。
 
 - 2026-12-02 勇氣超人 Claude 評測（69 分）、85 分策略、開發經驗總結、重複模組載入／泡泡避讓／主選單提速：[報告](handoffs/2026-12-02-brave-guy-evaluation-retro.md)。
 
