@@ -3348,7 +3348,8 @@ if (DEV_ALL) {
   runs.invalidate();
   const badge = document.createElement('div');
   badge.id = 'dev-badge'; badge.textContent = '評測模式';
-  badge.style.cssText = 'position:fixed;left:50%;bottom:calc(4px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:2px 8px;border-radius:8px;background:rgba(20,10,40,.72);color:#ffe17a;font:700 11px sans-serif;pointer-events:none';
+  // Vertical tag on the left edge, clear of dialogue boxes, cutscene captions and controls.
+  badge.style.cssText = 'position:fixed;left:calc(2px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:9999;padding:6px 2px;border-radius:6px;background:rgba(20,10,40,.6);color:#ffe17a;font:700 10px sans-serif;letter-spacing:2px;pointer-events:none';
   document.body.append(badge);
   const index = id => STAGES.findIndex(s => s.id === id);
   window.__dev = Object.freeze({
