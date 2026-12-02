@@ -109,6 +109,9 @@ export function activeBurstRoster(hero,game){
  return hero.form==='brave'&&((hero.mode==='burst'&&hero.burstT>0)||(hero.mode==='courage'&&hero.burstAuraUntil>game.time))?'brave':null;
 }
 
+const FLASH_PERIOD=.42,WHITE=new THREE.Color(0xffffff);
+const calmMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+
 export function makeBurstAura(scene){
  let visual=null,group=null,key=null,started=0,lastTime=-1,body=[],materials=[],tint;
  function clear(){
@@ -159,12 +162,16 @@ export function makeBurstAura(scene){
   lastTime=game.time;
   const age=Math.max(0,game.time-started);
   const pulse=.035+.29*Math.pow(.5+.5*Math.sin(age*13.2),1.9);
+  // Body flicker: a sharp white-hot flash about 2.4 times a second (under the 3 Hz
+  // photosensitivity limit), softened when the player prefers reduced motion.
+  const phase=(age/FLASH_PERIOD)%1;
+  const flash=Math.pow(Math.max(0,1-phase/.32),2)*(calmMotion.matches?.35:1);
   for(const m of materials)m.uniforms.clock.value=age;
   for(const {original,clone} of body){
-   clone.color.copy(original.color).lerp(tint,pulse);
+   clone.color.copy(original.color).lerp(tint,pulse).lerp(WHITE,flash*.62);
    if(original.emissive){
-    clone.emissive.copy(original.emissive).lerp(tint,pulse*.26);
-    clone.emissiveIntensity=original.emissiveIntensity*(.67+pulse*.35)+pulse*.21;
+    clone.emissive.copy(original.emissive).lerp(tint,Math.max(pulse*.26,flash));
+    clone.emissiveIntensity=original.emissiveIntensity*(.67+pulse*.35)+pulse*.21+flash*1.15;
    }
   }
  }
