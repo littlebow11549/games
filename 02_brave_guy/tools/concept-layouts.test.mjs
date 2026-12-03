@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CONCEPT_LAYOUTS,CONCEPT_STAGES,conceptRows} from '../js/stage-art/concept-stages.js';
+
+test('concept maze layouts are fully connected with start, exit and boss',()=>{
+  for(const [name,rows] of Object.entries(CONCEPT_LAYOUTS)){
+    const n=rows.length, cells=[];
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(rows[r][c]!=='#')cells.push([c,r]);
+    for(const mark of ['S','E','B'])assert.ok(rows.some(r=>r.includes(mark)),`${name} missing ${mark}`);
+    const start=cells.find(([c,r])=>rows[r][c]==='S'), seen=new Set([start.join()]), q=[start];
+    while(q.length){const [c,r]=q.pop();for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=c+dc,y=r+dr,k=x+','+y;if(x<0||y<0||x>=n||y>=n||rows[y][x]==='#'||seen.has(k))continue;seen.add(k);q.push([x,y]);}}
+    assert.equal(seen.size,cells.length,`${name} has unreachable cells`);
+  }
+});
+
+test('every concept stage uses a defined maze layout',()=>{
+  for(const id of Object.keys(CONCEPT_STAGES))assert.equal(conceptRows(id),CONCEPT_LAYOUTS[CONCEPT_STAGES[id].layout],id);
+});
