@@ -133,46 +133,64 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     const q = toPx(p), ix = inset / u, iy = inset / (u * s);
     return q.x >= r[0] + ix && q.x < r[2] - ix && q.y >= r[1] + iy && q.y < r[3] - iy;
   };
-  const gateTex = (() => {
-    const c = document.createElement('canvas'); c.width = 64; c.height = 128;
-    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 128, 0, 0);
-    gr.addColorStop(0, 'rgba(235,20,35,.95)'); gr.addColorStop(.5, 'rgba(255,40,60,.6)'); gr.addColorStop(1, 'rgba(255,60,80,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
-    g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(255,170,160,.45)'; g.fillRect(i * 16 + 6, 0, 3, 128); }
-    const t = keep(new T.CanvasTexture(c)); t.wrapS = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t;
-  })();
-  // Ground glow under a gate: red in the middle of the doorway, fading to both sides.
+  // White light gate. Additive, so it reads as light over the painted floor; the curtain shader
+  // carries rising flame streaks, sparks and a fluorescent flicker like the burst aura.
   const glowTex = (() => {
     const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 64);
-    gr.addColorStop(0, 'rgba(255,40,50,0)'); gr.addColorStop(.5, 'rgba(255,40,50,.75)'); gr.addColorStop(1, 'rgba(255,40,50,0)');
+    const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.55, 'rgba(255,250,240,.35)'); gr.addColorStop(1, 'rgba(255,250,240,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     const t = keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; return t;
   })();
+  const curtainFrag = `
+    varying vec2 vUv; uniform float uTime, uLen, uFade, uSeed, uFlick;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+    void main(){
+      float x = vUv.x * uLen, y = vUv.y, t = uTime;
+      float rise = n(vec2(x * 2.4 + uSeed, y * 2.2 - t * 1.6)) * .65 + n(vec2(x * 5.1 - uSeed, y * 4. - t * 2.7)) * .35;
+      float tongue = smoothstep(.25, .95, rise + (1. - y) * .55 - y * .25);
+      float streak = pow(max(0., sin(x * 9. + n(vec2(x * 1.3, t * .7)) * 6.)), 14.) * (1. - y);
+      vec2 sc = vec2(x * 3., y * 6. - t * 2.2 + uSeed); vec2 id = floor(sc), f = fract(sc) - .5;
+      float spark = step(.82, h(id)) * smoothstep(.12, .0, length(f * vec2(1., .55))) * (1. - y);
+      float base = pow(1. - y, 1.6) * .3 + smoothstep(.1, 0., y) * .35;
+      float ends = smoothstep(0., .03, vUv.x) * smoothstep(1., .97, vUv.x);
+      float a = (base + tongue * tongue * .32 * (1. - y * .6) + streak * .55 + spark * .9) * ends * uFade * uFlick;
+      vec3 col = mix(vec3(1., .93, .86), vec3(1.), clamp(tongue + streak + spark, 0., 1.));
+      gl_FragColor = vec4(col * a, a);
+      #include <colorspace_fragment>
+    }`;
+  const curtainVert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
   const GATE_H = 2.4; // about the painted wall height, so the gate stands like the walls around it
-  const gates = (meta.gates || []).map(gm => {
+  const gates = (meta.gates || []).map((gm, gi) => {
     const along = gm.axis === 'z' ? [wx(gm.from), wx(gm.to)] : [wz(gm.from), wz(gm.to)];
     const at = gm.axis === 'z' ? wz(gm.at) : wx(gm.at);
     const len = along[1] - along[0], mid = (along[0] + along[1]) / 2;
     const g = new T.Group();
     g.position.set(gm.axis === 'z' ? mid : at, 0, gm.axis === 'z' ? at : mid);
     if (gm.axis === 'x') g.rotation.y = Math.PI / 2;
-    const tex = gateTex.clone(); tex.repeat.set(len / 1.2, 1); tex.needsUpdate = true; keep(tex);
+    const add = { transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false, fog: false };
     const mats = [];
-    const mat = o => { const m = keep(new T.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, fog: false, ...o })); mats.push([m, m.opacity]); return m; };
-    const wallMat = mat({ map: tex, side: T.DoubleSide, opacity: .85 });
+    const mat = o => { const m = keep(new T.MeshBasicMaterial({ ...add, ...o })); mats.push([m, m.opacity]); return m; };
+    // Three curtain layers give the barrier thickness when the camera looks down at it.
     const curtain = keep(new T.PlaneGeometry(len, GATE_H));
-    const walls = [-.18, .18].map(dz => { const w = new T.Mesh(curtain, wallMat); w.position.set(0, GATE_H / 2, dz); g.add(w); return w; });
-    const edgeMat = mat({ color: 0xff5a5a, opacity: .95 });
-    const edge = new T.Mesh(keep(new T.BoxGeometry(len, .07, .42)), edgeMat); edge.position.y = GATE_H; g.add(edge);
-    const postMat = mat({ color: 0xd9142a, opacity: .95 });
-    const postGeo = keep(new T.BoxGeometry(.22, GATE_H + .25, .5));
-    for (const x of [-len / 2, len / 2]) { const p = new T.Mesh(postGeo, postMat); p.position.set(x, (GATE_H + .25) / 2, 0); g.add(p); }
-    const glow = new T.Mesh(keep(new T.PlaneGeometry(len + .8, 2.6)), mat({ map: glowTex, opacity: .9 }));
+    const shaders = [-.22, 0, .22].map((dz, k) => {
+      const m = keep(new T.ShaderMaterial({ ...add, side: T.DoubleSide, vertexShader: curtainVert, fragmentShader: curtainFrag,
+        uniforms: { uTime: { value: 0 }, uLen: { value: len }, uFade: { value: 1 }, uSeed: { value: gi * 7.3 + k * 3.1 }, uFlick: { value: 1 } } }));
+      const w = new T.Mesh(curtain, m); w.position.set(0, GATE_H / 2, dz); w.scale.y = k === 1 ? 1 : .9; w.position.y = GATE_H * w.scale.y / 2; g.add(w);
+      return m;
+    });
+    const edge = new T.Mesh(keep(new T.BoxGeometry(len, .06, .28)), mat({ color: 0xffffff, opacity: .65 })); edge.position.y = GATE_H; g.add(edge);
+    const postGeo = keep(new T.BoxGeometry(.2, GATE_H + .3, .56));
+    const postMat = mat({ color: 0xffffff, opacity: .9 });
+    for (const x of [-len / 2, len / 2]) { const p = new T.Mesh(postGeo, postMat); p.position.set(x, (GATE_H + .3) / 2, 0); g.add(p); }
+    const strip = new T.Mesh(keep(new T.PlaneGeometry(len, .5)), mat({ color: 0xffffff, opacity: .4 }));
+    strip.rotation.x = -Math.PI / 2; strip.position.y = .05; g.add(strip);
+    const glow = new T.Mesh(keep(new T.PlaneGeometry(len + 1.4, 3.2)), mat({ map: glowTex, opacity: .35 }));
     glow.rotation.x = -Math.PI / 2; glow.position.y = .04; g.add(glow);
     root.add(g);
-    return { ...gm, at, lo: along[0], hi: along[1], g, walls, mats, tex, open: false, fade: 1 };
+    return { ...gm, at, lo: along[0], hi: along[1], g, mats, shaders, seed: gi * 1.7, open: false, fade: 1 };
   });
   const progress = {
     roomOf,
@@ -204,15 +222,20 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
       return opened;
     },
   };
+  // Fluorescent flicker: a fast shimmer plus an occasional short dip, like the burst aura.
+  const flicker = (t, k) => {
+    const dip = Math.sin(t * 1.3 + k * 4) > .93 ? .55 + .45 * Math.abs(Math.sin(t * 47 + k)) : 1;
+    return (.82 + .1 * Math.sin(t * 23 + k) + .08 * Math.sin(t * 37.7 + k * 2)) * dip;
+  };
   function updateGates(dt) {
     for (const gt of gates) {
       gt.fade = Math.max(0, Math.min(1, gt.fade + (gt.open ? -dt / .6 : dt / .3)));
       gt.g.visible = gt.fade > 0;
       if (!gt.g.visible) continue;
-      const pulse = .8 + .2 * Math.sin(time * 6);
-      for (const [m, o] of gt.mats) m.opacity = o * gt.fade * pulse;
+      const f = flicker(time, gt.seed);
+      for (const [m, o] of gt.mats) m.opacity = o * gt.fade * f;
+      for (const m of gt.shaders) { m.uniforms.uTime.value = time; m.uniforms.uFade.value = gt.fade; m.uniforms.uFlick.value = f; }
       gt.g.scale.y = .15 + .85 * gt.fade; // sinks into the floor as it opens
-      gt.tex.offset.x = (time * .35) % 1;
     }
   }
 
