@@ -141,13 +141,14 @@ function disk(k,g,x,y,z,r,col){
  const a=kit(k,g);a.c(r,.25,col,x,y,z,{seg:32,rx:Math.PI/2});
 }
 function glyph(k,g,p){
+ const crownHeight=7.04;
  const a=kit(k,g);
  a.b(4.5,.46,2.2,p.rail,0,.23,0,{r:.18});a.b(3.7,.34,1.91,GOLD,0,.55,0,{r:.16});
- const piv=new k.T.Group();piv.position.set(0,3.78,.02);g.add(piv);
+ const piv=new k.T.Group();piv.position.set(0,crownHeight,.14);g.add(piv);
  k.put(new k.T.IcosahedronGeometry(1.17,0),0xf1bdaf,0,0,0,{parent:piv,sy:1.36,emissive:0xc688a8,ei:.64});
  for(const [r,color,tilt] of [[1.52,GOLD,.40],[1.86,0xd8b6ce,-.61]])k.put(new k.T.TorusGeometry(r,.057,8,42),color,0,0,.07,{parent:piv,rx:tilt,ry:.27,emissive:color,ei:.33});
  for(const side of all){const c=kit(k,g);c.b(.72,2.46,.73,p.wall,side*2.47,1.63,-.44);c.c(.49,.23,GOLD,side*2.47,2.93,-.44);}
- return t=>{piv.rotation.y=t*.60;piv.position.y=3.78+Math.sin(t*.9)*.23;};
+ return t=>{piv.rotation.y=t*.60;piv.position.y=crownHeight+Math.sin(t*.9)*.23;};
 }
 function stair(k,g,p,w=5.7){
  const a=kit(k,g);for(let j=0;j<3;j++)a.b(w-j*.53,.24+j*.16,1.2,p.wall,0,(.24+j*.16)/2,.52-j*.32,{r:.08});

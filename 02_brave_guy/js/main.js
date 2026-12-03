@@ -11,7 +11,7 @@ const atelierDorm = sceneChoice === 'atelier' ? await import('./stage-art/dream-
 const atelierCampus = sceneChoice === 'atelier' ? await import('./stage-art/campus-atelier.js?v=20261203campusatelier').catch(e=>{console.warn('Atelier campus unavailable',e);return null;}) : null;
 const wildsArt = sceneChoice === 'atelier' ? await import('./stage-art/wilds-atelier.js?v=20261203wildsatelier').catch(e=>{console.warn('Atelier wilds unavailable',e);return null;}) : null;
 const atelierWilds = wildsArt ? { CAMPUS_ATELIER:wildsArt.ATELIER_STAGES,dressCampusAtelier:wildsArt.dressWildsAtelier,dressIsland:wildsArt.dressWildsIsland,paintFloor:wildsArt.paintWildsFloor } : null;
-const finaleArt = sceneChoice === 'atelier' ? await import('./stage-art/finale-atelier.js?v=20261203finalatelier').catch(e=>{console.warn('Atelier finale unavailable',e);return null;}) : null;
+const finaleArt = sceneChoice === 'atelier' ? await import('./stage-art/finale-atelier.js?v=20261203corecrown').catch(e=>{console.warn('Atelier finale unavailable',e);return null;}) : null;
 const atelierFinale = finaleArt ? { CAMPUS_ATELIER:finaleArt.FINALE_ATELIER,dressCampusAtelier:finaleArt.dressFinaleAtelier,dressIsland:finaleArt.dressFinaleIsland,paintFloor:finaleArt.paintFinaleFloor } : null;
 let dreamDorm=null,conceptStages=null;
 if (SCENE_VARIANT === 'claude') {
