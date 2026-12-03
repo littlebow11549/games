@@ -40,7 +40,8 @@ STAGE_11 = dict(
         (X0 + 760, TOP + 2 * ROOM, X0 + 1000, TOP + 2 * ROOM + 230),  # A north-east lamp wall
         (60, TOP - 176 + 330, 590, TOP - 176 + 520),    # D2 top wall face with window
     ],
-    force=[(X0 + 540, TOP + 345, X0 + 720, TOP + 430)],  # warm light pool in front of the C door
+    force=[(X0 + 540, TOP + 345, X0 + 720, TOP + 430),   # warm light pool in front of the C door
+           (1097, 1620, 1243, 2470), (1755, 1790, 1901, 2470)],  # B side lanes in the hedge/locker shadow
     start=(X0 + 627, TOP + 2 * ROOM + 1000), exit=(X0 + 627, TOP + 395), boss=(X0 + 627, TOP + 640),
     # filler: D1's clean flower-bed tail; holes = empty corner left of A and the strip above C
     filler=('D1_corridor_low', (0, 1420, 887, 1774)),
