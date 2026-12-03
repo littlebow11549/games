@@ -6,8 +6,8 @@ import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
-let dreamDorm=null;
-if(SCENE_VARIANT==='claude')import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));
+let dreamDorm=null,conceptStages=null;
+if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203concept3').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
 const stageArtReady=import('./stage-art/catalog.js?v=20261202dedupe').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
@@ -606,7 +606,11 @@ function startStage(index, character=null) {
   hallArt?.dispose(); hallArt = null;
   hallFx?.dispose(); hallFx = null;
   ({ sun } = buildWorld(scene, st.theme, Q()));
-  if(stageArt&&st.id==='1-1') {
+  const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
+  if(conceptPreview){
+    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.CONCEPT_ROWS);scene.add(maze.group);
+    hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q()});
+  } else if(stageArt&&st.id==='1-1') {
     maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
   } else if(stageArt?.STORY_DESIGN[st.id]) {
     const dreamPreview=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm;
@@ -614,11 +618,11 @@ function startStage(index, character=null) {
     hallArt=dreamPreview?dreamDorm.dressDreamDorm(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows}):pack.dressStoryQuality(THREE,scene,stageArt.STORY_DESIGN[st.id],maze,sun,Q(),camera,hero);
   } else buildMaze(st);
 
-  if (stageArt && st.id === '1-1' && maze) {
+  if (!conceptPreview && stageArt && st.id === '1-1' && maze) {
     hallArt = pack.dressCampus3D(THREE,scene,{world:sun.parent,maze,sun,camera,hero,quality:Q(),radius:ARENA_RADIUS});
     hallFx = pack.createHallwayFx(THREE,scene);
   }
-  const previewScene=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm;
+  const previewScene=(SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm)||conceptPreview;
   stageArt?.applyStageGrade(previewScene?'scene-preview':st.id,scene,sun);
   // 有小怪波次的關卡最後多一波「狂潮」：前面出過的怪全部再來一次，數量再多三成
   game.waves = st.waves.slice();
