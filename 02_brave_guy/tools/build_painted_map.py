@@ -101,7 +101,8 @@ def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=
 
 FX = {k: f'painted_fx_{k}.webp' for k in ('dusk_leaves', 'forest', 'embers', 'paper', 'coins', 'rift')}
 STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
-    '1-2': chain('1-2', ['A_entry', 'B_practice', 'C_main'], 'painted_1-1_fx.webp'),
+    '1-2': chain('1-2', ['A_entry', 'B_practice', 'C_main'], 'painted_1-1_fx.webp',
+                 force=[(515, 2460, 739, 2712), (515, 1254, 739, 1506)]),   # shaded fence gaps south of each door
     '1-3': chain('1-3', ['A_office', 'B_square', 'C_podium'], 'painted_1-1_fx.webp'),
     '1-4': chain('1-4', ['A_arena'], FX['dusk_leaves'], tol=1.5),
     '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest'],
