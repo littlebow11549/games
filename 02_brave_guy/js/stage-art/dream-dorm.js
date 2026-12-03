@@ -2,6 +2,11 @@
 // Collision, spawns and the maze graph still come from the story maze; this module just
 // paints around the same walkable cells. Loaded only with ?scene=claude.
 const CELL = 4.6, HALF = CELL / 2;
+// Locked art direction (decide before modelling, per the 4-step visual pipeline):
+//   palette 60% cream-honey wood / 30% lavender / 10% mint-butter-pink accents;
+//   materials: felt & plush, rounded lacquered wood, candy plastic;
+//   banned: neon purple, pure black, large pure-white areas, saturated blue;
+//   light: cool night fill, warm focal pools only at the desk lamp and exit door, cool moon window.
 const INK = 0x4b3566; // shared cartoon outline colour
 
 function canvasTexture(T, size, draw) {
@@ -21,7 +26,7 @@ const star = (g, x, y, r, inner = .48) => {
 const planks = (g, s) => {
   const rows = 6, h = s / rows;
   for (let i = 0; i < rows; i++) {
-    g.fillStyle = i % 2 ? '#f6d2a8' : '#f0c79c'; g.fillRect(0, i * h, s, h);
+    g.fillStyle = i % 2 ? '#f3d6b0' : '#ecca9f'; g.fillRect(0, i * h, s, h);
     g.fillStyle = 'rgba(176,112,90,.35)'; g.fillRect(0, i * h, s, 3);
     const seam = ((i * 97) % 5 + 1) * s / 6; g.fillRect(seam, i * h, 3, h);
     g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(0, i * h + 4, s, 3);
@@ -105,11 +110,11 @@ export function dressDreamDorm(T, scene, { maze, sun, quality = {}, rows }) {
   const flat = (geo, material, x, y, z, a = 0) => { const m = new T.Mesh(keep(geo), material); m.rotation.set(-Math.PI / 2, 0, a); m.receiveShadow = true; place(m, x, y, z); m.rotation.y = 0; m.rotation.set(-Math.PI / 2, 0, a); return m; };
 
   // --- Mood: pastel dream night; soft, bright fill so colours stay candy-like.
-  const night = new T.Color(0x3b2f73);
+  const night = new T.Color(0x2b2458);
   scene.background = night; scene.fog = new T.Fog(night, 34, 80);
   const hemi = sun.parent?.children.find(o => o.isHemisphereLight);
-  if (hemi) { hemi.color.set(0xfff4fb); hemi.groundColor.set(0x8a76c8); hemi.intensity = 1.55; }
-  sun.color.set(0xffeedd); sun.intensity = 1.25;
+  if (hemi) { hemi.color.set(0xd4d2ff); hemi.groundColor.set(0x5b4a8c); hemi.intensity = 1.05; }
+  sun.color.set(0xc9d2ff); sun.intensity = .85;
   const hidden = [];
   sun.parent?.children.forEach(o => { if (!o.isLight && o.visible) { o.visible = false; hidden.push(o); } });
 
@@ -138,7 +143,7 @@ export function dressDreamDorm(T, scene, { maze, sun, quality = {}, rows }) {
   }
 
   // --- Room outline: mint wainscot with a rounded cream cap, fairy lights and bunting.
-  const wallMat = toon(0x9fe3cf), capMat = toon(0xfff4e2);
+  const wallMat = toon(0xb9a8e0), capMat = toon(0xfff1dc);
   const bulbCols = [0xffe17a, 0xff9fc6, 0x9fe8ff, 0xc9a8ff];
   const bulbMats = bulbCols.map(c => toon(c, { emissive: c, emissiveIntensity: .9 }));
   const flagMats = [0xff9fc6, 0xffe17a, 0x9fe8ff, 0xb7f0a6].map(c => keep(new T.MeshToonMaterial({ color: c, side: T.DoubleSide })));
@@ -198,7 +203,7 @@ export function dressDreamDorm(T, scene, { maze, sun, quality = {}, rows }) {
   ball(.15, butter, -.38, .5, 0, 1, 1, 1, clock); ball(.15, butter, .38, .5, 0, 1, 1, 1, clock);
   // Shelf with plush toys (south-west) and a wardrobe left ajar with shy eyes (south-east).
   const shx = wx(2) + 1, shz = wx(6) - .2;
-  rb(1.3, 3, 4.2, sky, shx, 1.5, shz, 0, .2);
+  rb(1.3, 3, 4.2, butter, shx, 1.5, shz, 0, .2); // banned palette: no saturated blue under the cool fill
   for (let k = 0; k < 2; k++) rb(1.35, .14, 4.1, cream, shx + .05, 1.1 + k * 1.05, shz, 0, .05);
   ball(.38, pink, shx + .2, 1.55, shz - 1.1); ball(.38, butter, shx + .2, 1.55, shz + .1); ball(.38, mint, shx + .2, 2.6, shz - .5);
   ball(.12, pink, shx + .2, 1.95, shz - 1.3); ball(.12, pink, shx + .2, 1.95, shz - .9);
@@ -231,9 +236,33 @@ export function dressDreamDorm(T, scene, { maze, sun, quality = {}, rows }) {
     const m = keep(new T.MeshBasicMaterial({ map: keep(canvasTexture(T, 128, (g, s) => glow(g, s, inner, 'rgba(0,0,0,0)'))), transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
     const p = flat(new T.PlaneGeometry(size, size), m, x, .05, z); return p;
   };
-  pool('rgba(255,210,140,.45)', 8, dx - 3.2, dz - 1.2);
-  pool('rgba(255,224,160,.55)', 7, exit.x, exit.z + 1.2);
-  pool('rgba(180,170,255,.4)', 7, start.x, winZ - 2.6);
+  pool('rgba(255,186,104,.78)', 11, dx - 3, dz - 1.4);
+  pool('rgba(255,214,140,.8)', 8, exit.x, exit.z + 1.6);
+  pool('rgba(150,170,255,.45)', 8, start.x, winZ - 2.8);
+  if (quality.shadows) { // one warm point light at the desk lamp; skipped on the lowest tier
+    const lamp = new T.PointLight(0xffb45a, 26, 13, 1.6); lamp.position.set(dx + .3, 3.4, dz - 1.6); root.add(lamp);
+    const door = new T.PointLight(0xffd28a, 14, 9, 1.6); door.position.set(exit.x, 2.4, exit.z + .6); root.add(door);
+  }
+
+  // --- Grounding (flaw 3: floating objects): soft contact shadows and wall-base occlusion.
+  const blobTex = keep(canvasTexture(T, 128, (g, n) => glow(g, n, 'rgba(38,22,64,.62)', 'rgba(38,22,64,0)')));
+  const blobMat = keep(new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+  const blob = (x, z, w, d, a = 0) => { const m = flat(new T.PlaneGeometry(w, d), blobMat, x, .036, z, a); m.renderOrder = 1; return m; };
+  blob(bx, bz, 4.2, 8.6); blob(dx, dz, 3.6, 6.2); blob(shx, shz, 2.2, 5.2); blob(wdx, wdz, 2.4, 4.8);
+  blob(exit.x, doorZ + .4, 4, 1.6); blob(start.x, winZ - .2, 5, 1.4); blob(bx + .55, bz - 1.2, 1.4, 1.4);
+  const aoTex = keep(canvasTexture(T, 64, (g, n) => { const r = g.createLinearGradient(0, 0, 0, n); r.addColorStop(0, 'rgba(46,28,78,.5)'); r.addColorStop(1, 'rgba(46,28,78,0)'); g.fillStyle = r; g.fillRect(0, 0, n, n); }));
+  aoTex.wrapS = aoTex.wrapT = T.ClampToEdgeWrapping;
+  const aoMat = keep(new T.MeshBasicMaterial({ map: aoTex, transparent: true, depthWrite: false }));
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    if (!walk(c, r)) continue;
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (walk(c + dc, r + dr)) continue;
+      // strip runs along the wall, dark at the wall and fading toward the room
+      const m = new T.Mesh(keep(new T.PlaneGeometry(CELL, 1.3)), aoMat);
+      m.rotation.set(-Math.PI / 2, 0, Math.atan2(-dc, -dr) + Math.PI);
+      m.position.set(wx(c) + dc * (HALF - .85), .034, wx(r) + dr * (HALF - .85)); m.renderOrder = 1; root.add(m);
+    }
+  }
 
   // --- Floor stories (flat, no collision): papers, bunny slippers, star stickers.
   const paperMat = keep(new T.MeshToonMaterial({ map: keep(canvasTexture(T, 128, paper)), side: T.DoubleSide }));
