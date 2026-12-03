@@ -52,11 +52,29 @@ Cells: [1] watchtower crossbow [2] trebuchet [3] red war drum
 
 **③ 3D 落地與光影（「光影核心公式」）**
 - 三項做法（改寫）：物件底下接觸陰影貼花（文中放在 `architecture.ts`）；水面用真實頂點水深 `aDepth` 與烘焙橋拱陰影 `aBridgeShade`（`shaders.ts`）；冷環境光＋暖點光。
-- 水面 GLSL：Beer-Lambert 深度吸收＋橋拱陰影＋淺邊淡出。原文兩行：
-  - `float depthNorm = clamp(1.0 - exp(-vDepth * 2.55), 0.0, 1.0);`
-  - 倒數第二行（截圖可見開頭）：`float alpha = mix(0.36, uOpacity, shallowA…`（右側被截斷）
-  - `gl_FragColor = vec4(col, alpha);`
-  - 中間約 6 行（改寫）：依深度混合淺／深水色、菲涅耳高光、橋拱陰影壓暗、透明度取自淺水 alpha。
+- 水面 GLSL（使用者從原文完整複製，2026-12-03）：
+
+```glsl
+// Beer-Lambert 真实水深吸收 + 桥拱暗部遮蔽 + 浅滩透石羽化（原仓实码）
+float depthNorm = clamp(1.0 - exp(-vDepth * 2.55), 0.0, 1.0);
+vec3 col = mix(uShallowColor, uDeepColor, depthNorm * 0.88);
+float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+col = mix(col, uSpecColor * 0.72, fresnel * 0.24 * vBridgeShade);
+col *= mix(0.28, 1.0, vBridgeShade);
+float shallowAlpha = smoothstep(0.0, 0.18, vDepth);
+float alpha = mix(0.36, uOpacity, shallowAlpha) * vEdgeFade;
+gl_FragColor = vec4(col, alpha);
+```
+
+- 逐行說明：
+  1. `depthNorm`：Beer-Lambert 吸收，水越深越接近 1，係數 2.55 控制變深速度。
+  2. `col`：淺水色到深水色混合，最多混到 88%，保留一點淺色不至於死黑。
+  3. `fresnel`：視線越斜越亮的反光，指數 3.2 讓高光集中在邊緣。
+  4. 反光只加 24%，而且在橋拱陰影下（`vBridgeShade` 小）自動減弱。
+  5. 橋洞下整體壓暗到 28%。
+  6. `shallowAlpha`：水深 0～0.18 之間淡出，淺灘看得到水底石頭。
+  7. `alpha`：淺處至少 36% 不透明，深處用設定值，再乘岸邊淡出 `vEdgeFade`。
+- 需要的輸入：頂點屬性 `aDepth`、`aBridgeShade`（傳成 `vDepth`、`vBridgeShade`）、岸邊淡出 `vEdgeFade`，uniform `uShallowColor`、`uDeepColor`、`uSpecColor`、`uOpacity`，以及法線 `N`、視線方向 `V`。
 - 三板斧細節（截圖）：①接觸陰影貼花：建築、樹木、士兵腳底鋪柔和暗部，避免懸空貼紙感；②真實水深＋橋拱遮蔽：淺灘透卵石、深水沉青碧、橋洞下自然壓暗；③冷暖雙色溫對撞：大環境用冷青夜色或微雨霧氣鋪底，只在城門火盆、燈籠與互動焦點給高飽和暖橙點光源。
 - 作者稱這 8 行 GLSL 來自《三國：關山烽火》`src/world/shaders.ts`，Three.js／Unity Shader／Unreal 材質節點都能移植。
 - 文中沒有獨立的接觸陰影程式碼。
@@ -73,7 +91,7 @@ Cells: [1] watchtower crossbow [2] trebuchet [3] red war drum
 - 作者結論：「質感差距很少來自多貴的素材庫，而來自有沒有把這 4 處露餡細節提前按死」；把「高級一點」翻譯成色板、網格與光影硬參數。
 - 實證作品：《一箱見底》（3D 潮玩、雙端過審）、《三國：關山烽火》（微縮城池塔防，零外部 .glb 模型、總包 2.4 MB）、《暗黑三國·孤槍入夜》（寫實戰甲動作，趙雲）。
 
-**未取得**：水面 GLSL 第 2～7 行原文（截圖中程式碼框右側被截斷）。
+**原文提示詞與 GLSL 已全部取得**（圖集提示詞、水面 GLSL 由使用者從原文複製）。
 
 ## 對本 repo 的對照與可採用做法
 
