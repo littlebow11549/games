@@ -22,6 +22,11 @@
 .game-art #cinema[data-dialogue-tone=normal] .dialogue-paper{
  left:max(5%,var(--safe-l));right:max(5%,var(--safe-r));bottom:max(7%,calc(var(--safe-b) + 30px));margin-inline:auto;text-align:start;
 }
+/* comic-polish.css paints the older burst behind every boss/victory/awakening/defeat caption
+   and clips the text to it; normal lines use the paper frame, so drop the burst there. */
+.game-art #cinema[data-dialogue-tone=normal] .cinema-caption{filter:none}
+.game-art #cinema[data-dialogue-tone=normal] .cinema-caption::before{display:none}
+.game-art #cinema[data-dialogue-tone=normal] .cinema-caption p{clip-path:none}
 .game-art #cinema[data-dialogue-tone=normal] .cinema-name{
  display:table;margin:0 0 7px;padding:3px 10px;background:var(--dialogue-accent,#ffce66);color:var(--dialogue-ink);
  border:2px solid var(--dialogue-ink);border-radius:11px 12px 12px 5px;
