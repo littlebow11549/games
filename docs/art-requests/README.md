@@ -40,6 +40,7 @@
 | AR-016 | 勇氣超人 | 3-7 跨部門與甩鍋會議 手繪地圖：3 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-7-painted-map.md](2026-12-03_brave-guy_3-7-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-7/` |
 | AR-017 | 勇氣超人 | 4-1 董事長室 手繪地圖：1 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_4-1-painted-map.md](2026-12-03_brave-guy_4-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_4-1/` |
 | AR-018 | 勇氣超人 | 各主題飄落物圖集 6 張 | **已交付待檢查** | [2026-12-03_brave-guy_fx-atlases.md](2026-12-03_brave-guy_fx-atlases.md) | `02_brave_guy/assets/source/pic/scene/fx/` |
+| AR-019 | 勇氣超人 | 手繪地圖第一批修改：接縫統一、2-1 封閉區、3-1 補死路 | **待製作** | [2026-12-03_brave-guy_painted-map-seam-fix.md](2026-12-03_brave-guy_painted-map-seam-fix.md) | 各關原資料夾（覆蓋原檔） |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
