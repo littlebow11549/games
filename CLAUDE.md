@@ -14,6 +14,9 @@
 
 每次製作必須更新 `docs/handoffs/` 報告及 `docs/HANDOFF.md`，與成果共同提交。明確區分需求、規格、已實作、已驗證及未完成；不得把仍待重繪的圖集說成已接入。
 
+## 給 GPT 的美術需求（使用者 2026-12-03 指示）
+要請 GPT 製作的美術需求一律寫成需求單放在 [docs/art-requests/](docs/art-requests/README.md) 並登錄清單；GPT 只讀該資料夾，交付後 Claude 直接從 repo 抓檔檢查。不要只在聊天裡貼需求。
+
 ## 全repo專案地圖與最新系列規格
 
 | 專案 | 素材索引 |
