@@ -2050,21 +2050,19 @@ function updateHazards(dt) {
   hazards = hazards.filter((h) => !h.gone);
 }
 
-// 俊熊：躲在死路盡頭，走進去才跳出來用恐懼攻擊（沒有死路的地圖照計時出現）。預兆期間打牠或閃開就會抓到牠。
-// Junxiong is a side chase: cap appearances (not just catches), wait out big crowds where
-// nobody can spot him, and stay rare once the run is in invincible (god) mode.
-const AMBUSH_CROWD_LIMIT = 24;
+// 俊熊：只躲在死路盡頭，走進去才跳出來用恐懼攻擊；沒有死路的地圖不會出現。預兆期間打牠或閃開就會抓到牠。
+// Junxiong is a side chase: each dead end hides him once, appearances are capped, and he stays
+// rare once the run is in invincible (god) mode.
 const ambushLimit = () => godMode() ? Math.min(1, D().bearMax) : D().bearMax;
 const ambushGap = () => rand(...D().bearGap) * (godMode() ? 2 : 1);
 function updateAmbush(dt) {
   if (!game.rules.junxiong) return;
   if (!ambush) {
     if ((game.ambushes || 0) >= ambushLimit()) return;
-    if (!game.ambushForce && enemies.filter(alive).length > AMBUSH_CROWD_LIMIT) return;
     let pos;
-    if (deadEnds?.pockets.length && !game.ambushForce) {
+    if (!game.ambushForce) {
       // Maps with dead ends: he waits at the far end and jumps out when you walk in.
-      const pk = deadEnds.at(hero.pos);
+      const pk = deadEnds?.at(hero.pos);
       if (!pk) return;
       pk.used = true;
       pos = new THREE.Vector3(pk.x, 0, pk.z);
@@ -2074,9 +2072,7 @@ function updateAmbush(dt) {
         pos.set(hero.pos.x + dx * 2.6, 0, hero.pos.z + dz * 2.6);
       }
     } else {
-      // Maps without dead ends keep the timed ambush around the hero.
-      game.ambushT -= dt;
-      if (game.ambushT > 0 || !enemies.some(alive)) return;
+      // Dev only (__dev.ambush): force a pop-out around the hero. Maps without dead ends have no ambush.
       const a = rand(0, 6.28), r = rand(3.5, 6);
       pos = new THREE.Vector3(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r);
     }
