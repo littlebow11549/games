@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-03 Atelier 2-1 黑森林與 2-2 夜晚村落：保留原迷宮／出生／出口，新增苔石樹根、月霧螢光、暖燈木屋、神社、石井及煙火。[規格與驗證](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md#9-atelier-黑森林與夜晚村落)，未上線。
+
 - 2026-12-03 1-0～1-4 Atelier 視覺預覽：`?scene=atelier`，含宿舍與校園四關的不同地標、可繞行的迷宮阻擋、光影及動態水流，碰撞／出生／出口不變；[驗證與操作](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md#7-1-0-atelier-視覺預覽)。待驗收，未上線。
 
 - 2026-12-03 勇氣超人全場景升級：使用者指示「先把新地圖版本上正式」，新場景（1-0 專屬版、1-1～4-1 迷宮版 `js/stage-art/concept-stages.js`）已改為正式預設；舊場景改用 `?scene=old` 對照。場景物件仍在持續優化，尚未逐關驗收。GPT 概念圖在 `02_brave_guy/assets/source/pic/scene/`。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)；給 GPT 的接手文件：[scene-gpt-handoff](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md)

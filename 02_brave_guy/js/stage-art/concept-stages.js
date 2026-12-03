@@ -241,19 +241,36 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
 
   const bg = new T.Color(p.sky);
   scene.background = campus ? keep(tex(T,256,(g,n)=>{
-    const sky=["#5f587a","#27314e","#51586d","#543b65"][Number(id.slice(-1))-1];
+    const sky=p.skyTop??["#5f587a","#27314e","#51586d","#543b65"][Number(id.slice(-1))-1];
     const grad=g.createLinearGradient(0,0,n*.15,n);
     grad.addColorStop(0,sky);grad.addColorStop(.56,hex(p.sky));grad.addColorStop(1,shade(p.sky,.87));
     g.fillStyle=grad;g.fillRect(0,0,n,n);
     const sheen=g.createRadialGradient(n*.61,n*.46,0,n*.61,n*.46,n*.61);
-    sheen.addColorStop(0,id==="1-2"?'#b2b5f223':'#ffdbab38');sheen.addColorStop(1,'#fff0');
+    sheen.addColorStop(0,id==="2-1"?'#bae2be26':id==="2-2"?'#e3b2d935':id==="1-2"?'#b2b5f223':'#ffdbab38');sheen.addColorStop(1,'#fff0');
     g.fillStyle=sheen;g.fillRect(0,0,n,n);
+    if(id==='2-1'||id==='2-2'){
+      if(id==='2-2'){
+        const haze=g.createRadialGradient(n*.68,n*.18,0,n*.68,n*.18,n*.19);
+        haze.addColorStop(0,'#f5d9df58');haze.addColorStop(1,'#f5d9df00');
+        g.fillStyle=haze;g.fillRect(n*.43,0,n*.57,n*.48);
+        g.fillStyle='#e4cbd8a2';g.beginPath();g.arc(n*.68,n*.18,n*.031,0,7);g.fill();
+      }
+      for(let layer=0;layer<3;layer++){
+        g.fillStyle=(id==='2-1'?['#183c3928','#16413a30','#173b3734']:['#514c692c','#463e6031','#302e573c'])[layer];
+        g.beginPath();g.moveTo(0,n);
+        for(let i=0;i<=32;i++){
+          const x=i*n/32,y=n*(.36+layer*.073)+Math.sin(i*.67+layer*.9)*n*.047+Math.cos(i*.23+layer)*n*.039+Math.sin(i*2.9+layer)*n*.023;
+          g.lineTo(x,y);
+        }
+        g.lineTo(n,n);g.closePath();g.fill();
+      }
+    }
   })) : bg;
-  const atmosphereRange = campus ? ({"1-1":[75,168],"1-2":[72,152],"1-3":[68,158],"1-4":[72,163]}[id]) : [42,100];
+  const atmosphereRange = p.fogRange ?? (campus ? ({"1-1":[75,168],"1-2":[72,152],"1-3":[68,158],"1-4":[72,163]}[id]) : [42,100]);
   scene.fog = new T.Fog(bg, ...atmosphereRange);
   const hemi = sun.parent?.children.find(o => o.isHemisphereLight);
-  if (hemi) { hemi.color.set(p.fill); hemi.groundColor.set(p.ground); hemi.intensity = campus ? 1.45 : p.dim ? .55 : .72; }
-  sun.color.set(p.key); sun.intensity = campus ? (id === "1-2" ? .87 : 1.30) : p.dim ? .45 : .95;
+  if (hemi) { hemi.color.set(p.fill); hemi.groundColor.set(p.ground); hemi.intensity = p.fillPower ?? (campus ? 1.45 : p.dim ? .55 : .72); }
+  sun.color.set(p.key); sun.intensity = p.keyPower ?? (campus ? (id === "1-2" ? .87 : 1.30) : p.dim ? .45 : .95);
   const hidden = [];
   sun.parent?.children.forEach(o => { if (!o.isLight && o.visible) { o.visible = false; hidden.push(o); } });
 
@@ -268,7 +285,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
     && [...Array(N).keys()].some(i => i < r && room(c, i)) && [...Array(N).keys()].some(i => i > r && room(c, i));
 
   // Floor.
-  const floorMap = keep(tex(T, 256, (g, s) => FLOORS[p.floor](g, s, p.floor1, p.floor2)));
+  const floorMap = keep(tex(T, 256, (g, s) => campus && atelier.paintFloor ? atelier.paintFloor(id,g,s) : FLOORS[p.floor](g, s, p.floor1, p.floor2)));
   const floorMat = keep(campus ? new T.MeshStandardMaterial({ map: floorMap, roughness:.86 }) : new T.MeshToonMaterial({ map: floorMap }));
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     if (!room(c, r) && !interior(c, r)) continue;
@@ -296,8 +313,11 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
     for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       if (room(c + dc, r + dr)) continue;
       const x = wx(c) + dc * HALF, z = wx(r) + dr * HALF, ry = dc ? Math.PI / 2 : 0;
+      const nature = campus && id === '2-1', town = campus && id === '2-2';
+      if ((nature || town) && dr === -1 && r === 1) continue;
+      if (nature && interior(c+dc,r+dr)) continue; // rocky island cap itself marks the boundary
       const tall = dr === -1 && r <= 2 || r === 1;
-      const h = tall ? 3.6 : 1;
+      const h = (nature || town) ? (tall ? 1.35 : .89) : tall ? 3.6 : 1;
       k.box(CELL, h, .4, p.wall, x, h / 2, z, { ry, r: .1 });
       k.box(CELL + .1, .16, .56, p.rail, x, h + .02, z, { ry, r: .05 });
       if (tall) k.box(CELL, .5, .46, p.rail, x, .25, z, { ry, r: .08, line: 0 });
@@ -312,8 +332,9 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     if (!interior(c, r)) continue;
     const g = k.group(wx(c), wx(r), ((c * 7 + r * 3) % 4) * Math.PI / 2);
-    k.box(CELL - .5, .9, CELL - .5, p.wall, 0, .45, 0, { parent: g, r: .2, line: 0 });
-    island(k, g, p, c + r);
+    if(!(campus&&id==="2-1"))k.box(CELL - .5, .9, CELL - .5, p.wall, 0, .45, 0, { parent: g, r: .2, line: 0 });
+    if(campus && atelier.dressIsland) atelier.dressIsland(k,g,id,c+r);
+    else island(k, g, p, c + r);
   }
   // North facade: the strip the portrait camera sees at the top of the screen from the start.
   const northZ = wx(2) - HALF;
@@ -377,7 +398,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   // Void: soft stars.
   const starMat = keep(new T.SpriteMaterial({ map: keep(tex(T, 64, (g, s) => { glow(g, s, 'rgba(255,255,255,.5)', 'rgba(255,255,255,0)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(s / 2, s / 2, s * .12, 0, Math.PI * 2); g.fill(); })), transparent: true, depthWrite: false, fog: false }));
   const stars = [];
-  for (let i = 0; i < (campus ? (id === "1-2" ? 18 : 0) : 50); i++) { const a = i * 2.39996, r = 26 + ((i * .618) % 1) * 36; const s = new T.Sprite(starMat); s.position.set(Math.cos(a) * r, -5 + (i % 7) * 1.2, Math.sin(a) * r + 4); s.scale.setScalar(.6 + (i % 4) * .25); root.add(s); stars.push(s); }
+  for (let i = 0; i < (campus ? (id === "1-2" || id === "2-2" ? 18 : 0) : 50); i++) { const a = i * 2.39996, r = 26 + ((i * .618) % 1) * 36; const s = new T.Sprite(starMat); s.position.set(Math.cos(a) * r, -5 + (i % 7) * 1.2, Math.sin(a) * r + 4); s.scale.setScalar(.6 + (i % 4) * .25); root.add(s); stars.push(s); }
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let t = 0;

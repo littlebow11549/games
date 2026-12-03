@@ -31,3 +31,15 @@ test('the opt-in Atelier campus covers only the four intended school stages',asy
     assert.equal(rows[10][6],'S');
   }
 });
+
+test('Atelier wilds style is limited to 2-1 and 2-2 and leaves the maze tables untouched',async()=>{
+  const { ATELIER_STAGES, dressWildsAtelier, paintWildsFloor }=await import('../js/stage-art/wilds-atelier.js');
+  assert.deepEqual(Object.keys(ATELIER_STAGES),['2-1','2-2']);
+  assert.deepEqual(Object.keys(ATELIER_STAGES).map(id=>CONCEPT_STAGES[id].layout),['ring','pillars']);
+  assert.equal(typeof dressWildsAtelier,'function');
+  assert.equal(typeof paintWildsFloor,'function');
+  for(const [id,params] of Object.entries(ATELIER_STAGES)){
+    for(const key of ['layout','rows','spawn','collision','abilities','waves'])assert.equal(Object.hasOwn(params,key),false,id+':'+key);
+    assert.deepEqual([conceptRows(id)[1][6],conceptRows(id)[6][6],conceptRows(id)[10][6]],['E','B','S']);
+  }
+});

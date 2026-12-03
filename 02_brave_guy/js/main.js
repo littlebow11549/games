@@ -9,10 +9,12 @@ const sceneChoice = new URLSearchParams(location.search).get('scene');
 const SCENE_VARIANT = sceneChoice === 'old' ? 'old' : 'claude';
 const atelierDorm = sceneChoice === 'atelier' ? await import('./stage-art/dream-dorm-atelier.js?v=20261203atelier').catch(e=>{console.warn('Atelier dorm unavailable',e);return null;}) : null;
 const atelierCampus = sceneChoice === 'atelier' ? await import('./stage-art/campus-atelier.js?v=20261203campusatelier').catch(e=>{console.warn('Atelier campus unavailable',e);return null;}) : null;
+const wildsArt = sceneChoice === 'atelier' ? await import('./stage-art/wilds-atelier.js?v=20261203wildsatelier').catch(e=>{console.warn('Atelier wilds unavailable',e);return null;}) : null;
+const atelierWilds = wildsArt ? { CAMPUS_ATELIER:wildsArt.ATELIER_STAGES,dressCampusAtelier:wildsArt.dressWildsAtelier,dressIsland:wildsArt.dressWildsIsland,paintFloor:wildsArt.paintWildsFloor } : null;
 let dreamDorm=null,conceptStages=null;
 if (SCENE_VARIANT === 'claude') {
   const dormReady = import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));
-  const conceptReady = import('./stage-art/concept-stages.js?v=20261203campusatelier').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));
+  const conceptReady = import('./stage-art/concept-stages.js?v=20261203wildsatelier').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));
   // The opt-in preview must not render a different collision layout on cold first entry.
   if (sceneChoice === "atelier") await Promise.all([dormReady,conceptReady]);
 }
@@ -617,8 +619,8 @@ function startStage(index, character=null) {
   const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
   if(conceptPreview){
     maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
-    const campusCandidate = atelierCampus?.CAMPUS_ATELIER[st.id] ? {rows:maze.rows,atelier:atelierCampus} : {};
-    hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q(),...campusCandidate});
+    const edition = [atelierCampus,atelierWilds].find(a=>a?.CAMPUS_ATELIER[st.id]);
+    hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q(),...(edition?{rows:maze.rows,atelier:edition}:{})});
   } else if(stageArt&&st.id==='1-1') {
     maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
   } else if(stageArt?.STORY_DESIGN[st.id]) {
@@ -2986,7 +2988,7 @@ function updateCamera(dt) {
   if(stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
   if (camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
   if (atelierDorm && stage().id === '1-0') camera.position.addScaledVector(CAM_OFFSET,.23);
-  if (atelierCampus?.CAMPUS_ATELIER[stage().id]) camera.position.addScaledVector(CAM_OFFSET,.22);
+  if (atelierCampus?.CAMPUS_ATELIER[stage().id] || atelierWilds?.CAMPUS_ATELIER[stage().id]) camera.position.addScaledVector(CAM_OFFSET,.22);
   if (game.shake > 0) {
     game.shake = Math.max(0, game.shake - dt * 2.2);
     const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
