@@ -86,7 +86,7 @@ const PROPS = {
   clock(k, g, p) { k.cyl(.6, .6, .18, p.glow, 0, 2.6, 0, { parent: g, rx: Math.PI / 2, emissive: p.glow, ei: .4 }); k.box(.06, .4, .04, 0x3b2a2a, 0, 2.72, .1, { parent: g, line: 0 }); k.box(.3, .06, .04, 0x3b2a2a, .12, 2.6, .1, { parent: g, line: 0 }); },
   banner(k, g, p) { k.cyl(.05, .05, 1.8, p.metal, 0, 3.1, 0, { parent: g, rz: Math.PI / 2 }); k.box(1.2, 1.9, .08, p.accent, 0, 2.1, 0, { parent: g, r: .04 }); k.cyl(.2, .2, .04, p.trim, 0, 2.3, .06, { parent: g, rx: Math.PI / 2, seg: 5 }); },
   flagpole(k, g, p) { k.cyl(.08, .12, 5, p.metal, 0, 2.5, 0, { parent: g }); k.box(1.4, .9, .06, p.accent, .75, 4.4, 0, { parent: g, r: .03 }); k.ball(.15, p.metal, 0, 5.05, 0, { parent: g }); },
-  podium(k, g, p) { k.box(6, .5, 3.2, p.stone, 0, .25, 0, { parent: g }); k.box(5, .4, 2.6, p.stone, 0, .7, -.2, { parent: g }); k.box(1.4, 1.2, .9, p.wood, 0, 1.5, 0, { parent: g }); },
+  podium(k, g, p) { k.box(9, .45, 4, p.stone, 0, .22, 0, { parent: g }); k.box(8, .45, 3.3, p.stone, 0, .65, -.25, { parent: g }); k.box(7, .45, 2.6, p.stone, 0, 1.1, -.5, { parent: g }); k.box(1.6, 1.3, 1, p.wood, 0, 1.95, -.4, { parent: g }); k.box(1.8, .14, 1.2, p.trim, 0, 2.65, -.4, { parent: g, r: .05 }); k.cyl(.12, .12, .5, p.metal, .3, 2.9, -.6, { parent: g }); },
   desk(k, g, p) { k.box(2.4, .16, 1.2, p.wood, 0, 1.2, 0, { parent: g }); for (const [x, z] of [[-1, -.45], [1, -.45], [-1, .45], [1, .45]]) k.box(.14, 1.2, .14, p.wood, x, .6, z, { parent: g }); k.box(.9, .6, .08, 0x2f3340, -.3, 1.62, -.3, { parent: g }); k.box(.4, .3, .3, p.accent, .7, 1.45, 0, { parent: g }); },
   cubicle(k, g, p) { k.box(2.8, 1.6, .14, p.accent, 0, .8, -.9, { parent: g }); k.box(.14, 1.6, 1.8, p.accent, -1.33, .8, 0, { parent: g }); PROPS.desk(k, g, p); k.ball(.32, p.trim, .3, .9, .9, { parent: g, sy: 1.2 }); },
   cabinet(k, g, p) { for (let i = 0; i < 2; i++) { k.box(1, 2.2, .9, p.wood, (i - .5) * 1.05, 1.1, 0, { parent: g }); for (let j = 0; j < 3; j++) k.box(.5, .08, .06, p.metal, (i - .5) * 1.05, .5 + j * .65, .47, { parent: g, line: 0 }); } },
@@ -125,8 +125,22 @@ function northFeature(k, p, kind, x, z) {
   };
   const lit = (w, h, y = h / 2) => k.box(w * .8, h * .85, .08, p.glow, 0, y, .32, { parent: g, emissive: p.glow, ei: .75, line: 0 });
   switch (kind) {
-    case 'doors': arch(3.4, 4.2, p.trim); lit(2.4, 3.2, 1.7); k.box(1.2, 3.3, .12, p.wood, -.62, 1.65, .4, { parent: g }); k.box(1.2, 3.3, .12, p.wood, .62, 1.65, .4, { parent: g }); break;
-    case 'gate': for (const s of [-1, 1]) { k.box(1, 4.6, 1, p.stone, s * 2.6, 2.3, 0, { parent: g }); k.ball(.45, p.stone, s * 2.6, 4.9, 0, { parent: g }); } for (let i = -4; i <= 4; i++) k.cyl(.05, .05, 4, p.metal, i * .5, 2, .2, { parent: g, line: 0 }); k.box(4.4, .14, .14, p.metal, 0, 3.8, .2, { parent: g }); lit(4.2, 3.4, 1.8); break;
+    case 'doors': {
+      arch(3.8, 4.6, p.trim, .5); lit(2.6, 3.4, 1.8);
+      for (const s of [-1, 1]) { k.box(1.25, 3.4, .14, p.wood, s * .66, 1.7, .55, { parent: g, r: .05 }); for (let j = 0; j < 3; j++) k.box(.8, .7, .05, p.glow, s * .66, 1 + j * .95, .64, { parent: g, emissive: p.glow, ei: .5, line: 0 }); k.ball(.09, p.metal, s * .18, 1.7, .68, { parent: g }); }
+      k.box(4.4, .3, .9, p.trim, 0, .15, 1.1, { parent: g, r: .1 }); k.box(3.8, .25, .7, p.trim, 0, .4, 1, { parent: g, r: .1 });
+      k.cyl(.45, .45, .12, p.glow, 0, 4.25, .55, { parent: g, rx: Math.PI / 2, seg: 5, emissive: p.glow, ei: .4 });
+      break; }
+    case 'gate': {
+      for (const s of [-1, 1]) {
+        k.box(1.3, 5.2, 1.3, p.stone, s * 2.9, 2.6, 0, { parent: g, r: .1 }); k.box(1.6, .35, 1.6, p.trim, s * 2.9, 5.3, 0, { parent: g, r: .08 }); k.ball(.55, p.trim, s * 2.9, 5.9, 0, { parent: g });
+        k.box(.5, .7, .5, p.glow, s * 2.9, 3.6, .8, { parent: g, emissive: p.glow, ei: 1.4 }); k.cone(.4, .35, p.metal, s * 2.9, 4.1, .8, { parent: g, seg: 4 });
+      }
+      lit(4.4, 3.8, 2);
+      for (let i = -5; i <= 5; i++) { const h = 3.6 + Math.cos(i / 5 * Math.PI / 2) * 1.1; k.cyl(.06, .06, h, p.metal, i * .44, h / 2, .25, { parent: g, line: 0 }); k.cone(.1, .3, p.metal, i * .44, h + .12, .25, { parent: g, line: 0 }); }
+      for (const y of [1.1, 3.0]) k.box(4.8, .12, .12, p.metal, 0, y, .25, { parent: g, line: 0 });
+      k.put(k.ring(1.1, .07), p.metal, 0, 4.2, .25, { parent: g, line: 0, sy: .6 }); k.cyl(.35, .35, .1, p.trim, 0, 4.3, .3, { parent: g, rx: Math.PI / 2, seg: 5 });
+      break; }
     case 'torii': for (const s of [-1, 1]) k.cyl(.25, .3, 4, p.wood, s * 2, 2, 0, { parent: g }); k.box(5.6, .4, .5, p.roof, 0, 4.2, 0, { parent: g }); k.box(4.6, .25, .3, p.wood, 0, 3.5, 0, { parent: g }); lit(3.4, 3, 1.5); break;
     case 'elevator': k.box(3, 4, .4, p.metal, 0, 2, 0, { parent: g }); k.box(.06, 3.4, .1, p.glow, 0, 1.7, .25, { parent: g, emissive: p.glow, ei: 2, line: 0 }); break;
     case 'punchclock': arch(4, 5, p.stone, .8); k.cyl(1, 1, .3, p.accent, 0, 3.6, .6, { parent: g, rx: Math.PI / 2, emissive: p.accent, ei: .9 }); lit(2.6, 2.6, 1.3); break;
@@ -147,14 +161,18 @@ function northFeature(k, p, kind, x, z) {
 const BASE = { trim: 0xe8d6c0, wood: 0xb77a4c, metal: 0x8a8ea0, stone: 0xb6aaa0, leaf: 0x7fb46a, leaf2: 0x99c97b, glow: 0xffc067, fill: 0xd8d4ff, ground: 0x6a5a8a, key: 0xd2d6ff };
 const S = (o) => ({ ...BASE, ...o });
 export const CONCEPT_STAGES = Object.freeze({
-  '1-1': S({ name: 'corridor', floor: 'tiles', floor1: 0xdcae7c, floor2: 0xb88a5e, wall: 0xf1dcc0, rail: 0xc96a4e, post: 0xe5c7a2, accent: 0x9fbf9a, sky: 0xd8a47a, key: 0xffd8a8, fill: 0xf0dccc, ground: 0x8a6e58, north: 'doors', flower: 0xffffff,
-    props: [['locker', -15.2, -4, Math.PI / 2], ['locker', -15.2, 4, Math.PI / 2], ['locker', 15.2, -4, -Math.PI / 2], ['locker', 15.2, 3, -Math.PI / 2], ['clock', -15.6, 0, Math.PI / 2], ['clock', 15.6, -8, -Math.PI / 2], ['planter', -9, -14.6], ['planter', 9, -14.6], ['bush', -13, 16], ['pond', 13, 15.6], ['lamp', -15.4, -10], ['lamp', 15.4, -10]] }),
-  '1-2': S({ name: 'court', floor: 'court', floor1: 0x4f9a8a, floor2: 0x3f8476, wall: 0xc9b39a, rail: 0xb88a5c, post: 0xd8c2a4, accent: 0xe8873a, sky: 0x2d3b62, fill: 0xb8c8ff, ground: 0x34405e, key: 0xa8b8ff, north: 'gate', courtLines: true,
-    props: [['hoop', -15.4, 1, Math.PI / 2], ['hoop', 15.4, 1, -Math.PI / 2], ['bleacher', 0, 16.4, Math.PI], ['lamp', -14.6, -13], ['lamp', 14.6, 12], ['fence', -9, -15.6], ['fence', 9, -15.6], ['bench', 11, 15.8, Math.PI]] }),
-  '1-3': S({ name: 'discipline', floor: 'stone', floor1: 0x9aa0a8, floor2: 0x6f7480, wall: 0xa48270, rail: 0x7a5640, post: 0xb8b0a6, accent: 0xb5333a, sky: 0x8a8f9a, fill: 0xe6e8f0, ground: 0x6a6e78, key: 0xdde2ee, north: 'doors',
-    props: [['podium', 0, -12.2], ['flagpole', -3.6, -13.4], ['desk', 3.8, -12.6], ['planter', -15, -6], ['planter', -15, 0], ['planter', -15, 6], ['planter', 15, -6], ['planter', 15, 0], ['planter', 15, 6], ['banner', -15.8, -10, Math.PI / 2], ['banner', 15.8, -10, -Math.PI / 2]] }),
-  '1-4': S({ name: 'gate', floor: 'stone', floor1: 0x9e8aa6, floor2: 0x75657e, wall: 0xc8aab8, rail: 0x9a7a8a, post: 0xd4bcc6, accent: 0xc0392b, leaf: 0xc0563e, leaf2: 0xd97a4a, sky: 0x6e4f7e, fill: 0xf3d4e0, ground: 0x6a4e6e, key: 0xffc49a, glow: 0xffb062, north: 'gate',
-    props: [['house', 13.6, -12, -Math.PI / 2, .7], ['planter', -14, 14], ['globe', 14, 14], ['bush', -14.6, -12], ['bush', 15, 4], ['bush', -15, 6], ['lamp', -15.4, -14], ['lamp', 15.4, -14]] }),
+  '1-1': S({ name: 'corridor', floor: 'tiles', floor1: 0xdcae7c, floor2: 0xb88a5e, wall: 0xf1dcc0, rail: 0xc96a4e, post: 0xe5c7a2, accent: 0x9fbf9a, sky: 0xd8a47a, key: 0xffd8a8, fill: 0xf0dccc, ground: 0x8a6e58, north: 'doors', flower: 0xffffff, facade: { windows: true, lamps: true, roof: 0xc8644a, vines: true, windowGlow: 0xffd9a0 },
+    decals: [{ kind: 'dapple', color: 0x6a3a2a, alpha: .22, n: 14 }, { kind: 'leaves', n: 26, colors: [0xf2a7bf, 0xffffff, 0x9fbf9a] }],
+    props: [['planter', -4.6, -14.4], ['planter', 4.6, -14.4], ['clock', -10, -15.4], ['clock', 10, -15.4], ['locker', -12.4, -13.6, .5], ['pond', 11.6, -12.6], ['locker', -15.2, -2, Math.PI / 2], ['locker', -15.2, 6, Math.PI / 2], ['locker', 15.2, -1, -Math.PI / 2], ['locker', 15.2, 7, -Math.PI / 2], ['bush', -13, 16], ['bush', 13, 16], ['lamp', -15.4, 12], ['lamp', 15.4, 12]] }),
+  '1-2': S({ name: 'court', floor: 'court', floor1: 0x4f9a8a, floor2: 0x3f8476, wall: 0xc9b39a, rail: 0xb88a5c, post: 0xd8c2a4, accent: 0xe8873a, sky: 0x2d3b62, fill: 0xb8c8ff, ground: 0x34405e, key: 0xa8b8ff, north: 'gate', courtLines: true, facade: { vines: true },
+    decals: [{ kind: 'paint', color: 0xf6f0dc, key: 0x3f8476 }, { kind: 'dapple', color: 0xffd28a, alpha: .2, n: 6 }],
+    props: [['fence', -9.2, -15.4], ['fence', -4.6, -15.4], ['fence', 4.6, -15.4], ['fence', 9.2, -15.4], ['lamp', -12.6, -13.4], ['lamp', 12.6, -13.4], ['scoreboard', 10.4, -13.4], ['bench', -10, -13.4], ['hoop', -15.4, 1, Math.PI / 2], ['hoop', 15.4, 1, -Math.PI / 2], ['bleacher', 0, 16.4, Math.PI], ['ball', 12, 15], ['bench', 11, 15.8, Math.PI]] }),
+  '1-3': S({ name: 'discipline', floor: 'stone', floor1: 0x9aa0a8, floor2: 0x6f7480, wall: 0xa48270, rail: 0x7a5640, post: 0xb8b0a6, accent: 0xb5333a, sky: 0x8a8f9a, fill: 0xe6e8f0, ground: 0x6a6e78, key: 0xdde2ee, north: 'doors', flower: 0xf4f0e6, facade: { windows: true, lamps: true, banners: true, roof: 0x8a5a48, windowGlow: 0xffd28a },
+    decals: [{ kind: 'carpet', color: 0x9a2e34, edge: 0xd8b060 }],
+    props: [['podium', 0, -12.4], ['flagpole', -4.4, -13.6], ['desk', 4.6, -12.2], ['planter', -12.6, -13.2], ['planter', 12.6, -13.2], ['planter', -15, -4], ['planter', -15, 3], ['planter', -15, 10], ['planter', 15, -4], ['planter', 15, 3], ['planter', 15, 10], ['banner', -15.8, -9, Math.PI / 2], ['banner', 15.8, -9, -Math.PI / 2]] }),
+  '1-4': S({ name: 'gate', floor: 'stone', floor1: 0x9e8aa6, floor2: 0x75657e, wall: 0xc8aab8, rail: 0x9a7a8a, post: 0xd4bcc6, accent: 0xc0392b, leaf: 0xc0563e, leaf2: 0xd97a4a, sky: 0x6e4f7e, fill: 0xf3d4e0, ground: 0x6a4e6e, key: 0xffc49a, glow: 0xffb062, north: 'gate', facade: { vines: true },
+    decals: [{ kind: 'bars', color: 0x4a3458, alpha: .28 }, { kind: 'leaves', n: 40, colors: [0xc0563e, 0xd97a4a, 0xa83a32] }],
+    props: [['booth', 11.4, -12.6], ['bench', -10.6, -13.4], ['bush', -13.4, -13.6], ['bush', 14.4, -9], ['planter', -14, 14], ['globe', 14, 14], ['bush', 15, 4], ['bush', -15, 6], ['lamp', -15.4, 3], ['lamp', 15.4, 3]] }),
   '2-1': S({ name: 'forest', floor: 'grass', floor1: 0x4f7a4c, floor2: 0x3e6440, wall: 0x7a5a40, rail: 0x5c4230, post: 0x8a6a4a, accent: 0x9a7a52, wood2: 0xa88458, moss: 0x6a9a5a, leaf: 0x3f6e48, leaf2: 0x55885a, glow: 0xffd27a, sky: 0x1f3a3a, fill: 0x9fc0c0, ground: 0x223a30, key: 0xa8c8d8, north: 'trees',
     props: [['signpost', -14.4, -4, .3], ['signpost', 14.4, -9, -.4], ['signpost', 14.6, 6, -.2], ['rock', -14, -12], ['rock', 14, 13], ['mushroom', -12.6, -11], ['mushroom', 13, -3], ['mushroom', -14, 14], ['log', -11, 15.4], ['tree', -15.6, 4], ['tree', 15.6, 1]] }),
   '2-2': S({ name: 'village', floor: 'planks', floor1: 0x8f8aa8, floor2: 0x7d7896, wall: 0x9a96a8, rail: 0x6f6680, post: 0xb0aabc, accent: 0x8a5a9a, wood: 0x8a6a5a, roof: 0x6a6280, fire: 0xb048a8, glow: 0xffb45a, sky: 0x3a3a62, fill: 0xb8b8e8, ground: 0x3a3656, key: 0x9aa4e0, north: 'torii',
@@ -183,6 +201,9 @@ export const CONCEPT_STAGES = Object.freeze({
 PROPS.elevatorSide = (k, g, p) => { k.box(.4, 4, 3, p.metal, 0, 2, 0, { parent: g }); k.box(.1, 3.4, .06, 0xfff4dc, .25, 1.7, 0, { parent: g, emissive: 0xffe0a0, ei: 1, line: 0 }); };
 PROPS.longTable = (k, g, p) => { k.box(2.2, .2, 14, p.wood, 0, 1.1, 0, { parent: g }); for (let i = -1; i <= 1; i += 2) for (let z = -6; z <= 6; z += 3) k.box(.12, 1.1, .12, p.wood, i * .9, .55, z, { parent: g, line: 0 }); for (let z = -6; z <= 6; z += 1.5) { k.box(.8, .12, .8, 0xc8b8a0, 1.6, .7, z, { parent: g }); k.box(.12, .9, .8, 0xc8b8a0, 2, 1.15, z, { parent: g }); } };
 PROPS.column = (k, g, p) => { k.cyl(.55, .6, 4.2, p.wall, 0, 2.1, 0, { parent: g }); k.box(1.4, .3, 1.4, p.post, 0, 4.3, 0, { parent: g }); k.box(1.4, .3, 1.4, p.post, 0, .15, 0, { parent: g }); };
+PROPS.scoreboard = (k, g, p) => { for (const s of [-1, 1]) k.box(.2, 2.4, .2, p.metal, s * 1.2, 1.2, 0, { parent: g }); k.box(3, 1.6, .25, p.trim, 0, 3, 0, { parent: g, r: .2 }); k.box(2.5, 1.1, .08, 0x2f5a4c, 0, 3, .15, { parent: g, line: 0 }); k.cyl(.25, .25, .06, p.accent, 0, 3.95, 0, { parent: g, rx: Math.PI / 2 }); };
+PROPS.ball = (k, g, p) => { k.ball(.38, p.accent, 0, .38, 0, { parent: g }); k.box(.9, .5, .6, 0x6a8aa8, .9, .25, .2, { parent: g, r: .2 }); };
+PROPS.booth = (k, g, p) => { k.box(2.6, 2.6, 2.4, p.wall, 0, 1.3, 0, { parent: g, r: .15 }); k.box(1.4, 1, .06, p.glow, 0, 1.7, 1.22, { parent: g, emissive: p.glow, ei: 1.2, line: 0 }); k.cone(2.2, 1.2, p.roof || 0x6e5a8a, 0, 3.2, 0, { parent: g, seg: 4, ry: Math.PI / 4 }); };
 PROPS.bed = (k, g, p) => { k.box(2.6, .6, 4, p.wood, 0, .4, 0, { parent: g }); k.box(2.4, .4, 3.6, 0xd8c8ec, 0, .9, .1, { parent: g }); k.box(1.6, .35, .8, 0xfff0e0, 0, 1.2, -1.4, { parent: g }); };
 
 // ---------------------------------------------------------------- builder
@@ -243,6 +264,30 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
     }
   }
   northFeature(k, p, p.north, exit.x, exit.z - HALF + .3);
+  // North facade: the strip the portrait camera sees at the top of the screen from the start.
+  const northZ = wx(2) - HALF;
+  if (p.facade) {
+    const f = p.facade;
+    for (let i = -3; i <= 3; i++) {
+      if (i === 0) continue;
+      const x = i * CELL * .95;
+      if (f.windows) { k.box(1.7, 2, .1, f.windowGlow || p.glow, x, 2.3, northZ + .26, { emissive: f.windowGlow || p.glow, ei: .55, line: 0 }); k.box(2, .18, .3, p.trim, x, 1.25, northZ + .3, { r: .05 }); k.box(2, .18, .3, p.trim, x, 3.35, northZ + .3, { r: .05 }); k.box(.12, 2, .14, p.trim, x, 2.3, northZ + .32, { line: 0 }); }
+      if (f.lamps && Math.abs(i) === 1) { k.box(.35, .5, .35, p.glow, x * .82, 3.1, northZ + .55, { emissive: p.glow, ei: 1.3 }); k.box(.2, .5, .2, p.metal, x * .82, 3.6, northZ + .45, { line: 0 }); }
+      if (f.banners && Math.abs(i) === 2) PROPS.banner(k, k.group(x, northZ + .35), p);
+    }
+    if (f.roof) for (let i = 0; i < 16; i++) k.box(2.2, .28, 1.4, i % 2 ? f.roof : new T.Color(f.roof).multiplyScalar(.85).getHex(), -16.5 + i * 2.2, 3.95, northZ - .1, { rx: -.35, r: .06 });
+    if (f.vines) for (let i = 0; i < 14; i++) k.ball(.35 + (i % 3) * .1, i % 2 ? p.leaf : p.leaf2, -15 + i * 2.3, 3.75 + Math.sin(i) * .25, northZ + .35, { sy: .7 });
+  }
+  // Floor decals: cheap light and story layers on the always-visible central floor.
+  const decal = (color, alpha, w, d, x, z, a) => { const m = k.flat(new T.PlaneGeometry(w, d), keep(new T.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false })), x, .04, z, a); m.renderOrder = 1; return m; };
+  const blob = (color, alpha) => keep(new T.MeshBasicMaterial({ map: keep(tex(T, 64, (g, s) => glow(g, s, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)'))), color, transparent: true, opacity: alpha, depthWrite: false }));
+  for (const d of p.decals || []) {
+    if (d.kind === 'leaves') for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 4 + ((i * .618) % 1) * 12; decal(d.colors[i % d.colors.length], .9, .55, .32, Math.cos(a) * r, 3 + Math.sin(a) * r * 1.1, a * 3); }
+    if (d.kind === 'dapple') { const m = blob(d.color, d.alpha); for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 3 + ((i * .618) % 1) * 13; const q = k.flat(new T.PlaneGeometry(2.6 + (i % 3), 1.8 + (i % 2)), m, Math.cos(a) * r, .041, 2 + Math.sin(a) * r * 1.1, a); q.renderOrder = 1; } }
+    if (d.kind === 'bars') for (let i = -6; i <= 6; i++) decal(d.color, d.alpha, .35, 22, i * 1.6, northZ + 12, i * .03);
+    if (d.kind === 'carpet') { decal(d.color, 1, 3.4, 26, 0, northZ + 15, 0); decal(d.edge, 1, .25, 26, -1.8, northZ + 15, 0); decal(d.edge, 1, .25, 26, 1.8, northZ + 15, 0); }
+    if (d.kind === 'paint') { const lm = keep(new T.MeshBasicMaterial({ color: d.color, transparent: true, opacity: .8 })); const cz = (wx(2) + wx(9)) / 2; for (const s of [-1, 1]) { k.flat(new T.PlaneGeometry(5.8, 7), keep(new T.MeshBasicMaterial({ color: d.key, transparent: true, opacity: .55 })), s * 13.2, .028, cz, Math.PI / 2); k.flat(new T.RingGeometry(1.7, 1.9, 32), lm, s * 10.3, .031, cz); } k.flat(new T.CircleGeometry(2.8, 32), keep(new T.MeshBasicMaterial({ color: d.key, transparent: true, opacity: .4 })), 0, .029, cz); }
+  }
 
   // Rim props.
   const blobMat = keep(new T.MeshBasicMaterial({ map: keep(tex(T, 128, (g, s) => glow(g, s, 'rgba(40,24,60,.55)', 'rgba(40,24,60,0)'))), transparent: true, depthWrite: false }));
