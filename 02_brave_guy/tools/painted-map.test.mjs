@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-for (const id of ['1-0', '1-1']) {
+for (const id of ['1-0', '1-1', '1-2', '1-3', '1-4', '3-3', '3-4', '3-6', '3-7', '4-1']) {
 const meta = JSON.parse(readFileSync(new URL(`../assets/runtime/stage-art/painted_${id}.json`, import.meta.url)));
 
 test(`painted ${id} collision rows are square, marked and fully connected`, () => {

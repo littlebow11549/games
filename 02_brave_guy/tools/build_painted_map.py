@@ -74,7 +74,44 @@ STAGE_10 = dict(
     waveRooms=['A', 'B'], bossRoom=None, outside=0x2e224e, fx='painted_1-1_fx.webp',
     gates=[{'axis': 'z', 'at': ROOM, 'from': 505, 'to': 760, 'side': 1, 'after': 0}],
 )
-STAGES = {'1-1': STAGE_11, '1-0': STAGE_10}
+
+# ---- Stages delivered as a straight south→north chain of square rooms (AR-004…AR-017).
+# Floor is found automatically from each room's cleared centre (see auto_floor); rooms overlap
+# by OVERLAP px and cross-fade so the seam reads as one floor. Wave k fights in room k; the gate
+# between room k and k+1 opens after wave k. Doors sit at x 500–754 (shared spec 2b).
+OVERLAP = 48
+def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=None):
+    n = len(rooms)
+    H = n * ROOM - (n - 1) * OVERLAP
+    ys = [(n - 1 - i) * (ROOM - OVERLAP) for i in range(n)]          # A at the bottom
+    tiles = [(rooms[i], 0, ys[i]) for i in reversed(range(n))]         # paste top first: lower rooms fade over
+    ids = [chr(65 + i) for i in range(n)]
+    rects = {k: [0, ys[i], ROOM, ys[i] + ROOM] for i, k in enumerate(ids)}
+    gates = [{'axis': 'z', 'at': (n - 1 - i) * (ROOM - OVERLAP) + OVERLAP // 2, 'from': 500, 'to': 754, 'side': 1, 'after': i}
+             for i in range(n - 1)]
+    top = 0
+    doors = {r: ([250] if i < n - 1 else []) + ([1000] if i > 0 else []) for i, r in enumerate(rooms)}
+    return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, overlap=OVERLAP, doors=doors,
+                exclude=list(exclude),
+                # door corridors across every seam: the outer band is darker than either room floor
+                force=list(force) + [(515, ys[i] - 300, 739, ys[i] + OVERLAP + 300) for i in range(n - 1)],
+                start=start or (627, H - 260), exit=(627, top + 330), boss=(627, top + 640),
+                filler=(rooms[0], (0, ROOM - 90, ROOM, ROOM)), holes=[],
+                rooms=rects, waveRooms=ids, bossRoom=ids[-1], gates=gates, fx=fx)
+
+FX = {k: f'painted_fx_{k}.webp' for k in ('dusk_leaves', 'forest', 'embers', 'paper', 'coins', 'rift')}
+STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
+    '1-2': chain('1-2', ['A_entry', 'B_practice', 'C_main'], 'painted_1-1_fx.webp'),
+    '1-3': chain('1-3', ['A_office', 'B_square', 'C_podium'], 'painted_1-1_fx.webp'),
+    '1-4': chain('1-4', ['A_arena'], FX['dusk_leaves'], tol=1.5),
+    # 3-0 waits for the AR-019 redraw (lit desk moves to the north side)
+    '3-3': chain('3-3', ['A_hallway', 'B_meeting'], FX['paper']),
+    '3-4': chain('3-4', ['A_stations', 'B_wall'], FX['paper']),
+    '3-6': chain('3-6', ['A_files', 'B_tollgate', 'C_vault'], FX['coins']),
+    '3-7': chain('3-7', ['A_corridor', 'B_border', 'C_hall'], FX['paper']),
+    '4-1': chain('4-1', ['A_core'], FX['rift']),
+}
+
 
 
 def floor_mask(img, hsv):
@@ -87,10 +124,30 @@ def floor_mask(img, hsv):
     return np.asarray(im) > 0
 
 
-def paste_tile(canvas, layer, img, x, y, name, SEAM=None, FEATHER=0):
+def auto_floor(img, tol=1.0, doors=()):
+    """Floor = pixels close to the room's cleared centre colour. Compared on a blurred copy (so
+    tile seams, court lines and carpet weave do not break it), chroma weighted over brightness
+    (so light pools still count as floor)."""
+    a = np.asarray(img.filter(ImageFilter.GaussianBlur(5))).astype(float)
+    # References: the cleared centre, plus the floor just inside each door (often under a lamp).
+    spots = [(450, 800)] + [(y - 60, y + 60) for y in doors]
+    lum = a.mean(2) + 1
+    m = np.zeros(lum.shape, bool)
+    for y0, y1 in spots:
+        x0, x1 = (450, 800) if y1 - y0 > 200 else (560, 694)
+        ref = np.median(a[y0:y1, x0:x1].reshape(-1, 3), axis=0); rl = ref.mean() + 1
+        chroma = np.abs(a / lum[..., None] - ref / rl).sum(2)
+        m |= (chroma < .16 * tol) & (np.abs(np.log(lum / rl)) < .45 * tol)
+    im = Image.fromarray((m * 255).astype('uint8'))
+    im = im.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9))
+    return np.asarray(im) > 0
+
+
+def paste_tile(canvas, layer, img, x, y, name, SEAM=None, FEATHER=0, OVL=0):
     """Paste with the D1/D2 seam (1-1): D2 keeps rows above SEAM, D1 rows below, feathered."""
     a = np.ones((img.height, img.width), dtype=float)
     rows = np.arange(img.height)[:, None] + y
+    if SEAM is None and OVL and y > 0: a *= np.clip((rows - y) / OVL, 0, 1)   # fade over the tile above
     if SEAM is None: pass
     elif name.startswith('D2'):
         a *= np.clip((SEAM + FEATHER - rows) / (2 * FEATHER), 0, 1)
@@ -107,7 +164,7 @@ def build(sid, preview=None):
     W, H = C['size']
     SRC = ROOT / 'assets/source/pic/scene' / C['src']
     P = f'brave_guy_{C["src"]}_'
-    seam = dict(SEAM=C.get('seam'), FEATHER=C.get('feather', 0))
+    seam = dict(SEAM=C.get('seam'), FEATHER=C.get('feather', 0), OVL=C.get('overlap', 0))
     comp = Image.new('RGB', (W, H), C['bg'])
     masks = {k: Image.new('L', (W, H), 0) for k in ('water', 'foliage', 'light')}
     floor = Image.new('L', (W, H), 0)
@@ -116,7 +173,7 @@ def build(sid, preview=None):
         paste_tile(comp, None, img, x, y, name, **seam)
         for k in masks:
             paste_tile(masks[k], None, Image.open(SRC / f'{P}{name}_mask_{k}.png').convert('L'), x, y, name, **seam)
-        f = Image.fromarray((floor_mask(img, C['hsv']) * 255).astype('uint8'))
+        f = Image.fromarray(((auto_floor(img, C['tol'], C['doors'].get(name, ())) if C.get('auto') else floor_mask(img, C['hsv'])) * 255).astype('uint8'))
         paste_tile(floor, None, f, x, y, name, **seam)
     fl = np.asarray(floor) > 127
     for x0, y0, x1, y1 in C['exclude']:
@@ -191,6 +248,8 @@ def build(sid, preview=None):
     packed.save(OUT / f'{out}_mask.png', optimize=True)
     if not C.get('fx'):
         Image.open(SRC / f'{P}fx_particles.png').save(OUT / f'{out}_fx.webp', quality=92, method=6)
+    elif C['fx'].startswith('painted_fx_') and not (OUT / C['fx']).exists():
+        Image.open(ROOT / 'assets/source/pic/scene/fx' / C['fx'].replace('painted_fx_', 'brave_guy_fx_').replace('.webp', '.png')).save(OUT / C['fx'], quality=92, method=6)
     meta = {
         'size': [W, H], 'pad': PAD, 'unitsPerPx': 1 / ppu, 'stretch': STRETCH, 'cell': CELL,
         'gridPx': [cx, cz], 'rows': lines,
@@ -198,6 +257,9 @@ def build(sid, preview=None):
         # wave `after` is cleared. side = which side of the line the gate keeps you on (+1 = +axis).
         'rooms': C['rooms'], 'waveRooms': C['waveRooms'], 'bossRoom': C['bossRoom'], 'gates': C['gates'],
     }
+    if C.get('auto') and C.get('outside') is None:   # far background = average colour of the canvas edge
+        e = np.asarray(comp)[:PAD // 2].reshape(-1, 3).mean(0)
+        meta['outside'] = int(e[0]) << 16 | int(e[1]) << 8 | int(e[2])
     for k in ('fx', 'outside'):
         if C.get(k) is not None: meta[k] = C[k]
     (OUT / f'{out}.json').write_text(json.dumps(meta, ensure_ascii=False))

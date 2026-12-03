@@ -4,7 +4,7 @@
 // Motion layers: foliage sway + travelling gusts, water ripple/flow, lamp breathing (mask driven),
 // plus falling petals/leaves and wind streaks during gusts.
 const base = new URL('../../assets/runtime/stage-art/', import.meta.url);
-const IDS = ['1-0', '1-1'];
+const IDS = ['1-0', '1-1', '1-2', '1-3', '1-4', '3-3', '3-4', '3-6', '3-7', '4-1'];
 const METAS = Object.fromEntries(await Promise.all(IDS.map(id =>
   fetch(new URL(`painted_${id}.json`, base)).then(r => r.ok ? r.json() : null).catch(() => null).then(m => [id, m]))));
 
