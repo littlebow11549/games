@@ -1,6 +1,6 @@
 # AR-004｜勇氣超人 1-2「籃球場」手繪地圖
 
-- 狀態：**待製作**
+- 狀態：**已交付待檢查**
 - 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
 - 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene03_1-2_court_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_1-2/`
@@ -34,3 +34,26 @@ Lighting: cool night ambient, two warm floodlights casting pools of light on the
 ## 交付
 - 3 張底圖 ＋ 9 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_1-2/`，推到 `claude/fervent-ride-4h0vjm`。
 - 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
+
+
+## 交付紀錄｜2026-12-03
+
+| 檔名 | 實際尺寸 |
+|---|---|
+| `brave_guy_map_1-2_A_entry.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_A_entry_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_A_entry_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_A_entry_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_B_practice.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_B_practice_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_B_practice_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_B_practice_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_C_main.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_C_main_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_C_main_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_1-2_C_main_mask_water.png` | 1254 × 1254 |
+
+- 用籃球場概念圖取夜色、材質與配色，沿用 1-1 高角度俯視畫法。三張底圖各自直接生成，未縮放、未拼貼，地面不含任何文字、數字、UI 或人物。
+- A 看台靠牆，兩排器材與長椅分出三條路；B 在兩座可移動籃框之間留出可繞行的器材路線，右下有發光籃球凹位；C 只有球場線，中央無障礙，雙側籃框、四角暖色探照燈及北側空白計分板。
+- 3 張遮罩／房，與底圖同尺寸，只有 0／255 且不重疊。目視疊圖：樹冠、花叢和藤蔓對 foliage；燈及 B 右下獎勵球對 light；無水，water 全黑。飄落花瓣沿用 1-1。
+- 門口在原生畫布邊約為 A 北 x=504–749、B 北 x=523–727、B 南 x=526–725、C 南 x=502–754。以各口共同淨寬置中對接；B 右下凹位的碰撞入口須現場驗證，C 布置不得侵入主球場中央。此批只交美術，未接 H5 或測實機。
