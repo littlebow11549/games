@@ -80,7 +80,7 @@ STAGE_10 = dict(
 # by OVERLAP px and cross-fade so the seam reads as one floor. Wave k fights in room k; the gate
 # between room k and k+1 opens after wave k. Doors sit at x 500–754 (shared spec 2b).
 OVERLAP = 48
-def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=None, dark=-.15, refs=None):
+def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=None, dark=-.15, refs=None, smooth_open=True):
     n = len(rooms)
     H = n * ROOM - (n - 1) * OVERLAP
     ys = [(n - 1 - i) * (ROOM - OVERLAP) for i in range(n)]          # A at the bottom
@@ -91,7 +91,7 @@ def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=
              for i in range(n - 1)]
     top = 0
     doors = {r: ([250] if i < n - 1 else []) + ([1000] if i > 0 else []) for i, r in enumerate(rooms)}
-    return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, dark=dark, refs=refs or {}, overlap=OVERLAP, doors=doors,
+    return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, dark=dark, refs=refs or {}, smooth_open=smooth_open, overlap=OVERLAP, doors=doors,
                 # outer walls: every chain room keeps its side walls within ~150 px of the edges
                 exclude=list(exclude) + [(0, 0, 115, H), (1140, 0, ROOM, H), (0, 0, ROOM, 85), (0, H - 75, ROOM, H)],
                 # door corridors across the outer band between rooms only (never deep into a room: props stand there)
@@ -117,7 +117,7 @@ STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
     '3-1': chain('3-1', ['A_entry', 'B_hall', 'C_clock'], FX['paper']),
     '3-2': chain('3-2', ['A_cubicles', 'B_pantry', 'C_floor'], FX['paper']),
     '3-5': chain('3-5', ['A_terrace', 'B_office'], FX['paper']),
-    '3-3': chain('3-3', ['A_hallway', 'B_meeting'], FX['paper']),
+    '3-3': chain('3-3', ['A_hallway', 'B_meeting'], FX['paper'], smooth_open=False),   # whiteboards read as smooth floor
     '3-4': chain('3-4', ['A_stations', 'B_wall'], FX['paper']),
     '3-6': chain('3-6', ['A_files', 'B_tollgate', 'C_vault'], FX['coins']),
     '3-7': chain('3-7', ['A_corridor', 'B_border', 'C_hall'], FX['paper']),
@@ -222,6 +222,26 @@ def build(sid, preview=None):
         for r in range(rows):
             for c in range(cols):
                 if x0 <= (c + .5) * cx < x1 and y0 <= (r + .5) * cz < y1: grid[r, c] = True
+    # Chain rooms: open closed cells next to open ones whose art is smooth like floor (lamp pools,
+    # shaded wall bases), repeatedly. Never across the band outside the rooms between doors, never
+    # inside an exclude box, never on white props (whiteboards, screens).
+    if C.get('overlap') and C.get('auto') and C.get('smooth_open', True):
+        gimg = np.asarray(comp.convert('L').filter(ImageFilter.GaussianBlur(2))).astype(float)
+        grad = np.hypot(np.diff(gimg, axis=0, append=gimg[-1:]), np.diff(gimg, axis=1, append=gimg[:, -1:]))
+        rough = np.asarray(Image.fromarray(np.clip(grad * 20, 0, 255).astype('uint8')).filter(ImageFilter.BoxBlur(6))) / 20
+        seams = [g['at'] for g in C['gates']]
+        def floorish(r, c):
+            x0, y0, mx, my = int(c * cx), int(r * cz), (c + .5) * cx, (r + .5) * cz
+            if any(abs(my - at) < 150 for at in seams) and not 515 <= mx < 739: return False
+            if any(e[0] <= mx < e[2] and e[1] <= my < e[3] for e in C['exclude']): return False
+            blk = rough[y0:int(y0 + cz), x0:int(x0 + cx)]
+            return blk.size and np.mean(blk < 1.4) > .7 and gimg[y0:int(y0 + cz), x0:int(x0 + cx)].mean() < 215
+        for _ in range(6):
+            add = [(r, c) for r in range(rows) for c in range(cols) if not grid[r, c]
+                   and any(0 <= r + a2 < rows and 0 <= c + b2 < cols and grid[r + a2, c + b2] for a2, b2 in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                   and floorish(r, c)]
+            if not add: break
+            for q in add: grid[q] = True
     # keep the component connected to the start
     def cell_of(px, py): return int(py // cz), int(px // cx)
     start, exitc, boss = cell_of(*C['start']), cell_of(*C['exit']), cell_of(*C['boss'])
@@ -309,6 +329,21 @@ def build(sid, preview=None):
             d.rectangle([c * cx, r * cz, (c + 1) * cx, (r + 1) * cz], fill=col)
         ov.alpha_composite(lay)
         ov.convert('RGB').resize((W // 3, H // 3)).save(preview)
+        # Suspects: closed cells next to open ones whose art is smooth like floor (QA aid only).
+        g = np.asarray(comp.convert('L').filter(ImageFilter.GaussianBlur(2))).astype(float)
+        grad = np.hypot(np.diff(g, axis=0, append=g[-1:]), np.diff(g, axis=1, append=g[:, -1:]))
+        rough = np.asarray(Image.fromarray(np.clip(grad * 20, 0, 255).astype('uint8')).filter(ImageFilter.BoxBlur(6))) / 20
+        sus = []
+        for r in range(rows):
+            for c in range(cols):
+                if (r, c) in seen or not any((r + a2, c + b2) in seen for a2, b2 in ((1, 0), (-1, 0), (0, 1), (0, -1))): continue
+                x0, y0 = int(c * cx), int(r * cz)
+                if x0 + cx / 2 < 115 or x0 + cx / 2 > 1140 or y0 + cz / 2 < 85 or y0 + cz / 2 > H - 75: continue
+                if np.mean(rough[y0:int(y0 + cz), x0:int(x0 + cx)] < 1.4) > .7: sus.append((r, c))
+        so = ov.copy(); d2 = ImageDraw.Draw(so)
+        for r, c in sus: d2.rectangle([c * cx + 3, r * cz + 3, (c + 1) * cx - 4, (r + 1) * cz - 4], outline=(255, 30, 30), width=6)
+        so.convert('RGB').resize((W // 2, H // 2)).save(preview.replace('.png', '_sus.png'))
+        print(sid, 'suspects', len(sus))
 
 
 def main():

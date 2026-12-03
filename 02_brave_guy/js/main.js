@@ -7,9 +7,9 @@ let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk3').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261203walk').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261203walk4').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
@@ -344,7 +344,7 @@ let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
 function clampArena(p, margin = 0) {
   if (maze) maze.collide(p, Math.max(0.3, margin));
-  hallArt?.progress?.clamp(p, Math.max(0.3, margin)); // painted maps: red gates until the room's wave is cleared
+  if (!game.walkTest) hallArt?.progress?.clamp(p, Math.max(0.3, margin)); // painted maps: red gates until the room's wave is cleared
   const r = Math.hypot(p.x, p.z), max = (maze?.arenaRadius ?? ARENA_RADIUS) - margin;
   if (r > max) { p.x *= max / r; p.z *= max / r; }
 }
@@ -559,6 +559,7 @@ function prepareStageModel(kind) {
   return task;
 }
 function startStage(index, character=null) {
+  game.walkTest=false;
   if(((save.rounds||0)>=3||save.secretCharacters.length>0)&&character===null){
     if(rosterPicker.open)return;
     const wasPaused=game.paused;game.paused=true;audio.stopLoops();input.takeActions();input.held.clear();input.resetMovement();
@@ -1210,7 +1211,7 @@ function feedDesperation(dt) {
 }
 
 function feedQueue(dt) {
-  if (!game.queue.length) return;
+  if (!game.queue.length || game.walkTest) return; // QA walk test: no spawns, waves never end
   game.queueT -= dt;
   if (game.queueT > 0) return;
   game.queueT = 0.04;
@@ -2056,7 +2057,7 @@ function updateHazards(dt) {
 const ambushLimit = () => godMode() ? Math.min(1, D().bearMax) : D().bearMax;
 const ambushGap = () => rand(...D().bearGap) * (godMode() ? 2 : 1);
 function updateAmbush(dt) {
-  if (!game.rules.junxiong) return;
+  if (!game.rules.junxiong || game.walkTest) return;
   if (!ambush) {
     if ((game.ambushes || 0) >= ambushLimit()) return;
     let pos;
@@ -2800,7 +2801,7 @@ function update(dt) {
     clearStage();
     return;
   }
-  if (game.phase === 'playing' && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
+  if (game.phase === 'playing' && !game.walkTest && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
     const st = stage(), prog = hallArt?.progress;
     game.waveTimer -= dt;
     if (game.waveTimer > 0) return;
@@ -3423,9 +3424,10 @@ if (DEV_ALL) {
     deadEnds: () => deadEnds?.pockets.map(p => ({ x: +p.x.toFixed(2), z: +p.z.toFixed(2), used: p.used })) ?? null,
     ambushInfo: () => ambush ? { x: +ambush.pos.x.toFixed(2), z: +ambush.pos.z.toFixed(2), done: ambush.done } : null,
     clearWave: () => { game.queue = []; clearField(); return game.wave; },
+    walkTest: () => { game.walkTest = true; clearField(); return true; }, // QA: walk the map with gates open and no enemies
     warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
-    hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
+    hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, wx: hero.pos.x, wz: hero.pos.z, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });
 }
