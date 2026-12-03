@@ -5,9 +5,17 @@ import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
-const SCENE_VARIANT=new URLSearchParams(location.search).get('scene')==='old'?'old':'claude';
+const sceneChoice = new URLSearchParams(location.search).get('scene');
+const SCENE_VARIANT = sceneChoice === 'old' ? 'old' : 'claude';
+const atelierDorm = sceneChoice === 'atelier' ? await import('./stage-art/dream-dorm-atelier.js?v=20261203atelier').catch(e=>{console.warn('Atelier dorm unavailable',e);return null;}) : null;
+const atelierCampus = sceneChoice === 'atelier' ? await import('./stage-art/campus-atelier.js?v=20261203campusatelier').catch(e=>{console.warn('Atelier campus unavailable',e);return null;}) : null;
 let dreamDorm=null,conceptStages=null;
-if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
+if (SCENE_VARIANT === 'claude') {
+  const dormReady = import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));
+  const conceptReady = import('./stage-art/concept-stages.js?v=20261203campusatelier').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));
+  // The opt-in preview must not render a different collision layout on cold first entry.
+  if (sceneChoice === "atelier") await Promise.all([dormReady,conceptReady]);
+}
 const stageArtReady=import('./stage-art/catalog.js?v=20261202dedupe').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
@@ -609,13 +617,14 @@ function startStage(index, character=null) {
   const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
   if(conceptPreview){
     maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
-    hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q()});
+    const campusCandidate = atelierCampus?.CAMPUS_ATELIER[st.id] ? {rows:maze.rows,atelier:atelierCampus} : {};
+    hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q(),...campusCandidate});
   } else if(stageArt&&st.id==='1-1') {
     maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
   } else if(stageArt?.STORY_DESIGN[st.id]) {
     const dreamPreview=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm;
     maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, dreamPreview?dreamDorm.DREAM_ROWS:pack.STORY_QUALITY[st.id].rows);scene.add(maze.group);
-    hallArt=dreamPreview?dreamDorm.dressDreamDorm(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows}):pack.dressStoryQuality(THREE,scene,stageArt.STORY_DESIGN[st.id],maze,sun,Q(),camera,hero);
+    hallArt=dreamPreview?(atelierDorm?.dressAtelierDorm??dreamDorm.dressDreamDorm)(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows}):pack.dressStoryQuality(THREE,scene,stageArt.STORY_DESIGN[st.id],maze,sun,Q(),camera,hero);
   } else buildMaze(st);
 
   if (!conceptPreview && stageArt && st.id === '1-1' && maze) {
@@ -2976,6 +2985,8 @@ function updateCamera(dt) {
   camera.position.copy(camTarget).add(CAM_OFFSET);
   if(stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
   if (camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
+  if (atelierDorm && stage().id === '1-0') camera.position.addScaledVector(CAM_OFFSET,.23);
+  if (atelierCampus?.CAMPUS_ATELIER[stage().id]) camera.position.addScaledVector(CAM_OFFSET,.22);
   if (game.shake > 0) {
     game.shake = Math.max(0, game.shake - dt * 2.2);
     const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;

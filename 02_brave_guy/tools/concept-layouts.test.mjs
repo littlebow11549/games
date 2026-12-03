@@ -16,3 +16,18 @@ test('concept maze layouts are fully connected with start, exit and boss',()=>{
 test('every concept stage uses a defined maze layout',()=>{
   for(const id of Object.keys(CONCEPT_STAGES))assert.equal(conceptRows(id),CONCEPT_LAYOUTS[CONCEPT_STAGES[id].layout],id);
 });
+
+test('the opt-in Atelier campus covers only the four intended school stages',async()=>{
+  const { CAMPUS_ATELIER, dressCampusAtelier } = await import('../js/stage-art/campus-atelier.js');
+  assert.equal(typeof dressCampusAtelier, 'function');
+  assert.deepEqual(Object.keys(CAMPUS_ATELIER), ['1-1','1-2','1-3','1-4']);
+  assert.deepEqual(Object.values(CAMPUS_ATELIER).map(o=>o.type),['corridor','court','discipline','gate']);
+  for(const [id,profile] of Object.entries(CAMPUS_ATELIER)){
+    for(const key of ['layout','rows','spawn','collision','abilities','waves'])assert.equal(Object.hasOwn(profile,key),false,id+':'+key);
+    const rows=conceptRows(id);
+    assert.equal(rows.length,13);
+    assert.equal(rows[1][6],'E');
+    assert.equal(rows[6][6],'B');
+    assert.equal(rows[10][6],'S');
+  }
+});

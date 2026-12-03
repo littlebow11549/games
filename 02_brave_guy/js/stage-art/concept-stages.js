@@ -50,13 +50,13 @@ const FLOORS = {
 };
 
 // ---------------------------------------------------------------- kit
-function makeKit(T, root, quality) {
+function makeKit(T, root, quality, physical) {
   const owned = [];
   const keep = x => (owned.push(x), x);
   const mats = new Map();
-  const toon = (color, extra) => { const k = color + JSON.stringify(extra || {}); if (!mats.has(k)) mats.set(k, keep(new T.MeshToonMaterial({ color, ...(extra || {}) }))); return mats.get(k); };
+  const toon = (color, extra) => { const k = color + JSON.stringify(extra || {}); if (!mats.has(k)) mats.set(k, keep(physical ? new T.MeshStandardMaterial({ color, roughness: .79, ...(extra || {}) }) : new T.MeshToonMaterial({ color, ...(extra || {}) }))); return mats.get(k); };
   const ink = keep(new T.MeshBasicMaterial({ color: INK, side: T.BackSide }));
-  const shadows = !!quality.shadows, outlines = quality.shadows !== false;
+  const shadows = !!quality.shadows, outlines = !physical && quality.shadows !== false;
   const put = (geo, color, x, y, z, { ry = 0, rx = 0, rz = 0, parent = root, line = .04, emissive, ei = 1.2, sx = 1, sy = 1, sz = 1 } = {}) => {
     const g = new T.Group(); g.position.set(x, y, z); g.rotation.set(rx, ry, rz); g.scale.set(sx, sy, sz); parent.add(g);
     const m = new T.Mesh(keep(geo), emissive ? toon(color, { emissive, emissiveIntensity: ei }) : toon(color)); m.castShadow = shadows; m.receiveShadow = true; g.add(m);
@@ -230,19 +230,30 @@ PROPS.cooler = (k, g, p) => { k.box(.8, 1.2, .8, 0xf0f0f0, 0, .6, 0, { parent: g
 PROPS.bed = (k, g, p) => { k.box(2.6, .6, 4, p.wood, 0, .4, 0, { parent: g }); k.box(2.4, .4, 3.6, 0xd8c8ec, 0, .9, .1, { parent: g }); k.box(1.6, .35, .8, 0xfff0e0, 0, 1.2, -1.4, { parent: g }); };
 
 // ---------------------------------------------------------------- builder
-export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows = CONCEPT_ROWS }) {
-  const p = CONCEPT_STAGES[id];
-  const root = new T.Group(); root.name = `Concept stage | ${id} ${p.name}`;
+export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows = CONCEPT_ROWS, atelier = null }) {
+  const campus = atelier?.CAMPUS_ATELIER[id];
+  const p = campus ? { ...CONCEPT_STAGES[id], ...campus } : CONCEPT_STAGES[id];
+  const root = new T.Group(); root.name = `${campus ? "Atelier campus" : "Concept stage"} | ${id} ${p.name}`;
   scene.add(root);
-  const k = makeKit(T, root, quality); k.T = T;
+  const k = makeKit(T, root, quality, Boolean(campus)); k.T = T;
   k.ring = (r, t) => new T.TorusGeometry(r, t, 8, 20);
   const { keep } = k;
 
   const bg = new T.Color(p.sky);
-  scene.background = bg; scene.fog = new T.Fog(bg, 42, 100);
+  scene.background = campus ? keep(tex(T,256,(g,n)=>{
+    const sky=["#5f587a","#27314e","#51586d","#543b65"][Number(id.slice(-1))-1];
+    const grad=g.createLinearGradient(0,0,n*.15,n);
+    grad.addColorStop(0,sky);grad.addColorStop(.56,hex(p.sky));grad.addColorStop(1,shade(p.sky,.87));
+    g.fillStyle=grad;g.fillRect(0,0,n,n);
+    const sheen=g.createRadialGradient(n*.61,n*.46,0,n*.61,n*.46,n*.61);
+    sheen.addColorStop(0,id==="1-2"?'#b2b5f223':'#ffdbab38');sheen.addColorStop(1,'#fff0');
+    g.fillStyle=sheen;g.fillRect(0,0,n,n);
+  })) : bg;
+  const atmosphereRange = campus ? ({"1-1":[75,168],"1-2":[72,152],"1-3":[68,158],"1-4":[72,163]}[id]) : [42,100];
+  scene.fog = new T.Fog(bg, ...atmosphereRange);
   const hemi = sun.parent?.children.find(o => o.isHemisphereLight);
-  if (hemi) { hemi.color.set(p.fill); hemi.groundColor.set(p.ground); hemi.intensity = p.dim ? .55 : .72; }
-  sun.color.set(p.key); sun.intensity = p.dim ? .45 : .95;
+  if (hemi) { hemi.color.set(p.fill); hemi.groundColor.set(p.ground); hemi.intensity = campus ? 1.45 : p.dim ? .55 : .72; }
+  sun.color.set(p.key); sun.intensity = campus ? (id === "1-2" ? .87 : 1.30) : p.dim ? .45 : .95;
   const hidden = [];
   sun.parent?.children.forEach(o => { if (!o.isLight && o.visible) { o.visible = false; hidden.push(o); } });
 
@@ -257,7 +268,8 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
     && [...Array(N).keys()].some(i => i < r && room(c, i)) && [...Array(N).keys()].some(i => i > r && room(c, i));
 
   // Floor.
-  const floorMat = keep(new T.MeshToonMaterial({ map: keep(tex(T, 256, (g, s) => FLOORS[p.floor](g, s, p.floor1, p.floor2))) }));
+  const floorMap = keep(tex(T, 256, (g, s) => FLOORS[p.floor](g, s, p.floor1, p.floor2)));
+  const floorMat = keep(campus ? new T.MeshStandardMaterial({ map: floorMap, roughness:.86 }) : new T.MeshToonMaterial({ map: floorMap }));
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
     if (!room(c, r) && !interior(c, r)) continue;
     const tile = k.flat(new T.PlaneGeometry(CELL, CELL), floorMat, wx(c), .012, wx(r));
@@ -292,7 +304,9 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
       post(dc ? x : x - HALF, dc ? z - HALF : z, h + .2); post(dc ? x : x + HALF, dc ? z + HALF : z, h + .2);
     }
   }
-  northFeature(k, p, p.north, exit.x, exit.z - HALF + .3);
+  let updateCampus;
+  if (campus) updateCampus = atelier.dressCampusAtelier({ id,k,root,exit,settings:p });
+  else northFeature(k, p, p.north, exit.x, exit.z - HALF + .3);
   // Maze islands: themed caps on interior blocks (their low walls come from the loop above).
   const island = ISLANDS[p.island] || ISLANDS.hedge;
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
@@ -303,7 +317,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   }
   // North facade: the strip the portrait camera sees at the top of the screen from the start.
   const northZ = wx(2) - HALF;
-  if (p.facade) {
+  if (p.facade && !campus) {
     const f = p.facade;
     for (let i = -4; i <= 4; i++) {
       if (i === 0) continue;
@@ -319,6 +333,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   const decal = (color, alpha, w, d, x, z, a) => { x *= F; z = (z - 2.3) * F + 2.3; const m = k.flat(new T.PlaneGeometry(w, d), keep(new T.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false })), x, .04, z, a); m.renderOrder = 1; return m; };
   const blob = (color, alpha) => keep(new T.MeshBasicMaterial({ map: keep(tex(T, 64, (g, s) => glow(g, s, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)'))), color, transparent: true, opacity: alpha, depthWrite: false }));
   for (const d of p.decals || []) {
+    if (campus && (d.kind === "dapple" || d.kind === "bars" || (id === "1-3" && d.kind === "carpet"))) continue;
     if (d.kind === 'leaves') for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 4 + ((i * .618) % 1) * 12; decal(d.colors[i % d.colors.length], .9, .55, .32, Math.cos(a) * r, 3 + Math.sin(a) * r * 1.1, a * 3); }
     if (d.kind === 'dapple') { const m = blob(d.color, d.alpha); for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 3 + ((i * .618) % 1) * 13; const q = k.flat(new T.PlaneGeometry(2.6 + (i % 3), 1.8 + (i % 2)), m, Math.cos(a) * r * F, .041, 2 + Math.sin(a) * r * 1.1 * F, a); q.renderOrder = 1; } }
     if (d.kind === 'bars') for (let i = -6; i <= 6; i++) decal(d.color, d.alpha, .35, 22, i * 1.6, (northZ + 12 - 2.3) / F + 2.3, i * .03);
@@ -330,6 +345,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   // Rim props.
   const blobMat = keep(new T.MeshBasicMaterial({ map: keep(tex(T, 128, (g, s) => glow(g, s, 'rgba(40,24,60,.55)', 'rgba(40,24,60,0)'))), transparent: true, depthWrite: false }));
   for (const [kind, x0, z0, ry = 0, s = 1] of p.props) {
+    if (campus?.omit.includes(kind)) continue;
     const x = x0 * F, z = (z0 - 2.3) * F + 2.3;
     if (!room(cellOf(x), cellOf(z)) && !interior(cellOf(x), cellOf(z)) ) continue;
     if (interior(cellOf(x), cellOf(z))) continue;
@@ -361,13 +377,13 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   // Void: soft stars.
   const starMat = keep(new T.SpriteMaterial({ map: keep(tex(T, 64, (g, s) => { glow(g, s, 'rgba(255,255,255,.5)', 'rgba(255,255,255,0)'); g.fillStyle = '#fff'; g.beginPath(); g.arc(s / 2, s / 2, s * .12, 0, Math.PI * 2); g.fill(); })), transparent: true, depthWrite: false, fog: false }));
   const stars = [];
-  for (let i = 0; i < 50; i++) { const a = i * 2.39996, r = 26 + ((i * .618) % 1) * 36; const s = new T.Sprite(starMat); s.position.set(Math.cos(a) * r, -5 + (i % 7) * 1.2, Math.sin(a) * r + 4); s.scale.setScalar(.6 + (i % 4) * .25); root.add(s); stars.push(s); }
+  for (let i = 0; i < (campus ? (id === "1-2" ? 18 : 0) : 50); i++) { const a = i * 2.39996, r = 26 + ((i * .618) % 1) * 36; const s = new T.Sprite(starMat); s.position.set(Math.cos(a) * r, -5 + (i % 7) * 1.2, Math.sin(a) * r + 4); s.scale.setScalar(.6 + (i % 4) * .25); root.add(s); stars.push(s); }
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let t = 0;
   return {
     group: root,
-    update(dt = 0) { if (calm) return; t += dt; for (let i = 0; i < stars.length; i += 3) stars[i].scale.setScalar(.6 + .25 * (i % 4) * (.8 + .2 * Math.sin(t * 2 + i))); },
+    update(dt = 0) { if (calm || !dt) return; t += dt; updateCampus?.(t); for (let i = 0; i < stars.length; i += 3) stars[i].scale.setScalar(.6 + .25 * (i % 4) * (.8 + .2 * Math.sin(t * 2 + i))); },
     dispose() { root.removeFromParent(); for (const o of k.owned) o.dispose?.(); for (const o of hidden) o.visible = true; },
   };
 }
