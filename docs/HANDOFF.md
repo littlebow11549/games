@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-03 AR-002 第三版：保留 A、B、C 原圖和粒子圖集，交付 D1／D2 手繪側廊與 15 張水／植被／燈光遮罩，待 Claude 檢查。[需求單與收圖連結](art-requests/2026-12-03_brave-guy_1-1-painted-map.md#第三版交付紀錄2026-12-03)。未接 H5 或正式地圖。
+
 
 - 2026-12-03 勇氣超人全場景升級：使用者指示「先把新地圖版本上正式」，新場景（1-0 專屬版、1-1～4-1 迷宮版 `js/stage-art/concept-stages.js`）曾改為正式預設，後依使用者「幫我把地圖改回修改前版本吧」改回：正式預設為舊地圖，新場景只在 `?scene=claude` 預覽。場景物件仍在持續優化，尚未逐關驗收。GPT 概念圖在 `02_brave_guy/assets/source/pic/scene/`。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)；給 GPT 的接手文件：[scene-gpt-handoff](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md)
 - 2026-12-03 GPT 美術需求單資料夾 [docs/art-requests/](art-requests/README.md)：AR-002 勇氣超人 1-1 手繪地圖第三版待 GPT 製作（底圖定為第一版試稿 A／B／C，第二版合成稿退回已移除；待補側廊兩張與水／植物／燈光遮罩）。1-1 手繪地圖試做（`?scene=painted`）只在分支 claude/sleepy-euler-4tka6l。

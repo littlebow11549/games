@@ -21,7 +21,7 @@
 | 編號 | 遊戲 | 內容 | 狀態 | 需求單 | 交付資料夾 |
 |---|---|---|---|---|---|
 | AR-001 | 勇氣超人 | 全 15 關場景概念圖 | 已交付，使用者已驗收 | [record57](../../02_brave_guy/assets/records/brave_guy_record57_scene_upgrade_brief.md) | `02_brave_guy/assets/source/pic/scene/` |
-| AR-002 | 勇氣超人 | 1-1 手繪地圖：側廊 2 張＋全部遮罩（底圖用第一版試稿） | **待製作（第三版）** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
+| AR-002 | 勇氣超人 | 1-1 手繪地圖：側廊 2 張＋全部遮罩（底圖用第一版試稿） | **已交付待檢查（第三版）** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
