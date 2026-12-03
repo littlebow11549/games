@@ -1,6 +1,6 @@
 # AR-002｜勇氣超人 1-1 手繪地圖（方案 A 試做）
 
-- 狀態：**待製作**
+- 狀態：**四張試稿已歸檔，規格尚未通過**
 - 附件（請先看）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene02_1-1_corridor_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_1-1/`
 - 接進遊戲後只在 `?scene=painted` 預覽，正式場景不動。
@@ -49,3 +49,8 @@
 - 存放：`02_brave_guy/assets/source/pic/scene/map_1-1/`，檔名照上表。交付方式照 [README](README.md)。
 - Claude 收到後會檢查：尺寸、無文字無角色、平行投影（兩側牆不收斂）、門口位置與寬度、4 張的光源和磚尺寸是否一致、地板中央是否淨空。檢查後在對話中逐張展示，待使用者驗收。
 - 接進遊戲的方式：每張依鏡頭仰角約 46° 補償拉長後鋪在地面；牆與大型物件的範圍描成碰撞區；房間之間依門口對齊。
+
+## 試稿交付紀錄（2026-12-03）
+
+- [四張原圖、規格自檢與接手步驟](../../02_brave_guy/assets/_alternate/ar-002-painted-map/README.md)。原生 1254×1254 PNG，四張全不透明。
+- 尚未達原生 2048×2048，地磚與門縫待校準。這一批未接遊戲，不是上表訂定的正式交付。
