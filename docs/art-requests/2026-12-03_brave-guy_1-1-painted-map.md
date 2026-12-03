@@ -1,6 +1,6 @@
 # AR-002｜勇氣超人 1-1 手繪地圖（方案 A 試做）
 
-- 狀態：**待製作（第三版）**——請直接看文末「第三版需求」，它可以單獨閱讀；前面的第一、二版內容只是歷史紀錄。
+- 狀態：**已交付待檢查（第三版）**。請直接看文末「第三版需求」與「第三版交付紀錄」；第一、二版只供追溯。
 - 附件（請先看）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene02_1-1_corridor_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_1-1/`
 - 接進遊戲後只在 `?scene=painted` 預覽，正式場景不動。
@@ -157,3 +157,21 @@ A、B、C 的物件、焦點、迷宮走道都照試稿，不必改動。
 - 共 17 張新檔：側廊 2 張，加上 5 張底圖各 3 張遮罩。
 - 在本文件最下方寫「第三版交付紀錄」：逐張檔名與實際尺寸；自我檢查遮罩有沒有對齊底圖（請附上自己疊圖看過的結果）、D1 和 D2 能不能上下接上；和需求不同的地方。
 - 把 `docs/art-requests/README.md` 清單的狀態改成「已交付待檢查（第三版）」。
+
+## 第三版交付紀錄（2026-12-03）
+
+- 17 張新 PNG：D1、D2 兩張全幅新生成的手繪風地圖，沒有剪貼舊圖或以程式畫牆／地磚；直接交原生 887×1774，沒有改尺寸。A、B、C 的第一版原圖與既有粒子圖集完全不改（逐檔 Git blob 校驗）。
+- 以下底圖前三張為既有檔；每格遮罩皆為本次新檔。底圖與三張遮罩同尺寸。
+
+| 底圖 | 實際尺寸 | 水流遮罩 | 植被遮罩 | 燈光遮罩 |
+|---|---|---|---|---|
+| [brave_guy_map_1-1_A_start.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start.png) | 1254×1254（既有） | [brave_guy_map_1-1_A_start_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start_mask_water.png) | [brave_guy_map_1-1_A_start_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start_mask_foliage.png) | [brave_guy_map_1-1_A_start_mask_light.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start_mask_light.png) |
+| [brave_guy_map_1-1_B_lockers.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers.png) | 1254×1254（既有） | [brave_guy_map_1-1_B_lockers_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers_mask_water.png) | [brave_guy_map_1-1_B_lockers_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers_mask_foliage.png) | [brave_guy_map_1-1_B_lockers_mask_light.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers_mask_light.png) |
+| [brave_guy_map_1-1_C_hall.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall.png) | 1254×1254（既有） | [brave_guy_map_1-1_C_hall_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall_mask_water.png) | [brave_guy_map_1-1_C_hall_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall_mask_foliage.png) | [brave_guy_map_1-1_C_hall_mask_light.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall_mask_light.png) |
+| [brave_guy_map_1-1_D1_corridor_low.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low.png) | 887×1774（新） | [brave_guy_map_1-1_D1_corridor_low_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low_mask_water.png) | [brave_guy_map_1-1_D1_corridor_low_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low_mask_foliage.png) | [brave_guy_map_1-1_D1_corridor_low_mask_light.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low_mask_light.png) |
+| [brave_guy_map_1-1_D2_corridor_high.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high.png) | 887×1774（新） | [brave_guy_map_1-1_D2_corridor_high_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high_mask_water.png) | [brave_guy_map_1-1_D2_corridor_high_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high_mask_foliage.png) | [brave_guy_map_1-1_D2_corridor_high_mask_light.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high_mask_light.png) |
+
+### 自檢與待接項目
+- 逐張確認 15 個遮罩都由實際底圖座標描繪，像素值只含 0／255，三層互不重疊。A 池面／瀑布有白色，其他 4 張水遮罩均全黑。逐張看過顏色疊圖：A 的水、綠籬與壁燈；B 的盆花與狹長壁燈；C 的拱門透光窗格、牆燈與藤蔓；D1、D2 的花木、窗格與燈罩。未把整面牆、路面或窗口光斑當燈光取樣區。
+- 側廊的原圖接縫自檢（未對底圖縮放、平移）：D1 北口約 x=309–569、D2 南口約 x=244–571，實際共同通路約 260 px。兩段往右開口，北上／南下能形成共同通路；D2 南口左邊較寬、中心約偏左 32 px，由 Claude 在場景中對位，不宣稱原圖已無縫。已在驗收對話附接縫截面及五張遮罩疊圖。
+- 監看動態時建議先試水流、植被與燈光三層，再試過門和碰撞。未接進 H5、未改遊戲程式或正式地圖，等待 Claude 檢查與使用者驗收。
