@@ -1,6 +1,6 @@
 # AR-012｜勇氣超人 3-3「會議室」手繪地圖
 
-- 狀態：**待製作**
+- 狀態：**已交付待檢查**
 - 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
 - 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene11_3-3_meeting_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_3-3/`
@@ -33,3 +33,24 @@ Lighting: cool ambient, a warm cone of projector light at the top as the only fo
 ## 交付
 - 2 張底圖 ＋ 6 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_3-3/`，推到 `claude/fervent-ride-4h0vjm`。
 - 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
+
+
+## 交付紀錄｜2026-12-03
+
+| 檔名 | 實際尺寸 |
+|---|---|
+| `brave_guy_map_3-3_A_hallway.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_A_hallway_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_A_hallway_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_A_hallway_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_B_meeting.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_B_meeting_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_B_meeting_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_3-3_B_meeting_mask_water.png` | 1254 × 1254 |
+
+- 兩張原生手繪式底圖，近正交高俯視，深冷藍灰人字紋地毯、胡桃木與銅色暖燈；畫法取 1-1、風格取 3-3 概念圖，未拼貼或縮放底圖。
+- A 僅北口，兩側木門／玻璃、可移動白板和堆椅引導出中間走廊；B 僅南口，左右雙列長會議桌、北側暖色無字投影幕，中央寬場不放任何物件。門邊連續地板接畫布：A 北約 x=41–58%，B 南約 x=40–60%；接縫與碰撞尚無實機測試。
+- 逐張 1254×1254。三種遮罩尺寸同底圖、純 0/255、互不重疊；目視疊圖核對盆栽、外圍樹葉與幕布，light 為屏幕及發光燈罩。無流動水面，water 全黑；紙屑沿用 AR-018。
+- A 走廊左上另有一張明亮的會議看板；它不改變孔位，B 主投影幕視覺尺寸更大。
+
+僅交付美術原檔，未改程式、未部署、未驗證 H5 實機。

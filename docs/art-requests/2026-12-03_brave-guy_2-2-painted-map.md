@@ -1,6 +1,6 @@
 # AR-008｜勇氣超人 2-2「夜晚的村落」手繪地圖
 
-- 狀態：**待製作**
+- 狀態：**已交付待檢查**
 - 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
 - 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene07_2-2_village_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_2-2/`
@@ -33,3 +33,21 @@ Lighting: cool night ambient, warm amber pools under every lantern, an ominous p
 ## 交付
 - 2 張底圖 ＋ 6 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_2-2/`，推到 `claude/fervent-ride-4h0vjm`。
 - 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
+
+
+## 交付紀錄｜2026-12-03
+
+| 檔名 | 實際尺寸 |
+|---|---|
+| `brave_guy_map_2-2_A_gate.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_A_gate_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_A_gate_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_A_gate_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_B_plaza.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_B_plaza_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_B_plaza_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_2-2_B_plaza_mask_water.png` | 1254 × 1254 |
+
+兩張新繪底圖個別以 ImageGen 按通過的 1-1 相機和村落概念圖製作，原生 1254×1254，未拼貼／縮放。A 北口單一、左井有清楚可辨藍色水面，木柵欄和沿邊道具分隔路線；B 南口單一、中央無障礙，北牆神社門確實關閉，兩側梅紫火盆偏洋紅，效果層可避免再加飽和度。A 北口畫布邊約 x=514–740；B 南口約 x=457–797，B 較寬；請以中央共同路幅對接。6 張遮罩逐像素尺寸一致，純 0/255、無重疊，已逐圖疊查；A 水井水面白、B 無水全黑；植物及局部攀爬藤／花叢分離，燈籠、窗格、火焰為光罩。仍須由 Claude 驗證遊戲內接縫與碰撞，未接 H5。
+
+僅交付美術原檔，未改程式、未部署、未驗證 H5 實機。
