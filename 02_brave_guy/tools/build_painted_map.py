@@ -110,6 +110,7 @@ STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
                  refs={'B_maze': [(100, 660, 170, 720), (1090, 690, 1135, 745)]},   # dirt paths around the roots
                  force=[(200, 1206 + 60, 1060, 1206 + 225),     # B: path along the north wall to both maze entries
                         (100, 1760, 180, 2080),                  # B: dirt lane west of the signpost
+                        (300, 1850, 560, 2000),                  # B: open the rock at the root tip (user: hollow it out)
                         (740, 1758, 1180, 1850), (1100, 1620, 1180, 2140), (740, 1758, 812, 2140)]),  # B: lanes round the mushroom alcove
     '2-2': chain('2-2', ['A_gate', 'B_plaza'], FX['embers']),
     '3-0': chain('3-0', ['A_office'], FX['paper'], start=(627, 880)),
