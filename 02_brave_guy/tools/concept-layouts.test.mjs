@@ -53,3 +53,17 @@ test('Atelier court opens the whole playing surface, with obstacles only along t
   assert.equal(conceptRows('1-2'),CONCEPT_LAYOUTS.ring);
   for(const id of Object.keys(CONCEPT_STAGES).filter(id=>id!=='1-2'))assert.equal(conceptRows(id,true),conceptRows(id));
 });
+
+test('Atelier office and core use nine distinct visual profiles without changing any maze rows',async()=>{
+  const {FINALE_ATELIER,dressFinaleAtelier,dressFinaleIsland,paintFinaleFloor}=await import('../js/stage-art/finale-atelier.js');
+  const ids=['3-0','3-1','3-2','3-3','3-4','3-5','3-6','3-7','4-1'];
+  assert.deepEqual(Object.keys(FINALE_ATELIER),ids);
+  assert.equal(new Set(Object.values(FINALE_ATELIER).map(p=>p.mode)).size,9);
+  for(const fn of [dressFinaleAtelier,dressFinaleIsland,paintFinaleFloor])assert.equal(typeof fn,'function');
+  for(const [id,p] of Object.entries(FINALE_ATELIER)){
+    assert.match(p.skyTop,/^#[a-f0-9]{6}$/i);
+    assert.ok(p.fogRange[0]<p.fogRange[1]);
+    for(const key of ['layout','rows','spawn','collision','abilities','waves'])assert.equal(Object.hasOwn(p,key),false,id+':'+key);
+    assert.equal(conceptRows(id,true),conceptRows(id));
+  }
+});

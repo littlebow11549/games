@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-03 Atelier 3-0～4-1：更新辦公室至最終核心共九關，預覽已涵蓋 16 關；[美術與交接](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md#11-atelier-辦公室章節與最終核心)，待驗收，未上正式。
+
 - 2026-12-03 Atelier 1-2 球場：中央全開、看台和繞路移至兩側；[驗證](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md#10-atelier-1-2-球場中央淨空)，待驗收，未上正式。
 
 - 2026-12-03 Atelier 2-1 黑森林與 2-2 夜晚村落：保留原迷宮／出生／出口，新增苔石樹根、月霧螢光、暖燈木屋、神社、石井及煙火。[規格與驗證](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md#9-atelier-黑森林與夜晚村落)，未上線。

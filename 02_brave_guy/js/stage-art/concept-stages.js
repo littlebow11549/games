@@ -259,7 +259,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
 
   const bg = new T.Color(p.sky);
   scene.background = campus ? keep(tex(T,256,(g,n)=>{
-    const sky=p.skyTop??["#5f587a","#27314e","#51586d","#543b65"][Number(id.slice(-1))-1];
+    const sky=p.skyTop??["#5f587a","#27314e","#51586d","#543b65"][Number(id.slice(-1))-1]??hex(p.sky);
     const grad=g.createLinearGradient(0,0,n*.15,n);
     grad.addColorStop(0,sky);grad.addColorStop(.56,hex(p.sky));grad.addColorStop(1,shade(p.sky,.87));
     g.fillStyle=grad;g.fillRect(0,0,n,n);
@@ -387,7 +387,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
   const decal = (color, alpha, w, d, x, z, a) => { x *= F; z = (z - 2.3) * F + 2.3; const m = k.flat(new T.PlaneGeometry(w, d), keep(new T.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false })), x, .04, z, a); m.renderOrder = 1; return m; };
   const blob = (color, alpha) => keep(new T.MeshBasicMaterial({ map: keep(tex(T, 64, (g, s) => glow(g, s, 'rgba(255,255,255,1)', 'rgba(255,255,255,0)'))), color, transparent: true, opacity: alpha, depthWrite: false }));
   for (const d of p.decals || []) {
-    if (clearCourt || campus && (d.kind === "dapple" || d.kind === "bars" || (id === "1-3" && d.kind === "carpet"))) continue;
+    if (clearCourt || p.replaceProps || campus && (d.kind === "dapple" || d.kind === "bars" || (id === "1-3" && d.kind === "carpet"))) continue;
     if (d.kind === 'leaves') for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 4 + ((i * .618) % 1) * 12; decal(d.colors[i % d.colors.length], .9, .55, .32, Math.cos(a) * r, 3 + Math.sin(a) * r * 1.1, a * 3); }
     if (d.kind === 'dapple') { const m = blob(d.color, d.alpha); for (let i = 0; i < d.n; i++) { const a = i * 2.39996, r = 3 + ((i * .618) % 1) * 13; const q = k.flat(new T.PlaneGeometry(2.6 + (i % 3), 1.8 + (i % 2)), m, Math.cos(a) * r * F, .041, 2 + Math.sin(a) * r * 1.1 * F, a); q.renderOrder = 1; } }
     if (d.kind === 'bars') for (let i = -6; i <= 6; i++) decal(d.color, d.alpha, .35, 22, i * 1.6, (northZ + 12 - 2.3) / F + 2.3, i * .03);
@@ -398,7 +398,7 @@ export function dressConceptStage(T, scene, { id, maze, sun, quality = {}, rows 
 
   // Rim props.
   const blobMat = keep(new T.MeshBasicMaterial({ map: keep(tex(T, 128, (g, s) => glow(g, s, 'rgba(40,24,60,.55)', 'rgba(40,24,60,0)'))), transparent: true, depthWrite: false }));
-  for (const [kind, x0, z0, ry = 0, s = 1] of (clearCourt ? [] : p.props)) {
+  for (const [kind, x0, z0, ry = 0, s = 1] of (clearCourt || p.replaceProps ? [] : p.props)) {
     if (campus?.omit.includes(kind)) continue;
     const x = x0 * F, z = (z0 - 2.3) * F + 2.3;
     if (!room(cellOf(x), cellOf(z)) && !interior(cellOf(x), cellOf(z)) ) continue;
