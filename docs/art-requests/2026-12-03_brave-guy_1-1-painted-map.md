@@ -1,6 +1,6 @@
 # AR-002｜勇氣超人 1-1 手繪地圖（方案 A 試做）
 
-- 狀態：**待製作（第二版）**——試稿方向已通過，請照文末「第二版修正」重畫。第二版規格與前文衝突時，以第二版為準。
+- 狀態：**已交付待檢查（第二版）**。以下圖檔已交付，等 Claude 檢查與使用者驗收。
 - 附件（請先看）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene02_1-1_corridor_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_1-1/`
 - 接進遊戲後只在 `?scene=painted` 預覽，正式場景不動。
@@ -94,3 +94,20 @@ A、B、C 的物件、焦點、迷宮走道都照試稿，不必改動。
 - 遮罩檔名規則：底圖檔名去掉 `.png`，加上 `_mask_water.png` 或 `_mask_foliage.png`。例如 `brave_guy_map_1-1_B_lockers_mask_foliage.png`。
 - 遮罩必須和底圖逐像素對齊，同尺寸，不能裁切或位移。
 - 遮罩只用純黑和純白，不要灰階漸層（柔邊除外），也不要畫任何其他東西。
+
+## 第二版交付紀錄（2026-12-03）
+
+本次只交美術素材，未改遊戲程式、載入清單或正式場景。下表共 15 張，另有 1 張飄落物圖集，總共 16 張 PNG。所有底圖依共用座標原生重建，不是把 1254 px 試稿等比放大；試稿中已通過的噴水池、圓籬、窗、拱門、圓鐘和盆花部分以原尺寸或縮小的元素合成，牆、地磚、走道與草地在新畫布重製。
+
+| 底圖 | 實際尺寸 | 水遮罩 | 植被遮罩 |
+|---|---|---|---|
+| [brave_guy_map_1-1_A_start.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start.png) | 2048×2048 | [brave_guy_map_1-1_A_start_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start_mask_water.png) | [brave_guy_map_1-1_A_start_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_A_start_mask_foliage.png) |
+| [brave_guy_map_1-1_B_lockers.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers.png) | 2048×2048 | [brave_guy_map_1-1_B_lockers_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers_mask_water.png) | [brave_guy_map_1-1_B_lockers_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_B_lockers_mask_foliage.png) |
+| [brave_guy_map_1-1_C_hall.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall.png) | 2048×2048 | [brave_guy_map_1-1_C_hall_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall_mask_water.png) | [brave_guy_map_1-1_C_hall_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_C_hall_mask_foliage.png) |
+| [brave_guy_map_1-1_D1_corridor_low.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low.png) | 1024×2048 | [brave_guy_map_1-1_D1_corridor_low_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low_mask_water.png) | [brave_guy_map_1-1_D1_corridor_low_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D1_corridor_low_mask_foliage.png) |
+| [brave_guy_map_1-1_D2_corridor_high.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high.png) | 1024×2048 | [brave_guy_map_1-1_D2_corridor_high_mask_water.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high_mask_water.png) | [brave_guy_map_1-1_D2_corridor_high_mask_foliage.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_D2_corridor_high_mask_foliage.png) |
+
+- [brave_guy_map_1-1_fx_particles.png](../../02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_map_1-1_fx_particles.png)：1024×512 RGBA；四列寬、兩排高，每格 256×256。上排四種粉色花瓣，下排兩種綠葉、黃綠葉和橘黃葉，各自置中且保留透明間距。
+- 自檢：五張底圖尺寸正確且不透明，128 px 地磚同一格原點，所有開口為 384 px，房間及側廊東門位於 `[832,1216)`，D1 北口、D2 南口位於 `[320,704)`。A 北↔B 南、B 北↔C 南、B 西↔D1 東、D1 北↔D2 南、D2 東↔C 西五個接縫已按半開像素座標驗證。A 東口保留給支線。接縫 12 px 不帶裝飾或動態遮罩，保留同一套原生地表。
+- 自檢：10 張遮罩與各自底圖同尺寸、僅含 0／255；A 有池面與瀑布，另外四張水遮罩全黑。檢視 A 的水與植物疊圖確認取樣位置；目視檢查無文字、角色或浮水印，A 中庭及 C 王廳中央未擺大型物件。
+- 待驗收：重新繪製的牆與草地筆觸比第一輪試稿整齊，未宣稱與試稿像素相同；請先驗收畫風與動態邊緣，再由現行 H5 預覽接入水流、植被擺動、飄落物及碰撞。本次沒有 H5 實機驗收。
