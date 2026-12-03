@@ -93,8 +93,8 @@ def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=
     doors = {r: ([250] if i < n - 1 else []) + ([1000] if i > 0 else []) for i, r in enumerate(rooms)}
     return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, overlap=OVERLAP, doors=doors,
                 exclude=list(exclude),
-                # door corridors across every seam: the outer band is darker than either room floor
-                force=list(force) + [(515, ys[i] - 300, 739, ys[i] + OVERLAP + 300) for i in range(n - 1)],
+                # door corridors across the outer band between rooms only (never deep into a room: props stand there)
+                force=list(force) + [(515, ys[i] - 110, 739, ys[i] + OVERLAP + 110) for i in range(n - 1)],
                 start=start or (627, H - 260), exit=(627, top + 330), boss=(627, top + 640),
                 filler=(rooms[0], (0, ROOM - 90, ROOM, ROOM)), holes=[],
                 rooms=rects, waveRooms=ids, bossRoom=ids[-1], gates=gates, fx=fx)
@@ -104,9 +104,10 @@ STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
     '1-2': chain('1-2', ['A_entry', 'B_practice', 'C_main'], 'painted_1-1_fx.webp'),
     '1-3': chain('1-3', ['A_office', 'B_square', 'C_podium'], 'painted_1-1_fx.webp'),
     '1-4': chain('1-4', ['A_arena'], FX['dusk_leaves'], tol=1.5),
-    '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest']),
+    '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest'],
+                 force=[(200, 1206 + 60, 1060, 1206 + 225)]),   # B: path along the north wall to both maze entries
     '2-2': chain('2-2', ['A_gate', 'B_plaza'], FX['embers']),
-    '3-0': chain('3-0', ['A_office'], FX['paper'], start=(627, 640)),
+    # 3-0 waits for AR-020 (boss desk turned to face the office)
     '3-1': chain('3-1', ['A_entry', 'B_hall', 'C_clock'], FX['paper']),
     '3-2': chain('3-2', ['A_cubicles', 'B_pantry', 'C_floor'], FX['paper']),
     '3-5': chain('3-5', ['A_terrace', 'B_office'], FX['paper']),
@@ -195,6 +196,11 @@ def build(sid, preview=None):
         for c in range(cols):
             blk = fl[int(r * cz):int((r + 1) * cz), int(c * cx):int((c + 1) * cx)]
             grid[r, c] = blk.mean() > .72
+    # forced boxes win by cell centre, so a box never misses a cell by a few pixels
+    for x0, y0, x1, y1 in C['force']:
+        for r in range(rows):
+            for c in range(cols):
+                if x0 <= (c + .5) * cx < x1 and y0 <= (r + .5) * cz < y1: grid[r, c] = True
     # keep the component connected to the start
     def cell_of(px, py): return int(py // cz), int(px // cx)
     start, exitc, boss = cell_of(*C['start']), cell_of(*C['exit']), cell_of(*C['boss'])
