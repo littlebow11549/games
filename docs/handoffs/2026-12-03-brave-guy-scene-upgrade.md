@@ -45,3 +45,13 @@
 | 14 | 3-6 | [brave_guy_scene14_3-6_finance_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene14_3-6_finance_concept.png) | `9a4eae80ae948c0f7647b302b040a724b3f083cd1025a031f88a89ecf60a7632` |
 | 15 | 3-7 | [brave_guy_scene15_3-7_crossdept_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene15_3-7_crossdept_concept.png) | `bed548eefc44e6b2478364e2b98881456d79a10a11ee1460272a5472b7bc3f50` |
 | 16 | 4-1 | [brave_guy_scene16_4-1_core_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene16_4-1_core_concept.png) | `625b84ee1dbb484b34e96f4daefc8dde924f9a2720751bb545e22383b3e75d4d` |
+
+## Claude 檢查（2026-12-03，依 record57 規格）
+- 數量與檔名：02–16 共 15 張齊全，檔名符合規則；全部 941×1672（比例 9:16 正確，低於規格 1080×1920，GPT 已說明未放大）。
+- 共用要求：15 張皆與 1-0 同系列（八角形圍牆、圓潤手繪、道具在邊角）；中央地板淨空；出口在上方正中；無角色、無浮水印。抽查計分板、獎狀牆、留言牆、大餅畫框等易出字處，皆無可讀文字。
+- 待使用者判斷的 3 處：
+  1. 07｜2-2 夜村：火盆火焰是亮洋紅紫，接近禁用的「熒光紫」（需求是暗梅色火焰）。
+  2. 16｜4-1 終章：主焦點是紫色閃電，需求是「暖白金色裂縫光」作為唯一焦點。
+  3. 05｜1-4 校門：天空與地面偏粉紫，暖色焦點有做到，但整體紫色比例偏高。
+- 其餘 12 張符合需求的場景內容、三色比例與冷暖光。
+- 狀態：檢查完成，待使用者逐張驗收；未開始 3D、正式場景未動。
