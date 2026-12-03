@@ -109,6 +109,88 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   root.add(streaks);
   const streakState = Array.from({ length: streaks.count }, () => new T.Vector3(1e3, 0, 0));
 
+
+  // ---- Room-by-room progression: red light gates block the next room until the wave is cleared.
+  const wx = px => px * u - off, wz = py => py * u * s - off;
+  const toPx = p => ({ x: (p.x + off) / u, y: (p.z + off) / (u * s) });
+  const rooms = meta.rooms || {};
+  const roomOf = p => {
+    const q = toPx(p);
+    for (const [k, [x0, y0, x1, y1]] of Object.entries(rooms)) if (k !== 'D' && q.x >= x0 && q.x < x1 && q.y >= y0 && q.y < y1) return k;
+    for (const [k, [x0, y0, x1, y1]] of Object.entries(rooms)) if (q.x >= x0 && q.x < x1 && q.y >= y0 && q.y < y1) return k;
+    return null;
+  };
+  // Inside a room by at least `inset` world units (so a wave starts once you have walked in).
+  const deepIn = (p, k, inset = 3) => {
+    const r = rooms[k]; if (!r) return false;
+    const q = toPx(p), ix = inset / u, iy = inset / (u * s);
+    return q.x >= r[0] + ix && q.x < r[2] - ix && q.y >= r[1] + iy && q.y < r[3] - iy;
+  };
+  const gateTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 128;
+    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 128, 0, 0);
+    gr.addColorStop(0, 'rgba(235,20,35,.95)'); gr.addColorStop(.5, 'rgba(255,40,60,.6)'); gr.addColorStop(1, 'rgba(255,60,80,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 128);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(255,170,160,.45)'; g.fillRect(i * 16 + 6, 0, 3, 128); }
+    const t = keep(new T.CanvasTexture(c)); t.wrapS = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t;
+  })();
+  const gates = (meta.gates || []).map(gm => {
+    const along = gm.axis === 'z' ? [wx(gm.from), wx(gm.to)] : [wz(gm.from), wz(gm.to)];
+    const at = gm.axis === 'z' ? wz(gm.at) : wx(gm.at);
+    const len = along[1] - along[0], mid = (along[0] + along[1]) / 2;
+    const g = new T.Group();
+    g.position.set(gm.axis === 'z' ? mid : at, 0, gm.axis === 'z' ? at : mid);
+    if (gm.axis === 'x') g.rotation.y = Math.PI / 2;
+    const tex = gateTex.clone(); tex.repeat.set(len / 1.2, 1); tex.needsUpdate = true; keep(tex);
+    const wallMat = keep(new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false, fog: false }));
+    const wall = new T.Mesh(keep(new T.PlaneGeometry(len, 3.2)), wallMat); wall.position.y = 1.6;
+    const lineMat = keep(new T.MeshBasicMaterial({ color: 0xe8142a, transparent: true, opacity: .9, depthWrite: false, toneMapped: false, fog: false }));
+    const line = new T.Mesh(keep(new T.PlaneGeometry(len, .7)), lineMat); line.rotation.x = -Math.PI / 2; line.position.y = .05;
+    g.add(wall, line); root.add(g);
+    return { ...gm, at, lo: along[0], hi: along[1], g, wall, wallMat, lineMat, tex, open: false, fade: 1 };
+  });
+  const progress = {
+    roomOf,
+    debug: () => gates.map(g => ({ axis: g.axis, at: +g.at.toFixed(2), lo: +g.lo.toFixed(2), hi: +g.hi.toFixed(2), open: g.open })),
+    waveRoom: k => meta.waveRooms?.[Math.min(k, meta.waveRooms.length - 1)] ?? null,
+    bossRoom: meta.bossRoom,
+    // May wave k start? (wave 0 starts where you spawn; later waves wait until you walk in.)
+    ready(k, heroPos) { const r = progress.waveRoom(k); return !r || k === 0 || deepIn(heroPos, r); },
+    readyBoss(heroPos) { return !meta.bossRoom || deepIn(heroPos, meta.bossRoom); },
+    // Spawns only inside the room the current wave belongs to.
+    allows(cell, k) { const r = progress.waveRoom(Math.max(0, k)); return !r || roomOf(cell) === r; },
+    clamp(p, r) {
+      for (const gt of gates) {
+        if (gt.open) continue;
+        const a = gt.axis === 'z' ? p.x : p.z, b = gt.axis === 'z' ? p.z : p.x;
+        if (a < gt.lo - r || a > gt.hi + r) continue;
+        const min = gt.at + r + .05;
+        if (b < min && b > gt.at - 2.6) { if (gt.axis === 'z') p.z = min; else p.x = min; }
+      }
+    },
+    // state: { wave, cleared } → returns gates that just opened.
+    sync({ wave, cleared }) {
+      const opened = [];
+      for (const gt of gates) {
+        const open = wave > gt.after || (wave === gt.after && cleared);
+        if (open && !gt.open) opened.push(gt.g.position);
+        gt.open = open;
+      }
+      return opened;
+    },
+  };
+  function updateGates(dt) {
+    for (const gt of gates) {
+      gt.fade = Math.max(0, Math.min(1, gt.fade + (gt.open ? -dt / .6 : dt / .3)));
+      gt.g.visible = gt.fade > 0;
+      const pulse = .75 + .25 * Math.sin(time * 6);
+      gt.wallMat.opacity = gt.fade * pulse; gt.lineMat.opacity = gt.fade * (.6 + .3 * pulse);
+      gt.wall.scale.y = .2 + .8 * gt.fade; gt.wall.position.y = 1.6 * gt.wall.scale.y;
+      gt.tex.offset.x = (time * .35) % 1;
+    }
+  }
+
   const focus = new T.Vector3(), dir = new T.Vector3(), dummy = new T.Object3D();
   const findFocus = () => {
     camera.getWorldDirection(dir);
@@ -135,6 +217,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     }
     const wind = (.25 + gust * 1.15) * (reduced ? .4 : 1);
     uniforms.uTime.value = time; uniforms.uWind.value = wind;
+    updateGates(dt);
     if (!ready && !kinds.length) return;
     findFocus();
     for (const kind of kinds) {
@@ -176,6 +259,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   return {
     group: root,
     update,
+    progress,
     dispose() {
       root.removeFromParent();
       for (const x of disposables) x.dispose?.();

@@ -162,6 +162,20 @@ def main():
     meta = {
         'size': [W, H], 'pad': PAD, 'unitsPerPx': 1 / ppu, 'stretch': STRETCH, 'cell': CELL,
         'gridPx': [cx, cz], 'rows': lines,
+        # Room-by-room progression: wave k fights in waveRooms[k]; a red gate stays shut until
+        # wave `after` is cleared. side = which side of the line the gate keeps you on (+1 = +axis).
+        'rooms': {
+            'C': [X0, TOP, X0 + ROOM, TOP + ROOM],
+            'B': [X0, TOP + ROOM, X0 + ROOM, TOP + 2 * ROOM],
+            'A': [X0, TOP + 2 * ROOM, X0 + ROOM, TOP + 3 * ROOM],
+            'D': [0, 0, X0, H],
+        },
+        'waveRooms': ['A', 'B', 'C'], 'bossRoom': 'C',
+        'gates': [
+            {'axis': 'z', 'at': TOP + 2 * ROOM, 'from': X0 + 500, 'to': X0 + 755, 'side': 1, 'after': 0},
+            {'axis': 'z', 'at': TOP + ROOM, 'from': X0 + 480, 'to': X0 + 770, 'side': 1, 'after': 1},
+            {'axis': 'x', 'at': X0, 'from': TOP + ROOM + 490, 'to': TOP + ROOM + 720, 'side': 1, 'after': 1},
+        ],
     }
     (OUT / 'painted_1-1.json').write_text(json.dumps(meta, ensure_ascii=False))
     print('canvas', W, H, 'grid', cols, rows, 'n', n, 'walk', len(seen))

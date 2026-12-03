@@ -7,7 +7,7 @@ let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203paint5').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203gate4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
 const stageArtReady=import('./stage-art/catalog.js?v=20261203cell').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
@@ -342,6 +342,7 @@ let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
 function clampArena(p, margin = 0) {
   if (maze) maze.collide(p, Math.max(0.3, margin));
+  hallArt?.progress?.clamp(p, Math.max(0.3, margin)); // painted maps: red gates until the room's wave is cleared
   const r = Math.hypot(p.x, p.z), max = (maze?.arenaRadius ?? ARENA_RADIUS) - margin;
   if (r > max) { p.x *= max / r; p.z *= max / r; }
 }
@@ -1131,7 +1132,9 @@ function spawnEnemy(kind, at, delay = 0) {
     if(maze?.walkCells){
       if(def.boss) pos.set(maze.boss.x,0,maze.boss.z);
       else {
-        const cells=maze.walkCells.filter(p=>{const d=dist2d(p,hero.pos);return d>4.9&&d<11.3;});
+        const prog=hallArt?.progress;
+        let cells=maze.walkCells.filter(p=>{const d=dist2d(p,hero.pos);return d>4.9&&d<11.3&&(!prog||prog.allows(p,game.wave));});
+        if(!cells.length&&prog)cells=maze.walkCells.filter(p=>prog.allows(p,game.wave)&&dist2d(p,hero.pos)>3);
         if(cells.length){
           const k=enemies.length,c=cells[k%cells.length],twist=k*2.39996323;
           const spread=.52+(Math.floor(k/cells.length)%5)*.21;
@@ -2784,7 +2787,7 @@ function update(dt) {
     return;
   }
   if (game.phase === 'playing' && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
-    const st = stage();
+    const st = stage(), prog = hallArt?.progress;
     game.waveTimer -= dt;
     if (game.waveTimer > 0) return;
     game.waveTimer = 1.4;
@@ -2803,9 +2806,11 @@ function update(dt) {
         popup(hero.pos, 2.8, guest()?'前路開啟':'可以變身了', 'good');
       });
     } else if (game.wave < game.waves.length - 1) {
+      if (prog && !prog.ready(game.wave + 1, hero.pos)) { game.waveTimer = .2; return; } // walk into the next room first
       if (game.wave >= 0) say('wave');
       nextWave();
     } else if (st.boss && !game.bossSpawned) {
+      if (prog && !prog.readyBoss(hero.pos)) { game.waveTimer = .2; return; }
       startBossIntro();
     } else if (enemies.length === 0) {
       clearStage();
@@ -3049,6 +3054,10 @@ function frame(now) {
   if (game.phase !== 'loading' && (frozen || now-lastHud>=1000/30)) {updateHud();lastHud=now;}
   if (game.phase === 'playing' || game.phase === 'dialog') updateMinimap();
   hallArt?.update(frozen?0:dt);
+  if (hallArt?.progress && game.phase === 'playing') {
+    const opened = hallArt.progress.sync({ wave: game.wave, cleared: !game.queue.length && enemies.every(e => e.state === 'dead') });
+    for (const at of opened) { popup(at, 2.4, '通道開啟！', 'good'); audio.sfx('wave'); }
+  }
   hallFx?.update(frozen?0:dt);
   burstAura.update(hero,game);
   crowdVisual.draw(()=>{
@@ -3292,6 +3301,7 @@ $('btn-quick-clear').addEventListener('click', () => {
     clearField();
     game.queue = []; game.queueT = 0;
     game.wave = game.waves.length - 1; game.waveTimer = 1.4;
+    if (hallArt?.progress && maze?.boss) { hero.pos.set(maze.boss.x, 0, maze.boss.z + 7); clampArena(hero.pos, HERO.radius); snapStageCamera(); }
     // Preserve abilities normally restored by the skipped mid-stage event.
     if (st.mid && !game.midDone) {
       st.mid.grant.split('+').forEach(g => game.abilities.add(g));
@@ -3395,6 +3405,8 @@ if (DEV_ALL) {
     skipDialog: () => { for (let i = 0; dialog && i < 50; i++) advanceDialog(true); return !dialog; },
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
+    gates: () => hallArt?.progress?.debug() ?? null,
+    clearWave: () => { game.queue = []; clearField(); return game.wave; },
     warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
