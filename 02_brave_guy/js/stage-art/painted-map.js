@@ -44,7 +44,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   geo.rotateX(-Math.PI / 2);
   Promise.all([load('painted_1-1.webp'), load('painted_1-1_mask.png')]).then(([img, maskImg]) => {
     if (!root.parent) return;
-    const map = keep(new T.Texture(img)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.needsUpdate = true;
+    const map = keep(new T.Texture(img)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; map.needsUpdate = true;
     const mask = keep(new T.Texture(maskImg)); mask.needsUpdate = true;
     uniforms.uMask.value = mask;
     const mat = keep(new T.MeshBasicMaterial({ map, toneMapped: false, fog: false }));
@@ -54,17 +54,24 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
         vec2 uvB = vMapUv;
         vec3 mk = texture2D(uMask, uvB).rgb;
         float t = uTime, leaf = mk.g, wet = mk.r, lamp = mk.b;
-        float wave = sin((uvB.x * 3.0 - uvB.y * 2.0) * 6.2832 - t * 2.1) * .5 + .5;
-        vec2 o = vec2(sin(t * 1.7 + uvB.y * 90.0 + uvB.x * 40.0), .5 * cos(t * 1.3 + uvB.x * 70.0)) * (.0009 + uWind * .0016) * leaf;
-        o.x += leaf * uWind * wave * .0022;
-        o += wet * vec2(sin(uvB.y * 420.0 + t * 2.6), cos(uvB.x * 380.0 - t * 2.1)) * .0008;
-        vec4 sampledDiffuseColor = texture2D(map, uvB + o);
+        vec2 o = vec2(0.0);
+        float wave = 0.0;
+        // Most floor pixels have no mask: skip all motion maths there.
+        if (leaf > .004) {
+          wave = sin((uvB.x * 3.0 - uvB.y * 2.0) * 6.2832 - t * 2.1) * .5 + .5;
+          o = vec2(sin(t * 1.7 + uvB.y * 90.0 + uvB.x * 40.0), .5 * cos(t * 1.3 + uvB.x * 70.0)) * (.0009 + uWind * .0016) * leaf;
+          o.x += leaf * uWind * wave * .0022;
+        }
         vec2 q = uvB * uPx / 34.0;
-        float c1 = sin(q.x + t * 1.1 + sin(q.y * 1.3 + t * .7)) * sin(q.y * 1.1 - t * 1.6 + sin(q.x * .8 - t * .5));
-        float fall = sin(q.y * 2.2 - t * 8.0 + sin(q.x * 3.0) * 1.5) * .5 + .5;
-        sampledDiffuseColor.rgb += wet * (smoothstep(.55, .95, c1) * .22 + fall * fall * .07) * vec3(.85, .95, 1.0);
-        sampledDiffuseColor.rgb *= 1.0 + leaf * (.05 * sin(t * 1.1 + uvB.x * 60.0 + uvB.y * 50.0) + .07 * uWind * wave);
-        sampledDiffuseColor.rgb += lamp * sampledDiffuseColor.rgb * (.16 + .14 * sin(t * 2.3 + uvB.x * 40.0));
+        if (wet > .004) o += wet * vec2(sin(q.y * 3.1 + t * 2.6), cos(q.x * 4.6 - t * 2.1)) * .0008;
+        vec4 sampledDiffuseColor = texture2D(map, uvB + o);
+        if (wet > .004) {
+          float c1 = sin(q.x + t * 1.1 + sin(q.y * 1.3 + t * .7)) * sin(q.y * 1.1 - t * 1.6 + sin(q.x * .8 - t * .5));
+          float fall = sin(q.y * 2.2 - t * 8.0 + sin(q.x * 3.0) * 1.5) * .5 + .5;
+          sampledDiffuseColor.rgb += wet * (smoothstep(.55, .95, c1) * .22 + fall * fall * .07) * vec3(.85, .95, 1.0);
+        }
+        if (leaf > .004) sampledDiffuseColor.rgb *= 1.0 + leaf * (.05 * sin(t * 1.1 + uvB.x * 60.0 + uvB.y * 50.0) + .07 * uWind * wave);
+        if (lamp > .004) sampledDiffuseColor.rgb += lamp * sampledDiffuseColor.rgb * (.16 + .14 * sin(t * 2.3 + uvB.x * 40.0));
         diffuseColor *= sampledDiffuseColor;`);
     };
     const plane = new T.Mesh(geo, mat);
@@ -135,6 +142,15 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(255,170,160,.45)'; g.fillRect(i * 16 + 6, 0, 3, 128); }
     const t = keep(new T.CanvasTexture(c)); t.wrapS = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; return t;
   })();
+  // Ground glow under a gate: red in the middle of the doorway, fading to both sides.
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 64);
+    gr.addColorStop(0, 'rgba(255,40,50,0)'); gr.addColorStop(.5, 'rgba(255,40,50,.75)'); gr.addColorStop(1, 'rgba(255,40,50,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    const t = keep(new T.CanvasTexture(c)); t.colorSpace = T.SRGBColorSpace; return t;
+  })();
+  const GATE_H = 2.4; // about the painted wall height, so the gate stands like the walls around it
   const gates = (meta.gates || []).map(gm => {
     const along = gm.axis === 'z' ? [wx(gm.from), wx(gm.to)] : [wz(gm.from), wz(gm.to)];
     const at = gm.axis === 'z' ? wz(gm.at) : wx(gm.at);
@@ -143,12 +159,20 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     g.position.set(gm.axis === 'z' ? mid : at, 0, gm.axis === 'z' ? at : mid);
     if (gm.axis === 'x') g.rotation.y = Math.PI / 2;
     const tex = gateTex.clone(); tex.repeat.set(len / 1.2, 1); tex.needsUpdate = true; keep(tex);
-    const wallMat = keep(new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false, fog: false }));
-    const wall = new T.Mesh(keep(new T.PlaneGeometry(len, 3.2)), wallMat); wall.position.y = 1.6;
-    const lineMat = keep(new T.MeshBasicMaterial({ color: 0xe8142a, transparent: true, opacity: .9, depthWrite: false, toneMapped: false, fog: false }));
-    const line = new T.Mesh(keep(new T.PlaneGeometry(len, .7)), lineMat); line.rotation.x = -Math.PI / 2; line.position.y = .05;
-    g.add(wall, line); root.add(g);
-    return { ...gm, at, lo: along[0], hi: along[1], g, wall, wallMat, lineMat, tex, open: false, fade: 1 };
+    const mats = [];
+    const mat = o => { const m = keep(new T.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, fog: false, ...o })); mats.push([m, m.opacity]); return m; };
+    const wallMat = mat({ map: tex, side: T.DoubleSide, opacity: .85 });
+    const curtain = keep(new T.PlaneGeometry(len, GATE_H));
+    const walls = [-.18, .18].map(dz => { const w = new T.Mesh(curtain, wallMat); w.position.set(0, GATE_H / 2, dz); g.add(w); return w; });
+    const edgeMat = mat({ color: 0xff5a5a, opacity: .95 });
+    const edge = new T.Mesh(keep(new T.BoxGeometry(len, .07, .42)), edgeMat); edge.position.y = GATE_H; g.add(edge);
+    const postMat = mat({ color: 0xd9142a, opacity: .95 });
+    const postGeo = keep(new T.BoxGeometry(.22, GATE_H + .25, .5));
+    for (const x of [-len / 2, len / 2]) { const p = new T.Mesh(postGeo, postMat); p.position.set(x, (GATE_H + .25) / 2, 0); g.add(p); }
+    const glow = new T.Mesh(keep(new T.PlaneGeometry(len + .8, 2.6)), mat({ map: glowTex, opacity: .9 }));
+    glow.rotation.x = -Math.PI / 2; glow.position.y = .04; g.add(glow);
+    root.add(g);
+    return { ...gm, at, lo: along[0], hi: along[1], g, walls, mats, tex, open: false, fade: 1 };
   });
   const progress = {
     roomOf,
@@ -184,12 +208,14 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     for (const gt of gates) {
       gt.fade = Math.max(0, Math.min(1, gt.fade + (gt.open ? -dt / .6 : dt / .3)));
       gt.g.visible = gt.fade > 0;
-      const pulse = .75 + .25 * Math.sin(time * 6);
-      gt.wallMat.opacity = gt.fade * pulse; gt.lineMat.opacity = gt.fade * (.6 + .3 * pulse);
-      gt.wall.scale.y = .2 + .8 * gt.fade; gt.wall.position.y = 1.6 * gt.wall.scale.y;
+      if (!gt.g.visible) continue;
+      const pulse = .8 + .2 * Math.sin(time * 6);
+      for (const [m, o] of gt.mats) m.opacity = o * gt.fade * pulse;
+      gt.g.scale.y = .15 + .85 * gt.fade; // sinks into the floor as it opens
       gt.tex.offset.x = (time * .35) % 1;
     }
   }
+
 
   const focus = new T.Vector3(), dir = new T.Vector3(), dummy = new T.Object3D();
   const findFocus = () => {

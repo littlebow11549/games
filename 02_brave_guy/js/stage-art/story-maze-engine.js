@@ -56,6 +56,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
   const nodes = [];
   const byId = new Map();
   const walls = [];
+  const cellWalls = new Map(); // walls owned by each walkable cell, for local queries
   let start, exit, boss;
   for (let row = 0; row < ROWS.length; row++) {
     for (let col = 0; col < ROWS.length; col++) {
@@ -73,7 +74,11 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         const [dx, dz] = DIRS[i];
         const cx = x + HALF * dx, cz = z + HALF * dz;
         const sx = dx ? HEDGE : HALF + HEDGE, sz = dz ? HEDGE : HALF + HEDGE;
-        walls.push({ x0: cx - sx, x1: cx + sx, z0: cz - sz, z1: cz + sz });
+        const w = { x0: cx - sx, x1: cx + sx, z0: cz - sz, z1: cz + sz };
+        walls.push(w);
+        const id = nodeId(col, row);
+        if (!cellWalls.has(id)) cellWalls.set(id, []);
+        cellWalls.get(id).push(w);
       }
     }
   }
@@ -90,17 +95,42 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
       w.x0 < node.x + CELL * 1.3 && w.x1 > node.x - CELL * 1.3 &&
       w.z0 < node.z + CELL * 1.3 && w.z1 > node.z - CELL * 1.3));
   }
+  // Walls that can touch a disc of radius r around cell (col,row): owners lie within r+HEDGE+HALF.
+  function wallsAround(col, row, r, into) {
+    const k = Math.ceil((r + HEDGE + HALF) / CELL);
+    for (let dz = -k; dz <= k; dz++) for (let dx = -k; dx <= k; dx++) {
+      const list = cellWalls.get(nodeId(col + dx, row + dz));
+      if (list && inside(col + dx, row + dz)) for (const w of list) into.add(w);
+    }
+    return into;
+  }
   const blocked = (p, radius = .2) => {
     if (!finitePoint(p)) return true;
     const col = grid(p.x), row = grid(p.z);
     if (!walkable(col, row)) return true;
     const r = Math.max(.001, Number.isFinite(radius) ? radius : .2);
-    const candidates = r <= CELL * .8 ? obstaclesByCell.get(nodeId(col, row)) : walls;
-    return candidates.some(w => intersectsDisc(p, w, r));
+    if (r <= CELL * .8) return obstaclesByCell.get(nodeId(col, row)).some(w => intersectsDisc(p, w, r));
+    for (const w of wallsAround(col, row, r, new Set())) if (intersectsDisc(p, w, r)) return true;
+    return false;
   };
-  const lineClear = (a, b, r = .2) =>
-    finitePoint(a) && finitePoint(b) && !blocked(a, r) && !blocked(b, r) &&
-    !walls.some(w => segmentIntersectsBox(a, b, w, Math.max(0, r) + EPS));
+  // Walk the segment in half-cell steps: any solid cell on the way blocks it; otherwise test only
+  // the walls near the visited cells (instead of every wall on the map).
+  const lineClear = (a, b, r = .2) => {
+    if (!finitePoint(a) || !finitePoint(b) || blocked(a, r) || blocked(b, r)) return false;
+    const rr = Math.max(0, r) + EPS;
+    const len = Math.hypot(b.x - a.x, b.z - a.z), steps = Math.max(1, Math.ceil(len / (CELL * .5)));
+    const seen = new Set(), near = new Set();
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, col = grid(a.x + (b.x - a.x) * t), row = grid(a.z + (b.z - a.z) * t);
+      if (!walkable(col, row)) return false;
+      const id = nodeId(col, row);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      wallsAround(col, row, rr, near);
+    }
+    for (const w of near) if (segmentIntersectsBox(a, b, w, rr)) return false;
+    return true;
+  };
 
   function nearestWalkable(pos, radius = .5) {
     const raw = finitePoint(pos) ? pos : start;
@@ -115,7 +145,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         bestScore = score;
       }
     }
-    for (const node of nodes) {
+    const tryNode = node => {
       const [east, south, west, north] = node.edges;
       const pad = HEDGE + r + EPS;
       const loX = node.x - HALF + (west ? EPS : pad);
@@ -131,7 +161,15 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         offer(x, node.z);
       }
       offer(node.x, node.z);
+    };
+    // Nearby cells first; the whole map only if nothing close is free.
+    const gc = grid(raw.x), gr = grid(raw.z), K = Math.ceil((r + CELL) / CELL) + 2;
+    for (let dz = -K; dz <= K; dz++) for (let dx = -K; dx <= K; dx++) {
+      const i = byId.get(nodeId(gc + dx, gr + dz));
+      if (i !== undefined && inside(gc + dx, gr + dz)) tryNode(nodes[i]);
     }
+    // A point outside the searched ring could be closer than what the ring found: then scan all.
+    if (!best || Math.sqrt(bestScore) > (K - 1) * CELL) for (const node of nodes) tryNode(node);
     return new THREE.Vector3(best?.x ?? start.x, y, best?.z ?? start.z);
   }
 
@@ -144,10 +182,12 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
   }
 
   const fields = new Map();
+  const FINE = CELL < 3, SIGHT = 9; // fine (painted) grids limit sight tests to nearby nodes
+  const FLOW_STEP = FINE ? CELL / 2 : 1 / 3; // fine maps rebuild their field per half cell
   let flowVersion = '', fieldTarget = start;
   function updateFlow(heroPos) {
     if (!finitePoint(heroPos)) return;
-    const version = Math.round(heroPos.x * 3) + ',' + Math.round(heroPos.z * 3);
+    const version = Math.round(heroPos.x / FLOW_STEP) + ',' + Math.round(heroPos.z / FLOW_STEP);
     if (version === flowVersion) return;
     flowVersion = version;
     fieldTarget = point(heroPos.x, heroPos.z);
@@ -168,16 +208,21 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
       f.version = flowVersion;
       const target = nearestWalkable(fieldTarget, clearance + .04);
       const visited = new Uint8Array(nodes.length);
-      f.costs = nodes.map(node => lineClear(node, target, clearance)
-        ? Math.hypot(node.x - target.x, node.z - target.z) : Infinity);
-      for (let k = 0; k < nodes.length; k++) {
-        let best = -1;
-        for (let i = 0; i < nodes.length; i++) {
-          if (!visited[i] && Number.isFinite(f.costs[i]) && (best < 0 || f.costs[i] < f.costs[best])) best = i;
-        }
-        if (best < 0) break;
+      // Fine maps: only nodes near the target seed the field by sight; the rest come from Dijkstra.
+      f.costs = nodes.map(node => {
+        const d = Math.hypot(node.x - target.x, node.z - target.z);
+        return (!FINE || d < SIGHT) && lineClear(node, target, clearance) ? d : Infinity;
+      });
+      // Dijkstra with a binary heap (same result as the linear scan, O(E log N)).
+      const heap = [];
+      const push = (c, i) => { heap.push([c, i]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r2 = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r2 < heap.length && heap[r2][0] < heap[m][0]) m = r2; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
+      f.costs.forEach((c, i) => { if (Number.isFinite(c)) push(c, i); });
+      while (heap.length) {
+        const [c, best] = pop();
+        if (visited[best] || c > f.costs[best]) continue;
         visited[best] = 1;
-        for (const j of f.edges[best]) f.costs[j] = Math.min(f.costs[j], f.costs[best] + CELL);
+        for (const j of f.edges[best]) if (f.costs[best] + CELL < f.costs[j]) { f.costs[j] = f.costs[best] + CELL; push(f.costs[j], j); }
       }
     }
     return {f, clearance};
@@ -197,6 +242,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
       for (let i = 0; i < nodes.length; i++) {
         if (!Number.isFinite(f.costs[i])) continue;
         const node = nodes[i], d = Math.hypot(node.x - pos.x, node.z - pos.z);
+        if (FINE && d > SIGHT) continue; // fine maps: pick among nearby nodes only
         const score = d + 1.012 * f.costs[i];
         if (d > .05 && score < best && lineClear(pos, node, margin)) {
           selected = i; best = score;
