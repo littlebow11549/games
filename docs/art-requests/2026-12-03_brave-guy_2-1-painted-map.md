@@ -1,6 +1,6 @@
 # AR-007｜勇氣超人 2-1「黑森林」手繪地圖
 
-- 狀態：**待製作**
+- 狀態：**已交付待檢查**
 - 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
 - 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene06_2-1_forest_concept.png`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_2-1/`
@@ -34,3 +34,25 @@ Lighting: very dim cool moonlight through the canopy; small warm pools from mush
 ## 交付
 - 3 張底圖 ＋ 9 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_2-1/`，推到 `claude/fervent-ride-4h0vjm`。
 - 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
+
+
+## 交付紀錄｜2026-12-03
+
+| 檔名 | 實際尺寸 |
+|---|---|
+| `brave_guy_map_2-1_A_edge.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_A_edge_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_A_edge_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_A_edge_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_B_maze.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_B_maze_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_B_maze_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_B_maze_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_C_clearing.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_C_clearing_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_C_clearing_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_2-1_C_clearing_mask_water.png` | 1254 × 1254 |
+
+3 張新繪底圖以 ImageGen 個別製作，原生方圖 1254×1254，沒有拼貼／縮放。A 北口單一，中央 S 形倒木兩側保留繞行路線；B 南北開口、兩側閉合，以曲根和苔石形成轉折，指路牌無文字。重新檢查發現首稿右下獎勵凹位封閉，已局部重畫成可由南側進入的死路，五點暖光環保留；第二次修圖加寬根尖入口；原生圖 y=889 目視取保守連續淨空 x=858–1051（193 px，約圖寬 15.4%），超過 12% 目標；建議 Claude 接圖後以角色碰撞半徑實走。C 南口單一、中央淨空，北側暖光以閉合樹根與葉層隔斷，不作通行口。A 北口畫布邊約 x=535–725、B 北／南約 x=535–720、C 南約 x=475–778；C 較寬，接圖依中央共同可通行寬對位。9 張遮罩同底圖尺寸、純 0/255、互不重疊，已逐圖目視疊查。沒有水面，三張 water 全黑；leaf / mushroom 分層，根幹與路面保留不動。未接 H5 或實機。
+
+僅交付美術原檔，未改程式、未部署、未驗證 H5 實機。
