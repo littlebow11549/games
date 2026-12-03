@@ -5,7 +5,7 @@ import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
-const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
+const SCENE_VARIANT=new URLSearchParams(location.search).get('scene')==='old'?'old':'claude';
 let dreamDorm=null,conceptStages=null;
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
 const stageArtReady=import('./stage-art/catalog.js?v=20261202dedupe').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
