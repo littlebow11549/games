@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {CONCEPT_LAYOUTS,CONCEPT_STAGES,conceptRows} from '../js/stage-art/concept-stages.js';
 
 test('concept maze layouts are fully connected with start, exit and boss',()=>{
-  for(const [name,rows] of Object.entries(CONCEPT_LAYOUTS)){
+  for(const [name,rows] of Object.entries({...CONCEPT_LAYOUTS, atelierCourt:conceptRows('1-2',true)})){
     const n=rows.length, cells=[];
     for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(rows[r][c]!=='#')cells.push([c,r]);
     for(const mark of ['S','E','B'])assert.ok(rows.some(r=>r.includes(mark)),`${name} missing ${mark}`);
@@ -42,4 +42,14 @@ test('Atelier wilds style is limited to 2-1 and 2-2 and leaves the maze tables u
     for(const key of ['layout','rows','spawn','collision','abilities','waves'])assert.equal(Object.hasOwn(params,key),false,id+':'+key);
     assert.deepEqual([conceptRows(id)[1][6],conceptRows(id)[6][6],conceptRows(id)[10][6]],['E','B','S']);
   }
+});
+
+
+test('Atelier court opens the whole playing surface, with obstacles only along the sidelines',()=>{
+  const rows=conceptRows('1-2',true);
+  for(let r=4;r<=8;r++)for(let c=2;c<=10;c++)assert.notEqual(rows[r][c],'#',`court ${r},${c}`);
+  for(const r of [3,9])for(const c of [4,8])assert.equal(rows[r][c],'#');
+  for(const [r,mark] of [[1,'E'],[6,'B'],[10,'S']])assert.equal(rows[r][6],mark);
+  assert.equal(conceptRows('1-2'),CONCEPT_LAYOUTS.ring);
+  for(const id of Object.keys(CONCEPT_STAGES).filter(id=>id!=='1-2'))assert.equal(conceptRows(id,true),conceptRows(id));
 });

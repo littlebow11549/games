@@ -14,7 +14,7 @@ const atelierWilds = wildsArt ? { CAMPUS_ATELIER:wildsArt.ATELIER_STAGES,dressCa
 let dreamDorm=null,conceptStages=null;
 if (SCENE_VARIANT === 'claude') {
   const dormReady = import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));
-  const conceptReady = import('./stage-art/concept-stages.js?v=20261203wildsatelier').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));
+  const conceptReady = import('./stage-art/concept-stages.js?v=20261203clearcourt').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));
   // The opt-in preview must not render a different collision layout on cold first entry.
   if (sceneChoice === "atelier") await Promise.all([dormReady,conceptReady]);
 }
@@ -618,8 +618,8 @@ function startStage(index, character=null) {
   ({ sun } = buildWorld(scene, st.theme, Q()));
   const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
   if(conceptPreview){
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
     const edition = [atelierCampus,atelierWilds].find(a=>a?.CAMPUS_ATELIER[st.id]);
+    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id, Boolean(edition)));scene.add(maze.group);
     hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q(),...(edition?{rows:maze.rows,atelier:edition}:{})});
   } else if(stageArt&&st.id==='1-1') {
     maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
