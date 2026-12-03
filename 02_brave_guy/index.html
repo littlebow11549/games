@@ -6,6 +6,6 @@
 import {handheldViewport} from './js/orientation-gate.js?v=20261202portraitgate';
 document.documentElement.classList.toggle('handheld',handheldViewport(window,navigator));
 const frame=document.getElementById('game-frame'),box=document.getElementById('viewport');
-const url=new URL('play.html',location.href);url.search=location.search;url.searchParams.set('v','20261203walk');url.hash=location.hash;frame.src=url.href;
+const url=new URL('play.html',location.href);url.search=location.search;url.searchParams.set('v','20261203walk2');url.hash=location.hash;frame.src=url.href;
 frame.addEventListener('load',()=>{frame.contentWindow.focus();document.documentElement.lang=frame.contentDocument.documentElement.lang;document.title=frame.contentDocument.title;new MutationObserver(()=>{document.title=frame.contentDocument.title;document.documentElement.lang=frame.contentDocument.documentElement.lang}).observe(frame.contentDocument.documentElement,{attributes:true,attributeFilter:['lang']});});
 </script></body></html>

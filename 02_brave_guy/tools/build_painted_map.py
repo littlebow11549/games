@@ -80,7 +80,7 @@ STAGE_10 = dict(
 # by OVERLAP px and cross-fade so the seam reads as one floor. Wave k fights in room k; the gate
 # between room k and k+1 opens after wave k. Doors sit at x 500–754 (shared spec 2b).
 OVERLAP = 48
-def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=None):
+def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=None, dark=-.15, refs=None):
     n = len(rooms)
     H = n * ROOM - (n - 1) * OVERLAP
     ys = [(n - 1 - i) * (ROOM - OVERLAP) for i in range(n)]          # A at the bottom
@@ -91,7 +91,7 @@ def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=
              for i in range(n - 1)]
     top = 0
     doors = {r: ([250] if i < n - 1 else []) + ([1000] if i > 0 else []) for i, r in enumerate(rooms)}
-    return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, overlap=OVERLAP, doors=doors,
+    return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, dark=dark, refs=refs or {}, overlap=OVERLAP, doors=doors,
                 # outer walls: every chain room keeps its side walls within ~150 px of the edges
                 exclude=list(exclude) + [(0, 0, 115, H), (1140, 0, ROOM, H), (0, 0, ROOM, 85), (0, H - 75, ROOM, H)],
                 # door corridors across the outer band between rooms only (never deep into a room: props stand there)
@@ -106,8 +106,11 @@ STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
                  force=[(515, 2460, 739, 2712), (515, 1254, 739, 1506)]),   # shaded fence gaps south of each door
     '1-3': chain('1-3', ['A_office', 'B_square', 'C_podium'], 'painted_1-1_fx.webp'),
     '1-4': chain('1-4', ['A_arena'], FX['dusk_leaves'], tol=1.5),
-    '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest'],
-                 force=[(200, 1206 + 60, 1060, 1206 + 225)]),   # B: path along the north wall to both maze entries
+    '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest'], dark=-.7,
+                 refs={'B_maze': [(100, 660, 170, 720), (1090, 690, 1135, 745)]},   # dirt paths around the roots
+                 force=[(200, 1206 + 60, 1060, 1206 + 225),     # B: path along the north wall to both maze entries
+                        (100, 1760, 180, 2080),                  # B: dirt lane west of the signpost
+                        (740, 1758, 1180, 1850), (1100, 1620, 1180, 2140), (740, 1758, 812, 2140)]),  # B: lanes round the mushroom alcove
     '2-2': chain('2-2', ['A_gate', 'B_plaza'], FX['embers']),
     '3-0': chain('3-0', ['A_office'], FX['paper'], start=(627, 880)),
     '3-1': chain('3-1', ['A_entry', 'B_hall', 'C_clock'], FX['paper']),
@@ -132,17 +135,17 @@ def floor_mask(img, hsv):
     return np.asarray(im) > 0
 
 
-def auto_floor(img, tol=1.0, doors=()):
+def auto_floor(img, tol=1.0, doors=(), dark=-.15, refs=()):
     """Floor = pixels close to the room's cleared centre colour. Compared on a blurred copy (so
     tile seams, court lines and carpet weave do not break it), chroma weighted over brightness
     (so light pools still count as floor)."""
     a = np.asarray(img.filter(ImageFilter.GaussianBlur(5))).astype(float)
     # References: the cleared centre, plus the floor just inside each door (often under a lamp).
-    spots = [(450, 800)] + [(y - 60, y + 60) for y in doors]
+    # Extra refs (x0, y0, x1, y1): floor samples for rooms whose centre is a prop (forest maze).
+    spots = [(450, 450, 800, 800)] + [(560, y - 60, 694, y + 60) for y in doors] + list(refs)
     lum = a.mean(2) + 1
     m = np.zeros(lum.shape, bool)
-    for y0, y1 in spots:
-        x0, x1 = (450, 800) if y1 - y0 > 200 else (560, 694)
+    for x0, y0, x1, y1 in spots:
         ref = np.median(a[y0:y1, x0:x1].reshape(-1, 3), axis=0); rl = ref.mean() + 1
         chroma = np.abs(a / lum[..., None] - ref / rl).sum(2)
         m |= (chroma < .16 * tol) & (np.abs(np.log(lum / rl)) < .45 * tol)
@@ -154,7 +157,7 @@ def auto_floor(img, tol=1.0, doors=()):
     rough = np.asarray(Image.fromarray(np.clip(grad * 20, 0, 255).astype('uint8')).filter(ImageFilter.BoxBlur(12))) / 20
     ref = np.median(a[450:800, 450:800].reshape(-1, 3), axis=0); rl = ref.mean() + 1
     chroma = np.abs(a / lum[..., None] - ref / rl).sum(2); ll = np.log(lum / rl)
-    lit = (rough < 1.6) & (chroma < .6 * tol) & (ll > -.15) & (ll < 1.1)   # lamp pools are brighter, never darker
+    lit = (rough < 1.6) & (chroma < .6 * tol) & (ll > dark) & (ll < 1.1)   # lamp pools are brighter (shaded paths: per-stage dark)
     grown = m.copy()
     for _ in range(40):                 # at most ~160 px beyond the floor already found
         nxt = grown | (lit & np.asarray(Image.fromarray((grown * 255).astype('uint8')).filter(ImageFilter.MaxFilter(9))) > 0)
@@ -196,7 +199,7 @@ def build(sid, preview=None):
         paste_tile(comp, None, img, x, y, name, **seam)
         for k in masks:
             paste_tile(masks[k], None, Image.open(SRC / f'{P}{name}_mask_{k}.png').convert('L'), x, y, name, **seam)
-        f = Image.fromarray(((auto_floor(img, C['tol'], C['doors'].get(name, ())) if C.get('auto') else floor_mask(img, C['hsv'])) * 255).astype('uint8'))
+        f = Image.fromarray(((auto_floor(img, C['tol'], C['doors'].get(name, ()), C.get('dark', -.15), C.get('refs', {}).get(name, ())) if C.get('auto') else floor_mask(img, C['hsv'])) * 255).astype('uint8'))
         paste_tile(floor, None, f, x, y, name, **seam)
     fl = np.asarray(floor) > 127
     for x0, y0, x1, y1 in C['exclude']:
