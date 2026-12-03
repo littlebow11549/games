@@ -1,5 +1,7 @@
 # 交接給 GPT：勇氣超人新場景（2026-12-03）
 
+> **2026-12-03 更新：使用者要求改回舊地圖。正式預設已恢復舊地圖，新場景只在 `?scene=claude` 預覽；下文「已是正式預設」「`?scene=old`」的描述已過時，以此為準。main.js 快取鍵現為 `20261203oldmaps`。**
+
 > 給接手者（GPT／Codex）：先讀 `AGENTS.md`、`docs/HANDOFF.md`、`docs/GAME_DEV_PROCESS.md`、`docs/references/2026-12-02-ai-game-art-4-steps.md`。本文件只講新場景這條線。完整歷程見 [2026-12-03-brave-guy-scene-upgrade.md](2026-12-03-brave-guy-scene-upgrade.md)。
 
 ## 1. 現況（commit 3359780）
