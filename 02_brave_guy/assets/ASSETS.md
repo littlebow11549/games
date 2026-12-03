@@ -243,6 +243,8 @@ small rivets/decorations only on the border and corners, clean empty center,
 
 ## 7. 場景　`source/pic/background/`、`source/pic/scene/`
 
+> **2026-12-03 起以新規格為準**：場景概念圖改依 [`records/brave_guy_record57_scene_upgrade_brief.md`](records/brave_guy_record57_scene_upgrade_brief.md)，每關一張直式概念圖，存放 `source/pic/scene/`。下表為 v2.1 舊規格，僅供追溯。
+
 場景會做成 3D。這裡要的是**概念圖**（定氣氛與配色）和**貼圖**。每張地圖一張概念圖 1920×1080，另依需要出貼圖 1024×1024 可無縫拼接。
 
 | 地圖 | 概念圖 | 氣氛 | 貼圖與物件 |

@@ -1,26 +1,12 @@
 # 專案交接入口
 
-- 2026-12-03 勇氣超人全場景升級（進行中）：02–16 共 15 張原生 PNG 概念圖已交付到 `02_brave_guy/assets/source/pic/scene/`；概念圖待逐關驗收，全部 3D 場景驗收後才一次替換正式版。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)。
+- 2026-12-03 勇氣超人全場景升級（進行中，16 關全部驗收後一次替換正式場景）：GPT 概念圖 15＋1 張在 `02_brave_guy/assets/source/pic/scene/`；`?scene=claude` 預覽 1-0（專屬版）與 1-1～4-1（`js/stage-art/concept-stages.js`）。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)
 
-- 2026-12-03 1-0 實驗場景第五版（`?scene=claude`）依使用者以 GPT 產出並認可的參考圖重做：關卡範圍由 9×9 十字形（約 25 格）擴大為 11×11 方正大房間（48 格可走），出口門在上方正中，床／衣櫃在北側兩角、書櫃／書桌在兩側牆邊（皆有碰撞）；粉紫木框矮牆＋花朵柱頭、北牆圓窗與三角旗、拱形門透光、拼布床、雕花衣櫃（門縫眼睛）、拱形書櫃（兔子企鵝布偶、藤蔓）、月亮檯燈書桌、毛氈月亮地毯、星空雲朵。只在預覽版改變可走範圍與出生位置；預設 1-0 不變。待使用者驗收。
+- 2026-12-03 勇氣超人修正（已上正式）：過場紙張對話框殘留爆炸底圖、俊雄「蛤」改頭頂小字並限制出現次數、小怪泡泡讓位小天使、橫式 HUD 縮放、爆氣螢光、評測模式標籤位置。細節見 [評測與修正紀錄](handoffs/2026-12-02-brave-guy-evaluation-retro.md)。
 
-- 2026-12-03 學習筆記可供 Codex 讀取：新增 `docs/references/README.md` 目錄，AGENTS.md 與 CLAUDE.md 加入連結。1-0 實驗場景第四版（`?scene=claude`）依 4 步視覺工序：先鎖 60/30/10 色彩、材質、禁用色，改冷色夜景＋檯燈／出口暖色焦點（高畫質加兩盞點光源），家具與道具加接觸陰影、牆腳暗部；待使用者驗收，未取代正式版。
-
-- 2026-12-03 參考資料：AI 遊戲美術 4 步視覺工序（色彩比例＋材質詞＋禁用色、整組圖示同圖生成、接觸陰影與冷暖光、先 A-pose 設定圖）重點與對照：[筆記](references/2026-12-02-ai-game-art-4-steps.md)。
-
-- 2026-12-03 勇氣超人：①過場紙張對話框殘留舊爆炸底圖並剪掉首字（boss／勝利／覺醒／失敗四種過場的一般台詞）已修，直式 25 句＋電腦橫式 10 句逐一截圖確認。②俊雄「蛤～～～」改為頭頂小字（不再是大爆炸框），並限制在畫面內。③俊雄機制：限制改為每關「出現次數」上限（輕鬆 3／普通 5／地獄 9；原本只限制抓到次數，沒抓到會無限出現），場上存活怪超過 24 隻暫停出場，天下無敵狀態最多 1 次且間隔加倍（僅程式檢查，未以天下無敵存檔實測）。皆待使用者驗收。
-
-- 2026-12-02 勇氣超人：①小怪嘲諷讓位給小天使對話框（不擋、出現即清除、跟隨移動時也清除）；1-0 修改前 19–30% 取樣重疊→修改後 0%，3-2 三輪 0%。②俊熊跳出的「蛤～～～」原誤用小天使粉紅配色，改為俊熊灰白色。③評測模式新增 `__dev.ambush()`。皆待使用者驗收、未上正式。
-
-- 2026-12-02 勇氣超人橫式 HUD 縮放（`css/short-landscape.css`，高度 ≤460／360／300 分級；小地圖移到上排、任務框移到血條下、按鍵群縮放、變身寶石併入鎖定列）：使用者回報 iPhone 橫拿時地圖與按鍵、血條與任務框重疊；533×250、667×300、844×390 變身前後量測無重疊（除原設計技能 1、2 邊緣相切與評測按鈕壓到隱形搖桿區），直式不受影響；未在真機確認。待使用者驗收。
+- 2026-12-02 遊戲開發生產線與工具：[流程](GAME_DEV_PROCESS.md)、`.claude/skills/game-workflow`、評測模式 `?dev=all`、`02_brave_guy/tools/qa/`（smoke、validate-glb）、[學習筆記](references/README.md)、[43 個遊戲 skill](handoffs/2026-12-02-game-dev-skills.md)。
 
 - 2026-12-02 勇氣超人手機／平板直式選單與過場、戰鬥可直橫切換：[交接與驗證](handoffs/2026-12-02-brave-guy-portrait-gate.md)。
-
-- 2026-12-02 遊戲開發生產線（站點、閘門、功能全開評測模式）：[流程](GAME_DEV_PROCESS.md)；操作入口 `.claude/skills/game-workflow`。勇氣超人已加 `?dev=all` 評測模式與 `tools/qa/smoke.mjs`（1-0／3-2／4-1 × 直式／橫式 6 組 PASS，僅本機軟體 WebGL）。另加 3D 素材驗收腳本 `tools/qa/validate-glb.mjs`；發現現役主角變身模型 19,128 面＋4096 貼圖，超出規格（待使用者決定是否重出）。
-
-- 2026-12-02 勇氣超人 Claude 評測（69 分）、85 分策略、開發經驗總結、重複模組載入／泡泡避讓／主選單提速：[報告](handoffs/2026-12-02-brave-guy-evaluation-retro.md)。
-
-- 2026-12-02 遊戲開發 skill（43 個第三方）納入 `.claude/skills/`：[交接紀錄](handoffs/2026-12-02-game-dev-skills.md)。
 
 - 2026-11-27 勇氣超人 81→85 分優化企劃：[策略與驗收](handoffs/2026-11-27-brave-guy-roadmap-85.md)。
 
@@ -53,6 +39,7 @@
 - 2026-11-27 勇氣超人跟隨角色台詞框與三款爆氣火焰：[交接紀錄](handoffs/2026-11-27-follower-bubble.md)。
 
 - 2026-11-27 勇氣超人全角色攻擊演出、兩位 Tripo 小精靈與正式入口：[交接紀錄](handoffs/2026-11-27-combat-art-and-tripo-spirits.md)。
+
 - 2026-11-27 主角實戰對話泡泡與底部劇情對話設計：[交接紀錄](handoffs/2026-11-27-player-dialogue-redesign.md)。
 
 - 2026-11-27 黑森林 2-1 立體地標、霧與路線驗證：[交接紀錄](handoffs/2026-11-27-forest-solid-landmarks.md)。
@@ -90,8 +77,11 @@
 先讀 [素材設計與替換鐵則](../AGENTS.md#asset-design-rules)。這是所有協作者共同遵守的設計準則；實作完成度則依下方報告判斷。
 
 ## 最新交付
+
 - [勇氣超人正式場景與模型整合](handoffs/2026-11-25-brave-production-stage-art.md)：整合正式入口，保留存檔與正常解鎖。
+
 - [小天使 Q 沿自身面向](handoffs/2026-11-20-angel-q-facing.md)：不重新瞄準，單一直線光帶與命中一致。
+
 - [惡夢超人一般對話框去除灰底](handoffs/2026-11-20-nightmare-dialogue-clip.md)：沿第五列三格原輪廓裁背景，保留文字及尾巴。
 
 - [惡夢系守關者的招式字圖](handoffs/2026-11-20-nightmare-boss-cast-routing.md)：四招各自取惡夢三語圖集。
@@ -179,6 +169,7 @@
 - [2026-11-18 BGM替換對照文件](handoffs/2026-11-18-game02-bgm-guide.md)：38首音樂用途、選曲情緒、事件ID、路徑、長度與試聽，供Claude配對替換。
 
 - [2026-11-18 套用 Seal Online 音效組（Claude）](handoffs/2026-11-18-game02-seal-sfx.md)：將使用者上傳的 Seal Online 音效（41 檔）對應套用到 37 個遊戲 SFX 鍵（揮擊/命中/暴擊/怪物死亡×5/光束/氣功/勇氣氣槽滿/救援/連擊/介面/過關失敗/格擋/衝刺/魔王預警＋新增「守關者登場」）。全部 adeclip 修破音＋峰值正規化到 -1.5dBFS（輸出 0 破音）、頭尾淡入淡出。manifest 重接、新增 enemy_down_4/5 與 boss_appear 鍵、spawnBossActual 播登場音。headless 解碼測試 49 檔全過、0 error。?v→20261118seal。brave_guy_sound 備選組因檔名無語意暫未套用。
+
 - [2026-11-18 Banner巴哥專用新姿勢](handoffs/2026-11-18-hub-pug-presenter.md)：依使用者要求重繪透明巴哥，放大右側鑽石場景並完成手機／中尺寸配置。
 
 - [2026-11-18 全音訊用途清單與試聽](handoffs/2026-11-18-game02-audio-usage-catalog.md)：38首BGM、85音效槽位逐項用途命名與檢核，冠老闆出場改回指定辦公室原曲。
@@ -374,6 +365,7 @@
 - [2026-11-14 P1 介面大批素材與遊戲套用預覽（Codex）](handoffs/2026-11-14-game02-interface-preview.md)：新增八張介面圖集，連同戰鬥按鍵本輪合計十二張／66 項；可切換新舊美術、窄螢幕及介面檢視。Chrome 已目視驗證；正式切圖及完整戰鬥驗收待做。Claude OAuth 過期未執行成功，預覽由 Codex 製作。
 
 - [2026-11-14 P1戰鬥按鍵與搖桿（Codex）](handoffs/2026-11-14-game02-combat-buttons.md)：四張透明圖集，共24個狀態／部件，包含普攻、閃避、變身、四技能三態、變身發光版及搖桿；附切圖起點與本機預覽。正式256／384衍生圖及狀態對齊待完成，未接runtime。
+
 - [2026-11-14 勇氣超人：非戰鬥曲全數接上、主角頭像接入（Claude）](handoffs/2026-11-14-game02-music-final-portraits.md)：標題、對話、倒下、結局、製作名單曲與 3-1 專屬曲接上，BGM 全數完成（音效仍缺）；HUD 頭像改用正式圖。計量條圖集與罪惡感爆炸序列尚未接入。
 
 - [2026-11-14 勇氣超人：非戰鬥曲 + 3-1，**音樂全數完成**（音樂階段）](handoffs/2026-11-14-game02-music-nonbattle-final.md)：交 `bgm_title`／`bgm_transform`（硬切、非電音）／`bgm_defeat`／`bgm_talk`／`bgm_ending`／`bgm_credits` 與專屬 `bgm_stage_3_1`。`manifest.json` 音訊區**已無 null**，所有 BGM 到位（26 首）。尚缺音效 SFX 與配音。分支 `claude/brave-guy-music`，未改 `js/`。
@@ -477,9 +469,13 @@
 ## 既有遊戲素材與程式
 
 - [Memory Crash 遊戲進度](../01_memory_crash/PROGRESS.md)：遊戲目前接入狀態，以最新進度為準。
+
 - [原素材交接](../01_memory_crash/CLAUDE_HANDOFF.md)：含先前版本的歷史說明，請與最新進度交叉閱讀。
+
 - [素材規格與分類](../01_memory_crash/assets/ASSETS.md)
+
 - [素材交付尺寸與來源](../01_memory_crash/assets/records/memory_crash_record03_delivery_v2.md)
+
 - [遊戲 PNG 無損壓縮紀錄](../01_memory_crash/assets/records/memory_crash_record04_lossless_compression.json)
 
 ## 後續每次製作的交接格式
