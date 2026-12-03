@@ -1,0 +1,34 @@
+# AR-017｜勇氣超人 4-1「董事長室」手繪地圖
+
+- 狀態：**待製作**
+- 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
+- 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene16_4-1_core_concept.png`
+- 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_4-1/`
+- 範本：1-1 的成品 `02_brave_guy/assets/source/pic/scene/map_1-1/`（畫法、遮罩寫法照它）
+
+## 關卡
+- 4-1「董事長室」——夢魘超人。
+- 拼法：單一房間，北側焦點是牆上的出口或魔王焦點（不要開口）。
+- 飄落物：需要新圖集：水晶碎片與光點（見 AR-018）。
+
+## 要畫的房間（每間一張，正方形）
+| 檔名 | 房間 | 門口 | 內容 |
+|---|---|---|---|
+| `brave_guy_map_4-1_A_core.png` | A 漂浮核心平台（魔王戰，單一房間） | 無 | 靛紫色濃霧中的破碎平台，由宿舍、校園、森林、辦公室的碎片拼成；北側孤立的董事長辦公桌下方是暖白金色裂縫光（唯一焦點）；地上有發光裂縫；四周漂浮著前面關卡的碎片。平台中央淨空。 |
+
+## 本關美術方向（取自已驗收的概念圖需求，畫風照概念圖）
+```text
+Scene: the final core arena. A broken platform floating in deep indigo fog, made of fragments of the
+dorm, the campus, the forest and the office fused together; a lone executive desk at the top centre;
+crystalline rift cracks in the floor; floating pieces of the earlier stages around the edges.
+Palette 60% deep indigo-violet fog (not black) / 30% muted fragments of earlier palettes / 10% warm white-gold rift light.
+Materials: cracked stone, fractured crystal, wood and carpet fragments.
+Lighting: dark cool ambient, a strong warm rift glow under the desk as the single focal point.
+```
+
+## 每張底圖都要另交 3 張遮罩
+`_mask_water.png`、`_mask_foliage.png`、`_mask_light.png`，規則見共用規格第 4 節。
+
+## 交付
+- 1 張底圖 ＋ 3 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_4-1/`，推到 `claude/fervent-ride-4h0vjm`。
+- 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
