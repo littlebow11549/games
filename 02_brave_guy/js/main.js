@@ -635,7 +635,7 @@ function startStage(index, character=null) {
   clearField();
   resetHero();
   Object.assign(game, { phase: 'playing', time: 0, kills: 0, wave: -1, waveTimer: 0.8, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0,
-    bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: rand(...D().bearGap), caught: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
+    bossFightTime:0, bossSpawned: false, bossKinds: null, bossActors: null, midDone: false, suanle: 0, ambushT: ambushGap(), ambushes: 0, caught: 0, final: false, awakened: false, victoryShown: false, bossKoPlayed: false, counterT: 0, pressure: false, rescues: D().rescues, pulse: null, pulseT: rand(5, 8), queue: [], queueT: 0, bossFodderT: 3 });
   Object.assign(taunt, { t: 2.5, recent: [], last: null, begT: 0, backT: 3 });
   if (hero.sayEl) { hero.sayEl.remove(); hero.sayEl = null; }
   hero.sayNext = null;
@@ -730,6 +730,8 @@ function popup(world, height, text, cls = '', voice = '') {
   setSystemArt(el, text);
   el.style.left = `${p.x + rand(-14, 14)}px`;
   el.style.top = `${p.y + rand(-8, 8)}px`;
+  // Junxiong can pop out at the screen edge; keep his small scare label fully visible.
+  if (cls === 'scare') { el.style.left = `${Math.min(innerWidth - 70, Math.max(70, p.x))}px`; el.style.top = `${Math.min(innerHeight - 120, Math.max(90, p.y))}px`; }
   const announcement=cls==='shout'&&el.classList.contains('has-word-art');
   if(cls==='shout'&&!announcement){
     ui.querySelector('.battle-shout')?.remove(); // Keep large shouts from covering each other.
@@ -2033,12 +2035,19 @@ function updateHazards(dt) {
 }
 
 // 俊熊：躲在場上各處，跳出來用恐懼攻擊。預兆期間打牠或閃開就會抓到牠。
+// Junxiong is a side chase: cap appearances (not just catches), wait out big crowds where
+// nobody can spot him, and stay rare once the run is in invincible (god) mode.
+const AMBUSH_CROWD_LIMIT = 24;
+const ambushLimit = () => godMode() ? Math.min(1, D().bearMax) : D().bearMax;
+const ambushGap = () => rand(...D().bearGap) * (godMode() ? 2 : 1);
 function updateAmbush(dt) {
   if (!game.rules.junxiong) return;
   if (!ambush) {
-    if (game.caught >= D().bearMax) return;
+    if ((game.ambushes || 0) >= ambushLimit()) return;
+    if (!game.ambushForce && enemies.filter(alive).length > AMBUSH_CROWD_LIMIT) return;
     game.ambushT -= dt;
     if (game.ambushT > 0 || !enemies.some(alive)) return;
+    game.ambushes = (game.ambushes || 0) + 1; game.ambushForce = false;
     const a = rand(0, 6.28), r = rand(3.5, 6);
     const pos = new THREE.Vector3(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r);
     clampArena(pos, 1);
@@ -2075,13 +2084,13 @@ function updateAmbush(dt) {
       a.done = true; a.t = 0;
       a.visual.root.position.y = 0; audio.sfx('junxiong_pop');
       if (a.visual.actions?.attack) a.visual.play('attack',.9);
-      popup(a.pos, 2.2, '蛤～～～', 'shout','junxiong');
+      popup(a.pos, 2.2, '蛤～～～', 'scare'); // small label over Junxiong, not a full-screen battle shout
       fx.ring(a.pos, 0.5, 4.5, 0x4a4458, 0.5);
       if (d < 4.5 && stunHero(0.8, '嚇！')) { hero.courage = Math.max(0, hero.courage - 10); hero.guilt += 6; say('scared'); }
     }
   } else {
     if (a.caught) a.visual.root.position.y = Math.max(-1.2, a.visual.root.position.y - dt * 2);
-    if (a.t > 0.9) { scene.remove(a.visual.root); a.visual.dispose(); ambush = null; game.ambushT = rand(...D().bearGap); }
+    if (a.t > 0.9) { scene.remove(a.visual.root); a.visual.dispose(); ambush = null; game.ambushT = ambushGap(); }
   }
 }
 
@@ -3376,7 +3385,7 @@ if (DEV_ALL) {
     skipDialog: () => { for (let i = 0; dialog && i < 50; i++) advanceDialog(true); return !dialog; },
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
-    ambush: () => { game.ambushT = 0; return !!game.rules.junxiong; },
+    ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
   });

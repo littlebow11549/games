@@ -77,6 +77,7 @@ html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%
 .dmg.crit{font-size:30px;color:var(--yellow)}
 .dmg.hurt{color:#ff8a80;text-shadow:0 2px 0 #600}
 .dmg.guard{font-size:14px;color:#c9cdd3;text-shadow:none}
+.dmg.scare{font-size:18px;font-weight:900;color:#dce8f4;text-shadow:0 2px 0 #20263a,0 0 6px #000a;white-space:nowrap}
 .dmg.good{color:var(--green-light);text-shadow:0 2px 0 #1b5e20}
 .dmg.shout{font-size:clamp(26px,5vw,40px);color:var(--yellow);-webkit-text-stroke:1.5px var(--ink);text-shadow:0 3px 0 var(--red);animation-duration:1.3s}
 @keyframes dmg{0%{transform:translate(-50%,-50%) scale(1.6);opacity:1}20%{transform:translate(-50%,-90%) scale(1)}100%{transform:translate(-50%,-220%) scale(.9);opacity:0}}
