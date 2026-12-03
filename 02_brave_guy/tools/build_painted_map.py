@@ -107,7 +107,7 @@ STAGES = {'1-1': STAGE_11, '1-0': STAGE_10,
     '2-1': chain('2-1', ['A_edge', 'B_maze', 'C_clearing'], FX['forest'],
                  force=[(200, 1206 + 60, 1060, 1206 + 225)]),   # B: path along the north wall to both maze entries
     '2-2': chain('2-2', ['A_gate', 'B_plaza'], FX['embers']),
-    # 3-0 waits for AR-020 (boss desk turned to face the office)
+    '3-0': chain('3-0', ['A_office'], FX['paper'], start=(627, 880)),
     '3-1': chain('3-1', ['A_entry', 'B_hall', 'C_clock'], FX['paper']),
     '3-2': chain('3-2', ['A_cubicles', 'B_pantry', 'C_floor'], FX['paper']),
     '3-5': chain('3-5', ['A_terrace', 'B_office'], FX['paper']),

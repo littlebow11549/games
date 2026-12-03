@@ -7,7 +7,7 @@ let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203ar019').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203all16').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
 const stageArtReady=import('./stage-art/catalog.js?v=20261203perf1').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
