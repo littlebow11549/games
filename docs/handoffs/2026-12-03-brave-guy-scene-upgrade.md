@@ -13,10 +13,35 @@
 - 1-0 3D 預覽第五版（`?scene=claude`，commit 11026f0）：關卡範圍擴大為 11×11 方正房間。
 
 ## 未完成
-- 等 GPT 交付 02–16 共 15 張參考圖。
+- 02–16 概念圖已交付，待使用者逐關驗收。尚未製作這 15 關的 3D 預覽。
 - 每張收到後：檢查→對話中展示→使用者認可→3D 預覽→逐關驗收。
 - 全部 16 關驗收後才一次替換正式場景；在此之前正式版一律不動。
 - 尚未決定其他關卡是否擴大範圍；需逐關列出碰撞與出生點影響。
 
 ## 發布狀態
 - 只在分支 `claude/sleepy-euler-4tka6l`；正式站未變。
+
+
+## 02–16 概念圖交付
+
+- 參考已認可的 1-0 宿舍原圖，依各關三色主次、材質、禁用色與主光源出圖。場景家具／地標靠邊，中央留走位區，出口或關卡焦點在上方；以接觸陰影和冷暖光區分空間。
+- 15 張均為原生 941×1672 PNG（接近 9:16，低於建議的 1080×1920；未插值放大）。整批以手機比例縮覽核對構圖與空間辨識度，抽查時鐘、螢幕及留言牆，未見可辨識文字、角色、UI 或浮水印。另比對 15 張複製前後 SHA-256 一致。
+- 已於主對話分三組逐關展示；全數待驗收。此批僅為 3D 製作參考，無程式、碰撞、出生點或正式場景變更。驗收後才做 `?scene=claude` 3D；16 關全通過才切換正式預設，保留舊場景對照。
+
+| 編號 | 關卡 | PNG 原稿 | SHA-256 |
+|---|---|---|---|
+| 02 | 1-1 | [brave_guy_scene02_1-1_corridor_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene02_1-1_corridor_concept.png) | `67544a18dd7fb1071b46c51943902e16b10543f7a121d467704427e0f29c8f6f` |
+| 03 | 1-2 | [brave_guy_scene03_1-2_court_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene03_1-2_court_concept.png) | `a55edf3d2f6517cbf5bd2bcc198773f132b2d78a09db7885666760cffa50f1b7` |
+| 04 | 1-3 | [brave_guy_scene04_1-3_discipline_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene04_1-3_discipline_concept.png) | `231242f3a021108587dfddd189257230a52c2b27dcd8cb437d78bf530aabf22a` |
+| 05 | 1-4 | [brave_guy_scene05_1-4_gate_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene05_1-4_gate_concept.png) | `b69d3718b18bd396269eeea3abb8a99df776691222a7e82024a120e67a77f8ff` |
+| 06 | 2-1 | [brave_guy_scene06_2-1_forest_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene06_2-1_forest_concept.png) | `aaf49f0922a4c2a764207aca77e6d7fd38965328cba6af0bf05cfc4cdc6af3f9` |
+| 07 | 2-2 | [brave_guy_scene07_2-2_village_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene07_2-2_village_concept.png) | `e52fce241a04deec06e89a5953e652c5abf4d2a113430716f8c638bfd38c0282` |
+| 08 | 3-0 | [brave_guy_scene08_3-0_desk_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene08_3-0_desk_concept.png) | `a242943c688accb91809c9f3cd97c704cc404c13c055da8da0ea838aac5ae47f` |
+| 09 | 3-1 | [brave_guy_scene09_3-1_lobby_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene09_3-1_lobby_concept.png) | `858d2de98ca37001283fd7306b31f55311566437af62ea99e126276c8afc33be` |
+| 10 | 3-2 | [brave_guy_scene10_3-2_openoffice_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene10_3-2_openoffice_concept.png) | `d33a155e7b9667df1d845f5de643e271c76983d990c473d9a23693d727c23f69` |
+| 11 | 3-3 | [brave_guy_scene11_3-3_meeting_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene11_3-3_meeting_concept.png) | `68e58785e5f77342d4cf9ea95f2ace9c5c7e6624eb1e78b7b859319ee7f6cf16` |
+| 12 | 3-4 | [brave_guy_scene12_3-4_callcenter_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene12_3-4_callcenter_concept.png) | `45ecd4a8c55600120ffc8e38c84066880734fbdfef9db8b24801b0a0dd983df7` |
+| 13 | 3-5 | [brave_guy_scene13_3-5_bossroom_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene13_3-5_bossroom_concept.png) | `95def4a16823c539253b006da1b706784703e1711d493337bda3d72b6d725144` |
+| 14 | 3-6 | [brave_guy_scene14_3-6_finance_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene14_3-6_finance_concept.png) | `9a4eae80ae948c0f7647b302b040a724b3f083cd1025a031f88a89ecf60a7632` |
+| 15 | 3-7 | [brave_guy_scene15_3-7_crossdept_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene15_3-7_crossdept_concept.png) | `bed548eefc44e6b2478364e2b98881456d79a10a11ee1460272a5472b7bc3f50` |
+| 16 | 4-1 | [brave_guy_scene16_4-1_core_concept.png](../../02_brave_guy/assets/source/pic/scene/brave_guy_scene16_4-1_core_concept.png) | `625b84ee1dbb484b34e96f4daefc8dde924f9a2720751bb545e22383b3e75d4d` |
