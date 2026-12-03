@@ -1,68 +1,186 @@
-// Plan A trial: a painted concept image laid on the ground and stretched along z so the fixed
-// ~46° camera foreshortens it back to the painted proportions. Collision comes from PAINTED_MAPS rows.
-export const PAINTED_MAPS = Object.freeze({
-  '1-1': Object.freeze({
-    src: '../../assets/source/pic/scene/brave_guy_scene02_1-1_corridor_concept.png',
-    size: [941, 1672],
-    // Painted floor rectangle (image px) that must line up with the walkable rows below.
-    floorPx: [120, 420, 840, 1360],
-    rows: Object.freeze([
-      '###########',
-      '###..E..###',
-      '###.....###',
-      '###.....###',
-      '###..B..###',
-      '###.....###',
-      '###.....###',
-      '###.....###',
-      '####...####',
-      '####.S#####',
-      '###########',
-    ]),
-  }),
-});
+// Plan A: the AR-002 hand-painted map laid on the ground. The texture is stretched along z by
+// 1/sin(camera pitch) so the fixed camera shows it in its painted proportions. Collision rows,
+// layout and masks are baked by tools/build_painted_map.py.
+// Motion layers: foliage sway + travelling gusts, water ripple/flow, lamp breathing (mask driven),
+// plus falling petals/leaves and wind streaks during gusts.
+const base = new URL('../../assets/runtime/stage-art/', import.meta.url);
+const meta = await fetch(new URL('painted_1-1.json', base)).then(r => r.json());
 
-export function dressPaintedMap(T, scene, { id, maze, quality = {} }) {
-  const cfg = PAINTED_MAPS[id];
+export const PAINTED_MAPS = Object.freeze({ '1-1': Object.freeze({ rows: Object.freeze(meta.rows), cell: meta.cell }) });
+
+const images = {};
+const load = name => images[name] ||= new Promise((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = () => reject(new Error('Painted map failed: ' + name));
+  img.src = new URL(name, base).href;
+});
+['painted_1-1.webp', 'painted_1-1_mask.png', 'painted_1-1_fx.webp'].forEach(load);
+
+const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+
+export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   const root = new T.Group();
-  root.name = 'Painted map | ' + id;
+  root.name = 'Painted map | 1-1';
   scene.add(root);
-  const cell = maze.cell, centre = Math.floor(maze.n / 2);
-  let c0 = Infinity, c1 = -Infinity, r0 = Infinity, r1 = -Infinity;
-  cfg.rows.forEach((line, r) => [...line].forEach((ch, c) => {
-    if (ch === '#') return;
-    c0 = Math.min(c0, c); c1 = Math.max(c1, c); r0 = Math.min(r0, r); r1 = Math.max(r1, r);
-  }));
-  const wx0 = (c0 - centre - .5) * cell, wx1 = (c1 - centre + .5) * cell;
-  const wz0 = (r0 - centre - .5) * cell, wz1 = (r1 - centre + .5) * cell;
-  const [px0, py0, px1, py1] = cfg.floorPx, [iw, ih] = cfg.size;
-  const sx = (wx1 - wx0) / (px1 - px0), sz = (wz1 - wz0) / (py1 - py0);
-  const w = iw * sx, h = ih * sz;
-  const cx = wx0 + (iw / 2 - px0) * sx, cz = wz0 + (ih / 2 - py0) * sz;
-  const geo = new T.PlaneGeometry(w, h);
+  // The theme floor/rim would show around the painted canvas; the painting replaces them.
+  for (const o of sun?.parent?.children || []) if (!o.isLight && o !== sun.target) o.visible = false;
+  scene.fog = null;
+
+  const [W, H] = meta.size, u = meta.unitsPerPx, s = meta.stretch, pad = meta.pad || 0;
+  const off = (Math.floor(maze.n / 2) + .5) * meta.cell;
+  const w = (W + 2 * pad) * u, d = (H + 2 * pad) * u * s, cx = W / 2 * u - off, cz = H / 2 * u * s - off;
+  const disposables = [];
+  const keep = x => (disposables.push(x), x);
+
+  const outside = new T.Mesh(keep(new T.PlaneGeometry(w + 160, d + 160)), keep(new T.MeshBasicMaterial({ color: 0x6f8f3f, toneMapped: false, fog: false })));
+  outside.rotation.x = -Math.PI / 2; outside.position.set(cx, -.02, cz);
+  root.add(outside);
+
+  const uniforms = { uMask: { value: null }, uTime: { value: 0 }, uWind: { value: .25 }, uPx: { value: new T.Vector2(W + 2 * pad, H + 2 * pad) } };
+  let ready = false;
+  const geo = keep(new T.PlaneGeometry(w, d));
   geo.rotateX(-Math.PI / 2);
-  const mat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: false });
-  const plane = new T.Mesh(geo, mat);
-  plane.position.set(cx, .03, cz);
-  plane.renderOrder = -1;
-  root.add(plane);
-  new T.TextureLoader().load(new URL(cfg.src, import.meta.url).href, tex => {
-    tex.colorSpace = T.SRGBColorSpace;
-    tex.anisotropy = 8;
-    mat.map = tex; mat.needsUpdate = true;
-  });
-  if (quality.shadows) {
-    const shadow = new T.Mesh(geo, new T.ShadowMaterial({ opacity: .28 }));
-    shadow.position.set(cx, .05, cz);
-    shadow.receiveShadow = true;
-    root.add(shadow);
+  Promise.all([load('painted_1-1.webp'), load('painted_1-1_mask.png')]).then(([img, maskImg]) => {
+    if (!root.parent) return;
+    const map = keep(new T.Texture(img)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.needsUpdate = true;
+    const mask = keep(new T.Texture(maskImg)); mask.needsUpdate = true;
+    uniforms.uMask.value = mask;
+    const mat = keep(new T.MeshBasicMaterial({ map, toneMapped: false, fog: false }));
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, uniforms);
+      sh.fragmentShader = 'uniform sampler2D uMask; uniform float uTime, uWind; uniform vec2 uPx;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+        vec2 uvB = vMapUv;
+        vec3 mk = texture2D(uMask, uvB).rgb;
+        float t = uTime, leaf = mk.g, wet = mk.r, lamp = mk.b;
+        float wave = sin((uvB.x * 3.0 - uvB.y * 2.0) * 6.2832 - t * 2.1) * .5 + .5;
+        vec2 o = vec2(sin(t * 1.7 + uvB.y * 90.0 + uvB.x * 40.0), .5 * cos(t * 1.3 + uvB.x * 70.0)) * (.0009 + uWind * .0016) * leaf;
+        o.x += leaf * uWind * wave * .0022;
+        o += wet * vec2(sin(uvB.y * 420.0 + t * 2.6), cos(uvB.x * 380.0 - t * 2.1)) * .0008;
+        vec4 sampledDiffuseColor = texture2D(map, uvB + o);
+        vec2 q = uvB * uPx / 34.0;
+        float c1 = sin(q.x + t * 1.1 + sin(q.y * 1.3 + t * .7)) * sin(q.y * 1.1 - t * 1.6 + sin(q.x * .8 - t * .5));
+        float fall = sin(q.y * 2.2 - t * 8.0 + sin(q.x * 3.0) * 1.5) * .5 + .5;
+        sampledDiffuseColor.rgb += wet * (smoothstep(.55, .95, c1) * .22 + fall * fall * .07) * vec3(.85, .95, 1.0);
+        sampledDiffuseColor.rgb *= 1.0 + leaf * (.05 * sin(t * 1.1 + uvB.x * 60.0 + uvB.y * 50.0) + .07 * uWind * wave);
+        sampledDiffuseColor.rgb += lamp * sampledDiffuseColor.rgb * (.16 + .14 * sin(t * 2.3 + uvB.x * 40.0));
+        diffuseColor *= sampledDiffuseColor;`);
+    };
+    const plane = new T.Mesh(geo, mat);
+    plane.position.set(cx, 0, cz);
+    root.add(plane);
+    if (quality.shadows) {
+      const sh = new T.Mesh(geo, keep(new T.ShadowMaterial({ opacity: .26 })));
+      sh.position.set(cx, .02, cz); sh.receiveShadow = true;
+      root.add(sh);
+    }
+    ready = true;
+  }).catch(e => console.warn(e));
+
+  // Falling petals (top row of the atlas) and leaves (bottom row).
+  const perKind = Math.round((quality.shadows ? 9 : 5) * (reduced ? .35 : 1));
+  const kinds = [];
+  const leafGeo = keep(new T.PlaneGeometry(.34, .34));
+  load('painted_1-1_fx.webp').then(img => {
+    if (!root.parent) return;
+    for (let k = 0; k < 8; k++) {
+      const tex = keep(new T.Texture(img)); tex.colorSpace = T.SRGBColorSpace;
+      tex.repeat.set(.25, .5); tex.offset.set((k % 4) * .25, k < 4 ? .5 : 0); tex.needsUpdate = true;
+      const mat = keep(new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .25, side: T.DoubleSide, depthWrite: false, toneMapped: false, fog: false }));
+      const mesh = new T.InstancedMesh(leafGeo, mat, perKind);
+      mesh.frustumCulled = false;
+      root.add(mesh);
+      kinds.push({ mesh, petal: k < 4, items: Array.from({ length: perKind }, () => ({ p: new T.Vector3(), rest: 0, life: -1 })) });
+    }
+  }).catch(e => console.warn(e));
+
+  // Wind streaks shown only during gusts.
+  const streakTex = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 8;
+    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 128, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 2, 128, 4);
+    return keep(new T.CanvasTexture(c));
+  })();
+  const streakMat = keep(new T.MeshBasicMaterial({ map: streakTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false, blending: T.AdditiveBlending }));
+  const streaks = new T.InstancedMesh(keep(new T.PlaneGeometry(3.2, .08)), streakMat, reduced ? 0 : 7);
+  streaks.frustumCulled = false;
+  root.add(streaks);
+  const streakState = Array.from({ length: streaks.count }, () => new T.Vector3(1e3, 0, 0));
+
+  const focus = new T.Vector3(), dir = new T.Vector3(), dummy = new T.Object3D();
+  const findFocus = () => {
+    camera.getWorldDirection(dir);
+    const k = dir.y < -1e-3 ? -camera.position.y / dir.y : 20;
+    focus.copy(camera.position).addScaledVector(dir, k);
+  };
+  let time = 0, gust = 0, gustT = rand(4, 8), gustAge = -1;
+
+  function respawn(it, wind, top) {
+    it.p.set(focus.x + rand(-9, 9) - wind * 3, top ? rand(4, 8) : rand(.3, 7), focus.z + rand(-13, 9));
+    it.vy = rand(.45, .85); it.phase = rand(0, 6.28); it.spin = rand(.8, 2.4) * (Math.random() < .5 ? -1 : 1);
+    it.rest = 0; it.life = 1; it.scale = rand(.75, 1.25);
   }
+
+  function update(dt) {
+    if (!dt) return;
+    time += dt;
+    // Gust envelope: rise .8s, hold 1.2s, fade 2.5s, then wait 7–13s.
+    if (gustAge < 0) { gustT -= dt; if (gustT <= 0) gustAge = 0; }
+    else {
+      gustAge += dt;
+      gust = gustAge < .8 ? gustAge / .8 : gustAge < 2 ? 1 : Math.max(0, 1 - (gustAge - 2) / 2.5);
+      if (gustAge > 4.5) { gustAge = -1; gust = 0; gustT = rand(7, 13); }
+    }
+    const wind = (.25 + gust * 1.15) * (reduced ? .4 : 1);
+    uniforms.uTime.value = time; uniforms.uWind.value = wind;
+    if (!ready && !kinds.length) return;
+    findFocus();
+    for (const kind of kinds) {
+      kind.items.forEach((it, i) => {
+        if (it.life < 0) respawn(it, wind, false);
+        if (it.p.y > .04) {
+          it.p.x += (wind * 2.2 + Math.sin(time * 1.3 + it.phase) * .5) * dt;
+          it.p.z += Math.cos(time * .9 + it.phase) * .35 * dt;
+          it.p.y -= it.vy * (kind.petal ? .8 : 1) * dt;
+        } else {
+          it.p.y = .04; it.rest += dt;
+          if (gust > .6) it.p.x += wind * 1.6 * dt;
+          if (it.rest > 1.6) it.life -= dt * 1.4;
+        }
+        const far = Math.abs(it.p.x - focus.x) > 14 || Math.abs(it.p.z - focus.z) > 16;
+        if (it.life <= 0 || far) respawn(it, wind, true);
+        const a = time * it.spin + it.phase, grounded = it.p.y <= .04;
+        dummy.position.copy(it.p);
+        dummy.rotation.set(grounded ? -Math.PI / 2 : Math.sin(a) * 1.2, a * .6, grounded ? it.phase : Math.cos(a) * .9);
+        dummy.scale.setScalar(it.scale * Math.max(0, Math.min(1, it.life)));
+        dummy.updateMatrix();
+        kind.mesh.setMatrixAt(i, dummy.matrix);
+      });
+      kind.mesh.instanceMatrix.needsUpdate = true;
+    }
+    streakMat.opacity = gust * .32;
+    streakState.forEach((p, i) => {
+      if (gust <= .05) { p.x = 1e3; }
+      else {
+        if (p.x > focus.x + 12 || p.x > 900) p.set(focus.x - rand(10, 16), rand(.6, 2.6), focus.z + rand(-10, 8));
+        p.x += 14 * dt;
+      }
+      dummy.position.copy(p); dummy.rotation.set(-Math.PI / 4, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+      streaks.setMatrixAt(i, dummy.matrix);
+    });
+    streaks.instanceMatrix.needsUpdate = true;
+  }
+
   return {
     group: root,
-    update() {},
+    update,
     dispose() {
       root.removeFromParent();
-      geo.dispose(); mat.map?.dispose(); mat.dispose();
+      for (const x of disposables) x.dispose?.();
+      for (const k of kinds) k.mesh.dispose();
+      streaks.dispose();
     },
   };
 }

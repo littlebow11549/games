@@ -4,7 +4,7 @@
 
 
 - 2026-12-03 勇氣超人全場景升級：使用者指示「先把新地圖版本上正式」，新場景（1-0 專屬版、1-1～4-1 迷宮版 `js/stage-art/concept-stages.js`）曾改為正式預設，後依使用者「幫我把地圖改回修改前版本吧」改回：正式預設為舊地圖，新場景只在 `?scene=claude` 預覽。場景物件仍在持續優化，尚未逐關驗收。GPT 概念圖在 `02_brave_guy/assets/source/pic/scene/`。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)；給 GPT 的接手文件：[scene-gpt-handoff](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md)
-- 2026-12-03 GPT 美術需求單資料夾 [docs/art-requests/](art-requests/README.md)：AR-002 勇氣超人 1-1 手繪地圖第三版待 GPT 製作（底圖定為第一版試稿 A／B／C，第二版合成稿退回已移除；待補側廊兩張與水／植物／燈光遮罩）。1-1 手繪地圖試做（`?scene=painted`）只在分支 claude/sleepy-euler-4tka6l。
+- 2026-12-03 方案 A：AR-002 第三版已接進 1-1（`?scene=painted`，手繪拼接地圖＋水流／風吹／花瓣樹葉／陣風／燈光動態），待使用者驗收；只在分支 claude/sleepy-euler-4tka6l。需求單資料夾 [docs/art-requests/](art-requests/README.md)。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)
 
 - 2026-12-03 勇氣超人修正（已上正式）：過場紙張對話框殘留爆炸底圖、俊雄「蛤」改頭頂小字並限制出現次數、小怪泡泡讓位小天使、橫式 HUD 縮放、爆氣螢光、評測模式標籤位置。細節見 [評測與修正紀錄](handoffs/2026-12-02-brave-guy-evaluation-retro.md)。
 

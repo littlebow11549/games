@@ -12,8 +12,7 @@ const ROWS = [
   '####E.###', // south: exit
 ];
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-const CELL = 4.6;
-const HALF = CELL / 2;
+const DEFAULT_CELL = 4.6;
 const HEDGE = .34;
 const EPS = 1e-7;
 const SPAWN_PAD = .025;
@@ -43,7 +42,8 @@ function segmentIntersectsBox(a, b, w, r) {
   return lo <= hi;
 }
 
-export function makeStoryMaze(THREE, ROWS) {
+export function makeStoryMaze(THREE, ROWS, CELL = DEFAULT_CELL) {
+const HALF = CELL / 2;
 const CENTRE = Math.floor(ROWS.length / 2);
 const world = index => (index - CENTRE) * CELL;
 const grid = x => Math.floor((x + CENTRE * CELL + HALF) / CELL);

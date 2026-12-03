@@ -7,9 +7,9 @@ let stageArt=null;
 // Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203paint1').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203paint5').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261202dedupe').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261203cell').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
@@ -342,7 +342,7 @@ let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
 function clampArena(p, margin = 0) {
   if (maze) maze.collide(p, Math.max(0.3, margin));
-  const r = Math.hypot(p.x, p.z), max = ARENA_RADIUS - margin;
+  const r = Math.hypot(p.x, p.z), max = (maze?.arenaRadius ?? ARENA_RADIUS) - margin;
   if (r > max) { p.x *= max / r; p.z *= max / r; }
 }
 // 分段推進主角：高速位移（衝刺、閃避、擊退）一次跨太多格會「穿牆」——
@@ -494,6 +494,7 @@ function resetHero() {
   });
   // The arena and minimap share this origin; the maze clears the central area.
   hero.pos.set(0, 0, 0);
+  if (maze?.startAtSpawn && maze.start) hero.pos.set(maze.start.x, 0, maze.start.z); // painted maps are larger than the arena circle
   clampArena(hero.pos, HERO.radius);
   // 天下無敵從進場就使用勇氣超人；不觸發變身動畫或範圍傷害。
   if (godMode() || guest()) {
@@ -610,8 +611,8 @@ function startStage(index, character=null) {
   const paintedPreview=SCENE_VARIANT==='painted'&&stageArt&&paintedMaps?.PAINTED_MAPS[st.id];
   const conceptPreview=paintedPreview||(SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id]);
   if(paintedPreview){
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, paintedPreview.rows);scene.add(maze.group);
-    hallArt=paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,quality:Q()});
+    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, paintedPreview.rows, paintedPreview.cell);maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
+    hallArt=paintedMaps.dressPaintedMap(THREE,scene,{maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
     maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
     hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q()});
@@ -3394,6 +3395,7 @@ if (DEV_ALL) {
     skipDialog: () => { for (let i = 0; dialog && i < 50; i++) advanceDialog(true); return !dialog; },
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
+    warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
     hero: () => { const p = screenPos(hero.pos, 1.1); return { x: p.x, y: p.y, hp: hero.hp, form: hero.form, character: hero.character || 'brave', burst: hero.guestBurstT || 0 }; },
     state: () => ({ phase: game.phase, stage: STAGES[game.stage]?.id, enemies: enemies.filter(e => e.state !== 'dead').length, fighting: enemies.filter(alive).length, time: +game.time.toFixed(2), dialog: !!dialog }),
