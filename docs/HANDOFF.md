@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-03 AR-002 放學走廊第二版已交付待檢查：5 張原生圖塊、10 張水／植被遮罩、1 張花瓣與樹葉圖集、5 道接縫自檢。請讀 [需求單末段交付紀錄與原圖連結](art-requests/2026-12-03_brave-guy_1-1-painted-map.md#第二版交付紀錄2026-12-03)。沒有改 H5 或正式場景。
+
 - 2026-12-03 勇氣超人全場景升級：使用者指示「先把新地圖版本上正式」，新場景（1-0 專屬版、1-1～4-1 迷宮版 `js/stage-art/concept-stages.js`）曾改為正式預設，後依使用者「幫我把地圖改回修改前版本吧」改回：正式預設為舊地圖，新場景只在 `?scene=claude` 預覽。場景物件仍在持續優化，尚未逐關驗收。GPT 概念圖在 `02_brave_guy/assets/source/pic/scene/`。[交接](handoffs/2026-12-03-brave-guy-scene-upgrade.md)；給 GPT 的接手文件：[scene-gpt-handoff](handoffs/2026-12-03-brave-guy-scene-gpt-handoff.md)
 - 2026-12-03 新增 GPT 美術需求單資料夾 [docs/art-requests/](art-requests/README.md)：AR-002 勇氣超人 1-1 手繪地圖（方案 A）：試稿方向通過（[試稿](../02_brave_guy/assets/_alternate/ar-002-painted-map/README.md)），已開第二版需求（側廊改兩段、2048、地磚 128 px），待 GPT 製作。1-1 手繪地圖試做（概念圖鋪地，`?scene=painted`）只在分支 claude/sleepy-euler-4tka6l。
 
