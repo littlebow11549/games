@@ -1,4 +1,6 @@
 # 專案交接入口
+
+- 2026-12-03 勇氣超人 AR-003～AR-018：15 關手繪、34 底圖與 102 遮罩、6 飄落物圖集已自檢入庫待接 H5。[整批交接](handoffs/2026-12-03-brave-guy-painted-map-batch.md)｜[逐關需求與取圖](art-requests/README.md)。未改遊戲程式與正式版。
 - 2026-12-03 勇氣超人：AR-003 1-0 宿舍手繪地圖已接進 ?scene=painted（待使用者驗收）；build_painted_map.py 改為多關設定。
 - 2026-12-03 勇氣超人手繪 1-1：光牆改回白光、加三層透視與爆氣式螢光閃動（待使用者驗收），詳見 handoffs/2026-12-03-brave-guy-scene-upgrade.md。
 
