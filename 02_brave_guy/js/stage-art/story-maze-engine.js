@@ -13,7 +13,7 @@ const ROWS = [
 ];
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const DEFAULT_CELL = 4.6;
-const HEDGE = .34;
+const HEDGE_COARSE = .34;
 const EPS = 1e-7;
 const SPAWN_PAD = .025;
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -44,6 +44,9 @@ function segmentIntersectsBox(a, b, w, r) {
 
 export function makeStoryMaze(THREE, ROWS, CELL = DEFAULT_CELL) {
 const HALF = CELL / 2;
+// Wall half-thickness: sized for 4.6-unit cells; fine painted grids (1.4) would lose a whole
+// one-cell corridor to it (2 x .34 + a .5 hero radius > 1.4), so keep it thin there.
+const HEDGE = CELL < 3 ? .08 : HEDGE_COARSE;
 const CENTRE = Math.floor(ROWS.length / 2);
 const world = index => (index - CENTRE) * CELL;
 const grid = x => Math.floor((x + CENTRE * CELL + HALF) / CELL);

@@ -6,7 +6,7 @@
 const base = new URL('../../assets/runtime/stage-art/', import.meta.url);
 const IDS = ['1-0', '1-1', '1-2', '1-3', '1-4', '2-1', '2-2', '3-0', '3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '4-1'];
 const METAS = Object.fromEntries(await Promise.all(IDS.map(id =>
-  fetch(new URL(`painted_${id}.json`, base)).then(r => r.ok ? r.json() : null).catch(() => null).then(m => [id, m]))));
+  fetch(new URL(`painted_${id}.json${new URL(import.meta.url).search}`, base)).then(r => r.ok ? r.json() : null).catch(() => null).then(m => [id, m]))));
 
 export const PAINTED_MAPS = Object.freeze(Object.fromEntries(Object.entries(METAS).filter(([, m]) => m)
   .map(([id, m]) => [id, Object.freeze({ rows: Object.freeze(m.rows), cell: m.cell })])));

@@ -92,7 +92,8 @@ def chain(sid, rooms, fx, bg=(40, 40, 50), tol=1.0, exclude=(), force=(), start=
     top = 0
     doors = {r: ([250] if i < n - 1 else []) + ([1000] if i > 0 else []) for i, r in enumerate(rooms)}
     return dict(src=f'map_{sid}', size=(ROOM, H), bg=bg, tiles=tiles, auto=True, tol=tol, overlap=OVERLAP, doors=doors,
-                exclude=list(exclude),
+                # outer walls: every chain room keeps its side walls within ~150 px of the edges
+                exclude=list(exclude) + [(0, 0, 115, H), (1140, 0, ROOM, H), (0, 0, ROOM, 85), (0, H - 75, ROOM, H)],
                 # door corridors across the outer band between rooms only (never deep into a room: props stand there)
                 force=list(force) + [(515, ys[i] - 110, 739, ys[i] + OVERLAP + 110) for i in range(n - 1)],
                 start=start or (627, H - 260), exit=(627, top + 330), boss=(627, top + 640),
@@ -145,6 +146,21 @@ def auto_floor(img, tol=1.0, doors=()):
         ref = np.median(a[y0:y1, x0:x1].reshape(-1, 3), axis=0); rl = ref.mean() + 1
         chroma = np.abs(a / lum[..., None] - ref / rl).sum(2)
         m |= (chroma < .16 * tol) & (np.abs(np.log(lum / rl)) < .45 * tol)
+    # Lamp pools tint the floor warm and bright enough to fail the test above. Accept such pixels
+    # when the surface is smooth (props, fences and walls carry outlines and texture) and they touch
+    # the floor already found.
+    g = np.asarray(img.convert('L').filter(ImageFilter.GaussianBlur(2))).astype(float)
+    grad = np.hypot(np.diff(g, axis=0, append=g[-1:]), np.diff(g, axis=1, append=g[:, -1:]))
+    rough = np.asarray(Image.fromarray(np.clip(grad * 20, 0, 255).astype('uint8')).filter(ImageFilter.BoxBlur(12))) / 20
+    ref = np.median(a[450:800, 450:800].reshape(-1, 3), axis=0); rl = ref.mean() + 1
+    chroma = np.abs(a / lum[..., None] - ref / rl).sum(2); ll = np.log(lum / rl)
+    lit = (rough < 1.6) & (chroma < .6 * tol) & (ll > -.15) & (ll < 1.1)   # lamp pools are brighter, never darker
+    grown = m.copy()
+    for _ in range(40):                 # at most ~160 px beyond the floor already found
+        nxt = grown | (lit & np.asarray(Image.fromarray((grown * 255).astype('uint8')).filter(ImageFilter.MaxFilter(9))) > 0)
+        if (nxt == grown).all(): break
+        grown = nxt
+    m = grown
     im = Image.fromarray((m * 255).astype('uint8'))
     im = im.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9))
     return np.asarray(im) > 0
