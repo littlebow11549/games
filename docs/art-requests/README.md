@@ -29,15 +29,15 @@
 | AR-005 | 勇氣超人 | 1-3 教官室與司令台 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_1-3-painted-map.md](2026-12-03_brave-guy_1-3-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-3/` |
 | AR-006 | 勇氣超人 | 1-4 校門口 手繪地圖：1 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_1-4-painted-map.md](2026-12-03_brave-guy_1-4-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-4/` |
 | AR-007 | 勇氣超人 | 2-1 黑森林 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_2-1-painted-map.md](2026-12-03_brave-guy_2-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_2-1/` |
-| AR-008 | 勇氣超人 | 2-2 夜晚的村落 手繪地圖：2 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_2-2-painted-map.md](2026-12-03_brave-guy_2-2-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_2-2/` |
-| AR-009 | 勇氣超人 | 3-0 加班的辦公桌 手繪地圖：1 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-0-painted-map.md](2026-12-03_brave-guy_3-0-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-0/` |
+| AR-008 | 勇氣超人 | 2-2 夜晚的村落 手繪地圖：2 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_2-2-painted-map.md](2026-12-03_brave-guy_2-2-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_2-2/` |
+| AR-009 | 勇氣超人 | 3-0 加班的辦公桌 手繪地圖：1 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-0-painted-map.md](2026-12-03_brave-guy_3-0-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-0/` |
 | AR-010 | 勇氣超人 | 3-1 一樓大廳與打卡機 手繪地圖：3 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-1-painted-map.md](2026-12-03_brave-guy_3-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-1/` |
 | AR-011 | 勇氣超人 | 3-2 開放式辦公室與茶水間 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-2-painted-map.md](2026-12-03_brave-guy_3-2-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-2/` |
-| AR-012 | 勇氣超人 | 3-3 會議室 手繪地圖：2 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-3-painted-map.md](2026-12-03_brave-guy_3-3-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-3/` |
+| AR-012 | 勇氣超人 | 3-3 會議室 手繪地圖：2 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-3-painted-map.md](2026-12-03_brave-guy_3-3-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-3/` |
 | AR-013 | 勇氣超人 | 3-4 客服部與匿名留言板 手繪地圖：2 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-4-painted-map.md](2026-12-03_brave-guy_3-4-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-4/` |
 | AR-014 | 勇氣超人 | 3-5 頂樓老闆辦公室 手繪地圖：2 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-5-painted-map.md](2026-12-03_brave-guy_3-5-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-5/` |
 | AR-015 | 勇氣超人 | 3-6 財務部與年終帳 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-6-painted-map.md](2026-12-03_brave-guy_3-6-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-6/` |
-| AR-016 | 勇氣超人 | 3-7 跨部門與甩鍋會議 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_3-7-painted-map.md](2026-12-03_brave-guy_3-7-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-7/` |
+| AR-016 | 勇氣超人 | 3-7 跨部門與甩鍋會議 手繪地圖：3 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_3-7-painted-map.md](2026-12-03_brave-guy_3-7-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_3-7/` |
 | AR-017 | 勇氣超人 | 4-1 董事長室 手繪地圖：1 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_4-1-painted-map.md](2026-12-03_brave-guy_4-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_4-1/` |
 | AR-018 | 勇氣超人 | 各主題飄落物圖集 6 張 | **已交付待檢查** | [2026-12-03_brave-guy_fx-atlases.md](2026-12-03_brave-guy_fx-atlases.md) | `02_brave_guy/assets/source/pic/scene/fx/` |
 
