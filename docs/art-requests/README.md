@@ -6,7 +6,7 @@
 1. 讀下方「需求清單」，找狀態為 **待製作** 的需求單，打開閱讀全文與附件。
 2. 照需求單製作，檔名、尺寸、存放資料夾都照需求單寫的。
 3. 交付：
-   - 把圖片 commit 到需求單寫的資料夾，推到 `claude/fervent-ride-4h0vjm` 分支。
+   - 把圖片 commit 到需求單寫的資料夾，推到 `claude/fervent-ride-4h0vjm` 分支。不要另開分支，也不要改放 `_alternate/`；試稿也直接放在交付資料夾，狀態由下表標示。
    - 在該需求單最下方加一段「交付紀錄」，寫明：日期、檔名、尺寸、自我檢查結果、和需求不同或做不到的地方。
    - 把下表的狀態改成 **已交付待檢查**。
 4. 做完跟使用者回報一聲即可。Claude 會直接從 repo 抓檔案檢查、展示給使用者驗收。
@@ -21,7 +21,7 @@
 | 編號 | 遊戲 | 內容 | 狀態 | 需求單 | 交付資料夾 |
 |---|---|---|---|---|---|
 | AR-001 | 勇氣超人 | 全 15 關場景概念圖 | 已交付，使用者已驗收 | [record57](../../02_brave_guy/assets/records/brave_guy_record57_scene_upgrade_brief.md) | `02_brave_guy/assets/source/pic/scene/` |
-| AR-002 | 勇氣超人 | 1-1 手繪地圖：3 房間＋1 通道 | **試稿已歸檔；待規格修正** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
+| AR-002 | 勇氣超人 | 1-1 手繪地圖：3 房間＋側廊上下 2 段 | **待製作（第二版）** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
