@@ -21,11 +21,10 @@
 | 編號 | 遊戲 | 內容 | 狀態 | 需求單 | 交付資料夾 |
 |---|---|---|---|---|---|
 | AR-001 | 勇氣超人 | 全 15 關場景概念圖 | 已交付，使用者已驗收 | [record57](../../02_brave_guy/assets/records/brave_guy_record57_scene_upgrade_brief.md) | `02_brave_guy/assets/source/pic/scene/` |
-| AR-002 | 勇氣超人 | 1-1 手繪地圖：3 房間＋側廊上下 2 段 | **已交付待檢查（第二版）** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
+| AR-002 | 勇氣超人 | 1-1 手繪地圖：側廊 2 張＋全部遮罩（底圖用第一版試稿） | **待製作（第三版）** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
 - 內容要能獨立閱讀：目的、共同規格、逐張清單（檔名／尺寸／內容）、禁止事項、檢查方式。
 - 新增後登錄到上表。收到交付後更新狀態（已交付待檢查 → 檢查完成待驗收 → 已驗收／退回重做）。
 
-AR-002：[試稿、原圖與交接](../../02_brave_guy/assets/_alternate/ar-002-painted-map/README.md)。正式交付位置規則不變。
