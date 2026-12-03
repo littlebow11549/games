@@ -162,6 +162,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
       #include <colorspace_fragment>
     }`;
   const curtainVert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
+  const LEAN = .18;
   const GATE_H = 2.4; // about the painted wall height, so the gate stands like the walls around it
   const gates = (meta.gates || []).map((gm, gi) => {
     const along = gm.axis === 'z' ? [wx(gm.from), wx(gm.to)] : [wz(gm.from), wz(gm.to)];
@@ -189,6 +190,19 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
     strip.rotation.x = -Math.PI / 2; strip.position.y = .05; g.add(strip);
     const glow = new T.Mesh(keep(new T.PlaneGeometry(len + 1.4, 3.2)), mat({ map: glowTex, opacity: .35 }));
     glow.rotation.x = -Math.PI / 2; glow.position.y = .04; g.add(glow);
+    // Painted perspective: verticals lean toward the room centre as they rise (measured from the
+    // painted gate pillars, about 18% narrower at wall height). Bake the gate into world space and
+    // pull every vertex above the floor toward the centre line.
+    const cx = meta.rooms?.A ? wx((meta.rooms.A[0] + meta.rooms.A[2]) / 2) : mid;
+    g.updateMatrix();
+    for (const m of g.children) {
+      m.updateMatrix();
+      const geo = keep(m.geometry.clone()); geo.applyMatrix4(new T.Matrix4().multiplyMatrices(g.matrix, m.matrix));
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); if (y > .1) pos.setX(i, pos.getX(i) + Math.max(-.7, Math.min(.7, (cx - pos.getX(i)) * LEAN)) * y / GATE_H); }
+      m.geometry = geo; m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1);
+    }
+    g.position.set(0, 0, 0); g.rotation.set(0, 0, 0);
     root.add(g);
     return { ...gm, at, lo: along[0], hi: along[1], g, mats, shaders, seed: gi * 1.7, open: false, fade: 1 };
   });
