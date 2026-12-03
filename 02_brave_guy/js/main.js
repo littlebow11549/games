@@ -18,6 +18,7 @@ import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } fro
 import { createGuestCombat } from './guest-combat.js?v=20261127cleancues';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
 import { makeBurstAura } from './burst-aura.js?v=20261202radiance';
+import { findDeadEnds } from './dead-ends.js?v=20261203deadend';
 import { placeSpeech } from './speech-layout.js?v=20261120assets';
 import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261202bubbles';
 import { createSecretToggle } from './secret-toggle.js?v=20261120assets';
@@ -325,6 +326,7 @@ let shots = [];       // 飛行物（敵方彈、我方氣功彈）
 let beam = null;      // 超勇氣波的光束網格
 let hazards = [];     // 地面上的危險區與陷阱（火、會議、大餅）
 let ambush = null;    // 俊熊的埋伏
+let deadEnds = null;  // 死路口袋：走到盡頭俊熊才跳出來
 let dialog = null;    // 進行中的對話
 const tmp = new THREE.Vector3();
 const camTarget = new THREE.Vector3();
@@ -629,6 +631,7 @@ function startStage(index, character=null) {
     hallArt = pack.dressCampus3D(THREE,scene,{world:sun.parent,maze,sun,camera,hero,quality:Q(),radius:ARENA_RADIUS});
     hallFx = pack.createHallwayFx(THREE,scene);
   }
+  deadEnds=findDeadEnds(maze);
   const previewScene=(SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm)||conceptPreview;
   stageArt?.applyStageGrade(previewScene?'scene-preview':st.id,scene,sun);
   // 有小怪波次的關卡最後多一波「狂潮」：前面出過的怪全部再來一次，數量再多三成
@@ -2047,7 +2050,7 @@ function updateHazards(dt) {
   hazards = hazards.filter((h) => !h.gone);
 }
 
-// 俊熊：躲在場上各處，跳出來用恐懼攻擊。預兆期間打牠或閃開就會抓到牠。
+// 俊熊：躲在死路盡頭，走進去才跳出來用恐懼攻擊（沒有死路的地圖照計時出現）。預兆期間打牠或閃開就會抓到牠。
 // Junxiong is a side chase: cap appearances (not just catches), wait out big crowds where
 // nobody can spot him, and stay rare once the run is in invincible (god) mode.
 const AMBUSH_CROWD_LIMIT = 24;
@@ -2058,11 +2061,26 @@ function updateAmbush(dt) {
   if (!ambush) {
     if ((game.ambushes || 0) >= ambushLimit()) return;
     if (!game.ambushForce && enemies.filter(alive).length > AMBUSH_CROWD_LIMIT) return;
-    game.ambushT -= dt;
-    if (game.ambushT > 0 || !enemies.some(alive)) return;
+    let pos;
+    if (deadEnds?.pockets.length && !game.ambushForce) {
+      // Maps with dead ends: he waits at the far end and jumps out when you walk in.
+      const pk = deadEnds.at(hero.pos);
+      if (!pk) return;
+      pk.used = true;
+      pos = new THREE.Vector3(pk.x, 0, pk.z);
+      const d = dist2d(pos, hero.pos);
+      if (d < 2.6) { // already at the tip: pop out right in front of the hero instead of inside him
+        const dx = d > .3 ? (pos.x - hero.pos.x) / d : Math.sin(hero.yaw), dz = d > .3 ? (pos.z - hero.pos.z) / d : Math.cos(hero.yaw);
+        pos.set(hero.pos.x + dx * 2.6, 0, hero.pos.z + dz * 2.6);
+      }
+    } else {
+      // Maps without dead ends keep the timed ambush around the hero.
+      game.ambushT -= dt;
+      if (game.ambushT > 0 || !enemies.some(alive)) return;
+      const a = rand(0, 6.28), r = rand(3.5, 6);
+      pos = new THREE.Vector3(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r);
+    }
     game.ambushes = (game.ambushes || 0) + 1; game.ambushForce = false;
-    const a = rand(0, 6.28), r = rand(3.5, 6);
-    const pos = new THREE.Vector3(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r);
     clampArena(pos, 1);
     const visual = createVisual('junxiong',true,{modelKind:junxiongModel(STAGES[game.stage])});
     visual.root.position.set(pos.x, -0.6, pos.z);
@@ -3406,6 +3424,8 @@ if (DEV_ALL) {
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
     gates: () => hallArt?.progress?.debug() ?? null,
+    deadEnds: () => deadEnds?.pockets.map(p => ({ x: +p.x.toFixed(2), z: +p.z.toFixed(2), used: p.used })) ?? null,
+    ambushInfo: () => ambush ? { x: +ambush.pos.x.toFixed(2), z: +ambush.pos.z.toFixed(2), done: ambush.done } : null,
     clearWave: () => { game.queue = []; clearField(); return game.wave; },
     warp: (a, b) => { const p = typeof a === 'string' ? maze?.[a] : { x: a, z: b }; if (!p) return false; hero.pos.set(p.x, 0, p.z); clampArena(hero.pos, HERO.radius); snapStageCamera(); return { x: hero.pos.x, z: hero.pos.z }; },
     ambush: () => { game.ambushT = 0; game.ambushes = 0; game.ambushForce = true; return !!game.rules.junxiong; },
