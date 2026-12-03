@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const meta = JSON.parse(readFileSync(new URL('../assets/runtime/stage-art/painted_1-1.json', import.meta.url)));
+for (const id of ['1-0', '1-1']) {
+const meta = JSON.parse(readFileSync(new URL(`../assets/runtime/stage-art/painted_${id}.json`, import.meta.url)));
 
-test('painted 1-1 collision rows are square, marked and fully connected', () => {
+test(`painted ${id} collision rows are square, marked and fully connected`, () => {
   const rows = meta.rows, n = rows.length;
   assert.ok(rows.every(r => r.length === n));
   const find = ch => { for (let r = 0; r < n; r++) { const c = rows[r].indexOf(ch); if (c >= 0) return [r, c]; } };
@@ -22,3 +23,4 @@ test('painted 1-1 collision rows are square, marked and fully connected', () => 
   assert.equal(seen.size, walk);
   assert.ok(seen.has(e.join()) && seen.has(b.join()));
 });
+}

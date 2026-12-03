@@ -4,9 +4,12 @@
 // Motion layers: foliage sway + travelling gusts, water ripple/flow, lamp breathing (mask driven),
 // plus falling petals/leaves and wind streaks during gusts.
 const base = new URL('../../assets/runtime/stage-art/', import.meta.url);
-const meta = await fetch(new URL('painted_1-1.json', base)).then(r => r.json());
+const IDS = ['1-0', '1-1'];
+const METAS = Object.fromEntries(await Promise.all(IDS.map(id =>
+  fetch(new URL(`painted_${id}.json`, base)).then(r => r.ok ? r.json() : null).catch(() => null).then(m => [id, m]))));
 
-export const PAINTED_MAPS = Object.freeze({ '1-1': Object.freeze({ rows: Object.freeze(meta.rows), cell: meta.cell }) });
+export const PAINTED_MAPS = Object.freeze(Object.fromEntries(Object.entries(METAS).filter(([, m]) => m)
+  .map(([id, m]) => [id, Object.freeze({ rows: Object.freeze(m.rows), cell: m.cell })])));
 
 const images = {};
 const load = name => images[name] ||= new Promise((resolve, reject) => {
@@ -15,14 +18,14 @@ const load = name => images[name] ||= new Promise((resolve, reject) => {
   img.onerror = () => reject(new Error('Painted map failed: ' + name));
   img.src = new URL(name, base).href;
 });
-['painted_1-1.webp', 'painted_1-1_mask.png', 'painted_1-1_fx.webp'].forEach(load);
 
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rand = (a, b) => a + Math.random() * (b - a);
 
-export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
+export function dressPaintedMap(T, scene, { id = '1-1', maze, sun, camera, quality = {} }) {
+  const meta = METAS[id], file = `painted_${id}`, fxFile = meta.fx || `${file}_fx.webp`;
   const root = new T.Group();
-  root.name = 'Painted map | 1-1';
+  root.name = `Painted map | ${id}`;
   scene.add(root);
   // The theme floor/rim would show around the painted canvas; the painting replaces them.
   for (const o of sun?.parent?.children || []) if (!o.isLight && o !== sun.target) o.visible = false;
@@ -34,7 +37,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   const disposables = [];
   const keep = x => (disposables.push(x), x);
 
-  const outside = new T.Mesh(keep(new T.PlaneGeometry(w + 160, d + 160)), keep(new T.MeshBasicMaterial({ color: 0x6f8f3f, toneMapped: false, fog: false })));
+  const outside = new T.Mesh(keep(new T.PlaneGeometry(w + 160, d + 160)), keep(new T.MeshBasicMaterial({ color: meta.outside ?? 0x6f8f3f, toneMapped: false, fog: false })));
   outside.rotation.x = -Math.PI / 2; outside.position.set(cx, -.02, cz);
   root.add(outside);
 
@@ -42,7 +45,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   let ready = false;
   const geo = keep(new T.PlaneGeometry(w, d));
   geo.rotateX(-Math.PI / 2);
-  Promise.all([load('painted_1-1.webp'), load('painted_1-1_mask.png')]).then(([img, maskImg]) => {
+  Promise.all([load(`${file}.webp`), load(`${file}_mask.png`)]).then(([img, maskImg]) => {
     if (!root.parent) return;
     const map = keep(new T.Texture(img)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4; map.needsUpdate = true;
     const mask = keep(new T.Texture(maskImg)); mask.needsUpdate = true;
@@ -89,7 +92,7 @@ export function dressPaintedMap(T, scene, { maze, sun, camera, quality = {} }) {
   const perKind = Math.round((quality.shadows ? 9 : 5) * (reduced ? .35 : 1));
   const kinds = [];
   const leafGeo = keep(new T.PlaneGeometry(.34, .34));
-  load('painted_1-1_fx.webp').then(img => {
+  load(fxFile).then(img => {
     if (!root.parent) return;
     for (let k = 0; k < 8; k++) {
       const tex = keep(new T.Texture(img)); tex.colorSpace = T.SRGBColorSpace;

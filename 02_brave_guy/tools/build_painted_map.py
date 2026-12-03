@@ -15,56 +15,83 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / 'assets/source/pic/scene/map_1-1'
 OUT = ROOT / 'assets/runtime/stage-art'
-P = 'brave_guy_map_1-1_'
-
-ROOM = 1254
-X0 = 887                      # rooms start right of the side corridor column
-TOP = 176                     # D2 sticks out above C; shift everything down by this
-# tile: (name, x, y, crop box in tile px or None)
-SEAM = 1248 + TOP             # D2 above, D1 below, in canvas px
-FEATHER = 36
-TILES = [
-    ('D2_corridor_high', 0, -176 + TOP),
-    ('D1_corridor_low', 0, 899 + TOP),
-    ('C_hall', X0, 0 + TOP),
-    ('B_lockers', X0, ROOM + TOP),
-    ('A_start', X0, 2 * ROOM + TOP),
-]
-W, H = X0 + ROOM, 3 * ROOM + TOP
 
 UNITS_PER_ROOM = 24.0         # world units across one 1254 px room
 STRETCH = 1.39                # 1 / sin(46°): the fixed camera foreshortens z back to the painting
 CELL = 1.4                    # collision grid cell (world units)
-PAD = 320                     # reflected border around the canvas (px)
+PAD = 320                     # filler border around the canvas (px)
+ROOM = 1254
 
-# Painted wall faces / props that the colour test mistakes for floor (canvas px boxes).
-EXCLUDE = [
-    (X0 + 0, TOP + 0, X0 + ROOM, TOP + 345),        # C north facade, clocks, lockers, door
-    (X0 + 1068, TOP, X0 + ROOM, TOP + ROOM),         # C east wall cap
-    (X0 + 1068, TOP + 2 * ROOM, X0 + ROOM, TOP + 2 * ROOM + 480),   # A east wall above the door
-    (X0 + 1068, TOP + 2 * ROOM + 740, X0 + ROOM, TOP + 3 * ROOM),   # A east wall below the door
-    (X0 + 300, TOP + 2 * ROOM, X0 + 520, TOP + 2 * ROOM + 230),   # A north-west window wall
-    (X0 + 760, TOP + 2 * ROOM, X0 + 1000, TOP + 2 * ROOM + 230),  # A north-east lamp wall
-    (60, TOP - 176 + 330, 590, TOP - 176 + 520),    # D2 top wall face with window
-]
+# ---- 1-1 campus garden
+X0, TOP = 887, 176            # rooms start right of the side corridor; D2 sticks out above C
+STAGE_11 = dict(
+    src='map_1-1', size=(X0 + ROOM, 3 * ROOM + TOP), bg=(122, 150, 72), seam=1248 + TOP, feather=36,
+    tiles=[('D2_corridor_high', 0, -176 + TOP), ('D1_corridor_low', 0, 899 + TOP), ('C_hall', X0, TOP),
+           ('B_lockers', X0, ROOM + TOP), ('A_start', X0, 2 * ROOM + TOP)],
+    hsv=((12, 38), (.22, .62), .6),
+    # painted wall faces / props that the colour test mistakes for floor (canvas px boxes)
+    exclude=[
+        (X0 + 0, TOP + 0, X0 + ROOM, TOP + 345),        # C north facade, clocks, lockers, door
+        (X0 + 1068, TOP, X0 + ROOM, TOP + ROOM),         # C east wall cap
+        (X0 + 1068, TOP + 2 * ROOM, X0 + ROOM, TOP + 2 * ROOM + 480),   # A east wall above the door
+        (X0 + 1068, TOP + 2 * ROOM + 740, X0 + ROOM, TOP + 3 * ROOM),   # A east wall below the door
+        (X0 + 300, TOP + 2 * ROOM, X0 + 520, TOP + 2 * ROOM + 230),   # A north-west window wall
+        (X0 + 760, TOP + 2 * ROOM, X0 + 1000, TOP + 2 * ROOM + 230),  # A north-east lamp wall
+        (60, TOP - 176 + 330, 590, TOP - 176 + 520),    # D2 top wall face with window
+    ],
+    force=[(X0 + 540, TOP + 345, X0 + 720, TOP + 430)],  # warm light pool in front of the C door
+    start=(X0 + 627, TOP + 2 * ROOM + 1000), exit=(X0 + 627, TOP + 395), boss=(X0 + 627, TOP + 640),
+    # filler: D1's clean flower-bed tail; holes = empty corner left of A and the strip above C
+    filler=('D1_corridor_low', (0, 1420, 887, 1774)),
+    holes=[(0, 899 + TOP + 1774, X0 - 1, 3 * ROOM + TOP), (X0, 0, X0 + ROOM, TOP - 1)],
+    rooms={'C': [X0, TOP, X0 + ROOM, TOP + ROOM], 'B': [X0, TOP + ROOM, X0 + ROOM, TOP + 2 * ROOM],
+           'A': [X0, TOP + 2 * ROOM, X0 + ROOM, TOP + 3 * ROOM], 'D': [0, 0, X0, 3 * ROOM + TOP]},
+    waveRooms=['A', 'B', 'C'], bossRoom='C',
+    gates=[
+        {'axis': 'z', 'at': TOP + 2 * ROOM, 'from': X0 + 500, 'to': X0 + 755, 'side': 1, 'after': 0},
+        {'axis': 'z', 'at': TOP + ROOM, 'from': X0 + 480, 'to': X0 + 770, 'side': 1, 'after': 1},
+        {'axis': 'x', 'at': X0, 'from': TOP + ROOM + 490, 'to': TOP + ROOM + 720, 'side': 1, 'after': 1},
+    ],
+)
+# ---- 1-0 dorm: B lounge above A bedroom; starry night outside the walls
+STAGE_10 = dict(
+    src='map_1-0', size=(ROOM, 2 * ROOM), bg=(46, 34, 78),
+    tiles=[('B_lounge', 0, 0), ('A_bedroom', 0, ROOM)],
+    hsv=((12, 56), (.26, .8), .5),
+    exclude=[
+        (0, 0, ROOM, 330),                                # B north wall face, windows, door
+        (130, 380, 660, 640), (600, 745, 900, 920), (890, 745, 1130, 990),  # B sofa, low shelf, beanbags
+        (0, ROOM, 520, ROOM + 305), (740, ROOM, ROOM, ROOM + 305),        # A north wall either side of the opening
+        (105, ROOM + 200, 295, ROOM + 565), (945, ROOM + 130, 1160, ROOM + 545),  # A bed, wardrobe
+        (85, ROOM + 655, 290, ROOM + 1065), (885, ROOM + 605, 1180, ROOM + 1055),  # A bookshelf, desk + chair
+    ],
+    force=[(470, ROOM + 500, 785, ROOM + 815), (560, 330, 700, 400)],   # moon rug, door threshold
+    start=(627, ROOM + 1000), exit=(627, 360), boss=(627, 640),
+    filler=('A_bedroom', (0, 1150, 1254, 1254)), holes=[],
+    rooms={'B': [0, 0, ROOM, ROOM], 'A': [0, ROOM, ROOM, 2 * ROOM]},
+    waveRooms=['A', 'B'], bossRoom=None, outside=0x2e224e, fx='painted_1-1_fx.webp',
+    gates=[{'axis': 'z', 'at': ROOM, 'from': 505, 'to': 760, 'side': 1, 'after': 0}],
+)
+STAGES = {'1-1': STAGE_11, '1-0': STAGE_10}
 
 
-def floor_mask(img):
+def floor_mask(img, hsv):
+    (h0, h1), (s0, s1), v0 = hsv
     h, s, v = [np.asarray(c).astype(float) for c in img.convert('HSV').split()]
     h = h * 360 / 255; s /= 255; v /= 255
-    m = (h > 12) & (h < 38) & (s > .22) & (s < .62) & (v > .6)
+    m = (h > h0) & (h < h1) & (s > s0) & (s < s1) & (v > v0)
     im = Image.fromarray((m * 255).astype('uint8'))
     im = im.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9))
     return np.asarray(im) > 0
 
 
-def paste_tile(canvas, layer, img, x, y, name):
-    """Paste with the D1/D2 seam: D2 keeps rows above SEAM, D1 rows below, feathered."""
+def paste_tile(canvas, layer, img, x, y, name, SEAM=None, FEATHER=0):
+    """Paste with the D1/D2 seam (1-1): D2 keeps rows above SEAM, D1 rows below, feathered."""
     a = np.ones((img.height, img.width), dtype=float)
     rows = np.arange(img.height)[:, None] + y
-    if name.startswith('D2'):
+    if SEAM is None: pass
+    elif name.startswith('D2'):
         a *= np.clip((SEAM + FEATHER - rows) / (2 * FEATHER), 0, 1)
     elif name.startswith('D1'):
         a *= np.clip((rows - (SEAM - FEATHER)) / (2 * FEATHER), 0, 1)
@@ -74,23 +101,28 @@ def paste_tile(canvas, layer, img, x, y, name):
         layer.paste(Image.fromarray(np.where(a > .5, 255, 0).astype('uint8')), (x, y), alpha)
 
 
-def main():
-    preview = '--preview' in sys.argv
-    comp = Image.new('RGB', (W, H), (122, 150, 72))
+def build(sid, preview=None):
+    C = STAGES[sid]
+    W, H = C['size']
+    SRC = ROOT / 'assets/source/pic/scene' / C['src']
+    P = f'brave_guy_{C["src"]}_'
+    seam = dict(SEAM=C.get('seam'), FEATHER=C.get('feather', 0))
+    comp = Image.new('RGB', (W, H), C['bg'])
     masks = {k: Image.new('L', (W, H), 0) for k in ('water', 'foliage', 'light')}
     floor = Image.new('L', (W, H), 0)
-    for name, x, y in TILES:
+    for name, x, y in C['tiles']:
         img = Image.open(SRC / f'{P}{name}.png').convert('RGB')
-        paste_tile(comp, None, img, x, y, name)
+        paste_tile(comp, None, img, x, y, name, **seam)
         for k in masks:
-            paste_tile(masks[k], None, Image.open(SRC / f'{P}{name}_mask_{k}.png').convert('L'), x, y, name)
-        f = Image.fromarray((floor_mask(img) * 255).astype('uint8'))
-        paste_tile(floor, None, f, x, y, name)
+            paste_tile(masks[k], None, Image.open(SRC / f'{P}{name}_mask_{k}.png').convert('L'), x, y, name, **seam)
+        f = Image.fromarray((floor_mask(img, C['hsv']) * 255).astype('uint8'))
+        paste_tile(floor, None, f, x, y, name, **seam)
     fl = np.asarray(floor) > 127
-    for x0, y0, x1, y1 in EXCLUDE:
+    for x0, y0, x1, y1 in C['exclude']:
         fl[y0:y1, x0:x1] = False
     fl &= ~(np.asarray(masks['water']) > 127)
-    fl[TOP + 345:TOP + 430, X0 + 540:X0 + 720] = True   # warm light pool in front of the C door
+    for x0, y0, x1, y1 in C['force']:
+        fl[y0:y1, x0:x1] = True
 
     ppu = ROOM / UNITS_PER_ROOM                 # px per world unit along x
     cx, cz = CELL * ppu, CELL * ppu / STRETCH   # cell size in px
@@ -102,9 +134,7 @@ def main():
             grid[r, c] = blk.mean() > .72
     # keep the component connected to the start
     def cell_of(px, py): return int(py // cz), int(px // cx)
-    start = cell_of(X0 + 627, TOP + 2 * ROOM + 1000)
-    exitc = cell_of(X0 + 627, TOP + 395)
-    boss = cell_of(X0 + 627, TOP + 640)
+    start, exitc, boss = cell_of(*C['start']), cell_of(*C['exit']), cell_of(*C['boss'])
     seen = {start}; todo = [start]
     while todo:
         r, c = todo.pop()
@@ -114,7 +144,7 @@ def main():
                 seen.add(q); todo.append(q)
     near = lambda k: min(seen, key=lambda q: (q[0] - k[0]) ** 2 + (q[1] - k[1]) ** 2)
     exitc, boss = near(exitc), near(boss)
-    print('exit', exitc, 'boss', boss)
+    print(sid, 'exit', exitc, 'boss', boss)
     n = max(rows, cols)
     lines = []
     for r in range(n):
@@ -126,10 +156,10 @@ def main():
             line += ch
         lines.append(line)
 
-    # Garden filler: D1's clean flower-bed tail, tiled with alternating flips. It fills the empty
-    # corner left of A, the strip above C and a border around the canvas, so no flat colour or
-    # mirrored wall ever shows at the edge.
-    tail = np.asarray(Image.open(SRC / f'{P}D1_corridor_low.png').convert('RGB'))[1420:1774]
+    # Filler: a clean strip of one tile, tiled with alternating flips. It fills the holes and a
+    # border around the canvas, so no flat colour or mirrored wall ever shows at the edge.
+    fname, (fx0, fy0, fx1, fy1) = C['filler']
+    tail = np.asarray(Image.open(SRC / f'{P}{fname}.png').convert('RGB'))[fy0:fy1, fx0:fx1]
     def garden(w, h, ch):
         th, tw = tail.shape[:2]
         out = np.zeros((h, w, 3), dtype=np.uint8)
@@ -139,11 +169,10 @@ def main():
                 t = t[:, ::-1] if i % 2 else t
                 out[y:y + th, x:x + tw] = t[:h - y, :w - x]
         return out if ch == 3 else np.zeros((h, w), dtype=np.uint8)
-    holes = Image.new('L', (W, H), 0)
-    hd = holes.load()
     from PIL import ImageDraw
-    ImageDraw.Draw(holes).rectangle([0, 899 + TOP + 1774, X0 - 1, H], fill=255)
-    ImageDraw.Draw(holes).rectangle([X0, 0, W, TOP - 1], fill=255)
+    holes = Image.new('L', (W, H), 0)
+    for box in C['holes']:
+        ImageDraw.Draw(holes).rectangle(list(box), fill=255)
     def fill_and_pad(img, rgb):
         big = Image.fromarray(garden(W + 2 * PAD, H + 2 * PAD, 3 if rgb else 1))
         edge = Image.new('L', (W, H), 255)
@@ -155,37 +184,28 @@ def main():
     comp = fill_and_pad(comp, True)
     masks = {k: fill_and_pad(m, False) for k, m in masks.items()}
     OUT.mkdir(parents=True, exist_ok=True)
-    comp.save(OUT / 'painted_1-1.webp', quality=90, method=6)
+    out = f'painted_{sid}'
+    comp.save(OUT / f'{out}.webp', quality=90, method=6)
     packed = Image.merge('RGB', [masks['water'], masks['foliage'], masks['light']]).resize((comp.width // 2, comp.height // 2), Image.BILINEAR)
-    packed.save(OUT / 'painted_1-1_mask.png', optimize=True)
-    Image.open(SRC / f'{P}fx_particles.png').save(OUT / 'painted_1-1_fx.webp', quality=92, method=6)
+    packed.save(OUT / f'{out}_mask.png', optimize=True)
+    if not C.get('fx'):
+        Image.open(SRC / f'{P}fx_particles.png').save(OUT / f'{out}_fx.webp', quality=92, method=6)
     meta = {
         'size': [W, H], 'pad': PAD, 'unitsPerPx': 1 / ppu, 'stretch': STRETCH, 'cell': CELL,
         'gridPx': [cx, cz], 'rows': lines,
-        # Room-by-room progression: wave k fights in waveRooms[k]; a red gate stays shut until
+        # Room-by-room progression: wave k fights in waveRooms[k]; a light gate stays shut until
         # wave `after` is cleared. side = which side of the line the gate keeps you on (+1 = +axis).
-        'rooms': {
-            'C': [X0, TOP, X0 + ROOM, TOP + ROOM],
-            'B': [X0, TOP + ROOM, X0 + ROOM, TOP + 2 * ROOM],
-            'A': [X0, TOP + 2 * ROOM, X0 + ROOM, TOP + 3 * ROOM],
-            'D': [0, 0, X0, H],
-        },
-        'waveRooms': ['A', 'B', 'C'], 'bossRoom': 'C',
-        'gates': [
-            {'axis': 'z', 'at': TOP + 2 * ROOM, 'from': X0 + 500, 'to': X0 + 755, 'side': 1, 'after': 0},
-            {'axis': 'z', 'at': TOP + ROOM, 'from': X0 + 480, 'to': X0 + 770, 'side': 1, 'after': 1},
-            {'axis': 'x', 'at': X0, 'from': TOP + ROOM + 490, 'to': TOP + ROOM + 720, 'side': 1, 'after': 1},
-        ],
+        'rooms': C['rooms'], 'waveRooms': C['waveRooms'], 'bossRoom': C['bossRoom'], 'gates': C['gates'],
     }
-    (OUT / 'painted_1-1.json').write_text(json.dumps(meta, ensure_ascii=False))
-    print('canvas', W, H, 'grid', cols, rows, 'n', n, 'walk', len(seen))
+    for k in ('fx', 'outside'):
+        if C.get(k) is not None: meta[k] = C[k]
+    (OUT / f'{out}.json').write_text(json.dumps(meta, ensure_ascii=False))
+    print(sid, 'canvas', W, H, 'grid', cols, rows, 'n', n, 'walk', len(seen))
 
     if preview:
         comp = comp.crop((PAD, PAD, PAD + W, PAD + H))
         ov = comp.copy().convert('RGBA')
         lay = Image.new('RGBA', comp.size, (0, 0, 0, 0))
-        px = lay.load()
-        from PIL import ImageDraw
         d = ImageDraw.Draw(lay)
         for (r, c) in seen:
             d.rectangle([c * cx, r * cz, (c + 1) * cx - 1, (r + 1) * cz - 1], fill=(0, 160, 255, 90), outline=(0, 90, 200, 160))
@@ -193,8 +213,17 @@ def main():
             r, c = q
             d.rectangle([c * cx, r * cz, (c + 1) * cx, (r + 1) * cz], fill=col)
         ov.alpha_composite(lay)
-        out = sys.argv[sys.argv.index('--preview') + 1]
-        ov.convert('RGB').resize((W // 3, H // 3)).save(out)
+        ov.convert('RGB').resize((W // 3, H // 3)).save(preview)
+
+
+def main():
+    """Usage: build_painted_map.py [stage ...] [--preview <out_prefix>]"""
+    args = sys.argv[1:]
+    prev = None
+    if '--preview' in args:
+        i = args.index('--preview'); prev = args[i + 1]; del args[i:i + 2]
+    for sid in args or list(STAGES):
+        build(sid, f'{prev}_{sid}.png' if prev else None)
 
 
 if __name__ == '__main__':

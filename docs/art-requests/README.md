@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|
 | AR-001 | 勇氣超人 | 全 15 關場景概念圖 | 已交付，使用者已驗收 | [record57](../../02_brave_guy/assets/records/brave_guy_record57_scene_upgrade_brief.md) | `02_brave_guy/assets/source/pic/scene/` |
 | AR-002 | 勇氣超人 | 1-1 手繪地圖：側廊 2 張＋全部遮罩（底圖用第一版試稿） | **檢查完成，已接進遊戲預覽，待使用者驗收** | [2026-12-03_brave-guy_1-1-painted-map.md](2026-12-03_brave-guy_1-1-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
-| AR-003 | 勇氣超人 | 1-0 宿舍房間 手繪地圖：2 間房＋遮罩 | **已交付待檢查** | [2026-12-03_brave-guy_1-0-painted-map.md](2026-12-03_brave-guy_1-0-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-0/` |
+| AR-003 | 勇氣超人 | 1-0 宿舍房間 手繪地圖：2 間房＋遮罩 | **檢查完成，已接進遊戲預覽，待使用者驗收** | [2026-12-03_brave-guy_1-0-painted-map.md](2026-12-03_brave-guy_1-0-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-0/` |
 | AR-004 | 勇氣超人 | 1-2 籃球場 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_1-2-painted-map.md](2026-12-03_brave-guy_1-2-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-2/` |
 | AR-005 | 勇氣超人 | 1-3 教官室與司令台 手繪地圖：3 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_1-3-painted-map.md](2026-12-03_brave-guy_1-3-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-3/` |
 | AR-006 | 勇氣超人 | 1-4 校門口 手繪地圖：1 間房＋遮罩 | **待製作** | [2026-12-03_brave-guy_1-4-painted-map.md](2026-12-03_brave-guy_1-4-painted-map.md) | `02_brave_guy/assets/source/pic/scene/map_1-4/` |
