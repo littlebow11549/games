@@ -1,6 +1,6 @@
 # AR-003｜勇氣超人 1-0「宿舍房間」手繪地圖
 
-- 狀態：**待製作**
+- 狀態：**已交付待檢查**
 - 共用規格（必讀，先看這份）：[painted-map-common.md](painted-map-common.md)
 - 附件（概念圖，風格、配色、材質、光源的依據）：`02_brave_guy/assets/source/pic/scene/brave_guy_scene01_1-0_dorm_concept.webp`
 - 交付資料夾：`02_brave_guy/assets/source/pic/scene/map_1-0/`
@@ -28,3 +28,21 @@
 ## 交付
 - 2 張底圖 ＋ 6 張遮罩，放 `02_brave_guy/assets/source/pic/scene/map_1-0/`，推到 `claude/fervent-ride-4h0vjm`。
 - 在本文件最下方寫「交付紀錄」（逐張檔名、實際尺寸、自我檢查、和需求不同的地方），並把 README 清單狀態改成「已交付待檢查」。
+
+
+## 交付紀錄｜2026-12-03
+
+| 檔名 | 實際尺寸 |
+|---|---|
+| `brave_guy_map_1-0_A_bedroom.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_A_bedroom_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_A_bedroom_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_A_bedroom_mask_water.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_B_lounge.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_B_lounge_mask_foliage.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_B_lounge_mask_light.png` | 1254 × 1254 |
+| `brave_guy_map_1-0_B_lounge_mask_water.png` | 1254 × 1254 |
+
+- 底圖：用原宿舍概念圖作配色、材質與道具參考，用 1-1 成品作俯視畫法參考；分開直接生成原生方圖，無縮放、拼貼或重繪舊關。A 北口延伸至畫布邊，中央月毯平貼地面，床、書桌與收納靠牆；B 南口延伸至畫布邊，兩組家具錯開形成 S 形走道，北牆出口為閉合的發光房門。無文字、UI、可遊玩角色或浮水印；A 書架有概念圖同款玩偶（非場上動物）。
+- 遮罩：逐張疊圖目視核查，三層均為純 0／255，尺寸與底圖相同且不重疊；無水面的兩張水遮罩皆全黑。植被與三角布旗走 foliage；燈罩、透光窗與門底亮縫走 light。沿用 1-1 既有花瓣圖集。
+- 接手：A 北口在畫布邊約 x=522–735，B 南口約 x=480–799；B 較寬，接圖時將共同通行區置中，請實際確認 A→B 接縫、B 的 S 形走道碰撞和北牆出口觸發。未接 H5，未改程式或正式版。
