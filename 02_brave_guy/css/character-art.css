@@ -210,3 +210,18 @@
 @media(prefers-reduced-motion:reduce) {
   .game-art .taunt.hero.character-speech:not(.has-word-art) { animation:none; }
 }
+
+.game-art #hud[data-art-style="classic2d"] .act.s1.push-palm[data-atlas-slot]::before,
+.game-art .act.s1.push-palm::before{
+ background-image:url("../assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp?v=classic-palm1")!important;
+ background-size:100% 100%!important;background-position:center!important;
+}
+.game-art .actions.base-form .act.s1.push-palm{width:62px;height:62px;right:166px;bottom:105px;border-radius:50%;background:transparent}
+@media (orientation:landscape) and (max-height:460px){
+ .game-art .actions.base-form .act.s1.push-palm{right:204px;bottom:23px}
+}
+.act.s1.push-palm>span[data-i18n]{visibility:hidden}
+.game-art #hud[data-art-style="classic2d"] .act.s1.push-palm:focus-visible{
+ outline:2px solid #effe94;outline-offset:2px;border-radius:50%;
+}
+.game-art #hud[data-art-style="classic2d"] .act.s1.push-palm:focus:not(:focus-visible){outline:none}

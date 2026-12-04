@@ -8,7 +8,7 @@ const fn=source.slice(source.indexOf('function popup('),source.indexOf('function
 function fixture(size){
  const element=(layer=null)=>{
   const tags=new Set();
-  return {style:{setProperty(){}},dataset:{},classList:{add:k=>tags.add(k),contains:k=>tags.has(k)},
+  return {style:{setProperty(){}},dataset:{},attributes:{},setAttribute(name,value){this.attributes[name]=value;},classList:{add:k=>tags.add(k),contains:k=>tags.has(k)},
    remove(){layer?.splice(layer.indexOf(this),1);},addEventListener(){}};
  };
  const world=[],ann=[];
@@ -37,6 +37,7 @@ test('atlas shouts survive the crowd cap and replace only the previous atlas sho
  assert.equal(v.ann.length,2);
  assert.equal(v.ann[0],skill);
  assert(v.ann[1].classList.contains('popup-announcement'));
+ assert.equal(v.ann[1].attributes['aria-hidden'],'true');
  assert.notEqual(v.ann[1],previous);
 });
 test('ordinary damage numbers still show without crowd pressure',()=>{

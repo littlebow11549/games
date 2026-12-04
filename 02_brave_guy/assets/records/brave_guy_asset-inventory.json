@@ -4603,5 +4603,644 @@
     "references": [
       "js/character-art-data.js"
     ]
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene01_1-0_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "c5236cc2621bbfba815655d2e728b610f8d01c6c26395e7b377d141524c2f3d6",
+    "bytes": 154447
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene02_1-1_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "014e31441b3d15f8870eef2d28e5fe61a05d92a7998d5d4ec5a578fd9c9a347c",
+    "bytes": 298589
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene03_1-2_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "67d894e3a408e5e546efb9bef43f186aa14e9249270b89ca77d3d571af7a841e",
+    "bytes": 150271
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene04_1-3_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "1b6aea6ceb84c6ce81a7207665ad4f7046069cbeb11898cad359ba3ae774d289",
+    "bytes": 250865
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene05_1-4_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "6b3305202eb190e38754454ba102b3b9b42aa9f9f9f38bb3f9ec2f50101e7f9a",
+    "bytes": 67841
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene06_2-1_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "9db5e789bb5f2940cb5b7ff9f80133447c90fe5746cba797f2cc66ec564e95e2",
+    "bytes": 239927
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene07_2-2_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "063fd29b742861cd2e4f75c5d30e9bc4c2a22dcd3bc55e98f5179062a2e8c8f6",
+    "bytes": 87882
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene08_3-0_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "593153fef7c0fbf92c874f25d2b22b6ed2bb91a462c2f3b9ec99b25f804236fc",
+    "bytes": 76853
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene09_3-1_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "9f56c0b43fe72a45f9ffd1488aae2d5f2a3276ff7cbbe0979d5817a2df98964e",
+    "bytes": 201253
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene10_3-2_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "4bea8a251f36e561526cb168e9ea1b6dad869a6a0914d82b61522bbb107933d7",
+    "bytes": 219785
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene11_3-3_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d0e5138728a81b25a05487c05f7358e7fbf689ea305713fd70f0b560569ecf84",
+    "bytes": 118090
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene12_3-4_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "7e3696925d05f216d37628c389e5e18d4d2435db5ccbbc91d5861b36e37cb730",
+    "bytes": 147237
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene13_3-5_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "f5c5da7726b2f770feacbad9240b933c7c7dad29133d764bd9d1c5cf5b8b3f98",
+    "bytes": 133215
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene14_3-6_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "7a8b33781137ece33256b727ee3e96c4ecd453f46a0a6cbb3f38fde205f55b24",
+    "bytes": 207915
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene15_3-7_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "2d5c5620904a3146a905aba82124b3718c560a31110ff656da5bbb9689020e4d",
+    "bytes": 218224
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene16_4-1_mesh.stagebin",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d5ecc903d1712aa2b75259b6dcca8866d4e3382f569cb75a2edac28e16197189",
+    "bytes": 70138
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material01_campus-wall.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "34f5e142ddbfca64c1d4ba1935dbc3cb5616a512f74b795c74886bfde9fde7c9",
+    "bytes": 34782
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material02_final-crystal.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d8b0176e3765a567c03c21c2aebea3687886c725ef89b03f06739c939dfe33b1",
+    "bytes": 37928
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material03_final-metal.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "7df4cee92d58226cc0a42b43a1d2083e5f56f2bd2f41390ec9603a3cdf1b1469",
+    "bytes": 62810
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material04_final-wall.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "28201b608af1a85679b0fd54b7b3146ce00500a757c8d207f42c9bff6665b728",
+    "bytes": 40124
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material05_forest-bark.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "9e381f07cad93c211a6630ab1fe55beec444613538aec05574406ad54e1c66e7",
+    "bytes": 89132
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material06_forest-leaves.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "c25fb628abb2b79ace9a4a1c5a9943d8f0717f2b06bef5edb98c766a7f7b57ce",
+    "bytes": 66716
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material07_forest-rock.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "555e37cbfa5406d18026c039acedba0c43723d4f47e2b7697d3be4c95da98f92",
+    "bytes": 82858
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material08_glass.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "f19fbb06735f5fee7dc210d600002d4602abcf24d62433059cd3555b2228770c",
+    "bytes": 16828
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material09_paint-brass.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "41419064d6b6d74942bee5cb9526a0d076dbf3893b5f30646337b9e22bfbd3de",
+    "bytes": 359412
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material10_paint-fabric.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "04ca93d813bfca981dc9d4e821be09cf8b377a7437ea661e13742758d80b443a",
+    "bytes": 337830
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material11_paint-moss.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "1486fedac5103ccc78117ad947d20ddf3cfe87aa48547a17770842931135991f",
+    "bytes": 372890
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material12_paint-shingle.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "107e1c28f74e6aba5c8c5896c144f8d93169a5c1d1fff069d658aa173bba483d",
+    "bytes": 308960
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material13_paint-stone.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "2cad85eb16c04e050e0480748c1362b0277522e6d8d99f084e35244d7ee84d7b",
+    "bytes": 66564
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material14_paint-wood.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "b23e0f5bd2389fed87e4eb21524711b0548ccb10750cd5580a858028e99c577c",
+    "bytes": 303692
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material15_village-wall.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "16e6d7ee240285616095045be289d95d48ed23ea5df680eeae764ca91d563655",
+    "bytes": 26640
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_material16_water.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "c2d7247547a08801e310eac17b760ed69e7277ee63000f47a8b3e4d7eefb1fa0",
+    "bytes": 43758
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene01_1-0_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d17828b6fb265df7c9ba02f2253591b9dabc880131002337551269b364b8ed45",
+    "bytes": 39358
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene02_1-1_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "1eeb8231c1fa285c7c2bf7662ea301b069f98ef4872c66003bc118b5f94812e5",
+    "bytes": 17968
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene03_1-2_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "550059a9ad398436b598a65a84190fbc510373e20d9fd7429e13f1401bc37773",
+    "bytes": 19212
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene04_1-3_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d180bd055c94a83d75d29cf5c3600d206c6036ebad52afc50f2846766990116c",
+    "bytes": 23314
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene05_1-4_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "10bc244824fcffc9f396c787c1442963e1faff62f3ca4ed834f78d97a1eba98e",
+    "bytes": 62936
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene06_2-1_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "216c698f304ba864034524afa7720358a444f62260308b31306c9e2ec1248044",
+    "bytes": 98482
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene07_2-2_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "c9696f707461f8ff1645b5256e5824aef0834aebae149adb22fc0c04b57612a1",
+    "bytes": 31380
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene08_3-0_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "b73bcf3b4769a67b4fb969737cb3b7b04939be6adb3fe384bfee984210006a83",
+    "bytes": 22328
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene09_3-1_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "d6c1f0f58efcfc2426bb6ff3f015cd0f8c22f38cb9cb15e250fc2afe89c16982",
+    "bytes": 16232
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene11_3-3_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "295f95582c049bde5fcf02c1f6fd8a3710899de3eba33963c032c5051e7ead33",
+    "bytes": 36218
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene12_3-4_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "c1855682e0f9ffe6a4e76b3b4fe1b36cecaf078d6308ae37e911b35ae179aa7a",
+    "bytes": 78404
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene13_3-5_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "69cf36a7969eaa0a6230f01892ecce5d8c700bf756fc221a64c9372c27246148",
+    "bytes": 48882
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene14_3-6_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "6754c09176f32e62d22b22913e9d62c7d8b4c1b7824de1d89bbe7dcb817e1eac",
+    "bytes": 24502
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene15_3-7_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "5948553e66c595d0b740ad809913681d3e907c699647d86b593172d33a030b91",
+    "bytes": 55538
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/stage-art/mesh-batch/brave_guy_scene16_4-1_floor.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/stage-art/mesh-batch.js"
+    ],
+    "sha256": "5f4a6785ba8effea8ece6de487bb47cb1cddd032ad5f9903cc2daf4e1f664d0b",
+    "bytes": 26328
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_1-0/brave_guy_scene01_1-0_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "df09292a9d7e8e194607eedc925af6406a2215930439d135d499672b8422f1eb",
+    "bytes": 159376
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_1-1/brave_guy_scene02_1-1_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "21e5ad5d1904595e7106149194eb35b2d58217aa047e1d2723dacf3f42debfd1",
+    "bytes": 307352
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "d6f2d8f15ce135005901534ff3d2901b465b3440a833b5a8ae160748664bf8da",
+    "bytes": 148334
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "c0816cae2e442dc06cf7938081c8714f8c3cbaca3f48f57c1f431787c31e8ded",
+    "bytes": 258007
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "9218c03a5b1183fd80e61bc3739f60b442b3f43db37bd6e419b5f060471f3aef",
+    "bytes": 70376
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "e2750bd3d010f4ab681ebb031a418b57236b0c158b6ab594d62624909fd5f853",
+    "bytes": 256665
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_maze.json",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "63b75184396ac05a63d95f9217129fadf73a61137c5588e0613225775f41e08f",
+    "bytes": 2704
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_world.json",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "26de71de8eafde3b2f181713026e6a4b0d5acb485816521a030c33ba9d0d2939",
+    "bytes": 809774
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-0/brave_guy_scene08_3-0_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "c57c2eb259896408b437c156dc09434ea309e254284c817b36dafd808d6103cd",
+    "bytes": 79708
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "cd032351416210856bb7be49ee70e54fcff2f0b0a8c2d4042dcab15da7b34acf",
+    "bytes": 207671
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "b8edf2e52907eaef63f7611a9ac3f16420ac095273834aa3c9e85773eb55f5ee",
+    "bytes": 225886
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "94bbc8b6bda34ce5c1f51292e7cf5b6d88d3091a81f33fed0abcc88c51b173a4",
+    "bytes": 122082
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "23d7aa267728f4d07d9471c39856b89406b6183d22044b2d81b30539dd9f0015",
+    "bytes": 151819
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "89ba3971d58730c5d7ed7d08e668966bd9801a3c5ef7637a413b7c6a82772abb",
+    "bytes": 137574
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "6e43a6e324d1f49c1d28599845b042dd6a7a56e9e58942dfd4c409b914ead6be",
+    "bytes": 213612
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "dd6c161765e0396c20124513ae615615c700cdc48ee7dca6e74caa8a6c30fdc5",
+    "bytes": 225373
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_mesh_original.json.gz",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "2e8eb684444d90855f27987fbaac60a7e600f39d55b313b176ede10064e87a10",
+    "bytes": 72583
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/brave_guy_material01_campus-wall_original.webp",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "2f90c216c2cb71a189d01d8fcf0550b24ea540e7cccc8026f5758e0c61fd93b2",
+    "bytes": 35662
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/scene/brave_guy_material13_paint-stone_original.webp",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json"
+    ],
+    "sha256": "53791be9ddf1eec6a5800c0e66a78ee656b5116b3f428610c51da4a5b129b319",
+    "bytes": 334214
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/icons/brave_guy_skill04_勇氣推掌_掌心.svg",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record59_courage_palm_sources.json"
+    ],
+    "sha256": "07d61fa1141597a9030b7d54af604dcd14b05d4e079bcedafd29c8d9320d37df",
+    "bytes": 1002
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/css/character-art.css"
+    ],
+    "sha256": "69fb14565dec471cbcf1563cf02efd8dae882d2c3477ded66658bc0eb3b1c0c1",
+    "bytes": 86312
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/titles/brave_guy_dialogue04_勇氣推掌_原始生成字稿.png",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record59_courage_palm_sources.json"
+    ],
+    "sha256": "a380d121eedc4381a812492916743c9909a5d5e8fcf7f879f5d3573680cc28ae",
+    "bytes": 1118464
+  },
+  {
+    "path": "02_brave_guy/assets/source/pic/titles/brave_guy_dialogue04_勇氣推掌_爆框與英文字稿.svg",
+    "status": "正式母檔／設計參考",
+    "references": [
+      "02_brave_guy/assets/records/brave_guy_record59_courage_palm_sources.json"
+    ],
+    "sha256": "a6c5e30c27f293b94a310a26809a3dd2cb8cecb7d98a612c88e5f12aa5ce35a8",
+    "bytes": 703709
+  },
+  {
+    "path": "02_brave_guy/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
+    "status": "現役載入",
+    "references": [
+      "02_brave_guy/js/palm-art.js"
+    ],
+    "sha256": "0eb7d2e55d64a388ae736f2d491f8e90ae9f11ed825cc7a6541a1c90f086645d",
+    "bytes": 220280
   }
 ]

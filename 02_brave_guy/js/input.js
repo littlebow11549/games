@@ -43,7 +43,7 @@ export function lockViewport() {
 }
 
 export class Input {
-  constructor() {
+  constructor(battleKeysActive) {
     this.stick = { x: 0, y: 0 };
     this.keys = new Set();
     this.queue = [];
@@ -153,6 +153,7 @@ export class Input {
     addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse' && e.button === 0) this.held.delete('attack'); });
 
     addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || !battleKeysActive()) return;
       if (KEY_MOVE[e.code]) { this.keys.add(e.code); e.preventDefault(); }
       const action = KEY_ACTIONS[e.code];
       if (action) {

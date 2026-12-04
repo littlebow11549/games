@@ -1,6 +1,10 @@
 {
   "version": 1,
   "date": "2026-11-20",
+  "sourceMaps": [
+    "02_brave_guy/assets/records/brave_guy_record58_campaign_mesh_sources.json",
+    "02_brave_guy/assets/records/brave_guy_record59_courage_palm_sources.json"
+  ],
   "files": [
     {
       "old": "02_brave_guy/assets/_alternate/audio-unused/music/bgm_campus.mp3",
