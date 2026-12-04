@@ -368,7 +368,6 @@ function moveHeroBy(dx, dz) {
 // 每張地圖的迷宮長相：格數越多路越窄，open 越小越像迷宮
 const MAZE_STYLE = { 1: { n: 7, open: 0.2, color: 0x5d4f9c, top: 0xc9bfff }, 2: { n: 8, open: 0.12, color: 0x24482f, top: 0x7fcf8a }, 3: { n: 8, open: 0.18, color: 0x77808f, top: 0xe9edf2 }, 4: { n: 7, open: 0.3, color: 0x2b2440, top: 0x9b6cff } };
 function buildMaze(st) {
-  if (maze) { maze.dispose(); maze = null; }
   if (!st.waves.length || st.rules.tutorial || st.id === '3-0') return;
   const style = MAZE_STYLE[st.map] || MAZE_STYLE[1];
   // 同一張地圖越後面的關卡格子越多；地獄難度再多一格
@@ -563,6 +562,13 @@ function prepareStageModel(kind) {
   deferredModelLoads.set(kind,task);
   return task;
 }
+function disposeStageScene() {
+  hallArt?.dispose(); hallArt = null;
+  hallFx?.dispose(); hallFx = null;
+  maze?.dispose(); maze = null;
+  deadEnds = null;
+}
+
 function startStage(index, character=null) {
   game.walkTest=false;
   if(((save.rounds||0)>=3||save.secretCharacters.length>0)&&character===null){
@@ -616,27 +622,25 @@ function startStage(index, character=null) {
   if(index===STAGES.length-1&&!guest())cinematics.prepareEnding().catch(()=>{});
   if(st.id==='3-0')audio.sfx('punch_clock');
   if(st.boss)cinematics.prepareBoss(BOSS_GROUPS[st.boss]||[st.boss]).catch(()=>{});
-  hallArt?.dispose(); hallArt = null;
-  hallFx?.dispose(); hallFx = null;
+  disposeStageScene();
   ({ sun } = buildWorld(scene, st.theme, Q()));
   const paintedPreview=SCENE_VARIANT==='painted'&&stageArt&&paintedMaps?.PAINTED_MAPS[st.id];
   const mapLayout=campaignPack?.meta||paintedPreview;
   const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
   if(mapLayout){
-    maze?.dispose();
     maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell);
     maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
     hallArt=campaignPack
       ?campaignScenes.dressBatch(THREE,scene,{maze,sun,camera,quality:Q(),data:campaignPack})
       :paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
+    maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
     hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q()});
   } else if(stageArt&&st.id==='1-1') {
-    maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
+    maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
   } else if(stageArt?.STORY_DESIGN[st.id]) {
     const dreamPreview=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm;
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, dreamPreview?dreamDorm.DREAM_ROWS:pack.STORY_QUALITY[st.id].rows);scene.add(maze.group);
+    maze=stageArt.makeStoryMaze(THREE, dreamPreview?dreamDorm.DREAM_ROWS:pack.STORY_QUALITY[st.id].rows);scene.add(maze.group);
     hallArt=dreamPreview?dreamDorm.dressDreamDorm(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows}):pack.dressStoryQuality(THREE,scene,stageArt.STORY_DESIGN[st.id],maze,sun,Q(),camera,hero);
   } else buildMaze(st);
 
@@ -3173,6 +3177,7 @@ function showMenu() {
   game.phase = 'ready';
   game.bgm = null; audio.playBgm(audio.tracks.bgm_title ? 'bgm_title' : null);
   clearField();
+  disposeStageScene();
   $('hud').hidden = true;
   $('dialog').hidden = true;
   $('overlay').classList.remove('result');
