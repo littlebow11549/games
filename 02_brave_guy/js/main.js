@@ -13,7 +13,7 @@ let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
   if (id==='1-1' && SCENE_VARIANT==='campus') {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261204campusbreeze');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }

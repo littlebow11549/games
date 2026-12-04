@@ -629,3 +629,9 @@
 ### AR-024 教學大樓試走底圖
 
 [指定 PNG 母檔](../source/pic/scene/map_1-1/brave_guy_scene02_campus-route-detail.png) 和 [無損 WebP](../runtime/stage-art/brave_guy_scene02_campus-route-detail.webp) 均為 1122 × 1402，解碼為 RGBA 後 SHA-256 前 16 碼均為 `88482605dbb3969f`。使用於 1-1 的 campus 預覽。[同機位學生比例稿](../_alternate/campus-route/brave_guy_scene02_student-study-detail.png) 為 780 × 1688，保存在備選素材區。
+
+### AR-025 教學大樓四區高清試走底圖與動態遮罩
+
+- [來源資料夾](../source/pic/scene/map_1-1/) 中的 `brave_guy_scene02_campus-hd-{nw,ne,sw,se}.png` 為四張獨立重繪母檔，每張 1134 × 1387。AR-024 原畫供拼接定位與製作遮罩。
+- [執行素材](../runtime/stage-art/) 使用同名的四張無損 WebP，每張 1049 × 1302。每邊含 16 像素相鄰取樣。全圖可見內容為 2034 × 2540。
+- [動態遮罩](../runtime/stage-art/brave_guy_scene02_campus-motion.png) 為 561 × 701 無損 RGB PNG，紅色控制水面覆蓋，綠色控制植物，藍色記錄河道斜率。[原有花瓣圖集](../runtime/stage-art/painted_1-1_fx.webp) 提供左上格供落花使用。

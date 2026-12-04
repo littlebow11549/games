@@ -46,6 +46,7 @@
 | AR-022 | 勇氣超人 | 1-1 水渠旁溫室實機疊畫 | 已交付，待確認方向 | [需求與底圖](2026-12-04_brave-guy_1-1-greenhouse-paintover.md) | `02_brave_guy/assets/_alternate/` |
 | AR-023 | 勇氣超人 | 1-1 全關地圖、角色比例及模組拼裝 | 全圖、比例圖及構建規劃已交付，待搭樣段 | [完整關卡規劃](2026-12-04_brave-guy_1-1-campus-map.md) | `02_brave_guy/assets/_alternate/` |
 | AR-024 | 勇氣超人 | 1-1 全圖近景細節重繪 | 已交付，接入 1-1 預覽 | [需求](2026-12-04_brave-guy_1-1-campus-detail.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
+| AR-025 | 勇氣超人 | 1-1 四區高清無縫底圖 | 已接入 1-1 預覽，四邊無縫驗證通過 | [需求](2026-12-04_brave-guy_1-1-hd-tiles.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
