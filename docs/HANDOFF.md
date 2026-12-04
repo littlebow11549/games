@@ -1,5 +1,7 @@
 # 專案交接入口
 - 2026-12-04 勇氣超人：3D 辦公室角落原型（`02_brave_guy/proto/office-corner/`），發出 AR-021 手繪貼圖需求，未接入遊戲。[交接](handoffs/2026-12-04-brave-guy-3d-office-trial.md)
+- 2026-12-04 勇氣超人正式入口改用 16 關擴建後的 3D 場景，涵蓋 1-0 至 4-1。[場景來源、正式入口與驗證紀錄](handoffs/2026-12-03-brave-guy-scene-upgrade.md#production-20261204)
+
 - 2026-12-03 勇氣超人：AR-019／020 修改圖接入，?scene=painted 共 16 關手繪地圖（1-0～4-1）全部可玩，待使用者驗收。
 
 - 2026-12-03 勇氣超人 AR-020：主管桌朝南、椅靠北牆，底圖和三遮罩按原檔名交付。[自檢與交接](art-requests/2026-12-03_brave-guy_3-0-desk-facing.md)。未接入 H5 或發布。

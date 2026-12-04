@@ -4,18 +4,23 @@ import {bossHealthRows} from './boss-health.js?v=20261127burstframe';
 import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
-// Experimental scene dressing for review: ?scene=claude swaps the 1-0 decor layer only.
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
+const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
+let campaignScenes=null;
+async function prepareCampaignScene(id){
+  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261204scenes');
+  return campaignScenes.prepareBatch(id);
+}
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
 if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261203walk4').then(m=>stageArt=m).catch(e=>{console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261203walk4').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261127ready';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261204scenes';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261120assets';
-import { createGuestCombat } from './guest-combat.js?v=20261127cleancues';
+import { createGuestCombat } from './guest-combat.js?v=20261204scenes';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
 import { makeBurstAura } from './burst-aura.js?v=20261202radiance';
 import { findDeadEnds } from './dead-ends.js?v=20261203deadend';
@@ -363,7 +368,6 @@ function moveHeroBy(dx, dz) {
 // 每張地圖的迷宮長相：格數越多路越窄，open 越小越像迷宮
 const MAZE_STYLE = { 1: { n: 7, open: 0.2, color: 0x5d4f9c, top: 0xc9bfff }, 2: { n: 8, open: 0.12, color: 0x24482f, top: 0x7fcf8a }, 3: { n: 8, open: 0.18, color: 0x77808f, top: 0xe9edf2 }, 4: { n: 7, open: 0.3, color: 0x2b2440, top: 0x9b6cff } };
 function buildMaze(st) {
-  if (maze) { maze.dispose(); maze = null; }
   if (!st.waves.length || st.rules.tutorial || st.id === '3-0') return;
   const style = MAZE_STYLE[st.map] || MAZE_STYLE[1];
   // 同一張地圖越後面的關卡格子越多；地獄難度再多一格
@@ -558,6 +562,13 @@ function prepareStageModel(kind) {
   deferredModelLoads.set(kind,task);
   return task;
 }
+function disposeStageScene() {
+  hallArt?.dispose(); hallArt = null;
+  hallFx?.dispose(); hallFx = null;
+  maze?.dispose(); maze = null;
+  deadEnds = null;
+}
+
 function startStage(index, character=null) {
   game.walkTest=false;
   if(((save.rounds||0)>=3||save.secretCharacters.length>0)&&character===null){
@@ -570,7 +581,9 @@ function startStage(index, character=null) {
   const selectedCharacter=hero.character;
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
-  const needsArt=stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
+  const campaignPack=useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
+  const needsCampaign=useCampaignScenes&&!campaignPack;
+  const needsArt=!useCampaignScenes&&stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
   const pack=needsArt?stageArt.preparedStageArt(stageId):null;
   const stageVisualKinds=selectedCharacter==='angel'?['angel_playable','student_spirit']:selectedCharacter==='nightmare'?['nightmare','brave_spirit']:[STAGES[index].form];
   if(selectedCharacter!=='angel'&&selectedCharacter!=='nightmare')stageVisualKinds.push('brave');
@@ -592,9 +605,9 @@ function startStage(index, character=null) {
   if (st.boss==='incubus') stageVisualKinds.push('incubus','incubus_final');
   const pendingModels=stageVisualKinds.filter(kind=>deferredModels.has(kind));
   const needsNightmareSpirit=selectedCharacter==='nightmare'&&!nightmareSpiritIsReady();
-  if(!gameplayIsReady(selectedCharacter)||(needsArt&&!pack)||pendingModels.length||needsNightmareSpirit){
+  if(needsCampaign||!gameplayIsReady(selectedCharacter)||(needsArt&&!pack)||pendingModels.length||needsNightmareSpirit){
     game.phase='loading-assets';$('overlay').hidden=true;
-    waitForArtwork(()=>Promise.all([prepareGameplay(selectedCharacter),needsArt?stageArt.prepareStageArt(stageId):null,needsNightmareSpirit?prepareNightmareSpirit():null,...pendingModels.map(prepareStageModel)]),()=>startStage(index,selectedCharacter));
+    waitForArtwork(()=>Promise.all([prepareGameplay(selectedCharacter),needsCampaign?prepareCampaignScene(stageId):null,needsArt?stageArt.prepareStageArt(stageId):null,needsNightmareSpirit?prepareNightmareSpirit():null,...pendingModels.map(prepareStageModel)]),()=>startStage(index,selectedCharacter));
     return;
   }
   audio.stopCelebration();input.takeActions();
@@ -609,32 +622,35 @@ function startStage(index, character=null) {
   if(index===STAGES.length-1&&!guest())cinematics.prepareEnding().catch(()=>{});
   if(st.id==='3-0')audio.sfx('punch_clock');
   if(st.boss)cinematics.prepareBoss(BOSS_GROUPS[st.boss]||[st.boss]).catch(()=>{});
-  hallArt?.dispose(); hallArt = null;
-  hallFx?.dispose(); hallFx = null;
+  disposeStageScene();
   ({ sun } = buildWorld(scene, st.theme, Q()));
   const paintedPreview=SCENE_VARIANT==='painted'&&stageArt&&paintedMaps?.PAINTED_MAPS[st.id];
-  const conceptPreview=paintedPreview||(SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id]);
-  if(paintedPreview){
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, paintedPreview.rows, paintedPreview.cell);maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
-    hallArt=paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
+  const mapLayout=campaignPack?.meta||paintedPreview;
+  const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
+  if(mapLayout){
+    maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell);
+    maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
+    hallArt=campaignPack
+      ?campaignScenes.dressBatch(THREE,scene,{maze,sun,camera,quality:Q(),data:campaignPack})
+      :paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
+    maze=stageArt.makeStoryMaze(THREE, conceptStages.conceptRows(st.id));scene.add(maze.group);
     hallArt=conceptStages.dressConceptStage(THREE,scene,{id:st.id,maze,sun,quality:Q()});
   } else if(stageArt&&st.id==='1-1') {
-    maze?.dispose(); maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
+    maze=stageArt.makeSunnyMaze(THREE);scene.add(maze.group);
   } else if(stageArt?.STORY_DESIGN[st.id]) {
     const dreamPreview=SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm;
-    maze?.dispose(); maze=stageArt.makeStoryMaze(THREE, dreamPreview?dreamDorm.DREAM_ROWS:pack.STORY_QUALITY[st.id].rows);scene.add(maze.group);
+    maze=stageArt.makeStoryMaze(THREE, dreamPreview?dreamDorm.DREAM_ROWS:pack.STORY_QUALITY[st.id].rows);scene.add(maze.group);
     hallArt=dreamPreview?dreamDorm.dressDreamDorm(THREE,scene,{maze,sun,quality:Q(),rows:maze.rows}):pack.dressStoryQuality(THREE,scene,stageArt.STORY_DESIGN[st.id],maze,sun,Q(),camera,hero);
   } else buildMaze(st);
 
-  if (!conceptPreview && stageArt && st.id === '1-1' && maze) {
+  if (!mapLayout && !conceptPreview && stageArt && st.id === '1-1' && maze) {
     hallArt = pack.dressCampus3D(THREE,scene,{world:sun.parent,maze,sun,camera,hero,quality:Q(),radius:ARENA_RADIUS});
     hallFx = pack.createHallwayFx(THREE,scene);
   }
   deadEnds=findDeadEnds(maze);
-  const previewScene=(SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm)||conceptPreview;
-  stageArt?.applyStageGrade(previewScene?'scene-preview':st.id,scene,sun);
+  const hasOwnGrade=mapLayout||conceptPreview||(SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm);
+  stageArt?.applyStageGrade(hasOwnGrade?'scene-preview':st.id,scene,sun);
   // 有小怪波次的關卡最後多一波「狂潮」：前面出過的怪全部再來一次，數量再多三成
   game.waves = st.waves.slice();
   if (st.waves.length && !st.rules.tutorial && st.id !== '3-0') {
@@ -1667,7 +1683,7 @@ function addHazard(type, pos, r, warn, life) {
 
 // 守關者的招式庫。start 在出招瞬間呼叫；update 每幀呼叫，回傳 true 表示這招結束。
 // range／minRange 是與主角距離的條件，cd 是這招的冷卻。
-const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,hurt:n=>hurtHero(n),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:pos=>clampArena(pos,1)});
+const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,arenaCenter:()=>maze?.startAtSpawn&&maze.boss,hurt:n=>hurtHero(n),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:pos=>clampArena(pos,1)});
 const MOVES = {
  ...nightmareBossSkills.moves,
   slam: { range: 5, cd: 3,
@@ -2584,7 +2600,10 @@ function updateShots(dt) {
     if(s.owner&&(!alive(s.owner)||s.owner.shield||s.owner.untouchable)){s.life=0;continue;}
     s.mesh.position.addScaledVector(s.vel, dt);
     if(s.pan)s.mesh.rotation.y+=dt*13;
-    const out = Math.hypot(s.mesh.position.x, s.mesh.position.z) > ARENA_RADIUS + 3;
+    const {x,z}=s.mesh.position, bounds=maze?.startAtSpawn&&maze.bounds;
+    const out=bounds
+      ?x<bounds.minX-3||x>bounds.maxX+3||z<bounds.minZ-3||z>bounds.maxZ+3
+      :Math.hypot(x,z)>ARENA_RADIUS+3;
     if (s.hostile && maze && maze.blocked(s.mesh.position)) s.life = 0; // 敵人的子彈會被牆擋下
     if (s.hostile) {
       if (dist2d(s.mesh.position, hero.pos) < s.radius + HERO.radius && hero.invuln <= 0 && hero.state !== 'transforming') {
@@ -3071,7 +3090,7 @@ function frame(now) {
   hallArt?.update(frozen?0:dt);
   if (hallArt?.progress && game.phase === 'playing') {
     const opened = hallArt.progress.sync({ wave: game.wave, cleared: !game.queue.length && enemies.every(e => e.state === 'dead') });
-    for (const at of opened) { popup(at, 2.4, '通道開啟！', 'good'); audio.sfx('wave'); }
+    for (const at of opened) { popup(at, 2.4, tr('通道開啟！','Passage open!','通路が開いた！'), 'good'); audio.sfx('wave'); }
   }
   hallFx?.update(frozen?0:dt);
   burstAura.update(hero,game);
@@ -3158,6 +3177,7 @@ function showMenu() {
   game.phase = 'ready';
   game.bgm = null; audio.playBgm(audio.tracks.bgm_title ? 'bgm_title' : null);
   clearField();
+  disposeStageScene();
   $('hud').hidden = true;
   $('dialog').hidden = true;
   $('overlay').classList.remove('result');

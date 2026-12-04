@@ -13,6 +13,11 @@
 
 使用狀態：{'現役載入': 230, '正式母檔／設計參考': 201, '未使用備選': 106}。正式母檔／設計參考不等於已載入遊戲；不以收錄在索引內當作使用證據。
 
+### 2026-12-04 正式戰鬥場景
+
+16 關共用[分關場景包與貼圖](../runtime/stage-art/mesh-batch/)。每個 `.stagebin` 包含該關的基礎碰撞圖、網格與材質設定，依關卡載入。[載入器](../../js/stage-art/mesh-batch.js) 對應關卡與貼圖，[擴區配置](../../js/stage-art/expansion.js) 定義 40 個新增區域。[接入與驗證紀錄](../../../docs/handoffs/2026-12-03-brave-guy-scene-upgrade.md#production-20261204)
+
+
 [新舊檔名對照](./brave_guy_asset-renames.json) · [機器可讀索引](./brave_guy_asset-inventory.json)
 
 **惡夢超人獨立表情特輯：尚未找到原檔。** 已有定案設定集內的六個表情，兩者明確區分。技能圖集重繪須等本次歸檔驗證完成。
