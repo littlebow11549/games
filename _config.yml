@@ -1,3 +1,4 @@
 # The game loads the shipped WebP tiles. Keep scene paint masters in the Git archive.
 exclude:
   - 02_brave_guy/assets/source/pic/scene
+  - 02_brave_guy/assets/source/pic/cinematics

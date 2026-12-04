@@ -94,3 +94,8 @@ body.in-cinematic #hud,body.in-cinematic #world-ui,body.in-cinematic #dialog{vis
  #cinema[data-art-ready=true][data-mode=awakening] .cinema-name{font-size:16px;padding:3px 12px}
  #cinema[data-art-ready=true][data-mode=awakening] .cinema-caption p{min-height:74px;padding:14px 26px;font-size:16px}
 }
+
+#cinema[data-location] :is(.cinema-storyboard,.picture-film,.victory-storyboard){opacity:var(--picture-opacity,1)}
+#cinema[data-location=defeat]{background:linear-gradient(180deg,#13101dbb,transparent 32%,#341b352e 58%,#120e1fe0)}
+
+#chapter-still{position:absolute;inset:0;width:100%;height:100%;padding:5vh 0 max(24vh,150px);box-sizing:border-box;object-fit:contain;background:#10141b;pointer-events:none}

@@ -13,18 +13,18 @@
 <link rel="stylesheet" href="css/overlay-art.css?v=20261120assets">
 <link rel="stylesheet" href="css/feedback-art.css?v=20261120assets">
 <link rel="stylesheet" href="css/hud-art.css?v=20261203workerhud">
-<link rel="stylesheet" href="css/transform-art.css?v=20261120assets">
+<link rel="stylesheet" href="css/transform-art.css?v=20261204routefilm-20261120assets">
 <link rel="stylesheet" href="css/system-art.css?v=20261127comicmatch">
-<link rel="stylesheet" href="css/cinematics.css?v=20261127cutscenepaper">
-<link rel="stylesheet" href="css/opening.css?v=20261120assets">
+<link rel="stylesheet" href="css/cinematics.css?v=20261204routefilm">
+<link rel="stylesheet" href="css/opening.css?v=20261204routefilm">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
-<link rel="modulepreload" href="js/main.js?v=20261204routes">
+<link rel="modulepreload" href="js/main.js?v=20261204routefilm">
 <link rel="modulepreload" href="js/world.js?v=20261120assets">
 <link rel="modulepreload" href="js/visuals.js?v=20261204punch1">
 <link rel="modulepreload" href="js/fx.js?v=20261127impactpriority">
 <link rel="modulepreload" href="js/input.js?v=20261204keys">
 <link rel="modulepreload" href="js/audio.js?v=20261127transformaudio">
-<link rel="modulepreload" href="js/story.js?v=20261120assets">
+<link rel="modulepreload" href="js/story.js?v=20261204routefilm">
 <link rel="preload" href="assets/fonts/brave_guy_font01_huninn-subset.woff2?v=20261120assets" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/brave_guy_font03_notosanstc-black-subset.woff2?v=20261120assets" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/loading.css?v=20261127loadorbit">
@@ -123,6 +123,7 @@
 <div class="combo" id="combo" hidden><b id="combo-n">0</b><span data-i18n="連擊">連擊</span></div>
 
 <div id="dialog" class="dialog" hidden>
+  <img id="chapter-still" alt="" hidden>
   <div id="tf-art" class="tf-art" hidden aria-hidden="true">
     <div class="tf-picture"></div>
     <div class="tf-sign-card" hidden><img alt=""><b data-i18n="請稍候">請稍候</b></div>
@@ -219,7 +220,7 @@
   window.__progress(3, '開始讀取');
   var entry = document.createElement('script');
   entry.type = 'module';
-  entry.src = 'js/main.js?v=20261204routes';
+  entry.src = 'js/main.js?v=20261204routefilm';
   entry.onerror = function () {
     window.__fail(['遊戲程式載入失敗，請重新載入。','The game failed to load. Please retry.','ゲームを読み込めませんでした。再読み込みしてください。'][language]);
   };

@@ -1,3 +1,4 @@
+import {routeShots} from './route-cinema-art.js';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261204palm';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261204palm';
 import {makeCrowdVisualBudget,makeCrowdResolution,needsChaseSight} from './crowd-visual-budget.js?v=20261127quality';
@@ -61,15 +62,15 @@ import { Fx } from './fx.js?v=20261127impactpriority';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
-import { createCinematics } from './cinematics.js?v=20261202portraitgate';
+import { createCinematics } from './cinematics.js?v=20261204routefilm';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261202portraitgate';
-import { createOpening } from './opening.js?v=20261202portraitgate';
+import { createOpening } from './opening.js?v=20261204routefilm';
 import { createMenuMotion } from './menu-motion.js?v=20261120castfix';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261120assets';
 import { Input, lockViewport } from './input.js?v=20261204keys';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261127transformaudio';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261204routefilm';
 import { GameAudio } from './audio.js?v=20261127transformaudio';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261120assets';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261204routefilm';
 import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261120assets';
 import { makeMaze } from './maze.js?v=20261120assets';
 import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261120assets';
@@ -311,7 +312,7 @@ function focusBattle() {
 }
 const input = new Input(battleKeysActive);
 let audio = new GameAudio(null);
-const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked);
+const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked, renderLocation);
 const menuMotion = createMenuMotion();
 const opening = createOpening(() => audio, () => orientationGate.blocked);
 progress(76, '讀取設定');
@@ -711,6 +712,7 @@ const startGame = () => startStage(game.stage);
 // ---------- 對話 ----------
 
 // 播放一段對話，播完呼叫 done。對話期間遊戲暫停。
+const chapterShots = routeShots('years');
 const transformArt = createTransformArt($('tf-art'), (id, stillCurrent) => {
   for (const sound of TRANSFORM_SFX[id] || []) audio.sfx(sound, {sampleOnly: true, stillCurrent});
 });
@@ -727,6 +729,10 @@ function showLine() {
   if (dialog.pendingLine) return;
   $('dialog').hidden = false;
   const [who, text, art] = dialog.lines[dialog.i];
+  const chapter = $('chapter-still');
+  const frame = art === 'dorm-dawn' ? chapterShots[0] : art === 'office-night' ? chapterShots[1] : null;
+  chapter.hidden = !frame;
+  if (frame && chapter.getAttribute('src') !== frame) chapter.src = frame;
   const transformation = dialog.lines === FIRST_TRANSFORM;
   transformArt.show(transformation ? art : null,
     transformation ? dialog.lines[dialog.i + 1]?.[2] : null);
@@ -1332,14 +1338,34 @@ const updateBossHealth=(()=>{
   }
  };
 })();
+// Use the same projected points for an establishing shot and the subsequent enemy spawn.
+function bossPosition(kinds,index){
+  const anchor=maze?.boss||{x:0,z:-7};
+  const p=new THREE.Vector3(anchor.x+(index-(kinds.length-1)/2)*2.8,0,anchor.z);
+  return maze?.nearestWalkable ? maze.nearestWalkable(p,BOSSES[kinds[index]].radius) : p;
+}
+const locationCamera=new THREE.PerspectiveCamera();
+const locationFocus=new THREE.Vector3(),locationOffset=new THREE.Vector3(),locationTarget=new THREE.Vector3();
+function renderLocation(mode,index,travel){
+  if(!hero.visual||!maze||!sun)return false;
+  const kinds=BOSS_GROUPS[stage().boss]||[stage().boss];
+  const target=mode==='defeat'?hero.pos:mode==='boss'?bossPosition(kinds,index):
+    game.bossActors?.[index]?.pos||maze.boss||hero.pos;
+  locationFocus.copy(hero.pos).lerp(locationTarget.set(target.x,0,target.z),travel);
+  locationCamera.copy(camera,false);
+  locationOffset.copy(camera.position).sub(camTarget);
+  if(mode==='defeat')locationOffset.multiplyScalar(1-.12*travel);
+  locationCamera.position.copy(locationFocus).add(locationOffset);
+  locationCamera.lookAt(locationFocus.x,locationFocus.y+.45,locationFocus.z);
+  locationCamera.updateMatrixWorld();renderer.render(scene,locationCamera);
+  return true;
+}
 function spawnBossActual() {
   game.bossSpawned = true;
   const key = stage().boss;
   const kinds = BOSS_GROUPS[key] || [key];
   game.bossKinds = kinds; // 記下目前守關者，供切語系時重算名牌
-  const anchor=maze?.boss || {x:0,z:-7};
-  game.bossActors=kinds.map((k,i)=>kinds.length===1?spawnEnemy(k):
-    spawnEnemy(k,new THREE.Vector3(anchor.x+(i-(kinds.length-1)/2)*2.8,0,anchor.z)));
+  game.bossActors=kinds.map((k,i)=>spawnEnemy(k,bossPosition(kinds,i)));
   const names = kinds.map((k) => t(BOSSES[k].name)).join(t('＋'));
   banner('心魔來襲');
   audio.sfx('boss_appear'); // 守關者登場音效
