@@ -5,7 +5,7 @@ import { angelText, angelFont } from './angel-language.js?v=20261120assets';
 import { createAngelIceFx } from './angel-ice-fx.js?v=20261127icebloom';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Owns all guest projectiles, drones and delayed casts. Simulation time only.
-export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,arena,constrain=()=>{}}) {
+export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,arena,constrain=(p,margin)=>p.clampLength(0,arena-margin)}) {
  const bolts=[], casts=[], angelIce=[];
  const ice=(pos,phase,follow,life)=>{const art=createAngelIceFx(scene,pos,phase,follow,life);angelIce.push({art,left:art.life});};
  let attackStep=0,attackGap=0,barrierCast=null;
@@ -54,7 +54,7 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
    }else if(name==='skill2'){
     area(from,9,2.5,name,3,0xa2eeff);ice(from,'nova');casts.push({kind:'snow',pos:from,life:2,tick:0});audio.sfx('quake');
    }else if(name==='skill3'){
-    const points=Array.from({length:5},(_,i)=>{const a=hero.yaw+i*Math.PI*2/5,p=from.clone().add(new THREE.Vector3(Math.sin(a)*4.5,0,Math.cos(a)*4.5));if(p.length()>arena-1)p.setLength(arena-1);ice(p,'barrier-mark',null,.3+i*.15);return p});
+    const points=Array.from({length:5},(_,i)=>{const a=hero.yaw+i*Math.PI*2/5,p=from.clone().add(new THREE.Vector3(Math.sin(a)*4.5,0,Math.cos(a)*4.5));constrain(p,1);ice(p,'barrier-mark',null,.3+i*.15);return p});
     const barrier=new THREE.Group();barrier.name='angel-repelling-barrier';
     const shell=new THREE.Mesh(new THREE.SphereGeometry(4.5,32,16,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:0x9eefff,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));barrier.add(shell);
     ice(from,'barrier',hero.pos);

@@ -1,7 +1,7 @@
 import { createRoyalArsenal } from './royal-arsenal.js?v=20261127combatfinal';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Same four nightmare mechanics, with readable windups and dodgeable hostile shots.
-export function createNightmareBossSkills({scene,hero,fx,hurt,shot,say,announce,clamp,arena=40}){
+export function createNightmareBossSkills({scene,hero,fx,hurt,shot,say,announce,clamp,arena=40,arenaCenter=()=>null}){
  const active=[];const color=0xad61ff;
  const live=e=>e.hp>0&&!e.gone&&e.state!=='dead'&&!e.shield&&!e.untouchable;
  const distanceToSegment=(p,a,b)=>{const d=b.clone().sub(a),l=d.lengthSq();return p.distanceTo(a.clone().addScaledVector(d,l?Math.max(0,Math.min(1,p.clone().sub(a).dot(d)/l)):0));};
@@ -36,7 +36,14 @@ export function createNightmareBossSkills({scene,hero,fx,hurt,shot,say,announce,
   nShout:{cd:7,range:13,start(e){cast(e,'skill3',13.6);e.aim=e.pos.clone()},update(e){if(e.cast.t<.8)return false;fx.releaseWave(e.aim,13.6,color,.61);fx.releaseWave(e.aim,10.6,0xe2bbff,.42);if(hero.pos.distanceTo(e.aim)<13.6){const hp=hero.hp;hurt(190);if(hero.hp<hp&&hero.state!=='dead'){hero.stunT=Math.max(hero.stunT,.55);}}return true;}},
   nKing:{cd:20,cond:e=>e.hp<e.maxHp*.75&&!active.some(c=>c.owner===e),start(e){cast(e,'ult',6)},update(e){if(e.cast.t<1.15)return false;fx.releaseWave?.(e.pos,5.7,0xd998ff,.46);drones(e,true);return true;}}
  };
- return {moves,get state(){return active.map(c=>({count:c.nodes.length,life:c.life,ult:c.ult,arsenal:c.arsenal?.state,positions:c.nodes.map(m=>({x:m.position.x,z:m.position.z}))}))},update(dt){for(let i=active.length-1;i>=0;i--){const c=active[i];c.life-=dt;if(c.ult&&live(c.owner)&&c.life<=.9&&!c.bombs){c.bombs=Array.from({length:10},(_,k)=>{const p=k===0?hero.pos.clone():new THREE.Vector3(Math.cos(k*2.4)*arena*.8*Math.sqrt(k/10),0,Math.sin(k*2.4)*arena*.8*Math.sqrt(k/10));clamp(p);fx.telegraph(p,4,Math.max(.01,c.life),color,'impact');return p;});}
+ return {moves,get state(){return active.map(c=>({count:c.nodes.length,life:c.life,ult:c.ult,arsenal:c.arsenal?.state,positions:c.nodes.map(m=>({x:m.position.x,z:m.position.z}))}))},update(dt){for(let i=active.length-1;i>=0;i--){const c=active[i];c.life-=dt;if(c.ult&&live(c.owner)&&c.life<=.9&&!c.bombs){
+ const center=arenaCenter()||{x:0,z:0};
+ c.bombs=Array.from({length:10},(_,k)=>{
+  const r=arena*.8*Math.sqrt(k/10);
+  const p=k===0?hero.pos.clone():new THREE.Vector3(center.x+Math.cos(k*2.4)*r,0,center.z+Math.sin(k*2.4)*r);
+  clamp(p);fx.telegraph(p,4,Math.max(.01,c.life),color,'impact');return p;
+ });
+}
 if(c.life<=0&&live(c.owner)&&c.bombs){let hit=false;for(const [k,p] of c.bombs.entries()){fx.dome(p,3.5,0x9b4bdb,.42);if(k<5)fx.releaseWave?.(p,4,0xde9dff,.33);fx.burst(p,k%2?0xae67ff:0xffc8ee,8,7,.4,.16);if(!hit&&hero.pos.distanceTo(p)<4){hurt(130);hit=true;}}}
 if(!live(c.owner)||c.life<=0){dispose(c);active.splice(i,1);continue;}if(c.arsenal){c.arsenal.update(dt);continue;}c.tick-=dt;for(let k=0;k<c.nodes.length;k++){const a=c.life*.7+k*Math.PI*2/c.nodes.length;const center=hero.hp>0&&hero.state!=='dead'?hero.pos:c.owner.pos;const goal=new THREE.Vector3(center.x+Math.cos(a)*6,2.3,center.z+Math.sin(a)*6);const delta=goal.sub(c.nodes[k].position),d=delta.length();if(d)c.nodes[k].position.addScaledVector(delta,Math.min(1,12*dt/d));const [core,band]=c.nodes[k].children;core.rotation.y+=dt*4.8;band.rotation.z+=dt*2.4;const charge=Math.max(0,1-c.tick/.23);core.scale.setScalar(1+charge*.22);}if(c.tick<=0){c.tick=c.ult?.6:.65;for(const [k,m] of c.nodes.entries()){const d=m.position.distanceTo(hero.pos);if(hero.hp<=0||hero.state==='dead'||d>10)continue;const yaw=Math.atan2(hero.pos.x-m.position.x,hero.pos.z-m.position.z)+(c.ult?(k%3-1)*.14:0);fx.burst(m.position,k%2?0xbf88ff:0xf3d9ff,3,2.5,m.position.y,.105);shot(m.position,yaw,{owner:c.owner,pua:k+Math.floor(c.life*2),dmg:c.ult?65:85,speed:16,radius:.35,color,life:Math.min(8,d/16+.7)});}}}},clear(){active.forEach(dispose);active.length=0}};
 }
