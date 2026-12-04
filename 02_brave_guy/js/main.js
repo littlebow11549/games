@@ -1,3 +1,5 @@
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261204palm';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261204palm';
 import {makeCrowdVisualBudget,makeCrowdResolution,needsChaseSight} from './crowd-visual-budget.js?v=20261127quality';
 import {makeEnemySeparation} from './crowd-separation.js?v=20261127ready';
 import {bossHealthRows} from './boss-health.js?v=20261127burstframe';
@@ -35,7 +37,7 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
-import { createVisual, loadModel } from './visuals.js?v=20261127kaban';
+import { createVisual, loadModel } from './visuals.js?v=20261204punch1';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -778,6 +780,7 @@ function popup(world, height, text, cls = '', voice = '') {
     // A new atlas shout replaces only its predecessor, not a skill title.
     layer.querySelector('.popup-announcement')?.remove();
     el.classList.add('popup-announcement');
+    el.setAttribute('aria-hidden','true');
     layer.append(el);
   } else ui.append(el);
   el.addEventListener('animationend', () => el.remove());
@@ -792,7 +795,9 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   el.dataset.action = action;
   el.dataset.character = character;
   el.dataset.caster = caster === hero ? 'player' : 'boss';
-  const title = characterSkillTitle(character, action);
+  const isPlayerPalm = action === 'pushPalm' && caster === hero;
+  if (!isPlayerPalm) el.setAttribute('aria-hidden', 'true');
+  const title = isPlayerPalm ? palmTitleFor(lang) : characterSkillTitle(character, action);
   if (title) el.append(title);
   else { el.classList.add('system-lettering'); el.textContent = angelText(t(label)); }
   const p = screenPos(caster.pos, height);
@@ -802,7 +807,9 @@ function showSkillCastName(action, label, caster = hero, character = caster.char
   }
   layer.querySelector(`.skill-cast-name[data-caster="${el.dataset.caster}"]`)?.remove();
   layer.append(el);
-  el.addEventListener('animationend', () => el.remove(), { once: true });
+  el.addEventListener('animationend', event => {
+    if (event.target === el && !event.pseudoElement) el.remove();
+  });
 }
 
 // Existing 4 × 2 atlas; one non-looping burst, removed on completion.
@@ -903,6 +910,18 @@ function updateHud() {
 
   for (const btn of ACT_BUTTONS) {
     const a = btn.dataset.action;
+    const palm=a==='skill1'&&palmAvailable();
+    if(a==='skill1')btn.classList.toggle('push-palm',palm);
+    if(palm){
+      boolIfChanged(btn,'hidden',false);
+      btn.classList.remove('unlearned');
+      btn.classList.toggle('locked',hero.silenceT>0);
+      attrIfChanged(btn,'aria-disabled',String(hero.silenceT>0 || hero.cds.pushPalm>0));
+      attrIfChanged(btn,'aria-label',palmLabel());
+      attrIfChanged(btn,'title',palmLabel());
+      btn.style.setProperty('--cd',`${(hero.cds.pushPalm||0)/PUSH_PALM.cd}turn`);
+      continue;
+    }
     const buttonHidden = a==='transform' ? (guest()?game.final||hero.guilt<hero.guiltMax||hero.guestBurstT>0:brave || !canTransform() || hero.courage < GAUGE.courageMax) : Boolean(SKILLS[a]) && !brave;
     boolIfChanged(btn,'hidden',buttonHidden);
     if(btn.hidden)input.held.delete(a);
@@ -2336,9 +2355,22 @@ function startDodge(mv) {
   }
 }
 
+const palmAvailable=()=>!guest()&&(hero.form==='student'||hero.form==='worker');
+const palmLabel=()=>palmLabelFor(lang);
 const isAngelStraightCast = action => hero.character === 'angel' && action === 'skill1';
 
 function startSkill(name, mv) {
+  if(name==='skill1'&&palmAvailable()){
+    if(hero.silenceT>0){popup(hero.pos,2.6,'（被噴到說不出話）','guard');return;}
+    if((hero.cds.pushPalm||0)>0)return;
+    faceForAction(mv,4.6);
+    hero.cds.pushPalm=PUSH_PALM.cd;
+    hero.state='pushPalm';hero.t=0;hero.hitDone=false;
+    hero.visual.play('attack2',PUSH_PALM.dur);
+    audio.sfx('swing');
+    showSkillCastName('pushPalm',palmLabel());
+    return;
+  }
   if (!game.abilities.has(name)) { popup(hero.pos,2.8,unlockHint(name),'guard');say('locked');return; }
   if (hero.form !== 'brave') { say('noSkill'); return; }
   if (hero.silenceT > 0) { popup(hero.pos, 2.6, '（被噴到說不出話）', 'guard'); return; }
@@ -2488,6 +2520,19 @@ function updateHero(dt) {
     const f = forward(hero.yaw);
     moveHeroBy(f.x * 17 * dt, f.z * 17 * dt);
     if (hero.t >= 0.28) hero.state = 'free';
+  } else if (hero.state === 'pushPalm') {
+    const p=PUSH_PALM;
+    if(!hero.hitDone&&hero.t>=p.windup){
+      hero.hitDone=true;
+      fx.slash(hero.pos,hero.yaw,p.range,p.arc,0xffdc9b,1,.8);
+      const f=forward(hero.yaw),tip=hero.pos.clone().addScaledVector(f,1.35);
+      fx.burst(tip,0xf8e3b0,9,3.6,.86,.13);
+      const gates=game.walkTest?[]:hallArt?.progress?.debug()??[];
+      const hits=enemies.filter(e=>alive(e)&&palmTarget(hero.pos,e.pos,hero.yaw,e.def.radius,(a,b)=>!maze?.lineClear||maze.lineClear(a,b,.04),gates))
+         .map(e=>damageEnemy(e,p.mult,{kb:p.kb,stun:p.stun,src:'pushPalm'}));
+      tally(hits,false);
+    }
+    if(hero.t>=p.dur)hero.state='free';
   } else if (hero.state === 'skill1') {
     // 勇氣衝拳：長距離突進，路徑上的怪全部打飛
     const s = SKILLS.skill1;
@@ -3358,7 +3403,7 @@ $('btn-pause').addEventListener('click', () => { audio.sfx('ui'); setPaused(!gam
 function updatePauseGuide(){
   textIfChanged('pm-guide-label',tr('操作與戰鬥提示','Controls and combat tips','操作と戦闘のヒント'));
   textIfChanged('pm-guide-touch',tr('手機：左手拖搖桿移動；右手點攻擊、閃避與技能。','Touch: Drag the left stick to move; tap attack, evade and skills on the right.','タッチ：左スティックで移動、右のボタンで攻撃・回避・スキル。'));
-  textIfChanged('pm-guide-pc',tr('電腦：WASD 移動、左鍵攻擊、右鍵或 Shift 閃避；T 鎖定、Y 切換目標。','Keyboard: WASD to move. Left click attacks; right click or Shift dodges. T locks on; Y switches target.','PC：WASDで移動、左クリックで攻撃、右クリックかShiftで回避。Tでロック、Yで対象切替。'));
+  textIfChanged('pm-guide-pc',tr('電腦：WASD 移動、左鍵攻擊、Q 第一招、右鍵或 Shift 閃避；T 鎖定、Y 切換目標。','Keyboard: WASD to move. Left click attacks, Q casts skill 1, and right click or Shift dodges. T locks on; Y switches target.','PC：WASDで移動、左クリックで攻撃、Qで第1スキル、右クリックかShiftで回避。Tでロック、Yで対象切替。'));
   textIfChanged('pm-guide-counter',tr('看到攻擊預警，先閃離範圍。完美閃避後的 3 秒是反擊時機。','Dodge out of marked attacks. A perfect dodge opens a three-second window to counter.','攻撃予告を見たら範囲外へ。ジャスト回避の後、3秒間が反撃のチャンス。'));
 }
 function refreshLang() {
@@ -3369,6 +3414,9 @@ function refreshLang() {
   if (game.phase === 'ready') showMenu();
   else if (game.phase === 'over' && lastOverlay) showOverlay(lastOverlay);
   else if (game.phase === 'playing' || game.phase === 'dialog') {
+    updateHud();
+    const palmTitle = $('skill-announcements').querySelector('.character-title-art[data-action="pushPalm"]');
+    if (palmTitle) palmTitle.replaceWith(palmTitleFor(lang));
     const st = stage();
     renderStageTitle(st);
     if (game.bossKinds) {

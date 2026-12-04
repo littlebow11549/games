@@ -1,4 +1,7 @@
 # 專案交接入口
+
+- 2026-12-04 勇氣超人凡人 Q 接入勇氣推掌，三語字卡隨語言切換，學生、上班族與變身主角共六段左右拳已校準；正式場景與推掌母檔已歸檔。[正式版本與素材交接](handoffs/2026-12-04-brave-guy-courage-palm.md)
+
 - 2026-12-04 勇氣超人：3D 辦公室角落原型（`02_brave_guy/proto/office-corner/`），發出 AR-021 手繪貼圖需求，未接入遊戲。[交接](handoffs/2026-12-04-brave-guy-3d-office-trial.md)
 - 2026-12-04 勇氣超人正式入口改用 16 關擴建後的 3D 場景，涵蓋 1-0 至 4-1。[場景來源、正式入口與驗證紀錄](handoffs/2026-12-03-brave-guy-scene-upgrade.md#production-20261204)
 

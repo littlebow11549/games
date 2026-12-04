@@ -1,0 +1,191 @@
+{
+  "title": "勇氣推掌正式素材與製作來源",
+  "date": "2026-12-04",
+  "pathBase": "path 從 games 倉庫根目錄算起，origin 的 dist/ 和 docs/ 路徑從私人試玩站來源倉庫根目錄算起。",
+  "sourceRevision": "17776b22172fede8fc29497880d197ae02a97aa2",
+  "status": "使用者指定本次更新至正式遊戲。圖示與字卡沿用最新私人試玩版本。",
+  "files": [
+    {
+      "path": "02_brave_guy/assets/source/pic/icons/brave_guy_skill04_勇氣推掌_掌心.svg",
+      "origin": "docs/handoffs/brave-guy-courage-palm-center.svg",
+      "role": "可編輯母檔",
+      "description": "418 × 418 SVG，viewBox 0 0 100 100；掌心、袖口及速度線。",
+      "bytes": 1002,
+      "sha256": "07d61fa1141597a9030b7d54af604dcd14b05d4e079bcedafd29c8d9320d37df"
+    },
+    {
+      "path": "02_brave_guy/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
+      "origin": "dist/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
+      "role": "正式交付",
+      "description": "凡人型態 Q 招式的單格透明圖，沿用圖集外圈，全圖可見邊界 x=22..409、y=14..407。",
+      "bytes": 86312,
+      "sha256": "69fb14565dec471cbcf1563cf02efd8dae882d2c3477ded66658bc0eb3b1c0c1",
+      "size": [
+        418,
+        418
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/titles/brave_guy_dialogue04_勇氣推掌_原始生成字稿.png",
+      "origin": "Codex ImageGen：exec-7a36ffee-0e4d-4ef2-9ebc-76477559fa85.png",
+      "role": "生成原稿",
+      "description": "三段字稿的原始透明 PNG。只使用中段英文。取圖座標見 englishCrop。",
+      "bytes": 1118464,
+      "sha256": "a380d121eedc4381a812492916743c9909a5d5e8fcf7f879f5d3573680cc28ae",
+      "size": [
+        1145,
+        1374
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/titles/brave_guy_dialogue04_勇氣推掌_爆框與英文字稿.svg",
+      "origin": "docs/handoffs/brave_guy_dialogue04_勇氣推掌_爆框與英文字稿.svg",
+      "role": "可編輯母檔",
+      "description": "1536 × 220 SVG，含原爆框的點陣層、可編輯位置與縮放的英文字稿層。",
+      "bytes": 703709,
+      "sha256": "a6c5e30c27f293b94a310a26809a3dd2cb8cecb7d98a612c88e5f12aa5ce35a8"
+    },
+    {
+      "path": "02_brave_guy/tools/courage-palm-cjk.cjs",
+      "origin": "docs/handoffs/courage-palm-cjk.cjs",
+      "role": "可編輯字形與組版",
+      "description": "包含「推、掌、の、打」獨立輪廓與定位、斜率、顏色、側影。從原圖集取繁中「勇氣」、日文「勇気」與驚嘆號。",
+      "bytes": 8294,
+      "sha256": "5b1b94293de6f85437a9f2c47c30a83626d3f76bf805f5b867f69c84545220b5"
+    },
+    {
+      "path": "02_brave_guy/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
+      "origin": "dist/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
+      "role": "正式交付",
+      "description": "1536 × 220 無損 WebP；三欄共用一張圖，不依賴裝置字型。",
+      "bytes": 220280,
+      "sha256": "0eb7d2e55d64a388ae736f2d491f8e90ae9f11ed825cc7a6541a1c90f086645d",
+      "size": [
+        1536,
+        220
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "02_brave_guy/tools/build-courage-palm-icon.py",
+      "origin": "docs/handoffs/build-courage-palm-art.py",
+      "role": "製作工具",
+      "description": "從原始工具抽出圖示段，更新到本專案路徑。由既有圖集取外圈並合成獨立掌心，不產生歷史版本的字卡。",
+      "bytes": 1494,
+      "sha256": "287d08def3c688cb82b0a7973ba8c5f4956017f213a971c3c423e8f164c71a4d"
+    },
+    {
+      "path": "02_brave_guy/tools/build-courage-palm-comic.cjs",
+      "origin": "docs/handoffs/build-courage-palm-comic.cjs",
+      "role": "製作工具",
+      "description": "沿用試玩版合成算法，更新到本專案路徑，可傳入另一個輸出檔名供比對。",
+      "bytes": 1566,
+      "sha256": "68373c7a85f8c990e06fc94d91ffb7572d85a22452df162e58c314bdde8ea435"
+    }
+  ],
+  "sharedReferences": [
+    {
+      "path": "02_brave_guy/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
+      "origin": "dist/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
+      "role": "共用參考",
+      "description": "母圖為三列三欄，每格 418 × 418；左上首格取框；既有變身 Q 使用第一列第三格。",
+      "bytes": 1139362,
+      "sha256": "2be8fd328e39020212ad393edbe0106ce66a427eb26b171cb1725be42499c07c",
+      "size": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "02_brave_guy/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
+      "origin": "dist/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
+      "role": "共用參考",
+      "description": "取原始第一列區域 [0, 0, 1536, 220] 的透明度與字面，變身後的勇氣衝拳維持使用本列。",
+      "bytes": 1948288,
+      "sha256": "733172ff9ad4a22d65d68e119f3eaaf6aec4036cb15d09c60961dc82fb37f2e6",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA"
+    }
+  ],
+  "usage": {
+    "action": "pushPalm",
+    "button": "02_brave_guy/js/main.js 的 palmAvailable() 限定主角學生或上班族；.s1.push-palm 載入 02_brave_guy/css/character-art.css 指定的單格圖，沿用原 Q 位置及 CSS 按下與冷卻狀態。",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "buttonArtwork": "框底取原版技能圖集 [0, 0, 418, 418]。以 (217,212) 為圓心的半徑 147 以外全數保留原可見像素；掌心 SVG 渲染為 374 × 374，左上角 (4,33)。",
+    "announcement": "02_brave_guy/js/main.js 的 showSkillCastName 呼叫 02_brave_guy/js/palm-art.js 的 palmTitleFor 選欄；圖片背景尺寸 300% × 100%。",
+    "slots": [
+      {
+        "locale": "zh-Hant",
+        "label": "勇氣推掌",
+        "rect": [
+          0,
+          0,
+          512,
+          220
+        ]
+      },
+      {
+        "locale": "en",
+        "label": "Courage Palm!",
+        "rect": [
+          512,
+          0,
+          512,
+          220
+        ]
+      },
+      {
+        "locale": "ja",
+        "label": "勇気の掌打！",
+        "rect": [
+          1024,
+          0,
+          512,
+          220
+        ]
+      }
+    ],
+    "rectFormat": "rect 依序為左、上、寬、高（像素）。",
+    "transformed": "變身成勇氣超人後，Q 回到原版三乘三技能圖集的第一列第三格（勇氣衝拳），字卡取共用對話招式圖集第一列。"
+  },
+  "englishCrop": {
+    "rect": [
+      55,
+      506,
+      1047,
+      426
+    ],
+    "rectFormat": "left, top, width, height",
+    "svgElement": "courage-palm-english",
+    "svgPlacement": [
+      544,
+      29,
+      451,
+      173
+    ],
+    "embeddedPngSha256": "3f7474339c9348122325c37ac8d89937cf7753ea811f31178c64af41ea708739",
+    "verification": "原始生成 PNG 中該範圍，與 SVG 內嵌英文字稿 PNG 的逐像素 RGBA 完全相同。"
+  },
+  "generationPrompt": "Asset for the actual Brave Guy action RPG. Reference is the game's three OFFICIAL hand-inked skill announcements. Produce ONE production lettering sprite plate adapted from this reference, custom lettered to read exactly the new names. A portrait sheet with THREE independent wordmarks arranged vertically in 3 equal-height horizontal bands with generous TRANSPARENT separation. Render ONLY colored words with their own integrated BLACK keyline/extrusion, on TRANSPARENT background. I already have the original white explosion shapes and will composite onto them: no burst shapes, no white background, no frames, no labels, no icons.\nTOP band (Traditional Chinese): exactly 勇氣推掌, four characters in a single punchy line. Copy the first two original Chinese glyphs 勇氣 with their thick diagonal geometry as closely as possible. Meticulously design complex 推 and 掌 correctly (推 = 扌 + 隹, 掌 = ⺌ plus 冖, 口, 手), large open counters and clearly distinct strokes.\nMIDDLE band (English): exactly Courage Palm! One compact interconnected wordmark, with 'Courage' on the rising upper-left line and 'Palm!' offset to lower-right, with an oversize capital C and oversize P. Match the original C-o-u-r-a-g-e proportions, strong capital and tall letters exactly. Baselines slope upwards to the right about 13 degrees. Leave a small clear ink gutter between the lines, whilst keeping them visually close.\nBOTTOM band (Japanese): exactly 勇気の掌打！, displayed horizontally on ONE line. Keep the Japanese form 気 not 氣, clearly legible の, correct 掌 and 打, and emphatic tall italic exclamation.\nIn all three, copy the reference artist's style extraordinarily closely. Thick angular, hand-cut cartoon arcade display glyphs with tapered, chisel-cut diagonal ends, compressed energetic block forms, face leaning forward, and a rising baseline even in the Chinese and Japanese. Stagger letter height deliberately. Flat electric green on the upper letter face, transitioning through a narrow lime band into golden yellow lower face, bold continuous black outline and solid black deep down-right 3D drop/extrusion with pointy bevel-less corners. All lettering art should occupy nearly the full band width, wider than tall just like the reference. No modern typeface, no generic italic computer-font lettering, no white borders, no glossy gradients, no extra writing. Emphasize matching the letterforms, weight, angles and relative height of the reference over adding any detail. Keep the entire marks including all outlines inside image. Quality must hold at a width of 215 pixels.",
+  "rebuild": {
+    "workingDirectory": "games 倉庫根目錄",
+    "button": "安裝 Inkscape（CLI 必須在 PATH）、Python 3、Pillow 和 NumPy 後執行 python3 02_brave_guy/tools/build-courage-palm-icon.py。",
+    "title": "用有 sharp 的 Node 環境執行 node 02_brave_guy/tools/build-courage-palm-comic.cjs。實測 sharp 0.35.5、libvips 8.18.7。",
+    "output": "兩支工具均可在最後附加輸出 WebP 的路徑，供稽核或比對。"
+  },
+  "checks": [
+    "圖示、最新三語字卡與私人試玩來源的 WebP 位元完全相同，原始生成 PNG 與交接報告的 SHA-256 相同。",
+    "106,871 個外圈像素的透明度與技能母圖一致，所有外圈可見像素 RGBA 一致。",
+    "新字卡與正式參考圖第一列的 337,920 個像素逐一比對，透明度全數一致；重建的 WebP 與交付檔逐位元相同。",
+    "圖示交付以原始 WebP 的 SHA-256 為準。這次在 macOS 以掛載的 Inkscape 1.4.4 CLI 試跑圖示重建未成功產出，因此只驗證交付檔位元、圖示外圈與來源依賴。"
+  ]
+}

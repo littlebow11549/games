@@ -1,5 +1,7 @@
 # 場景概念圖（GPT 交付）
 
+2026-12-04 正式 3D 場景另依 `map_<關卡>` 歸檔網格與村落碰撞配置，兩張材質原圖放在本目錄。重製時按各關版本查閱[正式交付與原始檔對照](../../../records/brave_guy_record58_campaign_mesh_sources.json)。以下為早期概念圖交付紀錄。
+
 - 設計需求與每關提示詞：[`../../../records/brave_guy_record57_scene_upgrade_brief.md`](../../../records/brave_guy_record57_scene_upgrade_brief.md)
 - 檔名：`brave_guy_scene{編號}_{關卡}_{英文代號}_concept.png`；重出加 `_v2`、`_v3`，舊稿保留。
 - 品質基準：`brave_guy_scene01_1-0_dorm_concept.webp`（使用者 2026-12-03 認可）。

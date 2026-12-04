@@ -11,12 +11,19 @@
 - `_alternate/`：尚未使用的備選素材。
 - `records/`：交付、提示詞、檢查、來源和新舊檔名對照。
 
-使用狀態：{'現役載入': 230, '正式母檔／設計參考': 201, '未使用備選': 106}。正式母檔／設計參考不等於已載入遊戲；不以收錄在索引內當作使用證據。
+下方三份舊表沿用首輪盤點的 230 個現役檔、201 份母檔／參考與 106 個備選檔。後續批次的分類、雜湊與引用位置請查[機器可讀索引](brave_guy_asset-inventory.json)。
 
 ### 2026-12-04 正式戰鬥場景
 
 16 關共用[分關場景包與貼圖](../runtime/stage-art/mesh-batch/)。每個 `.stagebin` 包含該關的基礎碰撞圖、網格與材質設定，依關卡載入。[載入器](../../js/stage-art/mesh-batch.js) 對應關卡與貼圖，[擴區配置](../../js/stage-art/expansion.js) 定義 40 個新增區域。[接入與驗證紀錄](../../../docs/handoffs/2026-12-03-brave-guy-scene-upgrade.md#production-20261204)
 
+16 個場景包和 31 張貼圖已逐檔登錄。19 件來源檔包含 15 個早期高精度網格、村落的碰撞與模型 JSON，以及兩張早期材質。各檔原名、關聯版本、取用方式與 SHA-256 見[場景來源對照](brave_guy_record58_campaign_mesh_sources.json)。
+
+### 2026-12-04 勇氣推掌與主角普攻
+
+學生與上班族共用[推掌按鈕](../runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp)和[繁中、英文、日文招式字卡](../runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp)。掌心向量在 `source/pic/icons/`，原始生成字稿與組版 SVG 在 `source/pic/titles/`。字卡格位、製作工具、共用底圖與還原方式見[推掌來源對照](brave_guy_record59_courage_palm_sources.json)。
+
+學生、上班族、變身主角的左右拳沿用現役 GLB，六段動作的校準參數與骨架取樣在[主角普攻模組](../../js/protagonist-punch.js)。[功能與驗證紀錄](../../../docs/handoffs/2026-12-04-brave-guy-courage-palm.md)
 
 [新舊檔名對照](./brave_guy_asset-renames.json) · [機器可讀索引](./brave_guy_asset-inventory.json)
 

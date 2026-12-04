@@ -1,3 +1,4 @@
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261204punch1';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -609,7 +610,7 @@ export class GltfVisual {
     this.actions = {};
     for (const [state, clipName] of Object.entries(cfg.clips || {})) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
-      if (clip) this.actions[state] = this.mixer.clipAction(clip);
+      if (clip) this.actions[state] = this.mixer.clipAction(polishPunchClip(THREE, model, clip, kind, state));
     }
     this.current = null;
     this.state = '';
@@ -689,7 +690,8 @@ export class GltfVisual {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.timeScale = 1;
     }
-    if (this.current && this.current !== next && state==='spawn')this.current.stop();
+    if (this.current && this.current !== next && punchTiming[this.kind]?.[state]) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
+    else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
     this.current = next;
