@@ -10,3 +10,5 @@
 - AR-022 [水渠旁溫室疊畫](AR-022_1-1-greenhouse-paintover.png) 是 1-1 以實機畫面繪製的方向稿，待驗收。[來源與製作紀錄](../../../docs/handoffs/2026-12-04-brave-guy-greenhouse-paintover.md)
 
 - AR-023 的全關概念圖與現役學生比例預覽歸檔在 [campus-route](campus-route/)，尺寸、製作狀態及樣段規格見 [3D 構建規劃](../../../docs/handoffs/2026-12-04-brave-guy-campus-3d-plan.md)。
+
+- AR-026 [全關視覺審稿](stage-map-review/) 保存 1-1 之外各關的新全圖原稿，供核稿與後續高密度拼接參考。
