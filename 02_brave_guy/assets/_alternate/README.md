@@ -6,3 +6,5 @@
 
 ## AR-002｜1-1 放學走廊
 
+
+- AR-022 [水渠旁溫室疊畫](AR-022_1-1-greenhouse-paintover.png) 是 1-1 以實機畫面繪製的方向稿，待驗收。[來源與製作紀錄](../../../docs/handoffs/2026-12-04-brave-guy-greenhouse-paintover.md)

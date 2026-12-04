@@ -43,6 +43,7 @@
 | AR-019 | 勇氣超人 | 手繪地圖第一批修改：接縫統一、2-1 封閉區、3-1 補死路、3-0 方向重畫 | **檢查完成，已接進遊戲預覽，待使用者驗收** | [2026-12-03_brave-guy_painted-map-seam-fix.md](2026-12-03_brave-guy_painted-map-seam-fix.md) | 各關原資料夾（覆蓋原檔） |
 | AR-020 | 勇氣超人 | 3-0 主管桌轉 180°（背靠北牆、面向辦公室） | **檢查完成，已接進遊戲預覽，待使用者驗收** | [2026-12-03_brave-guy_3-0-desk-facing.md](2026-12-03_brave-guy_3-0-desk-facing.md) | `02_brave_guy/assets/source/pic/scene/map_3-0/` |
 | AR-021 | 勇氣超人 | 3D 辦公室角落手繪貼圖 13 張（試做） | **待製作** | [2026-12-04_brave-guy_3d-office-textures.md](2026-12-04_brave-guy_3d-office-textures.md) | `02_brave_guy/assets/source/pic/scene/tex_office/` |
+| AR-022 | 勇氣超人 | 1-1 水渠旁溫室實機疊畫 | 已交付，待確認方向 | [需求與底圖](2026-12-04_brave-guy_1-1-greenhouse-paintover.md) | `02_brave_guy/assets/_alternate/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
