@@ -52,7 +52,7 @@ import { createOrientationGate, handheldViewport } from './orientation-gate.js?v
 import { createOpening } from './opening.js?v=20261202portraitgate';
 import { createMenuMotion } from './menu-motion.js?v=20261120castfix';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261120assets';
-import { Input, lockViewport } from './input.js?v=20261127joystick';
+import { Input, lockViewport } from './input.js?v=20261204keys';
 import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261127transformaudio';
 import { GameAudio } from './audio.js?v=20261127transformaudio';
 import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261120assets';
@@ -291,7 +291,11 @@ const orientationGate = createOrientationGate({
   }),
   onBlock: () => { input.resetMovement(); input.takeActions(); input.keys.clear(); input.held.clear(); audio.stopLoops(); },
 });
-const input = new Input();
+const battleKeysActive = () => game.phase === 'playing' && !game.paused && !cinematics.active;
+function focusBattle() {
+  if (battleKeysActive() && !document.hidden && !orientationGate.blocked) canvas.focus({preventScroll: true});
+}
+const input = new Input(battleKeysActive);
 let audio = new GameAudio(null);
 const cinematics = createCinematics(renderer, () => audio, () => orientationGate.blocked);
 const menuMotion = createMenuMotion();
@@ -696,7 +700,7 @@ const transformArt = createTransformArt($('tf-art'), (id, stillCurrent) => {
   for (const sound of TRANSFORM_SFX[id] || []) audio.sfx(sound, {sampleOnly: true, stillCurrent});
 });
 function runDialog(lines, done, cls = '') {
-  if (!lines || !lines.length) { if (done) done(); return; }
+  if (!lines || !lines.length) { if (done) done(); focusBattle(); return; }
   dialog = { lines, i: 0, done, prev: game.phase };
   game.phase = 'dialog';
   applyBgm();
@@ -730,7 +734,7 @@ function advanceDialog(skip = false) {
   game.phase = d.prev === 'dialog' ? 'playing' : d.prev;
   input.takeActions(); // 對話時按的鍵不要帶進戰鬥
   if (d.done) d.done();
-  if (game.phase === 'playing') applyBgm();
+  if (game.phase === 'playing') { applyBgm(); focusBattle(); }
 }
 
 // ---------- HUD ----------
@@ -3340,8 +3344,8 @@ $('btn-cycle-lock').addEventListener('pointerdown', e => {
 });
 // Keyboard/assistive activation has no pointerdown; avoid a second pointer click.
 $('btn-cycle-lock').addEventListener('click', e => {if(e.detail===0){audio.unlock();cycleLockTarget();}});
-addEventListener('keydown', e => { if (e.code === 'KeyY' && !e.repeat && game.phase === 'playing' && !game.paused && !dialog) { e.preventDefault(); cycleLockTarget(e.shiftKey ? -1 : 1); } });
-addEventListener('keydown', (e) => { if (e.code === 'KeyT' && !e.repeat && !dialog) { audio.sfx('ui'); selectLock(); } });
+addEventListener('keydown', e => { if (e.code === 'KeyY' && !e.repeat && battleKeysActive()) { e.preventDefault(); cycleLockTarget(e.shiftKey ? -1 : 1); } });
+addEventListener('keydown', (e) => { if (e.code === 'KeyT' && !e.repeat && battleKeysActive()) { audio.sfx('ui'); selectLock(); } });
 $('btn-lock').classList.toggle('on', lockOn);
 $('btn-lock').setAttribute('aria-pressed',String(lockOn));
 // 暫停：跳出選單，可以繼續、重打這一關，或回標題選關
@@ -3349,9 +3353,10 @@ function setPaused(on) {
   if (secretToggle.opened) return;
   if (on && (game.phase !== 'playing' || dialog)) return;
   game.paused = on;
-  if(on){input.resetMovement();audio.stopLoops();updatePauseGuide();}
+  if(on){input.resetMovement();input.held.clear();input.takeActions();audio.stopLoops();updatePauseGuide();}
   $('btn-pause').classList.toggle('on', on);
   $('pause-menu').hidden = !on;
+  if (!on) focusBattle();
 }
 const secretToggle = createSecretToggle({
   canUseMenu:()=>game.phase==='ready'&&menuView==='title'&&!$('overlay').hidden&&!rosterPicker.open&&!unlockNotice.open&&!document.querySelector('dialog[open]')&&!opening.active&&!cinematics.active&&save.secretCharacters.length<2,
