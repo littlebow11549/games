@@ -625,3 +625,7 @@
 ## 正式採用：新版漫畫三語對話招式01
 
 使用者已通過驗收。三角色各一張PNG母檔＋同名無損WebP；舊SVG已移入備案。詳見brave_guy_character-art.json。
+
+### AR-024 教學大樓試走底圖
+
+[指定 PNG 母檔](../source/pic/scene/map_1-1/brave_guy_scene02_campus-route-detail.png) 和 [無損 WebP](../runtime/stage-art/brave_guy_scene02_campus-route-detail.webp) 均為 1122 × 1402，解碼為 RGBA 後 SHA-256 前 16 碼均為 `88482605dbb3969f`。使用於 1-1 的 campus 預覽。[同機位學生比例稿](../_alternate/campus-route/brave_guy_scene02_student-study-detail.png) 為 780 × 1688，保存在備選素材區。

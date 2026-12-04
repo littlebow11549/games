@@ -8,15 +8,22 @@ import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
+const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
+let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
-  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261204scenes');
+  if (id==='1-1' && SCENE_VARIANT==='campus') {
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js');
+    campusSlice=await prepareCampusSlice();
+    return campusSlice;
+  }
+  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261204campusmap');
   return campaignScenes.prepareBatch(id);
 }
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
 if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261203walk4').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261204campusmap').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
@@ -587,7 +594,7 @@ function startStage(index, character=null) {
   const selectedCharacter=hero.character;
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
-  const campaignPack=useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
+  const campaignPack=stageId==='1-1'&&SCENE_VARIANT==='campus' ? campusSlice : useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
   const needsCampaign=useCampaignScenes&&!campaignPack;
   const needsArt=!useCampaignScenes&&stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
   const pack=needsArt?stageArt.preparedStageArt(stageId):null;
@@ -634,9 +641,9 @@ function startStage(index, character=null) {
   const mapLayout=campaignPack?.meta||paintedPreview;
   const conceptPreview=SCENE_VARIANT==='claude'&&stageArt&&conceptStages?.CONCEPT_STAGES[st.id];
   if(mapLayout){
-    maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell);
+    maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell,mapLayout.boundary);
     maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
-    hallArt=campaignPack
+    hallArt=campaignPack?.dress ? campaignPack.dress(scene,sun) : campaignPack
       ?campaignScenes.dressBatch(THREE,scene,{maze,sun,camera,quality:Q(),data:campaignPack})
       :paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
@@ -689,6 +696,7 @@ function startStage(index, character=null) {
   const talk = st.intro && st.intro.length && audio.tracks.bgm_talk;
   setBgm(talk ? 'bgm_talk' : stageBgm());
   const lines=guest()?[[ROSTER[hero.character].name,ROSTER[hero.character].intro],[supportName(),'這是你的夢境重演。照原本的關卡目標突破，我會在旁邊。']]:st.intro;
+  if(campusTour && st.id==='1-1'){game.walkTest=true;setBgm(stageBgm());focusBattle();return;}
   runDialog(lines, () => { if (talk) setBgm(stageBgm()); if (index === 0&&!guest()) say('start', true); });
 }
 const startGame = () => startStage(game.stage);
@@ -3065,11 +3073,20 @@ function snapStageCamera() {
   camera.updateMatrixWorld(); // First-frame projection/aiming, before rendering.
 }
 
+function battleFov(portrait) {
+  const fov=portrait?58:42;
+  return SCENE_VARIANT==='campus' && stage()?.id==='1-1' ? 2*Math.atan(Math.tan(fov*Math.PI/360)/3)*180/Math.PI : fov;
+}
 function updateCamera(dt) {
+  if(SCENE_VARIANT==='campus'){
+    const fov=battleFov(camera.aspect<1);
+    if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
+  }
   camTarget.lerp(hero.pos, 1 - Math.exp(-8 * dt));
   camera.position.copy(camTarget).add(CAM_OFFSET);
   if(stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
   if (camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
+  if(SCENE_VARIANT==='campus' && stage().id==='1-1') camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
   if (game.shake > 0) {
     game.shake = Math.max(0, game.shake - dt * 2.2);
     const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
@@ -3136,7 +3153,7 @@ function frame(now) {
   updateLockMarker(dt);
   if (game.phase !== 'loading' && (frozen || now-lastHud>=1000/30)) {updateHud();lastHud=now;}
   if (game.phase === 'playing' || game.phase === 'dialog') updateMinimap();
-  hallArt?.update(frozen?0:dt);
+  hallArt?.update?.(frozen?0:dt);
   if (hallArt?.progress && game.phase === 'playing') {
     const opened = hallArt.progress.sync({ wave: game.wave, cleared: !game.queue.length && enemies.every(e => e.state === 'dead') });
     for (const at of opened) { popup(at, 2.4, tr('通道開啟！','Passage open!','通路が開いた！'), 'good'); audio.sfx('wave'); }
@@ -3191,7 +3208,8 @@ async function boot() {
   window.__booted = true; // 讓 index.html 的載入逾時提示知道已經開好了
   progress(100, '完成');
   document.getElementById('boot-scene').hidden=true;
-  if (!save.seenOpening) playOpening();
+  if(campusTour) startStage(STAGES.findIndex(s=>s.id==='1-1'),'brave');
+  else if (!save.seenOpening) playOpening();
 }
 
 // ---------- 選關 ----------

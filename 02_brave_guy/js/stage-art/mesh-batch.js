@@ -80,7 +80,7 @@ export function prepareBatch(id) {
   return pending.get(id);
 }
 
-function stageProgress(meta,off,gates){
+export function stageProgress(meta,off,gates){
  const u=meta.unitsPerPx, s=meta.stretch;
  const toPx=p=>({x:(p.x+off)/u,y:(p.z+off)/(u*s)}), rooms=meta.rooms;
  const roomOf=p=>{const q=toPx(p);for(const [k,[x0,y0,x1,y1]] of Object.entries(rooms))if(q.x>=x0&&q.x<x1&&q.y>=y0&&q.y<y1)return k;return null};
