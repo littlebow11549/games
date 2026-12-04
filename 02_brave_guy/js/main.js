@@ -9,13 +9,20 @@ let stageArt=null;
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
+const illustrated=useCampaignScenes&&SCENE_VARIANT!=='mesh';
+let illustration=null;
 let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
-  if (id==='1-1' && SCENE_VARIANT==='campus') {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261204campusbreeze');
+  if (id==='1-1' && illustrated) {
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261204routes');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
+  }
+  if(illustrated){
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261204routes');
+    illustration={id,pack:await prepareIllustration(id)};
+    return illustration.pack;
   }
   campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261204campusmap');
   return campaignScenes.prepareBatch(id);
@@ -23,7 +30,7 @@ async function prepareCampaignScene(id){
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
 if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261204campusmap').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261204routes').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
@@ -594,7 +601,7 @@ function startStage(index, character=null) {
   const selectedCharacter=hero.character;
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
-  const campaignPack=stageId==='1-1'&&SCENE_VARIANT==='campus' ? campusSlice : useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
+  const campaignPack=illustrated ? (stageId==='1-1'?campusSlice:illustration?.id===stageId?illustration.pack:null) : useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
   const needsCampaign=useCampaignScenes&&!campaignPack;
   const needsArt=!useCampaignScenes&&stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
   const pack=needsArt?stageArt.preparedStageArt(stageId):null;
@@ -1182,7 +1189,9 @@ function spawnEnemy(kind, at, delay = 0) {
     if (def.boss) pos.set(rand(-3, 3), 0, -7);
     if(maze?.walkCells){
       if(def.boss) pos.set(maze.boss.x,0,maze.boss.z);
-      else {
+      else if(hallArt?.spawnPoint){
+        pos.copy(hallArt.spawnPoint(hero.pos,maze,game.wave,def.radius));
+      }else {
         const prog=hallArt?.progress;
         let cells=maze.walkCells.filter(p=>{const d=dist2d(p,hero.pos);return d>4.9&&d<11.3&&(!prog||prog.allows(p,game.wave));});
         if(!cells.length&&prog)cells=maze.walkCells.filter(p=>prog.allows(p,game.wave)&&dist2d(p,hero.pos)>3);
@@ -1219,6 +1228,7 @@ function spawnEnemy(kind, at, delay = 0) {
 
 function nextWave() {
   audio.sfx('wave');
+  if(hallArt?.objective)textIfChanged('quest-wave',t(stage().sub));
   game.wave++;
   const wave = game.waves[game.wave];
   const rush = game.waves.length > stage().waves.length && game.wave === game.waves.length - 1;
@@ -1238,7 +1248,7 @@ function feedBossFodder(dt) {
   const boss = enemies.find((e) => e.def.boss && alive(e));
   if (!boss) return; // 王倒了就不再補，好讓關卡結算
   const base = Math.round(({ easy: 6, normal: 10, hell: 16 }[D().id] || 10) * roundCrowd());   // 同時在場的小怪數，遠少於一般波次，不會蓋過王
-  const target = base + (game.desperate ? 8 : 0);                  // 危機時補更多，給割草回血的機會
+  const target = Math.min(hallArt?.capacity?.(game.wave)??Infinity,base + (game.desperate ? 8 : 0));                  // 危機時補更多，給割草回血的機會
   const fodder = enemies.filter((e) => !e.def.boss && e.state !== 'dead').length;
   game.bossFodderT -= dt;
   if (game.bossFodderT > 0 || fodder >= target) return;
@@ -1252,7 +1262,7 @@ function feedDesperation(dt) {
   if (!game.desperate || game.bossSpawned || game.phase !== 'playing') return;
   const mobs = enemies.filter((e) => !e.def.boss && e.state !== 'dead').length;
   game.despT = (game.despT || 0) - dt;
-  if (game.despT > 0 || mobs >= 12) return;
+  if (game.despT > 0 || mobs >= Math.min(12,hallArt?.capacity?.(game.wave)??12)) return;
   game.despT = rand(0.4, 0.8);
   spawnEnemy(BOSS_FODDER_KIND[stage().map] || 'ganqiao');
 }
@@ -1261,11 +1271,11 @@ function feedQueue(dt) {
   if (!game.queue.length || game.walkTest) return; // QA walk test: no spawns, waves never end
   game.queueT -= dt;
   if (game.queueT > 0) return;
-  game.queueT = 0.04;
+  game.queueT = hallArt?.capacity ? .38 : .04;
   // 無雙：只要畫面沒滿就一次補好幾隻，剛清掉一片馬上又塞滿
-  const cap = Math.round(Q().cap * D().cap * roundCrowd());
+  const cap = Math.min(hallArt?.capacity?.(game.wave)??Infinity,Math.round(Q().cap * D().cap * roundCrowd()));
   const onField = enemies.filter((e) => e.state !== 'dead' && !e.def.boss).length;
-  let budget = Math.min(6, cap - onField, game.queue.length);
+  let budget = Math.min(hallArt?.capacity?2:6, cap - onField, game.queue.length);
   while (budget-- > 0) spawnEnemy(game.queue.shift());
 }
 
@@ -2879,6 +2889,10 @@ function update(dt) {
   }
   if (game.phase === 'playing' && !game.walkTest && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
     const st = stage(), prog = hallArt?.progress;
+    function seekEncounter(){
+      if(hallArt?.objective)textIfChanged('quest-wave',tr('前往小地圖的金色圓圈','Reach the gold ring on the minimap','ミニマップの金の輪へ'));
+      game.waveTimer=.2;
+    }
     game.waveTimer -= dt;
     if (game.waveTimer > 0) return;
     game.waveTimer = 1.4;
@@ -2897,11 +2911,11 @@ function update(dt) {
         popup(hero.pos, 2.8, guest()?'前路開啟':'可以變身了', 'good');
       });
     } else if (game.wave < game.waves.length - 1) {
-      if (prog && !prog.ready(game.wave + 1, hero.pos)) { game.waveTimer = .2; return; } // walk into the next room first
+      if (prog && !prog.ready(game.wave + 1, hero.pos)) { seekEncounter(); return; } // walk into the next room first
       if (game.wave >= 0) say('wave');
       nextWave();
     } else if (st.boss && !game.bossSpawned) {
-      if (prog && !prog.readyBoss(hero.pos)) { game.waveTimer = .2; return; }
+      if (prog && !prog.readyBoss(hero.pos)) { seekEncounter(); return; }
       startBossIntro();
     } else if (enemies.length === 0) {
       clearStage();
@@ -2961,7 +2975,7 @@ mini.cv.addEventListener('pointerdown', (e) => {
 function updateMinimap() {
   if (mini.skip++ % 3) return; // 每三幀畫一次就夠
   mini.cv.classList.toggle('campus-radar',!!maze?.walkCells);
-  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null);return;}
+  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,hallArt?.objective?.(game.wave+1));return;}
   const useArt = document.body.classList.contains('game-art') && minimapArtReady();
   mini.cv.classList.toggle('art-loaded', useArt);
   const c = mini.ctx, S = mini.cv.width, R = S / 2, k = (R - (useArt ? 28 : 10)) / ARENA_RADIUS;
@@ -3075,25 +3089,36 @@ function snapStageCamera() {
 
 function battleFov(portrait) {
   const fov=portrait?58:42;
-  return SCENE_VARIANT==='campus' && stage()?.id==='1-1' ? 2*Math.atan(Math.tan(fov*Math.PI/360)/3)*180/Math.PI : fov;
+  if(hallArt?.framing){
+    const m=hallArt.framing,span=Math.min(m.span,m.width*.92/camera.aspect);
+    return 2*Math.atan(span/(2*CAM_OFFSET.length()*4))*180/Math.PI;
+  }
+  return illustrated && stage()?.id==='1-1' ? 2*Math.atan(Math.tan(fov*Math.PI/360)/3)*180/Math.PI : fov;
 }
 function updateCamera(dt) {
-  if(SCENE_VARIANT==='campus'){
+  if(illustrated){
     const fov=battleFov(camera.aspect<1);
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
   }
   camTarget.lerp(hero.pos, 1 - Math.exp(-8 * dt));
-  camera.position.copy(camTarget).add(CAM_OFFSET);
-  if(stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
-  if (camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
-  if(SCENE_VARIANT==='campus' && stage().id==='1-1') camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
+  const frame=hallArt?.framing;
+  if(frame){
+    const half=CAM_OFFSET.length()*4*Math.tan(camera.fov*Math.PI/360)/camera.zoom;
+    const bound=(v,r)=>Math.max(-Math.max(0,r),Math.min(Math.max(0,r),v));
+    camTarget.x=bound(camTarget.x,frame.width/2-half*camera.aspect*1.1);
+    camTarget.z=bound(camTarget.z,frame.depth/2-half/.72*1.15);
+  }
+  camera.position.copy(camTarget).addScaledVector(CAM_OFFSET,frame?4:1);
+  if(!frame&&stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
+  if (!frame && camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
+  if(illustrated && stage().id==='1-1') camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
   if (game.shake > 0) {
     game.shake = Math.max(0, game.shake - dt * 2.2);
     const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
     camera.position.x += rand(-s, s);
     camera.position.y += rand(-s, s);
   }
-  camera.lookAt(camTarget.x, camTarget.y + stageFocusHeight, camTarget.z - (stageArt?.STORY_DESIGN[stage().id] ? 2.95 : 0));
+  camera.lookAt(camTarget.x, camTarget.y + (frame?0:stageFocusHeight), camTarget.z - (!frame&&stageArt?.STORY_DESIGN[stage().id] ? 2.95 : 0));
   sun.position.set(camTarget.x - 14, 26, camTarget.z + 10);
   sun.target.position.copy(camTarget);
 }

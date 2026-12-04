@@ -31,7 +31,7 @@ function circle(c,x,y,r){
 function mark(c,x,y,r,fill,edge='#142820'){
   circle(c,x,y,r);c.fillStyle=fill;c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke();
 }
-export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked){
+export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked,objective=maze.courtyard){
   const {cv,ctx:c}=mini,S=cv.width,R=S/2,inner=R-22;
   const {k,X,Y,base}=project(maze,S);
   const art=minimapArtReady();
@@ -52,7 +52,7 @@ export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked){
   }
   // Distinct silhouettes: entry dot, courtyard ring, and school-door square.
   mark(c,X(maze.start.x),Y(maze.start.z),4.5,'#85d4ff');
-  circle(c,X(maze.courtyard.x),Y(maze.courtyard.z),6);
+  circle(c,X(objective.x),Y(objective.z),6);
   c.lineWidth=2.5;c.strokeStyle='#f6dd8b';c.stroke();
   c.fillStyle='#f9f4de';c.strokeStyle='#142820';c.lineWidth=2;
   c.fillRect(X(maze.exit.x)-4.5,Y(maze.exit.z)-4.5,9,9);

@@ -48,7 +48,19 @@ function dressCampus(scene,sun,images,mask,petals) {
   const progress=stageProgress({unitsPerPx:1,stretch:1,rooms:{
     bell:room(425,960,681,1140),specimen:room(392,554,731,743),clock:room(382,140,740,340)
   },waveRooms:['bell','specimen','specimen'],bossRoom:'clock'},0,[]);
-  return {group:floor,progress,update:ambient.update,dispose(){
+  const originalReady=progress.ready;
+  progress.ready=(k,p)=>k===0 ? progress.roomOf(p)==='bell' : originalReady(k,p);
+  const entrances=[[[434,1035],[682,1021]],[[415,683],[712,686]]];
+  let entry=0;
+  function spawnPoint(hero,maze,k,r){
+    const pair=entrances[k<1?0:1];
+    const points=pair.map(([x,y])=>mapPoint(x,y));
+    let p=points[entry++%2];
+    if(Math.hypot(p.x-hero.x,p.z-hero.z)<3)p=points[entry%2];
+    return maze.nearestWalkable(new T.Vector3(p.x,0,p.z+Math.sin(entry*2.4)*.5),r);
+  }
+  const objective=k=>mapPoint(561,k<1?1045:k<3?648:235);
+  return {group:floor,progress,spawnPoint,objective,capacity:k=>k<1?14:24,update:ambient.update,dispose(){
     ambient.dispose();
     floor.removeFromParent();geometry.dispose();
     for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}

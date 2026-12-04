@@ -28,7 +28,8 @@ def gray(rgb):
 
 def register(painting, crop, width, height):
     # Find the affine crop shift first. Dense, smoothed residual flow follows irregular masonry.
-    small = cv2.resize(painting, (CROP_W, CROP_H), interpolation=cv2.INTER_AREA)
+    crop_h, crop_w = crop.shape[:2]
+    small = cv2.resize(painting, (crop_w, crop_h), interpolation=cv2.INTER_AREA)
     original, candidate = gray(crop), gray(small)
     sift = cv2.SIFT_create(4500)
     ref_kp, ref_desc = sift.detectAndCompute(original, None)
@@ -43,15 +44,15 @@ def register(painting, crop, width, height):
     if affine is None or inliers.sum() < 18:
         raise ValueError("Unstable crop registration")
 
-    yy, xx = np.indices((CROP_H, CROP_W), dtype=np.float32)
+    yy, xx = np.indices((crop_h, crop_w), dtype=np.float32)
     mx = affine[0,0]*xx + affine[0,1]*yy + affine[0,2]
     my = affine[1,0]*xx + affine[1,1]*yy + affine[1,2]
     aligned = cv2.remap(candidate, mx.astype('f'), my.astype('f'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
     flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(original, aligned, None)
     flow = cv2.GaussianBlur(flow, (0,0), 1.6)
     xx, yy = xx+flow[:,:,0], yy+flow[:,:,1]
-    mx = (affine[0,0]*xx + affine[0,1]*yy + affine[0,2]+.5) * painting.shape[1]/CROP_W-.5
-    my = (affine[1,0]*xx + affine[1,1]*yy + affine[1,2]+.5) * painting.shape[0]/CROP_H-.5
+    mx = (affine[0,0]*xx + affine[0,1]*yy + affine[0,2]+.5) * painting.shape[1]/crop_w-.5
+    my = (affine[1,0]*xx + affine[1,1]*yy + affine[1,2]+.5) * painting.shape[0]/crop_h-.5
     mx = cv2.resize(mx.astype('f'), (width,height))
     my = cv2.resize(my.astype('f'), (width,height))
     drawn = cv2.remap(painting, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101).astype('f')

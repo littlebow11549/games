@@ -48,6 +48,7 @@
 | AR-024 | 勇氣超人 | 1-1 全圖近景細節重繪 | 已交付，接入 1-1 預覽 | [需求](2026-12-04_brave-guy_1-1-campus-detail.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 | AR-025 | 勇氣超人 | 1-1 四區高清無縫底圖 | 已接入 1-1 預覽，四邊無縫驗證通過 | [需求](2026-12-04_brave-guy_1-1-hd-tiles.md) | `02_brave_guy/assets/source/pic/scene/map_1-1/` |
 | AR-026 | 勇氣超人 | 全 16 關完整視覺、分區規劃 | 全圖已交付，待使用者審稿 | [需求與各關構圖](2026-12-04_brave-guy_all-stage-visuals.md) | `02_brave_guy/assets/_alternate/stage-map-review/` |
+| AR-027 | 勇氣超人 | 全 16 關高清拼貼與可玩場景 | 已接入一般入口 | [製作規格](2026-12-04_brave-guy_stage-hd-production.md) | [成品與驗證](../handoffs/2026-12-04-brave-guy-illustrated-production.md) |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
