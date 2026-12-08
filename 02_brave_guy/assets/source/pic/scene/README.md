@@ -1,4 +1,6 @@
-# 場景概念圖（GPT 交付）
+# 場景概念圖與正式母檔
+
+AR-027 的現役完整構圖與原生分區繪稿分關保存於 `map_<關卡>`。遊戲載入已配準的無損 WebP。詳見[檔案與雜湊對照](../../../records/brave_guy_ar027_production_tiles.json)。
 
 2026-12-04 正式 3D 場景另依 `map_<關卡>` 歸檔網格與村落碰撞配置，兩張材質原圖放在本目錄。重製時按各關版本查閱[正式交付與原始檔對照](../../../records/brave_guy_record58_campaign_mesh_sources.json)。以下為早期概念圖交付紀錄。
 

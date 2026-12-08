@@ -1,5 +1,13 @@
 // English localization.
 export default {
+  "杯子在咖啡機旁邊。走中間，小心左右兩邊有人甩鍋。": "Cups are by the coffee machine. Take the middle aisle and watch for blame from both sides.",
+  "茶水間就在旁邊，怎麼拿個杯子還要繞過兩排工位？": "The pantry is right there. Why do I have to go around two rows of desks for a cup?",
+  "以前看鐘等放學。現在等下班，你倒是愈等愈晚。": "You used to watch the clock till school let out. Somehow quitting time keeps getting later.",
+  "一抬頭就看到那座打卡鐘。以前校門口也有個鐘。": "That time clock is the first thing I see. There was a clock at school, too.",
+  "校門打開。街燈到這裡就斷了。林子裡，一條小徑繞過樹根。": "The school gate opens. The streetlights end here. A trail winds between roots in the woods.",
+  "主角在鐘門下攤開那張「截止」紙條，背面寫著「開始」。": "Under the clock arch, he unfolds the deadline slip. On the back it says “START.”",
+  "那牠怎麼一路跟到鐘門前了？": "Then why did it follow me all the way to the clock gate?",
+  "（配樂戛然而止。四周突然安靜，只剩一聲鞋底的輕響。）": "(The music stops. In the sudden quiet, a single shoe squeaks.)",
 "王之嘴炮":"Royal Barrage!",
 "笨蛋！":"Dummy!",
 "走開啦！":"Back off!",

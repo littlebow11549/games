@@ -44,7 +44,15 @@
         "hellQuake": "Quake",
         "hellFire": "Fire",
         "hellTaunt": "Taunt",
-        "hellKi": "Ki"
+        "hellKi": "Ki",
+        "attackWindup": "Idle",
+        "attack1": "Idle",
+        "attack2": "Idle",
+        "attack3": "Idle",
+        "skill1": "Rush",
+        "skill2": "Ki",
+        "skill3": "Quake",
+        "ult": "Fire"
       },
       "cacheBounds": true
     },
@@ -185,9 +193,10 @@
       "clips": {
         "idle": "Angel_Idle",
         "run": "Angel_Run",
-        "attack": "Punch_R",
+        "attack": "Angel_CastForward",
         "dodge": "Angel_Dodge",
         "hit": "Angel_Hit",
+        "die": "Angel_Hit",
         "stun": "Angel_Stun",
         "skill1": "Angel_CastForward",
         "skill2": "Angel_CastArea",
@@ -254,6 +263,7 @@
       "clips": {
         "idle": "Idle",
         "run": "Run",
+        "attackWindup": "Idle",
         "attack1": "Punch_L",
         "attack2": "Punch_R",
         "dodge": "Dodge",

@@ -1,12 +1,11 @@
-import { assetPath } from './asset-paths.js';
-// Dedicated narrative shots. Atlas rows are selected at draw time; original pixels stay intact.
-const ROOT='assets/runtime/lossless/pic/cinematics/';
+import {routeShots} from './route-cinema-art.js';
+// Each narrative shot uses its own native-resolution panel.
 export const BOSS_INTRO_TIMING=Object.freeze({cuts:Object.freeze([4,8]),duration:12});
 export const BOSS_STORYBOARDS={
- folaidiKing:{files:['folaidi_corridor','folaidi_eyes','folaidi_reveal'],...BOSS_INTRO_TIMING,fx:'mist'},
+ folaidiKing:{...BOSS_INTRO_TIMING,fx:'mist'},
  qian:{...BOSS_INTRO_TIMING,fx:'coins'},
- qianBiz:{fit:'contain',...BOSS_INTRO_TIMING,fx:'coins'},
- jiamangKing:{fit:'contain',...BOSS_INTRO_TIMING,fx:'papers'},
+ qianBiz:{...BOSS_INTRO_TIMING,fx:'coins'},
+ jiamangKing:{...BOSS_INTRO_TIMING,fx:'papers'},
  lan:{...BOSS_INTRO_TIMING,fx:'rings'},
  nightmare:{...BOSS_INTRO_TIMING,fx:'glass'},
  midKing:{...BOSS_INTRO_TIMING,fx:'rubble'},
@@ -23,8 +22,11 @@ export const BOSS_STORYBOARDS={
 export function createBossStoryboard(root,audioProvider){
  const canvas=document.createElement('canvas');canvas.className='cinema-storyboard';canvas.setAttribute('aria-hidden','true');root.prepend(canvas);
  const ctx=canvas.getContext('2d'),cache=new Map(),backdrop=document.createElement('canvas');let backKey=null;let key=null,definition=null;
- function images(k){const d=BOSS_STORYBOARDS[k];const files=d.files||[`boss_${k}_storyboard`];return files.map(file=>{if(!cache.has(file)){const im=new Image();im.src=assetPath(ROOT+file+'.webp');cache.set(file,im);}return cache.get(file);});}
- function prepare(kinds){return Promise.all(kinds.filter(k=>BOSS_STORYBOARDS[k]).flatMap(k=>images(k).map(im=>im.decode().catch(error=>{for(const [file,image] of cache)if(image===im)cache.delete(file);throw error;}))));}
+ function images(k){return routeShots('boss_'+k+'_storyboard').map(url=>{
+  if(!cache.has(url)){const image=new Image();image.src=url;cache.set(url,image);}
+  return cache.get(url);
+ });}
+ function prepare(kinds){const wanted=new Set(kinds.flatMap(k=>routeShots('boss_'+k+'_storyboard')||[]));for(const url of cache.keys())if(!wanted.has(url))cache.delete(url);return Promise.all(kinds.filter(k=>BOSS_STORYBOARDS[k]).flatMap(k=>images(k).map(im=>im.decode().catch(error=>{for(const [file,image] of cache)if(image===im)cache.delete(file);throw error;}))));}
  function ready(){return key&&images(key).every(im=>im.complete&&im.naturalWidth>0);}
  function start(k){key=k;definition=BOSS_STORYBOARDS[k];images(k);root.dataset.storyboard=k;root.dataset.artReady='false';root.dataset.beat='0';audioProvider()?.stopLoops?.();audioProvider()?.duckBgm?.(.38);}
  function stop(){key=null;definition=null;delete root.dataset.storyboard;delete root.dataset.beat;canvas.hidden=true;audioProvider()?.duckBgm?.(1);}
@@ -42,7 +44,7 @@ export function createBossStoryboard(root,audioProvider){
   if(backKey!==cacheKey){backKey=cacheKey;backdrop.width=w;backdrop.height=h;const bg=backdrop.getContext('2d');bg.fillStyle='#03080e';bg.fillRect(0,0,w,h);bg.globalAlpha=.32;bg.filter='blur(18px)';const back=Math.max(w/sw,h/sh);bg.drawImage(im,0,sy,sw,sh,(w-sw*back)/2,(h-sh*back)/2,sw*back,sh*back);}
   ctx.drawImage(backdrop,0,0,w,h);
   const tall=w/h<1,areaH=tall?Math.min(h*.63,w/.95):h*.82;
-  const scale=(tall&&d.fit!=='contain'?Math.max(w/sw,areaH/sh):Math.min(w/sw,areaH/sh)),zoom=reduced?1:beat===0?1+local/length*.075:beat===1?1.06-local/length*.035:1.055-Math.min(local/.4,1)*.055;
+  const scale=Math.min(w/sw,areaH/sh),zoom=reduced?1:beat===0?1+local/length*.075:beat===1?1.06-local/length*.035:1.055-Math.min(local/.4,1)*.055;
   const dw=sw*scale*zoom,dh=sh*scale*zoom,cy=tall?h*.42:h*.43;
   const shake=!reduced?Math.sin(local*65)*Math.max(0,1-local/.4)*(beat===1?7:11):0;
   const pan=reduced?0:Math.sin(local/length*Math.PI)*Math.min(12,(dw-w)*.08)*(beat===1?-1:1);

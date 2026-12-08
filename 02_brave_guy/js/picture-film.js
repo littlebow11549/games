@@ -1,23 +1,21 @@
+import {routeShots} from './route-cinema-art.js';
 import { assetPath } from './asset-paths.js';
-// Source coordinates are measured from the original 1024x1536 WebP atlases.
-// Heights exclude the burned-in gutters and their antialiased transition rows.
-const BOSS_TRANSFORMATION_PANELS={
- awakening_armor_a:[[0,509],[514,474],[993,543]],
- awakening_armor_b:[[0,436],[445,480],[934,602]],
- incubus_firststrike:[[0,509],[514,507],[1026,510]]
-};
-const PANEL_ROWS={...BOSS_TRANSFORMATION_PANELS,victory_qianBiz:[[0,534],[537,520],[1060,476]]};
+const transformationFiles=new Set(['awakening_armor_a','awakening_armor_b','incubus_firststrike']);
 
 // Native-size, lossless illustration playback. No WebGL or character models.
 export function createPictureFilm(root,className='picture-film'){
  const canvas=document.createElement('canvas');canvas.className=className;canvas.hidden=true;canvas.setAttribute('aria-hidden','true');root.prepend(canvas);
  const ctx=canvas.getContext('2d'),cache=new Map();let stamp='';
- const bounds=f=>PANEL_ROWS[f.file]?.[f.row||0];
  const header=root.querySelector('.cinema-top'),caption=root.querySelector('.cinema-caption');
- const url=file=>assetPath(`assets/runtime/lossless/pic/cinematics/${file}.webp`);
+ const filesFor=file=>routeShots(file)||[assetPath(`assets/runtime/lossless/pic/cinematics/${file}.webp`)];
+ const imageFor=f=>{const urls=filesFor(f.file);return cache.get(urls.length===1?urls[0]:urls[f.row||0]);};
+ function region(f,im){
+  if(routeShots(f.file))return [0,im.height];
+  return [(f.row||0)*im.height/(f.rows||3),im.height/(f.rows||3)];
+ }
  async function prepare(files){
-  const wanted=new Set(files);for(const key of cache.keys())if(!wanted.has(key))cache.delete(key);
-  await Promise.all([...wanted].map(async file=>{if(!cache.has(file)){const image=new Image();image.src=url(file);cache.set(file,image);}const image=cache.get(file);try{await image.decode();if(!image.naturalWidth)throw Error('Empty image');}catch(error){cache.delete(file);throw error;}}));
+  const wanted=new Set(files.flatMap(filesFor));for(const key of cache.keys())if(!wanted.has(key))cache.delete(key);
+  await Promise.all([...wanted].map(async url=>{if(!cache.has(url)){const image=new Image();image.src=url;cache.set(url,image);}const image=cache.get(url);try{await image.decode();if(!image.naturalWidth)throw Error('Empty image');}catch(error){if(cache.get(url)===image)cache.delete(url);throw error;}}));
  }
  function start(){canvas.hidden=false;stamp='';root.dataset.artReady='true';}
  function stop(){canvas.hidden=true;stamp='';}
@@ -26,15 +24,15 @@ export function createPictureFilm(root,className='picture-film'){
   if(stamp===signature)return;stamp=signature;
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#03070b';ctx.fillRect(0,0,w,h);
-  const first=frames[0],bg=cache.get(first.file);if(!bg?.naturalWidth)return;
-  const br=bounds(first),bh=br?br[1]:bg.height/(first.rows||3),by=br?br[0]:(first.row||0)*bh,bs=Math.max(w/bg.width,h/bh);
+  const first=frames[0],bg=imageFor(first);if(!bg?.naturalWidth)return;
+  const [by,bh]=region(first,bg),bs=Math.max(w/bg.width,h/bh);
   ctx.globalAlpha=.18;ctx.drawImage(bg,0,by,bg.width,bh,(w-bg.width*bs)/2,(h-bh*bs)/2,bg.width*bs,bh*bs);ctx.globalAlpha=1;
-  const protectedFrame=Object.hasOwn(BOSS_TRANSFORMATION_PANELS,first.file);
+  const protectedFrame=transformationFiles.has(first.file);
   // Fit the complete panel between the live header and localized dialogue, even on a short screen.
   const top=protectedFrame?Math.max(h*.14,header.offsetTop+header.offsetHeight+8):h*.14;
   const area=protectedFrame?Math.max(1,caption.offsetTop-10-top):h*.51;
   frames.forEach((f,i)=>{
-   const im=cache.get(f.file),region=bounds(f),sh=region?region[1]:im.height/(f.rows||3),sy=region?region[0]:(f.row||0)*sh,boxH=area/frames.length;
+   const im=imageFor(f),[sy,sh]=region(f,im),boxH=area/frames.length;
    const motionScale=reduced?1:1+Math.sin(time*.6)*.008;
    const safeScale=Math.min((w*.96-2)/im.width,(boxH-2)/sh);
    const scale=protectedFrame?Math.max(.001,Math.min(safeScale,safeScale*(reduced?1:.955*zoom*motionScale))):Math.min(w*.96/im.width,boxH/sh)*zoom*motionScale;

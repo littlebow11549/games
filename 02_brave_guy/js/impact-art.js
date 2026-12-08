@@ -2,6 +2,9 @@ import * as THREE from '../vendor/three/three.module.min.js';
 
 // Each style is a timed set of separately illustrated phases, not a scaled badge.
 const profiles={
+ jab:{rgb:'243,135,53',rim:'255,199,97',core:'255,248,213',ink:'86,42,38',scale:2.45,life:.20},
+ power:{rgb:'166,225,49',rim:'245,218,74',core:'255,255,214',ink:'55,70,27',scale:2.95,life:.22},
+ shadowPunch:{rgb:'183,105,243',rim:'243,164,255',core:'255,237,255',ink:'63,33,85',scale:2.6,life:.18},
  light:{rgb:'255,159,37',rim:'255,196,71',core:'255,252,222',ink:'145,52,27',scale:1.7,life:.20},
  heavy:{rgb:'255,100,33',rim:'255,192,54',core:'255,252,195',ink:'122,39,31',scale:3.18,life:.28},
  counter:{rgb:'41,244,192',rim:'130,255,222',core:'235,255,251',ink:'12,114,113',scale:3.03,life:.27},
@@ -118,6 +121,51 @@ function guard(c,k,p){
   spark(c,-16+dist*Math.cos(ang),dist*Math.sin(ang),ang,6+rnd()*17,1+rnd()*2.4,p,a*(.44+s*.48));
  }
 }
+// The origin is the point of contact. Leave the incoming side open around the wrist.
+function fistImpact(c,k,p){
+ const reach=ease(k), powered=p!==profiles.jab, fade=1-k*k;
+ // Hold contact briefly, then open the centre so the recoil stays visible.
+ const core=(1-Math.max(0,(k-.14)/.86))**2;
+ glow(c,0,0,21+6*core,10+4*core,p,.60*core);
+ const shard=(x,y,angle,length,width)=>{
+  c.save();c.translate(x,y);c.rotate(angle);
+  const pigment=c.createLinearGradient(-length*.76,0,length*.46,0);
+  pigment.addColorStop(0,rgba(p.rgb,0));pigment.addColorStop(.37,rgba(p.ink,fade*.57));
+  pigment.addColorStop(.72,rgba(p.rgb,fade));pigment.addColorStop(1,rgba(p.rim,fade*.64));
+  c.beginPath();c.moveTo(-length*.76,width*.12);c.quadraticCurveTo(-length*.08,-width,length*.46,-width*.1);
+  c.quadraticCurveTo(length*.13,width*.50,-length*.76,width*.12);c.fillStyle=pigment;c.fill();c.restore();
+ };
+ shard(0,0,-.09,26*core+3,6*core+1);
+ const angles=powered?[-.96,-.44,-.12,.40,.79]:[-.69,-.13,.56];
+ for(const [i,angle] of angles.entries()){
+  const length=(i%2?29:43)*(1-k*.69),dist=7+reach*(i%2?51:66);
+  shard(Math.cos(angle)*dist,Math.sin(angle)*dist,angle,length,(i%2?8:11)*(1-k*.72));
+ }
+ if(p===profiles.power){
+  crescent(c,8+reach*14,0,19+reach*31,21+reach*39,-1.25,1.17,2.9*fade,p,fade);
+  crescent(c,6+reach*6,0,15+reach*25,16+reach*29,-.89,.23,1.2*fade,p,fade);
+
+ }
+}
+function shadowContact(c,k,p){
+ const release=ease(k),fade=1-k;
+ glow(c,0,0,22*(1-k)+2,13*(1-k)+1,p,.82*fade);
+ crescent(c,-4+release*12,0,8+release*20,12+release*19,-.98,1.05,3.2*fade,p,fade);
+ for(const [angle,distance] of [[-.68,39],[.18,45],[.75,28]]){
+  const r=5+release*distance;
+  spark(c,r*Math.cos(angle),r*Math.sin(angle),angle,5+12*fade,1.6+2*fade,p,fade);
+ }
+}
+function contactGlint(c,k,p){
+ const open=ease(k),fade=(1-k)**1.2;
+ glow(c,0,0,32*(1-k)+1,17*(1-k)+1,p,.75*fade);
+ const angles=p===profiles.jab?[-.58,.24]:[-.87,-.23,.38,.96];
+ for(const [i,a] of angles.entries()){
+  const distance=(19+i*12)*open,x=Math.cos(a)*distance,y=Math.sin(a)*distance;
+  spark(c,x,y,a,8+26*(1-k),1.8+fade*2,p,fade);
+  if(k>.18)glow(c,x+6,y,3.7,2.3,p,fade*.8);
+ }
+}
 function light(c,k,p){
  glow(c,0,0,60,48,p,.65*wave(k,.13,.47));
  wedge(c,0,0,58*wave(k,.13,.25),p,225,1-k);
@@ -128,11 +176,12 @@ function light(c,k,p){
  }
 }
 
-export function impactFrames(kind,source=null){
+export function impactFrames(kind,source=null,glint=false){
  const anchor=kind==='heavy'&&source?.width&&source?.height?source:null;
- const prior=cache.get(kind);if(prior?.anchor===anchor)return prior.frames;
+ const key=glint?kind+'/light':kind;
+ const prior=cache.get(key);if(prior?.anchor===anchor)return prior.frames;
  const p=impactProfile(kind),cv=document.createElement('canvas');cv.width=N*4;cv.height=N*2;
- const c=cv.getContext('2d'),paint={light,heavy,counter,guard}[kind]||light;
+ const c=cv.getContext('2d'),paint=glint?contactGlint:({light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:shadowContact}[kind]||light);
  for(let i=0;i<8;i++){
    const x=i%4*N,y=Math.floor(i/4)*N;
    c.save();c.beginPath();c.rect(x+2,y+2,N-4,N-4);c.clip();
@@ -149,5 +198,5 @@ export function impactFrames(kind,source=null){
  });
  // If the reference arrived after the fallback was already used, those active sprites
  // finish with their old atlas; keep only that one small fallback alive for their lifetime.
- base.dispose();cache.set(kind,{anchor,frames});return frames;
+ base.dispose();cache.set(key,{anchor,frames});return frames;
 }

@@ -1,0 +1,1492 @@
+[
+  {
+    "master": "brave_guy_cinematic56_transform_reactions_route.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "c1a2f3d9a4a3050330ec50197d2f51525503fc9b894590907222f19658feb035",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic56_transform_reactions_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          627,
+          627
+        ],
+        "sha256": "1c77614c2ff3b108b7542e34635367343593759580fddc62747e88151982bd8d"
+      },
+      {
+        "file": "brave_guy_cinematic56_transform_reactions_route-2.webp",
+        "bounds": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "sha256": "aabc061ed7531fa9a3092aa072695eb481e012e4423c176ef5e7bd3725e54dca"
+      },
+      {
+        "file": "brave_guy_cinematic56_transform_reactions_route-3.webp",
+        "bounds": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "sha256": "cfd654450bca60c48493f7b7ab2bfc24a4c4f01fd3cdc751cbe22460f52d26f3"
+      },
+      {
+        "file": "brave_guy_cinematic56_transform_reactions_route-4.webp",
+        "bounds": [
+          627,
+          627,
+          1254,
+          1254
+        ],
+        "sha256": "2cd8cad3d52106207b60c14a201886158e261a8a164f15181b9dd9b5c062ca9d"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic55_years_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "a62e471614aee114f4668d804d5e49376c532ee25dd7bd968412e34c76bb0a4d",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic55_years_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          511
+        ],
+        "sha256": "2bb4d45de729a2aa286828fa9b48b71879f6bc2f2514dd5c8e8a2161b4504472"
+      },
+      {
+        "file": "brave_guy_cinematic55_years_route-2.webp",
+        "bounds": [
+          0,
+          511,
+          1024,
+          952
+        ],
+        "sha256": "7c66109bb95f7c4563c7249a6666191d5a0d765c978b652d4b455629d42bc62b"
+      },
+      {
+        "file": "brave_guy_cinematic55_years_route-3.webp",
+        "bounds": [
+          0,
+          952,
+          1024,
+          1536
+        ],
+        "sha256": "d6e72fd98a830e39511482840402c9aab584b0b8b8a1d592512053894a4ac525"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic23_folaidi_reveal_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "b1000a653faca2899f7894aa7c2da9bc13417b923d69f22fe0e16e1e4b3e2cec",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic23_folaidi_reveal_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "08fe76715d5ed9d433d67fe65df3fd15473404e09a4afc7a97950af27c8e34ef"
+      },
+      {
+        "file": "brave_guy_cinematic23_folaidi_reveal_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1023
+        ],
+        "sha256": "df6bb3d61c1df691931579b124000d08c3eddde6e587d63b03f79191078de59e"
+      },
+      {
+        "file": "brave_guy_cinematic23_folaidi_reveal_route-3.webp",
+        "bounds": [
+          0,
+          1023,
+          1024,
+          1536
+        ],
+        "sha256": "ee56e288676b52539f7afc28b319a0e682d25ce6b0917902ec12022b94a897e7"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic39_victory_folaidiKing_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "2e148507dfd0521c4b947cfeb983d99a33951199ee7069fcf04c74a22a13c432",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic39_victory_folaidiKing_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "2789cecd335032d52ca51ae64d3d597ba503716be747f9d5fddc331715bdfdd6"
+      },
+      {
+        "file": "brave_guy_cinematic39_victory_folaidiKing_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "a931518f99bdbb8632911139d46d74be06388c9aab6ad72be90b9050dfd94876"
+      },
+      {
+        "file": "brave_guy_cinematic39_victory_folaidiKing_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "6988a36575d938d9cbe5ba60adb1d7e45202d85ceb11b5217fe8889fbeee701b"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic15_boss_qian_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "4ebe6e5df610c0fe62044385ea59fa40ff8a4001c90e5416a185c948858b7d12",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic15_boss_qian_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "04f49c5952bb45b88c69c11496b6c61eaef7e38097f705d460b3bdaa09e7738e"
+      },
+      {
+        "file": "brave_guy_cinematic15_boss_qian_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "6e6c26fa607ed6acfde2b6187bc4d64a7ee75daa79ab5969fb77b55d50e9292a"
+      },
+      {
+        "file": "brave_guy_cinematic15_boss_qian_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "e65bf4e30490d23b4416a16a9517313cd557ebd579028e5c934650989d08e5cc"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic50_victory_qian_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "5d062c4e9d7ff17e45c448211994ea484f8ffd85737236b30638e481900a5c65",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic50_victory_qian_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "cf5484585b232df7de6123715d0cd6833569e12a07a01ceb219e49f7ca653adf"
+      },
+      {
+        "file": "brave_guy_cinematic50_victory_qian_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1023
+        ],
+        "sha256": "01cbf6594c7c72d97db86b540831c20321cf2f697dc06613312a154cb4617874"
+      },
+      {
+        "file": "brave_guy_cinematic50_victory_qian_route-3.webp",
+        "bounds": [
+          0,
+          1023,
+          1024,
+          1536
+        ],
+        "sha256": "188b480fc0bb845a4003219f3633e535369ad76f14f396e3c84af578e1712c94"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic11_boss_lan_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "8a3f571b4741ed16ece5b55734937a0b01e2c0c7ebb0653c512e7bd405d09d3a",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic11_boss_lan_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "e4a1ef51133dbc070276e7a5021aecfcb0cb7aa40babd55fda4d736e3804831e"
+      },
+      {
+        "file": "brave_guy_cinematic11_boss_lan_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "87cbd9ccbdf3d9d4a8a1a6a18b3008728db2542955ab021189327741aa08d193"
+      },
+      {
+        "file": "brave_guy_cinematic11_boss_lan_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "f7f2bfcac02302875599dbb3093de7dd496f5e8cd5fecd7082720b0666ee33b7"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic46_victory_lan_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "393185e2aa8add1a0877a343e28968401d7c196a42937e153ec673935f8d0677",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic46_victory_lan_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "9154bfbee21ab312c2d746195d237c388d10a3d2280ee28b007ed3634f4c149c"
+      },
+      {
+        "file": "brave_guy_cinematic46_victory_lan_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1086
+        ],
+        "sha256": "9a02f1a5fbe4d01335a2f19c9a4f12c142c9116c50130ca71eb41dab5da2e5ff"
+      },
+      {
+        "file": "brave_guy_cinematic46_victory_lan_route-3.webp",
+        "bounds": [
+          0,
+          1086,
+          1024,
+          1536
+        ],
+        "sha256": "258c8d1f081fcc8ddabf67ca2c610b4b352e4e7b55c80c0598cd912417047b61"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic13_boss_nightmare_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "02ebfeb82cc247c31fec4ca014e1bdd7e78e70198499a5c8062c9f0d339be092",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic13_boss_nightmare_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          498
+        ],
+        "sha256": "7bf9e003641648146cd3a80708f62219537815c312b2df44d754d6a120cadd01"
+      },
+      {
+        "file": "brave_guy_cinematic13_boss_nightmare_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          498,
+          1024,
+          1024
+        ],
+        "sha256": "8a75d86b25d9004349d5a03c3304b18095795bb59b3268084c6fc1e2fa335a9b"
+      },
+      {
+        "file": "brave_guy_cinematic13_boss_nightmare_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "f7bb919057152087e4a5108f6d3d7237102fd4075d5ac4020feeea7b66f9e526"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic49_victory_nightmare_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "e265680f793f52fdb65f752224e3faa46c67455341b72c0a5558eb81a63881ea",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic49_victory_nightmare_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "05269bf4d886731d30bf9bd49156a1ee3625b879acd8f4cd536cb838dc046add"
+      },
+      {
+        "file": "brave_guy_cinematic49_victory_nightmare_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "ed95d94c312d04dc9d553ef5cd0fb9a7478994e8c17da52ecd45bf7a961ad342"
+      },
+      {
+        "file": "brave_guy_cinematic49_victory_nightmare_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "ced6f3bf7ce870ade165328f4dce8a7e083884c901ed62bc7d828399bb3d04c3"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic12_boss_midKing_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "220a38aa496b957d1d5f3b13787aa4c7d0d66688cdd13e12c76aafe9ac0ff051",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic12_boss_midKing_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "28c28d0ddcbaef02aa212f1ebceea66e816f2f92fcde00643eebb04a8f356b72"
+      },
+      {
+        "file": "brave_guy_cinematic12_boss_midKing_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "a642cddb09e16d53b245f5da333343398f864f9c64bb237ea2e4942bee3118a7"
+      },
+      {
+        "file": "brave_guy_cinematic12_boss_midKing_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "a96bc33c3b102ddeedd20a572b2322375ab2b742374989ea5325178fbc53bc01"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic48_victory_midKing_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "fbb17babe4b4303cbcb91003cb58989e745e3cf73afda462653b6b01554b8990",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic48_victory_midKing_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "3a0cb688236ef38a40a6e62e740bbb2b1af99f770e4417c4b38c7b8f06b53b2e"
+      },
+      {
+        "file": "brave_guy_cinematic48_victory_midKing_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "e3d0e78a63d895824b6bfb93c07d93c5fa76b9c93103a60aa6bc336ae50cfa0d"
+      },
+      {
+        "file": "brave_guy_cinematic48_victory_midKing_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "e5c2c462a2abcb67147fd661ea968d707fa5795da77c3586d0309df2a68c71fe"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic06_boss_hell_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "ead92bc30f5c88f3fee79aa9c4d3f6ac6ddc7a1bab2223fa13647d044165e881",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic06_boss_hell_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "6c688ac75257b88596173b67b4c898497a3542d801134a3afb173874751e4520"
+      },
+      {
+        "file": "brave_guy_cinematic06_boss_hell_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "081b715473364ea54db97b27858ee2af962bd3aea3982711198559f18e00f368"
+      },
+      {
+        "file": "brave_guy_cinematic06_boss_hell_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "d34653382e80c527d704ef06dccd88c5c63d0695cebecefc47eb12cbda58d3aa"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic42_victory_hell_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "5ad5b0422f4bde16a4a8a69bc88deff2879635f7f8b77ac1c4a64ff3f507f513",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic42_victory_hell_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "03395d690f078479a76c1f62239b8e9df15ad1a65fcaea3cd84b24c6daee57c1"
+      },
+      {
+        "file": "brave_guy_cinematic42_victory_hell_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "598db8def4d25f05aa1408e7335702fe221d9c3c0642645148c2a018f9cdab37"
+      },
+      {
+        "file": "brave_guy_cinematic42_victory_hell_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "d861dcbde6e06d2f004080d5ba50f6272acd1a7d938250d90256f16297906e55"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic09_boss_kabanKing_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "915d558150dd8c371feeda37485c00c5f54aa2867a3b759be34760e9a6fc6073",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic09_boss_kabanKing_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "c007838f64f2ef430787e61ece5e11d26eb121d97620db21c8e8f56077f1eb4d"
+      },
+      {
+        "file": "brave_guy_cinematic09_boss_kabanKing_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "5429f20920430a7c6c0187652380993b8c6aabc3fb88aa93e416d29de9bd723d"
+      },
+      {
+        "file": "brave_guy_cinematic09_boss_kabanKing_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "2e7171976895e44624a607ffe27766f8555157401a013effc9c4ea2dbd6f7a6c"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic45_victory_kabanKing_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "e3db1590bb3204493f5c6c721827b030cf25e8fb6e5ad3abcf81fd9a80be7a46",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic45_victory_kabanKing_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "8ea6adbcecf58c8841fd8b7138a49b9ca3612b2b9b3ea4c658a94d47ca6f8489"
+      },
+      {
+        "file": "brave_guy_cinematic45_victory_kabanKing_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "418beb21904c6d1a5b10b369095c66f968307f01dc28ba1cbd85aa8ce9d0eeaa"
+      },
+      {
+        "file": "brave_guy_cinematic45_victory_kabanKing_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "46bfb681514c44ce6a37c5acc3f84b2361b3c15f833320f5440af5328fcf76d6"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic16_boss_xinji_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "252378809bda2c66b82a9b63d51772186b2ca68d146fb35453b1404c890b24c5",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic16_boss_xinji_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          510
+        ],
+        "sha256": "bdbdcefde42089f6ed9ebe8f608712fbc2dc6d214317fd4d52069ea1a516835b"
+      },
+      {
+        "file": "brave_guy_cinematic16_boss_xinji_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          510,
+          1024,
+          1095
+        ],
+        "sha256": "a833129878a1b6afec1bff47cfb15b53c6356151486355e6f9b6f3677fcbd54e"
+      },
+      {
+        "file": "brave_guy_cinematic16_boss_xinji_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1095,
+          1024,
+          1536
+        ],
+        "sha256": "0e215f7b9a33a21a381089e6be6a0659bcbf53236d028a3ebba45d92b81834ec"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic52_victory_xinji_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "7783c801ec2df33a7ca1dfd4f7941fddf739b938653f49d8e0851e64523da97d",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic52_victory_xinji_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          510
+        ],
+        "sha256": "88597a9e18e500aca04b8774ea676ca8b87dad52979f39c4324ed54ec79d3818"
+      },
+      {
+        "file": "brave_guy_cinematic52_victory_xinji_route-2.webp",
+        "bounds": [
+          0,
+          510,
+          1024,
+          1040
+        ],
+        "sha256": "0142b4b5c12286fa6c36e77b6ee729fba5f4b0765797edbea732d633beffd33b"
+      },
+      {
+        "file": "brave_guy_cinematic52_victory_xinji_route-3.webp",
+        "bounds": [
+          0,
+          1040,
+          1024,
+          1536
+        ],
+        "sha256": "fe53e364b8badcd8f08607b852debf3f9b0879f5c77e18d8e8f2f6dbacdc6970"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic03_boss_baguashe_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "4e1d2411fa8ec688ddbf385383834ff3b276a7ec364905e306d78ec0856ae0ce",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic03_boss_baguashe_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "32fc04eca5da73a0d59da2f333ae6caf227bddea444a3e7256f921c78007f315"
+      },
+      {
+        "file": "brave_guy_cinematic03_boss_baguashe_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "5667ff9c4d4cc3a64c94ac4a055515cdf44205af0247eb8f1e92b08a47b9d2a1"
+      },
+      {
+        "file": "brave_guy_cinematic03_boss_baguashe_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "cd8b2fcebdfaf9c440c3405a798effd448d35d07d6b0978c460f8325c354f1a0"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic38_victory_baguashe_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "ad5564221034ae3b336dc68ee8aefc060ec750b04d661f40d0bb33c66922c34e",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic38_victory_baguashe_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          518
+        ],
+        "sha256": "d3f4f3d37b565591976f27c7fdd5b06e318cc33eb1286408c4dc5b0351ab654a"
+      },
+      {
+        "file": "brave_guy_cinematic38_victory_baguashe_route-2.webp",
+        "bounds": [
+          0,
+          518,
+          1024,
+          1043
+        ],
+        "sha256": "bce8c63e17b1b99372bba15d41ea76df7ebb76199b152514e63204f6d1956c1c"
+      },
+      {
+        "file": "brave_guy_cinematic38_victory_baguashe_route-3.webp",
+        "bounds": [
+          0,
+          1043,
+          1024,
+          1536
+        ],
+        "sha256": "58c581e4dea803b403cdfff211fda28bfcdc1ba0d95c2a83af2d92bb17d3ab7e"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic10_boss_lanMgr_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "5af8cdcdbefd0144fd29aa79d7382733a1b0e93f4156630fca0bf1a192ccc26d",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic10_boss_lanMgr_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "951d3318ae6584bd72bbf6cdf9a724c9c6b8eac5e40b542fd2f0d00f1eca17a4"
+      },
+      {
+        "file": "brave_guy_cinematic10_boss_lanMgr_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "a4f1bcd20734254f2a55372f9bdd12ebe2ddf9280d16390fa69345a25a5df8eb"
+      },
+      {
+        "file": "brave_guy_cinematic10_boss_lanMgr_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "9d175cf0b9dcf48487b666206e545d8dd22e349d16aca362e5bdd4bcdd1e3551"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic47_victory_lanMgr_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "f407d7e8addfcf192d09af7ffc94c9e47d3d3d9bb0e7a9bbb8eea2cf0b0e6035",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic47_victory_lanMgr_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "df6345d050f03400f21d978197d71974940e8774e4065da7e4259c5482d48ef5"
+      },
+      {
+        "file": "brave_guy_cinematic47_victory_lanMgr_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "3dcc44f014880180f0cece9890e50dbd235c30870ad1a6b18f9acddabf8a93ed"
+      },
+      {
+        "file": "brave_guy_cinematic47_victory_lanMgr_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "c2de2fce6ffd00c67e5f776288bc0f5062c8b07568c8290b76fed67b18abe4e0"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic04_boss_ganqiaoFull_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "9e0b51ed58fcd1bbe098bb4c68cc84216b1abbf12f018a5851ed9fdaaedf8224",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic04_boss_ganqiaoFull_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          429
+        ],
+        "sha256": "bcc7ee46504b48d92111f12e96e36a99ea8621cb68d4ce989a95046110479304"
+      },
+      {
+        "file": "brave_guy_cinematic04_boss_ganqiaoFull_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          429,
+          1024,
+          1024
+        ],
+        "sha256": "e0fd79b84fa23b0fd8f06d562f9aac2c38e7955797d9931cbe28e58ce01bbb92"
+      },
+      {
+        "file": "brave_guy_cinematic04_boss_ganqiaoFull_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "de9b6785a55880880d169b0a76052e0a3e614cdfdcd7f0dfbd9bef808a739bde"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic40_victory_ganqiaoFull_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "43aefde66c59436599a6865de093fa1339420732d33cf019e3f326873d776656",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic40_victory_ganqiaoFull_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "9a305313182ab371a4cd06650cb6460da54fa3e4c1a1944fec891982768dd42f"
+      },
+      {
+        "file": "brave_guy_cinematic40_victory_ganqiaoFull_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "782023890850e40e898d9dcfa722361d464baa89989ad65b648ce6191bc75241"
+      },
+      {
+        "file": "brave_guy_cinematic40_victory_ganqiaoFull_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "4e120de53ef1bf96d8279080f7d9a735127e0a82f9faf1acf913de3e70e35dd2"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic05_boss_guan_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "395948a761e345042bf800911618699891775f4341be9589402c810b7b55fa37",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic05_boss_guan_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "ee21766d3fdf7059b603cdfe86ba6f84e1992253bbb401a2faf6e615c0833e8e"
+      },
+      {
+        "file": "brave_guy_cinematic05_boss_guan_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          957
+        ],
+        "sha256": "576c69072de9a0e88fa9f31780d61dbd734a55917d4b73ac1f32b375cb8a2ac0"
+      },
+      {
+        "file": "brave_guy_cinematic05_boss_guan_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          957,
+          1024,
+          1536
+        ],
+        "sha256": "9d62b1378e8f1267a1743b190548576bb5da5bf527bd1e0ef1674aa51981f8df"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic41_victory_guan_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "499feb1b3061f779942faddeda782b6228934a172aed2c21edc799b8973511fb",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic41_victory_guan_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "d4f0d8b9df52b532e60ed80d0645eba04aa861f6a046a79d0075aeb256c40100"
+      },
+      {
+        "file": "brave_guy_cinematic41_victory_guan_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "15b9b0ecaeb05f16c64e666e19f801ee66d1aee421ba217bc41d48c457f0b528"
+      },
+      {
+        "file": "brave_guy_cinematic41_victory_guan_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "111e984b1a931c10dd7d02c18269a2d2c48af05eab16960e2827db7693ef8358"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic14_boss_qianBiz_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "297953dee62d31dbc0c40285a8a474dcfc97d878e2a877085c4c72cd5a0d9548",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic14_boss_qianBiz_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "494be9ad74f050c1ec766abc0d7cbf77cc6677394858abf63e82b4c005249b79"
+      },
+      {
+        "file": "brave_guy_cinematic14_boss_qianBiz_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "4bbb6ba8f345806ef395ade6b74a29bfd566c0878fc6962e6b18a67149845276"
+      },
+      {
+        "file": "brave_guy_cinematic14_boss_qianBiz_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "3284707da70e356ad06ea4d71589ce017a5bf1780ea83181f564bda49f914313"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic51_victory_qianBiz_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "c7b20e8addc03c2f17086bbad9c111bd851beaedd4b4213805d07bed7c591cf2",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic51_victory_qianBiz_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "8d823388db6300d5f32163a5c03d9f495aa9bd411dcc64ff471217e11c80fd7a"
+      },
+      {
+        "file": "brave_guy_cinematic51_victory_qianBiz_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "75a4b5b36a4efd6cfd4388b047773910eaf8690a59c47c7f91fd75f4a8a7f012"
+      },
+      {
+        "file": "brave_guy_cinematic51_victory_qianBiz_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "01161f0cfba3cdd3f7b880f7b18c073eedde46500406856fffa5f5bfb5701a55"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic08_boss_jiamangKing_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "ed5832d53366b1c9f93b824d0a0eea4b53d06303fa28d2dc7418926f770a1b2f",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic08_boss_jiamangKing_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          511
+        ],
+        "sha256": "0ecbe32f7123bab2467bb82ed8a6d77d9899cf0d58828e1d2efab416ae1ce7ce"
+      },
+      {
+        "file": "brave_guy_cinematic08_boss_jiamangKing_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          511,
+          1024,
+          1022
+        ],
+        "sha256": "091711440709a7c06afd97e19909a700af8926ac1620f2101dbae94e6777ade4"
+      },
+      {
+        "file": "brave_guy_cinematic08_boss_jiamangKing_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1022,
+          1024,
+          1536
+        ],
+        "sha256": "3dd063bf7ee7d4c07b4a77d949b2ec5446c8609b56fb79d1ea647a5f990c7dc6"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic44_victory_jiamangKing_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "1038b712045c98bd7ccbc4f20564d56624bf98c984f4e42063a54a83dc8f5917",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic44_victory_jiamangKing_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "1c73c92ca197a121d8a3e803d4ec2a3e5d9ccea50a282b6ac0f5f1c30a324b34"
+      },
+      {
+        "file": "brave_guy_cinematic44_victory_jiamangKing_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "e5c59b4bee6812a4998e0b492760e2ff007a60d7e11ea4ccfbe414d338b266d7"
+      },
+      {
+        "file": "brave_guy_cinematic44_victory_jiamangKing_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "4f6fbc6e192aeb3128ec0ceae34268b0af783418728f5edb0aa9f7d9c6bbdfc0"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic07_boss_incubus_storyboard_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "56a7d7dd4c8837907ac65fd649d5cc8241a488093d5e5db36978576efb5ebc04",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic07_boss_incubus_storyboard_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          510
+        ],
+        "sha256": "a637a9dfc57984e3c1cb25c39f25884ca612e84efa886574004cd434a096d243"
+      },
+      {
+        "file": "brave_guy_cinematic07_boss_incubus_storyboard_route-2.webp",
+        "bounds": [
+          0,
+          510,
+          1024,
+          1023
+        ],
+        "sha256": "5c8ece7560fe7f14fb1285eb13478676acb26034f3ad58b0217ccc7cbdcca987"
+      },
+      {
+        "file": "brave_guy_cinematic07_boss_incubus_storyboard_route-3.webp",
+        "bounds": [
+          0,
+          1023,
+          1024,
+          1536
+        ],
+        "sha256": "d173ec390f29968eda8e31fbc6505257009221b648b4e639d6ff2a4b9f620934"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic43_victory_incubus_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "80ce15e2e8ccaacc0005a933962d65452173c383b2681b7f1d7d33cfd39e43bc",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic43_victory_incubus_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "baa7761ba7fc72592f93830c06f27fabf310d61344473a4d161fc810579c007b"
+      },
+      {
+        "file": "brave_guy_cinematic43_victory_incubus_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1023
+        ],
+        "sha256": "1aca5b94e315a50e2e868637df82bcf9eb541de0550c6a10170914928a222942"
+      },
+      {
+        "file": "brave_guy_cinematic43_victory_incubus_route-3.webp",
+        "bounds": [
+          0,
+          1023,
+          1024,
+          1536
+        ],
+        "sha256": "dd22c1d7f255630d586488afaf3b12bf0b8da7b09d9f4363a299b719743be4b1"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic24_incubus_firststrike_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "3bb985ce96f9ef14ac70241510e640d7b8a9826e8f32b4f9950a9c7acf0ac0a9",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic24_incubus_firststrike_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          511
+        ],
+        "sha256": "6d57724bb9713f99fd5317199bbe73a345888b787ab2dfbddcf2ea08fb939a42"
+      },
+      {
+        "file": "brave_guy_cinematic24_incubus_firststrike_route-2.webp",
+        "bounds": [
+          0,
+          511,
+          1024,
+          1024
+        ],
+        "sha256": "47b84fb412c77b994430b339883d3e37f61a9c22c5c2e091e586f2972089ef07"
+      },
+      {
+        "file": "brave_guy_cinematic24_incubus_firststrike_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "f19df00df54f97b003ce6301cd70aab54ed786be45f1d236d62148637b0f2d7c"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic01_awakening_armor_a_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "58f07f8fc6b0a80041adce710dd5dc8ab500e744de8f06f655e8b6f90cc27e1f",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic01_awakening_armor_a_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "e9668c4649d3d7e51ab9ce5fc0e5d5841c7622d036661d9cc607aeec0b189955"
+      },
+      {
+        "file": "brave_guy_cinematic01_awakening_armor_a_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "cec3291532962988467a05dd62b3d20afebc85f712d9a7c393a1bd82957f699a"
+      },
+      {
+        "file": "brave_guy_cinematic01_awakening_armor_a_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "93c77395215c25841de5cc60978b9b51d82dc3898c0fc597d5e809c44245c32c"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic02_awakening_armor_b_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "88e0ea7b455b85b882a98b2c13b0f5fa4d350d029253482682d4767921d86809",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic02_awakening_armor_b_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "28ab236b15fbd0038cddabe47b9f6f64988da6a3fd3f7c490b103d3a2d49d09f"
+      },
+      {
+        "file": "brave_guy_cinematic02_awakening_armor_b_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1024
+        ],
+        "sha256": "6ffb0e288a61d8f034d8ef365d0f6ac81f3dbbde39af4451b04eb20fd91fc211"
+      },
+      {
+        "file": "brave_guy_cinematic02_awakening_armor_b_route-3.webp",
+        "bounds": [
+          0,
+          1024,
+          1024,
+          1536
+        ],
+        "sha256": "783f7ba7759fe5e72ec634c5e786bf090d55949b83b423a521aeabd97ba0e649"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic53_prologue_home_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "2b036a5b49583a27206b423c079aabb8b709283e2be50c658dd3b6e02652ca2e",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic53_prologue_home_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          511
+        ],
+        "sha256": "4feb374b745d1de48d4fb9eeb310516ccdca2a2c538523ee3f6f00ec176ed2d7"
+      },
+      {
+        "file": "brave_guy_cinematic53_prologue_home_route-2.webp",
+        "bounds": [
+          0,
+          511,
+          1024,
+          1025
+        ],
+        "sha256": "9081bd27fdb08637da81f827e7abdb9722b8e59d43e2a452daa061af6474d83c"
+      },
+      {
+        "file": "brave_guy_cinematic53_prologue_home_route-3.webp",
+        "bounds": [
+          0,
+          1025,
+          1024,
+          1536
+        ],
+        "sha256": "89c957a32011934dfd91edeb7024c2c708570e965d79a55d2a41e4e86558cac7"
+      }
+    ]
+  },
+  {
+    "master": "brave_guy_cinematic54_prologue_dream_route.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "9b2286b32e27073c5fb1386f63772577175ad483341c6d974b8e8e84b38aad5d",
+    "frames": [
+      {
+        "file": "brave_guy_cinematic54_prologue_dream_route-1.webp",
+        "bounds": [
+          0,
+          0,
+          1024,
+          512
+        ],
+        "sha256": "459d54b85df0ff95f576436bb038fea2f9a390fd1715719a0e5238b46065713c"
+      },
+      {
+        "file": "brave_guy_cinematic54_prologue_dream_route-2.webp",
+        "bounds": [
+          0,
+          512,
+          1024,
+          1023
+        ],
+        "sha256": "e2b980c871363817081ec757f94cf94c8cacf0c7d590d39dbb414722e0feb3ef"
+      },
+      {
+        "file": "brave_guy_cinematic54_prologue_dream_route-3.webp",
+        "bounds": [
+          0,
+          1023,
+          1024,
+          1536
+        ],
+        "sha256": "f1703abbaf654a1f768261fe301a764fea8b357a697a6014d0611a1b205fa1a0"
+      }
+    ]
+  }
+]

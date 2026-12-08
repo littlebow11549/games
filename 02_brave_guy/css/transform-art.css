@@ -31,3 +31,8 @@
  .tf-art:not([data-shot="sign"]):not([data-shot="silhouette"]){flex:0 1 auto;aspect-ratio:1672/941;max-height:calc(100dvh - 240px)}
  .tf-art[data-shot="silhouette"] .tf-picture img{object-fit:cover}
 }
+
+/* Waiting imps react over the current stage, including in the costume replay. */
+.game-art .dialog.stars:has(.tf-art[data-shot^="waiting_"]:not([hidden])){background:linear-gradient(transparent 55%,#0009)}
+.game-art .tf-art[data-shot^="waiting_"]{background:none!important;box-shadow:none;border:0}
+.tf-art[data-shot^="waiting_"] .tf-picture img{width:auto;height:78%;max-width:85%;filter:drop-shadow(0 .4em .2em #12152366)}

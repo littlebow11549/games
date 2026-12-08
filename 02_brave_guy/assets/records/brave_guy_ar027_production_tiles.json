@@ -1,0 +1,1949 @@
+[
+  {
+    "stage": "1-0",
+    "atlas": [
+      1152,
+      1439
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_1-0/brave_guy_scene01_1-0_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "28cad685ff76d40828c92802c49fb6bd33804dc6607438780a1b17f2f17a01e8"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-0/brave_guy_scene01_1-0_hd-11.png",
+          "pixels": [
+            1500,
+            1049
+          ],
+          "sha256": "b76ca6553c7e736545989c1387d89eb7611f0be4db7354f0d9faddbbfd3d90fc"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-0/brave_guy_scene01_1-0_hd-11.webp",
+          "pixels": [
+            1184,
+            752
+          ],
+          "sha256": "f8aae932d73bcc958de7637709869d36a6c2894722334b6ef049cec82c9c7304"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-0/brave_guy_scene01_1-0_hd-21.png",
+          "pixels": [
+            1500,
+            1049
+          ],
+          "sha256": "715ce1cf1e877a826352f1117f9ab7e9e72a78cbeaa29ebca53fe9c67ea39f83"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-0/brave_guy_scene01_1-0_hd-21.webp",
+          "pixels": [
+            1184,
+            751
+          ],
+          "sha256": "bd4f85153b58f890b4640bd2ba6aa4d4326d793e290f9fc3608bb5b4f23f9f0d"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "1-2",
+    "atlas": [
+      2304,
+      2879
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "802fde54db510c0e888d67d4f13f112186e37348a9518be1e49a06e89ff16ee3"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-11.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "7a4e187ca42d76ab705a430eeb1317c29aaf3562ef775423706285949245fb15"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-11.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "ce8604b4aa007807722315735000093759abd1d65a79f3f0ac422ed5bcba5ca7"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-12.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "dfddf413a13478e6ffb14af73a2765ccc6b5c02208db79954d6d2922b86a20ab"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-12.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "e6480e9ff62f1c2eaeea4a9a677fc0cc36762f31c6462d6f0a3ec3e67ad7e3ee"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-21.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "05b65b7b9b757c8fce2be1b266b17b936c8fcde285461b69d806d60ca6480d45"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-21.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "9ef0f9ac5ed9589fcb36205034b23d54c325fe8445b34229cad50b0be3a83bb2"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-22.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "e203dd15e781b3f7726182f3890d5a9fe9b38770afccf077c05fb4a831632b1f"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-22.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "eda8f5b125b3df5c85614dad47fa1751964f61e001cf29b9611bcb1bdca427ef"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-31.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "09039d6f5814596d0d912faa642da804c4544b1889c49e78072a5f902a1f9ad0"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-31.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "8051642dc1b5312ef5878dbf92a997d4d4399e0bf52a0bf6690ed1c43071c3c1"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-2/brave_guy_scene03_1-2_hd-32.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "45de8e506834251df2f90b2239ed2070a7d67ff146808736bafd5550361dcd22"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-2/brave_guy_scene03_1-2_hd-32.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "574a7c28c6405c6fd442a4e221bb7b65f73992e9cd8ae4fdba3ff25f8086f6cf"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "1-3",
+    "atlas": [
+      2304,
+      2879
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "18c515970944699265bde880d5144280bb401c8d6ae775c680bf0c045b693dd1"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-11.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "e2eaa6c6ffcff39f0da052cb24aa2e883d21564f7eed70c6ff35951bb67794af"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-11.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "ee278b453b0e6e86f23fe16891900ac15fbeda0f828e95b9cd25de9e9349a06a"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-12.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "cd6dbe0bfb236c31b9d375be1427b99a69c191a01bc219aeb68add71675084f7"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-12.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "8dff6168b4532e99334130dd00b847c47cd382b232232225c748665d7a121d35"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-21.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "7eee8df10838906cc66cc5f1c0112d9ad8bd1046358457a8c5cd882eac0d65e6"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-21.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "36e818ac8c9e611e549d4f4bec27d627d194a500b6e7bebf4e27ab452c2b8268"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-22.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "ee4c3fa038f38e4f0df68b0ef6a993ca67244cde43fe08b04156906b5a407f19"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-22.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "fab0534baed0ef8a75729a98df8b257d4c9733e7edadfdc5f97d53afdd4a423a"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-31.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "9c5fc5a9025d154594dfe187f080adedb4287604f60868a3353896bd4df91ab4"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-31.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "e7ca3ef4262b3b17d85246d452b648d7ce24a753d09f7ffa60032f97386d7da4"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-3/brave_guy_scene04_1-3_hd-32.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "ded72d1dd4293014e59dceace58bb386fb5e31bc432fc256f426aa7630ca477b"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-3/brave_guy_scene04_1-3_hd-32.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "b8854a18643bd80e95f364477a9c1eba2093489dbdb8bb433bce17eaf246f2a3"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "1-4",
+    "atlas": [
+      2240,
+      2240
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "0dead0f390fa0d927994f62dbcfe1fd7673fc0743dfbaa28d40b17525a097a21"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "4c816577144274e2e7787d4471ad5ca65d6c3150e12030f2b6f26c6f372509c3"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-4/brave_guy_scene05_1-4_hd-11.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "b58c50cb35020521c498182fa10be26d5c5ba617336d5a4b6a1428255ad15c24"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_hd-12.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "dca56066c37fb705d8489b1f78007a611c5a54bfddd0b38d392bc229918fd7ce"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-4/brave_guy_scene05_1-4_hd-12.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "769c098f2324ce31f2d8b6b16db21b4faf9e9fde272013c095de057467c75e0f"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_hd-21.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "d1936e8ee094fae9b40c68b3eddb891e733bcaaa5345108808f6db61013a5f38"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-4/brave_guy_scene05_1-4_hd-21.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "6fab68ba123fff8605184e8520bb9165b48858b8c54141465ecf5db626e9e6f2"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_1-4/brave_guy_scene05_1-4_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "1fb8c370b162c988015e5e7a3ea3be4dce4e16f9272f02a5d2403419d14efb39"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/1-4/brave_guy_scene05_1-4_hd-22.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "634ed24082df1d176dcf33e4ff3ca6e106125705c5684797940a1f8f4844bf00"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "2-1",
+    "atlas": [
+      3131,
+      3913
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "7e41ed2aa040672e6dcfdea94643e417bd3a74214319dd76bf2fd51612f6ce0b"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-11.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "3e6958d066383a36e35f3157bc436c4b59b93751dc77255a4450f0d8b35df472"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-11.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "fedef5727cf6fd4d4c5091f08d833c39ea214222ede0b000bc583df80255e5e5"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-12.png",
+          "pixels": [
+            1364,
+            1153
+          ],
+          "sha256": "8fc55b3f29d622c18f8f31a0020c8b8eddb43e8af664ed1fb61054f2231c1804"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-12.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "6233bbc2dcca274529084a60018cef44b07c98437a6c71bb08204584aa928771"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-13.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "70884b9e1c087797787406b01ccd15b9adc3a85a573fbd278beef42df3fa569f"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-13.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "af96085ae01b4fa00be63d559a439729daaa30cdf443da804d2e5e977755c035"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-21.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "7aacfd57f95aa875fc58d0646a7caed33d1c665218d80492651df41fa18683c5"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-21.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "c176d15ba0cce86aaf99a96c97be9cdc9045f29339ec446d017e272af511a86a"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-22.png",
+          "pixels": [
+            1295,
+            1214
+          ],
+          "sha256": "f176e89171b3171fb90e0c96fb3014f4b5b014961f91d0b5ca9db15d643818cd"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-22.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "07bcfb49178a22c4bd6a19af2e3fa4db7e608e1c1f5cc67ab6faf306d0a03d92"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-23.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "79ca58d619efa9c08b02e16261dc7f6e12833f66f8ba3ffc7cd2743b04e948d8"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-23.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "50e0888f5d51c8958825dcb0642e9d40f81e14aff1f7c782c54eb9c1a182a404"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-31.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "c409798d5e80a628b7c9440624edc82d2e5812553bdc2ae3e617c355a22cb9d0"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-31.webp",
+          "pixels": [
+            1076,
+            1011
+          ],
+          "sha256": "28ffb8e368623312a86422c9a7f73d0603500c376388e650661f75abb80ea881"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-32.png",
+          "pixels": [
+            1295,
+            1214
+          ],
+          "sha256": "891334ca1775a36030b51ebd662bab5c57dd1ac46f7eb74a118ec56501a5335e"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-32.webp",
+          "pixels": [
+            1075,
+            1011
+          ],
+          "sha256": "a4b6936925d336c750aae3561d02d19bf34546d9e0c86d7c6907f9476a207219"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-33.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "74718b9ed791d2d1b0cd0f9d31131af51dce090489f1ad37eb6b680fa785c8dc"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-33.webp",
+          "pixels": [
+            1076,
+            1011
+          ],
+          "sha256": "df56fa0e573ed9bc366127381aa3e0eb24dc182053ad196a114345dfb665a867"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-41.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "b750d37b2f8e5a0b2d99c7a98fd13e5809eaf5c588b7da1c2df2d6390f562174"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-41.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "9e723368ecd142da7d44c2eb4c620534c0e9c8a0adc46812915ec0c408318d01"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-42.png",
+          "pixels": [
+            1364,
+            1153
+          ],
+          "sha256": "cc6bc5714e2f14fc860034a74339ddbff3a492ba89701be41a81b15c9c1f688b"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-42.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "2807679b25bf086798644584905610ecb609ee6694e9ffeba36cc583e11c5a9a"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-1/brave_guy_scene06_2-1_hd-43.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "03b7dc1e8d26eb8015aa967eb67eb36df0bdd0f3b5d97d91e3a6fe52c1667823"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-1/brave_guy_scene06_2-1_hd-43.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "6576e2b115761a88bd1544ddf185542a38c4c068dc6368f6adc799b63543358a"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "2-2",
+    "atlas": [
+      3036,
+      3036
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "2fa80707106493b59d1b238bdc6428c0e779819001991e189f3022518eb5c541"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "3c724b20de7df0ea4be2723c6552ac36834260ccbc1b1aff40b30f2397435eef"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-11.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "5b9a35cd64f58dd337b0e91f7b72b4a3040eb9293aec63f0c928c7a471831060"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-12.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "bc558ff5c3139cdc4dfafc1caa1e9c646ff9f91c2f1c762554be72e80da6af7b"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-12.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "2076e3abdc35305229f37892a6dffb8ddadba757301f29cddf1cbbeebbfd5629"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-13.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "826acdddcfca31496db1c5316a710152d1f5ac2a71648409594ad1a7eac4c17a"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-13.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "39e13259820bf7f83dea1fcce161293c0f4039aca5f70dc52e9127572fb183cf"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-21.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "85b8092ea647658340e402b1ced10a399ac221139992f68c9933e39a3f9835bb"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-21.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "8466a23d4acc7bc7590a1e622f29b9f3c94cf67650c7f64e24a8cc12f328329c"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "55b84cc238e598e20a744549ce51b6d1960634be5ffeb252b929613568e1a2c3"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-22.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "7314363a77f2c89e93cee07f0c6318caa749e80328b4aaa8bae3e63127ad2944"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-23.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "b2288c43bbe3be1894e27c15c7df894946f9ab804baf74a6ac1a7e2e60fedec2"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-23.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "d502152b11affd101528338912d8818f2e617b9c504e4cb132bf6448b92543b9"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-31.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "b591e3569241c6fc4734760f80d5015d886c4f90d39eecbf30772d8a2438685d"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-31.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "993c09fbab89a729fbcc7f1f8a18dedc226f375ee5d6516898851e59b25cc173"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-32.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "b8eff9939b2af35fb14031a510387c024f3edb8e8362d45f31e6b52b88612e7c"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-32.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "83deac5af3e54209131a6e4a608620d7894ddb536d9441e688a00a247b99b6fe"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_2-2/brave_guy_scene07_2-2_hd-33.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "957a516b51d1d303deed3822d7873dc879633478f8134f7862beb2fbf9648603"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/2-2/brave_guy_scene07_2-2_hd-33.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "183e3414523752523d90d2c4a46d160a651fe7df6b0e503b6c7b2f8e20a37787"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-0",
+    "atlas": [
+      1254,
+      1254
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-0/brave_guy_scene08_3-0_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "b46df29bee2474c9f51f5459335ad7f6d8046ccb019ad1a504af0e86dcc4b983"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-0/brave_guy_scene08_3-0_route-master.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "b46df29bee2474c9f51f5459335ad7f6d8046ccb019ad1a504af0e86dcc4b983"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-0/brave_guy_scene08_3-0_hd-11.webp",
+          "pixels": [
+            1286,
+            1286
+          ],
+          "sha256": "25996b2edcd3ce9ed80e36fbe3be9d4d7096f147d34079416b9bcec2e0908ba8"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-1",
+    "atlas": [
+      2304,
+      2879
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "e46f4529ceb7fb829751976233a4417da908ab1598f18b284109a94e3771ea41"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-11.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "c2d50aececeda27186c7b0e2fe4a167952f983cf42cd89ae9bd7a71b290b9693"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-11.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "b694e281167b2422b1e0e56391ff07092ba3a919170d3a5a57726e8d1a706acd"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-12.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "b85fc0c4678378546dd16e75b8e6af42d65f1dde875fca6f6a06ec99c6c4ed28"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-12.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "7030da5ee91c591693ca1242c0b8294544527dd3e4db0d128365ecabd4ab907b"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-21.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "d7d2d388d0837245e1fa2d5b303ee3552d71d09b61cada7766d5f7dad4023271"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-21.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "b2f7dfa7c0cc8ba1f6eaee6217ef87543fd6a709b072ee97011bfbe8eed8a7a1"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-22.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "17ad0d447f8a2ad7c5af2bdfdf259d060b31524fdd97bc50e8f68476be5a308f"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-22.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "bdd51865278d9d1fe2b6aeadc384c171c7e4f292a50ac1c748eee8093a5f6a73"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-31.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "ee3fd02140484fa96069c5c089e00b89da1eb3b5913f4e0fe2859488bebcf3b1"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-31.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "283b5f01a774e54d0bb6981aa2af07bdcd506d4481fdd655011857e4bd49c8a7"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-1/brave_guy_scene09_3-1_hd-32.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "85b2be73d5f42228a49fcba795053accea1d2f6eee9387ca93ed64c3c59b76da"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-1/brave_guy_scene09_3-1_hd-32.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "c3d8c510342ff5351774b38c5be4bc07424552cbd1cab09f999c2dfd5f0c79b6"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-2",
+    "atlas": [
+      3036,
+      3036
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "5f7093b6a48489ae5f86c789b977d74fa640362b5cb88ded01a60c03fd17902c"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "4d48350a463dca18584e3143620256c99dde3622debf4f24131ded9c6b20101a"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-11.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "35bd4ee2531a35271738b45ad0d051e8141581b3964292b4ee6b97f9939dc59e"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-12.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "8849f36ec8f9af7430b093a751c60e2d5aa5aef4a8990435f4c427fe7cf1dadf"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-12.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "7b58f4b2fbee5e4451328973b4496c41e1426b0c820ee2518220cc6926707ec4"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-13.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "e2610ff73c83d9f92dd0f4d67b4b8eaf3ca0e5d6a62f20f9c011e195c91aac95"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-13.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "1d03ba4176fbce5b32ed04d885ebfaea31c8f1639ce356f4b4ad649c07de4d5e"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-21.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "f02b2242caf5e9d786b8459bb4744915dd1e49f2089981be99c5d779ecb339c6"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-21.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "37fec956ad379dc8af2124b3f16e71cf4a05e3350c07d48a43c245aeb7cc23a4"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "f43d0dfbb155acd9acb562a56237d22d3beca01127b39549ca1ba3f1b28120c3"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-22.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "70bff5bf561970b64e32bb307196570494f309a0e5f8558e080394de737bdcc7"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-23.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "346fe1163e28dac1981eacc93c025e5954b46154364119b3fb1214f2e0504691"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-23.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "2f34e72ed10c436ea3045d554794fb2fe296d2fd2c03d6a9af65cd5672314009"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-31.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "8be8114a794573e55a65160aa8b4abde60749076e5e9c1a98646b0aceb4f2116"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-31.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "791d0be05f08b131f0140ffd28319b7888de7a1f856a54f6580a2b838216e72b"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-32.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "d17d1b16b70e42a0307f5b113553dcc70672e474f555688cc9dd75bf2499c3c3"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-32.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "110310b5324b16415544ac33549077585c9411b20af084a9bf527c2decfd4273"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-2/brave_guy_scene10_3-2_hd-33.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "2dacf8fc69f8151e8f3be0741dd8aaabea28835dbc38ba1880b4b0a105505462"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-2/brave_guy_scene10_3-2_hd-33.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "61039c9eeaba3b6b24330bb7b1cc5f342673ab68d9c22e56c408fca968a42ba0"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-3",
+    "atlas": [
+      2240,
+      2240
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "0aeb6fb62347ddf630be1312c54baae248071633fe5cbb67ef05d52d840f1e9a"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "d1e15b177398de167346368eeb01cde9723d8213e316f5a70ce69c32690eea22"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-3/brave_guy_scene11_3-3_hd-11.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "d8e21043bcca4ee1e3bab5053acc3b4438ee5d8db0e4e51143419f3082cbcf2f"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_hd-12.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "530dfd84b49fc810014bfaf9842ca9f6afa89aa1ef4059f12f9721ddb7927b28"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-3/brave_guy_scene11_3-3_hd-12.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "f74aa9058003e7d2b967f5cb08baf700cb63104f9f3b0dc38130540a74722584"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_hd-21.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "9e0cbaedb4eadf070796456470c20cd235b5edba999b46f202e19db71cbce9d0"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-3/brave_guy_scene11_3-3_hd-21.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "c641c5b116686400708e441484df04ddba333726a4c89862db24bd528bb6f672"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-3/brave_guy_scene11_3-3_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "0ca2ab0b3de4d33e0bfc09c12693c27234a2ce24d7c59bfd4f951c72a93bd9b8"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-3/brave_guy_scene11_3-3_hd-22.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "6a2d8823068e544bc0549553bb11f92ce009fbdc64d9b117a9c0163016e60216"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-4",
+    "atlas": [
+      2240,
+      2240
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "70db2028a9a83d389810254236bdbe476a7bda5a6f19c1665082b2d670014e12"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "0012d027f2c48875ab50ffd21a805f20d0768b26a87e765b536c76fb2a3e73b0"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-4/brave_guy_scene12_3-4_hd-11.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "090745a9cb84b02f8307093a7bdcc960fe6992ad1c974920a2cdddfc3a55c715"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_hd-12.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "d964535755d551cf5aad183cd6a9e9fcea08c00311ad1d19807362a5db059288"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-4/brave_guy_scene12_3-4_hd-12.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "c8cc5998c600913afb0a1386a1c2a68e22803234cec709bb4384f61725e50048"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_hd-21.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "6e33d809f410d52fd6bce189c154beed031a173ad6fbb71310dcac26ed902234"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-4/brave_guy_scene12_3-4_hd-21.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "599e14039f738aabce1e84e134afcf2b6cb3cb42e00966eac9232839bb02c2e3"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-4/brave_guy_scene12_3-4_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "a70d7f5265e9c2e4360a59e319de9c70c2e9ee0814105facc08fe4f691a59524"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-4/brave_guy_scene12_3-4_hd-22.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "80c1aacbdbdd77d7c74474716902b8d8e9282e97367415f843d892dee4659a47"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-5",
+    "atlas": [
+      2240,
+      2240
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "0f87bf03c61ca1ff68c7c5c5024f64ab45e87ee5ae62b786d26147795f411e99"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "0f9ee3351a85472b391ed8cf1f5f687c0c4512f8ab383b5407ed0d9a50983e1d"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-5/brave_guy_scene13_3-5_hd-11.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "fd520772501381d836145b3a4781a97a53e9de536f5299bc9df73c3c1d229209"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_hd-12.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "71ba46e6733131a5e4d2ea61b24aa3c1cf52bd88bb69dea277503e42a14f3815"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-5/brave_guy_scene13_3-5_hd-12.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "3a52e550ca88fb5d83cfd7c514a161dbcfd8890b3cec0ef7f41c1b8b38c98349"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_hd-21.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "7399d092c51197fe26dac16a5de5332200ea2ec281166916680d3512409ccdce"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-5/brave_guy_scene13_3-5_hd-21.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "7216d657e386dba2568200ce1bf56811af52703f596471b3e0e2aabc39d2763f"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-5/brave_guy_scene13_3-5_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "0ade53eaec6f45f53e363b74cfd81e8214e6efe13d5d31c1a5b340ccb59cd966"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-5/brave_guy_scene13_3-5_hd-22.webp",
+          "pixels": [
+            1152,
+            1152
+          ],
+          "sha256": "33a2455f0adbcdd42411519bd9f5385a5522fa52d8f9ea31a1e5da97eb0c1316"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-6",
+    "atlas": [
+      2304,
+      2879
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "c766cb9d58daecba5a85d3ef929b6c58e9e189a140a2bc516e825cf4c76d32e6"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-11.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "852fd1b54f9a95792880d1b81712471be975cc5a8cbbe42440153fa3765f8bfa"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-11.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "d2685e56f2b47625a5dfc65f2dd1a8ab58ad9a25f0d13febafa96c9b44ed38db"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-12.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "895376ca5d37237f036bb63435c3275a1c7fba7e6bfd69cea3151de61d1237db"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-12.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "3c93db4aae6068d5c6e8a6051a201380b32ca1f85be3a3708b8f078b9cbc7138"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-21.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "0a4f80a037f71c10547f44bd524b9a98715e65eb85f17600c61b0dbbd38969a1"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-21.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "d740f1eed59178c9715947114b8bce94b4afeca6610b9952b8bc85ab593fae8d"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-22.png",
+          "pixels": [
+            1306,
+            1205
+          ],
+          "sha256": "5cd8884b5ad8d9eb9eed3da13f1009e3250e37aeaf6476fede4c05d01f096585"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-22.webp",
+          "pixels": [
+            1184,
+            991
+          ],
+          "sha256": "f7e2686f2fce33c40b302e5d00300b725e175ba6e36b72f450dfe3f971e36ed9"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-31.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "e194230079053c9bfc918a7a488fbdb381c95d11197e00fc9b4dc29faa1e7ceb"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-31.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "dca5b54cb33981b3954bfebd225a09e6199825a23ea576bdfde1ae0b8a142155"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-6/brave_guy_scene14_3-6_hd-32.png",
+          "pixels": [
+            1375,
+            1144
+          ],
+          "sha256": "979c3912e6461c774ad931563bbe3499bf6520ca0f1bf73cc6a88a3e96669214"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-6/brave_guy_scene14_3-6_hd-32.webp",
+          "pixels": [
+            1184,
+            992
+          ],
+          "sha256": "d8308f30d50951f16fd95c623bb3e9cac555eeb1cdf37e4aa756978beba6b197"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "3-7",
+    "atlas": [
+      3131,
+      3913
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_route-master.png",
+      "pixels": [
+        1122,
+        1402
+      ],
+      "sha256": "964b84714d85be4699d6c0dcd7aa664c600792c1c786a397dbd917eaee4d1fbe"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-11.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "f3f92f861125bc133b5cec08ac5913c9015ef552e76a70afb1ec03cce6eaed0a"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-11.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "22ef5af7ee673f1005141aec0f349f656c91170521508817074abe3f6dd37a88"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-12.png",
+          "pixels": [
+            1364,
+            1153
+          ],
+          "sha256": "b0c82092688183fcae5b695888365ba43ca69c5a15d7095e07d85f9afa539c3f"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-12.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "d4eb7ee386362844c5cb8efad29ba6b8214eadae1406c37c075ac7db66327eff"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-13.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "f2ffd980135c85fe930329c426299c13ef6da083755aedfd7e6f7e65bc9328a6"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-13.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "be27f9f27d1c137077bbdf2db34aec91c219afe66d2d605af0cd8980de3fedaf"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-21.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "c8b83add010f187e0e8812571803240049b86e5bcc66d971ad1407f95fde4a27"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-21.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "7061ff6c4147a25d644d524198a4fe11185232eb544100471692c685ced4e194"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-22.png",
+          "pixels": [
+            1295,
+            1214
+          ],
+          "sha256": "39207d4e9df942963047ae42113d779b3137229da5fb937a9941f9e7c0c4ccd4"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-22.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "3f011aed3f86fa6d5c65c52c7597767ea1abc039d59caeb7aa2c9e886a65fc71"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-23.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "d9c2812a3f78ada3cb43ed02ec605aa7283adbe6501840935f79eee1642f0391"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-23.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "f329bea69da77785d1d8e36058afd04d8f54691089b9eec635df2ca346261618"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-31.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "89de90aced95632b93f2d50a8ccf466b254d16fcb2f01da24c093ecffad8851d"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-31.webp",
+          "pixels": [
+            1076,
+            1011
+          ],
+          "sha256": "26a6f697d477fb5207a86737edb96119bb2074a4c592997d02ce939d620bf1ee"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-32.png",
+          "pixels": [
+            1295,
+            1214
+          ],
+          "sha256": "0e3655ea940dd8acaebf57b549676a13719808dfed496db985b1b5d9f04a69ff"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-32.webp",
+          "pixels": [
+            1075,
+            1011
+          ],
+          "sha256": "52cd522da9fbaf238b8669ac4fde5a6fc9d4b4e6572461c43cf8184455cbbdbb"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-33.png",
+          "pixels": [
+            1231,
+            1278
+          ],
+          "sha256": "a63f430e4c86771781fa0f819f7575f383485a8dc436bdf17b423bc79944f32a"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-33.webp",
+          "pixels": [
+            1076,
+            1011
+          ],
+          "sha256": "eac2038f8c80d5a96b99a251a1dc5f4150931404383da5477fffc0b02de72a31"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-41.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "6d5be6cea46e9d3e40e5f19a82a6fcc99cf827822b2679e0acd95810a5822114"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-41.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "3e0ce3afb67096c37df312dc5ea5ea8d99155012d25550f37756a2facc2c0aba"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-42.png",
+          "pixels": [
+            1364,
+            1153
+          ],
+          "sha256": "14292fbd67bd00126e0b0ceebb26e3668c6855ffb11146ab19dd61c4e3f7a1ce"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-42.webp",
+          "pixels": [
+            1075,
+            1010
+          ],
+          "sha256": "30d54093fc3560c64ddd66b48ba9b556b13d766b12f0039d1c215309582a6169"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_3-7/brave_guy_scene15_3-7_hd-43.png",
+          "pixels": [
+            1297,
+            1213
+          ],
+          "sha256": "7eae3515cfa4a0ed4bcda53295de80b65a156f9f61b29a7c81f7800e790f7326"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/3-7/brave_guy_scene15_3-7_hd-43.webp",
+          "pixels": [
+            1076,
+            1010
+          ],
+          "sha256": "c13131e4d860777cddc5413fe31c5103626a3913fc5f08a72db18ceb2945f6ab"
+        }
+      }
+    ]
+  },
+  {
+    "stage": "4-1",
+    "atlas": [
+      3036,
+      3036
+    ],
+    "master": {
+      "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_route-master.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "sha256": "1672832041c6acf2c148d53a3a1d6aa5234939e9ee153d867f338bf795d5b136"
+    },
+    "tiles": [
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-11.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "e528d0f464d26d127478e2db996f1447f437bb74ba43528f52f1bb40302c7873"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-11.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "787abd093235e9a1b88ccecd40d98d48a3a146449440941f1300fce1e925abd6"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-12.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "cf38a37025e1e28e3cdd0cd2fe9c0d2371f55d4d4c603fbb46ec4af67e4aec87"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-12.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "f82e5b0ac3fc0b1409f8a890c18fc9c65492c6a3a2d3466f14d45c1b653caca9"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-13.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "f9e20ea64ecd446c29fa9d277371fde32ac2bd85f5631b03489cd669279fc803"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-13.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "95f92832a8d8dc46572b2f4fe744f52b23190d6d31f123cdb5e83e3b59417ab8"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-21.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "a7e84521bae3dcd3c150486a1a5c191661678258f48c1ab85810705a7d8ade0a"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-21.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "219ccc78d01affb8b66edfce93009712bc386dfa9b36b33946bc09721c996a22"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-22.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "ea5b66b8ba4096a71c0f2c3fc4622c9b8673363b1c3442c042e2a7b245cfa55b"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-22.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "6045392a17549607fb927df50e52c08c3ac20da2e09b334929ea515d43841228"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-23.png",
+          "pixels": [
+            1192,
+            1320
+          ],
+          "sha256": "58ea7a13193662fda7ff614a42067740f186f56cc3abfd9b3fc1f1e705f52c9e"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-23.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "c67f0253a562bbb5395d1f900c9af5971272f3b0095e342967684d6012aed695"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-31.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "016e58d002f8f3bac05d9994da56bcf83a0f9a39f478b01ddd6a4be2a565a4e6"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-31.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "a85d8ad4993d881a41ee97f32ca9b3cd0ab79539f2319f975faa4801025286aa"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-32.png",
+          "pixels": [
+            1320,
+            1192
+          ],
+          "sha256": "c1eae500ac82f62dceee65bba596f0f67c4a805cbb0b8d1aa86e79df0f7a0c15"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-32.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "2b871a60d458c3fb91e6ec0787015c0624b609e403a50ebe12de36d8130744ca"
+        }
+      },
+      {
+        "source": {
+          "file": "assets/source/pic/scene/map_4-1/brave_guy_scene16_4-1_hd-33.png",
+          "pixels": [
+            1254,
+            1254
+          ],
+          "sha256": "d44017da07279961df885279407fd438712422d3be8bb5d52e559334fd064cbd"
+        },
+        "runtime": {
+          "file": "assets/runtime/stage-art/routes/4-1/brave_guy_scene16_4-1_hd-33.webp",
+          "pixels": [
+            1044,
+            1044
+          ],
+          "sha256": "57ac460403a86011ac04393f89c312a2c44c53d9cbf8b18e142e9bb015aa7576"
+        }
+      }
+    ]
+  }
+]

@@ -42,7 +42,7 @@ function segmentIntersectsBox(a, b, w, r) {
   return lo <= hi;
 }
 
-export function makeStoryMaze(THREE, ROWS, CELL = DEFAULT_CELL) {
+export function makeStoryMaze(THREE, ROWS, CELL = DEFAULT_CELL, boundary) {
 const HALF = CELL / 2;
 // Wall half-thickness: sized for 4.6-unit cells; fine painted grids (1.4) would lose a whole
 // one-cell corridor to it (2 x .34 + a .5 hero radius > 1.4), so keep it thin there.
@@ -109,6 +109,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
   }
   const blocked = (p, radius = .2) => {
     if (!finitePoint(p)) return true;
+    if (boundary) return boundary.blocked(p,radius);
     const col = grid(p.x), row = grid(p.z);
     if (!walkable(col, row)) return true;
     const r = Math.max(.001, Number.isFinite(radius) ? radius : .2);
@@ -120,6 +121,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
   // the walls near the visited cells (instead of every wall on the map).
   const lineClear = (a, b, r = .2) => {
     if (!finitePoint(a) || !finitePoint(b) || blocked(a, r) || blocked(b, r)) return false;
+    if (boundary) return boundary.lineClear(a,b,r);
     const rr = Math.max(0, r) + EPS;
     const len = Math.hypot(b.x - a.x, b.z - a.z), steps = Math.max(1, Math.ceil(len / (CELL * .5)));
     const seen = new Set(), near = new Set();

@@ -1,6 +1,7 @@
-import {dangerDisc,dangerLane,outwardWave,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261127ready';
+import {screenSpriteMaterial} from './energy-art.js?v=20261208filament';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208filament';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261127artdirection';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208knuckle';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
@@ -28,7 +29,7 @@ const hitSheetReady = new THREE.TextureLoader().loadAsync(new URL('../assets/sou
   }
 }).catch(() => {}); // Missing art must not stop gameplay.
 function releaseFx(obj) {
-  if (obj.userData.hitSpark) { obj.material.dispose(); obj.removeFromParent(); }
+  if (obj.userData.hitSpark) { obj.userData.glint?.material.dispose();obj.material.dispose(); obj.removeFromParent(); }
   else disposeOwned(obj);
 }
 export class Fx {
@@ -62,44 +63,69 @@ export class Fx {
   }
 
   // All bursts fit on one camera-facing quad. Direction derives from the actual hit source.
-  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false){
+  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false,compact=false,fistStyle='jab'){
     if(typeof kind==='boolean')kind=kind?'heavy':'light';
     const essential=boss||kind!=='light';
     const slot=reserveHitSpark(this.items,essential,crowded);
     if(!slot.show)return null;
     if(slot.replace>=0){releaseFx(this.items[slot.replace].obj);this.items.splice(slot.replace,1);}
-    const p=impactProfile(kind),atlas=kind==='light'&&hitFrames.length>0;
-    const frames=atlas?hitFrames:impactFrames(kind,hitReference);
-    const rotation=kind==='light'?(Math.random()-.5)*.37:impactAngle(aimX,aimY);
+    const shadowCrit=compact&&kind==='heavy'&&fistStyle==='shadowPunch';
+    const style=shadowCrit?'shadowPunch':compact&&kind==='light'?fistStyle:kind;
+    const p=impactProfile(style),atlas=style==='light'&&hitFrames.length>0;
+    const frames=atlas?hitFrames:impactFrames(style,hitReference);
+    const rotation=style==='light'?(Math.random()-.5)*.37:impactAngle(aimX,aimY);
     const material=new THREE.SpriteMaterial({map:frames[0],transparent:true,
       depthWrite:false,depthTest:true,toneMapped:false,rotation});
     const sprite=new THREE.Sprite(material);
     Object.assign(sprite.userData,{hitSpark:true,essential,kind,frame:0});
+    const glints=compact&&kind==='light'&&!crowded?impactFrames(style,null,true):null;
+    if(glints){
+      const glint=new THREE.Sprite(screenSpriteMaterial({map:glints[0],rotation}));
+      sprite.add(glint);sprite.userData.glint=glint;
+    }
     sprite.position.set(pos.x,y,pos.z);
-    sprite.scale.setScalar(p.scale);
-    return this.add(sprite,p.life,k=>{
+    sprite.scale.setScalar(p.scale*(shadowCrit?1.22:compact && style===kind ? .62 : 1));
+    return this.add(sprite,p.life*(compact && style===kind ? .72 : 1),k=>{
       const frame=Math.min(7,Math.floor(k*8));
       sprite.userData.frame=frame;
+      if(glints)sprite.userData.glint.material.map=glints[frame];
       material.map=frames[frame];material.opacity=atlas?1:k<.68?1:Math.max(0,(1-k)/.32);
     });
   }
 
+  // The ribbon follows the wrist samples of this strike, including its forward step.
+  punchTrace(points,color) {
+    if (points.length<2) return;
+    const vertices=[], indices=[];
+    for (let i=0;i<points.length;i++) {
+      const {x,y,z}=points[i], width=.075*Math.sin(Math.PI*(i+.3)/(points.length-.4));
+      vertices.push(x,y-width,z,x,y+width,z);
+      if(i){const k=i*2;indices.push(k-2,k-1,k,k,k-1,k+1);}
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geometry.setIndex(indices);
+    const material=additive(color,.82);
+    const ribbon=new THREE.Mesh(geometry,material);
+    return this.add(ribbon,.085,k=>{material.opacity=.82*(1-k);});
+  }
+
   // 半月刀光：扇形面片沿揮砍方向掃過並淡出。yaw 以 +Z 為前方。
-  slash(pos, yaw, radius, arc, color = 0xdffff6, dir = 1, y = 0.9) {
+  slash(pos, yaw, radius, arc, color = 0xdffff6, dir = 1, y = 0.9, wind = false) {
     const g = new THREE.Group();
     g.position.set(pos.x, y, pos.z);
     g.rotation.y = yaw;
     const positions=[],uvs=[],indices=[],segments=40,bands=3;
     for(let i=0;i<=segments;i++){
       const t=i/segments,angle=-Math.PI/2-arc/2+t*arc,flame=Math.sin(Math.PI*t);
-      const outer=radius*(1+.09*Math.sin(t*Math.PI*9)*flame),width=radius*.36*Math.pow(Math.max(0,flame),.55);
+      const outer=radius*(1+(wind?.022:.09)*Math.sin(t*Math.PI*(wind?3:9))*flame),width=radius*.36*Math.pow(Math.max(0,flame),.55);
       for(let j=0;j<=bands;j++){const r=outer-width*(1-j/bands);positions.push(Math.cos(angle)*r,Math.sin(angle)*r,0);uvs.push(t,j/bands);}
       if(i<segments)for(let j=0;j<bands;j++){const n=i*4+j;indices.push(n,n+4,n+1,n+1,n+4,n+5);}
     }
     const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);
-    const material=sweepInk(color,dir);g.name='Attack | ink sweep';
+    const material=wind?fanWind(color):sweepInk(color,dir);g.name='Attack | ink sweep';
     const m=new THREE.Mesh(geometry,material);m.rotation.x=-Math.PI/2;g.add(m);
-    return this.add(g,arc>5?.36:.25,k=>{material.uniforms.phase.value=k;g.rotation.y=yaw+dir*(arc>5?1.4:.35)*k;g.scale.setScalar(.92+.10*k);});
+    return this.add(g,arc>5?.36:.25,k=>{material.uniforms.phase.value=k;g.rotation.y=yaw+dir*(arc>5?1.4:.35)*k;g.scale.setScalar(wind?.33+.67*(1-(1-k)**2):.92+.10*k);});
   }
 
   // 地面衝擊環
@@ -155,11 +181,19 @@ export class Fx {
     return m ? this.add(m,life,k=>{m.material.uniforms.phase.value=k;}) : null;
   }
 
-  releaseWave(pos,radius,color=0xffa949,life=.5) {
+  releaseWave(pos,radius,color=0xffa949,life=.5,wind=false) {
     if(this.items.filter(it=>it.obj.userData.releaseWave).length>=8)return null;
-    const m=outwardWave(pos,radius,color);
+    const m=wind?fanWake(pos,radius,color):outwardWave(pos,radius,color);
     m.userData.releaseWave=true;
     return this.add(m,life,k=>{m.material.uniforms.phase.value=k;});
+  }
+
+  groundFracture(pos,radius,color,yaw,reduced) {
+    const mark=fractureMark(pos,radius,color,yaw);
+    return this.add(mark,.56,k=>{
+      mark.material.uniforms.phase.value=reduced ? .52 : k;
+      mark.material.uniforms.strength.value=1-k*k;
+    });
   }
 
   projectileWake(mesh,velocity,radius,color) {

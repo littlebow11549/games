@@ -1,4 +1,7 @@
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261204punch1';
+import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
+import {ActorInk} from './actor-ink.js?v=20261208filament';
+import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208roster';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208weight';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -10,7 +13,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 // GLB 載入器約 150KB，只有 manifest 真的指定了模型才動態載入，沒模型時不拖慢開場
 let SkeletonUtils = null;
 
-const ONE_SHOT = new Set(['attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
+const ONE_SHOT = new Set(['rescue', 'attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
 
 const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, ...extra });
 const mesh = (geo, material, x = 0, y = 0, z = 0) => {
@@ -316,11 +319,48 @@ function buildHeroSpirit(kind) {
 
 const ease = (x) => 1 - (1 - x) * (1 - x);
 
-export class ProcVisual {
+class ImpactVisual {
+  playStride(state,rate) {
+    this.play(state);
+    if (this.state!==state) return;
+    this.strideRate=THREE.MathUtils.clamp(rate,.45,1.85);
+    if (this.current) this.current.timeScale=this.strideRate;
+  }
+
+  recoil(localX,localZ,strength,torque=0,punch=false) {
+    this.impactDuration=punch ? .29 : .22;
+    this.impactLeft=this.impactDuration;
+    this.impactYaw=torque*strength*1.3;
+    this.impactRoll=-localX*strength;
+    this.impactPitch=localZ*strength;
+    this.impactPivot.rotation.set(this.impactPitch*.80, this.impactYaw*.80, this.impactRoll*.80);
+  }
+
+  updateRecoil(dt) {
+    if (this.impactLeft > 0) {
+      this.impactLeft=Math.max(0,this.impactLeft-dt);
+      const t=1-this.impactLeft/this.impactDuration;
+      const weight=(1-t)**2*(.8*Math.cos(t*6.1)+1.5*Math.sin(t*6.1));
+      this.impactPivot.rotation.set(this.impactPitch*weight,this.impactYaw*weight,this.impactRoll*weight);
+    }
+  }
+}
+
+export class ProcVisual extends ImpactVisual {
   constructor(kind) {
+    super();
     this.kind = kind;
     this.p = kind === 'angel_playable' ? buildPlayableAngel() : kind === 'student_spirit' ? buildHeroSpirit('student') : kind === 'brave_spirit' ? buildHeroSpirit('brave') : kind === 'angel' ? buildAngel() : kind === 'baguashe' ? buildSnake() : buildHumanoid(LOOKS[kind==='qian_school'?'qian':kind==='lan_school'?'lan':kind] || LOOKS.ganqiao);
     this.root = this.p.root;
+    this.impactPivot = new THREE.Group();
+    this.root.add(this.impactPivot);
+    this.impactPivot.add(this.p.rig);
+    if (punchTiming[kind] && this.p.hand) {
+      const leftHand = new THREE.Object3D();
+      leftHand.position.copy(this.p.hand.position);
+      this.p.armL.add(leftHand);
+      this.fists = [leftHand,this.p.hand];
+    }
     this.state = 'idle';
     this.t = 0;
     this.dur = 0.4;
@@ -361,7 +401,8 @@ export class ProcVisual {
 
   update(dt) {
     this.t += dt;
-    this.clock += dt;
+    this.clock += dt*(['run','backstep'].includes(this.state) ? this.strideRate || 1 : 1);
+    this.updateRecoil(dt);
     if (this.flashT > 0) {
       this.flashT -= dt;
       this.applyEmissive();
@@ -371,7 +412,8 @@ export class ProcVisual {
       this.p.spiritWings.forEach((wing,i)=>wing.rotation.y=(i?1:-1)*Math.sin(this.clock*10)*.4);
       if(this.p.spirit){this.p.rig.position.y+=Math.sin(this.clock*4)*.09;this.p.legR.rotation.x=.18;this.p.legL.rotation.x=-.15;}
       if(this.p.playableAngel && ['attack','skill1','skill2','skill3','ult'].includes(this.state)) {
-        this.p.armR.rotation.x=-1.2;this.p.armL.rotation.x=-1.2;
+        const cast=Math.sin(Math.PI*Math.min(1,this.t/this.dur));
+        this.p.armR.rotation.x=-.55-1.35*cast;this.p.armL.rotation.x=-.65-.95*cast;
       }
     }
   }
@@ -422,15 +464,21 @@ export class ProcVisual {
       torso.position.y += Math.abs(sw) * 0.04;
       if (tail) tail.rotation.x = 0.5;
     } else if (s === 'attack1' || s === 'attack2') {
-      // 直拳：左右手輪流
-      const arm = s === 'attack1' ? armR : armL;
-      const dir = s === 'attack1' ? 1 : -1;
-      arm.rotation.x = -Math.PI / 2 - 0.2 * sin;
-      arm.position.z = 0.25 * sin;
-      torso.rotation.y = dir * 0.7 * sin;
-      torso.rotation.x = 0.2 * sin;
-      legR.rotation.x = -0.35;
-      legL.rotation.x = 0.35;
+      const left = s === 'attack1', power = this.kind === 'brave';
+      const arm = left ? armL : armR, dir = left ? -1 : 1;
+      const timing = punchTiming[this.kind]?.[s], contact = timing ? timing[1]/timing[0] : .4;
+      const phase = k/contact, plant = Math.min(1,phase/.56);
+      const settle = 1-ease(Math.max(0,(k-contact)/(1-contact)));
+      const punch = ease(Math.max(0,Math.min(1,(phase-.5)/.5)))*settle;
+      const load = Math.sin(Math.PI*Math.min(1,phase))*settle;
+      rig.rotation.y = dir*((power ? .58 : .36)*ease(plant)*settle-.3*load);
+      torso.rotation.y = dir*(1.05*punch-.65*load);
+      torso.rotation.x = .37*punch;
+      torso.position.y -= (power ? .14 : .08)*load;
+      arm.rotation.x = -.65-(power && !left ? 1.95 : 1.20)*punch;
+      arm.position.z = (power ? .47 : .32)*punch;
+      legL.rotation.x = -(power ? .90 : .55)*Math.sin(Math.PI*plant)-.38*settle;
+      legR.rotation.x = .34*ease(plant)*settle;
     } else if (s === 'attack3') {
       // 迴旋踢
       legR.rotation.x = -1.7 * sin;
@@ -490,8 +538,8 @@ export class ProcVisual {
       rig.scale.setScalar(look.scale * (k < 0.5 ? 1 : Math.max(0.001, 1 - (k - 0.5) * 2)));
     }
     if (s !== 'attack1' && s !== 'attack2' && s !== 'skill1') { armR.position.z = 0; armL.position.z = 0; }
-    else if (s === 'attack1') armL.position.z = 0;
-    else if (s === 'attack2') armR.position.z = 0;
+    else if (s === 'attack1') armR.position.z = 0;
+    else if (s === 'attack2') armL.position.z = 0;
   }
 
   dispose() {
@@ -520,7 +568,7 @@ export async function loadModel(kind, cfg) {
     if(bounds)gltf.scene.traverse(o=>{
       if(o.isSkinnedMesh){o.computeBoundingSphere();o.boundingSphere.radius*=1.55;o.frustumCulled=true;}
     });
-    library[kind] = { scene: gltf.scene, clips: gltf.animations, cfg, bounds };
+    library[kind] = { scene: gltf.scene, clips: gltf.animations, cfg, bounds, motion:new Map() };
     return true;
   } catch (err) {
     console.warn(`[models] ${kind} 載入失敗，改用佔位角色：`, err);
@@ -584,9 +632,32 @@ function attachKabanClock(kind,model) {
   return clock;
 }
 
-export class GltfVisual {
+// Select only vertices skinned to the striking glove. The mesh provides its own
+// depth and silhouette even when the hero punches towards or away from camera.
+function bindNightmareGlove(mesh,fists){
+ const bones=fists.map(hand=>mesh.skeleton.bones.indexOf(hand));
+ if(bones.includes(-1))return null;
+ const light={value:new THREE.Vector2(-1,0)};
+ mesh.material.onBeforeCompile=shader=>{
+  shader.uniforms.strikingGlove=light;
+  shader.vertexShader='uniform vec2 strikingGlove; varying float gloveWeight;\n'+shader.vertexShader.replace('#include <skinning_vertex>',`
+   #include <skinning_vertex>
+   vec4 jointMask=1.-step(vec4(.5),abs(vec4(skinIndex)-strikingGlove.x));
+   gloveWeight=smoothstep(.22,.8,dot(jointMask,skinWeight))*strikingGlove.y;
+  `);
+  shader.fragmentShader='varying float gloveWeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   float edge=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.);
+   outgoingLight+=vec3(.43,.14,.65)*gloveWeight*(.20+.80*edge*edge);
+   #include <opaque_fragment>
+  `);
+ };
+ return {bones,light};
+}
+
+export class GltfVisual extends ImpactVisual {
   constructor(kind,appearance=null) {
-    const { scene, clips, cfg, bounds } = library[kind];
+    super();
+    const { scene, clips, cfg, bounds, motion } = library[kind];
     this.kind = kind;
     this.cfg = cfg;
     this.ownedMats = cfg.cacheBounds ? new Set() : null;
@@ -599,7 +670,13 @@ export class GltfVisual {
     model.scale.setScalar(scale);
     model.position.y = -box.min.y * scale;
     model.rotation.y = cfg.rotationY || 0;
-    this.root.add(model);
+    this.impactPivot = new THREE.Group();
+    this.root.add(this.impactPivot);
+    this.impactPivot.add(model);
+    if (punchTiming[kind]) {
+      const prefix = kind === 'worker' ? ['L_','R_'] : ['mixamorigLeft','mixamorigRight'];
+      this.fists = prefix.map(side => model.getObjectByName(side + 'Hand'));
+    }
     this.campusProp=attachCampusProp(kind,model);
     this.kabanClock=attachKabanClock(kind,model);
     this.wakeBed=appearance?.kingWake?buildFolaidiBed(THREE,document.documentElement.lang):null;
@@ -608,9 +685,27 @@ export class GltfVisual {
 
     this.mixer = new THREE.AnimationMixer(model);
     this.actions = {};
-    for (const [state, clipName] of Object.entries(cfg.clips || {})) {
+    const role=appearance?.role || kind, profile=performances[role];
+    if(profile)this.ink=new ActorInk(role,this.root,model,appearance?.height || cfg.height || 1.5);
+    const states={...cfg.clips};
+    if(profile?.beats.rescue)states.rescue=states.idle;
+    if (states.run && !states.stun) states.stun=states.idle;
+    if (kind==='nightmare') states.talk=states.idle;
+    for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
-      if (clip) this.actions[state] = this.mixer.clipAction(polishPunchClip(THREE, model, clip, kind, state));
+      if (!clip) continue;
+      const key = role + '/' + state + '/' + clip.name;
+      if (!motion.has(key)) {
+        const punch = polishPunchClip(THREE, scene, clip, kind, state);
+        const base=punch !== clip ? punch : combatClip(THREE,scene,clip,kind,state,false,cfg.rotationY);
+        motion.set(key,performanceClip(THREE,scene,base,role,state));
+        if (state==='attack' && hasAttackVariant(kind)) {
+          const alternate=combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY);
+          motion.set(key+'/alternate',performanceClip(THREE,scene,alternate,role,state));
+        }
+      }
+      this.actions[state] = this.mixer.clipAction(motion.get(key));
+      if (state === 'attack' && motion.has(key+'/alternate')) this.alternateAttack=this.mixer.clipAction(motion.get(key+'/alternate'));
     }
     this.current = null;
     this.state = '';
@@ -621,6 +716,7 @@ export class GltfVisual {
         o.material = o.material.clone();
         this.ownedMats?.add(o.material);
         if(kind==='brave')applyBraveToon(o);
+        if(kind==='nightmare'&&o.isSkinnedMesh)this.glove=bindNightmareGlove(o,this.fists);
         if (o.material.emissive) this.mats.push({ m: o.material, e: o.material.emissive.getHex(), i: o.material.emissiveIntensity });
       }
     });
@@ -672,14 +768,19 @@ export class GltfVisual {
   }
 
   play(state, dur = 0.4) {
-    if((state==='idle'||(state==='run'&&this.kind==='incubus_final'&&this.state==='spawn'))&&this.reactionLeft>0)return;
+    if (this.reactionLeft>0 && (state==='idle' || (state==='run' &&
+      (this.state==='hit' || (this.kind==='incubus_final' && this.state==='spawn'))))) return;
     this.reactionLeft=0;
     if (state === this.state && !ONE_SHOT.has(state)) return;
     this.state = state;
     if(this.kind==='lan_school'&&this.campusProp)this.campusProp.visible=state==='skill1';
     if(this.wakeBed&&state!=='spawn')this.wakeBed.visible=false;
     if(this.panProp)this.panProp.visible=state==='attack';
-    const next = this.pick(state);
+    let next = this.pick(state);
+    if (state === 'attack' && this.alternateAttack) {
+      if (this.useAlternate) next = this.alternateAttack;
+      this.useAlternate = !this.useAlternate;
+    }
     if (!next) return;
     next.reset();
     if (ONE_SHOT.has(state)) {
@@ -690,14 +791,17 @@ export class GltfVisual {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.timeScale = 1;
     }
-    if (this.current && this.current !== next && punchTiming[this.kind]?.[state]) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
+    if (this.current && this.current !== next && (punchTiming[this.kind]?.[state] || state === 'hit' || state === 'attack')) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
     this.current = next;
   }
 
-  flash() { this.flashT = 0.12; }
+  flash(compact = false) {
+    this.flashT = compact ? .065 : .12;
+    this.flashIntensity = compact ? .24 : .6;
+  }
 
   glow(on, color = 0xffffff) {
     this.glowOn = on;
@@ -705,19 +809,32 @@ export class GltfVisual {
   }
 
   update(dt) {
+    this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.mixer.update(dt);
+    if(this.current){
+      const punch=this.glove&&(this.state==='attack1'||this.state==='attack2');
+      if(this.glove){
+        const index=this.state==='attack2'?1:0;
+        const phase=this.current.time/this.current.getClip().duration;
+        const beat=this.ink.profile.beats[this.state];
+        const strength=punch?Math.max(0,1-Math.abs(phase-beat)/.24):0;
+        this.glove.light.value.set(this.glove.bones[index],strength);
+      }
+      this.ink?.update(!punch&&this.actions[this.state]?this.state:'',this.current,this.current===this.alternateAttack);
+    }
     if (this.flashT > 0) {
       this.flashT -= dt;
       const on = this.flashT > 0;
       if (!this.glowOn) for (const s of this.mats) {
         s.m.emissive.setHex(on ? 0xffffff : s.e);
-        s.m.emissiveIntensity = on ? 0.6 : s.i;
+        s.m.emissiveIntensity = on ? this.flashIntensity : s.i;
       }
     }
   }
 
   dispose() {
+    this.ink?.dispose();
     this.mixer.stopAllAction();
     if(this.ownedMats){
       const model=this.mixer.getRoot();

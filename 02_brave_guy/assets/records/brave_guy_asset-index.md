@@ -1,5 +1,11 @@
 # brave_guy 素材索引
 
+- AR-029 前景深度圖依各關底圖的物件輪廓產生。[尺寸、SHA256 與取樣座標](brave_guy_foreground_masks.json)
+
+- AR-028 關卡過場共有 36 張三格原稿與 1 張透明反應圖集。112 幅遊戲圖片的原稿、裁切範圍與雜湊見[過場素材清冊](brave_guy_ar028_cinema_frames.json)。
+
+- AR-027 現役 16 關手繪場景。15 關的新原圖、像素尺寸、來源與遊戲檔案 SHA256 見[分區素材清冊](brave_guy_ar027_production_tiles.json)，1-1 沿用 AR-025 的 NW、NE、SW、SE 四張。
+
 原始圖像、音訊與影片內容未修改。角色採用使用者指定的 `charactor` 拼法；同角色共用編號，視角、表情、版本以用途後綴區別。
 
 ## 分類位置
@@ -625,3 +631,17 @@
 ## 正式採用：新版漫畫三語對話招式01
 
 使用者已通過驗收。三角色各一張PNG母檔＋同名無損WebP；舊SVG已移入備案。詳見brave_guy_character-art.json。
+
+### AR-024 教學大樓試走底圖
+
+[指定 PNG 母檔](../source/pic/scene/map_1-1/brave_guy_scene02_campus-route-detail.png) 和 [無損 WebP](../runtime/stage-art/brave_guy_scene02_campus-route-detail.webp) 均為 1122 × 1402，解碼為 RGBA 後 SHA-256 前 16 碼均為 `88482605dbb3969f`。使用於 1-1 的 campus 預覽。[同機位學生比例稿](../_alternate/campus-route/brave_guy_scene02_student-study-detail.png) 為 780 × 1688，保存在備選素材區。
+
+### AR-025 教學大樓四區高清試走底圖與動態遮罩
+
+- [來源資料夾](../source/pic/scene/map_1-1/) 中的 `brave_guy_scene02_campus-hd-{nw,ne,sw,se}.png` 為四張獨立重繪母檔，每張 1134 × 1387。AR-024 原畫供拼接定位與製作遮罩。
+- [執行素材](../runtime/stage-art/) 使用同名的四張無損 WebP，每張 1049 × 1302。每邊含 16 像素相鄰取樣。全圖可見內容為 2034 × 2540。
+- [動態遮罩](../runtime/stage-art/brave_guy_scene02_campus-motion.png) 為 561 × 701 無損 RGB PNG，紅色控制水面覆蓋，綠色控制植物，藍色記錄河道斜率。[原有花瓣圖集](../runtime/stage-art/painted_1-1_fx.webp) 提供左上格供落花使用。
+
+### AR-026 全場景視覺稿
+
+15 張新繪全圖原稿，包含場景尺寸、檔名、SHA-256 與備選位置。[全關素材紀錄](brave_guy_ar026_stage_visuals.md)
