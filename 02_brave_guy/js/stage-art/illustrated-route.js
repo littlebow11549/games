@@ -1,5 +1,7 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js';
+
 const base=new URL('../../assets/runtime/stage-art/routes/',import.meta.url);
 const world=(p,m)=>({x:(p[0]/100-.5)*m.width,z:(p[1]/100-.5)*m.depth});
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -58,11 +60,11 @@ export async function prepareIllustration(id){
   const dir=new URL(id+'/',base),loader=new T.ImageLoader();
   const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
   const m=await (await get('scene.json')).json();
-  const [field,images]=await Promise.all([get('walk.bin').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
-  return {meta:navigation(m,new Uint8Array(field)),dress:(scene,sun)=>dress(scene,sun,m,images)};
+  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
+  return {meta:navigation(m,new Uint8Array(field)),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
 }
 
-function dress(scene,sun,m,images){
+function dress(scene,sun,m,images,foreground){
   const hidden=sun.parent.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);
   hidden.forEach(o=>o.visible=false);
   const bg=scene.background,fog=scene.fog;
@@ -87,7 +89,9 @@ function dress(scene,sun,m,images){
       };
       mat.customProgramCacheKey=()=>m.id+'-'+i;
     }
+    applyPaintedDepth(mat,foreground,m.width,m.depth);
     const mesh=new T.Mesh(new T.PlaneGeometry(w*m.width,h*m.depth).rotateX(-Math.PI/2),mat);
+    mesh.renderOrder=-1;
     mesh.position.set((x+w/2-.5)*m.width,-.015,(y+h/2-.5)*m.depth);group.add(mesh);
   });
   scene.add(group);
@@ -112,7 +116,7 @@ function dress(scene,sun,m,images){
   }
   update(0);
   return {...encounters(m),group,framing:m,update,dispose(){
-    group.removeFromParent();dust.removeFromParent();flakes.dispose();dust.material.dispose();
+    foreground.dispose();group.removeFromParent();dust.removeFromParent();flakes.dispose();dust.material.dispose();
     group.children.forEach(o=>{o.material.map.dispose();o.material.dispose();o.geometry.dispose();});
     hidden.forEach(o=>o.visible=true);scene.background=bg;scene.fog=fog;
   }};

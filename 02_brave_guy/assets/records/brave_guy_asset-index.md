@@ -1,5 +1,7 @@
 # brave_guy 素材索引
 
+- AR-029 前景深度圖依各關底圖的物件輪廓產生。[尺寸、SHA256 與取樣座標](brave_guy_foreground_masks.json)
+
 - AR-028 關卡過場共有 36 張三格原稿與 1 張透明反應圖集。112 幅遊戲圖片的原稿、裁切範圍與雜湊見[過場素材清冊](brave_guy_ar028_cinema_frames.json)。
 
 - AR-027 現役 16 關手繪場景。15 關的新原圖、像素尺寸、來源與遊戲檔案 SHA256 見[分區素材清冊](brave_guy_ar027_production_tiles.json)，1-1 沿用 AR-025 的 NW、NE、SW、SE 四張。

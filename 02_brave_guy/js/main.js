@@ -16,12 +16,12 @@ let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
   if (id==='1-1' && illustrated) {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261204routes');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261208depth');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261204routes');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208depth');
     illustration={id,pack:await prepareIllustration(id)};
     return illustration.pack;
   }

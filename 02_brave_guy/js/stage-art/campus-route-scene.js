@@ -4,6 +4,8 @@ import {campusAmbient} from './campus-route-ambient.js';
 import {stageProgress} from './mesh-batch.js?v=20261204campusmap';
 
 // Positions remain in the coordinate system of the approved 1122 × 1402 route painting.
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js';
+
 const tileWidth=561, tileHeight=701, gutter=16;
 const tiles=[['nw',0,0],['ne',1,0],['sw',0,1],['se',1,1]];
 const artDirectory=new URL('../../assets/runtime/stage-art/',import.meta.url);
@@ -11,14 +13,14 @@ const artDirectory=new URL('../../assets/runtime/stage-art/',import.meta.url);
 export async function prepareCampusSlice() {
   const loader=new T.ImageLoader();
   const load=name=>loader.loadAsync(new URL(name,artDirectory).href);
-  const [images,mask,petals]=await Promise.all([
+  const [foreground,images,mask,petals]=await Promise.all([loadPaintedDepth('1-1'),
     Promise.all(tiles.map(([name])=>load('brave_guy_scene02_campus-hd-'+name+'.webp'))),
     load('brave_guy_scene02_campus-motion.png'),load('painted_1-1_fx.webp')
   ]);
-  return {meta:campusLayout(),dress:(scene,sun)=>dressCampus(scene,sun,images,mask,petals)};
+  return {meta:campusLayout(),dress:(scene,sun)=>dressCampus(scene,sun,images,mask,petals,foreground)};
 }
 
-function dressCampus(scene,sun,images,mask,petals) {
+function dressCampus(scene,sun,images,mask,petals,foreground) {
   const hidden=sun.parent.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);
   hidden.forEach(o=>o.visible=false);
   const bg=scene.background,fog=scene.fog;
@@ -37,7 +39,9 @@ function dressCampus(scene,sun,images,mask,petals) {
     texture.needsUpdate=true;
     const tile=new T.Mesh(geometry,new T.MeshBasicMaterial({map:texture,toneMapped:false,fog:false}));
     ambient.shade(tile.material,tileWidth,tileHeight);
+    applyPaintedDepth(tile.material,foreground,1122*mapScale,1402*mapScale/pitch,770/1402);
     const centre=mapPoint((col+.5)*tileWidth,(row+.5)*tileHeight);
+    tile.renderOrder=-1;
     tile.position.set(centre.x,-.015,centre.z);tile.name='Campus '+name;floor.add(tile);
   });
   scene.add(floor);
@@ -61,7 +65,7 @@ function dressCampus(scene,sun,images,mask,petals) {
   }
   const objective=k=>mapPoint(561,k<1?1045:k<3?648:235);
   return {group:floor,progress,spawnPoint,objective,capacity:k=>k<1?14:24,update:ambient.update,dispose(){
-    ambient.dispose();
+    foreground.dispose();ambient.dispose();
     floor.removeFromParent();geometry.dispose();
     for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}
     for(const o of hidden)o.visible=true;

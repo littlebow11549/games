@@ -50,6 +50,7 @@
 | AR-026 | 勇氣超人 | 全 16 關完整視覺、分區規劃 | 全圖已交付，待使用者審稿 | [需求與各關構圖](2026-12-04_brave-guy_all-stage-visuals.md) | `02_brave_guy/assets/_alternate/stage-map-review/` |
 | AR-027 | 勇氣超人 | 全 16 關高清拼貼與可玩場景 | 已接入一般入口 | [製作規格](2026-12-04_brave-guy_stage-hd-production.md) | [成品與驗證](../handoffs/2026-12-04-brave-guy-illustrated-production.md) |
 | AR-028 | 勇氣超人 | 依正式地圖與實際 Boss 落點重製過場 | 已完成 | [場景與鏡頭規格](2026-12-04_brave-guy_route-cinematics.md) | `02_brave_guy/assets/source/pic/cinematics/` |
+| AR-029 | 勇氣超人 | 16 關前景遮擋與門洞 | 已接入一般入口 | [製作規格](2026-12-08_brave-guy_foreground.md) | [逐關對照](../handoffs/2026-12-08-brave-guy-foreground.md) |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 檔名：`YYYY-MM-DD_遊戲_內容.md`，開頭寫編號 `AR-xxx`、狀態、附件、交付資料夾。
