@@ -124,7 +124,8 @@ function guard(c,k,p){
 // The origin is the point of contact. Leave the incoming side open around the wrist.
 function fistImpact(c,k,p){
  const reach=ease(k), powered=p!==profiles.jab, fade=1-k*k;
- const core=(1-k)**1.7;
+ // Hold contact briefly, then open the centre so the recoil stays visible.
+ const core=(1-Math.max(0,(k-.14)/.86))**2;
  const flash=[[-22,1],[-10,-7],[-18,-23],[0,-12],[12,-34],[13,-12],[43,-19],[23,-3],[56,3],[20,10],[27,25],[7,15],[-1,34],[-6,13],[-20,16],[-13,6]];
  c.save();c.scale(core+.12,core+.12);
  fill(c,flash,rgba(p.ink,fade));
@@ -143,7 +144,16 @@ function fistImpact(c,k,p){
   const length=(i%2?29:43)*(1-k*.69),dist=7+reach*(i%2?51:66);
   shard(Math.cos(angle)*dist,Math.sin(angle)*dist,angle,length,(i%2?8:11)*(1-k*.72));
  }
- if(powered)crescent(c,5+reach*13,0,18+reach*24,18+reach*35,-1.12,1.14,4*fade,p,fade*.83);
+ if(p===profiles.power){
+  crescent(c,8+reach*14,0,19+reach*31,21+reach*39,-1.25,1.17,5.8*fade,p,fade);
+  crescent(c,6+reach*6,0,15+reach*25,16+reach*29,-.89,.23,2.1*fade,p,fade);
+ }else if(p===profiles.shadowPunch){
+  for(const sign of [-1,1]){
+   const x=12+reach*34,y=sign*(11+reach*22);
+   const points=[[x-16,y],[x+4,y-sign*6],[x-1,y+sign*4],[x+21,y-sign*3],[x-7,y+sign*12],[x-3,y+sign*3]];
+   fill(c,points,rgba(p.ink,fade));shard(x,y,-sign*.33,19,3.5*fade);
+  }
+ }
 }
 function light(c,k,p){
  glow(c,0,0,60,48,p,.65*wave(k,.13,.47));

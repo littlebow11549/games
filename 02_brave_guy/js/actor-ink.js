@@ -4,14 +4,32 @@ import {performances,inkBeat} from './actor-performance.js?v=20261208ensemble';
 // Short strokes start at the emitting joint. Each set is drawn once and shared
 // by the actors of that role, including simultaneous copies of a common enemy.
 const sheets=new Map(), cell=96, total=8;
+// Closed ink silhouettes keep their colour at the gameplay camera's pixel size.
+const shapes={
+ flame:'M-25,8 Q-8,10 -17,-7 Q-3,-3 -3,-15 Q8,-8 12,-20 Q31,-11 35,1 Q23,18 -4,13 Q5,9 6,4 Q-9,12 -25,8Z',
+ gust:'M-25,15 Q11,20 24,-6 Q25,-14 17,-20 Q36,-14 30,1 Q19,23 -8,22 Q2,20 6,17 Q-7,20 -25,15Z',
+ ember:'M-8,6 Q5,4 7,-6 Q13,5 4,9Z',
+ rift:'M-26,7 L-6,-6 -9,-1 11,-16 7,-5 34,-11 11,2 16,-5 -6,11 -2,3Z',
+ claw:'M-20,11 Q5,3 23,-12 Q15,2 -1,8Z',
+ comet:'M-27,8 Q-4,-4 7,-12 Q25,-13 33,0 Q25,13 8,14 Q-9,11 -21,15 L-6,6Z',
+ paper:'M-9,-9 Q-1,-5 10,-8 L8,8 Q-2,12 -10,6Z',
+ feather:'M-13,10 Q-14,-2 -6,-4 L-5,0 Q-2,-12 14,-15 Q15,-3 6,2 L9,1 Q4,9 -7,8Z'
+};
+const paths=new Map();
 const motionPreference=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 function paint(c,style,t){
  const {motif,color}=style;
  const spread=1-(1-t)**2, x=24+24*spread;
+ function silhouette(shape,cx,cy,sx=1,sy=sx,angle=0,fill=color){
+  c.save();c.translate(cx,cy);c.rotate(angle);c.scale(sx,sy);c.lineJoin='round';
+  if(!paths.has(shape))paths.set(shape,new Path2D(shape));
+  const path=paths.get(shape);
+  c.strokeStyle='#39263c';c.lineWidth=3.8;c.stroke(path);c.fillStyle=fill;c.fill(path);c.restore();
+ }
  function stroke(points,width=5){
   c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
   c.lineCap='round';c.lineJoin='round';
-  for(const [size,ink] of [[width+2.2,'#492b3e'],[width*1.16,color],[width*.37,'#fff7d9']]){
+  for(const [size,ink] of [[width+3.1,'#39263c'],[width,color],[width*.27,'#fff8d8']]){
    c.lineWidth=size;c.strokeStyle=ink;c.stroke();
   }
  }
@@ -28,8 +46,18 @@ function paint(c,style,t){
  const r=13+18*spread;
  switch(motif){
  case 'fan':
-  arc(x-11,49,r+8,r,-1.13,1.05,5);
-  for(const a of [-.85,-.23,.48,.92])stroke([[x-9,49],[x-11+(r+6)*Math.cos(a),49+r*Math.sin(a)]],2);
+  // A folded fan opens at the wrist; the wind then peels away from it.
+  c.save();c.translate(x-13,49);c.rotate(-.64+.84*spread);
+  for(let i=0;i<4;i++){
+   const a=-1.05+i*.47,b=a+.47;
+   c.beginPath();c.moveTo(0,0);c.ellipse(0,0,r*.80,r*.77,0,a,b);c.closePath();
+   c.fillStyle=i%2?'#e5a158':'#ffdda5';c.fill();
+  }
+  arc(0,0,r*.8,r*.77,-1.05,.83,2.8);
+  for(const a of [-1.05,-.11,.83])stroke([[0,0],[r*.8*Math.cos(a),r*.77*Math.sin(a)]],1.9);
+  c.restore();
+  silhouette(shapes.gust,x+3,47,.64+.48*spread,.69+.27*spread,-.88+.42*t,'#ffe5ad');
+  shard(x+25,33,7,-9,2.6);
   break;
  case 'echo':case 'roar':case 'signal':
   for(let i=0;i<3;i++){const a=x+i*12, ry=8+i*5+spread*4;
@@ -44,11 +72,15 @@ function paint(c,style,t){
   break;
  case 'paper':case 'stamp':
   for(let i=0;i<3;i++){const a=x+i*12,b=48+(i-1)*(9+spread*7);
-   if(motif==='paper'){stroke([[a-7,b+3],[a-3,b-6],[a+8,b-3],[a+5,b+5],[a-7,b+3]],2.5);stroke([[a-2,b],[a+4,b+1]],1.4);}
+   if(motif==='paper'){
+    c.save();c.translate(a,b);c.rotate((i-1)*.38+t*(i%2?-.8:.7));
+    silhouette(shapes.paper,0,0,.85+i*.05,.78+.18*Math.cos(i+t*4));
+    c.fillStyle='#fff2cd';c.fillRect(-4,-2,9,2);c.restore();}
    else stroke([[a-7,b+3],[a-7,b-4],[a+7,b-4],[a+7,b+3]],4);}
   break;
  case 'quill':case 'feather':
-  for(let i=0;i<2;i++){const a=x+i*18,b=53-i*15;shard(a,b,12,-12-i*4,4);
+  for(let i=0;i<2;i++){const a=x+i*18,b=53-i*15;if(motif==='feather')silhouette(shapes.feather,a,b,.73+i*.09,.8,-.24+t*.43);
+   else shard(a,b,12,-12-i*4,4);
    stroke([[a-8,b+8],[a+7,b-8]],2);stroke([[a-1,b],[a-4,b-6]],2);}
   break;
  case 'coil':case 'smoke':case 'dream':
@@ -66,12 +98,24 @@ function paint(c,style,t){
  case 'surprise':
   for(let i=0;i<3;i++)shard(x+(i-1)*11,44,(i-1)*6,-13-spread*8,3.7);
   break;
- case 'claw':case 'rift':case 'flame':case 'comet':case 'speed':
-  for(let i=-1;i<=1;i++){const y=48+i*(6+spread*5),a=x-16+i*3;
-   if(motif==='claw')stroke([[a,y+7],[a+13,y+1],[a+27,y-1],[a+36,y-7]],i===0?4:2.5);
-   else if(motif==='rift'||motif==='flame')stroke([[a,y+4],[a+17,y-6],[a+12,y+2],[a+36,y-i*3]],i===0?5:2.7);
-   else shard(a+13,y,20+(i===0?10:0),i*4,i===0?4:2.4);}
-  if(motif==='comet')arc(x+3,48,20,18,-.78,.74,3);
+ case 'flame':
+  silhouette(shapes.flame,x+5,48,.67+.48*spread,.64+.45*Math.sin(Math.PI*t));
+  c.save();c.translate(x+7,49);c.scale(.61+.22*spread,.57);c.fillStyle='#ffe79e';c.fill(paths.get(shapes.flame));c.restore();
+  silhouette(shapes.ember,x+15,50,.68,.76,0,'#fff7d1');
+  shard(x+28,33,5+5*t,-5,2.7);break;
+ case 'rift':
+  silhouette(shapes.rift,x,45,.85+spread*.31,1.04);
+  stroke([[x-9,59],[x+6,50],[x+2,57],[x+20,47]],2.3);break;
+ case 'claw':
+  for(let i=-1;i<=1;i++)silhouette(shapes.claw,x+3-i*3,49+i*(8+spread*2),i===0?1.06:.80,.82,-.13+.16*t);
+  break;
+ case 'comet':
+  silhouette(shapes.comet,x+1,48,.78+.25*spread,.78);
+  arc(x+13,48,12,10,-1.04,.95,3.4);
+  shard(x-11,64,-13,3,2.4);break;
+ case 'speed':
+  for(let i=-1;i<=1;i++)shard(x-3+i*4,48+i*(6+spread*5),i===0?32:20,i*4,i===0?5:2.6);
+  break;
  }
 }
 // When a move uses a different body part, keep its accent with the actual source.
@@ -112,9 +156,12 @@ export class ActorInk {
  }
  update(state,action,alternate){
   const p=this.profile,beat=inkBeat(p,state),calm=motionPreference?.matches;
-  const beatLength=state==='idle'?.14:state==='rescue'?.42:.34;
+  // Keep a quick jab legible for several frames at normal speed. Long casts
+  // keep their authored release point, with a shorter anticipation around it.
+  const clipSeconds=action.getClip().duration/Math.max(.01,Math.abs(action.getEffectiveTimeScale()));
+  const beatLength=state==='idle'?.14:state==='rescue'?.42:Math.min(.66,Math.max(.24,.17/clipSeconds));
   const phase=action.time/action.getClip().duration;
-  const age=(phase-Math.max(0,beat-beatLength*.55))/beatLength;
+  const age=(phase-Math.max(0,beat-beatLength*.32))/beatLength;
   if(beat===undefined||!this.anchor||age<0||age>=1||phase>=1||(calm&&state==='idle')){
    if(this.sprite)this.sprite.visible=false;return;
   }
@@ -133,10 +180,16 @@ export class ActorInk {
   const tiles=frames(override||p);
   anchor.getWorldPosition(sprite.position);this.root.worldToLocal(sprite.position);
   sprite.position.y+=this.height*.035;
+  // The dragon's jaw pivot is behind the snout. Project the plume past its teeth.
+  const breath=this.role==='ganqiaoFull'&&state==='skill1';
+  if(breath){
+   sprite.position.z+=this.height*(calm?.27:.19+.26*age);
+   sprite.position.y=Math.max(this.height*.33,sprite.position.y);
+  }
   sprite.visible=true;
   sprite.material.map=tiles[calm?3:Math.min(total-1,Math.floor(age*total))];
   sprite.material.opacity=(state==='idle'?.48:.96)*Math.min(1,.45+age*5,(1-age)*3);
-  sprite.scale.setScalar(this.height*p.extent*(state==='idle'?.65:1.22)*(calm?1:.81+.26*age));
+  sprite.scale.setScalar(this.height*p.extent*(breath?2.05:state==='idle'?.65:1.45)*(calm?1:.72+.39*Math.min(1,age/.34)));
  }
  dispose(){if(this.sprite){this.sprite.removeFromParent();this.sprite.material.dispose();}}
 }

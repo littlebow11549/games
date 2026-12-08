@@ -1,5 +1,5 @@
 import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
-import {ActorInk} from './actor-ink.js?v=20261208ensemble';
+import {ActorInk} from './actor-ink.js?v=20261208inkshape';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208roster';
 import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208weight';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
