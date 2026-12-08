@@ -1,4 +1,4 @@
-import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208strikes';
+import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208roster';
 import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208weight';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
@@ -318,6 +318,13 @@ function buildHeroSpirit(kind) {
 const ease = (x) => 1 - (1 - x) * (1 - x);
 
 class ImpactVisual {
+  playStride(state,rate) {
+    this.play(state);
+    if (this.state!==state) return;
+    this.strideRate=THREE.MathUtils.clamp(rate,.45,1.85);
+    if (this.current) this.current.timeScale=this.strideRate;
+  }
+
   recoil(localX,localZ,strength,torque=0,punch=false) {
     this.impactDuration=punch ? .29 : .22;
     this.impactLeft=this.impactDuration;
@@ -392,7 +399,7 @@ export class ProcVisual extends ImpactVisual {
 
   update(dt) {
     this.t += dt;
-    this.clock += dt;
+    this.clock += dt*(['run','backstep'].includes(this.state) ? this.strideRate || 1 : 1);
     this.updateRecoil(dt);
     if (this.flashT > 0) {
       this.flashT -= dt;
@@ -654,14 +661,17 @@ export class GltfVisual extends ImpactVisual {
 
     this.mixer = new THREE.AnimationMixer(model);
     this.actions = {};
-    for (const [state, clipName] of Object.entries(cfg.clips || {})) {
+    const states={...cfg.clips};
+    if (states.run && !states.stun) states.stun=states.idle;
+    if (kind==='nightmare') states.talk=states.idle;
+    for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
       if (!clip) continue;
       const key = state + '/' + clip.name;
       if (!motion.has(key)) {
         const punch = polishPunchClip(THREE, scene, clip, kind, state);
-        motion.set(key, punch !== clip ? punch : combatClip(THREE, scene, clip, kind, state));
-        if (state === 'attack' && hasAttackVariant(kind)) motion.set('alternateAttack',combatClip(THREE,scene,clip,kind,state,true));
+        motion.set(key, punch !== clip ? punch : combatClip(THREE, scene, clip, kind, state, false, cfg.rotationY));
+        if (state === 'attack' && hasAttackVariant(kind)) motion.set('alternateAttack',combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY));
       }
       this.actions[state] = this.mixer.clipAction(motion.get(key));
       if (state === 'attack' && motion.has('alternateAttack')) this.alternateAttack=this.mixer.clipAction(motion.get('alternateAttack'));
@@ -726,7 +736,8 @@ export class GltfVisual extends ImpactVisual {
   }
 
   play(state, dur = 0.4) {
-    if((state==='idle'||(state==='run'&&this.kind==='incubus_final'&&this.state==='spawn'))&&this.reactionLeft>0)return;
+    if (this.reactionLeft>0 && (state==='idle' || (state==='run' &&
+      (this.state==='hit' || (this.kind==='incubus_final' && this.state==='spawn'))))) return;
     this.reactionLeft=0;
     if (state === this.state && !ONE_SHOT.has(state)) return;
     this.state = state;

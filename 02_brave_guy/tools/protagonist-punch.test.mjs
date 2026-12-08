@@ -118,3 +118,54 @@ test('a side impact tips the body away and returns it to its planted origin',()=
   }
   mob.dispose();
 });
+
+for (const [kind,cfg] of Object.entries(models).filter(([,cfg])=>cfg?.url)) {
+  test(kind+' has playable clips with a distinct idle and intact timing',async()=>{
+    const {scene,animations}=await loadRig(cfg.url);
+    const clips={...cfg.clips};
+    if (clips.run && !clips.stun) clips.stun=clips.idle;
+    if (kind==='nightmare') clips.talk=clips.idle;
+    const baked={};
+    for (const [state,name] of Object.entries(clips)) {
+      const source=THREE.AnimationClip.findByName(animations,name);
+      assert.ok(source,name);
+      const punch=polishPunchClip(THREE,scene,source,kind,state);
+      const clip=punch===source ? combatClip(THREE,scene,source,kind,state,false,cfg.rotationY) : punch;
+      baked[state]=clip;
+      assert.equal(clip.duration,punch===source ? source.duration : 1);
+      assert.ok(clip.validate(),state+' has finite keys');
+      // Even single-clip companions need visible movement at the actual bone, not an empty wrapper clip.
+      if (state==='idle') {
+        const at=track=>new THREE.Quaternion().fromArray(track.createInterpolant().evaluate(clip.duration*.25));
+        assert.ok(clip.tracks.some(track=>{
+          if (!track.name.endsWith('.quaternion')) return false;
+          const node=scene.getObjectByName(track.name.split('.')[0]);
+          assert.ok(node,track.name);
+          const old=source.tracks.find(t=>t.name===track.name);
+          return at(track).angleTo(old?at(old):node.quaternion)>.035;
+        }),'idle changes the quarter-cycle pose');
+      }
+    }
+    if(kind==='angel_playable'){
+      const arm=clip=>clip.tracks.find(t=>t.name==='mixamorigLeftArm.quaternion');
+      const rotation=clip=>new THREE.Quaternion().fromArray(arm(clip).createInterpolant().evaluate(clip.duration*.13));
+      assert.ok(rotation(baked.skill2).angleTo(rotation(baked.skill3))>.8,'open nova and raised shield differ');
+    }
+  });
+}
+
+
+test('nightmare combo shows each swing before its original damage beat',async()=>{
+  globalThis.location={search:''};
+  const {createNightmareBossSkills}=await import('../js/nightmare-boss-skills.js');
+  const events=[], hero={pos:new THREE.Vector3(0,0,2)};
+  const e={pos:new THREE.Vector3(),cast:{t:0},def:{},visual:{actions:{attackWindup:true},
+    play(state){events.push([state,e.cast.t]);}}};
+  const {moves}=createNightmareBossSkills({hero,say(){},fx:{telegraph(){},slash(){}},
+    hurt(damage,from){assert.equal(from,e.pos);events.push([damage,e.cast.t]);}});
+  moves.nPunch.start(e);
+  for(let i=1;i<=190;i++){e.cast.t=i/100;moves.nPunch.update(e);}
+  assert.deepEqual(events.map(([event])=>event),['attackWindup','attack1',85,'attack2',110,'attack3',170]);
+  assert.deepEqual(events.filter(([event])=>typeof event==='number').map(([,t])=>t),[.55,.99,1.5]);
+  for(const i of [2,4,6]) assert.ok(events[i][1]-events[i-1][1]>.12);
+});

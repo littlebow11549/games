@@ -35,7 +35,7 @@ const stageArtReady=import('./stage-art/catalog.js?v=20261204routes').then(m=>st
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261204scenes';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261208roster';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261120assets';
 import { createGuestCombat } from './guest-combat.js?v=20261204scenes';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
@@ -53,7 +53,7 @@ import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
-import { createVisual, loadModel } from './visuals.js?v=20261208weight';
+import { createVisual, loadModel } from './visuals.js?v=20261208roster';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -496,9 +496,8 @@ function setForm(form) {
 
 function playBraveCue(type){
   const dur={hit:.23,transformArrival:.56,burst:.60}[type];
-  if(type==='hit'&&hero.form==='worker'&&hero.character==='brave'&&hero.state==='free'&&hero.stunT<=0&&game.phase==='playing'&&hero.visual.actions?.hit)
-    hero.visual.playReaction('hit',.23);
-  if(dur&&hero.character==='brave'&&hero.visual===hero.vis.brave&&hero.state==='free'&&hero.stunT<=0&&game.phase==='playing')
+  if (!dur || hero.state!=='free' || hero.stunT>0 || game.phase!=='playing') return;
+  if (type==='hit' || (hero.character==='brave' && hero.visual===hero.vis.brave))
     hero.visual.playReaction?.(type,dur);
 }
 
@@ -1395,6 +1394,14 @@ function hurtHero(amount, opts = {}) {
   hero.hp -= dmg;
   hero.invuln = 0.4;
   hero.visual.flash();
+  const direction = opts.direction || (opts.from && hero.pos.clone().sub(opts.from));
+  if (direction) {
+    const length = Math.hypot(direction.x,direction.z);
+    if (length>.001) {
+      const sin=Math.sin(hero.yaw), cos=Math.cos(hero.yaw);
+      hero.visual.recoil?.((direction.x*cos-direction.z*sin)/length,(direction.x*sin+direction.z*cos)/length,.30);
+    }
+  }
   popup(hero.pos, 2.2, `-${dmg}`, 'hurt');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   game.shake = Math.max(game.shake,reducedMotion?0:Math.min(.65,.35+dmg/hero.maxHp));
@@ -1776,12 +1783,12 @@ function addHazard(type, pos, r, warn, life) {
 
 // 守關者的招式庫。start 在出招瞬間呼叫；update 每幀呼叫，回傳 true 表示這招結束。
 // range／minRange 是與主角距離的條件，cd 是這招的冷卻。
-const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,arenaCenter:()=>maze?.startAtSpawn&&maze.boss,hurt:n=>hurtHero(n),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:pos=>clampArena(pos,1)});
+const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,arenaCenter:()=>maze?.startAtSpawn&&maze.boss,hurt:(n,from)=>hurtHero(n,{from}),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:pos=>clampArena(pos,1)});
 const MOVES = {
  ...nightmareBossSkills.moves,
   slam: { range: 5, cd: 3,
     start(e) { e.aim = e.pos.clone(); e.visual.play(...(jiasenMove(e,'slam')||folaidiMove(e,'slam')||ganqiaoMove(e,'slam')||(e.visual.actions?.kabanSlam?['kabanSlam',.95]:null)||(e.def.vis==='lan_school'&&e.visual.actions?.skill3?['skill3',0.95/0.6]:['attack',0.95/0.6]))); fx.telegraph(e.aim,5.5+HERO.radius,.95,0xff3b30,'impact'); },
-    update(e) { if (e.cast.t < 0.95) return false; boomAt(e.aim,5.5+HERO.radius); if (dist2d(hero.pos, e.aim) < 5.5 + HERO.radius) hurtHero(e.def.dmg); return true; } },
+    update(e) { if (e.cast.t < 0.95) return false; boomAt(e.aim,5.5+HERO.radius); if (dist2d(hero.pos, e.aim) < 5.5 + HERO.radius) hurtHero(e.def.dmg,{from:e.pos}); return true; } },
   charge: { minRange: 6, cd: 7,
     start(e, dx, dz, d) { e.chargeDir = new THREE.Vector3(dx / d, 0, dz / d); e.struck = false; e.visual.play(...(jiasenMove(e,'charge')||folaidiMove(e,'charge')||ganqiaoMove(e,'charge')||(e.visual.actions?.chargeRush?['chargeRush',1.5]:null)||(e.def.vis==='qian_school'&&e.visual.actions?.skill2?['skill2',.7]:['attack',.7]))); fx.laneTelegraph(e.pos,e.pos.clone().addScaledVector(e.chargeDir,12),e.def.radius*2+2.4,0xff5635,.7); },
     update(e, dt, d) {
@@ -1793,7 +1800,7 @@ const MOVES = {
         e.pos.addScaledVector(e.chargeDir, 15 * dt);
         if(first||Math.floor(t*14)!==Math.floor((t-dt)*14))fx.trail(prev,e.pos,e.def.radius*2+1,0xffbd69,.22);
         e.yaw = Math.atan2(e.chargeDir.x, e.chargeDir.z);
-        if (!e.struck && d < e.def.radius + 1.2) { e.struck = true; hurtHero(150); knockHero(e.pos, 10); }
+        if (!e.struck && d < e.def.radius + 1.2) { e.struck = true; hurtHero(150,{from:e.pos}); knockHero(e.pos, 10); }
       }
       return t >= 1.5;
     } },
@@ -1807,7 +1814,7 @@ const MOVES = {
       audio.sfx('fan');
       fx.slash(e.pos,e.yaw,7.5,2.4,0xffcf66,1,1.2);
       fx.releaseWave(e.pos,7.5,0xffcf66,.35);
-      if (d < 7.5 && hero.invuln <= 0) { hurtHero(70); knockHero(e.pos, 22); }
+      if (d < 7.5 && hero.invuln <= 0) { hurtHero(70,{from:e.pos}); knockHero(e.pos, 22); }
       return true;
     } },
   whistle: { cd: 6,           // 藍教頭吹哨：站著不動就是罰站
@@ -1815,7 +1822,7 @@ const MOVES = {
     update(e, dt, d) {
       if (e.cast.t < 1.0) return false;
       fx.releaseWave(e.pos,10,0x9fd4ff,.4);
-      if (d < 10 && hero.movingT > 0.2 && stunHero(1.3, '罰站！')) hurtHero(90);
+      if (d < 10 && hero.movingT > 0.2 && stunHero(1.3, '罰站！')) hurtHero(90,{from:e.pos});
       return true;
     } },
   spread: { minRange: 4, cd: 5,
@@ -1829,7 +1836,7 @@ const MOVES = {
         const prev=e.pos.clone();
         e.pos.addScaledVector(e.chargeDir, (11 / 0.22) * dt);
         fx.trail(prev,e.pos,2.6,0xc283ff,.22);
-        if (!e.struck && d < 2.2) { e.struck = true; hurtHero(140); knockHero(e.pos, 8); }
+        if (!e.struck && d < 2.2) { e.struck = true; hurtHero(140,{from:e.pos}); knockHero(e.pos, 8); }
       }
       return t >= 0.95;
     } },
@@ -1838,12 +1845,12 @@ const MOVES = {
     update(e) { if (e.cast.t < 0.5) return false; hostileShot(e.pos, e.yaw, { dmg: 150, speed: 13, radius: 1.3, color: 0xb06cff, life: 2.6 }); audio.sfx('shoot'); return true; } },
   mQuake: { range: 6.5, cd: 6, // 鏡像的氣功震地
     start(e) { e.aim = e.pos.clone(); e.visual.play(...(e.def.incubus&&e.visual.actions?.finalQuake?['finalQuake',.85]:e.visual.actions?.hellQuake?['hellQuake',.9]:['skill3',.9])); fx.telegraph(e.aim,7.5,.8,0xb06cff,'impact'); },
-    update(e) { if (e.cast.t < 0.8) return false; boomAt(e.aim,7.5,0xb06cff); if (dist2d(hero.pos, e.aim) < 7.5) hurtHero(180); return true; } },
+    update(e) { if (e.cast.t < 0.8) return false; boomAt(e.aim,7.5,0xb06cff); if (dist2d(hero.pos, e.aim) < 7.5) hurtHero(180,{from:e.aim}); return true; } },
   guiltTalk: { cd: 5,          // 情勒：不扣血，但罪惡感會漲
-    start(e) { if(e.visual.actions?.hellTaunt)e.visual.play('hellTaunt',.7);else if(e.def.incubus&&e.visual.actions?.talk)e.visual.play('talk',.7); bossLine(e); if (hero.state !== 'transforming' && !game.final && !(guest()&&hero.guestBurstT>0)) { hero.guilt += 8; if (hero.guilt >= hero.guiltMax) guiltBurst(); } },
+    start(e) { if(e.visual.actions?.hellTaunt)e.visual.play('hellTaunt',.7);else if(e.visual.actions?.talk)e.visual.play('talk',.7); bossLine(e); if (hero.state !== 'transforming' && !game.final && !(guest()&&hero.guestBurstT>0)) { hero.guilt += 8; if (hero.guilt >= hero.guiltMax) guiltBurst(); } },
     update: (e) => e.cast.t > 0.7 },
   firePools: { cd: 9,          // 寫著難聽話的黑火
-    start(e) { if(e.visual.actions?.hellFire)e.visual.play('hellFire',.51); bossLine(e); for (let i = 0; i < 5; i++) { const a = rand(0, 6.28), r = i === 0 ? 0 : rand(2, 7); addHazard('fire', tmp.set(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r), 2.4, 0.9, 5); } },
+    start(e) { e.visual.play(e.visual.actions?.hellFire?'hellFire':'skill3',.51); bossLine(e); for (let i = 0; i < 5; i++) { const a = rand(0, 6.28), r = i === 0 ? 0 : rand(2, 7); addHazard('fire', tmp.set(hero.pos.x + Math.cos(a) * r, 0, hero.pos.z + Math.sin(a) * r), 2.4, 0.9, 5); } },
     update: (e) => e.cast.t > 0.5 },
   heal: { cd: 16, cond: (e) => e.hp < e.maxHp * 0.6, // 「會後再討論」：沒被打斷就回血
     start(e) { popup(e.pos, e.def.height + 0.5, '這個我們會後再討論！', 'shout',e.kind); e.cast.hp0 = e.hp; if(e.visual.actions?.officeHeal)e.visual.play('officeHeal',2.2); fx.telegraph(e.pos, 3, 2.2, 0x5fe07a); },
@@ -1884,7 +1891,7 @@ const MOVES = {
       if (t < 2.2) return false;
       e.y = 0; e.fly = false;
       boomAt(e.aim,4.8);
-      if (dist2d(hero.pos, e.aim) < 4.8) hurtHero(200);
+      if (dist2d(hero.pos, e.aim) < 4.8) hurtHero(200,{from:e.aim});
       e.stun = 2.2; // 落地後的空檔
       return true;
     } },
@@ -1899,14 +1906,15 @@ const MOVES = {
     update: (e) => e.cast.t > 0.6 },
   // 超惡夢波：魔王二型態的大招。蓄力後放出三道擴張的惡夢衝擊波；施放全程無敵，玩家要靠走位閃到場邊。
   nightmareWave: { cd: 8,
-    start(e) { bossLine(e); e.castInvuln = true; e.cast.wv = 0; audio.sfx('beam_start'); popup(e.pos, e.def.height + 0.9, '超惡夢波！', 'shout',e.kind); fx.telegraph(e.pos,7,.9,0x8a4fd6); e.visual.play(...(e.def.incubus&&e.visual.actions?.wave?['wave',2]:['attack',1.4])); game.shake = 0.4; },
+    start(e) { bossLine(e); e.castInvuln = true; e.cast.wv = 0; audio.sfx('beam_start'); popup(e.pos, e.def.height + 0.9, '超惡夢波！', 'shout',e.kind); fx.telegraph(e.pos,7,.9,0x8a4fd6); const gesture=['wave','ult','spreadCast','officeSummon','officeMeeting','copyCast','kabanSummon','skill3'].find(key=>e.visual.actions?.[key]);
+      e.visual.play(gesture || 'attack',2); game.shake = 0.4; },
     update(e) {
       const t = e.cast.t;
       if (t > 0.9 && e.cast.wv < 3 && t > 0.9 + e.cast.wv * 0.33) {
         const r = 7 + e.cast.wv * 4.5;
         fx.releaseWave(e.pos,r,0xb06cff,.65);
         if(e.cast.wv<2)fx.telegraph(e.pos,r+4.5,Math.max(.01,.9+(e.cast.wv+1)*.33-t),0x8a4fd6);
-        if (dist2d(hero.pos, e.pos) < r && hero.invuln <= 0 && hero.state !== 'transforming') { hurtHero(210); hero.invuln = Math.max(hero.invuln, 0.45); }
+        if (dist2d(hero.pos, e.pos) < r && hero.invuln <= 0 && hero.state !== 'transforming') { hurtHero(210,{from:e.pos}); hero.invuln = Math.max(hero.invuln, 0.45); }
         audio.sfx('beam_hit');
         e.cast.wv++;
       }
@@ -2001,7 +2009,11 @@ function updateEnemy(e, dt, attackers) {
   const tint=alive(e)&&e.guestHold>0?e.guestStatus:null;
   if(tint!==e.guestTint){e.visual.glow(!!tint,tint==='freeze'?0x7bdfff:0xffd751);e.guestTint=tint;}
   e.guestControlCooldown=Math.max(0,(e.guestControlCooldown||0)-dt);
-  if(alive(e)&&e.guestHold>0){e.guestHold=Math.max(0,e.guestHold-dt);e.visual.play('stun');e.visual.root.position.set(e.pos.x,e.y,e.pos.z);return;}
+  if(alive(e)&&e.guestHold>0){
+    e.guestHold=Math.max(0,e.guestHold-dt);
+    if (!e.cast && e.state!=='windup' && e.guestStatus!=='freeze') { e.visual.play('stun'); e.visual.update(dt); }
+    e.visual.root.position.set(e.pos.x,e.y,e.pos.z);return;
+  }
   e.t += dt;
   crowdVisual.animate(e,dt);
   const def = e.def;
@@ -2055,6 +2067,7 @@ function updateEnemy(e, dt, attackers) {
     speed *= 1 + e.fear / 6;
   }
 
+  const strideRate=speed/((ENEMIES[e.kind]?.speed || def.speed)*(def.boss ? 1 : e.size));
   if (def.boss) {
     if(def.incubus&&!game.awakened&&!e.shield&&e.hp<=e.maxHp*.6+2){startAwakening(e);return;}
     if (def.incubus && !game.final && !e.shield && e.hp <= e.maxHp * 0.1 + 2) startFinalPhase(e); // 剩一成血才進入走上前收尾（原本 3 成太早）
@@ -2079,7 +2092,7 @@ function updateEnemy(e, dt, attackers) {
       const go = maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d); // 迷宮裡繞路走
       e.pos.x += go.x * speed * dt;
       e.pos.z += go.z * speed * dt;
-      e.visual.play('run');
+      e.visual.playStride('run',strideRate);
     } else e.visual.play('idle');
     return;
   }
@@ -2104,14 +2117,15 @@ function updateEnemy(e, dt, attackers) {
       const go = want > 0 && maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
       e.pos.x += go.x * speed * want * dt;
       e.pos.z += go.z * speed * want * dt;
-      e.visual.play(want<0&&e.visual.actions?.backstep?'backstep':want?'run':'idle');
+      if (want) e.visual.playStride(want<0 && e.visual.actions?.backstep ? 'backstep' : 'run',strideRate);
+      else e.visual.play('idle');
     } else {
       // 近戰：還沒輪到出手的也一直往主角擠（被 separate() 推開 → 整團不停湧動，不會定在原地）
       const go = (maze && (!clearSight || d > def.reach)) ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
       const press = d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
       e.pos.x += go.x * speed * press * dt;
       e.pos.z += go.z * speed * press * dt;
-      e.visual.play('run');
+      e.visual.playStride('run',strideRate*press);
     }
   } else if (e.state === 'windup') {
     if (!e.struck && e.t >= def.windup) {
@@ -2144,7 +2158,7 @@ function updateHazards(dt) {
     const inside = dist2d(hero.pos, h.pos) < h.r;
     h.mesh.material.opacity = active ? 0.55 : 0.2 + 0.2 * Math.sin(h.t * 20);
     if (active && inside && game.phase === 'playing') {
-      if (h.type === 'fire') { h.tick -= dt; if (h.tick <= 0) { h.tick = 0.5; hurtHero(45); } }
+      if (h.type === 'fire') { h.tick -= dt; if (h.tick <= 0) { h.tick = 0.5; hurtHero(45,{from:h.pos}); } }
       else if (h.type === 'meeting') {
         hero.inMeeting = true;
         hero.courage = Math.max(0, hero.courage - 12 * dt);
@@ -2534,7 +2548,8 @@ function updateHero(dt) {
   const mv = input.move();
   const actions = input.takeActions();
   if (input.held.has('attack') && !actions.includes('attack')) actions.push('attack'); // 按住連打
-  const speed = stats().speed * (hero.slowT > 0 ? 0.55 : 1) * (hasDebuff('sleepy') ? 0.6 : 1); // 揹鍋、想睡時變慢
+  const baseSpeed=stats().speed;
+  const speed = baseSpeed * (hero.slowT > 0 ? 0.55 : 1) * (hasDebuff('sleepy') ? 0.6 : 1); // 揹鍋、想睡時變慢
   if (hasDebuff('confuse')) { mv.x = -mv.x; mv.y = -mv.y; } // 謠言：方向顛倒
   hero.movingT = mv.len > 0 ? 0 : hero.movingT + dt;
   const combo = heroCombo();
@@ -2570,7 +2585,7 @@ function updateHero(dt) {
     if (mv.len > 0) {
       moveHeroBy(mv.x * speed * dt, mv.y * speed * dt);
       hero.yaw = Math.atan2(mv.x, mv.y);
-      hero.visual.play('run');
+      hero.visual.playStride('run',speed/baseSpeed);
     } else {
       hero.visual.play('idle');
     }
@@ -2756,7 +2771,7 @@ function updateShots(dt) {
         if(s.pan)audio.sfx('pan_hit');
         if (s.pan && hero.form !== 'brave') { hero.slowT = 2.5; popup(hero.pos, 2.9, '（揹鍋）', 'guard'); }
         if (s.silence) hero.silenceT = s.silence;
-        hurtHero(s.dmg); s.life = 0;
+        hurtHero(s.dmg,{direction:s.vel}); s.life = 0;
       }
       // 我方的大招可以把敵方彈打掉
       for (const o of shots) if (!o.hostile && dist2d(o.mesh.position, s.mesh.position) < o.radius) s.life = 0;
@@ -3009,7 +3024,10 @@ function supportTarget(out) {
 function updateAngel(dt) {
   if (!angel.visual) return;
   angel.rescueT=Math.max(0,(angel.rescueT||0)-dt);
-  angel.pos.lerp(supportTarget(tmp), 1 - Math.exp(-4 * dt));
+  const target=supportTarget(tmp);
+  const followX=THREE.MathUtils.clamp((target.x-angel.pos.x)*.16,-.26,.26);
+  const followZ=THREE.MathUtils.clamp((target.z-angel.pos.z)*.14,-.21,.21);
+  angel.pos.lerp(target,1-Math.exp(-4*dt));
   const root=angel.visual.root, modelCompanion=angel.visual.kind==='angel'&&!!angel.visual.actions?.idle;
   const facing=Math.atan2(hero.pos.x-angel.pos.x,hero.pos.z-angel.pos.z);
   if(modelCompanion){
@@ -3017,12 +3035,12 @@ function updateAngel(dt) {
     angel.hoverClock=((angel.hoverClock||0)+dt)%(Math.PI*20);
     const hover=Math.sin(angel.hoverClock*4.3), bank=Math.cos(angel.hoverClock*3.8);
     root.position.set(angel.pos.x,1.5+hover*.10+(angel.rescueT>0?.07:0),angel.pos.z);
-    root.rotation.set(bank*.055,facing*.40,hover*.085);
+    root.rotation.set(bank*.055+followZ,facing*.40,hover*.085-followX);
   } else if(guest()&&angel.visual.actions?.idle){
     angel.hoverClock=((angel.hoverClock||0)+dt)%(Math.PI*20);
     const k=Math.sin(angel.hoverClock*4.1);
     root.position.set(angel.pos.x,2.05+k*.12,angel.pos.z);
-    root.rotation.set(k*.055,facing*.42,k*.08);
+    root.rotation.set(k*.055+followZ,facing*.42,k*.08-followX);
   } else {
     root.position.set(angel.pos.x,guest()?2.1+Math.sin(game.time*4)*.15:1.5,angel.pos.z);
     root.rotation.y=facing;
@@ -3285,7 +3303,7 @@ async function boot() {
   await stageArtReady;
   async function loadManifest(){
   try {
-    const url = new URLSearchParams(location.search).get('manifest') || 'assets/manifest.json?v=20261127clearbanter';
+    const url = new URLSearchParams(location.search).get('manifest') || 'assets/manifest.json?v=20261208roster';
     return await (await fetch(url)).json();
   } catch (err) {
     console.warn('[manifest] 讀取失敗，全部使用佔位素材', err);

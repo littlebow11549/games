@@ -1,3 +1,5 @@
+import {layerActorMotion} from './actor-motion.js?v=20261208roster';
+
 // Contact fractions of the shipped enemy clips. Props stay in their original hand.
 const alternateContacts = {
   ganqiao: 2 / 3, ganqiao_mid: 2 / 3, folaidi: .7 / .95,
@@ -46,10 +48,10 @@ const deliveries = {
   ],
 };
 
-export function combatClip(T, model, source, kind, state, alternate = false) {
+export function combatClip(T, model, source, kind, state, alternate = false, facing=0) {
   const reaction = state === 'hit' || state === 'stun';
   const stride = state === 'run' || state === 'backstep';
-  if (!reaction && !stride && !combatState.test(state)) return source;
+  if (!reaction && !stride && !combatState.test(state)) return layerActorMotion(T,model,source,kind,state,facing);
   const hit = alternateContacts[kind];
   const delivery = state==='attack' && deliveries[kind]?.[alternate ? 1 : 0];
   const input = new Map(source.tracks.map(track => [track.name,track]));
@@ -95,5 +97,6 @@ export function combatClip(T, model, source, kind, state, alternate = false) {
     }
     return new T.QuaternionKeyframeTrack(track.name, sorted, values, track.getInterpolation());
   });
-  return new T.AnimationClip(source.name + (alternate ? '|sweep' : '|accent'), source.duration, tracks);
+  const clip=new T.AnimationClip(source.name + (alternate ? '|sweep' : '|accent'),source.duration,tracks);
+  return layerActorMotion(T,model,clip,kind,state,facing);
 }
