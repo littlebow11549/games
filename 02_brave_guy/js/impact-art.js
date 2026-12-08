@@ -126,33 +126,40 @@ function fistImpact(c,k,p){
  const reach=ease(k), powered=p!==profiles.jab, fade=1-k*k;
  // Hold contact briefly, then open the centre so the recoil stays visible.
  const core=(1-Math.max(0,(k-.14)/.86))**2;
- const flash=[[-22,1],[-10,-7],[-18,-23],[0,-12],[12,-34],[13,-12],[43,-19],[23,-3],[56,3],[20,10],[27,25],[7,15],[-1,34],[-6,13],[-20,16],[-13,6]];
- c.save();c.scale(core+.12,core+.12);
- fill(c,flash,rgba(p.ink,fade));
- c.scale(.82,.82);fill(c,flash,rgba(p.rgb,fade));c.scale(.65,.65);fill(c,flash,rgba(p.core,fade));
- c.restore();
+ glow(c,0,0,21+6*core,10+4*core,p,.60*core);
  const shard=(x,y,angle,length,width)=>{
   c.save();c.translate(x,y);c.rotate(angle);
-  const shape=(l,w)=>[[-l*.28,0],[-l*.03,-w],[l,0],[l*.14,w*.57]];
-  fill(c,shape(length,width),rgba(p.ink,fade*.94));
-  fill(c,shape(length*.84,width*.68),rgba(p.rgb,fade));
-  fill(c,shape(length*.57,width*.32),rgba(p.core,fade));c.restore();
+  const pigment=c.createLinearGradient(-length*.76,0,length*.46,0);
+  pigment.addColorStop(0,rgba(p.rgb,0));pigment.addColorStop(.37,rgba(p.ink,fade*.57));
+  pigment.addColorStop(.72,rgba(p.rgb,fade));pigment.addColorStop(1,rgba(p.rim,fade*.64));
+  c.beginPath();c.moveTo(-length*.76,width*.12);c.quadraticCurveTo(-length*.08,-width,length*.46,-width*.1);
+  c.quadraticCurveTo(length*.13,width*.50,-length*.76,width*.12);c.fillStyle=pigment;c.fill();c.restore();
  };
- shard(0,0,0,23*core+5,12*core+1);
+ shard(0,0,-.09,26*core+3,6*core+1);
  const angles=powered?[-.96,-.44,-.12,.40,.79]:[-.69,-.13,.56];
  for(const [i,angle] of angles.entries()){
   const length=(i%2?29:43)*(1-k*.69),dist=7+reach*(i%2?51:66);
   shard(Math.cos(angle)*dist,Math.sin(angle)*dist,angle,length,(i%2?8:11)*(1-k*.72));
  }
  if(p===profiles.power){
-  crescent(c,8+reach*14,0,19+reach*31,21+reach*39,-1.25,1.17,5.8*fade,p,fade);
-  crescent(c,6+reach*6,0,15+reach*25,16+reach*29,-.89,.23,2.1*fade,p,fade);
+  crescent(c,8+reach*14,0,19+reach*31,21+reach*39,-1.25,1.17,2.9*fade,p,fade);
+  crescent(c,6+reach*6,0,15+reach*25,16+reach*29,-.89,.23,1.2*fade,p,fade);
  }else if(p===profiles.shadowPunch){
   for(const sign of [-1,1]){
    const x=12+reach*34,y=sign*(11+reach*22);
-   const points=[[x-16,y],[x+4,y-sign*6],[x-1,y+sign*4],[x+21,y-sign*3],[x-7,y+sign*12],[x-3,y+sign*3]];
-   fill(c,points,rgba(p.ink,fade));shard(x,y,-sign*.33,19,3.5*fade);
+   shard(x-8,y+sign*4,-sign*.69,30,3.6*fade);
+   shard(x+8,y-sign*3,sign*.13,19,2.4*fade);
   }
+ }
+}
+function contactGlint(c,k,p){
+ const open=ease(k),fade=(1-k)**1.2;
+ glow(c,0,0,32*(1-k)+1,17*(1-k)+1,p,.75*fade);
+ const angles=p===profiles.jab?[-.58,.24]:[-.87,-.23,.38,.96];
+ for(const [i,a] of angles.entries()){
+  const distance=(19+i*12)*open,x=Math.cos(a)*distance,y=Math.sin(a)*distance;
+  spark(c,x,y,a,8+26*(1-k),1.8+fade*2,p,fade);
+  if(k>.18)glow(c,x+6,y,3.7,2.3,p,fade*.8);
  }
 }
 function light(c,k,p){
@@ -165,11 +172,12 @@ function light(c,k,p){
  }
 }
 
-export function impactFrames(kind,source=null){
+export function impactFrames(kind,source=null,glint=false){
  const anchor=kind==='heavy'&&source?.width&&source?.height?source:null;
- const prior=cache.get(kind);if(prior?.anchor===anchor)return prior.frames;
+ const key=glint?kind+'/light':kind;
+ const prior=cache.get(key);if(prior?.anchor===anchor)return prior.frames;
  const p=impactProfile(kind),cv=document.createElement('canvas');cv.width=N*4;cv.height=N*2;
- const c=cv.getContext('2d'),paint={light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:fistImpact}[kind]||light;
+ const c=cv.getContext('2d'),paint=glint?contactGlint:({light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:fistImpact}[kind]||light);
  for(let i=0;i<8;i++){
    const x=i%4*N,y=Math.floor(i/4)*N;
    c.save();c.beginPath();c.rect(x+2,y+2,N-4,N-4);c.clip();
@@ -186,5 +194,5 @@ export function impactFrames(kind,source=null){
  });
  // If the reference arrived after the fallback was already used, those active sprites
  // finish with their old atlas; keep only that one small fallback alive for their lifetime.
- base.dispose();cache.set(kind,{anchor,frames});return frames;
+ base.dispose();cache.set(key,{anchor,frames});return frames;
 }

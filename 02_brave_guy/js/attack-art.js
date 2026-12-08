@@ -137,6 +137,33 @@ export function outwardWave(p,r,color){
  `,1,impactWaveShape.edge),.19);
  m.name='Attack | faceted pressure wave';return m;
 }
+export function fanWake(pos,radius,color){
+ const mat=material(color,radial+`
+   float advance=1.-pow(1.-phase,2.);
+   float turn=ang-advance*.62;
+   float rim=r-mix(.11,.96,advance)-.028*sin(3.*turn+.4);
+   float arcs=smoothstep(-.58,.30,cos(3.*turn));
+   float echo=ink(rim+.086+.034*sin(2.*turn),.009)*smoothstep(-.45,.60,sin(2.*turn));
+   float glint=ink(rim,.011)*arcs;
+   float wash=exp(-abs(rim+.023)*32.)*arcs;
+   vec3 rgb=mix(vec3(.13,.42,.39),vec3(1.,.94,.72),glint+.30*echo);
+   float a=(.66*wash+.84*glint+.58*echo)*(1.-smoothstep(.64,1.,phase));
+ `);
+ return ground(pos,radius*2,mat,.13);
+}
+export function fanWind(color){
+ return material(color,`
+   float u=art.x, v=art.y;
+   float head=min(1.15,.18+phase*2.1),tail=max(-.12,(phase-.26)*1.32);
+   float sweep=smoothstep(tail,tail+.15,u)*(1.-smoothstep(head-.13,head,u));
+   float curl=sin(6.3*u-4.*phase)*.13+sin(12.*u+phase)*.044;
+   float spine=v-(.56+curl);
+   float thread=ink(spine,.018)+.51*ink(spine-.19+.10*sin(5.*u),.012);
+   float silk=exp(-abs(spine)*17.)*.52;
+   vec3 rgb=mix(mix(vec3(.23,.47,.40),tone,.56),vec3(1.,.98,.81),clamp(thread,0.,1.));
+   float a=sweep*(thread*.83+silk)*(1.-smoothstep(.78,1.,phase));
+ `);
+}
 export function sweepInk(color,dir){
  return material(color,`
    float u=mirror>0.?art.x:1.-art.x;

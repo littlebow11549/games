@@ -25,3 +25,13 @@
 - [拳擊接觸特效](../../02_brave_guy/js/impact-art.js) 延長最初的接觸亮點，再讓中心退開。勇氣超人用雙層壓力弧，惡夢超人用上下分岔的裂光。傷害與受擊觸發點沿用原本的戰鬥流程。
 - Chrome 在正常鏡頭逐一檢查 31 種角色與型態的 137 個特效狀態，涵蓋 23 種圖形。檢查項目含播放時刻、可見面片、圖格及實際非透明筆畫。另外在第一關以 J 鍵觸發惡夢超人連拳，確認怪物扣血並出現接觸火花。全套 202 項自動測試通過。本次未量測實體手機幀率。
 - 六組新舊對照檔名為 `brave-guy-inkshape-comparison.mp4`，左右取相同鏡位、相同區域，每秒 30 格，各組重播一次。惡夢超人實戰片段為 `brave-guy-inkshape-live-hit.webp`。兩者隨對話交付，正式站發布紀錄以本次提交的 Pages 工作流程為準。
+
+## 透明光效、扇風與龍息
+
+版本 `20261208filament`，對照基準 `686bcf6`。此次調整處理淺色地面上的厚描邊、同一火形連續重複，以及亮光掩蓋受擊動作三個問題。
+
+- 製作參考採用角色動作與出招方向優先、熱點集中、尾跡逐漸收窄的做法。濾色層按來源透明度衰減。[Riot Games 特效教材](https://www.riotgames.com/en/artedu/visual-effects) · [Three.js VFX 技能的幾何與動態說明](https://github.com/majidmanzarpour/threejs-game-skills/blob/main/skills/threejs-aaa-vfx-builder/references/vfx-geometry-and-motion.md) · [W3C Screen 混色公式](https://www.w3.org/TR/compositing-1/#blendingscreen)
+- [角色發光材質與飛行火流](../../02_brave_guy/js/energy-art.js) 使用半透明本色及獨立 Screen 亮絲。火焰、風、裂光、彗尾、聲波、吼聲、光環與蝕環以十二格分層繪製。每格為 128 × 128，四欄三列，依圖形和配色共用。其他紙片、金屬等物件保留本色並減薄描邊。所有色層與幾何由程式產生。
+- 幹譙龍保留 12 次傷害判定，發射時間、方向、速度、沉默和碰撞半徑沿用原數值。飛行材質順各彈的實際方向展開，共用平面幾何，兩層分別繪製熱流和光芯。錢大姐扇風在地面擴散成斷續的弧帶，預警仍使用原有半徑。拳擊命中時的主色及亮點分層播放，群戰依現有密集條件省略額外的接觸亮層。[戰鬥事件](../../02_brave_guy/js/main.js) · [扇風](../../02_brave_guy/js/attack-art.js) · [命中繪製](../../02_brave_guy/js/impact-art.js)
+- 專案內 Three.js 的 Sprite 片段程式沒有預乘最後輸出的顏色，已在濾色材質補上。用 [WebGL 像素驗證](../../02_brave_guy/tools/qa/screen-blend.cjs) 在亮、暗兩種底色測試四級透明度。8 組讀回值符合公式。另以兩種底色驗過八種光效在出招時都有可辨識的本色和留白。
+- `node --test 02_brave_guy/tools/*.test.mjs` 共 202 項通過。1-1 實際觸發龍息與扇風，3-0 辦公室用鍵盤連拳命中怪物。正常鏡頭每秒錄 30 格，同一招重播一次。對照影片 `brave-guy-lightflow-gameplay.mp4` 隨對話交付。測試使用桌面 Chrome 軟體 WebGL，實體手機幀率尚未量測。發布狀態以本提交的 Pages 部署紀錄為準。

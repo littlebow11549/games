@@ -53,13 +53,14 @@ import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
-import { createVisual, loadModel } from './visuals.js?v=20261208inkshape';
+import { createVisual, loadModel } from './visuals.js?v=20261208filament';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
-import {beamInk,kiOrb} from './attack-art.js?v=20261208kiorb';
-import { Fx } from './fx.js?v=20261208inkshape';
+import {beamInk,kiOrb} from './attack-art.js?v=20261208filament';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261208filament';
+import { Fx } from './fx.js?v=20261208filament';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
@@ -1762,17 +1763,17 @@ function boomAt(pos, r, color=0xff9b50) {
   if(!reducedBattleMotion.matches)fx.burst(pos,color,10,7,.34,.18);
   game.shake = Math.max(game.shake, 0.6);
 }
-function disposeShot(mesh){if(mesh.isSprite){disposeProjectileMaterial(mesh.material);mesh.removeFromParent();}else disposeOwned(mesh);}
+function disposeShot(mesh){if(mesh.name==='Dragon breath')disposeBreath(mesh);else if(mesh.isSprite){disposeProjectileMaterial(mesh.material);mesh.removeFromParent();}else disposeOwned(mesh);}
 function hostileShot(from, yaw, o = {}) {
   if(o.pan)audio.sfx('pan_fly');
   const r = o.radius || 0.3;
-  const mesh = o.pan ? buildJiamangPan(THREE,r*.95) : o.pua !== undefined ? createPuaProjectile(o.pua) : new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: o.color || 0xff5a4f }));
+  const mesh = o.breath !== undefined ? breathShot(r,yaw,o.breath) : o.pan ? buildJiamangPan(THREE,r*.95) : o.pua !== undefined ? createPuaProjectile(o.pua) : new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: o.color || 0xff5a4f }));
   mesh.position.set(from.x, 1.2, from.z);
   if(o.pan){mesh.rotation.x=.23;mesh.rotation.y=yaw;}
   scene.add(mesh);
   const vel=forward(yaw).multiplyScalar(o.speed||11);
   shots.push({ mesh, vel, life: o.life || 2.4, radius: r + 0.3, dmg: o.dmg || 80, hostile: true, owner:o.owner, pan: o.pan, silence: o.silence });
-  if(o.pua===undefined)fx.projectileWake(mesh,vel,Math.max(r,.38),o.pan?0xffae67:(o.color||0xff5a4f));
+  if(o.pua===undefined&&o.breath===undefined)fx.projectileWake(mesh,vel,Math.max(r,.38),o.pan?0xffae67:(o.color||0xff5a4f));
 }
 function addHazard(type, pos, r, warn, life) {
   const color = { fire: 0x9b3bd6, meeting: 0x8a8f96, pie: 0xffd98a }[type];
@@ -1815,8 +1816,8 @@ const MOVES = {
     update(e, dt, d) {
       if (e.cast.t < 0.6) return false;
       audio.sfx('fan');
-      fx.slash(e.pos,e.yaw,7.5,2.4,0xffcf66,1,1.2);
-      fx.releaseWave(e.pos,7.5,0xffcf66,.35);
+      fx.slash(e.pos,e.yaw,7.5,2.4,0xffcf66,1,1.2,true);
+      fx.releaseWave(e.pos,7.5,0xffcf66,.43,true);
       if (d < 7.5 && hero.invuln <= 0) { hurtHero(70,{from:e.pos}); knockHero(e.pos, 22); }
       return true;
     } },
@@ -1872,8 +1873,8 @@ const MOVES = {
     update(e) {
       const t = e.cast.t;
       while (e.cast.n < 12 && t >= 0.5 + e.cast.n * 0.1) {
-        if(e.cast.n===0)fx.burst(e.pos,0xafd6ff,9,8,1.1,.21);
-        hostileShot(e.pos, e.cast.yaw0 - 0.6 + e.cast.n * 0.11, { dmg: 70, speed: 13, radius: 0.5, color: 0x9cc7f0, silence: 2 });
+        if(e.cast.n===0)fx.burst(e.pos,0xffc877,5,5,1.1,.10);
+        hostileShot(e.pos, e.cast.yaw0 - 0.6 + e.cast.n * 0.11, { dmg: 70, speed: 13, radius: 0.5, breath: e.cast.n, silence: 2 });
         e.cast.n++;
       }
       return t >= 1.9;
@@ -2763,6 +2764,7 @@ function updateShots(dt) {
     if(s.owner&&(!alive(s.owner)||s.owner.shield||s.owner.untouchable)){s.life=0;continue;}
     s.mesh.position.addScaledVector(s.vel, dt);
     if(s.pan)s.mesh.rotation.y+=dt*13;
+    if(s.mesh.name==='Dragon breath')advanceBreath(s.mesh,dt,reducedBattleMotion.matches);
     const {x,z}=s.mesh.position, bounds=maze?.startAtSpawn&&maze.bounds;
     const out=bounds
       ?x<bounds.minX-3||x>bounds.maxX+3||z<bounds.minZ-3||z>bounds.maxZ+3
