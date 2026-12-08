@@ -16,12 +16,12 @@ let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
   if (id==='1-1' && illustrated) {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261208depth');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261208terrain');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208seats');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208terrain');
     illustration={id,pack:await prepareIllustration(id)};
     return illustration.pack;
   }
@@ -31,13 +31,13 @@ async function prepareCampaignScene(id){
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
 if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261203walk4').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
 if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261203dreamref2').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261203maze').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261204routes').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
+const stageArtReady=import('./stage-art/catalog.js?v=20261208terrain').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
 import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261127burstframe';
 import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261120assets';
 import { angelText } from './angel-language.js?v=20261120assets';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261208roster';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261208terrain';
 import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261120assets';
-import { createGuestCombat } from './guest-combat.js?v=20261204scenes';
+import { createGuestCombat } from './guest-combat.js?v=20261208terrain';
 import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261127cleancues';
 import { makeBurstAura } from './burst-aura.js?v=20261202radiance';
 import { findDeadEnds } from './dead-ends.js?v=20261203deadend';
@@ -374,9 +374,12 @@ let hallArt = null;
 let hallFx = null;
 let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
-function clampArena(p, margin = 0) {
-  if (maze) maze.collide(p, Math.max(0.3, margin));
-  if (!game.walkTest) hallArt?.progress?.clamp(p, Math.max(0.3, margin)); // painted maps: red gates until the room's wave is cleared
+const heroFloorAnchor = new THREE.Vector3();
+function clampArena(p, margin = 0, from) {
+  const body = Math.max(0.3, margin);
+  if (from && maze?.constrainMove) maze.constrainMove(p, from, body);
+  else if (maze) maze.collide(p, body);
+  if (!game.walkTest) hallArt?.progress?.clamp(p, body); // painted maps: red gates until the room's wave is cleared
   const r = Math.hypot(p.x, p.z), max = (maze?.arenaRadius ?? ARENA_RADIUS) - margin;
   if (r > max) { p.x *= max / r; p.z *= max / r; }
 }
@@ -388,8 +391,9 @@ function moveHeroBy(dx, dz) {
   const steps = Math.max(1, Math.ceil(dist / 0.35));
   const sx = dx / steps, sz = dz / steps;
   for (let i = 0; i < steps; i++) {
+    heroFloorAnchor.copy(hero.pos);
     hero.pos.x += sx; hero.pos.z += sz;
-    clampArena(hero.pos, HERO.radius);
+    clampArena(hero.pos, HERO.radius, heroFloorAnchor);
   }
 }
 // 每張地圖的迷宮長相：格數越多路越窄，open 越小越像迷宮
@@ -1230,7 +1234,7 @@ function spawnEnemy(kind, at, delay = 0) {
   let hpMult = game.rules.enemyHpMult || 1;
   if (game.rules.enemyHpMultWave0 && game.wave <= 0) hpMult = game.rules.enemyHpMultWave0;
   const maxHp = def.boss ? def.hp : Math.round(def.hp * hpMult);
-  const e = { kind, def, visual, pos, y: 0, vy: 0, yaw: 0, hp: maxHp, maxHp, state: 'spawn', t: -delay, vel: new THREE.Vector3(), bar,
+  const e = { kind, def, visual, pos, floorAnchor: pos.clone(), y: 0, vy: 0, yaw: 0, hp: maxHp, maxHp, state: 'spawn', t: -delay, vel: new THREE.Vector3(), bar,
     cool: rand(0.6, 2.5), stun: 0, struck: false, shown: false, cds: {}, cast: null, haste: 0, fear: 0, fly: false, lineT: 0,
     shield: !!def.incubus, broken: new Set(), phase: 0, size };
   enemies.push(e);
@@ -1787,7 +1791,7 @@ function addHazard(type, pos, r, warn, life) {
 
 // 守關者的招式庫。start 在出招瞬間呼叫；update 每幀呼叫，回傳 true 表示這招結束。
 // range／minRange 是與主角距離的條件，cd 是這招的冷卻。
-const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,arenaCenter:()=>maze?.startAtSpawn&&maze.boss,hurt:(n,from)=>hurtHero(n,{from}),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:pos=>clampArena(pos,1)});
+const nightmareBossSkills=createNightmareBossSkills({scene,hero,fx,arena:ARENA_RADIUS,arenaCenter:()=>maze?.startAtSpawn&&maze.boss,hurt:(n,from)=>hurtHero(n,{from}),shot:hostileShot,say:(e,text)=>popup(e.pos,bossArtHeight(e)+.5,text,'shout',e.kind),announce:(e,action)=>showSkillCastName(action,'',e,'nightmare',bossArtHeight(e)+.9+(e.y||0)),clamp:(pos,from,radius=1)=>clampArena(pos,radius,from)});
 const MOVES = {
  ...nightmareBossSkills.moves,
   slam: { range: 5, cd: 3,
@@ -1802,6 +1806,7 @@ const MOVES = {
         if(first){e.cast.burstArt=true;fx.releaseWave(e.pos,2.4,0xff8f48,.3);}
         const prev=e.pos.clone();
         e.pos.addScaledVector(e.chargeDir, 15 * dt);
+        clampArena(e.pos,e.def.radius,prev);
         if(first||Math.floor(t*14)!==Math.floor((t-dt)*14))fx.trail(prev,e.pos,e.def.radius*2+1,0xffbd69,.22);
         e.yaw = Math.atan2(e.chargeDir.x, e.chargeDir.z);
         if (!e.struck && d < e.def.radius + 1.2) { e.struck = true; hurtHero(150,{from:e.pos}); knockHero(e.pos, 10); }
@@ -1839,6 +1844,7 @@ const MOVES = {
       if (t > 0.5 && t < 0.72) {
         const prev=e.pos.clone();
         e.pos.addScaledVector(e.chargeDir, (11 / 0.22) * dt);
+        clampArena(e.pos,e.def.radius,prev);
         fx.trail(prev,e.pos,2.6,0xc283ff,.22);
         if (!e.struck && d < 2.2) { e.struck = true; hurtHero(140,{from:e.pos}); knockHero(e.pos, 8); }
       }
@@ -2047,7 +2053,8 @@ function updateEnemy(e, dt, attackers) {
     e.y = Math.max(0, e.y + e.vy * dt);
     if (e.y === 0) { e.vy = 0; if (alive(e)&&!e.crowdDrawOmit) fx.ring(e.pos, 0.2, 1.4, 0xffffff, 0.2); }
   }
-  clampArena(e.pos, def.radius);guestCombat.repelEnemy(e);
+  clampArena(e.pos, def.radius, e.floorAnchor);guestCombat.repelEnemy(e);
+  e.floorAnchor.copy(e.pos);
   e.visual.root.position.set(e.pos.x, e.y, e.pos.z);
   const tumble=e.y>0 && !e.fly ? e.t*9 : 0;
   e.visual.root.rotation.set(e.tumbleAxis ? 0 : tumble, e.yaw, 0);
@@ -2961,11 +2968,19 @@ function update(dt) {
   updateDebuffs(dt);
   const attackers = { melee: 0, ranged: 0 };
   for (const e of enemies) if (e.state === 'windup' && !e.def.boss) { if (e.def.ranged) attackers.ranged++; else attackers.melee++; }
-  for (const e of enemies){updateEnemy(e, dt, attackers);if(game.phase!=='playing'&&game.phase!=='ending')return;}
+  for (const e of enemies) {
+    e.floorAnchor.copy(e.pos);
+    updateEnemy(e, dt, attackers);
+    if(game.phase!=='playing'&&game.phase!=='ending')return;
+    clampArena(e.pos,e.def.radius,e.floorAnchor);
+    e.floorAnchor.copy(e.pos);
+  }
   enemies = enemies.filter((e) => !e.gone);
+  heroFloorAnchor.copy(hero.pos);
   separate();
+  clampArena(hero.pos,HERO.radius,heroFloorAnchor);
   // Movement and separation must finish before rendering either enemy or lock marker.
-  for (const e of enemies) { clampArena(e.pos, e.def.radius);guestCombat.repelEnemy(e); e.visual.root.position.set(e.pos.x, e.y, e.pos.z); }
+  for (const e of enemies) { clampArena(e.pos, e.def.radius,e.floorAnchor);guestCombat.repelEnemy(e); e.visual.root.position.set(e.pos.x, e.y, e.pos.z); }
   updateShots(dt);
   updateHazards(dt);
   updateAmbush(dt);

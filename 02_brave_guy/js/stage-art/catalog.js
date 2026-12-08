@@ -1,5 +1,5 @@
 export {STORY_DESIGN} from './story-stage-design.js';
-export {makeStoryMaze} from './story-maze-engine.js?v=20261204campusmap';
+export {makeStoryMaze} from './story-maze-engine.js?v=20261208terrain';
 export {makeSunnyMaze} from './sunny-maze.js';
 export {paintCampusRadar} from './campus-radar.js?v=20261204routes';
 export {applyStageGrade} from './stage-atmosphere.js?v=20261127artdirection';

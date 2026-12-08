@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeStoryMaze} from '../js/stage-art/story-maze-engine.js';
+import {campusLayout,mapPoint} from '../js/stage-art/campus-route-layout.js';
 import {navigation,encounters} from '../js/stage-art/illustrated-route.js';
 
 const root=new URL('../assets/runtime/stage-art/routes/',import.meta.url);
@@ -62,5 +63,34 @@ test('the hero cannot enter seats and can still use the adjacent aisles',()=>{
     const point=([x,y])=>({x:(x/100-.5)*m.width,z:(y/100-.5)*m.depth});
     for(const seat of seats)assert.ok(boundary.blocked(point(seat),.5),id+' seat '+seat);
     assert.ok(boundary.lineClear(point(aisle[0]),point(aisle[1]),.5),id+' aisle');
+  }
+});
+
+
+test('painted obstacles stop a player but their adjacent paths stay open in all sixteen stages',()=>{
+  // Footprints and open paving sampled independently from the stitched artwork (percent).
+  const sites = [
+    ['1-0','west bed',[15,74],[25,74]], ['1-1','campus garden',[50,62],[28,62]],
+    ['1-2','west hoop base',[20,22],[24,22]], ['1-3','flag dais and curved walk',[62.5,45.3],[48.1,67.7]],
+    ['1-4','maple planter',[40,66],[35,66]], ['2-1','roots and crystals',[67,36],[60,36]],
+    ['2-2','cherry planter',[32,59.3],[40.5,59.3]], ['3-0','manager desk',[50,22],[50,28]],
+    ['3-1','punch clock',[51,16],[68,20]], ['3-2','closed office door',[66.9,34.4],[59,35]],
+    ['3-3','west conference table',[32,38],[23,38]], ['3-4','server cabinet',[16,36],[28,40.5]],
+    ['3-5','flower bed and pergola walk',[50,60],[16,61]], ['3-6','display case',[73,39],[62,39]],
+    ['3-7','closed elevator',[49.9,88.2],[50,77]], ['4-1','crystal plinth',[50,71.6],[54,71.6]],
+  ];
+  for(const [id,label,solid,open] of sites){
+    let boundary,world;
+    if(id==='1-1'){
+      boundary=campusLayout().boundary;
+      world=([x,y])=>mapPoint(x*1122/100,y*1402/100);
+    }else{
+      const dir=new URL(id+'/',root);
+      const m=JSON.parse(readFileSync(new URL('scene.json',dir)));
+      boundary=navigation(m,readFileSync(new URL('walk.bin',dir))).boundary;
+      world=([x,y])=>({x:(x/100-.5)*m.width,z:(y/100-.5)*m.depth});
+    }
+    assert.ok(boundary.blocked(world(solid),.5),id+' '+label+' footprint');
+    assert.ok(!boundary.blocked(world(open),.5),id+' '+label+' adjoining floor');
   }
 });

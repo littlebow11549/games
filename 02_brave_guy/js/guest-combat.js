@@ -85,7 +85,7 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
   let best=null,score=Infinity;
   for(let i=0;i<25;i++){
    const offset=i===0?0:Math.ceil(i/2)*Math.PI/12*(i%2?1:-1),a=angle+offset;
-   const candidate=hero.pos.clone().add(new THREE.Vector3(Math.sin(a)*(radius+.02),0,Math.cos(a)*(radius+.02)));constrain(candidate,e.def.radius);
+   const candidate=hero.pos.clone().add(new THREE.Vector3(Math.sin(a)*(radius+.02),0,Math.cos(a)*(radius+.02)));constrain(candidate,e.def.radius,e.pos);
    if(Math.hypot(candidate.x-hero.pos.x,candidate.z-hero.pos.z)<radius-.001)continue;
    const cost=candidate.distanceToSquared(e.pos);if(cost<score){best=candidate;score=cost;}if(i===0)break;
   }
@@ -112,7 +112,7 @@ export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,are
     c.barrier.position.copy(hero.pos);c.barrier.rotation.y+=elapsed*.6;
     c.age+=elapsed;while(c.next<c.points.length&&c.age>=.3+c.next*.15){const p=c.points[c.next++];area(p,3.2,1.9,'skill3',1.8,0xffe88a);ice(p,'barrier-pop');audio.sfx('boom');}
    }else if(c.kind==='vortex'){
-    for(const e of targets()){if(e.untouchable||e.castInvuln)continue;e.guestPullT=.3;const pull=c.pos.clone().sub(e.pos);pull.y=0;const d=pull.length();if(d>.8){pull.multiplyScalar(Math.min(d-.8,elapsed*(e.def.boss?9:22))/d);e.pos.add(pull);}}
+    for(const e of targets()){if(e.untouchable||e.castInvuln)continue;e.guestPullT=.3;const pull=c.pos.clone().sub(e.pos);pull.y=0;const d=pull.length();if(d>.8){pull.multiplyScalar(Math.min(d-.8,elapsed*(e.def.boss?9:22))/d);const before=e.pos.clone();e.pos.add(pull);constrain(e.pos,e.def.radius,before);}}
     if(c.tick<=0){c.tick=.22;area(c.pos,arena*2,.65,'ult');}
     if(c.life<=0){area(c.pos,arena*2,6,'ult');ice(c.pos,'finish');audio.sfx('boom');}
    }else if(c.kind==='arsenal'){c.arsenal.update(elapsed);

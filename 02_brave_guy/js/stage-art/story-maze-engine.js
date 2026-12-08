@@ -186,6 +186,28 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
     return true;
   }
 
+  // Movement must stay on the same side of an obstacle. nearestWalkable is for placement.
+  function constrainMove(p, from, radius) {
+    if ((p.x === from.x && p.z === from.z) || blocked(from, radius)) {
+      collide(p, radius);
+      return;
+    }
+    if (lineClear(from, p, radius)) return;
+    const targetX = p.x, targetZ = p.z;
+    let low = 0, high = 1;
+    for (let i = 0; i < 10; i++) {
+      const t = (low + high) / 2;
+      p.x = from.x + (targetX - from.x) * t;
+      p.z = from.z + (targetZ - from.z) * t;
+      if (lineClear(from, p, radius)) low = t;
+      else high = t;
+    }
+    p.x = from.x + (targetX - from.x) * low;
+    p.z = from.z + (targetZ - from.z) * low;
+    if (lineClear(p, point(targetX, p.z), radius)) p.x = targetX;
+    if (lineClear(p, point(p.x, targetZ), radius)) p.z = targetZ;
+  }
+
   const fields = new Map();
   const FINE = CELL < 3, SIGHT = 9; // fine (painted) grids limit sight tests to nearby nodes
   const FLOW_STEP = FINE ? CELL / 2 : 1 / 3; // fine maps rebuild their field per half cell
@@ -269,7 +291,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
   }
 
   return {
-    group, walls, collide, blocked, lineClear, steer, updateFlow, dispose,
+    group, walls, collide, constrainMove, blocked, lineClear, steer, updateFlow, dispose,
     cell: CELL, n: ROWS.length, walkCells, bounds, start, exit, boss, courtyard: point(0, 0),
     nearestWalkable, rows: ROWS.slice(),
   };

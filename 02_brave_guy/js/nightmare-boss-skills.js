@@ -44,7 +44,7 @@ export function createNightmareBossSkills({scene,hero,fx,hurt,shot,say,announce,
     }
     return e.cast.t>=1.85;
    }},
-  nDash:{cd:4,minRange:3,start(e,dx,dz,d){cast(e,'skill1');e.chargeDir=new THREE.Vector3(dx,0,dz).normalize();e.struck=false;e.dashInkOrigin=null;e.dashInkT=.8;const side=new THREE.Vector3(e.chargeDir.z,0,-e.chargeDir.x);for(let k=-1;k<=1;k++){const a=e.pos.clone().addScaledVector(side,k*3.4);dashWarning(a,a.clone().addScaledVector(e.chargeDir,15.75));}},update(e,dt){const t=e.cast.t;const travel=Math.max(0,Math.min(t,1.15)-Math.max(t-dt,.8));if(travel){const a=e.pos.clone();e.pos.addScaledVector(e.chargeDir,45*travel);clamp(e.pos);const side=new THREE.Vector3(e.chargeDir.z,0,-e.chargeDir.x);
+  nDash:{cd:4,minRange:3,start(e,dx,dz,d){cast(e,'skill1');e.chargeDir=new THREE.Vector3(dx,0,dz).normalize();e.struck=false;e.dashInkOrigin=null;e.dashInkT=.8;const side=new THREE.Vector3(e.chargeDir.z,0,-e.chargeDir.x);for(let k=-1;k<=1;k++){const a=e.pos.clone().addScaledVector(side,k*3.4);dashWarning(a,a.clone().addScaledVector(e.chargeDir,15.75));}},update(e,dt){const t=e.cast.t;const travel=Math.max(0,Math.min(t,1.15)-Math.max(t-dt,.8));if(travel){const a=e.pos.clone();e.pos.addScaledVector(e.chargeDir,45*travel);clamp(e.pos,a,e.def?.radius);const side=new THREE.Vector3(e.chargeDir.z,0,-e.chargeDir.x);
   if(!e.dashInkOrigin){e.dashInkOrigin=a;fx.releaseWave?.(a,2.3,0xe9bdff,.24);}
   const paint=t>=e.dashInkT||t>=1.15;
   for(let k=-1;k<=1;k++){const from=a.clone().addScaledVector(side,k*3.4),to=e.pos.clone().addScaledVector(side,k*3.4);
