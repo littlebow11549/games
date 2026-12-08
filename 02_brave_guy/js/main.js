@@ -21,7 +21,7 @@ async function prepareCampaignScene(id){
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208depth');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208seats');
     illustration={id,pack:await prepareIllustration(id)};
     return illustration.pack;
   }

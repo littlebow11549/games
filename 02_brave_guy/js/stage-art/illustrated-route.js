@@ -59,8 +59,8 @@ export function encounters(m){
 export async function prepareIllustration(id){
   const dir=new URL(id+'/',base),loader=new T.ImageLoader();
   const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
-  const m=await (await get('scene.json')).json();
-  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
+  const m=await (await get('scene.json?v=20261208seats')).json();
+  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin?v=20261208seats').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
   return {meta:navigation(m,new Uint8Array(field)),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
 }
 

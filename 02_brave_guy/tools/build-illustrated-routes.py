@@ -14,15 +14,19 @@ spec = importlib.util.spec_from_file_location("campus", TOOLS / "build-campus-hd
 campus = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(campus)
 floors = json.loads((TOOLS / "illustrated-floors.json").read_text())
+seats = json.loads((TOOLS / "seat-footprints.json").read_text())
 design = json.loads((GAME / "assets/records/brave_guy_ar026_encounter_layouts.json").read_text())["stages"]
 
 
-def navigation(floor, stage, size, out):
+def navigation(ident, floor, stage, size, out):
     width = floor["width"]
     depth = width * size[1] / size[0] / .72
     w, h = round(width * 16), round(depth * 16)
     mask = np.zeros((h, w), np.uint8)
-    for shape, color in [(floor["outline"], 255)] + [(s, 0) for s in floor.get("holes", [])]:
+    holes = list(floor.get("holes", []))
+    for footprints in seats.get(ident, {}).values():
+        holes.extend(footprints)
+    for shape, color in [(floor["outline"], 255)] + [(s, 0) for s in holes]:
         coords = np.array([[float(v) for v in p.split(",")] for p in shape.split()])
         cv2.fillPoly(mask, [np.int32(coords * [w / 100, h / 100])], color)
     field = np.uint8(np.clip(cv2.distanceTransform(mask, cv2.DIST_L2, cv2.DIST_MASK_PRECISE) * 2 - 1, 0, 255))
@@ -87,17 +91,23 @@ def atlas_for(source, ident, cols, rows):
     return atlas, report
 
 
-def build(ident):
+def build(ident, navigation_only=False):
     cv2.setNumThreads(1)
     stage, floor = design[ident], floors[ident]
     source = next((GAME / "assets/source/pic/scene" / ("map_" + ident)).glob("*_" + ident + "_route-master.png"))
-    cols, rows = map(int, stage["tiles"].split("×"))
-    atlas, report = atlas_for(source, ident, cols, rows)
-    H, W = atlas.shape[:2]
     out = GAME / "assets/runtime/stage-art/routes" / ident
     out.mkdir(parents=True, exist_ok=True)
     with Image.open(source) as img:
-        meta = navigation(floor, stage, img.size, out)
+        meta = navigation(ident, floor, stage, img.size, out)
+    if navigation_only:
+        scene_file = out / "scene.json"
+        current = json.loads(scene_file.read_text())
+        current.update(meta)
+        scene_file.write_text(json.dumps(current, separators=(",", ":")) + "\n")
+        return
+    cols, rows = map(int, stage["tiles"].split("×"))
+    atlas, report = atlas_for(source, ident, cols, rows)
+    H, W = atlas.shape[:2]
     g = 16
     padded = np.pad(atlas, ((g,g),(g,g),(0,0)), mode="edge")
     tiles = []
@@ -120,6 +130,7 @@ def build(ident):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("stages",nargs="*",choices=None)
+    parser.add_argument("--navigation-only", action="store_true")
     args = parser.parse_args()
     for ident in args.stages or floors:
-        build(ident)
+        build(ident, args.navigation_only)

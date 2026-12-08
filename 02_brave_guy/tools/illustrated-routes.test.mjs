@@ -39,3 +39,28 @@ for(const id of ids)test('Illustrated stage '+id+' has reachable encounters and 
   }
   assert.ok(queue.some(p=>progress.readyBoss(p)));
 });
+
+test('the hero cannot enter seats and can still use the adjacent aisles',()=>{
+  // Independently picked from the published tiles, including furniture already behind a wall.
+  const cases={
+    '1-0':{seats:[[84.1,45.3]],aisle:[[77,38],[77,53]]},
+    '1-2':{seats:[[25,36],[75,36],[80,52.4]],aisle:[[50,42],[50,31]]},
+    '1-3':{seats:[[16.7,54.8]],aisle:[[33,65],[34,60]]},
+    '1-4':{seats:[[88,43],[90,61]],aisle:[[77,60],[80,46]]},
+    '3-0':{seats:[[9.6,36.5],[91.2,48.5]],aisle:[[25,47],[25,35]]},
+    '3-2':{seats:[[27.1,58.5],[16.5,76.7],[22.9,76.7]],aisle:[[32,62],[32,57]]},
+    '3-3':{seats:[[39,32],[39.8,25],[31.9,45.2]],aisle:[[50,23],[50,45]]},
+    '3-4':{seats:[[87.4,22.6],[10,65]],aisle:[[80,24],[80,30]]},
+    '3-5':{seats:[[55.2,10.2]],aisle:[[48,19],[48,26]]},
+    '3-7':{seats:[[94.4,40]],aisle:[[69,34],[69,46]]},
+    '4-1':{seats:[[50,11.9],[5,43]],aisle:[[50,23],[50,38]]}
+  };
+  for(const [id,{seats,aisle}] of Object.entries(cases)){
+    const dir=new URL(id+'/',root);
+    const m=JSON.parse(readFileSync(new URL('scene.json',dir)));
+    const {boundary}=navigation(m,readFileSync(new URL('walk.bin',dir)));
+    const point=([x,y])=>({x:(x/100-.5)*m.width,z:(y/100-.5)*m.depth});
+    for(const seat of seats)assert.ok(boundary.blocked(point(seat),.5),id+' seat '+seat);
+    assert.ok(boundary.lineClear(point(aisle[0]),point(aisle[1]),.5),id+' aisle');
+  }
+});
