@@ -48,7 +48,11 @@ export function dangerDisc(p,r,color,kind='circle'){
    ${impact?`
    // Landing target: an unmistakable cross and inward cardinal brackets.
    float arm=1.-smoothstep(.014,.035,min(abs(p.x),abs(p.y)));
-   float brackets=arm*(smoothstep(.49,.57,r)-smoothstep(.76,.83,r));
+   // Four arrowheads close in while the outer contact boundary stays fixed.
+   vec2 sector=vec2(max(abs(p.x),abs(p.y)),min(abs(p.x),abs(p.y)));
+   float lead=mix(.71,.32,smoothstep(.08,.92,phase));
+   float chevron=abs(sector.x-lead-sector.y*.78);
+   float brackets=(1.-smoothstep(.030,.045,chevron))*(1.-smoothstep(.10,.145,sector.y));
    float target=max(ink(r-.21,.016),arm*(smoothstep(.03,.055,r)-smoothstep(.14,.19,r)));
    float glyph=max(brackets*.86,target*.88)*(.62+phase*.38);
    `:`
@@ -58,6 +62,14 @@ export function dangerDisc(p,r,color,kind='circle'){
    float gleam=max(rail*.68,max(clock,glyph));
    vec3 rgb=mix(mix(dark,tone,.36),mix(tone,vec3(1.,.96,.86),.83),gleam);
    float a=inside*max(outline*.9,max(glyph,max(.15+charge*.22,hatch*.29)));
+   ${impact?`
+   float segment=fract((ang/6.283185+.25)*12.);
+   float plate=ink(rim-.070,.033)*smoothstep(.035,.095,segment)*(1.-smoothstep(.90,.96,segment));
+   float filled=step(fract(ang/6.283185+.25),phase);
+   rgb=mix(rgb,mix(dark,tone,filled*.86),plate);
+   rgb=mix(rgb,vec3(1.,.89,.55),brackets);
+   a=max(a,inside*max(plate*.95,brackets));
+   `:''}
  `,1,edge),.15);
  m.name=impact?'Boss | landing impact target':'Boss | timed ground warning';return m;
 }
@@ -79,6 +91,30 @@ export function dangerLane(from,to,width,color){
  m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(dx,dz);
  m.position.set((from.x+to.x)/2,.176,(from.z+to.z)/2);
  return m;
+}
+// One ground plane for the branching cracks. The pressure wave carries the actual outer radius.
+export function fractureMark(pos,radius,color,yaw){
+ const m=ground(pos,2*radius,material(color,radial+`
+   float spoke=ang*1.59155+.5;
+   float seed=fract(sin(mod(floor(spoke),10.)*71.7+1.3)*951.87);
+   float end=.45+.45*seed;
+   float front=min(end,.10+phase*3.2);
+   float fold=abs(fract(r*(2.+seed*2.)+seed)-.5);
+   float bend=(fold-.25)*(.23+seed*.25)+(seed-.5)*.28;
+   float side=(fract(spoke)-.5-bend)*r;
+   float fork=side-(r-.27)*(.38+seed*.42);
+   float seam=min(abs(side),abs(fork)+max(0.,.29-r));
+   float taper=.020*(1.-smoothstep(.08,end,r))+.003;
+   float body=1.-smoothstep(taper*.63,taper,seam);
+   float lip=1.-smoothstep(.002,taper*.80+.002,abs(side+taper*.69));
+   float heat=(1.-smoothstep(.02,.33,abs(r-front)))*(1.-phase);
+   float chip=1.-smoothstep(.009,.019,abs(side-.042)+abs(r-(.28+seed*.42))*.38);
+   float mask=smoothstep(.065,.14,r)*(1.-smoothstep(front-.055,front,r));
+   vec3 stone=mix(dark,tone,.11+.32*heat);
+   vec3 rgb=mix(stone,mix(tone,vec3(1.,.90,.55),.40),max(lip,chip));
+   float a=max(body*.86,max(lip*.92,chip*heat))*mask*strength;
+ `),.20);
+ m.name='Attack | ground fractures';m.rotation.z=yaw;return m;
 }
 export const impactWaveShape=Object.freeze({worldScale:2.20,edge:.871});
 export function outwardWave(p,r,color){
@@ -160,15 +196,19 @@ export function laneInk(color,alpha,style='ink'){
 export function flightCross(radius,color){
  const g=new THREE.Group(), len=radius*5.6, width=radius*2.25;
  const mat=material(color,`
-   float x=abs(art.x-.5)*2., u=art.y;
-   float n=abs(fract(u*6.-phase*4.+.2)*2.-1.);
-   float silhouette=pow(u,.64)*(.68+.23*n);
-   float contour=ink(x-silhouette*.68,.05);
-   float white=ink(x-silhouette*.25,.056);
-   float body=1.-smoothstep(silhouette*.27,silhouette,x);
-   vec3 rgb=mix(tone*.12,tone,max(body,contour));
-   rgb=mix(rgb,vec3(1.,1.,.925),max(white*.76,body*.7));
-   float a=max(body,max(contour*.6,white))*smoothstep(.0,.5,u)*(1.-smoothstep(.93,1.,u));
+   float x=art.x*2.-1., u=art.y;
+   // Long central nib, shorter split flanks, and a dark edge for pale floors.
+   float tip=smoothstep(.02,.85,u);
+   float ridge=abs(fract(u*3.-phase*1.3)-.5);
+   float width=.025+.46*tip+.12*ridge*tip;
+   float core=abs(x)/width;
+   float flank=abs(abs(x)-(.22+.55*u)) / (.025+.085*u);
+   float wing=(1.-smoothstep(.62,1.,flank))*smoothstep(.26,.52,u);
+   float body=1.-smoothstep(.78,1.,core);
+   float light=1.-smoothstep(.09,.42,core);
+   vec3 rgb=mix(vec3(.035,.022,.048),tone,smoothstep(.12,.86,body)+wing*(1.-body));
+   rgb=mix(rgb,vec3(1.,.99,.87),light*.94);
+   float a=max(body,wing*.90)*smoothstep(.015,.16,u)*(1.-smoothstep(.92,1.,u));
  `);
  const a=new THREE.Mesh(new THREE.PlaneGeometry(width,len),mat), b=a.clone();
  // Both planes terminate inside the core, extending behind local +Z flight.

@@ -2,6 +2,9 @@ import * as THREE from '../vendor/three/three.module.min.js';
 
 // Each style is a timed set of separately illustrated phases, not a scaled badge.
 const profiles={
+ jab:{rgb:'243,135,53',rim:'255,199,97',core:'255,248,213',ink:'86,42,38',scale:2.45,life:.20},
+ power:{rgb:'166,225,49',rim:'245,218,74',core:'255,255,214',ink:'55,70,27',scale:2.95,life:.22},
+ shadowPunch:{rgb:'183,105,243',rim:'243,164,255',core:'255,237,255',ink:'63,33,85',scale:2.95,life:.22},
  light:{rgb:'255,159,37',rim:'255,196,71',core:'255,252,222',ink:'145,52,27',scale:1.7,life:.20},
  heavy:{rgb:'255,100,33',rim:'255,192,54',core:'255,252,195',ink:'122,39,31',scale:3.18,life:.28},
  counter:{rgb:'41,244,192',rim:'130,255,222',core:'235,255,251',ink:'12,114,113',scale:3.03,life:.27},
@@ -118,6 +121,30 @@ function guard(c,k,p){
   spark(c,-16+dist*Math.cos(ang),dist*Math.sin(ang),ang,6+rnd()*17,1+rnd()*2.4,p,a*(.44+s*.48));
  }
 }
+// The origin is the point of contact. Leave the incoming side open around the wrist.
+function fistImpact(c,k,p){
+ const reach=ease(k), powered=p!==profiles.jab, fade=1-k*k;
+ const core=(1-k)**1.7;
+ const flash=[[-22,1],[-10,-7],[-18,-23],[0,-12],[12,-34],[13,-12],[43,-19],[23,-3],[56,3],[20,10],[27,25],[7,15],[-1,34],[-6,13],[-20,16],[-13,6]];
+ c.save();c.scale(core+.12,core+.12);
+ fill(c,flash,rgba(p.ink,fade));
+ c.scale(.82,.82);fill(c,flash,rgba(p.rgb,fade));c.scale(.65,.65);fill(c,flash,rgba(p.core,fade));
+ c.restore();
+ const shard=(x,y,angle,length,width)=>{
+  c.save();c.translate(x,y);c.rotate(angle);
+  const shape=(l,w)=>[[-l*.28,0],[-l*.03,-w],[l,0],[l*.14,w*.57]];
+  fill(c,shape(length,width),rgba(p.ink,fade*.94));
+  fill(c,shape(length*.84,width*.68),rgba(p.rgb,fade));
+  fill(c,shape(length*.57,width*.32),rgba(p.core,fade));c.restore();
+ };
+ shard(0,0,0,23*core+5,12*core+1);
+ const angles=powered?[-.96,-.44,-.12,.40,.79]:[-.69,-.13,.56];
+ for(const [i,angle] of angles.entries()){
+  const length=(i%2?29:43)*(1-k*.69),dist=7+reach*(i%2?51:66);
+  shard(Math.cos(angle)*dist,Math.sin(angle)*dist,angle,length,(i%2?8:11)*(1-k*.72));
+ }
+ if(powered)crescent(c,5+reach*13,0,18+reach*24,18+reach*35,-1.12,1.14,4*fade,p,fade*.83);
+}
 function light(c,k,p){
  glow(c,0,0,60,48,p,.65*wave(k,.13,.47));
  wedge(c,0,0,58*wave(k,.13,.25),p,225,1-k);
@@ -132,7 +159,7 @@ export function impactFrames(kind,source=null){
  const anchor=kind==='heavy'&&source?.width&&source?.height?source:null;
  const prior=cache.get(kind);if(prior?.anchor===anchor)return prior.frames;
  const p=impactProfile(kind),cv=document.createElement('canvas');cv.width=N*4;cv.height=N*2;
- const c=cv.getContext('2d'),paint={light,heavy,counter,guard}[kind]||light;
+ const c=cv.getContext('2d'),paint={light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:fistImpact}[kind]||light;
  for(let i=0;i<8;i++){
    const x=i%4*N,y=Math.floor(i/4)*N;
    c.save();c.beginPath();c.rect(x+2,y+2,N-4,N-4);c.clip();

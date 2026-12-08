@@ -1,6 +1,6 @@
-import {dangerDisc,dangerLane,outwardWave,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261127ready';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208impactink';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261127artdirection';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208impactink';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
@@ -62,22 +62,23 @@ export class Fx {
   }
 
   // All bursts fit on one camera-facing quad. Direction derives from the actual hit source.
-  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false,compact=false){
+  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false,compact=false,fistStyle='jab'){
     if(typeof kind==='boolean')kind=kind?'heavy':'light';
     const essential=boss||kind!=='light';
     const slot=reserveHitSpark(this.items,essential,crowded);
     if(!slot.show)return null;
     if(slot.replace>=0){releaseFx(this.items[slot.replace].obj);this.items.splice(slot.replace,1);}
-    const p=impactProfile(kind),atlas=kind==='light'&&hitFrames.length>0;
-    const frames=atlas?hitFrames:impactFrames(kind,hitReference);
-    const rotation=kind==='light'?(Math.random()-.5)*.37:impactAngle(aimX,aimY);
+    const style=compact&&kind==='light'?fistStyle:kind;
+    const p=impactProfile(style),atlas=style==='light'&&hitFrames.length>0;
+    const frames=atlas?hitFrames:impactFrames(style,hitReference);
+    const rotation=style==='light'?(Math.random()-.5)*.37:impactAngle(aimX,aimY);
     const material=new THREE.SpriteMaterial({map:frames[0],transparent:true,
       depthWrite:false,depthTest:true,toneMapped:false,rotation});
     const sprite=new THREE.Sprite(material);
     Object.assign(sprite.userData,{hitSpark:true,essential,kind,frame:0});
     sprite.position.set(pos.x,y,pos.z);
-    sprite.scale.setScalar(p.scale*(compact ? .62 : 1));
-    return this.add(sprite,p.life*(compact ? .72 : 1),k=>{
+    sprite.scale.setScalar(p.scale*(compact && style===kind ? .62 : 1));
+    return this.add(sprite,p.life*(compact && style===kind ? .72 : 1),k=>{
       const frame=Math.min(7,Math.floor(k*8));
       sprite.userData.frame=frame;
       material.map=frames[frame];material.opacity=atlas?1:k<.68?1:Math.max(0,(1-k)/.32);
@@ -177,6 +178,14 @@ export class Fx {
     const m=outwardWave(pos,radius,color);
     m.userData.releaseWave=true;
     return this.add(m,life,k=>{m.material.uniforms.phase.value=k;});
+  }
+
+  groundFracture(pos,radius,color,yaw,reduced) {
+    const mark=fractureMark(pos,radius,color,yaw);
+    return this.add(mark,.56,k=>{
+      mark.material.uniforms.phase.value=reduced ? .52 : k;
+      mark.material.uniforms.strength.value=1-k*k;
+    });
   }
 
   projectileWake(mesh,velocity,radius,color) {

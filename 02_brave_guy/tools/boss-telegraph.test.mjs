@@ -37,3 +37,19 @@ test('boss lane chevrons point from cast origin to destination, fixed for entire
  close(line.material.uniforms.phase.value,.75/.8);
  fx.update(.06);assert.equal(fx.scene.children.length,0);
 });
+
+test('ground fractures use the strike footprint and fade in place with reduced motion',()=>{
+ const fx=new Fx(new THREE.Scene()), pos=new THREE.Vector3(2,0,-3);
+ const moving=fx.groundFracture(pos,7,0xffaa22,1,false);
+ const still=fx.groundFracture(pos,7,0xffaa22,1,true);
+ close(still.geometry.parameters.width,14);
+ close(still.position.x,pos.x);close(still.position.z,pos.z);
+ fx.update(.14);
+ const uniforms=still.material.uniforms;
+ const phase=uniforms.phase.value,opacity=uniforms.strength.value;
+ fx.update(.14);
+ close(uniforms.phase.value,phase);
+ assert.ok(uniforms.strength.value<opacity);
+ close(moving.material.uniforms.phase.value,.5);
+ fx.clear();assert.equal(fx.scene.children.length,0);
+});

@@ -58,8 +58,8 @@ import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
-import {beamInk} from './attack-art.js?v=20261127ready';
-import { Fx } from './fx.js?v=20261208strikes';
+import {beamInk} from './attack-art.js?v=20261208impactink';
+import { Fx } from './fx.js?v=20261208impactink';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
@@ -1475,7 +1475,8 @@ function enemyImpact(e,kind,from,fist){
     const source=screenPos(from||hero.pos,y),target=screenPos(e.pos,y);
     aimX=target.x-source.x;aimY=target.y-source.y;
   }
-  fx.hitSpark({x:surfaceX+dx*shift,z:surfaceZ+dz*shift},y+dy*shift,kind,aimX,aimY,e.def.boss,enemies.length>=36||crowdResolution.scale<1,Boolean(fist));
+  fx.hitSpark({x:surfaceX+dx*shift,z:surfaceZ+dz*shift},y+dy*shift,kind,aimX,aimY,e.def.boss,enemies.length>=36||crowdResolution.scale<1,Boolean(fist),
+    hero.character==='nightmare'?'shadowPunch':hero.form==='brave'?'power':'jab');
   e.nextHitSparkAt=game.time+.08;
 }
 
@@ -1756,7 +1757,8 @@ const bossLine = (e, i) => popup(e.pos, bossArtHeight(e) + 0.5, e.def.lines[i ==
 function boomAt(pos, r, color=0xff9b50) {
   audio.sfx('boss_slam');
   fx.releaseWave(pos,r,color,.53);
-  fx.burst(pos,color,20,10,0.4,0.24);
+  fx.groundFracture(pos,r,color,0,reducedBattleMotion.matches);
+  if(!reducedBattleMotion.matches)fx.burst(pos,color,10,7,.34,.18);
   game.shake = Math.max(game.shake, 0.6);
 }
 function disposeShot(mesh){if(mesh.isSprite){disposeProjectileMaterial(mesh.material);mesh.removeFromParent();}else disposeOwned(mesh);}
@@ -2689,8 +2691,8 @@ function updateHero(dt) {
     if (hero.data.step === 0 && hero.t >= 0.26) {
       hero.data.step = 1;
       fx.releaseWave(hero.pos,s.radius,0xffad45,.5);
-      fx.slash(hero.pos,hero.yaw,s.radius,Math.PI*1.85,0xfff6bf,1,.25);
-      fx.burst(hero.pos, 0xffe08a, 40, 14, 0.3, 0.34);
+      fx.groundFracture(hero.pos,s.radius,0xffb84b,hero.yaw,reducedBattleMotion.matches);
+      if(!reducedBattleMotion.matches)fx.burst(hero.pos,0xffdf91,16,9,.3,.22);
       game.shake = Math.max(game.shake, 0.8);
       audio.sfx('boom');
       areaStrike(hero.pos, s.radius, s.mult, { kb: s.kb, launch: s.launch, stun: s.stun, heavy: true, src: 'skill3' });
