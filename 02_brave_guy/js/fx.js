@@ -1,4 +1,4 @@
-import {dangerDisc,dangerLane,outwardWave,fractureMark,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208impactink';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208kiorb';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
 import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208impactink';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。

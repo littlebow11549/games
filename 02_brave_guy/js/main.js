@@ -58,8 +58,8 @@ import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
-import {beamInk} from './attack-art.js?v=20261208impactink';
-import { Fx } from './fx.js?v=20261208impactink';
+import {beamInk,kiOrb} from './attack-art.js?v=20261208kiorb';
+import { Fx } from './fx.js?v=20261208kiorb';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
@@ -2673,8 +2673,7 @@ function updateHero(dt) {
     if (hero.data.step === 0 && hero.t >= 0.14) {
       hero.data.step = 1;
       const g = new THREE.Group();
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(s.radius, 18, 14), new THREE.MeshBasicMaterial({ color: 0x9be564, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(s.radius * 0.5, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+      g.add(kiOrb(s.radius));
       g.position.set(hero.pos.x, 1.2, hero.pos.z).addScaledVector(forward(hero.yaw), 1.2);
       scene.add(g);
       shots.push({ mesh: g, vel: forward(hero.yaw).multiplyScalar(s.speed), life: s.life, radius: s.radius, mult: s.mult, hostile: false, hitSet: new Set(), blast: s.blast, blastMult: s.blastMult, src: 'skill2' });

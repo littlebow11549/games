@@ -193,8 +193,40 @@ export function laneInk(color,alpha,style='ink'){
    float a=max(max(body*.59,max(core,rip)),thread*.72)*smoothstep(0.,.065,z)*(1.-smoothstep(.94,1.,z))*strength*(1.-phase);
  `,Math.min(1,alpha*1.8));
 }
+export function kiOrb(radius){
+ const mat=new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,
+  vertexShader:`
+   varying vec3 surface,viewNormal,eye;
+   void main(){
+    vec4 mv=modelViewMatrix*vec4(position,1.);
+    surface=normal;viewNormal=normalMatrix*normal;eye=-mv.xyz;
+    gl_Position=projectionMatrix*mv;
+   }`,
+  fragmentShader:`
+   varying vec3 surface,viewNormal,eye;
+   void main(){
+    vec3 n=normalize(surface);
+    float facing=clamp(dot(normalize(viewNormal),normalize(eye)),0.,1.);
+    float shell=1.-smoothstep(.19,.39,facing);
+    float rim=1.-smoothstep(.04,.17,facing);
+    float latitude=n.y+.38*n.x+.14*n.z;
+    float seam=1.-smoothstep(.025,.069,min(abs(latitude-.38),abs(latitude+.41)));
+    float core=smoothstep(.945,.997,facing);
+    vec3 color=mix(vec3(.065,.24,.016),vec3(.42,.87,.085),shell);
+    color=mix(color,vec3(.99,.85,.28),seam*.94);
+    color=mix(color,vec3(.94,1.,.68),max(core,rim));
+    gl_FragColor=vec4(color,max(.12+.58*shell,max(.83*seam,.97*core)));
+    #include <colorspace_fragment>
+   }`,
+ });
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,28,18),mat);
+ mesh.name='Brave | translucent ki shell';return mesh;
+}
 export function flightCross(radius,color){
- const g=new THREE.Group(), len=radius*5.6, width=radius*2.25;
+ // Keep large orbs from dragging a full-width streak across the caster.
+ const g=new THREE.Group(), len=Math.min(radius*5.6,radius*2.8+2);
+ const width=Math.min(radius*2.25,radius*1.2+.82);
  const mat=material(color,`
    float x=art.x*2.-1., u=art.y;
    // Long central nib, shorter split flanks, and a dark edge for pale floors.
