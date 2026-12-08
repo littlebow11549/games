@@ -1,4 +1,5 @@
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261204punch1';
+import {combatClip,hasAttackVariant} from './combat-motion.js';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208motion';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -371,7 +372,8 @@ export class ProcVisual {
       this.p.spiritWings.forEach((wing,i)=>wing.rotation.y=(i?1:-1)*Math.sin(this.clock*10)*.4);
       if(this.p.spirit){this.p.rig.position.y+=Math.sin(this.clock*4)*.09;this.p.legR.rotation.x=.18;this.p.legL.rotation.x=-.15;}
       if(this.p.playableAngel && ['attack','skill1','skill2','skill3','ult'].includes(this.state)) {
-        this.p.armR.rotation.x=-1.2;this.p.armL.rotation.x=-1.2;
+        const cast=Math.sin(Math.PI*Math.min(1,this.t/this.dur));
+        this.p.armR.rotation.x=-.55-1.35*cast;this.p.armL.rotation.x=-.65-.95*cast;
       }
     }
   }
@@ -423,12 +425,15 @@ export class ProcVisual {
       if (tail) tail.rotation.x = 0.5;
     } else if (s === 'attack1' || s === 'attack2') {
       // 直拳：左右手輪流
-      const arm = s === 'attack1' ? armR : armL;
-      const dir = s === 'attack1' ? 1 : -1;
-      arm.rotation.x = -Math.PI / 2 - 0.2 * sin;
-      arm.position.z = 0.25 * sin;
-      torso.rotation.y = dir * 0.7 * sin;
-      torso.rotation.x = 0.2 * sin;
+      const arm = s === 'attack1' ? armL : armR;
+      const dir = s === 'attack1' ? -1 : 1;
+      const timing=punchTiming[this.kind]?.[s], contact=timing ? timing[1]/timing[0] : .32;
+      const punch=k<contact ? ease(k/contact) : (1-(k-contact)/(1-contact))**2;
+      arm.rotation.x = -.6 - 1.16 * punch;
+      arm.position.z = .38 * punch;
+      torso.rotation.y = dir * (.97 * punch - .14);
+      torso.rotation.x = .34 * punch;
+      torso.position.z += .14 * punch;
       legR.rotation.x = -0.35;
       legL.rotation.x = 0.35;
     } else if (s === 'attack3') {
@@ -490,8 +495,8 @@ export class ProcVisual {
       rig.scale.setScalar(look.scale * (k < 0.5 ? 1 : Math.max(0.001, 1 - (k - 0.5) * 2)));
     }
     if (s !== 'attack1' && s !== 'attack2' && s !== 'skill1') { armR.position.z = 0; armL.position.z = 0; }
-    else if (s === 'attack1') armL.position.z = 0;
-    else if (s === 'attack2') armR.position.z = 0;
+    else if (s === 'attack1') armR.position.z = 0;
+    else if (s === 'attack2') armL.position.z = 0;
   }
 
   dispose() {
@@ -520,7 +525,7 @@ export async function loadModel(kind, cfg) {
     if(bounds)gltf.scene.traverse(o=>{
       if(o.isSkinnedMesh){o.computeBoundingSphere();o.boundingSphere.radius*=1.55;o.frustumCulled=true;}
     });
-    library[kind] = { scene: gltf.scene, clips: gltf.animations, cfg, bounds };
+    library[kind] = { scene: gltf.scene, clips: gltf.animations, cfg, bounds, motion:new Map() };
     return true;
   } catch (err) {
     console.warn(`[models] ${kind} 載入失敗，改用佔位角色：`, err);
@@ -586,7 +591,7 @@ function attachKabanClock(kind,model) {
 
 export class GltfVisual {
   constructor(kind,appearance=null) {
-    const { scene, clips, cfg, bounds } = library[kind];
+    const { scene, clips, cfg, bounds, motion } = library[kind];
     this.kind = kind;
     this.cfg = cfg;
     this.ownedMats = cfg.cacheBounds ? new Set() : null;
@@ -599,7 +604,9 @@ export class GltfVisual {
     model.scale.setScalar(scale);
     model.position.y = -box.min.y * scale;
     model.rotation.y = cfg.rotationY || 0;
-    this.root.add(model);
+    this.impactPivot = new THREE.Group();
+    this.root.add(this.impactPivot);
+    this.impactPivot.add(model);
     this.campusProp=attachCampusProp(kind,model);
     this.kabanClock=attachKabanClock(kind,model);
     this.wakeBed=appearance?.kingWake?buildFolaidiBed(THREE,document.documentElement.lang):null;
@@ -610,7 +617,15 @@ export class GltfVisual {
     this.actions = {};
     for (const [state, clipName] of Object.entries(cfg.clips || {})) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
-      if (clip) this.actions[state] = this.mixer.clipAction(polishPunchClip(THREE, model, clip, kind, state));
+      if (!clip) continue;
+      const key = state + '/' + clip.name;
+      if (!motion.has(key)) {
+        const punch = polishPunchClip(THREE, scene, clip, kind, state);
+        motion.set(key, punch !== clip ? punch : combatClip(THREE, scene, clip, kind, state));
+        if (state === 'attack' && hasAttackVariant(kind)) motion.set('alternateAttack',combatClip(THREE,scene,clip,kind,state,true));
+      }
+      this.actions[state] = this.mixer.clipAction(motion.get(key));
+      if (state === 'attack' && motion.has('alternateAttack')) this.alternateAttack=this.mixer.clipAction(motion.get('alternateAttack'));
     }
     this.current = null;
     this.state = '';
@@ -665,6 +680,12 @@ export class GltfVisual {
     return this.actions.idle;
   }
 
+  recoil(localX,localZ,strength) {
+    this.impactLeft=.22;
+    this.impactRoll=-localX*strength;
+    this.impactPitch=localZ*strength;
+  }
+
   playReaction(state,duration){
     this.reactionLeft=0;
     this.play(state,duration);
@@ -679,7 +700,11 @@ export class GltfVisual {
     if(this.kind==='lan_school'&&this.campusProp)this.campusProp.visible=state==='skill1';
     if(this.wakeBed&&state!=='spawn')this.wakeBed.visible=false;
     if(this.panProp)this.panProp.visible=state==='attack';
-    const next = this.pick(state);
+    let next = this.pick(state);
+    if (state === 'attack' && this.alternateAttack) {
+      if (this.useAlternate) next = this.alternateAttack;
+      this.useAlternate = !this.useAlternate;
+    }
     if (!next) return;
     next.reset();
     if (ONE_SHOT.has(state)) {
@@ -690,7 +715,7 @@ export class GltfVisual {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.timeScale = 1;
     }
-    if (this.current && this.current !== next && punchTiming[this.kind]?.[state]) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
+    if (this.current && this.current !== next && (punchTiming[this.kind]?.[state] || state === 'hit' || state === 'attack')) next.crossFadeFrom(this.current, Math.min(.032, dur * .12), false);
     else if (this.current && this.current !== next && state==='spawn')this.current.stop();
     else if (this.current && this.current !== next) next.crossFadeFrom(this.current, this.kind==='brave' && ['dodge','skill1','skill2','skill3','ult','hit','transformArrival','burst'].includes(state) ? Math.min(0.05,dur*0.2) : 0.1, false);
     next.play();
@@ -705,6 +730,11 @@ export class GltfVisual {
   }
 
   update(dt) {
+    if (this.impactLeft > 0) {
+      this.impactLeft=Math.max(0,this.impactLeft-dt);
+      const t=1-this.impactLeft/.22, weight=Math.sin(Math.min(1,t/.16)*Math.PI/2)*(1-t)**2;
+      this.impactPivot.rotation.set(this.impactPitch*weight,0,this.impactRoll*weight);
+    }
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.mixer.update(dt);
     if (this.flashT > 0) {

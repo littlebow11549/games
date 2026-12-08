@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
+import {combatClip,hasAttackVariant} from '../js/combat-motion.js';
 import {polishPunchClip, punchTiming} from '../js/protagonist-punch.js';
 
 const root = new URL('../', import.meta.url);
@@ -21,10 +22,10 @@ async function loadRig(path) {
   return new GLTFLoader().parseAsync(glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength), '');
 }
 
-for (const kind of ['student', 'worker', 'brave']) {
+for (const kind of ['student', 'worker', 'brave','nightmare']) {
   test(kind + ' punches extend at contact and recover to their original pose', async () => {
     const {scene, animations} = await loadRig(models[kind].url);
-    const chest = scene.getObjectByName({student: 'mixamorigChest', worker: 'Chest', brave: 'mixamorigSpine2'}[kind]);
+    const chest = scene.getObjectByName({student: 'mixamorigChest', worker: 'Chest', nightmare:'mixamorigChest', brave: 'mixamorigSpine2'}[kind]);
     for (const [state, side] of [['attack1', 'Left'], ['attack2', 'Right']]) {
       const original = THREE.AnimationClip.findByName(animations, models[kind].clips[state]);
       const polished = polishPunchClip(THREE, scene, original, kind, state);
@@ -49,3 +50,24 @@ for (const kind of ['student', 'worker', 'brave']) {
     }
   });
 }
+
+
+test('all six regular enemies have distinct strikes at the same contact time',async()=>{
+  for(const kind of ['ganqiao','ganqiao_mid','folaidi','jiasen','jiamang','kaban']){
+    assert.ok(hasAttackVariant(kind));
+    const {scene,animations}=await loadRig(models[kind].url);
+    const source=THREE.AnimationClip.findByName(animations,models[kind].clips.attack);
+    const primary=combatClip(THREE,scene,source,kind,'attack');
+    const alternate=combatClip(THREE,scene,source,kind,'attack',true);
+    const torso=kind.startsWith('ganqiao')?'Body.quaternion':'Chest.quaternion';
+    const track=clip=>clip.tracks.find(t=>t.name===torso);
+    const at=(clip,f)=>new THREE.Quaternion().fromArray(track(clip).createInterpolant().evaluate(f*source.duration));
+    const contact={ganqiao:2/3,ganqiao_mid:2/3,folaidi:.7/.95,jiasen:.75,jiamang:.8/1.05,kaban:.55/.8}[kind];
+    assert.equal(primary.duration,source.duration);assert.equal(alternate.duration,source.duration);
+    assert.ok(at(primary,contact).angleTo(at(alternate,contact))>.38,kind+' second delivery');
+    assert.ok(at(primary,1).angleTo(at(alternate,1))<.003,kind+' recover');
+    const changed=source.tracks.some((t,i)=>t!==primary.tracks[i]&&t.values.some((v,j)=>Math.abs(v-primary.tracks[i].values[j])>.008));
+    assert.ok(changed,kind+' authored motion is amplified');
+    for(const clip of [primary,alternate])assert.ok(clip.tracks.every(t=>t.values.every(Number.isFinite)));
+  }
+});

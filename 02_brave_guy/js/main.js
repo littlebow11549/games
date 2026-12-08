@@ -52,7 +52,8 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
-import { createVisual, loadModel } from './visuals.js?v=20261204punch1';
+import { punchTiming } from './protagonist-punch.js?v=20261208motion';
+import { createVisual, loadModel } from './visuals.js?v=20261208motion';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -102,12 +103,12 @@ const GAUGE = {
 // dur 動作總長、hitAt 判定時間點、range/arc 範圍、mult 傷害倍率、lunge 前衝、kb 擊退、launch 打飛
 const COMBO = {
   student: [
-    { dur: 0.3, hitAt: 0.1, range: 2.0, arc: 1.8, mult: 1, lunge: 0.5, kb: 2, anim: 'attack1' },
-    { dur: 0.34, hitAt: 0.12, range: 2.0, arc: 1.8, mult: 1.2, lunge: 0.5, kb: 3, anim: 'attack2' },
+    { dur: punchTiming.student.attack1[0], hitAt: punchTiming.student.attack1[1], range: 2.0, arc: 1.8, mult: 1, lunge: 0.5, kb: 2, anim: 'attack1' },
+    { dur: punchTiming.student.attack2[0], hitAt: punchTiming.student.attack2[1], range: 2.0, arc: 1.8, mult: 1.2, lunge: 0.5, kb: 3, anim: 'attack2' },
   ],
   brave: [
-    { dur: 0.26, hitAt: 0.09, range: 3.2, arc: 2.6, mult: 1.0, lunge: 1.0, kb: 4, anim: 'attack1' },
-    { dur: 0.26, hitAt: 0.09, range: 3.2, arc: 2.6, mult: 1.1, lunge: 1.0, kb: 4, anim: 'attack2' },
+    { dur: punchTiming.brave.attack1[0], hitAt: punchTiming.brave.attack1[1], range: 3.2, arc: 2.6, mult: 1.0, lunge: 1.0, kb: 4, anim: 'attack1' },
+    { dur: punchTiming.brave.attack2[0], hitAt: punchTiming.brave.attack2[1], range: 3.2, arc: 2.6, mult: 1.1, lunge: 1.0, kb: 4, anim: 'attack2' },
     { dur: 0.46, hitAt: 0.18, range: 3.8, arc: Math.PI * 2, mult: 2.0, lunge: 1.2, kb: 10, launch: 7, heavy: true, anim: 'attack3' },
   ],
 };
@@ -1499,6 +1500,11 @@ function damageEnemy(e, mult, o = {}) {
   tmp.set(e.pos.x - from.x, 0, e.pos.z - from.z);
   if (tmp.lengthSq() < 0.01) tmp.set(rand(-1, 1), 0, rand(-1, 1));
   tmp.normalize();
+  if (dmg > 0 && e.hp > 0) {
+    const cos=Math.cos(e.yaw),sin=Math.sin(e.yaw);
+    const strength=guarded ? .10 : e.def.boss ? .15 : (crit || o.launch) ? .32 : .22;
+    e.visual.recoil?.(tmp.x*cos-tmp.z*sin,tmp.x*sin+tmp.z*cos,strength);
+  }
   if (!e.def.boss) {
     e.vel.addScaledVector(tmp, o.kb || 0);
     if (o.launch && !guarded) {e.vy = Math.max(e.vy, o.launch);audio.sfx(e.def.armored?'mask_off':'enemy_fly');}
@@ -2548,7 +2554,8 @@ function updateHero(dt) {
   } else if (hero.state === 'attack') {
     const c = combo[hero.combo];
     if (!hero.hitDone) trackAttackLock();
-    if (hero.t < c.hitAt) advanceLockedAttack((c.lunge / c.hitAt) * dt);
+    const advanceTime = Math.max(0, Math.min(dt, c.hitAt - (hero.t - dt)));
+    if (advanceTime > 0) advanceLockedAttack(c.lunge * advanceTime / c.hitAt);
     if (!hero.hitDone && hero.t >= c.hitAt) {
       hero.hitDone = true;
       const brave = hero.form === 'brave';
