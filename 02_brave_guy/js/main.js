@@ -52,14 +52,14 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
-import { punchTiming } from './protagonist-punch.js?v=20261208motion';
-import { createVisual, loadModel } from './visuals.js?v=20261208motion';
+import { punchTiming } from './protagonist-punch.js?v=20261208strikes';
+import { createVisual, loadModel } from './visuals.js?v=20261208strikes';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import {beamInk} from './attack-art.js?v=20261127ready';
-import { Fx } from './fx.js?v=20261127impactpriority';
+import { Fx } from './fx.js?v=20261208strikes';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
@@ -358,6 +358,8 @@ let dialog = null;    // 進行中的對話
 const tmp = new THREE.Vector3();
 const camTarget = new THREE.Vector3();
 let stageFocusHeight = 0.9;
+let meleeFrameScale = 1, meleeFrameUntil = 0;
+const reducedBattleMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const forward = (yaw, out = new THREE.Vector3()) => out.set(Math.sin(yaw), 0, Math.cos(yaw));
@@ -1447,9 +1449,15 @@ function hurtHero(amount, opts = {}) {
   else playBraveCue('hit');
 }
 
-function enemyImpact(e,kind,from){
+function enemyImpact(e,kind,from,fist){
   if(game.time<(e.nextHitSparkAt||0))return;
-  const y=e.y+Math.max(.6,e.def.height*.65);
+  const y=fist ? THREE.MathUtils.clamp(fist.y,e.y+e.def.height*.28,e.y+e.def.height*.88) : e.y+Math.max(.6,e.def.height*.65);
+  let surfaceX=e.pos.x, surfaceZ=e.pos.z;
+  if (fist) {
+    const dx=fist.x-e.pos.x, dz=fist.z-e.pos.z;
+    const k=Math.min(1,e.def.radius/Math.max(.001,Math.hypot(dx,dz)));
+    surfaceX+=dx*k; surfaceZ+=dz*k;
+  }
   const cam=camera.position,dx=cam.x-e.pos.x,dy=cam.y-y,dz=cam.z-e.pos.z;
   // Pull the sprite to the visible surface without changing its screen-space hit location.
   const shift=Math.max(.58,(e.def.radius||.6)*.94)/(Math.hypot(dx,dy,dz)||1);
@@ -1458,7 +1466,7 @@ function enemyImpact(e,kind,from){
     const source=screenPos(from||hero.pos,y),target=screenPos(e.pos,y);
     aimX=target.x-source.x;aimY=target.y-source.y;
   }
-  fx.hitSpark({x:e.pos.x+dx*shift,z:e.pos.z+dz*shift},y+dy*shift,kind,aimX,aimY,e.def.boss,enemies.length>=36||crowdResolution.scale<1);
+  fx.hitSpark({x:surfaceX+dx*shift,z:surfaceZ+dz*shift},y+dy*shift,kind,aimX,aimY,e.def.boss,enemies.length>=36||crowdResolution.scale<1,Boolean(fist));
   e.nextHitSparkAt=game.time+.08;
 }
 
@@ -1493,8 +1501,8 @@ function damageEnemy(e, mult, o = {}) {
     dmg=Math.min(dmg,Math.max(0,e.hp-phaseFloor));
   }
   e.hp -= dmg;
-  if(dmg>0)enemyImpact(e,guarded?'guard':game.counterT>0?'counter':crit||mult>=1.8?'heavy':'light',o.from);
-  e.visual.flash();
+  if(dmg>0)enemyImpact(e,guarded?'guard':game.counterT>0?'counter':crit||mult>=1.8?'heavy':'light',o.from,o.fist);
+  e.visual.flash(Boolean(o.fist));
   popup(e.pos, e.def.height + e.y, guarded ? tf('擋 {0}', dmg) : `-${dmg}`, guarded ? 'guard' : crit ? 'crit' : '');
   const from = o.from || hero.pos;
   tmp.set(e.pos.x - from.x, 0, e.pos.z - from.z);
@@ -2072,6 +2080,7 @@ function updateEnemy(e, dt, attackers) {
     if (heroAlive && clearSight && d <= def.reach && e.cool <= 0 && canAttack) {
       crowdVisual.flush(e); // do not carry locomotion time into the attack clip
       e.state = 'windup'; e.t = 0; e.struck = false;
+      if (!def.ranged) meleeFrameUntil = game.time + def.windup + 1;
       if (def.ranged) attackers.ranged++; else attackers.melee++;
       const jiasenDur=e.visual.actions?.attack?jiasenAttackTime(e.kind,def.windup):null;
       e.visual.play('attack', (e.kind==='kaban'&&e.visual.actions?.attack?.getClip().duration)||jiasenDur||(e.kind==='folaidi'&&e.visual.actions?.spawn?def.windup+.25:ganqiaoAttackDuration(e.kind,def.windup)));
@@ -2333,7 +2342,9 @@ function updateLockMarker(dt) {
   lockMarker.visible = !!t;
   if (!t) return;
   lockMarker.position.set(t.pos.x, Math.max(0, t.y || 0) + 0.08, t.pos.z);
-  lockMarker.scale.setScalar(t.def.radius * 1.9 + 0.5 + Math.sin(game.time * 8) * 0.08);
+  const ringRadius = t.def.boss ? t.def.radius * 1.9 + .5 : t.def.radius * 1.25 + .26;
+  lockMarker.scale.setScalar(ringRadius + Math.sin(game.time * 8) * .035);
+  lockMarker.material.opacity = t.def.boss ? .9 : .64;
   lockMarker.rotation.z += dt * 2.5;
 }
 
@@ -2381,7 +2392,14 @@ function startAttack(index, mv) {
   if(hero.character==='angel'){hero.state='guestCast';hero.t=0;hero.guestCastDuration=.38;hero.visual.play('attack',.38);guestCombat.attack();return;}
   const c = heroCombo()[index];
   hero.state = 'attack'; hero.t = 0; hero.combo = index; hero.queued = false; hero.hitDone = false;
+  if (nearestEnemy(c.range + 1)) meleeFrameUntil = game.time + 1.35;
   hero.visual.play(c.anim, c.dur);
+  hero.punchPath = [];
+  const fist = !c.heavy && hero.visual.fists?.[index];
+  if (fist) {
+    hero.visual.root.rotation.y = hero.yaw;
+    hero.punchPath.push(fist.getWorldPosition(new THREE.Vector3()));
+  }
   audio.sfx('swing'); // Every attack has a whoosh, even when it misses.
 }
 
@@ -2556,12 +2574,20 @@ function updateHero(dt) {
     if (!hero.hitDone) trackAttackLock();
     const advanceTime = Math.max(0, Math.min(dt, c.hitAt - (hero.t - dt)));
     if (advanceTime > 0) advanceLockedAttack(c.lunge * advanceTime / c.hitAt);
+    const fist = !c.heavy && hero.visual.fists?.[hero.combo];
+    if (fist && !hero.hitDone) {
+      hero.visual.root.position.copy(hero.pos);
+      hero.visual.root.rotation.y = hero.yaw;
+      hero.punchPath.push(fist.getWorldPosition(new THREE.Vector3()));
+    }
     if (!hero.hitDone && hero.t >= c.hitAt) {
       hero.hitDone = true;
       const brave = hero.form === 'brave';
-      fx.slash(hero.pos,hero.yaw,c.range,Math.min(c.arc,Math.PI*2),hero.character==='nightmare'?0xb46cff:brave?(c.heavy?0xffbb5d:0xffedb4):hero.form==='worker'?0xb3e6fa:0xffd289,hero.combo===1?-1:1,brave?1:.86);
+      const color = hero.character==='nightmare' ? 0xb46cff : brave ? 0xffbb5d : hero.form==='worker' ? 0xb3e6fa : 0xffd289;
+      if (c.heavy) fx.slash(hero.pos,hero.yaw,c.range,Math.min(c.arc,Math.PI*2),color,1,1);
+      else if (fist) fx.punchTrace(hero.punchPath,color);
       if(c.heavy)fx.releaseWave(hero.pos,c.range,hero.character==='nightmare'?0xbb65ff:0xffc061,.32);
-      arcStrike(hero.pos, hero.yaw, c.range, c.arc, c.mult, { kb: c.kb, launch: c.launch, heavy: c.heavy, src: 'combo' });
+      arcStrike(hero.pos, hero.yaw, c.range, c.arc, c.mult, { kb: c.kb, launch: c.launch, heavy: c.heavy, src: 'combo', fist: fist && hero.punchPath.at(-1) });
     }
     for (const a of actions) {
       if (a === 'attack') hero.queued = true;
@@ -3115,6 +3141,7 @@ function snapStageCamera() {
   const box = new THREE.Box3().setFromObject(hero.visual.root);
   const centerY = (box.min.y + box.max.y) * 0.5 - hero.pos.y;
   stageFocusHeight = Number.isFinite(centerY) ? centerY : 0.9;
+  meleeFrameScale = 1; meleeFrameUntil = 0;
   camTarget.copy(hero.pos);
   updateCamera(0);
   camera.updateMatrixWorld(); // First-frame projection/aiming, before rendering.
@@ -3130,7 +3157,14 @@ function battleFov(portrait) {
 }
 function updateCamera(dt) {
   if(illustrated){
-    const fov=battleFov(camera.aspect<1);
+    const wideFov=battleFov(camera.aspect<1);
+    const melee = game.phase==='playing' && game.time<meleeFrameUntil && !game.bossSpawned &&
+      enemies.length<=8 && camera.zoom===1 && !reducedBattleMotion.matches;
+    const worldSpan=hallArt?.framing?.span ?? (stage()?.id==='1-1' ? 22 : 0);
+    const target = melee ? THREE.MathUtils.clamp(worldSpan/12,1,1.42) : 1;
+    meleeFrameScale=THREE.MathUtils.lerp(meleeFrameScale,target,1-Math.exp(-(melee?7:4)*dt));
+    if (Math.abs(meleeFrameScale-target)<.001) meleeFrameScale=target;
+    const fov=meleeFrameScale===1 ? wideFov : 2*Math.atan(Math.tan(wideFov*Math.PI/360)/meleeFrameScale)*180/Math.PI;
     if(camera.fov!==fov){camera.fov=fov;camera.updateProjectionMatrix();}
   }
   camTarget.lerp(hero.pos, 1 - Math.exp(-8 * dt));

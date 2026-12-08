@@ -62,7 +62,7 @@ export class Fx {
   }
 
   // All bursts fit on one camera-facing quad. Direction derives from the actual hit source.
-  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false){
+  hitSpark(pos,y=1,kind='light',aimX=0,aimY=0,boss=false,crowded=false,compact=false){
     if(typeof kind==='boolean')kind=kind?'heavy':'light';
     const essential=boss||kind!=='light';
     const slot=reserveHitSpark(this.items,essential,crowded);
@@ -76,12 +76,29 @@ export class Fx {
     const sprite=new THREE.Sprite(material);
     Object.assign(sprite.userData,{hitSpark:true,essential,kind,frame:0});
     sprite.position.set(pos.x,y,pos.z);
-    sprite.scale.setScalar(p.scale);
-    return this.add(sprite,p.life,k=>{
+    sprite.scale.setScalar(p.scale*(compact ? .62 : 1));
+    return this.add(sprite,p.life*(compact ? .72 : 1),k=>{
       const frame=Math.min(7,Math.floor(k*8));
       sprite.userData.frame=frame;
       material.map=frames[frame];material.opacity=atlas?1:k<.68?1:Math.max(0,(1-k)/.32);
     });
+  }
+
+  // The ribbon follows the wrist samples of this strike, including its forward step.
+  punchTrace(points,color) {
+    if (points.length<2) return;
+    const vertices=[], indices=[];
+    for (let i=0;i<points.length;i++) {
+      const {x,y,z}=points[i], width=.075*Math.sin(Math.PI*(i+.3)/(points.length-.4));
+      vertices.push(x,y-width,z,x,y+width,z);
+      if(i){const k=i*2;indices.push(k-2,k-1,k,k,k-1,k+1);}
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geometry.setIndex(indices);
+    const material=additive(color,.82);
+    const ribbon=new THREE.Mesh(geometry,material);
+    return this.add(ribbon,.085,k=>{material.opacity=.82*(1-k);});
   }
 
   // 半月刀光：扇形面片沿揮砍方向掃過並淡出。yaw 以 +Z 為前方。

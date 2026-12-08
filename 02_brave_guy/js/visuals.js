@@ -1,5 +1,5 @@
-import {combatClip,hasAttackVariant} from './combat-motion.js';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208motion';
+import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208strikes';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208strikes';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -607,6 +607,10 @@ export class GltfVisual {
     this.impactPivot = new THREE.Group();
     this.root.add(this.impactPivot);
     this.impactPivot.add(model);
+    if (punchTiming[kind]) {
+      const prefix = kind === 'worker' ? ['L_','R_'] : ['mixamorigLeft','mixamorigRight'];
+      this.fists = prefix.map(side => model.getObjectByName(side + 'Hand'));
+    }
     this.campusProp=attachCampusProp(kind,model);
     this.kabanClock=attachKabanClock(kind,model);
     this.wakeBed=appearance?.kingWake?buildFolaidiBed(THREE,document.documentElement.lang):null;
@@ -684,6 +688,7 @@ export class GltfVisual {
     this.impactLeft=.22;
     this.impactRoll=-localX*strength;
     this.impactPitch=localZ*strength;
+    this.impactPivot.rotation.set(this.impactPitch*.80, 0, this.impactRoll*.80);
   }
 
   playReaction(state,duration){
@@ -722,7 +727,10 @@ export class GltfVisual {
     this.current = next;
   }
 
-  flash() { this.flashT = 0.12; }
+  flash(compact = false) {
+    this.flashT = compact ? .065 : .12;
+    this.flashIntensity = compact ? .24 : .6;
+  }
 
   glow(on, color = 0xffffff) {
     this.glowOn = on;
@@ -732,7 +740,8 @@ export class GltfVisual {
   update(dt) {
     if (this.impactLeft > 0) {
       this.impactLeft=Math.max(0,this.impactLeft-dt);
-      const t=1-this.impactLeft/.22, weight=Math.sin(Math.min(1,t/.16)*Math.PI/2)*(1-t)**2;
+      const t=1-this.impactLeft/.22;
+      const weight=(1-t)**2*(.8*Math.cos(t*6.1)+1.5*Math.sin(t*6.1));
       this.impactPivot.rotation.set(this.impactPitch*weight,0,this.impactRoll*weight);
     }
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
@@ -742,7 +751,7 @@ export class GltfVisual {
       const on = this.flashT > 0;
       if (!this.glowOn) for (const s of this.mats) {
         s.m.emissive.setHex(on ? 0xffffff : s.e);
-        s.m.emissiveIntensity = on ? 0.6 : s.i;
+        s.m.emissiveIntensity = on ? this.flashIntensity : s.i;
       }
     }
   }

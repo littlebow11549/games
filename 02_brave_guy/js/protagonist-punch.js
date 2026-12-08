@@ -1,9 +1,10 @@
+import {posePunchArms} from './punch-arm-path.js';
 // Duration, contact time and contact pose within the original GLB clip.
 export const punchTiming = {
-  student: {attack1: [.27, .08, .42], attack2: [.30, .10, .47]},
-  worker:  {attack1: [.27, .08, .37], attack2: [.30, .10, .38]},
-  nightmare: {attack1: [.24, .075, .42], attack2: [.24, .075, .47]},
-  brave:   {attack1: [.24, .075, .25], attack2: [.24, .075, .25]},
+  student: {attack1: [.27, .08, .42], attack2: [.31, .11, .47]},
+  worker:  {attack1: [.27, .08, .37], attack2: [.31, .11, .38]},
+  nightmare: {attack1: [.24, .075, .42], attack2: [.28, .10, .47]},
+  brave:   {attack1: [.24, .075, .25], attack2: [.28, .10, .25]},
 };
 
 function sampleCurve(keys, time, ease = true) {
@@ -43,8 +44,8 @@ export function polishPunchClip(THREE, model, source, kind, state) {
   for (const t of [hit * .53, hit, hit + .09]) samples.add(Math.fround(t));
   const times = Float32Array.from([...samples].sort((a, b) => a - b));
   const remap = [[0, 0], [hit * .52, .078], [hit, contactPose], [hit + .09, contactPose + .08], [.78, .88], [1, 1]];
-  const twist = [[0, 0], [hit * .47, -.90], [hit, 1], [hit + .12, .82], [.76, -.11], [1, 0]];
-  const lean = [[0, 0], [hit * .48, -.64], [hit, .90], [hit + .15, .38], [1, 0]];
+  const twist = [[0, 0], [hit * .47, -.90], [hit, 1], [hit + .16, .92], [.76, -.11], [1, 0]];
+  const lean = [[0, 0], [hit * .48, -.64], [hit, .90], [hit + .15, .80], [1, 0]];
 
   model.updateMatrixWorld(true);
   const sourceTracks = new Map(source.tracks.map(track => [track.name, track]));
@@ -100,5 +101,6 @@ export function polishPunchClip(THREE, model, source, kind, state) {
     }
     tracks.push(new track.constructor(key, times, values));
   }
-  return new THREE.AnimationClip(source.name + '|player-polish', 1, tracks);
+  const clip = new THREE.AnimationClip(source.name + '|player-polish', 1, tracks);
+  return posePunchArms(THREE, model, clip, times, kind, left, hit);
 }

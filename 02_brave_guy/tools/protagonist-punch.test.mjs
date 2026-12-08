@@ -42,6 +42,22 @@ for (const kind of ['student', 'worker', 'brave','nightmare']) {
       const [duration, hitAt] = punchTiming[kind][state];
       const atHit = reach(polished, hitAt / duration);
       const samples = Array.from({length: 97}, (_, i) => reach(polished, Math.min(i / 96, .99999)));
+      const upper=scene.getObjectByName(kind==='worker'?side[0]+'_Arm':'mixamorig'+side+'Arm');
+      const lower=scene.getObjectByName(kind==='worker'?side[0]+'_Forearm':'mixamorig'+side+'ForeArm');
+      const mixer=new THREE.AnimationMixer(scene);
+      const action=mixer.clipAction(polished);
+      action.setLoop(THREE.LoopOnce,1).play();
+      const handPath=phase=>{
+        mixer.setTime(phase);
+        const world=node=>node.getWorldPosition(new THREE.Vector3());
+        const shoulder=world(upper), elbow=world(lower), fist=world(hand);
+        return fist.clone().sub(shoulder).divideScalar(shoulder.distanceTo(elbow)+elbow.distanceTo(fist));
+      };
+      const hit=hitAt/duration, loaded=handPath(hit*.42), contact=handPath(hit);
+      assert.ok(contact.z>.82 && handPath(hit+.11).z>.80,'extension held through contact');
+      assert.ok(side==='Left' ? Math.abs(loaded.x)<.36 : loaded.x<-.53 && contact.x>.18,'jab and hook silhouettes');
+      mixer.stopAllAction();
+      mixer.uncacheRoot(scene);
       assert(atHit >= Math.max(...samples) * .91);
       assert(atHit - samples[0] > .10 && atHit - samples.at(-1) > .10);
       assert(Math.abs(reach(original, 0) - samples[0]) < .003);
