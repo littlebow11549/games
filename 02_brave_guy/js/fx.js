@@ -1,7 +1,7 @@
 import {screenSpriteMaterial} from './energy-art.js?v=20261208filament';
 import {dangerDisc,dangerLane,outwardWave,fractureMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208filament';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208filament';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208knuckle';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
@@ -69,7 +69,8 @@ export class Fx {
     const slot=reserveHitSpark(this.items,essential,crowded);
     if(!slot.show)return null;
     if(slot.replace>=0){releaseFx(this.items[slot.replace].obj);this.items.splice(slot.replace,1);}
-    const style=compact&&kind==='light'?fistStyle:kind;
+    const shadowCrit=compact&&kind==='heavy'&&fistStyle==='shadowPunch';
+    const style=shadowCrit?'shadowPunch':compact&&kind==='light'?fistStyle:kind;
     const p=impactProfile(style),atlas=style==='light'&&hitFrames.length>0;
     const frames=atlas?hitFrames:impactFrames(style,hitReference);
     const rotation=style==='light'?(Math.random()-.5)*.37:impactAngle(aimX,aimY);
@@ -83,7 +84,7 @@ export class Fx {
       sprite.add(glint);sprite.userData.glint=glint;
     }
     sprite.position.set(pos.x,y,pos.z);
-    sprite.scale.setScalar(p.scale*(compact && style===kind ? .62 : 1));
+    sprite.scale.setScalar(p.scale*(shadowCrit?1.22:compact && style===kind ? .62 : 1));
     return this.add(sprite,p.life*(compact && style===kind ? .72 : 1),k=>{
       const frame=Math.min(7,Math.floor(k*8));
       sprite.userData.frame=frame;

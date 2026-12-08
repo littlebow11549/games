@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 const profiles={
  jab:{rgb:'243,135,53',rim:'255,199,97',core:'255,248,213',ink:'86,42,38',scale:2.45,life:.20},
  power:{rgb:'166,225,49',rim:'245,218,74',core:'255,255,214',ink:'55,70,27',scale:2.95,life:.22},
- shadowPunch:{rgb:'183,105,243',rim:'243,164,255',core:'255,237,255',ink:'63,33,85',scale:2.95,life:.22},
+ shadowPunch:{rgb:'183,105,243',rim:'243,164,255',core:'255,237,255',ink:'63,33,85',scale:2.6,life:.18},
  light:{rgb:'255,159,37',rim:'255,196,71',core:'255,252,222',ink:'145,52,27',scale:1.7,life:.20},
  heavy:{rgb:'255,100,33',rim:'255,192,54',core:'255,252,195',ink:'122,39,31',scale:3.18,life:.28},
  counter:{rgb:'41,244,192',rim:'130,255,222',core:'235,255,251',ink:'12,114,113',scale:3.03,life:.27},
@@ -144,12 +144,16 @@ function fistImpact(c,k,p){
  if(p===profiles.power){
   crescent(c,8+reach*14,0,19+reach*31,21+reach*39,-1.25,1.17,2.9*fade,p,fade);
   crescent(c,6+reach*6,0,15+reach*25,16+reach*29,-.89,.23,1.2*fade,p,fade);
- }else if(p===profiles.shadowPunch){
-  for(const sign of [-1,1]){
-   const x=12+reach*34,y=sign*(11+reach*22);
-   shard(x-8,y+sign*4,-sign*.69,30,3.6*fade);
-   shard(x+8,y-sign*3,sign*.13,19,2.4*fade);
-  }
+
+ }
+}
+function shadowContact(c,k,p){
+ const release=ease(k),fade=1-k;
+ glow(c,0,0,22*(1-k)+2,13*(1-k)+1,p,.82*fade);
+ crescent(c,-4+release*12,0,8+release*20,12+release*19,-.98,1.05,3.2*fade,p,fade);
+ for(const [angle,distance] of [[-.68,39],[.18,45],[.75,28]]){
+  const r=5+release*distance;
+  spark(c,r*Math.cos(angle),r*Math.sin(angle),angle,5+12*fade,1.6+2*fade,p,fade);
  }
 }
 function contactGlint(c,k,p){
@@ -177,7 +181,7 @@ export function impactFrames(kind,source=null,glint=false){
  const key=glint?kind+'/light':kind;
  const prior=cache.get(key);if(prior?.anchor===anchor)return prior.frames;
  const p=impactProfile(kind),cv=document.createElement('canvas');cv.width=N*4;cv.height=N*2;
- const c=cv.getContext('2d'),paint=glint?contactGlint:({light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:fistImpact}[kind]||light);
+ const c=cv.getContext('2d'),paint=glint?contactGlint:({light,heavy,counter,guard,jab:fistImpact,power:fistImpact,shadowPunch:shadowContact}[kind]||light);
  for(let i=0;i<8;i++){
    const x=i%4*N,y=Math.floor(i/4)*N;
    c.save();c.beginPath();c.rect(x+2,y+2,N-4,N-4);c.clip();

@@ -632,6 +632,28 @@ function attachKabanClock(kind,model) {
   return clock;
 }
 
+// Select only vertices skinned to the striking glove. The mesh provides its own
+// depth and silhouette even when the hero punches towards or away from camera.
+function bindNightmareGlove(mesh,fists){
+ const bones=fists.map(hand=>mesh.skeleton.bones.indexOf(hand));
+ if(bones.includes(-1))return null;
+ const light={value:new THREE.Vector2(-1,0)};
+ mesh.material.onBeforeCompile=shader=>{
+  shader.uniforms.strikingGlove=light;
+  shader.vertexShader='uniform vec2 strikingGlove; varying float gloveWeight;\n'+shader.vertexShader.replace('#include <skinning_vertex>',`
+   #include <skinning_vertex>
+   vec4 jointMask=1.-step(vec4(.5),abs(vec4(skinIndex)-strikingGlove.x));
+   gloveWeight=smoothstep(.22,.8,dot(jointMask,skinWeight))*strikingGlove.y;
+  `);
+  shader.fragmentShader='varying float gloveWeight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   float edge=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.);
+   outgoingLight+=vec3(.43,.14,.65)*gloveWeight*(.20+.80*edge*edge);
+   #include <opaque_fragment>
+  `);
+ };
+ return {bones,light};
+}
+
 export class GltfVisual extends ImpactVisual {
   constructor(kind,appearance=null) {
     super();
@@ -694,6 +716,7 @@ export class GltfVisual extends ImpactVisual {
         o.material = o.material.clone();
         this.ownedMats?.add(o.material);
         if(kind==='brave')applyBraveToon(o);
+        if(kind==='nightmare'&&o.isSkinnedMesh)this.glove=bindNightmareGlove(o,this.fists);
         if (o.material.emissive) this.mats.push({ m: o.material, e: o.material.emissive.getHex(), i: o.material.emissiveIntensity });
       }
     });
@@ -789,7 +812,17 @@ export class GltfVisual extends ImpactVisual {
     this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.mixer.update(dt);
-    if(this.current)this.ink?.update(this.actions[this.state]?this.state:'',this.current,this.current===this.alternateAttack);
+    if(this.current){
+      const punch=this.glove&&(this.state==='attack1'||this.state==='attack2');
+      if(this.glove){
+        const index=this.state==='attack2'?1:0;
+        const phase=this.current.time/this.current.getClip().duration;
+        const beat=this.ink.profile.beats[this.state];
+        const strength=punch?Math.max(0,1-Math.abs(phase-beat)/.24):0;
+        this.glove.light.value.set(this.glove.bones[index],strength);
+      }
+      this.ink?.update(!punch&&this.actions[this.state]?this.state:'',this.current,this.current===this.alternateAttack);
+    }
     if (this.flashT > 0) {
       this.flashT -= dt;
       const on = this.flashT > 0;
