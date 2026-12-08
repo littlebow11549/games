@@ -52,8 +52,9 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
+import { advancePlayerStride, turnPlayer } from './player-locomotion.js?v=20261208stride';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
-import { createVisual, loadModel } from './visuals.js?v=20261208knuckle';
+import { createVisual, loadModel } from './visuals.js?v=20261208stride';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -75,6 +76,7 @@ import { GameAudio } from './audio.js?v=20261127transformaudio';
 import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261204routefilm';
 import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261120assets';
 import { makeMaze } from './maze.js?v=20261120assets';
+import { moveEnemyStride, finishEnemyStride } from './enemy-stride.js?v=20261208gait';
 import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261120assets';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
@@ -308,7 +310,7 @@ const orientationGate = createOrientationGate({
     phase: game.phase, paused: game.paused, opening: opening.active,
     cinematic: cinematics.active, menu: !$('overlay').hidden || !$('pause-menu').hidden || rosterPicker.open || unlockNotice.open,
   }),
-  onBlock: () => { input.resetMovement(); input.takeActions(); input.keys.clear(); input.held.clear(); audio.stopLoops(); },
+  onBlock: () => { walkVelocity.set(0,0,0); input.resetMovement(); input.takeActions(); input.keys.clear(); input.held.clear(); audio.stopLoops(); },
 });
 const battleKeysActive = () => game.phase === 'playing' && !game.paused && !cinematics.active;
 function focusBattle() {
@@ -349,6 +351,7 @@ save.secretCharacters=Array.isArray(save.secretCharacters)?[...new Set(save.secr
 const runs = new RunRecords({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
 const tr=(zh,en,ja)=>words(lang,zh,en,ja);
 const writeSave = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* 無法存檔時本次仍可玩 */ } };
+const walkVelocity = new THREE.Vector3();
 const hero = { pos: new THREE.Vector3(), yaw: 0, vis: {}, visual: null, cds: {} };
 const angel = { visual: null, pos: new THREE.Vector3(), sayT: 0, lastKey: '', quiet: 0 };
 let enemies = [];
@@ -486,6 +489,7 @@ function applyBgm() {
 const stageBgm = () => { const key = `bgm_stage_${stage().id.replace('-', '_')}`; return audio.tracks[key] ? key : 'bgm_battle'; };
 
 function setForm(form) {
+  walkVelocity.set(0, 0, 0);
   const changed = hero.form !== form;
   hero.form = form;
   const visualKind = guest() ? hero.character : form;
@@ -1236,7 +1240,8 @@ function spawnEnemy(kind, at, delay = 0) {
   const maxHp = def.boss ? def.hp : Math.round(def.hp * hpMult);
   const e = { kind, def, visual, pos, floorAnchor: pos.clone(), y: 0, vy: 0, yaw: 0, hp: maxHp, maxHp, state: 'spawn', t: -delay, vel: new THREE.Vector3(), bar,
     cool: rand(0.6, 2.5), stun: 0, struck: false, shown: false, cds: {}, cast: null, haste: 0, fear: 0, fly: false, lineT: 0,
-    shield: !!def.incubus, broken: new Set(), phase: 0, size };
+    shield: !!def.incubus, broken: new Set(), phase: 0, size,
+    strideSpeed: def.boss ? def.speed : ENEMIES[kind].speed * size, strideMode: null };
   enemies.push(e);
   return e;
 }
@@ -2014,6 +2019,8 @@ function updateControlBadge(e,bottom){
 }
 
 function updateEnemy(e, dt, attackers) {
+  e.strideMode = null;
+  e.previousFacing = e.visual.root.rotation.y;
   guestCombat.repelEnemy(e);
   e.guestPullT=Math.max(0,(e.guestPullT||0)-dt);e.guestKnockT=Math.max(0,(e.guestKnockT||0)-dt);
   const tint=alive(e)&&e.guestHold>0?e.guestStatus:null;
@@ -2078,7 +2085,6 @@ function updateEnemy(e, dt, attackers) {
     speed *= 1 + e.fear / 6;
   }
 
-  const strideRate=speed/((ENEMIES[e.kind]?.speed || def.speed)*(def.boss ? 1 : e.size));
   if (def.boss) {
     if(def.incubus&&!game.awakened&&!e.shield&&e.hp<=e.maxHp*.6+2){startAwakening(e);return;}
     if (def.incubus && !game.final && !e.shield && e.hp <= e.maxHp * 0.1 + 2) startFinalPhase(e); // 剩一成血才進入走上前收尾（原本 3 成太早）
@@ -2098,12 +2104,10 @@ function updateEnemy(e, dt, attackers) {
       return;
     }
     const clearSight = !maze || maze.lineClear(e.pos, hero.pos, 0.2);
-    if (heroAlive && clearSight && bossThink(e, d, dx, dz)) return;
+    if (heroAlive && clearSight && bossThink(e, d, dx, dz)) { e.visual.root.rotation.y = e.yaw; return; }
     if (!clearSight || d > Math.max(2.2, def.radius + 1.6)) {
       const go = maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d); // 迷宮裡繞路走
-      e.pos.x += go.x * speed * dt;
-      e.pos.z += go.z * speed * dt;
-      e.visual.playStride('run',strideRate);
+      moveEnemyStride(e,go,speed*dt);
     } else e.visual.play('idle');
     return;
   }
@@ -2118,6 +2122,7 @@ function updateEnemy(e, dt, attackers) {
     if (heroAlive && clearSight && d <= def.reach && e.cool <= 0 && canAttack) {
       crowdVisual.flush(e); // do not carry locomotion time into the attack clip
       e.state = 'windup'; e.t = 0; e.struck = false;
+      e.visual.root.rotation.y = e.yaw;
       if (!def.ranged) meleeFrameUntil = game.time + def.windup + 1;
       if (def.ranged) attackers.ranged++; else attackers.melee++;
       const jiasenDur=e.visual.actions?.attack?jiasenAttackTime(e.kind,def.windup):null;
@@ -2126,17 +2131,13 @@ function updateEnemy(e, dt, attackers) {
       // 遠程：保持距離
       const want = !clearSight || d > 7 ? 1 : d < 4 ? -1 : 0;
       const go = want > 0 && maze ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
-      e.pos.x += go.x * speed * want * dt;
-      e.pos.z += go.z * speed * want * dt;
-      if (want) e.visual.playStride(want<0 && e.visual.actions?.backstep ? 'backstep' : 'run',strideRate);
+      if (want) moveEnemyStride(e,go,speed*want*dt);
       else e.visual.play('idle');
     } else {
       // 近戰：還沒輪到出手的也一直往主角擠（被 separate() 推開 → 整團不停湧動，不會定在原地）
       const go = (maze && (!clearSight || d > def.reach)) ? maze.steer(e.pos, hero.pos, navTmp, def.radius) : navTmp.set(dx / d, 0, dz / d);
       const press = d > def.reach * 0.8 ? 1 : 0.55; // 已經貼到就慢慢頂
-      e.pos.x += go.x * speed * press * dt;
-      e.pos.z += go.z * speed * press * dt;
-      e.visual.playStride('run',strideRate*press);
+      moveEnemyStride(e,go,speed*press*dt);
     }
   } else if (e.state === 'windup') {
     if (!e.struck && e.t >= def.windup) {
@@ -2531,6 +2532,7 @@ function updateHero(dt) {
   for (const k of Object.keys(hero.cds)) hero.cds[k] = Math.max(0, hero.cds[k] - dt);
   if (hero.hurtStreakT > 0) { hero.hurtStreakT -= dt; if (hero.hurtStreakT <= 0) hero.hurtStreak = 0; }
   hero.visual.update(dt);
+  if (hero.state !== 'free' || hero.stunT > 0) walkVelocity.set(0, 0, 0);
   if (hero.state === 'dead') return;
 
   // 擊退、定身、緩速、封招
@@ -2593,15 +2595,13 @@ function updateHero(dt) {
   else if (hero.state === 'free') {
     hero.comboGap += dt;
     if (hero.comboGap > 0.6) hero.combo = -1;
-    if (mv.len > 0) {
-      moveHeroBy(mv.x * speed * dt, mv.y * speed * dt);
-      hero.yaw = Math.atan2(mv.x, mv.y);
-      hero.visual.playStride('run',speed/baseSpeed);
-    } else {
-      hero.visual.play('idle');
+    const groundSpeed = advancePlayerStride(walkVelocity, hero.pos, moveHeroBy, mv, speed, dt);
+    if (mv.len && groundSpeed > .05) {
+      hero.yaw = turnPlayer(hero.yaw, walkVelocity.x, walkVelocity.z, dt);
     }
+    hero.visual.playLocomotion(groundSpeed);
     // Do not turn the idle model toward a target on the same frame that Angel Q fires.
-    if (mv.len === 0 && !actions.some(isAngelStraightCast)) trackAttackLock();
+    if (mv.len === 0 && groundSpeed < .05 && !actions.some(isAngelStraightCast)) trackAttackLock();
     for (const a of actions) { if (hero.state !== 'free') break; act(a); }
   } else if (hero.state === 'transforming') {
     // 可按住拖延 1–3 秒，全程無敵；拖越久衝擊波越強
@@ -2980,7 +2980,12 @@ function update(dt) {
   separate();
   clampArena(hero.pos,HERO.radius,heroFloorAnchor);
   // Movement and separation must finish before rendering either enemy or lock marker.
-  for (const e of enemies) { clampArena(e.pos, e.def.radius,e.floorAnchor);guestCombat.repelEnemy(e); e.visual.root.position.set(e.pos.x, e.y, e.pos.z); }
+  for (const e of enemies) {
+    clampArena(e.pos,e.def.radius,e.floorAnchor);
+    guestCombat.repelEnemy(e);
+    if (e.strideMode) finishEnemyStride(e,dt);
+    e.visual.root.position.set(e.pos.x,e.y,e.pos.z);
+  }
   updateShots(dt);
   updateHazards(dt);
   updateAmbush(dt);
@@ -3521,7 +3526,7 @@ function setPaused(on) {
   if (secretToggle.opened) return;
   if (on && (game.phase !== 'playing' || dialog)) return;
   game.paused = on;
-  if(on){input.resetMovement();input.held.clear();input.takeActions();audio.stopLoops();updatePauseGuide();}
+  if(on){walkVelocity.set(0,0,0);input.resetMovement();input.held.clear();input.takeActions();audio.stopLoops();updatePauseGuide();}
   $('btn-pause').classList.toggle('on', on);
   $('pause-menu').hidden = !on;
   if (!on) focusBattle();

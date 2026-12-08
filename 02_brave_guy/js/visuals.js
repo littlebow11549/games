@@ -1,3 +1,4 @@
+import {buildPlayerGait} from './player-gait.js?v=20261208stride';
 import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
 import {ActorInk} from './actor-ink.js?v=20261208filament';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208roster';
@@ -320,10 +321,15 @@ function buildHeroSpirit(kind) {
 const ease = (x) => 1 - (1 - x) * (1 - x);
 
 class ImpactVisual {
+  playLocomotion(speed) {
+    if (speed < .02) this.play('idle');
+    else this.playStride('run',speed/7);
+  }
+
   playStride(state,rate) {
     this.play(state);
     if (this.state!==state) return;
-    this.strideRate=THREE.MathUtils.clamp(rate,.45,1.85);
+    this.strideRate=THREE.MathUtils.clamp(rate,.10,1.85);
     if (this.current) this.current.timeScale=this.strideRate;
   }
 
@@ -707,6 +713,16 @@ export class GltfVisual extends ImpactVisual {
       this.actions[state] = this.mixer.clipAction(motion.get(key));
       if (state === 'attack' && motion.has(key+'/alternate')) this.alternateAttack=this.mixer.clipAction(motion.get(key+'/alternate'));
     }
+    if (['student','worker','brave','nightmare','angel_playable'].includes(kind) && !appearance?.role) {
+      const source = THREE.AnimationClip.findByName(clips,cfg.clips.run);
+      if (source && !motion.has('playerGait')) {
+        const idle = THREE.AnimationClip.findByName(clips,cfg.clips.idle);
+        motion.set('playerGait',buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,idle));
+      }
+      const gait = motion.get('playerGait');
+      if (gait) this.gaits = Object.fromEntries(Object.entries(gait).map(([mode,{clip,stride,offset}]) =>
+        [mode,{action:this.mixer.clipAction(clip),stride:stride*scale,offset}]));
+    }
     this.current = null;
     this.state = '';
     this.flashT = 0;
@@ -759,6 +775,25 @@ export class GltfVisual extends ImpactVisual {
     if (state === 'transform' || state === 'stun') return this.actions.idle;
     if (state === 'dodge') return this.actions.run;
     return this.actions.idle;
+  }
+
+  playLocomotion(speed) {
+    if (!this.gaits || speed < .02) return super.playLocomotion(speed);
+    if (this.reactionLeft>0 && this.state==='hit') return;
+    const wasRunning = this.current===this.gaits.run.action;
+    const walkCyclesPerSecond = speed / (this.gaits.walk.stride * this.root.scale.z);
+    const mode = walkCyclesPerSecond > (wasRunning ? 1.88 : 1.94) ? 'run' : 'walk';
+    const {action,stride,offset} = this.gaits[mode];
+    if (this.current!==action) {
+      const previous = wasRunning ? this.gaits.run : this.gaits.walk;
+      const phase = this.current===previous.action ? this.current.time + previous.offset : 0;
+      action.reset().setLoop(THREE.LoopRepeat,Infinity);
+      action.time = (phase - offset + 1) % 1;
+      if (this.current) action.crossFadeFrom(this.current,.09,false);
+      this.current = action.play();
+      this.state = 'run';
+    }
+    action.timeScale = speed / (stride*this.root.scale.z);
   }
 
   playReaction(state,duration){

@@ -1,9 +1,10 @@
+import {buildPlayerGait} from '../js/player-gait.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
-import {ProcVisual} from '../js/visuals.js';
+import {GltfVisual,ProcVisual} from '../js/visuals.js';
 import {performances,performanceClip} from '../js/actor-performance.js';
 import {combatClip,hasAttackVariant} from '../js/combat-motion.js';
 import {polishPunchClip, punchTiming} from '../js/protagonist-punch.js';
@@ -204,3 +205,79 @@ for(const [role,profile] of Object.entries(performances)){
     }
   });
 }
+
+for (const kind of ['student','worker','brave','nightmare','angel_playable']) {
+  test(kind + ' alternating contacts stay planted through walk and run', async () => {
+    const {scene,animations} = await loadRig(models[kind].url);
+    const cfg = models[kind];
+    const source = THREE.AnimationClip.findByName(animations,cfg.clips.run);
+    const scale = cfg.height / new THREE.Box3().setFromObject(scene).getSize(new THREE.Vector3()).y;
+    const feet = ['Left','Right'].map(s => scene.getObjectByName(kind==='worker' ? s[0]+'_Foot' : 'mixamorig'+s+'Foot'));
+    const before = feet.map(b => b.getWorldPosition(new THREE.Vector3()));
+    const gaits = buildPlayerGait(THREE,scene,source,kind,cfg.rotationY,THREE.AnimationClip.findByName(animations,cfg.clips.idle));
+    feet.forEach((b,i) => assert.ok(b.getWorldPosition(new THREE.Vector3()).distanceTo(before[i]) < 1e-5));
+    const posture = {};
+    const bone = name => scene.getObjectByName((kind==='worker' ? '' : 'mixamorig')+name);
+    const facing = new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),-(cfg.rotationY||0));
+    for (const [mode,{clip,stride,offset}] of Object.entries(gaits)) {
+      const mixer = new THREE.AnimationMixer(scene);
+      mixer.clipAction(clip).play();
+      const worldAt = (leg,t) => {
+        mixer.setTime((t+1)%1);
+        return feet[leg].getWorldPosition(new THREE.Vector3())
+          .applyAxisAngle(new THREE.Vector3(0,1,0),cfg.rotationY||0).multiplyScalar(scale);
+      };
+      for (const leg of [0,1]) {
+        const strike = 1-offset + leg*.5;
+        const contact = mode==='run' ? .30 : .55;
+        const first = worldAt(leg,strike+.025);
+        for (let p=.055;p<contact-.025;p+=.03) {
+          const end = worldAt(leg,strike+p);
+          end.z += (p-.025)*stride*scale;
+          assert.ok(first.distanceTo(end)<.025,mode+' foot drift '+first.distanceTo(end));
+        }
+        const peak = worldAt(leg,strike+contact+(1-contact)*.5);
+        assert.ok(peak.y-first.y > (mode==='run' ? .17 : .065), mode+' swing clearance');
+      }
+      let tilt = 0;
+      const swing = [];
+      for (let i=0; i<48; i++) {
+        mixer.setTime(i/48);
+        const hip = bone('Hips').getWorldPosition(new THREE.Vector3());
+        const upper = bone('Head').getWorldPosition(new THREE.Vector3()).sub(hip);
+        tilt += Math.atan2(upper.dot(facing),upper.y);
+        const wrist = bone(kind==='worker' ? 'R_Hand' : 'RightHand').getWorldPosition(new THREE.Vector3());
+        swing.push(wrist.sub(hip).dot(facing)*scale);
+      }
+      posture[mode] = {tilt:tilt*180/(48*Math.PI),swing:Math.max(...swing)-Math.min(...swing)};
+      mixer.stopAllAction();
+      mixer.uncacheRoot(scene);
+    }
+    assert.ok(Math.abs(posture.walk.tilt)<8, 'walk stays upright');
+    assert.ok(posture.run.tilt-posture.walk.tilt>3, 'running visibly leans forward');
+    assert.ok(posture.walk.swing>.09 && posture.walk.swing<.85*posture.run.swing,
+      'walking retains a smaller counter-swing than running');
+  });
+}
+
+test('changing gait preserves the supporting leg and advances at actual ground speed', () => {
+  const actor = Object.create(GltfVisual.prototype);
+  const root = new THREE.Group(), mixer = new THREE.AnimationMixer(root);
+  const action = name => mixer.clipAction(new THREE.AnimationClip(name,1,[]));
+  Object.assign(actor,{root, actions:{idle:action('idle')}, gaits:{
+    walk:{action:action('walk'), stride:1.2, offset:.34},
+    run:{action:action('run'), stride:2.8, offset:.15},
+  }});
+  actor.playLocomotion(1.2);
+  mixer.update(.21);
+  const walkPhase = (actor.current.time+actor.gaits.walk.offset)%1;
+  actor.playLocomotion(5.6);
+  assert.equal(actor.current,actor.gaits.run.action);
+  assert.ok(Math.abs((actor.current.time+actor.gaits.run.offset)%1-walkPhase)<1e-8);
+  assert.equal(actor.current.timeScale,2);
+  actor.gaits.walk.stride = 1.881; // Brave at 38% of its 8.6 units/s top speed.
+  actor.playLocomotion(.38*8.6);
+  assert.equal(actor.current,actor.gaits.walk.action);
+  actor.playLocomotion(0);
+  assert.equal(actor.current,actor.actions.idle);
+});
