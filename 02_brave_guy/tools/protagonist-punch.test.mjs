@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
+import {ProcVisual} from '../js/visuals.js';
 import {combatClip,hasAttackVariant} from '../js/combat-motion.js';
 import {polishPunchClip, punchTiming} from '../js/protagonist-punch.js';
 
@@ -54,8 +55,22 @@ for (const kind of ['student', 'worker', 'brave','nightmare']) {
         return fist.clone().sub(shoulder).divideScalar(shoulder.distanceTo(elbow)+elbow.distanceTo(fist));
       };
       const hit=hitAt/duration, loaded=handPath(hit*.42), contact=handPath(hit);
-      assert.ok(contact.z>.82 && handPath(hit+.11).z>.80,'extension held through contact');
-      assert.ok(side==='Left' ? Math.abs(loaded.x)<.36 : loaded.x<-.53 && contact.x>.18,'jab and hook silhouettes');
+      const uppercut = kind==='brave' && side==='Right';
+      const extension = uppercut ? .70 : .80;
+      assert.ok(contact.z>extension && handPath(hit+.11).z>extension,'extension held through contact');
+      if (uppercut) assert.ok(loaded.y<-.45 && contact.y>.53,'uppercut rises from the waist');
+      else if (kind==='brave') assert.ok(loaded.y<-.24 && contact.z>.93,'super straight chambers low');
+      else assert.ok(side==='Left' ? Math.abs(loaded.x)<.36 : loaded.x<-.53 && contact.x>.18,'jab and hook silhouettes');
+
+      const foot=scene.getObjectByName(kind==='worker'?'L_Foot':'mixamorigLeftFoot');
+      const thigh=scene.getObjectByName(kind==='worker'?'L_Thigh':'mixamorigLeftUpLeg');
+      const footAt=phase=>{mixer.setTime(phase);return foot.getWorldPosition(new THREE.Vector3());};
+      const start=footAt(0), length=start.distanceTo(thigh.getWorldPosition(new THREE.Vector3()));
+      const lift=footAt(hit*.28), planted=footAt(hit*.56);
+      assert.ok(lift.y-start.y>length*.12,'front foot lifts');
+      assert.ok(planted.z-start.z>length*(kind==='brave' ? .48 : .30),'front foot steps forward');
+      assert.ok(Math.abs(planted.y-start.y)<length*.02,'front foot lands at floor height');
+      assert.ok(footAt(hit+.08).distanceTo(planted)<length*.02,'foot stays planted through the hit');
       mixer.stopAllAction();
       mixer.uncacheRoot(scene);
       assert(atHit >= Math.max(...samples) * .91);
@@ -86,4 +101,20 @@ test('all six regular enemies have distinct strikes at the same contact time',as
     assert.ok(changed,kind+' authored motion is amplified');
     for(const clip of [primary,alternate])assert.ok(clip.tracks.every(t=>t.values.every(Number.isFinite)));
   }
+});
+
+
+test('a side impact tips the body away and returns it to its planted origin',()=>{
+  const mob = new ProcVisual('baguashe');
+  for (const side of [-1,1]) {
+    mob.recoil(side,0,.46,side*.5,true);
+    mob.update(1/30);
+    const top = mob.impactPivot.localToWorld(new THREE.Vector3(0,1,0));
+    assert.ok(side*top.x>.35);
+    assert.ok(side*mob.impactPivot.rotation.y>.2);
+    mob.update(.3);
+    assert.ok(mob.impactPivot.quaternion.angleTo(new THREE.Quaternion())<.001);
+    assert.ok(mob.root.position.lengthSq()===0);
+  }
+  mob.dispose();
 });

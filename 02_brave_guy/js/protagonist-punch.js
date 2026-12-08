@@ -1,10 +1,10 @@
-import {posePunchArms} from './punch-arm-path.js';
+import {posePunchLimbs} from './punch-arm-path.js?v=20261208weight';
 // Duration, contact time and contact pose within the original GLB clip.
 export const punchTiming = {
-  student: {attack1: [.27, .08, .42], attack2: [.31, .11, .47]},
-  worker:  {attack1: [.27, .08, .37], attack2: [.31, .11, .38]},
+  student: {attack1: [.33, .145, .42], attack2: [.39, .175, .47]},
+  worker:  {attack1: [.33, .145, .37], attack2: [.39, .175, .38]},
   nightmare: {attack1: [.24, .075, .42], attack2: [.28, .10, .47]},
-  brave:   {attack1: [.24, .075, .25], attack2: [.28, .10, .25]},
+  brave:   {attack1: [.395, .185, .25], attack2: [.46, .215, .25]},
 };
 
 function sampleCurve(keys, time, ease = true) {
@@ -28,10 +28,12 @@ export function polishPunchClip(THREE, model, source, kind, state) {
   const left = state === 'attack1';
   const limb = (side, mixamo, worker) => kind === 'worker' ? side[0] + '_' + worker : prefix + side + mixamo;
   const lead = left ? 'Left' : 'Right', guard = left ? 'Right' : 'Left';
+  const power = kind === 'brave';
+  const pelvis = prefix + 'Hips', lowerSpine = prefix + (power ? 'Spine1' : 'Spine');
   const layers = new Map([
-    [prefix + 'Hips', [.17, .10, .045]],
-    [prefix + (kind === 'brave' ? 'Spine1' : 'Spine'), [.18, .14, .045]],
-    [prefix + (kind === 'brave' ? 'Spine2' : 'Chest'), [.36, .105, .07]],
+    [pelvis, [power ? .55 : .38, .12, .075]],
+    [lowerSpine, [power ? .34 : .24, .14, .06]],
+    [prefix + (kind === 'brave' ? 'Spine2' : 'Chest'), [power ? .45 : .33, .16, .09]],
     [limb(lead, 'Arm', 'Arm'), [-.34, -.12, -.09]],
     [limb(guard, 'Arm', 'Arm'), [.12, .17, .12]],
     [limb(lead, 'UpLeg', 'Thigh'), [-.09, -.16, -.035]],
@@ -44,7 +46,10 @@ export function polishPunchClip(THREE, model, source, kind, state) {
   for (const t of [hit * .53, hit, hit + .09]) samples.add(Math.fround(t));
   const times = Float32Array.from([...samples].sort((a, b) => a - b));
   const remap = [[0, 0], [hit * .52, .078], [hit, contactPose], [hit + .09, contactPose + .08], [.78, .88], [1, 1]];
-  const twist = [[0, 0], [hit * .47, -.90], [hit, 1], [hit + .16, .92], [.76, -.11], [1, 0]];
+  // The pelvis starts to unwind as the foot lands. Chest and then fist follow.
+  const turnCurve = (load, peak) => [[0, 0], [hit*load, -.82], [hit*peak, 1], [hit+.12, .88], [.86, -.05], [1, 0]];
+  const hipTurn = turnCurve(.24, .68), waistTurn = turnCurve(.38, .84), shoulderTurn = turnCurve(.54, 1);
+  const sink = [[0,0],[hit*.40,1],[hit*.76,.87],[hit,power && !left ? .08 : .58],[.78,.40],[1,0]];
   const lean = [[0, 0], [hit * .48, -.64], [hit, .90], [hit + .15, .80], [1, 0]];
 
   model.updateMatrixWorld(true);
@@ -59,12 +64,15 @@ export function polishPunchClip(THREE, model, source, kind, state) {
 
   const hip = model.getObjectByName(prefix + 'Hips'), neck = model.getObjectByName(prefix + 'Neck');
   const hipPosition = prefix + 'Hips.position';
-  let drive;
+  let drive, drop;
   if (hip && neck) {
     const origin = hip.getWorldPosition(new THREE.Vector3());
     const height = origin.distanceTo(neck.getWorldPosition(new THREE.Vector3()));
-    drive = new THREE.Vector3(direction * .055, -.11, .40).multiplyScalar(height).add(origin);
-    hip.parent.worldToLocal(drive).sub(hip.parent.worldToLocal(origin));
+    drive = new THREE.Vector3(-direction * (power ? .20 : .13), 0, power ? .54 : .37).multiplyScalar(height).add(origin);
+    drop = origin.clone().add(new THREE.Vector3(0, -(power ? .35 : .22)*height, 0));
+    const localOrigin = hip.parent.worldToLocal(origin);
+    hip.parent.worldToLocal(drive).sub(localOrigin);
+    hip.parent.worldToLocal(drop).sub(localOrigin);
     if (!sourceTracks.has(hipPosition)) {
       const rest = hip.position.toArray();
       sourceTracks.set(hipPosition, new THREE.VectorKeyframeTrack(hipPosition, [0, source.duration], [...rest, ...rest]));
@@ -79,6 +87,7 @@ export function polishPunchClip(THREE, model, source, kind, state) {
     const basis = bone?.parent?.getWorldQuaternion(new THREE.Quaternion()).invert();
     const x = new THREE.Vector3(1, 0, 0), y = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(0, 0, 1);
     if (basis) { x.applyQuaternion(basis); y.applyQuaternion(basis); z.applyQuaternion(basis); }
+    const twist = boneName === pelvis ? hipTurn : boneName === lowerSpine ? waistTurn : shoulderTurn;
     const stride = track.getValueSize(), values = new Float32Array(times.length * stride);
     const interpolant = track.createInterpolant();
     for (let i = 0; i < times.length; i++) {
@@ -87,9 +96,10 @@ export function polishPunchClip(THREE, model, source, kind, state) {
         values.set(base, i * stride);
         if (drive && key === hipPosition) {
           const weight = sampleCurve(lean, t), at = i * stride;
-          values[at] += drive.x * weight;
-          values[at + 1] += drive.y * weight;
-          values[at + 2] += drive.z * weight;
+          const crouch = sampleCurve(sink,t);
+          values[at] += drive.x * weight + drop.x*crouch;
+          values[at + 1] += drive.y * weight + drop.y*crouch;
+          values[at + 2] += drive.z * weight + drop.z*crouch;
         }
         continue;
       }
@@ -102,5 +112,5 @@ export function polishPunchClip(THREE, model, source, kind, state) {
     tracks.push(new track.constructor(key, times, values));
   }
   const clip = new THREE.AnimationClip(source.name + '|player-polish', 1, tracks);
-  return posePunchArms(THREE, model, clip, times, kind, left, hit);
+  return posePunchLimbs(THREE, model, clip, times, kind, left, hit);
 }

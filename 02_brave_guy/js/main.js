@@ -52,8 +52,8 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
-import { punchTiming } from './protagonist-punch.js?v=20261208strikes';
-import { createVisual, loadModel } from './visuals.js?v=20261208strikes';
+import { punchTiming } from './protagonist-punch.js?v=20261208weight';
+import { createVisual, loadModel } from './visuals.js?v=20261208weight';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -113,7 +113,9 @@ const COMBO = {
   ],
 };
 
-COMBO.nightmare=COMBO.brave.map((c,i)=>({...c,mult:c.mult*1.3,range:c.range+.6,kb:c.kb*1.2,lunge:c.lunge*1.15}));
+COMBO.nightmare=COMBO.brave.map(c=>({...c,
+  dur:punchTiming.nightmare[c.anim]?.[0] ?? c.dur, hitAt:punchTiming.nightmare[c.anim]?.[1] ?? c.hitAt,
+  mult:c.mult*1.3,range:c.range+.6,kb:c.kb*1.2,lunge:c.lunge*1.15}));
 const heroCombo=()=>COMBO[hero.character==='nightmare'?'nightmare':hero.form==='brave'?'brave':'student'];
 
 // 無雙感：範圍大、一次掃一片、把怪打飛
@@ -1462,7 +1464,7 @@ function enemyImpact(e,kind,from,fist){
   // Pull the sprite to the visible surface without changing its screen-space hit location.
   const shift=Math.max(.58,(e.def.radius||.6)*.94)/(Math.hypot(dx,dy,dz)||1);
   let aimX=0,aimY=0;
-  if(kind!=='light'){
+  if(kind!=='light'||fist){
     const source=screenPos(from||hero.pos,y),target=screenPos(e.pos,y);
     aimX=target.x-source.x;aimY=target.y-source.y;
   }
@@ -1502,16 +1504,26 @@ function damageEnemy(e, mult, o = {}) {
   }
   e.hp -= dmg;
   if(dmg>0)enemyImpact(e,guarded?'guard':game.counterT>0?'counter':crit||mult>=1.8?'heavy':'light',o.from,o.fist);
-  e.visual.flash(Boolean(o.fist));
+  if (!o.fist || guarded) e.visual.flash(Boolean(o.fist));
   popup(e.pos, e.def.height + e.y, guarded ? tf('擋 {0}', dmg) : `-${dmg}`, guarded ? 'guard' : crit ? 'crit' : '');
   const from = o.from || hero.pos;
   tmp.set(e.pos.x - from.x, 0, e.pos.z - from.z);
-  if (tmp.lengthSq() < 0.01) tmp.set(rand(-1, 1), 0, rand(-1, 1));
+  if (tmp.lengthSq() < .01) {
+    if (o.fist) tmp.set(Math.sin(hero.yaw),0,Math.cos(hero.yaw));
+    else tmp.set(rand(-1, 1), 0, rand(-1, 1));
+  }
   tmp.normalize();
-  if (dmg > 0 && e.hp > 0) {
-    const cos=Math.cos(e.yaw),sin=Math.sin(e.yaw);
-    const strength=guarded ? .10 : e.def.boss ? .15 : (crit || o.launch) ? .32 : .22;
-    e.visual.recoil?.(tmp.x*cos-tmp.z*sin,tmp.x*sin+tmp.z*cos,strength);
+  // The shoulder-to-target line provides the shove; the travelling fist supplies
+  // its sideways component. Off-centre contact also turns the struck flank away.
+  if (o.swing) tmp.addScaledVector(o.swing,.75).normalize();
+  if (dmg > 0 && (e.hp > 0 || o.fist)) {
+    const cos=Math.cos(e.yaw), sin=Math.sin(e.yaw);
+    const localX=tmp.x*cos-tmp.z*sin, localZ=tmp.x*sin+tmp.z*cos;
+    const punchStrength = hero.form==='brave' ? .66 : .46;
+    const strength = guarded ? .10 : e.def.boss ? .15 : o.fist ? punchStrength : (crit || o.launch) ? .32 : .22;
+    const torque = o.fist ? ((o.fist.z-e.pos.z)*tmp.x-(o.fist.x-e.pos.x)*tmp.z)/e.def.radius : 0;
+    e.visual.recoil?.(localX,localZ,strength,THREE.MathUtils.clamp(torque,-1,1),!!o.fist);
+    if (o.fist && e.hp<=0 && !e.def.boss && !e.fly) e.tumbleAxis=new THREE.Vector3(localZ,0,-localX);
   }
   if (!e.def.boss) {
     e.vel.addScaledVector(tmp, o.kb || 0);
@@ -2021,7 +2033,9 @@ function updateEnemy(e, dt, attackers) {
   }
   clampArena(e.pos, def.radius);guestCombat.repelEnemy(e);
   e.visual.root.position.set(e.pos.x, e.y, e.pos.z);
-  e.visual.root.rotation.set(e.y > 0 && !e.fly ? e.t * 9 : 0, e.yaw, 0);
+  const tumble=e.y>0 && !e.fly ? e.t*9 : 0;
+  e.visual.root.rotation.set(e.tumbleAxis ? 0 : tumble, e.yaw, 0);
+  if (tumble && e.tumbleAxis) e.visual.root.rotateOnAxis(e.tumbleAxis,tumble);
 
   if (e.state === 'dead') {
     if (e.t > 0.9) { scene.remove(e.visual.root); e.visual.dispose(); e.gone = true; }
@@ -2572,8 +2586,10 @@ function updateHero(dt) {
   } else if (hero.state === 'attack') {
     const c = combo[hero.combo];
     if (!hero.hitDone) trackAttackLock();
-    const advanceTime = Math.max(0, Math.min(dt, c.hitAt - (hero.t - dt)));
-    if (advanceTime > 0) advanceLockedAttack(c.lunge * advanceTime / c.hitAt);
+    // Finish the travelling step before the hips drive over the planted foot.
+    const plantAt = c.heavy ? c.hitAt : c.hitAt*.56;
+    const advanceTime = Math.max(0, Math.min(dt, plantAt - (hero.t - dt)));
+    if (advanceTime > 0) advanceLockedAttack(c.lunge * advanceTime / plantAt);
     const fist = !c.heavy && hero.visual.fists?.[hero.combo];
     if (fist && !hero.hitDone) {
       hero.visual.root.position.copy(hero.pos);
@@ -2587,7 +2603,11 @@ function updateHero(dt) {
       if (c.heavy) fx.slash(hero.pos,hero.yaw,c.range,Math.min(c.arc,Math.PI*2),color,1,1);
       else if (fist) fx.punchTrace(hero.punchPath,color);
       if(c.heavy)fx.releaseWave(hero.pos,c.range,hero.character==='nightmare'?0xbb65ff:0xffc061,.32);
-      arcStrike(hero.pos, hero.yaw, c.range, c.arc, c.mult, { kb: c.kb, launch: c.launch, heavy: c.heavy, src: 'combo', fist: fist && hero.punchPath.at(-1) });
+      const contact = fist && hero.punchPath.at(-1);
+      const swing = contact && contact.clone().sub(hero.punchPath[Math.floor((hero.punchPath.length-1)*.5)]);
+      if (swing) { swing.y=0; swing.normalize(); }
+      const hits = arcStrike(hero.pos, hero.yaw, c.range, c.arc, c.mult, {kb:c.kb, launch:c.launch, heavy:c.heavy, src:'combo', fist:contact, swing});
+      if (contact && hits && game.hitstop>0) game.hitstop=Math.max(game.hitstop,brave ? .075 : .05);
     }
     for (const a of actions) {
       if (a === 'attack') hero.queued = true;

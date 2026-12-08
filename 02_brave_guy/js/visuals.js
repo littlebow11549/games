@@ -1,5 +1,5 @@
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208strikes';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208strikes';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208weight';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
 import { buildFolaidiBed } from './folaidi-motion.js?v=20261126folaidi';
 import {applyBraveToon} from './stage-art/brave-toon.js';
@@ -317,11 +317,41 @@ function buildHeroSpirit(kind) {
 
 const ease = (x) => 1 - (1 - x) * (1 - x);
 
-export class ProcVisual {
+class ImpactVisual {
+  recoil(localX,localZ,strength,torque=0,punch=false) {
+    this.impactDuration=punch ? .29 : .22;
+    this.impactLeft=this.impactDuration;
+    this.impactYaw=torque*strength*1.3;
+    this.impactRoll=-localX*strength;
+    this.impactPitch=localZ*strength;
+    this.impactPivot.rotation.set(this.impactPitch*.80, this.impactYaw*.80, this.impactRoll*.80);
+  }
+
+  updateRecoil(dt) {
+    if (this.impactLeft > 0) {
+      this.impactLeft=Math.max(0,this.impactLeft-dt);
+      const t=1-this.impactLeft/this.impactDuration;
+      const weight=(1-t)**2*(.8*Math.cos(t*6.1)+1.5*Math.sin(t*6.1));
+      this.impactPivot.rotation.set(this.impactPitch*weight,this.impactYaw*weight,this.impactRoll*weight);
+    }
+  }
+}
+
+export class ProcVisual extends ImpactVisual {
   constructor(kind) {
+    super();
     this.kind = kind;
     this.p = kind === 'angel_playable' ? buildPlayableAngel() : kind === 'student_spirit' ? buildHeroSpirit('student') : kind === 'brave_spirit' ? buildHeroSpirit('brave') : kind === 'angel' ? buildAngel() : kind === 'baguashe' ? buildSnake() : buildHumanoid(LOOKS[kind==='qian_school'?'qian':kind==='lan_school'?'lan':kind] || LOOKS.ganqiao);
     this.root = this.p.root;
+    this.impactPivot = new THREE.Group();
+    this.root.add(this.impactPivot);
+    this.impactPivot.add(this.p.rig);
+    if (punchTiming[kind] && this.p.hand) {
+      const leftHand = new THREE.Object3D();
+      leftHand.position.copy(this.p.hand.position);
+      this.p.armL.add(leftHand);
+      this.fists = [leftHand,this.p.hand];
+    }
     this.state = 'idle';
     this.t = 0;
     this.dur = 0.4;
@@ -363,6 +393,7 @@ export class ProcVisual {
   update(dt) {
     this.t += dt;
     this.clock += dt;
+    this.updateRecoil(dt);
     if (this.flashT > 0) {
       this.flashT -= dt;
       this.applyEmissive();
@@ -424,18 +455,21 @@ export class ProcVisual {
       torso.position.y += Math.abs(sw) * 0.04;
       if (tail) tail.rotation.x = 0.5;
     } else if (s === 'attack1' || s === 'attack2') {
-      // 直拳：左右手輪流
-      const arm = s === 'attack1' ? armL : armR;
-      const dir = s === 'attack1' ? -1 : 1;
-      const timing=punchTiming[this.kind]?.[s], contact=timing ? timing[1]/timing[0] : .32;
-      const punch=k<contact ? ease(k/contact) : (1-(k-contact)/(1-contact))**2;
-      arm.rotation.x = -.6 - 1.16 * punch;
-      arm.position.z = .38 * punch;
-      torso.rotation.y = dir * (.97 * punch - .14);
-      torso.rotation.x = .34 * punch;
-      torso.position.z += .14 * punch;
-      legR.rotation.x = -0.35;
-      legL.rotation.x = 0.35;
+      const left = s === 'attack1', power = this.kind === 'brave';
+      const arm = left ? armL : armR, dir = left ? -1 : 1;
+      const timing = punchTiming[this.kind]?.[s], contact = timing ? timing[1]/timing[0] : .4;
+      const phase = k/contact, plant = Math.min(1,phase/.56);
+      const settle = 1-ease(Math.max(0,(k-contact)/(1-contact)));
+      const punch = ease(Math.max(0,Math.min(1,(phase-.5)/.5)))*settle;
+      const load = Math.sin(Math.PI*Math.min(1,phase))*settle;
+      rig.rotation.y = dir*((power ? .58 : .36)*ease(plant)*settle-.3*load);
+      torso.rotation.y = dir*(1.05*punch-.65*load);
+      torso.rotation.x = .37*punch;
+      torso.position.y -= (power ? .14 : .08)*load;
+      arm.rotation.x = -.65-(power && !left ? 1.95 : 1.20)*punch;
+      arm.position.z = (power ? .47 : .32)*punch;
+      legL.rotation.x = -(power ? .90 : .55)*Math.sin(Math.PI*plant)-.38*settle;
+      legR.rotation.x = .34*ease(plant)*settle;
     } else if (s === 'attack3') {
       // 迴旋踢
       legR.rotation.x = -1.7 * sin;
@@ -589,8 +623,9 @@ function attachKabanClock(kind,model) {
   return clock;
 }
 
-export class GltfVisual {
+export class GltfVisual extends ImpactVisual {
   constructor(kind,appearance=null) {
+    super();
     const { scene, clips, cfg, bounds, motion } = library[kind];
     this.kind = kind;
     this.cfg = cfg;
@@ -684,13 +719,6 @@ export class GltfVisual {
     return this.actions.idle;
   }
 
-  recoil(localX,localZ,strength) {
-    this.impactLeft=.22;
-    this.impactRoll=-localX*strength;
-    this.impactPitch=localZ*strength;
-    this.impactPivot.rotation.set(this.impactPitch*.80, 0, this.impactRoll*.80);
-  }
-
   playReaction(state,duration){
     this.reactionLeft=0;
     this.play(state,duration);
@@ -738,12 +766,7 @@ export class GltfVisual {
   }
 
   update(dt) {
-    if (this.impactLeft > 0) {
-      this.impactLeft=Math.max(0,this.impactLeft-dt);
-      const t=1-this.impactLeft/.22;
-      const weight=(1-t)**2*(.8*Math.cos(t*6.1)+1.5*Math.sin(t*6.1));
-      this.impactPivot.rotation.set(this.impactPitch*weight,0,this.impactRoll*weight);
-    }
+    this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.mixer.update(dt);
     if (this.flashT > 0) {
