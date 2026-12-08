@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {ProcVisual} from '../js/visuals.js';
+import {performances,performanceClip} from '../js/actor-performance.js';
 import {combatClip,hasAttackVariant} from '../js/combat-motion.js';
 import {polishPunchClip, punchTiming} from '../js/protagonist-punch.js';
 
@@ -169,3 +170,37 @@ test('nightmare combo shows each swing before its original damage beat',async()=
   assert.deepEqual(events.filter(([event])=>typeof event==='number').map(([,t])=>t),[.55,.99,1.5]);
   for(const i of [2,4,6]) assert.ok(events[i][1]-events[i-1][1]>.12);
 });
+
+
+const sharedSkeletons={midKing:'ganqiao_mid',jiamangKing:'jiamang',folaidiKing:'folaidi'};
+test('all shipped actor models and the three shared-rig bosses have a performance',()=>{
+  const shipped=Object.keys(models).filter(k=>models[k]?.url);
+  assert.deepEqual(Object.keys(performances).sort(),[...shipped,...Object.keys(sharedSkeletons)].sort());
+});
+
+for(const [role,profile] of Object.entries(performances)){
+  test(role+' release drives two real joints and recovers without changing clip timing',async()=>{
+    const kind=sharedSkeletons[role]||role,cfg=models[kind];
+    const {scene,animations}=await loadRig(cfg.url);
+    assert.ok(scene.getObjectByName(profile.joint),'emitter bone');
+    for(const [state,beat] of Object.entries(profile.beats)){
+      const name=state==='rescue'||(kind==='nightmare'&&state==='talk')?cfg.clips.idle:cfg.clips[state];
+      const src=THREE.AnimationClip.findByName(animations,name);
+      assert.ok(src,state+' source');assert.ok(beat>0&&beat<1);
+      const out=performanceClip(THREE,scene,src,role,state);
+      assert.equal(out.duration,src.duration);
+      const changed=out.tracks.filter(track=>!src.tracks.includes(track));
+      assert.equal(changed.length,2,state+' lead and follow');
+      for(const track of changed){
+        const bone=scene.getObjectByName(track.name.split('.')[0]);
+        const old=src.tracks.find(t=>t.name===track.name)?.createInterpolant(), edited=track.createInterpolant();
+        const delta=t=>{
+          const original=old?new THREE.Quaternion().fromArray(old.evaluate(t)):bone.quaternion;
+          return original.angleTo(new THREE.Quaternion().fromArray(edited.evaluate(t)).normalize());
+        };
+        assert.ok(delta(0)<.002 && delta(src.duration)<.002,state+' endpoints');
+        assert.ok(Math.max(...[beat-.08,beat,beat+.065].map(t=>delta(Math.min(1,Math.max(0,t))*src.duration)))>.055,state+' visible turn');
+      }
+    }
+  });
+}

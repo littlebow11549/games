@@ -53,7 +53,7 @@ import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
-import { createVisual, loadModel } from './visuals.js?v=20261208roster';
+import { createVisual, loadModel } from './visuals.js?v=20261208ensemble';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -1186,9 +1186,9 @@ function spawnEnemy(kind, at, delay = 0) {
   }
   const officeModel=OFFICE_BOSS_MODELS[kind];
   const visual = createVisual(def.vis || kind, !!def.boss,
-    kind==='midKing'?{modelKind:'ganqiao_mid',height:def.height}:
-    kind==='folaidiKing'?{modelKind:'folaidi',height:def.height,kingWake:true}:
-    kind==='jiamangKing'?{height:def.height}:officeModel?{modelKind:officeModel,height:def.height}:ARCHIVE_STAGE_BOSSES.has(kind)?{height:def.height}:null); // 只有守關者投射即時陰影
+    kind==='midKing'?{role:kind,modelKind:'ganqiao_mid',height:def.height}:
+    kind==='folaidiKing'?{role:kind,modelKind:'folaidi',height:def.height,kingWake:true}:
+    kind==='jiamangKing'?{role:kind,height:def.height}:officeModel?{modelKind:officeModel,height:def.height}:ARCHIVE_STAGE_BOSSES.has(kind)?{height:def.height}:null); // 只有守關者投射即時陰影
 
   const pos = at ? at.clone() : new THREE.Vector3();
   if (!at) {
@@ -1437,6 +1437,7 @@ function hurtHero(amount, opts = {}) {
     if (game.rescues > 0) {
       // 保險二：小天使救援。每關有幾次額度，抓到俊熊可以加
       game.rescues--;
+      if(angel.visual?.actions?.rescue)angel.visual.play('rescue',.64);
       hero.hp = hero.maxHp * 0.45;
       hero.invuln = 2.5;
       hero.debuff = {};
@@ -3047,6 +3048,7 @@ function updateAngel(dt) {
     root.rotation.y=facing;
   }
   angel.visual.update(dt);
+  if(angel.visual.state==='rescue'&&!angel.visual.current.isRunning())angel.visual.play('idle');
   angel.quiet = Math.max(0, angel.quiet - dt);
   if (angel.sayT > 0) { angel.sayT -= dt; if (angel.sayT <= 0) $('angel-bubble').hidden = true; }
 }

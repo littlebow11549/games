@@ -1,3 +1,5 @@
+import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
+import {ActorInk} from './actor-ink.js?v=20261208ensemble';
 import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261208roster';
 import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261208weight';
 import { buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
@@ -11,7 +13,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 // GLB 載入器約 150KB，只有 manifest 真的指定了模型才動態載入，沒模型時不拖慢開場
 let SkeletonUtils = null;
 
-const ONE_SHOT = new Set(['attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
+const ONE_SHOT = new Set(['rescue', 'attack', 'attack1', 'attack2', 'attack3', 'skill1', 'skill2', 'skill3', 'ult', 'dodge', 'hit', 'die', 'transformArrival', 'burst', 'spawn', 'talk', 'attackWindup', 'wave', 'finalDash', 'finalQuake', 'copyCast', 'chargeRush', 'gossipCast', 'spreadCast', 'officeFan', 'officeSummon', 'officeWhistle', 'officeHeal', 'officeMeeting', 'hellRush', 'hellQuake', 'hellFire', 'hellTaunt', 'hellKi', 'guanDive', 'guanPies', 'kabanSlam', 'kabanSummon']);
 
 const toon = (color, extra = {}) => new THREE.MeshToonMaterial({ color, ...extra });
 const mesh = (geo, material, x = 0, y = 0, z = 0) => {
@@ -661,20 +663,27 @@ export class GltfVisual extends ImpactVisual {
 
     this.mixer = new THREE.AnimationMixer(model);
     this.actions = {};
+    const role=appearance?.role || kind, profile=performances[role];
+    if(profile)this.ink=new ActorInk(role,this.root,model,appearance?.height || cfg.height || 1.5);
     const states={...cfg.clips};
+    if(profile?.beats.rescue)states.rescue=states.idle;
     if (states.run && !states.stun) states.stun=states.idle;
     if (kind==='nightmare') states.talk=states.idle;
     for (const [state, clipName] of Object.entries(states)) {
       const clip = THREE.AnimationClip.findByName(clips, appearance?.kingWake&&state==='spawn'?'KingWake':clipName);
       if (!clip) continue;
-      const key = state + '/' + clip.name;
+      const key = role + '/' + state + '/' + clip.name;
       if (!motion.has(key)) {
         const punch = polishPunchClip(THREE, scene, clip, kind, state);
-        motion.set(key, punch !== clip ? punch : combatClip(THREE, scene, clip, kind, state, false, cfg.rotationY));
-        if (state === 'attack' && hasAttackVariant(kind)) motion.set('alternateAttack',combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY));
+        const base=punch !== clip ? punch : combatClip(THREE,scene,clip,kind,state,false,cfg.rotationY);
+        motion.set(key,performanceClip(THREE,scene,base,role,state));
+        if (state==='attack' && hasAttackVariant(kind)) {
+          const alternate=combatClip(THREE,scene,clip,kind,state,true,cfg.rotationY);
+          motion.set(key+'/alternate',performanceClip(THREE,scene,alternate,role,state));
+        }
       }
       this.actions[state] = this.mixer.clipAction(motion.get(key));
-      if (state === 'attack' && motion.has('alternateAttack')) this.alternateAttack=this.mixer.clipAction(motion.get('alternateAttack'));
+      if (state === 'attack' && motion.has(key+'/alternate')) this.alternateAttack=this.mixer.clipAction(motion.get(key+'/alternate'));
     }
     this.current = null;
     this.state = '';
@@ -780,6 +789,7 @@ export class GltfVisual extends ImpactVisual {
     this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
     this.mixer.update(dt);
+    if(this.current)this.ink?.update(this.actions[this.state]?this.state:'',this.current,this.current===this.alternateAttack);
     if (this.flashT > 0) {
       this.flashT -= dt;
       const on = this.flashT > 0;
@@ -791,6 +801,7 @@ export class GltfVisual extends ImpactVisual {
   }
 
   dispose() {
+    this.ink?.dispose();
     this.mixer.stopAllAction();
     if(this.ownedMats){
       const model=this.mixer.getRoot();
