@@ -55,7 +55,33 @@ export function encounters(m){
     const a=room(k);
     return Math.max(4,Math.min(48,Math.floor(Math.PI*a.rx*a.rz/7)));
   }
-  return {progress,spawnPoint,capacity,objective:k=>room(k)};
+  const roomLimits=new Map();
+  function waveCapacity(k,maze){
+    const a=room(k);
+    if(!roomLimits.has(a)){
+      // Chairs, islands and planting beds consume arena space too.
+      const cells=maze.walkCells.filter(p=>inside(p,a)&&!maze.blocked(p,.65));
+      roomLimits.set(a,Math.max(4,Math.floor(cells.length*maze.cell**2/5)));
+    }
+    return roomLimits.get(a);
+  }
+  let waveEntry=0;
+  function waveSpawnPoint(hero,maze,k,r){
+    const a=room(k),i=waveEntry++;
+    // Keep a stream arriving from the authored entrances. The other squads
+    // enter along open approaches to the player, inside the same encounter.
+    if(!inside(hero,a)||i%4===3)return spawnPoint(hero,maze,k,r);
+    const gate=doors[i%doors.length][0];
+    const bearing=Math.atan2(gate.z-hero.z,gate.x-hero.x)+(i%3-1)*.28;
+    const reach=4.6+(i%5)*.55;
+    for(let n=0;n<9;n++){
+      const angle=bearing+n*2.39996;
+      const point=new T.Vector3(hero.x+Math.cos(angle)*reach,0,hero.z+Math.sin(angle)*reach);
+      if(inside(point,a)&&!maze.blocked(point,r+.10)&&maze.lineClear(hero,point,r+.04))return point;
+    }
+    return spawnPoint(hero,maze,k,r);
+  }
+  return {progress,spawnPoint,capacity,waveCapacity,waveSpawnPoint,objective:k=>room(k)};
 }
 
 export async function prepareIllustration(id){

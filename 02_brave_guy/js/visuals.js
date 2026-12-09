@@ -1,4 +1,4 @@
-import {createEnemyFooting} from './enemy-footing.js?v=20261209footing';
+import {createEnemyFooting} from './enemy-footing.js?v=20261209hindpaws';
 import {buildPlayerGait} from './player-gait.js?v=20261208stride';
 import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
 import {ActorInk} from './actor-ink.js?v=20261208filament';
@@ -593,7 +593,9 @@ export async function loadModel(kind, cfg) {
       loader = new GLTFLoader();
       SkeletonUtils = utils;
     }
-    const gltf = await loader.loadAsync(cfg.url);
+    const url=cfg.url==='assets/runtime/stage-art/brave_guy_charactor03_ganqiao_final_motion.glb'
+      ? cfg.url+'?v=20261209hindpaws' : cfg.url;
+    const gltf = await loader.loadAsync(url);
     gltf.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
     const bounds=cfg.cacheBounds?new THREE.Box3().setFromObject(gltf.scene):null;
     // Cache spacious animation bounds once; offscreen crowd clones need not be drawn.
@@ -711,7 +713,7 @@ export class GltfVisual extends ImpactVisual {
     }
     this.groundHeight=appearance?.height || cfg.height;
     if (cfg.clips.run && !['student','worker','brave','angel_playable'].includes(kind)) {
-      this.footing=createEnemyFooting(this.root,model);
+      this.footing=createEnemyFooting(this.root,model,kind);
     }
     this.campusProp=attachCampusProp(kind,model);
     this.kabanClock=attachKabanClock(kind,model);
@@ -827,10 +829,13 @@ export class GltfVisual extends ImpactVisual {
   }
 
   playGroundStride(mode,speed) {
-    const state=mode==='idle' || speed<.015 ? 'idle' : mode;
+    const stopped=mode==='idle' || speed<.015;
+    // A single blocked tick at melee range should pause the run clip in
+    // place, without crossfading through idle and restarting its cycle.
+    const state=stopped ? (this.state==='run' && this.footing?.briefStop ? 'run' : 'idle') : mode;
     this.play(state);
     if (this.state!==state) return;
-    this.footing?.select(state,speed);
+    this.footing?.select(stopped?'idle':state,speed);
     if (state!=='idle' && this.current) {
       const stride=this.footing?.stride || this.groundHeight*1.3;
       this.current.timeScale=speed*this.current.getClip().duration/(stride*this.root.scale.x);

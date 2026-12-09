@@ -55,6 +55,20 @@ ROLE=['ganqiao_initial','ganqiao_mid','ganqiao_final']
 def curve(t, keys): return float(np.interp(t, np.linspace(0,1,len(keys)),keys))
 def key(t, f, a):return float(np.interp(t,f,a))
 
+def hind_sole_weights(p, ids, weights, joints, nodes):
+ # Claws and heel pads are rigid below the ankle. Keep the original weights at
+ # the ankle and smoothly remove torso influence towards the two soles.
+ out=weights.copy()
+ height=np.ptp(p[:,1])
+ t=np.clip(((p[:,1]-p[:,1].min())/height-.06)/.09,0,1)
+ keep=t*t*(3-2*t)
+ for side in ['L','R']:
+  paw=joints.index(next(i for i,n in enumerate(nodes) if n.get('name')==side+'_HindPaw'))
+  foot=ids==paw
+  vertices=(keep<1)&((weights*foot).sum(axis=1)>.02)
+  out[vertices]=weights[vertices]*keep[vertices,None]+foot[vertices]*(1-keep[vertices,None])
+ return out
+
 def repack(j,b,sel,idx,p,n,uv,ids,w,im,tex):
  j['bufferViews']=[];j['accessors']=[];b=bytearray()
  pr=j['meshes'][0]['primitives'][0];a=pr['attributes']
@@ -95,7 +109,8 @@ def run(role, raw, output=True, *, motion_role=None):
  small,mid,final=[(motion_role or role)==n for n in ROLE]
  # Retain the original topology; small UV islands on claws and horns must stay intact.
  sel,idx2=np.arange(len(p)),idx
- b,tex=repack(j,b,sel,idx2,p,norm,uv,ids,w,im,tex)
+ export_weights=hind_sole_weights(p,ids,w,js,nd) if role=='ganqiao_final' else w
+ b,tex=repack(j,b,sel,idx2,p,norm,uv,ids,export_weights,im,tex)
  p,norm,uv,ids,w=p[sel],norm[sel],uv[sel],ids[sel],w[sel];idx=idx2.astype('int64')
  print(role,'verts/tris',len(p),len(idx)//3,flush=True)
  def do(name,t):

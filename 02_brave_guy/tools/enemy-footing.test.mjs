@@ -42,7 +42,7 @@ for (const [kind,mode,size,height] of [
     const box=new T.Box3().setFromObject(model),scale=height/(box.max.y-box.min.y);
     const root=new T.Group();
     model.scale.setScalar(scale);model.position.y=-box.min.y*scale;root.add(model);root.updateMatrixWorld(true);
-    const rig=createEnemyFooting(root,model), mixer=new T.AnimationMixer(model);
+    const rig=createEnemyFooting(root,model,kind), mixer=new T.AnimationMixer(model);
     const source=animations.find(a=>a.name===cfg.clips[mode]);
     const clip=performanceClip(T,model,combatClip(T,model,source,kind,mode,false,cfg.rotationY),kind,mode);
     const action=mixer.clipAction(clip).play();
@@ -96,4 +96,50 @@ test('snake keeps its native slithering skeleton', async()=>{
   const {scene}=await loadRig(models.baguashe.url);
   const root=new T.Group();root.add(scene);
   assert.equal(createEnemyFooting(root,scene),null);
+});
+
+test('full dragon completes alternating short pursuit steps and lands in place',async()=>{
+  const kind='ganqiaoFull', cfg=models[kind], {scene:model,animations}=await loadRig(cfg.url);
+  const box=new T.Box3().setFromObject(model),scale=cfg.height/(box.max.y-box.min.y);
+  const root=new T.Group();
+  root.add(model);model.scale.setScalar(scale);model.position.y=-box.min.y*scale;
+  const rig=createEnemyFooting(root,model,kind);
+  const mixer=new T.AnimationMixer(model);
+  mixer.clipAction(animations.find(a=>a.name===cfg.clips.run)).play();
+  root.scale.setScalar(1.3);
+  const legs=rig.legs.filter(l=>l.foot.name.endsWith('HindPaw'));
+  const samples=legs.map((l,j)=>(j===0?[16855,15476]:[348,318]).map(index=>({mesh:l.claw.mesh,index})));
+  const history=[null,null], contacts=[0,0], dt=1/60;
+  function tick(moving){
+    const distance=moving?3*dt:0;
+    root.position.x+=Math.sin(root.rotation.y)*distance;
+    root.position.z+=Math.cos(root.rotation.y)*distance;
+    rig.select(moving?'run':'idle',distance/dt);rig.restore();mixer.update(dt);rig.update(dt);
+    root.updateMatrixWorld(true);
+    return samples.map(pair=>pair.map(vertex));
+  }
+  for(let i=0;i<190;i++){
+    root.rotation.y+=.005;
+    const points=tick(i%4!==3);
+    legs.forEach((l,j)=>{
+      if (!l.planted || i<18) {history[j]=null;return;}
+      if (!history[j]) {history[j]=points[j];contacts[j]++;}
+      points[j].forEach((p,k)=>{
+        assert.ok(p.distanceTo(history[j][k])<.015,'both sole and edge remain planted');
+        assert.ok(p.distanceTo(root.position)<5,'paw stays attached to its limb');
+      });
+    });
+  }
+  assert.ok(contacts.every(n=>n>=3),'both hind legs must lift and land repeatedly');
+  const stop=tick(false);
+  let settled;
+  for(let i=0;i<15;i++){
+    const points=tick(false);
+    points.forEach((pair,j)=>pair.forEach((p,k)=>{
+      const a=stop[j][k];
+      assert.ok(Math.hypot(a.x-p.x,a.z-p.z)<.025,'halt adds no horizontal step');
+      if(i>2) assert.ok(p.distanceTo(settled[j][k])<.015,'hind paw landed by the third tick');
+    }));
+    if(i===2) settled=points;
+  }
 });

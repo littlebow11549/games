@@ -64,7 +64,8 @@ function dressCampus(scene,sun,images,mask,petals,foreground) {
     return maze.nearestWalkable(new T.Vector3(p.x,0,p.z+Math.sin(entry*2.4)*.5),r);
   }
   const objective=k=>mapPoint(561,k<1?1045:k<3?648:235);
-  return {group:floor,progress,spawnPoint,objective,capacity:k=>k<1?14:24,update:ambient.update,dispose(){
+  const capacity=k=>k<1?14:24;
+  return {group:floor,progress,spawnPoint,objective,capacity,waveCapacity:capacity,waveSpawnPoint:spawnPoint,update:ambient.update,dispose(){
     foreground.dispose();ambient.dispose();
     floor.removeFromParent();geometry.dispose();
     for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}

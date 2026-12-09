@@ -88,3 +88,25 @@ export function makeCrowdResolution(){
   },
  };
 }
+
+// Monitor a painted wave below the heavy crowd's rendering threshold.
+// Isolated hitches should not slow down the next reinforcement group.
+export function makeWaveLoad(){
+ let mean=1/60,limited=false;
+ return {
+  get limited(){return limited;},
+  tick(dt,active){
+   if(!active){mean=1/60;limited=false;return;}
+   const sample=Math.min(.10,Math.max(0,dt));
+   mean+=(sample-mean)*(1-Math.exp(-sample/1.4));
+   if(mean>1/38)limited=true;
+   else if(mean<1/48)limited=false;
+  }
+ };
+}
+
+export function waveSupply(roomLimit,deviceLimit,difficulty,limited){
+ const slots=Math.round(deviceLimit*Math.min(1.25,difficulty));
+ const cap=Math.min(roomLimit,limited ? Math.max(4,Math.ceil(slots*.6)) : slots);
+ return {cap,batch:limited ? 1 : Math.max(2,Math.min(4,Math.ceil(cap/7))),interval:limited ? .55 : .28};
+}

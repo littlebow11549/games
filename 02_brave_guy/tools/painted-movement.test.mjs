@@ -59,8 +59,8 @@ test('small and large enemies can follow the floor from each wave entry into the
     const wave=encounters(data);
     for(const radius of [.33,.84])for(let k=0;k<Math.max(1,data.waveCount);k++){
       const hero=maze.nearestWalkable(wave.objective(k),radius+.2);
-      for(let n=0;n<3;n++){
-        const enemy=wave.spawnPoint(hero,maze,k,radius);
+      for(const spawn of [wave.spawnPoint,wave.waveSpawnPoint])for(let n=0;n<4;n++){
+        const enemy=spawn(hero,maze,k,radius);
         const before=enemy.clone(),direction=new T.Vector3();
         assert.ok(!maze.blocked(enemy,radius),id+' enemy spawned inside terrain');
         for(let i=0;i<180 && enemy.distanceTo(hero)>radius+1.2;i++){
@@ -75,4 +75,27 @@ test('small and large enemies can follow the floor from each wave entry into the
     }
     maze.dispose();
   }
+});
+
+test('the gym wave approaches from clear nearby lanes while the meeting room limits occupancy',()=>{
+  const limits=[];
+  for(const id of ['1-2','3-3']){
+    const dir=new URL('../assets/runtime/stage-art/routes/'+id+'/',import.meta.url);
+    const data=JSON.parse(readFileSync(new URL('scene.json',dir)));
+    const {rows,cell,boundary}=navigation(data,readFileSync(new URL('walk.bin',dir)));
+    const maze=makeStoryMaze(T,rows,cell,boundary);
+    const wave=encounters(data),hero=maze.nearestWalkable(wave.objective(0),.8);
+    limits.push(wave.waveCapacity(0,maze));
+    if(id==='1-2'){
+      let near=0,far=0;
+      for(let i=0;i<16;i++){
+        const p=wave.waveSpawnPoint(hero,maze,0,.55),d=p.distanceTo(hero);
+        if(d>=4.4&&d<7&&maze.lineClear(hero,p,.55))near++;
+        if(d>10)far++;
+      }
+      assert.ok(near>=10&&far>=2,'expected close groups and reinforcements from the gym doors');
+    }
+    maze.dispose();
+  }
+  assert.ok(limits[0]>=24 && limits[1]<=10,'occupancy must follow usable room area');
 });

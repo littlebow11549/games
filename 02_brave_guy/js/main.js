@@ -1,7 +1,7 @@
 import {routeShots} from './route-cinema-art.js';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261204palm';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261204palm';
-import {makeCrowdVisualBudget,makeCrowdResolution,needsChaseSight} from './crowd-visual-budget.js?v=20261209footing';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261209crowd';
 import {makeEnemySeparation} from './crowd-separation.js?v=20261127ready';
 import {bossHealthRows} from './boss-health.js?v=20261127burstframe';
 import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
@@ -16,12 +16,12 @@ let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
   if (id==='1-1' && illustrated) {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261208terrain');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261209crowd');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261208terrain');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261209crowd');
     illustration={id,pack:await prepareIllustration(id)};
     return illustration.pack;
   }
@@ -54,7 +54,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
 import { advancePlayerStride, turnPlayer } from './player-locomotion.js?v=20261208stride';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
-import { createVisual, loadModel } from './visuals.js?v=20261209footing';
+import { createVisual, loadModel } from './visuals.js?v=20261209hindpaws';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
@@ -239,9 +239,9 @@ if (!$('dialog') || !$('ov-stages') || !$('loadbar') || !$('btn-lock') || !$('pa
 const QUALITY_KEY = 'braveguy.quality';
 const QUALITY = [
   // crowd：每波總數的倍率；cap：同時在場的小怪上限（超過的排隊，有怪倒下就補上）
-  { name: '低', ratio: 1, shadows: false, shadowSize: 512, crowd: 5, cap: 36 },
-  { name: '中', ratio: 1.5, shadows: true, shadowSize: 1024, crowd: 9, cap: 64 },
-  { name: '高', ratio: 2, shadows: true, shadowSize: 2048, crowd: 11, cap: 80 },
+  { name: '低', ratio: 1, shadows: false, shadowSize: 512, crowd: 5, cap: 36, paintedCap: 16 },
+  { name: '中', ratio: 1.5, shadows: true, shadowSize: 1024, crowd: 9, cap: 64, paintedCap: 24 },
+  { name: '高', ratio: 2, shadows: true, shadowSize: 2048, crowd: 11, cap: 80, paintedCap: 32 },
 ];
 const coarse = matchMedia('(pointer: coarse)').matches;
 const forced = new URLSearchParams(location.search).get('q');
@@ -296,6 +296,7 @@ const burstAura = makeBurstAura(scene);
 const actorShadows=createActorShadows(THREE,scene);
 const crowdVisual=makeCrowdVisualBudget(THREE);
 const crowdResolution=makeCrowdResolution();
+const waveLoad=makeWaveLoad();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 200);
 const CAM_OFFSET = new THREE.Vector3(0, 13, 12.5);
 let { sun } = buildWorld(scene, 'corridor', Q());
@@ -1184,7 +1185,7 @@ const SIZES = [
 ];
 function pickSize() { let r = Math.random() * 100; for (const z of SIZES) { if ((r -= z.w) < 0) return z; } return SIZES[1]; }
 
-function spawnEnemy(kind, at, delay = 0) {
+function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
   let def = ENEMIES[kind] || BOSSES[kind];
   // Scale the Boss presentation only. Its collision and attack dimensions stay on def.
   let size = def.boss ? 1.3 : 1;
@@ -1209,7 +1210,8 @@ function spawnEnemy(kind, at, delay = 0) {
     if(maze?.walkCells){
       if(def.boss) pos.set(maze.boss.x,0,maze.boss.z);
       else if(hallArt?.spawnPoint){
-        pos.copy(hallArt.spawnPoint(hero.pos,maze,game.wave,def.radius));
+        const entry=waveEntry ? hallArt.waveSpawnPoint : hallArt.spawnPoint;
+        pos.copy(entry(hero.pos,maze,game.wave,def.radius));
       }else {
         const prog=hallArt?.progress;
         let cells=maze.walkCells.filter(p=>{const d=dist2d(p,hero.pos);return d>4.9&&d<11.3&&(!prog||prog.allows(p,game.wave));});
@@ -1287,16 +1289,21 @@ function feedDesperation(dt) {
   spawnEnemy(BOSS_FODDER_KIND[stage().map] || 'ganqiao');
 }
 
+function paintedWave(){return !!hallArt?.waveSpawnPoint && !game.rules.tutorial && !game.bossSpawned;}
 function feedQueue(dt) {
   if (!game.queue.length || game.walkTest) return; // QA walk test: no spawns, waves never end
   game.queueT -= dt;
   if (game.queueT > 0) return;
-  game.queueT = hallArt?.capacity ? .38 : .04;
+  const waveEntry=paintedWave();
+  const supply=waveEntry ? waveSupply(hallArt.waveCapacity(game.wave,maze),Q().paintedCap,D().cap,waveLoad.limited) : null;
+  const roomCap=supply?.cap ?? hallArt?.capacity?.(game.wave);
+  game.queueT = supply?.interval ?? (hallArt?.capacity ? .38 : .04);
   // 無雙：只要畫面沒滿就一次補好幾隻，剛清掉一片馬上又塞滿
-  const cap = Math.min(hallArt?.capacity?.(game.wave)??Infinity,Math.round(Q().cap * D().cap * roundCrowd()));
+  const cap = Math.min(roomCap??Infinity,Math.round(Q().cap * D().cap * roundCrowd()));
   const onField = enemies.filter((e) => e.state !== 'dead' && !e.def.boss).length;
-  let budget = Math.min(hallArt?.capacity?2:6, cap - onField, game.queue.length);
-  while (budget-- > 0) spawnEnemy(game.queue.shift());
+  const squad=supply?.batch ?? (hallArt?.capacity ? 2 : 6);
+  let budget = Math.min(squad, cap - onField, game.queue.length);
+  while (budget-- > 0) spawnEnemy(game.queue.shift(),null,0,waveEntry);
 }
 
 // 沿用各關原有配樂規則，讓登場對話／過場先播守關者原曲。
@@ -3259,6 +3266,7 @@ function updateCamera(dt) {
 // 持續掉幀就自動降一級畫質（只降不升，避免來回跳）
 const perf = { acc: 0, n: 0, slow: 0 };
 function watchPerformance(rawDt) {
+  waveLoad.tick(rawDt,game.phase==='playing'&&!game.paused&&game.queue.length&&!game.walkTest&&paintedWave());
   if (game.phase !== 'playing' || game.paused) { crowdResolution.tick(rawDt,0,false); return; }
   if(crowdResolution.tick(rawDt,enemies.length,true)){
     renderer.setPixelRatio(Math.min(devicePixelRatio,Q().ratio)*crowdResolution.scale);

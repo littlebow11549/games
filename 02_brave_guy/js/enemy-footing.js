@@ -46,7 +46,7 @@ function bindClaw(mesh,leg) {
   if (point) leg.claw={...point,mesh,planted:false,lock:v(),offset:v(),swing:v()};
 }
 
-export function createEnemyFooting(root, model) {
+export function createEnemyFooting(root, model, kind) {
   const bone = name => model.getObjectByName(name);
   const hips = bone('Hips') || bone('mixamorigHips') || bone('Body');
   if (!hips) return null; // Coil / serpentine rigs keep their authored slither.
@@ -71,9 +71,19 @@ export function createEnemyFooting(root, model) {
     }
   }
   if (!legs.length) return null;
+  if (kind==='ganqiaoFull') root.updateMatrixWorld(true); // refresh the cloned skin's bind inverse at its gameplay scale
   if (legs.length===4) model.traverse(mesh=>{
     if (mesh.isSkinnedMesh) for (const l of legs) bindClaw(mesh,l);
   });
+  // This rig has four rigid limbs. Track their actual sole positions through
+  // the short stationary ticks that naturally occur at pursuit range.
+  const dragon = kind==='ganqiaoFull' && legs.length===4 && legs.every(l=>l.claw);
+  if (dragon) for (const l of legs) {
+    const {mesh,index}=l.claw;
+    l.claw.bind=root.worldToLocal(mesh.localToWorld(mesh.getVertexPosition(index,v())));
+    l.claw.target=v();
+    l.claw.takeoff=v();
+  }
   const length = legs.reduce((sum,leg)=>sum+leg.length,0)/legs.length;
   const stance = legs.length===4 ? .41 : .44;
   const stride = length*(legs[0].mid ? 3.0 : 2.18);
@@ -86,6 +96,8 @@ export function createEnemyFooting(root, model) {
   const a=v(),b=v(),c=v(),d=v(),e=v(),goalKnee=v(),axis=v();
   const parentQ=q(),turn=q(),targetQ=q();
   let modified=false, started=false, handoff=0, elapsed=0, entry=0, yaw=0, speed=0, backwards=false;
+
+  let stillTime=0;
 
   function restore() {
     if (!modified) return;
@@ -109,16 +121,26 @@ export function createEnemyFooting(root, model) {
     }
   }
   function select(mode,worldSpeed) {
-    if (mode==='idle' || worldSpeed<.015) {interrupt(.23);return;}
+    if (mode==='idle' || worldSpeed<.015) {
+      if (dragon && started) speed=0;
+      else interrupt(.23);
+      return;
+    }
     speed=worldSpeed;
     if (!started || backwards!==(mode==='backstep')) {
       root.getWorldPosition(previousRoot);root.getWorldQuaternion(rotation);
       started=true;handoff=0;rig.transitioning=false;entry=0;yaw=root.rotation.y;
-      rig.phase=stance/2;
+      rig.phase=stance/2;stillTime=0;
       for (const l of legs) {
         l.foot.getWorldPosition(l.start);l.foot.getWorldQuaternion(l.startQ);
         l.last.copy(l.start);l.lastQ.copy(l.startQ);l.lock.copy(l.start);
         l.planted=(rig.phase+l.offset)%1<stance;l.hasLock=true;l.entering=true;l.lockYaw.copy(rotation);
+        if (dragon) {
+          const claw=l.claw;
+          claw.mesh.localToWorld(claw.mesh.getVertexPosition(claw.index,claw.target));
+          claw.takeoff.copy(claw.target);
+          claw.target.y=root.position.y+claw.bind.y*root.scale.y;
+        }
       }
     }
     backwards=mode==='backstep';
@@ -160,11 +182,13 @@ export function createEnemyFooting(root, model) {
     const dyaw=Math.atan2(Math.sin(root.rotation.y-yaw),Math.cos(root.rotation.y-yaw));
     yaw=root.rotation.y;
     forward.set(position.x-previousRoot.x,0,position.z-previousRoot.z);
-    if (forward.lengthSq()>.000001) forward.normalize();
+    const travel=forward.length();
+    stillTime=travel<.00001 && speed===0 ? stillTime+dt : 0;
+    if (travel>.001) forward.multiplyScalar(1/travel);
     else forward.set(0,0,backwards ? -1 : 1).applyQuaternion(rotation);
     previousRoot.copy(position);
     right.set(1,0,0).applyQuaternion(rotation);
-    if (started) rig.phase=(rig.phase+(speed*dt+Math.abs(dyaw)*radius*scale)/(stride*scale))%1;
+    if (started) rig.phase=(rig.phase+((dragon ? travel : speed*dt)+Math.abs(dyaw)*radius*scale)/(stride*scale))%1;
     for (const j of joints) {
       j.p.copy(j.b.position);j.rot.copy(j.b.quaternion);
       if (handoff) {
@@ -238,7 +262,35 @@ export function createEnemyFooting(root, model) {
       if (started && claw) {
         l.foot.updateWorldMatrix(true,false);
         const point=claw.mesh.getVertexPosition(claw.index,a).applyMatrix4(claw.mesh.matrixWorld);
-        if (l.planted) {
+        if (dragon) {
+          const ground=position.y+claw.bind.y*scale;
+          if (stillTime>dt*1.5) {
+            // Finish only the vertical part of the last step. Asking the
+            // idle clip for a new horizontal position would drag the paw.
+            claw.target.y=Math.max(ground,claw.target.y-dt*l.length*scale*12);
+            if (claw.target.y<=ground+.00001) l.planted=true;
+            claw.takeoff.copy(claw.target);
+          } else if (!stillTime) {
+            const p=(rig.phase+l.offset)%1;
+            if (p<stance) {
+              if (!claw.planted) {
+                claw.target.copy(claw.bind).applyMatrix4(root.matrixWorld)
+                  .addScaledVector(forward,stride*scale*(stance/2-p));
+              }
+              claw.target.y=ground;
+            } else {
+              if (claw.planted) claw.takeoff.copy(claw.target);
+              const u=(p-stance)/(1-stance);
+              // Predict the next contact from the moving root; the foot
+              // leaves and arrives at zero horizontal velocity.
+              claw.target.copy(claw.bind).applyMatrix4(root.matrixWorld)
+                .addScaledVector(forward,stride*scale*(1-p+stance/2))
+                .lerp(claw.takeoff,1-smooth(u));
+              claw.target.y=ground+l.length*scale*.22*Math.sin(Math.PI*u)**2;
+            }
+          }
+          claw.offset.copy(claw.target).sub(point).multiplyScalar(1/claw.weight).clampLength(0,l.length*scale*.7);
+        } else if (l.planted) {
           if (!claw.planted) claw.lock.copy(point);
           claw.offset.copy(claw.lock).sub(point).multiplyScalar(1/claw.weight).clampLength(0,l.length*scale*.13);
         } else {
@@ -257,6 +309,8 @@ export function createEnemyFooting(root, model) {
     if (handoff) elapsed+=dt;
     else entry+=dt;
   }
-  const rig={legs,stance,stride,phase:0,transitioning:false,restore,release,interrupt,select,update};
+  const rig={legs,stance,stride,phase:0,transitioning:false,restore,release,interrupt,select,update,
+    get briefStop(){return dragon && started && stillTime<.05;},
+  };
   return rig;
 }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { Fx } from '../js/fx.js';
+import {makeWaveLoad,waveSupply} from '../js/crowd-visual-budget.js';
 import { disposeOwned } from '../js/dispose-owned.js';
 import { GameAudio } from '../js/audio.js';
 globalThis.localStorage={getItem:()=>null};
@@ -20,4 +21,16 @@ test('BGM races reuse downloads and cannot resurrect stopped music; decoded cach
 });
 test('SFX aliases share one fetch and decoded buffer',async()=>{
  const g=new GameAudio(null);let fetched=0,decoded=0;globalThis.fetch=async()=>{fetched++;return{ok:true,arrayBuffer:async()=>new ArrayBuffer(1)}};g.ctx={decodeAudioData:async()=>{decoded++;return{sound:true}}};await Promise.all([g.loadSfx('hit','same.mp3'),g.loadSfx('impact','same.mp3')]);assert.equal(fetched,1);assert.equal(decoded,1);assert.equal(g.sfxBuffers.get('hit'),g.sfxBuffers.get('impact'));
+});
+
+test('slow painted waves pace the queue below 36 actors and recover on stable frames',()=>{
+ const load=makeWaveLoad(), tick=(count,ms)=>{for(let i=0;i<count;i++)load.tick(ms/1000,true);};
+ tick(1,250);assert.equal(load.limited,false);
+ tick(60,50);assert.equal(load.limited,true);
+ assert.deepEqual(waveSupply(80,16,1,true),{cap:10,batch:1,interval:.55});
+ tick(180,16);assert.equal(load.limited,false);
+ assert.deepEqual(waveSupply(80,16,1,false),{cap:16,batch:3,interval:.28});
+ assert.equal(waveSupply(80,32,1,false).cap,32);
+ assert.equal(waveSupply(6,32,2,true).cap,6);
+ load.tick(.1,false);assert.equal(load.limited,false);
 });
