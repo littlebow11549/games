@@ -1,6 +1,6 @@
 # 專案交接入口
 
-- 2026-12-09 勇氣超人收尾：完整歷程與教訓已寫成[收尾總結](handoffs/2026-12-09-brave-guy-closeout.md)。[遊戲製作鐵則與一次下令生產線](GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)規定每次製作先讀鐵則、再寫階段性規劃、才開始設計；範本放在 `.claude/skills/game-workflow/templates/`。AR-021／022／023／026 的處置待使用者決定。只改文件，遊戲程式與正式預設不變。
+- 2026-12-09 勇氣超人收尾：完整歷程與教訓已寫成[收尾總結](handoffs/2026-12-09-brave-guy-closeout.md)。[遊戲製作鐵則與一次下令生產線](GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)規定每次製作先讀鐵則、再寫階段性規劃、才開始設計；範本放在 `.claude/skills/game-workflow/templates/`。使用者決定略過 AR-021／022／023／026 的結案處置和真機驗收。只改文件，遊戲程式與正式預設不變。
 
 - 勇氣超人正式預設更新自由移動、清波地面引路、無雙節奏與五關局部重繪；部署以 Pages 紀錄為準。[版本與重驗方式](handoffs/2026-12-09-brave-guy-walk-route-perspective.md)
 
