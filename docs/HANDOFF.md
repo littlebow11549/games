@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-09 研究 Ossuary（Claude → Fal → Tripo 3D 網頁遊戲）與 character-factory-skills，寫成學習筆記，未改流程與程式。Tripo API 餘額為 0。[筆記](references/2026-12-09-claude-fal-tripo-pipeline.md)
+
 - 2026-12-09 遊戲生產線新增製作人顧問提問與自我 QA：鐵則第 14～17 條，流程改為確認（兩輪選擇題）→ 製作 → 自我 QA 與優化 → 交付；範本為 `templates/producer-questions.md`、`templates/self-qa.md`。[說明](handoffs/2026-12-09-brave-guy-closeout.md#8-追加製作人顧問提問與自我-qa2026-12-09)
 
 - 2026-12-09 勇氣超人收尾：完整歷程與教訓已寫成[收尾總結](handoffs/2026-12-09-brave-guy-closeout.md)。[遊戲製作鐵則與一次下令生產線](GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)規定每次製作先讀鐵則、再寫階段性規劃、才開始設計；範本放在 `.claude/skills/game-workflow/templates/`。使用者決定略過 AR-021／022／023／026 的結案處置和真機驗收。只改文件，遊戲程式與正式預設不變。
