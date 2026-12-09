@@ -14,7 +14,7 @@ const {chromium}=require('playwright');
         let s=911;
         Math.random=()=>((s=Math.imul(1664525,s)+1013904223|0)>>>0)/4294967296;
       });
-      const url=new URL('/02_brave_guy/play.html?dev=all&polish=1&q=1',process.argv[2]||'http://127.0.0.1:8867');
+      const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8867');
       if(mode==='old')url.searchParams.set('musou','off');
       await page.goto(url.href);
       await page.waitForFunction(()=>window.__booted,null,{timeout:60000});

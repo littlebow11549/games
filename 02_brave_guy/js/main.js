@@ -10,7 +10,8 @@ import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
-const motionRoutePreview = new URLSearchParams(location.search).get('polish') === '1';
+// The approved update is the default. Keep an explicit no-storage comparison switch.
+const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
 const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';

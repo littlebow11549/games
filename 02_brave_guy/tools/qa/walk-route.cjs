@@ -7,7 +7,7 @@ const {chromium} = require('playwright');
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const url=new URL('/02_brave_guy/play.html?dev=all&polish=1&q=1',process.argv[2]||'http://127.0.0.1:8867');
+    const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8867');
     await page.goto(url.href);
     await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
     await page.evaluate(()=>__dev.start('1-1'));
@@ -83,7 +83,7 @@ const {chromium} = require('playwright');
     const court = [];
     for (const variant of ['original','candidate']) {
       const entry=new URL(url);
-      if (variant==='original') entry.searchParams.delete('polish');
+      if (variant==='original') entry.searchParams.set('polish','0');
       await page.goto(entry.href);
       await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
       await page.evaluate(()=>__dev.start('1-2'));

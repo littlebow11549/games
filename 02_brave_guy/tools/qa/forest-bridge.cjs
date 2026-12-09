@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});try{
  const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const errors=[],responses=[];p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().includes('west-bridge-polish.webp'))responses.push(r.status())});
- await p.goto(new URL('/02_brave_guy/play.html?dev=all&polish=1&q=1',process.argv[2]||'http://127.0.0.1:8882').href);
+ await p.goto(new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8882').href);
  await p.waitForFunction(()=>window.__booted);
  await p.evaluate(()=>__dev.start('2-1'));
  await p.waitForFunction(()=>{if(__game.dialog)__dev.skipDialog(); return __game.game.phase==='playing'&&!__game.dialog},{timeout:60000});

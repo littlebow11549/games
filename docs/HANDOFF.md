@@ -1,6 +1,6 @@
 # 專案交接入口
 
-- 勇氣超人修正自由移動與清波引路；追加球場隱形碰撞及現有手繪地圖透視稽核。[候選版與重驗方式](handoffs/2026-12-09-brave-guy-walk-route-perspective.md)
+- 勇氣超人正式預設更新自由移動、清波地面引路、無雙節奏與五關局部重繪；部署以 Pages 紀錄為準。[版本與重驗方式](handoffs/2026-12-09-brave-guy-walk-route-perspective.md)
 
 - 勇氣超人 R 氣功震地「先落地、再餘震」經使用者指示改為正式預設；部署以 Pages 紀錄為準。[驗證與重現](handoffs/2026-12-08-brave-guy-battle-fx.md#氣功震地雙拍試作2026-12-09)
 

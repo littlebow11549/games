@@ -10,7 +10,7 @@ const {chromium}=require('playwright');
    p.on('pageerror',e=>errors.push(e.message));
    p.on('response',r=>{if(r.url().includes('3-4_message-floor-polish.webp'))art.push(r.status());});
    const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8894');
-   if(polish)url.searchParams.set('polish','1');
+   if(!polish)url.searchParams.set('polish','0');
    await p.goto(url.href); await p.waitForFunction(()=>window.__booted,null,{timeout:60000});
    await p.evaluate(()=>__dev.start('3-4'));
    await p.waitForFunction(()=>{if(__game.dialog)__dev.skipDialog();return __game.game.phase==='playing'&&!__game.dialog;},null,{timeout:60000});

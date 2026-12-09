@@ -6,7 +6,7 @@ const {chromium}=require('playwright');
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const errors=[]; page.on('pageerror',e=>errors.push(e.message));
-    const url=new URL('/02_brave_guy/play.html?polish=1&dev=all&q=1',process.argv[2]||'http://127.0.0.1:8885');
+    const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8885');
     await page.goto(url.href);await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
     await page.evaluate(()=>__dev.start('2-1'));
     await page.waitForFunction(()=>{if(__game.dialog)__dev.skipDialog();return __game.game.phase==='playing'&&!__game.dialog},{timeout:60000});

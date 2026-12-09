@@ -14,7 +14,7 @@ const cases={
     const errors=[], assets=new Set(), result=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.ok()&&r.url().includes('-polish.webp'))assets.add(r.url());});
-    const url=new URL('/02_brave_guy/play.html?dev=all&polish=1&q=1',process.argv[2]||'http://127.0.0.1:8886');
+    const url=new URL('/02_brave_guy/play.html?dev=all&q=1',process.argv[2]||'http://127.0.0.1:8886');
     await page.goto(url.href);
     await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
     for(const [id,cuts] of Object.entries(cases)){
