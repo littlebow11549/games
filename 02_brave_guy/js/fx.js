@@ -1,5 +1,5 @@
 import {screenSpriteMaterial} from './energy-art.js?v=20261208filament';
-import {dangerDisc,dangerLane,outwardWave,fractureMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261208filament';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261209quake';
 import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
 import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208knuckle';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
@@ -186,6 +186,14 @@ export class Fx {
     const m=wind?fanWake(pos,radius,color):outwardWave(pos,radius,color);
     m.userData.releaseWave=true;
     return this.add(m,life,k=>{m.material.uniforms.phase.value=k;});
+  }
+
+  braveQuake(pos,radius,beat,reduced=false) {
+    // The player's ground contact must read even under overlapping enemy waves.
+    if(this.items.some(it=>it.obj.userData.quakeBeat===beat))return null;
+    const mark=braveQuakeMark(pos,radius,beat,reduced);
+    mark.userData.quakeBeat=beat;
+    return this.add(mark,beat==='echo'?.39:.48,k=>{mark.material.uniforms.phase.value=k;});
   }
 
   groundFracture(pos,radius,color,yaw,reduced) {

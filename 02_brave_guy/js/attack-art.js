@@ -137,6 +137,57 @@ export function outwardWave(p,r,color){
  `,1,impactWaveShape.edge),.19);
  m.name='Attack | faceted pressure wave';return m;
 }
+// Two visually distinct beats share one ground draw each; neither changes the hit.
+export function braveQuakeMark(pos,radius,beat,reduced=false){
+ const outer=beat==='echo';
+ const mat=material(outer?0xde8f36:0xffac40,radial+`
+   float t=phase;
+   float live=mirror;
+   float turn=(ang/6.283185+.5)*9.;
+   float sector=floor(turn), u=fract(turn)-.5;
+   float seed=fract(sin(mod(sector,9.)*61.79+12.2)*1321.9);
+   float crest=sin(ang*5.+.9)*.020+sin(ang*9.-.25)*.012;
+   ${outer?`
+   // Gaps keep the second beat lighter than the impact and unlike a warning outline.
+   float reach=mix(.33,.958,live>.5?1.-pow(1.-t,2.):.88);
+   float rim=r-reach+crest;
+   float islands=1.-smoothstep(.24,.46,abs(u+.06*sin(r*34.)));
+   float inner=ink(rim+.077,.009)*islands*smoothstep(.37,.61,seed);
+   float lead=ink(rim,.018)*islands;
+   float wake=(1.-smoothstep(.013,.086,abs(rim+.035)))*islands*.38;
+   vec3 rgb=mix(mix(dark,tone,.53),vec3(1.,.83,.47),clamp(lead+inner*.4,0.,1.));
+   float a=max(wake,max(lead*.79,inner*.61))*pow(1.-t,.92);
+   `:`
+   // A short cream contact, dark scored core and asymmetrical travelling gold lips.
+   float reach=min(.94,.53+seed*.42);
+   float travel=live>.5?min(reach,.23+3.8*t):reach;
+   float bend=(abs(fract(r*(2.8+seed)+seed)-.5)-.25)*(.31+seed*.3);
+   float axis=(u-bend+.16*(seed-.5))*r;
+   float fork=axis-(r-(.23+seed*.17))*(.31+seed*.49);
+   float cut=min(abs(axis),abs(fork)+max(0.,.25+seed*.20-r));
+   float width=mix(.023,.005,smoothstep(.10,reach,r));
+   float rock=1.-smoothstep(width,width+.010,cut);
+   float lips=ink(cut-width*.83,.006);
+   float head=(1.-smoothstep(.04,.23,abs(r-travel)));
+   float mask=smoothstep(.08,.20,r)*(1.-smoothstep(travel-.045,travel,r));
+   float ripple=r-(live>.5?mix(.18,.93,1.-pow(1.-t,2.5)):.87)+crest;
+   float shoulder=(1.-smoothstep(.016,.061,abs(ripple+.027)))*(1.-smoothstep(.29,.48,abs(u)));
+   float blade=ink(ripple,.011)*shoulder*(1.-smoothstep(.41,.82,t));
+   float starR=r/(.10+.060*pow(abs(cos(ang*2.+.38)),6.));
+   float star=(1.-smoothstep(.57,1.,starR))*(1.-smoothstep(0.,.27,t))*(live>.5?.76:.22);
+   float hot=max(star,max(blade,lips*(.46+.45*head)*mask));
+   vec3 rgb=mix(mix(dark,tone,.16),tone,clamp(shoulder*.53+lips*mask*.33,0.,1.));
+   rgb=mix(rgb,mix(vec3(1.,.74,.30),vec3(1.,.97,.84),star),clamp(hot*1.16,0.,1.));
+   float a=max(star,max(shoulder*.51,max(rock*.83*mask,lips*.93*mask)))*pow(1.-t,1.7);
+   `}
+   a*=1.-smoothstep(.964,.995,r);
+ `,1,1,reduced?0:1);
+ const mesh=ground(pos,radius*2,mat,.18);
+ mesh.name=outer?'Brave Quake | outer echo':'Brave Quake | contact and fractures';
+ // Enemy warning overlays draw later; ground shadows and opaque depth still apply.
+ mesh.renderOrder=-1;
+ return mesh;
+}
 export function fanWake(pos,radius,color){
  const mat=material(color,radial+`
    float advance=1.-pow(1.-phase,2.);

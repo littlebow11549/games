@@ -7,6 +7,7 @@ import {bossHealthRows} from './boss-health.js?v=20261127burstframe';
 import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
+const quakePreview=new URLSearchParams(location.search).get('vfx')==='quake';
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
@@ -59,9 +60,9 @@ import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
 import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261126dragon';
 import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261126folaidi';
 import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261126jiasen';
-import {beamInk,kiOrb} from './attack-art.js?v=20261208filament';
+import {beamInk,kiOrb} from './attack-art.js?v=20261209quake';
 import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261208filament';
-import { Fx } from './fx.js?v=20261208knuckle';
+import { Fx } from './fx.js?v=20261209quake';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
@@ -2707,9 +2708,12 @@ function updateHero(dt) {
     const s = SKILLS.skill3;
     if (hero.data.step === 0 && hero.t >= 0.26) {
       hero.data.step = 1;
-      fx.releaseWave(hero.pos,s.radius,0xffad45,.5);
-      fx.groundFracture(hero.pos,s.radius,0xffb84b,hero.yaw,reducedBattleMotion.matches);
-      if(!reducedBattleMotion.matches)fx.burst(hero.pos,0xffdf91,16,9,.3,.22);
+      if(quakePreview)fx.braveQuake(hero.pos,s.radius,'contact',reducedBattleMotion.matches);
+      else {
+        fx.releaseWave(hero.pos,s.radius,0xffad45,.5);
+        fx.groundFracture(hero.pos,s.radius,0xffb84b,hero.yaw,reducedBattleMotion.matches);
+      }
+      if(!reducedBattleMotion.matches)fx.burst(hero.pos,0xffdf91,16,quakePreview?7:9,.3,quakePreview?.15:.22);
       game.shake = Math.max(game.shake, 0.8);
       audio.sfx('boom');
       areaStrike(hero.pos, s.radius, s.mult, { kb: s.kb, launch: s.launch, stun: s.stun, heavy: true, src: 'skill3' });
@@ -2717,7 +2721,8 @@ function updateHero(dt) {
     }
     if (hero.data.step === 1 && hero.t >= 0.46) {
       hero.data.step = 2;
-      fx.releaseWave(hero.pos,s.ripple,0xffd67d,.4);
+      if(quakePreview)fx.braveQuake(hero.pos,s.ripple,'echo',reducedBattleMotion.matches);
+      else fx.releaseWave(hero.pos,s.ripple,0xffd67d,.4);
       areaStrike(hero.pos, s.ripple, s.rippleMult, { kb: 5, launch: 5 });
     }
     if (hero.t >= s.dur) hero.state = 'free';

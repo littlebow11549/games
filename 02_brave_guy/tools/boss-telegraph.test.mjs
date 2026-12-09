@@ -53,3 +53,31 @@ test('ground fractures use the strike footprint and fade in place with reduced m
  close(moving.material.uniforms.phase.value,.5);
  fx.clear();assert.equal(fx.scene.children.length,0);
 });
+
+test('Brave Quake preview layers distinct ground beats under warnings and releases both objects',()=>{
+ const fx=new Fx(new THREE.Scene()), pos=new THREE.Vector3(-1,0,4);
+ const warning=fx.telegraph(pos,4,1.2,0xfb4939,'impact');
+ const contact=fx.braveQuake(pos,11,'contact',false);
+ const echo=fx.braveQuake(pos,17,'echo',true);
+ assert.equal(fx.braveQuake(pos,11,'contact',false),null);
+ assert.notEqual(contact.material.fragmentShader,echo.material.fragmentShader);
+ assert.doesNotMatch(contact.material.fragmentShader,/float islands/);
+ assert.match(echo.material.fragmentShader,/float islands/);
+ for(const [mesh,radius] of [[contact,11],[echo,17]]){
+  close(mesh.geometry.parameters.width*.5,radius);
+  close(mesh.position.x,pos.x);close(mesh.position.z,pos.z);
+  assert.ok(mesh.renderOrder<warning.renderOrder);
+  assert.equal(mesh.material.depthTest,true);
+  assert.equal(mesh.material.depthWrite,false);
+ }
+ close(contact.material.uniforms.mirror.value,1);
+ close(echo.material.uniforms.mirror.value,0);
+ fx.update(.195);
+ close(echo.material.uniforms.phase.value,.5);
+ fx.update(.21);
+ assert.equal(echo.parent,null);
+ assert.equal(contact.parent,fx.scene);
+ fx.update(.08);
+ assert.equal(contact.parent,null);
+ assert.equal(warning.parent,fx.scene);
+});
