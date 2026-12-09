@@ -30,3 +30,9 @@
 原稿在 `02_brave_guy/assets/source/pic/cinematics/`。36 張三格分鏡與 1 張四姿勢原圖共輸出 112 幅獨立 WebP。三格以實際分界裁切，透明角色保留 RGBA。重新執行 `python3 02_brave_guy/tools/build-route-cinematics.py` 會逐張驗證像素並更新[過場素材清冊](../../02_brave_guy/assets/records/brave_guy_ar028_cinema_frames.json)。這些圖片依過場載入。
 
 以遊戲目錄啟動靜態伺服器後，執行 `node 02_brave_guy/tools/qa/route-cinematics.cjs <遊戲網址>` 可用 Playwright 從遊戲入口檢查 16 關、雙首領方位、場景轉換、片尾和初次進入遊戲。可用 `CHROME_PATH` 指定 Chrome 執行檔，`SHOT_DIR` 儲存實機截圖。
+
+## 12-09 正式版：開頭維持新版，關卡回第一版
+
+開頭維持新版七幕，片尾維持原先的版本。Boss 進場、勝敗、初次變身反應、最終戰第一擊及覺醒改讀既有第一版圖檔；佛賴弟王讀三張原本獨立的圖，其他角色讀第一版三格分鏡。跨章回到對話呈現。沒有新增或重壓圖片，沿用既有 WebP；音效、配樂、戰鬥地圖及存檔格式不改。私人 16 關候選與全開設定未合併。
+
+勇氣衝拳在 1-0 教學開放變身與 3-1 首波後取回變身時同步解鎖。未變身時 Q 保持勇氣推掌，3-2 仍解鎖第二招。新版入口標記 `20261209classicmidlive`。發布驗證以 GitHub Pages 為準；尚未驗收實體 iPhone。

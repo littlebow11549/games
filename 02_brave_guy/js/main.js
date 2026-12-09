@@ -1,6 +1,5 @@
 import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261209groundguide';
 import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261209musou';
-import {routeShots} from './route-cinema-art.js';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261204palm';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261204palm';
 import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261209crowd';
@@ -71,15 +70,15 @@ import { Fx } from './fx.js?v=20261209quakelive';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
-import { createCinematics } from './cinematics.js?v=20261204routefilm';
+import { createCinematics } from './cinematics.js?v=20261209classicmidlive';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261202portraitgate';
 import { createOpening } from './opening.js?v=20261204routefilm';
 import { createMenuMotion } from './menu-motion.js?v=20261120castfix';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261120assets';
 import { Input, lockViewport } from './input.js?v=20261204keys';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261204routefilm';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261209classicmidlive';
 import { GameAudio } from './audio.js?v=20261127transformaudio';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261204routefilm';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261209classicmidlive';
 import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261120assets';
 import { makeMaze } from './maze.js?v=20261120assets';
 import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261209footing';
@@ -738,7 +737,7 @@ function startStage(index, character=null) {
   game.rules = st.rules || {};
   game.abilities = stageAbilities(index);
   if(guest())for(const ability of ['transform','skill1','skill2','skill3','ult'])game.abilities.add(ability);
-  if (game.rules.tutorial) game.abilities.add('transform'); // 序章就是學變身的地方
+  if (game.rules.tutorial) for (const ability of ['transform','skill1']) game.abilities.add(ability);
   clearField();
   resetHero();
   Object.assign(game, { phase: 'playing', time: 0, kills: 0, wave: -1, waveTimer: 0.8, hitstop: 0, shake: 0, paused: false, combo: 0, comboT: 0,
@@ -767,7 +766,6 @@ const startGame = () => startStage(game.stage);
 // ---------- 對話 ----------
 
 // 播放一段對話，播完呼叫 done。對話期間遊戲暫停。
-const chapterShots = routeShots('years');
 const transformArt = createTransformArt($('tf-art'), (id, stillCurrent) => {
   for (const sound of TRANSFORM_SFX[id] || []) audio.sfx(sound, {sampleOnly: true, stillCurrent});
 });
@@ -784,10 +782,6 @@ function showLine() {
   if (dialog.pendingLine) return;
   $('dialog').hidden = false;
   const [who, text, art] = dialog.lines[dialog.i];
-  const chapter = $('chapter-still');
-  const frame = art === 'dorm-dawn' ? chapterShots[0] : art === 'office-night' ? chapterShots[1] : null;
-  chapter.hidden = !frame;
-  if (frame && chapter.getAttribute('src') !== frame) chapter.src = frame;
   const transformation = dialog.lines === FIRST_TRANSFORM;
   transformArt.show(transformation ? art : null,
     transformation ? dialog.lines[dialog.i + 1]?.[2] : null);

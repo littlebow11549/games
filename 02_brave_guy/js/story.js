@@ -28,7 +28,7 @@ export const STAGES = [
   // ================= 地圖一 校園 =================
   {
     id: '1-0', map: 1, name: '宿舍房間', sub: '不想面對今天', theme: 'dorm', form: 'student',
-    waves: [{ ganqiao: 5 }, { ganqiao: 8 }], boss: null, grant: 'transform', grantName: '變身',
+    waves: [{ ganqiao: 5 }, { ganqiao: 8 }], boss: null, grant: 'transform+skill1', grantName: '變身、勇氣衝拳',
     rules: { tutorial: true, courageBoost: 3 },
     intro: [
       [H, '再五分鐘……期中考……明天再說……'],
@@ -50,7 +50,7 @@ export const STAGES = [
   },
   {
     id: '1-1', map: 1, name: '教學大樓長廊', sub: '拖延與期限', theme: 'corridor', form: 'student',
-    waves: [{ ganqiao: 10, folaidi: 2 }, { ganqiao: 14, folaidi: 3 }], boss: 'folaidiKing', grant: 'skill1', grantName: '勇氣衝拳',
+    waves: [{ ganqiao: 10, folaidi: 2 }, { ganqiao: 14, folaidi: 3 }], boss: 'folaidiKing', grant: null,
     rules: { junxiong: true },
     intro: [
       [H, '報告、小考、分組、社團成果……全部都今天截止？'],
@@ -265,7 +265,7 @@ export const STAGES = [
     waves: [{ kaban: 6 }, { kaban: 10, jiamang: 3 }], boss: 'kabanKing', grant: null,
     rules: { enemyHpMultWave0: 0.35 },
     mid: {
-      afterWave: 0, grant: 'transform',
+      afterWave: 0, grant: 'transform+skill1',
       dialog: [
         ['', '在失物招領箱裡找到一頂黃色棒球帽，帽裡夾著撕下來的履歷一角。'],
         [H, '「興趣：打籃球（很爛但是喜歡）」。……這是我寫的？'],
@@ -299,7 +299,7 @@ export const STAGES = [
   },
   {
     id: '3-2', map: 3, name: '開放式辦公室與茶水間', sub: '小圈圈與甩鍋', theme: 'openoffice', form: 'worker',
-    waves: [{ jiamang: 6, kaban: 6 }, { jiamang: 8, kaban: 8 }], boss: 'duo', grant: 'skill1+skill2', grantName: '勇氣衝拳、氣功彈',
+    waves: [{ jiamang: 6, kaban: 6 }, { jiamang: 8, kaban: 8 }], boss: 'duo', grant: 'skill2', grantName: '氣功彈',
     rules: { junxiong: true },
     intro: [
       [H, '茶水間就在旁邊，怎麼拿個杯子還要繞過兩排工位？'],

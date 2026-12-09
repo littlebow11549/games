@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-09 勇氣超人：新版開頭保留，關卡過場還原第一版，勇氣衝拳同步解鎖。[正式版更新](handoffs/2026-12-04-brave-guy-route-cinematics.md#12-09-正式版開頭維持新版關卡回第一版)
+
 - 2026-12-09 研究 Hollowcore（Claude＋fal 動畫風射擊遊戲），分析其快速且風格統一的原因與勇氣超人的差距，寫成學習筆記；未改流程與程式，是否改走 API 待使用者決定。[筆記](references/2026-12-09-hollowcore-fal-anime-shooter.md)
 
 - 2026-12-09 研究 Ossuary（Claude → Fal → Tripo 3D 網頁遊戲）與 character-factory-skills，寫成學習筆記。依使用者「以我們的流程為主」，只把八項值得參考的做法併入生產線與範本（§3.4、提問 5b、自我 QA 只看證據、一段話總結），未改程式。Tripo API 餘額為 0。[筆記](references/2026-12-09-claude-fal-tripo-pipeline.md)

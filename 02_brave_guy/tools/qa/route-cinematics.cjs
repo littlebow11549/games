@@ -21,16 +21,16 @@ async function check(origin,selected){
       await frame.evaluate(id=>__dev.start(id),id);
       await wait(id=>__dev.state().stage===id&&__game.game.phase==='dialog',id);
       if(id==='3-0'){
-        await frame.locator('#chapter-still').evaluate(img=>img.decode());
-        assert.match(await frame.locator('#chapter-still').getAttribute('src'),/years_route-2/);
+        assert.equal(await frame.locator('#chapter-still').isVisible(),false);
       }
       await frame.evaluate(()=>__dev.skipDialog());
       if(!boss){
         await frame.evaluate(()=>__game.endGame(false));
         await mode('defeat');await seek(1);
-        assert.equal(await frame.locator('#cinema').getAttribute('data-location'),'defeat');
+        assert.equal(await frame.locator('#cinema').getAttribute('data-location'),null);
+        assert.equal(await frame.locator('.picture-film').isVisible(),true);
         await seek(8);assert.equal(await frame.locator('#cinema').getAttribute('data-defeat-shot'),'3');
-        await skip();console.log(id,'defeat on original floor');continue;
+        await skip();console.log(id,'first-edition defeat frames');continue;
       }
       if(id==='1-1'){
         await frame.evaluate(()=>{__game.save.seenTransform=false;__dev.fill();});
@@ -40,7 +40,7 @@ async function check(origin,selected){
         await wait(()=>document.querySelector('#tf-art').dataset.frame==='waiting_1');
         const reaction=frame.locator('#tf-art .tf-picture img');
         await reaction.evaluate(im=>im.decode());
-        assert.match(await reaction.getAttribute('src'),/transform_reactions_route-1/);
+        assert.match(await reaction.getAttribute('src'),/tf_waiting_1/);
         assert.equal(await frame.locator('#tf-art').evaluate(el=>getComputedStyle(el).backgroundImage),'none');
         await frame.evaluate(()=>__dev.skipDialog());
         await wait(()=>__game.game.phase==='playing');
@@ -54,7 +54,7 @@ async function check(origin,selected){
       const keys=boss==='duo'?['xinji','baguashe']:[boss];
       for(const [i,key] of keys.entries()){
         await seek(i*12+.3);
-        assert.equal(await frame.locator('#cinema').getAttribute('data-location'),'boss');
+        assert.equal(await frame.locator('#cinema').getAttribute('data-location'),null);
         await seek(i*12+4.2);
         assert.equal(await frame.locator('#cinema').getAttribute('data-storyboard'),key);
         assert.equal(await frame.locator('#cinema').getAttribute('data-beat'),'1');
@@ -77,8 +77,7 @@ async function check(origin,selected){
       if(id==='2-2'){
         await frame.locator('#ov-next').click();
         await frame.evaluate(()=>{while(__game.dialog.i<__game.dialog.lines.length-1)__game.advanceDialog();});
-        await frame.locator('#chapter-still').evaluate(img=>img.decode());
-        assert.match(await frame.locator('#chapter-still').getAttribute('src'),/years_route-1/);
+        assert.equal(await frame.locator('#chapter-still').isVisible(),false);
       }
       if(id==='4-1'){
         await frame.locator('#ov-next').click();await mode('ending');await seek(2.2);

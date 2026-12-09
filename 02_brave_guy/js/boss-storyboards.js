@@ -1,5 +1,5 @@
-import {routeShots} from './route-cinema-art.js';
-// Each narrative shot uses its own native-resolution panel.
+import {assetPath} from './asset-paths.js';
+// First-edition dedicated stills and three-row storyboards.
 export const BOSS_INTRO_TIMING=Object.freeze({cuts:Object.freeze([4,8]),duration:12});
 export const BOSS_STORYBOARDS={
  folaidiKing:{...BOSS_INTRO_TIMING,fx:'mist'},
@@ -22,11 +22,14 @@ export const BOSS_STORYBOARDS={
 export function createBossStoryboard(root,audioProvider){
  const canvas=document.createElement('canvas');canvas.className='cinema-storyboard';canvas.setAttribute('aria-hidden','true');root.prepend(canvas);
  const ctx=canvas.getContext('2d'),cache=new Map(),backdrop=document.createElement('canvas');let backKey=null;let key=null,definition=null;
- function images(k){return routeShots('boss_'+k+'_storyboard').map(url=>{
+ const filesFor=k=>(k==='folaidiKing'
+  ? ['folaidi_corridor','folaidi_eyes','folaidi_reveal']
+  : ['boss_'+k+'_storyboard']).map(file=>assetPath('assets/runtime/lossless/pic/cinematics/'+file+'.webp'));
+ function images(k){return filesFor(k).map(url=>{
   if(!cache.has(url)){const image=new Image();image.src=url;cache.set(url,image);}
   return cache.get(url);
  });}
- function prepare(kinds){const wanted=new Set(kinds.flatMap(k=>routeShots('boss_'+k+'_storyboard')||[]));for(const url of cache.keys())if(!wanted.has(url))cache.delete(url);return Promise.all(kinds.filter(k=>BOSS_STORYBOARDS[k]).flatMap(k=>images(k).map(im=>im.decode().catch(error=>{for(const [file,image] of cache)if(image===im)cache.delete(file);throw error;}))));}
+ function prepare(kinds){const wanted=new Set(kinds.filter(k=>BOSS_STORYBOARDS[k]).flatMap(filesFor));for(const url of cache.keys())if(!wanted.has(url))cache.delete(url);return Promise.all(kinds.filter(k=>BOSS_STORYBOARDS[k]).flatMap(k=>images(k).map(im=>im.decode().catch(error=>{for(const [file,image] of cache)if(image===im)cache.delete(file);throw error;}))));}
  function ready(){return key&&images(key).every(im=>im.complete&&im.naturalWidth>0);}
  function start(k){key=k;definition=BOSS_STORYBOARDS[k];images(k);root.dataset.storyboard=k;root.dataset.artReady='false';root.dataset.beat='0';audioProvider()?.stopLoops?.();audioProvider()?.duckBgm?.(.38);}
  function stop(){key=null;definition=null;delete root.dataset.storyboard;delete root.dataset.beat;canvas.hidden=true;audioProvider()?.duckBgm?.(1);}
