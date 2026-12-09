@@ -27,7 +27,7 @@ const assert=require('node:assert/strict');
     await route.fulfill({response:r,body:src+'\nwindow.__qa={frame,fx,renderer,scene,hero,game,setForm,snapStageCamera,render:()=>{updateCamera(0);renderer.render(scene,camera);},run:()=>frame(last+1000/60)};'});
   });
   const url=new URL('/02_brave_guy/play.html?q=1',process.argv[3]||'http://127.0.0.1:8867');
-  if(!old)url.searchParams.set('vfx','quake');
+  if(old)url.searchParams.set('vfx','legacy');
   await page.goto(url.href);
   await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
   const initial=await page.evaluate(()=>{
@@ -74,7 +74,7 @@ const assert=require('node:assert/strict');
       __qa.run();
       return {t:hero.t,step:hero.data?.step,form:hero.state,fx:fx.items.map(f=>f.obj.name).filter(Boolean),hp:__game.enemies.map(e=>e.hp),draws:renderer.info.render.calls};
     });frames.push(r);
-    if(n%2===0 && (!reduced||[16,22,30,42].includes(n)))await page.screenshot({path:dir+'/'+String(n/2).padStart(3,'0')+'.png',timeout:12000});
+    if(!process.env.QA_NO_SCREENSHOTS && n%2===0 && (!reduced||[16,22,30,42].includes(n)))await page.screenshot({path:dir+'/'+String(n/2).padStart(3,'0')+'.png',timeout:12000});
   }
   console.log('errors',errors.filter(e=>!/404|AudioContext/.test(e)));
   fs.writeFileSync(dir+'/trace.json',JSON.stringify({setup,frames,errors},null,2));
