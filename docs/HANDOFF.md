@@ -1,6 +1,6 @@
 # 專案交接入口
 
-- 2026-12-09 研究 Ossuary（Claude → Fal → Tripo 3D 網頁遊戲）與 character-factory-skills，寫成學習筆記，未改流程與程式。Tripo API 餘額為 0。[筆記](references/2026-12-09-claude-fal-tripo-pipeline.md)
+- 2026-12-09 研究 Ossuary（Claude → Fal → Tripo 3D 網頁遊戲）與 character-factory-skills，寫成學習筆記。依使用者「以我們的流程為主」，只把八項值得參考的做法併入生產線與範本（§3.4、提問 5b、自我 QA 只看證據、一段話總結），未改程式。Tripo API 餘額為 0。[筆記](references/2026-12-09-claude-fal-tripo-pipeline.md)
 
 - 2026-12-09 遊戲生產線新增製作人顧問提問與自我 QA：鐵則第 14～17 條，流程改為確認（兩輪選擇題）→ 製作 → 自我 QA 與優化 → 交付；範本為 `templates/producer-questions.md`、`templates/self-qa.md`。[說明](handoffs/2026-12-09-brave-guy-closeout.md#8-追加製作人顧問提問與自我-qa2026-12-09)
 
