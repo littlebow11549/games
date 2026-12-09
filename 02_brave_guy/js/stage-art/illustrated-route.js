@@ -84,12 +84,29 @@ export function encounters(m){
   return {progress,spawnPoint,capacity,waveCapacity,waveSpawnPoint,objective:k=>room(k)};
 }
 
-export async function prepareIllustration(id){
+export async function prepareIllustration(id,{polish=false}={}){
   const dir=new URL(id+'/',base),loader=new T.ImageLoader();
   const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
   const m=await (await get('scene.json?v=20261208terrain')).json();
-  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin?v=20261208terrain').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
-  return {meta:navigation(m,new Uint8Array(field)),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
+  const [foreground,field,images,patch]=await Promise.all([
+    loadPaintedDepth(id),get('walk.bin?v=20261208terrain').then(r=>r.arrayBuffer()),
+    Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href))),
+    polish&&id==='1-2' ? get('walk-polish.json?v=20261209walkroute').then(r=>r.json()) : null
+  ]);
+  const bytes=new Uint8Array(field);
+  if(patch){
+    if (patch.fieldSize.join()!==m.fieldSize.join() || bytes.length!==m.fieldSize[0]*m.fieldSize[1]) throw Error(id+' walk patch size');
+    for(const [i,data] of patch.runs){
+      const run=atob(data);
+      if(!Number.isInteger(i)||i<0||i+run.length>bytes.length) throw Error(id+' walk patch offset');
+      for(let j=0;j<run.length;j++) bytes[i+j]=run.charCodeAt(j);
+    }
+    for(const [i,row] of patch.rows){
+      if(!Number.isInteger(i)||typeof row!=='string'||row.length!==m.rows[i]?.length) throw Error(id+' walk patch row');
+      m.rows[i]=row;
+    }
+  }
+  return {meta:navigation(m,bytes),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
 }
 
 function dress(scene,sun,m,images,foreground){

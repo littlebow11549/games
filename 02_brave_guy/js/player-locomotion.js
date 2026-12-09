@@ -26,3 +26,15 @@ export function turnPlayer(yaw, x, z, dt) {
   const maxTurn = 16 * dt;
   return yaw + Math.max(-maxTurn, Math.min(maxTurn, shortest));
 }
+
+// Follow accepted travel, not the previous frame's velocity. Reversing the
+// stick must not move or face backwards; releasing it must not coast.
+export function followPlayerInput(position, moveBy, input, speed, dt) {
+  if (!input.len || dt <= 0) return { speed: 0, yaw: null };
+  const { x, z } = position;
+  moveBy(input.x * speed * dt, input.y * speed * dt);
+  const dx = position.x - x, dz = position.z - z;
+  const distance = Math.hypot(dx, dz);
+  if (distance < 1e-5) return { speed: 0, yaw: null };
+  return { speed: distance / dt, yaw: Math.atan2(dx, dz) };
+}

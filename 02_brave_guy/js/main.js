@@ -8,6 +8,7 @@ import {showSupportBubble} from './support-bubble.js?v=20261127flamework';
 import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
+const motionRoutePreview = new URLSearchParams(location.search).get('polish') === '1';
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
@@ -22,8 +23,8 @@ async function prepareCampaignScene(id){
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261209crowd');
-    illustration={id,pack:await prepareIllustration(id)};
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261209walkroute');
+    illustration={id,pack:await prepareIllustration(id,{polish:motionRoutePreview})};
     return illustration.pack;
   }
   campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261204campusmap');
@@ -53,7 +54,7 @@ import { RunRecords, formatTime, words } from './run-records.js?v=20261120assets
 import { disposeOwned } from './dispose-owned.js?v=20261120assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { buildWorld, ARENA_RADIUS } from './world.js?v=20261120assets';
-import { advancePlayerStride, turnPlayer } from './player-locomotion.js?v=20261208stride';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261209walkroute';
 import { punchTiming } from './protagonist-punch.js?v=20261208weight';
 import { createVisual, loadModel } from './visuals.js?v=20261209hindpaws';
 import { createActorShadows } from './actor-shadows.js?v=20261127artdirection';
@@ -376,6 +377,38 @@ const alive = (e) => e.state !== 'dead' && e.state !== 'spawn';
 const stats = () => {const base=FORM[hero.form === 'brave' ? 'brave' : 'student'];return hero.guestBurstT>0?{...base,atk:base.atk*1.5,speed:base.speed*1.15,hurtMult:base.hurtMult*.8}:base;}; // 上班族沿用大學生的數值
 const stage = () => STAGES[game.stage];
 let hallArt = null;
+let routeGuide = null;
+const routeHeading = new THREE.Vector3(), routeEnd = new THREE.Vector3();
+function routeTarget(kind) {
+  if (kind === 'boss') return maze?.boss;
+  return hallArt?.objective?.(game.wave+1);
+}
+function routeGuideVisible() {
+  return !!routeGuide && game.phase==='playing' && !game.paused && !game.walkTest &&
+    !game.victoryShown && hero.state!=='dead' && !game.queue.length && enemies.every(e=>e.state==='dead');
+}
+function updateRouteGuide(blocked = false) {
+  const el = $('route-guide');
+  const visible = !blocked && routeGuideVisible();
+  if (el.hidden === visible) el.hidden = !visible;
+  if (!visible) return;
+  const { direction, kind } = routeGuide;
+  const north = direction && direction.z < -.5 && Math.abs(direction.x) <= -direction.z*.7;
+  const label = kind==='boss' ? tr('往前挑戰守關者','Onward to the boss','ボスのもとへ') :
+    north ? tr('往畫面上方前進','Head up the screen','画面上へ進もう') :
+    tr('前往下一區','Head to the next area','次のエリアへ');
+  textIfChanged('route-guide-label',label);
+  const arrow = el.firstElementChild;
+  arrow.hidden = !direction;
+  if (!direction) {
+    textIfChanged('route-guide-label',tr('往小地圖金圈前進','Follow the gold radar marker','レーダーの金の輪へ'));
+    return;
+  }
+  const from = screenPos(hero.pos);
+  const to = screenPos(routeEnd.copy(hero.pos).addScaledVector(direction,2.5));
+  const deg = Math.round(Math.atan2(to.x-from.x,from.y-to.y)*180/Math.PI);
+  if (arrow.style.rotate !== deg+'deg') arrow.style.rotate = deg+'deg';
+}
 let hallFx = null;
 let maze = null; // 這一關的迷宮（教學關與黑影單挑沒有）
 const navTmp = new THREE.Vector3();
@@ -606,6 +639,7 @@ function disposeStageScene() {
 }
 
 function startStage(index, character=null) {
+  routeGuide = null;
   game.walkTest=false;
   if(((save.rounds||0)>=3||save.secretCharacters.length>0)&&character===null){
     if(rosterPicker.open)return;
@@ -1250,6 +1284,7 @@ function spawnEnemy(kind, at, delay = 0, waveEntry = false) {
 }
 
 function nextWave() {
+  routeGuide = null;
   audio.sfx('wave');
   if(hallArt?.objective)textIfChanged('quest-wave',t(stage().sub));
   game.wave++;
@@ -1318,6 +1353,7 @@ function bossBgm(entrance = false) {
   return audio.tracks[specific] ? specific : 'bgm_boss';
 }
 function startBossIntro() {
+  routeGuide = null;
   if (['nightmare', 'hell', 'incubus'].includes(stage().boss)) warmCharacterTitles('nightmare');
   if(guest())heroSay(hero.character==='angel'?'排場這麼大，是怕大家不知道你欠罵？':'你也要我忍一下？我已經忍夠了。',3);
   const names=(BOSS_GROUPS[stage().boss]||[stage().boss]).map(k=>BOSSES[k]?.name||k).join('、');
@@ -2605,11 +2641,18 @@ function updateHero(dt) {
   else if (hero.state === 'free') {
     hero.comboGap += dt;
     if (hero.comboGap > 0.6) hero.combo = -1;
-    const groundSpeed = advancePlayerStride(walkVelocity, hero.pos, moveHeroBy, mv, speed, dt);
-    if (mv.len && groundSpeed > .05) {
-      hero.yaw = turnPlayer(hero.yaw, walkVelocity.x, walkVelocity.z, dt);
+    let groundSpeed;
+    if (motionRoutePreview) {
+      const travel = followPlayerInput(hero.pos, moveHeroBy, mv, speed, dt);
+      groundSpeed = travel.speed;
+      if (travel.yaw !== null) hero.yaw = travel.yaw;
+      if (groundSpeed > .05) hero.visual.playStride('run',Math.max(.48,groundSpeed/baseSpeed));
+      else hero.visual.play('idle');
+    } else {
+      groundSpeed = advancePlayerStride(walkVelocity, hero.pos, moveHeroBy, mv, speed, dt);
+      if (mv.len && groundSpeed > .05) hero.yaw = turnPlayer(hero.yaw, walkVelocity.x, walkVelocity.z, dt);
+      hero.visual.playLocomotion(groundSpeed);
     }
-    hero.visual.playLocomotion(groundSpeed);
     // Do not turn the idle model toward a target on the same frame that Angel Q fires.
     if (mv.len === 0 && groundSpeed < .05 && !actions.some(isAngelStraightCast)) trackAttackLock();
     for (const a of actions) { if (hero.state !== 'free') break; act(a); }
@@ -3022,8 +3065,21 @@ function update(dt) {
   }
   if (game.phase === 'playing' && !game.walkTest && !game.queue.length && enemies.every((e) => e.state === 'dead')) {
     const st = stage(), prog = hallArt?.progress;
-    function seekEncounter(){
+    function seekEncounter(kind){
       if(hallArt?.objective)textIfChanged('quest-wave',tr('前往小地圖的金色圓圈','Reach the gold ring on the minimap','ミニマップの金の輪へ'));
+      // First approach isn't a clear-after-fight hint. On real room transitions,
+      // guide toward a walkable first leg rather than through walls.
+      const target = motionRoutePreview && game.wave>=0 ? routeTarget(kind) : null;
+      if (target && maze) {
+        routeEnd.set(target.x,0,target.z);
+        const goal = maze.nearestWalkable?.(routeEnd,HERO.radius+.03) ?? routeEnd;
+        if (maze.lineClear(hero.pos,goal,HERO.radius)) routeHeading.copy(goal).sub(hero.pos).setY(0).normalize();
+        else maze.steer(hero.pos,goal,routeHeading,HERO.radius);
+        const onRadar = {x:goal.x,z:goal.z};
+        const following = routeEnd.copy(hero.pos).addScaledVector(routeHeading,.45);
+        const direction = routeHeading.lengthSq()>.01 && maze.lineClear(hero.pos,following,HERO.radius) ? routeHeading : null;
+        routeGuide = {kind, direction, target:onRadar};
+      } else routeGuide = null;
       game.waveTimer=.2;
     }
     game.waveTimer -= dt;
@@ -3044,11 +3100,11 @@ function update(dt) {
         popup(hero.pos, 2.8, guest()?'前路開啟':'可以變身了', 'good');
       });
     } else if (game.wave < game.waves.length - 1) {
-      if (prog && !prog.ready(game.wave + 1, hero.pos)) { seekEncounter(); return; } // walk into the next room first
+      if (prog && !prog.ready(game.wave + 1, hero.pos)) { seekEncounter('wave'); return; } // walk into the next room first
       if (game.wave >= 0) say('wave');
       nextWave();
     } else if (st.boss && !game.bossSpawned) {
-      if (prog && !prog.readyBoss(hero.pos)) { seekEncounter(); return; }
+      if (prog && !prog.readyBoss(hero.pos)) { seekEncounter('boss'); return; }
       startBossIntro();
     } else if (enemies.length === 0) {
       clearStage();
@@ -3112,7 +3168,7 @@ mini.cv.addEventListener('pointerdown', (e) => {
 function updateMinimap() {
   if (mini.skip++ % 3) return; // 每三幀畫一次就夠
   mini.cv.classList.toggle('campus-radar',!!maze?.walkCells);
-  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,hallArt?.objective?.(game.wave+1));return;}
+  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,(routeGuideVisible() ? routeGuide.target : hallArt?.objective?.(game.wave+1)));return;}
   const useArt = document.body.classList.contains('game-art') && minimapArtReady();
   mini.cv.classList.toggle('art-loaded', useArt);
   const c = mini.ctx, S = mini.cv.width, R = S / 2, k = (R - (useArt ? 28 : 10)) / ARENA_RADIUS;
@@ -3300,13 +3356,13 @@ function frame(now) {
   const rawDt = (now - last) / 1000;
   const dt = Math.min(0.05, rawDt);
   last = now;
-  if (orientationGate.sync()) { requestAnimationFrame(frame); return; }
+  if (orientationGate.sync()) { if(motionRoutePreview)updateRouteGuide(true); requestAnimationFrame(frame); return; }
   if (dialog?.pendingLine) showLine();
   if (document.hidden||game.phase==='loading'||game.phase==='loading-assets') { requestAnimationFrame(frame); return; }
-  if (opening.active) { requestAnimationFrame(frame); return; }
+  if (opening.active) { if(motionRoutePreview)updateRouteGuide(true); requestAnimationFrame(frame); return; }
   const firstTransformActive = game.phase === 'dialog' && dialog?.lines === FIRST_TRANSFORM && hero.state === 'transforming';
   audio.syncCombatLoops((game.phase === 'playing' || firstTransformActive) && !game.paused && !cinematics.active ? hero.state : null);
-  if (cinematics.update(dt)) { requestAnimationFrame(frame); return; }
+  if (cinematics.update(dt)) { if(motionRoutePreview)updateRouteGuide(true); requestAnimationFrame(frame); return; }
   if(game.phase==='cinematic'){requestAnimationFrame(frame);return;}
   menuMotion.update(now, game.phase === 'ready');
   if(game.phase==='ready'){staticFrame=null;requestAnimationFrame(frame);return;}
@@ -3320,6 +3376,7 @@ function frame(now) {
   else if (game.phase === 'dialog' && hero.visual) { hero.visual.update(dt); updateAngel(dt); fx.update(dt); }
   else if (hero.visual) { hero.visual.update(dt); updateAngel(dt); }
   updateCamera(dt);
+  if(motionRoutePreview){ camera.updateMatrixWorld(); updateRouteGuide(); }
   crowdVisual.classify(enemies,camera,hero.pos,lockOn?lockTargetEnemy:null);
   updateLockMarker(dt);
   if (game.phase !== 'loading' && (frozen || now-lastHud>=1000/30)) {updateHud();lastHud=now;}

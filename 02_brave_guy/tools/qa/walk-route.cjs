@@ -1,0 +1,109 @@
+// Serve the repository root. Browser QA uses the actual touch joystick and campaign gate.
+const assert = require('node:assert/strict');
+const {chromium} = require('playwright');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const url=new URL('/02_brave_guy/play.html?dev=all&polish=1&q=1',process.argv[2]||'http://127.0.0.1:8867');
+    await page.goto(url.href);
+    await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
+    await page.evaluate(()=>__dev.start('1-1'));
+    await page.waitForFunction(()=>{
+      if(__game.dialog)__dev.skipDialog();
+      return __game.game.phase==='playing'&&!__game.dialog;
+    });
+    const go=async y=>page.evaluate(y=>__dev.warp(0,(y-770)*.063/.72),y);
+    const el=page.locator('#route-guide');
+    await go(1045);
+    await page.waitForFunction(()=>__game.game.wave===0&&__dev.state().enemies>0);
+    assert.equal(await el.isHidden(),true,'no guide during a live wave');
+    await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
+    await el.waitFor({state:'visible'});
+    const signal=await el.evaluate(e=>({text:e.textContent.trim(),angle:e.firstElementChild.style.rotate}));
+    assert.equal(signal.text,'前往下一區'); // route bends around the campus garden
+    assert.ok(Math.abs(parseFloat(signal.angle))>25,'garden requires a turn, not an arrow through it');
+    await page.locator('#btn-pause').tap();
+    await el.waitFor({state:'hidden'});
+    await page.locator('#pm-resume').tap();
+    await el.waitFor({state:'visible'});
+    if(process.env.QA_SHOT)await page.screenshot({path:process.env.QA_SHOT});
+    await go(648);
+    await page.waitForFunction(()=>__game.game.wave===1&&__dev.state().enemies>0);
+    await el.waitFor({state:'hidden'});
+    await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
+    await page.waitForFunction(()=>__game.game.wave===2&&__dev.state().enemies>0);
+    assert.equal(await el.isHidden(),true,'same-room wave does not show a route prompt');
+    await page.evaluate(()=>{__dev.clearWave();__game.step(65);});
+    await el.waitFor({state:'visible'});
+    assert.equal((await el.textContent()).trim(),'往前挑戰守關者');
+    await go(470);
+    await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('#route-guide svg').style.rotate)) < 22);
+    await go(235);
+    await page.waitForFunction(()=>__game.game.bossSpawned||__game.game.phase==='dialog');
+    await el.waitFor({state:'hidden'});
+
+    await page.evaluate(()=>__dev.start('1-1'));
+    await page.waitForFunction(()=>{
+      if(__game.dialog)__dev.skipDialog();
+      return __game.game.phase==='playing'&&!__game.dialog;
+    });
+    await page.evaluate(()=>__dev.walkTest());
+    await go(1070);
+    const stick=await page.locator('#stick-base').boundingBox();
+    const x=stick.x+stick.width/2,y=stick.y+stick.height/2;
+    const cdp=await page.context().newCDPSession(page);
+    const send=(type,dx,dy)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx,y:y+dy,id:1}]});
+    const get=()=>page.evaluate(()=>({x:__game.hero.pos.x,z:__game.hero.pos.z,yaw:__game.hero.yaw,clip:__game.hero.visual.current?.getClip().name}));
+    await send('touchStart',0,20);
+    const start=await get();
+    await page.waitForFunction(z=>__game.hero.pos.z>z+.09,start.z);
+    const south=await get();
+    assert(Math.abs(south.yaw)<.12);
+    assert.match(south.clip,/run/i);
+    await send('touchMove',0,-46);
+    const reversed=await get();
+    await page.waitForFunction(z=>__game.hero.pos.z<z-.09,reversed.z);
+    const north=await get();
+    assert(Math.abs(Math.abs(north.yaw)-Math.PI)<.12);
+    await send('touchEnd',0,0);
+    const stop=await get();
+    await page.waitForTimeout(350);
+    const after=await get();
+    assert(Math.abs(stop.z-after.z)<.03,'touch release does not coast');
+    assert.match(after.clip,/idle/i);
+    const court = [];
+    for (const variant of ['original','candidate']) {
+      const entry=new URL(url);
+      if (variant==='original') entry.searchParams.delete('polish');
+      await page.goto(entry.href);
+      await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
+      await page.evaluate(()=>__dev.start('1-2'));
+      await page.waitForFunction(()=>{
+        if(__game.dialog)__dev.skipDialog();
+        return __game.game.phase==='playing'&&!__game.dialog;
+      });
+      const meta=await (await page.request.get(new URL('assets/runtime/stage-art/routes/1-2/scene.json',entry).href)).json();
+      const result=await page.evaluate(({width,depth})=>{
+        const world=(x,y)=>({x:(x/100-.5)*width,z:(y/100-.5)*depth});
+        const a=world(87,54),b=world(87,60),outside=world(95,60);
+        const maze=__game.maze;
+        const clear = maze.lineClear(a,b,.5);
+        __dev.walkTest();__dev.warp(a.x,a.z);
+        return {clear,outside:maze.blocked(outside,.5),target:b.z};
+      },meta);
+      await page.keyboard.down('s');
+      await page.waitForTimeout(1700);
+      await page.keyboard.up('s');
+      result.finalZ=await page.evaluate(()=>__game.hero.pos.z);
+      assert.equal(result.clear,variant==='candidate');
+      assert.equal(result.outside,true);
+      assert.equal(result.finalZ>=result.target-.15,variant==='candidate','actual player cannot cross the old edge only in the original variant');
+      court.push({variant,...result});
+    }
+    assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({signal,touch:{south,north,stop,after},court,errors}));
+  }finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exit(1);});

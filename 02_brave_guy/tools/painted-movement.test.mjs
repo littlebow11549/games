@@ -99,3 +99,44 @@ test('the gym wave approaches from clear nearby lanes while the meeting room lim
   }
   assert.ok(limits[0]>=24 && limits[1]<=10,'occupancy must follow usable room area');
 });
+
+test('optional gym half-court clearance follows the painted entrance without admitting props',()=>{
+  const dir=new URL('../assets/runtime/stage-art/routes/1-2/',import.meta.url);
+  const data=JSON.parse(readFileSync(new URL('scene.json',dir)));
+  const patch=JSON.parse(readFileSync(new URL('walk-polish.json',dir)));
+  const liveField=readFileSync(new URL('walk.bin',dir));
+  const candidate=Buffer.from(liveField),candidateRows=data.rows.slice();
+  assert.deepEqual(patch.fieldSize,data.fieldSize);
+  for(const [start,base64] of patch.runs){
+    const bytes=Buffer.from(base64,'base64');
+    assert.ok(start>=0 && start+bytes.length<=candidate.length);
+    candidate.set(bytes,start);
+  }
+  let coarseAdded=0;
+  for(const [index,row] of patch.rows){
+    assert.equal(row.length,candidateRows[index].length);
+    for(let i=0;i<row.length;i++){
+      const before=candidateRows[index][i];
+      assert.ok(before===row[i]||(before==='#'&&row[i]==='.'),'new grid nodes must not move spawn/exit/boss or block old floor');
+      if(before!==row[i])coarseAdded++;
+    }
+    candidateRows[index]=row;
+  }
+  assert.ok(coarseAdded>0);
+  assert.ok(candidate.every((v,i)=>v>=liveField[i]),'preview may not remove existing clearance');
+  const original=navigation(data,liveField).boundary;
+  const polished=navigation({...data,rows:candidateRows},candidate).boundary;
+  const point=(x,y)=>new T.Vector3((x/100-.5)*data.width,0,(y/100-.5)*data.depth);
+  const path=[[87,54],[87,57],[87,60],[88,62],[87,64]].map(([x,y])=>point(x,y));
+  assert.ok(!original.blocked(path[0],.5)&&!original.blocked(path.at(-1),.5));
+  assert.ok(original.blocked(path[1],.5)&&original.blocked(path[2],.5),'original invisibly cut through the painted court');
+  for(let i=1;i<path.length;i++){
+    assert.ok(polished.lineClear(path[i-1],path[i],.5),'must reach both sides without an invisible boundary');
+    assert.ok(polished.lineClear(path[i],path[i-1],.5),'entrance must also work from the outside');
+  }
+  // Authored independently on the painted bases: rack, bench, planted fence,
+  // outside planting, and the main court bleachers must remain solid.
+  for(const [x,y] of [[94.9,55.6],[79.5,52.2],[79.1,57.75],[95,60],[96,57.5],[21,36]]){
+    assert.ok(original.blocked(point(x,y),.5)&&polished.blocked(point(x,y),.5),[x,y].join(','));
+  }
+});

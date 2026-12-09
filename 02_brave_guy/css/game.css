@@ -437,3 +437,15 @@ body.blind #scene{filter:brightness(.6) saturate(.6)}
 
 @font-face{font-family:"BG JP";src:url("../assets/fonts/brave_guy_font02_notosansjp-subset.woff2?v=20261120assets") format("woff2");font-weight:100 900;font-display:swap}
 html[lang="ja"]{--font-display:"BG JP","BG Black",sans-serif}
+
+/* Progress is separate from battle warnings and never intercepts touch. */
+#route-guide{position:absolute;left:50%;top:max(34%,calc(var(--safe-t) + 64px));
+  transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  padding:7px 13px 7px 9px;width:max-content;max-width:65vw;box-sizing:border-box;
+  border:2px solid #f9ce59;border-radius:8px;background:#211a10f2;
+  box-shadow:0 3px 0 #100d0a,color-mix(in srgb,#fff1b1 20%,transparent) 0 0 12px;
+  color:#fff4cc;font:900 clamp(13px,3.8vw,16px)/1.15 var(--font-display);
+  text-align:center;pointer-events:none;z-index:2}
+#route-guide[hidden],#route-guide svg[hidden]{display:none}
+#route-guide svg{flex:none}
+@media (orientation:landscape){#route-guide{top:max(36%,calc(var(--safe-t) + 54px));max-width:40vw}}
