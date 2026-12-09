@@ -1,17 +1,26 @@
 ---
 name: game-workflow
-description: 在本 games repo 製作、修改、評測或驗收任何遊戲（勇氣超人 02_brave_guy、記憶水晶 01_memory_crash、新遊戲）時使用。涵蓋生產線站點與閘門、功能全開評測模式、本機啟動與 Playwright 進關／截圖／量測方法、版本字串規則、預覽開關、批次驗收與交接。Triggers include：'做遊戲', '新遊戲', '評測', '驗收', '截圖對照', '進關測試', '效能量測', '載入量', '垂直切片', '功能全開', '預覽開關', '?scene=', '上正式', '交接', 'game pipeline', 'playtest', 'QA'.
+description: 在本 games repo 製作、修改、評測或驗收任何遊戲（勇氣超人 02_brave_guy、記憶水晶 01_memory_crash、新遊戲）時使用。涵蓋生產線站點與閘門、功能全開評測模式、本機啟動與 Playwright 進關／截圖／量測方法、版本字串規則、預覽開關、批次驗收與交接。Triggers include：'做遊戲', '新遊戲', '開工', '一口氣做完', '階段性規劃', '確認單', '鐵則', '評測', '驗收', '截圖對照', '進關測試', '效能量測', '載入量', '垂直切片', '功能全開', '預覽開關', '?scene=', '上正式', '交接', 'game pipeline', 'playtest', 'QA'.
 ---
 
 # Game workflow（games repo）
 
-先讀 `docs/GAME_DEV_PROCESS.md`（站點、閘門、功能全開規則），再讀根目錄 `CLAUDE.md` 指定的 AGENTS／HANDOFF。本檔只寫「怎麼做」。
+**順序固定：① 讀 `docs/GAME_DEV_PROCESS.md` §0 遊戲製作鐵則 → ② 寫階段性規劃 `NN_game/PLAN.md` → ③ 才開始設計。** 再讀根目錄 `CLAUDE.md` 指定的 AGENTS／HANDOFF。本檔只寫「怎麼做」。
+
+## 0. 一次下令模式（新遊戲或大改版）
+
+1. **確認期**：依 `templates/kickoff-brief.md` 填開工確認單；一次交出確認單、參考畫面板（3～6 款參考遊戲截圖）、灰模可玩原型、3 張風格關鍵畫面（開需求單請 GPT 畫）。只在這裡來回。
+2. **使用者回覆「開工」後**：寫 `NN_game/PLAN.md`，接著一次開完全部需求單（`templates/art-request.md`，登錄到 `docs/art-requests/README.md`），每張都附參考畫面和實機或灰模截圖。
+3. **雙軌並行**：程式軌先做骨架（模組切分、單一 `?v=` 來源、`?dev=all`、載入預算測試、QA 腳本），再給全部用途 ID 放佔位圖，GPT 交付後直接換檔。每個工作項目先讀生產線 §3.2 對照表裡的 skill。
+4. **不中斷**：只有生產線 §3.4 列出的七種情況才停下來問，其他自行決定並寫進交接。
+5. **總驗收**：在對話中逐張展示總預覽，使用者開一張退回清單，一輪修完，認可後才轉正式預設。
 
 ## 1. 開工檢查（每次）
 
-1. `git status`、目前分支、`git fetch origin <預設分支>`；預設分支即 Pages 發布來源（目前 `claude/fervent-ride-4h0vjm`，以 `gh api repos/littlebow11549/games --jq .default_branch` 確認）。
-2. 判斷本次工作在哪一站；未過前一站閘門（例如垂直切片未認可）就不做量產。
-3. 新設計一律走預覽開關，不改預設畫面。
+1. 回報第一段寫明「已讀鐵則」和規劃文件路徑；沒有規劃就不設計。
+2. `git status`、目前分支、`git fetch origin <預設分支>`；預設分支即 Pages 發布來源（目前 `claude/fervent-ride-4h0vjm`，以 `gh api repos/littlebow11549/games --jq .default_branch` 確認）。
+3. 判斷本次工作在哪一階段；未過前一道閘門（確認期、灰模、切片）就不做下一階段。
+4. 新設計一律走預覽開關，不改預設畫面。
 
 ## 2. 本機啟動與瀏覽器測試
 

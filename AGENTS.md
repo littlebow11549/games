@@ -2,7 +2,7 @@
 
 - 使用者要求：所有製作均需交接報告，讓 Claude 能接續。
 - 開始修改前先讀 docs/HANDOFF.md 與任務相關報告。
-- 遊戲開發依 [docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md) 的生產線站點與閘門進行（先垂直切片再量產、新設計走預覽開關、每款遊戲須有功能全開評測模式）；操作指令、評測模式與 QA／素材驗收腳本見 `.claude/skills/game-workflow/SKILL.md`。
+- 遊戲製作順序固定：先讀 [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀) → 寫階段性規劃 `NN_game/PLAN.md` → 才開始設計。只在確認期來回，開工後一口氣完成（新設計走預覽開關、每款遊戲須有功能全開評測模式）；操作指令、評測模式與 QA／素材驗收腳本見 `.claude/skills/game-workflow/SKILL.md`。
 - 美術、場景、圖示或 3D 製作前，查閱 [docs/references/](docs/references/README.md) 的學習筆記（例如 AI 遊戲美術 4 步視覺工序、圖集提示詞、水面 GLSL）。
 - 每次製作（程式、圖片、音樂、動態、版面）必須同步更新 docs/handoffs/ 相關報告與 docs/HANDOFF.md；與成果一併提交。
 - 報告包含實際完成內容、檔案路徑、素材規格與分類、驗證結果、未完成項目及發布狀態；不得誇大完成或通知狀態。

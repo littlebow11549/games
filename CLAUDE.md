@@ -4,7 +4,7 @@
 
 1. [AGENTS.md：素材設計與替換鐵則](AGENTS.md#asset-design-rules)——全專案唯一的設計準則主文，Claude、Codex及人工接手均適用。
 2. [docs/HANDOFF.md](docs/HANDOFF.md)——最新實作、驗證、待辦及發布狀態。
-3. [docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)——遊戲開發生產線：站點、閘門、功能全開評測模式；操作細節見 `.claude/skills/game-workflow`。
+3. [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)——**每次進入製作先讀鐵則，再寫階段性規劃 `NN_game/PLAN.md`，才開始設計。** 生產線分確認期（唯一需要來回）、製作期（Claude 程式運算＋GPT 美術並行，一口氣完成）、總驗收；操作與範本見 `.claude/skills/game-workflow`。
 4. [docs/references/](docs/references/README.md)——外部文章與經驗分享的學習筆記，美術、場景、3D 製作前查閱。
 5. 目標專案的 `assets/records/*_asset-index.md`、`*_asset-inventory.json`、`*_asset-renames.json`，以及相關製作報告。
 
