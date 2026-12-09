@@ -46,3 +46,15 @@
 - **API 金鑰**：fal（或 OpenAI 圖片 API）與 ElevenLabs；聽覺檢查需要 Gemini。本環境目前都沒有，Tripo 餘額為 0。
 - **「美術交給 GPT」改成透過 API 呼叫 GPT Image**：仍然是 GPT 畫，但由 Claude 寫規格、批次執行，退回重做以分鐘計。這需要使用者同意調整分工。
 - **確認期選擇適合 AI 量產的風格**：例如平塗加墨線、俯視角、程式產生地圖。
+
+## 六、fal 價格（2026-12-09 從 fal.ai 網頁讀取，未實際下單）
+
+| 項目 | 價格（美元） | 來源 |
+|---|---|---|
+| GPT Image 2 生圖，每張 | 1024×1024：低 0.006／中 0.053／高 0.211；1920×1080：低 0.005／中 0.040／高 0.158；3840×2160 高 0.401 | fal.ai/models/openai/gpt-image-2 |
+| Tripo H3.1 文字轉 3D，每次 | 無貼圖 0.10；一般貼圖 0.20；HD 貼圖 0.30；精細幾何另加 0.20；四邊形網格另加 0.05 | fal.ai/models/tripo3d/h3.1/text-to-3d |
+| ElevenLabs 音效 v3 | 每秒 0.002 | fal.ai/explore/elevenlabs |
+| ElevenLabs 配音 v4／v4 Turbo | 每千字元 0.08／0.04 | 同上 |
+| 計費方式 | 預付額度，按產出計費；伺服器錯誤和排隊不收費 | fal.ai/pricing |
+
+未確認：GPT Image 改圖（edit）的每張價格、影片提到的 GPT Image 2.6 與 Tripo H3.5、Tripo 綁骨、ElevenLabs 音樂、Gemini 聽音檢查是否在 fal 上、新帳號是否有免費額度、最低儲值金額。定價頁與模型頁的寫法不一致，以實際帳單為準。
