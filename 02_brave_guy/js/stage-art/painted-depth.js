@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
 export async function loadPaintedDepth(id){
-  const file=new URL('../../assets/runtime/stage-art/routes/'+id+'/foreground.png',import.meta.url);
+  const file=new URL('../../assets/runtime/stage-art/routes/'+id+'/foreground.png?v=20261208terrain',import.meta.url);
   const texture=await new T.TextureLoader().loadAsync(file.href);
   // Interpolating across a hole would invent an intermediate occluder. Keep cutouts sharp.
   texture.minFilter=texture.magFilter=T.NearestFilter;

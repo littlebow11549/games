@@ -9,7 +9,12 @@ const cases={
  '3-1':[[20,79],[49,47]],'3-2':[[24,52],[50,71]],'3-3':[[33,31],[53,46]],'3-4':[[12,35],[50,49]],
  '3-5':[[49,55],[50,70]],'3-6':[[50,74],[50,79]],'3-7':[[29,79],[51,54]],'4-1':[[50,70],[50,57]]
 };
-async function check({id,points,groups,save}){
+// Independent clear pixels on the painted floor or through a railing. These were
+// previously filled by broad polygons trusted by the positive foreground probes.
+const clearPixels={
+ '1-2':[[29,31.5],[69,31.45]], '1-3':[[48.1,66.3],[48.1,66.6]], '2-1':[[20,58.6],[22,58],[58,58]]
+};
+async function check({id,points,groups,clear,save}){
  const T=await import(new URL('vendor/three/three.module.min.js',location.href));
  const root=__game.hero.visual.root,scene=root.parent;
  const floor=scene.children.find(g=>g.name==='Illustrated '+id||g.name==='1-1 | Illustrated teaching campus');
@@ -46,6 +51,12 @@ async function check({id,points,groups,save}){
      at(offset+.42);const front=sample();
      return {offset,behind,front};
    });
+   for(const [x,y] of clear){
+     const p=get(x,y);
+     if(value(x/100,y/100)!==0)throw Error(id+' false foreground '+[x,y]);
+     aim(p,.12);probe.position.copy(p).lerp(cam.position,.20/(cam.position.z-p.z));
+     if(!sample())throw Error(id+' road or railing opening obscures actor '+[x,y]);
+   }
    let tested=0;
    for(const [name,centres] of Object.entries(groups))for(const [x,y] of centres){
      const p=get(x,y),offset=value(x/100,y/100);
@@ -101,7 +112,7 @@ async function check({id,points,groups,save}){
   for(const id of process.argv.slice(3).length?process.argv.slice(3):Object.keys(cases)){
    await frame.evaluate(id=>__dev.start(id),id);await frame.waitForFunction(()=>__game.game.phase==='dialog',null,{timeout:120000});await frame.evaluate(()=>__dev.skipDialog());
    const groups=require('../../assets/records/brave_guy_foreground_masks.json')[id].groups;
-   const {results,tested,masked,flat,reachableSamples,position}=await frame.evaluate(check,{id,points:cases[id],groups,save:Boolean(process.env.OUT)});
+   const {results,tested,masked,flat,reachableSamples,position}=await frame.evaluate(check,{id,points:cases[id],groups,clear:clearPixels[id]||[],save:Boolean(process.env.OUT)});
    console.log(id,JSON.stringify({results,tested,reachableSamples,position}));
    assert.ok(results[0].offset>.14&&!results[0].behind&&results[0].front,id+' occluder');
    assert.ok(results[1].offset===0&&results[1].behind&&results[1].front,id+' open floor or opening');

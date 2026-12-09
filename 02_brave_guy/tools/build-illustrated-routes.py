@@ -38,7 +38,7 @@ def navigation(ident, floor, stage, size, out):
     iz = np.clip(np.int32((axis / depth + .5) * h), 0, h - 1)
     grid = field[np.ix_(iz, ix)]
     rows = np.where(grid > 9, ".", "#")
-    for mark, point, radius in [("S", stage["path"][0], .6), ("B", stage["arenas_cx_cy_rx_ry"][-1][:2], 1.52), ("E", stage["path"][-1], .6)]:
+    for mark, point, radius in [("S", floor.get("start", stage["path"][0]), .6), ("B", stage["arenas_cx_cy_rx_ry"][-1][:2], 1.52), ("E", stage["path"][-1], .6)]:
         z, x = np.where((grid > 32 * radius) & (rows == "."))
         at = np.argmin((axis[x] - width * (point[0] / 100 - .5)) ** 2 + (axis[z] - depth * (point[1] / 100 - .5)) ** 2)
         rows[z[at], x[at]] = mark

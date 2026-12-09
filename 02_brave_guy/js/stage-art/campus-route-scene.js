@@ -4,7 +4,7 @@ import {campusAmbient} from './campus-route-ambient.js';
 import {stageProgress} from './mesh-batch.js?v=20261204campusmap';
 
 // Positions remain in the coordinate system of the approved 1122 × 1402 route painting.
-import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js';
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261208terrain';
 
 const tileWidth=561, tileHeight=701, gutter=16;
 const tiles=[['nw',0,0],['ne',1,0],['sw',0,1],['se',1,1]];
@@ -64,7 +64,8 @@ function dressCampus(scene,sun,images,mask,petals,foreground) {
     return maze.nearestWalkable(new T.Vector3(p.x,0,p.z+Math.sin(entry*2.4)*.5),r);
   }
   const objective=k=>mapPoint(561,k<1?1045:k<3?648:235);
-  return {group:floor,progress,spawnPoint,objective,capacity:k=>k<1?14:24,update:ambient.update,dispose(){
+  const capacity=k=>k<1?14:24;
+  return {group:floor,progress,spawnPoint,objective,capacity,waveCapacity:capacity,waveSpawnPoint:spawnPoint,update:ambient.update,dispose(){
     foreground.dispose();ambient.dispose();
     floor.removeFromParent();geometry.dispose();
     for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}

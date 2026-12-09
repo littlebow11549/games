@@ -1,6 +1,8 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js';
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261208terrain';
+
+import {paintedLightMap,lightPaintedTile,lightPaintedActors} from './painted-light.js?v=20261208terrain';
 
 const base=new URL('../../assets/runtime/stage-art/routes/',import.meta.url);
 const world=(p,m)=>({x:(p[0]/100-.5)*m.width,z:(p[1]/100-.5)*m.depth});
@@ -53,14 +55,40 @@ export function encounters(m){
     const a=room(k);
     return Math.max(4,Math.min(48,Math.floor(Math.PI*a.rx*a.rz/7)));
   }
-  return {progress,spawnPoint,capacity,objective:k=>room(k)};
+  const roomLimits=new Map();
+  function waveCapacity(k,maze){
+    const a=room(k);
+    if(!roomLimits.has(a)){
+      // Chairs, islands and planting beds consume arena space too.
+      const cells=maze.walkCells.filter(p=>inside(p,a)&&!maze.blocked(p,.65));
+      roomLimits.set(a,Math.max(4,Math.floor(cells.length*maze.cell**2/5)));
+    }
+    return roomLimits.get(a);
+  }
+  let waveEntry=0;
+  function waveSpawnPoint(hero,maze,k,r){
+    const a=room(k),i=waveEntry++;
+    // Keep a stream arriving from the authored entrances. The other squads
+    // enter along open approaches to the player, inside the same encounter.
+    if(!inside(hero,a)||i%4===3)return spawnPoint(hero,maze,k,r);
+    const gate=doors[i%doors.length][0];
+    const bearing=Math.atan2(gate.z-hero.z,gate.x-hero.x)+(i%3-1)*.28;
+    const reach=4.6+(i%5)*.55;
+    for(let n=0;n<9;n++){
+      const angle=bearing+n*2.39996;
+      const point=new T.Vector3(hero.x+Math.cos(angle)*reach,0,hero.z+Math.sin(angle)*reach);
+      if(inside(point,a)&&!maze.blocked(point,r+.10)&&maze.lineClear(hero,point,r+.04))return point;
+    }
+    return spawnPoint(hero,maze,k,r);
+  }
+  return {progress,spawnPoint,capacity,waveCapacity,waveSpawnPoint,objective:k=>room(k)};
 }
 
 export async function prepareIllustration(id){
   const dir=new URL(id+'/',base),loader=new T.ImageLoader();
   const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
-  const m=await (await get('scene.json?v=20261208seats')).json();
-  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin?v=20261208seats').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
+  const m=await (await get('scene.json?v=20261208terrain')).json();
+  const [foreground,field,images]=await Promise.all([loadPaintedDepth(id),get('walk.bin?v=20261208terrain').then(r=>r.arrayBuffer()),Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href)))]);
   return {meta:navigation(m,new Uint8Array(field)),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
 }
 
@@ -68,6 +96,8 @@ function dress(scene,sun,m,images,foreground){
   const hidden=sun.parent.children.filter(o=>o.visible&&!o.isLight&&o!==sun.target);
   hidden.forEach(o=>o.visible=false);
   const bg=scene.background,fog=scene.fog;
+  lightPaintedActors(sun,m.id);
+  const lightMap=paintedLightMap(m);
   scene.background=new T.Color(m.backdrop);scene.fog=null;
   const group=new T.Group();group.name='Illustrated '+m.id;
   const clock={value:0},reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,6 +119,7 @@ function dress(scene,sun,m,images,foreground){
       };
       mat.customProgramCacheKey=()=>m.id+'-'+i;
     }
+    lightPaintedTile(mat,m,lightMap);
     applyPaintedDepth(mat,foreground,m.width,m.depth);
     const mesh=new T.Mesh(new T.PlaneGeometry(w*m.width,h*m.depth).rotateX(-Math.PI/2),mat);
     mesh.renderOrder=-1;
@@ -116,7 +147,7 @@ function dress(scene,sun,m,images,foreground){
   }
   update(0);
   return {...encounters(m),group,framing:m,update,dispose(){
-    foreground.dispose();group.removeFromParent();dust.removeFromParent();flakes.dispose();dust.material.dispose();
+    lightMap?.dispose();foreground.dispose();group.removeFromParent();dust.removeFromParent();flakes.dispose();dust.material.dispose();
     group.children.forEach(o=>{o.material.map.dispose();o.material.dispose();o.geometry.dispose();});
     hidden.forEach(o=>o.visible=true);scene.background=bg;scene.fog=fog;
   }};

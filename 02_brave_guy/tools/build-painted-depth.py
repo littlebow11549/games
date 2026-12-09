@@ -83,13 +83,18 @@ def build(stage, shapes):
                 result[mask>0]=0
                 continue
             mask = refine(art,mask,shape.startswith('~'))
-            bottom = (np.where(mask.any(axis=1))[0][-1]+1)*100/h if base=='*' else float(base)
-            value = np.rint(np.clip(bottom-yy,0,float(cap))*255/20).astype(np.uint8)
-            np.maximum(result,mask*value[:,None],out=result)
+            if base == 'column':
+                # A curved kerb or sloping wall meets the ground at a different row in each column.
+                bottom = (h - np.argmax(mask[::-1],axis=0)) * (100/h)
+            else:
+                bottom = (np.where(mask.any(axis=1))[0][-1]+1)*100/h if base=='*' else float(base)
+            value = np.rint(np.clip(bottom-yy[:,None],0,float(cap))*255/20).astype(np.uint8)
+            np.maximum(result,mask*value,out=result)
             x,y,bw,bh = cv2.boundingRect(mask)
             roi = mask[y:y+bh,x:x+bw]
             clear = cv2.distanceTransform(np.pad(roi,1),cv2.DIST_L2,3)[1:-1,1:-1]
-            j,i = np.unravel_index((clear*value[y:y+bh,None]).argmax(),roi.shape)
+            depth = value[y:y+bh] if value.shape[1] == 1 else value[y:y+bh,x:x+bw]
+            j,i = np.unravel_index((clear*depth).argmax(),roi.shape)
             probes.append((label,int(x+i),int(y+j)))
     dest=routes/stage/'foreground.png'
     dest.parent.mkdir(exist_ok=True)
