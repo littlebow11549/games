@@ -1,0 +1,201 @@
+{
+  "stage": "3-2",
+  "walkExtents": [
+    -20.5,
+    -28.472222222222225,
+    20.5,
+    28.472222222222225
+  ],
+  "floor": {
+    "map": "material/brave_guy_material08_glass.webp",
+    "tile": 5,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#322239",
+    "floorMaterial": "glass",
+    "sun": "#eacde0",
+    "fill": "#aaa5c6",
+    "practical": "#e4a86b",
+    "accent": "#647b73",
+    "moving": "steam",
+    "practicals": [
+      {
+        "x": -9.24,
+        "z": 3.828,
+        "y": 0.8083999999999999,
+        "reach": 8.8,
+        "color": "#e4a86b",
+        "intensity": 24
+      },
+      {
+        "x": 15.68,
+        "z": 2.078,
+        "y": 1.8,
+        "reach": 6.5,
+        "color": "#e4a86b",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.78,
+    "fillIntensity": 1.43
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "pantry-counter",
+      "x": 15.68,
+      "z": 2.078,
+      "w": 1.1,
+      "d": 3.1,
+      "h": 2,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-2/3-2-tripo-pantry-candidate.glb"
+    },
+    {
+      "id": "north-windows",
+      "x": 0,
+      "z": -23.708,
+      "w": 6,
+      "d": 0.4,
+      "h": 3.2,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-2/office-purple-window.glb"
+    },
+    {
+      "id": "south-left-island",
+      "x": -11.48,
+      "z": 14.306,
+      "w": 2.9,
+      "d": 1.45,
+      "h": 1.55,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "rail-glass",
+      "x": -9.43,
+      "z": 1.75,
+      "w": 0.36,
+      "d": 2.5,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "south-right-island",
+      "x": 11.89,
+      "z": 14.306,
+      "w": 2.9,
+      "d": 1.45,
+      "h": 1.55,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "planter",
+      "x": -7.79,
+      "z": -11.389,
+      "w": 1.5,
+      "d": 0.9,
+      "h": 1.05,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-planter-cc49d7c1.glb"
+    },
+    {
+      "id": "pantry-table",
+      "x": 11,
+      "z": -7.686,
+      "w": 1.3,
+      "d": 1.3,
+      "h": 1.1,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/dorm-moon-desk-88dd7a75.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -9.24,
+      "z": 4.008,
+      "w": 1.22,
+      "d": 0.8,
+      "h": 0.94,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -11.04,
+      "z": 4.178,
+      "w": 1.44,
+      "d": 0.93,
+      "h": 1.09,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/dorm-moon-desk-88dd7a75.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -5.688,
+      "z": -8.379,
+      "w": 1.22,
+      "d": 0.8,
+      "h": 0.94,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 6.713,
+      "z": -8.379,
+      "w": 2.62,
+      "d": 0.47,
+      "h": 2.4,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "3-2/office-purple-window.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "pantry-counter"
+    ],
+    "structure": [
+      "north-windows",
+      "south-left-island"
+    ],
+    "boundary": [
+      "rail-glass",
+      "south-right-island"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_material08_glass.webp",
+    "tint": "#788598",
+    "tile": 5.75
+  }
+}

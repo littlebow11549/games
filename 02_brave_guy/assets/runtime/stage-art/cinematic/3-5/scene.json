@@ -1,0 +1,213 @@
+{
+  "stage": "3-5",
+  "walkExtents": [
+    -19,
+    -26.38888888888889,
+    19,
+    26.38888888888889
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene13_3-5_floor.webp",
+    "tile": 3.8,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#3b313c",
+    "floorMaterial": "13",
+    "sun": "#f1d6bb",
+    "fill": "#b5a2c8",
+    "practical": "#edbd6a",
+    "accent": "#a78163",
+    "moving": "wind",
+    "practicals": [
+      {
+        "x": -3.95,
+        "z": 13.803,
+        "y": 1.6942,
+        "reach": 8.8,
+        "color": "#edbd6a",
+        "intensity": 24
+      },
+      {
+        "x": 0,
+        "z": -21.375,
+        "y": 1.55,
+        "reach": 6.5,
+        "color": "#edbd6a",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.8,
+    "fillIntensity": 1.45
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "executive-desk-perch",
+      "x": 0,
+      "z": -21.375,
+      "w": 6.6,
+      "d": 2.05,
+      "h": 1.6,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-5/3-5-tripo-gilded-desk-candidate.glb"
+    },
+    {
+      "id": "sunset-window-wall",
+      "x": 0,
+      "z": -22.69444,
+      "w": 28,
+      "d": 0.45,
+      "h": 7.2,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-5/office-gold-window.glb"
+    },
+    {
+      "id": "west-smoked-walnut-bookcase-island",
+      "x": -6.46,
+      "z": -3.69444,
+      "w": 3.1,
+      "d": 4.8,
+      "h": 2.5,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-library-eb7db00d.glb"
+    },
+    {
+      "id": "west-terrace-rail",
+      "x": -16.72,
+      "z": 3.69444,
+      "w": 0.32,
+      "d": 20,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-terrace-rail-a0cd883e.glb"
+    },
+    {
+      "id": "east-terrace-rail",
+      "x": 15.58,
+      "z": 10.55556,
+      "w": 0.32,
+      "d": 12,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-terrace-rail-a0cd883e.glb"
+    },
+    {
+      "id": "east-smoked-walnut-island",
+      "x": 5.32,
+      "z": -6.06944,
+      "w": 2.5,
+      "d": 3.2,
+      "h": 1.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-planter-cc49d7c1.glb"
+    },
+    {
+      "id": "west-terrace-curtain-track",
+      "x": -11.4,
+      "z": -20.58333,
+      "w": 4.6,
+      "d": 0.28,
+      "h": 3.3,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "3-5/office-gold-window.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -3.95,
+      "z": 13.983,
+      "w": 1.88,
+      "d": 0.65,
+      "h": 1.97,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-library-eb7db00d.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 3.95,
+      "z": 13.513,
+      "w": 2.22,
+      "d": 0.93,
+      "h": 1.14,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/office-gold-teller-f6427936.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -3.95,
+      "z": 11.803,
+      "w": 1.44,
+      "d": 0.95,
+      "h": 1.02,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -3.5,
+      "z": -4.457,
+      "w": 1.88,
+      "d": 0.65,
+      "h": 1.97,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-library-eb7db00d.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 3.95,
+      "z": -3.047,
+      "w": 2.22,
+      "d": 0.93,
+      "h": 1.14,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/office-gold-teller-f6427936.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "executive-desk-perch"
+    ],
+    "structure": [
+      "sunset-window-wall",
+      "west-smoked-walnut-bookcase-island"
+    ],
+    "boundary": [
+      "west-terrace-rail",
+      "east-terrace-rail"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene13_3-5_floor.webp",
+    "tint": "#788598",
+    "tile": 4.369999999999999
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "stage": "1-4",
+  "walkExtents": [
+    -17.5,
+    -24.305555555555557,
+    17.5,
+    24.305555555555557
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene05_1-4_floor.webp",
+    "tile": 5.1,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#142342",
+    "floorMaterial": "05",
+    "sun": "#d3e0f5",
+    "fill": "#9a90cb",
+    "practical": "#efb370",
+    "accent": "#765695",
+    "moving": "leaves",
+    "practicals": [
+      {
+        "x": -2.185,
+        "z": 10.223,
+        "y": 1.4447999999999999,
+        "reach": 8.8,
+        "color": "#efb370",
+        "intensity": 24
+      },
+      {
+        "x": -10,
+        "z": -10,
+        "y": 1.575,
+        "reach": 6.5,
+        "color": "#efb370",
+        "intensity": 20
+      },
+      {
+        "x": 12.45,
+        "z": 9,
+        "y": 1.575,
+        "reach": 6.5,
+        "color": "#efb370",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.58,
+    "fillIntensity": 1.66
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "cracked_mirror_threshold",
+      "x": 10.15,
+      "z": -15.06944,
+      "w": 2.6,
+      "d": 0.68,
+      "h": 4.4,
+      "y": 0,
+      "yaw": -0.2617993877991494,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-4/1-4-tripo-mirror-candidate.glb"
+    },
+    {
+      "id": "west_tall_window_arcade",
+      "x": -9.1,
+      "z": -6.80556,
+      "w": 2,
+      "d": 9,
+      "h": 5.2,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-azure-arcade-5c28b9b3.glb"
+    },
+    {
+      "id": "north_gate_arch_overhead",
+      "x": 0.7,
+      "z": -14.09722,
+      "w": 6.2,
+      "d": 0.65,
+      "h": 1.6,
+      "y": 3.15,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-gothic-portal-c56942e2.glb"
+    },
+    {
+      "id": "north_gate_closed_wing_left",
+      "x": -8.4,
+      "z": -15.06944,
+      "w": 2.3,
+      "d": 0.65,
+      "h": 3.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-masonry-f966bd76.glb"
+    },
+    {
+      "id": "north_gate_closed_wing_right",
+      "x": 11.9,
+      "z": -15.06944,
+      "w": 2.3,
+      "d": 0.65,
+      "h": 3.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-masonry-f966bd76.glb"
+    },
+    {
+      "id": "central_planter_island",
+      "x": 1.05,
+      "z": 3.40278,
+      "w": 4,
+      "d": 5,
+      "h": 1.05,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-planter-53b66df1.glb"
+    },
+    {
+      "id": "east_guardroom",
+      "x": 14.7,
+      "z": -3.88889,
+      "w": 2.9,
+      "d": 4.2,
+      "h": 3.3,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-green-arcade-c40f7d57.glb"
+    },
+    {
+      "id": "lamp-0",
+      "x": -10,
+      "z": -10,
+      "w": 1,
+      "d": 1,
+      "h": 1.75,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-lantern-8b3609db.glb"
+    },
+    {
+      "id": "lamp-1",
+      "x": 17.3,
+      "z": -10,
+      "w": 1,
+      "d": 1,
+      "h": 1.75,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-lantern-8b3609db.glb"
+    },
+    {
+      "id": "lamp-2",
+      "x": 12.45,
+      "z": 9,
+      "w": 1,
+      "d": 1,
+      "h": 1.75,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-lantern-8b3609db.glb"
+    },
+    {
+      "id": "lamp-3",
+      "x": -10.65,
+      "z": 10,
+      "w": 1,
+      "d": 1,
+      "h": 1.75,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-lantern-8b3609db.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -2.185,
+      "z": 10.403,
+      "w": 0.72,
+      "d": 0.72,
+      "h": 1.68,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 2.115,
+      "z": 10.873,
+      "w": 2.3,
+      "d": 0.65,
+      "h": 2.4,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/campus-gothic-portal-c56942e2.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -2.635,
+      "z": 8.693,
+      "w": 1.85,
+      "d": 0.78,
+      "h": 1.11,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-masonry-f966bd76.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -5.998,
+      "z": -5.641,
+      "w": 0.72,
+      "d": 0.72,
+      "h": 1.68,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 4.152,
+      "z": -1.411,
+      "w": 2.3,
+      "d": 0.65,
+      "h": 2.4,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/campus-gothic-portal-c56942e2.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "cracked_mirror_threshold"
+    ],
+    "structure": [
+      "west_tall_window_arcade",
+      "north_gate_arch_overhead"
+    ],
+    "boundary": [
+      "north_gate_closed_wing_left",
+      "north_gate_closed_wing_right"
+    ]
+  },
+  "perimeter": {
+    "kind": "outdoor",
+    "map": "material/brave_guy_material13_paint-stone.webp",
+    "tint": "#536189",
+    "tile": 5.864999999999999
+  }
+}

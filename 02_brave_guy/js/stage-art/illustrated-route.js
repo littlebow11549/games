@@ -1,5 +1,6 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
+
 import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261208terrain';
 
 import {paintedLightMap,lightPaintedTile,lightPaintedActors} from './painted-light.js?v=20261208terrain';
@@ -108,18 +109,7 @@ async function preparePolishArt(id) {
   return null;
 }
 
-export async function prepareIllustration(id,{polish=false}={}){
-  const dir=new URL(id+'/',base),loader=new T.ImageLoader();
-  const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
-  const m=await (await get('scene.json?v=20261208terrain')).json();
-  const art=polish ? await preparePolishArt(id) : null;
-  const [foreground,field,images,patch,paint]=await Promise.all([
-    loadPaintedDepth(id),get('walk.bin?v=20261208terrain').then(r=>r.arrayBuffer()),
-    Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href))),
-    polish&&id==='1-2' ? get('walk-polish.json?v=20261209walkroute').then(r=>r.json()) : null,
-    art?.load()
-  ]);
-  const bytes=new Uint8Array(field);
+function applyWalkPatch(id,m,bytes,patch){
   if(patch){
     if (patch.fieldSize.join()!==m.fieldSize.join() || bytes.length!==m.fieldSize[0]*m.fieldSize[1]) throw Error(id+' walk patch size');
     for(const [i,data] of patch.runs){
@@ -132,6 +122,33 @@ export async function prepareIllustration(id,{polish=false}={}){
       m.rows[i]=row;
     }
   }
+}
+export async function prepareRouteGameplay(id,{polish=false}={}){
+ const dir=new URL(id+'/',base);
+ const get=async name=>{const r=await fetch(new URL(name,dir));if(!r.ok)throw Error(id+' '+name+' '+r.status);return r;};
+ const [m,field,patch]=await Promise.all([
+   get('scene.json?v=20261208terrain').then(r=>r.json()),
+   get('walk.bin?v=20261209maps').then(r=>r.arrayBuffer()),
+   polish&&id==='1-2'?get('walk-polish.json?v=20261209walkroute').then(r=>r.json()):null
+ ]);
+ const bytes=new Uint8Array(field);
+ applyWalkPatch(id,m,bytes,patch);
+ return {meta:navigation(m,bytes),encounter:encounters(m),framing:m};
+}
+
+export async function prepareIllustration(id,{polish=false}={}){
+  const dir=new URL(id+'/',base),loader=new T.ImageLoader();
+  const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
+  const m=await (await get('scene.json?v=20261208terrain')).json();
+  const art=polish ? await preparePolishArt(id) : null;
+  const [foreground,field,images,patch,paint]=await Promise.all([
+    loadPaintedDepth(id),get('walk.bin?v=20261209maps').then(r=>r.arrayBuffer()),
+    Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href))),
+    polish&&id==='1-2' ? get('walk-polish.json?v=20261209walkroute').then(r=>r.json()) : null,
+    art?.load()
+  ]);
+  const bytes=new Uint8Array(field);
+  applyWalkPatch(id,m,bytes,patch);
   if(art)art.apply(images,m,paint);
   let meta=navigation(m,bytes);
   if(art?.navigate)meta=art.navigate(meta,m);

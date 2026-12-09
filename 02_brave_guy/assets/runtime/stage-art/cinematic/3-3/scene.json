@@ -1,0 +1,214 @@
+{
+  "stage": "3-3",
+  "walkExtents": [
+    -15,
+    -20.833333333333336,
+    15,
+    20.833333333333336
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene11_3-3_floor.webp",
+    "tile": 4,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#1a283d",
+    "floorMaterial": "11",
+    "sun": "#c5d4f1",
+    "fill": "#a4b3df",
+    "practical": "#e6ae73",
+    "accent": "#8f674b",
+    "moving": "projector",
+    "practicals": [
+      {
+        "x": -3.823,
+        "z": 9.235,
+        "y": 1.72,
+        "reach": 8.8,
+        "color": "#e6ae73",
+        "intensity": 24
+      },
+      {
+        "x": 0,
+        "z": -17.5,
+        "y": 3.06,
+        "reach": 6.5,
+        "color": "#b7cefa",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.68,
+    "fillIntensity": 1.47
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "west-table",
+      "x": -3.9,
+      "z": -4.5,
+      "w": 1.2,
+      "d": 2.8,
+      "h": 1.35,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-3/3-3-tripo-meeting-table-candidate.glb"
+    },
+    {
+      "id": "east-table",
+      "x": 5.8,
+      "z": -4.5,
+      "w": 1.2,
+      "d": 2.8,
+      "h": 1.35,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-3/3-3-tripo-meeting-table-candidate.glb"
+    },
+    {
+      "id": "projection-wall",
+      "x": 0,
+      "z": -17.5,
+      "w": 4.1,
+      "d": 0.3,
+      "h": 3.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-3/office-projector-wall.glb"
+    },
+    {
+      "id": "manager-podium",
+      "x": 0,
+      "z": -15.833,
+      "w": 3,
+      "d": 0.95,
+      "h": 1.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-gold-teller-f6427936.glb"
+    },
+    {
+      "id": "reception-left",
+      "x": -6.15,
+      "z": 4.333,
+      "w": 1.05,
+      "d": 1.4,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "reception-right",
+      "x": 8.55,
+      "z": 4.583,
+      "w": 1.05,
+      "d": 1.4,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "side-cabinet",
+      "x": -6.05,
+      "z": -9.333,
+      "w": 1,
+      "d": 1.8,
+      "h": 2.35,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-library-eb7db00d.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -3.823,
+      "z": 9.415,
+      "w": 1.82,
+      "d": 0.58,
+      "h": 2,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-library-eb7db00d.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 8.577,
+      "z": 6.125,
+      "w": 1.38,
+      "d": 0.67,
+      "h": 0.92,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -10.123,
+      "z": 1.595,
+      "w": 3.5,
+      "d": 0.56,
+      "h": 2.42,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "3-3/office-projector-wall.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -5.623,
+      "z": -4.227,
+      "w": 1.82,
+      "d": 0.58,
+      "h": 2,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-library-eb7db00d.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 5.877,
+      "z": -7.047,
+      "w": 1.38,
+      "d": 0.67,
+      "h": 0.92,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "west-table",
+      "east-table"
+    ],
+    "structure": [
+      "projection-wall",
+      "manager-podium"
+    ],
+    "boundary": [
+      "reception-left",
+      "reception-right"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene11_3-3_floor.webp",
+    "tint": "#788598",
+    "tile": 4.6
+  }
+}

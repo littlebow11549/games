@@ -1,0 +1,395 @@
+{
+  "stage": "2-2",
+  "walkExtents": [
+    -31,
+    -43.05555555555556,
+    31,
+    43.05555555555556
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene07_2-2_floor.webp",
+    "tile": 4.8,
+    "roughness": 0.78,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#251532",
+    "floorMaterial": "07",
+    "sun": "#dfafae",
+    "fill": "#a589bd",
+    "practical": "#ec8e56",
+    "accent": "#89539e",
+    "moving": "flow,wind,embers",
+    "practicals": [
+      {
+        "x": 4.7,
+        "y": 1.55,
+        "z": 35.8,
+        "color": "#eec18e",
+        "intensity": 18,
+        "reach": 7.7
+      },
+      {
+        "x": -3.815,
+        "z": 27.113,
+        "y": 1.4189999999999998,
+        "reach": 8.8,
+        "color": "#ec8e56",
+        "intensity": 24
+      },
+      {
+        "x": -24.18,
+        "z": -6.88889,
+        "y": 4.5,
+        "reach": 9.8,
+        "color": "#ec8e56",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.72,
+    "fillIntensity": 1.59
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "stone_well_off_main_route",
+      "x": 11.78,
+      "z": 6.02778,
+      "w": 1.15,
+      "d": 1.1,
+      "h": 2.6,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "2-2/2-2-tripo-stone-well-candidate.glb"
+    },
+    {
+      "id": "market_stall_east",
+      "x": 19.84,
+      "z": 0,
+      "w": 2.4,
+      "d": 3.2,
+      "h": 2.5,
+      "y": 0,
+      "yaw": -0.17453292519943295,
+      "collisionPolicy": "blocked-zone",
+      "glb": "2-2/village-market-tent.glb"
+    },
+    {
+      "id": "west_amber_house",
+      "x": -24.18,
+      "z": -6.88889,
+      "w": 4.5,
+      "d": 6.5,
+      "h": 5,
+      "y": 0,
+      "yaw": 0.17453292519943295,
+      "collisionPolicy": "blocked-zone",
+      "glb": "2-2/village-purple-house.glb"
+    },
+    {
+      "id": "west_stone_footbridge_deck",
+      "x": -9.3,
+      "z": -6.88889,
+      "w": 6.9,
+      "d": 3.9,
+      "h": 0.4,
+      "y": -0.4,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "bridge",
+      "glb": "2-2/village-stone-bridge.glb",
+      "clearPath": [
+        {
+          "x": -9.3,
+          "z": -10.3333
+        },
+        {
+          "x": -9.3,
+          "z": -8.6111
+        },
+        {
+          "x": -9.3,
+          "z": -6.8889
+        },
+        {
+          "x": -9.3,
+          "z": -5.1667
+        },
+        {
+          "x": -9.3,
+          "z": -3.4444
+        }
+      ]
+    },
+    {
+      "id": "ruin_gate_open_overhead",
+      "x": 3.72,
+      "z": -29.27778,
+      "w": 5.2,
+      "d": 0.65,
+      "h": 1.4,
+      "y": 3.25,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-gothic-portal-c56942e2.glb"
+    },
+    {
+      "id": "north_ruin_perimeter_west",
+      "x": -16.12,
+      "z": -33.58333,
+      "w": 4,
+      "d": 2.1,
+      "h": 5.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-masonry-f966bd76.glb"
+    },
+    {
+      "id": "north_ruin_perimeter_east",
+      "x": 9.3,
+      "z": -34.44444,
+      "w": 3.4,
+      "d": 2.5,
+      "h": 5.5,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-masonry-f966bd76.glb"
+    },
+    {
+      "id": "north_perimeter_brazier",
+      "x": 7.44,
+      "z": -33.58333,
+      "w": 1,
+      "d": 0.9,
+      "h": 1.5,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-lantern-8b3609db.glb"
+    },
+    {
+      "id": "village-foliage-0",
+      "x": -22,
+      "z": -23,
+      "w": 4.7,
+      "d": 3.995,
+      "h": 6,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "village-foliage-1",
+      "x": 24,
+      "z": -24,
+      "w": 4.7,
+      "d": 3.995,
+      "h": 6,
+      "y": 0,
+      "yaw": 0.63,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "village-foliage-2",
+      "x": -26,
+      "z": 9,
+      "w": 4.7,
+      "d": 3.995,
+      "h": 6,
+      "y": 0,
+      "yaw": 1.26,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "village-foliage-3",
+      "x": 25,
+      "z": 7,
+      "w": 4.7,
+      "d": 3.995,
+      "h": 6,
+      "y": 0,
+      "yaw": 1.8900000000000001,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -3.815,
+      "z": 27.293,
+      "w": 0.92,
+      "d": 0.9,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 8.585,
+      "z": 25.413,
+      "w": 3.1,
+      "d": 1.85,
+      "h": 2.76,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "2-2/village-market-tent.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -4.715,
+      "z": 25.583,
+      "w": 1.72,
+      "d": 1.01,
+      "h": 1.1,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-planter-53b66df1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -1.565,
+      "z": -6.621,
+      "w": 0.92,
+      "d": 0.9,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 4.085,
+      "z": -6.621,
+      "w": 3.1,
+      "d": 1.85,
+      "h": 2.76,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "2-2/village-market-tent.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "entry-low-crest-vendor-stall",
+      "x": -2.25,
+      "z": 35.05,
+      "w": 1.72,
+      "d": 1.16,
+      "h": 2.09,
+      "y": 0,
+      "yaw": 0.23,
+      "glb": "2-2/village-market-tent.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "entry-gable-lantern",
+      "x": 4.7,
+      "z": 36,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 1.7,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "fixture"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "stone_well_off_main_route"
+    ],
+    "structure": [
+      "market_stall_east",
+      "west_amber_house",
+      "west_stone_footbridge_deck",
+      "ruin_gate_open_overhead"
+    ],
+    "boundary": [
+      "north_ruin_perimeter_west",
+      "north_ruin_perimeter_east"
+    ]
+  },
+  "motion": {
+    "wind": [
+      {
+        "id": "village-foliage-0",
+        "angle": 0.029,
+        "period": 3.5
+      },
+      {
+        "id": "village-foliage-1",
+        "angle": 0.029,
+        "period": 3.79
+      },
+      {
+        "id": "village-foliage-2",
+        "angle": 0.029,
+        "period": 4.08
+      },
+      {
+        "id": "village-foliage-3",
+        "angle": 0.029,
+        "period": 4.37
+      }
+    ],
+    "water": [
+      {
+        "path": [
+          [
+            -23,
+            -0.75,
+            -5
+          ],
+          [
+            -17,
+            -0.75,
+            -6.7
+          ],
+          [
+            -9.3,
+            -0.75,
+            -6.89
+          ],
+          [
+            -5,
+            -0.75,
+            -7.65
+          ],
+          [
+            -0.8,
+            -0.75,
+            -8.45
+          ]
+        ],
+        "width": 1.63,
+        "color": "#465c90",
+        "speed": 0.61
+      }
+    ]
+  },
+  "perimeter": {
+    "kind": "outdoor",
+    "map": "material/brave_guy_material13_paint-stone.webp",
+    "tint": "#7a5c79",
+    "tile": 5.52,
+    "channels": [
+      [
+        -24,
+        -10,
+        -2,
+        -5
+      ]
+    ]
+  }
+}

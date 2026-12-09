@@ -96,7 +96,9 @@ async function check(origin,selected){
       const scenes=['noise','sleep','door','fall','angel','fear','resolve'];
       for(const [i,scene] of scenes.entries()){
         assert.equal(await normal.locator('#opening').getAttribute('data-scene'),scene);
-        await normal.locator('.route-prologue').evaluate(im=>im.decode());
+        await normal.locator('.opening-student').evaluate(im=>im.decode());
+        await normal.locator('.opening-angel').evaluate(im=>im.decode());
+        assert.equal(await normal.locator('.route-prologue').count(),0);
         const locale=['zh-Hant','en','ja'][i%3];
         await normal.locator('#opening select').selectOption(locale);
         assert.ok((await normal.locator('#opening article p').innerText()).length>10);

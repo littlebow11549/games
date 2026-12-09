@@ -1,0 +1,242 @@
+{
+  "stage": "3-7",
+  "walkExtents": [
+    -29,
+    -50.32927312339077,
+    29,
+    50.32927312339077
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene15_3-7_floor.webp",
+    "tile": 4.2,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#454956",
+    "baseMix": 0.18
+  },
+  "light": {
+    "background": "#183039",
+    "floorMaterial": "15",
+    "sun": "#ade2ee",
+    "fill": "#a3b6c1",
+    "practical": "#dba364",
+    "accent": "#9f5d56",
+    "moving": "paper outside battle",
+    "practicals": [
+      {
+        "x": -3.0,
+        "y": 1.8,
+        "z": 23.55,
+        "color": "#b7ecf0",
+        "intensity": 14,
+        "reach": 8
+      },
+      {
+        "x": 3.15,
+        "y": 1.78,
+        "z": 20.8,
+        "color": "#a2c9e6",
+        "intensity": 12,
+        "reach": 7
+      },
+      {
+        "x": 0,
+        "z": -46.30293,
+        "y": 1.55,
+        "reach": 6.5,
+        "color": "#9ee0eb",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.8,
+    "fillIntensity": 1.49
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "west-south-print-office",
+      "x": -21.46,
+      "z": 26.17122,
+      "w": 3.6,
+      "d": 5.1,
+      "h": 1.6,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-7/3-7-tripo-frosted-bay-candidate.glb"
+    },
+    {
+      "id": "north-glass-rear-wall",
+      "x": 0,
+      "z": -48.3161,
+      "w": 31,
+      "d": 0.3,
+      "h": 5,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-7/office-frosted-window.glb"
+    },
+    {
+      "id": "north-manager-desk",
+      "x": 0,
+      "z": -46.30293,
+      "w": 8,
+      "d": 2.3,
+      "h": 1.55,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "north-alcove-divider-W",
+      "x": -13.92,
+      "z": -28.18439,
+      "w": 3,
+      "d": 1.5,
+      "h": 1.55,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "north-alcove-divider-E",
+      "x": 16.82,
+      "z": -28.18439,
+      "w": 3,
+      "d": 1.5,
+      "h": 1.55,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "west-meeting-table-relocated",
+      "x": -27.434,
+      "z": -4.02634,
+      "w": 2.8,
+      "d": 7,
+      "h": 1.1,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "east-status-monitor-counter",
+      "x": 21.46,
+      "z": -1.00659,
+      "w": 2.25,
+      "d": 5.1,
+      "h": 1.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "east-south-handoff-office",
+      "x": 18.56,
+      "z": 28.18439,
+      "w": 3.6,
+      "d": 5.1,
+      "h": 1.6,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-desk-bank-9ea9866c.glb"
+    },
+    {
+      "id": "handoff-glass-entry-west",
+      "x": -3.0,
+      "z": 23.6,
+      "w": 2.08,
+      "d": 1.56,
+      "h": 1.82,
+      "y": 0,
+      "yaw": 0.14,
+      "glb": "3-7/3-7-tripo-frosted-bay-candidate.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "handoff-glass-entry-east",
+      "x": 3.15,
+      "z": 20.8,
+      "w": 2.19,
+      "d": 1.69,
+      "h": 1.87,
+      "y": 0,
+      "yaw": -0.37,
+      "glb": "3-7/3-7-tripo-frosted-bay-candidate.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "input-resident-desk",
+      "x": -4.18,
+      "z": 19.4,
+      "w": 2.1,
+      "d": 1.19,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 0.19,
+      "glb": "shared/office-desk-bank-9ea9866c.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "office-entry-greenery",
+      "x": 3.22,
+      "z": 26.53,
+      "w": 1.59,
+      "d": 0.79,
+      "h": 0.96,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "office-inner-file-bank",
+      "x": 2.8,
+      "z": 15.2,
+      "w": 2.2,
+      "d": 1.07,
+      "h": 1.38,
+      "y": 0,
+      "yaw": -0.4,
+      "glb": "shared/office-library-eb7db00d.glb",
+      "collisionPolicy": "fixture"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "west-south-print-office"
+    ],
+    "structure": [
+      "north-glass-rear-wall",
+      "north-manager-desk"
+    ],
+    "boundary": [
+      "north-alcove-divider-W",
+      "north-alcove-divider-E"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene15_3-7_floor.webp",
+    "tint": "#788598",
+    "tile": 4.83
+  },
+  "entryInlay": {
+    "x": 0,
+    "z": 24.2,
+    "color": "#b1d8d2",
+    "inner": "#78879b",
+    "w": 4.1,
+    "d": 3.3,
+    "visibility": 0.25
+  }
+}

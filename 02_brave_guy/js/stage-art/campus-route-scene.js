@@ -46,6 +46,16 @@ function dressCampus(scene,sun,images,mask,petals,foreground) {
   });
   scene.add(floor);
 
+  return {group:floor,...makeCampusEncounters(),update:ambient.update,dispose(){
+    foreground.dispose();ambient.dispose();
+    floor.removeFromParent();geometry.dispose();
+    for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}
+    for(const o of hidden)o.visible=true;
+    scene.background=bg;scene.fog=fog;
+  }};
+}
+
+export function makeCampusEncounters(){
   function room(x0,y0,x1,y1) {
     const a=mapPoint(x0,y0),b=mapPoint(x1,y1);return [a.x,a.z,b.x,b.z];
   }
@@ -65,11 +75,5 @@ function dressCampus(scene,sun,images,mask,petals,foreground) {
   }
   const objective=k=>mapPoint(561,k<1?1045:k<3?648:235);
   const capacity=k=>k<1?14:24;
-  return {group:floor,progress,spawnPoint,objective,capacity,waveCapacity:capacity,waveSpawnPoint:spawnPoint,update:ambient.update,dispose(){
-    foreground.dispose();ambient.dispose();
-    floor.removeFromParent();geometry.dispose();
-    for(const tile of floor.children){tile.material.map.dispose();tile.material.dispose();}
-    for(const o of hidden)o.visible=true;
-    scene.background=bg;scene.fog=fog;
-  }};
+  return {progress,spawnPoint,objective,capacity,waveCapacity:capacity,waveSpawnPoint:spawnPoint};
 }

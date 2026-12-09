@@ -1,0 +1,507 @@
+{
+  "stage": "1-0",
+  "walkExtents": [
+    -7.35,
+    -12.755867498514556,
+    7.35,
+    12.755867498514556
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene01_1-0_floor.webp",
+    "tile": 4,
+    "roughness": 0.62,
+    "tint": 11250371,
+    "saturation": 0.48,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#2c203c",
+    "floorMaterial": "01",
+    "sun": "#fae3c3",
+    "fill": "#a29bd9",
+    "practical": "#efa657",
+    "accent": "#a56bb0",
+    "moving": "curtain",
+    "practicals": [
+      {
+        "x": -3,
+        "z": 10.437000000000001,
+        "y": 1.0457600000000002,
+        "reach": 5.2,
+        "color": "#efa657",
+        "intensity": 17
+      },
+      {
+        "x": 0,
+        "z": -7.45,
+        "y": 2.52,
+        "reach": 6.5,
+        "color": "#efa657",
+        "intensity": 13
+      },
+      {
+        "x": 6.28,
+        "z": -1.841,
+        "y": 1.55,
+        "reach": 6.5,
+        "color": "#efa657",
+        "intensity": 13
+      }
+    ],
+    "sunIntensity": 1.5,
+    "fillIntensity": 1.16
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "cloud-bed",
+      "x": -5.953,
+      "z": -2.19,
+      "w": 1.65,
+      "d": 2.8,
+      "h": 1.34,
+      "y": 0,
+      "yaw": 1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/1-0-bed-welded.glb"
+    },
+    {
+      "id": "crescent-moon-rug",
+      "x": 0,
+      "z": 1.275587,
+      "w": 3.15,
+      "d": 2.55,
+      "h": 0.016,
+      "y": 0.002,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "1-0/dorm-moon-rug.glb"
+    },
+    {
+      "id": "west-window",
+      "x": -4.85,
+      "z": -8.85,
+      "w": 2.8,
+      "d": 0.34,
+      "h": 2.4,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-window.glb"
+    },
+    {
+      "id": "north-moon-door",
+      "x": 0,
+      "z": -7.45,
+      "w": 3.1,
+      "d": 0.46,
+      "h": 2.8,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "portal",
+      "glb": "1-0/dorm-gate-frame.glb",
+      "clearPath": [
+        {
+          "x": 0,
+          "z": -6.4
+        },
+        {
+          "x": 0,
+          "z": -7.9
+        }
+      ]
+    },
+    {
+      "id": "plush-bookcase",
+      "x": -5.292,
+      "z": 5.867699,
+      "w": 1.4,
+      "d": 0.88,
+      "h": 2.1,
+      "y": 0,
+      "yaw": 1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-shelf.glb"
+    },
+    {
+      "id": "lilac-wardrobe",
+      "x": 6.48,
+      "z": -3.572,
+      "w": 1.5,
+      "d": 0.8,
+      "h": 2.35,
+      "y": 0,
+      "yaw": -1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-wardrobe.glb"
+    },
+    {
+      "id": "moon-desk",
+      "x": 6.28,
+      "z": -1.841,
+      "w": 1.15,
+      "d": 2.05,
+      "h": 1.12,
+      "y": 0,
+      "yaw": -1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/dorm-moon-desk-88dd7a75.glb"
+    },
+    {
+      "id": "dorm-cherry-0",
+      "x": -8.1,
+      "z": -8,
+      "w": 3.5,
+      "d": 2.975,
+      "h": 3.25,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "dorm-cherry-1",
+      "x": 8.2,
+      "z": -8.7,
+      "w": 3.5,
+      "d": 2.975,
+      "h": 3.25,
+      "y": 0,
+      "yaw": 0.63,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "dorm-cherry-2",
+      "x": -8.1,
+      "z": 9.2,
+      "w": 3.5,
+      "d": 2.975,
+      "h": 3.25,
+      "y": 0,
+      "yaw": 1.26,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "dorm-cherry-3",
+      "x": 8.2,
+      "z": 9.7,
+      "w": 3.5,
+      "d": 2.975,
+      "h": 3.25,
+      "y": 0,
+      "yaw": 1.8900000000000001,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "dorm-rail--1-0",
+      "x": -6.95,
+      "z": -7.2,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-1",
+      "x": -6.95,
+      "z": -4.4,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-2",
+      "x": -6.95,
+      "z": -1.6,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-3",
+      "x": -6.95,
+      "z": 1.2,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-4",
+      "x": -6.95,
+      "z": 4,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-5",
+      "x": -6.95,
+      "z": 6.8,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail--1-6",
+      "x": -6.95,
+      "z": 9.6,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-0",
+      "x": 6.95,
+      "z": -7.2,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-1",
+      "x": 6.95,
+      "z": -4.4,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-2",
+      "x": 6.95,
+      "z": -1.6,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-3",
+      "x": 6.95,
+      "z": 1.2,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-4",
+      "x": 6.95,
+      "z": 4,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-5",
+      "x": 6.95,
+      "z": 6.8,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "dorm-rail-1-6",
+      "x": 6.95,
+      "z": 9.6,
+      "w": 2.81,
+      "d": 0.29,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-0/dorm-rail.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -3,
+      "z": 10.617,
+      "w": 0.48,
+      "d": 0.496,
+      "h": 1.2160000000000002,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 3,
+      "z": 10.617,
+      "w": 0.9119999999999999,
+      "d": 0.6400000000000001,
+      "h": 0.784,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/dorm-moon-desk-88dd7a75.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -4.35,
+      "z": 10.787,
+      "w": 1.024,
+      "d": 0.576,
+      "h": 1.36,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "1-0/dorm-shelf.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-3",
+      "x": 5.05,
+      "z": 11.257,
+      "w": 1.6800000000000002,
+      "d": 1.6960000000000002,
+      "h": 2.32,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/campus-cherry-eb116be8.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -6.15,
+      "z": 4.857,
+      "w": 0.48,
+      "d": 0.496,
+      "h": 1.2160000000000002,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "entry-book-stack-table",
+      "x": 2.43,
+      "z": 7.5,
+      "w": 0.96,
+      "d": 0.78,
+      "h": 1.09,
+      "y": 0,
+      "yaw": -0.12,
+      "glb": "shared/dorm-moon-desk-88dd7a75.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "entry-low-bookcase",
+      "x": -2.84,
+      "z": 7.15,
+      "w": 1.01,
+      "d": 0.63,
+      "h": 1.43,
+      "y": 0,
+      "yaw": 0.26,
+      "glb": "1-0/dorm-shelf.glb",
+      "collisionPolicy": "fixture"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "cloud-bed",
+      "crescent-moon-rug"
+    ],
+    "structure": [
+      "west-window",
+      "north-moon-door"
+    ],
+    "boundary": [
+      "plush-bookcase",
+      "lilac-wardrobe"
+    ]
+  },
+  "motion": {
+    "wind": [
+      {
+        "id": "dorm-cherry-0",
+        "angle": 0.029,
+        "period": 3.5
+      },
+      {
+        "id": "dorm-cherry-1",
+        "angle": 0.029,
+        "period": 3.79
+      },
+      {
+        "id": "dorm-cherry-2",
+        "angle": 0.029,
+        "period": 4.08
+      },
+      {
+        "id": "dorm-cherry-3",
+        "angle": 0.029,
+        "period": 4.37
+      }
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene01_1-0_floor.webp",
+    "tint": "#a89db1",
+    "tile": 4.714999999999999
+  },
+  "entryInlay": {
+    "x": 0,
+    "z": 10.950000000000001,
+    "color": "#dea67c",
+    "inner": "#c787bb",
+    "w": 2.5,
+    "d": 1.9,
+    "visibility": 0.29
+  },
+  "portraitSpan": 15.8
+}

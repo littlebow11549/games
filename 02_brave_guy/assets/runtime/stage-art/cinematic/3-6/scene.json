@@ -1,0 +1,225 @@
+{
+  "stage": "3-6",
+  "walkExtents": [
+    -19.5,
+    -33.842097445038625,
+    19.5,
+    33.842097445038625
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene14_3-6_floor.webp",
+    "tile": 5,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#1b302c",
+    "floorMaterial": "14",
+    "sun": "#ebdbbd",
+    "fill": "#8aad9a",
+    "practical": "#e4b445",
+    "accent": "#738b6e",
+    "moving": "soft practicality",
+    "practicals": [
+      {
+        "x": -3.74,
+        "z": 19.07,
+        "y": 1.1782000000000001,
+        "reach": 8.8,
+        "color": "#e4b445",
+        "intensity": 24
+      },
+      {
+        "x": 1.17,
+        "z": -24.36631,
+        "y": 5.22,
+        "reach": 6.5,
+        "color": "#e4b445",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.76,
+    "fillIntensity": 1.54
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "vault-door-solid",
+      "x": 1.17,
+      "z": -24.36631,
+      "w": 5.8,
+      "d": 0.7,
+      "h": 5.8,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-6/3-6-tripo-round-vault-candidate.glb"
+    },
+    {
+      "id": "vault-wall",
+      "x": 0.78,
+      "z": -24.70473,
+      "w": 20,
+      "d": 0.44,
+      "h": 5.8,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "3-6/office-emerald-window.glb"
+    },
+    {
+      "id": "vault-east-ledger-aisle",
+      "x": 8.97,
+      "z": -9.47579,
+      "w": 2.1,
+      "d": 3.4,
+      "h": 2.1,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-library-eb7db00d.glb"
+    },
+    {
+      "id": "west-teller-counter",
+      "x": -15.21,
+      "z": 5.41474,
+      "w": 1.6,
+      "d": 5,
+      "h": 1.22,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-gold-teller-f6427936.glb"
+    },
+    {
+      "id": "east-teller-counter",
+      "x": 17.16,
+      "z": 7.44526,
+      "w": 1.65,
+      "d": 4.1,
+      "h": 1.22,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-gold-teller-f6427936.glb"
+    },
+    {
+      "id": "south-ledger-planter-W",
+      "x": -3.9,
+      "z": 22.33578,
+      "w": 1.85,
+      "d": 3.2,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-planter-cc49d7c1.glb"
+    },
+    {
+      "id": "south-ledger-planter-E",
+      "x": 3.51,
+      "z": 22.33578,
+      "w": 1.8,
+      "d": 3.2,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-planter-cc49d7c1.glb"
+    },
+    {
+      "id": "vault-left-ledge",
+      "x": -8.58,
+      "z": -24.36631,
+      "w": 2.4,
+      "d": 1.7,
+      "h": 1.15,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/office-glass-partition-2fe558a9.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -3.74,
+      "z": 19.25,
+      "w": 2.22,
+      "d": 1.12,
+      "h": 1.37,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-gold-teller-f6427936.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 4.16,
+      "z": 19.25,
+      "w": 2.95,
+      "d": 0.59,
+      "h": 2.59,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "3-6/office-emerald-window.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -5.99,
+      "z": 18.01,
+      "w": 1.26,
+      "d": 0.83,
+      "h": 1.03,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -11.975,
+      "z": -1.7,
+      "w": 2.22,
+      "d": 1.12,
+      "h": 1.37,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/office-gold-teller-f6427936.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 12.125,
+      "z": -1.7,
+      "w": 2.95,
+      "d": 0.59,
+      "h": 2.59,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "3-6/office-emerald-window.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "vault-door-solid"
+    ],
+    "structure": [
+      "vault-wall",
+      "vault-east-ledger-aisle"
+    ],
+    "boundary": [
+      "west-teller-counter",
+      "east-teller-counter"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene14_3-6_floor.webp",
+    "tint": "#788598",
+    "tile": 5.75
+  }
+}

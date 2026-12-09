@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-09 勇氣超人：全 16 關新版 3D 地圖、第一版過場。[整合交接](handoffs/2026-12-04-brave-guy-route-cinematics.md#12-09-全關-3d-地圖與第一版過場)
+
 - 2026-12-09 勇氣超人：新版開頭保留，關卡過場還原第一版，勇氣衝拳同步解鎖。[正式版更新](handoffs/2026-12-04-brave-guy-route-cinematics.md#12-09-正式版開頭維持新版關卡回第一版)
 
 - 2026-12-09 研究 Hollowcore（Claude＋fal 動畫風射擊遊戲），分析其快速且風格統一的原因與勇氣超人的差距，寫成學習筆記；未改流程與程式，是否改走 API 待使用者決定。[筆記](references/2026-12-09-hollowcore-fal-anime-shooter.md)

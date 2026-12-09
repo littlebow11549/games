@@ -12,7 +12,7 @@ const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
 const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
-const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
+const SCENE_VARIANT=new URLSearchParams(location.search).get('scene') || 'cinematic-v1';
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
 const illustrated=useCampaignScenes&&SCENE_VARIANT!=='mesh';
@@ -20,6 +20,18 @@ let illustration=null;
 let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
+  if(SCENE_VARIANT==='cinematic-v1'&&id!=='2-1'){
+    const {prepareCinematicScene}=await import('./stage-art/cinematic-scene-pack.js?v=20261209maps16live');
+    const pack=await prepareCinematicScene(id);
+    if(id==='1-1')campusSlice=pack;
+    else illustration={id,pack};
+    return pack;
+  }
+  if(id==='2-1' && SCENE_VARIANT==='cinematic-v1'){
+    const {prepareForestVolume}=await import('./stage-art/forest-volume.js?v=20261209maps16live');
+    illustration={id,pack:await prepareForestVolume(true)};
+    return illustration.pack;
+  }
   if (id==='1-1' && illustrated) {
     const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261209crowd');
     campusSlice=await prepareCampusSlice();
@@ -70,9 +82,9 @@ import { Fx } from './fx.js?v=20261209quakelive';
 import { revealMobHealth } from './battle-readability.js?v=20261127artdirection';
 import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261127finishfx';
 import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261127burstframe';
-import { createCinematics } from './cinematics.js?v=20261209classicmidlive';
+import { createCinematics } from './cinematics.js?v=20261209maps16live';
 import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261202portraitgate';
-import { createOpening } from './opening.js?v=20261204routefilm';
+import { createOpening } from './opening.js?v=20261209maps16live';
 import { createMenuMotion } from './menu-motion.js?v=20261120castfix';
 import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261120assets';
 import { Input, lockViewport } from './input.js?v=20261204keys';
@@ -657,7 +669,7 @@ function startStage(index, character=null) {
   const stageId=STAGES[index]?.id;
   if(!stageId)return;
   const campaignPack=illustrated ? (stageId==='1-1'?campusSlice:illustration?.id===stageId?illustration.pack:null) : useCampaignScenes&&campaignScenes?.preparedBatch(stageId);
-  const needsCampaign=useCampaignScenes&&!campaignPack;
+  const needsCampaign=useCampaignScenes&&(!campaignPack||campaignPack.available===false);
   const needsArt=!useCampaignScenes&&stageArt&&(stageId==='1-1'||stageArt.STORY_DESIGN[stageId]);
   const pack=needsArt?stageArt.preparedStageArt(stageId):null;
   const stageVisualKinds=selectedCharacter==='angel'?['angel_playable','student_spirit']:selectedCharacter==='nightmare'?['nightmare','brave_spirit']:[STAGES[index].form];
@@ -705,7 +717,7 @@ function startStage(index, character=null) {
   if(mapLayout){
     maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell,mapLayout.boundary);
     maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
-    hallArt=campaignPack?.dress ? campaignPack.dress(scene,sun) : campaignPack
+    hallArt=campaignPack?.dress ? campaignPack.dress(scene,sun,camera,hero) : campaignPack
       ?campaignScenes.dressBatch(THREE,scene,{maze,sun,camera,quality:Q(),data:campaignPack})
       :paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
@@ -906,7 +918,6 @@ function say(key, force = false) {
   angel.quiet = 5;
   const line = ANGEL[key];
   renderSupportLine(guest()?t(key==='perfect'?'閃得漂亮，換你反擊！':key==='hurt3'?'別硬撐，我在這裡。':key==='guilt'?'不必把一切都怪在自己身上。':['shield','walk','locked'].includes(key)?t(Array.isArray(line)?line[0]:line||'一起突破這裡。'):key==='wave'?'下一批來了，我會替你留意後方。':key==='ult'?'把你的力量釋放出來吧！':'我在這裡。照自己的步調前進。'):t(Array.isArray(line) ? line[Math.floor(Math.random() * line.length)] : line));
-  audio.sfx('bubble');
 }
 
 const ACTION_PANEL = document.querySelector('.actions');
@@ -3063,6 +3074,11 @@ function update(dt) {
   fx.update(dt);
   hero.visual.root.position.copy(hero.pos);
   hero.visual.root.rotation.y = hero.yaw;
+  if (hero.hp<hero.maxHp && !game.walkTest && hallArt?.collectForestSupplies?.(hero.pos)) {
+    hero.hp=Math.min(hero.maxHp,hero.hp+Math.round(hero.maxHp*.18));
+    banner(tr('找到林間補給','Forest supplies found','森の補給を発見'));
+    fx.ring(hero.pos,.2,1.65,0xcda2de,.48);
+  }
 
   // 關卡流程：一波一波 →（中途事件）→ 守關者 → 過關
   feedQueue(dt);
@@ -3325,7 +3341,7 @@ function updateCamera(dt) {
   camera.position.copy(camTarget).addScaledVector(CAM_OFFSET,frame?4:1);
   if(!frame&&stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
   if (!frame && camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
-  if(illustrated && stage().id==='1-1') camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
+  if(illustrated && stage().id==='1-1' && (SCENE_VARIANT!=='cinematic-v1'||!frame)) camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
   if (game.shake > 0) {
     game.shake = Math.max(0, game.shake - dt * 2.2);
     const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
@@ -3753,6 +3769,8 @@ if (DEV_ALL) {
     fill: () => { hero.courage = GAUGE.courageMax; hero.guilt = hero.guiltMax; },
     jumpToBoss: () => $('btn-quick-clear').click(),
     gates: () => hallArt?.progress?.debug() ?? null,
+    forestArt: () => hallArt?.forestStats ?? null,
+    cinematicArt: () => hallArt?.cinematicMetrics ?? null,
     deadEnds: () => deadEnds?.pockets.map(p => ({ x: +p.x.toFixed(2), z: +p.z.toFixed(2), used: p.used })) ?? null,
     ambushInfo: () => ambush ? { x: +ambush.pos.x.toFixed(2), z: +ambush.pos.z.toFixed(2), done: ambush.done } : null,
     clearWave: () => { game.queue = []; clearField(); return game.wave; },

@@ -1,0 +1,282 @@
+{
+  "stage": "1-1",
+  "walkExtents": [
+    -35.343,
+    -67.375,
+    35.343,
+    55.3
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene02_1-1_floor.webp",
+    "tile": 4.1,
+    "roughness": 0.78,
+    "saturation": 0.79,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#152b28",
+    "floorMaterial": "02",
+    "sun": "#edcf9c",
+    "fill": "#78a89b",
+    "practical": "#ffc46d",
+    "accent": "#68518f",
+    "moving": "flow,wind",
+    "practicals": [
+      {
+        "x": -8,
+        "z": 28.242,
+        "y": 1.4189999999999998,
+        "reach": 8.8,
+        "color": "#ffc46d",
+        "intensity": 24
+      },
+      {
+        "x": 0,
+        "z": -59.5,
+        "y": 7.470000000000001,
+        "reach": 6.5,
+        "color": "#ffc46d",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.75,
+    "fillIntensity": 1.54
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "bronze-clock",
+      "x": 0,
+      "z": -59.5,
+      "w": 5.1,
+      "d": 1.42,
+      "h": 8.3,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-1/1-1-tripo-clock-candidate.glb"
+    },
+    {
+      "id": "emerald-window-arcade",
+      "x": -16.265,
+      "z": -42.437,
+      "w": 1.6,
+      "d": 10.3,
+      "h": 7,
+      "y": 0,
+      "yaw": 1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-green-arcade-c40f7d57.glb"
+    },
+    {
+      "id": "courtyard-island-planter",
+      "x": 0.567,
+      "z": 6.475,
+      "w": 10.2,
+      "d": 12.1,
+      "h": 1.08,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-planter-53b66df1.glb"
+    },
+    {
+      "id": "west-runoff-lip",
+      "x": -11.318,
+      "z": 12.975,
+      "w": 2.2,
+      "d": 9,
+      "h": 0.35,
+      "y": 0,
+      "yaw": 0.628319,
+      "collisionPolicy": "blocked-zone",
+      "glb": "shared/campus-masonry-f966bd76.glb"
+    },
+    {
+      "id": "faculty-cherry-0",
+      "x": -30,
+      "z": -27,
+      "w": 5.9,
+      "d": 5.015000000000001,
+      "h": 6.5,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "faculty-cherry-1",
+      "x": 27,
+      "z": -32,
+      "w": 5.9,
+      "d": 5.015000000000001,
+      "h": 6.5,
+      "y": 0,
+      "yaw": 0.63,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "faculty-cherry-2",
+      "x": -29,
+      "z": 22,
+      "w": 5.9,
+      "d": 5.015000000000001,
+      "h": 6.5,
+      "y": 0,
+      "yaw": 1.26,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "faculty-cherry-3",
+      "x": 28,
+      "z": 23,
+      "w": 5.9,
+      "d": 5.015000000000001,
+      "h": 6.5,
+      "y": 0,
+      "yaw": 1.8900000000000001,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -8,
+      "z": 28.422,
+      "w": 0.85,
+      "d": 0.81,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 8,
+      "z": 27.012,
+      "w": 1.85,
+      "d": 0.94,
+      "h": 1.08,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/campus-planter-53b66df1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -9.35,
+      "z": 19.662,
+      "w": 4,
+      "d": 1.23,
+      "h": 2.95,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-green-arcade-c40f7d57.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -3.95,
+      "z": -19.389,
+      "w": 0.85,
+      "d": 0.81,
+      "h": 1.65,
+      "y": 0,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 4.4,
+      "z": -19.389,
+      "w": 1.85,
+      "d": 0.94,
+      "h": 1.08,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "shared/campus-planter-53b66df1.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "bronze-clock"
+    ],
+    "structure": [
+      "emerald-window-arcade"
+    ],
+    "boundary": [
+      "courtyard-island-planter",
+      "west-runoff-lip"
+    ]
+  },
+  "motion": {
+    "wind": [
+      {
+        "id": "faculty-cherry-0",
+        "angle": 0.029,
+        "period": 3.5
+      },
+      {
+        "id": "faculty-cherry-1",
+        "angle": 0.029,
+        "period": 3.79
+      },
+      {
+        "id": "faculty-cherry-2",
+        "angle": 0.029,
+        "period": 4.08
+      },
+      {
+        "id": "faculty-cherry-3",
+        "angle": 0.029,
+        "period": 4.37
+      }
+    ],
+    "water": [
+      {
+        "path": [
+          [
+            -17,
+            -0.24,
+            7
+          ],
+          [
+            -14.4,
+            -0.24,
+            10
+          ],
+          [
+            -12.8,
+            -0.24,
+            11.6
+          ],
+          [
+            -11.32,
+            -0.24,
+            13.1
+          ],
+          [
+            -9,
+            -0.24,
+            15.1
+          ]
+        ],
+        "width": 1.48,
+        "color": "#377c6b",
+        "speed": 0.49
+      }
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_material13_paint-stone.webp",
+    "tint": "#62796b",
+    "tile": 4.714999999999999
+  }
+}

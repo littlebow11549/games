@@ -1,0 +1,362 @@
+{
+  "stage": "1-2",
+  "walkExtents": [
+    -30.5,
+    -52.93251138839374,
+    30.5,
+    52.93251138839374
+  ],
+  "floor": {
+    "map": "material/campus-cobalt-paver.webp",
+    "tile": 6.2,
+    "roughness": 0.53,
+    "saturation": 0.88,
+    "base": "#343244",
+    "baseMix": 0
+  },
+  "light": {
+    "background": "#1a2b51",
+    "floorMaterial": "03",
+    "sun": "#d5e4fd",
+    "fill": "#809bcf",
+    "practical": "#dbad68",
+    "accent": "#b98cbd",
+    "moving": "flag,petals",
+    "practicals": [
+      {
+        "x": -6.486,
+        "z": 29.741,
+        "y": 3.2594,
+        "reach": 8.8,
+        "color": "#dbad68",
+        "intensity": 24
+      },
+      {
+        "x": -22.57,
+        "z": -39.170058,
+        "y": 8.19,
+        "reach": 9.8,
+        "color": "#d5e3ff",
+        "intensity": 20
+      },
+      {
+        "x": 21.35,
+        "z": -39.37,
+        "y": 8.19,
+        "reach": 9.8,
+        "color": "#d5e3ff",
+        "intensity": 20
+      }
+    ],
+    "sunIntensity": 1.66,
+    "fillIntensity": 1.66
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "north-backboard",
+      "x": 0,
+      "z": -41.287359,
+      "w": 3.4,
+      "d": 1.6,
+      "h": 5.8,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/1-2-tripo-hoop-candidate.glb"
+    },
+    {
+      "id": "south-backboard",
+      "x": -7.32,
+      "z": -15.879753,
+      "w": 3.4,
+      "d": 1.25,
+      "h": 5.8,
+      "y": 0,
+      "yaw": 3.141593,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/1-2-tripo-hoop-candidate.glb"
+    },
+    {
+      "id": "east-bleachers",
+      "x": 12.671,
+      "z": -13.327,
+      "w": 10,
+      "d": 4.6,
+      "h": 2.75,
+      "y": 0,
+      "yaw": -1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/court-blue-bleacher.glb"
+    },
+    {
+      "id": "west-bleachers",
+      "x": -17.49,
+      "z": -14.621,
+      "w": 7.76,
+      "d": 4.85,
+      "h": 2.75,
+      "y": 0,
+      "yaw": 1.570796,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/court-blue-bleacher.glb"
+    },
+    {
+      "id": "south-gate-portal",
+      "x": 0,
+      "z": 46.58061,
+      "w": 6.05,
+      "d": 1.1,
+      "h": 4.45,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "portal",
+      "glb": "1-2/court-open-gate.glb",
+      "clearPath": [
+        {
+          "x": 0,
+          "z": 46.9
+        },
+        {
+          "x": 0,
+          "z": 45.6
+        }
+      ]
+    },
+    {
+      "id": "east-fence-spans",
+      "x": 29.968,
+      "z": 8.469,
+      "w": 5.7,
+      "d": 1.2,
+      "h": 2.15,
+      "y": 0,
+      "yaw": 1.5707963267948966,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/court-net-fence.glb"
+    },
+    {
+      "id": "northwestern-floodlight",
+      "x": -22.57,
+      "z": -39.170058,
+      "w": 1.55,
+      "d": 1.55,
+      "h": 9.1,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/court-floodlight.glb"
+    },
+    {
+      "id": "northeastern-floodlight",
+      "x": 21.35,
+      "z": -39.37,
+      "w": 1.55,
+      "d": 1.55,
+      "h": 9.1,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "1-2/court-floodlight.glb"
+    },
+    {
+      "id": "court-topcoat",
+      "x": -3.66,
+      "z": -28.55,
+      "w": 27,
+      "d": 18.1,
+      "h": 0.019,
+      "y": 0.002,
+      "yaw": 1.293,
+      "collisionPolicy": "visual-only",
+      "glb": "1-2/court-painted-surface.glb"
+    },
+    {
+      "id": "court-cherry-0",
+      "x": -28.2,
+      "z": -39,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "court-cherry-1",
+      "x": 28.2,
+      "z": -39,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 0.63,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "court-cherry-2",
+      "x": -29,
+      "z": -17,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 1.26,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "court-cherry-3",
+      "x": 29,
+      "z": -17,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 1.8900000000000001,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "court-cherry-4",
+      "x": -8.4,
+      "z": 47.2,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 2.52,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "court-cherry-5",
+      "x": 8.4,
+      "z": 47.2,
+      "w": 5.7,
+      "d": 4.845,
+      "h": 5.9,
+      "y": 0,
+      "yaw": 3.15,
+      "collisionPolicy": "visual-only",
+      "glb": "shared/campus-cherry-eb116be8.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -6.486,
+      "z": 29.921,
+      "w": 2.55,
+      "d": 2.2,
+      "h": 3.79,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-cherry-eb116be8.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 5.464,
+      "z": 30.391,
+      "w": 3,
+      "d": 0.52,
+      "h": 2.13,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "1-2/court-net-fence.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -6.036,
+      "z": 32.911,
+      "w": 2.02,
+      "d": 1.02,
+      "h": 1.03,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-planter-53b66df1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-0",
+      "x": -5.438,
+      "z": -9.137,
+      "w": 2.55,
+      "d": 2.2,
+      "h": 3.79,
+      "y": 0,
+      "yaw": -0.68,
+      "glb": "shared/campus-cherry-eb116be8.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-1-1",
+      "x": 6.063,
+      "z": -4.907,
+      "w": 3,
+      "d": 0.52,
+      "h": 2.13,
+      "y": 0,
+      "yaw": 0.68,
+      "glb": "1-2/court-net-fence.glb",
+      "collisionPolicy": "blocked-zone"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "north-backboard",
+      "south-backboard"
+    ],
+    "structure": [
+      "east-bleachers",
+      "west-bleachers",
+      "south-gate-portal"
+    ],
+    "boundary": [
+      "east-fence-spans"
+    ]
+  },
+  "motion": {
+    "wind": [
+      {
+        "id": "court-cherry-0",
+        "angle": 0.029,
+        "period": 3.5
+      },
+      {
+        "id": "court-cherry-1",
+        "angle": 0.029,
+        "period": 3.79
+      },
+      {
+        "id": "court-cherry-2",
+        "angle": 0.029,
+        "period": 4.08
+      },
+      {
+        "id": "court-cherry-3",
+        "angle": 0.029,
+        "period": 4.37
+      },
+      {
+        "id": "court-cherry-4",
+        "angle": 0.029,
+        "period": 4.66
+      },
+      {
+        "id": "court-cherry-5",
+        "angle": 0.029,
+        "period": 4.95
+      }
+    ]
+  },
+  "perimeter": {
+    "kind": "outdoor",
+    "map": "material/brave_guy_material11_paint-moss.webp",
+    "tint": "#52737b",
+    "tile": 7.13
+  }
+}

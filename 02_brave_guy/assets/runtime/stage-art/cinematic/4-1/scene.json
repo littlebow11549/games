@@ -1,0 +1,245 @@
+{
+  "stage": "4-1",
+  "walkExtents": [
+    -25.5,
+    -35.41666666666667,
+    25.5,
+    35.41666666666667
+  ],
+  "floor": {
+    "map": "material/brave_guy_scene16_4-1_floor.webp",
+    "tile": 5.25,
+    "roughness": 0.62,
+    "saturation": 0.48,
+    "base": "#444752",
+    "baseMix": 0.42
+  },
+  "light": {
+    "background": "#162622",
+    "floorMaterial": "16",
+    "sun": "#d9e4dc",
+    "fill": "#b4c7c4",
+    "practical": "#dcbb86",
+    "accent": "#617f5e",
+    "moving": "rifts off route",
+    "practicals": [
+      {
+        "x": 6.04,
+        "y": 2.14,
+        "z": 15.69,
+        "color": "#a8dc93",
+        "intensity": 21,
+        "reach": 8
+      },
+      {
+        "x": 0.54,
+        "y": 1.68,
+        "z": 15.04,
+        "color": "#bedcc0",
+        "intensity": 14,
+        "reach": 8
+      },
+      {
+        "x": 8.73,
+        "z": 15.044,
+        "y": 1.505,
+        "reach": 8.8,
+        "color": "#a7e392",
+        "intensity": 24
+      }
+    ],
+    "sunIntensity": 2.12,
+    "fillIntensity": 2.03
+  },
+  "format": "brave-cinematic-v1",
+  "assemblyStatus": "staged-h5-3d",
+  "props": [
+    {
+      "id": "west-mirror-rib-north",
+      "x": -20.91,
+      "z": -16.29167,
+      "w": 2.2,
+      "d": 3.8,
+      "h": 3.2,
+      "y": 0,
+      "yaw": 0.3141592653589793,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/4-1-tripo-crystal-rib-candidate.glb"
+    },
+    {
+      "id": "north-chair-and-desk",
+      "x": 0,
+      "z": -26.91667,
+      "w": 5.6,
+      "d": 1.35,
+      "h": 2.75,
+      "y": 0,
+      "yaw": 0,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-obsidian-throne.glb"
+    },
+    {
+      "id": "east-mirror-rib-north",
+      "x": 22.185,
+      "z": -15.22917,
+      "w": 2.2,
+      "d": 3.8,
+      "h": 3.2,
+      "y": 0,
+      "yaw": -0.3141592653589793,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-crystal-rib.glb"
+    },
+    {
+      "id": "west-mirror-rib-mid",
+      "x": -15.81,
+      "z": -4.25,
+      "w": 2,
+      "d": 4.5,
+      "h": 2.3,
+      "y": 0,
+      "yaw": 0.2617993877991494,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-crystal-rib.glb"
+    },
+    {
+      "id": "east-mirror-rib-mid",
+      "x": 20.91,
+      "z": -2.83333,
+      "w": 2,
+      "d": 4.5,
+      "h": 2.3,
+      "y": 0,
+      "yaw": -0.2617993877991494,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-crystal-rib.glb"
+    },
+    {
+      "id": "west-mirror-rib-south",
+      "x": -17.85,
+      "z": 9.20833,
+      "w": 2.15,
+      "d": 3.2,
+      "h": 2.65,
+      "y": 0,
+      "yaw": 0.3665191429188092,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-crystal-rib.glb"
+    },
+    {
+      "id": "east-mirror-rib-south",
+      "x": 19.38,
+      "z": 10.625,
+      "w": 2.15,
+      "d": 3.2,
+      "h": 2.65,
+      "y": 0,
+      "yaw": -0.3665191429188092,
+      "collisionPolicy": "blocked-zone",
+      "glb": "4-1/finale-crystal-rib.glb"
+    },
+    {
+      "id": "camera-set-0-0",
+      "x": -0.07,
+      "z": 15.224,
+      "w": 1.11,
+      "d": 1.45,
+      "h": 3.04,
+      "y": -0.015,
+      "yaw": -0.28,
+      "glb": "4-1/4-1-tripo-crystal-rib-candidate.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-1",
+      "x": 8.73,
+      "z": 15.224,
+      "w": 0.85,
+      "d": 0.75,
+      "h": 1.75,
+      "y": -0.015,
+      "yaw": 0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-2",
+      "x": -9.97,
+      "z": 13.514,
+      "w": 1.55,
+      "d": 1.51,
+      "h": 2.6,
+      "y": -0.015,
+      "yaw": -0.68,
+      "glb": "4-1/finale-crystal-rib.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "camera-set-0-3",
+      "x": 10.78,
+      "z": 13.044,
+      "w": 1.17,
+      "d": 0.77,
+      "h": 0.85,
+      "y": -0.015,
+      "yaw": 0.68,
+      "glb": "shared/office-planter-cc49d7c1.glb",
+      "collisionPolicy": "blocked-zone"
+    },
+    {
+      "id": "entry-east-crystal",
+      "x": 6.22,
+      "z": 16.03,
+      "w": 1.33,
+      "d": 1.3,
+      "h": 2.75,
+      "y": 0,
+      "yaw": -0.63,
+      "glb": "4-1/4-1-tripo-crystal-rib-candidate.glb",
+      "collisionPolicy": "fixture"
+    },
+    {
+      "id": "entry-gilded-lamp",
+      "x": 5.6,
+      "z": 14.75,
+      "w": 0.67,
+      "d": 0.6,
+      "h": 1.47,
+      "y": 0,
+      "yaw": 0.0,
+      "glb": "shared/campus-lantern-8b3609db.glb",
+      "collisionPolicy": "fixture"
+    }
+  ],
+  "roles": {
+    "landmark": [
+      "west-mirror-rib-north"
+    ],
+    "structure": [
+      "north-chair-and-desk"
+    ],
+    "boundary": [
+      "east-mirror-rib-north",
+      "west-mirror-rib-mid",
+      "east-mirror-rib-mid"
+    ]
+  },
+  "perimeter": {
+    "kind": "interior",
+    "map": "material/brave_guy_scene16_4-1_floor.webp",
+    "tint": "#555661",
+    "tile": 6.669999999999999,
+    "base": "#303a3e",
+    "baseMix": 0.38
+  },
+  "entryInlay": {
+    "x": 2.942307692307692,
+    "z": 17.803846153846152,
+    "color": "#d5b17b",
+    "inner": "#63926d",
+    "w": 3.4,
+    "d": 2.3,
+    "visibility": 0.58
+  },
+  "portraitSpan": 21.5
+}
