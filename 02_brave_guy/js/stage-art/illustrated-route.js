@@ -84,14 +84,40 @@ export function encounters(m){
   return {progress,spawnPoint,capacity,waveCapacity,waveSpawnPoint,objective:k=>room(k)};
 }
 
+async function preparePolishArt(id) {
+  if(id==='1-0'){
+    const a=await import('./dorm-threshold-polish.js?v=20261209threshold');
+    return {load:a.loadDormThresholdCrop,apply:a.applyDormThresholdCrop};
+  }
+  if(id==='1-2'){
+    const a=await import('./court-passage-polish.js?v=20261209courtpassage');
+    return {load:a.loadCourtPassageCrop,apply:a.applyCourtPassageCrop};
+  }
+  if(id==='2-1'){
+    const a=await import('./forest-bridge-polish.js?v=20261209bridge');
+    return {load:a.loadForestBridgeCrop,apply:a.applyForestBridgeCrop,navigate:a.fitForestBridgeNavigation};
+  }
+  if(id==='3-4'){
+    const a=await import('./message-wall-floor-polish.js?v=20261209messagefloor');
+    return {load:a.loadMessageWallFloorPolish,apply:a.applyMessageWallFloorPolish};
+  }
+  if(id==='3-5'){
+    const a=await import('./rooftop-ramp-polish.js?v=20261209rooframp');
+    return {load:a.loadRooftopRampPolish,apply:a.applyRooftopRampPolish};
+  }
+  return null;
+}
+
 export async function prepareIllustration(id,{polish=false}={}){
   const dir=new URL(id+'/',base),loader=new T.ImageLoader();
   const get=async name=>{const res=await fetch(new URL(name,dir));if(!res.ok)throw Error(id+' '+name+' '+res.status);return res;};
   const m=await (await get('scene.json?v=20261208terrain')).json();
-  const [foreground,field,images,patch]=await Promise.all([
+  const art=polish ? await preparePolishArt(id) : null;
+  const [foreground,field,images,patch,paint]=await Promise.all([
     loadPaintedDepth(id),get('walk.bin?v=20261208terrain').then(r=>r.arrayBuffer()),
     Promise.all(m.tiles.map(t=>loader.loadAsync(new URL(t.file,dir).href))),
-    polish&&id==='1-2' ? get('walk-polish.json?v=20261209walkroute').then(r=>r.json()) : null
+    polish&&id==='1-2' ? get('walk-polish.json?v=20261209walkroute').then(r=>r.json()) : null,
+    art?.load()
   ]);
   const bytes=new Uint8Array(field);
   if(patch){
@@ -106,7 +132,10 @@ export async function prepareIllustration(id,{polish=false}={}){
       m.rows[i]=row;
     }
   }
-  return {meta:navigation(m,bytes),dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
+  if(art)art.apply(images,m,paint);
+  let meta=navigation(m,bytes);
+  if(art?.navigate)meta=art.navigate(meta,m);
+  return {meta,dress:(scene,sun)=>dress(scene,sun,m,images,foreground)};
 }
 
 function dress(scene,sun,m,images,foreground){

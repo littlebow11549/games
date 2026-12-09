@@ -25,8 +25,14 @@ const {chromium} = require('playwright');
     const signal=await el.evaluate(e=>({text:e.textContent.trim(),angle:e.firstElementChild.style.rotate}));
     assert.equal(signal.text,'前往下一區'); // route bends around the campus garden
     assert.ok(Math.abs(parseFloat(signal.angle))>25,'garden requires a turn, not an arrow through it');
+    const marks=await page.evaluate(()=>{
+      const r=__game.hero.visual.root.parent.getObjectByName('Guide | floor chevrons');
+      return {visible:r?.visible,count:r?.children.filter(o=>o.visible).length,blocked:r?.children.some(o=>o.visible&&__game.maze.blocked(o.position,.57))};
+    });
+    assert(marks.visible && marks.count>0 && marks.count<=3 && !marks.blocked);
     await page.locator('#btn-pause').tap();
     await el.waitFor({state:'hidden'});
+    assert.equal(await page.evaluate(()=>__game.hero.visual.root.parent.getObjectByName('Guide | floor chevrons').visible),false);
     await page.locator('#pm-resume').tap();
     await el.waitFor({state:'visible'});
     if(process.env.QA_SHOT)await page.screenshot({path:process.env.QA_SHOT});
@@ -95,7 +101,7 @@ const {chromium} = require('playwright');
         return {clear,outside:maze.blocked(outside,.5),target:b.z};
       },meta);
       await page.keyboard.down('s');
-      await page.waitForTimeout(1700);
+      await page.evaluate(()=>__game.step(110,1/60));
       await page.keyboard.up('s');
       result.finalZ=await page.evaluate(()=>__game.hero.pos.z);
       assert.equal(result.clear,variant==='candidate');
@@ -104,6 +110,6 @@ const {chromium} = require('playwright');
       court.push({variant,...result});
     }
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({signal,touch:{south,north,stop,after},court,errors}));
+    console.log(JSON.stringify({signal,marks,touch:{south,north,stop,after},court,errors}));
   }finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exit(1);});

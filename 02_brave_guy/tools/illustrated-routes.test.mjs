@@ -11,7 +11,11 @@ const ids=Object.keys(JSON.parse(readFileSync(new URL('./illustrated-floors.json
 for(const id of ids)test('Illustrated stage '+id+' has reachable encounters and clear entry points',()=>{
   const dir=new URL(id+'/',root);
   const m=JSON.parse(readFileSync(new URL('scene.json',dir)));
-  assert.equal(m.tiles.length,readdirSync(dir).filter(f=>f.endsWith('.webp')).length);
+  // Registered polish crops are not extra map tiles and are loaded only by
+  // the opted-in art modules. Still require every authored tile exactly once.
+  const files=readdirSync(dir);
+  const tiles=files.filter(f=>f.endsWith('.webp')&&!f.endsWith('-polish.webp')).sort();
+  assert.deepEqual(m.tiles.map(t=>t.file).sort(),tiles);
   assert.ok(Math.abs(m.tiles.reduce((sum,t)=>sum+t.w*t.h,0)-1)<1e-7);
   const {rows,cell,boundary}=navigation(m,readFileSync(new URL('walk.bin',dir)));
   const maze=makeStoryMaze(T,rows,cell,boundary);

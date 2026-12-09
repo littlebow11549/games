@@ -1,3 +1,5 @@
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261209groundguide';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261209musou';
 import {routeShots} from './route-cinema-art.js';
 import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261204palm';
 import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261204palm';
@@ -9,6 +11,7 @@ import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261127zoomswap';
 let stageArt=null;
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') === '1';
+const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene');
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
@@ -23,7 +26,7 @@ async function prepareCampaignScene(id){
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261209walkroute');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261209forest');
     illustration={id,pack:await prepareIllustration(id,{polish:motionRoutePreview})};
     return illustration.pack;
   }
@@ -377,7 +380,7 @@ const alive = (e) => e.state !== 'dead' && e.state !== 'spawn';
 const stats = () => {const base=FORM[hero.form === 'brave' ? 'brave' : 'student'];return hero.guestBurstT>0?{...base,atk:base.atk*1.5,speed:base.speed*1.15,hurtMult:base.hurtMult*.8}:base;}; // 上班族沿用大學生的數值
 const stage = () => STAGES[game.stage];
 let hallArt = null;
-let routeGuide = null;
+let routeGuide = null, routeRibbon = null;
 const routeHeading = new THREE.Vector3(), routeEnd = new THREE.Vector3();
 function routeTarget(kind) {
   if (kind === 'boss') return maze?.boss;
@@ -391,6 +394,8 @@ function updateRouteGuide(blocked = false) {
   const el = $('route-guide');
   const visible = !blocked && routeGuideVisible();
   if (el.hidden === visible) el.hidden = !visible;
+  if(visible && routeGuide.points?.length && !routeRibbon)routeRibbon=makeRouteRibbon(THREE,scene);
+  routeRibbon?.update(visible?routeGuide:null,game.time,reducedBattleMotion.matches);
   if (!visible) return;
   const { direction, kind } = routeGuide;
   const north = direction && direction.z < -.5 && Math.abs(direction.x) <= -direction.z*.7;
@@ -1293,7 +1298,11 @@ function nextWave() {
   banner(rush ? t('狂潮來襲') : tf('第 {0} 波', game.wave + 1));
   // 怪的總數是關卡表的 crowd 倍；同時在場有上限，其餘排隊陸續補進來（清不完的感覺，但不會卡）
   const list = [];
-  for (const [kind, n] of Object.entries(wave)) for (let k = 0; k < Math.max(1, Math.round(n * Q().crowd * D().crowd * roundCrowd() * (game.rules.tutorial ? 0.5 : 1))); k++) list.push(kind);
+  const surge = musouPreview && paintedWave();
+  for (const [kind, n] of Object.entries(wave)) {
+    const standard = Math.max(1,Math.round(n*Q().crowd*D().crowd*roundCrowd()*(game.rules.tutorial ? .5 : 1)));
+    for(let k=0, count=musouWaveCount(standard,surge); k<count; k++)list.push(kind);
+  }
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
   game.queue = list;
   game.queueT = 0;
@@ -1330,16 +1339,22 @@ function feedQueue(dt) {
   if (!game.queue.length || game.walkTest) return; // QA walk test: no spawns, waves never end
   game.queueT -= dt;
   if (game.queueT > 0) return;
-  const waveEntry=paintedWave();
-  const supply=waveEntry ? waveSupply(hallArt.waveCapacity(game.wave,maze),Q().paintedCap,D().cap,waveLoad.limited) : null;
+  const waveEntry=paintedWave(), surge=musouPreview && waveEntry;
+  const onField=enemies.filter(e=>e.state!=='dead'&&!e.def.boss).length;
+  const capacity=waveEntry ? hallArt.waveCapacity(game.wave,maze) : 0;
+  const supply=waveEntry ? (surge ? musouWaveSupply(capacity,Q().paintedCap,D().cap,waveLoad.limited,onField) :
+    waveSupply(capacity,Q().paintedCap,D().cap,waveLoad.limited)) : null;
   const roomCap=supply?.cap ?? hallArt?.capacity?.(game.wave);
-  game.queueT = supply?.interval ?? (hallArt?.capacity ? .38 : .04);
-  // 無雙：只要畫面沒滿就一次補好幾隻，剛清掉一片馬上又塞滿
-  const cap = Math.min(roomCap??Infinity,Math.round(Q().cap * D().cap * roundCrowd()));
-  const onField = enemies.filter((e) => e.state !== 'dead' && !e.def.boss).length;
+  game.queueT=supply?.interval ?? (hallArt?.capacity ? .38 : .04);
+  const cap=Math.min(roomCap??Infinity,Math.round(Q().cap*D().cap*roundCrowd()));
   const squad=supply?.batch ?? (hallArt?.capacity ? 2 : 6);
-  let budget = Math.min(squad, cap - onField, game.queue.length);
-  while (budget-- > 0) spawnEnemy(game.queue.shift(),null,0,waveEntry);
+  let budget=Math.min(squad,cap-onField,game.queue.length), anchor=null;
+  while(budget-->0){
+    const p=surge && !waveLoad.limited && anchor ? musouSquadPoint(maze,hero.pos,anchor,enemies,
+      pos=>hallArt.progress?.allows(pos,game.wave)??true) : null;
+    const e=spawnEnemy(game.queue.shift(),p?new THREE.Vector3(p.x,0,p.z):null,0,waveEntry);
+    anchor ||= e.pos;
+  }
 }
 
 // 沿用各關原有配樂規則，讓登場對話／過場先播守關者原曲。
@@ -1354,6 +1369,7 @@ function bossBgm(entrance = false) {
 }
 function startBossIntro() {
   routeGuide = null;
+  routeRibbon?.update(null,0,true);
   if (['nightmare', 'hell', 'incubus'].includes(stage().boss)) warmCharacterTitles('nightmare');
   if(guest())heroSay(hero.character==='angel'?'排場這麼大，是怕大家不知道你欠罵？':'你也要我忍一下？我已經忍夠了。',3);
   const names=(BOSS_GROUPS[stage().boss]||[stage().boss]).map(k=>BOSSES[k]?.name||k).join('、');
@@ -1553,6 +1569,7 @@ function damageEnemy(e, mult, o = {}) {
   }
   const crit = Math.random() < HERO.critRate;
   let dmg = stats().atk * mult * rand(0.9, 1.1) * (crit ? HERO.critMult : 1) * (hasDebuff('weak') ? 0.6 : 1);
+  dmg*=musouDamageScale(musouPreview&&!game.rules.tutorial&&!game.final,e.def,o,hero.form);
   if (hero.character === 'angel' && e.def.boss) dmg *= 1.35; // Angel boss-only balance; keep all boss phase rules below.
   if(godMode())dmg/=2; // 天下無敵：承傷由1/3提高至1/2，相較上一版增加50%。
   if (e.def.boss && game.pressure) dmg *= 0.5; // 魔王二型態防禦力提升，更硬更難打
@@ -2724,7 +2741,7 @@ function updateHero(dt) {
       fx.trail(hero.data.from,hero.pos,s.width,0xffaf44,.35);
       fx.releaseWave(hero.pos,s.endRadius,0xffa648,.35);
       fx.burst(hero.pos, 0xffe08a, 24, 12, 0.4, 0.3);
-      areaStrike(hero.pos, s.endRadius, 1.8, { kb: 10, launch: 7, heavy: true });
+      areaStrike(hero.pos, s.endRadius, 1.8, { kb: 10, launch: 7, heavy: true, power: 'skill' });
       game.shake = Math.max(game.shake, 0.4);
     }
     if (hero.t >= s.dur) hero.state = 'free';
@@ -2766,7 +2783,7 @@ function updateHero(dt) {
       hero.data.step = 2;
       if(useBraveQuake)fx.braveQuake(hero.pos,s.ripple,'echo',reducedBattleMotion.matches);
       else fx.releaseWave(hero.pos,s.ripple,0xffd67d,.4);
-      areaStrike(hero.pos, s.ripple, s.rippleMult, { kb: 5, launch: 5 });
+      areaStrike(hero.pos, s.ripple, s.rippleMult, { kb: 5, launch: 5, power: 'skill' });
     }
     if (hero.t >= s.dur) hero.state = 'free';
   } else if (hero.state === 'ult') {
@@ -2795,17 +2812,17 @@ function updateHero(dt) {
       hero.data.tick = s.tick;
       const a = hero.pos.clone().addScaledVector(f, 1);
       const b = hero.pos.clone().addScaledVector(f, s.length);
-      const hits = lineStrike(a, b, s.width, s.mult, { kb: 9, launch: 4, from: hero.pos, quiet: true });
+      const hits = lineStrike(a, b, s.width, s.mult, { kb: 9, launch: 4, from: hero.pos, quiet: true, power: 'ult' });
       if (hits > 0 && hero.data.zapT <= 0) { hero.data.zapT = 0.18; audio.sfx('beam_hit'); } // 節流的能量 zap，取代每 tick 的拳擊音
       game.shake = Math.max(game.shake, 0.3);
     }
     if (hero.t >= s.dur) {
       endUlt();
       const end = hero.pos.clone().addScaledVector(f, s.length * 0.5);
-      areaStrike(end, s.endRadius, s.endMult, { kb: 12, launch: 10, heavy: true });
+      areaStrike(end, s.endRadius, s.endMult, { kb: 12, launch: 10, heavy: true, power: 'ult' });
       fx.releaseWave(end,s.endRadius,0xc8ff75,.5);
       // 收尾：以主角為中心的全場衝擊波，場上小怪基本上一次清光（守關者只是受重傷）
-      areaStrike(hero.pos, ARENA_RADIUS * 2.2, s.novaMult, { kb: 16, launch: 14, stun: 1.5, heavy: true });
+      areaStrike(hero.pos, ARENA_RADIUS * 2.2, s.novaMult, { kb: 16, launch: 14, stun: 1.5, heavy: true, power: 'ult' });
       for(let i=0;i<3;i++)fx.releaseWave(hero.pos,ARENA_RADIUS*(.5+i*.36),i%2?0xf3ffa4:0xb3ee58,.56+i*.12);
       fx.dome(hero.pos, ARENA_RADIUS * 0.9, 0xc8ff8a, 0.8);
       for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, r = rand(4, ARENA_RADIUS - 2); fx.pillar(new THREE.Vector3(hero.pos.x + Math.sin(a) * r, 0, hero.pos.z + Math.cos(a) * r), 1.4, 16, 0xe8ffc0, 0.7); }
@@ -2857,7 +2874,7 @@ function updateShots(dt) {
           fx.releaseWave(s.mesh.position,s.blast,0xb9ff62,.4);
           fx.burst(s.mesh.position, 0x9be564, 24, 10, 1, 0.3);
         }
-        areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true });
+        areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true, power: 'skill' });
         s.life = 0;
       }
     }
@@ -3078,7 +3095,8 @@ function update(dt) {
         const onRadar = {x:goal.x,z:goal.z};
         const following = routeEnd.copy(hero.pos).addScaledVector(routeHeading,.45);
         const direction = routeHeading.lengthSq()>.01 && maze.lineClear(hero.pos,following,HERO.radius) ? routeHeading : null;
-        routeGuide = {kind, direction, target:onRadar};
+        const points=direction?routeRibbonPoints(hero.pos,direction,maze.lineClear,HERO.radius):[];
+        routeGuide = {kind, direction, target:onRadar, points};
       } else routeGuide = null;
       game.waveTimer=.2;
     }
