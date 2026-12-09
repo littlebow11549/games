@@ -4,6 +4,7 @@
 
 | 日期 | 主題 | 適用時機 | 筆記 |
 |---|---|---|---|
+| 2026-12-09 | Hollowcore（Kevin Ngo）：一則短指令、GPT Image 透過 API 的 JSON 工作規格、概念畫自動附進每項貼圖、Blender 程式建模賽璐璐角色、程式產生地圖、Gemini 聽覺檢查 | 新遊戲確認期選風格與製作方式、評估美術改走 API | [2026-12-09-hollowcore-fal-anime-shooter.md](2026-12-09-hollowcore-fal-anime-shooter.md) |
 | 2026-12-09 | Claude → Fal → Tripo 一小時 3D roguelike（Ossuary）：一段話需求、生成清單＋批次腳本、程式產生樓層、減面、根骨位移修正、三個評審 agent 打分（character-factory-skills） | 新遊戲確認期選擇呈現方式、3D 批次生成、自我 QA 設計 | [2026-12-09-claude-fal-tripo-pipeline.md](2026-12-09-claude-fal-tripo-pipeline.md) |
 | 2026-12-04 | 勇氣超人全圖規劃、分區密度、高清無縫與環境動畫 | 全圖審稿、分塊重繪、過縫實測 | [1-1 製作經驗](2026-12-04-brave-guy-seamless-stage-maps.md) |
 | 2026-12-02 | AI 遊戲美術 4 步視覺工序：三色比例＋材質詞＋禁用色、3×2 圖集提示詞與 54px 驗收、接觸陰影＋水深 GLSL＋冷暖光、A-Pose 定妝 | 定美術方向、產生圖示圖集、製作 3D 場景與水面、準備 Tripo 角色輸入 | [2026-12-02-ai-game-art-4-steps.md](2026-12-02-ai-game-art-4-steps.md) |
