@@ -1,3 +1,4 @@
+import {createEnemyFooting} from './enemy-footing.js?v=20261209footing';
 import {buildPlayerGait} from './player-gait.js?v=20261208stride';
 import {performances,performanceClip} from './actor-performance.js?v=20261208ensemble';
 import {ActorInk} from './actor-ink.js?v=20261208filament';
@@ -57,6 +58,7 @@ function buildHumanoid(look) {
   const root = new THREE.Group();
   const rig = new THREE.Group();
   rig.scale.setScalar(look.scale);
+  rig.name = 'Hips';
   root.add(rig);
 
   const stubby = !!look.stubby;
@@ -221,6 +223,9 @@ function buildHumanoid(look) {
   rig.add(legR, legL);
   for (const leg of [legR, legL]) {
     const shoe = mesh(new THREE.BoxGeometry(legR0 * 2.2, legR0 * 1.4, legR0 * 3.4), mats.shoes, 0, -(legLen + legR0 * 2) + legR0 * 0.7, legR0 * 0.6);
+    const side = leg === legR ? 'R' : 'L';
+    leg.name = side+'_Leg';
+    shoe.name = side+'_Foot';
     leg.add(shoe);
     if (look.knee) leg.add(mesh(new THREE.SphereGeometry(legR0 * 1.5, 10, 8), toon(look.knee), 0, -(legLen * 0.5 + legR0), legR0 * 0.8));
   }
@@ -326,6 +331,11 @@ class ImpactVisual {
     else this.playStride('run',speed/7);
   }
 
+  playGroundStride(mode,speed) {
+    if (mode==='idle' || speed<.015) this.play('idle');
+    else this.playStride(mode,speed/(this.root.scale.x*3.5));
+  }
+
   playStride(state,rate) {
     this.play(state);
     if (this.state!==state) return;
@@ -361,6 +371,7 @@ export class ProcVisual extends ImpactVisual {
     this.impactPivot = new THREE.Group();
     this.root.add(this.impactPivot);
     this.impactPivot.add(this.p.rig);
+    if (this.p.legL && !this.p.spirit && !this.p.playableAngel) this.footing = createEnemyFooting(this.root,this.p.rig);
     if (punchTiming[kind] && this.p.hand) {
       const leftHand = new THREE.Object3D();
       leftHand.position.copy(this.p.hand.position);
@@ -381,7 +392,21 @@ export class ProcVisual extends ImpactVisual {
     });
   }
 
+  playGroundStride(mode,speed) {
+    if (!this.footing) return super.playGroundStride(mode,speed);
+    this.play(mode);
+    this.footing.select(mode,speed);
+    // The fallback arm swing uses sin(clock * 13), one cycle per full stride.
+    this.strideRate = 2*Math.PI*speed/(13*this.footing.stride*this.root.scale.x);
+  }
+
+  updateGroundFeet(dt) { this.footing?.update(dt); }
+
+  clearGroundFeet(force=false) { if (force || !this.footing?.transitioning) this.footing?.release(); }
+
   play(state, dur = 0.4) {
+    if (state==='idle') this.footing?.select('idle',0);
+    else if (state!=='run' && state!=='backstep') this.footing?.interrupt();
     if (state === this.state && !ONE_SHOT.has(state)) return;
     this.state = state;
     this.t = 0;
@@ -406,6 +431,7 @@ export class ProcVisual extends ImpactVisual {
   }
 
   update(dt) {
+    this.footing?.restore();
     this.t += dt;
     this.clock += dt*(['run','backstep'].includes(this.state) ? this.strideRate || 1 : 1);
     this.updateRecoil(dt);
@@ -683,6 +709,10 @@ export class GltfVisual extends ImpactVisual {
       const prefix = kind === 'worker' ? ['L_','R_'] : ['mixamorigLeft','mixamorigRight'];
       this.fists = prefix.map(side => model.getObjectByName(side + 'Hand'));
     }
+    this.groundHeight=appearance?.height || cfg.height;
+    if (cfg.clips.run && !['student','worker','brave','angel_playable'].includes(kind)) {
+      this.footing=createEnemyFooting(this.root,model);
+    }
     this.campusProp=attachCampusProp(kind,model);
     this.kabanClock=attachKabanClock(kind,model);
     this.wakeBed=appearance?.kingWake?buildFolaidiBed(THREE,document.documentElement.lang):null;
@@ -796,6 +826,21 @@ export class GltfVisual extends ImpactVisual {
     action.timeScale = speed / (stride*this.root.scale.z);
   }
 
+  playGroundStride(mode,speed) {
+    const state=mode==='idle' || speed<.015 ? 'idle' : mode;
+    this.play(state);
+    if (this.state!==state) return;
+    this.footing?.select(state,speed);
+    if (state!=='idle' && this.current) {
+      const stride=this.footing?.stride || this.groundHeight*1.3;
+      this.current.timeScale=speed*this.current.getClip().duration/(stride*this.root.scale.x);
+    }
+  }
+
+  updateGroundFeet(dt) { this.footing?.update(dt); }
+
+  clearGroundFeet(force=false) { if (force || !this.footing?.transitioning) this.footing?.release(); }
+
   playReaction(state,duration){
     this.reactionLeft=0;
     this.play(state,duration);
@@ -806,6 +851,8 @@ export class GltfVisual extends ImpactVisual {
     if (this.reactionLeft>0 && (state==='idle' || (state==='run' &&
       (this.state==='hit' || (this.kind==='incubus_final' && this.state==='spawn'))))) return;
     this.reactionLeft=0;
+    if (state==='idle') this.footing?.select('idle',0);
+    else if (state!=='run' && state!=='backstep') this.footing?.interrupt();
     if (state === this.state && !ONE_SHOT.has(state)) return;
     this.state = state;
     if(this.kind==='lan_school'&&this.campusProp)this.campusProp.visible=state==='skill1';
@@ -846,6 +893,7 @@ export class GltfVisual extends ImpactVisual {
   update(dt) {
     this.updateRecoil(dt);
     this.reactionLeft=Math.max(0,(this.reactionLeft||0)-dt);
+    this.footing?.restore();
     this.mixer.update(dt);
     if(this.current){
       const punch=this.glove&&(this.state==='attack1'||this.state==='attack2');

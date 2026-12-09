@@ -1,29 +1,12 @@
 import {buildPlayerGait} from '../js/player-gait.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {loadRig,models} from './glb-fixture.mjs';
 import * as THREE from '../vendor/three/three.module.min.js';
-import {GLTFLoader} from '../vendor/three/addons/loaders/GLTFLoader.js';
 import {GltfVisual,ProcVisual} from '../js/visuals.js';
 import {performances,performanceClip} from '../js/actor-performance.js';
 import {combatClip,hasAttackVariant} from '../js/combat-motion.js';
 import {polishPunchClip, punchTiming} from '../js/protagonist-punch.js';
-
-const root = new URL('../', import.meta.url);
-const {models} = JSON.parse(readFileSync(new URL('assets/manifest.json', root)));
-
-// The GLB's embedded skeleton and animations can be sampled in Node without decoding its textures.
-async function loadRig(path) {
-  const glb = readFileSync(new URL(path, root)), jsonLength = glb.readUInt32LE(12);
-  const scene = JSON.parse(glb.subarray(20, 20 + jsonLength));
-  delete scene.materials;
-  delete scene.images;
-  delete scene.textures;
-  for (const mesh of scene.meshes) for (const primitive of mesh.primitives) delete primitive.material;
-  glb.fill(0x20, 20, 20 + jsonLength);
-  glb.write(JSON.stringify(scene), 20, jsonLength);
-  return new GLTFLoader().parseAsync(glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength), '');
-}
 
 for (const kind of ['student', 'worker', 'brave','nightmare']) {
   test(kind + ' punches extend at contact and recover to their original pose', async () => {

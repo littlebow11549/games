@@ -32,23 +32,34 @@ export function makeCrowdVisualBudget(THREE){
    if(omit&&e.visual.root.visible)hidden.push(e.visual.root);
   }
  }
- function flush(e){
-  const dt=elapsed.get(e);
-  if(dt>0){elapsed.delete(e);e.visual.update(dt);}
- }
- function animate(e,dt){
-  const budget=e.shown&&e.state==='chase'&&!e.fly&&!e.y&&!e.vy&&!e.stun&&!e.guestHold?(e.crowdAnimStep||0):0;
-  const pending=(elapsed.get(e)||0)+dt;
-  if(budget>0&&pending+1e-9<budget){elapsed.set(e,pending);return;}
-  elapsed.delete(e);
-  e.visual.update(pending);
+ function animate(e,dt,groundSpeed){
+  const visual=e.visual;
+  const mode=e.state==='chase'&&!e.fly&&!e.y&&!e.vy&&!e.stun&&!e.guestHold ? e.strideMode : null;
+  if(mode) visual.playGroundStride(mode,groundSpeed);
+  else if(e.lastGroundMode && ['walk','run','backstep'].includes(visual.state) && !e.freezePose) visual.play('idle');
+  const sameMode=!!mode&&mode===e.lastGroundMode;
+  e.lastGroundMode=mode;
+  const duration=dt+(sameMode ? elapsed.get(e)||0 : 0);
+  const budget=mode&&e.shown ? e.crowdAnimStep||0 : 0;
+  if(sameMode&&duration+1e-9<budget) elapsed.set(e,duration);
+  else {
+   elapsed.delete(e);
+   if(!e.freezePose) visual.update(duration);
+  }
+  // Feet must see this frame's resolved root even when a distant actor's
+  // upper-body mixer is budgeted. Hidden actors need no leg solve.
+  const grounded=!e.crowdDrawOmit&&!e.fly&&!e.y&&!e.vy&&!e.freezePose;
+  const solveFeet=grounded && (!!mode || visual.footing?.transitioning);
+  if(solveFeet) visual.updateGroundFeet?.(dt);
+  else if(e.hasGroundFeet && !grounded) visual.clearGroundFeet?.(true);
+  e.hasGroundFeet=solveFeet;
  }
  function draw(drawFrame){
   for(const root of hidden)root.visible=false;
   try{return drawFrame();}
   finally{for(const root of hidden)root.visible=true;}
  }
- return {classify,animate,flush,draw,get hiddenCount(){return hidden.length;}};
+ return {classify,animate,draw,get hiddenCount(){return hidden.length;}};
 }
 
 // Lower only the WebGL drawing resolution when a crowd is actually slow.
