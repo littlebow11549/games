@@ -24,6 +24,14 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill
 2. 每完成一段就自檢，未過先修再測；最多三輪，仍未過就照實回報 FAIL 與原因。
 3. 新增的自動檢查登錄到 `NN_game/tools/gate.json` 的模塊 05。
 
+## 對外需求、收件與歸檔
+依 `docs/GAME_DEV_PROCESS.md` §3.7。向 GPT 發每關母圖、向 Tripo 發場景模型的需求單（Tripo 經 GPT 網頁操作，或在使用者同意儲值後由 API 生成）；母圖歸檔 `source/pic/scene/map_<關卡>/`，模型與 `scene.json` 放 `runtime/stage-art/`，Tripo 的 prompt、設定與點數寫進 `records/`。
+- 需求單編號用中央在任務單分配的號碼，寫明發單部門與需求對象；不直接改 `docs/art-requests/README.md` 的清單，由中央登錄。
+- 等待外部交付時，用固定用途 ID 加佔位物繼續做，回報寫「等待外部交付」。
+- 收件時依需求單逐項檢查，結果寫進交付紀錄；不符就開 `_v2` 重做，不自行修圖頂替。
+- 原稿與 prompt 放 `source/`，壓縮版放 `runtime/`，生成紀錄放 `records/`；不覆蓋舊檔。
+- 需要付費或儲值時，向中央申請，寫明用途、數量、單價、估算總額和替代做法；使用者同意前不使用付費額度。
+
 ## 自檢
 場景格式驗證、可走路線與出口、門洞與遮擋、接縫、模型規格；按實際鏡頭對照母圖截圖。
 

@@ -1,6 +1,9 @@
 # AR-xxx 〈遊戲〉〈內容〉
 
 - 狀態：待製作
+- 發單部門：（例：⑤ 場景部 game-scene）
+- 需求對象：GPT／Tripo（經 GPT 或 API）／使用者
+- 付費：無／已獲使用者同意（金額）
 - 交付資料夾：`NN_game/assets/source/pic/...`
 - 推送分支：見 [docs/art-requests/README.md](../../../../docs/art-requests/README.md)
 - 共用規格：（若有，例如 painted-map-common.md）
