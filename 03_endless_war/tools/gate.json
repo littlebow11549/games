@@ -6,20 +6,45 @@
    "name": "企劃確認",
    "owner": "中央",
    "checks": [],
-   "manual": ["KICKOFF.md 確認單與 PLAN.md 已建立；使用者 2026-12-10 回「開工」"]
+   "manual": [
+    "KICKOFF.md 確認單與 PLAN.md 已建立；使用者 2026-12-10 回「開工」"
+   ]
   },
   "02": {
    "name": "參考與風格方向",
    "owner": "game-style",
    "checks": [],
-   "manual": ["VISUAL_DIRECTION.md 由使用者照遊戲總監建議定案（2026-12-10）；灰模 QA 以 proto/qa 腳本人工執行"]
+   "manual": [
+    "VISUAL_DIRECTION.md 由使用者照遊戲總監建議定案（2026-12-10）；灰模 QA 以 proto/qa 腳本人工執行"
+   ]
   },
   "04": {
    "name": "美術需求與收檔",
    "owner": "game-art-intake",
    "checks": [
-    {"id": "art-intake-selftest", "cmd": "node --test 03_endless_war/tools/art/check-delivery.test.mjs"},
-    {"id": "art-delivery", "cmd": "node 03_endless_war/tools/art/check-delivery.mjs --ar all", "timeoutSec": 120}
+    {
+     "id": "art-intake-selftest",
+     "cmd": "node --test 03_endless_war/tools/art/check-delivery.test.mjs"
+    },
+    {
+     "id": "art-delivery",
+     "cmd": "node 03_endless_war/tools/art/check-delivery.mjs --ar all",
+     "timeoutSec": 120
+    }
+   ]
+  },
+  "05": {
+   "name": "場景",
+   "owner": "game-scene",
+   "checks": [
+    {
+     "id": "dungeon-check",
+     "cmd": "node tools/gate/dungeon-check.mjs 03_endless_war/levels"
+    },
+    {
+     "id": "level-rules",
+     "cmd": "node 03_endless_war/levels/check-levels.mjs"
+    }
    ]
   }
  }

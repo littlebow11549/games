@@ -1,0 +1,758 @@
+{
+ "stage": "5-1",
+ "format": "dungeon-v1",
+ "title": "崑崙核心",
+ "zone": 5,
+ "order": 9,
+ "difficulty": 4.5,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 9 關，難度 4.5／5。新機制：晝夜切換（燭龍睜眼為白晝、閉眼為黑夜，每 40 秒自動切換；白晝光橋實體、影廊封閉，黑夜相反）、瞳鏡（取得後可在祭壇鎖定晝夜）。新敵人：enemy10 核心守衛。劇情：白崇開始與燭龍融合；白芷在研究室讀到父親的紀錄，知道城市燈火是用巨獸在燒；孟槐護送白崇撤往中樞；白芷終於站到父親面前。",
+  "location": "崑崙山腹裡的巨型反應爐「無限動力」：中央是山海核結晶，四周是環形觀測迴廊、研究室與光橋。天井上方是燭龍的眼睛，睜眼時金紅光灑滿山腹，閉眼時只剩暗藍結晶光。",
+  "objective": "找到白崇",
+  "structure": "晝夜切換：同一個地點兩種地形。白晝走光橋（快、暴露），黑夜走影廊（慢、敵人多但有掩護）；拿到瞳鏡後能在祭壇鎖住晝夜，走過需要長時間同一狀態的天梯，也能回頭拿先前到不了的獎勵。自動切換保證不會卡在錯的狀態。",
+  "guidance": "天井的燭龍之眼是整關的時鐘，睜眼前 5 秒眼縫先透光。白崇研究室的窗在觀測迴廊北方一直亮著燈。天梯是一道垂直光柱，從迴廊就看得到。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "白芷站在瞳鏡祭壇上把燭龍之眼鎖成白晝，天梯在她面前一階一階亮起，盡頭是正在與燭龍融合的父親的背影。",
+  "pacing": "教學（晝夜）→ 觀測迴廊中戰 → 光橋或影廊（中）→ 研究室（中，劇情）→ 瞳鏡祭壇（高）→ 撤離通道菁英（高）→ 纜車站喘息 → 反應爐中樞（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.2
+   },
+   {
+    "room": "observatory",
+    "type": "combat",
+    "intensity": 0.45
+   },
+   {
+    "room": "lightbridge",
+    "type": "combat",
+    "intensity": 0.6
+   },
+   {
+    "room": "office",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "eyealtar",
+    "type": "combat",
+    "intensity": 0.7
+   },
+   {
+    "room": "elite",
+    "type": "combat",
+    "intensity": 0.8
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "core",
+    "type": "climax",
+    "intensity": 0.95
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "core",
+ "landmarks": [
+  "天井的燭龍之眼",
+  "研究室亮燈的窗（北）",
+  "天梯光柱",
+  "山海核結晶"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "山腹棧道入口",
+   "name": "山腹棧道入口",
+   "type": "start",
+   "x": 54,
+   "y": 160,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：看燭龍之眼開闔一次，白晝時棧道旁光橋實體，黑夜時消失、露出影廊入口；不戰鬥",
+   "doors": [
+    {
+     "to": "observatory",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "observatory",
+   "label": "觀測迴廊",
+   "name": "觀測迴廊",
+   "type": "hub",
+   "x": 46,
+   "y": 128,
+   "w": 26,
+   "h": 24,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy10（核心守衛）×2＋enemy02（遠程吐息）×3；第 2 波 enemy05（飛行）×4。enemy10 第一次出現：架盾向前推，只有側面與背面能打；黑夜時地面裂開影溝（不可走），enemy05 從影溝飛出。掩體：觀測台、玻璃隔牆（白晝透明擋子彈、黑夜消失）。高低差：觀測台 1 m。出入口 4 個：南→山腹棧道入口、北→光橋、北→影廊、西→山海核結晶園。",
+   "dayNight": {
+    "day": "玻璃隔牆實體、影溝封閉",
+    "night": "影溝打開、隔牆消失"
+   },
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "lightbridge",
+     "side": "北"
+    },
+    {
+     "to": "shadowpath",
+     "side": "北"
+    },
+    {
+     "to": "crystal",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "lightbridge",
+   "label": "光橋",
+   "name": "光橋",
+   "type": "gauntlet",
+   "x": 82,
+   "y": 94,
+   "w": 12,
+   "h": 28,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 2
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 4）：enemy10（核心守衛）×1＋enemy07（獵獸士兵）×2＋enemy02（遠程吐息）×2。只有白晝能走，黑夜前 5 秒閃爍預警，沒走完會掉下去回南端；兩側浮台的 enemy02 橫向射擊。掩體：光柱 3 根。高低差：橋面中段拱起 1 m。出入口 2 個：南→觀測迴廊、西→白崇研究室。",
+   "dayNight": {
+    "day": "光橋實體",
+    "night": "光橋消失"
+   },
+   "doors": [
+    {
+     "to": "observatory",
+     "side": "南"
+    },
+    {
+     "to": "office",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "shadowpath",
+   "label": "影廊",
+   "name": "影廊",
+   "type": "combat",
+   "x": 22,
+   "y": 96,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "伏擊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 10
+      },
+      {
+       "id": "enemy05",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "伏擊（強度 4）：第 1 波 enemy03（群體小型）×10＋enemy05（飛行）×3；第 2 波 enemy06（重甲）×2。只有黑夜能進（白晝入口被光封住），暗處只看得到獸核的丹紅光。掩體：岩柱 5 根、倒下的結晶。高低差：兩段 1 m 落差（往下跳，另一端有坡道回來）。出入口 3 個：南→觀測迴廊、東→白崇研究室、南→山海核結晶園。",
+   "dayNight": {
+    "day": "入口被光封住",
+    "night": "可通行"
+   },
+   "doors": [
+    {
+     "to": "observatory",
+     "side": "南"
+    },
+    {
+     "to": "office",
+     "side": "東"
+    },
+    {
+     "to": "crystal",
+     "side": "南"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "crystal",
+   "label": "山海核結晶園〔祝福〕",
+   "name": "山海核結晶園",
+   "type": "combat",
+   "x": 0,
+   "y": 130,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy10（核心守衛）×2＋enemy02（遠程吐息）×2；第 2 波 enemy04（自爆）×3。白晝時結晶反射光束（地面光線預警），黑夜時變成可躲的掩體。掩體：結晶簇 6 個。高低差：結晶台 1 m。出入口 3 個：東→觀測迴廊、北→影廊、南→聯邦機密庫（需 mirror）。",
+   "bless": {
+    "pool": [
+     "bless08",
+     "bless03",
+     "bless05"
+    ],
+    "names": [
+     "鸞鳥・五羽和音",
+     "精衛・銜石歸點",
+     "乘黃・接力躍"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "dayNight": {
+    "day": "結晶反射光束",
+    "night": "結晶是掩體"
+   },
+   "doors": [
+    {
+     "to": "observatory",
+     "side": "東"
+    },
+    {
+     "to": "shadowpath",
+     "side": "北"
+    },
+    {
+     "to": "vault",
+     "side": "南",
+     "lock": [
+      "mirror"
+     ],
+     "via": "長光橋（鎖白晝）"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "vault",
+   "label": "聯邦機密庫",
+   "name": "聯邦機密庫",
+   "type": "vault",
+   "x": 2,
+   "y": 158,
+   "w": 10,
+   "h": 8,
+   "purpose": "回溯獎勵：取得瞳鏡後鎖白晝，走結晶園南側長光橋才到；稀有貨幣、強化、白崇與幼年白芷的合照（劇情）",
+   "doors": [
+    {
+     "to": "crystal",
+     "side": "北",
+     "lock": [
+      "mirror"
+     ],
+     "via": "長光橋（鎖白晝）"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "office",
+   "label": "白崇研究室〔祝福〕",
+   "name": "白崇研究室",
+   "type": "objective",
+   "x": 50,
+   "y": 80,
+   "w": 22,
+   "h": 20,
+   "grants": "trace",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy07",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy10（核心守衛）×2＋enemy07（獵獸士兵）×3；第 2 波 enemy08（輕型機甲）×2。破解研究紀錄（在三台終端前各站 4 秒），每台觸發一段白崇的錄音。掩體：實驗台、資料櫃。高低差：二樓書廊 1.5 m。出入口 3 個：東→光橋、西→影廊、北→瞳鏡祭壇（需 trace）。",
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless01",
+     "bless06"
+    ],
+    "names": [
+     "耳鼠・尾帆借流",
+     "鹿蜀・踏歌",
+     "當康・拾穗"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "lightbridge",
+     "side": "東"
+    },
+    {
+     "to": "shadowpath",
+     "side": "西"
+    },
+    {
+     "to": "eyealtar",
+     "side": "北",
+     "lock": [
+      "trace"
+     ]
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "eyealtar",
+   "label": "瞳鏡祭壇",
+   "name": "瞳鏡祭壇",
+   "type": "objective",
+   "x": 52,
+   "y": 54,
+   "w": 18,
+   "h": 18,
+   "grants": "mirror",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy09",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy10（核心守衛）×2＋enemy05（飛行）×4；第 2 波 enemy06（重甲）×2＋enemy04（自爆）×3；第 3 波 enemy09（獵獸精英）×1＋enemy07（獵獸士兵）×3。拿起瞳鏡後燭龍之眼急速開闔（每 8 秒切一次）。掩體：祭壇石柱 4 根（白晝亮、黑夜暗）。高低差：祭壇 1.5 m。出入口 3 個：南→白崇研究室（需 trace）、西→撤離通道（需 mirror）、東→第一號反應爐（需 mirror）。",
+   "dayNight": {
+    "day": "石柱發光",
+    "night": "只剩柱頂結晶光"
+   },
+   "doors": [
+    {
+     "to": "office",
+     "side": "南",
+     "lock": [
+      "trace"
+     ]
+    },
+    {
+     "to": "elite",
+     "side": "西",
+     "lock": [
+      "mirror"
+     ],
+     "via": "天梯（鎖白晝）"
+    },
+    {
+     "to": "secret",
+     "side": "東",
+     "lock": [
+      "mirror"
+     ],
+     "via": "鎖黑夜的影道"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "secret",
+   "label": "第一號反應爐〔碎片〕",
+   "name": "第一號反應爐",
+   "type": "secret",
+   "x": 80,
+   "y": 58,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 9（高風險挑戰房）",
+   "encounter": "高風險：鎖住黑夜才進得去的舊反應爐，結晶輻射每秒扣血（白芷治療區可抵銷），enemy10×2 守著碎片",
+   "shard": {
+    "id": "shard09",
+    "placement": "高風險挑戰房（需瞳鏡）"
+   },
+   "doors": [
+    {
+     "to": "eyealtar",
+     "side": "西",
+     "lock": [
+      "mirror"
+     ],
+     "via": "鎖黑夜的影道"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "elite",
+   "label": "撤離通道〔菁英〕",
+   "name": "撤離通道",
+   "type": "combat",
+   "x": 20,
+   "y": 52,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "菁英戰",
+    "tier": 5,
+    "waves": [
+     [
+      {
+       "id": "elite05",
+       "n": 1
+      },
+      {
+       "id": "enemy10",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy07",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 5）：第 1 波 elite05（孟槐）×1＋enemy10（核心守衛）×3；第 2 波 enemy07（獵獸士兵）×2。孟槐在白崇撤離的路上插逆刺路標，玩家經過時刺標豎起並呼叫守衛；先拔刺標再追。掩體：撤離閘門、運輸車。高低差：中央纜車軌道低 1 m。出入口 2 個：東→瞳鏡祭壇（需 mirror）、北→空中纜車站。",
+   "elite": "elite05",
+   "doors": [
+    {
+     "to": "eyealtar",
+     "side": "東",
+     "lock": [
+      "mirror"
+     ],
+     "via": "天梯（鎖白晝）"
+    },
+    {
+     "to": "rest",
+     "side": "北"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "rest",
+   "label": "空中纜車站",
+   "name": "空中纜車站",
+   "type": "rest",
+   "x": 24,
+   "y": 30,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：存檔、補給；白芷一個人站在纜車窗邊，下方是中樞的光",
+   "doors": [
+    {
+     "to": "elite",
+     "side": "南"
+    },
+    {
+     "to": "core",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "core",
+   "label": "反應爐中樞",
+   "name": "反應爐中樞",
+   "type": "objective",
+   "x": 16,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "fight": {
+    "role": "守點",
+    "tier": 5,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy09",
+       "n": 2
+      },
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 5）：第 1 波 enemy10（核心守衛）×4；第 2 波 enemy09（獵獸精英）×2＋enemy05（飛行）×4；第 3 波 enemy10（核心守衛）×2＋enemy06（重甲）×2＋enemy04（自爆）×3。白崇站在山海核前融合中；中樞的燭龍之眼每 10 秒切換晝夜，房間地形跟著翻轉（白晝光橋環、黑夜影溝環）；守衛全倒後進入白芷與父親的過場。掩體：反應爐導管 4 根。高低差：中央山海核平台 2 m（不可上）。出入口 1 個：南→空中纜車站。",
+   "dayNight": {
+    "day": "外圈是光橋環",
+    "night": "外圈是影溝環"
+   },
+   "doors": [
+    {
+     "to": "rest",
+     "side": "南"
+    }
+   ],
+   "minutes": 3
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "observatory"
+  },
+  {
+   "a": "observatory",
+   "b": "lightbridge"
+  },
+  {
+   "a": "observatory",
+   "b": "shadowpath"
+  },
+  {
+   "a": "lightbridge",
+   "b": "office"
+  },
+  {
+   "a": "shadowpath",
+   "b": "office"
+  },
+  {
+   "a": "observatory",
+   "b": "crystal"
+  },
+  {
+   "a": "crystal",
+   "b": "shadowpath"
+  },
+  {
+   "a": "office",
+   "b": "eyealtar",
+   "needs": [
+    "trace"
+   ]
+  },
+  {
+   "a": "eyealtar",
+   "b": "elite",
+   "needs": [
+    "mirror"
+   ],
+   "via": "天梯（鎖白晝）"
+  },
+  {
+   "a": "eyealtar",
+   "b": "secret",
+   "needs": [
+    "mirror"
+   ],
+   "via": "鎖黑夜的影道"
+  },
+  {
+   "a": "crystal",
+   "b": "vault",
+   "needs": [
+    "mirror"
+   ],
+   "via": "長光橋（鎖白晝）"
+  },
+  {
+   "a": "elite",
+   "b": "rest"
+  },
+  {
+   "a": "rest",
+   "b": "core"
+  }
+ ],
+ "summary": {
+  "rooms": 12,
+  "shard": "shard09 @ secret",
+  "blessings": [
+   "crystal: bless08/bless03/bless05",
+   "office: bless04/bless01/bless06"
+  ],
+  "elite": [
+   "elite05 @ elite"
+  ],
+  "boss": [],
+  "minutesGoldenPath": 13.8,
+  "goldenPath": [
+   "start",
+   "observatory",
+   "lightbridge",
+   "office",
+   "eyealtar",
+   "elite",
+   "rest",
+   "core"
+  ]
+ }
+}

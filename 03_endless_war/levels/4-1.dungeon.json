@@ -1,0 +1,688 @@
+{
+ "stage": "4-1",
+ "format": "dungeon-v1",
+ "title": "荒原礦場",
+ "zone": 4,
+ "order": 7,
+ "difficulty": 4,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 7 關，難度 4／5。新機制：回溯（拿到石破的震地後，回頭打開先前看到的裂岩牆）、護送（礦工跟在隊伍後面，敵人會轉攻礦工）、沙暴縮小視野。新出現：enemy09 無精靈的獵獸精英。劇情：沈霆墜落後小隊分崩離析，衛焰與白芷為同一個目的重新並肩；石破帶著真相倒戈，被關在營地，救出他後一起救出困在坍方礦道、目擊獸核作業的礦工；石破加入。",
+  "location": "荒原上的獸核礦場：露天礦坑一層層往下，巨型採掘機停在坑邊，獵獸部隊在坑口紮營。礦工被逼著挖獸核，坍方後被留在礦道裡。",
+  "objective": "救出被困的礦工，護送他們到升降籠撤離",
+  "structure": "回溯：前半段只能沿礦坑邊緣走，會看到好幾面透出敲擊聲的裂岩牆；在囚禁所救出石破、拿到震地後回頭，裂岩牆打開成新路（坍方礦道、秘密房、原礦倉）。回程護送礦工時營地已換上增援。",
+  "guidance": "礦坑底的熔岩光與採掘機探照燈是遠景地標；裂岩牆透出微弱燈光與敲擊聲。拿到震地後所有裂岩牆在畫面上閃一次。升降籠的燈塔在營地西邊一直亮著。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "石破第一次用震地打開礦道，煙塵散開，十幾盞礦工頭燈一起轉向小隊。",
+  "pacing": "教學（裂岩牆、沙暴）→ 營地中戰 → 礦坑（中）→ 囚禁所（高）→ 回礦坑破牆（中）→ 坍方礦道菁英與救援（高）→ 護送回營地（中高）→ 休息棚喘息 → 升降籠防守（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.2
+   },
+   {
+    "room": "camp",
+    "type": "combat",
+    "intensity": 0.45
+   },
+   {
+    "room": "pit",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "prison",
+    "type": "combat",
+    "intensity": 0.7
+   },
+   {
+    "room": "pit",
+    "type": "combat",
+    "intensity": 0.45
+   },
+   {
+    "room": "shaft",
+    "type": "combat",
+    "intensity": 0.8
+   },
+   {
+    "room": "camp",
+    "type": "combat",
+    "intensity": 0.7
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "lift",
+    "type": "climax",
+    "intensity": 0.95
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "lift",
+ "landmarks": [
+  "採掘機探照燈",
+  "礦坑底熔岩光",
+  "升降籠燈塔（西）",
+  "裂岩牆的敲擊聲"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "沙暴哨站",
+   "name": "沙暴哨站",
+   "type": "start",
+   "x": 50,
+   "y": 88,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：沙暴來時視野只剩角色周圍，前兆是地面沙紋；哨站旁第一面裂岩牆打不破，只聽得到敲擊聲",
+   "doors": [
+    {
+     "to": "camp",
+     "side": "北"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "camp",
+   "label": "獵獸部隊營地",
+   "name": "獵獸部隊營地",
+   "type": "hub",
+   "x": 44,
+   "y": 56,
+   "w": 24,
+   "h": 22,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 5
+      },
+      {
+       "id": "enemy01",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy07（獵獸士兵）×5＋enemy01（衝撞）×2；第 2 波 enemy08（輕型機甲）×2。回程護送時換成增援 enemy07×4＋enemy09×1＋enemy04×3，會先攻擊礦工。掩體：帳篷 4 頂（可燒掉）、補給箱牆、探照燈塔。高低差：指揮台 1.2 m。出入口 5 個：南→沙暴哨站、西→露天礦坑・階梯層、東→輸送帶坡道、西→礦工休息棚（需 miners）、東→選礦廠。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "pit",
+     "side": "西"
+    },
+    {
+     "to": "conveyor",
+     "side": "東"
+    },
+    {
+     "to": "rest",
+     "side": "西",
+     "lock": [
+      "miners"
+     ],
+     "via": "營地西閘（救出礦工後開）"
+    },
+    {
+     "to": "plant",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "conveyor",
+   "label": "輸送帶坡道",
+   "name": "輸送帶坡道",
+   "type": "combat",
+   "x": 78,
+   "y": 32,
+   "w": 20,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 3
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy07（獵獸士兵）×3＋enemy02（遠程吐息）×2；第 2 波 enemy06（重甲）×2。運轉中的輸送帶把人往坑底送（站上去會被帶走）；東牆是裂岩牆。掩體：礦車、輸送帶支架。高低差：坡道由南往北升高 3 m。出入口 5 個：西→獵獸部隊營地、西→露天礦坑・階梯層、西→臨時囚禁所、東→獸核原礦倉（需 quake）、南→選礦廠。",
+   "doors": [
+    {
+     "to": "camp",
+     "side": "西"
+    },
+    {
+     "to": "pit",
+     "side": "西"
+    },
+    {
+     "to": "prison",
+     "side": "西"
+    },
+    {
+     "to": "vault",
+     "side": "東",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    },
+    {
+     "to": "plant",
+     "side": "南"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "pit",
+   "label": "露天礦坑・階梯層",
+   "name": "露天礦坑・階梯層",
+   "type": "combat",
+   "x": 14,
+   "y": 28,
+   "w": 24,
+   "h": 22,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy02",
+       "n": 3
+      },
+      {
+       "id": "enemy01",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy02（遠程吐息）×3＋enemy01（衝撞）×4；第 2 波 enemy06（重甲）×1。enemy02 在上層、enemy01 從下層衝上；第一次來時北、西兩面是裂岩牆，回程破牆後 enemy03×8 從礦道湧出。掩體：礦石堆、廢棄鑽機。高低差：三層階梯各差 1.5 m，坡道相連。出入口 5 個：東→獵獸部隊營地、東→臨時囚禁所、東→輸送帶坡道、北→坍方礦道（需 quake）、西→饕餮岩刻（需 quake）。",
+   "doors": [
+    {
+     "to": "camp",
+     "side": "東"
+    },
+    {
+     "to": "prison",
+     "side": "東"
+    },
+    {
+     "to": "conveyor",
+     "side": "東"
+    },
+    {
+     "to": "shaft",
+     "side": "北",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    },
+    {
+     "to": "secret",
+     "side": "西",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "prison",
+   "label": "臨時囚禁所",
+   "name": "臨時囚禁所",
+   "type": "objective",
+   "x": 44,
+   "y": 10,
+   "w": 20,
+   "h": 18,
+   "grants": "quake",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy07（獵獸士兵）×6；第 2 波 enemy08（輕型機甲）×2。打壞三座拘束裝置救出石破（每座 enemy07×2 守著），最後 enemy08 從坑口降下；石破加入後立刻用震地打碎房內一面裂岩牆示範。掩體：囚籠、發電機。高低差：看守塔 2 m。出入口 2 個：西→露天礦坑・階梯層、東→輸送帶坡道。",
+   "doors": [
+    {
+     "to": "pit",
+     "side": "西"
+    },
+    {
+     "to": "conveyor",
+     "side": "東"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "shaft",
+   "label": "坍方礦道〔祝福〕〔菁英〕",
+   "name": "坍方礦道",
+   "type": "objective",
+   "x": 14,
+   "y": 0,
+   "w": 20,
+   "h": 18,
+   "grants": "miners",
+   "fight": {
+    "role": "菁英戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "elite04",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 4）：第 1 波 elite04（長右）×1＋enemy07（獵獸士兵）×3；第 2 波 enemy06（重甲）×1。長右貼牆聽診，找出躲藏的礦工並標記給 enemy07；要在長右找到礦工前打倒牠；之後 12 名礦工跟隨。掩體：礦車軌道、坍方岩塊。高低差：礦道上下兩段差 1 m。出入口 1 個：南→露天礦坑・階梯層（需 quake）。",
+   "bless": {
+    "pool": [
+     "bless07",
+     "bless05",
+     "bless03"
+    ],
+    "names": [
+     "鯥・伏流",
+     "乘黃・接力躍",
+     "精衛・銜石歸點"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "elite": "elite04",
+   "doors": [
+    {
+     "to": "pit",
+     "side": "南",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "secret",
+   "label": "饕餮岩刻〔碎片〕",
+   "name": "饕餮岩刻",
+   "type": "secret",
+   "x": 0,
+   "y": 34,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 7（回溯獎勵）：震地打開礦坑西側裂岩牆，後面是遠古饕餮紋石壁，碎片嵌在石壁的眼睛裡",
+   "shard": {
+    "id": "shard07",
+    "placement": "秘密房（回溯）"
+   },
+   "doors": [
+    {
+     "to": "pit",
+     "side": "東",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    }
+   ],
+   "minutes": 0.4
+  },
+  {
+   "id": "vault",
+   "label": "獸核原礦倉",
+   "name": "獸核原礦倉",
+   "type": "vault",
+   "x": 104,
+   "y": 36,
+   "w": 10,
+   "h": 8,
+   "purpose": "輸送帶東側裂岩牆後：稀有貨幣、強化，以及成箱的獸核原礦（劇情）",
+   "doors": [
+    {
+     "to": "conveyor",
+     "side": "西",
+     "lock": [
+      "quake"
+     ],
+     "via": "裂岩牆"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "plant",
+   "label": "選礦廠〔祝福〕",
+   "name": "選礦廠",
+   "type": "combat",
+   "x": 82,
+   "y": 62,
+   "w": 18,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy06（重甲）×2＋enemy03（群體小型）×6；第 2 波 enemy04（自爆）×3。碎石機落石定時砸下（地面陰影預警）。掩體：分選槽、鐵架。高低差：操作平台 1.5 m。出入口 2 個：北→輸送帶坡道、西→獵獸部隊營地。",
+   "bless": {
+    "pool": [
+     "bless06",
+     "bless07",
+     "bless02"
+    ],
+    "names": [
+     "當康・拾穗",
+     "鯥・伏流",
+     "夫諸・引潮堤"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "conveyor",
+     "side": "北"
+    },
+    {
+     "to": "camp",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "rest",
+   "label": "礦工休息棚",
+   "name": "礦工休息棚",
+   "type": "rest",
+   "x": 26,
+   "y": 64,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：存檔、補給；礦工分水和乾糧；升降籠的燈就在前面",
+   "doors": [
+    {
+     "to": "camp",
+     "side": "東",
+     "lock": [
+      "miners"
+     ],
+     "via": "營地西閘（救出礦工後開）"
+    },
+    {
+     "to": "lift",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "lift",
+   "label": "升降籠・撤離點",
+   "name": "升降籠・撤離點",
+   "type": "objective",
+   "x": 2,
+   "y": 60,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "護送",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 5
+      },
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 3
+      },
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy04",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "護送（強度 4）：第 1 波 enemy07（獵獸士兵）×5＋enemy01（衝撞）×3；第 2 波 enemy08（輕型機甲）×3＋enemy05（飛行）×4；第 3 波 enemy06（重甲）×2＋enemy04（自爆）×4。升降籠下降要 60 秒，礦工擠在籠前（有血條）；第二波時沙暴來襲。掩體：礦工推車、吊臂基座。高低差：升降籠平台 0.8 m。出入口 1 個：東→礦工休息棚。",
+   "doors": [
+    {
+     "to": "rest",
+     "side": "東"
+    }
+   ],
+   "minutes": 2.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "camp"
+  },
+  {
+   "a": "camp",
+   "b": "pit"
+  },
+  {
+   "a": "camp",
+   "b": "conveyor"
+  },
+  {
+   "a": "prison",
+   "b": "pit"
+  },
+  {
+   "a": "conveyor",
+   "b": "pit"
+  },
+  {
+   "a": "conveyor",
+   "b": "prison"
+  },
+  {
+   "a": "pit",
+   "b": "shaft",
+   "needs": [
+    "quake"
+   ],
+   "via": "裂岩牆"
+  },
+  {
+   "a": "pit",
+   "b": "secret",
+   "needs": [
+    "quake"
+   ],
+   "via": "裂岩牆"
+  },
+  {
+   "a": "conveyor",
+   "b": "vault",
+   "needs": [
+    "quake"
+   ],
+   "via": "裂岩牆"
+  },
+  {
+   "a": "camp",
+   "b": "rest",
+   "needs": [
+    "miners"
+   ],
+   "via": "營地西閘（救出礦工後開）"
+  },
+  {
+   "a": "rest",
+   "b": "lift"
+  },
+  {
+   "a": "conveyor",
+   "b": "plant"
+  },
+  {
+   "a": "plant",
+   "b": "camp"
+  }
+ ],
+ "summary": {
+  "rooms": 11,
+  "shard": "shard07 @ secret",
+  "blessings": [
+   "shaft: bless07/bless05/bless03",
+   "plant: bless06/bless07/bless02"
+  ],
+  "elite": [
+   "elite04 @ shaft"
+  ],
+  "boss": [],
+  "minutesGoldenPath": 14.3,
+  "goldenPath": [
+   "start",
+   "camp",
+   "pit",
+   "prison",
+   "shaft",
+   "rest",
+   "lift"
+  ]
+ }
+}

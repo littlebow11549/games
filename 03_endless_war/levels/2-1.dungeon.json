@@ -1,0 +1,648 @@
+{
+ "stage": "2-1",
+ "format": "dungeon-v1",
+ "title": "沉沒港區",
+ "zone": 2,
+ "order": 3,
+ "difficulty": 2.5,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 3 關，難度 2.5／5。新機制：淺水減速、深水不可進入（掉下去回岸上）、路線選擇。新敵人：enemy06 重甲（正面擋普攻，要繞背或用技能破甲）、enemy08 輕型機甲（狙擊）。劇情：海瀾獨自襲擊獵獸部隊的打撈作業，打開獸籠；小隊奉命追擊她，在燈塔看見獵獸菁英要連她一起清除，選擇站在她那邊。",
+  "location": "被相柳經過後淹沒的港區（所到之處成澤）：海水漫進貨櫃港與漁市，半沉公寓只露出屋頂。獵獸部隊在這裡打撈漁村沉下去的獸核。燈塔是港區最高點，也是海瀾的目的地。",
+  "objective": "追擊海瀾，在燈塔追上她",
+  "structure": "分岔再匯合：貨櫃港之後分成水路（運河、水門：近身、水中伏擊、操作水位）與屋頂路（公寓屋頂、霓虹看板廊道：高處跳台、遠程狙擊），中段倒塌的漁會大樓可以換路，最後在漁市拍賣場匯合。追擊關讓玩家選怎麼追，不是一條隧道。",
+  "guidance": "燈塔旋轉光束整關都看得到，在正北。每個房間都先看到海瀾：她在下一個出口回頭一下才消失。水路的提示是浮標燈串，屋頂路是霓虹看板的箭頭。蠱雕在燈塔上空盤旋，叫聲像嬰兒（聲音預告菁英）。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "在漁市放下吊橋時，燈塔下的海面被獵獸部隊的探照燈照亮，蠱雕俯衝抓向海瀾；小隊第一次對聯邦的人出手。",
+  "pacing": "教學（淺水、深水）→ 貨櫃港中戰並選祝福 → 路線第一房（中）→ 路線第二房（中高、第二個祝福）→ 漁市匯合戰（高）→ 船屋喘息 → 燈塔高潮。屋頂路強度與水路相同（roof 0.55、billboard 0.65）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.15
+   },
+   {
+    "room": "harbor",
+    "type": "combat",
+    "intensity": 0.4
+   },
+   {
+    "room": "canal",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "sluice",
+    "type": "combat",
+    "intensity": 0.65
+   },
+   {
+    "room": "market",
+    "type": "combat",
+    "intensity": 0.75
+   },
+   {
+    "room": "boathouse",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "lighthouse",
+    "type": "climax",
+    "intensity": 0.95
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "lighthouse",
+ "landmarks": [
+  "燈塔旋轉光束（北）",
+  "浮標燈串（水路）",
+  "霓虹看板箭頭（屋頂路）",
+  "盤旋的蠱雕"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "浮動碼頭",
+   "name": "浮動碼頭",
+   "type": "start",
+   "x": 52,
+   "y": 152,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：碼頭兩側深水（掉下去回岸上、扣少量血），淺水處減速；遠方燈塔光束，海瀾跳上貨櫃消失",
+   "doors": [
+    {
+     "to": "harbor",
+     "side": "北"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "harbor",
+   "label": "貨櫃港・卸貨區〔祝福〕",
+   "name": "貨櫃港・卸貨區",
+   "type": "hub",
+   "x": 45,
+   "y": 122,
+   "w": 26,
+   "h": 22,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 8
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：第 1 波 enemy01（衝撞）×3＋enemy03（群體小型）×8；第 2 波 enemy06（重甲）×1。被海瀾打開的獸籠放出異化獸；enemy06 第一次出現。掩體：疊兩層的貨櫃牆（可上不可穿）、龍門吊腳。高低差：貨櫃頂 2.4 m（西北角樓梯可上）。出入口 3 個：南→浮動碼頭、西→淹水運河、東→半沉公寓屋頂。",
+   "bless": {
+    "pool": [
+     "bless02",
+     "bless03",
+     "bless05"
+    ],
+    "names": [
+     "夫諸・引潮堤",
+     "精衛・銜石歸點",
+     "乘黃・接力躍"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "canal",
+     "side": "西"
+    },
+    {
+     "to": "roof",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "canal",
+   "label": "淹水運河",
+   "name": "淹水運河",
+   "type": "combat",
+   "x": 14,
+   "y": 96,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "伏擊",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 10
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "伏擊（強度 2）：enemy03（群體小型）×10＋enemy02（遠程吐息）×2。enemy03 分批從水裡冒出（水面先起泡預警）；enemy02 站在兩側船屋。西岸水下有一道青銅光（潛入秘密房）。掩體：半沉漁船 3 艘（可站上）、船屋牆。高低差：中央淺水道，兩側步道高 0.8 m。出入口 4 個：東→貨櫃港・卸貨區、東→倒塌的漁會大樓、北→水門閘室、西→沉沒的漁會會館。",
+   "doors": [
+    {
+     "to": "harbor",
+     "side": "東"
+    },
+    {
+     "to": "collapse",
+     "side": "東"
+    },
+    {
+     "to": "sluice",
+     "side": "北"
+    },
+    {
+     "to": "secret",
+     "side": "西",
+     "via": "潛水"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "secret",
+   "label": "沉沒的漁會會館〔碎片〕",
+   "name": "沉沒的漁會會館",
+   "type": "secret",
+   "x": 0,
+   "y": 100,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 3：從運河潛入（15 秒換氣，水下氣泡指引），會館掛著漁村合照，碎片在青銅鏡前",
+   "shard": {
+    "id": "shard03",
+    "placement": "秘密房（潛水）"
+   },
+   "doors": [
+    {
+     "to": "canal",
+     "side": "東",
+     "via": "潛水"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "sluice",
+   "label": "水門閘室〔祝福〕",
+   "name": "水門閘室",
+   "type": "combat",
+   "x": 14,
+   "y": 64,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "機關戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "機關戰（強度 3）：第 1 波 enemy01（衝撞）×3＋enemy03（群體小型）×6；第 2 波 enemy06（重甲）×1。拉下閘把手讓北半邊水位降低、露出往拍賣場的路。掩體：閘門機房、纜繩捲盤。高低差：閘門走道 1.5 m；放水前北半邊是深水。出入口 2 個：南→淹水運河、東→漁市拍賣場。",
+   "bless": {
+    "pool": [
+     "bless02",
+     "bless07",
+     "bless06"
+    ],
+    "names": [
+     "夫諸・引潮堤",
+     "鯥・伏流",
+     "當康・拾穗"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "canal",
+     "side": "南"
+    },
+    {
+     "to": "market",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "roof",
+   "label": "半沉公寓屋頂",
+   "name": "半沉公寓屋頂",
+   "type": "combat",
+   "x": 82,
+   "y": 96,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      },
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：enemy05（飛行）×4＋enemy02（遠程吐息）×3。三棟屋頂之間 2～3 m 空隙要用閃避跨過（掉水回上一個屋頂）。掩體：水塔、空調外機、天線。高低差：三片屋頂差 1～2 m。出入口 3 個：西→貨櫃港・卸貨區、西→倒塌的漁會大樓、北→霓虹看板廊道。",
+   "doors": [
+    {
+     "to": "harbor",
+     "side": "西"
+    },
+    {
+     "to": "collapse",
+     "side": "西"
+    },
+    {
+     "to": "billboard",
+     "side": "北"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "billboard",
+   "label": "霓虹看板廊道〔祝福〕",
+   "name": "霓虹看板廊道",
+   "type": "gauntlet",
+   "x": 86,
+   "y": 58,
+   "w": 12,
+   "h": 28,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 3）：enemy08（輕型機甲）×2＋enemy03（群體小型）×6。enemy08 第一次出現，在對面大樓沿兩側瞄準線橫向開火，預警線橫跨廊道。掩體：倒下的霓虹看板 4 片（擋子彈，會被打碎）。高低差：中段下坡 1 m。出入口 2 個：南→半沉公寓屋頂、西→漁市拍賣場。",
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless05",
+     "bless01"
+    ],
+    "names": [
+     "耳鼠・尾帆借流",
+     "乘黃・接力躍",
+     "鹿蜀・踏歌"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "roof",
+     "side": "南"
+    },
+    {
+     "to": "market",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "collapse",
+   "label": "倒塌的漁會大樓",
+   "name": "倒塌的漁會大樓",
+   "type": "junction",
+   "x": 50,
+   "y": 100,
+   "w": 10,
+   "h": 10,
+   "purpose": "換路點：倒下的大樓斜跨運河，一端在水路、一端在屋頂",
+   "doors": [
+    {
+     "to": "canal",
+     "side": "西"
+    },
+    {
+     "to": "roof",
+     "side": "東"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "market",
+   "label": "漁市拍賣場",
+   "name": "漁市拍賣場",
+   "type": "combat",
+   "x": 44,
+   "y": 56,
+   "w": 24,
+   "h": 20,
+   "grants": "bridge",
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 3
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy06（重甲）×2＋enemy01（衝撞）×3；第 2 波 enemy05（飛行）×3＋enemy02（遠程吐息）×2。兩路匯合；打完在控制室放下通往燈塔的吊橋；吊掛漁網可打落網住敵人。掩體：拍賣台、冷凍櫃排、吊掛漁網。高低差：拍賣台 1 m。出入口 4 個：西→水門閘室、東→霓虹看板廊道、東→獵獸部隊回收船、北→燈塔下的船屋（需 bridge）。",
+   "doors": [
+    {
+     "to": "sluice",
+     "side": "西"
+    },
+    {
+     "to": "billboard",
+     "side": "東"
+    },
+    {
+     "to": "vault",
+     "side": "東"
+    },
+    {
+     "to": "boathouse",
+     "side": "北",
+     "lock": [
+      "bridge"
+     ],
+     "via": "吊橋"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "vault",
+   "label": "獵獸部隊回收船",
+   "name": "獵獸部隊回收船",
+   "type": "vault",
+   "x": 74,
+   "y": 40,
+   "w": 10,
+   "h": 8,
+   "purpose": "稀有獎勵與被沒收的獸核箱（劇情證據：聯邦在打撈獸核）",
+   "doors": [
+    {
+     "to": "market",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "boathouse",
+   "label": "燈塔下的船屋",
+   "name": "燈塔下的船屋",
+   "type": "rest",
+   "x": 50,
+   "y": 26,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：補給、存檔；看見海瀾在燈塔上被包圍，蠱雕叫聲越來越近",
+   "doors": [
+    {
+     "to": "market",
+     "side": "南",
+     "lock": [
+      "bridge"
+     ],
+     "via": "吊橋"
+    },
+    {
+     "to": "lighthouse",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "lighthouse",
+   "label": "燈塔〔菁英〕",
+   "name": "燈塔",
+   "type": "objective",
+   "x": 44,
+   "y": 0,
+   "w": 24,
+   "h": 22,
+   "fight": {
+    "role": "菁英戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "elite02",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 3）：第 1 波 elite02（蠱雕）×1＋enemy07（獵獸士兵）×4；第 2 波 enemy08（輕型機甲）×2。保護海瀾（有血條，倒下重來本房）；蠱雕高空索敵，會把躲在掩體後的隊員位置標記給 enemy08。掩體：燈塔基座、倒下的燈罩、繫船柱。高低差：燈塔外梯平台 2 m（海瀾所在）。出入口 1 個：南→燈塔下的船屋。",
+   "elite": "elite02",
+   "doors": [
+    {
+     "to": "boathouse",
+     "side": "南"
+    }
+   ],
+   "minutes": 2.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "harbor"
+  },
+  {
+   "a": "harbor",
+   "b": "canal"
+  },
+  {
+   "a": "harbor",
+   "b": "roof"
+  },
+  {
+   "a": "canal",
+   "b": "collapse"
+  },
+  {
+   "a": "roof",
+   "b": "collapse"
+  },
+  {
+   "a": "canal",
+   "b": "sluice"
+  },
+  {
+   "a": "roof",
+   "b": "billboard"
+  },
+  {
+   "a": "sluice",
+   "b": "market"
+  },
+  {
+   "a": "billboard",
+   "b": "market"
+  },
+  {
+   "a": "canal",
+   "b": "secret",
+   "via": "潛水"
+  },
+  {
+   "a": "market",
+   "b": "vault"
+  },
+  {
+   "a": "market",
+   "b": "boathouse",
+   "needs": [
+    "bridge"
+   ],
+   "via": "吊橋"
+  },
+  {
+   "a": "boathouse",
+   "b": "lighthouse"
+  }
+ ],
+ "summary": {
+  "rooms": 12,
+  "shard": "shard03 @ secret",
+  "blessings": [
+   "harbor: bless02/bless03/bless05",
+   "sluice: bless02/bless07/bless06",
+   "billboard: bless04/bless05/bless01"
+  ],
+  "elite": [
+   "elite02 @ lighthouse"
+  ],
+  "boss": [],
+  "minutesGoldenPath": 11.1,
+  "goldenPath": [
+   "start",
+   "harbor",
+   "canal",
+   "sluice",
+   "market",
+   "boathouse",
+   "lighthouse"
+  ]
+ }
+}

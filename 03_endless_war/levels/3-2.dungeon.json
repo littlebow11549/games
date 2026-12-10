@@ -1,0 +1,652 @@
+{
+ "stage": "3-2",
+ "format": "dungeon-v1",
+ "title": "雷神塔",
+ "zone": 3,
+ "order": 6,
+ "difficulty": 4,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "layout": {
+  "kind": "樓層展開圖：每層畫在自己的橫帶，實際世界座標是同一片 xz 範圍疊在 elev 高度",
+  "floors": [
+   {
+    "floor": 1,
+    "name": "一樓塔基",
+    "elev": 0,
+    "band": [
+     122,
+     156
+    ]
+   },
+   {
+    "floor": 2,
+    "name": "二樓",
+    "elev": 14,
+    "band": [
+     84,
+     112
+    ]
+   },
+   {
+    "floor": 3,
+    "name": "三樓工坊",
+    "elev": 28,
+    "band": [
+     54,
+     74
+    ]
+   },
+   {
+    "floor": 4,
+    "name": "塔頂",
+    "elev": 42,
+    "band": [
+     0,
+     44
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 6 關，難度 4／5，全作中點的悲劇。新機制：雷鼓（用沈霆的連鎖閃電同時點亮多面雷鼓開升降梯）、外環強風步道、伏擊。劇情：小隊登塔；在避雷針工坊遭嚴烈的先鋒伏擊；塔頂嚴烈的砲擊讓白芷重傷，沈霆化為夔；衛焰被迫與摯友對決；夔認出白芷，以身體擋下砲擊，墜入雷暴深淵。",
+  "location": "浮空城中央的雷神塔，戰鼓造型的同心圓塔身，一層比一層窄；外圈是暴露在雷暴中的風廊，內圈是古老的書庫與工坊。夔「其聲如雷」，塔是古人為鎮雷而建。",
+  "objective": "登上塔頂",
+  "structure": "垂直上升：四層，每層的上升方式不同——一樓用雷鼓啟動升降梯；二樓分外環風廊與內圈書庫兩條路往上；三樓打倒伏擊的菁英拿到升降梯權限；四樓是觀雷台與塔頂。和 2-2 下潛相反：越往上越亮、越吵、越危險。",
+  "guidance": "塔中央的雷鼓柱貫穿每一層，往上看得到上一層的光；每層升降梯口有雷鼓燈（亮起可走）。外環風廊看得到塔頂的雷雲旋渦越來越近。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "塔頂上，夔一足踏碎雷鼓祭壇，對倒下的白芷發出不像雷的低鳴；下一秒嚴烈的砲火射來，夔張開身體擋在她前面。",
+  "pacing": "教學（雷鼓）→ 雷鼓大廳（中）→ 書庫或風廊（中）→ 避雷針工坊伏擊（高）→ 觀雷台喘息（三人最後一次並肩的對話）→ 塔頂夔（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.2
+   },
+   {
+    "room": "drumhall",
+    "type": "combat",
+    "intensity": 0.5
+   },
+   {
+    "room": "archive",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "armory",
+    "type": "combat",
+    "intensity": 0.85
+   },
+   {
+    "room": "lookout",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "summit",
+    "type": "climax",
+    "intensity": 1
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "summit",
+ "landmarks": [
+  "貫穿各層的雷鼓柱",
+  "塔頂雷雲旋渦",
+  "升降梯口的雷鼓燈"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "塔基・登塔口",
+   "name": "塔基・登塔口",
+   "type": "start",
+   "floor": 1,
+   "x": 38,
+   "y": 146,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：一組小雷鼓示範用沈霆的連鎖閃電一次打中多面鼓；看見貫穿各層的雷鼓柱",
+   "doors": [
+    {
+     "to": "drumhall",
+     "side": "北"
+    },
+    {
+     "to": "barracks",
+     "side": "西",
+     "via": "側門"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "drumhall",
+   "label": "雷鼓大廳",
+   "name": "雷鼓大廳",
+   "type": "objective",
+   "floor": 1,
+   "x": 30,
+   "y": 122,
+   "w": 24,
+   "h": 20,
+   "grants": "lift1",
+   "fight": {
+    "role": "機關戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 4
+      },
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "機關戰（強度 3）：第 1 波 enemy07（獵獸士兵）×4＋enemy01（衝撞）×3；第 2 波 enemy05（飛行）×4。三面雷鼓分在三角，要在 4 秒內全部點亮（連鎖閃電一次跳三面最快，其他角色逐面打）。掩體：鼓座 3 座、石柱 4 根。高低差：中央升降台 0.5 m。出入口 4 個：南→塔基・登塔口、西→守塔兵營、上樓→外環風廊（需 lift1）、上樓→塔內書庫（需 lift1）。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "barracks",
+     "side": "西"
+    },
+    {
+     "to": "balcony",
+     "side": "上樓",
+     "lock": [
+      "lift1"
+     ],
+     "via": "外環升降梯"
+    },
+    {
+     "to": "archive",
+     "side": "上樓",
+     "lock": [
+      "lift1"
+     ],
+     "via": "內圈升降梯"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "barracks",
+   "label": "守塔兵營〔祝福〕",
+   "name": "守塔兵營",
+   "type": "combat",
+   "floor": 1,
+   "x": 0,
+   "y": 124,
+   "w": 20,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 4
+      },
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy07（獵獸士兵）×4＋enemy04（自爆）×2；第 2 波 enemy08（輕型機甲）×2。enemy08 在二樓迴廊狙擊。掩體：雙層床架、武器架。高低差：兵營二樓迴廊 1.5 m。出入口 2 個：東→雷鼓大廳、東→塔基・登塔口。",
+   "bless": {
+    "pool": [
+     "bless05",
+     "bless01",
+     "bless07"
+    ],
+    "names": [
+     "乘黃・接力躍",
+     "鹿蜀・踏歌",
+     "鯥・伏流"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "drumhall",
+     "side": "東"
+    },
+    {
+     "to": "start",
+     "side": "東",
+     "via": "側門"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "balcony",
+   "label": "外環風廊",
+   "name": "外環風廊",
+   "type": "gauntlet",
+   "floor": 2,
+   "x": 66,
+   "y": 84,
+   "w": 12,
+   "h": 28,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy05",
+       "n": 5
+      },
+      {
+       "id": "enemy07",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 3）：enemy05（飛行）×5＋enemy07（獵獸士兵）×2。強風往塔外推（風紋預警），雷擊打在護欄缺口（預警圈）。掩體：避雷柱 4 根（擋風但會引雷）。高低差：外側無護欄段 3 處（墜落回上一個平台）。出入口 4 個：下樓→雷鼓大廳（需 lift1）、西→塔內書庫、東→古鐘密室、上樓→避雷針工坊。",
+   "doors": [
+    {
+     "to": "drumhall",
+     "side": "下樓",
+     "lock": [
+      "lift1"
+     ],
+     "via": "外環升降梯"
+    },
+    {
+     "to": "archive",
+     "side": "西",
+     "via": "書庫窗"
+    },
+    {
+     "to": "secret",
+     "side": "東",
+     "via": "外牆縫"
+    },
+    {
+     "to": "armory",
+     "side": "上樓"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "archive",
+   "label": "塔內書庫〔祝福〕",
+   "name": "塔內書庫",
+   "type": "combat",
+   "floor": 2,
+   "x": 26,
+   "y": 88,
+   "w": 22,
+   "h": 20,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy06（重甲）×2＋enemy03（群體小型）×6；第 2 波 enemy02（遠程吐息）×3。書架隔出走道，enemy02 站在書架頂；書架可推倒擋路。掩體：書架 6 排、閱覽台。高低差：書架頂 2 m、閱覽台 0.8 m。出入口 3 個：下樓→雷鼓大廳（需 lift1）、東→外環風廊、上樓→避雷針工坊。",
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless07",
+     "bless06"
+    ],
+    "names": [
+     "耳鼠・尾帆借流",
+     "鯥・伏流",
+     "當康・拾穗"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "drumhall",
+     "side": "下樓",
+     "lock": [
+      "lift1"
+     ],
+     "via": "內圈升降梯"
+    },
+    {
+     "to": "balcony",
+     "side": "東",
+     "via": "書庫窗"
+    },
+    {
+     "to": "armory",
+     "side": "上樓"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "secret",
+   "label": "古鐘密室〔碎片〕",
+   "name": "古鐘密室",
+   "type": "secret",
+   "floor": 2,
+   "x": 88,
+   "y": 88,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 6：密室掛著一口與鏡淵古鐘同紋樣的小青銅鐘（伏筆）",
+   "encounter": "高風險：從外牆縫進入，在強風中沿 1 m 寬牆簷撐過 enemy05×3 俯衝",
+   "shard": {
+    "id": "shard06",
+    "placement": "高風險挑戰房"
+   },
+   "doors": [
+    {
+     "to": "balcony",
+     "side": "西",
+     "via": "外牆縫"
+    }
+   ],
+   "minutes": 0.6
+  },
+  {
+   "id": "armory",
+   "label": "避雷針工坊〔菁英〕",
+   "name": "避雷針工坊",
+   "type": "combat",
+   "floor": 3,
+   "x": 36,
+   "y": 54,
+   "w": 22,
+   "h": 20,
+   "grants": "lift2",
+   "fight": {
+    "role": "伏擊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "elite01",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "伏擊（強度 4）：第 1 波 elite01（駮）×1＋enemy07（獵獸士兵）×4；第 2 波 enemy08（輕型機甲）×2。進門後門關上，嚴烈的先鋒從兩側出現；駮沿直線衝刺撞開隊形，衝過的路線留下破線，後排敵人沿線跟衝。掩體：避雷針模具、鍛造台（駮會撞碎）。高低差：北側吊台 1.5 m。出入口 4 個：下樓→外環風廊、下樓→塔內書庫、西→聯邦雷核庫、上樓→觀雷台（需 lift2）。",
+   "elite": "elite01",
+   "doors": [
+    {
+     "to": "balcony",
+     "side": "下樓"
+    },
+    {
+     "to": "archive",
+     "side": "下樓"
+    },
+    {
+     "to": "vault",
+     "side": "西"
+    },
+    {
+     "to": "lookout",
+     "side": "上樓",
+     "lock": [
+      "lift2"
+     ],
+     "via": "頂層升降梯"
+    }
+   ],
+   "minutes": 2.5
+  },
+  {
+   "id": "vault",
+   "label": "聯邦雷核庫",
+   "name": "聯邦雷核庫",
+   "type": "vault",
+   "floor": 3,
+   "x": 4,
+   "y": 58,
+   "w": 10,
+   "h": 8,
+   "purpose": "稀有貨幣、強化，以及聯邦監看沈霆失控度的紀錄（劇情）",
+   "doors": [
+    {
+     "to": "armory",
+     "side": "東"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "lookout",
+   "label": "觀雷台",
+   "name": "觀雷台",
+   "type": "rest",
+   "floor": 4,
+   "x": 42,
+   "y": 34,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：存檔、補給；三人最後一次並肩的對話；頭上就是雷雲旋渦",
+   "doors": [
+    {
+     "to": "armory",
+     "side": "下樓",
+     "lock": [
+      "lift2"
+     ],
+     "via": "頂層升降梯"
+    },
+    {
+     "to": "summit",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "summit",
+   "label": "塔頂・雷鼓祭壇",
+   "name": "塔頂・雷鼓祭壇",
+   "type": "boss",
+   "floor": 4,
+   "x": 34,
+   "y": 0,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "首領戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "beast03",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "首領戰（強度 4）：beast03（夔）×1。夔副本縮小版約 8 m（一足跳躍、落地雷擊、咆哮聲波）；白芷重傷倒在祭壇北側（NPC），夔的攻擊會避開她。掩體：避雷柱 6 根（夔會折斷）。高低差：外緣墜落邊、中央雷鼓祭壇 1 m。出入口 1 個：南→觀雷台。",
+   "boss": {
+    "id": "beast03",
+    "scale_m": 8
+   },
+   "doors": [
+    {
+     "to": "lookout",
+     "side": "南"
+    }
+   ],
+   "minutes": 3.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "drumhall"
+  },
+  {
+   "a": "drumhall",
+   "b": "barracks"
+  },
+  {
+   "a": "barracks",
+   "b": "start",
+   "via": "側門"
+  },
+  {
+   "a": "drumhall",
+   "b": "balcony",
+   "needs": [
+    "lift1"
+   ],
+   "via": "外環升降梯"
+  },
+  {
+   "a": "drumhall",
+   "b": "archive",
+   "needs": [
+    "lift1"
+   ],
+   "via": "內圈升降梯"
+  },
+  {
+   "a": "balcony",
+   "b": "archive",
+   "via": "書庫窗"
+  },
+  {
+   "a": "balcony",
+   "b": "secret",
+   "via": "外牆縫"
+  },
+  {
+   "a": "balcony",
+   "b": "armory"
+  },
+  {
+   "a": "archive",
+   "b": "armory"
+  },
+  {
+   "a": "armory",
+   "b": "vault"
+  },
+  {
+   "a": "armory",
+   "b": "lookout",
+   "needs": [
+    "lift2"
+   ],
+   "via": "頂層升降梯"
+  },
+  {
+   "a": "lookout",
+   "b": "summit"
+  }
+ ],
+ "summary": {
+  "rooms": 10,
+  "shard": "shard06 @ secret",
+  "blessings": [
+   "barracks: bless05/bless01/bless07",
+   "archive: bless04/bless07/bless06"
+  ],
+  "elite": [
+   "elite01 @ armory"
+  ],
+  "boss": [
+   "beast03 @ summit"
+  ],
+  "minutesGoldenPath": 11.6,
+  "goldenPath": [
+   "start",
+   "drumhall",
+   "archive",
+   "armory",
+   "lookout",
+   "summit"
+  ]
+ }
+}

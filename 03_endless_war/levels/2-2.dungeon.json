@@ -1,0 +1,727 @@
+{
+ "stage": "2-2",
+ "format": "dungeon-v1",
+ "title": "深海神殿",
+ "zone": 2,
+ "order": 4,
+ "difficulty": 3,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "layout": {
+  "kind": "樓層展開圖：每層畫在自己的橫帶，實際世界座標是同一片 xz 範圍疊在 elev 高度",
+  "floors": [
+   {
+    "floor": 0,
+    "name": "水面層",
+    "elev": 0,
+    "band": [
+     0,
+     30
+    ]
+   },
+   {
+    "floor": -1,
+    "name": "潮汐層",
+    "elev": -12,
+    "band": [
+     44,
+     80
+    ]
+   },
+   {
+    "floor": -2,
+    "name": "沉村層",
+    "elev": -24,
+    "band": [
+     92,
+     110
+    ]
+   },
+   {
+    "floor": -3,
+    "name": "井底",
+    "elev": -36,
+    "band": [
+     124,
+     166
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 4 關，難度 3／5，第二隻巨獸。新機制：水位（敲潮汐鐘、開排水井讓水位下降，打開更深的路）、單向下潛（跳下豎井前先從井口看到下層）、水下突襲。劇情：海瀾帶路潛入古神殿；通訊塔殘骸揭露聯邦用鳴蛇的消音幕截斷漁村求救；沉村層是凝成青銅與珊瑚的漁村街道；相柳的九個頭是全村的人，喚醒時第一次確定巨獸是人，小隊與聯邦決裂。",
+  "location": "漁村外海沉沒的古神殿：覆滿青銅紋與珊瑚的螺旋大門，內部一層層往下，越深越暗、水越多。相柳把整個漁村拖進神殿底部，房子和人一起凝結在神殿牆上。",
+  "objective": "下潛到神殿底部的九首之井",
+  "structure": "垂直下潛：四層（水面層、潮汐層、沉村層、井底），每往下一層要讓水位下降一次（潮汐鐘、排水井）；下層用單向豎井進入。和 3-2 登塔相反：這關的門是水，不是升降梯。",
+  "guidance": "光往下走：水面光束從神殿頂的裂口照下，越往下越暗，只剩獸核的丹紅與青銅鏽綠光。潮汐鐘每 10 秒響一次，從前庭聽得到方向。豎井旁有海瀾的手勢與上升氣泡。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "沉村層的水退去後露出整條漁村街道，路燈還亮著、桌上還擺著碗；海瀾停下腳步叫出鄰居的名字。",
+  "pacing": "教學（水流、換氣）→ 前庭中戰 → 潮汐大廳守點（水位下降）→ 跳下豎井 → 沉村（情緒段，戰鬥中等）→ 排水井守點（高）→ 氣泡祭壇喘息 → 相柳高潮。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.15
+   },
+   {
+    "room": "atrium",
+    "type": "combat",
+    "intensity": 0.4
+   },
+   {
+    "room": "tidehall",
+    "type": "combat",
+    "intensity": 0.65
+   },
+   {
+    "room": "village",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "drain",
+    "type": "combat",
+    "intensity": 0.75
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.15
+   },
+   {
+    "room": "boss",
+    "type": "climax",
+    "intensity": 1
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "boss",
+ "landmarks": [
+  "神殿頂裂口的水面光束",
+  "潮汐鐘聲",
+  "九首之井的丹紅光（從祭壇往下看）"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "神殿入口・螺旋大門",
+   "name": "神殿入口・螺旋大門",
+   "type": "start",
+   "floor": 0,
+   "x": 38,
+   "y": 0,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：入口水流會推動角色（看水面流線）；氣泡點補換氣；海瀾打開螺旋青銅門",
+   "doors": [
+    {
+     "to": "atrium",
+     "side": "南"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "atrium",
+   "label": "珊瑚前庭",
+   "name": "珊瑚前庭",
+   "type": "combat",
+   "floor": 0,
+   "x": 30,
+   "y": 14,
+   "w": 20,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 8
+      }
+     ],
+     [
+      {
+       "id": "enemy02",
+       "n": 2
+      },
+      {
+       "id": "enemy05",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：第 1 波 enemy03（群體小型）×8；第 2 波 enemy02（遠程吐息）×2＋enemy05（飛行）×2。enemy03 從水池冒出（起泡預警）。掩體：珊瑚柱 5 根、倒下的石像。高低差：中央水池低 0.8 m（淺水減速）。出入口 4 個：北→神殿入口・螺旋大門、下樓→潮汐大廳、下樓→通訊塔殘骸、下樓→珊瑚溫室。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "北"
+    },
+    {
+     "to": "tidehall",
+     "side": "下樓",
+     "via": "主階梯"
+    },
+    {
+     "to": "eliteroom",
+     "side": "下樓",
+     "via": "外側棧道"
+    },
+    {
+     "to": "coral",
+     "side": "下樓"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "coral",
+   "label": "珊瑚溫室〔祝福〕",
+   "name": "珊瑚溫室",
+   "type": "combat",
+   "floor": -1,
+   "x": 0,
+   "y": 46,
+   "w": 18,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：第 1 波 enemy01（衝撞）×3＋enemy03（群體小型）×6；第 2 波 enemy06（重甲）×1。發光珊瑚被打碎時噴毒霧（先預警）。掩體：珊瑚叢、玻璃溫室骨架。高低差：溫室中央高台 1 m。出入口 2 個：東→潮汐大廳、上樓→珊瑚前庭。",
+   "bless": {
+    "pool": [
+     "bless03",
+     "bless02",
+     "bless08"
+    ],
+    "names": [
+     "精衛・銜石歸點",
+     "夫諸・引潮堤",
+     "鸞鳥・五羽和音"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "tidehall",
+     "side": "東"
+    },
+    {
+     "to": "atrium",
+     "side": "上樓"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "tidehall",
+   "label": "潮汐大廳",
+   "name": "潮汐大廳",
+   "type": "objective",
+   "floor": -1,
+   "x": 28,
+   "y": 44,
+   "w": 24,
+   "h": 24,
+   "grants": "tide1",
+   "fight": {
+    "role": "守點",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 8
+      }
+     ],
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy05",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 3）：第 1 波 enemy03（群體小型）×8；第 2 波 enemy01（衝撞）×3＋enemy05（飛行）×3；第 3 波 enemy06（重甲）×2＋enemy02（遠程吐息）×2。敲響中央潮汐鐘三次（站在鐘下 3 秒），每敲一次水位降一段、露出一圈新地面並放出一波敵人；第三次後中央豎井打開。掩體：鐘樓柱 4 根、倒下的供桌。高低差：水位每降一段多一圈台階（共三圈）。出入口 5 個：上樓→珊瑚前庭、東→通訊塔殘骸、西→珊瑚溫室、南→供品庫（需 tide1）、下樓→沉沒的漁村街（需 tide1）（單向只出）。",
+   "doors": [
+    {
+     "to": "atrium",
+     "side": "上樓",
+     "via": "主階梯"
+    },
+    {
+     "to": "eliteroom",
+     "side": "東"
+    },
+    {
+     "to": "coral",
+     "side": "西"
+    },
+    {
+     "to": "vault",
+     "side": "南",
+     "lock": [
+      "tide1"
+     ]
+    },
+    {
+     "to": "village",
+     "side": "下樓",
+     "lock": [
+      "tide1"
+     ],
+     "oneWay": "只出",
+     "via": "中央豎井（單向下潛）"
+    }
+   ],
+   "minutes": 2.5
+  },
+  {
+   "id": "eliteroom",
+   "label": "通訊塔殘骸〔菁英〕",
+   "name": "通訊塔殘骸",
+   "type": "combat",
+   "floor": -1,
+   "x": 62,
+   "y": 46,
+   "w": 18,
+   "h": 18,
+   "fight": {
+    "role": "菁英戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "elite03",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 3）：第 1 波 elite03（鳴蛇）×1＋enemy07（獵獸士兵）×3；第 2 波 enemy08（輕型機甲）×1。鳴蛇在兩個掩體間架靜音幕，穿過的隊員短暫不能放技能；打壞通訊機櫃就少一道幕；房內紀錄揭露聯邦截斷漁村求救。掩體：通訊機櫃 4 座（靜音幕架設點）。高低差：天線基座 1.5 m。出入口 3 個：上樓→珊瑚前庭、西→潮汐大廳、下樓→沉沒的漁村街（需 tide1）。",
+   "elite": "elite03",
+   "doors": [
+    {
+     "to": "atrium",
+     "side": "上樓",
+     "via": "外側棧道"
+    },
+    {
+     "to": "tidehall",
+     "side": "西"
+    },
+    {
+     "to": "village",
+     "side": "下樓",
+     "lock": [
+      "tide1"
+     ],
+     "via": "維修梯"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "vault",
+   "label": "供品庫",
+   "name": "供品庫",
+   "type": "vault",
+   "floor": -1,
+   "x": 32,
+   "y": 72,
+   "w": 10,
+   "h": 8,
+   "purpose": "水位降低後露出：稀有貨幣與強化；牆上的漁村供品名冊（劇情）",
+   "doors": [
+    {
+     "to": "tidehall",
+     "side": "北",
+     "lock": [
+      "tide1"
+     ]
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "village",
+   "label": "沉沒的漁村街",
+   "name": "沉沒的漁村街",
+   "type": "combat",
+   "floor": -2,
+   "x": 28,
+   "y": 92,
+   "w": 22,
+   "h": 18,
+   "fight": {
+    "role": "伏擊",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 10
+      },
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "伏擊（強度 2）：enemy03（群體小型）×10＋enemy02（遠程吐息）×3。一開始沒有敵人，海瀾叫出鄰居名字；走到街中央敵人從屋裡湧出，牠們不攻擊海瀾（伏筆）。掩體：凝成青銅的房屋、路燈、漁網架。高低差：街道兩側台階 0.6 m。出入口 4 個：上樓→潮汐大廳（需 tide1）（單向只進）、上樓→通訊塔殘骸（需 tide1）、東→排水井、西→潛水鐘。",
+   "doors": [
+    {
+     "to": "tidehall",
+     "side": "上樓",
+     "lock": [
+      "tide1"
+     ],
+     "oneWay": "只進",
+     "via": "中央豎井（單向下潛）"
+    },
+    {
+     "to": "eliteroom",
+     "side": "上樓",
+     "lock": [
+      "tide1"
+     ],
+     "via": "維修梯"
+    },
+    {
+     "to": "drain",
+     "side": "東"
+    },
+    {
+     "to": "secret",
+     "side": "西"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "secret",
+   "label": "潛水鐘〔碎片〕",
+   "name": "潛水鐘",
+   "type": "secret",
+   "floor": -2,
+   "x": 4,
+   "y": 96,
+   "w": 12,
+   "h": 10,
+   "purpose": "世界碎片 4（高風險挑戰房）",
+   "encounter": "高風險挑戰：20 秒換氣內清掉 enemy03×6 並拿到碎片，沿途有氣泡點；失敗被推回入口（不扣命）",
+   "shard": {
+    "id": "shard04",
+    "placement": "高風險挑戰房"
+   },
+   "doors": [
+    {
+     "to": "village",
+     "side": "東"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "drain",
+   "label": "排水井〔祝福〕",
+   "name": "排水井",
+   "type": "objective",
+   "floor": -2,
+   "x": 60,
+   "y": 92,
+   "w": 18,
+   "h": 18,
+   "grants": "tide2",
+   "fight": {
+    "role": "守點",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      },
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 3）：第 1 波 enemy06（重甲）×2＋enemy01（衝撞）×3；第 2 波 enemy05（飛行）×4＋enemy04（自爆）×2。開排水閥後守 40 秒等水排乾；中途井口漩渦把人往中央拉（水面旋紋預警）。掩體：排水機 2 座、井欄。高低差：中央井口低 1.5 m（漩渦）。出入口 2 個：西→沉沒的漁村街、下樓→氣泡祭壇（需 tide2）。",
+   "bless": {
+    "pool": [
+     "bless07",
+     "bless02",
+     "bless01"
+    ],
+    "names": [
+     "鯥・伏流",
+     "夫諸・引潮堤",
+     "鹿蜀・踏歌"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "village",
+     "side": "西"
+    },
+    {
+     "to": "rest",
+     "side": "下樓",
+     "lock": [
+      "tide2"
+     ]
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "rest",
+   "label": "氣泡祭壇",
+   "name": "氣泡祭壇",
+   "type": "rest",
+   "floor": -3,
+   "x": 62,
+   "y": 124,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：神殿底部唯一的空氣層，存檔與補給；海瀾說起漁村；從祭壇邊往下看到九個井口",
+   "doors": [
+    {
+     "to": "drain",
+     "side": "上樓",
+     "lock": [
+      "tide2"
+     ]
+    },
+    {
+     "to": "boss",
+     "side": "南"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "boss",
+   "label": "九首之井",
+   "name": "九首之井",
+   "type": "boss",
+   "floor": -3,
+   "x": 38,
+   "y": 138,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "首領戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "beast02",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "首領戰（強度 4）：beast02（相柳）×1。相柳副本縮小版約 9 m 長，九個頭從九個井口輪流探出；所到之處成澤：毒沼地面先預警再擴散。掩體：青銅柱 9 根（頭會繞柱攻擊）。高低差：中央蛇身盤據的井口低 1 m。出入口 1 個：北→氣泡祭壇。",
+   "boss": {
+    "id": "beast02",
+    "scale_m": 9
+   },
+   "doors": [
+    {
+     "to": "rest",
+     "side": "北"
+    }
+   ],
+   "minutes": 3.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "atrium"
+  },
+  {
+   "a": "atrium",
+   "b": "tidehall",
+   "via": "主階梯"
+  },
+  {
+   "a": "atrium",
+   "b": "eliteroom",
+   "via": "外側棧道"
+  },
+  {
+   "a": "tidehall",
+   "b": "eliteroom"
+  },
+  {
+   "a": "tidehall",
+   "b": "coral"
+  },
+  {
+   "a": "coral",
+   "b": "atrium"
+  },
+  {
+   "a": "tidehall",
+   "b": "vault",
+   "needs": [
+    "tide1"
+   ]
+  },
+  {
+   "a": "tidehall",
+   "b": "village",
+   "needs": [
+    "tide1"
+   ],
+   "oneWay": true,
+   "via": "中央豎井（單向下潛）"
+  },
+  {
+   "a": "eliteroom",
+   "b": "village",
+   "needs": [
+    "tide1"
+   ],
+   "via": "維修梯"
+  },
+  {
+   "a": "village",
+   "b": "drain"
+  },
+  {
+   "a": "village",
+   "b": "secret"
+  },
+  {
+   "a": "drain",
+   "b": "rest",
+   "needs": [
+    "tide2"
+   ]
+  },
+  {
+   "a": "rest",
+   "b": "boss"
+  }
+ ],
+ "summary": {
+  "rooms": 11,
+  "shard": "shard04 @ secret",
+  "blessings": [
+   "coral: bless03/bless02/bless08",
+   "drain: bless07/bless02/bless01"
+  ],
+  "elite": [
+   "elite03 @ eliteroom"
+  ],
+  "boss": [
+   "beast02 @ boss"
+  ],
+  "minutesGoldenPath": 13.2,
+  "goldenPath": [
+   "start",
+   "atrium",
+   "tidehall",
+   "village",
+   "drain",
+   "rest",
+   "boss"
+  ]
+ }
+}

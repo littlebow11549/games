@@ -1,0 +1,651 @@
+{
+ "stage": "5-2",
+ "format": "dungeon-v1",
+ "title": "天地之間",
+ "zone": 5,
+ "order": 10,
+ "difficulty": 5,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 10 關（主線最終關），難度 5／5，多階段首領燭龍。新機制：轉環（轉動外環讓橋對齊中環）、沈霆歸隊（中段後可選沈霆，他的雷橋接上內環）。劇情：白崇與燭龍融合完成；月璃準備獻祭；白芷的淨化與月璃最後的奇蹟把沈霆從獸核中喚回；全員把力量交給月璃，不讓她一個人犧牲。",
+  "location": "山海核上方的天地之間：反應爐的三道同心環浮在雲海上，中央是燭龍盤繞的山海核。環與環之間的橋隨環轉動，只有對齊時能過。",
+  "objective": "喚回沈霆，擊敗燭龍",
+  "structure": "同心環向心加多階段首領（PLAN 原提案是「樞紐加多階段首領」；調整理由：1-1 已是放射樞紐，最終關改成一圈一圈往中心收，每一步都更接近山海核）：外環三房，在北方轉環機房轉動外環讓橋對齊中環；在中環共鳴台喚回沈霆，他的雷橋才接得上內環；內環是最後的休息平台，中心是燭龍。",
+  "guidance": "山海核在每個房間都看得到，而且一圈比一圈大。橋的對齊燈：整條橋亮起才能過。共鳴台上沈霆的獸核在跳動，從外環就看得到那一點電光。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "共鳴台上，白芷的狐火與月璃的光羽一起灌進獸核，雷光炸開，沈霆站起來說「我回來了」；接著玩家第一次可以把沈霆換上場。",
+  "pacing": "教學（轉環）→ 外環中戰 → 轉環機房守點（中高）→ 共鳴台喚回（高）→ 獸魂碑林（沈霆歸隊的爽快戰，中）→ 內環喘息 → 燭龍三階段（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.25
+   },
+   {
+    "room": "outerE",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "outerN",
+    "type": "combat",
+    "intensity": 0.65
+   },
+   {
+    "room": "midE",
+    "type": "combat",
+    "intensity": 0.85
+   },
+   {
+    "room": "midS",
+    "type": "combat",
+    "intensity": 0.6
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "boss",
+    "type": "climax",
+    "intensity": 1
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "boss",
+ "landmarks": [
+  "中央山海核與燭龍（越走越大）",
+  "橋的對齊燈",
+  "共鳴台上沈霆獸核的電光"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "天梯終點",
+   "name": "天梯終點",
+   "type": "start",
+   "x": 98,
+   "y": 150,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：一座小轉橋示範「橋燈全亮才能過」；第一次看到中央的燭龍與山海核",
+   "doors": [
+    {
+     "to": "outerE",
+     "side": "東"
+    },
+    {
+     "to": "outerW",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "outerW",
+   "label": "外環・祭壇殘骸",
+   "name": "外環・祭壇殘骸",
+   "type": "combat",
+   "x": 14,
+   "y": 70,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy06",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 4）：第 1 波 enemy10（核心守衛）×2＋enemy06（重甲）×2；第 2 波 enemy05（飛行）×4。外緣是墜落邊。掩體：殘破祭壇、青銅柱。高低差：外緣墜落邊。出入口 4 個：東→天梯終點、東→外環・轉環機房、東→中環・燭影迴廊（需 ring1）、北→倒懸的城市。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "東"
+    },
+    {
+     "to": "outerN",
+     "side": "東"
+    },
+    {
+     "to": "midW",
+     "side": "東",
+     "lock": [
+      "ring1"
+     ],
+     "via": "轉橋"
+    },
+    {
+     "to": "secret",
+     "side": "北"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "outerE",
+   "label": "外環・崩落軌道",
+   "name": "外環・崩落軌道",
+   "type": "combat",
+   "x": 174,
+   "y": 70,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy09",
+       "n": 2
+      },
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 4）：第 1 波 enemy09（獵獸精英）×2＋enemy04（自爆）×3；第 2 波 enemy08（輕型機甲）×2。斷掉的單軌車廂掛在環邊，可推下去砸敵。掩體：車廂、軌道柱。高低差：軌道比環面高 1 m。出入口 4 個：西→天梯終點、西→外環・轉環機房、西→中環・共鳴台（需 ring1）、北→最後的寶庫。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "西"
+    },
+    {
+     "to": "outerN",
+     "side": "西"
+    },
+    {
+     "to": "midE",
+     "side": "西",
+     "lock": [
+      "ring1"
+     ],
+     "via": "轉橋"
+    },
+    {
+     "to": "vault",
+     "side": "北"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "outerN",
+   "label": "外環・轉環機房〔祝福〕",
+   "name": "外環・轉環機房",
+   "type": "objective",
+   "x": 92,
+   "y": 0,
+   "w": 24,
+   "h": 20,
+   "grants": "ring1",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 5
+      },
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy09",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy10（核心守衛）×3；第 2 波 enemy05（飛行）×5＋enemy02（遠程吐息）×3；第 3 波 enemy06（重甲）×2＋enemy09（獵獸精英）×1。推動轉環絞盤（站在絞盤圈內 20 秒，離開會倒轉）。掩體：絞盤座、齒輪。高低差：中央齒輪台 1 m。出入口 2 個：西→外環・祭壇殘骸、東→外環・崩落軌道。",
+   "bless": {
+    "pool": [
+     "bless01",
+     "bless03",
+     "bless07"
+    ],
+    "names": [
+     "鹿蜀・踏歌",
+     "精衛・銜石歸點",
+     "鯥・伏流"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "outerW",
+     "side": "西"
+    },
+    {
+     "to": "outerE",
+     "side": "東"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "midW",
+   "label": "中環・燭影迴廊",
+   "name": "中環・燭影迴廊",
+   "type": "gauntlet",
+   "x": 50,
+   "y": 66,
+   "w": 12,
+   "h": 28,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 2
+      },
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 4）：enemy10（核心守衛）×2＋enemy05（飛行）×4。燭龍的眼光沿迴廊掃過（地面光帶預警），照到定身 1 秒。掩體：迴廊柱 6 根（擋眼光）。高低差：無。出入口 2 個：西→外環・祭壇殘骸（需 ring1）、南→中環・獸魂碑林。",
+   "doors": [
+    {
+     "to": "outerW",
+     "side": "西",
+     "lock": [
+      "ring1"
+     ],
+     "via": "轉橋"
+    },
+    {
+     "to": "midS",
+     "side": "南"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "midE",
+   "label": "中環・共鳴台",
+   "name": "中環・共鳴台",
+   "type": "objective",
+   "x": 144,
+   "y": 66,
+   "w": 20,
+   "h": 20,
+   "grants": "shenting",
+   "fight": {
+    "role": "守點",
+    "tier": 5,
+    "waves": [
+     [
+      {
+       "id": "enemy10",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy09",
+       "n": 2
+      },
+      {
+       "id": "enemy05",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 3
+      },
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 5）：第 1 波 enemy10（核心守衛）×4；第 2 波 enemy09（獵獸精英）×2＋enemy05（飛行）×3；第 3 波 enemy05（飛行）×3＋enemy04（自爆）×3。白芷與月璃在台中央喚回沈霆（90 秒，兩人有血條）；燭龍的分身頭（非本體）從雲海探出攻擊台面。掩體：共鳴台四根青銅柱。高低差：台中央 1 m。出入口 2 個：東→外環・崩落軌道（需 ring1）、南→中環・獸魂碑林。",
+   "doors": [
+    {
+     "to": "outerE",
+     "side": "東",
+     "lock": [
+      "ring1"
+     ],
+     "via": "轉橋"
+    },
+    {
+     "to": "midS",
+     "side": "南"
+    }
+   ],
+   "minutes": 2.8
+  },
+  {
+   "id": "midS",
+   "label": "中環・獸魂碑林〔祝福〕",
+   "name": "中環・獸魂碑林",
+   "type": "combat",
+   "x": 92,
+   "y": 120,
+   "w": 24,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 6
+      },
+      {
+       "id": "enemy04",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 4）：第 1 波 enemy07（獵獸士兵）×6＋enemy04（自爆）×4；第 2 波 enemy06（重甲）×2。沈霆歸隊後第一戰（試新角色），數量多但血少；已喚醒的獸魂碑（朱厭、相柳、狍鴞）亮起，經過時補共鳴值。掩體：獸魂碑 5 座。高低差：碑台 0.8 m。出入口 3 個：北→中環・燭影迴廊、北→中環・共鳴台、北→內環・休息平台（需 shenting）。",
+   "bless": {
+    "pool": [
+     "bless08",
+     "bless02",
+     "bless04"
+    ],
+    "names": [
+     "鸞鳥・五羽和音",
+     "夫諸・引潮堤",
+     "耳鼠・尾帆借流"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "midW",
+     "side": "北"
+    },
+    {
+     "to": "midE",
+     "side": "北"
+    },
+    {
+     "to": "rest",
+     "side": "北",
+     "lock": [
+      "shenting"
+     ],
+     "via": "沈霆的雷橋"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "secret",
+   "label": "倒懸的城市〔碎片〕",
+   "name": "倒懸的城市",
+   "type": "secret",
+   "x": 0,
+   "y": 50,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 10（高風險挑戰房）",
+   "encounter": "高風險挑戰：外環斷崖倒掛著一塊城市碎片，重力方向不斷翻轉（地面箭頭預警），enemy05×4 干擾",
+   "shard": {
+    "id": "shard10",
+    "placement": "高風險挑戰房"
+   },
+   "doors": [
+    {
+     "to": "outerW",
+     "side": "南"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "vault",
+   "label": "最後的寶庫",
+   "name": "最後的寶庫",
+   "type": "vault",
+   "x": 200,
+   "y": 50,
+   "w": 10,
+   "h": 8,
+   "purpose": "稀有貨幣、強化；門上刻著與訓練所院長辦公室相同的鏡紋（隱藏章伏筆）",
+   "doors": [
+    {
+     "to": "outerE",
+     "side": "南"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "rest",
+   "label": "內環・休息平台",
+   "name": "內環・休息平台",
+   "type": "rest",
+   "x": 98,
+   "y": 102,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：存檔、補給；6 人到齊的最後對話；月璃說她快想不起衛焰的名字",
+   "doors": [
+    {
+     "to": "midS",
+     "side": "南",
+     "lock": [
+      "shenting"
+     ],
+     "via": "沈霆的雷橋"
+    },
+    {
+     "to": "boss",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "boss",
+   "label": "山海核・燭龍",
+   "name": "山海核・燭龍",
+   "type": "boss",
+   "x": 90,
+   "y": 66,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "首領戰",
+    "tier": 5,
+    "waves": [
+     [
+      {
+       "id": "beast05",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "首領戰（強度 5）：beast05（燭龍）×1。燭龍副本縮小版約 10 m，盤繞山海核。三階段：一、白晝睜眼（火光光束掃射）；二、黑夜閉眼（只看得到獸核光、地面影溝）；三、白崇的意識浮現，晝夜每 8 秒交替，外圈環道開始轉動。掩體：山海核周圍導管 6 根（第三階段倒下）。高低差：中央山海核平台 2 m（不可上）；外圈環道會轉。出入口 1 個：南→內環・休息平台。",
+   "boss": {
+    "id": "beast05",
+    "scale_m": 10
+   },
+   "doors": [
+    {
+     "to": "rest",
+     "side": "南"
+    }
+   ],
+   "minutes": 4.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "outerE"
+  },
+  {
+   "a": "start",
+   "b": "outerW"
+  },
+  {
+   "a": "outerW",
+   "b": "outerN"
+  },
+  {
+   "a": "outerE",
+   "b": "outerN"
+  },
+  {
+   "a": "outerW",
+   "b": "midW",
+   "needs": [
+    "ring1"
+   ],
+   "via": "轉橋"
+  },
+  {
+   "a": "outerE",
+   "b": "midE",
+   "needs": [
+    "ring1"
+   ],
+   "via": "轉橋"
+  },
+  {
+   "a": "midW",
+   "b": "midS"
+  },
+  {
+   "a": "midS",
+   "b": "midE"
+  },
+  {
+   "a": "midS",
+   "b": "rest",
+   "needs": [
+    "shenting"
+   ],
+   "via": "沈霆的雷橋"
+  },
+  {
+   "a": "rest",
+   "b": "boss"
+  },
+  {
+   "a": "outerW",
+   "b": "secret"
+  },
+  {
+   "a": "outerE",
+   "b": "vault"
+  }
+ ],
+ "summary": {
+  "rooms": 11,
+  "shard": "shard10 @ secret",
+  "blessings": [
+   "outerN: bless01/bless03/bless07",
+   "midS: bless08/bless02/bless04"
+  ],
+  "elite": [],
+  "boss": [
+   "beast05 @ boss"
+  ],
+  "minutesGoldenPath": 14.7,
+  "goldenPath": [
+   "start",
+   "outerE",
+   "outerN",
+   "midE",
+   "midS",
+   "rest",
+   "boss"
+  ]
+ }
+}

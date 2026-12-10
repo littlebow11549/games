@@ -1,0 +1,714 @@
+{
+ "stage": "1-2",
+ "format": "dungeon-v1",
+ "title": "反應爐街區",
+ "zone": 1,
+ "order": 2,
+ "difficulty": 2,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 2 關，難度 2／5，第一隻巨獸。新機制：鑰匙與門（洩壓閥依序開路）、蒸汽噴口預警、第一次菁英。新敵人：enemy05 飛行、enemy07 獵獸士兵。劇情：朱厭在反應爐裡甦醒（見則大兵）；獵獸部隊封鎖街區，菁英天狗要就地撲殺回收獸核，衛焰堅持朱厭還是人；首領戰中月璃降臨，第一次喚醒。",
+  "location": "供應全城動力的反應爐街區：冷凝廠房、壓力槽與冷卻塔圍著中央反應爐。反應爐過熱，洩壓系統全開，街上是蒸汽與高溫管線；朱厭被封在反應爐中庭。",
+  "objective": "依序關閉兩道洩壓閥、從封鎖哨拿到令卡，打開反應爐中庭面對朱厭",
+  "structure": "鑰匙鏈：洩壓閥一 → 檢修管廊 → 洩壓閥二 → 冷卻塔 → 封鎖令卡 → 反應爐。每開一段就有一條單向捷徑（捲門、滑索）回主幹道或反應爐前，不走回頭路；主幹道是每一段都會回來的地方。",
+  "guidance": "北方反應爐圓頂一直看得到，蒸汽柱高度代表壓力：每關一道閥就矮一截。上鎖的門掛壓力燈（關閥後轉綠）。冷卻塔頂天狗的巡邏足光從主幹道就看得到。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "關掉第二道洩壓閥時，整條主幹道的蒸汽同時停下，街區突然安靜，接著反應爐裡傳來朱厭的咆哮，圓頂裂開一道縫。",
+  "pacing": "教學（蒸汽預警）→ 主幹道中戰 → 洩壓閥一守點 → 蒸汽管廊 → 洩壓閥二（加入飛行敵）→ 冷卻塔菁英戰（高）→ 反應爐前休息站（喘息、存檔）→ 朱厭（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.1
+   },
+   {
+    "room": "street",
+    "type": "combat",
+    "intensity": 0.35
+   },
+   {
+    "room": "westplant",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "pipes",
+    "type": "combat",
+    "intensity": 0.6
+   },
+   {
+    "room": "valve2",
+    "type": "combat",
+    "intensity": 0.7
+   },
+   {
+    "room": "cooling",
+    "type": "combat",
+    "intensity": 0.8
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "boss",
+    "type": "climax",
+    "intensity": 1
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "boss",
+ "landmarks": [
+  "反應爐圓頂與蒸汽柱（北）",
+  "冷卻塔頂的天狗足光（東北）",
+  "夜市霓虹拱門（西）"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "封鎖線檢查站",
+   "name": "封鎖線檢查站",
+   "type": "start",
+   "x": 52,
+   "y": 92,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：一排蒸汽噴口依序噴發，先亮白色壓力環再噴（教場地預警）；看見北方反應爐圓頂與天狗的封鎖告示",
+   "doors": [
+    {
+     "to": "street",
+     "side": "北"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "street",
+   "label": "反應爐大道",
+   "name": "反應爐大道",
+   "type": "hub",
+   "x": 46,
+   "y": 58,
+   "w": 24,
+   "h": 26,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy02",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：第 1 波 enemy01（衝撞）×3＋enemy03（群體小型）×6；第 2 波 enemy02（遠程吐息）×3＋enemy03（群體小型）×4。4 個定時蒸汽噴口可以用來燙敵；每段鑰匙開通後都會回到這裡。掩體：翻覆運輸車、高壓管線支架、路障。高低差：兩側人行道比車道高 0.6 m。出入口 6 個：南→封鎖線檢查站、西→廢棄夜市、西→冷凝廠房・洩壓閥一、東→檢修管廊（需 valve1）、北→壓力槽室・洩壓閥二（單向只進）、北→反應爐前休息站。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "market",
+     "side": "西"
+    },
+    {
+     "to": "westplant",
+     "side": "西"
+    },
+    {
+     "to": "pipes",
+     "side": "東",
+     "lock": [
+      "valve1"
+     ],
+     "via": "東捲門"
+    },
+    {
+     "to": "valve2",
+     "side": "北",
+     "oneWay": "只進",
+     "via": "捲門捷徑"
+    },
+    {
+     "to": "rest",
+     "side": "北",
+     "via": "北閘門"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "market",
+   "label": "廢棄夜市",
+   "name": "廢棄夜市",
+   "type": "combat",
+   "x": 20,
+   "y": 44,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 8
+      },
+      {
+       "id": "enemy02",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：enemy03（群體小型）×8＋enemy02（遠程吐息）×2。攤位間窄巷，地面濕滑（閃避距離 +10%）；北牆招牌後有青銅鏡反光。掩體：攤車 6 台、半亮的霓虹拱門。高低差：無，地面平。出入口 4 個：東→反應爐大道、南→冷凝廠房・洩壓閥一、西→天台溫室、北→停擺的鐘錶行。",
+   "doors": [
+    {
+     "to": "street",
+     "side": "東"
+    },
+    {
+     "to": "westplant",
+     "side": "南"
+    },
+    {
+     "to": "rooftop",
+     "side": "西"
+    },
+    {
+     "to": "secret",
+     "side": "北",
+     "via": "招牌後暗門"
+    }
+   ],
+   "minutes": 1.2
+  },
+  {
+   "id": "rooftop",
+   "label": "天台溫室〔祝福〕",
+   "name": "天台溫室",
+   "type": "combat",
+   "x": 0,
+   "y": 62,
+   "w": 14,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      },
+      {
+       "id": "enemy03",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 2）：enemy05（飛行）×4＋enemy03（群體小型）×4。enemy05 第一次出現：俯衝前在地面投下影子（預警）。掩體：溫室支架、植栽槽。高低差：溫室屋頂兩層差 1 m。出入口 2 個：東→廢棄夜市、東→冷凝廠房・洩壓閥一。",
+   "bless": {
+    "pool": [
+     "bless01",
+     "bless05",
+     "bless03"
+    ],
+    "names": [
+     "鹿蜀・踏歌",
+     "乘黃・接力躍",
+     "精衛・銜石歸點"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "market",
+     "side": "東"
+    },
+    {
+     "to": "westplant",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.2
+  },
+  {
+   "id": "westplant",
+   "label": "冷凝廠房・洩壓閥一",
+   "name": "冷凝廠房・洩壓閥一",
+   "type": "objective",
+   "x": 20,
+   "y": 80,
+   "w": 20,
+   "h": 18,
+   "grants": "valve1",
+   "fight": {
+    "role": "守點",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 2
+      },
+      {
+       "id": "enemy03",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy03",
+       "n": 4
+      },
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 2）：第 1 波 enemy01（衝撞）×2＋enemy03（群體小型）×4；第 2 波 enemy03（群體小型）×4＋enemy04（自爆）×2。轉動閥輪 3 段（每段 4 秒，受擊中斷）。掩體：冷凝槽 4 座、管線架。高低差：中央閥台 1 m，兩側樓梯。出入口 3 個：東→反應爐大道、北→廢棄夜市、西→天台溫室。",
+   "doors": [
+    {
+     "to": "street",
+     "side": "東"
+    },
+    {
+     "to": "market",
+     "side": "北"
+    },
+    {
+     "to": "rooftop",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "pipes",
+   "label": "檢修管廊",
+   "name": "檢修管廊",
+   "type": "gauntlet",
+   "x": 80,
+   "y": 56,
+   "w": 12,
+   "h": 28,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 2,
+    "waves": [
+     [
+      {
+       "id": "enemy02",
+       "n": 2
+      },
+      {
+       "id": "enemy03",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 2）：enemy02（遠程吐息）×2＋enemy03（群體小型）×4。兩側牆 6 個蒸汽噴口橫向噴發，預警線橫跨走廊；enemy02 守在中段高台。掩體：檢修箱 3 個（擋蒸汽）。高低差：中段高台 1.2 m。出入口 3 個：西→反應爐大道（需 valve1）、東→聯邦物資庫、北→壓力槽室・洩壓閥二。",
+   "doors": [
+    {
+     "to": "street",
+     "side": "西",
+     "lock": [
+      "valve1"
+     ],
+     "via": "東捲門"
+    },
+    {
+     "to": "vault",
+     "side": "東"
+    },
+    {
+     "to": "valve2",
+     "side": "北"
+    }
+   ],
+   "minutes": 1.2
+  },
+  {
+   "id": "vault",
+   "label": "聯邦物資庫",
+   "name": "聯邦物資庫",
+   "type": "vault",
+   "x": 98,
+   "y": 66,
+   "w": 10,
+   "h": 8,
+   "purpose": "穿過蒸汽長廊的獎勵：稀有貨幣與一件強化",
+   "doors": [
+    {
+     "to": "pipes",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "valve2",
+   "label": "壓力槽室・洩壓閥二〔祝福〕",
+   "name": "壓力槽室・洩壓閥二",
+   "type": "objective",
+   "x": 80,
+   "y": 30,
+   "w": 18,
+   "h": 18,
+   "grants": "valve2",
+   "fight": {
+    "role": "守點",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 3）：第 1 波 enemy01（衝撞）×3＋enemy03（群體小型）×6；第 2 波 enemy05（飛行）×4。拔出 3 根壓力棒（各在房間一角）；關閥後整條街的蒸汽停下（招牌時刻）。掩體：中央巨型壓力槽、管線。高低差：北側操作台 1.2 m。出入口 3 個：南→檢修管廊、南→反應爐大道（單向只出）、北→冷卻塔頂・封鎖哨（需 valve2）。",
+   "bless": {
+    "pool": [
+     "bless06",
+     "bless04",
+     "bless08"
+    ],
+    "names": [
+     "當康・拾穗",
+     "耳鼠・尾帆借流",
+     "鸞鳥・五羽和音"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "pipes",
+     "side": "南"
+    },
+    {
+     "to": "street",
+     "side": "南",
+     "oneWay": "只出",
+     "via": "捲門捷徑"
+    },
+    {
+     "to": "cooling",
+     "side": "北",
+     "lock": [
+      "valve2"
+     ]
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "cooling",
+   "label": "冷卻塔頂・封鎖哨〔菁英〕",
+   "name": "冷卻塔頂・封鎖哨",
+   "type": "combat",
+   "x": 80,
+   "y": 4,
+   "w": 18,
+   "h": 18,
+   "grants": "card",
+   "fight": {
+    "role": "菁英戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "elite08",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 3）：elite08（天狗）×1＋enemy07（獵獸士兵）×3。天狗沿塔頂外圈巡邏留下足光（逆行留痕），踩到會招來增援 enemy07；先打斷巡線再集火。劇情為考核式交手，打完交出封鎖令卡（細節由 ⑨ 定）。掩體：冷卻風扇罩 4 座、通訊天線。高低差：外圈步道比中央低 0.8 m。出入口 2 個：南→壓力槽室・洩壓閥二（需 valve2）、西→反應爐前休息站（單向只出）。",
+   "elite": "elite08",
+   "doors": [
+    {
+     "to": "valve2",
+     "side": "南",
+     "lock": [
+      "valve2"
+     ]
+    },
+    {
+     "to": "rest",
+     "side": "西",
+     "oneWay": "只出",
+     "via": "滑索"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "secret",
+   "label": "停擺的鐘錶行〔碎片〕",
+   "name": "停擺的鐘錶行",
+   "type": "secret",
+   "x": 22,
+   "y": 28,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 2：夜市招牌後的暗門，店裡所有時鐘倒著走",
+   "shard": {
+    "id": "shard02",
+    "placement": "秘密房（支線深處）"
+   },
+   "doors": [
+    {
+     "to": "market",
+     "side": "南",
+     "via": "招牌後暗門"
+    }
+   ],
+   "minutes": 0.4
+  },
+  {
+   "id": "rest",
+   "label": "反應爐前休息站",
+   "name": "反應爐前休息站",
+   "type": "rest",
+   "x": 52,
+   "y": 36,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：販賣機補給、存檔；看見反應爐中庭大門與門後朱厭的影子",
+   "doors": [
+    {
+     "to": "cooling",
+     "side": "東",
+     "oneWay": "只進",
+     "via": "滑索"
+    },
+    {
+     "to": "street",
+     "side": "南",
+     "via": "北閘門"
+    },
+    {
+     "to": "boss",
+     "side": "北",
+     "lock": [
+      "card"
+     ]
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "boss",
+   "label": "反應爐中庭",
+   "name": "反應爐中庭",
+   "type": "boss",
+   "x": 44,
+   "y": 0,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "首領戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "beast01",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "首領戰（強度 3）：beast01（朱厭）×1。朱厭副本縮小版約 7 m；周邊 6 個蒸汽口是場地危險；50% 時月璃降臨演出，之後進入喚醒。掩體：冷卻柱 4 根（朱厭會打斷，第二階段剩 2 根）。高低差：中央反應爐基座 1 m（朱厭跳躍落點）。出入口 1 個：南→反應爐前休息站（需 card）。",
+   "boss": {
+    "id": "beast01",
+    "scale_m": 7
+   },
+   "doors": [
+    {
+     "to": "rest",
+     "side": "南",
+     "lock": [
+      "card"
+     ]
+    }
+   ],
+   "minutes": 3
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "street"
+  },
+  {
+   "a": "street",
+   "b": "market"
+  },
+  {
+   "a": "street",
+   "b": "westplant"
+  },
+  {
+   "a": "market",
+   "b": "westplant"
+  },
+  {
+   "a": "market",
+   "b": "rooftop"
+  },
+  {
+   "a": "rooftop",
+   "b": "westplant"
+  },
+  {
+   "a": "market",
+   "b": "secret",
+   "via": "招牌後暗門"
+  },
+  {
+   "a": "street",
+   "b": "pipes",
+   "needs": [
+    "valve1"
+   ],
+   "via": "東捲門"
+  },
+  {
+   "a": "pipes",
+   "b": "vault"
+  },
+  {
+   "a": "pipes",
+   "b": "valve2"
+  },
+  {
+   "a": "valve2",
+   "b": "street",
+   "oneWay": true,
+   "via": "捲門捷徑"
+  },
+  {
+   "a": "valve2",
+   "b": "cooling",
+   "needs": [
+    "valve2"
+   ]
+  },
+  {
+   "a": "cooling",
+   "b": "rest",
+   "oneWay": true,
+   "via": "滑索"
+  },
+  {
+   "a": "street",
+   "b": "rest",
+   "via": "北閘門"
+  },
+  {
+   "a": "rest",
+   "b": "boss",
+   "needs": [
+    "card"
+   ]
+  }
+ ],
+ "summary": {
+  "rooms": 12,
+  "shard": "shard02 @ secret",
+  "blessings": [
+   "rooftop: bless01/bless05/bless03",
+   "valve2: bless06/bless04/bless08"
+  ],
+  "elite": [
+   "elite08 @ cooling"
+  ],
+  "boss": [
+   "beast01 @ boss"
+  ],
+  "minutesGoldenPath": 13.3,
+  "goldenPath": [
+   "start",
+   "street",
+   "westplant",
+   "pipes",
+   "valve2",
+   "cooling",
+   "rest",
+   "boss"
+  ]
+ }
+}

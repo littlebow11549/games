@@ -1,0 +1,622 @@
+{
+ "stage": "4-2",
+ "format": "dungeon-v1",
+ "title": "地心熔爐",
+ "zone": 4,
+ "order": 8,
+ "difficulty": 4.5,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 8 關，難度 4.5／5，第三隻被喚醒的巨獸。新機制：熔岩水位（切斷輸送管讓半邊熔岩退去）、會改變的競技場、追擊菁英。劇情：嚴烈在地心熔爐用輸送管把獸核送進坩堝；兩條管被切斷後，巴蛇改用人力搬最後一批；嚴烈吞下大量獸核化為狍鴞；喚醒後想起吃掉家人的巨獸是自己的弟弟，交出沈霆的獸核。",
+  "location": "礦場地底的遠古熔爐：中央是巨大坩堝，外環是饕餮紋遠古石壁，聯邦的獸核輸送管像血管一樣從四周接進坩堝。狍鴞是饕餮的原型，這裡是「吞食」的地方。",
+  "objective": "切斷東西兩條獸核輸送管，攔下最後一批獸核",
+  "structure": "競技場加衛星房：坩堝外環競技場是中心，每切斷一條輸送管（西泵站、東冷卻池）回到競技場時場地就改變一次（熔岩退去、露出新平台、換一批敵人）；兩條都切斷後北方運核軌道打開，追擊巴蛇。和 1-1 的樞紐不同：中心每次回來都是新的戰鬥。",
+  "guidance": "兩條輸送管在競技場上空發丹紅光，從入口就看得出通往哪邊；切斷後管子變暗、熔岩往那一側退去。巴蛇搬運時腹鱗發出負重金光，在軌道上很遠就看得到。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "嚴烈站在坩堝邊，把巴蛇搶回來的獸核一顆顆吞下，熔岩順著他的身體爬上來，在熔爐火光裡變成狍鴞。",
+  "pacing": "教學（熔岩噴口）→ 競技場初戰 → 西泵站（中高）→ 競技場第二型 → 東冷卻池（高）→ 追擊巴蛇（高）→ 觀測室喘息 → 狍鴞（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.2
+   },
+   {
+    "room": "arena",
+    "type": "combat",
+    "intensity": 0.45
+   },
+   {
+    "room": "satW",
+    "type": "combat",
+    "intensity": 0.65
+   },
+   {
+    "room": "arena",
+    "type": "combat",
+    "intensity": 0.5
+   },
+   {
+    "room": "satE",
+    "type": "combat",
+    "intensity": 0.75
+   },
+   {
+    "room": "courier",
+    "type": "combat",
+    "intensity": 0.8
+   },
+   {
+    "room": "rest",
+    "type": "rest",
+    "intensity": 0.2
+   },
+   {
+    "room": "boss",
+    "type": "climax",
+    "intensity": 1
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "boss",
+ "landmarks": [
+  "兩條丹紅輸送管（東、西）",
+  "中央坩堝火光",
+  "饕餮紋石壁"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "降坑吊籠",
+   "name": "降坑吊籠",
+   "type": "start",
+   "x": 44,
+   "y": 124,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：熔岩噴口先冒白煙再噴；吊籠降到外環時看到坩堝與兩條發光的輸送管",
+   "doors": [
+    {
+     "to": "arena",
+     "side": "北"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "arena",
+   "label": "坩堝外環競技場",
+   "name": "坩堝外環競技場",
+   "type": "hub",
+   "x": 36,
+   "y": 84,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "波次戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 4
+      },
+      {
+       "id": "enemy06",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 4）：第 1 波 enemy07（獵獸士兵）×4＋enemy06（重甲）×2；第 2 波 enemy04（自爆）×2。會變的競技場：切斷西管後西半邊熔岩退去露出低地，換 enemy08×3＋enemy05×4；切斷東管後東半邊也露出，換 enemy09×1＋enemy07×4＋enemy01×3。掩體：輸送管支架 4 座、坩堝外牆。高低差：外環步道比熔岩退去後的低地高 1.5 m。出入口 6 個：南→降坑吊籠、西→西輸送管・泵站、西→原礦分揀室、東→鍛造廊、東→東輸送管・冷卻池、北→環形運核軌道（需 pipeA＋pipeB）。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "南"
+    },
+    {
+     "to": "satW",
+     "side": "西"
+    },
+    {
+     "to": "ore",
+     "side": "西"
+    },
+    {
+     "to": "forge",
+     "side": "東"
+    },
+    {
+     "to": "satE",
+     "side": "東"
+    },
+    {
+     "to": "courier",
+     "side": "北",
+     "lock": [
+      "pipeA",
+      "pipeB"
+     ],
+     "via": "北閘（兩管都切斷後開）"
+    }
+   ],
+   "minutes": 1.8
+  },
+  {
+   "id": "satW",
+   "label": "西輸送管・泵站",
+   "name": "西輸送管・泵站",
+   "type": "objective",
+   "x": 0,
+   "y": 86,
+   "w": 20,
+   "h": 18,
+   "grants": "pipeA",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 3
+      },
+      {
+       "id": "enemy03",
+       "n": 8
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy07（獵獸士兵）×3＋enemy03（群體小型）×8；第 2 波 enemy08（輕型機甲）×2。手動關 3 個泵閥，泵站熔岩隨關閥上升（地面預警線往內縮）。掩體：泵機 3 座。高低差：泵台 1 m（熔岩上升時的安全區）。出入口 2 個：東→坩堝外環競技場、南→原礦分揀室。",
+   "doors": [
+    {
+     "to": "arena",
+     "side": "東"
+    },
+    {
+     "to": "ore",
+     "side": "南"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "ore",
+   "label": "原礦分揀室〔祝福〕",
+   "name": "原礦分揀室",
+   "type": "combat",
+   "x": 8,
+   "y": 116,
+   "w": 18,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy02",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy06（重甲）×2＋enemy02（遠程吐息）×3；第 2 波 enemy04（自爆）×2。分揀機機械臂定時掃過（預警線）。掩體：礦石堆、分揀槽。高低差：分揀台 1 m。出入口 2 個：東→坩堝外環競技場、北→西輸送管・泵站。",
+   "bless": {
+    "pool": [
+     "bless06",
+     "bless07",
+     "bless04"
+    ],
+    "names": [
+     "當康・拾穗",
+     "鯥・伏流",
+     "耳鼠・尾帆借流"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "arena",
+     "side": "東"
+    },
+    {
+     "to": "satW",
+     "side": "北"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "forge",
+   "label": "鍛造廊",
+   "name": "鍛造廊",
+   "type": "gauntlet",
+   "x": 80,
+   "y": 90,
+   "w": 12,
+   "h": 26,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy03",
+       "n": 6
+      },
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 4）：enemy03（群體小型）×6＋enemy08（輕型機甲）×2。兩側牆的噴口橫向噴火，預警線橫跨走廊；enemy08 守在北端。掩體：鍛造砧 3 座。高低差：中段高台 0.8 m。出入口 3 個：西→坩堝外環競技場、北→東輸送管・冷卻池、東→獸核金庫。",
+   "doors": [
+    {
+     "to": "arena",
+     "side": "西"
+    },
+    {
+     "to": "satE",
+     "side": "北"
+    },
+    {
+     "to": "vault",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "vault",
+   "label": "獸核金庫",
+   "name": "獸核金庫",
+   "type": "vault",
+   "x": 98,
+   "y": 104,
+   "w": 10,
+   "h": 8,
+   "purpose": "稀有貨幣、強化，以及獸核登錄冊：每顆核都有編號和「原本的名字」欄，欄位是空的（劇情）",
+   "doors": [
+    {
+     "to": "forge",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "satE",
+   "label": "東輸送管・冷卻池〔祝福〕",
+   "name": "東輸送管・冷卻池",
+   "type": "objective",
+   "x": 78,
+   "y": 64,
+   "w": 20,
+   "h": 18,
+   "grants": "pipeB",
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy09",
+       "n": 1
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 4
+      },
+      {
+       "id": "enemy04",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy06（重甲）×2＋enemy09（獵獸精英）×1；第 2 波 enemy05（飛行）×4＋enemy04（自爆）×2。把冷卻水引進輸送管讓它凝固；水蒸氣遮擋視線（只看得到輪廓）。掩體：冷卻塔 2 座、管線。高低差：池中踏石 0.5 m。出入口 3 個：南→鍛造廊、西→坩堝外環競技場、東→饕餮石壁裂隙。",
+   "bless": {
+    "pool": [
+     "bless01",
+     "bless08",
+     "bless02"
+    ],
+    "names": [
+     "鹿蜀・踏歌",
+     "鸞鳥・五羽和音",
+     "夫諸・引潮堤"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "forge",
+     "side": "南"
+    },
+    {
+     "to": "arena",
+     "side": "西"
+    },
+    {
+     "to": "secret",
+     "side": "東"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "secret",
+   "label": "饕餮石壁裂隙〔碎片〕",
+   "name": "饕餮石壁裂隙",
+   "type": "secret",
+   "x": 104,
+   "y": 68,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 8（高風險挑戰房）",
+   "encounter": "高風險挑戰：熔岩每 5 秒上升一格，沿饕餮紋踏點往上爬到碎片處，enemy05×3 干擾",
+   "shard": {
+    "id": "shard08",
+    "placement": "高風險挑戰房"
+   },
+   "doors": [
+    {
+     "to": "satE",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "courier",
+   "label": "環形運核軌道〔菁英〕",
+   "name": "環形運核軌道",
+   "type": "combat",
+   "x": 38,
+   "y": 50,
+   "w": 24,
+   "h": 20,
+   "fight": {
+    "role": "追擊",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "elite07",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "追擊（強度 4）：第 1 波 elite07（巴蛇）×1＋enemy07（獵獸士兵）×4；第 2 波 enemy08（輕型機甲）×2。巴蛇把獸核吞進腹中沿環形軌道運往坩堝，打到一定傷害會吐出一顆核；要在牠繞完兩圈前打倒；礦車可推上軌道撞牠。掩體：軌道支架、礦車。高低差：內圈軌道比外圈高 1 m。出入口 2 個：南→坩堝外環競技場（需 pipeA＋pipeB）、北→熔爐觀測室。",
+   "elite": "elite07",
+   "doors": [
+    {
+     "to": "arena",
+     "side": "南",
+     "lock": [
+      "pipeA",
+      "pipeB"
+     ],
+     "via": "北閘（兩管都切斷後開）"
+    },
+    {
+     "to": "rest",
+     "side": "北"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "rest",
+   "label": "熔爐觀測室",
+   "name": "熔爐觀測室",
+   "type": "rest",
+   "x": 44,
+   "y": 34,
+   "w": 12,
+   "h": 10,
+   "purpose": "喘息：存檔、補給；從觀測窗看到嚴烈在坩堝邊，手裡握著沈霆的獸核",
+   "doors": [
+    {
+     "to": "courier",
+     "side": "南"
+    },
+    {
+     "to": "boss",
+     "side": "北"
+    }
+   ],
+   "minutes": 0.5
+  },
+  {
+   "id": "boss",
+   "label": "大坩堝",
+   "name": "大坩堝",
+   "type": "boss",
+   "x": 36,
+   "y": 0,
+   "w": 28,
+   "h": 28,
+   "fight": {
+    "role": "首領戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "beast04",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "首領戰（強度 4）：beast04（狍鴞）×1。狍鴞副本縮小版約 8 m 長（四足、腋下的眼、吞食衝撞）；吞食時把熔岩往中心吸（地面流向預警）。掩體：坩堝支柱 4 根。高低差：坩堝中央平台比外環低 1 m；邊緣熔岩。出入口 1 個：南→熔爐觀測室。",
+   "boss": {
+    "id": "beast04",
+    "scale_m": 8
+   },
+   "doors": [
+    {
+     "to": "rest",
+     "side": "南"
+    }
+   ],
+   "minutes": 3.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "arena"
+  },
+  {
+   "a": "arena",
+   "b": "satW"
+  },
+  {
+   "a": "arena",
+   "b": "ore"
+  },
+  {
+   "a": "ore",
+   "b": "satW"
+  },
+  {
+   "a": "arena",
+   "b": "forge"
+  },
+  {
+   "a": "forge",
+   "b": "satE"
+  },
+  {
+   "a": "satE",
+   "b": "arena"
+  },
+  {
+   "a": "forge",
+   "b": "vault"
+  },
+  {
+   "a": "satE",
+   "b": "secret"
+  },
+  {
+   "a": "arena",
+   "b": "courier",
+   "needs": [
+    "pipeA",
+    "pipeB"
+   ],
+   "via": "北閘（兩管都切斷後開）"
+  },
+  {
+   "a": "courier",
+   "b": "rest"
+  },
+  {
+   "a": "rest",
+   "b": "boss"
+  }
+ ],
+ "summary": {
+  "rooms": 11,
+  "shard": "shard08 @ secret",
+  "blessings": [
+   "ore: bless06/bless07/bless04",
+   "satE: bless01/bless08/bless02"
+  ],
+  "elite": [
+   "elite07 @ courier"
+  ],
+  "boss": [
+   "beast04 @ boss"
+  ],
+  "minutesGoldenPath": 14.8,
+  "goldenPath": [
+   "start",
+   "arena",
+   "satW",
+   "satE",
+   "courier",
+   "rest",
+   "boss"
+  ]
+ }
+}

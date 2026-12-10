@@ -1,0 +1,632 @@
+{
+ "stage": "3-1",
+ "format": "dungeon-v1",
+ "title": "雷暴浮城",
+ "zone": 3,
+ "order": 5,
+ "difficulty": 3.5,
+ "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
+ "camera": {
+  "source": "proto/js/config.js、camera.js（灰模鏡頭）；390×844 直式與 844×390 橫式實算地面可見範圍",
+  "portrait": {
+   "heroLineWidth": 12.1,
+   "width10mAhead": 14.9,
+   "width20mAhead": 17.6,
+   "aheadVisible": 22.7,
+   "behindVisible": 12.9,
+   "boss": {
+    "heroLineWidth": 16.1,
+    "aheadVisible": 30.7,
+    "behindVisible": 16.8
+   }
+  },
+  "landscape": {
+   "heroLineWidth": 21.8,
+   "aheadVisible": 11.9,
+   "behindVisible": 3.8,
+   "boss": {
+    "heroLineWidth": 26.6,
+    "aheadVisible": 13.8,
+    "behindVisible": 4.8
+   },
+   "note": "橫式 14.5／17.5 m 是鏡頭距離，不是可見寬度"
+  },
+  "roomRules": [
+   "戰鬥房與目標房：短邊 ≥ 14 m（閃避 4.2 m＋衝撞 6 m 的空間），長邊 ≤ 24 m；樞紐房 ≤ 28 m",
+   "直式英雄線看得到 12.1 m：寬度超過 18 m 的房間，畫面外敵人要有邊緣指示（交 ⑩ HUD）",
+   "橫式只看得到身後 3.8 m：敵人出生點放在入口對面或兩側，不放入口正後方",
+   "砲台長廊南北向、寬 10～12 m（等於直式英雄線寬）；砲台裝在兩側牆橫向開火，預警線橫跨走廊，直式、橫式都看得到",
+   "首領房短邊 26～30 m（灰模衝撞長 15 m）；首領 6～10 m，不超過房間短邊 40%；最大預警直徑 13 m 小於直式首領鏡頭英雄線 16.1 m"
+  ]
+ },
+ "design": {
+  "role": "第 5 關，難度 3.5／5。新機制：限時逃脫（雷暴前線從南方推進，被吞沒的區域持續落雷）、強風（地面風紋預警，把人往側邊推）、環形捷徑。劇情：小隊與聯邦決裂後被嚴烈的追兵追殺，逃進雷暴中的浮空城；沈霆的失控度瀕臨極限；列車車廂裡白芷與沈霆互訴心意，被衛焰撞見。",
+  "location": "漂浮在雷暴雲中的浮空城：浮島之間以鎖鏈與箱梁軌道相連，雷暴列車沿環狀軌道繞城；城一圈一圈繞著雷暴眼建，中央是市集，北方是通往雷神塔的塔基月台。",
+  "objective": "在雷暴吞沒浮城前切換軌道，搭上開往雷神塔的最後一班列車",
+  "structure": "逃脫（限時）加環形捷徑：浮島排成一圈，從南方起點可往西或往東繞；市集在圓心，三條捷徑橫越環內。走外圈安全但慢，穿市集快但敵人多。雷暴前線從南推進，已走過的區域會被吞沒（反向回頭越來越危險）。",
+  "guidance": "北方雷神塔頂的閃電整關看得到；雷暴前線是南方的紫藍雲牆，HUD 只顯示前線距離。氣象塔頂的風向標指向下一個目標。列車經過前軌道有震動與燈號。秘密房共同記號：牆縫或招牌後的青銅鏡反光（1-1 先教）。",
+  "signature": "列車沿箱梁軌道衝過浮島之間，窗外雷暴前線追著吞掉剛才走過的浮城；車廂裡白芷握住沈霆發著電光的手，衛焰站在車廂門口。",
+  "pacing": "教學（風紋、雷暴前線）→ 軌道中戰 → 氣象塔守點 → 迴音廣場菁英（高）→ 列車車廂喘息與劇情 → 塔基月台最後防守（高潮）。",
+  "beats": [
+   {
+    "room": "start",
+    "type": "teach",
+    "intensity": 0.2
+   },
+   {
+    "room": "track",
+    "type": "combat",
+    "intensity": 0.55
+   },
+   {
+    "room": "weather",
+    "type": "combat",
+    "intensity": 0.7
+   },
+   {
+    "room": "echo",
+    "type": "combat",
+    "intensity": 0.75
+   },
+   {
+    "room": "train",
+    "type": "rest",
+    "intensity": 0.15
+   },
+   {
+    "room": "platform",
+    "type": "climax",
+    "intensity": 0.95
+   }
+  ]
+ },
+ "blessingCap": 2,
+ "start": "start",
+ "goal": "platform",
+ "landmarks": [
+  "雷神塔頂的閃電（北）",
+  "南方雷暴前線雲牆",
+  "氣象塔風向標（東北）",
+  "環狀列車軌道"
+ ],
+ "rooms": [
+  {
+   "id": "start",
+   "label": "難民浮島・降落平台",
+   "name": "難民浮島・降落平台",
+   "type": "start",
+   "x": 54,
+   "y": 140,
+   "w": 12,
+   "h": 10,
+   "purpose": "教學：一陣強風把箱子推過平台（風紋預警），南方雷暴前線第一次逼近；西、東兩條環路",
+   "doors": [
+    {
+     "to": "mill",
+     "side": "西"
+    },
+    {
+     "to": "track",
+     "side": "東"
+    }
+   ],
+   "minutes": 1
+  },
+  {
+   "id": "mill",
+   "label": "廢棄風車園〔祝福〕",
+   "name": "廢棄風車園",
+   "type": "combat",
+   "x": 10,
+   "y": 106,
+   "w": 20,
+   "h": 18,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy05",
+       "n": 5
+      }
+     ],
+     [
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy05（飛行）×5；第 2 波 enemy01（衝撞）×3。風車葉片定時掃過（葉影預警），可把敵人掃下浮島。掩體：風車塔基 3 座、種植槽。高低差：外緣是墜落邊（掉落扣血回最近平台）。出入口 3 個：東→難民浮島・降落平台、北→鎖鏈橋、東→浮城中央市集。",
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless05",
+     "bless06"
+    ],
+    "names": [
+     "耳鼠・尾帆借流",
+     "乘黃・接力躍",
+     "當康・拾穗"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "start",
+     "side": "東"
+    },
+    {
+     "to": "bridge",
+     "side": "北"
+    },
+    {
+     "to": "market",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "bridge",
+   "label": "鎖鏈橋",
+   "name": "鎖鏈橋",
+   "type": "gauntlet",
+   "x": 14,
+   "y": 70,
+   "w": 12,
+   "h": 26,
+   "fight": {
+    "role": "砲台長廊",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 3
+      },
+      {
+       "id": "enemy05",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "砲台長廊（強度 3）：enemy07（獵獸士兵）×3＋enemy05（飛行）×3。強風每 6 秒橫掃（風紋預警），避雷針引雷到兩側地面（預警圈）。掩體：鎖鏈錨座 4 個（擋風）。高低差：橋面無護欄，吹出去會墜落。出入口 3 個：南→廢棄風車園、東→迴音廣場、西→墜落的觀景艙。",
+   "doors": [
+    {
+     "to": "mill",
+     "side": "南"
+    },
+    {
+     "to": "echo",
+     "side": "東"
+    },
+    {
+     "to": "secret",
+     "side": "西"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "secret",
+   "label": "墜落的觀景艙〔碎片〕",
+   "name": "墜落的觀景艙",
+   "type": "secret",
+   "x": 0,
+   "y": 74,
+   "w": 10,
+   "h": 8,
+   "purpose": "世界碎片 5（高風險挑戰房）",
+   "encounter": "高風險挑戰：卡在浮島邊緣的觀景艙，進入 20 秒後墜落；限時打開碎片匣再跳回橋上，enemy05×4 干擾",
+   "shard": {
+    "id": "shard05",
+    "placement": "高風險挑戰房"
+   },
+   "doors": [
+    {
+     "to": "bridge",
+     "side": "東"
+    }
+   ],
+   "minutes": 0.6
+  },
+  {
+   "id": "echo",
+   "label": "迴音廣場〔菁英〕",
+   "name": "迴音廣場",
+   "type": "combat",
+   "x": 48,
+   "y": 48,
+   "w": 22,
+   "h": 20,
+   "fight": {
+    "role": "菁英戰",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "elite06",
+       "n": 1
+      },
+      {
+       "id": "enemy07",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 2
+      }
+     ]
+    ]
+   },
+   "encounter": "菁英戰（強度 4）：第 1 波 elite06（讙）×1＋enemy07（獵獸士兵）×4；第 2 波 enemy08（輕型機甲）×2。讙的三條尾巴在三個方位播放腳步聲，讓 enemy07 轉向，也在玩家身後製造假警報；打碎迴音碑就少一個假訊。掩體：迴音碑 3 座、市集棚架。高低差：北側月台 1.2 m。出入口 4 個：西→鎖鏈橋、東→氣象塔、南→浮城中央市集、北→列車車廂（需 switch）。",
+   "elite": "elite06",
+   "doors": [
+    {
+     "to": "bridge",
+     "side": "西"
+    },
+    {
+     "to": "weather",
+     "side": "東"
+    },
+    {
+     "to": "market",
+     "side": "南"
+    },
+    {
+     "to": "train",
+     "side": "北",
+     "lock": [
+      "switch"
+     ],
+     "via": "列車月台"
+    }
+   ],
+   "minutes": 2.2
+  },
+  {
+   "id": "weather",
+   "label": "氣象塔〔祝福〕",
+   "name": "氣象塔",
+   "type": "objective",
+   "x": 92,
+   "y": 66,
+   "w": 18,
+   "h": 18,
+   "grants": "switch",
+   "fight": {
+    "role": "守點",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 4
+      },
+      {
+       "id": "enemy04",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy05",
+       "n": 3
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 3）：第 1 波 enemy07（獵獸士兵）×4＋enemy04（自爆）×3；第 2 波 enemy05（飛行）×3。轉動轉轍器 3 段（每段 5 秒），期間雷暴前線逼近、落雷變密。掩體：氣象儀器、塔基。高低差：塔基高台 1.5 m（轉轍器所在）。出入口 2 個：西→迴音廣場、南→箱梁軌道。",
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless08",
+     "bless03"
+    ],
+    "names": [
+     "耳鼠・尾帆借流",
+     "鸞鳥・五羽和音",
+     "精衛・銜石歸點"
+    ],
+    "when": "清完本房後三選一"
+   },
+   "doors": [
+    {
+     "to": "echo",
+     "side": "西"
+    },
+    {
+     "to": "track",
+     "side": "南"
+    }
+   ],
+   "minutes": 2
+  },
+  {
+   "id": "track",
+   "label": "箱梁軌道",
+   "name": "箱梁軌道",
+   "type": "combat",
+   "x": 90,
+   "y": 106,
+   "w": 20,
+   "h": 16,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 3
+      },
+      {
+       "id": "enemy01",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy07（獵獸士兵）×3＋enemy01（衝撞）×3；第 2 波 enemy08（輕型機甲）×1。列車每 20 秒經過（軌道燈號預警），撞到重傷，可把敵人引上軌道。掩體：軌道號誌箱、維修平台。高低差：軌道低於月台 1 m。出入口 4 個：西→難民浮島・降落平台、北→氣象塔、西→浮城中央市集、東→聯邦補給艇。",
+   "doors": [
+    {
+     "to": "start",
+     "side": "西"
+    },
+    {
+     "to": "weather",
+     "side": "北"
+    },
+    {
+     "to": "market",
+     "side": "西"
+    },
+    {
+     "to": "vault",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.6
+  },
+  {
+   "id": "market",
+   "label": "浮城中央市集",
+   "name": "浮城中央市集",
+   "type": "hub",
+   "x": 48,
+   "y": 84,
+   "w": 24,
+   "h": 22,
+   "fight": {
+    "role": "波次戰",
+    "tier": 3,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 4
+      },
+      {
+       "id": "enemy03",
+       "n": 8
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 1
+      }
+     ]
+    ]
+   },
+   "encounter": "波次戰（強度 3）：第 1 波 enemy07（獵獸士兵）×4＋enemy03（群體小型）×8；第 2 波 enemy06（重甲）×1。捷徑的代價：穿越時會被包夾。掩體：市集攤棚、雕像基座。高低差：中央噴泉台 0.8 m。出入口 3 個：西→廢棄風車園、北→迴音廣場、東→箱梁軌道。",
+   "doors": [
+    {
+     "to": "mill",
+     "side": "西"
+    },
+    {
+     "to": "echo",
+     "side": "北"
+    },
+    {
+     "to": "track",
+     "side": "東"
+    }
+   ],
+   "minutes": 1.5
+  },
+  {
+   "id": "vault",
+   "label": "聯邦補給艇",
+   "name": "聯邦補給艇",
+   "type": "vault",
+   "x": 116,
+   "y": 110,
+   "w": 10,
+   "h": 8,
+   "purpose": "停在浮島邊的補給艇：稀有貨幣與強化",
+   "doors": [
+    {
+     "to": "track",
+     "side": "西"
+    }
+   ],
+   "minutes": 0.3
+  },
+  {
+   "id": "train",
+   "label": "列車車廂",
+   "name": "列車車廂",
+   "type": "rest",
+   "x": 48,
+   "y": 28,
+   "w": 20,
+   "h": 8,
+   "purpose": "喘息與劇情：列車開往塔基，窗外雷暴吞掉浮城；白芷與沈霆互訴心意被衛焰撞見；存檔、補給",
+   "doors": [
+    {
+     "to": "echo",
+     "side": "南",
+     "lock": [
+      "switch"
+     ],
+     "via": "列車月台"
+    },
+    {
+     "to": "platform",
+     "side": "北",
+     "oneWay": "只出",
+     "via": "列車行駛（單向）"
+    }
+   ],
+   "minutes": 0.8
+  },
+  {
+   "id": "platform",
+   "label": "塔基月台",
+   "name": "塔基月台",
+   "type": "objective",
+   "x": 46,
+   "y": 0,
+   "w": 24,
+   "h": 22,
+   "fight": {
+    "role": "守點",
+    "tier": 4,
+    "waves": [
+     [
+      {
+       "id": "enemy07",
+       "n": 6
+      }
+     ],
+     [
+      {
+       "id": "enemy08",
+       "n": 3
+      },
+      {
+       "id": "enemy05",
+       "n": 4
+      }
+     ],
+     [
+      {
+       "id": "enemy06",
+       "n": 2
+      },
+      {
+       "id": "enemy04",
+       "n": 4
+      }
+     ]
+    ]
+   },
+   "encounter": "守點（強度 4）：第 1 波 enemy07（獵獸士兵）×6；第 2 波 enemy08（輕型機甲）×3＋enemy05（飛行）×4；第 3 波 enemy06（重甲）×2＋enemy04（自爆）×4。列車到站後守 60 秒等雷神塔吊橋放下；雷暴吞到月台南緣，南側持續落雷，只能往北退。掩體：月台柱、行李車。高低差：吊橋控制台 1.2 m。出入口 1 個：南→列車車廂（單向只進）。",
+   "doors": [
+    {
+     "to": "train",
+     "side": "南",
+     "oneWay": "只進",
+     "via": "列車行駛（單向）"
+    }
+   ],
+   "minutes": 2.5
+  }
+ ],
+ "links": [
+  {
+   "a": "start",
+   "b": "mill"
+  },
+  {
+   "a": "start",
+   "b": "track"
+  },
+  {
+   "a": "mill",
+   "b": "bridge"
+  },
+  {
+   "a": "bridge",
+   "b": "echo"
+  },
+  {
+   "a": "echo",
+   "b": "weather"
+  },
+  {
+   "a": "weather",
+   "b": "track"
+  },
+  {
+   "a": "market",
+   "b": "mill"
+  },
+  {
+   "a": "market",
+   "b": "echo"
+  },
+  {
+   "a": "market",
+   "b": "track"
+  },
+  {
+   "a": "track",
+   "b": "vault"
+  },
+  {
+   "a": "bridge",
+   "b": "secret"
+  },
+  {
+   "a": "echo",
+   "b": "train",
+   "needs": [
+    "switch"
+   ],
+   "via": "列車月台"
+  },
+  {
+   "a": "train",
+   "b": "platform",
+   "oneWay": true,
+   "via": "列車行駛（單向）"
+  }
+ ],
+ "summary": {
+  "rooms": 11,
+  "shard": "shard05 @ secret",
+  "blessings": [
+   "mill: bless04/bless05/bless06",
+   "weather: bless04/bless08/bless03"
+  ],
+  "elite": [
+   "elite06 @ echo"
+  ],
+  "boss": [],
+  "minutesGoldenPath": 11.6,
+  "goldenPath": [
+   "start",
+   "track",
+   "weather",
+   "echo",
+   "train",
+   "platform"
+  ]
+ }
+}
