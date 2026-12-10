@@ -20,6 +20,8 @@
 
 ## 現況：製作期（2026-12-10 開工）
 
+**2026-12-10 改成分階段派工。** 使用者指示，現在是階段一「美術定調」：④ 規格檢查與遊戲總監審核 GPT 已交的設定集，之後送使用者驗收。第一批九個部門同時開工時都因用量上限中斷：③ 的骨架草稿（`03_endless_war/js/`、`tools/`、`vendor/`）未驗證，暫存在分支上，階段三接續；其他部門沒有留下檔案。新增遊戲總監（`.claude/agents/game-director.md`、鐵則第 20 條）與 [VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md)。使用者追加巨獸決戰玩法，首領在副本內可適度縮小（PLAN 第三節）。
+
 ### 12 月 10 日視覺設定 V2 · 待使用者驗收
 
 85 頁設定冊收錄角色與靈體、風格示意、區域、巨獸及曲目封面。第 17–18 頁可查全登場名錄，第 19–32 頁分列八份配角與群像、六份古神與神相。第 33 頁為遊戲主標誌，第 34–36 頁為畫面示意，37–49 頁為區域，50–57 頁為巨獸，58–60 頁為曲目封面。第 61–84 頁為 24 份完整人物檔案，第 85 頁預留給關卡介紹，待日後補入。頁 4–5 是新版衛焰與六格覺醒，頁 11 是巨靈畢方，頁 14 是新版院長司鏡，頁 15–16 可逐一查十款隨行靈體。衛焰的常態與覺醒形態分別對應其中兩款。[開啟完整設定冊](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [設定冊封面原畫](../../03_endless_war/assets/source/pic/concept/endless_war_editorial01_visual-book-cover.png) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
