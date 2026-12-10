@@ -1,0 +1,34 @@
+{
+ "stage": "example",
+ "format": "dungeon-v1",
+ "unit": "遊戲世界單位（與 scene.json 相同）",
+ "start": "start",
+ "goal": "lift",
+ "rooms": [
+  {"id": "start", "label": "起點", "type": "start", "x": 70, "y": 0, "w": 10, "h": 12},
+  {"id": "gen_a", "label": "發電機 A", "type": "objective", "grants": "power_a", "x": 66, "y": 22, "w": 14, "h": 14, "encounter": "守住充能 30 秒"},
+  {"id": "east_hall", "label": "東側大廳", "type": "combat", "x": 38, "y": 14, "w": 16, "h": 14, "encounter": "兩波＋掩體"},
+  {"id": "north_jn", "label": "北岔路", "type": "junction", "x": 26, "y": 12, "w": 8, "h": 8},
+  {"id": "loot", "label": "寶物間", "type": "loot", "x": 24, "y": 0, "w": 8, "h": 7},
+  {"id": "central", "label": "中央大廳", "type": "hub", "x": 26, "y": 34, "w": 14, "h": 16, "encounter": "大型混戰"},
+  {"id": "mid", "label": "中繼室", "type": "junction", "x": 44, "y": 30, "w": 8, "h": 8},
+  {"id": "gen_b", "label": "發電機 B", "type": "objective", "grants": "power_b", "x": 8, "y": 44, "w": 10, "h": 10, "encounter": "精英守衛"},
+  {"id": "lift", "label": "升降梯（出口）", "type": "exit", "x": 4, "y": 26, "w": 14, "h": 12},
+  {"id": "gauntlet", "label": "砲台長廊", "type": "gauntlet", "x": 44, "y": 46, "w": 14, "h": 8, "encounter": "砲台火網"},
+  {"id": "vault", "label": "金庫", "type": "vault", "x": 66, "y": 46, "w": 10, "h": 10}
+ ],
+ "links": [
+  {"a": "start", "b": "gen_a"},
+  {"a": "gen_a", "b": "east_hall"},
+  {"a": "gen_a", "b": "mid"},
+  {"a": "east_hall", "b": "north_jn"},
+  {"a": "north_jn", "b": "loot"},
+  {"a": "north_jn", "b": "central"},
+  {"a": "east_hall", "b": "mid"},
+  {"a": "mid", "b": "central"},
+  {"a": "mid", "b": "gauntlet"},
+  {"a": "gauntlet", "b": "vault"},
+  {"a": "central", "b": "gen_b"},
+  {"a": "gen_b", "b": "lift", "needs": ["power_a", "power_b"]}
+ ]
+}

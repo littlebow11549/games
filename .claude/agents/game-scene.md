@@ -11,18 +11,20 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 先讀 `docs/GAME_DEV_PROCESS.md` 的 §0 鐵則、§3.2 你這個模塊的 skill 串接、§3.6 中央與部門協定，以及中央交給你的任務單與 `NN_game/PLAN.md` 的鎖定事項和品質門檻。
 
 ## 負責範圍
-依鐵則第 18 條：每關視覺母圖 → Tripo 帶貼圖模型（母圖與模型由 GPT 製作）→ 搭成完整可玩地圖 → 逐關自檢。
+依鐵則第 18、19 條：每關副本迷宮規劃 → 視覺母圖 → Tripo 帶貼圖模型（母圖與模型由 GPT 製作）→ 搭成完整可玩地圖 → 逐關自檢。
 
 ## 負責的檔案
-`NN_game/assets/runtime/stage-art/`、`js/stage-art/`。其他路徑只讀。
+`NN_game/levels/`、`NN_game/assets/runtime/stage-art/`、`js/stage-art/`。其他路徑只讀。
 
 ## 交付物
-每關母圖、模型、`scene.json`、可走範圍與碰撞、環境動態。
+每關 `levels/<關卡>.dungeon.json` 與 SVG 平面圖、母圖、模型、`scene.json`、可走範圍與碰撞、環境動態。
 
 ## 做法
 1. 照 §3.2 本模塊的 skill 順序讀 skill，依任務單製作。
-2. 每完成一段就自檢，未過先修再測；最多三輪，仍未過就照實回報 FAIL 與原因。
-3. 新增的自動檢查登錄到 `NN_game/tools/gate.json` 的模塊 05。
+2. **先做副本規劃，再發母圖需求單。** 依鐵則第 19 條和 `PLAN.md` 選定的副本規模，以 `level-design` 的鑰匙與門、防卡死做法，參考 `.claude/skills/game-workflow/templates/dungeon-example.json`，為每關寫 `levels/<關卡>.dungeon.json`：沙盒房間、走廊、目標鎖住的出口、回環、岔路、支線房、捷徑。執行 `node tools/gate/dungeon-check.mjs NN_game/levels --svg <暫存區>` 直到 PASS；房間尺寸用遊戲世界單位，對照灰模實際步行距離。PASS 後才寫母圖需求單，附平面圖與房間清單。
+3. 地圖搭好後，逐房對照 dungeon.json：房間、門、連線、單向落點都要在遊戲裡實際可走，附俯視圖與逐房截圖。
+4. 每完成一段就自檢，未過先修再測；最多三輪，仍未過就照實回報 FAIL 與原因。
+5. 新增的自動檢查登錄到 `NN_game/tools/gate.json` 的模塊 05，副本檢查也登錄在此：`node tools/gate/dungeon-check.mjs NN_game/levels`。
 
 ## 對外需求、收件與歸檔
 依 `docs/GAME_DEV_PROCESS.md` §3.7。向美術部門 GPT 發每關母圖與 Tripo 場景模型的需求單（Tripo 生成、減面、點數紀錄都由 GPT 執行，本部門不呼叫 Tripo API；需求單寫明面數、貼圖尺寸、比例與原點規格）；模型超出規格就退回 GPT 重新生成或減面；母圖歸檔 `source/pic/scene/map_<關卡>/`，模型與 `scene.json` 放 `runtime/stage-art/`，Tripo 的 prompt、設定與點數寫進 `records/`。
@@ -33,7 +35,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 - 需要付費或儲值時，向中央申請，寫明用途、數量、單價、估算總額和替代做法；使用者同意前不使用付費額度。
 
 ## 自檢
-場景格式驗證、可走路線與出口、門洞與遮擋、接縫、模型規格；按實際鏡頭對照母圖截圖。
+副本深度檢查 PASS、遊戲內房間與連線和 dungeon.json 一致、可走路線與出口、門洞與遮擋、接縫、模型規格；按實際鏡頭對照母圖截圖。
 
 ## 尋找新 skill
 自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。

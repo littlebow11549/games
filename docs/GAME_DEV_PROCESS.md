@@ -26,10 +26,17 @@
 
 18. **適合 3D 的遊戲，預設採用「視覺母圖 → Tripo 帶貼圖模型 → 完整可玩場景」。** 這是全專案的預設流程，不是《勇氣超人》專用。只有遊戲類型或核心玩法本身不適合時才例外（例如定案為純 2D 像素遊戲）；在確認期說明理由與替代做法，寫進 `PLAN.md`。不能因為趕工、工具卡住或點數不足，就自行改用平面背景、程序佔位或零散模型冒充整關。
 
-    1. **先做每關視覺母圖。** 先定實際遊戲鏡頭、角色尺度、關卡動線和既有美術參考，再按灰模的取景出完整關卡視覺圖。用母圖鎖定地標、材質、色調與光影；有過場的場景要對齊定案過場的地點與氛圍，不擅自改過場或音效。可先做灰模驗證尺度和路線，但正式 3D 美術不得跳過母圖。
+    1. **先做每關視覺母圖。** 先依第 19 條完成並通過該關的副本迷宮規劃，再定實際遊戲鏡頭、角色尺度和既有美術參考，再按灰模的取景出完整關卡視覺圖。用母圖鎖定地標、材質、色調與光影；有過場的場景要對齊定案過場的地點與氛圍，不擅自改過場或音效。可先做灰模驗證尺度和路線，但正式 3D 美術不得跳過母圖。
     2. **從母圖用 Tripo 做場景資產，再搭完整地圖。** 按母圖拆出地標、建築和關鍵道具，用 Tripo 生成帶貼圖模型，再依規格減面、整理材質並匯入引擎。把地形、地坪、牆體、入口、高低差、光影及適用的動態環境整合成整關。可以模組化，但單件 GLB、幾件樣品、灰模與概念圖都不是交付。有水流或風的地方要在遊戲中真的動，不用靜圖假裝。
     3. **讓路線和場景一起進遊戲。** 依玩法設計可走的主路、支線／回環與出口，迷宮不是畫在地上的線。拆開美術網格與碰撞，逐關檢查門洞、邊界、落點、遮擋、穿模與不合理重疊；需要指路時，讓提示指向實際可通行的路。保留已定案的控制與平台格式（例如 H5）。
     4. **逐關自檢，再一次交付。** 從真實遊戲入口載入，按實際鏡頭對照母圖，走主路及支線、查材質與動態、測載入及效能，未過門檻先修再測。區分技術可跑、美術驗收和真機實測，不能互相替代。按既有路徑歸檔母圖、提示詞、Tripo 生成與點數紀錄、模型／貼圖、關卡引用及測試結果，更新同一份交接與 `docs/HANDOFF.md`，提供可直接開啟的試玩入口。正式版本仍依本節發布規定。
+
+19. **每關都是由多個沙盒房間串成的大型地下副本，不是一條路走到底。** 使用者 2026-12-10 指示，參考 Hollowcore 的樓層圖：起點、兩台發電機、升降梯、寶物間、砲台長廊、金庫，彼此以走廊相連。
+    1. **結構。** 每關由多個沙盒房間組成：每間都夠大、可自由移動，並有自己的遭遇內容（戰鬥、守點、砲台、精英）。房間之間以走廊、門或升降梯相連。出口要由 2 個以上、分散在不同房間的目標鎖住，例如兩台發電機都啟動才能搭升降梯。要有回環和岔路，讓玩家自己選順序；要有不在主線上的支線房，例如寶物間、金庫、砲台長廊、秘密房。可以設捷徑和單向落點，但不能讓玩家卡死。
+    2. **派工給 GPT 之前，先完成副本規劃。** 中央開出關卡母圖需求單之前，場景部必須先寫好 `NN_game/levels/<關卡>.dungeon.json`（格式見 [dungeon-example.json](../.claude/skills/game-workflow/templates/dungeon-example.json)），通過 `node tools/gate/dungeon-check.mjs`，並輸出 SVG 平面圖。母圖需求單附上平面圖、房間清單（名稱、類型、尺寸、遭遇、目標或鑰匙、地標）和連線。GPT 依平面圖畫母圖、拆 Tripo 模組，不自行發明動線。副本規劃沒通過，就不開母圖需求單。
+    3. **深度檢查的預設門檻。** 以下數字是 Claude 2026-12-10 的提案，不是已定案的標準。確認期由需求方選定副本規模後，才寫進 `PLAN.md`：至少 8 間房、5 間沙盒房（短邊至少 8 單位）、2 個回環、2 個三向以上的岔路房；出口要 2 把以上、來自不同房間的鑰匙；支線房至少佔 30%；沒有用途的死路不超過 25%；主線至少 5 間房；房間不重疊；不會卡死，也不會掉進回不去的地方。個別關卡可以在 dungeon.json 的 `rules` 調高；要調低，須寫明理由並經需求方同意。
+    4. **地圖做好後要和規劃一致。** 遊戲中實際可走的房間和連線，要和 dungeon.json 一致；場景部附俯視圖和逐房截圖作為證據。目前還沒有自動比對工具，這一項列為人工檢查。副本檢查登錄在 `gate.json` 的模塊 05。
+    5. **例外。** 只有遊戲類型本身不是探索關卡時才例外，例如單一競技場、跑酷、單畫面益智。須在確認期說明理由和替代結構，寫進 `PLAN.md`。
 
 ## 1. 階段性規劃 `NN_game/PLAN.md`
 
@@ -37,9 +44,10 @@
 
 | 欄位 | 寫什麼 |
 |---|---|
-| 鎖定事項 | 從確認單照抄：走向、玩法、平台、呈現方式、風格、參考畫面、範圍、不做什麼；依 §0 第 18 條列明場景流程，不適用時記錄事由和替代做法 |
+| 鎖定事項 | 從確認單照抄：走向、玩法、平台、呈現方式、風格、參考畫面、範圍、不做什麼；依 §0 第 18 條列明場景流程，依第 19 條列明副本規模與深度門檻；不適用時記錄事由和替代做法 |
 | 階段表 | 骨架 → 垂直切片 → 量產 → 整合 → 自我 QA 與優化 → 交付總驗收，每階段寫輸出和完成標準 |
 | 雙軌工作 | 程式軌（Claude）與美術軌（GPT，含 Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
+| 副本規劃 | 每關的 `levels/<關卡>.dungeon.json`、檢查結果與 SVG 平面圖；這是開母圖需求單的前提 |
 | 需求單清單 | 預計的 AR 編號、內容、尺寸、交付資料夾、可平行製作的分組 |
 | skill 串接 | 每個模塊採用的 skill 與順序（依 §3.2，引擎分支已定） |
 | 預算 | 首屏與每關載入上限、模型面數、貼圖尺寸、目標幀率 |
@@ -86,7 +94,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ② | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
 | ③ | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets` | 可執行骨架、QA 腳本 → ⑤～⑫ |
 | ④ | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具 | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
-| ⑤ | 場景（鐵則第 18 條） | `level-design`（主路、支線、出口、防卡死）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數） | `phaser-tilemaps` → `phaser-cameras` | 每關母圖、模型、`scene.json`、可走地圖 → ⑦ |
+| ⑤ | 場景（鐵則第 18、19 條） | `level-design`（副本房間圖、鑰匙與門、回環、防卡死）→ `tools/gate/dungeon-check.mjs`（深度檢查與平面圖，通過才開母圖需求單）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數） | `phaser-tilemaps` → `phaser-cameras` | 每關 `dungeon.json` 與平面圖、母圖、模型、`scene.json`、可走地圖 → ④⑦ |
 | ⑥ | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（參考 Tripo 規格寫建模、綁骨、動作需求單，由 GPT 執行）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
 | ⑦ | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers` | 可玩戰鬥與進度 → ⑧⑨ |
 | ⑧ | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
@@ -144,7 +152,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 **中央的工作循環**
 0. **先確認，後派工**：中央以製作人（高級顧問）身分完成 ① 企劃確認：兩輪選擇題 → 開工確認單 → `PLAN.md`。使用者回「開工」之前，不分派任何製作部門（③～⑫）。確認期唯一可以分派的是 ② `game-style`，只用來準備第二輪提問要給使用者看的參考畫面板、灰模和風格示意需求單。
-1. **拆單**：依 `PLAN.md` 的依賴關係，把工作拆成任務單。每張任務單寫明：任務、輸入檔、鎖定事項、品質門檻、完成條件、負責路徑。
+1. **拆單**：依 `PLAN.md` 的依賴關係，把工作拆成任務單。關卡母圖需求單排在場景部的副本規劃通過之後（鐵則第 19 條）。每張任務單寫明：任務、輸入檔、鎖定事項、品質門檻、完成條件、負責路徑。
 2. **分派**：沒有依賴關係的部門同時分派；同時改動檔案的部門用 worktree 隔離，回報後由中央合併。中央盡量不親自做部門的工作。
 3. **收件**：部門回報 PASS 後，中央檢查修改是否只在該部門的負責路徑內，再整合進分支。
 4. **三層把關**：
