@@ -1,4 +1,5 @@
 // 俯視斜角跟隨鏡頭：指數平滑（不受幀率影響）、移動前瞻、首領房拉遠、震動疊在最後。
+// 直式與橫式各有一組參數，旋轉時即時切換，不重載。
 import * as THREE from 'three';
 import { CAM } from './config.js';
 
@@ -7,18 +8,37 @@ export class CameraRig {
     this.camera = camera;
     this.focus = new THREE.Vector3();
     this.look = new THREE.Vector3();
-    this.dist = CAM.dist;
-    this.wantDist = CAM.dist;
-    this.setYaw(yawDeg);
-    this.shakeT = 0;
+    this.yaw = THREE.MathUtils.degToRad(yawDeg);
+    this.boss = false;
+    this.configure(camera.aspect);
+    this.dist = this.targetDist();
   }
 
-  setYaw(deg) {
-    this.yaw = THREE.MathUtils.degToRad(deg);
-    const p = THREE.MathUtils.degToRad(CAM.pitch);
-    // 鏡頭在目標的「後上方」：yaw=0 時位於 +z 側往 -z 看
-    this.dir = new THREE.Vector3(Math.sin(this.yaw) * Math.cos(p), Math.sin(p), Math.cos(this.yaw) * Math.cos(p));
+  /** 依畫面比例套用直式或橫式參數；回傳是否換了方向 */
+  configure(aspect) {
+    const portrait = aspect < 1;
+    const changed = portrait !== this.portrait;
+    this.portrait = portrait;
+    this.aspect = aspect;
+    this.p = portrait ? CAM.portrait : CAM.landscape;
+    this.camera.fov = this.p.fov;
+    this.camera.aspect = aspect;
+    this.camera.updateProjectionMatrix();
+    const pitch = THREE.MathUtils.degToRad(this.p.pitch);
+    this.dir = new THREE.Vector3(Math.sin(this.yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(this.yaw) * Math.cos(pitch));
+    if (changed) this.dist = this.targetDist();   // 旋轉時直接跳到新距離，不慢慢拉
+    return changed;
   }
+
+  targetDist() {
+    if (!this.portrait) return this.boss ? this.p.distBoss : this.p.dist;
+    const halfW = (this.boss ? this.p.widthBoss : this.p.width) / 2;
+    return halfW / (Math.tan(THREE.MathUtils.degToRad(this.p.fov / 2)) * this.aspect);
+  }
+
+  setBoss(on) { this.boss = on; }
+
+  get focusZ() { return this.p.focusZ; }
 
   /** 螢幕方向（x 右、y 上）轉成地面世界方向 */
   screenToWorld(x, y) {
@@ -29,7 +49,7 @@ export class CameraRig {
 
   snap(x, z) {
     this.focus.set(x, 0, z);
-    this.dist = this.wantDist;
+    this.dist = this.targetDist();
     this._apply(0, 0);
   }
 
@@ -39,7 +59,7 @@ export class CameraRig {
     const lz = target.z + vel.z * CAM.lookAhead * 0.16;
     this.focus.x += (lx - this.focus.x) * k;
     this.focus.z += (lz - this.focus.z) * k;
-    this.dist += (this.wantDist - this.dist) * (1 - Math.exp(-3 * dt));
+    this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));
     const s = trauma * trauma;
     const sx = s * 0.5 * noise(time * 31, 1), sz = s * 0.5 * noise(time * 31, 2);
     this._apply(sx, sz, s * 0.06 * noise(time * 31, 3));

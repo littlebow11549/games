@@ -1,12 +1,12 @@
 // 灰模原型的可調數值。只用來驗證手感與核心迴圈，不是正式數值表。
 export const CAM = {
-  fov: 40,
-  pitch: 52,          // 俯角（度）
   yaw: 0,             // 0 = 畫面上方是北；?cam=iso 改成 45 度斜角
-  dist: 14.5,         // 一般房間的鏡頭距離
-  distBoss: 17.5,     // 首領房拉遠
   follow: 9,          // 跟隨平滑率（1 - exp(-rate*dt)）
   lookAhead: 1.3,
+  // 橫式：固定距離
+  landscape: { fov: 40, pitch: 52, dist: 14.5, distBoss: 17.5, focusZ: -1.0, shadow: 20, bossBias: { x: 0.3, z: 0.3, max: 4 } },
+  // 直式：依畫面寬度換算距離，保證橫向至少看到 width 公尺；角色放在畫面中上方，避開下方拇指操作區
+  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2, shadow: 28, bossBias: { x: 0.4, z: 0.25, max: 5 } },
 };
 
 export const COMMON = {

@@ -100,9 +100,53 @@ kbd { font: 600 9px/1 ui-monospace, monospace; opacity: 0.7; }
 .ov-actions button:first-child { background: #e8c45a; color: #1b1b1b; font-weight: 700; border-color: #e8c45a; }
 .ov-hint { font-size: 11px !important; color: #9aa0a8 !important; }
 
-#rotate { position: absolute; inset: 0; display: none; place-items: center; background: #1c1e22; font-size: 18px; z-index: 20; pointer-events: auto; }
-@media (orientation: portrait) and (max-width: 900px) { #rotate { display: grid; } }
+/* 開場說明（代表選單類畫面，只用直式） */
+#intro { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10,11,13,0.78); pointer-events: auto; z-index: 12; }
+#intro[hidden] { display: none; }
+.ov-kicker { font-size: 11px !important; letter-spacing: 0.2em; color: #e8c45a !important; margin: 0 0 2px !important; }
+.intro-list { list-style: none; margin: 10px auto; padding: 0; max-width: 300px; text-align: left; font-size: 12.5px; color: #cfd3d8; }
+.intro-list li { display: flex; gap: 10px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,0.08); }
+.intro-list b { flex: none; width: 104px; color: #e8c45a; font-weight: 700; }
+
+/* 直式閘門：手持裝置橫拿、且不在戰鬥中時擋下（由 js/orientation.js 切換 .on） */
+#rotate { position: absolute; inset: 0; display: none; place-items: center; background: #1c1e22; z-index: 30; pointer-events: auto; text-align: center; }
+#rotate.on { display: grid; }
+.rot-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 24px; }
+.rot-card b { font-size: 20px; letter-spacing: 0.12em; }
+.rot-card span { font-size: 13px; color: #aeb4bb; }
+.rot-icon { width: 34px; height: 56px; border: 3px solid #e8c45a; border-radius: 7px; margin-bottom: 6px; animation: rotBack 1.6s ease-in-out infinite; }
+@keyframes rotBack { 0%, 25% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
 #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 5; }
 #proto-tag { position: absolute; right: calc(58px + var(--sr)); top: calc(18px + var(--st)); font-size: 10px; color: rgba(255,255,255,0.4); }
 
 @media (pointer: fine) and (min-width: 1000px) { #joy-hint { display: none; } }
+
+/* ---------- 直式 HUD（主要體驗）：頭像在上、左下搖桿、右下拇指弧形按鈕；橫式維持上方配置 ---------- */
+@media (orientation: portrait) {
+  #party { flex-direction: row; gap: 5px; left: calc(10px + var(--sl)); top: calc(8px + var(--st)); }
+  .pm { width: 102px; height: 38px; gap: 5px; padding: 3px 7px 3px 3px; }
+  .pm.active { transform: translateY(2px); }
+  .pm kbd { display: none; }
+  #objective { top: calc(54px + var(--st)); left: calc(10px + var(--sl)); right: calc(10px + var(--sr)); transform: none; width: fit-content; max-width: none; margin: 0 auto;
+    white-space: normal; font-size: 12.5px; line-height: 1.35; }
+  #objective .tag { flex: none; }
+  #bossbar { top: calc(92px + var(--st)); width: min(78vw, 360px); }
+  #toast { top: calc(128px + var(--st)); left: 12px; right: 12px; transform: none; width: fit-content; margin: 0 auto; white-space: normal; text-align: center; }
+  #banner { top: 24%; }
+  #banner b { font-size: 24px; letter-spacing: 0.18em; }
+  #banner span { max-width: calc(100% - 32px); }
+  #proto-tag { display: none; }
+
+  #joy-zone { top: 42%; width: 50%; }
+  #joy-hint { left: calc(30px + var(--sl)); bottom: calc(70px + var(--sb)); }
+
+  #pad { right: calc(0px + var(--sr)); bottom: calc(10px + var(--sb)); width: 230px; height: 200px; }
+  .btn.atk { width: 78px; height: 78px; right: 18px; bottom: 30px; }
+  .btn.dodge { width: 56px; height: 56px; right: 106px; bottom: 18px; }
+  .btn.skill { width: 58px; height: 58px; right: 100px; bottom: 94px; }
+  .btn.ult { width: 54px; height: 54px; right: 24px; bottom: 120px; }
+  .btn.swap { width: 48px; height: 48px; right: 168px; bottom: 64px; }
+  .btn.summon { width: 52px; height: 52px; right: 164px; bottom: 130px; }
+
+  #btn-awaken { bottom: calc(220px + var(--sb)); }
+}

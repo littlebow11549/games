@@ -1,29 +1,17 @@
 // 灰模實際試玩：用真實鍵盤輸入走完核心迴圈（不用 ?dev=all），沿途截圖並記錄 console。
-// 用法：NODE_PATH=$(npm root -g) node 03_endless_war/proto/qa/playthrough.cjs [--out <資料夾>]
-// 通過條件：走到「副本完成」、console 0 錯誤、角色沒有穿牆、召喚只能用一次、三人都有上場。未通過時結束碼 1。
-const { chromium } = require('playwright');
+// 用法：NODE_PATH=$(npm root -g) node 03_endless_war/proto/qa/playthrough.cjs [--view 390x844|844x390] [--out <資料夾>]
+// 一律從直式開場說明開始；--view 橫式時進戰鬥前轉成橫式，全滅與結算畫面要轉回直式才能操作。
+// 通過條件：走到「副本完成」、console 0 錯誤、角色沒有穿牆、召喚只能用一次、三人都有上場、非戰鬥畫面橫拿會擋下。未通過時結束碼 1。
 const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const serve = require('./serve.cjs');
-const argOut = process.argv.indexOf('--out');
-const OUT = argOut > 0 ? process.argv[argOut + 1] : path.join(os.tmpdir(), 'endless-proto-qa');
-const DPR = 1;
-const PREFIX = '';
+const Q = require('./common.cjs');
+const { OUT, TAG } = Q;
 const LIMIT = 520000;
-fs.mkdirSync(OUT, { recursive: true });
 
 (async () => {
   const t0 = Date.now();
-  const { srv, url: URL } = await serve();
-  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
-  const page = await browser.newPage({ viewport: { width: 844, height: 390 }, deviceScaleFactor: DPR });
-  const log = { errors: [], warnings: [], shots: [], deaths: 0, events: [] };
-  page.on('console', (m) => { const t = m.type(), x = m.text(); if (t === 'error') log.errors.push(x); else if (t === 'warning' && !/GL Driver Message/.test(x)) log.warnings.push(x); });
-  page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
-  await page.goto(URL, { waitUntil: 'load' });
-  await page.waitForFunction(() => window.__proto && window.__proto.state().frames > 5);
-
+  const run = await Q.open();
+  const { page } = run;
+  const log = { view: Q.VIEW, errors: run.errors, warnings: run.warnings, shots: [], deaths: 0, events: [], gate: [] };
   const hist = [];
   let nanReported = false;
   const S = async () => {
@@ -31,7 +19,7 @@ fs.mkdirSync(OUT, { recursive: true });
     hist.push(st); if (hist.length > 6) hist.shift();
     if (!st.player.inside) { log.outside = (log.outside || 0) + 1; if (log.outside === 1) console.log('OUTSIDE walkable area at', st.player); }
     const bad = st.player.x === null || st.player.z === null || st.enemies.some((e) => e.x === null || e.z === null) || st.boss.x === null;
-    if (bad && !nanReported) { nanReported = true; log.nan = true; fs.writeFileSync(`${OUT}/${PREFIX}nan_hist.json`, JSON.stringify({ events: log.events, hist }, null, 1)); console.log('NaN detected'); }
+    if (bad && !nanReported) { nanReported = true; log.nan = true; fs.writeFileSync(`${OUT}/${TAG}nan_hist.json`, JSON.stringify({ events: log.events, hist }, null, 1)); console.log('NaN detected'); }
     return st;
   };
   const wait = (ms) => page.waitForTimeout(ms);
@@ -52,7 +40,7 @@ fs.mkdirSync(OUT, { recursive: true });
     return want;
   }
   async function tap(k) { await page.keyboard.press(k); }
-  async function shot(name) { const f = `${OUT}/${PREFIX}${name}.png`; await page.screenshot({ path: f }); log.shots.push(f); }
+  async function shot(name) { const f = `${OUT}/${TAG}${name}.png`; await page.screenshot({ path: f }); log.shots.push(f); }
   const note = (s) => { log.events.push(`${(elapsed() / 1000).toFixed(1)}s ${s}`); console.log(log.events[log.events.length - 1]); };
 
   // 卡住偵測：一段時間沒移動就往側邊繞
@@ -99,7 +87,8 @@ fs.mkdirSync(OUT, { recursive: true });
         log.deaths++; note(`小隊全滅（第 ${log.deaths} 次），按 R 從 ${s.checkpoint} 號房重來`);
         await keys(new Set());
         if (log.deaths === 1) await shot('xx_wipe_overlay');
-        await tap('KeyR'); await wait(400);
+        const g = await Q.restartViaPortrait(page); if (Q.LAND) log.gate.push({ at: 'wipe', ...g });
+        await wait(150);
         continue;
       }
       if (s.phase === 'awakening' || s.phase === 'done') { await keys(new Set()); await wait(100); continue; }
@@ -171,7 +160,9 @@ fs.mkdirSync(OUT, { recursive: true });
     return false;
   }
 
+  await Q.beginRun(page);
   let s = await S();
+  log.gate.push({ at: 'combat-start', blocked: await Q.gateOn(page), portrait: s.portrait });
   {
   // ---------- 1. 起點：移動、三人切換、普攻、技能、閃避 ----------
   note(`載入完成：phase=${s.phase}，操控 ${s.active}`);
@@ -249,14 +240,21 @@ fs.mkdirSync(OUT, { recursive: true });
   await wait(400);
   s = await S(); note(`結束：phase=${s.phase}，召喚已用=${s.flags.summonUsed}，死亡 ${log.deaths} 次，統計 ${JSON.stringify(s.stats)}`);
   await shot('18_result');
+  // 結算畫面只用直式：橫拿要擋下，轉回直式才看得到
+  if (!Q.LAND) await Q.setView(page, Q.LANDSCAPE);
+  const resultBlocked = await Q.gateOn(page);
+  await shot('18b_result_landscape_gate');
+  await Q.setView(page, Q.PORTRAIT);
+  const resultClear = !(await Q.gateOn(page)) && await page.evaluate(() => !document.getElementById('overlay').hidden);
+  log.gate.push({ at: 'result', blockedInLandscape: resultBlocked, visibleInPortrait: resultClear });
+  log.reloaded = await page.evaluate(() => !window.__qaBoot);
   // 召喚只能用一次：再按 Q 不應出現召喚體
   log.final = s;
   log.elapsedSec = elapsed() / 1000;
-  fs.writeFileSync(`${OUT}/${PREFIX}playlog.json`, JSON.stringify(log, null, 2));
+  fs.writeFileSync(`${OUT}/${TAG}playlog.json`, JSON.stringify(log, null, 2));
   console.log('console errors:', log.errors.length, log.errors.slice(0, 5));
   console.log('warnings (non-GL):', log.warnings.length, log.warnings.slice(0, 5));
-  await browser.close();
-  srv.close();
+  await run.close();
   const f = log.final, checks = {
     '走到副本完成': f.phase === 'done',
     'console 0 錯誤': log.errors.length === 0,
@@ -265,9 +263,13 @@ fs.mkdirSync(OUT, { recursive: true });
     '召喚用過且只能用一次': f.flags.summonUsed === true && !!log.summonRetest && log.summonRetest.summonActiveAfter === false,
     '三人都上場（切換 ≥ 3）': f.stats.switches >= 3,
     '技能 ≥ 3、閃避 ≥ 1': f.stats.skills >= 3 && f.stats.dodges >= 1,
+    [`戰鬥用 ${Q.LAND ? '橫式' : '直式'} 進行且未被擋`]: log.gate[0].blocked === false && log.gate[0].portrait === !Q.LAND,
+    '結算畫面橫拿擋下、直式可見': resultBlocked && resultClear,
+    '全程沒有重載': !log.reloaded,
+    ...(Q.LAND && log.deaths ? { '全滅畫面橫拿擋下、轉直式後可重來': log.gate.filter((g) => g.at === 'wipe').every((g) => g.blockedInLandscape && g.clearInPortrait) } : {}),
   };
   let ok = true;
   for (const [k, v] of Object.entries(checks)) { console.log(v ? 'PASS' : 'FAIL', k); ok = ok && v; }
-  console.log('截圖與紀錄：', OUT);
+  console.log('視窗', `${Q.VIEW.width}x${Q.VIEW.height}`, '截圖與紀錄：', OUT);
   process.exit(ok ? 0 : 1);
 })().catch((e) => { console.error('SCRIPT FAIL', e); process.exit(1); });

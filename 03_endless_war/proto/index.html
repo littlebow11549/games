@@ -63,15 +63,15 @@
     <div class="ov-card">
       <h2>灰模原型・操作</h2>
       <table>
-        <tr><th>移動</th><td>WASD／方向鍵；手機：左半邊拖曳</td></tr>
+        <tr><th>移動</th><td>WASD／方向鍵；手機：左下區域拖曳</td></tr>
         <tr><th>普攻</th><td>J（按住連打）</td></tr>
         <tr><th>閃避</th><td>Space（無敵、可穿過子彈）</td></tr>
         <tr><th>技能</th><td>K：衛焰 爆炎衝刺／沈霆 連鎖閃電／白芷 治療區・淨化</td></tr>
-        <tr><th>切換隊員</th><td>1／2／3 或 Tab；點左上角頭像</td></tr>
+        <tr><th>切換隊員</th><td>1／2／3 或 Tab；點頭像（直式在上方、橫式在左上）</td></tr>
         <tr><th>合力技</th><td>L（量表滿時）</td></tr>
         <tr><th>喚醒／召喚</th><td>E 喚醒倒下的巨獸；Q 召喚（喚醒後可用一次）</td></tr>
       </table>
-      <p class="ov-hint">只驗證手感與核心迴圈；灰色方塊與膠囊都是佔位，不是正式美術。</p>
+      <p class="ov-hint">只驗證手感與核心迴圈；灰色方塊與膠囊都是佔位，不是正式美術。說明面板只用直式，戰鬥中可直拿或橫拿。</p>
       <div class="ov-actions">
         <button data-cmd="close">繼續</button>
         <button data-cmd="room">從本房重來</button>
@@ -80,7 +80,23 @@
     </div>
   </div>
 
-  <div id="rotate"><div>請把手機轉成橫式</div></div>
+  <div id="intro" hidden>
+    <div class="ov-card">
+      <p class="ov-kicker">灰模原型・開場說明</p>
+      <h2>無盡之戰</h2>
+      <p>山海因子不相容的人化成了異化巨獸。帶衛焰、沈霆、白芷三人小隊穿過戰鬥房，擊倒首領朱厭，再喚醒牠的人性。</p>
+      <ul class="intro-list">
+        <li><b>移動</b>左下拖曳／WASD</li>
+        <li><b>攻擊・閃避・技能</b>右下按鈕／J・Space・K</li>
+        <li><b>切換隊員</b>點上方頭像／1・2・3、Tab</li>
+      </ul>
+      <p class="ov-hint">選單與說明只用直式；進入戰鬥後直拿、橫拿都能玩。</p>
+      <div class="ov-actions"><button data-cmd="begin">開始</button></div>
+      <p class="ov-hint">鍵盤：Enter 開始</p>
+    </div>
+  </div>
+
+  <div id="rotate" aria-hidden="true"><div class="rot-card"><div class="rot-icon" aria-hidden="true"></div><b>請轉回直式</b><span>把手機轉直就能繼續。戰鬥中可以直玩或橫玩。</span></div></div>
   <div id="flash"></div>
   <div id="proto-tag">灰模原型 v0.1</div>
 </div>

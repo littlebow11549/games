@@ -9,6 +9,7 @@ import { Party } from './party.js';
 import { Enemies } from './enemies.js';
 import { Boss, Summon } from './boss.js';
 import { CameraRig } from './camera.js';
+import { OrientationGate, isHandheld } from './orientation.js';
 
 const params = new URLSearchParams(location.search);
 const DEV = params.get('dev') === 'all';
@@ -22,7 +23,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1c1e22);
 scene.fog = new THREE.Fog(0x1c1e22, 32, 62);
-const camera = new THREE.PerspectiveCamera(CAM.fov, 16 / 9, 0.5, 200);
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / Math.max(1, window.innerHeight), 0.5, 200);
 
 scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x2c2f36, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 1.7);
@@ -37,7 +38,7 @@ const game = {
   scene, camera, renderer, hud,
   time: 0, hitstop: 0, meter: 0, god: false, frozenEnemies: false,
   phase: 'start', checkpoint: 0, room: 0, helpOpen: false,
-  flags: {}, stats: {}, summon: null,
+  flags: {}, stats: {}, summon: null, handheld: isHandheld(), rotations: 0,
 };
 game.input = new Input(hud);
 game.world = new World(scene);
@@ -47,8 +48,11 @@ game.party = new Party(game);
 game.boss = new Boss(game);
 const rig = new CameraRig(camera, params.get('cam') === 'iso' ? 45 : CAM.yaw);
 
+const gate = new OrientationGate(document.getElementById('rotate'), () => ({
+  handheld: game.handheld, landscape: window.innerWidth > window.innerHeight, phase: game.phase, helpOpen: game.helpOpen,
+}));
 Object.defineProperty(game, 'frozen', {
-  get() { return game.helpOpen || ['dead', 'done', 'awakening'].includes(game.phase); },
+  get() { return game.helpOpen || gate.blocked || ['intro', 'dead', 'done', 'awakening'].includes(game.phase); },
 });
 game.moveVector = () => { const m = game.input.move(); return rig.screenToWorld(m.x, m.y); };
 game.canAwaken = () => {
@@ -83,9 +87,9 @@ function resetTo(room) {
     game.enemies.spawn('dummy', 3.5, 2.5, { instant: true });
   }
   game.phase = room === 0 ? 'start' : room === 1 ? 'toCombat' : 'toBoss';
-  game.hud.objective(room === 2 ? '進入首領房 →' : room === 1 ? '進入戰鬥房 →' : '試打假人，然後往右前進（WASD／左側拖曳）');
-  rig.wantDist = CAM.dist;
-  rig.snap(sp[0], sp[1] - 1.0);
+  game.hud.objective(room === 2 ? '進入首領房 →' : room === 1 ? '進入戰鬥房 →' : '試打假人，然後往右前進（WASD／左下拖曳）');
+  rig.setBoss(false);
+  rig.snap(sp[0], sp[1] + rig.focusZ);
 }
 
 function startCombat() {
@@ -119,7 +123,7 @@ function startBoss() {
   game.phase = 'boss';
   game.checkpoint = 2;
   game.world.setDoor('d3', false);
-  rig.wantDist = CAM.distBoss;
+  rig.setBoss(true);
   game.boss.activate();
   game.hud.banner('巨獸・朱厭', '〈西山經〉見則大兵：牠出現，就有戰爭');
   game.hud.objective('擊倒巨獸・朱厭（看地面紅色預警閃避）');
@@ -182,7 +186,14 @@ game.onWipe = () => {
   document.querySelector('#overlay [data-cmd="room"]').textContent = '從本房重來';
 };
 
+function begin() {
+  if (game.phase !== 'intro' || gate.blocked) return;
+  document.getElementById('intro').hidden = true;
+  game.phase = 'start';
+}
+
 hud.onCommand = (cmd) => {
+  if (cmd === 'begin') { begin(); return; }
   if (cmd === 'close') { game.helpOpen = hud.toggleHelp(false); return; }
   game.helpOpen = hud.toggleHelp(false);
   resetTo(cmd === 'start' ? 0 : game.checkpoint);
@@ -190,6 +201,7 @@ hud.onCommand = (cmd) => {
 
 function flow() {
   const h = game.party.active, inp = game.input;
+  if (game.phase === 'intro') { if (inp.consume('interact', 1) || inp.consume('attack', 1)) begin(); return; }
   if (inp.consume('help', 1)) game.helpOpen = hud.toggleHelp();
   if ((game.phase === 'dead' || game.phase === 'done') && inp.consume('restart', 1)) { resetTo(game.checkpoint); return; }
   if (game.helpOpen) return;
@@ -227,14 +239,20 @@ function updateOccluders() {
 }
 
 // ---------- 主迴圈 ----------
+// 旋轉時只重算鏡頭與陰影範圍，遊戲狀態不動（不重載、不丟進度）
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight;
+  const w = window.innerWidth, h = Math.max(1, window.innerHeight);
   renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  const wasPortrait = rig.portrait;
+  if (rig.configure(w / h) && wasPortrait !== undefined && game.frames > 0) game.rotations++;
+  const s = rig.p.shadow;
+  Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s });
+  sun.shadow.camera.updateProjectionMatrix();
+  document.body.classList.toggle('portrait', rig.portrait);
+  gate.sync();
 }
 window.addEventListener('resize', resize);
-resize();
+window.addEventListener('orientationchange', () => setTimeout(resize, 60));
 
 const _camTarget = new THREE.Vector3();
 let last = performance.now();
@@ -243,6 +261,8 @@ function frame(now) {
   const real = Math.min(0.05, (now - last) / 1000);
   last = now;
   frames++;
+  game.frames = frames;
+  gate.sync();
   game.input.tick(now / 1000);
   game.hitstop = Math.max(0, game.hitstop - real);
   const dt = game.frozen && game.phase !== 'awakening' ? 0 : (game.hitstop > 0 ? real * 0.06 : real);
@@ -257,18 +277,21 @@ function frame(now) {
   game.fx.update(real, window.innerWidth, window.innerHeight);
 
   const h = game.party.active;
-  // 首領戰時鏡頭往首領偏 30%（最多 4 公尺），讓預警與角色同時入鏡
-  _camTarget.set(h.pos.x, 0, h.pos.z - 1.0);
+  // 首領戰時鏡頭往首領偏移（橫式 30%、最多 4 公尺；直式左右較窄，橫向偏 40%、最多 5 公尺），讓預警、角色與首領同時入鏡
+  // focusZ：直式把角色放在畫面中上方，避開下方拇指區
+  _camTarget.set(h.pos.x, 0, h.pos.z + rig.focusZ);
   if (game.phase === 'boss' && game.boss.state === 'intro') {
     // 首領登場：鏡頭先帶到巨獸身上
-    _camTarget.set(game.boss.pos.x - 2, 0, game.boss.pos.z - 3.5);
+    _camTarget.set(game.boss.pos.x - 2, 0, game.boss.pos.z + rig.focusZ - 2.5);
   } else if (game.phase === 'boss' && game.boss.alive) {
-    let ox = (game.boss.pos.x - h.pos.x) * 0.3, oz = (game.boss.pos.z - h.pos.z) * 0.3;
+    const bias = rig.p.bossBias;
+    let ox = (game.boss.pos.x - h.pos.x) * bias.x, oz = (game.boss.pos.z - h.pos.z) * bias.z;
     const ol = Math.hypot(ox, oz);
-    if (ol > 4) { ox *= 4 / ol; oz *= 4 / ol; }
+    if (ol > bias.max) { ox *= bias.max / ol; oz *= bias.max / ol; }
     _camTarget.x += ox; _camTarget.z += oz;
   }
   rig.update(real, _camTarget, game.moveVector(), game.fx.trauma, now / 1000);
+  scene.fog.near = rig.dist + 17; scene.fog.far = rig.dist + 47;
   sun.position.set(h.pos.x + 8, 22, h.pos.z + 10);
   sun.target.position.set(h.pos.x, 0, h.pos.z);
   updateOccluders();
@@ -283,7 +306,7 @@ window.__proto = {
   state() {
     const p = game.party, b = game.boss;
     return {
-      phase: game.phase, checkpoint: game.checkpoint, time: +game.time.toFixed(2), frames, meter: Math.floor(game.meter),
+      phase: game.phase, checkpoint: game.checkpoint, portrait: rig.portrait, gate: gate.blocked, rotations: game.rotations, handheld: game.handheld, time: +game.time.toFixed(2), frames, meter: Math.floor(game.meter),
       active: p.active.def.id, activeIndex: p.index,
       party: p.members.map((m) => ({ id: m.def.id, hp: Math.round(m.hp), max: m.max, alive: m.alive, skillCd: +m.skillCd.toFixed(2) })),
       player: { x: +h0().pos.x.toFixed(2), z: +h0().pos.z.toFixed(2), state: h0().state, iframe: h0().iframe > 0, inside: game.world.walkable(h0().pos.x, h0().pos.z) },
@@ -310,4 +333,7 @@ if (DEV) {
 
 const startRoom = DEV ? Math.max(0, Math.min(2, Number(params.get('room') || 0))) : 0;
 resetTo(startRoom);
+// 開場說明：代表「戰鬥以外的畫面」，只能直式看；?dev=all 直接進戰鬥
+if (!DEV || params.get('intro') === '1') { game.phase = 'intro'; document.getElementById('intro').hidden = false; }
+resize();
 requestAnimationFrame(frame);
