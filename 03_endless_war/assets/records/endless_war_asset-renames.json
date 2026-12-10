@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "game": "03_endless_war",
+  "readme": "舊檔名→新檔名。收件部改名時同步更新 inventory、index 與所有引用，不覆蓋舊檔。目前沒有任何改名。",
+  "files": [],
+  "proposed": [
+    {
+      "old": "03_endless_war/assets/source/pic/sheet/endless_war_spirit_cast04_zheng.png",
+      "new": "03_endless_war/assets/source/pic/sheet/endless_war_spirit27_zheng.png",
+      "reason": "不符 前綴_類別NN_用途",
+      "status": "待中央決定"
+    },
+    {
+      "old": "03_endless_war/assets/source/pic/sheet/endless_war_spirit_cast07_qinggeng.png",
+      "new": "03_endless_war/assets/source/pic/sheet/endless_war_spirit28_qinggeng.png",
+      "reason": "同上",
+      "status": "待中央決定"
+    }
+  ],
+  "notes": [
+    {
+      "item": "專輯封面 01、02",
+      "detail": "兩首曲目同一張圖（SHA-256 相同），只存 endless_war_cover02.jpg；不是改名。"
+    },
+    {
+      "item": "標誌 logo01／05／06",
+      "detail": "GPT 以類別號當版本號；v2～v4 沒有放進 branding/（v3、v4 在 artbook/downloads/logo-v3.zip、logo-v4.zip，檔名無前綴）。未改名。"
+    }
+  ]
+}

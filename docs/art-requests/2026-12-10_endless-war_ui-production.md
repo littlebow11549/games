@@ -8,6 +8,11 @@
 - 推送分支：見 [README](README.md)
 - 依據：介面初稿 ui01～05（[AR-037](2026-12-10_endless-war_interface.md)）、標誌 logo06（已定案）、[VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md)
 
+> **2026-12-10 修訂（依遊戲總監審核與使用者定案的視覺決定）**：見 [VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md) 與修訂單 [AR-044](2026-12-10_endless-war_art-revisions.md)。
+> - 初稿 ui01、02、03、05 被總監退回：版面可以留，外觀沒有青銅語言。本單的外觀以 AR-044 重做後的 ui 為準：鼎耳或編鐘形框、玉璧形按鈕、雲雷紋飾帶、鏽綠加金線、魔導青光線。
+> - 可以先做不受影響的圖示類：技能、獸魂、碎片、精靈祝福卡面插圖。
+> - 衛焰的辨識色是 #E88826。
+
 ## 目的
 把介面初稿擴充成整套可以接進遊戲的元件。視覺語言照初稿：
 - 青銅禮器：雲雷紋、饕餮紋、鏽綠。

@@ -8,6 +8,12 @@
 - 推送分支：見 [README](README.md)
 - 依據：[STORY.md](../../03_endless_war/STORY.md)（使用者已確認的劇本，不改劇情）；人物與群像設定圖 V2；分鏡 storyboard01（衛焰覺醒）
 
+> **2026-12-10 修訂（依遊戲總監審核與使用者定案的視覺決定）**：見 [VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md) 與修訂單 [AR-044](2026-12-10_endless-war_art-revisions.md)。
+> - 白崇、司鏡的立繪與插畫等 AR-044 修訂版：白崇改成 40 多歲、疲憊；司鏡改成溫和長輩，不能一眼看出是壞人。
+> - 帝江照 cover34。
+> - 神焰・畢方（cg23）照 AR-044 的 sheet20。
+> - 其他可以立即開始。不要畫櫻花和日式屋頂。
+
 ## 目的
 - 劇情對話和過場都只在直式畫面播放。
 - 對話用立繪。

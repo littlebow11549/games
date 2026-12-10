@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 《無盡之戰》遊戲總監首審 86 件（62 通過、17 小修、7 退回），使用者照建議定案 10 項視覺決定；發出修訂單 AR-044（含巨靈畢方設定）並修訂 AR-036、039～043；收檔紀錄與總閘門模塊 04 PASS。[交接](handoffs/2026-12-10-endless-war.md) · [視覺方向](../03_endless_war/VISUAL_DIRECTION.md) · [AR-044](art-requests/2026-12-10_endless-war_art-revisions.md)
+
 2026-12-10 · AR-037 介面與 AR-038 載入畫面初稿接入原型 `?ui=field`。視覺設定冊共 108 頁，第 37–41 頁依序為載入、出擊、直式戰鬥、橫式戰鬥與操作面板。[手機版設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf) · [介面交付](../docs/art-requests/2026-12-10_endless-war_interface.md) · [載入交付](../docs/art-requests/2026-12-10_endless-war_loading.md)
 
 2026-12-10 · 《無盡之戰》視覺設定冊增訂為 103 頁。第 41 頁雷暴列車改走連續箱梁軌道，鎖鏈獨立錨定高處浮島；第 42 頁補上組裝說明。第 85–102 頁收錄兩組山海精靈，每組一頁索引與八張獨立檔案。第 103 頁保留關卡介紹。[完整設定冊](../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [手機版](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
