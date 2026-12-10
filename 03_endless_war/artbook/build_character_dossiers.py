@@ -7,8 +7,10 @@ Requires PyMuPDF, Pillow, fonttools and Noto Sans CJK Regular/Bold TTCs.
 import argparse
 import hashlib
 import json
+import os
 import re
 import struct
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 
@@ -107,7 +109,7 @@ class Dossiers(Book):
         self.draw_text(1036, 33, title, 13.5, MUTED, "B", "right")
         self.line(44, 46, 1036, 46, RULE, 0.75)
         self.line(44, 724, 1036, 724, RULE, 0.75)
-        self.draw_text(44, 749, "回人物名錄", 13, MUTED, "B")
+        self.draw_text(44, 749, "返回封面" if target == 0 else "回人物名錄", 13, MUTED, "B")
         self.addlink((38, 727, 144, 765), target)
         if opposite:
             label, where = opposite
@@ -145,9 +147,7 @@ class Dossiers(Book):
     def directory(self, part):
         self.new()
         other = 1 if part else 2
-        self.chrome(
-            "人物名錄", self.page_number, self.page_number - 1, (TOC_TITLES[1 - part], other)
-        )
+        self.chrome("人物名錄", self.page_number, 0, (TOC_TITLES[1 - part], other))
         self.draw_text(44, 102, "人物名錄", 43, INK, "B")
         self.draw_text(45, 145, TOC_TITLES[part], 20, BODY, "B")
         self.draw_text(1036, 141, "選取姓名前往人物設定", 14, MUTED, align="right")
@@ -194,6 +194,11 @@ class Dossiers(Book):
             label_width = self.width(label, 19, "B")
             self.draw_text(x + label_width + 13, y + 24, en, 9.8, MUTED, "B")
             self.paragraph((x, y + 35, x + 475, y + 126), p[key], 17, 23.5, BODY)
+        if related := p.get("related_profile"):
+            where = EXPECTED_IDS.index(related)
+            label = "關聯人物設定　／　" + self.people[where]["name"]
+            self.draw_text(510, 749, label, 13, accent, "B")
+            self.addlink((503, 727, 521 + self.width(label, 13, "B"), 765), 3 + 2 * where)
         self.bookmarks.append([2, p["name"], self.page_number])
 
     def drawing(self, i, p):
@@ -225,7 +230,7 @@ class Dossiers(Book):
                 "author": "無盡之戰",
             }
         )
-        self.doc.save(output, garbage=4, deflate=True)
+        self.doc.save(output, garbage=4, deflate=True, no_new_id=True)
         self.doc.close()
         self.verify(output)
 
@@ -273,6 +278,9 @@ def main():
     a = cli.parse_args()
     people = json.loads(a.profiles.read_text(encoding="utf-8"))
     manifest = json.loads(a.manifest.read_text(encoding="utf-8"))
+    # Pin FontTools' embedded timestamp to the edition date for byte-identical rebuilds.
+    edition_date = datetime.strptime(manifest["date"], "%Y.%m.%d").replace(tzinfo=UTC)
+    os.environ.setdefault("SOURCE_DATE_EPOCH", str(int(edition_date.timestamp())))
     book = Dossiers(manifest, people, a.repo, a.fonts)
     book.build(a.out)
     print(f"24 dossiers, 51 pages, {a.out.stat().st_size:,} bytes: {a.out}")
