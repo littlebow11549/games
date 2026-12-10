@@ -1,0 +1,74 @@
+# AR-039 無盡之戰：Tripo 巨獸、古神與敵人模型
+
+- 狀態：待製作
+- 發單部門：中央（階段二，代 ⑥ 角色動作部；使用者 2026-12-10 指示能發的需求先發）
+- 需求對象：GPT（含 Tripo）
+- 付費：Tripo 點數。開工前先估算，點數不足就回報中央
+- 交付資料夾：原始輸出 `03_endless_war/assets/source/model/beasts/`；遊戲用 GLB 放 `03_endless_war/assets/runtime/models/beasts/` 和 `.../enemies/`；紀錄寫進 `03_endless_war/assets/records/endless_war_tripo-log.csv`
+- 推送分支：見 [README](README.md)
+- 依據：巨獸與神祇設定圖 V2（AR-032）、群像 cast、精靈增補（AR-035）
+
+## 目的
+做出首領、古神與小怪的 3D 模型。**同一隻首領只做一個模型，兩種場合共用：**
+- 副本裡的首領戰：遊戲縮小到房間裝得下（使用者 2026-12-10：「可以適度降低，盡量能符合關卡裝得下」）。
+- 巨獸決戰：遊戲放大到比高樓還大。
+
+## 製作順序
+1. 朱厭和第一區的小怪（垂直切片）
+2. 相柳、夔、狍鴞、燭龍
+3. 藏鏡者（帝江）、古神群
+4. 其餘小怪、獵獸菁英
+
+## 首領與古神
+
+| 檔名（runtime） | 依據 | 綁骨方式 | 面數上限 | 貼圖 |
+|---|---|---|---|---|
+| `endless_war_beast01_zhuyan.glb` | sheet11_zhuyan_v2 | biped（猿形）；攻擊用 slash | 20,000 | 2048 |
+| `endless_war_beast02_xiangliu.glb` | sheet12_xiangliu_v2 | 蛇身用 serpentine 綁骨；九個頭頸做成獨立節點，Claude 用程式擺動 | 20,000 | 2048 |
+| `endless_war_beast03_kui.glb` | sheet13_kui_v2 | 單足，不適合一般步行骨架：用 others 綁骨或不綁骨，跳躍與雷擊由程式處理 | 20,000 | 2048 |
+| `endless_war_beast04_paoxiao.glb` | sheet14_paoxiao_v2 | quadruped | 20,000 | 2048 |
+| `endless_war_beast05_zhulong.glb` | sheet15_zhulong_v2 | serpentine | 20,000 | 2048 |
+| `endless_war_beast06_dijiang.glb` | sheet16_cangjingzhe_v2 | 六足用 hexapod；四翼做成獨立節點，由程式擺動；鏡面臉獨立材質 | 20,000 | 2048 |
+| `endless_war_god01_shu-hu.glb`、`god02_xiwangmu.glb`、`god03_xingtian.glb` | sheet17_ancient-gods_v2、cast09～12 | 不綁骨；靠 shader 與程式做出降臨感 | 各 12,000 | 2048 |
+
+**每隻首領都要有：**
+- 獸核：發光的弱點，用獨立材質，另附 emissive 貼圖。
+- 燭龍：睜眼（白晝）、閉眼（黑夜）兩組 emissive 貼圖。
+- 獸魂（喚醒後的召喚技）不另做模型，由 Claude 用靈體材質換掉原材質。
+- 遠近兩種距離都要看得清楚：副本裡縮成約 6～10 m，巨獸決戰放大到 50～80 m。輪廓和原典特徵要在兩種距離都認得出來，例如朱厭的白頭赤足、相柳九首、夔一足。
+
+## 小怪與獵獸部隊
+
+| 檔名 | 依據 | 綁骨 | 面數 | 貼圖 |
+|---|---|---|---|---|
+| `endless_war_enemy01`～`06`（衝撞、遠程吐息、群體小型、自爆、飛行、重甲） | sheet18_minor-enemies_v2 | 依形體選 quadruped、avian、others | 3,000 | 1024 |
+| `endless_war_enemy07_hunter-soldier.glb`、`enemy08_light-mech.glb` | sheet18 | biped、others | 3,000 | 1024 |
+| `endless_war_enemy09_hunter-elite.glb` | cast04_hunter-elite | biped | 5,000 | 1024 |
+| `endless_war_enemy10_core-guard.glb` | cast05_core-guard | biped | 3,000 | 1024 |
+
+**說明：**
+- 聯邦菁英的 8 種精靈（spirit11～18）不做模型：菁英共用 enemy09，靠精靈的靈相特效（AR-041）和配色區分。
+- 小怪群體出現時會同時有 20 隻以上：面數一定要守住，貼圖可以共用圖集。
+
+## 共同規格
+- 流程：
+  1. image-to-3D。
+  2. 檢查 rendered image。
+  3. rig-check，依檢測結果選 rig type；生物用 `v2.5-20260210`。
+  4. validate-rig。
+  5. 套動作：生物各有一個移動預設，例如 quadruped walk、serpentine march；人形用 idle、run、slash、shoot、hurt、fall。
+  6. smart low poly。
+  7. 輸出 GLB。
+- 座標：Y 軸朝上、1 單位 = 1 公尺、原點在底部中心、面向 +Z。交付時用以下尺寸，遊戲內再縮放：
+  - 首領：約 8 m
+  - 古神：約 6 m
+  - 小怪：1～2.5 m
+- 紀錄、根骨與禁止事項同 [AR-036](2026-12-10_endless-war_tripo-characters.md)。
+
+## 檢查方式（Claude 收檔後執行）
+- `validate-glb.mjs`：依上表面數與貼圖上限；有骨架的加 `--rigged`。
+- 用遊戲鏡頭截兩種尺度：副本首領房、巨獸決戰遠景。
+- 遊戲總監逐隻對照設定圖與原典特徵，審完再請使用者驗收。
+
+## 交付紀錄
+（GPT 填寫）

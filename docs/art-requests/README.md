@@ -62,6 +62,12 @@
 | AR-035 | 無盡之戰 | 聯邦菁英與未來角色精靈各八種 | 檢查完成待驗收 | [需求](2026-12-10_endless-war_spirit-expansion.md) | 角色設定原圖與圖鑑 |
 | AR-037 | 無盡之戰 | 遊戲介面 | 初稿待驗收 | [需求](2026-12-10_endless-war_interface.md) | 原型與視覺設定冊 |
 | AR-038 | 無盡之戰 | 載入畫面 | 初稿待驗收 | [需求](2026-12-10_endless-war_loading.md) | 原型與視覺設定冊 |
+| AR-036 | 無盡之戰 | Tripo 角色模型、綁骨與動作（6 位可操作角色、神焰・畢方、巨靈畢方、3 位劇情 NPC） | 待製作 | [需求](2026-12-10_endless-war_tripo-characters.md) | `03_endless_war/assets/runtime/models/characters/` |
+| AR-039 | 無盡之戰 | Tripo 巨獸、古神與敵人模型（6 首領、古神、小怪、獵獸部隊） | 待製作 | [需求](2026-12-10_endless-war_tripo-beasts.md) | `03_endless_war/assets/runtime/models/` |
+| AR-040 | 無盡之戰 | 介面量產（技能圖示、精靈祝福卡、世界地圖、HUD 零件、巨獸決戰 HUD 等） | 待製作 | [需求](2026-12-10_endless-war_ui-production.md) | `03_endless_war/assets/source/pic/ui/`、`icons/` |
+| AR-041 | 無盡之戰 | 靈相與特效貼圖 | 待製作 | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
+| AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 待製作 | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
+| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 待製作 | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
