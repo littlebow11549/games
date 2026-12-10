@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 畢方靈獸紋章第五版待驗收。鳥首、單足與雙肩連成一體，火翼從肩部回抱成圓。內含 1024 至 32 px 桌面圖示、透明紋章及中英日標誌組合。[圖示預覽](../03_endless_war/artbook/downloads/bifang-icon-v5-preview.jpg) · [下載 PNG 素材包](../03_endless_war/artbook/downloads/bifang-icon-v5.zip)
+
 2026-12-10 · 畢方紋章第四版採左右火羽環抱、頂端交疊的圓環，中央透空供三語金字橫跨；待使用者選定。[組合預覽](../03_endless_war/artbook/downloads/logo-v4-preview.jpg) · [第四版原圖與向量包](../03_endless_war/artbook/downloads/logo-v4.zip)
 
 2026-12-10 · 畢方徽章第三版待驗收。火羽、長喙與青色細斷環已組入繁中、英、日三款金字。手機版 PDF 維持原頁序，可搜尋人物文字。[徽章預覽](../03_endless_war/artbook/downloads/logo-v3-preview.jpg) · [三語 PNG 與 SVG](../03_endless_war/artbook/downloads/logo-v3.zip) · [51 頁人物冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [85 頁視覺冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
