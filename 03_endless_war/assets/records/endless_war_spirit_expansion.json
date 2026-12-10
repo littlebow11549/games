@@ -1,0 +1,583 @@
+{
+  "title": "無盡之戰｜山海精靈增補圖鑑",
+  "status": "未接入遊戲，外觀與角色配對待選定",
+  "design_reference": "03_endless_war/assets/source/pic/sheet/endless_war_spirit01_weiyan.png 等十種既有掌上靈體。",
+  "source_reference": "《山海經》各篇見 chapter。原典欄為意譯；造型、搭檔能力與動作為本作設計。",
+  "reference_url": "https://github.com/NiuTrans/Classical-Modern/tree/main/双语数据/山海经",
+  "groups": {
+    "federal": "聯邦菁英職能提案",
+    "reserve": "未來可操作角色備選"
+  },
+  "asset_spec": "每檔單體完整 RGBA PNG；body_bounds 為透明度至少 96 的外接矩形，左、上含端點，右、下不含端點。anchor 為原圖歸一化中心。命名及母檔像素以各筆記錄為準。",
+  "spirits": [
+    {
+      "order": 0,
+      "id": "F01",
+      "group": "federal",
+      "slug": "bo",
+      "name": "駮",
+      "role": "破陣先鋒",
+      "chapter": "西山經・中曲之山",
+      "lore": "形似白馬，黑尾、一角，生虎牙爪。",
+      "design": "把角、虎牙和前爪收在同一道衝刺斜線上。白身掠過後，黑尾在空中留下一筆。",
+      "skill": "破線",
+      "ability": "搭檔正面擋下一擊，駮立即踏出一條短衝路徑，讓後排穿過第一道防線。",
+      "animation": "待機時蜷蹄停在護腕上。搭檔壓低手肘，駮便伸爪、低角，沿手臂的朝向躍出。",
+      "file": "assets/source/pic/sheet/endless_war_spirit11_bo.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        55,
+        169,
+        1229,
+        1046
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1b31a0ac10a71f4ded270a1fa5202eecea9b6398f7c929dca07e01447d4b1403"
+    },
+    {
+      "order": 1,
+      "id": "F02",
+      "group": "federal",
+      "slug": "gudiao",
+      "name": "蠱雕",
+      "role": "高空索敵",
+      "chapter": "南山經・鹿吳之山",
+      "lore": "形似雕，頭上生角，叫聲像嬰兒。",
+      "design": "收攏的翼尖和額角構成下探的鉤形。亮黃只落在眼線與翼刃，俯衝方向清楚。",
+      "skill": "回聲釘",
+      "ability": "從高處發出一聲短鳴，將掩體後第一個移動目標的位置留在搭檔視野。",
+      "animation": "平時在肩線上方盤旋；發現動靜時突然合翼，倒掛一拍再朝聲源俯衝。",
+      "file": "assets/source/pic/sheet/endless_war_spirit12_gudiao.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        284,
+        124,
+        1111,
+        1061
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "438deb5bb3a1de878308995b64ae8f61dbfddb9596d87c955831c3fa8c015c70"
+    },
+    {
+      "order": 2,
+      "id": "F03",
+      "group": "federal",
+      "slug": "mingshe",
+      "name": "鳴蛇",
+      "role": "通訊干擾",
+      "chapter": "中山經・鮮山",
+      "lore": "形似蛇而有四翼，鳴聲像磬。",
+      "design": "細長蛇軀穿過前後兩對翼片。振動從前翼傳至後翼，鈷藍翼緣逐節亮起。",
+      "skill": "四翼消音",
+      "ability": "在兩個障礙物間架起一道短暫靜音幕，讓穿幕的小隊避開聲紋偵測。",
+      "animation": "蛇尾鬆鬆扣在通訊器邊。同步時四翼依序彈開，幕面消散才重新收翼。",
+      "file": "assets/source/pic/sheet/endless_war_spirit13_mingshe.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        88,
+        64,
+        1179,
+        1207
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e4334e0bcea48881effa485b6275fc30c9c4abd29c74ce90708e754d28696a43"
+    },
+    {
+      "order": 3,
+      "id": "F04",
+      "group": "federal",
+      "slug": "changyou",
+      "name": "長右",
+      "role": "災區搜救",
+      "chapter": "南山經・長右之山",
+      "lore": "形似禺猴，生有四耳，原典記其聲「如吟」。",
+      "design": "兩對耳廓指向不同方位。長前臂像擺錘，讓蹲伏的輪廓也看得出猿形。",
+      "skill": "四向聽診",
+      "ability": "貼住斷牆，從瓦礫的細小震動辨認呼救方向。搭檔轉向正確位置時，四耳會一齊前傾。",
+      "animation": "平時單手攀住肩帶。聽診時雙掌貼牆，四耳輪流轉動，鎖定後朝同一側定住。",
+      "file": "assets/source/pic/sheet/endless_war_spirit14_changyou.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        197,
+        66,
+        1058,
+        1205
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "99988b87369af160ae8ac0cd303e842446829f5c069d1ee37fe2343c5a9d8490"
+    },
+    {
+      "order": 4,
+      "id": "F05",
+      "group": "federal",
+      "slug": "menghuai",
+      "name": "孟槐",
+      "role": "撤離護衛",
+      "chapter": "北山經・譙明之山",
+      "lore": "形似貆，身披赤毫，原典記其聲「如榴榴」。",
+      "design": "把背刺壓成一束貼地的朱紅刷痕。每根刺的銀白尖端，都朝向要保護的一側。",
+      "skill": "逆刺路標",
+      "ability": "在撤離者身後留下逆向刺標。追蹤者通過時刺標逐枚豎起，替護衛報出接近方向。",
+      "animation": "習慣貼著鞋側小跑。聽見後方腳步，背刺由尾向頸一排排豎起。",
+      "file": "assets/source/pic/sheet/endless_war_spirit15_menghuai.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        68,
+        330,
+        1203,
+        951
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "aaac2fa727d0d908fcbf0cb2a386c95334d6a36025fe6f062454489a178f2e96"
+    },
+    {
+      "order": 5,
+      "id": "F06",
+      "group": "federal",
+      "slug": "huan",
+      "name": "讙",
+      "role": "聲紋誘導",
+      "chapter": "西山經・翼望之山",
+      "lore": "形似狸，一眼三尾。原典形容牠的鳴聲「如奪百聲」。",
+      "design": "正中的單眼作為視覺焦點。三條尾巴沿不同弧線離身，每一條都能單獨指向一處。",
+      "skill": "三尾假訊",
+      "ability": "三尾各記下一段腳步聲，再從三處依序播放，誘使巡邏者調轉面向。",
+      "animation": "待機時三尾輕敲不同節拍。搭檔張開三指，對應的尾端依序亮起、放出聲音。",
+      "file": "assets/source/pic/sheet/endless_war_spirit16_huan.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        55,
+        41,
+        1196,
+        1211
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "41b41597083b8c5580b030a12ba24138d2168fe497aeb0fb50997a197c252bed"
+    },
+    {
+      "order": 6,
+      "id": "F07",
+      "group": "federal",
+      "slug": "bashe",
+      "name": "巴蛇",
+      "role": "重裝回收",
+      "chapter": "海內南經",
+      "lore": "身形大到能吞象，傳說經過三年才吐出象骨。",
+      "design": "把巨獸尺度收進腹部深圈；粗身層層盤起，金色腹鱗由外向中心漸窄。",
+      "skill": "盤腹轉運",
+      "ability": "暫時吞收一件沉重任務物件。抵達回收點後反向解盤，從原本吞入的位置完整吐回。",
+      "animation": "平時在掌底盤成一團。收物時身圈一層層擴開，運送途中腹鱗持續顯示負重。",
+      "file": "assets/source/pic/sheet/endless_war_spirit17_bashe.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        57,
+        169,
+        1201,
+        1124
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "e9daf660547cb69957d4834af0d2947b669b6291f96b620b62f552f7130f2a53"
+    },
+    {
+      "order": 7,
+      "id": "F08",
+      "group": "federal",
+      "slug": "tiangou",
+      "name": "天狗",
+      "role": "邊界巡防",
+      "chapter": "西山經・陰山",
+      "lore": "形似狸，頭白，古籍記作可以禦凶。",
+      "design": "白頭和深色細身形成清楚分界，低伏時仍能從尾尖一路讀到向前探的鼻端。",
+      "skill": "逆行留痕",
+      "ability": "沿巡線跑過一次，來路上便留下只有搭檔看得見的足光。隊員迷失時可循足光撤回。",
+      "animation": "平時繞著靴尖嗅探。搭檔回頭時牠也折返，沿原路逐枚點亮足印。",
+      "file": "assets/source/pic/sheet/endless_war_spirit18_tiangou.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        92,
+        151,
+        1206,
+        1064
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "19908883ed0e8fb3b568d75cbd575e9c508aa82082f1b068493f2787d5a7d13f"
+    },
+    {
+      "order": 8,
+      "id": "R01",
+      "group": "reserve",
+      "slug": "lushu",
+      "name": "鹿蜀",
+      "role": "節奏位移",
+      "chapter": "南山經・杻陽之山",
+      "lore": "馬形白首，身有虎紋、尾赤，聲音像歌謠。",
+      "design": "白首與紅尾分置兩端，以馬腹的黑紋當作拍點。抬蹄時，長尾慢一拍追上。",
+      "skill": "踏歌",
+      "ability": "每次蹄落都是一次輸入時機。搭檔依拍連續踏出，可把最後一步接成一次長躍。",
+      "animation": "繞著腳踝小步踏拍，起跳前會短促揚尾，讓玩家先看到節拍再聽到落蹄聲。",
+      "file": "assets/source/pic/sheet/endless_war_spirit19_lushu.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        91,
+        118,
+        1213,
+        1083
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "0e055b6d993ac5005c2d299aea8fabc57282c304767faf60454e9db437c4faad"
+    },
+    {
+      "order": 9,
+      "id": "R02",
+      "group": "reserve",
+      "slug": "fuzhu",
+      "name": "夫諸",
+      "role": "水岸控場",
+      "chapter": "中山經・敖岸之山",
+      "lore": "形似白鹿而有四角，出現之地會有大水。",
+      "design": "淡藍白身讓出四角周圍的負空間。四枚角尖像水位刻度，抬頭時最醒目。",
+      "skill": "引潮堤",
+      "ability": "沿搭檔畫出的弧線抬起一道水脊，讓隊友順流橫渡；弧線兩端決定出入口。",
+      "animation": "站在掌上時輕點前蹄。搭檔展腕，角尖的水珠逐一落下，最後一滴閉合水路。",
+      "file": "assets/source/pic/sheet/endless_war_spirit20_fuzhu.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        276,
+        20,
+        1012,
+        1199
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "f5a9390a7eff7e1df023697c563495f0916ebcaf522ec75dd66d54b45f2ccc1b"
+    },
+    {
+      "order": 10,
+      "id": "R03",
+      "group": "reserve",
+      "slug": "jingwei",
+      "name": "精衛",
+      "role": "標記折返",
+      "chapter": "北山經・發鳩之山",
+      "lore": "形似烏，花頭、白喙、赤足，常銜木石填海。",
+      "design": "保留小鳥短身與上下翻飛的尖翼。白喙銜一枚紅石，石頭離嘴便能看出技能已用。",
+      "skill": "銜石歸點",
+      "ability": "先將石子放在選定踏點，下次同步時帶搭檔折返該處。取回舊石後才能重新設點。",
+      "animation": "習慣把石子翻到最穩的一面。使用後空喙貼近手背，折返時率先俯身銜回石子。",
+      "file": "assets/source/pic/sheet/endless_war_spirit21_jingwei.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        47,
+        69,
+        1214,
+        1185
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "8313107e82459b5da23cfd8f691d00524c45e1c8172aad4257fd5612a9b6c0bf"
+    },
+    {
+      "order": 11,
+      "id": "R04",
+      "group": "reserve",
+      "slug": "ershu",
+      "name": "耳鼠",
+      "role": "空中轉向",
+      "chapter": "北山經・丹熏之山",
+      "lore": "鼠形、兔首、麋身，以尾巴飛行，叫聲像狗。",
+      "design": "將飛行能力集中在一條拱起的寬尾。耳尖在前，尾帆在後，四足懸空就能讀出滑翔。",
+      "skill": "尾帆借流",
+      "ability": "張尾接住上升氣流。搭檔可在滑翔途中改向一次，沿原本難以抵達的側路落地。",
+      "animation": "待機時將尾帆摺在背上。升空先開尾再收足，轉向時帆緣扭折，落地才慢慢鬆開。",
+      "file": "assets/source/pic/sheet/endless_war_spirit22_ershu.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        60,
+        110,
+        1212,
+        1015
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "98694824858505ffb040fbd876457a6374b401007e4b0c7135429072e4637dfc"
+    },
+    {
+      "order": 12,
+      "id": "R05",
+      "group": "reserve",
+      "slug": "chenghuang",
+      "name": "乘黃",
+      "role": "接力機動",
+      "chapter": "海外西經・白民國",
+      "lore": "形似狐，角長在背上。",
+      "design": "讓額頭保持平順，金色背角獨自凸出肩線。長尾向內折，轉身時像替輪廓收筆。",
+      "skill": "接力躍",
+      "ability": "前一位搭檔閃避時點亮背角；切換角色後，下一位可沿相同方向接出第二段跳。",
+      "animation": "平時從肩頭探身。第一段閃避時收尾，下位角色出手時才舒尾釋放儲存的動勢。",
+      "file": "assets/source/pic/sheet/endless_war_spirit23_chenghuang.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        56,
+        148,
+        1209,
+        1093
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "85a1fc053c3fc08b5efa2a6fc84576d66dbaf23dffedf43dea7d904ae3b1f8c8"
+    },
+    {
+      "order": 13,
+      "id": "R06",
+      "group": "reserve",
+      "slug": "dangkang",
+      "name": "當康",
+      "role": "資源支援",
+      "chapter": "東山經・欽山",
+      "lore": "形似豚而有牙，出現預示天下豐收。",
+      "design": "用雙獠牙框住寬鼻，鬃尖向後疊成穗束。低重心和短蹄使衝刺看起來有分量。",
+      "skill": "拾穗",
+      "ability": "以獠牙翻起一小片地面，聚攏附近遺落的補給碎片；隊友必須到牠停下的位置領取。",
+      "animation": "平時以鼻尖拱地。集物時鬃毛由暗綠轉金，碎片收齊後會踏蹄兩下招呼搭檔。",
+      "file": "assets/source/pic/sheet/endless_war_spirit24_dangkang.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        54,
+        163,
+        1215,
+        1075
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "30972fc7c4c5d7bdbd035caab1fc051061279f2379b7427dddfb28bb03288ee0"
+    },
+    {
+      "order": 14,
+      "id": "R07",
+      "group": "reserve",
+      "slug": "lu",
+      "name": "鯥",
+      "role": "潛行轉場",
+      "chapter": "南山經・柢山",
+      "lore": "魚形如牛，蛇尾有翼，羽在兩脅，居陵中。",
+      "design": "短實牛身下接細蛇尾，兩脅的翼羽在空中展成水鰭。翼面朝上時，銅色羽緣會露出。",
+      "skill": "伏流",
+      "ability": "在鬆土或淺水入口下潛，再從相連的出口破土。搭檔可藉此繞過一道表面障礙。",
+      "animation": "平時貼地側游。入地時先收翼再甩尾，出土時先露角，雙翼最後振開。",
+      "file": "assets/source/pic/sheet/endless_war_spirit25_lu.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        80,
+        101,
+        1185,
+        1169
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "9de19cb316ffd5ee0eb11b8c66563d6c0d1465e602c9f1379be2c52eb6430103"
+    },
+    {
+      "order": 15,
+      "id": "R08",
+      "group": "reserve",
+      "slug": "luanniao",
+      "name": "鸞鳥",
+      "role": "編隊協奏",
+      "chapter": "西山經・女牀之山",
+      "lore": "形似翟，身有五彩紋，出現預示天下安寧。",
+      "design": "把五彩收進不同層次的長羽。頭冠保持纖細，尾羽以扇面拉開，轉身便能逐色辨認。",
+      "skill": "五羽和音",
+      "ability": "隊伍接續使用不同類型的行動，尾羽便逐色點亮。五色齊備時，為最近的隊友解除一次干擾。",
+      "animation": "平時收羽停在肩後。每次成功接奏只展開一束，完成後尾扇全開再收束。",
+      "file": "assets/source/pic/sheet/endless_war_spirit26_luanniao.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "body_bounds": [
+        227,
+        48,
+        1068,
+        1223
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3047596d56af73651dd0c7ca228b6c9a870fa364aebf51c9ab5b67e7154674a2"
+    }
+  ],
+  "generation": {
+    "common": "Create ONE full-body illustrated companion familiar for the game Endless War, a palm-size living elemental apparition based on the Chinese Shan Hai Jing. Study the attached image ONLY for the language of energy facets, disciplined line weight, luminous edge and angular negative space; use the NEW SPECIES described next. High-end modern Japanese action anime production asset, exquisite decisive shape design, color cel shading, sculpted dark midtones contrasting with lit edges. No humans, hands, words, typography, diagram, ground, skyline, circular crest, badge, scenery, magic circle, armor, detached props or particles. Anatomically clear and instantly readable small, NOT a plush/Q mascot. Square transparent PNG, ONE entire subject centered with 10% clear margin all sides and no cut-off tips. ",
+    "individual": [
+      {
+        "slug": "bo",
+        "prompt": "A severe long-faced single-horned WHITE HORSE with BLACK streamer tail, two saber fangs and tiger paws instead of hooves. Angular galloping profile, ivory and hot copper core; long black trailing sweep.",
+        "reference": "03"
+      },
+      {
+        "slug": "gudiao",
+        "prompt": "A compact peregrine diving diagonally, one prominent backward-sweeping horn ON THE FOREHEAD, sharply hooked beak, folded sickle wings, indigo-violet body with lemon light seams. Razor taper. Clearly a BIRD.",
+        "reference": "01"
+      },
+      {
+        "slug": "mingshe",
+        "prompt": "A long thin flying snake, clearly FOUR separated wings arranged two on each side, stacked in distinct staggered pairs; top-three-quarter view of the slender cobalt body undulating in a diagonal. Wings shaped like translucent sonic tuning blades; ultramarine and pale cyan.",
+        "reference": "04"
+      },
+      {
+        "slug": "changyou",
+        "prompt": "A lanky agile gibbon with very long forearms and FOUR separated elongated hearing ears, two flaring from each side of head like acoustic vanes. Crouching spring pose on invisible perch, one long hand hanging; petrol blue and warm amber accents. Long ape arms, no tail.",
+        "reference": "03"
+      },
+      {
+        "slug": "menghuai",
+        "prompt": "Low crouched stoat-badger body, narrow little triangular eyes, dense fan of long vermilion quills forming a sweeping red horizon across its back, crimson dark facets with silver-white pin tips, planted tiny paws. Low-profile silhouette like a brush sweeping forward.",
+        "reference": "06"
+      },
+      {
+        "slug": "huan",
+        "prompt": "A sleek one-eyed wildcat spirit. A single luminous central eye, absolutely no paired eyes. EXACTLY THREE long whip tails separate at the base fan out behind like rising calligraphy, all three tips visible. Pouncing half twist, plum black and luminous fuchsia-white.",
+        "reference": "03"
+      },
+      {
+        "slug": "bashe",
+        "prompt": "A very broad thick Python spirit coiling in a massive low closed spiral like a lens. Short powerful head, open angular jaw, no horns no wings no dragon limbs. Belly facets expand from lapis into liquid gold, overlapping translucent scales reveal a very dense dark coil core. Near-axial perspective; body mass is unmistakable.",
+        "reference": "04"
+      },
+      {
+        "slug": "tiangou",
+        "prompt": "White-headed wild raccoon-cat civet with long feline body, low swift runner, alert white pointed face with tapered ears, sharp triangular tail like a falling meteor, no wings. Smoked teal body and ice white head with sulphur-yellow starlight at feet. Elegantly shaded.",
+        "reference": "03"
+      },
+      {
+        "slug": "lushu",
+        "prompt": "A sleek fine-legged horse with a white head, black tiger stripes crossing FLANKS, and long red ribbon tail. Hooves clear, no horn. Rhythmic prancing profile: one foreleg curled, red silk tail whips in two folds. Porcelain, ink and scarlet energy.",
+        "reference": "03"
+      },
+      {
+        "slug": "fuzhu",
+        "prompt": "An elegant WHITE DEER with exactly FOUR unbranched blade-antlers sprouting as two length-offset pairs, all four fully distinct, tips separated. Slender legs balancing on one hoof; moonstone white and powder blue with faceted water droplets under hooves.",
+        "reference": "03"
+      },
+      {
+        "slug": "jingwei",
+        "prompt": "A little resolute long-winged crow, white beak grasping a tiny single red shoreline pebble, vivid red feet, a dappled crown of white and coral flecks. Inky midnight feathers, scarlet glints; flapping profile both wings in an asymmetrical gust.",
+        "reference": "01"
+      },
+      {
+        "slug": "ershu",
+        "prompt": "Mouse-like gliding familiar with long rabbit head and ears, small spotted deer-like body, one oversized ribbon plume TAIL arched over its back as a single sail. No wings or membrane on arms. Tiny paws tucked under, drifts sideways, lilac and seafoam core.",
+        "reference": "03"
+      },
+      {
+        "slug": "chenghuang",
+        "prompt": "A sleek sand fox, long ears and elegant legs with one clearly visible triangular GOLDEN HORN growing on its UPPER BACK between shoulders, forehead smooth. One long narrow tail, banking in mid-leap. Marigold facets, soft jade accents.",
+        "reference": "03"
+      },
+      {
+        "slug": "dangkang",
+        "prompt": "A broad-shouldered wild boar spirit in low charging pose, wedge head, two tall outward curling ivory TUSKS framing snout. Green gold faceted mane like ripe heads of grain; four powerful hooves and small amber eyes. Moss jade and harvest brass.",
+        "reference": "06"
+      },
+      {
+        "slug": "lu",
+        "prompt": "A fantastical flying OX fish, bovine head with two compact horns, small sturdy ox-shaped body with raised feathered wings emerging from both flanks, long tapering SERPENT TAIL. Suspended in a slow turn, finely scalloped wing edges, ink turquoise and salmon copper.",
+        "reference": "05"
+      },
+      {
+        "slug": "luanniao",
+        "prompt": "A five-colored pheasant-like Luan bird. Elongated elegant neck, small crested head, a sweeping long train of five ribbonlike plumes offset like a silk fan. Profile turning toward viewer, silhouette resembling a vertical flourish. Indigo and teal dominant with saffron, ivory and vermilion highlights, transparent crystalline feathers.",
+        "reference": "01"
+      }
+    ],
+    "revision": {
+      "slug": "fuzhu",
+      "note": "夫諸第二稿採正面偏三分之二視角，中間兩角較高、外側兩角較短，四個角尖各自留空。"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 《無盡之戰》新增 16 種山海精靈，聯邦菁英與未來可操作角色備選各八種，角色配對待定。[18 頁圖鑑](../03_endless_war/artbook/downloads/spirit-expansion.pdf) · [透明原圖與設定](../03_endless_war/artbook/downloads/spirit-expansion.zip) · [AR-035 交接](../docs/art-requests/2026-12-10_endless-war_spirit-expansion.md)
+
 2026-12-10 · 使用者選用金字置中版。雙翼回抱的畢方紋章沿用第五版，繁中、英、日標準字上移至胸羽中央。人物冊與視覺冊封面、視覺冊第 33 頁及兩本手機 PDF 已同步。[三語主標素材](../03_endless_war/artbook/downloads/bifang-centered-v6.zip) · [人物冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [視覺冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
 
 2026-12-10 · 兩冊修正版封面均採用第五版畢方靈獸主標誌；視覺設定冊第 33 頁同步收錄火翼圖示與繁中、英文、日文組合。已比對兩冊原版與手機版全文，並檢查月璃第 10 頁及品牌頁的顯示。[人物設定冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [視覺設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
