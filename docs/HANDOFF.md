@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 畢方紋章第四版採左右火羽環抱、頂端交疊的圓環，中央透空供三語金字橫跨；待使用者選定。[組合預覽](../03_endless_war/artbook/downloads/logo-v4-preview.jpg) · [第四版原圖與向量包](../03_endless_war/artbook/downloads/logo-v4.zip)
+
 2026-12-10 · 畢方徽章第三版待驗收。火羽、長喙與青色細斷環已組入繁中、英、日三款金字。手機版 PDF 維持原頁序，可搜尋人物文字。[徽章預覽](../03_endless_war/artbook/downloads/logo-v3-preview.jpg) · [三語 PNG 與 SVG](../03_endless_war/artbook/downloads/logo-v3.zip) · [51 頁人物冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [85 頁視覺冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
 
 - 2026-12-10 《無盡之戰》V2 待使用者驗收。85 頁設定冊收錄十張角色設定、十款隨行靈體、衛焰覺醒六格、全登場名錄與十四張擴充設定、三語遊戲主標誌、三張風格示意、十三張場景、八張巨獸與三張曲目封面。第 61–84 頁逐一整理 24 份人物檔案，第 85 頁預留給關卡介紹。[視覺設定冊](../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [全角色人物設定冊 PDF](../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [美術交接](handoffs/2026-12-10-endless-war.md) · [校驗清單](../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
