@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · AR-037 介面與 AR-038 載入畫面初稿接入原型 `?ui=field`。視覺設定冊共 108 頁，第 37–41 頁依序為載入、出擊、直式戰鬥、橫式戰鬥與操作面板。[手機版設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf) · [介面交付](../docs/art-requests/2026-12-10_endless-war_interface.md) · [載入交付](../docs/art-requests/2026-12-10_endless-war_loading.md)
+
 2026-12-10 · 《無盡之戰》視覺設定冊增訂為 103 頁。第 41 頁雷暴列車改走連續箱梁軌道，鎖鏈獨立錨定高處浮島；第 42 頁補上組裝說明。第 85–102 頁收錄兩組山海精靈，每組一頁索引與八張獨立檔案。第 103 頁保留關卡介紹。[完整設定冊](../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [手機版](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
 
 2026-12-10 · 《無盡之戰》新增 16 種山海精靈，聯邦菁英與未來可操作角色備選各八種，角色配對待定。[18 頁圖鑑](../03_endless_war/artbook/downloads/spirit-expansion.pdf) · [透明原圖與設定](../03_endless_war/artbook/downloads/spirit-expansion.zip) · [AR-035 交接](../docs/art-requests/2026-12-10_endless-war_spirit-expansion.md)

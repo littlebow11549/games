@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#1c1e22">
 <title>無盡之戰｜灰模原型</title>
 <link rel="stylesheet" href="css/proto.css">
+<script>
+if (new URLSearchParams(location.search).get('ui') === 'field') {
+  document.documentElement.classList.add('field');
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/field.css'; document.head.append(css);
+}
+</script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
 </head>
 <body>
@@ -101,6 +107,21 @@
   <div id="proto-tag">灰模原型 v0.1</div>
 </div>
 
-<script type="module" src="js/main.js"></script>
+<div id="field-load" hidden>
+  <div class="load-poster"><img class="load-mark" alt="無盡之戰">
+    <section class="load-info"><div class="load-line"><b>進入末世都市</b><output>0%</output></div>
+      <progress aria-label="載入進度" max="8" value="0"></progress><p role="status">正在同步小隊資料</p><button hidden>重新載入</button>
+    </section>
+  </div>
+</div>
+<script type="module">
+if (document.documentElement.classList.contains('field')) {
+  document.querySelector('.load-mark').src = 'assets/field/logo.webp';
+  const {launchField} = await import('./js/field-ui.js');
+  await launchField();
+} else {
+  await import('./js/main.js');
+}
+</script>
 </body>
 </html>

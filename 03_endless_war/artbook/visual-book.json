@@ -1,8 +1,8 @@
 {
   "title": "無盡之戰",
   "subtitle": "遊戲視覺設定冊",
-  "edition": "第二版・山海精靈增訂",
-  "version": "2.1",
+  "edition": "第二版・介面與載入增訂",
+  "version": "2.2",
   "date": "2026.12.10",
   "sources": [
     "03_endless_war/KICKOFF.md",
@@ -12,7 +12,9 @@
     "docs/art-requests/2026-12-10_endless-war_beast-sheets.md",
     "docs/art-requests/2026-12-10_endless-war_scene-concepts.md",
     "docs/art-requests/2026-12-10_endless-war_new-covers.md",
-    "docs/art-requests/2026-12-10_endless-war_spirit-expansion.md"
+    "docs/art-requests/2026-12-10_endless-war_spirit-expansion.md",
+    "docs/art-requests/2026-12-10_endless-war_interface.md",
+    "docs/art-requests/2026-12-10_endless-war_loading.md"
   ],
   "sections": [
     {
@@ -33,7 +35,7 @@
     {
       "id": "play",
       "title": "主標、選單與戰鬥",
-      "summary": "遊戲識別、直式主視覺與橫式首領戰"
+      "summary": "畢方識別、出擊選單、載入與實際戰鬥介面"
     },
     {
       "id": "places",
@@ -261,6 +263,21 @@
     },
     "logoApplications": {
       "file": "03_endless_war/assets/source/pic/branding/endless_war_logo06_application.png"
+    },
+    "ui04_loading": {
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui04_loading.png"
+    },
+    "ui01_dispatch": {
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui01_dispatch.png"
+    },
+    "ui02_hud-portrait": {
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui02_hud-portrait.png"
+    },
+    "ui03_hud-landscape": {
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui03_hud-landscape.png"
+    },
+    "ui05_controls": {
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui05_controls.png"
     }
   },
   "pages": [
@@ -816,6 +833,56 @@
       "asset": "style03",
       "caption": "相柳從淹沒的捷運設施盤起，九張人面仍留在蛇頸上。沈霆的雷槍迎向紅色長條預警；橫幅讓人同時讀出巨獸的落點和閃避方向。",
       "eyebrow": "橫式戰鬥"
+    },
+    {
+      "kind": "portrait",
+      "title": "載入畫面",
+      "section": "play",
+      "asset": "ui04_loading",
+      "eyebrow": "AR-038 ／ 進入末世都市",
+      "caption": "衛焰伸手接住畢方，背景的天空替置中金字 Logo 留出空間。下方進度條隨插畫、隊員頭像、操作圖示與場景程式就緒而更新。",
+      "note": "畫面顯示七項資源就緒。最後一項完成便開啟出擊選單，載入失敗可按「重新載入」。",
+      "source": "可玩原型實際畫面"
+    },
+    {
+      "kind": "portrait",
+      "title": "出擊選單",
+      "section": "play",
+      "asset": "ui01_dispatch",
+      "eyebrow": "AR-037 ／ 作戰區域 01-01",
+      "caption": "主視覺沿用都市巨獸與破曉小隊。玩家從下方讀到當前任務、三名隊員與各自精靈，按「開始行動」進入可玩原型。",
+      "note": "衛焰搭配畢方、沈霆搭配夔、白芷搭配九尾狐。",
+      "source": "可玩原型實際畫面"
+    },
+    {
+      "kind": "portrait",
+      "title": "直式戰鬥介面",
+      "section": "play",
+      "asset": "ui02_hud-portrait",
+      "eyebrow": "AR-037 ／ 觸控操作",
+      "caption": "上方並列隊員頭像和血量。左下拖曳移動，右下操作普攻、閃避與技能。切換到沈霆會換成雷電圖示與招式名稱，施放後技能鍵顯示冷卻。",
+      "note": "本頁及橫式頁擷取自可玩灰模。人物與場地在此階段用於測試操作與遮擋。",
+      "source": "可玩原型實際畫面"
+    },
+    {
+      "kind": "landscape",
+      "title": "橫式戰鬥介面",
+      "section": "play",
+      "asset": "ui03_hud-landscape",
+      "eyebrow": "AR-037 ／ 橫向配置",
+      "caption": "旋轉至橫式後，隊員移到左上直列，操作按鈕留在右下。選取白芷後，技能鍵會顯示治療圖示。當前血量、任務進度與冷卻會保留。",
+      "note": "",
+      "source": "可玩原型實際畫面"
+    },
+    {
+      "kind": "portrait",
+      "title": "暫停與操作說明",
+      "section": "play",
+      "asset": "ui05_controls",
+      "eyebrow": "AR-037 ／ 戰鬥選單",
+      "caption": "點右上暫停鍵可查看鍵盤和觸控操作。在面板下方選擇繼續、從本房重來或從頭開始；手持裝置以直式閱讀。",
+      "note": "合力技需集滿量表；召喚則在喚醒巨獸後開放。",
+      "source": "可玩原型實際畫面"
     },
     {
       "kind": "landscape",

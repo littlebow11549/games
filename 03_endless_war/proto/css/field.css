@@ -1,0 +1,73 @@
+/* Field edition for the existing game. Layout and input zones follow proto.css. */
+.field { --ink: #091a26; --frost: #b7edeb; --gold: #ffd78c; }
+.field body { color: #f4f8f6; font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+.field button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.field #proto-tag { display: none; }
+.field #field-load:not([hidden]), .field #intro:not([hidden]) {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 30%,#254150,#07121c 65%); }
+.field #field-load { z-index: 40; }
+.field .field-menu,.field .load-poster {
+  position: relative; height: 100%; width: min(100%, max(460px, 60vh));
+  overflow: hidden; isolation: isolate; background-color: #112431; background-size: cover; background-position: center; }
+.field .field-menu { background-image: linear-gradient(0deg,#05121a 1%,rgba(5,19,26,.97) 14%,rgba(5,19,26,.59) 32%,transparent 54%),url('../assets/field/menu.webp'); }
+.field .load-poster { background-image: linear-gradient(0deg,#061019 0%,transparent 34%),url('../assets/field/loading.webp'); }
+.field .menu-mark,.field .load-mark { position: absolute; top: max(3%,env(safe-area-inset-top)); left: 6%; width: clamp(98px,31%,170px); filter: drop-shadow(0 3px 8px #061321aa); }
+.field .load-mark { left: 50%; transform: translateX(-50%); width: 37%; }
+.field .dispatch,.field .load-info { position: absolute; left: 6%; right: 6%; bottom: max(4%,env(safe-area-inset-bottom)); }
+.field .mission-line,.field .load-line { display: flex; align-items: center; justify-content: space-between; }
+.field .mission-line { color: #a5e2dc; border-bottom: 1px solid #99d0cf77; padding-bottom: 7px; font-size: 12px; letter-spacing: .15em; }
+.field .mission-line b,.field .load-line output { font: 700 15px/1.2 ui-monospace,monospace; color: var(--gold); }
+.field .dispatch h1 { font-weight: 900; font-size: clamp(38px,6vh,66px); letter-spacing: .035em; margin: 3px 0 0; }
+.field .dispatch p { font-size: 14px; margin: 4px 0 15px; color: #e0e9e7; }
+.field .squad-label { color: var(--frost); font-size: 12px; letter-spacing: .14em; margin-bottom: 6px; }
+.field .squad { display: flex; gap: 6px; margin-bottom: 13px; }
+.field .squad>div { flex: 1; display: flex; align-items: center; gap: 5px; background: #0e2230d9; border-top: 1px solid #639999; min-width: 0; }
+.field .squad img { width: clamp(29px,8vw,48px); aspect-ratio: 1; object-fit: cover; }
+.field .squad span { display: grid; }
+.field .squad b { font-size: 13px; }
+.field .squad small { font-size: 10px; color: #acd2d2; }
+.field #hud .deploy,.field .load-info button { width: 100%; min-height: 48px; border: 0; background: linear-gradient(105deg,#ffe5a4,#f3ad5a); color: #231b16; font-size: 18px; font-weight: 850; letter-spacing: .15em; padding: 8px 18px; text-align: left; clip-path: polygon(0 0,100% 0,100% 74%,97% 100%,0 100%); }
+.field .deploy span { float: right; }
+.field .load-line { margin-bottom: 12px; }
+.field .load-line b { font-size: clamp(22px,4vh,34px); letter-spacing: .05em; }
+.field .load-info progress { display: block; width: 100%; height: 5px; border: none; appearance: none; background: #4c6066; }
+.field progress::-webkit-progress-bar { background: #4c6066; }
+.field progress::-webkit-progress-value { background: var(--gold); }
+.field progress::-moz-progress-bar { background: var(--gold); }
+.field .load-info p { color: #cee5e4; font-size: 13px; letter-spacing: .05em; margin: 10px 0; }
+.field #party { gap: 5px; }
+.field .pm { background: #0b1b28ee; border: 1px solid #68888b; border-left: 3px solid var(--c); border-radius: 2px 10px 2px 2px; height: 44px; opacity: .9; }
+.field .pm.active { box-shadow: 0 0 0 1px var(--c) inset; opacity: 1; }
+.field .pm.down { opacity: .5; }
+.field .pm-badge { width: 32px; height: 34px; border-radius: 1px; overflow: hidden; }
+.field .pm-badge img { width: 100%; height: 100%; object-fit: cover; }
+.field .pm-hp { height: 4px; border-radius: 0; }
+.field #objective { border-radius: 1px; border-left: 3px solid var(--frost); background: #0a1d2bec; color: #edf8f6; }
+.field #objective .tag { background: transparent; border-radius: 0; padding: 1px 2px; color: #9ee2db; font-weight: 700; }
+.field .bb-name { letter-spacing: .08em; }
+.field .bb-bar { border-radius: 0; }
+.field #btn-help { border-radius: 3px; background: #0b202de8; border-color: #a4cccc; color: #ddf6ec; font-weight: 900; }
+.field .btn { border: 1px solid #9fc6c9; background: linear-gradient(145deg,#183747ef,#091522ee); box-shadow: inset 0 0 0 3px #142737,inset 0 0 0 4px #728991; gap: 1px; }
+.field .btn .field-glyph { display: block; position: relative; z-index: 1; width: 24px; height: 24px; color: #caedea; }
+.field .btn.atk .field-glyph { width: 32px; height: 32px; color: #ffcb7d; }
+.field .btn.skill .field-glyph { color: var(--c); }
+.field .btn.ult .field-glyph { color: var(--gold); }
+.field .btn .meter,.field .btn .cd { z-index: 0; }
+.field .btn.ready { border-color: #ffc16d; }
+.field .btn.down { background: #34606a; }
+.field .btn kbd { font-family: ui-monospace,monospace; font-size: 8px; }
+.field #joy-hint { background: radial-gradient(circle,#abd4d540 0 11%,transparent 12% 48%,#96c4ca27 49% 51%,transparent 52%); border: 1px solid #98c4ca99; color: #f5f9f8; text-shadow: 0 1px 3px #000; }
+.field #help .ov-card,.field #overlay .ov-card,.field .rot-card { border-radius: 3px; background: #0a1b28f5; border: 1px solid #5d838b; border-top: 3px solid var(--gold); padding: 20px; }
+.field .ov-actions button { border-radius: 2px; }
+.field #banner b { color: var(--gold); }
+@media (orientation: portrait) {
+  .field .pm { width: clamp(78px,24vw,105px); }
+  .field #objective { top: calc(60px + var(--st)); }
+  .field #bossbar { top: calc(106px + var(--st)); }
+}
+@media (max-height: 540px) {
+  .field .dispatch { bottom: 3%; }
+  .field .dispatch h1 { font-size: 30px; }
+  .field .dispatch p { margin-bottom: 5px; }
+}

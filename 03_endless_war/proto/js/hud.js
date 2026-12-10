@@ -17,6 +17,7 @@ export class HUD {
       overlay: $('#overlay'), ovTitle: $('#ov-title'), ovBody: $('#ov-body'), help: $('#help'),
     };
     this.el.party.forEach((p, i) => p.style.setProperty('--c', HEROES[i].css));
+    this.skillIcon = this.el.skill.querySelector("use");
     this.cache = {};
     this.toastT = 0; this.bannerT = 0;
     this.onCommand = null;
@@ -85,6 +86,9 @@ export class HUD {
     const a = party.active;
     this._set('heroColor', a.def.css, (v) => { e.atk.style.setProperty('--c', v); e.skill.style.setProperty('--c', v); });
     this._set('atkName', a.def.attack.name, (v) => { e.atkName.textContent = v; });
+    if (this.skillIcon) this._set('skillIcon', party.index, i => {
+      this.skillIcon.setAttribute('href', 'assets/field/actions.svg#' + ['fire', 'thunder', 'heal'][i]);
+    });
     this._set('skillName', a.def.skill.label || a.def.skill.name, (v) => { e.skillName.textContent = v; });
     this._set('skillCd', Math.ceil((a.skillCd / a.def.skill.cd) * 40) / 40, (v) => e.skill.style.setProperty('--cd', v));
     this._set('meter', Math.floor(game.meter), (v) => e.ult.style.setProperty('--m', v / METER.max));

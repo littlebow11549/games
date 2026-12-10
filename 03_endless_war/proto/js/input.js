@@ -24,7 +24,8 @@ export class Input {
   }
 
   _press(action) {
-    this.pressedAt.set(action, this.now);
+    // Start the buffer on the first simulation tick that can consume this input.
+    this.pressedAt.set(action, null);
     this.held.add(action);
   }
 
@@ -124,6 +125,9 @@ export class Input {
 
   tick(now) {
     this.now = now;
-    for (const [a, t] of this.pressedAt) if (now - t > 1) this.pressedAt.delete(a);
+    for (const [action, time] of this.pressedAt) {
+      if (time === null) this.pressedAt.set(action, now);
+      else if (now - time > 1) this.pressedAt.delete(action);
+    }
   }
 }

@@ -60,6 +60,8 @@
 | AR-033 | 無盡之戰 | 場景視覺設定集 13 張（六區主視覺與素材表、訓練所） | **V2 待使用者驗收** | [需求](2026-12-10_endless-war_scene-concepts.md) | `03_endless_war/assets/source/pic/concept/` |
 | AR-034 | 無盡之戰 | 專輯新曲封面 3 張（青铜之钟、實惟帝江也、逆神之意） | **V2 待使用者驗收** | [需求](2026-12-10_endless-war_new-covers.md) | `03_endless_war/assets/source/pic/reference/` |
 | AR-035 | 無盡之戰 | 聯邦菁英與未來角色精靈各八種 | 檢查完成待驗收 | [需求](2026-12-10_endless-war_spirit-expansion.md) | 角色設定原圖與圖鑑 |
+| AR-037 | 無盡之戰 | 遊戲介面 | 初稿待驗收 | [需求](2026-12-10_endless-war_interface.md) | 原型與視覺設定冊 |
+| AR-038 | 無盡之戰 | 載入畫面 | 初稿待驗收 | [需求](2026-12-10_endless-war_loading.md) | 原型與視覺設定冊 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
