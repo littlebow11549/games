@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[第二輪美術需求收件](handoffs/2026-12-10-endless-war.md#第二輪美術需求收件)記錄總監複審、使用者後續定案，以及恢復或暫停的項目。
+
 《無盡之戰》接手前先看[使用者定案與總監修訂對照](handoffs/2026-12-10-endless-war.md#本輪指示對照)。
 
 2026-12-10 · 《無盡之戰》人物原畫沿用原人物頁版面。月璃至嚴烈六份設定與隱藏章帝江真身同步更新。[人物設定冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [交付明細](handoffs/2026-12-10-endless-war.md#人物原畫與精靈)
