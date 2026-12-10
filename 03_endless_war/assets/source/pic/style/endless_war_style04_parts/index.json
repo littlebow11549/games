@@ -1,0 +1,103 @@
+{
+  "sheet": "../endless_war_style04_manga-fx.png",
+  "size": [
+    3000,
+    2000
+  ],
+  "language": "zh-Hant",
+  "inputs": {
+    "reference": "衛焰 v2 定案造型與核定色，近未來象牙白與橘的少年形象。",
+    "normal": "normal-hit.png",
+    "flash": "impact-inverse.png",
+    "cut_in": "shout-blank.png",
+    "combat": "../endless_war_style02_combat_v3.png"
+  },
+  "flash_duration_frames": 1,
+  "example_move": {
+    "zh-Hant": "爆炎衝刺",
+    "drawing": "shout-blank.png",
+    "note": "正式招式名由語言檔在執行時排入。"
+  },
+  "lettering": {
+    "Iansui": "https://github.com/ButTaiwan/iansui",
+    "Ma Shan Zheng": "https://fonts.google.com/specimen/Ma+Shan+Zheng",
+    "Zhi Mang Xing": "https://fonts.google.com/specimen/Zhi+Mang+Xing",
+    "Liu Jian Mao Cao": "https://fonts.google.com/specimen/Liu+Jian+Mao+Cao",
+    "license": "SIL Open Font License 1.1",
+    "note": "以手寫字體為骨架，逐字調整字勢、角度、外框與動作線。"
+  },
+  "sfx": [
+    {
+      "text": "轟",
+      "file": "sfx/01-hong.png",
+      "use": "爆發",
+      "size": [
+        532,
+        446
+      ]
+    },
+    {
+      "text": "鏘",
+      "file": "sfx/02-qiang.png",
+      "use": "金屬碰擊",
+      "size": [
+        492,
+        396
+      ]
+    },
+    {
+      "text": "砰",
+      "file": "sfx/03-peng.png",
+      "use": "重擊",
+      "size": [
+        545,
+        440
+      ]
+    },
+    {
+      "text": "咻",
+      "file": "sfx/04-xiu.png",
+      "use": "掠過",
+      "size": [
+        479,
+        273
+      ]
+    },
+    {
+      "text": "嘩",
+      "file": "sfx/05-hua.png",
+      "use": "水流",
+      "size": [
+        540,
+        438
+      ]
+    },
+    {
+      "text": "啪",
+      "file": "sfx/06-pa.png",
+      "use": "拍擊",
+      "size": [
+        541,
+        410
+      ]
+    },
+    {
+      "text": "轟隆",
+      "file": "sfx/07-honglong.png",
+      "use": "持續震動",
+      "size": [
+        826,
+        485
+      ]
+    },
+    {
+      "text": "嗡",
+      "file": "sfx/08-weng.png",
+      "use": "能量共振",
+      "size": [
+        576,
+        371
+      ]
+    }
+  ]
+}

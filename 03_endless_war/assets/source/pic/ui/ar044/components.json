@@ -1,0 +1,99 @@
+{
+  "canvas": {
+    "size": [
+      1080,
+      1920
+    ],
+    "unit": "px",
+    "origin": "top-left"
+  },
+  "masters": {
+    "dispatch": "../endless_war_ui01_dispatch_v2.png",
+    "loading": "../endless_war_ui04_loading_v2.png"
+  },
+  "sources": {
+    "logo": "../../branding/endless_war_logo06_primary.png",
+    "loading": "../../branding/endless_war_loading01_weiyan.png",
+    "dispatch": "../../style/endless_war_style01_main-menu_v2.png",
+    "portraits": "../../../../../proto/assets/field/{weiyan,shenting,baizhi}.webp"
+  },
+  "layout": {
+    "dispatch": "標誌左上；保留任務、三人編成與出擊，底部面板依視窗下緣定位。",
+    "loading": "標誌水平置中靠上。畫面展示已完成八項中的七項；管芯寬度 87.5%，顯示值四捨五入為 88%。",
+    "mobile": "390×844 檢查時背景等比裁切，標誌固定上方，任務及進度固定下方。"
+  },
+  "slices": {
+    "dispatch-ding-frame.png": {
+      "screen": "dispatch",
+      "xy": [
+        20,
+        1115
+      ],
+      "size": [
+        1040,
+        757
+      ],
+      "note": "鼎耳下半部框；中段可沿橫軸延展，四角保持比例。"
+    },
+    "squad-cast-frame.png": {
+      "screen": "dispatch",
+      "xy": [
+        106,
+        1578
+      ],
+      "size": [
+        277,
+        113
+      ],
+      "note": "編成陣列底框；其餘兩格的 x 為 396、686。"
+    },
+    "deploy-bronze-button.png": {
+      "screen": "dispatch",
+      "xy": [
+        111,
+        1720
+      ],
+      "size": [
+        856,
+        125
+      ],
+      "note": "出擊按鈕底板；標題與玉璧另外疊加。"
+    },
+    "jade-bi-button.png": {
+      "screen": "dispatch",
+      "xy": [
+        840,
+        1738
+      ],
+      "size": [
+        90,
+        90
+      ],
+      "note": "玉璧型前進按鈕；箭頭或其他操作圖形另疊在中央。"
+    },
+    "loading-pipe-shell.png": {
+      "screen": "loading",
+      "xy": [
+        75,
+        1687
+      ],
+      "size": [
+        930,
+        67
+      ],
+      "note": "青銅管殼；建議保留兩端套圈，水平延展中央。"
+    },
+    "loading-pipe-energy.png": {
+      "screen": "loading",
+      "xy": [
+        129,
+        1712
+      ],
+      "size": [
+        822,
+        17
+      ],
+      "note": "青光管芯，滿格寬 822；依真實進度從右側裁掉剩餘長度。"
+    }
+  }
+}
