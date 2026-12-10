@@ -1,6 +1,6 @@
 # AR-031 無盡之戰：人物視覺設定集（10 張）
 
-- 狀態：待製作
+- 狀態：已交付待檢查
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑥ 角色動作部）
 - 需求對象：GPT
 - 付費：無
@@ -59,4 +59,22 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
-（GPT 填寫：日期、檔名、尺寸、自我檢查、與需求不同或做不到的地方）
+
+2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
+
+依已確認劇本和專輯封面的角色方向繪製，包含正側背全身、四表情、配件、能力、配色與俯視小圖。以 100 像素高檢查起始三人，衛焰靠橘紅上衣與火拳、沈霆靠深色長衣與雷槍、白芷靠白尾與醫療裝辨認。第 01–06 張有失控形態，第 07 張呈現單足鶴相，並以單足巨身與普通衛焰並排供比例核對。三視圖與半獸化細節請於定案前複核。
+
+PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，保留原始位元組與色彩。3000×2000 設定稿由多張原生圖排版，各部位按原大或縮小呈現。表中的原生像素是第一張設定圖的尺寸，補繪圖層的用途、尺寸與 SHA-256 見 ZIP 內的 sources.json。已重新解碼各 PNG，驗證尺寸與 RGB 模式，並核對 ZIP 內原圖的 SHA-256。 [下載原生 PNG 合集](../../03_endless_war/assets/source/pic/sheet/endless_war_ar031_characters_native.zip) · [逐檔尺寸與 SHA-256](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)
+
+| 畫面 | 審稿 PNG | 原生像素 | 交付像素 |
+|---|---|---|---|
+| 衛焰 | [endless_war_sheet01_weiyan.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan.png) | 1536×1024 | 3000×2000 |
+| 沈霆 | [endless_war_sheet02_shenting.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting.png) | 1536×1024 | 3000×2000 |
+| 白芷 | [endless_war_sheet03_baizhi.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi.png) | 1536×1024 | 3000×2000 |
+| 月璃 | [endless_war_sheet04_yueli.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli.png) | 1536×1024 | 3000×2000 |
+| 海瀾 | [endless_war_sheet05_hailan.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan.png) | 1536×1024 | 3000×2000 |
+| 石破 | [endless_war_sheet06_shipo.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo.png) | 1536×1024 | 3000×2000 |
+| 神焰・畢方 | [endless_war_sheet07_weiyan-final.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final.png) | 1536×1024 | 3000×2000 |
+| 白崇 | [endless_war_sheet08_baichong.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong.png) | 1536×1024 | 3000×2000 |
+| 嚴烈 | [endless_war_sheet09_yanlie.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie.png) | 1536×1024 | 3000×2000 |
+| 院長司鏡 | [endless_war_sheet10_sijing.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing.png) | 1536×1024 | 3000×2000 |

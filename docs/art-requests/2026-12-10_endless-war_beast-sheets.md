@@ -1,6 +1,6 @@
 # AR-032 無盡之戰：巨獸與神祇視覺設定集（8 張）
 
-- 狀態：待製作
+- 狀態：已交付待檢查
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑥ 角色動作部）
 - 需求對象：GPT
 - 付費：無
@@ -56,4 +56,20 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
-（GPT 填寫：日期、檔名、尺寸、自我檢查、與需求不同或做不到的地方）
+
+2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
+
+按古籍特徵、與原人物的關係及戰鬥視角作畫。已逐張檢視相柳主視圖的九張人面、夔的一足無角、狍鴞的腋下眼、燭龍的晝夜，以及帝江主視圖的六足四翼。朱厭已加上人形與樓房作比例對照。相柳正視補繪可數出九首，側視仍有頭部互相遮擋。第 17 張補上四神施術姿勢，第 18 張另附八類敵人的俯視圖。個別對象的建模視角及攻擊分解仍須複核。
+
+PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，保留原始位元組與色彩。3000×2000 設定稿由多張原生圖排版，各部位按原大或縮小呈現。表中的原生像素是第一張設定圖的尺寸，補繪圖層的用途、尺寸與 SHA-256 見 ZIP 內的 sources.json。已重新解碼各 PNG，驗證尺寸與 RGB 模式，並核對 ZIP 內原圖的 SHA-256。 [下載原生 PNG 合集](../../03_endless_war/assets/source/pic/sheet/endless_war_ar032_beasts_native.zip) · [逐檔尺寸與 SHA-256](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)
+
+| 畫面 | 審稿 PNG | 原生像素 | 交付像素 |
+|---|---|---|---|
+| 朱厭 | [endless_war_sheet11_zhuyan.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet11_zhuyan.png) | 1536×1024 | 3000×2000 |
+| 相柳 | [endless_war_sheet12_xiangliu.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet12_xiangliu.png) | 1536×1024 | 3000×2000 |
+| 夔 | [endless_war_sheet13_kui.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet13_kui.png) | 1536×1024 | 3000×2000 |
+| 狍鴞 | [endless_war_sheet14_paoxiao.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet14_paoxiao.png) | 1536×1024 | 3000×2000 |
+| 燭龍 | [endless_war_sheet15_zhulong.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet15_zhulong.png) | 1536×1024 | 3000×2000 |
+| 藏鏡者・帝江 | [endless_war_sheet16_cangjingzhe.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe.png) | 1536×1024 | 3000×2000 |
+| 混沌古神群 | [endless_war_sheet17_ancient-gods.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet17_ancient-gods.png) | 1536×1024 | 3000×2000 |
+| 小型巨獸與獵獸部隊 | [endless_war_sheet18_minor-enemies.png](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies.png) | 1536×1024 | 3000×2000 |

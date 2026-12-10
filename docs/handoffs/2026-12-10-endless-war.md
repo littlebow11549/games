@@ -13,12 +13,18 @@
 | 灰模可玩原型 | 風格部交付；中央重跑自動試玩（結果見下） | `03_endless_war/proto/` |
 | 3 張風格示意（AR-030） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_style-samples.md) |
 | 專輯封面 | 30 張存入參考資料夾，作為美術風格主要參考（參考，不是絕對） | `03_endless_war/assets/source/pic/reference/album-covers.md` |
-| 人物設定集（AR-031，10 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_character-sheets.md) |
-| 巨獸與神祇設定集（AR-032，8 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
+| 人物設定集（AR-031，10 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_character-sheets.md) |
+| 巨獸與神祇設定集（AR-032，8 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
 | 場景設定集（AR-033，13 張） | 已交付待檢查；關卡母圖仍須通過 dungeon-check 後另開單 | [需求單](../art-requests/2026-12-10_endless-war_scene-concepts.md) |
 | 新曲封面（AR-034，3 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_new-covers.md) |
 | 第二輪提問 | 使用者直接回「開工」；略過的題目採用建議 | PLAN.md 第一節 |
 | `PLAN.md` | 已寫 | `03_endless_war/PLAN.md` |
+
+## 12 月 10 日美術交付
+
+AR-030 至 AR-034 共 37 張審稿 PNG 已按需求單歸檔。上表連到五份逐圖索引，可由各單據下載對應原圖。五套原生 ZIP 與審稿圖放在同一個用途資料夾。18 張 3000×2000 設定圖由原生圖層組版，保留原始解析度的三視圖，並加入補繪。其餘 19 張的橫式生成稿為 1672×941、直式為 941×1672、封面為 1254×1254，另按指定尺寸輸出審稿 PNG。檔名、尺寸與兩份 SHA-256 可在[交付清單](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)查閱。
+
+美術已做 PNG 完整性、縮圖辨識、風格圖與灰模構圖比對。依 PLAN，遊戲已開工。三張風格示意可供使用者選定三色比例、材質及禁用色。人物、巨獸、場景與封面均待使用者驗收。
 
 ## 灰模
 
