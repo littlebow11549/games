@@ -30,3 +30,7 @@
 [可編輯設計與母檔校驗值](../../03_endless_war/assets/records/endless_war_spirit_expansion.json) · [圖鑑與下載包重建程式](../../03_endless_war/artbook/build_spirit_appendix.py)
 
 已核對 16 筆原典篇章、原圖的 RGBA 與透明度，圖鑑經兩種 PDF 引擎檢查圖文；已逐頁渲染、驗證雙向目錄與原圖包雜湊。此批為掌上精靈概念稿，待使用者選定。搭檔人選、動畫、模型、數值與遊戲接入留給後續角色製作。
+
+## 編入完整視覺設定冊
+
+[完整版](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf)與[手機版](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)的第 85–93 頁為聯邦菁英，第 94–102 頁為未來可操作角色備選。各組索引可點選精靈，個別頁可回到組內索引或全冊目錄。兩冊皆直接從 AR-035 同一份設定紀錄與透明原圖排版。

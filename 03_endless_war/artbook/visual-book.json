@@ -1,8 +1,8 @@
 {
   "title": "無盡之戰",
   "subtitle": "遊戲視覺設定冊",
-  "edition": "第二版",
-  "version": "2.0",
+  "edition": "第二版・山海精靈增訂",
+  "version": "2.1",
   "date": "2026.12.10",
   "sources": [
     "03_endless_war/KICKOFF.md",
@@ -11,7 +11,8 @@
     "docs/art-requests/2026-12-10_endless-war_character-sheets.md",
     "docs/art-requests/2026-12-10_endless-war_beast-sheets.md",
     "docs/art-requests/2026-12-10_endless-war_scene-concepts.md",
-    "docs/art-requests/2026-12-10_endless-war_new-covers.md"
+    "docs/art-requests/2026-12-10_endless-war_new-covers.md",
+    "docs/art-requests/2026-12-10_endless-war_spirit-expansion.md"
   ],
   "sections": [
     {
@@ -53,6 +54,11 @@
       "id": "profiles",
       "title": "完整人物設定",
       "summary": "二十四項角色、神相與群像的身世、關係和演出"
+    },
+    {
+      "id": "spirit_fieldguide",
+      "title": "山海精靈圖鑑",
+      "summary": "聯邦菁英八種、未來可操作角色備選八種"
     },
     {
       "id": "levels",
@@ -113,7 +119,7 @@
       "file": "03_endless_war/assets/source/pic/concept/endless_war_concept04_deepsea-kit_v2.png"
     },
     "scene05": {
-      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v2.png"
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v3.png"
     },
     "scene06": {
       "file": "03_endless_war/assets/source/pic/concept/endless_war_concept06_storm-kit_v2.png"
@@ -852,7 +858,7 @@
       "title": "雷暴",
       "section": "places",
       "asset": "scene05",
-      "caption": "鼓身般的雷神塔浮在雲上，粗大鏈纜連往各個平台。空中的旗幟拉出風向，紫色雷光在塔頂聚集。",
+      "caption": "列車沿高架導軌往返浮島車站，車底的箱梁連續跨過雲隙。高處的鎖鏈獨立錨定塔身與浮島；塔頂引雷，行車路線穿過下層。",
       "eyebrow": "地標與氣氛",
       "source": "區域視覺設定"
     },
@@ -861,7 +867,7 @@
       "title": "雷暴・模組",
       "section": "places",
       "asset": "scene06",
-      "caption": "平台邊緣、鏈節和引雷構件以硬輪廓對照柔軟雲霧。塔、光源與危險地形分開製作，方便辨認風暴的落點。",
+      "caption": "組裝時，車廂、導軌與橋墩共用行車軸線，箱梁要延伸到月台。鎖鏈另接獨立錨座，放在軌道上方的遠景；引雷構件集中於塔頂。",
       "eyebrow": "材質與模組",
       "source": "區域視覺設定"
     },
@@ -1164,6 +1170,10 @@
       "subject": "cast14"
     },
     {
+      "kind": "spirit_chapter",
+      "section": "spirit_fieldguide"
+    },
+    {
       "kind": "reserved",
       "title": "關卡介紹",
       "section": "levels",
@@ -1174,5 +1184,6 @@
   "source_notes": [
     "衛焰覺醒分鏡依使用者提供的 15.045 秒、720×1280 直式影片研究演出，以本作角色與場景原創重繪為六格。"
   ],
-  "character_profiles": "character-profiles.json"
+  "character_profiles": "character-profiles.json",
+  "spirit_records": "../assets/records/endless_war_spirit_expansion.json"
 }

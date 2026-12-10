@@ -60,6 +60,25 @@ def contain(im, box):
     )
 
 
+def expand_spirit_chapter(manifest, record_path, repository):
+    """Use the same approved illustrations and copy as the standalone field guide."""
+    marker = next(i for i, page in enumerate(manifest["pages"]) if page["kind"] == "spirit_chapter")
+    section = manifest["pages"][marker]["section"]
+    entries = json.loads(record_path.read_text(encoding="utf-8"))["spirits"]
+    chapter = []
+    for group, title in (("federal", "聯邦菁英"), ("reserve", "未來可操作角色備選")):
+        members = [e for e in entries if e["group"] == group]
+        chapter.append({"kind": "spirit_index", "section": section, "group": group,
+                        "title": title, "members": [e["id"] for e in members]})
+        for e in members:
+            key = "spirit_" + e["id"]
+            asset = record_path.parents[2] / e["file"]
+            manifest["assets"][key] = {"file": str(asset.relative_to(repository))}
+            chapter.append({"kind": "spirit_profile", "section": section, "group": group,
+                            "title": e["name"], "asset": key, "record": e})
+    manifest["pages"][marker:marker + 1] = chapter
+
+
 class Book:
     def __init__(self, m, repository, fonts, overrides):
         self.manifest, self.repository, self.overrides = m, repository, overrides
@@ -74,12 +93,14 @@ class Book:
         )
         self.plate_pages = {p["asset"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "plate"}
         self.profile_pages = {p["subject"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "profile"}
+        self.spirit_pages = {p["record"]["id"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "spirit_profile"}
+        self.spirit_indices = {p["group"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "spirit_index"}
         self.links = []
         self.bookmarks = []
         self.assets_used = set()
         text = (
             json.dumps(m, ensure_ascii=False)
-            + "繁體中文主標三語標誌完整人物設定身分性格動機與衝突人物關係故事轉折外觀辨識山海異獸精靈演出提示返回造型三視圖詳讀人物設定圖版第頁無盡之戰遊戲視覺設定冊閱讀目錄返回章節世界山海核破曉小隊戰鬥辨識色近未來設計選單畫面區域概念研究視覺研究造型神祇、人間武裝與神話隨行小精靈血脈角色設定本冊出版封面後續增補前往區域與材質篇日後待補人獸神從末世甦醒的山海神話　／・—–．0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+            + "原典造型搭檔能力待機與同步動作返回分組總覽點選精靈閱讀個別設定配對未定繁體中文主標三語標誌完整人物設定身分性格動機與衝突人物關係故事轉折外觀辨識山海異獸精靈演出提示返回造型三視圖詳讀人物設定圖版第頁無盡之戰遊戲視覺設定冊閱讀目錄返回章節世界山海核破曉小隊戰鬥辨識色近未來設計選單畫面區域概念研究視覺研究造型神祇、人間武裝與神話隨行小精靈血脈角色設定本冊出版封面後續增補前往區域與材質篇日後待補人獸神從末世甦醒的山海神話　／・—–．0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
         )
         self.font_data = {
             k: cjk_font(fonts / f"NotoSansCJK-{suffix}.ttc", text)
@@ -311,8 +332,8 @@ class Book:
                 "R",
                 "right",
             )
-            self.line(48, y + 64, 666, y + 64, "#B9C4BD", 0.7)
-            self.addlink((41, y - 7, 677, y + 64), indices[0])
+            self.line(48, y + row_height - 3, 666, y + row_height - 3, "#B9C4BD", 0.7)
+            self.addlink((41, y - 2, 677, y + row_height - 3), indices[0])
         self.footer()
 
     def world(self, p):
@@ -489,6 +510,52 @@ class Book:
             self.draw_text(x + 312, y + 246, it["owner"], 16, LIGHT, align="right")
         self.footer(True)
 
+    def spirit_index(self, p):
+        self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)
+        accent = ORANGE if p["group"] == "federal" else TEAL
+        self.draw_text(42, 47, self.section_title, 17, accent)
+        self.draw_text(40, 105, p["title"], 42, WHITE, "B")
+        self.draw_text(1038, 101, "點選精靈閱讀個別設定", 17, LIGHT, align="right")
+        for i, subject in enumerate(p["members"]):
+            target = self.spirit_pages[subject]
+            entry = self.manifest["pages"][target]
+            r = entry["record"]
+            x, y = 40 + (i % 4) * 252, 137 + (i // 4) * 283
+            self.fill_rect((x, y, x + 240, y + 266), NAVY)
+            self.artwork(entry["asset"], (x + 9, y + 8, x + 231, y + 183))
+            self.line(x + 14, y + 194, x + 226, y + 194, "#47616C", .7)
+            self.draw_text(x + 14, y + 225, r["name"], 24, WHITE, "B")
+            self.draw_text(x + 226, y + 223, str(target + 1), 16, accent, "B", "right")
+            self.draw_text(x + 14, y + 250, r["role"] + " ／ " + r["skill"], 14, LIGHT)
+            self.addlink((x, y, x + 240, y + 266), target)
+        self.footer(True)
+
+    def spirit_profile(self, p):
+        r = p["record"]
+        index = self.spirit_indices[p["group"]]
+        group_title = self.manifest["pages"][index]["title"]
+        accent = ORANGE if p["group"] == "federal" else TEAL
+        self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)
+        self.fill_rect((35, 38, 516, 699), NAVY)
+        self.draw_text(55, 79, group_title, 21, accent, "B")
+        self.draw_text(494, 78, r["id"], 16, LIGHT, "B", "right")
+        self.artwork(p["asset"], (52, 103, 498, 555))
+        self.line(55, 578, 493, 578, "#47616C")
+        self.draw_text(55, 627, r["role"], 32, WHITE, "B")
+        self.draw_text(55, 670, "返回分組總覽", 17, accent)
+        self.addlink((49, 639, 230, 686), index)
+        self.draw_text(548, 73, self.section_title, 18, LIGHT)
+        self.draw_text(545, 153, r["name"], 60, WHITE, "B")
+        self.line(548, 185, 1040, 185, "#47616C")
+        y = 226
+        for label, value in (("原典 ／ " + r["chapter"], r["lore"]),
+                             ("精靈造型", r["design"]),
+                             ("搭檔能力 ／ " + r["skill"], r["ability"]),
+                             ("待機與同步動作", r["animation"])):
+            self.draw_text(548, y, label, 19, accent, "B")
+            y = self.paragraph((548, y + 10, 1039, 696), value, 19, 28, WHITE) + 22
+        self.footer(True)
+
     def reserved(self, p):
         self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)
         self.fill_rect((47, 126, 53, 396), TEAL)
@@ -570,6 +637,8 @@ def main():
     )
     a = parser.parse_args()
     m = json.loads(a.manifest.read_text(encoding="utf-8"))
+    if "spirit_records" in m:
+        expand_spirit_chapter(m, (a.manifest.parent / m["spirit_records"]).resolve(), a.repo.resolve())
     records = json.loads((a.manifest.parent / m["character_profiles"]).read_text(encoding="utf-8"))
     m["profiles"] = {record["id"]: record for record in records}
     expected = [p["subject"] for p in m["pages"] if p["kind"] == "profile"]

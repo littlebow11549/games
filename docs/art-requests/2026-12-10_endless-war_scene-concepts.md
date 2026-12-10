@@ -92,3 +92,9 @@ PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，
 | 崑崙模組 | [endless_war_concept11_kunlun-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept11_kunlun-kit.png) | 1672×941 | 2560×1440 |
 | 鏡淵 | [endless_war_concept12_mirror-abyss.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss.png) | 1672×941 | 2560×1440 |
 | 覺醒者訓練所 | [endless_war_concept13_academy.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept13_academy.png) | 941×1672 | 1440×2560 |
+
+## 雷暴高架鐵道修訂
+
+依使用者指出的車尾與帶電鏈節相接問題，重新繪製第 41 頁。近景保留完整列車與通往對岸月台的連續橋梁，背景以兩道鎖鏈連接塔身高處的錨點。第 42 頁的組裝說明同步標出車軌、箱梁、橋墩與錨座。
+
+[第三稿原生 PNG](../../03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v3.png)，原生尺寸 1672 × 941，SHA-256 為 `f048701131293d4ed070166210f9bc46e49fc64548f5be50465116ef3d8980b5`。已編入視覺設定冊，待使用者驗收。
