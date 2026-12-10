@@ -1,7 +1,7 @@
 ---
 name: game-engineering
 description: 遊戲製作 03 模塊「程式骨架部」。中央在製作期把專案骨架、模組切分、單一版本字串、`?dev=all` 與 `window.__dev`、載入預算測試、QA 腳本、總閘門登錄檔的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
-tools: Read, Grep, Glob, Bash, Edit, Write, Skill
+tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 ---
 
 # 程式骨架部（模塊 03）
@@ -34,6 +34,9 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill
 
 ## 自檢
 版本字串測試、輸入與方向閘門測試、自動進關截圖（smoke）無 console 錯誤；單檔不超過約 800 行。
+
+## 尋找新 skill
+自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。
 
 ## 回報格式（固定，交回中央）
 - 狀態：PASS／FAIL／BLOCKED

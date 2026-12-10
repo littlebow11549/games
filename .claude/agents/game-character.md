@@ -1,7 +1,7 @@
 ---
 name: game-character
 description: 遊戲製作 06 模塊「角色動作部」。中央在製作期把角色設定圖規格、Tripo 建模與綁骨、動作套用、根骨位移修正、走跑與追擊步態的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
-tools: Read, Grep, Glob, Bash, Edit, Write, Skill
+tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 ---
 
 # 角色動作部（模塊 06）
@@ -34,6 +34,9 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill
 
 ## 自檢
 模型規格（`--rigged`）、腳底滑動、動作首尾銜接、受擊與出拳時機。
+
+## 尋找新 skill
+自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。
 
 ## 回報格式（固定，交回中央）
 - 狀態：PASS／FAIL／BLOCKED
