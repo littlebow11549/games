@@ -78,6 +78,7 @@
 | 場景：深海、雷暴（05 用 v3）、大地、崑崙晝夜與素材表、訓練所（concept03～11、13） | `assets/source/pic/concept/` | 2026-12-10 |
 | 封面：cover33（同時是鏡淵古鐘的基準）、cover34（同時是帝江的造型基準） | `assets/source/pic/reference/` | 2026-12-10 |
 | NPC 參考：cast01～08 | `assets/source/pic/sheet/` | 2026-12-10 |
+| AR-044 第二輪（使用者 2026-12-10「總覽圖都通過」）：style02 v4（切片目標畫面）、style01 v3；人物 v3 沈霆、白芷、月璃、海瀾、衛焰終極、白崇、嚴烈；sheet16 藏鏡者 v3、sheet18 小怪 v3、sheet19 巨靈畢方、sheet20 神焰・畢方；kaiju01 都市決戰、決戰姿勢、轉場；concept02 v3；ui01 v3、ui02 v2、ui04 v3、ui05 v2。石破、ui03 小修中，不在此列 | `assets/source/pic/` |
 
 說明：
 - 上表依據兩句話：使用者 2026-12-10 說「把可以加入遊戲的地方加入吧」，並同意遊戲總監的全部建議。列入的是總監審核「通過」的項目。

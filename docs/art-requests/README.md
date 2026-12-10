@@ -62,12 +62,12 @@
 | AR-035 | 無盡之戰 | 聯邦菁英與未來角色精靈各八種 | 檢查完成待驗收 | [需求](2026-12-10_endless-war_spirit-expansion.md) | 角色設定原圖與圖鑑 |
 | AR-037 | 無盡之戰 | 遊戲介面 | 初稿待驗收 | [需求](2026-12-10_endless-war_interface.md) | 原型與視覺設定冊 |
 | AR-038 | 無盡之戰 | 載入畫面 | 初稿待驗收 | [需求](2026-12-10_endless-war_loading.md) | 原型與視覺設定冊 |
-| AR-036 | 無盡之戰 | Tripo 角色模型、綁骨與動作（6 位可操作角色、神焰・畢方、巨靈畢方、3 位劇情 NPC） | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_tripo-characters.md) | `03_endless_war/assets/runtime/models/characters/` |
-| AR-039 | 無盡之戰 | Tripo 巨獸、古神與敵人模型（6 首領、古神、小怪、獵獸部隊） | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_tripo-beasts.md) | `03_endless_war/assets/runtime/models/` |
-| AR-040 | 無盡之戰 | 介面量產（技能圖示、精靈祝福卡、世界地圖、HUD 零件、巨獸決戰 HUD 等） | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_ui-production.md) | `03_endless_war/assets/source/pic/ui/`、`icons/` |
-| AR-041 | 無盡之戰 | 靈相與特效貼圖 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
-| AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
-| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 都市首場及共用轉場交付待複審；其餘五場待製作 | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
+| AR-036 | 無盡之戰 | Tripo 角色模型、綁骨與動作（6 位可操作角色、神焰・畢方、巨靈畢方、3 位劇情 NPC） | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_tripo-characters.md) | `03_endless_war/assets/runtime/models/characters/` |
+| AR-039 | 無盡之戰 | Tripo 巨獸、古神與敵人模型（6 首領、古神、小怪、獵獸部隊） | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_tripo-beasts.md) | `03_endless_war/assets/runtime/models/` |
+| AR-040 | 無盡之戰 | 介面量產（技能圖示、精靈祝福卡、世界地圖、HUD 零件、巨獸決戰 HUD 等） | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_ui-production.md) | `03_endless_war/assets/source/pic/ui/`、`icons/` |
+| AR-041 | 無盡之戰 | 靈相與特效貼圖 | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
+| AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
+| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
 | AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 首批、都市出擊套稿與人物修訂待複審；其餘第二批待製作 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
 
 ## 給 Claude／Codex：怎麼開新需求
