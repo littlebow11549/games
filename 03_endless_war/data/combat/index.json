@@ -1,0 +1,54 @@
+{
+ "format": "endless-war-combat-v1",
+ "version": "2026-12-10.1",
+ "owner": "07 戰鬥數值部",
+ "status": "提案數值（階段 2）。未經試玩驗證；切片試玩後依實測調整。",
+ "files": {
+  "heroes": "heroes.json",
+  "resonance": "resonance.json",
+  "enemies": "enemies.json",
+  "bosses": "bosses.json",
+  "kaiju": "kaiju.json",
+  "blessings": "blessings.json",
+  "difficulty": "difficulty.json",
+  "encounters": "encounters.json",
+  "progression": "progression.json",
+  "saveSchema": "save-schema.json",
+  "presentation": "presentation.json"
+ },
+ "units": {"distance": "m", "time": "s", "speed": "m/s", "angle": "deg", "damage": "HP（角色 Lv1、難度普通、區域 1 的基準值）"},
+ "i18n": {
+  "rule": "玩家看得到的文字只寫語言 key（nameKey／descKey），旁附繁中草稿（nameZh／descZh）。⑩ 介面多語部把草稿搬進語系檔後，程式只讀 key。",
+  "keyPrefix": "combat."
+ },
+ "palettes": {
+  "warn": "預警紅。只給敵方攻擊的地面預警使用（VISUAL_DIRECTION：紅色只用在預警）",
+  "ally": "我方範圍提示（召喚、治療區、技能落點），藍白系，不得用紅",
+  "spawn": "敵人出生點提示，青銅鏽綠，不得用紅",
+  "beastcore": "獸核與異化發光，丹紅加青銅鏽綠（由 ⑧ 定色；不得與 warn 同色）"
+ },
+ "telegraph": {
+  "shapes": {
+   "circle": "圓形：r",
+   "cone": "扇形：r、arc（全角）",
+   "rect": "長條：len、w（從 origin 往面向延伸）",
+   "ring": "環形：rIn、rOut（rIn 以內安全）",
+   "trail": "沿路徑的長條：len、w（天狗的逆行留痕）"
+  },
+  "origins": {
+   "self": "以攻擊者為中心或起點",
+   "target": "落在目標當下的位置",
+   "predict": "依目標移動方向預判落點",
+   "around": "目標周圍隨機分布",
+   "marker": "敵人先放下的標記物",
+   "own_path": "攻擊者走過的路徑",
+   "between_cover": "兩個掩體之間",
+   "decoy": "誘餌的位置",
+   "marked_hero": "跟著被標記的隊員，最後 windup 秒鎖定"
+  },
+  "fields": "windup＝預警顯示到判定的秒數（預備時間）；count／gap＝連續幾個、間隔秒數；palette 一律 warn",
+  "notColorOnly": "每個攻擊都附 tell（身體動作預告的動畫 key）與 cue（音效 key），預警不只靠顏色",
+  "fairness": "逃離距離 ≤ 移動速度 ×（windup × 難度 windupMul − 反應 0.25 s）＋ 一次閃避距離；見 README 第 4 節"
+ },
+ "viewWidth": {"dungeonPortrait": 11.5, "dungeonBossPortrait": 15.5, "kaijuPortrait": 180, "note": "副本首領房直式鏡頭橫向 15.5 m（灰模 proto/js/config.js CAM.portrait.widthBoss）；巨獸決戰鏡頭拉遠，暫定 180 m，由 ⑤ 鏡頭定案後回填"}
+}

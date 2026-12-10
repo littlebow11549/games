@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "note": "6 名可操作角色（STORY 第三節）。數值為 Lv1 基準；成長見 progression.json。按鈕沿用灰模：普攻 J、閃避 Space、技能 K、切換 Tab、大招 L、召喚 Q、互動 E。",
+ "common": {
+  "moveSpeed": 6.2,
+  "attackMoveScale": 0.35,
+  "hurtIframe": 0.6,
+  "switchCd": 0.8,
+  "bufferWindow": 0.18,
+  "critChance": 0.05,
+  "critMul": 1.5,
+  "dodgeDefault": {"dist": 4.2, "time": 0.18, "iframe": 0.28, "cd": 0.45, "charges": 1},
+  "perfectDodge": {"windowSec": 0.2, "timeScale": 0.5, "timeScaleSec": 0.4, "note": "在敵方攻擊判定前 0.2 s 內閃避成功＝極限閃避：共鳴值加成（resonance.json）、短暫慢動作"},
+  "dodgeChainWindow": 0.25,
+  "skillSlots": {
+   "tap": "按技能鍵",
+   "dodge": "閃避中或閃避結束 0.25 s 內按技能鍵（閃避派生技）",
+   "tagIn": "切換時由登場的隊員自動發動（登場技）"
+  },
+  "bench": {"regenPerSec": 0.01, "regenCap": 0.6, "note": "場下隊員每秒回 1% 最大 HP，最多回到 60%"},
+  "downed": {"reviveOnRoomClear": 0.25, "note": "倒下的隊員在房間清空後以 25% HP 復活；三人都倒下＝全滅，依難度的 wipeRule 處理"},
+  "tagIn": {"iframe": 0.35},
+  "partySize": 3
+ },
+ "heroes": [
+  {
+   "id": "weiyan", "order": 1,
+   "nameKey": "combat.hero.weiyan.name", "nameZh": "衛焰", "age": 16,
+   "lineage": {"beastKey": "combat.beast.bifang.name", "beastZh": "畢方", "element": "fire"},
+   "role": "melee_burst", "roleZh": "近戰爆發",
+   "model": "model01", "idColor": "#E88826",
+   "stats": {"hp": 130, "speed": 6.2, "radius": 0.42, "height": 1.72, "dmgTakenMul": 1.0},
+   "attack": {
+    "id": "weiyan_atk", "nameKey": "combat.atk.weiyan_atk.name", "nameZh": "火拳連擊", "kind": "melee_arc", "comboReset": 0.6,
+    "hits": [
+     {"dmg": 12, "t": 0.24, "hitbox": {"shape": "cone", "r": 2.0, "arc": 110}, "knock": 4, "stop": 0.05},
+     {"dmg": 12, "t": 0.24, "hitbox": {"shape": "cone", "r": 2.0, "arc": 110}, "knock": 4, "stop": 0.05},
+     {"dmg": 24, "t": 0.42, "hitbox": {"shape": "cone", "r": 2.5, "arc": 150}, "knock": 10, "stop": 0.09, "heavy": true, "poiseMul": 2,
+      "impactFrame": {"intensity": 0.5, "invert": false, "hitstop": 0.08}, "onomatopoeia": "ono_peng"}
+    ]
+   },
+   "skills": [
+    {"id": "weiyan_flamedash", "slot": "tap", "nameKey": "combat.skill.weiyan_flamedash.name", "nameZh": "爆炎衝刺", "kind": "dash_burst", "cd": 4.5,
+     "params": {"dist": 6.5, "time": 0.22, "dashDmg": 20, "width": 1.6, "burstDmg": 30, "burstR": 2.8, "knock": 6, "iframe": 0.22},
+     "model": {"single": 50}, "spiritSync": true},
+    {"id": "weiyan_featherkick", "slot": "dodge", "nameKey": "combat.skill.weiyan_featherkick.name", "nameZh": "焰羽迴踢", "kind": "spin_aoe", "cd": 6,
+     "params": {"r": 2.6, "dmg": 28, "burnDps": 4, "burnSec": 3},
+     "model": {"single": 40}, "spiritSync": true},
+    {"id": "weiyan_tagin", "slot": "tagIn", "nameKey": "combat.skill.weiyan_tagin.name", "nameZh": "落焰拳", "kind": "landing_aoe",
+     "params": {"r": 2.4, "dmg": 18, "knock": 6},
+     "model": {"single": 18}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.weiyan.name", "nameZh": "焰步"},
+   "ult": {
+    "id": "weiyan_ult", "nameKey": "combat.ult.weiyan_ult.name", "nameZh": "畢方焚天", "cost": 100, "kind": "leap_slam",
+    "params": {"leap": 5, "r": 7, "dmg": 180, "burnDps": 8, "burnSec": 4, "castSec": 0.8, "invulnSec": 1.2},
+    "cutIn": {"nameKey": "combat.ult.weiyan_ult.name", "portrait": "cutin_weiyan", "sec": 1.0, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.15}, "onomatopoeia": "ono_hong"
+   },
+   "spirit": {
+    "id": "spirit01", "beastZh": "畢方",
+    "vfx": {"idle": "fx_spirit01_idle", "cast": "fx_spirit01_cast", "overdrive": "fx_spirit01_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "出招時畢方展翼繞拳，火羽沿衝刺路線落下",
+    "overdriveForm": {"scale": 1.6, "rangeMul": 1.2, "effectZh": "失控時畢方火翼放大，火拳與衝刺範圍 ×1.2"}
+   },
+   "unlock": {"join": {"stage": "1-1", "event": "start"}, "playableFrom": "1-1"}
+  },
+  {
+   "id": "shenting", "order": 2,
+   "nameKey": "combat.hero.shenting.name", "nameZh": "沈霆", "age": 17,
+   "lineage": {"beastKey": "combat.beast.kui.name", "beastZh": "夔", "element": "thunder"},
+   "role": "mid_control", "roleZh": "中距離控場",
+   "model": "model02", "idColor": "#6F6CFF",
+   "stats": {"hp": 110, "speed": 6.2, "radius": 0.4, "height": 1.8, "dmgTakenMul": 1.0},
+   "attack": {
+    "id": "shenting_atk", "nameKey": "combat.atk.shenting_atk.name", "nameZh": "雷槍突刺", "kind": "thrust", "comboReset": 0.7,
+    "hits": [
+     {"dmg": 15, "t": 0.36, "hitbox": {"shape": "rect", "len": 4.0, "w": 1.1}, "knock": 5, "stop": 0.05, "stun": 0.25},
+     {"dmg": 15, "t": 0.36, "hitbox": {"shape": "rect", "len": 4.0, "w": 1.1}, "knock": 5, "stop": 0.05, "stun": 0.25},
+     {"dmg": 26, "t": 0.58, "hitbox": {"shape": "rect", "len": 5.2, "w": 1.4}, "knock": 9, "stop": 0.08, "stun": 0.4, "heavy": true, "poiseMul": 2,
+      "impactFrame": {"intensity": 0.5, "invert": false, "hitstop": 0.08}, "onomatopoeia": "ono_pi"}
+    ]
+   },
+   "skills": [
+    {"id": "shenting_chain", "slot": "tap", "nameKey": "combat.skill.shenting_chain.name", "nameZh": "連鎖閃電", "kind": "chain", "cd": 6,
+     "params": {"range": 9, "hop": 4.8, "jumps": 5, "dmg": 30, "decay": 0.85, "stun": 0.6},
+     "model": {"single": 30}, "spiritSync": true},
+    {"id": "shenting_stomp", "slot": "dodge", "nameKey": "combat.skill.shenting_stomp.name", "nameZh": "夔足雷踏", "kind": "stomp", "cd": 8,
+     "params": {"r": 3.2, "dmg": 22, "stun": 0.9, "poiseMul": 3},
+     "model": {"single": 22}, "spiritSync": true},
+    {"id": "shenting_tagin", "slot": "tagIn", "nameKey": "combat.skill.shenting_tagin.name", "nameZh": "落雷", "kind": "strike_nearest",
+     "params": {"range": 8, "dmg": 20, "stun": 0.5},
+     "model": {"single": 20}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.shenting.name", "nameZh": "雷閃", "dist": 4.6, "time": 0.15},
+   "ult": {
+    "id": "shenting_ult", "nameKey": "combat.ult.shenting_ult.name", "nameZh": "雷霆萬鈞", "cost": 100, "kind": "multi_bolt",
+    "params": {"range": 10, "bolts": 8, "dmg": 50, "stun": 1.5, "castSec": 0.6},
+    "cutIn": {"nameKey": "combat.ult.shenting_ult.name", "portrait": "cutin_shenting", "sec": 1.0, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_pi"
+   },
+   "spirit": {
+    "id": "spirit02", "beastZh": "夔",
+    "vfx": {"idle": "fx_spirit02_idle", "cast": "fx_spirit02_cast", "overdrive": "fx_spirit02_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "一足的夔踏在槍尖，雷聲與閃電同步落下（藍白核心、藍紫外緣）",
+    "overdriveForm": {"scale": 1.6, "rangeMul": 1.15, "auraDps": 6, "effectZh": "失控時夔的雷雲包住全身，周圍 2 m 持續電擊敵人"}
+   },
+   "unlock": {
+    "join": {"stage": "1-1", "event": "start"}, "playableFrom": "1-1",
+    "leave": {"stage": "3-2", "event": "story_kui_transform", "scope": "boss", "noteZh": "3-2 首領戰前化為夔，離隊"},
+    "return": {"stage": "5-2", "event": "zhulong_shenting_returns", "noteZh": "5-2 燭龍戰 50% 時歸隊參戰"}
+   }
+  },
+  {
+   "id": "baizhi", "order": 3,
+   "nameKey": "combat.hero.baizhi.name", "nameZh": "白芷", "age": 16,
+   "lineage": {"beastKey": "combat.beast.fox.name", "beastZh": "九尾狐", "element": "purify"},
+   "role": "heal_ranged", "roleZh": "治療、遠程",
+   "model": "model03", "idColor": "#3FD0A8",
+   "stats": {"hp": 95, "speed": 6.2, "radius": 0.38, "height": 1.62, "dmgTakenMul": 1.0},
+   "attack": {
+    "id": "baizhi_atk", "nameKey": "combat.atk.baizhi_atk.name", "nameZh": "遠程狐火", "kind": "projectile", "comboReset": 0.6,
+    "hits": [
+     {"dmg": 11, "t": 0.3, "projectile": {"speed": 15, "range": 13, "homing": true, "r": 0.2}, "knock": 2.5},
+     {"dmg": 11, "t": 0.3, "projectile": {"speed": 15, "range": 13, "homing": true, "r": 0.2}, "knock": 2.5},
+     {"dmg": 18, "t": 0.45, "projectile": {"speed": 17, "range": 13, "homing": true, "r": 0.3, "pierce": 2}, "knock": 4}
+    ]
+   },
+   "skills": [
+    {"id": "baizhi_healzone", "slot": "tap", "nameKey": "combat.skill.baizhi_healzone.name", "nameZh": "治療區・淨化", "kind": "heal_zone", "cd": 9,
+     "params": {"r": 3.4, "sec": 5, "healPctPerSec": 0.07, "offFieldRatio": 0.5, "cleanse": true, "overdrivePurify": 20},
+     "model": {"single": 0}, "spiritSync": true},
+    {"id": "baizhi_foxorbs", "slot": "dodge", "nameKey": "combat.skill.baizhi_foxorbs.name", "nameZh": "狐火散華", "kind": "homing_orbs", "cd": 6,
+     "params": {"orbs": 3, "dmg": 14, "homing": true},
+     "model": {"single": 42}, "spiritSync": true},
+    {"id": "baizhi_tagin", "slot": "tagIn", "nameKey": "combat.skill.baizhi_tagin.name", "nameZh": "狐火護身", "kind": "self_heal",
+     "params": {"healPct": 0.08, "cleanse": true},
+     "model": {"single": 0}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.baizhi.name", "nameZh": "狐影", "iframe": 0.32},
+   "ult": {
+    "id": "baizhi_ult", "nameKey": "combat.ult.baizhi_ult.name", "nameZh": "九尾天狐", "cost": 100, "kind": "heal_storm",
+    "params": {"healPct": 0.5, "cleanse": true, "overdriveMinus": 40, "orbs": 8, "orbDmg": 25, "castSec": 0.7},
+    "cutIn": {"nameKey": "combat.ult.baizhi_ult.name", "portrait": "cutin_baizhi", "sec": 1.0, "timeScale": 0},
+    "impactFrame": {"intensity": 0.8, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_xiu"
+   },
+   "spirit": {
+    "id": "spirit03", "beastZh": "九尾狐",
+    "vfx": {"idle": "fx_spirit03_idle", "cast": "fx_spirit03_cast", "overdrive": "fx_spirit03_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "九尾在身後展開成扇，青白狐火從尾尖射出",
+    "overdriveForm": {"scale": 1.5, "healMul": 1.25, "effectZh": "失控時九尾變長變亮，治療量 ×1.25"}
+   },
+   "unlock": {
+    "join": {"stage": "1-1", "event": "start"}, "playableFrom": "1-1",
+    "unavailable": [{"stage": "3-2", "scope": "boss", "noteZh": "被嚴烈伏擊重傷，3-2 首領戰不能上場"}]
+   }
+  },
+  {
+   "id": "yueli", "order": 4,
+   "nameKey": "combat.hero.yueli.name", "nameZh": "月璃", "age": 15,
+   "lineage": {"beastKey": "combat.beast.zhulong.name", "beastZh": "燭龍（晝夜）", "element": "light"},
+   "role": "guard_support", "roleZh": "防護、支援",
+   "model": "model04", "idColor": null,
+   "stats": {"hp": 105, "speed": 6.2, "radius": 0.38, "height": 1.6, "dmgTakenMul": 1.0},
+   "attack": {
+    "id": "yueli_atk", "nameKey": "combat.atk.yueli_atk.name", "nameZh": "晝光弧", "kind": "melee_arc", "comboReset": 0.6,
+    "hits": [
+     {"dmg": 12, "t": 0.3, "hitbox": {"shape": "cone", "r": 3.2, "arc": 90}, "knock": 3, "stop": 0.04},
+     {"dmg": 12, "t": 0.3, "hitbox": {"shape": "cone", "r": 3.2, "arc": 90}, "knock": 3, "stop": 0.04},
+     {"dmg": 22, "t": 0.5, "hitbox": {"shape": "circle", "r": 2.2}, "knock": 7, "stop": 0.08, "heavy": true, "poiseMul": 1.5,
+      "impactFrame": {"intensity": 0.45, "invert": false, "hitstop": 0.07}, "onomatopoeia": "ono_qiang"}
+    ]
+   },
+   "skills": [
+    {"id": "yueli_dayshield", "slot": "tap", "nameKey": "combat.skill.yueli_dayshield.name", "nameZh": "晝之盾", "kind": "party_barrier", "cd": 10,
+     "params": {"absorbPctMaxHp": 0.3, "sec": 6, "partyWide": true},
+     "model": {"single": 0}, "spiritSync": true},
+    {"id": "yueli_nightveil", "slot": "dodge", "nameKey": "combat.skill.yueli_nightveil.name", "nameZh": "瞑之幕", "kind": "debuff_dome", "cd": 12,
+     "params": {"r": 4, "sec": 4, "slow": 0.4, "enemyDmgTakenMul": 1.15, "pulses": 2, "pulseDmg": 10},
+     "model": {"single": 30, "noteZh": "含 15% 易傷對全隊輸出的等效增益"}, "spiritSync": true},
+    {"id": "yueli_tagin", "slot": "tagIn", "nameKey": "combat.skill.yueli_tagin.name", "nameZh": "晨光降臨", "kind": "blind_burst",
+     "params": {"r": 3, "dmg": 8, "stun": 0.6, "interruptWindup": true, "overdrivePurify": 10},
+     "model": {"single": 8}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.yueli.name", "nameZh": "月影"},
+   "ult": {
+    "id": "yueli_ult", "nameKey": "combat.ult.yueli_ult.name", "nameZh": "聖女的奇蹟", "cost": 100, "kind": "miracle",
+    "params": {"reviveAllPct": 0.5, "healPct": 0.3, "invulnSec": 3, "cleanse": true, "castSec": 1.0},
+    "unrewindable": true,
+    "storyCostZh": "劇情上每次奇蹟失去一段記憶；戰鬥中不另扣數值（提案）",
+    "cutIn": {"nameKey": "combat.ult.yueli_ult.name", "portrait": "cutin_yueli", "sec": 1.4, "timeScale": 0}
+   },
+   "spirit": {
+    "id": "spirit04", "beastZh": "燭龍（晝夜）",
+    "vfx": {"idle": "fx_spirit04_idle", "cast": "fx_spirit04_cast", "overdrive": "fx_spirit04_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "小燭龍睜眼放出白金光環（晝之盾），閉眼垂下夜幕（瞑之幕）",
+    "overdriveForm": {"scale": 1.6, "effectMul": 1.3, "effectZh": "失控時燭龍雙眼同時睜開，盾量與夜幕效果 ×1.3"}
+   },
+   "unlock": {"join": {"stage": "1-2", "event": "beast01_awakened"}, "playableFrom": "2-1", "noteZh": "1-2 首領戰中以劇情角色登場喚醒朱厭，之後加入"}
+  },
+  {
+   "id": "hailan", "order": 5,
+   "nameKey": "combat.hero.hailan.name", "nameZh": "海瀾", "age": 15,
+   "lineage": {"beastKey": "combat.beast.wenyao.name", "beastZh": "文鰩魚", "element": "water"},
+   "role": "mobile_ranged", "roleZh": "機動遠攻",
+   "model": "model05", "idColor": null,
+   "stats": {"hp": 100, "speed": 6.4, "radius": 0.38, "height": 1.66, "dmgTakenMul": 1.0},
+   "attack": {
+    "id": "hailan_atk", "nameKey": "combat.atk.hailan_atk.name", "nameZh": "水刃", "kind": "projectile", "comboReset": 0.6,
+    "hits": [
+     {"dmg": 12, "t": 0.26, "projectile": {"speed": 18, "range": 8, "homing": false, "r": 0.25}, "knock": 3},
+     {"dmg": 12, "t": 0.26, "projectile": {"speed": 18, "range": 8, "homing": false, "r": 0.25}, "knock": 3},
+     {"dmg": 9, "count": 3, "singleHits": 2, "t": 0.44, "projectile": {"speed": 18, "range": 8, "fanArc": 40, "r": 0.25}, "knock": 5}
+    ]
+   },
+   "skills": [
+    {"id": "hailan_tidedash", "slot": "tap", "nameKey": "combat.skill.hailan_tidedash.name", "nameZh": "潮汐突進", "kind": "dash_wave", "cd": 5,
+     "params": {"dist": 7, "dashDmg": 22, "waveDmg": 8, "waveKnock": 4, "iframe": 0.25},
+     "model": {"single": 30}, "spiritSync": true},
+    {"id": "hailan_glide", "slot": "dodge", "nameKey": "combat.skill.hailan_glide.name", "nameZh": "飛魚躍", "kind": "glide_volley", "cd": 6,
+     "params": {"glideDist": 3, "crossGaps": true, "blades": 4, "bladeDmg": 10},
+     "model": {"single": 20}, "spiritSync": true},
+    {"id": "hailan_tagin", "slot": "tagIn", "nameKey": "combat.skill.hailan_tagin.name", "nameZh": "浪湧登場", "kind": "push_wave",
+     "params": {"r": 2.8, "dmg": 12, "knock": 9},
+     "model": {"single": 12}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.hailan.name", "nameZh": "水遁", "dist": 5.0, "time": 0.2, "cd": 0.5, "charges": 2},
+   "ult": {
+    "id": "hailan_ult", "nameKey": "combat.ult.hailan_ult.name", "nameZh": "文鰩潮嘯", "cost": 100, "kind": "tidal_wave",
+    "params": {"len": 14, "w": 6, "dmg": 170, "knock": 12, "castSec": 0.7},
+    "cutIn": {"nameKey": "combat.ult.hailan_ult.name", "portrait": "cutin_hailan", "sec": 1.0, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.13}, "onomatopoeia": "ono_hua"
+   },
+   "spirit": {
+    "id": "spirit05", "beastZh": "文鰩魚",
+    "vfx": {"idle": "fx_spirit05_idle", "cast": "fx_spirit05_cast", "overdrive": "fx_spirit05_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "文鰩魚張翼從水刃前方躍出，帶出浪線",
+    "overdriveForm": {"scale": 1.5, "speedMul": 1.15, "extraBlades": 1, "effectZh": "失控時文鰩魚化成浪群，移動 ×1.15，水刃多 1 道"}
+   },
+   "unlock": {"join": {"stage": "2-2", "event": "beast02_awakened"}, "playableFrom": "3-1", "noteZh": "2-1 以敵對立場登場，2-2 喚醒相柳後加入"}
+  },
+  {
+   "id": "shipo", "order": 6,
+   "nameKey": "combat.hero.shipo.name", "nameZh": "石破", "age": 17,
+   "lineage": {"beastKey": "combat.beast.xuangui.name", "beastZh": "旋龜", "element": "rock"},
+   "role": "tank", "roleZh": "坦克",
+   "model": "model06", "idColor": null,
+   "stats": {"hp": 170, "speed": 5.6, "radius": 0.48, "height": 1.95, "dmgTakenMul": 0.85},
+   "attack": {
+    "id": "shipo_atk", "nameKey": "combat.atk.shipo_atk.name", "nameZh": "岩拳", "kind": "melee_arc", "comboReset": 0.7,
+    "hits": [
+     {"dmg": 14, "t": 0.36, "hitbox": {"shape": "cone", "r": 2.2, "arc": 100}, "knock": 5, "stop": 0.06},
+     {"dmg": 14, "t": 0.36, "hitbox": {"shape": "cone", "r": 2.2, "arc": 100}, "knock": 5, "stop": 0.06},
+     {"dmg": 30, "t": 0.62, "hitbox": {"shape": "circle", "r": 2.4}, "knock": 11, "stop": 0.1, "heavy": true, "poiseMul": 2.5,
+      "impactFrame": {"intensity": 0.55, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_ka"}
+    ]
+   },
+   "skills": [
+    {"id": "shipo_shell", "slot": "tap", "nameKey": "combat.skill.shipo_shell.name", "nameZh": "玄甲盾", "kind": "guard", "cd": 8,
+     "params": {"arc": 120, "sec": 3, "blockProjectiles": true, "meleeReduce": 0.7, "endSlamDmg": 30, "endSlamR": 2.6},
+     "model": {"single": 30}, "spiritSync": true},
+    {"id": "shipo_quake", "slot": "dodge", "nameKey": "combat.skill.shipo_quake.name", "nameZh": "旋龜震地", "kind": "ground_line", "cd": 9,
+     "params": {"len": 6, "w": 2, "dmg": 26, "stun": 1.0, "poiseMul": 3},
+     "model": {"single": 26}, "spiritSync": true},
+    {"id": "shipo_tagin", "slot": "tagIn", "nameKey": "combat.skill.shipo_tagin.name", "nameZh": "龜甲落地", "kind": "taunt",
+     "params": {"r": 5, "tauntSec": 2, "absorbPctMaxHp": 0.15},
+     "model": {"single": 0}}
+   ],
+   "dodge": {"nameKey": "combat.dodge.shipo.name", "nameZh": "滾甲", "dist": 3.6, "time": 0.2, "iframe": 0.3, "cd": 0.6},
+   "ult": {
+    "id": "shipo_ult", "nameKey": "combat.ult.shipo_ult.name", "nameZh": "旋龜鎮岳", "cost": 100, "kind": "fortress",
+    "params": {"absorbPctMaxHpParty": 0.35, "sec": 8, "tauntR": 8, "quakeR": 6, "quakeDmg": 120, "castSec": 0.8},
+    "cutIn": {"nameKey": "combat.ult.shipo_ult.name", "portrait": "cutin_shipo", "sec": 1.0, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_hong"
+   },
+   "spirit": {
+    "id": "spirit06", "beastZh": "旋龜",
+    "vfx": {"idle": "fx_spirit06_idle", "cast": "fx_spirit06_cast", "overdrive": "fx_spirit06_overdrive"},
+    "syncOn": ["skill", "ult"],
+    "castZh": "旋龜的甲片在手臂前拼成岩盾，震地時龜甲沉入地面",
+    "overdriveForm": {"scale": 1.6, "dmgTakenMul": 0.65, "effectZh": "失控時龜甲包住全身，受到傷害 ×0.65，但移動 ×0.85"}
+   },
+   "unlock": {"join": {"stage": "4-1", "event": "story_shipo_defects"}, "playableFrom": "4-1", "noteZh": "4-1 途中倒戈加入，之後房間即可上場"}
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "note": "少年漫畫演出（使用者 2026-12-10：整體要少年漫畫感）。本檔是演出參數與全域上限；各招式在自己的資料裡寫 cutIn／impactFrame／onomatopoeia，引用這裡的 ID。",
+ "global": {
+  "flash": {
+   "maxPerSecond": 3,
+   "minIntervalSec": 0.34,
+   "invertFrames": 1,
+   "reduceMotion": {"invert": false, "speedLines": false, "note": "減少動態開啟時不做黑白反轉、不畫速度線，只保留 hitstop 與擬聲字（靜態、不縮放）"},
+   "overflow": "超過上限的反轉直接略過，只保留 hitstop；不排隊補閃"
+  },
+  "impactFrame": {
+   "maxHitstopSec": 0.2,
+   "categories": ["heavy", "crit", "guardBreak", "bossUlt", "heroUlt", "summon", "kaijuThrow", "buildingCollapse"],
+   "fields": "intensity 0～1（速度線與集中線密度）、invert（是否黑白反轉一幀）、hitstop（秒）"
+  },
+  "onomatopoeia": {
+   "maxOnScreen": 2,
+   "lifetimeSec": 0.6,
+   "placement": "命中點上方，避開預警範圍、隊員與首領的螢幕外框；放不下就不顯示",
+   "avoid": ["telegraph", "hero", "boss", "hud"],
+   "replacePolicy": "已有 2 個時，新的只在優先度較高時取代最舊的一個（bossUlt > heroUlt > guardBreak > crit > heavy）",
+   "reduceMotion": "靜態顯示，不彈跳不縮放"
+  },
+  "cutIn": {
+   "minSec": 0.6,
+   "maxSec": 1.6,
+   "timeScaleMax": 0.25,
+   "skippable": true,
+   "reduceMotion": "長度減半、不加速度線",
+   "rule": "每個大招、合力技、召喚技、變身都有 cutIn：招式名語言 key、角色特寫 ID、長度；字卡期間 timeScale（0＝暫停，0.1＝放慢）。同一秒內最多一張，第二張排隊到前一張結束"
+  }
+ },
+ "onomatopoeiaSet": [
+  {"id": "ono_hong", "key": "combat.ono.hong", "zh": "轟", "use": "爆炸、巨大重砸、首領大招"},
+  {"id": "ono_qiang", "key": "combat.ono.qiang", "zh": "鏘", "use": "金屬、盾、破防"},
+  {"id": "ono_peng", "key": "combat.ono.peng", "zh": "砰", "use": "拳腳重擊"},
+  {"id": "ono_xiu", "key": "combat.ono.xiu", "zh": "咻", "use": "快速穿刺、狐火、衝刺"},
+  {"id": "ono_hua", "key": "combat.ono.hua", "zh": "嘩", "use": "水、浪"},
+  {"id": "ono_pa", "key": "combat.ono.pa", "zh": "啪", "use": "清脆的暴擊"},
+  {"id": "ono_ka", "key": "combat.ono.ka", "zh": "喀", "use": "碎裂、獸核破裂、撕咬"},
+  {"id": "ono_pi", "key": "combat.ono.pi", "zh": "霹", "use": "雷擊"},
+  {"id": "ono_weng", "key": "combat.ono.weng", "zh": "嗡", "use": "編鐘、時間倒轉"}
+ ],
+ "portraits": [
+  {"id": "cutin_weiyan", "subject": "weiyan", "status": "等待外部交付"},
+  {"id": "cutin_shenting", "subject": "shenting", "status": "等待外部交付"},
+  {"id": "cutin_baizhi", "subject": "baizhi", "status": "等待外部交付"},
+  {"id": "cutin_yueli", "subject": "yueli", "status": "等待外部交付"},
+  {"id": "cutin_hailan", "subject": "hailan", "status": "等待外部交付"},
+  {"id": "cutin_shipo", "subject": "shipo", "status": "等待外部交付"},
+  {"id": "cutin_bifang_giant", "subject": "giant_bifang", "status": "等待外部交付"},
+  {"id": "cutin_bifang_divine", "subject": "divine_bifang", "status": "等待外部交付"},
+  {"id": "cutin_beast01", "subject": "beast01", "status": "等待外部交付"},
+  {"id": "cutin_beast02", "subject": "beast02", "status": "等待外部交付"},
+  {"id": "cutin_beast03", "subject": "beast03", "status": "等待外部交付"},
+  {"id": "cutin_beast04", "subject": "beast04", "status": "等待外部交付"},
+  {"id": "cutin_beast05", "subject": "beast05", "status": "等待外部交付"},
+  {"id": "cutin_beast06", "subject": "beast06", "status": "等待外部交付"}
+ ],
+ "portraitNote": "角色特寫是固定用途 ID；美術未交付前，程式用角色辨識色剪影加招式名字卡當佔位。需求單由中央決定歸入哪張（建議併入 AR-040 介面量產或 AR-044 漫畫演出樣張）。",
+ "systemic": {
+  "crit": {"impactFrame": {"intensity": 0.45, "invert": false, "hitstop": 0.06}, "onomatopoeia": "ono_pa", "note": "暴擊共用；連續暴擊受每秒 3 次閃爍上限約束（invert 本來就是 false）"},
+  "guardBreak": {"impactFrame": {"intensity": 0.85, "invert": true, "hitstop": 0.12}, "onomatopoeia": "ono_qiang", "note": "重甲、菁英、首領的破防值（poise）被打空時"},
+  "bossPhase": {"impactFrame": {"intensity": 0.7, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_hong", "note": "首領進入下一階段的咆哮"}
+ }
+}

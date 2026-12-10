@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "meter": {
+  "nameKey": "combat.meter.resonance.name", "nameZh": "共鳴值",
+  "max": 100,
+  "shared": true,
+  "gain": {
+   "hit": 0.5,
+   "skillHit": 2,
+   "skillHitsCapPerCast": 3,
+   "tagInHit": 3,
+   "kill": 2,
+   "eliteKill": 10,
+   "bossPhase": 15,
+   "perfectDodge": 6,
+   "hurt": 2,
+   "buildingStage": 3
+  },
+  "decayOutOfCombat": 0,
+  "keepBetweenRooms": true,
+  "resetOnStageExit": true,
+  "spend": "滿 100 按大招鍵：發動操作中隊員的大招（heroes.json ult）；在切換後 2 s 內按，且兩人有已解鎖的羈絆，改發動合力技（bonds）",
+  "overflow": "滿值後繼續獲得的共鳴值，以 overdrive.gain.meterOverflowRatio 換算成操作中隊員的失控度（連續超載）",
+  "model": {
+   "skillHitsPerSec": 0.5,
+   "killsPerSec": 0.25,
+   "perfectDodgesPerSec": 0.07,
+   "hurtsPerSec": 0.2,
+   "note": "普攻每秒命中數取全員連段的平均（hits / Σt）× 難度 uptime；用於 meterFillSec 目標檢查"
+  }
+ },
+ "overdrive": {
+  "nameKey": "combat.meter.overdrive.name", "nameZh": "失控度",
+  "max": 100,
+  "perHero": true,
+  "gain": {"ultCast": 25, "meterOverflowRatio": 0.5, "lowHpPerSec": 2, "lowHpThreshold": 0.3},
+  "decay": {"benchPerSec": 4, "activeIdlePerSec": 1.5, "purifySources": ["baizhi_healzone", "baizhi_ult", "yueli_tagin"]},
+  "heroGainMul": {"shenting": 1.25},
+  "uiHidden": {"shenting": {"untilStage": "3-1", "noteZh": "提案：沈霆隱瞞失控度（STORY），3-1 白芷察覺前他的失控度條顯示為「？」"}},
+  "tiers": [
+   {"id": "calm", "from": 0, "to": 49, "nameZh": "穩定", "dmgMul": 1.0, "dmgTakenMul": 1.0, "spiritScale": 1.0},
+   {"id": "omen", "from": 50, "to": 79, "nameZh": "獸化徵兆", "dmgMul": 1.1, "dmgTakenMul": 1.0, "spiritScale": 1.25},
+   {"id": "brink", "from": 80, "to": 99, "nameZh": "瀕臨失控", "dmgMul": 1.25, "dmgTakenMul": 1.15, "spiritScale": 1.5},
+   {"id": "berserk", "from": 100, "to": 100, "nameZh": "失控", "dmgMul": 1.4, "dmgTakenMul": 1.2, "spiritScale": 1.6,
+    "durationSec": 6, "moveControlMul": 0.5, "autoAttack": true, "skillsLocked": true, "switchLockedSec": 3, "resetTo": 40,
+    "noteZh": "失控 6 秒：自動攻擊最近的敵人、移動輸入減半、不能放技能，前 3 秒不能換人；結束後失控度回到 40"}
+  ],
+  "musouIgnores": true
+ },
+ "bonds": {
+  "nameKey": "combat.bond.name", "nameZh": "合力技",
+  "trigger": {"windowAfterTagInSec": 2.0, "meterCost": 100, "noteZh": "切換後 2 秒內按大招鍵，且離場與登場的兩人有已解鎖的羈絆"},
+  "list": [
+   {"id": "bond_weiyan_shenting", "heroes": ["weiyan", "shenting"], "nameKey": "combat.bond.bond_weiyan_shenting.name", "nameZh": "雷火同心",
+    "unlock": {"stage": "1-1", "event": "start"}, "unrewindable": false,
+    "params": {"r": 8, "dmg": 160, "stun": 2.0, "burnDps": 6, "burnSec": 4},
+    "cutIn": {"nameKey": "combat.bond.bond_weiyan_shenting.name", "portrait": ["cutin_weiyan", "cutin_shenting"], "sec": 1.3, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.15}, "onomatopoeia": "ono_hong"},
+   {"id": "bond_shenting_baizhi", "heroes": ["shenting", "baizhi"], "nameKey": "combat.bond.bond_shenting_baizhi.name", "nameZh": "雷狐淨天",
+    "unlock": {"stage": "3-1", "event": "story_confession"}, "unrewindable": true,
+    "params": {"r": 9, "dmg": 140, "cleanse": true, "partyHealPct": 0.4, "overdrivePurify": 40},
+    "noteZh": "STORY：能打斷藏鏡者逆熵的三種力量之一",
+    "cutIn": {"nameKey": "combat.bond.bond_shenting_baizhi.name", "portrait": ["cutin_shenting", "cutin_baizhi"], "sec": 1.4, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.15}, "onomatopoeia": "ono_pi"},
+   {"id": "bond_weiyan_baizhi", "heroes": ["weiyan", "baizhi"], "nameKey": "combat.bond.bond_weiyan_baizhi.name", "nameZh": "焰狐並肩",
+    "unlock": {"stage": "4-1", "event": "story_reunite"}, "unrewindable": false,
+    "params": {"len": 14, "w": 5, "dmg": 150, "burnDps": 8, "burnSec": 4, "partyHealPct": 0.2},
+    "cutIn": {"nameKey": "combat.bond.bond_weiyan_baizhi.name", "portrait": ["cutin_weiyan", "cutin_baizhi"], "sec": 1.3, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.15}, "onomatopoeia": "ono_hong"},
+   {"id": "bond_yueli_weiyan", "heroes": ["yueli", "weiyan"], "nameKey": "combat.bond.bond_yueli_weiyan.name", "nameZh": "晝焰鎮魂",
+    "unlock": {"stage": "3-2", "event": "story_yueli_calms_weiyan"}, "unrewindable": false,
+    "params": {"r": 7, "dmg": 120, "partyHealPct": 0.3, "overdriveResetAll": 0},
+    "cutIn": {"nameKey": "combat.bond.bond_yueli_weiyan.name", "portrait": ["cutin_yueli", "cutin_weiyan"], "sec": 1.3, "timeScale": 0},
+    "impactFrame": {"intensity": 0.9, "invert": true, "hitstop": 0.13}, "onomatopoeia": "ono_hong"},
+   {"id": "bond_hailan_shipo", "heroes": ["hailan", "shipo"], "nameKey": "combat.bond.bond_hailan_shipo.name", "nameZh": "潮岩共陣",
+    "unlock": {"stage": "4-2", "event": "beast04_awakened"}, "unrewindable": false,
+    "params": {"len": 16, "w": 7, "dmg": 150, "knock": 14, "wallSec": 6, "absorbPctMaxHpParty": 0.2},
+    "cutIn": {"nameKey": "combat.bond.bond_hailan_shipo.name", "portrait": ["cutin_hailan", "cutin_shipo"], "sec": 1.3, "timeScale": 0},
+    "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_hua"}
+  ]
+ },
+ "musou": {
+  "id": "musou_divine_bifang",
+  "nameKey": "combat.musou.divine_bifang.name", "nameZh": "神焰・畢方",
+  "unlock": {"flag": "hiddenCleared", "stage": "6-1", "noteZh": "擊敗隱藏章 kaiju06（藏鏡者）後解鎖"},
+  "availableIn": "replay",
+  "settingKey": "settings.musouMode",
+  "modes": {
+   "off": {"nameZh": "關閉"},
+   "onFullMeter": {"nameZh": "共鳴值滿時變身", "durationSec": 20, "requires": {"heroInParty": "weiyan", "activeHero": "weiyan", "meterFull": true}, "input": "ult"},
+   "wholeStage": {"nameZh": "整關持續", "durationSec": null, "startAt": "stage_enter", "noteZh": "設定裡選「整關持續」時，進關就變身，持續到這關結束"}
+  },
+  "defaultMode": "onFullMeter",
+  "effects": {
+   "invulnerable": true,
+   "dmgMul": 3.0,
+   "rangeMul": 1.6,
+   "moveSpeedMul": 1.3,
+   "overdriveIgnored": true,
+   "meterGainDuring": 0,
+   "switchLocked": true,
+   "clearBlast": {"r": 12, "dmg": 300, "bossMaxHpPct": 0.05, "noteZh": "變身瞬間清場；首領只受 5% 最大 HP，階段轉換照常"}
+  },
+  "moves": {
+   "attack": {"id": "musou_claw", "nameKey": "combat.musou.claw.name", "nameZh": "神焰爪擊", "hits": [
+    {"dmg": 30, "t": 0.22, "hitbox": {"shape": "cone", "r": 4.0, "arc": 180}},
+    {"dmg": 30, "t": 0.22, "hitbox": {"shape": "cone", "r": 4.0, "arc": 180}},
+    {"dmg": 70, "t": 0.36, "hitbox": {"shape": "circle", "r": 4.5}, "heavy": true,
+     "impactFrame": {"intensity": 0.6, "invert": false, "hitstop": 0.08}, "onomatopoeia": "ono_hong"}]},
+   "skill": {"id": "musou_feathers", "nameKey": "combat.musou.feathers.name", "nameZh": "焚天火羽", "cd": 3, "params": {"r": 6, "dmg": 120}},
+   "dodge": {"id": "musou_blink", "nameKey": "combat.musou.blink.name", "nameZh": "振翅瞬移", "dist": 7, "iframe": 0.3, "cd": 0.3}
+  },
+  "kaijuForm": "divine",
+  "records": "musou",
+  "recordsNoteZh": "變身期間的紀錄寫進 musou 分類，與一般紀錄分開",
+  "cutIn": {"nameKey": "combat.musou.divine_bifang.name", "portrait": "cutin_bifang_divine", "sec": 1.5, "timeScale": 0},
+  "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.16}, "onomatopoeia": "ono_hong"
+ }
+}
