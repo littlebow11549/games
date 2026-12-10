@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 兩冊修正版封面均採用第五版畢方靈獸主標誌；視覺設定冊第 33 頁同步收錄火翼圖示與繁中、英文、日文組合。已比對兩冊原版與手機版全文，並檢查月璃第 10 頁及品牌頁的顯示。[人物設定冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [視覺設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
+
 2026-12-10 · 修正手機版 PDF 缺失的正體中字型參照。人物冊 26 頁及完整設定冊 3 頁已逐頁以 Poppler 比對原稿實際渲染，兩冊共 136 頁也已核對全文、目錄與連結。[人物設定冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [完整設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)
 
 2026-12-10 · 畢方靈獸紋章第五版待驗收。鳥首、單足與雙肩連成一體，火翼從肩部回抱成圓。內含 1024 至 32 px 桌面圖示、透明紋章及中英日標誌組合。[圖示預覽](../03_endless_war/artbook/downloads/bifang-icon-v5-preview.jpg) · [下載 PNG 素材包](../03_endless_war/artbook/downloads/bifang-icon-v5.zip)

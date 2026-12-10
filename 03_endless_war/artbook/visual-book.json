@@ -251,10 +251,10 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png"
     },
     "mainLogo": {
-      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo01_primary.png"
+      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo05_primary.png"
     },
     "logoApplications": {
-      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo01_application.png"
+      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo05_application.png"
     }
   },
   "pages": [
@@ -783,7 +783,7 @@
       "section": "play",
       "asset": "logoApplications",
       "logo": "mainLogo",
-      "caption": "金色裂面字橫向展開，斜切的邊緣保留筆畫重量。橙色火羽與青色斷鏡環退在字後，讓繁中、英文、日文三款的主標與副標保持清楚。"
+      "caption": "畢方的雙翼從肩部向上回抱成圓，長喙與單足保留在中央。三語金字壓在尾羽下緣，讓鳥首與翼尖露出；遊戲圖示使用完整靈獸紋章。"
     },
     {
       "kind": "portrait",
