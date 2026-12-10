@@ -1,6 +1,6 @@
 # AR-030 無盡之戰：風格示意圖 3 張（主選單、戰鬥、相柳首領戰）
 
-- 狀態：待製作
+- 狀態：已交付待檢查
 - 發單部門：② 參考與風格方向部 `game-style`
 - 需求對象：GPT
 - 付費：無
@@ -137,4 +137,15 @@ reference09～11 是舊的橫式灰模截圖，保留給 C 對照；B 改看直�
 - 在對話中逐張展示給使用者，標明「風格示意，待使用者確認」。這批圖只用來確認畫風，不代表角色設計已定案。
 
 ## 交付紀錄
-（GPT 填寫：日期、檔名、尺寸、自我檢查、與需求不同或做不到的地方）
+
+2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
+
+依 AR-030 第二版，主選單及三人合力戰各用直式構圖，相柳首領戰用橫式。主選單上方留標題、下方留按鈕。一般戰鬥依直式灰模 reference12、13 檢視角色、掩體與拇指區，首領戰與橫式 reference11 比對。已檢視 390×844 直式及 844×390 橫式縮圖。相柳可逐一數出九張人面。灰模與畫稿的角色位置及掩體輪廓仍有小幅偏移。
+
+PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，保留原始位元組與色彩。審稿圖以 Lanczos 重採樣，畫面細節以原圖解析度為準。已重新解碼各 PNG，驗證尺寸與 RGB 模式，並核對 ZIP 內原圖的 SHA-256。 [下載原生 PNG 合集](../../03_endless_war/assets/source/pic/style/endless_war_ar030_style_native.zip) · [逐檔尺寸與 SHA-256](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)
+
+| 畫面 | 審稿 PNG | 原生像素 | 交付像素 |
+|---|---|---|---|
+| 主選單與朱厭 | [endless_war_style01_main-menu.png](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu.png) | 941×1672 | 1080×1920 |
+| 三人合力戰 | [endless_war_style02_combat.png](../../03_endless_war/assets/source/pic/style/endless_war_style02_combat.png) | 941×1672 | 1080×1920 |
+| 深海相柳首領戰 | [endless_war_style03_boss-xiangliu.png](../../03_endless_war/assets/source/pic/style/endless_war_style03_boss-xiangliu.png) | 1672×941 | 1920×1080 |

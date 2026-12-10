@@ -57,3 +57,13 @@
 | 石破（旋龜・岩） | cover02 | 高大、刺青、工裝背心、街頭風 |
 | 嚴烈（獵獸部隊指揮官） | cover14、cover07 | 白髮、成熟、軍裝、壓迫感 |
 | 巨獸 | cover09、cover22–30 | 比樓還高的尺度、張大的嘴和利齒、從水中或霧中升起；再加上山海經紋樣與青銅器質感 |
+
+## 隱藏章新封面待驗收
+
+原有 30 張封面仍為專輯的風格參考。AR-034 新增三張候選封面，點圖名可檢視審稿 PNG。
+
+- [青铜之钟](endless_war_cover33_bronze-bell.png)
+- [實惟帝江也](endless_war_cover34_dijiang.png)
+- [逆神之意](endless_war_cover35_nishen.png)
+
+[交付紀錄與原生檔下載](../../../../../docs/art-requests/2026-12-10_endless-war_new-covers.md)

@@ -1,6 +1,6 @@
 # AR-034 無盡之戰：專輯新曲封面 3 張
 
-- 狀態：待製作
+- 狀態：已交付待檢查
 - 發單部門：中央（確認期依使用者 2026-12-10 指示開單）
 - 需求對象：GPT
 - 付費：無
@@ -42,4 +42,15 @@
 - 在對話中逐張展示給使用者驗收；使用者認可後由使用者自己上傳 Suno。
 
 ## 交付紀錄
-（GPT 填寫：日期、檔名、尺寸、自我檢查、與需求不同或做不到的地方）
+
+2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
+
+依專輯封面以青藍虛空搭配青銅、丹紅與神火。三張各自建立倒懸古鐘、鏡面帝江、神焰畢方對決帝江的主要剪影。後兩張參照人物與神祇設定稿，並以 100×100 縮圖複核。待使用者確認封面後，由使用者上傳 Suno。
+
+PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，保留原始位元組與色彩。審稿圖以 Lanczos 重採樣，畫面細節以原圖解析度為準。已重新解碼各 PNG，驗證尺寸與 RGB 模式，並核對 ZIP 內原圖的 SHA-256。 [下載原生 PNG 合集](../../03_endless_war/assets/source/pic/reference/endless_war_ar034_covers_native.zip) · [逐檔尺寸與 SHA-256](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)
+
+| 畫面 | 審稿 PNG | 原生像素 | 交付像素 |
+|---|---|---|---|
+| 青铜之钟 | [endless_war_cover33_bronze-bell.png](../../03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell.png) | 1254×1254 | 2048×2048 |
+| 實惟帝江也 | [endless_war_cover34_dijiang.png](../../03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang.png) | 1254×1254 | 2048×2048 |
+| 逆神之意 | [endless_war_cover35_nishen.png](../../03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen.png) | 1254×1254 | 2048×2048 |

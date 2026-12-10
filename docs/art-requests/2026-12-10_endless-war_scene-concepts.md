@@ -1,6 +1,6 @@
 # AR-033 無盡之戰：場景視覺設定集（6 區＋訓練所，13 張）
 
-- 狀態：待製作
+- 狀態：已交付待檢查
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑤ 場景部）
 - 需求對象：GPT
 - 付費：無
@@ -50,4 +50,25 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
-（GPT 填寫：日期、檔名、尺寸、自我檢查、與需求不同或做不到的地方）
+
+2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
+
+六區的地標、材質與光照依專輯推展。都市的枝葉和布條隨風向右，深海洋流向右、斜光向下，雷暴由天空落向鼓塔與鎖鏈。大地熔岩由右上流入熔爐。崑崙兩圖採同一鏡位，白晝金光向下、黑夜改由藍色結晶發光。鏡淵的區域碎片旋向上方的古鐘。第 13 張訓練所依單據採直式，暖色庭院中可見監視鏡。已逐張檢查模組間距及地標辨識。崑崙模組表的眼形物件在兩種光照中皆採睜眼造型。
+
+PNG 依本單像素尺寸輸出。ImageGen 原圖封存在同資料夾的 ZIP，保留原始位元組與色彩。審稿圖以 Lanczos 重採樣，畫面細節以原圖解析度為準。已重新解碼各 PNG，驗證尺寸與 RGB 模式，並核對 ZIP 內原圖的 SHA-256。 [下載原生 PNG 合集](../../03_endless_war/assets/source/pic/concept/endless_war_ar033_scenes_native.zip) · [逐檔尺寸與 SHA-256](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)
+
+| 畫面 | 審稿 PNG | 原生像素 | 交付像素 |
+|---|---|---|---|
+| 末世都市 | [endless_war_concept01_city.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept01_city.png) | 1672×941 | 2560×1440 |
+| 都市模組 | [endless_war_concept02_city-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept02_city-kit.png) | 1672×941 | 2560×1440 |
+| 沉沒港區 | [endless_war_concept03_deepsea.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea.png) | 1672×941 | 2560×1440 |
+| 深海模組 | [endless_war_concept04_deepsea-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept04_deepsea-kit.png) | 1672×941 | 2560×1440 |
+| 雷暴浮空城 | [endless_war_concept05_storm.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept05_storm.png) | 1672×941 | 2560×1440 |
+| 雷暴模組 | [endless_war_concept06_storm-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept06_storm-kit.png) | 1672×941 | 2560×1440 |
+| 獸核礦場 | [endless_war_concept07_earth.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept07_earth.png) | 1672×941 | 2560×1440 |
+| 大地模組 | [endless_war_concept08_earth-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept08_earth-kit.png) | 1672×941 | 2560×1440 |
+| 崑崙白晝 | [endless_war_concept09_kunlun-day.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept09_kunlun-day.png) | 1672×941 | 2560×1440 |
+| 崑崙黑夜 | [endless_war_concept10_kunlun-night.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept10_kunlun-night.png) | 1672×941 | 2560×1440 |
+| 崑崙模組 | [endless_war_concept11_kunlun-kit.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept11_kunlun-kit.png) | 1672×941 | 2560×1440 |
+| 鏡淵 | [endless_war_concept12_mirror-abyss.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss.png) | 1672×941 | 2560×1440 |
+| 覺醒者訓練所 | [endless_war_concept13_academy.png](../../03_endless_war/assets/source/pic/concept/endless_war_concept13_academy.png) | 941×1672 | 1440×2560 |
