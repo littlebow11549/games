@@ -1,6 +1,6 @@
 # AR-034 無盡之戰：專輯新曲封面 3 張
 
-- 狀態：已交付待檢查
+- 狀態：V2 待使用者驗收
 - 發單部門：中央（確認期依使用者 2026-12-10 指示開單）
 - 需求對象：GPT
 - 付費：無
@@ -42,6 +42,18 @@
 - 在對話中逐張展示給使用者驗收；使用者認可後由使用者自己上傳 Suno。
 
 ## 交付紀錄
+
+### V2 修訂稿 · 2026-12-10 · 待使用者驗收
+
+三張隱藏章曲目候選封面依序對應鏡淵鐘聲、帝江現形與最終對決。第 35 張的衛焰與畢方沿用影片建立的火焰顯形。正式採用與 Suno 上傳由使用者決定。
+
+[33 青铜之钟](../../03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png) · [34 實惟帝江也](../../03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang_v2.png) · [35 逆神之意](../../03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png)
+
+[翻閱設定冊第 58–60 頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=58) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+[曲目封面原圖 ZIP](../../03_endless_war/assets/source/pic/reference/endless_war_ar034_v2_native.zip)
+
+### V1 歷史交付
 
 2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
 

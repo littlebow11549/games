@@ -2,6 +2,16 @@
 
 ## 現況：製作期（2026-12-10 開工）
 
+### 12 月 10 日視覺設定 V2 · 待使用者驗收
+
+85 頁設定冊收錄角色與靈體、風格示意、區域、巨獸及曲目封面。第 17–18 頁可查全登場名錄，第 19–32 頁分列八份配角與群像、六份古神與神相。第 33 頁為遊戲主標誌，第 34–36 頁為畫面示意，37–49 頁為區域，50–57 頁為巨獸，58–60 頁為曲目封面。第 61–84 頁為 24 份完整人物檔案，第 85 頁預留給關卡介紹，待日後補入。頁 4–5 是新版衛焰與六格覺醒，頁 11 是巨靈畢方，頁 14 是新版院長司鏡，頁 15–16 可逐一查十款隨行靈體。衛焰的常態與覺醒形態分別對應其中兩款。[開啟完整設定冊](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [設定冊封面原畫](../../03_endless_war/assets/source/pic/concept/endless_war_editorial01_visual-book-cover.png) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+獨立的《全角色人物設定冊》共 51 頁，收錄主要人物與形態、配角群像、古神與真身。每份檔案包含身分、個性、動機、關係、劇情轉折、外觀、靈體和演出重點，劇本留白處標明提案。[全角色人物設定冊 PDF](../../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [主冊第 61 頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=61)
+
+衛焰採用黑髮橙挑染、象牙白橙街服、發光耳罩與側背包。以使用者提供的屋頂夜景影片為動作參考，六個新畫鏡位描繪碰觸耳罩、火鳥浮現、前臂同步至展翼收束。院長司鏡以細框 AR 鏡片及透明光學平板呈現研究院長身分。衛焰造型方向已獲正面回饋，整套 V2 圖稿待驗收。[衛焰](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v2.png) · [六格分鏡](../../03_endless_war/assets/source/pic/concept/endless_war_storyboard01_weiyan-awakening.png) · [院長司鏡](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png) · [逐角設定與靈體對照](../art-requests/2026-12-10_endless-war_character-sheets.md)
+
+主標誌以金色碎裂字橫跨中央，橙色火羽與青色斷環在字面後方構成同一枚紋章，上下露出。三語字樣為《無盡之戰》、ENDLESS WAR、暫譯《終わりなき戦い》，可由獨立圖檔核對各語字形與應用。[繁中透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_primary.png) · [英文透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_en.png) · [日文透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_ja.png) · [應用示意](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_application.png)
+
 規劃：[PLAN.md](../../03_endless_war/PLAN.md)。第二輪未逐題回答，略過的題目採用建議（PLAN 第一節）。
 
 | 項目 | 狀態 | 位置 |
@@ -11,16 +21,16 @@
 | 隱藏章曲目 | 使用者新增 3 首（青铜之钟、實惟帝江也、逆神之意）；用途為中央提案 | STORY.md 第八節、KICKOFF 曲目對應 |
 | 參考畫面板 | 風格部交付，中央檢視過截圖 | `03_endless_war/assets/source/pic/reference/reference-board.md` |
 | 灰模可玩原型 | 風格部交付；中央重跑自動試玩（結果見下） | `03_endless_war/proto/` |
-| 3 張風格示意（AR-030） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_style-samples.md) |
+| 3 張風格示意（AR-030） | V2 待使用者驗收 | [需求單](../art-requests/2026-12-10_endless-war_style-samples.md) |
 | 專輯封面 | 30 張存入參考資料夾，作為美術風格主要參考（參考，不是絕對） | `03_endless_war/assets/source/pic/reference/album-covers.md` |
-| 人物設定集（AR-031，10 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_character-sheets.md) |
-| 巨獸與神祇設定集（AR-032，8 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
-| 場景設定集（AR-033，13 張） | 已交付待檢查；關卡母圖仍須通過 dungeon-check 後另開單 | [需求單](../art-requests/2026-12-10_endless-war_scene-concepts.md) |
-| 新曲封面（AR-034，3 張） | 已交付待檢查 | [需求單](../art-requests/2026-12-10_endless-war_new-covers.md) |
+| 人物設定集（AR-031，10 張） | V2 待使用者驗收 | [需求單](../art-requests/2026-12-10_endless-war_character-sheets.md) |
+| 巨獸與神祇設定集（AR-032，8 張） | V2 待使用者驗收 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
+| 場景設定集（AR-033，13 張） | V2 待使用者驗收；關卡母圖仍須通過 dungeon-check 後另開單 | [需求單](../art-requests/2026-12-10_endless-war_scene-concepts.md) |
+| 新曲封面（AR-034，3 張） | V2 待使用者驗收 | [需求單](../art-requests/2026-12-10_endless-war_new-covers.md) |
 | 第二輪提問 | 使用者直接回「開工」；略過的題目採用建議 | PLAN.md 第一節 |
 | `PLAN.md` | 已寫 | `03_endless_war/PLAN.md` |
 
-## 12 月 10 日美術交付
+## 12 月 10 日美術交付 V1
 
 AR-030 至 AR-034 共 37 張審稿 PNG 已按需求單歸檔。上表連到五份逐圖索引，可由各單據下載對應原圖。五套原生 ZIP 與審稿圖放在同一個用途資料夾。18 張 3000×2000 設定圖由原生圖層組版，保留原始解析度的三視圖，並加入補繪。其餘 19 張的橫式生成稿為 1672×941、直式為 941×1672、封面為 1254×1254，另按指定尺寸輸出審稿 PNG。檔名、尺寸與兩份 SHA-256 可在[交付清單](../../03_endless_war/assets/records/endless_war_art_delivery_2026-12-10.csv)查閱。
 

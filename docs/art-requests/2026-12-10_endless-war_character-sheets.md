@@ -1,6 +1,6 @@
 # AR-031 無盡之戰：人物視覺設定集（10 張）
 
-- 狀態：已交付待檢查
+- 狀態：V2 待使用者驗收
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑥ 角色動作部）
 - 需求對象：GPT
 - 付費：無
@@ -59,6 +59,46 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
+
+### V2 修訂稿 · 2026-12-10 · 待使用者驗收
+
+十張設定頁對應十款可獨立使用的透明山海靈體，衛焰的常態與覺醒形態各佔一頁。衛焰沿用使用者選中的象牙白橙街服方向，黑髮橙挑染、耳罩與側背包是辨識重點。影片參考決定了畢方的火焰形體和同步演出。衛焰以雙足站立，巨大的畢方由火焰在他身後成形。院長司鏡採用細框 AR 鏡片、科技院服與透明光學平板，鏡面設計呼應其隱藏身分。
+
+| 編號 | 角色設定頁 | 隨行靈體 PNG |
+|---|---|---|
+| 01 | [衛焰](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v2.png) | [畢方](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit01_weiyan.png) |
+| 02 | [沈霆](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v2.png) | [夔](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit02_shenting.png) |
+| 03 | [白芷](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v2.png) | [九尾狐](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit03_baizhi.png) |
+| 04 | [月璃](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v2.png) | [燭龍・晝夜](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli.png) |
+| 05 | [海瀾](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v2.png) | [文鰩魚](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit05_hailan.png) |
+| 06 | [石破](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v2.png) | [旋龜](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit06_shipo.png) |
+| 07 | [神焰・畢方](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v2.png) | [畢方・覺醒](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit07_weiyan-final.png) |
+| 08 | [白崇](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v2.png) | [燭龍・融合](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit08_baichong.png) |
+| 09 | [嚴烈](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v2.png) | [狍鴞](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie.png) |
+| 10 | [院長司鏡](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png) | [帝江](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit10_sijing.png) |
+
+六格依序為夜城推鏡、耳機觸發、掌心初現、火脈同步、展翼顯形、餘火歸位。參考來源為使用者提供的 15.045 秒直式影片，各格另行繪製。[查看完整六格分鏡](../../03_endless_war/assets/source/pic/concept/endless_war_storyboard01_weiyan-awakening.png) · [翻閱設定冊第 4–16 頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=4)
+
+[01–05 角色原始美術 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_ar031_v2_art-01-05.zip) · [06–10 角色原始美術 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_ar031_v2_art-06-10.zip) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+設定冊第 17–18 頁收錄全登場名錄。八份配角與群像頁示範正面、左側與背面造型，劇本未具名者保留其身分稱謂。嚴烈弟弟的銀灰獸魂只作造型提案，種屬未載。海瀾漁村的相柳由全村共同形成。獵獸部隊精英的猙與訓練所學員的青耕均為搭檔視覺提案。[精英的猙（透明 PNG）](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit_cast04_zheng.png) · [學員的青耕（透明 PNG）](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit_cast07_qinggeng.png)
+
+| 設定冊頁 | 配角與群像設定 |
+|---|---|
+| 19 | [嚴烈的弟弟](../../03_endless_war/assets/source/pic/sheet/endless_war_cast01_yanlie-brother.png) |
+| 20 | [朱厭的人身](../../03_endless_war/assets/source/pic/sheet/endless_war_cast02_zhuyan-human.png) |
+| 21 | [海瀾的漁村村民](../../03_endless_war/assets/source/pic/sheet/endless_war_cast03_harbor-villager.png) |
+| 22 | [獵獸部隊精英](../../03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite.png) |
+| 23 | [白崇的守衛](../../03_endless_war/assets/source/pic/sheet/endless_war_cast05_core-guard.png) |
+| 24 | [嚴家的家人](../../03_endless_war/assets/source/pic/sheet/endless_war_cast06_yan-family.png) |
+| 25 | [訓練所學員](../../03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee.png) |
+| 26 | [重建城市的市民](../../03_endless_war/assets/source/pic/sheet/endless_war_cast08_festival-citizen.png) |
+
+設定冊第 61–84 頁為 24 份完整人物檔案，其中第 61–70 頁為十份主要角色與形態，71–78 頁為八份配角與群像，79–84 頁為六份古神與真身。人物的身分、動機與關係可對照劇情，造型、靈體與演出提案另有文字說明。[全角色人物設定冊 PDF](../../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [從主冊第 61 頁閱讀](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=61)
+
+[附錄排版檔 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_cast_layout.zip) · [附錄原畫 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_cast_v2_native.zip) · [全登場名錄](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=17) · [下載六格分鏡原圖 ZIP](../../03_endless_war/assets/source/pic/concept/endless_war_storyboard01_v2_frames.zip)
+
+### V1 歷史交付
 
 2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
 

@@ -60,6 +60,12 @@
 
 ## 隱藏章新封面待驗收
 
+**V2 修訂稿** · 三張隱藏章封面收於設定冊第 58–60 頁。衛焰的街服與畢方的火焰造型以本輪角色頁和影片參考為準。
+
+[青铜之钟](endless_war_cover33_bronze-bell_v2.png) · [實惟帝江也](endless_war_cover34_dijiang_v2.png) · [逆神之意](endless_war_cover35_nishen_v2.png) · [翻閱設定冊](../../../../artbook/endless_war_visual_setting_book_v2.pdf#page=58)
+
+**V1 歷史交付**
+
 原有 30 張封面仍為專輯的風格參考。AR-034 新增三張候選封面，點圖名可檢視審稿 PNG。
 
 - [青铜之钟](endless_war_cover33_bronze-bell.png)

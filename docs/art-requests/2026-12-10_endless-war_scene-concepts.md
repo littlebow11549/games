@@ -1,6 +1,6 @@
 # AR-033 無盡之戰：場景視覺設定集（6 區＋訓練所，13 張）
 
-- 狀態：已交付待檢查
+- 狀態：V2 待使用者驗收
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑤ 場景部）
 - 需求對象：GPT
 - 付費：無
@@ -50,6 +50,26 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
+
+### V2 修訂稿 · 2026-12-10 · 待使用者驗收
+
+設定冊第 37–49 頁依進度排列六區地標、模組與訓練所。崑崙核心保留同場景的白晝、黑夜與模組三張。這批用於區域美術驗收。各關房間分布與可玩動線仍須通過 dungeon-check 後另開關卡母圖需求。
+
+| 地點 | V2 圖稿 |
+|---|---|
+| 末世都市 | [區域主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v2.png) · [模組](../../03_endless_war/assets/source/pic/concept/endless_war_concept02_city-kit_v2.png) |
+| 深海 | [區域主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea_v2.png) · [模組](../../03_endless_war/assets/source/pic/concept/endless_war_concept04_deepsea-kit_v2.png) |
+| 雷暴 | [區域主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v2.png) · [模組](../../03_endless_war/assets/source/pic/concept/endless_war_concept06_storm-kit_v2.png) |
+| 大地礦場 | [區域主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_concept07_earth_v2.png) · [模組](../../03_endless_war/assets/source/pic/concept/endless_war_concept08_earth-kit_v2.png) |
+| 崑崙核心 | [白晝](../../03_endless_war/assets/source/pic/concept/endless_war_concept09_kunlun-day_v2.png) · [黑夜](../../03_endless_war/assets/source/pic/concept/endless_war_concept10_kunlun-night_v2.png) · [模組](../../03_endless_war/assets/source/pic/concept/endless_war_concept11_kunlun-kit_v2.png) |
+| 鏡淵 | [區域主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss_v2.png) |
+| 覺醒者訓練所 | [基地](../../03_endless_war/assets/source/pic/concept/endless_war_concept13_academy_v2.png) |
+
+[翻閱場景設定](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=37) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+[場景原圖 ZIP](../../03_endless_war/assets/source/pic/concept/endless_war_ar033_v2_native.zip)
+
+### V1 歷史交付
 
 2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
 

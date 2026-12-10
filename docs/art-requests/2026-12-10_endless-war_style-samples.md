@@ -1,6 +1,6 @@
 # AR-030 無盡之戰：風格示意圖 3 張（主選單、戰鬥、相柳首領戰）
 
-- 狀態：已交付待檢查
+- 狀態：V2 待使用者驗收
 - 發單部門：② 參考與風格方向部 `game-style`
 - 需求對象：GPT
 - 付費：無
@@ -137,6 +137,26 @@ reference09～11 是舊的橫式灰模截圖，保留給 C 對照；B 改看直�
 - 在對話中逐張展示給使用者，標明「風格示意，待使用者確認」。這批圖只用來確認畫風，不代表角色設計已定案。
 
 ## 交付紀錄
+
+### V2 修訂稿 · 2026-12-10 · 待使用者驗收
+
+主選單及小隊合力技採直式，相柳首領戰採橫式。衛焰可由黑髮橙色髮束、象牙白橙街服和橙色側背包辨認。戰鬥示意供核對角色比例與地面預警，實機 HUD 遮擋與觸控仍由遊戲端驗收。
+
+[主選單](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v2.png) · [小隊合力技](../../03_endless_war/assets/source/pic/style/endless_war_style02_combat_v2.png) · [深海相柳首領戰](../../03_endless_war/assets/source/pic/style/endless_war_style03_boss-xiangliu_v2.png)
+
+[翻閱設定冊第 34–36 頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=34) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+#### 遊戲主標誌（第 33 頁）
+
+主標採金色碎裂字形。三語版本均由金字橫跨中央，背後同一枚紋章結合橙色火羽與青色斷環，從字面上下露出。繁中題名為《無盡之戰》，英文為 ENDLESS WAR，日文暫譯為《終わりなき戦い》。三款透明圖檔供標題畫面排版，第 33 頁與應用示意供驗收字形、大小與背景對比。
+
+[繁中透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_primary.png) · [英文透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_en.png) · [日文透明主標](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_ja.png) · [應用示意](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_application.png) · [設定冊標誌頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=33)
+
+[繁中 SVG](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_primary.svg) · [英文 SVG](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_en.svg) · [日文 SVG](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_ja.svg) · [單色 SVG](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_mono.svg) · [獨立紋章 SVG](../../03_endless_war/assets/source/pic/branding/endless_war_logo01_emblem.svg)
+
+[風格示意原圖 ZIP](../../03_endless_war/assets/source/pic/style/endless_war_ar030_v2_native.zip)
+
+### V1 歷史交付
 
 2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
 

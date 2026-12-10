@@ -1,0 +1,1178 @@
+{
+  "title": "無盡之戰",
+  "subtitle": "遊戲視覺設定冊",
+  "edition": "第二版",
+  "version": "2.0",
+  "date": "2026.12.10",
+  "sources": [
+    "03_endless_war/KICKOFF.md",
+    "03_endless_war/STORY.md",
+    "docs/art-requests/2026-12-10_endless-war_style-samples.md",
+    "docs/art-requests/2026-12-10_endless-war_character-sheets.md",
+    "docs/art-requests/2026-12-10_endless-war_beast-sheets.md",
+    "docs/art-requests/2026-12-10_endless-war_scene-concepts.md",
+    "docs/art-requests/2026-12-10_endless-war_new-covers.md"
+  ],
+  "sections": [
+    {
+      "id": "world",
+      "title": "世界與視覺語言",
+      "summary": "崑崙裂變、破曉小隊與山海血脈"
+    },
+    {
+      "id": "people",
+      "title": "角色與山海靈體",
+      "summary": "十張人物設定、衛焰覺醒分鏡與隨行靈體"
+    },
+    {
+      "id": "cast",
+      "title": "出場人物補遺",
+      "summary": "全登場名錄、配角群像與古神真身"
+    },
+    {
+      "id": "play",
+      "title": "主標、選單與戰鬥",
+      "summary": "遊戲識別、直式主視覺與橫式首領戰"
+    },
+    {
+      "id": "places",
+      "title": "區域與材質",
+      "summary": "六區與訓練所的景觀、地標和模組"
+    },
+    {
+      "id": "beasts",
+      "title": "巨獸與神祇",
+      "summary": "失控首領、混沌古神與敵方單位"
+    },
+    {
+      "id": "music",
+      "title": "音樂與封面",
+      "summary": "隱藏章三首曲目的封面意象"
+    },
+    {
+      "id": "profiles",
+      "title": "完整人物設定",
+      "summary": "二十四項角色、神相與群像的身世、關係和演出"
+    },
+    {
+      "id": "levels",
+      "title": "關卡介紹",
+      "summary": "後續增補"
+    }
+  ],
+  "assets": {
+    "char01": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v2.png"
+    },
+    "char02": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v2.png"
+    },
+    "char03": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v2.png"
+    },
+    "char04": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v2.png"
+    },
+    "char05": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v2.png"
+    },
+    "char06": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v2.png"
+    },
+    "char07": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v2.png"
+    },
+    "char08": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v2.png"
+    },
+    "char09": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v2.png"
+    },
+    "char10": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png"
+    },
+    "style01": {
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v2.png"
+    },
+    "style02": {
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style02_combat_v2.png"
+    },
+    "style03": {
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style03_boss-xiangliu_v2.png"
+    },
+    "scene01": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v2.png"
+    },
+    "scene02": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept02_city-kit_v2.png"
+    },
+    "scene03": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea_v2.png"
+    },
+    "scene04": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept04_deepsea-kit_v2.png"
+    },
+    "scene05": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v2.png"
+    },
+    "scene06": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept06_storm-kit_v2.png"
+    },
+    "scene07": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept07_earth_v2.png"
+    },
+    "scene08": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept08_earth-kit_v2.png"
+    },
+    "scene09": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept09_kunlun-day_v2.png"
+    },
+    "scene10": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept10_kunlun-night_v2.png"
+    },
+    "scene11": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept11_kunlun-kit_v2.png"
+    },
+    "scene12": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss_v2.png"
+    },
+    "scene13": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept13_academy_v2.png"
+    },
+    "beast11": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet11_zhuyan_v2.png"
+    },
+    "beast12": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet12_xiangliu_v2.png"
+    },
+    "beast13": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet13_kui_v2.png"
+    },
+    "beast14": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet14_paoxiao_v2.png"
+    },
+    "beast15": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet15_zhulong_v2.png"
+    },
+    "beast16": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v2.png"
+    },
+    "beast17": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet17_ancient-gods_v2.png"
+    },
+    "beast18": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies_v2.png"
+    },
+    "cover33": {
+      "file": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png"
+    },
+    "cover34": {
+      "file": "03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang_v2.png"
+    },
+    "cover35": {
+      "file": "03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png"
+    },
+    "spirit01": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit01_weiyan.png"
+    },
+    "spirit02": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit02_shenting.png"
+    },
+    "spirit03": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit03_baizhi.png"
+    },
+    "spirit04": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli.png"
+    },
+    "spirit05": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit05_hailan.png"
+    },
+    "spirit06": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit06_shipo.png"
+    },
+    "spirit07": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit07_weiyan-final.png"
+    },
+    "spirit08": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit08_baichong.png"
+    },
+    "spirit09": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie.png"
+    },
+    "spirit10": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit10_sijing.png"
+    },
+    "awakening": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_storyboard01_weiyan-awakening.png"
+    },
+    "bookCover": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_editorial01_visual-book-cover.png"
+    },
+    "cast01": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast01_yanlie-brother.png"
+    },
+    "cast02": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast02_zhuyan-human.png"
+    },
+    "cast03": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast03_harbor-villager.png"
+    },
+    "cast04": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite.png"
+    },
+    "cast05": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast05_core-guard.png"
+    },
+    "cast06": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast06_yan-family.png"
+    },
+    "cast07": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee.png"
+    },
+    "cast08": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast08_festival-citizen.png"
+    },
+    "cast09": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast09_shu.png"
+    },
+    "cast10": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast10_hu.png"
+    },
+    "cast11": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast11_queen-mother.png"
+    },
+    "cast12": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast12_xingtian.png"
+    },
+    "cast13": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast13_zhulong-deity.png"
+    },
+    "cast14": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png"
+    },
+    "mainLogo": {
+      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo01_primary.png"
+    },
+    "logoApplications": {
+      "file": "03_endless_war/assets/source/pic/branding/endless_war_logo01_application.png"
+    }
+  },
+  "pages": [
+    {
+      "kind": "cover",
+      "title": "無盡之戰",
+      "asset": "bookCover",
+      "logo": "mainLogo"
+    },
+    {
+      "kind": "contents",
+      "title": "目錄"
+    },
+    {
+      "kind": "world",
+      "title": "崑崙裂變",
+      "section": "world",
+      "asset": "scene09",
+      "intro": "人類在崑崙山下發現「山海核」，用結晶建造了供應魔導都市的反應爐「無限動力」。反應爐暴走後，山海因子隨雨落下。相容的人覺醒超能力，不相容的人化作巨獸。",
+      "body": "衛焰、沈霆與白芷從訓練所出發。三人同屬「破曉」小隊，卻要面對同一個難題：覺醒者也可能失控成獸。打敗巨獸後，小隊能喚回牠的人性，讓獸魂回到隊伍身邊。",
+      "palette": [
+        [
+          "衛焰",
+          "火拳與衝刺",
+          "#E8552C"
+        ],
+        [
+          "沈霆",
+          "雷槍與電弧",
+          "#6F6CFF"
+        ],
+        [
+          "白芷",
+          "狐火與淨化",
+          "#3FD0A8"
+        ]
+      ],
+      "note": "近未來裝備沿用人的身形，靈獸以剪影表明血脈。古銅刻紋與發光管線貫穿城市和巨獸，將兩種力量的共同起源留在畫面裡。",
+      "edition_note": "全套視覺依新版衛焰與司鏡重製，從人物、靈體與覺醒分鏡延伸到主標、遊戲畫面、區域、巨獸和專輯封面。"
+    },
+    {
+      "kind": "plate",
+      "title": "衛焰",
+      "section": "people",
+      "asset": "char01",
+      "caption": "黑髮、白橙連帽外套、橘色耳機和斜背包構成衛焰的日常輪廓。畢方靠近他的火焰，將神獸血脈藏進少年的街頭裝束。"
+    },
+    {
+      "kind": "storyboard",
+      "title": "衛焰的覺醒",
+      "section": "people",
+      "asset": "awakening",
+      "eyebrow": "角色分鏡",
+      "caption": "演出研究，依十五秒直式影片重繪。由左至右讀完兩列，衛焰始終保留黑髮與白橙街頭裝束。",
+      "beats": [
+        {
+          "title": "天台感應",
+          "note": "衛焰聽見城市警報與畢方回應。"
+        },
+        {
+          "title": "耳機共振",
+          "note": "指尖碰上耳罩，橙金脈衝亮起。"
+        },
+        {
+          "title": "畢方現身",
+          "note": "衛焰攤開手，畢方的火形浮在掌心上方。"
+        },
+        {
+          "title": "人靈同步",
+          "note": "火脈沿著前臂延伸，與畢方的翼光同步。"
+        },
+        {
+          "title": "火翼護陣",
+          "note": "衛焰伸手，巨大畢方與地面光環同時展開。"
+        },
+        {
+          "title": "餘焰歸伴",
+          "note": "光陣退去，小靈隨衛焰停在夜城天台。"
+        }
+      ]
+    },
+    {
+      "kind": "plate",
+      "title": "沈霆",
+      "section": "people",
+      "asset": "char02",
+      "caption": "銀髮、深色長衣和雷槍構成三個輪廓層次。藍紫電弧把中距離突刺的方向延伸到槍尖之外。"
+    },
+    {
+      "kind": "plate",
+      "title": "白芷",
+      "section": "people",
+      "asset": "char03",
+      "caption": "白尾和青白狐火標出淨化能力。白芷的治療也連著家族祕密：無限動力的創始人白崇正是她的父親。"
+    },
+    {
+      "kind": "plate",
+      "title": "月璃",
+      "section": "people",
+      "asset": "char04",
+      "caption": "白金與夜藍對應燭龍的晝夜。每次施展奇蹟，月璃都要以一段記憶交換。"
+    },
+    {
+      "kind": "plate",
+      "title": "海瀾",
+      "section": "people",
+      "asset": "char05",
+      "caption": "魚鰭形翼刃保留海洋血脈的線索。成為漁村唯一的倖存者之後，海瀾帶著水刃與小隊同行。"
+    },
+    {
+      "kind": "plate",
+      "title": "石破",
+      "section": "people",
+      "asset": "char06",
+      "caption": "岩盾沿著龜甲的分片成形。石破曾是獵獸部隊的一員，沉重甲片也保留了他過去的身分。"
+    },
+    {
+      "kind": "plate",
+      "title": "神焰・畢方",
+      "section": "people",
+      "asset": "char07",
+      "caption": "畢方的單足鶴形在火光中展翼。把靈體和衛焰並排對照，就能讀出少年與神獸相互呼應的姿態。"
+    },
+    {
+      "kind": "plate",
+      "title": "白崇",
+      "section": "people",
+      "asset": "char08",
+      "caption": "科研裝備與燭龍融合的鱗甲並置。白崇相信重寫人類基因可以終結裂變，代價卻落在巨獸和家人身上。"
+    },
+    {
+      "kind": "plate",
+      "title": "嚴烈",
+      "section": "people",
+      "asset": "char09",
+      "caption": "回收獸核的容器標出指揮官的職責。嚴烈吞下獸核後化作狍鴞，軍裝的殘片仍跟著巨獸。"
+    },
+    {
+      "kind": "plate",
+      "title": "院長司鏡",
+      "section": "people",
+      "asset": "char10",
+      "caption": "他在訓練所撫養衛焰和沈霆。鏡片和反射光在溫和的外表裡留下關於藏鏡者的伏筆。"
+    },
+    {
+      "kind": "familiars",
+      "title": "隨行山海靈體・上篇",
+      "section": "people",
+      "items": [
+        {
+          "asset": "spirit01",
+          "title": "畢方",
+          "owner": "衛焰"
+        },
+        {
+          "asset": "spirit02",
+          "title": "夔",
+          "owner": "沈霆"
+        },
+        {
+          "asset": "spirit03",
+          "title": "九尾狐",
+          "owner": "白芷"
+        },
+        {
+          "asset": "spirit04",
+          "title": "燭龍（晝夜）",
+          "owner": "月璃"
+        },
+        {
+          "asset": "spirit05",
+          "title": "文鰩魚",
+          "owner": "海瀾"
+        }
+      ]
+    },
+    {
+      "kind": "familiars",
+      "title": "隨行山海靈體・下篇",
+      "section": "people",
+      "items": [
+        {
+          "asset": "spirit06",
+          "title": "旋龜",
+          "owner": "石破"
+        },
+        {
+          "asset": "spirit07",
+          "title": "畢方（覺醒）",
+          "owner": "神焰・畢方"
+        },
+        {
+          "asset": "spirit08",
+          "title": "燭龍（融合）",
+          "owner": "白崇"
+        },
+        {
+          "asset": "spirit09",
+          "title": "狍鴞",
+          "owner": "嚴烈"
+        },
+        {
+          "asset": "spirit10",
+          "title": "帝江",
+          "owner": "院長司鏡"
+        }
+      ]
+    },
+    {
+      "kind": "cast_index",
+      "title": "全登場名錄・人物與形態",
+      "section": "cast",
+      "intro": "共收二十四項角色、形態與群像代表。點人物名稱查看三視圖，點「詳讀人物」閱讀完整設定。衛焰的日常與神焰覺醒各佔一頁。",
+      "items": [
+        {
+          "name": "衛焰",
+          "spirit": "畢方",
+          "note": "破曉小隊／近戰爆發。世界碎片裡前一輪的衛焰對應本設定。",
+          "target": "char01"
+        },
+        {
+          "name": "沈霆",
+          "spirit": "夔",
+          "note": "破曉小隊　／　中距離控場。雷槍與連鎖閃電。",
+          "target": "char02"
+        },
+        {
+          "name": "白芷",
+          "spirit": "九尾狐",
+          "note": "破曉小隊　／　治療淨化。狐火與淨化。",
+          "target": "char03"
+        },
+        {
+          "name": "月璃",
+          "spirit": "燭龍・晝夜",
+          "note": "破曉小隊　／　防護支援。晝夜與聖光。",
+          "target": "char04"
+        },
+        {
+          "name": "海瀾",
+          "spirit": "文鰩魚",
+          "note": "破曉小隊　／　機動遠攻。水刃與潮汐突進。",
+          "target": "char05"
+        },
+        {
+          "name": "石破",
+          "spirit": "旋龜",
+          "note": "破曉小隊　／　岩盾防禦。岩盾與震地。",
+          "target": "char06"
+        },
+        {
+          "name": "衛焰・終極覺醒",
+          "spirit": "畢方・覺醒",
+          "note": "隱藏章　／　終極覺醒。神焰與畢方靈相。",
+          "target": "char07"
+        },
+        {
+          "name": "白崇",
+          "spirit": "燭龍・融合",
+          "note": "無限動力創始人。世界碎片裡前一輪的白崇對應本設定。",
+          "target": "char08"
+        },
+        {
+          "name": "嚴烈",
+          "spirit": "狍鴞",
+          "note": "獵獸部隊　／　指揮官。獸核與異化。",
+          "target": "char09"
+        },
+        {
+          "name": "院長司鏡",
+          "spirit": "帝江",
+          "note": "覺醒者訓練所院長。嘉年華裡的無臉人影暗示其藏鏡者真身。",
+          "target": "char10"
+        }
+      ]
+    },
+    {
+      "kind": "cast_index",
+      "title": "全登場名錄・配角與古神",
+      "section": "cast",
+      "intro": "點名稱查三視圖，點「詳讀人物」查身分與劇中關係。群像各以一人代表。古神以自身力量顯形，個別異獸未指定者註明「劇本未載」。",
+      "items": [
+        {
+          "name": "嚴烈的弟弟",
+          "spirit": "無名獸魂・種屬未載",
+          "note": "嚴家回憶・獸化者。回憶中人形與銀灰獸魂皆為造型提案。",
+          "target": "cast01"
+        },
+        {
+          "name": "朱厭的人身",
+          "spirit": "朱厭・喚醒獸魂",
+          "note": "都市篇・第一位被喚醒的人。劇本未具名。人形衣著為視覺提案。",
+          "target": "cast02"
+        },
+        {
+          "name": "海瀾的漁村村民",
+          "spirit": "相柳・全村共生獸魂",
+          "note": "深海篇・村民群像代表。相柳由全村共同形成。此處畫的是群體代表。",
+          "target": "cast03"
+        },
+        {
+          "name": "獵獸部隊精英",
+          "spirit": "猙・偵查員的小靈（造型提案）",
+          "note": "聯邦獵獸部隊・精英與追兵共用設定。劇本未指定個別血脈。五尾一角的小猙是本名精英代表的搭檔提案。",
+          "target": "cast04"
+        },
+        {
+          "name": "白崇的守衛",
+          "spirit": "個別山海異獸精靈・劇本未載",
+          "note": "崑崙核心・守衛群像代表。此為守衛公版造型。右欄展示值勤裝備。",
+          "target": "cast05"
+        },
+        {
+          "name": "嚴家的家人",
+          "spirit": "山海異獸精靈・劇本未載",
+          "note": "嚴家回憶・家人群像代表。劇本未逐一命名家人。此為回憶鏡頭的代表造型。",
+          "target": "cast06"
+        },
+        {
+          "name": "訓練所學員",
+          "spirit": "青耕・學員的小靈（造型提案）",
+          "note": "訓練所・背景學員代表。劇本未指定個別血脈。青羽白喙的青耕屬這名背景學員的搭檔提案。",
+          "target": "cast07"
+        },
+        {
+          "name": "重建城市的市民",
+          "spirit": "山海異獸精靈・劇本未載",
+          "note": "片尾嘉年華的市民群像代表。人群閃過的無臉者另見司鏡與帝江真身。",
+          "target": "cast08"
+        },
+        {
+          "name": "儵",
+          "spirit": "儵・時間神力的微型顯形",
+          "note": "混沌古神・南海的時間之神。小型光靈取自儵自身的神力，屬視覺提案。",
+          "target": "cast09"
+        },
+        {
+          "name": "忽",
+          "spirit": "忽・時間神力的微型顯形",
+          "note": "混沌古神・北海的時間之神。小型光靈取自忽自身的神力，屬視覺提案。",
+          "target": "cast10"
+        },
+        {
+          "name": "西王母",
+          "spirit": "西王母・豹尾神相的微型顯形",
+          "note": "混沌古神・掌天災與刑罰。小型神相取自她自己的神力，屬視覺提案。",
+          "target": "cast11"
+        },
+        {
+          "name": "刑天",
+          "spirit": "刑天・干戚神相的微型顯形",
+          "note": "混沌古神・持干戚的戰神。小型神相與本體共用無首輪廓，屬視覺提案。",
+          "target": "cast12"
+        },
+        {
+          "name": "燭龍・自主神相",
+          "spirit": "燭龍・本相的微型顯形",
+          "note": "混沌古神・恢復本來意志的燭龍。此為自主神相。對應月璃、白崇的靈體另見各自角色頁。",
+          "target": "cast13"
+        },
+        {
+          "name": "藏鏡者・帝江真身",
+          "spirit": "帝江・四翼六足的鏡面靈體",
+          "note": "鏡淵・遭放逐的叛神。此頁是司鏡的真身與靈體，兩者沿用同一身分。",
+          "target": "cast14"
+        }
+      ]
+    },
+    {
+      "kind": "plate",
+      "title": "嚴烈的弟弟",
+      "section": "cast",
+      "asset": "cast01",
+      "caption": "他在裂變後失控，嚴烈多年後才知道吞噬家人的巨獸是自己的弟弟。其他巨獸恢復人形後，他仍以獸魂留在哥哥身旁。",
+      "source": "配角與群像",
+      "spirit": "無名獸魂・種屬未載",
+      "role": "嚴家回憶・獸化者",
+      "design_note": "回憶中人形與銀灰獸魂皆為造型提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "朱厭的人身",
+      "section": "cast",
+      "asset": "cast02",
+      "caption": "小隊面對朱厭時，衛焰相信牠仍聽得見人聲。牠在消散前說出「救我」。以回復人形後的身影對照白首赤足的靈猿。",
+      "source": "配角與群像",
+      "spirit": "朱厭・喚醒獸魂",
+      "role": "都市篇・第一位被喚醒的人",
+      "design_note": "劇本未具名。人形衣著為視覺提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "海瀾的漁村村民",
+      "section": "cast",
+      "asset": "cast03",
+      "caption": "海瀾失去的村民一起化成九首相柳。喚醒時，眾人的生前記憶浮出水面。此頁以一名漁村居民示範群像服裝，眾人於結局回復人形。",
+      "source": "配角與群像",
+      "spirit": "相柳・全村共生獸魂",
+      "role": "深海篇・村民群像代表",
+      "design_note": "相柳由全村共同形成。此處畫的是群體代表。"
+    },
+    {
+      "kind": "plate",
+      "title": "獵獸部隊精英",
+      "section": "cast",
+      "asset": "cast04",
+      "caption": "沉沒港區裡，這支部隊與海瀾交手，之後又奉嚴烈之命追捕破曉。出勤穿戴、面罩與收納位置組成同隊成員的外觀規則。",
+      "source": "配角與群像",
+      "spirit": "猙・偵查員的小靈（造型提案）",
+      "role": "聯邦獵獸部隊・精英與追兵共用設定",
+      "design_note": "劇本未指定個別血脈。五尾一角的小猙是本名精英代表的搭檔提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "白崇的守衛",
+      "section": "cast",
+      "asset": "cast05",
+      "caption": "白崇在崑崙核心開始與燭龍融合。守衛守在通道，擋在小隊與研究區之間。三視圖供同一守衛在正面對峙與背面巡守時使用。",
+      "source": "配角與群像",
+      "spirit": "個別山海異獸精靈・劇本未載",
+      "role": "崑崙核心・守衛群像代表",
+      "design_note": "此為守衛公版造型。右欄展示值勤裝備。"
+    },
+    {
+      "kind": "plate",
+      "title": "嚴家的家人",
+      "section": "cast",
+      "asset": "cast06",
+      "caption": "家人在巨獸襲擊中喪生，成為嚴烈仇視巨獸的起點。回憶鏡頭從生活衣物和隨身物件留下這個家庭的痕跡。",
+      "source": "配角與群像",
+      "spirit": "山海異獸精靈・劇本未載",
+      "role": "嚴家回憶・家人群像代表",
+      "design_note": "劇本未逐一命名家人。此為回憶鏡頭的代表造型。"
+    },
+    {
+      "kind": "plate",
+      "title": "訓練所學員",
+      "section": "cast",
+      "asset": "cast07",
+      "caption": "司鏡收容覺醒少年少女的訓練所，也是衛焰與沈霆一起長大的家。這名學員用於庭院與整備區群像，呈現基地裡的日常生活。",
+      "source": "配角與群像",
+      "spirit": "青耕・學員的小靈（造型提案）",
+      "role": "訓練所・背景學員代表",
+      "design_note": "劇本未指定個別血脈。青羽白喙的青耕屬這名背景學員的搭檔提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "重建城市的市民",
+      "section": "cast",
+      "asset": "cast08",
+      "caption": "城市改用平衡後的山海核。倖存者走上街頭，參與重建後的嘉年華。節慶人物從排隊入場到背向起舞都需能從服裝讀出動作。",
+      "source": "配角與群像",
+      "spirit": "山海異獸精靈・劇本未載",
+      "role": "片尾嘉年華・市民群像代表",
+      "design_note": "市民為群像代表，隨身物是嘉年華道具。"
+    },
+    {
+      "kind": "plate",
+      "title": "儵",
+      "section": "cast",
+      "asset": "cast09",
+      "caption": "儵與忽曾參與放逐帝江。當藏鏡者倒轉戰場，兩位古神讓時間重新向前。在群神降臨時與忽成對出場，仍有各自獨立的完整輪廓。",
+      "source": "古神與真身",
+      "spirit": "儵・時間神力的微型顯形",
+      "role": "混沌古神・南海的時間之神",
+      "design_note": "小型光靈取自儵自身的神力，屬視覺提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "忽",
+      "section": "cast",
+      "asset": "cast10",
+      "caption": "忽與儵一同介入鏡淵，終止藏鏡者反覆倒轉戰局的優勢。兩神一道把時間交還隊伍，使夥伴的力量能向衛焰會合。",
+      "source": "古神與真身",
+      "spirit": "忽・時間神力的微型顯形",
+      "role": "混沌古神・北海的時間之神",
+      "design_note": "小型光靈取自忽自身的神力，屬視覺提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "西王母",
+      "section": "cast",
+      "asset": "cast11",
+      "caption": "西王母在鏡淵與眾神一同現身。她將自己的力量交給衛焰，參與最後的歸一。以豹尾和莊嚴的姿態，讓她從遠景就能與時間雙神區分。",
+      "source": "古神與真身",
+      "spirit": "西王母・豹尾神相的微型顯形",
+      "role": "混沌古神・掌天災與刑罰",
+      "design_note": "小型神相取自她自己的神力，屬視覺提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "刑天",
+      "section": "cast",
+      "asset": "cast12",
+      "caption": "刑天斷首後仍揮舞盾斧。在眾神降臨的一刻，他的身影呼應〈勇氣之魂〉。胸腹的面相、盾與斧是前後左右都要一致的辨識點。",
+      "source": "古神與真身",
+      "spirit": "刑天・干戚神相的微型顯形",
+      "role": "混沌古神・持干戚的戰神",
+      "design_note": "小型神相與本體共用無首輪廓，屬視覺提案。"
+    },
+    {
+      "kind": "plate",
+      "title": "燭龍・自主神相",
+      "section": "cast",
+      "asset": "cast13",
+      "caption": "脫離白崇後，燭龍以自己的意志加入眾神。睜眼與閉眼仍牽動晝夜。此頁記錄牠獨立行動時的人面與蛇身，可與白崇融合形態對讀。",
+      "source": "古神與真身",
+      "spirit": "燭龍・本相的微型顯形",
+      "role": "混沌古神・恢復本來意志的燭龍",
+      "design_note": "此為自主神相。對應月璃、白崇的靈體另見各自角色頁。"
+    },
+    {
+      "kind": "plate",
+      "title": "藏鏡者・帝江真身",
+      "section": "cast",
+      "asset": "cast14",
+      "caption": "主線裡收容小隊的院長司鏡，在鏡淵露出沒有臉的帝江真身。他藉眾人歸一的秩序倒轉時間，唯一目的是回到神界。",
+      "source": "古神與真身",
+      "spirit": "帝江・四翼六足的鏡面靈體",
+      "role": "鏡淵・遭放逐的叛神",
+      "design_note": "此頁是司鏡的真身與靈體，兩者沿用同一身分。"
+    },
+    {
+      "kind": "branding",
+      "title": "遊戲主標誌",
+      "section": "play",
+      "asset": "logoApplications",
+      "logo": "mainLogo",
+      "caption": "金色裂面字橫向展開，斜切的邊緣保留筆畫重量。橙色火羽與青色斷鏡環退在字後，讓繁中、英文、日文三款的主標與副標保持清楚。"
+    },
+    {
+      "kind": "portrait",
+      "title": "主選單",
+      "section": "play",
+      "asset": "style01",
+      "caption": "磁浮斷橋從小隊腳下延伸到朱厭所在的遠景。火拳、雷槍和青白狐火先標出三位成員，冷色都市退到第二層。",
+      "eyebrow": "直式主視覺",
+      "note": "選單、對話和過場以直式呈現。圖中保留完整美術，介面由程式疊加。"
+    },
+    {
+      "kind": "portrait",
+      "title": "小隊合力技",
+      "section": "play",
+      "asset": "style02",
+      "caption": "三位成員在護欄之間形成三角。衛焰的火拳切入攻擊扇面，雷槍與狐火從兩側支援；右下方的異化核心仍有獨立輪廓。",
+      "eyebrow": "直式戰鬥",
+      "note": "主要人物集中在畫面中段，頂部留給隊伍資訊，底部留給搖桿與拇指操作。"
+    },
+    {
+      "kind": "landscape",
+      "title": "深海相柳首領戰",
+      "section": "play",
+      "asset": "style03",
+      "caption": "相柳從淹沒的捷運設施盤起，九張人面仍留在蛇頸上。沈霆的雷槍迎向紅色長條預警；橫幅讓人同時讀出巨獸的落點和閃避方向。",
+      "eyebrow": "橫式戰鬥"
+    },
+    {
+      "kind": "landscape",
+      "title": "末世都市",
+      "section": "places",
+      "asset": "scene01",
+      "caption": "三道灼亮爪痕切開近景的交通平台。越過高架軌道和仍亮著燈的樓宇，水面彼端的青光反應爐塔標出城市的能源中心。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "末世都市・模組",
+      "section": "places",
+      "asset": "scene02",
+      "caption": "完整與斷裂的月台放在一起，能看清爪痕穿過路面的方向。候車亭、玻璃護欄和街燈做成獨立物件，把未來街區拆成可重組的材料。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "深海",
+      "section": "places",
+      "asset": "scene03",
+      "caption": "前景的漁網和浮標仍是漁村的生活痕跡。透過青綠色水體，光束照到遠處的青銅神殿門，為沉沒港區留下方向感。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "深海・模組",
+      "section": "places",
+      "asset": "scene04",
+      "caption": "海蝕表面、珊瑚和青銅遺構共用一組色調。航港物件保留人造輪廓，即使浸在水中也讀得出用途。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "雷暴",
+      "section": "places",
+      "asset": "scene05",
+      "caption": "鼓身般的雷神塔浮在雲上，粗大鏈纜連往各個平台。空中的旗幟拉出風向，紫色雷光在塔頂聚集。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "雷暴・模組",
+      "section": "places",
+      "asset": "scene06",
+      "caption": "平台邊緣、鏈節和引雷構件以硬輪廓對照柔軟雲霧。塔、光源與危險地形分開製作，方便辨認風暴的落點。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "大地礦場",
+      "section": "places",
+      "asset": "scene07",
+      "caption": "巨型採掘機與營地立在不同高度的礦坑平台。橘紅熔流沿右側岩壁流入圓形熔爐，亮度最強的位置帶出地心的熱源。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "大地礦場・模組",
+      "section": "places",
+      "asset": "scene08",
+      "caption": "採掘機、礦車、護欄、纜盤與熔爐分別成件。橘光集中在礦坑和危險地板，與可供掩護的金屬設備區隔開來。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・白晝",
+      "section": "places",
+      "asset": "scene09",
+      "caption": "燭龍睜眼，暖金色光束落在山海核上。環形反應爐與通往結晶的棧橋建立固定地標，方便與下一頁的夜景對照。",
+      "eyebrow": "晝夜對照",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・黑夜",
+      "section": "places",
+      "asset": "scene10",
+      "caption": "相同位置的棧橋、結晶與支架轉入暗藍。閉合的眼與冷色能量仍然勾出核心輪廓，照明改變時空間方向保持連續。",
+      "eyebrow": "晝夜對照",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・模組",
+      "section": "places",
+      "asset": "scene11",
+      "caption": "左右對照同一批構件。白晝的眼張開，夜側的眼閉合；結晶、護欄、控制臺和燈具保留各自的輪廓。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "鏡淵",
+      "section": "places",
+      "asset": "scene12",
+      "caption": "五區景象映在左右的破碎鏡面，視線沿著懸浮光環向上匯聚。倒懸古鐘與逆流的水珠呼應一次次世界重置。",
+      "eyebrow": "隱藏區域",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "portrait",
+      "title": "覺醒者訓練所",
+      "section": "places",
+      "asset": "scene13",
+      "caption": "陽光穿過弧形玻璃頂，落在學生聚坐的長椅上。植栽和休息區讓訓練所像個家，兩側高處的鏡面裝置卻始終朝向中庭。",
+      "eyebrow": "直式基地",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "plate",
+      "title": "朱厭",
+      "section": "beasts",
+      "asset": "beast11",
+      "caption": "如猿、白首、赤足。士兵狗牌和殘破軍裝埋在巨軀上，指向無限動力第一位志願受試者。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "相柳",
+      "section": "beasts",
+      "asset": "beast12",
+      "caption": "九個帶人面的蛇首來自海瀾的漁村。漁網、浮標和殘船把深海首領與被吞沒的生活連在一起。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "夔",
+      "section": "beasts",
+      "asset": "beast13",
+      "caption": "無角、單足的雷獸保留沈霆的銀鬃、外套殘片與雷槍。玩家和昔日隊友交戰時，身分仍可辨識。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "狍鴞",
+      "section": "beasts",
+      "asset": "beast14",
+      "caption": "羊身人面、目在腋下。外露的獸核與軍徽把吞噬獸核的嚴烈連回獵獸部隊。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "燭龍",
+      "section": "beasts",
+      "asset": "beast15",
+      "caption": "白崇的研究袍仍留在赤色蛇身上方。日光與夜色落在同一張臉上，指向燭龍睜眼為晝、閉眼為夜的力量；細部圖保留實驗裝置。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "藏鏡者・帝江",
+      "section": "beasts",
+      "asset": "beast16",
+      "caption": "六足四翼、無面而赤。臉的位置以鏡面映出對手，讓神祇的凝視和「回到神界」的執念有了可見形狀。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "混沌古神群",
+      "section": "beasts",
+      "asset": "beast17",
+      "caption": "儵與忽一黑一白，與西王母、刑天同列。這些古神在隱藏章伸出援手，讓各異的輪廓共同承擔神聖感。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "小型巨獸與獵獸部隊",
+      "section": "beasts",
+      "asset": "beast18",
+      "caption": "以衝撞、遠程、群聚、自爆、飛行和重甲的輪廓區分小型敵人。兩種獵獸部隊單位則留下清楚的人形與機甲結構。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "portrait",
+      "title": "青銅之鐘",
+      "section": "music",
+      "asset": "cover33",
+      "caption": "懸在鏡淵的古鐘把時間重置畫成一道道向外擴散的環。鐘下的小隊背影提供了神域的尺度。",
+      "eyebrow": "Trance",
+      "source": "專輯封面設定"
+    },
+    {
+      "kind": "portrait",
+      "title": "實惟帝江也",
+      "section": "music",
+      "asset": "cover34",
+      "caption": "六足四翼的帝江在編鐘之間現身。鏡面佔據臉部位置，丹火和青銅金將視線抬向上方。",
+      "eyebrow": "Trance",
+      "source": "專輯封面設定"
+    },
+    {
+      "kind": "portrait",
+      "title": "逆神之意",
+      "section": "music",
+      "asset": "cover35",
+      "caption": "衛焰穿著白橙街服衝向帝江，畢方的火翼在他身後展開。神火與深藍虛空沿相反的對角線相撞，上方的古神輪廓見證最後一擊。",
+      "eyebrow": "Dark Trance",
+      "source": "專輯封面設定"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "衛焰",
+      "subject": "char01"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "沈霆",
+      "subject": "char02"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "白芷",
+      "subject": "char03"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "月璃",
+      "subject": "char04"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "海瀾",
+      "subject": "char05"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "石破",
+      "subject": "char06"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "神焰・畢方",
+      "subject": "char07"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "白崇",
+      "subject": "char08"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "嚴烈",
+      "subject": "char09"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "院長司鏡",
+      "subject": "char10"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "嚴烈的弟弟",
+      "subject": "cast01"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "朱厭的人身",
+      "subject": "cast02"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "海瀾的漁村村民",
+      "subject": "cast03"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "獵獸部隊精英",
+      "subject": "cast04"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "白崇的守衛",
+      "subject": "cast05"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "嚴家的家人",
+      "subject": "cast06"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "訓練所學員",
+      "subject": "cast07"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "重建城市的市民",
+      "subject": "cast08"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "儵",
+      "subject": "cast09"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "忽",
+      "subject": "cast10"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "西王母",
+      "subject": "cast11"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "刑天",
+      "subject": "cast12"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "燭龍・自主神相",
+      "subject": "cast13"
+    },
+    {
+      "kind": "profile",
+      "section": "profiles",
+      "title": "藏鏡者・帝江真身",
+      "subject": "cast14"
+    },
+    {
+      "kind": "reserved",
+      "title": "關卡介紹",
+      "section": "levels",
+      "caption": "本章預留給日後的逐關介紹。已收錄的場景與模組可在「區域與材質」查閱；各關的行進路線、房間目標與遭遇安排，將隨後續設計補入。",
+      "target": "places"
+    }
+  ],
+  "source_notes": [
+    "衛焰覺醒分鏡依使用者提供的 15.045 秒、720×1280 直式影片研究演出，以本作角色與場景原創重繪為六格。"
+  ],
+  "character_profiles": "character-profiles.json"
+}

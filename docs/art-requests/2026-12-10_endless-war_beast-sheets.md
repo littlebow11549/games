@@ -1,6 +1,6 @@
 # AR-032 無盡之戰：巨獸與神祇視覺設定集（8 張）
 
-- 狀態：已交付待檢查
+- 狀態：V2 待使用者驗收
 - 發單部門：中央（確認期依使用者 2026-12-10 指示先行開單，代 ⑥ 角色動作部）
 - 需求對象：GPT
 - 付費：無
@@ -56,6 +56,26 @@
 - 在對話中逐張展示給使用者驗收；使用者認可前不作為定案。
 
 ## 交付紀錄
+
+### V2 修訂稿 · 2026-12-10 · 待使用者驗收
+
+設定冊第 50–57 頁對應下列八份 V2 巨獸與敵人設定。建模前逐角色複核正側比例、原典特徵和攻擊姿勢。相柳核對九首人面，夔核對單足無角，帝江核對六足、四翼與無面鏡核。
+
+[朱厭](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet11_zhuyan_v2.png) · [相柳](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet12_xiangliu_v2.png) · [夔](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet13_kui_v2.png) · [狍鴞](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet14_paoxiao_v2.png)
+
+[燭龍](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet15_zhulong_v2.png) · [藏鏡者・帝江](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v2.png) · [混沌古神群](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet17_ancient-gods_v2.png) · [小型巨獸與獵獸部隊](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies_v2.png)
+
+[翻閱巨獸設定](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=50) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
+六份擴充設定將古神與神相分頁呈現，可用來辨認各自的輪廓、裝備及三視。對應的角色檔案收於獨立人物設定冊。[全角色人物設定冊 PDF](../../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [翻閱第 27–32 頁](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf#page=27)
+
+[儵](../../03_endless_war/assets/source/pic/sheet/endless_war_cast09_shu.png) · [忽](../../03_endless_war/assets/source/pic/sheet/endless_war_cast10_hu.png) · [西王母](../../03_endless_war/assets/source/pic/sheet/endless_war_cast11_queen-mother.png)
+
+[刑天](../../03_endless_war/assets/source/pic/sheet/endless_war_cast12_xingtian.png) · [燭龍・自主神相](../../03_endless_war/assets/source/pic/sheet/endless_war_cast13_zhulong-deity.png) · [藏鏡者・帝江真身](../../03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png)
+
+[11–14 巨獸美術 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_ar032_v2_art-11-14.zip) · [15–18 巨獸美術 ZIP](../../03_endless_war/assets/source/pic/sheet/endless_war_ar032_v2_art-15-18.zip)
+
+### V1 歷史交付
 
 2026-12-10 · GPT 美術 · 交付稿 01 · 已交付待檢查
 

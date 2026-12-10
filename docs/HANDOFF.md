@@ -1,5 +1,7 @@
 # 專案交接入口
 
+- 2026-12-10 《無盡之戰》V2 待使用者驗收。85 頁設定冊收錄十張角色設定、十款隨行靈體、衛焰覺醒六格、全登場名錄與十四張擴充設定、三語遊戲主標誌、三張風格示意、十三張場景、八張巨獸與三張曲目封面。第 61–84 頁逐一整理 24 份人物檔案，第 85 頁預留給關卡介紹。[視覺設定冊](../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [全角色人物設定冊 PDF](../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [美術交接](handoffs/2026-12-10-endless-war.md) · [校驗清單](../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+
 - 2026-12-10 《無盡之戰》AR-030 至 AR-034 已交付待檢查。37 張審稿圖、5 包原生 PNG 及逐檔 SHA-256 已歸檔，待確認風格與設定。[美術交接](handoffs/2026-12-10-endless-war.md)
 
 - 2026-12-10 《無盡之戰》開工：寫好 [PLAN.md](../03_endless_war/PLAN.md)，第二輪略過的題目採用建議；中央分派第一批部門。[交接](handoffs/2026-12-10-endless-war.md)
