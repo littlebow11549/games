@@ -1,0 +1,324 @@
+{
+ "game": "02_brave_guy",
+ "note": "每個模塊的自動自檢。新增測試時登錄到對應模塊；沒有登錄任何檢查的模塊在總閘門顯示 NO-CHECK，不算通過。",
+ "modules": {
+  "01": {
+   "name": "企劃確認",
+   "owner": "中央",
+   "checks": [],
+   "manual": [
+    "勇氣超人早於本流程，沒有開工確認單與 PLAN.md"
+   ]
+  },
+  "02": {
+   "name": "參考與風格方向",
+   "owner": "game-style",
+   "checks": [],
+   "manual": [
+    "參考畫面板、風格示意、灰模由使用者確認"
+   ]
+  },
+  "03": {
+   "name": "程式骨架",
+   "owner": "game-engineering",
+   "checks": [
+    {
+     "id": "module-version",
+     "cmd": "node --test 02_brave_guy/tools/module-version.test.mjs"
+    },
+    {
+     "id": "keyboard-input",
+     "cmd": "node --test 02_brave_guy/tools/keyboard-input.test.mjs"
+    },
+    {
+     "id": "orientation-gate",
+     "cmd": "node --test 02_brave_guy/tools/orientation-gate.test.mjs"
+    }
+   ],
+   "manual": [
+    "node 02_brave_guy/tools/qa/smoke.mjs（瀏覽器進關截圖）"
+   ]
+  },
+  "04": {
+   "name": "美術需求單與收檔",
+   "owner": "game-art-intake",
+   "checks": [
+    {
+     "id": "validate-glb",
+     "cmd": "node --test 02_brave_guy/tools/validate-glb.test.mjs"
+    }
+   ],
+   "manual": [
+    "GPT 交付圖的尺寸、透明、命名尚無統一腳本"
+   ]
+  },
+  "05": {
+   "name": "場景",
+   "owner": "game-scene",
+   "checks": [
+    {
+     "id": "campus-route",
+     "cmd": "node --test 02_brave_guy/tools/campus-route.test.mjs"
+    },
+    {
+     "id": "concept-layouts",
+     "cmd": "node --test 02_brave_guy/tools/concept-layouts.test.mjs"
+    },
+    {
+     "id": "expanded-scenes",
+     "cmd": "node --test 02_brave_guy/tools/expanded-scenes.test.mjs"
+    },
+    {
+     "id": "illustrated-routes",
+     "cmd": "node --test 02_brave_guy/tools/illustrated-routes.test.mjs"
+    },
+    {
+     "id": "painted-map",
+     "cmd": "node --test 02_brave_guy/tools/painted-map.test.mjs"
+    },
+    {
+     "id": "painted-movement",
+     "cmd": "node --test 02_brave_guy/tools/painted-movement.test.mjs"
+    },
+    {
+     "id": "painted-spatial-audit",
+     "cmd": "node --test 02_brave_guy/tools/painted-spatial-audit.test.mjs"
+    },
+    {
+     "id": "scene-craft",
+     "cmd": "node --test 02_brave_guy/tools/scene-craft.test.mjs"
+    },
+    {
+     "id": "scene-upgrade",
+     "cmd": "node --test 02_brave_guy/tools/scene-upgrade.test.mjs"
+    },
+    {
+     "id": "route-ribbon",
+     "cmd": "node --test 02_brave_guy/tools/route-ribbon.test.mjs"
+    },
+    {
+     "id": "forest-bridge-polish",
+     "cmd": "node --test 02_brave_guy/tools/forest-bridge-polish.test.mjs"
+    },
+    {
+     "id": "maps16-assets",
+     "cmd": "node 02_brave_guy/tools/qa/maps16-assets.mjs"
+    }
+   ],
+   "manual": [
+    "walk-route.cjs、foreground.cjs、forest-bridge.cjs、painted-flat-passages.cjs、message-wall-floor.cjs（瀏覽器）",
+    "對照母圖的美術驗收"
+   ]
+  },
+  "06": {
+   "name": "角色與動作",
+   "owner": "game-character",
+   "checks": [
+    {
+     "id": "enemy-footing",
+     "cmd": "node --test 02_brave_guy/tools/enemy-footing.test.mjs"
+    },
+    {
+     "id": "enemy-stride",
+     "cmd": "node --test 02_brave_guy/tools/enemy-stride.test.mjs"
+    },
+    {
+     "id": "player-locomotion",
+     "cmd": "node --test 02_brave_guy/tools/player-locomotion.test.mjs"
+    },
+    {
+     "id": "protagonist-punch",
+     "cmd": "node --test 02_brave_guy/tools/protagonist-punch.test.mjs"
+    },
+    {
+     "id": "push-palm",
+     "cmd": "node --test 02_brave_guy/tools/push-palm.test.mjs"
+    },
+    {
+     "id": "dragon-hind-paw-skin",
+     "cmd": "node --test 02_brave_guy/tools/dragon-hind-paw-skin.test.mjs"
+    },
+    {
+     "id": "nightmare-spirit",
+     "cmd": "node --test 02_brave_guy/tools/nightmare-spirit.test.mjs"
+    },
+    {
+     "id": "angel-satellite",
+     "cmd": "node --test 02_brave_guy/tools/angel-satellite.test.mjs"
+    },
+    {
+     "id": "angel-sigil",
+     "cmd": "node --test 02_brave_guy/tools/angel-sigil.test.mjs"
+    },
+    {
+     "id": "nightmare-drone",
+     "cmd": "node --test 02_brave_guy/tools/nightmare-drone.test.mjs"
+    }
+   ],
+   "manual": [
+    "enemy-chase.cjs、courage-palm.cjs（瀏覽器）"
+   ]
+  },
+  "07": {
+   "name": "戰鬥、數值與進度",
+   "owner": "game-combat",
+   "checks": [
+    {
+     "id": "boss-health",
+     "cmd": "node --test 02_brave_guy/tools/boss-health.test.mjs"
+    },
+    {
+     "id": "targeting",
+     "cmd": "node --test 02_brave_guy/tools/targeting.test.mjs"
+    },
+    {
+     "id": "musou-balance",
+     "cmd": "node --test 02_brave_guy/tools/musou-balance.test.mjs"
+    },
+    {
+     "id": "maze-pursuit",
+     "cmd": "node --test 02_brave_guy/tools/maze-pursuit.test.mjs"
+    },
+    {
+     "id": "progression",
+     "cmd": "node --test 02_brave_guy/tools/progression.test.mjs"
+    },
+    {
+     "id": "run-records",
+     "cmd": "node --test 02_brave_guy/tools/run-records.test.mjs"
+    },
+    {
+     "id": "progress-reset",
+     "cmd": "node --test 02_brave_guy/tools/progress-reset.test.mjs"
+    },
+    {
+     "id": "crowd-separation",
+     "cmd": "node --test 02_brave_guy/tools/crowd-separation.test.mjs"
+    }
+   ],
+   "manual": [
+    "musou-wave.cjs（瀏覽器）",
+    "新玩家試玩（需真人）"
+   ]
+  },
+  "08": {
+   "name": "遊戲特效",
+   "owner": "game-vfx",
+   "checks": [
+    {
+     "id": "hit-spark-budget",
+     "cmd": "node --test 02_brave_guy/tools/hit-spark-budget.test.mjs"
+    },
+    {
+     "id": "burst-aura",
+     "cmd": "node --test 02_brave_guy/tools/burst-aura.test.mjs"
+    },
+    {
+     "id": "boss-telegraph",
+     "cmd": "node --test 02_brave_guy/tools/boss-telegraph.test.mjs"
+    },
+    {
+     "id": "ambient-batch",
+     "cmd": "node --test 02_brave_guy/tools/ambient-batch.test.mjs"
+    }
+   ],
+   "manual": [
+    "screen-blend.cjs、brave-quake.cjs、forest-water.cjs（瀏覽器）",
+    "特效覆蓋清單、命中同幀、可讀性、色票一致尚無腳本"
+   ]
+  },
+  "09": {
+   "name": "過場與劇情",
+   "owner": "game-cinematic",
+   "checks": [
+    {
+     "id": "boss-transformation-crop",
+     "cmd": "node --test 02_brave_guy/tools/boss-transformation-crop.test.mjs"
+    },
+    {
+     "id": "cutscene-dialogue",
+     "cmd": "node --test 02_brave_guy/tools/cutscene-dialogue.test.mjs"
+    },
+    {
+     "id": "lettering-and-dialogue",
+     "cmd": "node --test 02_brave_guy/tools/lettering-and-dialogue.test.mjs"
+    }
+   ],
+   "manual": [
+    "route-cinematics.cjs（瀏覽器）"
+   ]
+  },
+  "10": {
+   "name": "介面、HUD 與多語",
+   "owner": "game-ui",
+   "checks": [
+    {
+     "id": "speech-spacing",
+     "cmd": "node --test 02_brave_guy/tools/speech-spacing.test.mjs"
+    },
+    {
+     "id": "crowd-shouts",
+     "cmd": "node --test 02_brave_guy/tools/crowd-shouts.test.mjs"
+    },
+    {
+     "id": "art-direction",
+     "cmd": "node --test 02_brave_guy/tools/art-direction.test.mjs"
+    }
+   ],
+   "manual": [
+    "三語擠字、觸控區、安全區尚無腳本"
+   ]
+  },
+  "11": {
+   "name": "音訊",
+   "owner": "game-audio",
+   "checks": [
+    {
+     "id": "audio-sfx",
+     "cmd": "node --test 02_brave_guy/tools/audio-sfx.test.mjs"
+    },
+    {
+     "id": "boss-cinematic-audio",
+     "cmd": "node --test 02_brave_guy/tools/boss-cinematic-audio.test.mjs"
+    }
+   ],
+   "manual": [
+    "響度與破音尚無腳本",
+    "實聽（需人耳）"
+   ]
+  },
+  "12": {
+   "name": "效能與載入",
+   "owner": "game-performance",
+   "checks": [
+    {
+     "id": "performance",
+     "cmd": "node --test 02_brave_guy/tools/performance.test.mjs"
+    },
+    {
+     "id": "loading-assets",
+     "cmd": "node --test 02_brave_guy/tools/loading-assets.test.mjs"
+    }
+   ],
+   "manual": [
+    "真機幀率（需真機）"
+   ]
+  },
+  "13": {
+   "name": "自我 QA 與優化",
+   "owner": "game-qa（複核）＋中央",
+   "checks": [],
+   "manual": [
+    "依 self-qa.md 三角度評分，由 game-qa 唯讀複核"
+   ]
+  },
+  "14": {
+   "name": "交付、發布與交接",
+   "owner": "中央",
+   "checks": [],
+   "manual": [
+    "推上預設分支、Pages 部署 success、交接更新"
+   ]
+  }
+ }
+}
