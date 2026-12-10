@@ -1,6 +1,8 @@
 # 《無盡之戰》交接（03_endless_war）
 
-## 現況：確認期（未開工）
+## 現況：製作期（2026-12-10 開工）
+
+規劃：[PLAN.md](../../03_endless_war/PLAN.md)。第二輪未逐題回答，略過的題目採用建議（PLAN 第一節）。
 
 | 項目 | 狀態 | 位置 |
 |---|---|---|
@@ -15,8 +17,8 @@
 | 巨獸與神祇設定集（AR-032，8 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
 | 場景設定集（AR-033，13 張） | 待 GPT 製作；不是關卡母圖，母圖等副本規劃通過 dungeon-check | [需求單](../art-requests/2026-12-10_endless-war_scene-concepts.md) |
 | 新曲封面（AR-034，3 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_new-covers.md) |
-| 第二輪提問 | 未開始；等使用者試玩灰模、看過風格示意 | |
-| `PLAN.md` | 未寫；使用者回「開工」後才寫 | |
+| 第二輪提問 | 使用者直接回「開工」；略過的題目採用建議 | PLAN.md 第一節 |
+| `PLAN.md` | 已寫 | `03_endless_war/PLAN.md` |
 
 ## 灰模
 
