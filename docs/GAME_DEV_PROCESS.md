@@ -14,7 +14,7 @@
 6. **需求單一次開完。** 進入製作時，把整個遊戲的美術需求單一次開齊並登錄，每張附參考畫面、實機截圖、尺寸、檔名和禁止事項。不要做一張開一張。
 7. **製作期一口氣做到底。** 只有 §3.5 列出的七種阻擋情況才停下來問；其他由 Claude 依規劃和 skill 決定，並寫進交接。
 8. **骨架第一天就做對。** 從原型開始就分模組，不讓單一檔案超過約 800 行；`?v=` 只有單一來源；首屏與每關都設載入預算測試；`?dev=all` 評測模式從第一版就要有。勇氣超人的 `main.js` 長到 3,771 行、曾有 36 種版本字串，開打前要下載 63–69 MB。
-9. **大量參考既有 skill。** 每個工作項目先查 §3.2 的 skill 對照表並照著做，不重新摸索。
+9. **大量參考既有 skill。** 每個模塊先照 §3.2 的 skill 串接順序讀 skill 並照著做，不重新摸索。
 10. **音樂、玩法大改先試做小樣。** 音樂先給 30 秒試聽，玩法先給可玩灰模，確認後才完整製作。勇氣超人的音樂改了三次風格。
 11. **一次總驗收。** 自我 QA 通過後集中一次預覽，使用者只開一張退回清單，Claude 一輪修完。未經使用者認可的新設計不得成為正式預設。
 12. **證據要分級。** 測試、截圖、console 只能證明能跑。真機、真人試玩、實際聽過的證據缺哪一項，就照實寫「未驗證」，不得給分數或宣稱完成。
@@ -41,7 +41,7 @@
 | 階段表 | 骨架 → 垂直切片 → 量產 → 整合 → 自我 QA 與優化 → 交付總驗收，每階段寫輸出和完成標準 |
 | 雙軌工作 | 程式軌（Claude）與美術軌（GPT／Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
 | 需求單清單 | 預計的 AR 編號、內容、尺寸、交付資料夾、可平行製作的分組 |
-| skill 對照 | 每一項工作採用哪個 skill（依 §3.2） |
+| skill 串接 | 每個模塊採用的 skill 與順序（依 §3.2，引擎分支已定） |
 | 預算 | 首屏與每關載入上限、模型面數、貼圖尺寸、目標幀率 |
 | 品質門檻 | 依確認期選定的等級，從 `self-qa.md` 抄入，並寫明各項怎麼量 |
 | 自我 QA 計畫 | 何時開始、三個角度各檢查什麼、需要的量測腳本 |
@@ -76,25 +76,31 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 切片在製作期內由 Claude 依參考畫面自檢；使用者在總驗收時一起看。
 
-### 3.2 skill 對照表
+### 3.2 製作模塊與 skill 串接
 
-| 工作 | 先讀的 skill |
-|---|---|
-| 選引擎、Web 遊戲架構 | `web-games`、`game-engine` |
-| Three.js 整體規劃 | `threejs-game-director`，再依需要用 `threejs-gameplay-systems`、`threejs-scene-setup`、`threejs-gltf-loading`、`threejs-materials-lighting` |
-| Phaser 2D | `phaser-*`（場景、物理、動畫、tilemap、tweens 等） |
-| 關卡與動線 | `level-design`、`camera-systems` |
-| 打擊感 | `game-feel` |
-| 畫面品質、材質、光 | `threejs-aaa-graphics-builder` |
-| 招式與戰鬥特效 | `threejs-aaa-vfx-builder` |
-| HUD、選單、手機操作 | `threejs-game-ui-designer` |
-| 美術規格、需求單內容 | `create-game-assets`、`game-art`、`pixel-art-sprites`（像素風才用） |
-| 3D 模型生成 | `threejs-3d-generator`（Tripo） |
-| 人物連續動畫 | `character-motion-rabbit` |
-| 效能 | `performance-optimization`、`threejs-debug-profiler` |
-| 驗收與發布 | `game-workflow`（本 repo 操作）、`threejs-qa-release` |
+製作依序分成 14 個模塊。每個模塊照「使用順序」讀 skill，產出「交接物」給下一個模塊。預設引擎是 Three.js（鐵則第 18 條的 3D 流程）；確認期定案為 2D 時，改用「Phaser 分支」欄。skill 都在 `.claude/skills/`；`character-motion-rabbit` 在 cms_system repo。
 
-skill 與 AGENTS.md 衝突時以 AGENTS.md 為準（例如 `sprite-forge` 的影片轉圖集不得採用）。
+| # | 模塊 | 使用順序（Three.js 預設） | Phaser 分支 | 交接物 → 下一模塊 |
+|---|---|---|---|---|
+| ① | 企劃確認 | `game-workflow`（提問與確認單範本）→ `threejs-game-director`（範圍與 skill 路由）→ `web-games`（選引擎與執行環境）→ `level-design`（關卡數與節奏草案） | 同左 | 確認單、`PLAN.md` → ② |
+| ② | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
+| ③ | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets` | 可執行骨架、QA 腳本 → ⑤～⑫ |
+| ④ | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具 | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
+| ⑤ | 場景（鐵則第 18 條） | `level-design`（主路、支線、出口、防卡死）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（Tripo 帶貼圖模型、減面）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數） | `phaser-tilemaps` → `phaser-cameras` | 每關母圖、模型、`scene.json`、可走地圖 → ⑦ |
+| ⑥ | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（Tripo 建模、綁骨、套動作）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
+| ⑦ | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers` | 可玩戰鬥與進度 → ⑧⑨ |
+| ⑧ | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
+| ⑨ | 過場與劇情 | `game-art`（分鏡風格）→ `create-game-assets`（分鏡圖需求）→ `camera-systems`（鏡頭運動）→ `threejs-game-ui-designer`（對話框與字卡） | `phaser-cameras` → `phaser-tweens` → `phaser-text-and-bitmaptext` | 過場與對話 → ⑩ |
+| ⑩ | 介面、HUD 與多語 | `threejs-game-ui-designer`（HUD、選單、觸控、文字適配、安全區）→ `game-art`（介面美術）→ `design:ux-copy`（按鈕與提示文案）→ `design:accessibility-review`（觸控區、對比、鍵盤） | `phaser-text-and-bitmaptext` → `phaser-scale-and-responsive` → `phaser-input-keyboard-mouse-touch` | 完整介面 → ⑪⑫ |
+| ⑪ | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單與 Web Audio 接入）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
+| ⑫ | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
+| ⑬ | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
+| ⑭ | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
+
+使用限制：
+- `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。目前 Tripo API 餘額為 0，沒有 Gemini、ElevenLabs、fal 金鑰。在取得前只借用這些 skill 的規格、prompt 結構和接入方法；2D 美術照分工交給 GPT，Tripo 點數不足時依 §3.5 停下來詢問。
+- 其他 Phaser skill（`phaser-actions-and-utilities`、`phaser-curves-and-paths`、`phaser-geometry-and-math`、`phaser-graphics-and-shapes`、`phaser-groups-and-containers`、`phaser-game-object-components`）在 Phaser 分支依需要取用；`phaser-v3-to-v4-migration`、`phaser-v4-new-features` 只在升級版本時使用。
+- skill 與 AGENTS.md 衝突時以 AGENTS.md 為準，例如 `sprite-forge` 的影片轉圖集不得採用。
 
 ### 3.3 參考遊戲畫面的用法
 
