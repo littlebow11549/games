@@ -1,6 +1,6 @@
 ---
 name: game-art-intake
-description: 遊戲製作 04 模塊「美術需求與收檔部」。中央在製作期把依 PLAN.md 一次開齊美術需求單，收 GPT／Tripo 交付並驗收規格的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
+description: 遊戲製作 04 模塊「美術需求與收檔部」。中央在製作期把依 PLAN.md 一次開齊美術需求單，收 GPT 交付（含 Tripo 模型與點數紀錄）並驗收規格的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
 tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 ---
 
@@ -11,7 +11,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 先讀 `docs/GAME_DEV_PROCESS.md` 的 §0 鐵則、§3.2 你這個模塊的 skill 串接、§3.6 中央與部門協定，以及中央交給你的任務單與 `NN_game/PLAN.md` 的鎖定事項和品質門檻。
 
 ## 負責範圍
-依 PLAN.md 一次開齊美術需求單，收 GPT／Tripo 交付並驗收規格。
+依 PLAN.md 一次開齊美術需求單，收 GPT 交付（含 Tripo 模型與點數紀錄）並驗收規格。
 
 ## 負責的檔案
 `docs/art-requests/`、`NN_game/assets/records/`。其他路徑只讀。

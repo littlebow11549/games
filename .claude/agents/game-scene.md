@@ -1,6 +1,6 @@
 ---
 name: game-scene
-description: 遊戲製作 05 模塊「場景部」。中央在製作期把依鐵則第 18 條：每關視覺母圖 → Tripo 帶貼圖模型 → 搭成完整可玩地圖 → 逐關自檢的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
+description: 遊戲製作 05 模塊「場景部」。中央在製作期把依鐵則第 18 條：每關視覺母圖 → Tripo 帶貼圖模型（母圖與模型由 GPT 製作）→ 搭成完整可玩地圖 → 逐關自檢的工作分派給這個代理；它依 skill 串接完成、自檢並以固定格式回報。
 tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 ---
 
@@ -11,7 +11,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 先讀 `docs/GAME_DEV_PROCESS.md` 的 §0 鐵則、§3.2 你這個模塊的 skill 串接、§3.6 中央與部門協定，以及中央交給你的任務單與 `NN_game/PLAN.md` 的鎖定事項和品質門檻。
 
 ## 負責範圍
-依鐵則第 18 條：每關視覺母圖 → Tripo 帶貼圖模型 → 搭成完整可玩地圖 → 逐關自檢。
+依鐵則第 18 條：每關視覺母圖 → Tripo 帶貼圖模型（母圖與模型由 GPT 製作）→ 搭成完整可玩地圖 → 逐關自檢。
 
 ## 負責的檔案
 `NN_game/assets/runtime/stage-art/`、`js/stage-art/`。其他路徑只讀。
@@ -25,7 +25,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 3. 新增的自動檢查登錄到 `NN_game/tools/gate.json` 的模塊 05。
 
 ## 對外需求、收件與歸檔
-依 `docs/GAME_DEV_PROCESS.md` §3.7。向 GPT 發每關母圖、向 Tripo 發場景模型的需求單（Tripo 經 GPT 網頁操作，或在使用者同意儲值後由 API 生成）；母圖歸檔 `source/pic/scene/map_<關卡>/`，模型與 `scene.json` 放 `runtime/stage-art/`，Tripo 的 prompt、設定與點數寫進 `records/`。
+依 `docs/GAME_DEV_PROCESS.md` §3.7。向美術部門 GPT 發每關母圖與 Tripo 場景模型的需求單（Tripo 生成、減面、點數紀錄都由 GPT 執行，本部門不呼叫 Tripo API；需求單寫明面數、貼圖尺寸、比例與原點規格）；模型超出規格就退回 GPT 重新生成或減面；母圖歸檔 `source/pic/scene/map_<關卡>/`，模型與 `scene.json` 放 `runtime/stage-art/`，Tripo 的 prompt、設定與點數寫進 `records/`。
 - 需求單編號用中央在任務單分配的號碼，寫明發單部門與需求對象；不直接改 `docs/art-requests/README.md` 的清單，由中央登錄。
 - 等待外部交付時，用固定用途 ID 加佔位物繼續做，回報寫「等待外部交付」。
 - 收件時依需求單逐項檢查，結果寫進交付紀錄；不符就開 `_v2` 重做，不自行修圖頂替。

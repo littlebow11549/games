@@ -10,7 +10,7 @@
 2. **先寫階段性規劃，再設計。** 開工後的第一個產出是 `NN_game/PLAN.md`（格式見 §1）。各階段、雙軌工作、需求單清單、閘門和完成標準都寫在裡面。沒有規劃就不開需求單、不寫正式程式。
 3. **先用參考畫面和灰模鎖定方向，再精繪。** 每個畫面類型都附參考遊戲截圖；場景先用實際遊戲鏡頭套灰模，鎖定透視、尺度、落腳點和遮擋。灰模沒過就不開始畫。
 4. **美術與程式同時開工。** Claude 第一天就定好固定用途 ID、檔名、尺寸和佔位圖，GPT 依需求單平行製作。美術交付時直接換檔，程式不等美術，美術也不等程式。
-5. **分工固定。** 複雜運算由 Claude 負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術由 GPT 依 `docs/art-requests/` 的需求單製作，3D 由 Tripo 製作，使用者負責定案和驗收。Claude 不自己畫正式美術來代替 GPT 交付。
+5. **分工固定。** 複雜運算由 Claude 負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術與所有 Tripo 相關工作（生成帶貼圖模型、減面、綁骨、套動作、點數紀錄）由美術部門 GPT 依 `docs/art-requests/` 的需求單執行（使用者 2026-12-10 指示），使用者負責定案和驗收。Claude 不自己畫正式美術來代替 GPT 交付。
 6. **需求單一次開完。** 進入製作時，把整個遊戲的美術需求單一次開齊並登錄，每張附參考畫面、實機截圖、尺寸、檔名和禁止事項。不要做一張開一張。
 7. **製作期一口氣做到底。** 只有 §3.5 列出的七種阻擋情況才停下來問；其他由 Claude 依規劃和 skill 決定，並寫進交接。
 8. **骨架第一天就做對。** 從原型開始就分模組，不讓單一檔案超過約 800 行；`?v=` 只有單一來源；首屏與每關都設載入預算測試；`?dev=all` 評測模式從第一版就要有。勇氣超人的 `main.js` 長到 3,771 行、曾有 36 種版本字串，開打前要下載 63–69 MB。
@@ -39,7 +39,7 @@
 |---|---|
 | 鎖定事項 | 從確認單照抄：走向、玩法、平台、呈現方式、風格、參考畫面、範圍、不做什麼；依 §0 第 18 條列明場景流程，不適用時記錄事由和替代做法 |
 | 階段表 | 骨架 → 垂直切片 → 量產 → 整合 → 自我 QA 與優化 → 交付總驗收，每階段寫輸出和完成標準 |
-| 雙軌工作 | 程式軌（Claude）與美術軌（GPT／Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
+| 雙軌工作 | 程式軌（Claude）與美術軌（GPT，含 Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
 | 需求單清單 | 預計的 AR 編號、內容、尺寸、交付資料夾、可平行製作的分組 |
 | skill 串接 | 每個模塊採用的 skill 與順序（依 §3.2，引擎分支已定） |
 | 預算 | 首屏與每關載入上限、模型面數、貼圖尺寸、目標幀率 |
@@ -65,7 +65,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 ### 3.1 雙軌並行
 
-| 順序 | 程式軌（Claude） | 美術軌（GPT／Tripo） |
+| 順序 | 程式軌（Claude） | 美術軌（GPT，含 Tripo） |
 |---|---|---|
 | 1 | 寫 `PLAN.md`；骨架：模組切分、單一版本來源、`?dev=all`、`window.__dev`、載入預算測試、QA 腳本 | 等需求單 |
 | 2 | 一次開完所有需求單並登錄，附參考畫面與實機截圖；全部用途 ID 先放佔位圖 | 依需求單平行製作，可任意順序交付 |
@@ -86,8 +86,8 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ② | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
 | ③ | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets` | 可執行骨架、QA 腳本 → ⑤～⑫ |
 | ④ | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具 | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
-| ⑤ | 場景（鐵則第 18 條） | `level-design`（主路、支線、出口、防卡死）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（Tripo 帶貼圖模型、減面）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數） | `phaser-tilemaps` → `phaser-cameras` | 每關母圖、模型、`scene.json`、可走地圖 → ⑦ |
-| ⑥ | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（Tripo 建模、綁骨、套動作）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
+| ⑤ | 場景（鐵則第 18 條） | `level-design`（主路、支線、出口、防卡死）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數） | `phaser-tilemaps` → `phaser-cameras` | 每關母圖、模型、`scene.json`、可走地圖 → ⑦ |
+| ⑥ | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（參考 Tripo 規格寫建模、綁骨、動作需求單，由 GPT 執行）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
 | ⑦ | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers` | 可玩戰鬥與進度 → ⑧⑨ |
 | ⑧ | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
 | ⑨ | 過場與劇情 | `game-art`（分鏡風格）→ `create-game-assets`（分鏡圖需求）→ `camera-systems`（鏡頭運動）→ `threejs-game-ui-designer`（對話框與字卡） | `phaser-cameras` → `phaser-tweens` → `phaser-text-and-bitmaptext` | 過場與對話 → ⑩ |
@@ -98,7 +98,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ⑭ | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
 
 使用限制：
-- `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。目前 Tripo API 餘額為 0，沒有 Gemini、ElevenLabs、fal 金鑰。在取得前只借用這些 skill 的規格、prompt 結構和接入方法；2D 美術照分工交給 GPT，Tripo 點數不足時依 §3.5 停下來詢問。
+- `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。Tripo 一律交給美術部門 GPT 執行，Claude 的部門不直接呼叫 Tripo API；其他生成服務目前沒有 Gemini、ElevenLabs、fal 金鑰。Claude 的部門只借用這些 skill 的規格、prompt 結構、驗收與接入方法。Tripo 點數不足時由 GPT 回報，依 §3.7 經中央請使用者同意儲值。
 - 其他 Phaser skill（`phaser-actions-and-utilities`、`phaser-curves-and-paths`、`phaser-geometry-and-math`、`phaser-graphics-and-shapes`、`phaser-groups-and-containers`、`phaser-game-object-components`）在 Phaser 分支依需要取用；`phaser-v3-to-v4-migration`、`phaser-v4-new-features` 只在升級版本時使用。
 - skill 與 AGENTS.md 衝突時以 AGENTS.md 為準，例如 `sprite-forge` 的影片轉圖集不得採用。
 
@@ -177,8 +177,8 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ② 風格方向 | GPT：風格示意圖 | `docs/art-requests/` | `source/pic/reference/` |
 | ③ 程式骨架 | 外部套件：由中央決定 | 任務回報 | `vendor/`（附授權） |
 | ④ 美術收發 | 維護需求單範本與收檔規格；負責其他部門以外的通用 2D 美術（品牌、Logo） | `docs/art-requests/` | `source/pic/branding/` 等，並更新 `records/` 素材索引 |
-| ⑤ 場景 | GPT：每關母圖；Tripo：場景模型（GPT 網頁操作，或在儲值後由 API 生成） | `docs/art-requests/` | 母圖 `source/pic/scene/map_<關卡>/`；模型與 `scene.json` 放 `runtime/stage-art/`；Tripo 紀錄放 `records/` |
-| ⑥ 角色動作 | GPT：角色設定圖；Tripo：建模、綁骨、動作 | `docs/art-requests/` | 設定圖 `source/pic/sheet/`、`source/pic/concept/`；模型放 `runtime/` 模型資料夾；Tripo 紀錄放 `records/` |
+| ⑤ 場景 | GPT：每關母圖與 Tripo 場景模型（含減面、點數紀錄） | `docs/art-requests/` | 母圖 `source/pic/scene/map_<關卡>/`；模型與 `scene.json` 放 `runtime/stage-art/`；Tripo 紀錄放 `records/` |
+| ⑥ 角色動作 | GPT：角色設定圖與 Tripo 建模、綁骨、動作 | `docs/art-requests/` | 設定圖 `source/pic/sheet/`、`source/pic/concept/`；模型放 `runtime/` 模型資料夾；Tripo 紀錄放 `records/` |
 | ⑦ 戰鬥數值 | 無外部素材；玩法與數值的決定交回中央 | 任務回報 | 數值表放 `records/` |
 | ⑧ 遊戲特效 | GPT：特效圖集與參考 | `docs/art-requests/` | `source/pic/fx/`；特效清單放 `records/` |
 | ⑨ 過場劇情 | GPT：分鏡與插畫；文案三語交中央確認 | `docs/art-requests/` | `source/pic/cinematics/` |
@@ -188,7 +188,8 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ⑬ 品質複核 | 真人試玩、真機、實聽：經中央請使用者 | 任務回報 | QA 報告寫進交接 |
 
 **付費與儲值**
-- 部門需要付費額度時（Tripo、fal、ElevenLabs 等），向中央申請，寫明用途、數量、單價、估算總額，以及不付費的替代做法。
+- Tripo 點數由美術部門 GPT 管理；不足時由 GPT 在交付紀錄寫明，Claude 的部門轉交中央。
+- 部門需要付費額度時（fal、ElevenLabs 等），向中央申請，寫明用途、數量、單價、估算總額，以及不付費的替代做法。
 - 中央彙整後請使用者同意；使用者同意前，任何部門都不得使用付費額度。
 - 同意後依核准金額執行，實際花費與剩餘額度寫進 `records/` 的生成紀錄；超出核准金額要重新申請。
 - 未獲同意的項目照 §3.5 處理：停下該項，不改用平面圖或佔位物冒充完成。
