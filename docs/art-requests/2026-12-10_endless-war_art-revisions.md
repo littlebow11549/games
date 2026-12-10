@@ -5,7 +5,7 @@
 > - 使用者認可畫法後，才做第二批（一、二、三節）。
 > - 全部用少年漫畫動畫風畫：線稿、兩到三階硬陰影、高對比。主角群看起來 15～17 歲。
 
-- 狀態：待製作（**最優先**：切片要用的 concept01、介面，以及 AR-036 巨靈畢方建模前要的設定圖）
+- 狀態：第一批三張畫風樣張已交付待檢查；第二批等使用者驗收畫風。
 - 發單部門：中央，依遊戲總監 2026-12-10 的審核結果開單
 - 需求對象：GPT
 - 付費：無
@@ -84,4 +84,22 @@
 - 規格檢查、遊戲總監複審，再請使用者驗收。
 
 ## 交付紀錄
-（GPT 填寫）
+### 少年漫畫化樣張
+
+[戰鬥示意 style02 v3](../../03_endless_war/assets/source/pic/style/endless_war_style02_combat_v3.png) 使用 style02 v2 的遠距斜俯視場景與 sheet18 的敵人參考繪製。前景保留掩體、裂面與青銅嵌紋；右側扇形加斜線，硬陰影與輪廓在手機尺寸仍可區分。圖為原生 941×1672。圖面是美術示意，52° 的實際遊戲鏡頭仍須在引擎內比對。
+
+[衛焰設定 sheet01 v3](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3.png) 與[無字母圖](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_textless.png) 以 3000×2000 排版。沿用橙白服裝、深色短髮、耳罩與肩包，呈現全身三視圖、四種表情、配件上的青銅雲雷紋和畢方火羽。[原畫封存包](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_native.zip)
+
+[漫畫演出 style04](../../03_endless_war/assets/source/pic/style/endless_war_style04_manga-fx.png) 為 3000×2000。四格比較命中、單幀黑白反轉、喊招字卡、擬聲字與預警。八張手寫風繁中擬聲字均有透明背景，並保留無字喊招特寫；戰鬥示例的角色和斜紋預警區已和原圖核對。[分層部件與索引](../../03_endless_war/assets/source/pic/style/endless_war_style04_parts/)
+
+[三頁審稿 PDF](../../03_endless_war/artbook/downloads/ar044-style-review.pdf) 依序收錄戰鬥、衛焰和漫畫演出。正式設定冊在使用者確認畫風後再更新。
+
+### 方向更新前已產出的工作稿
+
+| 內容 | 檔案與用途 |
+|---|---|
+| 都市 | [concept01 v3](../../03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v3.png)，原生 1672×941。沿用 v2 的河灣和反應爐塔，前景重畫斷軌、爪痕、青銅管線和有燈火的避難棚。 |
+| 介面 | [派遣](../../03_endless_war/assets/source/pic/ui/endless_war_ui01_dispatch_v2.png)、[載入](../../03_endless_war/assets/source/pic/ui/endless_war_ui04_loading_v2.png) 皆為 1080×1920。沿用金字置中 logo06。另附[六個透明元件與配置資料](../../03_endless_war/assets/source/pic/ui/ar044/)。 |
+| 巨靈畢方 | [sheet19 單視角原畫](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet19_giant-bifang_model-reference_v01.png)，原生 1536×1024。白喙、單足、火羽青紋、火核內的衛焰可辨。其餘視角與動作尚缺。 |
+
+[尺寸、格式、SHA-256 與既有標誌、介面雜湊補登](../../03_endless_war/assets/records/endless_war_ar044_first-batch.csv)。上述工作稿於 8d2c672 更新驗收順序前產出，在第二批恢復前保留。
