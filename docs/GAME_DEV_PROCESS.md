@@ -10,7 +10,7 @@
 2. **先寫階段性規劃，再設計。** 開工後的第一個產出是 `NN_game/PLAN.md`（格式見 §1）。各階段、雙軌工作、需求單清單、閘門和完成標準都寫在裡面。沒有規劃就不開需求單、不寫正式程式。
 3. **先用參考畫面和灰模鎖定方向，再精繪。** 每個畫面類型都附參考遊戲截圖；場景先用實際遊戲鏡頭套灰模，鎖定透視、尺度、落腳點和遮擋。灰模沒過就不開始畫。
 4. **美術與程式同時開工。** Claude 第一天就定好固定用途 ID、檔名、尺寸和佔位圖，GPT 依需求單平行製作。美術交付時直接換檔，程式不等美術，美術也不等程式。
-5. **分工固定。** 複雜運算由 Claude 負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術與所有 Tripo 相關工作（生成帶貼圖模型、減面、綁骨、套動作、點數紀錄）由美術部門 GPT 依 `docs/art-requests/` 的需求單執行（使用者 2026-12-10 指示），使用者負責定案和驗收。Claude 不自己畫正式美術來代替 GPT 交付。
+5. **分工固定。** 複雜運算由 Claude 負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術與所有 Tripo 相關工作（生成帶貼圖模型、減面、綁骨、套動作、點數紀錄）由美術部門 GPT 依 `docs/art-requests/` 的需求單執行（使用者 2026-12-10 指示），使用者負責定案和驗收。Claude 不自己畫正式美術來代替 GPT 交付。音效、音樂和配音由使用者在自己的電腦用 ComfyUI 生成（使用者 2026-12-10 告知）：音訊部寫好可以直接填進 ComfyUI 的需求單，收檔後由 Claude 量測、轉檔和接入。
 6. **需求單一次開完。** 進入製作時，把整個遊戲的美術需求單一次開齊並登錄，每張附參考畫面、實機截圖、尺寸、檔名和禁止事項。不要做一張開一張。
 7. **製作期一口氣做到底。** 只有 §3.5 列出的七種阻擋情況才停下來問；其他由 Claude 依規劃和 skill 決定，並寫進交接。
 8. **骨架第一天就做對。** 從原型開始就分模組，不讓單一檔案超過約 800 行；`?v=` 只有單一來源；首屏與每關都設載入預算測試；`?dev=all` 評測模式從第一版就要有。勇氣超人的 `main.js` 長到 3,771 行、曾有 36 種版本字串，開打前要下載 63–69 MB。
@@ -118,7 +118,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ⑧ | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
 | ⑨ | 過場與劇情 | `game-art`（分鏡風格）→ `create-game-assets`（分鏡圖需求）→ `camera-systems`（鏡頭運動）→ `threejs-game-ui-designer`（對話框與字卡） | `phaser-cameras` → `phaser-tweens` → `phaser-text-and-bitmaptext` | 過場與對話 → ⑩ |
 | ⑩ | 介面、HUD 與多語 | `threejs-game-ui-designer`（HUD、選單、觸控、文字適配、安全區）→ `game-art`（介面美術）→ `design:ux-copy`（按鈕與提示文案）→ `design:accessibility-review`（觸控區、對比、鍵盤） | `phaser-text-and-bitmaptext` → `phaser-scale-and-responsive` → `phaser-input-keyboard-mouse-touch` | 完整介面 → ⑪⑫ |
-| ⑪ | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單與 Web Audio 接入）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
+| ⑪ | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單、轉檔與 Web Audio 接入；生成改由使用者的 ComfyUI 執行）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
 | ⑫ | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
 | ⑬ | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
 | ⑭ | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
@@ -210,7 +210,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ⑧ 遊戲特效 | GPT：特效圖集與參考 | `docs/art-requests/` | `source/pic/fx/`；特效清單放 `records/` |
 | ⑨ 過場劇情 | GPT：分鏡與插畫；文案三語交中央確認 | `docs/art-requests/` | `source/pic/cinematics/` |
 | ⑩ 介面多語 | GPT：介面美術、圖示、字藝；文案交中央確認 | `docs/art-requests/` | `source/pic/ui/`、`source/pic/icons/`、`source/pic/titles/` |
-| ⑪ 音訊 | 使用者：音樂、配音與授權；音效 API（需儲值） | `docs/art-requests/`（標明需求對象為使用者） | 母帶與授權 `source/music/`、`source/sfx/`；音訊對應表 `audio-catalog.json` |
+| ⑪ 音訊 | 使用者（自己電腦上的 ComfyUI）：音效、音樂、配音；外部授權音樂 | `docs/art-requests/`（需求對象寫「使用者／ComfyUI」，用範本的音訊需求段落） | 原檔、ComfyUI 工作流與授權放 `source/music/`、`source/sfx/`、`source/voice/`；生成紀錄放 `records/`；音訊對應表 `audio-catalog.json` |
 | ⑫ 效能載入 | 真機量測：經中央請使用者錄影 | 任務回報 | 量測紀錄寫進交接 |
 | ⑬ 品質複核 | 真人試玩、真機、實聽：經中央請使用者 | 任務回報 | QA 報告寫進交接 |
 
