@@ -1,0 +1,158 @@
+{
+  "collection": "無盡之戰 三語金色字標與火羽斷環",
+  "archive": {
+    "filename": "endless_war_logo01_originals.zip",
+    "bytes": 5953971,
+    "sha256": "abe85d7280ced3cabdbbd016457b21f9033dfcfcd2cf943128c615bd13d8ee03"
+  },
+  "sources": {
+    "zh": {
+      "purpose": "繁體中文金色字標（無盡之戰／ENDLESS WAR）",
+      "archive_path": "originals/zh.png",
+      "mode": "RGBA",
+      "size_px": [
+        1942,
+        809
+      ],
+      "bytes": 1446329,
+      "sha256": "f1f09704ad86d2ccc7262895577c1e35e54eb487c9b4766c847d55684973f76c"
+    },
+    "en": {
+      "purpose": "英文金色字標（ENDLESS WAR）",
+      "archive_path": "originals/en.png",
+      "mode": "RGBA",
+      "size_px": [
+        1942,
+        809
+      ],
+      "bytes": 1717762,
+      "sha256": "7718ea7cd3a27a5db352043a264bf908ad785a1287687b866851c10e0ef8a90a"
+    },
+    "ja": {
+      "purpose": "日本語金色字標（終わりなき戦い／ENDLESS WAR）",
+      "archive_path": "originals/ja.png",
+      "mode": "RGBA",
+      "size_px": [
+        1942,
+        809
+      ],
+      "bytes": 1510201,
+      "sha256": "b0fb607a3fdb2a5388f20bd7ff920dc7722e8148ced7c98f1264020d02c56853"
+    },
+    "emblem": {
+      "purpose": "橙色火羽與青色斷環，獨立裝飾紋章",
+      "archive_path": "originals/emblem.png",
+      "mode": "RGBA",
+      "size_px": [
+        1536,
+        1024
+      ],
+      "bytes": 1278502,
+      "sha256": "9e47e52fc7673ace4bd9af8da1cd4f5a27c5689c4cafe978a251a05f10b36317"
+    }
+  },
+  "derivation": {
+    "wordmark_png": "原畫的金屬碎面保持原生比例、一來源像素對一交付像素；移除 alpha 低於 5 的微弱背景點，依可見外緣加留白。",
+    "wordmark_svg": "以 VTracer 的色塊路徑勾出原畫文字與金色金屬面；檔案由向量 path 構成。底紋與文字在兩個獨立的群組。PNG 保留原畫連續色階，SVG 為金屬色塊近似。",
+    "emblem": "從本組原畫的橙色、青色面向量化得到完整紋章。金色字標下層使用壓低明度的暖橙與灰青，獨立版使用明亮橙青。",
+    "mono": "從中文金色正面拆出白色筆畫，保留裂縫、字內空隙與薄邊；以留空遮罩讓底層反白徽記透過外圍、字標負空間可辨。",
+    "verification": "逐檔重讀原生 RGBA、ZIP 與 SHA-256；在 240 px 重新渲染各 SVG 確認構圖與可讀性；檢查 SVG 標籤、圖層順序、透明邊框及反白單墨。"
+  },
+  "outputs": {
+    "primary": {
+      "png": "endless_war_logo01_primary.png",
+      "png_size_px": [
+        2010,
+        1172
+      ],
+      "png_sha256": "12275dff535437aaca15ffee39f5601baa455c5761981a983a729b49b42fd99e",
+      "svg": "endless_war_logo01_primary.svg",
+      "svg_sha256": "7fe622a4f3a04e7b7cab59d35bf71267e6a1de30b9f672c819decce33dbaedf2",
+      "vector_paths": 8785,
+      "layer_order": [
+        "emblem",
+        "wordmark"
+      ],
+      "raster_vector_mean_absolute_RGB_error_at_240_px": 4.16
+    },
+    "en": {
+      "png": "endless_war_logo01_en.png",
+      "png_size_px": [
+        2048,
+        1194
+      ],
+      "png_sha256": "803951eccd18374fd2ac9d186dc07da2b2f2759b2733788670d02a3712646e95",
+      "svg": "endless_war_logo01_en.svg",
+      "svg_sha256": "e3161bbc1c1fe54332c6289b079d2fbf4b21acd7af926fa3f5061eb4825184a9",
+      "vector_paths": 8238,
+      "layer_order": [
+        "emblem",
+        "wordmark"
+      ],
+      "raster_vector_mean_absolute_RGB_error_at_240_px": 6.07
+    },
+    "ja": {
+      "png": "endless_war_logo01_ja.png",
+      "png_size_px": [
+        2039,
+        1167
+      ],
+      "png_sha256": "036b1e86b91c8b2fdcca89b9c0d4f226b18709af0074c22f89548c3800a5eb44",
+      "svg": "endless_war_logo01_ja.svg",
+      "svg_sha256": "609e3bad647b54304d38b0c63a88e9e2dc5a957257c526109a545cc8b2d7d890",
+      "vector_paths": 9704,
+      "layer_order": [
+        "emblem",
+        "wordmark"
+      ],
+      "raster_vector_mean_absolute_RGB_error_at_240_px": 4.37
+    },
+    "mono": {
+      "png": "endless_war_logo01_mono.png",
+      "png_size_px": [
+        2010,
+        1172
+      ],
+      "png_sha256": "b8a1bc6f0cd222f3a7c63eadccec1387b4a43d2bfe740321b499649bc043bdcd",
+      "svg": "endless_war_logo01_mono.svg",
+      "svg_sha256": "6563955aa8f552ec1631fa5ee81ea8ccab8270d6a8ab36e12a22a51a57884879",
+      "vector_paths": 4,
+      "layer_order": [
+        "emblem",
+        "wordmark"
+      ],
+      "raster_vector_mean_absolute_RGB_error_at_240_px": 1.18
+    },
+    "emblem": {
+      "png": "endless_war_logo01_emblem.png",
+      "png_size_px": [
+        1403,
+        982
+      ],
+      "png_sha256": "ec9ac8f65d5e78cfaa1f8e9cedf297efe1c10f6a13f0e19b84511893e4b14b3d",
+      "svg": "endless_war_logo01_emblem.svg",
+      "svg_sha256": "3b687c6c3acfe27a3f54372cdee937666beca696144f412a4f6055466c93d463",
+      "vector_paths": 2,
+      "layer_order": [
+        "emblem"
+      ],
+      "raster_vector_mean_absolute_RGB_error_at_240_px": 0.39
+    },
+    "application": {
+      "file": "endless_war_logo01_application.png",
+      "size_px": [
+        2100,
+        1460
+      ],
+      "sha256": "5caf1ca541d3b0c055def7f3fd87394d84681b13d16ce86d221b130c8201ad72",
+      "elements": [
+        "繁體中文",
+        "英文",
+        "日本語",
+        "中文版單色反白",
+        "AR-030 直式主選單示意"
+      ],
+      "screen_art": "../style/endless_war_style01_main-menu_v2.png"
+    }
+  }
+}
