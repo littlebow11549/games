@@ -68,7 +68,7 @@
 | AR-041 | 無盡之戰 | 靈相與特效貼圖 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
 | AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
 | AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
-| AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 第一批三張樣張已交付待檢查；第二批等畫風驗收 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
+| AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 第一批已交；字型退回重做（字卡、擬聲字），其餘待驗收 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
