@@ -197,7 +197,7 @@ class Book:
             image.save(
                 data,
                 "JPEG",
-                quality=94 if key.startswith(("char", "cast")) else 90,
+                quality=93 if key.startswith(("char", "cast")) else 88,
                 subsampling=0,
                 optimize=True,
             )
@@ -408,6 +408,7 @@ class Book:
         # Extract only the original portrait field from the corresponding design plate.
         # The full-size original and its turnaround remain reachable via the link below.
         bounds = (62, 290, 1013, 1720) if key.startswith("char") else (60, 460, 858, 1405)
+        bounds = self.manifest["assets"][key].get("portrait_crop", bounds)
         image = self.source(key).crop(bounds).convert("RGB")
         image.thumbnail((950, 1420), Image.Resampling.LANCZOS)
         encoded = BytesIO()

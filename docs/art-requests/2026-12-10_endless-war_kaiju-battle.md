@@ -3,7 +3,7 @@
 > ⚠ **暫停中**：等 AR-044 第一批（style02 v3、sheet01 衛焰 v3、style04 漫畫演出樣張）通過使用者驗收再開始，**Tripo 也先不要開始**。之後照 [VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md) 的「少年漫畫感、年輕化」一節 製作：少年漫畫動畫風，主角群 15～17 歲。
 > - 巨獸決戰的關鍵視覺和姿勢用新畫法，可以加速度線和衝擊格的演出。
 
-- 狀態：待製作
+- 狀態：使用者授權先製作一套。末世都市首場與共用轉場已出審稿，其他五場待製作。
 - 發單部門：中央（階段二，代 ⑤ 場景部；使用者 2026-12-10 指示能發的需求先發）
 - 需求對象：GPT
 - 付費：無
@@ -54,4 +54,13 @@
 - 遊戲總監審核，再請使用者驗收。
 
 ## 交付紀錄
-（GPT 填寫）
+### 末世都市・朱厭
+
+依都市 concept01 v3、朱厭 sheet11 v2、巨靈畢方無字造型參考及漫畫畫法繪製。交付本場三張無字原圖與六格直式轉場。採各檔原生解析度。本場為概念設計，場地正式母圖與 3D 模型仍待場景規劃和製作。
+
+- [對峙主視覺](../../03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city.png) 以單足巨鶴、白首朱厭與遠方反應爐塔建立三層尺度。
+- [決戰場地與建築破壞階段](../../03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city-kit.png) 含環形高架、斷層與三類建築各三個狀態。
+- [交鋒姿勢](../../03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city-poses.png) 依序為擒拿、擊退、招式對撞。
+- [六格轉場](../../03_endless_war/assets/source/pic/cinematics/endless_war_kaiju01_city-transition.png) 從房內首領、朱厭回復原尺度，演到衛焰與畢方同步、進入城市決戰。
+
+[本輪檔案規格與雜湊](../../03_endless_war/assets/records/endless_war_urban_sortie_delivery.csv) · [審稿短冊](../../03_endless_war/artbook/downloads/urban-sortie-review.pdf)

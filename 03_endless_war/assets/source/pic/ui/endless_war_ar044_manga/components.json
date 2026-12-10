@@ -1,0 +1,690 @@
+{
+  "edition": "AR-044 青銅漫畫介面審稿版",
+  "units": "px",
+  "origin": "top-left",
+  "masters": {
+    "dispatch": {
+      "file": "../endless_war_ui01_dispatch_v3.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "d8c347c7e83a6ccf24e0a9a773be83335187b23c32e2a9c4bb1da80c2571d996"
+    },
+    "portrait": {
+      "file": "../endless_war_ui02_hud-portrait_v2.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "1479e64c1e1af634dce97c9958985622c7b93698f101e183d987c63ca4e2e5b8"
+    },
+    "landscape": {
+      "file": "../endless_war_ui03_hud-landscape_v2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "13600b38b861ef72d0661053cc4cc6698da05bac83cb3d1aa9f3dac70e5f8ddb"
+    },
+    "loading": {
+      "file": "../endless_war_ui04_loading_v3.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "1c1a121fdc4bd379a3bf71184065426f8591ab25d5672e65fe4d3faa6580dd22"
+    },
+    "controls": {
+      "file": "../endless_war_ui05_controls_v2.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "sha256": "1bb419875aaa16dc72cb1f73642c627c7f813aee3b0fec3eebbd120e1303bb37"
+    }
+  },
+  "components": {
+    "action-attack": {
+      "file": "action-attack.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-dodge": {
+      "file": "action-dodge.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-fire": {
+      "file": "action-fire.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-heal": {
+      "file": "action-heal.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-pause": {
+      "file": "action-pause.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-summon": {
+      "file": "action-summon.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-swap": {
+      "file": "action-swap.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-thunder": {
+      "file": "action-thunder.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "action-ult": {
+      "file": "action-ult.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "active-hero-corner": {
+      "file": "active-hero-corner.png",
+      "size": [
+        66,
+        28
+      ]
+    },
+    "controls-ding-frame": {
+      "file": "controls-ding-frame.png",
+      "size": [
+        1024,
+        1510
+      ]
+    },
+    "health-fill": {
+      "file": "health-fill.png",
+      "size": [
+        184,
+        18
+      ]
+    },
+    "health-track": {
+      "file": "health-track.png",
+      "size": [
+        184,
+        18
+      ]
+    },
+    "hud-objective-frame": {
+      "file": "hud-objective-frame.png",
+      "size": [
+        605,
+        88
+      ]
+    },
+    "hud-party-frame": {
+      "file": "hud-party-frame.png",
+      "size": [
+        323,
+        122
+      ]
+    },
+    "hud-pause-frame": {
+      "file": "hud-pause-frame.png",
+      "size": [
+        122,
+        122
+      ]
+    },
+    "jade-action-cooldown": {
+      "file": "jade-action-cooldown.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "jade-action-locked": {
+      "file": "jade-action-locked.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "jade-action-normal": {
+      "file": "jade-action-normal.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "jade-action-pressed": {
+      "file": "jade-action-pressed.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "joystick-base": {
+      "file": "joystick-base.png",
+      "size": [
+        270,
+        270
+      ]
+    },
+    "joystick-thumb": {
+      "file": "joystick-thumb.png",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "lance-bluewhite-landscape": {
+      "file": "lance-bluewhite-landscape.png",
+      "size": [
+        102,
+        27
+      ]
+    },
+    "lance-bluewhite-portrait": {
+      "file": "lance-bluewhite-portrait.png",
+      "size": [
+        141,
+        38
+      ]
+    },
+    "loading-pipe-energy": {
+      "file": "loading-pipe-energy.png",
+      "size": [
+        812,
+        17
+      ]
+    },
+    "loading-pipe-shell": {
+      "file": "loading-pipe-shell.png",
+      "size": [
+        928,
+        69
+      ]
+    },
+    "menu-ding-frame": {
+      "file": "menu-ding-frame.png",
+      "size": [
+        1040,
+        715
+      ]
+    },
+    "primary-button": {
+      "file": "primary-button.png",
+      "size": [
+        862,
+        125
+      ]
+    },
+    "resonance-ring": {
+      "file": "resonance-ring.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "secondary-button": {
+      "file": "secondary-button.png",
+      "size": [
+        405,
+        124
+      ]
+    }
+  },
+  "slices": {
+    "menu-ding-frame": {
+      "left": 110,
+      "top": 105,
+      "right": 110,
+      "bottom": 102,
+      "mode": "中心延展，上邊雲雷紋水平方向重複"
+    },
+    "controls-ding-frame": {
+      "left": 110,
+      "top": 105,
+      "right": 110,
+      "bottom": 102,
+      "mode": "中心延展，上邊雲雷紋水平方向重複"
+    },
+    "hud-party-frame": {
+      "left": 37,
+      "top": 30,
+      "right": 29,
+      "bottom": 25,
+      "mode": "保持四角，延展中心。"
+    },
+    "hud-pause-frame": {
+      "left": 29,
+      "top": 29,
+      "right": 29,
+      "bottom": 24,
+      "mode": "保持四角，延展中心。"
+    },
+    "hud-objective-frame": {
+      "left": 35,
+      "top": 22,
+      "right": 57,
+      "bottom": 28,
+      "mode": "保持四角，延展中心。"
+    },
+    "primary-button": {
+      "left": 113,
+      "top": 25,
+      "right": 104,
+      "bottom": 38,
+      "mode": "保持四角，延展中心。"
+    },
+    "secondary-button": {
+      "left": 62,
+      "top": 26,
+      "right": 72,
+      "bottom": 38,
+      "mode": "保持四角，延展中心。"
+    },
+    "loading-pipe-shell": {
+      "left": 67,
+      "top": 20,
+      "right": 67,
+      "bottom": 20,
+      "mode": "保持四角，延展中心。"
+    },
+    "health-track": {
+      "left": 8,
+      "top": 4,
+      "right": 9,
+      "bottom": 4,
+      "mode": "保持四角，延展中心。"
+    },
+    "health-fill": {
+      "left": 7,
+      "top": 4,
+      "right": 9,
+      "bottom": 4,
+      "mode": "保持四角，延展中心。"
+    }
+  },
+  "sources": {
+    "logo": "../../branding/endless_war_logo06_primary.png",
+    "dispatch": "../../style/endless_war_style01_main-menu_v3.png",
+    "loading": "../../branding/endless_war_loading01_weiyan.png",
+    "portrait": "../../style/endless_war_style02_combat_v4.png",
+    "landscape": "hud-landscape-scene.png",
+    "hit": "../../style/endless_war_style04_parts/sfx/03-peng.png",
+    "characters": "沿用 proto/assets/field/ 的三名隊員頭像。",
+    "actions": "沿用 proto/assets/field/actions.svg 的圖形與遊戲功能。"
+  },
+  "controls": {
+    "avatars": {
+      "ids": [
+        "weiyan",
+        "shenting",
+        "baizhi"
+      ],
+      "names": [
+        "衛焰",
+        "沈霆",
+        "白芷"
+      ],
+      "bindings": [
+        "party.members[i].hp / max",
+        "party.index",
+        "alive",
+        "dotT"
+      ],
+      "health": "health-track、health-fill 依隊員色與最新生命比例繪製；active-hero-corner 隨出戰者切換。"
+    },
+    "actions": {
+      "attack": {
+        "icon": "action-attack",
+        "label": "a.def.attack.name",
+        "examples": [
+          "火拳連擊",
+          "雷槍突刺",
+          "遠程狐火"
+        ]
+      },
+      "skill": {
+        "icons": [
+          "action-fire",
+          "action-thunder",
+          "action-heal"
+        ],
+        "labels": [
+          "爆炎衝刺",
+          "連鎖閃電",
+          "治療淨化"
+        ],
+        "cooldown": "a.skillCd / a.def.skill.cd；範例畫面顯示剩餘時間 2.3 秒。"
+      },
+      "dodge": {
+        "icon": "action-dodge",
+        "label": "閃避"
+      },
+      "switch": {
+        "icon": "action-swap",
+        "label": "切換"
+      },
+      "ult": {
+        "icon": "action-ult",
+        "label": "合力",
+        "meter": "game.meter / 100，填滿後可點；範例 68%。"
+      },
+      "summon": {
+        "icon": "action-summon",
+        "label": "召喚",
+        "visible": "已喚醒朱厭、還有一次召喚可用時。"
+      },
+      "interact": {
+        "frame": "primary-button",
+        "label": "喚醒 朱厭",
+        "visible": "巨獸倒下並可互動時。"
+      },
+      "help": {
+        "frame": "hud-pause-frame",
+        "icon": "action-pause"
+      }
+    },
+    "buttonStates": {
+      "normal": "jade-action-normal",
+      "pressed": "jade-action-pressed",
+      "cooldown": "jade-action-cooldown",
+      "unavailable": "jade-action-locked"
+    },
+    "objective": {
+      "sample": "摧毀異化核心 1 / 2",
+      "source": "hud.objective()"
+    },
+    "options": [
+      "繼續",
+      "從本房重來",
+      "從頭開始"
+    ],
+    "loading": {
+      "completed": 7,
+      "total": 8,
+      "display": "88%",
+      "binding": "progress = completed / total；管芯從左側依實際資源進度裁切。"
+    }
+  },
+  "layout": {
+    "coordinateNote": "戰鬥按鈕與搖桿以圓心、直徑表示，其餘區塊以左上角、寬、高表示。",
+    "safeMargin": "390×844、844×390 兩種觸控安全區驗證版均保留內縮。正式執行時回應瀏海與系統手勢區 env(safe-area-inset-*)。",
+    "responsive": "頂部元件對齊上方，主控件對齊下緣和左右邊；兩側按鈕群分獨立配置。橫式任務置中，肖像縱排。設計像素換算為 CSS 點後至少保留 44×44 的可點區。",
+    "dispatch": {
+      "logo": [
+        66,
+        56,
+        284
+      ],
+      "panel": [
+        20,
+        1152,
+        1040,
+        715
+      ],
+      "team": [
+        [
+          105,
+          1574,
+          278,
+          113
+        ],
+        [
+          395,
+          1574,
+          278,
+          113
+        ],
+        [
+          685,
+          1574,
+          278,
+          113
+        ]
+      ],
+      "deploy": [
+        110,
+        1715,
+        862,
+        125
+      ]
+    },
+    "portrait": {
+      "avatars": [
+        [
+          34,
+          49,
+          265,
+          122
+        ],
+        [
+          310,
+          49,
+          265,
+          122
+        ],
+        [
+          586,
+          49,
+          265,
+          122
+        ]
+      ],
+      "objective": [
+        36,
+        196,
+        605,
+        88
+      ],
+      "help": [
+        927,
+        51,
+        122,
+        122
+      ],
+      "move": [
+        179,
+        1692,
+        267
+      ],
+      "attack": [
+        905,
+        1691,
+        213
+      ],
+      "skill": [
+        733,
+        1515,
+        167
+      ],
+      "dodge": [
+        674,
+        1773,
+        154
+      ],
+      "switch": [
+        539,
+        1595,
+        154
+      ],
+      "ult": [
+        933,
+        1417,
+        151
+      ]
+    },
+    "landscape": {
+      "avatars": [
+        [
+          50,
+          45,
+          323,
+          122
+        ],
+        [
+          50,
+          177,
+          323,
+          122
+        ],
+        [
+          50,
+          309,
+          323,
+          122
+        ]
+      ],
+      "objective": [
+        658,
+        43,
+        605,
+        88
+      ],
+      "help": [
+        1739,
+        45,
+        122,
+        122
+      ],
+      "move": [
+        212,
+        903,
+        246
+      ],
+      "attack": [
+        1725,
+        917,
+        192
+      ],
+      "skill": [
+        1554,
+        781,
+        152
+      ],
+      "dodge": [
+        1513,
+        969,
+        141
+      ],
+      "switch": [
+        1355,
+        911,
+        141
+      ],
+      "ult": [
+        1728,
+        693,
+        143
+      ]
+    },
+    "loading": {
+      "pipe-shell": [
+        76,
+        1688,
+        928,
+        69
+      ],
+      "energy-full": [
+        133,
+        1713,
+        812,
+        17
+      ],
+      "progress": "水平裁切管芯，上下等比。"
+    },
+    "controls": {
+      "panel": [
+        28,
+        207,
+        1024,
+        1510
+      ],
+      "continue": [
+        118,
+        1334,
+        840,
+        122
+      ],
+      "restart-room": [
+        118,
+        1473,
+        405,
+        124
+      ],
+      "restart-full": [
+        537,
+        1473,
+        412,
+        124
+      ]
+    }
+  },
+  "landscapeArt": {
+    "file": "hud-landscape-scene.png",
+    "size": [
+      1672,
+      941
+    ],
+    "source": "以 style02 v3 獨立繪成橫幅，沈霆藍白雷槍對齊直式 v4。",
+    "sha256": "0db12cb3e1ae9916e0aa89db67c7bb4ebb5ca1a52396723da1a7c4e73faf01e1"
+  },
+  "lanceEffect": {
+    "description": "藍白槍心及藍紫槍翼已合成在兩張無字底圖。透明 PNG 另存供疊圖，勿在現有底圖重複疊加。",
+    "layers": {
+      "portrait": {
+        "file": "lance-bluewhite-portrait.png",
+        "origin": [
+          417,
+          600
+        ],
+        "native": [
+          941,
+          1672
+        ],
+        "changedPixels": 1613
+      },
+      "landscape": {
+        "file": "lance-bluewhite-landscape.png",
+        "origin": [
+          786,
+          398
+        ],
+        "native": [
+          1672,
+          941
+        ],
+        "changedPixels": 1011
+      }
+    }
+  },
+  "screenshots": {
+    "format": "使用設計素材重新配置的觸控審稿圖；未接入執行中的戰鬥程式。",
+    "sampleValues": "此畫面示範特定戰況，實際數值由遊戲資料綁定。",
+    "preview": "review-layouts.jpg"
+  }
+}
