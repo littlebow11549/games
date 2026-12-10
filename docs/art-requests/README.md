@@ -51,6 +51,7 @@
 | AR-027 | 勇氣超人 | 全 16 關高清拼貼與可玩場景 | 已接入一般入口 | [製作規格](2026-12-04_brave-guy_stage-hd-production.md) | [成品與驗證](../handoffs/2026-12-04-brave-guy-illustrated-production.md) |
 | AR-028 | 勇氣超人 | 依正式地圖與實際 Boss 落點重製過場 | 已完成 | [場景與鏡頭規格](2026-12-04_brave-guy_route-cinematics.md) | `02_brave_guy/assets/source/pic/cinematics/` |
 | AR-029 | 勇氣超人 | 16 關前景遮擋與門洞 | 已接入一般入口 | [製作規格](2026-12-08_brave-guy_foreground.md) | [逐關對照](../handoffs/2026-12-08-brave-guy-foreground.md) |
+| AR-030 | 無盡之戰 | 3 張風格示意：主選單、戰鬥畫面、相柳首領戰（確認期，只鎖畫風） | 待製作 | [需求](2026-12-10_endless-war_style-samples.md) | `03_endless_war/assets/source/pic/style/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

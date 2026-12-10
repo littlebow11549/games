@@ -1,0 +1,26 @@
+# 《無盡之戰》交接（03_endless_war）
+
+## 現況：確認期（未開工）
+
+| 項目 | 狀態 | 位置 |
+|---|---|---|
+| 第一輪 8 題 | 已定案 | [KICKOFF.md](../../03_endless_war/KICKOFF.md) |
+| 劇情與角色 | 使用者確認整份劇本 | [STORY.md](../../03_endless_war/STORY.md) |
+| 第 31 首（隱藏首領曲） | 使用者製作中 | STORY.md 第八節 |
+| 參考畫面板 | 風格部交付，中央檢視過截圖 | `03_endless_war/assets/source/pic/reference/reference-board.md` |
+| 灰模可玩原型 | 風格部交付；中央重跑自動試玩（結果見下） | `03_endless_war/proto/` |
+| 3 張風格示意（AR-030） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_style-samples.md) |
+| 第二輪提問 | 未開始；等使用者試玩灰模、看過風格示意 | |
+| `PLAN.md` | 未寫；使用者回「開工」後才寫 | |
+
+## 灰模
+
+- 開啟：在 `03_endless_war/proto/` 執行 `python3 -m http.server`；預設分支上線後可由 Pages 開啟 `03_endless_war/proto/`。
+- 內容：起點 → 有掩體的戰鬥房（摧毀 2 座異化核心開門）→ 朱厭首領房（圓形、扇形、長條三種地面預警）→ 喚醒取得一次性召喚技。三人衛焰（火拳、爆炎衝刺）、沈霆（雷槍、連鎖閃電）、白芷（狐火、治療淨化區），合力技補血復活。
+- 自動檢查：`qa/playthrough.cjs`（真實鍵盤從起點打到副本完成）、`qa/touch.cjs`（CDP 模擬觸控 12 項）、`qa/death.cjs`（全滅與重來）。
+- 未驗證：真機觸控與手感、真機效能（SwiftShader 約 25 fps 不算數）、真人試玩難度。灰模不是副本規劃，不必通過 dungeon-check。
+
+## 已知待辦
+
+- 03 的 `tools/gate.json` 尚未建立；開工後由 ③ 建立，並把灰模三支腳本登錄到模塊 02。
+- 參考畫面板的 Steam 截圖版權屬原公司，只作內部參考。

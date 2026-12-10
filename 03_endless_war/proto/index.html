@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c1e22">
+<title>無盡之戰｜灰模原型</title>
+<link rel="stylesheet" href="css/proto.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud">
+  <div id="party">
+    <button class="pm" data-act="switch0" data-i="0"><span class="pm-badge">焰</span><span class="pm-info"><b>衛焰</b><span class="pm-hp"><i></i></span></span><kbd>1</kbd></button>
+    <button class="pm" data-act="switch1" data-i="1"><span class="pm-badge">霆</span><span class="pm-info"><b>沈霆</b><span class="pm-hp"><i></i></span></span><kbd>2</kbd></button>
+    <button class="pm" data-act="switch2" data-i="2"><span class="pm-badge">芷</span><span class="pm-info"><b>白芷</b><span class="pm-hp"><i></i></span></span><kbd>3</kbd></button>
+  </div>
+
+  <div id="objective"><span class="tag">目標</span><span id="obj-text"></span></div>
+
+  <div id="bossbar" hidden>
+    <div class="bb-name">巨獸・朱厭</div>
+    <div class="bb-bar"><i></i></div>
+  </div>
+
+  <button id="btn-help" class="corner" data-act="help" aria-label="說明與重來">?</button>
+
+  <div id="banner"><b></b><span></span></div>
+  <div id="toast"></div>
+  <div id="dmg-layer"></div>
+
+  <div id="joy-zone" aria-hidden="true">
+    <div id="joy-hint">移動</div>
+    <div id="joy-base"><div id="joy-knob"></div></div>
+  </div>
+
+  <div id="pad">
+    <button class="btn atk" data-act="attack"><b id="atk-name">普攻</b><kbd>J</kbd></button>
+    <button class="btn dodge" data-act="dodge"><b>閃避</b><kbd>Space</kbd></button>
+    <button class="btn skill" data-act="skill"><span class="cd"></span><b id="skill-name">技能</b><kbd>K</kbd></button>
+    <button class="btn swap" data-act="switch"><b>切換</b><kbd>Tab</kbd></button>
+    <button class="btn ult" data-act="ult"><span class="meter"></span><b>合力</b><kbd>L</kbd></button>
+    <button class="btn summon" data-act="summon" hidden><b>召喚</b><kbd>Q</kbd></button>
+  </div>
+
+  <button id="btn-awaken" data-act="interact" hidden><b>喚醒 朱厭</b><kbd>E</kbd></button>
+
+  <div id="overlay" hidden>
+    <div class="ov-card">
+      <h2 id="ov-title"></h2>
+      <p id="ov-body"></p>
+      <div class="ov-actions">
+        <button data-cmd="room">從本房重來</button>
+        <button data-cmd="start">從頭開始</button>
+      </div>
+      <p class="ov-hint">鍵盤：R 從本房重來</p>
+    </div>
+  </div>
+
+  <div id="help" hidden>
+    <div class="ov-card">
+      <h2>灰模原型・操作</h2>
+      <table>
+        <tr><th>移動</th><td>WASD／方向鍵；手機：左半邊拖曳</td></tr>
+        <tr><th>普攻</th><td>J（按住連打）</td></tr>
+        <tr><th>閃避</th><td>Space（無敵、可穿過子彈）</td></tr>
+        <tr><th>技能</th><td>K：衛焰 爆炎衝刺／沈霆 連鎖閃電／白芷 治療區・淨化</td></tr>
+        <tr><th>切換隊員</th><td>1／2／3 或 Tab；點左上角頭像</td></tr>
+        <tr><th>合力技</th><td>L（量表滿時）</td></tr>
+        <tr><th>喚醒／召喚</th><td>E 喚醒倒下的巨獸；Q 召喚（喚醒後可用一次）</td></tr>
+      </table>
+      <p class="ov-hint">只驗證手感與核心迴圈；灰色方塊與膠囊都是佔位，不是正式美術。</p>
+      <div class="ov-actions">
+        <button data-cmd="close">繼續</button>
+        <button data-cmd="room">從本房重來</button>
+        <button data-cmd="start">從頭開始</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate"><div>請把手機轉成橫式</div></div>
+  <div id="flash"></div>
+  <div id="proto-tag">灰模原型 v0.1</div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
