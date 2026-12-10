@@ -1,5 +1,7 @@
 # 《無盡之戰》交接（03_endless_war）
 
+2026-12-10 · 畢方徽章第三版待驗收。火羽、長喙與青色細斷環已組入繁中、英、日三款金字。手機版 PDF 維持原頁序，可搜尋人物文字。[徽章預覽](../../03_endless_war/artbook/downloads/logo-v3-preview.jpg) · [三語 PNG 與 SVG](../../03_endless_war/artbook/downloads/logo-v3.zip) · [51 頁人物冊](../../03_endless_war/artbook/downloads/characters-mobile.pdf) · [85 頁視覺冊](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)
+
 ## 現況：製作期（2026-12-10 開工）
 
 ### 12 月 10 日視覺設定 V2 · 待使用者驗收
