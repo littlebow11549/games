@@ -52,6 +52,10 @@
 | AR-028 | 勇氣超人 | 依正式地圖與實際 Boss 落點重製過場 | 已完成 | [場景與鏡頭規格](2026-12-04_brave-guy_route-cinematics.md) | `02_brave_guy/assets/source/pic/cinematics/` |
 | AR-029 | 勇氣超人 | 16 關前景遮擋與門洞 | 已接入一般入口 | [製作規格](2026-12-08_brave-guy_foreground.md) | [逐關對照](../handoffs/2026-12-08-brave-guy-foreground.md) |
 | AR-030 | 無盡之戰 | 3 張風格示意：主選單、戰鬥畫面、相柳首領戰（確認期，只鎖畫風） | 待製作 | [需求](2026-12-10_endless-war_style-samples.md) | `03_endless_war/assets/source/pic/style/` |
+| AR-031 | 無盡之戰 | 人物視覺設定集 10 張（6 位可操作角色、終極變身、白崇、嚴烈、院長司鏡） | 待製作 | [需求](2026-12-10_endless-war_character-sheets.md) | `03_endless_war/assets/source/pic/sheet/` |
+| AR-032 | 無盡之戰 | 巨獸與神祇設定集 8 張（五區首領、藏鏡者、混沌古神群、小型敵人） | 待製作 | [需求](2026-12-10_endless-war_beast-sheets.md) | `03_endless_war/assets/source/pic/sheet/` |
+| AR-033 | 無盡之戰 | 場景視覺設定集 13 張（六區主視覺與素材表、訓練所） | 待製作 | [需求](2026-12-10_endless-war_scene-concepts.md) | `03_endless_war/assets/source/pic/concept/` |
+| AR-034 | 無盡之戰 | 專輯新曲封面 3 張（青铜之钟、實惟帝江也、逆神之意） | 待製作 | [需求](2026-12-10_endless-war_new-covers.md) | `03_endless_war/assets/source/pic/reference/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

@@ -6,10 +6,15 @@
 |---|---|---|
 | 第一輪 8 題 | 已定案 | [KICKOFF.md](../../03_endless_war/KICKOFF.md) |
 | 劇情與角色 | 使用者確認整份劇本 | [STORY.md](../../03_endless_war/STORY.md) |
-| 第 31 首（隱藏首領曲） | 使用者製作中 | STORY.md 第八節 |
+| 隱藏章曲目 | 使用者新增 3 首（青铜之钟、實惟帝江也、逆神之意）；用途為中央提案 | STORY.md 第八節、KICKOFF 曲目對應 |
 | 參考畫面板 | 風格部交付，中央檢視過截圖 | `03_endless_war/assets/source/pic/reference/reference-board.md` |
 | 灰模可玩原型 | 風格部交付；中央重跑自動試玩（結果見下） | `03_endless_war/proto/` |
 | 3 張風格示意（AR-030） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_style-samples.md) |
+| 專輯封面 | 30 張存入參考資料夾，作為美術風格主要參考（參考，不是絕對） | `03_endless_war/assets/source/pic/reference/album-covers.md` |
+| 人物設定集（AR-031，10 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_character-sheets.md) |
+| 巨獸與神祇設定集（AR-032，8 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_beast-sheets.md) |
+| 場景設定集（AR-033，13 張） | 待 GPT 製作；不是關卡母圖，母圖等副本規劃通過 dungeon-check | [需求單](../art-requests/2026-12-10_endless-war_scene-concepts.md) |
+| 新曲封面（AR-034，3 張） | 待 GPT 製作 | [需求單](../art-requests/2026-12-10_endless-war_new-covers.md) |
 | 第二輪提問 | 未開始；等使用者試玩灰模、看過風格示意 | |
 | `PLAN.md` | 未寫；使用者回「開工」後才寫 | |
 
