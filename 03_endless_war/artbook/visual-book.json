@@ -72,49 +72,31 @@
   ],
   "assets": {
     "char01": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3.png",
-      "portrait_crop": [
-        48,
-        190,
-        882,
-        1441
-      ]
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png"
     },
     "char02": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v3.png",
-      "portrait_crop": [
-        48,
-        190,
-        882,
-        1441
-      ]
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v3_archive.png"
     },
     "char03": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v3.png",
-      "portrait_crop": [
-        48,
-        190,
-        882,
-        1441
-      ]
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v3_archive.png"
     },
     "char04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png"
     },
     "char05": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png"
     },
     "char06": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png"
     },
     "char07": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png"
     },
     "char08": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png"
     },
     "char09": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png"
     },
     "char10": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png"
@@ -183,7 +165,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet15_zhulong_v2.png"
     },
     "beast16": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v3.png"
     },
     "beast17": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet17_ancient-gods_v2.png"
@@ -210,7 +192,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit03_baizhi.png"
     },
     "spirit04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli_v2.png"
     },
     "spirit05": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit05_hailan.png"
@@ -225,7 +207,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit08_baichong.png"
     },
     "spirit09": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie_v2.png"
     },
     "spirit10": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit10_sijing.png"
@@ -276,7 +258,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast13_zhulong-deity.png"
     },
     "cast14": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true_v2.png"
     },
     "mainLogo": {
       "file": "03_endless_war/assets/source/pic/branding/endless_war_logo06_primary.png"

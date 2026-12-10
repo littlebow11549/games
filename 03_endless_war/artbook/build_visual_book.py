@@ -200,6 +200,7 @@ class Book:
                 quality=93 if key.startswith(("char", "cast")) else 88,
                 subsampling=0,
                 optimize=True,
+                progressive=True,
             )
             self.image_cache[k] = (data.getvalue(), image.size, None)
         data, sz, ref = self.image_cache[k]

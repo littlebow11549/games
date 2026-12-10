@@ -1,5 +1,7 @@
 # 專案交接入口
 
+2026-12-10 · 《無盡之戰》人物原畫沿用原人物頁版面。月璃至嚴烈六份設定與隱藏章帝江真身同步更新。[人物設定冊](../03_endless_war/artbook/downloads/characters-mobile.pdf) · [交付明細](handoffs/2026-12-10-endless-war.md#人物原畫與精靈)
+
 2026-12-10 · 《無盡之戰》末世都市出擊套稿。三人小隊、五張介面、都市敵群、巨靈／神焰與朱厭決戰已編入設定冊。[24 頁都市出擊](../03_endless_war/artbook/downloads/urban-sortie-review.pdf) · [完整設定冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf) · [製作交接](handoffs/2026-12-10-endless-war.md#末世都市出擊整套審稿)
 
 2026-12-10 · 《無盡之戰》AR-044 依少年漫畫化需求分批製作，都市、介面及巨靈畢方舊順序工作稿另行標記。[本次交付紀錄](art-requests/2026-12-10_endless-war_art-revisions.md#交付紀錄)
