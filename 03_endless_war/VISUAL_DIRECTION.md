@@ -50,6 +50,7 @@
 |---|---|---|
 | 遊戲標誌：金字置中版（畢方紋章沿用第五版，三語標準字置於胸羽中央） | `assets/source/pic/branding/endless_war_logo06_primary.png` | 2026-12-10（GPT 交接紀錄） |
 | 人物：衛焰 v2（含 storyboard01 覺醒演出、loading01）、沈霆、白芷、月璃、海瀾、石破、嚴烈（sheet01～06、09 的 v2） | `assets/source/pic/sheet/`、`concept/endless_war_storyboard01_*`、`branding/endless_war_loading01_weiyan.png` | 2026-12-10 |
+| 人物：院長司鏡 sheet10_sijing_v2（使用者 2026-12-10：「司鏡不用改。這個是我認可過後的」）。頁面寫了「司鏡＝帝江」，屬於劇透，只能內部使用；遊戲內和對外一律用無字原畫 | `assets/source/pic/sheet/` |
 | 巨獸：朱厭、相柳、夔、狍鴞、燭龍、古神群（sheet11～15、17 的 v2）、古神與燭龍神相（cast09～13） | `assets/source/pic/sheet/` | 2026-12-10 |
 | 場景：深海、雷暴（05 用 v3）、大地、崑崙晝夜與素材表、訓練所（concept03～11、13） | `assets/source/pic/concept/` | 2026-12-10 |
 | 封面：cover33（同時是鏡淵古鐘的基準）、cover34（同時是帝江的造型基準） | `assets/source/pic/reference/` | 2026-12-10 |
