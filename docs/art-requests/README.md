@@ -19,7 +19,7 @@
 
 ## 需求清單
 
-《無盡之戰》從設定冊核對五張需求單。AR-030 另附第 33 頁的繁中、英文與日文暫譯主標誌。AR-031 收錄 24 份人物檔案的獨立設定冊與可編輯文字。各單的「V2 修訂稿」列有當版圖檔，V1 交付紀錄留於其後。[85 頁視覺設定冊](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [全角色人物設定冊 PDF](../../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
+《無盡之戰》從設定冊核對五張需求單。AR-030 另附第 33 頁的繁中、英文與日文暫譯主標誌。AR-031 收錄 24 份人物檔案的獨立設定冊與可編輯文字。各單的「V2 修訂稿」列有當版圖檔，V1 交付紀錄留於其後。[完整視覺設定冊](../../03_endless_war/artbook/endless_war_visual_setting_book_v2.pdf) · [全角色人物設定冊 PDF](../../03_endless_war/artbook/endless_war_character_dossiers_v2.pdf) · [可編輯人物設定 Markdown](../../03_endless_war/artbook/endless_war_character_dossiers_v2.md) · [V2 檔案與校驗清單](../../03_endless_war/assets/records/endless_war_art_delivery_v2_2026-12-10.csv)
 
 手繪地圖需求（AR-003～AR-018）共用 [painted-map-common.md](painted-map-common.md)，先讀它。各需求單彼此獨立，可以平行製作、任意順序交付。
 
@@ -67,8 +67,8 @@
 | AR-040 | 無盡之戰 | 介面量產（技能圖示、精靈祝福卡、世界地圖、HUD 零件、巨獸決戰 HUD 等） | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_ui-production.md) | `03_endless_war/assets/source/pic/ui/`、`icons/` |
 | AR-041 | 無盡之戰 | 靈相與特效貼圖 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
 | AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
-| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 暫停（等 AR-044 第一批驗收） | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
-| AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 第一批已交；字型退回重做（字卡、擬聲字），其餘待驗收 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
+| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 都市首場及共用轉場交付待複審；其餘五場待製作 | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
+| AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 首批、都市出擊套稿與人物修訂待複審；其餘第二批待製作 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

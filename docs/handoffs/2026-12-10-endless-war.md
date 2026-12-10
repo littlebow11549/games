@@ -145,3 +145,40 @@ AR-030 至 AR-034 共 37 張審稿 PNG 已按需求單歸檔。上表連到五�
 依 8d2c672 調整製作順序。少年漫畫樣張用黑色輪廓、高對比硬陰影，主角群以 15～17 歲的年齡感繪製。實際交付圖、尺寸及校驗紀錄見 [AR-044 交付紀錄](../art-requests/2026-12-10_endless-war_art-revisions.md#交付紀錄)。
 
 改單前已畫的末世都市 concept01 v3、青銅派遣與載入 ui01／04 v2（含六件元件），以及巨靈畢方無字單視角原畫，均以工作稿保留。畢方仍缺三視圖、52° 俯視與完整動作。後續第二批和其他需求等畫法驗收；現行設定冊 PDF 及遊戲原型沿用上次版本。
+
+### 末世都市出擊整套審稿
+
+使用者要求總監離線期間繼續產出一套。以破曉三人第一次出擊為共通場景，讓總監能從角色身形、介面上的小尺寸頭像一路對照到城市尺度的朱厭決戰。
+
+| 交付 | 內容 |
+|---|---|
+| [24 頁出擊短冊](../../03_endless_war/artbook/downloads/urban-sortie-review.pdf) | 四章依序為破曉小隊、都市出擊、戰鬥與操作、巨獸決戰。 |
+| [完整視覺設定冊](../../03_endless_war/artbook/downloads/artbook-mobile.pdf) | 116 頁，94 份插圖。都市套稿排入原有章節，保留司鏡與關卡介紹預留頁。 |
+| [人物冊](../../03_endless_war/artbook/downloads/characters-mobile.pdf) | 51 頁，24 份人物設定。更新衛焰、沈霆、白芷的角色頁與三視圖。 |
+| [介面母件索引](../../03_endless_war/assets/source/pic/ui/endless_war_ar044_manga/components.json) | 五張畫面與元件、伸縮邊界、錨點及動態狀態供串接。 |
+| [資產校驗表](../../03_endless_war/assets/records/endless_war_urban_sortie_delivery.csv) | 逐檔尺寸、格式與 SHA-256，含原生圖包及 PDF。 |
+
+[AR-044](../art-requests/2026-12-10_endless-war_art-revisions.md#末世都市出擊套稿) 記錄人物、場景、介面及變身；[AR-043](../art-requests/2026-12-10_endless-war_kaiju-battle.md#交付紀錄) 記錄首場巨獸決戰與轉場。以首場作為範圍是本輪製作安排。個別巨獸高度先作尺度提案，模型接入後仍須量測。五張介面皆為靜態設計稿，血量與冷卻用於示意。3D 模型、真機測試與其他區域仍待製作與驗收。
+
+已將完整 116 頁與人物 51 頁逐頁轉圖，比對手機版文字、書籤、導覽連結與渲染畫面。短冊 24 頁逐頁檢查圖文。交付清單核對 68 份檔案，含可獨立下載的設定冊與原畫包。
+
+### 人物原畫與精靈
+
+依 AR-044 換入六張人物原畫及帝江真身，衛焰、沈霆、白芷的既有少年漫畫原畫也換回原三欄。三視圖、精靈與人物說明採使用者所選衛焰舊版的欄位。帝江巨獸頁同步收錄同款真身，院長司鏡沿用認可版。人物冊共 51 頁，完整設定冊共 116 頁，手機版提供相同頁碼與書籤。審稿入口見[人物修訂需求與交付](../art-requests/2026-12-10_endless-war_art-revisions.md#人物原畫三視圖與精靈)，[逐人核對表](../../03_endless_war/assets/records/endless_war_character_review.csv)可查原畫、角色對應的山海靈體與收錄頁。此批為圖稿與設定冊交付，等候總監複審。
+
+衛焰、沈霆、白芷三人的書版從既有無字原畫重組，[三欄組版包](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01-03_archive_layout.zip)記錄原畫位置。其餘六人見[原生人物稿與組版](../../03_endless_war/assets/source/pic/sheet/endless_war_ar044_characters04-09_v3_native.zip)，帝江見[真身與首領共用原畫](../../03_endless_war/assets/source/pic/sheet/endless_war_dijiang_cast14_sheet16_native.zip)。都市出擊短冊的三位起始隊員也使用同一書版。
+
+人物冊保留 3000×2000 原圖逐像素無損嵌入，完整檔約 86.5 MB，建置體積上限與視覺冊一致（95 MB）。視覺冊用漸進式 JPEG 儲存插畫，沿用印刷稿既有品質設定。
+
+兩本完整 PDF 各頁與上一版比對，人物冊只改動 13 頁，視覺冊只改動 23 頁，兩冊的司鏡人身頁及書籤完全相同。手機版另核對逐頁渲染、全文與連結。完整視覺設定冊第 4 頁、人物冊第 5 頁可對照使用者指定的衛焰版面。
+
+### 本輪指示對照
+
+交付基準為分支 `claude/fervent-ride-4h0vjm` 的 [f36a3ee](https://github.com/littlebow11549/games/commit/f36a3ee5aad33096df4ace95ca940973c7eda223)。以下對照 2026-12-10 使用者在本次對話的決定與[總監修訂單 AR-044](../art-requests/2026-12-10_endless-war_art-revisions.md)。版面已由使用者定案，本批修訂原畫已入冊，待總監複審。
+
+| 項目 | 使用者指示 | 總監意見 | 接手時採用的版本 |
+|---|---|---|---|
+| 人物頁與精靈大小 | 「人物設定這樣排版就很好了不用再改」「換回去」，以使用者貼的衛焰頁為準；精靈沿用原本大小。 | AR-044 要求保留版面、功能與角色核心造型，替換點名的原畫。 | 左欄立繪與簡介，中欄三視圖、表情與能力，右欄精靈、裝備與配色。衛焰書版為 [sheet01 v3 archive](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png)，見人物冊第 5 頁。 |
+| 人物畫法與精靈歸屬 | 「美術可以照總監說的改」；每人要有三視圖，超能者標明對應的山海異獸小精靈。 | AR-044 點名主角群年齡感、成人神情及個別異獸特徵。 | 新版少年漫畫原畫放回原欄位。各角色、精靈、頁碼及原圖版本見[逐人核對表](../../03_endless_war/assets/records/endless_war_character_review.csv)。 |
+| 司鏡與帝江 | 「司鏡不用改。我來跟claude說」。 | AR-044 已取消院長人身修改；退回重做的兩張是隱藏章帝江真身與巨獸圖。 | 院長使用 `sheet10_sijing_v2`。真身使用 `cast14_dijiang-true_v2` 與 `sheet16_cangjingzhe_v3`。兩個身分分開審。 |
+| 月璃的燭龍眼神 | 使用者指出上一稿看起來「脫窗」。 | AR-044 要求人面、直目。 | 製作時用自然人形眼眶、金色豎瞳與一致視線來表現直目。[本次入冊精靈稿](../../03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli_v2.png)待複審。若要變更眼形，請並列此稿與新提案供使用者確認。 |

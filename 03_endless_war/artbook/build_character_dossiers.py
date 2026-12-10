@@ -264,8 +264,8 @@ class Dossiers(Book):
                         != hashlib.sha256(original.tobytes()).digest()
                     ):
                         raise ValueError(f"The embedded plate differs from {p['id']}")
-        if output.stat().st_size >= 85_000_000:
-            raise ValueError("PDF exceeds 85 MB.")
+        if output.stat().st_size >= 95_000_000:
+            raise ValueError("PDF exceeds 95 MB.")
 
 
 def main():

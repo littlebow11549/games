@@ -7,13 +7,13 @@
     "drive": "他要證明化成巨獸的人還聽得見同伴。當沈霆失控，這個信念迫使他迎向摯友的雷槍，設法把他喚回。",
     "ties": "沈霆是他最好的朋友，也是從小較勁的對手。他暗戀白芷，親耳聽見兩人表白之後，得學著面對他們的選擇。",
     "arc": "沈霆墜入深淵後，衛焰的火焰開始獸化。月璃讓他冷靜下來，他才得以和曾經責怪他的白芷再度並肩，把沈霆接回來。",
-    "visual": "黑髮帶橙色挑染，象牙白運動外套露出橙色帽裡。頸上的共鳴耳機、斜跨胸前的黑帶與橘色機能包形成鮮明輪廓。",
-    "spirit": "畢方平時是肩旁一簇朝前收尖的琥珀火靈。衛焰碰觸耳罩時，羽形尾焰與導流腕環同步，沿出拳方向拉長。",
+    "visual": "黑髮、象牙白連帽外套、橙色耳罩與肩包構成衛焰的剪影。肩帶扣具、右腕環和護符各留一道雲雷紋。",
+    "spirit": "肩旁的畢方是掌心大小的火鶴，白喙、單足，橙金火羽的內側透出青紋。衛焰碰觸耳罩時，翼光沿出拳方向拉長。",
     "performance": "演出提案：撞見白芷和沈霆時，讓他把想招呼兩人的手停在耳罩上；再次並肩出戰時，那隻手先拉住摯友。",
     "group": "主要角色與形態",
     "role": "主角・火系近戰",
     "spirit_name": "畢方",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v2.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png",
     "related_profile": "char07"
   },
   {
@@ -24,13 +24,13 @@
     "drive": "他想保住白芷與小隊，卻把失控的風險獨自扛住。白芷遇襲的那一刻，他對力量的控制和對她的保護發生衝突。",
     "ties": "衛焰是他信得過的對手，也是最後必須與他交手的摯友。他與白芷彼此相愛，直到雷暴浮城才說出心意。",
     "arc": "白芷重傷後，他化為夔；認出她的瞬間，他改用獸身擋下嚴烈的砲擊。終章白芷與月璃從獸核喚回了他。",
-    "visual": "短銀髮襯深靛色戰衣，後方兩片分叉衣襬隨轉身展開。肩部環形共振器亮起紫光，與手中的雙尖雷槍相呼應。",
-    "spirit": "夔的靈相由紫電勾出低頭牛形，無角，腹下只有一隻分瓣蹄。雷槍蓄勢時，肩環與單足獸影的電弧一同收緊。",
+    "visual": "短銀髮襯深靛色戰衣，轉身時分叉衣襬展開。雷槍的電弧有藍白核心和藍紫外緣，從肩環一路連到槍尖。",
+    "spirit": "夔的靈相是一隻無角的雷牛，腹下只有一隻分瓣蹄。雷槍蓄勢時，肩環與單足獸影的電弧一同收緊。",
     "performance": "演出提案：先讓他用慣用手遮住失控的手臂。擋砲前把雷獸姿勢從向前衝撞改成橫身護人，觀眾就能認出沈霆。",
     "group": "主要角色與形態",
     "role": "起始隊員・雷系控場",
     "spirit_name": "夔",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v2.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v3_archive.png"
   },
   {
     "id": "char03",
@@ -46,7 +46,7 @@
     "group": "主要角色與形態",
     "role": "起始隊員・淨化與治療",
     "spirit_name": "九尾狐",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v2.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v3_archive.png"
   },
   {
     "id": "char04",
@@ -57,12 +57,12 @@
     "ties": "她曾在衛焰獸化時安定他的火焰，又與白芷共同喚回沈霆。終章隊友把力量交到她手上，一起承擔原由她獨自付出的犧牲。",
     "arc": "第一次喚醒朱厭以後，她逐漸遺忘，終章連衛焰的名字都難以記起。藏鏡者被擊敗後，那些被他收走的記憶才重新回來。",
     "visual": "金髮、分屬晝夜的白金與夜藍服飾，背後帶雙色光環。花瓣髮飾隨記憶凋落，是近景中可跟隨劇情變化的細節。",
-    "spirit": "燭龍・晝夜以朱紅焰帶盤成蛇形，金色光點掠過暗夜側。月璃撐起光盾或夜幕時，明暗兩側各自沿護罩邊緣流動。",
+    "spirit": "燭龍・晝夜盤成朱紅蛇形，人形眼眶中是一對金色豎瞳。月璃撐起光盾或夜幕時，日光與月影各自沿護罩邊緣流動。",
     "performance": "演出提案：每次施術後讓她習慣性地看向剛救回的人。初次能立刻叫出名字，後來目光仍親近，開口前的停頓卻變長。",
     "group": "主要角色與形態",
     "role": "聖女・防護支援",
     "spirit_name": "燭龍",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v2.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png"
   },
   {
     "id": "char05",
@@ -78,7 +78,7 @@
     "group": "主要角色與形態",
     "role": "漁村倖存者・水系機動",
     "spirit_name": "文鰩魚",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v2.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png"
   },
   {
     "id": "char06",
@@ -94,7 +94,7 @@
     "group": "主要角色與形態",
     "role": "獵獸部隊前隊員・岩系守護",
     "spirit_name": "旋龜",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v2.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png"
   },
   {
     "id": "char07",
@@ -110,7 +110,7 @@
     "group": "主要角色與形態",
     "role": "衛焰的最終覺醒形態",
     "spirit_name": "畢方・神焰",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v2.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png",
     "related_profile": "char01"
   },
   {
@@ -127,7 +127,7 @@
     "group": "主要角色與形態",
     "role": "聯邦科學家・白芷之父",
     "spirit_name": "燭龍・融合",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v2.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png",
     "related_profile": "cast13"
   },
   {
@@ -139,12 +139,12 @@
     "ties": "吞噬家人的巨獸正是失控的親弟弟，嚴烈直到被喚醒才想起真相。他手上的另一枚獸核屬於為白芷擋砲的沈霆。",
     "arc": "地心熔爐裡，他在獸化後被喚醒，崩潰之中交出沈霆的獸核。結局弟弟未能變回人，嚴烈帶著悔意守護弟弟的獸魂。",
     "visual": "銀白短髮配深色獵獸裝甲，肩章與腰側回收艙顯示指揮官身分。獸核侵入身體後，軍徽和破碎護甲仍留在異化的外形上。",
-    "spirit": "狍鴞靈相以紫焰勾出向前伸展的人爪，對應嚴烈吞核後的異化。裝甲上的核心接連發亮時，焰爪才從他的手影裡伸出。",
+    "spirit": "嚴烈吞核後顯現狍鴞。掌中靈相保留羊身、人面與腋下目。牠抬起前肢時，腋下的眼睛先亮起，紫焰才沿嚴烈的手影伸出。",
     "performance": "演出提案：下令回收獸核時握拳指向目標；認出弟弟後，同一隻手張開，把沈霆的獸核交回，讓動作替他的轉變作證。",
     "group": "主要角色與形態",
     "role": "獵獸部隊指揮官",
     "spirit_name": "狍鴞",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v2.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png",
     "related_profile": "cast01"
   },
   {
@@ -382,13 +382,13 @@
     "drive": "他要倒轉時間，回到被逐出神界以前。每輪誘使人類引發裂變，等人、獸、神歸一，再吞下秩序把世界倒回。",
     "ties": "他養大衛焰與沈霆，誘導白崇重建無限動力，也收走月璃施展奇蹟時失去的記憶。鏡淵揭露了這些關係的另一面。",
     "arc": "他在鏡淵複製小隊招式、倒轉戰場，最後敗給神焰・畢方。消散前，他看見人們在每一輪重新相愛，吞下的記憶也回到眾人身上。",
-    "visual": "丹紅囊身如透光的絲，四翼上白下赤，腹下六足。無臉處嵌著一面細銀框圓鏡，照出衛焰。鏡邊的冷光與院長眼鏡相同。",
+    "visual": "丹火透出赤色囊身，四片火翼圍住無面的冷鏡，腹下六足在青銅編鐘之間移動。鏡面映出面前的人，呼應院長眼鏡曾反射的冷光。",
     "spirit": "視覺提案將他自己的神力縮成掌中的鏡面火靈，仍有四翼六足。微型鏡面先映來者，和司鏡真身共用一個身分。",
     "performance": "可讓六足沿編鐘的節拍起舞。鏡面先倒映衛焰抬手，下一拍帝江才複製動作。倒轉時，剛響過的鐘聲反向掠回。",
     "group": "古神與真身",
     "role": "鏡淵・遭放逐的叛神",
     "spirit_name": "帝江・四翼六足的鏡面靈體",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true_v2.png",
     "related_profile": "char10"
   }
 ]

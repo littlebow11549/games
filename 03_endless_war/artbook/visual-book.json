@@ -1,8 +1,8 @@
 {
   "title": "無盡之戰",
   "subtitle": "遊戲視覺設定冊",
-  "edition": "第二版・介面與載入增訂",
-  "version": "2.2",
+  "edition": "第二版・末世都市出擊增訂",
+  "version": "2.3",
   "date": "2026.12.10",
   "sources": [
     "03_endless_war/KICKOFF.md",
@@ -14,7 +14,9 @@
     "docs/art-requests/2026-12-10_endless-war_new-covers.md",
     "docs/art-requests/2026-12-10_endless-war_spirit-expansion.md",
     "docs/art-requests/2026-12-10_endless-war_interface.md",
-    "docs/art-requests/2026-12-10_endless-war_loading.md"
+    "docs/art-requests/2026-12-10_endless-war_loading.md",
+    "docs/art-requests/2026-12-10_endless-war_art-revisions.md",
+    "docs/art-requests/2026-12-10_endless-war_kaiju-battle.md"
   ],
   "sections": [
     {
@@ -35,7 +37,7 @@
     {
       "id": "play",
       "title": "主標、選單與戰鬥",
-      "summary": "畢方識別、出擊選單、載入與實際戰鬥介面"
+      "summary": "畢方主標、五張介面母圖與漫畫演出"
     },
     {
       "id": "places",
@@ -45,7 +47,7 @@
     {
       "id": "beasts",
       "title": "巨獸與神祇",
-      "summary": "失控首領、混沌古神與敵方單位"
+      "summary": "巨獸、神焰變身、尺度與都市決戰"
     },
     {
       "id": "music",
@@ -70,49 +72,49 @@
   ],
   "assets": {
     "char01": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png"
     },
     "char02": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet02_shenting_v3_archive.png"
     },
     "char03": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v3_archive.png"
     },
     "char04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png"
     },
     "char05": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png"
     },
     "char06": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png"
     },
     "char07": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png"
     },
     "char08": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png"
     },
     "char09": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png"
     },
     "char10": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png"
     },
     "style01": {
-      "file": "03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v2.png"
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v3.png"
     },
     "style02": {
-      "file": "03_endless_war/assets/source/pic/style/endless_war_style02_combat_v2.png"
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style02_combat_v4.png"
     },
     "style03": {
       "file": "03_endless_war/assets/source/pic/style/endless_war_style03_boss-xiangliu_v2.png"
     },
     "scene01": {
-      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v2.png"
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v3.png"
     },
     "scene02": {
-      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept02_city-kit_v2.png"
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_concept02_city-kit_v3.png"
     },
     "scene03": {
       "file": "03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea_v2.png"
@@ -163,13 +165,13 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet15_zhulong_v2.png"
     },
     "beast16": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet16_cangjingzhe_v3.png"
     },
     "beast17": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet17_ancient-gods_v2.png"
     },
     "beast18": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies_v2.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies_v3.png"
     },
     "cover33": {
       "file": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png"
@@ -181,7 +183,7 @@
       "file": "03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png"
     },
     "spirit01": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit01_weiyan.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit01_weiyan_v2.png"
     },
     "spirit02": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit02_shenting.png"
@@ -190,7 +192,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit03_baizhi.png"
     },
     "spirit04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit04_yueli_v2.png"
     },
     "spirit05": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit05_hailan.png"
@@ -205,7 +207,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit08_baichong.png"
     },
     "spirit09": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit09_yanlie_v2.png"
     },
     "spirit10": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit10_sijing.png"
@@ -256,7 +258,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast13_zhulong-deity.png"
     },
     "cast14": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast14_dijiang-true_v2.png"
     },
     "mainLogo": {
       "file": "03_endless_war/assets/source/pic/branding/endless_war_logo06_primary.png"
@@ -265,19 +267,43 @@
       "file": "03_endless_war/assets/source/pic/branding/endless_war_logo06_application.png"
     },
     "ui04_loading": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui04_loading.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui04_loading_v3.png"
     },
     "ui01_dispatch": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui01_dispatch.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui01_dispatch_v3.png"
     },
     "ui02_hud-portrait": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui02_hud-portrait.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui02_hud-portrait_v2.png"
     },
     "ui03_hud-landscape": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui03_hud-landscape.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui03_hud-landscape_v2.png"
     },
     "ui05_controls": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui05_controls.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui05_controls_v2.png"
+    },
+    "manga": {
+      "file": "03_endless_war/assets/source/pic/style/endless_war_style04_manga-fx_v2.png"
+    },
+    "giant": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet19_giant-bifang.png"
+    },
+    "divine": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet20_divine-bifang.png"
+    },
+    "scale": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet21_scale-chart.png"
+    },
+    "citykaiju": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city.png"
+    },
+    "cityarena": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city-kit.png"
+    },
+    "cityposes": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_city-poses.png"
+    },
+    "citytransition": {
+      "file": "03_endless_war/assets/source/pic/cinematics/endless_war_kaiju01_city-transition.png"
     }
   },
   "pages": [
@@ -302,7 +328,7 @@
         [
           "衛焰",
           "火拳與衝刺",
-          "#E8552C"
+          "#E88826"
         ],
         [
           "沈霆",
@@ -316,14 +342,14 @@
         ]
       ],
       "note": "近未來裝備沿用人的身形，靈獸以剪影表明血脈。古銅刻紋與發光管線貫穿城市和巨獸，將兩種力量的共同起源留在畫面裡。",
-      "edition_note": "全套視覺依新版衛焰與司鏡重製，從人物、靈體與覺醒分鏡延伸到主標、遊戲畫面、區域、巨獸和專輯封面。"
+      "edition_note": "本次沿著三名起始隊員的出擊路線增訂。衛焰在城市尺度的決戰中與畢方融為一體，火核裡的身影仍然清醒。"
     },
     {
       "kind": "plate",
       "title": "衛焰",
       "section": "people",
       "asset": "char01",
-      "caption": "黑髮、白橙連帽外套、橘色耳機和斜背包構成衛焰的日常輪廓。畢方靠近他的火焰，將神獸血脈藏進少年的街頭裝束。"
+      "caption": "衛焰碰觸頸上的耳罩時，畢方會靠向他的掌心。肩帶扣具、腕環和護符上的雲雷紋，將這名街頭少年的裝備與青銅血脈連在一起。"
     },
     {
       "kind": "storyboard",
@@ -364,7 +390,7 @@
       "title": "沈霆",
       "section": "people",
       "asset": "char02",
-      "caption": "銀髮、深色長衣和雷槍構成三個輪廓層次。藍紫電弧把中距離突刺的方向延伸到槍尖之外。"
+      "caption": "沈霆轉身時，分叉長衣在雷槍後方展開。槍尖先亮起藍白電光，藍紫外緣隨突刺拉長；單足的夔與肩環一同蓄勢。"
     },
     {
       "kind": "plate",
@@ -813,7 +839,7 @@
       "title": "主選單",
       "section": "play",
       "asset": "style01",
-      "caption": "磁浮斷橋從小隊腳下延伸到朱厭所在的遠景。火拳、雷槍和青白狐火先標出三位成員，冷色都市退到第二層。",
+      "caption": "白首朱厭攀住高架道，反應爐塔留在牠身後。衛焰的橙色肩包、沈霆的雷槍與白芷的狐火，讓三名隊員在巨獸腳下仍清楚可辨。",
       "eyebrow": "直式主視覺",
       "note": "選單、對話和過場以直式呈現。圖中保留完整美術，介面由程式疊加。"
     },
@@ -840,9 +866,9 @@
       "section": "play",
       "asset": "ui04_loading",
       "eyebrow": "AR-038 ／ 進入末世都市",
-      "caption": "衛焰伸手接住畢方，背景的天空替置中金字 Logo 留出空間。下方進度條隨插畫、隊員頭像、操作圖示與場景程式就緒而更新。",
-      "note": "畫面顯示七項資源就緒。最後一項完成便開啟出擊選單，載入失敗可按「重新載入」。",
-      "source": "可玩原型實際畫面"
+      "caption": "金字置中的畢方紋章位於上方。青銅管殼包住獨立能量芯，管口的位置固定，能從光帶長度看出載入進度。",
+      "note": "Logo、插畫與進度組件可以分開配置。",
+      "source": "介面設計母圖・審稿版"
     },
     {
       "kind": "portrait",
@@ -850,9 +876,9 @@
       "section": "play",
       "asset": "ui01_dispatch",
       "eyebrow": "AR-037 ／ 作戰區域 01-01",
-      "caption": "主視覺沿用都市巨獸與破曉小隊。玩家從下方讀到當前任務、三名隊員與各自精靈，按「開始行動」進入可玩原型。",
-      "note": "衛焰搭配畢方、沈霆搭配夔、白芷搭配九尾狐。",
-      "source": "可玩原型實際畫面"
+      "caption": "下方列出任務與三人編成，出擊鍵以青銅框和玉璧收尾。白首朱厭與反應爐塔交代這次行動的位置。",
+      "note": "衛焰配畢方、沈霆配夔、白芷配九尾狐。",
+      "source": "介面設計母圖・審稿版"
     },
     {
       "kind": "portrait",
@@ -860,9 +886,9 @@
       "section": "play",
       "asset": "ui02_hud-portrait",
       "eyebrow": "AR-037 ／ 觸控操作",
-      "caption": "上方並列隊員頭像和血量。左下拖曳移動，右下操作普攻、閃避與技能。切換到沈霆會換成雷電圖示與招式名稱，施放後技能鍵顯示冷卻。",
-      "note": "本頁及橫式頁擷取自可玩灰模。人物與場地在此階段用於測試操作與遮擋。",
-      "source": "可玩原型實際畫面"
+      "caption": "直式介面將隊況收在上方，移動與技能分置左右手。畫面中央保留給敵我輪廓與斜紋攻擊預警。",
+      "note": "觸控版以圖示提示操作。",
+      "source": "介面設計母圖・審稿版"
     },
     {
       "kind": "landscape",
@@ -870,9 +896,9 @@
       "section": "play",
       "asset": "ui03_hud-landscape",
       "eyebrow": "AR-037 ／ 橫向配置",
-      "caption": "旋轉至橫式後，隊員移到左上直列，操作按鈕留在右下。選取白芷後，技能鍵會顯示治療圖示。當前血量、任務進度與冷卻會保留。",
+      "caption": "橫式把隊伍資訊收在左側，右下留給技能與閃避。掩體和紅色斜紋扇面仍在視線中央。",
       "note": "",
-      "source": "可玩原型實際畫面"
+      "source": "介面設計母圖・審稿版"
     },
     {
       "kind": "portrait",
@@ -880,9 +906,18 @@
       "section": "play",
       "asset": "ui05_controls",
       "eyebrow": "AR-037 ／ 戰鬥選單",
-      "caption": "點右上暫停鍵可查看鍵盤和觸控操作。在面板下方選擇繼續、從本房重來或從頭開始；手持裝置以直式閱讀。",
-      "note": "合力技需集滿量表；召喚則在喚醒巨獸後開放。",
-      "source": "可玩原型實際畫面"
+      "caption": "暫停時，操作說明集中在同一面青銅面板。玩家可以查看觸控方式，再選擇繼續戰鬥或重新開始。",
+      "note": "",
+      "source": "介面設計母圖・審稿版"
+    },
+    {
+      "kind": "plate",
+      "asset": "manga",
+      "title": "漫畫戰鬥演出",
+      "caption": "同一記火拳先以彩色演出命中，再以單幀黑白反轉加重力道。喊招特寫與擬聲字靠畫面邊緣，紅色預警留在交戰區。",
+      "section": "play",
+      "eyebrow": "漫畫演出",
+      "source": "漫畫演出・審稿版"
     },
     {
       "kind": "landscape",
@@ -898,7 +933,7 @@
       "title": "末世都市・模組",
       "section": "places",
       "asset": "scene02",
-      "caption": "完整與斷裂的月台放在一起，能看清爪痕穿過路面的方向。候車亭、玻璃護欄和街燈做成獨立物件，把未來街區拆成可重組的材料。",
+      "caption": "同一段高架道從完整、開裂，演進到橋面斷落。下排的三道爪痕、避難棚暖燈和反應爐塔，讓場景組裝時仍留有居民與朱厭的痕跡。",
       "eyebrow": "材質與模組",
       "source": "區域視覺設定"
     },
@@ -1062,8 +1097,71 @@
       "title": "小型巨獸與獵獸部隊",
       "section": "beasts",
       "asset": "beast18",
-      "caption": "以衝撞、遠程、群聚、自爆、飛行和重甲的輪廓區分小型敵人。兩種獵獸部隊單位則留下清楚的人形與機甲結構。",
+      "caption": "從衝撞獸到飛行獸，各以輪廓預告行動。異化結晶呈丹紅，鏽綠青銅嵌在護甲上；腰牌、殘布與身分證件透露牠們曾經是人。",
       "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "asset": "giant",
+      "title": "巨靈畢方",
+      "caption": "衛焰融進胸口火核，單足的火鶴以跳躍接滑翔。看胸核中的人影與眼部反應，可以分辨他能否控制巨靈。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "plate",
+      "asset": "divine",
+      "title": "神焰・畢方",
+      "caption": "古神授予的青銅金紋與神將甲改變了翼根和胸甲的輪廓。白喙、單足與火核把神焰形態連回衛焰。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "plate",
+      "asset": "scale",
+      "title": "巨獸雙尺度",
+      "caption": "同一隻首領在副本房間與都市決戰有兩種尺度。下排以人為基準，上排以建築為參照，供場景與角色放在同一鏡頭內比對。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "portrait",
+      "asset": "citytransition",
+      "title": "從副本到都市決戰",
+      "caption": "房內首領恢復原尺度。衛焰按住耳罩、與火核同步，視角從人身拉到整座城市。",
+      "section": "beasts",
+      "eyebrow": "六格轉場",
+      "source": "六格轉場・審稿版"
+    },
+    {
+      "kind": "landscape",
+      "asset": "citykaiju",
+      "title": "巨靈畢方對朱厭",
+      "caption": "反應爐塔位於兩獸之間。前景的道路和車輛交代尺度，白首朱厭與展翼畢方各有一塊完整剪影。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "landscape",
+      "asset": "cityarena",
+      "title": "反應爐街區・決戰場地",
+      "caption": "高架、站棚和街廓把巨獸的移動路徑圍成一圈；並排的完整、半毀與倒塌狀態供場景製作比對。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "landscape",
+      "asset": "cityposes",
+      "title": "朱厭決戰・交鋒姿勢",
+      "caption": "從近身相持、擊退到大招對撞，三格比較巨獸重心與翼勢的變化。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
     },
     {
       "kind": "portrait",
