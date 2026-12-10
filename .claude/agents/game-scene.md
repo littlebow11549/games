@@ -21,7 +21,11 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 
 ## 做法
 1. 照 §3.2 本模塊的 skill 順序讀 skill，依任務單製作。
-2. **先做副本規劃，再發母圖需求單。** 依鐵則第 19 條和 `PLAN.md` 選定的副本規模，以 `level-design` 的鑰匙與門、防卡死做法，參考 `.claude/skills/game-workflow/templates/dungeon-example.json`，為每關寫 `levels/<關卡>.dungeon.json`：沙盒房間、走廊、目標鎖住的出口、回環、岔路、支線房、捷徑。執行 `node tools/gate/dungeon-check.mjs NN_game/levels --svg <暫存區>` 直到 PASS；房間尺寸用遊戲世界單位，對照灰模實際步行距離。PASS 後才寫母圖需求單，附平面圖與房間清單。
+2. **先好好設計關卡，再發母圖需求單。** 依鐵則第 19 條，水準以 Hollowcore 為準；使用者給的樓層圖和 `templates/dungeon-example.json` 只是深度與格式的範例，不照抄。
+   - 先排全作的關卡表：每關的位置、目標、結構類型，確認相鄰兩關的結構不同、目標有變化、難度逐步上升。
+   - 每關先寫設計說明（位置、地點與主題、目標、結構、引導、招牌時刻、節奏），再依 `level-design` 的節奏、教學、鑰匙與門、引導做法排房間。每間房要有用途；沙盒房寫敵人組合、掩體、高低差和出入口；房間尺寸用遊戲世界單位，對照灰模的實際步行距離。
+   - 寫成 `levels/<關卡>.dungeon.json`，執行 `node tools/gate/dungeon-check.mjs NN_game/levels --svg <暫存區>`（也會檢查跨關換皮與相鄰結構重複）直到 PASS。
+   - 把全部關卡的平面圖和設計說明交回中央審核；中央與 `game-qa` 通過後，才寫母圖需求單，附上平面圖、設計說明和房間清單。
 3. 地圖搭好後，逐房對照 dungeon.json：房間、門、連線、單向落點都要在遊戲裡實際可走，附俯視圖與逐房截圖。
 4. 每完成一段就自檢，未過先修再測；最多三輪，仍未過就照實回報 FAIL 與原因。
 5. 新增的自動檢查登錄到 `NN_game/tools/gate.json` 的模塊 05，副本檢查也登錄在此：`node tools/gate/dungeon-check.mjs NN_game/levels`。
@@ -35,7 +39,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 - 需要付費或儲值時，向中央申請，寫明用途、數量、單價、估算總額和替代做法；使用者同意前不使用付費額度。
 
 ## 自檢
-副本深度檢查 PASS、遊戲內房間與連線和 dungeon.json 一致、可走路線與出口、門洞與遮擋、接縫、模型規格；按實際鏡頭對照母圖截圖。
+副本深度與跨關檢查 PASS、設計說明七件事寫齊、遊戲內房間與連線和 dungeon.json 一致、可走路線與出口、門洞與遮擋、接縫、模型規格；按實際鏡頭對照母圖截圖。
 
 ## 尋找新 skill
 自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。

@@ -16,6 +16,7 @@ tools: Read, Grep, Glob, Bash, Skill, WebSearch, WebFetch
 3. 美術以 `threejs-aaa-graphics-builder` 的視覺評分表打分；打擊感以 `game-feel` 檢查；介面以 `design:accessibility-review` 檢查。
 4. 評分只看截圖與量測；以實際遊戲尺寸判斷，小於 2 像素的細節不算數。
 5. 部門回報的每個 PASS 都要能在證據中重現；重現不了就列為阻擋項。
+6. 關卡設計（鐵則第 19 條）：依設計說明逐關審。檢查深度有沒有達到 Hollowcore 的水準；有沒有照抄範例或換皮；目標與結構是否配合主題；每間房的遭遇是否成立；引導是否靠地標和視線；招牌時刻是否成立；節奏是否有起伏。`dungeon-check` 通過不等於設計合格。
 
 ## 尋找新 skill
 自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。

@@ -1,21 +1,38 @@
 {
  "stage": "example",
  "format": "dungeon-v1",
+ "note": "這是格式範例，只示範欄位怎麼寫；結構取自使用者給的 Hollowcore 參考圖。設計關卡時不要照抄：每關依自己在全作的位置、目標和主題設計，相鄰關卡的結構不得相同（鐵則第 19 條）。",
  "unit": "遊戲世界單位（與 scene.json 相同）",
+ "order": 1,
+ "design": {
+  "role": "中段關卡：第一次出現「兩個目標開出口」，玩家要自己決定先去哪台發電機",
+  "objective": "啟動兩台發電機，搭升降梯離開",
+  "structure": "雙目標解鎖（Hollowcore 樓層圖）",
+  "guidance": "升降梯的紅燈從中央大廳就看得到；每啟動一台發電機，通往中央的走廊燈就亮起來",
+  "signature": "升降梯緩緩下降時，在平台上迎擊最後一波",
+  "beats": [
+   {"room": "start", "type": "teach", "intensity": 0.1},
+   {"room": "gen_a", "type": "combat", "intensity": 0.6},
+   {"room": "mid", "type": "rest", "intensity": 0.2},
+   {"room": "central", "type": "combat", "intensity": 0.8},
+   {"room": "gen_b", "type": "rest", "intensity": 0.3},
+   {"room": "lift", "type": "climax", "intensity": 1.0}
+  ]
+ },
  "start": "start",
  "goal": "lift",
  "rooms": [
-  {"id": "start", "label": "起點", "type": "start", "x": 70, "y": 0, "w": 10, "h": 12},
+  {"id": "start", "label": "起點", "type": "start", "x": 70, "y": 0, "w": 10, "h": 12, "purpose": "安全起點，提示兩個目標的方向"},
   {"id": "gen_a", "label": "發電機 A", "type": "objective", "grants": "power_a", "x": 66, "y": 22, "w": 14, "h": 14, "encounter": "守住充能 30 秒"},
   {"id": "east_hall", "label": "東側大廳", "type": "combat", "x": 38, "y": 14, "w": 16, "h": 14, "encounter": "兩波＋掩體"},
   {"id": "north_jn", "label": "北岔路", "type": "junction", "x": 26, "y": 12, "w": 8, "h": 8},
-  {"id": "loot", "label": "寶物間", "type": "loot", "x": 24, "y": 0, "w": 8, "h": 7},
+  {"id": "loot", "label": "寶物間", "type": "loot", "x": 24, "y": 0, "w": 8, "h": 7, "purpose": "北岔路盡頭的補給與升級"},
   {"id": "central", "label": "中央大廳", "type": "hub", "x": 26, "y": 34, "w": 14, "h": 16, "encounter": "大型混戰"},
   {"id": "mid", "label": "中繼室", "type": "junction", "x": 44, "y": 30, "w": 8, "h": 8},
-  {"id": "gen_b", "label": "發電機 B", "type": "objective", "grants": "power_b", "x": 8, "y": 44, "w": 10, "h": 10, "encounter": "精英守衛"},
-  {"id": "lift", "label": "升降梯（出口）", "type": "exit", "x": 4, "y": 26, "w": 14, "h": 12},
+  {"id": "gen_b", "label": "發電機 B", "type": "objective", "grants": "power_b", "x": 8, "y": 44, "w": 10, "h": 10, "encounter": "清掉守衛後是安全區，可補給；啟動後召來升降梯"},
+  {"id": "lift", "label": "升降梯（出口）", "type": "exit", "x": 4, "y": 26, "w": 14, "h": 12, "encounter": "升降梯防守：等電梯下來時迎擊最後一波"},
   {"id": "gauntlet", "label": "砲台長廊", "type": "gauntlet", "x": 44, "y": 46, "w": 14, "h": 8, "encounter": "砲台火網"},
-  {"id": "vault", "label": "金庫", "type": "vault", "x": 66, "y": 46, "w": 10, "h": 10}
+  {"id": "vault", "label": "金庫", "type": "vault", "x": 66, "y": 46, "w": 10, "h": 10, "purpose": "要先穿過砲台長廊才拿得到的稀有獎勵"}
  ],
  "links": [
   {"a": "start", "b": "gen_a"},
@@ -29,6 +46,6 @@
   {"a": "mid", "b": "gauntlet"},
   {"a": "gauntlet", "b": "vault"},
   {"a": "central", "b": "gen_b"},
-  {"a": "gen_b", "b": "lift", "needs": ["power_a", "power_b"]}
+  {"a": "gen_b", "b": "lift", "needs": [ "power_a", "power_b" ]}
  ]
 }
