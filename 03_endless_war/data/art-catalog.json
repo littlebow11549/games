@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 69378156,
-  "bytesRuntime": 4427991
+  "bytesSource": 103990892,
+  "bytesRuntime": 5929473
  },
  "items": [
   {
@@ -1097,6 +1097,123 @@
    "status": "現役"
   },
   {
+   "id": "keyart_1-2",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_1-2.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_1-2.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3168495,
+   "bytesRuntime": 146610,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_2-1",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_2-1.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_2-1.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3483594,
+   "bytesRuntime": 174788,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_2-2",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_2-2.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_2-2.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3520260,
+   "bytesRuntime": 207782,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_3-1",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_3-1.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_3-1.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3505770,
+   "bytesRuntime": 168488,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_3-2",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_3-2.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_3-2.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3434492,
+   "bytesRuntime": 175692,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_4-1",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_4-1.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_4-1.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3187642,
+   "bytesRuntime": 149750,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_4-2",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_4-2.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_4-2.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3433947,
+   "bytesRuntime": 167128,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_5-1",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_5-1.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_5-1.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3200244,
+   "bytesRuntime": 153402,
+   "status": "現役"
+  },
+  {
+   "id": "keyart_5-2",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/keyart_5-2.webp",
+   "source": "assets/source/pic/keyart/endless_war_keyart_5-2.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 3269349,
+   "bytesRuntime": 152540,
+   "status": "現役"
+  },
+  {
    "id": "cg_cg01",
    "kind": "bg",
    "runtime": "assets/runtime/cg/cg01.webp",
@@ -1146,6 +1263,19 @@
    ],
    "bytesSource": 2987254,
    "bytesRuntime": 212826,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_shipo",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_shipo.webp",
+   "source": "assets/source/pic/sheet/endless_war_sheet06_shipo_v3_textless.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 4408943,
+   "bytesRuntime": 5302,
    "status": "現役"
   },
   {

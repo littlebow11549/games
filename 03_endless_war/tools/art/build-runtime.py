@@ -38,10 +38,14 @@ for n in 'common_back common_close dialog_skip common_slider_knob common_slider_
 AVATAR_BOX = {'weiyan': (450, 330, 540), 'shenting': (450, 370, 540), 'baizhi': (497, 400, 620), 'yueli': (440, 370, 600), 'hailan': (540, 500, 560)}
 items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 640, {'q': 88}))
 items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v2.png', 'bg/bg_title.webp', 780, {'q': 70}))
+for st in '1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split():  # AR-050 選關主視覺（1-1 沿用 bg_title）
+    items.append((f'keyart_{st}', 'bg', f'keyart/endless_war_keyart_{st}.png', f'bg/keyart_{st}.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
 items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
 items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))
 items.append(('bg_kaiju', 'bg', 'concept/endless_war_kaiju01_city.png', 'bg/bg_kaiju.webp', 1440, {'q': 66}))
+# 石破的對話立繪（AR-042）未交：頭像先從設定圖第一格表情裁切，立繪交件後改回 AVATAR_BOX
+items.append(('avatar_shipo', 'avatar', 'sheet/endless_war_sheet06_shipo_v3_textless.png', 'portraits/avatar_shipo.webp', 128, {'q': 88, 'box': (1232, 1250, 250), 'keyout': True}))
 for h, b in AVATAR_BOX.items():
     items.append((f'avatar_{h}', 'avatar', f'cinematics/endless_war_portrait_{h}_neutral.png', f'portraits/avatar_{h}.webp', 128, {'q': 88, 'box': b}))
 
@@ -56,6 +60,15 @@ for (iid, kind, src, dst, size, *rest) in items:
     im = Image.open(sp).convert('RGBA')
     if kind == 'avatar':
         cx, cy, e = o['box']; im = im.crop((cx - e // 2, cy - e // 2, cx + e // 2, cy + e // 2)).resize((size, size), Image.LANCZOS)
+        if o.get('keyout'):  # 設定圖的淺灰底：從四角填滿相近淺色，改成透明
+            from PIL import ImageDraw
+            m = im.convert('RGB').copy()
+            for c in [(0, 0), (size - 1, 0), (0, size - 1), (size - 1, size - 1), (size // 2, 0)]: ImageDraw.floodfill(m, c, (255, 0, 255), thresh=40)
+            mask = Image.new('L', im.size, 255); px, mp = m.load(), mask.load()
+            for y in range(size):
+                for x in range(size):
+                    if px[x, y] == (255, 0, 255): mp[x, y] = 0
+            im.putalpha(Image.composite(im.getchannel('A'), mask, mask))
     elif kind == 'logo':
         im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()); im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
     elif kind == 'bg':

@@ -182,5 +182,22 @@
  "menu.stage.1-2": "Reactor District",
  "lang.zh-Hant": "繁體中文",
  "lang.en": "English",
- "lang.ja": "日本語"
+ "lang.ja": "日本語",
+ "menu.stage.2-1": "Sunken Harbor",
+ "menu.stage.2-2": "Abyssal Temple",
+ "menu.stage.3-1": "Stormfloat City",
+ "menu.stage.3-2": "Thunder God Tower",
+ "menu.stage.4-1": "Wasteland Mine",
+ "menu.stage.4-2": "Core Furnace",
+ "menu.stage.5-1": "Kunlun Core",
+ "menu.stage.5-2": "Between Heaven and Earth",
+ "menu.desc.2-1": "Split across canals and rooftops to chase the mysterious tide-caller.",
+ "menu.desc.2-2": "Dive with the rising tide into the temple depths and face nine-headed Xiangliu.",
+ "menu.desc.3-1": "Break through Federation pursuers before the storm swallows the floating city.",
+ "menu.desc.3-2": "Climb the Thunder God Tower and face the thunder beast Kui.",
+ "menu.desc.4-1": "Regroup the squad and escort miners out of a collapsing mine.",
+ "menu.desc.4-2": "Cut the beast-core pipelines and uncover the truth behind Paoxiao.",
+ "menu.desc.5-1": "As Zhulong opens and shuts its eye, day and night reshape the ground.",
+ "menu.desc.5-2": "The final battle between heaven and earth. Defeat Zhulong.",
+ "menu.soon": "Coming Soon"
 }

@@ -1,20 +1,27 @@
 // 標題選關：每關主視覺當背景，左右滑動換關。主視覺未交付的關卡沿用 1-1（bg_title）。
 const FALLBACK = 'bg/bg_title.webp';
-export const KEYART = { '1-1': 'bg/bg_title.webp' }; // AR-050 交付後補 'bg/keyart_1-2.webp' 等
+export const KEYART = { '1-1': 'bg/bg_title.webp', ...Object.fromEntries('1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split(' ').map((id) => [id, `bg/keyart_${id}.webp`])) };
 
 export function mountKeyart(menu, { version, reduce = () => false }) {
   const wrap = document.createElement('div'); wrap.className = 'ka-wrap'; wrap.setAttribute('aria-hidden', 'true');
   menu.insertBefore(wrap, menu.firstChild);
-  let cur = null, curSrc = '';
+  let cur = null, curSrc = '', shown = '', seq = 0;
   const urlOf = (id) => `assets/runtime/${KEYART[id] ?? FALLBACK}?v=${version}`;
+  // 新圖解碼完成才開始轉場，舊圖留在底下直到新圖蓋滿；慢網路下不會出現沒有背景的空檔。
+  // seq 丟棄過期的載入（快速連滑時只顯示最後一張）；載入失敗保留舊圖，沒有舊圖時用標題圖。
   /** dir：1＝往下一關（新圖從右滑入），-1＝往上一關，0＝不滑動 */
   const show = (id, dir = 0) => {
     const src = urlOf(id); if (src === curSrc && cur) { if (dir) cur.animate?.([{ transform: `translateX(${dir * -14}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); return; }
-    const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.src = src; img.className = 'ka';
-    wrap.appendChild(img); const old = cur; cur = img; curSrc = src;
-    const still = reduce() || !dir;
-    img.animate?.(still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${dir * 40}%)` }, { opacity: 1, transform: 'none' }], { duration: still ? 220 : 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    if (old) { const a = old.animate?.(still ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${dir * -25}%)` }], { duration: still ? 220 : 380, easing: 'ease-in', fill: 'forwards' }); a ? a.finished.then(() => old.remove(), () => old.remove()) : old.remove(); }
+    const my = ++seq; curSrc = src;
+    const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.className = 'ka'; img.src = src;
+    const ready = img.decode ? img.decode() : new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+    ready.then(() => {
+      if (my !== seq) return;
+      wrap.appendChild(img); const old = cur; cur = img; shown = src;
+      const still = reduce() || !dir;
+      const a = img.animate?.(still ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: `translateX(${dir * 40}%)` }, { opacity: 1, transform: 'none' }], { duration: still ? 220 : 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      if (old) (a ? a.finished : Promise.resolve()).then(() => old.remove(), () => old.remove());
+    }, () => { if (my !== seq) return; curSrc = shown; if (!cur && src !== urlOf('1-1')) show('1-1'); });
   };
   return { show };
 }

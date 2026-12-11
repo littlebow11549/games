@@ -53,7 +53,12 @@ async function boot() {
   };
   game.enterStage = enterStage;
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
-  let picked = STAGES[0];
+  let picked = STAGES[0], chipZone = '';
+  // 尚未開放的關卡做成預告：可滑過去看主視覺與簡介，開始鈕鎖住；隊伍依各關主視覺上的三人
+  const PREVIEW = ['2-1', '2-2', '3-1', '3-2', '4-1', '4-2', '5-1', '5-2'];
+  const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-1': ['weiyan', 'shenting', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
+    '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'shenting'] };
+  const isPreview = (id) => PREVIEW.includes(id);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
   const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
@@ -62,33 +67,45 @@ async function boot() {
     keyart.show(picked, dir); game.menuTrack = menuBgm(picked); if (game.phase === 'menu') audio.music(game.menuTrack);
     const [c, n] = picked.split('-');
     $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
-    $('#menu-area').textContent = areaOf(picked);
+    $('#menu-area').textContent = isPreview(picked) ? t(`menu.stage.${picked}`) : areaOf(picked);
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
+    paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
+    const st = $('#menu-start'); st.disabled = isPreview(picked); st.classList.toggle('soon', isPreview(picked));
+    st.querySelector('span').textContent = t(isPreview(picked) ? 'menu.soon' : 'menu.start');
+    paintParty();
   };
-  const buildMenu = () => {
-    const box = $('#stage-list'); box.innerHTML = '';
-    if (!save.isUnlocked(picked, STAGES)) picked = STAGES[0];
-    for (const id of STAGES) {
-      const lv = levels[id], b = document.createElement('button');
-      const ok = save.isUnlocked(id, STAGES);
-      b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
-      b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : lv.title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => { const d = Math.sign(STAGES.indexOf(id) - STAGES.indexOf(picked)); picked = id; paintBrief(d); });
-      box.appendChild(b);
-    }
+  const paintParty = () => {
     const P = $('#menu-party'); P.innerHTML = '';
-    const heroes = [...combat.heroes.heroes].sort((x, y) => x.order - y.order).slice(0, combat.heroes.common?.partySize ?? 3);
+    const all = [...combat.heroes.heroes].sort((x, y) => x.order - y.order);
+    const heroes = TEAM[picked] ? TEAM[picked].map((id) => all.find((h) => h.id === id)).filter(Boolean) : all.slice(0, combat.heroes.common?.partySize ?? 3);
     for (const h of heroes) {
       const d = document.createElement('div'); d.className = 'mp';
       d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}"><b>${t(h.nameKey)}</b><small>${t(h.lineage.beastKey)}</small>`;
       P.appendChild(d);
     }
+  };
+  const buildMenu = () => {
+    if (!isPreview(picked) && !save.isUnlocked(picked, STAGES)) picked = STAGES[0];
+    chipZone = ''; paintBrief();
+  };
+  // 關卡鈕只列目前這一區的兩關（預告區也一樣），換區時重建
+  const paintChips = () => {
+    const z = picked.split('-')[0]; if (z === chipZone) return; chipZone = z;
+    const box = $('#stage-list'); box.innerHTML = '';
+    for (const id of [...STAGES, ...PREVIEW].filter((x) => x.split('-')[0] === z)) {
+      const b = document.createElement('button'), pre = isPreview(id);
+      const ok = pre || save.isUnlocked(id, STAGES);
+      b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
+      b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
+      b.addEventListener('click', () => { const all = [...STAGES, ...PREVIEW]; const d = Math.sign(all.indexOf(id) - all.indexOf(picked)); picked = id; paintBrief(d); });
+      box.appendChild(b);
+    }
     paintBrief();
   };
-  $('#menu-start').addEventListener('click', () => enterStage(picked));
+  $('#menu-start').addEventListener('click', () => { if (!isPreview(picked)) enterStage(picked); });
   onHorizontalSwipe($('#menu'), (dir) => {
-    const open = STAGES.filter((id) => save.isUnlocked(id, STAGES));
+    const open = [...STAGES.filter((id) => save.isUnlocked(id, STAGES)), ...PREVIEW];
     const i = open.indexOf(picked) + dir;
     if (i < 0 || i >= open.length) { keyart.show(picked, dir); return; }
     picked = open[i]; audio.play('sfx_ui_tap'); paintBrief(dir);

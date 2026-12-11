@@ -72,3 +72,5 @@
 - [六格轉場](../../03_endless_war/assets/source/pic/cinematics/endless_war_kaiju01_city-transition.png) 從房內首領、朱厭回復原尺度，演到衛焰與畢方同步、進入城市決戰。
 
 [本輪檔案規格與雜湊](../../03_endless_war/assets/records/endless_war_urban_sortie_delivery.csv) · [審稿短冊](../../03_endless_war/artbook/downloads/urban-sortie-review.pdf)
+
+> **補充（2026-12-11 總監盤點）**：三層舞台圖不得畫入任何巨獸或角色；現役 kaiju01 概念圖畫了巨鳥與巨獸，與前景角色重複。
