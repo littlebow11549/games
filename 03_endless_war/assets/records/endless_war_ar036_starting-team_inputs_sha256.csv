@@ -1,0 +1,4 @@
+path,source,crop_ltrb,width,height,sha256
+03_endless_war/assets/source/model/characters/endless_war_model01_weiyan_input_front_v1.png,endless_war_sheet01_weiyan_v3_textless.png,"(1050, 12, 1438, 916)",388,904,119cf2873f01b00b7838a7c25ec29b91b590faf3c48fdc64104a8ce24e9ecb10
+03_endless_war/assets/source/model/characters/endless_war_model02_shenting_input_front_v1.png,endless_war_sheet02_shenting_v3_textless.png,"(1010, 16, 1433, 865)",423,849,2de1bff6f420ff2dcf5b144ce3b90157c59e9496c0d820afd76b97004175558f
+03_endless_war/assets/source/model/characters/endless_war_model03_baizhi_input_front_v1.png,endless_war_sheet03_baizhi_v3_textless.png,"(1030, 16, 1385, 858)",355,842,d61cd373bb8dc0612068d3cf5e90f85367d68f9c0ead8248c6e21ffc463ca6e7
