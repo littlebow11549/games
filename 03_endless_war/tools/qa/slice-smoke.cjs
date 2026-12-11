@@ -1,4 +1,5 @@
 // 垂直切片冒煙測試：390×844 直式進 1-1、1-2，打 6 秒、跳首領、截圖；console 0 錯誤、無 404、首屏載入量 ≤ 5 MB。
+// 第二輪加：選祝福後數值改變、三種難度、合力技與大招、召喚、喚醒、全滅規則、靜音／背景分頁／缺檔 console 0 錯誤、844×390 橫式截圖。
 // 用法：NODE_PATH=$(npm root -g) node tools/qa/slice-smoke.cjs [--out <dir>]
 // 啟動方式照 game-workflow SKILL 第 2 節：自帶靜態伺服器，用軟體 WebGL。軟體 WebGL 的幀時間不是效能證據。
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -64,6 +65,149 @@ function serve() {
     if (!boss.boss && !boss.core) problems.push(`${stage}: 跳首領後沒有首領`);
     await page.close();
   }
+  // ---------- 第二輪系統：同一頁 1-2 評測模式依序驗證 ----------
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; const audioReq = [];
+    page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push(m.text()); });
+    page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
+    page.on('response', (r) => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`); });
+    page.on('request', (r) => { if (/assets\/runtime\/audio|\.ogg|\.mp3|\.wav/.test(r.url())) audioReq.push(r.url()); });
+    const ev = (f, a) => page.evaluate(f, a);
+    const until = (f, a, ms = 20000) => page.waitForFunction(f, a, { timeout: ms });
+    await page.goto(`${base}/index.html?dev=all`);
+    await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    const sys = report.systems = {};
+
+    // 難度：選單按鈕寫入存檔，首領 HP 依倍率
+    sys.difficulty = {};
+    for (const d of ['easy', 'normal', 'hard']) {
+      await page.click(`#menu [data-diff="${d}"]`);
+      const saved = await ev(() => JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.difficulty);
+      await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600);
+      const hp = await ev(() => ({ id: __game.diff.id, max: __game.stage.boss?.maxHp ?? null }));
+      sys.difficulty[d] = { saved, ...hp };
+      if (saved !== d || hp.id !== d) problems.push(`難度 ${d} 沒有生效 ${JSON.stringify(sys.difficulty[d])}`);
+      await ev(() => __game.toMenu());
+    }
+    const hpOf = (d) => sys.difficulty[d].max;
+    if (!(hpOf('easy') === 6000 && hpOf('normal') === 8000 && hpOf('hard') === 10400)) problems.push(`首領 HP 倍率不對 ${JSON.stringify(sys.difficulty)}`);
+    await page.click('#menu [data-diff="normal"]');
+
+    // 祝福：開三選一、點第一張，數值確實改變；再用 dev 指令驗最大 HP
+    await ev(() => __dev.start('1-2')); await ev(() => __dev.god(true));
+    const b0 = await ev(() => ({ ids: __game.bless.ids.length, hp: __game.party.heroes.map((h) => h.maxHp), fp: [__game.bless.dmgTakenMul(), __game.bless.moveBonus(), __game.bless.healMul(), __game.bless.maxHpMul()].join() }));
+    await ev(() => __game.stage.offerBlessing(__game.stage.map.byId.rooftop));
+    const cards = await ev(() => [...document.querySelectorAll('#ov-extra .card')].map((c) => ({ id: c.dataset.blessing, rarity: c.dataset.rarity, text: c.textContent })));
+    await page.screenshot({ path: path.join(OUT, 'bless-cards.png') });
+    await page.click('#ov-extra .card');
+    if (await ev(() => !!document.querySelector('#ov-extra [data-confirm="yes"]'))) await page.click('#ov-extra [data-confirm="yes"]');
+    const picked = await ev(() => ({ ids: __game.bless.ids, v: __game.bless.ids.map((i) => __game.bless.v(i)), overlay: !document.querySelector('#overlay').hidden }));
+    await ev(() => __dev.blessing('bless05_c'));
+    const b1 = await ev(() => ({ hp: __game.party.heroes.map((h) => h.maxHp), has: __game.bless.has('bless05_c') }));
+    sys.blessing = { cards: cards.length, rarities: cards.map((c) => c.rarity), picked, b0: b0.hp, b1: b1.hp };
+    if (cards.length !== 3 || picked.ids.length !== 1 || !(picked.v[0] > 0) || picked.overlay) problems.push(`祝福三選一流程異常 ${JSON.stringify(sys.blessing)}`);
+    if (!(b1.hp[0] > b0.hp[0] && b1.hp[1] > b0.hp[1])) problems.push('選祝福後最大 HP 沒有改變');
+
+    // 合力技：切換後 2 秒內按大招鍵＝合力技；沒切換＝角色大招
+    await ev(() => { __dev.fill(); __dev.god(true); __dev.goto('street'); }); await page.waitForTimeout(1500);
+    await page.keyboard.press('Tab'); await page.waitForTimeout(150); await page.keyboard.press('l'); await page.waitForTimeout(200);
+    const bond = await ev(() => ({ bond: !!__game.party.cast?.bond, name: __game.party.cast?.ult?.nameZh ?? null, meter: Math.round(__game.meter), cut: __dev.state().pres.cutIns }));
+    await page.screenshot({ path: path.join(OUT, 'bond-cutin.png') });
+    await until(() => !__game.party.cast && !__game.pres.cutActive, null, 30000); await page.waitForTimeout(500);
+    await ev(() => { __dev.fill(); }); await page.waitForTimeout(1200); await page.keyboard.press('l'); await page.waitForTimeout(200);
+    const ult = await ev(() => ({ bond: !!__game.party.cast?.bond, cast: !!__game.party.cast, name: __game.party.cast?.ult?.nameZh ?? null }));
+    await until(() => !__game.party.cast && !__game.pres.cutActive, null, 30000);
+    sys.bond = { bond, ult };
+    if (!bond.bond || bond.meter > 5) problems.push(`合力技沒有放出 ${JSON.stringify(bond)}`);
+    if (!ult.cast || ult.bond) problems.push(`一般大招異常 ${JSON.stringify(ult)}`);
+
+    // 召喚（評測模式已解鎖）：Q 鍵，獸魂重砸，冷卻 45 秒
+    await ev(() => { __dev.goto('street'); }); await page.waitForTimeout(1500);
+    await ev(() => { const h = __game.party.active; __game.stage.spawnAround('enemy01', 2, h.x, h.z, 4); });
+    const foes0 = await ev(() => __game.foes.filter((f) => !f.dead).length);
+    await page.keyboard.press('q'); await page.waitForTimeout(300);
+    const s1 = await ev(() => ({ ...__dev.state().summon, btn: !document.querySelector('.btn.summon').hidden }));
+    await page.screenshot({ path: path.join(OUT, 'summon.png') });
+    await until(() => !__game.summons.run && !__game.pres.cutActive, null, 40000);
+    const s2 = await ev(() => ({ cd: __game.summons.cd, dmg: __game.foes.filter((f) => !f.dead).some((f) => f.hp < f.maxHp) || __game.foes.length < 99 }));
+    sys.summon = { foes0, s1, s2 };
+    if (!s1.active || !(s1.cd > 40) || !s1.btn) problems.push(`召喚沒有發動 ${JSON.stringify(sys.summon)}`);
+
+    // 喚醒：朱厭倒地 → 靠近按住互動鍵 → 召喚技存檔 → 過關
+    await ev(() => { __dev.fill(); __dev.jumpToBoss(); }); await page.waitForTimeout(1200);
+    await ev(() => __dev.killBoss());
+    const down = await ev(() => ({ awaken: __dev.state().awaken, hp: __game.stage.boss.hp, dead: __game.stage.boss.dead }));
+    await ev(() => { const b = __game.stage.boss; __game.party.place(b.x, b.z + b.radius + 1.2); });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(OUT, 'awaken-prompt.png') });
+    await page.keyboard.down('e');
+    await until(() => __game.stage.done || !__game.stage.awakenFoe, null, 40000); await page.keyboard.up('e');
+    await until(() => __game.stage.done, null, 40000);
+    const aw = await ev(() => ({ unlocked: __game.save.data.summons.unlocked, done: __game.stage.done, win: !document.querySelector('#overlay').hidden }));
+    sys.awaken = { down, aw };
+    if (!down.awaken || down.dead || down.hp !== 0) problems.push(`首領沒有倒地等待喚醒 ${JSON.stringify(down)}`);
+    if (!aw.unlocked.includes('summon_zhuyan') || !aw.done) problems.push(`喚醒後沒有解鎖召喚或過關 ${JSON.stringify(aw)}`);
+
+    // 全滅規則：easy 從這間房重來、normal 回休息房（起點）、hard 整關重來且祝福清空
+    sys.wipe = {};
+    for (const d of ['easy', 'normal', 'hard']) {
+      await ev((x) => { __game.save.data.settings.difficulty = x; }, d);
+      await ev(() => __dev.start('1-2')); await ev(() => { __dev.god(false); __dev.blessing('bless05_c'); __game.stage.__mark = 1; __dev.goto('market'); });
+      await page.waitForTimeout(1200);
+      await ev(() => { for (let i = 0; i < 3; i++) __game.party.applyHurt(9999, { from: { name: 'qa' } }); });
+      const over = await ev(() => ({ lose: !document.querySelector('#overlay').hidden, rule: document.querySelector('#ov-extra .rule')?.textContent }));
+      await page.click('.ov-actions button');
+      await page.waitForTimeout(800);
+      const after = await ev(() => ({ same: __game.stage.__mark === 1, bless: __game.bless.ids.length, alive: __game.party.heroes.every((h) => h.alive && h.hp > 0), room: __game.stage.current?.id ?? null, marketCleared: __game.stage.rooms.market.cleared, phase: __game.phase }));
+      sys.wipe[d] = { over, after };
+      const ok = d === 'hard' ? !after.same && after.bless === 0 : after.same && after.bless === 1;
+      if (!over.lose || !over.rule || !after.alive || after.phase !== 'combat' || !ok) problems.push(`全滅規則 ${d} 異常 ${JSON.stringify(sys.wipe[d])}`);
+    }
+
+    // 音訊：解鎖、缺檔靜音、靜音開關存檔、背景分頁
+    await ev(() => __dev.start('1-1')); await page.waitForTimeout(800);
+    await page.click('#btn-help'); await page.screenshot({ path: path.join(OUT, 'pause-settings.png') });
+    await page.click('#overlay [data-set="muted"]');
+    const a1 = await ev(() => ({ ...__dev.state().audio, savedMuted: JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.muted }));
+    await page.click('#overlay .ov-actions button'); await page.waitForTimeout(600);
+    await ev(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    const hid = await ev(() => ({ hidden: __game.audio.hidden, gain: __game.audio.master.gain.value }));
+    await ev(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    const a2 = await ev(() => ({ ...__dev.state().audio, hidden: __game.audio.hidden }));
+    sys.audio = { a1, hid, a2, audioRequests: audioReq.length };
+    if (!a1.unlocked || !a1.muted || !a1.savedMuted || a1.fetches !== 0 || a1.missingFiles !== 0 || audioReq.length) problems.push(`音訊狀態異常 ${JSON.stringify(sys.audio)}`);
+    if (!hid.hidden || hid.gain !== 0 || a2.hidden) problems.push(`背景分頁靜音異常 ${JSON.stringify(sys.audio)}`);
+    if (!/bgm_/.test(a2.music ?? '')) problems.push(`沒有切換 BGM ${a2.music}`);
+    await page.reload(); await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    const muted2 = await ev(() => __game.audio.muted); if (!muted2) problems.push('靜音設定沒有跨重新載入保留');
+    if (errs.length) problems.push(`系統驗證 console/網路錯誤 ${errs.length} 則：${errs[0]}`);
+    report.systemsErrs = errs;
+    await page.close();
+  }
+
+  // ---------- 844×390 橫式（手機）截圖：選單、戰鬥、首領、祝福、喚醒提示 ----------
+  {
+    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+    const page = await ctx.newPage(); const errs = [];
+    page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push(m.text()); });
+    page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
+    await page.goto(`${base}/index.html?dev=all`);
+    await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    await page.screenshot({ path: path.join(OUT, 'land-menu.png') });
+    await page.evaluate(() => { __dev.start('1-2'); __dev.god(true); __dev.goto('street'); }); await page.waitForTimeout(2500);
+    await page.screenshot({ path: path.join(OUT, 'land-play.png') });
+    await page.evaluate(() => __game.stage.offerBlessing(__game.stage.map.byId.rooftop)); await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT, 'land-bless.png') });
+    await page.click('#ov-extra .card'); if (await page.evaluate(() => !!document.querySelector('#ov-extra [data-confirm="yes"]'))) await page.click('#ov-extra [data-confirm="yes"]');
+    await page.evaluate(() => { __dev.fill(); __dev.jumpToBoss(); }); await page.waitForTimeout(1500);
+    await page.screenshot({ path: path.join(OUT, 'land-boss.png') });
+    await page.evaluate(() => { __dev.killBoss(); const b = __game.stage.boss; __game.party.place(b.x, b.z + b.radius + 1.2); }); await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(OUT, 'land-awaken.png') });
+    report.landscape = { errs, size: await page.evaluate(() => [innerWidth, innerHeight]), awaken: await page.evaluate(() => __dev.state().awaken) };
+    if (errs.length) problems.push(`橫式 console 錯誤：${errs[0]}`);
+    await ctx.close();
+  }
+
   // 正式入口（非評測）：選單、1-2 鎖定、簡報後出擊
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = [];

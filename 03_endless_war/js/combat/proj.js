@@ -41,7 +41,8 @@ export class Projectiles {
         }
       } else if (!dead && p.team === 'foe') {
         const h = g.party.active;
-        if (h && Math.hypot(h.x - p.x, h.z - p.z) <= h.radius + p.r) {
+        if (g.party.bf.absorbs(p)) dead = true;
+        else if (h && Math.hypot(h.x - p.x, h.z - p.z) <= h.radius + p.r) {
           g.damageHero(p.dmg, { from: p.from, knock: p.knock, dir: { x: p.vx, z: p.vz }, dot: p.dot });
           dead = true;
         }

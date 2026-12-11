@@ -100,3 +100,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #key-move kbd { display: inline-block; min-width: 18px; margin-right: 3px; padding: 0 4px; font: 700 11px/18px system-ui, sans-serif; text-align: center; color: #111; background: #f3ead8; border-radius: 4px; }
   #joy-base { display: none; }
 }
+
+/* 失控度、召喚與喚醒、設定面板、祝福稀有度 */
+.pm-od { display: block; height: 3px; background: #0007; border-radius: 2px; overflow: hidden; position: relative; }
+.pm-od i { display: block; height: 100%; width: 0; background: #c05cff; }
+.pm-od.berserk i { background: #ff4a3a; }
+.pm-od u { display: none; text-decoration: none; }
+.pm-od.q { height: 10px; background: none; overflow: visible; }
+.pm-od.q u { display: block; font-size: 10px; line-height: 10px; opacity: .6; }
+.btn.summon { right: 150px; bottom: 134px; width: 52px; height: 52px; border-color: #7fc8ff; font-size: 11px; }
+.btn.summon.ready { box-shadow: 0 0 10px #7fc8ff; }
+.btn.interact { right: 146px; bottom: 132px; width: 56px; height: 56px; border-color: #6fd08a; }
+.btn[hidden] { display: none; }
+#hold { position: absolute; left: 50%; bottom: calc(232px + var(--safe-b)); transform: translateX(-50%); padding: 6px 12px; background: #1c2027e6; border-radius: 8px; font-size: 13px; text-align: center; }
+#hold .bar { margin-top: 4px; height: 6px; width: 140px; background: #0007; border-radius: 3px; overflow: hidden; }
+#hold i { display: block; height: 100%; width: 0; background: #6fd08a; }
+.settings { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; align-items: center; }
+.set-row.diff { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+.set-row.diff button { min-height: 36px; min-width: 64px; background: #2b3039; color: inherit; border: 2px solid #5b6270; border-radius: 6px; }
+.set-row.diff button.on { border-color: #E88826; background: #3a2f22; }
+.rule { flex-basis: 100%; opacity: .7; font-size: 11px; margin: 0; }
+.card em { font-size: 11px; opacity: .8; font-style: normal; color: #9ad0ff; }
+.card em.warn { color: #ffb36b; }
+.card.r-rare { border-color: #6aa8ff; } .card.r-legendary { border-color: #ffd25a; box-shadow: 0 0 8px #ffd25a66; }
+@media (orientation: landscape) { #hold { bottom: calc(60px + var(--safe-b)); } }

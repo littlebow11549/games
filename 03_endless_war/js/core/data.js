@@ -8,13 +8,14 @@ export async function loadAll(fetchJson) {
   await Promise.all(COMBAT.map(async (k) => { combat[k] = await fetchJson(`data/combat/${k}.json`); }));
   const levels = {};
   await Promise.all(STAGES.map(async (s) => { levels[s] = await fetchJson(`levels/${s}.dungeon.json`); }));
-  return { combat, levels };
+  const audio = await fetchJson('data/audio-catalog.json');
+  return { combat, levels, audio };
 }
 
 export function browserFetchJson(version) {
   return async (p) => {
     const r = await fetch(`${p}?v=${version}`);
-    if (!r.ok) throw new Error(`載入失敗 ${p} ${r.status}`);
+    if (!r.ok) throw new Error(`load failed ${p} ${r.status}`);
     return r.json();
   };
 }

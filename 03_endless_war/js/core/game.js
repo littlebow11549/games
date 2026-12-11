@@ -9,10 +9,17 @@ import { Stage } from '../combat/stage.js';
 import { Presentation } from '../ui/presentation.js';
 import { Hud } from '../ui/hud.js';
 import { STAGES } from './data.js';
+import { musicFor } from './audio.js';
+import { t } from './i18n.js';
+import { BlessingState } from '../combat/blessings.js';
+import { Overdrive } from '../combat/overdrive.js';
+import { Summons } from '../combat/summon.js';
+import { getDifficulty, wipeAction } from '../combat/difficulty.js';
 
 export class Game {
-  constructor({ data, levels, canvas, root, flags, input, save }) {
-    this.data = data.combat; this.levels = levels; this.root = root; this.flags = flags; this.input = input; this.save = save;
+  constructor({ data, levels, canvas, root, flags, input, save, audio = null }) {
+    this.data = data.combat; this.levels = levels; this.root = root; this.flags = flags; this.input = input; this.save = save; this.audio = audio;
+    this.bless = new BlessingState(this.data.blessings); this.awakening = false; this.briefingOn = false; this.blessingOpen = false; this.result = null;
     this.stageIds = STAGES;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -29,8 +36,10 @@ export class Game {
     this.scene.add(this.sun, this.sun.target);
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera);
     this.projectiles = new Projectiles(this);
-    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion);
+    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
+    this.dev = { god: false };
     this.party = new Party(this);
+    this.overdrive = new Overdrive(this); this.summons = new Summons(this);
     this.hud = new Hud(root, this);
     this.foes = []; this.stage = null; this.meter = 0; this.time = 0; this.trauma = 0; this.paused = false; this.phase = 'menu';
     this.slow = { t: 0, scale: 1 }; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.dev = { god: false }; this.lastHit = null;
@@ -40,6 +49,7 @@ export class Game {
     document.addEventListener('visibilitychange', () => { this.last = 0; });
   }
 
+  get diff() { return getDifficulty(this.data.difficulty, this.save.data.settings.difficulty); }
   get reduceMotion() { return this.flags.reduce || this.save.data.settings.reduceMotion || matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
 
   resize() {
@@ -53,49 +63,62 @@ export class Game {
     this.cleanup();
     this.stage = new Stage(this, id);
     this.meter = 0; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
+    this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
     this.root.querySelector('#menu').hidden = true;
     this.input.reset(); this.phase = 'combat';
     this.hud.bossBar(null);
     this.hud.closeOverlay();
+    this.audio?.play('sfx_ui_confirm');
     if (briefing) this.briefing(true);
     this.start();
   }
 
   briefing(on) {
     if (!on) return;
-    const t = this.stage;
-    this.hud.overlay(`${t.id}　${t.map.title}`, `目標：${t.objective}`, [['出擊', () => {}]]);
+    const st = this.stage;
+    this.briefingOn = true;
+    this.hud.overlay(`${st.id} ${st.map.title}`, t('briefing.objective', { text: st.objective }), [[t('btn.sortie'), () => {}]]);
   }
 
   cleanup() {
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
-    this.foes.length = 0; this.projectiles.clear(); this.fx.clear();
-    this.stage?.dispose(); this.stage = null;
+    this.foes.length = 0; this.projectiles.clear(); this.fx.clear(); this.summons.cancel();
+    this.stage?.dispose(); this.stage = null; this.audio?.ambient([]);
   }
 
   toMenu() { this.cleanup(); this.phase = 'menu'; this.hud.closeOverlay(); this.root.querySelector('#menu').hidden = false; this.root.dispatchEvent(new Event('menu')); }
   nextStageId() { return this.stageIds[this.stageIds.indexOf(this.stage.id) + 1] ?? null; }
 
   // ---------- 服務 ----------
+  /** 全滅後依難度的 wipeRule 重來。 */
+  retryAfterWipe() {
+    const a = wipeAction(this.diff), st = this.stage;
+    if (a === 'stage') { this.startStage(st.id, { briefing: false }); return; }
+    this.hud.closeOverlay(); this.summons.cancel();
+    st.respawnAt(a === 'room' && st.lastFight ? st.lastFight : st.checkpoint);
+    this.input.reset(); this.phase = 'combat'; this.result = null;
+  }
+
   canWalk(x, z, r, who) { return this.stage ? this.stage.canWalk(x, z, r, who) : true; }
   nearestFoe(x, z, range) {
     let best = null, bd = range;
-    for (const f of this.foes) { if (f.dead || f.def.isProp) continue; const d = Math.hypot(f.x - x, f.z - z) - f.radius; if (d < bd) { bd = d; best = f; } }
+    for (const f of this.foes) { if (f.dead || f.down || f.def.isProp) continue; const d = Math.hypot(f.x - x, f.z - z) - f.radius; if (d < bd) { bd = d; best = f; } }
     return best ?? (this.foes.find((f) => !f.dead && f.def.isProp && Math.hypot(f.x - x, f.z - z) - f.radius < range) ?? null);
   }
   damageHero(dmg, o) { return this.party.hurt(dmg, o); }
-  addMeter(n) { this.meter = Math.min(this.data.resonance.meter.max, this.meter + n); }
+  /** 共鳴值增加（吃難度倍率；raw＝固定量）。滿值後多出的部分換成失控度。 */
+  addMeter(n, raw = false) {
+    const max = this.data.resonance.meter.max, v = this.meter + n * (raw ? 1 : this.diff.resonanceGainMul);
+    this.meter = Math.min(max, v);
+    if (v > max) this.overdrive.overflow(v - max);
+  }
   addHitstop(s) { this.pres.hitstop = Math.max(this.pres.hitstop, Math.min(s, 0.2)); }
   slowmo(sec, scale) { this.slow = { t: sec, scale }; }
   shake(a) { this.trauma = Math.min(1, this.trauma + a * (this.reduceMotion ? 0.3 : 1)); }
   onFoeDead(f) { this.stage?.onFoeDead(f); }
-  applyBlessing(c) {
-    const m = this.mods;
-    if (c.slot === 'attack') m.dmgMul *= 1.1; else if (c.slot === 'dodge') m.dodgeMul += 0.2; else if (c.slot === 'skill') m.dmgMul *= 1.05;
-    else if (c.slot === 'passive') m.speedMul *= 1.05; else this.addMeter(10);
-  }
+  applyBlessing(c) { this.bless.pick(c); this.party.bf.refresh(); this.audio?.play('sfx_pickup_blessing'); }
   toScreen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.camera); return { sx: v.x * 0.5 + 0.5, sy: -v.y * 0.5 + 0.5 }; }
   ono(id, target, priority) { if (!id || !target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z); this.pres.onomatopoeia(id, p.sx, p.sy, priority); }
 
@@ -106,6 +129,7 @@ export class Game {
     requestAnimationFrame((t) => this.frame(t));
     const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
     this.pres.update(real);
+    this.updateMusic();
     let stepped = false;
     if (this.phase === 'combat' && this.stage) {
       let dt = real;
@@ -123,10 +147,17 @@ export class Game {
     this.input.endFrame(stepped || this.phase !== 'combat');
   }
 
+  updateMusic() {
+    const a = this.audio, s = this.stage; if (!a) return;
+    const r = s?.activeRoom;
+    a.music(musicFor({ phase: this.phase, stageId: s?.id, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }));
+  }
+
   step(dt) {
     this.time += dt;
     this.trauma = Math.max(0, this.trauma - dt * 1.6);
     this.party.update(dt, this.input);
+    this.overdrive.update(dt); this.summons.update(dt);
     for (const f of this.foes) f.update(dt);
     this.separate();
     this.projectiles.update(dt);

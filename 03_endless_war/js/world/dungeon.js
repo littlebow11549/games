@@ -2,7 +2,8 @@
 // 世界座標：x 向東、z 向南（dungeon 的 y）。房間 x、z 是西北角。
 import { WORLD } from '../core/config.js';
 
-const SIDE = { 北: 'N', 南: 'S', 東: 'E', 西: 'W' };
+// 關卡檔 doors[].side 的方位字（北南東西）。以 Unicode 跳脫寫出。
+const SIDE = { '\u5317': 'N', '\u5357': 'S', '\u6771': 'E', '\u897f': 'W' };
 const OUT = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
 const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
 export { SIDE };

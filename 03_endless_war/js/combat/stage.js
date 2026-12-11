@@ -4,21 +4,23 @@ import { buildMap, inRect, roomAt } from '../world/dungeon.js';
 import { buildGreybox } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
 import { COLORS } from '../core/config.js';
+import { t } from '../core/i18n.js';
+import { maxConcurrent } from './difficulty.js';
 
 const OBJECTIVES = {
-  '1-1': (k, s) => (!k.has('floodlight') ? '前往交通管制塔，恢復車站電源' : !s.bossDead ? '進入車站大廳，擊敗小型巨獸' : '破壞巢核'),
-  '1-2': (k, s) => (!k.has('valve1') ? '前往冷凝廠房，關閉洩壓閥一' : !k.has('valve2') ? '前往壓力槽室，關閉洩壓閥二' : !k.has('card') ? '登上冷卻塔頂，取得封鎖令卡' : '進入反應爐中庭，擊敗朱厭'),
+  '1-1': (k, s) => t(!k.has('floodlight') ? 'obj.11.tower' : !s.bossDead ? 'obj.11.beast' : 'obj.11.core'),
+  '1-2': (k, s) => t(!k.has('valve1') ? 'obj.12.valve1' : !k.has('valve2') ? 'obj.12.valve2' : !k.has('card') ? 'obj.12.card' : s.awakenFoe ? 'obj.12.awaken' : 'obj.12.boss'),
 };
 
 export class Stage {
   constructor(g, id) {
     this.g = g; this.id = id;
     const d = g.levels[id];
-    this.map = buildMap(d);
+    this.map = buildMap(d); this.checkpoint = this.map.start;
     this.box = buildGreybox(this.map);
     g.scene.add(this.box.group);
     this.keys = new Set(); this.rooms = {}; this.sealed = null; this.pending = []; this.bossDead = false; this.done = false;
-    this.shards = []; this.blessings = []; this.openLocks = new Set(); this.pickups = [];
+    this.shards = []; this.blessings = []; this.openLocks = new Set(); this.pickups = []; this.queues = {}; this.awakenFoe = null; this.hold = 0; this.lastFight = null;
     for (const r of this.map.rooms) this.rooms[r.id] = { cleared: false, active: false, wave: -1, alive: 0, waveSize: 0, t: 0 };
     this.current = null; this.time = 0;
     for (const r of this.map.rooms) {
@@ -28,6 +30,7 @@ export class Stage {
     const s = this.map.byId[this.map.start];
     this.startPos = { x: s.cx, z: s.cz + 1 };
     this.activeLocks = this.map.links.filter((l) => l.lock);
+    g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
 
   get objective() { return OBJECTIVES[this.id](this.keys, this); }
@@ -66,20 +69,45 @@ export class Stage {
     // 出生預警 -> 實體
     this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
     for (const rm of this.map.rooms) { const st = this.rooms[rm.id]; if (st.active) this.updateFight(rm, st, dt); }
+    if (this.awakenFoe) this.updateAwaken(dt, h);
   }
+
+  // ---------- 喚醒（首領倒地後按住互動鍵） ----------
+  onBossDown(b) {
+    this.awakenFoe = b; this.hold = 0; this.g.hud.bossBar(null);
+    this.g.hud.banner(t('awaken.down'), t('awaken.downSub', { name: b.def.nameZh }));
+  }
+  updateAwaken(dt, h) {
+    const g = this.g, b = this.awakenFoe, need = b.def.awaken.holdSec;
+    const near = Math.hypot(b.x - h.x, b.z - h.z) <= b.radius + 2.6;
+    g.hud.holdPrompt(near, this.hold / need);
+    if (near && g.input.held('interact')) this.hold += dt; else this.hold = Math.max(0, this.hold - dt * 2);
+    if (this.hold >= need) this.awaken();
+  }
+  awaken() {
+    const g = this.g, b = this.awakenFoe, sm = b.def.summon;
+    this.awakenFoe = null; this.hold = 0; g.hud.holdPrompt(false, 0);
+    g.awakening = true; b.dead = true; g.scene.remove(b.mesh);
+    g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
+    if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
+    g.audio?.play('sfx_ui_confirm');
+    this.bossDead = true; this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
+  }
+  dropSupply(x, z) { this.addPickup({ cx: x, cz: z }, 'supply', 0x6fd08a, 'supply'); }
 
   enterRoom(r) {
     const g = this.g, st = this.rooms[r.id];
     g.hud.setRoom(r.name || r.label);
     g.camRig.setBoss(r.type === 'boss');
-    if (r.type === 'rest' && !st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast('休息站：隊伍回復'); }
+    g.party.bf.roomEnter();
+    if (r.type === 'rest') { this.checkpoint = r.id; if (!st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast(t('toast.rest')); } }
     if (r.fight && !st.cleared && !st.active) this.startFight(r, st);
   }
 
   startFight(r, st) {
     const g = this.g;
-    st.active = true; st.wave = -1; st.t = 0; this.sealed = r.id;
-    g.hud.banner(r.type === 'boss' ? '首領戰' : '遭遇', r.name || r.label);
+    st.active = true; st.wave = -1; st.t = 0; this.sealed = r.id; this.lastFight = r.id; this.queues[r.id] = [];
+    g.hud.banner(t(r.type === 'boss' ? 'banner.boss' : 'banner.encounter'), r.name || r.label);
     if (r.type === 'boss') {
       const bossId = r.boss.id === 'minibeast' ? 'miniboss01' : r.boss.id;
       const b = this.spawnNow(bossId, r.cx, r.z0 + 7); b.room = r.id; this.boss = b;
@@ -91,7 +119,11 @@ export class Stage {
   updateFight(r, st, dt) {
     st.t += dt;
     if (r.type === 'boss') return;
-    const alive = this.g.foes.filter((f) => !f.dead && f.room === r.id).length + this.pending.filter((p) => p.room === r.id).length;
+    const q = this.queues[r.id] ?? (this.queues[r.id] = []);
+    const live = this.g.foes.filter((f) => !f.dead && f.room === r.id).length + this.pending.filter((p) => p.room === r.id).length;
+    const cap = maxConcurrent(this.g.data.encounters, r.fight.tier, this.g.diff);
+    const alive = live + q.length;
+    for (let room = cap - live; q.length && room > 0; room--) this.spawnTelegraphed(q.shift(), r);
     const waves = r.fight.waves;
     if (st.wave < waves.length - 1 && (alive <= st.waveSize * 0.35 || st.t > 12)) this.nextWave(r, st);
     else if (st.wave >= waves.length - 1 && alive === 0) this.clearRoom(r, st);
@@ -102,8 +134,8 @@ export class Stage {
     st.wave++; st.t = 0;
     const list = r.fight.waves[st.wave];
     st.waveSize = list.reduce((a, e) => a + e.n, 0);
-    if (r.fight.waves.length > 1) g.hud.toast(`第 ${st.wave + 1} / ${r.fight.waves.length} 波`);
-    for (const e of list) for (let i = 0; i < e.n; i++) this.spawnTelegraphed(e.id, r);
+    if (r.fight.waves.length > 1) g.hud.toast(t('toast.wave', { n: st.wave + 1, total: r.fight.waves.length }));
+    for (const e of list) for (let i = 0; i < e.n; i++) (this.queues[r.id] ?? (this.queues[r.id] = [])).push(e.id);
   }
 
   spawnPoint(r) {
@@ -141,7 +173,8 @@ export class Stage {
   onFoeDead(f) {
     const g = this.g, m = g.data.resonance.meter.gain;
     g.addMeter(f.def.tier === 'elite' ? m.eliteKill : m.kill);
-    if (f === this.boss) { this.bossDead = true; g.hud.bossBar(null); g.pres.impact({ intensity: 0.9, invert: true, hitstop: 0.16 }); g.ono('ono_ka', f, 'bossUlt'); if (this.core) { this.core.invuln = false; g.hud.banner('弱點露出', '破壞巢核！'); g.hud.bossBar(this.core, '異化巢核'); } else this.complete(); }
+    g.party.bf.foeDead(f);
+    if (f === this.boss) { this.bossDead = true; g.hud.bossBar(null); g.pres.impact({ intensity: 0.9, invert: true, hitstop: 0.16 }); g.ono('ono_ka', f, 'bossUlt'); if (this.core) { this.core.invuln = false; g.hud.banner(t('banner.weak'), t('banner.weakSub')); g.hud.bossBar(this.core, t('hud.nestcore')); } else this.complete(); }
     if (f === this.core) { g.ono('ono_ka', f, 'bossUlt'); this.complete(); }
   }
 
@@ -149,41 +182,53 @@ export class Stage {
     const g = this.g;
     st.active = false; st.cleared = true; this.sealed = null;
     for (const h of g.party.heroes) if (!h.alive) { h.alive = true; h.hp = h.maxHp * g.data.heroes.common.downed.reviveOnRoomClear; }
-    g.hud.toast(`${r.label.replace(/〔.*〕/, '')} 清空`);
+    g.hud.toast(t('toast.cleared', { room: r.label.replace(/\u3014.*\u3015/, '') }));
+    g.party.bf.roomClear();
     if (r.grants) this.grant(r.grants);
     if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
   }
 
   grant(key) {
-    const text = { floodlight: '管制塔供電：探照燈點亮，車站入口的藤蔓燒開', valve1: '洩壓閥一已關閉：東側捲門開啟', valve2: '洩壓閥二已關閉：整條街的蒸汽停下', card: '取得封鎖令卡' };
     this.keys.add(key);
     for (const l of this.activeLocks) if (l.lock.key === key) { this.openLocks.add(l.i); const m = this.box.locks.get(l.i); if (m) m.visible = false; }
-    this.g.hud.banner('通行解除', text[key] ?? key);
+    this.g.hud.banner(t('banner.unlock'), t(`grant.${key}`));
+    this.g.audio?.play('sfx_door_open');
   }
 
   offerBlessing(r) {
-    const g = this.g, B = g.data.blessings;
-    const cards = r.bless.pool.map((sid) => {
-      const sp = B.spirits.find((s) => s.id === sid);
-      const b = sp.blessings[Math.floor(Math.random() * sp.blessings.length)];
-      return { spirit: sp.nameZh, ability: sp.abilityZh, id: b.id, slot: b.slot, name: b.nameZh, desc: b.descZh.replace('{v}', b.values.common) };
-    });
+    const g = this.g;
+    const cards = g.bless.offer(r.bless.pool, { intensity: r.fight?.tier ?? 3, minRarity: r.type === 'vault' ? g.data.blessings.rarity.vaultMinRarity : 'common' });
     g.hud.showBlessing(cards, (c) => { this.blessings.push(c.id); g.applyBlessing(c); });
   }
 
   collect(p) {
     const g = this.g;
     p.got = true; g.scene.remove(p.m);
-    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.hud.banner('世界碎片', `取得 ${p.tag}`); }
-    else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast('補給：回復並增加共鳴值'); }
+    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
+    else if (p.kind === 'supply') { g.party.bf.supplyPicked(); g.audio?.play('sfx_pickup_shard'); }
+    else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast(t('toast.supply')); g.audio?.play('sfx_pickup_key'); }
   }
 
-  onHeroDown(h) { this.g.hud.toast(`${h.name} 倒下`); }
-  onWipe() { if (this.done) return; this.done = true; this.g.hud.showEnd(false, `死因：${this.g.lastHit ?? '未知'}`); }
+  onHeroDown(h) { this.g.hud.toast(t('toast.down', { name: h.name })); }
+  onWipe() { if (this.done) return; this.done = true; this.g.result = 'lose'; this.g.hud.showEnd(false, t('end.cause', { cause: this.g.lastHit ?? t('end.unknown') })); }
   complete() {
     if (this.done) return; this.done = true;
     this.g.save.markClear(this.id);
-    this.g.hud.showEnd(true, `碎片 ${this.shards.length}／1　祝福 ${this.blessings.length}`);
+    this.g.result = 'win'; this.g.audio?.play('sfx_ui_clear');
+    this.g.hud.showEnd(true, t('end.detail', { shards: this.shards.length, bless: this.blessings.length }));
+  }
+
+  /** 全滅後重來：把隊伍送回指定房間（房間重置），隊員補滿。祝福與已通過的房間保留。 */
+  respawnAt(roomId) {
+    const g = this.g, r = this.map.byId[roomId];
+    for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
+    g.foes.length = 0; g.projectiles.clear(); g.fx.clear(); this.pending = []; this.sealed = null; this.queues = {};
+    for (const rm of this.map.rooms) { const st = this.rooms[rm.id]; if (st.active) Object.assign(st, { active: false, wave: -1, t: 0, cleared: false }); }
+    this.boss = null; this.core = null; this.awakenFoe = null; this.done = false; g.hud.bossBar(null);
+    for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; h.dot = null; }
+    g.party.cast = null; g.party.dodge = null; g.party.dash = null; g.party.iframe = 1.5;
+    const x = r.cx, z = r.type === 'start' ? r.cz + 1 : r.cz + Math.min(3, r.h / 3);
+    g.party.place(x, z); g.camRig.snap(x, z); this.current = null;
   }
 
   dispose() {

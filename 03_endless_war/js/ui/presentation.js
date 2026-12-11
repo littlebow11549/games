@@ -3,7 +3,8 @@
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
 export class Presentation {
-  constructor(cfg, root, getReduce) {
+  constructor(cfg, root, getReduce, audio = null) {
+    this.audio = audio;
     const g = cfg.global;
     this.cfg = cfg; this.root = root; this.reduce = getReduce;
     this.flash = new FlashLimiter(g.flash);
@@ -25,6 +26,7 @@ export class Presentation {
   impact({ intensity = 0.5, invert = false, hitstop = 0.05 } = {}) {
     const max = this.cfg.global.impactFrame.maxHitstopSec;
     this.hitstop = Math.max(this.hitstop, Math.min(max, hitstop));
+    this.audio?.play(invert ? 'sfx_pres_impact_invert' : 'sfx_pres_impact_heavy');
     if (this.reduce()) return;
     if (this.impactEl) {
       this.impactEl.style.setProperty('--ii', String(intensity));
@@ -48,13 +50,13 @@ export class Presentation {
     el.className = 'ono'; el.textContent = def.zh; el.dataset.assetId = id; el.dataset.onoT = String(this.clock);
     el.style.left = `${Math.min(0.9, Math.max(0.1, sx)) * 100}%`; el.style.top = `${y * 100}%`;
     this.onoLayer.appendChild(el);
-    this.stats.onoShown++;
+    this.stats.onoShown++; this.audio?.playOno(id);
     setTimeout(() => el.remove(), this.ono.life * 1000);
     return true;
   }
 
   cutIn({ heroId, name, color, sec = 1, portrait }) {
-    this.stats.cutIns++;
+    this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
     this.cut.push({ heroId, name, color, sec: this.reduce() ? sec / 2 : sec, portrait });
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
@@ -68,7 +70,7 @@ export class Presentation {
       if (!this.cutEl) return;
       this.cutEl.style.setProperty('--hero', c.color);
       this.cutEl.querySelector('.cut-name').textContent = c.name;
-      this.cutEl.querySelector('.cut-art').dataset.assetId = c.portrait ?? '';
+      this.cutEl.querySelector('.cut-art').dataset.assetId = [].concat(c.portrait ?? '').join(' ');
       this.cutEl.classList.add('on');
     });
     if (!cur && this.cutEl?.classList.contains('on')) this.cutEl.classList.remove('on');

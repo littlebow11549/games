@@ -10,13 +10,17 @@ export function installDev(g) {
     fill: () => { g.meter = 100; for (const h of g.party.heroes) { h.alive = true; h.hp = h.maxHp; } return api.state(); },
     fillMeter: () => { g.meter = 100; return g.meter; },
     god: (on = true) => { g.dev.god = on; return on; },
+    killBoss: () => { g.stage?.boss?.hurt(1e9); return api.state(); },
+    awaken: () => { g.stage?.awakenFoe && g.stage.awaken(); return api.state(); },
+    difficulty: (id) => { g.save.data.settings.difficulty = id; return g.diff.id; },
+    blessing: (id) => { const b = g.bless.byId.get(id); if (b) { const r = g.bless.rollRarity(b); g.applyBlessing(g.bless.makeCard(b, r)); } return g.bless.ids; },
     skipDialog: () => { g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
     state: () => ({
       phase: g.phase, stage: g.stage?.id ?? null, room: g.stage?.current?.id ?? null, sealed: g.stage?.sealed ?? null, keys: [...(g.stage?.keys ?? [])],
       enemies: g.foes.filter((f) => !f.dead).length, boss: g.stage?.boss ? { id: g.stage.boss.id, hp: Math.round(g.stage.boss.hp), dead: g.stage.boss.dead } : null,
       core: g.stage?.core ? { hp: Math.round(g.stage.core.hp), dead: g.stage.core.dead } : null, fighting: !!g.stage?.sealed, time: +g.time.toFixed(2),
       meter: Math.round(g.meter), hero: g.party ? { id: g.party.active.id, hp: Math.round(g.party.active.hp), x: +g.party.active.x.toFixed(1), z: +g.party.active.z.toFixed(1) } : null,
-      done: !!g.stage?.done, paused: g.paused, blessings: g.stage?.blessings ?? [], shards: g.stage?.shards ?? [], pres: g.pres.stats, version: globalThis.EW?.VERSION,
+      done: !!g.stage?.done, difficulty: g.diff.id, bless: g.bless.ids, overdrive: { ...g.overdrive.v, berserk: !!g.overdrive.berserk }, summon: { unlocked: g.summons.unlocked, cd: +g.summons.cd.toFixed(1), active: !!g.summons.run }, awaken: !!g.stage?.awakenFoe, audio: g.audio ? { ...g.audio.stats, muted: g.audio.muted, unlocked: g.audio.unlocked, music: g.audio.wantMusic } : null, paused: g.paused, blessings: g.stage?.blessings ?? [], shards: g.stage?.shards ?? [], pres: g.pres.stats, version: globalThis.EW?.VERSION,
     }),
   };
   globalThis.__dev = api;

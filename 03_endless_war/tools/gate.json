@@ -78,6 +78,22 @@
      "cmd": "node --test 03_endless_war/tools/tests/load-budget.test.mjs"
     },
     {
+     "id": "blessings",
+     "cmd": "node --test 03_endless_war/tools/tests/blessings.test.mjs"
+    },
+    {
+     "id": "audio",
+     "cmd": "node --test 03_endless_war/tools/tests/audio.test.mjs"
+    },
+    {
+     "id": "systems",
+     "cmd": "node --test 03_endless_war/tools/tests/systems.test.mjs"
+    },
+    {
+     "id": "i18n",
+     "cmd": "node --test 03_endless_war/tools/tests/i18n.test.mjs"
+    },
+    {
      "id": "slice-smoke",
      "cmd": "node 03_endless_war/tools/qa/slice-smoke.cjs",
      "timeoutSec": 300

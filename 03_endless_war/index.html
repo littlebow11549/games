@@ -4,45 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
-<title>無盡之戰</title>
+<title data-i18n="title">…</title>
 <script src="js/version.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="boot">載入中…</div>
+<div id="boot" data-i18n="boot.loading">…</div>
 
 <div id="menu" hidden>
-  <h1>無盡之戰</h1>
-  <p class="sub">垂直切片　1-1　1-2</p>
+  <h1 data-i18n="title"></h1>
+  <p class="sub" data-i18n="menu.sub"></p>
   <div id="stage-list"></div>
-  <label class="opt"><input id="reduce" type="checkbox"> 減少動態</label>
+  <div id="settings"></div>
 </div>
 
 <div id="hud">
   <div id="party">
-    <button class="pm" data-act="switch0"><kbd class="key">1</kbd><span class="pm-badge" style="--c:#E88826">焰</span><span class="pm-info"><b>衛焰</b><span class="pm-hp"><i></i></span></span></button>
-    <button class="pm" data-act="switch1"><kbd class="key">2</kbd><span class="pm-badge" style="--c:#6F6CFF">霆</span><span class="pm-info"><b>沈霆</b><span class="pm-hp"><i></i></span></span></button>
-    <button class="pm" data-act="switch2"><kbd class="key">3</kbd><span class="pm-badge" style="--c:#3FD0A8">芷</span><span class="pm-info"><b>白芷</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch0"><kbd class="key">1</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
+    <button class="pm" data-act="switch1"><kbd class="key">2</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
+    <button class="pm" data-act="switch2"><kbd class="key">3</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
   </div>
-  <div id="objective"><span class="tag">目標</span><span id="obj-text"></span></div>
+  <div id="objective"><span class="tag" data-i18n="hud.objective"></span><span id="obj-text"></span></div>
   <div id="room-name"></div>
-  <div id="meter"><i></i><b>共鳴 0</b></div>
+  <div id="meter"><i></i><b></b></div>
   <div id="bossbar" hidden><div class="bb-name"></div><div class="bb-bar"><i></i></div></div>
-  <button id="btn-help" class="corner" aria-label="暫停">?</button>
+  <button id="btn-help" class="corner" data-i18n-aria="hud.pause">?</button>
   <div id="banner"><b></b><span></span></div>
   <div id="toast"></div>
   <div id="dmg-layer"></div>
   <div id="ono-layer"></div>
-  <div id="key-move" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵 移動</div>
+  <div id="key-move" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-i18n="hud.keyMove"></span></div>
   <div id="joy-zone" aria-hidden="true"><div id="joy-base"><div id="joy-knob"></div></div></div>
   <div id="pad">
-    <button class="btn atk" data-act="attack"><kbd class="key">J</kbd><b id="atk-name">普攻</b></button>
-    <button class="btn dodge" data-act="dodge"><kbd class="key">Space</kbd><b>閃避</b></button>
-    <button class="btn skill" data-act="skill"><kbd class="key">K</kbd><span class="cd"></span><b id="skill-name">技能</b></button>
-    <button class="btn swap" data-act="switch"><kbd class="key">Tab</kbd><b>切換</b></button>
-    <button class="btn ult" data-act="ult"><kbd class="key">L</kbd><b>合力</b></button>
+    <button class="btn atk" data-act="attack"><kbd class="key">J</kbd><b id="atk-name"></b></button>
+    <button class="btn dodge" data-act="dodge"><kbd class="key">Space</kbd><b data-i18n="act.dodge"></b></button>
+    <button class="btn skill" data-act="skill"><kbd class="key">K</kbd><span class="cd"></span><b id="skill-name"></b></button>
+    <button class="btn swap" data-act="switch"><kbd class="key">Tab</kbd><b data-i18n="act.switch"></b></button>
+    <button class="btn ult" data-act="ult"><kbd class="key">L</kbd><b data-i18n="act.ult"></b></button>
+    <button class="btn summon" data-act="summon" hidden><kbd class="key">Q</kbd><span class="cd"></span><b></b></button>
+    <button class="btn interact" data-act="interact" hidden><kbd class="key">E</kbd><b data-i18n="act.interact"></b></button>
   </div>
-  <div id="devbar" hidden>評測模式 <button id="jump-boss">跳到首領</button></div>
+  <div id="hold" hidden><span data-i18n="awaken.prompt"></span><div class="bar"><i></i></div></div>
+  <div id="devbar" hidden><span data-i18n="dev.mode"></span> <button id="jump-boss" data-i18n="dev.jumpBoss"></button></div>
 </div>
 
 <div id="impact" aria-hidden="true"></div>
@@ -51,6 +54,6 @@
 <div id="overlay" hidden>
   <div class="ov-card"><h2 id="ov-title"></h2><p id="ov-body"></p><div id="ov-extra"></div><div class="ov-actions"></div></div>
 </div>
-<div id="rotate" aria-hidden="true"><div>請把手機轉回直式</div></div>
+<div id="rotate" aria-hidden="true"><div data-i18n="rotate.hint"></div></div>
 </body>
 </html>
