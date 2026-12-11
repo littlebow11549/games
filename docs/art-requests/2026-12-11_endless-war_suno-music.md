@@ -87,14 +87,14 @@
 |---|---|---|---|---|
 | 14 | elite | 第一次遇到獵獸部隊菁英（之後共用） | 2:00～3:00 循環 | rival duel anime theme, sharp strings, snare rolls, electric guitar riff, military brass, 152 BPM, G minor, loopable |
 | 15 | b1-zhuyan | 1-2 首領：朱厭 | 2:00～3:00 循環 | primal ape beast boss, tribal war drums, roaring brass, erhu screams, red alarm feeling, 150 BPM, D minor, loopable, no breakdown |
-| 16 | s-humanity | 第一次喚醒巨獸人性（之後每區首領戰後共用） | 2:00～3:00 循環 | emotional anime awakening scene, solo erhu and piano, gentle strings swell, tears and relief, 72 BPM, A major |
+| 16 | s-humanity | 第一次喚醒巨獸人性（之後每區首領戰後共用） | 1:30～2:30，不用循環 | emotional anime awakening scene, solo erhu and piano, gentle strings swell, tears and relief, 72 BPM, A major |
 
 ### 第二區 沉沒港區、深海神殿
 | 順序 | ID | 首次出現 | 長度／循環 | Style of Music |
 |---|---|---|---|---|
 | 17 | z2-explore | 探索 | 2:00～3:00 循環 | underwater sunken temple exploration, deep ambient pads, slow guzheng, whale-like low strings, water echo bells, mysterious, 80 BPM, D minor, loopable |
 | 18 | z2-combat | 一般戰鬥 | 2:00～3:00 循環 | aquatic anime battle theme, surging strings, taiko and tom grooves, dizi lead, rippling synth arps, tidal power, 144 BPM, D minor, loopable, high energy |
-| 19 | s-bond | 海瀾入隊、小隊羈絆 | 2:00～3:00 循環 | warm friendship anime scene, acoustic guitar, guzheng, light strings, hopeful, 88 BPM, G major |
+| 19 | s-bond | 海瀾入隊、小隊羈絆 | 1:30～2:30，不用循環 | warm friendship anime scene, acoustic guitar, guzheng, light strings, hopeful, 88 BPM, G major |
 | 20 | b2-xiangliu | 2-2 首領：相柳 | 2:00～3:00 循環 | nine-headed serpent boss, sinister low strings, venomous synth swells, deep taiko, twisting guzheng runs, 140 BPM, C# minor, loopable |
 
 ### 第三區 雷暴浮城、雷神塔
@@ -116,7 +116,7 @@
 |---|---|---|---|---|
 | 27 | z5-explore | 探索 | 2:00～3:00 循環 | celestial Kunlun core exploration, ethereal choir pads without words, crystal bells, slow guzheng, day-night shifting harmony, sacred and vast, 84 BPM, E major/E minor, loopable |
 | 28 | z5-combat | 一般戰鬥 | 2:00～3:00 循環 | final zone epic anime battle, full orchestra and rock band, bianzhong motif, erhu and dizi duet lead, heroic and desperate, 156 BPM, E minor, loopable |
-| 29 | s-sacrifice | 白崇的犧牲 | 2:00～3:00 循環 | heartbreaking sacrifice scene, slow strings, erhu lament, low choir pad without words, 60 BPM, B minor |
+| 29 | s-sacrifice | 白崇的犧牲 | 1:30～2:30，不用循環 | heartbreaking sacrifice scene, slow strings, erhu lament, low choir pad without words, 60 BPM, B minor |
 | 30 | b5-zhulong | 5-2 首領：燭龍 | 2:00～3:00 循環 | celestial dragon boss, epic orchestra and wordless choir, day-night key shifts, bianzhong and gong crashes, awe and dread, 138 BPM, E minor, loopable |
 
 ### 隱藏章 鏡淵
