@@ -107,7 +107,129 @@
 | op | 片頭主題曲（可以用專輯故事寫歌詞） | anime opening theme song, J-rock shonen, powerful vocals, guitars and orchestra, bianzhong bells, 168 BPM, uplifting chorus |
 | ed | 片尾曲 | anime ending ballad, emotional vocals, piano and strings, erhu solo, hopeful farewell, 82 BPM |
 
-- OP、ED 的歌詞可以從專輯歌詞改寫；要我協助寫歌詞請告訴中央。
+- OP、ED 的歌詞見下方「OP、ED 歌詞」。
+
+## OP、ED 歌詞（中央草稿，使用者 2026-12-11 要求代寫）
+- 兩首都是華語演唱，關掉 Instrumental，把下面的歌詞整段貼進 Lyrics 欄。
+- Style 加上 `Mandarin vocals`。
+- 歌詞依 STORY 寫：覺醒、巨獸原本是人、喚醒人性、人獸神歸一、白崇的犧牲；沒有劇透司鏡＝帝江。
+- 想改哪一句直接說。
+
+### OP《焚天之翼》
+Style：`anime opening theme song, J-rock shonen, powerful male Mandarin vocals, distorted guitars and orchestra, bianzhong bells, erhu riff, 168 BPM, uplifting explosive chorus`
+
+```
+[Intro: bianzhong bells, guitar riff]
+
+[Verse 1]
+崩落的高架 還亮著半盞燈
+雨把整座城 洗成灰色的夢
+耳機裡的心跳 越來越大聲
+有什麼在胸口 燒得發疼
+
+[Pre-Chorus]
+別說這是終點
+別說牠們只是怪物
+我聽見咆哮的最深處
+有人在喊 回家的路
+
+[Chorus]
+展開吧 焚天之翼
+把黑夜燒出一道裂隙
+就算世界 只剩廢墟
+我也要握緊 你的手臂
+衝破吧 無盡之戰
+讓失落的名字 再被呼喚
+人與獸與神 終將歸一
+這一次 我不會再放棄
+
+[Verse 2]
+雷光在顫抖 你說你還撐得住
+潮水淹過了 我們走過的路
+每一聲嘶吼 都曾經是誰的歌
+我不會忘記 你原本的輪廓
+
+[Pre-Chorus]
+別說來不及
+別讓恐懼替我選擇
+就算火會燒傷我自己
+也要照亮 你回來的路
+
+[Chorus]
+展開吧 焚天之翼
+把黑夜燒出一道裂隙
+就算世界 只剩廢墟
+我也要握緊 你的手臂
+衝破吧 無盡之戰
+讓失落的名字 再被呼喚
+人與獸與神 終將歸一
+這一次 我不會再放棄
+
+[Bridge]
+青銅的鐘聲 從遠古傳來
+一足的火鶴 在我血裡醒來
+如果代價 是燃盡自己
+那就讓我 成為你的光
+
+[Final Chorus]
+展開吧 焚天之翼
+燒穿命運寫好的結局
+我們的名字 刻在天際
+永遠不會 被誰抹去
+衝破吧 無盡之戰
+直到最後一盞燈 也不熄滅
+人與獸與神 終將歸一
+這一次 我們一起回家
+
+[Outro: guitar and bells, big ending]
+```
+
+### ED《燈火》
+Style：`anime ending ballad, gentle female Mandarin vocals, piano and strings, erhu solo, warm hopeful farewell, 82 BPM`
+
+```
+[Intro: piano]
+
+[Verse 1]
+戰火停下的清晨
+城市還在慢慢醒來
+斷掉的橋邊 有人點起了燈
+像你曾經 為我留的那一盞
+
+[Chorus]
+燈火啊 請替我記得
+那些來不及說的話
+有人走進光裡 再也沒回頭
+卻讓我們 學會了出發
+燈火啊 一盞接著一盞
+把回家的路 照亮吧
+
+[Verse 2]
+你說巨獸也會哭
+只是沒有人聽得懂
+現在我聽見了 那一聲聲呼喚
+原來都是 想被擁抱的溫柔
+
+[Chorus]
+燈火啊 請替我記得
+那些來不及說的話
+有人走進光裡 再也沒回頭
+卻讓我們 學會了出發
+燈火啊 一盞接著一盞
+把回家的路 照亮吧
+
+[Bridge: erhu solo]
+人與獸與神 並肩坐在黃昏下
+風把名字 一個一個送回家
+
+[Final Chorus]
+燈火啊 不會再熄滅
+因為我們 還在這裡
+謝謝你 把最後的光留給我們
+我會帶著它 繼續走下去
+
+[Outro: piano, soft ending]
+```
 
 ## 封面
 每首的封面另由 GPT 製作，見 [AR-047](2026-12-11_endless-war_music-covers.md)。
