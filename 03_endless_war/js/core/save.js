@@ -1,7 +1,7 @@
 // 存檔：正式與 ?dev=all 各用獨立鍵（data/combat/save-schema.json）。評測模式不寫紀錄。
 const KEYS = { normal: 'endless_war.save.v1', dev: 'endless_war.dev.v1' };
 const defaults = () => ({
-  version: 1, cleared: [], shards: [], summons: { unlocked: [], equipped: [] }, bonds: { unlocked: ['bond_weiyan_shenting'] },
+  version: 1, seen: { cutscenes: [] }, cleared: [], shards: [], summons: { unlocked: [], equipped: [] }, bonds: { unlocked: ['bond_weiyan_shenting'] },
   settings: { difficulty: 'normal', reduceMotion: false, muted: false, bgmVolume: 0.8, sfxVolume: 0.9, lang: 'zh-Hant' },
 });
 
@@ -11,7 +11,7 @@ export class Save {
     this.data = defaults();
     try {
       const raw = storage?.getItem(this.key);
-      if (raw) { const d = JSON.parse(raw), base = this.data; this.data = { ...base, ...d, settings: { ...base.settings, ...d.settings }, summons: { ...base.summons, ...d.summons }, bonds: { ...base.bonds, ...d.bonds } }; }
+      if (raw) { const d = JSON.parse(raw), base = this.data; this.data = { ...base, ...d, seen: { ...d.seen, cutscenes: Array.isArray(d.seen?.cutscenes) ? d.seen.cutscenes : [] }, settings: { ...base.settings, ...d.settings }, summons: { ...base.summons, ...d.summons }, bonds: { ...base.bonds, ...d.bonds } }; }
     } catch { /* 壞檔重來 */ }
   }
   get settings() { return this.data.settings; }

@@ -584,7 +584,15 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
   #banner.boss-intro span { font-size: 21px; }
 }
 
-.open-artbook { grid-column: 1 / -1; }
+.settings .open-artbook {
+  grid-column: 1 / -1; justify-self: stretch; min-height: 48px; padding: 8px 20px;
+  -webkit-appearance: none; appearance: none; background: #172e28; color: #ffe6a8;
+  border: 1px solid transparent; border-radius: 0;
+  border-image: url(../assets/runtime/ui/v2/dialog_choice_normal.png) 18 30 fill / 9px 15px / 0 stretch;
+  font: inherit; font-weight: 700; text-align: center;
+}
+.settings .open-artbook:active { border-image-source: url(../assets/runtime/ui/v2/dialog_choice_pressed.png); }
+.settings .open-artbook:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
 .artbook-reader {
   position: fixed; inset: 0; margin: auto; width: min(96vw, 1080px); height: min(92dvh, 890px);
   box-sizing: border-box; padding: 16px; border: 1px solid #a98a54; border-radius: 8px;

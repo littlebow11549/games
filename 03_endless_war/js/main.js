@@ -179,11 +179,19 @@ async function boot() {
     audio.music(game.menuTrack);
     focusButton.focus({ preventScroll: true });
   };
+  const replayButton = $('#title-replay');
+  const openingId = 'opening-verse1';
+  replayButton.hidden = !save.data.seen.cutscenes.includes(openingId);
   let replayOpening = false;
-  const finishOpening = () => {
+  const finishOpening = event => {
     if (opening.hidden) return;
+    if (event.type === 'ended' && replayButton.hidden) {
+      save.data.seen.cutscenes.push(openingId);
+      save.flush();
+      replayButton.hidden = false;
+    }
     closeOpening();
-    if (replayOpening) showTitle($('#title-replay'));
+    if (replayOpening) showTitle(replayButton);
     else showMap();
   };
   game.closeOpening = closeOpening;
@@ -207,7 +215,7 @@ async function boot() {
     $('#op-skip').focus({ preventScroll: true });
   };
   $('#title-start').addEventListener('click', () => startOpening(false));
-  $('#title-replay').addEventListener('click', () => startOpening(true));
+  replayButton.addEventListener('click', () => startOpening(true));
   video.addEventListener('ended', finishOpening);
   video.addEventListener('error', finishOpening);
   $('#op-skip').addEventListener('click', finishOpening);
