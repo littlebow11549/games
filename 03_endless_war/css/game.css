@@ -137,7 +137,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
 .opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
-.settings .opt { width: 168px; justify-content: flex-start; }
 .opt input[type=checkbox] { flex: 0 0 70px; }
 .ov-card { position: relative; }
 .ov-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ui-close) center / 36px 36px no-repeat; }
@@ -189,7 +188,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #menu-start { margin-top: 10px; min-height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; border: 0; color: #1a1207; font-size: 22px; font-weight: 900; letter-spacing: 6px; background: linear-gradient(90deg, #F4D486, #E8A84A); clip-path: polygon(0 0, 100% 0, 100% 72%, calc(100% - 16px) 100%, 0 100%); }
 #menu-start i::before { content: '⟶'; font-style: normal; font-size: 26px; font-weight: 400; }
 #menu-start:active { filter: brightness(.9); }
-@media (min-aspect-ratio: 1/1) { #menu { background-position: 50% 22%; } #menu .brief { width: min(440px, 48vw); margin-left: auto; min-height: 100%; justify-content: flex-end; background: linear-gradient(90deg, #0d141c00, #0d141ce6 30%); } }
 /* 進關載入（依使用者合格參考圖） */
 #loading { position: fixed; inset: 0; z-index: 55; background: var(--ink); }
 #loading img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -203,11 +201,14 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .ld-panel small { font-size: 14px; color: #c9d2dc; letter-spacing: 2px; }
 @media (prefers-reduced-motion: reduce) { .ld-bar i { transition: none; } }body:has(> #devbar:not([hidden])) #menu .brief { padding-bottom: 64px; }
 #menu-gear { z-index: 2; }
-@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
-  #menu .brief { padding: 64px 24px 12px; gap: 6px; }
-  #menu-area { font-size: 34px; }
-  #menu-desc { font-size: 13px; }
-  #stage-list button { min-height: 36px; padding: 4px 12px; }
-  #menu-start { min-height: 46px; margin-top: 4px; font-size: 18px; }
-  .mp { grid-template-columns: 34px 1fr; } .mp img { width: 34px; height: 34px; }
+
+/* 設定：條列式（左欄標籤、右欄控制項） */
+.settings { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 14px; align-items: center; justify-items: start; width: 100%; max-width: 340px; margin: 10px auto 0; text-align: left; }
+.settings .set-lab { min-width: 4.5em; font-size: 15px; color: #dfe5ea; }
+.settings .set-row.diff { justify-content: flex-start; }
+.settings .set-row.diff .rule { flex-basis: 100%; text-align: left; }
+.settings .opt { margin: 0; min-height: 44px; opacity: 1; }
+/* 標題與載入畫面只有直式：寬視窗（桌機）置中成直式欄，兩側留暗底。 */
+@media (min-aspect-ratio: 3/4) {
+  #menu, #loading, #story { left: 50%; right: auto; width: min(100vw, max(390px, 56.25vh)); transform: translateX(-50%); box-shadow: 0 0 0 100vmax #06090d; }
 }

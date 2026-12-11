@@ -26,7 +26,9 @@ async function boot() {
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
   globalThis.__game = flags.dev ? game : undefined;
 
-  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: game.kaijuOn || game.phase === 'combat' && (!game.paused || game.blessingOpen) ? 'combat' : 'menu', helpOpen: false }));
+  // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有戰鬥進行中可橫式。
+  const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
+  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: !show() && (game.kaijuOn || game.phase === 'combat' && (!game.paused || game.blessingOpen)) ? 'combat' : 'menu', helpOpen: false }));
   setInterval(() => { const b = gate.sync(); input.enabled = !b; }, 250);
   addEventListener('resize', () => gate.sync());
 

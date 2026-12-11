@@ -7,8 +7,9 @@ export function buildSettings(g) {
   const S = g.save.data.settings, D = g.data.difficulty.levels;
   const save = () => g.save.flush();
 
+  // 條列式：左欄標籤、右欄控制項。
+  const lab = document.createElement('span'); lab.className = 'set-lab'; lab.textContent = t('set.difficulty');
   const diff = document.createElement('div'); diff.className = 'set-row diff';
-  const lab = document.createElement('span'); lab.textContent = t('set.difficulty'); diff.appendChild(lab);
   const note = document.createElement('small'); note.className = 'rule';
   const paint = () => { for (const b of diff.querySelectorAll('button')) b.classList.toggle('on', b.dataset.diff === S.difficulty); note.textContent = D[S.difficulty].wipeRuleZh; };
   for (const id of LEVELS) {
@@ -19,12 +20,14 @@ export function buildSettings(g) {
   diff.appendChild(note);
 
   const check = (key, label, onChange) => {
+    const n = document.createElement('label'); n.className = 'set-lab'; n.textContent = t(label);
     const l = document.createElement('label'); l.className = 'opt';
     const i = document.createElement('input'); i.type = 'checkbox'; i.dataset.set = key; i.checked = !!S[key];
     i.addEventListener('change', () => { S[key] = i.checked; save(); onChange?.(i.checked); });
-    l.append(i, ` ${t(label)}`); return l;
+    i.id = n.htmlFor = `set-${key}`; i.setAttribute('aria-label', t(label));
+    l.append(i); return [n, l];
   };
-  box.append(diff, check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), check('reduceMotion', 'set.reduce'));
+  box.append(lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...check('reduceMotion', 'set.reduce'));
   paint();
   return box;
 }
