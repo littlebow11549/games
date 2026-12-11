@@ -265,6 +265,14 @@ export class Stage {
   onHeroDown(h) { this.g.hud.toast(t('toast.down', { name: h.name })); }
   onWipe() { if (this.done) return; this.done = true; this.g.result = 'lose'; this.g.hud.showEnd(false, this.endStats(this.g.lastHit)); }
   endStats(cause) { return { time: this.time, kills: this.kills, shards: this.shards.length, bless: this.blessings.length, awakenedBossId: this.awakenedBossId, cause: cause ?? null }; }
+  /** In QA mode only: show the real result screen without recording a clear. */
+  clearForQuickPass() {
+    if (!this.g.flags.quickPass || this.done) return false;
+    this.done = true; this.pending = [];
+    this.g.result = 'win'; this.g.hud.bossBar(null); this.g.audio?.play('sfx_ui_clear');
+    this.g.hud.showEnd(true, this.endStats());
+    return true;
+  }
   complete() {
     if (this.done) return; this.done = true;
     this.g.save.markClear(this.id);

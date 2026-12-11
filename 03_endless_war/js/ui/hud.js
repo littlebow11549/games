@@ -163,7 +163,7 @@ export class Hud {
   /** 結算：stats＝{ time, kills, shards, bless, cause }。過關有下一關且已解鎖才給「下一關」；死因沒有資料就不顯示。 */
   showEnd(win, stats = {}) {
     const g = this.g;
-    const next = win ? g.nextStageId() : null, canNext = !!next && g.save.isUnlocked(next, g.stageIds);
+    const next = win ? g.nextStageId() : null, canNext = !!next && (g.flags.quickPass || g.save.isUnlocked(next, g.stageIds));
     const acts = win ? [[t('btn.menu'), () => g.toMenu()]] : [[t('btn.retry'), () => g.retryAfterWipe()], [t('btn.menu'), () => g.toMenu()]];
     if (canNext) acts.unshift([t('btn.next'), () => g.enterStage?.(next) ?? g.startStage(next)]);
     const sec = Math.max(0, Math.round(stats.time ?? 0)), clock = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;

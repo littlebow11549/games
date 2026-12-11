@@ -2,7 +2,7 @@
 import { hasKey, t } from '../core/i18n.js';
 import { LEVELS } from '../combat/difficulty.js';
 
-// 展示已上線的三位開局角色圖示，不曝光未解鎖隊員或首領。
+// 設定可看核准的完整演出圖；其餘仍保留各自的技能圖示，不用概念稿冒充定案。
 const STARTER_ULT = ['weiyan', 'shenting', 'baizhi'];
 export function buildUltimateGallery(defs = []) {
   const heroes = STARTER_ULT.map(id => defs.find(h => h.id === id)).filter(h => h?.ult);
@@ -21,7 +21,19 @@ export function buildUltimateGallery(defs = []) {
     const hero = document.createElement('small'); hero.textContent = nameKey && hasKey(nameKey) ? t(nameKey) : nameZh;
     const skill = document.createElement('b'); skill.textContent = ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh;
     names.append(hero, skill);
-    item.append(icon, names); items.appendChild(item);
+    item.append(icon, names);
+    if (id === 'weiyan') {
+      const cutin = document.createElement('img');
+      cutin.className = 'set-ult-approved';
+      cutin.alt = skill.textContent;
+      cutin.width = 270; cutin.height = 442;
+      cutin.loading = 'lazy'; cutin.decoding = 'async';
+      const approved = new URL('../../assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png', import.meta.url);
+      approved.search = art.search;
+      cutin.src = approved.href;
+      item.append(cutin);
+    }
+    items.appendChild(item);
   }
   gallery.append(title, items);
   return gallery;

@@ -1,18 +1,18 @@
 // Quick Pass is opt-in and intentionally does not use the campaign save.
 const TEXT = {
   'zh-Hant': {
-    entry: '快速過關測試', mode: '測試模式', explain: '自由選關或略過本關，不記錄通關與獎勵。',
-    stages: '測試關卡', go: '進入關卡', skip: '略過本關 →', last: '已是最後一關',
+    entry: '快速過關測試', mode: '測試模式', explain: '自由選關或一鍵結算，不記錄通關與獎勵。',
+    stages: '測試關卡', go: '進入關卡', clear: '一鍵過關',
     exit: '回正式模式', busy: '演出進行中，結束後即可換關。',
   },
   en: {
-    entry: 'Quick Pass test', mode: 'Test mode', explain: 'Jump to any stage or skip the current one. Progress and rewards are not saved.',
-    stages: 'Test stage', go: 'Enter stage', skip: 'Skip stage →', last: 'Final stage',
+    entry: 'Quick Pass test', mode: 'Test mode', explain: 'Choose a stage or clear it in one tap. Progress and rewards are not saved.',
+    stages: 'Test stage', go: 'Enter stage', clear: 'Clear stage now',
     exit: 'Return to normal mode', busy: 'Wait for the current sequence to finish.',
   },
   ja: {
-    entry: 'クイッククリアテスト', mode: 'テストモード', explain: 'ステージ選択・スキップができます。進行や報酬は保存されません。',
-    stages: 'テストステージ', go: 'ステージへ', skip: 'スキップ →', last: '最終ステージ',
+    entry: 'クイッククリアテスト', mode: 'テストモード', explain: 'ステージ選択とワンタップクリアができます。進行や報酬は保存されません。',
+    stages: 'テストステージ', go: 'ステージへ', clear: '即時クリア',
     exit: '通常モードに戻る', busy: '演出が終わってから切り替えてください。',
   },
 };
@@ -71,8 +71,8 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
   }
   const actions = element(doc, 'div', '', 'ew-quick-actions');
   const go = element(doc, 'button', words.go);
-  const skip = element(doc, 'button', words.skip, 'ew-quick-skip');
-  go.type = skip.type = 'button';
+  const clear = element(doc, 'button', words.clear, 'ew-quick-trigger ew-quick-clear');
+  go.type = clear.type = 'button';
   const exit = element(doc, 'a', words.exit, 'ew-quick-exit');
   exit.href = quickPassHref(href, false);
   const feedback = element(doc, 'p', '', 'ew-quick-feedback');
@@ -88,22 +88,30 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
     feedback.textContent = '';
     panel.open = false;
     game.storySeen = null;
-    game.startStage(id, { briefing: false });
+    if (game.enterStage) void game.enterStage(id);
+    else game.startStage(id, { briefing: false });
   }
   function refresh() {
     if (!panel.open) return;
     const current = game.stage?.id;
-    skip.disabled = !quickPassStage(current, stages);
-    skip.textContent = skip.disabled && current === stages.at(-1) ? words.last : words.skip;
     if (stages.includes(current)) select.value = current;
     feedback.textContent = '';
   }
   panel.addEventListener('toggle', refresh);
   root.addEventListener('menu', refresh);
   go.addEventListener('click', () => jump(quickPassStage(game.stage?.id, stages, select.value)));
-  skip.addEventListener('click', () => jump(quickPassStage(game.stage?.id, stages)));
-  actions.append(go, skip);
+  clear.addEventListener('click', () => {
+    if (game.phase !== 'combat' || !game.stage || game.stage.done || game.paused || game.storyOn
+      || game.kaijuOn || game.openingActive || game.briefingOn || game.blessingOpen
+      || game.awakening || game.pres?.cutActive || doc.getElementById('story')
+      || !doc.getElementById('loading')?.hidden || !doc.getElementById('overlay')?.hidden) return;
+    panel.open = false;
+    game.stage.clearForQuickPass();
+  });
+  actions.append(go);
   body.append(explain, select, actions, exit, feedback);
   panel.append(control, body);
-  root.append(panel);
+  const bar = element(doc, 'div', '', 'ew-quick-bar');
+  bar.append(clear, panel);
+  root.append(bar);
 }
