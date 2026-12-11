@@ -59,3 +59,9 @@
 
 ## 交付紀錄
 （GPT 填寫）
+
+### 2026-12-11｜衛焰四款技能圖示
+
+依 `data/combat/heroes.json` 使用 ID `weiyan_atk`（火拳連擊）、`weiyan_flamedash`（爆炎衝刺）、`weiyan_featherkick`（焰羽迴踢）、`weiyan_ult`（畢方焚天）。依序以火拳、前衝爆芒、迴轉靴、畢方單足展翼做剪影；共用雲雷紋青銅框及玉色扣，技能主色為橙與象牙白，不以換色區分功能。
+
+[四款總覽](../../03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_overview_v1.png) 底列為 44 CSS px。每款交原生向量渲染 256 px 母圖及 88 px 透明 PNG；無文字，名稱仍由語言檔供應。已驗證尺寸、透明角與小尺寸辨識度；未整合 HUD 或測安全區。此批 4／24 角色技能，剩下五位角色與其他元件仍待做。[檔案與 SHA-256](../../03_endless_war/assets/records/endless_war_ar040_weiyan_icons_v1_sha256.csv)。
