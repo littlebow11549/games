@@ -37,3 +37,16 @@
 本線交付的兩項均待美術複審，遊戲接入由工程端安排。設定冊「主標、選單與戰鬥」已依序編入介面元件與首領三視圖。AR-051 D 以原線的最新 V2 血條及 V3 狀態小標為準。A、C、E、F 仍依各線實際認領與需求單追蹤。[D 段最新交件](2026-12-11-endless-war-foe-ui.md)
 
 設定冊完整與手機版共 159 頁。第 76 頁是水刃、雷火同心及六張按鈕，第 77 頁是小型巨獸正、側、背面。[兩頁審稿 PDF](../../03_endless_war/artbook/downloads/ar040-ar051b-review.pdf) · [十張 UI 素材包](../../03_endless_war/artbook/downloads/ar040-v23-art.zip) · [完整手機設定冊](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)
+
+## 1-1 中央車站｜出擊確認畫面
+
+使用者指定「出擊／返回」平均寬度，並請美術直接設計整頁。此版為 AR-040 第 29 項的構圖審稿，原線繼續負責介面切件。以都市概念圖 V3 的列車、斷軌與交通塔作為場景；三人使用 AR-042 既有常態半身畫，名下分別標出畢方、夔、九尾狐。主、次按鈕沿用 V2.3 淺玉與深玉箭頭。
+
+| 畫布 | 內容左右留白 | 操作列總寬 | 出擊與返回（各） | 中距 |
+|---|---:|---:|---:|---:|
+| 840 × 598 審稿 | 48 px | 744 px | 366 × 59 px | 12 px |
+| 390 × 844 手機 | 18 px | 354 px | 171 × 58 px | 12 px |
+
+兩個版本的三張隊伍卡與按鈕列共用左右邊界。按鈕寬為（內容寬 − 中距）÷ 2。已在輸出尺寸逐張檢查人名、任務文案、角色裁切與圖示位置。設定冊第 78 頁收錄兩種尺寸，本輪交付靜態美術，待使用者驗收。
+
+[840 × 598 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-wide.png) · [390 × 844 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png) · [可編輯版面與原圖連結](../../03_endless_war/assets/records/ar040_briefing_layout)

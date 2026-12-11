@@ -2054,6 +2054,24 @@
       "source": "sheet18 V3 ／ 三視輸入圖待審"
     },
     {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　出擊簡報",
+      "title": "中央車站｜出擊確認",
+      "intro": "以車站與斷軌提示作戰地點。隊伍卡呈現人物與山海血脈，下方的出擊與返回各占半欄。",
+      "columns": 2,
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-wide.png",
+          "label": "840 × 598　版面審稿"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png",
+          "label": "390 × 844　手機直式"
+        }
+      ]
+    },
+    {
       "kind": "landscape",
       "title": "末世都市",
       "section": "places",
