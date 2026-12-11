@@ -204,8 +204,10 @@
 |---|---|---|
 | `icons/endless_war_icon_skill_hailan_atk_v5_glyph(_88).png` | 44 px 下看起來像香蕉或牛角，看不出是水刃 | 刃身後緣加浪頭捲曲和兩三顆水滴，刃尖改成浪峰鋸齒；維持單色符號 |
 | `icons/endless_war_icon_skill_bond_weiyan_shenting_v5_glyph(_88).png` | 火焰旁的鉤形讀不出是雷 | 鉤形改成穿過火焰的鋸齒分叉閃電，與火交叉，表示「同心」 |
-| `ui/endless_war_ui_common_{primary,secondary}_{normal,pressed,disabled}_v3.png` | v2 是深綠矩形加銅框，和已定案 ui01 v3、ui05 v2 的淺玉色箭頭切角按鈕不一致 | **等使用者選定按鈕方案後再做**；建議依 `ui/endless_war_ar044_manga/primary-button.png`、`secondary-button.png` 的輪廓補按下與停用兩態 |
+| `ui/endless_war_ui_common_{primary,secondary}_{normal,pressed,disabled}_v3.png` | v2 是深綠矩形加銅框，和已定案 ui01 v3、ui05 v2 的淺玉色箭頭切角按鈕不一致 | **使用者 2026-12-11 選定沿用 AR-044 淺玉箭頭按鈕**：依 `ui/endless_war_ar044_manga/primary-button.png`、`secondary-button.png` 的輪廓與配色，補畫一般、按下、停用三態（含 9-slice 切線，2x 透明 PNG） |
 | HUD 搖桿、隊伍頭像框、血條框 v2 | 黑底銅橘，疊在 ui02 v2 上跳色 | **不用重做**，遊戲改用 AR-044 切片 |
+
+> 青銅色：使用者 2026-12-11 決定這批主框先接；**下一輪量產起，介面青銅統一為金青銅約 (186,153,91) 搭配淺玉**，新件一律照此。
 
 ### 2026-12-11｜世界地圖、六區節點與鏡淵遮霧（已交付待檢查）
 
