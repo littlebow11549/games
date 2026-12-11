@@ -80,7 +80,10 @@ export class Stage {
   // ---------- 喚醒（首領倒地後按住互動鍵） ----------
   onBossDown(b) {
     this.awakenFoe = b; this.hold = 0; this.g.hud.bossBar(null);
-    this.g.hud.banner(t('awaken.down'), t('awaken.downSub', { name: b.def.nameZh }));
+    const prompt = () => this.g.hud.banner(t('awaken.down'), t('awaken.downSub', { name: b.def.nameZh }));
+    // 雷神塔：倒地時交代墜落；若傷害跳過末階段，依序補播護人與墜落。
+    if (this.id === '3-2') this.beat(['boss_fight', 'boss_end'], prompt);
+    else prompt();
   }
   updateAwaken(dt, h) {
     const g = this.g, b = this.awakenFoe, need = b.def.awaken.holdSec;
@@ -95,7 +98,7 @@ export class Stage {
     g.awakening = true; b.dead = true; g.scene.remove(b.mesh);
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
     this.bossDead = true;
-    // 消散前的劇情卡（沒播過的第二階段劇情一併補播），播完才出喚醒字卡與結算。
+    // 未播過的段落依序補起；雷神塔正常流程此時只餘戰後對話。
     const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
       if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
@@ -104,7 +107,17 @@ export class Stage {
     });
   }
   /** 關卡中的劇情卡（js/ui/story.js STORY_BEATS）；沒有對應劇情時直接呼叫 after。 */
-  beat(timings, after) { return playBeat(this.g, timings, after); }
+  beat(timings, after) {
+    // 階段變更、致命傷可能發生在同一幀；等待畫面離場，再補還沒播過的段落。
+    if (this.pendingStory) {
+      return this.pendingStory.then(() => this.g.stage === this ? this.beat(timings, after) : false);
+    }
+    const result = playBeat(this.g, timings, after);
+    if (!this.g.storyOn) return result;
+    const tracked = result.finally(() => { if (this.pendingStory === tracked) this.pendingStory = null; });
+    this.pendingStory = tracked;
+    return tracked;
+  }
   dropSupply(x, z) { this.addPickup({ cx: x, cz: z }, 'supply', 0x6fd08a, 'supply'); }
 
   enterRoom(r) {

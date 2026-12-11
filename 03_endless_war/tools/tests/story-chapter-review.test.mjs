@@ -74,3 +74,24 @@ test('clearing an unrelated room does not use the office story hook', () => {
   Stage.prototype.clearRoom.call(stage, {id:'observatory', label:'觀測迴廊', bless:{}}, {});
   assert.deepEqual(events, ['observatory']);
 });
+
+
+test('3-2 down event queues the battle/fall CGs before the original awaken hint', () => {
+  const seen = [];
+  const target = {id:'3-2', hold:1, g:{hud:{bossBar(){seen.push('hide boss bar');}, banner(){seen.push('awaken hint');}}}, beat(keys,cb){seen.push(keys);this.finishStory=cb;}};
+  const boss = {def:{nameZh:'夔'}};
+  Stage.prototype.onBossDown.call(target,boss);
+  assert.equal(target.awakenFoe,boss);
+  assert.equal(target.hold,0);
+  assert.deepEqual(seen,['hide boss bar',['boss_fight','boss_end']]);
+  target.finishStory();
+  assert.deepEqual(seen,['hide boss bar',['boss_fight','boss_end'],'awaken hint']);
+});
+
+test('a beat queued behind a cutscene cannot fire after the player changes stage', async () => {
+  let resolve;
+  const stage={g:{stage:{}},pendingStory:new Promise(r=>{resolve=r;}),beat(){assert.fail('old stage callback ran');}};
+  const waiting=Stage.prototype.beat.call(stage,'boss_end',()=>assert.fail('old stage hint ran'));
+  resolve();
+  assert.equal(await waiting,false);
+});
