@@ -8,6 +8,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { startEmbers } from './ui/embers.js';
 import { playStory, showLoading, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
@@ -89,6 +90,7 @@ async function boot() {
     card.appendChild(x); card.querySelectorAll('.ov-actions button')[1]?.classList.add('ic-back');
   });
   buildMenu();
+  startEmbers($('#menu'), { reduce: () => game.reduceMotion });
   $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
   $('#boot').remove();
   if (flags.dev) { installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
