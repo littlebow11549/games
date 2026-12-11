@@ -1,4 +1,5 @@
 """Export lighter PDFs while preserving the font resources for every page."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,6 +24,21 @@ def export_mobile(source, target):
                     value = f"{fonts[font[3], font[4]]} 0 R"
                     if mobile.xref_get_key(page.xref, resource) != ("xref", value):
                         mobile.xref_set_key(page.xref, resource, value)
+            # Retain the exact pixels in user-approved visual references, including on mobile.
+            root = Path(__file__).resolve().parent
+            manifest = json.loads((root / "visual-book.json").read_text(encoding="utf-8"))
+            references = {
+                entry["title"]: asset["file"]
+                for entry in manifest["pages"]
+                if (asset := manifest["assets"].get(entry.get("asset"), {})).get("user_reference")
+            }
+            for _, title, number in mobile.get_toc():
+                if title in references:
+                    page = mobile[number - 1]
+                    images = page.get_images()
+                    if len(images) != 1:
+                        raise ValueError(f"Expected one reference image on page {number}.")
+                    page.replace_image(images[0][0], filename=str(root.parents[1] / references[title]))
             mobile.save(output, garbage=3, deflate=True)
             with fitz.open(output) as check:
                 assert original.get_toc() == check.get_toc()

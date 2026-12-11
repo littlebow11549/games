@@ -1,0 +1,138 @@
+{
+  "direction": "Transform the supplied reference board into ONE NEW finished full-bleed vertical 9:16 mobile game stage key illustration, 1080×1920 composition, with NO panels, lettering, numbers, logos, graphic border, interface, or typography. Use the board's TOP LEFT prior poster as the series art direction and camera composition ONLY; replace its setting, featured monster and team with this exact new scene. Use the model sheets on the board for fidelity. High-end vibrant anime shonen key art, fine confident ink, crisp two to three value cel shadows, foreground silhouette readable, restrained atmosphere and detailed tactile midground. Ancient bronze cloud scrolls and magic technology in a post-apocalyptic world. Upper 15% relatively open low-detail sky with room at left, main landmark/creature very large at center right in y=15–48%; exactly THREE distinct small bright teen party members in left foreground from behind in different poses, heads at y=42–48% and feet near 62%. Only those three, clearly readable. Lowest 38% is an uninterrupted expanse of darker low-detail scenic foreground appropriate for later overlay; no black rectangle or gradients to blank black. Light falls from upper left. No extra people in foreground, hidden-chapter content, gods, UI or text. Output only the beautiful vertical key art.",
+  "stages": [
+    {
+      "stage": "2-1",
+      "scene": "Half-submerged modern shipping port at high tide. A collapsed cantilever cargo crane dips diagonally into turquoise water. See the shadow of ONE vast undifferentiated creature beneath the surface, no identifiable face, no god. Blue-green mist, teal spray, floating shipping containers and cables, layered receding pier pilings, squad stand on top of an overturned stranded maritime cargo unit. Architectural landmark, crane and wave one bold graphic shape.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Baizhi: teal mint hair, white and turquoise hooded fox-motif outfit",
+        "Yueli: long pale blonde hair and ivory, violet and gold fitted coat"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet03_baizhi_v3_textless.png",
+        "endless_war_sheet04_yueli_v3_textless.png",
+        "endless_war_concept03_deepsea_v2.png"
+      ]
+    },
+    {
+      "stage": "2-2",
+      "scene": "Underwater flooded cyclopean bronze temple. Xiangliu, sea-green serpent, exactly NINE DISTINCT HEADS on NINE long necks, fan them in an asymmetric crown with negative space between all nine heads, one coiled turquoise body beneath. Each head bears the reference's pale face/mane. Deep cobalt and cold cyan, shafts from UL, suspended air bubbles, monumental temple gate on one side of frame; team seen on a submerged viewing causeway from rear.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Yueli: long pale blonde hair and ivory, violet and gold fitted coat",
+        "Hailan: teal dark hair, red cropped jacket, fitted charcoal and navy trousers"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet04_yueli_v3_textless.png",
+        "endless_war_sheet05_hailan_v3_textless.png",
+        "endless_war_sheet12_xiangliu_v2.png",
+        "endless_war_concept03_deepsea_v2.png"
+      ],
+      "revision": "九首各有獨立頸部，依 sheet12 調整為白髮人面。"
+    },
+    {
+      "stage": "3-1",
+      "scene": "Violent thunderstorm floating city. Luminous stacked fortress suspended on a basalt island; its elevated rail is a continuous box-girder causeway; heavy anchor chains tie island to high rock away from rail. Two pointed Federation pursuit airships cast hostile searchlight cones through purple rain. Emphasis on a dramatic cobalt-violet thundercloud shelf cut by violet lightning in the mid distance. Squad stand on rain-slick skybridge.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Shenting: slim silver-lavender short-haired male teen with long dark purple combat coat and lightning spear",
+        "Hailan: teal dark hair, red cropped jacket, fitted charcoal and navy trousers"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet02_shenting_v3_textless.png",
+        "endless_war_sheet05_hailan_v3_textless.png",
+        "endless_war_concept05_storm_v3.png"
+      ]
+    },
+    {
+      "stage": "3-2",
+      "scene": "View looking down from broken parapet across height and clouds at a mighty cylindrical Thunder Tower. Kui, a huge midnight bull-like thunder beast with windswept mane and a SINGLE visible thunder-hoof, STOMPS DOWN on the top disc of the tower. Single vertical white-violet lightning bolt shoots through the one foot, scatters radial flashes beneath, incredible towering thunderhead depth, bright lavender white corona against ultramarine. Team look down toward tower from a higher broken overlook.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Baizhi: teal mint hair, white and turquoise hooded fox-motif outfit",
+        "Hailan: teal dark hair, red cropped jacket, fitted charcoal and navy trousers"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet03_baizhi_v3_textless.png",
+        "endless_war_sheet05_hailan_v3_textless.png",
+        "endless_war_sheet13_kui_v2.png",
+        "endless_war_concept05_storm_v3.png"
+      ]
+    },
+    {
+      "stage": "4-1",
+      "scene": "Vast terraced open-pit wasteland mine, giant stepped ochre horseshoe terraces carved into the whole landscape. A convoy of tiny mine trucks evacuates on the curving switchback road visible mid-upper image making a strong S-curve with trailing dust ribbons. Rusty excavator bucket wheel as midground scale accent. Blazing low left honey-yellow sun, warm saffron dust, long violet-brown shadows. Team atop excavated stone rim.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Baizhi: teal mint hair, white and turquoise hooded fox-motif outfit",
+        "Shipo: broad-shouldered short dark-haired teenage boy in black and ochre armored bulky gear"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet03_baizhi_v3_textless.png",
+        "endless_war_sheet06_shipo_v3_textless.png",
+        "endless_war_concept07_earth_v2.png"
+      ]
+    },
+    {
+      "stage": "4-2",
+      "scene": "Subterranean world-heart beast-core furnace hall. Giant Paoxiao, goat-bodied mythic predator with a disturbing humanlike face, curling horns, shaggy pale mane and magenta bronze-core breastplate, armpit eye detail per official beast design. Perched and crouched between massive riveted pipelines that transport incandescent beast-cores like beads of lava, red-hot slits. Lava red, sooty smoke, bright copper reflections, angular forge bridges. Team huddle on black basalt rim. A face-off with the mythic beast, no human victims.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Shipo: broad-shouldered short dark-haired teenage boy in black and ochre armored bulky gear",
+        "Yueli: long pale blonde hair and ivory, violet and gold fitted coat"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet06_shipo_v3_textless.png",
+        "endless_war_sheet04_yueli_v3_textless.png",
+        "endless_war_sheet14_paoxiao_v2.png",
+        "endless_war_concept07_earth_v2.png"
+      ]
+    },
+    {
+      "stage": "5-1",
+      "scene": "Kunlun core: impossibly majestic pale bronze, jade and white ancient concentric ring architecture sheltering a suspended faceted arcane crystal at the boundary of day and night, brilliant gold on left, midnight teal on right. Only a single huge half-open gold eye and a few overlapping ancient serpent scales visible embedded in darkness between rings at middle-right. Do not reveal the creature, no head, no snout, no full dragon, no deity or divine humanoids. Squad on bronze-inlaid luminous floor gazing into mechanism.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Baizhi: teal mint hair, white and turquoise hooded fox-motif outfit",
+        "Yueli: long pale blonde hair and ivory, violet and gold fitted coat"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet03_baizhi_v3_textless.png",
+        "endless_war_sheet04_yueli_v3_textless.png",
+        "endless_war_concept09_kunlun-day_v2.png"
+      ]
+    },
+    {
+      "stage": "5-2",
+      "scene": "Between heaven and earth. Monumental full-body Zhulong: long red and gold scaled serpent with the official majestic human-faced head, red streaming hair, a complete sinuous coiling silhouette suspended in open sky between separated layers of heaven and earth. Two celestial discs, brilliant sun on the left and pale thin visible moon on the right, held in one image of dusk and dawn. Observe the reference's red flowing robes/mane transitioning clearly into the endless limbless broad serpent body. Solar-gold and vermilion across blue-black sky. Squad at broken bronze world-gate.",
+      "party": [
+        "Weiyan: spiky dark-haired male teen, orange and white hooded jacket trousers, headphones, shoulder bag",
+        "Baizhi: teal mint hair, white and turquoise hooded fox-motif outfit",
+        "Shenting: slim silver-lavender short-haired male teen with long dark purple combat coat and lightning spear"
+      ],
+      "references": [
+        "endless_war_style01_main-menu_v2.png",
+        "endless_war_sheet01_weiyan_v3_textless.png",
+        "endless_war_sheet03_baizhi_v3_textless.png",
+        "endless_war_sheet02_shenting_v3_textless.png",
+        "endless_war_sheet15_zhulong_v2.png",
+        "endless_war_concept10_kunlun-night_v2.png"
+      ]
+    }
+  ]
+}

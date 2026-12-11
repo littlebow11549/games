@@ -20,12 +20,12 @@
       "sha256": "1479e64c1e1af634dce97c9958985622c7b93698f101e183d987c63ca4e2e5b8"
     },
     "landscape": {
-      "file": "../endless_war_ui03_hud-landscape_v2.png",
+      "file": "../endless_war_ui03_hud-landscape_v3.png",
       "size": [
         1920,
         1080
       ],
-      "sha256": "13600b38b861ef72d0661053cc4cc6698da05bac83cb3d1aa9f3dac70e5f8ddb"
+      "sha256": "8d60c91786b2ce2c52980d15b415d2cf040e80b86ca2bb941a8f2cd6a933b5de"
     },
     "loading": {
       "file": "../endless_war_ui04_loading_v3.png",

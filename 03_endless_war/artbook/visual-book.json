@@ -1,9 +1,9 @@
 {
   "title": "無盡之戰",
   "subtitle": "遊戲視覺設定冊",
-  "edition": "第二版・末世都市出擊增訂",
+  "edition": "第二版・角色與遊戲美術合訂",
   "version": "2.3",
-  "date": "2026.12.10",
+  "date": "2026.12.11",
   "sources": [
     "03_endless_war/KICKOFF.md",
     "03_endless_war/STORY.md",
@@ -22,12 +22,12 @@
     {
       "id": "world",
       "title": "世界與視覺語言",
-      "summary": "崑崙裂變、破曉小隊與山海血脈"
+      "summary": "崑崙裂變與二十四幕劇情插畫"
     },
     {
       "id": "people",
       "title": "角色與山海靈體",
-      "summary": "十張人物設定、衛焰覺醒分鏡與隨行靈體"
+      "summary": "人物造型、三視圖、覺醒分鏡與對話表情"
     },
     {
       "id": "cast",
@@ -37,7 +37,7 @@
     {
       "id": "play",
       "title": "主標、選單與戰鬥",
-      "summary": "畢方主標、五張介面母圖與漫畫演出"
+      "summary": "主標、出擊、實機流程與戰鬥演出"
     },
     {
       "id": "places",
@@ -47,12 +47,12 @@
     {
       "id": "beasts",
       "title": "巨獸與神祇",
-      "summary": "巨獸、神焰變身、尺度與都市決戰"
+      "summary": "巨獸、決戰尺度與建模輸入圖"
     },
     {
       "id": "music",
       "title": "音樂與封面",
-      "summary": "隱藏章三首曲目的封面意象"
+      "summary": "隱藏章封面與三十五首配樂圖錄"
     },
     {
       "id": "profiles",
@@ -81,22 +81,22 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet03_baizhi_v3_archive.png"
     },
     "char04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3_archive.png"
     },
     "char05": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3_archive.png"
     },
     "char06": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3_archive.png"
     },
     "char07": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3_archive.png"
     },
     "char08": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3_archive.png"
     },
     "char09": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3_archive.png"
     },
     "char10": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet10_sijing_v2.png"
@@ -228,7 +228,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast03_harbor-villager.png"
     },
     "cast04": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite_v2.png"
     },
     "cast05": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast05_core-guard.png"
@@ -237,7 +237,7 @@
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast06_yan-family.png"
     },
     "cast07": {
-      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee.png"
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee_v2.png"
     },
     "cast08": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_cast08_festival-citizen.png"
@@ -276,13 +276,14 @@
       "file": "03_endless_war/assets/source/pic/ui/endless_war_ui02_hud-portrait_v2.png"
     },
     "ui03_hud-landscape": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui03_hud-landscape_v2.png"
+      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui03_hud-landscape_v3.png"
     },
     "ui05_controls": {
       "file": "03_endless_war/assets/source/pic/ui/endless_war_ui05_controls_v2.png"
     },
     "manga": {
-      "file": "03_endless_war/assets/source/pic/style/endless_war_style04_manga-fx_v2.png"
+      "file": "03_endless_war/assets/source/pic/reference/cutin-approved/weiyan-bifang-fentian-user.png",
+      "user_reference": true
     },
     "giant": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_sheet19_giant-bifang.png"
@@ -343,6 +344,168 @@
       ],
       "note": "近未來裝備沿用人的身形，靈獸以剪影表明血脈。古銅刻紋與發光管線貫穿城市和巨獸，將兩種力量的共同起源留在畫面裡。",
       "edition_note": "本次沿著三名起始隊員的出擊路線增訂。衛焰在城市尺度的決戰中與畢方融為一體，火核裡的身影仍然清醒。"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "都市與初次出擊",
+      "intro": "依遊戲劇情順序，由左至右閱讀。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg01_prologue-city.png",
+          "label": "01　都市甦醒"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg02_first-mission.png",
+          "label": "02　小隊出發"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg03_zhuyan-rises_v2.png",
+          "label": "03　朱厭甦醒"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg04_yueli-descends_v2.png",
+          "label": "04　月璃降臨"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "打賭與漁村記憶",
+      "intro": "依遊戲劇情順序，由左至右閱讀。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg05_the-bet_v2.png",
+          "label": "05　衛焰的賭約"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg06_save-me_v2.png",
+          "label": "06　求救"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg07_hailan-ambush.png",
+          "label": "07　海瀾突襲"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg08_village-memory.png",
+          "label": "08　漁村記憶"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "雷暴中的夥伴",
+      "intro": "依遊戲劇情順序，由左至右閱讀。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg09_confession.png",
+          "label": "09　坦白"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg10_kui-shield.png",
+          "label": "10　夔的守護"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg11_fall.png",
+          "label": "11　墜落"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg12_blame.png",
+          "label": "12　責難"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "礦區與崑崙",
+      "intro": "依遊戲劇情順序，由左至右閱讀。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg13_shipo-defects.png",
+          "label": "13　石破倒戈"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg14_brother.png",
+          "label": "14　兄弟"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg15_father.png",
+          "label": "15　父女"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg16_shenting-returns.png",
+          "label": "16　沈霆歸隊"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "託付與告別",
+      "intro": "依遊戲劇情順序，由左至右閱讀。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg17_all-to-yueli.png",
+          "label": "17　託付月璃"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg18_baichong-stays.png",
+          "label": "18　白崇留下"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg19_carnival.png",
+          "label": "19　慶典・待修"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg20_mirror-shatters.png",
+          "label": "20　鏡碎"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "world",
+      "series": "AR-042　／　劇情插畫",
+      "title": "鏡淵與重建",
+      "intro": "內部設定・隱藏章劇透。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg21_sijing-reveal.png",
+          "label": "21　藏鏡者"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg22_gods-descend.png",
+          "label": "22　諸神降臨・待修"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg23_divine-bifang.png",
+          "label": "23　神焰畢方"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg24_order-restored.png",
+          "label": "24　秩序重建"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
     },
     {
       "kind": "plate",
@@ -511,6 +674,141 @@
           "owner": "院長司鏡"
         }
       ]
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "衛焰的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "沈霆的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "白芷的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "月璃的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "海瀾的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
     },
     {
       "kind": "cast_index",
@@ -827,6 +1125,24 @@
       "design_note": "此頁是司鏡的真身與靈體，兩者沿用同一身分。"
     },
     {
+      "kind": "gallery",
+      "section": "cast",
+      "series": "AR-044　／　精靈小修",
+      "title": "猙與青耕",
+      "intro": "獵獸菁英的猙以硬邊火紋收束輪廓；訓練所學員的青耕以透光羽緣區分明暗。兩張修訂稿待複審。",
+      "columns": 2,
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit27_zheng_v2.png",
+          "label": "猙　／　獵獸菁英"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/sheet/endless_war_spirit28_qinggeng_v2.png",
+          "label": "青耕　／　訓練所學員"
+        }
+      ]
+    },
+    {
       "kind": "branding",
       "title": "遊戲主標誌",
       "section": "play",
@@ -896,9 +1212,9 @@
       "section": "play",
       "asset": "ui03_hud-landscape",
       "eyebrow": "AR-037 ／ 橫向配置",
-      "caption": "橫式把隊伍資訊收在左側，右下留給技能與閃避。掩體和紅色斜紋扇面仍在視線中央。",
+      "caption": "衛焰出戰時，右下方由常用到低頻依序安排火拳連擊、爆炎衝刺、閃避及合力技。左側隊伍欄標出目前出戰者。",
       "note": "",
-      "source": "介面設計母圖・審稿版"
+      "source": "AR-044 修訂・待複審"
     },
     {
       "kind": "portrait",
@@ -911,13 +1227,737 @@
       "source": "介面設計母圖・審稿版"
     },
     {
-      "kind": "plate",
+      "kind": "portrait",
       "asset": "manga",
-      "title": "漫畫戰鬥演出",
-      "caption": "同一記火拳先以彩色演出命中，再以單幀黑白反轉加重力道。喊招特寫與擬聲字靠畫面邊緣，紅色預警留在交戰區。",
+      "title": "畢方焚天",
+      "caption": "衛焰的拳頭伸向鏡頭，火翼橫切戰場。紅金色的「畢方焚天」從左下向右挑起，直接壓在拳頭前方。",
       "section": "play",
-      "eyebrow": "漫畫演出",
-      "source": "漫畫演出・審稿版"
+      "eyebrow": "衛焰　／　喊招演出",
+      "source": "使用者定案原圖",
+      "note": "本頁嵌入使用者提供的完整定案截圖。背景、人物、字的位置與前後層次均以右圖為準。"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-037・038　／　畫面定案參考",
+      "title": "出擊與讀取",
+      "intro": "出擊頁提供隊伍與操作；讀取頁讓出中央給 Logo、衛焰和畢方，進度集中在底部。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png",
+          "label": "出擊簡報"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png",
+          "label": "載入畫面"
+        }
+      ],
+      "columns": 2,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　1",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_atk_v3.png",
+          "label": "火拳連擊"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_flamedash_v3.png",
+          "label": "爆炎衝刺"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_featherkick_v4.png",
+          "label": "焰羽迴踢"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_ult_v3.png",
+          "label": "畢方焚天"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_atk_v3.png",
+          "label": "雷槍突刺"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_chain_v4.png",
+          "label": "連鎖閃電"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_stomp_v3.png",
+          "label": "夔足雷踏"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_ult_v3.png",
+          "label": "雷霆萬鈞"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_atk_v4.png",
+          "label": "遠程狐火"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_healzone_v3.png",
+          "label": "治療區・淨化"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　2",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_foxorbs_v3.png",
+          "label": "狐火散華"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_ult_v3.png",
+          "label": "九尾天狐"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_atk_v3.png",
+          "label": "晝光弧"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_dayshield_v3.png",
+          "label": "晝之盾"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_nightveil_v3.png",
+          "label": "瞑之幕"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_ult_v3.png",
+          "label": "聖女的奇蹟"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_atk_v4.png",
+          "label": "水刃"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_tidedash_v3.png",
+          "label": "潮汐突進"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_glide_v3.png",
+          "label": "飛魚躍"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_ult_v3.png",
+          "label": "文鰩潮嘯"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　3",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_atk_v3.png",
+          "label": "岩拳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_shell_v3.png",
+          "label": "玄甲盾"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_quake_v4.png",
+          "label": "旋龜震地"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_ult_v3.png",
+          "label": "旋龜鎮岳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_divine_bifang_v4.png",
+          "label": "神焰・畢方"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_dodge_v3.png",
+          "label": "閃避"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_switch_v3.png",
+          "label": "切換"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_shenting_v4.png",
+          "label": "雷火同心"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_shenting_baizhi_v3.png",
+          "label": "雷狐淨天"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_baizhi_v4.png",
+          "label": "焰狐並肩"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　4",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_yueli_weiyan_v4.png",
+          "label": "晝焰鎮魂"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_hailan_shipo_v3.png",
+          "label": "潮岩共陣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhuyan_v3.png",
+          "label": "朱厭"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_xiangliu_v3.png",
+          "label": "相柳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_kui_v3.png",
+          "label": "夔"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_paoxiao_v3.png",
+          "label": "狍鴞"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhulong_v3.png",
+          "label": "燭龍"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　介面元件",
+      "title": "按鈕、面板與量表　1",
+      "intro": "依交付清單排列，保留按下、冷卻與停用等狀態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_primary_normal_v2.png",
+          "label": "一般主按鈕常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_secondary_normal_v2.png",
+          "label": "一般副按鈕常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_primary_pressed_v2.png",
+          "label": "一般主按鈕按下"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_secondary_pressed_v2.png",
+          "label": "一般副按鈕按下"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_primary_disabled_v2.png",
+          "label": "一般主按鈕停用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_secondary_disabled_v2.png",
+          "label": "一般副按鈕停用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_toggle_on_v1.png",
+          "label": "一般開關開"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_toggle_off_v1.png",
+          "label": "一般開關關"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_slider_track_v1.png",
+          "label": "一般滑桿軌道"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_slider_knob_v1.png",
+          "label": "一般滑桿把手"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　介面元件",
+      "title": "按鈕、面板與量表　2",
+      "intro": "依交付清單排列，保留按下、冷卻與停用等狀態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_tab_active_v2.png",
+          "label": "一般分頁選取"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_tab_idle_v2.png",
+          "label": "一般分頁待機"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_close_v1.png",
+          "label": "一般關閉"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_common_back_v1.png",
+          "label": "一般返回"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_skip_v1.png",
+          "label": "對話略過"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_panel_v2.png",
+          "label": "對話面板"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_nameplate_v2.png",
+          "label": "對話名牌"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_choice_normal_v2.png",
+          "label": "對話選項常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_choice_pressed_v2.png",
+          "label": "對話選項按下"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_result_panel_v2.png",
+          "label": "結算面板"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　介面元件",
+      "title": "按鈕、面板與量表　3",
+      "intro": "依交付清單排列，保留按下、冷卻與停用等狀態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_result_failure_panel_v2.png",
+          "label": "結算敗北面板"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_fragment_progress_frame_v2.png",
+          "label": "碎片進度框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_fragment_memory_frame_v2.png",
+          "label": "碎片記憶框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_blessing_frame_common_v2.png",
+          "label": "祝福框一般"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_blessing_frame_rare_v2.png",
+          "label": "祝福框稀有"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_blessing_frame_legendary_v2.png",
+          "label": "祝福框傳說"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_base_party_frame_v2.png",
+          "label": "據點隊伍框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_base_codex_frame_v2.png",
+          "label": "據點圖鑑框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_base_music_frame_v2.png",
+          "label": "據點音樂框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_joystick_base_v2.png",
+          "label": "戰鬥搖桿據點"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　介面元件",
+      "title": "按鈕、面板與量表　4",
+      "intro": "依交付清單排列，保留按下、冷卻與停用等狀態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_joystick_knob_v2.png",
+          "label": "戰鬥搖桿把手"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_party_avatar_frame_v2.png",
+          "label": "戰鬥隊伍頭像框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_hp_meter_frame_v2.png",
+          "label": "戰鬥生命量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_hp_meter_fill_v1.png",
+          "label": "戰鬥生命量表填色"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_resonance_meter_frame_v1.png",
+          "label": "戰鬥共鳴量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_resonance_meter_fill_v1.png",
+          "label": "戰鬥共鳴量表填色"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_overdrive_meter_frame_v1.png",
+          "label": "戰鬥超載量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_overdrive_meter_fill_v2.png",
+          "label": "戰鬥超載量表填色"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_boss_meter_frame_v2.png",
+          "label": "戰鬥首領量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_boss_meter_fill_v2.png",
+          "label": "戰鬥首領量表填色"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　介面元件",
+      "title": "按鈕、面板與量表　5",
+      "intro": "依交付清單排列，保留按下、冷卻與停用等狀態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_left_meter_frame_v1.png",
+          "label": "巨獸左量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_left_meter_fill_v1.png",
+          "label": "巨獸左量表填色"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_right_meter_frame_v1.png",
+          "label": "巨獸右量表框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_right_meter_fill_v1.png",
+          "label": "巨獸右量表填色"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_action_normal_v1.png",
+          "label": "戰鬥動作常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_action_pressed_v1.png",
+          "label": "戰鬥動作按下"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_action_cooldown_v1.png",
+          "label": "戰鬥動作冷卻"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_hud_action_disabled_v1.png",
+          "label": "戰鬥動作停用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_timer_frame_v1.png",
+          "label": "巨獸計時框"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/ui/endless_war_ui_kaiju_counter_frame_v1.png",
+          "label": "巨獸計數框"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-041　／　戰鬥特效",
+      "title": "線條、紋理與預警　1",
+      "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_flow_tile_v1.png",
+          "label": "流動紋理",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_landscape_v2_ink.png",
+          "label": "漫畫集中線橫式墨線",
+          "background": "#C6D4D4"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_landscape_v2_light.png",
+          "label": "漫畫集中線橫式亮線",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_portrait_v2_ink.png",
+          "label": "漫畫集中線直式墨線",
+          "background": "#C6D4D4"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_portrait_v2_light.png",
+          "label": "漫畫集中線直式亮線",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_hit_spark_v1.png",
+          "label": "漫畫命中火花",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_impact_mask_v1.png",
+          "label": "漫畫衝擊遮罩",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_landscape_v2_ink.png",
+          "label": "漫畫速度線橫式墨線",
+          "background": "#C6D4D4"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-041　／　戰鬥特效",
+      "title": "線條、紋理與預警　2",
+      "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_landscape_v2_light.png",
+          "label": "漫畫速度線橫式亮線",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_portrait_v2_ink.png",
+          "label": "漫畫速度線直式墨線",
+          "background": "#C6D4D4"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_portrait_v2_light.png",
+          "label": "漫畫速度線直式亮線",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_noise_tile_v1.png",
+          "label": "雜訊紋理",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_circle_mask_v1.png",
+          "label": "預警圓遮罩",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_circle_v2.png",
+          "label": "預警圓",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_fan_mask_v1.png",
+          "label": "預警扇形遮罩",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_fan_v2.png",
+          "label": "預警扇形",
+          "background": "#192B38"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-041　／　戰鬥特效",
+      "title": "線條、紋理與預警　3",
+      "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_line_mask_v1.png",
+          "label": "預警直線遮罩",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_line_v2.png",
+          "label": "預警直線",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_masks_v1.png",
+          "label": "預警遮罩總覽",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_ring_mask_v1.png",
+          "label": "預警環遮罩",
+          "background": "#192B38"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_telegraph_ring_v2.png",
+          "label": "預警環",
+          "background": "#192B38"
+        }
+      ],
+      "columns": 4,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "從標題到戰鬥",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/01_title.jpg",
+          "label": "標題"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/02_settings.jpg",
+          "label": "設定"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/03_story.jpg",
+          "label": "對話"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/04_loading.jpg",
+          "label": "載入"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/05_briefing.jpg",
+          "label": "簡報"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/06_combat_hud.jpg",
+          "label": "戰鬥"
+        }
+      ],
+      "columns": 6,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "從暫停到結算",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/07_pause.jpg",
+          "label": "暫停"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/08_blessing.jpg",
+          "label": "祝福"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/09_boss.jpg",
+          "label": "首領"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/10_victory.jpg",
+          "label": "勝利"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/11_defeat.jpg",
+          "label": "敗北"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "橫式與巨獸決戰",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/12_combat_landscape.jpg",
+          "label": "橫式戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/13_kaiju_clash.jpg",
+          "label": "決戰"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/14_kaiju_after.jpg",
+          "label": "交鋒後"
+        }
+      ],
+      "columns": 2,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "DOT　／　V2.3 複審紀錄",
+      "title": "主面板的飾件與伸縮",
+      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_director_review_v2/panels-before-after.jpg",
+          "label": "DOT 複審對照稿"
+        }
+      ],
+      "columns": 1,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "DOT　／　V2.3 複審紀錄",
+      "title": "技能圖示與預警紋理",
+      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_director_review_v2/skills-vfx-proof.jpg",
+          "label": "DOT 複審對照稿"
+        }
+      ],
+      "columns": 1,
+      "background": "#192B38"
     },
     {
       "kind": "landscape",
@@ -1164,6 +2204,48 @@
       "source": "巨獸決戰・審稿版"
     },
     {
+      "kind": "gallery",
+      "section": "beasts",
+      "series": "AR-036・AR-039　／　建模前置",
+      "title": "人形與朱厭的模型輸入圖",
+      "intro": "前三張為人物正面，右側為朱厭三視圖。這批供建模比對，模型另行交付。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model01_weiyan_input_front_v2.png",
+          "label": "衛焰"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model02_shenting_input_front_v2.png",
+          "label": "沈霆"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model03_baizhi_input_front_v2.png",
+          "label": "白芷"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/beasts/endless_war_beast01_zhuyan_input_turnaround_v2.png",
+          "label": "朱厭"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "series": "DOT　／　V2.3 複審紀錄",
+      "title": "劇情與建模圖修訂",
+      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_director_review_v2/cinematics-models-proof.jpg",
+          "label": "DOT 複審對照稿"
+        }
+      ],
+      "columns": 1,
+      "background": "#192B38"
+    },
+    {
       "kind": "portrait",
       "title": "青銅之鐘",
       "section": "music",
@@ -1189,6 +2271,212 @@
       "caption": "衛焰穿著白橙街服衝向帝江，畢方的火翼在他身後展開。神火與深藍虛空沿相反的對角線相撞，上方的古神輪廓見證最後一擊。",
       "eyebrow": "Dark Trance",
       "source": "專輯封面設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　01–06",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover40_op.png",
+          "label": "01　片頭"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover41_title.png",
+          "label": "02　標題"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover42_base.png",
+          "label": "03　據點"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover43_map.png",
+          "label": "04　世界地圖"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover44_briefing.png",
+          "label": "05　作戰簡報"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover45_z1-explore.png",
+          "label": "06　末世都市探索・待修"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　07–12",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover46_z1-combat.png",
+          "label": "07　末世都市戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover47_rest.png",
+          "label": "08　休息站"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover48_boss-intro.png",
+          "label": "09　首領登場・退回"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover49_b0-miniboss.png",
+          "label": "10　車站巢核・待修"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover50_win.png",
+          "label": "11　勝利"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover51_lose.png",
+          "label": "12　敗北"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　13–18",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover52_result.png",
+          "label": "13　結算"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover53_elite.png",
+          "label": "14　聯邦菁英"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover54_b1-zhuyan.png",
+          "label": "15　朱厭"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover55_s-humanity.png",
+          "label": "16　喚醒人性"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover56_z2-explore.png",
+          "label": "17　沉沒港區探索・待修"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover57_z2-combat.png",
+          "label": "18　沉沒港區戰鬥・待修"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　19–24",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover58_s-bond.png",
+          "label": "19　羈絆"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover59_b2-xiangliu.png",
+          "label": "20　相柳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover60_z3-explore.png",
+          "label": "21　雷暴浮城探索"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover61_z3-combat.png",
+          "label": "22　雷暴浮城戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover62_b3-kui.png",
+          "label": "23　夔"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover63_z4-explore.png",
+          "label": "24　荒原礦場探索"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　25–30",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover64_z4-combat.png",
+          "label": "25　荒原礦場戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover65_b4-paoxiao.png",
+          "label": "26　狍鴞"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover66_z5-explore.png",
+          "label": "27　崑崙探索・待修"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover67_z5-combat.png",
+          "label": "28　崑崙戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover68_s-sacrifice.png",
+          "label": "29　白崇的犧牲"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover69_b5-zhulong.png",
+          "label": "30　燭龍"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "music",
+      "series": "AR-047　／　原聲帶",
+      "title": "配樂封面　31–35",
+      "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png",
+          "label": "31　鏡淵探索・沿用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png",
+          "label": "32　真相揭露・沿用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover72_z6-combat.png",
+          "label": "33　鏡淵戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang_v2.png",
+          "label": "34　帝江・沿用"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover74_ed.png",
+          "label": "35　片尾・待修"
+        }
+      ],
+      "columns": 3,
+      "background": "#192B38"
     },
     {
       "kind": "profile",

@@ -189,3 +189,7 @@
 衛焰、沈霆、白芷將現有新版原畫放回使用者指定的原三欄版。每位主角沿用原頁的精靈圖框與頁碼。月璃、海瀾、石破延續首發三人的少年漫畫畫法，神焰人身對齊衛焰的年齡感，白崇與嚴烈維持成人外觀。月璃的燭龍依使用者對視線的回饋，採人形眼眶與金色豎瞳呈現直目，嚴烈的狍鴞以羊身、人面與腋下目辨識。隱藏章的帝江真身與巨獸頁統一為丹火囊身、冷鏡、火焰四翼、六足及青銅編鐘。院長司鏡的人物原圖與介紹頁繼續使用認可版。
 
 人物冊收錄 24 項人物、形態與群像代表。配角代表的精靈配對提案在頁內標明；劇本未交代個別精靈的群像保留原註。逐項圖檔、山海靈體與人物冊頁碼見[人物核對表](../../03_endless_war/assets/records/endless_war_character_review.csv)。新資產尺寸與 SHA-256 見[修訂交付表](../../03_endless_war/assets/records/endless_war_character_revision_delivery.csv)。[人物設定冊](../../03_endless_war/artbook/downloads/characters-mobile.pdf) · [完整視覺設定冊](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)
+
+### 本輪使用者校正與入冊
+
+衛焰「畢方焚天」以使用者提供的紅金橫幅原圖定案。六張舊版面、石破與兩隻精靈的修訂，以及衛焰橫式 HUD 已入冊。可換字分層和八款獨立擬聲字請向原製作線收件。[版本、原圖與分工](../handoffs/2026-12-11-endless-war-artbook-integration.md)
