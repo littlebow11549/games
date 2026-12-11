@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 163718164,
-  "bytesRuntime": 11379539
+  "bytesSource": 167286770,
+  "bytesRuntime": 11685209
  },
  "items": [
   {
@@ -1432,6 +1432,19 @@
    ],
    "bytesSource": 2433385,
    "bytesRuntime": 117394,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg19",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg19.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg19_carnival_v2.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3568606,
+   "bytesRuntime": 305670,
    "status": "審稿預覽"
   },
   {

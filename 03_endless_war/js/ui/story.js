@@ -25,7 +25,7 @@ export const STORY_CHAPTER_REVIEW = {
   '3-2': ['boss_fight', 'boss_end', 'after_boss'].flatMap((beat) => STORY_BEATS['3-2'][beat]),
   '4-1': STORY_FLOW['4-1'], '4-2': STORY_BEATS['4-2'].boss_awaken,
   '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': Object.values(STORY_BEATS['5-2']).flat(),
-  'ending': ['cg18'],
+  'ending': ['cg18', 'cg19'],
 };
 const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
 

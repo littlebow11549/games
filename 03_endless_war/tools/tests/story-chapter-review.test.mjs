@@ -7,10 +7,11 @@ import { STAGES } from '../../js/core/data.js';
 const { Stage } = await import('../../js/combat/stage.js');
 const { Foe } = await import('../../js/combat/foes.js');
 
-test('chapter review covers exactly the first 18 approved CGs and leaves stage progression alone', () => {
+test('chapter review covers exactly ordinary CG01–19 and leaves stage progression alone', () => {
   const ids = Object.values(STORY_CHAPTER_REVIEW).flat();
-  assert.deepEqual(ids, Array.from({length: 18}, (_, i) => 'cg' + String(i + 1).padStart(2, '0')));
+  assert.deepEqual(ids, Array.from({length: 19}, (_, i) => 'cg' + String(i + 1).padStart(2, '0')));
   assert.equal(Object.hasOwn(STORY_CHAPTER_REVIEW, 'hidden'), false);
+  assert.deepEqual(STORY_CHAPTER_REVIEW.ending, ['cg18','cg19']);
   assert.deepEqual(STAGES, ['1-1', '1-2']);
   for (const id of ids) assert.ok(existsSync(new URL('../../assets/runtime/cg/' + id + '.webp', import.meta.url)));
 });
