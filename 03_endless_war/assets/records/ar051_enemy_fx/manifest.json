@@ -1,0 +1,59 @@
+{
+  "tile": 256,
+  "columns": 4,
+  "order": "left to right, top to bottom",
+  "sheets": [
+    {
+      "sheet": "spit",
+      "frames": 8,
+      "size": [
+        1024,
+        512
+      ],
+      "source": "source/pic/fx/endless_war_fx_enemy_spit_v1.png",
+      "runtime": "runtime/fx/enemy_spit.webp",
+      "sha256": "c87a202053a2a27e3026de240bfc784e6576046c6255b1d21db0c095bd75f50c",
+      "runtimeSha256": "7adea7f1ac0f1efcc4290c0f2ebd3db6faa6c832f4f7a09f1856711a08120ec7",
+      "runtimeBytes": 273874
+    },
+    {
+      "sheet": "spit_pool",
+      "frames": 8,
+      "size": [
+        1024,
+        512
+      ],
+      "source": "source/pic/fx/endless_war_fx_enemy_spit_pool_v1.png",
+      "runtime": "runtime/fx/enemy_spit_pool.webp",
+      "sha256": "3aa15f10912db3b223f7716581eb9bc97fdff850f906278efa702d39ec65a0ea",
+      "runtimeSha256": "da2ac66a514048441fba23625f3a51e7c56d102cb8c6bc56d8421d9af417ecf9",
+      "runtimeBytes": 497818
+    },
+    {
+      "sheet": "tracer",
+      "frames": 16,
+      "size": [
+        1024,
+        1024
+      ],
+      "source": "source/pic/fx/endless_war_fx_enemy_tracer_v1.png",
+      "runtime": "runtime/fx/enemy_tracer.webp",
+      "sha256": "b19811f23a7721bf5b7c6d7125bf996a618e5605be209a57dc74b28161366612",
+      "runtimeSha256": "ba13bd13a86b4500688fe3485f61a17500ab5b0bbea5b2a51e94304719fba4c5",
+      "runtimeBytes": 273626
+    },
+    {
+      "sheet": "selfdestruct",
+      "frames": 12,
+      "size": [
+        1024,
+        768
+      ],
+      "source": "source/pic/fx/endless_war_fx_enemy_selfdestruct_v1.png",
+      "runtime": "runtime/fx/enemy_selfdestruct.webp",
+      "sha256": "ab144a345a3737a369f8f5ea997e4f0fef549eba389028f3a2b9d7e0b607a8dd",
+      "runtimeSha256": "b92c31a980437dd7eab5f34fa81a2857a024e9b973cf27527de87a928f0cf284",
+      "runtimeBytes": 537516
+    }
+  ]
+}

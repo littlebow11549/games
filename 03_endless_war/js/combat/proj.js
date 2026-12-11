@@ -3,15 +3,20 @@ import * as THREE from 'three';
 
 const geo = new THREE.SphereGeometry(1, 8, 6);
 
+const FLIGHT_ART = { enemy02_spit: 'spit', enemy07_burst: 'tracer' };
+
 export class Projectiles {
   constructor(g) { this.g = g; this.list = []; }
 
-  spawn({ team, x, z, dir, speed, range, r = 0.25, dmg, knock = 0, homing = false, pierce = 0, dot = null, from = null, color = 0xffffff, hero = null, meta = {} }) {
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color }));
-    m.scale.setScalar(r);
+  spawn({ team, attackId, x, z, dir, speed, range, r = 0.25, dmg, knock = 0, homing = false, pierce = 0, dot = null, from = null, color = 0xffffff, hero = null, meta = {} }) {
+    const art = this.g.fx.enemyArt, kind = FLIGHT_ART[attackId];
+    const painted = kind && art?.mesh(kind, kind === 'spit' ? 1.8 : 2.2, dir);
+    const m = painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color }));
+    if (!painted) m.scale.setScalar(r);
+    if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     m.position.set(x, 1.0, z);
     this.g.scene.add(m);
-    this.list.push({ team, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta });
+    this.list.push({ team, age: 0, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta });
   }
 
   update(dt) {
@@ -29,7 +34,14 @@ export class Projectiles {
       const sx = p.vx * dt, sz = p.vz * dt;
       p.x += sx; p.z += sz; p.left -= Math.hypot(sx, sz);
       p.m.position.set(p.x, 1.0, p.z);
-      if (p.left <= 0 || !g.canWalk(p.x, p.z, 0.05)) dead = true;
+      if (p.m.userData.enemyFx) {
+        p.age += dt;
+        g.fx.enemyArt.setFrame(p.m, p.age);
+      }
+      if (p.left <= 0 || !g.canWalk(p.x, p.z, 0.05)) {
+        dead = true;
+        if (p.m.userData.enemyFx === 'spit') g.fx.enemyArt.play('pool', p.x - sx, 0.035, p.z - sz, 2.3, 1.15);
+      }
       if (!dead && p.team === 'hero') {
         for (const f of g.foes) {
           if (f.dead || p.hit.has(f)) continue;

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》AR-051 C 四組敵方攻擊動畫已接入中央車站審稿模式。共 44 格，包含吐息、落地腐蝕池、士兵點射與爆核獸自爆。[戰鬥審稿與美術交接](handoffs/2026-12-11-endless-war-enemy-fx.md)
+
 《無盡之戰》戰鬥按鍵已接入 28 款原 HUD 透明符號，技能、操作與獸魂沿用既有按鍵外框。[遊戲實裝、待審兩款與手機實際畫面](art-requests/2026-12-10_endless-war_ui-production.md#ar040-hud-runtime)
 
 《無盡之戰》正式入口接入三人衝刺主選單與畢方流光翼焰。開始遊戲播放 52.8 秒《焚天之翼》十二鏡含兩段情感插鏡的試剪，播畢或跳過即進 AR-040 世界地圖，選區後接原作戰簡報。[工程交接](handoffs/2026-12-11-endless-war-engineering.md#片頭曲與即夢交接) · [逐鏡提示詞](../03_endless_war/assets/records/opening_verse1/storyboard.md)

@@ -16,7 +16,7 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', autostart: q.get('stage') };
+const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', autostart: q.get('stage') };
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -231,6 +231,16 @@ async function boot() {
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
   else if (flags.dev && q.has('storyChapter')) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  if (flags.enemyArt && flags.autostart === '1-1') {
+    const stage = game.stage;
+    game.fx.enemyArt.ready.then(() => {
+      if (game.stage !== stage) return;
+      const h = game.party.active;
+      for (const [id, dx, dz] of [['enemy02', -3, -3], ['enemy07', 3, -3], ['enemy04', 0, -4]]) {
+        stage.spawnNow(id, h.x + dx, h.z + dz);
+      }
+    });
+  }
   document.documentElement.dataset.ready = '1';
 }
 

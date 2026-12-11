@@ -198,6 +198,10 @@ export class Foe {
     this.targets = pts;
     const selfOrigin = ['self', 'own_path'].includes(t.origin);
     this.tels = pts.map((p) => g.fx.telegraph(t, selfOrigin ? () => ({ x: this.x, z: this.z }) : () => p, selfOrigin ? () => this.face : () => this.face, this.w + p.at));
+    if (a.selfDestruct) {
+      const charge = g.fx.enemyArt?.play('charge', this.x, 1, this.z, 2.4, this.w);
+      if (charge) this.tels.push(charge);
+    }
   }
 
   fire() {
@@ -213,11 +217,12 @@ export class Foe {
     const selfOrigin = ['self', 'own_path'].includes(t.origin);
     const origin = selfOrigin ? { x: this.x, z: this.z } : p;
     if (a.projectile) {
-      for (let i = 0; i < (a.count ?? 1); i++) setTimeout(() => { if (!this.dead) g.projectiles.spawn({ team: 'foe', x: this.x, z: this.z, dir: this.face, speed: a.projectile.speed, range: t.len + 4, r: a.projectile.r ?? 0.2, dmg: a.dmg, knock: a.knock, dot: a.dot, from: this, color: 0xc2402a }); }, i * (a.gap ?? 0) * 1000);
+      for (let i = 0; i < (a.count ?? 1); i++) setTimeout(() => { if (!this.dead) g.projectiles.spawn({ team: 'foe', attackId: a.id, x: this.x, z: this.z, dir: this.face, speed: a.projectile.speed, range: t.len + 4, r: a.projectile.r ?? 0.2, dmg: a.dmg, knock: a.knock, dot: a.dot, from: this, color: 0xc2402a }); }, i * (a.gap ?? 0) * 1000);
     } else {
       if (hitShape(t, origin, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - origin.x, h.z - origin.z), dot: a.dot, name: a.nameZh });
       if (a.hitsEnemies) for (const f of g.foes) if (f !== this && !f.dead && hitShape(t, origin, this.face, f, f.radius)) f.hurt(a.dmg, { dir: normalize(f.x - origin.x, f.z - origin.z), knock: a.knock });
-      g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
+      const burst = a.selfDestruct && g.fx.enemyArt?.play('burst', origin.x, 0.4, origin.z, 2 * t.r, 0.52);
+      if (!burst) g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
       g.shake(a.isUlt || this.def.isBoss ? 0.5 : 0.18);
     }
     g.audio?.playRef(a.id);
@@ -269,7 +274,7 @@ export class Foe {
     if (!selfBurst && this.state === 'windup' && this.def.deathAttack) {
       const a = this.def.deathAttack;
       if (hitShape(a.telegraph, this, this.face, this.hero, this.hero.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(this.hero.x - this.x, this.hero.z - this.z), name: a.nameZh });
-      g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
+      if (!g.fx.enemyArt?.play('burst', this.x, 0.4, this.z, 2 * a.telegraph.r, 0.52)) g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
     }
     this.tels.forEach((x) => x.remove());
     g.fx.disc(this.x, this.z, Math.max(1, this.radius * 1.4), 0xffe3b0, 0.25);
