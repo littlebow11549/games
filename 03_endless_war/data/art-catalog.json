@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 119303875,
-  "bytesRuntime": 6914497
+  "bytesSource": 103990892,
+  "bytesRuntime": 5929473
  },
  "items": [
   {
@@ -1238,84 +1238,6 @@
    "bytesSource": 2949369,
    "bytesRuntime": 221906,
    "status": "現役"
-  },
-  {
-   "id": "cg_cg03",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg03.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg03_zhuyan-rises_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2371738,
-   "bytesRuntime": 128586,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg04",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg04.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2424011,
-   "bytesRuntime": 145046,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg05",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg05.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2361818,
-   "bytesRuntime": 143890,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg06",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg06.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg06_save-me_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2044605,
-   "bytesRuntime": 82466,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg07",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg07.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg07_hailan-ambush.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 3047360,
-   "bytesRuntime": 252148,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg08",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg08.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg08_village-memory.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 3063451,
-   "bytesRuntime": 232888,
-   "status": "對話審稿"
   },
   {
    "id": "bg_loading",

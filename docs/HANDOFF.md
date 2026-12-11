@@ -1,12 +1,14 @@
 # 專案交接入口
 
+2026-12-11 · 《無盡之戰》已收 AR-051 補單與 AR-040 V2.3 修訂。[美術收件、既有交件與分工](handoffs/2026-12-11-endless-war-art-intake.md)
+
 2026-12-11 · 《無盡之戰》AR-051 D 段敵方頭頂血條與三枚狀態小標已交付待驗收。[六件總覽與戰鬥試排](handoffs/2026-12-11-endless-war-foe-ui.md)
 
 2026-12-11 · 《無盡之戰》AR-040 五區世界地圖與隱藏區鏡淵已交付待驗收。[兩態總覽、六區圖示與定位](handoffs/2026-12-11-endless-war-worldmap.md)
 
 2026-12-11 · 《無盡之戰》AR-040 八隻精靈的祝福卡面及圖示已交付待驗收。[總覽、手機示意與對照](handoffs/2026-12-11-endless-war-blessing-art.md)
 
-《無盡之戰》半身對話審稿延伸到 1-2、2-1、2-2，共六幕十八句。[逐關入口與六張實機畫面](handoffs/2026-12-11-endless-war-story-dialogue.md#後續六幕半身對話)
+《無盡之戰》半身對話審稿延伸到 1-2、2-1、2-2，共六幕十八句。[六幕美術試排與素材交接](handoffs/2026-12-11-endless-war-story-dialogue.md#後續六幕半身對話)
 
 《無盡之戰》AR-040 第 9 項對話介面已進入遊戲內審稿，附 1-1 旁白與三位說話者的實機畫面。[預覽與來源](handoffs/2026-12-11-endless-war-story-dialogue.md)
 
