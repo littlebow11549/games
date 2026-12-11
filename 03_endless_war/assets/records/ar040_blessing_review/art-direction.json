@@ -1,0 +1,66 @@
+{
+  "name": "AR-040 精靈祝福卡與圖示",
+  "tool": "ImageGen",
+  "reference_preparation": "透明角色設定圖置於深色底，等比縮成 620 × 620 參照。",
+  "card_export": "各張等比縮放、置中於透明 600 × 840 畫布；原生檔收在 endless_war_ui_blessing_illustrations_native.zip。",
+  "icon_export": "從設定圖擷取頭像，放入共用鍍青銅的斜角窗。256 px 母檔以 Lanczos 縮至 88 px，介面示意以 44 px 顯示。",
+  "hud_reference": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/08_blessing.jpg",
+  "entries": [
+    {
+      "id": "bless01",
+      "name": "鹿蜀",
+      "spirit": "spirit19",
+      "reference": "endless_war_spirit19_lushu.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: a white-headed tiger-striped spirit horse with lacquer-red long ribbon mane and tail, kicking off a cracked bronze bridge, sound ripples and loose pebble shards radiate from the leading hoof; strong crimson and chalk white over iron blue, dynamic rising three-quarter profile; motion reads as a song. Identity anchors: red tails / clear tiger stripes and horse anatomy"
+    },
+    {
+      "id": "bless02",
+      "name": "夫諸",
+      "spirit": "spirit20",
+      "reference": "endless_war_spirit20_fuzhu.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: the white celestial stag with exactly four blue branching upward horns forms a temporary arch of water by tapping the surface with one hoof. Pale cobalt and icy cyan, indigo depths; serene standing upright, head in profile displayed against a deep negative shape. Small broken bronze dike at waterline. Identity anchors: four horns, deer not horse"
+    },
+    {
+      "id": "bless03",
+      "name": "精衛",
+      "spirit": "spirit21",
+      "reference": "endless_war_spirit21_jingwei.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: the red-footed black ocean bird with patterned crown, white beak carrying one small orange stone, plummets diagonally into stinging sea spray then sweeps its wings. Near wing arcs upward; jet black plumage with vermilion tips, sharp white seafoam on petrol. A battered bronze post far below. Identity anchors: white beak clearly visibly holding stone, two red feet, short fierce crow-like shape"
+    },
+    {
+      "id": "bless04",
+      "name": "耳鼠",
+      "spirit": "spirit22",
+      "reference": "endless_war_spirit22_ershu.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: a tiny spirit mouse with an alert rabbit-like head and enormous swept ears, using its ONE oversize translucent mint-and-amethyst sail-shaped tail to glide above a wind-torn bronze aqueduct, leaf eddies beneath. Look from below, silver moon rim; mostly pale mint/violet and deep forest tones. Identity anchors: the tail is a membrane sail, no bat wings"
+    },
+    {
+      "id": "bless05",
+      "name": "乘黃",
+      "spirit": "spirit23",
+      "reference": "endless_war_spirit23_chenghuang.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: long-legged golden spirit fox with subtle back horns and luminous flowing tapered tail leaping off a floating broken bronze stair toward another; sunlit amber, honey cream and oxblood undershadows, airborne three-quarter pose forming a sweeping upward diagonal; hairlike gold air streaks around the hindfeet. Identity anchors: golden fox, back horns, athletic leap"
+    },
+    {
+      "id": "bless06",
+      "name": "當康",
+      "spirit": "spirit24",
+      "reference": "endless_war_spirit24_dangkang.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: a stocky golden harvest boar in ochre-bronze overlapping grain-leaf armor, emphatic pair of upturned tusks, rooting up a spray of ears of ripe rice; low frontal three-quarter camera, powerful round grass-gold body, old bronze seed-bell fragment at feet. Rich olive green, yellow ochre, fine gold edge light.. Identity anchors: wide tusks and grain armor clearly readable, not canine"
+    },
+    {
+      "id": "bless07",
+      "name": "鯥",
+      "spirit": "spirit25",
+      "reference": "endless_war_spirit25_lu.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: the turquoise and coral spirit with a bovine head, fish-scaled ox body, wing fins and long serpentine streaming tail, spiraling out from a subterranean spring between paired ruined bronze pipes. Compose the creature in a readable curved S, facing upward, counterlit by peach rays against aqueous indigo.. Identity anchors: bull head, wings, curving tail, copper and turquoise"
+    },
+    {
+      "id": "bless08",
+      "name": "鸞鳥",
+      "spirit": "spirit26",
+      "reference": "endless_war_spirit26_luanniao.png",
+      "prompt": "Use the supplied spirit reference as a model sheet: preserve its exact original anatomy, distinctive markings, silhouette and colors. Draw a NEW narrative action pose as a finished single premium collectible fantasy game illustration. Tall 5:7 vertical portrait layout. Chinese anime art direction, confident tapered ink contour, exquisite sharply designed cel-shadow shapes, narrative sense of movement and atmospheric depth in a ruined ancient bronze-tech world. One large spirit is the clear focus, filling most of the composition. The miniature landscape itself forms an irregular floating painted vignette framing the creature: strong cohesive dark and light color masses CLOSE BEHIND the character, with sky/colored atmospheric shapes in the middle and clean cut edges breaking out into actual transparent outer corners, especially at the top. Leave a tiny outer safety margin. Avoid ornamental borders, card text, words, tiles, glyphs, humans, mockup and checkerboard. Deliver art only, alpha PNG. Specific scene: the crowned five-colour spirit pheasant, graceful and serene with a long sweeping five-colour tail, perching then lifting from a suspended chime. Five curved light ribbons echo the tail, calm dawn atmospheric vignette with subdued plum, green jade, orange-gold crown. Stately crane-like vertical silhouette, beak lifted serenely.. Identity anchors: fan of five distinct tail colours, slender crest and peaceful aspect"
+    }
+  ]
+}

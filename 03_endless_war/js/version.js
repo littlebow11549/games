@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261211f5';
+  const VERSION = '20261211f7';
   const MODULES = [
     'main.js',
     'core/config.js', 'core/assets.js', 'core/data.js', 'core/save.js', 'core/i18n.js', 'core/audio.js', 'core/orientation.js', 'core/camera.js', 'core/input.js', 'core/dev.js', 'core/game.js',

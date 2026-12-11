@@ -270,7 +270,8 @@
       "file": "03_endless_war/assets/source/pic/ui/endless_war_ui04_loading_v3.png"
     },
     "ui01_dispatch": {
-      "file": "03_endless_war/assets/source/pic/ui/endless_war_ui01_dispatch_v3.png"
+      "file": "03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png",
+      "user_reference": true
     },
     "ui02_hud-portrait": {
       "file": "03_endless_war/assets/source/pic/ui/endless_war_ui02_hud-portrait_v2.png"
@@ -1192,9 +1193,9 @@
       "section": "play",
       "asset": "ui01_dispatch",
       "eyebrow": "AR-037 ／ 作戰區域 01-01",
-      "caption": "下方列出任務與三人編成，出擊鍵以青銅框和玉璧收尾。白首朱厭與反應爐塔交代這次行動的位置。",
+      "caption": "三名隊員背向鏡頭，望向斷橋上的朱厭。任務名「末世都市」直接疊在暗化的街景上，隊伍編成與金色「開始行動」鍵排在下方。",
       "note": "衛焰配畢方、沈霆配夔、白芷配九尾狐。",
-      "source": "介面設計母圖・審稿版"
+      "source": "出擊選單・定案構圖參考"
     },
     {
       "kind": "portrait",

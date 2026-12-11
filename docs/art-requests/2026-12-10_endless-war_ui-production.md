@@ -183,3 +183,15 @@
 - `cutin_weiyan`：背景 RGB、斜切墨邊 L 灰階遮罩、動態近身出拳角色 RGBA、前景火羽 RGBA 均是 1600×900；另有透明無字共用字卡底框。層次為遠方鐵道與燃燒天空、中景火焰、近景墨線與火羽。
 - [390×844 靜態試排](../../03_endless_war/assets/records/ar040_cutin_weiyan_review/weiyan-phone-390x844.png) · [圖層校驗](../../03_endless_war/assets/records/ar040_cutin_weiyan_review/layers-sha256.csv) · [提交給 Claude 的交接](../handoffs/2026-12-11-endless-war-art-to-claude.md)。
 - 手機圖上的「畢方焚天」只供審核，正式 UI 保持多語文字覆疊。七類後續角色／獸魂分層不視為已做，待本張驗收後依需求單的放行順序處理。現有遊戲畫面未被此提交替換。
+
+### 2026-12-11｜八隻精靈祝福卡面與小圖示（已交付待檢查）
+
+依遊戲資料 `bless01～08` 製作鹿蜀、夫諸、精衛、耳鼠、乘黃、當康、鯥、鸞鳥八張 600×840 無字透明插圖。每隻以原設定為參照，場景對應各自的祝福能力。卡面與稀有度框分層，圖示取自各精靈原設定，另附 256×256 母檔與 88×88 介面用檔。
+
+素材位於 [ar040_v2](../../03_endless_war/assets/source/pic/ui/ar040_v2/)。檔名以 `endless_war_ui_blessing_` 起首，卡面為 `illustration_01～08.png`，圖示為 `icon_01～08.png`，母檔在編號後加 `_256`。八張原生插圖另收在 `endless_war_ui_blessing_illustrations_native.zip`。已逐檔核對角色 ID、尺寸、透明度與 SHA-256，以 44 px 圖示套入三選一原截圖檢查文字空間。本批供美術驗收，遊戲接入待定。
+
+[八隻精靈總覽](../../03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
+
+### 第 9 項｜半身對話介面審稿
+
+使用者要求撤下方框，對話使用人物半身像。審稿版以半身人物搭配無框漸暗字幕。衛焰和沈霆依劇本使用既有表情立繪，司鏡使用定案人物頁的半身裁圖，旁白保留場景全幅。[逐張預覽、操作與版本依據](../handoffs/2026-12-11-endless-war-story-dialogue.md)

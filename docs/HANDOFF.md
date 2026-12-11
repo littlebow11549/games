@@ -1,5 +1,9 @@
 # 專案交接入口
 
+2026-12-11 · 《無盡之戰》AR-040 八隻精靈的祝福卡面及圖示已交付待驗收。[總覽、手機示意與對照](handoffs/2026-12-11-endless-war-blessing-art.md)
+
+《無盡之戰》AR-040 第 9 項對話介面已進入遊戲內審稿，附 1-1 旁白與三位說話者的實機畫面。[預覽與來源](handoffs/2026-12-11-endless-war-story-dialogue.md)
+
 2026-12-11 · 《無盡之戰》AR-050 五區十關選關主視覺已齊，2-1 至 5-2 八張新稿待驗收。[十關總覽與交接](handoffs/2026-12-11-endless-war-ar050-keyart.md)
 
 《無盡之戰》本次合訂版直接採用使用者貼出的「畢方焚天」，人物沿用舊版面。[使用者定案圖、合訂本與尚待交件清單](handoffs/2026-12-11-endless-war-artbook-integration.md)

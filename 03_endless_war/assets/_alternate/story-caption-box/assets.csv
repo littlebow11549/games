@@ -1,0 +1,5 @@
+file,use,width,height,slice_left_top_right_bottom_px,sha256
+03_endless_war/assets/_alternate/story-caption-box/story_caption_panel.png,字幕框，無字,720,240,61/77/61/60,f7a3e942a123a778542b103bee4984379dd0b866afa4703e2cddf2379e2f6216
+03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_panel_v2_crest.png,置中額飾,94,33,,c5bf350e13af7264969fc5a760e30e9ccfa629c767cf01e0499d11510d6d729c
+03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_nameplate_v2.png,角色名牌,300,82,30/18/30/18,8b40571e4a0ad0ad8dfa4fb230c986f1ca5863204ad126b5d0d08697dc9b1e2d
+03_endless_war/assets/source/pic/ui/endless_war_ui_dialog_skip_v1.png,略過圖標,88,88,,797e8d27945a4e4d697d8737a7728e3394d98c1800726685e7f937be4f47b539

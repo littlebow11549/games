@@ -20,7 +20,7 @@ export function storyLines(ids) {
   const out = [];
   for (const id of ids) {
     const cg = scripts?.cgs.find((c) => c.id.startsWith(`${id}_`));
-    if (cg) for (const l of cg.lines) out.push({ img: id, speaker: l.speaker, key: l.key });
+    if (cg) for (const l of cg.lines) out.push({ img: id, speaker: l.speaker, key: l.key, portrait: l.portrait });
     else out.push({ img: id, speaker: 'narration', key: `story.${id}` });
   }
   return out;
@@ -32,9 +32,20 @@ export function playStory(root, ids, { reduce = false } = {}) {
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
+    const review = new URLSearchParams(location.search).get('storyUI') === 'review';
+    el.classList.toggle('dialog-review', review);
     root.appendChild(el);
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
+    let bust;
+    if (review) {
+      bust = document.createElement('img');
+      bust.className = 'st-bust';
+      bust.alt = '';
+      bust.draggable = false;
+      bust.hidden = true;
+      img.after(bust);
+    }
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null;
     const show = () => {
       const l = lines[i];
@@ -42,13 +53,35 @@ export function playStory(root, ids, { reduce = false } = {}) {
       p.textContent = t(l.key); prog.textContent = `${i + 1}/${total}`;
       const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
       who.hidden = !named; who.dataset.speaker = l.speaker;
-      if (named) { whoName.textContent = t(`story.name.${l.speaker}`); const av = AVATARS.has(l.speaker); whoImg.hidden = !av; if (av) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`; }
+      if (named) {
+        whoName.textContent = t(`story.name.${l.speaker}`);
+        whoImg.hidden = review || !AVATARS.has(l.speaker);
+        if (!whoImg.hidden) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`;
+      }
+      if (bust) {
+        const portrait = l.portrait || (AVATARS.has(l.speaker) ? `portrait_${l.speaker}_neutral` : null);
+        const dean = l.speaker === 'sijing';
+        const source = dean ? 'portrait_sijing_story' : portrait;
+        bust.hidden = !source;
+        el.classList.toggle('st-speaking', Boolean(source));
+        el.classList.toggle('st-dean', dean);
+        if (source) bust.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
+      }
       hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
       const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
     };
     const finish = (skipped) => { if (done) return; done = true; removeEventListener('keydown', onKey, true); el.remove(); resolve(skipped); };
     const next = () => { if (++i >= total) finish(false); else show(); };
-    const onKey = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); next(); } else if (e.key === 'Escape') { e.stopImmediatePropagation(); finish(true); } };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.stopImmediatePropagation();
+        finish(true);
+      } else if ((e.key === ' ' || e.key === 'Enter') && e.target !== skip) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat) next();
+      }
+    };
     addEventListener('keydown', onKey, true);
     el.addEventListener('click', (e) => { if (e.target !== skip) next(); });
     skip.addEventListener('click', () => finish(true));
