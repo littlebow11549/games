@@ -191,3 +191,7 @@
 素材位於 [ar040_v2](../../03_endless_war/assets/source/pic/ui/ar040_v2/)。檔名以 `endless_war_ui_blessing_` 起首，卡面為 `illustration_01～08.png`，圖示為 `icon_01～08.png`，母檔在編號後加 `_256`。八張原生插圖另收在 `endless_war_ui_blessing_illustrations_native.zip`。已逐檔核對角色 ID、尺寸、透明度與 SHA-256，以 44 px 圖示套入三選一原截圖檢查文字空間。本批供美術驗收，遊戲接入待定。
 
 [八隻精靈總覽](../../03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
+
+### 第 9 項｜對話字幕框審稿
+
+720 × 240 無字框沿用 V2 拆層並保留獨立額飾。390 × 844 已驗證旁白、姓名及表情頭像三種狀態，等待使用者驗收。[原圖、實機截圖與開啟方式](../handoffs/2026-12-11-endless-war-story-dialogue.md)
