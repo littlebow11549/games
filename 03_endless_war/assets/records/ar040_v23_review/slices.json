@@ -1,0 +1,40 @@
+{
+  "unit": "2x PNG pixels",
+  "states": [
+    "normal",
+    "pressed",
+    "disabled"
+  ],
+  "buttons": {
+    "primary": {
+      "pixel_size": [
+        280,
+        88
+      ],
+      "css_size": [
+        140,
+        44
+      ],
+      "left": 80,
+      "top": 18,
+      "right": 73,
+      "bottom": 27,
+      "source": "assets/source/pic/ui/endless_war_ar044_manga/primary-button.png"
+    },
+    "secondary": {
+      "pixel_size": [
+        232,
+        72
+      ],
+      "css_size": [
+        116,
+        36
+      ],
+      "left": 36,
+      "top": 15,
+      "right": 42,
+      "bottom": 22,
+      "source": "assets/source/pic/ui/endless_war_ar044_manga/secondary-button.png"
+    }
+  }
+}

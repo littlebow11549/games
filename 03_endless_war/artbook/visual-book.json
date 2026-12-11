@@ -306,6 +306,12 @@
     },
     "citytransition": {
       "file": "03_endless_war/assets/source/pic/cinematics/endless_war_kaiju01_city-transition.png"
+    },
+    "ar040_v23_controls": {
+      "file": "03_endless_war/assets/records/ar040_v23_review/overview.png"
+    },
+    "ar051_miniboss01": {
+      "file": "03_endless_war/assets/source/pic/sheet/endless_war_miniboss01_input_v1.png"
     }
   },
   "pages": [
@@ -2029,6 +2035,23 @@
           "label": "2-2　深海神殿"
         }
       ]
+    },
+    {
+      "kind": "plate",
+      "section": "play",
+      "asset": "ar040_v23_controls",
+      "title": "技能與按鈕三態",
+      "caption": "海瀾的浪頭收成刃尖，衛焰與沈霆的分叉閃電穿過火焰。主、次按鈕沿用定案的玉色箭頭輪廓，以明暗區分操作狀態。",
+      "source": "AR-040 V2.3・美術審稿"
+    },
+    {
+      "kind": "landscape",
+      "section": "play",
+      "asset": "ar051_miniboss01",
+      "title": "1-1 首領｜小型巨獸",
+      "eyebrow": "AR-051 B ／ 建模三視圖",
+      "caption": "正面可見前肢的承重姿態；側面標出赤晶由肩背向臀部收短的輪廓；背面則呈現鏽綠甲片的搭接順序。模型站高約 4.3 公尺。",
+      "source": "sheet18 V3 ／ 三視輸入圖待審"
     },
     {
       "kind": "landscape",
