@@ -14,3 +14,9 @@
 瀏覽器模擬直橫式與觸控。真機手感、正式 3D 美術與使用者驗收待後續。
 
 [兩單合併交付包（含可玩程式與原圖）](../../03_endless_war/artbook/downloads/field-interface-loading.zip) · [108 頁設定冊手機版](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)
+
+## 原版讀取畫面核對
+
+使用者確認出擊選關圖為遊戲的視覺基準，並指出 AR-044 綠色管狀進度條的風格不符。讀取畫面另以此前指定的第二張圖為準。上方置中金色標誌，衛焰與畢方保留在主畫面，底部漸暗承接白字區域名、右側百分比與平直細金線。[讀取定案原圖](../../03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png) · [遊戲原版 390×844 截圖](../../03_endless_war/assets/records/ar038_loading_review/loading-390x844.png)
+
+以遊戲版本 `20261211j1` 從一般入口按「開始行動」，經劇情進入讀取，再到 1-1 出擊簡報。截圖取自實際 88% 畫面。正式入口由程式以 6 CSS px、#F4D486 畫出進度填色，主標相對畫寬比定案圖大。正式入口的百分比按 0、18、88、100 四個節點更新；上段的八項資源計數與失敗重試屬於原型入口。這次檢閱保留原版遊戲畫面。
