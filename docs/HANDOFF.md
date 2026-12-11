@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《焚天之翼》第一輪 OP 美術審稿包已完成。23 鏡有聲試剪、素材對照和即夢提示詞可直接交剪輯；分支版播畢進主選單。[分鏡表](../03_endless_war/assets/records/opening_verse1/tv-cut/storyboard.xlsx) · [完整包](../03_endless_war/assets/records/opening_verse1/tv-cut/endless-war-jimeng.zip)
+
 《無盡之戰》戰鬥按鍵已接入 28 款原 HUD 透明符號，技能、操作與獸魂沿用既有按鍵外框。[遊戲實裝、待審兩款與手機實際畫面](art-requests/2026-12-10_endless-war_ui-production.md#ar040-hud-runtime)
 
 《無盡之戰》正式入口接入三人衝刺主選單與畢方流光翼焰。開始遊戲播放 52.8 秒《焚天之翼》十二鏡含兩段情感插鏡的試剪，播畢或跳過即進 AR-040 世界地圖，選區後接原作戰簡報。[工程交接](handoffs/2026-12-11-endless-war-engineering.md#片頭曲與即夢交接) · [逐鏡提示詞](../03_endless_war/assets/records/opening_verse1/storyboard.md)

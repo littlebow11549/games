@@ -83,6 +83,7 @@ function serve() {
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     await page.click('#title-start');
     await page.click('#op-skip');
+    await page.click('#title-start');
     await page.click('.wm-node.open[data-zone="1"]');
     const sys = report.systems = {};
 
@@ -236,12 +237,12 @@ function serve() {
     await page.waitForSelector('#title:not([hidden]) .title-flames');
     await page.click('#title-start');
     await page.click('#op-skip');
+    await page.click('#title-start');
     if (await page.locator('.wm-node').count() !== 5 || !await page.locator('#menu').isHidden()) problems.push('世界地圖未正確顯示五個公開區域');
     await page.locator('.wm-node[data-zone="2"]').dispatchEvent('click');
     await page.waitForSelector('.wm-hint.on');
     await page.click('#wm-back');
     await page.click('#title-start');
-    await page.click('#op-skip');
     await page.click('.wm-node.open[data-zone="1"]');
     await page.click('#menu-back');
     await page.click('.wm-node.open[data-zone="1"]');

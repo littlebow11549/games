@@ -158,13 +158,19 @@ async function boot() {
     video.removeAttribute('src');
     video.load();
   };
+  let openingSeen = false;
   const finishOpening = () => {
     if (opening.hidden) return;
     closeOpening();
-    showMap();
+    openingSeen = true;
+    title.hidden = false;
+    game.menuTrack = 'bgm_title';
+    audio.music(game.menuTrack);
+    $('#title-start').focus({ preventScroll: true });
   };
   game.closeOpening = closeOpening;
   $('#title-start').addEventListener('click', () => {
+    if (openingSeen) { showMap(); return; }
     title.hidden = true;
     opening.hidden = false;
     game.openingActive = true;
