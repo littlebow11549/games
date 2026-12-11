@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 167286770,
-  "bytesRuntime": 11685209
+  "bytesSource": 166757428,
+  "bytesRuntime": 11655691
  },
  "items": [
   {
@@ -1269,26 +1269,26 @@
    "id": "cg_cg04",
    "kind": "bg",
    "runtime": "assets/runtime/cg/cg04.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends.png",
+   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends_v2.png",
    "px": [
     780,
     1386
    ],
-   "bytesSource": 2626400,
-   "bytesRuntime": 152660,
+   "bytesSource": 2424011,
+   "bytesRuntime": 145046,
    "status": "現役"
   },
   {
    "id": "cg_cg05",
    "kind": "bg",
    "runtime": "assets/runtime/cg/cg05.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet.png",
+   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet_v2.png",
    "px": [
     780,
     1386
    ],
-   "bytesSource": 2688771,
-   "bytesRuntime": 165794,
+   "bytesSource": 2361818,
+   "bytesRuntime": 143890,
    "status": "現役"
   },
   {

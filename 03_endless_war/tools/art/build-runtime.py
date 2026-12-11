@@ -43,7 +43,7 @@ for st in '1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split():  # AR-050 選關主視�
     items.append((f'keyart_{st}', 'bg', f'keyart/endless_war_keyart_{st}.png', f'bg/keyart_{st}.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
 items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
-for c, f in (('cg03', 'cg03_zhuyan-rises_v2'), ('cg04', 'cg04_yueli-descends'), ('cg05', 'cg05_the-bet'), ('cg06', 'cg06_save-me_v2')):  # 1-2 首領戰劇情（總監 12-11 通過）
+for c, f in (('cg03', 'cg03_zhuyan-rises_v2'), ('cg04', 'cg04_yueli-descends_v2'), ('cg05', 'cg05_the-bet_v2'), ('cg06', 'cg06_save-me_v2')):  # 1-2 首領戰劇情（總監 12-11 通過）
     items.append((f'cg_{c}', 'bg', f'cinematics/endless_war_{f}.png', f'cg/{c}.webp', 780, {'q': 74}))
 for f in ('cg09_confession', 'cg10_kui-shield', 'cg11_fall', 'cg12_blame', 'cg13_shipo-defects', 'cg14_brother', 'cg15_father', 'cg16_shenting-returns', 'cg17_all-to-yueli', 'cg18_baichong-stays'):
     c = f.split('_', 1)[0]
