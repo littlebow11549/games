@@ -83,6 +83,16 @@
      "timeoutSec": 300
     }
    ]
+  },
+  "11": {
+   "name": "音訊",
+   "owner": "game-audio",
+   "checks": [
+    {
+     "id": "audio-catalog",
+     "cmd": "node --test 03_endless_war/tools/tests/audio-catalog.test.mjs"
+    }
+   ]
   }
  }
 }
