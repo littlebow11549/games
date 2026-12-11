@@ -67,7 +67,10 @@ export class Stage {
     this.time += dt;
     for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
     const r = roomAt(this.map, h.x, h.z);
-    if (r !== this.current) { this.current = r; if (r) this.enterRoom(r); }
+    if (r !== this.current) {
+      this.current = r; if (r) this.enterRoom(r);
+      if (this.id === '3-1' && g.storyOn) return;
+    }
     // 出生預警 -> 實體
     this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
     for (const rm of this.map.rooms) { const st = this.rooms[rm.id]; if (st.active) this.updateFight(rm, st, dt); }
@@ -93,7 +96,8 @@ export class Stage {
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
     this.bossDead = true;
     // 消散前的劇情卡（沒播過的第二階段劇情一併補播），播完才出喚醒字卡與結算。
-    this.beat(['boss_mid', 'boss_awaken'], () => {
+    const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss'] : ['boss_mid', 'boss_awaken'];
+    this.beat(beats, () => {
       if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
       g.audio?.play('sfx_ui_confirm');
       this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
@@ -109,6 +113,8 @@ export class Stage {
     g.camRig.setBoss(r.type === 'boss');
     g.party.bf.roomEnter();
     if (r.type === 'rest') { this.checkpoint = r.id; if (!st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast(t('toast.rest')); } }
+    // The existing train rest-room is the scripted chapter beat, not stage entry.
+    if (this.id === '3-1' && r.id === 'train') this.beat('stage_mid');
     if (r.fight && !st.cleared && !st.active) this.startFight(r, st);
   }
 
@@ -195,7 +201,12 @@ export class Stage {
     g.hud.toast(t('toast.cleared', { room: r.label.replace(/\u3014.*\u3015/, '') }));
     g.party.bf.roomClear();
     if (r.grants) this.grant(r.grants);
-    if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
+    const offer = () => {
+      if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
+    };
+    // 研究室的戰鬥結束才揭露父女對話，先播過場，再呈現祝福。
+    if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
+    else offer();
   }
 
   grant(key) {

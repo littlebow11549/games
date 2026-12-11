@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 123255959,
-  "bytesRuntime": 8458328
+  "bytesSource": 151885545,
+  "bytesRuntime": 10361386
  },
  "items": [
   {
@@ -1290,6 +1290,136 @@
    "bytesSource": 2044605,
    "bytesRuntime": 82466,
    "status": "現役"
+  },
+  {
+   "id": "cg_cg09",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg09.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg09_confession.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3168295,
+   "bytesRuntime": 233318,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg10",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg10.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg10_kui-shield.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3013484,
+   "bytesRuntime": 206308,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg11",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg11.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg11_fall.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2534844,
+   "bytesRuntime": 132696,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg12",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg12.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg12_blame.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3188767,
+   "bytesRuntime": 229332,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg13",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg13.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg13_shipo-defects.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3110141,
+   "bytesRuntime": 232804,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg14",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg14.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg14_brother.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2164216,
+   "bytesRuntime": 102098,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg15",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg15.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg15_father.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2718251,
+   "bytesRuntime": 179906,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg16",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg16.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg16_shenting-returns.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3122838,
+   "bytesRuntime": 234182,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg17",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg17.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg17_all-to-yueli.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3175365,
+   "bytesRuntime": 235020,
+   "status": "審稿預覽"
+  },
+  {
+   "id": "cg_cg18",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg18.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg18_baichong-stays.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2433385,
+   "bytesRuntime": 117394,
+   "status": "審稿預覽"
   },
   {
    "id": "bg_loading",

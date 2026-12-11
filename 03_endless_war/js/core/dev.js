@@ -22,6 +22,13 @@ export function installDev(g) {
     kaiju: async (n = 1, opts) => { const { startKaiju } = await import('../kaiju/index.js'); const b = await startKaiju(g, n, opts); return b.snapshot(); },
     kaijuState: async () => (await import('../kaiju/index.js')).currentKaiju()?.snapshot() ?? null,
     story: (id = '1-1') => { import('../ui/story.js').then((m) => m.playStory(document.body, m.STORY_FLOW[id], { reduce: g.reduceMotion })); return true; },
+    chapterStory: async (id) => {
+      const { playStory, STORY_CHAPTER_REVIEW } = await import('../ui/story.js');
+      if (!Object.hasOwn(STORY_CHAPTER_REVIEW, id) || g.storyOn || g.phase !== 'menu') return false;
+      const was = g.paused; g.storyOn = true; g.paused = true; g.input.reset();
+      try { return await playStory(g.root, STORY_CHAPTER_REVIEW[id], { reduce: g.reduceMotion }); }
+      finally { g.paused = was; g.storyOn = false; g.input.reset(); g.last = 0; }
+    },
     state: () => ({
       phase: g.phase, stage: g.stage?.id ?? null, room: g.stage?.current?.id ?? null, sealed: g.stage?.sealed ?? null, keys: [...(g.stage?.keys ?? [])],
       enemies: g.foes.filter((f) => !f.dead).length, boss: g.stage?.boss ? { id: g.stage.boss.id, hp: Math.round(g.stage.boss.hp), dead: g.stage.boss.dead } : null,
