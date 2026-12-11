@@ -2,13 +2,34 @@
 import { t } from '../core/i18n.js';
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
-// v4 無框符號（glyph_*）：有交件的技能改取符號，按鈕框（一般／按下／冷卻／停用）沿用 .btn 底圖，不再疊圖示自帶的圓框。
+// Original 8 × 5 sheet, row-major. The nine revised slots use their separate assets.
+const glyphRows = [
+  ['skill_weiyan_atk', 'skill_weiyan_flamedash', null, 'skill_weiyan_ult', 'skill_shenting_atk', null, 'skill_shenting_stomp', 'skill_shenting_ult'],
+  [null, 'skill_baizhi_healzone', 'skill_baizhi_foxorbs', 'skill_baizhi_ult', 'skill_yueli_atk', 'skill_yueli_dayshield', 'skill_yueli_nightveil', 'skill_yueli_ult'],
+  [null, 'skill_hailan_tidedash', 'skill_hailan_glide', 'skill_hailan_ult', 'skill_shipo_atk', 'skill_shipo_shell', null, 'skill_shipo_ult'],
+  [null, 'skill_dodge', 'skill_switch', null, 'skill_bond_shenting_baizhi', null, null, 'skill_bond_hailan_shipo'],
+  ['soul_zhuyan', 'soul_xiangliu', 'soul_kui', 'soul_paoxiao', 'soul_zhulong'],
+];
+const glyphPositions = new Map();
+glyphRows.forEach((row, y) => row.forEach((name, x) => {
+  if (name) glyphPositions.set(`icon_${name}`, `${100 * x / 7}% ${100 * y / 4}%`);
+}));
 const GLYPHS = new Set(['weiyan_featherkick', 'shenting_chain', 'baizhi_atk', 'shipo_quake', 'divine_bifang', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
-const glyphOf = (id) => { const k = id.replace(/^icon_skill_/, ''); return k !== id && GLYPHS.has(k) ? `glyph_${k}` : null; };
-const iconUrl = (id) => `assets/runtime/icons/${glyphOf(id) ?? id}.png?v=${globalThis.EW?.VERSION ?? '0'}`;
-/** 圖示只在用途 ID 改變時才換 src（隊員切換、合力技可用時）；ID 對應 assets/runtime/icons/<id>.png（有 v4 符號時取 glyph_<技能>.png）。 */
 const blessArt = (sid, kind) => `assets/runtime/bless/${kind}_${sid.slice(-2)}.${kind === 'card' ? 'webp' : 'png'}?v=${globalThis.EW?.VERSION ?? '0'}`; // bless01～08 → card_01.webp／icon_01.png
-const setIcon = (img, id) => { if (img && img.dataset.assetId !== id) { img.dataset.assetId = id; img.classList.toggle('glyph', !!glyphOf(id)); img.src = iconUrl(id); } };
+export function setHudIcon(el, id) {
+  if (!el || el.dataset.assetId === id) return;
+  el.dataset.assetId = id;
+  const position = glyphPositions.get(id);
+  el.classList.toggle('atlas', position !== undefined);
+  el.style.backgroundPosition = position ?? '';
+  if (position !== undefined) {
+    el.style.removeProperty('background-image');
+    return;
+  }
+  const skill = id.replace(/^icon_skill_/, '');
+  const asset = GLYPHS.has(skill) ? `glyph_${skill}` : id;
+  el.style.backgroundImage = `url("assets/runtime/icons/${asset}.png?v=${globalThis.EW?.VERSION ?? '0'}")`;
+}
 
 export class Hud {
   constructor(root, g) {
@@ -17,7 +38,7 @@ export class Hud {
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), dev: $(root, '#devbar'),
       summon: $(root, '.btn.summon'), summonCd: $(root, '.btn.summon .cd'), interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
-    setIcon(this.ico.dodge, 'icon_skill_dodge'); setIcon(this.ico.swap, 'icon_skill_switch');
+    setHudIcon(this.ico.dodge, 'icon_skill_dodge'); setHudIcon(this.ico.swap, 'icon_skill_switch');
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
     for (const h of g.data.heroes.heroes) for (const k of [h.attack, h.ult, h.dodge, ...(h.skills ?? [])]) if (k?.id && k.nameZh) this.skillNames.set(k.id, k.nameZh);
@@ -45,13 +66,13 @@ export class Hud {
     const m = g.meter; this.el.meter.style.setProperty('--p', `${m}%`); this.el.meterTxt.textContent = t('hud.meter', { n: Math.floor(m) });
     this.el.ult.classList.toggle('ready', m >= 100);
     const bond = P.bondFor?.();
-    setIcon(this.ico.ult, bond ? `icon_skill_${bond.id}` : `icon_skill_${P.active.id}_ult`);
+    setHudIcon(this.ico.ult, bond ? `icon_skill_${bond.id}` : `icon_skill_${P.active.id}_ult`);
     const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
-    setIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setIcon(this.ico.skill, `icon_skill_${s.id}`);
+    setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setHudIcon(this.ico.skill, `icon_skill_${s.id}`);
     $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
     const sm = g.summons.current; this.el.summon.hidden = !sm || this.hold;
-    if (sm) { setIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
+    if (sm) { setHudIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
     this.el.obj.textContent = g.stage?.objective ?? '';
     if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);
     if (this.toastT > 0 && (this.toastT -= dt) <= 0) this.el.toast.classList.remove('on');

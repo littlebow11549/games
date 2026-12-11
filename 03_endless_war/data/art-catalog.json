@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 163592561,
-  "bytesRuntime": 11253936
+  "bytesSource": 163718164,
+  "bytesRuntime": 11379539
  },
  "items": [
   {
@@ -2576,6 +2576,19 @@
    ],
    "bytesSource": 13183,
    "bytesRuntime": 13088,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_glyph_atlas_v3",
+   "kind": "ui",
+   "runtime": "assets/runtime/icons/hud_glyphs_v3.png",
+   "source": "assets/source/pic/icons/endless_war_icon_original_hud_glyph_atlas_v3.png",
+   "px": [
+    1024,
+    640
+   ],
+   "bytesSource": 125603,
+   "bytesRuntime": 125603,
    "status": "現役"
   }
  ]

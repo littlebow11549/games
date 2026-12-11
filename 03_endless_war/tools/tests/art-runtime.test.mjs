@@ -34,6 +34,38 @@ test('HUD 會用到的圖示都有檔：每位隊員的普攻／技能／大招�
   for (const id of ['icon_skill_dodge', 'icon_skill_switch', 'icon_soul_zhuyan']) assert.ok(have.has(id), id);
 });
 
+test('戰鬥按鍵依定案 UV 顯示透明圖集，切換待修與 V4 單圖時清除上一個圖示', async () => {
+  const { setHudIcon } = await import('../../js/ui/hud.js');
+  const uv = fs.readFileSync(path.join(ROOT, 'assets/records/endless_war_ar040_original_hud_glyph_uv_v3.csv'), 'utf8');
+  const singles = new Set(cat.items.map((e) => e.id));
+  const classes = new Set();
+  const el = {
+    dataset: {},
+    classList: { toggle(name, active) { if (active) classes.add(name); else classes.delete(name); } },
+    style: { removeProperty(name) { assert.equal(name, 'background-image'); this.backgroundImage = ''; } },
+  };
+  const counts = { atlas: 0, revised: 0, pending: 0 };
+  for (const line of uv.trim().split(/\r?\n/).slice(1)) {
+    const [name, , x, y] = line.split(',');
+    const id = 'icon_' + name;
+    setHudIcon(el, id);
+    if (!cat.pending.includes(id)) {
+      counts.atlas++;
+      assert.ok(classes.has('atlas'), name);
+      assert.equal(el.style.backgroundPosition, `${100 * (x / 128) / 7}% ${100 * (y / 128) / 4}%`, name);
+      assert.equal(el.style.backgroundImage, '', name);
+    } else {
+      const revised = name.replace(/^skill_/, 'glyph_');
+      const hasRevision = singles.has('icon_' + revised);
+      counts[hasRevision ? 'revised' : 'pending']++;
+      assert.ok(!classes.has('atlas'), name);
+      assert.equal(el.style.backgroundPosition, '', name);
+      assert.equal(el.style.backgroundImage, `url("assets/runtime/icons/${hasRevision ? revised : id}.png?v=${globalThis.EW.VERSION}")`, name);
+    }
+  }
+  assert.deepEqual(counts, { atlas: 28, revised: 7, pending: 2 });
+});
+
 test('version.js 的 CSS 自訂屬性都指向存在的檔案', () => {
   for (const v of Object.values(globalThis.EW.ART_CSS)) assert.ok(fs.existsSync(path.join(ROOT, 'assets/runtime', `${v}.png`)), v);
 });

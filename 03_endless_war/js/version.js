@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261211k2';
+  const VERSION = '20261211k3';
   const MODULES = [
     'main.js',
     'core/config.js', 'core/assets.js', 'core/data.js', 'core/save.js', 'core/i18n.js', 'core/audio.js', 'core/orientation.js', 'core/camera.js', 'core/input.js', 'core/dev.js', 'core/game.js',
@@ -14,6 +14,7 @@
   ];
   // CSS 用的貼圖（url() 本身不能接版本字串，所以由這裡產生帶 ?v= 的自訂屬性）。換檔時檔名不變、版本字串一改就重抓。
   const ART_CSS = {
+    'hud-glyph-sheet': 'icons/hud_glyphs_v3',
     'ui-action': 'ui/ui_hud_action_normal', 'ui-action-pressed': 'ui/ui_hud_action_pressed', 'ui-action-disabled': 'ui/ui_hud_action_disabled', 'ui-action-cooldown': 'ui/ui_hud_action_cooldown',
     'ui-toggle-on': 'ui/ui_common_toggle_on', 'ui-toggle-off': 'ui/ui_common_toggle_off', 'ui-hp-fill': 'ui/ui_hud_hp_meter_fill', 'ui-meter-frame': 'ui/ui_hud_resonance_meter_frame',
     'ui-meter-fill': 'ui/ui_hud_resonance_meter_fill', 'ui-close': 'ui/ui_common_close', 'ui-back': 'ui/ui_common_back', 'ui-skip': 'ui/ui_dialog_skip',

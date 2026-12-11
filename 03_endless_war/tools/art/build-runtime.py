@@ -83,6 +83,8 @@ for n in 'city deepsea storm earth kunlun mirror'.split():  # 六區節點：88 
 for n in 'foe_hpbar_frame foe_hpbar_fill foe_hpbar_fill_elite status_wet status_poison status_mark'.split():  # AR-051 D段
     items.append((f'ui_{n}', 'ui', f'ui/endless_war_ui_{n}_v1.png', f'ui/foe/{n}.png', None))
 
+items.append(('ui_hud_glyph_atlas_v3', 'ui', 'icons/endless_war_icon_original_hud_glyph_atlas_v3.png', 'icons/hud_glyphs_v3.png', None))
+
 def is_mask(i): return i.endswith('_mask')
 
 cat, tb, ta = [], 0, 0
