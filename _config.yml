@@ -15,3 +15,8 @@ exclude:
   - 03_endless_war/assets/records/ar051_foe_ui_v3/foe-ui-sources.zip
   - 03_endless_war/assets/records/ar051_ground_fx/native-masters.zip
   - 03_endless_war/assets/records/ar040_pause_combat_ui/editable.zip
+  # Static production contact sheets remain accessible from the immutable Git archive.
+  - 03_endless_war/assets/records/ar050_stage_keyart/stage-overview.png
+  - 03_endless_war/assets/records/ar051_enemy_fx/keyframes.png
+  - 03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png
+  - 03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png

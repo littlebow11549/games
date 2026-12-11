@@ -192,7 +192,7 @@
 
 素材位於 [ar040_v2](../../03_endless_war/assets/source/pic/ui/ar040_v2/)。檔名以 `endless_war_ui_blessing_` 起首，卡面為 `illustration_01～08.png`，圖示為 `icon_01～08.png`，母檔在編號後加 `_256`。八張原生插圖另收在 `endless_war_ui_blessing_illustrations_native.zip`。已逐檔核對角色 ID、尺寸、透明度與 SHA-256，以 44 px 圖示套入三選一原截圖檢查文字空間。八隻精靈的卡面與圖示已接入遊戲，工程接入與直橫式八隻選卡驗證見[公開遊戲接入核對](../handoffs/2026-12-11-endless-war-blessing-art.md#公開遊戲接入核對)。
 
-[八隻精靈總覽](../../03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
+[八隻精靈總覽](https://raw.githubusercontent.com/littlebow11549/games/403d4814adc3b07923b53ca62f2493ad450641ac/03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
 
 ### 第 9 項｜半身對話介面審稿
 
@@ -219,7 +219,7 @@
 
 已核對 11 關的區號、兩態合成像素和透明邊界，並在 390×844 標題畫面截圖上試排 44 px 節點。五區地名取自繁中關卡資料作為地標。此批為美術審稿，地圖程式接入待定。
 
-[兩態及六枚節點總覽](../../03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
+[兩態及六枚節點總覽](https://raw.githubusercontent.com/littlebow11549/games/403d4814adc3b07923b53ca62f2493ad450641ac/03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
 
 ### 首批介面分工｜2026-12-11
 
