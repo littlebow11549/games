@@ -144,6 +144,7 @@ async function boot() {
   };
   const opening = $('#opening'), video = opening.querySelector('video'), playButton = $('#op-play');
   const playOpening = () => {
+    if (opening.hidden || document.hidden || gate.sync()) return;
     playButton.hidden = true;
     video.play().catch(error => {
       if (!opening.hidden && !document.hidden && error.name !== 'AbortError') playButton.hidden = false;
@@ -167,7 +168,7 @@ async function boot() {
     title.hidden = true;
     opening.hidden = false;
     game.openingActive = true;
-    audio.music(null);
+    audio.stopMusicForVideo();
     video.src = `assets/runtime/video/opening-verse1.mp4?v=${V}`;
     video.volume = save.data.settings.bgmVolume ?? 0.8;
     video.muted = audio.muted || video.volume === 0;
@@ -178,11 +179,13 @@ async function boot() {
   video.addEventListener('error', finishOpening);
   $('#op-skip').addEventListener('click', finishOpening);
   playButton.addEventListener('click', playOpening);
-  document.addEventListener('visibilitychange', () => {
+  const syncOpeningPlayback = () => {
     if (opening.hidden) return;
-    if (document.hidden) video.pause();
-    else playOpening();
-  });
+    if (document.hidden || gate.sync()) video.pause();
+    else if (video.paused && playButton.hidden) playOpening();
+  };
+  document.addEventListener('visibilitychange', syncOpeningPlayback);
+  addEventListener('resize', syncOpeningPlayback);
   $('#menu-back').addEventListener('click', showMap);
   $('#wm-back').addEventListener('click', () => {
     map.hide();

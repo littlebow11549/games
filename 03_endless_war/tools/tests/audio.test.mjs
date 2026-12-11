@@ -55,6 +55,24 @@ test('音樂串流：解鎖前不動、解鎖後播 audio 元素；切曲淡入�
   a.setHidden(true); assert.ok(a.decks.every((d) => !d.busy || d.el.pauses > 0));
 });
 
+test('進入自帶音軌的片頭時，立即清空所有 BGM 牌組，跳過後能正常復播', () => {
+  const { a, tick } = mk(catalog);
+  a.unlock();
+  a.music('bgm_title'); tick(2); a.tick();
+  a.music('bgm_z1-explore'); tick(0.2); a.tick();
+  const active = a.decks.filter((d) => d.busy);
+  assert.equal(active.length, 2);
+  a.stopMusicForVideo();
+  assert.equal(a.wantMusic, null);
+  assert.equal(a.curMusic, null);
+  assert.ok(a.decks.every((d) => !d.busy && !d.fade && d.gain.gain.value === 0));
+  assert.ok(active.every((d) => d.el.pauses > 0));
+  tick(2); a.tick();
+  assert.ok(a.decks.every((d) => !d.busy));
+  a.music('bgm_title');
+  assert.equal(a.curMusic.id, 'bgm_title');
+});
+
 test('尾段交叉淡化重播；一次性曲目不循環；首領先 boss-intro 再接首領曲；勝利接結算', async () => {
   let t = 0; const { a, els } = mk(catalog); a.now = () => t; a.unlock();
   a.music('bgm_z1-explore'); const el = els.find((e) => /bgm_z1-explore/.test(e.src));

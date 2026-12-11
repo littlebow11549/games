@@ -165,6 +165,16 @@ export class GameAudio {
 
   // ---------- 音樂與環境循環 ----------
   music(id) { if (id === this.wantMusic) return; this.wantMusic = id; this.applyMusic(); }
+  /** 影片自帶配樂：同一次點擊先清除所有串流牌組，不把標題曲淡出疊在片頭。 */
+  stopMusicForVideo() {
+    this.wantMusic = null;
+    this.curMusic = null;
+    for (const d of this.decks ?? []) {
+      d.fade = null; d.level = 0; d.busy = false; d.id = null;
+      if (d.gain) d.gain.gain.value = 0;
+      d.el.pause?.();
+    }
+  }
   /** 串流：3 個 HTMLAudioElement「牌組」輪流使用，經 MediaElementSource 接到 bgmBus；不解成整段 buffer。 */
   initDecks() {
     if (this.decks || !this.ctx) return;
