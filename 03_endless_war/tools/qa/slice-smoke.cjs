@@ -85,6 +85,10 @@ function serve() {
       const track = __game.audio.curMusic;
       return track?.id === expected && !track.deck.el.paused && track.deck.el.currentTime > 0;
     }, id);
+    await page.click('#title-replay');
+    await page.click('#op-skip');
+    await waitForTrack('bgm_title');
+    if (!await page.locator('#title-replay:focus').count()) problems.push('主題曲重播跳過後未回到主選單的重播按鈕');
     await page.click('#title-start');
     await page.click('#op-skip');
     await waitForTrack('bgm_map');

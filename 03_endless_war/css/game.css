@@ -463,6 +463,11 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #title .ew-menu-gear { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px;
   box-shadow: 0 0 0 1px #ffdc9466, 0 0 9px #ecae404a; }
 /* Cast the light from outside the clipped button so it follows the bevel. */
+#title-replay { position: absolute; right: 22px; bottom: calc(90px + env(safe-area-inset-bottom)); min-height: 44px; max-width: calc(100% - 44px);
+  padding: 0 16px; border: 1px solid #dfbb75; border-radius: 3px; color: #ffe4af; background: #14202bec;
+  box-shadow: 0 0 8px #e7a44355; font: inherit; font-weight: 700; }
+#title-replay::before { content: '▶'; display: inline-block; margin-inline-end: .55em; font-size: .8em; }
+#title-replay:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .title-action-halo { position: absolute; left: 22px; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom));
   filter: drop-shadow(0 0 2px #ffdc8fe0) drop-shadow(0 0 8px #e7a44399); }
 #title-start { position: relative; width: 100%; overflow: hidden; }

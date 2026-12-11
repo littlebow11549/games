@@ -12,3 +12,6 @@ exclude:
   - 03_endless_war/assets/records/opening_verse1
   - 03_endless_war/data/story/cg-scripts.json
   - 03_endless_war/i18n/story.zh-Hant.json
+  - 03_endless_war/assets/records/ar051_foe_ui_v3/foe-ui-sources.zip
+  - 03_endless_war/assets/records/ar051_ground_fx/native-masters.zip
+  - 03_endless_war/assets/records/ar040_pause_combat_ui/editable.zip

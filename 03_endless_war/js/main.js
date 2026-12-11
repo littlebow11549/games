@@ -43,7 +43,8 @@ async function boot() {
 
   const root = document.body, V = encodeURIComponent(version);
   const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
-  $('#menu .logo').src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
+  const logoSuffix = lang === 'zh-Hant' ? '' : `_${lang}`;
+  $('#menu .logo').src = `assets/runtime/ui/ui_logo_title${logoSuffix}.webp?v=${V}`;
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const enterStage = async (id) => {
@@ -158,23 +159,42 @@ async function boot() {
     video.removeAttribute('src');
     video.load();
   };
+  const showTitle = focusButton => {
+    map.hide();
+    title.hidden = false;
+    game.menuTrack = 'bgm_title';
+    audio.music(game.menuTrack);
+    focusButton.focus({ preventScroll: true });
+  };
+  let replayOpening = false;
   const finishOpening = () => {
     if (opening.hidden) return;
     closeOpening();
-    showMap();
+    if (replayOpening) showTitle($('#title-replay'));
+    else showMap();
   };
   game.closeOpening = closeOpening;
-  $('#title-start').addEventListener('click', () => {
+  const startOpening = replay => {
+    replayOpening = replay;
     title.hidden = true;
     opening.hidden = false;
     game.openingActive = true;
     audio.stopMusicForVideo();
     video.src = `assets/runtime/video/opening-verse1.mp4?v=${V}`;
+    const lyrics = video.querySelector('track');
+    if (!lyrics.hasAttribute('src')) {
+      lyrics.srclang = lang;
+      lyrics.label = t('lang.' + lang);
+      lyrics.src = `assets/runtime/video/opening-lyrics.${lang}.vtt?v=${V}`;
+    }
+    lyrics.track.mode = 'showing';
     video.volume = save.data.settings.bgmVolume ?? 0.8;
     video.muted = audio.muted || video.volume === 0;
     playOpening();
     $('#op-skip').focus({ preventScroll: true });
-  });
+  };
+  $('#title-start').addEventListener('click', () => startOpening(false));
+  $('#title-replay').addEventListener('click', () => startOpening(true));
   video.addEventListener('ended', finishOpening);
   video.addEventListener('error', finishOpening);
   $('#op-skip').addEventListener('click', finishOpening);
@@ -187,13 +207,7 @@ async function boot() {
   document.addEventListener('visibilitychange', syncOpeningPlayback);
   addEventListener('resize', syncOpeningPlayback);
   $('#menu-back').addEventListener('click', showMap);
-  $('#wm-back').addEventListener('click', () => {
-    map.hide();
-    title.hidden = false;
-    game.menuTrack = 'bgm_title';
-    audio.music(game.menuTrack);
-    $('#title-start').focus({ preventScroll: true });
-  });
+  $('#wm-back').addEventListener('click', () => showTitle($('#title-start')));
   const openSettings = () => {
     game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
   };

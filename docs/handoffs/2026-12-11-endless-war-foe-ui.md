@@ -11,7 +11,7 @@
 
 三種效果在敵人血條上方顯示 24 px 的水滴、骷髏與準星。同時生效時並列，各自到期後收起。血量分層保留固定的普通玉扣或精英獸首。遊戲的 `afterHit` 套用濕潤、中毒與標記，測試器將實例的 `wet`、`poison.t` 和 `marked` 計時帶入預覽並以 `Foe.update` 檢查解除。此批試排鎖定鏡位與兩敵位置。[頭頂效果動圖](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-cycle.gif) · [390×844 畫面](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-390x844.png) · [配置、狀態與秒數](../../03_endless_war/assets/records/ar051_foe_ui_v3/layout.json)
 
-血條寬 84、128、192 px，普通與精英各測 0%、10%、50%、100% 生命。狀態圖以 24 px 網格設計，PNG 為 48×48。六件可編輯原檔與獸首來源均已保存。[總覽](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-overview-v3.png) · [原始素材包](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-ui-sources.zip) · [校驗清單](../../03_endless_war/assets/records/ar051_foe_ui_v3/manifest.csv)
+血條寬 84、128、192 px，普通與精英各測 0%、10%、50%、100% 生命。狀態圖以 24 px 網格設計，PNG 為 48×48。六件可編輯原檔與獸首來源均已保存。[總覽](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-overview-v3.png) · [原始素材包](https://raw.githubusercontent.com/littlebow11549/games/925189e90d2f8349759202effe298011316ef0af/03_endless_war/assets/records/ar051_foe_ui_v3/foe-ui-sources.zip) · [校驗清單](../../03_endless_war/assets/records/ar051_foe_ui_v3/manifest.csv)
 
 ## V1 首批交件紀錄（已退回）
 

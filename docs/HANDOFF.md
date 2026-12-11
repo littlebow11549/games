@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》主選單新增 95.80 秒主題曲重播、三語字幕與在地化主標。[工程與手機畫面](handoffs/2026-12-11-endless-war-engineering.md#主選單重播與語系美術) · [22 張需求的接入、審稿與缺件清單](handoffs/2026-12-11-endless-war-art-intake.md#主選單重播與整批收件盤點)
+
 《無盡之戰》戰鬥美術四份交件包已歸檔，包含敵方狀態與首領登場、敵方攻擊特效、地面貼花、戰鬥數字與轉向提示。[下載、實戰錄影與遊戲審稿入口](handoffs/2026-12-11-endless-war-combat-review-downloads.md)
 
 《無盡之戰》AR-040 第 30 項首領進場橫幅已接入中央車站及反應爐中庭，待驗收。[兩個可玩入口、直橫式實際畫面](handoffs/2026-12-11-endless-war-pause-combat-ui.md#首領登場的遊戲內審稿)

@@ -195,7 +195,7 @@ export function playStory(root, ids, { reduce = false } = {}) {
 export async function showLoading(root, work, { minMs = 700, area = '' } = {}) {
   const el = root.querySelector('#loading'), [img, logo] = el.querySelectorAll('img'), V = globalThis.EW?.VERSION ?? '0';
   const bar = el.querySelector('.ld-bar i'), pct = el.querySelector('#ld-pct');
-  img.src = `assets/runtime/bg/bg_loading.webp?v=${V}`; logo.src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
+  img.src = `assets/runtime/bg/bg_loading.webp?v=${V}`; logo.src = root.querySelector('#menu .logo').src;
   el.querySelector('#ld-title').textContent = area ? t('load.enter', { area }) : t('boot.loading');
   const status = el.querySelector('#ld-status'), reload = el.querySelector('#ld-reload');
   const paint = (percent) => {

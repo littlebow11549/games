@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title data-i18n="title">…</title>
-<link rel="icon" type="image/webp" href="assets/runtime/ui/ui_logo_title.webp">
+<link rel="icon" type="image/png" href="assets/runtime/ui/bifang-32.png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/ui/bifang-180.png">
 <script src="js/version.js"></script>
 </head>
 <body>
@@ -16,6 +17,7 @@
   <div class="title-poster">
     <div class="title-logo"><canvas class="title-flames" aria-hidden="true"></canvas><img alt="" draggable="false" width="640" height="487"></div>
     <button id="title-settings" class="ew-menu-gear" type="button" data-i18n-aria="menu.settings"></button>
+    <button id="title-replay" type="button" data-i18n="opening.replay"></button>
     <div class="title-action-halo">
       <button id="title-start" class="ew-menu-action" type="button" data-i18n="title.start"></button>
     </div>
@@ -24,7 +26,7 @@
 
 <section id="opening" hidden data-i18n-aria="opening.title">
   <div class="op-stage">
-    <video playsinline preload="none" disablepictureinpicture data-i18n-aria="opening.title"></video>
+    <video playsinline preload="none" disablepictureinpicture data-i18n-aria="opening.title"><track kind="subtitles"></video>
     <button id="op-play" type="button" hidden data-i18n="opening.play"></button>
     <button id="op-skip" type="button" data-i18n="story.skip"></button>
   </div>

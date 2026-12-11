@@ -15,7 +15,7 @@ AR-040 第 10–14、29–32 項已交 12 張無字 2× RGBA PNG，供美術驗�
 
 九宮格的單位是 2× PNG 像素，順序為左、上、右、下。CSS 的 border-image-slice 應按上、右、下、左重排，顯示邊寬用原始切線的一半。控制項保留遊戲文字與語系。彈窗共用底框以內容決定高度；首領關專用框保留隊伍、敵情與任務的分界。1-1 中央車站另有 390×844 的[整頁構圖與等寬按鈕指示](2026-12-11-endless-war-art-intake.md#1-1-中央車站出擊確認畫面)。
 
-12 張皆通過尺寸、Alpha 與檔案相異性檢查。八張可伸縮切件分別縮小及放大，核對邊角像素。失控度框另檢查中央 Alpha 為 0。主次按鈕與失控度填色採專案既有素材。[向量母檔與饕餮飾件原始圖](../../03_endless_war/assets/records/ar040_pause_combat_ui/editable.zip)
+12 張皆通過尺寸、Alpha 與檔案相異性檢查。八張可伸縮切件分別縮小及放大，核對邊角像素。失控度框另檢查中央 Alpha 為 0。主次按鈕與失控度填色採專案既有素材。[向量母檔與饕餮飾件原始圖](https://raw.githubusercontent.com/littlebow11549/games/909918b864fa027555ac352f156ae5a6c9f9d86e/03_endless_war/assets/records/ar040_pause_combat_ui/editable.zip)
 
 五張 390×844 圖在 Chromium 的遊戲評測模式中擷取，審稿樣式僅在該瀏覽器工作階段載入。首領場景使用現有測試模型，出擊簡報的敵情圖與弱點為審稿插入。實測難度選擇會切換，回選單確認按取消會回到暫停。1-2 的出擊／返回各寬 148 px。開始／選關的主要元件已比對位置、背景、顏色與字級。首領橫幅在劇情圖層關閉後取樣。背景遊戲版本與各控制項框位列於交付清單。[五個手機畫面](../../03_endless_war/assets/records/ar040_pause_combat_ui/overview.png)
 

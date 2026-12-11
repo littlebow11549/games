@@ -11,6 +11,6 @@
 
 四張美術源檔及四張遮罩各為 1024 × 1024 透明 PNG。遮罩使用白色 RGB 與獨立 alpha，只選取可重新著色的亮紋。繪圖範圍長邊 920 px，中心錨點為 (512,512)。遊戲按需載入 512 × 512 無損 WebP，八檔共 815,546 bytes。普通入口沿用已上線外觀。獨立圖層位於敵方攻擊預警下方，讀圖失敗使用該項原來的程式效果。[八個來源／遊戲檔案與 SHA-256](../../03_endless_war/assets/records/ar051_ground_fx/manifest.json)
 
-四張無字原生 RGBA 均由 ImageGen 生成，尺寸 1254 × 1254，按正俯視製作，由遊戲鏡頭產生透視。從原生檔重建切圖與遮罩需 Node 和 sharp。[原生母檔](../../03_endless_war/assets/records/ar051_ground_fx/native-masters.zip) · [打包工具](../../03_endless_war/tools/art/pack-ground-fx.cjs)
+四張無字原生 RGBA 均由 ImageGen 生成，尺寸 1254 × 1254，按正俯視製作，由遊戲鏡頭產生透視。從原生檔重建切圖與遮罩需 Node 和 sharp。[原生母檔](https://raw.githubusercontent.com/littlebow11549/games/10d8afaaa5d4da5f782bd076357c7fb4f1195a5f/03_endless_war/assets/records/ar051_ground_fx/native-masters.zip) · [打包工具](../../03_endless_war/tools/art/pack-ground-fx.cjs)
 
 驗證包含八張圖的透明邊界、遮罩通道與有效區域，以及 390 × 844 手機尺寸下的治療、敵人出生、閃避接踏擊與朱厭召喚。另核對橫式視窗、退出清場、減少動態與普通模式載入量。

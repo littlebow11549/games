@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 166757428,
-  "bytesRuntime": 11655691
+  "bytesSource": 170514116,
+  "bytesRuntime": 11853437
  },
  "items": [
   {
@@ -1081,6 +1081,32 @@
    ],
    "bytesSource": 1843566,
    "bytesRuntime": 100160,
+   "status": "現役"
+  },
+  {
+   "id": "ui_logo_title_en",
+   "kind": "logo",
+   "runtime": "assets/runtime/ui/ui_logo_title_en.webp",
+   "source": "assets/source/pic/branding/endless_war_logo06_en.png",
+   "px": [
+    640,
+    497
+   ],
+   "bytesSource": 1860646,
+   "bytesRuntime": 100854,
+   "status": "現役"
+  },
+  {
+   "id": "ui_logo_title_ja",
+   "kind": "logo",
+   "runtime": "assets/runtime/ui/ui_logo_title_ja.webp",
+   "source": "assets/source/pic/branding/endless_war_logo06_ja.png",
+   "px": [
+    640,
+    470
+   ],
+   "bytesSource": 1896042,
+   "bytesRuntime": 96892,
    "status": "現役"
   },
   {
