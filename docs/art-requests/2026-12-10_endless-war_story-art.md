@@ -81,3 +81,9 @@
 
 ## 交付紀錄
 （GPT 填寫）
+
+### 2026-12-11｜衛焰對話立繪首組
+
+平常（neutral）、笑（smile）、生氣（angry）、悲傷（sad）共四張，檔名 `endless_war_portrait_weiyan_<表情>.png`，原生 1024×1536 RGBA，腰部以上，面向畫面左。依已認可 `endless_war_sheet01_weiyan_v3_textless.png`，檢查髮型、耳罩、象牙白與橘服、斜肩帶、肩包與青銅扣。第二輪修正笑、生氣、悲傷外緣透明殘影；四張以 alpha 128 為界的外框端點差異不超過 2 px，同框比對肩線與主配件。臉以外局部筆線和色階仍有細微差異；切換實機、與對話框疊合及總監審核未執行，不能視為已接入。AR-042 的其餘角色立繪與 24 張過場未完成。
+
+[四表情 SHA-256 校驗表](../../03_endless_war/assets/records/endless_war_ar042_weiyan_portraits_v1_sha256.csv)。
