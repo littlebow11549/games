@@ -21,6 +21,8 @@
 - 不用紫色當異化色。
 
 ## A段　副本互動物件套組（P0）
+1-2 的兩道洩壓閥已有場景線的建模輸入圖，可沿用外形及朝向核對 1.8 m 互動件、閥輪與開關狀態。[場景交件](2026-12-10_endless-war_level-masters-slice.md#交付紀錄) · [冷凝廠房洩壓閥](../../03_endless_war/assets/source/model/scenes/level1-2/endless_war_level1-2_release_valve_a_input_v1.png) · [壓力槽室洩壓閥](../../03_endless_war/assets/source/model/scenes/level1-2/endless_war_level1-2_release_valve_b_input_v1.png)
+
 程式目前用銅色方塊、白錐、八面體代替。先交**一張無字三視輸入圖**（52° 俯視角，旁標公尺），中央與總監審過再送 Tripo 出 GLB。
 
 - 交付：輸入圖 `assets/source/pic/sheet/endless_war_props01_dungeon_v1.png`（2048×2048）；GLB `assets/source/3d/props/`

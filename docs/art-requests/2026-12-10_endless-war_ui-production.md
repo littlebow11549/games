@@ -190,7 +190,7 @@
 
 依遊戲資料 `bless01～08` 製作鹿蜀、夫諸、精衛、耳鼠、乘黃、當康、鯥、鸞鳥八張 600×840 無字透明插圖。每隻以原設定為參照，場景對應各自的祝福能力。卡面與稀有度框分層，圖示取自各精靈原設定，另附 256×256 母檔與 88×88 介面用檔。
 
-素材位於 [ar040_v2](../../03_endless_war/assets/source/pic/ui/ar040_v2/)。檔名以 `endless_war_ui_blessing_` 起首，卡面為 `illustration_01～08.png`，圖示為 `icon_01～08.png`，母檔在編號後加 `_256`。八張原生插圖另收在 `endless_war_ui_blessing_illustrations_native.zip`。已逐檔核對角色 ID、尺寸、透明度與 SHA-256，以 44 px 圖示套入三選一原截圖檢查文字空間。本批供美術驗收，遊戲接入待定。
+素材位於 [ar040_v2](../../03_endless_war/assets/source/pic/ui/ar040_v2/)。檔名以 `endless_war_ui_blessing_` 起首，卡面為 `illustration_01～08.png`，圖示為 `icon_01～08.png`，母檔在編號後加 `_256`。八張原生插圖另收在 `endless_war_ui_blessing_illustrations_native.zip`。已逐檔核對角色 ID、尺寸、透明度與 SHA-256，以 44 px 圖示套入三選一原截圖檢查文字空間。八隻精靈的卡面與圖示已接入遊戲，工程接入與直橫式八隻選卡驗證見[公開遊戲接入核對](../handoffs/2026-12-11-endless-war-blessing-art.md#公開遊戲接入核對)。
 
 [八隻精靈總覽](../../03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
 
