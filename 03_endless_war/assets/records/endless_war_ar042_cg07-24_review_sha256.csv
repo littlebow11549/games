@@ -1,0 +1,19 @@
+path,cg,stage,width,height,mode,sha256,status
+03_endless_war/assets/source/pic/cinematics/endless_war_cg07_hailan-ambush.png,07,2-1,941,1672,RGB,3c1b960c5c8723b4efb06bb025625808cfe81291c28827b53162e9758ed2de92,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg08_village-memory.png,08,2-2,941,1672,RGB,bd99edd90c8ca5f8abb81169bfaa1b86379ce4051e31fdb6ff356155401035b3,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg09_confession.png,09,3-1,941,1672,RGB,f2bbc6df2da44346378d897fbe3ee86481b4ff31ec81e0ea1aa92a46b86a8bf6,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg10_kui-shield.png,10,3-2,941,1672,RGB,948760e5bf26e394b17df2d58d267f6d448d061e3b7299df48b483b550209b6c,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg11_fall.png,11,3-2,941,1672,RGB,a68e2df5d6c993cbf944260db083afd39c81225b7fe14a675646d12e0274d66e,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg12_blame.png,12,3-2,941,1672,RGB,b5b7ac599df675e4667749b6a6d9d3f0e8d6f95b1e9c6270ab46628fa9acf1fc,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg13_shipo-defects.png,13,4-1,941,1672,RGB,17e15e7609c8bb64e0cb84dc12b8aef1c3fe90e5f021e5fb0ac39574dca5f340,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg14_brother.png,14,4-2,941,1672,RGB,9ece339cb734edff51ee961317a01b18e2aa95b60831b7f56f98fb73bfffb60a,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg15_father.png,15,5-1,941,1672,RGB,e97abe113e9453c184588c1b25cb62c2e067269065ee71b8adc1071d235560b3,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg16_shenting-returns.png,16,5-2,941,1672,RGB,feb6afc03b90b453db5a9cba674a24f55833ab6a666402f91b573d0bfd5fab7c,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg17_all-to-yueli.png,17,5-2,941,1672,RGB,8601c48a96e8ef8faaecf093511fbdac20c8d59e7f5fad0293d2ae66cb372a12,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg18_baichong-stays.png,18,ending,941,1672,RGB,5272c040a8b02d63280e9b70437be0af4d752496ca738f240f0e128cc9e24573,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg19_carnival.png,19,ending,992,1586,RGB,6c089ea185d31673d75f3914cf8897b5d6eb7cfb2fc78dbbebd54f1eaea8f6b9,director-review; framing-check
+03_endless_war/assets/source/pic/cinematics/endless_war_cg20_mirror-shatters.png,20,hidden,941,1672,RGB,27038f4632805a50c8eedf6458c131d771162b6ea01e77958f043babe069717d,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg21_sijing-reveal.png,21,hidden,941,1672,RGB,85f043d5bb86fc00eb91e34579fd3670ff55d1797cbdcf670a6a115f3669c8db,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg22_gods-descend.png,22,hidden,992,1586,RGB,1c0fe10524155582709491482d224bbda601251338a31d26d004d1fd90d8f12d,director-review; framing-check
+03_endless_war/assets/source/pic/cinematics/endless_war_cg23_divine-bifang.png,23,hidden,941,1672,RGB,6956893024c9ec5870894cdc7a373028d6e9110ba29e1b940a5456f8fda0bb01,director-review
+03_endless_war/assets/source/pic/cinematics/endless_war_cg24_order-restored.png,24,hidden-ending,941,1672,RGB,d2d346f7883f7bf3eae22c81ce1ea1710a32d6e1c381217fc7f349bf268094be,director-review
