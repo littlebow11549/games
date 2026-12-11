@@ -1,0 +1,210 @@
+// 巨獸決戰規則核心：純邏輯、不碰 DOM／時間，亂數可注入種子。規格 KAIJU_BATTLE.md，數值 data/combat/kaiju.json。
+// 回合：clash（對拼）→ choose（出招選擇）→ defend（防禦反應）→ resolve（結算）→ 下一回合 clash 或 over。
+// 呈現層負責計時與輸入，只把結果餵進這裡；模擬器用 simulateClash／policy 直接跑。
+
+/** mulberry32：同一種子產生同一串亂數。 */
+export function makeRng(seed = 1) {
+  let a = seed >>> 0;
+  const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  r.int = (lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+  r.chance = (p) => r() < p;
+  return r;
+}
+
+export const PHASES = ['clash', 'choose', 'defend', 'resolve', 'over'];
+const FLOW = { clash: ['choose', 'resolve'], choose: ['defend'], defend: ['resolve'], resolve: ['clash', 'over'], over: [] };
+
+/** 判定：delta 為點擊時間與收縮到中心時間的差（ms，取絕對值）。 */
+export function judge(deltaMs, win) {
+  const d = Math.abs(deltaMs);
+  return d <= win.perfectMs ? 'perfect' : d <= win.goodMs ? 'good' : 'miss';
+}
+
+export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng } = {}) {
+  const sh = data.shared, k = data.kaiju[kaijuIndex];
+  if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
+  const side = (hp) => ({ hp, maxHp: hp, energy: sh.energy.start, winStreak: 0, loseStreak: 0, comboReady: false, widen: false, berserk: false, berserkUsed: false, shield: false, ironwall: false });
+  const m = {
+    data, sh, k, difficulty, rng: rng ?? makeRng(seed), round: 0, phase: 'clash', over: null, tick: 0,
+    p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
+  };
+  m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
+  return m;
+}
+
+const go = (m, to) => { if (!FLOW[m.phase].includes(to)) throw new Error(`illegal ${m.phase} -> ${to}`); m.phase = to; };
+const need = (m, ph) => { if (m.phase !== ph) throw new Error(`phase is ${m.phase}, need ${ph}`); };
+const ev = (m, type, extra = {}) => { const e = { type, round: m.round, ...extra }; m.log.push(e); return e; };
+const cut = (m, name) => `kcut_${m.k.slug}_${name}`;
+
+/** 本回合對拼的點擊區配置（節拍）：hitMs = 收縮到中心的時間。座標 0..1，兩側跳動。 */
+export function planClash(m) {
+  need(m, 'clash');
+  m.round += 1;
+  const c = m.sh.clash, rng = m.rng, berserk = m.p.berserk;
+  const n = rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
+  const dur = c.durationMs + m.mods.extraMs, first = c.approachMs, span = dur - first - 150;
+  const win = m.p.widen ? { perfectMs: m.sh.combo.perfectMs, goodMs: m.sh.combo.goodMs } : { perfectMs: c.perfectMs, goodMs: c.goodMs };
+  const targets = [];
+  for (let i = 0; i < n; i++) {
+    const hitMs = Math.round(first + (span * i) / Math.max(1, n - 1) + (i ? rng.int(-60, 60) : 0));
+    const left = i % 2 === 0 ? rng() < 0.7 : rng() < 0.3;
+    targets.push({ i, hitMs: Math.min(dur - 100, hitMs), spawnMs: Math.max(0, hitMs - c.approachMs), x: +(left ? 0.06 + rng() * 0.36 : 0.58 + rng() * 0.36).toFixed(3), y: +(0.22 + rng() * 0.58).toFixed(3), scale: berserk ? m.sh.berserk.targetScale : 1, fake: false });
+  }
+  if (m.k.fakeTargets) for (let f = 0; f < m.k.fakeTargets; f++) targets.push({ i: n + f, hitMs: Math.round(first + rng() * span), spawnMs: 0, x: +(0.2 + rng() * 0.6).toFixed(3), y: +(0.25 + rng() * 0.5).toFixed(3), scale: 1, fake: true });
+  if (m.k.interference === 'mirror') for (const t of targets) if (!t.fake && t.i % 2) t.x = +(1 - t.x).toFixed(3);
+  const quakes = m.k.interference === 'quake' ? Array.from({ length: m.data.interferenceParams.quake.perRound }, () => rng.int(1200, dur - 600)).sort((a, b) => a - b) : [];
+  m.clash = { n, durationMs: dur, win, targets, quakes };
+  ev(m, 'clash', { n });
+  return m.clash;
+}
+
+/** CPU 對拼：逐點擲命中與完美，回傳 { hits:[{i,judge,atMs}], ... }，供呈現層即時增長。 */
+export function cpuClash(m) {
+  const sh = m.sh, rng = m.rng, hits = [];
+  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: t.hitMs, judge: rng() < m.cpuHit ? (rng() < sh.cpu.perfectShare ? 'perfect' : 'good') : 'miss' });
+  return hits;
+}
+
+const pts = (sh, j) => (j === 'perfect' ? sh.clash.perfectPoints : j === 'good' ? sh.clash.goodPoints : 0);
+
+/** 單方結果：分數、命中比例、充能。hits 為各點擊區判定（不含假點擊區）；fakeHits 為誤點假區次數。 */
+export function tally(m, hits, who, fakeHits = 0) {
+  const sh = m.sh, n = m.clash.n, ok = hits.filter((h) => h.judge !== 'miss').length;
+  let score = hits.reduce((s, h) => s + pts(sh, h.judge), 0) - fakeHits * (m.data.interferenceParams.devour?.penalty ?? 1);
+  if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
+  score = Math.max(0, score);
+  const ratio = n ? ok / n : 0, full = ratio >= (sh.charge.fullRatio ?? 1) - 1e-9;
+  const berserk = (who === 'p' ? m.p : m.c).berserk;
+  const charge = full ? (berserk ? sh.berserk.fullBonus : sh.charge.fullBonus) : ratio >= sh.charge.partialRatio ? sh.charge.partialBonus : 0;
+  return { score, ratio, full, charge, ok, perfects: hits.filter((h) => h.judge === 'perfect').length };
+}
+
+const addEnergy = (m, s, n) => { s.energy = Math.min(m.sh.energy.max, s.energy + n); };
+
+function applyStreaks(m, winner) {
+  const cb = m.sh.combo;
+  for (const [key, s] of [['p', m.p], ['c', m.c]]) {
+    if (s.widen) s.widen = false;
+    if (winner === key) { s.winStreak += 1; s.loseStreak = 0; if (s.winStreak >= cb.winStreak) s.comboReady = true; }
+    else if (winner) { s.loseStreak += 1; s.winStreak = 0; if (s.loseStreak >= cb.loseStreak) { s.widen = true; s.loseStreak = 0; } }
+    else { s.winStreak = 0; s.loseStreak = 0; }
+  }
+}
+
+/** 對拼結算。pHits 為玩家各點判定；回傳 { winner:'p'|'c'|null, p, c, tie }。 */
+export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
+  need(m, 'clash');
+  const ch = cHits ?? cpuClash(m);
+  const p = tally(m, pHits, 'p', fakeHits), c = tally(m, ch, 'c');
+  addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
+  const winner = p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
+  if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
+  applyStreaks(m, winner);
+  m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
+  m.clash.result = { winner, p, c, cHits: ch };
+  ev(m, 'clashResult', { winner, pScore: p.score, cScore: c.score, pCharge: p.charge, cCharge: c.charge });
+  if (winner) { m.attacker = winner; go(m, 'choose'); } else { m.attacker = null; go(m, 'resolve'); }
+  return m.clash.result;
+}
+
+/** CPU 出招 AI（規格 §5）。 */
+export function cpuChoose(m) {
+  const sh = m.sh, rng = m.rng, e = m.c.energy;
+  if (e >= sh.big.cost && m.p.hp <= sh.big.damage) return 'big';
+  if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';
+  if (rng() < sh.cpu.waitChance) return 'wait';
+  return e >= sh.small.cost ? 'small' : 'wait';
+}
+
+/** 贏家選招：kind = small|big|wait。能量不足的大招降為小招；逾時由呈現層傳 small。 */
+export function chooseAction(m, kind) {
+  need(m, 'choose'); const who = m.attacker, s = who === 'p' ? m.p : m.c, sh = m.sh;
+  if (kind === 'big' && s.energy < sh.big.cost) kind = 'small';
+  if (kind === 'small' && s.energy < sh.small.cost) kind = 'wait';
+  if (kind === 'wait') {
+    addEnergy(m, s, sh.charge.waitBonus);
+    m.action = { who, kind: 'wait' }; ev(m, 'wait', { who });
+    go(m, 'defend'); return m.action;
+  }
+  const def = sh[kind]; s.energy -= def.cost;
+  let dmg = def.damage; const combo = s.comboReady; if (combo) { dmg *= sh.combo.damageMul; s.comboReady = false; }
+  const target = who === 'p' ? m.c : m.p;
+  const reflectRound = m.round % sh.defense.reflectEvery === 0;
+  m.action = { who, kind, damage: Math.round(dmg), combo, reflectRound, windowMs: kind === 'big' ? sh.defense.bigWindowMs : sh.defense.smallWindowMs, reflectMs: sh.defense.reflectWindowMs, cutscene: cut(m, `${who === 'p' ? 'bifang_' : ''}${kind}`), target: who === 'p' ? 'c' : 'p', shielded: target.shield };
+  ev(m, 'attack', { who, kind, damage: m.action.damage, combo });
+  go(m, 'defend');
+  return m.action;
+}
+
+/** CPU 防禦（被打的是巨獸時）：回傳 'none'|'block'|'reflect'。 */
+export function cpuDefend(m) {
+  const a = m.action, rng = m.rng;
+  if (a.reflectRound && rng() < m.k.reflectChance) return 'reflect';
+  return rng() < (a.kind === 'big' ? m.sh.cpu.defendBig : m.sh.cpu.defendSmall) ? 'block' : 'none';
+}
+
+const berserkCheck = (m, s, who) => {
+  if (!s.berserkUsed && s.hp > 0 && s.hp / s.maxHp < m.sh.berserk.hpRatio) { s.berserk = true; s.berserkUsed = true; ev(m, 'berserk', { who, cutscene: cut(m, who === 'p' ? 'bifang_berserk' : 'berserk') }); return true; }
+  return false;
+};
+
+/** 結算攻擊：outcome = 'none'|'block'|'reflect'（玩家被打時由輸入決定；巨獸被打時用 cpuDefend）。 */
+export function resolveAttack(m, outcome) {
+  need(m, 'defend'); const a = m.action;
+  const res = { outcome, damage: 0, reflected: 0, blockedByShield: false };
+  if (a.kind !== 'wait') {
+    const atk = a.who === 'p' ? m.p : m.c, def = a.who === 'p' ? m.c : m.p;
+    let dmg = a.damage;
+    if (def.shield) { def.shield = false; res.blockedByShield = true; dmg = 0; }
+    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = dmg; atk.hp = Math.max(0, atk.hp - dmg); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
+    else {
+      if (outcome === 'block') dmg *= m.sh.defense.blockMul;
+      if (def.ironwall) { dmg *= m.data.shared.support.ironwall.mul; def.ironwall = false; }
+      dmg = Math.round(dmg); def.hp = Math.max(0, def.hp - dmg);
+    }
+    res.damage = dmg; ev(m, 'hit', { who: a.target, damage: dmg, outcome });
+  }
+  m.action.result = res;
+  go(m, 'resolve');
+  return res;
+}
+
+/** 回合結束：暴走自損、暴走判定、勝負、進下一回合。回傳 events。 */
+export function endRound(m) {
+  need(m, 'resolve'); const before = m.log.length;
+  for (const [who, s] of [['p', m.p], ['c', m.c]]) if (s.berserk && s.hp > 1) { s.hp = Math.max(1, s.hp - m.sh.berserk.selfDamage); ev(m, 'selfHurt', { who, damage: m.sh.berserk.selfDamage }); }
+  let over = null;
+  if (m.c.hp <= 0) over = 'win'; else if (m.p.hp <= 0) over = 'lose';
+  if (!over) { berserkCheck(m, m.p, 'p'); berserkCheck(m, m.c, 'c'); }
+  if (over) { m.over = over; ev(m, over, { cutscene: cut(m, over === 'win' ? 'bifang_win' : 'lose') }); go(m, 'over'); } else { m.action = null; m.attacker = null; m.clash = null; go(m, 'clash'); }
+  return m.log.slice(before);
+}
+
+/** 每場一次的支援（回合開始、phase=clash 時）。kind: heal|interrupt|shield|delay|ironwall */
+export function useSupport(m, kind) {
+  need(m, 'clash'); if (m.supportUsed || m.clash) return false;
+  const sp = m.sh.support; m.supportUsed = true;
+  if (kind === 'heal') m.p.hp = Math.min(m.p.maxHp, m.p.hp + sp.heal.amount);
+  else if (kind === 'interrupt') m.mods.cpuScorePenalty = sp.interrupt.cpuScore;
+  else if (kind === 'shield') m.p.shield = true;
+  else if (kind === 'delay') m.mods.extraMs = sp.delay.extraMs;
+  else if (kind === 'ironwall') m.p.ironwall = true;
+  else { m.supportUsed = false; return false; }
+  ev(m, 'support', { kind, cutscene: `kcut_support_${sp[kind].id}` }); return true;
+}
+
+/** 讓模擬器／測試用的一個完整回合。player = { clash(m)->hits, choose(m)->kind, defend(m,action)->outcome, support?(m)->kind|null } */
+export function playRound(m, player) {
+  if (m.phase === 'over') return null;
+  const sup = player.support?.(m); if (sup) useSupport(m, sup);
+  planClash(m);
+  const r = resolveClash(m, player.clash(m));
+  if (m.phase === 'choose') {
+    const kind = m.attacker === 'p' ? player.choose(m) : cpuChoose(m);
+    const a = chooseAction(m, kind);
+    resolveAttack(m, a.kind === 'wait' ? 'none' : a.who === 'p' ? cpuDefend(m) : player.defend(m, a));
+  }
+  endRound(m);
+  return r;
+}

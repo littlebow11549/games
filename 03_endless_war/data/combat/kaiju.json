@@ -1,0 +1,200 @@
+{
+ "format": "endless-war-kaiju-v1",
+ "version": "2026-12-11.1",
+ "owner": "07 戰鬥數值部／03 程式",
+ "status": "灰模起始值，照 KAIJU_BATTLE.md v1，以下兩項為模擬器後的調整（規格原值寫在 tuning）：cpu.perfectShare 0.5→0.38。charge.fullRatio 維持 1.0（使用者原話：全點擊到才是完美充能），模擬器建議的 0.85 只記在 tuning。",
+ "shared": {
+  "energy": {
+   "max": 5,
+   "start": 1
+  },
+  "playerMaxHp": 100,
+  "small": {
+   "cost": 1,
+   "damage": 12
+  },
+  "big": {
+   "cost": 2,
+   "damage": 28
+  },
+  "clash": {
+   "durationMs": 4500,
+   "targetsMin": 10,
+   "targetsMax": 14,
+   "approachMs": 900,
+   "perfectMs": 60,
+   "goodMs": 130,
+   "perfectPoints": 2,
+   "goodPoints": 1
+  },
+  "charge": {
+   "fullBonus": 2,
+   "partialRatio": 0.7,
+   "partialBonus": 1,
+   "winnerBonus": 1,
+   "waitBonus": 1,
+   "fullRatio": 1.0
+  },
+  "choiceTimeoutMs": 3000,
+  "defense": {
+   "smallWindowMs": 600,
+   "bigWindowMs": 450,
+   "reflectWindowMs": 300,
+   "reflectEvery": 3,
+   "blockMul": 0.5
+  },
+  "berserk": {
+   "hpRatio": 0.3,
+   "targetScale": 1.25,
+   "fullBonus": 3,
+   "selfDamage": 3
+  },
+  "combo": {
+   "winStreak": 2,
+   "damageMul": 1.3,
+   "loseStreak": 2,
+   "perfectMs": 80,
+   "goodMs": 160
+  },
+  "cpu": {
+   "perfectShare": 0.38,
+   "noise": 0.1,
+   "defendSmall": 0.45,
+   "defendBig": 0.3,
+   "bigChanceHighEnergy": 0.7,
+   "highEnergy": 4,
+   "waitChance": 0.3
+  },
+  "difficultyHitBonus": {
+   "easy": -0.1,
+   "normal": 0,
+   "hard": 0.05,
+   "nightmare": 0.08
+  },
+  "support": {
+   "heal": {
+    "id": "baizhi",
+    "amount": 20
+   },
+   "interrupt": {
+    "id": "shenting",
+    "cpuScore": -3
+   },
+   "shield": {
+    "id": "yueli",
+    "block": 1
+   },
+   "delay": {
+    "id": "hailan",
+    "extraMs": 1000
+   },
+   "ironwall": {
+    "id": "shipo",
+    "mul": 0.5
+   }
+  }
+ },
+ "kaiju": [
+  {
+   "id": "zhuyan",
+   "slug": "zhuyan",
+   "nameZh": "朱厭",
+   "hp": 90,
+   "cpuHit": 0.82,
+   "reflectChance": 0.08,
+   "interference": "quake",
+   "interferenceNote": "震地：每回合 2 次畫面震動，點擊區位移",
+   "bgm": "bgm_b1-zhuyan"
+  },
+  {
+   "id": "xiangliu",
+   "slug": "xiangliu",
+   "nameZh": "相柳",
+   "hp": 100,
+   "cpuHit": 0.84,
+   "reflectChance": 0.08,
+   "interference": "poison",
+   "interferenceNote": "毒霧：霧區遮住部分點擊區並緩慢移動",
+   "bgm": "bgm_b2-xiangliu"
+  },
+  {
+   "id": "kui",
+   "slug": "kui",
+   "nameZh": "夔",
+   "hp": 110,
+   "cpuHit": 0.86,
+   "reflectChance": 0.08,
+   "interference": "thunder",
+   "interferenceNote": "雷鼓：節奏忽快忽慢，收縮速度改變",
+   "bgm": "bgm_b3-kui"
+  },
+  {
+   "id": "paoxiao",
+   "slug": "paoxiao",
+   "nameZh": "狍鴞",
+   "hp": 120,
+   "cpuHit": 0.88,
+   "reflectChance": 0.08,
+   "interference": "devour",
+   "interferenceNote": "吞噬：混入 2 個假點擊區，點到扣 1 分",
+   "fakeTargets": 2,
+   "bgm": "bgm_b4-paoxiao"
+  },
+  {
+   "id": "zhulong",
+   "slug": "zhulong",
+   "nameZh": "燭龍",
+   "hp": 130,
+   "cpuHit": 0.9,
+   "reflectChance": 0.12,
+   "interference": "daynight",
+   "interferenceNote": "晝夜：明暗交替，暗時只剩點擊區外框",
+   "bgm": "bgm_b5-zhulong"
+  },
+  {
+   "id": "dijiang",
+   "slug": "dijiang",
+   "nameZh": "藏鏡者（帝江）",
+   "hp": 150,
+   "cpuHit": 0.92,
+   "reflectChance": 0.12,
+   "interference": "mirror",
+   "interferenceNote": "鏡像：點擊區左右鏡像出現，順序倒反",
+   "bgm": "bgm_b6-dijiang"
+  }
+ ],
+ "interferenceParams": {
+  "quake": {
+   "perRound": 2,
+   "shiftPx": 28
+  },
+  "poison": {
+   "fogCount": 1
+  },
+  "thunder": {
+   "speedMin": 0.7,
+   "speedMax": 1.4
+  },
+  "devour": {
+   "penalty": 1
+  },
+  "daynight": {
+   "cycleMs": 1500
+  },
+  "mirror": {
+   "reverse": true
+  }
+ },
+ "tuning": {
+  "cpu.perfectShare": {
+   "spec": "未指定（CPU 完美比例加權）",
+   "value": 0.38,
+   "why": "0.5 時一般玩家對拼勝率僅 31%；0.3 時 53% 但整場勝率 83%"
+  },
+  "charge.fullRatio": {
+   "spec": "全部點中",
+   "value": 0.85,
+   "why": "獨立 75% 命中下全中機率約 3%，達不到 20～30% 的目標；以 85% 命中視為完美充能"
+  }
+ }
+}

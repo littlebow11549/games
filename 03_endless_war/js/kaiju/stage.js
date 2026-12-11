@@ -1,0 +1,208 @@
+// 巨獸決戰灰模：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
+import { t } from '../core/i18n.js';
+import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport, judge } from './rules.js';
+import { buildView } from './view.js';
+
+const DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
+const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
+
+export class KaijuBattle {
+  constructor({ data, kaijuIndex = 0, audio = null, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
+    this.data = data; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
+    this.clock = 0; this.timers = []; this.ui = 'idle'; this.tickers = new Set(); this.alive = false; this.log = [];
+  }
+
+  // ---------- 生命週期 ----------
+  start() {
+    this.alive = true; this.v = buildView(this.root); this.k = this.data.kaiju[this.kaijuIndex];
+    this.bindInput(); this.audio?.music(this.k.bgm);
+    this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
+    this.session = this.play();
+    this.session.catch((e) => { if (this.alive) console.error(e); });
+    return this;
+  }
+  stop() {
+    this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.(); this.v?.el.remove(); this.timers.length = 0; this.onExit();
+  }
+  loop(now) {
+    if (!this.alive) return;
+    const dt = Math.min(100, now - this.last); this.last = now;
+    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    this.raf = requestAnimationFrame((n) => this.loop(n));
+  }
+  wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
+  /** 等到 fn 呼叫 done(value) 或逾時 */
+  waitInput(ms, setup) {
+    return new Promise((res) => {
+      let fin = false; const finish = (val) => { if (fin) return; fin = true; this.input = null; res(val); };
+      this.input = setup(finish); this.timers.push({ at: this.clock + ms, res: () => finish(this.input?.timeout ?? null) });
+    });
+  }
+
+  // ---------- 輸入 ----------
+  bindInput() {
+    const v = this.v;
+    const onKey = (e) => {
+      if (!this.alive) return;
+      const k = e.key; const used = this.keyAction(k);
+      if (used) { e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    addEventListener('keydown', onKey, true);
+    let sx = 0, sy = 0, sid = null;
+    const down = (e) => { sid = e.pointerId; sx = e.clientX; sy = e.clientY; };
+    const up = (e) => {
+      if (e.pointerId !== sid) return; sid = null; const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.hypot(dx, dy) < 28) return;
+      this.swipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    };
+    v.el.addEventListener('pointerdown', down); v.el.addEventListener('pointerup', up);
+    v.supBtn.addEventListener('click', () => this.toggleSupport());
+    this.unbind = () => removeEventListener('keydown', onKey, true);
+  }
+  keyAction(k) {
+    if (DIRS[k]) { this.swipe(DIRS[k]); return true; }
+    const kk = k.length === 1 ? k.toLowerCase() : k;
+    if ((kk === 'f' || kk === 'j') && this.ui === 'clash') { this.tapSide(kk === 'f' ? 'l' : 'r'); return true; }
+    if (this.ui === 'choose' && this.input?.pick) { const c = { 1: 'small', 2: 'big', 3: 'wait' }[kk]; if (c) { this.input.pick(c); return true; } }
+    if (kk === ' ' && this.ui === 'ready') { this.toggleSupport(); return true; }
+    return false;
+  }
+  swipe(dir) { if (this.ui === 'defend' && this.input?.dir) this.input.dir(dir); }
+  toggleSupport() { if (this.ui === 'ready' && !this.m.supportUsed) this.v.sup.classList.toggle('on'); }
+
+  // ---------- 主流程 ----------
+  async play() {
+    const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
+    const m = this.m; v.setSide(0, t('dev.kaiju.me'), m.p); v.setSide(1, this.k.nameZh, m.c);
+    while (this.alive && m.phase !== 'over') await this.round();
+    if (!this.alive) return;
+    await this.endScreen();
+  }
+  refresh() { this.v.setSide(0, t('dev.kaiju.me'), this.m.p); this.v.setSide(1, this.k.nameZh, this.m.c); }
+
+  async round() {
+    const { v, m } = this; this.ui = 'ready';
+    v.say(t('dev.kaiju.round', { n: m.round + 1 }), t('dev.kaiju.ready')); v.sup.innerHTML = '';
+    for (const kind of SUPPORTS) { const b = document.createElement('button'); b.textContent = t(`dev.kaiju.sup_${kind}`); b.addEventListener('click', () => this.support(kind)); v.sup.appendChild(b); }
+    v.supBtn.disabled = m.supportUsed; v.sc.textContent = '';
+    await this.wait(900); v.sup.classList.remove('on'); v.say('');
+    if (this.pendingCut) { await this.cut(this.pendingCut); this.pendingCut = null; }
+    const clash = planClash(m); const r = await this.clashPhase(clash);
+    this.refresh(); v.say(r.winner === 'p' ? t('dev.kaiju.clash_win') : r.winner === 'c' ? t('dev.kaiju.clash_lose') : t('dev.kaiju.clash_tie'),
+      [r.p.charge ? t(r.p.full ? 'dev.kaiju.charge_full' : 'dev.kaiju.charge_part', { n: r.p.charge }) : '', `${r.p.score} : ${r.c.score}`].filter(Boolean).join('   '));
+    v.flame.textContent = ''; await this.wait(1100); v.say('');
+    if (m.phase === 'choose') await this.attackPhase();
+    const evs = endRound(m); this.refresh();
+    for (const e of evs) if (e.cutscene && (e.type === 'berserk' || e.type === 'win' || e.type === 'lose')) { if (e.type === 'berserk') v.say(t('dev.kaiju.berserk')); await this.cut(e.cutscene); v.say(''); }
+  }
+  support(kind) { if (useSupport(this.m, kind)) { this.pendingCut = this.m.log.at(-1).cutscene; this.v.sup.classList.remove('on'); this.v.supBtn.disabled = true; this.refresh(); } }
+  async cut(id) { this.v.showCard(id); await this.wait(1000); this.v.hideCard(); }
+  fx(el, cls, ms = 220) { el.classList.add(cls); this.timers.push({ at: this.clock + ms, res: () => el.classList.remove(cls) }); }
+
+  // ---------- 對拼 ----------
+  async clashPhase(clash) {
+    const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
+    const cHits = cpuClash(m); const win = clash.win, ents = [];
+    clash.targets.forEach((tg) => {
+      const el = document.createElement('div'); el.className = `tg${tg.fake ? ' fake' : ''}`; el.innerHTML = '<div class="ring"></div>';
+      el.style.left = `${tg.x * 100}%`; el.style.top = `${tg.y * 100}%`; el.style.width = el.style.height = `${64 * tg.scale}px`; el.style.margin = `${-32 * tg.scale}px 0 0 ${-32 * tg.scale}px`;
+      v.targets.appendChild(el); const en = { tg, el, judge: null, done: false };
+      el.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.hitTarget(en); });
+      ents.push(en);
+    });
+    const start = this.clock; const pts = { perfect: 2, good: 1, miss: 0 };
+    this.cur = { ents, start, win, fakeHits: 0, m };
+    let quakeIdx = 0;
+    const tick = (c) => {
+      const e = c - start;
+      for (const en of ents) {
+        const { tg } = en; if (en.done) continue;
+        const on = e >= tg.spawnMs && e <= tg.hitMs + win.goodMs; en.el.classList.toggle('on', on);
+        if (on) en.el.firstChild.style.transform = `scale(${1 + 1.4 * Math.max(0, (tg.hitMs - e) / this.data.shared.clash.approachMs)})`;
+        if (e > tg.hitMs + win.goodMs && !tg.fake) this.mark(en, 'miss');
+        if (e > tg.hitMs + win.goodMs && tg.fake) { en.done = true; en.el.classList.remove('on'); }
+      }
+      const pS = ents.reduce((s, x) => s + (x.judge ? pts[x.judge] : 0), 0) - this.cur.fakeHits, cS = cHits.reduce((s, h) => s + (h.atMs <= e ? pts[h.judge] : 0), 0);
+      v.sc.textContent = `${pS} : ${cS}`; v.flame.textContent = `\u{1F525} ${cHits.filter((h) => h.atMs <= e && h.judge !== 'miss').length}`;
+      while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
+    };
+    this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
+    const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
+    const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.hitMs, judge: x.judge ?? 'miss' }));
+    return resolveClash(m, pHits, { cHits, fakeHits });
+  }
+  quake(ents) {
+    if (this.reduce) return;
+    const px = this.data.interferenceParams.quake.shiftPx;
+    this.fx(this.v.world, 'shake', 250); this.v.world.style.transform = `translate(${(Math.random() * 2 - 1) * 8}px,${(Math.random() * 2 - 1) * 8}px)`;
+    this.timers.push({ at: this.clock + 250, res: () => { this.v.world.style.transform = ''; } });
+    for (const en of ents) if (!en.done) { en.el.style.transform = `translate(${(Math.random() * 2 - 1) * px}px,${(Math.random() * 2 - 1) * px}px)`; this.timers.push({ at: this.clock + 400, res: () => { en.el.style.transform = ''; } }); }
+  }
+  mark(en, j) { en.judge = j; en.done = true; en.el.classList.remove('on'); }
+  hitTarget(en) {
+    if (!this.cur || en.done) return;
+    const c = this.cur; const d = this.clock - c.start - en.tg.hitMs;
+    if (en.tg.fake) { c.fakeHits++; en.done = true; en.el.classList.remove('on'); return; }
+    if (d < -c.win.goodMs * 3) return;
+    const j = judge(d, c.win); this.mark(en, j); this.v.targets.appendChild(en.el); en.el.classList.add('on', j); this.timers.push({ at: this.clock + 180, res: () => en.el.classList.remove('on') });
+    if (j !== 'miss') this.audio?.play('sfx_ui_tap');
+  }
+  tapSide(side) {
+    if (!this.cur) return; const c = this.cur, e = this.clock - c.start;
+    let best = null, bd = 400;
+    for (const en of c.ents) { if (en.done || en.tg.fake || (en.tg.x < 0.5) !== (side === 'l')) continue; const d = Math.abs(e - en.tg.hitMs); if (d < bd) { bd = d; best = en; } }
+    if (best) this.hitTarget(best);
+  }
+
+  // ---------- 出招與防禦 ----------
+  async attackPhase() {
+    const { v, m } = this; let kind;
+    if (m.attacker === 'p') {
+      this.ui = 'choose'; v.acts.innerHTML = '';
+      const defs = [['small', 'small', 1], ['big', 'big', 2], ['wait', 'wait', 0]];
+      kind = await this.waitInput(m.sh.choiceTimeoutMs, (finish) => {
+        for (const [id, cls, cost] of defs) {
+          const b = document.createElement('button'); b.className = cls; b.innerHTML = `${t(`dev.kaiju.${id}`)}<kbd>${defs.findIndex((d) => d[0] === id) + 1}</kbd>`; b.disabled = m.p.energy < cost;
+          b.addEventListener('click', () => finish(id)); v.acts.appendChild(b);
+        }
+        return { pick: (c) => { const b = defs.find((d) => d[0] === c); if (m.p.energy >= b[2]) finish(c); }, timeout: 'small' };
+      });
+      v.acts.innerHTML = '';
+    } else { kind = cpuChoose(m); }
+    const a = chooseAction(m, kind); this.refresh(); this.ui = 'attack';
+    if (a.kind === 'wait') { v.say(a.who === 'p' ? t('dev.kaiju.wait') : t('dev.kaiju.tell_wait')); resolveAttack(m, 'none'); await this.wait(800); v.say(''); return; }
+    let outcome;
+    if (a.who === 'c') {
+      v.tell.textContent = t(`dev.kaiju.tell_${a.kind}`); v.tell.className = `tell on ${a.kind}`; await this.wait(700);
+      outcome = await this.defendPhase(a); v.tell.classList.remove('on');
+    } else { outcome = cpuDefend(m); }
+    const res = resolveAttack(m, outcome); this.refresh();
+    const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
+    this.fx(att, `lunge-${a.who}`, 500);
+    await this.cut(a.cutscene);
+    if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
+    else this.fx(def, 'hit', 300);
+    v.say(res.blockedByShield ? '' : outcome === 'block' ? t('dev.kaiju.block') : a.combo ? t('dev.kaiju.combo') : '', res.reflected ? `-${res.reflected}` : `-${res.damage}`);
+    await this.wait(800); v.say('');
+  }
+  async defendPhase(a) {
+    const { v } = this; this.ui = 'defend'; const dirs = Object.values(DIRS); const dir = dirs[Math.floor(this.m.rng() * 4)];
+    const gold = a.reflectRound, ms = gold ? a.reflectMs : a.windowMs;
+    v.arrow.textContent = GLYPH[dir]; v.arrow.className = `arrow on${gold ? ' gold' : ''}`;
+    const ok = await this.waitInput(ms, (finish) => ({ dir: (d) => finish(d === dir), timeout: false }));
+    v.arrow.className = 'arrow';
+    return ok ? (gold ? 'reflect' : 'block') : 'none';
+  }
+
+  async endScreen() {
+    const { v, m } = this; this.ui = 'end'; v.end.classList.add('on');
+    v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;
+    v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.(); this.v.el.remove(); this.onRetry?.(); });
+    v.end.querySelector('[data-a=exit]').addEventListener('click', () => this.stop());
+  }
+
+  snapshot() {
+    const m = this.m; return { ui: this.ui, round: m?.round, phase: m?.phase, p: m && { hp: m.p.hp, energy: m.p.energy, berserk: m.p.berserk }, c: m && { hp: m.c.hp, energy: m.c.energy, berserk: m.c.berserk }, clock: Math.round(this.clock), over: m?.over ?? null };
+  }
+}

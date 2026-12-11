@@ -25,7 +25,7 @@ async function boot() {
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
   globalThis.__game = flags.dev ? game : undefined;
 
-  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: game.phase === 'combat' && (!game.paused || game.blessingOpen) ? 'combat' : 'menu', helpOpen: false }));
+  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: game.kaijuOn || game.phase === 'combat' && (!game.paused || game.blessingOpen) ? 'combat' : 'menu', helpOpen: false }));
   setInterval(() => { const b = gate.sync(); input.enabled = !b; }, 250);
   addEventListener('resize', () => gate.sync());
 
@@ -53,7 +53,7 @@ async function boot() {
   buildMenu();
   $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
   $('#boot').remove();
-  if (flags.dev) { installDev(game); $('#devbar').hidden = false; $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); }
+  if (flags.dev) { installDev(game); $('#devbar').hidden = false; $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
   document.documentElement.dataset.ready = '1';
 }
