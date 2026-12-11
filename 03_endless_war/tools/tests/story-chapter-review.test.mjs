@@ -39,3 +39,38 @@ test('3-2 existing awaken interaction chains beats before the original result ca
   context.pending[0].fn();
   assert.deepEqual(seen, [['boss_fight','boss_end','after_boss'],'result']);
 });
+
+test('CG15 comes after the 5-1 office fight and before the blessing overlay', () => {
+  const events = [];
+  const stage = {
+    id: '5-1', sealed: 'office', blessings: [], map: {blessingCap: 2},
+    g: {party: {heroes: [], bf: {roomClear() {events.push('room clear');}}}, hud: {toast(){}}},
+    grant: (key) => events.push(key), offerBlessing: (r) => events.push(r.id + ':blessing'),
+    beat(key, after) {events.push(key); this.afterStory = after;},
+  };
+  const office = {id: 'office', label: '白崇研究室', grants:'trace', bless: {}};
+  const state = {active: true, cleared: false};
+  Stage.prototype.clearRoom.call(stage, office, state);
+  assert.deepEqual(state, {active:false, cleared:true});
+  assert.equal(stage.sealed, null);
+  assert.deepEqual(events, ['room clear', 'trace', 'stage_mid']);
+  assert.deepEqual(STORY_BEATS['5-1'].stage_mid, ['cg15']);
+  stage.afterStory();
+  assert.deepEqual(events, ['room clear', 'trace', 'stage_mid', 'office:blessing']);
+  stage.blessings = ['a', 'b'];
+  Stage.prototype.clearRoom.call(stage, office, state);
+  stage.afterStory();
+  assert.equal(events.filter((e) => e === 'office:blessing').length, 1);
+});
+
+test('clearing an unrelated room does not use the office story hook', () => {
+  const events = [];
+  const stage = {
+    id: '5-1', sealed: 'observatory', blessings: [], map: {blessingCap: 1},
+    g: {party: {heroes: [], bf: {roomClear(){}}}, hud: {toast(){}}},
+    offerBlessing: (r) => events.push(r.id),
+    beat() {assert.fail('wrong room fired the office story');},
+  };
+  Stage.prototype.clearRoom.call(stage, {id:'observatory', label:'觀測迴廊', bless:{}}, {});
+  assert.deepEqual(events, ['observatory']);
+});

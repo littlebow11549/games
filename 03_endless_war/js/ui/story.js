@@ -72,8 +72,14 @@ export function playStory(root, ids, { reduce = false } = {}) {
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
     const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
+    const previousFocus = document.activeElement;
+    el.tabIndex = -1;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'story-current-line');
     root.appendChild(el);
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
+    p.id = 'story-current-line';
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     let bust;
     if (review) {
@@ -108,10 +114,20 @@ export function playStory(root, ids, { reduce = false } = {}) {
       hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
       const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
     };
-    const finish = (skipped) => { if (done) return; done = true; removeEventListener('keydown', onKey, true); el.remove(); resolve(skipped); };
+    const finish = (skipped) => {
+      if (done) return;
+      done = true; removeEventListener('keydown', onKey, true); el.remove();
+      if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
+      resolve(skipped);
+    };
     const next = () => { if (++i >= total) finish(false); else show(); };
     const onKey = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        skip.focus({ preventScroll: true });
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
         e.stopImmediatePropagation();
         finish(true);
       } else if ((e.key === ' ' || e.key === 'Enter') && e.target !== skip) {
@@ -124,6 +140,7 @@ export function playStory(root, ids, { reduce = false } = {}) {
     el.addEventListener('click', (e) => { if (e.target !== skip) next(); });
     skip.addEventListener('click', () => finish(true));
     show();
+    el.focus({ preventScroll: true });
   });
 }
 

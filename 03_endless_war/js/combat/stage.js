@@ -201,7 +201,12 @@ export class Stage {
     g.hud.toast(t('toast.cleared', { room: r.label.replace(/\u3014.*\u3015/, '') }));
     g.party.bf.roomClear();
     if (r.grants) this.grant(r.grants);
-    if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
+    const offer = () => {
+      if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
+    };
+    // 研究室的戰鬥結束才揭露父女對話，先播過場，再呈現祝福。
+    if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
+    else offer();
   }
 
   grant(key) {
