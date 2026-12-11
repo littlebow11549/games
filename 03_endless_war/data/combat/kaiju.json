@@ -2,7 +2,7 @@
  "format": "endless-war-kaiju-v1",
  "version": "2026-12-11.1",
  "owner": "07 戰鬥數值部／03 程式",
- "status": "灰模起始值，照 KAIJU_BATTLE.md v1，以下兩項為模擬器後的調整（規格原值寫在 tuning）：cpu.perfectShare 0.5→0.38。charge.fullRatio 維持 1.0（使用者原話：全點擊到才是完美充能），模擬器建議的 0.85 只記在 tuning。",
+ "status": "灰模起始值；對拼 v2（使用者 2026-12-11 試玩意見）：無收縮圈與毫秒判定，點擊區大中小三種，命中 1 分。",
  "shared": {
   "energy": {
    "max": 5,
@@ -21,11 +21,29 @@
    "durationMs": 4500,
    "targetsMin": 10,
    "targetsMax": 14,
-   "approachMs": 900,
-   "perfectMs": 60,
-   "goodMs": 130,
-   "perfectPoints": 2,
-   "goodPoints": 1
+   "sizes": {
+    "L": {
+     "px": 96,
+     "lifeMin": 1000,
+     "lifeMax": 1300
+    },
+    "M": {
+     "px": 68,
+     "lifeMin": 800,
+     "lifeMax": 1100
+    },
+    "S": {
+     "px": 44,
+     "lifeMin": 700,
+     "lifeMax": 900
+    }
+   },
+   "basePxWidth": 844,
+   "avoid": {
+    "x": 0.14,
+    "y": 0.8
+   },
+   "hitPoints": 1
   },
   "charge": {
    "fullBonus": 2,
@@ -53,11 +71,9 @@
    "winStreak": 2,
    "damageMul": 1.3,
    "loseStreak": 2,
-   "perfectMs": 80,
-   "goodMs": 160
+   "widenLifeMul": 1.2
   },
   "cpu": {
-   "perfectShare": 0.38,
    "noise": 0.1,
    "defendSmall": 0.45,
    "defendBig": 0.3,
@@ -100,7 +116,7 @@
    "slug": "zhuyan",
    "nameZh": "朱厭",
    "hp": 90,
-   "cpuHit": 0.82,
+   "cpuHit": 0.79,
    "reflectChance": 0.08,
    "interference": "quake",
    "interferenceNote": "震地：每回合 2 次畫面震動，點擊區位移",
@@ -111,7 +127,7 @@
    "slug": "xiangliu",
    "nameZh": "相柳",
    "hp": 100,
-   "cpuHit": 0.84,
+   "cpuHit": 0.81,
    "reflectChance": 0.08,
    "interference": "poison",
    "interferenceNote": "毒霧：霧區遮住部分點擊區並緩慢移動",
@@ -122,7 +138,7 @@
    "slug": "kui",
    "nameZh": "夔",
    "hp": 110,
-   "cpuHit": 0.86,
+   "cpuHit": 0.83,
    "reflectChance": 0.08,
    "interference": "thunder",
    "interferenceNote": "雷鼓：節奏忽快忽慢，收縮速度改變",
@@ -133,7 +149,7 @@
    "slug": "paoxiao",
    "nameZh": "狍鴞",
    "hp": 120,
-   "cpuHit": 0.88,
+   "cpuHit": 0.85,
    "reflectChance": 0.08,
    "interference": "devour",
    "interferenceNote": "吞噬：混入 2 個假點擊區，點到扣 1 分",
@@ -145,7 +161,7 @@
    "slug": "zhulong",
    "nameZh": "燭龍",
    "hp": 130,
-   "cpuHit": 0.9,
+   "cpuHit": 0.87,
    "reflectChance": 0.12,
    "interference": "daynight",
    "interferenceNote": "晝夜：明暗交替，暗時只剩點擊區外框",
@@ -156,7 +172,7 @@
    "slug": "dijiang",
    "nameZh": "藏鏡者（帝江）",
    "hp": 150,
-   "cpuHit": 0.92,
+   "cpuHit": 0.89,
    "reflectChance": 0.12,
    "interference": "mirror",
    "interferenceNote": "鏡像：點擊區左右鏡像出現，順序倒反",
@@ -186,15 +202,29 @@
   }
  },
  "tuning": {
-  "cpu.perfectShare": {
-   "spec": "未指定（CPU 完美比例加權）",
-   "value": 0.38,
-   "why": "0.5 時一般玩家對拼勝率僅 31%；0.3 時 53% 但整場勝率 83%"
+  "kaiju[].cpuHit": {
+   "spec": [
+    0.82,
+    0.84,
+    0.86,
+    0.88,
+    0.9,
+    0.92
+   ],
+   "value": [
+    0.79,
+    0.81,
+    0.83,
+    0.85,
+    0.87,
+    0.89
+   ],
+   "why": "對拼 v2（無時間判定）下，一般玩家 75% 對朱厭 82% 只有對拼勝率約 32%、整場 43%；全部 −0.03 後朱厭整場約 60%"
   },
   "charge.fullRatio": {
-   "spec": "全部點中",
-   "value": 0.85,
-   "why": "獨立 75% 命中下全中機率約 3%，達不到 20～30% 的目標；以 85% 命中視為完美充能"
+   "spec": 1.0,
+   "value": 1.0,
+   "why": "使用者指定維持全中；獨立 75% 命中下全中率僅約 3%，達不到 20～30%，需靠 ≥70% 的部分充能或調整"
   }
  }
 }

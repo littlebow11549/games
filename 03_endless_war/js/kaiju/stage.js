@@ -1,6 +1,6 @@
 // 巨獸決戰灰模：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
 import { t } from '../core/i18n.js';
-import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport, judge } from './rules.js';
+import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { buildView } from './view.js';
 
 const DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
@@ -103,56 +103,51 @@ export class KaijuBattle {
   // ---------- 對拼 ----------
   async clashPhase(clash) {
     const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
-    const cHits = cpuClash(m); const win = clash.win, ents = [];
+    const cHits = cpuClash(m), ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
     clash.targets.forEach((tg) => {
-      const el = document.createElement('div'); el.className = `tg${tg.fake ? ' fake' : ''}`; el.innerHTML = '<div class="ring"></div>';
-      el.style.left = `${tg.x * 100}%`; el.style.top = `${tg.y * 100}%`; el.style.width = el.style.height = `${64 * tg.scale}px`; el.style.margin = `${-32 * tg.scale}px 0 0 ${-32 * tg.scale}px`;
-      v.targets.appendChild(el); const en = { tg, el, judge: null, done: false };
+      const d = tg.px * k * tg.scale, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
+      el.style.width = el.style.height = `${d}px`; el.style.left = `${tg.x * (fr.width - d)}px`; el.style.top = `${tg.y * (fr.height - d)}px`;
+      v.targets.appendChild(el); const en = { tg, el, hit: false, done: false, shown: false };
       el.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.hitTarget(en); });
       ents.push(en);
     });
-    const start = this.clock; const pts = { perfect: 2, good: 1, miss: 0 };
-    this.cur = { ents, start, win, fakeHits: 0, m };
+    const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0;
     const tick = (c) => {
       const e = c - start;
       for (const en of ents) {
         const { tg } = en; if (en.done) continue;
-        const on = e >= tg.spawnMs && e <= tg.hitMs + win.goodMs; en.el.classList.toggle('on', on);
-        if (on) en.el.firstChild.style.transform = `scale(${1 + 1.4 * Math.max(0, (tg.hitMs - e) / this.data.shared.clash.approachMs)})`;
-        if (e > tg.hitMs + win.goodMs && !tg.fake) this.mark(en, 'miss');
-        if (e > tg.hitMs + win.goodMs && tg.fake) { en.done = true; en.el.classList.remove('on'); }
+        if (!en.shown && e >= tg.spawnMs) { en.shown = true; en.el.classList.add('on'); }
+        if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
-      const pS = ents.reduce((s, x) => s + (x.judge ? pts[x.judge] : 0), 0) - this.cur.fakeHits, cS = cHits.reduce((s, h) => s + (h.atMs <= e ? pts[h.judge] : 0), 0);
-      v.sc.textContent = `${pS} : ${cS}`; v.flame.textContent = `\u{1F525} ${cHits.filter((h) => h.atMs <= e && h.judge !== 'miss').length}`;
+      const pS = ents.filter((x) => x.hit).length - this.cur.fakeHits, cS = cHits.filter((h) => h.atMs <= e && h.judge === 'hit').length;
+      v.sc.textContent = `${pS} : ${cS}`; v.flame.textContent = `\u{1F525} ${cS}`;
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
     const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
-    const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.hitMs, judge: x.judge ?? 'miss' }));
+    const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     return resolveClash(m, pHits, { cHits, fakeHits });
   }
   quake(ents) {
     if (this.reduce) return;
     const px = this.data.interferenceParams.quake.shiftPx;
-    this.fx(this.v.world, 'shake', 250); this.v.world.style.transform = `translate(${(Math.random() * 2 - 1) * 8}px,${(Math.random() * 2 - 1) * 8}px)`;
+    this.v.world.style.transform = `translate(${(Math.random() * 2 - 1) * 8}px,${(Math.random() * 2 - 1) * 8}px)`;
     this.timers.push({ at: this.clock + 250, res: () => { this.v.world.style.transform = ''; } });
-    for (const en of ents) if (!en.done) { en.el.style.transform = `translate(${(Math.random() * 2 - 1) * px}px,${(Math.random() * 2 - 1) * px}px)`; this.timers.push({ at: this.clock + 400, res: () => { en.el.style.transform = ''; } }); }
+    for (const en of ents) if (en.shown && !en.done) { en.el.style.translate = `${(Math.random() * 2 - 1) * px}px ${(Math.random() * 2 - 1) * px}px`; this.timers.push({ at: this.clock + 400, res: () => { en.el.style.translate = ''; } }); }
   }
-  mark(en, j) { en.judge = j; en.done = true; en.el.classList.remove('on'); }
   hitTarget(en) {
-    if (!this.cur || en.done) return;
-    const c = this.cur; const d = this.clock - c.start - en.tg.hitMs;
-    if (en.tg.fake) { c.fakeHits++; en.done = true; en.el.classList.remove('on'); return; }
-    if (d < -c.win.goodMs * 3) return;
-    const j = judge(d, c.win); this.mark(en, j); this.v.targets.appendChild(en.el); en.el.classList.add('on', j); this.timers.push({ at: this.clock + 180, res: () => en.el.classList.remove('on') });
-    if (j !== 'miss') this.audio?.play('sfx_ui_tap');
+    if (!this.cur || en.done || !en.shown) return;
+    en.done = true; en.el.classList.remove('on');
+    if (en.tg.fake) { this.cur.fakeHits++; en.el.classList.add('gone'); return; }
+    en.hit = true; en.el.classList.add('burst'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() });
+    this.audio?.play('sfx_ui_tap');
   }
+  /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */
   tapSide(side) {
-    if (!this.cur) return; const c = this.cur, e = this.clock - c.start;
-    let best = null, bd = 400;
-    for (const en of c.ents) { if (en.done || en.tg.fake || (en.tg.x < 0.5) !== (side === 'l')) continue; const d = Math.abs(e - en.tg.hitMs); if (d < bd) { bd = d; best = en; } }
-    if (best) this.hitTarget(best);
+    if (!this.cur) return; const half = this.v.field.getBoundingClientRect().width / 2;
+    const en = this.cur.ents.filter((x) => x.shown && !x.done && !x.tg.fake && (x.el.offsetLeft + x.el.offsetWidth / 2 < half) === (side === 'l')).sort((a, b) => a.tg.spawnMs - b.tg.spawnMs)[0];
+    if (en) this.hitTarget(en);
   }
 
   // ---------- 出招與防禦 ----------

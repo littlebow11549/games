@@ -14,12 +14,6 @@ export function makeRng(seed = 1) {
 export const PHASES = ['clash', 'choose', 'defend', 'resolve', 'over'];
 const FLOW = { clash: ['choose', 'resolve'], choose: ['defend'], defend: ['resolve'], resolve: ['clash', 'over'], over: [] };
 
-/** 判定：delta 為點擊時間與收縮到中心時間的差（ms，取絕對值）。 */
-export function judge(deltaMs, win) {
-  const d = Math.abs(deltaMs);
-  return d <= win.perfectMs ? 'perfect' : d <= win.goodMs ? 'good' : 'miss';
-}
-
 export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng } = {}) {
   const sh = data.shared, k = data.kaiju[kaijuIndex];
   if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
@@ -37,47 +31,50 @@ const need = (m, ph) => { if (m.phase !== ph) throw new Error(`phase is ${m.phas
 const ev = (m, type, extra = {}) => { const e = { type, round: m.round, ...extra }; m.log.push(e); return e; };
 const cut = (m, name) => `kcut_${m.k.slug}_${name}`;
 
-/** 本回合對拼的點擊區配置（節拍）：hitMs = 收縮到中心的時間。座標 0..1，兩側跳動。 */
+/** 本回合對拼的點擊區配置：無收縮圈、無毫秒判定；點擊區在 [spawnMs, endMs] 內點到即命中。
+ * x、y 為 0..1 的全畫面可用範圍（呈現層換算成像素並保留邊距）；避開左下角支援按鈕。size：L／M／S。 */
 export function planClash(m) {
   need(m, 'clash');
   m.round += 1;
   const c = m.sh.clash, rng = m.rng, berserk = m.p.berserk;
   const n = rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
-  const dur = c.durationMs + m.mods.extraMs, first = c.approachMs, span = dur - first - 150;
-  const win = m.p.widen ? { perfectMs: m.sh.combo.perfectMs, goodMs: m.sh.combo.goodMs } : { perfectMs: c.perfectMs, goodMs: c.goodMs };
+  const dur = c.durationMs + m.mods.extraMs, lifeMul = m.p.widen ? m.sh.combo.widenLifeMul : 1;
+  const kinds = Object.keys(c.sizes);
+  const spot = () => { for (;;) { const x = rng(), y = rng(); if (!(x < c.avoid.x && y > c.avoid.y)) return [+x.toFixed(3), +y.toFixed(3)]; } };
+  const make = (i, fake) => {
+    const size = kinds[rng.int(0, kinds.length - 1)], sz = c.sizes[size], life = Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
+    const spawnMs = Math.round(fake ? rng() * (dur - life) : ((dur - 1300) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
+    const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
+    return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
+  };
   const targets = [];
-  for (let i = 0; i < n; i++) {
-    const hitMs = Math.round(first + (span * i) / Math.max(1, n - 1) + (i ? rng.int(-60, 60) : 0));
-    const left = i % 2 === 0 ? rng() < 0.7 : rng() < 0.3;
-    targets.push({ i, hitMs: Math.min(dur - 100, hitMs), spawnMs: Math.max(0, hitMs - c.approachMs), x: +(left ? 0.06 + rng() * 0.36 : 0.58 + rng() * 0.36).toFixed(3), y: +(0.22 + rng() * 0.58).toFixed(3), scale: berserk ? m.sh.berserk.targetScale : 1, fake: false });
-  }
-  if (m.k.fakeTargets) for (let f = 0; f < m.k.fakeTargets; f++) targets.push({ i: n + f, hitMs: Math.round(first + rng() * span), spawnMs: 0, x: +(0.2 + rng() * 0.6).toFixed(3), y: +(0.25 + rng() * 0.5).toFixed(3), scale: 1, fake: true });
+  for (let i = 0; i < n; i++) targets.push(make(i, false));
+  if (m.k.fakeTargets) for (let f = 0; f < m.k.fakeTargets; f++) targets.push(make(n + f, true));
   if (m.k.interference === 'mirror') for (const t of targets) if (!t.fake && t.i % 2) t.x = +(1 - t.x).toFixed(3);
   const quakes = m.k.interference === 'quake' ? Array.from({ length: m.data.interferenceParams.quake.perRound }, () => rng.int(1200, dur - 600)).sort((a, b) => a - b) : [];
-  m.clash = { n, durationMs: dur, win, targets, quakes };
+  m.clash = { n, durationMs: dur, targets, quakes };
   ev(m, 'clash', { n });
   return m.clash;
 }
 
-/** CPU 對拼：逐點擲命中與完美，回傳 { hits:[{i,judge,atMs}], ... }，供呈現層即時增長。 */
+/** CPU 對拼：逐個點擊區依命中率擲骰，回傳 { hits:[{i,judge,atMs}], ... }，供呈現層即時增長。 */
 export function cpuClash(m) {
   const sh = m.sh, rng = m.rng, hits = [];
-  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: t.hitMs, judge: rng() < m.cpuHit ? (rng() < sh.cpu.perfectShare ? 'perfect' : 'good') : 'miss' });
+  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: Math.round(t.spawnMs + (t.endMs - t.spawnMs) * (0.2 + rng() * 0.6)), judge: rng() < m.cpuHit ? 'hit' : 'miss' });
   return hits;
 }
 
-const pts = (sh, j) => (j === 'perfect' ? sh.clash.perfectPoints : j === 'good' ? sh.clash.goodPoints : 0);
 
 /** 單方結果：分數、命中比例、充能。hits 為各點擊區判定（不含假點擊區）；fakeHits 為誤點假區次數。 */
 export function tally(m, hits, who, fakeHits = 0) {
   const sh = m.sh, n = m.clash.n, ok = hits.filter((h) => h.judge !== 'miss').length;
-  let score = hits.reduce((s, h) => s + pts(sh, h.judge), 0) - fakeHits * (m.data.interferenceParams.devour?.penalty ?? 1);
+  let score = ok - fakeHits * (m.data.interferenceParams.devour?.penalty ?? 1);
   if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
   score = Math.max(0, score);
-  const ratio = n ? ok / n : 0, full = ratio >= (sh.charge.fullRatio ?? 1) - 1e-9;
+  const ratio = n ? ok / n : 0, full = ratio >= sh.charge.fullRatio - 1e-9;
   const berserk = (who === 'p' ? m.p : m.c).berserk;
   const charge = full ? (berserk ? sh.berserk.fullBonus : sh.charge.fullBonus) : ratio >= sh.charge.partialRatio ? sh.charge.partialBonus : 0;
-  return { score, ratio, full, charge, ok, perfects: hits.filter((h) => h.judge === 'perfect').length };
+  return { score, ratio, full, charge, ok };
 }
 
 const addEnergy = (m, s, n) => { s.energy = Math.min(m.sh.energy.max, s.energy + n); };

@@ -34,11 +34,18 @@ const CSS = `
 #kj .flame{position:absolute;right:3%;top:30%;font-size:22px;font-weight:800;color:#ff9a3c;text-shadow:0 0 10px #f50}
 #kj .banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:28px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 #kj .banner small{display:block;font-size:14px;font-weight:600;opacity:.85}
-#kj .tg{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#ffffff26;border:3px solid #fff;display:none;transition:left .12s,top .12s}
-#kj .tg.on{display:block}
-#kj .tg .ring{position:absolute;inset:-4px;border-radius:50%;border:3px solid #ffd23c;pointer-events:none}
-#kj .tg.fake{border-color:#c33;background:#c334}#kj .tg.fake .ring{border-color:#c33}
-#kj .tg.perfect{background:#ffd23c;border-color:#ffd23c}#kj .tg.good{background:#7ad;border-color:#7ad}#kj .tg.miss{background:#a33}
+#kj .field{position:absolute;left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);top:58px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);pointer-events:none}
+#kj .field .targets{position:absolute;inset:0;pointer-events:none}
+#kj .tg{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffd23c 45%,#e08a1a 100%);border:3px solid #fff;box-shadow:0 0 14px #ffb020;display:none;pointer-events:auto;touch-action:none}
+#kj .tg.S{background:radial-gradient(circle at 35% 30%,#fff 0,#7ad 50%,#2a5fb0 100%);box-shadow:0 0 12px #7ad}
+#kj .tg.M{background:radial-gradient(circle at 35% 30%,#fff 0,#9e9 45%,#3a9a5a 100%);box-shadow:0 0 12px #7e9}
+#kj .tg.on{display:block;animation:kjpop .18s cubic-bezier(.2,1.6,.4,1) both}
+#kj .tg.fake{background:radial-gradient(circle,#600,#c33);border-color:#f88;box-shadow:0 0 12px #c33}
+#kj .tg.burst{display:block;pointer-events:none;animation:kjburst .24s ease-out both}
+#kj .tg.gone{display:block;pointer-events:none;background:#a33;animation:kjfade .25s ease-out both}
+@keyframes kjpop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes kjburst{0%{transform:scale(1);opacity:1}100%{transform:scale(1.9);opacity:0}}
+@keyframes kjfade{0%{opacity:.8}100%{opacity:0}}
 #kj.dim .sky{filter:brightness(.55)}
 #kj .acts{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:14px}
 #kj .acts button,#kj .ctl button{min-width:120px;min-height:56px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:12px}
@@ -67,7 +74,7 @@ export function buildView(root = document.body) {
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
   el.innerHTML = `<div class="world"><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="targets"></div></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div></div><div class="field"><div class="targets"></div></div>
   <div class="flame"></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="sc"></div></div>
@@ -78,7 +85,7 @@ export function buildView(root = document.body) {
   root.appendChild(el);
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n); };
-  const v = { el, world: q('.world'), targets: q('.targets'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), flame: q('.flame'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), flame: q('.flame'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc') };
   q('.rot').textContent = t('dev.kaiju.rotate'); q('.hint').textContent = t('dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);

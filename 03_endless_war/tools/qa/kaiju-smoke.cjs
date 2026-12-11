@@ -19,12 +19,15 @@ const NOISE = /GL Driver Message|GPU stall|swiftshader/i;
   await page.goto(`http://localhost:${srv.address().port}/index.html?dev=all`);
   await page.waitForSelector('html[data-ready="1"]', { timeout: 30000 });
   await page.evaluate(() => __dev.kaiju(1, { seed: 5 }));
-  // 機器人玩家：收縮圈到中心附近就點（模擬約 55% 準度，讓 CPU 也會贏）
-  await page.evaluate(() => { setInterval(() => { for (const e of document.querySelectorAll('#kj .tg.on:not(.fake)')) { const sc = parseFloat((e.firstChild.style.transform.match(/scale\(([\d.]+)/) || [])[1] || 9); if (sc < 1.03 && !e.dataset.c) { e.dataset.c = 1; if (Math.random() < 0.55) e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); } } }, 8); });
   const ui = () => page.evaluate(() => __dev.kaijuState());
   const until = async (name, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const s = await ui(); if (s?.ui === name) return s; await page.waitForTimeout(40); } throw new Error('timeout ' + name + ' ' + JSON.stringify(await ui())); };
-  await until('clash'); await page.waitForTimeout(1700);
-  await page.screenshot({ path: path.join(OUT, '1-clash.png') });
+  await until('clash');
+  // 分布圖：把本回合全部點擊區同時顯示，檢查散布範圍與避讓（HUD 與左下支援鈕）
+  await page.addStyleTag({ content: '#kj .tg{display:block!important;animation:none!important}', }).then(async (h) => { await page.waitForTimeout(100); await page.screenshot({ path: path.join(OUT, '1-clash-v2-spread.png') }); await h.evaluate((n) => n.remove()); });
+  for (let g = 0; g < 300; g++) { if (await page.evaluate(() => document.querySelectorAll('#kj .tg.on').length) >= 4) break; await page.waitForTimeout(30); }
+  await page.screenshot({ path: path.join(OUT, '1-clash-v2.png') });
+  // 機器人玩家：收縮圈到中心附近就點（模擬約 55% 準度，讓 CPU 也會贏）
+  await page.evaluate(() => { setInterval(() => { for (const e of document.querySelectorAll('#kj .tg.on:not(.fake)')) { if (!e.dataset.c) { e.dataset.c = 1; if (Math.random() < 0.9) setTimeout(() => e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })), 120); } } }, 30); });
   let s;
   const flow = { choose: false, defend: false };
   for (let g = 0; g < 400 && !(flow.choose && flow.defend); g++) {

@@ -1,5 +1,5 @@
 // 巨獸決戰平衡模擬器：node tools/sim/kaiju-sim.mjs [--n 10000] [--difficulty normal] [--json]
-// 玩家模型：每個點擊區獨立以 hit 機率命中，命中中 perfect 比例為 perfectShare；防禦成功率 = block（大招 ×0.85）、反彈 = block×0.4。
+// 玩家模型：每個點擊區獨立以 hit 機率命中，無時間判定，命中即 1 分；防禦成功率 = block（大招 ×0.85）、反彈 = block×0.4。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,12 +7,12 @@ import { createMatch, makeRng, planClash, resolveClash, cpuChoose, chooseAction,
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/combat/kaiju.json'), 'utf8'));
-export const MODELS = { novice: { hit: 0.6, perfectShare: 0.25, block: 0.4 }, normal: { hit: 0.75, perfectShare: 0.45, block: 0.55 }, expert: { hit: 0.9, perfectShare: 0.7, block: 0.8 } };
+export const MODELS = { novice: { hit: 0.6, block: 0.4 }, normal: { hit: 0.75, block: 0.55 }, expert: { hit: 0.9, block: 0.8 } };
 
 function player(model, rng) {
   return {
     support: (m) => (m.p.hp <= 35 ? 'heal' : null),
-    clash: (m) => m.clash.targets.filter((t) => !t.fake).map((t) => ({ i: t.i, atMs: t.hitMs, judge: rng() < model.hit ? (rng() < model.perfectShare ? 'perfect' : 'good') : 'miss' })),
+    clash: (m) => m.clash.targets.filter((t) => !t.fake).map((t) => ({ i: t.i, atMs: t.spawnMs, judge: rng() < model.hit ? 'hit' : 'miss' })),
     choose: (m) => (m.p.energy >= 2 ? 'big' : 'small'),
     defend: (m, a) => (a.reflectRound && rng() < model.block * 0.3 ? 'reflect' : rng() < model.block * (a.kind === 'big' ? 0.85 : 1) ? 'block' : 'none'),
   };

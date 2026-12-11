@@ -2,29 +2,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-import { createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, judge, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
+import { createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
 const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; return d; };
 const mk = (o = {}) => createMatch({ data: quiet(), seed: 7, ...o });
-const hits = (m, j) => m.clash.targets.filter((x) => !x.fake).map((x) => ({ i: x.i, atMs: x.hitMs, judge: typeof j === 'function' ? j(x) : j }));
+const hits = (m, j) => m.clash.targets.filter((x) => !x.fake).map((x) => ({ i: x.i, atMs: x.spawnMs, judge: typeof j === 'function' ? j(x) : j }));
 const cH = (m, j) => hits(m, j);
 const clash = (m, pj, cj) => { planClash(m); return resolveClash(m, hits(m, pj), { cHits: cH(m, cj) }); };
 
 test('資料：6 場、起始值照規格', () => {
   assert.deepEqual(DATA.kaiju.map((k) => k.hp), [90, 100, 110, 120, 130, 150]);
-  assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.82, 0.84, 0.86, 0.88, 0.9, 0.92]);
+  assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.79, 0.81, 0.83, 0.85, 0.87, 0.89]);
   assert.equal(DATA.kaiju.length, 6); assert.equal(DATA.shared.energy.max, 5); assert.equal(DATA.shared.energy.start, 1);
   assert.deepEqual([DATA.shared.small.cost, DATA.shared.small.damage, DATA.shared.big.cost, DATA.shared.big.damage], [1, 12, 2, 28]);
 });
 
-test('判定窗：完美 ±60、良好 ±130、其餘失誤', () => {
-  const w = { perfectMs: 60, goodMs: 130 };
-  assert.equal(judge(-60, w), 'perfect'); assert.equal(judge(61, w), 'good'); assert.equal(judge(130, w), 'good'); assert.equal(judge(131, w), 'miss');
+test('點擊區：大中小三種、命中即 1 分、無毫秒判定、散布全畫面、避開左下支援鈕', () => {
+  const sizes = new Set(); let minX = 1, maxX = 0, minY = 1, maxY = 0;
+  for (let seed = 1; seed < 40; seed++) {
+    const m = mk({ seed }); const c = planClash(m);
+    assert.ok(c.n >= 10 && c.n <= 14);
+    for (const t of c.targets) {
+      sizes.add(`${t.size}${t.px}`); assert.ok(t.endMs - t.spawnMs >= 700 && t.endMs - t.spawnMs <= 1300 && t.endMs <= c.durationMs); assert.equal('hitMs' in t, false);
+      assert.ok(!(t.x < 0.14 && t.y > 0.8)); minX = Math.min(minX, t.x); maxX = Math.max(maxX, t.x); minY = Math.min(minY, t.y); maxY = Math.max(maxY, t.y);
+    }
+  }
+  assert.deepEqual([...sizes].sort(), ['L96', 'M68', 'S44']); assert.ok(minX < 0.08 && maxX > 0.92 && minY < 0.08 && maxY > 0.92);
 });
 
 test('種子可重現、不同種子不同', () => {
-  const run = (seed) => { const m = mk({ seed }); const out = []; for (let i = 0; i < 6 && m.phase !== 'over'; i++) { planClash(m); out.push(JSON.stringify(m.clash.targets.map((x) => [x.hitMs, x.x]))); resolveClash(m, hits(m, 'good')); if (m.phase === 'choose') { chooseAction(m, 'small'); resolveAttack(m, 'none'); } endRound(m); } return out.join('|') + m.p.hp + m.c.hp; };
+  const run = (seed) => { const m = mk({ seed }); const out = []; for (let i = 0; i < 6 && m.phase !== 'over'; i++) { planClash(m); out.push(JSON.stringify(m.clash.targets.map((x) => [x.spawnMs, x.x]))); resolveClash(m, hits(m, 'hit')); if (m.phase === 'choose') { chooseAction(m, 'small'); resolveAttack(m, 'none'); } endRound(m); } return out.join('|') + m.p.hp + m.c.hp; };
   assert.equal(run(5), run(5)); assert.notEqual(run(5), run(6));
   const a = makeRng(3), b = makeRng(3); assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
 });
@@ -32,24 +40,24 @@ test('種子可重現、不同種子不同', () => {
 test('狀態機：順序固定、亂序丟錯', () => {
   const m = mk(); assert.equal(m.phase, 'clash');
   assert.throws(() => chooseAction(m, 'small')); assert.throws(() => endRound(m));
-  planClash(m); assert.ok(m.clash.n >= 10 && m.clash.n <= 14); assert.ok(m.clash.targets.every((x) => x.hitMs <= 4500));
-  resolveClash(m, hits(m, 'perfect'), { cHits: cH(m, 'miss') }); assert.equal(m.phase, 'choose');
+  planClash(m); assert.ok(m.clash.n >= 10 && m.clash.n <= 14); assert.ok(m.clash.targets.every((x) => x.endMs <= 4500));
+  resolveClash(m, hits(m, 'hit'), { cHits: cH(m, 'miss') }); assert.equal(m.phase, 'choose');
   assert.throws(() => resolveAttack(m)); chooseAction(m, 'small'); assert.equal(m.phase, 'defend'); resolveAttack(m, 'none'); assert.equal(m.phase, 'resolve');
   endRound(m); assert.equal(m.phase, 'clash'); assert.equal(m.round, 1);
 });
 
-test('計分與充能：完美 2、良好 1；贏家 +1；全中補 2；<70% 補 0', () => {
-  const m = mk(); const r = clash(m, 'perfect', 'miss');
-  assert.equal(r.p.score, m.clash.n * 2); assert.equal(r.winner, 'p');
+test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<70% 補 0', () => {
+  const m = mk(); const r = clash(m, 'hit', 'miss');
+  assert.equal(r.p.score, m.clash.n); assert.equal(r.winner, 'p');
   assert.equal(m.p.energy, 1 + 2 + 1); assert.equal(m.c.energy, 1);
   const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * 0.7) - 1;
-  const r2 = resolveClash(m2, hits(m2, (x) => (x.i < k ? 'good' : 'miss')), { cHits: cH(m2, 'miss') }); assert.equal(r2.p.charge, 0);
+  const r2 = resolveClash(m2, hits(m2, (x) => (x.i < k ? 'hit' : 'miss')), { cHits: cH(m2, 'miss') }); assert.equal(r2.p.charge, 0);
   const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * 0.7);
-  assert.equal(resolveClash(m3, hits(m3, (x) => (x.i < k3 ? 'good' : 'miss')), { cHits: cH(m3, 'miss') }).p.charge, 1);
+  assert.equal(resolveClash(m3, hits(m3, (x) => (x.i < k3 ? 'hit' : 'miss')), { cHits: cH(m3, 'miss') }).p.charge, 1);
 });
 
 test('同分：鬥氣相撞，雙方不出手、不加贏家點', () => {
-  const m = mk(); const r = clash(m, 'good', 'good');
+  const m = mk(); const r = clash(m, 'hit', 'hit');
   assert.equal(r.winner, null); assert.equal(m.phase, 'resolve');
   const base = 1 + 2; // 全中補 2
   assert.equal(m.p.energy, base);
@@ -57,21 +65,21 @@ test('同分：鬥氣相撞，雙方不出手、不加贏家點', () => {
 });
 
 test('能量上限 5', () => {
-  const m = mk(); m.p.energy = 4; clash(m, 'perfect', 'miss'); assert.equal(m.p.energy, 5);
+  const m = mk(); m.p.energy = 4; clash(m, 'hit', 'miss'); assert.equal(m.p.energy, 5);
   chooseAction(m, 'wait'); assert.equal(m.p.energy, 5);
 });
 
 test('出招：小招 12、大招 28、能量不足降級、蓄勢 +1', () => {
-  let m = mk(); clash(m, 'perfect', 'miss'); m.p.energy = 1; const a = chooseAction(m, 'big'); assert.equal(a.kind, 'small'); assert.equal(resolveAttack(m, 'none').damage, 12); assert.equal(m.c.hp, 90 - 12);
-  m = mk(); clash(m, 'perfect', 'miss'); m.p.energy = 3; chooseAction(m, 'big'); assert.equal(m.p.energy, 1); assert.equal(resolveAttack(m, 'none').damage, 28);
-  m = mk(); clash(m, 'perfect', 'miss'); m.p.energy = 2; chooseAction(m, 'wait'); assert.equal(m.p.energy, 3); resolveAttack(m, 'none'); assert.equal(m.c.hp, 90);
+  let m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 1; const a = chooseAction(m, 'big'); assert.equal(a.kind, 'small'); assert.equal(resolveAttack(m, 'none').damage, 12); assert.equal(m.c.hp, 90 - 12);
+  m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 3; chooseAction(m, 'big'); assert.equal(m.p.energy, 1); assert.equal(resolveAttack(m, 'none').damage, 28);
+  m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 2; chooseAction(m, 'wait'); assert.equal(m.p.energy, 3); resolveAttack(m, 'none'); assert.equal(m.c.hp, 90);
 });
 
 test('防禦：成功減半；大招不能全擋；完美反彈只在第 3、6 回合有效且全額反彈', () => {
-  let m = mk(); clash(m, 'miss', 'perfect'); assert.equal(m.attacker, 'c'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'block').damage, 14);
-  endRound(m); clash(m, 'miss', 'perfect'); m.c.energy = 3; chooseAction(m, 'big'); resolveAttack(m, 'reflect'); // 第 2 回合無效，視為被打
+  let m = mk(); clash(m, 'miss', 'hit'); assert.equal(m.attacker, 'c'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'block').damage, 14);
+  endRound(m); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); resolveAttack(m, 'reflect'); // 第 2 回合無效，視為被打
   assert.ok(m.p.hp < 100 - 14, 'round 2 reflect ignored'); assert.equal(m.c.hp, 90);
-  endRound(m); clash(m, 'miss', 'perfect'); m.c.energy = 3; const hp0 = m.p.hp; const a = chooseAction(m, 'big'); assert.equal(a.reflectRound, true);
+  endRound(m); clash(m, 'miss', 'hit'); m.c.energy = 3; const hp0 = m.p.hp; const a = chooseAction(m, 'big'); assert.equal(a.reflectRound, true);
   const r = resolveAttack(m, 'reflect'); assert.equal(r.reflected, a.damage); assert.equal(m.p.hp, hp0); assert.equal(m.c.hp, 90 - a.damage);
 });
 
@@ -79,38 +87,38 @@ test('暴走：<30% 觸發一次、點擊區 +25%、完美充能 +3、每回合�
   const m = mk(); m.p.hp = 29; clash(m, 'miss', 'miss'); endRound(m);
   assert.equal(m.p.berserk, true); assert.equal(m.p.berserkUsed, true);
   const hpBefore = m.p.hp; const c = planClash(m); assert.ok(c.targets.every((x) => x.scale === 1.25));
-  const r = resolveClash(m, hits(m, 'good'), { cHits: cH(m, 'miss') }); assert.equal(r.p.charge, 3);
+  const r = resolveClash(m, hits(m, 'hit'), { cHits: cH(m, 'miss') }); assert.equal(r.p.charge, 3);
   chooseAction(m, 'wait'); resolveAttack(m, 'none'); const ev = endRound(m); assert.equal(m.p.hp, hpBefore - 3); assert.ok(ev.some((e) => e.type === 'selfHurt'));
   m.p.hp = 20; m.p.berserk = true; m.p.berserkUsed = true; // 一場只一次
   const m2 = mk(); m2.p.hp = 29; clash(m2, 'miss', 'miss'); const e1 = endRound(m2).filter((e) => e.type === 'berserk').length; clash(m2, 'miss', 'miss'); const e2 = endRound(m2).filter((e) => e.type === 'berserk').length; assert.equal(e1 + e2, 1);
 });
 
-test('連擊：連贏 2 次下一招 +30%；連輸 2 次放寬判定', () => {
+test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', () => {
   const m = mk();
-  for (let i = 0; i < 2; i++) { clash(m, 'perfect', 'miss'); chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m); }
+  for (let i = 0; i < 2; i++) { clash(m, 'hit', 'miss'); chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m); }
   assert.equal(m.p.comboReady, true); assert.equal(m.c.widen, true);
-  clash(m, 'perfect', 'miss'); m.p.energy = 5; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
+  clash(m, 'hit', 'miss'); m.p.energy = 5; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
   resolveAttack(m, 'none'); endRound(m);
-  const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'perfect'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
-  assert.equal(m2.p.widen, true); assert.deepEqual([planClash(m2).win.perfectMs, m2.clash.win.goodMs], [80, 160]);
+  const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'hit'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
+  assert.equal(m2.p.widen, true); const lt = planClash(m2).targets; assert.ok(lt.every((t) => t.endMs - t.spawnMs >= 840));
 });
 
 test('支援：回血 20、打斷 CPU −3、護盾擋下 100%、鐵壁 −50%、延時 +1 秒；每場一次', () => {
   let m = mk(); m.p.hp = 50; assert.equal(useSupport(m, 'heal'), true); assert.equal(m.p.hp, 70); assert.equal(useSupport(m, 'heal'), false);
-  m = mk(); useSupport(m, 'shield'); clash(m, 'miss', 'perfect'); m.c.energy = 3; chooseAction(m, 'big'); const r = resolveAttack(m, 'none'); assert.equal(r.damage, 0); assert.equal(m.p.hp, 100);
-  m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'perfect'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
+  m = mk(); useSupport(m, 'shield'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); const r = resolveAttack(m, 'none'); assert.equal(r.damage, 0); assert.equal(m.p.hp, 100);
+  m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
   m = mk(); useSupport(m, 'delay'); assert.equal(planClash(m).durationMs, 5500);
-  m = mk(); useSupport(m, 'interrupt'); planClash(m); const rr = resolveClash(m, hits(m, 'miss'), { cHits: cH(m, 'good') }); assert.ok(rr.c.score >= 0);
+  m = mk(); useSupport(m, 'interrupt'); planClash(m); const rr = resolveClash(m, hits(m, 'miss'), { cHits: cH(m, 'hit') }); assert.ok(rr.c.score >= 0);
   m = mk(); planClash(m); assert.equal(useSupport(m, 'heal'), false);
 });
 
 test('CPU AI：能打死玩家必出大招；難度加成', () => {
   const m = mk(); m.c.energy = 2; m.p.hp = 20; assert.equal(cpuChoose(m), 'big');
-  assert.ok(Math.abs(mk({ difficulty: 'hard' }).cpuHit - 0.87) < 1e-9); assert.ok(Math.abs(mk({ difficulty: 'easy' }).cpuHit - 0.72) < 1e-9);
+  assert.ok(Math.abs(mk({ difficulty: 'hard' }).cpuHit - 0.84) < 1e-9); assert.ok(Math.abs(mk({ difficulty: 'easy' }).cpuHit - 0.69) < 1e-9);
 });
 
 test('整場自動跑：結束時有勝負、回合數合理、同種子結果相同', () => {
-  const player = (rng) => ({ clash: (m) => hits(m, (x) => (rng() < 0.75 ? 'good' : 'miss')), choose: () => 'small', defend: () => 'none' });
+  const player = (rng) => ({ clash: (m) => hits(m, (x) => (rng() < 0.75 ? 'hit' : 'miss')), choose: () => 'small', defend: () => 'none' });
   const run = (seed) => { const m = mk({ seed }); const r = makeRng(seed + 1); const pl = player(r); let g = 0; while (m.phase !== 'over' && g++ < 300) playRound(m, pl); return [m.over, m.round, m.p.hp, m.c.hp].join(); };
   assert.equal(run(11), run(11)); assert.match(run(11), /^(win|lose)/);
 });
