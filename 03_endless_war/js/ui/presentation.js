@@ -1,6 +1,9 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
-// 美術用佔位（文字與色塊）；固定用途 ID：cutin_*、ono_*、fx_impact_lines。減少動態：不反轉、不畫速度線、擬聲字靜態。
+// 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
+
+const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
+export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
 export class Presentation {
   constructor(cfg, root, getReduce, audio = null) {
@@ -10,13 +13,18 @@ export class Presentation {
     this.flash = new FlashLimiter(g.flash);
     this.ono = new OnoQueue(g.onomatopoeia);
     this.cut = new CutInQueue(g.cutIn);
+    const hs = g.hitSpark ?? { maxPerSecond: 3, minIntervalSec: 0.2, maxOnScreen: 3, lifetimeSec: 0.34 };
+    this.sparkLimit = new FlashLimiter(hs); this.sparkQ = new OnoQueue(hs);
     this.onoSet = Object.fromEntries(cfg.onomatopoeiaSet.map((o) => [o.id, o]));
     this.clock = 0;
-    this.stats = { flashes: 0, flashSkipped: 0, onoShown: 0, cutIns: 0 };
+    this.stats = { flashes: 0, flashSkipped: 0, onoShown: 0, cutIns: 0, sparks: 0, sparkSkipped: 0 };
     this.hitstop = 0;
     this.cutEl = root.querySelector('#cutin');
     this.impactEl = root.querySelector('#impact');
     this.onoLayer = root.querySelector('#ono-layer');
+    this.sparkLayer = root.querySelector('#spark-layer');
+    this.ports = [...(this.cutEl?.querySelectorAll('.cut-ports img') ?? [])];
+    this.seen = new Set();
     this.invertTimer = 0;
   }
 
@@ -38,6 +46,23 @@ export class Presentation {
       else this.stats.flashSkipped++;
     }
   }
+
+  /** 命中火花：超過同屏數量或每秒次數上限就略過（不排隊補放）；減少動態不顯示。DOM 精靈圖逐格播放一次。 */
+  hitSpark(sx, sy, priority = 'normal') {
+    if (this.reduce() || !this.sparkLayer) return false;
+    if (!this.sparkLimit.tryFlash(this.clock)) { this.stats.sparkSkipped++; return false; }
+    const r = this.sparkQ.push(this.clock, { priority });
+    if (!r.accepted) { this.stats.sparkSkipped++; return false; }
+    const el = document.createElement('i');
+    el.className = `spark ${priority}`; el.dataset.assetId = 'fx_manga_hit_spark';
+    el.style.left = `${Math.min(0.95, Math.max(0.05, sx)) * 100}%`; el.style.top = `${Math.min(0.9, Math.max(0.1, sy)) * 100}%`;
+    this.sparkLayer.appendChild(el); this.stats.sparks++;
+    setTimeout(() => el.remove(), this.sparkQ.life * 1000);
+    return true;
+  }
+
+  /** 戰鬥開始時預載隊員立繪（喊招用），首屏不載。 */
+  warm(heroIds) { if (typeof Image === 'undefined') return; for (const h of heroIds) { const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal') {
@@ -71,6 +96,9 @@ export class Presentation {
       this.cutEl.style.setProperty('--hero', c.color);
       this.cutEl.querySelector('.cut-name').textContent = c.name;
       this.cutEl.querySelector('.cut-art').dataset.assetId = [].concat(c.portrait ?? '').join(' ');
+      const ids = [].concat(c.portrait ?? []).map((p) => p.replace(/^cutin_/, '')).filter((h) => PORTRAITS.has(h)).slice(0, 2);
+      this.ports.forEach((img, i) => { const u = ids[i] ? portraitUrl(ids[i], c.heroId === 'awaken' || c.heroId === 'summon' ? 'neutral' : 'angry') : null; img.hidden = !u; if (u) { img.src = u; img.dataset.assetId = `portrait_${ids[i]}`; } });
+      this.cutEl.dataset.ports = String(ids.length);
       this.cutEl.classList.add('on');
     });
     if (!cur && this.cutEl?.classList.contains('on')) this.cutEl.classList.remove('on');

@@ -22,3 +22,6 @@ export const COLORS = {
 };
 
 export const HERO_ORDER = ['weiyan', 'shenting', 'baizhi'];
+
+// 預警貼圖（assets/runtime/fx/fx_telegraph_*）：填色用 mask 乘上 tint，所以預警紅可在這裡調（或換 mask／貼圖檔）。
+export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };

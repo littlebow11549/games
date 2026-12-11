@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""由 assets/source/pic 產生 assets/runtime 的執行用素材，並寫出 data/art-catalog.json。
+GPT 重畫後把新檔以同名放進 source，重跑本腳本即可同名換檔（用途 ID 不變）。
+用法：python3 03_endless_war/tools/art/build-runtime.py
+尺寸＝實際顯示尺寸×2；保留透明；PNG 無損最佳化，立繪用 WebP（含 alpha）。"""
+import json, os, sys
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+SRC = os.path.join(ROOT, 'assets/source/pic')
+RT = os.path.join(ROOT, 'assets/runtime')
+PENDING = {  # 待 GPT 重畫：先用現版，重畫後同名換檔
+    'icon_skill_hailan_atk', 'icon_skill_weiyan_featherkick', 'icon_skill_shenting_chain', 'icon_skill_shipo_quake',
+    'icon_skill_divine_bifang', 'icon_skill_bond_weiyan_shenting', 'icon_skill_bond_weiyan_baizhi', 'icon_skill_bond_yueli_weiyan', 'icon_skill_baizhi_atk',
+}
+HEROES = ['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli', 'shipo']
+items = []  # (id, kind, src(rel to SRC), dst(rel to RT), size|None, note)
+
+for h in HEROES:
+    for k in ('atk', 'ult'):
+        items.append((f'icon_skill_{h}_{k}', 'icon', f'icons/endless_war_icon_skill_{h}_{k}_v3.png', f'icons/icon_skill_{h}_{k}.png', 160 if k == 'atk' else 128))
+for n in 'weiyan_flamedash weiyan_featherkick shenting_chain shenting_stomp baizhi_healzone baizhi_foxorbs yueli_dayshield yueli_nightveil hailan_tidedash hailan_glide shipo_shell shipo_quake divine_bifang dodge switch bond_weiyan_shenting bond_shenting_baizhi bond_weiyan_baizhi bond_yueli_weiyan bond_hailan_shipo'.split():
+    items.append((f'icon_skill_{n}', 'icon', f'icons/endless_war_icon_skill_{n}_v3.png', f'icons/icon_skill_{n}.png', 128))
+for s in 'kui paoxiao xiangliu zhulong zhuyan'.split():
+    items.append((f'icon_soul_{s}', 'icon', f'icons/endless_war_icon_soul_{s}_v3.png', f'icons/icon_soul_{s}.png', 128))
+for n in 'circle fan line ring'.split():
+    items.append((f'fx_telegraph_{n}', 'fx', f'fx/endless_war_fx_telegraph_{n}_v1.png', f'fx/fx_telegraph_{n}.png', 512))
+    items.append((f'fx_telegraph_{n}_mask', 'fx', f'fx/endless_war_fx_telegraph_{n}_mask_v1.png', f'fx/fx_telegraph_{n}_mask.png', 512))
+items.append(('fx_manga_hit_spark', 'fx', 'fx/endless_war_fx_manga_hit_spark_v1.png', 'fx/fx_manga_hit_spark.png', None))
+items.append(('fx_manga_impact_mask', 'fx', 'fx/endless_war_fx_manga_impact_mask_v1.png', 'fx/fx_manga_impact_mask.png', None))
+for h in ['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']:
+    for e in ('neutral', 'smile', 'angry', 'sad'):
+        items.append((f'portrait_{h}_{e}', 'portrait', f'cinematics/endless_war_portrait_{h}_{e}.png', f'portraits/portrait_{h}_{e}.webp', 960))
+for n in 'common_back common_close dialog_skip common_slider_knob common_slider_track hud_action_normal hud_action_pressed hud_action_disabled hud_action_cooldown common_toggle_on common_toggle_off hud_hp_meter_fill hud_resonance_meter_frame hud_resonance_meter_fill'.split():
+    items.append((f'ui_{n}', 'ui', f'ui/endless_war_ui_{n}_v1.png', f'ui/ui_{n}.png', None))
+
+def is_mask(i): return i.endswith('_mask')
+
+cat, tb, ta = [], 0, 0
+for (iid, kind, src, dst, size) in items:
+    sp, dp = os.path.join(SRC, src), os.path.join(RT, dst)
+    if not os.path.exists(sp): print('MISSING', sp); sys.exit(1)
+    os.makedirs(os.path.dirname(dp), exist_ok=True)
+    im = Image.open(sp).convert('RGBA')
+    if size:  # 長邊（立繪為高）縮到 size
+        if kind == 'portrait': w, h = round(im.width * size / im.height), size
+        else: w = h = size
+        im = im.resize((w, h), Image.LANCZOS)
+    if dst.endswith('.webp'): im.save(dp, 'WEBP', quality=86, method=6, alpha_quality=100)
+    elif is_mask(iid): Image.merge('LA', (Image.new('L', im.size, 255), im.getchannel('A'))).save(dp, optimize=True)
+    elif kind == 'icon': im.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(dp, optimize=True)  # 128px 圖示：256 色調色盤（含 alpha），肉眼無差
+    else: im.save(dp, optimize=True)
+    b0, b1 = os.path.getsize(sp), os.path.getsize(dp); tb += b0; ta += b1
+    cat.append({'id': iid, 'kind': kind, 'runtime': 'assets/runtime/' + dst, 'source': 'assets/source/pic/' + src, 'px': list(im.size), 'bytesSource': b0, 'bytesRuntime': b1,
+                'status': '待重畫（現版暫用）' if iid in PENDING else '現役'})
+out = {'version': 1, 'note': '素材用途 ID 對照：runtime 路徑固定，GPT 重畫後以同名放進 assets/source/pic 並重跑 tools/art/build-runtime.py。',
+       'pending': sorted(PENDING), 'totals': {'bytesSource': tb, 'bytesRuntime': ta}, 'items': cat}
+json.dump(out, open(os.path.join(ROOT, 'data/art-catalog.json'), 'w'), ensure_ascii=False, indent=1)
+print(f'{len(cat)} files  source {tb/1024:.0f} KB -> runtime {ta/1024:.0f} KB')

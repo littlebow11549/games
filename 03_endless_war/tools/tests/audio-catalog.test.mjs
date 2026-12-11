@@ -55,7 +55,7 @@ test('音樂：AR-045 ID，循環點先留 TBD', () => {
 });
 
 test('與 AR-048 需求單一致：每個 ID、LUFS、變體數都對得上', () => {
-  assert.match(ar, /AR-048/); assert.match(ar, /使用者／ComfyUI/);
+  assert.match(ar, /AR-048/); assert.match(ar, /需求對象：\*\*GPT\*\*/);
   const rows = new Map();
   for (const ln of ar.split('\n')) { const m = ln.match(/^\| `(sfx_[a-z0-9_]+)` \|(.*)\|$/); if (m) rows.set(m[1], m[2].split('|').map((x) => x.trim())); }
   assert.equal(rows.size, cat.sfx.length, '需求單列數與對應表不同');

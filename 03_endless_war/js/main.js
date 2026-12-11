@@ -44,7 +44,12 @@ async function boot() {
   document.addEventListener('click', (e) => { if (e.target.closest('#menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', buildMenu);
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
-  $('#btn-help').addEventListener('click', () => game.hud.overlay(t('pause.title'), t('pause.help'), [[t('btn.resume'), () => {}], [t('btn.menu'), () => game.toMenu()]], buildSettings(game)));
+  $('#btn-help').addEventListener('click', () => {
+    game.hud.overlay(t('pause.title'), t('pause.help'), [[t('btn.resume'), () => {}], [t('btn.menu'), () => game.toMenu()]], buildSettings(game));
+    const card = $('#overlay .ov-card'), x = document.createElement('button');
+    x.type = 'button'; x.className = 'ov-close'; x.setAttribute('aria-label', t('btn.resume')); x.addEventListener('click', () => game.hud.closeOverlay());
+    card.appendChild(x); card.querySelectorAll('.ov-actions button')[1]?.classList.add('ic-back');
+  });
   buildMenu();
   $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
   $('#boot').remove();

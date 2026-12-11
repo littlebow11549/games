@@ -71,7 +71,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #devbar { position: absolute; left: 50%; bottom: calc(4px + var(--safe-b)); transform: translateX(-50%); font-size: 11px; background: #6d1f1fcc; padding: 2px 8px; border-radius: 10px; }
 #devbar button { min-height: 22px; font-size: 11px; background: #333; border: 1px solid #888; border-radius: 6px; }
 
-#impact { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; --ii: .5; background: repeating-conic-gradient(from 0deg at 50% 50%, #fff 0 .8deg, transparent .8deg 5deg); -webkit-mask: radial-gradient(circle, transparent 28%, #000 85%); mask: radial-gradient(circle, transparent 28%, #000 85%); mix-blend-mode: difference; }
+#impact { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; --ii: .5; background: #fff; -webkit-mask: var(--fx-impact-mask) center / 130vmax no-repeat; mask: var(--fx-impact-mask) center / 130vmax no-repeat; mix-blend-mode: difference; }
 #impact.on { opacity: calc(var(--ii) * .6); }
 #cutin { position: fixed; inset: 0; z-index: 15; display: none; place-items: center; background: #000b; --hero: #E88826; }
 #cutin.on { display: grid; }
@@ -124,3 +124,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card em.warn { color: #ffb36b; }
 .card.r-rare { border-color: #6aa8ff; } .card.r-legendary { border-color: #ffd25a; box-shadow: 0 0 8px #ffd25a66; }
 @media (orientation: landscape) { #hold { bottom: calc(60px + var(--safe-b)); } }
+
+/* ===== 美術接入（2026-12-11）：assets/runtime 的圖示、介面小零件、命中火花、立繪。url() 由 js/version.js 的 --ui-*／--fx-* 自訂屬性帶版本字串 ===== */
+.btn, .btn.atk { border: 0; background: var(--ui-action) center / 100% 100% no-repeat; color: #fff; }
+.btn.on, .btn:active { background: var(--ui-action-pressed) center / 100% 100% no-repeat; color: #fff; }
+.btn.cooling { background: var(--ui-action-cooldown) center / 100% 100% no-repeat; }
+.btn.ult:not(.ready) { background: var(--ui-action-disabled) center / 100% 100% no-repeat; opacity: .85; }
+.btn.ult.ready { box-shadow: 0 0 12px #ffd25a; }
+.btn.summon.ready { box-shadow: 0 0 10px #7fc8ff; }
+.btn .ico { position: absolute; inset: 11%; width: 78%; height: 78%; border-radius: 50%; object-fit: contain; pointer-events: none; }
+.btn .cd { border-radius: 50%; }
+.btn b, .btn.atk b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; top: auto; } /* 名稱只留給讀屏；圖示已表達用途 */
+.pm-hp { height: 8px; }
+.pm-hp i { width: 100%; background: var(--ui-hp-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }
+#meter { width: 184px; height: 18px; border: 0; border-radius: 0; background: var(--ui-meter-frame) center / 100% 100% no-repeat; overflow: visible; }
+#meter i { inset: 3px 5px; width: auto; background: var(--ui-meter-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+#meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
+.opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
+.ov-card { position: relative; }
+.ov-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ui-close) center / 36px 36px no-repeat; }
+.ic-back::before { content: ''; display: inline-block; width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; background: var(--ui-back) center / contain no-repeat; }
+#spark-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.spark { position: absolute; width: 80px; height: 160px; margin: -80px 0 0 -40px; background: var(--fx-spark) 0 0 / 400% 200% no-repeat; animation: spark .34s steps(1, end) forwards; }
+.spark.crit, .spark.heavy { transform: scale(1.35); }
+@keyframes spark { 0% { background-position: 0 0; } 12.5% { background-position: 33.333% 0; } 25% { background-position: 66.667% 0; } 37.5% { background-position: 100% 0; } 50% { background-position: 0 100%; } 62.5% { background-position: 33.333% 100%; } 75% { background-position: 66.667% 100%; } 87.5% { background-position: 100% 100%; } 100% { background-position: 100% 100%; opacity: 0; } }
+.cut-ports { position: absolute; inset: 0; pointer-events: none; }
+.cut-ports img { position: absolute; bottom: 30%; height: min(56%, 120vw); width: auto; left: 50%; transform: translateX(-30%); filter: drop-shadow(0 0 10px #000a); }
+#cutin[data-ports="2"] .cut-ports img:first-child { left: 0; transform: translateX(-12%); }
+#cutin[data-ports="2"] .cut-ports img:last-child { left: auto; right: 0; transform: translateX(12%); }
+.cut-skip { position: absolute; right: 14px; bottom: calc(14px + var(--safe-b)); width: 44px; height: 44px; background: var(--ui-skip) center / contain no-repeat; opacity: .85; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .btn b, .btn.atk b { position: absolute; top: auto; } }
+body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }

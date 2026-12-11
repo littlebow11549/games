@@ -1,6 +1,8 @@
-// 地面預警、命中閃光、鏈電線、傷害數字。全部是佔位特效（固定用途 ID：fx_telegraph_*），之後換貼圖。
+// 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
+// 我方範圍與出生點仍是程式畫的色塊。
 import * as THREE from 'three';
-import { COLORS } from '../core/config.js';
+import { COLORS, TELE } from '../core/config.js';
+import { teleGeometry, TELE_KIND } from './tele-art.js';
 
 const yawOf = (d) => Math.atan2(d.x, d.z);
 
@@ -19,21 +21,34 @@ function shapeGeometry(s) {
 export class Fx {
   constructor(scene, layer, camera) {
     this.scene = scene; this.layer = layer; this.camera = camera;
-    this.items = []; this.tels = [];
+    this.items = []; this.tels = []; this.art = null;
+  }
+
+  /** 戰鬥開始時載入預警貼圖（首屏不載）。檔名帶版本字串，同名換檔後會重抓。 */
+  warm() {
+    if (this.art !== null || typeof Image === 'undefined') return;
+    this.art = false;
+    const L = new THREE.TextureLoader(), v = globalThis.EW?.VERSION ?? '0', load = (n) => L.loadAsync(`assets/runtime/fx/fx_telegraph_${n}.png?v=${v}`).then((tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; });
+    const names = ['circle', 'ring', 'fan', 'line'];
+    Promise.all(names.flatMap((n) => [load(n), load(`${n}_mask`)])).then((a) => { this.art = Object.fromEntries(names.map((n, i) => [n, { art: a[i * 2], mask: a[i * 2 + 1] }])); }).catch(() => { this.art = false; });
   }
 
   /** 預警：origin()/dir() 每幀取得（可跟隨攻擊者）；dur 秒內填滿，之後由呼叫端 remove。 */
   telegraph(shape, origin, dir, dur, color = COLORS.warn) {
-    const g = shapeGeometry(shape);
-    const base = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.22, depthWrite: false }));
-    const fill = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5, depthWrite: false }));
+    const tx = color === COLORS.warn && this.art ? this.art[TELE_KIND[shape.shape]] : null;
+    const g = tx ? teleGeometry(shape) : shapeGeometry(shape);
+    const fo = tx ? TELE.fillOpacity : 0.5;
+    const base = new THREE.Mesh(g, tx ? new THREE.MeshBasicMaterial({ map: tx.art, transparent: true, opacity: TELE.artOpacity, depthWrite: false, side: THREE.DoubleSide })
+      : new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.22, depthWrite: false }));
+    const fill = new THREE.Mesh(g, tx ? new THREE.MeshBasicMaterial({ map: tx.mask, color: TELE.tint, transparent: true, opacity: fo, depthWrite: false, side: THREE.DoubleSide })
+      : new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5, depthWrite: false }));
     const grp = new THREE.Group();
     base.renderOrder = 2; fill.renderOrder = 3;
     fill.position.y = 0.01;
     grp.add(base, fill);
-    grp.userData.assetId = `fx_telegraph_${shape.shape === 'trail' ? 'rect' : shape.shape}`;
+    grp.userData.assetId = `fx_telegraph_${TELE_KIND[shape.shape] ?? shape.shape}`;
     this.scene.add(grp);
-    const t = { grp, base, fill, shape, origin, dir, dur, age: 0, dead: false };
+    const t = { grp, base, fill, shape, origin, dir, dur, age: 0, dead: false, fo, art: !!tx };
     this.tels.push(t);
     this._place(t);
     return { remove: () => { t.dead = true; } };
@@ -47,7 +62,7 @@ export class Fx {
     if (t.shape.shape === 'rect' || t.shape.shape === 'trail') t.fill.scale.set(1, 1, Math.max(0.001, p));
     else t.fill.scale.set(Math.max(0.001, p), 1, Math.max(0.001, p));
     if (t.shape.shape === 'ring') t.fill.scale.set(1, 1, 1);
-    t.fill.material.opacity = t.shape.shape === 'ring' ? 0.15 + 0.4 * p : 0.5;
+    t.fill.material.opacity = t.shape.shape === 'ring' ? (0.15 + 0.4 * p) * (t.fo / 0.5) : t.fo;
   }
 
   ring(x, z, r, color = COLORS.ally, life = 0.35) {

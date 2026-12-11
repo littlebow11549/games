@@ -123,6 +123,7 @@ export class Party {
     if (crit) { g.audio?.play('sfx_pres_crit'); g.pres.impact(sys.crit.impactFrame); g.ono(sys.crit.onomatopoeia, foe, 'crit'); }
     else if (o.heavy) { g.pres.impact(o.impactFrame ?? { intensity: 0.5, invert: false, hitstop: 0.08 }); if (o.onomatopoeia) g.ono(o.onomatopoeia, foe, 'heavy'); }
     else g.addHitstop(o.stop ?? 0.03);
+    g.spark(foe, crit ? 'crit' : o.heavy ? 'heavy' : 'normal');
     g.shake(o.heavy ? 0.28 : 0.1);
     return was - foe.hp;
   }

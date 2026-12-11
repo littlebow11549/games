@@ -14,6 +14,13 @@
    "categories": ["heavy", "crit", "guardBreak", "bossUlt", "heroUlt", "summon", "kaijuThrow", "buildingCollapse"],
    "fields": "intensity 0～1（速度線與集中線密度）、invert（是否黑白反轉一幀）、hitstop（秒）"
   },
+  "hitSpark": {
+   "maxPerSecond": 3,
+   "minIntervalSec": 0.2,
+   "maxOnScreen": 3,
+   "lifetimeSec": 0.34,
+   "reduceMotion": "不顯示（貼圖是外擴衰減一次的火花，不循環）"
+  },
   "onomatopoeia": {
    "maxOnScreen": 2,
    "lifetimeSec": 0.6,

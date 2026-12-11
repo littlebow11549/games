@@ -1,0 +1,1074 @@
+{
+ "version": 1,
+ "note": "素材用途 ID 對照：runtime 路徑固定，GPT 重畫後以同名放進 assets/source/pic 並重跑 tools/art/build-runtime.py。",
+ "pending": [
+  "icon_skill_baizhi_atk",
+  "icon_skill_bond_weiyan_baizhi",
+  "icon_skill_bond_weiyan_shenting",
+  "icon_skill_bond_yueli_weiyan",
+  "icon_skill_divine_bifang",
+  "icon_skill_hailan_atk",
+  "icon_skill_shenting_chain",
+  "icon_skill_shipo_quake",
+  "icon_skill_weiyan_featherkick"
+ ],
+ "totals": {
+  "bytesSource": 43220414,
+  "bytesRuntime": 3435875
+ },
+ "items": [
+  {
+   "id": "icon_skill_weiyan_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_weiyan_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_weiyan_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 14895,
+   "bytesRuntime": 5773,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_weiyan_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_weiyan_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_weiyan_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8107,
+   "bytesRuntime": 4514,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shenting_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shenting_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shenting_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 7983,
+   "bytesRuntime": 5533,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shenting_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shenting_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shenting_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6392,
+   "bytesRuntime": 4356,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_baizhi_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_baizhi_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_baizhi_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 7410,
+   "bytesRuntime": 5402,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_baizhi_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_baizhi_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_baizhi_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 10760,
+   "bytesRuntime": 4725,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_hailan_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_hailan_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_hailan_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 7359,
+   "bytesRuntime": 5468,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_hailan_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_hailan_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_hailan_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8599,
+   "bytesRuntime": 4477,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_yueli_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_yueli_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_yueli_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 7864,
+   "bytesRuntime": 5473,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_yueli_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_yueli_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_yueli_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7541,
+   "bytesRuntime": 4401,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shipo_atk",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shipo_atk.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shipo_atk_v3.png",
+   "px": [
+    160,
+    160
+   ],
+   "bytesSource": 7085,
+   "bytesRuntime": 5410,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shipo_ult",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shipo_ult.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shipo_ult_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7139,
+   "bytesRuntime": 4383,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_weiyan_flamedash",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_weiyan_flamedash.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_weiyan_flamedash_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7278,
+   "bytesRuntime": 4356,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_weiyan_featherkick",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_weiyan_featherkick.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_weiyan_featherkick_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8924,
+   "bytesRuntime": 4550,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_shenting_chain",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shenting_chain.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shenting_chain_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7457,
+   "bytesRuntime": 4360,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_shenting_stomp",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shenting_stomp.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shenting_stomp_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 5926,
+   "bytesRuntime": 4250,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_baizhi_healzone",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_baizhi_healzone.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_baizhi_healzone_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6585,
+   "bytesRuntime": 4346,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_baizhi_foxorbs",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_baizhi_foxorbs.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_baizhi_foxorbs_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6662,
+   "bytesRuntime": 4334,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_yueli_dayshield",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_yueli_dayshield.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_yueli_dayshield_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 9139,
+   "bytesRuntime": 4494,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_yueli_nightveil",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_yueli_nightveil.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_yueli_nightveil_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8683,
+   "bytesRuntime": 4450,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_hailan_tidedash",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_hailan_tidedash.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_hailan_tidedash_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7279,
+   "bytesRuntime": 4300,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_hailan_glide",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_hailan_glide.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_hailan_glide_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6965,
+   "bytesRuntime": 4304,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shipo_shell",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shipo_shell.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shipo_shell_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7626,
+   "bytesRuntime": 4354,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_shipo_quake",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_shipo_quake.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_shipo_quake_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8743,
+   "bytesRuntime": 4543,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_divine_bifang",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_divine_bifang.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_divine_bifang_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8399,
+   "bytesRuntime": 4534,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_dodge",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_dodge.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_dodge_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 11877,
+   "bytesRuntime": 4404,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_switch",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_switch.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_switch_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 8022,
+   "bytesRuntime": 4172,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_bond_weiyan_shenting",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_bond_weiyan_shenting.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_shenting_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6858,
+   "bytesRuntime": 4262,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_bond_shenting_baizhi",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_bond_shenting_baizhi.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_bond_shenting_baizhi_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7639,
+   "bytesRuntime": 4379,
+   "status": "現役"
+  },
+  {
+   "id": "icon_skill_bond_weiyan_baizhi",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_bond_weiyan_baizhi.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_baizhi_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 6023,
+   "bytesRuntime": 4183,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_bond_yueli_weiyan",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_bond_yueli_weiyan.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_bond_yueli_weiyan_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 9359,
+   "bytesRuntime": 4590,
+   "status": "待重畫（現版暫用）"
+  },
+  {
+   "id": "icon_skill_bond_hailan_shipo",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_skill_bond_hailan_shipo.png",
+   "source": "assets/source/pic/icons/endless_war_icon_skill_bond_hailan_shipo_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7177,
+   "bytesRuntime": 4352,
+   "status": "現役"
+  },
+  {
+   "id": "icon_soul_kui",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_soul_kui.png",
+   "source": "assets/source/pic/icons/endless_war_icon_soul_kui_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7056,
+   "bytesRuntime": 4350,
+   "status": "現役"
+  },
+  {
+   "id": "icon_soul_paoxiao",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_soul_paoxiao.png",
+   "source": "assets/source/pic/icons/endless_war_icon_soul_paoxiao_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 9426,
+   "bytesRuntime": 4664,
+   "status": "現役"
+  },
+  {
+   "id": "icon_soul_xiangliu",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_soul_xiangliu.png",
+   "source": "assets/source/pic/icons/endless_war_icon_soul_xiangliu_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 11009,
+   "bytesRuntime": 4779,
+   "status": "現役"
+  },
+  {
+   "id": "icon_soul_zhulong",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_soul_zhulong.png",
+   "source": "assets/source/pic/icons/endless_war_icon_soul_zhulong_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 9805,
+   "bytesRuntime": 4583,
+   "status": "現役"
+  },
+  {
+   "id": "icon_soul_zhuyan",
+   "kind": "icon",
+   "runtime": "assets/runtime/icons/icon_soul_zhuyan.png",
+   "source": "assets/source/pic/icons/endless_war_icon_soul_zhuyan_v3.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 7707,
+   "bytesRuntime": 4428,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_circle",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_circle.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_circle_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 29330,
+   "bytesRuntime": 67321,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_circle_mask",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_circle_mask.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_circle_mask_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 7751,
+   "bytesRuntime": 7571,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_fan",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_fan.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_fan_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 22134,
+   "bytesRuntime": 52951,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_fan_mask",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_fan_mask.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_fan_mask_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 8131,
+   "bytesRuntime": 5414,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_line",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_line.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_line_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 11573,
+   "bytesRuntime": 23724,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_line_mask",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_line_mask.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_line_mask_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 5962,
+   "bytesRuntime": 1748,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_ring",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_ring.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_ring_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 31740,
+   "bytesRuntime": 98119,
+   "status": "現役"
+  },
+  {
+   "id": "fx_telegraph_ring_mask",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_telegraph_ring_mask.png",
+   "source": "assets/source/pic/fx/endless_war_fx_telegraph_ring_mask_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 9266,
+   "bytesRuntime": 11374,
+   "status": "現役"
+  },
+  {
+   "id": "fx_manga_hit_spark",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_manga_hit_spark.png",
+   "source": "assets/source/pic/fx/endless_war_fx_manga_hit_spark_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 7532,
+   "bytesRuntime": 7532,
+   "status": "現役"
+  },
+  {
+   "id": "fx_manga_impact_mask",
+   "kind": "fx",
+   "runtime": "assets/runtime/fx/fx_manga_impact_mask.png",
+   "source": "assets/source/pic/fx/endless_war_fx_manga_impact_mask_v1.png",
+   "px": [
+    512,
+    512
+   ],
+   "bytesSource": 6682,
+   "bytesRuntime": 6115,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_weiyan_neutral",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_weiyan_neutral.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1832371,
+   "bytesRuntime": 113828,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_weiyan_smile",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_weiyan_smile.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_weiyan_smile.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1867590,
+   "bytesRuntime": 117852,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_weiyan_angry",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_weiyan_angry.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_weiyan_angry.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1876754,
+   "bytesRuntime": 114170,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_weiyan_sad",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_weiyan_sad.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_weiyan_sad.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1872210,
+   "bytesRuntime": 116730,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_shenting_neutral",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_shenting_neutral.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_shenting_neutral.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1936865,
+   "bytesRuntime": 110234,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_shenting_smile",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_shenting_smile.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_shenting_smile.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1954425,
+   "bytesRuntime": 109546,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_shenting_angry",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_shenting_angry.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_shenting_angry.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1952548,
+   "bytesRuntime": 110184,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_shenting_sad",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_shenting_sad.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_shenting_sad.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 1953002,
+   "bytesRuntime": 109940,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_baizhi_neutral",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_baizhi_neutral.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_baizhi_neutral.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2307561,
+   "bytesRuntime": 165522,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_baizhi_smile",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_baizhi_smile.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_baizhi_smile.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2318729,
+   "bytesRuntime": 156506,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_baizhi_angry",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_baizhi_angry.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_baizhi_angry.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2306398,
+   "bytesRuntime": 156248,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_baizhi_sad",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_baizhi_sad.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_baizhi_sad.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2316585,
+   "bytesRuntime": 156266,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_hailan_neutral",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_hailan_neutral.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_hailan_neutral.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2124841,
+   "bytesRuntime": 155362,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_hailan_smile",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_hailan_smile.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_hailan_smile.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2157487,
+   "bytesRuntime": 152292,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_hailan_angry",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_hailan_angry.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_hailan_angry.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2143401,
+   "bytesRuntime": 151548,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_hailan_sad",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_hailan_sad.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_hailan_sad.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2142170,
+   "bytesRuntime": 151708,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_yueli_neutral",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_yueli_neutral.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_yueli_neutral.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2403591,
+   "bytesRuntime": 200802,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_yueli_smile",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_yueli_smile.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_yueli_smile.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2428502,
+   "bytesRuntime": 191704,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_yueli_angry",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_yueli_angry.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_yueli_angry.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2409142,
+   "bytesRuntime": 187014,
+   "status": "現役"
+  },
+  {
+   "id": "portrait_yueli_sad",
+   "kind": "portrait",
+   "runtime": "assets/runtime/portraits/portrait_yueli_sad.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_yueli_sad.png",
+   "px": [
+    640,
+    960
+   ],
+   "bytesSource": 2402065,
+   "bytesRuntime": 188466,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_back",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_back.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_back_v1.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 5808,
+   "bytesRuntime": 5526,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_close",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_close.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_close_v1.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 5691,
+   "bytesRuntime": 5394,
+   "status": "現役"
+  },
+  {
+   "id": "ui_dialog_skip",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_dialog_skip.png",
+   "source": "assets/source/pic/ui/endless_war_ui_dialog_skip_v1.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 5907,
+   "bytesRuntime": 5644,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_slider_knob",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_slider_knob.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_slider_knob_v1.png",
+   "px": [
+    64,
+    64
+   ],
+   "bytesSource": 3704,
+   "bytesRuntime": 3451,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_slider_track",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_slider_track.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_slider_track_v1.png",
+   "px": [
+    240,
+    28
+   ],
+   "bytesSource": 1547,
+   "bytesRuntime": 1463,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_action_normal",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_action_normal.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_action_normal_v1.png",
+   "px": [
+    120,
+    120
+   ],
+   "bytesSource": 7895,
+   "bytesRuntime": 7505,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_action_pressed",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_action_pressed.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_action_pressed_v1.png",
+   "px": [
+    120,
+    120
+   ],
+   "bytesSource": 7793,
+   "bytesRuntime": 7423,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_action_disabled",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_action_disabled.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_action_disabled_v1.png",
+   "px": [
+    120,
+    120
+   ],
+   "bytesSource": 7864,
+   "bytesRuntime": 7469,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_action_cooldown",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_action_cooldown.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_action_cooldown_v1.png",
+   "px": [
+    120,
+    120
+   ],
+   "bytesSource": 7820,
+   "bytesRuntime": 7382,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_toggle_on",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_toggle_on.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_toggle_on_v1.png",
+   "px": [
+    140,
+    72
+   ],
+   "bytesSource": 6784,
+   "bytesRuntime": 6580,
+   "status": "現役"
+  },
+  {
+   "id": "ui_common_toggle_off",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_common_toggle_off.png",
+   "source": "assets/source/pic/ui/endless_war_ui_common_toggle_off_v1.png",
+   "px": [
+    140,
+    72
+   ],
+   "bytesSource": 6968,
+   "bytesRuntime": 6747,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_hp_meter_fill",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_hp_meter_fill.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_hp_meter_fill_v1.png",
+   "px": [
+    344,
+    22
+   ],
+   "bytesSource": 769,
+   "bytesRuntime": 680,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_resonance_meter_frame",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_resonance_meter_frame.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_resonance_meter_frame_v1.png",
+   "px": [
+    368,
+    36
+   ],
+   "bytesSource": 2115,
+   "bytesRuntime": 2008,
+   "status": "現役"
+  },
+  {
+   "id": "ui_hud_resonance_meter_fill",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ui_hud_resonance_meter_fill.png",
+   "source": "assets/source/pic/ui/endless_war_ui_hud_resonance_meter_fill_v1.png",
+   "px": [
+    348,
+    20
+   ],
+   "bytesSource": 653,
+   "bytesRuntime": 576,
+   "status": "現役"
+  }
+ ]
+}
