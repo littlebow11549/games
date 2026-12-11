@@ -59,3 +59,11 @@
 - [手機合成預覽](../../03_endless_war/assets/records/endless_war_menu_v4_phone.png) · [可重現版面](../../03_endless_war/assets/records/endless_war_menu_v4_review.html) · [同款 CSS](../../03_endless_war/assets/source/pic/ui/endless_war_ui_menu_controls.css) · [無字透明 PNG 圖集](../../03_endless_war/assets/source/pic/ui/endless_war_ui_menu_controls.png)。
 - 圖集 692 × 600 px，2×、左上原點，以下為像素 (x, y, w, h)。主鈕一般、按下、停用依次 (0,0,692,120)、(0,128,692,120)、(0,256,692,120)。齒輪一般、按下 (0,384,88,88)、(104,384,88,88)。選關一般、選取、停用 (0,488,220,88)、(236,488,220,88)、(472,488,220,88)。文字由語系層疊加；任意寬度優先使用 CSS，以維持切角與箭頭大小。
 - 本機 Chromium 驗證 320 × 690、390 × 844 兩個直式尺寸。主鈕高 60 CSS px，齒輪 44 × 44 CSS px；審稿圖為 390 × 844 的 2× 輸出。使用者已定案風格，本次更新的素材供複核。
+
+### 主選單背景 V5
+
+使用者希望主視覺呼應主題曲的熱血，改為起始三人往前衝刺。衛焰居中領跑，沈霆持雷槍在左，白芷在右；以三人的 V3 archive 人物設定為參考。此輪交付靜態主畫面審稿，圖 2 按鈕樣式、Logo 和齒輪沿用上一版。出擊畫面與正式遊戲程式無變更。
+
+- [無字背景 852 × 1846](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v5.png) · [手機合成預覽 780 × 1688](../../03_endless_war/assets/records/endless_war_menu_v5_phone.png) · [審稿版面](../../03_endless_war/assets/records/endless_war_menu_v5_review.html)。Chromium 驗證 320 × 690 與 390 × 844，後者以 2 倍像素輸出。壓暗漸層集中在底部按鈕區，三人臉部保留逆光。
+- **過場候選**：[衛焰與畢方的車站晨光無字原圖](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v4.png)。使用者同意可用於部分過場，具體場次由劇情線安排。沿用這份無字母圖，勿拿印有 Logo、按鈕的手機截圖作為過場。尚未接進劇情播放。
+- 美術唯讀複核通過：三人臉部輪廓獨立、動勢一致，Logo、齒輪與主按鈕避開臉和手。待使用者審稿。

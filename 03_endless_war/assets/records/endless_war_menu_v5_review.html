@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>無盡之戰｜主選單美術預覽</title>
+<link rel="stylesheet" href="../source/pic/ui/endless_war_ui_menu_controls.css">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #0a1016 }
+main { position: relative; margin: auto; width: min(100vw, max(390px, 56.25dvh)); height: 100dvh; overflow: hidden;
+  background: linear-gradient(#0a101640, #0a101600 32%, #0a101600 72%, #0a101665 89%, #0a1016cd), url(../source/pic/style/endless_war_style01_main-menu_v5.png) 50% 40% / cover; }
+.logo { position: absolute; top: calc(env(safe-area-inset-top) + 7dvh); left: 50%; width: min(300px,74%,46dvh); transform: translateX(-50%); filter: drop-shadow(0 6px 14px #000d) }
+.ew-menu-gear { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px }
+.ew-menu-action { position: absolute; left: 22px; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom)) }
+</style>
+<main aria-label="主選單美術預覽">
+  <img class="logo" alt="無盡之戰" src="../runtime/ui/ui_logo_title.webp">
+  <button class="ew-menu-gear" type="button" aria-label="設定"></button>
+  <button class="ew-menu-action" type="button">開始遊戲</button>
+</main>
+</html>
