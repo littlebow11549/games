@@ -100,6 +100,9 @@
 
 - OP、ED 的歌詞可以從專輯歌詞改寫；要我協助寫歌詞請告訴中央。
 
+## 封面
+每首的封面另由 GPT 製作，見 [AR-047](2026-12-11_endless-war_music-covers.md)。
+
 ## 優先順序
 1. 第一批（切片要用）：`title`、`base`、`briefing`、`z1-explore`、`z1-combat`、`b0-miniboss`、`elite`、`b1-zhuyan`、`boss-intro`、`win`、`lose`、`rest`。
 2. 第二批：其他區和其他首領。
