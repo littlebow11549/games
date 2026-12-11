@@ -150,6 +150,8 @@
  "menu.start": "作戦開始",
  "menu.settings": "設定",
  "load.enter": "{area}へ突入",
+ "load.failed": "ゲームの読み込みに失敗しました。",
+ "load.reload": "ゲームを再読み込み",
  "load.building": "戦場を構築中",
  "set.music": "音楽音量",
  "set.sfx": "効果音量",

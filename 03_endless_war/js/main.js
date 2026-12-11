@@ -45,10 +45,15 @@ async function boot() {
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const enterStage = async (id) => {
-    if (entering) return; entering = true;
+    if (entering || !$('#loading').hidden) return;
+    entering = true;
     try {
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
-      await showLoading(root, () => game.startStage(id), { minMs: game.reduceMotion ? 300 : 700, area: areaOf(id) });
+      await showLoading(root, async () => {
+        game.startStage(id);
+        const portraits = root.querySelectorAll('#overlay .br-party img');
+        await Promise.all(Array.from(portraits, (portrait) => portrait.decode()));
+      }, { minMs: game.reduceMotion ? 300 : 700, area: areaOf(id) });
     } finally { entering = false; }
   };
   game.enterStage = enterStage;

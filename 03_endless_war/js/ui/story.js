@@ -150,12 +150,36 @@ export async function showLoading(root, work, { minMs = 700, area = '' } = {}) {
   const bar = el.querySelector('.ld-bar i'), pct = el.querySelector('#ld-pct');
   img.src = `assets/runtime/bg/bg_loading.webp?v=${V}`; logo.src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
   el.querySelector('#ld-title').textContent = area ? t('load.enter', { area }) : t('boot.loading');
-  const set = (p) => { bar.style.width = `${p}%`; pct.textContent = `${Math.round(p)}%`; };
-  set(0); el.hidden = false;
-  await Promise.all([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 60))]);
-  const t0 = performance.now(); set(18); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  work(); set(88);
-  const rest = minMs - (performance.now() - t0); if (rest > 0) await new Promise((r) => setTimeout(r, rest));
-  set(100); await new Promise((r) => setTimeout(r, 120));
-  el.hidden = true;
+  const status = el.querySelector('#ld-status'), reload = el.querySelector('#ld-reload');
+  const paint = (percent) => {
+    bar.style.width = `${percent}%`;
+    pct.textContent = `${percent}%`;
+    bar.parentElement.setAttribute('aria-valuenow', String(percent));
+  };
+  let decoded = 0;
+  const decodeArt = async (image) => {
+    await image.decode();
+    if (reload.hidden) paint(Math.round(++decoded * 100 / 3));
+  };
+  paint(0);
+  status.textContent = t('load.building');
+  reload.hidden = true;
+  el.hidden = false;
+  const visibleSince = performance.now();
+  try {
+    // 背景、標誌、已就緒的出擊簡報各算一項。最短展示時間只影響何時關閉畫面。
+    await Promise.all([decodeArt(img), decodeArt(logo)]);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await work();
+    paint(100);
+    const remaining = Math.max(0, minMs - (performance.now() - visibleSince));
+    await new Promise((resolve) => setTimeout(resolve, remaining));
+    el.hidden = true;
+  } catch (error) {
+    console.error('Stage loading failed', error);
+    status.textContent = t('load.failed');
+    reload.hidden = false;
+    reload.onclick = () => location.reload();
+    reload.focus();
+  }
 }

@@ -150,6 +150,8 @@
  "menu.start": "Deploy",
  "menu.settings": "Settings",
  "load.enter": "Entering {area}",
+ "load.failed": "Some game resources could not be loaded.",
+ "load.reload": "Reload game",
  "load.building": "Building battlefield",
  "set.music": "Music Volume",
  "set.sfx": "SFX Volume",

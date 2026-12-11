@@ -150,6 +150,8 @@
  "menu.start": "開始行動",
  "menu.settings": "設定",
  "load.enter": "進入{area}",
+ "load.failed": "遊戲資源載入失敗。",
+ "load.reload": "重新載入遊戲",
  "load.building": "正在建立戰鬥場景",
  "set.music": "音樂音量",
  "set.sfx": "音效音量",

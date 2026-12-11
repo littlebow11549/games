@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》進關讀取已對齊定案標誌比例，並接上真實進度與失敗重試。[規格與驗證](handoffs/2026-12-11-endless-war-loading-runtime.md)
+
 《無盡之戰》讀取畫面保留原定案的衛焰、畢方與細金線，已核對正式遊戲入口。[原圖、實際截圖與進度行為](art-requests/2026-12-10_endless-war_loading.md#原版讀取畫面核對)
 
 《無盡之戰》設定、暫停與戰鬥介面已交 12 張切件及五個手機畫面，待美術驗收。[分組預覽與工程交接](handoffs/2026-12-11-endless-war-pause-combat-ui.md)
