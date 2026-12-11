@@ -219,6 +219,10 @@
 
 [兩態及六枚節點總覽](../../03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
 
+### 首批介面分工｜2026-12-11
+
+本線認領第 1–7、10–14、29–32、34、35 項的缺件與手機套圖。第 14 項以 AR-044 暫停鍵切片為底。通用 primary／secondary 三態與兩枚技能符號由已登記的 V2.3 線製作。
+
 ### V2.3 三項修訂｜美術已交待複審
 
 海瀾水刃、雷火同心各交兩種尺寸，主、次淺玉箭頭按鈕各交三態，共十張透明 PNG。附 44 px 示意、390×844 截圖試排、九宮格切線與校驗清單。[美術總覽](../../03_endless_war/assets/records/ar040_v23_review/overview.png) · [完整交接](../handoffs/2026-12-11-endless-war-art-intake.md)
