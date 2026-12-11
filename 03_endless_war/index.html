@@ -71,9 +71,17 @@
   <div id="dmg-layer"></div>
   <div id="ono-layer"></div>
   <div id="spark-layer"></div>
+  <svg id="ew-target-mark" viewBox="0 0 52 52" aria-hidden="true" hidden>
+    <path d="M6 19V10l4-4h9m14 0h9l4 4v9m0 14v9l-4 4h-9m-14 0h-9l-4-4v-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+    <path d="M26 17v3m0 12v3m-9-9h3m12 0h3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </svg>
   <div id="key-move" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-i18n="hud.keyMove"></span></div>
   <div id="joy-zone" aria-hidden="true"><div id="joy-base"><div id="joy-knob"></div></div></div>
   <div id="pad">
+    <button type="button" id="ew-target-toggle" data-act="cycleTarget" aria-keyshortcuts="T" aria-pressed="false" data-i18n-aria="target.empty">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H4v5m11-5h5v5m0 8v5h-5M4 16v5h5m3-13 4 4-4 4-4-4Z" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+      <span data-i18n="target.short"></span><kbd class="key">T</kbd><span id="ew-target-name" aria-hidden="true" hidden></span>
+    </button>
     <button class="btn atk" data-act="attack"><span class="ico" aria-hidden="true"></span><kbd class="key">J</kbd><b id="atk-name"></b></button>
     <button class="btn dodge" data-act="dodge"><span class="ico" aria-hidden="true"></span><kbd class="key">Space</kbd><b data-i18n="act.dodge"></b></button>
     <button class="btn skill" data-act="skill"><span class="ico" aria-hidden="true"></span><kbd class="key">K</kbd><span class="cd"></span><b id="skill-name"></b></button>

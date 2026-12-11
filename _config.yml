@@ -20,3 +20,5 @@ exclude:
   - 03_endless_war/assets/records/ar051_enemy_fx/keyframes.png
   - 03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png
   - 03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png
+  # Memory Crash ships the lightweight copies under assets/runtime/video; keep masters in Git only.
+  - 01_memory_crash/assets/source/video

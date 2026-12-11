@@ -1,5 +1,5 @@
 // 輸入：虛擬搖桿（觸控）、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
-const KEYS = { j: 'attack', J: 'attack', ' ': 'dodge', k: 'skill', K: 'skill', Tab: 'switch', l: 'ult', L: 'ult', q: 'summon', e: 'interact', E: 'interact', 1: 'switch0', 2: 'switch1', 3: 'switch2' };
+const KEYS = { j: 'attack', J: 'attack', ' ': 'dodge', k: 'skill', K: 'skill', Tab: 'switch', t: 'cycleTarget', T: 'cycleTarget', l: 'ult', L: 'ult', q: 'summon', e: 'interact', E: 'interact', 1: 'switch0', 2: 'switch1', 3: 'switch2' };
 const DIRS = { w: [0, 1], W: [0, 1], ArrowUp: [0, 1], s: [0, -1], S: [0, -1], ArrowDown: [0, -1], a: [-1, 0], A: [-1, 0], ArrowLeft: [-1, 0], d: [1, 0], D: [1, 0], ArrowRight: [1, 0] };
 
 export class Input {
@@ -14,6 +14,7 @@ export class Input {
     window.addEventListener('blur', () => { this.dirs.clear(); this.down.clear(); });
     root.querySelectorAll('[data-act]').forEach((b) => {
       const act = b.dataset.act;
+      if (act === 'cycleTarget') b.addEventListener('click', (e) => { if (this.enabled && e.detail === 0) this.edge.set(act, performance.now()); });
       b.addEventListener('pointerdown', (e) => { if (!this.enabled) return; e.preventDefault(); this.down.add(act); this.edge.set(act, performance.now()); b.classList.add('on'); b.setPointerCapture?.(e.pointerId); });
       const up = () => { this.down.delete(act); b.classList.remove('on'); };
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);

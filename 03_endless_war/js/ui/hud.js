@@ -1,5 +1,6 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
 import { hasKey, t } from '../core/i18n.js';
+import { Minimap } from './minimap.js';
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
 // Original 8 × 5 sheet, row-major. The nine revised slots use their separate assets.
@@ -34,6 +35,7 @@ export function setHudIcon(el, id) {
 export class Hud {
   constructor(root, g) {
     this.root = root; this.g = g;
+    this.minimap = new Minimap(root);
     this.el = { party: [...root.querySelectorAll('.pm')], obj: $(root, '#obj-text'), room: $(root, '#room-name'), meter: $(root, '#meter i'), meterTxt: $(root, '#meter b'), boss: $(root, '#bossbar'), bossName: $(root, '.bb-name'), bossFill: $(root, '.bb-bar i'),
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), dev: $(root, '#devbar'),
       summon: $(root, '.btn.summon'), summonCd: $(root, '.btn.summon .cd'), interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
@@ -72,6 +74,7 @@ export class Hud {
 
   update(dt) {
     const g = this.g, P = g.party, od = g.overdrive;
+    this.minimap.update(g);
     P.heroes.forEach((h, i) => {
       const el = this.el.party[i]; if (!el) return;
       el.classList.toggle('active', i === P.idx); el.classList.toggle('down', !h.alive);

@@ -9,6 +9,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { mountQuickPass } from './ui/quick-pass.js';
 import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
@@ -16,9 +17,12 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const dev = q.get('dev') === 'all';
+const quickPass = q.get('quickpass') === '1';
+const dev = !quickPass && q.get('dev') === 'all';
+const requestedStage = q.get('stage');
 const flags = {
-  dev, reduce: q.get('reduce') === '1', autostart: q.get('stage'),
+  dev, quickPass, reduce: q.get('reduce') === '1',
+  autostart: quickPass && !STAGES.includes(requestedStage) ? STAGES[0] : requestedStage,
   enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
 };
 // Only explicit review URLs trigger scripted demonstrations.
@@ -34,7 +38,7 @@ const $ = (s) => document.querySelector(s);
 async function boot() {
   const version = globalThis.EW.VERSION;
   const fetchJson = browserFetchJson(version);
-  const save = new Save(flags.dev);
+  const save = new Save(flags.dev || flags.quickPass, flags.quickPass ? null : undefined);
   // 語系：網址 ?lang= 優先，其次存檔設定；劇情文字目前只有繁中。
   const LANGS = ['zh-Hant', 'en', 'ja'], qLang = new URLSearchParams(location.search).get('lang');
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
@@ -258,6 +262,8 @@ async function boot() {
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
+  mountQuickPass({ root, title, game, levels, order: STAGES, lang, enabled: flags.quickPass,
+    stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop() });
   const directStage = flags.autostart && levels[flags.autostart];
   const chapterPreview = flags.dev && q.has('storyChapter');
   title.hidden = !!(directStage || chapterPreview);
@@ -265,7 +271,7 @@ async function boot() {
   $('#boot').remove();
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
-  if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
+  if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (flags.dev && q.has('storyChapter')) void globalThis.__dev.chapterStory(q.get('storyChapter'));
   if (review.enemyArt && flags.autostart === '1-1') {
     const stage = game.stage;

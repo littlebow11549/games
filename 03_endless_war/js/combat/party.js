@@ -2,6 +2,7 @@
 // 動作：普攻連段、技能（tap／閃避派生／登場技）、閃避、大招、切換。共鳴值規則來自 resonance.json。
 import { placeholderMesh } from '../core/assets.js';
 import { tickHero } from '../world/stage11-art.js';
+import { TargetLock } from './target-lock.js';
 import { HERO_ORDER } from '../core/config.js';
 import { hitShape, normalize } from './shapes.js';
 import { BlessFx } from './bless-fx.js';
@@ -23,12 +24,14 @@ export class Party {
     });
     this.idx = 0;
     this.zones = []; this.bf = new BlessFx(g); this.lastSwitch = null;
+    this.targetLock = new TargetLock(g);
     this.reset();
   }
 
   get active() { return this.heroes[this.idx]; }
 
   reset(x = 0, z = 0) {
+    this.targetLock?.reset();
     for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.mesh.visible = false; }
     this.idx = 0; this.active.mesh.visible = true;
     Object.assign(this, { atkLock: 0, dodge: null, dodgeCd: 0, dodgeWin: 0, iframe: 0, switchCd: 0, cast: null, dash: null, tagT: 0, hurtFlash: 0, castLock: 0, skillHits: 0, pdUsed: false, bonusT: 0 }); this.lastSwitch = null; this.bf.reset();
@@ -78,6 +81,7 @@ export class Party {
       if (input.pressed('switch')) this.switchNext();
       for (let i = 0; i < 3; i++) if (input.pressed(`switch${i}`)) this.switchTo(i);
     }
+    this.targetLock.update(this.active, input.pressed('cycleTarget'), dt);
     if (!this.cast && !this.dash && this.active.alive) {
       const a = this.active;
       if (od.locked) { if (this.atkLock <= 0 && !this.dodge && this.nearest(a, 6)) this.attack(); }
@@ -166,7 +170,7 @@ export class Party {
   nextAlive(from = this.idx) { for (let i = 1; i <= 3; i++) { const k = (from + i) % 3; if (this.heroes[k].alive && k !== this.idx) return k; } return -1; }
 
   // ---------- 普攻 ----------
-  nearest(h, range = 7) { return this.g.nearestFoe(h.x, h.z, range); }
+  nearest(h, range = 7) { return this.targetLock?.nearest(h, range) ?? this.g.nearestFoe(h.x, h.z, range); }
 
   attack() {
     const g = this.g, h = this.active, A = h.def.attack;
