@@ -170,6 +170,13 @@ async function boot() {
     game.openingActive = true;
     audio.stopMusicForVideo();
     video.src = `assets/runtime/video/opening-verse1.mp4?v=${V}`;
+    const lyrics = video.querySelector('track');
+    if (!lyrics.hasAttribute('src')) {
+      lyrics.srclang = lang;
+      lyrics.label = t('lang.' + lang);
+      lyrics.src = `assets/runtime/video/opening-lyrics.${lang}.vtt?v=${V}`;
+    }
+    lyrics.track.mode = 'showing';
     video.volume = save.data.settings.bgmVolume ?? 0.8;
     video.muted = audio.muted || video.volume === 0;
     playOpening();
