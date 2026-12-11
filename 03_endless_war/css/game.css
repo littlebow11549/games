@@ -222,3 +222,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 @keyframes start-nudge { 0%, 30%, 60%, 100% { transform: none; } 45% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { #menu-start::after, #menu-start i { animation: none; } #menu-start::after { display: none; } }
 #menu.still #menu-start::after { display: none; } #menu.still #menu-start i { animation: none; }
+/* 暫停鍵：沿用行動鈕銅框，中央雙直條 */
+#btn-help { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-action) center / 100% 100% no-repeat; font-size: 0; }
+#btn-help::before, #btn-help::after { content: ''; position: absolute; top: 34%; width: 6px; height: 32%; background: #FFF1D6; border-radius: 1px; box-shadow: 0 0 0 1.5px #1a1207; }
+#btn-help::before { left: calc(50% - 9px); } #btn-help::after { left: calc(50% + 3px); }
+#btn-help:active { background-image: var(--ui-action-pressed); }
