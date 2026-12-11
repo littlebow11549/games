@@ -100,11 +100,11 @@
 [尺寸、語言鍵與 SHA-256](../../03_endless_war/assets/records/endless_war_ar040_original_hud_icons_v3_sha256.csv) · [無框圖集 UV](../../03_endless_war/assets/records/endless_war_ar040_original_hud_glyph_uv_v3.csv)。
 
 ## 總監審核（2026-12-11）與修改單
-結果：技能圖示 v3 小修；介面零件 v1 的面板與框類**退回**，其餘小修或通過。kaiju_* 屬暫停中的 AR-043，不判定，重啟時一併處理。
+結果（使用者 2026-12-11 同意照總監意見修改）：技能圖示 v3 小修；介面零件 v1 的面板與框類**退回**，其餘小修或通過。kaiju_* 屬暫停中的 AR-043，不判定，重啟時一併處理。
 通過保留：common_back、common_close、dialog_skip、slider_knob、slider_track、hud_action_* 四態、toggle_on/off、hp_meter_fill、resonance 條；其餘圖示（見審核紀錄）。
 1. **退回重做**面板與祝福卡框（base_codex／music／party_frame、blessing_frame_common／rare／legendary、dialog_panel、fragment_memory_frame、result_panel、result_failure_panel）：現在是深綠矩形加髮絲細框，屬禁止的通用科技框。改為黑色粗外框 6～8px（2x 基準）＋內側青銅金帶與連續雲雷紋＋四角有厚度的青銅鑲角＋頂部鼎耳或饕餮額飾。祝福卡三級輪廓不同：一般素框、稀有加側耳、傳說加頂冠與光羽，不可只換色。
 2. 小修 common_primary_*／secondary_*、tab_*、dialog_nameplate、dialog_choice_*、hud_hp_meter_frame、boss_meter_frame、party_avatar_frame、fragment_progress_frame：外框加粗成黑色硬邊，內部加青銅金屬兩階硬陰影，兩端菱形改雲雷紋小件。
-3. hud_boss_meter_fill、hud_overdrive_meter_fill：避開珊瑚橘紅（會與衛焰橘及預警紅混淆）。中央暫定：丹紅＋青銅金邊，明度與紋樣要與預警紅拉開。
+3. hud_boss_meter_fill、hud_overdrive_meter_fill：避開珊瑚橘紅（會與衛焰橘及預警紅混淆）。使用者 2026-12-11 確認照總監：丹紅＋青銅金邊，明度與紋樣要與預警紅拉開。
 4. hud_joystick_base／knob：加粗外圈，加青銅紋樣刻度，不要細圈十字。
 5. 圖示重畫：hailan_atk（清楚的水刃／水波輪廓）、weiyan_featherkick（靴放大＋火羽尾、弧線加粗）、shenting_chain（鎖環或分叉連鎖閃電）、shipo_quake（折線加粗、塊體放大）、divine_bifang（單足加粗）、bond_weiyan_*、bond_yueli_weiyan、baizhi_atk（主符號放大到圈內 60% 以上，88px 基準線寬 ≥6px）。
 6. 補交面板與框的 9-slice 四邊切線 px 紀錄。
