@@ -81,3 +81,7 @@
 
 ## 交付紀錄
 （GPT 填寫）
+ 
+### 2026-12-11｜朱厭建模前置圖
+　
+[無字三視對照](../../03_endless_war/assets/source/model/beasts/endless_war_beast01_zhuyan_input_turnaround_v1.png)，原生 1536×1024 RGB，正、側、背同尺度，白首赤足、同一側鎧甲與丹紅獸核；按核色規格重畫並核對。這是建模前置參考，不是 Tripo 產物；實際 52° 玩家視角、GLB、骨架、尺寸、雙尺度、獨立 emissive 材質、扣點紀錄均未完成。 
