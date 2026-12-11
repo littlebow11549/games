@@ -17,6 +17,46 @@
 > - 可以先做不受影響的圖示類：技能、獸魂、碎片、精靈祝福卡面插圖。
 > - 衛焰的辨識色是 #E88826。
 
+> 🔴 **最優先：全套遊戲介面美術（使用者 2026-12-11：「這些介面也是要靠美術來優化的」）**
+> 遊戲裡目前所有面板、按鈕框、進度條都是程式樣式佔位。請一次做齊下表，**全部照本單「總監審核」第 1 條的面板語言**：黑色粗外框 6～8px（2x）＋內側青銅金帶與連續雲雷紋＋有厚度的青銅鑲角＋頂部鼎耳；鏽綠底、金線、魔導青光線；少年漫畫硬邊高對比。不准做深色矩形加細框。
+> - **實機截圖**（現在的佔位畫面，照位置和尺寸做）：[`assets/records/ar040_screen_tour_2026-12-11/`](../../03_endless_war/assets/records/ar040_screen_tour_2026-12-11/) 01～14。
+> - **標題版面已由使用者認可**：[參考圖](../../03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png)。版面不動，只把各元件換成青銅漫畫美術。
+> - 規格：透明 PNG、CSS 尺寸 ×2 交付；可伸縮者做 9-slice 並在交付紀錄寫四邊切線 px；圖上不放字；每個狀態一個檔。交付到 `03_endless_war/assets/source/pic/ui/ar040_v2/`，每組附一張總覽 PNG 與一張套在 390×844 實機截圖上的合成示意（巨獸決戰用 844×390）。
+>
+> | # | 畫面 | 檔名 `endless_war_ui_…` | CSS 尺寸 | 狀態／備註 |
+> |---|---|---|---|---|
+> | 1 | 標題 | `menu_brief_panel` | 390×430，9-slice | 簡報底板：上緣融入背景（半透明漸層＋雲雷紋飾帶），下方實心 |
+> | 2 | 標題 | `menu_divider` | 346×6 | 「作戰區域／01—01」下方的分隔飾條 |
+> | 3 | 標題 | `menu_stage_chip_{normal,selected,locked}` | 120×44，9-slice | 關卡切換鈕 |
+> | 4 | 標題 | `menu_party_card_{normal,active}` | 108×46 | 出擊編成卡，左側 42×42 頭像槽；頂邊一條屬性色光線由程式染色 |
+> | 5 | 標題 | `menu_start_{normal,pressed,disabled}` | 346×60，9-slice | 「開始行動」主按鈕，右下斜切角保留；金色青銅 |
+> | 6 | 標題 | `menu_start_sweep` | 80×60 | 待機掃光條（由左到右掃過按鈕用），透明 |
+> | 7 | 標題 | `menu_gear_{normal,pressed}` | 44×44 | 設定鈕，玉璧形，內含齒輪紋 |
+> | 8 | 載入 | `loading_bar_{frame,fill,spark}` | 330×10（frame 9-slice）；spark 24×24 | 進度條框、填色、前端火花 |
+> | 9 | 劇情卡 | `story_caption_panel` | 360×120，9-slice | 字幕框；左上留名牌位置（名牌沿用 `dialog_nameplate` 小修版） |
+> | 10 | 通用彈窗 | `panel_modal` | 340×（自動），9-slice | 暫停、設定、出擊簡報、全滅提示共用；頂部鼎耳中間留標題位置 |
+> | 11 | 通用彈窗 | `panel_title_plaque` | 160×44，9-slice | 彈窗標題牌（暫停／設定） |
+> | 12 | 設定 | `segment_{normal,selected,pressed}` | 64×36，9-slice | 難度三選一 |
+> | 13 | 設定 | `row_divider` | 300×4 | 條列式設定的分隔線 |
+> | 14 | 戰鬥 HUD | `hud_pause_{normal,pressed}` | 52×52 | 暫停鍵，沿用 `hud_action` 銅框語言，中央雙直條 |
+> | 15 | 戰鬥 HUD | `hud_objective_bar` | 300×44，9-slice | 頂部「目標」列，左端留「目標」小牌 |
+> | 16 | 戰鬥 HUD | `hud_room_tag` | 140×24，9-slice | 房間名小牌 |
+> | 17 | 戰鬥 HUD | `hud_party_frame_{active,idle,down}`、`hud_key_badge` | 150×64；badge 22×22 | 三人頭像框（取代 `party_avatar_frame` 小修）；倒下態要一眼看出 |
+> | 18 | 戰鬥 HUD | `hud_banner_plate`、`hud_toast_plate` | 300×72／260×40，9-slice | 「首領出現」等大字橫幅底、短提示底 |
+> | 19 | 祝福 | `blessing_frame_{common,rare,legendary}` | 104×150 | 依第 1 條重做；三種稀有度**輪廓不同**，不能只換色 |
+> | 20 | 首領 | `hud_boss_meter_{frame,fill}`、`hud_boss_nameplate` | 300×18；名牌 160×28 | 丹紅＋青銅金邊（使用者已定） |
+> | 21 | 結算 | `result_panel`、`result_failure_panel`、`result_title_plate_{win,lose}`、`result_badge_{s,a,b,c}` | 340×自動 9-slice；標題牌 240×60；徽章 96×96 | 依第 1 條重做；勝利金、失敗暗紅鏽，不含字 |
+> | 22 | 巨獸決戰（橫式 844×390） | `kaiju_hp_{frame,fill_player,fill_enemy}` | 300×16，9-slice，左右對稱可水平翻轉 | 雙方血條 |
+> | 23 | 巨獸決戰 | `kaiju_energy_pip_{empty,full,flash}` | 22×14 | 鬥氣能量格（每方 5 格） |
+> | 24 | 巨獸決戰 | `kaiju_tug_{frame,fill_player,fill_cpu,marker}` | 420×20；marker 20×28 | 鬥氣對拼拉鋸條（玩家藍金、CPU 赤紅） |
+> | 25 | 巨獸決戰 | `kaiju_target_{l,m,s}`、`kaiju_target_hit_{1,2,3}`、`kaiju_cpu_claw_{1,2,3}` | L 170、M 135、S 110（正方）；hit／claw 同 L 尺寸可縮放 | 全畫面點擊目標（出現即可點，不要倒數圈）、命中爆裂 3 格、CPU 搶點的紅色爪痕 3 格 |
+> | 26 | 巨獸決戰 | `kaiju_move_{small,big,charge}_{normal,pressed,disabled}` | 160×64，9-slice | 小招（1 點）、大招（2 點）、蓄勢；左側留能量點數示意位置 |
+> | 27 | 巨獸決戰 | `kaiju_defend_arrow_{normal,gold}` | 200×120 | 防禦滑動提示箭頭；金色是反彈窗 |
+> | 28 | 巨獸決戰 | `kaiju_round_plate`、`kaiju_perfect_stamp`、`kaiju_support_{normal,ready,pressed}` | 360×90；stamp 260×120；支援 96×96 | 回合大字底、完美充能章（無字）、隊友支援鈕 |
+>
+> - 順序：先交 1～7＋10～14（標題、設定、暫停，玩家第一眼看到的）各一套給總監和使用者審；通過後同語言量產其餘。
+> - 舊清單「巨獸決戰 HUD：變身剩餘時間、建築破壞計數」作廢，以第 22～28 項為準（玩法見 `03_endless_war/KAIJU_BATTLE.md`）。
+
 > 🔺 **優先：喊招演出重做（使用者 2026-12-11 退回）**
 > 遊戲裡目前的喊招畫面，是程式拼出來的佔位：純橘色平行四邊形，加上對話用的站姿立繪。使用者判定「背景不行，美術深度要再更強」。請 GPT 做成每個角色專屬、分層的喊招美術。程式只負責排版、動畫和放字。
 >
