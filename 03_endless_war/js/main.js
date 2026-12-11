@@ -8,7 +8,6 @@ import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
-import { openArtbook } from './ui/artbook.js';
 import { buildSettings } from './ui/settings.js';
 import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
@@ -230,14 +229,7 @@ async function boot() {
   $('#menu-back').addEventListener('click', showMap);
   $('#wm-back').addEventListener('click', () => showTitle($('#title-start')));
   const openSettings = () => {
-    const settings = buildSettings(game);
-    const library = document.createElement('button');
-    library.type = 'button';
-    library.className = 'open-artbook';
-    library.textContent = t('book.open');
-    library.addEventListener('click', openArtbook);
-    settings.append(library);
-    game.hud.overlay(t('menu.settings'), '', [], settings, { close: true });
+    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
   };
   $('#menu-gear').addEventListener('click', openSettings);
   $('#title-settings').addEventListener('click', openSettings);

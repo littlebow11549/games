@@ -237,3 +237,16 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 @media(max-width:760px) {
  .endless-feature-art { left: 35%; background-position: center, center 54%; }
 }
+
+/* Keep the approved key art in each tile, with its title in the selected language. */
+.game-icon { display: grid; place-items: center; overflow: hidden; container-type: inline-size; background: #0c1726; }
+.game-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-card[data-game-id="endless-war"] .game-icon img { object-fit: contain; }
+.icon-title {
+ position: absolute; inset-inline: 0; bottom: 0; min-height: 45%; padding: 2% 4%; display: grid; place-items: center;
+ color: #ffe092; background: linear-gradient(165deg,#133027,#08171b); text-shadow: 0 1px 2px #000;
+ font-size: 16px; font-size: clamp(12px, 17cqi, 23px); font-weight: 900; text-align: center;
+ line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance;
+}
+.game-card[data-game-id="memory-crash"] .icon-title { inset-block: 0 auto; min-height: 32%; color: #e6faff; background: linear-gradient(160deg,#131d56,#09426c); }
+.game-card[data-game-id="endless-war"] .icon-title { inset-block: 50% auto; transform: translateY(-50%); min-height: auto; padding: 4% 2%; background: #181218d9; color: #ffcf6b; }
