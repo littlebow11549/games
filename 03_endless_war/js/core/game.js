@@ -67,6 +67,7 @@ export class Game {
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
+    this.closeOpening?.();
     this.root.querySelector('#title').hidden = true;
     this.root.querySelector('#worldmap').hidden = true;
     this.root.querySelector('#menu').hidden = true;
@@ -133,7 +134,7 @@ export class Game {
     requestAnimationFrame((t) => this.frame(t));
     const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
     this.pres.update(real);
-    this.updateMusic();
+    if (!this.openingActive) this.updateMusic();
     let stepped = false;
     if (this.phase === 'combat' && this.stage) {
       let dt = real;

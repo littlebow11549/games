@@ -1,6 +1,8 @@
 {
  "title": "Endless War",
  "boot.loading": "Loading…",
+ "opening.title": "Opening theme",
+ "opening.play": "Play opening",
  "story.skip": "Skip",
  "story.next": "Tap to Continue",
  "story.go": "Tap to Deploy",

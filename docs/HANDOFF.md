@@ -1,6 +1,6 @@
 # 專案交接入口
 
-《無盡之戰》正式入口接入三人衝刺主選單與畢方流光翼焰。開始遊戲先進 AR-040 世界地圖，選定區域才進原作戰簡報，出擊與載入沿用正式版。[接入範圍、檔案與驗證](handoffs/2026-12-11-endless-war-engineering.md#世界地圖選區接入)
+《無盡之戰》正式入口接入三人衝刺主選單與畢方流光翼焰。開始遊戲播放 52.8 秒《焚天之翼》十二鏡試剪，播畢或跳過即進 AR-040 世界地圖，選區後接原作戰簡報。[工程交接](handoffs/2026-12-11-endless-war-engineering.md#片頭曲與即夢交接) · [逐鏡提示詞](../03_endless_war/assets/records/opening_verse1/storyboard.md)
 
 《無盡之戰》進關讀取已對齊定案標誌比例，並接上真實進度與失敗重試。[規格與驗證](handoffs/2026-12-11-endless-war-loading-runtime.md)
 

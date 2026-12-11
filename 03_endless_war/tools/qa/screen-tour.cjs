@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..'), OUT = path.resolve(process.argv[2] || 'screen-tour');
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary' };
+const MIME = { '.mp4': 'video/mp4', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary' };
 const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (q.url.split('?')[0].endsWith('/')) f = path.join(f, 'index.html'); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 (async () => {
   fs.mkdirSync(OUT, { recursive: true }); await new Promise((r) => srv.listen(0, r)); const url = `http://localhost:${srv.address().port}/?dev=all`;
@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   const shot = async (n) => { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${n}.png` }); };
   const ev = (f) => p.evaluate(f);
   await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => document.documentElement.dataset.ready === '1'); await p.waitForTimeout(800);
-  await shot('01_title'); await p.click('#title-start'); await shot('01a_worldmap'); await p.click('.wm-node.open'); await shot('01b_stage_selection'); await p.click('#menu-gear'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
+  await shot('01_title'); await p.click('#title-start'); await p.waitForFunction(() => document.querySelector('#opening video').currentTime > 0); await shot('01_op'); await p.click('#op-skip'); await shot('01a_worldmap'); await p.click('.wm-node.open'); await shot('01b_stage_selection'); await p.click('#menu-gear'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
   await ev(() => __dev.story('1-1')); await p.waitForSelector('#story'); await shot('03_story'); await p.click('#story .st-skip').catch(() => {});
   await ev(() => { const el = document.querySelector('#loading'); const [a, l] = el.querySelectorAll('img'); a.src = 'assets/runtime/bg/bg_loading.webp'; l.src = 'assets/runtime/ui/ui_logo_title.webp'; document.querySelector('#ld-title').textContent = '進入末世都市'; el.querySelector('.ld-bar i').style.width = '60%'; document.querySelector('#ld-pct').textContent = '60%'; el.hidden = false; });
   await shot('04_loading'); await ev(() => { document.querySelector('#loading').hidden = true; });

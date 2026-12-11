@@ -1,6 +1,8 @@
 {
  "title": "無盡之戰",
  "boot.loading": "載入中…",
+ "opening.title": "片頭曲《焚天之翼》",
+ "opening.play": "播放片頭",
  "story.skip": "跳過",
  "story.next": "點擊繼續",
  "story.go": "點擊出擊",

@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const outArg = process.argv.indexOf('--out');
 const OUT = outArg > 0 ? process.argv[outArg + 1] : '/tmp/claude-0/s/037063657405/scratchpad/slice';
 const BUDGET = 5 * 1024 * 1024;
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' };
+const MIME = { '.mp4': 'video/mp4', '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' };
 const NOISE = /GL Driver Message|GPU stall|swiftshader/i;
 
 function serve() {
@@ -82,6 +82,7 @@ function serve() {
     await page.goto(`${base}/index.html?dev=all`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     await page.click('#title-start');
+    await page.click('#op-skip');
     await page.click('.wm-node.open[data-zone="1"]');
     const sys = report.systems = {};
 
@@ -234,11 +235,13 @@ function serve() {
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     await page.waitForSelector('#title:not([hidden]) .title-flames');
     await page.click('#title-start');
+    await page.click('#op-skip');
     if (await page.locator('.wm-node').count() !== 5 || !await page.locator('#menu').isHidden()) problems.push('世界地圖未正確顯示五個公開區域');
     await page.locator('.wm-node[data-zone="2"]').dispatchEvent('click');
     await page.waitForSelector('.wm-hint.on');
     await page.click('#wm-back');
     await page.click('#title-start');
+    await page.click('#op-skip');
     await page.click('.wm-node.open[data-zone="1"]');
     await page.click('#menu-back');
     await page.click('.wm-node.open[data-zone="1"]');
