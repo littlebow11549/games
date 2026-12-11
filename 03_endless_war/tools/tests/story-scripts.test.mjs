@@ -56,3 +56,17 @@ test('劇情時點（STORY_FLOW／STORY_BEATS）都對得到腳本、timing 與�
   for (const id of ids) assert.ok(fs.existsSync(new URL(`assets/runtime/cg/${id}.webp`, root)), `${id}.webp 不存在`);
   assert.deepEqual(STORY_BEATS['1-2'], { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] });
 });
+
+test('Pages 只帶公開過場和逐句所需字串，完整來源保留在製作端', () => {
+  const release = JSON.parse(fs.readFileSync(new URL('data/story/public.zh-Hant.json', root), 'utf8'));
+  assert.deepEqual(release.cgs.map(c => c.cg), Array.from({length: 19}, (_, i) => i + 1));
+  assert.ok(release.cgs.every(c => !c.hidden && !c.spoiler));
+  const lines = release.cgs.flatMap(c => c.lines);
+  assert.equal(lines.length, 57);
+  assert.ok(lines.every(l => release.text[l.key] === text[l.key]));
+  assert.ok(Object.keys(release.text).every(k => !/^story\.cg(?:20|21|22|23|24)\./.test(k)));
+  const config = fs.readFileSync(new URL('../_config.yml', root), 'utf8');
+  for (const filename of ['03_endless_war/data/story/cg-scripts.json', '03_endless_war/i18n/story.zh-Hant.json']) {
+    assert.ok(config.split('\n').includes('  - ' + filename));
+  }
+});

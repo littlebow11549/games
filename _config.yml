@@ -10,3 +10,5 @@ exclude:
   - 02_brave_guy/assets/_alternate/audio-unused
   - 02_brave_guy/assets/_alternate/recovered-art
   - 03_endless_war/assets/records/opening_verse1
+  - 03_endless_war/data/story/cg-scripts.json
+  - 03_endless_war/i18n/story.zh-Hant.json

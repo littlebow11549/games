@@ -1,5 +1,5 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
-// 腳本來自 data/story/cg-scripts.json、文字來自 i18n/story.<lang>.json（loadStory 載入）；沒載到腳本時退回舊的整張一句 story.<cgId>。
+// 公開版只載入 1–19 幕的發行資料；製作中的台詞不進公開遊戲包。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { t, addDict, hasKey } from '../core/i18n.js';
 
@@ -50,7 +50,7 @@ let scripts = null;
 
 /** 開機時載入劇情腳本與文字（失敗只退回舊文字，不擋遊戲）。 */
 export async function loadStory(fetchJson, lang = 'zh-Hant') {
-  try { const [sc, tx] = await Promise.all([fetchJson('data/story/cg-scripts.json'), fetchJson(`i18n/story.${lang}.json`)]); scripts = sc; addDict(tx); } catch { scripts = null; }
+  try { const payload = await fetchJson(`data/story/public.${lang}.json`); scripts = payload; addDict(payload.text); } catch { scripts = null; }
 }
 
 /** 一組 CG id → 逐句清單 [{ img, speaker, key, portrait }]。 */
