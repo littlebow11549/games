@@ -1,27 +1,53 @@
-// 最小劇情卡播放器：全畫面圖＋下方字幕框；點擊或 Space／Enter 換下一張，右上「跳過」，結束後 resolve。
-// 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。字幕全部走 i18n（story.<id>）。
-import { t } from '../core/i18n.js';
+// 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
+// 腳本來自 data/story/cg-scripts.json、文字來自 i18n/story.<lang>.json（loadStory 載入）；沒載到腳本時退回舊的整張一句 story.<cgId>。
+// 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
+import { t, addDict, hasKey } from '../core/i18n.js';
 
-/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp）。CG03、CG06 小修中，不接。 */
+/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。CG03、CG06 小修中，不接。 */
 export const STORY_FLOW = { '1-1': ['cg01', 'cg02'] };
-const url = (id) => `assets/runtime/cg/${id}.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
+const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
+const V = () => globalThis.EW?.VERSION ?? '0';
+const url = (id) => `assets/runtime/cg/${id}.webp?v=${V()}`;
+let scripts = null;
+
+/** 開機時載入劇情腳本與文字（失敗只退回舊文字，不擋遊戲）。 */
+export async function loadStory(fetchJson, lang = 'zh-Hant') {
+  try { const [sc, tx] = await Promise.all([fetchJson('data/story/cg-scripts.json'), fetchJson(`i18n/story.${lang}.json`)]); scripts = sc; addDict(tx); } catch { scripts = null; }
+}
+
+/** 一組 CG id → 逐句清單 [{ img, speaker, key, portrait }]。 */
+export function storyLines(ids) {
+  const out = [];
+  for (const id of ids) {
+    const cg = scripts?.cgs.find((c) => c.id.startsWith(`${id}_`));
+    if (cg) for (const l of cg.lines) out.push({ img: id, speaker: l.speaker, key: l.key });
+    else out.push({ img: id, speaker: 'narration', key: `story.${id}` });
+  }
+  return out;
+}
 
 export function playStory(root, ids, { reduce = false } = {}) {
   return new Promise((resolve) => {
     if (!ids?.length) { resolve(false); return; }
+    const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
-    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><p></p><small></small></div><button type="button" class="st-skip"></button>';
+    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
     root.appendChild(el);
-    const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip');
-    skip.textContent = t('story.skip'); let i = 0, done = false;
+    const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
+    const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
+    skip.textContent = t('story.skip'); let i = 0, done = false, cur = null;
     const show = () => {
-      el.classList.remove('in'); img.src = url(ids[i]); p.textContent = t(`story.${ids[i]}`);
-      hint.textContent = t(i + 1 < ids.length ? 'story.next' : 'story.go');
-      if (ids[i + 1]) new Image().src = url(ids[i + 1]);
-      requestAnimationFrame(() => el.classList.add('in'));
+      const l = lines[i];
+      if (l.img !== cur) { cur = l.img; el.classList.remove('in'); img.src = url(l.img); requestAnimationFrame(() => el.classList.add('in')); }
+      p.textContent = t(l.key); prog.textContent = `${i + 1}/${total}`;
+      const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
+      who.hidden = !named; who.dataset.speaker = l.speaker;
+      if (named) { whoName.textContent = t(`story.name.${l.speaker}`); const av = AVATARS.has(l.speaker); whoImg.hidden = !av; if (av) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`; }
+      hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
+      const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
     };
     const finish = (skipped) => { if (done) return; done = true; removeEventListener('keydown', onKey, true); el.remove(); resolve(skipped); };
-    const next = () => { if (++i >= ids.length) finish(false); else show(); };
+    const next = () => { if (++i >= total) finish(false); else show(); };
     const onKey = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); next(); } else if (e.key === 'Escape') { e.stopImmediatePropagation(); finish(true); } };
     addEventListener('keydown', onKey, true);
     el.addEventListener('click', (e) => { if (e.target !== skip) next(); });

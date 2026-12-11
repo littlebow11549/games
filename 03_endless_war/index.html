@@ -28,9 +28,9 @@
 
 <div id="hud">
   <div id="party">
-    <button class="pm" data-act="switch0"><kbd class="key">1</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
-    <button class="pm" data-act="switch1"><kbd class="key">2</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
-    <button class="pm" data-act="switch2"><kbd class="key">3</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i><u>?</u></span></span></button>
+    <button class="pm" data-act="switch0"><kbd class="key">1</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i></span></span></button>
+    <button class="pm" data-act="switch1"><kbd class="key">2</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i></span></span></button>
+    <button class="pm" data-act="switch2"><kbd class="key">3</kbd><span class="pm-badge"></span><span class="pm-info"><b class="pm-name"></b><span class="pm-hp"><i></i></span><span class="pm-od"><i></i></span></span></button>
   </div>
   <div id="objective"><span class="tag" data-i18n="hud.objective"></span><span id="obj-text"></span></div>
   <div id="room-name"></div>
@@ -54,7 +54,8 @@
     <button class="btn interact" data-act="interact" hidden><kbd class="key">E</kbd><b data-i18n="act.interact"></b></button>
   </div>
   <div id="hold" hidden><span data-i18n="awaken.prompt"></span><div class="bar"><i></i></div></div>
-  <div id="devbar" hidden><span data-i18n="dev.mode"></span> <button id="jump-boss" data-i18n="dev.jumpBoss"></button> <button id="kaiju-btn" data-i18n="dev.kaiju.btn"></button></div>
+  <div id="devbar" hidden><button id="dev-toggle" type="button" aria-expanded="false">DEBUG</button><div id="dev-panel" hidden><button id="jump-boss" type="button" data-i18n="dev.jumpBoss"></button><button id="kaiju-btn" type="button" data-i18n="dev.kaiju.btn"></button></div></div>
+  <div id="grey-tag" hidden data-i18n="hud.greybox"></div>
 </div>
 
 <div id="impact" aria-hidden="true"></div>

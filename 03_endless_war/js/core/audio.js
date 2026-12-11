@@ -94,6 +94,9 @@ export class GameAudio {
   bindVisibility(doc = globalThis.document) { doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
   setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && this.canSound) this.applyMusic(); }
   setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } }
+  /** 音樂／音效音量（0～1）：寫入設定並立即套到對應 bus；存檔由呼叫端 flush。 */
+  setMusicVolume(v) { this.settings.bgmVolume = Math.min(1, Math.max(0, +v || 0)); if (this.bgmBus) this.bgmBus.gain.value = this.settings.bgmVolume; }
+  setSfxVolume(v) { this.settings.sfxVolume = Math.min(1, Math.max(0, +v || 0)); if (this.sfxBus) this.sfxBus.gain.value = this.settings.sfxVolume; }
   applyMaster() {
     if (!this.ctx) return;
     const off = this.muted || this.hidden;

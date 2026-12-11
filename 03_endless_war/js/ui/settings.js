@@ -27,7 +27,17 @@ export function buildSettings(g) {
     i.id = n.htmlFor = `set-${key}`; i.setAttribute('aria-label', t(label));
     l.append(i); return [n, l];
   };
-  box.append(lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...check('reduceMotion', 'set.reduce'));
+  // 音量滑桿：0～100，立即套到 audio bus 並寫入存檔 settings（bgmVolume／sfxVolume，0～1）。
+  const slider = (key, label, apply) => {
+    const n = document.createElement('label'); n.className = 'set-lab'; n.textContent = t(label);
+    const i = document.createElement('input'); i.type = 'range'; i.min = '0'; i.max = '100'; i.step = '5'; i.className = 'set-slider'; i.dataset.set = key;
+    i.value = String(Math.round((S[key] ?? 0.8) * 100)); i.id = n.htmlFor = `set-${key}`; i.setAttribute('aria-label', t(label));
+    const paintFill = () => i.style.setProperty('--v', `${i.value}%`); paintFill();
+    i.addEventListener('input', () => { paintFill(); const v = i.value / 100; if (g.audio) apply(v); else S[key] = v; });
+    i.addEventListener('change', save);
+    return [n, i];
+  };
+  box.append(lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'));
   paint();
   return box;
 }

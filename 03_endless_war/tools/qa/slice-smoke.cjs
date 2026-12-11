@@ -169,7 +169,7 @@ function serve() {
     await page.click('#btn-help'); await page.screenshot({ path: path.join(OUT, 'pause-settings.png') });
     await page.click('#overlay [data-set="muted"]');
     const a1 = await ev(() => ({ ...__dev.state().audio, savedMuted: JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.muted }));
-    await page.click('#overlay .ov-actions button'); await page.waitForTimeout(600);
+    await page.click('#overlay .ov-close'); await page.waitForTimeout(600);
     await ev(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
     const hid = await ev(() => ({ hidden: __game.audio.hidden, gain: __game.audio.master.gain.value }));
     await ev(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });

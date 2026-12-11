@@ -14,6 +14,9 @@ export class Hud {
       summon: $(root, '.btn.summon'), summonCd: $(root, '.btn.summon .cd'), interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
     setIcon(this.ico.dodge, 'icon_skill_dodge'); setIcon(this.ico.swap, 'icon_skill_switch');
+    // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
+    this.skillNames = new Map();
+    for (const h of g.data.heroes.heroes) for (const k of [h.attack, h.ult, h.dodge, ...(h.skills ?? [])]) if (k?.id && k.nameZh) this.skillNames.set(k.id, k.nameZh);
     this.bossFoe = null; this.toastT = 0; this.bannerT = 0; this.hold = false;
     g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
@@ -51,9 +54,10 @@ export class Hud {
     if (this.bannerT > 0 && (this.bannerT -= dt) <= 0) this.el.banner.classList.remove('on');
   }
 
-  /** html 可以是字串或 DOM 節點。 */
-  overlay(title, body, actions, html = '') {
+  /** html 可以是字串或 DOM 節點。opts.close：右上 X（關閉面板，可附 onClose）。 */
+  overlay(title, body, actions, html = '', opts = {}) {
     const o = this.el.overlay; o.hidden = false; o.querySelectorAll('.ov-close').forEach((e) => e.remove());
+    if (opts.close) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ov-close'; x.setAttribute('aria-label', t('btn.close')); x.addEventListener('click', () => { this.closeOverlay(); opts.onClose?.(); }); $(o, '.ov-card').appendChild(x); }
     $(o, '#ov-title').textContent = title; $(o, '#ov-body').textContent = body;
     const ex = $(o, '#ov-extra'); ex.innerHTML = ''; if (typeof html === 'string') ex.innerHTML = html; else ex.appendChild(html);
     const box = $(o, '.ov-actions'); box.innerHTML = '';
@@ -74,7 +78,7 @@ export class Hud {
       for (const c of cards) {
         const b = document.createElement('button'); b.className = `card r-${c.rarity}`; b.dataset.blessing = c.id; b.dataset.rarity = c.rarity;
         const lines = [`<small>${c.duo ? t('bless.duo') : `${c.spirit} / ${c.ability}`} ${t(`rarity.${c.rarity}`)}${c.level > 1 ? ` ${t('bless.level', { n: c.level })}` : ''}</small>`, `<b>${c.name}</b>`, `<span>${c.desc}</span>`];
-        for (const x of c.interactions) lines.push(`<em>${x.skill}: ${x.desc}</em>`);
+        for (const x of c.interactions) { const nm = this.skillNames.get(x.skill); lines.push(`<em>${nm ? `${nm}: ` : ''}${x.desc}</em>`); }
         if (c.replaces) lines.push(`<em class="warn">${t('bless.replaces', { name: c.replaces.name })}</em>`);
         b.innerHTML = lines.join('');
         b.addEventListener('click', () => (c.replaces ? confirmReplace(c) : choose(c)));
@@ -91,11 +95,35 @@ export class Hud {
     render();
   }
 
-  showEnd(win, detail) {
+  /** 出擊簡報：目標、隊伍三人、首領名稱（資料有才顯示）、出擊與返回。 */
+  showBrief(st) {
+    const g = this.g, V = globalThis.EW?.VERSION ?? '0';
+    const box = document.createElement('div'); box.className = 'brief-ex';
+    const row = document.createElement('div'); row.className = 'br-party';
+    for (const h of g.party.heroes) {
+      const d = document.createElement('div'); d.className = 'br-hero'; d.style.setProperty('--c', h.css);
+      const im = AVATARS.has(h.id) ? `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}">` : `<i class="br-ph">${h.name.slice(-1)}</i>`;
+      d.innerHTML = `${im}<b></b>`; d.querySelector('b').textContent = h.name; row.appendChild(d);
+    }
+    box.appendChild(row);
+    const boss = g.data.bosses?.bosses?.find((b) => b.stage === st.id);
+    if (boss) { const r = document.createElement('div'); r.className = 'br-boss'; r.innerHTML = '<span></span><b></b>'; r.firstChild.textContent = t('brief.boss'); r.lastChild.textContent = boss.titleZh ?? boss.nameZh; box.appendChild(r); }
+    this.overlay(`${st.id} ${st.map.title}`, t('briefing.objective', { text: st.objective }), [[t('btn.sortie'), () => {}], [t('btn.back'), () => g.toMenu()]], box);
+  }
+
+  /** 結算：stats＝{ time, kills, shards, bless, cause }。過關有下一關且已解鎖才給「下一關」；死因沒有資料就不顯示。 */
+  showEnd(win, stats = {}) {
     const g = this.g;
+    const next = win ? g.nextStageId() : null, canNext = !!next && g.save.isUnlocked(next, g.stageIds);
     const acts = win ? [[t('btn.menu'), () => g.toMenu()]] : [[t('btn.retry'), () => g.retryAfterWipe()], [t('btn.menu'), () => g.toMenu()]];
-    if (win) { const next = g.nextStageId(); if (next) acts.unshift([t('btn.next'), () => g.startStage(next)]); }
-    const extra = win ? '' : `<p class="rule">${g.diff.wipeRuleZh}</p>`;
-    this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), detail, acts, extra);
+    if (canNext) acts.unshift([t('btn.next'), () => g.enterStage?.(next) ?? g.startStage(next)]);
+    const sec = Math.max(0, Math.round(stats.time ?? 0)), clock = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+    const rows = [['end.stat.time', clock], ['end.stat.kills', stats.kills ?? 0], ['end.stat.shards', `${stats.shards ?? 0}/1`], ['end.stat.bless', stats.bless ?? 0]];
+    const box = document.createElement('div'); box.className = 'end-ex';
+    const grid = document.createElement('dl'); grid.className = 'end-stats';
+    for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
+    box.appendChild(grid);
+    if (!win) { const p = document.createElement('p'); p.className = 'rule'; p.textContent = g.diff.wipeRuleZh; box.appendChild(p); }
+    this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), !win && stats.cause ? t('end.cause', { cause: stats.cause }) : '', acts, box);
   }
 }

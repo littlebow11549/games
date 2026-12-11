@@ -2,6 +2,8 @@
 // 資料檔（data/combat、levels）自帶的 nameZh／label 屬於資料，不在這裡。
 let dict = {};
 export const setDict = (d) => { dict = d ?? {}; };
+/** 併入額外字典（劇情文字 i18n/story.<lang>.json）。 */
+export const addDict = (d) => { Object.assign(dict, d ?? {}); };
 export const hasKey = (k) => k in dict;
 
 /** 取字；{name} 形式的佔位符以 vars 代入；缺 key 時回傳 key 本身（測試會抓缺漏）。 */

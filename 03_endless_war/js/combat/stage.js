@@ -14,7 +14,7 @@ const OBJECTIVES = {
 
 export class Stage {
   constructor(g, id) {
-    this.g = g; this.id = id;
+    this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
     this.map = buildMap(d); this.checkpoint = this.map.start;
     this.box = buildGreybox(this.map);
@@ -172,6 +172,7 @@ export class Stage {
 
   onFoeDead(f) {
     const g = this.g, m = g.data.resonance.meter.gain;
+    if (!f.def.isProp) this.kills++;
     g.addMeter(f.def.tier === 'elite' ? m.eliteKill : m.kill);
     g.party.bf.foeDead(f);
     if (f === this.boss) { this.bossDead = true; g.hud.bossBar(null); g.pres.impact({ intensity: 0.9, invert: true, hitstop: 0.16 }); g.ono('ono_ka', f, 'bossUlt'); if (this.core) { this.core.invuln = false; g.hud.banner(t('banner.weak'), t('banner.weakSub')); g.hud.bossBar(this.core, t('hud.nestcore')); } else this.complete(); }
@@ -210,12 +211,13 @@ export class Stage {
   }
 
   onHeroDown(h) { this.g.hud.toast(t('toast.down', { name: h.name })); }
-  onWipe() { if (this.done) return; this.done = true; this.g.result = 'lose'; this.g.hud.showEnd(false, t('end.cause', { cause: this.g.lastHit ?? t('end.unknown') })); }
+  onWipe() { if (this.done) return; this.done = true; this.g.result = 'lose'; this.g.hud.showEnd(false, this.endStats(this.g.lastHit)); }
+  endStats(cause) { return { time: this.time, kills: this.kills, shards: this.shards.length, bless: this.blessings.length, cause: cause ?? null }; }
   complete() {
     if (this.done) return; this.done = true;
     this.g.save.markClear(this.id);
     this.g.result = 'win'; this.g.audio?.play('sfx_ui_clear');
-    this.g.hud.showEnd(true, t('end.detail', { shards: this.shards.length, bless: this.blessings.length }));
+    this.g.hud.showEnd(true, this.endStats());
   }
 
   /** 全滅後重來：把隊伍送回指定房間（房間重置），隊員補滿。祝福與已通過的房間保留。 */

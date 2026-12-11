@@ -77,9 +77,8 @@ export class Game {
 
   briefing(on) {
     if (!on) return;
-    const st = this.stage;
     this.briefingOn = true;
-    this.hud.overlay(`${st.id} ${st.map.title}`, t('briefing.objective', { text: st.objective }), [[t('btn.sortie'), () => {}]]);
+    this.hud.showBrief(this.stage);
   }
 
   cleanup() {

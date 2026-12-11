@@ -27,10 +27,10 @@ const NOISE = /GL Driver Message|GPU stall|swiftshader/i;
   for (let g = 0; g < 300; g++) { if (await page.evaluate(() => document.querySelectorAll('#kj .tg.on').length) >= 4) break; await page.waitForTimeout(30); }
   await page.screenshot({ path: path.join(OUT, '1-clash-v2.png') });
   // 機器人玩家：收縮圈到中心附近就點（模擬約 55% 準度，讓 CPU 也會贏）
-  await page.evaluate(() => { setInterval(() => { for (const e of document.querySelectorAll('#kj .tg.on:not(.fake)')) { if (!e.dataset.c) { e.dataset.c = 1; if (Math.random() < 0.9) setTimeout(() => e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })), 120); } } }, 30); });
+  await page.evaluate(() => { setInterval(() => { for (const e of document.querySelectorAll('#kj .tg.on:not(.fake)')) { if (!e.dataset.c) { e.dataset.c = 1; if (Math.random() < 0.7) setTimeout(() => e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })), 120); } } }, 30); });
   let s;
   const flow = { choose: false, defend: false };
-  for (let g = 0; g < 400 && !(flow.choose && flow.defend); g++) {
+  for (let g = 0; g < 900 && !(flow.choose && flow.defend); g++) {
     s = await page.evaluate(() => __dev.kaijuState());
     if (s.ui === 'choose' && !flow.choose) { await page.screenshot({ path: path.join(OUT, '2-choose.png') }); flow.choose = true; await page.keyboard.press('2'); }
     else if (s.ui === 'defend' && !flow.defend) { await page.waitForTimeout(80); await page.screenshot({ path: path.join(OUT, '3-defend.png') }); flow.defend = true; await page.keyboard.press('ArrowUp'); }

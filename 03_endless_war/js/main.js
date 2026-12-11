@@ -1,6 +1,7 @@
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, browserFetchJson, STAGES } from './core/data.js';
 import { Input } from './core/input.js';
+import { GREYBOX } from './core/config.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { installDev } from './core/dev.js';
@@ -9,7 +10,8 @@ import { loadLang, applyDom, t } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { startEmbers } from './ui/embers.js';
-import { playStory, showLoading, STORY_FLOW } from './ui/story.js';
+import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
+import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', autostart: q.get('stage') };
@@ -19,7 +21,7 @@ async function boot() {
   const version = globalThis.EW.VERSION;
   const fetchJson = browserFetchJson(version);
   const [{ combat, levels, audio: catalog }] = [await loadAll(fetchJson), await loadLang(fetchJson)];
-  applyDom(document);
+  await loadStory(fetchJson); applyDom(document);
   const save = new Save(flags.dev);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
@@ -34,7 +36,7 @@ async function boot() {
   addEventListener('resize', () => gate.sync());
 
   const root = document.body, V = encodeURIComponent(version);
-  $('#menu').style.setProperty('--menu-bg', `url(${new URL(`assets/runtime/bg/bg_title.webp?v=${V}`, location.href).href})`);
+  const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
   $('#menu .logo').src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
@@ -49,7 +51,8 @@ async function boot() {
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
   let picked = STAGES[0];
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
-  const paintBrief = () => {
+  const paintBrief = (dir = 0) => {
+    keyart.show(picked, dir);
     const [c, n] = picked.split('-');
     $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
     $('#menu-area').textContent = areaOf(picked);
@@ -64,7 +67,7 @@ async function boot() {
       const ok = save.isUnlocked(id, STAGES);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
       b.innerHTML = `<b>${id}</b><span>${lv.title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => { picked = id; paintBrief(); });
+      b.addEventListener('click', () => { const d = Math.sign(STAGES.indexOf(id) - STAGES.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
     const P = $('#menu-party'); P.innerHTML = '';
@@ -77,23 +80,40 @@ async function boot() {
     paintBrief();
   };
   $('#menu-start').addEventListener('click', () => enterStage(picked));
+  onHorizontalSwipe($('#menu'), (dir) => {
+    const open = STAGES.filter((id) => save.isUnlocked(id, STAGES));
+    const i = open.indexOf(picked) + dir;
+    if (i < 0 || i >= open.length) { keyart.show(picked, dir); return; }
+    picked = open[i]; audio.play('sfx_ui_tap'); paintBrief(dir);
+  });
   $('#menu-gear').addEventListener('click', () => {
-    game.hud.overlay(t('menu.settings'), '', [[t('btn.resume'), () => {}]], buildSettings(game));
+    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
   });
   document.addEventListener('click', (e) => { if (e.target.closest('#menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', buildMenu);
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
+  // 暫停：X 關閉（繼續）、「操作說明」點開才看、「回選單」要二次確認。
   $('#btn-help').addEventListener('click', () => {
-    game.hud.overlay(t('pause.title'), t('pause.help'), [[t('btn.resume'), () => {}], [t('btn.menu'), () => game.toMenu()]], buildSettings(game));
-    const card = $('#overlay .ov-card'), x = document.createElement('button');
-    x.type = 'button'; x.className = 'ov-close'; x.setAttribute('aria-label', t('btn.resume')); x.addEventListener('click', () => game.hud.closeOverlay());
-    card.appendChild(x); card.querySelectorAll('.ov-actions button')[1]?.classList.add('ic-back');
+    game.hud.overlay(t('pause.title'), '', [], buildSettings(game), { close: true });
+    const acts = $('#overlay .ov-actions'), body = $('#ov-body');
+    const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); return b; };
+    const home = () => {
+      const help = mk(t('pause.helpBtn'), '', () => { const on = !body.textContent; body.textContent = on ? t('pause.help') : ''; help.setAttribute('aria-expanded', String(on)); });
+      help.setAttribute('aria-expanded', 'false');
+      const menu = mk(t('btn.menu'), 'ic-back', () => {
+        body.textContent = t('pause.confirmMenu');
+        acts.replaceChildren(mk(t('btn.cancel'), '', () => { body.textContent = ''; home(); }), mk(t('btn.menu'), 'danger', () => game.toMenu()));
+      });
+      acts.replaceChildren(help, menu);
+    };
+    home();
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
   $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
   $('#boot').remove();
-  if (flags.dev) { installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
+  $('#grey-tag').hidden = !GREYBOX;
+  if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
   document.documentElement.dataset.ready = '1';
 }
