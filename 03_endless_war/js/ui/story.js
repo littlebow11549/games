@@ -78,7 +78,8 @@ export function playStory(root, ids, { reduce = false } = {}) {
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'story-current-line');
     root.appendChild(el);
-    const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
+    let img = el.querySelector('.st-img');
+    const p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
     p.id = 'story-current-line';
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
@@ -96,10 +97,19 @@ export function playStory(root, ids, { reduce = false } = {}) {
       return portraitCache.get(source);
     };
     let bust = null, visibleSource = null;
-    skip.textContent = t('story.skip'); let i = 0, done = false, cur = null;
-    const show = () => {
-      const l = lines[i];
-      if (l.img !== cur) { cur = l.img; el.classList.remove('in'); img.src = url(l.img); requestAnimationFrame(() => el.classList.add('in')); }
+    const sceneCache = new Map();
+    const sceneFor = (id) => {
+      if (!sceneCache.has(id)) {
+        const node = new Image();
+        node.className = 'st-img'; node.alt = ''; node.draggable = false;
+        node.src = url(id);
+        sceneCache.set(id, node.decode().then(() => node, () => null));
+      }
+      return sceneCache.get(id);
+    };
+    skip.textContent = t('story.skip'); let i = 0, done = false, cur = null, loading = false;
+    let waitTimer, cancelSceneWait;
+    const paintLine = (l) => {
       p.textContent = t(l.key); prog.textContent = `${i + 1}/${total}`;
       const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
       who.hidden = !named; who.dataset.speaker = l.speaker;
@@ -126,15 +136,38 @@ export function playStory(root, ids, { reduce = false } = {}) {
         if (upcoming) portraitFor(upcoming);
       }
       hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
-      const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
+    };
+    const show = async () => {
+      const l = lines[i];
+      const candidate = l.img === cur ? null : sceneFor(l.img);
+      const nextScene = lines.find((line, index) => index > i && line.img !== l.img);
+      if (nextScene) sceneFor(nextScene.img);
+      if (candidate) {
+        // 解碼之前不換字幕；快取落空時先留上一個完整畫面。
+        loading = true; el.setAttribute('aria-busy', 'true');
+        hint.textContent = t('boot.loading');
+        const deadline = new Promise(resolve => {
+          cancelSceneWait = () => resolve(null);
+          waitTimer = setTimeout(cancelSceneWait, 1200);
+        });
+        const node = await Promise.race([candidate, deadline]);
+        clearTimeout(waitTimer); cancelSceneWait = null;
+        if (done) return;
+        loading = false; el.removeAttribute('aria-busy'); cur = l.img;
+        el.classList.remove('in');
+        if (node) { img.replaceWith(node); img = node; img.hidden = false; }
+        else { img.hidden = true; } // 缺圖或逾時時只保留新字幕，不拿舊 CG 冒充。
+        requestAnimationFrame(() => { if (!done) el.classList.add('in'); });
+      }
+      paintLine(l);
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; removeEventListener('keydown', onKey, true); el.remove();
+      done = true; cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
       if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
       resolve(skipped);
     };
-    const next = () => { if (++i >= total) finish(false); else show(); };
+    const next = () => { if (loading) return; if (++i >= total) finish(false); else void show(); };
     const onKey = (e) => {
       if (e.key === 'Tab') {
         e.preventDefault();
