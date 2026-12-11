@@ -1,0 +1,248 @@
+{
+  "frame": "endless_war_ui_foe_hpbar_frame_v2.png",
+  "normal": "endless_war_ui_foe_hpbar_fill_v2.png",
+  "elite": "endless_war_ui_foe_hpbar_fill_elite_v2.png",
+  "source_px": {
+    "bar": [
+      128,
+      16
+    ],
+    "status": [
+      48,
+      48
+    ]
+  },
+  "display_css_px": {
+    "bar": [
+      64,
+      8
+    ],
+    "status": [
+      24,
+      24
+    ]
+  },
+  "slice_px": {
+    "left": 28,
+    "top": 5,
+    "right": 21,
+    "bottom": 6
+  },
+  "gauge": {
+    "local_units": "source px",
+    "start_x": 17,
+    "end_x": 120.5,
+    "badge_range_x": [
+      0,
+      17
+    ],
+    "formula": "cutoff = 17 + clamp(hp/maxHP, 0, 1) * (width - 24.5)",
+    "composition_zh": "用深色耗損底軌。選擇一般或精英填色，保留從左邊到 cutoff 的區域，再疊共用外框。血量只有中段從右縮短，左端固定玉扣或獸首。寬度變更時，框與填色先以同一組水平切線延展。"
+  },
+  "status_zh": "狀態圖示 V3、血條 V2；已交付待驗收。",
+  "status": {
+    "wet": {
+      "file": "endless_war_ui_status_wet_v3.png",
+      "visible_if": "foe.wet > 0",
+      "max_duration_seconds": 4
+    },
+    "poison": {
+      "file": "endless_war_ui_status_poison_v3.png",
+      "visible_if": "foe.poison?.t > 0",
+      "max_duration_seconds": 3
+    },
+    "mark": {
+      "file": "endless_war_ui_status_mark_v3.png",
+      "visible_if": "foe.marked > 0",
+      "max_duration_seconds": 6
+    }
+  },
+  "scope": "美術交件與本機瀏覽器審稿；正式版套用待定。",
+  "preview": {
+    "ref": "ef5558047ee2d1e4d89d93e537e01fdf57759421",
+    "stage": "1-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "sample_step_seconds": 0.5,
+    "logic": [
+      "03_endless_war/js/combat/bless-fx.js",
+      "03_endless_war/js/combat/foes.js"
+    ],
+    "timers": "afterHit 套用三種祝福，Foe.update 推進計時。保持鏡位及敵人位置固定，顯示條件直接讀取兩個敵人實例。畫面上的時間條在程式中繪製，圖檔本身無字。",
+    "actors": [
+      {
+        "id": "enemy01",
+        "x": 105,
+        "y": 359
+      },
+      {
+        "id": "elite01",
+        "x": 289,
+        "y": 302
+      }
+    ],
+    "samples": [
+      {
+        "name": "before",
+        "seconds": null,
+        "state": [
+          [],
+          []
+        ]
+      },
+      {
+        "name": "t00",
+        "seconds": 0,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t01",
+        "seconds": 0.5,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t02",
+        "seconds": 1,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t03",
+        "seconds": 1.5,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t04",
+        "seconds": 2,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t05",
+        "seconds": 2.5,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "poison",
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t06",
+        "seconds": 3,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t07",
+        "seconds": 3.5,
+        "state": [
+          [
+            "wet"
+          ],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t08",
+        "seconds": 4,
+        "state": [
+          [],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t09",
+        "seconds": 4.5,
+        "state": [
+          [],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t10",
+        "seconds": 5,
+        "state": [
+          [],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t11",
+        "seconds": 5.5,
+        "state": [
+          [],
+          [
+            "mark"
+          ]
+        ]
+      },
+      {
+        "name": "t12",
+        "seconds": 6,
+        "state": [
+          [],
+          []
+        ]
+      }
+    ]
+  },
+  "verified_bar_cases": 24
+}

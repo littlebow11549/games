@@ -1,6 +1,6 @@
 # AR-051 無盡之戰 缺失美術補單（總監盤點 2026-12-11）
 
-- 狀態：D 段已交付待檢查，其他段依各自進度
+- 狀態：D 段血條 V2、狀態小標 V3 回修已交待驗收，其他段依各自進度
 - 發單：中央（依遊戲總監 2026-12-11 全遊戲盤點）
 - 需求對象：GPT（含 Tripo 生成、減面、綁骨）
 - 付費：Tripo 點數不足時屬「需要付費」，先回報中央請使用者同意，不得改用平面圖或佔位交差
@@ -95,3 +95,11 @@
 六張無字透明 PNG 已放入 [介面素材](../../03_endless_war/assets/source/pic/ui/)。128×16 的 `endless_war_ui_foe_hpbar_frame_v1.png` 為共用外框；`foe_hpbar_fill`、`foe_hpbar_fill_elite` 分別為丹紅一般填色與金邊精英填色。沿用首領條的銅框與斜紋，外框主色依最新指定使用金青銅 #BA995B 搭淺玉。九宮格左、上、右、下切線為 10、5、10、5 px。三張 `endless_war_ui_status_{wet,poison,mark}_v1.png` 各為 48×48，顯示於 24 px 時以水滴、尖牙骷髏與四角準星區分。
 
 已檢查透明中心、三種寬度的切線和 390×844 手機排版。在本機 1-1 評測場景把一般與精英的示範血量、狀態疊到各自頭頂，素材與截圖供驗收，正式遊戲接入待定。[六件總覽](../../03_endless_war/assets/records/ar051_foe_ui_review/foe-ui-overview.png) · [戰鬥畫面試排](../../03_endless_war/assets/records/ar051_foe_ui_review/foe-ui-390x844.png) · [定位與切線](../../03_endless_war/assets/records/ar051_foe_ui_review/layout.json) · [校驗清單](../../03_endless_war/assets/records/ar051_foe_ui_review/manifest.csv)
+
+### 2026-12-11｜D 段回修：敵人頭頂狀態 V3、血條 V2
+
+使用者退回第一版，也指出第二版三張插畫難以辨認為狀態。這次在 24 px 網格上重新繪製潮濕水滴、中毒骷髏與鎖定準星，三張均輸出 48×48 透明 PNG。一般敵人的血條使用淺玉扣，精英使用青銅獸首與金邊填色；兩者共用 128×16 的外框。固定端飾在血量下降時保留，九宮格四邊依左、上、右、下為 28、5、21、6 px。
+
+[介面素材](../../03_endless_war/assets/source/pic/ui/) 內的送審檔為 `endless_war_ui_status_{wet,poison,mark}_v3.png`，以及 `endless_war_ui_foe_hpbar_{frame,fill,fill_elite}_v2.png`。核對 1-1 評測中兩隻敵人的狀態資料，命中後才顯示圖示，中毒、潮濕與標記分別於第 3、4、6 秒消失。已驗證全部輸出尺寸、透明度及血條 24 組寬度、血量和敵方階級組合。此批待使用者與總監驗收。
+
+[靜態總覽](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-overview-v3.png) · [狀態出現與解除](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-cycle.gif) · [390×844 戰鬥畫面](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-390x844.png) · [圖示顯示條件與切線](../../03_endless_war/assets/records/ar051_foe_ui_v3/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar051_foe_ui_v3/manifest.csv)
