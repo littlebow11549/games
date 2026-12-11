@@ -16,7 +16,7 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', autostart: q.get('stage') };
+const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -249,6 +249,16 @@ async function boot() {
       game.party.trySkill();
     });
   }
+  if (flags.numberArt && flags.autostart === '1-1') {
+    const stage = game.stage;
+    game.fx.numberArt.warm().then(() => {
+      if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
+      const h = game.party.active;
+      stage.spawnNow('enemy01', h.x + h.face.x * 1.5, h.z + h.face.z * 1.5);
+      game.party.attack();
+    });
+  }
+  if (flags.rotateArt) await globalThis.__dev.kaiju(1);
   document.documentElement.dataset.ready = '1';
 }
 

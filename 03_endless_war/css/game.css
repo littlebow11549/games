@@ -43,6 +43,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dmg { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: 16px; color: #fff; text-shadow: 0 0 3px #000, 0 1px 0 #000; animation: rise .7s ease-out forwards; }
 .dmg-crit { color: #ffd25a; font-size: 22px; }
 .dmg-hurt { color: #ff9a8a; }
+.dmg-heal { color: #9df3c0; }
+.dmg-painted { font-size: 24px; line-height: 0; }
+.dmg-painted.dmg-crit { font-size: 31px; }
+.dmg-painted canvas { width: auto; height: 1em; }
+.dmg-transcript { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.dmg-painted.dmg-still { animation: none; }
+@media (prefers-reduced-motion: reduce) { .dmg-painted { animation: none; } }
 .dmg-block { color: #9ad0ff; font-size: 14px; }
 @keyframes rise { to { transform: translate(-50%, -150%); opacity: 0; } }
 .ono { position: absolute; transform: translate(-50%, -50%) rotate(-8deg); font-size: 44px; font-weight: 900; color: #fff; -webkit-text-stroke: 3px #111; paint-order: stroke fill; text-shadow: 3px 3px 0 #E88826; animation: pop .6s ease-out forwards; }

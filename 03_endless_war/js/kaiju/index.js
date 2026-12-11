@@ -8,7 +8,7 @@ export async function startKaiju(game, n = 1, opts = {}) {
   current?.stop();
   const data = await (await fetch(`data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`)).json();
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; } });
+    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; } });
     b.onRetry = () => { current = make().start(); };
     return b;
   };

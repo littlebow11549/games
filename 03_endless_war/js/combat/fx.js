@@ -35,6 +35,7 @@ export class Fx {
 
   /** 戰鬥開始時載入預警貼圖（首屏不載）。檔名帶版本字串，同名換檔後會重抓。 */
   warm() {
+    this.numberArt?.warm();
     this.groundArt?.warm();
     this.enemyArt?.warm();
     if (this.art !== null || typeof Image === 'undefined') return;
@@ -109,14 +110,20 @@ export class Fx {
     const v = new THREE.Vector3(x, y, z).project(this.camera);
     const el = document.createElement('span');
     el.className = `dmg ${cls}`;
-    el.textContent = text;
+    el.textContent = cls === 'dmg-heal' ? '+' + text : text;
+    if (this.numberArt) {
+      this.numberArt.paint(el, text, cls, document.documentElement.lang);
+      if (this.reduce()) el.classList.add('dmg-still');
+    }
     el.style.left = `${(v.x * 0.5 + 0.5) * 100}%`;
     el.style.top = `${(-v.y * 0.5 + 0.5) * 100}%`;
     this.layer.appendChild(el);
     setTimeout(() => el.remove(), 700);
   }
 
-  update(dt) {
+  update(dt, activeHero) {
+    const gained = this.numberArt?.takeHealing(dt, activeHero);
+    if (gained) this.number(activeHero.x, 2.4, activeHero.z, String(gained), 'dmg-heal');
     this.groundArt?.update(dt);
     this.enemyArt?.update(dt);
     for (const t of this.tels) { t.age += dt; this._place(t); if (t.age > t.dur + 0.6) t.dead = true; }
@@ -135,6 +142,10 @@ export class Fx {
     });
   }
   clear() {
+    if (this.numberArt) {
+      this.numberArt.healing = null;
+      this.layer?.querySelectorAll('.dmg').forEach(el => el.remove());
+    }
     this.groundArt?.clear();
     this.enemyArt?.clear();
     for (const t of this.tels) t.dead = true;

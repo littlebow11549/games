@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { CameraRig } from './camera.js';
 import { COLORS } from './config.js';
+import { NumberArt } from '../combat/number-art.js';
 import { Fx } from '../combat/fx.js';
 import { Projectiles } from '../combat/proj.js';
 import { Party } from '../combat/party.js';
@@ -35,6 +36,7 @@ export class Game {
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt); this.fx.reduce = () => this.reduceMotion;
+    if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
     this.dev = { god: false };
@@ -166,7 +168,7 @@ export class Game {
     for (const f of this.foes) f.update(dt);
     this.separate();
     this.projectiles.update(dt);
-    this.fx.update(dt);
+    this.fx.update(dt, this.party.active);
     this.stage.update(dt);
     this.foes = this.foes.filter((f) => !f.dead);
   }

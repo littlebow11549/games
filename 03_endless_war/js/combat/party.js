@@ -155,7 +155,12 @@ export class Party {
   }
 
   /** raw＝不吃難度與祝福的治療倍率（補給、復活等固定量）。 */
-  heal(h, amount, raw = false) { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (raw ? amount : amount * this.g.diff.healMul * this.g.bless.healMul())); }
+  heal(h, amount, raw = false) {
+    if (!h.alive) return;
+    const before = h.hp;
+    h.hp = Math.min(h.maxHp, before + (raw ? amount : amount * this.g.diff.healMul * this.g.bless.healMul()));
+    if (h === this.active) this.g.fx?.numberArt?.recordHealing(h, before, h.hp);
+  }
   nextAlive(from = this.idx) { for (let i = 1; i <= 3; i++) { const k = (from + i) % 3; if (this.heroes[k].alive && k !== this.idx) return k; } return -1; }
 
   // ---------- 普攻 ----------

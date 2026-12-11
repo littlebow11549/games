@@ -1,0 +1,76 @@
+{
+  "request": "AR-051 F",
+  "files": [
+    {
+      "path": "assets/source/pic/ui/endless_war_ui_dmgnum_atlas_v1.png",
+      "width": 704,
+      "height": 400,
+      "bytes": 126141,
+      "sha256": "1a132e88acc791df0ffe33dc725b23a8413f05243b9ec9db45dd4295af7e68c3"
+    },
+    {
+      "path": "assets/runtime/ui/combat_numbers.webp",
+      "width": 704,
+      "height": 400,
+      "bytes": 102064,
+      "sha256": "4c2406b138be74f8fc69ed186e42727695446ca1a228c3906a0908fe9cff2aaf"
+    },
+    {
+      "path": "assets/source/pic/ui/endless_war_ui_rotate_hint_v1.png",
+      "width": 240,
+      "height": 240,
+      "bytes": 61753,
+      "sha256": "4d67fa28691024c61386418afb43b35aa4a68557ccdbaa84b0e39cc227e605ad"
+    },
+    {
+      "path": "assets/runtime/ui/rotate_landscape.webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 35166,
+      "sha256": "1e5445bc798c374ff2919bf15278001ebd83b3b8398537933816cc844cbe16b5"
+    }
+  ],
+  "atlas": {
+    "cell": [
+      64,
+      80
+    ],
+    "digitAdvance": 51,
+    "criticalWordAdvance": 120,
+    "rows": [
+      "hit",
+      "critical",
+      "heal",
+      "hurt",
+      "criticalWords"
+    ],
+    "digits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "signColumn": 10,
+    "signs": {
+      "heal": "+",
+      "hurt": "−"
+    },
+    "criticalWordColumns": {
+      "zh-Hant": 0,
+      "en": 2,
+      "ja": 4
+    },
+    "criticalWordWidth": 128
+  },
+  "sources": [
+    "assets/records/ar051_combat_ui/combat-numbers.svg",
+    "assets/records/ar051_combat_ui/rotate-native.png"
+  ],
+  "letteringLicense": "Noto-OFL.txt"
+}

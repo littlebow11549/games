@@ -115,10 +115,12 @@ const CSS = `
 #kj .end.on{display:flex}#kj .end div{display:flex;gap:14px}#kj .end button{min-width:120px;min-height:48px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:10px}
 #kj .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 220px);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
+#kj .rot.with-art{flex-direction:column;gap:12px}
+#kj .rot img{width:120px;height:120px;object-fit:contain}
 @media (orientation:portrait){#kj .rot{display:flex}}
 `;
 
-export function buildView(root = document.body) {
+export function buildView(root = document.body, rotateArt = false) {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
@@ -137,7 +139,15 @@ export function buildView(root = document.body) {
   const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   el.querySelectorAll('.gm').forEach((g) => { g.textContent = t('dev.kaiju.gray'); });
-  q('.rot').textContent = t('dev.kaiju.rotate'); v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); q('.hint').textContent = t(v.touch ? 'dev.kaiju.hint_touch' : 'dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
+  const rotate = q('.rot');
+  rotate.textContent = t('dev.kaiju.rotate');
+  if (rotateArt) {
+    const icon = new Image();
+    icon.alt = '';
+    icon.onload = () => { rotate.classList.add('with-art'); rotate.prepend(icon); };
+    icon.src = `assets/runtime/ui/rotate_landscape.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
+  }
+  v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); q('.hint').textContent = t(v.touch ? 'dev.kaiju.hint_touch' : 'dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
   v.setSide = (i, name, s) => {
     v.nm[i].textContent = `${name}  ${Math.round(s.hp)}/${s.maxHp}${s.berserk ? '  ' + t('dev.kaiju.berserk') : ''}`;
