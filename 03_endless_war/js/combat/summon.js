@@ -50,7 +50,7 @@ export class Summons {
     if (!f) { this.cancel(); return; }
     r.to = { x: f.x, z: f.z }; r.phase = 'wind'; r.t = p.windup;
     r.mesh.position.set(r.x, 0, r.z);
-    r.tel = g.fx.telegraph({ shape: 'circle', r: p.r }, () => r.to, () => ({ x: 0, z: 1 }), p.windup, COLORS.ally);
+    r.tel = g.fx.groundArt?.show('summon', r.to, p.r, p.windup) ?? g.fx.telegraph({ shape: 'circle', r: p.r }, () => r.to, () => ({ x: 0, z: 1 }), p.windup, COLORS.ally);
     g.audio?.play('sfx_tell_warn');
   }
   slam(r) {

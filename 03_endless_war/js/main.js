@@ -16,7 +16,7 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', autostart: q.get('stage') };
+const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', autostart: q.get('stage') };
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -239,6 +239,14 @@ async function boot() {
       for (const [id, dx, dz] of [['enemy02', -3, -3], ['enemy07', 3, -3], ['enemy04', 0, -4]]) {
         stage.spawnNow(id, h.x + dx, h.z + dz);
       }
+    });
+  }
+  if (flags.groundArt && flags.autostart === '1-1') {
+    const stage = game.stage;
+    game.fx.groundArt.warm().then(() => {
+      if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
+      game.party.switchTo(2, true);
+      game.party.trySkill();
     });
   }
   document.documentElement.dataset.ready = '1';

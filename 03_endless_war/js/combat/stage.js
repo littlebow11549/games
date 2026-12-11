@@ -178,7 +178,7 @@ export class Stage {
 
   spawnTelegraphed(id, r) {
     const p = this.spawnPoint(r);
-    const tel = this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
+    const tel = this.g.fx.groundArt?.show('spawn', p, 0.9, 0.45) ?? this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
     this.pending.push({ t: 0.45, room: r.id, fn: () => { tel.remove(); if (this.sealed === r.id || this.rooms[r.id].active) { const f = this.spawnNow(id, p.x, p.z); f.room = r.id; } } });
   }
 

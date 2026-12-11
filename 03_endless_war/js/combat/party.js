@@ -217,11 +217,14 @@ export class Party {
   runSkill(s, h, extra) {
     const g = this.g, p = s.params, o = { skill: true, skillId: s.id, ...extra };
     g.audio?.playRef(s.id);
-    const circle = (r, dmg, extraO = {}) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO }); g.fx.disc(h.x, h.z, r, h.color, 0.25); };
+    const circle = (r, dmg, extraO = {}, groundKind) => {
+      for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
+      if (!groundKind || !g.fx.groundArt?.show(groundKind, h, r, 0.25)) g.fx.disc(h.x, h.z, r, h.color, 0.25);
+    };
     switch (s.kind) {
       case 'dash_burst': { const t = this.nearest(h, 8); if (t) h.face = normalize(t.x - h.x, t.z - h.z); this.dash = { t: p.time, dir: { ...h.face }, speed: p.dist / p.time, p, hit: new Set(), h }; this.iframe = Math.max(this.iframe, p.iframe); break; }
       case 'spin_aoe': circle(p.r, p.dmg, { burn: p.burnDps ? { dps: p.burnDps, sec: p.burnSec } : null, knock: 4 }); break;
-      case 'stomp': circle(p.r, p.dmg, { stun: p.stun, knock: 3 }); g.shake(0.4); break;
+      case 'stomp': circle(p.r, p.dmg, { stun: p.stun, knock: 3 }, 'quake'); g.shake(0.4); break;
       case 'chain': {
         let from = h, dmg = p.dmg; const hit = new Set();
         for (let i = 0; i < p.jumps + (g.bless.has('bless02_b') ? 1 : 0); i++) {
@@ -235,7 +238,7 @@ export class Party {
       case 'heal_zone': {
         const pos = { x: h.x, z: h.z };
         const zr = p.r + (g.bless.has('bless06_d') ? 0.6 : 0);
-        const mesh = g.fx.telegraph({ shape: 'circle', r: zr }, () => pos, () => ({ x: 0, z: 1 }), p.sec, 0x7fc8ff);
+        const mesh = g.fx.groundArt?.show('heal', pos, zr, p.sec) ?? g.fx.telegraph({ shape: 'circle', r: zr }, () => pos, () => ({ x: 0, z: 1 }), p.sec, 0x7fc8ff);
         this.zones.push({ x: h.x, z: h.z, r: zr, t: p.sec, p, mesh, acc: 0, mesh2: null });
         break;
       }

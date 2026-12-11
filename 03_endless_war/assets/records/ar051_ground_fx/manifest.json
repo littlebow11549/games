@@ -1,0 +1,78 @@
+{
+  "sourcePixels": [
+    1024,
+    1024
+  ],
+  "runtimePixels": [
+    512,
+    512
+  ],
+  "footprintPixels": 920,
+  "mask": "white RGB, alpha selects the luminous pattern",
+  "files": [
+    {
+      "id": "ally_healzone",
+      "file": "source/pic/fx/endless_war_fx_ally_healzone_v1.png",
+      "sha256": "728ed0e15272417d11d2ee74c291dfffd39522ca4b6a201ef9f5155aa8c3f965",
+      "runtime": "runtime/fx/ground_ally_healzone.webp",
+      "runtimeBytes": 165094,
+      "runtimeSha256": "98fe5905b49ff723e8d180d797dada83575ae7a4c30a3e1c2c83e9e116b5f004"
+    },
+    {
+      "id": "ally_healzone_mask",
+      "file": "source/pic/fx/endless_war_fx_ally_healzone_mask_v1.png",
+      "sha256": "6bd71ff361e08747050173cc17c8808209f4ef019191e7d5b9ac099f33dd8a21",
+      "runtime": "runtime/fx/ground_ally_healzone_mask.webp",
+      "runtimeBytes": 60796,
+      "runtimeSha256": "2eb1d857ac0786e937b489b13125f1439f1393c1adb3ca8a21ab628d2a9ade01"
+    },
+    {
+      "id": "ally_quake",
+      "file": "source/pic/fx/endless_war_fx_ally_quake_v1.png",
+      "sha256": "5a41f43c0eacd3ef4df27816ba7b08d65d0198e5c4e1a426e60d4014bd887e56",
+      "runtime": "runtime/fx/ground_ally_quake.webp",
+      "runtimeBytes": 119562,
+      "runtimeSha256": "312348a3d84f50fd094c4db7d49686ce5de43913f6afc9442a9ac217062421f8"
+    },
+    {
+      "id": "ally_quake_mask",
+      "file": "source/pic/fx/endless_war_fx_ally_quake_mask_v1.png",
+      "sha256": "fa3e0d49ed9c7b1beca96ad41f98f114fd5c84273a3a7b2d8684adaa74d56200",
+      "runtime": "runtime/fx/ground_ally_quake_mask.webp",
+      "runtimeBytes": 30378,
+      "runtimeSha256": "b30f05927d34ab5e9bead8ffdf109ecdfbbf14ace4ff92f2553add674a1755d5"
+    },
+    {
+      "id": "ally_summon",
+      "file": "source/pic/fx/endless_war_fx_ally_summon_v1.png",
+      "sha256": "caf4f13f525e1a0ef85838958d8592b658818a89f0f50ff149eb1b997fc07c80",
+      "runtime": "runtime/fx/ground_ally_summon.webp",
+      "runtimeBytes": 214024,
+      "runtimeSha256": "e4563a736b839bee575596eb4119e520cae9e79cb579693899247ce296111dee"
+    },
+    {
+      "id": "ally_summon_mask",
+      "file": "source/pic/fx/endless_war_fx_ally_summon_mask_v1.png",
+      "sha256": "40be9746953372fbb6a9873c92e8a0bd3ed98e8effc96dbf2e87269e9cfc5825",
+      "runtime": "runtime/fx/ground_ally_summon_mask.webp",
+      "runtimeBytes": 71506,
+      "runtimeSha256": "e1d29cb13ab5d7f534696b52cf3d7fb3ee6c6b882a922b8bffc29abf1c2b5bcc"
+    },
+    {
+      "id": "foe_spawn",
+      "file": "source/pic/fx/endless_war_fx_foe_spawn_v1.png",
+      "sha256": "7c11b2bfc453c93e5557e8ce1479c64b793120ab354b07d6d527ba6015e8fd5e",
+      "runtime": "runtime/fx/ground_foe_spawn.webp",
+      "runtimeBytes": 124542,
+      "runtimeSha256": "ab539de18dbd63284d3bbd96c1ef0bf699ec1b63e27bba444bec3736aa1af48a"
+    },
+    {
+      "id": "foe_spawn_mask",
+      "file": "source/pic/fx/endless_war_fx_foe_spawn_mask_v1.png",
+      "sha256": "56af561584701820d8a86eb3e860f91b172505aca35d4292d09e2d0a0104d00c",
+      "runtime": "runtime/fx/ground_foe_spawn_mask.webp",
+      "runtimeBytes": 29644,
+      "runtimeSha256": "67d6b3adc732ad9fdbdb252016d62c4afba32156d4fb106fb48242444d49fb40"
+    }
+  ]
+}
