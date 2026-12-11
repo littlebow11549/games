@@ -1,6 +1,6 @@
 # AR-050 無盡之戰：各關主視覺（標題選關背景）
 
-- 狀態：待製作
+- 狀態：**1-2 已交付待總監與使用者驗收；2-1～5-2 等待 1-2 定案**
 - 需求對象：GPT
 - 付費：無
 - 依據：使用者 2026-12-11「每切換一關就會有每一關的視覺圖」「可以用指尖拖曳左右換關卡」；已認可的標題版面 [參考圖](../../03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png)；[VISUAL_DIRECTION.md](../../03_endless_war/VISUAL_DIRECTION.md)（含神系角色出場限制）；關卡表見 [PLAN.md](../../03_endless_war/PLAN.md) 第 80～89 行。
@@ -38,3 +38,4 @@
 
 ## 檢查方式（Claude 收檔後執行）
 尺寸、構圖分區（logo 區、主體區、隊伍區、面板區）、角色設定一致、無文字、手機 390 寬縮小後主體仍可辨識；接進遊戲後截圖給總監實機審。
+\n\n## 交付紀錄｜2026-12-11：1-2 反應爐街區\n\n- [無字主視覺 PNG](../../03_endless_war/assets/source/pic/keyart/endless_war_keyart_1-2.png)，1080×1920；生成原稿 941×1672，等比例整理至指定尺寸。\n- [手機選關預覽](../../03_endless_war/assets/source/pic/keyart/endless_war_keyart_1-2_review_390x844.png)，390×844。使用現行 CSS、標誌、頭像與選關文案在 Chrome 製作靜態合成，未修改遊戲。\n- 自檢：朱厭、反應爐、蒸汽清楚可辨；衛焰、沈霆、白芷維持 1-1 的服裝剪影。無字主圖的頂部兩角留 UI、底部降細節。手機預覽中首領不遮擋按鈕；簡報漸層會壓暗左下隊伍的半身，隊伍以原圖及出擊編成列核對。\n- 不改定案 1-1，不預先製作其餘八張，不加入 runtime 或正式版。\n
