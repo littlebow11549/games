@@ -22,7 +22,7 @@ export class Input {
     const R = 46;
     joyZone.addEventListener('pointerdown', (e) => {
       if (pid !== null) return; pid = e.pointerId; ox = e.clientX; oy = e.clientY; joyZone.setPointerCapture(pid);
-      base.style.cssText = `display:block;left:${ox}px;top:${oy}px`; knob.style.transform = 'translate(-50%,-50%)';
+      base.classList.remove('rest'); base.style.left = ox + 'px'; base.style.top = oy + 'px'; knob.style.transform = 'translate(-50%,-50%)';
     });
     joyZone.addEventListener('pointermove', (e) => {
       if (e.pointerId !== pid) return;
@@ -30,7 +30,10 @@ export class Input {
       if (l > R) { dx = dx / l * R; dy = dy / l * R; }
       this.joy = { x: dx / R, y: -dy / R }; knob.style.transform = `translate(calc(${dx}px - 50%),calc(${dy}px - 50%))`;
     });
-    const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.joy = { x: 0, y: 0 }; base.style.display = 'none'; };
+    // 靜止時搖桿停在左下固定位置，讓玩家看得到左手的移動操作；按下時移到手指位置。
+    const rest = () => { const r = joyZone.getBoundingClientRect(); base.classList.add('rest'); base.style.left = (r.left + Math.min(96, r.width * 0.35)) + 'px'; base.style.top = (r.bottom - 120) + 'px'; knob.style.transform = 'translate(-50%,-50%)'; };
+    rest(); window.addEventListener('resize', rest);
+    const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.joy = { x: 0, y: 0 }; rest(); };
     joyZone.addEventListener('pointerup', end); joyZone.addEventListener('pointercancel', end);
   }
 

@@ -54,7 +54,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reduce-motion .ono, body.reduce .ono { animation: none; }
 
 #joy-zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 48%; touch-action: none; }
-#joy-base { display: none; position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px solid #fff6; background: #ffffff14; }
+#joy-base { display: block; position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px solid #fff6; background: #ffffff14; }
+#joy-base.rest { opacity: .55; }
 #joy-knob { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: #fff8; transform: translate(-50%, -50%); }
 #pad { position: absolute; right: 10px; bottom: calc(14px + var(--safe-b)); width: 210px; height: 200px; }
 .btn { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 3px solid #E88826; background: #20242be6; overflow: hidden; font-size: 13px; padding: 0; }
