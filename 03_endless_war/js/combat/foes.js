@@ -158,15 +158,29 @@ export class Foe {
     const ph = this.def.phases;
     let i = ph.findIndex((p) => this.hpFrac <= p.hpFrom && this.hpFrac > p.hpTo);
     if (i < 0) i = ph.length - 1;
-    if (i !== this.phase) {
+    const changed = i !== this.phase, stage = this.g.stage;
+    if (changed) {
       this.phase = i;
       this.g.pres.impact(this.g.data.presentation.systemic.bossPhase.impactFrame);
       this.g.ono('ono_hong', this, 'bossUlt'); this.g.audio?.play('sfx_boss_hurt'); this.g.audio?.play('sfx_boss_roar_low');
       const em = ph[i].enterMove;
       if (em && this.state === 'chase') this.begin(this.def.attacks.find((a) => a.id === em));
-      if (this.g.stage?.id === '3-2') {
-        if (i === ph.length - 1 && i > 0) this.g.stage.beat('boss_fight');
-      } else if (i > 0) this.g.stage?.beat?.('boss_mid');
+      if (stage?.id === '3-2') {
+        if (i === ph.length - 1 && i > 0) stage.beat('boss_fight');
+      } else if (i > 0 && stage?.id !== '5-2') stage?.beat?.('boss_mid');
+    }
+    if (stage?.id === '5-2' && this.def.id === 'beast05') {
+      if (changed && i > 0 && i === ph.length - 1) {
+        this.returnStoryQueued = true;
+        stage.beat(['boss_mid', 'boss_final']);
+      } else if (!this.returnStoryQueued) {
+        // 沿用燭龍既有劇情事件的門檻，只掛對話，不改隊伍編制。
+        const event = ph.flatMap((phase) => phase.events ?? []).find((e) => e.id === 'zhulong_shenting_returns');
+        if (Number.isFinite(event?.at) && this.hpFrac <= event.at) {
+          this.returnStoryQueued = true;
+          stage.beat('boss_mid');
+        }
+      }
     }
   }
 

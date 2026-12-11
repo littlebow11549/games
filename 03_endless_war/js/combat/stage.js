@@ -99,7 +99,8 @@ export class Stage {
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
     this.bossDead = true;
     // 未播過的段落依序補起；雷神塔正常流程此時只餘戰後對話。
-    const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss'] : ['boss_mid', 'boss_awaken'];
+    const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss']
+      : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
       if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
       g.audio?.play('sfx_ui_confirm');

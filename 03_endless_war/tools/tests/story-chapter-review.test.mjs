@@ -1,10 +1,11 @@
 import './register.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { STORY_BEATS, STORY_CHAPTER_REVIEW } from '../../js/ui/story.js';
 import { STAGES } from '../../js/core/data.js';
 const { Stage } = await import('../../js/combat/stage.js');
+const { Foe } = await import('../../js/combat/foes.js');
 
 test('chapter review covers exactly the first 18 approved CGs and leaves stage progression alone', () => {
   const ids = Object.values(STORY_CHAPTER_REVIEW).flat();
@@ -94,4 +95,27 @@ test('a beat queued behind a cutscene cannot fire after the player changes stage
   const waiting=Stage.prototype.beat.call(stage,'boss_end',()=>assert.fail('old stage hint ran'));
   resolve();
   assert.equal(await waiting,false);
+});
+
+test('5-2 reads the existing return threshold and saves the handoff for the final phase', () => {
+  const def = JSON.parse(readFileSync(new URL('../../data/combat/bosses.json', import.meta.url))).bosses.find(b => b.id === 'beast05');
+  const events = [];
+  const f = {def, phase:0, hpFrac:0.60, state:'hurt', g:{stage:{id:'5-2',beat(keys){events.push(keys);}},pres:{impact(){}},ono(){},data:{presentation:{systemic:{bossPhase:{}}}}}};
+  Foe.prototype.updatePhase.call(f);
+  assert.deepEqual(events, []);
+  f.hpFrac = 0.50; Foe.prototype.updatePhase.call(f); Foe.prototype.updatePhase.call(f);
+  assert.deepEqual(events, ['boss_mid']);
+  f.hpFrac = 0.30; Foe.prototype.updatePhase.call(f); Foe.prototype.updatePhase.call(f);
+  assert.deepEqual(events, ['boss_mid', ['boss_mid','boss_final']]);
+  assert.deepEqual(STORY_BEATS['5-2'], {boss_mid:['cg16'],boss_final:['cg17']});
+});
+
+test('5-2 direct defeat keeps both story beats ahead of the existing resolution', () => {
+  const seen=[];
+  const st={id:'5-2',awakenFoe:{def:{},x:0,z:0,mesh:{}},pending:[],g:{hud:{holdPrompt(){}},scene:{remove(){}},fx:{disc(){},ring(){}}},
+    beat(keys,cb){seen.push(keys);this.after=cb;},complete(){seen.push('result');}};
+  Stage.prototype.awaken.call(st);
+  assert.deepEqual(seen,[['boss_mid','boss_final','boss_awaken']]);
+  assert.equal(st.pending.length,0);st.after();st.pending[0].fn();
+  assert.deepEqual(seen,[['boss_mid','boss_final','boss_awaken'],'result']);
 });

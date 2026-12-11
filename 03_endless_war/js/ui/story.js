@@ -15,7 +15,7 @@ export const STORY_BEATS = {
   '3-2': { boss_fight: ['cg10'], boss_end: ['cg11'], after_boss: ['cg12'] },
   '4-2': { boss_awaken: ['cg14'] },
   '5-1': { stage_mid: ['cg15'] },
-  '5-2': { boss_mid: ['cg16', 'cg17'] },
+  '5-2': { boss_mid: ['cg16'], boss_final: ['cg17'] },
 };
 // Dev-only, normal chapters. No hidden-chapter entry and no unlock writes.
 export const STORY_CHAPTER_REVIEW = {
@@ -24,7 +24,7 @@ export const STORY_CHAPTER_REVIEW = {
   '3-1': STORY_BEATS['3-1'].stage_mid,
   '3-2': ['boss_fight', 'boss_end', 'after_boss'].flatMap((beat) => STORY_BEATS['3-2'][beat]),
   '4-1': STORY_FLOW['4-1'], '4-2': STORY_BEATS['4-2'].boss_awaken,
-  '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': STORY_BEATS['5-2'].boss_mid,
+  '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': Object.values(STORY_BEATS['5-2']).flat(),
   'ending': ['cg18'],
 };
 const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
