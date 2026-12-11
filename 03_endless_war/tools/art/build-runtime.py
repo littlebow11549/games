@@ -34,19 +34,37 @@ for h in ['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']:
 for n in 'common_back common_close dialog_skip common_slider_knob common_slider_track hud_action_normal hud_action_pressed hud_action_disabled hud_action_cooldown common_toggle_on common_toggle_off hud_hp_meter_fill hud_resonance_meter_frame hud_resonance_meter_fill'.split():
     items.append((f'ui_{n}', 'ui', f'ui/endless_war_ui_{n}_v1.png', f'ui/ui_{n}.png', None))
 
+# 標題、劇情卡、載入、決戰背景、頭像（尺寸＝顯示寬×2；WebP）。opts：q＝品質、box＝裁切（頭像：中心 x,y 與邊長）
+AVATAR_BOX = {'weiyan': (450, 330, 540), 'shenting': (450, 370, 540), 'baizhi': (497, 400, 620), 'yueli': (440, 370, 600), 'hailan': (540, 500, 560)}
+items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 640, {'q': 88}))
+items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v3.png', 'bg/bg_title.webp', 780, {'q': 70}))
+items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
+items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
+items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))
+items.append(('bg_kaiju', 'bg', 'concept/endless_war_kaiju01_city.png', 'bg/bg_kaiju.webp', 1440, {'q': 66}))
+for h, b in AVATAR_BOX.items():
+    items.append((f'avatar_{h}', 'avatar', f'cinematics/endless_war_portrait_{h}_neutral.png', f'portraits/avatar_{h}.webp', 128, {'q': 88, 'box': b}))
+
 def is_mask(i): return i.endswith('_mask')
 
 cat, tb, ta = [], 0, 0
-for (iid, kind, src, dst, size) in items:
+for (iid, kind, src, dst, size, *rest) in items:
+    o = rest[0] if rest else {}
     sp, dp = os.path.join(SRC, src), os.path.join(RT, dst)
     if not os.path.exists(sp): print('MISSING', sp); sys.exit(1)
     os.makedirs(os.path.dirname(dp), exist_ok=True)
     im = Image.open(sp).convert('RGBA')
-    if size:  # 長邊（立繪為高）縮到 size
+    if kind == 'avatar':
+        cx, cy, e = o['box']; im = im.crop((cx - e // 2, cy - e // 2, cx + e // 2, cy + e // 2)).resize((size, size), Image.LANCZOS)
+    elif kind == 'logo':
+        im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()); im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
+    elif kind == 'bg':
+        im = im.convert('RGB'); im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
+    elif size:  # 長邊（立繪為高）縮到 size
         if kind == 'portrait': w, h = round(im.width * size / im.height), size
         else: w = h = size
         im = im.resize((w, h), Image.LANCZOS)
-    if dst.endswith('.webp'): im.save(dp, 'WEBP', quality=86, method=6, alpha_quality=100)
+    if dst.endswith('.webp'): im.save(dp, 'WEBP', quality=o.get('q', 86), method=6, alpha_quality=100)
     elif is_mask(iid): Image.merge('LA', (Image.new('L', im.size, 255), im.getchannel('A'))).save(dp, optimize=True)
     elif kind == 'icon': im.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(dp, optimize=True)  # 128px 圖示：256 色調色盤（含 alpha），肉眼無差
     else: im.save(dp, optimize=True)

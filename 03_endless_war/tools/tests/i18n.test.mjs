@@ -58,7 +58,7 @@ test('t()：代入變數、缺 key 回傳 key、字典沒有空字串', () => {
   assert.equal(t('toast.wave', { n: 2, total: 3 }), '第 2 / 3 波'); assert.equal(t('no.such.key'), 'no.such.key');
   assert.equal(t('hud.meter', { n: 5 }), '共鳴 5');
   for (const [k, v] of Object.entries(dict)) assert.ok(typeof v === 'string' && v.length > 0, k);
-  for (const [k, v] of Object.entries(dict)) for (const m of v.matchAll(/\{(\w+)\}/g)) assert.ok(['n', 'total', 'room', 'name', 'id', 'text', 'cause', 'shards', 'bless', 'who', 'move', 'old'].includes(m[1]), `${k} 的 {${m[1]}} 沒人提供`);
+  for (const [k, v] of Object.entries(dict)) for (const m of v.matchAll(/\{(\w+)\}/g)) assert.ok(['n', 'total', 'room', 'name', 'id', 'text', 'cause', 'shards', 'bless', 'who', 'move', 'old', 'p', 'c'].includes(m[1]), `${k} 的 {${m[1]}} 沒人提供`);
 });
 
 test('applyDom：套用 data-i18n 與 aria', () => {

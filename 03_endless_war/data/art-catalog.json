@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 43220414,
-  "bytesRuntime": 3435875
+  "bytesSource": 69188878,
+  "bytesRuntime": 4476297
  },
  "items": [
   {
@@ -1068,6 +1068,149 @@
    ],
    "bytesSource": 653,
    "bytesRuntime": 576,
+   "status": "現役"
+  },
+  {
+   "id": "ui_logo_title",
+   "kind": "logo",
+   "runtime": "assets/runtime/ui/ui_logo_title.webp",
+   "source": "assets/source/pic/branding/endless_war_logo06_primary.png",
+   "px": [
+    640,
+    487
+   ],
+   "bytesSource": 1843566,
+   "bytesRuntime": 100160,
+   "status": "現役"
+  },
+  {
+   "id": "bg_title",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/bg_title.webp",
+   "source": "assets/source/pic/style/endless_war_style01_main-menu_v3.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2904720,
+   "bytesRuntime": 187714,
+   "status": "現役"
+  },
+  {
+   "id": "cg_cg01",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg01.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg01_prologue-city.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2536099,
+   "bytesRuntime": 168396,
+   "status": "現役"
+  },
+  {
+   "id": "cg_cg02",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg02.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg02_first-mission.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2949369,
+   "bytesRuntime": 221906,
+   "status": "現役"
+  },
+  {
+   "id": "bg_loading",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/bg_loading.webp",
+   "source": "assets/source/pic/branding/endless_war_loading01_weiyan.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2142227,
+   "bytesRuntime": 96914,
+   "status": "現役"
+  },
+  {
+   "id": "bg_kaiju",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/bg_kaiju.webp",
+   "source": "assets/source/pic/concept/endless_war_kaiju01_city.png",
+   "px": [
+    1440,
+    810
+   ],
+   "bytesSource": 2987254,
+   "bytesRuntime": 212826,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_weiyan",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_weiyan.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 1832371,
+   "bytesRuntime": 8596,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_shenting",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_shenting.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_shenting_neutral.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 1936865,
+   "bytesRuntime": 9540,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_baizhi",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_baizhi.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_baizhi_neutral.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 2307561,
+   "bytesRuntime": 11120,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_yueli",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_yueli.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_yueli_neutral.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 2403591,
+   "bytesRuntime": 12826,
+   "status": "現役"
+  },
+  {
+   "id": "avatar_hailan",
+   "kind": "avatar",
+   "runtime": "assets/runtime/portraits/avatar_hailan.webp",
+   "source": "assets/source/pic/cinematics/endless_war_portrait_hailan_neutral.png",
+   "px": [
+    128,
+    128
+   ],
+   "bytesSource": 2124841,
+   "bytesRuntime": 10424,
    "status": "現役"
   }
  ]

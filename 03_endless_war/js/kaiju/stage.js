@@ -91,7 +91,7 @@ export class KaijuBattle {
     const clash = planClash(m); const r = await this.clashPhase(clash);
     this.refresh(); v.say(r.winner === 'p' ? t('dev.kaiju.clash_win') : r.winner === 'c' ? t('dev.kaiju.clash_lose') : t('dev.kaiju.clash_tie'),
       [r.p.charge ? t(r.p.full ? 'dev.kaiju.charge_full' : 'dev.kaiju.charge_part', { n: r.p.charge }) : '', `${r.p.score} : ${r.c.score}`].filter(Boolean).join('   '));
-    v.flame.textContent = ''; await this.wait(1100); v.say('');
+    await this.wait(1100); v.say('');
     if (m.phase === 'choose') await this.attackPhase();
     const evs = endRound(m); this.refresh();
     for (const e of evs) if (e.cutscene && (e.type === 'berserk' || e.type === 'win' || e.type === 'lose')) { if (e.type === 'berserk') v.say(t('dev.kaiju.berserk')); await this.cut(e.cutscene); v.say(''); }
@@ -104,13 +104,26 @@ export class KaijuBattle {
   async clashPhase(clash) {
     const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
     const cHits = cpuClash(m), ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
+    // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
+    const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
     clash.targets.forEach((tg) => {
       const d = tg.px * k * tg.scale, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
-      el.style.width = el.style.height = `${d}px`; el.style.left = `${tg.x * (fr.width - d)}px`; el.style.top = `${tg.y * (fr.height - d)}px`;
+      const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d); let best = null, bd = -1;
+      for (let i = 0; i < 14; i++) {
+        const c = { x: rnd() * W, y: rnd() * H }; let md = 1e9;
+        for (const o of placed) if (o.s < tg.endMs && tg.spawnMs < o.e) md = Math.min(md, Math.hypot(o.x - c.x, o.y - c.y));
+        if (md > bd) { bd = md; best = c; }
+      }
+      placed.push({ x: best.x, y: best.y, s: tg.spawnMs, e: tg.endMs });
+      el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x}px`; el.style.top = `${best.y}px`;
+      if (tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x - d / 2}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y - d / 2}px`); }
       v.targets.appendChild(el); const en = { tg, el, hit: false, done: false, shown: false };
       el.addEventListener('pointerdown', (e) => { e.stopPropagation(); this.hitTarget(en); });
       ents.push(en);
     });
+    v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('dev.kaiju.clashcard'); v.cd.textContent = t('dev.kaiju.lastsec');
+    v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
+    let lastOn = false; let shown = 0; v.tugFill.style.width = '50%';
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0;
     const tick = (c) => {
@@ -121,13 +134,22 @@ export class KaijuBattle {
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
       const pS = ents.filter((x) => x.hit).length - this.cur.fakeHits, cS = cHits.filter((h) => h.atMs <= e && h.judge === 'hit').length;
-      v.sc.textContent = `${pS} : ${cS}`; v.flame.textContent = `\u{1F525} ${cS}`;
+      v.sc.textContent = t('dev.kaiju.score', { p: pS, c: cS }); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
+      const frac = pS + cS ? pS / (pS + cS) : 0.5; v.aura.firstChild.style.setProperty('--o', (0.25 + frac * 0.75).toFixed(2)); v.aura.lastChild.style.setProperty('--o', (0.25 + (1 - frac) * 0.75).toFixed(2));
+      if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
+      while (shown < cS) { shown++; this.cpuMark(); }
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
-    const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
+    v.el.classList.remove('clashing', 'last'); const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     return resolveClash(m, pHits, { cHits, fakeHits });
+  }
+  /** CPU 命中標記：畫在點擊區下層、不可點；減少動態偏好下不畫。 */
+  cpuMark() {
+    if (this.reduce) return; const v = this.v, d = document.createElement('div'); d.className = 'cm';
+    d.style.left = `${8 + Math.random() * 84}%`; d.style.top = `${8 + Math.random() * 84}%`; v.marks.appendChild(d); this.timers.push({ at: this.clock + 400, res: () => d.remove() });
+    this.fx(v.fc, 'cpuhit', 160);
   }
   quake(ents) {
     if (this.reduce) return;

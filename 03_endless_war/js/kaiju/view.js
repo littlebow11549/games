@@ -5,6 +5,9 @@ const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
 #kj .world{position:absolute;inset:0;transition:transform .05s}
+#kj .bgimg{position:absolute;inset:0;background:#12141a var(--kj-bg) center 60%/cover no-repeat}
+#kj .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#000a 60%,#000c)}
+#kj .sky,#kj .mid,#kj .ground{display:none}
 #kj .sky{position:absolute;inset:0 0 38% 0;background:linear-gradient(#2a2238,#5a3a3a 70%,#7a4a3a)}
 #kj .mid{position:absolute;left:0;right:0;bottom:30%;height:30%;background:repeating-linear-gradient(90deg,#2b2630 0 8%,#34303a 8% 13%,#262229 13% 21%)}
 #kj .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#3a2e2a,#241c1a)}
@@ -29,9 +32,17 @@ const CSS = `
 #kj .pips{display:flex;gap:4px;margin-top:4px}#kj .side.r .pips{justify-content:flex-end}
 #kj .pips b{width:18px;height:10px;border-radius:2px;background:#fff2;border:1px solid #fff5}
 #kj .pips b.on{background:#ffd23c;box-shadow:0 0 6px #ffd23c}
-#kj .mid-hud{width:130px;text-align:center}
+#kj .mid-hud{width:210px;text-align:center}
 #kj .mid-hud .rd{font-size:13px}#kj .mid-hud .sc{font-size:20px;font-weight:800}
-#kj .flame{position:absolute;right:3%;top:30%;font-size:22px;font-weight:800;color:#ff9a3c;text-shadow:0 0 10px #f50}
+#kj .tug{position:relative;width:200px;height:16px;margin:3px auto 0;border:1px solid #fff8;border-radius:8px;overflow:hidden;background:#d24a4a}
+#kj .tug i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#3a8ee6;transition:width .15s}
+#kj .tug b.sc{font-size:11px;font-weight:700;position:absolute;inset:0;font-size:11px;line-height:14px;text-align:center;text-shadow:0 1px 2px #000}
+#kj.rm .tug i{transition:none}
+#kj .marks{position:absolute;left:0;right:0;top:58px;bottom:8px;pointer-events:none}
+#kj .cm{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border:4px solid #e33;border-radius:50%;opacity:.5;animation:kjrip .4s ease-out forwards}
+#kj .cm:before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(115deg,transparent 0 11px,#e33 11px 16px);clip-path:circle(50%)}
+@keyframes kjrip{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.15);opacity:0}}
+#kj .fighter.cpuhit{filter:sepia(1) saturate(7) hue-rotate(-35deg) brightness(1.3)}
 #kj .banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:28px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 #kj .banner small{display:block;font-size:14px;font-weight:600;opacity:.85}
 #kj .field{position:absolute;left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);top:58px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);pointer-events:none}
@@ -46,6 +57,28 @@ const CSS = `
 @keyframes kjpop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes kjburst{0%{transform:scale(1);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes kjfade{0%{opacity:.8}100%{opacity:0}}
+#kj.clashing .bgimg:after{background:linear-gradient(#000c,#000d 60%,#000e)}
+#kj .aura{position:absolute;inset:0;pointer-events:none;opacity:0}
+#kj.clashing .aura{opacity:1;animation:kjpulse 1.1s ease-in-out infinite}
+#kj.clashing.last .aura{animation-duration:.3s}
+#kj.rm .aura{animation:none}
+#kj .aura i{position:absolute;top:0;bottom:0;width:22%;opacity:var(--o,.5)}
+#kj .aura .al{left:0;background:linear-gradient(90deg,#3a8ee6,transparent)}
+#kj .aura .ar{right:0;background:linear-gradient(270deg,#e23a3a,transparent)}
+@keyframes kjpulse{50%{opacity:.55}}
+#kj .rush{position:absolute;inset:0;pointer-events:none;display:none;align-items:center;justify-content:center}
+#kj .rush.on{display:flex}
+#kj .rush u{position:absolute;top:44%;height:22%;width:42%;border-radius:40px;animation:kjl .3s ease-in both}
+#kj .rush .rl{left:0;background:linear-gradient(90deg,#0000,#5ab0ff);--dx:60%}
+#kj .rush .rr{right:0;background:linear-gradient(270deg,#0000,#ff5a5a);--dx:-60%}
+#kj.rm .rush u{animation:none}
+@keyframes kjl{0%{transform:translateX(calc(var(--dx)*-1.6));opacity:0}100%{transform:none;opacity:1}}
+#kj .rush span{position:relative;font-size:34px;font-weight:900;letter-spacing:4px;text-shadow:0 0 12px #fc0,0 2px 6px #000;color:#ffe08a}
+#kj .cd{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ff6a4a;text-shadow:0 2px 6px #000;display:none;pointer-events:none}
+#kj.last .cd{display:block}
+#kj .tg.out.on{animation:kjout .28s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes kjout{0%{transform:translate(var(--ox),var(--oy)) scale(.15);opacity:0}100%{transform:none;opacity:1}}
+#kj.rm .tg.on,#kj.rm .tg.out.on{animation:none}
 #kj.dim .sky{filter:brightness(.55)}
 #kj .acts{position:absolute;left:0;right:0;bottom:6%;display:flex;justify-content:center;gap:14px}
 #kj .acts button,#kj .ctl button{min-width:120px;min-height:56px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:12px}
@@ -73,19 +106,19 @@ export function buildView(root = document.body) {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
-  el.innerHTML = `<div class="world"><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div></div><div class="field"><div class="targets"></div></div>
-  <div class="flame"></div>
+  el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
-  <div class="mid-hud"><div class="rd"></div><div class="sc"></div></div>
+  <div class="mid-hud"><div class="rd"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
-  <div class="banner"></div><div class="tell"></div><div class="arrow"></div>
+  <div class="rush"><u class="rl"></u><u class="rr"></u><span></span></div><div class="cd"></div><div class="banner"></div><div class="tell"></div><div class="arrow"></div>
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
   <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"></div>`;
+  el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   root.appendChild(el);
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n); };
-  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), flame: q('.flame'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc') };
   q('.rot').textContent = t('dev.kaiju.rotate'); q('.hint').textContent = t('dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);

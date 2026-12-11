@@ -18,24 +18,27 @@
    "damage": 28
   },
   "clash": {
-   "durationMs": 4500,
-   "targetsMin": 10,
-   "targetsMax": 14,
+   "durationMs": 5000,
+   "targetsMin": 22,
+   "targetsMax": 26,
    "sizes": {
     "L": {
-     "px": 96,
-     "lifeMin": 1000,
-     "lifeMax": 1300
+     "px": 170,
+     "weight": 5,
+     "lifeMin": 1500,
+     "lifeMax": 2000
     },
     "M": {
-     "px": 68,
-     "lifeMin": 800,
-     "lifeMax": 1100
+     "px": 135,
+     "weight": 3,
+     "lifeMin": 1300,
+     "lifeMax": 1700
     },
     "S": {
-     "px": 44,
-     "lifeMin": 700,
-     "lifeMax": 900
+     "px": 110,
+     "weight": 2,
+     "lifeMin": 1100,
+     "lifeMax": 1500
     }
    },
    "basePxWidth": 844,
@@ -79,7 +82,13 @@
    "defendBig": 0.3,
    "bigChanceHighEnergy": 0.7,
    "highEnergy": 4,
-   "waitChance": 0.3
+   "waitChance": 0.3,
+   "adapt": {
+    "start": 0.8,
+    "weight": 0.5,
+    "max": 0.97,
+    "note": "中央 2026-12-11 決定（使用者授權取捨）：CPU 命中率＝玩家近況命中率×各場 pace，cpuHit 改為下限。"
+   }
   },
   "difficultyHitBonus": {
    "easy": -0.1,
@@ -108,6 +117,12 @@
     "id": "shipo",
     "mul": 0.5
    }
+  },
+  "difficultyPaceBonus": {
+   "easy": -0.08,
+   "normal": 0,
+   "hard": 0.04,
+   "nightmare": 0.07
   }
  },
  "kaiju": [
@@ -116,67 +131,73 @@
    "slug": "zhuyan",
    "nameZh": "朱厭",
    "hp": 90,
-   "cpuHit": 0.79,
+   "cpuHit": 0.45,
    "reflectChance": 0.08,
    "interference": "quake",
    "interferenceNote": "震地：每回合 2 次畫面震動，點擊區位移",
-   "bgm": "bgm_b1-zhuyan"
+   "bgm": "bgm_b1-zhuyan",
+   "pace": 0.99
   },
   {
    "id": "xiangliu",
    "slug": "xiangliu",
    "nameZh": "相柳",
    "hp": 100,
-   "cpuHit": 0.81,
+   "cpuHit": 0.5,
    "reflectChance": 0.08,
    "interference": "poison",
    "interferenceNote": "毒霧：霧區遮住部分點擊區並緩慢移動",
-   "bgm": "bgm_b2-xiangliu"
+   "bgm": "bgm_b2-xiangliu",
+   "pace": 1.01
   },
   {
    "id": "kui",
    "slug": "kui",
    "nameZh": "夔",
    "hp": 110,
-   "cpuHit": 0.83,
+   "cpuHit": 0.55,
    "reflectChance": 0.08,
    "interference": "thunder",
    "interferenceNote": "雷鼓：節奏忽快忽慢，收縮速度改變",
-   "bgm": "bgm_b3-kui"
+   "bgm": "bgm_b3-kui",
+   "pace": 1.03
   },
   {
    "id": "paoxiao",
    "slug": "paoxiao",
    "nameZh": "狍鴞",
    "hp": 120,
-   "cpuHit": 0.85,
+   "cpuHit": 0.6,
    "reflectChance": 0.08,
    "interference": "devour",
    "interferenceNote": "吞噬：混入 2 個假點擊區，點到扣 1 分",
    "fakeTargets": 2,
-   "bgm": "bgm_b4-paoxiao"
+   "bgm": "bgm_b4-paoxiao",
+   "pace": 1.05
   },
   {
    "id": "zhulong",
    "slug": "zhulong",
    "nameZh": "燭龍",
    "hp": 130,
-   "cpuHit": 0.87,
+   "cpuHit": 0.65,
    "reflectChance": 0.12,
    "interference": "daynight",
    "interferenceNote": "晝夜：明暗交替，暗時只剩點擊區外框",
-   "bgm": "bgm_b5-zhulong"
+   "bgm": "bgm_b5-zhulong",
+   "pace": 1.07
   },
   {
    "id": "dijiang",
    "slug": "dijiang",
    "nameZh": "藏鏡者（帝江）",
    "hp": 150,
-   "cpuHit": 0.89,
+   "cpuHit": 0.7,
    "reflectChance": 0.12,
    "interference": "mirror",
    "interferenceNote": "鏡像：點擊區左右鏡像出現，順序倒反",
-   "bgm": "bgm_b6-dijiang"
+   "bgm": "bgm_b6-dijiang",
+   "pace": 1.09
   }
  ],
  "interferenceParams": {
@@ -225,6 +246,17 @@
    "spec": 1.0,
    "value": 1.0,
    "why": "使用者指定維持全中；獨立 75% 命中下全中率僅約 3%，達不到 20～30%，需靠 ≥70% 的部分充能或調整"
+  },
+  "playtest-2026-12-11": {
+   "note": "使用者試玩：點擊區不夠多、不夠大、很難贏 CPU。targets 10–14→18–24；尺寸 96/68/44→150/115/85；存在時間各 +0.2～0.3s；cpuHit 下調。 再依使用者「點擊區應充滿整個畫面、營造刺激感」：targets 18–24→28–34，存在時間再拉長，使畫面同時約 10 個以上。 再依使用者「大的要明顯變多、小的太小」：尺寸 170/135/110，出現比例 大5：中3：小2。 再依使用者「完美充能要有可能達到，只是不容易」：每回合 22–26 個、對拼 5 秒（每秒約 5 次點擊，畫面同時約 8 個）。",
+   "cpuHitBefore": [
+    0.79,
+    0.81,
+    0.83,
+    0.85,
+    0.87,
+    0.89
+   ]
   }
  }
 }

@@ -216,7 +216,7 @@ function serve() {
     await page.goto(`${base}/index.html`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
-    await page.click('[data-stage="1-1"]'); await page.waitForTimeout(500);
+    await page.click('[data-stage="1-1"]'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
     const brief = await page.evaluate(() => !document.querySelector('#overlay').hidden);
     await page.click('.ov-actions button'); await page.waitForTimeout(1500);
     const after = await page.evaluate(() => document.querySelector('#overlay').hidden);

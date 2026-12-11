@@ -23,6 +23,7 @@ export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed 
     p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
   };
   m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
+  m.pRate = sh.cpu.adapt?.start ?? 0.8;
   return m;
 }
 
@@ -41,8 +42,10 @@ export function planClash(m) {
   const dur = c.durationMs + m.mods.extraMs, lifeMul = m.p.widen ? m.sh.combo.widenLifeMul : 1;
   const kinds = Object.keys(c.sizes);
   const spot = () => { for (;;) { const x = rng(), y = rng(); if (!(x < c.avoid.x && y > c.avoid.y)) return [+x.toFixed(3), +y.toFixed(3)]; } };
+  const wsum = kinds.reduce((a, k) => a + (c.sizes[k].weight ?? 1), 0);
+  const pickSize = () => { let r = rng() * wsum; for (const k of kinds) { r -= c.sizes[k].weight ?? 1; if (r < 0) return k; } return kinds[kinds.length - 1]; };
   const make = (i, fake) => {
-    const size = kinds[rng.int(0, kinds.length - 1)], sz = c.sizes[size], life = Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
+    const size = pickSize(), sz = c.sizes[size], life = Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
     const spawnMs = Math.round(fake ? rng() * (dur - life) : ((dur - 1300) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
     const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
     return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
@@ -58,9 +61,16 @@ export function planClash(m) {
 }
 
 /** CPU 對拼：逐個點擊區依命中率擲骰，回傳 { hits:[{i,judge,atMs}], ... }，供呈現層即時增長。 */
+/** CPU 命中率跟著玩家近幾回合的命中率走（乘上各場 pace），m.cpuHit 為下限；讓各種程度的玩家都處在勢均力敵、略吃力的拉鋸。 */
+export function cpuRate(m) {
+  const a = m.sh.cpu.adapt; if (!a) return m.cpuHit;
+  const pace = (m.k.pace ?? 1) + (m.sh.difficultyPaceBonus?.[m.difficulty] ?? 0);
+  return Math.max(m.cpuHit, Math.min(a.max, m.pRate * pace));
+}
+
 export function cpuClash(m) {
-  const sh = m.sh, rng = m.rng, hits = [];
-  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: Math.round(t.spawnMs + (t.endMs - t.spawnMs) * (0.2 + rng() * 0.6)), judge: rng() < m.cpuHit ? 'hit' : 'miss' });
+  const sh = m.sh, rng = m.rng, hits = [], rate = cpuRate(m);
+  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: Math.round(t.spawnMs + (t.endMs - t.spawnMs) * (0.2 + rng() * 0.6)), judge: rng() < rate ? 'hit' : 'miss' });
   return hits;
 }
 
@@ -94,6 +104,7 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   need(m, 'clash');
   const ch = cHits ?? cpuClash(m);
   const p = tally(m, pHits, 'p', fakeHits), c = tally(m, ch, 'c');
+  if (m.sh.cpu.adapt) m.pRate = m.pRate * (1 - m.sh.cpu.adapt.weight) + p.ratio * m.sh.cpu.adapt.weight;
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   const winner = p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);

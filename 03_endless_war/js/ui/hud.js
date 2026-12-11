@@ -1,5 +1,6 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
 import { t } from '../core/i18n.js';
+const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
 const iconUrl = (id) => `assets/runtime/icons/${id}.png?v=${globalThis.EW?.VERSION ?? '0'}`;
 /** 圖示只在用途 ID 改變時才換 src（隊員切換、合力技可用時）；ID 對應 assets/runtime/icons/<id>.png。 */
@@ -14,7 +15,7 @@ export class Hud {
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
     setIcon(this.ico.dodge, 'icon_skill_dodge'); setIcon(this.ico.swap, 'icon_skill_switch');
     this.bossFoe = null; this.toastT = 0; this.bannerT = 0; this.hold = false;
-    g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); $(el, '.pm-badge').textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
+    g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
 
   toast(text) { this.el.toast.textContent = text; this.el.toast.classList.add('on'); this.toastT = 1.8; }

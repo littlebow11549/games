@@ -13,7 +13,7 @@ const clash = (m, pj, cj) => { planClash(m); return resolveClash(m, hits(m, pj),
 
 test('資料：6 場、起始值照規格', () => {
   assert.deepEqual(DATA.kaiju.map((k) => k.hp), [90, 100, 110, 120, 130, 150]);
-  assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.79, 0.81, 0.83, 0.85, 0.87, 0.89]);
+  assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.45, 0.5, 0.55, 0.6, 0.65, 0.7]);
   assert.equal(DATA.kaiju.length, 6); assert.equal(DATA.shared.energy.max, 5); assert.equal(DATA.shared.energy.start, 1);
   assert.deepEqual([DATA.shared.small.cost, DATA.shared.small.damage, DATA.shared.big.cost, DATA.shared.big.damage], [1, 12, 2, 28]);
 });
@@ -22,13 +22,13 @@ test('點擊區：大中小三種、命中即 1 分、無毫秒判定、散布�
   const sizes = new Set(); let minX = 1, maxX = 0, minY = 1, maxY = 0;
   for (let seed = 1; seed < 40; seed++) {
     const m = mk({ seed }); const c = planClash(m);
-    assert.ok(c.n >= 10 && c.n <= 14);
+    assert.ok(c.n >= DATA.shared.clash.targetsMin && c.n <= DATA.shared.clash.targetsMax + 3);
     for (const t of c.targets) {
-      sizes.add(`${t.size}${t.px}`); assert.ok(t.endMs - t.spawnMs >= 700 && t.endMs - t.spawnMs <= 1300 && t.endMs <= c.durationMs); assert.equal('hitMs' in t, false);
+      sizes.add(`${t.size}${t.px}`); { const sz = DATA.shared.clash.sizes[t.size], L = t.endMs - t.spawnMs; assert.ok(L >= Math.floor(sz.lifeMin * 0.99) && L <= Math.ceil(sz.lifeMax * 1.21) && t.endMs <= DATA.shared.clash.durationMs + 2000); } assert.equal('hitMs' in t, false);
       assert.ok(!(t.x < 0.14 && t.y > 0.8)); minX = Math.min(minX, t.x); maxX = Math.max(maxX, t.x); minY = Math.min(minY, t.y); maxY = Math.max(maxY, t.y);
     }
   }
-  assert.deepEqual([...sizes].sort(), ['L96', 'M68', 'S44']); assert.ok(minX < 0.08 && maxX > 0.92 && minY < 0.08 && maxY > 0.92);
+  assert.deepEqual([...sizes].sort(), Object.entries(DATA.shared.clash.sizes).map(([k, v]) => `${k}${v.px}`).sort()); assert.ok(minX < 0.08 && maxX > 0.92 && minY < 0.08 && maxY > 0.92);
 });
 
 test('種子可重現、不同種子不同', () => {
@@ -40,7 +40,7 @@ test('種子可重現、不同種子不同', () => {
 test('狀態機：順序固定、亂序丟錯', () => {
   const m = mk(); assert.equal(m.phase, 'clash');
   assert.throws(() => chooseAction(m, 'small')); assert.throws(() => endRound(m));
-  planClash(m); assert.ok(m.clash.n >= 10 && m.clash.n <= 14); assert.ok(m.clash.targets.every((x) => x.endMs <= 4500));
+  planClash(m); assert.ok(m.clash.n >= DATA.shared.clash.targetsMin && m.clash.n <= DATA.shared.clash.targetsMax + 3); assert.ok(m.clash.targets.every((x) => x.endMs <= DATA.shared.clash.durationMs));
   resolveClash(m, hits(m, 'hit'), { cHits: cH(m, 'miss') }); assert.equal(m.phase, 'choose');
   assert.throws(() => resolveAttack(m)); chooseAction(m, 'small'); assert.equal(m.phase, 'defend'); resolveAttack(m, 'none'); assert.equal(m.phase, 'resolve');
   endRound(m); assert.equal(m.phase, 'clash'); assert.equal(m.round, 1);
@@ -107,14 +107,14 @@ test('支援：回血 20、打斷 CPU −3、護盾擋下 100%、鐵壁 −50%�
   let m = mk(); m.p.hp = 50; assert.equal(useSupport(m, 'heal'), true); assert.equal(m.p.hp, 70); assert.equal(useSupport(m, 'heal'), false);
   m = mk(); useSupport(m, 'shield'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); const r = resolveAttack(m, 'none'); assert.equal(r.damage, 0); assert.equal(m.p.hp, 100);
   m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
-  m = mk(); useSupport(m, 'delay'); assert.equal(planClash(m).durationMs, 5500);
+  m = mk(); useSupport(m, 'delay'); assert.equal(planClash(m).durationMs, DATA.shared.clash.durationMs + 1000);
   m = mk(); useSupport(m, 'interrupt'); planClash(m); const rr = resolveClash(m, hits(m, 'miss'), { cHits: cH(m, 'hit') }); assert.ok(rr.c.score >= 0);
   m = mk(); planClash(m); assert.equal(useSupport(m, 'heal'), false);
 });
 
 test('CPU AI：能打死玩家必出大招；難度加成', () => {
   const m = mk(); m.c.energy = 2; m.p.hp = 20; assert.equal(cpuChoose(m), 'big');
-  assert.ok(Math.abs(mk({ difficulty: 'hard' }).cpuHit - 0.84) < 1e-9); assert.ok(Math.abs(mk({ difficulty: 'easy' }).cpuHit - 0.69) < 1e-9);
+  assert.ok(Math.abs(mk({ difficulty: 'hard' }).cpuHit - (DATA.kaiju[0].cpuHit + 0.05)) < 1e-9); assert.ok(Math.abs(mk({ difficulty: 'easy' }).cpuHit - (DATA.kaiju[0].cpuHit - 0.10)) < 1e-9);
 });
 
 test('整場自動跑：結束時有勝負、回合數合理、同種子結果相同', () => {

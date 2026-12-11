@@ -17,6 +17,7 @@ export function installDev(g) {
     skipDialog: () => { g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
     kaiju: async (n = 1, opts) => { const { startKaiju } = await import('../kaiju/index.js'); const b = await startKaiju(g, n, opts); return b.snapshot(); },
     kaijuState: async () => (await import('../kaiju/index.js')).currentKaiju()?.snapshot() ?? null,
+    story: (id = '1-1') => { import('../ui/story.js').then((m) => m.playStory(document.body, m.STORY_FLOW[id], { reduce: g.reduceMotion })); return true; },
     state: () => ({
       phase: g.phase, stage: g.stage?.id ?? null, room: g.stage?.current?.id ?? null, sealed: g.stage?.sealed ?? null, keys: [...(g.stage?.keys ?? [])],
       enemies: g.foes.filter((f) => !f.dead).length, boss: g.stage?.boss ? { id: g.stage.boss.id, hp: Math.round(g.stage.boss.hp), dead: g.stage.boss.dead } : null,

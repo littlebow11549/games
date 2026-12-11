@@ -8,6 +8,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { playStory, showLoading, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', autostart: q.get('stage') };
@@ -29,6 +30,19 @@ async function boot() {
   setInterval(() => { const b = gate.sync(); input.enabled = !b; }, 250);
   addEventListener('resize', () => gate.sync());
 
+  const root = document.body, V = encodeURIComponent(version);
+  $('#menu').style.setProperty('--menu-bg', `url(${new URL(`assets/runtime/bg/bg_title.webp?v=${V}`, location.href).href})`);
+  $('#menu .logo').src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
+  let entering = false;
+  // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
+  const enterStage = async (id) => {
+    if (entering) return; entering = true;
+    try {
+      if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
+      await showLoading(root, () => game.startStage(id), { minMs: game.reduceMotion ? 300 : 700 });
+    } finally { entering = false; }
+  };
+  game.enterStage = enterStage;
   const buildMenu = () => {
     const box = $('#stage-list'); box.innerHTML = '';
     for (const id of STAGES) {
@@ -36,7 +50,7 @@ async function boot() {
       const ok = save.isUnlocked(id, STAGES);
       b.dataset.stage = id; b.disabled = !ok;
       b.innerHTML = `<b>${id}</b><span>${lv.title}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => game.startStage(id));
+      b.addEventListener('click', () => enterStage(id));
       box.appendChild(b);
     }
     const st = $('#settings'); st.innerHTML = ''; st.appendChild(buildSettings(game));
