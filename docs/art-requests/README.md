@@ -74,7 +74,7 @@
 | AR-047 | 無盡之戰 | 遊戲配樂封面 32 張（3 首新作沿用原封面）（Suno 上傳用，對應 AR-045） | 待製作 | [需求](2026-12-11_endless-war_music-covers.md) | `03_endless_war/assets/source/pic/reference/music-covers/` |
 | AR-048 | 無盡之戰 | 切片 1-1、1-2 音效 54 條 | **54／54 項原檔已交付待音訊部檢查**，尚未全數接入 | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
 | AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | 待製作（使用者） | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
-| AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **1-2 已交付待驗收**；其餘八張待定案後量產 | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
+| AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
