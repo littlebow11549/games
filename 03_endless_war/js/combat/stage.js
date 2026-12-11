@@ -1,5 +1,6 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
 import * as THREE from 'three';
+import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
 import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
 import { buildGreybox } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
@@ -34,6 +35,12 @@ export class Stage {
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
 
+  installArt(bundle) {
+    this.art = bundle;
+    mountRoom(this, bundle.stage);
+    if (this.core && !this.core.dead && !this.core.mesh.userData.coreArt) mountCore(this.core, bundle.prop_nestcore);
+  }
+
   get objective() { return OBJECTIVES[this.id](this.keys, this); }
   get activeRoom() { return this.sealed ? this.map.byId[this.sealed] : this.current; }
 
@@ -65,8 +72,13 @@ export class Stage {
   update(dt) {
     const g = this.g, h = g.party.active;
     this.time += dt;
+    this.roomArtMixer?.update(dt);
     for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
-    const r = roomAt(this.map, h.x, h.z);
+    let r = roomAt(this.map, h.x, h.z);
+    if ((this.id === '1-1' || this.id === '1-2') && r?.fight && !this.rooms[r.id].cleared && !this.rooms[r.id].active) {
+      const sealInset = Math.max(h.radius, ...g.party.heroes.map(a => a.radius)) * .5 + .02;
+      if (!inRect(r, h.x, h.z, sealInset)) r = null;
+    }
     if (r !== this.current) {
       this.current = r; if (r) this.enterRoom(r);
       if (this.id === '3-1' && g.storyOn) return;
@@ -188,6 +200,7 @@ export class Stage {
 
   spawnNow(id, x, z) {
     const f = new Foe(this.g, resolveDef(this.g.data, id), x, z);
+    if (id === 'prop_nestcore') mountCore(f, this.art?.prop_nestcore);
     this.g.foes.push(f);
     return f;
   }
@@ -272,6 +285,7 @@ export class Stage {
   }
 
   dispose() {
+    removeRoom(this);
     this.g.scene.remove(this.box.group); this.box.dispose();
     for (const p of this.pickups) { this.g.scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }
     this.pending = [];

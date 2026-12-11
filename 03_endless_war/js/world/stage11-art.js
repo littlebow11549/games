@@ -1,0 +1,156 @@
+// Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
+import * as THREE from 'three';
+import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
+import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
+
+const loader = new GLTFLoader();
+const home = new URL('../../assets/runtime/models/', import.meta.url);
+const loading = new Map();
+const stageAsset = { '1-1':'stage11', '1-2':'stage12' };
+const urlOf = (name) => {
+  const url = new URL(name + '.glb', home);
+  url.search = new URL(import.meta.url).search;
+  return url.href;
+};
+function load(key) {
+  if (!loading.has(key)) loading.set(key, loader.loadAsync(urlOf(key)).catch(e => {
+    loading.delete(key);
+    console.warn('Level art fallback: ' + key, e);
+    return null;
+  }));
+  return loading.get(key);
+}
+export function heroArt(key) {
+  return ['model01', 'model02', 'model03'].includes(key) ? load(key) : Promise.resolve(null);
+}
+export async function levelArt(id) {
+  if (!stageAsset[id]) return {};
+  const [stage, prop_nestcore] = await Promise.all([
+    load(stageAsset[id]), id === '1-1' ? load('prop_nestcore') : null,
+  ]);
+  return { stage, prop_nestcore };
+}
+
+function setMeshFlags(scene, shouldCast) {
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = shouldCast(o);
+    o.receiveShadow = true;
+  });
+}
+
+export function mountRoom(stage, data) {
+  if (!data) return;
+  const scene = data.scene.clone(true);
+  const preserved = new Set(stage.box.locks.values());
+  for (const gate of stage.box.gates) preserved.add(gate);
+  for (const o of stage.box.group.children) if (!preserved.has(o)) o.visible = false;
+  setMeshFlags(scene, o => {
+    if (stage.id !== '1-2') return !/walkable|slab|inlay|water|wall_panel/i.test(o.name);
+    // Cap shadow draw calls on the larger scene: major forms cast, the grid/trim receive.
+    for (let n = o; n && n !== scene; n = n.parent) if (/^AR046__/.test(n.name)) return true;
+    return false;
+  });
+  scene.name = stage.id === '1-2' ? 'Stage12TripoArt' : 'Stage11TripoArt';
+  stage.g.scene.add(scene);
+  if (data.animations.length) {
+    stage.roomArtMixer = new THREE.AnimationMixer(scene);
+    for (const a of data.animations) stage.roomArtMixer.clipAction(a).play();
+  }
+  stage.roomArt = scene;
+}
+export function removeRoom(stage) {
+  if (!stage.roomArt) return;
+  stage.roomArtMixer?.stopAllAction();
+  stage.roomArtMixer?.uncacheRoot(stage.roomArt);
+  stage.roomArt.removeFromParent();
+}
+function keepLocomotionInPlace(clip) {
+  const a = clip.clone();
+  for (const t of a.tracks) {
+    if (!/hips\.position$/i.test(t.name) || t.getValueSize() !== 3) continue;
+    for (let i = 3; i < t.values.length; i += 3) {
+      t.values[i] = t.values[0];
+      t.values[i+2] = t.values[2];
+    }
+  }
+  return a;
+}
+const setPlaceholders = (mesh, show) => mesh.children.forEach(o => {
+  if (o === mesh.userData.body || o.userData.originalNose) o.visible = show;
+});
+export function enableHero(hero, data) {
+  const m = hero.mesh;
+  if (!m.userData.artHero && data) {
+    m.children.filter(x => x !== m.userData.body).forEach(o => { o.userData.originalNose = true; });
+    const model = clone(data.scene);
+    setMeshFlags(model, () => true);
+    model.name = 'Stage11Hero_' + hero.id;
+    m.add(model);
+    const mixer = new THREE.AnimationMixer(model);
+    const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a)]));
+    m.userData.artHero = { model, mixer, clips, current:null, mode:null };
+  }
+  const a = m.userData.artHero;
+  if (a) {
+    a.on = !!data;
+    a.model.visible = a.on;
+    setPlaceholders(m, !a.on);
+    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; }
+  }
+}
+export function tickHero(hero, party, dt) {
+  const a = hero.mesh.userData.artHero;
+  if (!a?.on) return;
+  const mode = party.hurtFlash > 0 ? 'hit_to_body_01' : party.dodge ? 'football_save'
+    : party.cast || party.dash || party.atkLock > 0 ? (hero.id === 'baizhi' ? 'shoot' : 'chop')
+    : Math.hypot(hero.vx, hero.vz) > 0.2 ? 'run' : 'idle';
+  if (mode !== a.mode) {
+    const clip = a.clips.get(mode) ?? a.clips.get('idle');
+    if (!clip) return;
+    const next = a.mixer.clipAction(clip);
+    if (mode === 'idle' || mode === 'run') next.setLoop(THREE.LoopRepeat, Infinity);
+    else { next.setLoop(THREE.LoopOnce, 1); next.clampWhenFinished = true; }
+    next.reset().fadeIn(.10).play();
+    if (a.current && a.current !== next) a.current.fadeOut(.10);
+    a.current = next; a.mode = mode;
+    hero.mesh.userData.artClip = mode;
+  }
+  a.mixer.update(dt);
+}
+
+export function mountCore(foe, data) {
+  if (!data) return;
+  const model = data.scene.clone(true);
+  const bounds = new THREE.Box3().setFromObject(model);
+  const size = bounds.getSize(new THREE.Vector3());
+  // Fit the published silhouette to the existing footprint, never change its hurtbox.
+  const scale = Math.min(1.25, foe.radius * 2 / Math.max(size.x,size.z));
+  const pivot = new THREE.Group();
+  pivot.name = 'Stage11DynamicNestCore';
+  pivot.scale.setScalar(scale);
+  pivot.add(model);
+  const materials = [];
+  model.traverse(o => {
+    if (!o.isMesh) return;
+    o.geometry = o.geometry.clone();
+    o.castShadow = true; o.receiveShadow = true;
+    const copy = m => {
+      const n = m.clone();
+      if (n.emissive) materials.push({ mat:n, glow:n.emissive.clone(), strength:n.emissiveIntensity });
+      return n;
+    };
+    o.material = Array.isArray(o.material) ? o.material.map(copy) : copy(o.material);
+  });
+  for (const o of foe.mesh.children) if (o !== foe.bar) o.visible = false;
+  foe.mesh.add(pivot);
+  foe.mesh.userData.coreArt = materials;
+}
+export function tickCore(foe) {
+  const a = foe.mesh.userData.coreArt;
+  if (!a) return;
+  for (const {mat,glow,strength} of a) {
+    if (foe.flash > 0) { mat.emissive.setHex(0xffffff); mat.emissiveIntensity = Math.max(1.8,strength); }
+    else { mat.emissive.copy(glow); mat.emissiveIntensity = strength; }
+  }
+}

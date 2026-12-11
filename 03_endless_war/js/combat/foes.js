@@ -3,6 +3,7 @@
 import { placeholderMesh } from '../core/assets.js';
 import { hitShape, normalize } from './shapes.js';
 import * as THREE from 'three';
+import { tickCore } from '../world/stage11-art.js';
 import { t } from '../core/i18n.js';
 
 const TIER_COLOR = { fodder: 0x9a7a52, minion: 0x8c6a4a, heavy: 0x7a4b3a, elite: 0x6b3f6b, boss: 0x7a3030, prop: 0xa05a3a };
@@ -316,5 +317,6 @@ export class Foe {
     this.fill.scale.x = hf; this.fill.position.x = -(1 - hf) / 2; this.fill.material.map.repeat.x = hf;
     this.bar.quaternion.copy(this.g.camera.quaternion);
     this.bar.quaternion.premultiply(m.quaternion.clone().invert());
+    tickCore(this);
   }
 }

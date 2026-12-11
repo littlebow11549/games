@@ -1,5 +1,6 @@
 // 遊戲主體：渲染器、主迴圈、時間縮放（命中停頓、字卡暫停、極限閃避慢動作）與各系統的串接。
 import * as THREE from 'three';
+import { levelArt, heroArt, enableHero } from '../world/stage11-art.js';
 import { CameraRig } from './camera.js';
 import { COLORS } from './config.js';
 import { FoeOverlays } from '../ui/foe-overlays.js';
@@ -71,6 +72,16 @@ export class Game {
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
+    const liveStage = this.stage;
+    for (const hero of this.party.heroes) enableHero(hero, null);
+    if (id === '1-1' || id === '1-2') {
+      for (const hero of this.party.heroes) {
+        heroArt(hero.def.model).then(model => {
+          if (this.stage === liveStage) enableHero(hero, model);
+        });
+      }
+      levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });
+    }
     this.closeOpening?.();
     this.root.querySelector('#title').hidden = true;
     this.root.querySelector('#worldmap').hidden = true;
