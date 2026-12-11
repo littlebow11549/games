@@ -71,9 +71,9 @@
 
 使用者追加正式入場流程，並指定熱血、可穿插其他可操作角色與早期伏筆、保密最終首領。點「開始遊戲」播放《焚天之翼》的前奏與第一段主歌。短片自然結束、右上跳過或媒體載入失敗均回到世界地圖，選區後走既有出擊流程。地圖返回標題後再次按開始會重播；作戰簡報返回地圖會直接顯示地圖。
 
-- 遊戲片檔是 `03_endless_war/assets/runtime/video/opening-verse1.mp4`。目前為十二鏡動態分鏡試剪，540 × 960，25 fps，H.264 / AAC，影音兩軌都是 52.80 秒，點開始才載入。保留遊戲音量、靜音、背景暫停與直式播放。
+- 遊戲片檔是 `03_endless_war/assets/runtime/video/opening-verse1.mp4`。目前為十二鏡含兩段情感插鏡的動態分鏡試剪，540 × 960，25 fps，H.264 / AAC，影音兩軌都是 52.80 秒，點開始才載入。保留遊戲音量、靜音、背景暫停與直式播放。
 - 音源是正式 `bgm_op.mp3` 的 0–52.80 秒，剪在「燒得發疼」後、副歌前導「別說這是終點」前，52.36 秒起淡出。以原歌詞與兩次語音辨識分段定位；聽感與即夢版演出待使用者驗收。
-- [即夢提示詞](../../03_endless_war/assets/records/opening_verse1/storyboard.md)、[分鏡總覽](../../03_endless_war/assets/records/opening_verse1/contact-sheet.png)、[短版音軌](../../03_endless_war/assets/records/opening_verse1/opening-verse1.mp3)、[完整製作包](../../03_endless_war/assets/records/opening_verse1/jimeng-kit.zip)。製作包包含十二張對號 PNG、時間碼、每鏡動作與鏡位。製作包留於 Git 下載，Pages 僅發布遊戲片檔。
+- [即夢提示詞](../../03_endless_war/assets/records/opening_verse1/storyboard.md)、[分鏡總覽](../../03_endless_war/assets/records/opening_verse1/contact-sheet.png)、[短版音軌](../../03_endless_war/assets/records/opening_verse1/opening-verse1.mp3)、[完整製作包](../../03_endless_war/assets/records/opening_verse1/jimeng-kit.zip)。製作包包含十二張主鏡及兩張插鏡 PNG、時間碼、每鏡動作與鏡位。製作包留於 Git 下載，Pages 僅發布遊戲片檔。
 - 給即夢製作者：只劇透海瀾水刃、月璃光盾與朱厭的赤掌。收尾按 V5 定案，衛焰在前、沈霆在觀眾左、白芷在觀眾右。使用者製作正式動畫後，以相同片長、獨立聲畫剪輯合成有聲 MP4，替換片檔並提升版本鍵。勿把新的即夢音軌疊在原曲上。
 - 本次應用範圍在標題播放與離開片頭。設定冊正式頁、三人衝刺主選單圖、世界地圖、區域出擊畫面沿用各自定案。發行採正式分支 Pages。
 - 驗證：ffprobe 核對雙軌等長、逐鏡總覽視檢、ZIP 完整性；146 項測試通過，手機直式 Chromium 實跑自然播畢、跳過、重播、取檔失敗及接續選區。選單至戰鬥 smoke 通過、巡檢與巨獸流程無腳本錯誤。iOS 和 Android 實機及最終即夢動畫待驗收。
