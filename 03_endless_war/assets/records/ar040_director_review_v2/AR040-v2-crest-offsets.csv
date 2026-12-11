@@ -1,0 +1,10 @@
+id,native_left,native_top,width,height
+dialog_panel,317,9,94,33
+result_panel,300,0,81,49
+result_failure_panel,300,0,81,49
+fragment_memory_frame,304,0,81,49
+blessing_frame_rare,253,9,94,33
+blessing_frame_legendary,209,0,183,67
+base_party_frame,293,9,94,33
+base_codex_frame,300,0,81,49
+base_music_frame,293,9,94,33

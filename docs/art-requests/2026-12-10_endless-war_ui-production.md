@@ -125,3 +125,9 @@
 4. hud_joystick_base／knob：加粗外圈，加青銅紋樣刻度，不要細圈十字。
 5. 圖示重畫：hailan_atk（清楚的水刃／水波輪廓）、weiyan_featherkick（靴放大＋火羽尾、弧線加粗）、shenting_chain（鎖環或分叉連鎖閃電）、shipo_quake（折線加粗、塊體放大）、divine_bifang（單足加粗）、bond_weiyan_*、bond_yueli_weiyan、baizhi_atk（主符號放大到圈內 60% 以上，88px 基準線寬 ≥6px）。
 6. 補交面板與框的 9-slice 四邊切線 px 紀錄。
+
+## 交付紀錄｜2026-12-11：衛焰「畢方焚天」分層樣張（待複審）
+
+- `cutin_weiyan`：背景 RGB、斜切墨邊 L 灰階遮罩、動態近身出拳角色 RGBA、前景火羽 RGBA 均是 1600×900；另有透明無字共用字卡底框。層次為遠方鐵道與燃燒天空、中景火焰、近景墨線與火羽。
+- [390×844 靜態試排](../../03_endless_war/assets/records/ar040_cutin_weiyan_review/weiyan-phone-390x844.png) · [圖層校驗](../../03_endless_war/assets/records/ar040_cutin_weiyan_review/layers-sha256.csv) · [提交給 Claude 的交接](../handoffs/2026-12-11-endless-war-art-to-claude.md)。
+- 手機圖上的「畢方焚天」只供審核，正式 UI 保持多語文字覆疊。七類後續角色／獸魂分層不視為已做，待本張驗收後依需求單的放行順序處理。現有遊戲畫面未被此提交替換。
