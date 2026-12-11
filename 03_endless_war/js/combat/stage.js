@@ -1,6 +1,6 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
 import * as THREE from 'three';
-import { buildMap, inRect, roomAt } from '../world/dungeon.js';
+import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
 import { buildGreybox } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
 import { COLORS } from '../core/config.js';
@@ -56,7 +56,8 @@ export class Stage {
       if (!gt || !who) continue;
       if (inRect(gt.rect, x, z) && !inRect(gt.rect, who.x, who.z) && inRect(this.map.byId[gt.room], who.x, who.z)) return false;
     }
-    return true;
+    // 只能站在房間或走廊的可走區內（牆＝可走區之外）；之前漏了這一條，角色會穿牆
+    return isWalkable(this.map, x, z, r) && !hitsWall(this.map, x, z, r);
   }
 
   // ---------- 每幀 ----------

@@ -8,6 +8,7 @@ const OUT = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
 const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
 export { SIDE };
 
+const overlaps = (a, b, m = 0) => a.x0 < b.x1 + m && a.x1 > b.x0 - m && a.z0 < b.z1 + m && a.z1 > b.z0 - m;
 const rectOf = (x0, z0, x1, z1) => ({ x0: Math.min(x0, x1), z0: Math.min(z0, z1), x1: Math.max(x0, x1), z1: Math.max(z0, z1) });
 const inRect = (r, x, z, pad = 0) => x >= r.x0 + pad && x <= r.x1 - pad && z >= r.z0 + pad && z <= r.z1 - pad;
 export { inRect };
@@ -31,7 +32,8 @@ function pathRects(points, hw) {
   const out = [];
   for (let i = 0; i < points.length - 1; i++) {
     const p = points[i], q = points[i + 1];
-    out.push(rectOf(p.x - hw, p.z - hw, q.x + hw, q.z + hw));
+    // 先取兩端的最小／最大值再向外加寬；之前直接用 p-hw、q+hw，往負方向的走廊會縮成細條甚至斷開
+    out.push({ x0: Math.min(p.x, q.x) - hw, z0: Math.min(p.z, q.z) - hw, x1: Math.max(p.x, q.x) + hw, z1: Math.max(p.z, q.z) + hw });
   }
   return out;
 }
@@ -76,10 +78,30 @@ export function buildMap(d) {
     const e1 = { x: l.pa.x + oa[0] * corridorOut, z: l.pa.z + oa[1] * corridorOut };
     const e2 = { x: l.pb.x + ob[0] * corridorOut, z: l.pb.z + ob[1] * corridorOut };
     const vert = oa[0] === 0;
-    let mid;
-    if (vert && ob[0] === 0) { const mz = (e1.z + e2.z) / 2; mid = [{ x: e1.x, z: mz }, { x: e2.x, z: mz }]; }
-    else if (!vert && ob[1] === 0) { const mx = (e1.x + e2.x) / 2; mid = [{ x: mx, z: e1.z }, { x: mx, z: e2.z }]; }
-    else mid = [vert ? { x: e1.x, z: e2.z } : { x: e2.x, z: e1.z }];
+    // 轉折點依序嘗試（先中點，再往兩端掃），取第一條不穿過其他房間的路線；都不行才用中點
+    const others = rooms.filter((r) => r.id !== l.a && r.id !== l.b);
+    // 也不能和已鋪好的走廊交叉（交叉口會讓玩家繞過鎖門或單向門）；共用同一房間的走廊不算
+    const placed = links.filter((k) => k.segs.length && ![k.a, k.b].some((id) => id === l.a || id === l.b)).flatMap((k) => k.segs);
+    const clear = (path) => pathRects(path, hw).every((sg) => others.every((r) => !overlaps(sg, r, 0.3)) && placed.every((q) => !overlaps(sg, q, 0.3)));
+    const cands = [];
+    const ts = [0.5]; for (let k = 1; k < 20; k++) ts.push(0.5 - k * 0.025, 0.5 + k * 0.025);
+    if (vert && ob[0] === 0) for (const t of ts) { const mz = e1.z + (e2.z - e1.z) * t; cands.push([{ x: e1.x, z: mz }, { x: e2.x, z: mz }]); }
+    else if (!vert && ob[1] === 0) for (const t of ts) { const mx = e1.x + (e2.x - e1.x) * t; cands.push([{ x: mx, z: e1.z }, { x: mx, z: e2.z }]); }
+    // 直線被房間整個擋住時，從擋路房間的左右（或上下）外側繞過去
+    const sideX = others.flatMap((r) => [r.x0 - hw - 1, r.x1 + hw + 1]), sideZ = others.flatMap((r) => [r.z0 - hw - 1, r.z1 + hw + 1]);
+    if (vert && ob[0] === 0) for (const x of sideX) cands.push([{ x: e1.x, z: e1.z }, { x, z: e1.z }, { x, z: e2.z }, { x: e2.x, z: e2.z }]);
+    else if (!vert && ob[1] === 0) for (const z of sideZ) cands.push([{ x: e1.x, z: e1.z }, { x: e1.x, z }, { x: e2.x, z }, { x: e2.x, z: e2.z }]);
+    else {
+      cands.push([vert ? { x: e1.x, z: e2.z } : { x: e2.x, z: e1.z }]);
+      // L 形走不通時改走兩個轉折的繞道
+      for (const t of [...ts.slice(1), -0.15, 1.15, -0.3, 1.3]) {
+        if (vert) { const mz = e1.z + (e2.z - e1.z) * t; cands.push([{ x: e1.x, z: mz }, { x: e2.x, z: mz }]); }
+        else { const mx = e1.x + (e2.x - e1.x) * t; cands.push([{ x: mx, z: e1.z }, { x: mx, z: e2.z }]); }
+      }
+    }
+    const len = (m) => [e1, ...m, e2].reduce((a, p, i, arr) => a + (i ? Math.abs(p.x - arr[i - 1].x) + Math.abs(p.z - arr[i - 1].z) : 0), 0);
+    const mid = cands.find((m) => m.length <= 2 && clear([l.pa, e1, ...m, e2, l.pb]))
+      ?? cands.filter((m) => clear([l.pa, e1, ...m, e2, l.pb])).sort((p, q) => len(p) - len(q))[0] ?? cands[0];
     l.path = [l.pa, e1, ...mid, e2, l.pb];
     l.segs = pathRects(l.path, hw);
     // 鎖門：擋在 a 端門口；單向門：擋住從 b 端房間走進走廊
@@ -122,6 +144,14 @@ export function buildMap(d) {
 export function isWalkable(map, x, z, r = 0.4) {
   const pts = [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]];
   return pts.every(([dx, dz]) => map.walk.some((s) => inRect(s, x + dx, z + dz)));
+}
+
+/** 圓形（半徑 r）是否碰到任何一段牆（牆是實心的，門口缺口才可通過） */
+export function hitsWall(map, x, z, r = 0.4) {
+  return map.walls.some((w) => {
+    const cx = Math.max(w.x0, Math.min(x, w.x1)), cz = Math.max(w.z0, Math.min(z, w.z1));
+    return (x - cx) ** 2 + (z - cz) ** 2 < r * r;
+  });
 }
 
 export function roomAt(map, x, z) {
