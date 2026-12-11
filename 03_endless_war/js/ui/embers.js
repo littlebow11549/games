@@ -1,6 +1,8 @@
 // 標題畫面氣氛火星。三層：遠處細點（慢、暗、閃爍）、中景火星（亮芯＋漸細軌跡）、近景失焦光斑（大、極淡）。
 // 由下半部升起，受氣流擺動並略向右飄；選單隱藏、分頁在背景或減少動態時停止繪製。
+export const EMBERS_ON = false;
 export function startEmbers(host, { reduce = () => false } = {}) {
+  if (!EMBERS_ON) return () => {}; // 使用者 2026-12-11 要求先移除火光；保留程式以便日後換成美術版
   const cv = document.createElement('canvas'); cv.className = 'embers'; cv.setAttribute('aria-hidden', 'true');
   host.insertBefore(cv, host.firstChild);
   // 圖層順序：背景圖 → 暗部漸層（::before）→ 火星 → 選單內容。簡報面板本身不再自帶底色，暗部改由 ::before 提供。
