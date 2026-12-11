@@ -70,3 +70,17 @@
 依 `data/combat/heroes.json` 使用 ID `weiyan_atk`（火拳連擊）、`weiyan_flamedash`（爆炎衝刺）、`weiyan_featherkick`（焰羽迴踢）、`weiyan_ult`（畢方焚天）。依序以火拳、前衝爆芒、迴轉靴、畢方單足展翼做剪影；共用雲雷紋青銅框及玉色扣，技能主色為橙與象牙白，不以換色區分功能。
 
 [四款總覽](../../03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_overview_v1.png) 底列為 44 CSS px。每款交原生向量渲染 256 px 母圖及 88 px 透明 PNG；無文字，名稱仍由語言檔供應。已驗證尺寸、透明角與小尺寸辨識度；未整合 HUD 或測安全區。此批 4／24 角色技能，剩下五位角色與其他元件仍待做。[檔案與 SHA-256](../../03_endless_war/assets/records/endless_war_ar040_weiyan_icons_v1_sha256.csv)。
+
+### 2026-12-11｜六人技能圖示齊套＋獸魂及共用招式
+
+沿用衛焰第一批已交的青銅雲雷紋框與玉色扣，不覆蓋既有圖。這次新增沈霆、白芷、月璃、海瀾、石破各四款，搭配原衛焰四款，**角色技能圖示合計 24／24**。圖形以 `data/combat/heroes.json` 的實際技能機制為準，名稱留給多語檔。另新增五款獨立獸魂造型圖示、以及神焰・畢方、閃避、切換、五種合力技，共八款共用招式圖示，合力技對應 `data/combat/resonance.json` 的實際 ID。
+
+所有 33 張新圖示均為無字透明 PNG，各附 256 px 原生渲染與 88 px 版。已核對尺寸、透明外角、對照英雄資料與 44 CSS px 的剪影辨別；沒有修改 HUD 程式。總監審稿與實機安全區仍待測。
+
+[五人 20 款與校驗](../../03_endless_war/assets/records/endless_war_ar040_remaining20_icons_v1_sha256.csv) · [五獸魂與八共用招式校驗](../../03_endless_war/assets/records/endless_war_ar040_souls_actions_v1_sha256.csv) · [總覽](../../03_endless_war/assets/source/pic/icons/endless_war_icon_skill_roster_overview_v1.png)
+
+### 2026-12-11｜青銅介面分件
+
+另附 50 個透明 PNG 元件，涵蓋主／次按鈕狀態、開關、滑桿、分頁、返回／關閉、對話框與選項、三種稀有度卡框、局內 HUD、巨獸 HUD、基地、碎片進度與閱讀、結算／失敗**基礎框**。九宮格給左、上、右、下像素，載於 [分件檔與 SHA-256](../../03_endless_war/assets/records/endless_war_ar040_ui_components_v1_sha256.csv)；可縮放 / 可填滿的材質分開。祝福卡框與頭像視窗保留透明，已以 alpha 實測。標籤及實際鍵位仍由程式疊加，不畫進素材。這些是未接入遊戲的分件，不是正式 HUD 已更換。
+
+[介面元件總覽](../../03_endless_war/assets/source/pic/ui/endless_war_ui_components_overview_v1.png)。世界地圖、祝福卡 8 張主圖、小圖、結算評級徽章與 14 張喊招特寫不在本批。

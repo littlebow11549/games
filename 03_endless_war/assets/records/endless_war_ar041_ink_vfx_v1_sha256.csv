@@ -1,0 +1,9 @@
+path,type,width,height,mode,grid,frames,fps,sha256
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_hit_spark_v1.png,漫畫硬邊命中火花,512,512,RGBA,4×2,8,24,cad31b5f572c067824f2f8a1d55b675334f246753be68b3f9f4bd6c75832fcae
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_portrait_v1.png,速度線 portrait,512,1024,RGBA,1,1,0,4c010643f15a335a61e90abff3d1e635aabb87072f097bfa56aef40d482f23e6
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_portrait_v1.png,集中線 portrait,512,1024,RGBA,1,1,0,9025e7357352f3f6d5853be9898cd05c0e57a88c9ae883e93b991d8f76ba8140
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_speed_landscape_v1.png,速度線 landscape,1024,512,RGBA,1,1,0,3eb3a3db7c738d9213ffed573dd42944b8dd71471fe479e49af20e40d376b101
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_focus_landscape_v1.png,集中線 landscape,1024,512,RGBA,1,1,0,c6d7e4baa701a906b499851b87665cb3f278501e23f98de36993b7b31260d670
+03_endless_war/assets/source/pic/fx/endless_war_fx_noise_tile_v1.png,無縫雜訊,512,512,L,1,1,0,fbd18d3a9fc7ba5f3de8c7e6b9acc762492ae55db5c786851f0974405ebe3448
+03_endless_war/assets/source/pic/fx/endless_war_fx_flow_tile_v1.png,無縫流動,512,512,L,1,1,0,23477f442104604a77d678fffdecc7886c16661335ff1b7a1003aaf9506b75a8
+03_endless_war/assets/source/pic/fx/endless_war_fx_manga_impact_mask_v1.png,衝擊格遮罩；單次使用,512,512,RGBA,1,1,0,95f50fd2ab9c737957c8153ed1a627c0804ad2b9ee93b43861104c043096bfd4
