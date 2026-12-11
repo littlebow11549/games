@@ -1,0 +1,214 @@
+// 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
+import * as THREE from 'three';
+import { buildMap, inRect, roomAt } from '../world/dungeon.js';
+import { buildGreybox } from '../world/greybox.js';
+import { resolveDef, Foe } from './foes.js';
+import { COLORS } from '../core/config.js';
+
+const OBJECTIVES = {
+  '1-1': (k, s) => (!k.has('floodlight') ? '前往交通管制塔，恢復車站電源' : !s.bossDead ? '進入車站大廳，擊敗小型巨獸' : '破壞巢核'),
+  '1-2': (k, s) => (!k.has('valve1') ? '前往冷凝廠房，關閉洩壓閥一' : !k.has('valve2') ? '前往壓力槽室，關閉洩壓閥二' : !k.has('card') ? '登上冷卻塔頂，取得封鎖令卡' : '進入反應爐中庭，擊敗朱厭'),
+};
+
+export class Stage {
+  constructor(g, id) {
+    this.g = g; this.id = id;
+    const d = g.levels[id];
+    this.map = buildMap(d);
+    this.box = buildGreybox(this.map);
+    g.scene.add(this.box.group);
+    this.keys = new Set(); this.rooms = {}; this.sealed = null; this.pending = []; this.bossDead = false; this.done = false;
+    this.shards = []; this.blessings = []; this.openLocks = new Set(); this.pickups = [];
+    for (const r of this.map.rooms) this.rooms[r.id] = { cleared: false, active: false, wave: -1, alive: 0, waveSize: 0, t: 0 };
+    this.current = null; this.time = 0;
+    for (const r of this.map.rooms) {
+      if (r.shard) this.addPickup(r, 'shard', 0xffd25a, r.shard.id);
+      if (r.type === 'loot' || r.type === 'vault') this.addPickup(r, 'loot', 0x9ad0ff, 'loot');
+    }
+    const s = this.map.byId[this.map.start];
+    this.startPos = { x: s.cx, z: s.cz + 1 };
+    this.activeLocks = this.map.links.filter((l) => l.lock);
+  }
+
+  get objective() { return OBJECTIVES[this.id](this.keys, this); }
+  get activeRoom() { return this.sealed ? this.map.byId[this.sealed] : this.current; }
+
+  addPickup(room, kind, color, tag) {
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4 }));
+    m.position.set(room.cx, 0.9, room.cz);
+    m.userData.assetId = kind === 'shard' ? 'shard' : 'key_item';
+    this.g.scene.add(m);
+    this.pickups.push({ m, kind, tag, x: room.cx, z: room.cz, got: false });
+  }
+
+  canWalk(x, z, r, who) {
+    if (this.sealed) return inRect(this.map.byId[this.sealed], x, z, r * 0.5);
+    for (const l of this.activeLocks) {
+      if (this.openLocks.has(l.i)) continue;
+      const k = l.lock.rect;
+      if (x > k.x0 - r && x < k.x1 + r && z > k.z0 - r && z < k.z1 + r) return false;
+    }
+    for (const l of this.map.links) {
+      const gt = l.gate;
+      if (!gt || !who) continue;
+      if (inRect(gt.rect, x, z) && !inRect(gt.rect, who.x, who.z) && inRect(this.map.byId[gt.room], who.x, who.z)) return false;
+    }
+    return true;
+  }
+
+  // ---------- 每幀 ----------
+  update(dt) {
+    const g = this.g, h = g.party.active;
+    this.time += dt;
+    for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
+    const r = roomAt(this.map, h.x, h.z);
+    if (r !== this.current) { this.current = r; if (r) this.enterRoom(r); }
+    // 出生預警 -> 實體
+    this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
+    for (const rm of this.map.rooms) { const st = this.rooms[rm.id]; if (st.active) this.updateFight(rm, st, dt); }
+  }
+
+  enterRoom(r) {
+    const g = this.g, st = this.rooms[r.id];
+    g.hud.setRoom(r.name || r.label);
+    g.camRig.setBoss(r.type === 'boss');
+    if (r.type === 'rest' && !st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast('休息站：隊伍回復'); }
+    if (r.fight && !st.cleared && !st.active) this.startFight(r, st);
+  }
+
+  startFight(r, st) {
+    const g = this.g;
+    st.active = true; st.wave = -1; st.t = 0; this.sealed = r.id;
+    g.hud.banner(r.type === 'boss' ? '首領戰' : '遭遇', r.name || r.label);
+    if (r.type === 'boss') {
+      const bossId = r.boss.id === 'minibeast' ? 'miniboss01' : r.boss.id;
+      const b = this.spawnNow(bossId, r.cx, r.z0 + 7); b.room = r.id; this.boss = b;
+      if (this.id === '1-1') { const c = this.spawnNow('prop_nestcore', r.cx, r.cz + 2); c.invuln = true; c.room = r.id; this.core = c; }
+      g.hud.bossBar(b);
+    } else this.nextWave(r, st);
+  }
+
+  updateFight(r, st, dt) {
+    st.t += dt;
+    if (r.type === 'boss') return;
+    const alive = this.g.foes.filter((f) => !f.dead && f.room === r.id).length + this.pending.filter((p) => p.room === r.id).length;
+    const waves = r.fight.waves;
+    if (st.wave < waves.length - 1 && (alive <= st.waveSize * 0.35 || st.t > 12)) this.nextWave(r, st);
+    else if (st.wave >= waves.length - 1 && alive === 0) this.clearRoom(r, st);
+  }
+
+  nextWave(r, st) {
+    const g = this.g;
+    st.wave++; st.t = 0;
+    const list = r.fight.waves[st.wave];
+    st.waveSize = list.reduce((a, e) => a + e.n, 0);
+    if (r.fight.waves.length > 1) g.hud.toast(`第 ${st.wave + 1} / ${r.fight.waves.length} 波`);
+    for (const e of list) for (let i = 0; i < e.n; i++) this.spawnTelegraphed(e.id, r);
+  }
+
+  spawnPoint(r) {
+    const h = this.g.party.active;
+    for (let i = 0; i < 20; i++) {
+      const x = r.x0 + 2 + Math.random() * (r.w - 4), z = r.z0 + 2 + Math.random() * (r.h - 4);
+      if (Math.hypot(x - h.x, z - h.z) >= 6) return { x, z };
+    }
+    return { x: r.cx, z: r.z0 + 2 };
+  }
+
+  spawnTelegraphed(id, r) {
+    const p = this.spawnPoint(r);
+    const tel = this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
+    this.pending.push({ t: 0.45, room: r.id, fn: () => { tel.remove(); if (this.sealed === r.id || this.rooms[r.id].active) { const f = this.spawnNow(id, p.x, p.z); f.room = r.id; } } });
+  }
+
+  spawnNow(id, x, z) {
+    const f = new Foe(this.g, resolveDef(this.g.data, id), x, z);
+    this.g.foes.push(f);
+    return f;
+  }
+
+  /** 召喚技與巢核孵化：在指定點周圍出生 */
+  spawnAround(id, n, x, z, spread = 3) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, d = 1.5 + Math.random() * spread;
+      const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
+      const r = this.sealed ? this.map.byId[this.sealed] : null;
+      const ok = r ? inRect(r, px, pz, 1) : true;
+      const f = this.spawnNow(id, ok ? px : x, ok ? pz : z); f.room = this.sealed;
+    }
+  }
+
+  onFoeDead(f) {
+    const g = this.g, m = g.data.resonance.meter.gain;
+    g.addMeter(f.def.tier === 'elite' ? m.eliteKill : m.kill);
+    if (f === this.boss) { this.bossDead = true; g.hud.bossBar(null); g.pres.impact({ intensity: 0.9, invert: true, hitstop: 0.16 }); g.ono('ono_ka', f, 'bossUlt'); if (this.core) { this.core.invuln = false; g.hud.banner('弱點露出', '破壞巢核！'); g.hud.bossBar(this.core, '異化巢核'); } else this.complete(); }
+    if (f === this.core) { g.ono('ono_ka', f, 'bossUlt'); this.complete(); }
+  }
+
+  clearRoom(r, st) {
+    const g = this.g;
+    st.active = false; st.cleared = true; this.sealed = null;
+    for (const h of g.party.heroes) if (!h.alive) { h.alive = true; h.hp = h.maxHp * g.data.heroes.common.downed.reviveOnRoomClear; }
+    g.hud.toast(`${r.label.replace(/〔.*〕/, '')} 清空`);
+    if (r.grants) this.grant(r.grants);
+    if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
+  }
+
+  grant(key) {
+    const text = { floodlight: '管制塔供電：探照燈點亮，車站入口的藤蔓燒開', valve1: '洩壓閥一已關閉：東側捲門開啟', valve2: '洩壓閥二已關閉：整條街的蒸汽停下', card: '取得封鎖令卡' };
+    this.keys.add(key);
+    for (const l of this.activeLocks) if (l.lock.key === key) { this.openLocks.add(l.i); const m = this.box.locks.get(l.i); if (m) m.visible = false; }
+    this.g.hud.banner('通行解除', text[key] ?? key);
+  }
+
+  offerBlessing(r) {
+    const g = this.g, B = g.data.blessings;
+    const cards = r.bless.pool.map((sid) => {
+      const sp = B.spirits.find((s) => s.id === sid);
+      const b = sp.blessings[Math.floor(Math.random() * sp.blessings.length)];
+      return { spirit: sp.nameZh, ability: sp.abilityZh, id: b.id, slot: b.slot, name: b.nameZh, desc: b.descZh.replace('{v}', b.values.common) };
+    });
+    g.hud.showBlessing(cards, (c) => { this.blessings.push(c.id); g.applyBlessing(c); });
+  }
+
+  collect(p) {
+    const g = this.g;
+    p.got = true; g.scene.remove(p.m);
+    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.hud.banner('世界碎片', `取得 ${p.tag}`); }
+    else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast('補給：回復並增加共鳴值'); }
+  }
+
+  onHeroDown(h) { this.g.hud.toast(`${h.name} 倒下`); }
+  onWipe() { if (this.done) return; this.done = true; this.g.hud.showEnd(false, `死因：${this.g.lastHit ?? '未知'}`); }
+  complete() {
+    if (this.done) return; this.done = true;
+    this.g.save.markClear(this.id);
+    this.g.hud.showEnd(true, `碎片 ${this.shards.length}／1　祝福 ${this.blessings.length}`);
+  }
+
+  dispose() {
+    this.g.scene.remove(this.box.group); this.box.dispose();
+    for (const p of this.pickups) { this.g.scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }
+    this.pending = [];
+  }
+
+  /** 開發用：傳送到指定房間中央（會觸發進房遭遇）。 */
+  teleport(id) {
+    const r = this.map.byId[id]; if (!r || this.sealed) return false;
+    this.g.party.place(r.cx, r.cz + Math.min(3, r.h / 3)); this.g.camRig.snap(r.cx, r.cz); this.current = null; return true;
+  }
+
+  /** 開發用：直接把隊伍送到首領房（並解開所有鑰匙）。 */
+  jumpToBoss() {
+    const g = this.g;
+    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'] }[this.id];
+    for (const k of keys) this.grant(k);
+    const r = this.map.byId[this.map.goal];
+    for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
+    g.foes.length = 0; this.sealed = null;
+    for (const rm of this.map.rooms) if (this.rooms[rm.id].active) { this.rooms[rm.id].active = false; }
+    g.party.place(r.cx, r.z1 - 3);
+    g.camRig.snap(r.cx, r.z1 - 3);
+    this.current = null;
+  }
+}

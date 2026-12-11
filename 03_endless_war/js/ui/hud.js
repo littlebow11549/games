@@ -1,100 +1,63 @@
-// DOM HUD：只在數值改變時寫入，避免每幀重排。
-import { HEROES, METER } from './config.js';
+// HUD：隊員、共鳴值、目標、首領血條、橫幅、祝福三選一、結算。文字暫放在這裡，之後由 ⑩ 搬進 data/i18n。
+const $ = (r, s) => r.querySelector(s);
 
-const $ = (s) => document.querySelector(s);
-
-export class HUD {
-  constructor() {
-    this.el = {
-      party: [...document.querySelectorAll('.pm')],
-      obj: $('#objective'), objText: $('#obj-text'),
-      bossbar: $('#bossbar'), bossFill: $('#bossbar .bb-bar i'), bossName: $('#bossbar .bb-name'),
-      banner: $('#banner'), toast: $('#toast'), dmgLayer: $('#dmg-layer'), flash: $('#flash'),
-      joyZone: $('#joy-zone'), joyBase: $('#joy-base'), joyKnob: $('#joy-knob'), joyHint: $('#joy-hint'),
-      actionButtons: [...document.querySelectorAll('[data-act]')],
-      atk: $('.btn.atk'), atkName: $('#atk-name'), skill: $('.btn.skill'), skillName: $('#skill-name'),
-      ult: $('.btn.ult'), summon: $('.btn.summon'), awaken: $('#btn-awaken'),
-      overlay: $('#overlay'), ovTitle: $('#ov-title'), ovBody: $('#ov-body'), help: $('#help'),
-    };
-    this.el.party.forEach((p, i) => p.style.setProperty('--c', HEROES[i].css));
-    this.cache = {};
-    this.toastT = 0; this.bannerT = 0;
-    this.onCommand = null;
-    document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => this.onCommand && this.onCommand(b.dataset.cmd)));
+export class Hud {
+  constructor(root, g) {
+    this.root = root; this.g = g;
+    this.el = { party: [...root.querySelectorAll('.pm')], obj: $(root, '#obj-text'), room: $(root, '#room-name'), meter: $(root, '#meter i'), meterTxt: $(root, '#meter b'), boss: $(root, '#bossbar'), bossName: $(root, '.bb-name'), bossFill: $(root, '.bb-bar i'),
+      banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), dev: $(root, '#devbar') };
+    this.bossFoe = null; this.toastT = 0; this.bannerT = 0;
   }
 
-  _set(key, value, fn) { if (this.cache[key] !== value) { this.cache[key] = value; fn(value); } }
+  toast(text) { this.el.toast.textContent = text; this.el.toast.classList.add('on'); this.toastT = 1.8; }
+  banner(title, sub = '') { const b = this.el.banner; b.querySelector('b').textContent = title; b.querySelector('span').textContent = sub; b.classList.add('on'); this.bannerT = 2.2; }
+  setRoom(n) { this.el.room.textContent = n; }
+  bossBar(foe, name) { this.bossFoe = foe; this.el.boss.hidden = !foe; if (foe) this.el.bossName.textContent = name ?? foe.def.titleZh; }
 
-  showJoy(ox, oy, dx, dy) {
-    const b = this.el.joyBase;
-    const r = this.el.joyZone.getBoundingClientRect();   // 搖桿底座定位在搖桿區內，需扣掉區域偏移
-    b.classList.add('on');
-    b.style.left = (ox - r.left) + 'px'; b.style.top = (oy - r.top) + 'px';
-    this.el.joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-    this.el.joyHint.style.display = 'none';
-  }
-
-  hideJoy() { this.el.joyBase.classList.remove('on'); this.el.joyKnob.style.transform = ''; }
-
-  toast(text, dur = 1, cls = '') {
-    const t = this.el.toast;
-    t.textContent = text;
-    t.className = 'show ' + cls;
-    this.toastT = dur;
-  }
-
-  banner(title, sub = '', dur = 1.6) {
-    this.el.banner.querySelector('b').textContent = title;
-    this.el.banner.querySelector('span').textContent = sub;
-    this.el.banner.querySelector('span').style.display = sub ? '' : 'none';
-    this.el.banner.classList.add('show');
-    this.bannerT = dur;
-  }
-
-  objective(text) {
-    if (this.cache.obj === text) return;
-    this.cache.obj = text;
-    this.el.objText.textContent = text;
-    this.el.obj.classList.remove('flash');
-    void this.el.obj.offsetWidth;
-    this.el.obj.classList.add('flash');
-  }
-
-  overlay(title, body) {
-    this.el.ovTitle.textContent = title;
-    this.el.ovBody.innerHTML = body;
-    this.el.overlay.hidden = false;
-  }
-
-  hideOverlay() { this.el.overlay.hidden = true; }
-
-  toggleHelp(force) { this.el.help.hidden = force !== undefined ? !force : !this.el.help.hidden; return !this.el.help.hidden; }
-
-  update(game, dt) {
-    const e = this.el, party = game.party;
-    if (this.toastT > 0) { this.toastT -= dt; if (this.toastT <= 0) e.toast.className = ''; }
-    if (this.bannerT > 0) { this.bannerT -= dt; if (this.bannerT <= 0) e.banner.classList.remove('show'); }
-
-    party.members.forEach((m, i) => {
-      const p = e.party[i];
-      this._set('hp' + i, Math.ceil((m.hp / m.max) * 100), (v) => { p.querySelector('.pm-hp i').style.width = Math.max(0, v) + '%'; });
-      this._set('pa' + i, party.index === i, (v) => p.classList.toggle('active', v));
-      this._set('pd' + i, !m.alive, (v) => p.classList.toggle('down', v));
-      this._set('pp' + i, m.dotT > 0, (v) => p.classList.toggle('poison', v));
+  update(dt) {
+    const g = this.g, P = g.party;
+    P.heroes.forEach((h, i) => {
+      const el = this.el.party[i]; if (!el) return;
+      el.classList.toggle('active', i === P.idx); el.classList.toggle('down', !h.alive);
+      el.querySelector('.pm-hp i').style.width = `${Math.max(0, h.hp / h.maxHp) * 100}%`;
     });
-    const a = party.active;
-    this._set('heroColor', a.def.css, (v) => { e.atk.style.setProperty('--c', v); e.skill.style.setProperty('--c', v); });
-    this._set('atkName', a.def.attack.name, (v) => { e.atkName.textContent = v; });
-    this._set('skillName', a.def.skill.label || a.def.skill.name, (v) => { e.skillName.textContent = v; });
-    this._set('skillCd', Math.ceil((a.skillCd / a.def.skill.cd) * 40) / 40, (v) => e.skill.style.setProperty('--cd', v));
-    this._set('meter', Math.floor(game.meter), (v) => e.ult.style.setProperty('--m', v / METER.max));
-    this._set('ultReady', game.meter >= METER.max, (v) => e.ult.classList.toggle('ready', v));
-    this._set('summonShown', game.flags.awakened, (v) => { e.summon.hidden = !v; });
-    this._set('summonUsed', game.flags.summonUsed, (v) => e.summon.classList.toggle('used', v));
-    this._set('awakenShown', game.phase === 'awaken' && game.canAwaken(), (v) => { e.awaken.hidden = !v; });
-    const b = game.boss;
-    const showBoss = game.phase === 'boss';
-    this._set('bossShown', showBoss, (v) => { e.bossbar.hidden = !v; });
-    if (showBoss) this._set('bossHp', Math.ceil((b.hp / b.max) * 200) / 2, (v) => { e.bossFill.style.width = Math.max(0, v) + '%'; });
+    const m = g.meter; this.el.meter.style.width = `${m}%`; this.el.meterTxt.textContent = `共鳴 ${Math.floor(m)}`;
+    this.el.ult.classList.toggle('ready', m >= 100);
+    const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
+    this.el.cd.style.transform = `scaleY(${cd / s.cd})`;
+    $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
+    this.el.obj.textContent = g.stage?.objective ?? '';
+    if (this.bossFoe) this.el.bossFill.style.width = `${this.bossFoe.hpFrac * 100}%`;
+    if (this.toastT > 0 && (this.toastT -= dt) <= 0) this.el.toast.classList.remove('on');
+    if (this.bannerT > 0 && (this.bannerT -= dt) <= 0) this.el.banner.classList.remove('on');
+  }
+
+  overlay(title, body, actions, html = '') {
+    const o = this.el.overlay; o.hidden = false;
+    $(o, '#ov-title').textContent = title; $(o, '#ov-body').textContent = body; $(o, '#ov-extra').innerHTML = html;
+    const box = $(o, '.ov-actions'); box.innerHTML = '';
+    for (const [label, fn] of actions) { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', () => { this.closeOverlay(); fn(); }); box.appendChild(b); }
+    this.g.paused = true;
+  }
+  closeOverlay() { this.el.overlay.hidden = true; $(this.el.overlay, '#ov-extra').innerHTML = ''; this.g.paused = false; }
+
+  showBlessing(cards, pick) {
+    const o = this.el.overlay; o.hidden = false; this.g.paused = true;
+    $(o, '#ov-title').textContent = '精靈祝福　三選一'; $(o, '#ov-body').textContent = '';
+    $(o, '.ov-actions').innerHTML = '';
+    const box = $(o, '#ov-extra'); box.innerHTML = '';
+    for (const c of cards) {
+      const b = document.createElement('button'); b.className = 'card'; b.dataset.blessing = c.id;
+      b.innerHTML = `<small>${c.spirit}・${c.ability}</small><b>${c.name}</b><span>${c.desc}</span>`;
+      b.addEventListener('click', () => { this.closeOverlay(); pick(c); this.toast(`取得祝福：${c.name}`); });
+      box.appendChild(b);
+    }
+  }
+
+  showEnd(win, detail) {
+    const g = this.g;
+    const acts = win ? [['回選單', () => g.toMenu()]] : [['重試', () => g.startStage(g.stage.id)], ['回選單', () => g.toMenu()]];
+    if (win) { const next = g.nextStageId(); if (next) acts.unshift(['下一關', () => g.startStage(next)]); }
+    this.overlay(win ? `${g.stage.id} 過關` : '全滅', detail, acts);
   }
 }

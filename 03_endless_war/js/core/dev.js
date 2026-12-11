@@ -1,0 +1,24 @@
+// ?dev=all 評測模式。介面依 data/combat/progression.json 的 devAll；使用獨立存檔、不寫紀錄。
+export function installDev(g) {
+  const api = {
+    stages: () => g.stageIds.slice(),
+    start: (id = '1-1') => { g.startStage(id, { briefing: false }); return api.state(); },
+    gotoStage: (id) => api.start(id),
+    jumpToBoss: () => { g.stage?.jumpToBoss(); return api.state(); },
+    gotoBoss: () => api.jumpToBoss(),
+    goto: (room) => g.stage?.teleport(room),
+    fill: () => { g.meter = 100; for (const h of g.party.heroes) { h.alive = true; h.hp = h.maxHp; } return api.state(); },
+    fillMeter: () => { g.meter = 100; return g.meter; },
+    god: (on = true) => { g.dev.god = on; return on; },
+    skipDialog: () => { g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
+    state: () => ({
+      phase: g.phase, stage: g.stage?.id ?? null, room: g.stage?.current?.id ?? null, sealed: g.stage?.sealed ?? null, keys: [...(g.stage?.keys ?? [])],
+      enemies: g.foes.filter((f) => !f.dead).length, boss: g.stage?.boss ? { id: g.stage.boss.id, hp: Math.round(g.stage.boss.hp), dead: g.stage.boss.dead } : null,
+      core: g.stage?.core ? { hp: Math.round(g.stage.core.hp), dead: g.stage.core.dead } : null, fighting: !!g.stage?.sealed, time: +g.time.toFixed(2),
+      meter: Math.round(g.meter), hero: g.party ? { id: g.party.active.id, hp: Math.round(g.party.active.hp), x: +g.party.active.x.toFixed(1), z: +g.party.active.z.toFixed(1) } : null,
+      done: !!g.stage?.done, paused: g.paused, blessings: g.stage?.blessings ?? [], shards: g.stage?.shards ?? [], pres: g.pres.stats, version: globalThis.EW?.VERSION,
+    }),
+  };
+  globalThis.__dev = api;
+  return api;
+}

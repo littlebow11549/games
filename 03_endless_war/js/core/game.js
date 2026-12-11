@@ -1,0 +1,146 @@
+// 遊戲主體：渲染器、主迴圈、時間縮放（命中停頓、字卡暫停、極限閃避慢動作）與各系統的串接。
+import * as THREE from 'three';
+import { CameraRig } from './camera.js';
+import { COLORS } from './config.js';
+import { Fx } from '../combat/fx.js';
+import { Projectiles } from '../combat/proj.js';
+import { Party } from '../combat/party.js';
+import { Stage } from '../combat/stage.js';
+import { Presentation } from '../ui/presentation.js';
+import { Hud } from '../ui/hud.js';
+import { STAGES } from './data.js';
+
+export class Game {
+  constructor({ data, levels, canvas, root, flags, input, save }) {
+    this.data = data.combat; this.levels = levels; this.root = root; this.flags = flags; this.input = input; this.save = save;
+    this.stageIds = STAGES;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(COLORS.bg);
+    this.scene.fog = new THREE.Fog(COLORS.bg, 30, 70);
+    this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 150);
+    this.camRig = new CameraRig(this.camera);
+    this.scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x3a3a44, 1.0));
+    this.sun = new THREE.DirectionalLight(0xfff0dd, 1.6);
+    this.sun.position.set(-8, 16, 6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024);
+    const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
+    this.scene.add(this.sun, this.sun.target);
+    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera);
+    this.projectiles = new Projectiles(this);
+    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion);
+    this.party = new Party(this);
+    this.hud = new Hud(root, this);
+    this.foes = []; this.stage = null; this.meter = 0; this.time = 0; this.trauma = 0; this.paused = false; this.phase = 'menu';
+    this.slow = { t: 0, scale: 1 }; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.dev = { god: false }; this.lastHit = null;
+    this.stats = { frames: 0, drawCalls: 0, maxDrawCalls: 0 };
+    this.resize(); addEventListener('resize', () => this.resize());
+    this.last = 0; this.running = false;
+    document.addEventListener('visibilitychange', () => { this.last = 0; });
+  }
+
+  get reduceMotion() { return this.flags.reduce || this.save.data.settings.reduceMotion || matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
+
+  resize() {
+    const w = innerWidth, h = innerHeight;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h; this.camRig.configure(w / h);
+  }
+
+  // ---------- 流程 ----------
+  startStage(id, { briefing = true } = {}) {
+    this.cleanup();
+    this.stage = new Stage(this, id);
+    this.meter = 0; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
+    const s = this.stage.startPos;
+    this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
+    this.root.querySelector('#menu').hidden = true;
+    this.input.reset(); this.phase = 'combat';
+    this.hud.bossBar(null);
+    this.hud.closeOverlay();
+    if (briefing) this.briefing(true);
+    this.start();
+  }
+
+  briefing(on) {
+    if (!on) return;
+    const t = this.stage;
+    this.hud.overlay(`${t.id}　${t.map.title}`, `目標：${t.objective}`, [['出擊', () => {}]]);
+  }
+
+  cleanup() {
+    for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
+    this.foes.length = 0; this.projectiles.clear(); this.fx.clear();
+    this.stage?.dispose(); this.stage = null;
+  }
+
+  toMenu() { this.cleanup(); this.phase = 'menu'; this.hud.closeOverlay(); this.root.querySelector('#menu').hidden = false; this.root.dispatchEvent(new Event('menu')); }
+  nextStageId() { return this.stageIds[this.stageIds.indexOf(this.stage.id) + 1] ?? null; }
+
+  // ---------- 服務 ----------
+  canWalk(x, z, r, who) { return this.stage ? this.stage.canWalk(x, z, r, who) : true; }
+  nearestFoe(x, z, range) {
+    let best = null, bd = range;
+    for (const f of this.foes) { if (f.dead || f.def.isProp) continue; const d = Math.hypot(f.x - x, f.z - z) - f.radius; if (d < bd) { bd = d; best = f; } }
+    return best ?? (this.foes.find((f) => !f.dead && f.def.isProp && Math.hypot(f.x - x, f.z - z) - f.radius < range) ?? null);
+  }
+  damageHero(dmg, o) { return this.party.hurt(dmg, o); }
+  addMeter(n) { this.meter = Math.min(this.data.resonance.meter.max, this.meter + n); }
+  addHitstop(s) { this.pres.hitstop = Math.max(this.pres.hitstop, Math.min(s, 0.2)); }
+  slowmo(sec, scale) { this.slow = { t: sec, scale }; }
+  shake(a) { this.trauma = Math.min(1, this.trauma + a * (this.reduceMotion ? 0.3 : 1)); }
+  onFoeDead(f) { this.stage?.onFoeDead(f); }
+  applyBlessing(c) {
+    const m = this.mods;
+    if (c.slot === 'attack') m.dmgMul *= 1.1; else if (c.slot === 'dodge') m.dodgeMul += 0.2; else if (c.slot === 'skill') m.dmgMul *= 1.05;
+    else if (c.slot === 'passive') m.speedMul *= 1.05; else this.addMeter(10);
+  }
+  toScreen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.camera); return { sx: v.x * 0.5 + 0.5, sy: -v.y * 0.5 + 0.5 }; }
+  ono(id, target, priority) { if (!id || !target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z); this.pres.onomatopoeia(id, p.sx, p.sy, priority); }
+
+  // ---------- 主迴圈 ----------
+  start() { if (this.running) return; this.running = true; requestAnimationFrame((t) => this.frame(t)); }
+
+  frame(now) {
+    requestAnimationFrame((t) => this.frame(t));
+    const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
+    this.pres.update(real);
+    let stepped = false;
+    if (this.phase === 'combat' && this.stage) {
+      let dt = real;
+      if (this.paused || this.pres.cutActive) dt = 0;
+      else if (this.pres.hitstop > 0) { this.pres.hitstop -= real; dt = 0; }
+      else if (this.slow.t > 0) { this.slow.t -= real; dt = real * this.slow.scale; }
+      if (dt > 0) { this.step(dt); stepped = true; }
+      const h = this.party.active;
+      this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time);
+      this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
+      this.hud.update(real);
+      this.renderer.render(this.scene, this.camera);
+      this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
+    }
+    this.input.endFrame(stepped || this.phase !== 'combat');
+  }
+
+  step(dt) {
+    this.time += dt;
+    this.trauma = Math.max(0, this.trauma - dt * 1.6);
+    this.party.update(dt, this.input);
+    for (const f of this.foes) f.update(dt);
+    this.separate();
+    this.projectiles.update(dt);
+    this.fx.update(dt);
+    this.stage.update(dt);
+    this.foes = this.foes.filter((f) => !f.dead);
+  }
+
+  separate() {
+    const L = this.foes;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+      const a = L[i], b = L[j]; if (a.dead || b.dead || a.def.isProp || b.def.isProp) continue;
+      const dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = (a.radius + b.radius) * 0.9;
+      if (d < min && d > 0.001) { const p = (min - d) / 2 / d; a.moveBy(-dx * p * 0.5, -dz * p * 0.5); b.moveBy(dx * p * 0.5, dz * p * 0.5); }
+    }
+  }
+}

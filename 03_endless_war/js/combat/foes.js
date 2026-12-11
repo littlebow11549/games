@@ -1,0 +1,267 @@
+// 敵人、小首領、首領、巢核：同一套行為機。數值與招式全部來自 enemies.json／bosses.json。
+// 招式規格：windup 預警秒數、telegraph 形狀、dmg、knock、recover、opening（破綻）、adds（召喚）、speed（衝撞）。
+import { placeholderMesh } from '../core/assets.js';
+import { hitShape, normalize } from './shapes.js';
+import * as THREE from 'three';
+
+const TIER_COLOR = { fodder: 0x9a7a52, minion: 0x8c6a4a, heavy: 0x7a4b3a, elite: 0x6b3f6b, boss: 0x7a3030, prop: 0xa05a3a };
+const barGeo = new THREE.PlaneGeometry(1, 0.12);
+
+export function resolveDef(data, id) {
+  const E = data.enemies, B = data.bosses;
+  let src = E.enemies.find((e) => e.id === id) ?? E.elites.find((e) => e.id === id) ?? E.objectives.find((e) => e.id === id)
+    ?? B.bosses.find((e) => e.id === id) ?? B.minibosses.find((e) => e.id === id);
+  if (!src) throw new Error(`找不到敵人資料 ${id}`);
+  const isBoss = !!src.phases;
+  let attacks = src.attacks ?? src.moves ?? [];
+  if (src.inherits) {
+    const base = E.enemies.find((e) => e.id === src.inherits);
+    attacks = base.attacks.filter((a) => src.baseAttacks.includes(a.id));
+    if (src.spiritMove) attacks.push(src.spiritMove);
+  }
+  const st = src.stats;
+  return {
+    id, model: src.model ?? id, nameZh: src.nameZh, titleZh: src.titleZh ?? src.nameZh, behavior: src.behavior ?? (isBoss ? 'boss' : 'prop'),
+    tier: isBoss ? 'boss' : (src.tier ?? 'prop'), hp: st.hp, speed: st.speed ?? 0, radius: src.scale?.radius ?? st.radius ?? 0.5,
+    height: src.scale?.dungeonHeight ?? st.height ?? 1.5, attacks: attacks.filter((a) => !a.trigger), deathAttack: attacks.find((a) => a.trigger === 'killed_during_windup'),
+    phases: src.phases ?? null, isBoss, spawner: src.spawner ?? null, knockScale: st.knockScale ?? 1, isProp: !!st.static,
+  };
+}
+
+export class Foe {
+  constructor(g, def, x, z) {
+    this.g = g; this.def = def; this.x = x; this.z = z;
+    this.hp = this.maxHp = def.hp; this.radius = def.radius; this.dead = false;
+    this.team = 'foe'; this.id = def.id; this.name = def.nameZh;
+    this.face = { x: 0, z: 1 };
+    this.state = 'chase'; this.t = 0; this.atk = null; this.pending = []; this.cds = {};
+    this.gap = 0.6 + Math.random() * 0.6; this.stun = 0; this.vuln = { t: 0, mul: 1 }; this.burn = null; this.kv = { x: 0, z: 0 };
+    this.phase = 0; this.queue = []; this.tels = []; this.flash = 0; this.invuln = false; this.spawnT = def.spawner?.every ?? 0;
+    this.mesh = placeholderMesh(def.model, { radius: def.radius, height: def.height, color: TIER_COLOR[def.tier] ?? 0x888888, box: def.isProp });
+    this.mesh.position.set(x, 0, z);
+    this.bar = new THREE.Group();
+    const bg = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: 0x111111, depthTest: false }));
+    this.fill = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: 0xe8c14a, depthTest: false }));
+    bg.renderOrder = 10; this.fill.renderOrder = 11; this.fill.position.z = 0.001;
+    this.bar.add(bg, this.fill);
+    this.bar.scale.set(Math.max(1, def.radius * 2.2), 1, 1);
+    this.bar.position.y = def.height + 0.3;
+    this.mesh.add(this.bar);
+    g.scene.add(this.mesh);
+  }
+
+  get hpFrac() { return Math.max(0, this.hp / this.maxHp); }
+  get hero() { return this.g.party.active; }
+
+  reachOf(a) {
+    const t = a.telegraph;
+    if (a.projectile) return Math.min(t.len * 0.9, 9);
+    if (t.origin === 'target' || t.origin === 'predict' || t.origin === 'around') return 7;
+    switch (t.shape) {
+      case 'circle': return t.r * 0.8;
+      case 'cone': return t.r * 0.85;
+      case 'ring': return 5;
+      default: return a.speed ? t.len * 0.85 : t.len * 0.7;
+    }
+  }
+
+  moveBy(dx, dz) {
+    const g = this.g, r = Math.min(this.radius, 0.9);
+    let moved = false;
+    if (g.canWalk(this.x + dx, this.z, r, this)) { this.x += dx; moved = true; } else if (dx !== 0) moved = moved || false;
+    if (g.canWalk(this.x, this.z + dz, r, this)) { this.z += dz; moved = true; }
+    return moved;
+  }
+
+  update(dt) {
+    if (this.dead) return;
+    const g = this.g, h = this.hero;
+    for (const k in this.cds) this.cds[k] -= dt;
+    this.gap -= dt; this.stun -= dt; this.vuln.t -= dt; this.flash -= dt;
+    if (this.burn && (this.burn.t -= dt) > 0) { this.burn.acc += dt; if (this.burn.acc >= 0.5) { this.burn.acc = 0; this.hurt(this.burn.dps * 0.5, { quiet: true }); } } else this.burn = null;
+    if (Math.abs(this.kv.x) + Math.abs(this.kv.z) > 0.05) { this.moveBy(this.kv.x * dt, this.kv.z * dt); const k = Math.exp(-9 * dt); this.kv.x *= k; this.kv.z *= k; }
+    if (this.def.spawner) this.updateSpawner(dt);
+    if (this.def.isProp) return this.sync();
+    if (this.stun > 0 || !h) return this.sync();
+
+    const dx = h.x - this.x, dz = h.z - this.z, dist = Math.hypot(dx, dz);
+    const toHero = normalize(dx, dz);
+    if (this.def.isBoss) this.updatePhase();
+
+    switch (this.state) {
+      case 'chase': {
+        this.face = toHero;
+        const a = this.pick(dist);
+        if (a && this.gap <= 0) { this.begin(a); break; }
+        const first = this.def.attacks[0];
+        const ranged = first?.projectile;
+        const keep = ranged ? Math.min(first.telegraph.len * 0.55, 7) : Math.max(0.9, this.radius + h.radius);
+        const sp = this.def.speed * (this.def.isBoss ? (this.def.phases[this.phase].speedMul ?? 1) : 1);
+        if (dist > keep) this.moveBy(toHero.x * sp * dt, toHero.z * sp * dt);
+        else if (ranged && dist < keep * 0.6) this.moveBy(-toHero.x * sp * dt * 0.6, -toHero.z * sp * dt * 0.6);
+        break;
+      }
+      case 'windup': {
+        this.t -= dt;
+        this.mesh.scale.y = 1 - 0.15 * Math.sin(Math.min(1, 1 - this.t / this.atk.windup) * Math.PI);
+        if (this.atk.telegraph.origin === 'self' && !this.atk.speed) this.face = toHero;
+        if (this.t <= 0) this.fire();
+        break;
+      }
+      case 'multi': {
+        this.t -= dt;
+        while (this.pending.length && this.t <= -this.pending[0].at) { this.strike(this.pending.shift()); }
+        if (!this.pending.length) this.enterRecover();
+        break;
+      }
+      case 'dash': {
+        const step = this.atk.speed * dt;
+        const ok = this.moveBy(this.face.x * step, this.face.z * step);
+        this.traveled += step;
+        if (!this.dashHit && Math.hypot(h.x - this.x, h.z - this.z) <= this.radius + h.radius + 0.2) {
+          this.dashHit = true;
+          g.damageHero(this.atk.dmg, { from: this, knock: this.atk.knock, dir: this.face, name: this.atk.nameZh });
+        }
+        if (!ok || this.traveled >= this.atk.telegraph.len) { if (!ok && this.atk.opening?.trigger === 'hit_pillar') this.setVuln(this.atk.opening); this.enterRecover(); }
+        break;
+      }
+      case 'recover':
+        this.t -= dt; this.mesh.scale.y = 1;
+        if (this.t <= 0) { if (this.openAfter) { this.setVuln(this.openAfter); this.openAfter = null; } this.state = 'chase'; this.gap = this.def.isBoss ? this.rand(this.def.phases[this.phase].attackGap) : 0.15; }
+        break;
+      default:
+    }
+    this.sync();
+  }
+
+  rand([a, b]) { return a + Math.random() * (b - a); }
+  setVuln(o) { this.vuln = { t: o.sec, mul: o.dmgMul ?? 1 }; this.g.hud?.toast?.('破綻！'); }
+
+  updatePhase() {
+    const ph = this.def.phases;
+    let i = ph.findIndex((p) => this.hpFrac <= p.hpFrom && this.hpFrac > p.hpTo);
+    if (i < 0) i = ph.length - 1;
+    if (i !== this.phase) {
+      this.phase = i;
+      this.g.pres.impact(this.g.data.presentation.systemic.bossPhase.impactFrame);
+      this.g.ono('ono_hong', this, 'bossUlt');
+      const em = ph[i].enterMove;
+      if (em && this.state === 'chase') this.begin(this.def.attacks.find((a) => a.id === em));
+    }
+  }
+
+  pick(dist) {
+    let list = this.def.attacks;
+    if (this.def.isBoss) { const ids = this.def.phases[this.phase].moves; list = list.filter((a) => ids.includes(a.id)); }
+    const ok = list.filter((a) => (this.cds[a.id] ?? 0) <= 0 && dist <= this.reachOf(a) && (!a.projectile || dist > 2));
+    if (!ok.length) return null;
+    const ult = ok.find((a) => a.isUlt); if (ult && Math.random() < 0.5) return ult;
+    const pool = ok.filter((a) => !a.isUlt);
+    return (pool.length ? pool : ok)[Math.floor(Math.random() * (pool.length || ok.length))];
+  }
+
+  begin(a) {
+    if (!a) return;
+    const g = this.g, h = this.hero, t = a.telegraph;
+    this.atk = a; this.state = 'windup'; this.t = a.windup; this.gap = 0;
+    if (t.origin !== 'self' || a.speed) this.face = normalize(h.x - this.x, h.z - this.z);
+    const pts = [];
+    const n = t.count ?? 1;
+    for (let i = 0; i < n; i++) {
+      let p = { x: h.x, z: h.z };
+      if (t.origin === 'predict') p = { x: h.x + (h.vx ?? 0) * (0.35 + 0.35 * i) * 1.2, z: h.z + (h.vz ?? 0) * (0.35 + 0.35 * i) * 1.2 };
+      if (t.origin === 'around') p = { x: h.x + (Math.random() - 0.5) * 6, z: h.z + (Math.random() - 0.5) * 6 };
+      pts.push({ ...p, at: i * (t.gap ?? 0) });
+    }
+    this.targets = pts;
+    const selfOrigin = ['self', 'own_path'].includes(t.origin);
+    this.tels = pts.map((p) => g.fx.telegraph(t, selfOrigin ? () => ({ x: this.x, z: this.z }) : () => p, selfOrigin ? () => this.face : () => this.face, a.windup + p.at));
+  }
+
+  fire() {
+    const a = this.atk, t = a.telegraph, g = this.g;
+    if (a.speed) { this.state = 'dash'; this.traveled = 0; this.dashHit = false; this.tels.forEach((x) => x.remove()); return; }
+    if (this.targets.length > 1 || (t.count ?? 1) > 1) { this.state = 'multi'; this.t = 0; this.pending = this.targets.slice(); return; }
+    this.strike(this.targets[0]);
+    this.enterRecover();
+  }
+
+  strike(p) {
+    const a = this.atk, t = a.telegraph, g = this.g, h = this.hero;
+    const selfOrigin = ['self', 'own_path'].includes(t.origin);
+    const origin = selfOrigin ? { x: this.x, z: this.z } : p;
+    if (a.projectile) {
+      for (let i = 0; i < (a.count ?? 1); i++) setTimeout(() => { if (!this.dead) g.projectiles.spawn({ team: 'foe', x: this.x, z: this.z, dir: this.face, speed: a.projectile.speed, range: t.len + 4, r: a.projectile.r ?? 0.2, dmg: a.dmg, knock: a.knock, dot: a.dot, from: this, color: 0xc2402a }); }, i * (a.gap ?? 0) * 1000);
+    } else {
+      if (hitShape(t, origin, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - origin.x, h.z - origin.z), dot: a.dot, name: a.nameZh });
+      if (a.hitsEnemies) for (const f of g.foes) if (f !== this && !f.dead && hitShape(t, origin, this.face, f, f.radius)) f.hurt(a.dmg, { dir: normalize(f.x - origin.x, f.z - origin.z), knock: a.knock });
+      g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
+      g.shake(a.isUlt || this.def.isBoss ? 0.5 : 0.18);
+    }
+    if (a.impactFrame) g.pres.impact(a.impactFrame);
+    if (a.onomatopoeia) g.ono(a.onomatopoeia, this, this.def.isBoss ? 'bossUlt' : 'heavy');
+    if (a.adds) for (const [id, n] of Object.entries(a.adds)) g.stage?.spawnAround(id, n, this.x, this.z);
+    if (a.selfDestruct) { this.hp = 0; this.die(true); }
+  }
+
+  enterRecover() {
+    const a = this.atk;
+    this.tels.forEach((x) => x.remove()); this.tels = [];
+    this.state = 'recover'; this.t = a.recover ?? 0.5; this.mesh.scale.y = 1;
+    this.cds[a.id] = a.cd ?? 0;
+    this.openAfter = a.opening && a.opening.trigger !== 'hit_pillar' ? a.opening : null;
+  }
+
+  hurt(dmg, o = {}) {
+    if (this.dead) return;
+    const g = this.g;
+    if (this.invuln) { g.fx.number(this.x, this.def.height + 0.5, this.z, '無效', 'dmg-block'); return; }
+    dmg *= this.vuln.t > 0 ? this.vuln.mul : 1;
+    this.hp -= dmg; this.flash = 0.08;
+    if (!o.quiet) g.fx.number(this.x + (Math.random() - 0.5) * 0.6, this.def.height + 0.4, this.z, String(Math.round(dmg)), o.crit ? 'dmg-crit' : '');
+    const ks = (o.knock ?? 0) * (this.def.knockScale ?? 1);
+    if (ks && o.dir && !this.def.isProp && this.state !== 'dash') { const d = normalize(o.dir.x, o.dir.z); this.kv.x += d.x * ks * 2.2; this.kv.z += d.z * ks * 2.2; }
+    if (o.stun && !this.def.isBoss && !this.def.isProp && this.def.tier !== 'elite') { this.stun = Math.max(this.stun, o.stun); if (this.state === 'windup' && this.def.tier !== 'heavy') this.cancel(); }
+    if (o.burn) this.burn = { dps: o.burn.dps, t: o.burn.sec, acc: 0 };
+    if (this.hp <= 0) this.die();
+  }
+
+  cancel() { this.tels.forEach((x) => x.remove()); this.tels = []; this.state = 'chase'; this.mesh.scale.y = 1; this.gap = 0.5; }
+
+  die(selfBurst = false) {
+    if (this.dead) return;
+    this.dead = true;
+    const g = this.g;
+    if (!selfBurst && this.state === 'windup' && this.def.deathAttack) {
+      const a = this.def.deathAttack;
+      if (hitShape(a.telegraph, this, this.face, this.hero, this.hero.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(this.hero.x - this.x, this.hero.z - this.z), name: a.nameZh });
+      g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
+    }
+    this.tels.forEach((x) => x.remove());
+    g.fx.disc(this.x, this.z, Math.max(1, this.radius * 1.4), 0xffe3b0, 0.25);
+    g.scene.remove(this.mesh);
+    this.mesh.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
+    g.onFoeDead(this);
+  }
+
+  updateSpawner(dt) {
+    const s = this.def.spawner;
+    this.spawnT -= dt;
+    if (this.spawnT <= 0) {
+      this.spawnT = s.every;
+      const n = this.g.foes.filter((f) => !f.dead && f.id === s.spawns[0]).length;
+      if (n < s.cap) this.g.stage?.spawnAround(s.spawns[0], 1, this.x, this.z + 2.5, 1.5);
+    }
+  }
+
+  sync() {
+    const m = this.mesh;
+    m.position.set(this.x, 0, this.z);
+    m.rotation.y = Math.atan2(this.face.x, this.face.z);
+    m.userData.body.material.emissive?.setHex(this.flash > 0 ? 0xffffff : (this.vuln.t > 0 ? 0x553300 : 0x000000));
+    this.fill.scale.x = Math.max(0.001, this.hpFrac);
+    this.fill.position.x = -(1 - this.hpFrac) / 2;
+    this.bar.quaternion.copy(this.g.camera.quaternion);
+    this.bar.quaternion.premultiply(m.quaternion.clone().invert());
+  }
+}

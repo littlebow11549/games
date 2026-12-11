@@ -56,6 +56,33 @@
      "cmd": "node --test 03_endless_war/tools/tests/combat-data.test.mjs"
     }
    ]
+  },
+  "03": {
+   "name": "程式骨架",
+   "owner": "game-engineering",
+   "checks": [
+    {
+     "id": "modules-version",
+     "cmd": "node --test 03_endless_war/tools/tests/modules.test.mjs"
+    },
+    {
+     "id": "dungeon-map",
+     "cmd": "node --test 03_endless_war/tools/tests/dungeon-map.test.mjs"
+    },
+    {
+     "id": "presentation-limits",
+     "cmd": "node --test 03_endless_war/tools/tests/presentation.test.mjs"
+    },
+    {
+     "id": "load-budget",
+     "cmd": "node --test 03_endless_war/tools/tests/load-budget.test.mjs"
+    },
+    {
+     "id": "slice-smoke",
+     "cmd": "node 03_endless_war/tools/qa/slice-smoke.cjs",
+     "timeoutSec": 300
+    }
+   ]
   }
  }
 }

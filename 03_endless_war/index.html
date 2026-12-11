@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>無盡之戰</title>
+<script src="js/version.js"></script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="boot">載入中…</div>
+
+<div id="menu" hidden>
+  <h1>無盡之戰</h1>
+  <p class="sub">垂直切片　1-1　1-2</p>
+  <div id="stage-list"></div>
+  <label class="opt"><input id="reduce" type="checkbox"> 減少動態</label>
+</div>
+
+<div id="hud">
+  <div id="party">
+    <button class="pm" data-act="switch0"><span class="pm-badge" style="--c:#E88826">焰</span><span class="pm-info"><b>衛焰</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch1"><span class="pm-badge" style="--c:#6F6CFF">霆</span><span class="pm-info"><b>沈霆</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch2"><span class="pm-badge" style="--c:#3FD0A8">芷</span><span class="pm-info"><b>白芷</b><span class="pm-hp"><i></i></span></span></button>
+  </div>
+  <div id="objective"><span class="tag">目標</span><span id="obj-text"></span></div>
+  <div id="room-name"></div>
+  <div id="meter"><i></i><b>共鳴 0</b></div>
+  <div id="bossbar" hidden><div class="bb-name"></div><div class="bb-bar"><i></i></div></div>
+  <button id="btn-help" class="corner" aria-label="暫停">?</button>
+  <div id="banner"><b></b><span></span></div>
+  <div id="toast"></div>
+  <div id="dmg-layer"></div>
+  <div id="ono-layer"></div>
+  <div id="joy-zone" aria-hidden="true"><div id="joy-base"><div id="joy-knob"></div></div></div>
+  <div id="pad">
+    <button class="btn atk" data-act="attack"><b id="atk-name">普攻</b></button>
+    <button class="btn dodge" data-act="dodge"><b>閃避</b></button>
+    <button class="btn skill" data-act="skill"><span class="cd"></span><b id="skill-name">技能</b></button>
+    <button class="btn swap" data-act="switch"><b>切換</b></button>
+    <button class="btn ult" data-act="ult"><b>合力</b></button>
+  </div>
+  <div id="devbar" hidden>評測模式 <button id="jump-boss">跳到首領</button></div>
+</div>
+
+<div id="impact" aria-hidden="true"></div>
+<div id="cutin" aria-hidden="true"><div class="cut-art" data-asset-id=""></div><div class="cut-name"></div></div>
+
+<div id="overlay" hidden>
+  <div class="ov-card"><h2 id="ov-title"></h2><p id="ov-body"></p><div id="ov-extra"></div><div class="ov-actions"></div></div>
+</div>
+<div id="rotate" aria-hidden="true"><div>請把手機轉回直式</div></div>
+</body>
+</html>

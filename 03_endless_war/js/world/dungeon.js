@@ -1,0 +1,149 @@
+// dungeon.json -> 灰盒地圖。純資料運算（不依賴 THREE），測試可直接在 node 執行。
+// 世界座標：x 向東、z 向南（dungeon 的 y）。房間 x、z 是西北角。
+import { WORLD } from '../core/config.js';
+
+const SIDE = { 北: 'N', 南: 'S', 東: 'E', 西: 'W' };
+const OUT = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] };
+const OPP = { N: 'S', S: 'N', E: 'W', W: 'E' };
+export { SIDE };
+
+const rectOf = (x0, z0, x1, z1) => ({ x0: Math.min(x0, x1), z0: Math.min(z0, z1), x1: Math.max(x0, x1), z1: Math.max(z0, z1) });
+const inRect = (r, x, z, pad = 0) => x >= r.x0 + pad && x <= r.x1 - pad && z >= r.z0 + pad && z <= r.z1 - pad;
+export { inRect };
+
+function sideFor(a, b) {
+  const dx = b.cx - a.cx, dz = b.cz - a.cz;
+  const sx = Math.abs(dx) / ((a.w + b.w) / 2), sz = Math.abs(dz) / ((a.h + b.h) / 2);
+  return sx > sz ? (dx > 0 ? 'E' : 'W') : (dz > 0 ? 'S' : 'N');
+}
+
+function doorPoint(room, side, t) {
+  switch (side) {
+    case 'N': return { x: room.x0 + room.w * t, z: room.z0 };
+    case 'S': return { x: room.x0 + room.w * t, z: room.z0 + room.h };
+    case 'W': return { x: room.x0, z: room.z0 + room.h * t };
+    default: return { x: room.x0 + room.w, z: room.z0 + room.h * t };
+  }
+}
+
+function pathRects(points, hw) {
+  const out = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p = points[i], q = points[i + 1];
+    out.push(rectOf(p.x - hw, p.z - hw, q.x + hw, q.z + hw));
+  }
+  return out;
+}
+
+export function buildMap(d) {
+  const { corridorW, doorW, corridorOut } = WORLD;
+  const rooms = d.rooms.map((r) => ({
+    id: r.id, label: r.label, name: r.name, type: r.type, x0: r.x, z0: r.y, w: r.w, h: r.h,
+    x1: r.x + r.w, z1: r.y + r.h, cx: r.x + r.w / 2, cz: r.y + r.h / 2,
+    fight: r.fight ?? null, bless: r.bless ?? null, grants: r.grants ?? null, boss: r.boss ?? null,
+    shard: r.shard ?? null, elite: r.elite ?? null, minutes: r.minutes ?? 0,
+  }));
+  const byId = Object.fromEntries(rooms.map((r) => [r.id, r]));
+  const links = d.links.map((l, i) => {
+    const a = byId[l.a], b = byId[l.b];
+    return { i, a: l.a, b: l.b, needs: l.needs ?? null, oneWay: !!l.oneWay, sideA: sideFor(a, b), sideB: null, pa: null, pb: null, segs: [] };
+  });
+  for (const l of links) l.sideB = OPP[l.sideA];
+
+  // 每面牆上的門依對向房間座標排序，平均分布
+  const slots = {};
+  for (const l of links) {
+    for (const [rid, side, other] of [[l.a, l.sideA, l.b], [l.b, l.sideB, l.a]]) {
+      const k = `${rid}:${side}`;
+      (slots[k] ??= []).push({ l, end: rid === l.a ? 'a' : 'b', key: side === 'N' || side === 'S' ? byId[other].cx : byId[other].cz });
+    }
+  }
+  const doors = [];
+  for (const [k, arr] of Object.entries(slots)) {
+    const [rid, side] = k.split(':');
+    arr.sort((p, q) => p.key - q.key);
+    arr.forEach((s, idx) => {
+      const pt = doorPoint(byId[rid], side, (idx + 1) / (arr.length + 1));
+      s.l[s.end === 'a' ? 'pa' : 'pb'] = pt;
+      doors.push({ room: rid, side, ...pt, link: s.l.i });
+    });
+  }
+
+  const hw = corridorW / 2;
+  for (const l of links) {
+    const oa = OUT[l.sideA], ob = OUT[l.sideB];
+    const e1 = { x: l.pa.x + oa[0] * corridorOut, z: l.pa.z + oa[1] * corridorOut };
+    const e2 = { x: l.pb.x + ob[0] * corridorOut, z: l.pb.z + ob[1] * corridorOut };
+    const vert = oa[0] === 0;
+    let mid;
+    if (vert && ob[0] === 0) { const mz = (e1.z + e2.z) / 2; mid = [{ x: e1.x, z: mz }, { x: e2.x, z: mz }]; }
+    else if (!vert && ob[1] === 0) { const mx = (e1.x + e2.x) / 2; mid = [{ x: mx, z: e1.z }, { x: mx, z: e2.z }]; }
+    else mid = [vert ? { x: e1.x, z: e2.z } : { x: e2.x, z: e1.z }];
+    l.path = [l.pa, e1, ...mid, e2, l.pb];
+    l.segs = pathRects(l.path, hw);
+    // 鎖門：擋在 a 端門口；單向門：擋住從 b 端房間走進走廊
+    if (l.needs) {
+      const p = { x: l.pa.x + oa[0] * 1.2, z: l.pa.z + oa[1] * 1.2 };
+      l.lock = { key: l.needs[0], rect: rectOf(p.x - doorW / 2 - 0.2, p.z - doorW / 2 - 0.2, p.x + doorW / 2 + 0.2, p.z + doorW / 2 + 0.2), at: p };
+    }
+    if (l.oneWay) {
+      const p = { x: l.pb.x + ob[0] * 0.7, z: l.pb.z + ob[1] * 0.7 };
+      const vertOut = ob[0] === 0;
+      l.gate = { room: l.b, rect: vertOut ? rectOf(p.x - doorW / 2, p.z - 0.4, p.x + doorW / 2, p.z + 0.4) : rectOf(p.x - 0.4, p.z - doorW / 2, p.x + 0.4, p.z + doorW / 2), at: p };
+    }
+  }
+
+  // 牆：每個房間四邊，在門口留缺口
+  const walls = [];
+  for (const r of rooms) {
+    for (const side of ['N', 'S', 'W', 'E']) {
+      const horizontal = side === 'N' || side === 'S';
+      const len = horizontal ? r.w : r.h;
+      const origin = horizontal ? r.x0 : r.z0;
+      const fixed = side === 'N' ? r.z0 : side === 'S' ? r.z1 : side === 'W' ? r.x0 : r.x1;
+      const gaps = doors.filter((dd) => dd.room === r.id && dd.side === side).map((dd) => (horizontal ? dd.x : dd.z)).sort((p, q) => p - q);
+      let cur = origin;
+      const emit = (from, to) => {
+        if (to - from < 0.1) return;
+        walls.push(horizontal ? { x0: from, z0: fixed - 0.25, x1: to, z1: fixed + 0.25 } : { x0: fixed - 0.25, z0: from, x1: fixed + 0.25, z1: to });
+      };
+      for (const g of gaps) { emit(cur, g - doorW / 2); cur = g + doorW / 2; }
+      emit(cur, origin + len);
+    }
+  }
+
+  const walk = [...rooms.map((r) => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1, room: r.id })), ...links.flatMap((l) => l.segs.map((s) => ({ ...s, link: l.i })))];
+  const bounds = walk.reduce((b, s) => ({ x0: Math.min(b.x0, s.x0), z0: Math.min(b.z0, s.z0), x1: Math.max(b.x1, s.x1), z1: Math.max(b.z1, s.z1) }), { x0: 1e9, z0: 1e9, x1: -1e9, z1: -1e9 });
+  return { stage: d.stage, title: d.title, start: d.start, goal: d.goal, blessingCap: d.blessingCap ?? 2, rooms, byId, links, doors, walls, walk, bounds };
+}
+
+/** 圓形（半徑 r）是否完全站在可走區內：以四個方向的取樣點判斷 */
+export function isWalkable(map, x, z, r = 0.4) {
+  const pts = [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]];
+  return pts.every(([dx, dz]) => map.walk.some((s) => inRect(s, x + dx, z + dz)));
+}
+
+export function roomAt(map, x, z) {
+  return map.rooms.find((r) => inRect(r, x, z)) ?? null;
+}
+
+/** 關卡內所有鑰匙是否可從起點取得（用鑰匙與鎖逐步展開，確認不會死鎖） */
+export function reachability(map) {
+  const keys = new Set();
+  const seen = new Set([map.start]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const l of map.links) {
+      const tryGo = (from, to, allowed) => {
+        if (!seen.has(from) || seen.has(to) || !allowed) return;
+        if (l.needs && !l.needs.every((k) => keys.has(k))) return;
+        seen.add(to); grew = true;
+        const g = map.byId[to].grants; if (g) keys.add(g);
+      };
+      tryGo(l.a, l.b, true);
+      tryGo(l.b, l.a, !l.oneWay);
+    }
+  }
+  return { reached: [...seen], keys: [...keys], all: seen.size === map.rooms.length };
+}

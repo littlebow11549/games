@@ -1,0 +1,24 @@
+// 可調數值與色盤。戰鬥數值一律在 data/combat/*.json，這裡只放鏡頭、世界尺寸與色票。
+export const CAM = {
+  yaw: 0,
+  follow: 9,
+  lookAhead: 1.3,
+  landscape: { fov: 40, pitch: 52, dist: 14.5, distBoss: 17.5, focusZ: -1.0 },
+  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2 },
+};
+
+export const WORLD = { corridorW: 3, doorW: 3.2, corridorOut: 2.5, wallH: 1.3, wallT: 0.5 };
+
+export const COLORS = {
+  warn: 0xe0302a,    // 預警紅：只給敵方預警
+  ally: 0x7fc8ff,    // 我方範圍
+  spawn: 0x6fae8a,   // 出生點
+  beastcore: 0xc2402a,
+  bronze: 0xb8863b,
+  floor: { start: 0x7d848e, hub: 0x8a919b, combat: 0x7f8690, loot: 0x93896f, secret: 0x6f8c88, objective: 0x8d8296, boss: 0x96746f, rest: 0x76927f, gauntlet: 0x7a8696, vault: 0x93896f },
+  corridor: 0x626870,
+  wall: 0x4a4f58,
+  bg: 0x14161a,
+};
+
+export const HERO_ORDER = ['weiyan', 'shenting', 'baizhi'];

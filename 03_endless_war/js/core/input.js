@@ -1,129 +1,47 @@
-// 鍵盤＋觸控輸入。動作有 0.18 秒緩衝：在攻擊動作中先按下的閃避或技能，動作結束後仍會觸發。
-const KEY_ACTIONS = {
-  KeyJ: 'attack', Space: 'dodge', KeyK: 'skill', KeyL: 'ult', KeyQ: 'summon', KeyE: 'interact',
-  Tab: 'switch', Digit1: 'switch0', Digit2: 'switch1', Digit3: 'switch2',
-  KeyR: 'restart', KeyH: 'help', Escape: 'help', Enter: 'interact',
-};
-const MOVE_KEYS = {
-  KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],
-  KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0],
-};
-const JOY_MAX = 56;
+// 輸入：虛擬搖桿（觸控）、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
+const KEYS = { j: 'attack', J: 'attack', ' ': 'dodge', k: 'skill', K: 'skill', Tab: 'switch', l: 'ult', L: 'ult', q: 'summon', e: 'interact', E: 'interact', 1: 'switch0', 2: 'switch1', 3: 'switch2' };
+const DIRS = { w: [0, 1], W: [0, 1], ArrowUp: [0, 1], s: [0, -1], S: [0, -1], ArrowDown: [0, -1], a: [-1, 0], A: [-1, 0], ArrowLeft: [-1, 0], d: [1, 0], D: [1, 0], ArrowRight: [1, 0] };
 
 export class Input {
-  constructor(hud) {
-    this.down = new Set();        // 按住中的移動鍵
-    this.held = new Set();        // 按住中的動作（普攻可長按連打）
-    this.pressedAt = new Map();   // 動作 → 按下時間（秒）
-    this.joy = { id: null, ox: 0, oy: 0, x: 0, y: 0 };
-    this.lastDevice = 'keyboard';
-    this.hud = hud;
-    this.now = 0;
-    this._bindKeyboard();
-    this._bindTouch();
-  }
-
-  _press(action) {
-    this.pressedAt.set(action, this.now);
-    this.held.add(action);
-  }
-
-  _release(action) { this.held.delete(action); }
-
-  _bindKeyboard() {
+  constructor(root, joyZone, base, knob) {
+    this.down = new Set(); this.edge = new Map(); this.dirs = new Set(); this.joy = { x: 0, y: 0 }; this.enabled = true;
     window.addEventListener('keydown', (e) => {
-      if (MOVE_KEYS[e.code] || KEY_ACTIONS[e.code]) e.preventDefault();
-      this.lastDevice = 'keyboard';
-      if (MOVE_KEYS[e.code]) { this.down.add(e.code); return; }
-      const a = KEY_ACTIONS[e.code];
-      if (a && !e.repeat) this._press(a);
+      if (!this.enabled || e.repeat) return;
+      if (DIRS[e.key]) { this.dirs.add(e.key); e.preventDefault(); return; }
+      const a = KEYS[e.key]; if (a) { this.down.add(a); this.edge.set(a, performance.now()); e.preventDefault(); }
     });
-    window.addEventListener('keyup', (e) => {
-      if (MOVE_KEYS[e.code]) { this.down.delete(e.code); return; }
-      const a = KEY_ACTIONS[e.code];
-      if (a) this._release(a);
+    window.addEventListener('keyup', (e) => { this.dirs.delete(e.key); const a = KEYS[e.key]; if (a) this.down.delete(a); });
+    window.addEventListener('blur', () => { this.dirs.clear(); this.down.clear(); });
+    root.querySelectorAll('[data-act]').forEach((b) => {
+      const act = b.dataset.act;
+      b.addEventListener('pointerdown', (e) => { if (!this.enabled) return; e.preventDefault(); this.down.add(act); this.edge.set(act, performance.now()); b.classList.add('on'); b.setPointerCapture?.(e.pointerId); });
+      const up = () => { this.down.delete(act); b.classList.remove('on'); };
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
     });
-    window.addEventListener('blur', () => { this.down.clear(); this.held.clear(); this._joyEnd(); });
-  }
-
-  _bindTouch() {
-    const zone = this.hud.el.joyZone;
-    zone.addEventListener('pointerdown', (e) => {
-      if (this.joy.id !== null) return;
-      e.preventDefault();
-      this.lastDevice = 'touch';
-      zone.setPointerCapture(e.pointerId);
-      this.joy.id = e.pointerId;
-      this.joy.ox = e.clientX; this.joy.oy = e.clientY;
-      this.joy.x = 0; this.joy.y = 0;
-      this.hud.showJoy(e.clientX, e.clientY, 0, 0);
+    let pid = null, ox = 0, oy = 0;
+    const R = 46;
+    joyZone.addEventListener('pointerdown', (e) => {
+      if (pid !== null) return; pid = e.pointerId; ox = e.clientX; oy = e.clientY; joyZone.setPointerCapture(pid);
+      base.style.cssText = `display:block;left:${ox}px;top:${oy}px`; knob.style.transform = 'translate(-50%,-50%)';
     });
-    zone.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== this.joy.id) return;
-      let dx = e.clientX - this.joy.ox, dy = e.clientY - this.joy.oy;
-      const len = Math.hypot(dx, dy);
-      if (len > JOY_MAX) { dx *= JOY_MAX / len; dy *= JOY_MAX / len; }
-      this.joy.x = dx / JOY_MAX; this.joy.y = -dy / JOY_MAX;
-      this.hud.showJoy(this.joy.ox, this.joy.oy, dx, dy);
+    joyZone.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== pid) return;
+      let dx = e.clientX - ox, dy = e.clientY - oy; const l = Math.hypot(dx, dy);
+      if (l > R) { dx = dx / l * R; dy = dy / l * R; }
+      this.joy = { x: dx / R, y: -dy / R }; knob.style.transform = `translate(calc(${dx}px - 50%),calc(${dy}px - 50%))`;
     });
-    const end = (e) => { if (e.pointerId === this.joy.id) this._joyEnd(); };
-    zone.addEventListener('pointerup', end);
-    zone.addEventListener('pointercancel', end);
-
-    for (const btn of this.hud.el.actionButtons) {
-      const action = btn.dataset.act;
-      btn.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        if (e.pointerType !== 'mouse') this.lastDevice = 'touch';
-        btn.setPointerCapture(e.pointerId);
-        btn.classList.add('down');
-        this._press(action);
-      });
-      const up = () => { btn.classList.remove('down'); this._release(action); };
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointercancel', up);
-      btn.addEventListener('lostpointercapture', up);
-    }
-    // 觸控時阻止頁面捲動與雙擊縮放
-    document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.joy = { x: 0, y: 0 }; base.style.display = 'none'; };
+    joyZone.addEventListener('pointerup', end); joyZone.addEventListener('pointercancel', end);
   }
 
-  _joyEnd() {
-    this.joy.id = null; this.joy.x = 0; this.joy.y = 0;
-    this.hud.hideJoy();
+  get move() {
+    let x = this.joy.x, y = this.joy.y;
+    for (const k of this.dirs) { x += DIRS[k][0]; y += DIRS[k][1]; }
+    const l = Math.hypot(x, y); return l > 1 ? { x: x / l, y: y / l } : { x, y };
   }
-
-  /** 螢幕座標的移動向量：x 右、y 上，長度 0..1 */
-  move() {
-    let x = 0, y = 0;
-    for (const code of this.down) { x += MOVE_KEYS[code][0]; y += MOVE_KEYS[code][1]; }
-    const kl = Math.hypot(x, y);
-    if (kl > 0) { x /= kl; y /= kl; }
-    if (this.joy.id !== null) {
-      const jl = Math.hypot(this.joy.x, this.joy.y);
-      if (jl > 0.18) { x = this.joy.x; y = this.joy.y; if (jl > 1) { x /= jl; y /= jl; } }
-    }
-    return { x, y };
-  }
-
-  /** 取用一次緩衝中的動作；成功回傳 true */
-  consume(action, window = 0.18) {
-    const t = this.pressedAt.get(action);
-    if (t === undefined) return false;
-    this.pressedAt.delete(action);
-    return this.now - t <= window;
-  }
-
-  isHeld(action) { return this.held.has(action); }
-
-  peek(action, window = 0.18) {
-    const t = this.pressedAt.get(action);
-    return t !== undefined && this.now - t <= window;
-  }
-
-  tick(now) {
-    this.now = now;
-    for (const [a, t] of this.pressedAt) if (now - t > 1) this.pressedAt.delete(a);
-  }
+  pressed(a) { return this.edge.delete(a); }
+  held(a) { return this.down.has(a); }
+  /** 有推進遊戲時清掉邊緣輸入；命中停頓、字卡期間不推進，輸入保留 0.2 秒（輸入緩衝），避免吃鍵。 */
+  endFrame(stepped = true) { const now = performance.now(); for (const [a, t] of this.edge) if (stepped || now - t > 200) this.edge.delete(a); }
+  reset() { this.down.clear(); this.edge.clear(); this.dirs.clear(); this.joy = { x: 0, y: 0 }; }
 }
