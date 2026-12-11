@@ -23,6 +23,13 @@ export function playBeat(g, timings, after = () => {}) {
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }
+// 依原劇本順序供美術審稿；不排入進關前劇情。
+export const STORY_REVIEW_FLOW = {
+  ...STORY_FLOW,
+  '1-2': ['cg03', 'cg04', 'cg05', 'cg06'],
+  '2-1': ['cg07'],
+  '2-2': ['cg08'],
+};
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
 const V = () => globalThis.EW?.VERSION ?? '0';
 const url = (id) => `assets/runtime/cg/${id}.webp?v=${V()}`;
@@ -44,7 +51,7 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false } = {}) {
+export function playStory(root, ids, { reduce = false, endHint = 'story.go' } = {}) {
   return new Promise((resolve) => {
     if (!ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
@@ -52,7 +59,12 @@ export function playStory(root, ids, { reduce = false } = {}) {
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
     const review = new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
+    const previousFocus = document.activeElement;
+    el.tabIndex = -1;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
     root.appendChild(el);
+    el.focus({ preventScroll: true });
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     let bust;
@@ -85,13 +97,26 @@ export function playStory(root, ids, { reduce = false } = {}) {
         el.classList.toggle('st-dean', dean);
         if (source) bust.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
       }
-      hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
+      hint.textContent = t(i + 1 < total ? 'story.next' : endHint);
       const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
     };
-    const finish = (skipped) => { if (done) return; done = true; removeEventListener('keydown', onKey, true); el.remove(); resolve(skipped); };
+    const finish = (skipped) => {
+      if (done) return;
+      done = true;
+      removeEventListener('keydown', onKey, true);
+      el.remove();
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+      resolve(skipped);
+    };
     const next = () => { if (++i >= total) finish(false); else show(); };
     const onKey = (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        skip.focus();
+      } else if (e.key === 'Escape') {
         e.stopImmediatePropagation();
         finish(true);
       } else if ((e.key === ' ' || e.key === 'Enter') && e.target !== skip) {

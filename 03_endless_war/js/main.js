@@ -11,7 +11,7 @@ import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
-import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
+import { playStory, showLoading, loadStory, STORY_FLOW, STORY_REVIEW_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', autostart: q.get('stage') };
@@ -139,6 +139,10 @@ async function boot() {
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
+  const reviewStage = q.get('storyStage');
+  if (!flags.autostart && q.get('storyUI') === 'review' && Object.hasOwn(STORY_REVIEW_FLOW, reviewStage)) {
+    playStory(root, STORY_REVIEW_FLOW[reviewStage], { reduce: game.reduceMotion, endHint: 'story.reviewEnd' });
+  }
   document.documentElement.dataset.ready = '1';
 }
 

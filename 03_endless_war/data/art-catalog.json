@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 123247485,
-  "bytesRuntime": 8450504
+  "bytesSource": 128837428,
+  "bytesRuntime": 8913846
  },
  "items": [
   {
@@ -1240,6 +1240,84 @@
    "status": "現役"
   },
   {
+   "id": "cg_cg03",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg03.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg03_zhuyan-rises_v2.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2371738,
+   "bytesRuntime": 128586,
+   "status": "對話審稿"
+  },
+  {
+   "id": "cg_cg04",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg04.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends_v2.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2424011,
+   "bytesRuntime": 145046,
+   "status": "對話審稿"
+  },
+  {
+   "id": "cg_cg05",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg05.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet_v2.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2361818,
+   "bytesRuntime": 143890,
+   "status": "對話審稿"
+  },
+  {
+   "id": "cg_cg06",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg06.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg06_save-me_v2.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 2044605,
+   "bytesRuntime": 82466,
+   "status": "對話審稿"
+  },
+  {
+   "id": "cg_cg07",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg07.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg07_hailan-ambush.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3047360,
+   "bytesRuntime": 252148,
+   "status": "對話審稿"
+  },
+  {
+   "id": "cg_cg08",
+   "kind": "bg",
+   "runtime": "assets/runtime/cg/cg08.webp",
+   "source": "assets/source/pic/cinematics/endless_war_cg08_village-memory.png",
+   "px": [
+    780,
+    1386
+   ],
+   "bytesSource": 3063451,
+   "bytesRuntime": 232888,
+   "status": "對話審稿"
+  },
+  {
    "id": "bg_loading",
    "kind": "bg",
    "runtime": "assets/runtime/bg/bg_loading.webp",
@@ -2111,58 +2189,6 @@
    "status": "現役"
   },
   {
-   "id": "cg_cg03",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg03.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg03_zhuyan-rises_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2371738,
-   "bytesRuntime": 128586,
-   "status": "現役"
-  },
-  {
-   "id": "cg_cg04",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg04.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2626400,
-   "bytesRuntime": 152660,
-   "status": "現役"
-  },
-  {
-   "id": "cg_cg05",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg05.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2688771,
-   "bytesRuntime": 165794,
-   "status": "現役"
-  },
-  {
-   "id": "cg_cg06",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg06.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg06_save-me_v2.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 2044605,
-   "bytesRuntime": 82466,
-   "status": "現役"
-  },
-  {
    "id": "ui_ar044_joystick-base",
    "kind": "ui",
    "runtime": "assets/runtime/ui/ar044/joystick-base.png",
@@ -2251,6 +2277,84 @@
    ],
    "bytesSource": 940,
    "bytesRuntime": 755,
+   "status": "現役"
+  },
+  {
+   "id": "ui_foe_hpbar_frame",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/foe_hpbar_frame.png",
+   "source": "assets/source/pic/ui/endless_war_ui_foe_hpbar_frame_v1.png",
+   "px": [
+    128,
+    16
+   ],
+   "bytesSource": 582,
+   "bytesRuntime": 493,
+   "status": "現役"
+  },
+  {
+   "id": "ui_foe_hpbar_fill",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/foe_hpbar_fill.png",
+   "source": "assets/source/pic/ui/endless_war_ui_foe_hpbar_fill_v1.png",
+   "px": [
+    128,
+    16
+   ],
+   "bytesSource": 457,
+   "bytesRuntime": 378,
+   "status": "現役"
+  },
+  {
+   "id": "ui_foe_hpbar_fill_elite",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/foe_hpbar_fill_elite.png",
+   "source": "assets/source/pic/ui/endless_war_ui_foe_hpbar_fill_elite_v1.png",
+   "px": [
+    128,
+    16
+   ],
+   "bytesSource": 618,
+   "bytesRuntime": 535,
+   "status": "現役"
+  },
+  {
+   "id": "ui_status_wet",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/status_wet.png",
+   "source": "assets/source/pic/ui/endless_war_ui_status_wet_v1.png",
+   "px": [
+    48,
+    48
+   ],
+   "bytesSource": 2507,
+   "bytesRuntime": 2357,
+   "status": "現役"
+  },
+  {
+   "id": "ui_status_poison",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/status_poison.png",
+   "source": "assets/source/pic/ui/endless_war_ui_status_poison_v1.png",
+   "px": [
+    48,
+    48
+   ],
+   "bytesSource": 2327,
+   "bytesRuntime": 2202,
+   "status": "現役"
+  },
+  {
+   "id": "ui_status_mark",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/foe/status_mark.png",
+   "source": "assets/source/pic/ui/endless_war_ui_status_mark_v1.png",
+   "px": [
+    48,
+    48
+   ],
+   "bytesSource": 1983,
+   "bytesRuntime": 1859,
    "status": "現役"
   }
  ]

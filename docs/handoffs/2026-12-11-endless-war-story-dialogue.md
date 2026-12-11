@@ -14,3 +14,19 @@
 ## 設定冊第 50 頁
 
 此頁使用既有交接指定的「出擊畫面」第一張原圖，與載入畫面的第二張區分。移除舊審稿的厚青銅面板構圖及相關圖說。手機版、完整主冊和都市出擊分冊同步採用原圖，角色冊獨立。[出擊參考原圖](../../03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png)
+
+## 後續六幕半身對話
+
+在遊戲網址後接下列參數即可直接看指定關卡。以點按、空白鍵或 Enter 換句；最後一句可返回選單，右上可跳過。審稿模式讓總監逐段核對表情和畫面，正式關卡仍以劇本指定的戰中與喚醒事件為準。
+
+| 關卡 | 直接審稿參數 | 內容 |
+|---|---|---|
+| 1-2 反應爐街區 | `?storyUI=review&storyStage=1-2` | CG03–06，12 句。朱厭甦醒、月璃降臨、衛焰打賭、聽見求救。 |
+| 2-1 沉沒港區 | `?storyUI=review&storyStage=2-1` | CG07，3 句。海瀾伏擊獵獸部隊，與衛焰交鋒。 |
+| 2-2 深海神殿 | `?storyUI=review&storyStage=2-2` | CG08，3 句。海瀾在相柳喚醒時看見家人的記憶。 |
+
+版本依據：CG03–06 用總監修訂後的 V2，CG07–08 用已交付原圖。角色表情依 `cg-scripts.json`。朱厭的「……救我……」採 CG06 原有半身人影，保留消散效果。六張背景按需載入，資產目錄標記為對話審稿。此批沒有新增立繪或重寫劇情。
+
+[六張實機畫面](../../03_endless_war/assets/records/ar040_story_chapters_review/overview.jpg) · [來源與交付校驗](../../03_endless_war/assets/records/ar040_story_chapters_review/scenes.csv)
+
+合訂本在戰鬥與介面章新增三頁，分別收錄 1-1、1-2 及港區兩關的實機對話。總監的 V2.3 複審紀錄已通過 CG03、CG06 的 V2。共享分支收件時執行目錄只存有 CG01、02，本批將既有 CG03–08 轉為可讀取的 WebP。

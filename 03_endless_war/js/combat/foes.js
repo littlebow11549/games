@@ -6,7 +6,13 @@ import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 
 const TIER_COLOR = { fodder: 0x9a7a52, minion: 0x8c6a4a, heavy: 0x7a4b3a, elite: 0x6b3f6b, boss: 0x7a3030, prop: 0xa05a3a };
-const barGeo = new THREE.PlaneGeometry(1, 0.12);
+const barGeo = new THREE.PlaneGeometry(1, 0.125);
+// 頭頂血條（AR-051 D段）：框疊在填色上；填色依血量從右側裁掉（各敵人 clone 一份貼圖以各自調 repeat）
+const BAR_TEX = {};
+const barTex = (n) => {
+  if (!BAR_TEX[n]) { const tx = new THREE.TextureLoader().load(`assets/runtime/ui/foe/${n}.png?v=${globalThis.EW?.VERSION ?? '0'}`); tx.colorSpace = THREE.SRGBColorSpace; tx.magFilter = THREE.LinearFilter; BAR_TEX[n] = tx; }
+  return BAR_TEX[n];
+};
 
 export function resolveDef(data, id) {
   const E = data.enemies, B = data.bosses;
@@ -42,10 +48,12 @@ export class Foe {
     this.mesh = placeholderMesh(def.model, { radius: def.radius, height: def.height, color: TIER_COLOR[def.tier] ?? 0x888888, box: def.isProp });
     this.mesh.position.set(x, 0, z);
     this.bar = new THREE.Group();
-    const bg = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: 0x111111, depthTest: false }));
-    this.fill = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: 0xe8c14a, depthTest: false }));
-    bg.renderOrder = 10; this.fill.renderOrder = 11; this.fill.position.z = 0.001;
-    this.bar.add(bg, this.fill);
+    const strong = def.tier === 'elite' || def.isBoss;
+    const fillMap = barTex(strong ? 'foe_hpbar_fill_elite' : 'foe_hpbar_fill').clone();
+    this.fill = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ map: fillMap, transparent: true, depthTest: false }));
+    const frame = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ map: barTex('foe_hpbar_frame'), transparent: true, depthTest: false }));
+    this.fill.renderOrder = 10; frame.renderOrder = 11; frame.position.z = 0.001;
+    this.bar.add(this.fill, frame);
     this.bar.scale.set(Math.max(1, def.radius * 2.2), 1, 1);
     this.bar.position.y = def.height + 0.3;
     this.mesh.add(this.bar);
@@ -283,8 +291,8 @@ export class Foe {
     m.position.set(this.x, 0, this.z);
     m.rotation.y = Math.atan2(this.face.x, this.face.z);
     m.userData.body.material.emissive?.setHex(this.flash > 0 ? 0xffffff : (this.vuln.t > 0 ? 0x553300 : 0x000000));
-    this.fill.scale.x = Math.max(0.001, this.hpFrac);
-    this.fill.position.x = -(1 - this.hpFrac) / 2;
+    const hf = Math.max(0.001, this.hpFrac);
+    this.fill.scale.x = hf; this.fill.position.x = -(1 - hf) / 2; this.fill.material.map.repeat.x = hf;
     this.bar.quaternion.copy(this.g.camera.quaternion);
     this.bar.quaternion.premultiply(m.quaternion.clone().invert());
   }
