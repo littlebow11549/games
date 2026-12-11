@@ -81,15 +81,21 @@ export function playStory(root, ids, { reduce = false } = {}) {
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
     p.id = 'story-current-line';
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
-    let bust;
-    if (review) {
-      bust = document.createElement('img');
-      bust.className = 'st-bust';
-      bust.alt = '';
-      bust.draggable = false;
-      bust.hidden = true;
-      img.after(bust);
-    }
+    const portraitCache = new Map();
+    const portraitSource = (line) => line?.speaker === 'sijing' ? 'portrait_sijing_story'
+      : line?.portrait || (AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    const portraitFor = (source) => {
+      if (!portraitCache.has(source)) {
+        const node = new Image();
+        node.className = 'st-bust';
+        node.alt = '';
+        node.draggable = false;
+        node.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
+        portraitCache.set(source, node.decode().then(() => node, () => null));
+      }
+      return portraitCache.get(source);
+    };
+    let bust = null, visibleSource = null;
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null;
     const show = () => {
       const l = lines[i];
@@ -102,14 +108,22 @@ export function playStory(root, ids, { reduce = false } = {}) {
         whoImg.hidden = review || !AVATARS.has(l.speaker);
         if (!whoImg.hidden) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`;
       }
-      if (bust) {
-        const portrait = l.portrait || (AVATARS.has(l.speaker) ? `portrait_${l.speaker}_neutral` : null);
-        const dean = l.speaker === 'sijing';
-        const source = dean ? 'portrait_sijing_story' : portrait;
-        bust.hidden = !source;
-        el.classList.toggle('st-speaking', Boolean(source));
-        el.classList.toggle('st-dean', dean);
-        if (source) bust.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
+      if (review) {
+        const source = portraitSource(l);
+        if (source !== visibleSource) {
+          bust?.remove(); bust = null; visibleSource = null;
+          // 立繪未解碼時先留原 CG，避免套上失焦背景卻沒有正確角色。
+          el.classList.remove('st-speaking', 'st-dean');
+          const lineIndex = i;
+          if (source) portraitFor(source).then((node) => {
+            if (!node || done || i !== lineIndex) return;
+            img.after(node); bust = node; visibleSource = source;
+            el.classList.add('st-speaking');
+            el.classList.toggle('st-dean', l.speaker === 'sijing');
+          });
+        }
+        const upcoming = portraitSource(lines[i + 1]);
+        if (upcoming) portraitFor(upcoming);
       }
       hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
       const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
