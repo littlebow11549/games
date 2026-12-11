@@ -38,6 +38,7 @@ for n in 'common_back common_close dialog_skip common_slider_knob common_slider_
 AVATAR_BOX = {'weiyan': (450, 330, 540), 'shenting': (450, 370, 540), 'baizhi': (497, 400, 620), 'yueli': (440, 370, 600), 'hailan': (540, 500, 560)}
 items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 640, {'q': 88}))
 items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v2.png', 'bg/bg_title.webp', 780, {'q': 70}))
+items.append(('title_trio_v5', 'bg', 'style/endless_war_style01_main-menu_v5.png', 'bg/title_trio_v5.webp', 780, {'q': 80}))
 for st in '1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split():  # AR-050 選關主視覺（1-1 沿用 bg_title）
     items.append((f'keyart_{st}', 'bg', f'keyart/endless_war_keyart_{st}.png', f'bg/keyart_{st}.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))

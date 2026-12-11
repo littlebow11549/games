@@ -148,6 +148,7 @@
  "menu.desc.1-2": "反応炉街区へ進み、暴走する朱厭を目覚めさせろ。",
  "menu.party": "出撃編成",
  "menu.start": "作戦開始",
+ "title.start": "ゲーム開始",
  "menu.settings": "設定",
  "load.enter": "{area}へ突入",
  "load.failed": "ゲームの読み込みに失敗しました。",

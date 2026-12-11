@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title data-i18n="title">…</title>
+<link rel="icon" type="image/webp" href="assets/runtime/ui/ui_logo_title.webp">
 <script src="js/version.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="boot" data-i18n="boot.loading">…</div>
+
+<section id="title" hidden data-i18n-aria="title">
+  <div class="title-poster">
+    <div class="title-logo"><canvas class="title-flames" aria-hidden="true"></canvas><img alt="" draggable="false" width="640" height="487"></div>
+    <button id="title-settings" class="ew-menu-gear" type="button" data-i18n-aria="menu.settings"></button>
+    <button id="title-start" class="ew-menu-action" type="button" data-i18n="title.start"></button>
+  </div>
+</section>
 
 <div id="menu" hidden>
   <img class="logo" alt="" draggable="false">

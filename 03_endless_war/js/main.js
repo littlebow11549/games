@@ -9,6 +9,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
@@ -115,10 +116,25 @@ async function boot() {
     if (i < 0 || i >= open.length) { keyart.show(picked, dir); return; }
     picked = open[i]; audio.play('sfx_ui_tap'); paintBrief(dir);
   });
-  $('#menu-gear').addEventListener('click', () => {
-    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
+  const title = $('#title');
+  $('#title .title-logo img').src = $('#menu .logo').src;
+  const poster = new URL(`assets/runtime/bg/title_trio_v5.webp?v=${V}`, document.baseURI);
+  title.style.setProperty('--title-art', `url("${poster.href}")`);
+  const syncTitleFire = mountTitleFire(title, () => game.reduceMotion);
+  $('#title-start').addEventListener('click', () => {
+    title.hidden = true;
+    $('#menu').hidden = false;
+    $('#menu-start').focus({ preventScroll: true });
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('#menu button, #overlay button')) audio.play('sfx_ui_tap'); });
+  const openSettings = () => {
+    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
+  };
+  $('#menu-gear').addEventListener('click', openSettings);
+  $('#title-settings').addEventListener('click', openSettings);
+  $('#overlay').addEventListener('change', (event) => {
+    if (!title.hidden && event.target.matches('[data-set="reduceMotion"]')) syncTitleFire();
+  });
+  document.addEventListener('click', (e) => { if (e.target.closest('#title button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
   // 暫停：X 關閉（繼續）、「操作說明」點開才看、「回選單」要二次確認。
@@ -139,7 +155,10 @@ async function boot() {
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
-  $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
+  const directStage = flags.autostart && levels[flags.autostart];
+  const chapterPreview = flags.dev && q.has('storyChapter');
+  title.hidden = !!(directStage || chapterPreview);
+  $('#menu').hidden = !chapterPreview || !!directStage;
   $('#boot').remove();
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }

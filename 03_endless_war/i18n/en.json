@@ -148,6 +148,7 @@
  "menu.desc.1-2": "Push into the Reactor District and awaken the raging Zhuyan.",
  "menu.party": "Squad",
  "menu.start": "Deploy",
+ "title.start": "Start Game",
  "menu.settings": "Settings",
  "load.enter": "Entering {area}",
  "load.failed": "Some game resources could not be loaded.",
