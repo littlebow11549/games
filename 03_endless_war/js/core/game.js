@@ -68,7 +68,9 @@ export class Game {
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup(); this.foeOverlays?.warm(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
     this.stage = new Stage(this, id);
-    this.meter = 0; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
+    // QA starts ready to preview real ultimates; never grant resonance in the campaign.
+    this.meter = this.flags.quickPass ? this.data.resonance.meter.max : 0;
+    this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);

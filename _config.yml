@@ -22,3 +22,7 @@ exclude:
   - 03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png
   # Memory Crash ships the lightweight copies under assets/runtime/video; keep masters in Git only.
   - 01_memory_crash/assets/source/video
+  # Keep production runtime assets; these are editable concept/character references and unused skill masters.
+  - 02_brave_guy/assets/source/pic/concept
+  - 02_brave_guy/assets/source/pic/sheet
+  - 02_brave_guy/assets/_alternate/character-skills/source

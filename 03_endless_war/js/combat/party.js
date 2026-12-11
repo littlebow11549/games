@@ -6,7 +6,8 @@ import { TargetLock } from './target-lock.js';
 import { HERO_ORDER } from '../core/config.js';
 import { hitShape, normalize } from './shapes.js';
 import { BlessFx } from './bless-fx.js';
-import { t } from '../core/i18n.js';
+import { hasKey, t } from '../core/i18n.js';
+import { heroUltArtKey } from '../ui/presentation.js';
 
 const hex = (s) => parseInt(s.replace('#', ''), 16);
 
@@ -313,7 +314,9 @@ export class Party {
     const sec = bond ? 0.8 : u.params.castSec;
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
-    g.pres.cutIn({ heroId: h.id, name: bond ? bond.nameZh : u.nameZh, color: h.css, sec: u.cutIn.sec, portrait: bond ? bond.cutIn.portrait : u.cutIn.portrait, artKey: !bond && h.id === 'weiyan' ? 'weiyan-bifang' : null });
+    const move = bond ?? u;
+    g.pres.cutIn({ heroId: h.id, name: move.nameKey && hasKey(move.nameKey) ? t(move.nameKey) : move.nameZh,
+      color: h.css, sec: u.cutIn.sec, portrait: move.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
     g.pres.impact(u.impactFrame);
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }

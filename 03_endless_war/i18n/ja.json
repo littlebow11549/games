@@ -228,5 +228,11 @@
  "menu.area.3": "雷暴浮遊都市",
  "menu.area.4": "荒野鉱山",
  "menu.area.5": "崑崙コア",
- "menu.area.6": "鏡淵"
+ "menu.area.6": "鏡淵",
+  "combat.ult.weiyan_ult.name": "畢方・焚天",
+  "combat.ult.shenting_ult.name": "雷霆万鈞",
+  "combat.ult.baizhi_ult.name": "九尾の天狐",
+  "combat.ult.yueli_ult.name": "聖女の奇跡",
+  "combat.ult.hailan_ult.name": "文鰩・潮嘯",
+  "combat.ult.shipo_ult.name": "旋亀・鎮岳"
 }

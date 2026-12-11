@@ -41,3 +41,5 @@ body:has(#story) .ew-quick-bar { visibility: hidden; }
 body:has(#overlay:not([hidden])) .ew-quick-bar, body:has(#cutin.on) .ew-quick-bar { visibility: hidden; }
 body:has(#menu:not([hidden])) .ew-quick-clear, body:has(#title:not([hidden])) .ew-quick-clear,
 body:has(#worldmap:not([hidden])) .ew-quick-clear { display: none; }
+
+.ew-quick-previews select,.ew-quick-previews button { flex:1 1 0; width:auto; min-width:0; }

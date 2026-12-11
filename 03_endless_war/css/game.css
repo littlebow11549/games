@@ -616,3 +616,18 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
     76% 94%, 62% 95%, 45% 96%, 25% 97%, 10% 97%, 0 98%);
 }
 .cut-approved img { display:block; position:absolute; left:-19.0217%; top:-126.5625%; width:146.7391%; height:auto; max-width:none; }
+
+.cut-composition { display:none; }
+#cutin[data-art="composition"] .cut-composition.selected {
+  display:block; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(96vw,1050px,140dvh); height:auto; pointer-events:none;
+  box-shadow:0 14px 75px #03050bdc;
+}
+#cutin[data-art="composition"] :is(.cut-ports,.cut-art) { display:none; }
+#cutin[data-art="composition"] .cut-name {
+  position:absolute; top:calc(50% + min(13vw,144px,20dvh)); left:calc(50% - min(44vw,480px,64dvh));
+  transform:translateY(-50%) rotate(-5deg) skewX(-5deg); max-width:min(52vw,530px,76dvh);
+  font-size:clamp(17px,4.15vw,48px); letter-spacing:.025em; line-height:1.05; overflow-wrap:anywhere;
+  color:#fff5d7; text-shadow:0 2px 0 #352313,0 0 12px var(--hero);
+  z-index:1; -webkit-text-stroke:2px #211b25;
+}

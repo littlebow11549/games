@@ -228,5 +228,11 @@
  "menu.area.3": "Stormfloat City",
  "menu.area.4": "Wasteland Mine",
  "menu.area.5": "Kunlun Core",
- "menu.area.6": "Mirror Abyss"
+ "menu.area.6": "Mirror Abyss",
+  "combat.ult.weiyan_ult.name": "Bifang: Skyfire",
+  "combat.ult.shenting_ult.name": "Thunderfall",
+  "combat.ult.baizhi_ult.name": "Nine-Tailed Fox",
+  "combat.ult.yueli_ult.name": "Maiden’s Miracle",
+  "combat.ult.hailan_ult.name": "Wenyao Tidecall",
+  "combat.ult.shipo_ult.name": "Guardian Tortoise"
 }
