@@ -195,3 +195,14 @@
 ### 第 9 項｜半身對話介面審稿
 
 使用者要求撤下方框，對話使用人物半身像。審稿版以半身人物搭配無框漸暗字幕。衛焰和沈霆依劇本使用既有表情立繪，司鏡使用定案人物頁的半身裁圖，旁白保留場景全幅。[逐張預覽、操作與版本依據](../handoffs/2026-12-11-endless-war-story-dialogue.md)
+
+## 總監複審 V2.3 退回項目（2026-12-11，待製作）
+
+已通過並接入遊戲的：10 個主框 v2、對話名牌與選項、碎片進度框、分頁、首領血條、失控度填色、7 款 v4 圖示符號、速度線與集中線 v2、預警 v2、雜訊與流動貼圖、CG03 v2、CG06 v2、祝福卡面與圖示。以下要修：
+
+| 檔名 | 問題 | 怎麼改 |
+|---|---|---|
+| `icons/endless_war_icon_skill_hailan_atk_v5_glyph(_88).png` | 44 px 下看起來像香蕉或牛角，看不出是水刃 | 刃身後緣加浪頭捲曲和兩三顆水滴，刃尖改成浪峰鋸齒；維持單色符號 |
+| `icons/endless_war_icon_skill_bond_weiyan_shenting_v5_glyph(_88).png` | 火焰旁的鉤形讀不出是雷 | 鉤形改成穿過火焰的鋸齒分叉閃電，與火交叉，表示「同心」 |
+| `ui/endless_war_ui_common_{primary,secondary}_{normal,pressed,disabled}_v3.png` | v2 是深綠矩形加銅框，和已定案 ui01 v3、ui05 v2 的淺玉色箭頭切角按鈕不一致 | **等使用者選定按鈕方案後再做**；建議依 `ui/endless_war_ar044_manga/primary-button.png`、`secondary-button.png` 的輪廓補按下與停用兩態 |
+| HUD 搖桿、隊伍頭像框、血條框 v2 | 黑底銅橘，疊在 ui02 v2 上跳色 | **不用重做**，遊戲改用 AR-044 切片 |
