@@ -138,7 +138,7 @@ async function boot() {
     title.hidden = true;
     $('#menu').hidden = true;
     map.show();
-    game.menuTrack = 'bgm_title';
+    game.menuTrack = 'bgm_map';
     audio.music(game.menuTrack);
     $('#wm-back').focus({ preventScroll: true });
   };
@@ -190,6 +190,8 @@ async function boot() {
   $('#wm-back').addEventListener('click', () => {
     map.hide();
     title.hidden = false;
+    game.menuTrack = 'bgm_title';
+    audio.music(game.menuTrack);
     $('#title-start').focus({ preventScroll: true });
   });
   const openSettings = () => {

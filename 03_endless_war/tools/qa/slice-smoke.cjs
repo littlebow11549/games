@@ -81,8 +81,20 @@ function serve() {
     const until = (f, a, ms = 20000) => page.waitForFunction(f, a, { timeout: ms });
     await page.goto(`${base}/index.html?dev=all`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    const waitForTrack = (id) => until(expected => {
+      const track = __game.audio.curMusic;
+      return track?.id === expected && !track.deck.el.paused && track.deck.el.currentTime > 0;
+    }, id);
     await page.click('#title-start');
     await page.click('#op-skip');
+    await waitForTrack('bgm_map');
+    await page.click('#wm-back');
+    await waitForTrack('bgm_title');
+    await page.click('#title-start');
+    await page.click('#op-skip');
+    await page.click('.wm-node.open[data-zone="1"]');
+    await page.click('#menu-back');
+    await waitForTrack('bgm_map');
     await page.click('.wm-node.open[data-zone="1"]');
     const sys = report.systems = {};
 
