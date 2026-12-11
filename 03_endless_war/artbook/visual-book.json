@@ -1961,6 +1961,76 @@
       "background": "#192B38"
     },
     {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "送行｜人物與旁白",
+      "intro": "1-1 的旁白保留城市全景。人物開口時，姓名與台詞直接疊在半身像下方。",
+      "columns": 4,
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/01-narration.png",
+          "label": "序章　城市全景"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/02-sijing.png",
+          "label": "司鏡　送行"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/03-weiyan.png",
+          "label": "衛焰　微笑"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/04-shenting.png",
+          "label": "沈霆　叮囑"
+        }
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "朱厭｜從甦醒到求救",
+      "intro": "1-2 的十二句台詞依序讀過甦醒、降臨、打賭與喚醒。朱厭開口時保留原畫中正在消散的人影。",
+      "columns": 4,
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/weiyan.jpg",
+          "label": "朱厭甦醒　衛焰"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/yueli.jpg",
+          "label": "降臨　月璃"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/baizhi.jpg",
+          "label": "打賭　白芷"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/zhuyan.jpg",
+          "label": "喚醒　朱厭"
+        }
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "海瀾｜伏擊與記憶",
+      "intro": "2-1 的海瀾把衛焰視為敵人。到了 2-2，九張臉勾起她的漁村記憶，同一人物由憤怒轉為悲傷。",
+      "columns": 2,
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-angry.jpg",
+          "label": "2-1　沉沒港區"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-sad.jpg",
+          "label": "2-2　深海神殿"
+        }
+      ]
+    },
+    {
       "kind": "landscape",
       "title": "末世都市",
       "section": "places",
