@@ -40,13 +40,8 @@
 
 ## 1-1 中央車站｜出擊確認畫面
 
-使用者指定「出擊／返回」平均寬度，並請美術直接設計整頁。此版為 AR-040 第 29 項的構圖審稿，原線繼續負責介面切件。以都市概念圖 V3 的列車、斷軌與交通塔作為場景；三人使用 AR-042 既有常態半身畫，名下分別標出畢方、夔、九尾狐。主、次按鈕沿用 V2.3 淺玉與深玉箭頭。
+依《無盡之戰》平台與方向定案，出擊簡報、選單、劇情與過場只用直式，橫式僅適用於戰鬥。本次撤回先前誤列的橫式出擊試排。第 29 項原線的切件狀態依需求單追蹤。[定案守則第 4 項](../../03_endless_war/KICKOFF.md) · [專案規劃第一節](../../03_endless_war/PLAN.md)
 
-| 畫布 | 內容左右留白 | 操作列總寬 | 出擊與返回（各） | 中距 |
-|---|---:|---:|---:|---:|
-| 840 × 598 審稿 | 48 px | 744 px | 366 × 59 px | 12 px |
-| 390 × 844 手機 | 18 px | 354 px | 171 × 58 px | 12 px |
+390×844 直式稿沿用都市概念圖 V3 與 AR-042 的三名常態半身立繪。隊員姓名下各標示山海血脈。內容左右各留 18 px，隊伍列與按鈕列同寬 354 px。出擊與返回各 171×58 px，中距 12 px，兩端對齊隊伍卡。設定冊第 78 頁僅收本張直式美術審稿。
 
-兩個版本的三張隊伍卡與按鈕列共用左右邊界。按鈕寬為（內容寬 − 中距）÷ 2。已在輸出尺寸逐張檢查人名、任務文案、角色裁切與圖示位置。設定冊第 78 頁收錄兩種尺寸，本輪交付靜態美術，待使用者驗收。
-
-[840 × 598 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-wide.png) · [390 × 844 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png) · [可編輯版面與原圖連結](../../03_endless_war/assets/records/ar040_briefing_layout)
+[直式 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png) · [可編輯直式原稿](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.svg)

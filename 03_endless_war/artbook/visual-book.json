@@ -312,6 +312,9 @@
     },
     "ar051_miniboss01": {
       "file": "03_endless_war/assets/source/pic/sheet/endless_war_miniboss01_input_v1.png"
+    },
+    "ar040_central_station_briefing_phone": {
+      "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png"
     }
   },
   "pages": [
@@ -2054,22 +2057,14 @@
       "source": "sheet18 V3 ／ 三視輸入圖待審"
     },
     {
-      "kind": "gallery",
+      "kind": "portrait",
       "section": "play",
-      "series": "AR-040　／　出擊簡報",
+      "asset": "ar040_central_station_briefing_phone",
       "title": "中央車站｜出擊確認",
-      "intro": "以車站與斷軌提示作戰地點。隊伍卡呈現人物與山海血脈，下方的出擊與返回各占半欄。",
-      "columns": 2,
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-wide.png",
-          "label": "840 × 598　版面審稿"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png",
-          "label": "390 × 844　手機直式"
-        }
-      ]
+      "eyebrow": "1-1 ／ 手機直式",
+      "caption": "中央車站的斷軌與列車交代任務地點。下方並列衛焰、沈霆與白芷，出擊和返回各占半欄，外緣對齊隊伍卡。",
+      "note": "390 × 844 px；雙鍵各寬 171 px，中距 12 px。",
+      "source": "AR-040 ／ 出擊簡報美術審稿"
     },
     {
       "kind": "landscape",
