@@ -1,0 +1,531 @@
+{
+  "art_request": "AR-040",
+  "state": "供美術驗收",
+  "raster": "2× RGBA PNG",
+  "slice_order": "左、上、右、下，原始 PNG 像素",
+  "parts": {
+    "panel_modal": {
+      "item": 10,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_panel_modal.png",
+      "css_px": [
+        340,
+        390
+      ],
+      "png_px": [
+        680,
+        780
+      ],
+      "slice_2x_ltrb": [
+        90,
+        56,
+        90,
+        50
+      ],
+      "notes": "高度依內容拉伸；頂部保留鼎耳。",
+      "reference": null,
+      "name_zh": "彈窗底框",
+      "sha256": "ed6391d2d4709d1cec9cca9275907e7142474a259a6246b108ac5e7050bb1772",
+      "stretch_test_2x": [
+        [
+          544,
+          624
+        ],
+        [
+          850,
+          975
+        ]
+      ]
+    },
+    "panel_title_plaque": {
+      "item": 11,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_panel_title_plaque.png",
+      "css_px": [
+        160,
+        44
+      ],
+      "png_px": [
+        320,
+        88
+      ],
+      "slice_2x_ltrb": [
+        60,
+        22,
+        60,
+        22
+      ],
+      "notes": "",
+      "reference": null,
+      "name_zh": "彈窗標題牌",
+      "sha256": "0016844917180cd4f6ce9407ce32d9daf04f23e41433c6a826d24005696c6afd",
+      "stretch_test_2x": [
+        [
+          256,
+          70
+        ],
+        [
+          400,
+          110
+        ]
+      ]
+    },
+    "segment_normal": {
+      "item": 12,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_segment_normal.png",
+      "css_px": [
+        64,
+        36
+      ],
+      "png_px": [
+        128,
+        72
+      ],
+      "slice_2x_ltrb": [
+        24,
+        16,
+        24,
+        16
+      ],
+      "notes": "",
+      "reference": null,
+      "name_zh": "一般",
+      "sha256": "9567e45ad46221bfdeb7f0b4884fb4d3a8b7212b48ed5d395c2a24aecbab7cdf",
+      "stretch_test_2x": [
+        [
+          102,
+          58
+        ],
+        [
+          160,
+          90
+        ]
+      ]
+    },
+    "segment_selected": {
+      "item": 12,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_segment_selected.png",
+      "css_px": [
+        64,
+        36
+      ],
+      "png_px": [
+        128,
+        72
+      ],
+      "slice_2x_ltrb": [
+        24,
+        16,
+        24,
+        16
+      ],
+      "notes": "",
+      "reference": null,
+      "name_zh": "已選",
+      "sha256": "1a9d07483c49d416c521c12cf29132c63aae1beda66c771f15eb2b4a6572d6e6",
+      "stretch_test_2x": [
+        [
+          102,
+          58
+        ],
+        [
+          160,
+          90
+        ]
+      ]
+    },
+    "segment_pressed": {
+      "item": 12,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_segment_pressed.png",
+      "css_px": [
+        64,
+        36
+      ],
+      "png_px": [
+        128,
+        72
+      ],
+      "slice_2x_ltrb": [
+        24,
+        16,
+        24,
+        16
+      ],
+      "notes": "",
+      "reference": null,
+      "name_zh": "按下",
+      "sha256": "dde4dedb7ccdb5bd394c9b703ae09dc1f169286eb83a25bc37ddfe83e05d9125",
+      "stretch_test_2x": [
+        [
+          102,
+          58
+        ],
+        [
+          160,
+          90
+        ]
+      ]
+    },
+    "row_divider": {
+      "item": 13,
+      "group": "設定與暫停",
+      "file": "endless_war_ui_row_divider.png",
+      "css_px": [
+        300,
+        4
+      ],
+      "png_px": [
+        600,
+        8
+      ],
+      "slice_2x_ltrb": null,
+      "notes": "",
+      "reference": null,
+      "name_zh": "設定列分隔",
+      "sha256": "40ecf958650c617ccae0bdfa1f72c87a40f3deb352991b40662c0cf4fbb22cdb"
+    },
+    "hud_pause_normal": {
+      "item": 14,
+      "group": "戰鬥",
+      "file": "endless_war_ui_hud_pause_normal.png",
+      "css_px": [
+        52,
+        52
+      ],
+      "png_px": [
+        104,
+        104
+      ],
+      "slice_2x_ltrb": null,
+      "notes": "",
+      "reference": "endless_war_ar044_manga/hud-pause-frame.png + action-pause.png",
+      "name_zh": "暫停鍵・一般",
+      "sha256": "4dd4b6ed28cd5059cd7192ee2cb639ebe26a0b2af699d16a61e000310edf2645"
+    },
+    "hud_pause_pressed": {
+      "item": 14,
+      "group": "戰鬥",
+      "file": "endless_war_ui_hud_pause_pressed.png",
+      "css_px": [
+        52,
+        52
+      ],
+      "png_px": [
+        104,
+        104
+      ],
+      "slice_2x_ltrb": null,
+      "notes": "",
+      "reference": "endless_war_ar044_manga/hud-pause-frame.png + action-pause.png",
+      "name_zh": "暫停鍵・按下",
+      "sha256": "cb9e747d57c462516fba26ac69f84b0f9c921e94d994caa7195935240c5b723d"
+    },
+    "briefing_frame": {
+      "item": 29,
+      "group": "出擊簡報",
+      "file": "endless_war_ui_briefing_frame.png",
+      "css_px": [
+        360,
+        550
+      ],
+      "png_px": [
+        720,
+        1100
+      ],
+      "slice_2x_ltrb": [
+        90,
+        188,
+        90,
+        260
+      ],
+      "notes": "左隊伍、右敵情；底部保留任務與行動區。",
+      "reference": null,
+      "name_zh": "首領關雙欄框",
+      "sha256": "40199f188e5652392ee4ea9dcced093cd65e2e0fd5cb24143b873a0373d7879a",
+      "stretch_test_2x": [
+        [
+          576,
+          880
+        ],
+        [
+          900,
+          1375
+        ]
+      ]
+    },
+    "boss_banner": {
+      "item": 30,
+      "group": "首領提示",
+      "file": "endless_war_ui_boss_banner.png",
+      "css_px": [
+        450,
+        120
+      ],
+      "png_px": [
+        900,
+        240
+      ],
+      "slice_2x_ltrb": null,
+      "notes": "左端饕餮，標題欄位 x=135…382。",
+      "reference": null,
+      "name_zh": "首領戰橫幅",
+      "sha256": "fa3aee14f5b33ef45a390155513d6651d10a479c36ec09dac08b27d544e8d959"
+    },
+    "common_confirm_panel": {
+      "item": 31,
+      "group": "確認視窗",
+      "file": "endless_war_ui_common_confirm_panel.png",
+      "css_px": [
+        280,
+        200
+      ],
+      "png_px": [
+        560,
+        400
+      ],
+      "slice_2x_ltrb": [
+        90,
+        58,
+        90,
+        48
+      ],
+      "notes": "",
+      "reference": null,
+      "name_zh": "回選單確認框",
+      "sha256": "294416f4dfba1bf305863da5a3efe50d58a8f5fe5a4004105e07fc927a698f1c",
+      "stretch_test_2x": [
+        [
+          448,
+          320
+        ],
+        [
+          700,
+          500
+        ]
+      ]
+    },
+    "hud_overdrive_frame": {
+      "item": 32,
+      "group": "戰鬥",
+      "file": "endless_war_ui_hud_overdrive_frame.png",
+      "css_px": [
+        120,
+        8
+      ],
+      "png_px": [
+        240,
+        16
+      ],
+      "slice_2x_ltrb": [
+        14,
+        4,
+        14,
+        4
+      ],
+      "notes": "內窗透空，從下層顯示已定案的丹紅填色。",
+      "reference": null,
+      "name_zh": "失控度條框",
+      "sha256": "04c674fcb0d879fd4d6443622ad4fe8a853eab370a1226bfee6b1d19449658e9",
+      "stretch_test_2x": [
+        [
+          192,
+          13
+        ],
+        [
+          300,
+          20
+        ]
+      ]
+    }
+  },
+  "browser_review": {
+    "ref": "e83a81ecf71a5dc0ded8c4d4184a52da105aeda0",
+    "viewport": [
+      390,
+      844
+    ],
+    "sizes": {
+      "01-settings": [
+        [
+          ".ov-card",
+          25,
+          180,
+          340,
+          484
+        ],
+        [
+          "#ov-title",
+          120,
+          213,
+          150,
+          46
+        ],
+        [
+          ".set-row.diff",
+          131,
+          282,
+          212,
+          50
+        ],
+        [
+          ".ov-close",
+          310,
+          191,
+          44,
+          44
+        ]
+      ],
+      "02-briefing": [
+        [
+          ".ov-card",
+          16,
+          147,
+          358,
+          550
+        ],
+        [
+          ".br-party",
+          41,
+          256,
+          142,
+          299
+        ],
+        [
+          ".br-boss",
+          189,
+          256,
+          160,
+          192
+        ],
+        [
+          "#ov-body",
+          46,
+          591,
+          298,
+          23
+        ],
+        [
+          ".ov-actions button:first-child",
+          41,
+          647,
+          148,
+          44
+        ],
+        [
+          ".ov-actions button:last-child",
+          201,
+          647,
+          148,
+          44
+        ]
+      ],
+      "03-pause": [
+        [
+          ".ov-card",
+          25,
+          157,
+          340,
+          530
+        ],
+        [
+          ".ov-actions",
+          47,
+          619,
+          296,
+          44
+        ],
+        [
+          ".ov-close",
+          310,
+          168,
+          44,
+          44
+        ]
+      ],
+      "04-confirm": [
+        [
+          ".ov-card",
+          55,
+          320,
+          280,
+          204
+        ],
+        [
+          "#ov-body",
+          76,
+          407,
+          238,
+          42
+        ],
+        [
+          ".ov-actions button:first-child",
+          102,
+          459,
+          88,
+          44
+        ],
+        [
+          ".ov-actions button:last-child",
+          200,
+          459,
+          88,
+          44
+        ]
+      ],
+      "05-boss": [
+        [
+          "#btn-help",
+          330,
+          8,
+          52,
+          52
+        ],
+        [
+          "#banner",
+          8,
+          194,
+          374,
+          100
+        ],
+        [
+          "#banner b",
+          167,
+          217,
+          99,
+          33
+        ],
+        [
+          "#bossbar",
+          134,
+          124,
+          244,
+          45
+        ],
+        [
+          ".pm-od",
+          58,
+          44,
+          51,
+          6
+        ]
+      ]
+    },
+    "checks": {
+      "approvedMenuStylesAndPositions": true,
+      "difficultySelect": true,
+      "briefingActionsEqualWidth": true,
+      "confirmCancelReturnsToPause": true,
+      "bossOverlayClear": {
+        "story": false,
+        "overlay": false,
+        "loading": false,
+        "top": "view"
+      }
+    },
+    "errors": [],
+    "failedArt": []
+  }
+}
