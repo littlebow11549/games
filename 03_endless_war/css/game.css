@@ -282,108 +282,85 @@ body.dev-all #objective, body.dev-all #room-name, body.dev-all #meter, body.dev-
 .ov-actions button:not(:first-child):not(.danger) { background: #2b3039; color: #ecebe6; border: 2px solid #8a929e; }
 .set-row.diff.lang button { min-width: 0; padding: 0 10px; }
 
-/* AR-040 story caption review. Nine-slice guides are measured on the 2x artwork. */
+
+/* AR-040 review: full-bleed speaker portraits and an unframed subtitle area. */
+#story.dialog-review { overflow: hidden; isolation: isolate; }
+#story.dialog-review.st-speaking .st-img {
+  filter: blur(4px) brightness(.38) saturate(.75);
+  transform: scale(1.03);
+}
+#story.dialog-review .st-bust {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(50px, 9%, 95px);
+  width: 100%;
+  height: 81%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+#story.dialog-review.st-dean .st-bust {
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 35%;
+}
+#story.dialog-review::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #0b12192e, transparent 18%, transparent 49%, #0b12193b 62%, #081019ed 84%, #081019 100%);
+}
 #story.dialog-review .st-cap {
-  left: max(12px, env(safe-area-inset-left));
-  right: max(12px, env(safe-area-inset-right));
-  bottom: calc(14px + var(--safe-b));
-  min-height: 120px;
-  padding: 27px 21px 14px;
-  color: #fff7e5;
+  z-index: 1;
+  bottom: 0;
+  inset-inline: 0;
+  min-height: 136px;
+  padding: 0 max(24px, env(safe-area-inset-right)) calc(16px + var(--safe-b)) max(24px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   border: 0;
   border-radius: 0;
-  background: transparent;
-  isolation: isolate;
-}
-#story.dialog-review .st-cap::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: solid transparent;
-  border-width: 38.5px 30.5px 30px;
-  border-image: url("../assets/source/pic/ui/ar040_v2/story_caption_panel.png") 77 61 60 61 fill stretch;
-  pointer-events: none;
-}
-#story.dialog-review .st-cap::after {
-  content: "";
-  position: absolute;
-  inset: 4.5px auto auto 50%;
-  width: 47px;
-  height: 16.5px;
-  transform: translateX(-50%);
-  background: url("../assets/source/pic/ui/endless_war_ui_dialog_panel_v2_crest.png") center / contain no-repeat;
-  pointer-events: none;
-}
-#story.dialog-review .st-cap p {
-  font-size: clamp(16px, 4.4vw, 19px);
-  line-height: 1.52;
-  overflow-wrap: anywhere;
-  text-shadow: 0 1px 2px #081712;
+  background: linear-gradient(transparent, #081019f5 40%);
+  color: #faf6ec;
 }
 #story.dialog-review .st-who {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% - 8px);
-  left: 13px;
-  max-width: 64%;
-  min-height: 39px;
-  gap: 6px;
-  margin: 0;
-  padding: 2px 18px;
+  gap: 9px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
   border-radius: 0;
-  background: transparent;
+  background: none;
   box-shadow: none;
-  color: #ffe4aa;
-  isolation: isolate;
+  color: #ffca83;
+  font-size: 18px;
+  letter-spacing: .09em;
+  text-shadow: 0 1px 5px #07101f;
 }
-#story.dialog-review .st-who::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: solid transparent;
-  border-width: 9px 15px;
-  border-image: url("../assets/source/pic/ui/endless_war_ui_dialog_nameplate_v2.png") 18 30 fill stretch;
+#story.dialog-review .st-who::before { content: ""; width: 20px; height: 2px; background: currentColor; }
+#story.dialog-review .st-who[data-speaker="shenting"] { color: #cabdff; }
+#story.dialog-review .st-who[data-speaker="sijing"] { color: #a6e6ff; }
+#story.dialog-review .st-who img[hidden] + b { padding: 0; }
+#story.dialog-review .st-cap p {
+  font-size: clamp(17px, 4.6vw, 20px);
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 5px #081019;
 }
-#story.dialog-review .st-portrait-frame {
-  position: relative;
-  flex: 0 0 34px;
-  height: 34px;
-  overflow: hidden;
-  border: 1px solid #b99858;
-  border-radius: 50%;
-  background: #172c2a;
+#story.dialog-review .st-foot {
+  margin-top: 13px;
+  opacity: 1;
+  color: #bfccd0;
 }
-#story.dialog-review .st-who img {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-#story.dialog-review .st-who img.st-expression {
-  position: absolute;
-  top: -3px;
-  left: -50%;
-  width: 200%;
-  height: auto;
-  border-radius: 0;
-}
-#story.dialog-review .st-foot { margin-top: 7px; color: #e5d7b7; opacity: 1; }
 #story.dialog-review .st-foot small { opacity: 1; }
 #story.dialog-review .st-skip {
+  z-index: 2;
   right: max(12px, env(safe-area-inset-right));
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-inline: 10px;
-  border: 1px solid #b49358;
-  border-radius: 7px;
-  background: #10231fee;
-  color: #fff2cf;
-}
-#story.dialog-review .st-skip::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  background: var(--ui-skip) center / contain no-repeat;
+  min-width: 56px;
+  border: 0;
+  background: #0810199c;
+  color: #fff9ec;
 }

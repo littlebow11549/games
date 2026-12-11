@@ -192,6 +192,6 @@
 
 [八隻精靈總覽](../../03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png) · [390×844 三選一示意](../../03_endless_war/assets/records/ar040_blessing_review/blessing-390x844.png) · [角色、尺寸與檔案校驗](../../03_endless_war/assets/records/ar040_blessing_review/manifest.csv)
 
-### 第 9 項｜對話字幕框審稿
+### 第 9 項｜半身對話介面審稿
 
-720 × 240 無字框沿用 V2 拆層並保留獨立額飾。390 × 844 已驗證旁白、姓名及表情頭像三種狀態，等待使用者驗收。[原圖、實機截圖與開啟方式](../handoffs/2026-12-11-endless-war-story-dialogue.md)
+使用者要求撤下方框，對話使用人物半身像。審稿版以半身人物搭配無框漸暗字幕。衛焰和沈霆依劇本使用既有表情立繪，司鏡使用定案人物頁的半身裁圖，旁白保留場景全幅。[逐張預覽、操作與版本依據](../handoffs/2026-12-11-endless-war-story-dialogue.md)

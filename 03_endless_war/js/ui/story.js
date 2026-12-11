@@ -37,12 +37,14 @@ export function playStory(root, ids, { reduce = false } = {}) {
     root.appendChild(el);
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
-    let portraitFrame;
+    let bust;
     if (review) {
-      portraitFrame = document.createElement('span');
-      portraitFrame.className = 'st-portrait-frame';
-      whoImg.replaceWith(portraitFrame);
-      portraitFrame.append(whoImg);
+      bust = document.createElement('img');
+      bust.className = 'st-bust';
+      bust.alt = '';
+      bust.draggable = false;
+      bust.hidden = true;
+      img.after(bust);
     }
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null;
     const show = () => {
@@ -53,14 +55,17 @@ export function playStory(root, ids, { reduce = false } = {}) {
       who.hidden = !named; who.dataset.speaker = l.speaker;
       if (named) {
         whoName.textContent = t(`story.name.${l.speaker}`);
-        whoImg.hidden = !AVATARS.has(l.speaker);
-        if (portraitFrame) portraitFrame.hidden = whoImg.hidden;
-        if (!whoImg.hidden) {
-          const expression = review && l.portrait;
-          const portrait = expression || `avatar_${l.speaker}`;
-          whoImg.classList.toggle('st-expression', Boolean(expression));
-          whoImg.src = `assets/runtime/portraits/${portrait}.webp?v=${V()}`;
-        }
+        whoImg.hidden = review || !AVATARS.has(l.speaker);
+        if (!whoImg.hidden) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`;
+      }
+      if (bust) {
+        const portrait = l.portrait || (AVATARS.has(l.speaker) ? `portrait_${l.speaker}_neutral` : null);
+        const dean = l.speaker === 'sijing';
+        const source = dean ? 'portrait_sijing_story' : portrait;
+        bust.hidden = !source;
+        el.classList.toggle('st-speaking', Boolean(source));
+        el.classList.toggle('st-dean', dean);
+        if (source) bust.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
       }
       hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
       const nx = lines[i + 1]; if (nx && nx.img !== cur) new Image().src = url(nx.img);
