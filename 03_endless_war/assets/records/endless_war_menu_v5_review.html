@@ -9,13 +9,16 @@
 body { margin: 0; background: #0a1016 }
 main { position: relative; margin: auto; width: min(100vw, max(390px, 56.25dvh)); height: 100dvh; overflow: hidden;
   background: linear-gradient(#0a101640, #0a101600 32%, #0a101600 72%, #0a101665 89%, #0a1016cd), url(../source/pic/style/endless_war_style01_main-menu_v5.png) 50% 40% / cover; }
-.logo { position: absolute; top: calc(env(safe-area-inset-top) + 7dvh); left: 50%; width: min(300px,74%,46dvh); transform: translateX(-50%); filter: drop-shadow(0 6px 14px #000d) }
+.logo { position: absolute; top: calc(env(safe-area-inset-top) + 7dvh); left: 50%; width: min(300px,74%,46dvh); transform: translateX(-50%); isolation: isolate; pointer-events: none }
+.logo img { position: relative; display: block; width: 100%; filter: drop-shadow(0 3px 6px #000a) }
+.title-flames { position: absolute; left: -10%; top: -13.14%; width: 120%; height: 126.28%; pointer-events: none }
 .ew-menu-gear { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px }
 .ew-menu-action { position: absolute; left: 22px; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom)) }
 </style>
 <main aria-label="主選單美術預覽">
-  <img class="logo" alt="無盡之戰" src="../runtime/ui/ui_logo_title.webp">
+  <div class="logo"><canvas class="title-flames" aria-hidden="true"></canvas><img alt="無盡之戰" src="../runtime/ui/ui_logo_title.webp"></div>
   <button class="ew-menu-gear" type="button" aria-label="設定"></button>
   <button class="ew-menu-action" type="button">開始遊戲</button>
 </main>
+<script type="module" src="endless_war_menu_logo_fire.js"></script>
 </html>

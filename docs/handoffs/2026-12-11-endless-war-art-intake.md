@@ -67,3 +67,9 @@
 - [無字背景 852 × 1846](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v5.png) · [手機合成預覽 780 × 1688](../../03_endless_war/assets/records/endless_war_menu_v5_phone.png) · [審稿版面](../../03_endless_war/assets/records/endless_war_menu_v5_review.html)。Chromium 驗證 320 × 690 與 390 × 844，後者以 2 倍像素輸出。壓暗漸層集中在底部按鈕區，三人臉部保留逆光。
 - **過場候選**：[衛焰與畢方的車站晨光無字原圖](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v4.png)。使用者同意可用於部分過場，具體場次由劇情線安排。沿用這份無字母圖，勿拿印有 Logo、按鈕的手機截圖作為過場。尚未接進劇情播放。
 - 美術唯讀複核通過：三人臉部輪廓獨立、動勢一致，Logo、齒輪與主按鈕避開臉和手。待使用者審稿。
+
+**主選單 Logo 火焰**　沿雙翼外緣及尾羽疊加橙金火舌，讓少量火星沿羽尖上升。火焰位在原 Logo 下層，四秒一循環。沿用圖 2 的主按鈕及設定齒輪。工程可參考[效果原始檔](../../03_endless_war/assets/records/endless_war_menu_logo_fire.js)與[主選單頁](../../03_endless_war/assets/records/endless_war_menu_v5_review.html)的圖層順序、尺寸、動畫停啟。效果只用在此頁，支援減少動態偏好及切離分頁暫停。
+
+[四秒手機動態示意](../../03_endless_war/assets/records/endless_war_menu_v5_logo_fire.mp4) · [減少動態模式的手機預覽](../../03_endless_war/assets/records/endless_war_menu_v5_phone.png)。交付位於美術審稿分支。
+
+Chromium 以 390 × 844 試播並驗證減少動態模式固定影格，另以 320 × 690 檢查 Logo 邊界。美術複核手機合成及 31 張抽幀，標題、人物與操作鈕清晰。此次為主選單美術審稿，正式出擊畫面仍採原版。
