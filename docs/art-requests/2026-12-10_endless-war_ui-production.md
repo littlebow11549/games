@@ -218,3 +218,7 @@
 已核對 11 關的區號、兩態合成像素和透明邊界，並在 390×844 標題畫面截圖上試排 44 px 節點。五區地名取自繁中關卡資料作為地標。此批為美術審稿，地圖程式接入待定。
 
 [兩態及六枚節點總覽](../../03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
+
+### 首批介面分工｜2026-12-11
+
+本線認領第 1–7、10–14、29–32、34、35 項的缺件與手機套圖。第 14 項以 AR-044 暫停鍵切片為底。通用 primary／secondary 三態與兩枚技能符號由已登記的 V2.3 線製作。
