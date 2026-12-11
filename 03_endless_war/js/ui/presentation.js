@@ -2,6 +2,7 @@
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
+const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png?v=${globalThis.EW?.VERSION ?? '0'}`;
 const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
 export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
@@ -20,6 +21,7 @@ export class Presentation {
     this.stats = { flashes: 0, flashSkipped: 0, onoShown: 0, cutIns: 0, sparks: 0, sparkSkipped: 0 };
     this.hitstop = 0;
     this.cutEl = root.querySelector('#cutin');
+    this.approvedArt = null;
     this.impactEl = root.querySelector('#impact');
     this.onoLayer = root.querySelector('#ono-layer');
     this.sparkLayer = root.querySelector('#spark-layer');
@@ -95,7 +97,7 @@ export class Presentation {
   }
 
   /** 戰鬥開始時預載隊員立繪（喊招用），首屏不載。 */
-  warm(heroIds) { if (typeof Image === 'undefined') return; for (const h of heroIds) { const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
+  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); for (const h of heroIds) { const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal') {
@@ -113,9 +115,18 @@ export class Presentation {
     return true;
   }
 
-  cutIn({ heroId, name, color, sec = 1, portrait }) {
+  warmApprovedArt() {
+    if (this.approvedArt || !this.cutEl || typeof Image === 'undefined') return;
+    const frame = document.createElement('div'); frame.className = 'cut-approved';
+    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    frame.append(img); this.cutEl.append(frame);
+    this.approvedArt = img; img.src = approvedCutIn();
+  }
+
+  cutIn({ heroId, name, color, sec = 1, portrait, artKey }) {
     this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
-    this.cut.push({ heroId, name, color, sec: this.reduce() ? sec / 2 : sec, portrait });
+    if (artKey === 'weiyan-bifang') this.warmApprovedArt();
+    this.cut.push({ heroId, name, color, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
 
@@ -127,6 +138,8 @@ export class Presentation {
     if (this.panelTimer > 0 && (this.panelTimer -= dtReal) <= 0) this.panelEl?.classList.remove('on');
     const cur = this.cut.tick(dtReal, (c) => {
       if (!this.cutEl) return;
+      const loaded = this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
+      this.cutEl.dataset.art = c.artKey === 'weiyan-bifang' && loaded ? c.artKey : '';
       this.cutEl.style.setProperty('--hero', c.color);
       this.cutEl.querySelector('.cut-name').textContent = c.name;
       this.cutEl.querySelector('.cut-art').dataset.assetId = [].concat(c.portrait ?? '').join(' ');

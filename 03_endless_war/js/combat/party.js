@@ -313,7 +313,7 @@ export class Party {
     const sec = bond ? 0.8 : u.params.castSec;
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
-    g.pres.cutIn({ heroId: h.id, name: bond ? bond.nameZh : u.nameZh, color: h.css, sec: u.cutIn.sec, portrait: bond ? bond.cutIn.portrait : u.cutIn.portrait });
+    g.pres.cutIn({ heroId: h.id, name: bond ? bond.nameZh : u.nameZh, color: h.css, sec: u.cutIn.sec, portrait: bond ? bond.cutIn.portrait : u.cutIn.portrait, artKey: !bond && h.id === 'weiyan' ? 'weiyan-bifang' : null });
     g.pres.impact(u.impactFrame);
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }

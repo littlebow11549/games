@@ -172,7 +172,7 @@ export class Hud {
     const grid = document.createElement('dl'); grid.className = 'end-stats';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
-    if (win && g.stage.id === '1-2' && stats.awakenedBossId === 'beast01' && !g.flags.quickPass) {
+    if (win && g.stage.id === '1-2' && (g.flags.quickPass || stats.awakenedBossId === 'beast01')) {
       const challenge = document.createElement('button');
       challenge.type = 'button'; challenge.className = 'card choice'; challenge.textContent = t('btn.kaijuZhuyan');
       challenge.addEventListener('click', async () => {

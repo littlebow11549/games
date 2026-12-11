@@ -600,3 +600,19 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 /* Full, uncropped approved artwork inside the existing settings scroll pane. */
 .set-ult-list img.set-ult-approved { grid-column: 1/-1; width: min(100%,270px); height: auto; aspect-ratio: 270/442; justify-self: center; margin: 4px 0 5px; }
+
+/* Approved Wei Yan panel, displayed as a crop of the exact reviewed image.
+ * Crop rectangle in the 270 × 442 reference: x=35..219, y=162..290.
+ * The jagged silhouette masks the phone frame and unrelated gameplay. */
+#cutin[data-art="weiyan-bifang"] .cut-art,
+#cutin[data-art="weiyan-bifang"] .cut-ports,
+#cutin[data-art="weiyan-bifang"] .cut-name { display:none; }
+.cut-approved { display:none; }
+#cutin[data-art="weiyan-bifang"] .cut-approved {
+  display:block; position:relative; width:min(94vw, 530px, 100dvh); aspect-ratio:184/128;
+  pointer-events:none; overflow:hidden; clip-path:polygon(
+    0 36%, 7% 34%, 19% 27%, 30% 25%, 50% 18%, 60% 16%, 68% 10%,
+    79% 4%, 89% 1%, 100% 1%, 100% 91%, 94% 92%, 85% 94%,
+    76% 94%, 62% 95%, 45% 96%, 25% 97%, 10% 97%, 0 98%);
+}
+.cut-approved img { display:block; position:absolute; left:-19.0217%; top:-126.5625%; width:146.7391%; height:auto; max-width:none; }

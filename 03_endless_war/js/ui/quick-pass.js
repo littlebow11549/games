@@ -2,17 +2,17 @@
 const TEXT = {
   'zh-Hant': {
     entry: '快速過關測試', mode: '測試模式', explain: '自由選關或一鍵結算，不記錄通關與獎勵。',
-    stages: '測試關卡', go: '進入關卡', clear: '一鍵過關',
+    stages: '測試關卡', go: '進入關卡', clear: '一鍵過關', preview: '試播衛焰大招',
     exit: '回正式模式', busy: '演出進行中，結束後即可換關。',
   },
   en: {
     entry: 'Quick Pass test', mode: 'Test mode', explain: 'Choose a stage or clear it in one tap. Progress and rewards are not saved.',
-    stages: 'Test stage', go: 'Enter stage', clear: 'Clear stage now',
+    stages: 'Test stage', go: 'Enter stage', clear: 'Clear stage now', preview: 'Preview Wei Yan’s ultimate',
     exit: 'Return to normal mode', busy: 'Wait for the current sequence to finish.',
   },
   ja: {
     entry: 'クイッククリアテスト', mode: 'テストモード', explain: 'ステージ選択とワンタップクリアができます。進行や報酬は保存されません。',
-    stages: 'テストステージ', go: 'ステージへ', clear: '即時クリア',
+    stages: 'テストステージ', go: 'ステージへ', clear: '即時クリア', preview: '衛焰の必殺技をプレビュー',
     exit: '通常モードに戻る', busy: '演出が終わってから切り替えてください。',
   },
 };
@@ -72,7 +72,8 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
   const actions = element(doc, 'div', '', 'ew-quick-actions');
   const go = element(doc, 'button', words.go);
   const clear = element(doc, 'button', words.clear, 'ew-quick-trigger ew-quick-clear');
-  go.type = clear.type = 'button';
+  const preview = element(doc, 'button', words.preview);
+  go.type = clear.type = preview.type = 'button';
   const exit = element(doc, 'a', words.exit, 'ew-quick-exit');
   exit.href = quickPassHref(href, false);
   const feedback = element(doc, 'p', '', 'ew-quick-feedback');
@@ -100,15 +101,26 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
   panel.addEventListener('toggle', refresh);
   root.addEventListener('menu', refresh);
   go.addEventListener('click', () => jump(quickPassStage(game.stage?.id, stages, select.value)));
-  clear.addEventListener('click', () => {
-    if (game.phase !== 'combat' || !game.stage || game.stage.done || game.paused || game.storyOn
+  function canAct() {
+    return !(game.phase !== 'combat' || !game.stage || game.stage.done || game.paused || game.storyOn
       || game.kaijuOn || game.openingActive || game.briefingOn || game.blessingOpen
       || game.awakening || game.pres?.cutActive || doc.getElementById('story')
-      || !doc.getElementById('loading')?.hidden || !doc.getElementById('overlay')?.hidden) return;
+      || !doc.getElementById('loading')?.hidden || !doc.getElementById('overlay')?.hidden);
+  }
+  clear.addEventListener('click', () => {
+    if (!canAct()) return;
     panel.open = false;
     game.stage.clearForQuickPass();
   });
-  actions.append(go);
+  preview.addEventListener('click', () => {
+    if (!canAct()) return;
+    const ult = game.data.heroes?.heroes?.find(h => h.id === 'weiyan')?.ult;
+    if (!ult) return;
+    panel.open = false;
+    game.pres.cutIn({ heroId: 'weiyan', name: ult.nameZh, color: '#ef7d2c',
+      sec: ult.cutIn.sec, portrait: ult.cutIn.portrait, artKey: 'weiyan-bifang' });
+  });
+  actions.append(go, preview);
   body.append(explain, select, actions, exit, feedback);
   panel.append(control, body);
   const bar = element(doc, 'div', '', 'ew-quick-bar');
