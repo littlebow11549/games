@@ -175,7 +175,7 @@ function serve() {
     await ev(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
     const a2 = await ev(() => ({ ...__dev.state().audio, hidden: __game.audio.hidden }));
     sys.audio = { a1, hid, a2, audioRequests: audioReq.length };
-    if (!a1.unlocked || !a1.muted || !a1.savedMuted || a1.fetches !== 0 || a1.missingFiles !== 0 || audioReq.length) problems.push(`音訊狀態異常 ${JSON.stringify(sys.audio)}`);
+    if (!a1.unlocked || !a1.muted || !a1.savedMuted || a1.missingFiles !== 0 || !audioReq.some((u) => /bgm_.*\.mp3/.test(u))) problems.push(`音訊狀態異常 ${JSON.stringify(sys.audio)}`);
     if (!hid.hidden || hid.gain !== 0 || a2.hidden) problems.push(`背景分頁靜音異常 ${JSON.stringify(sys.audio)}`);
     if (!/bgm_/.test(a2.music ?? '')) problems.push(`沒有切換 BGM ${a2.music}`);
     await page.reload(); await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });

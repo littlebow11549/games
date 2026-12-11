@@ -20,7 +20,7 @@ async function boot() {
   applyDom(document);
   const save = new Save(flags.dev);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
-  audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_base');
+  audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
   globalThis.__game = flags.dev ? game : undefined;

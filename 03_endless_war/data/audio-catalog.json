@@ -8,9 +8,11 @@
  "missingFilePolicy": "silent-no-error",
  "spec": {
   "sampleRateHz": 48000,
-  "sourceFormat": "WAV 24-bit（接受 ComfyUI 原生 44.1k，由音訊部轉 48k）",
-  "runtimeFormat": "ogg vorbis（音效）／ogg（音樂），音訊部轉檔",
-  "truePeakMaxDb": -1
+  "sourceFormat": "音樂母檔＝使用者交付的 Suno MP3（約 190 kbps，不轉 WAV 冒充無損）；音效母檔＝WAV 16-bit 44.1k mono",
+  "runtimeFormat": "MP3（libmp3lame）。音樂 128 kbps 立體聲 44.1 kHz，以 HTMLAudioElement 串流；音效 96 kbps 單聲道，decodeAudioData。不用 ogg：iOS Safari 不可靠。",
+  "truePeakMaxDb": -1,
+  "musicTargetLufs": -16,
+  "musicTruePeakMaxDb": -1
  },
  "tiers": {
   "critical": {
@@ -73,8 +75,19 @@
    "prompt": "short soft digital interface tick, clean glassy click, sci-fi menu button, dry, subtle",
    "negativeExtra": "long tail, beep melody",
    "source": "assets/source/sfx/endless_war_sfx_ui_tap_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_ui_tap.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_ui_tap_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_ui_tap_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_ui_tap_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -20.4,
+    "truePeakDb": -4.3,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_ui_confirm",
@@ -95,8 +108,18 @@
    "prompt": "two-note rising sci-fi confirm chime with a faint bronze bell overtone, clean, short",
    "negativeExtra": "long reverb, melody, drums",
    "source": "assets/source/sfx/endless_war_sfx_ui_confirm_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_ui_confirm.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_ui_confirm_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_ui_confirm_v01.mp3"
+   ],
+   "measured": {
+    "lufs": -20.4,
+    "truePeakDb": -3.9,
+    "onsetMs": 0,
+    "variantsDelivered": 1,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_ui_clear",
@@ -117,8 +140,18 @@
    "prompt": "short heroic victory stinger sound effect, bronze bianzhong bell strikes with a rising synth swell and a soft taiko hit, resolves cleanly in 3 seconds",
    "negativeExtra": "full song, vocals, long melody",
    "source": "assets/source/sfx/endless_war_sfx_ui_clear_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_ui_clear.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_ui_clear_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_ui_clear_v01.mp3"
+   ],
+   "measured": {
+    "lufs": -15.4,
+    "truePeakDb": -2.1,
+    "onsetMs": 0,
+    "variantsDelivered": 1,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_wy_atk",
@@ -141,8 +174,20 @@
    "prompt": "fast fiery punch whoosh with soft fist impact and a small burning crackle, martial arts game attack, dry and tight",
    "negativeExtra": "explosion, voice, long tail",
    "source": "assets/source/sfx/endless_war_sfx_wy_atk_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_wy_atk.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_wy_atk_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_wy_atk_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_wy_atk_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_wy_atk_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -18.3,
+    "truePeakDb": -1.5,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_wy_flamedash",
@@ -165,8 +210,19 @@
    "prompt": "explosive fire dash: sharp ignition whoosh racing forward then a burst of flame at the end, punchy",
    "negativeExtra": "voice, music, long reverb",
    "source": "assets/source/sfx/endless_war_sfx_wy_flamedash_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_wy_flamedash.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_wy_flamedash_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_wy_flamedash_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_wy_flamedash_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.8,
+    "truePeakDb": -2.0,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_wy_featherkick",
@@ -189,8 +245,19 @@
    "prompt": "spinning flaming kick, circular whoosh with feathery fire flutter and a crisp impact at the end",
    "negativeExtra": "voice, music",
    "source": "assets/source/sfx/endless_war_sfx_wy_featherkick_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_wy_featherkick.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_wy_featherkick_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_wy_featherkick_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_wy_featherkick_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.9,
+    "truePeakDb": -1.3,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_wy_ult",
@@ -213,8 +280,19 @@
    "prompt": "giant firebird leaps and slams the ground: rising flame roar, brief silence, then a massive fiery ground impact with burning debris, cinematic",
    "negativeExtra": "music, voice, speech, bird chirping",
    "source": "assets/source/sfx/endless_war_sfx_wy_ult_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_wy_ult.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_wy_ult_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_wy_ult_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_wy_ult_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -1.9,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_st_atk",
@@ -237,8 +315,20 @@
    "prompt": "electric spear thrust: sharp whoosh with a crackling lightning snap on impact, tight and dry",
    "negativeExtra": "voice, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_st_atk_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_st_atk.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_st_atk_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_st_atk_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_st_atk_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_st_atk_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -18.3,
+    "truePeakDb": -1.7,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_st_chain",
@@ -261,8 +351,19 @@
    "prompt": "chain lightning arcing between targets: crackling electric zaps jumping repeatedly, ending in a thunder pop",
    "negativeExtra": "voice, music, sustained hum",
    "source": "assets/source/sfx/endless_war_sfx_st_chain_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_st_chain.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_st_chain_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_st_chain_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_st_chain_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.9,
+    "truePeakDb": -1.6,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_st_stomp",
@@ -285,8 +386,19 @@
    "prompt": "thunder stomp: heavy foot slam on the ground with a shockwave of lightning, deep thud and electric crack",
    "negativeExtra": "voice, music",
    "source": "assets/source/sfx/endless_war_sfx_st_stomp_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_st_stomp.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_st_stomp_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_st_stomp_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_st_stomp_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -17.1,
+    "truePeakDb": -2.4,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_st_ult",
@@ -309,8 +421,19 @@
    "prompt": "massive thunderclap ultimate: building electric charge, then a huge lightning strike with deep thunder boom and rolling rumble, cinematic",
    "negativeExtra": "music, voice, rain",
    "source": "assets/source/sfx/endless_war_sfx_st_ult_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_st_ult.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_st_ult_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_st_ult_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_st_ult_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -2.9,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_bz_atk",
@@ -333,7 +456,7 @@
    "prompt": "small spirit fox fireball shot: soft magical whoosh with airy flame flutter, light and quick",
    "negativeExtra": "voice, music, explosion",
    "source": "assets/source/sfx/endless_war_sfx_bz_atk_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_bz_atk.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_bz_atk.mp3",
    "status": "等待外部交付"
   },
   {
@@ -357,8 +480,19 @@
    "prompt": "healing zone cast: warm magical shimmer with soft chimes and a gentle purifying whoosh, comforting",
    "negativeExtra": "voice, music, melody, harsh",
    "source": "assets/source/sfx/endless_war_sfx_bz_healzone_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_bz_healzone.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_bz_healzone_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_bz_healzone_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_bz_healzone_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.4,
+    "truePeakDb": -4.4,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_bz_foxorbs",
@@ -381,8 +515,19 @@
    "prompt": "burst of many small fox fire orbs scattering outwards: rapid airy ignition pops and light whooshes",
    "negativeExtra": "voice, music, big explosion",
    "source": "assets/source/sfx/endless_war_sfx_bz_foxorbs_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_bz_foxorbs.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_bz_foxorbs_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_bz_foxorbs_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_bz_foxorbs_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.3,
+    "truePeakDb": -2.3,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_bz_ult",
@@ -405,8 +550,19 @@
    "prompt": "nine-tailed fox ultimate: mystical rising chime shimmer, ethereal swell, then a bright radiant burst of spirit fire, cinematic",
    "negativeExtra": "music, voice, singing",
    "source": "assets/source/sfx/endless_war_sfx_bz_ult_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_bz_ult.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_bz_ult_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_bz_ult_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_bz_ult_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -3.8,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_hero_atk_heavy",
@@ -431,8 +587,20 @@
    "prompt": "heavy punch finisher impact: deep thump with a sharp crack and short rumble, punchy martial arts game",
    "negativeExtra": "voice, music, long reverb",
    "source": "assets/source/sfx/endless_war_sfx_hero_atk_heavy_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_atk_heavy.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -16.6,
+    "truePeakDb": -1.7,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_hero_dodge",
@@ -457,8 +625,18 @@
    "prompt": "quick dash evade whoosh, airy short swish with a light cloth rustle, dry",
    "negativeExtra": "voice, music, impact",
    "source": "assets/source/sfx/endless_war_sfx_hero_dodge_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_dodge.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_hero_dodge_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_hero_dodge_v01.mp3"
+   ],
+   "measured": {
+    "lufs": -19.3,
+    "truePeakDb": -2.2,
+    "onsetMs": 0,
+    "variantsDelivered": 1,
+    "variantsRejected": 2
+   }
   },
   {
    "id": "sfx_hero_hurt",
@@ -479,8 +657,20 @@
    "prompt": "player damage feedback: sharp body hit with a short electric buzz and a dull thud, clear and readable, no voice",
    "negativeExtra": "voice, scream, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_hero_hurt_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_hurt.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_hero_hurt_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -1.6,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pres_cutin_in",
@@ -503,8 +693,19 @@
    "prompt": "manga cut-in card slam: fast rising whoosh into a sharp paper snap and a low thud with a bronze bell hit, short and dramatic",
    "negativeExtra": "voice, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_pres_cutin_in_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_cutin_in.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_cutin_in_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pres_cutin_in_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_cutin_in_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -1.2,
+    "onsetMs": 6,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pres_impact_heavy",
@@ -529,8 +730,20 @@
    "prompt": "heavy comic book impact frame accent: punchy low thud with sharp crack transient and a short sub boom, tight",
    "negativeExtra": "voice, music, long reverb",
    "source": "assets/source/sfx/endless_war_sfx_pres_impact_heavy_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_heavy.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -16.4,
+    "truePeakDb": -1.5,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pres_impact_invert",
@@ -555,8 +768,19 @@
    "prompt": "black and white inversion flash: reverse suck-in then a glassy crack with metal clang and a sub drop, sharp and dramatic",
    "negativeExtra": "voice, music, melody",
    "source": "assets/source/sfx/endless_war_sfx_pres_impact_invert_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_invert.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_invert_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pres_impact_invert_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_impact_invert_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.9,
+    "truePeakDb": -3.5,
+    "onsetMs": 7,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pres_crit",
@@ -580,8 +804,19 @@
    "prompt": "bright sharp critical hit ping with a metallic snap and a tiny sparkle, very short",
    "negativeExtra": "voice, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_pres_crit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_crit.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_crit_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pres_crit_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_crit_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -15.4,
+    "truePeakDb": -2.1,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pres_ono_accent",
@@ -604,8 +839,21 @@
    "prompt": "tiny tonal accent pop, short mallet on bronze with a soft click, clean, like a manga sound word appearing",
    "negativeExtra": "voice, speech, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_pres_ono_accent_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_ono_accent.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_ono_accent_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v03.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v04.mp3"
+   ],
+   "measured": {
+    "lufs": -18.4,
+    "truePeakDb": -1.8,
+    "onsetMs": 0,
+    "variantsDelivered": 4,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_foe_hit",
@@ -629,8 +877,21 @@
    "prompt": "dull flesh and carapace impact, short wet thud with a crunchy shell crack, creature hit",
    "negativeExtra": "voice, music, metal, long tail",
    "source": "assets/source/sfx/endless_war_sfx_foe_hit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_hit.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_hit_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_foe_hit_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v03.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v04.mp3"
+   ],
+   "measured": {
+    "lufs": -18.4,
+    "truePeakDb": -1.3,
+    "onsetMs": 0,
+    "variantsDelivered": 4,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_foe_die",
@@ -651,8 +912,20 @@
    "prompt": "small mutated creature death: a short shriek cut off, body bursting into shimmering energy particles, quick",
    "negativeExtra": "music, long tail, human voice",
    "source": "assets/source/sfx/endless_war_sfx_foe_die_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_die.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_die_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_foe_die_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_die_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_die_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -18.3,
+    "truePeakDb": -3.8,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_tell_warn",
@@ -676,7 +949,7 @@
    "prompt": "short clear danger warning blip, two sharp electronic pings, readable and urgent, not musical",
    "negativeExtra": "melody, music, long tail, soft",
    "source": "assets/source/sfx/endless_war_sfx_tell_warn_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_tell_warn.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_tell_warn.mp3",
    "status": "等待外部交付"
   },
   {
@@ -701,7 +974,7 @@
    "prompt": "mutated beast growl then fast charging rush, low guttural snarl into a rapid stomping dash",
    "negativeExtra": "music, human voice, long tail",
    "source": "assets/source/sfx/endless_war_sfx_foe_e01_charge_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e01_charge.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e01_charge.mp3",
    "status": "等待外部交付"
   },
   {
@@ -726,7 +999,7 @@
    "prompt": "corrosive spit: wet gurgle then a hissing acid spray with sizzle",
    "negativeExtra": "music, human voice, explosion",
    "source": "assets/source/sfx/endless_war_sfx_foe_e02_spit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e02_spit.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e02_spit.mp3",
    "status": "等待外部交付"
   },
   {
@@ -751,8 +1024,19 @@
    "prompt": "unstable core fuse: rapidly accelerating beeping and sizzling hiss building tension, ends right before a blast",
    "negativeExtra": "melody, explosion, music",
    "source": "assets/source/sfx/endless_war_sfx_foe_e04_fuse_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e04_fuse.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e04_fuse_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_foe_e04_fuse_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_e04_fuse_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.8,
+    "truePeakDb": -3.9,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_foe_e04_pop",
@@ -776,8 +1060,19 @@
    "prompt": "compact core explosion: bright pop and boom with a quick shockwave and crackling sparks, no long tail",
    "negativeExtra": "music, voice, long reverb",
    "source": "assets/source/sfx/endless_war_sfx_foe_e04_pop_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e04_pop.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e04_pop_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_foe_e04_pop_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_e04_pop_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.7,
+    "truePeakDb": -1.8,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_foe_e05_screech",
@@ -801,7 +1096,7 @@
    "prompt": "mutated winged beast screech followed by a fast diving whoosh, shrill and sharp",
    "negativeExtra": "music, human voice, bird song",
    "source": "assets/source/sfx/endless_war_sfx_foe_e05_screech_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e05_screech.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e05_screech.mp3",
    "status": "等待外部交付"
   },
   {
@@ -828,7 +1123,7 @@
    "prompt": "armored brute low roar and heavy grunt, deep chest rumble with a ground slam thud",
    "negativeExtra": "music, human voice, high pitch",
    "source": "assets/source/sfx/endless_war_sfx_foe_e06_roar_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e06_roar.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e06_roar.mp3",
    "status": "等待外部交付"
   },
   {
@@ -855,7 +1150,7 @@
    "prompt": "sci-fi rifle charge-up whine then a sharp energy bolt shot, with a small metallic pin pull click at the start",
    "negativeExtra": "music, human voice, realistic gunfire",
    "source": "assets/source/sfx/endless_war_sfx_foe_e07_rifle_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e07_rifle.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e07_rifle.mp3",
    "status": "等待外部交付"
   },
   {
@@ -879,8 +1174,19 @@
    "prompt": "elite hunter time rewind trail: reversed whoosh with a ghostly bell echo and a sharp sweep, eerie",
    "negativeExtra": "music, human voice, melody",
    "source": "assets/source/sfx/endless_war_sfx_foe_e08_elite_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_e08_elite.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_e08_elite_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_foe_e08_elite_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_e08_elite_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.8,
+    "truePeakDb": -4.3,
+    "onsetMs": 1,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_roar_low",
@@ -906,7 +1212,7 @@
    "prompt": "giant armored beast deep menacing roar, low rumbling growl with chest resonance, powerful",
    "negativeExtra": "music, human voice, high pitch",
    "source": "assets/source/sfx/endless_war_sfx_boss_roar_low_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_roar_low.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_roar_low.mp3",
    "status": "等待外部交付"
   },
   {
@@ -934,7 +1240,7 @@
    "prompt": "large beast effort grunt, short heavy exhale with a gravelly growl, powerful ape-like",
    "negativeExtra": "music, human voice, speech",
    "source": "assets/source/sfx/endless_war_sfx_boss_grunt_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_grunt.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_grunt.mp3",
    "status": "等待外部交付"
   },
   {
@@ -961,7 +1267,7 @@
    "prompt": "giant ape beast short aggressive roar, raw and savage, with a heavy breath at the end",
    "negativeExtra": "music, human voice, lion roar",
    "source": "assets/source/sfx/endless_war_sfx_boss_zy_roar_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_zy_roar.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_zy_roar.mp3",
    "status": "等待外部交付"
   },
   {
@@ -986,8 +1292,19 @@
    "prompt": "giant ritual war drum barrage: deep slow powerful taiko hits accelerating into a rolling thunderous pounding, ominous",
    "negativeExtra": "melody, music, cymbals, vocals",
    "source": "assets/source/sfx/endless_war_sfx_boss_zy_drum_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_zy_drum.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_zy_drum_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_zy_drum_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_zy_drum_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -2.1,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_slam_hit",
@@ -1012,8 +1329,20 @@
    "prompt": "giant beast fists slamming the ground: massive deep impact with debris and cracking concrete, sub boom, short tail",
    "negativeExtra": "music, voice, explosion fire",
    "source": "assets/source/sfx/endless_war_sfx_boss_slam_hit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_slam_hit.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_slam_hit_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_slam_hit_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_slam_hit_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_slam_hit_v03.mp3"
+   ],
+   "measured": {
+    "lufs": -13.8,
+    "truePeakDb": -1.5,
+    "onsetMs": 0,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_sweep",
@@ -1037,8 +1366,19 @@
    "prompt": "giant arm sweep: heavy low whoosh with air pressure and a meaty impact at the end",
    "negativeExtra": "music, voice, sparkle",
    "source": "assets/source/sfx/endless_war_sfx_boss_sweep_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_sweep.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_sweep_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_sweep_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_sweep_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -16.4,
+    "truePeakDb": -2.3,
+    "onsetMs": 1,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_charge",
@@ -1062,8 +1402,19 @@
    "prompt": "huge beast charging: accelerating heavy ground-shaking footsteps then a crashing pillar impact with falling rubble",
    "negativeExtra": "music, voice, horse",
    "source": "assets/source/sfx/endless_war_sfx_boss_charge_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_charge.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_charge_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_charge_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_charge_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -2.0,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_brood",
@@ -1086,8 +1437,19 @@
    "prompt": "resonating beast core pulse: deep sub throb with crystalline shimmer, rising then a heavy shockwave whump, ominous",
    "negativeExtra": "music, melody, human voice",
    "source": "assets/source/sfx/endless_war_sfx_boss_brood_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_brood.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_brood_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_brood_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_brood_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.4,
+    "truePeakDb": -3.7,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_boss_hurt",
@@ -1110,7 +1472,7 @@
    "prompt": "giant beast pain grunt, short heavy groan with a body impact thud, powerful",
    "negativeExtra": "music, human voice, speech",
    "source": "assets/source/sfx/endless_war_sfx_boss_hurt_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_hurt.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_hurt.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1132,7 +1494,7 @@
    "prompt": "giant beast death: pained roar fading into a long groan, then a heavy collapse with rumbling ground and crystalline core cracking",
    "negativeExtra": "music, human voice, speech, long silence",
    "source": "assets/source/sfx/endless_war_sfx_boss_die_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_die.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_die.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1156,7 +1518,7 @@
    "prompt": "organic egg pulse and wet squelch, small creatures hatching, slimy and quick",
    "negativeExtra": "music, human voice, explosion",
    "source": "assets/source/sfx/endless_war_sfx_nestcore_hatch_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_nestcore_hatch.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_nestcore_hatch.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1180,8 +1542,19 @@
    "prompt": "organic crystalline core shatter: wet burst and glassy crack, energy release and fading squelch",
    "negativeExtra": "music, human voice, fire",
    "source": "assets/source/sfx/endless_war_sfx_nestcore_break_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_nestcore_break.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_nestcore_break_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_nestcore_break_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_nestcore_break_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -14.6,
+    "truePeakDb": -1.7,
+    "onsetMs": 2,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_amb_neon_hum",
@@ -1204,7 +1577,7 @@
    "prompt": "distant neon sign electric buzz and faint transformer hum, ruined city, subtle low level, steady, seamless loop",
    "negativeExtra": "music, melody, voice, sudden loud events",
    "source": "assets/source/sfx/endless_war_sfx_amb_neon_hum_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_amb_neon_hum.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_amb_neon_hum.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1228,7 +1601,7 @@
    "prompt": "energy rain falling on a concrete station dome and puddles, steady, with tiny electric sizzle, seamless loop",
    "negativeExtra": "music, thunder, voice, sudden loud events",
    "source": "assets/source/sfx/endless_war_sfx_amb_rain_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_amb_rain.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_amb_rain.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1252,7 +1625,7 @@
    "prompt": "constant low-pressure steam hiss from pipes with a faint deep reactor drone, industrial, steady, seamless loop",
    "negativeExtra": "music, melody, voice, sudden loud events",
    "source": "assets/source/sfx/endless_war_sfx_amb_steam_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_amb_steam.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_amb_steam.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1277,7 +1650,7 @@
    "prompt": "pressure release valve steam burst: metal clank and rumble then a sharp loud steam hiss that fades, industrial",
    "negativeExtra": "music, voice, explosion",
    "source": "assets/source/sfx/endless_war_sfx_env_vent_burst_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_env_vent_burst.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_env_vent_burst.mp3",
    "status": "等待外部交付"
   },
   {
@@ -1301,8 +1674,19 @@
    "prompt": "crystal shard pickup: bright glassy chime with a short sparkle, quick and satisfying",
    "negativeExtra": "voice, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_pickup_shard_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pickup_shard.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pickup_shard_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pickup_shard_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pickup_shard_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -18.3,
+    "truePeakDb": -3.1,
+    "onsetMs": 0,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pickup_blessing",
@@ -1325,8 +1709,19 @@
    "prompt": "blessing gained: warm radiant bell shimmer with a rising airy sparkle, sacred and reassuring, no choir",
    "negativeExtra": "voice, music, melody, choir",
    "source": "assets/source/sfx/endless_war_sfx_pickup_blessing_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pickup_blessing.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pickup_blessing_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pickup_blessing_v01.mp3",
+    "assets/runtime/audio/sfx/sfx_pickup_blessing_v02.mp3"
+   ],
+   "measured": {
+    "lufs": -15.4,
+    "truePeakDb": -3.0,
+    "onsetMs": 1,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_pickup_key",
@@ -1349,8 +1744,18 @@
    "prompt": "key item pickup: metallic jingle with a bright bell ping, clear and rewarding, short",
    "negativeExtra": "voice, music, long tail",
    "source": "assets/source/sfx/endless_war_sfx_pickup_key_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pickup_key.ogg",
-   "status": "等待外部交付"
+   "runtime": "assets/runtime/audio/sfx/sfx_pickup_key_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_pickup_key_v01.mp3"
+   ],
+   "measured": {
+    "lufs": -15.4,
+    "truePeakDb": -3.7,
+    "onsetMs": 0,
+    "variantsDelivered": 1,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_door_open",
@@ -1373,7 +1778,7 @@
    "prompt": "sci-fi door unlock: metal latch clunk, electric release, then a heavy sliding open with a soft hydraulic hiss",
    "negativeExtra": "voice, music, alarm",
    "source": "assets/source/sfx/endless_war_sfx_door_open_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_door_open.ogg",
+   "runtime": "assets/runtime/audio/sfx/sfx_door_open.mp3",
    "status": "等待外部交付"
   }
  ],
@@ -1384,13 +1789,22 @@
    "use": "標題畫面（衛焰主題）",
    "length": "2:30 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 194.43,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_title.wav",
-   "runtime": "assets/runtime/audio/music/bgm_title.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_02_title.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_title.mp3",
+   "status": "已交付",
+   "durSec": 194.43,
+   "lufs": -16.0,
+   "truePeakDb": -4.5,
+   "bytes": 3111332,
+   "srcBytes": 4587809,
+   "loopJudge": "尾端淡出至近靜音／頭端緩起／末2s−首2s 能量差 -12.7 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_base",
@@ -1398,13 +1812,22 @@
    "use": "據點／選單",
    "length": "2:30 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 178.0,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_base.wav",
-   "runtime": "assets/runtime/audio/music/bgm_base.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_03_base.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_base.mp3",
+   "status": "已交付",
+   "durSec": 178.0,
+   "lufs": -16.1,
+   "truePeakDb": -3.7,
+   "bytes": 2848435,
+   "srcBytes": 4246140,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -31.7 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_map",
@@ -1412,13 +1835,22 @@
    "use": "世界地圖",
    "length": "2:00 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 119.48,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_map.wav",
-   "runtime": "assets/runtime/audio/music/bgm_map.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_04_map.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_map.mp3",
+   "status": "已交付",
+   "durSec": 119.48,
+   "lufs": -16.0,
+   "truePeakDb": -3.4,
+   "bytes": 1912207,
+   "srcBytes": 2798108,
+   "loopJudge": "尾端淡出至近靜音／頭端緩起／末2s−首2s 能量差 -13.4 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_briefing",
@@ -1426,13 +1858,22 @@
    "use": "出擊前簡報、緊張對話",
    "length": "1:30 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 89.99,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_briefing.wav",
-   "runtime": "assets/runtime/audio/music/bgm_briefing.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_05_briefing.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_briefing.mp3",
+   "status": "已交付",
+   "durSec": 89.99,
+   "lufs": -16.0,
+   "truePeakDb": -4.8,
+   "bytes": 1440331,
+   "srcBytes": 2183165,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -26.2 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_rest",
@@ -1440,13 +1881,22 @@
    "use": "休息站、祝福房",
    "length": "1:30 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 184.84,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_rest.wav",
-   "runtime": "assets/runtime/audio/music/bgm_rest.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_08_rest.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_rest.mp3",
+   "status": "已交付",
+   "durSec": 184.84,
+   "lufs": -16.0,
+   "truePeakDb": -5.9,
+   "bytes": 2957941,
+   "srcBytes": 4395274,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -4.0 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_result",
@@ -1454,13 +1904,22 @@
    "use": "結算畫面",
    "length": "1:00 循環",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 74.84,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_result.wav",
-   "runtime": "assets/runtime/audio/music/bgm_result.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_13_result.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_result.mp3",
+   "status": "已交付",
+   "durSec": 74.84,
+   "lufs": -16.0,
+   "truePeakDb": -4.4,
+   "bytes": 1197915,
+   "srcBytes": 1785913,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -0.6 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_win",
@@ -1468,13 +1927,23 @@
    "use": "勝利短音樂",
    "length": "0:08",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "none",
+    "startSec": null,
+    "endSec": null,
+    "xfadeSec": 0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_win.wav",
-   "runtime": "assets/runtime/audio/music/bgm_win.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_11_win.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_win.mp3",
+   "status": "已交付",
+   "durSec": 3.21,
+   "lufs": -16.0,
+   "truePeakDb": -3.0,
+   "bytes": 51871,
+   "srcBytes": 113677,
+   "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -0.6 LU",
+   "loopHow": "不循環（一次性）",
+   "next": "bgm_result"
   },
   {
    "id": "bgm_lose",
@@ -1482,13 +1951,22 @@
    "use": "失敗短音樂",
    "length": "0:08",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "none",
+    "startSec": null,
+    "endSec": null,
+    "xfadeSec": 0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_lose.wav",
-   "runtime": "assets/runtime/audio/music/bgm_lose.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_12_lose.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_lose.mp3",
+   "status": "已交付",
+   "durSec": 8.28,
+   "lufs": -16.1,
+   "truePeakDb": -5.6,
+   "bytes": 132955,
+   "srcBytes": 216328,
+   "loopJudge": "尾端淡出至近靜音／頭端緩起／末2s−首2s 能量差 -11.9 LU",
+   "loopHow": "不循環（一次性）"
   },
   {
    "id": "bgm_z1-explore",
@@ -1496,13 +1974,22 @@
    "use": "第一區 末世都市（廢墟中仍有燈火、反應爐青光）",
    "length": "post-apocalyptic magitech city exploration, melancholic synth arpeggios, distant bianzhong bells, solo erhu, soft electronic beat, neon in ruins, 92 BPM, A minor, loopable, low intensity",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 180.04,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z1-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z1-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_06_z1-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z1-explore.mp3",
+   "status": "已交付",
+   "durSec": 180.04,
+   "lufs": -16.1,
+   "truePeakDb": -4.7,
+   "bytes": 2881036,
+   "srcBytes": 4254378,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 9.9 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z1-combat",
@@ -1510,13 +1997,22 @@
    "use": "第一區 戰鬥",
    "length": "shonen anime battle theme, driving rock drums, distorted bass, fast strings ostinato, erhu lead, bronze bell accents, urban magitech, 150 BPM, A minor, loopable, high energy no breakdown",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 170.0,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z1-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z1-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_07_z1-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z1-combat.mp3",
+   "status": "已交付",
+   "durSec": 170.0,
+   "lufs": -16.0,
+   "truePeakDb": -4.8,
+   "bytes": 2720540,
+   "srcBytes": 3860752,
+   "loopJudge": "尾端漸弱／頭端緩起／末2s−首2s 能量差 3.0 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z2-explore",
@@ -1524,13 +2020,22 @@
    "use": "第二區 沉沒港區、深海神殿",
    "length": "underwater sunken temple exploration, deep ambient pads, slow guzheng, whale-like low strings, water echo bells, mysterious, 80 BPM, D minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 179.64,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z2-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z2-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_17_z2-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z2-explore.mp3",
+   "status": "已交付",
+   "durSec": 179.64,
+   "lufs": -16.0,
+   "truePeakDb": -4.2,
+   "bytes": 2874767,
+   "srcBytes": 4225195,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -6.1 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z2-combat",
@@ -1538,13 +2043,22 @@
    "use": "第二區 戰鬥",
    "length": "aquatic anime battle theme, surging strings, taiko and tom grooves, dizi lead, rippling synth arps, tidal power, 144 BPM, D minor, loopable, high energy",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 132.05,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z2-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z2-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_18_z2-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z2-combat.mp3",
+   "status": "已交付",
+   "durSec": 132.05,
+   "lufs": -16.0,
+   "truePeakDb": -4.5,
+   "bytes": 2113245,
+   "srcBytes": 3128135,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -3.9 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z3-explore",
@@ -1552,13 +2066,22 @@
    "use": "第三區 雷暴浮城、雷神塔",
    "length": "floating storm city exploration, electric synth pulses, thunder-like timpani rolls, high strings tremolo, sky wind, tense wonder, 100 BPM, B minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 99.24,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z3-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z3-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_21_z3-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z3-explore.mp3",
+   "status": "已交付",
+   "durSec": 99.24,
+   "lufs": -16.0,
+   "truePeakDb": -4.8,
+   "bytes": 1588288,
+   "srcBytes": 2372612,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -0.7 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z3-combat",
@@ -1566,13 +2089,22 @@
    "use": "第三區 戰鬥",
    "length": "lightning shonen battle theme, aggressive electronic orchestral, fast hi-hats, crackling synth bass, brass stabs, erhu shredding lead, 160 BPM, B minor, loopable, intense",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 159.95,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z3-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z3-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_22_z3-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z3-combat.mp3",
+   "status": "已交付",
+   "durSec": 159.95,
+   "lufs": -16.0,
+   "truePeakDb": -4.4,
+   "bytes": 2559626,
+   "srcBytes": 3712260,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 3.9 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z4-explore",
@@ -1580,13 +2112,22 @@
    "use": "第四區 荒原礦場、地心熔爐",
    "length": "wasteland mine and forge exploration, heavy low drums, metallic percussion, dusty dizi, industrial drones, grim and hot, 88 BPM, C minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 114.96,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z4-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z4-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_24_z4-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z4-explore.mp3",
+   "status": "已交付",
+   "durSec": 114.96,
+   "lufs": -16.0,
+   "truePeakDb": -5.1,
+   "bytes": 1839900,
+   "srcBytes": 2860664,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 5.3 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z4-combat",
@@ -1594,13 +2135,22 @@
    "use": "第四區 戰鬥",
    "length": "furnace anime battle theme, war drums, heavy guitars, forging anvil hits, brass roars, molten intensity, 148 BPM, C minor, loopable, high energy",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 92.45,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z4-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z4-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_25_z4-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z4-combat.mp3",
+   "status": "已交付",
+   "durSec": 92.45,
+   "lufs": -16.0,
+   "truePeakDb": -5.2,
+   "bytes": 1479619,
+   "srcBytes": 2128138,
+   "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -1.2 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z5-explore",
@@ -1608,13 +2158,22 @@
    "use": "第五區 崑崙核心、天地之間",
    "length": "celestial Kunlun core exploration, ethereal choir pads without words, crystal bells, slow guzheng, day-night shifting harmony, sacred and vast, 84 BPM, E major/E minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 212.19,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z5-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z5-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_27_z5-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z5-explore.mp3",
+   "status": "已交付",
+   "durSec": 212.19,
+   "lufs": -16.0,
+   "truePeakDb": -3.3,
+   "bytes": 3395544,
+   "srcBytes": 5022404,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 1.6 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z5-combat",
@@ -1622,13 +2181,22 @@
    "use": "第五區 戰鬥",
    "length": "final zone epic anime battle, full orchestra and rock band, bianzhong motif, erhu and dizi duet lead, heroic and desperate, 156 BPM, E minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 155.61,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z5-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z5-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_28_z5-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z5-combat.mp3",
+   "status": "已交付",
+   "durSec": 155.61,
+   "lufs": -16.0,
+   "truePeakDb": -5.2,
+   "bytes": 2490244,
+   "srcBytes": 3590397,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -5.6 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z6-explore",
@@ -1636,13 +2204,22 @@
    "use": "隱藏章 鏡淵（青銅之鐘、深藍虛空）",
    "length": "mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable（改用原曲，不生成）",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 254.8,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": true,
-   "source": "assets/source/music/endless_war_bgm_z6-explore.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z6-explore.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_31_z6-explore.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z6-explore.mp3",
+   "status": "已交付",
+   "durSec": 254.8,
+   "lufs": -16.0,
+   "truePeakDb": -4.3,
+   "bytes": 4077235,
+   "srcBytes": 6060609,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -3.2 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_z6-combat",
@@ -1650,13 +2227,22 @@
    "use": "隱藏章 戰鬥",
    "length": "divine mirror battle, ritual bianzhong patterns, dark orchestral, glitchy reversed synths, war taiko, sacred terror, 152 BPM, F# minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 157.68,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_z6-combat.wav",
-   "runtime": "assets/runtime/audio/music/bgm_z6-combat.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_33_z6-combat.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_z6-combat.mp3",
+   "status": "已交付",
+   "durSec": 157.68,
+   "lufs": -16.0,
+   "truePeakDb": -5.5,
+   "bytes": 2523263,
+   "srcBytes": 3707717,
+   "loopJudge": "尾端漸弱／頭端緩起／末2s−首2s 能量差 -3.6 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_elite",
@@ -1664,13 +2250,22 @@
    "use": "獵獸部隊菁英（共用）",
    "length": "rival duel anime theme, sharp strings, snare rolls, electric guitar riff, military brass, 152 BPM, G minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 73.56,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_elite.wav",
-   "runtime": "assets/runtime/audio/music/bgm_elite.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_14_elite.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_elite.mp3",
+   "status": "已交付",
+   "durSec": 73.56,
+   "lufs": -16.0,
+   "truePeakDb": -4.6,
+   "bytes": 1177435,
+   "srcBytes": 1730099,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -0.9 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b0-miniboss",
@@ -1678,13 +2273,23 @@
    "use": "1-1 小型巨獸",
    "length": "first boss anime battle, pounding drums, brass alarm motif, growling low synth, short urgent loop, 146 BPM, A minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 61.23,
+    "xfadeSec": 1.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b0-miniboss.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b0-miniboss.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_10_b0-miniboss.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b0-miniboss.mp3",
+   "status": "已交付",
+   "durSec": 61.23,
+   "lufs": -16.0,
+   "truePeakDb": -3.4,
+   "bytes": 980158,
+   "srcBytes": 1449394,
+   "loopJudge": "尾端未淡出（硬切）／頭端緩起／末2s−首2s 能量差 4.3 LU",
+   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b1-zhuyan",
@@ -1692,13 +2297,23 @@
    "use": "朱厭（白首赤足的猿，戰火）",
    "length": "primal ape beast boss, tribal war drums, roaring brass, erhu screams, red alarm feeling, 150 BPM, D minor, loopable, no breakdown",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 82.05,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b1-zhuyan.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b1-zhuyan.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_15_b1-zhuyan.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b1-zhuyan.mp3",
+   "status": "已交付",
+   "durSec": 82.05,
+   "lufs": -16.0,
+   "truePeakDb": -5.4,
+   "bytes": 1313271,
+   "srcBytes": 1956026,
+   "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -1.8 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b2-xiangliu",
@@ -1706,13 +2321,23 @@
    "use": "相柳（九首蛇，毒水）",
    "length": "nine-headed serpent boss, sinister low strings, venomous synth swells, deep taiko, twisting guzheng runs, 140 BPM, C# minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 118.83,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b2-xiangliu.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b2-xiangliu.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_20_b2-xiangliu.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b2-xiangliu.mp3",
+   "status": "已交付",
+   "durSec": 118.83,
+   "lufs": -16.1,
+   "truePeakDb": -4.9,
+   "bytes": 1901758,
+   "srcBytes": 2908044,
+   "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -6.6 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b3-kui",
@@ -1720,13 +2345,23 @@
    "use": "夔（一足雷獸，曾是沈霆）：悲壯",
    "length": "tragic thunder beast boss, heroic orchestra with sorrowful erhu lead, massive timpani like thunder, bianzhong motif of a lost friend, 154 BPM, B minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 162.04,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b3-kui.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b3-kui.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_23_b3-kui.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b3-kui.mp3",
+   "status": "已交付",
+   "durSec": 162.04,
+   "lufs": -16.0,
+   "truePeakDb": -5.0,
+   "bytes": 2593062,
+   "srcBytes": 3796628,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -12.4 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b4-paoxiao",
@@ -1734,13 +2369,23 @@
    "use": "狍鴞（饕餮，貪食）",
    "length": "gluttonous beast boss, heavy industrial percussion, grinding bass, menacing brass, 148 BPM, C minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 88.01,
+    "xfadeSec": 1.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b4-paoxiao.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b4-paoxiao.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_26_b4-paoxiao.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b4-paoxiao.mp3",
+   "status": "已交付",
+   "durSec": 88.01,
+   "lufs": -16.0,
+   "truePeakDb": -4.5,
+   "bytes": 1408566,
+   "srcBytes": 2068428,
+   "loopJudge": "尾端未淡出（硬切）／頭端直接起奏／末2s−首2s 能量差 2.2 LU",
+   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b5-zhulong",
@@ -1748,13 +2393,23 @@
    "use": "燭龍（晝夜）",
    "length": "celestial dragon boss, epic orchestra and wordless choir, day-night key shifts, bianzhong and gong crashes, awe and dread, 138 BPM, E minor, loopable",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 177.16,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_b5-zhulong.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b5-zhulong.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_30_b5-zhulong.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b5-zhulong.mp3",
+   "status": "已交付",
+   "durSec": 177.16,
+   "lufs": -16.1,
+   "truePeakDb": -3.7,
+   "bytes": 2835061,
+   "srcBytes": 4177893,
+   "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -7.7 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_b6-dijiang",
@@ -1762,13 +2417,23 @@
    "use": "帝江（藏鏡者，最終真身）",
    "length": "final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable（改用原曲，不生成）",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 223.19,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": true,
-   "source": "assets/source/music/endless_war_bgm_b6-dijiang.wav",
-   "runtime": "assets/runtime/audio/music/bgm_b6-dijiang.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_34_b6-dijiang.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_b6-dijiang.mp3",
+   "status": "已交付",
+   "durSec": 223.19,
+   "lufs": -16.0,
+   "truePeakDb": -4.1,
+   "bytes": 3571505,
+   "srcBytes": 5257563,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 5.8 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）",
+   "intro": "bgm_boss-intro"
   },
   {
    "id": "bgm_boss-intro",
@@ -1776,13 +2441,22 @@
    "use": "首領登場短音樂",
    "length": "0:06",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "none",
+    "startSec": null,
+    "endSec": null,
+    "xfadeSec": 0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_boss-intro.wav",
-   "runtime": "assets/runtime/audio/music/bgm_boss-intro.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_09_boss-intro.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_boss-intro.mp3",
+   "status": "已交付",
+   "durSec": 5.46,
+   "lufs": -15.9,
+   "truePeakDb": -3.7,
+   "bytes": 87815,
+   "srcBytes": 159568,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -12.9 LU",
+   "loopHow": "不循環（一次性）"
   },
   {
    "id": "bgm_s-humanity",
@@ -1790,13 +2464,22 @@
    "use": "喚醒巨獸人性",
    "length": "emotional anime awakening scene, solo erhu and piano, gentle strings swell, tears and relief, 72 BPM, A major",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 196.52,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_s-humanity.wav",
-   "runtime": "assets/runtime/audio/music/bgm_s-humanity.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_16_s-humanity.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_s-humanity.mp3",
+   "status": "已交付",
+   "durSec": 196.52,
+   "lufs": -16.1,
+   "truePeakDb": -3.9,
+   "bytes": 3144768,
+   "srcBytes": 4490199,
+   "loopJudge": "尾端淡出至近靜音／頭端直接起奏／末2s−首2s 能量差 -26.3 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_s-reveal",
@@ -1804,13 +2487,22 @@
    "use": "真相揭露",
    "length": "mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor（改用原曲，不生成）",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 202.71,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": true,
-   "source": "assets/source/music/endless_war_bgm_s-reveal.wav",
-   "runtime": "assets/runtime/audio/music/bgm_s-reveal.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_32_s-reveal.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_s-reveal.mp3",
+   "status": "已交付",
+   "durSec": 202.71,
+   "lufs": -16.0,
+   "truePeakDb": -5.0,
+   "bytes": 3243825,
+   "srcBytes": 4917730,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -5.2 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_s-bond",
@@ -1818,13 +2510,22 @@
    "use": "小隊羈絆、希望",
    "length": "warm friendship anime scene, acoustic guitar, guzheng, light strings, hopeful, 88 BPM, G major",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 147.67,
+    "xfadeSec": 2.5
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_s-bond.wav",
-   "runtime": "assets/runtime/audio/music/bgm_s-bond.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_19_s-bond.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_s-bond.mp3",
+   "status": "已交付",
+   "durSec": 147.67,
+   "lufs": -16.0,
+   "truePeakDb": -2.2,
+   "bytes": 2363185,
+   "srcBytes": 3519419,
+   "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -3.3 LU",
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_s-sacrifice",
@@ -1832,13 +2533,22 @@
    "use": "白崇的犧牲",
    "length": "heartbreaking sacrifice scene, slow strings, erhu lament, low choir pad without words, 60 BPM, B minor",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 192.81,
+    "xfadeSec": 3.0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_s-sacrifice.wav",
-   "runtime": "assets/runtime/audio/music/bgm_s-sacrifice.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_29_s-sacrifice.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_s-sacrifice.mp3",
+   "status": "已交付",
+   "durSec": 192.81,
+   "lufs": -16.0,
+   "truePeakDb": -5.2,
+   "bytes": 3085418,
+   "srcBytes": 4496260,
+   "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -0.4 LU",
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_op",
@@ -1846,13 +2556,22 @@
    "use": "片頭主題曲（可以用專輯故事寫歌詞）",
    "length": "anime opening theme song, J-rock shonen, powerful vocals, guitars and orchestra, bianzhong bells, 168 BPM, uplifting chorus",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "none",
+    "startSec": null,
+    "endSec": null,
+    "xfadeSec": 0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_op.wav",
-   "runtime": "assets/runtime/audio/music/bgm_op.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_01_op.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_op.mp3",
+   "status": "已交付",
+   "durSec": 233.17,
+   "lufs": -16.0,
+   "truePeakDb": -4.3,
+   "bytes": 3731165,
+   "srcBytes": 5344251,
+   "loopJudge": "尾端漸弱／頭端緩起／末2s−首2s 能量差 -0.9 LU",
+   "loopHow": "不循環（一次性）"
   },
   {
    "id": "bgm_ed",
@@ -1860,13 +2579,22 @@
    "use": "片尾曲",
    "length": "anime ending ballad, emotional vocals, piano and strings, erhu solo, hopeful farewell, 82 BPM",
    "loop": {
-    "startSec": "TBD",
-    "endSec": "TBD"
+    "mode": "none",
+    "startSec": null,
+    "endSec": null,
+    "xfadeSec": 0
    },
    "reusesOriginalTrack": false,
-   "source": "assets/source/music/endless_war_bgm_ed.wav",
-   "runtime": "assets/runtime/audio/music/bgm_ed.ogg",
-   "status": "等待外部交付"
+   "source": "assets/source/music/endless_war_bgm_35_ed.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_ed.mp3",
+   "status": "已交付",
+   "durSec": 150.05,
+   "lufs": -16.1,
+   "truePeakDb": -2.5,
+   "bytes": 2401219,
+   "srcBytes": 3097861,
+   "loopJudge": "尾端淡出至近靜音／頭端緩起／末2s−首2s 能量差 -21.5 LU",
+   "loopHow": "不循環（一次性）"
   }
  ]
 }

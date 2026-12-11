@@ -12,37 +12,71 @@ const catalog = readJson('data/audio-catalog.json');
 const fakeCtx = () => {
   const log = { sources: 0, started: 0, stopped: 0, suspend: 0, resume: 0 };
   const node = () => ({ gain: { value: 1 }, connect() {}, playbackRate: { value: 1 } });
-  const ctx = { log, currentTime: 0, destination: {}, createGain: node, resume() { log.resume++; }, suspend() { log.suspend++; },
+  const ctx = { log, currentTime: 0, destination: {}, createGain: node, createMediaElementSource() { return node(); }, resume() { log.resume++; }, suspend() { log.suspend++; },
     createBufferSource() { log.sources++; const n = node(); n.start = () => log.started++; n.stop = () => log.stopped++; return n; },
     decodeAudioData: async () => ({ duration: 1 }) };
   return ctx;
 };
+const fakeEl = () => { const el = { src: '', loop: false, currentTime: 0, duration: NaN, ended: false, plays: 0, pauses: 0, play() { el.plays++; return Promise.resolve(); }, pause() { el.pauses++; }, addEventListener() {} }; return el; };
 const ready = (n = 3) => ({ ...catalog, sfx: catalog.sfx.map((s) => ({ ...s, status: '已交付' })), music: catalog.music.map((m) => ({ ...m, status: '已交付' })) });
 const mk = (cat, extra = {}) => {
   const ctx = fakeCtx(); let t = 0; const fetched = [];
-  const a = new GameAudio({ catalog: cat, settings: {}, makeCtx: () => ctx, loadBuffer: async (u) => { fetched.push(u); return extra.missing ? null : new ArrayBuffer(8); }, now: () => t });
-  return { a, ctx, fetched, tick: (x) => { t += x; } };
+  const els = []; const a = new GameAudio({ catalog: cat, settings: {}, makeCtx: () => ctx, makeEl: () => { const e = fakeEl(); els.push(e); return e; }, loadBuffer: async (u) => { fetched.push(u); return extra.missing ? null : new ArrayBuffer(8); }, now: () => t });
+  return { a, ctx, fetched, els, tick: (x) => { t += x; } };
 };
 const settle = () => new Promise((r) => setTimeout(r, 5));
 
-test('目前所有音檔都未交付：播放、音樂、環境循環全部靜音，沒有任何檔案請求', async () => {
-  const { a, ctx, fetched } = mk(catalog);
+test('未交付的音效（等待外部交付）：靜音、不請求檔案、不報錯', async () => {
+  const pend = catalog.sfx.filter((s) => s.status === PENDING);
+  assert.equal(pend.length, 18);
+  const { a, ctx, fetched } = mk({ ...catalog, sfx: pend, music: [] });
   a.unlock();
-  for (const s of catalog.sfx) assert.equal(a.play(s.id), false);
-  a.music('bgm_z1-combat'); a.ambient(['sfx_amb_rain']); await settle();
+  for (const s of pend) assert.equal(a.play(s.id), false);
+  a.ambient(['sfx_amb_rain']); await settle();
   assert.equal(fetched.length, 0, '不得請求未交付的檔案（否則產生 404）');
   assert.equal(ctx.log.started, 0); assert.equal(a.stats.missingFiles, 0);
-  assert.ok(catalog.sfx.every((s) => s.status === PENDING), '若這條失敗代表有檔案交付了，請更新本測試');
+});
+
+test('首屏只載入介面音效；戰鬥音效等 preloadStage；音樂不預載', async () => {
+  const { a, fetched, els } = mk(catalog); a.unlock(); await settle();
+  assert.ok(fetched.length > 0 && fetched.every((u) => /sfx_ui_/.test(u)), fetched.join());
+  assert.ok(els.every((e) => !/bgm_/.test(e.src)));
+  const n = fetched.length; a.preloadStage(); await settle(); assert.ok(fetched.length > n + 10);
+});
+
+test('音樂串流：解鎖前不動、解鎖後播 audio 元素；切曲淡入淡出；背景分頁暫停', async () => {
+  let t = 0; const { a, els } = mk(catalog, { now: () => t }); a.now = () => t;
+  a.music('bgm_title'); await settle(); assert.ok(els.length === 0);
+  a.unlock(); await settle();
+  const cur = () => a.curMusic?.id; assert.equal(cur(), 'bgm_title');
+  const el = els.find((e) => /bgm_title/.test(e.src)); assert.ok(el && el.plays >= 1);
+  a.music('bgm_z1-explore'); await settle(); assert.equal(cur(), 'bgm_z1-explore');
+  t += 5; a.tick(); assert.equal(a.decks.filter((d) => d.busy).length, 1, '舊曲淡出後釋放');
+  a.setHidden(true); assert.ok(a.decks.every((d) => !d.busy || d.el.pauses > 0));
+});
+
+test('尾段交叉淡化重播；一次性曲目不循環；首領先 boss-intro 再接首領曲；勝利接結算', async () => {
+  let t = 0; const { a, els } = mk(catalog); a.now = () => t; a.unlock();
+  a.music('bgm_z1-explore'); const el = els.find((e) => /bgm_z1-explore/.test(e.src));
+  el.duration = 100; el.currentTime = 50; t += 2; a.tick(); assert.equal(els.filter((e) => /z1-explore/.test(e.src)).length, 1);
+  el.currentTime = 99; t += 1; a.tick(); assert.equal(els.filter((e) => /z1-explore/.test(e.src)).length, 2, '尾段開第二個牌組重播');
+  a.music('bgm_b0-miniboss'); assert.equal(a.curMusic.id, 'bgm_boss-intro');
+  const intro = a.curMusic.deck.el; intro.duration = 5.4; intro.currentTime = 5.4; intro.ended = true; t += 1; a.tick();
+  assert.equal(a.curMusic.id, 'bgm_b0-miniboss');
+  a.music('bgm_win'); const win = a.curMusic.deck.el; win.duration = 3.2; win.currentTime = 3.2; win.ended = true; t += 1; a.tick();
+  assert.equal(a.curMusic.id, 'bgm_result'); assert.equal(a.curMusic.want, 'bgm_win');
+  a.music('bgm_lose'); const lose = a.curMusic.deck.el; lose.duration = 8; lose.currentTime = 8; lose.ended = true; t += 1; a.tick(); t += 1; a.tick();
+  assert.ok(a.curMusic.done, '失敗曲播完不重播');
 });
 
 test('已交付但檔案不存在：不丟錯、記一次缺檔、之後不再重試', async () => {
   const { a, fetched } = mk(ready(), { missing: true });
-  a.unlock();
+  a.unlock(); await settle();
+  assert.equal(a.play('sfx_ui_tap'), false);
+  assert.ok(a.missing.has('sfx_ui_tap')); const n = a.stats.missingFiles, f = fetched.length;
   assert.equal(a.play('sfx_ui_tap'), false); await settle();
-  assert.equal(a.stats.missingFiles, 1);
-  assert.equal(a.play('sfx_ui_tap'), false); await settle();
-  assert.equal(fetched.length, 1);
-  a.music('bgm_base'); await settle(); assert.equal(a.curMusic, null);
+  assert.equal(a.stats.missingFiles, n); assert.equal(fetched.length, f);
+  a.music('bgm_title'); await settle(); assert.ok(a.curMusic?.id === 'bgm_title' || a.curMusic === null);
 });
 
 test('已交付且存在：載入後可播放；未知 ID 回傳 false 不丟錯', async () => {
@@ -54,7 +88,7 @@ test('已交付且存在：載入後可播放；未知 ID 回傳 false 不丟錯
 
 test('自動播放解鎖：手勢前不建立 AudioContext，之後才有聲音', async () => {
   let made = 0; const ctx = fakeCtx();
-  const a = new GameAudio({ catalog: ready(), settings: {}, makeCtx: () => { made++; return ctx; }, loadBuffer: async () => new ArrayBuffer(1) });
+  const a = new GameAudio({ catalog: ready(), settings: {}, makeCtx: () => { made++; return ctx; }, makeEl: fakeEl, loadBuffer: async () => new ArrayBuffer(1) });
   const handlers = {}; const target = { addEventListener: (e, f) => { handlers[e] = f; }, removeEventListener() {} };
   a.bindUnlock(target); a.preload(['sfx_ui_tap']);
   assert.equal(made, 0); assert.equal(a.play('sfx_ui_tap'), false);
@@ -105,7 +139,7 @@ test('實際播放時 maxVoices 被遵守', async () => {
 });
 
 test('BGM 對照：選單、探索、戰鬥、首領、休息、勝敗', () => {
-  assert.equal(musicFor({ phase: 'menu' }), 'bgm_base');
+  assert.equal(musicFor({ phase: 'menu' }), 'bgm_title'); assert.equal(musicFor({ phase: 'menu', returned: true }), 'bgm_base');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-2' }), 'bgm_z1-explore');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-2', fighting: true, roomType: 'combat' }), 'bgm_z1-combat');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-1', fighting: true, roomType: 'boss', bossId: 'miniboss01' }), 'bgm_b0-miniboss');

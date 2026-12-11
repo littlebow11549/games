@@ -20,7 +20,7 @@ export function installDev(g) {
       enemies: g.foes.filter((f) => !f.dead).length, boss: g.stage?.boss ? { id: g.stage.boss.id, hp: Math.round(g.stage.boss.hp), dead: g.stage.boss.dead } : null,
       core: g.stage?.core ? { hp: Math.round(g.stage.core.hp), dead: g.stage.core.dead } : null, fighting: !!g.stage?.sealed, time: +g.time.toFixed(2),
       meter: Math.round(g.meter), hero: g.party ? { id: g.party.active.id, hp: Math.round(g.party.active.hp), x: +g.party.active.x.toFixed(1), z: +g.party.active.z.toFixed(1) } : null,
-      done: !!g.stage?.done, difficulty: g.diff.id, bless: g.bless.ids, overdrive: { ...g.overdrive.v, berserk: !!g.overdrive.berserk }, summon: { unlocked: g.summons.unlocked, cd: +g.summons.cd.toFixed(1), active: !!g.summons.run }, awaken: !!g.stage?.awakenFoe, audio: g.audio ? { ...g.audio.stats, muted: g.audio.muted, unlocked: g.audio.unlocked, music: g.audio.wantMusic } : null, paused: g.paused, blessings: g.stage?.blessings ?? [], shards: g.stage?.shards ?? [], pres: g.pres.stats, version: globalThis.EW?.VERSION,
+      done: !!g.stage?.done, difficulty: g.diff.id, bless: g.bless.ids, overdrive: { ...g.overdrive.v, berserk: !!g.overdrive.berserk }, summon: { unlocked: g.summons.unlocked, cd: +g.summons.cd.toFixed(1), active: !!g.summons.run }, awaken: !!g.stage?.awakenFoe, audio: g.audio ? { ...g.audio.stats, muted: g.audio.muted, unlocked: g.audio.unlocked, music: g.audio.wantMusic, playing: g.audio.curMusic?.id ?? null, sfxLog: g.audio.sfxLog ?? [] } : null, paused: g.paused, blessings: g.stage?.blessings ?? [], shards: g.stage?.shards ?? [], pres: g.pres.stats, version: globalThis.EW?.VERSION,
     }),
   };
   globalThis.__dev = api;

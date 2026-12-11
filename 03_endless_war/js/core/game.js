@@ -70,7 +70,7 @@ export class Game {
     this.input.reset(); this.phase = 'combat';
     this.hud.bossBar(null);
     this.hud.closeOverlay();
-    this.audio?.play('sfx_ui_confirm');
+    this.audio?.play('sfx_ui_confirm'); this.audio?.preloadStage(); this.hasPlayed = true;
     if (briefing) this.briefing(true);
     this.start();
   }
@@ -152,7 +152,7 @@ export class Game {
   updateMusic() {
     const a = this.audio, s = this.stage; if (!a) return;
     const r = s?.activeRoom;
-    a.music(musicFor({ phase: this.phase, stageId: s?.id, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }));
+    a.music(musicFor({ phase: this.phase, returned: !!this.hasPlayed, stageId: s?.id, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }));
   }
 
   step(dt) {

@@ -1,4 +1,4 @@
-// 音訊：Web Audio。ID 與同播／優先級來自 data/audio-catalog.json。
+// 音訊：音效用 Web Audio buffer；音樂用 HTMLAudioElement 串流（經 MediaElementSource 接 bgmBus）。ID 與同播／優先級來自 data/audio-catalog.json。
 // 缺檔策略 silent-no-error：catalog 狀態不是已交付的檔案「不請求」（不產生 404、不進載入預算）；
 // 已交付但讀取或解碼失敗也只記一次缺檔、保持靜音。自動播放解鎖：第一次使用者手勢才建立 AudioContext。
 // 切到背景分頁一律靜音並暫停；靜音開關存在 settings.muted。
@@ -32,8 +32,8 @@ export class VoiceLimiter {
 }
 
 /** 依關卡與狀態決定 BGM ID（純函式）。 */
-export function musicFor({ phase = 'menu', stageId = '1-1', roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
-  if (phase !== 'combat') return 'bgm_base';
+export function musicFor({ phase = 'menu', returned = false, stageId = '1-1', roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
+  if (phase !== 'combat') return returned ? 'bgm_base' : 'bgm_title';
   if (result) return result === 'win' ? 'bgm_win' : 'bgm_lose';
   if (briefing) return 'bgm_briefing';
   if (awakening) return 'bgm_s-humanity';
@@ -47,13 +47,16 @@ export function musicFor({ phase = 'menu', stageId = '1-1', roomType = null, fig
 }
 
 const defaultCtx = () => { const C = globalThis.AudioContext ?? globalThis.webkitAudioContext; return C ? new C() : null; };
+const defaultEl = () => { const a = new Audio(); a.preload = 'none'; a.playsInline = true; a.setAttribute?.('playsinline', ''); return a; };
+// 1 個樣本的空白 WAV：解鎖當下用它「祝福」每個 audio 元素，之後 iOS 才允許在非手勢中換曲播放。
+const SILENT = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAA';
 const defaultLoad = async (url) => { const r = await fetch(url); return r.ok ? r.arrayBuffer() : null; };
 
 export class GameAudio {
   /** deps：catalog、settings（存檔的 settings 物件）、makeCtx、loadBuffer(url)、now()、base（檔案根路徑）。 */
-  constructor({ catalog, settings, makeCtx = defaultCtx, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
+  constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
-    this.makeCtx = makeCtx; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
+    this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
     this.sfx = new Map(this.catalog.sfx.map((s) => [s.id, s]));
     this.musicDefs = new Map(this.catalog.music.map((m) => [m.id, m]));
     this.refs = new Map();
@@ -80,6 +83,8 @@ export class GameAudio {
     this.bgmBus = this.ctx.createGain(); this.bgmBus.connect(this.master);
     this.applyMaster();
     this.ctx.resume?.();
+    this.initDecks();
+    this.preloadBoot();
     this.applyMusic(); this.applyAmbient();
   }
   bindUnlock(target = globalThis) {
@@ -87,35 +92,41 @@ export class GameAudio {
     for (const e of ['pointerdown', 'keydown', 'touchend']) target.addEventListener(e, go, true);
   }
   bindVisibility(doc = globalThis.document) { doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
-  setHidden(h) { this.hidden = h; this.applyMaster(); }
-  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); }
+  setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && this.canSound) this.applyMusic(); }
+  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } }
   applyMaster() {
     if (!this.ctx) return;
     const off = this.muted || this.hidden;
     this.master.gain.value = off ? 0 : 1;
     this.sfxBus.gain.value = this.settings.sfxVolume ?? 0.9; this.bgmBus.gain.value = this.settings.bgmVolume ?? 0.8;
     if (off) this.ctx.suspend?.(); else this.ctx.resume?.();
+    for (const d of this.decks ?? []) if (d.busy) { if (off) d.el.pause?.(); else d.el.play?.()?.catch?.(() => {}); }
   }
 
   // ---------- 載入（缺檔靜音） ----------
   async ensure(e) {
-    if (!this.deliverable(e) || this.missing.has(e.id)) return null;
+    if (!this.deliverable(e) || this.missing.has(e.id) || !this.ctx) return null;
     if (this.buffers.has(e.id)) return this.buffers.get(e.id);
     if (!this.loading.has(e.id)) {
       this.loading.set(e.id, (async () => {
         try {
           this.stats.fetches++;
-          const raw = await this.loadBuffer(`${this.base}${e.runtime}`);
-          if (!raw) throw new Error('missing');
-          const buf = await this.ctx.decodeAudioData(raw);
-          this.buffers.set(e.id, buf); return buf;
+          const list = [];
+          for (const u of e.runtimeVariants ?? [e.runtime]) {
+            try { const raw = await this.loadBuffer(`${this.base}${u}`); if (raw) list.push(await this.ctx.decodeAudioData(raw)); } catch { /* 該變體缺檔，用其他變體 */ }
+          }
+          if (!list.length) throw new Error('missing');
+          this.buffers.set(e.id, list); return list;
         } catch { this.missing.add(e.id); this.stats.missingFiles++; return null; }
       })());
     }
     return this.loading.get(e.id);
   }
   /** 解鎖後預先載入已交付的音效（缺檔不處理）。 */
-  preload(ids) { for (const id of ids) { const e = this.sfx.get(id); if (this.ctx && e) this.ensure(e); } }
+  preload(ids) { for (const id of ids) { const e = this.sfx.get(id); if (this.ctx && e && this.canSound) this.ensure(e); } }
+  /** 首屏（第一次觸控解鎖後）只載入介面音效；戰鬥音效由 preloadStage 在進關時載入。 */
+  preloadBoot() { this.preload(this.catalog.sfx.filter((s) => s.category === '\u4ecb\u9762').map((s) => s.id)); }
+  preloadStage() { this.preload(this.catalog.sfx.filter((s) => s.category !== '\u4ecb\u9762' && !s.loop).map((s) => s.id)); }
 
   // ---------- 音效 ----------
   play(id, { pitch = 0, vol = 1 } = {}) {
@@ -123,17 +134,18 @@ export class GameAudio {
     const e = this.sfx.get(id);
     if (!e) { this.stats.unknown++; return false; }
     if (!this.canSound) { this.stats.silent++; return false; }
-    const buf = this.buffers.get(id);
-    if (!buf) { this.ensure(e); this.stats.silent++; return false; }
+    const list = this.buffers.get(id);
+    if (!list) { this.ensure(e); this.stats.silent++; return false; }
+    const buf = list[list.length > 1 ? Math.floor(this.rng() * list.length) : 0];
     const rate = 2 ** (pitch / 12);
     const r = this.limiter.request({ id, priority: e.priority, maxVoices: e.maxVoices, dur: buf.duration / rate }, this.now());
     for (const s of r.stolen) s.stop?.();
     if (!r.ok) { this.stats.dropped++; return false; }
     const src = this.ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
-    const g = this.ctx.createGain(); g.gain.value = vol * 10 ** ((e.lufs + 16) / 20);
+    const g = this.ctx.createGain(); g.gain.value = vol; // 母檔已依分層響度製作，不再二次增益
     src.connect(g); g.connect(this.sfxBus); src.start();
     r.voice.stop = () => { try { src.stop(); } catch { /* 已結束 */ } };
-    this.stats.played++;
+    this.stats.played++; (this.sfxLog ??= []).push(id); if (this.sfxLog.length > 200) this.sfxLog.shift();
     return true;
   }
   /** 依資料 ID（招式、敵人技）播放；stage 'windup'＝前搖，其餘＝施放／命中。 */
@@ -150,18 +162,63 @@ export class GameAudio {
 
   // ---------- 音樂與環境循環 ----------
   music(id) { if (id === this.wantMusic) return; this.wantMusic = id; this.applyMusic(); }
+  /** 串流：3 個 HTMLAudioElement「牌組」輪流使用，經 MediaElementSource 接到 bgmBus；不解成整段 buffer。 */
+  initDecks() {
+    if (this.decks || !this.ctx) return;
+    this.decks = [0, 1, 2].map(() => {
+      const el = this.makeEl(), d = { el, gain: null, busy: false, id: null, fade: null };
+      try { const src = this.ctx.createMediaElementSource(el); d.gain = this.ctx.createGain(); src.connect(d.gain); d.gain.connect(this.bgmBus); } catch { d.gain = null; }
+      el.addEventListener?.('error', () => { if (d.busy && d.id) { this.missing.add(d.id); this.stats.missingFiles++; d.busy = false; if (this.curMusic?.deck === d) this.curMusic = null; } });
+      try { el.src = SILENT; el.play?.()?.catch?.(() => {}); } catch { /* 無法祝福也不影響 */ }
+      return d;
+    });
+  }
   async applyMusic() {
-    if (!this.ctx || !this.unlocked) return;
-    const id = this.wantMusic;
-    if (this.curMusic?.id === id) return;
-    this.curMusic?.fade?.(); this.curMusic = null;
+    if (!this.ctx || !this.unlocked || !this.decks || !this.canSound) return;
+    const id = this.wantMusic, cur = this.curMusic;
+    if (cur && cur.want === id) return;
     const e = this.musicDefs.get(id);
-    const buf = e && await this.ensure(e);
-    if (!buf || this.wantMusic !== id || !this.ctx) return;
-    const src = this.ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-    const lp = e.loop ?? {}; if (Number.isFinite(lp.startSec) && Number.isFinite(lp.endSec)) { src.loopStart = lp.startSec; src.loopEnd = lp.endSec; }
-    const g = this.ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(this.bgmBus); src.start();
-    this.curMusic = { id, fade: () => { try { g.gain.value = 0; src.stop(this.ctx.currentTime + 0.6); } catch { /* 已停 */ } } };
+    if (!this.deliverable(e) || this.missing.has(id)) { this.fadeOut(cur, 0.8); this.curMusic = null; return; }
+    const intro = this.musicDefs.get(e.intro);
+    const first = this.deliverable(intro) && !this.missing.has(intro.id) ? intro : e;
+    this.startTrack(first, id, { fade: first === e && !(e.hard) ? 1.0 : 0.4 });
+  }
+  fadeOut(t, sec) { if (t?.deck) t.deck.fade = { from: t.deck.level ?? 1, to: 0, t0: this.now(), dur: sec }; }
+  startTrack(def, want, { fade = 1.0, from = this.curMusic } = {}) {
+    const d = this.decks.find((x) => !x.busy) ?? this.decks.reduce((a, b) => ((a.fade && !b.fade) || (a.fade && b.fade && a.fade.t0 < b.fade.t0) ? a : b));
+    this.fadeOut(from, fade);
+    d.busy = true; d.id = def.id; d.level = 0; d.fade = { from: 0, to: 1, t0: this.now(), dur: fade };
+    if (d.gain) d.gain.gain.value = 0;
+    const el = d.el; el.src = `${this.base}${def.runtime}`; el.loop = false;
+    try { el.currentTime = 0; } catch { /* 尚未載入 */ }
+    el.play?.()?.catch?.(() => { /* 等下一次手勢或解鎖 */ });
+    this.curMusic = { id: def.id, want, deck: d, def };
+    this.startTicker();
+  }
+  startTicker() { if (!this.timer && typeof setInterval === 'function') { this.timer = setInterval(() => this.tick(), 100); this.timer.unref?.(); } }
+  /** 淡入淡出、尾段交叉淡化重播、一次性曲目接下一首。 */
+  tick() {
+    const t = this.now();
+    for (const d of this.decks ?? []) {
+      if (!d.busy || !d.fade) continue;
+      const k = Math.min(1, (t - d.fade.t0) / Math.max(d.fade.dur, 0.01));
+      // 等功率曲線：交叉淡化時兩首能量和不掉。
+      d.level = d.fade.to >= d.fade.from ? Math.sin(k * Math.PI / 2) * (d.fade.to - d.fade.from) + d.fade.from : Math.cos(k * Math.PI / 2) * d.fade.from;
+      if (d.gain) d.gain.gain.value = d.level;
+      if (k >= 1) { if (d.fade.to === 0) { d.busy = false; d.el.pause?.(); d.id = null; } d.fade = null; }
+    }
+    const c = this.curMusic; if (!c || c.done || !c.deck.busy || this.hidden || this.muted) return;
+    const el = c.deck.el, dur = el.duration, pos = el.currentTime, lp = c.def.loop ?? {};
+    if (!Number.isFinite(dur) || dur <= 0) return;
+    if (c.id !== c.want || c.def.next) {
+      if (el.ended || pos >= dur - 0.05) {
+        const nx = this.musicDefs.get(c.def.next ?? c.want);
+        if (this.wantMusic === c.want && this.deliverable(nx) && !this.missing.has(nx.id)) this.startTrack(nx, c.want, { fade: 0.2 }); else c.deck.fade = { from: c.deck.level ?? 1, to: 0, t0: t, dur: 0.05 };
+        if (this.wantMusic !== c.want || !this.deliverable(nx)) this.curMusic = null;
+      }
+    } else if (lp.mode === 'xfade' && dur - pos <= (lp.xfadeSec ?? 2.5) + 0.05) {
+      this.startTrack(c.def, c.want, { fade: lp.xfadeSec ?? 2.5 });
+    } else if (lp.mode !== 'xfade' && (el.ended || pos >= dur - 0.05)) { c.deck.fade = { from: c.deck.level ?? 1, to: 0, t0: t, dur: 0.05 }; this.curMusic = { ...c, done: true }; }
   }
   ambient(ids) { this.wantAmbient = ids ?? []; this.applyAmbient(); }
   async applyAmbient() {
@@ -169,10 +226,10 @@ export class GameAudio {
     for (const [id, a] of this.amb) if (!this.wantAmbient.includes(id)) { a.stop(); this.amb.delete(id); }
     for (const id of this.wantAmbient) {
       if (this.amb.has(id)) continue;
-      const e = this.sfx.get(id), buf = e && await this.ensure(e);
+      const e = this.sfx.get(id), list = e && await this.ensure(e), buf = list?.[0];
       if (!buf || !this.wantAmbient.includes(id) || this.amb.has(id)) continue;
       const src = this.ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-      const g = this.ctx.createGain(); g.gain.value = 10 ** ((e.lufs + 16) / 20); src.connect(g); g.connect(this.sfxBus); src.start();
+      const g = this.ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(this.sfxBus); src.start();
       this.amb.set(id, { stop: () => { try { src.stop(); } catch { /* 已停 */ } } });
     }
   }

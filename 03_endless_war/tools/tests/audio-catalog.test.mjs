@@ -44,14 +44,34 @@ test('響度分層由大到小：關鍵 > 獎勵 > 技能 > 一般 > 介面 > �
   assert.ok(hurt.lufs > atk.lufs, '受傷音要比一般攻擊大聲');
 });
 
-test('音樂：AR-045 ID，循環點先留 TBD', () => {
-  assert.ok(cat.music.length >= 30);
+test('音樂：35 首已交付，loop 資訊完整，檔案存在且為 mp3', () => {
+  assert.equal(cat.music.length, 35);
+  const ONCE = new Set(['bgm_op', 'bgm_ed', 'bgm_boss-intro', 'bgm_win', 'bgm_lose']);
   for (const m of cat.music) {
     assert.equal(m.ar, 'AR-045'); assert.match(m.id, /^bgm_/);
-    assert.deepEqual(Object.keys(m.loop), ['startSec', 'endSec']);
-    assert.ok(m.source && m.runtime && m.status, m.id);
+    assert.equal(m.status, '已交付', m.id);
+    assert.match(m.runtime, /^assets\/runtime\/audio\/music\/bgm_.+\.mp3$/);
+    assert.ok(fs.existsSync(path.join(ROOT, m.runtime)) && fs.existsSync(path.join(ROOT, m.source)), m.id);
+    assert.ok(Math.abs(m.lufs - -16) <= 0.6 && m.truePeakDb <= -1, `${m.id} 響度/峰值`);
+    assert.equal(m.loop.mode, ONCE.has(m.id) ? 'none' : 'xfade', m.id);
+    if (m.loop.mode === 'xfade') { assert.ok(m.loop.xfadeSec >= 1 && m.loop.xfadeSec * 4 < m.durSec, m.id); assert.equal(m.loop.startSec, 0); }
+    if (m.intro) assert.ok(cat.music.some((x) => x.id === m.intro), m.id);
+    if (m.next) assert.ok(cat.music.some((x) => x.id === m.next), m.id);
   }
   for (const id of ['bgm_z1-explore', 'bgm_z1-combat', 'bgm_b0-miniboss', 'bgm_b1-zhuyan']) assert.ok(cat.music.some((m) => m.id === id), id);
+});
+
+test('音效：已交付者檔案存在、變體齊全、量測合格；其餘維持等待外部交付', () => {
+  let n = 0;
+  for (const s of cat.sfx) {
+    if (s.status === '已交付') {
+      n++; assert.ok(s.runtimeVariants.length >= 1 && s.runtimeVariants[0] === s.runtime, s.id);
+      for (const v of s.runtimeVariants) assert.ok(fs.existsSync(path.join(ROOT, v)), v);
+      assert.ok(s.measured.truePeakDb <= -1, `${s.id} 峰值`); assert.ok(Math.abs(s.measured.lufs - s.lufs) <= 1.5, `${s.id} 響度`);
+      assert.ok(s.measured.onsetMs <= 30, `${s.id} 起音`);
+    } else { assert.equal(s.status, '等待外部交付', s.id); assert.ok(!fs.existsSync(path.join(ROOT, s.runtime)), s.id); }
+  }
+  assert.equal(n, 36);
 });
 
 test('與 AR-048 需求單一致：每個 ID、LUFS、變體數都對得上', () => {
