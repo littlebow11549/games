@@ -51,5 +51,11 @@
 使用者以「開始遊戲／設定」截圖指定主選單，另指示出擊畫面沿用原版。前一輪本線混入出擊樣式的工作草稿已從共用工作樹撤回，未發布。Claude 原工程分支保留。
 
 - [純背景 PNG，941 × 1672](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v4.png)。美術提案採雨後中央車站、衛焰背影、畢方與高架電車，頂部留出金色標誌的淨空。
-- [主選單合成預覽 PNG，780 × 1688](../../03_endless_war/assets/records/endless_war_menu_v4_phone.png)。以 Chromium 390 × 844、2 倍像素輸出，疊用現有 ui_logo_title.webp、AR-044 主次按鈕及 Claude 主選單的定位樣式。用途為美術審稿。
+- [主選單合成預覽 PNG，780 × 1688](../../03_endless_war/assets/records/endless_war_menu_v4_phone.png)。以 Chromium 390 × 844、2 倍像素輸出，疊用現有 ui_logo_title.webp 與使用者圖 2 的按鈕規格。用途為美術審稿。
 - 待使用者確認後，工程可將純底圖接到主選單專用的背景圖層。勿覆寫共用 bg_title 或任何關卡圖。此批未改遊戲預設、載入、作戰簡報或出擊視圖。
+
+**圖 2 按鈕修正**　使用者定案的是按鈕風格。沿用中央車站背景 V4 與主選單 Logo 的既有位置，以底部金色「開始遊戲」及右上齒輪更新合成圖。此批交至美術審稿分支，關卡畫面、遊戲路由及共用元件沿用原版。
+
+- [手機合成預覽](../../03_endless_war/assets/records/endless_war_menu_v4_phone.png) · [可重現版面](../../03_endless_war/assets/records/endless_war_menu_v4_review.html) · [同款 CSS](../../03_endless_war/assets/source/pic/ui/endless_war_ui_menu_controls.css) · [無字透明 PNG 圖集](../../03_endless_war/assets/source/pic/ui/endless_war_ui_menu_controls.png)。
+- 圖集 692 × 600 px，2×、左上原點，以下為像素 (x, y, w, h)。主鈕一般、按下、停用依次 (0,0,692,120)、(0,128,692,120)、(0,256,692,120)。齒輪一般、按下 (0,384,88,88)、(104,384,88,88)。選關一般、選取、停用 (0,488,220,88)、(236,488,220,88)、(472,488,220,88)。文字由語系層疊加；任意寬度優先使用 CSS，以維持切角與箭頭大小。
+- 本機 Chromium 驗證 320 × 690、390 × 844 兩個直式尺寸。主鈕高 60 CSS px，齒輪 44 × 44 CSS px；審稿圖為 390 × 844 的 2× 輸出。使用者已定案風格，本次更新的素材供複核。
