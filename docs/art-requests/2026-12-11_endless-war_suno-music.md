@@ -1,0 +1,112 @@
+# AR-045 無盡之戰：遊戲配樂（Suno）
+
+- 狀態：待製作
+- 發單部門：中央
+- 需求對象：使用者／Suno
+- 付費：使用者自己的 Suno 方案
+
+## 使用者 2026-12-11 定案
+- 「我決定重新設計整個遊戲的音樂 我改用Suno」。
+- 專輯《無盡之戰》改成劇情與氛圍的參考，遊戲裡不直接用原曲。
+- 配樂用純演奏、可循環的曲子。只有片頭 OP、片尾 ED 有人聲。
+- 巨獸決戰的配樂（K01～K06）等玩法定案再開。
+
+## 共同風格（每首的 Style 都會帶到）
+- 少年漫畫動畫的熱血管弦樂，加上山海經古風樂器和魔導科幻電子：
+  - 古風樂器：編鐘、二胡、古箏、笛子、大鼓；
+  - 電子：合成器 pad、脈衝貝斯。
+- 每區用不同的主奏樂器和主色。主角主題動機（衛焰）在選單、首領、片頭片尾重複出現。
+
+## 怎麼在 Suno 填
+1. **Instrumental 打開**（OP、ED 除外）。
+2. **Style of Music**：直接貼下表的 Style 欄。
+3. **Exclude Styles**：貼共同排除 `vocals, choir lyrics, spoken word, rap, lo-fi, vinyl crackle, fade out, long intro`。
+4. **Lyrics 欄**：遊戲配樂不填歌詞，只放結構標記，幫助循環，例如：
+   ```
+   [Intro: 4 bars]
+   [Main Theme A]
+   [Main Theme B]
+   [Build]
+   [Main Theme A]
+   [Loop point, no ending]
+   ```
+5. **每首生成 2～4 版**，挑最適合的上傳。選曲重點：
+   - 開頭和結尾的能量差不多，接得起來；
+   - 沒有淡出；
+   - 沒有突然安靜的段落。
+6. **長度**：循環曲 2～3 分鐘；短音樂（stinger）生成後由我剪。
+7. **交付**：
+   - 下載 WAV（沒有就 MP3 320k），檔名用下表的 ID，例如 `endless_war_bgm_z1-explore.wav`；
+   - 放到 `03_endless_war/assets/source/music/`；
+   - 每首的 Style、Suno 歌曲網址或 ID，填到本單最後的交付紀錄。
+   - 循環點、壓縮和響度由我處理（音訊部收檔）。
+
+## 曲目與提示詞
+
+### 系統與介面
+| ID | 用途 | 長度／循環 | Style of Music |
+|---|---|---|---|
+| title | 標題畫面（衛焰主題） | 2:30 循環 | heroic anime shonen orchestral main theme, bronze bianzhong bells, erhu melody, taiko drums, soaring strings, brass fanfare, magitech synth pad, hopeful but bittersweet, 120 BPM, D minor to F major lift, loopable, steady energy |
+| base | 據點／選單 | 2:30 循環 | calm anime base camp theme, guzheng arpeggios, soft dizi flute, warm strings, light synth pad, quiet hope among ruins, 90 BPM, G major, gentle loopable, no climax |
+| map | 世界地圖 | 2:00 循環 | adventurous world map theme, light orchestral, plucked guzheng and pizzicato strings, marching snare, dizi lead, curious and forward-moving, 108 BPM, C major, loopable |
+| briefing | 出擊前簡報、緊張對話 | 1:30 循環 | tense anime briefing underscore, low strings ostinato, ticking percussion, muted bianzhong hits, dark synth drone, suspense without melody, 96 BPM, E minor, loopable, minimal |
+| rest | 休息站、祝福房 | 1:30 循環 | serene mystic shrine ambience, glassy bells, slow erhu, airy pads, spirit blessing feeling, 70 BPM, A major, loopable, very calm |
+| result | 結算畫面 | 1:00 循環 | upbeat anime results screen, bright brass, guzheng runs, light drums, satisfying, 116 BPM, F major, loopable |
+| win | 勝利短音樂 | 0:08 | short anime victory fanfare, brass and bianzhong hit, taiko roll, triumphant ending chord, 8 seconds |
+| lose | 失敗短音樂 | 0:08 | short anime defeat sting, low erhu descending, soft strings, somber ending chord, 8 seconds |
+
+### 各區：探索與戰鬥（每區兩首，同一個主題動機）
+| ID | 區域 | Style of Music |
+|---|---|---|
+| z1-explore | 第一區 末世都市（廢墟中仍有燈火、反應爐青光） | post-apocalyptic magitech city exploration, melancholic synth arpeggios, distant bianzhong bells, solo erhu, soft electronic beat, neon in ruins, 92 BPM, A minor, loopable, low intensity |
+| z1-combat | 第一區 戰鬥 | shonen anime battle theme, driving rock drums, distorted bass, fast strings ostinato, erhu lead, bronze bell accents, urban magitech, 150 BPM, A minor, loopable, high energy no breakdown |
+| z2-explore | 第二區 沉沒港區、深海神殿 | underwater sunken temple exploration, deep ambient pads, slow guzheng, whale-like low strings, water echo bells, mysterious, 80 BPM, D minor, loopable |
+| z2-combat | 第二區 戰鬥 | aquatic anime battle theme, surging strings, taiko and tom grooves, dizi lead, rippling synth arps, tidal power, 144 BPM, D minor, loopable, high energy |
+| z3-explore | 第三區 雷暴浮城、雷神塔 | floating storm city exploration, electric synth pulses, thunder-like timpani rolls, high strings tremolo, sky wind, tense wonder, 100 BPM, B minor, loopable |
+| z3-combat | 第三區 戰鬥 | lightning shonen battle theme, aggressive electronic orchestral, fast hi-hats, crackling synth bass, brass stabs, erhu shredding lead, 160 BPM, B minor, loopable, intense |
+| z4-explore | 第四區 荒原礦場、地心熔爐 | wasteland mine and forge exploration, heavy low drums, metallic percussion, dusty dizi, industrial drones, grim and hot, 88 BPM, C minor, loopable |
+| z4-combat | 第四區 戰鬥 | furnace anime battle theme, war drums, heavy guitars, forging anvil hits, brass roars, molten intensity, 148 BPM, C minor, loopable, high energy |
+| z5-explore | 第五區 崑崙核心、天地之間 | celestial Kunlun core exploration, ethereal choir pads without words, crystal bells, slow guzheng, day-night shifting harmony, sacred and vast, 84 BPM, E major/E minor, loopable |
+| z5-combat | 第五區 戰鬥 | final zone epic anime battle, full orchestra and rock band, bianzhong motif, erhu and dizi duet lead, heroic and desperate, 156 BPM, E minor, loopable |
+| z6-explore | 隱藏章 鏡淵（青銅之鐘、深藍虛空） | mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable |
+| z6-combat | 隱藏章 戰鬥 | divine mirror battle, ritual bianzhong patterns, dark orchestral, glitchy reversed synths, war taiko, sacred terror, 152 BPM, F# minor, loopable |
+
+### 首領戰（副本內）
+| ID | 首領 | Style of Music |
+|---|---|---|
+| elite | 獵獸部隊菁英（共用） | rival duel anime theme, sharp strings, snare rolls, electric guitar riff, military brass, 152 BPM, G minor, loopable |
+| b0-miniboss | 1-1 小型巨獸 | first boss anime battle, pounding drums, brass alarm motif, growling low synth, short urgent loop, 146 BPM, A minor, loopable |
+| b1-zhuyan | 朱厭（白首赤足的猿，戰火） | primal ape beast boss, tribal war drums, roaring brass, erhu screams, red alarm feeling, 150 BPM, D minor, loopable, no breakdown |
+| b2-xiangliu | 相柳（九首蛇，毒水） | nine-headed serpent boss, sinister low strings, venomous synth swells, deep taiko, twisting guzheng runs, 140 BPM, C# minor, loopable |
+| b3-kui | 夔（一足雷獸，曾是沈霆）：悲壯 | tragic thunder beast boss, heroic orchestra with sorrowful erhu lead, massive timpani like thunder, bianzhong motif of a lost friend, 154 BPM, B minor, loopable |
+| b4-paoxiao | 狍鴞（饕餮，貪食） | gluttonous beast boss, heavy industrial percussion, grinding bass, menacing brass, 148 BPM, C minor, loopable |
+| b5-zhulong | 燭龍（晝夜） | celestial dragon boss, epic orchestra and wordless choir, day-night key shifts, bianzhong and gong crashes, awe and dread, 138 BPM, E minor, loopable |
+| b6-dijiang | 帝江（藏鏡者，最終真身） | final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable |
+| boss-intro | 首領登場短音樂 | 0:06 | boss appearance sting, gong crash, brass rise, taiko hit, 6 seconds |
+
+### 劇情氛圍（過場、回憶用，可以不循環）
+| ID | 用途 | Style of Music |
+|---|---|---|
+| s-humanity | 喚醒巨獸人性 | emotional anime awakening scene, solo erhu and piano, gentle strings swell, tears and relief, 72 BPM, A major |
+| s-reveal | 真相揭露 | mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor |
+| s-bond | 小隊羈絆、希望 | warm friendship anime scene, acoustic guitar, guzheng, light strings, hopeful, 88 BPM, G major |
+| s-sacrifice | 白崇的犧牲 | heartbreaking sacrifice scene, slow strings, erhu lament, low choir pad without words, 60 BPM, B minor |
+
+### 片頭與片尾（有人聲，Instrumental 關閉）
+| ID | 用途 | Style of Music |
+|---|---|---|
+| op | 片頭主題曲（可以用專輯故事寫歌詞） | anime opening theme song, J-rock shonen, powerful vocals, guitars and orchestra, bianzhong bells, 168 BPM, uplifting chorus |
+| ed | 片尾曲 | anime ending ballad, emotional vocals, piano and strings, erhu solo, hopeful farewell, 82 BPM |
+
+- OP、ED 的歌詞可以從專輯歌詞改寫；要我協助寫歌詞請告訴中央。
+
+## 優先順序
+1. 第一批（切片要用）：`title`、`base`、`briefing`、`z1-explore`、`z1-combat`、`b0-miniboss`、`elite`、`b1-zhuyan`、`boss-intro`、`win`、`lose`、`rest`。
+2. 第二批：其他區和其他首領。
+3. 第三批：劇情氛圍、OP、ED；巨獸決戰等玩法定案。
+
+## 檢查方式（Claude 收檔後執行）
+量響度、峰值、長度，找循環點並檢查接縫。不合格的會寫明原因，請你重新生成。最後由你實際聽過驗收。
+
+## 交付紀錄
+（使用者填寫：ID、Suno 網址或 ID、使用的 Style、選第幾版）
