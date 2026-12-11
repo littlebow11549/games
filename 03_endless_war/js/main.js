@@ -53,7 +53,7 @@ async function boot() {
   buildMenu();
   $('#menu').hidden = !!(flags.autostart && levels[flags.autostart]);
   $('#boot').remove();
-  if (flags.dev) { installDev(game); $('#devbar').hidden = false; $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
+  if (flags.dev) { installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
   document.documentElement.dataset.ready = '1';
 }

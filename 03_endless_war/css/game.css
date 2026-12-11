@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.ult.ready { border-color: #ffd25a; opacity: 1; box-shadow: 0 0 12px #ffd25a; }
 .btn b { position: relative; }
 .btn .cd { position: absolute; inset: 0; background: #000a; transform-origin: bottom; transform: scaleY(0); }
-#devbar { position: absolute; left: 50%; bottom: calc(4px + var(--safe-b)); transform: translateX(-50%); font-size: 11px; background: #6d1f1fcc; padding: 2px 8px; border-radius: 10px; }
+#devbar { position: fixed; z-index: 40; pointer-events: auto; left: 50%; bottom: calc(4px + var(--safe-b)); transform: translateX(-50%); font-size: 11px; background: #6d1f1fcc; padding: 2px 8px; border-radius: 10px; }
 #devbar button { min-height: 22px; font-size: 11px; background: #333; border: 1px solid #888; border-radius: 6px; }
 
 #impact { position: fixed; inset: 0; z-index: 8; pointer-events: none; opacity: 0; --ii: .5; background: #fff; -webkit-mask: var(--fx-impact-mask) center / 130vmax no-repeat; mask: var(--fx-impact-mask) center / 130vmax no-repeat; mix-blend-mode: difference; }
