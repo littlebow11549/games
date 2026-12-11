@@ -137,6 +137,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
 .opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
+.settings .opt { width: 168px; justify-content: flex-start; }
+.opt input[type=checkbox] { flex: 0 0 70px; }
 .ov-card { position: relative; }
 .ov-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ui-close) center / 36px 36px no-repeat; }
 .ic-back::before { content: ''; display: inline-block; width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; background: var(--ui-back) center / contain no-repeat; }
