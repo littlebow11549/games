@@ -139,6 +139,7 @@ async function boot() {
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
+  else if (flags.dev && q.has('storyChapter')) void globalThis.__dev.chapterStory(q.get('storyChapter'));
   document.documentElement.dataset.ready = '1';
 }
 

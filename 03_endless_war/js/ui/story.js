@@ -4,10 +4,30 @@
 import { t, addDict, hasKey } from '../core/i18n.js';
 
 /** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
-export const STORY_FLOW = { '1-1': ['cg01', 'cg02'] };
-/** 關卡中的劇情卡：關卡 → 時點（對應 cg-scripts.json 的 timing）→ CG 用途 ID。
- *  boss_intro＝首領房開戰前；boss_mid＝首領進入第二階段；boss_awaken＝按住喚醒完成、消散前。 */
-export const STORY_BEATS = { '1-2': { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] } };
+export const STORY_FLOW = {
+  '1-1': ['cg01', 'cg02'], '2-1': ['cg07'], '4-1': ['cg13'],
+};
+/** Bind the existing story events without unlocking stages. */
+export const STORY_BEATS = {
+  '1-2': { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] },
+  '2-2': { boss_awaken: ['cg08'] },
+  '3-1': { stage_mid: ['cg09'] },
+  '3-2': { boss_fight: ['cg10'], boss_end: ['cg11'], after_boss: ['cg12'] },
+  '4-2': { boss_awaken: ['cg14'] },
+  '5-1': { stage_mid: ['cg15'] },
+  '5-2': { boss_mid: ['cg16', 'cg17'] },
+};
+// Dev-only, normal chapters. No hidden-chapter entry and no unlock writes.
+export const STORY_CHAPTER_REVIEW = {
+  '1-1': STORY_FLOW['1-1'], '1-2': Object.values(STORY_BEATS['1-2']).flat(),
+  '2-1': STORY_FLOW['2-1'], '2-2': STORY_BEATS['2-2'].boss_awaken,
+  '3-1': STORY_BEATS['3-1'].stage_mid,
+  '3-2': ['boss_fight', 'boss_end', 'after_boss'].flatMap((beat) => STORY_BEATS['3-2'][beat]),
+  '4-1': STORY_FLOW['4-1'], '4-2': STORY_BEATS['4-2'].boss_awaken,
+  '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': STORY_BEATS['5-2'].boss_mid,
+  'ending': ['cg18'],
+};
+const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
 
 /** 戰鬥中播劇情卡：暫停戰鬥時鐘與輸入，播完（或跳過）恢復再呼叫 after。
  *  timings 可給陣列，未播過的依序合併（例：一擊跳過第二階段時，喚醒前補播 boss_mid）。同一次挑戰每段只播一次。 */
@@ -50,7 +70,7 @@ export function playStory(root, ids, { reduce = false } = {}) {
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
-    const review = new URLSearchParams(location.search).get('storyUI') === 'review';
+    const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
     root.appendChild(el);
     const img = el.querySelector('.st-img'), p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');

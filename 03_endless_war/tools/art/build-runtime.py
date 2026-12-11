@@ -44,6 +44,9 @@ items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 
 items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
 for c, f in (('cg03', 'cg03_zhuyan-rises_v2'), ('cg04', 'cg04_yueli-descends'), ('cg05', 'cg05_the-bet'), ('cg06', 'cg06_save-me_v2')):  # 1-2 首領戰劇情（總監 12-11 通過）
     items.append((f'cg_{c}', 'bg', f'cinematics/endless_war_{f}.png', f'cg/{c}.webp', 780, {'q': 74}))
+for f in ('cg09_confession', 'cg10_kui-shield', 'cg11_fall', 'cg12_blame', 'cg13_shipo-defects', 'cg14_brother', 'cg15_father', 'cg16_shenting-returns', 'cg17_all-to-yueli', 'cg18_baichong-stays'):
+    c = f.split('_', 1)[0]
+    items.append((f'cg_{c}', 'bg', f'cinematics/endless_war_{f}.png', f'cg/{c}.webp', 780, {'q': 74}))
 items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))
 items.append(('bg_kaiju', 'bg', 'concept/endless_war_kaiju01_city.png', 'bg/bg_kaiju.webp', 1440, {'q': 66}))
 # 石破的對話立繪（AR-042）未交：頭像先從設定圖第一格表情裁切，立繪交件後改回 AVATAR_BOX
