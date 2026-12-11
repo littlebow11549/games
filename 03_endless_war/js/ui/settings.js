@@ -1,6 +1,31 @@
 // 設定面板（選單與暫停畫面共用）：難度、靜音、減少動態。變更立即寫入存檔。
-import { t } from '../core/i18n.js';
+import { hasKey, t } from '../core/i18n.js';
 import { LEVELS } from '../combat/difficulty.js';
+
+// 展示已上線的三位開局角色圖示，不曝光未解鎖隊員或首領。
+const STARTER_ULT = ['weiyan', 'shenting', 'baizhi'];
+export function buildUltimateGallery(defs = []) {
+  const heroes = STARTER_ULT.map(id => defs.find(h => h.id === id)).filter(h => h?.ult);
+  if (!heroes.length) return null;
+  const gallery = document.createElement('details'); gallery.className = 'set-ult-gallery';
+  const title = document.createElement('summary'); title.textContent = t('set.ultGallery');
+  const items = document.createElement('ul'); items.className = 'set-ult-list';
+  for (const { id, nameZh, nameKey, ult } of heroes) {
+    const item = document.createElement('li');
+    const icon = document.createElement('img'); icon.width = 48; icon.height = 48;
+    icon.alt = ''; icon.loading = 'lazy'; icon.decoding = 'async';
+    const art = new URL(`../../assets/runtime/icons/icon_skill_${id}_ult.png`, import.meta.url);
+    art.search = new URL(import.meta.url).search;
+    icon.src = art.href;
+    const names = document.createElement('span');
+    const hero = document.createElement('small'); hero.textContent = nameKey && hasKey(nameKey) ? t(nameKey) : nameZh;
+    const skill = document.createElement('b'); skill.textContent = ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh;
+    names.append(hero, skill);
+    item.append(icon, names); items.appendChild(item);
+  }
+  gallery.append(title, items);
+  return gallery;
+}
 
 export function buildSettings(g) {
   const box = document.createElement('div'); box.className = 'settings';
@@ -53,6 +78,8 @@ export function buildSettings(g) {
     langRow.appendChild(b);
   }
   box.append(langLab, langRow, lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'));
+  const ultGallery = buildUltimateGallery(g.data.heroes?.heroes);
+  if (ultGallery) box.appendChild(ultGallery);
   paint();
   return box;
 }

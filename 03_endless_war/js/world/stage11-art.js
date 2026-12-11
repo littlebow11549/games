@@ -154,3 +154,80 @@ export function tickCore(foe) {
     else { mat.emissive.copy(glow); mat.emissiveIntensity = strength; }
   }
 }
+
+const enemyClips = {
+  enemy01: ['idle','run','charge',1.40],
+  enemy02: ['idle','walk','spit',1.30],
+  enemy03: ['idle','scuttle','pounce',0.60],
+  enemy04: ['idle','walk','charge',1.20],
+  enemy05: ['fly','fly','dive',1.00],
+  enemy06: ['idle','walk','slam',2.40],
+};
+
+// Let the existing Foe own position, combat timing and collision. These models are a visual layer only.
+export function enableEnemy(foe) {
+  const stage = foe.g.stage;
+  const key = foe.def.model;
+  const spec = enemyClips[key];
+  if (!spec || !['1-1','1-2'].includes(stage?.id)) return;
+  return load(key).then(data => {
+    const {mesh,bar} = foe;
+    if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;
+    const model = clone(data.scene);
+    model.name = 'Enemy3D_' + key;
+    model.scale.setScalar(foe.def.height / spec[3]);
+    const fly = key === 'enemy05';
+    if (fly) { model.position.y = .55; bar.position.y += .55; }
+    const mats = [];
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      o.receiveShadow = true;
+      o.castShadow = false; // Keep room-level shadow draw calls bounded for large encounters.
+      const make = m => { const n=m.clone(); mats.push({n,glow:n.emissive?.clone(),strength:n.emissiveIntensity}); return n; };
+      o.material = Array.isArray(o.material) ? o.material.map(make) : make(o.material);
+    });
+    for(const child of mesh.children) if(child !== bar) child.visible = false;
+    mesh.add(model);
+    const mixer = new THREE.AnimationMixer(model);
+    const clips = new Map(data.animations.map(c => [c.name,c]));
+    const f = {mixer,clips,spec,mats,action:null,name:null,x:foe.x,z:foe.z,flash:false};
+    mesh.userData.enemyArt3D = f;
+    mesh.addEventListener('removed', () => {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(model);
+      for (const {n} of mats) n.dispose();
+    });
+    tickEnemy(foe,0);
+  });
+}
+
+export function tickEnemy(foe, dt) {
+  const art = foe.mesh.userData.enemyArt3D;
+  if (!art) return;
+  const moving = Math.hypot(foe.x-art.x,foe.z-art.z) > Math.max(.0005,dt*.14);
+  art.x = foe.x; art.z = foe.z;
+  const attack = foe.state === 'windup' || foe.state === 'dash' || foe.state === 'multi' ||
+    (foe.state === 'recover' && art.name === art.spec[2]);
+  const name = attack ? art.spec[2] : art.spec[moving ? 1 : 0];
+  if (name !== art.name && art.clips.has(name)) {
+    const next = art.mixer.clipAction(art.clips.get(name));
+    if (attack) { next.setLoop(THREE.LoopOnce,1); next.clampWhenFinished = true; }
+    else { next.setLoop(THREE.LoopRepeat,Infinity); next.clampWhenFinished = false; }
+    next.reset().setEffectiveTimeScale(1).fadeIn(.09).play();
+    if (art.action && art.action !== next) art.action.fadeOut(.09);
+    art.action = next; art.name = name;
+  }
+  if (attack && art.action && foe.state === 'windup' && foe.w > 0) {
+    art.action.time = (1-Math.max(0,Math.min(1,foe.t/foe.w))) * art.action.getClip().duration * .48;
+    art.action.setEffectiveTimeScale(0);
+  } else if (art.action) art.action.setEffectiveTimeScale(1);
+  const flash = foe.flash > 0;
+  if (flash !== art.flash) {
+    for (const {n,glow,strength} of art.mats) if (glow) {
+      if (flash) { n.emissive.setHex(0xffffff); n.emissiveIntensity=Math.max(1.3,strength); }
+      else { n.emissive.copy(glow); n.emissiveIntensity=strength; }
+    }
+    art.flash=flash;
+  }
+  art.mixer.update(dt);
+}

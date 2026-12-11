@@ -3,7 +3,7 @@
 import { placeholderMesh } from '../core/assets.js';
 import { hitShape, normalize } from './shapes.js';
 import * as THREE from 'three';
-import { tickCore } from '../world/stage11-art.js';
+import { tickCore, enableEnemy, tickEnemy } from '../world/stage11-art.js';
 import { t } from '../core/i18n.js';
 
 const TIER_COLOR = { fodder: 0x9a7a52, minion: 0x8c6a4a, heavy: 0x7a4b3a, elite: 0x6b3f6b, boss: 0x7a3030, prop: 0xa05a3a };
@@ -59,6 +59,7 @@ export class Foe {
     this.bar.position.y = def.height + 0.3;
     this.mesh.add(this.bar);
     g.scene.add(this.mesh);
+    enableEnemy(this);
   }
 
   get hpFrac() { return Math.max(0, this.hp / this.maxHp); }
@@ -93,8 +94,8 @@ export class Foe {
     if (this.burn && (this.burn.t -= dt) > 0) { this.burn.acc += dt; if (this.burn.acc >= 0.5) { this.burn.acc = 0; this.hurt(this.burn.dps * 0.5, { quiet: true }); } } else this.burn = null;
     if (Math.abs(this.kv.x) + Math.abs(this.kv.z) > 0.05) { this.moveBy(this.kv.x * dt, this.kv.z * dt); const k = Math.exp(-9 * dt); this.kv.x *= k; this.kv.z *= k; }
     if (this.def.spawner) this.updateSpawner(dt);
-    if (this.down || this.def.isProp) return this.sync();
-    if (this.stun > 0 || !h) return this.sync();
+    if (this.down || this.def.isProp) return this.sync(dt);
+    if (this.stun > 0 || !h) return this.sync(dt);
 
     const dx = h.x - this.x, dz = h.z - this.z, dist = Math.hypot(dx, dz);
     const toHero = normalize(dx, dz);
@@ -143,7 +144,7 @@ export class Foe {
         break;
       default:
     }
-    this.sync();
+    this.sync(dt);
   }
 
   rand([a, b]) { return a + Math.random() * (b - a); }
@@ -308,7 +309,7 @@ export class Foe {
     }
   }
 
-  sync() {
+  sync(dt = 0) {
     const m = this.mesh;
     m.position.set(this.x, 0, this.z);
     m.rotation.y = Math.atan2(this.face.x, this.face.z);
@@ -318,5 +319,6 @@ export class Foe {
     this.bar.quaternion.copy(this.g.camera.quaternion);
     this.bar.quaternion.premultiply(m.quaternion.clone().invert());
     tickCore(this);
+    tickEnemy(this, dt);
   }
 }
