@@ -196,7 +196,7 @@
 
 使用者要求撤下方框，對話使用人物半身像。審稿版以半身人物搭配無框漸暗字幕。衛焰和沈霆依劇本使用既有表情立繪，司鏡使用定案人物頁的半身裁圖，旁白保留場景全幅。[逐張預覽、操作與版本依據](../handoffs/2026-12-11-endless-war-story-dialogue.md)
 
-## 總監複審 V2.3 退回項目（2026-12-11，待製作）
+## 總監複審 V2.3 退回項目（2026-12-11，三項美術修訂已交待複審）
 
 已通過並接入遊戲的：10 個主框 v2、對話名牌與選項、碎片進度框、分頁、首領血條、失控度填色、7 款 v4 圖示符號、速度線與集中線 v2、預警 v2、雜訊與流動貼圖、CG03 v2、CG06 v2、祝福卡面與圖示。以下要修：
 
@@ -218,3 +218,7 @@
 已核對 11 關的區號、兩態合成像素和透明邊界，並在 390×844 標題畫面截圖上試排 44 px 節點。五區地名取自繁中關卡資料作為地標。此批為美術審稿，地圖程式接入待定。
 
 [兩態及六枚節點總覽](../../03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
+
+### V2.3 三項修訂｜美術已交待複審
+
+海瀾水刃、雷火同心各交兩種尺寸，主、次淺玉箭頭按鈕各交三態，共十張透明 PNG。附 44 px 示意、390×844 截圖試排、九宮格切線與校驗清單。[美術總覽](../../03_endless_war/assets/records/ar040_v23_review/overview.png) · [完整交接](../handoffs/2026-12-11-endless-war-art-intake.md)

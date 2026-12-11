@@ -27,3 +27,13 @@
 ## 交接界線
 
 本線交付美術與設定冊。半身對話的六幕靜態試排、CG03–08 WebP 及設定冊第 73–75 頁已保留，本輪額外加入的三關播放入口與程式變更已撤回。關卡接入由工程端安排。人物頁依使用者定案的舊版面，司鏡沿用定稿，衛焰大招沿用使用者貼的「畢方焚天」。[對話素材與來源](2026-12-11-endless-war-story-dialogue.md#後續六幕半身對話)
+
+## 本線已交付｜AR-040 修訂與 AR-051 B 三視圖
+
+**AR-040**　海瀾「水刃」及衛焰 × 沈霆「雷火同心」各交 256、88 px 單色透明 PNG，共四檔。兩個符號重新整理為可編輯向量，水刃留出浪捲與三滴飛沫，雷火以鏤空分隔斜穿的分叉閃電。44 px 疊在 390×844 戰鬥截圖上檢查。按鈕直接取 AR-044 批准的主、次箭頭，交 2× 一般、按下、停用六檔。主鈕 280×88，次鈕 232×72；按下態壓暗上緣並提亮下緣，停用態退為灰綠。一般態金青銅採 #BA995B。原檔無字並可跨語系，截圖文字僅供試排。[十檔清單及 SHA-256](../../03_endless_war/assets/records/ar040_v23_review/manifest.csv) · [九宮格切線](../../03_endless_war/assets/records/ar040_v23_review/slices.json) · [兩款符號向量母檔](../../03_endless_war/assets/records/ar040_v23_review/native) · [審稿總覽](../../03_endless_war/assets/records/ar040_v23_review/overview.png) · [戰鬥試排](../../03_endless_war/assets/records/ar040_v23_review/skills-390x844.png) · [暫停試排](../../03_endless_war/assets/records/ar040_v23_review/pause-390x844.png)
+
+**AR-051 B**　1-1 小型巨獸沿用 sheet18 V3 下排第二隻。三視圖依正、左側、背面排列，統一四足承重、赤晶背脊與鏽綠疊甲，保留側腰布條，提供建模核對輪廓。無字 PNG 原生 2172×724。站高約 4.3 m；GLB、綁骨與六個指定動作在圖稿審過後進入模型階段。[三視圖原檔](../../03_endless_war/assets/source/pic/sheet/endless_war_miniboss01_input_v1.png) · [原設定](../../03_endless_war/assets/source/pic/sheet/endless_war_sheet18_minor-enemies_v3.png)
+
+本線交付的兩項均待美術複審，遊戲接入由工程端安排。設定冊「主標、選單與戰鬥」已依序編入介面元件與首領三視圖。AR-051 D 以原線的最新 V2 血條及 V3 狀態小標為準。A、C、E、F 仍依各線實際認領與需求單追蹤。[D 段最新交件](2026-12-11-endless-war-foe-ui.md)
+
+設定冊完整與手機版共 159 頁。第 76 頁是水刃、雷火同心及六張按鈕，第 77 頁是小型巨獸正、側、背面。[兩頁審稿 PDF](../../03_endless_war/artbook/downloads/ar040-ar051b-review.pdf) · [十張 UI 素材包](../../03_endless_war/artbook/downloads/ar040-v23-art.zip) · [完整手機設定冊](../../03_endless_war/artbook/downloads/artbook-mobile.pdf)

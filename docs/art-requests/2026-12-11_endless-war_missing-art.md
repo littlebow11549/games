@@ -1,6 +1,6 @@
 # AR-051 無盡之戰 缺失美術補單（總監盤點 2026-12-11）
 
-- 狀態：D 段血條 V2、狀態小標 V3 回修已交待驗收，其他段依各自進度
+- 狀態：B 段三視輸入圖已交待審；D 段血條 V2、狀態小標 V3 回修已交待驗收，其他段依各自進度
 - 發單：中央（依遊戲總監 2026-12-11 全遊戲盤點）
 - 需求對象：GPT（含 Tripo 生成、減面、綁骨）
 - 付費：Tripo 點數不足時屬「需要付費」，先回報中央請使用者同意，不得改用平面圖或佔位交差
@@ -103,3 +103,7 @@
 [介面素材](../../03_endless_war/assets/source/pic/ui/) 內的送審檔為 `endless_war_ui_status_{wet,poison,mark}_v3.png`，以及 `endless_war_ui_foe_hpbar_{frame,fill,fill_elite}_v2.png`。核對 1-1 評測中兩隻敵人的狀態資料，命中後才顯示圖示，中毒、潮濕與標記分別於第 3、4、6 秒消失。已驗證全部輸出尺寸、透明度及血條 24 組寬度、血量和敵方階級組合。此批待使用者與總監驗收。
 
 [靜態總覽](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-overview-v3.png) · [狀態出現與解除](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-cycle.gif) · [390×844 戰鬥畫面](../../03_endless_war/assets/records/ar051_foe_ui_v3/foe-status-390x844.png) · [圖示顯示條件與切線](../../03_endless_war/assets/records/ar051_foe_ui_v3/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar051_foe_ui_v3/manifest.csv)
+
+### B 段｜1-1 小型巨獸建模輸入圖已交待審
+
+正、側、背面三視圖原生 2172×724，沿用 sheet18 V3 小型巨獸原畫。請以本圖核對站姿、前後肢比例與背甲走向，再進入模型及動作階段。[原尺寸 PNG](../../03_endless_war/assets/source/pic/sheet/endless_war_miniboss01_input_v1.png) · [美術交接](../handoffs/2026-12-11-endless-war-art-intake.md)
