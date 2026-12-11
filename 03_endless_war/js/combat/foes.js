@@ -156,6 +156,7 @@ export class Foe {
       this.g.ono('ono_hong', this, 'bossUlt'); this.g.audio?.play('sfx_boss_hurt'); this.g.audio?.play('sfx_boss_roar_low');
       const em = ph[i].enterMove;
       if (em && this.state === 'chase') this.begin(this.def.attacks.find((a) => a.id === em));
+      if (i > 0) this.g.stage?.beat?.('boss_mid');
     }
   }
 

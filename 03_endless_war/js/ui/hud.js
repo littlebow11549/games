@@ -2,9 +2,13 @@
 import { t } from '../core/i18n.js';
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
-const iconUrl = (id) => `assets/runtime/icons/${id}.png?v=${globalThis.EW?.VERSION ?? '0'}`;
-/** 圖示只在用途 ID 改變時才換 src（隊員切換、合力技可用時）；ID 對應 assets/runtime/icons/<id>.png。 */
-const setIcon = (img, id) => { if (img && img.dataset.assetId !== id) { img.dataset.assetId = id; img.src = iconUrl(id); } };
+// v4 無框符號（glyph_*）：有交件的技能改取符號，按鈕框（一般／按下／冷卻／停用）沿用 .btn 底圖，不再疊圖示自帶的圓框。
+const GLYPHS = new Set(['weiyan_featherkick', 'shenting_chain', 'baizhi_atk', 'shipo_quake', 'divine_bifang', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
+const glyphOf = (id) => { const k = id.replace(/^icon_skill_/, ''); return k !== id && GLYPHS.has(k) ? `glyph_${k}` : null; };
+const iconUrl = (id) => `assets/runtime/icons/${glyphOf(id) ?? id}.png?v=${globalThis.EW?.VERSION ?? '0'}`;
+/** 圖示只在用途 ID 改變時才換 src（隊員切換、合力技可用時）；ID 對應 assets/runtime/icons/<id>.png（有 v4 符號時取 glyph_<技能>.png）。 */
+const blessArt = (sid, kind) => `assets/runtime/bless/${kind}_${sid.slice(-2)}.${kind === 'card' ? 'webp' : 'png'}?v=${globalThis.EW?.VERSION ?? '0'}`; // bless01～08 → card_01.webp／icon_01.png
+const setIcon = (img, id) => { if (img && img.dataset.assetId !== id) { img.dataset.assetId = id; img.classList.toggle('glyph', !!glyphOf(id)); img.src = iconUrl(id); } };
 
 export class Hud {
   constructor(root, g) {
@@ -35,7 +39,7 @@ export class Hud {
       el.classList.toggle('active', i === P.idx); el.classList.toggle('down', !h.alive);
       el.querySelector('.pm-hp i').style.setProperty('--p', `${Math.max(0, h.hp / h.maxHp) * 100}%`);
       const q = od.hidden(h.id, g.stage?.id), bar = el.querySelector('.pm-od');
-      bar.classList.toggle('q', q); bar.firstElementChild.style.width = q ? '0%' : `${od.v[h.id] ?? 0}%`;
+      bar.classList.toggle('q', q); bar.firstElementChild.style.setProperty('--p', q ? '0%' : `${od.v[h.id] ?? 0}%`);
       bar.classList.toggle('berserk', !!od.berserk && od.berserk.hero === h);
     });
     const m = g.meter; this.el.meter.style.setProperty('--p', `${m}%`); this.el.meterTxt.textContent = t('hud.meter', { n: Math.floor(m) });
@@ -49,14 +53,14 @@ export class Hud {
     const sm = g.summons.current; this.el.summon.hidden = !sm || this.hold;
     if (sm) { setIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
     this.el.obj.textContent = g.stage?.objective ?? '';
-    if (this.bossFoe) this.el.bossFill.style.width = `${this.bossFoe.hpFrac * 100}%`;
+    if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);
     if (this.toastT > 0 && (this.toastT -= dt) <= 0) this.el.toast.classList.remove('on');
     if (this.bannerT > 0 && (this.bannerT -= dt) <= 0) this.el.banner.classList.remove('on');
   }
 
-  /** html 可以是字串或 DOM 節點。opts.close：右上 X（關閉面板，可附 onClose）。 */
+  /** html 可以是字串或 DOM 節點。opts.close：右上 X（關閉面板，可附 onClose）。opts.kind：面板框（dialog 通用／win 勝利／lose 失敗）。 */
   overlay(title, body, actions, html = '', opts = {}) {
-    const o = this.el.overlay; o.hidden = false; o.querySelectorAll('.ov-close').forEach((e) => e.remove());
+    const o = this.el.overlay; o.hidden = false; o.dataset.kind = opts.kind ?? 'dialog'; o.querySelectorAll('.ov-close').forEach((e) => e.remove());
     if (opts.close) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ov-close'; x.setAttribute('aria-label', t('btn.close')); x.addEventListener('click', () => { this.closeOverlay(); opts.onClose?.(); }); $(o, '.ov-card').appendChild(x); }
     $(o, '#ov-title').textContent = title; $(o, '#ov-body').textContent = body;
     const ex = $(o, '#ov-extra'); ex.innerHTML = ''; if (typeof html === 'string') ex.innerHTML = html; else ex.appendChild(html);
@@ -68,7 +72,7 @@ export class Hud {
 
   /** 祝福三選一。欄位互斥的卡會先問要不要取代舊的。 */
   showBlessing(cards, pick) {
-    const o = this.el.overlay; o.hidden = false; this.g.paused = true; this.g.blessingOpen = true;
+    const o = this.el.overlay; o.hidden = false; o.dataset.kind = 'bless'; this.g.paused = true; this.g.blessingOpen = true;
     $(o, '#ov-title').textContent = t('bless.title'); $(o, '#ov-body').textContent = '';
     $(o, '.ov-actions').innerHTML = '';
     const box = $(o, '#ov-extra');
@@ -76,11 +80,15 @@ export class Hud {
     const render = () => {
       box.innerHTML = '';
       for (const c of cards) {
-        const b = document.createElement('button'); b.className = `card r-${c.rarity}`; b.dataset.blessing = c.id; b.dataset.rarity = c.rarity;
-        const lines = [`<small>${c.duo ? t('bless.duo') : `${c.spirit} / ${c.ability}`} ${t(`rarity.${c.rarity}`)}${c.level > 1 ? ` ${t('bless.level', { n: c.level })}` : ''}</small>`, `<b>${c.name}</b>`, `<span>${c.desc}</span>`];
+        const b = document.createElement('button'); b.className = `card bless r-${c.rarity}`; b.dataset.blessing = c.id; b.dataset.rarity = c.rarity;
+        // 卡面：AR-040 插圖在下、稀有度卡框在上；文字由程式疊在右欄，圖示 44 px 接在精靈名前。和鳴卡用兩位精靈的圖示。
+        const sids = c.duo ? (this.g.data.blessings.duos.find((d) => d.id === c.id)?.requires ?? []) : [c.spiritId];
+        const art = sids[0] ? `<img class="bc-ill" alt="" draggable="false" src="${blessArt(sids[0], 'card')}">` : '';
+        const icons = sids.map((s) => `<img class="bc-ico" alt="" draggable="false" src="${blessArt(s, 'icon')}">`).join('');
+        const lines = [`<span class="bc-head">${icons}<small>${c.duo ? t('bless.duo') : `${c.spirit} / ${c.ability}`} ${t(`rarity.${c.rarity}`)}${c.level > 1 ? ` ${t('bless.level', { n: c.level })}` : ''}</small></span>`, `<b>${c.name}</b>`, `<span>${c.desc}</span>`];
         for (const x of c.interactions) { const nm = this.skillNames.get(x.skill); lines.push(`<em>${nm ? `${nm}: ` : ''}${x.desc}</em>`); }
         if (c.replaces) lines.push(`<em class="warn">${t('bless.replaces', { name: c.replaces.name })}</em>`);
-        b.innerHTML = lines.join('');
+        b.innerHTML = `<span class="bc-art">${art}</span><span class="bc-txt">${lines.join('')}</span>`;
         b.addEventListener('click', () => (c.replaces ? confirmReplace(c) : choose(c)));
         box.appendChild(b);
       }
@@ -88,8 +96,8 @@ export class Hud {
     const confirmReplace = (c) => {
       box.innerHTML = '';
       const p = document.createElement('p'); p.textContent = t('bless.confirm', { old: c.replaces.name, name: c.name }); box.appendChild(p);
-      const yes = document.createElement('button'); yes.className = 'card'; yes.dataset.confirm = 'yes'; yes.textContent = t('bless.replace'); yes.addEventListener('click', () => choose(c));
-      const no = document.createElement('button'); no.className = 'card'; no.dataset.confirm = 'no'; no.textContent = t('bless.back'); no.addEventListener('click', render);
+      const yes = document.createElement('button'); yes.className = 'card choice'; yes.dataset.confirm = 'yes'; yes.textContent = t('bless.replace'); yes.addEventListener('click', () => choose(c));
+      const no = document.createElement('button'); no.className = 'card choice'; no.dataset.confirm = 'no'; no.textContent = t('bless.back'); no.addEventListener('click', render);
       box.append(yes, no);
     };
     render();
@@ -124,6 +132,6 @@ export class Hud {
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
     if (!win) { const p = document.createElement('p'); p.className = 'rule'; p.textContent = g.diff.wipeRuleZh; box.appendChild(p); }
-    this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), !win && stats.cause ? t('end.cause', { cause: stats.cause }) : '', acts, box);
+    this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), !win && stats.cause ? t('end.cause', { cause: stats.cause }) : '', acts, box, { kind: win ? 'win' : 'lose' });
   }
 }

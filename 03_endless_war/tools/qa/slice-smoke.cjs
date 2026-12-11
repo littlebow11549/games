@@ -52,6 +52,11 @@ function serve() {
     await page.screenshot({ path: path.join(OUT, `${stage}-play.png`) });
     await page.evaluate(() => { __dev.fill(); __dev.jumpToBoss(); });
     await page.waitForTimeout(1500);
+    // 1-2 首領登場劇情卡（CG03）：戰鬥暫停，跳過後繼續
+    const intro = await page.evaluate(() => __dev.storyState());
+    if (stage === '1-2' && !(intro?.cg === 'cg03' && intro.paused)) problems.push(`1-2 首領登場沒有播 CG03 或沒暫停 ${JSON.stringify(intro)}`);
+    if (stage === '1-1' && intro) problems.push(`1-1 首領不應有劇情卡 ${JSON.stringify(intro)}`);
+    await page.evaluate(() => __dev.skipStory()); await page.waitForTimeout(200);
     const t1 = Date.now();
     await page.keyboard.down('d');
     while (Date.now() - t1 < 4000) { await page.keyboard.press('j'); await page.waitForTimeout(150); }
@@ -83,7 +88,7 @@ function serve() {
     for (const d of ['easy', 'normal', 'hard']) {
       await page.click('#menu-gear'); await page.click(`#overlay [data-diff="${d}"]`); await ev(() => __game.hud.closeOverlay());
       const saved = await ev(() => JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.difficulty);
-      await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600);
+      await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600); await ev(() => __dev.skipStory());
       const hp = await ev(() => ({ id: __game.diff.id, max: __game.stage.boss?.maxHp ?? null }));
       sys.difficulty[d] = { saved, ...hp };
       if (saved !== d || hp.id !== d) problems.push(`難度 ${d} 沒有生效 ${JSON.stringify(sys.difficulty[d])}`);
@@ -142,9 +147,13 @@ function serve() {
     await page.screenshot({ path: path.join(OUT, 'awaken-prompt.png') });
     await page.keyboard.down('e');
     await until(() => __game.stage.done || !__game.stage.awakenFoe, null, 40000); await page.keyboard.up('e');
+    // 喚醒劇情卡：一擊倒地跳過第二階段時補播 CG04、CG05，再播 CG06；逐句點完後才過關
+    const cgSeen = [];
+    for (let i = 0; i < 12 && (await ev(() => !!document.querySelector('#story'))); i++) { const st = await ev(() => __dev.storyState()); if (st?.cg && cgSeen.at(-1) !== st.cg) cgSeen.push(st.cg); await page.click('#story .st-cap'); await page.waitForTimeout(80); }
+    if (cgSeen.join() !== 'cg04,cg05,cg06') problems.push(`喚醒劇情卡順序不對 ${cgSeen.join()}`);
     await until(() => __game.stage.done, null, 40000);
     const aw = await ev(() => ({ unlocked: __game.save.data.summons.unlocked, done: __game.stage.done, win: !document.querySelector('#overlay').hidden }));
-    sys.awaken = { down, aw };
+    sys.awaken = { down, aw, cgSeen };
     if (!down.awaken || down.dead || down.hp !== 0) problems.push(`首領沒有倒地等待喚醒 ${JSON.stringify(down)}`);
     if (!aw.unlocked.includes('summon_zhuyan') || !aw.done) problems.push(`喚醒後沒有解鎖召喚或過關 ${JSON.stringify(aw)}`);
 
@@ -200,10 +209,15 @@ function serve() {
     await page.screenshot({ path: path.join(OUT, 'land-bless.png') });
     await page.click('#ov-extra .card'); if (await page.evaluate(() => !!document.querySelector('#ov-extra [data-confirm="yes"]'))) await page.click('#ov-extra [data-confirm="yes"]');
     await page.evaluate(() => { __dev.fill(); __dev.jumpToBoss(); }); await page.waitForTimeout(1500);
+    // 橫拿時劇情卡要蓋上轉直式提示
+    const landStory = await page.evaluate(() => ({ story: __dev.storyState(), rotate: document.querySelector('#rotate').classList.contains('on') }));
+    await page.screenshot({ path: path.join(OUT, 'land-story.png') });
+    if (!landStory.story || !landStory.rotate) problems.push(`橫式劇情卡沒有轉直式提示 ${JSON.stringify(landStory)}`);
+    await page.evaluate(() => __dev.skipStory()); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, 'land-boss.png') });
     await page.evaluate(() => { __dev.killBoss(); const b = __game.stage.boss; __game.party.place(b.x, b.z + b.radius + 1.2); }); await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(OUT, 'land-awaken.png') });
-    report.landscape = { errs, size: await page.evaluate(() => [innerWidth, innerHeight]), awaken: await page.evaluate(() => __dev.state().awaken) };
+    report.landscape = { landStory, errs, size: await page.evaluate(() => [innerWidth, innerHeight]), awaken: await page.evaluate(() => __dev.state().awaken) };
     if (errs.length) problems.push(`橫式 console 錯誤：${errs[0]}`);
     await ctx.close();
   }

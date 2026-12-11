@@ -24,7 +24,7 @@ for n in 'weiyan_flamedash weiyan_featherkick shenting_chain shenting_stomp baiz
 for s in 'kui paoxiao xiangliu zhulong zhuyan'.split():
     items.append((f'icon_soul_{s}', 'icon', f'icons/endless_war_icon_soul_{s}_v3.png', f'icons/icon_soul_{s}.png', 128))
 for n in 'circle fan line ring'.split():
-    items.append((f'fx_telegraph_{n}', 'fx', f'fx/endless_war_fx_telegraph_{n}_v1.png', f'fx/fx_telegraph_{n}.png', 512))
+    items.append((f'fx_telegraph_{n}', 'fx', f'fx/endless_war_fx_telegraph_{n}_v2.png', f'fx/fx_telegraph_{n}.png', 512))  # v2 彩版（總監 12-11 可接）；遮罩沿用 v1
     items.append((f'fx_telegraph_{n}_mask', 'fx', f'fx/endless_war_fx_telegraph_{n}_mask_v1.png', f'fx/fx_telegraph_{n}_mask.png', 512))
 items.append(('fx_manga_hit_spark', 'fx', 'fx/endless_war_fx_manga_hit_spark_v1.png', 'fx/fx_manga_hit_spark.png', None))
 items.append(('fx_manga_impact_mask', 'fx', 'fx/endless_war_fx_manga_impact_mask_v1.png', 'fx/fx_manga_impact_mask.png', None))
@@ -49,6 +49,28 @@ items.append(('avatar_shipo', 'avatar', 'sheet/endless_war_sheet06_shipo_v3_text
 for h, b in AVATAR_BOX.items():
     items.append((f'avatar_{h}', 'avatar', f'cinematics/endless_war_portrait_{h}_neutral.png', f'portraits/avatar_{h}.webp', 128, {'q': 88, 'box': b}))
 
+# ── 2026-12-11 總監複審「可接」的已交件（使用者指示先接上，待使用者驗收）──
+for n in 'result_panel result_failure_panel dialog_panel fragment_memory_frame base_party_frame base_codex_frame base_music_frame'.split():
+    for part in ('resize', 'crest'):
+        items.append((f'ui_{n}_{part}', 'ui', f'ui/endless_war_ui_{n}_v2_{part}.png', f'ui/v2/{n}_{part}.png', None))
+for n in 'blessing_frame_common blessing_frame_rare blessing_frame_legendary dialog_nameplate dialog_choice_normal dialog_choice_pressed fragment_progress_frame common_tab_active common_tab_idle hud_boss_meter_frame hud_boss_meter_fill hud_overdrive_meter_fill'.split():
+    items.append((f'ui_{n}', 'ui', f'ui/endless_war_ui_{n}_v2.png', f'ui/v2/{n}.png', None))
+for i in range(1, 9):
+    items.append((f'bless_card_{i:02d}', 'card', f'ui/ar040_v2/endless_war_ui_blessing_illustration_{i:02d}.png', f'bless/card_{i:02d}.webp', 400, {'q': 82}))
+    items.append((f'bless_icon_{i:02d}', 'ui', f'ui/ar040_v2/endless_war_ui_blessing_icon_{i:02d}.png', f'bless/icon_{i:02d}.png', None))
+for n in 'weiyan_featherkick shenting_chain baizhi_atk shipo_quake divine_bifang bond_weiyan_baizhi bond_yueli_weiyan'.split():
+    items.append((f'icon_glyph_{n}', 'ui', f'icons/endless_war_icon_skill_{n}_v4_glyph_88.png', f'icons/glyph_{n}.png', None))
+for a in ('speed', 'focus'):
+    for o in ('portrait', 'landscape'):
+        for t in ('ink', 'light'):
+            items.append((f'fx_manga_{a}_{o}_{t}', 'ui', f'fx/endless_war_fx_manga_{a}_{o}_v2_{t}.png', f'fx/manga_{a}_{o}_{t}.webp', None, {'q': 80}))
+for n in ('noise', 'flow'):
+    items.append((f'fx_{n}_tile', 'ui', f'fx/endless_war_fx_{n}_tile_v1.png', f'fx/{n}_tile.png', None))
+for c, f in (('cg03', 'cg03_zhuyan-rises_v2'), ('cg04', 'cg04_yueli-descends'), ('cg05', 'cg05_the-bet'), ('cg06', 'cg06_save-me_v2')):
+    items.append((f'cg_{c}', 'bg', f'cinematics/endless_war_{f}.png', f'cg/{c}.webp', 780, {'q': 74}))
+for n in 'joystick-base joystick-thumb hud-party-frame health-track health-fill hud-objective-frame hud-pause-frame'.split():  # 總監：HUD 改用已定案 AR-044 切片
+    items.append((f'ui_ar044_{n}', 'ui', f'ui/endless_war_ar044_manga/{n}.png', f'ui/ar044/{n}.png', None))
+
 def is_mask(i): return i.endswith('_mask')
 
 cat, tb, ta = [], 0, 0
@@ -71,6 +93,8 @@ for (iid, kind, src, dst, size, *rest) in items:
             im.putalpha(Image.composite(im.getchannel('A'), mask, mask))
     elif kind == 'logo':
         im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()); im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
+    elif kind == 'card':
+        im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
     elif kind == 'bg':
         im = im.convert('RGB'); im = im.resize((size, round(im.height * size / im.width)), Image.LANCZOS)
     elif size:  # 長邊（立繪為高）縮到 size

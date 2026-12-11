@@ -5,6 +5,9 @@ import { COLORS, TELE } from '../core/config.js';
 import { teleGeometry, TELE_KIND } from './tele-art.js';
 
 const yawOf = (d) => Math.atan2(d.x, d.z);
+const smooth = (x) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+// 預警 v2 在亮青地板偏淡：發動前不透明度爬升 ramp 倍、脈動振幅 amp、頻率 hz（WCAG 閃爍上限每秒 3 次，這裡 1.5）。
+export const TELE_PULSE = { hz: 1.5, ramp: 0.45, amp: 0.25 };
 
 function shapeGeometry(s) {
   let g;
@@ -22,6 +25,8 @@ export class Fx {
   constructor(scene, layer, camera) {
     this.scene = scene; this.layer = layer; this.camera = camera;
     this.items = []; this.tels = []; this.art = null;
+    // 減少動態：預警不脈動，只保留接近發動時的不透明度爬升。由 game 指定；未指定時看系統偏好與 ?reduce=1。
+    this.reduce = () => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (typeof location !== 'undefined' && /[?&]reduce=1\b/.test(location.search));
   }
 
   /** 戰鬥開始時載入預警貼圖（首屏不載）。檔名帶版本字串，同名換檔後會重抓。 */
@@ -62,7 +67,13 @@ export class Fx {
     if (t.shape.shape === 'rect' || t.shape.shape === 'trail') t.fill.scale.set(1, 1, Math.max(0.001, p));
     else t.fill.scale.set(Math.max(0.001, p), 1, Math.max(0.001, p));
     if (t.shape.shape === 'ring') t.fill.scale.set(1, 1, 1);
-    t.fill.material.opacity = t.shape.shape === 'ring' ? (0.15 + 0.4 * p) * (t.fo / 0.5) : t.fo;
+    // 接近發動（後 45%）不透明度爬升；同段疊一個緩慢正弦脈動（TELE.pulseHz，≤3 次／秒，連續明暗不閃爍）。
+    const k = t.art ? smooth((p - 0.55) / 0.45) : 0;
+    const pulse = k > 0 && !this.reduce() ? 0.5 - 0.5 * Math.cos(t.age * Math.PI * 2 * TELE_PULSE.hz) : 0;
+    const boost = 1 + k * TELE_PULSE.ramp + pulse * k * TELE_PULSE.amp;
+    t.fill.material.opacity = Math.min(0.95, (t.shape.shape === 'ring' ? (0.15 + 0.4 * p) * (t.fo / 0.5) : t.fo) * boost);
+    if (t.art) t.base.material.opacity = Math.min(1, TELE.artOpacity + k * (1 - TELE.artOpacity));
+    t.k = k; t.pulse = pulse;
   }
 
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
