@@ -10,6 +10,15 @@
 - 專輯《無盡之戰》改成劇情與氛圍的參考，遊戲裡不直接用原曲。
 - 配樂用純演奏、可循環的曲子。只有片頭 OP、片尾 ED 有人聲。
 - 巨獸決戰的配樂（K01～K06）等玩法定案再開。
+- **例外（使用者 2026-12-11：「新作的3首直接收錄就行」）**：隱藏章新作的 3 首直接用原曲，不重做，對應照 STORY：
+
+  | 原曲 | 用途 | 取代的 ID |
+  |---|---|---|
+  | 青铜之钟 | 鏡淵探索 | z6-explore |
+  | 實惟帝江也 | 真相揭露、鎮壓 | s-reveal |
+  | 逆神之意 | 帝江最終戰 | b6-dijiang |
+
+  請上傳這 3 首的原檔（WAV 或 MP3 320k），檔名用 `endless_war_bgm_<ID>.wav`。下表這 3 列不用在 Suno 生成。
 
 ## 共同風格（每首的 Style 都會帶到）
 - 少年漫畫動畫的熱血管弦樂，加上山海經古風樂器和魔導科幻電子：
@@ -68,7 +77,7 @@
 | z4-combat | 第四區 戰鬥 | furnace anime battle theme, war drums, heavy guitars, forging anvil hits, brass roars, molten intensity, 148 BPM, C minor, loopable, high energy |
 | z5-explore | 第五區 崑崙核心、天地之間 | celestial Kunlun core exploration, ethereal choir pads without words, crystal bells, slow guzheng, day-night shifting harmony, sacred and vast, 84 BPM, E major/E minor, loopable |
 | z5-combat | 第五區 戰鬥 | final zone epic anime battle, full orchestra and rock band, bianzhong motif, erhu and dizi duet lead, heroic and desperate, 156 BPM, E minor, loopable |
-| z6-explore | 隱藏章 鏡淵（青銅之鐘、深藍虛空） | mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable |
+| z6-explore | 隱藏章 鏡淵（青銅之鐘、深藍虛空） | mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable（改用原曲，不生成） |
 | z6-combat | 隱藏章 戰鬥 | divine mirror battle, ritual bianzhong patterns, dark orchestral, glitchy reversed synths, war taiko, sacred terror, 152 BPM, F# minor, loopable |
 
 ### 首領戰（副本內）
@@ -81,14 +90,14 @@
 | b3-kui | 夔（一足雷獸，曾是沈霆）：悲壯 | tragic thunder beast boss, heroic orchestra with sorrowful erhu lead, massive timpani like thunder, bianzhong motif of a lost friend, 154 BPM, B minor, loopable |
 | b4-paoxiao | 狍鴞（饕餮，貪食） | gluttonous beast boss, heavy industrial percussion, grinding bass, menacing brass, 148 BPM, C minor, loopable |
 | b5-zhulong | 燭龍（晝夜） | celestial dragon boss, epic orchestra and wordless choir, day-night key shifts, bianzhong and gong crashes, awe and dread, 138 BPM, E minor, loopable |
-| b6-dijiang | 帝江（藏鏡者，最終真身） | final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable |
+| b6-dijiang | 帝江（藏鏡者，最終真身） | final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable（改用原曲，不生成） |
 | boss-intro | 首領登場短音樂 | 0:06 | boss appearance sting, gong crash, brass rise, taiko hit, 6 seconds |
 
 ### 劇情氛圍（過場、回憶用，可以不循環）
 | ID | 用途 | Style of Music |
 |---|---|---|
 | s-humanity | 喚醒巨獸人性 | emotional anime awakening scene, solo erhu and piano, gentle strings swell, tears and relief, 72 BPM, A major |
-| s-reveal | 真相揭露 | mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor |
+| s-reveal | 真相揭露 | mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor（改用原曲，不生成） |
 | s-bond | 小隊羈絆、希望 | warm friendship anime scene, acoustic guitar, guzheng, light strings, hopeful, 88 BPM, G major |
 | s-sacrifice | 白崇的犧牲 | heartbreaking sacrifice scene, slow strings, erhu lament, low choir pad without words, 60 BPM, B minor |
 

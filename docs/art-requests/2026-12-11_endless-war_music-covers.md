@@ -25,6 +25,13 @@
 - 交付路徑：`03_endless_war/assets/source/pic/reference/music-covers/`。
 - 製作順序照 AR-045 的批次：第一批是切片要用的 12 首（title、base、briefing、z1-explore、z1-combat、b0-miniboss、elite、b1-zhuyan、boss-intro、win、lose、rest）。
 
+> **不用畫的 3 張**：z6-explore、s-reveal、b6-dijiang 改用新作原曲，沿用已交的封面：
+> - cover33 青铜之钟；
+> - cover34 實惟帝江也；
+> - cover35 逆神之意（小修中）。
+>
+> 下表這 3 張不用畫，實際共 32 張。
+
 ## 封面清單（共 35 張）
 | 檔名 | 曲目 ID | 畫面 |
 |---|---|---|
@@ -46,7 +53,7 @@
 | `endless_war_cover55_z4-combat.png` | z4-combat | 第四區戰鬥：石破外骨骼重拳砸地，熔岩飛濺 |
 | `endless_war_cover56_z5-explore.png` | z5-explore | 第五區探索：崑崙核心，晝夜分割的天空，懸浮的山 |
 | `endless_war_cover57_z5-combat.png` | z5-combat | 第五區戰鬥：六人小隊同框衝鋒，最終決戰的氣勢 |
-| `endless_war_cover58_z6-explore.png` | z6-explore | 隱藏章探索：鏡淵，倒映的城市，巨大的青銅之鐘 |
+| `endless_war_cover58_z6-explore.png` | z6-explore | 隱藏章探索：鏡淵，倒映的城市，巨大的青銅之鐘（不用畫，沿用原封面） |
 | `endless_war_cover59_z6-combat.png` | z6-combat | 隱藏章戰鬥：衛焰和鏡中的自己對打，鏡面碎裂 |
 | `endless_war_cover60_elite.png` | elite | 菁英：獵獸部隊菁英剪影，身後各自的精靈靈相 |
 | `endless_war_cover61_b0-miniboss.png` | b0-miniboss | 1-1 小型巨獸：車站大廳裡被異化藤包住的巢核和小型巨獸 |
@@ -55,10 +62,10 @@
 | `endless_war_cover64_b3-kui.png` | b3-kui | 夔：一足雷獸，眼神裡還認得衛焰（悲壯） |
 | `endless_war_cover65_b4-paoxiao.png` | b4-paoxiao | 狍鴞：人面羊身、腋下有眼的饕餮，在熔爐張口 |
 | `endless_war_cover66_b5-zhulong.png` | b5-zhulong | 燭龍：人面蛇身的燭龍，一半白晝一半黑夜 |
-| `endless_war_cover67_b6-dijiang.png` | b6-dijiang | 帝江：照 cover34 的丹火混沌囊體、四翼六足、青銅編鐘（隱藏章，可以劇透，因為只在破關後出現） |
+| `endless_war_cover67_b6-dijiang.png` | b6-dijiang | 帝江：照 cover34 的丹火混沌囊體、四翼六足、青銅編鐘（隱藏章，可以劇透，因為只在破關後出現）（不用畫，沿用原封面） |
 | `endless_war_cover68_boss-intro.png` | boss-intro | 首領登場：巨大的獸眼在黑暗中睜開，鑼與裂痕 |
 | `endless_war_cover69_s-humanity.png` | s-humanity | 喚醒人性：巨獸身上浮出原本的人影，衛焰伸手 |
-| `endless_war_cover70_s-reveal.png` | s-reveal | 真相揭露：碎裂的鏡子映出不同的臉 |
+| `endless_war_cover70_s-reveal.png` | s-reveal | 真相揭露：碎裂的鏡子映出不同的臉（不用畫，沿用原封面） |
 | `endless_war_cover71_s-bond.png` | s-bond | 羈絆：小隊在屋頂看日出，背影 |
 | `endless_war_cover72_s-sacrifice.png` | s-sacrifice | 白崇的犧牲：白崇背影走進光裡，白芷伸手 |
 | `endless_war_cover73_op.png` | op | 片頭：全員主視覺，衛焰在前，巨獸群在後，logo 留白 |
