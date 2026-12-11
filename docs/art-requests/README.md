@@ -67,12 +67,13 @@
 | AR-040 | 無盡之戰 | 介面量產（技能圖示、精靈祝福卡、世界地圖、HUD 零件、巨獸決戰 HUD 等） | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_ui-production.md) | `03_endless_war/assets/source/pic/ui/`、`icons/` |
 | AR-041 | 無盡之戰 | 靈相與特效貼圖 | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_vfx-textures.md) | `03_endless_war/assets/source/pic/fx/` |
 | AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 恢復製作（未定案項目照單內註記等待） | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
-| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 暫停（使用者重新思考巨獸決戰玩法；kaiju01 已交） | [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
+| AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 恢復製作（2026-12-11 玩法定案：橫式側視對峙，先交第 1 場）| [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
 | AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 第二輪複審 22 通過、4 小修、1 退回；修訂需求已接收，另補人物舊版型 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
 | AR-045 | 無盡之戰 | 遊戲配樂（Suno，純演奏可循環；OP、ED 有人聲）| 待製作（使用者） | [需求](2026-12-11_endless-war_suno-music.md) | `03_endless_war/assets/source/music/` |
 | AR-046 | 無盡之戰 | 切片關卡 1-1、1-2 視覺母圖（總覽、遊戲鏡頭圖、拆件表）與 Tripo 場景 | 待製作 | [需求](2026-12-10_endless-war_level-masters-slice.md) | `03_endless_war/assets/source/pic/level/`、`assets/source/model/scenes/` |
 | AR-047 | 無盡之戰 | 遊戲配樂封面 32 張（3 首新作沿用原封面）（Suno 上傳用，對應 AR-045） | 待製作 | [需求](2026-12-11_endless-war_music-covers.md) | `03_endless_war/assets/source/pic/reference/music-covers/` |
 | AR-048 | 無盡之戰 | 切片 1-1、1-2 音效 54 條 | **部分已交付待檢查：38／54 項（85 WAV），尚缺 16 項** | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
+| AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | 待製作（使用者） | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

@@ -179,3 +179,10 @@
 - 44.1 kHz／16-bit／mono。逐檔複測取樣率、聲長、真峰值、整合響度與起音。含不足 410 ms 檔案的量測方式，見交接。
 - [來源與量測](../../03_endless_war/assets/source/sfx/endless_war_ar048_sources.csv) · [54 項配對；含 16 項缺件](../../03_endless_war/assets/records/endless_war_ar048_reuse_coverage.csv) · [聽感覆核與接線交接](../handoffs/2026-12-11-endless-war-ar048-sfx-reuse.md)。
 - 未輸出或替換 runtime OGG，未修改 catalog 和遊戲觸發行為。音訊部試聽／遊戲接線待辦。
+
+## 音訊部收檔檢查（2026-12-11）
+36 個事件、79 個變體已接入遊戲（轉為執行用 MP3）。以下不合格，請重做為 `_v2`：
+1. `sfx_tell_warn`（關鍵預警）v01：-17.0 LUFS，分層應為 -14。**優先**，目前遊戲沒有預警音。
+2. `sfx_bz_atk` v01～v03：-19.7～-20.0 LUFS，分層應為 -18。
+3. `sfx_hero_dodge` v02、v03：-19.8、-20.4 LUFS，分層應為 -18（v01 已接入）。
+另外仍缺 16 項（見 coverage 清單）。巨獸決戰（KAIJU_BATTLE.md）的音效之後另行追加。
