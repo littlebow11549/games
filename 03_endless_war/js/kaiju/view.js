@@ -18,6 +18,20 @@ const CSS = `
 #kj .kaiju{right:9%;width:21%;height:62%;background:#8d8a94;border-radius:28% 28% 10% 10%}
 #kj .kaiju:before{content:"";position:absolute;left:8%;top:12%;width:38%;height:18%;background:#c23b3b;border-radius:30%}
 #kj .kaiju:after{content:"";position:absolute;left:-14%;bottom:18%;width:30%;height:14%;background:#6e6b76;border-radius:30%}
+#kj .city-canvas,#kj .city-layers,#kj .city-layer{position:absolute;inset:0;pointer-events:none}
+#kj .city-layer{background:var(--kj-layer) center center/cover no-repeat}
+#kj .city-fore{position:absolute;inset:0;pointer-events:none}
+#kj .city-layers{visibility:hidden;isolation:isolate}
+#kj .city-fore{visibility:hidden;isolation:isolate}
+#kj.city-ready .city-layers,#kj.city-ready .city-fore{visibility:visible}
+#kj .city-canvas{width:100%;height:100%;visibility:hidden}
+#kj.city-webgl .city-canvas{visibility:visible}
+#kj.city-webgl .city-layers,#kj.city-webgl .city-fore,#kj.city-webgl .bgimg,
+#kj.city-ready .bgimg{visibility:hidden}
+#kj .fighter .kaiju-model{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#kj .fighter.has-model{background:none;border-radius:0}
+#kj .fighter.has-model:before,#kj .fighter.has-model:after,#kj .fighter.has-model .gm{display:none}
+#kj .fighter.has-model.guard .kaiju-model{filter:drop-shadow(0 0 4px #7ad) drop-shadow(0 0 7px #7ad)}
 #kj .fighter .gm{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);padding:1px 8px;font-size:13px;font-weight:700;line-height:17px;white-space:nowrap;background:#000a;border:1px solid #fff7;border-radius:9px;color:#ddd}
 #kj .fighter.idle{animation:kjbob 1.2s ease-in-out infinite}
 #kj .fighter.hit{filter:brightness(2.2)}
@@ -120,12 +134,12 @@ const CSS = `
 @media (orientation:portrait){#kj .rot{display:flex}}
 `;
 
-export function buildView(root = document.body, rotateArt = false) {
+export function buildView(root = document.body, rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
-  el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"><span class="gm"></span></div><div class="fighter kaiju idle" data-f="c"><span class="gm"></span></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
+  el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
+  <div class="fighter bifang idle" data-f="p"><span class="gm"></span></div><div class="fighter kaiju idle" data-f="c"><span class="gm"></span></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
@@ -135,6 +149,27 @@ export function buildView(root = document.body, rotateArt = false) {
   el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   root.appendChild(el);
   const q = (s) => el.querySelector(s);
+  // Port the authored 2.5D environment planes, not the prototype controls or actor sprites.
+  if (slug === 'zhuyan') {
+    const layers = ['far', 'city', 'deck', 'scale', 'gravel', 'fore'];
+    const ver = globalThis.EW?.VERSION ?? '';
+    const ready = layers.map(async (name, i) => {
+      const img = new Image();
+      img.src = `assets/runtime/bg/kaiju01/${name}.webp?v=${ver}`;
+      await img.decode();
+      const layer = document.createElement('div'); layer.className = 'city-layer';
+      layer.dataset.layer = name;
+      layer.style.setProperty('--kj-layer', `url("${img.src}")`);
+      layer.style.zIndex = i;
+      return layer;
+    });
+    Promise.all(ready).then((planes) => {
+      if (!el.isConnected) return;
+      q('.city-layers').append(...planes.slice(0, 4));
+      q('.city-fore').append(...planes.slice(4));
+      el.classList.add('city-ready');
+    }).catch(() => {}); // Missing layers must leave the existing city intact.
+  }
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };

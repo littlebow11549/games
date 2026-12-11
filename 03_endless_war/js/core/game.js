@@ -150,6 +150,7 @@ export class Game {
   frame(now) {
     requestAnimationFrame((t) => this.frame(t));
     const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
+    if (this.kaijuOn) { this.input.endFrame(true); return; }
     this.pres.update(real);
     if (!this.openingActive) this.updateMusic();
     let stepped = false;

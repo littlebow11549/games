@@ -50,6 +50,8 @@
  "btn.sortie": "出撃",
  "btn.retry": "リトライ",
  "btn.next": "次の章",
+ "btn.kaijuZhuyan": "朱厭 巨獣決戦",
+ "err.kaijuLoad": "巨獣決戦を読み込めませんでした。",
  "briefing.objective": "目標：{text}",
  "banner.encounter": "遭遇",
  "combat.boss.miniboss01.name": "小型巨獣",

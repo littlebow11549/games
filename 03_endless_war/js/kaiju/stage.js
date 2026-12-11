@@ -2,6 +2,8 @@
 import { t } from '../core/i18n.js';
 import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { buildView } from './view.js';
+import { attachKaijuModel } from './model.js';
+import { attachKaijuCity } from './city.js';
 
 const DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
@@ -15,20 +17,26 @@ export class KaijuBattle {
 
   // ---------- 生命週期 ----------
   start() {
-    this.alive = true; this.v = buildView(this.root, this.rotateArt); this.k = this.data.kaiju[this.kaijuIndex];
+    this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug);
+    this.city = attachKaijuCity(this.k.slug, this.v.el);
+    this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
     this.session.catch((e) => { if (this.alive) console.error(e); });
     return this;
   }
-  stop() {
-    this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.(); this.v?.el.remove(); this.timers.length = 0; this.onExit();
+  teardown() {
+    this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
+    this.city?.dispose(); this.model?.dispose();
+    this.city = this.model = null;
+    this.v?.el.remove(); this.timers.length = 0; this.tickers.clear();
   }
+  stop() { this.teardown(); this.onExit(); }
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
-    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; this.city?.tick(); this.model?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
     this.raf = requestAnimationFrame((n) => this.loop(n));
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
@@ -236,8 +244,9 @@ export class KaijuBattle {
 
   async endScreen() {
     const { v, m } = this; this.ui = 'end'; v.end.classList.add('on');
+    if (m.over === 'win') this.model?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;
-    v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.(); this.v.el.remove(); this.onRetry?.(); });
+    v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });
     v.end.querySelector('[data-a=exit]').addEventListener('click', () => this.stop());
   }
 

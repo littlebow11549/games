@@ -172,6 +172,23 @@ export class Hud {
     const grid = document.createElement('dl'); grid.className = 'end-stats';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
+    if (win && g.stage.id === '1-2' && stats.awakenedBossId === 'beast01' && !g.flags.quickPass) {
+      const challenge = document.createElement('button');
+      challenge.type = 'button'; challenge.className = 'card choice'; challenge.textContent = t('btn.kaijuZhuyan');
+      challenge.addEventListener('click', async () => {
+        if (challenge.disabled || g.kaijuOn) return;
+        challenge.disabled = true;
+        try {
+          const { startKaiju } = await import('../kaiju/index.js');
+          if (challenge.isConnected && !g.kaijuOn) await startKaiju(g, 1, { difficulty: g.save.data.settings.difficulty, canStart: () => challenge.isConnected && !g.kaijuOn });
+        } catch {
+          if (challenge.isConnected) this.toast(t('err.kaijuLoad'));
+        } finally {
+          challenge.disabled = false;
+        }
+      });
+      box.appendChild(challenge);
+    }
     if (!win) { const p = document.createElement('p'); p.className = 'rule'; p.textContent = g.diff.wipeRuleZh; box.appendChild(p); }
     this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), !win && stats.cause ? t('end.cause', { cause: stats.cause }) : '', acts, box, { kind: win ? 'win' : 'lose' });
   }

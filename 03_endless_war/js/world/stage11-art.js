@@ -162,6 +162,9 @@ const enemyClips = {
   enemy04: ['idle','walk','charge',1.20],
   enemy05: ['fly','fly','dive',1.00],
   enemy06: ['idle','walk','slam',2.40],
+  enemy07: ['idle','run','shoot',1.80],
+  enemy09: ['idle','run','slash',1.85],
+  beast01: ['idle','walk','slash',8.00],
 };
 
 // Let the existing Foe own position, combat timing and collision. These models are a visual layer only.
@@ -207,17 +210,22 @@ export function tickEnemy(foe, dt) {
   const moving = Math.hypot(foe.x-art.x,foe.z-art.z) > Math.max(.0005,dt*.14);
   art.x = foe.x; art.z = foe.z;
   const attack = foe.state === 'windup' || foe.state === 'dash' || foe.state === 'multi' ||
-    (foe.state === 'recover' && art.name === art.spec[2]);
-  const name = attack ? art.spec[2] : art.spec[moving ? 1 : 0];
+    (foe.state === 'recover' && ['charge','spit','pounce','dive','slam','slash','shoot','roar'].includes(art.name));
+  const key = foe.def.model;
+  const atkName = String(foe.atk?.id ?? '');
+  const act = key === 'beast01' && /roar|howl/.test(atkName) ? 'roar'
+    : (key === 'enemy07' || key === 'enemy09') && foe.atk ? (foe.atk.projectile ? 'shoot' : 'slash') : art.spec[2];
+  const name = foe.down && art.clips.has('fall') ? 'fall' : attack ? act
+    : foe.stun > 0 && art.clips.has('hurt') ? 'hurt' : art.spec[moving ? 1 : 0];
   if (name !== art.name && art.clips.has(name)) {
     const next = art.mixer.clipAction(art.clips.get(name));
-    if (attack) { next.setLoop(THREE.LoopOnce,1); next.clampWhenFinished = true; }
+    if (attack || name === 'hurt' || name === 'fall') { next.setLoop(THREE.LoopOnce,1); next.clampWhenFinished = true; }
     else { next.setLoop(THREE.LoopRepeat,Infinity); next.clampWhenFinished = false; }
     next.reset().setEffectiveTimeScale(1).fadeIn(.09).play();
     if (art.action && art.action !== next) art.action.fadeOut(.09);
     art.action = next; art.name = name;
   }
-  if (attack && art.action && foe.state === 'windup' && foe.w > 0) {
+  if (!foe.down && attack && art.action && foe.state === 'windup' && foe.w > 0) {
     art.action.time = (1-Math.max(0,Math.min(1,foe.t/foe.w))) * art.action.getClip().duration * .48;
     art.action.setEffectiveTimeScale(0);
   } else if (art.action) art.action.setEffectiveTimeScale(1);

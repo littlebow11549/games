@@ -50,6 +50,8 @@
  "btn.sortie": "出擊",
  "btn.retry": "重試",
  "btn.next": "下一關",
+ "btn.kaijuZhuyan": "朱厭巨獸戰",
+ "err.kaijuLoad": "巨獸戰暫時無法載入",
  "briefing.objective": "目標：{text}",
  "banner.encounter": "遭遇",
  "combat.boss.miniboss01.name": "小型巨獸",

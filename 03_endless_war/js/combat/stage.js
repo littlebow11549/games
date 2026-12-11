@@ -110,6 +110,7 @@ export class Stage {
     g.awakening = true; b.dead = true; g.scene.remove(b.mesh);
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
     this.bossDead = true;
+    this.awakenedBossId = b.def.id;
     // 未播過的段落依序補起；雷神塔正常流程此時只餘戰後對話。
     const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss']
       : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
@@ -263,7 +264,7 @@ export class Stage {
 
   onHeroDown(h) { this.g.hud.toast(t('toast.down', { name: h.name })); }
   onWipe() { if (this.done) return; this.done = true; this.g.result = 'lose'; this.g.hud.showEnd(false, this.endStats(this.g.lastHit)); }
-  endStats(cause) { return { time: this.time, kills: this.kills, shards: this.shards.length, bless: this.blessings.length, cause: cause ?? null }; }
+  endStats(cause) { return { time: this.time, kills: this.kills, shards: this.shards.length, bless: this.blessings.length, awakenedBossId: this.awakenedBossId, cause: cause ?? null }; }
   complete() {
     if (this.done) return; this.done = true;
     this.g.save.markClear(this.id);

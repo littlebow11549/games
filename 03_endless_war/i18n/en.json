@@ -50,6 +50,8 @@
  "btn.sortie": "Deploy",
  "btn.retry": "Retry",
  "btn.next": "Next",
+ "btn.kaijuZhuyan": "Zhuyan Kaiju Battle",
+ "err.kaijuLoad": "Could not load the kaiju battle.",
  "briefing.objective": "Goal: {text}",
  "banner.encounter": "Encounter",
  "combat.boss.miniboss01.name": "Small Kaiju",
