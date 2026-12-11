@@ -556,3 +556,25 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .foe-state::after, .foe-state i { position: absolute; bottom: 0; left: 4px; width: 16px; height: 2px; }
 .foe-state::after { content: ''; background: #18242a; }
 .foe-state i { z-index: 1; background: currentColor; transform-origin: left; }
+
+/* 第 30 項原稿 900×240。文字區跟著圖案縮放，左端保留饕餮銅飾。 */
+#banner.boss-intro {
+  width: min(calc(100% - 24px), 450px); aspect-ratio: 15 / 4;
+  left: 50%; right: auto; top: max(calc(178px + var(--safe-t)), 24%);
+  transform: translateX(-50%); background: var(--boss-entrance) center / contain no-repeat;
+  text-shadow: 0 1px 2px #19110c, 0 2px 4px #19110c;
+}
+#banner.boss-intro b, #banner.boss-intro span {
+  position: absolute; left: 29%; right: 14%; line-height: 1.15; white-space: nowrap;
+}
+#banner.boss-intro b { bottom: 51%; color: #ffe4aa; font-size: clamp(12px, 3.5vw, 16px); letter-spacing: .08em; }
+#banner.boss-intro span { top: 50%; color: #fff6dd; font-weight: 800; font-size: clamp(20px, 5.8vw, 28px); }
+@media (orientation: landscape) and (max-height: 560px) {
+  #banner.boss-intro {
+    width: clamp(210px, calc(100vw - 476px), 340px);
+    left: auto; right: max(10px, env(safe-area-inset-right)); transform: none;
+    top: max(calc(62px + var(--safe-t)), 16%);
+  }
+  #banner.boss-intro b { font-size: 13px; }
+  #banner.boss-intro span { font-size: 21px; }
+}

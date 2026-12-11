@@ -250,3 +250,7 @@
 以 390 × 844 手機尺寸從標題、世界地圖與作戰簡報進入 1-1。另於評測模式驗證觸控使用技能、切換隊員、合力技圖示回切、冷卻遮罩、大招就緒與朱厭召喚，並檢查 844 × 390 橫式按鍵。圖集 37 個位置及分流有自動測試。
 
 [戰鬥按鍵實際畫面對照](../../03_endless_war/assets/records/ar040_hud_glyphs_runtime/comparison.png) · [原稿圖集座標](../../03_endless_war/assets/records/endless_war_ar040_original_hud_glyph_uv_v3.csv)
+
+### 第 30 項｜首領登場接入
+
+900 × 240 原圖已接入中央車站與反應爐首領登場事件，待美術驗收。首領名稱依實例及語系顯示。[可玩審稿、直橫式截圖與交接](../handoffs/2026-12-11-endless-war-pause-combat-ui.md#首領登場的遊戲內審稿)

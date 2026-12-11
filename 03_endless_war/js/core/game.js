@@ -91,6 +91,7 @@ export class Game {
 
   cleanup() {
     this.foeOverlays?.clear();
+    if (this.flags.bossBanner) this.hud.bossBar(null);
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
     this.foes.length = 0; this.projectiles.clear(); this.fx.clear(); this.summons.cancel();
     this.stage?.dispose(); this.stage = null; this.audio?.ambient([]);

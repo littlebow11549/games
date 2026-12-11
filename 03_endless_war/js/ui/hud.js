@@ -1,5 +1,5 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
-import { t } from '../core/i18n.js';
+import { hasKey, t } from '../core/i18n.js';
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
 // Original 8 × 5 sheet, row-major. The nine revised slots use their separate assets.
@@ -47,9 +47,26 @@ export class Hud {
   }
 
   toast(text) { this.el.toast.textContent = text; this.el.toast.classList.add('on'); this.toastT = 1.8; }
-  banner(title, sub = '') { const b = this.el.banner; b.querySelector('b').textContent = title; b.querySelector('span').textContent = sub; b.classList.add('on'); this.bannerT = 1.4; }
+  banner(title, sub = '', boss = null) {
+    const el = this.el.banner;
+    const entrance = !!boss && !!this.g.flags?.bossBanner;
+    el.classList.toggle('boss-intro', entrance);
+    el.querySelector('b').textContent = title;
+    if (entrance) sub = hasKey(boss.nameKey) ? t(boss.nameKey) : boss.nameZh;
+    el.querySelector('span').textContent = sub;
+    el.classList.add('on');
+    this.bannerT = 1.4;
+  }
   setRoom(n) { this.el.room.textContent = n; }
-  bossBar(foe, name) { this.bossFoe = foe; this.el.boss.hidden = !foe; if (foe) this.el.bossName.textContent = name ?? foe.def.titleZh; }
+  bossBar(foe, name) {
+    this.bossFoe = foe;
+    this.el.boss.hidden = !foe;
+    if (foe) this.el.bossName.textContent = name ?? foe.def.titleZh;
+    else if (this.el.banner.classList.contains('boss-intro')) {
+      this.el.banner.classList.remove('on', 'boss-intro');
+      this.bannerT = 0;
+    }
+  }
   /** 喚醒提示：靠近倒地的首領時顯示長按互動的進度。 */
   holdPrompt(show, frac) { this.hold = show; this.el.hold.hidden = !show; this.el.interact.hidden = !show; this.el.holdFill.style.width = `${Math.min(1, frac) * 100}%`; }
 

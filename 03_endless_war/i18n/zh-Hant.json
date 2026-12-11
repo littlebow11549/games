@@ -46,6 +46,8 @@
  "btn.next": "下一關",
  "briefing.objective": "目標：{text}",
  "banner.encounter": "遭遇",
+ "combat.boss.miniboss01.name": "小型巨獸",
+ "combat.boss.beast01.name": "朱厭",
  "banner.boss": "首領戰",
  "banner.weak": "弱點露出",
  "banner.weakSub": "破壞巢核！",

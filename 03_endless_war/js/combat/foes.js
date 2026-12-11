@@ -28,7 +28,7 @@ export function resolveDef(data, id) {
   }
   const st = src.stats;
   return {
-    id, model: src.model ?? id, nameZh: src.nameZh, titleZh: src.titleZh ?? src.nameZh, behavior: src.behavior ?? (isBoss ? 'boss' : 'prop'),
+    id, model: src.model ?? id, nameZh: src.nameZh, nameKey: src.nameKey, titleZh: src.titleZh ?? src.nameZh, behavior: src.behavior ?? (isBoss ? 'boss' : 'prop'),
     tier: isBoss ? 'boss' : (src.tier ?? 'prop'), hp: st.hp, speed: st.speed ?? 0, radius: src.scale?.radius ?? st.radius ?? 0.5,
     height: src.scale?.dungeonHeight ?? st.height ?? 1.5, attacks: attacks.filter((a) => !a.trigger), deathAttack: attacks.find((a) => a.trigger === 'killed_during_windup'),
     phases: src.phases ?? null, awaken: src.awaken ?? null, summon: src.summon ?? null, isBoss, spawner: src.spawner ?? null, knockScale: st.knockScale ?? 1, isProp: !!st.static,

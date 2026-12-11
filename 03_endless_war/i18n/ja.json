@@ -46,6 +46,8 @@
  "btn.next": "次の章",
  "briefing.objective": "目標：{text}",
  "banner.encounter": "遭遇",
+ "combat.boss.miniboss01.name": "小型巨獣",
+ "combat.boss.beast01.name": "朱厭",
  "banner.boss": "ボス戦",
  "banner.weak": "弱点露出",
  "banner.weakSub": "巣核を破壊せよ！",

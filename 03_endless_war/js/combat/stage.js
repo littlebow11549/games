@@ -135,14 +135,18 @@ export class Stage {
   startFight(r, st) {
     const g = this.g;
     st.active = true; st.wave = -1; st.t = 0; this.sealed = r.id; this.lastFight = r.id; this.queues[r.id] = [];
-    if (r.type === 'boss') this.beat('boss_intro', () => g.hud.banner(t('banner.boss'), r.name || r.label));
-    else g.hud.banner(t('banner.encounter'), r.name || r.label);
     if (r.type === 'boss') {
       const bossId = r.boss.id === 'minibeast' ? 'miniboss01' : r.boss.id;
       const b = this.spawnNow(bossId, r.cx, r.z0 + 7); b.room = r.id; this.boss = b;
       if (this.id === '1-1') { const c = this.spawnNow('prop_nestcore', r.cx, r.cz + 2); c.invuln = true; c.room = r.id; this.core = c; }
       g.hud.bossBar(b);
-    } else this.nextWave(r, st);
+      this.beat('boss_intro', () => {
+        if (g.stage === this) g.hud.banner(t('banner.boss'), r.name || r.label, b.def);
+      });
+    } else {
+      g.hud.banner(t('banner.encounter'), r.name || r.label);
+      this.nextWave(r, st);
+    }
   }
 
   updateFight(r, st, dt) {

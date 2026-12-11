@@ -16,7 +16,7 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', foeOverlays: q.get('dev') === 'all' && q.get('combatUi') === 'foes', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
+const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', bossBanner: q.get('dev') === 'all' && q.get('combatUi') === 'boss', foeOverlays: q.get('dev') === 'all' && q.get('combatUi') === 'foes', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -276,6 +276,7 @@ async function boot() {
       game.party.dealDamage(elite, 1, { skill: true });
     });
   }
+  if (flags.bossBanner && directStage) game.stage.jumpToBoss();
   if (flags.rotateArt) await globalThis.__dev.kaiju(1);
   document.documentElement.dataset.ready = '1';
 }

@@ -46,6 +46,8 @@
  "btn.next": "Next",
  "briefing.objective": "Goal: {text}",
  "banner.encounter": "Encounter",
+ "combat.boss.miniboss01.name": "Small Kaiju",
+ "combat.boss.beast01.name": "Zhuyan",
  "banner.boss": "Boss Fight",
  "banner.weak": "Weak Point Exposed",
  "banner.weakSub": "Destroy the nest core!",

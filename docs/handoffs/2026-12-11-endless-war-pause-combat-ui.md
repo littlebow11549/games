@@ -20,3 +20,9 @@ AR-040 第 10–14、29–32 項已交 12 張無字 2× RGBA PNG，供美術驗�
 五張 390×844 圖在 Chromium 的遊戲評測模式中擷取，審稿樣式僅在該瀏覽器工作階段載入。首領場景使用現有測試模型，出擊簡報的敵情圖與弱點為審稿插入。實測難度選擇會切換，回選單確認按取消會回到暫停。1-2 的出擊／返回各寬 148 px。開始／選關的主要元件已比對位置、背景、顏色與字級。首領橫幅在劇情圖層關閉後取樣。背景遊戲版本與各控制項框位列於交付清單。[五個手機畫面](../../03_endless_war/assets/records/ar040_pause_combat_ui/overview.png)
 
 本次發布到共用分支的是美術母檔、試排與交接，正式遊戲接入待驗收後由工程安排。其餘需求依原單分工。第 8 項讀取畫面已依定案接入衛焰、畢方、暗底細金線與百分比，進度隨進關資源載入更新。[原稿、實際畫面與接入紀錄](2026-12-11-endless-war-loading-runtime.md)
+
+## 首領登場的遊戲內審稿
+
+第 30 項直接沿用原交件 900 × 240 透明 PNG。進入首領房時讀取實際生成的首領資料，將語系標題和名字疊在饕餮銅飾右邊。中央車站顯示小型巨獸，反應爐中庭顯示朱厭。1-2 的戰前劇情可播畢或略過，之後才顯示橫幅。提示使用原有的 1.4 秒時間。巢核露出與一般遭遇沿用原本提示。[中央車站審稿](https://littlebow11549.github.io/games/03_endless_war/?dev=all&stage=1-1&combatUi=boss) · [反應爐中庭審稿](https://littlebow11549.github.io/games/03_endless_war/?dev=all&stage=1-2&combatUi=boss)
+
+已核對繁中、英、日三語與五個手機尺寸（320 × 568、390 × 844、568 × 320、667 × 375、844 × 390）。直式橫幅在首領血條下，橫式在畫面右方。首領名、血條及操作鍵有各自空間。擊破小型巨獸後實際切到巢核提示，退出與重開會清理舊橫幅。審稿入口提供首領房捷徑，普通網址沿用既有配置。[直式實際畫面](../../03_endless_war/assets/records/ar040_pause_combat_ui/boss-entry-portrait.png) · [橫式實際畫面](../../03_endless_war/assets/records/ar040_pause_combat_ui/boss-entry-landscape.png) · [遊戲 PNG](../../03_endless_war/assets/runtime/ui/boss_entrance.png)
