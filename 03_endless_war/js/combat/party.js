@@ -1,6 +1,6 @@
 // 三人小隊：同一時間只有一人在場，其餘在場下回血。數值全部來自 heroes.json。
 // 動作：普攻連段、技能（tap／閃避派生／登場技）、閃避、大招、切換。共鳴值規則來自 resonance.json。
-import * as THREE from 'three';
+import { placeholderMesh } from '../core/assets.js';
 import { tickHero } from '../world/stage11-art.js';
 import { HERO_ORDER } from '../core/config.js';
 import { hitShape, normalize } from './shapes.js';
