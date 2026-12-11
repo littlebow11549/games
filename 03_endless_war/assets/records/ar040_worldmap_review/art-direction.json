@@ -1,0 +1,81 @@
+{
+  "request": "AR-040 世界地圖",
+  "status": "已交付待檢查",
+  "reference_files": [
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v3.png",
+      "sha256": "7a70b174a303ca9056bbf7bc206e8f7c88d4180fd7af74fd52a4d7b43974913e"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea_v2.png",
+      "sha256": "8fae190202ef594c1d22cd8ec85996428b18ba9ecfe911c869ed4b625ce10e52"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v3.png",
+      "sha256": "f048701131293d4ed070166210f9bc46e49fc64548f5be50465116ef3d8980b5"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept07_earth_v2.png",
+      "sha256": "1980d5fbf70eaa2e39738ca2e089e61af6874c4f3ca74ed8ed861bd1a942ec94"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept09_kunlun-day_v2.png",
+      "sha256": "9fc0bc1e5790b5e630d6f95e5161c4bba1e7c9ba48eb90fa964e4859d709cad2"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss_v2.png",
+      "sha256": "7b26eea634b2c5b351d603a8d227e1f6b5fddfcfcd54c8f6dbed6ff7bff795d7"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png",
+      "sha256": "119efeee1933cc0571ce3040ebc242f2b17ffddcda0f021e2d384e6208ebdb21"
+    }
+  ],
+  "screenshot_reference": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/01_title.jpg",
+  "generation": [
+    {
+      "output": "map-native.png",
+      "tool": "ImageGen",
+      "references": [
+        "03_endless_war/assets/source/pic/concept/endless_war_concept01_city_v3.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_concept03_deepsea_v2.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_concept05_storm_v3.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_concept07_earth_v2.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_concept09_kunlun-day_v2.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss_v2.png"
+      ],
+      "prompt": "One single full-bleed portrait 9:16 hand-painted world atlas background for a high-end East Asian post-apocalyptic fantasy videogame. The six sample paintings are ONLY color/landmark references. Render one unified, beautifully detailed oblique bird's-eye terrain painting viewed from very high above, Japanese anime game art direction, painterly ink contour linework and exquisite crisp atmospheric light. One continuous terrain, rivers, coastlines and fault gorges, long broken bronze-tech bridges; navigable relief map, NO typography NO letters NO symbols NO numbered markers NO interface border, no ribbons no roads glowing like UI lines, no characters, no legend. Composition is precisely a winding ascent from bottom-left up to top-left with a reserved EMPTY bay in top-RIGHT. Exactly FIVE strongly distinct readable architectural hero landmarks at these positions measured from top left of the FINAL canvas: (x27%, y80%) lower-left = ruined modern central railway station and collapsed high-rise metropolis with glowing turquoise reactor and bronze pipes; (x72%, y64%) lower-right = flooded deep cyan harbor, partial ring gate and submerged temple, coral reefs and drowned dock cranes; (x27%, y48%) mid-left = storm-purple floating airborne stacked island citadel, elevated electrified monorail and tower under short lightning arc casting deep shadow on terrain below; (x73%, y36%) mid-right = deep circular terraced ochre open-pit copper mine with an orange molten industrial core, cut rock ledges; (x26%, y17%) upper-left = snowy Kunlun mountains and luminous gold orbital armillary surrounding a floating crystal, celestial blue shadows. Very important: leave upper RIGHT quadrant x55%-100% and y2%-26% as a quiet remote dark blue mountain basin and wisps of clouds ONLY, absolutely NO structure or tower here, reserved for a secret overlay. The hero districts should be LARGE and distinctly separated, each taking one fifth to one quarter of the width. Show coherent continuous rocky miniature world and breathing room around districts. Fill the bottom edge with tactile foreground rocks and antique bronze conduit etched into landscape. Height and terrain, not a collage of rectangles. Warm sunrise from upper left. Intricate yet graceful, vivid jewel colors with a strong value hierarchy. Perfectly vertical framing. No photographic frame, flat poster, grids or ornamental frame.",
+      "native_px": [
+        941,
+        1672
+      ],
+      "native_sha256": "0ce6f92043cf09f8608b87d8b0b22cf033c6022856732e6d6841d5e5dd3a6d72"
+    },
+    {
+      "output": "mirror-native.png",
+      "tool": "ImageGen",
+      "references": [
+        "03_endless_war/assets/source/pic/concept/endless_war_concept12_mirror-abyss_v2.png",
+        "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png"
+      ],
+      "prompt": "One isolated miniature floating terrain fragment, an isometric bird's-eye cartographic game landmark for the Mirror Abyss, square centered, on genuine transparent alpha. Use the references as design sheets. Ancient monumental hanging bronze Chinese ritual bell with squared flared lip and emphatic angular cloud-thunder engravings, suspended among cobalt-black, silver and blue mirror shards reflecting snippets of lost cities, a few vermilion sparks and a broken circular stone stair. Bell unmistakable, dominant simple silhouette and warm gold against blue. Upper-three-quarter overhead view from a distance, whole terrain including base in frame. Finely inked cel anime environmental map, cutaway rocky island underside, high contrast and rich color but no neon outline. No glowing double outline, NO enclosing medal or geometric tile. Edges all naturally taper to transparency, full 10% safe gutters around every edge. No people, text, numbers, background floor, map border or shadow rectangle.",
+      "native_px": [
+        1254,
+        1254
+      ],
+      "native_sha256": "07be86af2ca0e5bdb7d28a12a9b95cf992ed925566d650cc6d1cc89d01a26988"
+    },
+    {
+      "output": "fog-native.png",
+      "tool": "ImageGen",
+      "references": [],
+      "prompt": "A single isolated roughly oval wide patch of dense arcane fog of war for a Chinese post-apocalyptic fantasy world map, transparent background. Three-quarter bird's eye cartographer view. Compact horizontal dense cloud bank with fully opaque soft-edged deep desaturated midnight-teal core, soft midtone smoke curving inwards, broad overlapping wisps of slate blue gray and jade along an irregular perimeter, thin cool champagne rim on a few near edges, exquisitely hand-painted like a storm formation in an anime terrain atlas. It should conceal a secret mountain basin on a miniature world map, not look like flat floor smoke or a cloud seen side-on. Fog has an uneven oval footprint, about 1.4 times as wide as tall. Fade edges out to true alpha, 12% transparent gutters everywhere. Absolutely no text, symbols, runes, jewels, eye, lock, bell, monuments, landscape, cartoon faces or UI. All corners clear.",
+      "native_px": [
+        1480,
+        1062
+      ],
+      "native_sha256": "984bb4b3a160fd97c0fe5f6ab5969d2dbe84e35a1ad73fd94ebb9c2d748b0d34"
+    }
+  ],
+  "export_zh": "地形原生 941×1672，等比縮放並置中裁至 1080×1920；鏡淵與霧另以透明圖層輸出。六枚節點用獨立向量繪製，各附 256 與 88 兩種透明 PNG。"
+}

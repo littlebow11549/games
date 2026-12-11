@@ -195,3 +195,13 @@
 ### 第 9 項｜半身對話介面審稿
 
 使用者要求撤下方框，對話使用人物半身像。審稿版以半身人物搭配無框漸暗字幕。衛焰和沈霆依劇本使用既有表情立繪，司鏡使用定案人物頁的半身裁圖，旁白保留場景全幅。[逐張預覽、操作與版本依據](../handoffs/2026-12-11-endless-war-story-dialogue.md)
+
+### 2026-12-11｜世界地圖、六區節點與鏡淵遮霧（已交付待檢查）
+
+五區地形整合中央車站、沉沒港、雷神塔、地心熔爐及崑崙核心。隱藏區的古鐘以 cover33 v2 為參照。地圖以 1080×1920 滿版呈現，地名與節點各自分層。鎖定版顯示五個公開節點，鏡淵位置只有霧；解鎖版在同一座標替換成鏡淵與第六枚節點。
+
+[素材目錄](../../03_endless_war/assets/source/pic/ui/ar040_v2/) 內的檔案均以 `endless_war_ui_worldmap_` 起首。`locked.png` 與 `unlocked.png` 是無字地圖，`base.png`、`mirror_fog.png` 和 `mirror_revealed.png` 供分層接入。六款 `node_*` 各附 88 與 256 px 透明 PNG。地圖原生繪圖為 941×1672，已等比輸出至需求尺寸；原圖與節點向量均收在 `native.zip`。
+
+已核對 11 關的區號、兩態合成像素和透明邊界，並在 390×844 標題畫面截圖上試排 44 px 節點。五區地名取自繁中關卡資料作為地標。此批為美術審稿，地圖程式接入待定。
+
+[兩態及六枚節點總覽](../../03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png) · [鎖定手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖手機試排](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [定位與顯示規則](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json) · [檔案校驗](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)

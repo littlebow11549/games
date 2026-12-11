@@ -1,0 +1,169 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "origin": "top-left"
+  },
+  "base": "endless_war_ui_worldmap_base.png",
+  "mirror_slot_px": {
+    "x": 628,
+    "y": 60,
+    "width": 440,
+    "height": 380
+  },
+  "states": {
+    "locked": {
+      "overlay": "endless_war_ui_worldmap_mirror_fog.png",
+      "composite": "endless_war_ui_worldmap_locked.png",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "unlocked": {
+      "overlay": "endless_war_ui_worldmap_mirror_revealed.png",
+      "composite": "endless_war_ui_worldmap_unlocked.png",
+      "nodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "node_placement": {
+    "anchor": "bottom-center",
+    "display_css_px": [
+      44,
+      44
+    ],
+    "sprite_px": [
+      88,
+      88
+    ],
+    "master_px": [
+      256,
+      256
+    ]
+  },
+  "nodes": [
+    {
+      "zone": 1,
+      "display_landmark_zh": "末世都市",
+      "stages": [
+        "1-1",
+        "1-2"
+      ],
+      "stage_labels_zh": [
+        "中央車站",
+        "反應爐街區"
+      ],
+      "anchor_px": {
+        "x": 234,
+        "y": 1590
+      },
+      "visible": "both",
+      "sprite": "endless_war_ui_worldmap_node_city.png",
+      "master": "endless_war_ui_worldmap_node_city_256.png"
+    },
+    {
+      "zone": 2,
+      "display_landmark_zh": "沉沒港區",
+      "stages": [
+        "2-1",
+        "2-2"
+      ],
+      "stage_labels_zh": [
+        "沉沒港區",
+        "深海神殿"
+      ],
+      "anchor_px": {
+        "x": 848,
+        "y": 1250
+      },
+      "visible": "both",
+      "sprite": "endless_war_ui_worldmap_node_deepsea.png",
+      "master": "endless_war_ui_worldmap_node_deepsea_256.png"
+    },
+    {
+      "zone": 3,
+      "display_landmark_zh": "雷暴浮城",
+      "stages": [
+        "3-1",
+        "3-2"
+      ],
+      "stage_labels_zh": [
+        "雷暴浮城",
+        "雷神塔"
+      ],
+      "anchor_px": {
+        "x": 281,
+        "y": 931
+      },
+      "visible": "both",
+      "sprite": "endless_war_ui_worldmap_node_storm.png",
+      "master": "endless_war_ui_worldmap_node_storm_256.png"
+    },
+    {
+      "zone": 4,
+      "display_landmark_zh": "荒原礦場",
+      "stages": [
+        "4-1",
+        "4-2"
+      ],
+      "stage_labels_zh": [
+        "荒原礦場",
+        "地心熔爐"
+      ],
+      "anchor_px": {
+        "x": 860,
+        "y": 816
+      },
+      "visible": "both",
+      "sprite": "endless_war_ui_worldmap_node_earth.png",
+      "master": "endless_war_ui_worldmap_node_earth_256.png"
+    },
+    {
+      "zone": 5,
+      "display_landmark_zh": "崑崙核心",
+      "stages": [
+        "5-1",
+        "5-2"
+      ],
+      "stage_labels_zh": [
+        "崑崙核心",
+        "天地之間"
+      ],
+      "anchor_px": {
+        "x": 274,
+        "y": 447
+      },
+      "visible": "both",
+      "sprite": "endless_war_ui_worldmap_node_kunlun.png",
+      "master": "endless_war_ui_worldmap_node_kunlun_256.png"
+    },
+    {
+      "zone": 6,
+      "display_landmark_zh": "鏡淵",
+      "stages": [
+        "6-1"
+      ],
+      "stage_labels_zh": [
+        "鏡淵"
+      ],
+      "anchor_px": {
+        "x": 853,
+        "y": 440
+      },
+      "visible": "unlocked",
+      "sprite": "endless_war_ui_worldmap_node_mirror.png",
+      "master": "endless_war_ui_worldmap_node_mirror_256.png"
+    }
+  ],
+  "usage_zh": "選擇一張完整狀態地圖，或在 base 的 mirror_slot_px 位置疊一張對應狀態的透明圖。兩種狀態共用定位，請只顯示該狀態的節點。區名、關名與互動文字由遊戲排版。"
+}
