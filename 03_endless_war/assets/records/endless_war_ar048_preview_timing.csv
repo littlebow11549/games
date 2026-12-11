@@ -1,0 +1,14 @@
+﻿start_s,end_s,event,id
+0.00,0.50,出擊確認,sfx_ui_confirm
+1.15,1.50,敵人預警,sfx_tell_warn
+2.15,2.65,衛焰火拳,sfx_wy_atk
+3.30,3.90,重拳,sfx_hero_atk_heavy
+4.55,5.55,沈霆連鎖閃電,sfx_st_chain
+6.20,7.20,白芷狐火散華,sfx_bz_foxorbs
+7.85,8.25,隊員受傷,sfx_hero_hurt
+8.90,9.20,小怪受擊,sfx_foe_hit
+9.85,10.75,爆核獸爆炸,sfx_foe_e04_pop
+11.40,14.40,朱厭戰鼓,sfx_boss_zy_drum
+15.05,16.25,首領砸地,sfx_boss_slam_hit
+16.90,17.40,碎片拾取,sfx_pickup_shard
+18.05,21.05,通關結算,sfx_ui_clear
