@@ -164,6 +164,11 @@ class Book:
     def artwork(self, key, box, fill=False):
         """Contain full artwork unless a repeated editorial crop is explicitly requested."""
         self.assets_used.add(key)
+        if self.manifest["assets"][key].get("user_reference"):
+            data = self.asset_bytes(key)
+            with Image.open(BytesIO(data)) as reference:
+                self.page.insert_image(contain(reference.size, fitz.Rect(box)), stream=data)
+            return
         orig = self.source(key)
         r = fitz.Rect(box)
         size = orig.size
@@ -192,12 +197,12 @@ class Book:
                 image = ImageOps.fit(image, sigma, Image.Resampling.LANCZOS)
             if key.startswith("spirit"):
                 image.thumbnail((850, 850), Image.Resampling.LANCZOS)
-            image.thumbnail((3600, 3600), Image.Resampling.LANCZOS)
+            image.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
             data = BytesIO()
             image.save(
                 data,
                 "JPEG",
-                quality=93 if key.startswith(("char", "cast")) else 88,
+                quality=90 if key.startswith(("char", "cast")) else 84,
                 subsampling=0,
                 optimize=True,
                 progressive=True,
@@ -557,6 +562,35 @@ class Book:
             self.draw_text(548, y, label, 19, accent, "B")
             y = self.paragraph((548, y + 10, 1039, 696), value, 19, 28, WHITE) + 22
         self.footer(True)
+
+    def gallery(self, p):
+        self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), IVORY)
+        self.chapter_header(p["series"])
+        self.draw_text(40, 99, p["title"], 34, BODY, "B")
+        self.draw_text(42, 130, p["intro"], 16, MUTED)
+        columns = p["columns"]
+        rows = (len(p["items"]) + columns - 1) // columns
+        gap = 14
+        width = (1000 - gap * (columns - 1)) / columns
+        height = (558 - gap * (rows - 1)) / rows
+        for index, item in enumerate(p["items"]):
+            x = 40 + (index % columns) * (width + gap)
+            y = 149 + (index // columns) * (height + gap)
+            rect = fitz.Rect(x, y, x + width, y + height - 28)
+            bg = item.get("background", p.get("background", NAVY))
+            self.fill_rect(rect, bg)
+            with Image.open(self.repository / item["file"]) as original:
+                image = original.convert("RGBA")
+                image.thumbnail((round(width * 1.8), round(rect.height * 1.8)), Image.Resampling.LANCZOS)
+                tile = Image.new("RGB", image.size, bg)
+                tile.paste(image, mask=image.getchannel("A"))
+                data = BytesIO()
+                tile.save(data, "JPEG", quality=87, optimize=True)
+                self.page.insert_image(contain(tile.size, rect), stream=data.getvalue())
+            label = item["label"]
+            size = min(15, (width - 4) / self.width(label, 1, "B"))
+            self.draw_text(x + 2, rect.y1 + 20, label, size, BODY, "B")
+        self.footer(source=p["series"])
 
     def reserved(self, p):
         self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)

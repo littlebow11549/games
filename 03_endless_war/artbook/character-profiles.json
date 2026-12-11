@@ -62,7 +62,7 @@
     "group": "主要角色與形態",
     "role": "聖女・防護支援",
     "spirit_name": "燭龍",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet04_yueli_v3_archive.png"
   },
   {
     "id": "char05",
@@ -78,7 +78,7 @@
     "group": "主要角色與形態",
     "role": "漁村倖存者・水系機動",
     "spirit_name": "文鰩魚",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet05_hailan_v3_archive.png"
   },
   {
     "id": "char06",
@@ -94,7 +94,7 @@
     "group": "主要角色與形態",
     "role": "獵獸部隊前隊員・岩系守護",
     "spirit_name": "旋龜",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v3_archive.png"
   },
   {
     "id": "char07",
@@ -110,7 +110,7 @@
     "group": "主要角色與形態",
     "role": "衛焰的最終覺醒形態",
     "spirit_name": "畢方・神焰",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3_archive.png",
     "related_profile": "char01"
   },
   {
@@ -127,7 +127,7 @@
     "group": "主要角色與形態",
     "role": "聯邦科學家・白芷之父",
     "spirit_name": "燭龍・融合",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet08_baichong_v3_archive.png",
     "related_profile": "cast13"
   },
   {
@@ -144,7 +144,7 @@
     "group": "主要角色與形態",
     "role": "獵獸部隊指揮官",
     "spirit_name": "狍鴞",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png",
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_sheet09_yanlie_v3_archive.png",
     "related_profile": "cast01"
   },
   {
@@ -227,7 +227,7 @@
     "group": "配角與群像",
     "role": "聯邦獵獸部隊・精英與追兵共用設定",
     "spirit_name": "猙・偵查員的小靈（造型提案）",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast04_hunter-elite_v2.png"
   },
   {
     "id": "cast05",
@@ -275,7 +275,7 @@
     "group": "配角與群像",
     "role": "訓練所・背景學員代表",
     "spirit_name": "青耕・學員的小靈（造型提案）",
-    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee.png"
+    "plate": "03_endless_war/assets/source/pic/sheet/endless_war_cast07_academy-trainee_v2.png"
   },
   {
     "id": "cast08",

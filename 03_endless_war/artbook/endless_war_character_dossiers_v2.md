@@ -127,7 +127,7 @@
 
 **演出提案**　演出提案：每次施術後讓她習慣性地看向剛救回的人。初次能立刻叫出名字，後來目光仍親近，開口前的停頓卻變長。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet04_yueli_v3.png)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet04_yueli_v3_archive.png)
 
 <a id="char05"></a>
 
@@ -151,7 +151,7 @@
 
 **演出提案**　演出提案：初遇時用同一段港區棧橋拍兩次。她先越過護欄獨自追敵，喚醒相柳後再伸手，把後方隊員拉上棧橋。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet05_hailan_v3.png)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet05_hailan_v3_archive.png)
 
 <a id="char06"></a>
 
@@ -175,7 +175,7 @@
 
 **演出提案**　演出提案：坦白往事時讓他把盾卸下，露出原部隊的裝甲。危險靠近時再舉盾，這次把昔日的獵捕對象護在身後。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet06_shipo_v3.png)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet06_shipo_v3_archive.png)
 
 <a id="char07"></a>
 
@@ -199,7 +199,7 @@
 
 **演出提案**　演出提案：先跟拍手指按上耳罩，再讓鏡頭越過仍踩住地面的雙腳向後拉遠。等對面的帝江入鏡，才完整揭示畢方翼展。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3.png) · [對照角色：衛焰](#char01)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet07_weiyan-final_v3_archive.png) · [對照角色：衛焰](#char01)
 
 <a id="char08"></a>
 
@@ -223,7 +223,7 @@
 
 **演出提案**　演出提案：讓他隔著防護玻璃舉起操作臂環，姿態像在保護女兒。決定留下時撤開兩人之間的手，讓白芷看清他的眼神。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet08_baichong_v3.png) · [對照角色：燭龍・自主神相](#cast13)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet08_baichong_v3_archive.png) · [對照角色：燭龍・自主神相](#cast13)
 
 <a id="char09"></a>
 
@@ -247,7 +247,7 @@
 
 **演出提案**　演出提案：下令回收獸核時握拳指向目標；認出弟弟後，同一隻手張開，把沈霆的獸核交回，讓動作替他的轉變作證。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet09_yanlie_v3.png) · [對照角色：嚴烈的弟弟](#cast01)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_sheet09_yanlie_v3_archive.png) · [對照角色：嚴烈的弟弟](#cast01)
 
 <a id="char10"></a>
 
@@ -367,7 +367,7 @@
 
 **演出提案**　接近轉角時先用手勢叫同袍放慢，再低頭掃視儀器。進入追逐後大幅度擺臂，讓海瀾看見逼近的是整支部隊。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_cast04_hunter-elite.png)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_cast04_hunter-elite_v2.png)
 
 <a id="cast05"></a>
 
@@ -439,7 +439,7 @@
 
 **演出提案**　讀數變動時先讓學員屏住氣，腕帶穩定後才放鬆肩膀。聽到門口有人經過，再自然抬頭，把注意力轉到同伴身上。
 
-[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_cast07_academy-trainee.png)
+[三視圖與靈體設定原圖](../assets/source/pic/sheet/endless_war_cast07_academy-trainee_v2.png)
 
 <a id="cast08"></a>
 
