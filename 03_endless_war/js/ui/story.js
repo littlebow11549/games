@@ -3,8 +3,26 @@
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { t, addDict, hasKey } from '../core/i18n.js';
 
-/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。CG03、CG06 小修中，不接。 */
+/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
 export const STORY_FLOW = { '1-1': ['cg01', 'cg02'] };
+/** 關卡中的劇情卡：關卡 → 時點（對應 cg-scripts.json 的 timing）→ CG 用途 ID。
+ *  boss_intro＝首領房開戰前；boss_mid＝首領進入第二階段；boss_awaken＝按住喚醒完成、消散前。 */
+export const STORY_BEATS = { '1-2': { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] } };
+
+/** 戰鬥中播劇情卡：暫停戰鬥時鐘與輸入，播完（或跳過）恢復再呼叫 after。
+ *  timings 可給陣列，未播過的依序合併（例：一擊跳過第二階段時，喚醒前補播 boss_mid）。同一次挑戰每段只播一次。 */
+export function playBeat(g, timings, after = () => {}) {
+  const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
+  for (const tm of [].concat(timings)) {
+    const key = `${id}:${tm}`, list = STORY_BEATS[id]?.[tm];
+    if (list?.length && !seen.has(key)) { seen.add(key); ids.push(...list); }
+  }
+  if (!ids.length) { after(); return Promise.resolve(false); }
+  const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
+  return playStory(g.root, ids, { reduce: g.reduceMotion }).then((skipped) => {
+    g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
+  });
+}
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
 const V = () => globalThis.EW?.VERSION ?? '0';
 const url = (id) => `assets/runtime/cg/${id}.webp?v=${V()}`;

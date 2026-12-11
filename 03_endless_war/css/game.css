@@ -366,3 +366,79 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
   background: #0810199c;
   color: #fff9ec;
 }
+
+/* ── 漫畫衝擊格（模塊 08 特效部）：世界之上、HUD（z 5）之下；presentation.js mangaPanel() 控制，0.1～0.3 秒、每秒最多一次，減少動態不播 ── */
+#manga-panel { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: center / cover no-repeat; }
+#manga-panel.on { animation: manga-panel var(--mp-sec, .2s) ease-out forwards; }
+#manga-panel.on[data-kind="focus"] { animation-name: manga-panel-focus; }
+@keyframes manga-panel { 0% { opacity: 0; } 15% { opacity: .9; } 60% { opacity: .75; } 100% { opacity: 0; } }
+@keyframes manga-panel-focus { 0% { opacity: 0; transform: scale(1.08); } 15% { opacity: .9; } 60% { opacity: .75; } 100% { opacity: 0; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #manga-panel { display: none; } }
+
+/* ===== 介面美術接入（AR-040 v2 主框／零件／祝福卡、AR-044 HUD 切片；總監 2026-12-11 複審可接，待使用者驗收）=====
+   9-slice 切線取自 AR040-v2-assets.csv 與 AR-044 components.json（2x 像素，CSS 寬度除以 2 或依 HUD 比例縮）。CSS 只負責排版與狀態。 */
+/* 通用彈窗主框：dialog_panel（暫停、設定、出擊簡報、祝福）；結算勝利 result_panel、失敗 result_failure_panel */
+.ov-card { --ov-frame: url(../assets/runtime/ui/v2/dialog_panel_resize.png); --ov-crest: url(../assets/runtime/ui/v2/dialog_panel_crest.png); --crest-w: 47px; --crest-h: 16.5px; --crest-t: 4.5px;
+  background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--ov-frame) 77 61 60 61 fill / 38.5px 30.5px 30px 30.5px / 0 round; padding: 30px 22px 24px; }
+#overlay[data-kind="win"] .ov-card { --ov-frame: url(../assets/runtime/ui/v2/result_panel_resize.png); --ov-crest: url(../assets/runtime/ui/v2/result_panel_crest.png); --crest-w: 40.5px; --crest-h: 24.5px; --crest-t: 0px; }
+#overlay[data-kind="lose"] .ov-card { --ov-frame: url(../assets/runtime/ui/v2/result_failure_panel_resize.png); --ov-crest: url(../assets/runtime/ui/v2/result_failure_panel_crest.png); --crest-w: 40.5px; --crest-h: 24.5px; --crest-t: 0px; }
+.ov-card::before { content: ''; position: absolute; left: 50%; top: calc(var(--crest-t) - 1px); width: var(--crest-w); height: var(--crest-h); transform: translateX(-50%); background: var(--ov-crest) center / 100% 100% no-repeat; pointer-events: none; }
+/* 標題名牌：dialog_nameplate（切線 30/18/30/18） */
+.ov-card h2 { display: table; max-width: 100%; margin: 0 auto 12px; padding: 7px 24px; min-height: 41px; font-size: 19px; line-height: 1.4; letter-spacing: 2px; color: #F2C14E; border: 1px solid transparent; border-image: url(../assets/runtime/ui/v2/dialog_nameplate.png) 18 30 fill / 9px 15px / 0 stretch; text-shadow: 0 1px 2px #000; overflow-wrap: anywhere; }
+#overlay[data-kind="lose"] .ov-card h2 { color: #ffb2a6; }
+.ov-close { top: 10px; right: 10px; }
+.ov-card:has(.ov-close) h2 { max-width: calc(100% - 64px); }
+.end-stats { background: #0b1412b3; border: 1px solid #c9a24a55; }
+/* 設定的分段按鈕（難度、語言）：common_tab_idle／active（切線 30/18/30/18） */
+.set-row.diff button { min-height: 44px; padding: 0 18px; background: none; border: 1px solid transparent; border-radius: 0; border-image: url(../assets/runtime/ui/v2/common_tab_idle.png) 18 30 fill / 9px 15px / 0 stretch; color: #cfd8d2; }
+.set-row.diff button.on { background: none; border-image-source: url(../assets/runtime/ui/v2/common_tab_active.png); color: #FFE6A8; font-weight: 700; }
+/* 二選一確認：dialog_choice_normal／pressed */
+.card.choice { min-height: 48px; place-items: center; text-align: center; background: none; border: 1px solid transparent; border-radius: 0; border-image: url(../assets/runtime/ui/v2/dialog_choice_normal.png) 18 30 fill / 9px 15px / 0 stretch; font-size: 15px; font-weight: 700; }
+.card.choice:active { border-image-source: url(../assets/runtime/ui/v2/dialog_choice_pressed.png); }
+
+/* 祝福三選一：每列＝小卡（插圖在下、稀有度卡框在上）＋文字欄（44 px 圖示＋精靈／能力／稀有度、名稱、說明） */
+#overlay[data-kind="bless"] .ov-card { width: min(400px, 100%); }
+.card.bless { position: relative; display: grid; grid-template-columns: 72px 1fr; column-gap: 10px; align-items: start; padding: 8px 10px 8px 8px; background: #0b1412d9; border: 1px solid #c9a24a59; border-radius: 4px; box-shadow: none; color: #ecebe6; }
+.card.bless:active { background: #16302ae6; border-color: #F2C14E; }
+.card.bless:focus-visible { outline: 2px solid #F2C14E; outline-offset: 2px; }
+.card.bless.r-rare { border-color: #6aa8ff80; } .card.bless.r-legendary { border-color: #ffd25a99; box-shadow: 0 0 10px #ffd25a40; }
+.bc-art { position: relative; width: 72px; aspect-ratio: 600 / 840; }
+.bc-art .bc-ill { position: absolute; inset: 5% 6% 4%; width: 88%; height: 91%; object-fit: cover; }
+.bc-art::after { content: ''; position: absolute; inset: 0; background: url(../assets/runtime/ui/v2/blessing_frame_common.png) center / 100% 100% no-repeat; pointer-events: none; }
+.r-rare .bc-art::after { background-image: url(../assets/runtime/ui/v2/blessing_frame_rare.png); }
+.r-legendary .bc-art::after { background-image: url(../assets/runtime/ui/v2/blessing_frame_legendary.png); }
+.bc-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.bc-head { display: flex; align-items: center; gap: 6px; }
+.bc-ico { width: 44px; height: 44px; flex: none; }
+.bc-ico + .bc-ico { margin-left: -14px; }
+.bc-head small { font-size: 13px; line-height: 1.35; color: #c9d2dc; }
+.r-rare .bc-head small { color: #a9cbff; } .r-legendary .bc-head small { color: #ffd98a; }
+.bc-txt b { font-size: 16px; line-height: 1.35; color: #fff; }
+.bc-txt span:not(.bc-head) { font-size: 13px; line-height: 1.45; opacity: .92; }
+.bc-txt b, .bc-txt span, .bc-txt em { overflow-wrap: anywhere; }
+@media (orientation: landscape) and (max-height: 560px) {
+  #overlay[data-kind="bless"] .ov-card { width: min(840px, 100%); }
+  #overlay[data-kind="bless"] #ov-extra:has(.card.bless) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card.bless { grid-template-columns: 56px 1fr; column-gap: 8px; }
+  .bc-art { width: 56px; }
+  .bc-ico { width: 36px; height: 36px; }
+}
+
+/* HUD：AR-044 切片（隊員框、生命槽、目標框、暫停框、搖桿） */
+.pm { background: none; border: 1px solid transparent; border-radius: 0; border-image: url(../assets/runtime/ui/ar044/hud-party-frame.png) 30 29 25 37 fill / 11px 11px 9px 13px / 0 stretch; padding: 4px 10px 4px 5px; min-height: 48px; }
+.pm.active { background: none; filter: drop-shadow(0 0 3px var(--c, #E88826)); }
+.pm-badge { width: 38px; height: 38px; }
+.pm-hp { height: 7px; border-radius: 0; background: none; border: 1px solid transparent; border-image: url(../assets/runtime/ui/ar044/health-track.png) 4 9 4 8 fill / 2px 4px 2px 4px / 0 stretch; overflow: visible; position: relative; }
+.pm-hp i { position: absolute; inset: -1px; width: auto; height: auto; background: var(--c, #6fd08a); -webkit-mask: url(../assets/runtime/ui/ar044/health-fill.png) 0 0 / 100% 100% no-repeat; mask: url(../assets/runtime/ui/ar044/health-fill.png) 0 0 / 100% 100% no-repeat; }
+.pm-od { height: 4px; border-radius: 0; background: #0009; }
+.pm-od i { width: 100%; background: url(../assets/runtime/ui/v2/hud_overdrive_meter_fill.png) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+.pm-od.berserk i { background: url(../assets/runtime/ui/v2/hud_overdrive_meter_fill.png) left / 100% 100% no-repeat; filter: brightness(1.5) saturate(1.3); }
+#objective { background: none; border: 1px solid transparent; border-radius: 0; border-image: url(../assets/runtime/ui/ar044/hud-objective-frame.png) 22 57 28 35 fill / 8px 20px 10px 12px / 0 stretch; padding: 7px 18px 8px 11px; }
+#btn-help { width: 48px; height: 48px; border-radius: 0; background: url(../assets/runtime/ui/ar044/hud-pause-frame.png) center / 100% 100% no-repeat; }
+#btn-help:active { background-image: url(../assets/runtime/ui/ar044/hud-pause-frame.png); filter: brightness(.85); }
+#btn-help::before, #btn-help::after { top: 32%; height: 30%; }
+#joy-base { width: 96px; height: 96px; margin: -48px 0 0 -48px; border: 0; border-radius: 50%; background: url(../assets/runtime/ui/ar044/joystick-base.png) center / 100% 100% no-repeat; box-shadow: none; }
+#joy-knob { width: 44px; height: 44px; border: 0; background: url(../assets/runtime/ui/ar044/joystick-thumb.png) center / 100% 100% no-repeat; box-shadow: 0 2px 6px #0008; }
+/* 首領血條：hud_boss_meter_frame（切線 23/13/23/13）＋ fill 依 --p 裁切 */
+.bb-bar { position: relative; height: 23px; background: none; border: 1px solid transparent; border-radius: 0; box-shadow: none; border-image: url(../assets/runtime/ui/v2/hud_boss_meter_frame.png) 13 23 fill / 6.5px 11.5px / 0 stretch; overflow: visible; }
+.bb-bar i { position: absolute; inset: 3px 4px; width: auto; height: auto; background: url(../assets/runtime/ui/v2/hud_boss_meter_fill.png) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }

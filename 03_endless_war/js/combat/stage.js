@@ -6,6 +6,7 @@ import { resolveDef, Foe } from './foes.js';
 import { COLORS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
+import { playBeat } from '../ui/story.js';
 
 const OBJECTIVES = {
   '1-1': (k, s) => t(!k.has('floodlight') ? 'obj.11.tower' : !s.bossDead ? 'obj.11.beast' : 'obj.11.core'),
@@ -90,10 +91,16 @@ export class Stage {
     this.awakenFoe = null; this.hold = 0; g.hud.holdPrompt(false, 0);
     g.awakening = true; b.dead = true; g.scene.remove(b.mesh);
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
-    if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
-    g.audio?.play('sfx_ui_confirm');
-    this.bossDead = true; this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
+    this.bossDead = true;
+    // 消散前的劇情卡（沒播過的第二階段劇情一併補播），播完才出喚醒字卡與結算。
+    this.beat(['boss_mid', 'boss_awaken'], () => {
+      if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
+      g.audio?.play('sfx_ui_confirm');
+      this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
+    });
   }
+  /** 關卡中的劇情卡（js/ui/story.js STORY_BEATS）；沒有對應劇情時直接呼叫 after。 */
+  beat(timings, after) { return playBeat(this.g, timings, after); }
   dropSupply(x, z) { this.addPickup({ cx: x, cz: z }, 'supply', 0x6fd08a, 'supply'); }
 
   enterRoom(r) {
@@ -108,7 +115,8 @@ export class Stage {
   startFight(r, st) {
     const g = this.g;
     st.active = true; st.wave = -1; st.t = 0; this.sealed = r.id; this.lastFight = r.id; this.queues[r.id] = [];
-    g.hud.banner(t(r.type === 'boss' ? 'banner.boss' : 'banner.encounter'), r.name || r.label);
+    if (r.type === 'boss') this.beat('boss_intro', () => g.hud.banner(t('banner.boss'), r.name || r.label));
+    else g.hud.banner(t('banner.encounter'), r.name || r.label);
     if (r.type === 'boss') {
       const bossId = r.boss.id === 'minibeast' ? 'miniboss01' : r.boss.id;
       const b = this.spawnNow(bossId, r.cx, r.z0 + 7); b.room = r.id; this.boss = b;

@@ -34,7 +34,7 @@ export class Game {
     this.sun.position.set(-8, 16, 6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024);
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
-    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera);
+    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera); this.fx.reduce = () => this.reduceMotion;
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
     this.dev = { god: false };
@@ -60,6 +60,7 @@ export class Game {
 
   // ---------- 流程 ----------
   startStage(id, { briefing = true } = {}) {
+    if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
     this.stage = new Stage(this, id);
     this.meter = 0; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;

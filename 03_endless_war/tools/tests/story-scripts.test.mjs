@@ -45,3 +45,14 @@ test('CG21 以前不揭露司鏡身分／隱藏章設定', () => {
   for (const c of scripts.cgs.filter(c => c.cg < 21 && c.cg !== 2))
     for (const l of c.lines) assert.notEqual(l.speaker, 'sijing', c.id);
 });
+test('劇情時點（STORY_FLOW／STORY_BEATS）都對得到腳本、timing 與執行用 CG', async () => {
+  const { STORY_FLOW, STORY_BEATS } = await import(new URL('js/ui/story.js', root));
+  const byNo = (id) => scripts.cgs.find(c => c.id.startsWith(`${id}_`));
+  const ids = [...Object.values(STORY_FLOW).flat()];
+  for (const [stage, beats] of Object.entries(STORY_BEATS)) for (const [timing, list] of Object.entries(beats)) for (const id of list) {
+    const c = byNo(id); assert.ok(c, `${id} 沒有腳本`);
+    assert.equal(c.stage, stage, `${id} stage`); assert.equal(c.timing, timing, `${id} timing`); ids.push(id);
+  }
+  for (const id of ids) assert.ok(fs.existsSync(new URL(`assets/runtime/cg/${id}.webp`, root)), `${id}.webp 不存在`);
+  assert.deepEqual(STORY_BEATS['1-2'], { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] });
+});

@@ -14,7 +14,11 @@ export function installDev(g) {
     awaken: () => { g.stage?.awakenFoe && g.stage.awaken(); return api.state(); },
     difficulty: (id) => { g.save.data.settings.difficulty = id; return g.diff.id; },
     blessing: (id) => { const b = g.bless.byId.get(id); if (b) { const r = g.bless.rollRarity(b); g.applyBlessing(g.bless.makeCard(b, r)); } return g.bless.ids; },
-    skipDialog: () => { g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
+    /** 關掉正在播的劇情卡（等同按「跳過」）；沒有劇情卡回傳 false。 */
+    skipStory: () => { const b = document.querySelector('#story .st-skip'); b?.click(); return !!b; },
+    /** 目前劇情卡的 CG 用途 ID 與進度（沒有則 null）。 */
+    storyState: () => { const el = document.querySelector('#story'); return el ? { cg: el.querySelector('.st-img').src.match(/cg\/(cg\d+)\.webp/)?.[1] ?? null, prog: el.querySelector('.st-prog').textContent, paused: g.paused } : null; },
+    skipDialog: () => { api.skipStory(); g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
     kaiju: async (n = 1, opts) => { const { startKaiju } = await import('../kaiju/index.js'); const b = await startKaiju(g, n, opts); return b.snapshot(); },
     kaijuState: async () => (await import('../kaiju/index.js')).currentKaiju()?.snapshot() ?? null,
     story: (id = '1-1') => { import('../ui/story.js').then((m) => m.playStory(document.body, m.STORY_FLOW[id], { reduce: g.reduceMotion })); return true; },

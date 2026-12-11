@@ -1,5 +1,5 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
-// 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
+// 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
 const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
@@ -26,6 +26,37 @@ export class Presentation {
     this.ports = [...(this.cutEl?.querySelectorAll('.cut-ports img') ?? [])];
     this.seen = new Set();
     this.invertTimer = 0;
+    // 漫畫衝擊格（manga_{speed,focus}_{portrait,landscape}_{ink,light}）：世界之上、HUD 之下，0.1～0.3 秒，同一秒內只播一次。
+    this.panelLimit = new FlashLimiter({ maxPerSecond: 1, minIntervalSec: 1 });
+    this.panelTone = 'light'; // 暗底用 light（白線）、亮底用 ink（黑線）；場景改亮時由關卡設定成 'ink'
+    this.panelTimer = 0;
+    this.panelEl = this._mountPanel();
+  }
+
+  _mountPanel() {
+    if (typeof document === 'undefined' || !this.root?.querySelector) return null;
+    const hud = this.root.querySelector('#hud');
+    if (!hud?.parentNode) return null;
+    const el = document.createElement('div');
+    el.id = 'manga-panel'; el.setAttribute('aria-hidden', 'true');
+    hud.parentNode.insertBefore(el, hud);
+    return el;
+  }
+
+  /** 衝擊格：kind 'speed'（重擊）或 'focus'（暴擊、破防、喊招後中景）；sec 夾在 0.1～0.3。被略過時回傳 false。 */
+  mangaPanel(kind = 'speed', sec = 0.18) {
+    if (!this.panelEl || this.reduce() || this.cutActive || this.cut.queue.length) return false;
+    if (!this.panelLimit.tryFlash(this.clock)) { this.stats.panelSkipped = (this.stats.panelSkipped ?? 0) + 1; return false; }
+    const orient = innerWidth > innerHeight ? 'landscape' : 'portrait';
+    const id = `manga_${kind === 'focus' ? 'focus' : 'speed'}_${orient}_${this.panelTone === 'ink' ? 'ink' : 'light'}`;
+    const el = this.panelEl;
+    if (el.dataset.assetId !== id) { el.dataset.assetId = id; el.style.backgroundImage = `url("assets/runtime/fx/${id}.webp?v=${globalThis.EW?.VERSION ?? '0'}")`; }
+    el.dataset.kind = kind;
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    this.panelTimer = Math.min(0.3, Math.max(0.1, sec));
+    el.style.setProperty('--mp-sec', `${this.panelTimer}s`);
+    this.stats.panels = (this.stats.panels ?? 0) + 1;
+    return true;
   }
 
   get cutActive() { return !!this.cut.current; }
@@ -36,6 +67,8 @@ export class Presentation {
     this.hitstop = Math.max(this.hitstop, Math.min(max, hitstop));
     this.audio?.play(invert ? 'sfx_pres_impact_invert' : 'sfx_pres_impact_heavy');
     if (this.reduce()) return;
+    if (invert || intensity >= 0.7) this.mangaPanel('focus', 0.24); // 暴擊 0.7、破防／首領階段 invert
+    else if (intensity >= 0.45) this.mangaPanel('speed', 0.16); // 重擊
     if (this.impactEl) {
       this.impactEl.style.setProperty('--ii', String(intensity));
       this.impactEl.classList.add('on');
@@ -91,6 +124,7 @@ export class Presentation {
     this.clock += dtReal;
     if (this.invertTimer > 0 && (this.invertTimer -= dtReal) <= 0) this.root.classList.remove('invert');
     if (this.impactTimer > 0 && (this.impactTimer -= dtReal) <= 0) this.impactEl?.classList.remove('on');
+    if (this.panelTimer > 0 && (this.panelTimer -= dtReal) <= 0) this.panelEl?.classList.remove('on');
     const cur = this.cut.tick(dtReal, (c) => {
       if (!this.cutEl) return;
       this.cutEl.style.setProperty('--hero', c.color);
@@ -101,6 +135,6 @@ export class Presentation {
       this.cutEl.dataset.ports = String(ids.length);
       this.cutEl.classList.add('on');
     });
-    if (!cur && this.cutEl?.classList.contains('on')) this.cutEl.classList.remove('on');
+    if (!cur && this.cutEl?.classList.contains('on')) { this.cutEl.classList.remove('on'); this.mangaPanel('focus', 0.3); } // 喊招字卡收起 → 回到中景接一格集中線
   }
 }

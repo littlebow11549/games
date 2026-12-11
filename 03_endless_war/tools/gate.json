@@ -121,6 +121,19 @@
      "cmd": "node --test 03_endless_war/tools/tests/audio-catalog.test.mjs"
     }
    ]
+  },
+  "09": {
+   "name": "過場劇情",
+   "owner": "game-cinematics",
+   "checks": [
+    {
+     "id": "story-scripts",
+     "cmd": "node --test 03_endless_war/tools/tests/story-scripts.test.mjs"
+    }
+   ],
+   "manual": [
+    "1-2 劇情時點：CG03 首領登場、CG04＋CG05 首領第二階段、CG06 喚醒完成；以 slice-smoke（CG03 暫停、喚醒 cg04→cg05→cg06 順序、橫式轉直式提示）驗證"
+   ]
   }
  }
 }
