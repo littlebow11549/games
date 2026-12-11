@@ -223,12 +223,13 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 /* 標題：氣氛火星與開始按鈕的待機掃光（由左到右） */
 #menu .embers { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 #menu-start { position: relative; overflow: hidden; }
-#menu-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 34%; background: linear-gradient(100deg, #fff0, #fffc 50%, #fff0); transform: skewX(-20deg); animation: start-sweep 2.6s ease-in-out infinite; pointer-events: none; }
-#menu-start i { animation: start-nudge 2.6s ease-in-out infinite; }
+#menu-start::after, #title-start::before { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 34%; background: linear-gradient(100deg, #fff0, #fffc 50%, #fff0); transform: skewX(-20deg); animation: start-sweep 2.6s ease-in-out infinite; pointer-events: none; }
+#menu-start i, #title-start::after { animation: start-nudge 2.6s ease-in-out infinite; }
 @keyframes start-sweep { 0% { left: -40%; } 45%, 100% { left: 130%; } }
 @keyframes start-nudge { 0%, 30%, 60%, 100% { transform: none; } 45% { transform: translateX(6px); } }
-@media (prefers-reduced-motion: reduce) { #menu-start::after, #menu-start i { animation: none; } #menu-start::after { display: none; } }
-#menu.still #menu-start::after { display: none; } #menu.still #menu-start i { animation: none; }
+@media (prefers-reduced-motion: reduce) { #menu-start::after, #menu-start i, #title-start::before, #title-start::after { animation: none; } #menu-start::after, #title-start::before { display: none; } }
+#menu.still #menu-start::after, #title.still #title-start::before { display: none; }
+#menu.still #menu-start i, #title.still #title-start::after { animation: none; }
 /* 暫停鍵：沿用行動鈕銅框，中央雙直條 */
 #btn-help { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-action) center / 100% 100% no-repeat; font-size: 0; }
 #btn-help::before, #btn-help::after { content: ''; position: absolute; top: 34%; width: 6px; height: 32%; background: #FFF1D6; border-radius: 1px; box-shadow: 0 0 0 1.5px #1a1207; }
@@ -452,8 +453,13 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .title-logo { position: absolute; top: calc(env(safe-area-inset-top) + 7dvh); left: 50%; width: min(300px,74%,46dvh); transform: translateX(-50%); isolation: isolate; pointer-events: none }
 .title-logo img { height: auto; position: relative; display: block; width: 100%; filter: drop-shadow(0 3px 6px #000a) }
 #title .title-flames { position: absolute; left: -18.75%; top: -24.64%; width: 137.5%; height: 149.28%; mix-blend-mode: screen; pointer-events: none }
-#title .ew-menu-gear { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px }
-#title .ew-menu-action { position: absolute; left: 22px; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom)) }
+#title .ew-menu-gear { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px;
+  box-shadow: 0 0 0 1px #ffdc9466, 0 0 9px #ecae404a; }
+/* Cast the light from outside the clipped button so it follows the bevel. */
+.title-action-halo { position: absolute; left: 22px; right: 22px; bottom: calc(22px + env(safe-area-inset-bottom));
+  filter: drop-shadow(0 0 2px #ffdc8fe0) drop-shadow(0 0 8px #e7a44399); }
+#title-start { position: relative; width: 100%; overflow: hidden; }
+#title-start::before { z-index: -1; }
 
 .ew-menu-action {
   display: flex; align-items: center; justify-content: space-between;

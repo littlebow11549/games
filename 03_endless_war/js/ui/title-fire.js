@@ -84,6 +84,7 @@ export function mountTitleFire(host, reduce) {
     if (!still) frame = requestAnimationFrame(draw);
   }
   function sync() {
+    host.classList.toggle('still', reduce());
     cancelAnimationFrame(frame);
     draw(performance.now());
   }
