@@ -20,9 +20,9 @@
 
 <div id="hud">
   <div id="party">
-    <button class="pm" data-act="switch0"><span class="pm-badge" style="--c:#E88826">焰</span><span class="pm-info"><b>衛焰</b><span class="pm-hp"><i></i></span></span></button>
-    <button class="pm" data-act="switch1"><span class="pm-badge" style="--c:#6F6CFF">霆</span><span class="pm-info"><b>沈霆</b><span class="pm-hp"><i></i></span></span></button>
-    <button class="pm" data-act="switch2"><span class="pm-badge" style="--c:#3FD0A8">芷</span><span class="pm-info"><b>白芷</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch0"><kbd class="key">1</kbd><span class="pm-badge" style="--c:#E88826">焰</span><span class="pm-info"><b>衛焰</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch1"><kbd class="key">2</kbd><span class="pm-badge" style="--c:#6F6CFF">霆</span><span class="pm-info"><b>沈霆</b><span class="pm-hp"><i></i></span></span></button>
+    <button class="pm" data-act="switch2"><kbd class="key">3</kbd><span class="pm-badge" style="--c:#3FD0A8">芷</span><span class="pm-info"><b>白芷</b><span class="pm-hp"><i></i></span></span></button>
   </div>
   <div id="objective"><span class="tag">目標</span><span id="obj-text"></span></div>
   <div id="room-name"></div>
@@ -33,13 +33,14 @@
   <div id="toast"></div>
   <div id="dmg-layer"></div>
   <div id="ono-layer"></div>
+  <div id="key-move" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／方向鍵 移動</div>
   <div id="joy-zone" aria-hidden="true"><div id="joy-base"><div id="joy-knob"></div></div></div>
   <div id="pad">
-    <button class="btn atk" data-act="attack"><b id="atk-name">普攻</b></button>
-    <button class="btn dodge" data-act="dodge"><b>閃避</b></button>
-    <button class="btn skill" data-act="skill"><span class="cd"></span><b id="skill-name">技能</b></button>
-    <button class="btn swap" data-act="switch"><b>切換</b></button>
-    <button class="btn ult" data-act="ult"><b>合力</b></button>
+    <button class="btn atk" data-act="attack"><kbd class="key">J</kbd><b id="atk-name">普攻</b></button>
+    <button class="btn dodge" data-act="dodge"><kbd class="key">Space</kbd><b>閃避</b></button>
+    <button class="btn skill" data-act="skill"><kbd class="key">K</kbd><span class="cd"></span><b id="skill-name">技能</b></button>
+    <button class="btn swap" data-act="switch"><kbd class="key">Tab</kbd><b>切換</b></button>
+    <button class="btn ult" data-act="ult"><kbd class="key">L</kbd><b>合力</b></button>
   </div>
   <div id="devbar" hidden>評測模式 <button id="jump-boss">跳到首領</button></div>
 </div>
