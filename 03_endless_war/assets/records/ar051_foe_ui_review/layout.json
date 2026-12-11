@@ -1,0 +1,64 @@
+{
+  "frame": "endless_war_ui_foe_hpbar_frame_v1.png",
+  "source_px": [
+    128,
+    16
+  ],
+  "frame_slice_px": {
+    "left": 10,
+    "top": 5,
+    "right": 10,
+    "bottom": 5
+  },
+  "fill_normal": "endless_war_ui_foe_hpbar_fill_v1.png",
+  "fill_elite": "endless_war_ui_foe_hpbar_fill_elite_v1.png",
+  "status_size_px": [
+    48,
+    48
+  ],
+  "status_display_css_px": [
+    24,
+    24
+  ],
+  "bar_sample_css_px": [
+    64,
+    8
+  ],
+  "composition_zh": "底層暗色耗損軌，上方是填色，依體力從右裁切，最後疊共用透明框。血框可用九宮格拉寬，填色以各自橫向位置保持紋樣。",
+  "reference": [
+    "assets/source/pic/ui/endless_war_ui_hud_boss_meter_frame_v2.png",
+    "assets/source/pic/ui/endless_war_ui_hud_boss_meter_fill_v2.png"
+  ],
+  "test_zh": "三種狀態分別使用水滴和漣漪、尖牙骷髏、四角瞄準菱星。",
+  "palette": {
+    "bronze": "#BA995B",
+    "jade": "#AFD1BF",
+    "health": "#943B47"
+  },
+  "preview": {
+    "ref": "f4db208af69191e1ed32677328a4aaf909b20fb3",
+    "stage": "1-1",
+    "viewport": [
+      390,
+      844
+    ],
+    "enemy_anchors_px": [
+      {
+        "id": "enemy01",
+        "x": 105,
+        "y": 359
+      },
+      {
+        "id": "elite01",
+        "x": 289,
+        "y": 302
+      }
+    ],
+    "status_display": "濕；毒、標記",
+    "health_fraction": [
+      0.45,
+      0.72
+    ],
+    "mode_zh": "本機 Chromium 評測場景生成一般與精英敵人，暫停鏡頭，把檢查用血量與狀態示例排在實際頭頂投影座標。"
+  }
+}
