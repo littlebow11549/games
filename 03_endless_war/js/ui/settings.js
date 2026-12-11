@@ -37,7 +37,22 @@ export function buildSettings(g) {
     i.addEventListener('change', save);
     return [n, i];
   };
-  box.append(lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'));
+  // 語言：名稱用各語言自己的寫法；選單中立即重新載入，戰鬥中回到選單後才套用。
+  const LANG_NAMES = ['zh-Hant', 'en', 'ja'].map((id) => [id, t(`lang.${id}`)]); // 各語言名稱在三個字典裡都寫成該語言自己的寫法
+  const langLab = document.createElement('span'); langLab.className = 'set-lab'; langLab.textContent = t('set.lang');
+  const langRow = document.createElement('div'); langRow.className = 'set-row diff lang';
+  const cur = document.documentElement.lang || S.lang || 'zh-Hant';
+  for (const [id, name] of LANG_NAMES) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.lang = id; b.textContent = name; b.lang = id; b.classList.toggle('on', id === cur);
+    b.addEventListener('click', () => {
+      if (id === cur) return; S.lang = id; save();
+      for (const x of langRow.querySelectorAll('button')) x.classList.toggle('on', x === b);
+      if (g.phase === 'menu') { location.reload(); return; }
+      g.pendingLangReload = true; g.hud?.toast?.(t('set.langLater'));
+    });
+    langRow.appendChild(b);
+  }
+  box.append(langLab, langRow, lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'));
   paint();
   return box;
 }

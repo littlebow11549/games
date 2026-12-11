@@ -4,7 +4,7 @@ export const CAM = {
   follow: 9,
   lookAhead: 1.3,
   landscape: { fov: 40, pitch: 52, dist: 14.5, distBoss: 17.5, focusZ: -1.0 },
-  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2 },
+  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2, bossBias: 8 },
 };
 
 export const WORLD = { corridorW: 3, doorW: 3.2, corridorOut: 2.5, wallH: 1.3, wallT: 0.5 };

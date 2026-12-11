@@ -151,7 +151,7 @@ export class Game {
   updateMusic() {
     const a = this.audio, s = this.stage; if (!a || this.kaijuOn) return;
     const r = s?.activeRoom;
-    a.music(musicFor({ phase: this.phase, returned: !!this.hasPlayed, stageId: s?.id, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }));
+    a.music(musicFor({ phase: this.phase, menuTrack: this.menuTrack ?? null, returned: !!this.hasPlayed, stageId: s?.id, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }));
   }
 
   step(dt) {

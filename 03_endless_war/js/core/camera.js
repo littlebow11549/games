@@ -56,7 +56,8 @@ export class CameraRig {
   update(dt, target, vel, trauma, time) {
     const k = 1 - Math.exp(-CAM.follow * dt);
     const lx = target.x + vel.x * CAM.lookAhead * 0.16;
-    const lz = target.z + vel.z * CAM.lookAhead * 0.16;
+    // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
+    const lz = target.z + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? this.p.bossBias ?? 0 : 0);
     this.focus.x += (lx - this.focus.x) * k;
     this.focus.z += (lz - this.focus.z) * k;
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));

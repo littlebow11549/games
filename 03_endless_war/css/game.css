@@ -21,20 +21,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pm-info { display: flex; flex-direction: column; text-align: left; flex: 1; gap: 2px; }
 .pm-hp { display: block; height: 6px; background: #0007; border-radius: 3px; overflow: hidden; }
 .pm-hp i { display: block; height: 100%; width: 100%; background: #6fd08a; }
-#objective { position: absolute; top: calc(8px + var(--safe-t)); left: 134px; right: 60px; display: flex; align-items: center; gap: 6px; min-height: 32px; background: #1c2027cc; border-radius: 8px; padding: 7px 10px; font-size: 13px; line-height: 18px; }
+#objective { position: absolute; top: calc(8px + var(--safe-t)); left: 134px; right: 64px; display: flex; align-items: flex-start; gap: 6px; min-height: 32px; background: #1c2027cc; border-radius: 8px; padding: 7px 10px; font-size: 13px; line-height: 18px; }
 #objective .tag { flex: none; color: #E88826; font-weight: 700; }
-#obj-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#room-name { position: absolute; top: calc(46px + var(--safe-t)); left: 134px; right: 60px; font-size: 13px; line-height: 18px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
-#meter { position: absolute; top: calc(68px + var(--safe-t)); left: 134px; width: 150px; height: 18px; background: #0008; border-radius: 9px; overflow: hidden; border: 1px solid #555; }
+#obj-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#room-name { position: absolute; top: calc(64px + var(--safe-t)); left: 134px; right: 60px; font-size: 13px; line-height: 18px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
+#meter { position: absolute; top: calc(88px + var(--safe-t)); left: 134px; width: 150px; height: 18px; background: #0008; border-radius: 9px; overflow: hidden; border: 1px solid #555; }
 #meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #E88826, #ffd25a); }
-#meter b { position: relative; font-size: 13px; padding-left: 10px; line-height: 20px; }
-#bossbar { position: absolute; top: calc(96px + var(--safe-t)); left: 134px; right: 12px; max-width: 320px; text-align: left; }
+#meter b { position: relative; font-size: 13px; padding-left: 12px; line-height: 26px; }
+#bossbar { position: absolute; top: calc(124px + var(--safe-t)); left: 134px; right: 12px; max-width: 320px; text-align: left; }
 #bossbar .bb-name { display: block; font-size: 14px; line-height: 20px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-name { font-weight: 700; letter-spacing: 2px; text-shadow: 0 1px 2px #000; }
 .bb-bar { height: 16px; background: #1a0b0a; border: 2px solid #C9A24A; border-radius: 4px; box-shadow: 0 0 0 1px #000a, 0 2px 6px #000a; overflow: hidden; }
 .bb-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(#d23a2e, #B3261E 55%, #8c1b15); }
 .corner { position: absolute; top: calc(8px + var(--safe-t)); right: 8px; width: 44px; height: 44px; border-radius: 50%; background: #1c2027cc; border: 2px solid #3a404a; font-weight: 700; }
-#banner { position: absolute; top: 30%; left: 0; right: 0; text-align: center; opacity: 0; transition: opacity .25s; text-shadow: 0 2px 6px #000; }
+#banner { position: absolute; top: calc(168px + var(--safe-t)); left: 0; right: 0; text-align: center; opacity: 0; transition: opacity .25s; text-shadow: 0 2px 6px #000; }
 #banner.on { opacity: 1; }
 #banner b { display: block; font-size: 28px; letter-spacing: 6px; color: #E88826; }
 #toast { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); background: #000a; padding: 6px 14px; border-radius: 16px; opacity: 0; transition: opacity .2s; white-space: nowrap; }
@@ -93,7 +93,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   .pm { position: relative; }
   .key { display: block; position: absolute; top: -6px; right: -6px; min-width: 20px; padding: 1px 5px; font: 700 13px/18px system-ui, sans-serif; color: #111; background: #f3ead8; border: 1px solid #0008; border-radius: 4px; box-shadow: 0 1px 0 #0006; pointer-events: none; }
-  .btn .key { top: auto; right: auto; bottom: 3px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 15px; min-width: 0; padding: 0 4px; }
+  .btn { overflow: visible; }
+  .btn .key { top: auto; right: auto; bottom: -11px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 15px; min-width: 0; padding: 0 4px; }
   .btn b { position: relative; top: -5px; }
   #key-move { display: block; position: absolute; left: 12px; bottom: calc(52px + var(--safe-b, 0px)); font-size: 13px; padding: 6px 10px; background: #1c2027cc; border-radius: 8px; }
   #key-move kbd { display: inline-block; min-width: 18px; margin-right: 3px; padding: 0 4px; font: 700 13px/18px system-ui, sans-serif; text-align: center; color: #111; background: #f3ead8; border-radius: 4px; }
@@ -134,8 +135,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn b, .btn.atk b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; top: auto; } /* 名稱只留給讀屏；圖示已表達用途 */
 .pm-hp { height: 8px; }
 .pm-hp i { width: 100%; background: var(--ui-hp-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }
-#meter { width: 184px; height: 18px; border: 0; border-radius: 0; background: var(--ui-meter-frame) center / 100% 100% no-repeat; overflow: visible; }
-#meter i { inset: 3px 5px; width: auto; background: var(--ui-meter-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
+#meter { width: 184px; height: 26px; border: 0; border-radius: 0; background: var(--ui-meter-frame) center / 100% 100% no-repeat; overflow: visible; }
+#meter i { inset: 5px 7px; width: auto; background: var(--ui-meter-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
 #meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
 .opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
@@ -276,3 +277,7 @@ body.dev-all #objective, body.dev-all #room-name, body.dev-all #meter, body.dev-
 #menu .ka { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 #menu > :not(.ka-wrap) { z-index: 1; }
 #menu .brief { position: relative; }
+
+/* 多鈕彈窗：第一顆是主要（橘底），其餘是次要（暗底描邊）；危險確認維持紅底 */
+.ov-actions button:not(:first-child):not(.danger) { background: #2b3039; color: #ecebe6; border: 2px solid #8a929e; }
+.set-row.diff.lang button { min-width: 0; padding: 0 10px; }

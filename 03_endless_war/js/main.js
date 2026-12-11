@@ -6,7 +6,7 @@ import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
-import { loadLang, applyDom, t } from './core/i18n.js';
+import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { startEmbers } from './ui/embers.js';
@@ -20,9 +20,13 @@ const $ = (s) => document.querySelector(s);
 async function boot() {
   const version = globalThis.EW.VERSION;
   const fetchJson = browserFetchJson(version);
-  const [{ combat, levels, audio: catalog }] = [await loadAll(fetchJson), await loadLang(fetchJson)];
-  await loadStory(fetchJson); applyDom(document);
   const save = new Save(flags.dev);
+  // 語系：網址 ?lang= 優先，其次存檔設定；劇情文字目前只有繁中。
+  const LANGS = ['zh-Hant', 'en', 'ja'], qLang = new URLSearchParams(location.search).get('lang');
+  const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
+  document.documentElement.lang = lang;
+  const [{ combat, levels, audio: catalog }] = [await loadAll(fetchJson), await loadLang(fetchJson, lang)];
+  await loadStory(fetchJson); applyDom(document);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
@@ -51,8 +55,11 @@ async function boot() {
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
   let picked = STAGES[0];
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
+  // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
+  const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
+  const menuBgm = (id) => { const [z, n] = id.split('-'); return n === '1' ? (z === '1' ? 'bgm_title' : `bgm_z${z}-explore`) : `bgm_${BOSS_BGM[z]}`; };
   const paintBrief = (dir = 0) => {
-    keyart.show(picked, dir);
+    keyart.show(picked, dir); game.menuTrack = menuBgm(picked); if (game.phase === 'menu') audio.music(game.menuTrack);
     const [c, n] = picked.split('-');
     $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
     $('#menu-area').textContent = areaOf(picked);
@@ -66,7 +73,7 @@ async function boot() {
       const lv = levels[id], b = document.createElement('button');
       const ok = save.isUnlocked(id, STAGES);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
-      b.innerHTML = `<b>${id}</b><span>${lv.title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
+      b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : lv.title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
       b.addEventListener('click', () => { const d = Math.sign(STAGES.indexOf(id) - STAGES.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
@@ -74,7 +81,7 @@ async function boot() {
     const heroes = [...combat.heroes.heroes].sort((x, y) => x.order - y.order).slice(0, combat.heroes.common?.partySize ?? 3);
     for (const h of heroes) {
       const d = document.createElement('div'); d.className = 'mp';
-      d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}"><b>${h.nameZh}</b><small>${h.lineage.beastZh}</small>`;
+      d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}"><b>${t(h.nameKey)}</b><small>${t(h.lineage.beastKey)}</small>`;
       P.appendChild(d);
     }
     paintBrief();
@@ -90,7 +97,7 @@ async function boot() {
     game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
   });
   document.addEventListener('click', (e) => { if (e.target.closest('#menu button, #overlay button')) audio.play('sfx_ui_tap'); });
-  document.body.addEventListener('menu', buildMenu);
+  document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
   // 暫停：X 關閉（繼續）、「操作說明」點開才看、「回選單」要二次確認。
   $('#btn-help').addEventListener('click', () => {

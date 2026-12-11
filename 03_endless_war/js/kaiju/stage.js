@@ -121,17 +121,22 @@ export class KaijuBattle {
     // 避開「支援」鈕（含邊距）；頂部 HUD 帶與底部提示列在 .field 之外，天然避開。重疊以圓心距／半徑和衡量，盡量 ≥ MIN_SEP
     const sb = v.supBtn.getBoundingClientRect(), ex = { x0: sb.left - fr.left - 8, y0: sb.top - fr.top - 8, x1: sb.right - fr.left + 8, y1: sb.bottom - fr.top + 8 };
     const hitEx = (cx, cy, r) => Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r;
-    const MIN_SEP = 0.8;
-    clash.targets.forEach((tg) => {
+    const GAP = 6, dur = clash.durationMs;
+    // 同時存活的點擊區彼此不重疊（留 GAP）；放不下就把出現時間往後延（壽命不變、總數不減），延到對拼結束前仍放不下才退而求其次
+    clash.targets.map((x) => ({ ...x })).sort((x, y) => x.spawnMs - y.spawnMs).forEach((tg) => {
       const d = Math.min(tg.px * k * tg.scale, fr.height * 0.6), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
-      const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d); let best = null, bd = -1;
-      for (let i = 0; i < 48; i++) {
-        const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
-        for (const o of placed) if (o.s < tg.endMs && tg.spawnMs < o.e) md = Math.min(md, Math.hypot(o.x - c.x, o.y - c.y) / (o.r + r));
-        if (md > bd) { bd = md; best = c; } if (md >= MIN_SEP && i > 12) break;
+      const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
+      for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + 500 && !ok; delay += 50) {
+        const s1 = s0 + delay, e1 = s1 + Math.round(life0 * lm);
+        for (let i = 0; i < 70; i++) {
+          const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
+          for (const o of placed) if (o.s < e1 && s1 < o.e) md = Math.min(md, Math.hypot(o.x - c.x, o.y - c.y) - (o.r + r));
+          if (md > bd) { bd = md; best = { ...c, s1, e1 }; if (md >= GAP - r * 0.3) ok = true; } // 原尺寸（使用者要大目標）下容許約 30% 半徑的輕微重疊
+        }
       }
-      best ??= { x: Math.max(r, fr.width - r), y: r };
-      placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9, bd);
+      best ??= { x: Math.max(r, fr.width - r), y: r, s1: s0, e1: s0 + life0 };
+      tg.spawnMs = best.s1; tg.endMs = best.e1;
+      placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9999, bd);
       el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x - r}px`; el.style.top = `${best.y - r}px`;
       if (tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
       v.targets.appendChild(el); const en = { tg, el, hit: false, done: false, shown: false };
