@@ -16,7 +16,7 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
+const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', foeOverlays: q.get('dev') === 'all' && q.get('combatUi') === 'foes', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -258,6 +258,22 @@ async function boot() {
       const h = game.party.active;
       stage.spawnNow('enemy01', h.x + h.face.x * 1.5, h.z + h.face.z * 1.5);
       game.party.attack();
+    });
+  }
+  if (flags.foeOverlays && flags.autostart === '1-1') {
+    const stage = game.stage;
+    game.foeOverlays.warm().then(() => {
+      if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
+      const h = game.party.active;
+      const normal = stage.spawnNow('enemy01', h.x - 2.7, h.z - 2);
+      const elite = stage.spawnNow('elite01', h.x + 2.7, h.z - 3);
+      const dev = globalThis.__dev;
+      dev.blessing('bless02_b');
+      game.party.dealDamage(normal, normal.maxHp * 0.18);
+      dev.blessing('bless07_c');
+      dev.blessing('bless03_d');
+      game.party.dealDamage(elite, elite.maxHp * 0.12);
+      game.party.dealDamage(elite, 1, { skill: true });
     });
   }
   if (flags.rotateArt) await globalThis.__dev.kaiju(1);

@@ -1,4 +1,7 @@
 {
+ "combat.status.wet": "Wet",
+ "combat.status.poison": "Poisoned",
+ "combat.status.mark": "Marked",
  "combat.float.critical": "CRIT",
  "title": "Endless War",
  "boot.loading": "Loading…",

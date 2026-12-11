@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { CameraRig } from './camera.js';
 import { COLORS } from './config.js';
+import { FoeOverlays } from '../ui/foe-overlays.js';
 import { NumberArt } from '../combat/number-art.js';
 import { Fx } from '../combat/fx.js';
 import { Projectiles } from '../combat/proj.js';
@@ -43,6 +44,7 @@ export class Game {
     this.party = new Party(this);
     this.overdrive = new Overdrive(this); this.summons = new Summons(this);
     this.hud = new Hud(root, this);
+    if (flags.foeOverlays) this.foeOverlays = new FoeOverlays(root.querySelector('#hud'));
     this.foes = []; this.stage = null; this.meter = 0; this.time = 0; this.trauma = 0; this.paused = false; this.phase = 'menu';
     this.slow = { t: 0, scale: 1 }; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.dev = { god: false }; this.lastHit = null;
     this.stats = { frames: 0, drawCalls: 0, maxDrawCalls: 0 };
@@ -63,7 +65,7 @@ export class Game {
   // ---------- 流程 ----------
   startStage(id, { briefing = true } = {}) {
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
-    this.cleanup(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
+    this.cleanup(); this.foeOverlays?.warm(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
     this.stage = new Stage(this, id);
     this.meter = 0; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
@@ -88,6 +90,7 @@ export class Game {
   }
 
   cleanup() {
+    this.foeOverlays?.clear();
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
     this.foes.length = 0; this.projectiles.clear(); this.fx.clear(); this.summons.cancel();
     this.stage?.dispose(); this.stage = null; this.audio?.ambient([]);
@@ -148,6 +151,7 @@ export class Game {
       this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time);
       this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
+      this.foeOverlays?.draw(this.foes, this.camera);
       this.renderer.render(this.scene, this.camera);
       this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
     }

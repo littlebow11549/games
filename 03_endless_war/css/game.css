@@ -540,3 +540,19 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .op-stage button { position: absolute; min-height: 44px; padding: 0 18px; border: 1px solid #d6af6f; color: #ffe4a5; background: #101924e6; font-weight: 700; }
 #op-skip { right: 12px; top: calc(env(safe-area-inset-top) + 12px); }
 #op-play { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* AR-051 D：位於戰鬥 HUD 後方，位置按敵人頭頂投影。 */
+.foe-overlays { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.foe-marker { position: absolute; top: 0; left: 0; width: 64px; height: 8px; }
+.foe-painted-bar::before { content: ''; position: absolute; inset: 2px 4px 2px 7px; background: #151b20; }
+.foe-painted-bar > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foe-states { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; }
+.foe-state { position: relative; width: 24px; height: 26px; color: #87dff0; }
+.foe-state[data-state="poison"] { color: #b3d77c; }
+.foe-state[data-state="mark"] { color: #ffd085; }
+.foe-state img { width: 24px; height: 24px; }
+.foe-state:has(> b) { width: auto; min-width: 24px; }
+.foe-state b { display: grid; place-items: center; font: bold 9px/1 system-ui, sans-serif; min-height: 22px; padding: 1px; background: #121a20; }
+.foe-state::after, .foe-state i { position: absolute; bottom: 0; left: 4px; width: 16px; height: 2px; }
+.foe-state::after { content: ''; background: #18242a; }
+.foe-state i { z-index: 1; background: currentColor; transform-origin: left; }

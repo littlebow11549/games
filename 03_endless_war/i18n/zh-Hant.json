@@ -1,4 +1,7 @@
 {
+ "combat.status.wet": "濕潤",
+ "combat.status.poison": "中毒",
+ "combat.status.mark": "標記",
  "combat.float.critical": "暴擊",
  "title": "無盡之戰",
  "boot.loading": "載入中…",

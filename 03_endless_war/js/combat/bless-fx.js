@@ -4,7 +4,9 @@ import { hitShape, normalize } from './shapes.js';
 import { COLORS } from '../core/config.js';
 import { t } from '../core/i18n.js';
 
-const TUNE = { hoofWaveR: 2, hoofWaveFrac: 0.5, leapMul: 1.5, rockR: 1.5, rockDelay: 0.6, ridgeLen: 6, ridgeSec: 4, ridgeW: 0.8, groundR: 2.5, diveR: 2, diveDmg: 20, poisonStacks: 3, poisonSec: 3, wetSec: 4, markSec: 6, stoneRadius: 1.2, boostMul: 1.3, supplyHeal: 0.05, tagDashDist: 3, tagMemory: 3, beatGap: 1.0 };
+export const FOE_STATUS_SECONDS = Object.freeze({ wet: 4, poison: 3, mark: 6 });
+
+const TUNE = { hoofWaveR: 2, hoofWaveFrac: 0.5, leapMul: 1.5, rockR: 1.5, rockDelay: 0.6, ridgeLen: 6, ridgeSec: 4, ridgeW: 0.8, groundR: 2.5, diveR: 2, diveDmg: 20, poisonStacks: 3, stoneRadius: 1.2, boostMul: 1.3, supplyHeal: 0.05, tagDashDist: 3, tagMemory: 3, beatGap: 1.0 };
 
 const segDist = (p, a, b) => {
   const dx = b.x - a.x, dz = b.z - a.z, l2 = dx * dx + dz * dz || 1;
@@ -58,9 +60,9 @@ export class BlessFx {
   afterHit(foe, o, h) {
     const b = this.b, g = this.g;
     const atk = !o.skill && !o.tagIn && !o.ult;
-    if (atk && b.has('bless02_b')) { foe.wet = TUNE.wetSec; foe.wetSlow = b.v('bless02_b') / 100; if (h.id === 'shenting' && o.attackId === 'shenting_atk') foe.stun = Math.max(foe.stun, 0.2); }
-    if (atk && b.has('bless07_c')) foe.poison = { dps: b.v('bless07_c'), stacks: Math.min(TUNE.poisonStacks, (foe.poison?.stacks ?? 0) + 1), t: TUNE.poisonSec, acc: foe.poison?.acc ?? 0 };
-    if (o.skill && b.has('bless03_d')) foe.marked = TUNE.markSec;
+    if (atk && b.has('bless02_b')) { foe.wet = FOE_STATUS_SECONDS.wet; foe.wetSlow = b.v('bless02_b') / 100; if (h.id === 'shenting' && o.attackId === 'shenting_atk') foe.stun = Math.max(foe.stun, 0.2); }
+    if (atk && b.has('bless07_c')) foe.poison = { dps: b.v('bless07_c'), stacks: Math.min(TUNE.poisonStacks, (foe.poison?.stacks ?? 0) + 1), t: FOE_STATUS_SECONDS.poison, acc: foe.poison?.acc ?? 0 };
+    if (o.skill && b.has('bless03_d')) foe.marked = FOE_STATUS_SECONDS.mark;
     if (b.has('bless03_b') && ++this.hitCount % 5 === 0) {
       const p = { x: foe.x, z: foe.z }, dmg = b.v('bless03_b');
       const tel = g.fx.telegraph({ shape: 'circle', r: TUNE.rockR }, () => p, () => ({ x: 0, z: 1 }), TUNE.rockDelay, COLORS.ally);
