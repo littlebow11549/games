@@ -82,11 +82,13 @@ function serve() {
     await page.goto(`${base}/index.html?dev=all`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     const sys = report.systems = {};
+    // 開機是主選單（設定鈕 #title-settings）；回選單後是作戰簡報（#menu-gear）
+    const gear = async () => page.click(await ev(() => (document.querySelector('#title').hidden ? '#menu-gear' : '#title-settings')));
 
     // 難度：選單按鈕寫入存檔，首領 HP 依倍率
     sys.difficulty = {};
     for (const d of ['easy', 'normal', 'hard']) {
-      await page.click('#menu-gear'); await page.click(`#overlay [data-diff="${d}"]`); await ev(() => __game.hud.closeOverlay());
+      await gear(); await page.click(`#overlay [data-diff="${d}"]`); await ev(() => __game.hud.closeOverlay());
       const saved = await ev(() => JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.difficulty);
       await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600); await ev(() => __dev.skipStory());
       const hp = await ev(() => ({ id: __game.diff.id, max: __game.stage.boss?.maxHp ?? null }));
@@ -96,7 +98,7 @@ function serve() {
     }
     const hpOf = (d) => sys.difficulty[d].max;
     if (!(hpOf('easy') === 6000 && hpOf('normal') === 8000 && hpOf('hard') === 10400)) problems.push(`首領 HP 倍率不對 ${JSON.stringify(sys.difficulty)}`);
-    await page.click('#menu-gear'); await page.click('#overlay [data-diff="normal"]'); await ev(() => __game.hud.closeOverlay());
+    await gear(); await page.click('#overlay [data-diff="normal"]'); await ev(() => __game.hud.closeOverlay());
 
     // 祝福：開三選一、點第一張，數值確實改變；再用 dev 指令驗最大 HP
     await ev(() => __dev.start('1-2')); await ev(() => __dev.god(true));
@@ -205,6 +207,12 @@ function serve() {
     await page.screenshot({ path: path.join(OUT, 'land-menu.png') });
     await page.evaluate(() => { __dev.start('1-2'); __dev.god(true); __dev.goto('street'); }); await page.waitForTimeout(2500);
     await page.screenshot({ path: path.join(OUT, 'land-play.png') });
+    // 戰鬥中暫停在橫式也要能顯示（不蓋轉向提示）
+    await page.click('#btn-help'); await page.waitForTimeout(400);
+    const landPause = await page.evaluate(() => ({ overlay: !document.querySelector('#overlay').hidden, rotate: document.querySelector('#rotate').classList.contains('on') }));
+    await page.screenshot({ path: path.join(OUT, 'land-pause.png') });
+    if (!landPause.overlay || landPause.rotate) problems.push(`橫式暫停被轉向提示蓋住 ${JSON.stringify(landPause)}`);
+    await page.evaluate(() => __game.hud.closeOverlay()); await page.waitForTimeout(300);
     await page.evaluate(() => __game.stage.offerBlessing(__game.stage.map.byId.rooftop)); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, 'land-bless.png') });
     await page.click('#ov-extra .card'); if (await page.evaluate(() => !!document.querySelector('#ov-extra [data-confirm="yes"]'))) await page.click('#ov-extra [data-confirm="yes"]');
@@ -229,6 +237,23 @@ function serve() {
     page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
     await page.goto(`${base}/index.html`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    // 主選單 → 開始遊戲 → 世界地圖（只有第 1 區可進、鏡淵不顯示）→ 第 1 區作戰簡報；返回鍵一路回到主選單
+    const vis = (s) => page.evaluate((q) => !document.querySelector(q).hidden, s);
+    const flow = { title: await vis('#title'), briefAtBoot: await vis('#menu') };
+    await page.click('#title-start'); await page.waitForTimeout(200);
+    flow.map = await vis('#worldmap');
+    flow.nodes = await page.evaluate(() => [...document.querySelectorAll('#worldmap .wm-node')].map((b) => `${b.dataset.zone}:${b.classList.contains('open') ? 'open' : 'locked'}`));
+    await page.click('#worldmap .wm-node[data-zone="2"]', { force: true }); await page.waitForTimeout(150);
+    flow.lockedHint = await page.evaluate(() => document.querySelector('#worldmap .wm-hint').classList.contains('on') && !document.querySelector('#worldmap').hidden);
+    await page.click('#worldmap .wm-node[data-zone="1"]'); await page.waitForTimeout(200);
+    flow.brief = await vis('#menu');
+    flow.chips = await page.evaluate(() => [...document.querySelectorAll('#stage-list button')].map((b) => b.dataset.stage));
+    await page.click('#menu-back'); await page.waitForTimeout(150); flow.backMap = await vis('#worldmap');
+    await page.click('#wm-back'); await page.waitForTimeout(150); flow.backTitle = await vis('#title');
+    await page.click('#title-start'); await page.click('#worldmap .wm-node[data-zone="1"]'); await page.waitForTimeout(150);
+    report.flow = flow;
+    const okFlow = flow.title && !flow.briefAtBoot && flow.map && flow.nodes.join() === '1:open,2:locked,3:locked,4:locked,5:locked' && flow.lockedHint && flow.brief && flow.chips.join() === '1-1,1-2' && flow.backMap && flow.backTitle;
+    if (!okFlow) problems.push(`主選單→地圖→簡報流程異常 ${JSON.stringify(flow)}`);
     const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
     await page.click('[data-stage="1-1"]'); await page.click('#menu-start'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
     const brief = await page.evaluate(() => !document.querySelector('#overlay').hidden);

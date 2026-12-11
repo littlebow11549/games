@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 123255959,
-  "bytesRuntime": 8458328
+  "bytesSource": 132071599,
+  "bytesRuntime": 9104485
  },
  "items": [
   {
@@ -2251,6 +2251,136 @@
    ],
    "bytesSource": 940,
    "bytesRuntime": 755,
+   "status": "現役"
+  },
+  {
+   "id": "ui_ar044_primary-button",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ar044/primary-button.png",
+   "source": "assets/source/pic/ui/endless_war_ar044_manga/primary-button.png",
+   "px": [
+    862,
+    125
+   ],
+   "bytesSource": 2343,
+   "bytesRuntime": 2204,
+   "status": "現役"
+  },
+  {
+   "id": "ui_ar044_secondary-button",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/ar044/secondary-button.png",
+   "source": "assets/source/pic/ui/endless_war_ar044_manga/secondary-button.png",
+   "px": [
+    405,
+    124
+   ],
+   "bytesSource": 1469,
+   "bytesRuntime": 1275,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_locked",
+   "kind": "bg",
+   "runtime": "assets/runtime/ui/worldmap/worldmap_locked.webp",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_locked.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 4339967,
+   "bytesRuntime": 279912,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_unlocked",
+   "kind": "bg",
+   "runtime": "assets/runtime/ui/worldmap/worldmap_unlocked.webp",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_unlocked.png",
+   "px": [
+    780,
+    1387
+   ],
+   "bytesSource": 4394685,
+   "bytesRuntime": 286118,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_city",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_city.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_city.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 12798,
+   "bytesRuntime": 12717,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_deepsea",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_deepsea.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_deepsea.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 12889,
+   "bytesRuntime": 12810,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_storm",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_storm.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_storm.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 11858,
+   "bytesRuntime": 11783,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_earth",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_earth.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_earth.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 13320,
+   "bytesRuntime": 13227,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_kunlun",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_kunlun.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_kunlun.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 13128,
+   "bytesRuntime": 13023,
+   "status": "現役"
+  },
+  {
+   "id": "ui_worldmap_node_mirror",
+   "kind": "ui",
+   "runtime": "assets/runtime/ui/worldmap/node_mirror.png",
+   "source": "assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_node_mirror.png",
+   "px": [
+    88,
+    88
+   ],
+   "bytesSource": 13183,
+   "bytesRuntime": 13088,
    "status": "現役"
   },
   {

@@ -12,7 +12,10 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   const shot = async (n) => { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${n}.png` }); };
   const ev = (f) => p.evaluate(f);
   await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => document.documentElement.dataset.ready === '1'); await p.waitForTimeout(800);
-  await shot('01_title'); await p.click('#menu-gear'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
+  // 主選單（OP 背景）→ 設定 → 開始遊戲 → 世界地圖 → 第 1 區作戰簡報
+  await shot('00_main_menu'); await p.click('#title-settings'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
+  await p.click('#title-start'); await shot('00b_worldmap'); await p.click('#worldmap .wm-node[data-zone="2"]', { force: true }); await shot('00c_worldmap_locked_hint');
+  await p.click('#worldmap .wm-node[data-zone="1"]'); await shot('01_title');
   await ev(() => __dev.story('1-1')); await p.waitForSelector('#story'); await shot('03_story'); await p.click('#story .st-skip').catch(() => {});
   await ev(() => { const el = document.querySelector('#loading'); const [a, l] = el.querySelectorAll('img'); a.src = 'assets/runtime/bg/bg_loading.webp'; l.src = 'assets/runtime/ui/ui_logo_title.webp'; document.querySelector('#ld-title').textContent = '進入末世都市'; el.querySelector('.ld-bar i').style.width = '60%'; document.querySelector('#ld-pct').textContent = '60%'; el.hidden = false; });
   await shot('04_loading'); await ev(() => { document.querySelector('#loading').hidden = true; });
@@ -23,6 +26,8 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   await ev(() => __game.stage.complete()); await shot('10_victory'); await ev(() => __game.toMenu());
   await ev(() => __dev.start('1-1')); await ev(() => __game.stage.onWipe()); await shot('11_defeat'); await ev(() => __game.toMenu());
   await p.setViewportSize({ width: 844, height: 390 }); await ev(() => __dev.start('1-1')); await ev(() => __dev.skipDialog()); await shot('12_combat_landscape');
-  await ev(() => __game.toMenu()); await ev(() => __dev.kaiju(1)); await p.waitForTimeout(2500); await shot('13_kaiju_clash'); await p.waitForTimeout(5500); await shot('14_kaiju_after');
+  await p.click('#btn-help'); await shot('12e_pause_landscape'); await ev(() => __game.hud.closeOverlay()); await ev(() => __game.stage.complete()); await shot('12f_victory_landscape');
+  await ev(() => __game.toMenu()); await shot('12b_brief_landscape'); await p.click('#menu-back'); await shot('12c_worldmap_landscape'); await p.click('#wm-back'); await shot('12d_main_menu_landscape');
+  await ev(() => __dev.kaiju(1)); await p.waitForTimeout(2500); await shot('13_kaiju_clash'); await p.waitForTimeout(5500); await shot('14_kaiju_after');
   console.log(JSON.stringify({ out: OUT, errors: errs })); await b.close(); srv.close();
 })().catch((e) => { console.error(e); process.exit(1); });

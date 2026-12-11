@@ -49,7 +49,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes pop { 0% { transform: translate(-50%, -50%) rotate(-8deg) scale(.5); } 20% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.15); } 100% { transform: translate(-50%, -60%) rotate(-8deg) scale(1); opacity: 0; } }
 .reduce-motion .ono, body.reduce .ono { animation: none; }
 
-#joy-zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 48%; touch-action: none; }
+#joy-zone { position: absolute; left: 0; bottom: 0; width: 50%; height: 55%; touch-action: none; }
+/* 橫式：螢幕矮，搖桿區改成左半邊扣掉頂部 HUD，拇指放高一點也能操作 */
+@media (orientation: landscape) { #joy-zone { width: 45%; height: calc(100% - 96px - var(--safe-t, 0px)); } }
 #joy-base { display: block; position: fixed; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 3px solid #ffffffe6; background: radial-gradient(circle, #ffffff40 0 34%, #ffffff1c 35%); box-shadow: 0 0 0 2px #000a, inset 0 0 0 2px #0008, 0 4px 14px #000a; }
 #joy-base.rest { opacity: .85; }
 #joy-knob { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: #fffffff0; border: 3px solid #1a1207; box-shadow: 0 2px 6px #000a; transform: translate(-50%, -50%); }
@@ -82,7 +84,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ov-card h2 { margin: 0 0 8px; color: #E88826; }
 #ov-extra { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
 .ov-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
-.ov-actions button { min-height: 44px; min-width: 96px; background: #E88826; color: #111; border: 0; border-radius: 6px; font-weight: 700; }
+.ov-actions button:not(.jade-btn) { min-height: 44px; min-width: 96px; background: #E88826; color: #111; border: 0; border-radius: 6px; font-weight: 700; }
 .card { min-height: 64px; text-align: left; background: #2b3039; border: 2px solid #5b6270; border-radius: 8px; padding: 8px 12px; display: grid; gap: 2px; }
 .card small { opacity: .75; font-size: 13px; } .card span { font-size: 13px; opacity: .9; }
 #rotate { position: fixed; inset: 0; z-index: 60; background: var(--ink); display: none; place-items: center; font-size: 20px; }
@@ -137,7 +139,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pm-hp i { width: 100%; background: var(--ui-hp-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }
 #meter { width: 184px; height: 26px; border: 0; border-radius: 0; background: var(--ui-meter-frame) center / 100% 100% no-repeat; overflow: visible; }
 #meter i { inset: 5px 7px; width: auto; background: var(--ui-meter-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
-#meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
+#meter b { padding-left: 18px; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
 .opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
 .opt input[type=checkbox] { flex: 0 0 70px; }
@@ -188,12 +190,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .mp img { grid-row: 1 / 3; width: 42px; height: 42px; object-fit: cover; }
 .mp b { font-size: 15px; color: #fff; align-self: end; }
 .mp small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #9aa7b3; align-self: start; }
-#menu-start { margin-top: 10px; min-height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; border: 0; color: #1a1207; font-size: 22px; font-weight: 900; letter-spacing: 6px; background: linear-gradient(90deg, #F4D486, #E8A84A); clip-path: polygon(0 0, 100% 0, 100% 72%, calc(100% - 16px) 100%, 0 100%); }
-#menu-start i::before { content: '⟶'; font-style: normal; font-size: 26px; font-weight: 400; }
-#menu-start:active { filter: brightness(.9); }
-#menu-start.soon { color: #cfc6b4; background: linear-gradient(90deg, #4a4438, #3a352c); cursor: default; }
-#menu-start.soon::after { display: none; }
-#menu-start.soon i { display: none; }
 /* 進關載入（依使用者合格參考圖） */
 #loading { position: fixed; inset: 0; z-index: 55; background: var(--ink); }
 #loading img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -220,13 +216,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 /* 標題：氣氛火星與開始按鈕的待機掃光（由左到右） */
 #menu .embers { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-#menu-start { position: relative; overflow: hidden; }
-#menu-start::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 34%; background: linear-gradient(100deg, #fff0, #fffc 50%, #fff0); transform: skewX(-20deg); animation: start-sweep 2.6s ease-in-out infinite; pointer-events: none; }
-#menu-start i { animation: start-nudge 2.6s ease-in-out infinite; }
-@keyframes start-sweep { 0% { left: -40%; } 45%, 100% { left: 130%; } }
-@keyframes start-nudge { 0%, 30%, 60%, 100% { transform: none; } 45% { transform: translateX(6px); } }
-@media (prefers-reduced-motion: reduce) { #menu-start::after, #menu-start i { animation: none; } #menu-start::after { display: none; } }
-#menu.still #menu-start::after { display: none; } #menu.still #menu-start i { animation: none; }
 /* 暫停鍵：沿用行動鈕銅框，中央雙直條 */
 #btn-help { width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-action) center / 100% 100% no-repeat; font-size: 0; }
 #btn-help::before, #btn-help::after { content: ''; position: absolute; top: 34%; width: 6px; height: 32%; background: #FFF1D6; border-radius: 1px; box-shadow: 0 0 0 1.5px #1a1207; }
@@ -270,7 +259,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #ov-body { font-size: 14px; line-height: 1.5; margin: 0 0 8px; }
 .ov-actions:empty { display: none; }
 .ov-actions { flex-wrap: wrap; }
-.ov-actions button.danger { background: #B3261E; color: #fff; }
+.ov-actions button.danger:not(.jade-btn) { background: #B3261E; color: #fff; }
 #grey-tag { position: absolute; left: 8px; bottom: calc(6px + var(--safe-b)); padding: 1px 8px; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 1px; color: #fff; background: #3a404acc; border: 1px solid #ffffff55; border-radius: 4px; pointer-events: none; }
 /* 評測模式：頂部中央的 DEBUG 膠囊佔 18px，右側 HUD 整體下移避免蓋字 */
 /* 各關主視覺圖層（AR-050）：在選單背景色之上、內容之下；左右滑動換關 */
@@ -281,8 +270,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #menu .brief { position: relative; }
 
 /* 多鈕彈窗：第一顆是主要（橘底），其餘是次要（暗底描邊）；危險確認維持紅底 */
-.ov-actions button:not(:first-child):not(.danger) { background: #2b3039; color: #ecebe6; border: 2px solid #8a929e; }
-.set-row.diff.lang button { min-width: 0; padding: 0 10px; }
+.ov-actions button:not(:first-child):not(.danger):not(.jade-btn) { background: #2b3039; color: #ecebe6; border: 2px solid #8a929e; }
+.set-row.diff.lang button { min-width: 0; }
 
 
 /* AR-040 review: full-bleed speaker portraits and an unframed subtitle area. */
@@ -385,7 +374,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .ov-card::before { content: ''; position: absolute; left: 50%; top: calc(var(--crest-t) - 1px); width: var(--crest-w); height: var(--crest-h); transform: translateX(-50%); background: var(--ov-crest) center / 100% 100% no-repeat; pointer-events: none; }
 /* 標題名牌：dialog_nameplate（切線 30/18/30/18） */
 .ov-card h2 { display: table; max-width: 100%; margin: 0 auto 12px; padding: 7px 24px; min-height: 41px; font-size: 19px; line-height: 1.4; letter-spacing: 2px; color: #F2C14E; border: 1px solid transparent; border-image: url(../assets/runtime/ui/v2/dialog_nameplate.png) 18 30 fill / 9px 15px / 0 stretch; text-shadow: 0 1px 2px #000; overflow-wrap: anywhere; }
-#overlay[data-kind="lose"] .ov-card h2 { color: #ffb2a6; }
+#overlay[data-kind="lose"] .ov-card h2 { color: #D9CDB4; }
 .ov-close { top: 10px; right: 10px; }
 .ov-card:has(.ov-close) h2 { max-width: calc(100% - 64px); }
 .end-stats { background: #0b1412b3; border: 1px solid #c9a24a55; }
@@ -442,3 +431,93 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 /* 首領血條：hud_boss_meter_frame（切線 23/13/23/13）＋ fill 依 --p 裁切 */
 .bb-bar { position: relative; height: 23px; background: none; border: 1px solid transparent; border-radius: 0; box-shadow: none; border-image: url(../assets/runtime/ui/v2/hud_boss_meter_frame.png) 13 23 fill / 6.5px 11.5px / 0 stretch; overflow: visible; }
 .bb-bar i { position: absolute; inset: 3px 4px; width: auto; height: auto; background: url(../assets/runtime/ui/v2/hud_boss_meter_fill.png) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }
+
+/* ── 主選單（開機第一個畫面）：OP 背景、標誌、AR-044 淺玉箭頭主／次按鈕 ── */
+#title { position: fixed; inset: 0; z-index: 21; background: var(--ink); overflow: hidden; isolation: isolate; }
+#title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#title .op { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+#title .op-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: op-kb 6.4s linear both; will-change: transform; }
+#title .op-img.alt { animation-name: op-kb-alt; }
+#title .op-video, #title .op.still .op-img { animation: none; transform: none; }
+#title .op.paused .op-img { animation-play-state: paused; }
+@keyframes op-kb { from { transform: scale(1.04) translate(-1.2%, 0.6%); } to { transform: scale(1.16) translate(1.2%, -0.8%); } }
+@keyframes op-kb-alt { from { transform: scale(1.16) translate(1%, -0.6%); } to { transform: scale(1.04) translate(-1%, 0.8%); } }
+#title::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(#0a101699, #0a101600 24%, #0a101600 52%, #0a1016d9 80%, #0a1016f5); }
+#title .logo { position: absolute; z-index: 1; top: calc(var(--safe-t) + 7vh); left: 50%; transform: translateX(-50%); width: min(300px, 74%, 46vh); height: auto; filter: drop-shadow(0 6px 14px #000d); pointer-events: none; }
+.title-actions { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: calc(var(--safe-b) + max(36px, 7vh)); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.jade-btn { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 12% 4px 8%; border: 0; background: center / 100% 100% no-repeat; font-weight: 900; line-height: 1.1; text-align: center; filter: drop-shadow(0 4px 8px #000a); transition: transform .08s, filter .08s; }
+.jade-btn span { display: block; max-width: 100%; overflow-wrap: anywhere; }
+.jade-btn.primary { width: min(340px, 100%); aspect-ratio: 862 / 125; background-image: var(--ui-jade-primary); color: #10322b; font-size: clamp(18px, 5.4vw, 22px); letter-spacing: 4px; }
+.jade-btn.secondary { width: min(190px, 60%); aspect-ratio: 405 / 124; background-image: var(--ui-jade-secondary); color: #EEF3E2; font-size: 17px; letter-spacing: 3px; text-shadow: 0 1px 0 #0a1a16; }
+.jade-btn:active { transform: translateY(2px) scale(.985); filter: drop-shadow(0 2px 4px #000a) brightness(.9); }
+.jade-btn:focus-visible { outline: 2px solid #BA995B; outline-offset: 3px; }
+:lang(en) .jade-btn, :lang(ja) .jade-btn { letter-spacing: 1px; }
+
+/* 返回鈕（主選單／世界地圖／作戰簡報共用）：沿用 ui_common_back 銅框 */
+.nav-back { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-back) center / 40px 40px no-repeat; font-size: 0; filter: drop-shadow(0 2px 6px #000a); flex: none; }
+.nav-back:active { transform: scale(.94); }
+#menu-back { position: absolute; z-index: 2; top: calc(var(--safe-t) + 14px); left: 14px; }
+#menu .logo { left: 68px; }
+.gear::before { content: '⚙'; font-size: 22px; }
+
+/* ── 世界地圖（AR-040）：底圖 9:16 鋪滿直式欄；欄比地圖矮時可上下捲動 ── */
+#worldmap { position: fixed; inset: 0; z-index: 21; background: #0a1016; overflow: hidden; isolation: isolate; }
+#worldmap .wm-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; container-type: size; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; }
+#worldmap .wm-scroll::-webkit-scrollbar { display: none; }
+#worldmap .wm-stage { --w: max(100cqw, calc(100cqh * 9 / 16)); position: relative; width: var(--w); aspect-ratio: 9 / 16; margin-left: calc((100cqw - var(--w)) / 2); }
+#worldmap .wm-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#worldmap .wm-nodes { position: absolute; inset: 0; }
+.wm-node { position: absolute; display: flex; flex-direction: column; align-items: center; min-width: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -44px); color: #F3EAD2; }
+.wm-pin { position: relative; width: 44px; height: 44px; display: block; }
+.wm-pin img { width: 44px; height: 44px; display: block; filter: drop-shadow(0 3px 4px #000c); }
+.wm-node.open .wm-pin::before { content: ''; position: absolute; left: 50%; bottom: -3px; width: 34px; height: 12px; margin-left: -17px; border-radius: 50%; border: 2px solid #E6D29A; box-shadow: 0 0 10px #E6D29Acc; animation: wm-ping 1.8s ease-out infinite; pointer-events: none; }
+@keyframes wm-ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+.wm-label { margin-top: 3px; padding: 3px 10px 4px; max-width: 120px; background: #0b1218e6; border: 1px solid #BA995B; border-radius: 3px; box-shadow: 0 2px 6px #000b; text-align: center; line-height: 1.2; }
+.wm-label b { display: block; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.wm-label small { display: block; font-size: 11px; color: #B7AE9C; letter-spacing: 1px; }
+.wm-node.locked { color: #A4ABB2; }
+.wm-node.locked .wm-pin img { filter: grayscale(.85) brightness(.55) drop-shadow(0 3px 4px #000c); }
+.wm-node.locked .wm-label { border-color: #5d6268; background: #0b1218d0; }
+/* 鎖頭（待美術：目前以 CSS 畫出的青銅鎖，交件後換圖） */
+.wm-lock { position: absolute; left: 50%; top: 50%; width: 16px; height: 12px; margin: -3px 0 0 -8px; background: #BA995B; border: 2px solid #1b140a; border-radius: 3px; box-shadow: 0 1px 3px #000c; }
+.wm-lock::before { content: ''; position: absolute; left: 1px; bottom: 100%; width: 10px; height: 8px; border: 2px solid #1b140a; border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: inset 0 0 0 2px #BA995B; }
+.wm-lock::after { content: ''; position: absolute; left: 50%; top: 3px; width: 2px; height: 4px; margin-left: -1px; background: #1b140a; }
+.wm-node.nope { animation: wm-nope .3s ease-in-out; }
+@keyframes wm-nope { 25% { transform: translate(calc(-50% - 4px), -44px); } 75% { transform: translate(calc(-50% + 4px), -44px); } }
+.wm-head { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(var(--safe-t) + 10px) 12px 18px; background: linear-gradient(#0a1016f0 55%, #0a101600); pointer-events: none; }
+.wm-head > * { pointer-events: auto; }
+.wm-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #F3EAD2; text-shadow: 0 2px 6px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wm-gear { position: static; flex: none; }
+.wm-foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 18px 16px calc(var(--safe-b) + 12px); background: linear-gradient(#0a101600, #0a1016f0 50%); font-size: 13px; letter-spacing: 2px; color: #c9d2dc; pointer-events: none; }
+.wm-foot b { font: 700 15px ui-monospace, Menlo, monospace; color: #F2C14E; letter-spacing: 1px; }
+.wm-hint { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--safe-b) + 54px); max-width: calc(100% - 32px); transform: translateX(-50%); padding: 8px 16px; background: #0b1218f2; border: 1px solid #BA995B; border-radius: 4px; font-size: 14px; text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.wm-hint.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #title .op-img { animation: none; transform: none; } .wm-node.open .wm-pin::before, .wm-node.nope { animation: none; } .wm-hint { transition: none; } }
+@media (min-aspect-ratio: 3/4) {
+  #title, #worldmap { left: 50%; right: auto; width: min(100vw, max(390px, 56.25vh)); transform: translateX(-50%); box-shadow: 0 0 0 100vmax #06090d; }
+}
+
+/* 主次按鈕統一 AR-044 淺玉箭頭（彈窗、暫停、結算、作戰簡報的開始行動） */
+.ov-actions { align-items: center; }
+.ov-actions .jade-btn.primary { width: min(300px, 100%); flex: 0 0 auto; }
+.ov-actions .jade-btn.secondary { width: min(170px, calc(50% - 5px)); flex: 0 0 auto; font-size: 16px; }
+.ov-actions .jade-btn.primary + .jade-btn.secondary:last-child { width: min(190px, 70%); }
+#menu-start.jade-btn { width: 100%; max-width: 420px; align-self: center; margin-top: 10px; font-size: clamp(19px, 5.6vw, 24px); letter-spacing: 6px; }
+:lang(en) #menu-start.jade-btn, :lang(ja) #menu-start.jade-btn { letter-spacing: 2px; }
+/* 分段鈕（語言、難度）：兩端青銅端飾約 15px，左右內距留端飾寬＋6px 以上；英日字較長時縮字級 */
+.set-row.diff button { padding: 0 21px; min-width: 0; white-space: nowrap; }
+.set-row.diff.lang button { padding: 0 22px; font-size: 13px; }
+/* 目標框：中文不在詞中斷行，優先在標點處換行 */
+#obj-text { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; line-break: strict; }
+/* 轉向提示：套對話主框＋手機圖示 */
+#rotate > div { position: relative; max-width: min(340px, calc(100% - 32px)); padding: 78px 24px 24px; text-align: center; font-size: 17px; line-height: 1.5; color: #F3EAD2; border: 1px solid transparent; border-image: url(../assets/runtime/ui/v2/dialog_panel_resize.png) 77 61 60 61 fill / 38.5px 30.5px 30px 30.5px / 0 round; }
+#rotate > div::before { content: ''; position: absolute; left: 50%; top: 24px; width: 24px; height: 40px; margin-left: -12px; border: 3px solid #BA995B; border-radius: 5px; box-shadow: inset 0 -5px 0 -2px #BA995B; animation: rot-hint 2.2s ease-in-out infinite; }
+@keyframes rot-hint { 0%, 20% { transform: rotate(-90deg); } 55%, 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { #rotate > div::before { animation: none; } }
+/* 作戰簡報：矮視窗時內容往下延伸可捲動（不再從底部往上溢出蓋住返回／設定鈕） */
+#menu { justify-content: flex-start; }
+#menu .brief { margin-top: auto; }
+#menu > #menu-back, #menu > #menu-gear { z-index: 3; }
+/* 世界地圖：區名框限寬避免貼邊；提示放在標題列下方，不蓋第 1 區 */
+.wm-label { max-width: 104px; }
+.wm-hint { top: calc(var(--safe-t) + 66px); bottom: auto; }

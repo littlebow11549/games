@@ -65,7 +65,7 @@ export class Hud {
     $(o, '#ov-title').textContent = title; $(o, '#ov-body').textContent = body;
     const ex = $(o, '#ov-extra'); ex.innerHTML = ''; if (typeof html === 'string') ex.innerHTML = html; else ex.appendChild(html);
     const box = $(o, '.ov-actions'); box.innerHTML = '';
-    for (const [label, fn] of actions) { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', () => { this.closeOverlay(); fn(); }); box.appendChild(b); }
+    for (const [label, fn] of actions) { const b = document.createElement('button'); b.type = 'button'; b.className = `jade-btn ${box.childElementCount ? 'secondary' : 'primary'}`; b.innerHTML = '<span></span>'; b.firstChild.textContent = label; b.addEventListener('click', () => { this.closeOverlay(); fn(); }); box.appendChild(b); }
     this.g.paused = true;
   }
   closeOverlay() { this.el.overlay.hidden = true; this.el.overlay.querySelectorAll('.ov-close').forEach((e) => e.remove()); $(this.el.overlay, '#ov-extra').innerHTML = ''; this.g.paused = false; this.g.briefingOn = false; this.g.blessingOpen = false; }

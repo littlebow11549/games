@@ -36,7 +36,7 @@ export class CameraRig {
     return halfW / (Math.tan(THREE.MathUtils.degToRad(this.p.fov / 2)) * this.aspect);
   }
 
-  setBoss(on) { this.boss = on; }
+  setBoss(on, foe = null) { this.boss = on; this.bossFoe = on ? foe : null; }
 
   get focusZ() { return this.p.focusZ; }
 
@@ -56,14 +56,22 @@ export class CameraRig {
   update(dt, target, vel, trauma, time) {
     const k = 1 - Math.exp(-CAM.follow * dt);
     const lx = target.x + vel.x * CAM.lookAhead * 0.16;
-    // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
-    const lz = target.z + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? this.p.bossBias ?? 0 : 0);
+    // 首領房（直式）：首領在主角前方（畫面上方）時焦點往首領側偏，偏移量隨距離增加、上限 bossBias，
+    // 主角保持在畫面高度 50～55%，不會掉進右下技能鈕群；首領在主角後方時不偏。
+    const lz = target.z + vel.z * CAM.lookAhead * 0.16 - this.bossOffset(target);
     this.focus.x += (lx - this.focus.x) * k;
     this.focus.z += (lz - this.focus.z) * k;
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));
     const s = trauma * trauma;
     const sx = s * 0.5 * noise(time * 31, 1), sz = s * 0.5 * noise(time * 31, 2);
     this._apply(sx, sz, s * 0.06 * noise(time * 31, 3));
+  }
+
+  bossOffset(target) {
+    if (!this.boss || !this.portrait) return 0;
+    const max = this.p.bossBias ?? 0, f = this.bossFoe;
+    if (!f || f.dead) return max;
+    return Math.min(max, Math.max(0, (target.z - f.z) * (this.p.bossBiasPerM ?? 0)));
   }
 
   _apply(sx, sz, roll = 0) {

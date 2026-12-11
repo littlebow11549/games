@@ -54,7 +54,8 @@ export class Foe {
     const frame = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ map: barTex('foe_hpbar_frame'), transparent: true, depthTest: false }));
     this.fill.renderOrder = 10; frame.renderOrder = 11; frame.position.z = 0.001;
     this.bar.add(this.fill, frame);
-    this.bar.scale.set(Math.max(1, def.radius * 2.2), 1, 1);
+    // 等比縮放（只拉寬會把 8:1 的框壓成一條線）：直式 390 寬約 64×8 px 起跳，大型敵人上限 3 倍
+    const bw = Math.min(3, Math.max(2, def.radius * 2.6)); this.bar.scale.set(bw, bw, 1);
     this.bar.position.y = def.height + 0.3;
     this.mesh.add(this.bar);
     g.scene.add(this.mesh);

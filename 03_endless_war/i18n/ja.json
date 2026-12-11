@@ -199,5 +199,16 @@
  "menu.desc.4-2": "獣核の輸送管を断ち、狍鴞の真実を暴け。",
  "menu.desc.5-1": "燭龍が目を開け閉じるたび、昼夜とともに地形が変わる。",
  "menu.desc.5-2": "天地の狭間で最終決戦。燭龍を打ち倒せ。",
- "menu.soon": "近日公開"
+ "menu.soon": "近日公開",
+ "title.start": "ゲームスタート",
+ "map.title": "ワールドマップ",
+ "map.open": "開放エリア",
+ "map.lockedHint": "このエリアはまだ解放されていません",
+ "nav.toTitle": "タイトルへ戻る",
+ "nav.toMap": "ワールドマップへ戻る",
+ "menu.area.2": "沈没港区",
+ "menu.area.3": "雷暴浮遊都市",
+ "menu.area.4": "荒野鉱山",
+ "menu.area.5": "崑崙コア",
+ "menu.area.6": "鏡淵"
 }

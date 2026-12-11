@@ -4,7 +4,9 @@ export const CAM = {
   follow: 9,
   lookAhead: 1.3,
   landscape: { fov: 40, pitch: 52, dist: 14.5, distBoss: 17.5, focusZ: -1.0 },
-  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2, bossBias: 8 },
+  // 直式首領房：bossBias 是焦點往首領側偏的上限（世界 m）。1.8 m 讓主角落在畫面高度約 50～55%，
+  // 主角與預警尾端留在右下技能鈕群（底部約 210 px）以上；首領在主角後方時不偏。
+  portrait: { fov: 55, pitch: 56, width: 11.5, widthBoss: 15.5, focusZ: 2.2, bossBias: 1.8, bossBiasPerM: 0.15 },
 };
 
 export const WORLD = { corridorW: 3, doorW: 3.2, corridorOut: 2.5, wallH: 1.3, wallT: 0.5 };
