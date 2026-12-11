@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 128837428,
-  "bytesRuntime": 8913846
+  "bytesSource": 123255959,
+  "bytesRuntime": 8458328
  },
  "items": [
   {
@@ -1250,33 +1250,33 @@
    ],
    "bytesSource": 2371738,
    "bytesRuntime": 128586,
-   "status": "對話審稿"
+   "status": "現役"
   },
   {
    "id": "cg_cg04",
    "kind": "bg",
    "runtime": "assets/runtime/cg/cg04.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends_v2.png",
+   "source": "assets/source/pic/cinematics/endless_war_cg04_yueli-descends.png",
    "px": [
     780,
     1386
    ],
-   "bytesSource": 2424011,
-   "bytesRuntime": 145046,
-   "status": "對話審稿"
+   "bytesSource": 2626400,
+   "bytesRuntime": 152660,
+   "status": "現役"
   },
   {
    "id": "cg_cg05",
    "kind": "bg",
    "runtime": "assets/runtime/cg/cg05.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet_v2.png",
+   "source": "assets/source/pic/cinematics/endless_war_cg05_the-bet.png",
    "px": [
     780,
     1386
    ],
-   "bytesSource": 2361818,
-   "bytesRuntime": 143890,
-   "status": "對話審稿"
+   "bytesSource": 2688771,
+   "bytesRuntime": 165794,
+   "status": "現役"
   },
   {
    "id": "cg_cg06",
@@ -1289,33 +1289,7 @@
    ],
    "bytesSource": 2044605,
    "bytesRuntime": 82466,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg07",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg07.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg07_hailan-ambush.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 3047360,
-   "bytesRuntime": 252148,
-   "status": "對話審稿"
-  },
-  {
-   "id": "cg_cg08",
-   "kind": "bg",
-   "runtime": "assets/runtime/cg/cg08.webp",
-   "source": "assets/source/pic/cinematics/endless_war_cg08_village-memory.png",
-   "px": [
-    780,
-    1386
-   ],
-   "bytesSource": 3063451,
-   "bytesRuntime": 232888,
-   "status": "對話審稿"
+   "status": "現役"
   },
   {
    "id": "bg_loading",

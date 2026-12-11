@@ -42,14 +42,8 @@ for st in '1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split():  # AR-050 選關主視�
     items.append((f'keyart_{st}', 'bg', f'keyart/endless_war_keyart_{st}.png', f'bg/keyart_{st}.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
 items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
-# 半身對話審稿用原圖；正式戰鬥觸發另由 STORY_FLOW／關卡事件管理。
-for cg, source in [
-    ('cg03', 'zhuyan-rises_v2'), ('cg04', 'yueli-descends_v2'),
-    ('cg05', 'the-bet_v2'), ('cg06', 'save-me_v2'),
-    ('cg07', 'hailan-ambush'), ('cg08', 'village-memory'),
-]:
-    items.append((f'cg_{cg}', 'bg', f'cinematics/endless_war_{cg}_{source}.png',
-                  f'cg/{cg}.webp', 780, {'q': 74, 'status': '對話審稿'}))
+for c, f in (('cg03', 'cg03_zhuyan-rises_v2'), ('cg04', 'cg04_yueli-descends'), ('cg05', 'cg05_the-bet'), ('cg06', 'cg06_save-me_v2')):  # 1-2 首領戰劇情（總監 12-11 通過）
+    items.append((f'cg_{c}', 'bg', f'cinematics/endless_war_{f}.png', f'cg/{c}.webp', 780, {'q': 74}))
 items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))
 items.append(('bg_kaiju', 'bg', 'concept/endless_war_kaiju01_city.png', 'bg/bg_kaiju.webp', 1440, {'q': 66}))
 # 石破的對話立繪（AR-042）未交：頭像先從設定圖第一格表情裁切，立繪交件後改回 AVATAR_BOX
@@ -116,7 +110,7 @@ for (iid, kind, src, dst, size, *rest) in items:
     else: im.save(dp, optimize=True)
     b0, b1 = os.path.getsize(sp), os.path.getsize(dp); tb += b0; ta += b1
     cat.append({'id': iid, 'kind': kind, 'runtime': 'assets/runtime/' + dst, 'source': 'assets/source/pic/' + src, 'px': list(im.size), 'bytesSource': b0, 'bytesRuntime': b1,
-                'status': '待重畫（現版暫用）' if iid in PENDING else o.get('status', '現役')})
+                'status': '待重畫（現版暫用）' if iid in PENDING else '現役'})
 out = {'version': 1, 'note': '素材用途 ID 對照：runtime 路徑固定，GPT 重畫後以同名放進 assets/source/pic 並重跑 tools/art/build-runtime.py。',
        'pending': sorted(PENDING), 'totals': {'bytesSource': tb, 'bytesRuntime': ta}, 'items': cat}
 json.dump(out, open(os.path.join(ROOT, 'data/art-catalog.json'), 'w'), ensure_ascii=False, indent=1)
