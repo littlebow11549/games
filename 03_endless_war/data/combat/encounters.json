@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "noteZh": "遭遇預算。levels 的 fight.tier（1～5）＝房間強度；每一波的威脅值總和、同時上場數必須在下表內（測試會檢查 levels）。",
+ "threatRule": "威脅值＝enemies.json 的 threat 加總；enemy03 以 6 隻一群計 2",
+ "intensity": {
+  "1": {
+   "waveBudget": 5,
+   "waves": [
+    1,
+    2
+   ],
+   "maxConcurrent": 5,
+   "maxSwarm": 6,
+   "heavyMax": 0,
+   "eliteMax": 0,
+   "useZh": "教學、喘息"
+  },
+  "2": {
+   "waveBudget": 10,
+   "waves": [
+    1,
+    3
+   ],
+   "maxConcurrent": 8,
+   "maxSwarm": 12,
+   "heavyMax": 1,
+   "eliteMax": 0,
+   "useZh": "一般戰"
+  },
+  "3": {
+   "waveBudget": 14,
+   "waves": [
+    2,
+    3
+   ],
+   "maxConcurrent": 10,
+   "maxSwarm": 12,
+   "heavyMax": 2,
+   "eliteMax": 1,
+   "useZh": "主力戰、機關戰"
+  },
+  "4": {
+   "waveBudget": 22,
+   "waves": [
+    2,
+    3
+   ],
+   "maxConcurrent": 12,
+   "maxSwarm": 12,
+   "heavyMax": 3,
+   "eliteMax": 2,
+   "useZh": "高壓戰、菁英房"
+  },
+  "5": {
+   "waveBudget": 24,
+   "waves": [
+    2,
+    4
+   ],
+   "maxConcurrent": 14,
+   "maxSwarm": 12,
+   "heavyMax": 3,
+   "eliteMax": 2,
+   "useZh": "高潮、首領房的小怪"
+  }
+ },
+ "waveRules": {
+  "nextWaveWhenThreatLeftBelow": 0.35,
+  "nextWaveMaxSec": 12,
+  "spawnTelegraphSec": 0.45,
+  "spawnPalette": "spawn",
+  "minSpawnDistFromHero": 6,
+  "bossRoomMaxAdds": 6,
+  "noteZh": "上一波剩下的威脅值低於 35%，或過了 12 秒，就出下一波；出生點離操作中的隊員至少 6 m"
+ },
+ "globalCaps": {
+  "maxConcurrentNonSwarm": 14,
+  "maxSwarmUnits": 24,
+  "maxTelegraphs": 12,
+  "maxProjectiles": 40
+ },
+ "drawCalls": {
+  "total": 200,
+  "reserved": {
+   "scene": 90,
+   "heroes": 6,
+   "telegraphs": 12,
+   "projectiles": 6,
+   "fx": 30
+  },
+  "enemies": 56,
+  "noteZh": "戰鬥最壞畫面 draw calls ≤ 200（PLAN 第五節）。場景 90 是對 ⑤／⑫ 的假設；每隻敵人的 drawCalls 含陰影；enemy03 用實例化，全部群體共 2。首領 6。困難多 2 隻同時上場也要在 56 以內"
+ },
+ "bossDrawCalls": 6,
+ "zoneScale": {
+  "hp": {
+   "1": 1.0,
+   "2": 1.3,
+   "3": 1.6,
+   "4": 1.9,
+   "5": 2.2,
+   "6": 2.4
+  },
+  "dmg": {
+   "1": 1.0,
+   "2": 1.25,
+   "3": 1.5,
+   "4": 1.75,
+   "5": 2.0,
+   "6": 2.3
+  }
+ },
+ "stagePools": {
+  "1-1": [
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy06"
+  ],
+  "1-2": [
+   "elite08",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07"
+  ],
+  "2-1": [
+   "elite01",
+   "elite02",
+   "elite05",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09"
+  ],
+  "2-2": [
+   "elite03",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08"
+  ],
+  "3-1": [
+   "elite02",
+   "elite03",
+   "elite06",
+   "elite08",
+   "enemy01",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09"
+  ],
+  "3-2": [
+   "elite01",
+   "elite08",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08"
+  ],
+  "4-1": [
+   "elite04",
+   "elite05",
+   "elite06",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09"
+  ],
+  "4-2": [
+   "elite01",
+   "elite06",
+   "elite07",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09",
+   "enemy10"
+  ],
+  "5-1": [
+   "elite03",
+   "elite05",
+   "elite07",
+   "elite08",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09",
+   "enemy10"
+  ],
+  "5-2": [
+   "enemy02",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09",
+   "enemy10"
+  ],
+  "6-1": [
+   "elite01",
+   "elite02",
+   "elite03",
+   "elite04",
+   "elite05",
+   "elite06",
+   "elite07",
+   "elite08",
+   "enemy01",
+   "enemy02",
+   "enemy03",
+   "enemy04",
+   "enemy05",
+   "enemy06",
+   "enemy07",
+   "enemy08",
+   "enemy09",
+   "enemy10"
+  ]
+ },
+ "poolRule": "stagePools 已併入 levels 實際用到的 ID（場景部的遭遇為準）；新增池外 ID 時測試只警告不擋",
+ "referenceMix": {
+  "enemy01": 3,
+  "enemy02": 2,
+  "enemy03": 6,
+  "enemy06": 1
+ },
+ "roomContract": {
+  "fight.tier": "1～5",
+  "fight.waves[][].id": "enemy01～10、elite01～08、beast01～06",
+  "fight.waves[][].n": "數量",
+  "bless.pool": "bless01～08",
+  "special": "prop_nestcore 等場景物件見 enemies.objectives"
+ }
+}

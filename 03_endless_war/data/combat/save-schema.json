@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "storageKey": "endless_war.save.v1",
+ "devStorageKey": "endless_war.dev.v1",
+ "migrate": "讀到舊版 version 時逐版補上缺的欄位，不刪未知欄位",
+ "fields": {
+  "version": {
+   "type": "int",
+   "default": 1
+  },
+  "settings": {
+   "difficulty": {
+    "type": "enum",
+    "default": "normal",
+    "values": [
+     "easy",
+     "normal",
+     "hard"
+    ]
+   },
+   "musouMode": {
+    "type": "enum",
+    "default": "onFullMeter",
+    "values": [
+     "off",
+     "onFullMeter",
+     "wholeStage"
+    ]
+   },
+   "lang": {
+    "type": "string",
+    "default": "zh-Hant"
+   },
+   "bgmVolume": {
+    "type": "number",
+    "default": 0.8,
+    "min": 0,
+    "max": 1
+   },
+   "sfxVolume": {
+    "type": "number",
+    "default": 0.9,
+    "min": 0,
+    "max": 1
+   },
+   "muted": {
+    "type": "bool",
+    "default": false
+   },
+   "reduceMotion": {
+    "type": "bool",
+    "default": false
+   },
+   "vibration": {
+    "type": "bool",
+    "default": true
+   },
+   "mashInput": {
+    "type": "enum",
+    "default": "mash",
+    "values": [
+     "mash",
+     "hold"
+    ]
+   }
+  },
+  "progress": {
+   "stagesCleared": {
+    "type": "map",
+    "default": {},
+    "of": "stageRecord"
+   },
+   "currentStage": {
+    "type": "string",
+    "default": "1-1"
+   },
+   "checkpoint": {
+    "type": "object",
+    "default": null,
+    "nullable": true,
+    "shape": {
+     "stage": "string",
+     "room": "string",
+     "blessings": "array",
+     "partyHp": "map",
+     "meter": "number"
+    }
+   },
+   "fragments": {
+    "type": "array",
+    "default": [],
+    "of": "fragmentId"
+   },
+   "flags": {
+    "type": "array",
+    "default": []
+   },
+   "hiddenUnlocked": {
+    "type": "bool",
+    "default": false
+   },
+   "hiddenCleared": {
+    "type": "bool",
+    "default": false
+   },
+   "musouUnlocked": {
+    "type": "bool",
+    "default": false
+   },
+   "endings": {
+    "type": "array",
+    "default": []
+   }
+  },
+  "roster": {
+   "heroes": {
+    "type": "map",
+    "default": {
+     "weiyan": {
+      "level": 1,
+      "xp": 0
+     },
+     "shenting": {
+      "level": 1,
+      "xp": 0
+     },
+     "baizhi": {
+      "level": 1,
+      "xp": 0
+     }
+    },
+    "of": "heroProgress"
+   },
+   "party": {
+    "type": "array",
+    "default": [
+     "weiyan",
+     "shenting",
+     "baizhi"
+    ],
+    "len": 3
+   }
+  },
+  "summons": {
+   "unlocked": {
+    "type": "array",
+    "default": []
+   },
+   "equipped": {
+    "type": "array",
+    "default": []
+   }
+  },
+  "bonds": {
+   "unlocked": {
+    "type": "array",
+    "default": [
+     "bond_weiyan_shenting"
+    ]
+   }
+  },
+  "records": {
+   "normal": {
+    "type": "map",
+    "default": {}
+   },
+   "musou": {
+    "type": "map",
+    "default": {}
+   }
+  },
+  "stats": {
+   "playTimeSec": {
+    "type": "int",
+    "default": 0
+   },
+   "kills": {
+    "type": "int",
+    "default": 0
+   },
+   "deaths": {
+    "type": "int",
+    "default": 0
+   },
+   "awakenings": {
+    "type": "int",
+    "default": 0
+   }
+  },
+  "seen": {
+   "tutorials": {
+    "type": "array",
+    "default": []
+   },
+   "cutscenes": {
+    "type": "array",
+    "default": []
+   }
+  }
+ },
+ "types": {
+  "stageRecord": {
+   "clears": "int",
+   "bestTimeSec": "number",
+   "bestRank": "string",
+   "noHit": "bool",
+   "maxCombo": "int",
+   "kills": "int",
+   "deaths": "int",
+   "firstClearAt": "string"
+  },
+  "heroProgress": {
+   "level": "int",
+   "xp": "int"
+  },
+  "fragmentId": "progression.fragments[].id"
+ }
+}

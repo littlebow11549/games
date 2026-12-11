@@ -1,304 +1,1702 @@
 {
  "version": 1,
- "note": "副本首領（縮小版）beast01～06。使用者 2026-12-10：「可以適度降低，盡量能符合關卡裝得下」。模型與巨獸決戰共用（AR-039），副本內縮到 dungeonHeight。預警大小以公尺計，任何預警的橫向寬度都不超過直式首領鏡頭 15.5 m；hp 是該關的絕對值（不再乘 zoneScale），只乘難度倍率。",
+ "note": "副本首領（縮小版）beast01～06。使用者 2026-12-10：「可以適度降低，盡量能符合關卡裝得下」。模型與巨獸決戰共用（AR-039），副本內縮到 dungeonHeight。預警大小以公尺計，任何預警的橫向寬度都不超過直式首領鏡頭 15.5 m；hp 是該關的絕對值（不再乘 zoneScale），只乘難度倍率。 巨獸決戰（kaiju）依中央 2026-12-11 指示暫停，next 欄位只是預留。",
  "rules": {
   "viewWidth": 15.5,
-  "maxTelegraphExtent": {"circleR": 7.75, "coneR": 7.75, "ringROut": 7.75, "rectW": 15.5, "rectLen": 18, "trailLen": 15},
+  "maxTelegraphExtent": {
+   "circleR": 7.75,
+   "coneR": 7.75,
+   "ringROut": 7.75,
+   "rectW": 15.5,
+   "rectLen": 18,
+   "trailLen": 15
+  },
   "minWindupNormal": 0.7,
-  "phaseEnter": {"invulnSec": 2.0, "roar": {"shape": "ring", "rIn": 0, "rOut": 4, "knock": 8, "dmg": 0}, "presentation": "presentation.systemic.bossPhase"},
+  "phaseEnter": {
+   "invulnSec": 2.0,
+   "roar": {
+    "shape": "ring",
+    "rIn": 0,
+    "rOut": 4,
+    "knock": 8,
+    "dmg": 0
+   },
+   "presentation": "presentation.systemic.bossPhase"
+  },
   "guardBreak": "poise 被打空：破防硬直 staggerSec 秒，期間受到傷害 × staggerMul；破防值 8 秒不受傷後回滿",
-  "hpBar": {"segments": "依 phases 的 hpTo 分段標記", "showName": true, "nameKey": "bosses[].titleKey"},
+  "hpBar": {
+   "segments": "依 phases 的 hpTo 分段標記",
+   "showName": true,
+   "nameFrom": "bosses[].titleKey"
+  },
   "awakenFlow": "hp 歸零 → down（倒地、獸核外露，不會自己起身）→ 按住互動鍵 holdSec 秒 → 喚醒過場 → 成為獸魂召喚技。沒有時限，不會卡關"
  },
  "bosses": [
   {
-   "id": "beast01", "model": "beast01", "stage": "1-2", "zone": 1,
-   "nameKey": "combat.boss.beast01.name", "nameZh": "朱厭", "titleKey": "combat.boss.beast01.title", "titleZh": "巨獸・朱厭",
+   "id": "beast01",
+   "model": "beast01",
+   "stage": "1-2",
+   "zone": 1,
+   "nameKey": "combat.boss.beast01.name",
+   "nameZh": "朱厭",
+   "titleKey": "combat.boss.beast01.title",
+   "titleZh": "巨獸・朱厭",
    "lore": "〈西山經〉見則大兵：牠出現就有戰爭",
-   "scale": {"dungeonHeight": 7, "radius": 1.8},
-   "stats": {"hp": 8000, "speed": 2.4, "poise": 400, "staggerSec": 2.0, "staggerMul": 1.5, "knockScale": 0.05},
+   "scale": {
+    "dungeonHeight": 7,
+    "radius": 1.8
+   },
+   "stats": {
+    "hp": 8000,
+    "speed": 2.4,
+    "poise": 400,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.05
+   },
    "moves": [
-    {"id": "zhuyan_slam", "nameKey": "combat.move.zhuyan_slam.name", "nameZh": "重砸", "windup": 1.0,
-     "telegraph": {"shape": "circle", "r": 3.2, "origin": "target"}, "dmg": 22, "knock": 7, "recover": 0.75, "tell": "tell.arms_raise", "cue": "cue.zhuyan.grunt"},
-    {"id": "zhuyan_sweep", "nameKey": "combat.move.zhuyan_sweep.name", "nameZh": "橫掃", "windup": 0.85,
-     "telegraph": {"shape": "cone", "r": 6.5, "arc": 110, "origin": "self"}, "dmg": 18, "knock": 10, "recover": 0.75, "tell": "tell.arm_pullback", "cue": "cue.zhuyan.huff"},
-    {"id": "zhuyan_charge", "nameKey": "combat.move.zhuyan_charge.name", "nameZh": "衝撞", "windup": 1.1,
-     "telegraph": {"shape": "rect", "len": 15, "w": 2.6, "origin": "self"}, "dmg": 25, "knock": 12, "speed": 16, "recover": 0.8,
-     "opening": {"trigger": "hit_pillar", "sec": 1.8, "dmgMul": 1.5, "noteZh": "撞上石柱：破綻 1.8 秒（傷害 ×1.5）"}, "tell": "tell.paw_scrape", "cue": "cue.zhuyan.roar_short"},
-    {"id": "zhuyan_triple", "nameKey": "combat.move.zhuyan_triple.name", "nameZh": "三連砸", "windup": 0.8,
-     "telegraph": {"shape": "circle", "r": 2.8, "origin": "predict", "count": 3, "gap": 0.35}, "dmg": 20, "knock": 6, "recover": 1.2,
-     "opening": {"trigger": "after_move", "sec": 1.2, "dmgMul": 1.0, "noteZh": "三連砸後喘氣"}, "tell": "tell.arms_raise_high", "cue": "cue.zhuyan.grunt"},
-    {"id": "zhuyan_drum", "nameKey": "combat.move.zhuyan_drum.name", "nameZh": "戰鼓：見則大兵", "windup": 1.6, "isUlt": true,
-     "telegraph": {"shape": "ring", "rIn": 2.5, "rOut": 7.0, "origin": "self"}, "dmg": 40, "knock": 12, "recover": 1.5,
-     "adds": {"enemy01": 2}, "cd": 25, "tell": "tell.chest_beat", "cue": "cue.zhuyan.drum",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_hong",
-     "noteZh": "捶胸戰鼓：貼近朱厭（2.5 m 內）安全；同時召來異化衝撞獸"}
+    {
+     "id": "zhuyan_slam",
+     "nameKey": "combat.move.zhuyan_slam.name",
+     "nameZh": "重砸",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "circle",
+      "r": 3.2,
+      "origin": "target"
+     },
+     "dmg": 22,
+     "knock": 7,
+     "recover": 0.75,
+     "tell": "tell.arms_raise",
+     "cue": "cue.zhuyan.grunt"
+    },
+    {
+     "id": "zhuyan_sweep",
+     "nameKey": "combat.move.zhuyan_sweep.name",
+     "nameZh": "橫掃",
+     "windup": 0.85,
+     "telegraph": {
+      "shape": "cone",
+      "r": 6.5,
+      "arc": 110,
+      "origin": "self"
+     },
+     "dmg": 18,
+     "knock": 10,
+     "recover": 0.75,
+     "tell": "tell.arm_pullback",
+     "cue": "cue.zhuyan.huff"
+    },
+    {
+     "id": "zhuyan_charge",
+     "nameKey": "combat.move.zhuyan_charge.name",
+     "nameZh": "衝撞",
+     "windup": 1.1,
+     "telegraph": {
+      "shape": "rect",
+      "len": 15,
+      "w": 2.6,
+      "origin": "self"
+     },
+     "dmg": 25,
+     "knock": 12,
+     "speed": 16,
+     "recover": 0.8,
+     "opening": {
+      "trigger": "hit_pillar",
+      "sec": 1.8,
+      "dmgMul": 1.5,
+      "noteZh": "撞上石柱：破綻 1.8 秒（傷害 ×1.5）"
+     },
+     "tell": "tell.paw_scrape",
+     "cue": "cue.zhuyan.roar_short"
+    },
+    {
+     "id": "zhuyan_triple",
+     "nameKey": "combat.move.zhuyan_triple.name",
+     "nameZh": "三連砸",
+     "windup": 0.8,
+     "telegraph": {
+      "shape": "circle",
+      "r": 2.8,
+      "origin": "predict",
+      "count": 3,
+      "gap": 0.35
+     },
+     "dmg": 20,
+     "knock": 6,
+     "recover": 1.2,
+     "opening": {
+      "trigger": "after_move",
+      "sec": 1.2,
+      "dmgMul": 1.0,
+      "noteZh": "三連砸後喘氣"
+     },
+     "tell": "tell.arms_raise_high",
+     "cue": "cue.zhuyan.grunt"
+    },
+    {
+     "id": "zhuyan_drum",
+     "nameKey": "combat.move.zhuyan_drum.name",
+     "nameZh": "戰鼓：見則大兵",
+     "windup": 1.6,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "ring",
+      "rIn": 2.5,
+      "rOut": 7.0,
+      "origin": "self"
+     },
+     "dmg": 40,
+     "knock": 12,
+     "recover": 1.5,
+     "adds": {
+      "enemy01": 2
+     },
+     "cd": 25,
+     "tell": "tell.chest_beat",
+     "cue": "cue.zhuyan.drum",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.14
+     },
+     "onomatopoeia": "ono_hong",
+     "noteZh": "捶胸戰鼓：貼近朱厭（2.5 m 內）安全；同時召來異化衝撞獸"
+    }
    ],
    "phases": [
-    {"id": "p1", "hpFrom": 1.0, "hpTo": 0.55, "moves": ["zhuyan_slam", "zhuyan_sweep", "zhuyan_charge"], "attackGap": [0.6, 1.0]},
-    {"id": "p2", "hpFrom": 0.55, "hpTo": 0, "moves": ["zhuyan_slam", "zhuyan_sweep", "zhuyan_charge", "zhuyan_triple", "zhuyan_drum"], "attackGap": [0.5, 0.9], "speedMul": 1.15,
-     "enterMove": "zhuyan_drum"}
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.55,
+     "moves": [
+      "zhuyan_slam",
+      "zhuyan_sweep",
+      "zhuyan_charge"
+     ],
+     "attackGap": [
+      0.6,
+      1.0
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.55,
+     "hpTo": 0,
+     "moves": [
+      "zhuyan_slam",
+      "zhuyan_sweep",
+      "zhuyan_charge",
+      "zhuyan_triple",
+      "zhuyan_drum"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ],
+     "speedMul": 1.15,
+     "enterMove": "zhuyan_drum"
+    }
    ],
    "awaken": {
-    "requires": ["hp_zero"], "input": "interact", "holdSec": 1.5,
+    "requires": [
+     "hp_zero"
+    ],
+    "input": "interact",
+    "holdSec": 1.5,
     "storyGate": "1-2 第一次喚醒由月璃（劇情角色）完成；之後的首領由月璃在隊上或不在隊上都可以喚醒（提案）",
-    "humanity": {"type": "opening_count", "trigger": "hit_pillar", "target": 3,
-     "conditionKey": "combat.boss.beast01.humanity", "conditionZh": "讓朱厭撞上石柱 3 次",
-     "reward": {"flashSec": 3, "dmgTakenMul": 2.0, "lineKey": "story.beast01.save_me", "lineZh": "……救我……", "memory": "memory_beast01"}}
+    "humanity": {
+     "type": "opening_count",
+     "trigger": "hit_pillar",
+     "target": 3,
+     "conditionKey": "combat.boss.beast01.humanity",
+     "conditionZh": "讓朱厭撞上石柱 3 次",
+     "reward": {
+      "flashSec": 3,
+      "dmgTakenMul": 2.0,
+      "lineKey": "story.beast01.save_me",
+      "lineZh": "……救我……",
+      "memory": "memory_beast01"
+     }
+    }
    },
    "summon": {
-    "id": "summon_zhuyan", "nameKey": "combat.summon.summon_zhuyan.name", "nameZh": "召喚：朱厭", "unlock": "1-2", "cd": 45, "durationSec": 7, "unrewindable": true,
-    "params": {"slams": 3, "r": 3.6, "dmg": 90, "windup": 0.55, "palette": "ally"},
+    "id": "summon_zhuyan",
+    "nameKey": "combat.summon.summon_zhuyan.name",
+    "nameZh": "召喚：朱厭",
+    "unlock": "1-2",
+    "cd": 45,
+    "durationSec": 7,
+    "unrewindable": true,
+    "params": {
+     "slams": 3,
+     "r": 3.6,
+     "dmg": 90,
+     "windup": 0.55,
+     "palette": "ally"
+    },
     "descZh": "朱厭的獸魂跳向最近的敵人，連續重砸 3 次",
-    "cutIn": {"nameKey": "combat.summon.summon_zhuyan.name", "portrait": "cutin_beast01", "sec": 0.9, "timeScale": 0},
-    "impactFrame": {"intensity": 0.8, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_hong"
+    "cutIn": {
+     "nameKey": "combat.summon.summon_zhuyan.name",
+     "portrait": "cutin_beast01",
+     "sec": 0.9,
+     "timeScale": 0
+    },
+    "impactFrame": {
+     "intensity": 0.8,
+     "invert": false,
+     "hitstop": 0.1
+    },
+    "onomatopoeia": "ono_hong"
    },
    "next": "kaiju01"
   },
   {
-   "id": "beast02", "model": "beast02", "stage": "2-2", "zone": 2,
-   "nameKey": "combat.boss.beast02.name", "nameZh": "相柳", "titleKey": "combat.boss.beast02.title", "titleZh": "巨獸・相柳",
+   "id": "beast02",
+   "model": "beast02",
+   "stage": "2-2",
+   "zone": 2,
+   "nameKey": "combat.boss.beast02.name",
+   "nameZh": "相柳",
+   "titleKey": "combat.boss.beast02.title",
+   "titleZh": "巨獸・相柳",
    "lore": "〈海外北經〉九首人面，所到之處成澤",
-   "scale": {"dungeonHeight": 9, "radius": 2.6},
-   "stats": {"hp": 10000, "speed": 2.0, "poise": 480, "staggerSec": 2.0, "staggerMul": 1.5, "knockScale": 0.03},
+   "scale": {
+    "dungeonHeight": 9,
+    "radius": 2.6
+   },
+   "stats": {
+    "hp": 10000,
+    "speed": 2.0,
+    "poise": 480,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.03
+   },
    "moves": [
-    {"id": "xiangliu_headstrike", "nameKey": "combat.move.xiangliu_headstrike.name", "nameZh": "首擊", "windup": 0.9,
-     "telegraph": {"shape": "rect", "len": 9, "w": 2.2, "origin": "self", "count": 1, "gap": 0.4}, "dmg": 26, "knock": 8, "recover": 0.8,
-     "opening": {"trigger": "head_stuck", "sec": 1.5, "dmgMul": 1.5, "noteZh": "頭撞進地面卡住 1.5 秒，頭部是弱點"}, "tell": "tell.head_rear", "cue": "cue.xiangliu.hiss"},
-    {"id": "xiangliu_miasma", "nameKey": "combat.move.xiangliu_miasma.name", "nameZh": "毒澤吐息", "windup": 1.1,
-     "telegraph": {"shape": "cone", "r": 7, "arc": 60, "origin": "self"}, "dmg": 18, "knock": 4, "recover": 0.8, "leaves": "hz04", "leavesSec": 6,
-     "tell": "tell.heads_inhale", "cue": "cue.xiangliu.inhale"},
-    {"id": "xiangliu_tail", "nameKey": "combat.move.xiangliu_tail.name", "nameZh": "尾掃", "windup": 1.0,
-     "telegraph": {"shape": "cone", "r": 6, "arc": 160, "origin": "self", "facing": "rear"}, "dmg": 22, "knock": 10, "recover": 0.8,
-     "tell": "tell.tail_coil", "cue": "cue.xiangliu.scale_rasp"},
-    {"id": "xiangliu_bites", "nameKey": "combat.move.xiangliu_bites.name", "nameZh": "九首亂咬", "windup": 0.8,
-     "telegraph": {"shape": "circle", "r": 2.0, "origin": "predict", "count": 5, "gap": 0.3}, "dmg": 20, "knock": 5, "recover": 1.0,
-     "tell": "tell.heads_spread", "cue": "cue.xiangliu.snap"},
-    {"id": "xiangliu_wail", "nameKey": "combat.move.xiangliu_wail.name", "nameZh": "人面哀鳴", "windup": 1.4, "isUlt": true,
-     "telegraph": {"shape": "circle", "r": 7, "origin": "self"}, "dmg": 48, "knock": 12, "recover": 1.6, "cd": 22,
-     "tell": "tell.faces_open_mouth", "cue": "cue.xiangliu.wail",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_hua",
-     "opening": {"trigger": "after_move", "sec": 1.6, "dmgMul": 1.2, "noteZh": "哀鳴後九首低垂"}}
+    {
+     "id": "xiangliu_headstrike",
+     "nameKey": "combat.move.xiangliu_headstrike.name",
+     "nameZh": "首擊",
+     "windup": 0.9,
+     "telegraph": {
+      "shape": "rect",
+      "len": 9,
+      "w": 2.2,
+      "origin": "self",
+      "count": 1,
+      "gap": 0.4
+     },
+     "dmg": 26,
+     "knock": 8,
+     "recover": 0.8,
+     "opening": {
+      "trigger": "head_stuck",
+      "sec": 1.5,
+      "dmgMul": 1.5,
+      "noteZh": "頭撞進地面卡住 1.5 秒，頭部是弱點"
+     },
+     "tell": "tell.head_rear",
+     "cue": "cue.xiangliu.hiss"
+    },
+    {
+     "id": "xiangliu_miasma",
+     "nameKey": "combat.move.xiangliu_miasma.name",
+     "nameZh": "毒澤吐息",
+     "windup": 1.1,
+     "telegraph": {
+      "shape": "cone",
+      "r": 7,
+      "arc": 60,
+      "origin": "self"
+     },
+     "dmg": 18,
+     "knock": 4,
+     "recover": 0.8,
+     "leaves": "hz04",
+     "leavesSec": 6,
+     "tell": "tell.heads_inhale",
+     "cue": "cue.xiangliu.inhale"
+    },
+    {
+     "id": "xiangliu_tail",
+     "nameKey": "combat.move.xiangliu_tail.name",
+     "nameZh": "尾掃",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "cone",
+      "r": 6,
+      "arc": 160,
+      "origin": "self",
+      "facing": "rear"
+     },
+     "dmg": 22,
+     "knock": 10,
+     "recover": 0.8,
+     "tell": "tell.tail_coil",
+     "cue": "cue.xiangliu.scale_rasp"
+    },
+    {
+     "id": "xiangliu_bites",
+     "nameKey": "combat.move.xiangliu_bites.name",
+     "nameZh": "九首亂咬",
+     "windup": 0.8,
+     "telegraph": {
+      "shape": "circle",
+      "r": 2.0,
+      "origin": "predict",
+      "count": 5,
+      "gap": 0.3
+     },
+     "dmg": 20,
+     "knock": 5,
+     "recover": 1.0,
+     "tell": "tell.heads_spread",
+     "cue": "cue.xiangliu.snap"
+    },
+    {
+     "id": "xiangliu_wail",
+     "nameKey": "combat.move.xiangliu_wail.name",
+     "nameZh": "人面哀鳴",
+     "windup": 1.4,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "circle",
+      "r": 7,
+      "origin": "self"
+     },
+     "dmg": 48,
+     "knock": 12,
+     "recover": 1.6,
+     "cd": 22,
+     "tell": "tell.faces_open_mouth",
+     "cue": "cue.xiangliu.wail",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.14
+     },
+     "onomatopoeia": "ono_hua",
+     "opening": {
+      "trigger": "after_move",
+      "sec": 1.6,
+      "dmgMul": 1.2,
+      "noteZh": "哀鳴後九首低垂"
+     }
+    }
    ],
    "phases": [
-    {"id": "p1", "hpFrom": 1.0, "hpTo": 0.65, "heads": 3, "moves": ["xiangliu_headstrike", "xiangliu_miasma", "xiangliu_tail"], "attackGap": [0.7, 1.1]},
-    {"id": "p2", "hpFrom": 0.65, "hpTo": 0.3, "heads": 6, "moves": ["xiangliu_headstrike", "xiangliu_miasma", "xiangliu_tail", "xiangliu_bites"], "attackGap": [0.6, 1.0],
-     "moveOverrides": {"xiangliu_headstrike": {"count": 2}}, "arenaEvent": {"id": "flood_rise", "warnSec": 3, "noteZh": "水位上升：神殿低處淹水（減速 30%），⑤ 在地圖標出高處"}},
-    {"id": "p3", "hpFrom": 0.3, "hpTo": 0, "heads": 9, "moves": ["xiangliu_headstrike", "xiangliu_bites", "xiangliu_tail", "xiangliu_wail"], "attackGap": [0.5, 0.9],
-     "moveOverrides": {"xiangliu_headstrike": {"count": 3}}, "enterMove": "xiangliu_wail"}
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.65,
+     "heads": 3,
+     "moves": [
+      "xiangliu_headstrike",
+      "xiangliu_miasma",
+      "xiangliu_tail"
+     ],
+     "attackGap": [
+      0.7,
+      1.1
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.65,
+     "hpTo": 0.3,
+     "heads": 6,
+     "moves": [
+      "xiangliu_headstrike",
+      "xiangliu_miasma",
+      "xiangliu_tail",
+      "xiangliu_bites"
+     ],
+     "attackGap": [
+      0.6,
+      1.0
+     ],
+     "moveOverrides": {
+      "xiangliu_headstrike": {
+       "count": 2
+      }
+     },
+     "arenaEvent": {
+      "id": "flood_rise",
+      "warnSec": 3,
+      "noteZh": "水位上升：神殿低處淹水（減速 30%），⑤ 在地圖標出高處"
+     }
+    },
+    {
+     "id": "p3",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "heads": 9,
+     "moves": [
+      "xiangliu_headstrike",
+      "xiangliu_bites",
+      "xiangliu_tail",
+      "xiangliu_wail"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ],
+     "moveOverrides": {
+      "xiangliu_headstrike": {
+       "count": 3
+      }
+     },
+     "enterMove": "xiangliu_wail"
+    }
    ],
    "awaken": {
-    "requires": ["hp_zero"], "input": "interact", "holdSec": 1.5,
-    "humanity": {"type": "purify_hits", "target": 3, "sources": ["baizhi_healzone", "baizhi_ult", "yueli_tagin", "yueli_ult"],
-     "conditionKey": "combat.boss.beast02.humanity", "conditionZh": "用白芷的淨化或月璃的晨光命中人面 3 次",
-     "reward": {"flashSec": 3, "dmgTakenMul": 2.0, "lineKey": "story.beast02.village", "lineZh": "（漁村的歌聲）", "memory": "memory_beast02"}}
+    "requires": [
+     "hp_zero"
+    ],
+    "input": "interact",
+    "holdSec": 1.5,
+    "humanity": {
+     "type": "purify_hits",
+     "target": 3,
+     "sources": [
+      "baizhi_healzone",
+      "baizhi_ult",
+      "yueli_tagin",
+      "yueli_ult"
+     ],
+     "conditionKey": "combat.boss.beast02.humanity",
+     "conditionZh": "用白芷的淨化或月璃的晨光命中人面 3 次",
+     "reward": {
+      "flashSec": 3,
+      "dmgTakenMul": 2.0,
+      "lineKey": "story.beast02.village",
+      "lineZh": "（漁村的歌聲）",
+      "memory": "memory_beast02"
+     }
+    }
    },
    "summon": {
-    "id": "summon_xiangliu", "nameKey": "combat.summon.summon_xiangliu.name", "nameZh": "召喚：相柳・九首潮湧", "unlock": "2-2", "cd": 50, "durationSec": 6, "unrewindable": true,
-    "params": {"heads": 9, "dmg": 40, "pierce": true, "slowField": {"r": 6, "slow": 0.4, "sec": 6}, "palette": "ally"},
+    "id": "summon_xiangliu",
+    "nameKey": "combat.summon.summon_xiangliu.name",
+    "nameZh": "召喚：相柳・九首潮湧",
+    "unlock": "2-2",
+    "cd": 50,
+    "durationSec": 6,
+    "unrewindable": true,
+    "params": {
+     "heads": 9,
+     "dmg": 40,
+     "pierce": true,
+     "slowField": {
+      "r": 6,
+      "slow": 0.4,
+      "sec": 6
+     },
+     "palette": "ally"
+    },
     "descZh": "九首從四周依序咬向敵人，留下減速水域",
-    "cutIn": {"nameKey": "combat.summon.summon_xiangliu.name", "portrait": "cutin_beast02", "sec": 0.9, "timeScale": 0},
-    "impactFrame": {"intensity": 0.8, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_hua"
+    "cutIn": {
+     "nameKey": "combat.summon.summon_xiangliu.name",
+     "portrait": "cutin_beast02",
+     "sec": 0.9,
+     "timeScale": 0
+    },
+    "impactFrame": {
+     "intensity": 0.8,
+     "invert": false,
+     "hitstop": 0.1
+    },
+    "onomatopoeia": "ono_hua"
    },
    "next": "kaiju02"
   },
   {
-   "id": "beast03", "model": "beast03", "stage": "3-2", "zone": 3,
-   "nameKey": "combat.boss.beast03.name", "nameZh": "夔（沈霆）", "titleKey": "combat.boss.beast03.title", "titleZh": "巨獸・夔",
+   "id": "beast03",
+   "model": "beast03",
+   "stage": "3-2",
+   "zone": 3,
+   "nameKey": "combat.boss.beast03.name",
+   "nameZh": "夔（沈霆）",
+   "titleKey": "combat.boss.beast03.title",
+   "titleZh": "巨獸・夔",
    "lore": "〈大荒東經〉一足，出入必風雨，其聲如雷",
-   "scale": {"dungeonHeight": 7.5, "radius": 2.0},
-   "stats": {"hp": 12400, "speed": 0, "move": "hop", "hopDist": 6, "hopTime": 0.7, "poise": 450, "staggerSec": 2.0, "staggerMul": 1.5, "knockScale": 0.04},
+   "scale": {
+    "dungeonHeight": 7.5,
+    "radius": 2.0
+   },
+   "stats": {
+    "hp": 12400,
+    "speed": 0,
+    "move": "hop",
+    "hopDist": 6,
+    "hopTime": 0.7,
+    "poise": 450,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.04
+   },
    "moves": [
-    {"id": "kui_hopslam", "nameKey": "combat.move.kui_hopslam.name", "nameZh": "一足震地", "windup": 0.9,
-     "telegraph": {"shape": "circle", "r": 3.5, "origin": "target"}, "dmg": 32, "knock": 8, "recover": 0.6, "chain": 3,
-     "opening": {"trigger": "after_chain", "sec": 2.0, "dmgMul": 1.5, "noteZh": "連跳 3 次後單足落地不穩，破綻 2 秒"}, "tell": "tell.leg_coil", "cue": "cue.kui.thunder_step"},
-    {"id": "kui_roar", "nameKey": "combat.move.kui_roar.name", "nameZh": "雷鳴咆哮", "windup": 1.0,
-     "telegraph": {"shape": "ring", "rIn": 2.0, "rOut": 6.0, "origin": "self"}, "dmg": 26, "knock": 9, "recover": 0.8,
-     "tell": "tell.head_back", "cue": "cue.kui.rumble"},
-    {"id": "kui_spear", "nameKey": "combat.move.kui_spear.name", "nameZh": "雷槍", "windup": 0.8,
-     "telegraph": {"shape": "rect", "len": 12, "w": 1.6, "origin": "self"}, "dmg": 28, "status": {"stun": 0.3}, "knock": 8, "recover": 0.8,
-     "tell": "tell.horn_lower", "cue": "cue.kui.spark", "noteZh": "沈霆雷槍突刺的影子：衛焰看得出這一招"},
-    {"id": "kui_bolts", "nameKey": "combat.move.kui_bolts.name", "nameZh": "連鎖落雷", "windup": 0.9,
-     "telegraph": {"shape": "circle", "r": 1.8, "origin": "around", "count": 6, "gap": 0.25, "spread": 4}, "dmg": 22, "knock": 4, "recover": 1.0,
-     "tell": "tell.clouds_gather", "cue": "cue.kui.crackle"},
-    {"id": "kui_stormheart", "nameKey": "combat.move.kui_stormheart.name", "nameZh": "雷暴之心", "windup": 1.4, "isUlt": true,
-     "telegraph": {"shape": "rect", "len": 7.5, "w": 1.2, "origin": "self", "count": 4, "gap": 0, "rotateDegPerSec": 40, "activeSec": 4}, "dmg": 50, "tickSec": 0.5, "knock": 6, "recover": 1.5, "cd": 24,
-     "tell": "tell.core_flash", "cue": "cue.kui.storm",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_pi",
-     "noteZh": "四道雷光繞著夔旋轉 4 秒；沿著空隙走或越過雷光閃避"}
+    {
+     "id": "kui_hopslam",
+     "nameKey": "combat.move.kui_hopslam.name",
+     "nameZh": "一足震地",
+     "windup": 0.9,
+     "telegraph": {
+      "shape": "circle",
+      "r": 3.5,
+      "origin": "target"
+     },
+     "dmg": 32,
+     "knock": 8,
+     "recover": 0.6,
+     "chain": 3,
+     "opening": {
+      "trigger": "after_chain",
+      "sec": 2.0,
+      "dmgMul": 1.5,
+      "noteZh": "連跳 3 次後單足落地不穩，破綻 2 秒"
+     },
+     "tell": "tell.leg_coil",
+     "cue": "cue.kui.thunder_step"
+    },
+    {
+     "id": "kui_roar",
+     "nameKey": "combat.move.kui_roar.name",
+     "nameZh": "雷鳴咆哮",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "ring",
+      "rIn": 2.0,
+      "rOut": 6.0,
+      "origin": "self"
+     },
+     "dmg": 26,
+     "knock": 9,
+     "recover": 0.8,
+     "tell": "tell.head_back",
+     "cue": "cue.kui.rumble"
+    },
+    {
+     "id": "kui_spear",
+     "nameKey": "combat.move.kui_spear.name",
+     "nameZh": "雷槍",
+     "windup": 0.8,
+     "telegraph": {
+      "shape": "rect",
+      "len": 12,
+      "w": 1.6,
+      "origin": "self"
+     },
+     "dmg": 28,
+     "status": {
+      "stun": 0.3
+     },
+     "knock": 8,
+     "recover": 0.8,
+     "tell": "tell.horn_lower",
+     "cue": "cue.kui.spark",
+     "noteZh": "沈霆雷槍突刺的影子：衛焰看得出這一招"
+    },
+    {
+     "id": "kui_bolts",
+     "nameKey": "combat.move.kui_bolts.name",
+     "nameZh": "連鎖落雷",
+     "windup": 0.9,
+     "telegraph": {
+      "shape": "circle",
+      "r": 1.8,
+      "origin": "around",
+      "count": 6,
+      "gap": 0.25,
+      "spread": 4
+     },
+     "dmg": 22,
+     "knock": 4,
+     "recover": 1.0,
+     "tell": "tell.clouds_gather",
+     "cue": "cue.kui.crackle"
+    },
+    {
+     "id": "kui_stormheart",
+     "nameKey": "combat.move.kui_stormheart.name",
+     "nameZh": "雷暴之心",
+     "windup": 1.4,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "rect",
+      "len": 7.5,
+      "w": 1.2,
+      "origin": "self",
+      "count": 4,
+      "gap": 0,
+      "rotateDegPerSec": 40,
+      "activeSec": 4
+     },
+     "dmg": 50,
+     "tickSec": 0.5,
+     "knock": 6,
+     "recover": 1.5,
+     "cd": 24,
+     "tell": "tell.core_flash",
+     "cue": "cue.kui.storm",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.14
+     },
+     "onomatopoeia": "ono_pi",
+     "noteZh": "四道雷光繞著夔旋轉 4 秒；沿著空隙走或越過雷光閃避"
+    }
    ],
    "phases": [
-    {"id": "p1", "hpFrom": 1.0, "hpTo": 0.65, "moves": ["kui_hopslam", "kui_roar", "kui_spear"], "attackGap": [0.6, 1.0]},
-    {"id": "p2", "hpFrom": 0.65, "hpTo": 0.3, "moves": ["kui_hopslam", "kui_roar", "kui_spear", "kui_bolts"], "attackGap": [0.5, 0.9]},
-    {"id": "p3", "hpFrom": 0.3, "hpTo": 0, "moves": ["kui_hopslam", "kui_bolts", "kui_spear", "kui_stormheart"], "attackGap": [0.5, 0.8], "enterMove": "kui_stormheart"}
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.65,
+     "moves": [
+      "kui_hopslam",
+      "kui_roar",
+      "kui_spear"
+     ],
+     "attackGap": [
+      0.6,
+      1.0
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.65,
+     "hpTo": 0.3,
+     "moves": [
+      "kui_hopslam",
+      "kui_roar",
+      "kui_spear",
+      "kui_bolts"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "id": "p3",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "moves": [
+      "kui_hopslam",
+      "kui_bolts",
+      "kui_spear",
+      "kui_stormheart"
+     ],
+     "attackGap": [
+      0.5,
+      0.8
+     ],
+     "enterMove": "kui_stormheart"
+    }
    ],
-   "rosterOverride": ["weiyan", "yueli", "hailan"],
-   "hesitation": {"when": "weiyan_perfect_dodge", "windupAdd": 0.3, "sec": 4, "noteZh": "衛焰極限閃避夔的招式後，夔下一招遲疑 0.3 秒"},
+   "rosterOverride": [
+    "weiyan",
+    "yueli",
+    "hailan"
+   ],
+   "hesitation": {
+    "when": "weiyan_perfect_dodge",
+    "windupAdd": 0.3,
+    "sec": 4,
+    "noteZh": "衛焰極限閃避夔的招式後，夔下一招遲疑 0.3 秒"
+   },
    "awaken": {
-    "requires": ["hp_zero"], "input": "interact", "holdSec": 1.5,
+    "requires": [
+     "hp_zero"
+    ],
+    "input": "interact",
+    "holdSec": 1.5,
     "storyGate": "3-2 劇情：夔在最後一刻認出白芷，擋下嚴烈的砲擊墜入深淵；喚醒在 4-2 嚴烈交出獸核時才完成",
-    "humanity": {"type": "perfect_dodge_as_hero", "hero": "weiyan", "target": 5,
-     "conditionKey": "combat.boss.beast03.humanity", "conditionZh": "以衛焰極限閃避夔的攻擊 5 次（不還手的呼喚）",
-     "reward": {"flashSec": 3, "dmgTakenMul": 2.0, "lineKey": "story.beast03.weiyan", "lineZh": "……衛焰？", "memory": "memory_beast03"}}
+    "humanity": {
+     "type": "perfect_dodge_as_hero",
+     "hero": "weiyan",
+     "target": 5,
+     "conditionKey": "combat.boss.beast03.humanity",
+     "conditionZh": "以衛焰極限閃避夔的攻擊 5 次（不還手的呼喚）",
+     "reward": {
+      "flashSec": 3,
+      "dmgTakenMul": 2.0,
+      "lineKey": "story.beast03.weiyan",
+      "lineZh": "……衛焰？",
+      "memory": "memory_beast03"
+     }
+    }
    },
    "summon": {
-    "id": "summon_kui", "nameKey": "combat.summon.summon_kui.name", "nameZh": "召喚：夔・一足雷鳴", "unlock": "4-2", "cd": 50, "durationSec": 5, "unrewindable": true,
-    "params": {"strikes": 5, "dmg": 70, "stun": 1.2, "chainR": 4, "palette": "ally"},
+    "id": "summon_kui",
+    "nameKey": "combat.summon.summon_kui.name",
+    "nameZh": "召喚：夔・一足雷鳴",
+    "unlock": "4-2",
+    "cd": 50,
+    "durationSec": 5,
+    "unrewindable": true,
+    "params": {
+     "strikes": 5,
+     "dmg": 70,
+     "stun": 1.2,
+     "chainR": 4,
+     "palette": "ally"
+    },
     "descZh": "夔的獸魂一足踏地，五道雷擊連鎖打向敵人（4-2 嚴烈交出沈霆的獸核後才能用）",
-    "cutIn": {"nameKey": "combat.summon.summon_kui.name", "portrait": "cutin_beast03", "sec": 0.9, "timeScale": 0},
-    "impactFrame": {"intensity": 0.8, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_pi"
+    "cutIn": {
+     "nameKey": "combat.summon.summon_kui.name",
+     "portrait": "cutin_beast03",
+     "sec": 0.9,
+     "timeScale": 0
+    },
+    "impactFrame": {
+     "intensity": 0.8,
+     "invert": false,
+     "hitstop": 0.1
+    },
+    "onomatopoeia": "ono_pi"
    },
    "next": "kaiju03"
   },
   {
-   "id": "beast04", "model": "beast04", "stage": "4-2", "zone": 4,
-   "nameKey": "combat.boss.beast04.name", "nameZh": "狍鴞（嚴烈）", "titleKey": "combat.boss.beast04.title", "titleZh": "巨獸・狍鴞",
+   "id": "beast04",
+   "model": "beast04",
+   "stage": "4-2",
+   "zone": 4,
+   "nameKey": "combat.boss.beast04.name",
+   "nameZh": "狍鴞（嚴烈）",
+   "titleKey": "combat.boss.beast04.title",
+   "titleZh": "巨獸・狍鴞",
    "lore": "〈北山經〉羊身人面、虎齒人爪，食人；饕餮的原型",
-   "scale": {"dungeonHeight": 6.5, "radius": 1.9},
-   "stats": {"hp": 13200, "speed": 3.2, "poise": 500, "staggerSec": 2.0, "staggerMul": 1.5, "knockScale": 0.05},
+   "scale": {
+    "dungeonHeight": 6.5,
+    "radius": 1.9
+   },
+   "stats": {
+    "hp": 13200,
+    "speed": 3.2,
+    "poise": 500,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.05
+   },
    "moves": [
-    {"id": "paoxiao_pounce", "nameKey": "combat.move.paoxiao_pounce.name", "nameZh": "虎爪撲擊", "windup": 0.9,
-     "telegraph": {"shape": "rect", "len": 10, "w": 3.0, "origin": "self"}, "dmg": 36, "knock": 10, "recover": 0.8, "tell": "tell.haunch_crouch", "cue": "cue.paoxiao.snarl"},
-    {"id": "paoxiao_bite", "nameKey": "combat.move.paoxiao_bite.name", "nameZh": "撕咬", "windup": 0.7,
-     "telegraph": {"shape": "cone", "r": 4, "arc": 100, "origin": "self"}, "dmg": 30, "knock": 6, "recover": 0.7, "tell": "tell.jaw_open", "cue": "cue.paoxiao.teeth"},
-    {"id": "paoxiao_cannon", "nameKey": "combat.move.paoxiao_cannon.name", "nameZh": "獵獸砲", "windup": 1.0,
-     "telegraph": {"shape": "rect", "len": 14, "w": 1.2, "origin": "self", "count": 1, "gap": 0.5}, "dmg": 32, "knock": 8, "recover": 0.8,
-     "tell": "tell.arm_cannon_glow", "cue": "cue.hunter.cannon_charge", "noteZh": "嚴烈手臂上的獵獸砲還在：人性的殘留"},
-    {"id": "paoxiao_devour", "nameKey": "combat.move.paoxiao_devour.name", "nameZh": "饕餮吞吸", "windup": 1.5,
-     "telegraph": {"shape": "circle", "r": 7, "origin": "self"}, "pull": 3.0, "pullSec": 2.5,
-     "finisher": {"telegraph": {"shape": "circle", "r": 2.0, "origin": "self"}, "dmg": 40},
-     "dmg": 40, "knock": 10, "recover": 0.8,
-     "opening": {"trigger": "devour_empty", "sec": 2.0, "dmgMul": 1.5, "noteZh": "什麼都沒吞到：噎住 2 秒"}, "tell": "tell.maw_widen", "cue": "cue.paoxiao.inhale"},
-    {"id": "paoxiao_feast", "nameKey": "combat.move.paoxiao_feast.name", "nameZh": "饕餮狂噬", "windup": 1.6, "isUlt": true,
-     "telegraph": {"shape": "cone", "r": 7, "arc": 140, "origin": "self"}, "dmg": 55, "knock": 12, "recover": 1.5, "cd": 24,
-     "eatsAdds": {"healPctEach": 0.03}, "tell": "tell.frenzy_rear", "cue": "cue.paoxiao.roar",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_ka",
-     "noteZh": "連範圍內的小怪一起吞下，每吞一隻回 3% HP：先清小怪"}
+    {
+     "id": "paoxiao_pounce",
+     "nameKey": "combat.move.paoxiao_pounce.name",
+     "nameZh": "虎爪撲擊",
+     "windup": 0.9,
+     "telegraph": {
+      "shape": "rect",
+      "len": 10,
+      "w": 3.0,
+      "origin": "self"
+     },
+     "dmg": 36,
+     "knock": 10,
+     "recover": 0.8,
+     "tell": "tell.haunch_crouch",
+     "cue": "cue.paoxiao.snarl"
+    },
+    {
+     "id": "paoxiao_bite",
+     "nameKey": "combat.move.paoxiao_bite.name",
+     "nameZh": "撕咬",
+     "windup": 0.7,
+     "telegraph": {
+      "shape": "cone",
+      "r": 4,
+      "arc": 100,
+      "origin": "self"
+     },
+     "dmg": 30,
+     "knock": 6,
+     "recover": 0.7,
+     "tell": "tell.jaw_open",
+     "cue": "cue.paoxiao.teeth"
+    },
+    {
+     "id": "paoxiao_cannon",
+     "nameKey": "combat.move.paoxiao_cannon.name",
+     "nameZh": "獵獸砲",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "rect",
+      "len": 14,
+      "w": 1.2,
+      "origin": "self",
+      "count": 1,
+      "gap": 0.5
+     },
+     "dmg": 32,
+     "knock": 8,
+     "recover": 0.8,
+     "tell": "tell.arm_cannon_glow",
+     "cue": "cue.hunter.cannon_charge",
+     "noteZh": "嚴烈手臂上的獵獸砲還在：人性的殘留"
+    },
+    {
+     "id": "paoxiao_devour",
+     "nameKey": "combat.move.paoxiao_devour.name",
+     "nameZh": "饕餮吞吸",
+     "windup": 1.5,
+     "telegraph": {
+      "shape": "circle",
+      "r": 7,
+      "origin": "self"
+     },
+     "pull": 3.0,
+     "pullSec": 2.5,
+     "finisher": {
+      "telegraph": {
+       "shape": "circle",
+       "r": 2.0,
+       "origin": "self"
+      },
+      "dmg": 40
+     },
+     "dmg": 40,
+     "knock": 10,
+     "recover": 0.8,
+     "opening": {
+      "trigger": "devour_empty",
+      "sec": 2.0,
+      "dmgMul": 1.5,
+      "noteZh": "什麼都沒吞到：噎住 2 秒"
+     },
+     "tell": "tell.maw_widen",
+     "cue": "cue.paoxiao.inhale"
+    },
+    {
+     "id": "paoxiao_feast",
+     "nameKey": "combat.move.paoxiao_feast.name",
+     "nameZh": "饕餮狂噬",
+     "windup": 1.6,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "cone",
+      "r": 7,
+      "arc": 140,
+      "origin": "self"
+     },
+     "dmg": 55,
+     "knock": 12,
+     "recover": 1.5,
+     "cd": 24,
+     "eatsAdds": {
+      "healPctEach": 0.03
+     },
+     "tell": "tell.frenzy_rear",
+     "cue": "cue.paoxiao.roar",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.14
+     },
+     "onomatopoeia": "ono_ka",
+     "noteZh": "連範圍內的小怪一起吞下，每吞一隻回 3% HP：先清小怪"
+    }
    ],
-   "adds": [{"at": 0.65, "spawn": {"enemy04": 3}}, {"at": 0.3, "spawn": {"enemy04": 3}}],
-   "cores": {"count": 3, "fromPhase": "p2", "hpPctEach": 0.06, "noteZh": "背上三顆吞下的獸核外露，可以單獨打碎"},
+   "adds": [
+    {
+     "at": 0.65,
+     "spawn": {
+      "enemy04": 3
+     }
+    },
+    {
+     "at": 0.3,
+     "spawn": {
+      "enemy04": 3
+     }
+    }
+   ],
+   "cores": {
+    "count": 3,
+    "fromPhase": "p2",
+    "hpPctEach": 0.06,
+    "noteZh": "背上三顆吞下的獸核外露，可以單獨打碎"
+   },
    "phases": [
-    {"id": "p1", "hpFrom": 1.0, "hpTo": 0.65, "moves": ["paoxiao_pounce", "paoxiao_bite", "paoxiao_cannon"], "attackGap": [0.5, 0.9]},
-    {"id": "p2", "hpFrom": 0.65, "hpTo": 0.3, "moves": ["paoxiao_pounce", "paoxiao_bite", "paoxiao_cannon", "paoxiao_devour"], "attackGap": [0.5, 0.9]},
-    {"id": "p3", "hpFrom": 0.3, "hpTo": 0, "moves": ["paoxiao_pounce", "paoxiao_cannon", "paoxiao_devour", "paoxiao_feast"], "attackGap": [0.4, 0.8],
-     "moveOverrides": {"paoxiao_cannon": {"count": 3}}, "enterMove": "paoxiao_feast"}
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.65,
+     "moves": [
+      "paoxiao_pounce",
+      "paoxiao_bite",
+      "paoxiao_cannon"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.65,
+     "hpTo": 0.3,
+     "moves": [
+      "paoxiao_pounce",
+      "paoxiao_bite",
+      "paoxiao_cannon",
+      "paoxiao_devour"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "id": "p3",
+     "hpFrom": 0.3,
+     "hpTo": 0,
+     "moves": [
+      "paoxiao_pounce",
+      "paoxiao_cannon",
+      "paoxiao_devour",
+      "paoxiao_feast"
+     ],
+     "attackGap": [
+      0.4,
+      0.8
+     ],
+     "moveOverrides": {
+      "paoxiao_cannon": {
+       "count": 3
+      }
+     },
+     "enterMove": "paoxiao_feast"
+    }
    ],
    "awaken": {
-    "requires": ["hp_zero"], "input": "interact", "holdSec": 1.5,
-    "humanity": {"type": "break_cores", "target": 3,
-     "conditionKey": "combat.boss.beast04.humanity", "conditionZh": "打碎狍鴞背上外露的 3 顆獸核",
-     "reward": {"flashSec": 3, "dmgTakenMul": 2.0, "lineKey": "story.beast04.brother", "lineZh": "……是你嗎，弟弟？", "memory": "memory_beast04"}}
+    "requires": [
+     "hp_zero"
+    ],
+    "input": "interact",
+    "holdSec": 1.5,
+    "humanity": {
+     "type": "break_cores",
+     "target": 3,
+     "conditionKey": "combat.boss.beast04.humanity",
+     "conditionZh": "打碎狍鴞背上外露的 3 顆獸核",
+     "reward": {
+      "flashSec": 3,
+      "dmgTakenMul": 2.0,
+      "lineKey": "story.beast04.brother",
+      "lineZh": "……是你嗎，弟弟？",
+      "memory": "memory_beast04"
+     }
+    }
    },
    "summon": {
-    "id": "summon_paoxiao", "nameKey": "combat.summon.summon_paoxiao.name", "nameZh": "召喚：狍鴞・饕餮吞噬", "unlock": "4-2", "cd": 55, "durationSec": 4, "unrewindable": true,
-    "params": {"r": 5, "pull": 3, "dps": 50, "healPartyPctPerKill": 0.03, "palette": "ally"},
+    "id": "summon_paoxiao",
+    "nameKey": "combat.summon.summon_paoxiao.name",
+    "nameZh": "召喚：狍鴞・饕餮吞噬",
+    "unlock": "4-2",
+    "cd": 55,
+    "durationSec": 4,
+    "unrewindable": true,
+    "params": {
+     "r": 5,
+     "pull": 3,
+     "dps": 50,
+     "healPartyPctPerKill": 0.03,
+     "palette": "ally"
+    },
     "descZh": "張開巨口把敵人吸進漩渦，每吞掉一隻小怪全隊回 3% HP",
-    "cutIn": {"nameKey": "combat.summon.summon_paoxiao.name", "portrait": "cutin_beast04", "sec": 0.9, "timeScale": 0},
-    "impactFrame": {"intensity": 0.8, "invert": false, "hitstop": 0.1}, "onomatopoeia": "ono_ka"
+    "cutIn": {
+     "nameKey": "combat.summon.summon_paoxiao.name",
+     "portrait": "cutin_beast04",
+     "sec": 0.9,
+     "timeScale": 0
+    },
+    "impactFrame": {
+     "intensity": 0.8,
+     "invert": false,
+     "hitstop": 0.1
+    },
+    "onomatopoeia": "ono_ka"
    },
    "next": "kaiju04"
   },
   {
-   "id": "beast05", "model": "beast05", "stage": "5-2", "zone": 5,
-   "nameKey": "combat.boss.beast05.name", "nameZh": "燭龍（白崇）", "titleKey": "combat.boss.beast05.title", "titleZh": "巨獸・燭龍",
+   "id": "beast05",
+   "model": "beast05",
+   "stage": "5-2",
+   "zone": 5,
+   "nameKey": "combat.boss.beast05.name",
+   "nameZh": "燭龍（白崇）",
+   "titleKey": "combat.boss.beast05.title",
+   "titleZh": "巨獸・燭龍",
    "lore": "〈大荒北經〉人面蛇身而赤，視為晝，瞑為夜",
-   "scale": {"dungeonHeight": 10, "radius": 3.0},
-   "stats": {"hp": 15000, "speed": 2.2, "poise": 600, "staggerSec": 2.5, "staggerMul": 1.5, "knockScale": 0.02},
+   "scale": {
+    "dungeonHeight": 10,
+    "radius": 3.0
+   },
+   "stats": {
+    "hp": 14000,
+    "speed": 2.2,
+    "poise": 600,
+    "staggerSec": 2.5,
+    "staggerMul": 1.5,
+    "knockScale": 0.02
+   },
    "moves": [
-    {"id": "zhulong_gaze", "nameKey": "combat.move.zhulong_gaze.name", "nameZh": "晝光凝視", "windup": 1.2,
-     "telegraph": {"shape": "rect", "len": 16, "w": 2.0, "origin": "self", "sweepDeg": 60, "sweepSec": 1.5}, "dmg": 40, "knock": 6, "recover": 1.0,
-     "tell": "tell.eye_open", "cue": "cue.zhulong.eye"},
-    {"id": "zhulong_coil", "nameKey": "combat.move.zhulong_coil.name", "nameZh": "蛇身盤繞", "windup": 1.3,
-     "telegraph": {"shape": "ring", "rIn": 3.0, "rOut": 7.0, "origin": "self"}, "dmg": 34, "knock": 9, "recover": 0.9,
-     "tell": "tell.body_tighten", "cue": "cue.zhulong.scales"},
-    {"id": "zhulong_flame", "nameKey": "combat.move.zhulong_flame.name", "nameZh": "炎息", "windup": 1.0,
-     "telegraph": {"shape": "cone", "r": 7, "arc": 50, "origin": "self"}, "dmg": 38, "knock": 5, "recover": 0.9,
-     "tell": "tell.mouth_glow", "cue": "cue.zhulong.breath"},
-    {"id": "zhulong_ambush", "nameKey": "combat.move.zhulong_ambush.name", "nameZh": "夜行突襲", "windup": 1.0,
-     "telegraph": {"shape": "circle", "r": 3.0, "origin": "target", "count": 3, "gap": 0.6}, "dmg": 38, "knock": 8, "recover": 1.0, "nightOnly": true,
-     "tell": "tell.ground_ripple", "cue": "cue.zhulong.burrow"},
-    {"id": "zhulong_daynight", "nameKey": "combat.move.zhulong_daynight.name", "nameZh": "燭照天地", "windup": 2.0, "isUlt": true,
-     "telegraph": {"shape": "circle", "r": 7.5, "origin": "self"}, "dmg": 70, "knock": 12, "recover": 2.0, "cd": 30,
-     "tell": "tell.eyes_blaze", "cue": "cue.zhulong.toll",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.15}, "onomatopoeia": "ono_hong",
-     "opening": {"trigger": "eye_blink", "sec": 2.5, "dmgMul": 1.5, "noteZh": "晝夜切換的一眨眼：破綻 2.5 秒"}}
+    {
+     "id": "zhulong_gaze",
+     "nameKey": "combat.move.zhulong_gaze.name",
+     "nameZh": "晝光凝視",
+     "windup": 1.2,
+     "telegraph": {
+      "shape": "rect",
+      "len": 16,
+      "w": 2.0,
+      "origin": "self",
+      "sweepDeg": 60,
+      "sweepSec": 1.5
+     },
+     "dmg": 40,
+     "knock": 6,
+     "recover": 1.0,
+     "tell": "tell.eye_open",
+     "cue": "cue.zhulong.eye"
+    },
+    {
+     "id": "zhulong_coil",
+     "nameKey": "combat.move.zhulong_coil.name",
+     "nameZh": "蛇身盤繞",
+     "windup": 1.3,
+     "telegraph": {
+      "shape": "ring",
+      "rIn": 3.0,
+      "rOut": 7.0,
+      "origin": "self"
+     },
+     "dmg": 34,
+     "knock": 9,
+     "recover": 0.9,
+     "tell": "tell.body_tighten",
+     "cue": "cue.zhulong.scales"
+    },
+    {
+     "id": "zhulong_flame",
+     "nameKey": "combat.move.zhulong_flame.name",
+     "nameZh": "炎息",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "cone",
+      "r": 7,
+      "arc": 50,
+      "origin": "self"
+     },
+     "dmg": 38,
+     "knock": 5,
+     "recover": 0.9,
+     "tell": "tell.mouth_glow",
+     "cue": "cue.zhulong.breath"
+    },
+    {
+     "id": "zhulong_ambush",
+     "nameKey": "combat.move.zhulong_ambush.name",
+     "nameZh": "夜行突襲",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "circle",
+      "r": 3.0,
+      "origin": "target",
+      "count": 3,
+      "gap": 0.6
+     },
+     "dmg": 38,
+     "knock": 8,
+     "recover": 1.0,
+     "nightOnly": true,
+     "tell": "tell.ground_ripple",
+     "cue": "cue.zhulong.burrow"
+    },
+    {
+     "id": "zhulong_daynight",
+     "nameKey": "combat.move.zhulong_daynight.name",
+     "nameZh": "燭照天地",
+     "windup": 2.0,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "circle",
+      "r": 7.5,
+      "origin": "self"
+     },
+     "dmg": 70,
+     "knock": 12,
+     "recover": 2.0,
+     "cd": 30,
+     "tell": "tell.eyes_blaze",
+     "cue": "cue.zhulong.toll",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.15
+     },
+     "onomatopoeia": "ono_hong",
+     "opening": {
+      "trigger": "eye_blink",
+      "sec": 2.5,
+      "dmgMul": 1.5,
+      "noteZh": "晝夜切換的一眨眼：破綻 2.5 秒"
+     }
+    }
    ],
-   "dayNight": {"cycleSec": 12, "fromPhase": "p3", "night": {"heroLightR": 7, "telegraphsAlwaysLit": true, "noteZh": "夜晚畫面變暗，但預警一律自發光，不會被黑夜蓋住"}},
+   "dayNight": {
+    "cycleSec": 12,
+    "fromPhase": "p3",
+    "night": {
+     "heroLightR": 7,
+     "telegraphsAlwaysLit": true,
+     "noteZh": "夜晚畫面變暗，但預警一律自發光，不會被黑夜蓋住"
+    }
+   },
    "phases": [
-    {"id": "p1", "hpFrom": 1.0, "hpTo": 0.66, "time": "day", "moves": ["zhulong_gaze", "zhulong_coil", "zhulong_flame"], "attackGap": [0.7, 1.1]},
-    {"id": "p2", "hpFrom": 0.66, "hpTo": 0.33, "time": "night", "moves": ["zhulong_coil", "zhulong_flame", "zhulong_ambush"], "attackGap": [0.6, 1.0],
-     "events": [{"at": 0.5, "id": "zhulong_shenting_returns", "effect": {"addHero": "shenting", "partyMaxOverride": 4}, "noteZh": "沈霆從獸核中被喚回，歸隊參戰；本場隊伍上限暫時變 4 人（提案）"}]},
-    {"id": "p3", "hpFrom": 0.33, "hpTo": 0, "time": "cycle", "moves": ["zhulong_gaze", "zhulong_coil", "zhulong_flame", "zhulong_ambush", "zhulong_daynight"], "attackGap": [0.5, 0.9], "enterMove": "zhulong_daynight"}
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.66,
+     "time": "day",
+     "moves": [
+      "zhulong_gaze",
+      "zhulong_coil",
+      "zhulong_flame"
+     ],
+     "attackGap": [
+      0.7,
+      1.1
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.66,
+     "hpTo": 0.33,
+     "time": "night",
+     "moves": [
+      "zhulong_coil",
+      "zhulong_flame",
+      "zhulong_ambush"
+     ],
+     "attackGap": [
+      0.6,
+      1.0
+     ],
+     "events": [
+      {
+       "at": 0.5,
+       "id": "zhulong_shenting_returns",
+       "effect": {
+        "addHero": "shenting",
+        "partyMaxOverride": 4
+       },
+       "noteZh": "沈霆從獸核中被喚回，歸隊參戰；本場隊伍上限暫時變 4 人（提案）"
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "hpFrom": 0.33,
+     "hpTo": 0,
+     "time": "cycle",
+     "moves": [
+      "zhulong_gaze",
+      "zhulong_coil",
+      "zhulong_flame",
+      "zhulong_ambush",
+      "zhulong_daynight"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ],
+     "enterMove": "zhulong_daynight"
+    }
    ],
    "awaken": {
-    "requires": ["hp_zero"], "input": "interact", "holdSec": 2.0,
-    "humanity": {"type": "purify_zone_on_head", "hero": "baizhi", "sources": ["baizhi_healzone"], "target": 3,
-     "conditionKey": "combat.boss.beast05.humanity", "conditionZh": "白芷把治療區放在燭龍頭部 3 次（女兒面對父親）",
-     "reward": {"flashSec": 3, "dmgTakenMul": 2.0, "lineKey": "story.beast05.father", "lineZh": "……芷兒。", "memory": "memory_beast05"}}
+    "requires": [
+     "hp_zero"
+    ],
+    "input": "interact",
+    "holdSec": 2.0,
+    "humanity": {
+     "type": "purify_zone_on_head",
+     "hero": "baizhi",
+     "sources": [
+      "baizhi_healzone"
+     ],
+     "target": 3,
+     "conditionKey": "combat.boss.beast05.humanity",
+     "conditionZh": "白芷把治療區放在燭龍頭部 3 次（女兒面對父親）",
+     "reward": {
+      "flashSec": 3,
+      "dmgTakenMul": 2.0,
+      "lineKey": "story.beast05.father",
+      "lineZh": "……芷兒。",
+      "memory": "memory_beast05"
+     }
+    }
    },
    "summon": {
-    "id": "summon_zhulong", "nameKey": "combat.summon.summon_zhulong.name", "nameZh": "召喚：燭龍・晝夜輪轉", "unlock": "5-2", "cd": 60, "durationSec": 10, "unrewindable": true,
-    "params": {"day": {"partyDmgMul": 1.25, "regenPctPerSec": 0.02}, "night": {"enemySlow": 0.5, "enemyWindupMul": 1.5}, "toggleSec": 5, "palette": "ally"},
+    "id": "summon_zhulong",
+    "nameKey": "combat.summon.summon_zhulong.name",
+    "nameZh": "召喚：燭龍・晝夜輪轉",
+    "unlock": "5-2",
+    "cd": 60,
+    "durationSec": 10,
+    "unrewindable": true,
+    "params": {
+     "day": {
+      "partyDmgMul": 1.25,
+      "regenPctPerSec": 0.02
+     },
+     "night": {
+      "enemySlow": 0.5,
+      "enemyWindupMul": 1.5
+     },
+     "toggleSec": 5,
+     "palette": "ally"
+    },
     "descZh": "燭龍睜眼為晝：全隊傷害 ×1.25 並回血；閉眼為夜：敵人減速、預備時間變長",
-    "cutIn": {"nameKey": "combat.summon.summon_zhulong.name", "portrait": "cutin_beast05", "sec": 1.0, "timeScale": 0}
+    "cutIn": {
+     "nameKey": "combat.summon.summon_zhulong.name",
+     "portrait": "cutin_beast05",
+     "sec": 1.0,
+     "timeScale": 0
+    }
    },
    "next": "kaiju05"
   },
   {
-   "id": "beast06", "model": "beast06", "stage": "6-1", "zone": 6,
-   "nameKey": "combat.boss.beast06.name", "nameZh": "帝江／藏鏡者", "titleKey": "combat.boss.beast06.title", "titleZh": "叛神・藏鏡者",
+   "id": "beast06",
+   "model": "beast06",
+   "stage": "6-1",
+   "zone": 6,
+   "nameKey": "combat.boss.beast06.name",
+   "nameZh": "帝江／藏鏡者",
+   "titleKey": "combat.boss.beast06.title",
+   "titleZh": "叛神・藏鏡者",
    "lore": "〈西山經〉渾敦無面目，是識歌舞",
-   "scale": {"dungeonHeight": 8, "radius": 2.4},
-   "stats": {"hp": 23000, "speed": 2.6, "poise": 700, "staggerSec": 2.0, "staggerMul": 1.5, "knockScale": 0.02},
+   "scale": {
+    "dungeonHeight": 8,
+    "radius": 2.4
+   },
+   "stats": {
+    "hp": 21000,
+    "speed": 2.6,
+    "poise": 700,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.02
+   },
    "ttkFraction": 0.7,
    "moves": [
-    {"id": "dijiang_bell", "nameKey": "combat.move.dijiang_bell.name", "nameZh": "編鐘鳴響", "windup": 1.0,
-     "telegraph": {"shape": "ring", "rIn": 2.0, "rOut": 7.0, "origin": "self"}, "dmg": 44, "knock": 9, "recover": 0.8,
-     "tell": "tell.bells_swing", "cue": "cue.dijiang.bell"},
-    {"id": "dijiang_trample", "nameKey": "combat.move.dijiang_trample.name", "nameZh": "六足踐踏", "windup": 0.8,
-     "telegraph": {"shape": "circle", "r": 2.6, "origin": "predict", "count": 6, "gap": 0.2}, "dmg": 36, "knock": 6, "recover": 1.0,
-     "tell": "tell.legs_rise", "cue": "cue.dijiang.stomp"},
-    {"id": "dijiang_mirror", "nameKey": "combat.move.dijiang_mirror.name", "nameZh": "鏡像複製", "windup": 1.0,
-     "telegraph": {"shape": "mirror_of_active_skill", "origin": "self"}, "dmg": 40, "knock": 8, "recover": 0.9,
-     "mirrorMap": {
-      "weiyan": {"shape": "rect", "len": 6.5, "w": 1.6, "origin": "self"},
-      "shenting": {"shape": "circle", "r": 1.8, "origin": "around", "count": 5, "gap": 0.2},
-      "baizhi": {"shape": "circle", "r": 3.4, "origin": "target"},
-      "yueli": {"shape": "circle", "r": 4.0, "origin": "self"},
-      "hailan": {"shape": "rect", "len": 7, "w": 1.6, "origin": "self"},
-      "shipo": {"shape": "cone", "r": 3.0, "arc": 120, "origin": "self"}
+    {
+     "id": "dijiang_bell",
+     "nameKey": "combat.move.dijiang_bell.name",
+     "nameZh": "編鐘鳴響",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "ring",
+      "rIn": 2.0,
+      "rOut": 7.0,
+      "origin": "self"
      },
-     "tell": "tell.face_mirror", "cue": "cue.dijiang.mirror", "noteZh": "冷鏡面臉映出操作中隊員，複製他的技能（預警形狀照該技能）"},
-    {"id": "dijiang_wings", "nameKey": "combat.move.dijiang_wings.name", "nameZh": "四翼火焰", "windup": 1.0,
-     "telegraph": {"shape": "cone", "r": 7, "arc": 140, "origin": "self"}, "dmg": 46, "knock": 10, "recover": 0.9,
-     "tell": "tell.wings_flare", "cue": "cue.dijiang.flame"},
-    {"id": "dijiang_chaos", "nameKey": "combat.move.dijiang_chaos.name", "nameZh": "混沌囊爆", "windup": 1.2,
-     "telegraph": {"shape": "circle", "r": 4.0, "origin": "target"}, "dmg": 50, "knock": 10, "recover": 1.0,
-     "tell": "tell.sac_swell", "cue": "cue.dijiang.pulse"},
-    {"id": "dijiang_rewind", "nameKey": "combat.move.dijiang_rewind.name", "nameZh": "逆熵", "windup": 2.0, "dmg": 0, "recover": 0.5, "cd": 20,
-     "telegraph": null, "channel": true, "rewindSec": 5, "rewinds": ["bossHp", "positions", "heroProjectiles"],
-     "interruptBy": "unrewindable", "interruptOpening": {"sec": 3.0, "dmgMul": 1.5},
-     "tell": "tell.clock_ripple", "cue": "cue.dijiang.reverse_bell",
-     "noteZh": "倒轉最近 5 秒：他受到的傷害、雙方站位、隊員剛放出的招都退回去。只有不可倒轉之力能打斷：月璃的聖女的奇蹟、五個獸魂召喚、沈霆與白芷的合力技；打斷後破綻 3 秒"},
-    {"id": "dijiang_ult", "nameKey": "combat.move.dijiang_ult.name", "nameZh": "混沌歸一", "windup": 1.8, "isUlt": true,
-     "telegraph": {"shape": "circle", "r": 7.5, "origin": "self"}, "dmg": 80, "knock": 14, "recover": 2.0, "cd": 30,
-     "tell": "tell.sac_implode", "cue": "cue.dijiang.choir",
-     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.16}, "onomatopoeia": "ono_weng"}
+     "dmg": 44,
+     "knock": 9,
+     "recover": 0.8,
+     "tell": "tell.bells_swing",
+     "cue": "cue.dijiang.bell"
+    },
+    {
+     "id": "dijiang_trample",
+     "nameKey": "combat.move.dijiang_trample.name",
+     "nameZh": "六足踐踏",
+     "windup": 0.8,
+     "telegraph": {
+      "shape": "circle",
+      "r": 2.6,
+      "origin": "predict",
+      "count": 6,
+      "gap": 0.2
+     },
+     "dmg": 36,
+     "knock": 6,
+     "recover": 1.0,
+     "tell": "tell.legs_rise",
+     "cue": "cue.dijiang.stomp"
+    },
+    {
+     "id": "dijiang_mirror",
+     "nameKey": "combat.move.dijiang_mirror.name",
+     "nameZh": "鏡像複製",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "mirror_of_active_skill",
+      "origin": "self"
+     },
+     "dmg": 40,
+     "knock": 8,
+     "recover": 0.9,
+     "mirrorMap": {
+      "weiyan": {
+       "shape": "rect",
+       "len": 6.5,
+       "w": 1.6,
+       "origin": "self"
+      },
+      "shenting": {
+       "shape": "circle",
+       "r": 1.8,
+       "origin": "around",
+       "count": 5,
+       "gap": 0.2
+      },
+      "baizhi": {
+       "shape": "circle",
+       "r": 3.4,
+       "origin": "target"
+      },
+      "yueli": {
+       "shape": "circle",
+       "r": 4.0,
+       "origin": "self"
+      },
+      "hailan": {
+       "shape": "rect",
+       "len": 7,
+       "w": 1.6,
+       "origin": "self"
+      },
+      "shipo": {
+       "shape": "cone",
+       "r": 3.0,
+       "arc": 120,
+       "origin": "self"
+      }
+     },
+     "tell": "tell.face_mirror",
+     "cue": "cue.dijiang.mirror",
+     "noteZh": "冷鏡面臉映出操作中隊員，複製他的技能（預警形狀照該技能）"
+    },
+    {
+     "id": "dijiang_wings",
+     "nameKey": "combat.move.dijiang_wings.name",
+     "nameZh": "四翼火焰",
+     "windup": 1.1,
+     "telegraph": {
+      "shape": "cone",
+      "r": 7,
+      "arc": 140,
+      "origin": "self"
+     },
+     "dmg": 46,
+     "knock": 10,
+     "recover": 0.9,
+     "tell": "tell.wings_flare",
+     "cue": "cue.dijiang.flame"
+    },
+    {
+     "id": "dijiang_chaos",
+     "nameKey": "combat.move.dijiang_chaos.name",
+     "nameZh": "混沌囊爆",
+     "windup": 1.2,
+     "telegraph": {
+      "shape": "circle",
+      "r": 4.0,
+      "origin": "target"
+     },
+     "dmg": 50,
+     "knock": 10,
+     "recover": 1.0,
+     "tell": "tell.sac_swell",
+     "cue": "cue.dijiang.pulse"
+    },
+    {
+     "id": "dijiang_rewind",
+     "nameKey": "combat.move.dijiang_rewind.name",
+     "nameZh": "逆熵",
+     "windup": 2.0,
+     "dmg": 0,
+     "recover": 0.5,
+     "cd": 20,
+     "telegraph": null,
+     "channel": true,
+     "rewindSec": 5,
+     "rewinds": [
+      "bossHp",
+      "positions",
+      "heroProjectiles"
+     ],
+     "interruptBy": "unrewindable",
+     "interruptOpening": {
+      "sec": 3.0,
+      "dmgMul": 1.5
+     },
+     "tell": "tell.clock_ripple",
+     "cue": "cue.dijiang.reverse_bell",
+     "noteZh": "倒轉最近 5 秒：他受到的傷害、雙方站位、隊員剛放出的招都退回去。只有不可倒轉之力能打斷：月璃的聖女的奇蹟、五個獸魂召喚、沈霆與白芷的合力技；打斷後破綻 3 秒"
+    },
+    {
+     "id": "dijiang_ult",
+     "nameKey": "combat.move.dijiang_ult.name",
+     "nameZh": "混沌歸一",
+     "windup": 1.8,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "circle",
+      "r": 7.5,
+      "origin": "self"
+     },
+     "dmg": 80,
+     "knock": 14,
+     "recover": 2.0,
+     "cd": 30,
+     "tell": "tell.sac_implode",
+     "cue": "cue.dijiang.choir",
+     "impactFrame": {
+      "intensity": 1.0,
+      "invert": true,
+      "hitstop": 0.16
+     },
+     "onomatopoeia": "ono_weng"
+    }
    ],
    "phases": [
-    {"id": "p1", "scripted": true, "noFail": true, "hpLock": true, "durationSec": 40, "endsWhen": ["time", "party_two_down"],
-     "moves": ["dijiang_bell", "dijiang_trample", "dijiang_mirror", "dijiang_rewind"], "attackGap": [0.4, 0.7], "moveOverrides": {"dijiang_rewind": {"cd": 12}},
+    {
+     "id": "p1",
+     "scripted": true,
+     "noFail": true,
+     "hpLock": true,
+     "durationSec": 40,
+     "endsWhen": [
+      "time",
+      "party_two_down"
+     ],
+     "moves": [
+      "dijiang_bell",
+      "dijiang_trample",
+      "dijiang_mirror",
+      "dijiang_rewind"
+     ],
+     "attackGap": [
+      0.4,
+      0.7
+     ],
+     "moveOverrides": {
+      "dijiang_rewind": {
+       "cd": 12
+      }
+     },
      "noteZh": "實力壓制：他的血量每 12 秒倒轉回滿，隊員接連倒下但不會全滅。畫面明示「時間被倒轉」，40 秒或兩人倒下後進入古神降臨過場",
-     "exit": {"event": "ancient_gods_descend", "effect": {"reviveAll": 1.0, "rewindBecomesInterruptible": true}}},
-    {"id": "p2", "hpFrom": 1.0, "hpTo": 0.3, "moves": ["dijiang_bell", "dijiang_trample", "dijiang_mirror", "dijiang_wings", "dijiang_chaos", "dijiang_rewind", "dijiang_ult"], "attackGap": [0.5, 0.9],
-     "noteZh": "古神相助後的鏡像戰；打到 30% 時全員力量灌進衛焰，超大變身進入巨獸決戰 kaiju06"}
+     "exit": {
+      "event": "ancient_gods_descend",
+      "effect": {
+       "reviveAll": 1.0,
+       "rewindBecomesInterruptible": true
+      }
+     }
+    },
+    {
+     "id": "p2",
+     "hpFrom": 1.0,
+     "hpTo": 0.3,
+     "moves": [
+      "dijiang_bell",
+      "dijiang_trample",
+      "dijiang_mirror",
+      "dijiang_wings",
+      "dijiang_chaos",
+      "dijiang_rewind",
+      "dijiang_ult"
+     ],
+     "attackGap": [
+      0.5,
+      0.9
+     ],
+     "noteZh": "古神相助後的鏡像戰；打到 30% 時全員力量灌進衛焰，超大變身進入巨獸決戰 kaiju06"
+    }
    ],
-   "onEnd": {"at": 0.3, "transitionTo": "kaiju06", "event": "divine_transform"},
+   "onEnd": {
+    "at": 0.3,
+    "transitionTo": "kaiju06",
+    "event": "divine_transform"
+   },
    "awaken": null,
    "awakenNoteZh": "叛神不能喚醒（STORY 第八節）；擊敗他的是 kaiju06",
    "summon": null,
    "summonNoteZh": "不成為召喚技；kaiju06 擊敗後解鎖無雙「神焰・畢方」",
    "next": "kaiju06"
+  }
+ ],
+ "minibosses": [
+  {
+   "id": "miniboss01",
+   "base": "enemy06",
+   "model": "enemy06",
+   "modelScale": 1.8,
+   "stage": "1-1",
+   "zone": 1,
+   "levelRef": {
+    "stage": "1-1",
+    "room": "nest",
+    "id": "enemy06",
+    "variantContains": "小型巨獸"
+   },
+   "nameKey": "combat.boss.miniboss01.name",
+   "nameZh": "小型巨獸",
+   "titleKey": "combat.boss.miniboss01.title",
+   "titleZh": "巢穴之主・小型巨獸",
+   "status": "暫代：enemy06 放大 1.8 倍並帶獸核，等專屬模型",
+   "scale": {
+    "dungeonHeight": 4.3,
+    "radius": 1.6
+   },
+   "stats": {
+    "hp": 3000,
+    "speed": 2.6,
+    "poise": 220,
+    "staggerSec": 2.0,
+    "staggerMul": 1.5,
+    "knockScale": 0.1
+   },
+   "moves": [
+    {
+     "id": "mini_slam",
+     "nameKey": "combat.move.mini_slam.name",
+     "nameZh": "甲殼重砸",
+     "windup": 1.0,
+     "telegraph": {
+      "shape": "circle",
+      "r": 4.0,
+      "origin": "self"
+     },
+     "dmg": 18,
+     "knock": 8,
+     "recover": 1.0,
+     "opening": {
+      "trigger": "after_move",
+      "sec": 1.4,
+      "dmgMul": 1.3,
+      "noteZh": "前肢卡進地面"
+     },
+     "tell": "tell.rear_up",
+     "cue": "cue.enemy.roar_low"
+    },
+    {
+     "id": "mini_sweep",
+     "nameKey": "combat.move.mini_sweep.name",
+     "nameZh": "甲殼橫掃",
+     "windup": 0.9,
+     "telegraph": {
+      "shape": "cone",
+      "r": 5.5,
+      "arc": 140,
+      "origin": "self"
+     },
+     "dmg": 14,
+     "knock": 9,
+     "recover": 0.8,
+     "tell": "tell.twist_body",
+     "cue": "cue.enemy.grunt"
+    },
+    {
+     "id": "mini_charge",
+     "nameKey": "combat.move.mini_charge.name",
+     "nameZh": "巢穴衝撞",
+     "windup": 1.1,
+     "telegraph": {
+      "shape": "rect",
+      "len": 12,
+      "w": 2.4,
+      "origin": "self"
+     },
+     "dmg": 20,
+     "knock": 10,
+     "speed": 14,
+     "recover": 0.8,
+     "opening": {
+      "trigger": "hit_pillar",
+      "sec": 1.8,
+      "dmgMul": 1.5,
+      "noteZh": "撞上掩體：破綻"
+     },
+     "tell": "tell.paw_scrape",
+     "cue": "cue.enemy.roar_low"
+    },
+    {
+     "id": "mini_brood",
+     "nameKey": "combat.move.mini_brood.name",
+     "nameZh": "獸核共鳴",
+     "windup": 1.4,
+     "isUlt": true,
+     "telegraph": {
+      "shape": "ring",
+      "rIn": 2.0,
+      "rOut": 6.0,
+      "origin": "self"
+     },
+     "dmg": 30,
+     "knock": 10,
+     "recover": 1.5,
+     "cd": 20,
+     "adds": {
+      "enemy03": 6
+     },
+     "tell": "tell.core_flash",
+     "cue": "cue.enemy.roar_low",
+     "impactFrame": {
+      "intensity": 0.9,
+      "invert": true,
+      "hitstop": 0.12
+     },
+     "onomatopoeia": "ono_hong",
+     "noteZh": "背上獸核發光，震波外圈傷人、貼身安全，並喚醒巢裡的幼獸"
+    }
+   ],
+   "phases": [
+    {
+     "id": "p1",
+     "hpFrom": 1.0,
+     "hpTo": 0.5,
+     "moves": [
+      "mini_slam",
+      "mini_sweep",
+      "mini_charge"
+     ],
+     "attackGap": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "id": "p2",
+     "hpFrom": 0.5,
+     "hpTo": 0,
+     "moves": [
+      "mini_slam",
+      "mini_sweep",
+      "mini_charge",
+      "mini_brood"
+     ],
+     "attackGap": [
+      0.6,
+      1.0
+     ],
+     "enterMove": "mini_brood"
+    }
+   ],
+   "linkedProp": "prop_nestcore",
+   "awaken": null,
+   "summon": null,
+   "noteZh": "教學首領：不喚醒、不成為召喚；巢核沒打掉時 mini_brood 多生 3 隻"
   }
  ]
 }

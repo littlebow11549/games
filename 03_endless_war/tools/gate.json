@@ -46,6 +46,16 @@
      "cmd": "node 03_endless_war/levels/check-levels.mjs"
     }
    ]
+  },
+  "07": {
+   "name": "戰鬥數值",
+   "owner": "game-combat",
+   "checks": [
+    {
+     "id": "combat-data",
+     "cmd": "node --test 03_endless_war/tools/tests/combat-data.test.mjs"
+    }
+   ]
   }
  }
 }

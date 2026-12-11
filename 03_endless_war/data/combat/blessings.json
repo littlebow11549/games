@@ -1,0 +1,723 @@
+{
+ "version": 1,
+ "note": "精靈祝福（spirit19～26，AR-035 未來角色備選精靈）。只在當次副本有效，類似 Hades 的眾神祝福。房間在 levels 寫 bless 池（bless01～08）。",
+ "slots": {
+  "attack": "普攻",
+  "skill": "技能鍵技能",
+  "dodge": "閃避",
+  "tagIn": "登場技",
+  "ult": "大招／合力技",
+  "passive": "被動"
+ },
+ "rarity": {
+  "tiers": [
+   {
+    "id": "common",
+    "nameZh": "一般",
+    "weight": 70
+   },
+   {
+    "id": "rare",
+    "nameZh": "稀有",
+    "weight": 25
+   },
+   {
+    "id": "legendary",
+    "nameZh": "傳說",
+    "weight": 5
+   }
+  ],
+  "legendaryBonusPerIntensityAbove3": 2,
+  "vaultMinRarity": "rare",
+  "valueZeroMeans": "該稀有度不出現（例如 bless03_c 只有傳說）"
+ },
+ "offer": {
+  "cards": 3,
+  "pick": 1,
+  "rule": "清完房間後出現。levels 房間的 bless.pool 列出的精靈優先上桌；不足 3 張時從本關可用精靈補；三張卡來自不同精靈。每張卡是該精靈一個祝福，稀有度依權重抽",
+  "rerollPerStage": 0,
+  "introduceAt": "1-1"
+ },
+ "stacking": {
+  "sameBlessing": "再選到同一個祝福＝等級 +1（最多 3），數值 = 稀有度基礎值 + perLevel ×（等級 − 1）；拿到更高稀有度則保留等級、換成高稀有度基礎值",
+  "slotBound": "attack、skill、dodge、tagIn、ult 每種只能有一個；選新的會詢問是否取代舊的",
+  "passive": "被動可以疊不同的；同一數值類別相加，不同類別相乘",
+  "caps": {
+   "dmgTakenReduction": 0.3,
+   "moveSpeedBonus": 0.3,
+   "cooldownReduction": 0.5,
+   "dotReduction": 1.0
+  },
+  "scope": "全隊共用（三人都吃到），離開副本或全滅（依難度 wipeRule）時清空",
+  "maxLevel": 3
+ },
+ "spirits": [
+  {
+   "id": "bless01",
+   "spirit": "spirit19",
+   "spiritCode": "R01",
+   "nameKey": "combat.bless.bless01.spirit",
+   "nameZh": "鹿蜀",
+   "abilityZh": "踏歌",
+   "loreZh": "馬形白首、虎紋赤尾，聲如謠",
+   "vfx": "fx_spirit19_appear",
+   "blessings": [
+    {
+     "id": "bless01_a",
+     "slot": "attack",
+     "nameKey": "combat.bless.bless01_a.name",
+     "nameZh": "踏歌連擊",
+     "descKey": "combat.bless.bless01_a.desc",
+     "descZh": "連段最後一擊傷害 +{v}%，並踏出 2 m 蹄波",
+     "values": {
+      "common": 30,
+      "rare": 45,
+      "legendary": 60
+     },
+     "perLevel": 10,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "weiyan",
+       "skill": "weiyan_atk",
+       "descZh": "火拳第三擊的蹄波附燃燒"
+      },
+      {
+       "hero": "shipo",
+       "skill": "shipo_atk",
+       "descZh": "岩拳重擊的蹄波範圍 +1 m"
+      }
+     ]
+    },
+    {
+     "id": "bless01_b",
+     "slot": "dodge",
+     "nameKey": "combat.bless.bless01_b.name",
+     "nameZh": "長躍",
+     "descKey": "combat.bless.bless01_b.desc",
+     "descZh": "閃避距離 +{v}%；依拍連續三次閃避，第三次變長躍並多 0.2 s 無敵",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 5,
+     "unit": "pct"
+    },
+    {
+     "id": "bless01_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless01_c.name",
+     "nameZh": "歌聲",
+     "descKey": "combat.bless.bless01_c.desc",
+     "descZh": "每 8 秒下一次命中追加 {v} 點傷害",
+     "values": {
+      "common": 40,
+      "rare": 60,
+      "legendary": 80
+     },
+     "perLevel": 15,
+     "unit": "flat"
+    },
+    {
+     "id": "bless01_d",
+     "slot": "tagIn",
+     "nameKey": "combat.bless.bless01_d.name",
+     "nameZh": "節拍登場",
+     "descKey": "combat.bless.bless01_d.desc",
+     "descZh": "閃避後 1 秒內切換，登場技傷害 +{v}%",
+     "values": {
+      "common": 50,
+      "rare": 75,
+      "legendary": 100
+     },
+     "perLevel": 15,
+     "unit": "pct"
+    }
+   ]
+  },
+  {
+   "id": "bless02",
+   "spirit": "spirit20",
+   "spiritCode": "R02",
+   "nameKey": "combat.bless.bless02.spirit",
+   "nameZh": "夫諸",
+   "abilityZh": "引潮堤",
+   "loreZh": "白鹿四角，見則其邑大水",
+   "vfx": "fx_spirit20_appear",
+   "blessings": [
+    {
+     "id": "bless02_a",
+     "slot": "skill",
+     "nameKey": "combat.bless.bless02_a.name",
+     "nameZh": "引潮",
+     "descKey": "combat.bless.bless02_a.desc",
+     "descZh": "技能鍵技能落地後立起 6 m 水脊 4 秒，擋下敵方投射物；水脊長度 +{v}%",
+     "values": {
+      "common": 0,
+      "rare": 25,
+      "legendary": 50
+     },
+     "perLevel": 15,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "hailan",
+       "skill": "hailan_tidedash",
+       "descZh": "潮汐突進的水脊沿整條衝刺路線，長度 ×1.5"
+      }
+     ]
+    },
+    {
+     "id": "bless02_b",
+     "slot": "attack",
+     "nameKey": "combat.bless.bless02_b.name",
+     "nameZh": "潮濕",
+     "descKey": "combat.bless.bless02_b.desc",
+     "descZh": "普攻讓敵人濕潤 4 秒，移動 -{v}%",
+     "values": {
+      "common": 10,
+      "rare": 15,
+      "legendary": 20
+     },
+     "perLevel": 3,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "shenting",
+       "skill": "shenting_chain",
+       "descZh": "連鎖閃電打濕潤的敵人傷害 +35%，跳躍次數 +1"
+      },
+      {
+       "hero": "shenting",
+       "skill": "shenting_atk",
+       "descZh": "雷槍打濕潤的敵人暈眩 +0.2 s"
+      }
+     ]
+    },
+    {
+     "id": "bless02_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless02_c.name",
+     "nameZh": "大水",
+     "descKey": "combat.bless.bless02_c.desc",
+     "descZh": "站在水中時傷害 +{v}%、移動 +10%",
+     "values": {
+      "common": 8,
+      "rare": 12,
+      "legendary": 16
+     },
+     "perLevel": 3,
+     "unit": "pct"
+    },
+    {
+     "id": "bless02_d",
+     "slot": "dodge",
+     "nameKey": "combat.bless.bless02_d.name",
+     "nameZh": "堤岸",
+     "descKey": "combat.bless.bless02_d.desc",
+     "descZh": "閃避穿過敵方投射物時抵銷它，每顆回 {v} HP",
+     "values": {
+      "common": 2,
+      "rare": 3,
+      "legendary": 4
+     },
+     "perLevel": 1,
+     "unit": "flat"
+    }
+   ]
+  },
+  {
+   "id": "bless03",
+   "spirit": "spirit21",
+   "spiritCode": "R03",
+   "nameKey": "combat.bless.bless03.spirit",
+   "nameZh": "精衛",
+   "abilityZh": "銜石歸點",
+   "loreZh": "烏形花頭、白喙赤足，銜木石以堙東海",
+   "vfx": "fx_spirit21_appear",
+   "blessings": [
+    {
+     "id": "bless03_a",
+     "slot": "tagIn",
+     "nameKey": "combat.bless.bless03_a.name",
+     "nameZh": "歸點登場",
+     "descKey": "combat.bless.bless03_a.desc",
+     "descZh": "登場的隊員出現在上一次閃避的落點，沿途投石造成 {v} 點傷害",
+     "values": {
+      "common": 30,
+      "rare": 45,
+      "legendary": 60
+     },
+     "perLevel": 10,
+     "unit": "flat"
+    },
+    {
+     "id": "bless03_b",
+     "slot": "attack",
+     "nameKey": "combat.bless.bless03_b.name",
+     "nameZh": "填海",
+     "descKey": "combat.bless.bless03_b.desc",
+     "descZh": "每 5 次命中，0.6 s 後在目標落石（我方提示圈）造成 {v} 點傷害",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 8,
+     "unit": "flat"
+    },
+    {
+     "id": "bless03_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless03_c.name",
+     "nameZh": "不屈",
+     "descKey": "combat.bless.bless03_c.desc",
+     "descZh": "每房一次：隊員受到致命傷時留 1 HP 並無敵 1 s；傳說另回 {v}% HP",
+     "values": {
+      "common": 0,
+      "rare": 0,
+      "legendary": 20
+     },
+     "perLevel": 10,
+     "unit": "pct"
+    },
+    {
+     "id": "bless03_d",
+     "slot": "skill",
+     "nameKey": "combat.bless.bless03_d.name",
+     "nameZh": "標記",
+     "descKey": "combat.bless.bless03_d.desc",
+     "descZh": "技能命中的敵人被標記 6 秒，受到的登場技傷害 +{v}%",
+     "values": {
+      "common": 15,
+      "rare": 20,
+      "legendary": 25
+     },
+     "perLevel": 5,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "shenting",
+       "skill": "shenting_chain",
+       "descZh": "每一跳都會標記"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bless04",
+   "spirit": "spirit22",
+   "spiritCode": "R04",
+   "nameKey": "combat.bless.bless04.spirit",
+   "nameZh": "耳鼠",
+   "abilityZh": "尾帆借流",
+   "loreZh": "鼠身兔首、以尾飛，食之可禦百毒",
+   "vfx": "fx_spirit22_appear",
+   "blessings": [
+    {
+     "id": "bless04_a",
+     "slot": "dodge",
+     "nameKey": "combat.bless.bless04_a.name",
+     "nameZh": "借流",
+     "descKey": "combat.bless.bless04_a.desc",
+     "descZh": "閃避冷卻 -{v}%，閃避途中可轉向一次",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 5,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "hailan",
+       "skill": "hailan_glide",
+       "descZh": "飛魚躍滑翔距離 +2 m"
+      }
+     ]
+    },
+    {
+     "id": "bless04_b",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless04_b.name",
+     "nameZh": "尾帆",
+     "descKey": "combat.bless.bless04_b.desc",
+     "descZh": "移動 +{v}%；閃避後 1 秒內下一擊傷害 +30%",
+     "values": {
+      "common": 8,
+      "rare": 12,
+      "legendary": 16
+     },
+     "perLevel": 2,
+     "unit": "pct"
+    },
+    {
+     "id": "bless04_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless04_c.name",
+     "nameZh": "禦百毒",
+     "descKey": "combat.bless.bless04_c.desc",
+     "descZh": "持續傷害（毒、燃燒、毒澤）減少 {v}%",
+     "values": {
+      "common": 50,
+      "rare": 75,
+      "legendary": 100
+     },
+     "perLevel": 10,
+     "unit": "pct"
+    }
+   ]
+  },
+  {
+   "id": "bless05",
+   "spirit": "spirit23",
+   "spiritCode": "R05",
+   "nameKey": "combat.bless.bless05.spirit",
+   "nameZh": "乘黃",
+   "abilityZh": "接力躍",
+   "loreZh": "狐形背角，乘之壽二千歲",
+   "vfx": "fx_spirit23_appear",
+   "blessings": [
+    {
+     "id": "bless05_a",
+     "slot": "tagIn",
+     "nameKey": "combat.bless.bless05_a.name",
+     "nameZh": "接力躍",
+     "descKey": "combat.bless.bless05_a.desc",
+     "descZh": "閃避後 1.5 秒內切換，登場的隊員朝同方向再衝一段，登場技傷害 +{v}%",
+     "values": {
+      "common": 40,
+      "rare": 60,
+      "legendary": 80
+     },
+     "perLevel": 10,
+     "unit": "pct"
+    },
+    {
+     "id": "bless05_b",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless05_b.name",
+     "nameZh": "背角",
+     "descKey": "combat.bless.bless05_b.desc",
+     "descZh": "切換冷卻 -{v}%",
+     "values": {
+      "common": 25,
+      "rare": 35,
+      "legendary": 50
+     },
+     "perLevel": 5,
+     "unit": "pct"
+    },
+    {
+     "id": "bless05_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless05_c.name",
+     "nameZh": "長壽",
+     "descKey": "combat.bless.bless05_c.desc",
+     "descZh": "全隊最大 HP +{v}%",
+     "values": {
+      "common": 10,
+      "rare": 15,
+      "legendary": 20
+     },
+     "perLevel": 3,
+     "unit": "pct"
+    },
+    {
+     "id": "bless05_d",
+     "slot": "ult",
+     "nameKey": "combat.bless.bless05_d.name",
+     "nameZh": "接力共鳴",
+     "descKey": "combat.bless.bless05_d.desc",
+     "descZh": "每次切換獲得 {v} 共鳴值",
+     "values": {
+      "common": 2,
+      "rare": 3,
+      "legendary": 4
+     },
+     "perLevel": 1,
+     "unit": "flat"
+    }
+   ]
+  },
+  {
+   "id": "bless06",
+   "spirit": "spirit24",
+   "spiritCode": "R06",
+   "nameKey": "combat.bless.bless06.spirit",
+   "nameZh": "當康",
+   "abilityZh": "拾穗",
+   "loreZh": "豚形有牙，見則天下大穰",
+   "vfx": "fx_spirit24_appear",
+   "blessings": [
+    {
+     "id": "bless06_a",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless06_a.name",
+     "nameZh": "拾穗",
+     "descKey": "combat.bless.bless06_a.desc",
+     "descZh": "敵人倒下有 {v}% 機率掉補給碎片（回 5% HP，要走過去撿）",
+     "values": {
+      "common": 8,
+      "rare": 12,
+      "legendary": 16
+     },
+     "perLevel": 2,
+     "unit": "pct"
+    },
+    {
+     "id": "bless06_b",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless06_b.name",
+     "nameZh": "豐年",
+     "descKey": "combat.bless.bless06_b.desc",
+     "descZh": "清完房間時全隊回 {v}% HP",
+     "values": {
+      "common": 4,
+      "rare": 6,
+      "legendary": 8
+     },
+     "perLevel": 2,
+     "unit": "pct"
+    },
+    {
+     "id": "bless06_c",
+     "slot": "skill",
+     "nameKey": "combat.bless.bless06_c.name",
+     "nameZh": "獠牙翻土",
+     "descKey": "combat.bless.bless06_c.desc",
+     "descZh": "技能鍵技能另外翻起 2.5 m 地面，造成 {v} 點傷害並擊飛 0.5 s",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 8,
+     "unit": "flat",
+     "interactions": [
+      {
+       "hero": "shipo",
+       "skill": "shipo_shell",
+       "descZh": "玄甲盾結束的震擊範圍 +1 m"
+      }
+     ]
+    },
+    {
+     "id": "bless06_d",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless06_d.name",
+     "nameZh": "囤糧",
+     "descKey": "combat.bless.bless06_d.desc",
+     "descZh": "治療與護盾效果 +{v}%",
+     "values": {
+      "common": 15,
+      "rare": 25,
+      "legendary": 35
+     },
+     "perLevel": 5,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "baizhi",
+       "skill": "baizhi_healzone",
+       "descZh": "治療區半徑 +0.6 m"
+      },
+      {
+       "hero": "yueli",
+       "skill": "yueli_dayshield",
+       "descZh": "晝之盾吸收量吃這個加成"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bless07",
+   "spirit": "spirit25",
+   "spiritCode": "R07",
+   "nameKey": "combat.bless.bless07.spirit",
+   "nameZh": "鯥",
+   "abilityZh": "伏流",
+   "loreZh": "魚形牛身、蛇尾有翼，冬死夏生",
+   "vfx": "fx_spirit25_appear",
+   "blessings": [
+    {
+     "id": "bless07_a",
+     "slot": "dodge",
+     "nameKey": "combat.bless.bless07_a.name",
+     "nameZh": "伏流",
+     "descKey": "combat.bless.bless07_a.desc",
+     "descZh": "閃避改成潛地：無敵 +{v} s，冒出時 2 m 震波 20 點傷害",
+     "values": {
+      "common": 0.1,
+      "rare": 0.15,
+      "legendary": 0.2
+     },
+     "perLevel": 0.03,
+     "unit": "sec"
+    },
+    {
+     "id": "bless07_b",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless07_b.name",
+     "nameZh": "冬死夏生",
+     "descKey": "combat.bless.bless07_b.desc",
+     "descZh": "每個副本一次：隊員倒下時以 {v}% HP 復活",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 5,
+     "unit": "pct"
+    },
+    {
+     "id": "bless07_c",
+     "slot": "attack",
+     "nameKey": "combat.bless.bless07_c.name",
+     "nameZh": "蛇尾",
+     "descKey": "combat.bless.bless07_c.desc",
+     "descZh": "普攻附毒，每秒 {v} 點、3 秒，最多疊 3 層",
+     "values": {
+      "common": 3,
+      "rare": 4,
+      "legendary": 5
+     },
+     "perLevel": 1,
+     "unit": "flat",
+     "interactions": [
+      {
+       "hero": "baizhi",
+       "skill": "baizhi_atk",
+       "descZh": "狐火穿透的第二個目標也中毒"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bless08",
+   "spirit": "spirit26",
+   "spiritCode": "R08",
+   "nameKey": "combat.bless.bless08.spirit",
+   "nameZh": "鸞鳥",
+   "abilityZh": "五羽和音",
+   "loreZh": "形如翟而五彩文，見則天下安寧",
+   "vfx": "fx_spirit26_appear",
+   "blessings": [
+    {
+     "id": "bless08_a",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless08_a.name",
+     "nameZh": "五羽和音",
+     "descKey": "combat.bless.bless08_a.desc",
+     "descZh": "依序用出五種不同行動（普攻、技能、閃避派生、登場技、大招或召喚）點亮五羽：淨化全隊並讓下一擊 +{v} 點傷害",
+     "values": {
+      "common": 100,
+      "rare": 150,
+      "legendary": 200
+     },
+     "perLevel": 25,
+     "unit": "flat"
+    },
+    {
+     "id": "bless08_b",
+     "slot": "ult",
+     "nameKey": "combat.bless.bless08_b.name",
+     "nameZh": "和鳴",
+     "descKey": "combat.bless.bless08_b.desc",
+     "descZh": "大招與合力技傷害 +{v}%，放完返還 15 共鳴值",
+     "values": {
+      "common": 20,
+      "rare": 30,
+      "legendary": 40
+     },
+     "perLevel": 5,
+     "unit": "pct",
+     "interactions": [
+      {
+       "hero": "yueli",
+       "skill": "yueli_ult",
+       "descZh": "聖女的奇蹟改成返還 25 共鳴值"
+      }
+     ]
+    },
+    {
+     "id": "bless08_c",
+     "slot": "passive",
+     "nameKey": "combat.bless.bless08_c.name",
+     "nameZh": "天下安寧",
+     "descKey": "combat.bless.bless08_c.desc",
+     "descZh": "受到傷害 -{v}%",
+     "values": {
+      "common": 6,
+      "rare": 9,
+      "legendary": 12
+     },
+     "perLevel": 2,
+     "unit": "pct"
+    },
+    {
+     "id": "bless08_d",
+     "slot": "tagIn",
+     "nameKey": "combat.bless.bless08_d.name",
+     "nameZh": "協奏",
+     "descKey": "combat.bless.bless08_d.desc",
+     "descZh": "登場時全隊 3 秒傷害 +{v}%",
+     "values": {
+      "common": 10,
+      "rare": 15,
+      "legendary": 20
+     },
+     "perLevel": 3,
+     "unit": "pct"
+    }
+   ]
+  }
+ ],
+ "duos": [
+  {
+   "id": "duo01",
+   "requires": [
+    "bless01",
+    "bless08"
+   ],
+   "nameKey": "combat.bless.duo01.name",
+   "nameZh": "歌舞昇平",
+   "descZh": "踏歌的每一拍也算點亮一根鸞羽"
+  },
+  {
+   "id": "duo02",
+   "requires": [
+    "bless02",
+    "bless07"
+   ],
+   "nameKey": "combat.bless.duo02.name",
+   "nameZh": "伏流引潮",
+   "descZh": "潛地閃避冒出時立起水脊"
+  },
+  {
+   "id": "duo03",
+   "requires": [
+    "bless03",
+    "bless05"
+   ],
+   "nameKey": "combat.bless.duo03.name",
+   "nameZh": "銜石接力",
+   "descZh": "歸點登場的投石數量加倍"
+  },
+  {
+   "id": "duo04",
+   "requires": [
+    "bless04",
+    "bless06"
+   ],
+   "nameKey": "combat.bless.duo04.name",
+   "nameZh": "百穀無毒",
+   "descZh": "撿起補給碎片時淨化並加速 2 秒"
+  }
+ ],
+ "duoRule": "已擁有兩隻精靈各一個祝福時，雙精靈和鳴以傳說卡出現在後續的三選一"
+}

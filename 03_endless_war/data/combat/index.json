@@ -8,7 +8,6 @@
   "resonance": "resonance.json",
   "enemies": "enemies.json",
   "bosses": "bosses.json",
-  "kaiju": "kaiju.json",
   "blessings": "blessings.json",
   "difficulty": "difficulty.json",
   "encounters": "encounters.json",
@@ -16,7 +15,13 @@
   "saveSchema": "save-schema.json",
   "presentation": "presentation.json"
  },
- "units": {"distance": "m", "time": "s", "speed": "m/s", "angle": "deg", "damage": "HP（角色 Lv1、難度普通、區域 1 的基準值）"},
+ "units": {
+  "distance": "m",
+  "time": "s",
+  "speed": "m/s",
+  "angle": "deg",
+  "damage": "HP（角色 Lv1、難度普通、區域 1 的基準值）"
+ },
  "i18n": {
   "rule": "玩家看得到的文字只寫語言 key（nameKey／descKey），旁附繁中草稿（nameZh／descZh）。⑩ 介面多語部把草稿搬進語系檔後，程式只讀 key。",
   "keyPrefix": "combat."
@@ -50,5 +55,13 @@
   "notColorOnly": "每個攻擊都附 tell（身體動作預告的動畫 key）與 cue（音效 key），預警不只靠顏色",
   "fairness": "逃離距離 ≤ 移動速度 ×（windup × 難度 windupMul − 反應 0.25 s）＋ 一次閃避距離；見 README 第 4 節"
  },
- "viewWidth": {"dungeonPortrait": 11.5, "dungeonBossPortrait": 15.5, "kaijuPortrait": 180, "note": "副本首領房直式鏡頭橫向 15.5 m（灰模 proto/js/config.js CAM.portrait.widthBoss）；巨獸決戰鏡頭拉遠，暫定 180 m，由 ⑤ 鏡頭定案後回填"}
+ "viewWidth": {
+  "dungeonPortrait": 11.5,
+  "dungeonBossPortrait": 15.5,
+  "kaijuPortrait": null,
+  "note": "副本首領房直式鏡頭橫向 15.5 m（灰模 proto/js/config.js CAM.portrait.widthBoss）；巨獸決戰鏡頭拉遠，暫定 180 m，由 ⑤ 鏡頭定案後回填"
+ },
+ "paused": {
+  "kaiju": "巨獸決戰（kaiju01～06）依中央 2026-12-11 指示暫停，資料未建；bosses[].next 只是預留"
+ }
 }

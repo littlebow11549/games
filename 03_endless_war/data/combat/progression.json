@@ -1,0 +1,474 @@
+{
+ "version": 1,
+ "level": {
+  "max": 20,
+  "xpToNext": {
+   "base": 400,
+   "step": 20,
+   "formulaZh": "升到下一級需要 base + step ×（目前等級 − 1）"
+  },
+  "growth": {
+   "hpPerLevel": 0.06,
+   "dmgPerLevel": 0.07,
+   "formulaZh": "數值 × (1 + 每級成長 × (等級 − 1))"
+  },
+  "sharedXp": true,
+  "benchXpRatio": 1.0,
+  "joinCatchUp": "party_max_level",
+  "noteZh": "經驗全隊共享（場下也拿滿），新加入的人直接拉到隊伍最高等級"
+ },
+ "xp": {
+  "roomByIntensity": {
+   "1": 20,
+   "2": 30,
+   "3": 45,
+   "4": 60,
+   "5": 80
+  },
+  "miniboss": 150,
+  "boss": 300,
+  "kaijuReserved": 300,
+  "replayMul": 0.5,
+  "model": {
+   "roomsPerStage": {
+    "1": 2,
+    "2": 2,
+    "3": 3,
+    "4": 2,
+    "5": 1
+   },
+   "setPieceXp": 150,
+   "noteZh": "測試用每關房間分布估經驗，與 expectedLevel 比對（誤差 ≤ 1 級）"
+  }
+ },
+ "stages": [
+  {
+   "id": "1-1",
+   "zone": 1,
+   "expectedLevel": 1.5,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi"
+   ],
+   "boss": null,
+   "fragment": "frag01",
+   "miniboss": "miniboss01"
+  },
+  {
+   "id": "1-2",
+   "zone": 1,
+   "expectedLevel": 3,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi"
+   ],
+   "boss": "beast01",
+   "fragment": "frag02"
+  },
+  {
+   "id": "2-1",
+   "zone": 2,
+   "expectedLevel": 4.5,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli"
+   ],
+   "boss": null,
+   "fragment": "frag03"
+  },
+  {
+   "id": "2-2",
+   "zone": 2,
+   "expectedLevel": 6,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli"
+   ],
+   "boss": "beast02",
+   "fragment": "frag04"
+  },
+  {
+   "id": "3-1",
+   "zone": 3,
+   "expectedLevel": 7.5,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli",
+    "hailan"
+   ],
+   "boss": null,
+   "fragment": "frag05"
+  },
+  {
+   "id": "3-2",
+   "zone": 3,
+   "expectedLevel": 8.5,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli",
+    "hailan"
+   ],
+   "boss": "beast03",
+   "fragment": "frag06",
+   "bossRoster": [
+    "weiyan",
+    "yueli",
+    "hailan"
+   ]
+  },
+  {
+   "id": "4-1",
+   "zone": 4,
+   "expectedLevel": 10,
+   "roster": [
+    "weiyan",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ],
+   "boss": null,
+   "fragment": "frag07"
+  },
+  {
+   "id": "4-2",
+   "zone": 4,
+   "expectedLevel": 11,
+   "roster": [
+    "weiyan",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ],
+   "boss": "beast04",
+   "fragment": "frag08"
+  },
+  {
+   "id": "5-1",
+   "zone": 5,
+   "expectedLevel": 12,
+   "roster": [
+    "weiyan",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ],
+   "boss": null,
+   "fragment": "frag09"
+  },
+  {
+   "id": "5-2",
+   "zone": 5,
+   "expectedLevel": 13,
+   "roster": [
+    "weiyan",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ],
+   "boss": "beast05",
+   "fragment": "frag10",
+   "bossRoster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ]
+  },
+  {
+   "id": "6-1",
+   "zone": 6,
+   "expectedLevel": 14,
+   "roster": [
+    "weiyan",
+    "shenting",
+    "baizhi",
+    "yueli",
+    "hailan",
+    "shipo"
+   ],
+   "boss": "beast06",
+   "fragment": null
+  }
+ ],
+ "stageOrder": [
+  "1-1",
+  "1-2",
+  "2-1",
+  "2-2",
+  "3-1",
+  "3-2",
+  "4-1",
+  "4-2",
+  "5-1",
+  "5-2",
+  "6-1"
+ ],
+ "unlocks": [
+  {
+   "id": "u_yueli",
+   "type": "hero",
+   "target": "yueli",
+   "stage": "1-2",
+   "event": "beast01_awakened"
+  },
+  {
+   "id": "u_hailan",
+   "type": "hero",
+   "target": "hailan",
+   "stage": "2-2",
+   "event": "beast02_awakened"
+  },
+  {
+   "id": "u_shipo",
+   "type": "hero",
+   "target": "shipo",
+   "stage": "4-1",
+   "event": "story_shipo_defects"
+  },
+  {
+   "id": "u_shenting_return",
+   "type": "hero",
+   "target": "shenting",
+   "stage": "5-2",
+   "event": "zhulong_shenting_returns"
+  },
+  {
+   "id": "u_dodgeSkills",
+   "type": "slot",
+   "target": "dodge",
+   "stage": "1-1",
+   "event": "stage_clear",
+   "noteZh": "1-1 先教普攻、技能、切換；通關後開放閃避派生技（之後加入的隊員加入即有）"
+  },
+  {
+   "id": "u_summon_zhuyan",
+   "type": "summon",
+   "target": "summon_zhuyan",
+   "stage": "1-2",
+   "event": "beast01_awakened"
+  },
+  {
+   "id": "u_summon_xiangliu",
+   "type": "summon",
+   "target": "summon_xiangliu",
+   "stage": "2-2",
+   "event": "beast02_awakened"
+  },
+  {
+   "id": "u_summon_kui",
+   "type": "summon",
+   "target": "summon_kui",
+   "stage": "4-2",
+   "event": "yanlie_returns_core"
+  },
+  {
+   "id": "u_summon_paoxiao",
+   "type": "summon",
+   "target": "summon_paoxiao",
+   "stage": "4-2",
+   "event": "beast04_awakened"
+  },
+  {
+   "id": "u_summon_zhulong",
+   "type": "summon",
+   "target": "summon_zhulong",
+   "stage": "5-2",
+   "event": "beast05_awakened"
+  },
+  {
+   "id": "u_bond_ws",
+   "type": "bond",
+   "target": "bond_weiyan_shenting",
+   "stage": "1-1",
+   "event": "start"
+  },
+  {
+   "id": "u_bond_sb",
+   "type": "bond",
+   "target": "bond_shenting_baizhi",
+   "stage": "3-1",
+   "event": "story_confession"
+  },
+  {
+   "id": "u_bond_yw",
+   "type": "bond",
+   "target": "bond_yueli_weiyan",
+   "stage": "3-2",
+   "event": "story_yueli_calms_weiyan"
+  },
+  {
+   "id": "u_bond_wb",
+   "type": "bond",
+   "target": "bond_weiyan_baizhi",
+   "stage": "4-1",
+   "event": "story_reunite"
+  },
+  {
+   "id": "u_bond_hs",
+   "type": "bond",
+   "target": "bond_hailan_shipo",
+   "stage": "4-2",
+   "event": "beast04_awakened"
+  },
+  {
+   "id": "u_hidden",
+   "type": "stage",
+   "target": "6-1",
+   "requires": {
+    "stageClear": "5-2",
+    "fragments": 10
+   }
+  },
+  {
+   "id": "u_musou",
+   "type": "musou",
+   "target": "musou_divine_bifang",
+   "requires": {
+    "flag": "hiddenCleared"
+   },
+   "noteZh": "巨獸決戰暫停期間，暫以擊敗 beast06 後的終戰結束為準（待中央決定）"
+  },
+  {
+   "id": "u_replayAll",
+   "type": "roster",
+   "target": "all_unlocked",
+   "requires": {
+    "stageClear": "5-2"
+   },
+   "noteZh": "提案：破關後重玩任何關卡都能選所有已解鎖隊員"
+  }
+ ],
+ "summonSlots": {
+  "default": 1,
+  "perStage": {
+   "6-1": 5
+  },
+  "noteZh": "平常帶 1 個獸魂；鏡淵可同時帶 5 個（打斷逆熵用）"
+ },
+ "fragments": [
+  {
+   "id": "frag01",
+   "stage": "1-1",
+   "memoryKey": "story.fragment.frag01"
+  },
+  {
+   "id": "frag02",
+   "stage": "1-2",
+   "memoryKey": "story.fragment.frag02"
+  },
+  {
+   "id": "frag03",
+   "stage": "2-1",
+   "memoryKey": "story.fragment.frag03"
+  },
+  {
+   "id": "frag04",
+   "stage": "2-2",
+   "memoryKey": "story.fragment.frag04"
+  },
+  {
+   "id": "frag05",
+   "stage": "3-1",
+   "memoryKey": "story.fragment.frag05"
+  },
+  {
+   "id": "frag06",
+   "stage": "3-2",
+   "memoryKey": "story.fragment.frag06"
+  },
+  {
+   "id": "frag07",
+   "stage": "4-1",
+   "memoryKey": "story.fragment.frag07"
+  },
+  {
+   "id": "frag08",
+   "stage": "4-2",
+   "memoryKey": "story.fragment.frag08"
+  },
+  {
+   "id": "frag09",
+   "stage": "5-1",
+   "memoryKey": "story.fragment.frag09"
+  },
+  {
+   "id": "frag10",
+   "stage": "5-2",
+   "memoryKey": "story.fragment.frag10"
+  }
+ ],
+ "run": {
+  "blessingsResetOn": "stage_exit",
+  "meterResetOn": "stage_exit",
+  "checkpointRoomTypes": [
+   "rest",
+   "start"
+  ],
+  "wipeRule": "difficulty.levels[].wipeRule"
+ },
+ "records": {
+  "perStage": [
+   "clears",
+   "bestTimeSec",
+   "bestRank",
+   "noHit",
+   "maxCombo",
+   "kills",
+   "deaths"
+  ],
+  "categories": [
+   "normal",
+   "musou"
+  ],
+  "perDifficulty": true,
+  "rank": {
+   "parTimeSec": 720,
+   "S": {
+    "timeMul": 1.0,
+    "maxHitsTaken": 10
+   },
+   "A": {
+    "timeMul": 1.25,
+    "maxHitsTaken": 25
+   },
+   "B": {
+    "timeMul": 1.6,
+    "maxHitsTaken": 50
+   },
+   "C": {}
+  },
+  "noteZh": "無雙紀錄另存 musou 分類；?dev=all 不寫紀錄"
+ },
+ "devAll": {
+  "param": "?dev=all",
+  "storageKey": "endless_war.dev.v1",
+  "writesRecords": false,
+  "api": {
+   "gotoStage": "stageOrder 任一 ID",
+   "gotoBoss": "bosses 的 beast01～06 與 miniboss01",
+   "fillMeter": "共鳴值填滿",
+   "setDifficulty": "easy/normal/hard",
+   "setLevel": "1～20",
+   "unlockAll": "所有隊員、召喚、羈絆、無雙",
+   "grantBlessing": "bless01_a 等祝福 ID",
+   "setOverdrive": "0～100"
+  },
+  "noteZh": "資料契約；入口由 ③ 骨架實作（window.__dev）"
+ }
+}
