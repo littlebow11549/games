@@ -1,0 +1,590 @@
+{
+ "version": 1,
+ "note": "隱藏章為 CG20-24；CG21 起可揭露司鏡身分。portrait 只用於有立繪的 5 位角色。",
+ "speakers": [
+  "weiyan",
+  "shenting",
+  "baizhi",
+  "hailan",
+  "yueli",
+  "shipo",
+  "yanlie",
+  "baichong",
+  "zhuyan",
+  "sijing",
+  "narration"
+ ],
+ "cgs": [
+  {
+   "id": "cg01_prologue-city",
+   "cg": 1,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "prologue",
+   "timing": "before_stage",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l2"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg02_first-mission",
+   "cg": 2,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "sijing",
+     "key": "story.cg02.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg02.l2",
+     "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg02.l3",
+     "portrait": "portrait_shenting_neutral"
+    }
+   ]
+  },
+  {
+   "id": "cg03_zhuyan-rises",
+   "cg": 3,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_intro",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg03.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg03.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg03.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg04_yueli-descends",
+   "cg": 4,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg04.l1"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg04.l2",
+     "portrait": "portrait_yueli_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg04.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg05_the-bet",
+   "cg": 5,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "weiyan",
+     "key": "story.cg05.l1",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg05.l2",
+     "portrait": "portrait_baizhi_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg05.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg06_save-me",
+   "cg": 6,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "zhuyan",
+     "key": "story.cg06.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg06.l2",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg06.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg07_hailan-ambush",
+   "cg": 7,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "2-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "hailan",
+     "key": "story.cg07.l1",
+     "portrait": "portrait_hailan_angry"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg07.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg07.l3",
+     "portrait": "portrait_hailan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg08_village-memory",
+   "cg": 8,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "2-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg08.l1"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg08.l2",
+     "portrait": "portrait_hailan_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg08.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg09_confession",
+   "cg": 9,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-1",
+   "timing": "stage_mid",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg09.l1",
+     "portrait": "portrait_baizhi_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg09.l2",
+     "portrait": "portrait_shenting_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg09.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg10_kui-shield",
+   "cg": 10,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "boss_fight",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg10.l1"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg10.l2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg10.l3",
+     "portrait": "portrait_shenting_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg11_fall",
+   "cg": 11,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "boss_end",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg11.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg11.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg11.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg12_blame",
+   "cg": 12,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "after_boss",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg12.l1",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg12.l2",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg12.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg13_shipo-defects",
+   "cg": 13,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "4-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "shipo",
+     "key": "story.cg13.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg13.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg13.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg14_brother",
+   "cg": 14,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "4-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l1"
+    },
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l2"
+    },
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg15_father",
+   "cg": 15,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-1",
+   "timing": "stage_mid",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg15.l1",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "baichong",
+     "key": "story.cg15.l2"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg15.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg16_shenting-returns",
+   "cg": 16,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "yueli",
+     "key": "story.cg16.l1",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg16.l2",
+     "portrait": "portrait_shenting_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg16.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg17_all-to-yueli",
+   "cg": 17,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg17.l1",
+     "portrait": "portrait_baizhi_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg17.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg17.l3",
+     "portrait": "portrait_yueli_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg18_baichong-stays",
+   "cg": 18,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "ending",
+   "timing": "ending",
+   "lines": [
+    {
+     "speaker": "baichong",
+     "key": "story.cg18.l1"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg18.l2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg18.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg19_carnival",
+   "cg": 19,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "ending",
+   "timing": "ending",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg19.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg19.l2",
+     "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg19.l3",
+     "portrait": "portrait_yueli_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg20_mirror-shatters",
+   "cg": 20,
+   "hidden": true,
+   "spoiler": false,
+   "stage": "hidden",
+   "timing": "hidden_entry",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l2"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg21_sijing-reveal",
+   "cg": 21,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_intro",
+   "lines": [
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.l3",
+     "portrait": "portrait_shenting_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg22_gods-descend",
+   "cg": 22,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg22.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.l3",
+     "portrait": "portrait_weiyan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg23_divine-bifang",
+   "cg": 23,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l1",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l3",
+     "portrait": "portrait_weiyan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg24_order-restored",
+   "cg": 24,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_ending",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg24.l1"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.l2",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg24.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  }
+ ]
+}

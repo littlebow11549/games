@@ -37,7 +37,7 @@ for n in 'common_back common_close dialog_skip common_slider_knob common_slider_
 # 標題、劇情卡、載入、決戰背景、頭像（尺寸＝顯示寬×2；WebP）。opts：q＝品質、box＝裁切（頭像：中心 x,y 與邊長）
 AVATAR_BOX = {'weiyan': (450, 330, 540), 'shenting': (450, 370, 540), 'baizhi': (497, 400, 620), 'yueli': (440, 370, 600), 'hailan': (540, 500, 560)}
 items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 640, {'q': 88}))
-items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v3.png', 'bg/bg_title.webp', 780, {'q': 70}))
+items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v2.png', 'bg/bg_title.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
 items.append(('cg_cg02', 'bg', 'cinematics/endless_war_cg02_first-mission.png', 'cg/cg02.webp', 780, {'q': 74}))
 items.append(('bg_loading', 'bg', 'branding/endless_war_loading01_weiyan.png', 'bg/bg_loading.webp', 780, {'q': 72}))

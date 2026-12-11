@@ -81,7 +81,7 @@ function serve() {
     // 難度：選單按鈕寫入存檔，首領 HP 依倍率
     sys.difficulty = {};
     for (const d of ['easy', 'normal', 'hard']) {
-      await page.click(`#menu [data-diff="${d}"]`);
+      await page.click('#menu-gear'); await page.click(`#overlay [data-diff="${d}"]`); await ev(() => __game.hud.closeOverlay());
       const saved = await ev(() => JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.difficulty);
       await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600);
       const hp = await ev(() => ({ id: __game.diff.id, max: __game.stage.boss?.maxHp ?? null }));
@@ -91,7 +91,7 @@ function serve() {
     }
     const hpOf = (d) => sys.difficulty[d].max;
     if (!(hpOf('easy') === 6000 && hpOf('normal') === 8000 && hpOf('hard') === 10400)) problems.push(`首領 HP 倍率不對 ${JSON.stringify(sys.difficulty)}`);
-    await page.click('#menu [data-diff="normal"]');
+    await page.click('#menu-gear'); await page.click('#overlay [data-diff="normal"]'); await ev(() => __game.hud.closeOverlay());
 
     // 祝福：開三選一、點第一張，數值確實改變；再用 dev 指令驗最大 HP
     await ev(() => __dev.start('1-2')); await ev(() => __dev.god(true));
@@ -216,7 +216,7 @@ function serve() {
     await page.goto(`${base}/index.html`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
-    await page.click('[data-stage="1-1"]'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
+    await page.click('[data-stage="1-1"]'); await page.click('#menu-start'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
     const brief = await page.evaluate(() => !document.querySelector('#overlay').hidden);
     await page.click('.ov-actions button'); await page.waitForTimeout(1500);
     const after = await page.evaluate(() => document.querySelector('#overlay').hidden);

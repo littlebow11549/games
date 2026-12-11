@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root = new URL('../../', import.meta.url);
+const scripts = JSON.parse(fs.readFileSync(new URL('data/story/cg-scripts.json', root), 'utf8'));
+const text = JSON.parse(fs.readFileSync(new URL('i18n/story.zh-Hant.json', root), 'utf8'));
+const MAX = 28;
+const PLAYABLE = ['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli'];
+const EXPR = ['neutral', 'smile', 'angry', 'sad'];
+const SPEAKERS = new Set([...PLAYABLE, 'shipo', 'yanlie', 'baichong', 'zhuyan', 'sijing', 'narration']);
+const SPOILERS = ['藏鏡', '叛神', '逆熵', '帝江', '渾沌', '混沌', '重置', '輪迴', '世界碎片', '鏡淵'];
+
+test('24 CG 齊全且 id 唯一', () => {
+  assert.equal(scripts.cgs.length, 24);
+  assert.equal(new Set(scripts.cgs.map(c => c.id)).size, 24);
+  scripts.cgs.forEach((c, i) => { assert.equal(c.cg, i + 1); assert.match(c.id, new RegExp(`^cg${String(i + 1).padStart(2, '0')}_`)); assert.ok(c.timing && c.stage); });
+  assert.deepEqual(scripts.cgs.filter(c => c.hidden).map(c => c.cg), [20, 21, 22, 23, 24]);
+});
+test('每筆 2~4 句，key 有文字，字數合規，說話者與立繪合法', () => {
+  for (const c of scripts.cgs) {
+    assert.ok(c.lines.length >= 2 && c.lines.length <= 4, c.id);
+    for (const l of c.lines) {
+      assert.ok(SPEAKERS.has(l.speaker), `${l.key} speaker`);
+      assert.ok(typeof text[l.key] === 'string' && text[l.key].length > 0, `${l.key} 缺文字`);
+      assert.ok([...text[l.key]].length <= MAX, `${l.key} 超過 ${MAX} 字`);
+      if (l.portrait) {
+        const m = l.portrait.match(/^portrait_(\w+)_(\w+)$/);
+        assert.ok(m && m[1] === l.speaker && PLAYABLE.includes(m[1]) && EXPR.includes(m[2]), `${l.key} portrait`);
+      }
+      if (PLAYABLE.includes(l.speaker)) assert.ok(l.portrait, `${l.key} 應有立繪`);
+    }
+  }
+});
+test('story.zh-Hant.json 都是 story.* 且字串，沒有多餘孤兒 key', () => {
+  const used = new Set(scripts.cgs.flatMap(c => c.lines.map(l => l.key)));
+  for (const k of Object.keys(text)) {
+    assert.ok(k.startsWith('story.'));
+    if (!k.startsWith('story.name.')) assert.ok(used.has(k), `${k} 未被使用`);
+  }
+});
+test('CG21 以前不揭露司鏡身分／隱藏章設定', () => {
+  for (const c of scripts.cgs.filter(c => c.cg < 21))
+    for (const l of c.lines)
+      for (const w of SPOILERS) assert.ok(!text[l.key].includes(w), `${l.key} 含劇透字詞 ${w}`);
+  for (const c of scripts.cgs.filter(c => c.cg < 21 && c.cg !== 2))
+    for (const l of c.lines) assert.notEqual(l.speaker, 'sijing', c.id);
+});

@@ -1,0 +1,32 @@
+{
+ "_note": "Ja UI uses kanji directly (readings are reference only). 失控度 is rendered 暴走度 in ja because 失控 is not natural Japanese.",
+ "characters": [
+  {"zh":"衛焰","en":"Wei Yan","ja":"衛焰","ja_reading":"えいえん"},
+  {"zh":"沈霆","en":"Shen Ting","ja":"沈霆","ja_reading":"ちんてい"},
+  {"zh":"白芷","en":"Bai Zhi","ja":"白芷","ja_reading":"びゃくし"},
+  {"zh":"月璃","en":"Yue Li","ja":"月璃","ja_reading":"げつり"},
+  {"zh":"海瀾","en":"Hai Lan","ja":"海瀾","ja_reading":"かいらん"},
+  {"zh":"石破","en":"Shi Po","ja":"石破","ja_reading":"せきは"},
+  {"zh":"白崇","en":"Bai Chong","ja":"白崇","ja_reading":"はくすう"},
+  {"zh":"炎烈","en":"Yan Lie","ja":"炎烈","ja_reading":"えんれつ"},
+  {"zh":"司鏡","en":"Si Jing","ja":"司鏡","ja_reading":"しきょう","spoiler":true}
+ ],
+ "beasts": [
+  {"zh":"畢方","en":"Bifang","ja":"畢方","ja_reading":"ひっぽう"},
+  {"zh":"朱厭","en":"Zhuyan","ja":"朱厭","ja_reading":"しゅえん"},
+  {"zh":"相柳","en":"Xiangliu","ja":"相柳","ja_reading":"そうりゅう"},
+  {"zh":"夔","en":"Kui","ja":"夔","ja_reading":"き"},
+  {"zh":"狍鴞","en":"Paoxiao","ja":"狍鴞","ja_reading":"ほうきょう"},
+  {"zh":"燭龍","en":"Zhulong","ja":"燭龍","ja_reading":"しょくりゅう"},
+  {"zh":"帝江","en":"Dijiang","ja":"帝江","ja_reading":"ていこう"},
+  {"zh":"西王母","en":"Queen Mother of the West","ja":"西王母","ja_reading":"せいおうぼ"},
+  {"zh":"刑天","en":"Xingtian","ja":"刑天","ja_reading":"けいてん"}
+ ],
+ "terms": [
+  {"zh":"鬥氣","en":"Fighting Spirit","ja":"闘気","ja_reading":"とうき"},
+  {"zh":"共鳴","en":"Resonance","ja":"共鳴","ja_reading":"きょうめい"},
+  {"zh":"祝福","en":"Blessing","ja":"祝福","ja_reading":"しゅくふく"},
+  {"zh":"合力技","en":"Combo Art (UI short: Combo)","ja":"合力技","ja_reading":"ごうりょくぎ"},
+  {"zh":"失控度","en":"Overdrive","ja":"暴走度","ja_reading":"ぼうそうど"}
+ ]
+}

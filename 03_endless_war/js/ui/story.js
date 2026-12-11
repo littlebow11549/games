@@ -31,11 +31,17 @@ export function playStory(root, ids, { reduce = false } = {}) {
 }
 
 /** 進關載入畫面：loading01 插圖，載入完成且至少顯示 minMs 後關閉。 */
-export async function showLoading(root, work, { minMs = 700 } = {}) {
-  const el = root.querySelector('#loading'), img = el.querySelector('img');
-  img.src = `assets/runtime/bg/bg_loading.webp?v=${globalThis.EW?.VERSION ?? '0'}`; el.hidden = false;
+export async function showLoading(root, work, { minMs = 700, area = '' } = {}) {
+  const el = root.querySelector('#loading'), [img, logo] = el.querySelectorAll('img'), V = globalThis.EW?.VERSION ?? '0';
+  const bar = el.querySelector('.ld-bar i'), pct = el.querySelector('#ld-pct');
+  img.src = `assets/runtime/bg/bg_loading.webp?v=${V}`; logo.src = `assets/runtime/ui/ui_logo_title.webp?v=${V}`;
+  el.querySelector('#ld-title').textContent = area ? t('load.enter', { area }) : t('boot.loading');
+  const set = (p) => { bar.style.width = `${p}%`; pct.textContent = `${Math.round(p)}%`; };
+  set(0); el.hidden = false;
   await Promise.all([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 60))]);
-  const t0 = performance.now(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  work(); const rest = minMs - (performance.now() - t0); if (rest > 0) await new Promise((r) => setTimeout(r, rest));
+  const t0 = performance.now(); set(18); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  work(); set(88);
+  const rest = minMs - (performance.now() - t0); if (rest > 0) await new Promise((r) => setTimeout(r, rest));
+  set(100); await new Promise((r) => setTimeout(r, 120));
   el.hidden = true;
 }

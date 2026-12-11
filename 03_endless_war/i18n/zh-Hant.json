@@ -129,5 +129,14 @@
  "dev.kaiju.exit": "離開",
  "dev.kaiju.hint": "點擊／F・J　方向鍵／滑動　1 小招　2 大招　3 蓄勢　Space 支援",
  "dev.kaiju.cutscene": "過場佔位",
- "dev.kaiju.btn": "巨獸決戰（灰模）"
+ "dev.kaiju.btn": "巨獸決戰（灰模）",
+ "menu.zone": "作戰區域",
+ "menu.area.1": "末世都市",
+ "menu.desc.1-1": "率領破曉小隊穿越廢墟，摧毀異化核心。",
+ "menu.desc.1-2": "深入反應爐街區，喚醒失控的朱厭。",
+ "menu.party": "出擊編成",
+ "menu.start": "開始行動",
+ "menu.settings": "設定",
+ "load.enter": "進入{area}",
+ "load.building": "正在建立戰鬥場景"
 }

@@ -14,9 +14,16 @@
 <div id="menu" hidden>
   <img class="logo" alt="" draggable="false">
   <h1 data-i18n="title"></h1>
-  <p class="sub" data-i18n="menu.sub"></p>
-  <div id="stage-list"></div>
-  <div id="settings"></div>
+  <button id="menu-gear" class="corner" type="button" data-i18n-aria="menu.settings"></button>
+  <section class="brief">
+    <div class="brief-head"><span data-i18n="menu.zone"></span><b id="menu-code"></b></div>
+    <h2 id="menu-area"></h2>
+    <p id="menu-desc"></p>
+    <div id="stage-list"></div>
+    <div class="party-head" data-i18n="menu.party"></div>
+    <div id="menu-party"></div>
+    <button id="menu-start" type="button"><span data-i18n="menu.start"></span><i aria-hidden="true"></i></button>
+  </section>
 </div>
 
 <div id="hud">
@@ -56,7 +63,7 @@
 <div id="overlay" hidden>
   <div class="ov-card"><h2 id="ov-title"></h2><p id="ov-body"></p><div id="ov-extra"></div><div class="ov-actions"></div></div>
 </div>
-<div id="loading" hidden><img alt="" draggable="false"><span data-i18n="boot.loading"></span></div>
+<div id="loading" hidden><img alt="" draggable="false"><img class="ld-logo" alt="" draggable="false"><div class="ld-panel"><div class="ld-row"><b id="ld-title"></b><span id="ld-pct">0%</span></div><div class="ld-bar"><i></i></div><small data-i18n="load.building"></small></div></div>
 <div id="rotate" aria-hidden="true"><div data-i18n="rotate.hint"></div></div>
 </body>
 </html>

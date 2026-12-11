@@ -39,22 +39,44 @@ async function boot() {
     if (entering) return; entering = true;
     try {
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
-      await showLoading(root, () => game.startStage(id), { minMs: game.reduceMotion ? 300 : 700 });
+      await showLoading(root, () => game.startStage(id), { minMs: game.reduceMotion ? 300 : 700, area: areaOf(id) });
     } finally { entering = false; }
   };
   game.enterStage = enterStage;
+  // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
+  let picked = STAGES[0];
+  const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
+  const paintBrief = () => {
+    const [c, n] = picked.split('-');
+    $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
+    $('#menu-area').textContent = areaOf(picked);
+    $('#menu-desc').textContent = t(`menu.desc.${picked}`);
+    for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
+  };
   const buildMenu = () => {
     const box = $('#stage-list'); box.innerHTML = '';
+    if (!save.isUnlocked(picked, STAGES)) picked = STAGES[0];
     for (const id of STAGES) {
       const lv = levels[id], b = document.createElement('button');
       const ok = save.isUnlocked(id, STAGES);
-      b.dataset.stage = id; b.disabled = !ok;
-      b.innerHTML = `<b>${id}</b><span>${lv.title}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => enterStage(id));
+      b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
+      b.innerHTML = `<b>${id}</b><span>${lv.title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
+      b.addEventListener('click', () => { picked = id; paintBrief(); });
       box.appendChild(b);
     }
-    const st = $('#settings'); st.innerHTML = ''; st.appendChild(buildSettings(game));
+    const P = $('#menu-party'); P.innerHTML = '';
+    const heroes = [...combat.heroes.heroes].sort((x, y) => x.order - y.order).slice(0, combat.heroes.common?.partySize ?? 3);
+    for (const h of heroes) {
+      const d = document.createElement('div'); d.className = 'mp';
+      d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}"><b>${h.nameZh}</b><small>${h.lineage.beastZh}</small>`;
+      P.appendChild(d);
+    }
+    paintBrief();
   };
+  $('#menu-start').addEventListener('click', () => enterStage(picked));
+  $('#menu-gear').addEventListener('click', () => {
+    game.hud.overlay(t('menu.settings'), '', [[t('btn.resume'), () => {}]], buildSettings(game));
+  });
   document.addEventListener('click', (e) => { if (e.target.closest('#menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', buildMenu);
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
