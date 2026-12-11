@@ -45,3 +45,11 @@
 390×844 直式稿沿用都市概念圖 V3 與 AR-042 的三名常態半身立繪。隊員姓名下各標示山海血脈。內容左右各留 18 px，隊伍列與按鈕列同寬 354 px。出擊與返回各 171×58 px，中距 12 px，兩端對齊隊伍卡。設定冊第 78 頁僅收本張直式美術審稿。
 
 [直式 PNG](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png) · [可編輯直式原稿](../../03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.svg)
+
+### 主選單背景 V4
+
+使用者以「開始遊戲／設定」截圖指定主選單，另指示出擊畫面沿用原版。前一輪本線混入出擊樣式的工作草稿已從共用工作樹撤回，未發布。Claude 原工程分支保留。
+
+- [純背景 PNG，941 × 1672](../../03_endless_war/assets/source/pic/style/endless_war_style01_main-menu_v4.png)。美術提案採雨後中央車站、衛焰背影、畢方與高架電車，頂部留出金色標誌的淨空。
+- [主選單合成預覽 PNG，780 × 1688](../../03_endless_war/assets/records/endless_war_menu_v4_phone.png)。以 Chromium 390 × 844、2 倍像素輸出，疊用現有 ui_logo_title.webp、AR-044 主次按鈕及 Claude 主選單的定位樣式。用途為美術審稿。
+- 待使用者確認後，工程可將純底圖接到主選單專用的背景圖層。勿覆寫共用 bg_title 或任何關卡圖。此批未改遊戲預設、載入、作戰簡報或出擊視圖。
