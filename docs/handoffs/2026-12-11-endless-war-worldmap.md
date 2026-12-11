@@ -4,4 +4,6 @@
 
 - 完整的 `locked` 和 `unlocked` 圖可直接作底圖。分層版本共用 `base`，選一張 440×380 透明層疊在 (628, 60)。六枚地標以圖釘底部中央對位，顯示 44 CSS px；88 px 介面圖與 256 px 母檔各六張。[素材目錄](../../03_endless_war/assets/source/pic/ui/ar040_v2/) · [11 關對照、節點座標與解鎖條件顯示](../../03_endless_war/assets/records/ar040_worldmap_review/layout.json)
 - 地圖原畫 941×1672，兩張疊圖各自保留原生 PNG。節點母設計保存為六張 SVG，可獨立修改。[原檔 ZIP](../../03_endless_war/assets/source/pic/ui/ar040_v2/endless_war_ui_worldmap_native.zip) · [來源與製作參照](../../03_endless_war/assets/records/ar040_worldmap_review/art-direction.json)
-- 已驗證兩狀態只有鏡淵所在範圍的像素改變，並核對兩組節點顯示清單、PNG 尺寸及透明度。以 390×844 選單原截圖製作手機合成示意，美術待驗收，正式接入待定。[鎖定示意](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖示意](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [SHA-256](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
+- 已驗證兩狀態只有鏡淵所在範圍的像素改變，並核對兩組節點顯示清單、PNG 尺寸及透明度。以 390×844 選單原截圖製作手機合成示意，美術待驗收，當時尚待正式接入。[鎖定示意](../../03_endless_war/assets/records/ar040_worldmap_review/phone-locked.png) · [解鎖示意](../../03_endless_war/assets/records/ar040_worldmap_review/phone-unlocked.png) · [SHA-256](../../03_endless_war/assets/records/ar040_worldmap_review/manifest.csv)
+
+正式入口已接入，流程、存檔解鎖判斷與版本記錄見[世界地圖選區接入](2026-12-11-endless-war-engineering.md#世界地圖選區接入)。

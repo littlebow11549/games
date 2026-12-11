@@ -202,5 +202,15 @@
  "menu.desc.4-2": "Cut the beast-core pipelines and uncover the truth behind Paoxiao.",
  "menu.desc.5-1": "As Zhulong opens and shuts its eye, day and night reshape the ground.",
  "menu.desc.5-2": "The final battle between heaven and earth. Defeat Zhulong.",
- "menu.soon": "Coming Soon"
+ "menu.soon": "Coming Soon",
+ "map.title": "World Map",
+ "map.open": "Areas open",
+ "map.lockedHint": "This area is still locked",
+ "nav.toTitle": "Back to title",
+ "nav.toMap": "Back to world map",
+ "menu.area.2": "Sunken Harbor",
+ "menu.area.3": "Stormfloat City",
+ "menu.area.4": "Wasteland Mine",
+ "menu.area.5": "Kunlun Core",
+ "menu.area.6": "Mirror Abyss"
 }

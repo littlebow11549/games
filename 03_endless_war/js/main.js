@@ -9,6 +9,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
@@ -60,11 +61,11 @@ async function boot() {
   game.enterStage = enterStage;
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
   let picked = STAGES[0], chipZone = '';
-  // 尚未開放的關卡做成預告：可滑過去看主視覺與簡介，開始鈕鎖住；隊伍依各關主視覺上的三人
-  const PREVIEW = ['2-1', '2-2', '3-1', '3-2', '4-1', '4-2', '5-1', '5-2'];
   const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-1': ['weiyan', 'shenting', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
     '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'shenting'] };
-  const isPreview = (id) => PREVIEW.includes(id);
+  const zoneOf = id => Number(id.split('-')[0]);
+  const zoneStages = zone => STAGES.filter(id => zoneOf(id) === zone);
+  const unlocked = id => save.isUnlocked(id, STAGES);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
   const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
@@ -73,12 +74,11 @@ async function boot() {
     keyart.show(picked, dir); game.menuTrack = menuBgm(picked); if (game.phase === 'menu') audio.music(game.menuTrack);
     const [c, n] = picked.split('-');
     $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
-    $('#menu-area').textContent = isPreview(picked) ? t(`menu.stage.${picked}`) : areaOf(picked);
+    $('#menu-area').textContent = areaOf(picked);
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    const st = $('#menu-start'); st.disabled = isPreview(picked); st.classList.toggle('soon', isPreview(picked));
-    st.querySelector('span').textContent = t(isPreview(picked) ? 'menu.soon' : 'menu.start');
+    $('#menu-start span').textContent = t('menu.start');
     paintParty();
   };
   const paintParty = () => {
@@ -92,26 +92,26 @@ async function boot() {
     }
   };
   const buildMenu = () => {
-    if (!isPreview(picked) && !save.isUnlocked(picked, STAGES)) picked = STAGES[0];
+    if (!unlocked(picked)) picked = STAGES[0];
     chipZone = ''; paintBrief();
   };
-  // 關卡鈕只列目前這一區的兩關（預告區也一樣），換區時重建
+  // 關卡鈕只列目前這一區的兩關，換區時重建
   const paintChips = () => {
-    const z = picked.split('-')[0]; if (z === chipZone) return; chipZone = z;
+    const z = zoneOf(picked); if (z === chipZone) return; chipZone = z;
     const box = $('#stage-list'); box.innerHTML = '';
-    for (const id of [...STAGES, ...PREVIEW].filter((x) => x.split('-')[0] === z)) {
-      const b = document.createElement('button'), pre = isPreview(id);
-      const ok = pre || save.isUnlocked(id, STAGES);
+    for (const id of zoneStages(z)) {
+      const b = document.createElement('button');
+      const ok = unlocked(id);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
       b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => { const all = [...STAGES, ...PREVIEW]; const d = Math.sign(all.indexOf(id) - all.indexOf(picked)); picked = id; paintBrief(d); });
+      b.addEventListener('click', () => { const d = Math.sign(STAGES.indexOf(id) - STAGES.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
     paintBrief();
   };
-  $('#menu-start').addEventListener('click', () => { if (!isPreview(picked)) enterStage(picked); });
+  $('#menu-start').addEventListener('click', () => { if (unlocked(picked)) enterStage(picked); });
   onHorizontalSwipe($('#menu'), (dir) => {
-    const open = [...STAGES.filter((id) => save.isUnlocked(id, STAGES)), ...PREVIEW];
+    const open = zoneStages(zoneOf(picked)).filter(unlocked);
     const i = open.indexOf(picked) + dir;
     if (i < 0 || i >= open.length) { keyart.show(picked, dir); return; }
     picked = open[i]; audio.play('sfx_ui_tap'); paintBrief(dir);
@@ -121,20 +121,44 @@ async function boot() {
   const poster = new URL(`assets/runtime/bg/title_trio_v5.webp?v=${V}`, document.baseURI);
   title.style.setProperty('--title-art', `url("${poster.href}")`);
   const syncTitleFire = mountTitleFire(title, () => game.reduceMotion);
-  $('#title-start').addEventListener('click', () => {
+  const map = mountWorldMap($('#worldmap'), {
+    version: V,
+    isOpen: zone => zoneStages(zone).some(unlocked),
+    onZone: zone => {
+      const available = zoneStages(zone).filter(unlocked);
+      if (!available.length) return;
+      if (!available.includes(picked)) picked = available[0];
+      map.hide();
+      $('#menu').hidden = false;
+      buildMenu();
+      $('#menu-start').focus({ preventScroll: true });
+    },
+  });
+  const showMap = () => {
     title.hidden = true;
-    $('#menu').hidden = false;
-    $('#menu-start').focus({ preventScroll: true });
+    $('#menu').hidden = true;
+    map.show();
+    game.menuTrack = 'bgm_title';
+    audio.music(game.menuTrack);
+    $('#wm-back').focus({ preventScroll: true });
+  };
+  $('#title-start').addEventListener('click', showMap);
+  $('#menu-back').addEventListener('click', showMap);
+  $('#wm-back').addEventListener('click', () => {
+    map.hide();
+    title.hidden = false;
+    $('#title-start').focus({ preventScroll: true });
   });
   const openSettings = () => {
     game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
   };
   $('#menu-gear').addEventListener('click', openSettings);
   $('#title-settings').addEventListener('click', openSettings);
+  $('#wm-gear').addEventListener('click', openSettings);
   $('#overlay').addEventListener('change', (event) => {
     if (!title.hidden && event.target.matches('[data-set="reduceMotion"]')) syncTitleFire();
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('#title button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#title button, #worldmap button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
   $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
   // 暫停：X 關閉（繼續）、「操作說明」點開才看、「回選單」要二次確認。

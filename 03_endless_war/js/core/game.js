@@ -68,6 +68,7 @@ export class Game {
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
     this.root.querySelector('#title').hidden = true;
+    this.root.querySelector('#worldmap').hidden = true;
     this.root.querySelector('#menu').hidden = true;
     this.input.reset(); this.phase = 'combat';
     this.hud.bossBar(null);

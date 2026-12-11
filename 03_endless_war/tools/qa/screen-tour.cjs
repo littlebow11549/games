@@ -12,7 +12,7 @@ const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURICompo
   const shot = async (n) => { await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/${n}.png` }); };
   const ev = (f) => p.evaluate(f);
   await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => document.documentElement.dataset.ready === '1'); await p.waitForTimeout(800);
-  await shot('01_title'); await p.click('#title-start'); await shot('01b_stage_selection'); await p.click('#menu-gear'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
+  await shot('01_title'); await p.click('#title-start'); await shot('01a_worldmap'); await p.click('.wm-node.open'); await shot('01b_stage_selection'); await p.click('#menu-gear'); await shot('02_settings'); await ev(() => __game.hud.closeOverlay());
   await ev(() => __dev.story('1-1')); await p.waitForSelector('#story'); await shot('03_story'); await p.click('#story .st-skip').catch(() => {});
   await ev(() => { const el = document.querySelector('#loading'); const [a, l] = el.querySelectorAll('img'); a.src = 'assets/runtime/bg/bg_loading.webp'; l.src = 'assets/runtime/ui/ui_logo_title.webp'; document.querySelector('#ld-title').textContent = '進入末世都市'; el.querySelector('.ld-bar i').style.width = '60%'; document.querySelector('#ld-pct').textContent = '60%'; el.hidden = false; });
   await shot('04_loading'); await ev(() => { document.querySelector('#loading').hidden = true; });

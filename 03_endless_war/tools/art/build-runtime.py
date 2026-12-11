@@ -75,6 +75,11 @@ for n in ('noise', 'flow'):
 for n in 'joystick-base joystick-thumb hud-party-frame health-track health-fill hud-objective-frame hud-pause-frame'.split():  # 總監：HUD 改用已定案 AR-044 切片
     items.append((f'ui_ar044_{n}', 'ui', f'ui/endless_war_ar044_manga/{n}.png', f'ui/ar044/{n}.png', None))
 
+for st in ('locked', 'unlocked'):  # AR-040 世界地圖兩態（顯示寬 390 CSS px ×2）
+    items.append((f'ui_worldmap_{st}', 'bg', f'ui/ar040_v2/endless_war_ui_worldmap_{st}.png', f'ui/worldmap/worldmap_{st}.webp', 780, {'q': 62}))
+for n in 'city deepsea storm earth kunlun mirror'.split():  # 六區節點：88 px（顯示 44 CSS px）
+    items.append((f'ui_worldmap_node_{n}', 'ui', f'ui/ar040_v2/endless_war_ui_worldmap_node_{n}.png', f'ui/worldmap/node_{n}.png', None))
+
 for n in 'foe_hpbar_frame foe_hpbar_fill foe_hpbar_fill_elite status_wet status_poison status_mark'.split():  # AR-051 D段
     items.append((f'ui_{n}', 'ui', f'ui/endless_war_ui_{n}_v1.png', f'ui/foe/{n}.png', None))
 

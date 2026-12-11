@@ -475,3 +475,47 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 .ew-menu-action:focus-visible { box-shadow: inset 0 0 0 3px #101923; }
 .ew-menu-gear:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
+
+/* AR-040 世界地圖與返回入口 */
+.nav-back { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ui-back) center / 40px 40px no-repeat; font-size: 0; filter: drop-shadow(0 2px 6px #000a); flex: none; }
+.nav-back:active { transform: scale(.94); }
+#menu > #menu-back { position: absolute; top: calc(var(--safe-t) + 14px); right: 66px; z-index: 2; }
+#worldmap { position: fixed; inset: 0; z-index: 21; background: #0a1016; overflow: hidden; isolation: isolate; }
+#worldmap .wm-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; container-type: size; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; }
+#worldmap .wm-scroll::-webkit-scrollbar { display: none; }
+#worldmap .wm-stage { --w: max(100cqw, calc(100cqh * 9 / 16)); position: relative; width: var(--w); aspect-ratio: 9 / 16; margin-left: calc((100cqw - var(--w)) / 2); }
+#worldmap .wm-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#worldmap .wm-nodes { position: absolute; inset: 0; }
+.wm-node { position: absolute; display: flex; flex-direction: column; align-items: center; min-width: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -44px); color: #F3EAD2; }
+.wm-pin { position: relative; width: 44px; height: 44px; display: block; }
+.wm-pin img { width: 44px; height: 44px; display: block; filter: drop-shadow(0 3px 4px #000c); }
+.wm-node.open .wm-pin::before { content: ''; position: absolute; left: 50%; bottom: -3px; width: 34px; height: 12px; margin-left: -17px; border-radius: 50%; border: 2px solid #E6D29A; box-shadow: 0 0 10px #E6D29Acc; animation: wm-ping 1.8s ease-out infinite; pointer-events: none; }
+@keyframes wm-ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+.wm-label { margin-top: 3px; padding: 3px 10px 4px; max-width: 120px; background: #0b1218e6; border: 1px solid #BA995B; border-radius: 3px; box-shadow: 0 2px 6px #000b; text-align: center; line-height: 1.2; }
+.wm-label b { display: block; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
+.wm-label small { display: block; font-size: 11px; color: #B7AE9C; letter-spacing: 1px; }
+.wm-node.locked { color: #A4ABB2; }
+.wm-node.locked .wm-pin img { filter: grayscale(.85) brightness(.55) drop-shadow(0 3px 4px #000c); }
+.wm-node.locked .wm-label { border-color: #5d6268; background: #0b1218d0; }
+/* 鎖頭（待美術：目前以 CSS 畫出的青銅鎖，交件後換圖） */
+.wm-lock { position: absolute; left: 50%; top: 50%; width: 16px; height: 12px; margin: -3px 0 0 -8px; background: #BA995B; border: 2px solid #1b140a; border-radius: 3px; box-shadow: 0 1px 3px #000c; }
+.wm-lock::before { content: ''; position: absolute; left: 1px; bottom: 100%; width: 10px; height: 8px; border: 2px solid #1b140a; border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: inset 0 0 0 2px #BA995B; }
+.wm-lock::after { content: ''; position: absolute; left: 50%; top: 3px; width: 2px; height: 4px; margin-left: -1px; background: #1b140a; }
+.wm-node.nope { animation: wm-nope .3s ease-in-out; }
+@keyframes wm-nope { 25% { transform: translate(calc(-50% - 4px), -44px); } 75% { transform: translate(calc(-50% + 4px), -44px); } }
+.wm-head { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: calc(var(--safe-t) + 10px) 12px 18px; background: linear-gradient(#0a1016f0 55%, #0a101600); pointer-events: none; }
+.wm-head > * { pointer-events: auto; }
+.wm-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #F3EAD2; text-shadow: 0 2px 6px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wm-gear { position: static; flex: none; }
+.wm-foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 18px 16px calc(var(--safe-b) + 12px); background: linear-gradient(#0a101600, #0a1016f0 50%); font-size: 13px; letter-spacing: 2px; color: #c9d2dc; pointer-events: none; }
+.wm-foot b { font: 700 15px ui-monospace, Menlo, monospace; color: #F2C14E; letter-spacing: 1px; }
+.wm-hint { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--safe-b) + 54px); max-width: calc(100% - 32px); transform: translateX(-50%); padding: 8px 16px; background: #0b1218f2; border: 1px solid #BA995B; border-radius: 4px; font-size: 14px; text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.wm-hint.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wm-node.open .wm-pin::before, .wm-node.nope { animation: none; } .wm-hint { transition: none; } }
+@media (min-aspect-ratio: 3/4) {
+  #worldmap { left: 50%; right: auto; width: min(100vw, max(390px, 56.25vh)); transform: translateX(-50%); box-shadow: 0 0 0 100vmax #06090d; }
+}
+
+
+.wm-label { max-width: 104px; }
+.wm-hint { top: calc(var(--safe-t) + 66px); bottom: auto; }

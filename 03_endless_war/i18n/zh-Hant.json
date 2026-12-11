@@ -202,5 +202,15 @@
  "menu.desc.4-2": "切斷獸核輸送管，揭開狍鴞背後的真相。",
  "menu.desc.5-1": "燭龍睜眼閉眼之間，地形晝夜翻轉。",
  "menu.desc.5-2": "天地之間的最終決戰，擊敗燭龍。",
- "menu.soon": "即將開放"
+ "menu.soon": "即將開放",
+ "map.title": "世界地圖",
+ "map.open": "已開放區域",
+ "map.lockedHint": "此區域尚未解鎖",
+ "nav.toTitle": "返回主選單",
+ "nav.toMap": "返回世界地圖",
+ "menu.area.2": "沉沒港區",
+ "menu.area.3": "雷暴浮城",
+ "menu.area.4": "荒原礦場",
+ "menu.area.5": "崑崙核心",
+ "menu.area.6": "鏡淵"
 }

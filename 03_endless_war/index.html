@@ -20,7 +20,15 @@
   </div>
 </section>
 
+<div id="worldmap" hidden>
+  <div class="wm-scroll"><div class="wm-stage"><img class="wm-bg" alt="" draggable="false"><div class="wm-nodes"></div></div></div>
+  <header class="wm-head"><button id="wm-back" class="nav-back" type="button" data-i18n-aria="nav.toTitle"></button><h2 data-i18n="map.title"></h2><button id="wm-gear" class="ew-menu-gear" type="button" data-i18n-aria="menu.settings"></button></header>
+  <footer class="wm-foot"><span data-i18n="map.open"></span><b class="wm-count"></b></footer>
+  <div class="wm-hint" role="status" aria-live="polite"></div>
+</div>
+
 <div id="menu" hidden>
+  <button id="menu-back" class="nav-back" type="button" data-i18n-aria="nav.toMap"></button>
   <img class="logo" alt="" draggable="false">
   <h1 data-i18n="title"></h1>
   <button id="menu-gear" class="corner" type="button" data-i18n-aria="menu.settings"></button>

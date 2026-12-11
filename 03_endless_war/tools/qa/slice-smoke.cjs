@@ -82,6 +82,7 @@ function serve() {
     await page.goto(`${base}/index.html?dev=all`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     await page.click('#title-start');
+    await page.click('.wm-node.open[data-zone="1"]');
     const sys = report.systems = {};
 
     // 難度：選單按鈕寫入存檔，首領 HP 依倍率
@@ -89,7 +90,8 @@ function serve() {
     for (const d of ['easy', 'normal', 'hard']) {
       await page.click('#menu-gear'); await page.click(`#overlay [data-diff="${d}"]`); await ev(() => __game.hud.closeOverlay());
       const saved = await ev(() => JSON.parse(localStorage.getItem('endless_war.dev.v1')).settings.difficulty);
-      await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss()); await page.waitForTimeout(600); await ev(() => __dev.skipStory());
+      await ev(() => __dev.start('1-2')); await ev(() => __dev.jumpToBoss());
+      await until(() => { __dev.skipStory(); return !!__game.stage.boss && !__game.storyOn; });
       const hp = await ev(() => ({ id: __game.diff.id, max: __game.stage.boss?.maxHp ?? null }));
       sys.difficulty[d] = { saved, ...hp };
       if (saved !== d || hp.id !== d) problems.push(`難度 ${d} 沒有生效 ${JSON.stringify(sys.difficulty[d])}`);
@@ -232,6 +234,14 @@ function serve() {
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
     await page.waitForSelector('#title:not([hidden]) .title-flames');
     await page.click('#title-start');
+    if (await page.locator('.wm-node').count() !== 5 || !await page.locator('#menu').isHidden()) problems.push('世界地圖未正確顯示五個公開區域');
+    await page.locator('.wm-node[data-zone="2"]').dispatchEvent('click');
+    await page.waitForSelector('.wm-hint.on');
+    await page.click('#wm-back');
+    await page.click('#title-start');
+    await page.click('.wm-node.open[data-zone="1"]');
+    await page.click('#menu-back');
+    await page.click('.wm-node.open[data-zone="1"]');
     const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
     await page.click('[data-stage="1-1"]'); await page.click('#menu-start'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
     const brief = await page.evaluate(() => !document.querySelector('#overlay').hidden);
