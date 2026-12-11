@@ -225,3 +225,15 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
   mask-image:linear-gradient(to right,transparent 0%,#000 26%);
  }
 }
+
+/* Keep the running trio together to the right of the title. */
+.featured-carousel .endless-feature { background: #111825; border-color: #74543a; }
+.endless-feature-art {
+ position: absolute; inset: 0 0 0 28%; z-index: -1;
+ background: linear-gradient(90deg, #111825, transparent 28%), url('../../03_endless_war/assets/runtime/bg/title_trio_v5.webp') center 54% / cover no-repeat;
+}
+.featured-carousel .endless-feature .brave-banner-content { background: linear-gradient(90deg, #111825 65%, transparent); }
+.game-card[data-game-id="endless-war"] .game-cover { background: radial-gradient(ellipse at center, #54301d, #141720 72%); }
+@media(max-width:760px) {
+ .endless-feature-art { left: 35%; background-position: center, center 54%; }
+}

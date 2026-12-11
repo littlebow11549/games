@@ -924,10 +924,10 @@ assets/runtime/cg/cg16.webp,審稿預覽,cg_cg16,assets/runtime/cg/cg16.webp,234
 assets/runtime/cg/cg17.webp,審稿預覽,cg_cg17,assets/runtime/cg/cg17.webp,235020,e5f9fcfc22384efd303db0ae5c13be43b77a0d2db341535248722b55fdf67fb4
 assets/runtime/cg/cg18.webp,審稿預覽,cg_cg18,assets/runtime/cg/cg18.webp,117394,6b0aa72ba2d60ddbfb83a1d5ce3e2e1bfa20dfebf48d7e6d7a664e08a15a65ed
 assets/runtime/cg/cg19.webp,審稿預覽,cg_cg19,assets/runtime/cg/cg19.webp,305670,5f268f55f2109bf91ecdf06577cb6fa94124502ec0aa9fd4be5ff71cc6cc3f7e
-assets/runtime/fx/enemy_selfdestruct.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,537516,b92c31a980437dd7eab5f34fa81a2857a024e9b973cf27527de87a928f0cf284
-assets/runtime/fx/enemy_spit.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,273874,7adea7f1ac0f1efcc4290c0f2ebd3db6faa6c832f4f7a09f1856711a08120ec7
-assets/runtime/fx/enemy_spit_pool.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,497818,da2ac66a514048441fba23625f3a51e7c56d102cb8c6bc56d8421d9af417ecf9
-assets/runtime/fx/enemy_tracer.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,273626,ba13bd13a86b4500688fe3485f61a17500ab5b0bbea5b2a51e94304719fba4c5
+assets/runtime/fx/enemy_selfdestruct.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,537516,b92c31a980437dd7eab5f34fa81a2857a024e9b973cf27527de87a928f0cf284
+assets/runtime/fx/enemy_spit.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,273874,7adea7f1ac0f1efcc4290c0f2ebd3db6faa6c832f4f7a09f1856711a08120ec7
+assets/runtime/fx/enemy_spit_pool.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,497818,da2ac66a514048441fba23625f3a51e7c56d102cb8c6bc56d8421d9af417ecf9
+assets/runtime/fx/enemy_tracer.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,273626,ba13bd13a86b4500688fe3485f61a17500ab5b0bbea5b2a51e94304719fba4c5
 assets/runtime/fx/flow_tile.png,現役,fx_flow_tile,assets/runtime/fx/flow_tile.png,74036,f89a8e30be9be950b57fce3c22a568c776c96e0e39a425aa17b2e73e6d7fc8e2
 assets/runtime/fx/fx_manga_hit_spark.png,現役,fx_manga_hit_spark,assets/runtime/fx/fx_manga_hit_spark.png,7532,cad31b5f572c067824f2f8a1d55b675334f246753be68b3f9f4bd6c75832fcae
 assets/runtime/fx/fx_manga_impact_mask.png,現役,fx_manga_impact_mask,assets/runtime/fx/fx_manga_impact_mask.png,6115,dddd00bbf1fec066b2da73a1492f39c5665c38e360fbf06299e65f1bdfc2a5e0
@@ -939,14 +939,14 @@ assets/runtime/fx/fx_telegraph_line.png,現役,fx_telegraph_line,assets/runtime/
 assets/runtime/fx/fx_telegraph_line_mask.png,現役,fx_telegraph_line_mask,assets/runtime/fx/fx_telegraph_line_mask.png,1748,155c0d7e72ade1305a7964450be0f79bc3191b6660754275ceac746032e5ade1
 assets/runtime/fx/fx_telegraph_ring.png,現役,fx_telegraph_ring,assets/runtime/fx/fx_telegraph_ring.png,98504,b65ed8b6962d530fbe1572c306b9d2238c6e4aefaaf55664c54d00b42365436e
 assets/runtime/fx/fx_telegraph_ring_mask.png,現役,fx_telegraph_ring_mask,assets/runtime/fx/fx_telegraph_ring_mask.png,11374,fc4f6520cc40ebded1ee44ea62c88dbd14d46a5f6f2d2afdbb74f5bf32a77ea9
-assets/runtime/fx/ground_ally_healzone.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,165094,98fe5905b49ff723e8d180d797dada83575ae7a4c30a3e1c2c83e9e116b5f004
-assets/runtime/fx/ground_ally_healzone_mask.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,60796,2eb1d857ac0786e937b489b13125f1439f1393c1adb3ca8a21ab628d2a9ade01
-assets/runtime/fx/ground_ally_quake.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,119562,312348a3d84f50fd094c4db7d49686ce5de43913f6afc9442a9ac217062421f8
-assets/runtime/fx/ground_ally_quake_mask.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,30378,b30f05927d34ab5e9bead8ffdf109ecdfbbf14ace4ff92f2553add674a1755d5
-assets/runtime/fx/ground_ally_summon.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,214024,e4563a736b839bee575596eb4119e520cae9e79cb579693899247ce296111dee
-assets/runtime/fx/ground_ally_summon_mask.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,71506,e1d29cb13ab5d7f534696b52cf3d7fb3ee6c6b882a922b8bffc29abf1c2b5bcc
-assets/runtime/fx/ground_foe_spawn.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,124542,ab539de18dbd63284d3bbd96c1ef0bf699ec1b63e27bba444bec3736aa1af48a
-assets/runtime/fx/ground_foe_spawn_mask.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,29644,67d6b3adc732ad9fdbdb252016d62c4afba32156d4fb106fb48242444d49fb40
+assets/runtime/fx/ground_ally_healzone.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,165094,98fe5905b49ff723e8d180d797dada83575ae7a4c30a3e1c2c83e9e116b5f004
+assets/runtime/fx/ground_ally_healzone_mask.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,60796,2eb1d857ac0786e937b489b13125f1439f1393c1adb3ca8a21ab628d2a9ade01
+assets/runtime/fx/ground_ally_quake.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,119562,312348a3d84f50fd094c4db7d49686ce5de43913f6afc9442a9ac217062421f8
+assets/runtime/fx/ground_ally_quake_mask.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,30378,b30f05927d34ab5e9bead8ffdf109ecdfbbf14ace4ff92f2553add674a1755d5
+assets/runtime/fx/ground_ally_summon.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,214024,e4563a736b839bee575596eb4119e520cae9e79cb579693899247ce296111dee
+assets/runtime/fx/ground_ally_summon_mask.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,71506,e1d29cb13ab5d7f534696b52cf3d7fb3ee6c6b882a922b8bffc29abf1c2b5bcc
+assets/runtime/fx/ground_foe_spawn.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,124542,ab539de18dbd63284d3bbd96c1ef0bf699ec1b63e27bba444bec3736aa1af48a
+assets/runtime/fx/ground_foe_spawn_mask.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,29644,67d6b3adc732ad9fdbdb252016d62c4afba32156d4fb106fb48242444d49fb40
 assets/runtime/fx/manga_focus_landscape_ink.webp,現役,fx_manga_focus_landscape_ink,assets/runtime/fx/manga_focus_landscape_ink.webp,69768,325bbdbd2998c7f7f4917c9fa85e59abc67900a178fd32b1bdb9d85c3c07f2ad
 assets/runtime/fx/manga_focus_landscape_light.webp,現役,fx_manga_focus_landscape_light,assets/runtime/fx/manga_focus_landscape_light.webp,82392,472d471132dfd18035943cbee76af86a868a6c2261437cf29fda26dab38617f4
 assets/runtime/fx/manga_focus_portrait_ink.webp,現役,fx_manga_focus_portrait_ink,assets/runtime/fx/manga_focus_portrait_ink.webp,78402,a0f51fd1426e733193cb4ed1ec0d26d112e78017fb74b7583df457846727dff2
@@ -1037,21 +1037,21 @@ assets/runtime/ui/ar044/joystick-base.png,現役,ui_ar044_joystick-base,assets/r
 assets/runtime/ui/ar044/joystick-thumb.png,現役,ui_ar044_joystick-thumb,assets/runtime/ui/ar044/joystick-thumb.png,1318,1f1be2757a5ab44c58b32d02217805f9f66624590f1dfa09dbc55784d21a8b39
 assets/runtime/ui/bifang-180.png,本次接入,index.html / icon、apple-touch-icon,,39664,b074d0aad794375eed4a6405539378a020ce1b65a9915aae2b8f840341cc8ae2
 assets/runtime/ui/bifang-32.png,本次接入,index.html / icon、apple-touch-icon,,2306,a1a1e79f75a472622dc0eed0386bd03babd09a521924aa5fcbe5e4b87b89bbab
-assets/runtime/ui/boss_entrance.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,115218,fa3aee14f5b33ef45a390155513d6651d10a479c36ec09dac08b27d544e8d959
-assets/runtime/ui/combat_numbers.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,102064,4c2406b138be74f8fc69ed186e42727695446ca1a228c3906a0908fe9cff2aaf
+assets/runtime/ui/boss_entrance.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,115218,fa3aee14f5b33ef45a390155513d6651d10a479c36ec09dac08b27d544e8d959
+assets/runtime/ui/combat_numbers.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,102064,4c2406b138be74f8fc69ed186e42727695446ca1a228c3906a0908fe9cff2aaf
 assets/runtime/ui/foe/foe_hpbar_fill.png,現役,ui_foe_hpbar_fill,assets/runtime/ui/foe/foe_hpbar_fill.png,378,77015807f9102db01d00b5b4397605dd639bb34c7db0fb229c57346631f514ed
 assets/runtime/ui/foe/foe_hpbar_fill_elite.png,現役,ui_foe_hpbar_fill_elite,assets/runtime/ui/foe/foe_hpbar_fill_elite.png,535,b415d6b511ec420e3fab61a7c4b57197d88b76b33674cec00f286b90c79a28d9
-assets/runtime/ui/foe/foe_hpbar_fill_elite_v2.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,2263,8787b77313d5cf69a8a32f82819c210b62fc3de27007aa017ae25a6e2541672e
-assets/runtime/ui/foe/foe_hpbar_fill_v2.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,2108,cd12c5d4fb30f6ecd3790ab2293c793a40840fb077e6496ce1f34966a4d2eabb
+assets/runtime/ui/foe/foe_hpbar_fill_elite_v2.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,2263,8787b77313d5cf69a8a32f82819c210b62fc3de27007aa017ae25a6e2541672e
+assets/runtime/ui/foe/foe_hpbar_fill_v2.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,2108,cd12c5d4fb30f6ecd3790ab2293c793a40840fb077e6496ce1f34966a4d2eabb
 assets/runtime/ui/foe/foe_hpbar_frame.png,現役,ui_foe_hpbar_frame,assets/runtime/ui/foe/foe_hpbar_frame.png,493,3c52ecd9906573aaa8b061894dc8a7bd99803ef6e483b110fbd4baa6d25c89fb
-assets/runtime/ui/foe/foe_hpbar_frame_v2.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,2269,d7b08b8b5ff85a8430b6294ac2a36e850c3e329de001f1836e6937513bf2da29
+assets/runtime/ui/foe/foe_hpbar_frame_v2.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,2269,d7b08b8b5ff85a8430b6294ac2a36e850c3e329de001f1836e6937513bf2da29
 assets/runtime/ui/foe/status_mark.png,現役,ui_status_mark,assets/runtime/ui/foe/status_mark.png,1859,d2c7b91391df33b32f2f1fba6048d2baf0af2af7f4ffe817e04acff9aa40643b
-assets/runtime/ui/foe/status_mark_v3.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,3032,78e4209ba83034631375a6a5776aa9564f0c4af18b31fa66531f5e0268d6925e
+assets/runtime/ui/foe/status_mark_v3.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,3032,78e4209ba83034631375a6a5776aa9564f0c4af18b31fa66531f5e0268d6925e
 assets/runtime/ui/foe/status_poison.png,現役,ui_status_poison,assets/runtime/ui/foe/status_poison.png,2202,ac24cc2eb4f424566a2dd700d9136122494024561bd747ce27553440e341bef1
-assets/runtime/ui/foe/status_poison_v3.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,2692,fa3a38f4e0c5e10c52f480576cac059e2162590ccfb7aac86f293678791e934a
+assets/runtime/ui/foe/status_poison_v3.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,2692,fa3a38f4e0c5e10c52f480576cac059e2162590ccfb7aac86f293678791e934a
 assets/runtime/ui/foe/status_wet.png,現役,ui_status_wet,assets/runtime/ui/foe/status_wet.png,2357,0d2688644daf02cb50e31f9c624eb5cc42850da712145d113c16587f0d563bbb
-assets/runtime/ui/foe/status_wet_v3.png,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,2827,41b6d405b2fb34d7025fa1b24eb33db1f64319cea2be05d64aedf0e46da5067d
-assets/runtime/ui/rotate_landscape.webp,戰鬥審稿,AR-051 C–F、AR-040 首領登場交接,,35166,1e5445bc798c374ff2919bf15278001ebd83b3b8398537933816cc844cbe16b5
+assets/runtime/ui/foe/status_wet_v3.png,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,2827,41b6d405b2fb34d7025fa1b24eb33db1f64319cea2be05d64aedf0e46da5067d
+assets/runtime/ui/rotate_landscape.webp,一般遊戲與審稿,AR-051 C–F、AR-040 首領登場,,35166,1e5445bc798c374ff2919bf15278001ebd83b3b8398537933816cc844cbe16b5
 assets/runtime/ui/ui_common_back.png,現役,ui_common_back,assets/runtime/ui/ui_common_back.png,5526,7fbc8fbbeb5a47c816c56bf8c45c4c074a6d82f37635f6e0fc9901a3f3f22062
 assets/runtime/ui/ui_common_close.png,現役,ui_common_close,assets/runtime/ui/ui_common_close.png,5394,bfcb81114e2c33128406cc329be0f27829bacdbd15f22013c6e6e01dc82dfb9a
 assets/runtime/ui/ui_common_slider_knob.png,現役,ui_common_slider_knob,assets/runtime/ui/ui_common_slider_knob.png,3451,81fd9e6c9cb98121acfd07d09f612bf31557b649a3a4dcf0dd881727330b29d7
@@ -1106,4 +1106,4 @@ assets/runtime/ui/worldmap/worldmap_unlocked.webp,現役,ui_worldmap_unlocked,as
 assets/runtime/video/opening-lyrics.en.vtt,本次接入,js/main.js / startOpening,,1776,a49ebdfe9b19bf79ff07a7ba5fb5e7f451fb50da2adc37a60e8bdae6f13077db
 assets/runtime/video/opening-lyrics.ja.vtt,本次接入,js/main.js / startOpening,,1878,c4093d01e50361ad6361c9fdab73f2a3981ec547c2e3649342e660edf847d7ce
 assets/runtime/video/opening-lyrics.zh-Hant.vtt,本次接入,js/main.js / startOpening,,1686,36e360c93cf4d874c8917e7eae5fd551b5f689aaa0dece9e276a601855180ad2
-assets/runtime/video/opening-verse1.mp4,本次接入,js/main.js / startOpening,,15278807,d5ea172a1b2cb45f5e6e2c1f4324136428208f15d93c43f38f5401970f74143f
+assets/runtime/video/opening-verse1.mp4,本次接入,js/main.js / startOpening,,16668184,cf8baeb66c60ca57d1166add9c624dcac2f1bf895fb03890fab7814ba49246dd

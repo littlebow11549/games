@@ -8,6 +8,7 @@ import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
+import { openArtbook } from './ui/artbook.js';
 import { buildSettings } from './ui/settings.js';
 import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
@@ -16,7 +17,19 @@ import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
-const flags = { dev: q.get('dev') === 'all', reduce: q.get('reduce') === '1', enemyArt: q.get('dev') === 'all' && q.get('enemyFx') === 'review', groundArt: q.get('dev') === 'all' && q.get('groundFx') === 'review', bossBanner: q.get('dev') === 'all' && q.get('combatUi') === 'boss', foeOverlays: q.get('dev') === 'all' && q.get('combatUi') === 'foes', numberArt: q.get('dev') === 'all' && q.get('combatUi') === 'numbers', rotateArt: q.get('dev') === 'all' && q.get('combatUi') === 'rotate', autostart: q.get('stage') };
+const dev = q.get('dev') === 'all';
+const flags = {
+  dev, reduce: q.get('reduce') === '1', autostart: q.get('stage'),
+  enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
+};
+// Only explicit review URLs trigger scripted demonstrations.
+const combatReview = dev ? q.get('combatUi') : null;
+const review = {
+  enemyArt: dev && q.get('enemyFx') === 'review',
+  groundArt: dev && q.get('groundFx') === 'review',
+  bossBanner: combatReview === 'boss', foeOverlays: combatReview === 'foes',
+  numberArt: combatReview === 'numbers', rotateArt: combatReview === 'rotate',
+};
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
@@ -209,7 +222,14 @@ async function boot() {
   $('#menu-back').addEventListener('click', showMap);
   $('#wm-back').addEventListener('click', () => showTitle($('#title-start')));
   const openSettings = () => {
-    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
+    const settings = buildSettings(game);
+    const library = document.createElement('button');
+    library.type = 'button';
+    library.className = 'open-artbook';
+    library.textContent = t('book.open');
+    library.addEventListener('click', openArtbook);
+    settings.append(library);
+    game.hud.overlay(t('menu.settings'), '', [], settings, { close: true });
   };
   $('#menu-gear').addEventListener('click', openSettings);
   $('#title-settings').addEventListener('click', openSettings);
@@ -247,7 +267,7 @@ async function boot() {
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev });
   else if (flags.dev && q.has('storyChapter')) void globalThis.__dev.chapterStory(q.get('storyChapter'));
-  if (flags.enemyArt && flags.autostart === '1-1') {
+  if (review.enemyArt && flags.autostart === '1-1') {
     const stage = game.stage;
     game.fx.enemyArt.ready.then(() => {
       if (game.stage !== stage) return;
@@ -257,7 +277,7 @@ async function boot() {
       }
     });
   }
-  if (flags.groundArt && flags.autostart === '1-1') {
+  if (review.groundArt && flags.autostart === '1-1') {
     const stage = game.stage;
     game.fx.groundArt.warm().then(() => {
       if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
@@ -265,7 +285,7 @@ async function boot() {
       game.party.trySkill();
     });
   }
-  if (flags.numberArt && flags.autostart === '1-1') {
+  if (review.numberArt && flags.autostart === '1-1') {
     const stage = game.stage;
     game.fx.numberArt.warm().then(() => {
       if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
@@ -274,7 +294,7 @@ async function boot() {
       game.party.attack();
     });
   }
-  if (flags.foeOverlays && flags.autostart === '1-1') {
+  if (review.foeOverlays && flags.autostart === '1-1') {
     const stage = game.stage;
     game.foeOverlays.warm().then(() => {
       if (game.phase !== 'combat' || game.stage !== stage || !stage.teleport('plaza')) return;
@@ -290,8 +310,8 @@ async function boot() {
       game.party.dealDamage(elite, 1, { skill: true });
     });
   }
-  if (flags.bossBanner && directStage) game.stage.jumpToBoss();
-  if (flags.rotateArt) await globalThis.__dev.kaiju(1);
+  if (review.bossBanner && directStage) game.stage.jumpToBoss();
+  if (review.rotateArt) await globalThis.__dev.kaiju(1);
   document.documentElement.dataset.ready = '1';
 }
 
