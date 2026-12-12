@@ -75,7 +75,7 @@
         0.5,
         0.5
       ],
-      "sha256": "1fd32384e0093b859bdfa6b0d8c5134836c0b636858474ad63e215f3ca317e33",
+      "sha256": "ce1bc0595e0b13c22ee4a75cddb98804a368b1e09902b2e7866b817f58a56bfb",
       "runtime": "assets/runtime/fx/elements/lightning_violet.webp"
     },
     {
@@ -222,7 +222,8 @@
         0.5,
         0.5
       ],
-      "sha256": "2e25d7af09b74bf5b35ac15b9c4cb88846707917a045e007e44aafdb5a302078"
+      "sha256": "2e25d7af09b74bf5b35ac15b9c4cb88846707917a045e007e44aafdb5a302078",
+      "runtime": "assets/runtime/fx/elements/beast_core.webp"
     },
     {
       "id": "awakening",
@@ -240,7 +241,8 @@
         0.5,
         0.5
       ],
-      "sha256": "89c6e28a015cd13ec094714b86a19db89c5bf0c31d742356a6324c992ac38de7"
+      "sha256": "89c6e28a015cd13ec094714b86a19db89c5bf0c31d742356a6324c992ac38de7",
+      "runtime": "assets/runtime/fx/elements/awakening.webp"
     },
     {
       "id": "reverse_clock",
@@ -348,7 +350,8 @@
         0.5,
         0.5
       ],
-      "sha256": "40eb8ce18f02a2f7e0478eb5b5ebff61aa1fb6ab75305356bb3942283c5576a9"
+      "sha256": "40eb8ce18f02a2f7e0478eb5b5ebff61aa1fb6ab75305356bb3942283c5576a9",
+      "runtime": "assets/runtime/fx/elements/dodge_echo.webp"
     }
   ]
 }

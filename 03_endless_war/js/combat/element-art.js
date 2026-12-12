@@ -6,6 +6,9 @@ const sheets = {
   fire_feather: { frames: 16, fps: 16, width: 2.5 },
   foxfire: { frames: 8, fps: 12, width: 1.6 },
   halo: { frames: 8, fps: 12, width: 2.3 },
+  beast_core: { frames: 8, fps: 8, width: 1.65 },
+  awakening: { frames: 8, fps: 9, width: 3.6 },
+  dodge_echo: { frames: 4, fps: 16, width: 1.65 },
   lightning_blue: { frames: 4 },
   lightning_violet: { frames: 4 },
 };
@@ -45,15 +48,20 @@ export class ElementArt {
   }
 
   cast(skill, hero) {
-    const key = skills[skill], frames = this.cells.get(key);
+    this.show(skills[skill], hero, hero.face);
+  }
+
+  show(key, position, direction) {
+    const frames = this.cells.get(key);
     if (!frames || this.active.length >= 12) return;
     const spec = sheets[key];
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
       map: frames[0], transparent: true, depthWrite: false, toneMapped: false,
     }));
     sprite.name = 'ar041-' + key;
-    sprite.position.set(hero.x + .28 * hero.face.x, 1.4, hero.z + .28 * hero.face.z);
+    sprite.position.set(position.x + .28 * (direction?.x ?? 0), 1.4, position.z + .28 * (direction?.z ?? 0));
     sprite.scale.setScalar(spec.width);
+    if (key === 'dodge_echo' && direction?.x < 0) sprite.scale.x *= -1;
     this.scene.add(sprite);
     this.active.push({ node: sprite, frames, age: 0, life: spec.frames / spec.fps, fps: spec.fps });
   }
@@ -85,7 +93,8 @@ export class ElementArt {
         node.material.dispose();
         return false;
       }
-      if (frames && !this.reduced()) node.material.map = frames[Math.floor(age * entry.fps) % frames.length];
+      if (frames) node.material.map = this.reduced() ? frames[Math.floor(frames.length / 2)]
+        : frames[Math.floor(age * entry.fps) % frames.length];
       node.material.opacity = .85 * Math.min(1, (life - age) / (life * .35));
       return true;
     });

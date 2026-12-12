@@ -216,6 +216,7 @@ export class Party {
     this.iframe = Math.max(this.iframe, d.iframe + bm.iframeAdd); this.dodgeCd = d.cd * bm.cdMul; this.pdUsed = false; this.atkLock = 0;
     this.g.audio?.play('sfx_hero_dodge', { pitch: this.idx * 2 - 2 });
     if (ml > 0.1) h.face = dir;
+    this.g.fx.elementArt?.show('dodge_echo', h, dir);
     this.g.fx.disc(h.x, h.z, 0.9, h.color, 0.2);
   }
 

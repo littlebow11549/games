@@ -36,7 +36,8 @@ EFFECTS = [
     ("dodge_echo", "閃避殘影", "colossus", 3, 4, "once"),
 ]
 # These textures have a matching event in the currently playable combat code.
-IN_GAME = {"flame", "fire_feather", "foxfire", "halo", "lightning_blue", "lightning_violet"}
+IN_GAME = {"flame", "fire_feather", "foxfire", "halo", "lightning_blue", "lightning_violet",
+           "awakening", "beast_core", "dodge_echo"}
 
 
 def crop_plate(plate, index, size):
@@ -64,7 +65,7 @@ def crop_plate(plate, index, size):
 def lightning(size, variant, violet):
     # The emissive centre line stays on the same two endpoints for every variant.
     hi = size * 2
-    rng = random.Random(479 + variant)
+    rng = random.Random((873 if violet else 479) + variant)
     def kink(x0, y0, x1, y1, steps, amplitude):
         points = []
         for i in range(steps + 1):

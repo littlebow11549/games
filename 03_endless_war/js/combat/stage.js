@@ -128,6 +128,7 @@ export class Stage {
 
   // ---------- 喚醒（首領倒地後按住互動鍵） ----------
   onBossDown(b) {
+    this.g.fx?.elementArt?.show('beast_core', b);
     this.awakenFoe = b; this.hold = 0; this.g.hud.bossBar(null);
     const prompt = () => this.g.hud.banner(t('awaken.down'), t('awaken.downSub', { name: b.def.nameZh }));
     // 雷神塔：倒地時交代墜落；若傷害跳過末階段，依序補播護人與墜落。
@@ -152,6 +153,7 @@ export class Stage {
     const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss']
       : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
+      g.fx.elementArt?.show('awakening', b);
       if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
       g.audio?.play('sfx_ui_confirm');
       this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
