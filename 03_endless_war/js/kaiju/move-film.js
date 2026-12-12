@@ -1,7 +1,10 @@
 // Films belong to a form and move, not a particular opponent.
-const FILMS = { big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] };
-export function prepareMoveFilm(kind = "big") {
-  const film = FILMS[kind];
+const FILMS = {
+  bifang: { big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] },
+  zhuyan: { big: ["k02", "zhuyan-big"], small: ["k07", "zhuyan-small"] },
+};
+export function prepareMoveFilm(kind = "big", actor = "bifang") {
+  const film = Object.hasOwn(FILMS, actor) && Object.hasOwn(FILMS[actor], kind) ? FILMS[actor][kind] : null;
   if (!film) return null;
   const video = document.createElement('video');
   video.playsInline = true;
@@ -77,8 +80,9 @@ export function playMoveFilm(video, root, { signal, label, muted, volume }) {
     layer.append(video, skip); root.append(layer);
     skip.focus({ preventScroll: true });
     if (video.currentTime !== 0) video.currentTime = 0;
-    video.volume = Math.min(1, Math.max(0, volume));
-    video.muted = muted || video.volume === 0;
+    const requestedVolume = Math.min(1, Math.max(0, Number(volume) || 0));
+    video.volume = requestedVolume;
+    video.muted = muted || requestedVolume === 0;
     sync();
   });
 }

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》首戰四支招式影片齊備。朱厭 K-02／K-07 接於防禦窗之後，保留原片聲音。[交接](handoffs/2026-12-12-endless-war-zhuyan-films.md)
+
 《無盡之戰》K-01／K-06 巨靈畢方以獨立招式影片接入，保留原音效。[來源、接點與測試](handoffs/2026-12-12-endless-war-bifang-films.md)
 《無盡之戰》20261212c7 巨獸戰支援雙主體橫幅、命中碎珠節流及已有正式美術的原型清理。[盤點與驗證](handoffs/2026-12-12-endless-war-art-audit.md)
 

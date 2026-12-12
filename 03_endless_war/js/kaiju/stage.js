@@ -40,7 +40,10 @@ export class KaijuBattle {
     this.city = attachKaijuCity(this.k.slug, this.v.el);
     this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
     this.bifangModel = attachKaijuModel(this.k.slug, this.v.fp, this.reduce, { side: 'player' });
-    if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) this.moveFilms = { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') };
+    if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
+      this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
+      if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
+    }
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -50,7 +53,7 @@ export class KaijuBattle {
   teardown() {
     this.interludeAbort?.abort();
     this.moveFilmAbort?.abort();
-    for (const film of Object.values(this.moveFilms ?? {})) disposeMoveFilm(film);
+    for (const side of Object.values(this.moveFilms ?? {})) for (const film of Object.values(side)) disposeMoveFilm(film);
     if (this.playingHero) this.present.skipCutIn();
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
@@ -406,8 +409,8 @@ export class KaijuBattle {
     // Play the cut-in first where it exists; then the actual strike remains visible in the arena.
     const animatedIntro = (this.evaluating || this.k.slug === 'zhuyan' || this.form) && cutHero(a.cutscene, this.k.slug, this.data.shared.support) && this.playHero;
     let played = false;
-    const film = this.moveFilms?.[a.kind];
-    if (film && a.who === 'p' && !m.divine) {
+    const film = this.moveFilms?.[a.who]?.[a.kind];
+    if (film && !m.divine) {
       this.ui = 'move-film';
       this.moveFilmAbort = new AbortController();
       try {

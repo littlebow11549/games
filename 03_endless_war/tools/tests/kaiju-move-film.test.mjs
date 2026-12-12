@@ -43,3 +43,19 @@ test('missing or blocked asset returns to existing presentation',async()=>{
  v.error=new Error('missing');
  assert.equal(await playMoveFilm(v,root,{label:'跳過',volume:1}),false);
 });
+
+test('enemy films select the right reusable 朱厭 clips',()=>{
+ const big=prepareMoveFilm('big','zhuyan'), small=prepareMoveFilm('small','zhuyan');
+ assert.match(big.src,/zhuyan-big.mp4/);assert.equal(big.dataset.moveId,'k02');
+ assert.match(small.src,/zhuyan-small.mp4/);assert.equal(small.dataset.moveId,'k07');
+ assert.equal(prepareMoveFilm('big','xiangliu'),null);
+ assert.equal(prepareMoveFilm('wait','zhuyan'),null);
+});
+test('requested zero SFX mutes even if an iPhone ignores volume writes',async()=>{
+ const v=prepareMoveFilm('big','zhuyan'), root=new Element('main');
+ Object.defineProperty(v,'volume',{get:()=>1,set:()=>{}});
+ const out=playMoveFilm(v,root,{label:'跳過',muted:false,volume:0});
+ assert.equal(v.volume,1);
+ assert.equal(v.muted,true);
+ v.dispatchEvent(new Event('ended')); assert.equal(await out,true);
+});
