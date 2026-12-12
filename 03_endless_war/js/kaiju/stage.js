@@ -135,7 +135,6 @@ export class KaijuBattle {
     const m = this.m;
     m.divine = this.form === 'true';
     if (this.form !== 'mirror' && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
-    if (this.evaluating) m.p.energy = m.sh.energy.max;
     this.refresh();
     if (this.evaluating && this.kaijuIndex === 0) {
       v.supBtn.disabled = true;

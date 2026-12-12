@@ -6,7 +6,7 @@
  "shared": {
   "energy": {
    "max": 5,
-   "start": 1
+   "start": 0
   },
   "playerMaxHp": 100,
   "bossComebackAfter": 2,

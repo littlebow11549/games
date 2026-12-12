@@ -15,7 +15,7 @@ const clash = (m, pj, cj) => { planClash(m); return resolveClash(m, hits(m, pj),
 test('資料：6 場、起始值照規格', () => {
   assert.deepEqual(DATA.kaiju.map((k) => k.hp), [90, 100, 110, 120, 130, 150]);
   assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.45, 0.5, 0.55, 0.6, 0.65, 0.7]);
-  assert.equal(DATA.kaiju.length, 6); assert.equal(DATA.shared.energy.max, 5); assert.equal(DATA.shared.energy.start, 1);
+  assert.equal(DATA.kaiju.length, 6); assert.equal(DATA.shared.energy.max, 5); assert.equal(DATA.shared.energy.start, 0);
   assert.deepEqual([DATA.shared.small.cost, DATA.shared.small.damage, DATA.shared.big.cost, DATA.shared.big.damage], [1, 12, 2, 28]);
 });
 
@@ -50,7 +50,7 @@ test('狀態機：順序固定、亂序丟錯', () => {
 test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<70% 補 0', () => {
   const m = mk(); const r = clash(m, 'hit', 'miss');
   assert.equal(r.p.score, m.clash.n); assert.equal(r.winner, 'p');
-  assert.equal(m.p.energy, 1 + 2 + 1); assert.equal(m.c.energy, 1);
+  assert.equal(m.p.energy, 2 + 1); assert.equal(m.c.energy, 0);
   const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * 0.7) - 1;
   const r2 = resolveClash(m2, hits(m2, (x) => (x.i < k ? 'hit' : 'miss')), { cHits: cH(m2, 'miss') }); assert.equal(r2.p.charge, 0);
   const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * 0.7);
@@ -60,7 +60,7 @@ test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<
 test('同分：鬥氣相撞，雙方不出手、不加贏家點', () => {
   const m = mk(); const r = clash(m, 'hit', 'hit');
   assert.equal(r.winner, null); assert.equal(m.phase, 'resolve');
-  const base = 1 + 2; // 全中補 2
+  const base = DATA.shared.energy.start + 2; // 全中補 2
   assert.equal(m.p.energy, base);
   endRound(m); assert.equal(m.p.hp, 100); assert.equal(m.phase, 'clash');
 });
@@ -71,13 +71,13 @@ test('能量上限 5', () => {
 });
 
 test('出招：小招 12、大招 28、能量不足降級、蓄勢 +1', () => {
-  let m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 1; const a = chooseAction(m, 'big'); assert.equal(a.kind, 'small'); assert.equal(resolveAttack(m, 'none').damage, 12); assert.equal(m.c.hp, 90 - 12);
-  m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 3; chooseAction(m, 'big'); assert.equal(m.p.energy, 1); assert.equal(resolveAttack(m, 'none').damage, 28);
+  let m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 1; m.c.energy = 1; const a = chooseAction(m, 'big'); assert.equal(a.kind, 'small'); assert.equal(resolveAttack(m, 'none').damage, 12); assert.equal(m.c.hp, 90 - 12);
+  m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 3; m.c.energy = 1; chooseAction(m, 'big'); assert.equal(m.p.energy, 1); assert.equal(resolveAttack(m, 'none').damage, 28);
   m = mk(); clash(m, 'hit', 'miss'); m.p.energy = 2; chooseAction(m, 'wait'); assert.equal(m.p.energy, 3); resolveAttack(m, 'none'); assert.equal(m.c.hp, 90);
 });
 
 test('防禦：成功減半；大招不能全擋；完美反彈只在第 3、6 回合有效且全額反彈', () => {
-  let m = mk(); clash(m, 'miss', 'hit'); assert.equal(m.attacker, 'c'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'block').damage, 14);
+  let m = mk(); clash(m, 'miss', 'hit'); assert.equal(m.attacker, 'c'); m.c.energy = 3; m.p.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'block').damage, 14);
   endRound(m); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); resolveAttack(m, 'reflect'); // 第 2 回合無效，視為被打
   assert.ok(m.p.hp < 100 - 14, 'round 2 reflect ignored'); assert.equal(m.c.hp, 90);
   endRound(m); clash(m, 'miss', 'hit'); m.c.energy = 3; const hp0 = m.p.hp; const a = chooseAction(m, 'big'); assert.equal(a.reflectRound, true);
@@ -100,7 +100,7 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
   assert.equal(m.p.comboReady, true); assert.equal(m.c.widen, true);
   const counter = clash(m, 'hit', 'miss'); assert.equal(counter.winner, 'c'); assert.equal(counter.comeback, true);
   chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m);
-  clash(m, 'hit', 'miss'); m.p.energy = 5; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
+  clash(m, 'hit', 'miss'); m.p.energy = 5; m.c.energy = 1; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
   resolveAttack(m, 'none'); endRound(m);
   const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'hit'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
   assert.equal(m2.p.widen, true); const lt = planClash(m2).targets; assert.ok(lt.every((t) => t.endMs - t.spawnMs >= 840));
@@ -109,7 +109,7 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
 test('支援：回血 20、打斷 CPU −3、護盾擋下 100%、鐵壁 −50%、延時 +1 秒；每場一次', () => {
   let m = mk(); m.p.hp = 50; assert.equal(useSupport(m, 'heal'), true); assert.equal(m.p.hp, 70); assert.equal(useSupport(m, 'heal'), false);
   m = mk(); useSupport(m, 'shield'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); const r = resolveAttack(m, 'none'); assert.equal(r.damage, 0); assert.equal(m.p.hp, 100);
-  m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
+  m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'hit'); m.c.energy = 3; m.p.energy = 1; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
   m = mk(); useSupport(m, 'delay'); assert.equal(planClash(m).durationMs, DATA.shared.clash.durationMs + 1000);
   m = mk(); useSupport(m, 'interrupt'); planClash(m); const rr = resolveClash(m, hits(m, 'miss'), { cHits: cH(m, 'hit') }); assert.ok(rr.c.score >= 0);
   m = mk(); planClash(m); assert.equal(useSupport(m, 'heal'), false);
@@ -165,7 +165,7 @@ test('終戰減傷：燭龍／帝江雙向生效，防禦、反彈和擊倒仍�
     const setup = (halfHeard, player) => {
       const m = mk({kaijuIndex}); m.finale = {...m.k.finale, halfHeard};
       clash(m, player ? 'hit' : 'miss', player ? 'miss' : 'hit');
-      m[ player ? 'p' : 'c' ].energy = 5;
+      m[ player ? 'p' : 'c' ].energy = 5; m[player ? 'c' : 'p'].energy = 1;
       return m;
     };
     for (const player of [false, true]) {
@@ -221,4 +221,25 @@ test('鬥氣：全擋不扣、格擋只要受傷就扣，反彈只扣實際受�
   assert.equal(r.damage,14); assert.equal(m.p.energy,1);
   m=setup(); m.round=3; m.c.energy=2; chooseAction(m,'big'); r=resolveAttack(m,'reflect');
   assert.equal(r.reflected,56); assert.equal(m.p.energy,2); assert.equal(m.c.energy,0); assert.equal(r.damageMultiplier,2);
+});
+
+test('每場及重試由雙方零鬥氣開場，首輪開始前不預充', () => {
+  for (const kaijuIndex of DATA.kaiju.keys()) for (let retry = 0; retry <= 1; retry++) {
+    const m = mk({kaijuIndex});
+    assert.deepEqual([m.p.energy,m.c.energy],[0,0]);
+    planClash(m);
+    assert.deepEqual([m.p.energy,m.c.energy],[0,0]);
+    const r = resolveClash(m, hits(m,'hit'), {cHits:cH(m,'miss')});
+    assert.equal(r.winner,'p');
+    assert.deepEqual([m.p.energy,m.c.energy],[3,0]);
+  }
+});
+
+test('正式與快速評測入口第一次更新 HUD 都是 0/0，不預充', async () => {
+  const { KaijuBattle } = await import('../../js/kaiju/stage.js');
+  for (const evaluating of [false,true]) for (const kaijuIndex of [0,5]) {
+    const battle = {data:DATA, kaijuIndex, k:DATA.kaiju[kaijuIndex], evaluating, alive:false, v:{supBtn:{},say(){}},
+      refresh(){assert.deepEqual([this.m.p.energy,this.m.c.energy],[0,0])}, wait:async()=>{}};
+    await KaijuBattle.prototype.play.call(battle);
+  }
 });
