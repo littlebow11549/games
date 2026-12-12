@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》20261212c6 開場載入與評測地圖音樂修復。[接入與驗證](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#開場載入與評測音樂)
+
 《無盡之戰》收藏卡三語 Icon 晨光底圖已設為預設。[規格與驗證](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#收藏卡三語圖示晨光版)
 
 《無盡之戰》〈燈火〉72 秒主線片尾、三語歌詞及首戰四支影片分工。[接入與驗收](handoffs/2026-12-12-endless-war-lantern-ending.md)

@@ -6,7 +6,24 @@ body.invert canvas#view { filter: invert(1); }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 
-#boot { position: fixed; inset: 0; display: grid; place-items: center; background: var(--ink); z-index: 50; }
+#boot { position: fixed; inset: 0; display: grid; place-items: center; background: #080f18; z-index: 90; transition: opacity .22s; }
+#boot.leaving { opacity: 0; }
+.boot-stage { position: relative; width: min(100vw, 56.25dvh); height: 100dvh; overflow: hidden; background: linear-gradient(#122a47, #101f37 60%, #080f18); }
+.boot-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 55%; }
+.boot-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#06101e55, transparent 30% 78%, #050e1cf5 97%); }
+.boot-logo { position: absolute; top: max(3.8%, var(--safe-t)); left: 50%; transform: translateX(-50%); width: min(49%, 28dvh); z-index: 1; filter: drop-shadow(0 4px 8px #0009); }
+.boot-status { position: absolute; z-index: 1; bottom: max(4.6%, var(--safe-b)); left: 9%; right: 9%; text-align: center; color: #ffe8b1; font-weight: 700; font-size: clamp(12px, 1.65dvh, 17px); text-shadow: 0 1px 5px #000; }
+.boot-status span { letter-spacing: .15em; }
+.boot-track { position: relative; margin: 12px 0 0; height: 4px; background: #182536; box-shadow: 0 0 0 1px #ce9a5266; }
+.boot-track::before, .boot-track::after { content: ''; position: absolute; top: -2px; width: 8px; height: 8px; transform: rotate(45deg); background: #ffcd74; box-shadow: 0 0 0 2px #49321e; }
+.boot-track::before { left: -4px; } .boot-track::after { right: -4px; }
+.boot-track i { position: relative; display: block; height: 100%; width: var(--progress, 8%); background: linear-gradient(90deg, #ee7229, #ffc35d 70%, #fff8cb); box-shadow: 0 0 9px #fa852688; transition: width .38s ease-out; }
+.boot-track i::after { content: ''; position: absolute; right: -3px; top: -2px; width: 8px; height: 8px; transform: rotate(45deg); background: #fffde3; box-shadow: 0 0 5px 2px #ffb52f, 0 0 18px 6px #ff7b27a6; animation: boot-spark .85s ease-in-out infinite alternate; }
+@keyframes boot-spark { to { opacity: .62; } }
+#boot.still .boot-track i, #boot.still .boot-track i::after { transition: none; animation: none; }
+#enable-music, .boot-status button { display: block; min-height: 44px; padding: 0 12px; border: 1px solid #f9cb77a6; border-radius: 5px; color: #ffe3a9; font-weight: 700; background: #101d2ee6; margin: 8px auto 0; }
+#enable-music { position: absolute; top: calc(14px + var(--safe-t)); right: 70px; margin: 0; font-size: 13px; z-index: 4; }
+#enable-music::before { content: '♫'; margin-inline-end: .45em; }
 #menu h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .opt { margin-top: 10px; opacity: .8; min-height: 44px; display: flex; align-items: center; gap: 8px; }
 

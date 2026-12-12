@@ -188,3 +188,45 @@ test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 ref
   assert.ok(src.includes('playRef(a.id'), '敵人技用 refs 播放');
   assert.ok(src.includes('playRef(s.id)') && src.includes('playRef(A.id)'), '英雄技能與普攻用 refs 播放');
 });
+
+test('auto start respects mute and visibility, user activation retries a blocked track on the same deck', async () => {
+  const { a, ctx, els } = mk(catalog);
+  a.music('bgm_title');
+  a.settings.muted = true;
+  a.tryAutoplay();
+  assert.equal(els.length, 0);
+  a.settings.muted = false;
+  a.setHidden(true);
+  a.tryAutoplay();
+  assert.equal(els.length, 0);
+  ctx.state = 'running';
+  let blocked;
+  a.onBlocked = value => { blocked = value; };
+  a.makeEl = () => {
+    const e = fakeEl();
+    els.push(e);
+    e.paused = true;
+    e.play = async () => {
+      if (e.src.includes('bgm_title') && !e.plays++) { e.paused = true; throw new DOMException('blocked', 'NotAllowedError'); }
+      e.paused = false;
+    };
+    return e;
+  };
+  a.setHidden(false);
+  await settle();
+  assert.equal(blocked, true);
+  const deck = a.curMusic.deck;
+  a.resumeFromInput();
+  await settle();
+  assert.equal(deck.el.paused, false);
+  assert.equal(blocked, false);
+  assert.equal(a.curMusic.deck, deck);
+  a.resumeFromInput();
+  assert.equal(deck.el.plays, 2);
+  a.music('bgm_map');
+  assert.equal(a.curMusic.id, 'bgm_map');
+  assert.equal(els.length, 3);
+  a.stopMusicForVideo();
+  a.resumeFromInput();
+  assert.equal(a.curMusic, null);
+});

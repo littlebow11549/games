@@ -40,22 +40,48 @@ const $ = (s) => document.querySelector(s);
 async function boot() {
   const version = globalThis.EW.VERSION;
   const fetchJson = browserFetchJson(version);
-  const save = new Save(flags.dev || flags.quickPass, flags.quickPass ? null : undefined);
+  // Quick Pass borrows preferences only. Its progress and settings never reach campaign storage.
+  const createSave = () => new Save(flags.dev || flags.quickPass, flags.quickPass ? null : undefined);
+  let save = createSave();
+  if (quickPass) Object.assign(save.settings, new Save(false).settings);
   // 語系：網址 ?lang= 優先，其次存檔設定；劇情文字目前只有繁中。
   const LANGS = ['zh-Hant', 'en', 'ja'], qLang = new URLSearchParams(location.search).get('lang');
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
   document.documentElement.lang = lang;
-  const [{ combat, levels, audio: catalog }] = [await loadAll(fetchJson), await loadLang(fetchJson, lang)];
-  await loadStory(fetchJson);
+  const splash = $('#boot');
+  const progress = value => splash.style.setProperty('--progress', value + '%');
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const started = performance.now();
+  const still = flags.reduce || save.settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  splash.classList.toggle('still', still);
+  const suffix = lang === 'zh-Hant' ? '' : '_' + lang;
+  const logo = $('.boot-logo');
+  logo.src = `assets/runtime/ui/ui_logo_title${suffix}.webp?v=${version}`;
+  const poster = new Image();
+  poster.src = `assets/runtime/bg/title_trio_v5.webp?v=${version}`;
+  const art = Promise.allSettled([logo.decode(), poster.decode(), $('.boot-scene').decode()]);
+  progress(20);
+  const [{ combat, levels, audio: catalog }] = await Promise.all([
+    loadAll(fetchJson),
+    loadLang(fetchJson, lang).then(() => {
+      $('.boot-status span').textContent = t('boot.loading');
+      progress(42);
+      return loadStory(fetchJson);
+    }),
+  ]);
+  progress(68);
   flags.director = (quickPass || dev) && await loadCityScript(fetchJson);
   applyDom(document);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
-  audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
+  audio.bindUnlock(); audio.bindVisibility();
+  audio.onBlocked = blocked => { $('#enable-music').hidden = !blocked; };
+  audio.music(quickPass ? 'bgm_map' : 'bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
-  const evaluating = dev || quickPass;
+  audio.tryAutoplay();
+  let evaluating = dev || quickPass;
   document.body.classList.toggle('ew-polish',evaluating);
-  const order = evaluating ? combat.progression.stageOrder : STAGES;
+  let order = evaluating ? combat.progression.stageOrder : STAGES;
   game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
 
@@ -74,8 +100,7 @@ async function boot() {
 
   const root = document.body, V = encodeURIComponent(version);
   const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
-  const logoSuffix = lang === 'zh-Hant' ? '' : `_${lang}`;
-  $('#menu .logo').src = `assets/runtime/ui/ui_logo_title${logoSuffix}.webp?v=${V}`;
+  $('#menu .logo').src = logo.src;
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const enterStage = async (id) => {
@@ -153,8 +178,7 @@ async function boot() {
   });
   const title = $('#title');
   $('#title .title-logo img').src = $('#menu .logo').src;
-  const poster = new URL(`assets/runtime/bg/title_trio_v5.webp?v=${V}`, document.baseURI);
-  title.style.setProperty('--title-art', `url("${poster.href}")`);
+  title.style.setProperty('--title-art', `url("${poster.src}")`);
   const syncTitleFire = mountTitleFire(title, () => game.reduceMotion);
   const map = mountWorldMap($('#worldmap'), {
     version: V,
@@ -177,7 +201,7 @@ async function boot() {
     audio.music(game.menuTrack);
     $('.wm-node.open')?.focus({ preventScroll: true });
   };
-  if (evaluating) game.review = mountReview({ game, order, fetchJson, showMap,
+  const createReview = () => mountReview({ game, order, fetchJson, showMap,
     select(id) {
       picked = id;
       title.hidden = true;
@@ -186,6 +210,7 @@ async function boot() {
       buildMenu();
     },
   });
+  if (evaluating) game.review = createReview();
   const opening = $('#opening'), video = opening.querySelector('video'), playButton = $('#op-play');
   const playOpening = () => {
     if (opening.hidden || document.hidden || gate.sync()) return;
@@ -294,7 +319,7 @@ async function boot() {
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
   // 不攔截輸入欄、瀏覽器組合鍵和對話播放器。選單保留 Tab 原生導覽。
   window.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.repeat || game.kaijuOn || show()) return;
+    if (splash.isConnected || e.defaultPrevented || e.repeat || game.kaijuOn || show()) return;
     const code = keyCodeOf(e);
     if (e.metaKey || e.altKey || e.ctrlKey || (systemKey(e) && code !== 'Escape')) return;
     if (root.classList.contains('ew-reviewing') || game.storyOn) {
@@ -336,13 +361,52 @@ async function boot() {
     if (inMap) { node.focus(); node.scrollIntoView({ block: 'center' }); }
     else { node.click(); $('#menu-start').focus({ preventScroll: true }); }
   });
-  mountQuickPass({ root, title, game, levels, order, enabled: evaluating, picked: () => picked,
-    stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop() });
+  const mountPass = () => mountQuickPass({ root, title, game, levels, order, enabled: evaluating, picked: () => picked,
+    stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id]?.title.split('・').pop(),
+    onEnter: enterReview });
+  async function enterReview(link) {
+    if (evaluating || title.hidden) return;
+    // Keep the user's audio activation. A new document would lose it on Safari.
+    history.pushState(null, '', link.href);
+    addEventListener('popstate', () => location.reload(), { once: true });
+    evaluating = flags.quickPass = true;
+    const temp = createSave();
+    Object.assign(temp.settings, save.settings);
+    save = game.save = temp;
+    audio.settings = save.settings;
+    order = game.stageIds = combat.progression.stageOrder;
+    root.classList.add('ew-polish');
+    link.remove();
+    game.review = createReview();
+    showMap();
+    for (const name of ['typography', 'duel']) {
+      const sheet = document.createElement('link');
+      sheet.rel = 'stylesheet'; sheet.href = `css/${name}.css?v=${V}`;
+      document.head.append(sheet);
+    }
+    const script = loadCityScript(fetchJson);
+    mountPass();
+    flags.director = await script;
+  }
+  mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
+  const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
+  if (standardEntry) {
+    progress(86);
+    await Promise.all([delay(Math.max(0, 1050 - (performance.now() - started))), Promise.race([art, delay(3000)])]);
+    progress(100);
+    await delay(still ? 60 : 180);
+  }
   title.hidden = !!(directStage || chapterPreview);
   $('#menu').hidden = !chapterPreview || !!directStage;
-  $('#boot').remove();
+  if (standardEntry && !still) {
+    title.inert = true;
+    splash.classList.add('leaving');
+    await delay(220);
+    title.inert = false;
+  }
+  splash.remove();
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
@@ -411,4 +475,13 @@ async function boot() {
   document.documentElement.dataset.ready = '1';
 }
 
-boot().catch((e) => { console.error(e); const b = $('#boot'); if (b) b.textContent = `${t('boot.failed')}${e.message}`; });
+boot().catch(e => {
+  console.error(e);
+  const b = $('#boot');
+  if (!b) return;
+  const retry = document.createElement('button');
+  retry.textContent = hasKey('load.reload') ? t('load.reload') : '↻';
+  retry.onclick = () => location.reload();
+  b.classList.remove('leaving');
+  b.querySelector('.boot-status').replaceChildren(hasKey('load.failed') ? t('load.failed') : e.message, retry);
+});

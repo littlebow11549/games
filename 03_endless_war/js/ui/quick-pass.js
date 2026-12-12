@@ -24,12 +24,17 @@ function element(doc, tag, text, cls) {
   return n;
 }
 
-export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked }) {
+export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked, onEnter }) {
   const doc = root.ownerDocument;
   const href = doc.location.href;
   if (!enabled) {
     const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry');
     enter.href = quickPassHref(href, true);
+    if (onEnter) enter.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;
+      event.preventDefault();
+      onEnter(enter);
+    });
     title.append(enter);
     return;
   }

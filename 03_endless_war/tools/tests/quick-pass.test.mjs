@@ -26,7 +26,7 @@ class FakeNode extends EventTarget {
   append(...items) { this.children.push(...items); }
   setAttribute(k, v) { this.attributes.set(k, v); }
 }
-function fixture(enabled) {
+function fixture(enabled, onEnter) {
   setDict(readJson('i18n/zh-Hant.json'));
   const doc = {
     location: new URL('https://example.test/03_endless_war/' + (enabled ? '?quickpass=1' : '')),
@@ -40,7 +40,7 @@ function fixture(enabled) {
   const game = { phase: 'combat', data: { heroes: readJson('data/combat/heroes.json') },
     stage: { id:'1-1', clearForQuickPass() { this.done = true; } }, storyOn: false, storySeen: new Set(['old']),
     startStage(id, options) { launches.push([id, options]); this.stage.id = id; } };
-  mountQuickPass({ root, title, enabled, game, levels, order, stageLabel: id => id });
+  mountQuickPass({ root, title, enabled, onEnter, game, levels, order, stageLabel: id => id });
   return { doc, title, root, game, launches };
 }
 test('normal mode adds only a labeled opt-in link, with no combat controls or writes', () => {
@@ -98,4 +98,15 @@ test('main wires quick mode to memory-only Save, without changing storage in nor
   assert.match(main, /briefing: !flags\.dev && !flags\.quickPass/);
   const version = await readFile(new URL('../../js/version.js', import.meta.url), 'utf8');
   assert.ok(version.includes("'ui/quick-pass.js'"));
+});
+
+test('review tap stays in this document, modified clicks still open the direct link', () => {
+  let selected;
+  const { title } = fixture(false, link => { selected = link; });
+  const link = title.children[0];
+  const modified = Object.assign(new Event('click', { cancelable: true }), { metaKey: true });
+  assert.equal(link.dispatchEvent(modified), true);
+  assert.equal(selected, undefined);
+  assert.equal(link.dispatchEvent(new Event('click', { cancelable: true })), false);
+  assert.equal(selected, link);
 });

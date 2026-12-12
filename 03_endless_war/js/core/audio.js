@@ -1,6 +1,6 @@
 // 音訊：音效用 Web Audio buffer；音樂用 HTMLAudioElement 串流（經 MediaElementSource 接 bgmBus）。ID 與同播／優先級來自 data/audio-catalog.json。
 // 缺檔策略 silent-no-error：catalog 狀態不是已交付的檔案「不請求」（不產生 404、不進載入預算）；
-// 已交付但讀取或解碼失敗也只記一次缺檔、保持靜音。自動播放解鎖：第一次使用者手勢才建立 AudioContext。
+// 已交付但讀取或解碼失敗也只記一次缺檔、保持靜音。嘗試自動播放，瀏覽器阻擋時保留手勢重試。
 // 切到背景分頁一律靜音並暫停；靜音開關存在 settings.muted。
 // 與 data/audio-catalog.json 的 status 字串一致（測試會比對）；以 Unicode 跳脫寫出，避免程式碼出現中文字面字串。
 export const PENDING = '\u7b49\u5f85\u5916\u90e8\u4ea4\u4ed8';
@@ -75,35 +75,67 @@ export class GameAudio {
   // ---------- 解鎖、靜音、背景分頁 ----------
   unlock() {
     if (this.unlocked) return;
-    this.ctx = this.makeCtx();
+    try { this.ctx = this.makeCtx(); } catch { return; }
     if (!this.ctx) return;
     this.unlocked = true;
     this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination);
     this.sfxBus = this.ctx.createGain(); this.sfxBus.connect(this.master);
     this.bgmBus = this.ctx.createGain(); this.bgmBus.connect(this.master);
     this.applyMaster();
-    this.ctx.resume?.();
+    this.ctx.addEventListener?.('statechange', () => this.notifyPlayback());
     this.initDecks();
     this.preloadBoot();
     this.applyMusic(); this.applyAmbient();
   }
   bindUnlock(target = globalThis) {
-    const go = () => { this.unlock(); for (const e of ['pointerdown', 'keydown', 'touchend']) target.removeEventListener(e, go, true); };
-    for (const e of ['pointerdown', 'keydown', 'touchend']) target.addEventListener(e, go, true);
+    // A pointerdown can precede user activation on touchscreens. Retry on touchend
+    // and on subsequent gestures if the OS interrupted the audio session.
+    const go = () => this.resumeFromInput();
+    for (const e of ['pointerdown', 'touchend', 'keydown', 'click']) target.addEventListener(e, go, true);
   }
-  bindVisibility(doc = globalThis.document) { doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
-  setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && this.canSound) this.applyMusic(); }
-  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } }
+  tryAutoplay() {
+    if (!this.hidden && !this.muted && this.settings.bgmVolume !== 0) this.unlock();
+    this.notifyPlayback();
+  }
+  resumeFromInput() {
+    if (this.hidden) return;
+    if (!this.unlocked) return this.unlock();
+    if (this.muted) return;
+    if (this.ctx.state !== 'running') this.ctx.resume?.()?.catch?.(() => {});
+    for (const d of this.decks ?? []) {
+      if (d.busy && d === this.curMusic?.deck && d.el.paused && !d.el.ended) this.playDeck(d);
+      else if (!d.busy && d.el.src === SILENT && d.el.paused && !d.el.ended) d.el.play?.()?.catch?.(() => {});
+    }
+  }
+  notifyPlayback() {
+    const buttonNeeded = !this.hidden && !this.muted && this.settings.bgmVolume !== 0 &&
+      !!this.wantMusic && (!this.unlocked || this.ctx.state !== 'running' || this.curMusic?.deck.blocked);
+    this.onBlocked?.(!!buttonNeeded);
+  }
+  playDeck(d) {
+    const id = d.id;
+    const update = blocked => {
+      if (!d.busy || d.id !== id) return;
+      d.blocked = blocked;
+      this.notifyPlayback();
+    };
+    d.el.play?.()?.then?.(() => update(false), err => {
+      if (err?.name === 'NotAllowedError') update(true);
+    });
+  }
+  bindVisibility(doc = globalThis.document) { this.hidden = !!doc?.hidden; doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
+  setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && !this.unlocked) this.tryAutoplay(); if (!h && this.canSound) this.applyMusic(); this.notifyPlayback(); }
+  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } this.notifyPlayback(); }
   /** 音樂／音效音量（0～1）：寫入設定並立即套到對應 bus；存檔由呼叫端 flush。 */
-  setMusicVolume(v) { this.settings.bgmVolume = Math.min(1, Math.max(0, +v || 0)); if (this.bgmBus) this.bgmBus.gain.value = this.settings.bgmVolume; }
+  setMusicVolume(v) { this.settings.bgmVolume = Math.min(1, Math.max(0, +v || 0)); if (this.bgmBus) this.bgmBus.gain.value = this.settings.bgmVolume; this.notifyPlayback(); }
   setSfxVolume(v) { this.settings.sfxVolume = Math.min(1, Math.max(0, +v || 0)); if (this.sfxBus) this.sfxBus.gain.value = this.settings.sfxVolume; }
   applyMaster() {
     if (!this.ctx) return;
     const off = this.muted || this.hidden;
     this.master.gain.value = off ? 0 : 1;
     this.sfxBus.gain.value = this.settings.sfxVolume ?? 0.9; this.bgmBus.gain.value = this.settings.bgmVolume ?? 0.8;
-    if (off) this.ctx.suspend?.(); else this.ctx.resume?.();
-    for (const d of this.decks ?? []) if (d.busy) { if (off) d.el.pause?.(); else d.el.play?.()?.catch?.(() => {}); }
+    if (off) this.ctx.suspend?.()?.catch?.(() => {}); else this.ctx.resume?.()?.catch?.(() => {});
+    for (const d of this.decks ?? []) if (d.busy) { if (off) d.el.pause?.(); else this.playDeck(d); }
   }
 
   // ---------- 載入（缺檔靜音） ----------
@@ -204,7 +236,8 @@ export class GameAudio {
     if (d.gain) d.gain.gain.value = 0;
     const el = d.el; el.src = `${this.base}${def.runtime}`; el.loop = false;
     try { el.currentTime = 0; } catch { /* 尚未載入 */ }
-    el.play?.()?.catch?.(() => { /* 等下一次手勢或解鎖 */ });
+    d.blocked = false;
+    this.playDeck(d);
     this.curMusic = { id: def.id, want, deck: d, def };
     this.startTicker();
   }

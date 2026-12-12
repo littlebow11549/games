@@ -136,3 +136,10 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 - index.html 更新快取版本，assets/js/hub.js 只在指定卡片加類別，assets/css/hub.css 將三語 ui_logo_title 原圖置於背景上方，垂直定位 28%。未更動其他遊戲、橫幅、遊戲內選單、片尾與出擊。載入、音樂及招式語系另批。
 - Chromium 本機測 320、390、1280 px，三語共九組，圖示分別為 96、112、140 px 正方形，標題與圖檔隨語言同步，底圖可解碼，移除參數即回原版。未用實機。遊戲與語系測試 191/192，既有遊戲版號 20261212c5ed 不符測試格式，留給下次遊戲換版處理。
 - 正式版 20261212hubdawn2 移除預覽開關。WebKit 另驗證三種尺寸、三語、觸控收藏及重整。提交後由 Pages 自動建置。
+
+## 開場載入與評測音樂
+
+- 遊戲版本 20261212c6，推送至 claude/fervent-ride-4h0vjm 後由 Pages 建置。前一批圖示 2826bfa 已在公開首頁無參數測過三種寬度與三語切換。
+- 03_endless_war/index.html、css/game.css、js/main.js、js/version.js 沿用 AR-038 的 assets/runtime/bg/bg_loading.webp 及 ui_logo_title 系列。正常入口顯示短載入，進度隨資料與畫面準備推進，主圖解碼最多等三秒，失敗可重新載入，減少動態時取消閃爍與淡出。快速進關不額外等待。保留設定、OP、出擊與〈燈火〉。
+- js/core/audio.js 在允許時自動播放，受阻時保留手勢重試，主選單顯示音樂入口。js/ui/quick-pass.js 及 main.js 改為同頁切換，保留原播放環境、切入 bgm_map，沿用偏好設定、進度隔離在記憶體。新分頁與網址直達仍為獨立載入，瀏覽器可能要求一次操作。未繞過靜音。三份 i18n 僅補這個按鈕，招式與多語系擴充依指示暫停。
+- 正式站主選單、地圖與第一區探索 MP3 均 HTTP 200，與 Git 雜湊一致，前十秒有訊號。Chromium 模擬手機測自動播放、模擬 NotAllowedError、一次按評測後地圖曲時間推進、六區開放、正式存檔未寫入、返回、OP 期間 BGM 暫停、略過後地圖曲恢復、靜音繼承及資料失敗重試入口。新增 tools/tests/audio.test.mjs、quick-pass.test.mjs 回歸測試，遊戲與語言共 194 項通過。實體 iPhone 尚未驗證。
