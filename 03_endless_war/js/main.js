@@ -73,8 +73,17 @@ async function boot() {
   flags.director = (quickPass || dev) && await loadCityScript(fetchJson);
   applyDom(document);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
-  audio.bindUnlock(); audio.bindVisibility();
-  audio.onBlocked = blocked => { $('#enable-music').hidden = !blocked; };
+  const musicToggle = $('#enable-music');
+  // An opt-out click should not also retry the blocked track in the global capture handler.
+  audio.bindUnlock(globalThis, event => Boolean(event?.target?.closest?.('#enable-music')));
+  audio.bindVisibility();
+  const paintTitleMusic = () => musicToggle.setAttribute('aria-pressed', String(audio.musicEnabled));
+  audio.onMusicVolume = paintTitleMusic;
+  paintTitleMusic();
+  musicToggle.addEventListener('click', () => {
+    audio.setMusicEnabled(!audio.musicEnabled);
+    save.flush();
+  });
   audio.music(quickPass ? 'bgm_map' : 'bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });

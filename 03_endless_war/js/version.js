@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261212d5qi';
+  const VERSION = '20261212d6title';
   const MODULES = [
     'main.js',
     'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/ending.js', 'ui/ultimate.js',

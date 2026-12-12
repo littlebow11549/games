@@ -69,6 +69,7 @@ export class GameAudio {
   }
 
   get muted() { return !!this.settings.muted; }
+  get musicEnabled() { return this.settings.bgmVolume !== 0; }
   get canSound() { return !!(this.unlocked && this.ctx && !this.hidden && !this.muted); }
   deliverable(e) { return !!e && !!e.runtime && e.status !== PENDING; }
 
@@ -87,14 +88,14 @@ export class GameAudio {
     this.preloadBoot();
     this.applyMusic(); this.applyAmbient();
   }
-  bindUnlock(target = globalThis) {
+  bindUnlock(target = globalThis, ignore = () => false) {
     // A pointerdown can precede user activation on touchscreens. Retry on touchend
     // and on subsequent gestures if the OS interrupted the audio session.
-    const go = () => this.resumeFromInput();
+    const go = (event) => { if (!ignore(event)) this.resumeFromInput(); };
     for (const e of ['pointerdown', 'touchend', 'keydown', 'click']) target.addEventListener(e, go, true);
   }
   tryAutoplay() {
-    if (!this.hidden && !this.muted && this.settings.bgmVolume !== 0) this.unlock();
+    if (!this.hidden && !this.muted && this.musicEnabled) this.unlock();
     this.notifyPlayback();
   }
   resumeFromInput() {
@@ -108,7 +109,7 @@ export class GameAudio {
     }
   }
   notifyPlayback() {
-    const buttonNeeded = !this.hidden && !this.muted && this.settings.bgmVolume !== 0 &&
+    const buttonNeeded = !this.hidden && !this.muted && this.musicEnabled &&
       !!this.wantMusic && (!this.unlocked || this.ctx.state !== 'running' || this.curMusic?.deck.blocked);
     this.onBlocked?.(!!buttonNeeded);
   }
@@ -127,7 +128,23 @@ export class GameAudio {
   setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && !this.unlocked) this.tryAutoplay(); if (!h && this.canSound) this.applyMusic(); this.notifyPlayback(); }
   setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } this.notifyPlayback(); }
   /** 音樂／音效音量（0～1）：寫入設定並立即套到對應 bus；存檔由呼叫端 flush。 */
-  setMusicVolume(v) { this.settings.bgmVolume = Math.min(1, Math.max(0, +v || 0)); if (this.bgmBus) this.bgmBus.gain.value = this.settings.bgmVolume; this.notifyPlayback(); }
+  setMusicEnabled(enabled) {
+    if (enabled === this.musicEnabled) return;
+    const last = Number(this.settings.bgmLastVolume);
+    this.setMusicVolume(enabled ? (last > 0 && last <= 1 ? last : 0.8) : 0);
+    if (enabled) this.resumeFromInput(); // synchronous in the title button's trusted gesture
+  }
+  setMusicVolume(v) {
+    const was = this.settings.bgmVolume ?? 0.8;
+    const next = Math.min(1, Math.max(0, +v || 0));
+    if (next > 0 || was > 0) this.settings.bgmLastVolume = next > 0 ? next : was;
+    this.settings.bgmVolume = next;
+    if (this.bgmBus) this.bgmBus.gain.value = next;
+    if (next === 0) this.clearMusicDecks(); // keep wantMusic so re-enabling knows which scene to play
+    else if (was === 0) this.applyMusic();
+    this.onMusicVolume?.(next);
+    this.notifyPlayback();
+  }
   setSfxVolume(v) { this.settings.sfxVolume = Math.min(1, Math.max(0, +v || 0)); if (this.sfxBus) this.sfxBus.gain.value = this.settings.sfxVolume; }
   applyMaster() {
     if (!this.ctx) return;
@@ -233,6 +250,9 @@ export class GameAudio {
   /** 影片自帶配樂：同一次點擊先清除所有串流牌組，不把標題曲淡出疊在片頭。 */
   stopMusicForVideo() {
     this.wantMusic = null;
+    this.clearMusicDecks();
+  }
+  clearMusicDecks() {
     this.curMusic = null;
     for (const d of this.decks ?? []) {
       d.fade = null; d.level = 0; d.busy = false; d.id = null;
@@ -252,7 +272,7 @@ export class GameAudio {
     });
   }
   async applyMusic() {
-    if (!this.ctx || !this.unlocked || !this.decks || !this.canSound) return;
+    if (!this.ctx || !this.unlocked || !this.decks || !this.canSound || !this.musicEnabled) return;
     const id = this.wantMusic, cur = this.curMusic;
     if (cur && cur.want === id) return;
     const e = this.musicDefs.get(id);

@@ -247,3 +247,63 @@ test('auto start respects mute and visibility, user activation retries a blocked
   a.resumeFromInput();
   assert.equal(a.curMusic, null);
 });
+
+test('title BGM toggle skips opt-out unlock, keeps SFX, remembers volume, and starts after user consent', async () => {
+  const { a, ctx } = mk(catalog);
+  ctx.state = 'running';
+  const registered = {};
+  a.bindUnlock({ addEventListener: (event, listener) => { registered[event] = listener; } }, event => event.toggle);
+  const states = [];
+  a.onMusicVolume = () => states.push(a.musicEnabled);
+  let musicAttempts = 0, activated = false;
+  a.makeEl = () => {
+    const e = fakeEl();
+    e.paused = true;
+    e.play = async () => {
+      if (e.src.includes('bgm_title')) {
+        musicAttempts++;
+        if (!activated) throw new DOMException('blocked', 'NotAllowedError');
+      }
+      e.paused = false;
+    };
+    return e;
+  };
+  a.setMusicVolume(0.45);
+  a.music('bgm_title');
+  a.tryAutoplay();
+  await settle();
+  assert.equal(a.musicEnabled, true);
+  assert.equal(a.curMusic.deck.blocked, true);
+  assert.equal(musicAttempts, 1);
+
+  activated = true;
+  registered.pointerdown({ toggle: true });
+  assert.equal(musicAttempts, 1);
+  a.setMusicEnabled(false);
+  assert.equal(a.curMusic, null);
+  assert.equal(a.wantMusic, 'bgm_title');
+  assert.equal(a.settings.bgmLastVolume, 0.45);
+  assert.equal(a.settings.bgmVolume, 0);
+  assert.ok(a.play('sfx_ui_tap'));
+  registered.click({ toggle: false });
+  assert.equal(musicAttempts, 1, 'turning off before unlock suppresses any later retry');
+
+  a.setMusicEnabled(true);
+  await settle();
+  assert.equal(a.settings.bgmVolume, 0.45);
+  assert.equal(a.curMusic.deck.el.paused, false);
+  assert.deepEqual(states, [true, false, true]);
+});
+
+test('saved title music off remains silent on autoplay and ordinary interaction', () => {
+  const { a, els } = mk(catalog);
+  a.settings.bgmVolume = 0;
+  a.music('bgm_title');
+  a.tryAutoplay();
+  assert.equal(els.length, 0);
+  a.resumeFromInput();
+  assert.equal(a.curMusic, null);
+  a.setMusicEnabled(true);
+  assert.equal(a.settings.bgmVolume, 0.8);
+  assert.equal(a.curMusic.id, 'bgm_title');
+});
