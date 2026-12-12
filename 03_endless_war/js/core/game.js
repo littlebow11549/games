@@ -41,7 +41,7 @@ export class Game {
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt, flags.spiritReview); this.fx.reduce = () => this.reduceMotion;
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
-    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
+    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio, flags.dev || flags.quickPass);
     this.dev = { god: false };
     this.party = new Party(this);
     this.overdrive = new Overdrive(this); this.summons = new Summons(this);
@@ -159,6 +159,11 @@ export class Game {
     if (this.kaijuOn) { this.input.endFrame(true); return; }
     this.pres.update(real);
     if (!this.openingActive) this.updateMusic();
+    // 大招定格期間保留最後一幀，避免重畫靜止的 3D 場景擠掉動畫影格。
+    if (this.pres.reviewArt && this.pres.cutActive && this.pres.cutEl?.dataset.ult) {
+      this.input.endFrame(false);
+      return;
+    }
     let stepped = false;
     if (this.phase === 'combat' && this.stage) {
       let dt = real;

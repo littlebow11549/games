@@ -40,13 +40,13 @@ function text(key){return COPY[language][key]||COPY['zh-Hant'][key]||key;}
 // Same art map for the feature slide and the collection; legacy tile emblems are a load-error fallback.
 const GAME_LOGOS = {
  "memory-crash": {
-  "zh-Hant": "assets/runtime/pic/game_center_branding08_memory_crash_logo_tc.svg",
+  "zh-Hant": "assets/runtime/pic/game_center_memory_crash_logo_tc_v2.webp",
   "en": "01_memory_crash/assets/source/pic/branding/memory_crash_branding05_logo_01.webp",
-  "ja": "assets/runtime/pic/game_center_branding08_memory_crash_logo_ja.svg"
+  "ja": "assets/runtime/pic/game_center_memory_crash_logo_ja_v2.webp"
  },
  "brave-guy": {
   "zh-Hant": "02_brave_guy/assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp",
-  "en": "assets/runtime/pic/game_center_branding09_brave_guy_logo_en.svg",
+  "en": "assets/runtime/pic/game_center_brave_guy_logo_en_v2.webp",
   "ja": "02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding10_logo_ja.webp"
  },
  "endless-war": {
@@ -70,9 +70,10 @@ function setLogo(image, game, decorative = false) {
  };
 }
 function collectionIcon(game) {
- const tile = document.createElement('span'); tile.className = 'game-icon';
- const image = document.createElement('img'); image.loading = 'lazy'; image.decoding = 'async';
- setLogo(image, game, true); tile.append(image); return tile;
+ const image = document.createElement('img');
+ image.className = 'game-icon'; image.src = game.icon; image.alt = '';
+ image.width = 140; image.height = 140; image.loading = 'lazy'; image.decoding = 'async';
+ return image;
 }
 function renderGames(message=''){
  grid.replaceChildren();

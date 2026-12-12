@@ -107,12 +107,15 @@ export class Hud {
     const ex = $(o, '#ov-extra'); ex.innerHTML = ''; if (typeof html === 'string') ex.innerHTML = html; else ex.appendChild(html);
     const box = $(o, '.ov-actions'); box.innerHTML = '';
     for (const [label, fn] of actions) { const b = document.createElement('button'); b.textContent = label; b.addEventListener('click', () => { this.closeOverlay(); fn(); }); box.appendChild(b); }
+    this.g.input.reset();
     this.g.paused = true;
+    (o.querySelector('.ov-close') ?? box.querySelector('button'))?.focus({ preventScroll: true });
   }
   closeOverlay() { this.el.overlay.hidden = true; this.el.overlay.querySelectorAll('.ov-close').forEach((e) => e.remove()); $(this.el.overlay, '#ov-extra').innerHTML = ''; this.g.paused = false; this.g.briefingOn = false; this.g.blessingOpen = false; }
 
   /** 祝福三選一。欄位互斥的卡會先問要不要取代舊的。 */
   showBlessing(cards, pick) {
+    this.g.input.reset();
     const o = this.el.overlay; o.hidden = false; o.dataset.kind = 'bless'; this.g.paused = true; this.g.blessingOpen = true;
     $(o, '#ov-title').textContent = t('bless.title'); $(o, '#ov-body').textContent = '';
     $(o, '.ov-actions').innerHTML = '';
@@ -133,6 +136,7 @@ export class Hud {
         b.addEventListener('click', () => (c.replaces ? confirmReplace(c) : choose(c)));
         box.appendChild(b);
       }
+      box.querySelector('button')?.focus({ preventScroll: true });
     };
     const confirmReplace = (c) => {
       box.innerHTML = '';
@@ -172,7 +176,7 @@ export class Hud {
     const grid = document.createElement('dl'); grid.className = 'end-stats';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
-    if (win && g.stage.id === '1-2' && (g.flags.quickPass || stats.awakenedBossId === 'beast01')) {
+    if (win && g.stage.id === '1-2' && (g.flags.quickPass || g.flags.dev || stats.awakenedBossId === 'beast01')) {
       const challenge = document.createElement('button');
       challenge.type = 'button'; challenge.className = 'card choice'; challenge.textContent = t('btn.kaijuZhuyan');
       challenge.addEventListener('click', async () => {

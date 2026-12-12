@@ -1,11 +1,12 @@
 // 巨獸決戰灰模：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
+import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
 import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { buildView } from './view.js';
 import { attachKaijuModel } from './model.js';
 import { attachKaijuCity } from './city.js';
 
-const DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
 const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
 
@@ -33,7 +34,7 @@ export class KaijuBattle {
     this.city = this.model = null;
     this.v?.el.remove(); this.timers.length = 0; this.tickers.clear();
   }
-  stop() { this.teardown(); this.onExit(); }
+  stop() { if (!this.alive) return; this.teardown(); this.onExit(); }
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
@@ -53,8 +54,10 @@ export class KaijuBattle {
   bindInput() {
     const v = this.v;
     const onKey = (e) => {
-      if (!this.alive) return;
-      const k = e.key; const used = this.keyAction(k);
+      if (!this.alive || systemKey(e) || this.ui === 'end') return;
+      const k = keyCodeOf(e);
+      if (e.repeat) { if (k === 'Space' || DIRS[k]) e.preventDefault(); return; }
+      const used = this.keyAction(k);
       if (used) { e.preventDefault(); e.stopImmediatePropagation(); }
     };
     addEventListener('keydown', onKey, true);
@@ -71,7 +74,7 @@ export class KaijuBattle {
   }
   keyAction(k) {
     if (DIRS[k]) { this.swipe(DIRS[k]); return true; }
-    const kk = k.length === 1 ? k.toLowerCase() : k;
+    const kk = k === 'Space' ? ' ' : k.replace(/^(Key|Digit)/, '').toLowerCase();
     if ((kk === 'f' || kk === 'j') && this.ui === 'clash') { this.tapSide(kk === 'f' ? 'l' : 'r'); return true; }
     if (this.ui === 'choose' && this.input?.pick) { const c = { 1: 'small', 2: 'big', 3: 'wait' }[kk]; if (c) { this.input.pick(c); return true; } }
     if (kk === ' ' && this.ui === 'ready') { this.toggleSupport(); return true; }
@@ -247,6 +250,7 @@ export class KaijuBattle {
     const { v, m } = this; this.ui = 'end'; v.end.classList.add('on');
     if (m.over === 'win') this.model?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;
+    v.end.querySelector('[data-a=exit]').focus({ preventScroll: true });
     v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });
     v.end.querySelector('[data-a=exit]').addEventListener('click', () => this.stop());
   }
