@@ -4,7 +4,7 @@ import { t } from '../core/i18n.js';
 import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
-import { attachKaijuModel } from './model.js';
+import { attachKaijuModel, SIGNATURE_MOVES } from './model.js';
 import { attachKaijuCity } from './city.js';
 import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
@@ -481,7 +481,9 @@ export class KaijuBattle {
       outcome = await this.defendPhase(a); v.tell.classList.remove('on');
     } else { outcome = cpuDefend(m); }
     this.syncFinaleMusic();
-    const res = resolveAttack(m, outcome); this.refresh();
+    const signature = this.k.slug === 'zhuyan' && SIGNATURE_MOVES[a.who]?.[a.kind];
+    let res;
+    if (!signature) { res = resolveAttack(m, outcome); this.refresh(); }
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
     // Play the cut-in first where it exists; then the actual strike remains visible in the arena.
     const animatedIntro = (this.evaluating || this.k.slug === 'zhuyan' || this.form) && cutHero(a.cutscene, this.k.slug, this.data.shared.support) && this.playHero;
@@ -504,9 +506,27 @@ export class KaijuBattle {
     }
     if (!this.alive) return;
     if (animatedIntro && !played) await this.cut(a.cutscene);
-    this.fx(att, `lunge-${a.who}`, 500);
-    if (this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
-    else if (!played) await this.cut(a.cutscene);
+    if (!this.alive) return;
+    const actor = a.who === 'p' ? this.bifangModel : this.model;
+    if (signature) {
+      const still = this.reduce || v.el.classList.contains('still');
+      // Keep the real arena action visible after a film or a skipped film.
+      if (!still) {
+        actor?.playSignature?.(a.kind);
+        await this.wait(signature.cue);
+        if (!this.alive) return;
+      }
+      const anchor = actor?.screenAnchor?.(a.kind);
+      const remove = v.signatureFx?.(a.who, a.kind, anchor, still);
+      if (remove) this.timers.push({at:this.clock+1050,res:remove});
+      else this.liveImpact(a.who,a.kind);
+    } else {
+      this.fx(att, `lunge-${a.who}`, 500);
+      if (this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
+      else if (!played) await this.cut(a.cutscene);
+    }
+    if (!this.alive) return;
+    if (!res) { res = resolveAttack(m, outcome); this.refresh(); }
     if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
     else if ((this.evaluating || this.k.slug === 'zhuyan' || this.form) && (res.blockedByShield || outcome === 'block')) {
       this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');

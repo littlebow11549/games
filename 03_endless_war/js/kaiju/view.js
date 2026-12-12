@@ -57,6 +57,23 @@ const CSS = `
 
 #kj .fighter.guard:after{box-shadow:0 0 0 3px #7ad}
 @keyframes kjbob{50%{transform:translateY(-1.2%)}}
+
+#kj .k-signature{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;width:100%;height:100%}
+#kj .k-signature .fire-fan{transform-origin:0 0;animation:kSigFan 720ms cubic-bezier(.12,.71,.18,1) both}
+#kj .k-signature .feather{animation:kSigFeather 420ms ease-in both;animation-delay:var(--stagger)}
+#kj .k-signature .fissures{transform-origin:0 0;animation:kSigGround 770ms ease-out both}
+#kj .k-signature .dust-burst{transform-origin:0 0;animation:kSigDust 800ms ease-out both}
+#kj .k-signature .flying-rock{animation:kSigRock 550ms ease-in both}
+#kj .k-signature.still g{animation:none}
+#kj .k-signature.still .feather{transform:translate(34px,var(--level))}
+#kj .k-signature.still .flying-rock{transform:translate(-45px,-15px)}
+#kj .k-signature.still{opacity:.72}
+@keyframes kSigFan{0%{opacity:.85;transform:scale(.17,.42)}28%{opacity:1}100%{opacity:0;transform:scale(1.51,1.22)}}
+@keyframes kSigFeather{0%{opacity:0;transform:translate(0,var(--level)) scale(.72)}12%{opacity:1}77%{opacity:1}100%{opacity:0;transform:translate(455px,calc(var(--level) + var(--lift)))}}
+@keyframes kSigGround{0%{opacity:.85;transform:scale(.08,.35)}28%{opacity:1}100%{opacity:0;transform:scale(1.45,1.05)}}
+@keyframes kSigDust{0%{opacity:0;transform:scale(.09,.2)}28%{opacity:.9}100%{opacity:0;transform:scale(1.45,1.55) translate(-20px,-12px)}}
+@keyframes kSigRock{0%{opacity:1;transform:translate(0,0)}50%{transform:translate(-178px,-61px)}88%{opacity:1}100%{opacity:0;transform:translate(-540px,50px)}}
+
 #kj .hud{z-index:3;position:absolute;left:0;right:0;top:0;padding:4px calc(env(safe-area-inset-right,0px) + 10px) 0 calc(env(safe-area-inset-left,0px) + 10px);display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 #kj .side{flex:1;min-width:0}#kj .side.r{text-align:right}
 #kj .nm{font-size:14px;line-height:18px;text-shadow:0 1px 3px #000}
@@ -248,6 +265,65 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
       n.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px');n.style.setProperty('--dy',Math.round(Math.sin(a)*d*.57)+'px');
     }
     el.append(effect); return () => effect.remove();
+  };
+
+  // Presentation only. The battle passes the model's cue position and owns cleanup on its pause-aware clock.
+  v.signatureFx = (who, kind, anchor, reduce) => {
+    if (slug !== 'zhuyan' || !['p','c'].includes(who) || !['big','small'].includes(kind)) return null;
+    const bounds = el.getBoundingClientRect();
+    const player = who === 'p', big = kind === 'big';
+    const cue = player ? (big ? 'flame-fan' : 'fire-feathers') : (big ? 'ground-stomp' : 'rock-throw');
+    const fallback = player ? [big ? .254 : .265, big ? .45 : .47] : [big ? .755 : .82, big ? .73 : .54];
+    const ux = Number.isFinite(anchor?.x) && bounds.width ? (anchor.x - bounds.left) / bounds.width : fallback[0];
+    const uy = Number.isFinite(anchor?.y) && bounds.height ? (anchor.y - bounds.top) / bounds.height : fallback[1];
+    const x = Math.min(.96,Math.max(.04,ux)) * 844, y = Math.min(.94,Math.max(.06,uy)) * 390;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 844 390');
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.setAttribute('class','k-signature' + (reduce ? ' still' : ''));
+    svg.setAttribute('aria-hidden','true');
+    svg.dataset.signatureFx = cue;
+    let fx = '';
+    if (player && big) {
+      fx = `<g class="fire-fan">
+        <path d="M0 0Q58-30 157-53L128-38Q218-75 313-79Q292-48 328-36Q355-33 379-21L350-6Q407 5 406 27Q374 49 326 57L350 69Q233 69 151 42L173 55Q62 43 0 0Z" fill="url(#kjSigFlame)" opacity=".48"/>
+        <path d="M0 0Q54-18 155-34L121-24Q222-62 330-67Q277-38 276-35Q237-17 193-14L213-6Q98 2 0 0Z" fill="url(#kjSigFlame)"/>
+        <path d="M0 0Q77-10 231-15L201-5Q288-31 387-23L336-10Q370-4 414 13L381 25L341 24 365 39Q239 11 197 13L172 7Q75 15 0 0Z" fill="url(#kjSigFlame)"/>
+        <path d="M0 0Q106 11 215 34L194 33Q274 50 342 53L314 61 300 59 315 72Q208 61 131 36L154 47Q50 20 0 0Z" fill="url(#kjSigFlame)"/>
+        <path d="M2 0Q149-9 276-43Q208-13 131-9Q246-8 347 13Q190-1 117 3Q237 34 292 47Q160 27 2 0Z" fill="#fff1af"/>
+        <path d="M86 -12l47 -12m34 3l80 -32m64 19l42 -9m-35 47l51 5m-205 9l39 12m40 2l45 14" stroke="#ffb43f" stroke-width="2"/>
+      </g>`;
+    } else if (player) {
+      fx = [-14,0,14].map((level,i)=>`<g class="feather" style="--stagger:${i*24}ms;--level:${level}px;--lift:${(i-1)*23}px">
+        <path d="M-47 1L7-3l-14-4 52 7-34 8 4-5Z" fill="#fa7919" opacity=".5"/>
+        <path d="M-15 2L11-5l-6 4 35 1-18 5 3-3Z" fill="#ffbd59" stroke="#ff8b22" stroke-width="1.3"/>
+        <path d="M4 1L34 0l-10 2Z" fill="#fff4bd"/>
+      </g>`).join('');
+    } else if (big) {
+      fx = `<g class="dust-burst" fill="url(#kjSigDust)"><ellipse cx="-48" cy="-7" rx="119" ry="27"/><ellipse cx="-130" cy="9" rx="129" ry="36"/><ellipse cx="-221" cy="4" rx="59" ry="20"/></g>
+        <g class="fissures">
+        <path d="M0 0L-31 14l-12-3-44 15-15-4-44 17-60 3 48-14 14 2 30-16 20 2 42-13Z M0 0L-43 0l-18-8-37 4-29-10-66 5 63-13 34 10 39-3 22 11Z M-31 14l-9 12-17 2-14 13-24 7 21-14 17-16Z M-83 5l-33 8-7-6-42 4 33-9 11 3Z" fill="#251a14" stroke="#bb8854" stroke-width="1.3"/>
+        <path d="M0 3Q-103-32-246-17L-214-19-184-24Q-80-29 0 3ZM5 8Q-104 56-257 34l41 2-35-6Q-103 47 5 8Z" fill="#f4d29a" opacity=".78"/>
+        <path d="M-26 6l-12-11-3 8zm-47 10l-12-14 3 13zm-49-8l-8-9-8 9zm-30 16l-10-5 2 8z" fill="#dbb281"/>
+        </g>`;
+    } else {
+      fx = `<g class="flying-rock">
+        <path d="M-15 3L83-13 31 1l37 2-71 15Z" fill="#c59b62" opacity=".32"/>
+        <path d="M-27 -4l10-17 27-7 22 14 6 21-14 17-29 2-17-13Z" fill="#645242" stroke="#dabb8c" stroke-width="1.4"/>
+        <path d="M-27-4l19-6 18-18-27 7Z M-8-10l17 4 23-8-22-14Z" fill="#b0926b"/>
+        <path d="M-8-10l-19 6 5 17 17 13 14-32Z M9-6l15 30 14-17-6-21Z" fill="#493b35"/>
+        <path d="M-8-10l-7 13 8 6-5 10m21-25 5 13 10 2 4 8" fill="none" stroke="#342827" stroke-width="1.6"/>
+        <path d="M51 8l-7 3 9 2zm-4-24 6 3 4-6zm18 20 6 2-2-5z" fill="#c49f70"/>
+      </g>`;
+    }
+    svg.innerHTML = `<defs>
+      <linearGradient id="kjSigFlame"><stop stop-color="#fff6c5"/><stop offset=".24" stop-color="#ffce61"/><stop offset=".68" stop-color="#ff8322"/><stop offset="1" stop-color="#fa4614" stop-opacity=".42"/></linearGradient>
+      <radialGradient id="kjSigDust"><stop stop-color="#fff1cb" stop-opacity=".8"/><stop offset=".66" stop-color="#c9a579" stop-opacity=".63"/><stop offset="1" stop-color="#9c805e" stop-opacity="0"/></radialGradient>
+    </defs><g transform="translate(${x} ${y})">${fx}</g>`;
+    // Prevent overlapping or duplicate gradient IDs if the next cue starts early.
+    el.querySelector('.k-signature')?.remove();
+    el.append(svg);
+    return () => svg.remove();
   };
   v.setSide = (i, name, s) => {
     v.nm[i].textContent = `${name}  ${Math.round(s.hp)}/${s.maxHp}${s.berserk ? '  ' + t('dev.kaiju.berserk') : ''}`;
