@@ -1,0 +1,171 @@
+[
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg03_echo.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 625,
+      "height": 1254
+    },
+    "dest": "assets/runtime/cg/cg03_listen.webp",
+    "bytes": 1032026,
+    "sha256": "0397074fa98adcc7a6736ff29ab19bb8554177586706a3533a6ffcaf9d73e15c",
+    "pixels": "2cfd7f09b98bd98e1d045e807a6ddca9a0b77f7e22fdfd62fb9a101d0fdd504a"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg03_echo.png",
+    "crop": {
+      "left": 629,
+      "top": 0,
+      "width": 625,
+      "height": 1254
+    },
+    "dest": "assets/runtime/cg/cg03_reply.webp",
+    "bytes": 1026260,
+    "sha256": "13b98001ef919dd6e35f3ad25a6b282af25a01d878d726c7aeed385d3678df80",
+    "pixels": "9c3bf28510faeebb00f7482e4b9508f3389ce7dd0ce257d536e2dc5a8a06e312"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg03_platform.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg03_valve.webp",
+    "bytes": 745392,
+    "sha256": "8b2fd3068c50906a0e1eb4ccea984df4dd10a36b363df7fccd3b7e75ed620b27",
+    "pixels": "b13c782b2d0dd9252793e64bba407bd8d3e8ffcec157dbaa8c214f18dfece69d"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg03_platform.png",
+    "crop": {
+      "left": 514,
+      "top": 0,
+      "width": 508,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg03_pass.webp",
+    "bytes": 573062,
+    "sha256": "36e1a52538f35d38efe98ec06e950c91e424134fd8ce2d5dba674ae27b9c8412",
+    "pixels": "f28c058ba37de0556a99257626cf61245c9539b019e21c8f8beb7a9dea368218"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg03_platform.png",
+    "crop": {
+      "left": 1026,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg03_hat.webp",
+    "bytes": 630590,
+    "sha256": "a1d66fa7c9bc743a3468b10ee07c204a75cb0f99d9b836b00f3ef5ffc661aaae",
+    "pixels": "2aabc7b4d41764ccce5bd8894ddb49661e30a1ddc2720340a7173ea09d1f68aa"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg08_clues.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg08_net.webp",
+    "bytes": 889654,
+    "sha256": "b1cd7ce567a8f16b1dc281932e54d18c1f8c2b3234f2ad8d0fc3f665c357ed22",
+    "pixels": "f71231a73e8982de60755b231da293c74d918a65e44d2182f8669a0b54bf7208"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg08_clues.png",
+    "crop": {
+      "left": 514,
+      "top": 0,
+      "width": 508,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg10_window.webp",
+    "bytes": 769030,
+    "sha256": "f6cc664425d6d5a100acb64249bfe4c19f75418d9b65d4a476063b895ac57b30",
+    "pixels": "50acb2b8afba5284a17a54a0ace475581c47f7b1dc83c5c5d8f829e5e2904626"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg08_clues.png",
+    "crop": {
+      "left": 1026,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg14_ledger.webp",
+    "bytes": 633750,
+    "sha256": "0386eed8f0e944b981c5b74b4bcc90d321b153a46ae374e49ac696bfad6556b2",
+    "pixels": "37ce2e5fa677c9a1df4e4ad2bdda5d094fd41db225a3899c564e0284bce1f41f"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg18_homecoming.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg08_boat.webp",
+    "bytes": 861606,
+    "sha256": "45fb37740873ca006ebdce9de2e669538ebc3fcfcaa291fdfde88e8f10972de2",
+    "pixels": "0aa27fa86e01d46418dece5863bf58944a3dff2fa7bc571706f2a3c255513c0c"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg18_homecoming.png",
+    "crop": {
+      "left": 514,
+      "top": 0,
+      "width": 508,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg18_touch.webp",
+    "bytes": 459138,
+    "sha256": "c6863921c52a73c1b141df37402c763716d240d9a080155490fb811e0de6a159",
+    "pixels": "12de9b028ad48dcaa175ac9724f8dc3ab174ec4cdc1a877e14a7a591416c77c3"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg18_homecoming.png",
+    "crop": {
+      "left": 1026,
+      "top": 0,
+      "width": 510,
+      "height": 1024
+    },
+    "dest": "assets/runtime/cg/cg18_station.webp",
+    "bytes": 774764,
+    "sha256": "98e5928f06a2ad259f1fb9b6506d36dbf1d9667b4cab24c0bf55bc0b6fa893d1",
+    "pixels": "acfb2cc83d8de14f49038cdf917faedf891296bd1f65ab62c7b018d5956ffe11"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg10_shelter.png",
+    "crop": {
+      "left": 0,
+      "top": 0,
+      "width": 625,
+      "height": 1254
+    },
+    "dest": "assets/runtime/cg/cg10_catch.webp",
+    "bytes": 1137476,
+    "sha256": "4a2732b5ca654d23e96d647fbb8410182c724a5a8eeb64f5824a86ffa61c5e41",
+    "pixels": "86e38f163f78b55f5a201f5f49a521d4cfa1ba3f4984f78a5d7027485d211a8e"
+  },
+  {
+    "sheet": "assets/source/pic/cinematics/endless_war_cg10_shelter.png",
+    "crop": {
+      "left": 629,
+      "top": 0,
+      "width": 625,
+      "height": 1254
+    },
+    "dest": "assets/runtime/cg/cg18_brother.webp",
+    "bytes": 854990,
+    "sha256": "20b60132ddf65fc06a5411f28d5650aef5db7841d909d7d5062b059ab77fbf51",
+    "pixels": "4f4f994ff300ee7ffd13f9c149c6d957a7cc6db2c744956a4fd249c653f937f6"
+  }
+]

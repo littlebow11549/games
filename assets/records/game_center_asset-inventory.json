@@ -39,5 +39,46 @@
     ],
     "sha256": "fcf4b329bed2a6244adb3e86cb5dcc2f4f9bc261e2ce85fa261b1cee2771cbb0",
     "bytes": 218114
+  },
+  {
+    "path": "assets/source/pic/icons/game_center_branding10_endless_war_shanhai.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "004bcbf7c82eaec062fd613823987256b96b69c3e8bea1279b5150095d74e40e",
+    "bytes": 2100174
+  },
+  {
+    "path": "assets/runtime/pic/game_center_branding10_endless_war_mountain_420.webp",
+    "status": "預覽載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "c2ddbe4662faad125a7d620a303e2896cec5058847b30a108cd30fac7db549a7",
+    "bytes": 192552
+  },
+  {
+    "path": "assets/runtime/pic/game_center_branding10_endless_war_wave_420.webp",
+    "status": "預覽載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "35d14770a9479d47038a46b1ba5008cd0a13a581f0cbdb5de6302fab119de578",
+    "bytes": 221298
+  },
+  {
+    "path": "assets/source/pic/icons/game_center_branding11_endless_war_energy.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "05e3b09cd3f70eb955a702547797c3aaf11bd45ce44e24fed5a3ed584b05689d",
+    "bytes": 1937693
+  },
+  {
+    "path": "assets/runtime/pic/game_center_branding11_endless_war_energy_420.webp",
+    "status": "預覽載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "906c7bd1763d170b925e0ff2a604fe9712601c905b4f9f42cb9c003d8b62a9f2",
+    "bytes": 197176
   }
 ]

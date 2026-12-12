@@ -1,6 +1,6 @@
 # 專案交接入口
 
-《無盡之戰》遊戲中心圖示簡潔版可用 `?ewIcon=clean#games` 預覽。保留原三語標題與鳳凰，僅換收藏卡底色。[底圖交接](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#收藏卡三語圖示簡潔版-20261212hubclean1)
+《無盡之戰》20261212e9 沿用 63c1b570 首戰動作。13 張劇情插圖、過場控制與橫式對白修正。遊戲中心三語圖示改送能量中心預覽（?ewIcon=energy#games），另留雲海、浪潮候選，舊簡潔色底與青銅稿均退回，未核定前保持一般入口。[交接與驗收](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#山海圖示與逐句插圖-20261212e9)
 
 《無盡之戰》20261212e7 評測版沿用 e6 三人動作與合擊。新增雙方 Screen 光軌、衛焰沈霆四招、戰鬥鍵位與行走試音。獸魂與共鳴分開，朱厭不耗共鳴。請保留共用寶珠音效。[操作及光效驗證](handoffs/2026-12-12-endless-war-art-audit.md) · [配音與腳步](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
 

@@ -257,17 +257,19 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  box-shadow:0 0 0 2px #130e1b,0 5px 17px #0306129c,0 0 26px #f6711e35;
 }
 
-/* Quiet enamel behind the original localized phoenix. */
-.game-card[data-game-id="endless-war"] .game-icon.ew-clean {
+/* Keep the three localized title marks clear of the horizon. */
+.game-card[data-game-id="endless-war"] .game-icon:is(.ew-mountain,.ew-wave,.ew-energy) {
  box-sizing:border-box;
- object-position:center;
+ object-position:50% 18%;
  padding:0 4px;
- border:1px solid transparent;
- background:
-   radial-gradient(ellipse 47% 17% at 50% 105%,#ffc76e99,transparent 95%) padding-box,
-   radial-gradient(ellipse 76% 53% at 50% 112%,#ad401d 0%,#622422 41%,transparent 94%) padding-box,
-   radial-gradient(ellipse 88% 65% at 50% -11%,#26496b,transparent 93%) padding-box,
-   linear-gradient(155deg,#102039,#070e20 58%,#140f20) padding-box,
-   linear-gradient(143deg,#fff1c4 2%,#bd8947 19%,#745037 42%,#67452f 62%,#edb766 86%,#875528) border-box;
- box-shadow:inset 0 0 0 1px #0e142383,0 4px 13px #03071185;
+ background:radial-gradient(ellipse at 50% 42%,#b83d434d,transparent 57%),
+   #071854 var(--ew-landscape) center/cover no-repeat;
+ border-color:#6ecdfa9e;
+ box-shadow:0 0 0 2px #040e25,0 5px 17px #0306129c,0 0 20px #00b1ef2c;
+}
+.game-icon.ew-mountain { --ew-landscape:url('../runtime/pic/game_center_branding10_endless_war_mountain_420.webp'); }
+.game-icon.ew-wave { --ew-landscape:url('../runtime/pic/game_center_branding10_endless_war_wave_420.webp'); }
+.game-card[data-game-id="endless-war"] .game-icon.ew-energy {
+ --ew-landscape:url('../runtime/pic/game_center_branding11_endless_war_energy_420.webp');
+ object-position:50% 12%;
 }

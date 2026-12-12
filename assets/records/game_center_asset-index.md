@@ -42,3 +42,12 @@
 | 檔案 | 大小 |
 |---|---:|
 
+## 山海收藏圖示 · 待驗收
+
+| 檔案 | 大小 |
+|---|---|
+| [game_center_branding10_endless_war_shanhai.png](../source/pic/icons/game_center_branding10_endless_war_shanhai.png) | 2,100,174 B |
+| [game_center_branding10_endless_war_mountain_420.webp](../runtime/pic/game_center_branding10_endless_war_mountain_420.webp) | 192,552 B |
+| [game_center_branding10_endless_war_wave_420.webp](../runtime/pic/game_center_branding10_endless_war_wave_420.webp) | 221,298 B |
+| [game_center_branding11_endless_war_energy.png](../source/pic/icons/game_center_branding11_endless_war_energy.png) | 1,937,693 B |
+| [game_center_branding11_endless_war_energy_420.webp](../runtime/pic/game_center_branding11_endless_war_energy_420.webp) | 197,176 B |

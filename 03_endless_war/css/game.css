@@ -180,6 +180,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 #story { position: fixed; inset: 0; z-index: 40; background: #000; cursor: pointer; touch-action: manipulation; }
 #story .st-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+#story .st-img[src*="cg03_reply"], #story .st-img[src*="cg03_listen"] { object-position:50% top; }
 #story.in .st-img, #story.still .st-img { opacity: 1; }
 #story.still .st-img { transition: none; }
 #story .st-cap { position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--safe-b)); padding: 12px 14px; background: #0b0d12e0; border: 2px solid #E88826; border-radius: 10px; font-size: 16px; line-height: 1.6; }
@@ -280,8 +281,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #story .st-who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #story .st-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 13px; opacity: .8; }
 #story .st-foot small { margin: 0; }
-#story .st-foot:has(.st-mode) { gap: 9px; }
-#story .st-foot:has(.st-mode) small { margin-inline-start: auto; }
 #story .st-mode { flex: 0 0 auto; min-height: 44px; min-width: 52px; padding: 0 10px; font: inherit; cursor: pointer; }
 #story .st-mode:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #story .st-prog { font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: 1px; }
@@ -321,7 +320,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 /* AR-040 review: full-bleed speaker portraits and an unframed subtitle area. */
 #story.dialog-review { overflow: hidden; isolation: isolate; }
 #story.dialog-review.st-speaking .st-img {
-  filter: blur(4px) brightness(.38) saturate(.75);
+  filter: blur(2.5px) brightness(.54) saturate(.84);
   transform: scale(1.03);
 }
 #story.dialog-review .st-bust {
@@ -768,7 +767,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .city-frame { width:100%; box-shadow:0 0 48px #030711b0; }
 .city-frame img { display:block; width:100%; }
 .city-progress { display:flex; gap:5px; width:56%; position:absolute; bottom:calc(7% + var(--safe-b)); transform:skew(-28deg); }
-#story.city-intro .st-mode { position:absolute; bottom:calc(7% + var(--safe-b)); transform:translateY(45%); right:max(12px, env(safe-area-inset-right)); }
 .city-progress i { height:4px; flex:1; background:#ffffff40; }
 .city-progress .lit { background:#ffcb6e; box-shadow:0 0 9px #fb761699; }
 body:has(#kj) #cutin.on { z-index:9010; }
@@ -936,6 +934,10 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj #story.dialog-review .st-cap p { font-size:clamp(16px,4.9vh,22px); }
 #kj #story.dialog-review .st-cap { min-height:0; padding-bottom:3vh; }
 #kj #story.dialog-review .st-img { object-position:50% 35%; }
+#kj #story.dialog-review:not(.st-speaking) .st-img { width:46%; object-position:50% 50%; }
+#kj #story.dialog-review:not(.st-speaking) .st-cap { left:40%; top:0; justify-content:center; padding:8vh 5% 0 9%; background:linear-gradient(90deg,transparent,#071121 10%); }
+#kj #story.dialog-review:not(.st-speaking)::after { background:none; }
+#kj #story.dialog-review:not(.st-speaking) .st-img[src*="cg03_hat"] { object-position:50% 96%; }
 
 /* Restore the three original production layers without cropping a phone screenshot. */
 #cutin[data-art=composition][data-ult=weiyan-bifang]:not([data-spirits]) .wy-layer { display:block; position:absolute; top:var(--y); left:var(--x); width:var(--w); height:auto; max-width:none; }
@@ -987,7 +989,7 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj .kj-banter p+p{border-color:#88d6cf}
 #kj .kj-banter strong{color:#f5cd84;white-space:nowrap}
 #kj .kj-banter p+p strong{color:#9ae7db}
-#kj:has(.sup.on) .kj-banter{visibility:hidden}
+#kj:has(.sup.on, #story) .kj-banter{visibility:hidden}
 
 /* Each cel includes space outside the hot core for embers and afterglow. */
 .spark.contact {

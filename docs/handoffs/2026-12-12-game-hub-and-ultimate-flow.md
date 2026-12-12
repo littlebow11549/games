@@ -163,8 +163,16 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 - tools/tests/menu-controls.test.mjs、quick-pass.test.mjs 防止舊圖鑑和系統字型齒輪回流。story-scripts.test.mjs 核對上游已改的 CG10 第三句沈霆專屬夔立繪及實體檔案。遊戲單測與共用語系檢查共 210 項。js/version.js 更新為 20261212d3，規劃見 PLAN.md。
 - 交接時待 GitHub Pages 發布後以正式網址重查。未用實體 iPhone 驗收。不是多語系製作復工，既有外語版仍有部分中文說明。
 
-## 收藏卡三語圖示簡潔版 20261212hubclean1
+## 收藏卡三語圖示簡潔版 20261212hubclean1（已退回）
 
 - 使用者希望簡化《無盡之戰》收藏圖底。遊戲中心 `?ewIcon=clean#games` 可看新版。依專案新稿驗收規則先保留晨光版為無參數入口。核准後才切預設，勿刪圖庫母檔。
 - `assets/css/hub.css` 的 ew-clean 以深藍漸層、下緣暖光與細金邊取代城市底圖，標題置中。`assets/js/hub.js` 只在《無盡之戰》收藏卡切換底圖類別，沿用 ui_logo_title、ui_logo_title_en、ui_logo_title_ja 三張 WebP，沒有改圖或新增圖片傳輸。`index.html` 更新 CSS 與 JS 快取鍵。遊戲、輪播、其他兩款卡片和收藏資料都沿用。
 - Chromium 320、390、768、1440 px，繁中、英、日，預設與新底共 24 種組合。圖標顯示 96、112、140、140 px，三語主標與相應輪播來源一致。無水平溢出，收藏點按通過，總監複核通過。未驗實體手機。已備妥 Pages 預覽，公開版以實際讀回確認。
+
+## 山海圖示與逐句插圖 20261212e9
+
+- 已接續 63c1b570 的首場巨獸戰動作及測試，未改其模型、演出、戰鬥數值或已定案的主選單與出擊頁。多人協作下一版請以這次提交為基底，不要回填舊版 js/version.js。
+- 收藏圖示首稿簡潔底、二稿青銅羽飾均退回。遊戲中心 `?ewIcon=mountain#games` 看雲海，`?ewIcon=wave#games` 看浪潮。最新提案為 `?ewIcon=energy#games` 能量中心，舊 clean 預覽連結同步轉入。以 CG01 反應爐三塔為基準，保留青光環與水面倒影。母檔 assets/source/pic/icons/game_center_branding11_endless_war_energy.png 為 1254×1254，assets/runtime/pic/game_center_branding11_endless_war_energy_420.webp 為 197,176 bytes，無損輸出逐像素核對完成。未帶參數保留原晨光版，待使用者定案。只改 assets/js/hub.js、assets/css/hub.css 和首頁版本鍵 20261212energy4，沿用三語標題，不換輪播。來源 assets/source/pic/icons/game_center_branding10_endless_war_shanhai.png 1774×887 各半原稿，assets/runtime/pic/ 下同編號 mountain、wave 兩張 420×420 WebP（192,552、221,298 bytes，原晨光 218,114 bytes）。分別與 420 輸出像素核對一致。只載入所選底圖，無須同時下載。清單見 assets/records/game_center_asset-index.md 與 game_center_asset-inventory.json。
+- 遊戲 `03_endless_war/?quickpass=1&show=prologue` 進 1-2 的 29 句，show=city 直接到巨獸戰。逐句指定 data/story/city-review.zh-Hant.json，保留既有 22 段、91 句台詞、原 24 幕分流和揭曉順序。1-2 第一、二、六、九句依次為閥門、白芷側耳、衛焰敲管與爐塔、疏散卡。後續加入黃帽、舊網與空船、碎窗與接住白芷、回收單、光幕、車站重聚、嚴烈護靈。五組母圖存於 assets/source/pic/cinematics/，13 張原尺寸切片存於 assets/runtime/cg/，無損 WebP 加總 10,387,738 bytes，依劇情當前及下一個鏡頭載入。逐張解碼無差異，規格與雜湊見 assets/records/story-inserts-e9.json。以上路徑相對 03_endless_war。既有劇情 CG 和新插圖搭配，同一場景沿用同地點素材，並非逐句全部新畫。
+- js/ui/story.js、js/kaiju/intro.js、css/cinematic-ui.css、css/game.css 共用右上操作區，播放鍵由 44 方形縮至 32，實際熱區 44，緊鄰跳過左側。戰中插圖與文字左右分列，隱藏舊戰鬥對白，避免黃帽與空船被裁掉。沒有開放新的正式章節。
+- 自檢：Chromium 320、390、768、1440 寬度 × 三語 × 五個入口共 60 組，圖示呈現 96、112、140、140 px，收藏可切換。手機 320、390、430 寬測上排觸控與排列，390 寬實按播放、暫停、地圖和 1-2 的 29 句，另用劇情播放器逐句驗證 69 句直式及巨獸戰容器內 22 句橫式。17 張流程截圖，總監複審通過，追加能量中心版已完成實際卡片複審，總監推薦能量中心，待使用者核定。241 項單元測試通過，含本次新增的插敘配圖測試。未以實體 iPhone 驗收，未逐關實打通關。此紀錄隨提交發布，Pages 成功狀態以該提交的部署紀錄為準。

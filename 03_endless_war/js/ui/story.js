@@ -29,7 +29,7 @@ export const STORY_CHAPTER_REVIEW = {
   '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': Object.values(STORY_BEATS['5-2']).flat(),
   'ending': ['cg18', 'cg19'],
 };
-// Director review only. Reuse approved scenes while the inserts await production.
+// Director review only. Line-specific inserts are loaded with the review script.
 export const CITY_BEATS = {
   valve1:['pipe'], valve2:['reply'], card:['badge'], boss_intro:['cg03','knock'],
   boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home'],
@@ -107,7 +107,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
-    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button></div></div><button type="button" class="st-skip"></button>';
+    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
     const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
     const previousFocus = document.activeElement;
@@ -235,7 +235,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       back = document.createElement('button');
       back.className = 'st-map'; back.type = 'button'; back.textContent = t('map.title');
       back.addEventListener('click', e => { e.stopPropagation(); onMap(); finish(true); });
-      el.append(back);
+      el.querySelector('.st-actions').before(back);
     }
     const next = () => {
       if (loading || blocked()) return;
@@ -249,7 +249,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       if (code === 'Tab') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        const buttons = [back, skip, mode].filter(Boolean);
+        const buttons = [back, mode, skip].filter(Boolean);
         const index = buttons.indexOf(document.activeElement);
         const nextIndex = index < 0 ? (e.shiftKey ? buttons.length - 1 : 0)
           : (index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;

@@ -5,7 +5,7 @@
 #kj .rot:has(.ew-rotate-prompt) { z-index:14; background:#101720f2; }
 
 #story .st-mode.ew-cinematic-action { box-sizing:border-box; display:inline-grid; place-items:center; inline-size:44px; min-inline-size:44px; padding:0; }
-#story .st-mode span { display:block; inline-size:18px; block-size:18px; background:currentColor; clip-path:polygon(22% 6%,93% 50%,22% 94%); }
+#story .st-mode span { display:block; position:relative; inline-size:14px; block-size:14px; background:currentColor; clip-path:polygon(22% 6%,93% 50%,22% 94%); }
 #story .st-mode[data-playing="true"] span { clip-path:polygon(10% 5%,40% 5%,40% 95%,10% 95%,10% 5%,60% 5%,90% 5%,90% 95%,60% 95%,60% 5%); }
 
 /* Match the approved gold deployment button. Scope the treatment to cinematic/menu navigation;
@@ -15,15 +15,15 @@
   --ew-nav-ink:#1a1207;
   --ew-nav-cut:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
 }
-body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story.dialog-review .st-skip,#story .st-map,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story.dialog-review .st-skip,#story .st-map,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
   min-height:44px; border:0; border-image:none; border-radius:0;
   color:var(--ew-nav-ink); background:var(--ew-nav-gold); clip-path:var(--ew-nav-cut);
   font-weight:800; text-shadow:none; cursor:pointer; touch-action:manipulation;
 }
-body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story .st-map,#story.dialog-review .st-skip,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story .st-map,#story.dialog-review .st-skip,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
   outline:2px solid var(--ew-nav-ink); outline-offset:-5px;
 }
-body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story .st-map,#story .st-skip,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .card .skip,.ew-film-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story .st-map,#story .st-skip,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .card .skip,.ew-film-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
 body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:54 !important; overflow:hidden; }
 body :is(.ew-encounter-film,#kj [data-move-film]) .ew-film-skip:enabled {
   min-height:44px; border:0; border-radius:0; color:var(--ew-nav-ink); background:var(--ew-nav-gold);
@@ -34,3 +34,18 @@ body :is(.ew-encounter-film,#kj [data-move-film]) .ew-film-skip:enabled {
   position:absolute; min-width:64px; padding:0 16px;
   right:calc(12px + env(safe-area-inset-right,0px)); top:calc(12px + env(safe-area-inset-top,0px));
 }
+
+/* The inset gold face stays smaller than Skip, while the whole 44px square is tappable. */
+#story .st-actions {
+  position:absolute; z-index:3; top:calc(12px + var(--safe-t));
+  right:max(12px, env(safe-area-inset-right)); display:flex; align-items:center; gap:6px;
+}
+#story .st-actions .st-skip { position:static; }
+#story .st-actions .st-mode.ew-cinematic-action:enabled {
+  position:relative; height:44px; background:none; border:0; color:var(--ew-nav-ink); touch-action:manipulation;
+}
+#story .st-actions .st-mode::before {
+  content:""; position:absolute; inset:6px; background:var(--ew-nav-gold);
+  clip-path:polygon(0 0,100% 0,100% 79%,79% 100%,0 100%);
+}
+#story .st-actions .st-mode:enabled:focus-visible { outline:2px solid white; outline-offset:-2px; }

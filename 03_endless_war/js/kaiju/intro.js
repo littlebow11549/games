@@ -44,8 +44,8 @@ export function cityIntro(game) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-label', t('btn.kaijuZhuyan'));
-  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress" aria-hidden="true"></div><button type="button" class="st-skip"></button><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button>';
-  const skip = panel.querySelector('button');
+  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress" aria-hidden="true"></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
+  const skip = panel.querySelector('.st-skip');
   const mode = panel.querySelector('.st-mode');
   skip.textContent = t('story.skip');
   const frame = panel.querySelector('.city-frame');
@@ -111,7 +111,7 @@ export function cityIntro(game) {
       if (blocked()) return;
       if (code === 'Tab') {
         e.preventDefault(); e.stopImmediatePropagation();
-        (document.activeElement === mode || (document.activeElement !== skip && !e.shiftKey) ? skip : mode).focus();
+        (document.activeElement === skip || (document.activeElement !== mode && !e.shiftKey) ? mode : skip).focus();
         return;
       }
       if (!['Escape', 'Space', 'Enter', 'KeyJ'].includes(code) ||
