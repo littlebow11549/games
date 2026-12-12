@@ -53,7 +53,7 @@
    "checks": [
     {
      "id": "combat-data",
-     "cmd": "node --test 03_endless_war/tools/tests/combat-data.test.mjs"
+     "cmd": "node --test 03_endless_war/tools/tests/combat-data.test.mjs 03_endless_war/tools/tests/team-motion.test.mjs"
     }
    ]
   },

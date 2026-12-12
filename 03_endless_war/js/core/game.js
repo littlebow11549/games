@@ -16,6 +16,7 @@ import { musicFor } from './audio.js';
 import { t } from './i18n.js';
 import { BlessingState } from '../combat/blessings.js';
 import { Overdrive } from '../combat/overdrive.js';
+import { TeamMotion } from '../combat/team-motion.js';
 import { Summons } from '../combat/summon.js';
 import { getDifficulty, wipeAction } from '../combat/difficulty.js';
 
@@ -66,7 +67,15 @@ export class Game {
   }
 
   // ---------- 流程 ----------
+  // Quick Pass can be entered in-place after the title screen has loaded.
+  prepareTeamMotion() {
+    if (!this.cityReview || this.fx.team) return;
+    this.fx.team = new TeamMotion(this);
+    this.pres.pairMotion = true;
+  }
+
   startStage(id, { briefing = true } = {}) {
+    this.prepareTeamMotion();
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup(); this.foeOverlays?.warm(); this.fx.warm();
     const members = this.party.heroes.map(h => h.id);
@@ -84,7 +93,7 @@ export class Game {
     if (id === '1-1' || id === '1-2') {
       for (const hero of this.party.heroes) {
         heroArt(hero.def.model).then(model => {
-          if (this.stage === liveStage) enableHero(hero, model);
+          if (this.stage === liveStage) enableHero(hero, model, this.cityReview);
         });
       }
       levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });
@@ -230,7 +239,7 @@ export class Game {
       else if (this.slow.t > 0) { this.slow.t -= real; dt = real * this.slow.scale; }
       if (dt > 0) { this.step(dt); stepped = true; }
       const h = this.party.active;
-      this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time);
+      this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time, this.fx.team?.pushIn);
       this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
       this.foeOverlays?.draw(this.foes, this.camera);
@@ -255,6 +264,7 @@ export class Game {
     this.separate();
     this.projectiles.update(dt);
     if (this.cityReview) this.party.contact.flush(this);
+    this.fx.team?.update(this.party.active,dt);
     this.fx.update(dt, this.party.active);
     this.stage.update(dt);
     this.foes = this.foes.filter((f) => !f.dead);

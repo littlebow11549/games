@@ -229,6 +229,10 @@ export class Presentation {
     root.dataset.art = 'composition';
     presentUltimate(root, heroUltArtKey(heroes[0]), c.name, this.reduce(), c.left, key);
     root.classList.toggle('spirit-pair', pair);
+    if (pair && this.pairMotion && !this.reduce()) {
+      root.classList.add('pair-motion');
+      root.style.setProperty('--partner',({weiyan:'#ff920e',shenting:'#ba81ff',baizhi:'#45ffe2',yueli:'#ffd77f',shipo:'#ffaa4d',hailan:'#59ddff'})[heroes[1]]);
+    }
   }
 
   cutIn({ heroId, name, color, sec = 1, portrait, artKey, impactSound = false, resonance = null }) {
@@ -274,7 +278,7 @@ export class Presentation {
     const cur = this.cut.tick(dtReal, (c) => {
       if (!this.cutEl) return;
       delete this.cutEl.dataset.spirits;
-      this.cutEl.classList.remove('spirit-pair', 'support-cut');
+      this.cutEl.classList.remove('spirit-pair', 'support-cut', 'pair-motion');
       for (const img of this.spiritArt.values()) delete img.dataset.slot;
       this.cutEl.dataset.art = '';
       for (const img of this.compositionArt.values()) img.classList.remove('selected');

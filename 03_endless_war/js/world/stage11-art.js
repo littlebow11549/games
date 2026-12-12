@@ -120,10 +120,10 @@ function keepLocomotionInPlace(clip, model) {
   }
   return a;
 }
-// Author the two basic attacks on the existing Mixamo rig. Only upper-body
-// rotations are keyed; combat reach, hit timings, feet and root stay in gameplay.
-function makeBasicAttackClips(hero, model) {
-  if (hero.id !== 'weiyan' && hero.id !== 'shenting') return [];
+// Bake actor-local IK once per rig. The simulation root and hitboxes stay put.
+function makeBasicAttackClips(hero, model, review) {
+  const caster = hero.id === 'baizhi';
+  if (!['weiyan','shenting'].includes(hero.id) && !(caster && review)) return [];
   const bones = new Map();
   model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
   const arms = ['Left','Right'].map(side => ['Arm','ForeArm','Hand'].map(key => bones.get(side + key)));
@@ -131,8 +131,11 @@ function makeBasicAttackClips(hero, model) {
   if (!spine || !chest || arms.flat().some(b => !b)) return [];
   const fingers = ['Left','Right'].map(side => ['Index','Middle','Ring','Pinky'].map(
     finger => [1,2,3,4].map(j => bones.get(side+'Hand'+finger+j))).filter(chain => chain.every(Boolean)));
-  const drivenFingers = hero.id === 'shenting' ? fingers[0] : fingers.flat();
-  const keys = [spine, chest, ...arms.flat(), ...drivenFingers.flatMap(chain=>chain.slice(0,3))], bind = new Map(keys.map(b => [b,b.quaternion.clone()]));
+  const hips = bones.get('Hips');
+  const legs = ['Left','Right'].map(side => ['UpLeg','Leg','Foot'].map(key => bones.get(side + key)));
+  const brace = review && hips && legs.flat().every(Boolean);
+  const drivenFingers = caster ? [] : hero.id === 'shenting' ? fingers[0] : fingers.flat();
+  const keys = [spine, chest, ...(brace ? legs.flat() : []), ...arms.flat(), ...drivenFingers.flatMap(chain=>chain.slice(0,3))], bind = new Map(keys.map(b => [b,b.quaternion.clone()]));
   const pos = o => model.worldToLocal(o.getWorldPosition(new THREE.Vector3()));
   // Work in actor-local +Z, irrespective of world yaw or character scale.
   const rootQ = model.getWorldQuaternion(new THREE.Quaternion());
@@ -177,17 +180,39 @@ function makeBasicAttackClips(hero, model) {
       bone.updateWorldMatrix(false,true);
     }
   }
-  function make(name, striking, finisher) {
+  // Lower the pelvis into the supporting foot. Solve both legs back to
+  // their planted ankles and preserve the original sole orientation.
+  const rest = brace && hips.position.clone();
+  const ankles = brace && legs.map(([, ,foot]) => ({ p:pos(foot), q:foot.getWorldQuaternion(new q()) }));
+  function stance(sign, drive, draw, power) {
+    const delta = vector(sign*.036*draw, -.048-.055*draw-.066*power, drive*.093-draw*.045);
+    const origin = hips.parent.worldToLocal(model.localToWorld(delta));
+    const zero = hips.parent.worldToLocal(model.localToWorld(vector(0,0,0)));
+    hips.position.copy(rest).add(origin.sub(zero));
+    hips.updateWorldMatrix(true,true);
+    legs.forEach((leg,i) => {
+      const foot=leg[2], dir=i ? -1 : 1;
+      const goal=ankles[i].p.clone().add(vector(dir*.105,0,dir*sign*.138));
+      solve(leg,goal,vector(.23*dir,0,1));
+      foot.quaternion.copy(foot.parent.getWorldQuaternion(new q()).invert().multiply(ankles[i].q));
+    });
+  }
+  function make(name, striking, finisher, gather=false) {
+    const translations = [];
     const values = new Map(keys.map(b => [b,[]]));
     const sign = striking === 0 ? 1 : -1, opposite = -sign;
     const spear = hero.id === 'shenting';
     for (const t of sampleTimes) {
       for(const b of keys)b.quaternion.copy(bind.get(b));
       model.updateWorldMatrix(true,true);
-      const draw = smooth(pulse(t,0,.17,.34));
-      const drive = smooth(pulse(t,.17,finisher ? .46 : .39,.86));
+      const draw = gather ? smooth(pulse(t,0,.57,.85)) : smooth(pulse(t,0,.17,.34));
+      const drive = gather ? smooth(pulse(t,.55,.97,1.3)) : smooth(pulse(t,.17,finisher ? .46 : .39,.86));
+      if (brace) {
+        stance(sign,drive,draw,finisher ? drive : 0);
+        translations.push(...hips.position.toArray());
+      }
       // Pull back visibly, then snap/chase straight through the target line.
-      const yaw = -sign * ((finisher ? .34 : .26)*drive - .18*draw);
+      const yaw = -sign * (review ? (finisher ? .59 : .43)*drive - .34*draw : (finisher ? .34 : .26)*drive - .18*draw);
       const lean = (spear ? .095 : .14)*drive - .025*draw;
       for(const [bone,factor] of [[spine,.57],[chest,.43]]) {
         const target = new q().setFromAxisAngle(axisY,yaw*factor)
@@ -197,15 +222,25 @@ function makeBasicAttackClips(hero, model) {
         bone.quaternion.premultiply(local);
         bone.updateWorldMatrix(false,true);
       }
-      if(spear) {
+      if (caster) {
+        const lift = gather ? .47*draw : .10*draw;
+        // Open palms spiral inward, then push the foxfire out together.
+        for (let i=0;i<2;i++) {
+          const side=i ? -1 : 1, lead = i===striking || finisher;
+          const extension = lead ? drive : .27*drive;
+          solve(arms[i],vector(side*(.29+.21*draw-.17*extension),
+            1.01+lift+(lead ? .26 : .12)*drive,.17+.42*extension),
+            vector(side*.8,-1,-.1),vector(-side*.21,.76,.49));
+        }
+      } else if(spear) {
         // Front hand drives the spear; off hand follows behind the grip without
         // popping to the wrong side. The existing prop stays on the left hand.
-        solve(arms[0],vector(mix(.35,.27,drive),1.17+.12*drive,.16-.11*draw+.36*drive),vector(.82,-1,-.10),vector(.26,-.37,.84));
+        solve(arms[0],vector(mix(.35,.27,drive),1.17+.12*drive+(review && finisher ? .25*draw : 0),.16-.11*draw+(review ? .48 : .36)*drive),vector(.82,-1,-.10),vector(.26,-.37,.84));
         solve(arms[1],vector(-.13+.16*drive,1.18+.02*drive,.17+.22*drive),vector(-.82,-1,-.10),vector(.71,-.2,.68));
         closeFingers(0,.78);
       } else {
-        const height = finisher ? 1.14+.21*drive : 1.15+.17*drive;
-        solve(arms[striking],vector(sign*(.25-.105*drive+.08*draw),height,.20-.18*draw+.34*drive),
+        const height = finisher ? 1.14+.21*drive+(review ? .10*drive-.24*draw : 0) : 1.15+.17*drive;
+        solve(arms[striking],vector(sign*(.25-.105*drive+.08*draw+(review && striking===0 ? .21*draw-.14*drive : 0)),height,.20-.18*draw+.34*drive),
           vector(sign*.86,-1,-.08));
         solve(arms[1-striking],vector(opposite*.21,1.22+.05*draw,.22-.07*drive),vector(opposite*.74,-1,.02),vector(-opposite*.30,.72,.64));
         closeFingers(striking,.78+.22*drive);
@@ -214,15 +249,29 @@ function makeBasicAttackClips(hero, model) {
       for(const b of keys) values.get(b).push(...b.quaternion.toArray());
     }
     for(const b of keys)b.quaternion.copy(bind.get(b));
+    if (brace) hips.position.copy(rest);
     model.updateWorldMatrix(true,true);
-    return new THREE.AnimationClip(name,1,keys.map(b => new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',sampleTimes,values.get(b))));
+    const tracks = keys.map(b => new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',sampleTimes,values.get(b)));
+    if (brace) tracks.push(new THREE.VectorKeyframeTrack(hips.name+'.position',sampleTimes,translations));
+    return new THREE.AnimationClip(name,1,tracks);
   }
+  const casts = review ? [make('link_cast',caster || hero.id==='shenting' ? 0 : 1,true,true)] : [];
+  if (caster) return [...casts,make('fox_left',0,false),make('fox_right',1,false),make('fox_release',0,true)];
   return hero.id === 'shenting'
-    ? [make('spear_thrust',0,false),make('spear_drive',0,true)]
-    : [make('punch_right',1,false),make('punch_left',0,false),make('punch_finish',1,true)];
+    ? [...casts,make('spear_thrust',0,false),make('spear_drive',0,true)]
+    : [...casts,make('punch_right',1,false),make('punch_left',0,false),make('punch_finish',1,true)];
 }
 const heroCue = (hero, cue) => {
   const caster = hero.id === 'baizhi';
+  const rig=hero.mesh.userData.artHero;
+  const enhanced=rig?.review && rig.clips.has('link_cast');
+  if (enhanced) {
+    if (cue?.name==='ult') return ['link_cast',0,1,.068];
+    if (caster && cue?.name==='attack') return [cue.step===2?'fox_release':cue.step?'fox_right':'fox_left',0,1,.04];
+    if (cue?.name==='tag' || cue?.name==='skill' && cue.skill!=='dash_burst') {
+      return [caster?'fox_release':hero.id==='shenting'?'spear_drive':'punch_finish',0,1,.04];
+    }
+  }
   switch(cue?.name) {
     // Crop out multi-second stock anticipation/recovery; preserve the expressive beat.
     case 'attack':
@@ -239,8 +288,15 @@ const heroCue = (hero, cue) => {
     default: return null;
   }
 };
-export function enableHero(hero, data) {
+export function enableHero(hero, data, review = false) {
   const m = hero.mesh;
+  const cached = m.userData.artHero;
+  if (data && cached && cached.review !== review) {
+    cached.mixer.stopAllAction();
+    for (const clip of makeBasicAttackClips(hero,cached.model,review)) cached.clips.set(clip.name,clip);
+    cached.review=review;
+    cached.current=cached.mode=cached.cue=null;
+  }
   if (!m.userData.artHero && data) {
     const model = clone(data.scene);
     setMeshFlags(model, () => true);
@@ -248,8 +304,13 @@ export function enableHero(hero, data) {
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
-    for (const clip of makeBasicAttackClips(hero, model)) clips.set(clip.name,clip);
-    m.userData.artHero = { model, mixer, clips, current:null, mode:null, cue:null,
+    for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
+    let left, right;
+    model.traverse(node => {
+      if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
+      if (node.isBone && /RightHand$/i.test(node.name)) right=node;
+    });
+    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
   const a = m.userData.artHero;
@@ -292,7 +353,15 @@ export function tickHero(hero, party, dt) {
       next.setLoop(THREE.LoopRepeat, Infinity);
       next.clampWhenFinished = false;
     }
-    if (a.current !== next) {
+    // Damage resolves on input. Show extension during the same hit-stop,
+    // instead of freezing a wind-up and striking air after the victim recoils.
+    if (a.review && hasCue && mode==='attack' && (cue.contact || hero.id==='baizhi') && a.clips.has('link_cast')) {
+      a.mixer.stopAllAction();
+      next.reset().setLoop(THREE.LoopOnce,1).setEffectiveWeight(1);
+      next.clampWhenFinished=true;
+      next.time=hero.id==='baizhi' ? (cue.step===2 ? .40 : .33) : (cue.heavy ? .45 : .38);
+      next.setEffectiveTimeScale((1-next.time)/a.activeFor).play();
+    } else if (a.current !== next) {
       if (a.current) { next.fadeIn(blend); a.current.fadeOut(blend); }
       next.play();
     } else next.play(); // Same-clip combo attacks still restart at their own contact beat.

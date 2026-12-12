@@ -164,10 +164,10 @@ function serve() {
     const ult = await ev(() => ({ bond: !!__game.party.cast?.bond, cast: !!__game.party.cast, name: __game.party.cast?.ult?.nameZh ?? null }));
     await until(() => !__game.party.cast && !__game.pres.cutActive, null, 30000);
     sys.bond = { bond, ult };
-    if (!bond.bond || bond.meter > 5) problems.push(`合力技沒有放出 ${JSON.stringify(bond)}`);
+    if (!bond.bond || bond.meter !== 100) problems.push(`合力技沒有放出 ${JSON.stringify(bond)}`);
     if (!ult.cast || ult.bond) problems.push(`一般大招異常 ${JSON.stringify(ult)}`);
 
-    // 召喚（評測模式已解鎖）：Q 鍵，獸魂重砸，冷卻 45 秒
+    // 召喚（評測模式已解鎖）：Q 鍵，獸魂重砸，評測不扣共鳴也不進冷卻
     await ev(() => { __dev.goto('street'); }); await page.waitForTimeout(1500);
     await ev(() => { const h = __game.party.active; __game.stage.spawnAround('enemy01', 2, h.x, h.z, 4); });
     const foes0 = await ev(() => __game.foes.filter((f) => !f.dead).length);
@@ -177,9 +177,9 @@ function serve() {
     await until(() => !__game.summons.run && !__game.pres.cutActive, null, 40000);
     const s2 = await ev(() => ({ cd: __game.summons.cd, dmg: __game.foes.filter((f) => !f.dead).some((f) => f.hp < f.maxHp) || __game.foes.length < 99 }));
     sys.summon = { foes0, s1, s2 };
-    if (!s1.active || !(s1.cd > 40) || !s1.btn) problems.push(`召喚沒有發動 ${JSON.stringify(sys.summon)}`);
+    if (!s1.active || s1.cd !== 0 || !s1.btn) problems.push(`召喚沒有發動 ${JSON.stringify(sys.summon)}`);
 
-    // 喚醒：朱厭倒地 → 靠近按住互動鍵 → 召喚技存檔 → 過關
+    // 喚醒：朱厭倒地 → 靠近按住互動鍵 → 巨靈決戰 → 召喚可用 → 過關
     await ev(() => { __dev.fill(); __dev.jumpToBoss(); }); await page.waitForTimeout(1200);
     await ev(() => __dev.killBoss());
     const down = await ev(() => ({ awaken: __dev.state().awaken, hp: __game.stage.boss.hp, dead: __game.stage.boss.dead }));
@@ -188,15 +188,38 @@ function serve() {
     await page.screenshot({ path: path.join(OUT, 'awaken-prompt.png') });
     await page.keyboard.down('e');
     await until(() => __game.stage.done || !__game.stage.awakenFoe, null, 40000); await page.keyboard.up('e');
-    // 喚醒劇情卡：一擊倒地跳過第二階段時補播 CG04、CG05，再播 CG06；逐句點完後才過關
+    // 評測導演版 CG06 在巨靈戰之後。stage.done 只表示迷宮已結束。
     const cgSeen = [];
-    for (let i = 0; i < 12 && (await ev(() => !!document.querySelector('#story'))); i++) { const st = await ev(() => __dev.storyState()); if (st?.cg && cgSeen.at(-1) !== st.cg) cgSeen.push(st.cg); await page.click('#story .st-cap'); await page.waitForTimeout(80); }
-    if (cgSeen.join() !== 'cg04,cg05,cg06') problems.push(`喚醒劇情卡順序不對 ${cgSeen.join()}`);
-    await until(() => __game.stage.done, null, 40000);
-    const aw = await ev(() => ({ unlocked: __game.save.data.summons.unlocked, done: __game.stage.done, win: !document.querySelector('#overlay').hidden }));
+    const readScenes = async () => {
+      for (let i = 0; i < 40; i++) {
+        const st = await ev(() => __dev.storyState());
+        if (!st) break;
+        if (st.cg && cgSeen.at(-1) !== st.cg) cgSeen.push(st.cg);
+        await page.click('#story .st-cap');
+        await page.waitForTimeout(80);
+      }
+    };
+    await readScenes();
+    if (await ev(() => !!__game.flags.director)) {
+      if (cgSeen.join() !== 'cg04,cg05') problems.push('巨靈戰前的劇情順序不對');
+      const intro = page.locator('.ew-encounter-film .ew-film-skip, .city-intro .st-skip');
+      await intro.click();
+      await until(() => __game.kaijuOn && !!document.querySelector('#kj .kj-skip'));
+      await page.locator('#kj .kj-skip').dispatchEvent('click');
+      await until(() => __dev.storyState()?.cg === 'cg06');
+      await readScenes();
+    }
+    if (cgSeen.join() !== 'cg04,cg05,cg06') problems.push('喚醒劇情卡順序不對 ' + cgSeen.join());
+    await until(() => __game.result === 'win', null, 40000);
+    const aw = await ev(() => ({
+      unlocked: __game.flags.director ? __game.summons.unlocked : __game.save.data.summons.unlocked,
+      reward: __game.flags.director ? __game.stage.pendingSummon?.id : __game.save.data.summons.unlocked[0],
+      done: __game.stage.done && __game.save.data.cleared.includes('1-2'),
+      win: !document.querySelector('#overlay').hidden
+    }));
     sys.awaken = { down, aw, cgSeen };
     if (!down.awaken || down.dead || down.hp !== 0) problems.push(`首領沒有倒地等待喚醒 ${JSON.stringify(down)}`);
-    if (!aw.unlocked.includes('summon_zhuyan') || !aw.done) problems.push(`喚醒後沒有解鎖召喚或過關 ${JSON.stringify(aw)}`);
+    if (aw.reward !== 'summon_zhuyan' || !aw.unlocked.includes('summon_zhuyan') || !aw.done || !aw.win) problems.push(`喚醒後沒有解鎖召喚或過關 ${JSON.stringify(aw)}`);
 
     // 全滅規則：easy 從這間房重來、normal 回休息房（起點）、hard 整關重來且祝福清空
     sys.wipe = {};
@@ -282,8 +305,8 @@ function serve() {
     await page.click('.wm-node.open[data-zone="1"]');
     await page.click('#menu-back');
     await page.click('.wm-node.open[data-zone="1"]');
-    const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
-    await page.click('[data-stage="1-1"]'); await page.click('#menu-start'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
+    const menu = await page.evaluate(() => ({ menu: !document.querySelector('#menu').hidden, lock12: document.querySelector('#stage-list button[data-stage="1-2"]').disabled, dev: typeof window.__dev }));
+    await page.click('#stage-list button[data-stage="1-1"]'); await page.click('#menu-start'); await page.waitForSelector('#story .st-skip'); await page.click('#story .st-skip'); await page.waitForSelector('#overlay:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(300);
     const brief = await page.evaluate(() => !document.querySelector('#overlay').hidden);
     await page.click('.ov-actions button'); await page.waitForTimeout(1500);
     const after = await page.evaluate(() => document.querySelector('#overlay').hidden);

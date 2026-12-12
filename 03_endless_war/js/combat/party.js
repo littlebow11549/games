@@ -211,7 +211,13 @@ export class Party {
     } else {
       for (const f of g.foes) {
         if (f.dead) continue;
-        if (hitShape(hit.hitbox, h, h.face, f, f.radius)) this.dealDamage(f, hit.dmg, { ...o, dir: h.face });
+        if (hitShape(hit.hitbox, h, h.face, f, f.radius)) {
+          const dealt = this.dealDamage(f, hit.dmg, { ...o, dir: h.face });
+          if (g.cityReview && dealt > 0) {
+            h.artCue.contact = true;
+            h.artFacing = Math.atan2(h.face.x,h.face.z);
+          }
+        }
       }
       const hb = hit.hitbox, r = hb.r ?? hb.len;
       if (g.cityReview) g.fx.sweep(h, hit);
@@ -341,6 +347,7 @@ export class Party {
     h.artCue = { name: 'ult', sec };
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
+    g.fx?.team?.begin(this.cast);
     const move = bond ?? u;
     g.pres.cutIn({ heroId: h.id, name: move.nameKey && hasKey(move.nameKey) ? t(move.nameKey) : move.nameZh,
       resonance: { heroes: bond?.heroes ?? [h.id], key: bond?.id ?? h.id },
@@ -349,12 +356,14 @@ export class Party {
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }
 
-  finishUlt({ ult, hero: h, bond }) {
+  finishUlt(cast) {
+    const { ult, hero: h, bond } = cast;
     const g = this.g, p = ult.params;
+    const animated = g.fx.team?.release(cast);
     g.shake(0.6);
     g.audio?.playRef(bond ? 'sfx_hero_atk_heavy' : ult.id);
-    const circle = (r, dmg, o) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { skill: true, ult: true, dir: normalize(f.x - h.x, f.z - h.z), ...o }); g.fx.disc(h.x, h.z, r, h.color, 0.4); };
-    if (bond) this.finishBond(ult, h, circle);
+    const circle = (r, dmg, o) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { skill: true, ult: true, dir: normalize(f.x - h.x, f.z - h.z), ...o }); if (!animated) g.fx.disc(h.x, h.z, r, h.color, 0.4); };
+    if (bond) this.finishBond(ult, h, circle, animated);
     else if (ult.kind === 'leap_slam') circle(p.r, p.dmg, { burn: { dps: p.burnDps, sec: p.burnSec }, knock: 8, heavy: true });
     else if (ult.kind === 'multi_bolt') {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);
@@ -369,11 +378,11 @@ export class Party {
   }
 
   /** 合力技：圓形（r）或長條（len、w）傷害，外加淨化、全隊治療、失控度淨化。 */
-  finishBond(b, h, circle) {
+  finishBond(b, h, circle, animated) {
     const g = this.g, p = b.params, o = { burn: p.burnDps ? { dps: p.burnDps, sec: p.burnSec } : null, stun: p.stun, knock: p.knock ?? 6, heavy: true, onomatopoeia: b.onomatopoeia };
     if (p.len) {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'rect', len: p.len, w: p.w }, h, h.face, f, f.radius)) this.dealDamage(f, p.dmg, { skill: true, ult: true, dir: h.face, ...o });
-      g.fx.disc(h.x + h.face.x * p.len / 2, h.z + h.face.z * p.len / 2, p.w, h.color, 0.4);
+      if (!animated) g.fx.disc(h.x + h.face.x * p.len / 2, h.z + h.face.z * p.len / 2, p.w, h.color, 0.4);
     } else circle(p.r, p.dmg, o);
     if (p.cleanse) for (const x of this.heroes) x.dot = null;
     if (p.partyHealPct) for (const x of this.heroes) this.heal(x, x.maxHp * p.partyHealPct);

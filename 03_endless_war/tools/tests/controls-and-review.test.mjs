@@ -49,7 +49,9 @@ test('評測按劇本排序接齊 24 幕、七套演出、六戰，隱藏章節�
   assert.deepEqual(chapters.map(c => c.fight).filter(Boolean), [1,2,3,4,5,6]);
   const heroes = readJson('data/combat/heroes.json').heroes;
   const keys = chapters.map(c => c.ult).filter(Boolean).map(heroUltArtKey);
-  assert.deepEqual(keys.sort(), Object.keys(ULT_STYLE).sort());
+  // 朱厭召喚共用構圖規格，獨立於七個角色的劇情演出。
+  assert.deepEqual([...keys, 'summon_zhuyan'].sort(), Object.keys(ULT_STYLE).sort());
+  assert.equal(readFileSync(new URL('../../assets/runtime/cg/cg03.webp', import.meta.url)).toString('ascii',8,12),'WEBP');
   for (const h of heroes.filter(h => h.idColor)) assert.equal(ULT_STYLE[heroUltArtKey(h.id)][3], h.idColor);
   const extra = readJson('data/story/review.zh-Hant.json');
   assert.deepEqual(extra.cgs.map(c=>c.cg), [20,21,22,23,24]);
@@ -69,7 +71,7 @@ test('六張招式藝術字對應繁中原文，與衛焰核准圖及英日文�
     hailan: '文鰩潮嘯', shipo: '旋龜鎮岳', divine: '神焰・畢方',
   };
   const [zh, en, ja] = ['zh-Hant', 'en', 'ja'].map(lang => readJson('i18n/' + lang + '.json'));
-  assert.deepEqual(Object.keys(TITLE_ART).sort(), Object.keys(ULT_STYLE).filter(k => k !== 'weiyan-bifang').sort());
+  assert.deepEqual(Object.keys(TITLE_ART).sort(), Object.keys(ULT_STYLE).filter(k => k !== 'weiyan-bifang' && k !== 'summon_zhuyan').sort());
   for (const [id, name] of Object.entries(TITLE_ART)) {
     const key = id === 'divine' ? 'quick.divineName' : 'combat.ult.' + id + '_ult.name';
     assert.equal(zh[key], name);

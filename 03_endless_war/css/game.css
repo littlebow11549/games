@@ -1008,3 +1008,30 @@ body:has(#kj) #cutin.on { z-index:9010; }
   30%,68% { transform:translate(-50%,-50%); opacity:1; }
   100% { transform:translate(-49%,-57%); opacity:0; }
 }
+
+/* 羈絆合擊：兩側依序切入，交鋒後留足讀招時間。 */
+#cutin.on.pair-motion .spirit-art[data-slot=left] {
+  animation:link-left .31s cubic-bezier(.14,.74,.17,1) both;
+}
+#cutin.on.pair-motion .spirit-art[data-slot=right] {
+  animation:link-right .31s .095s cubic-bezier(.14,.74,.17,1) both;
+}
+#cutin.on.pair-motion .ult-window::before {
+  background:linear-gradient(105deg,var(--hero) 30%,white 49%,var(--partner) 63%);
+  animation:link-seam .48s .17s ease-out both;
+}
+@keyframes link-left {
+  from { transform:translate(-73%,9%) scale(-1.19,1.19); }
+  68% { transform:translate(3%,0) scale(-1.03,1.03); }
+  to { transform:scaleX(-1); }
+}
+@keyframes link-right {
+  from { transform:translate(73%,-9%) scale(1.19); }
+  68% { transform:translate(-3%,0) scale(1.03); }
+  to { transform:none; }
+}
+@keyframes link-seam {
+  from { transform:translate(13%,-92%); opacity:0; }
+  28% { transform:scale(1.13); opacity:1; }
+  to { transform:none; opacity:.93; }
+}

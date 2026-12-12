@@ -53,7 +53,7 @@ export class CameraRig {
     this._apply(0, 0);
   }
 
-  update(dt, target, vel, trauma, time) {
+  update(dt, target, vel, trauma, time, pushIn = 0) {
     const k = 1 - Math.exp(-CAM.follow * dt);
     const lx = target.x + vel.x * CAM.lookAhead * 0.16;
     // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
@@ -63,12 +63,12 @@ export class CameraRig {
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));
     const s = trauma * trauma;
     const sx = s * 0.5 * noise(time * 31, 1), sz = s * 0.5 * noise(time * 31, 2);
-    this._apply(sx, sz, s * 0.06 * noise(time * 31, 3));
+    this._apply(sx, sz, s * 0.06 * noise(time * 31, 3), pushIn);
   }
 
-  _apply(sx, sz, roll = 0) {
+  _apply(sx, sz, roll = 0, pushIn = 0) {
     const c = this.camera;
-    c.position.copy(this.focus).addScaledVector(this.dir, this.dist);
+    c.position.copy(this.focus).addScaledVector(this.dir, this.dist*(1-pushIn));
     c.position.x += sx; c.position.z += sz;
     this.look.set(this.focus.x + sx, 0.8, this.focus.z + sz);
     c.lookAt(this.look);

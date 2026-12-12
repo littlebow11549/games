@@ -380,6 +380,7 @@ async function boot() {
     history.pushState(null, '', link.href);
     addEventListener('popstate', () => location.reload(), { once: true });
     evaluating = flags.quickPass = true;
+    game.prepareTeamMotion();
     const temp = createSave();
     Object.assign(temp.settings, save.settings);
     save = game.save = temp;
