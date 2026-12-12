@@ -33,7 +33,7 @@
   },
   {
     "path": "assets/runtime/pic/game_center_branding08_endless_war_dawn_420.webp",
-    "status": "現役載入",
+    "status": "預覽載入",
     "references": [
       "assets/css/hub.css"
     ],
@@ -90,7 +90,7 @@
   },
   {
     "path": "assets/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp",
-    "status": "預覽載入",
+    "status": "現役載入",
     "references": [
       "assets/css/hub.css"
     ],

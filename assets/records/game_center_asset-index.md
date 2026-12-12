@@ -42,7 +42,7 @@
 | 檔案 | 大小 |
 |---|---:|
 
-## 山海收藏圖示 · 待驗收
+## 山海與能量中心收藏圖示 · 備選
 
 | 檔案 | 大小 |
 |---|---|
@@ -51,5 +51,10 @@
 | [game_center_branding10_endless_war_wave_420.webp](../runtime/pic/game_center_branding10_endless_war_wave_420.webp) | 221,298 B |
 | [game_center_branding11_endless_war_energy.png](../source/pic/icons/game_center_branding11_endless_war_energy.png) | 1,937,693 B |
 | [game_center_branding11_endless_war_energy_420.webp](../runtime/pic/game_center_branding11_endless_war_energy_420.webp) | 197,176 B |
+
+## 衛焰火焰特寫 · 現役收藏圖示
+
+| 檔案 | 大小 |
+|---|---|
 | [game_center_branding12_endless_war_weiyan.png](../source/pic/icons/game_center_branding12_endless_war_weiyan.png) | 2,130,501 B |
 | [game_center_branding12_endless_war_weiyan_420.webp](../runtime/pic/game_center_branding12_endless_war_weiyan_420.webp) | 241,614 B |

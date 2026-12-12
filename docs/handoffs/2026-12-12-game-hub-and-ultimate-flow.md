@@ -183,3 +183,8 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 - 衛焰沿用原定造型，視線與笑容優先，鳳凰和三語標題縮到圖寬約一半，左下對應右下橘色耳機。原生 1254×1254 PNG 在 assets/source/pic/icons/game_center_branding12_endless_war_weiyan.png，三語共用 assets/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp（241,614 bytes）。WebP 解碼比對 420×420 目標像素相同，雜湊在 assets/records/game_center_asset-inventory.json。
 - 記憶水晶、勇氣超人、無盡之戰收藏圖示都套用透明浮雕，含預設入口。assets/css/hub.css 用共用尺寸與半徑定位半透明亮邊和底緣陰影，不增加圖層檔案請求、不接收觸控。assets/js/hub.js 處理候選款式，index.html 更新快取鍵。
 - Chromium 320、390、768、1440 四種寬度，6 個入口 × 3 語共 72 組，收藏、語系切換、載圖與寬度檢查通過。三款浮雕與圖片皆為 96／112／140 像素等寬高，圓角一致。總監複審通過，尚未用實體 iPhone 驗證。實際卡片與三語對照見 assets/records/hub-relief/。這次只改遊戲中心，遊戲程式維持 e9。發布結果依本次 GitHub Pages 紀錄。
+
+## 衛焰收藏圖定案 20261212weiyan7
+
+- 使用者確認「icon可以」。將上節的衛焰火焰、左下鳳凰字標及三款透明浮雕列入 03_endless_war/VISUAL_DIRECTION.md。assets/js/hub.js 預設改為 ew-weiyan，無須參數。原晨光圖可用 ewIcon=dawn 比較。入口 index.html 版號 20261212weiyan7。更新 assets/records/game_center_asset-index.md 與 game_center_asset-inventory.json。三語資產不重繪，遊戲主選單和輪播不動。
+- 已對無參數及五個候選網址，在 Chromium 四種寬度、繁中英日跑過 72 組檢查，沒有載圖、收藏切換或頁面溢出錯誤，無參數確認為衛焰圖。未經實體手機驗收。先獨立提交圖示定案，過場按鈕另送。

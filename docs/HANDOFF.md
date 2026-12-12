@@ -1,6 +1,6 @@
 # 專案交接入口
 
-《無盡之戰》收藏圖示新增衛焰特寫與小 Logo 試作，遊戲中心三款圖示加入透明浮雕。預覽 `?ewIcon=weiyan#games`，無參數保留晨光構圖。遊戲 20261212e9 含 13 張劇情插圖、過場控制與橫式對白修正。[交接與驗收](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#衛焰特寫與共用浮雕-20261212relief6)
+《無盡之戰》使用者已認可衛焰特寫、火焰與縮小的三語 Logo，遊戲中心無參數預設為衛焰，三款共用透明浮雕。舊圖請勿回填。[交接與驗收](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#衛焰收藏圖定案-20261212weiyan7)
 
 《無盡之戰》20261212e7 評測版沿用 e6 三人動作與合擊。新增雙方 Screen 光軌、衛焰沈霆四招、戰鬥鍵位與行走試音。獸魂與共鳴分開，朱厭不耗共鳴。請保留共用寶珠音效。[操作及光效驗證](handoffs/2026-12-12-endless-war-art-audit.md) · [配音與腳步](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
 
