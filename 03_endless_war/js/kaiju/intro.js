@@ -1,6 +1,39 @@
 // AR-049: the six city storyboard cells are separate, losslessly extracted stills.
 import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
+import { playMoveFilm, disposeMoveFilm } from './move-film.js';
+
+const ENCOUNTER_SOUND = 'sfx_duel_first_encounter';
+/** First encounter only. The supplied portrait MP4 is never cropped or re-encoded. */
+export async function firstEncounterIntro(game, bgm, canStart) {
+  if (game.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const video = document.createElement('video');
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.disablePictureInPicture = true;
+  video.dataset.moveId = 'first-encounter';
+  video.dataset.sound = ENCOUNTER_SOUND;
+  video.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
+  video.src = 'assets/runtime/video/kaiju/first-encounter.mp4?v=' + globalThis.EW.VERSION;
+  const { audio } = game;
+  let unDuck, warmup;
+  try {
+    const separate = await Promise.race([audio?.prepareFilmSound?.(ENCOUNTER_SOUND),
+      new Promise(resolve => { warmup = setTimeout(() => resolve(false), 1000); })]);
+    if (canStart && !canStart()) return true; // Calling entry rechecks and exits; no stale overlay.
+    return await playMoveFilm(video, game.root, {
+      label: t('story.skip'), intro:true, requireLandscape:false,
+      gate:document.getElementById('rotate'),
+      muted:!!audio?.muted, volume:audio?.settings?.sfxVolume ?? 0.9,
+      bindSound: separate ? audio.bindFilmSound.bind(audio) : undefined,
+      onPlaying() { unDuck = audio?.duckMusic?.(0.28); audio?.music(bgm); },
+    });
+  } finally {
+    clearTimeout(warmup);
+    unDuck?.();
+    disposeMoveFilm(video);
+  }
+}
 
 export function cityIntro(game) {
   const root = game.root;

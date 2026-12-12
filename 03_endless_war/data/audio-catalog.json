@@ -1837,6 +1837,25 @@
     "duelOnly": true
   },
   {
+    "id": "sfx_duel_first_encounter",
+    "category": "戰鬥",
+    "event": "首次巨靈變身影片原音",
+    "hook": "kaiju/intro first encounter playing",
+    "priority": 7,
+    "maxVoices": 1,
+    "tier": "ui",
+    "lufs": -25,
+    "truePeakMaxDb": -1,
+    "durSec": 16,
+    "loop": false,
+    "variants": 1,
+    "batch": "duel",
+    "source": "assets/runtime/video/kaiju/first-encounter.mp4",
+    "runtime": "assets/runtime/audio/sfx/first-encounter.m4a",
+    "status": "已交付",
+    "duelOnly": true
+  },
+  {
     "id": "sfx_duel_bifang_big",
     "category": "戰鬥",
     "event": "獨立巨獸招式影片原音",

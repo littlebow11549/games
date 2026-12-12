@@ -24,7 +24,7 @@ export function disposeMoveFilm(video) {
   video.load();
 }
 
-export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound }) {
+export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, requireLandscape = true, intro = false, onPlaying }) {
   if (signal?.aborted || video.error) return Promise.resolve(false);
   return new Promise(resolve => {
     const layer = document.createElement('div'), skip = document.createElement('button');
@@ -32,6 +32,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     layer.setAttribute('role', 'dialog');
     layer.setAttribute('aria-label', label);
     layer.style.cssText = 'position:absolute;inset:0;z-index:12;background:#050913;display:grid;place-items:center';
+    if (intro) layer.className = 'ew-encounter-film';
     skip.type = 'button'; skip.textContent = label;
     skip.className = 'ew-film-skip';
     const oldFocus = document.activeElement;
@@ -44,6 +45,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       document.removeEventListener('visibilitychange', sync);
       removeEventListener('resize', sync);
       signal?.removeEventListener('abort', abort);
+      observer?.disconnect();
       unbindSound?.();
       video.pause(); video.remove(); layer.remove();
       if (oldFocus?.isConnected) oldFocus.focus({ preventScroll: true });
@@ -52,11 +54,12 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     const abort = () => finish(true);
     const watchdog = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => finish(started), started ? 8000 : 1800);
+      timer = setTimeout(() => finish(intro ? false : started), started ? 8000 : intro ? 4500 : 1800);
     };
+    const allowedNow = () => (!requireLandscape || innerWidth >= innerHeight) && !document.hidden && !gate?.classList.contains('on');
     const sync = () => {
       if (settled) return;
-      const allowed = innerWidth >= innerHeight && !document.hidden;
+      const allowed = allowedNow();
       layer.hidden = !allowed;
       layer.style.display = allowed ? 'grid' : 'none';
       if (!allowed) {
@@ -66,15 +69,18 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       }
       watchdog();
       if (video.paused) video.play().catch(err => {
-        if (err.name !== 'AbortError' && !document.hidden && innerWidth >= innerHeight) finish(false);
+        if (err.name !== 'AbortError' && allowedNow()) finish(false);
       });
     };
     const events = [
-      ['playing', () => { started = true; watchdog(); }],
+      ['playing', () => { if (!started) onPlaying?.(); started = true; watchdog(); }],
+      ...(intro ? [['timeupdate', () => { if (started && allowedNow()) watchdog(); }]] : []),
       ['ended', () => finish(true)],
       ['error', () => finish(false)],
     ];
     for (const [name,fn] of events) video.addEventListener(name, fn);
+    const observer = gate && new MutationObserver(sync);
+    observer?.observe(gate, {attributes:true,attributeFilter:['class']});
     document.addEventListener('visibilitychange', sync);
     addEventListener('resize', sync);
     signal?.addEventListener('abort', abort, { once: true });

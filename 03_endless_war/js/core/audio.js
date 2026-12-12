@@ -139,18 +139,31 @@ export class GameAudio {
     const next = Math.min(1, Math.max(0, +v || 0));
     if (next > 0 || was > 0) this.settings.bgmLastVolume = next > 0 ? next : was;
     this.settings.bgmVolume = next;
-    if (this.bgmBus) this.bgmBus.gain.value = next;
+    this.syncMusicGain();
     if (next === 0) this.clearMusicDecks(); // keep wantMusic so re-enabling knows which scene to play
     else if (was === 0) this.applyMusic();
     this.onMusicVolume?.(next);
     this.notifyPlayback();
+  }
+  syncMusicGain() {
+    if (this.bgmBus) this.bgmBus.gain.value = (this.settings.bgmVolume ?? 0.8) * Math.min(1, ...(this.musicDucks?.values() ?? []));
+  }
+  duckMusic(level) {
+    const key = Symbol('scene duck'), ducks = this.musicDucks ??= new Map();
+    ducks.set(key, Math.max(0, Math.min(1, level)));
+    this.syncMusicGain();
+    return () => { if (ducks.delete(key)) this.syncMusicGain(); };
+  }
+  async prepareFilmSound(id) {
+    if (!this.canSound || !this.sfxBus) return false;
+    return Boolean((await this.ensure(this.sfx.get(id)))?.[0]);
   }
   setSfxVolume(v) { this.settings.sfxVolume = Math.min(1, Math.max(0, +v || 0)); if (this.sfxBus) this.sfxBus.gain.value = this.settings.sfxVolume; }
   applyMaster() {
     if (!this.ctx) return;
     const off = this.muted || this.hidden;
     this.master.gain.value = off ? 0 : 1;
-    this.sfxBus.gain.value = this.settings.sfxVolume ?? 0.9; this.bgmBus.gain.value = this.settings.bgmVolume ?? 0.8;
+    this.sfxBus.gain.value = this.settings.sfxVolume ?? 0.9; this.syncMusicGain();
     if (off) this.ctx.suspend?.()?.catch?.(() => {}); else this.ctx.resume?.()?.catch?.(() => {});
     for (const d of this.decks ?? []) if (d.busy) { if (off) d.el.pause?.(); else this.playDeck(d); }
   }

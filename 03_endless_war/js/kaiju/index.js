@@ -1,14 +1,22 @@
 // 巨獸決戰入口：正式 1-2 喚醒結算與既有 QA 入口共用。
 import { t } from '../core/i18n.js';
 import { playStory } from '../ui/story.js';
-import { cityIntro } from './intro.js';
+import { cityIntro, firstEncounterIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
 import { KaijuBattle } from './stage.js';
 
 let current = null;
+const launching = new WeakSet();
 
 /** game：Game 實例（取 audio、reduceMotion、kaijuOn 旗標）。n：1～6 場次。 */
 export async function startKaiju(game, n = 1, opts = {}) {
+  if (launching.has(game)) return null;
+  launching.add(game);
+  try { return await launchKaiju(game, n, opts); }
+  finally { launching.delete(game); }
+}
+
+async function launchKaiju(game, n, opts) {
   current?.stop();
   const response = await fetch(`data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`);
   if (!response.ok) throw new Error('Kaiju data unavailable');
@@ -24,7 +32,10 @@ export async function startKaiju(game, n = 1, opts = {}) {
   if (n === 1 && opts.intro) {
     const was = game.storyOn;
     game.storyOn = true;
-    try { await cityIntro(game); } finally { game.storyOn = was; }
+    try {
+      const played = await firstEncounterIntro(game, data.kaiju[0].bgm, opts.canStart);
+      if (!played && (!opts.canStart || opts.canStart())) await cityIntro(game);
+    } finally { game.storyOn = was; }
     if (opts.canStart && !opts.canStart()) return null;
   }
   const started = battle => {

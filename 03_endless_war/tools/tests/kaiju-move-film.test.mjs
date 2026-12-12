@@ -59,3 +59,15 @@ test('requested zero SFX mutes even if an iPhone ignores volume writes',async()=
  assert.equal(v.muted,true);
  v.dispatchEvent(new Event('ended')); assert.equal(await out,true);
 });
+
+test('first encounter allows portrait, calls cue once, and clears on skip', async()=>{
+ const v=prepareMoveFilm(), root=new Element('main'); let cue=0;
+ innerWidth=390; innerHeight=844;
+ try {
+  const done=playMoveFilm(v,root,{label:'skip',volume:0.8,intro:true,requireLandscape:false,onPlaying(){cue++}});
+  assert.equal(v.paused,false);assert.equal(cue,1); assert.equal(root.children[0].className,'ew-encounter-film');
+  v.dispatchEvent(new Event('playing'));assert.equal(cue,1);
+  root.children[0].children[1].onclick();
+  assert.equal(await done,true); assert.equal(root.children.length,0);
+ } finally { innerWidth=844;innerHeight=390; }
+});
