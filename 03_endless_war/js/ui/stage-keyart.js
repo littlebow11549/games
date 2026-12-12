@@ -13,7 +13,7 @@ export function mountKeyart(menu, { version, reduce = () => false }) {
   const show = (id, dir = 0) => {
     const src = urlOf(id); if (src === curSrc && cur) { if (dir) cur.animate?.([{ transform: `translateX(${dir * -14}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); return; }
     const my = ++seq; curSrc = src;
-    const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.className = 'ka'; img.src = src;
+    const img = document.createElement('img'); img.alt = ''; img.draggable = false; img.className = 'ka'; img.dataset.stage = id; img.src = src;
     const ready = img.decode ? img.decode() : new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
     ready.then(() => {
       if (my !== seq) return;
