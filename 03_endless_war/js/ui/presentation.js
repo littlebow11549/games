@@ -2,6 +2,7 @@
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；評測擬聲字依屬性與語系呈現。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { t, hasKey } from '../core/i18n.js';
 import { mountUltimate, presentUltimate, warmTitle } from './ultimate.js';
+import { letterArt, placeLetter } from './impact-letter.js';
 import { createStrike } from './strike.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
@@ -118,15 +119,29 @@ export class Presentation {
   warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
-  onomatopoeia(id, sx, sy, priority = 'normal') {
+  onomatopoeia(id, sx, sy, priority = 'normal', art = null) {
     const def = this.onoSet[id]; if (!def) return false;
+    const label = this.root.classList?.contains('ew-polish') && hasKey(def.key) ? t(def.key) : def.zh;
+    const vector = art && label === def.zh ? letterArt(id,art.hero) : null;
+    const spot = vector && placeLetter(this.root,sx,sy,art.avoid);
+    if (vector && !spot) { this.audio?.playOno(id); return false; }
     const r = this.ono.push(this.clock, { id, priority });
     if (!r.accepted) return false;
     const y = Math.min(0.72, Math.max(0.18, sy - 0.08));
     if (r.replaced) this.onoLayer.querySelector(`[data-ono-t="${r.replaced.t}"]`)?.remove();
     const el = document.createElement('span');
-    el.className = 'ono'; el.textContent = this.root.classList?.contains('ew-polish') && hasKey(def.key) ? t(def.key) : def.zh; el.dataset.assetId = id; el.dataset.onoT = String(this.clock);
-    el.style.left = `${Math.min(0.9, Math.max(0.1, sx)) * 100}%`; el.style.top = `${y * 100}%`;
+    el.className = 'ono'; el.dataset.assetId = id; el.dataset.onoT = String(this.clock);
+    if (vector) {
+      el.classList.add('impact-letter');
+      el.setAttribute('role','img'); el.setAttribute('aria-label',label);
+      el.innerHTML = vector; // Fixed path data only, never localized text.
+      el.style.width = `${spot.size}px`;
+      el.style.left = `${spot.x}px`; el.style.top = `${spot.y}px`;
+      if (this.reduce()) el.style.animation = 'none';
+    } else {
+      el.textContent = label;
+      el.style.left = `${Math.min(0.9, Math.max(0.1, sx)) * 100}%`; el.style.top = `${y * 100}%`;
+    }
     this.onoLayer.appendChild(el);
     this.stats.onoShown++; this.audio?.playOno(id);
     setTimeout(() => el.remove(), this.ono.life * 1000);

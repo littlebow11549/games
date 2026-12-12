@@ -83,3 +83,30 @@ test('近戰空揮也有光刃，停擊只推進拖尾，減少動態不建立�
   fx.advanceTrails(.4,true);
   assert.deepEqual(fx.items,[disc]);
 });
+
+import { letterArt, letterSpot } from '../../js/ui/impact-letter.js';
+
+test('九款戰鬥擬聲字皆有專用筆形，暴擊依出招者換色',()=>{
+  const defs = readJson('data/combat/presentation.json').onomatopoeiaSet;
+  const strokes = new Set();
+  for(const {id} of defs) {
+    const svg=letterArt(id);
+    assert.match(svg,/<linearGradient /);
+    assert.doesNotMatch(svg,/NaN|undefined|<text/);
+    strokes.add(svg.match(/<path id="[^"]+" d="([^"]+)"/)[1]);
+  }
+  assert.equal(strokes.size,9);
+  assert.equal(letterArt('ono_unknown'),'');
+  assert.match(letterArt('ono_pa','shenting'),/#b326ff/);
+  assert.match(letterArt('ono_pa','weiyan'),/#ff2015/);
+});
+
+test('橫直向擬聲字避開血條和邊界，沒有餘位時略過',()=>{
+  for (const [w,h] of [[390,844],[844,390],[320,568],[568,320]]) {
+    const right={top:0,left:w/2,right:w,bottom:h};
+    const slot=letterSpot(w,h,.5,.52,[right]);
+    assert.ok(slot.x>slot.size/2 && slot.x+slot.size/2<=w/2);
+    assert.ok(slot.y>slot.size*.4 && slot.y+slot.size*.4<h);
+    assert.equal(letterSpot(w,h,.5,.52,[{...right,left:0}]),null);
+  }
+});

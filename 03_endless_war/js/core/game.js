@@ -185,7 +185,28 @@ export class Game {
   toScreen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.camera); return { sx: v.x * 0.5 + 0.5, sy: -v.y * 0.5 + 0.5 }; }
   /** 命中火花（貼圖 fx_manga_hit_spark）：受 presentation.json global.hitSpark 的上限約束。 */
   spark(target, priority = 'normal', hero = null) { if (!target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) * 0.6, target.z); this.pres.hitSpark(p.sx, p.sy, priority, hero); }
-  ono(id, target, priority) { if (!id || !target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z); this.pres.onomatopoeia(id, p.sx, p.sy, priority); }
+  ono(id, target, priority, source) {
+    if (!id || !target) return;
+    const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z);
+    let art;
+    if (this.cityReview) {
+      const avoid = [];
+      for (const actor of [this.party.active, this.stage?.boss]) {
+        if (!actor || actor.dead) continue;
+        const {sx,sy} = this.toScreen(actor.x,1,actor.z);
+        const r = actor === this.party.active ? 32 : 54;
+        avoid.push({left:sx*innerWidth-r,right:sx*innerWidth+r,top:sy*innerHeight-r,bottom:sy*innerHeight+r});
+      }
+      for (const tel of this.fx.tels) {
+        if (tel.dead) continue;
+        const bounds = new THREE.Box3().setFromObject(tel.base);
+        const lo = this.toScreen(bounds.min.x,0,bounds.min.z), hi = this.toScreen(bounds.max.x,0,bounds.max.z);
+        avoid.push({left:lo.sx*innerWidth,right:hi.sx*innerWidth,top:lo.sy*innerHeight,bottom:hi.sy*innerHeight});
+      }
+      art = { hero:source?.id ?? (target === this.party.active ? target.id : undefined), avoid };
+    }
+    this.pres.onomatopoeia(id, p.sx, p.sy, priority, art);
+  }
 
   // ---------- 主迴圈 ----------
   start() { if (this.running) return; this.running = true; requestAnimationFrame((t) => this.frame(t)); }

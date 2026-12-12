@@ -1004,3 +1004,16 @@ body:has(#kj) #cutin.on { z-index:9010; }
   transform:translate(-50%,-50%); background:none; animation:none; pointer-events:none;
 }
 .spark.contact:is(.heavy,.crit) { width:clamp(211px,72vmin,360px); }
+
+#ono-layer .ono.impact-letter {
+  padding:0; line-height:0; text-shadow:none; -webkit-text-stroke:0;
+  transform:translate(-50%,-50%); animation:letter-strike .6s ease-out both;
+}
+#ono-layer .impact-letter::before { display:none; }
+.impact-letter svg { display:block; width:100%; height:auto; overflow:visible; }
+@keyframes letter-strike {
+  0% { transform:translate(-47%,-46%) scale(.78); }
+  13% { transform:translate(-50%,-50%) scale(1.08); }
+  30%,68% { transform:translate(-50%,-50%); opacity:1; }
+  100% { transform:translate(-49%,-57%); opacity:0; }
+}

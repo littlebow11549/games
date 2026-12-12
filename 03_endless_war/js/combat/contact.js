@@ -23,7 +23,7 @@ export class Contact {
       // Keep the existing impact panel, without a second audio transient on top of the sample.
       g.pres.impact({ intensity:.58, ...frame, hitstop:Math.max(frame?.hitstop ?? 0, rank === 2 ? .112 : .096), silent:true, local:true });
       const ono = rank === 2 ? crit.onomatopoeia : options.onomatopoeia;
-      if (ono) g.ono(ono, target, priority);
+      if (ono) g.ono(ono, target, priority, hero);
     } else {
       g.addHitstop(Math.max(options.stop ?? 0, options.skill ? .032 : .048));
     }
