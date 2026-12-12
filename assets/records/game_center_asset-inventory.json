@@ -80,5 +80,21 @@
     ],
     "sha256": "906c7bd1763d170b925e0ff2a604fe9712601c905b4f9f42cb9c003d8b62a9f2",
     "bytes": 197176
+  },
+  {
+    "path": "assets/source/pic/icons/game_center_branding12_endless_war_weiyan.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "e2cc1e1eecbada90670b290926c23473466b40d742550a666a73bbcf6e8d5eab",
+    "bytes": 2130501
+  },
+  {
+    "path": "assets/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp",
+    "status": "預覽載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "6b0dffcbf8682d6f54e32df1ee9a9160563921eea24912a25a1327aa7a87a06a",
+    "bytes": 241614
   }
 ]

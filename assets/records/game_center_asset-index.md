@@ -51,3 +51,5 @@
 | [game_center_branding10_endless_war_wave_420.webp](../runtime/pic/game_center_branding10_endless_war_wave_420.webp) | 221,298 B |
 | [game_center_branding11_endless_war_energy.png](../source/pic/icons/game_center_branding11_endless_war_energy.png) | 1,937,693 B |
 | [game_center_branding11_endless_war_energy_420.webp](../runtime/pic/game_center_branding11_endless_war_energy_420.webp) | 197,176 B |
+| [game_center_branding12_endless_war_weiyan.png](../source/pic/icons/game_center_branding12_endless_war_weiyan.png) | 2,130,501 B |
+| [game_center_branding12_endless_war_weiyan_420.webp](../runtime/pic/game_center_branding12_endless_war_weiyan_420.webp) | 241,614 B |

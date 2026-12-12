@@ -166,14 +166,16 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 /* Reuse the game's full-body pug sprite, showing its first idle pose. */
 .memory-banner-pug{position:absolute;right:12%;bottom:0;width:320px;height:320px;background:url('../../01_memory_crash/assets/runtime/pic/batch3/memory_crash_charactor01_太空巴哥_idle_full.webp') 0 0/400% 200% no-repeat;pointer-events:none;filter:drop-shadow(0 8px 16px #00152780)}
 .featured-carousel .banner-content{z-index:1}
-.game-icon{width:140px;height:140px}
+.game-cover{--icon-size:140px;--icon-radius:22px}
+.game-cover .game-icon,.game-cover::after{width:var(--icon-size);height:var(--icon-size);border-radius:var(--icon-radius)}
 @media(max-width:760px){
  .memory-banner-pug{width:235px;height:235px;right:-16px;bottom:8px}
- .game-icon{width:112px;height:112px;max-width:78%;object-fit:contain}
+ .game-cover{--icon-size:112px;--icon-radius:21px}
+ .game-cover .game-icon,.game-cover::after{max-width:78%}
 }
 @media(max-width:360px){
  .memory-banner-pug{width:210px;height:210px;right:-22px;bottom:18px}
- .game-icon{width:96px;height:96px}
+ .game-cover{--icon-size:96px}
 }
 .game-cover{min-height:164px}
 @media(max-width:760px){.game-cover{min-height:136px}}
@@ -272,4 +274,30 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 .game-card[data-game-id="endless-war"] .game-icon.ew-energy {
  --ew-landscape:url('../runtime/pic/game_center_branding11_endless_war_energy_420.webp');
  object-position:50% 12%;
+}
+
+/* Keep the title below Wei Yan’s smile, opposite the orange headphone. */
+.game-card[data-game-id="endless-war"] .game-icon.ew-weiyan {
+ --ew-landscape:url('../runtime/pic/game_center_branding12_endless_war_weiyan_420.webp');
+ box-sizing:border-box;
+ padding:calc(var(--icon-size) * .57) 0 calc(var(--icon-size) * .02);
+ object-position:12% 100%;
+ background:radial-gradient(ellipse 45% 29% at 30% 82%,#100517ef,transparent),
+   #341325 var(--ew-landscape) center/cover no-repeat;
+ border-color:#ffac4ca1;
+ box-shadow:0 0 0 2px #180914,0 5px 17px #0306129c,0 0 23px #fa592635;
+}
+
+/* Clear, gently rounded edges. No extra texture downloads or pointer targets. */
+.game-cover::after {
+ content:""; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+ pointer-events:none; box-sizing:border-box;
+ background:
+   radial-gradient(ellipse 85% 33% at 28% -10%,#ffffff40,transparent 90%),
+   linear-gradient(133deg,#eafcff20,transparent 33%,transparent 71%,#bce4ff0a);
+ box-shadow:
+   inset 0 1px 1px #fff9,inset 1px 0 1px #fff5,
+   inset 0 3px 4px #fff2,inset -1px -2px 1px #00081e66,
+   inset 0 -5px 6px #03081a55,inset 0 -1px 0 #fff6,
+   0 2px 0 #243042,0 4px 0 #060b15,0 7px 9px #02040a70;
 }

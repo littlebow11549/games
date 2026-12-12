@@ -176,3 +176,10 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 - 遊戲 `03_endless_war/?quickpass=1&show=prologue` 進 1-2 的 29 句，show=city 直接到巨獸戰。逐句指定 data/story/city-review.zh-Hant.json，保留既有 22 段、91 句台詞、原 24 幕分流和揭曉順序。1-2 第一、二、六、九句依次為閥門、白芷側耳、衛焰敲管與爐塔、疏散卡。後續加入黃帽、舊網與空船、碎窗與接住白芷、回收單、光幕、車站重聚、嚴烈護靈。五組母圖存於 assets/source/pic/cinematics/，13 張原尺寸切片存於 assets/runtime/cg/，無損 WebP 加總 10,387,738 bytes，依劇情當前及下一個鏡頭載入。逐張解碼無差異，規格與雜湊見 assets/records/story-inserts-e9.json。以上路徑相對 03_endless_war。既有劇情 CG 和新插圖搭配，同一場景沿用同地點素材，並非逐句全部新畫。
 - js/ui/story.js、js/kaiju/intro.js、css/cinematic-ui.css、css/game.css 共用右上操作區，播放鍵由 44 方形縮至 32，實際熱區 44，緊鄰跳過左側。戰中插圖與文字左右分列，隱藏舊戰鬥對白，避免黃帽與空船被裁掉。沒有開放新的正式章節。
 - 自檢：Chromium 320、390、768、1440 寬度 × 三語 × 五個入口共 60 組，圖示呈現 96、112、140、140 px，收藏可切換。手機 320、390、430 寬測上排觸控與排列，390 寬實按播放、暫停、地圖和 1-2 的 29 句，另用劇情播放器逐句驗證 69 句直式及巨獸戰容器內 22 句橫式。17 張流程截圖，總監複審通過，追加能量中心版已完成實際卡片複審，總監推薦能量中心，待使用者核定。241 項單元測試通過，含本次新增的插敘配圖測試。未以實體 iPhone 驗收，未逐關實打通關。此紀錄隨提交發布，Pages 成功狀態以該提交的部署紀錄為準。
+
+## 衛焰特寫與共用浮雕 20261212relief6
+
+- 新指示為主角大臉、背後火焰、Logo 縮小。用 `?ewIcon=weiyan#games` 看衛焰，舊 `clean` 連結跟隨最新試作。能量中心仍可用 `?ewIcon=energy#games` 比較。無參數維持晨光圖，衛焰構圖尚待使用者選定。勿替換輪播或主選單。上次提交 d72455e5 的 Pages 版號、能量中心 WebP、敲管圖與評測台詞檔已線上比對。
+- 衛焰沿用原定造型，視線與笑容優先，鳳凰和三語標題縮到圖寬約一半，左下對應右下橘色耳機。原生 1254×1254 PNG 在 assets/source/pic/icons/game_center_branding12_endless_war_weiyan.png，三語共用 assets/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp（241,614 bytes）。WebP 解碼比對 420×420 目標像素相同，雜湊在 assets/records/game_center_asset-inventory.json。
+- 記憶水晶、勇氣超人、無盡之戰收藏圖示都套用透明浮雕，含預設入口。assets/css/hub.css 用共用尺寸與半徑定位半透明亮邊和底緣陰影，不增加圖層檔案請求、不接收觸控。assets/js/hub.js 處理候選款式，index.html 更新快取鍵。
+- Chromium 320、390、768、1440 四種寬度，6 個入口 × 3 語共 72 組，收藏、語系切換、載圖與寬度檢查通過。三款浮雕與圖片皆為 96／112／140 像素等寬高，圓角一致。總監複審通過，尚未用實體 iPhone 驗證。實際卡片與三語對照見 assets/records/hub-relief/。這次只改遊戲中心，遊戲程式維持 e9。發布結果依本次 GitHub Pages 紀錄。
