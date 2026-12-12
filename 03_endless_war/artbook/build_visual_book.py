@@ -3,8 +3,7 @@
 From a checkout, run python 03_endless_war/artbook/build_visual_book.py.
 visual-book.json contains the reading order, captions, source paths and canonical references.
 The adjacent character-profiles.json contains the full text of the searchable character chapter.
-To extend the reserved level chapter, add its images to "assets" and replace or follow the "reserved" page
-with one or more "landscape", "portrait" or "plate" entries with section "levels".
+Chapter openers use named anchors in the reading order for internal links.
 The contents, bookmarks, page numbers, chapter ranges and links are generated from that sequence.
 Set --fonts to a directory containing NotoSansCJK-Regular.ttc and NotoSansCJK-Bold.ttc (Traditional Chinese at index 3).
 """
@@ -76,6 +75,8 @@ def expand_spirit_chapter(manifest, record_path, repository):
             manifest["assets"][key] = {"file": str(asset.relative_to(repository))}
             chapter.append({"kind": "spirit_profile", "section": section, "group": group,
                             "title": e["name"], "asset": key, "record": e})
+    if "anchor" in manifest["pages"][marker]:
+        chapter[0]["anchor"] = manifest["pages"][marker]["anchor"]
     manifest["pages"][marker:marker + 1] = chapter
 
 
@@ -95,12 +96,13 @@ class Book:
         self.profile_pages = {p["subject"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "profile"}
         self.spirit_pages = {p["record"]["id"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "spirit_profile"}
         self.spirit_indices = {p["group"]: i for i, p in enumerate(m["pages"]) if p["kind"] == "spirit_index"}
+        self.anchors = {p["anchor"]: i for i, p in enumerate(m["pages"]) if "anchor" in p}
         self.links = []
         self.bookmarks = []
         self.assets_used = set()
         text = (
             json.dumps(m, ensure_ascii=False)
-            + "原典造型搭檔能力待機與同步動作返回分組總覽點選精靈閱讀個別設定配對未定繁體中文主標三語標誌完整人物設定身分性格動機與衝突人物關係故事轉折外觀辨識山海異獸精靈演出提示返回造型三視圖詳讀人物設定圖版第頁無盡之戰遊戲視覺設定冊閱讀目錄返回章節世界山海核破曉小隊戰鬥辨識色近未來設計選單畫面區域概念研究視覺研究造型神祇、人間武裝與神話隨行小精靈血脈角色設定本冊出版封面後續增補前往區域與材質篇日後待補人獸神從末世甦醒的山海神話　／・—–．0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+            + "人物與劇情靈相與戰鬥戰區與巨獸原聲帶與隱藏章第章遠景中景近景原典造型搭檔能力待機與同步動作返回分組總覽點選精靈閱讀個別設定配對未定繁體中文主標三語標誌完整人物設定身分性格動機與衝突人物關係故事轉折外觀辨識山海異獸精靈演出提示返回造型三視圖詳讀人物設定圖版第頁無盡之戰遊戲視覺設定冊閱讀目錄返回章節世界山海核破曉小隊戰鬥辨識色近未來設計選單畫面區域概念研究視覺研究造型神祇、人間武裝與神話隨行小精靈血脈角色設定本冊出版封面後續增補前往區域與材質篇日後待補人獸神從末世甦醒的山海神話　／・—–．0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
         )
         self.font_data = {
             k: cjk_font(fonts / f"NotoSansCJK-{suffix}.ttc", text)
@@ -299,7 +301,7 @@ class Book:
         self.line(55, 581, 205, 581, ORANGE, 3)
         self.paragraph(
             (55, 611, 553, 691),
-            "角色與靈體　／　遊戲畫面\n區域與材質　／　巨獸與神祇",
+            "人物與劇情　／　靈相與戰鬥\n戰區與巨獸　／　原聲帶與隱藏章",
             19,
             34,
             LIGHT,
@@ -319,28 +321,71 @@ class Book:
             align="right",
         )
         self.line(48, 100, PAGE_WIDTH - 48, 100, "#839693")
-        # Every chapter row is a wide click target; the preview panel repeats the urban concept.
-        self.artwork("scene01", (705, 124, PAGE_WIDTH - 48, 700), True)
-        row_height = min(81, int(576 / len(self.sections)))
-        for n, (key, sec) in enumerate(self.sections.items()):
-            y = 126 + n * row_height
-            indices = self.ranges[key]
-            start, end = indices[0] + 1, indices[-1] + 1
-            self.draw_text(48, y + 20, f"{n + 1:02}", 16, MUTED)
-            self.draw_text(98, y + 22, sec["title"], 24, BODY, "B")
-            self.draw_text(98, y + 49, sec.get("summary", ""), 15, MUTED)
-            self.draw_text(
-                666,
-                y + 24,
-                str(start) if start == end else f"{start}–{end}",
-                17,
-                BODY,
-                "R",
-                "right",
-            )
-            self.line(48, y + row_height - 3, 666, y + row_height - 3, "#B9C4BD", 0.7)
-            self.addlink((41, y - 2, 677, y + row_height - 3), indices[0])
+        # Read down each column. Each row opens the chapter's illustrated index.
+        rows = (len(self.sections) + 1) // 2
+        for n, (key, section) in enumerate(self.sections.items()):
+            col, row = divmod(n, rows)
+            x, y = 48 + col * 506, 127 + row * 111
+            first, last = self.ranges[key][0] + 1, self.ranges[key][-1] + 1
+            self.draw_text(x, y + 23, f"{n + 1:02}", 17, "#216F73", "B")
+            self.draw_text(x + 42, y + 25, section["title"], 25, BODY, "B")
+            self.draw_text(x + 468, y + 25, f"{first}–{last}", 16, MUTED, align="right")
+            self.draw_text(x + 42, y + 62, section["summary"], 16, MUTED)
+            self.line(x, y + 89, x + 470, y + 89, "#B9C4BD")
+            self.addlink((x, y - 2, x + 470, y + 90), first - 1)
         self.footer()
+
+    def chapter(self, p):
+        section = self.sections[p["section"]]
+        number = list(self.sections).index(p["section"]) + 1
+        self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)
+        self.fill_rect((490, 30, 1040, 700), NAVY)
+        crop = p["section"] not in {"people", "cast", "spirits"}
+        self.artwork(p["asset"], (490, 30, 1040, 700), fill=crop)
+        self.draw_text(47, 97, f"第 {number:02} 章", 19, TEAL)
+        self.paragraph((44, 127, 478, 240), p["title"], 41, 53, WHITE, "B")
+        self.paragraph((47, 254, 461, 325), section["summary"], 20, 30, LIGHT)
+        for i, link in enumerate(p["links"]):
+            target = self.anchors[link["target"]]
+            if target not in self.ranges[p["section"]]:
+                raise ValueError(f"Chapter link crosses a section: {link}")
+            y = 378 + i * 71
+            self.line(47, y - 18, 455, y - 18, "#41595F")
+            self.draw_text(48, y + 12, link["label"], 19, WHITE)
+            self.draw_text(455, y + 12, str(target + 1), 17, TEAL, "B", "right")
+            self.addlink((45, y - 17, 458, y + 33), target)
+        self.footer(True)
+
+    def gallery_image(self, file, box, background, cell=None, scale=1.8):
+        rect = fitz.Rect(box)
+        self.fill_rect(rect, background)
+        with Image.open(self.repository / file) as original:
+            image = original.convert("RGBA")
+            if cell is not None:
+                columns, index = cell
+                size = image.width // columns
+                x, y = (index % columns) * size, (index // columns) * size
+                if size * columns != image.width or y + size > image.height:
+                    raise ValueError(f"Invalid atlas cell {cell} in {file}")
+                image = image.crop((x, y, x + size, y + size))
+            image.thumbnail((round(rect.width * scale), round(rect.height * scale)), Image.Resampling.LANCZOS)
+            tile = Image.new("RGB", image.size, background)
+            tile.paste(image, mask=image.getchannel("A"))
+            encoded = BytesIO()
+            tile.save(encoded, "JPEG", quality=84 if scale < 1.5 else 87, optimize=True)
+            self.page.insert_image(contain(tile.size, rect), stream=encoded.getvalue())
+
+    def arena(self, p):
+        self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), DARK)
+        self.draw_text(41, 52, p["series"], 17, TEAL)
+        self.draw_text(40, 121, p["title"], 43, WHITE, "B")
+        self.gallery_image(p["hero"], (40, 175, 744, 571), NAVY, scale=1.4)
+        for i, (file, label) in enumerate(zip(p["layers"], ["遠景", "中景", "近景"], strict=True)):
+            y = 174 + i * 139
+            self.draw_text(770, y + 12, label, 16, TEAL, "B")
+            self.gallery_image(file, (770, y + 23, 1040, y + 100), "#314451")
+        self.paragraph((41, 615, 1020, 710), p["intro"], 20, 29, WHITE)
+        self.footer(True, p["series"])
 
     def world(self, p):
         self.fill_rect((0, 0, PAGE_WIDTH, PAGE_HEIGHT), IVORY)
@@ -578,15 +623,7 @@ class Book:
             y = 149 + (index // columns) * (height + gap)
             rect = fitz.Rect(x, y, x + width, y + height - 28)
             bg = item.get("background", p.get("background", NAVY))
-            self.fill_rect(rect, bg)
-            with Image.open(self.repository / item["file"]) as original:
-                image = original.convert("RGBA")
-                image.thumbnail((round(width * 1.8), round(rect.height * 1.8)), Image.Resampling.LANCZOS)
-                tile = Image.new("RGB", image.size, bg)
-                tile.paste(image, mask=image.getchannel("A"))
-                data = BytesIO()
-                tile.save(data, "JPEG", quality=87, optimize=True)
-                self.page.insert_image(contain(tile.size, rect), stream=data.getvalue())
+            self.gallery_image(item["file"], rect, bg, item.get("cell"), p.get("image_scale", 1.8))
             label = item["label"]
             size = min(15, (width - 4) / self.width(label, 1, "B"))
             self.draw_text(x + 2, rect.y1 + 20, label, size, BODY, "B")
@@ -617,8 +654,13 @@ class Book:
                 sec = p["section"]
                 if self.ranges[sec][0] == i - 1:
                     self.bookmarks.append([1, self.section_title, i])
-                if p["kind"] != "reserved":
-                    self.bookmarks.append([2, p["title"], i])
+                if p["kind"] not in {"reserved", "chapter"}:
+                    label = p["title"]
+                    if p["kind"] == "profile":
+                        label += "｜人物檔案"
+                    elif p["kind"] == "plate" and p["asset"] in self.profile_pages:
+                        label += "｜造型設定"
+                    self.bookmarks.append([2, label, i])
             else:
                 self.bookmarks.append([1, p["title"], i])
         expected = set(self.manifest["assets"])
@@ -678,8 +720,8 @@ def main():
     records = json.loads((a.manifest.parent / m["character_profiles"]).read_text(encoding="utf-8"))
     m["profiles"] = {record["id"]: record for record in records}
     expected = [p["subject"] for p in m["pages"] if p["kind"] == "profile"]
-    if list(m["profiles"]) != expected or len(records) != len(expected):
-        raise ValueError("Character profile IDs must match the subjects in the reading order.")
+    if set(m["profiles"]) != set(expected) or len(records) != len(expected):
+        raise ValueError("Every character profile must appear once in the reading order.")
     overrides = json.loads(a.overrides.read_text()) if a.overrides else {}
     bk = Book(m, a.repo, a.fonts, overrides)
     bk.render(a.out)

@@ -45,9 +45,25 @@ export function playBeat(g, timings, after = () => {}) {
   });
 }
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
+// AR-042 試看只借用已發行的台詞，不建立章節入口。
+const AR042_PORTRAITS = {
+  'story.cg02.l1': 'sijing_smile',
+  'story.cg06.l1': 'cast02_sad',
+  'story.cg13.l1': 'shipo_neutral',
+  'story.cg13.l3': 'shipo_sad',
+  'story.cg14.l1': 'yanlie_angry',
+  'story.cg14.l2': 'yanlie_sad',
+  'story.cg14.l3': 'yanlie_neutral',
+  'story.cg15.l2': 'baichong_neutral',
+  'story.cg18.l1': 'baichong_sad',
+};
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
-const url = (id) => `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+const url = (id, artReview) => {
+  const extra = reviewImages.has(id);
+  const file = extra && id === 'cg22' && artReview ? 'cg22_v2' : id;
+  return `assets/${extra ? 'review/chapters' : 'runtime/cg'}/${file}.webp?v=${V()}`;
+};
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const payload = await fetchJson('data/story/review.zh-Hant.json');
@@ -83,7 +99,9 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
-    const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
+    const query = new URLSearchParams(location.search);
+    const review = ids.every((id) => WAIST_UP_CGS.has(id)) || query.get('storyUI') === 'review';
+    const portraitReview = query.get('dev') === 'all' && query.get('quickpass') !== '1' && query.get('artReview') === 'ar042';
     el.classList.toggle('dialog-review', review);
     const previousFocus = document.activeElement;
     el.tabIndex = -1;
@@ -96,8 +114,12 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
     p.id = 'story-current-line';
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
-    const portraitSource = (line) => line?.speaker === 'sijing' ? 'portrait_sijing_story'
-      : line?.portrait || (AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    const portraitSource = (line) => {
+      const expression = portraitReview && AR042_PORTRAITS[line?.key];
+      if (expression) return `ar042/portrait_${expression}`;
+      if (line?.speaker === 'sijing') return 'portrait_sijing_story';
+      return line?.portrait || (AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    };
     const portraitFor = (source) => {
       if (!portraitCache.has(source)) {
         const node = new Image();
@@ -115,7 +137,7 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
       if (!sceneCache.has(id)) {
         const node = new Image();
         node.className = 'st-img'; node.alt = ''; node.draggable = false;
-        node.src = url(id);
+        node.src = url(id, portraitReview);
         sceneCache.set(id, node.decode().then(() => node, () => null));
       }
       return sceneCache.get(id);
@@ -142,7 +164,7 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
             if (!node || done || i !== lineIndex) return;
             img.after(node); bust = node; visibleSource = source;
             el.classList.add('st-speaking');
-            el.classList.toggle('st-dean', l.speaker === 'sijing');
+            el.classList.toggle('st-dean', source === 'portrait_sijing_story');
           });
         }
         const upcoming = portraitSource(lines[i + 1]);

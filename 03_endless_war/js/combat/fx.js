@@ -1,6 +1,7 @@
 // 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
 // AR-051 E 的地面貼花可從戰鬥審稿入口檢查。
 import * as THREE from 'three';
+import { ElementArt } from './element-art.js';
 import { GroundArt } from './ground-art.js';
 import { EnemyArt } from './enemy-art.js';
 import { COLORS, TELE } from '../core/config.js';
@@ -24,9 +25,10 @@ function shapeGeometry(s) {
 }
 
 export class Fx {
-  constructor(scene, layer, camera, reviewEnemyArt = false, reviewGroundArt = false) {
+  constructor(scene, layer, camera, reviewEnemyArt = false, reviewGroundArt = false, elementReview = false) {
     this.scene = scene; this.layer = layer; this.camera = camera;
     this.items = []; this.tels = []; this.art = null;
+    this.elementArt = elementReview ? new ElementArt(scene, () => this.reduce()) : null;
     this.groundArt = reviewGroundArt ? new GroundArt(scene, () => this.reduce()) : null;
     this.enemyArt = reviewEnemyArt ? new EnemyArt(scene, () => this.reduce()) : null;
     // 減少動態：預警不脈動，只保留接近發動時的不透明度爬升。由 game 指定；未指定時看系統偏好與 ?reduce=1。
@@ -35,6 +37,7 @@ export class Fx {
 
   /** 戰鬥開始時載入預警貼圖（首屏不載）。檔名帶版本字串，同名換檔後會重抓。 */
   warm() {
+    this.elementArt?.warm();
     this.numberArt?.warm();
     this.groundArt?.warm();
     this.enemyArt?.warm();
@@ -96,7 +99,8 @@ export class Fx {
     this.scene.add(m);
     this.items.push({ m, age: 0, life, r, kind: 'flash' });
   }
-  bolt(a, b, color = 0xc9c7ff, life = 0.18) {
+  bolt(a, b, color = 0xc9c7ff, life = 0.18, heroBolt = false) {
+    if (heroBolt && this.elementArt?.bolt(a, b, color === 0xffffff, life)) return;
     if (this.items.length > 60) return;
     const pts = [new THREE.Vector3(a.x, 1.0, a.z), new THREE.Vector3((a.x + b.x) / 2 + (Math.random() - 0.5), 1.4, (a.z + b.z) / 2 + (Math.random() - 0.5)), new THREE.Vector3(b.x, 1.0, b.z)];
     const m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true }));
@@ -124,6 +128,7 @@ export class Fx {
   update(dt, activeHero) {
     const gained = this.numberArt?.takeHealing(dt, activeHero);
     if (gained) this.number(activeHero.x, 2.4, activeHero.z, String(gained), 'dmg-heal');
+    this.elementArt?.update(dt);
     this.groundArt?.update(dt);
     this.enemyArt?.update(dt);
     for (const t of this.tels) { t.age += dt; this._place(t); if (t.age > t.dur + 0.6) t.dead = true; }
@@ -146,6 +151,7 @@ export class Fx {
       this.numberArt.healing = null;
       this.layer?.querySelectorAll('.dmg').forEach(el => el.remove());
     }
+    this.elementArt?.clear();
     this.groundArt?.clear();
     this.enemyArt?.clear();
     for (const t of this.tels) t.dead = true;

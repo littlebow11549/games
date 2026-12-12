@@ -11,7 +11,7 @@
 > ✅ **恢復製作（2026-12-10）**：使用者已認可 AR-044 第二輪總覽圖（清單見 VISUAL_DIRECTION.md 已定案）。照少年漫畫畫法製作。尚未定案的部分：衛焰 sheet01 v3、石破、ui03、style04 字型；用到這些的項目等它們定案。
 > - 巨獸決戰的關鍵視覺和姿勢用新畫法，可以加速度線和衝擊格的演出。
 
-- 狀態：使用者授權先製作一套。末世都市首場與共用轉場已出審稿，其他五場待製作。
+- 狀態：2026-12-12 已交六場橫式舞台與對峙圖，含五場新場地，開發試玩已接入。等待使用者驗收。
 - 發單部門：中央（階段二，代 ⑤ 場景部；使用者 2026-12-10 指示能發的需求先發）
 - 需求對象：GPT
 - 付費：無
@@ -74,3 +74,10 @@
 [本輪檔案規格與雜湊](../../03_endless_war/assets/records/endless_war_urban_sortie_delivery.csv) · [審稿短冊](../../03_endless_war/artbook/downloads/urban-sortie-review.pdf)
 
 > **補充（2026-12-11 總監盤點）**：三層舞台圖不得畫入任何巨獸或角色；現役 kaiju01 概念圖畫了巨鳥與巨獸，與前景角色重複。
+
+
+### 2026-12-12｜六場橫式戰鬥舞台
+
+五場新場地合計 15 張三層背景，首場沿用現役圖整理成三層，合計 18 張。六張側視對峙、八張透明站姿、七張備戰姿勢及遊戲用 WebP 隨原檔交付。相柳站姿與備戰各核對九張人面及其頸部。以開發試玩入口實測全六場，以及一般／錯誤入口的資產載入。[逐場進入方式與交付檔](../../03_endless_war/assets/records/endless_war_ar043_arenas_v1.md) · [五場主線對峙](../../03_endless_war/assets/records/ar043_review/arenas.jpg) · [相柳九首核對](../../03_endless_war/assets/records/ar043_review/xiangliu-nine.webp)
+
+後五場另交 15 幅交鋒原畫，依近身扭打、擊退受創、大招對撞組為每場一張 2560×1440 圖。可從既有 2-2 劇情進關的審稿參數為 `?dev=all&artReview=ar043&stage=2-2`。[四場主線交鋒預覽](../../03_endless_war/assets/records/ar043_review/action-keyframes.jpg) · [五場規格與雜湊](../../03_endless_war/assets/records/endless_war_ar043_poses_v1.csv)

@@ -15,6 +15,7 @@ import { STAGES } from './data.js';
 import { musicFor } from './audio.js';
 import { t } from './i18n.js';
 import { BlessingState } from '../combat/blessings.js';
+import { SpiritArt } from '../combat/spirit-art.js';
 import { Overdrive } from '../combat/overdrive.js';
 import { Summons } from '../combat/summon.js';
 import { getDifficulty, wipeAction } from '../combat/difficulty.js';
@@ -37,7 +38,7 @@ export class Game {
     this.sun.position.set(-8, 16, 6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024);
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
-    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt); this.fx.reduce = () => this.reduceMotion;
+    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt, flags.spiritReview); this.fx.reduce = () => this.reduceMotion;
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio, flags.dev || flags.quickPass);
@@ -45,6 +46,7 @@ export class Game {
     this.party = new Party(this);
     this.overdrive = new Overdrive(this); this.summons = new Summons(this);
     this.hud = new Hud(root, this);
+    if (flags.spiritReview) this.spiritArt = new SpiritArt(this);
     if (flags.foeOverlays) this.foeOverlays = new FoeOverlays(root.querySelector('#hud'));
     this.foes = []; this.stage = null; this.meter = 0; this.time = 0; this.trauma = 0; this.paused = false; this.phase = 'menu';
     this.slow = { t: 0, scale: 1 }; this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.dev = { god: false }; this.lastHit = null;
@@ -68,6 +70,7 @@ export class Game {
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup(); this.foeOverlays?.warm(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
     this.stage = new Stage(this, id);
+    this.spiritArt?.warm();
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
     this.meter = this.flags.quickPass ? this.data.resonance.meter.max : 0;
     this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
@@ -103,6 +106,7 @@ export class Game {
   }
 
   cleanup() {
+    this.spiritArt?.clear();
     this.foeOverlays?.clear();
     if (this.flags.bossBanner) this.hud.bossBar(null);
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
@@ -140,7 +144,7 @@ export class Game {
   slowmo(sec, scale) { this.slow = { t: sec, scale }; }
   shake(a) { this.trauma = Math.min(1, this.trauma + a * (this.reduceMotion ? 0.3 : 1)); }
   onFoeDead(f) { this.stage?.onFoeDead(f); }
-  applyBlessing(c) { this.bless.pick(c); this.party.bf.refresh(); this.audio?.play('sfx_pickup_blessing'); }
+  applyBlessing(c) { this.bless.pick(c); this.party.bf.refresh(); this.spiritArt?.appear(c); this.audio?.play('sfx_pickup_blessing'); }
   toScreen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.camera); return { sx: v.x * 0.5 + 0.5, sy: -v.y * 0.5 + 0.5 }; }
   /** 命中火花（貼圖 fx_manga_hit_spark）：受 presentation.json global.hitSpark 的上限約束。 */
   spark(target, priority = 'normal') { if (!target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) * 0.6, target.z); this.pres.hitSpark(p.sx, p.sy, priority); }
@@ -195,6 +199,7 @@ export class Game {
     this.fx.update(dt, this.party.active);
     this.stage.update(dt);
     this.foes = this.foes.filter((f) => !f.dead);
+    this.spiritArt?.update(dt);
   }
 
   separate() {

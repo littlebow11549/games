@@ -1,9 +1,9 @@
 {
   "title": "無盡之戰",
   "subtitle": "遊戲視覺設定冊",
-  "edition": "第二版・角色與遊戲美術合訂",
-  "version": "2.3",
-  "date": "2026.12.11",
+  "edition": "第三版・遊戲美術合訂",
+  "version": "3.0",
+  "date": "2026.12.12",
   "sources": [
     "03_endless_war/KICKOFF.md",
     "03_endless_war/STORY.md",
@@ -16,58 +16,61 @@
     "docs/art-requests/2026-12-10_endless-war_interface.md",
     "docs/art-requests/2026-12-10_endless-war_loading.md",
     "docs/art-requests/2026-12-10_endless-war_art-revisions.md",
-    "docs/art-requests/2026-12-10_endless-war_kaiju-battle.md"
+    "docs/art-requests/2026-12-10_endless-war_kaiju-battle.md",
+    "docs/art-requests/2026-12-10_endless-war_vfx-textures.md",
+    "docs/art-requests/2026-12-10_endless-war_story-art.md",
+    "docs/art-requests/2026-12-11_endless-war_missing-art.md"
   ],
   "sections": [
     {
       "id": "world",
-      "title": "世界與視覺語言",
-      "summary": "崑崙裂變與二十四幕劇情插畫"
+      "title": "世界與主線劇情",
+      "summary": "從崑崙裂變到主線終章"
     },
     {
       "id": "people",
-      "title": "角色與山海靈體",
-      "summary": "人物造型、三視圖、覺醒分鏡與對話表情"
+      "title": "破曉小隊與主要人物",
+      "summary": "人物造型、身世與四種對話表情"
     },
     {
       "id": "cast",
-      "title": "出場人物補遺",
-      "summary": "全登場名錄、配角群像與古神真身"
+      "title": "配角與群像",
+      "summary": "八組配角設定與五組對話立繪"
     },
     {
-      "id": "play",
-      "title": "主標、選單與戰鬥",
-      "summary": "主標、出擊、實機流程與戰鬥演出"
+      "id": "spirits",
+      "title": "山海靈相與祝福",
+      "summary": "隊員、聯邦菁英、祝福及備選精靈"
     },
     {
       "id": "places",
-      "title": "區域與材質",
-      "summary": "六區與訓練所的景觀、地標和模組"
+      "title": "區域與出擊關卡",
+      "summary": "五大戰區的地標、模組與十關主視覺"
     },
     {
       "id": "beasts",
-      "title": "巨獸與神祇",
-      "summary": "巨獸、決戰尺度與建模輸入圖"
+      "title": "巨獸與橫式決戰",
+      "summary": "從造型、側視舞台到交鋒關鍵姿勢"
+    },
+    {
+      "id": "play",
+      "title": "遊戲介面與操作",
+      "summary": "出擊、讀取、戰鬥操作與劇情對話框"
+    },
+    {
+      "id": "effects",
+      "title": "技能、大招與戰鬥特效",
+      "summary": "從招式圖示、大招構圖到命中與喚醒"
     },
     {
       "id": "music",
       "title": "音樂與封面",
-      "summary": "隱藏章封面與三十五首配樂圖錄"
+      "summary": "主線原聲帶與曲序"
     },
     {
-      "id": "profiles",
-      "title": "完整人物設定",
-      "summary": "二十四項角色、神相與群像的身世、關係和演出"
-    },
-    {
-      "id": "spirit_fieldguide",
-      "title": "山海精靈圖鑑",
-      "summary": "聯邦菁英八種、未來可操作角色備選八種"
-    },
-    {
-      "id": "levels",
-      "title": "關卡介紹",
-      "summary": "後續增補"
+      "id": "hidden",
+      "title": "鏡淵與隱藏章",
+      "summary": "內部劇透篇・劇情、神相與終章決戰"
     }
   ],
   "assets": {
@@ -315,6 +318,21 @@
     },
     "ar040_central_station_briefing_phone": {
       "file": "03_endless_war/assets/records/ar040_briefing_layout/briefing-phone.png"
+    },
+    "newVersusReader": {
+      "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_versus_v1.png"
+    },
+    "cg22-final": {
+      "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg22_gods-descend_v2.png"
+    },
+    "leadOpener": {
+      "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png"
+    },
+    "castOpener": {
+      "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast02_neutral.png"
+    },
+    "musicOpener": {
+      "file": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover40_op.png"
     }
   },
   "pages": [
@@ -327,6 +345,22 @@
     {
       "kind": "contents",
       "title": "目錄"
+    },
+    {
+      "kind": "chapter",
+      "section": "world",
+      "title": "世界與主線劇情",
+      "asset": "scene01",
+      "links": [
+        {
+          "label": "世界設定與小隊辨識色",
+          "target": "world-intro"
+        },
+        {
+          "label": "主線插畫 CG01–19",
+          "target": "main-cg"
+        }
+      ]
     },
     {
       "kind": "world",
@@ -353,7 +387,8 @@
         ]
       ],
       "note": "近未來裝備沿用人的身形，靈獸以剪影表明血脈。古銅刻紋與發光管線貫穿城市和巨獸，將兩種力量的共同起源留在畫面裡。",
-      "edition_note": "本次沿著三名起始隊員的出擊路線增訂。衛焰在城市尺度的決戰中與畢方融為一體，火核裡的身影仍然清醒。"
+      "edition_note": "本冊按角色、靈相、戰鬥與關卡編排。AR-041～043 新稿已通過美術總監審閱，待使用者驗收。隱藏章集中在卷末。",
+      "anchor": "world-intro"
     },
     {
       "kind": "gallery",
@@ -380,7 +415,8 @@
         }
       ],
       "columns": 4,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "main-cg"
     },
     {
       "kind": "gallery",
@@ -479,352 +515,38 @@
           "label": "18　白崇留下"
         },
         {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg19_carnival.png",
-          "label": "19　慶典・待修"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg20_mirror-shatters.png",
-          "label": "20　鏡碎"
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg19_carnival_v2.png",
+          "label": "19　慶典"
         }
       ],
-      "columns": 4,
+      "columns": 3,
       "background": "#192B38"
     },
     {
-      "kind": "gallery",
-      "section": "world",
-      "series": "AR-042　／　劇情插畫",
-      "title": "鏡淵與重建",
-      "intro": "內部設定・隱藏章劇透。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg21_sijing-reveal.png",
-          "label": "21　藏鏡者"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg22_gods-descend.png",
-          "label": "22　諸神降臨・待修"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg23_divine-bifang.png",
-          "label": "23　神焰畢方"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg24_order-restored.png",
-          "label": "24　秩序重建"
-        }
-      ],
-      "columns": 4,
-      "background": "#192B38"
-    },
-    {
-      "kind": "plate",
-      "title": "衛焰",
+      "kind": "chapter",
       "section": "people",
-      "asset": "char01",
-      "caption": "衛焰碰觸頸上的耳罩時，畢方會靠向他的掌心。肩帶扣具、腕環和護符上的雲雷紋，將這名街頭少年的裝備與青銅血脈連在一起。"
-    },
-    {
-      "kind": "storyboard",
-      "title": "衛焰的覺醒",
-      "section": "people",
-      "asset": "awakening",
-      "eyebrow": "角色分鏡",
-      "caption": "演出研究，依十五秒直式影片重繪。由左至右讀完兩列，衛焰始終保留黑髮與白橙街頭裝束。",
-      "beats": [
+      "title": "破曉小隊與主要人物",
+      "asset": "leadOpener",
+      "links": [
         {
-          "title": "天台感應",
-          "note": "衛焰聽見城市警報與畢方回應。"
+          "label": "六位隊員的人物索引",
+          "target": "leads-index"
         },
         {
-          "title": "耳機共振",
-          "note": "指尖碰上耳罩，橙金脈衝亮起。"
+          "label": "衛焰的覺醒與表情",
+          "target": "weiyan-story"
         },
         {
-          "title": "畢方現身",
-          "note": "衛焰攤開手，畢方的火形浮在掌心上方。"
-        },
-        {
-          "title": "人靈同步",
-          "note": "火脈沿著前臂延伸，與畢方的翼光同步。"
-        },
-        {
-          "title": "火翼護陣",
-          "note": "衛焰伸手，巨大畢方與地面光環同時展開。"
-        },
-        {
-          "title": "餘焰歸伴",
-          "note": "光陣退去，小靈隨衛焰停在夜城天台。"
+          "label": "白崇、嚴烈與院長",
+          "target": "baichong"
         }
       ]
-    },
-    {
-      "kind": "plate",
-      "title": "沈霆",
-      "section": "people",
-      "asset": "char02",
-      "caption": "沈霆轉身時，分叉長衣在雷槍後方展開。槍尖先亮起藍白電光，藍紫外緣隨突刺拉長；單足的夔與肩環一同蓄勢。"
-    },
-    {
-      "kind": "plate",
-      "title": "白芷",
-      "section": "people",
-      "asset": "char03",
-      "caption": "白尾和青白狐火標出淨化能力。白芷的治療也連著家族祕密：無限動力的創始人白崇正是她的父親。"
-    },
-    {
-      "kind": "plate",
-      "title": "月璃",
-      "section": "people",
-      "asset": "char04",
-      "caption": "白金與夜藍對應燭龍的晝夜。每次施展奇蹟，月璃都要以一段記憶交換。"
-    },
-    {
-      "kind": "plate",
-      "title": "海瀾",
-      "section": "people",
-      "asset": "char05",
-      "caption": "魚鰭形翼刃保留海洋血脈的線索。成為漁村唯一的倖存者之後，海瀾帶著水刃與小隊同行。"
-    },
-    {
-      "kind": "plate",
-      "title": "石破",
-      "section": "people",
-      "asset": "char06",
-      "caption": "岩盾沿著龜甲的分片成形。石破曾是獵獸部隊的一員，沉重甲片也保留了他過去的身分。"
-    },
-    {
-      "kind": "plate",
-      "title": "神焰・畢方",
-      "section": "people",
-      "asset": "char07",
-      "caption": "畢方的單足鶴形在火光中展翼。把靈體和衛焰並排對照，就能讀出少年與神獸相互呼應的姿態。"
-    },
-    {
-      "kind": "plate",
-      "title": "白崇",
-      "section": "people",
-      "asset": "char08",
-      "caption": "科研裝備與燭龍融合的鱗甲並置。白崇相信重寫人類基因可以終結裂變，代價卻落在巨獸和家人身上。"
-    },
-    {
-      "kind": "plate",
-      "title": "嚴烈",
-      "section": "people",
-      "asset": "char09",
-      "caption": "回收獸核的容器標出指揮官的職責。嚴烈吞下獸核後化作狍鴞，軍裝的殘片仍跟著巨獸。"
-    },
-    {
-      "kind": "plate",
-      "title": "院長司鏡",
-      "section": "people",
-      "asset": "char10",
-      "caption": "他在訓練所撫養衛焰和沈霆。鏡片和反射光在溫和的外表裡留下關於藏鏡者的伏筆。"
-    },
-    {
-      "kind": "familiars",
-      "title": "隨行山海靈體・上篇",
-      "section": "people",
-      "items": [
-        {
-          "asset": "spirit01",
-          "title": "畢方",
-          "owner": "衛焰"
-        },
-        {
-          "asset": "spirit02",
-          "title": "夔",
-          "owner": "沈霆"
-        },
-        {
-          "asset": "spirit03",
-          "title": "九尾狐",
-          "owner": "白芷"
-        },
-        {
-          "asset": "spirit04",
-          "title": "燭龍（晝夜）",
-          "owner": "月璃"
-        },
-        {
-          "asset": "spirit05",
-          "title": "文鰩魚",
-          "owner": "海瀾"
-        }
-      ]
-    },
-    {
-      "kind": "familiars",
-      "title": "隨行山海靈體・下篇",
-      "section": "people",
-      "items": [
-        {
-          "asset": "spirit06",
-          "title": "旋龜",
-          "owner": "石破"
-        },
-        {
-          "asset": "spirit07",
-          "title": "畢方（覺醒）",
-          "owner": "神焰・畢方"
-        },
-        {
-          "asset": "spirit08",
-          "title": "燭龍（融合）",
-          "owner": "白崇"
-        },
-        {
-          "asset": "spirit09",
-          "title": "狍鴞",
-          "owner": "嚴烈"
-        },
-        {
-          "asset": "spirit10",
-          "title": "帝江",
-          "owner": "院長司鏡"
-        }
-      ]
-    },
-    {
-      "kind": "gallery",
-      "section": "people",
-      "series": "AR-042　／　對話立繪",
-      "title": "衛焰的對話表情",
-      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png",
-          "label": "常態"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_smile.png",
-          "label": "微笑"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_angry.png",
-          "label": "生氣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_sad.png",
-          "label": "悲傷"
-        }
-      ],
-      "columns": 4,
-      "background": "#C6D4D4"
-    },
-    {
-      "kind": "gallery",
-      "section": "people",
-      "series": "AR-042　／　對話立繪",
-      "title": "沈霆的對話表情",
-      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_neutral.png",
-          "label": "常態"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_smile.png",
-          "label": "微笑"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_angry.png",
-          "label": "生氣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_sad.png",
-          "label": "悲傷"
-        }
-      ],
-      "columns": 4,
-      "background": "#C6D4D4"
-    },
-    {
-      "kind": "gallery",
-      "section": "people",
-      "series": "AR-042　／　對話立繪",
-      "title": "白芷的對話表情",
-      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_neutral.png",
-          "label": "常態"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_smile.png",
-          "label": "微笑"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_angry.png",
-          "label": "生氣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_sad.png",
-          "label": "悲傷"
-        }
-      ],
-      "columns": 4,
-      "background": "#C6D4D4"
-    },
-    {
-      "kind": "gallery",
-      "section": "people",
-      "series": "AR-042　／　對話立繪",
-      "title": "月璃的對話表情",
-      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_neutral.png",
-          "label": "常態"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_smile.png",
-          "label": "微笑"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_angry.png",
-          "label": "生氣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_sad.png",
-          "label": "悲傷"
-        }
-      ],
-      "columns": 4,
-      "background": "#C6D4D4"
-    },
-    {
-      "kind": "gallery",
-      "section": "people",
-      "series": "AR-042　／　對話立繪",
-      "title": "海瀾的對話表情",
-      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_neutral.png",
-          "label": "常態"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_smile.png",
-          "label": "微笑"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_angry.png",
-          "label": "生氣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_sad.png",
-          "label": "悲傷"
-        }
-      ],
-      "columns": 4,
-      "background": "#C6D4D4"
     },
     {
       "kind": "cast_index",
-      "title": "全登場名錄・人物與形態",
-      "section": "cast",
-      "intro": "共收二十四項角色、形態與群像代表。點人物名稱查看三視圖，點「詳讀人物」閱讀完整設定。衛焰的日常與神焰覺醒各佔一頁。",
+      "title": "隊員與主要人物",
+      "section": "people",
+      "intro": "點選姓名看人物造型，右欄頁碼可直達身世與關係。院長的完整設定收在卷末劇透篇。",
       "items": [
         {
           "name": "衛焰",
@@ -863,12 +585,6 @@
           "target": "char06"
         },
         {
-          "name": "衛焰・終極覺醒",
-          "spirit": "畢方・覺醒",
-          "note": "隱藏章　／　終極覺醒。神焰與畢方靈相。",
-          "target": "char07"
-        },
-        {
           "name": "白崇",
           "spirit": "燭龍・融合",
           "note": "無限動力創始人。世界碎片裡前一輪的白崇對應本設定。",
@@ -882,17 +598,425 @@
         },
         {
           "name": "院長司鏡",
-          "spirit": "帝江",
-          "note": "覺醒者訓練所院長。嘉年華裡的無臉人影暗示其藏鏡者真身。",
+          "spirit": "訓練所",
+          "note": "破曉小隊出發時由院長送行。對話表情見本章，完整檔案含劇透。",
           "target": "char10"
+        }
+      ],
+      "anchor": "leads-index"
+    },
+    {
+      "kind": "plate",
+      "title": "衛焰",
+      "section": "people",
+      "asset": "char01",
+      "caption": "衛焰碰觸頸上的耳罩時，畢方會靠向他的掌心。肩帶扣具、腕環和護符上的雲雷紋，將這名街頭少年的裝備與青銅血脈連在一起。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "衛焰",
+      "subject": "char01"
+    },
+    {
+      "kind": "storyboard",
+      "title": "衛焰的覺醒",
+      "section": "people",
+      "asset": "awakening",
+      "eyebrow": "角色分鏡",
+      "caption": "演出研究，依十五秒直式影片重繪。由左至右讀完兩列，衛焰始終保留黑髮與白橙街頭裝束。",
+      "beats": [
+        {
+          "title": "天台感應",
+          "note": "衛焰聽見城市警報與畢方回應。"
+        },
+        {
+          "title": "耳機共振",
+          "note": "指尖碰上耳罩，橙金脈衝亮起。"
+        },
+        {
+          "title": "畢方現身",
+          "note": "衛焰攤開手，畢方的火形浮在掌心上方。"
+        },
+        {
+          "title": "人靈同步",
+          "note": "火脈沿著前臂延伸，與畢方的翼光同步。"
+        },
+        {
+          "title": "火翼護陣",
+          "note": "衛焰伸手，巨大畢方與地面光環同時展開。"
+        },
+        {
+          "title": "餘焰歸伴",
+          "note": "光陣退去，小靈隨衛焰停在夜城天台。"
+        }
+      ],
+      "anchor": "weiyan-story"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "衛焰的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_weiyan_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "plate",
+      "title": "沈霆",
+      "section": "people",
+      "asset": "char02",
+      "caption": "沈霆轉身時，分叉長衣在雷槍後方展開。槍尖先亮起藍白電光，藍紫外緣隨突刺拉長；單足的夔與肩環一同蓄勢。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "沈霆",
+      "subject": "char02"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "沈霆的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shenting_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "plate",
+      "title": "白芷",
+      "section": "people",
+      "asset": "char03",
+      "caption": "白尾和青白狐火標出淨化能力。白芷的治療也連著家族祕密：無限動力的創始人白崇正是她的父親。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "白芷",
+      "subject": "char03"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "白芷的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baizhi_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "plate",
+      "title": "月璃",
+      "section": "people",
+      "asset": "char04",
+      "caption": "白金與夜藍對應燭龍的晝夜。每次施展奇蹟，月璃都要以一段記憶交換。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "月璃",
+      "subject": "char04"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "月璃的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yueli_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "plate",
+      "title": "海瀾",
+      "section": "people",
+      "asset": "char05",
+      "caption": "魚鰭形翼刃保留海洋血脈的線索。成為漁村唯一的倖存者之後，海瀾帶著水刃與小隊同行。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "海瀾",
+      "subject": "char05"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "series": "AR-042　／　對話立繪",
+      "title": "海瀾的對話表情",
+      "intro": "四張透明立繪沿用同一人物比例。由左至右為常態、微笑、生氣與悲傷。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hailan_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "plate",
+      "title": "石破",
+      "section": "people",
+      "asset": "char06",
+      "caption": "岩盾沿著龜甲的分片成形。石破曾是獵獸部隊的一員，沉重甲片也保留了他過去的身分。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "石破",
+      "subject": "char06"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "title": "石破的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shipo_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shipo_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shipo_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shipo_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "plate",
+      "title": "白崇",
+      "section": "people",
+      "asset": "char08",
+      "caption": "科研裝備與燭龍融合的鱗甲並置。白崇相信重寫人類基因可以終結裂變，代價卻落在巨獸和家人身上。",
+      "anchor": "baichong"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "白崇",
+      "subject": "char08"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "title": "白崇的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baichong_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baichong_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baichong_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_baichong_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "plate",
+      "title": "嚴烈",
+      "section": "people",
+      "asset": "char09",
+      "caption": "回收獸核的容器標出指揮官的職責。嚴烈吞下獸核後化作狍鴞，軍裝的殘片仍跟著巨獸。"
+    },
+    {
+      "kind": "profile",
+      "section": "people",
+      "title": "嚴烈",
+      "subject": "char09"
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "title": "嚴烈的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yanlie_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yanlie_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yanlie_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_yanlie_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "people",
+      "title": "司鏡的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_sijing_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_sijing_smile.png",
+          "label": "微笑"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_sijing_angry.png",
+          "label": "生氣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_sijing_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 4,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "chapter",
+      "section": "cast",
+      "title": "配角與群像",
+      "asset": "castOpener",
+      "links": [
+        {
+          "label": "配角索引",
+          "target": "support-index"
+        },
+        {
+          "label": "朱厭變成人時",
+          "target": "support-zhuyan"
+        },
+        {
+          "label": "聯邦與訓練所",
+          "target": "support-federal"
         }
       ]
     },
     {
       "kind": "cast_index",
-      "title": "全登場名錄・配角與古神",
+      "title": "配角與群像索引",
       "section": "cast",
-      "intro": "點名稱查三視圖，點「詳讀人物」查身分與劇中關係。群像各以一人代表。古神以自身力量顯形，個別異獸未指定者註明「劇本未載」。",
+      "intro": "依出場身份查閱人物與群像。五位有表情母圖的配角，各自保留常態與悲傷兩種神情。",
       "items": [
         {
           "name": "嚴烈的弟弟",
@@ -941,44 +1065,9 @@
           "spirit": "山海異獸精靈・劇本未載",
           "note": "片尾嘉年華的市民群像代表。人群閃過的無臉者另見司鏡與帝江真身。",
           "target": "cast08"
-        },
-        {
-          "name": "儵",
-          "spirit": "儵・時間神力的微型顯形",
-          "note": "混沌古神・南海的時間之神。小型光靈取自儵自身的神力，屬視覺提案。",
-          "target": "cast09"
-        },
-        {
-          "name": "忽",
-          "spirit": "忽・時間神力的微型顯形",
-          "note": "混沌古神・北海的時間之神。小型光靈取自忽自身的神力，屬視覺提案。",
-          "target": "cast10"
-        },
-        {
-          "name": "西王母",
-          "spirit": "西王母・豹尾神相的微型顯形",
-          "note": "混沌古神・掌天災與刑罰。小型神相取自她自己的神力，屬視覺提案。",
-          "target": "cast11"
-        },
-        {
-          "name": "刑天",
-          "spirit": "刑天・干戚神相的微型顯形",
-          "note": "混沌古神・持干戚的戰神。小型神相與本體共用無首輪廓，屬視覺提案。",
-          "target": "cast12"
-        },
-        {
-          "name": "燭龍・自主神相",
-          "spirit": "燭龍・本相的微型顯形",
-          "note": "混沌古神・恢復本來意志的燭龍。此為自主神相。對應月璃、白崇的靈體另見各自角色頁。",
-          "target": "cast13"
-        },
-        {
-          "name": "藏鏡者・帝江真身",
-          "spirit": "帝江・四翼六足的鏡面靈體",
-          "note": "鏡淵・遭放逐的叛神。此頁是司鏡的真身與靈體，兩者沿用同一身分。",
-          "target": "cast14"
         }
-      ]
+      ],
+      "anchor": "support-index"
     },
     {
       "kind": "plate",
@@ -992,6 +1081,32 @@
       "design_note": "回憶中人形與銀灰獸魂皆為造型提案。"
     },
     {
+      "kind": "profile",
+      "section": "cast",
+      "title": "嚴烈的弟弟",
+      "subject": "cast01"
+    },
+    {
+      "kind": "gallery",
+      "section": "cast",
+      "title": "嚴烈之弟的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast01_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast01_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 2,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
       "kind": "plate",
       "title": "朱厭的人身",
       "section": "cast",
@@ -1000,7 +1115,34 @@
       "source": "配角與群像",
       "spirit": "朱厭・喚醒獸魂",
       "role": "都市篇・第一位被喚醒的人",
-      "design_note": "劇本未具名。人形衣著為視覺提案。"
+      "design_note": "劇本未具名。人形衣著為視覺提案。",
+      "anchor": "support-zhuyan"
+    },
+    {
+      "kind": "profile",
+      "section": "cast",
+      "title": "朱厭的人身",
+      "subject": "cast02"
+    },
+    {
+      "kind": "gallery",
+      "section": "cast",
+      "title": "朱厭的人身的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast02_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast02_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 2,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
     },
     {
       "kind": "plate",
@@ -1014,6 +1156,32 @@
       "design_note": "相柳由全村共同形成。此處畫的是群體代表。"
     },
     {
+      "kind": "profile",
+      "section": "cast",
+      "title": "海瀾的漁村村民",
+      "subject": "cast03"
+    },
+    {
+      "kind": "gallery",
+      "section": "cast",
+      "title": "海瀾的漁村村民的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast03_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast03_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 2,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
       "kind": "plate",
       "title": "獵獸部隊精英",
       "section": "cast",
@@ -1022,7 +1190,34 @@
       "source": "配角與群像",
       "spirit": "猙・偵查員的小靈（造型提案）",
       "role": "聯邦獵獸部隊・精英與追兵共用設定",
-      "design_note": "劇本未指定個別血脈。五尾一角的小猙是本名精英代表的搭檔提案。"
+      "design_note": "劇本未指定個別血脈。五尾一角的小猙是本名精英代表的搭檔提案。",
+      "anchor": "support-federal"
+    },
+    {
+      "kind": "profile",
+      "section": "cast",
+      "title": "獵獸部隊精英",
+      "subject": "cast04"
+    },
+    {
+      "kind": "gallery",
+      "section": "cast",
+      "title": "獵獸部隊精英的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast04_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast04_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 2,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
     },
     {
       "kind": "plate",
@@ -1036,6 +1231,12 @@
       "design_note": "此為守衛公版造型。右欄展示值勤裝備。"
     },
     {
+      "kind": "profile",
+      "section": "cast",
+      "title": "白崇的守衛",
+      "subject": "cast05"
+    },
+    {
       "kind": "plate",
       "title": "嚴家的家人",
       "section": "cast",
@@ -1045,6 +1246,12 @@
       "spirit": "山海異獸精靈・劇本未載",
       "role": "嚴家回憶・家人群像代表",
       "design_note": "劇本未逐一命名家人。此為回憶鏡頭的代表造型。"
+    },
+    {
+      "kind": "profile",
+      "section": "cast",
+      "title": "嚴家的家人",
+      "subject": "cast06"
     },
     {
       "kind": "plate",
@@ -1058,6 +1265,32 @@
       "design_note": "劇本未指定個別血脈。青羽白喙的青耕屬這名背景學員的搭檔提案。"
     },
     {
+      "kind": "profile",
+      "section": "cast",
+      "title": "訓練所學員",
+      "subject": "cast07"
+    },
+    {
+      "kind": "gallery",
+      "section": "cast",
+      "title": "訓練所學員的對話表情",
+      "series": "AR-042　／　對話立繪",
+      "intro": "同一角色的眉眼和嘴形隨台詞改變，肩線與透明外緣固定。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast07_neutral.png",
+          "label": "常態"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_cast07_sad.png",
+          "label": "悲傷"
+        }
+      ],
+      "columns": 2,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
       "kind": "plate",
       "title": "重建城市的市民",
       "section": "cast",
@@ -1069,70 +1302,10 @@
       "design_note": "市民為群像代表，隨身物是嘉年華道具。"
     },
     {
-      "kind": "plate",
-      "title": "儵",
+      "kind": "profile",
       "section": "cast",
-      "asset": "cast09",
-      "caption": "儵與忽曾參與放逐帝江。當藏鏡者倒轉戰場，兩位古神讓時間重新向前。在群神降臨時與忽成對出場，仍有各自獨立的完整輪廓。",
-      "source": "古神與真身",
-      "spirit": "儵・時間神力的微型顯形",
-      "role": "混沌古神・南海的時間之神",
-      "design_note": "小型光靈取自儵自身的神力，屬視覺提案。"
-    },
-    {
-      "kind": "plate",
-      "title": "忽",
-      "section": "cast",
-      "asset": "cast10",
-      "caption": "忽與儵一同介入鏡淵，終止藏鏡者反覆倒轉戰局的優勢。兩神一道把時間交還隊伍，使夥伴的力量能向衛焰會合。",
-      "source": "古神與真身",
-      "spirit": "忽・時間神力的微型顯形",
-      "role": "混沌古神・北海的時間之神",
-      "design_note": "小型光靈取自忽自身的神力，屬視覺提案。"
-    },
-    {
-      "kind": "plate",
-      "title": "西王母",
-      "section": "cast",
-      "asset": "cast11",
-      "caption": "西王母在鏡淵與眾神一同現身。她將自己的力量交給衛焰，參與最後的歸一。以豹尾和莊嚴的姿態，讓她從遠景就能與時間雙神區分。",
-      "source": "古神與真身",
-      "spirit": "西王母・豹尾神相的微型顯形",
-      "role": "混沌古神・掌天災與刑罰",
-      "design_note": "小型神相取自她自己的神力，屬視覺提案。"
-    },
-    {
-      "kind": "plate",
-      "title": "刑天",
-      "section": "cast",
-      "asset": "cast12",
-      "caption": "刑天斷首後仍揮舞盾斧。在眾神降臨的一刻，他的身影呼應〈勇氣之魂〉。胸腹的面相、盾與斧是前後左右都要一致的辨識點。",
-      "source": "古神與真身",
-      "spirit": "刑天・干戚神相的微型顯形",
-      "role": "混沌古神・持干戚的戰神",
-      "design_note": "小型神相與本體共用無首輪廓，屬視覺提案。"
-    },
-    {
-      "kind": "plate",
-      "title": "燭龍・自主神相",
-      "section": "cast",
-      "asset": "cast13",
-      "caption": "脫離白崇後，燭龍以自己的意志加入眾神。睜眼與閉眼仍牽動晝夜。此頁記錄牠獨立行動時的人面與蛇身，可與白崇融合形態對讀。",
-      "source": "古神與真身",
-      "spirit": "燭龍・本相的微型顯形",
-      "role": "混沌古神・恢復本來意志的燭龍",
-      "design_note": "此為自主神相。對應月璃、白崇的靈體另見各自角色頁。"
-    },
-    {
-      "kind": "plate",
-      "title": "藏鏡者・帝江真身",
-      "section": "cast",
-      "asset": "cast14",
-      "caption": "主線裡收容小隊的院長司鏡，在鏡淵露出沒有臉的帝江真身。他藉眾人歸一的秩序倒轉時間，唯一目的是回到神界。",
-      "source": "古神與真身",
-      "spirit": "帝江・四翼六足的鏡面靈體",
-      "role": "鏡淵・遭放逐的叛神",
-      "design_note": "此頁是司鏡的真身與靈體，兩者沿用同一身分。"
+      "title": "重建城市的市民",
+      "subject": "cast08"
     },
     {
       "kind": "gallery",
@@ -1153,12 +1326,1178 @@
       ]
     },
     {
+      "kind": "chapter",
+      "section": "spirits",
+      "title": "山海靈相與祝福",
+      "asset": "spirit01",
+      "links": [
+        {
+          "label": "隊員的跟隨與失控",
+          "target": "sp-sequence"
+        },
+        {
+          "label": "聯邦菁英與祝福現身",
+          "target": "sp-elites"
+        },
+        {
+          "label": "靈相戰鬥實拍",
+          "target": "sp-live"
+        },
+        {
+          "label": "聯邦與備選精靈圖鑑",
+          "target": "sp-guide"
+        }
+      ]
+    },
+    {
+      "kind": "familiars",
+      "title": "隨行山海靈體・上篇",
+      "section": "spirits",
+      "items": [
+        {
+          "asset": "spirit01",
+          "title": "畢方",
+          "owner": "衛焰"
+        },
+        {
+          "asset": "spirit02",
+          "title": "夔",
+          "owner": "沈霆"
+        },
+        {
+          "asset": "spirit03",
+          "title": "九尾狐",
+          "owner": "白芷"
+        },
+        {
+          "asset": "spirit04",
+          "title": "燭龍（晝夜）",
+          "owner": "月璃"
+        },
+        {
+          "asset": "spirit05",
+          "title": "文鰩魚",
+          "owner": "海瀾"
+        }
+      ]
+    },
+    {
+      "kind": "familiars",
+      "title": "旋龜、燭龍與狍鴞",
+      "section": "spirits",
+      "items": [
+        {
+          "asset": "spirit06",
+          "title": "旋龜",
+          "owner": "石破"
+        },
+        {
+          "asset": "spirit08",
+          "title": "燭龍（融合）",
+          "owner": "白崇"
+        },
+        {
+          "asset": "spirit09",
+          "title": "狍鴞",
+          "owner": "嚴烈"
+        }
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "spirits",
+      "title": "隊員靈相・衛焰、沈霆與白芷",
+      "series": "AR-041　／　動作圖集",
+      "intro": "每列是一種靈相。從左至右看待機、出招、失控的代表影格。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_idle_p01.png",
+          "label": "畢方　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_cast_p01.png",
+          "label": "畢方　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_overdrive_p01.png",
+          "label": "畢方　失控",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_idle_p01.png",
+          "label": "夔　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_cast_p01.png",
+          "label": "夔　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_overdrive_p01.png",
+          "label": "夔　失控",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_idle_p01.png",
+          "label": "九尾狐　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_cast_p01.png",
+          "label": "九尾狐　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_overdrive_p01.png",
+          "label": "九尾狐　失控",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "anchor": "sp-sequence",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "spirits",
+      "title": "隊員靈相・月璃、海瀾與石破",
+      "series": "AR-041　／　動作圖集",
+      "intro": "每列是一種靈相。從左至右看待機、出招、失控的代表影格。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_idle_p01.png",
+          "label": "燭龍・晝夜　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_cast_p01.png",
+          "label": "燭龍・晝夜　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_overdrive_p01.png",
+          "label": "燭龍・晝夜　失控",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_idle_p01.png",
+          "label": "文鰩魚　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_cast_p01.png",
+          "label": "文鰩魚　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_overdrive_p01.png",
+          "label": "文鰩魚　失控",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_idle_p01.png",
+          "label": "旋龜　待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_cast_p01.png",
+          "label": "旋龜　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_overdrive_p01.png",
+          "label": "旋龜　失控",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "spirits",
+      "title": "聯邦菁英的靈相",
+      "series": "AR-041　／　動作圖集",
+      "intro": "八種聯邦菁英各有待機與發動兩段動畫。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit11_bo_cast_p02.png",
+          "label": "駮　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit12_gudiao_cast_p02.png",
+          "label": "蠱雕　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit13_mingshe_cast_p02.png",
+          "label": "鳴蛇　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit14_changyou_cast_p02.png",
+          "label": "長右　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit15_menghuai_cast_p02.png",
+          "label": "孟槐　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit16_huan_cast_p02.png",
+          "label": "讙　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit17_bashe_cast_p02.png",
+          "label": "巴蛇　出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit18_tiangou_cast_p02.png",
+          "label": "天狗　出招",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 4,
+      "background": "#182b35",
+      "anchor": "sp-elites",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "spirits",
+      "title": "祝福精靈現身",
+      "series": "AR-041　／　動作圖集",
+      "intro": "八種祝福各有一段現身動畫，光柱先出現，獸形再浮現。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit19_lushu_appear_p02.png",
+          "label": "鹿蜀　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit20_fuzhu_appear_p02.png",
+          "label": "夫諸　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit21_jingwei_appear_p02.png",
+          "label": "精衛　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit22_ershu_appear_p02.png",
+          "label": "耳鼠　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit23_chenghuang_appear_p02.png",
+          "label": "乘黃　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit24_dangkang_appear_p02.png",
+          "label": "當康　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit25_lu_appear_p02.png",
+          "label": "鯥　現身",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit26_luanniao_appear_p02.png",
+          "label": "鸞鳥　現身",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 4,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "spirits",
+      "title": "戰鬥中的靈相",
+      "series": "AR-041　／　遊戲實拍",
+      "intro": "從左上順時針看隊員跟隨、失控放大、祝福現身和聯邦靈相。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar041_spirits/in-game.webp",
+          "label": "1-1 開發審稿畫面"
+        }
+      ],
+      "columns": 1,
+      "background": "#182b35",
+      "anchor": "sp-live",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "spirit_chapter",
+      "section": "spirits",
+      "anchor": "sp-guide"
+    },
+    {
+      "kind": "chapter",
+      "section": "places",
+      "title": "區域與出擊關卡",
+      "asset": "scene03",
+      "links": [
+        {
+          "label": "訓練所與末世都市",
+          "target": "region-city"
+        },
+        {
+          "label": "沉沒港區",
+          "target": "region-sea"
+        },
+        {
+          "label": "雷暴浮城",
+          "target": "region-storm"
+        },
+        {
+          "label": "荒原礦場與崑崙",
+          "target": "region-quarry"
+        }
+      ]
+    },
+    {
+      "kind": "portrait",
+      "title": "覺醒者訓練所",
+      "section": "places",
+      "asset": "scene13",
+      "caption": "陽光穿過弧形玻璃頂，落在學生聚坐的長椅上。植栽和休息區讓訓練所像個家，兩側高處的鏡面裝置卻始終朝向中庭。",
+      "eyebrow": "直式基地",
+      "source": "區域視覺設定",
+      "anchor": "region-city"
+    },
+    {
+      "kind": "landscape",
+      "title": "末世都市",
+      "section": "places",
+      "asset": "scene01",
+      "caption": "三道灼亮爪痕切開近景的交通平台。越過高架軌道和仍亮著燈的樓宇，水面彼端的青光反應爐塔標出城市的能源中心。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "末世都市・模組",
+      "section": "places",
+      "asset": "scene02",
+      "caption": "同一段高架道從完整、開裂，演進到橋面斷落。下排的三道爪痕、避難棚暖燈和反應爐塔，讓場景組裝時仍留有居民與朱厭的痕跡。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "places",
+      "title": "末世都市的出擊主視覺",
+      "series": "AR-050　／　關卡選擇",
+      "intro": "兩張直式構圖依出擊順序排列，用原遊戲選關素材對照戰區地標。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/bg/bg_title.webp",
+          "label": "1-1　中央車站"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_1-2.webp",
+          "label": "1-2　反應爐街區"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "title": "深海",
+      "section": "places",
+      "asset": "scene03",
+      "caption": "前景的漁網和浮標仍是漁村的生活痕跡。透過青綠色水體，光束照到遠處的青銅神殿門，為沉沒港區留下方向感。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定",
+      "anchor": "region-sea"
+    },
+    {
+      "kind": "landscape",
+      "title": "深海・模組",
+      "section": "places",
+      "asset": "scene04",
+      "caption": "海蝕表面、珊瑚和青銅遺構共用一組色調。航港物件保留人造輪廓，即使浸在水中也讀得出用途。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "places",
+      "title": "沉沒港區的出擊主視覺",
+      "series": "AR-050　／　關卡選擇",
+      "intro": "兩張直式構圖依出擊順序排列，用原遊戲選關素材對照戰區地標。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_2-1.webp",
+          "label": "2-1　沉沒港區"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_2-2.webp",
+          "label": "2-2　深海神殿"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "title": "雷暴",
+      "section": "places",
+      "asset": "scene05",
+      "caption": "列車沿高架導軌往返浮島車站，車底的箱梁連續跨過雲隙。高處的鎖鏈獨立錨定塔身與浮島；塔頂引雷，行車路線穿過下層。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定",
+      "anchor": "region-storm"
+    },
+    {
+      "kind": "landscape",
+      "title": "雷暴・模組",
+      "section": "places",
+      "asset": "scene06",
+      "caption": "組裝時，車廂、導軌與橋墩共用行車軸線，箱梁要延伸到月台。鎖鏈另接獨立錨座，放在軌道上方的遠景；引雷構件集中於塔頂。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "places",
+      "title": "雷暴浮城的出擊主視覺",
+      "series": "AR-050　／　關卡選擇",
+      "intro": "兩張直式構圖依出擊順序排列，用原遊戲選關素材對照戰區地標。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_3-1.webp",
+          "label": "3-1　雷暴浮城"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_3-2.webp",
+          "label": "3-2　雷神塔"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "title": "大地礦場",
+      "section": "places",
+      "asset": "scene07",
+      "caption": "巨型採掘機與營地立在不同高度的礦坑平台。橘紅熔流沿右側岩壁流入圓形熔爐，亮度最強的位置帶出地心的熱源。",
+      "eyebrow": "地標與氣氛",
+      "source": "區域視覺設定",
+      "anchor": "region-quarry"
+    },
+    {
+      "kind": "landscape",
+      "title": "大地礦場・模組",
+      "section": "places",
+      "asset": "scene08",
+      "caption": "採掘機、礦車、護欄、纜盤與熔爐分別成件。橘光集中在礦坑和危險地板，與可供掩護的金屬設備區隔開來。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "places",
+      "title": "荒原礦場的出擊主視覺",
+      "series": "AR-050　／　關卡選擇",
+      "intro": "兩張直式構圖依出擊順序排列，用原遊戲選關素材對照戰區地標。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_4-1.webp",
+          "label": "4-1　荒原礦場"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_4-2.webp",
+          "label": "4-2　地心熔爐"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・白晝",
+      "section": "places",
+      "asset": "scene09",
+      "caption": "燭龍睜眼，暖金色光束落在山海核上。環形反應爐與通往結晶的棧橋建立固定地標，方便與下一頁的夜景對照。",
+      "eyebrow": "晝夜對照",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・黑夜",
+      "section": "places",
+      "asset": "scene10",
+      "caption": "相同位置的棧橋、結晶與支架轉入暗藍。閉合的眼與冷色能量仍然勾出核心輪廓，照明改變時空間方向保持連續。",
+      "eyebrow": "晝夜對照",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "landscape",
+      "title": "崑崙核心・模組",
+      "section": "places",
+      "asset": "scene11",
+      "caption": "左右對照同一批構件。白晝的眼張開，夜側的眼閉合；結晶、護欄、控制臺和燈具保留各自的輪廓。",
+      "eyebrow": "材質與模組",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "places",
+      "title": "崑崙的出擊主視覺",
+      "series": "AR-050　／　關卡選擇",
+      "intro": "兩張直式構圖依出擊順序排列，用原遊戲選關素材對照戰區地標。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_5-1.webp",
+          "label": "5-1　崑崙核心"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/bg/keyart_5-2.webp",
+          "label": "5-2　天地之間"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "chapter",
+      "section": "beasts",
+      "title": "巨獸與橫式決戰",
+      "asset": "newVersusReader",
+      "links": [
+        {
+          "label": "巨獸尺度與變身轉場",
+          "target": "beast-scale"
+        },
+        {
+          "label": "末世都市・朱厭",
+          "target": "beast-city"
+        },
+        {
+          "label": "沉沒港區・相柳",
+          "target": "beast-sea"
+        },
+        {
+          "label": "雷暴浮城・夔與荒原礦場・狍鴞",
+          "target": "beast-storm"
+        },
+        {
+          "label": "崑崙・燭龍",
+          "target": "beast-dragon"
+        }
+      ]
+    },
+    {
+      "kind": "plate",
+      "asset": "scale",
+      "title": "巨獸雙尺度",
+      "caption": "同一隻首領在副本房間與都市決戰有兩種尺度。下排以人為基準，上排以建築為參照，供場景與角色放在同一鏡頭內比對。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版",
+      "anchor": "beast-scale"
+    },
+    {
+      "kind": "plate",
+      "asset": "giant",
+      "title": "巨靈畢方",
+      "caption": "衛焰融進胸口火核，單足的火鶴以跳躍接滑翔。看胸核中的人影與眼部反應，可以分辨他能否控制巨靈。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "portrait",
+      "asset": "citytransition",
+      "title": "從副本到都市決戰",
+      "caption": "房內首領恢復原尺度。衛焰按住耳罩、與火核同步，視角從人身拉到整座城市。",
+      "section": "beasts",
+      "eyebrow": "六格轉場",
+      "source": "六格轉場・審稿版"
+    },
+    {
+      "kind": "plate",
+      "title": "小型巨獸與獵獸部隊",
+      "section": "beasts",
+      "asset": "beast18",
+      "caption": "從衝撞獸到飛行獸，各以輪廓預告行動。異化結晶呈丹紅，鏽綠青銅嵌在護甲上；腰牌、殘布與身分證件透露牠們曾經是人。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "landscape",
+      "section": "beasts",
+      "asset": "ar051_miniboss01",
+      "title": "1-1 首領｜小型巨獸",
+      "eyebrow": "AR-051 B ／ 建模三視圖",
+      "caption": "正面可見前肢的承重姿態；側面標出赤晶由肩背向臀部收短的輪廓；背面則呈現鏽綠甲片的搭接順序。模型站高約 4.3 公尺。",
+      "source": "sheet18 V3 ／ 三視輸入圖待審"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "series": "AR-036・AR-039　／　建模前置",
+      "title": "人形與朱厭的模型輸入圖",
+      "intro": "前三張為人物正面，右側為朱厭三視圖。這批供建模比對，模型另行交付。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model01_weiyan_input_front_v2.png",
+          "label": "衛焰"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model02_shenting_input_front_v2.png",
+          "label": "沈霆"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/characters/endless_war_model03_baizhi_input_front_v2.png",
+          "label": "白芷"
+        },
+        {
+          "file": "03_endless_war/assets/source/model/beasts/endless_war_beast01_zhuyan_input_turnaround_v2.png",
+          "label": "朱厭"
+        }
+      ],
+      "columns": 4,
+      "background": "#C6D4D4"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "series": "DOT　／　V2.3 複審紀錄",
+      "title": "劇情與建模圖修訂",
+      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_director_review_v2/cinematics-models-proof.jpg",
+          "label": "DOT 複審對照稿"
+        }
+      ],
+      "columns": 1,
+      "background": "#192B38"
+    },
+    {
+      "kind": "plate",
+      "title": "朱厭",
+      "section": "beasts",
+      "asset": "beast11",
+      "caption": "如猿、白首、赤足。士兵狗牌和殘破軍裝埋在巨軀上，指向無限動力第一位志願受試者。",
+      "source": "巨獸造型設定",
+      "anchor": "beast-city"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "巨靈畢方與朱厭的側姿",
+      "series": "AR-043　／　角色分件",
+      "intro": "對照大型角色的獨立側姿與小螢幕戰鬥取景。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_bifang_v1.png",
+          "label": "巨靈畢方・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_zhuyan_v1.png",
+          "label": "朱厭・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_bifang_v1.png",
+          "label": "巨靈畢方・備戰"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_zhuyan_v1.png",
+          "label": "朱厭・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "asset": "citykaiju",
+      "title": "巨靈畢方對朱厭",
+      "caption": "反應爐塔位於兩獸之間。前景的道路和車輛交代尺度，白首朱厭與展翼畢方各有一塊完整剪影。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "landscape",
+      "asset": "cityarena",
+      "title": "反應爐街區・決戰場地",
+      "caption": "高架、站棚和街廓把巨獸的移動路徑圍成一圈；並排的完整、半毀與倒塌狀態供場景製作比對。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "arena",
+      "section": "beasts",
+      "title": "末世都市・朱厭",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "畢方與朱厭分立高架道兩端。首場以現役都市六層原畫整理遠、中、近景。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju01_stage_near.png"
+      ]
+    },
+    {
+      "kind": "landscape",
+      "asset": "cityposes",
+      "title": "朱厭決戰・交鋒姿勢",
+      "caption": "從近身相持、擊退到大招對撞，三格比較巨獸重心與翼勢的變化。",
+      "section": "beasts",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版"
+    },
+    {
+      "kind": "plate",
+      "title": "相柳",
+      "section": "beasts",
+      "asset": "beast12",
+      "caption": "九個帶人面的蛇首來自海瀾的漁村。漁網、浮標和殘船把深海首領與被吞沒的生活連在一起。",
+      "source": "巨獸造型設定",
+      "anchor": "beast-sea"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "相柳的站姿與備戰姿勢",
+      "series": "AR-043　／　角色分件",
+      "intro": "從站姿到備戰，先沿輪廓清點九首，再看各首朝向對手的位置。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_xiangliu_v1.png",
+          "label": "相柳・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_xiangliu_v1.png",
+          "label": "相柳・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "landscape",
+      "title": "深海相柳首領戰",
+      "section": "beasts",
+      "asset": "style03",
+      "caption": "相柳從淹沒的捷運設施盤起，九張人面仍留在蛇頸上。沈霆的雷槍迎向紅色長條預警；橫幅讓人同時讀出巨獸的落點和閃避方向。",
+      "eyebrow": "橫式戰鬥"
+    },
+    {
+      "kind": "arena",
+      "section": "beasts",
+      "title": "沉沒港區・相柳",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "相柳的九首從海面升起，吊車與碼頭沿著水平線建立尺度。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju02_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju02_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju02_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju02_stage_near.png"
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "相柳的三次交鋒",
+      "series": "AR-043　／　動作原畫",
+      "intro": "由左往右看兩獸的接觸點、受力後的退勢，以及大招交會的方向。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/02_grapple.png",
+          "label": "近身扭打"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/02_knockback.png",
+          "label": "擊退受創"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/02_clash.png",
+          "label": "大招對撞"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "相柳的九首與戰鬥畫面",
+      "series": "AR-043　／　遊戲實拍",
+      "intro": "站姿與備戰姿都能逐首清點，畫面的右側仍保留對拼目標與操作空間。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar043_review/xiangliu-nine.webp",
+          "label": "兩種側姿・各九首"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar043_review/in-game.webp",
+          "label": "沉沒港區・橫式對拼"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "plate",
+      "title": "夔",
+      "section": "beasts",
+      "asset": "beast13",
+      "caption": "無角、單足的雷獸保留沈霆的銀鬃、外套殘片與雷槍。玩家和昔日隊友交戰時，身分仍可辨識。",
+      "source": "巨獸造型設定",
+      "anchor": "beast-storm"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "夔的站姿與備戰姿勢",
+      "series": "AR-043　／　角色分件",
+      "intro": "並排比對單足雷獸的輪廓，以及從站定到迎戰時重心的位置。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_kui_v1.png",
+          "label": "夔・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_kui_v1.png",
+          "label": "夔・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "arena",
+      "section": "beasts",
+      "title": "雷暴浮城・夔",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "浮島的軌道穿過兩獸之間，單足的夔與畢方在橋面迎擊。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju03_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju03_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju03_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju03_stage_near.png"
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "夔的三次交鋒",
+      "series": "AR-043　／　動作原畫",
+      "intro": "由左往右看兩獸的接觸點、受力後的退勢，以及大招交會的方向。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/03_grapple.png",
+          "label": "近身扭打"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/03_knockback.png",
+          "label": "擊退受創"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/03_clash.png",
+          "label": "大招對撞"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "plate",
+      "title": "狍鴞",
+      "section": "beasts",
+      "asset": "beast14",
+      "caption": "羊身人面、目在腋下。外露的獸核與軍徽把吞噬獸核的嚴烈連回獵獸部隊。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "狍鴞的站姿與備戰姿勢",
+      "series": "AR-043　／　角色分件",
+      "intro": "兩張側姿共用朝向，便於比對狍鴞從站定到準備迎擊時的頭肩輪廓。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_paoxiao_v1.png",
+          "label": "狍鴞・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_paoxiao_v1.png",
+          "label": "狍鴞・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "arena",
+      "section": "beasts",
+      "title": "荒原礦場・狍鴞",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "採掘平臺在兩獸身後，碎岩留在前景。狍鴞擊退時朝礦壁退去。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju04_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju04_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju04_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju04_stage_near.png"
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "狍鴞的三次交鋒",
+      "series": "AR-043　／　動作原畫",
+      "intro": "由左往右看兩獸的接觸點、受力後的退勢，以及大招交會的方向。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/04_grapple.png",
+          "label": "近身扭打"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/04_knockback.png",
+          "label": "擊退受創"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/04_clash.png",
+          "label": "大招對撞"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "plate",
+      "title": "燭龍",
+      "section": "beasts",
+      "asset": "beast15",
+      "caption": "白崇的研究袍仍留在赤色蛇身上方。日光與夜色落在同一張臉上，指向燭龍睜眼為晝、閉眼為夜的力量；細部圖保留實驗裝置。",
+      "source": "巨獸造型設定",
+      "anchor": "beast-dragon"
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "燭龍的站姿與備戰姿勢",
+      "series": "AR-043　／　角色分件",
+      "intro": "比對盤身與迎敵兩種姿勢，看龍首、長尾和地面之間的距離。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_zhulong_v1.png",
+          "label": "燭龍・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_zhulong_v1.png",
+          "label": "燭龍・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "arena",
+      "section": "beasts",
+      "title": "崑崙・燭龍",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "燭龍盤身壓低地平線，崑崙山門與雲海為日景保留縱深。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju05_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju05_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju05_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju05_stage_near.png"
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "beasts",
+      "title": "燭龍的三次交鋒",
+      "series": "AR-043　／　動作原畫",
+      "intro": "由左往右看兩獸的接觸點、受力後的退勢，以及大招交會的方向。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/05_grapple.png",
+          "label": "近身扭打"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/05_knockback.png",
+          "label": "擊退受創"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/05_clash.png",
+          "label": "大招對撞"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "chapter",
+      "section": "play",
+      "title": "遊戲介面與操作",
+      "asset": "style01",
+      "links": [
+        {
+          "label": "主標與出擊流程",
+          "target": "ui-title"
+        },
+        {
+          "label": "從進場到戰後結算",
+          "target": "ui-live"
+        },
+        {
+          "label": "劇情對話的實際畫面",
+          "target": "ui-dialogue"
+        },
+        {
+          "label": "按鈕、面板與量表",
+          "target": "ui-components"
+        }
+      ]
+    },
+    {
       "kind": "branding",
       "title": "遊戲主標誌",
       "section": "play",
       "asset": "logoApplications",
       "logo": "mainLogo",
-      "caption": "畢方的雙翼從肩部向上回抱成圓，長喙與單足保留在中央。三語金字橫跨紋章正中央，字面壓過胸羽，上方保留鳥首，下方露出尾羽；遊戲圖示使用完整靈獸紋章。"
+      "caption": "畢方的雙翼從肩部向上回抱成圓，長喙與單足保留在中央。三語金字橫跨紋章正中央，字面壓過胸羽，上方保留鳥首，下方露出尾羽；遊戲圖示使用完整靈獸紋章。",
+      "anchor": "ui-title"
     },
     {
       "kind": "portrait",
@@ -1171,20 +2510,23 @@
     },
     {
       "kind": "portrait",
-      "title": "小隊合力技",
+      "title": "出擊選單",
       "section": "play",
-      "asset": "style02",
-      "caption": "三位成員在護欄之間形成三角。衛焰的火拳切入攻擊扇面，雷槍與狐火從兩側支援；右下方的異化核心仍有獨立輪廓。",
-      "eyebrow": "直式戰鬥",
-      "note": "主要人物集中在畫面中段，頂部留給隊伍資訊，底部留給搖桿與拇指操作。"
+      "asset": "ui01_dispatch",
+      "eyebrow": "AR-037 ／ 作戰區域 01-01",
+      "caption": "三名隊員背向鏡頭，望向斷橋上的朱厭。任務名「末世都市」直接疊在暗化的街景上，隊伍編成與金色「開始行動」鍵排在下方。",
+      "note": "衛焰配畢方、沈霆配夔、白芷配九尾狐。",
+      "source": "出擊選單・定案構圖參考"
     },
     {
-      "kind": "landscape",
-      "title": "深海相柳首領戰",
+      "kind": "portrait",
       "section": "play",
-      "asset": "style03",
-      "caption": "相柳從淹沒的捷運設施盤起，九張人面仍留在蛇頸上。沈霆的雷槍迎向紅色長條預警；橫幅讓人同時讀出巨獸的落點和閃避方向。",
-      "eyebrow": "橫式戰鬥"
+      "asset": "ar040_central_station_briefing_phone",
+      "title": "中央車站｜出擊確認",
+      "eyebrow": "1-1 ／ 手機直式",
+      "caption": "中央車站的斷軌與列車交代任務地點。下方並列衛焰、沈霆與白芷，出擊和返回各占半欄，外緣對齊隊伍卡。",
+      "note": "390 × 844 px；雙鍵各寬 171 px，中距 12 px。",
+      "source": "AR-040 ／ 出擊簡報美術審稿"
     },
     {
       "kind": "portrait",
@@ -1197,14 +2539,23 @@
       "source": "介面設計母圖・審稿版"
     },
     {
-      "kind": "portrait",
-      "title": "出擊選單",
+      "kind": "gallery",
       "section": "play",
-      "asset": "ui01_dispatch",
-      "eyebrow": "AR-037 ／ 作戰區域 01-01",
-      "caption": "三名隊員背向鏡頭，望向斷橋上的朱厭。任務名「末世都市」直接疊在暗化的街景上，隊伍編成與金色「開始行動」鍵排在下方。",
-      "note": "衛焰配畢方、沈霆配夔、白芷配九尾狐。",
-      "source": "出擊選單・定案構圖參考"
+      "series": "AR-037・038　／　畫面定案參考",
+      "title": "出擊與讀取",
+      "intro": "出擊頁提供隊伍與操作；讀取頁讓出中央給 Logo、衛焰和畢方，進度集中在底部。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png",
+          "label": "出擊簡報"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png",
+          "label": "載入畫面"
+        }
+      ],
+      "columns": 2,
+      "background": "#192B38"
     },
     {
       "kind": "portrait",
@@ -1237,29 +2588,90 @@
       "source": "介面設計母圖・審稿版"
     },
     {
-      "kind": "portrait",
-      "asset": "manga",
-      "title": "畢方焚天",
-      "caption": "衛焰的拳頭伸向鏡頭，火翼橫切戰場。紅金色的「畢方焚天」從左下向右挑起，直接壓在拳頭前方。",
+      "kind": "gallery",
       "section": "play",
-      "eyebrow": "衛焰　／　喊招演出",
-      "source": "使用者定案原圖",
-      "note": "本頁嵌入使用者提供的完整定案截圖。背景、人物、字的位置與前後層次均以右圖為準。"
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "從標題到戰鬥",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/01_title.jpg",
+          "label": "標題"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/02_settings.jpg",
+          "label": "設定"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/03_story.jpg",
+          "label": "對話"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/04_loading.jpg",
+          "label": "載入"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/05_briefing.jpg",
+          "label": "簡報"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/06_combat_hud.jpg",
+          "label": "戰鬥"
+        }
+      ],
+      "columns": 6,
+      "background": "#192B38",
+      "anchor": "ui-live"
     },
     {
       "kind": "gallery",
       "section": "play",
-      "series": "AR-037・038　／　畫面定案參考",
-      "title": "出擊與讀取",
-      "intro": "出擊頁提供隊伍與操作；讀取頁讓出中央給 Logo、衛焰和畢方，進度集中在底部。",
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "從暫停到結算",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
       "items": [
         {
-          "file": "03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png",
-          "label": "出擊簡報"
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/07_pause.jpg",
+          "label": "暫停"
         },
         {
-          "file": "03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png",
-          "label": "載入畫面"
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/08_blessing.jpg",
+          "label": "祝福"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/09_boss.jpg",
+          "label": "首領"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/10_victory.jpg",
+          "label": "勝利"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/11_defeat.jpg",
+          "label": "敗北"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "play",
+      "series": "實機紀錄　／　2026.12.11",
+      "title": "橫式與巨獸決戰",
+      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/12_combat_landscape.jpg",
+          "label": "橫式戰鬥"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/13_kaiju_clash.jpg",
+          "label": "決戰"
+        },
+        {
+          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/14_kaiju_after.jpg",
+          "label": "交鋒後"
         }
       ],
       "columns": 2,
@@ -1268,194 +2680,89 @@
     {
       "kind": "gallery",
       "section": "play",
-      "series": "AR-040　／　技能與操作圖示",
-      "title": "戰鬥圖示　1",
-      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "送行｜人物與旁白",
+      "intro": "1-1 的旁白保留城市全景。人物開口時，姓名與台詞直接疊在半身像下方。",
+      "columns": 4,
       "items": [
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_atk_v3.png",
-          "label": "火拳連擊"
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/01-narration.png",
+          "label": "序章　城市全景"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_flamedash_v3.png",
-          "label": "爆炎衝刺"
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/02-sijing.png",
+          "label": "司鏡　送行"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_featherkick_v4.png",
-          "label": "焰羽迴踢"
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/03-weiyan.png",
+          "label": "衛焰　微笑"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_ult_v3.png",
-          "label": "畢方焚天"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_atk_v3.png",
-          "label": "雷槍突刺"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_chain_v4.png",
-          "label": "連鎖閃電"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_stomp_v3.png",
-          "label": "夔足雷踏"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_ult_v3.png",
-          "label": "雷霆萬鈞"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_atk_v4.png",
-          "label": "遠程狐火"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_healzone_v3.png",
-          "label": "治療區・淨化"
+          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/04-shenting.png",
+          "label": "沈霆　叮囑"
         }
       ],
-      "columns": 5,
-      "background": "#192B38"
+      "anchor": "ui-dialogue"
     },
     {
       "kind": "gallery",
       "section": "play",
-      "series": "AR-040　／　技能與操作圖示",
-      "title": "戰鬥圖示　2",
-      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "朱厭｜從甦醒到求救",
+      "intro": "1-2 的十二句台詞依序讀過甦醒、降臨、打賭與喚醒。朱厭開口時保留原畫中正在消散的人影。",
+      "columns": 4,
       "items": [
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_foxorbs_v3.png",
-          "label": "狐火散華"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/weiyan.jpg",
+          "label": "朱厭甦醒　衛焰"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_ult_v3.png",
-          "label": "九尾天狐"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/yueli.jpg",
+          "label": "降臨　月璃"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_atk_v3.png",
-          "label": "晝光弧"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/baizhi.jpg",
+          "label": "打賭　白芷"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_dayshield_v3.png",
-          "label": "晝之盾"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_nightveil_v3.png",
-          "label": "瞑之幕"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_ult_v3.png",
-          "label": "聖女的奇蹟"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_atk_v4.png",
-          "label": "水刃"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_tidedash_v3.png",
-          "label": "潮汐突進"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_glide_v3.png",
-          "label": "飛魚躍"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_ult_v3.png",
-          "label": "文鰩潮嘯"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/zhuyan.jpg",
+          "label": "喚醒　朱厭"
         }
-      ],
-      "columns": 5,
-      "background": "#192B38"
+      ]
     },
     {
       "kind": "gallery",
       "section": "play",
-      "series": "AR-040　／　技能與操作圖示",
-      "title": "戰鬥圖示　3",
-      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "series": "AR-040　／　半身對話實機審稿",
+      "title": "海瀾｜伏擊與記憶",
+      "intro": "2-1 的海瀾把衛焰視為敵人。到了 2-2，九張臉勾起她的漁村記憶，同一人物由憤怒轉為悲傷。",
+      "columns": 2,
       "items": [
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_atk_v3.png",
-          "label": "岩拳"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-angry.jpg",
+          "label": "2-1　沉沒港區"
         },
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_shell_v3.png",
-          "label": "玄甲盾"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_quake_v4.png",
-          "label": "旋龜震地"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_ult_v3.png",
-          "label": "旋龜鎮岳"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_divine_bifang_v4.png",
-          "label": "神焰・畢方"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_dodge_v3.png",
-          "label": "閃避"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_switch_v3.png",
-          "label": "切換"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_shenting_v4.png",
-          "label": "雷火同心"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_shenting_baizhi_v3.png",
-          "label": "雷狐淨天"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_baizhi_v4.png",
-          "label": "焰狐並肩"
+          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-sad.jpg",
+          "label": "2-2　深海神殿"
         }
-      ],
-      "columns": 5,
-      "background": "#192B38"
+      ]
     },
     {
       "kind": "gallery",
       "section": "play",
-      "series": "AR-040　／　技能與操作圖示",
-      "title": "戰鬥圖示　4",
-      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "title": "石破的對白鏡頭",
+      "series": "AR-042　／　遊戲實拍",
+      "intro": "開發審稿版在六段劇情的九句台詞接入新立繪。圖中可見字幕上緣與角色眉眼的位置。",
       "items": [
         {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_yueli_weiyan_v4.png",
-          "label": "晝焰鎮魂"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_hailan_shipo_v3.png",
-          "label": "潮岩共陣"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhuyan_v3.png",
-          "label": "朱厭"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_xiangliu_v3.png",
-          "label": "相柳"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_kui_v3.png",
-          "label": "夔"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_paoxiao_v3.png",
-          "label": "狍鴞"
-        },
-        {
-          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhulong_v3.png",
-          "label": "燭龍"
+          "file": "03_endless_war/assets/records/ar042_portrait_delivery/in-game.webp",
+          "label": "4-1　石破"
         }
       ],
-      "columns": 5,
-      "background": "#192B38"
+      "columns": 1,
+      "background": "#182b35",
+      "image_scale": 1.36
     },
     {
       "kind": "gallery",
@@ -1506,7 +2813,8 @@
         }
       ],
       "columns": 5,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "ui-components"
     },
     {
       "kind": "gallery",
@@ -1713,8 +3021,337 @@
       "background": "#192B38"
     },
     {
+      "kind": "plate",
+      "section": "play",
+      "asset": "ar040_v23_controls",
+      "title": "技能與按鈕三態",
+      "caption": "海瀾的浪頭收成刃尖，衛焰與沈霆的分叉閃電穿過火焰。主、次按鈕沿用定案的玉色箭頭輪廓，以明暗區分操作狀態。",
+      "source": "AR-040 V2.3・美術審稿"
+    },
+    {
       "kind": "gallery",
       "section": "play",
+      "series": "DOT　／　V2.3 複審紀錄",
+      "title": "主面板的飾件與伸縮",
+      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/records/ar040_director_review_v2/panels-before-after.jpg",
+          "label": "DOT 複審對照稿"
+        }
+      ],
+      "columns": 1,
+      "background": "#192B38"
+    },
+    {
+      "kind": "chapter",
+      "section": "effects",
+      "title": "技能、大招與戰鬥特效",
+      "asset": "style02",
+      "links": [
+        {
+          "label": "角色大招原畫與藝術字",
+          "target": "ui-ult"
+        },
+        {
+          "label": "技能與動作圖示",
+          "target": "skill-icons"
+        },
+        {
+          "label": "集中線、遮罩與預警",
+          "target": "skill-lines"
+        },
+        {
+          "label": "元素、喚醒與衝擊",
+          "target": "ui-fx"
+        }
+      ]
+    },
+    {
+      "kind": "portrait",
+      "title": "小隊合力技",
+      "section": "effects",
+      "asset": "style02",
+      "caption": "三位成員在護欄之間形成三角。衛焰的火拳切入攻擊扇面，雷槍與狐火從兩側支援；右下方的異化核心仍有獨立輪廓。",
+      "eyebrow": "直式戰鬥",
+      "note": "主要人物集中在畫面中段，頂部留給隊伍資訊，底部留給搖桿與拇指操作。"
+    },
+    {
+      "kind": "portrait",
+      "asset": "manga",
+      "title": "畢方焚天",
+      "caption": "衛焰的拳頭伸向鏡頭，火翼橫切戰場。紅金色的「畢方焚天」從左下向右挑起，直接壓在拳頭前方。",
+      "section": "effects",
+      "eyebrow": "衛焰　／　喊招演出",
+      "source": "使用者定案原圖",
+      "note": "本頁嵌入使用者提供的完整定案截圖。背景、人物、字的位置與前後層次均以右圖為準。",
+      "anchor": "ui-ult"
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "title": "雷、狐火與聖光",
+      "series": "AR-040・044　／　大招插畫與藝術字",
+      "intro": "上排為角色大招原畫，下排為繁中評測專用的透明藝術字。整體入場、字形及位置待使用者驗收。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_shenting_composition.webp",
+          "label": "沈霆"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_baizhi_composition.webp",
+          "label": "白芷"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_yueli_composition.webp",
+          "label": "月璃"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_shenting_zh-Hant.png",
+          "label": "沈霆・繁中藝術字",
+          "background": "#16212e"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_baizhi_zh-Hant.png",
+          "label": "白芷・繁中藝術字",
+          "background": "#16212e"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_yueli_zh-Hant.png",
+          "label": "月璃・繁中藝術字",
+          "background": "#16212e"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "title": "水與岩",
+      "series": "AR-040・044　／　大招插畫與藝術字",
+      "intro": "上排為角色大招原畫，下排為繁中評測專用的透明藝術字。整體入場、字形及位置待使用者驗收。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_hailan_composition.webp",
+          "label": "海瀾"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_shipo_composition.webp",
+          "label": "石破"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_hailan_zh-Hant.png",
+          "label": "海瀾・繁中藝術字",
+          "background": "#16212e"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_shipo_zh-Hant.png",
+          "label": "石破・繁中藝術字",
+          "background": "#16212e"
+        }
+      ],
+      "columns": 2,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　1",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_atk_v3.png",
+          "label": "火拳連擊"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_flamedash_v3.png",
+          "label": "爆炎衝刺"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_featherkick_v4.png",
+          "label": "焰羽迴踢"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_weiyan_ult_v3.png",
+          "label": "畢方焚天"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_atk_v3.png",
+          "label": "雷槍突刺"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_chain_v4.png",
+          "label": "連鎖閃電"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_stomp_v3.png",
+          "label": "夔足雷踏"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shenting_ult_v3.png",
+          "label": "雷霆萬鈞"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_atk_v4.png",
+          "label": "遠程狐火"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_healzone_v3.png",
+          "label": "治療區・淨化"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38",
+      "anchor": "skill-icons"
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　2",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_foxorbs_v3.png",
+          "label": "狐火散華"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_baizhi_ult_v3.png",
+          "label": "九尾天狐"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_atk_v3.png",
+          "label": "晝光弧"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_dayshield_v3.png",
+          "label": "晝之盾"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_nightveil_v3.png",
+          "label": "瞑之幕"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_yueli_ult_v3.png",
+          "label": "聖女的奇蹟"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_atk_v4.png",
+          "label": "水刃"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_tidedash_v3.png",
+          "label": "潮汐突進"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_glide_v3.png",
+          "label": "飛魚躍"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_hailan_ult_v3.png",
+          "label": "文鰩潮嘯"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　3",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_atk_v3.png",
+          "label": "岩拳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_shell_v3.png",
+          "label": "玄甲盾"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_quake_v4.png",
+          "label": "旋龜震地"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_shipo_ult_v3.png",
+          "label": "旋龜鎮岳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_divine_bifang_v4.png",
+          "label": "神焰・畢方"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_dodge_v3.png",
+          "label": "閃避"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_switch_v3.png",
+          "label": "切換"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_shenting_v4.png",
+          "label": "雷火同心"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_shenting_baizhi_v3.png",
+          "label": "雷狐淨天"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_weiyan_baizhi_v4.png",
+          "label": "焰狐並肩"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
+      "series": "AR-040　／　技能與操作圖示",
+      "title": "戰鬥圖示　4",
+      "intro": "以操作時的圓框樣式排列。圖下保留技能或動作的繁中名稱。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_yueli_weiyan_v4.png",
+          "label": "晝焰鎮魂"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_skill_bond_hailan_shipo_v3.png",
+          "label": "潮岩共陣"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhuyan_v3.png",
+          "label": "朱厭"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_xiangliu_v3.png",
+          "label": "相柳"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_kui_v3.png",
+          "label": "夔"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_paoxiao_v3.png",
+          "label": "狍鴞"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/icons/endless_war_icon_soul_zhulong_v3.png",
+          "label": "燭龍"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38"
+    },
+    {
+      "kind": "gallery",
+      "section": "effects",
       "series": "AR-041　／　戰鬥特效",
       "title": "線條、紋理與預警　1",
       "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
@@ -1761,11 +3398,12 @@
         }
       ],
       "columns": 4,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "skill-lines"
     },
     {
       "kind": "gallery",
-      "section": "play",
+      "section": "effects",
       "series": "AR-041　／　戰鬥特效",
       "title": "線條、紋理與預警　2",
       "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
@@ -1816,7 +3454,7 @@
     },
     {
       "kind": "gallery",
-      "section": "play",
+      "section": "effects",
       "series": "AR-041　／　戰鬥特效",
       "title": "線條、紋理與預警　3",
       "intro": "明暗底色分別展示墨線、發光圖層與遮罩。",
@@ -1852,111 +3490,7 @@
     },
     {
       "kind": "gallery",
-      "section": "play",
-      "series": "實機紀錄　／　2026.12.11",
-      "title": "從標題到戰鬥",
-      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/01_title.jpg",
-          "label": "標題"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/02_settings.jpg",
-          "label": "設定"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/03_story.jpg",
-          "label": "對話"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/04_loading.jpg",
-          "label": "載入"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/05_briefing.jpg",
-          "label": "簡報"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/06_combat_hud.jpg",
-          "label": "戰鬥"
-        }
-      ],
-      "columns": 6,
-      "background": "#192B38"
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
-      "series": "實機紀錄　／　2026.12.11",
-      "title": "從暫停到結算",
-      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/07_pause.jpg",
-          "label": "暫停"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/08_blessing.jpg",
-          "label": "祝福"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/09_boss.jpg",
-          "label": "首領"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/10_victory.jpg",
-          "label": "勝利"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/11_defeat.jpg",
-          "label": "敗北"
-        }
-      ],
-      "columns": 5,
-      "background": "#192B38"
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
-      "series": "實機紀錄　／　2026.12.11",
-      "title": "橫式與巨獸決戰",
-      "intro": "收錄此版本的實際遊戲畫面，供介面設計與實作對照。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/12_combat_landscape.jpg",
-          "label": "橫式戰鬥"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/13_kaiju_clash.jpg",
-          "label": "決戰"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_screen_tour_2026-12-11/14_kaiju_after.jpg",
-          "label": "交鋒後"
-        }
-      ],
-      "columns": 2,
-      "background": "#192B38"
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
-      "series": "DOT　／　V2.3 複審紀錄",
-      "title": "主面板的飾件與伸縮",
-      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_director_review_v2/panels-before-after.jpg",
-          "label": "DOT 複審對照稿"
-        }
-      ],
-      "columns": 1,
-      "background": "#192B38"
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
+      "section": "effects",
       "series": "DOT　／　V2.3 複審紀錄",
       "title": "技能圖示與預警紋理",
       "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
@@ -1971,413 +3505,224 @@
     },
     {
       "kind": "gallery",
-      "section": "play",
-      "series": "AR-040　／　半身對話實機審稿",
-      "title": "送行｜人物與旁白",
-      "intro": "1-1 的旁白保留城市全景。人物開口時，姓名與台詞直接疊在半身像下方。",
-      "columns": 4,
+      "section": "effects",
+      "title": "火、雷與聖光",
+      "series": "AR-041　／　特效圖集",
+      "intro": "白金聖羽與青白狐火各有輪廓；兩色雷條各備四種分岔。",
       "items": [
         {
-          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/01-narration.png",
-          "label": "序章　城市全景"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_flame_v1.png",
+          "label": "火焰",
+          "cell": [
+            4,
+            8
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/02-sijing.png",
-          "label": "司鏡　送行"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_fire_feather_v1.png",
+          "label": "火羽",
+          "cell": [
+            4,
+            8
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/03-weiyan.png",
-          "label": "衛焰　微笑"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_lightning_blue_v1.png",
+          "label": "藍白分岔閃電",
+          "cell": [
+            2,
+            2
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_dialogue_review/04-shenting.png",
-          "label": "沈霆　叮囑"
-        }
-      ]
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
-      "series": "AR-040　／　半身對話實機審稿",
-      "title": "朱厭｜從甦醒到求救",
-      "intro": "1-2 的十二句台詞依序讀過甦醒、降臨、打賭與喚醒。朱厭開口時保留原畫中正在消散的人影。",
-      "columns": 4,
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/weiyan.jpg",
-          "label": "朱厭甦醒　衛焰"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_lightning_violet_v1.png",
+          "label": "紫電分岔閃電",
+          "cell": [
+            2,
+            2
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/yueli.jpg",
-          "label": "降臨　月璃"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_foxfire_v1.png",
+          "label": "青白狐火",
+          "cell": [
+            4,
+            4
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/baizhi.jpg",
-          "label": "打賭　白芷"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_sacred_feather_v1.png",
+          "label": "白金聖羽",
+          "cell": [
+            4,
+            4
+          ]
         },
         {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/zhuyan.jpg",
-          "label": "喚醒　朱厭"
-        }
-      ]
-    },
-    {
-      "kind": "gallery",
-      "section": "play",
-      "series": "AR-040　／　半身對話實機審稿",
-      "title": "海瀾｜伏擊與記憶",
-      "intro": "2-1 的海瀾把衛焰視為敵人。到了 2-2，九張臉勾起她的漁村記憶，同一人物由憤怒轉為悲傷。",
-      "columns": 2,
-      "items": [
-        {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-angry.jpg",
-          "label": "2-1　沉沒港區"
-        },
-        {
-          "file": "03_endless_war/assets/records/ar040_story_chapters_review/hailan-sad.jpg",
-          "label": "2-2　深海神殿"
-        }
-      ]
-    },
-    {
-      "kind": "plate",
-      "section": "play",
-      "asset": "ar040_v23_controls",
-      "title": "技能與按鈕三態",
-      "caption": "海瀾的浪頭收成刃尖，衛焰與沈霆的分叉閃電穿過火焰。主、次按鈕沿用定案的玉色箭頭輪廓，以明暗區分操作狀態。",
-      "source": "AR-040 V2.3・美術審稿"
-    },
-    {
-      "kind": "landscape",
-      "section": "play",
-      "asset": "ar051_miniboss01",
-      "title": "1-1 首領｜小型巨獸",
-      "eyebrow": "AR-051 B ／ 建模三視圖",
-      "caption": "正面可見前肢的承重姿態；側面標出赤晶由肩背向臀部收短的輪廓；背面則呈現鏽綠甲片的搭接順序。模型站高約 4.3 公尺。",
-      "source": "sheet18 V3 ／ 三視輸入圖待審"
-    },
-    {
-      "kind": "portrait",
-      "section": "play",
-      "asset": "ar040_central_station_briefing_phone",
-      "title": "中央車站｜出擊確認",
-      "eyebrow": "1-1 ／ 手機直式",
-      "caption": "中央車站的斷軌與列車交代任務地點。下方並列衛焰、沈霆與白芷，出擊和返回各占半欄，外緣對齊隊伍卡。",
-      "note": "390 × 844 px；雙鍵各寬 171 px，中距 12 px。",
-      "source": "AR-040 ／ 出擊簡報美術審稿"
-    },
-    {
-      "kind": "landscape",
-      "title": "末世都市",
-      "section": "places",
-      "asset": "scene01",
-      "caption": "三道灼亮爪痕切開近景的交通平台。越過高架軌道和仍亮著燈的樓宇，水面彼端的青光反應爐塔標出城市的能源中心。",
-      "eyebrow": "地標與氣氛",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "末世都市・模組",
-      "section": "places",
-      "asset": "scene02",
-      "caption": "同一段高架道從完整、開裂，演進到橋面斷落。下排的三道爪痕、避難棚暖燈和反應爐塔，讓場景組裝時仍留有居民與朱厭的痕跡。",
-      "eyebrow": "材質與模組",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "深海",
-      "section": "places",
-      "asset": "scene03",
-      "caption": "前景的漁網和浮標仍是漁村的生活痕跡。透過青綠色水體，光束照到遠處的青銅神殿門，為沉沒港區留下方向感。",
-      "eyebrow": "地標與氣氛",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "深海・模組",
-      "section": "places",
-      "asset": "scene04",
-      "caption": "海蝕表面、珊瑚和青銅遺構共用一組色調。航港物件保留人造輪廓，即使浸在水中也讀得出用途。",
-      "eyebrow": "材質與模組",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "雷暴",
-      "section": "places",
-      "asset": "scene05",
-      "caption": "列車沿高架導軌往返浮島車站，車底的箱梁連續跨過雲隙。高處的鎖鏈獨立錨定塔身與浮島；塔頂引雷，行車路線穿過下層。",
-      "eyebrow": "地標與氣氛",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "雷暴・模組",
-      "section": "places",
-      "asset": "scene06",
-      "caption": "組裝時，車廂、導軌與橋墩共用行車軸線，箱梁要延伸到月台。鎖鏈另接獨立錨座，放在軌道上方的遠景；引雷構件集中於塔頂。",
-      "eyebrow": "材質與模組",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "大地礦場",
-      "section": "places",
-      "asset": "scene07",
-      "caption": "巨型採掘機與營地立在不同高度的礦坑平台。橘紅熔流沿右側岩壁流入圓形熔爐，亮度最強的位置帶出地心的熱源。",
-      "eyebrow": "地標與氣氛",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "大地礦場・模組",
-      "section": "places",
-      "asset": "scene08",
-      "caption": "採掘機、礦車、護欄、纜盤與熔爐分別成件。橘光集中在礦坑和危險地板，與可供掩護的金屬設備區隔開來。",
-      "eyebrow": "材質與模組",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "崑崙核心・白晝",
-      "section": "places",
-      "asset": "scene09",
-      "caption": "燭龍睜眼，暖金色光束落在山海核上。環形反應爐與通往結晶的棧橋建立固定地標，方便與下一頁的夜景對照。",
-      "eyebrow": "晝夜對照",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "崑崙核心・黑夜",
-      "section": "places",
-      "asset": "scene10",
-      "caption": "相同位置的棧橋、結晶與支架轉入暗藍。閉合的眼與冷色能量仍然勾出核心輪廓，照明改變時空間方向保持連續。",
-      "eyebrow": "晝夜對照",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "崑崙核心・模組",
-      "section": "places",
-      "asset": "scene11",
-      "caption": "左右對照同一批構件。白晝的眼張開，夜側的眼閉合；結晶、護欄、控制臺和燈具保留各自的輪廓。",
-      "eyebrow": "材質與模組",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "landscape",
-      "title": "鏡淵",
-      "section": "places",
-      "asset": "scene12",
-      "caption": "五區景象映在左右的破碎鏡面，視線沿著懸浮光環向上匯聚。倒懸古鐘與逆流的水珠呼應一次次世界重置。",
-      "eyebrow": "隱藏區域",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "portrait",
-      "title": "覺醒者訓練所",
-      "section": "places",
-      "asset": "scene13",
-      "caption": "陽光穿過弧形玻璃頂，落在學生聚坐的長椅上。植栽和休息區讓訓練所像個家，兩側高處的鏡面裝置卻始終朝向中庭。",
-      "eyebrow": "直式基地",
-      "source": "區域視覺設定"
-    },
-    {
-      "kind": "plate",
-      "title": "朱厭",
-      "section": "beasts",
-      "asset": "beast11",
-      "caption": "如猿、白首、赤足。士兵狗牌和殘破軍裝埋在巨軀上，指向無限動力第一位志願受試者。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "相柳",
-      "section": "beasts",
-      "asset": "beast12",
-      "caption": "九個帶人面的蛇首來自海瀾的漁村。漁網、浮標和殘船把深海首領與被吞沒的生活連在一起。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "夔",
-      "section": "beasts",
-      "asset": "beast13",
-      "caption": "無角、單足的雷獸保留沈霆的銀鬃、外套殘片與雷槍。玩家和昔日隊友交戰時，身分仍可辨識。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "狍鴞",
-      "section": "beasts",
-      "asset": "beast14",
-      "caption": "羊身人面、目在腋下。外露的獸核與軍徽把吞噬獸核的嚴烈連回獵獸部隊。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "燭龍",
-      "section": "beasts",
-      "asset": "beast15",
-      "caption": "白崇的研究袍仍留在赤色蛇身上方。日光與夜色落在同一張臉上，指向燭龍睜眼為晝、閉眼為夜的力量；細部圖保留實驗裝置。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "藏鏡者・帝江",
-      "section": "beasts",
-      "asset": "beast16",
-      "caption": "六足四翼、無面而赤。臉的位置以鏡面映出對手，讓神祇的凝視和「回到神界」的執念有了可見形狀。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "混沌古神群",
-      "section": "beasts",
-      "asset": "beast17",
-      "caption": "儵與忽一黑一白，與西王母、刑天同列。這些古神在隱藏章伸出援手，讓各異的輪廓共同承擔神聖感。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "title": "小型巨獸與獵獸部隊",
-      "section": "beasts",
-      "asset": "beast18",
-      "caption": "從衝撞獸到飛行獸，各以輪廓預告行動。異化結晶呈丹紅，鏽綠青銅嵌在護甲上；腰牌、殘布與身分證件透露牠們曾經是人。",
-      "source": "巨獸造型設定"
-    },
-    {
-      "kind": "plate",
-      "asset": "giant",
-      "title": "巨靈畢方",
-      "caption": "衛焰融進胸口火核，單足的火鶴以跳躍接滑翔。看胸核中的人影與眼部反應，可以分辨他能否控制巨靈。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "plate",
-      "asset": "divine",
-      "title": "神焰・畢方",
-      "caption": "古神授予的青銅金紋與神將甲改變了翼根和胸甲的輪廓。白喙、單足與火核把神焰形態連回衛焰。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "plate",
-      "asset": "scale",
-      "title": "巨獸雙尺度",
-      "caption": "同一隻首領在副本房間與都市決戰有兩種尺度。下排以人為基準，上排以建築為參照，供場景與角色放在同一鏡頭內比對。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "portrait",
-      "asset": "citytransition",
-      "title": "從副本到都市決戰",
-      "caption": "房內首領恢復原尺度。衛焰按住耳罩、與火核同步，視角從人身拉到整座城市。",
-      "section": "beasts",
-      "eyebrow": "六格轉場",
-      "source": "六格轉場・審稿版"
-    },
-    {
-      "kind": "landscape",
-      "asset": "citykaiju",
-      "title": "巨靈畢方對朱厭",
-      "caption": "反應爐塔位於兩獸之間。前景的道路和車輛交代尺度，白首朱厭與展翼畢方各有一塊完整剪影。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "landscape",
-      "asset": "cityarena",
-      "title": "反應爐街區・決戰場地",
-      "caption": "高架、站棚和街廓把巨獸的移動路徑圍成一圈；並排的完整、半毀與倒塌狀態供場景製作比對。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "landscape",
-      "asset": "cityposes",
-      "title": "朱厭決戰・交鋒姿勢",
-      "caption": "從近身相持、擊退到大招對撞，三格比較巨獸重心與翼勢的變化。",
-      "section": "beasts",
-      "eyebrow": "巨獸決戰",
-      "source": "巨獸決戰・審稿版"
-    },
-    {
-      "kind": "gallery",
-      "section": "beasts",
-      "series": "AR-036・AR-039　／　建模前置",
-      "title": "人形與朱厭的模型輸入圖",
-      "intro": "前三張為人物正面，右側為朱厭三視圖。這批供建模比對，模型另行交付。",
-      "items": [
-        {
-          "file": "03_endless_war/assets/source/model/characters/endless_war_model01_weiyan_input_front_v2.png",
-          "label": "衛焰"
-        },
-        {
-          "file": "03_endless_war/assets/source/model/characters/endless_war_model02_shenting_input_front_v2.png",
-          "label": "沈霆"
-        },
-        {
-          "file": "03_endless_war/assets/source/model/characters/endless_war_model03_baizhi_input_front_v2.png",
-          "label": "白芷"
-        },
-        {
-          "file": "03_endless_war/assets/source/model/beasts/endless_war_beast01_zhuyan_input_turnaround_v2.png",
-          "label": "朱厭"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_halo_v1.png",
+          "label": "白金光環",
+          "cell": [
+            4,
+            4
+          ]
         }
       ],
       "columns": 4,
-      "background": "#C6D4D4"
+      "background": "#182b35",
+      "anchor": "ui-fx",
+      "image_scale": 1.36
     },
     {
       "kind": "gallery",
-      "section": "beasts",
-      "series": "DOT　／　V2.3 複審紀錄",
-      "title": "劇情與建模圖修訂",
-      "intro": "依總監交接保留本輪校樣；正式採用狀態以複審記錄為準。",
+      "section": "effects",
+      "title": "水勢與碎岩",
+      "series": "AR-041　／　特效圖集",
+      "intro": "水花向上濺起，浪線橫向推進；岩塊與外散碎石各自成形。",
       "items": [
         {
-          "file": "03_endless_war/assets/records/ar040_director_review_v2/cinematics-models-proof.jpg",
-          "label": "DOT 複審對照稿"
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_splash_v1.png",
+          "label": "水花",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_wave_v1.png",
+          "label": "浪線",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_rocks_v1.png",
+          "label": "岩塊",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_shards_v1.png",
+          "label": "碎石",
+          "cell": [
+            4,
+            4
+          ]
         }
       ],
-      "columns": 1,
-      "background": "#192B38"
+      "columns": 4,
+      "background": "#182b35",
+      "image_scale": 1.36
     },
     {
-      "kind": "portrait",
-      "title": "青銅之鐘",
-      "section": "music",
-      "asset": "cover33",
-      "caption": "懸在鏡淵的古鐘把時間重置畫成一道道向外擴散的環。鐘下的小隊背影提供了神域的尺度。",
-      "eyebrow": "Trance",
-      "source": "專輯封面設定"
+      "kind": "gallery",
+      "section": "effects",
+      "title": "獸核與喚醒",
+      "series": "AR-041　／　特效圖集",
+      "intro": "對照異化核心、人形從核心散出、時間倒轉與鏡面碎裂。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_beast_core_v1.png",
+          "label": "獸核脈光",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_awakening_v1.png",
+          "label": "人性回歸",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_reverse_clock_v1.png",
+          "label": "逆熵時鐘",
+          "cell": [
+            4,
+            6
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_mirror_crack_v1.png",
+          "label": "鏡面裂痕",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 4,
+      "background": "#182b35",
+      "image_scale": 1.36
     },
     {
-      "kind": "portrait",
-      "title": "實惟帝江也",
-      "section": "music",
-      "asset": "cover34",
-      "caption": "六足四翼的帝江在編鐘之間現身。鏡面佔據臉部位置，丹火和青銅金將視線抬向上方。",
-      "eyebrow": "Trance",
-      "source": "專輯封面設定"
+      "kind": "gallery",
+      "section": "effects",
+      "title": "巨獸衝擊與閃避",
+      "series": "AR-041　／　特效圖集",
+      "intro": "塵浪、翼掃與腳印交代撞擊方向，閃避殘影保留移動姿態。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_building_dust_v1.png",
+          "label": "建築碎裂塵爆",
+          "cell": [
+            4,
+            8
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_wing_sweep_v1.png",
+          "label": "火翼掃擊殘影",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_footprint_v1.png",
+          "label": "巨獸腳印衝擊",
+          "cell": [
+            4,
+            4
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/endless_war_fx_dodge_echo_v1.png",
+          "label": "閃避殘影",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 4,
+      "background": "#182b35",
+      "image_scale": 1.36
     },
     {
-      "kind": "portrait",
-      "title": "逆神之意",
+      "kind": "chapter",
       "section": "music",
-      "asset": "cover35",
-      "caption": "衛焰穿著白橙街服衝向帝江，畢方的火翼在他身後展開。神火與深藍虛空沿相反的對角線相撞，上方的古神輪廓見證最後一擊。",
-      "eyebrow": "Dark Trance",
-      "source": "專輯封面設定"
+      "title": "音樂與封面",
+      "asset": "musicOpener",
+      "links": [
+        {
+          "label": "原聲帶 01–12",
+          "target": "music-01"
+        },
+        {
+          "label": "原聲帶 13–24",
+          "target": "music-13"
+        },
+        {
+          "label": "原聲帶 25–30",
+          "target": "music-25"
+        }
+      ]
     },
     {
       "kind": "gallery",
@@ -2412,7 +3757,8 @@
         }
       ],
       "columns": 3,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "music-01"
     },
     {
       "kind": "gallery",
@@ -2482,7 +3828,8 @@
         }
       ],
       "columns": 3,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "music-13"
     },
     {
       "kind": "gallery",
@@ -2552,11 +3899,492 @@
         }
       ],
       "columns": 3,
-      "background": "#192B38"
+      "background": "#192B38",
+      "anchor": "music-25"
+    },
+    {
+      "kind": "chapter",
+      "section": "hidden",
+      "title": "鏡淵與隱藏章",
+      "asset": "scene12",
+      "links": [
+        {
+          "label": "鏡淵劇情 CG20–24",
+          "target": "extra-story"
+        },
+        {
+          "label": "完整人物與古神設定",
+          "target": "extra-cast"
+        },
+        {
+          "label": "神焰畢方與鏡淵決戰",
+          "target": "extra-fight"
+        },
+        {
+          "label": "隱藏章封面與片尾曲",
+          "target": "extra-music"
+        }
+      ]
     },
     {
       "kind": "gallery",
-      "section": "music",
+      "section": "hidden",
+      "series": "AR-042　／　劇情插畫",
+      "title": "鏡淵與重建",
+      "intro": "內部設定・隱藏章劇透。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg20_mirror-shatters.png",
+          "label": "20　鏡碎"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg21_sijing-reveal.png",
+          "label": "21　藏鏡者"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg22_gods-descend_v2.png",
+          "label": "22　諸神降臨"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg23_divine-bifang.png",
+          "label": "23　神焰畢方"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_cg24_order-restored.png",
+          "label": "24　秩序重建"
+        }
+      ],
+      "columns": 5,
+      "background": "#192B38",
+      "anchor": "extra-story"
+    },
+    {
+      "kind": "portrait",
+      "section": "hidden",
+      "title": "諸神降臨",
+      "asset": "cg22-final",
+      "caption": "儵與忽在鏡廳一側並立，西王母、刑天與燭龍各據一方。新版向下延展鏡面，保留五神的位置，讓下緣承接字幕。",
+      "eyebrow": "CG22　／　941 × 1672",
+      "source": "CG22　／　941 × 1672"
+    },
+    {
+      "kind": "cast_index",
+      "title": "神相與古神索引",
+      "section": "hidden",
+      "intro": "此區收錄會揭示角色身分的原設定與神相。點姓名查看造型，右欄可前往完整設定。",
+      "items": [
+        {
+          "name": "衛焰・終極覺醒",
+          "spirit": "畢方・覺醒",
+          "note": "隱藏章　／　終極覺醒。神焰與畢方靈相。",
+          "target": "char07"
+        },
+        {
+          "name": "院長司鏡",
+          "spirit": "帝江",
+          "note": "鏡淵揭示院長真身。",
+          "target": "char10"
+        },
+        {
+          "name": "儵",
+          "spirit": "儵・時間神力的微型顯形",
+          "note": "混沌古神・南海的時間之神。小型光靈取自儵自身的神力，屬視覺提案。",
+          "target": "cast09"
+        },
+        {
+          "name": "忽",
+          "spirit": "忽・時間神力的微型顯形",
+          "note": "混沌古神・北海的時間之神。小型光靈取自忽自身的神力，屬視覺提案。",
+          "target": "cast10"
+        },
+        {
+          "name": "西王母",
+          "spirit": "西王母・豹尾神相的微型顯形",
+          "note": "混沌古神・掌天災與刑罰。小型神相取自她自己的神力，屬視覺提案。",
+          "target": "cast11"
+        },
+        {
+          "name": "刑天",
+          "spirit": "刑天・干戚神相的微型顯形",
+          "note": "混沌古神・持干戚的戰神。小型神相與本體共用無首輪廓，屬視覺提案。",
+          "target": "cast12"
+        },
+        {
+          "name": "燭龍・自主神相",
+          "spirit": "燭龍・本相的微型顯形",
+          "note": "混沌古神・恢復本來意志的燭龍。此為自主神相。對應月璃、白崇的靈體另見各自角色頁。",
+          "target": "cast13"
+        },
+        {
+          "name": "藏鏡者・帝江真身",
+          "spirit": "帝江・四翼六足的鏡面靈體",
+          "note": "鏡淵・遭放逐的叛神。此頁是司鏡的真身與靈體，兩者沿用同一身分。",
+          "target": "cast14"
+        }
+      ],
+      "anchor": "extra-cast"
+    },
+    {
+      "kind": "plate",
+      "title": "院長司鏡",
+      "section": "hidden",
+      "asset": "char10",
+      "caption": "他在訓練所撫養衛焰和沈霆。鏡片和反射光在溫和的外表裡留下關於藏鏡者的伏筆。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "院長司鏡",
+      "subject": "char10"
+    },
+    {
+      "kind": "plate",
+      "title": "神焰・畢方",
+      "section": "hidden",
+      "asset": "char07",
+      "caption": "畢方的單足鶴形在火光中展翼。把靈體和衛焰並排對照，就能讀出少年與神獸相互呼應的姿態。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "神焰・畢方",
+      "subject": "char07"
+    },
+    {
+      "kind": "plate",
+      "title": "儵",
+      "section": "hidden",
+      "asset": "cast09",
+      "caption": "儵與忽曾參與放逐帝江。當藏鏡者倒轉戰場，兩位古神讓時間重新向前。在群神降臨時與忽成對出場，仍有各自獨立的完整輪廓。",
+      "source": "古神與真身",
+      "spirit": "儵・時間神力的微型顯形",
+      "role": "混沌古神・南海的時間之神",
+      "design_note": "小型光靈取自儵自身的神力，屬視覺提案。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "儵",
+      "subject": "cast09"
+    },
+    {
+      "kind": "plate",
+      "title": "忽",
+      "section": "hidden",
+      "asset": "cast10",
+      "caption": "忽與儵一同介入鏡淵，終止藏鏡者反覆倒轉戰局的優勢。兩神一道把時間交還隊伍，使夥伴的力量能向衛焰會合。",
+      "source": "古神與真身",
+      "spirit": "忽・時間神力的微型顯形",
+      "role": "混沌古神・北海的時間之神",
+      "design_note": "小型光靈取自忽自身的神力，屬視覺提案。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "忽",
+      "subject": "cast10"
+    },
+    {
+      "kind": "plate",
+      "title": "西王母",
+      "section": "hidden",
+      "asset": "cast11",
+      "caption": "西王母在鏡淵與眾神一同現身。她將自己的力量交給衛焰，參與最後的歸一。以豹尾和莊嚴的姿態，讓她從遠景就能與時間雙神區分。",
+      "source": "古神與真身",
+      "spirit": "西王母・豹尾神相的微型顯形",
+      "role": "混沌古神・掌天災與刑罰",
+      "design_note": "小型神相取自她自己的神力，屬視覺提案。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "西王母",
+      "subject": "cast11"
+    },
+    {
+      "kind": "plate",
+      "title": "刑天",
+      "section": "hidden",
+      "asset": "cast12",
+      "caption": "刑天斷首後仍揮舞盾斧。在眾神降臨的一刻，他的身影呼應〈勇氣之魂〉。胸腹的面相、盾與斧是前後左右都要一致的辨識點。",
+      "source": "古神與真身",
+      "spirit": "刑天・干戚神相的微型顯形",
+      "role": "混沌古神・持干戚的戰神",
+      "design_note": "小型神相與本體共用無首輪廓，屬視覺提案。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "刑天",
+      "subject": "cast12"
+    },
+    {
+      "kind": "plate",
+      "title": "燭龍・自主神相",
+      "section": "hidden",
+      "asset": "cast13",
+      "caption": "脫離白崇後，燭龍以自己的意志加入眾神。睜眼與閉眼仍牽動晝夜。此頁記錄牠獨立行動時的人面與蛇身，可與白崇融合形態對讀。",
+      "source": "古神與真身",
+      "spirit": "燭龍・本相的微型顯形",
+      "role": "混沌古神・恢復本來意志的燭龍",
+      "design_note": "此為自主神相。對應月璃、白崇的靈體另見各自角色頁。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "燭龍・自主神相",
+      "subject": "cast13"
+    },
+    {
+      "kind": "plate",
+      "title": "藏鏡者・帝江真身",
+      "section": "hidden",
+      "asset": "cast14",
+      "caption": "主線裡收容小隊的院長司鏡，在鏡淵露出沒有臉的帝江真身。他藉眾人歸一的秩序倒轉時間，唯一目的是回到神界。",
+      "source": "古神與真身",
+      "spirit": "帝江・四翼六足的鏡面靈體",
+      "role": "鏡淵・遭放逐的叛神",
+      "design_note": "此頁是司鏡的真身與靈體，兩者沿用同一身分。"
+    },
+    {
+      "kind": "profile",
+      "section": "hidden",
+      "title": "藏鏡者・帝江真身",
+      "subject": "cast14"
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
+      "title": "五位古神的劇情立繪",
+      "series": "AR-042　／　隱藏章人物",
+      "intro": "儵與忽一黑一白；西王母、刑天與帝江各以單一姿態呈現。五張為劇情設計母圖。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_shu_neutral.png",
+          "label": "儵"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_hu_neutral.png",
+          "label": "忽"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_xiwangmu_neutral.png",
+          "label": "西王母"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_xingtian_neutral.png",
+          "label": "刑天"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/cinematics/endless_war_portrait_dijiang_neutral.png",
+          "label": "帝江"
+        }
+      ],
+      "columns": 5,
+      "background": "#c6d4d4",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "familiars",
+      "section": "hidden",
+      "title": "覺醒與真身的隨行靈體",
+      "items": [
+        {
+          "asset": "spirit07",
+          "title": "畢方（覺醒）",
+          "owner": "神焰・畢方"
+        },
+        {
+          "asset": "spirit10",
+          "title": "帝江",
+          "owner": "院長司鏡"
+        }
+      ]
+    },
+    {
+      "kind": "landscape",
+      "title": "鏡淵",
+      "section": "hidden",
+      "asset": "scene12",
+      "caption": "五區景象映在左右的破碎鏡面，視線沿著懸浮光環向上匯聚。倒懸古鐘與逆流的水珠呼應一次次世界重置。",
+      "eyebrow": "隱藏區域",
+      "source": "區域視覺設定"
+    },
+    {
+      "kind": "plate",
+      "title": "藏鏡者・帝江",
+      "section": "hidden",
+      "asset": "beast16",
+      "caption": "六足四翼、無面而赤。臉的位置以鏡面映出對手，讓神祇的凝視和「回到神界」的執念有了可見形狀。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "title": "混沌古神群",
+      "section": "hidden",
+      "asset": "beast17",
+      "caption": "儵與忽一黑一白，與西王母、刑天同列。這些古神在隱藏章伸出援手，讓各異的輪廓共同承擔神聖感。",
+      "source": "巨獸造型設定"
+    },
+    {
+      "kind": "plate",
+      "asset": "divine",
+      "title": "神焰・畢方",
+      "caption": "古神授予的青銅金紋與神將甲改變了翼根和胸甲的輪廓。白喙、單足與火核把神焰形態連回衛焰。",
+      "section": "hidden",
+      "eyebrow": "巨獸決戰",
+      "source": "巨獸決戰・審稿版",
+      "anchor": "extra-fight"
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
+      "title": "神焰畢方的三態",
+      "series": "AR-041　／　隱藏章靈相",
+      "intro": "待機、出招、失控三段已交付；實戰變身仍待對應事件。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_idle_p01.png",
+          "label": "待機",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_cast_p01.png",
+          "label": "出招",
+          "cell": [
+            2,
+            2
+          ]
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_overdrive_p01.png",
+          "label": "失控",
+          "cell": [
+            2,
+            2
+          ]
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
+      "title": "神焰畢方的大招構圖",
+      "series": "AR-040・044　／　大招插畫與藝術字",
+      "intro": "上排為角色大招原畫，下排為繁中評測專用的透明藝術字。整體入場、字形及位置待使用者驗收。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/cutin_divine_composition.webp",
+          "label": "神焰・畢方"
+        },
+        {
+          "file": "03_endless_war/assets/runtime/ui/ult-gallery/title_divine_zh-Hant.png",
+          "label": "神焰・畢方・繁中藝術字",
+          "background": "#16212e"
+        }
+      ],
+      "columns": 1,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
+      "title": "鏡淵對決的側姿",
+      "series": "AR-043　／　角色分件",
+      "intro": "對照大型角色的獨立側姿與小螢幕戰鬥取景。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_divine_v1.png",
+          "label": "神焰畢方・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_stand_dijiang_v1.png",
+          "label": "帝江・側視"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/endless_war_kaiju_ready_dijiang_v1.png",
+          "label": "帝江・備戰"
+        }
+      ],
+      "columns": 2,
+      "background": "#21323c",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "arena",
+      "section": "hidden",
+      "title": "鏡淵・帝江",
+      "series": "AR-043　／　橫式決戰",
+      "intro": "神焰畢方與無面的巨獸立在鏡室兩端，倒影延伸到中央的交手位置。",
+      "hero": "03_endless_war/assets/source/pic/concept/endless_war_kaiju06_versus_v1.png",
+      "layers": [
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju06_stage_far.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju06_stage_mid.png",
+        "03_endless_war/assets/source/pic/concept/endless_war_kaiju06_stage_near.png"
+      ]
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
+      "title": "帝江的三次交鋒",
+      "series": "AR-043　／　動作原畫",
+      "intro": "由左往右看兩獸的接觸點、受力後的退勢，以及大招交會的方向。",
+      "items": [
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/06_grapple.png",
+          "label": "近身扭打"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/06_knockback.png",
+          "label": "擊退受創"
+        },
+        {
+          "file": "03_endless_war/assets/source/pic/concept/ar043-poses/06_clash.png",
+          "label": "大招對撞"
+        }
+      ],
+      "columns": 3,
+      "background": "#182b35",
+      "image_scale": 1.36
+    },
+    {
+      "kind": "portrait",
+      "title": "青銅之鐘",
+      "section": "hidden",
+      "asset": "cover33",
+      "caption": "懸在鏡淵的古鐘把時間重置畫成一道道向外擴散的環。鐘下的小隊背影提供了神域的尺度。",
+      "eyebrow": "Trance",
+      "source": "專輯封面設定",
+      "anchor": "extra-music"
+    },
+    {
+      "kind": "portrait",
+      "title": "實惟帝江也",
+      "section": "hidden",
+      "asset": "cover34",
+      "caption": "六足四翼的帝江在編鐘之間現身。鏡面佔據臉部位置，丹火和青銅金將視線抬向上方。",
+      "eyebrow": "Trance",
+      "source": "專輯封面設定"
+    },
+    {
+      "kind": "portrait",
+      "title": "逆神之意",
+      "section": "hidden",
+      "asset": "cover35",
+      "caption": "衛焰穿著白橙街服衝向帝江，畢方的火翼在他身後展開。神火與深藍虛空沿相反的對角線相撞，上方的古神輪廓見證最後一擊。",
+      "eyebrow": "Dark Trance",
+      "source": "專輯封面設定"
+    },
+    {
+      "kind": "gallery",
+      "section": "hidden",
       "series": "AR-047　／　原聲帶",
       "title": "配樂封面　31–35",
       "intro": "依專輯播放順序排列。新畫封面的四角雲紋另待統一修訂。",
@@ -2584,165 +4412,11 @@
       ],
       "columns": 3,
       "background": "#192B38"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "衛焰",
-      "subject": "char01"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "沈霆",
-      "subject": "char02"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "白芷",
-      "subject": "char03"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "月璃",
-      "subject": "char04"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "海瀾",
-      "subject": "char05"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "石破",
-      "subject": "char06"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "神焰・畢方",
-      "subject": "char07"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "白崇",
-      "subject": "char08"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "嚴烈",
-      "subject": "char09"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "院長司鏡",
-      "subject": "char10"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "嚴烈的弟弟",
-      "subject": "cast01"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "朱厭的人身",
-      "subject": "cast02"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "海瀾的漁村村民",
-      "subject": "cast03"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "獵獸部隊精英",
-      "subject": "cast04"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "白崇的守衛",
-      "subject": "cast05"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "嚴家的家人",
-      "subject": "cast06"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "訓練所學員",
-      "subject": "cast07"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "重建城市的市民",
-      "subject": "cast08"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "儵",
-      "subject": "cast09"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "忽",
-      "subject": "cast10"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "西王母",
-      "subject": "cast11"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "刑天",
-      "subject": "cast12"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "燭龍・自主神相",
-      "subject": "cast13"
-    },
-    {
-      "kind": "profile",
-      "section": "profiles",
-      "title": "藏鏡者・帝江真身",
-      "subject": "cast14"
-    },
-    {
-      "kind": "spirit_chapter",
-      "section": "spirit_fieldguide"
-    },
-    {
-      "kind": "reserved",
-      "title": "關卡介紹",
-      "section": "levels",
-      "caption": "本章預留給日後的逐關介紹。已收錄的場景與模組可在「區域與材質」查閱；各關的行進路線、房間目標與遭遇安排，將隨後續設計補入。",
-      "target": "places"
     }
   ],
   "source_notes": [
-    "衛焰覺醒分鏡依使用者提供的 15.045 秒、720×1280 直式影片研究演出，以本作角色與場景原創重繪為六格。"
+    "衛焰覺醒分鏡依使用者提供的 15.045 秒、720×1280 直式影片研究演出，以本作角色與場景原創重繪為六格。",
+    "AR-041～043 素材已通過美術總監審稿，遊戲畫面取自開發審稿版本。使用者視覺驗收與 iPhone Safari 真機另行確認。"
   ],
   "character_profiles": "character-profiles.json",
   "spirit_records": "../assets/records/endless_war_spirit_expansion.json"

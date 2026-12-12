@@ -23,6 +23,7 @@ const dev = !quickPass && q.get('dev') === 'all';
 const requestedStage = q.get('stage');
 const flags = {
   dev, quickPass, reduce: q.get('reduce') === '1',
+  spiritReview: dev && q.get('artReview') === 'ar041',
   autostart: requestedStage,
   enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
 };

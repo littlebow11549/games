@@ -1,0 +1,995 @@
+{
+  "request": "AR-041",
+  "format": "RGBA PNG",
+  "frameSize": [
+    512,
+    512
+  ],
+  "pageSize": [
+    1024,
+    1024
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "frameOrder": "row-major; upper-left origin",
+  "blend": "normal alpha on dark scene; additive is optional for emission passes",
+  "status": "art-review",
+  "spirits": [
+    {
+      "id": 1,
+      "slug": "weiyan",
+      "name": "畢方",
+      "source": "assets/source/pic/sheet/endless_war_spirit01_weiyan_v2.png",
+      "sourceCrop": null,
+      "sourceSha256": "12f310841dce2e50b2d77626779361e3b5d6ffe17d7dd02c1255cceb586153e8",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_idle_p01.png",
+              "start": 0,
+              "sha256": "c5b6eba80e486ad5d759899c03e64611fb6302198c5d11c85995c7eafa0fdeb2"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_idle_p02.png",
+              "start": 4,
+              "sha256": "70ce64e0f99fe83e1e08aec78782ab5333d04df01a24a60409ef85cd515280b9"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_cast_p01.png",
+              "start": 0,
+              "sha256": "7bc86316a868cbd733fa1201b494d39644c47132f76d55170deea81148322d24"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_cast_p02.png",
+              "start": 4,
+              "sha256": "2ae497342e4c908bf5e4e18abc4fd193eb2320f50989e8d755051e4cd0da53c2"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit01_weiyan_overdrive_p01.png",
+              "start": 0,
+              "sha256": "11ea44ab2c99af114a231e013d0e6b60b64ff3529f4c8b6f008e57abe023e7ac"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "shenting",
+      "name": "夔",
+      "source": "assets/source/pic/sheet/endless_war_spirit02_shenting.png",
+      "sourceCrop": null,
+      "sourceSha256": "3a727ac94f777ae6a25bd6ef98a72f123ef17c545c2a1ca5064eeb7cc0f95f1e",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_idle_p01.png",
+              "start": 0,
+              "sha256": "5dfec746f85fa4038666b671d9fef93b608b1d87409f472d4669f13f99560404"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_idle_p02.png",
+              "start": 4,
+              "sha256": "e442748a84b14d90211de79678e3965199e3e987be9231b5dd45bffa2163c818"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_cast_p01.png",
+              "start": 0,
+              "sha256": "9f1c82bf77497f8a6c590aa2fe9001bdbaf73919de267c93d62f7887a2fb9175"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_cast_p02.png",
+              "start": 4,
+              "sha256": "5c43b555387fb729ca77ae06b0c2f4b4ab199b5224937e0ff089aaf42c86c287"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit02_shenting_overdrive_p01.png",
+              "start": 0,
+              "sha256": "724c573a37302aed8bf7a5ec79f1688209978f63dc84b7124a3238b8524e5dc5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "baizhi",
+      "name": "九尾狐",
+      "source": "assets/source/pic/sheet/endless_war_spirit03_baizhi.png",
+      "sourceCrop": null,
+      "sourceSha256": "ec68a6667435b8fc10fe8e23ca765422f89b1905df78736ded76ab3818324379",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_idle_p01.png",
+              "start": 0,
+              "sha256": "ac00a2c9a75fa37a542e05a19d3788f880c9fe72fbf0c1410f3a060324c76bb3"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_idle_p02.png",
+              "start": 4,
+              "sha256": "a6fe022ab87605b67887e6e1a6f8d028f83c761790aae7d38bb3d186378322b4"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_cast_p01.png",
+              "start": 0,
+              "sha256": "3106fbd2ff463644e3b70fdf2051d806a27d70501a72b3103aac8f4dd9d24302"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_cast_p02.png",
+              "start": 4,
+              "sha256": "c5eb88e4d0f993e7d7ccc9a1d207dcec95a38fdc26eba6860b803a411115a5a7"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit03_baizhi_overdrive_p01.png",
+              "start": 0,
+              "sha256": "2c09e688a1dbf457123400f4b1916d4b9aa235f0dd3598ff8e305e89ad790f60"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "yueli",
+      "name": "燭龍・晝夜",
+      "source": "assets/source/pic/sheet/endless_war_spirit04_yueli_v2.png",
+      "sourceCrop": null,
+      "sourceSha256": "f0ac0dbf2051d723daf4095b709298f0d7e75ad64792ef2e39598f0ff52ab8c1",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_idle_p01.png",
+              "start": 0,
+              "sha256": "7f7204fe933abc2263148e6e769028310e11b2c26ce3bf397fbc30f7f6b47201"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_idle_p02.png",
+              "start": 4,
+              "sha256": "7fb5ed199007d6f9b2fc3595f631dd118317698d1c265a69c7d4a79d5563be9b"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_cast_p01.png",
+              "start": 0,
+              "sha256": "df764f71fab1e9dcd3e981a59f8de5ed73d0e373f12d7c1cfeefadb5dffaf6f9"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_cast_p02.png",
+              "start": 4,
+              "sha256": "5ea0412e3e428dc134d668e334d2cdc55eea0f30eda30124f421b9f909032210"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit04_yueli_overdrive_p01.png",
+              "start": 0,
+              "sha256": "5df9b72b5627d97ea7f9ceaf2feeb54d44987d3da32ce5cbaf4e096f03619590"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "hailan",
+      "name": "文鰩魚",
+      "source": "assets/source/pic/sheet/endless_war_spirit05_hailan.png",
+      "sourceCrop": null,
+      "sourceSha256": "f7332854b82c332d6af4f418143a56b1527a9c8031e6d58cc023abdb503fe2ee",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_idle_p01.png",
+              "start": 0,
+              "sha256": "9b59ad0ece388e7b82bb3aaf43b71985ed4e3900edf7b63115a8c265724b029e"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_idle_p02.png",
+              "start": 4,
+              "sha256": "73468933d7ffe5d2317572abf6356b15c6a9c678bf0a8b81d16f66112b569962"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_cast_p01.png",
+              "start": 0,
+              "sha256": "fcf0ef8b740edfab6d77c644072b03957faf794627b122d2d051910e81a7ffab"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_cast_p02.png",
+              "start": 4,
+              "sha256": "5daa90541fd096042cf7ad4e02f5783101ba2e9d6b5c66129389cdb2b40f0ba4"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit05_hailan_overdrive_p01.png",
+              "start": 0,
+              "sha256": "b0121e16d1d63253740499b82aecda3952c0f6e50b3a97e00765424d9b0d1980"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "slug": "shipo",
+      "name": "旋龜",
+      "source": "assets/source/pic/sheet/endless_war_spirit06_shipo.png",
+      "sourceCrop": null,
+      "sourceSha256": "612206e39cad7f851c0ca4a5ce9206b12464bb82ccacaa8da65be06f297172e5",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_idle_p01.png",
+              "start": 0,
+              "sha256": "21df3d59b78adcf9d3fc29cba41351493e5ed40646bf96462cbd99efce16b09e"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_idle_p02.png",
+              "start": 4,
+              "sha256": "f5c412767efa7e23f54b3b42e5031b5e73b1ff5cf1ceff5ca16fde9576ae5af1"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_cast_p01.png",
+              "start": 0,
+              "sha256": "f6f1290fe5dc4ef3ccd823632b53d1c2e3cf4bb1f8fdd14e6e36633c9964b03b"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_cast_p02.png",
+              "start": 4,
+              "sha256": "cedc2f0baaa4b33046e9e8066a96f6384deb636f47e523268fdc96a74abf8a65"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit06_shipo_overdrive_p01.png",
+              "start": 0,
+              "sha256": "08d19ddae77de1d2497c5eeed94e3ca7cad8db60eceaeb746ee2b4851cd06671"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "slug": "weiyan-final",
+      "name": "神焰畢方",
+      "source": "assets/source/pic/sheet/endless_war_spirit07_weiyan-final.png",
+      "sourceCrop": null,
+      "sourceSha256": "9e4e404f402074f74e2dbaa641c1586306ef89361d485e755f51a9ff9e013c05",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_idle_p01.png",
+              "start": 0,
+              "sha256": "81e851be00f2535a2736bda633a277df3b4fdd01b37ee5647b703ef286f0b5b2"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_idle_p02.png",
+              "start": 4,
+              "sha256": "06fe80a5f2c4e206103da6770913aba7f06cacac51501f04840f587e8a126376"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_cast_p01.png",
+              "start": 0,
+              "sha256": "4b89c92f968ab092261df0844e3c73fb7f78fb1aad226b2de46b4d4189040776"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_cast_p02.png",
+              "start": 4,
+              "sha256": "d6af0d498096b24f5ff160df8358322424531a792c044442888103dbe78150aa"
+            }
+          ]
+        },
+        "overdrive": {
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit07_weiyan-final_overdrive_p01.png",
+              "start": 0,
+              "sha256": "3a7ed7538716b46a03c730a25d6d2f5dee5aeca8832f9c71c41adbd15a49ac51"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "slug": "bo",
+      "name": "駮",
+      "source": "assets/source/pic/sheet/endless_war_spirit11_bo.png",
+      "sourceCrop": null,
+      "sourceSha256": "1b31a0ac10a71f4ded270a1fa5202eecea9b6398f7c929dca07e01447d4b1403",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit11_bo_idle_p01.png",
+              "start": 0,
+              "sha256": "883fe7a4417d68e58f25051cf2c913fc0700e84acd30a2135842977e691cdfff"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit11_bo_idle_p02.png",
+              "start": 4,
+              "sha256": "e5b2fc6e77cf43ba5fb6f9f86ed58e3345ea94ca9e8974646ddf581094011d05"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit11_bo_cast_p01.png",
+              "start": 0,
+              "sha256": "e96c75c1b836e49b9677dd8181ae1a4868b8ac037e5fad65704ebc4fb4783bdf"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit11_bo_cast_p02.png",
+              "start": 4,
+              "sha256": "4b3ddfcc8dc3333e38d61ce8855e90944adf6e89e90410c73fd69f8b68d3b173"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "slug": "gudiao",
+      "name": "蠱雕",
+      "source": "assets/source/pic/fx/ar041_spirits/endless_war_spirit12_17_contour-study_v1.png",
+      "sourceCrop": {
+        "left": 0,
+        "top": 0,
+        "width": 756,
+        "height": 1024
+      },
+      "sourceSha256": "79bd1c5972602dbca212b5bf7cfed142ee837fac41a4aee3bc002c7e653dde9d",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit12_gudiao_idle_p01.png",
+              "start": 0,
+              "sha256": "d13452deaca502daf96a1f5c1fe42f094cac59dcebab21fd798e9ab27130269c"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit12_gudiao_idle_p02.png",
+              "start": 4,
+              "sha256": "152014f7a5c4b6cd4131cef7b52034a14c65e44a9295f436e5c331251ff4244f"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit12_gudiao_cast_p01.png",
+              "start": 0,
+              "sha256": "9ab5312bd575c1fc81f3be42f0b81ab66e691627c6699eedf261177aef17db59"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit12_gudiao_cast_p02.png",
+              "start": 4,
+              "sha256": "190781940f8a3ca701b0c87de499bc8c617458f8a74b7e09095b14b535a1df90"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "slug": "mingshe",
+      "name": "鳴蛇",
+      "source": "assets/source/pic/sheet/endless_war_spirit13_mingshe.png",
+      "sourceCrop": null,
+      "sourceSha256": "e4334e0bcea48881effa485b6275fc30c9c4abd29c74ce90708e754d28696a43",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit13_mingshe_idle_p01.png",
+              "start": 0,
+              "sha256": "4e4b4b04655ba72273ad77190f3c60ef465319fcf082b42ac525b6bbea06502d"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit13_mingshe_idle_p02.png",
+              "start": 4,
+              "sha256": "0cc05cb1b08a69cfb8b6701871c6b0dcef659346a3527c8fc7eba1521ad5bad3"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit13_mingshe_cast_p01.png",
+              "start": 0,
+              "sha256": "bb778f8b99b24a9f450afc7de0fbb56bb36595b373f6345d3b36e21c4c98817e"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit13_mingshe_cast_p02.png",
+              "start": 4,
+              "sha256": "662dcd14f7543ea31eca1a352419f2af6a95b63aeafd40bcd04001bdc65509ca"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "slug": "changyou",
+      "name": "長右",
+      "source": "assets/source/pic/sheet/endless_war_spirit14_changyou.png",
+      "sourceCrop": null,
+      "sourceSha256": "99988b87369af160ae8ac0cd303e842446829f5c069d1ee37fe2343c5a9d8490",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit14_changyou_idle_p01.png",
+              "start": 0,
+              "sha256": "3a7969af93494cd5ad1a87579d9af2d2c8f05ae4c2899dbd6d805ec87d7d199d"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit14_changyou_idle_p02.png",
+              "start": 4,
+              "sha256": "aa1dfe95c7a3ab4ee35f8885df1a3c5ffd65c4712614fb2a8c01ed826c7bd098"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit14_changyou_cast_p01.png",
+              "start": 0,
+              "sha256": "df935371e65d514d13d01ddfc856711a0da64f43ed4c47b3b6662dbe0405dfb4"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit14_changyou_cast_p02.png",
+              "start": 4,
+              "sha256": "edd356bfcc57441411abec309f6cd122f6f2d070dd77fa4612b0a9416b5a597b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "slug": "menghuai",
+      "name": "孟槐",
+      "source": "assets/source/pic/sheet/endless_war_spirit15_menghuai.png",
+      "sourceCrop": null,
+      "sourceSha256": "aaac2fa727d0d908fcbf0cb2a386c95334d6a36025fe6f062454489a178f2e96",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit15_menghuai_idle_p01.png",
+              "start": 0,
+              "sha256": "407762a4e6444ccd3ca1453dfc0766bb93ffb378cd8172d1024a2293884d024b"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit15_menghuai_idle_p02.png",
+              "start": 4,
+              "sha256": "63c2f29e10a61e716d328695d5dddeb07f37aa5312b541aaedbb5e11c34e76f5"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit15_menghuai_cast_p01.png",
+              "start": 0,
+              "sha256": "a670c4e943b152aea5d5f65765479834cb52f6ab56b22656f4d328a2318e5432"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit15_menghuai_cast_p02.png",
+              "start": 4,
+              "sha256": "744b721eb9973ac1b204138157153cfd0f5e90dd29185db6027028365c7dc463"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "slug": "huan",
+      "name": "讙",
+      "source": "assets/source/pic/sheet/endless_war_spirit16_huan.png",
+      "sourceCrop": null,
+      "sourceSha256": "41b41597083b8c5580b030a12ba24138d2168fe497aeb0fb50997a197c252bed",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit16_huan_idle_p01.png",
+              "start": 0,
+              "sha256": "a3253eeb6d179187cac464d40a0b171a5a363a9157f90f9d5ab71fda9037aba5"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit16_huan_idle_p02.png",
+              "start": 4,
+              "sha256": "f166c2830282054ee1cad36f354843caadfa44b25237738203ff0cd8cba43d26"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit16_huan_cast_p01.png",
+              "start": 0,
+              "sha256": "3012cd4dd947e21486cb0bff88191658b895b4ffc57d8905821ecddec43816e5"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit16_huan_cast_p02.png",
+              "start": 4,
+              "sha256": "57164cdf3b01d90fad0b17fd54ed348b26dc4d4305ee2c154aa9c3c5e7bc4d70"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "slug": "bashe",
+      "name": "巴蛇",
+      "source": "assets/source/pic/fx/ar041_spirits/endless_war_spirit12_17_contour-study_v1.png",
+      "sourceCrop": {
+        "left": 756,
+        "top": 0,
+        "width": 780,
+        "height": 1024
+      },
+      "sourceSha256": "79bd1c5972602dbca212b5bf7cfed142ee837fac41a4aee3bc002c7e653dde9d",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit17_bashe_idle_p01.png",
+              "start": 0,
+              "sha256": "8bb6d34ff93f6c3fce0bc036d583e59f321979ee884bf60672fc1c974bc772a5"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit17_bashe_idle_p02.png",
+              "start": 4,
+              "sha256": "0b96d82a77c79b1bacf1ff61938ba06809fe7b0698477b8604d680497890bc84"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit17_bashe_cast_p01.png",
+              "start": 0,
+              "sha256": "95f6c206994fdbf90a91bb822216f0d4d38b68c65f5db9094b43373c198701e1"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit17_bashe_cast_p02.png",
+              "start": 4,
+              "sha256": "4337ef92af5eac38424ec1f6519cbde61eb3142c1889873465bf3641534703a8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 18,
+      "slug": "tiangou",
+      "name": "天狗",
+      "source": "assets/source/pic/sheet/endless_war_spirit18_tiangou.png",
+      "sourceCrop": null,
+      "sourceSha256": "19908883ed0e8fb3b568d75cbd575e9c508aa82082f1b068493f2787d5a7d13f",
+      "states": {
+        "idle": {
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit18_tiangou_idle_p01.png",
+              "start": 0,
+              "sha256": "67d04e34610c365aa769eabe1b37f2283dcda4ff2e7fa19eb9da9b52104a4131"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit18_tiangou_idle_p02.png",
+              "start": 4,
+              "sha256": "b4c2cb42584e7f2a6c77991bea6e289b6a7663daed6e6d367bcdb855b2910acf"
+            }
+          ]
+        },
+        "cast": {
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit18_tiangou_cast_p01.png",
+              "start": 0,
+              "sha256": "b35ad2df2941237bc5540cb21bbcef020dbadb5d5dac7a1e7f9bbdc2a3da2928"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit18_tiangou_cast_p02.png",
+              "start": 4,
+              "sha256": "0f19d31f8420b4765c62d56d048dc1b82e5e516dff1a1a6a40c16ded35ac6481"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "slug": "lushu",
+      "name": "鹿蜀",
+      "source": "assets/source/pic/sheet/endless_war_spirit19_lushu.png",
+      "sourceCrop": null,
+      "sourceSha256": "0e055b6d993ac5005c2d299aea8fabc57282c304767faf60454e9db437c4faad",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit19_lushu_appear_p01.png",
+              "start": 0,
+              "sha256": "898956cc3ce0b1041bd649ec6d322e091097582a8761d29fc80837d80440c079"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit19_lushu_appear_p02.png",
+              "start": 4,
+              "sha256": "6fb6ef70c3588f52e236a245a84b9b8b1e95db66c7abf7213f0f43339a007b31"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "slug": "fuzhu",
+      "name": "夫諸",
+      "source": "assets/source/pic/sheet/endless_war_spirit20_fuzhu.png",
+      "sourceCrop": null,
+      "sourceSha256": "f5a9390a7eff7e1df023697c563495f0916ebcaf522ec75dd66d54b45f2ccc1b",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit20_fuzhu_appear_p01.png",
+              "start": 0,
+              "sha256": "a83c665e6c16babb312831686076eacb10afbbd447165c3cb7d1bef7a9bd3963"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit20_fuzhu_appear_p02.png",
+              "start": 4,
+              "sha256": "65561d043d4d33f06fd51269a16a43e78afc1cb60ec6b5234dc73f6fb60c80b8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 21,
+      "slug": "jingwei",
+      "name": "精衛",
+      "source": "assets/source/pic/sheet/endless_war_spirit21_jingwei.png",
+      "sourceCrop": null,
+      "sourceSha256": "8313107e82459b5da23cfd8f691d00524c45e1c8172aad4257fd5612a9b6c0bf",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit21_jingwei_appear_p01.png",
+              "start": 0,
+              "sha256": "8fa9717fda878f7105acd189a77fc7d45f7752c2be83c45ec4423f1fc394244b"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit21_jingwei_appear_p02.png",
+              "start": 4,
+              "sha256": "2b7369de700a68d8011fa1d68faa7fed955b2674fbbdd8efbd1a7e1df2cb29a8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "slug": "ershu",
+      "name": "耳鼠",
+      "source": "assets/source/pic/sheet/endless_war_spirit22_ershu.png",
+      "sourceCrop": null,
+      "sourceSha256": "98694824858505ffb040fbd876457a6374b401007e4b0c7135429072e4637dfc",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit22_ershu_appear_p01.png",
+              "start": 0,
+              "sha256": "8b0bdf7d252c07063432110464062b8548d4790d61df64471dbfd167f9696f88"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit22_ershu_appear_p02.png",
+              "start": 4,
+              "sha256": "ec7b658ef664d54f96be27b45e12231025d453d9c8a27b43de89cd17e3f41f76"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "slug": "chenghuang",
+      "name": "乘黃",
+      "source": "assets/source/pic/sheet/endless_war_spirit23_chenghuang.png",
+      "sourceCrop": null,
+      "sourceSha256": "85a1fc053c3fc08b5efa2a6fc84576d66dbaf23dffedf43dea7d904ae3b1f8c8",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit23_chenghuang_appear_p01.png",
+              "start": 0,
+              "sha256": "641d0b95c3941fdb30e9edd76d08196d4dd83497a3b0497ae87a569eaf2a1166"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit23_chenghuang_appear_p02.png",
+              "start": 4,
+              "sha256": "7e3f937dd32edd844c896924e1de2a5fd5a40e665d5288cf4bcd8e2cd6faf9a6"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "slug": "dangkang",
+      "name": "當康",
+      "source": "assets/source/pic/sheet/endless_war_spirit24_dangkang.png",
+      "sourceCrop": null,
+      "sourceSha256": "30972fc7c4c5d7bdbd035caab1fc051061279f2379b7427dddfb28bb03288ee0",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit24_dangkang_appear_p01.png",
+              "start": 0,
+              "sha256": "14176564e72cfc9da634b39b7d23f832024f975cc391a0a643d9933a82368806"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit24_dangkang_appear_p02.png",
+              "start": 4,
+              "sha256": "d31d603c65007def9813bdf808a4a09de417c544ce6c86d4b66763ee0a0f86f9"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 25,
+      "slug": "lu",
+      "name": "鯥",
+      "source": "assets/source/pic/sheet/endless_war_spirit25_lu.png",
+      "sourceCrop": null,
+      "sourceSha256": "9de19cb316ffd5ee0eb11b8c66563d6c0d1465e602c9f1379be2c52eb6430103",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit25_lu_appear_p01.png",
+              "start": 0,
+              "sha256": "67e423876546ba8f3b5be16573e5e354eca3f1c18872d56f57049347ba3b4dc9"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit25_lu_appear_p02.png",
+              "start": 4,
+              "sha256": "82d3c14e5971308ca8aeaeffc77c5a4b474c2b1ddb6f1578b6e1046477311e84"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 26,
+      "slug": "luanniao",
+      "name": "鸞鳥",
+      "source": "assets/source/pic/sheet/endless_war_spirit26_luanniao.png",
+      "sourceCrop": null,
+      "sourceSha256": "3047596d56af73651dd0c7ca228b6c9a870fa364aebf51c9ab5b67e7154674a2",
+      "states": {
+        "appear": {
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "pages": [
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit26_luanniao_appear_p01.png",
+              "start": 0,
+              "sha256": "53d9e08e7af386fc6139d1a744d41ac79dd9910bd180e2d246bd6a7a069116f2"
+            },
+            {
+              "file": "assets/source/pic/fx/ar041_spirits/endless_war_fx_spirit26_luanniao_appear_p02.png",
+              "start": 4,
+              "sha256": "79015ac905da408710bb2cbe39efa78e634dedfbd00b0e88aee65cb86e59fd23"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
