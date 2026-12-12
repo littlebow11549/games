@@ -1,6 +1,6 @@
 # 專案交接入口
 
-《無盡之戰》第三版視覺設定冊已重編為九章 216 頁，收錄 AR-041～043 的靈相、特效、立繪與六場巨獸舞台。[下載設計冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)。[交件、總覽與逐場試玩](handoffs/2026-12-12-endless-war-ar041-043.md)
+《無盡之戰》第三版視覺設定冊已重編為十章 219 頁，收錄 AR-041～043 的靈相、特效、立繪與六場巨獸舞台。[下載設計冊](../03_endless_war/artbook/downloads/artbook-mobile.pdf)。[交件、總覽與逐場試玩](handoffs/2026-12-12-endless-war-ar041-043.md)
 
 《無盡之戰》AR-044 繁中六張大招改用獨立透明藝術字，b2 繁中字型版退回，保留衛焰定案圖。只進評測，待整體驗收。[字稿、遊戲與交接](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#繁中大招藝術字)
 
