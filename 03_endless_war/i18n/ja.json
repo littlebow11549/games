@@ -195,6 +195,8 @@
  "btn.back": "戻る",
  "pause.helpBtn": "操作説明",
  "pause.confirmMenu": "メニューに戻りますか？この挑戦の進行は失われます。",
+ "hud.dodgeSkill": "回避派生",
+ "end.unlockDodgeSkill": "回避派生技解放。回避中か直後にスキルを押してください。",
  "end.stat.time": "所要時間",
  "end.stat.kills": "撃破数",
  "end.stat.shards": "欠片",

@@ -87,10 +87,14 @@ export class Hud {
     this.el.ult.classList.toggle('ready', m >= 100);
     const bond = P.bondFor?.();
     setHudIcon(this.ico.ult, bond ? `icon_skill_${bond.id}` : `icon_skill_${P.active.id}_ult`);
-    const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
+    const a = P.active, s = P.inputSkill(), cd = Math.max(0, a.cds[s.id] ?? 0);
+    const dodgeSkill = s.slot === 'dodge';
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
-    setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setHudIcon(this.ico.skill, `icon_skill_${s.id}`);
-    $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
+    this.el.cd.parentElement.dataset.skillSlot = s.slot;
+    setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`);
+    setHudIcon(this.ico.skill, dodgeSkill ? 'icon_skill_dodge' : `icon_skill_${s.id}`);
+    $(this.root, '#skill-name').textContent = dodgeSkill ? t('hud.dodgeSkill') : s.nameZh;
+    $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
     const sm = g.summons.current; this.el.summon.hidden = !sm || this.hold;
     if (sm) { setHudIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
     this.el.obj.textContent = g.stage?.objective ?? '';
@@ -172,6 +176,13 @@ export class Hud {
     const grid = document.createElement('dl'); grid.className = 'end-stats';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
+    if (win && stats.dodgeSkillUnlocked) {
+      const notice = document.createElement('p');
+      notice.className = 'unlock-note';
+      notice.dataset.unlock = 'dodge-skill';
+      notice.textContent = t('end.unlockDodgeSkill');
+      box.appendChild(notice);
+    }
     if (win && g.stage.id === '1-2' && (g.flags.quickPass || stats.awakenedBossId === 'beast01')) {
       const challenge = document.createElement('button');
       challenge.type = 'button'; challenge.className = 'card choice'; challenge.textContent = t('btn.kaijuZhuyan');

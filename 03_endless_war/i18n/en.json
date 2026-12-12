@@ -195,6 +195,8 @@
  "btn.back": "Back",
  "pause.helpBtn": "Controls",
  "pause.confirmMenu": "Return to the menu? Progress in this run will be lost.",
+ "hud.dodgeSkill": "Dodge follow-up",
+ "end.unlockDodgeSkill": "Dodge follow-ups unlocked. Press Skill during or right after a dodge.",
  "end.stat.time": "Time",
  "end.stat.kills": "Defeated",
  "end.stat.shards": "Shards",

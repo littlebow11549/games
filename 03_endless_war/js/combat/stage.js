@@ -312,9 +312,12 @@ export class Stage {
   }
   complete() {
     if (this.done) return; this.done = true;
-    this.g.save.markClear(this.id);
+    const save = this.g.save;
+    const dodgeSkillUnlocked = !save.dev && this.id === this.g.party?.dodgeSkillUnlockStage?.()
+      && !this.g.party.dodgeSkillUnlocked();
+    save.markClear(this.id);
     this.g.result = 'win'; this.g.audio?.play('sfx_ui_clear');
-    this.g.hud.showEnd(true, this.endStats());
+    this.g.hud.showEnd(true, { ...this.endStats(), dodgeSkillUnlocked });
   }
 
   /** 全滅後重來：把隊伍送回指定房間（房間重置），隊員補滿。祝福與已通過的房間保留。 */

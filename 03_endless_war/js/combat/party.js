@@ -222,10 +222,21 @@ export class Party {
   // ---------- 技能 ----------
   skillOf(slot) { return this.active.def.skills.find((s) => s.slot === slot); }
 
+  dodgeSkillUnlockStage() {
+    return this.g.data.progression?.unlocks?.find(rule => rule.id === 'u_dodgeSkills')?.stage;
+  }
+  dodgeSkillUnlocked() {
+    const stage = this.dodgeSkillUnlockStage();
+    return !!(this.g.save?.dev || (stage && this.g.save?.data?.cleared?.includes(stage)));
+  }
+  inputSkill() {
+    // One selector for the skill input and HUD, so icon, name and cooldown agree.
+    return ((this.dodge || this.dodgeWin > 0) && this.dodgeSkillUnlocked() && this.skillOf('dodge')) || this.skillOf('tap');
+  }
+
   trySkill() {
     const h = this.active;
-    const inWin = this.dodge || this.dodgeWin > 0;
-    const s = (inWin && this.skillOf('dodge')) || this.skillOf('tap');
+    const s = this.inputSkill();
     if (!s || (h.cds[s.id] ?? 0) > 0) return;
     h.cds[s.id] = s.cd * (1 - this.g.bless.cdr('skill')); this.skillHits = 0;
     this.runSkill(s, h, {});

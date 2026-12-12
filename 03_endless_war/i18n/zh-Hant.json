@@ -195,6 +195,8 @@
  "btn.back": "返回",
  "pause.helpBtn": "操作說明",
  "pause.confirmMenu": "要回到選單嗎？這一局的進度不會保留。",
+ "hud.dodgeSkill": "閃避派生",
+ "end.unlockDodgeSkill": "已解鎖閃避派生技：閃避中或結束後立刻按技能。",
  "end.stat.time": "用時",
  "end.stat.kills": "擊倒",
  "end.stat.shards": "碎片",
