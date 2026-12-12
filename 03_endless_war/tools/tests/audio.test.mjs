@@ -402,3 +402,74 @@ test('一鍵過關只播後段一次，正常通關完整播放', async () => {
   stage.complete();
   assert.deepEqual(starts, [.82546, 0]);
 });
+
+test('遭遇戰暫停探索曲，兩場戰鬥各恢復原播放秒數', () => {
+  const { a } = mk(catalog); a.unlock();
+  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
+  a.stageMusic(explore, stage);
+  for (const offset of [26.375, 61.625]) {
+    const previous = a.curMusic.deck;
+    previous.el.currentTime = offset;
+    const pauses = previous.el.pauses;
+    a.stageMusic(combat, stage);
+    assert.equal(a.curMusic.want, combat);
+    assert.equal(a.curMusic.deck.el.currentTime, 0);
+    assert.ok(previous.el.pauses > pauses, 'encounter freezes the exploration clock');
+    a.stageMusic(combat, stage); // frame updates must not replace the saved cursor
+    a.stageMusic(explore, stage);
+    assert.equal(a.curMusic.deck.el.currentTime, offset);
+  }
+});
+
+test('關音樂、暫停後的戰鬥切換會延後復播；重開關卡不沿用舊秒數', () => {
+  const { a } = mk(catalog); a.unlock();
+  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
+  a.stageMusic(explore, stage);
+  a.curMusic.deck.el.currentTime = 46.25;
+  a.setMusicVolume(0);
+  a.stageMusic(combat, stage);
+  a.stageMusic(explore, stage);
+  assert.equal(a.curMusic, null);
+  a.setMusicVolume(.8);
+  assert.equal(a.curMusic.deck.el.currentTime, 46.25);
+  a.stageMusic(combat, stage);
+  a.setScenePaused(true);
+  a.stageMusic(explore, stage);
+  assert.equal(a.curMusic.want, combat);
+  a.setScenePaused(false);
+  assert.equal(a.curMusic.deck.el.currentTime, 46.25);
+  a.stageMusic(explore, {});
+  assert.equal(a.curMusic.deck.el.currentTime, 0);
+});
+
+test('需要讀取 metadata 的串流也復播到正確位置，結算後不沿用書籤', () => {
+  const ctx = fakeCtx();
+  const makeEl = () => {
+    const callbacks = new Map(); let ready = 0, time = 0, source = '';
+    return {
+      get src() { return source; }, set src(v) { source = v; ready = 0; time = 0; },
+      get readyState() { return ready; },
+      get currentTime() { return time; }, set currentTime(v) { if (!ready && v > 0) throw new Error('metadata required'); time = v; },
+      play() { return Promise.resolve(); }, pause() {},
+      addEventListener(n, cb) { callbacks.set(n, cb); },
+      removeEventListener(n, cb) { if (callbacks.get(n) === cb) callbacks.delete(n); },
+      loadMeta() { ready = 1; callbacks.get('loadedmetadata')?.(); }
+    };
+  };
+  const a = new GameAudio({ catalog, makeCtx: () => ctx, makeEl, loadBuffer: async () => new ArrayBuffer(1) }); a.unlock();
+  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
+  a.stageMusic(explore, stage);
+  a.curMusic.deck.el.loadMeta();
+  a.curMusic.deck.el.currentTime = 20.125;
+  a.stageMusic(combat, stage);
+  a.stageMusic(explore, stage);
+  const restore = a.curMusic.deck.el;
+  assert.equal(restore.currentTime, 0);
+  restore.loadMeta();
+  assert.equal(restore.currentTime, 20.125);
+  a.stageMusic(combat, stage);
+  a.stageMusic('bgm_lose', null);
+  a.stageMusic(explore, stage);
+  a.curMusic.deck.el.loadMeta();
+  assert.equal(a.curMusic.deck.el.currentTime, 0);
+});

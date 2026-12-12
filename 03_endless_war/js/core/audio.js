@@ -6,6 +6,7 @@
 export const PENDING = '\u7b49\u5f85\u5916\u90e8\u4ea4\u4ed8';
 // catalog 的 hook 欄用「前搖」標記預警階段的音效。
 const WINDUP = /\u524d\u6416/;
+const STAGE_EXPLORE = /^bgm_z[0-9]+-explore$/;
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };
 
 /** 同時播放數限制：同 ID 最多 maxVoices；總數最多 maxTotal。優先度數字越小越重要。 */
@@ -73,7 +74,7 @@ export class GameAudio {
     this.lastCue = new Map();
     this.ctx = null; this.unlocked = false; this.hidden = false;
     this.buffers = new Map(); this.missing = new Set(); this.loading = new Map();
-    this.wantMusic = null; this.curMusic = null; this.wantAmbient = []; this.amb = new Map();
+    this.wantMusic = null; this.curMusic = null; this.stageMusicSession = null; this.explorePosition = null; this.resumeExplore = false; this.wantAmbient = []; this.amb = new Map();
     this.stats = { requested: 0, played: 0, dropped: 0, silent: 0, unknown: 0, missingFiles: 0, fetches: 0 };
   }
 
@@ -150,7 +151,10 @@ export class GameAudio {
     if (next > 0 || was > 0) this.settings.bgmLastVolume = next > 0 ? next : was;
     this.settings.bgmVolume = next;
     this.syncMusicGain();
-    if (next === 0) this.clearMusicDecks(); // keep wantMusic so re-enabling knows which scene to play
+    if (next === 0) {
+      this.rememberExplorePosition();
+      this.clearMusicDecks(); // keep wantMusic so re-enabling knows which scene to play
+    }
     else if (was === 0) this.applyMusic();
     this.onMusicVolume?.(next);
     this.notifyPlayback();
@@ -180,7 +184,7 @@ export class GameAudio {
       for (const d of this.decks ?? []) if (d.fade) d.fade.t0 += delta;
     }
     this.applyMaster();
-    if (!paused) this.resumeFromInput();
+    if (!paused) { this.resumeFromInput(); this.applyMusic(); }
   }
   applyMaster() {
     if (!this.ctx) return;
@@ -311,7 +315,44 @@ export class GameAudio {
   }
 
   // ---------- 音樂與環境循環 ----------
-  music(id) { if (id === this.wantMusic) return; this.wantMusic = id; this.applyMusic(); }
+  music(id, { resumeExplore = false } = {}) {
+    this.resumeExplore = resumeExplore;
+    if (id === this.wantMusic) return;
+    this.wantMusic = id; this.applyMusic();
+  }
+  /** A live stage owns one cursor; retries with a new Stage, menu and results discard it. */
+  stageMusic(id, session) {
+    if (session !== this.stageMusicSession) {
+      this.stageMusicSession = session;
+      this.explorePosition = null;
+      if (session && this.curMusic?.want === id && STAGE_EXPLORE.test(id)) {
+        // A different stage may use the same region track; its cursor starts fresh.
+        for (const d of this.decks ?? []) if (d.busy && d.id === id) this.releaseDeck(d);
+        this.curMusic = null;
+        this.wantMusic = null;
+      }
+    } else if (session && id !== this.wantMusic && this.rememberExplorePosition()) {
+      // Stop the exploration clock right at the encounter, not at the end of a fade.
+      const previous = this.curMusic?.id;
+      for (const d of this.decks ?? []) if (d.busy && d.id === previous) this.releaseDeck(d);
+      this.curMusic = null;
+    }
+    this.music(id, { resumeExplore: !!session && STAGE_EXPLORE.test(id) });
+  }
+  rememberExplorePosition() {
+    const cur = this.curMusic;
+    if (!this.stageMusicSession || !this.resumeExplore || !cur?.deck.busy || !STAGE_EXPLORE.test(cur.id)) return false;
+    const seconds = cur.deck.seek?.position ?? cur.deck.el.currentTime;
+    if (!Number.isFinite(seconds) || seconds < 0) return false;
+    this.explorePosition = { id: cur.want, seconds };
+    return true;
+  }
+  releaseDeck(d) {
+    d.seek?.dispose();
+    d.fade = null; d.level = 0; d.busy = false; d.id = null;
+    if (d.gain) d.gain.gain.value = 0;
+    d.el.pause?.();
+  }
   /** 影片自帶配樂：同一次點擊先清除所有串流牌組，不把標題曲淡出疊在片頭。 */
   stopMusicForVideo() {
     this.wantMusic = null;
@@ -319,11 +360,7 @@ export class GameAudio {
   }
   clearMusicDecks() {
     this.curMusic = null;
-    for (const d of this.decks ?? []) {
-      d.fade = null; d.level = 0; d.busy = false; d.id = null;
-      if (d.gain) d.gain.gain.value = 0;
-      d.el.pause?.();
-    }
+    for (const d of this.decks ?? []) this.releaseDeck(d);
   }
   /** 串流：3 個 HTMLAudioElement「牌組」輪流使用，經 MediaElementSource 接到 bgmBus；不解成整段 buffer。 */
   initDecks() {
@@ -331,7 +368,7 @@ export class GameAudio {
     this.decks = [0, 1, 2].map(() => {
       const el = this.makeEl(), d = { el, gain: null, busy: false, id: null, fade: null };
       try { const src = this.ctx.createMediaElementSource(el); d.gain = this.ctx.createGain(); src.connect(d.gain); d.gain.connect(this.bgmBus); } catch { d.gain = null; }
-      el.addEventListener?.('error', () => { if (d.busy && d.id) { this.missing.add(d.id); this.stats.missingFiles++; d.busy = false; if (this.curMusic?.deck === d) this.curMusic = null; } });
+      el.addEventListener?.('error', () => { if (d.busy && d.id) { this.missing.add(d.id); this.stats.missingFiles++; this.releaseDeck(d); if (this.curMusic?.deck === d) this.curMusic = null; } });
       try { el.src = SILENT; el.play?.()?.catch?.(() => {}); } catch { /* 無法祝福也不影響 */ }
       return d;
     });
@@ -344,16 +381,33 @@ export class GameAudio {
     if (!this.deliverable(e) || this.missing.has(id)) { this.fadeOut(cur, 0.8); this.curMusic = null; return; }
     const intro = this.musicDefs.get(e.intro);
     const first = this.deliverable(intro) && !this.missing.has(intro.id) ? intro : e;
-    this.startTrack(first, id, { fade: first === e && !(e.hard) ? 1.0 : 0.4 });
+    const startAt = this.resumeExplore && this.explorePosition?.id === id ? this.explorePosition.seconds : 0;
+    this.startTrack(first, id, { fade: first === e && !(e.hard) ? 1.0 : 0.4, startAt });
   }
   fadeOut(t, sec) { if (t?.deck) t.deck.fade = { from: t.deck.level ?? 1, to: 0, t0: this.now(), dur: sec }; }
-  startTrack(def, want, { fade = 1.0, from = this.curMusic } = {}) {
+  startTrack(def, want, { fade = 1.0, from = this.curMusic, startAt = 0 } = {}) {
     const d = this.decks.find((x) => !x.busy) ?? this.decks.reduce((a, b) => ((a.fade && !b.fade) || (a.fade && b.fade && a.fade.t0 < b.fade.t0) ? a : b));
     this.fadeOut(from, fade);
     d.busy = true; d.id = def.id; d.level = 0; d.fade = { from: 0, to: 1, t0: this.now(), dur: fade };
     if (d.gain) d.gain.gain.value = 0;
-    const el = d.el; el.src = `${this.base}${def.runtime}`; el.loop = false;
-    try { el.currentTime = 0; } catch { /* 尚未載入 */ }
+    const el = d.el;
+    d.seek?.dispose();
+    el.src = `${this.base}${def.runtime}`; el.loop = false;
+    if (startAt > 0 && el.readyState === 0) {
+      // Some mobile engines reject pre-metadata seeks. Retry on this load only.
+      const seek = { position: startAt, dispose: () => {
+        el.removeEventListener?.('loadedmetadata', restore);
+        if (d.seek === seek) d.seek = null;
+      } };
+      const restore = () => {
+        if (d.seek !== seek) return;
+        seek.dispose();
+        try { el.currentTime = startAt; } catch { /* unseekable stream */ }
+      };
+      d.seek = seek;
+      el.addEventListener?.('loadedmetadata', restore, { once: true });
+    }
+    try { el.currentTime = startAt; } catch { /* 恢復點將在 metadata 載入後再設定 */ }
     d.blocked = false;
     this.playDeck(d);
     this.curMusic = { id: def.id, want, deck: d, def };
@@ -370,7 +424,7 @@ export class GameAudio {
       // 等功率曲線：交叉淡化時兩首能量和不掉。
       d.level = d.fade.to >= d.fade.from ? Math.sin(k * Math.PI / 2) * (d.fade.to - d.fade.from) + d.fade.from : Math.cos(k * Math.PI / 2) * d.fade.from;
       if (d.gain) d.gain.gain.value = d.level;
-      if (k >= 1) { if (d.fade.to === 0) { d.busy = false; d.el.pause?.(); d.id = null; } d.fade = null; }
+      if (k >= 1) { if (d.fade.to === 0) this.releaseDeck(d); d.fade = null; }
     }
     const c = this.curMusic; if (!c || c.done || !c.deck.busy || this.hidden || this.muted) return;
     const el = c.deck.el, dur = el.duration, pos = el.currentTime, lp = c.def.loop ?? {};
