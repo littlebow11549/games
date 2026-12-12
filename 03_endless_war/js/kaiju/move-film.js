@@ -24,7 +24,7 @@ export function disposeMoveFilm(video) {
   video.load();
 }
 
-export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, requireLandscape = true, intro = false, onPlaying }) {
+export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, pauseGate = null, requireLandscape = true, intro = false, onPlaying }) {
   if (signal?.aborted || video.error) return Promise.resolve(false);
   return new Promise(resolve => {
     const layer = document.createElement('div'), skip = document.createElement('button');
@@ -62,7 +62,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       const allowed = allowedNow();
       layer.hidden = !allowed;
       layer.style.display = allowed ? 'grid' : 'none';
-      if (!allowed) {
+      if (!allowed || pauseGate?.classList.contains('is-user-paused')) {
         clearTimeout(timer);
         video.pause();
         return;
@@ -73,14 +73,15 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       });
     };
     const events = [
-      ['playing', () => { if (!started) onPlaying?.(); started = true; watchdog(); }],
+      ['playing', () => { if (pauseGate?.classList.contains('is-user-paused')) return; if (!started) onPlaying?.(); started = true; watchdog(); }],
       ...(intro ? [['timeupdate', () => { if (started && allowedNow()) watchdog(); }]] : []),
       ['ended', () => finish(true)],
       ['error', () => finish(false)],
     ];
     for (const [name,fn] of events) video.addEventListener(name, fn);
-    const observer = gate && new MutationObserver(sync);
-    observer?.observe(gate, {attributes:true,attributeFilter:['class']});
+    const observer = (gate || pauseGate) && new MutationObserver(sync);
+    if (gate) observer.observe(gate, {attributes:true,attributeFilter:['class']});
+    if (pauseGate && gate !== pauseGate) observer.observe(pauseGate, {attributes:true,attributeFilter:['class']});
     document.addEventListener('visibilitychange', sync);
     addEventListener('resize', sync);
     signal?.addEventListener('abort', abort, { once: true });

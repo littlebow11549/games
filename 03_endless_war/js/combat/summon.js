@@ -29,7 +29,9 @@ export class Summons {
     mesh.rotation.y = Math.atan2(foe.x - h.x, foe.z - h.z);
     void mountSummon(mesh);
     this.run = { d, mesh, x: h.x, z: h.z, slams: d.params.slams, phase: 'jump', t: 0.4, from: { x: h.x, z: h.z }, to: { x: foe.x, z: foe.z }, tel: null };
-    g.pres.cutIn({ heroId: 'summon', name: d.nameZh, color: '#7fc8ff', sec: d.cutIn.sec, portrait: d.cutIn.portrait });
+    const label = t(d.nameKey);
+    g.pres.cutIn({ heroId: 'summon', name: label === d.nameKey ? d.nameZh : label, color: '#b86a3e',
+      sec: d.cutIn.sec, portrait: d.cutIn.portrait, artKey: d.id === 'summon_zhuyan' ? d.id : undefined });
     g.pres.impact(d.impactFrame); g.ono(d.onomatopoeia, h, 'summon');
     g.party.bf.feather('ult');
     return true;

@@ -70,7 +70,7 @@ export class GameAudio {
 
   get muted() { return !!this.settings.muted; }
   get musicEnabled() { return this.settings.bgmVolume !== 0; }
-  get canSound() { return !!(this.unlocked && this.ctx && !this.hidden && !this.muted); }
+  get canSound() { return !!(this.unlocked && this.ctx && !this.hidden && !this.muted && !this.scenePaused); }
   deliverable(e) { return !!e && !!e.runtime && e.status !== PENDING; }
 
   // ---------- 解鎖、靜音、背景分頁 ----------
@@ -99,7 +99,7 @@ export class GameAudio {
     this.notifyPlayback();
   }
   resumeFromInput() {
-    if (this.hidden) return;
+    if (this.hidden || this.scenePaused) return;
     if (!this.unlocked) return this.unlock();
     if (this.muted) return;
     if (this.ctx.state !== 'running') this.ctx.resume?.()?.catch?.(() => {});
@@ -109,7 +109,7 @@ export class GameAudio {
     }
   }
   notifyPlayback() {
-    const buttonNeeded = !this.hidden && !this.muted && this.musicEnabled &&
+    const buttonNeeded = !this.hidden && !this.muted && !this.scenePaused && this.musicEnabled &&
       !!this.wantMusic && (!this.unlocked || this.ctx.state !== 'running' || this.curMusic?.deck.blocked);
     this.onBlocked?.(!!buttonNeeded);
   }
@@ -159,9 +159,22 @@ export class GameAudio {
     return Boolean((await this.ensure(this.sfx.get(id)))?.[0]);
   }
   setSfxVolume(v) { this.settings.sfxVolume = Math.min(1, Math.max(0, +v || 0)); if (this.sfxBus) this.sfxBus.gain.value = this.settings.sfxVolume; }
+  /** Freeze the current duel soundtrack without writing mute preferences or resetting the deck. */
+  setScenePaused(paused) {
+    if (paused === !!this.scenePaused) return;
+    const now = this.now();
+    this.scenePaused = paused;
+    if (paused) this.scenePausedAt = now;
+    else {
+      const delta = Math.max(0, now - this.scenePausedAt);
+      for (const d of this.decks ?? []) if (d.fade) d.fade.t0 += delta;
+    }
+    this.applyMaster();
+    if (!paused) this.resumeFromInput();
+  }
   applyMaster() {
     if (!this.ctx) return;
-    const off = this.muted || this.hidden;
+    const off = this.muted || this.hidden || this.scenePaused;
     this.master.gain.value = off ? 0 : 1;
     this.sfxBus.gain.value = this.settings.sfxVolume ?? 0.9; this.syncMusicGain();
     if (off) this.ctx.suspend?.()?.catch?.(() => {}); else this.ctx.resume?.()?.catch?.(() => {});
@@ -310,6 +323,7 @@ export class GameAudio {
   startTicker() { if (!this.timer && typeof setInterval === 'function') { this.timer = setInterval(() => this.tick(), 100); this.timer.unref?.(); } }
   /** 淡入淡出、尾段交叉淡化重播、一次性曲目接下一首。 */
   tick() {
+    if (this.scenePaused) return;
     const t = this.now();
     for (const d of this.decks ?? []) {
       if (!d.busy || !d.fade) continue;

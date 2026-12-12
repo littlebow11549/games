@@ -27,7 +27,7 @@ test('Confirmed hits burst individually. Misses, decoys, expired and duplicate t
   mock('document',{ createElement:element });
   mock('matchMedia',()=>({matches:false}));
   mock('navigator',{vibrate:()=>buzz++});
-  const b=new KaijuBattle({data,audio:{play:()=>sound++}});
+  const b=new KaijuBattle({data,audio:{play:id=>{ assert.equal(id,'sfx_foe_hit'); sound++; }}});
   const field=element();
   b.v={field,world:{animate:()=>shake++},el:{querySelector:()=>null}};
   b.m={};b.clock=5;

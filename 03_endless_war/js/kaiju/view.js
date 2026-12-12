@@ -109,15 +109,22 @@ const CSS = `
 @keyframes kjpulse{50%{opacity:.55}}
 #kj .rush{position:absolute;inset:0;pointer-events:none;display:none;align-items:center;justify-content:center}
 #kj .rush.on{display:flex}
-#kj .rush u{position:absolute;top:44%;height:22%;width:42%;border-radius:40px;animation:kjl .3s ease-in both}
-#kj .rush .rl{left:0;background:linear-gradient(90deg,#0000,#E88826);--dx:60%}
-#kj .rush .rr{right:0;background:linear-gradient(270deg,#0000,#9a4a30);--dx:-60%}
-#kj[data-kaiju="zhuyan"] .rush u{top:47%;height:10%;width:36%;border-radius:0;clip-path:polygon(0 46%,72% 8%,100% 50%,70% 92%);mix-blend-mode:screen}
-#kj[data-kaiju="zhuyan"] .rush .rl{background:linear-gradient(90deg,transparent,#fc9e4330,#ffd27a98)}
-#kj[data-kaiju="zhuyan"] .rush .rr{background:linear-gradient(270deg,transparent,#d77d4930,#efba7d90);clip-path:polygon(100% 46%,28% 8%,0 50%,30% 92%)}
-#kj.rm .rush u{animation:none}
-@keyframes kjl{0%{transform:translateX(calc(var(--dx)*-1.6));opacity:0}100%{transform:none;opacity:1}}
-#kj .rush span{position:relative;font-size:34px;font-weight:900;letter-spacing:4px;text-shadow:0 0 12px #fc0,0 2px 6px #000;color:#ffe08a}
+/* Match the angled brass UI. Project each side as its own plate, not a flat ribbon. */
+#kj .rush{isolation:isolate;z-index:3}
+#kj .rush u{position:absolute;top:50%;height:clamp(38px,15vh,94px);width:45%;margin:0;transform:translateY(-50%) scaleX(var(--flip));text-decoration:none;
+  color:var(--rush-edge);background:linear-gradient(155deg,var(--rush-edge),var(--rush-line) 22%,#6e4c3677 62%,var(--rush-edge));opacity:.98;
+  clip-path:polygon(0 10%,78% 10%,100% 50%,77% 90%,0 90%,9% 50%);animation:kjPlateIn .24s cubic-bezier(.12,.72,.24,1) both}
+#kj .rush .rl{left:0;--flip:1;--entry:-22%;--rush-edge:#ffe1a2;--rush-line:#ba791f;--rush-dark:#53300d}
+#kj .rush .rr{right:0;--flip:-1;--entry:22%;--rush-edge:#f5b097;--rush-line:#ad4938;--rush-dark:#49201e}
+#kj .rush u::before,#kj .rush u::after{content:"";position:absolute;inset:0;pointer-events:none}
+#kj .rush u::before{
+  background:repeating-linear-gradient(126deg,#fff0 0 14px,#fff2 15px 16px,#fff0 17px 28px),linear-gradient(90deg,#0a131d 0%,var(--rush-dark) 58%,#1c151a 100%);
+  clip-path:polygon(2% 16%,77.8% 16%,97% 50%,77% 84%,2% 84%,11% 50%)}
+#kj .rush u::after{background:var(--rush-edge);opacity:.85;clip-path:polygon(20% 31%,66% 25%,78% 31%,67% 31%,59% 37%,13% 48%,21% 38%,5% 39%)}
+@keyframes kjPlateIn{from{opacity:.25;transform:translate(var(--entry),-50%) scaleX(var(--flip))}to{opacity:.98;transform:translate(0,-50%) scaleX(var(--flip))}}
+#kj.rm .rush u,#kj.still .rush u{animation:none}
+#kj .rush span{position:relative;z-index:1;display:grid;place-items:center;min-width:min(35vw,260px);max-width:76vw;padding:clamp(7px,2vh,13px) clamp(14px,4vw,31px);font-size:clamp(18px,5.9vh,34px);font-weight:900;letter-spacing:.1em;text-align:center;text-shadow:0 2px 0 #1a1009,0 0 12px #ffc16c7e;color:#fff0be;
+  background:linear-gradient(150deg,#21343e,#09121c 51%,#301818);border-block:2px solid #dfbd7d;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
 #kj .cd{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ff6a4a;text-shadow:0 2px 6px #000;display:none;pointer-events:none}
 #kj.last .cd{display:block}
 #kj .tg.out.on{animation:kjout .28s cubic-bezier(.2,1.3,.4,1) both}
@@ -146,7 +153,20 @@ const CSS = `
 #kj .end.on{display:flex}#kj .end div{display:flex;gap:14px}#kj .end button{min-width:120px;min-height:48px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:10px}
 #kj .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 220px);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
-@media (orientation:portrait){#kj .rot{display:flex}#kj .kj-banter{display:none}}
+/* Keep pause above the film and external ultimate layers, not in the combat HUD. */
+.kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
+.kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden]{display:none}
+.kj-pause-toggle{position:absolute;right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:44px;height:44px;pointer-events:auto}
+#kj:has(.kj-skip) ~ .kj-pause-ui .kj-pause-toggle,#kj:has(.card.on) ~ .kj-pause-ui .kj-pause-toggle{bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
+#kj:has(.kj-skip):not(:has(.card.on)) ~ .kj-pause-ui .kj-pause-toggle{bottom:calc(env(safe-area-inset-bottom,0px) + 58px)}
+.kj-pause-panel{position:absolute;inset:0;display:grid;place-items:center;background:#030a14da;pointer-events:auto;touch-action:manipulation}
+.kj-pause-panel>div{width:min(260px,80vw);padding:22px 20px;display:grid;gap:14px;background:#0e1a2a;border:1px solid #efc56f;text-align:center}
+.kj-pause-panel h2{margin:0;font-size:clamp(21px,6vmin,32px)}
+.kj-pause-panel button{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:#1a1207;background:linear-gradient(100deg,#ffe4a2,#eca83e);border:0}
+.kj-pause-panel button:focus-visible{outline:2px solid #0e1a2a;outline-offset:-5px}
+#kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
+body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
+@media (orientation:portrait){#kj .rot{display:flex}#kj .kj-banter,.kj-pause-ui{display:none}}
 `;
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
@@ -171,6 +191,15 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     el.style.setProperty('--kj-bird', 'var(--kj-bg)');
   }
   root.appendChild(el);
+  const pauseUI = document.createElement('div'); pauseUI.className = 'kj-pause-ui';
+  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle ew-secondary ew-tool" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button></div></section>`;
+  root.appendChild(pauseUI);
+  const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
+  const resumeBtn = pausePanel.querySelector('button');
+  pauseBtn.setAttribute('aria-label', t('pause.title'));
+  pauseBtn.title = t('pause.title');
+  pausePanel.querySelector('h2').textContent = t('pause.title');
+  resumeBtn.textContent = t('btn.resume');
   const q = (s) => el.querySelector(s);
   // Port the authored 2.5D environment planes, not the prototype controls or actor sprites.
   if (slug === 'zhuyan') {
@@ -194,7 +223,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     }).catch(() => {}); // Missing layers must leave the existing city intact.
   }
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
-  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');

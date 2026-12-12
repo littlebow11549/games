@@ -44,7 +44,7 @@ export class KaijuBattle {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
     }
-    this.audio?.preload?.(['sfx_kaiju_orb_shatter', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_foe_hit', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -53,19 +53,26 @@ export class KaijuBattle {
   }
   teardown() {
     this.interludeAbort?.abort();
+    if (this.userPaused) {
+      this.audio?.setScenePaused?.(false);
+      const cutin = document.getElementById('cutin');
+      if (cutin) cutin.inert = !!this.cutInWasInert;
+    }
+    this.userPaused = false;
     this.moveFilmAbort?.abort();
     for (const side of Object.values(this.moveFilms ?? {})) for (const film of Object.values(side)) disposeMoveFilm(film);
     if (this.playingHero) this.present.skipCutIn();
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
     this.city = this.model = this.bifangModel = null;
-    this.v?.el.remove(); this.timers.length = 0; this.tickers.clear();
+    this.v?.el.remove(); this.v?.pauseUI?.remove(); this.timers.length = 0; this.tickers.clear();
   }
   stop() { if (!this.alive) return; this.teardown(); this.onExit(); }
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
-    if (innerWidth >= innerHeight && !document.hidden && this.ui !== 'interlude' && this.ui !== 'move-film') { if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    if (this.v.pauseUI) this.v.pauseUI.hidden = this.ui === 'interlude' || this.ui === 'end';
+    if (!this.userPaused && innerWidth >= innerHeight && !document.hidden && this.ui !== 'interlude' && this.ui !== 'move-film') { if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
     this.raf = requestAnimationFrame((n) => this.loop(n));
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
@@ -77,19 +84,49 @@ export class KaijuBattle {
     });
   }
 
+  setPaused(paused) {
+    if (!this.alive || !!this.userPaused === paused || this.ui === 'end' ||
+        this.ui === 'interlude' || innerWidth < innerHeight) return false;
+    const { v } = this;
+    this.userPaused = paused;
+    v.el.classList.toggle('is-user-paused', paused);
+    v.el.inert = paused;
+    // The presentation layer is a sibling, not part of the battle view.
+    const cutin = document.getElementById('cutin');
+    if (cutin) {
+      if (paused) this.cutInWasInert = cutin.inert;
+      cutin.inert = paused || this.cutInWasInert;
+    }
+    v.pauseBtn.hidden = paused;
+    v.pausePanel.hidden = !paused;
+    this.audio?.setScenePaused?.(paused);
+    this.last = performance.now();
+    (paused ? v.resumeBtn : v.pauseBtn).focus({ preventScroll:true });
+    return true;
+  }
+
   // ---------- 輸入 ----------
   bindInput() {
     const v = this.v;
     const onKey = (e) => {
       if (!this.alive || systemKey(e) || this.ui === 'end' || this.ui === 'interlude') return;
       const k = keyCodeOf(e);
+      const focusedPause = e.target === v.pauseBtn || e.target === v.resumeBtn;
+      if (focusedPause && ['Space','Enter'].includes(k)) return; // preserve native button activation
+      const pauseKey = k === 'KeyP' || (k === 'Escape' && this.userPaused);
+      if (pauseKey || this.userPaused) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (pauseKey && !e.repeat) this.setPaused(!this.userPaused);
+        else if (k === 'Tab') v.resumeBtn.focus({ preventScroll:true });
+        return;
+      }
       if (e.repeat) { if (k === 'Space' || DIRS[k]) e.preventDefault(); return; }
       const used = this.keyAction(k);
       if (used) { e.preventDefault(); e.stopImmediatePropagation(); }
     };
     addEventListener('keydown', onKey, true);
     let sx = 0, sy = 0, sid = null;
-    const down = (e) => { sid = e.pointerId; sx = e.clientX; sy = e.clientY; };
+    const down = (e) => { if (this.userPaused) return; sid = e.pointerId; sx = e.clientX; sy = e.clientY; };
     const up = (e) => {
       if (e.pointerId !== sid) return; sid = null; const dx = e.clientX - sx, dy = e.clientY - sy;
       if (Math.hypot(dx, dy) < 28) return;
@@ -97,9 +134,12 @@ export class KaijuBattle {
     };
     v.el.addEventListener('pointerdown', down); v.el.addEventListener('pointerup', up);
     v.supBtn.addEventListener('click', () => this.toggleSupport());
+    v.pauseBtn.addEventListener('click', () => { sid = null; this.setPaused(true); });
+    v.resumeBtn.addEventListener('click', () => this.setPaused(false));
     this.unbind = () => removeEventListener('keydown', onKey, true);
   }
   keyAction(k) {
+    if (this.userPaused) return true;
     if (this.ui === 'move-film') {
       if (['Escape', 'Enter', 'Space'].includes(k)) this.moveFilmAbort?.abort();
       return true;
@@ -120,9 +160,9 @@ export class KaijuBattle {
     if (kk === ' ' && this.ui === 'ready') { this.toggleSupport(); return true; }
     return false;
   }
-  swipe(dir) { if (this.ui === 'defend' && this.input?.dir) this.input.dir(dir); }
+  swipe(dir) { if (!this.userPaused && this.ui === 'defend' && this.input?.dir) this.input.dir(dir); }
   toggleSupport() {
-    if (this.ui !== 'ready' || this.m.supportUsed) return;
+    if (this.userPaused || this.ui !== 'ready' || this.m.supportUsed) return;
     const open = this.v.sup.classList.toggle('on');
     this.v.supBtn.setAttribute('aria-expanded', String(open));
     this.v.supBtn.textContent = t(open ? 'btn.cancel' : 'dev.kaiju.support');
@@ -260,7 +300,7 @@ export class KaijuBattle {
     for (const e of evs) if (e.cutscene && (e.type === 'berserk' || e.type === 'win' || e.type === 'lose')) { if (e.type === 'berserk') v.say(t('dev.kaiju.berserk')); await this.cut(e.cutscene); v.say(''); }
   }
   support(kind) {
-    if (this.ui !== 'ready' || !this.v.sup.classList.contains('on') || !useSupport(this.m, kind)) return;
+    if (this.userPaused || this.ui !== 'ready' || !this.v.sup.classList.contains('on') || !useSupport(this.m, kind)) return;
     this.pendingCut = this.m.log.at(-1).cutscene;
     this.v.sup.classList.remove('on');
     this.v.supBtn.setAttribute('aria-expanded', 'false');
@@ -309,8 +349,10 @@ export class KaijuBattle {
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
     // 避開「支援」鈕（含邊距）；頂部 HUD 帶與底部提示列在 .field 之外，天然避開。重疊以圓心距／半徑和衡量，盡量 ≥ MIN_SEP
-    const sb = v.supBtn.getBoundingClientRect(), ex = { x0: sb.left - fr.left - 8, y0: sb.top - fr.top - 8, x1: sb.right - fr.left + 8, y1: sb.bottom - fr.top + 8 };
-    const hitEx = (cx, cy, r) => Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r;
+    const excluded = [v.supBtn, v.pauseBtn].filter(Boolean).map(button => button.getBoundingClientRect())
+      .filter(b => b.width && b.height).map(b => ({ x0:b.left - fr.left - 8, y0:b.top - fr.top - 8, x1:b.right - fr.left + 8, y1:b.bottom - fr.top + 8 }));
+    const hitEx = (cx, cy, r) => excluded.some(ex =>
+      Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r);
     const GAP = 6, dur = clash.durationMs;
     // 同時存活的點擊區彼此不重疊（留 GAP）；放不下就把出現時間往後延（壽命不變、總數不減），延到對拼結束前仍放不下才退而求其次
     clash.targets.map((x) => ({ ...x })).sort((x, y) => x.spawnMs - y.spawnMs).forEach((tg) => {
@@ -381,7 +423,7 @@ export class KaijuBattle {
     for (const en of ents) if (en.shown && !en.done) { en.el.style.translate = `${(Math.random() * 2 - 1) * px}px ${(Math.random() * 2 - 1) * px}px`; this.timers.push({ at: this.clock + 400, res: () => { en.el.style.translate = ''; } }); }
   }
   hitTarget(en) {
-    if (!this.cur || en.done || !en.shown || !this.cur.ents.includes(en)) return;
+    if (this.userPaused || !this.cur || en.done || !en.shown || !this.cur.ents.includes(en)) return;
     if (this.clock - this.cur.start > en.tg.endMs) return;
     en.done = true;
     if (en.tg.fake) { this.cur.fakeHits++; en.el.remove(); return; }
@@ -402,12 +444,12 @@ export class KaijuBattle {
     }
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_kaiju_orb_shatter');
+      this.audio?.play('sfx_foe_hit');
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */
   tapSide(side) {
-    if (!this.cur) return; const half = this.v.field.getBoundingClientRect().width / 2;
+    if (this.userPaused || !this.cur) return; const half = this.v.field.getBoundingClientRect().width / 2;
     const en = this.cur.ents.filter((x) => x.shown && !x.done && !x.tg.fake && (x.el.offsetLeft + x.el.offsetWidth / 2 < half) === (side === 'l')).sort((a, b) => a.tg.spawnMs - b.tg.spawnMs)[0];
     if (en) this.hitTarget(en);
   }
@@ -450,7 +492,7 @@ export class KaijuBattle {
       this.moveFilmAbort = new AbortController();
       try {
         played = await playMoveFilm(film, v.el, {
-          signal: this.moveFilmAbort.signal, label: t('story.skip'),
+          signal: this.moveFilmAbort.signal, label: t('story.skip'), pauseGate: v.el,
           muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
           bindSound: this.audio?.bindFilmSound?.bind(this.audio),
         });
@@ -486,7 +528,7 @@ export class KaijuBattle {
   }
 
   async endScreen() {
-    const { v, m } = this; this.ui = 'end'; v.end.classList.add('on');
+    const { v, m } = this; this.ui = 'end'; v.pauseUI.hidden = true; v.end.classList.add('on');
     if (m.over === 'win') this.model?.setDefeated();
     else this.bifangModel?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;

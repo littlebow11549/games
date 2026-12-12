@@ -9,12 +9,13 @@ export const ULT_STYLE = {
   yueli:    [169, -48, -7, '#cf98ff', '#8546cc', '#ffdf97', '#fff6dc'],
   hailan:   [157, -50, -9, '#12baff', '#0759c9', '#70faff', '#e3ffff'],
   shipo:    [171, -32, 0, '#ec9f39', '#924200', '#ffcf59', '#fff6c6'],
+  summon_zhuyan: [100, 0, -16, '#eca652', '#7e2723', '#ffc772', '#fff1c9'],
   divine:   [158, -34, 0, '#ff5230', '#bf0023', '#ffb322', '#fffed3'],
 };
 
 // The raster art spells these exact titles. Never pair it with a different translation or skill.
 export function warmTitle(root, key, requestedName) {
-  if (document.documentElement.lang !== 'zh-Hant') return;
+  if (key === 'summon_zhuyan' || document.documentElement.lang !== 'zh-Hant') return;
   if (key === 'weiyan-bifang') key = 'weiyan';
   const name = key.startsWith('bond_') ? t('combat.bond.' + key + '.name') : t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
   if (requestedName !== undefined && requestedName !== name) return;

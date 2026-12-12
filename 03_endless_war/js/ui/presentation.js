@@ -10,6 +10,8 @@ const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian
 const HERO_ART = new Set(["shenting","baizhi","yueli","hailan","shipo","divine"]);
 export const heroUltArtKey = id => id === 'weiyan' ? 'weiyan-bifang' : HERO_ART.has(id) ? id : null;
 const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
+// The authored 朱厭 beast CG is already shipped; do not fetch a nonexistent cutin_beast01 portrait.
+const EXTRA_COMPOSITIONS = { summon_zhuyan: 'assets/runtime/cg/cg03.webp' };
 export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
 export class Presentation {
@@ -116,7 +118,7 @@ export class Presentation {
   }
 
   /** 戰鬥開始時預載隊員立繪（喊招用），首屏不載。 */
-  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
+  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); this.warmComposition('summon_zhuyan'); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal', art = null) {
@@ -173,7 +175,7 @@ export class Presentation {
   }
 
   warmComposition(id) {
-    if (!HERO_ART.has(id) || !this.cutEl || typeof Image === 'undefined') return;
+    if (!(HERO_ART.has(id) || Object.hasOwn(EXTRA_COMPOSITIONS, id)) || !this.cutEl || typeof Image === 'undefined') return;
     this.ultWindow ??= mountUltimate(this.cutEl);
     const title = warmTitle(this.cutEl, id);
     if (title) this.titleArt.set(id, title);
@@ -182,7 +184,7 @@ export class Presentation {
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
     this.compositionArt.set(id, img);
-    img.src = `assets/runtime/ui/ult-gallery/cutin_${id}_composition.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
+    img.src = `${EXTRA_COMPOSITIONS[id] ?? 'assets/runtime/ui/ult-gallery/cutin_' + id + '_composition.webp'}?v=${globalThis.EW?.VERSION ?? '0'}`;
   }
 
   async prepareUltArt(key) {
