@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261212e9';
+  const VERSION = '20261212f1';
   const MODULES = [
     'main.js',
     'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/ending.js', 'ui/ultimate.js',
@@ -19,7 +19,7 @@
     'hud-glyph-sheet': 'icons/hud_glyphs_v3',
     'ui-action': 'ui/ui_hud_action_normal', 'ui-action-pressed': 'ui/ui_hud_action_pressed', 'ui-action-disabled': 'ui/ui_hud_action_disabled', 'ui-action-cooldown': 'ui/ui_hud_action_cooldown',
     'ui-toggle-on': 'ui/ui_common_toggle_on', 'ui-toggle-off': 'ui/ui_common_toggle_off', 'ui-hp-fill': 'ui/ui_hud_hp_meter_fill', 'ui-meter-frame': 'ui/ui_hud_resonance_meter_frame',
-    'ui-meter-fill': 'ui/ui_hud_resonance_meter_fill', 'ui-close': 'ui/ui_common_close', 'ui-back': 'ui/ui_common_back', 'ui-skip': 'ui/ui_dialog_skip',
+    'ui-meter-fill': 'ui/ui_hud_resonance_meter_fill', 'ui-close': 'ui/ui_common_close', 'ui-back': 'ui/ui_common_back',
     'fx-spark': 'fx/fx_manga_hit_spark', 'fx-impact-mask': 'fx/fx_manga_impact_mask',
   };
   g.EW = { VERSION, MODULES, ART_CSS, THREE_REV: 'r170' };

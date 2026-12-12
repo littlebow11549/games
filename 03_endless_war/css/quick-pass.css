@@ -67,7 +67,5 @@ body:has(.ew-quick-bar) #cutin { z-index: 36; }
   border: 1px solid #efc16d; border-radius: 6px; font: 700 14px system-ui;
   background: #0c192be6; color: #ffdf92; cursor: pointer;
 }
-#story .st-map { top: calc(env(safe-area-inset-top) + 12px); left: 14px; }
 #kj .kj-skip { bottom: calc(env(safe-area-inset-bottom) + 8px); right: calc(env(safe-area-inset-right) + 10px); }
-#kj:has(.card.on) .card .skip { bottom: 68px; }
 #kj:has(.end.on) .kj-skip { display: none; }

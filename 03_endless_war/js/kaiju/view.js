@@ -165,7 +165,6 @@ const CSS = `
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
 #kj .card .txt{font-size:30px;text-align:center;padding:0 16px}
-#kj .card .skip{position:absolute;right:calc(env(safe-area-inset-right,0px) + 14px);bottom:14px;min-width:96px;min-height:44px;font:700 16px system-ui;color:#fff;background:#4a3a24;border:3px solid #f0cf80;border-radius:10px}
 #kj .end{position:absolute;inset:0;background:#000b;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:44px;font-weight:800}
 #kj .end.on{display:flex}#kj .end div{display:flex;gap:14px}#kj .end button{min-width:120px;min-height:48px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:10px}
 #kj .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 220px);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}

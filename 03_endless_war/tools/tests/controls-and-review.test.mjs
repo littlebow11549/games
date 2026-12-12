@@ -21,7 +21,7 @@ test('注音實體鍵位、別名釋放、Command 組合、失焦重置、選單
   send('KeyW', { key:'w' }, 'keyup');
   assert.equal(i.move.y, 0);
   for (const [code, action] of Object.entries({KeyH:'cycleTarget',KeyI:'summon',KeyU:'switch',KeyJ:'attack',KeyE:'interact',KeyQ:'summon',KeyR:'skill',
-    KeyK:'skill',KeyO:'ult',KeyL:'ult',KeyF:'ult',KeyT:'cycleTarget',KeyY:'cycleTarget',Tab:'switch',
+    KeyG:'bond',KeyK:'skill',KeyO:'ult',KeyL:'ult',KeyF:'ult',KeyT:'cycleTarget',KeyY:'cycleTarget',Tab:'switch',
     Space:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',Digit1:'switch0',Digit2:'switch1',Digit3:'switch2'})) {
     assert.equal(send(code), false);
     assert(i.pressed(action));
@@ -42,14 +42,14 @@ test('注音實體鍵位、別名釋放、Command 組合、失焦重置、選單
   for (const key of ['Space', 'Tab', 'ArrowUp']) assert(send(key));
 });
 
-test('評測按劇本排序接齊 24 幕、七套演出、六戰，隱藏章節另載', () => {
+test('評測按劇本排序接齊 24 幕、六戰，大招只供獨立試播或出招，隱藏章節另載', () => {
   const chapters = readJson('data/combat/progression.json').stageOrder.map(chapter);
   const ids = chapters.flatMap(c => [...c.scenes, ...c.ending]);
   assert.deepEqual(ids, Array.from({length:24}, (_,i) => 'cg' + String(i+1).padStart(2,'0')));
   assert.deepEqual(chapters.map(c => c.fight).filter(Boolean), [1,2,3,4,5,6]);
   const heroes = readJson('data/combat/heroes.json').heroes;
-  const keys = chapters.map(c => c.ult).filter(Boolean).map(heroUltArtKey);
-  // 朱厭召喚共用構圖規格，獨立於七個角色的劇情演出。
+  assert.ok(chapters.every(c => !c.ult));
+  const keys = [...heroes.map(h => heroUltArtKey(h.id)), 'divine'];
   assert.deepEqual([...keys, 'summon_zhuyan'].sort(), Object.keys(ULT_STYLE).sort());
   assert.equal(readFileSync(new URL('../../assets/runtime/cg/cg03.webp', import.meta.url)).toString('ascii',8,12),'WEBP');
   for (const h of heroes.filter(h => h.idColor)) assert.equal(ULT_STYLE[heroUltArtKey(h.id)][3], h.idColor);

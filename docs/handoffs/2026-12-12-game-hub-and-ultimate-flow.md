@@ -188,3 +188,10 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 
 - 使用者確認「icon可以」。將上節的衛焰火焰、左下鳳凰字標及三款透明浮雕列入 03_endless_war/VISUAL_DIRECTION.md。assets/js/hub.js 預設改為 ew-weiyan，無須參數。原晨光圖可用 ewIcon=dawn 比較。入口 index.html 版號 20261212weiyan7。更新 assets/records/game_center_asset-index.md 與 game_center_asset-inventory.json。三語資產不重繪，遊戲主選單和輪播不動。
 - 已對無參數及五個候選網址，在 Chromium 四種寬度、繁中英日跑過 72 組檢查，沒有載圖、收藏切換或頁面溢出錯誤，無參數確認為衛焰圖。未經實體手機驗收。先獨立提交圖示定案，過場按鈕另送。
+
+## 共鳴與次要操作鍵 20261212f1
+
+- 前版 64014f57 的衛焰圖示已在 Pages 發布成功，首頁、hub.js、WebP 均已回讀。請勿換回預覽入口。
+- 依玩家指示，主選單音樂、設定、地圖和出擊工具、劇情播放與跳過、大招及影片跳過採用同款半透明切角。面板 30×30 CSS px，熱區 44×44。日文片段按鈕成對加寬至 52，熱區 66。大招顯示時暫藏底下暫停鍵。「略過決戰」為整場退出，保留原位。程式在 css/cinematic-ui.css、game.css、quick-pass.css、index.html、js/main.js、js/kaiju/view.js。
+- js/ui/review.js、story.js、mirror.js 移除強制插播角色圖。保留章節、原有劇情演出、巨靈戰及評測專用招式預覽。js/combat/party.js、js/ui/presentation.js 和 hud.js 將共鳴限定在當前角色的一次個人字卡及其既有技能效果。換人後兩秒、已解鎖、滿共鳴才出現獨立合力鍵，另有 G，F/L/O 只發個人技。同步操作說明與三份既有字典。未動 Q 獸魂、巨靈支援、招式數值、出擊美術與存檔。
+- Chromium 390 寬觸控邊緣、三語播放暫停和跳過、直橫式大招、17 張流程截圖及總監複審通過。開發模式 1-1 先換人再按 F 或點共鳴，實測沈霆 multi_bolt、白芷 heal_storm、衛焰 leap_slam 各一次，未進守護靈第二張，獨立合力點擊成功。node --test tools/tests/*.test.mjs 共 241 項通過，含六人圖與五組換人邊界。未測實體 iPhone。發布結果以此提交的 Pages 紀錄為準。6-1 迷宮另交。

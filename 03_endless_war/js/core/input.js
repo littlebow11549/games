@@ -3,7 +3,7 @@ const KEYS = {
   KeyU: 'switch', KeyI: 'summon', KeyH: 'cycleTarget',
   KeyJ: 'attack', Space: 'dodge', ShiftLeft: 'dodge', ShiftRight: 'dodge',
   KeyK: 'skill', KeyR: 'skill', Tab: 'switch', KeyT: 'cycleTarget', KeyY: 'cycleTarget',
-  KeyL: 'ult', KeyF: 'ult', KeyO: 'ult', KeyQ: 'summon', KeyE: 'interact',
+  KeyL: 'ult', KeyF: 'ult', KeyG: 'bond', KeyO: 'ult', KeyQ: 'summon', KeyE: 'interact',
   Digit1: 'switch0', Digit2: 'switch1', Digit3: 'switch2',
 };
 const DIRS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],

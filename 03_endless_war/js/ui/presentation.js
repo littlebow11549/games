@@ -301,8 +301,7 @@ export class Presentation {
       this.cutEl.classList.add('on');
     });
     if (cur?.artKey && this.cutEl && !this.cutEl.dataset.art) this.revealUltimate(cur);
-    if (cur?.resonance && this.cutEl && !this.cutEl.dataset.spirits &&
-        (cur.resonance.support || cur.resonance.heroes.length === 2 || this.reduce() || cur.left <= cur.sec * .56)) {
+    if (cur?.resonance && this.cutEl && !this.cutEl.dataset.spirits) {
       this.revealSpirits(cur);
     }
     if (cur && this.strikeAt && this.clock >= this.strikeAt) {
@@ -317,9 +316,9 @@ export async function playHighlight(game, id, canStart, spirits = false) {
   const support = spirits === 'support';
   if (!support && spirits && game.evaluating) {
     const bond = game.data.resonance.bonds.list.find(b => b.id === id);
-    const heroes = bond?.heroes ?? [id];
-    await game.pres.warmSpirits(heroes, bond ? [bond] : []);
     if (bond) {
+      const { heroes } = bond;
+      await game.pres.warmSpirits(heroes, [bond]);
       if (!canStart()) return;
       game.start?.();
       game.pres.cutIn({ heroId: heroes[0], name: t(bond.nameKey), color: '#ffb23b',
@@ -336,7 +335,7 @@ export async function playHighlight(game, id, canStart, spirits = false) {
   game.start?.();
   const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
   game.pres.cutIn({ heroId: id, name, color: hero?.idColor ?? '#ef7d2c',
-    resonance: support || (spirits && game.evaluating) ? { heroes: [id], key: id, support } : null,
+    resonance: support ? { heroes: [id], key: id, support } : null,
     sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey });
 }
 

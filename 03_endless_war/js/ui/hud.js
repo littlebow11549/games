@@ -37,9 +37,9 @@ export class Hud {
     this.root = root; this.g = g;
     this.minimap = new Minimap(root);
     this.el = { party: [...root.querySelectorAll('.pm')], obj: $(root, '#obj-text'), room: $(root, '#room-name'), meter: $(root, '#meter i'), meterTxt: $(root, '#meter b'), boss: $(root, '#bossbar'), bossName: $(root, '.bb-name'), bossFill: $(root, '.bb-bar i'),
-      banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), dev: $(root, '#devbar'),
+      banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), bond: $(root, '.btn.bond'), dev: $(root, '#devbar'),
       summon: $(root, '.btn.summon'), summonCd: $(root, '.btn.summon .cd'), interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
-    this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
+    this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
     setHudIcon(this.ico.dodge, 'icon_skill_dodge'); setHudIcon(this.ico.swap, 'icon_skill_switch');
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
@@ -86,14 +86,18 @@ export class Hud {
     const m = g.meter; this.el.meter.style.setProperty('--p', `${m}%`); this.el.meterTxt.textContent = t('hud.meter', { n: Math.floor(m) });
     this.el.ult.classList.toggle('ready', m >= 100);
     const bond = P.bondFor?.();
-    const mode = bond ? 'act.ult' : 'act.resonance';
-    const label = t(mode);
+    this.el.bond.hidden = !bond || !!P.cast || m < g.data.resonance.bonds.trigger.meterCost;
+    if (!this.el.bond.hidden) {
+      this.el.bond.dataset.label = t('act.ult');
+      setHudIcon(this.ico.bond, 'icon_skill_' + bond.id);
+    }
+    const label = t('act.resonance');
     if (this.el.ult.dataset.label !== label) {
       this.el.ult.dataset.label = label;
       this.el.ult.setAttribute('aria-label', label);
     }
     if (this.el.summon.dataset.label !== t('act.soul')) this.el.summon.dataset.label = t('act.soul');
-    setHudIcon(this.ico.ult, bond ? `icon_skill_${bond.id}` : `icon_skill_${P.active.id}_ult`);
+    setHudIcon(this.ico.ult, `icon_skill_${P.active.id}_ult`);
     const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
     setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setHudIcon(this.ico.skill, `icon_skill_${s.id}`);

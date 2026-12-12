@@ -96,6 +96,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #impact.on { opacity: calc(var(--ii) * .6); }
 #cutin { position: fixed; inset: 0; z-index: 15; display: none; place-items: center; background: #000b; --hero: #E88826; }
 #cutin.on { display: grid; }
+body:has(#cutin.on) #btn-help { visibility:hidden; }
 .cut-art { position: absolute; left: 0; right: 0; top: 28%; height: 34%; background: linear-gradient(100deg, transparent 8%, var(--hero) 8%, var(--hero) 92%, transparent 92%); opacity: .9; transform: skewY(-6deg); }
 .cut-name { position: relative; font-size: 38px; font-weight: 900; letter-spacing: 8px; color: #fff; -webkit-text-stroke: 3px #111; paint-order: stroke fill; transform: translateY(-4px) rotate(-4deg); }
 
@@ -174,7 +175,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cut-ports img { position: absolute; bottom: 30%; height: min(56%, 120vw); width: auto; left: 50%; transform: translateX(-30%); filter: drop-shadow(0 0 10px #000a); }
 #cutin[data-ports="2"] .cut-ports img:first-child { left: 0; transform: translateX(-12%); }
 #cutin[data-ports="2"] .cut-ports img:last-child { left: auto; right: 0; transform: translateX(12%); }
-.cut-skip { position: absolute; right: 14px; bottom: calc(14px + var(--safe-b)); width: 44px; height: 44px; background: var(--ui-skip) center / contain no-repeat; opacity: .85; pointer-events: none; }
 @media (hover: hover) and (pointer: fine) { .btn b, .btn.atk b { position: absolute; top: auto; } }
 body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
@@ -186,12 +186,11 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #story .st-cap { position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--safe-b)); padding: 12px 14px; background: #0b0d12e0; border: 2px solid #E88826; border-radius: 10px; font-size: 16px; line-height: 1.6; }
 #story .st-cap p { margin: 0; }
 #story .st-cap small { display: block; margin-top: 6px; text-align: right; opacity: .75; font-size: 13px; }
-#story .st-skip { position: absolute; top: calc(10px + var(--safe-t)); right: 10px; min-width: 64px; min-height: 40px; padding: 0 14px; background: #0b0d12cc; border: 2px solid #ffffff88; border-radius: 20px; }
 
 /* 選單：作戰簡報版面（依使用者 2026-12-11 合格參考圖） */
 #menu { position: fixed; inset: 0; z-index: 20; background: var(--menu-bg) 50% 40% / cover no-repeat, var(--ink); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 var(--safe-b); overflow: auto; }
 #menu .logo { position: absolute; top: calc(var(--safe-t) + 14px); left: 14px; width: min(150px, 36vw); height: auto; filter: drop-shadow(0 4px 10px #000c); pointer-events: none; }
-#menu-gear { position: absolute; top: calc(var(--safe-t) + 14px); right: 14px; }
+#menu-gear { position: absolute; top: calc(var(--safe-t) + 6px); right: 6px; }
 #menu .brief { position: relative; padding: 120px 22px 22px; background: linear-gradient(#0d141c00, #0d141ccc 34%, #0d141cf5 62%); display: flex; flex-direction: column; gap: 10px; }
 .brief-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid #ffffff2a; font-size: 13px; color: #c9d2dc; letter-spacing: 2px; }
 .brief-head b { font: 600 16px/1 ui-monospace, Menlo, monospace; color: #F2C14E; letter-spacing: 3px; }
@@ -281,10 +280,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #story .st-who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #story .st-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 13px; opacity: .8; }
 #story .st-foot small { margin: 0; }
-#story .st-mode { flex: 0 0 auto; min-height: 44px; min-width: 52px; padding: 0 10px; font: inherit; cursor: pointer; }
-#story .st-mode:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 #story .st-prog { font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: 1px; }
-#story .st-skip { min-width: 72px; min-height: 44px; font-size: 15px; }
 
 /* 出擊簡報：隊伍三人、首領 */
 .brief-ex { display: flex; flex-direction: column; gap: 10px; }
@@ -390,14 +386,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
   color: #bfccd0;
 }
 #story.dialog-review .st-foot small { opacity: 1; }
-#story.dialog-review .st-skip {
-  z-index: 2;
-  right: max(12px, env(safe-area-inset-right));
-  min-width: 56px;
-  border: 0;
-  background: #0810199c;
-  color: #fff9ec;
-}
+
 
 /* ── 漫畫衝擊格（模塊 08 特效部）：世界之上、HUD（z 5）之下；presentation.js mangaPanel() 控制，0.1～0.3 秒、每秒最多一次，減少動態不播 ── */
 #manga-panel { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: 0; background: center / cover no-repeat; }
@@ -484,8 +473,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #title .title-flames { position: absolute; left: -18.75%; top: -24.64%; width: 137.5%; height: 149.28%; mix-blend-mode: screen; pointer-events: none }
 /* Menu tools and secondary actions share the primary action’s cut corner. */
 .title-tools {
-  position:absolute; top:calc(14px + var(--safe-t)); right:22px; z-index:4;
-  display:flex; gap:10px;
+  position:absolute; top:calc(6px + var(--safe-t)); right:max(6px, env(safe-area-inset-right)); z-index:4;
+  display:flex;
 }
 .ew-secondary {
   --edge:10px;
@@ -562,7 +551,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 }
 
 /* AR-040 世界地圖與返回入口 */
-#menu > #menu-back { position: absolute; top: calc(var(--safe-t) + 14px); right: 66px; z-index: 2; }
+#menu > #menu-back { position: absolute; top: calc(var(--safe-t) + 6px); right: 50px; z-index: 2; }
 #worldmap { position: fixed; inset: 0; z-index: 21; background: #0a1016; overflow: hidden; isolation: isolate; }
 #worldmap .wm-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; container-type: size; touch-action: pan-y; overscroll-behavior: contain; scrollbar-width: none; }
 #worldmap .wm-scroll::-webkit-scrollbar { display: none; }
@@ -606,7 +595,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .op-stage { position: relative; margin: auto; width: min(100vw, 56.25dvh); height: 100dvh; }
 .op-stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .op-stage button { position: absolute; min-height: 44px; padding: 0 18px; border: 1px solid #d6af6f; color: #ffe4a5; background: #101924e6; font-weight: 700; }
-#op-skip { right: 12px; top: calc(env(safe-area-inset-top) + 12px); }
 #op-play { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
 /* AR-051 D：位於戰鬥 HUD 後方，位置按敵人頭頂投影。 */
@@ -947,7 +935,6 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #story.lantern-ending video{width:100%;height:100%;min-height:0;display:block;object-fit:contain}
 #story.lantern-ending .ed-play{position:absolute;bottom:calc(11% + env(safe-area-inset-bottom,0px));padding:12px 24px;background:#101e28;color:#fff2c2;border:1px solid #d7a65f;border-radius:6px;font:inherit;cursor:pointer}
 #story.lantern-ending .ed-play[hidden]{display:none}
-#story.lantern-ending .st-skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
 
 /* 同一畫幅雙主體，隊員在右，巨靈在左。單人共鳴與羈絆沿用原構圖。 */
 #cutin.support-cut[data-spirits] .cut-composition.selected {
@@ -1061,13 +1048,15 @@ body:has(#kj) #cutin.on { z-index:9010; }
   inset:0; display:grid; place-items:center; width:auto; height:auto;
   clip-path:none; color:#fff3ce; font-size:12px;
 }
-.combat-arc :is(.ult,.summon)::after {
+.btn.bond { right:79px; bottom:150px; width:52px; height:52px; overflow:visible; box-shadow:0 0 10px #5cdbff; }
+.combat-arc .bond { right:81px; bottom:184px; }
+.btn.bond::after, .combat-arc :is(.ult,.summon)::after {
   content:attr(data-label); position:absolute; bottom:-7px; left:50%; transform:translateX(-50%);
   white-space:nowrap; pointer-events:none; font:800 12px/16px system-ui; letter-spacing:.07em;
   color:#ffe398; background:#172224f5; border:1px solid #cda560; border-radius:3px;
   padding:0 6px; box-shadow:0 2px 4px #0007;
 }
-.combat-arc .summon::after { color:#c9f6ff; border-color:#6fbad3; }
+.btn.bond::after, .combat-arc .summon::after { color:#c9f6ff; border-color:#6fbad3; }
 @media (hover:hover) and (pointer:fine) {
   .combat-arc :is(.ult,.summon) .key { left:95%; top:-4px; bottom:auto; }
 }

@@ -92,6 +92,7 @@ export class Party {
       const a = this.active;
       if (od.locked) { if (this.atkLock <= 0 && !this.dodge && this.nearest(a, 6)) this.attack(); }
       else if (input.pressed('ult')) this.tryUlt();
+      else if (input.pressed('bond')) this.tryUlt(true);
       else if (input.pressed('summon')) g.summons.try();
       else if (input.pressed('dodge')) this.tryDodge(mv, ml);
       else if (input.pressed('skill')) this.trySkill();
@@ -340,7 +341,7 @@ export class Party {
   }
 
   // ---------- 大招、合力技與切換 ----------
-  /** 切換後 2 秒內按大招鍵，且離場與登場的兩人有已解鎖的羈絆：改發動合力技。 */
+  /** 換人兩秒內可另按合力，永遠不替換個人共鳴。 */
   bondFor() {
     const g = this.g, B = g.data.resonance.bonds, ls = this.lastSwitch;
     if (!ls || g.time - ls.at > B.trigger.windowAfterTagInSec) return null;
@@ -349,8 +350,10 @@ export class Party {
     return b && g.save.bondUnlocked(b.id) ? b : null;
   }
 
-  tryUlt() {
-    const g = this.g, h = this.active, bond = this.bondFor(), u = bond ?? h.def.ult, cost = bond ? g.data.resonance.bonds.trigger.meterCost : u.cost;
+  tryUlt(useBond = false) {
+    const g = this.g, h = this.active, bond = useBond && this.bondFor();
+    if (useBond && !bond) return;
+    const u = bond || h.def.ult, cost = bond ? g.data.resonance.bonds.trigger.meterCost : u.cost;
     if (g.meter < cost) { g.hud?.toast(t('hud.meterNotFull')); return; }
     if (!g.evaluating) g.meter -= cost;
     this.skillHits = 0; this.bf.feather('ult');
@@ -360,10 +363,9 @@ export class Party {
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     g.fx?.team?.begin(this.cast);
-    const move = bond ?? u;
-    g.pres.cutIn({ heroId: h.id, name: move.nameKey && hasKey(move.nameKey) ? t(move.nameKey) : move.nameZh,
-      resonance: { heroes: bond?.heroes ?? [h.id], key: bond?.id ?? h.id },
-      color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: move.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
+    g.pres.cutIn({ heroId: h.id, name: u.nameKey && hasKey(u.nameKey) ? t(u.nameKey) : u.nameZh,
+      resonance: bond ? { heroes: bond.heroes, key: bond.id } : null,
+      color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: u.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
     g.pres.impact(u.impactFrame);
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }

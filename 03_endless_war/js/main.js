@@ -306,7 +306,11 @@ async function boot() {
   });
   document.addEventListener('click', (e) => { if (e.target.closest('#title button, #worldmap button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
-  $('#cutin').addEventListener('pointerdown', () => game.pres.skipCutIn());
+  const cutSkip = $('#cutin .cut-skip');
+  cutSkip.addEventListener('click', () => game.pres.skipCutIn());
+  $('#cutin').addEventListener('pointerdown', e => {
+    if (!cutSkip.contains(e.target)) game.pres.skipCutIn();
+  });
   // 暫停：X 關閉（繼續）、「操作說明」點開才看、「回選單」要二次確認。
   $('#btn-help').addEventListener('click', () => {
     game.hud.overlay(t('pause.title'), '', [], buildSettings(game), { close: true });

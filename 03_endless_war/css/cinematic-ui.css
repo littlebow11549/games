@@ -4,10 +4,6 @@
 .ew-rotate-prompt[data-orientation="landscape"] .ew-rotate-icon { transform:rotate(90deg); }
 #kj .rot:has(.ew-rotate-prompt) { z-index:14; background:#101720f2; }
 
-#story .st-mode.ew-cinematic-action { box-sizing:border-box; display:inline-grid; place-items:center; inline-size:44px; min-inline-size:44px; padding:0; }
-#story .st-mode span { display:block; position:relative; inline-size:14px; block-size:14px; background:currentColor; clip-path:polygon(22% 6%,93% 50%,22% 94%); }
-#story .st-mode[data-playing="true"] span { clip-path:polygon(10% 5%,40% 5%,40% 95%,10% 95%,10% 5%,60% 5%,90% 5%,90% 95%,60% 95%,60% 5%); }
-
 /* Match the approved gold deployment button. Scope the treatment to cinematic/menu navigation;
    keep combat actions, toggles, difficulty and disabled states visually distinct. */
 :root {
@@ -15,37 +11,54 @@
   --ew-nav-ink:#1a1207;
   --ew-nav-cut:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
 }
-body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story.dialog-review .st-skip,#story .st-map,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
   min-height:44px; border:0; border-image:none; border-radius:0;
   color:var(--ew-nav-ink); background:var(--ew-nav-gold); clip-path:var(--ew-nav-cut);
   font-weight:800; text-shadow:none; cursor:pointer; touch-action:manipulation;
 }
-body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story .st-map,#story.dialog-review .st-skip,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
   outline:2px solid var(--ew-nav-ink); outline-offset:-5px;
 }
-body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#opening #op-skip,#story .st-map,#story .st-skip,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .card .skip,.ew-film-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
+body :is(.ew-cinematic-action:not(.st-mode),#opening #op-play,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
 body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:54 !important; overflow:hidden; }
-body :is(.ew-encounter-film,#kj [data-move-film]) .ew-film-skip:enabled {
-  min-height:44px; border:0; border-radius:0; color:var(--ew-nav-ink); background:var(--ew-nav-gold);
-  clip-path:var(--ew-nav-cut); font-weight:800; cursor:pointer; touch-action:manipulation;
+
+/* Small secondary controls share a 30px face inside a full 44px hit target. */
+:is(#title, #worldmap, #menu) .ew-tool svg { width:16px; height:16px; }
+#story .st-actions, #story > .st-skip, #opening #op-skip, #cutin .cut-skip,
+[data-move-film] .ew-film-skip, #kj .card .skip {
+  position:absolute; z-index:6; top:calc(6px + var(--safe-t));
+  right:max(6px, env(safe-area-inset-right)); bottom:auto;
 }
-.ew-encounter-film .ew-film-skip:focus-visible { outline:2px solid var(--ew-nav-ink); outline-offset:-5px; }
-:is(.ew-encounter-film,#kj [data-move-film]) .ew-film-skip {
-  position:absolute; min-width:64px; padding:0 16px;
-  right:calc(12px + env(safe-area-inset-right,0px)); top:calc(12px + env(safe-area-inset-top,0px));
+#story .st-actions { display:flex; }
+#story .st-actions button { position:relative; }
+#story .st-mode span {
+  width:12px; height:12px; background:currentColor;
+  clip-path:polygon(20% 5%,95% 50%,20% 95%);
+}
+#story .st-mode[data-playing="true"] span {
+  clip-path:none;
+  background:linear-gradient(90deg,transparent 8%,currentColor 8% 38%,transparent 38% 62%,currentColor 62% 92%,transparent 92%);
 }
 
-/* The inset gold face stays smaller than Skip, while the whole 44px square is tappable. */
-#story .st-actions {
-  position:absolute; z-index:3; top:calc(12px + var(--safe-t));
-  right:max(12px, env(safe-area-inset-right)); display:flex; align-items:center; gap:6px;
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, #story .st-mode, #story .st-map,
+    #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) {
+  box-sizing:border-box; width:var(--tool-width,44px); height:44px; min-width:44px; min-height:44px;
+  display:inline-grid; place-items:center; flex:none; isolation:isolate;
+  border:0; padding:0 var(--tool-padding,0); appearance:none; clip-path:none; filter:none;
+  font:650 11px/1 system-ui,sans-serif; letter-spacing:0; white-space:nowrap;
+  color:#f7e6c3; text-shadow:0 1px 2px #0009; background:none; touch-action:manipulation;
 }
-#story .st-actions .st-skip { position:static; }
-#story .st-actions .st-mode.ew-cinematic-action:enabled {
-  position:relative; height:44px; background:none; border:0; color:var(--ew-nav-ink); touch-action:manipulation;
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, #story .st-mode, #story .st-map,
+    #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip)::before {
+  content:""; position:absolute; box-sizing:border-box; z-index:-1; inset:7px; pointer-events:none;
+  border:1px solid #e5bf788c;
+  background:linear-gradient(135deg,transparent calc(100% - 3.6px),#e5bf788c calc(100% - 3.6px)),#071524b8;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);
 }
-#story .st-actions .st-mode::before {
-  content:""; position:absolute; inset:6px; background:var(--ew-nav-gold);
-  clip-path:polygon(0 0,100% 0,100% 79%,79% 100%,0 100%);
+:is(#title, #worldmap, #menu) .ew-tool::after { content:none; }
+#story .st-map { top:calc(6px + var(--safe-t)); left:max(6px, env(safe-area-inset-left)); --tool-width:auto; --tool-padding:15px; }
+:lang(ja):is(#story .st-mode, #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) { --tool-width:66px; }
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, #story .st-mode, #story .st-map,
+    #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip):focus-visible {
+  outline:2px solid #fff4ce; outline-offset:-5px;
 }
-#story .st-actions .st-mode:enabled:focus-visible { outline:2px solid white; outline-offset:-2px; }

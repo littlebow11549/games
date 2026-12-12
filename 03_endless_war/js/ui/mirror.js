@@ -1,7 +1,6 @@
 // Loaded only from the hidden chapter. No campaign unlocks or rewards.
 import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
-import { highlight } from './presentation.js';
 
 export function echoStep(step, note) {
   const pattern = ['short','short','long'];
@@ -111,7 +110,6 @@ export async function runMirror(game, story, left, battle) {
   music('bgm_b6-dijiang');
   await story(['cg22','cg23']);
   if (left()) return;
-  await highlight(game,'divine');
   const outcome = await battle('true');
   if (outcome === 'win') {
     music('bgm_win');

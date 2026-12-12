@@ -3,10 +3,6 @@ import { t } from '../core/i18n.js';
 import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
-const highlights = {
-  '1-2': 'weiyan', '2-1': 'yueli', '2-2': 'hailan', '3-2': 'baizhi',
-  '4-2': 'shipo', '5-2': 'shenting', '6-1': 'divine',
-};
 const duels = {
   '2-2': [['net'], ['cg08','harbour']],
   '3-2': [['sleeve'], ['shield','cg10','cg11','cg12','empty']],
@@ -15,17 +11,16 @@ const duels = {
 };
 export function chapter(id, director = false) {
   if (director === true && id === '1-2') return {
-    scenes: CITY_BEFORE.flatMap(key => CITY_BEATS[key]), ult: highlights[id],
+    scenes: CITY_BEFORE.flatMap(key => CITY_BEATS[key]),
     fight: 1, ending: CITY_BEATS.after_duel,
   };
   if (director === true && duels[id]) {
     const [scenes, ending] = duels[id];
-    return { scenes, ending, ult:highlights[id], fight:Number(id[0]) };
+    return { scenes, ending, fight:Number(id[0]) };
   }
   const extra = id === '6-1';
   return {
     scenes: extra ? ['cg20', 'cg21', 'cg22', 'cg23'] : STORY_CHAPTER_REVIEW[id],
-    ult: highlights[id],
     fight: extra ? 6 : id.endsWith('-2') ? Number(id[0]) : null,
     ending: extra ? ['cg24'] : id === '5-2' ? STORY_CHAPTER_REVIEW.ending : [],
   };
@@ -80,12 +75,9 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
       for (const id of order.slice(order.indexOf(start))) {
         select(id);
         if (id === '6-1') { await mirror(); break; }
-        const { scenes, ult, fight, ending } = chapter(id, game.flags.director);
-        if (ult && ult !== 'weiyan') game.pres.warmComposition(ult);
-        if (ult === 'weiyan') game.pres.warmApprovedArt();
+        const { scenes, fight, ending } = chapter(id, game.flags.director);
         await story(scenes);
         if (back) break;
-        if (ult) await highlight(game, ult);
         if (fight && await launch(fight) === 'lose') break;
         if (ending.length) await story(ending);
         if (id === '5-2' && !back) {
