@@ -14,6 +14,15 @@ const CSS = `
 #kj .fighter{position:absolute;bottom:20%;transition:transform .18s}
 #kj .bifang{left:1.5%;bottom:19%;width:36%;height:64%}
 #kj .kaiju{right:9%;width:21%;height:62%}
+/* Tighter two-shot on the modeled duel only. Keep the city and HUD at their
+   original scale; the model cameras refit inside these wider, taller slots. */
+#kj[data-kaiju=zhuyan] .bifang.has-model{left:.5%;bottom:17%;width:41%;height:74%}
+#kj[data-kaiju=zhuyan] .kaiju.has-model{right:7%;bottom:18%;width:25%;height:72%}
+@media (max-aspect-ratio:3/2){
+  #kj[data-kaiju=zhuyan] .bifang.has-model{left:0;width:42%}
+  #kj[data-kaiju=zhuyan] .kaiju.has-model{right:5%;width:28%}
+}
+
 /* Use the complete illustration until the stage and both actors can replace it together. */
 #kj[data-kaiju=zhuyan]:not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg),
 #kj[data-kaiju=zhuyan]:not(.city-ready,.city-webgl) .fighter{visibility:hidden}
@@ -61,10 +70,17 @@ const CSS = `
 #kj .k-signature{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;width:100%;height:100%}
 #kj .k-signature .fire-fan{transform-origin:0 0;animation:kSigFan 720ms cubic-bezier(.12,.71,.18,1) both}
 #kj .k-signature .feather{animation:kSigFeather 420ms ease-in both;animation-delay:var(--stagger)}
+#kj .k-signature .impact-kernel{transform-origin:0 0;animation:kSigKernel 430ms cubic-bezier(.03,.75,.2,1) both}
+#kj .k-signature .chip{animation:kSigChips 690ms cubic-bezier(.13,.63,.45,1) both}
+#kj .k-signature .heat-tail{transform-origin:0 0;animation:kSigHeat 800ms cubic-bezier(.1,.53,.4,1) both}
+@keyframes kSigKernel{0%{opacity:1;transform:scale(.24)}24%{opacity:.95}100%{opacity:0;transform:scale(1.75,.85)}}
+@keyframes kSigChips{0%{opacity:0;transform:translate(0,0) scale(.25)}14%{opacity:1}70%{opacity:.92}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--twist,0deg))}}
+@keyframes kSigHeat{0%{opacity:0;transform:scale(.12,.3)}23%{opacity:.87}100%{opacity:0;transform:scale(1.5,1.15)}}
 #kj .k-signature .fissures{transform-origin:0 0;animation:kSigGround 770ms ease-out both}
 #kj .k-signature .dust-burst{transform-origin:0 0;animation:kSigDust 800ms ease-out both}
 #kj .k-signature .flying-rock{animation:kSigRock 550ms ease-in both}
 #kj .k-signature.still g{animation:none}
+#kj .k-signature.still .chip{display:none}
 #kj .k-signature.still .feather{transform:translate(34px,var(--level))}
 #kj .k-signature.still .flying-rock{transform:translate(-45px,-15px)}
 #kj .k-signature.still{opacity:.72}
@@ -126,22 +142,19 @@ const CSS = `
 @keyframes kjpulse{50%{opacity:.55}}
 #kj .rush{position:absolute;inset:0;pointer-events:none;display:none;align-items:center;justify-content:center}
 #kj .rush.on{display:flex}
-/* Match the angled brass UI. Project each side as its own plate, not a flat ribbon. */
-#kj .rush{isolation:isolate;z-index:3}
-#kj .rush u{position:absolute;top:50%;height:clamp(38px,15vh,94px);width:45%;margin:0;transform:translateY(-50%) scaleX(var(--flip));text-decoration:none;
-  color:var(--rush-edge);background:linear-gradient(155deg,var(--rush-edge),var(--rush-line) 22%,#6e4c3677 62%,var(--rush-edge));opacity:.98;
-  clip-path:polygon(0 10%,78% 10%,100% 50%,77% 90%,0 90%,9% 50%);animation:kjPlateIn .24s cubic-bezier(.12,.72,.24,1) both}
-#kj .rush .rl{left:0;--flip:1;--entry:-22%;--rush-edge:#ffe1a2;--rush-line:#ba791f;--rush-dark:#53300d}
-#kj .rush .rr{right:0;--flip:-1;--entry:22%;--rush-edge:#f5b097;--rush-line:#ad4938;--rush-dark:#49201e}
-#kj .rush u::before,#kj .rush u::after{content:"";position:absolute;inset:0;pointer-events:none}
-#kj .rush u::before{
-  background:repeating-linear-gradient(126deg,#fff0 0 14px,#fff2 15px 16px,#fff0 17px 28px),linear-gradient(90deg,#0a131d 0%,var(--rush-dark) 58%,#1c151a 100%);
-  clip-path:polygon(2% 16%,77.8% 16%,97% 50%,77% 84%,2% 84%,11% 50%)}
-#kj .rush u::after{background:var(--rush-edge);opacity:.85;clip-path:polygon(20% 31%,66% 25%,78% 31%,67% 31%,59% 37%,13% 48%,21% 38%,5% 39%)}
-@keyframes kjPlateIn{from{opacity:.25;transform:translate(var(--entry),-50%) scaleX(var(--flip))}to{opacity:.98;transform:translate(0,-50%) scaleX(var(--flip))}}
+/* Two thin angled rails give the title direction without covering either giant. */
+#kj .rush{isolation:isolate;z-index:3;inset:0 0 17%}
+#kj .rush u{position:absolute;top:50%;height:clamp(9px,3vh,22px);width:19%;
+  transform:translateY(-50%) scaleX(var(--flip));background:linear-gradient(90deg,transparent,var(--rush-edge) 94%);
+  clip-path:polygon(0 46%,90% 46%,98% 0,100% 0,92% 59%,41% 59%,32% 100%,30% 100%,39% 59%,0 59%);
+  animation:kjRailIn .24s ease-out both}
+#kj .rush .rl{right:calc(50% + min(15vw,112px));--flip:1;--entry:-18%;--rush-edge:#ffcf83}
+#kj .rush .rr{left:calc(50% + min(15vw,112px));--flip:-1;--entry:18%;--rush-edge:#ff927c}
+@keyframes kjRailIn{from{opacity:0;transform:translate(var(--entry),-50%) scaleX(var(--flip))}to{opacity:1;transform:translate(0,-50%) scaleX(var(--flip))}}
 #kj.rm .rush u,#kj.still .rush u{animation:none}
-#kj .rush span{position:relative;z-index:1;display:grid;place-items:center;min-width:min(35vw,260px);max-width:76vw;padding:clamp(7px,2vh,13px) clamp(14px,4vw,31px);font-size:clamp(18px,5.9vh,34px);font-weight:900;letter-spacing:.1em;text-align:center;text-shadow:0 2px 0 #1a1009,0 0 12px #ffc16c7e;color:#fff0be;
-  background:linear-gradient(150deg,#21343e,#09121c 51%,#301818);border-block:2px solid #dfbd7d;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
+#kj .rush span{position:relative;z-index:1;display:grid;place-items:center;max-width:70vw;padding:3px 12px;font-size:clamp(21px,6.8vh,39px);
+  font-weight:950;line-height:1.18;letter-spacing:.095em;text-align:center;color:#fff2d4;transform:skewX(-7deg);
+  text-shadow:0 2px 1px #170e0a,0 0 5px #16100e,0 0 12px #110907,0 0 18px #000}
 #kj .cd{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ff6a4a;text-shadow:0 2px 6px #000;display:none;pointer-events:none}
 #kj.last .cd{display:block}
 #kj .tg.out.on{animation:kjout .28s cubic-bezier(.2,1.3,.4,1) both}
@@ -158,10 +171,31 @@ const CSS = `
 #kj .ctl button{min-width:84px;min-height:44px;font-size:14px;background:#35705a;border-color:#8fd}
 #kj .sup{position:absolute;left:10px;bottom:58px;display:none;flex-direction:column;gap:4px}
 #kj .sup.on{display:flex}#kj .sup button{min-height:34px;font-size:12px;background:#35705a;color:#fff;border:2px solid #8fd;border-radius:8px;padding:0 10px}
-#kj .arrow{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;display:none;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:#fff;background:#0007;border:5px solid #7ad;border-radius:50%;text-shadow:0 0 12px #7ad}
+#kj .arrow{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);padding:4px 14px;display:none;align-items:center;justify-content:center;font-size:clamp(15px,4.8vh,24px);font-weight:850;color:#def6ff;background:#081725e8;border-bottom:1px solid #7ad;z-index:5}
 #kj .arrow.on{display:flex}#kj .arrow.gold{border-color:#ffd23c;color:#ffd23c;text-shadow:0 0 14px #fc0}
 #kj .tell{position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:6px 18px;border:4px solid #7ad;border-radius:10px;font-size:20px;font-weight:800;background:#0008;display:none}
 #kj .tell.big{border-color:#e55}#kj .tell.on{display:block}
+#kj [data-move-film] .ew-film-skip{right:calc(env(safe-area-inset-right,0px) + 66px)}
+#kj .k-clash-bolts{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+#kj.clashing .k-clash-bolts{opacity:1}
+#kj .k-clash-bolts path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#kj .k-clash-bolts .l{--bolt:#ffb347}#kj .k-clash-bolts .r{--bolt:#f55367}
+#kj .k-clash-bolts .rim,#kj .k-clash-bolts .branch{stroke:var(--bolt)}
+#kj .k-clash-bolts .rim{stroke-width:6;opacity:.7}
+#kj .k-clash-bolts .core{stroke:#fff4db;stroke-width:1.4}
+#kj .k-clash-bolts .branch{stroke-width:1.2;opacity:.72}
+#kj .orb-fx.cpu-orb,#kj .cpu-orb{filter:hue-rotate(335deg) saturate(1.55)}
+#kj .k-support-wide{--support-accent:#7cffe3;position:absolute;inset:25% 2% 22%;z-index:20;overflow:hidden;isolation:isolate;
+  background:linear-gradient(115deg,#08131c, #18323a 55%,#090e1c);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+  border-block:2px solid var(--support-accent);box-shadow:inset 0 0 38px #000;pointer-events:none;
+  animation:kjSupport .85s cubic-bezier(.16,.75,.2,1) both}
+#kj .k-support-wide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 20px,#b9ffff17 21px 22px,transparent 24px 58px),linear-gradient(110deg,transparent 46%,var(--support-accent) 46.2%,transparent 47.1%);opacity:.58}
+#kj .k-support-wide img{position:absolute;height:147%;width:46%;object-fit:contain;object-position:center top;top:0;filter:drop-shadow(0 0 13px #05070c)}
+#kj .k-support-wide .hero-art{left:1%;z-index:1}#kj .k-support-wide .spirit-art{right:0;height:120%;width:50%;opacity:.97}
+#kj .k-support-wide .support-label{position:absolute;left:25%;width:50%;bottom:11%;z-index:2;text-align:center;text-shadow:0 2px 2px #000,0 0 9px #000,0 0 16px #000}
+#kj .k-support-wide b{display:block;color:var(--support-accent);font:900 clamp(21px,9vh,54px)/1 system-ui;transform:skewX(-9deg);letter-spacing:.14em}
+#kj .k-support-wide small{display:block;margin-top:7px;font-size:clamp(12px,4vh,19px);color:#fff0d3}
+#kj.rm .k-support-wide{animation:none}@keyframes kjSupport{0%{opacity:0;transform:translateX(-14%)}18%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateX(4%)}}
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
 #kj .card .txt{font-size:30px;text-align:center;padding:0 16px}
@@ -172,9 +206,8 @@ const CSS = `
 /* Keep pause above the film and external ultimate layers, not in the combat HUD. */
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
 .kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden]{display:none}
-.kj-pause-toggle{position:absolute;right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:44px;height:44px;pointer-events:auto}
-#kj:has(.kj-skip) ~ .kj-pause-ui .kj-pause-toggle,#kj:has(.card.on) ~ .kj-pause-ui .kj-pause-toggle{bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
-#kj:has(.kj-skip):not(:has(.card.on)) ~ .kj-pause-ui .kj-pause-toggle{bottom:calc(env(safe-area-inset-bottom,0px) + 58px)}
+#kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 64px)}
+.kj-pause-toggle{position:absolute;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;width:44px;height:44px;pointer-events:auto}
 .kj-pause-panel{position:absolute;inset:0;display:grid;place-items:center;background:#030a14da;pointer-events:auto;touch-action:manipulation}
 .kj-pause-panel>div{width:min(260px,80vw);padding:22px 20px;display:grid;gap:14px;background:#0e1a2a;border:1px solid #efc56f;text-align:center}
 .kj-pause-panel h2{margin:0;font-size:clamp(21px,6vmin,32px)}
@@ -182,7 +215,22 @@ const CSS = `
 .kj-pause-panel button:focus-visible{outline:2px solid #0e1a2a;outline-offset:-5px}
 #kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
 body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
-@media (orientation:portrait){#kj .rot{display:flex}#kj .kj-banter,.kj-pause-ui{display:none}}
+/* Story interludes use the same controls but leave the actual fight visible. */
+#kj > #story.kj-story{position:absolute;inset:auto max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(8px,env(safe-area-inset-left,0px));
+  margin-inline:auto;width:min(660px,78%);transform:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:7px 9px;background:#0a1520f7;border-block-start:1px solid #deb572;box-shadow:0 6px 21px #0008;z-index:40;cursor:pointer}
+#kj > #story.kj-story .st-img{display:none}
+#kj > #story.kj-story .st-cap{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;background:none;border:0;padding:2px 0;font:650 clamp(13px,3.7vh,17px)/1.28 system-ui,sans-serif}
+#kj > #story.kj-story .st-who{grid-column:1 / -1;margin:0 0 3px;padding:0;display:flex;gap:5px;background:none;color:#ffd594;border-radius:0;box-shadow:none;letter-spacing:.05em;font-size:12px}
+#kj > #story.kj-story .st-who[hidden]{display:none}
+#kj > #story.kj-story .st-who img{height:22px;width:22px;border:0}
+#kj > #story.kj-story .st-who img[hidden]+b{padding:0}
+#kj > #story.kj-story p{grid-column:1 / -1;margin:0;max-height:3.9em;overflow:auto;overflow-wrap:anywhere}
+#kj > #story.kj-story .st-foot{grid-column:1 / -1;margin-top:2px;color:#ead7b2}
+#kj > #story.kj-story .st-foot small{font-size:11px}
+#kj > #story.kj-story .st-actions{position:static;display:flex;align-items:center;gap:4px}
+#kj > #story.kj-story .st-mode,#kj > #story.kj-story .st-skip{min-width:44px;min-height:44px;padding:0 7px;font-size:12px}
+@media (orientation:portrait){#kj:has(> #story.kj-story) .rot,#kj .rot{display:flex;z-index:41}#kj .kj-banter,.kj-pause-ui{display:none}}
 `;
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
@@ -190,7 +238,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
   el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><svg class="k-clash-bolts" aria-hidden="true" viewBox="0 0 844 390" preserveAspectRatio="none"><defs><radialGradient id="kjBoltBurst"><stop stop-color="#fffacb"/><stop offset=".23" stop-color="#ffe5a1" stop-opacity=".84"/><stop offset="1" stop-color="#ffaf5c" stop-opacity="0"/></radialGradient></defs><g class="l"><path class="rim"/><path class="core"/><path class="branch"/></g><g class="r"><path class="rim"/><path class="core"/><path class="branch"/></g><circle r="31" fill="url(#kjBoltBurst)"/><path class="kj-bolt-sparks" stroke="#ffe7b1" stroke-width="1.5"/></svg><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
@@ -244,6 +292,46 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
+  const bolt = q('.k-clash-bolts'), boltGroups = [...bolt.querySelectorAll('g')];
+  let boltStep = -1, boltBalance = -1;
+  v.clashLightning = (balance, ms, still) => {
+    const step = still ? 0 : Math.floor(ms / 130);
+    if (step === boltStep && balance === boltBalance) return;
+    boltStep = step; boltBalance = balance;
+    const x = 422 + (balance - .5) * 288, y = 180 + (still ? 0 : 6*Math.sin(step*.82));
+    const make = (a, b, amp, seed) => Array.from({length:10},(_,i)=>{
+      const f=i/9, j=i>0 && i<9 ? (Math.sin(i*8.93+step*1.77+seed)+.28*Math.sin(i*2.4-step))*amp : 0;
+      return [(a[0]+(b[0]-a[0])*f).toFixed(1),(a[1]+(b[1]-a[1])*f+j).toFixed(1)];
+    });
+    boltGroups.forEach((group,i) => {
+      const path = make(i ? [700,192] : [192,185],[x,y],11,i*4);
+      const d = 'M'+path.map(n=>n.join(' ')).join('L');
+      group.querySelector('.rim').setAttribute('d',d); group.querySelector('.core').setAttribute('d',d);
+      const sign = i ? 1 : -1;
+      group.querySelector('.branch').setAttribute('d',[3,5,7].map((n,k)=>{
+        const [bx,by] = path[n].map(Number), tail = k%2 ? 1 : -1;
+        return 'M'+[bx,by]+'l'+[sign*12,tail*9]+' '+[sign*16,-tail*3]+' '+[sign*14,tail*11];
+      }).join(' '));
+    });
+    const center=bolt.querySelector('circle'); center.setAttribute('cx',x); center.setAttribute('cy',y);
+    bolt.querySelector('.kj-bolt-sparks').setAttribute('d',`M${x-22} ${y-13}l-12-9m${36} 1l7-13m20 27l15-8m-40 34l-7 11m42-26l11 9`);
+  };
+  const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
+  v.supportBanner = (hero, name) => {
+    const panel=document.createElement('div'), heroArt=new Image(), spirit=new Image(), label=document.createElement('div');
+    panel.className='k-support-wide'; panel.setAttribute('aria-live','polite');
+    panel.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
+    heroArt.alt=spirit.alt=''; heroArt.className='hero-art'; spirit.className='spirit-art'; label.className='support-label';
+    const ver=globalThis.EW?.VERSION??'';
+    const avatar=`assets/runtime/portraits/avatar_${hero}.webp?v=${ver}`;
+    heroArt.addEventListener('error',()=>{ if(heroArt.src!==new URL(avatar,location.href).href)heroArt.src=avatar; },{once:true});
+    heroArt.src=hero==='shipo'?avatar:`assets/runtime/portraits/portrait_${hero}_neutral.webp?v=${ver}`;
+    spirit.src=`assets/runtime/ui/ult-gallery/spirit_${hero}.webp?v=${ver}`;
+    const head=document.createElement('b'), text=document.createElement('small');
+    head.textContent=t('dev.kaiju.support'); text.textContent=name;
+    label.append(head,text); panel.append(heroArt,spirit,label); el.append(panel);
+    return ()=>panel.remove();
+  };
   // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.
   v.impact = (who, kind, reduce) => {
     const effect = document.createElement('div'); effect.className = 'k-impact' + (reduce ? ' still' : '');
@@ -282,16 +370,24 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     svg.setAttribute('class','k-signature' + (reduce ? ' still' : ''));
     svg.setAttribute('aria-hidden','true');
     svg.dataset.signatureFx = cue;
+    const fragments = (flame) => Array.from({length:17},(_,i) => {
+      const x=(flame?1:-1)*(36+i*(flame?20:13));
+      const y=(flame?Math.sin(i*3.91)*57:-(8+i%5*12));
+      const color=flame?['#fff0ab','#ffc356','#fa6527'][i%3]:['#ffd392','#967453','#564435'][i%3];
+      return `<g class="chip" style="--x:${x}px;--y:${y.toFixed(1)}px;--twist:${i*19}deg"><path d="${flame?'M-9 1L11-1 5 2Z':'M-5 2L-2-5 7-3 4 3Z'}" fill="${color}"/></g>`;
+    }).join('');
     let fx = '';
     if (player && big) {
-      fx = `<g class="fire-fan">
+      fx = `<g class="heat-tail"><path fill="url(#kjSigRadiance)" d="M0 0Q90-76 346-69L425 20 365 75Q99 65 0 0Z"/></g>
+        <g class="impact-kernel"><ellipse rx="48" ry="30" fill="url(#kjSigRadiance)"/><path d="M-26 0L-5-4 1-27 7-4 34 0 7 6 1 21-4 5Z" fill="#ffe8ae"/></g>
+        <g class="fire-fan">
         <path d="M0 0Q58-30 157-53L128-38Q218-75 313-79Q292-48 328-36Q355-33 379-21L350-6Q407 5 406 27Q374 49 326 57L350 69Q233 69 151 42L173 55Q62 43 0 0Z" fill="url(#kjSigFlame)" opacity=".48"/>
         <path d="M0 0Q54-18 155-34L121-24Q222-62 330-67Q277-38 276-35Q237-17 193-14L213-6Q98 2 0 0Z" fill="url(#kjSigFlame)"/>
         <path d="M0 0Q77-10 231-15L201-5Q288-31 387-23L336-10Q370-4 414 13L381 25L341 24 365 39Q239 11 197 13L172 7Q75 15 0 0Z" fill="url(#kjSigFlame)"/>
         <path d="M0 0Q106 11 215 34L194 33Q274 50 342 53L314 61 300 59 315 72Q208 61 131 36L154 47Q50 20 0 0Z" fill="url(#kjSigFlame)"/>
         <path d="M2 0Q149-9 276-43Q208-13 131-9Q246-8 347 13Q190-1 117 3Q237 34 292 47Q160 27 2 0Z" fill="#fff1af"/>
         <path d="M86 -12l47 -12m34 3l80 -32m64 19l42 -9m-35 47l51 5m-205 9l39 12m40 2l45 14" stroke="#ffb43f" stroke-width="2"/>
-      </g>`;
+      </g>${fragments(true)}`;
     } else if (player) {
       fx = [-14,0,14].map((level,i)=>`<g class="feather" style="--stagger:${i*24}ms;--level:${level}px;--lift:${(i-1)*23}px">
         <path d="M-47 1L7-3l-14-4 52 7-34 8 4-5Z" fill="#fa7919" opacity=".5"/>
@@ -299,12 +395,13 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
         <path d="M4 1L34 0l-10 2Z" fill="#fff4bd"/>
       </g>`).join('');
     } else if (big) {
-      fx = `<g class="dust-burst" fill="url(#kjSigDust)"><ellipse cx="-48" cy="-7" rx="119" ry="27"/><ellipse cx="-130" cy="9" rx="129" ry="36"/><ellipse cx="-221" cy="4" rx="59" ry="20"/></g>
+      fx = `<g class="impact-kernel"><ellipse cx="-34" rx="94" ry="24" fill="url(#kjSigRadiance)"/><path d="M10 0L-38-22-26-6-88-9-56 0-96 11-28 7-40 19Z" fill="#ffe0aa"/></g>
+        <g class="dust-burst" fill="url(#kjSigDust)"><ellipse cx="-48" cy="-7" rx="119" ry="27"/><ellipse cx="-130" cy="9" rx="129" ry="36"/><ellipse cx="-221" cy="4" rx="59" ry="20"/></g>
         <g class="fissures">
         <path d="M0 0L-31 14l-12-3-44 15-15-4-44 17-60 3 48-14 14 2 30-16 20 2 42-13Z M0 0L-43 0l-18-8-37 4-29-10-66 5 63-13 34 10 39-3 22 11Z M-31 14l-9 12-17 2-14 13-24 7 21-14 17-16Z M-83 5l-33 8-7-6-42 4 33-9 11 3Z" fill="#251a14" stroke="#bb8854" stroke-width="1.3"/>
         <path d="M0 3Q-103-32-246-17L-214-19-184-24Q-80-29 0 3ZM5 8Q-104 56-257 34l41 2-35-6Q-103 47 5 8Z" fill="#f4d29a" opacity=".78"/>
         <path d="M-26 6l-12-11-3 8zm-47 10l-12-14 3 13zm-49-8l-8-9-8 9zm-30 16l-10-5 2 8z" fill="#dbb281"/>
-        </g>`;
+        </g>${fragments(false)}`;
     } else {
       fx = `<g class="flying-rock">
         <path d="M-15 3L83-13 31 1l37 2-71 15Z" fill="#c59b62" opacity=".32"/>
@@ -317,6 +414,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     }
     svg.innerHTML = `<defs>
       <linearGradient id="kjSigFlame"><stop stop-color="#fff6c5"/><stop offset=".24" stop-color="#ffce61"/><stop offset=".68" stop-color="#ff8322"/><stop offset="1" stop-color="#fa4614" stop-opacity=".42"/></linearGradient>
+      <radialGradient id="kjSigRadiance"><stop stop-color="#fff6ca"/><stop offset=".35" stop-color="#ffb74e" stop-opacity=".65"/><stop offset="1" stop-color="#ff6440" stop-opacity="0"/></radialGradient>
       <radialGradient id="kjSigDust"><stop stop-color="#fff1cb" stop-opacity=".8"/><stop offset=".66" stop-color="#c9a579" stop-opacity=".63"/><stop offset="1" stop-color="#9c805e" stop-opacity="0"/></radialGradient>
     </defs><g transform="translate(${x} ${y})">${fx}</g>`;
     // Prevent overlapping or duplicate gradient IDs if the next cue starts early.

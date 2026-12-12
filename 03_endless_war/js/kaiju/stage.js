@@ -9,7 +9,6 @@ import { attachKaijuCity } from './city.js';
 import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
 const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
 
 // Only the final battle may reference the late-story form.
@@ -318,6 +317,13 @@ export class KaijuBattle {
   }
   async cut(id) {
     const hero = cutHero(id, this.form === 'mirror' ? 'mirror' : this.k.slug, this.data.shared.support);
+    if (hero && id.startsWith('kcut_support_')) {
+      const key = Object.keys(this.data.shared.support).find(k => this.data.shared.support[k].id === hero);
+      const remove = this.v.supportBanner(hero, t(`dev.kaiju.sup_${key}`));
+      this.audio?.play('sfx_pres_cutin_in');
+      try { await this.wait(this.reduce ? 480 : 850); } finally { remove(); }
+      return;
+    }
     if (hero && this.playHero) {
       this.playingHero = true;
       try { await this.playHero(hero, id.startsWith('kcut_support_')); }
@@ -356,6 +362,7 @@ export class KaijuBattle {
     const GAP = 6, dur = clash.durationMs;
     // 同時存活的點擊區彼此不重疊（留 GAP）；放不下就把出現時間往後延（壽命不變、總數不減），延到對拼結束前仍放不下才退而求其次
     clash.targets.map((x) => ({ ...x })).sort((x, y) => x.spawnMs - y.spawnMs).forEach((tg) => {
+      const {spawnMs:originalStart,endMs:originalEnd} = tg;
       const d = Math.min(tg.px * k * tg.scale, fr.height * 0.6), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
       for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + 500 && !ok; delay += 50) {
@@ -371,7 +378,11 @@ export class KaijuBattle {
       placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9999, bd);
       el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x - r}px`; el.style.top = `${best.y - r}px`;
       if (tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
-      v.targets.appendChild(el); const en = { tg, el, hit: false, done: false, shown: false };
+      v.targets.appendChild(el); const job = cHits.find(h => h.i === tg.i);
+      // Keep the CPU's reaction ratio even if layout moves the orb's visible window.
+      const rate = job ? (job.atMs-originalStart)/Math.max(1,originalEnd-originalStart) : 0;
+      const cpuAt = job?.judge === 'hit' ? tg.spawnMs + (tg.endMs-tg.spawnMs)*Math.max(.56,rate) : Infinity;
+      const en = { tg, el, hit: false, cpu: false, cpuAt, done: false, shown: false };
       el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button === 0) this.hitTarget(en); });
       ents.push(en);
     });
@@ -379,7 +390,7 @@ export class KaijuBattle {
     this.cue('clash','F / J');
     if (this.evaluating) v.rushTxt.textContent = t('duel.strike');
     v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
-    let lastOn = false; let shown = 0; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
+    let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0;
     const tick = (c) => {
@@ -387,33 +398,37 @@ export class KaijuBattle {
       for (const en of ents) {
         const { tg } = en; if (en.done) continue;
         if (!en.shown && e >= tg.spawnMs) { en.shown = true; en.el.classList.add('on'); }
+        if (en.shown && e >= en.cpuAt && e <= tg.endMs) { this.claimCpuOrb(en); continue; }
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
       const raw = ents.filter((x) => x.hit).length - this.cur.fakeHits;
-      const pS = this.evaluating ? Math.max(0,raw) : raw, cS = cHits.filter((h) => h.atMs <= e && h.judge === 'hit').length;
+      const pS = this.evaluating ? Math.max(0,raw) : raw, cS = ents.filter(x => x.cpu).length;
       v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.cdn.textContent = Math.max(0, Math.ceil((clash.durationMs - e) / 1000)); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
       const frac = pS + cS ? pS / (pS + cS) : 0.5; v.aura.firstChild.style.setProperty('--o', (0.25 + frac * 0.75).toFixed(2)); v.aura.lastChild.style.setProperty('--o', (0.25 + (1 - frac) * 0.75).toFixed(2));
       if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
-      while (shown < cS) { shown++; this.cpuMark(); }
+      v.clashLightning(frac, e, this.reduce || v.el.classList.contains('still'));
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
     v.el.classList.remove('clashing', 'last'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
-    return resolveClash(m, pHits, { cHits, fakeHits });
+    const claimed = ents.filter(x => !x.tg.fake).map(x => ({ i:x.tg.i, atMs:x.cpu ? Math.round(x.cpuAt) : x.tg.spawnMs, judge:x.cpu ? 'hit' : 'miss' }));
+    return resolveClash(m, pHits, { cHits:claimed, fakeHits });
   }
-  /** CPU 命中標記：畫在點擊區下層、不可點；減少動態偏好下不畫。 */
-  cpuMark() {
-    if (this.reduce) return; const v = this.v, d = document.createElement('div'); d.className = 'cm';
-    if (this.evaluating) {
-      // Independent CPU hits are signalled next to the enemy meter, never on an active orb.
-      if (v.el.classList.contains('still')) return;
-      v.marks.replaceChildren(d);
-    } else {
-      d.style.left = `${8 + Math.random() * 84}%`; d.style.top = `${8 + Math.random() * 84}%`; v.marks.appendChild(d);
-    }
-    this.timers.push({ at: this.clock + 400, res: () => d.remove() });
-    this.fx(v.fc, 'cpuhit', 160);
+  claimCpuOrb(en) {
+    // Same orb, first claimant wins. No score or visual tick for claimed/expired orbs.
+    if (!this.cur || en.done || !en.shown || en.tg.fake || !this.cur.ents.includes(en)) return;
+    const elapsed = this.clock-this.cur.start;
+    if (elapsed < en.cpuAt || elapsed > en.tg.endMs) return;
+    en.done = true;
+    en.cpu = true;
+    const still = this.reduce || this.v.el.classList.contains('still');
+    const pieces = shatterOrb(this.v, en.el, { still });
+    pieces.classList.add('cpu-orb');
+    en.el.remove();
+    this.timers.push({ at:this.clock+(still?135:490),res:() => pieces.remove() });
+    this.fx(this.v.fc,'cpuhit',160);
+    this.audio?.play('sfx_foe_hit',{vol:.48});
   }
   quake(ents) {
     if (this.reduce) return;
@@ -425,6 +440,7 @@ export class KaijuBattle {
   hitTarget(en) {
     if (this.userPaused || !this.cur || en.done || !en.shown || !this.cur.ents.includes(en)) return;
     if (this.clock - this.cur.start > en.tg.endMs) return;
+    if (this.clock - this.cur.start >= en.cpuAt) { this.claimCpuOrb(en); return; }
     en.done = true;
     if (en.tg.fake) { this.cur.fakeHits++; en.el.remove(); return; }
     en.hit = true;
@@ -541,7 +557,7 @@ export class KaijuBattle {
     const gold = a.reflectRound, ms = gold ? a.reflectMs : a.windowMs;
     this.cue(gold ? 'reflect' : 'defend', 'WASD / ↑ ↓ ← →');
     v.arrow.dataset.dir = dir;
-    v.arrow.textContent = GLYPH[dir]; v.arrow.className = `arrow on${gold ? ' gold' : ''}`;
+    v.arrow.textContent = t('duel.dir.'+dir); v.arrow.className = `arrow on${gold ? ' gold' : ''}`;
     const ok = await this.waitInput(ms, (finish) => ({ dir: (d) => finish(d === dir), timeout: false }));
     this.cue(''); v.arrow.className = 'arrow';
     return ok ? (gold ? 'reflect' : 'block') : 'none';

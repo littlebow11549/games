@@ -99,13 +99,14 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false } = {}) {
   return new Promise((resolve) => {
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
-    const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
+    const review = !compact && (ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review');
+    el.classList.toggle('kj-story', compact);
     el.classList.toggle('dialog-review', review);
     const previousFocus = document.activeElement;
     el.tabIndex = -1;
@@ -149,7 +150,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     let waitTimer, cancelSceneWait, autoTimer;
     let auto = save?.settings.storyAuto === true;
     const gate = document.getElementById('rotate');
-    const blocked = () => document.hidden || gate?.classList.contains('on');
+    const blocked = () => document.hidden || (compact ? innerWidth < innerHeight : gate?.classList.contains('on'));
     const paintMode = () => {
       mode.dataset.playing = String(auto);
       mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
@@ -194,9 +195,9 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     };
     const show = async () => {
       const l = lines[i];
-      const candidate = l.img === cur ? null : sceneFor(l.img);
+      const candidate = compact || l.img === cur ? null : sceneFor(l.img);
       const nextScene = lines.find((line, index) => index > i && line.img !== l.img);
-      if (nextScene) sceneFor(nextScene.img);
+      if (!compact && nextScene) sceneFor(nextScene.img);
       if (candidate) {
         // 解碼之前不換字幕；快取落空時先留上一個完整畫面。
         loading = true; el.setAttribute('aria-busy', 'true');
@@ -221,6 +222,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       if (done) return;
       done = true; clearTimeout(autoTimer); gateObserver?.disconnect();
       document.removeEventListener('visibilitychange', queueAuto);
+      if (compact) removeEventListener('resize', queueAuto);
       signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
       if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
       resolve(skipped);
@@ -272,6 +274,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     });
     paintMode();
     document.addEventListener('visibilitychange', queueAuto);
+    if (compact) addEventListener('resize', queueAuto);
     gateObserver?.observe(gate, { attributes: true, attributeFilter: ['class'] });
     skip.addEventListener('click', () => finish(true));
     show();

@@ -53,6 +53,40 @@ function worldRotation(bone, axis, angle) {
   bone.updateWorldMatrix(false,true);
 }
 
+// Retain the approved painted base color; add separate micro-surface and
+// reflectance at render time without touching the exported skeleton/UVs.
+function refineMaterial(material, gpu, bird) {
+  if (!material?.isMeshStandardMaterial || !material.map || material.emissiveMap) return;
+  material.map.anisotropy = Math.min(8, gpu.capabilities?.getMaxAnisotropy?.() ?? 1);
+  material.roughness = .84;
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+#include <map_fragment>
+#ifdef USE_MAP
+vec3 baseEW = diffuseColor.rgb;
+float warmthEW = smoothstep(.03,.25,baseEW.r-baseEW.b);
+float goldEW = warmthEW*smoothstep(.0,.17,baseEW.g-baseEW.b)*smoothstep(.045,.14,baseEW.g);
+vec2 stripEW = vMapUv * vec2(1330.0,470.0);
+float bandEW = .5 + .5*sin(stripEW.x + sin(stripEW.y*.21)*2.0 + stripEW.y*.52);
+float detailEW = (bandEW-.5)*.16*(1.0-smoothstep(.6,2.8,fwidth(stripEW.x)));
+${bird ? 'diffuseColor.rgb *= 1.0 + detailEW; diffuseColor.rgb += warmthEW*vec3(.037,.012,-.012);'
+        : 'diffuseColor.rgb = mix(baseEW*vec3(.82,.88,1.0),baseEW*vec3(1.13,.997,.84),warmthEW); diffuseColor.rgb *= 1.0 + detailEW*mix(1.0,.38,goldEW);'}
+#endif
+`).replace('#include <roughnessmap_fragment>', `
+#include <roughnessmap_fragment>
+#ifdef USE_MAP
+roughnessFactor = ${bird ? 'mix(.83,.53,warmthEW)' : 'mix(.91,.44,goldEW)'};
+#endif
+`).replace('#include <metalnessmap_fragment>', `
+#include <metalnessmap_fragment>
+#ifdef USE_MAP
+metalnessFactor = ${bird ? '0.025*warmthEW' : '.42*goldEW'};
+#endif
+`);
+  };
+  material.customProgramCacheKey = () => bird ? 'ew-feather-detail' : 'ew-fur-and-bronze';
+}
+
 function disposeTree(root) {
   if (!root) return;
   const geometries = new Set(), materials = new Set(), textures = new Set(), skeletons = new Set();
@@ -147,13 +181,13 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     if (player) {
       mixer?.update(dt/1000);
       const [dip,dart,pitch] = poseAt(t, s.kind === 'big'
-        ? [[0,0,0,0],[225,-.11,0,.13],[480,-.035,.05,-.14],[680,0,.035,-.045],[1050,0,0,0]]
+        ? [[0,0,0,0],[225,-.15,-.026,.19],[390,-.09,-.014,.14],[480,.006,.075,-.17],[610,.027,.055,-.08],[795,0,.016,-.02],[1050,0,0,0]]
         : [[0,0,0,0],[190,-.035,-.025,.08],[320,.018,.065,-.10],[515,0,.025,0],[760,0,0,0]]);
       spin.position.set(dart,dip,0);
       spin.rotation.x=pitch;
       spin.updateMatrixWorld(true);
       const [flap] = poseAt(t,s.kind === 'big'
-        ? [[0,0],[225,-.28],[480,.31],[690,.13],[1050,0]]
+        ? [[0,0],[225,-.34],[390,-.25],[480,.47],[590,.34],[785,.08],[1050,0]]
         : [[0,0],[185,-.14],[320,.25],[540,.04],[760,0]]);
       const forward = new THREE.Vector3(0,0,1).applyQuaternion(spin.quaternion);
       worldRotation(find('bone_10'),forward,-flap);
@@ -164,8 +198,11 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       const fwd = new THREE.Vector3(0,0,1).applyQuaternion(spin.quaternion);
       const side = new THREE.Vector3(1,0,0).applyQuaternion(spin.quaternion);
       if (s.kind === 'big' && s.foot) {
-        const [lift,step,lean] = poseAt(t,[[0,0,0,0],[425,.265,.137,-.12],[535,0,.025,.24],[670,0,.025,.12],[1050,0,0,0]]);
+        const [lift,step,lean] = poseAt(t,[[0,0,0,0],[205,.10,.042,-.16],[425,.31,.146,-.18],[499,.15,.086,.035],[535,0,.025,.34],[610,0,.025,.25],[770,0,.019,.07],[1050,0,0,0]]);
         worldRotation(find('Waist'),side,lean);
+        const [arm] = poseAt(t,[[0,0],[425,.35],[535,-.23],[720,-.11],[1050,0]]);
+        worldRotation(find('L_Upperarm'),side,arm);
+        worldRotation(find('R_Upperarm'),side,arm*.78);
         const goal = s.foot.clone().addScaledVector(UP,lift).addScaledVector(fwd,step);
         reach(find('L_Thigh'),find('L_Calf'),find('L_Foot'),goal,fwd);
         // Counter ankle pitch so the sole meets the ground at contact.
@@ -260,7 +297,10 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     const loaded = await load(url.href);
     if (disposed) { disposeTree(loaded.scene); return false; }
     gltf = loaded;
-    gltf.scene.traverse(o => { if (o.isBone) bones.set(o.name,o); });
+    gltf.scene.traverse(o => {
+      if (o.isBone) bones.set(o.name,o);
+      if (o.isMesh && slug === 'zhuyan') for (const mat of [].concat(o.material ?? [])) refineMaterial(mat,renderer,player);
+    });
     const box = new THREE.Box3().setFromObject(gltf.scene, true);
     const size = box.getSize(new THREE.Vector3());
     if (!Number.isFinite(size.y) || size.y < 1e-5) throw new Error('Invalid Kaiju model bounds');
@@ -271,10 +311,10 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     spin.rotation.y = art.yaw;
     spin.add(feet);
     scene = new THREE.Scene();
-    scene.add(spin, new THREE.HemisphereLight(0xe8ecff, 0x75604d, 1.9));
+    scene.add(spin, new THREE.HemisphereLight(0xe1ebff, 0x59473f, slug === 'zhuyan' ? 1.30 : 1.9));
     const key = new THREE.DirectionalLight(0xffddad, 2.25);
     key.position.set(-3, 4, 4); scene.add(key);
-    const cool = new THREE.DirectionalLight(0x7ebdff, 1.05);
+    const cool = new THREE.DirectionalLight(0x91c9ff, slug === 'zhuyan' ? 1.55 : 1.05);
     cool.position.set(2, 2, -3); scene.add(cool);
     camera = new THREE.OrthographicCamera(-.8, .8, .65, -.65, .1, 15);
     const pitch = 14 * Math.PI / 180, dist = 4.2;

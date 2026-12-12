@@ -12,7 +12,7 @@ function element() {
     children:[], append(node) { this.children.push(node); }, remove() {}, setAttribute() {},
     style:{setProperty(){}}, getBoundingClientRect:()=>({left:0,top:0,width:100,height:100}),
     classList:{toggle(c,on=!classes.has(c)){ if(on)classes.add(c);else classes.delete(c);return on; },
-      contains:c=>classes.has(c),remove:c=>classes.delete(c)},
+      contains:c=>classes.has(c),remove:c=>classes.delete(c),add:c=>classes.add(c)},
   };
 }
 
@@ -56,12 +56,32 @@ test('Support closes on selection, calls the matching spirit once and stays used
   b.support('delay');assert.equal(b.m.supportUsed,false);
   b.keyAction('Space');b.keyAction('Digit4');
   assert.equal(b.m.mods.extraMs,1000);
-  const calls=[];b.playHero=(...args)=>calls.push(args);
-  await b.cut(b.pendingCut);assert.deepEqual(calls,[['hailan',true]]);
+  const calls=[];b.v.supportBanner=(hero,line)=>{calls.push([hero,line]);return ()=>calls.push('removed');};
+  b.wait=async()=>{};
+  await b.cut(b.pendingCut);assert.deepEqual(calls.map(x=>Array.isArray(x)?x[0]:x),['hailan','removed']);
   assert.equal(b.v.sup.classList.contains('on'),false);
   planClash(b.m);resolveClash(b.m,[],{cHits:[],fakeHits:0});
   if(b.m.phase==='choose'){chooseAction(b.m,'wait');resolveAttack(b.m,'none');}
   endRound(b.m);
   b.toggleSupport();assert.equal(b.v.sup.classList.contains('on'),false);
   assert.equal(b.m.supportUsed,true);
+});
+
+test('Same board: first claimant breaks an orb; CPU never scores twice or takes a decoy', t => {
+  const old = Object.getOwnPropertyDescriptor(globalThis,'document');
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{createElement:element}});
+  t.after(()=>{if(old)Object.defineProperty(globalThis,'document',old);else delete globalThis.document;});
+  const b=new KaijuBattle({data,reduce:true});
+  b.v={field:element(),fc:element(),el:{classList:element().classList}};
+  b.m={}; const orb=()=>({el:element(),shown:true,cpuAt:350,tg:{endMs:600}});
+  const first=orb(), late=orb(), fake=orb(), expired=orb();
+  fake.tg.fake=true; expired.tg.endMs=360;
+  b.cur={start:0,ents:[first,late,fake,expired]};
+  b.clock=270; b.hitTarget(first);
+  b.clock=400; for(const e of b.cur.ents)b.claimCpuOrb(e);
+  b.hitTarget(late); b.claimCpuOrb(late);
+  assert.equal(first.hit,true); assert.notEqual(first.cpu,true);
+  assert.equal(late.cpu,true); assert.notEqual(late.hit,true);
+  assert.notEqual(fake.cpu,true); assert.notEqual(expired.cpu,true);
+  assert.equal(b.v.field.children.length,2);
 });
