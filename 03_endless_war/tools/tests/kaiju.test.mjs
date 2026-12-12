@@ -1,4 +1,5 @@
 // 巨獸決戰規則核心：狀態機、計分、同分、能量上限、暴走、反彈、連擊、支援、種子可重現。
+import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
@@ -126,4 +127,17 @@ test('整場自動跑：結束時有勝負、回合數合理、同種子結果�
 test('鏡像／假點擊區：狍鴞有 2 個假區，帝江 x 鏡像', () => {
   const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 2);
   const z = mk(); planClash(z); assert.equal(z.clash.quakes.length, 2);
+});
+
+test('五名支援、畢方重擊與最終形態採用正確演出，敵方不套用玩家圖', async () => {
+  const { cutHero } = await import('../../js/kaiju/stage.js');
+  const support = DATA.shared.support;
+  for (const k of DATA.kaiju) {
+    for (const { id } of Object.values(support)) {
+      assert.equal(cutHero('kcut_support_' + id, k.slug, support), id);
+    }
+    const prefix = 'kcut_' + k.slug + '_';
+    assert.equal(cutHero(prefix + 'bifang_big', k.slug, support), k.slug === 'dijiang' ? 'divine' : 'weiyan');
+    for (const event of ['big', 'small', 'bifang_small', 'lose', 'reflect']) assert.equal(cutHero(prefix + event, k.slug, support), undefined);
+  }
 });

@@ -1,6 +1,5 @@
 import { hasKey, t } from '../core/i18n.js';
-import { playHighlight } from './review.js';
-import { heroUltArtKey } from './presentation.js';
+import { playHighlight, heroUltArtKey } from './presentation.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
 export function quickPassHref(href, active) {
   const url = new URL(href);

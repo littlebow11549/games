@@ -306,17 +306,25 @@ export class Stage {
   clearForQuickPass() {
     if (!(this.g.flags.quickPass || this.g.flags.dev) || this.done) return false;
     this.done = true; this.pending = [];
-    this.g.result = 'win'; this.g.hud.bossBar(null); this.g.audio?.play('sfx_ui_clear');
-    const result = () => this.g.hud.showEnd(true, this.endStats());
-    if (this.id === '1-2') this.beat(['boss_intro', 'boss_mid', 'boss_awaken'], result);
-    else result();
+    this.g.hud.bossBar(null);
+    if (this.id === '1-2') this.beat(['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
+    else this.resolveClear(true);
     return true;
   }
   complete() {
     if (this.done) return; this.done = true;
-    this.g.save.markClear(this.id);
-    this.g.result = 'win'; this.g.audio?.play('sfx_ui_clear');
-    this.g.hud.showEnd(true, this.endStats());
+    this.resolveClear(false);
+  }
+  resolveClear(preview) {
+    const g = this.g;
+    const result = () => {
+      if (!preview) g.save.markClear(this.id);
+      g.result = 'win'; g.audio?.play('sfx_ui_clear');
+      g.hud.showEnd(true, this.endStats());
+    };
+    if (this.id === '1-2' && (preview || this.awakenedBossId === 'beast01')) {
+      void g.cityShowdown(this, result);
+    } else result();
   }
 
   /** 全滅後重來：把隊伍送回指定房間（房間重置），隊員補滿。祝福與已通過的房間保留。 */

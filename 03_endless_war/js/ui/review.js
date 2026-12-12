@@ -1,7 +1,7 @@
 // 評測用劇情路徑。未完成的地城不建立 Stage，也不登記勝利或獎勵。
-import { t, hasKey } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW } from './story.js';
-import { heroUltArtKey } from './presentation.js';
+import { heroUltArtKey, highlight } from './presentation.js';
 
 const highlights = {
   '1-2': 'weiyan', '2-1': 'yueli', '2-2': 'hailan', '3-2': 'baizhi',
@@ -17,25 +17,6 @@ export function chapter(id) {
   };
 }
 
-export async function playHighlight(game, id, canStart) {
-  const hero = game.data.heroes.heroes.find(h => h.id === id);
-  const ult = hero?.ult, artKey = heroUltArtKey(id);
-  if (!artKey || (!ult && id !== 'divine')) return;
-  await game.pres.prepareUltArt(artKey);
-  if (!canStart()) return;
-  game.start?.();
-  const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
-  game.pres.cutIn({ heroId: id, name, color: hero?.idColor ?? '#ef7d2c',
-    sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey });
-}
-
-async function highlight(game, id) {
-  await playHighlight(game, id, () => true);
-  while (game.pres.cutActive || game.pres.cut.queue.length) {
-    await new Promise(resolve => requestAnimationFrame(resolve));
-  }
-}
-
 export function mountReview({ game, order, fetchJson, showMap, select }) {
   const root = game.root;
   let busy = false, back = false;
@@ -49,13 +30,8 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
     const { startKaiju } = await import('../kaiju/index.js');
     await new Promise((resolve, reject) => {
       startKaiju(game, n, {
-        difficulty: game.save.settings.difficulty, onExit: resolve,
-        onStart(battle) {
-          const btn = document.createElement('button');
-          btn.type = 'button'; btn.className = 'kj-skip'; btn.textContent = t('quick.skipFight');
-          btn.addEventListener('click', () => battle.stop());
-          battle.v.el.append(btn);
-        },
+        intro: n === 1, difficulty: game.save.settings.difficulty, onExit: resolve,
+        skippable: true,
       }).catch(reject);
     });
   };

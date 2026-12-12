@@ -342,6 +342,7 @@ async function boot() {
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);
   else if (quickPass) showMap();
   else $('#title-start').focus({ preventScroll: true });
   if (quickPass && q.get('show') === 'ult' && game.phase === 'combat') {

@@ -184,7 +184,7 @@ export class Hud {
         challenge.disabled = true;
         try {
           const { startKaiju } = await import('../kaiju/index.js');
-          if (challenge.isConnected && !g.kaijuOn) await startKaiju(g, 1, { difficulty: g.save.data.settings.difficulty, canStart: () => challenge.isConnected && !g.kaijuOn });
+          if (challenge.isConnected && !g.kaijuOn) await startKaiju(g, 1, { intro: true, difficulty: g.save.data.settings.difficulty, canStart: () => challenge.isConnected && !g.kaijuOn });
         } catch {
           if (challenge.isConnected) this.toast(t('err.kaijuLoad'));
         } finally {

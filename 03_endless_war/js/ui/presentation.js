@@ -1,5 +1,6 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
+import { t, hasKey } from '../core/i18n.js';
 import { mountUltimate, presentUltimate, warmTitle } from './ultimate.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
@@ -10,8 +11,7 @@ const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); 
 export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
 export class Presentation {
-  constructor(cfg, root, getReduce, audio = null, reviewArt = false) {
-    this.reviewArt = reviewArt;
+  constructor(cfg, root, getReduce, audio = null) {
     this.audio = audio;
     const g = cfg.global;
     this.cfg = cfg; this.root = root; this.reduce = getReduce;
@@ -131,12 +131,10 @@ export class Presentation {
 
   warmComposition(id) {
     if (!HERO_ART.has(id) || !this.cutEl || typeof Image === 'undefined') return;
-    if (this.reviewArt) {
-      this.ultWindow ??= mountUltimate(this.cutEl);
-      const title = warmTitle(this.cutEl, id);
-      if (title) this.titleArt.set(id, title);
-      else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
-    }
+    this.ultWindow ??= mountUltimate(this.cutEl);
+    const title = warmTitle(this.cutEl, id);
+    if (title) this.titleArt.set(id, title);
+    else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
     if (this.compositionArt.has(id)) return;
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
@@ -172,7 +170,7 @@ export class Presentation {
       if (art?.complete && art.naturalWidth) this.cutEl.dataset.art = 'composition';
       for (const [id, img] of this.compositionArt) img.classList.toggle('selected', this.cutEl.dataset.art === 'composition' && id === c.artKey);
       this.cutEl.style.setProperty('--hero', c.color);
-      if (this.reviewArt && this.cutEl.dataset.art) {
+      if (this.cutEl.dataset.art) {
         presentUltimate(this.cutEl, c.artKey, c.name, this.reduce(), c.sec);
         this.strikeAt = this.clock + 0.13;
       } else {
@@ -195,5 +193,24 @@ export class Presentation {
       this.strikeAt = null;
     }
     if (!cur && this.cutEl?.classList.contains('on')) { this.cutEl.classList.remove('on'); this.mangaPanel('focus', 0.3); } // 喊招字卡收起 → 回到中景接一格集中線
+  }
+}
+
+export async function playHighlight(game, id, canStart) {
+  const hero = game.data.heroes.heroes.find(h => h.id === id);
+  const ult = hero?.ult, artKey = heroUltArtKey(id);
+  if (!artKey || (!ult && id !== 'divine')) return;
+  await game.pres.prepareUltArt(artKey);
+  if (!canStart()) return;
+  game.start?.();
+  const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
+  game.pres.cutIn({ heroId: id, name, color: hero?.idColor ?? '#ef7d2c',
+    sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey });
+}
+
+export async function highlight(game, id, canStart = () => true) {
+  await playHighlight(game, id, canStart);
+  while (canStart() && (game.pres.cutActive || game.pres.cut.queue.length)) {
+    await new Promise(resolve => requestAnimationFrame(resolve));
   }
 }

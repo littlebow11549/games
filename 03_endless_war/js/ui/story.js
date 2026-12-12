@@ -2,6 +2,7 @@
 // 公開版只載入 1–19 幕的發行資料；製作中的台詞不進公開遊戲包。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { keyCodeOf, systemKey } from '../core/input.js';
+import { highlight } from './presentation.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
 
 /** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
@@ -40,7 +41,9 @@ export function playBeat(g, timings, after = () => {}) {
   }
   if (!ids.length) { after(); return Promise.resolve(false); }
   const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
-  return playStory(g.root, ids, { reduce: g.reduceMotion }).then((skipped) => {
+  const stage = g.stage;
+  return playStory(g.root, ids, { reduce: g.reduceMotion }).then(async (skipped) => {
+    if (!skipped && ids.at(-1) === 'cg05') await highlight(g, 'weiyan', () => g.stage === stage);
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }

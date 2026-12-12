@@ -706,3 +706,14 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #cutin[data-ult].on *, #cutin[data-ult].on::before, #cutin[data-ult].on *::after { animation:none!important; }
 }
+
+/* City showdown. Keep the entire square illustration in the portrait viewport. */
+#story.city-intro { display:grid; place-items:center; overflow:hidden; isolation:isolate; background:#080f18; }
+.city-back { position:absolute; inset:-12%; background:center / cover; filter:blur(26px) brightness(.44); z-index:-1; }
+.city-frame { width:100%; box-shadow:0 0 48px #030711b0; }
+.city-frame img { display:block; width:100%; }
+.city-progress { display:flex; gap:5px; width:56%; position:absolute; bottom:calc(7% + var(--safe-b)); transform:skew(-28deg); }
+.city-progress i { height:4px; flex:1; background:#ffffff40; }
+.city-progress .lit { background:#ffcb6e; box-shadow:0 0 9px #fb761699; }
+body:has(#kj) #cutin.on { z-index:9010; }
+@media (orientation:portrait) { body:has(#kj) #cutin.on { visibility:hidden; } }

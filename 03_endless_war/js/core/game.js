@@ -40,7 +40,7 @@ export class Game {
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt); this.fx.reduce = () => this.reduceMotion;
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
-    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio, flags.dev || flags.quickPass);
+    this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
     this.dev = { god: false };
     this.party = new Party(this);
     this.overdrive = new Overdrive(this); this.summons = new Summons(this);
@@ -94,6 +94,37 @@ export class Game {
     this.audio?.play('sfx_ui_confirm'); this.audio?.preloadStage(); this.hasPlayed = true;
     if (briefing) this.briefing(true);
     this.start();
+  }
+
+  // 1-2 的喚醒劇情直接進決戰。失敗可在決戰內再戰，離開不當作獲勝。
+  async cityShowdown(stage, result) {
+    const current = () => this.stage === stage;
+    const skippable = this.flags.dev || this.flags.quickPass;
+    this.paused = true;
+    this.storyOn = true;
+    this.input.reset();
+    const exit = outcome => {
+      if (!current()) return;
+      this.storyOn = false;
+      this.input.reset();
+      if (outcome === 'win' || (!outcome && skippable)) result();
+      else this.toMenu();
+    };
+    try {
+      const { startKaiju } = await import('../kaiju/index.js');
+      if (current()) await startKaiju(this, 1, {
+        intro: true, skippable, difficulty: this.save.settings.difficulty,
+        canStart: current, onExit: exit,
+      });
+    } catch (error) {
+      if (!current()) return;
+      console.error(error);
+      this.storyOn = false;
+      this.hud.overlay(t('err.kaijuLoad'), '', [
+        [t('btn.retry'), () => this.cityShowdown(stage, result)],
+        [t('btn.menu'), () => this.toMenu()],
+      ]);
+    }
   }
 
   briefing(on) {
@@ -156,7 +187,7 @@ export class Game {
     this.pres.update(real);
     if (!this.openingActive) this.updateMusic();
     // 大招定格期間保留最後一幀，避免重畫靜止的 3D 場景擠掉動畫影格。
-    if (this.pres.reviewArt && this.pres.cutActive && this.pres.cutEl?.dataset.ult) {
+    if (this.pres.cutActive && this.pres.cutEl?.dataset.ult) {
       this.input.endFrame(false);
       return;
     }

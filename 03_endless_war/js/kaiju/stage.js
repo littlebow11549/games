@@ -10,6 +10,12 @@ const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: '
 const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
 const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
 
+// Only the final battle may reference the late-story form.
+export function cutHero(id, slug, support) {
+  if (id === 'kcut_' + slug + '_bifang_big') return slug === 'dijiang' ? 'divine' : 'weiyan';
+  return Object.values(support).find(s => id === 'kcut_support_' + s.id)?.id;
+}
+
 export class KaijuBattle {
   constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
     this.data = data; this.rotateArt = rotateArt; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
@@ -28,6 +34,7 @@ export class KaijuBattle {
     return this;
   }
   teardown() {
+    if (this.playingHero) this.present.skipCutIn();
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose();
     this.city = this.model = null;
@@ -37,7 +44,7 @@ export class KaijuBattle {
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
-    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; this.city?.tick(); this.model?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
     this.raf = requestAnimationFrame((n) => this.loop(n));
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
@@ -72,6 +79,10 @@ export class KaijuBattle {
     this.unbind = () => removeEventListener('keydown', onKey, true);
   }
   keyAction(k) {
+    if (this.playingHero) {
+      if (['Escape', 'Enter', 'Space', 'KeyJ'].includes(k)) this.present.skipCutIn();
+      return true;
+    }
     if (DIRS[k]) { this.swipe(DIRS[k]); return true; }
     const kk = k === 'Space' ? ' ' : k.replace(/^(Key|Digit)/, '').toLowerCase();
     if ((kk === 'f' || kk === 'j') && this.ui === 'clash') { this.tapSide(kk === 'f' ? 'l' : 'r'); return true; }
@@ -117,6 +128,13 @@ export class KaijuBattle {
     return T('cut_ph', { name: `${mine || !id ? T('me') : this.k.nameZh}・${T(`act_${rest || 'reflect'}`)}` });
   }
   async cut(id) {
+    const hero = cutHero(id, this.k.slug, this.data.shared.support);
+    if (hero && this.playHero) {
+      this.playingHero = true;
+      try { await this.playHero(hero); }
+      finally { this.playingHero = false; }
+      return;
+    }
     const v = this.v; v.showCard(this.cutLabel(id));
     await new Promise((res) => { let done = false; const fin = () => { if (done) return; done = true; res(); }; this.timers.push({ at: this.clock + 1000, res: fin }); v.skip.addEventListener('click', fin); });
     v.hideCard();

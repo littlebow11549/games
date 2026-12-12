@@ -58,3 +58,12 @@ f853f28582d4f3ca4b78556b302842d2f72410a77fa2d25862492e17009ec6b2  03_endless_war
 d5259e28a13c208b32577cb437b63b428c7b4fbb46aac77adff5ec308d377b31  03_endless_war/assets/runtime/ui/ult-gallery/title_shipo_zh-Hant.png
 dd15929ef232d9ccaeb5f348898bbc37be7e8f30035ee57021009f66d788b641  03_endless_war/assets/runtime/ui/ult-gallery/title_yueli_zh-Hant.png
 ~~~
+
+## 正式大招與朱厭決戰
+
+2026-12-12，遊戲版 20261212b4。使用者確認 b3 藝術字並要求「套入遊戲吧」「還有過場」「這邊也要接上巨獸戰鬥」。本次取代 b3 限評測的決定，保留衛焰原圖、原出擊頁、OP 和角色解鎖條件。未改遊戲中心。
+
+- `03_endless_war/js/ui/presentation.js` 統一正式戰鬥、劇情、巨獸支援與評測的演出。繁中用 b3 六張透明 PNG，英日沿用原語系字稿。CG05 同步及五名支援依角色觸發，保留減少動態設定。
+- `js/combat/stage.js`、`js/core/game.js`、`js/kaiju/` 讓 1-2 喚醒朱厭後先播直式過場，接橫式可玩決戰。正式玩家可略過六格，須贏得決戰並離開才結算存檔。落敗可再戰或回選單。評測允許略過戰鬥，快速過關不寫正式進度。結算仍可重播。其餘五場按原評測劇情串接，未開放未完成的正式關卡。
+- AR-049 使用 `assets/source/pic/cinematics/endless_war_kaiju01_city-transition.png` 原始 2×3 分鏡，每格 512 方形內縮 6 px，無損轉存 `assets/runtime/bg/kaiju01/intro-{1..6}.webp` 各 500×500，像素比對差異為零。六格約 6.85 秒。原單 14 支動態影片仍待補核，巨獸戰既有灰模仍在。
+- 本機 181 項測試通過，17 張巡檢無程式錯誤。Chromium 直式 390×844 跑 1-2 快速通關、六格自動播放、轉橫 844×390、沈霆支援字稿、對擊、評測略過、結算接 CG07。另驗 `?quickpass=1&show=city`、Esc 跳過過場、返回地圖。全劇情評測走過六場入口，未驗六場自然獲勝。未驗 iPhone 實機。提交時待 Pages 部署確認，勿僅憑 Git 提交判定公開版已更新。
