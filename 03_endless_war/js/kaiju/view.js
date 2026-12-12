@@ -146,7 +146,7 @@ const CSS = `
 #kj .end.on{display:flex}#kj .end div{display:flex;gap:14px}#kj .end button{min-width:120px;min-height:48px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:10px}
 #kj .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 220px);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
-@media (orientation:portrait){#kj .rot{display:flex}}
+@media (orientation:portrait){#kj .rot{display:flex}#kj .kj-banter{display:none}}
 `;
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {

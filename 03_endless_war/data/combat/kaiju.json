@@ -9,6 +9,7 @@
    "start": 1
   },
   "playerMaxHp": 100,
+  "bossComebackAfter": 2,
   "small": {
    "cost": 1,
    "damage": 12
@@ -185,6 +186,7 @@
    "interference": "daynight",
    "interferenceNote": "晝夜：明暗交替，暗時只剩點擊區外框",
    "bgm": "bgm_b5-zhulong",
+   "finale": { "halfSec": 88.58, "playerDamageMul": 0.4, "bossDamageMul": 0.8 },
    "pace": 1.07
   },
   {
@@ -197,6 +199,7 @@
    "interference": "mirror",
    "interferenceNote": "鏡像：點擊區左右鏡像出現，順序倒反",
    "bgm": "bgm_b6-dijiang",
+   "finale": { "halfSec": 111.595, "playerDamageMul": 0.4, "bossDamageMul": 0.8 },
    "pace": 1.09
   }
  ],

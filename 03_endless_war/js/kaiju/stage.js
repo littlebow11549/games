@@ -134,6 +134,7 @@ export class KaijuBattle {
     const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
     const m = this.m;
     m.divine = this.form === 'true';
+    if (this.form !== 'mirror' && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
     if (this.evaluating) m.p.energy = m.sh.energy.max;
     this.refresh();
     if (this.evaluating && this.kaijuIndex === 0) {
@@ -168,6 +169,21 @@ export class KaijuBattle {
     }
     this.v.el.append(box); this.battleTalk = box;
   }
+  syncFinaleMusic() {
+    const f = this.m?.finale;
+    if (!f || f.halfHeard) return;
+    const track = this.audio?.curMusic, media = track?.deck?.el;
+    if (track?.want === this.k.bgm && this.audio?.canSound && !this.audio.muted && this.audio.settings?.bgmVolume !== 0 && !track.deck.blocked) {
+      if (track.id !== this.k.bgm) return; // Lead-in is not part of the song.
+      if (media?.duration > 0 && Number.isFinite(media.duration)) {
+        f.halfHeard = media.currentTime >= media.duration / 2;
+        return;
+      }
+    }
+    // Muted, unavailable or blocked music must not prolong battle indefinitely.
+    f.halfHeard = this.clock >= (f.halfSec + 5.5) * 1000;
+  }
+
   async round() {
     const { v, m } = this; this.ui = 'ready';
     v.el.classList.remove('divine-on');
@@ -211,11 +227,11 @@ export class KaijuBattle {
       this.stats.hits += r.p.ok;
       this.stats.total += clash.n;
       if (r.winner === 'p') this.stats.first++;
-      v.banner.classList.toggle('perfect', r.p.full && !m.awakened);
+      v.banner.classList.toggle('perfect', r.p.full && !m.awakened && !r.comeback);
     }
-    this.refresh(); v.say(m.awakened ? t('mirror.burst') : r.winner === 'p' ? t('dev.kaiju.clash_win') : r.winner === 'c' ? t('dev.kaiju.clash_lose') : t('dev.kaiju.clash_tie'),
+    this.refresh(); v.say(r.comeback ? t('duel.bossComeback') : m.awakened ? t('mirror.burst') : r.winner === 'p' ? t('dev.kaiju.clash_win') : r.winner === 'c' ? t('dev.kaiju.clash_lose') : t('dev.kaiju.clash_tie'),
       [r.p.charge && this.evaluating ? t(r.p.full ? 'duel.full' : 'duel.partial') : r.p.charge ? t(r.p.full ? 'dev.kaiju.charge_full' : 'dev.kaiju.charge_part', { n: r.p.charge }) : '', m.awakened ? t('mirror.power') : `${r.p.score} : ${r.c.score}`].filter(Boolean).join('   '));
-    if (this.evaluating && r.p.full && !m.awakened) {
+    if (this.evaluating && r.p.full && !m.awakened && !r.comeback) {
       const charge = v.banner.querySelector('small'), score = document.createElement('i');
       score.textContent = r.p.score + ' : ' + r.c.score;
       charge.replaceChildren(t('duel.full'),score);
@@ -380,7 +396,7 @@ export class KaijuBattle {
     const pieces = shatterOrb(this.v, en.el, { still, kick, buzz });
     en.el.remove();
     this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
-    if (this.m.divine) {
+    if (this.m.divine && this.m.p.winStreak < (this.m.sh.bossComebackAfter ?? Infinity)) {
       const count = this.cur.ents.filter(x=>x.hit).length;
       this.v.rd.textContent = count >= 3 ? t('mirror.burst') : t('mirror.spark',{n:count});
       if (count === 3) this.v.el.classList.add('divine-on');
@@ -400,6 +416,7 @@ export class KaijuBattle {
   // ---------- 出招與防禦 ----------
   async attackPhase() {
     const { v, m } = this; let kind;
+    this.syncFinaleMusic();
     if (m.attacker === 'p') {
       this.cue('choose','1 / 2 / 3'); this.ui = 'choose'; v.acts.innerHTML = '';
       const defs = [['small', 'small', m.sh.small.cost], ['big', 'big', m.sh.big.cost], ['wait', 'wait', 0]];
@@ -423,6 +440,7 @@ export class KaijuBattle {
       v.tell.textContent = t(`dev.kaiju.tell_${a.kind}`); v.tell.className = `tell on ${a.kind}`; await this.wait(700);
       outcome = await this.defendPhase(a); v.tell.classList.remove('on');
     } else { outcome = cpuDefend(m); }
+    this.syncFinaleMusic();
     const res = resolveAttack(m, outcome); this.refresh();
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
     // Play the cut-in first where it exists; then the actual strike remains visible in the arena.

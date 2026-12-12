@@ -973,8 +973,8 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj .field .targets { overflow:hidden; }
 
 /* Short in-battle dialogue lives only in the preparation window. */
-#kj .kj-banter{position:absolute;z-index:5;top:30%;left:50%;translate:-50% 0;width:min(76vw,480px);display:grid;gap:4px;pointer-events:none}
-#kj .kj-banter p{margin:0;display:flex;align-items:baseline;gap:8px;padding:5px 10px;background:#09171bec;color:#f5efdc;border-inline-start:2px solid #cbaf74;font:600 clamp(11px,1.7vw,17px)/1.3 system-ui,sans-serif;box-shadow:0 2px 8px #0006}
+#kj .kj-banter{position:absolute;z-index:5;bottom:calc(max(36px,10%) + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;width:min(54%,480px);display:grid;gap:4px;pointer-events:none}
+#kj .kj-banter p{margin:0;display:flex;align-items:baseline;gap:8px;padding:5px 10px;background:#09171bec;color:#f5efdc;border-inline-start:2px solid #cbaf74;font:600 clamp(11px,min(1.7vw,4.25vh),17px)/1.3 system-ui,sans-serif;box-shadow:0 2px 8px #0006;overflow-wrap:anywhere}
 #kj .kj-banter p+p{border-color:#88d6cf}
 #kj .kj-banter strong{color:#f5cd84;white-space:nowrap}
 #kj .kj-banter p+p strong{color:#9ae7db}

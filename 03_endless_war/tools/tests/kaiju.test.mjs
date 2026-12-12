@@ -98,6 +98,8 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
   const m = mk();
   for (let i = 0; i < 2; i++) { clash(m, 'hit', 'miss'); chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m); }
   assert.equal(m.p.comboReady, true); assert.equal(m.c.widen, true);
+  const counter = clash(m, 'hit', 'miss'); assert.equal(counter.winner, 'c'); assert.equal(counter.comeback, true);
+  chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m);
   clash(m, 'hit', 'miss'); m.p.energy = 5; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
   resolveAttack(m, 'none'); endRound(m);
   const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'hit'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
@@ -140,4 +142,58 @@ test('五名支援、畢方重擊與最終形態採用正確演出，敵方不�
     assert.equal(cutHero(prefix + 'bifang_big', k.slug, support), k.slug === 'dijiang' ? 'divine' : 'weiyan');
     for (const event of ['big', 'small', 'bifang_small', 'lose', 'reflect']) assert.equal(cutHero(prefix + event, k.slug, support), undefined);
   }
+});
+
+test('巨靈反攻：兩連勝後只拿一回合，神焰、同分和實際點擊紀錄不衝突', () => {
+  const m = mk({kaijuIndex: 5}); m.divine = true;
+  for (const [winner, comeback] of [['p', false], ['p', false], ['c', true], ['p', false]]) {
+    const r = clash(m, 'hit', 'miss');
+    assert.equal(r.winner, winner); assert.equal(r.comeback, comeback);
+    assert.ok(r.p.score > r.c.score); assert.equal(m.awakened, !comeback);
+    if (comeback) assert.notEqual(cpuChoose(m), 'wait');
+    chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m);
+  }
+  const tie = mk();
+  assert.equal(clash(tie, 'hit', 'miss').winner, 'p');
+  chooseAction(tie, 'wait'); resolveAttack(tie, 'none'); endRound(tie);
+  assert.equal(clash(tie, 'miss', 'miss').winner, null); endRound(tie);
+  assert.equal(clash(tie, 'hit', 'miss').winner, 'p');
+});
+
+test('終戰減傷：燭龍／帝江雙向生效，防禦、反彈和擊倒仍有效', () => {
+  for (const kaijuIndex of [4, 5]) {
+    const setup = (halfHeard, player) => {
+      const m = mk({kaijuIndex}); m.finale = {...m.k.finale, halfHeard};
+      clash(m, player ? 'hit' : 'miss', player ? 'miss' : 'hit');
+      m[ player ? 'p' : 'c' ].energy = 5;
+      return m;
+    };
+    for (const player of [false, true]) {
+      const m = setup(false, player); chooseAction(m, 'big');
+      const early = resolveAttack(m, 'none').damage;
+      assert.ok(early >= 2 && early < 15);
+      const b = setup(false, player); chooseAction(b, 'big');
+      assert.equal(resolveAttack(b, 'block').damage, Math.round(early / 2));
+      const f = setup(true, player); chooseAction(f, 'big');
+      assert.equal(resolveAttack(f, 'none').damage, player ? 22 : 11);
+    }
+    const m = setup(false, false);
+    m.round = 3; m.c.hp = 1; chooseAction(m, 'big');
+    const r = resolveAttack(m, 'reflect'); assert.ok(r.reflected > 0 && r.reflected < 15);
+    endRound(m); assert.equal(m.over, 'win');
+  }
+});
+
+test('終戰半曲進度：看主曲播放位置，不把前奏或戰鬥時鐘當成已播放', async () => {
+  const { KaijuBattle } = await import('../../js/kaiju/stage.js');
+  const ctx = { m:{finale:{halfSec:90}}, k:{bgm:'boss'}, clock:200000,
+    audio:{ canSound:true, curMusic:{id:'lead',want:'boss',deck:{el:{duration:5,currentTime:5}}} } };
+  KaijuBattle.prototype.syncFinaleMusic.call(ctx);
+  assert.ok(!ctx.m.finale.halfHeard);
+  const tr = ctx.audio.curMusic; tr.id = 'boss'; tr.deck.el = {duration:180,currentTime:89.9};
+  KaijuBattle.prototype.syncFinaleMusic.call(ctx); assert.equal(ctx.m.finale.halfHeard, false);
+  tr.deck.el.currentTime = 90; KaijuBattle.prototype.syncFinaleMusic.call(ctx); assert.equal(ctx.m.finale.halfHeard, true);
+  tr.deck.el.currentTime=0; KaijuBattle.prototype.syncFinaleMusic.call(ctx); assert.equal(ctx.m.finale.halfHeard, true);
+  ctx.audio.canSound = false; ctx.m.finale.halfHeard = false;
+  KaijuBattle.prototype.syncFinaleMusic.call(ctx); assert.equal(ctx.m.finale.halfHeard,true);
 });

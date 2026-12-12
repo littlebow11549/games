@@ -108,12 +108,14 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.ok >= 3;
-  const winner = m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
+  const comeback = m.p.winStreak >= (m.sh.bossComebackAfter ?? Infinity);
+  if (comeback) m.awakened = false;
+  const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
   applyStreaks(m, winner);
   m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
-  m.clash.result = { winner, p, c, cHits: ch };
-  ev(m, 'clashResult', { winner, pScore: p.score, cScore: c.score, pCharge: p.charge, cCharge: c.charge });
+  m.clash.result = { winner, p, c, cHits: ch, comeback };
+  ev(m, 'clashResult', { winner, comeback, pScore: p.score, cScore: c.score, pCharge: p.charge, cCharge: c.charge });
   if (winner) { m.attacker = winner; go(m, 'choose'); } else { m.attacker = null; go(m, 'resolve'); }
   return m.clash.result;
 }
@@ -121,9 +123,9 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
 /** CPU 出招 AI（規格 §5）。 */
 export function cpuChoose(m) {
   const sh = m.sh, rng = m.rng, e = m.c.energy;
-  if (e >= sh.big.cost && m.p.hp <= sh.big.damage) return 'big';
+  if (e >= sh.big.cost && m.p.hp <= (m.finale ? finaleDamage(m, m.p, sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)) : sh.big.damage)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';
-  if (rng() < sh.cpu.waitChance) return 'wait';
+  if (!m.clash?.result?.comeback && rng() < sh.cpu.waitChance) return 'wait';
   return e >= sh.small.cost ? 'small' : 'wait';
 }
 
@@ -157,6 +159,17 @@ export function cpuDefend(m) {
   return rng() < (a.kind === 'big' ? m.sh.cpu.defendBig : m.sh.cpu.defendSmall) ? 'block' : 'none';
 }
 
+// Both participants take gentler hits in the finale, including reflected hits.
+export function finaleDamage(m, target, damage) {
+  if (!m.finale) return Math.round(damage);
+  const mul = target === m.p ? m.finale.playerDamageMul : m.finale.bossDamageMul;
+  const scaled = damage > 0 ? Math.max(1, Math.round(damage * mul)) : 0;
+  if (m.finale.halfHeard) return scaled;
+  // Budget each hit against a fast active round; allow a real KO, never hold at 1 HP.
+  const budget = Math.max(1, Math.floor(target.maxHp * 7.25 / (m.finale.halfSec + 5.5)) - 1);
+  return Math.min(scaled, budget);
+}
+
 const berserkCheck = (m, s, who) => {
   if (!s.berserkUsed && s.hp > 0 && s.hp / s.maxHp < m.sh.berserk.hpRatio) { s.berserk = true; s.berserkUsed = true; ev(m, 'berserk', { who, cutscene: cut(m, who === 'p' ? 'bifang_berserk' : 'berserk') }); return true; }
   return false;
@@ -170,8 +183,9 @@ export function resolveAttack(m, outcome) {
     const atk = a.who === 'p' ? m.p : m.c, def = a.who === 'p' ? m.c : m.p;
     let dmg = a.damage;
     if (def.shield) { def.shield = false; res.blockedByShield = true; dmg = 0; }
-    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = dmg; atk.hp = Math.max(0, atk.hp - dmg); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
+    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = finaleDamage(m, atk, dmg); atk.hp = Math.max(0, atk.hp - res.reflected); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
     else {
+      dmg = finaleDamage(m, def, dmg);
       if (outcome === 'block') dmg *= m.sh.defense.blockMul;
       if (def.ironwall) { dmg *= m.data.shared.support.ironwall.mul; def.ironwall = false; }
       dmg = Math.round(dmg); def.hp = Math.max(0, def.hp - dmg);
@@ -186,7 +200,10 @@ export function resolveAttack(m, outcome) {
 /** 回合結束：暴走自損、暴走判定、勝負、進下一回合。回傳 events。 */
 export function endRound(m) {
   need(m, 'resolve'); const before = m.log.length;
-  for (const [who, s] of [['p', m.p], ['c', m.c]]) if (s.berserk && s.hp > 1) { s.hp = Math.max(1, s.hp - m.sh.berserk.selfDamage); ev(m, 'selfHurt', { who, damage: m.sh.berserk.selfDamage }); }
+  for (const [who, s] of [['p', m.p], ['c', m.c]]) if (s.berserk && s.hp > 1) {
+    const damage = Math.min(s.hp - 1, m.finale ? 1 : m.sh.berserk.selfDamage);
+    s.hp -= damage; ev(m, 'selfHurt', { who, damage });
+  }
   let over = null;
   if (m.c.hp <= 0) over = 'win'; else if (m.p.hp <= 0) over = 'lose';
   if (!over) { berserkCheck(m, m.p, 'p'); berserkCheck(m, m.c, 'c'); }
