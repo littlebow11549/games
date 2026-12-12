@@ -28,7 +28,20 @@ if (!base) throw new Error('Pass the game root URL as the first argument');
     await page.locator('[data-act=skill]').first().tap();
     await page.waitForFunction(() => __game.fx.elementArt.active.some(e => e.node.name === 'ar041-flame'));
     await page.waitForFunction(() => !__game.party.dash && __game.party.atkLock <= 0);
-    await page.locator('[data-act=dodge]').first().tap();
+    const dodge = page.locator('[data-act=dodge]').first();
+    const hit = await dodge.evaluate(button => {
+      const rect = button.getBoundingClientRect();
+      for (const y of [.3, .5, .7, .15]) {
+        for (const x of [.5, .3, .7, .85]) {
+          if (button.contains(document.elementFromPoint(rect.left + rect.width*x, rect.top + rect.height*y))) {
+            return { x: Math.floor(rect.width*x), y: Math.floor(rect.height*y) };
+          }
+        }
+      }
+      return null;
+    });
+    assert.ok(hit, 'dodge remains reachable beside the developer toolbar');
+    await dodge.tap({ position: hit });
     await page.waitForFunction(() => __game.fx.elementArt.active.some(e => e.node.name === 'ar041-dodge_echo'));
 
     const midpointsAgree = await page.evaluate(() => {

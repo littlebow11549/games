@@ -59,7 +59,11 @@ const AR042_PORTRAITS = {
 };
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
-const url = (id) => `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+const url = (id, artReview) => {
+  const extra = reviewImages.has(id);
+  const file = extra && id === 'cg22' && artReview ? 'cg22_v2' : id;
+  return `assets/${extra ? 'review/chapters' : 'runtime/cg'}/${file}.webp?v=${V()}`;
+};
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const payload = await fetchJson('data/story/review.zh-Hant.json');
@@ -133,7 +137,7 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
       if (!sceneCache.has(id)) {
         const node = new Image();
         node.className = 'st-img'; node.alt = ''; node.draggable = false;
-        node.src = url(id);
+        node.src = url(id, portraitReview);
         sceneCache.set(id, node.decode().then(() => node, () => null));
       }
       return sceneCache.get(id);

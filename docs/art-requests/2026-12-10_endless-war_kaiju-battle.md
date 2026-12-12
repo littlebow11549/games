@@ -79,3 +79,5 @@
 ### 2026-12-12｜六場橫式戰鬥舞台
 
 五場新場地合計 15 張三層背景，首場沿用現役圖整理成三層，合計 18 張。六張側視對峙、八張透明站姿、七張備戰姿勢及遊戲用 WebP 隨原檔交付。相柳站姿與備戰各核對九張人面及其頸部。以開發試玩入口實測全六場，以及一般／錯誤入口的資產載入。[逐場進入方式與交付檔](../../03_endless_war/assets/records/endless_war_ar043_arenas_v1.md) · [五場主線對峙](../../03_endless_war/assets/records/ar043_review/arenas.jpg) · [相柳九首核對](../../03_endless_war/assets/records/ar043_review/xiangliu-nine.webp)
+
+後五場另交 15 幅交鋒原畫，依近身扭打、擊退受創、大招對撞組為每場一張 2560×1440 圖。可從既有 2-2 劇情進關的審稿參數為 `?dev=all&artReview=ar043&stage=2-2`。[四場主線交鋒預覽](../../03_endless_war/assets/records/ar043_review/action-keyframes.jpg) · [五場規格與雜湊](../../03_endless_war/assets/records/endless_war_ar043_poses_v1.csv)
