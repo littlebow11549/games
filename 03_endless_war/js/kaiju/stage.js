@@ -432,7 +432,6 @@ export class KaijuBattle {
     } else { kind = cpuChoose(m); }
     this.cue('');
     const a = chooseAction(m, kind);
-    if (this.evaluating) m.p.energy = m.sh.energy.max;
     this.refresh(); this.ui = 'attack';
     if (a.kind === 'wait') { v.say(a.who === 'p' ? t('dev.kaiju.wait') : t('dev.kaiju.tell_wait')); resolveAttack(m, 'none'); await this.wait(800); v.say(''); return; }
     let outcome;
@@ -471,7 +470,9 @@ export class KaijuBattle {
     else if ((this.evaluating || this.k.slug === 'zhuyan' || this.form) && (res.blockedByShield || outcome === 'block')) {
       this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');
     } else this.fx(def, 'hit', 300);
-    v.say(res.blockedByShield ? '' : outcome === 'block' ? t('dev.kaiju.block') : a.combo ? t('dev.kaiju.combo') : '', res.reflected ? `-${res.reflected}` : `-${res.damage}`);
+    const note = res.damageMultiplier > 1 ? t('duel.emptyQiHit', { n:res.damageMultiplier }) : res.energyLost ? t('duel.qiLost', { n:res.energyLost }) : '';
+    v.say(res.blockedByShield ? '' : outcome === 'block' ? t('dev.kaiju.block') : a.combo ? t('dev.kaiju.combo') : '',
+      [`-${res.reflected || res.damage}`, note].filter(Boolean).join(' · '));
     await this.wait(800); v.say('');
   }
   async defendPhase(a) {

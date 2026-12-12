@@ -2,6 +2,8 @@
  "set.storyAuto": "Auto-advance story",
  "story.mode.auto": "Auto",
  "story.mode.manual": "Manual",
+ "story.mode.play": "Play story",
+ "story.mode.pause": "Pause auto-play",
  "story.mode.toManual": "Switch to manual advance",
  "story.mode.toAuto": "Switch to auto-advance",
  "duel.missing": "Need {n} more",
@@ -323,6 +325,8 @@
  "menu.stage.6-1": "Mirror Abyss",
  "menu.desc.6-1": "Cross the mirror and discover the truth."
 ,
+ "duel.qiLost": "Qi −{n}",
+ "duel.emptyQiHit": "Qi depleted · Damage ×{n}",
  "duel.bossComeback": "The Boss Strikes Back",
  "duel.banter.zhuyan.0.c": "Think you can hold this city together?",
  "duel.banter.zhuyan.0.p": "Only one way to find out.",

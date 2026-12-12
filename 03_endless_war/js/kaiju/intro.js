@@ -11,7 +11,7 @@ export function cityIntro(game) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-label', t('btn.kaijuZhuyan'));
-  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress" aria-hidden="true"></div><button type="button" class="st-skip"></button><button type="button" class="st-mode ew-cinematic-action"></button>';
+  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress" aria-hidden="true"></div><button type="button" class="st-skip"></button><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button>';
   const skip = panel.querySelector('button');
   const mode = panel.querySelector('.st-mode');
   skip.textContent = t('story.skip');
@@ -36,8 +36,8 @@ export function cityIntro(game) {
     const blocked = () => document.hidden || gate?.classList.contains('on');
     const gateObserver = gate && new MutationObserver(queueAuto);
     function paintMode() {
-      mode.textContent = t(auto ? 'story.mode.auto' : 'story.mode.manual');
-      mode.setAttribute('aria-label', t(auto ? 'story.mode.toManual' : 'story.mode.toAuto'));
+      mode.dataset.playing = String(auto);
+      mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
     }
     function queueAuto() {
       clearTimeout(timer);

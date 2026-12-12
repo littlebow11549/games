@@ -2,6 +2,8 @@
  "set.storyAuto": "過場自動播放",
  "story.mode.auto": "自動",
  "story.mode.manual": "手動",
+ "story.mode.play": "播放劇情",
+ "story.mode.pause": "暫停自動播放",
  "story.mode.toManual": "切換成手動播放",
  "story.mode.toAuto": "切換成自動播放",
  "duel.missing": "缺 {n} 格",
@@ -323,6 +325,8 @@
  "menu.stage.6-1": "鏡淵",
  "menu.desc.6-1": "穿過鏡面，追尋最後的真相。"
 ,
+ "duel.qiLost": "鬥氣 −{n}",
+ "duel.emptyQiHit": "鬥氣耗盡 · 傷害 ×{n}",
  "duel.bossComeback": "巨靈反攻",
  "duel.banter.zhuyan.0.c": "你以為能撐住這座城？",
  "duel.banter.zhuyan.0.p": "撐不撐得住，得打過才知道。",

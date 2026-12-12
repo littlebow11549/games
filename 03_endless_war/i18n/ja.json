@@ -2,6 +2,8 @@
  "set.storyAuto": "ストーリーの自動送り",
  "story.mode.auto": "自動",
  "story.mode.manual": "手動",
+ "story.mode.play": "ストーリーを再生",
+ "story.mode.pause": "自動再生を一時停止",
  "story.mode.toManual": "手動送りに切り替え",
  "story.mode.toAuto": "自動送りに切り替え",
  "duel.missing": "あと{n}マス",
@@ -323,6 +325,8 @@
  "menu.stage.6-1": "鏡淵",
  "menu.desc.6-1": "鏡を越えて、最後の真実を追え。"
 ,
+ "duel.qiLost": "闘気 −{n}",
+ "duel.emptyQiHit": "闘気切れ・ダメージ ×{n}",
  "duel.bossComeback": "巨霊の反撃",
  "duel.banter.zhuyan.0.c": "この街を支えきれると思うか？",
  "duel.banter.zhuyan.0.p": "やってみなきゃ分からない。",

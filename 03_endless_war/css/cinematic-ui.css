@@ -4,6 +4,10 @@
 .ew-rotate-prompt[data-orientation="landscape"] .ew-rotate-icon { transform:rotate(90deg); }
 #kj .rot:has(.ew-rotate-prompt) { z-index:14; background:#101720f2; }
 
+#story .st-mode.ew-cinematic-action { box-sizing:border-box; display:inline-grid; place-items:center; inline-size:44px; min-inline-size:44px; padding:0; }
+#story .st-mode span { display:block; inline-size:18px; block-size:18px; background:currentColor; clip-path:polygon(22% 6%,93% 50%,22% 94%); }
+#story .st-mode[data-playing="true"] span { clip-path:polygon(10% 5%,40% 5%,40% 95%,10% 95%,10% 5%,60% 5%,90% 5%,90% 95%,60% 95%,60% 5%); }
+
 /* Match the approved gold deployment button. Scope the treatment to cinematic/menu navigation;
    keep combat actions, toggles, difficulty and disabled states visually distinct. */
 :root {

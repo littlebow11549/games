@@ -197,3 +197,28 @@ test('終戰半曲進度：看主曲播放位置，不把前奏或戰鬥時鐘�
   ctx.audio.canSound = false; ctx.m.finale.halfHeard = false;
   KaijuBattle.prototype.syncFinaleMusic.call(ctx); assert.equal(ctx.m.finale.halfHeard,true);
 });
+
+test('鬥氣：扣一格到零仍普通傷害，下一擊才加倍；雙方皆適用', () => {
+  for (const attacker of ['p','c']) {
+    const m = mk();
+    const getHit = () => {
+      clash(m, attacker === 'p' ? 'hit' : 'miss', attacker === 'c' ? 'hit' : 'miss');
+      m[attacker].energy = 5; chooseAction(m, 'small');
+      const r = resolveAttack(m, 'none'); endRound(m); return r;
+    };
+    const target = m[attacker === 'p' ? 'c' : 'p'];
+    target.energy = 1;
+    const first = getHit(); assert.equal(first.damage, 12); assert.equal(first.energyLost, 1); assert.equal(target.energy, 0);
+    const next = getHit(); assert.equal(next.damage, 32); assert.equal(next.damageMultiplier, 2); assert.equal(next.energyLost, 0); assert.equal(target.energy, 0);
+  }
+});
+
+test('鬥氣：全擋不扣、格擋只要受傷就扣，反彈只扣實際受傷者', () => {
+  const setup = () => {const m=mk(); clash(m, 'miss', 'hit'); m.p.energy=2; m.c.energy=3; return m;};
+  let m=setup(); m.p.shield=true; chooseAction(m,'big');
+  let r=resolveAttack(m,'none'); assert.equal(r.damage,0); assert.equal(r.energyLost,0); assert.equal(m.p.energy,2);
+  m=setup(); chooseAction(m,'big'); r=resolveAttack(m,'block');
+  assert.equal(r.damage,14); assert.equal(m.p.energy,1);
+  m=setup(); m.round=3; m.c.energy=2; chooseAction(m,'big'); r=resolveAttack(m,'reflect');
+  assert.equal(r.reflected,56); assert.equal(m.p.energy,2); assert.equal(m.c.energy,0); assert.equal(r.damageMultiplier,2);
+});

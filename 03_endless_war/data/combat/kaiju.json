@@ -10,6 +10,7 @@
   },
   "playerMaxHp": 100,
   "bossComebackAfter": 2,
+  "damageEnergy": { "loss": 1, "emptyMultiplier": 2 },
   "small": {
    "cost": 1,
    "damage": 12

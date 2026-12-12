@@ -123,7 +123,8 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
 /** CPU 出招 AI（規格 §5）。 */
 export function cpuChoose(m) {
   const sh = m.sh, rng = m.rng, e = m.c.energy;
-  if (e >= sh.big.cost && m.p.hp <= (m.finale ? finaleDamage(m, m.p, sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)) : sh.big.damage)) return 'big';
+  const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)));
+  if (e >= sh.big.cost && m.p.hp <= big * energyDamageMul(m, m.p)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';
   if (!m.clash?.result?.comeback && rng() < sh.cpu.waitChance) return 'wait';
   return e >= sh.small.cost ? 'small' : 'wait';
@@ -170,6 +171,19 @@ export function finaleDamage(m, target, damage) {
   return Math.min(scaled, budget);
 }
 
+const energyDamageMul = (m, target) => target.energy === 0 ? (m.sh.damageEnergy?.emptyMultiplier ?? 1) : 1;
+function receiveAttack(m, target, damage, res) {
+  if (damage <= 0) return 0;
+  const mul = energyDamageMul(m, target);
+  const loss = Math.min(target.energy, m.sh.damageEnergy?.loss ?? 0);
+  target.energy -= loss;
+  res.energyLost = loss;
+  res.damageMultiplier = mul;
+  const amount = damage * mul;
+  target.hp = Math.max(0, target.hp - amount);
+  return amount;
+}
+
 const berserkCheck = (m, s, who) => {
   if (!s.berserkUsed && s.hp > 0 && s.hp / s.maxHp < m.sh.berserk.hpRatio) { s.berserk = true; s.berserkUsed = true; ev(m, 'berserk', { who, cutscene: cut(m, who === 'p' ? 'bifang_berserk' : 'berserk') }); return true; }
   return false;
@@ -178,19 +192,19 @@ const berserkCheck = (m, s, who) => {
 /** 結算攻擊：outcome = 'none'|'block'|'reflect'（玩家被打時由輸入決定；巨獸被打時用 cpuDefend）。 */
 export function resolveAttack(m, outcome) {
   need(m, 'defend'); const a = m.action;
-  const res = { outcome, damage: 0, reflected: 0, blockedByShield: false };
+  const res = { outcome, damage: 0, reflected: 0, blockedByShield: false, energyLost: 0, damageMultiplier: 1 };
   if (a.kind !== 'wait') {
     const atk = a.who === 'p' ? m.p : m.c, def = a.who === 'p' ? m.c : m.p;
     let dmg = a.damage;
     if (def.shield) { def.shield = false; res.blockedByShield = true; dmg = 0; }
-    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = finaleDamage(m, atk, dmg); atk.hp = Math.max(0, atk.hp - res.reflected); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
+    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = receiveAttack(m, atk, finaleDamage(m, atk, dmg), res); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
     else {
       dmg = finaleDamage(m, def, dmg);
       if (outcome === 'block') dmg *= m.sh.defense.blockMul;
       if (def.ironwall) { dmg *= m.data.shared.support.ironwall.mul; def.ironwall = false; }
-      dmg = Math.round(dmg); def.hp = Math.max(0, def.hp - dmg);
+      dmg = receiveAttack(m, def, Math.round(dmg), res);
     }
-    res.damage = dmg; ev(m, 'hit', { who: a.target, damage: dmg, outcome });
+    res.damage = dmg; ev(m, 'hit', { who: res.reflected ? a.who : a.target, damage: res.reflected || dmg, outcome, energyLost: res.energyLost, damageMultiplier: res.damageMultiplier });
   }
   m.action.result = res;
   go(m, 'resolve');

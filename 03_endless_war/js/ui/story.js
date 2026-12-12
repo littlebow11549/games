@@ -107,7 +107,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
-    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small><button type="button" class="st-mode ew-cinematic-action"></button></div></div><button type="button" class="st-skip"></button>';
+    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button></div></div><button type="button" class="st-skip"></button>';
     const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
     const previousFocus = document.activeElement;
@@ -154,8 +154,8 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     const gate = document.getElementById('rotate');
     const blocked = () => document.hidden || gate?.classList.contains('on');
     const paintMode = () => {
-      mode.textContent = t(auto ? 'story.mode.auto' : 'story.mode.manual');
-      mode.setAttribute('aria-label', t(auto ? 'story.mode.toManual' : 'story.mode.toAuto'));
+      mode.dataset.playing = String(auto);
+      mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
     };
     const queueAuto = () => {
       clearTimeout(autoTimer);
