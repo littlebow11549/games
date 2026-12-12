@@ -135,3 +135,11 @@
 ### 2026-12-12 追加插敘交付紀錄
 
 依評測台詞另作 13 張單幅，與原 24 幕分開計數，請勿重工。母檔位於本單交付資料夾，檔名前綴為 `endless_war_`。兩張 1254×1254 雙聯原稿為 cg03_echo、cg10_shelter，三張 1536×1024 三聯原稿為 cg03_platform、cg08_clues、cg18_homecoming。遊戲內一次只顯示一張。切片、雜湊及大小見 `03_endless_war/assets/records/story-inserts-e9.json`。無插值放大，13 張無損 WebP 逐像素一致。另見同日遊戲中心與大招交接。仍待使用者驗收。
+
+## 2026-12-13 追加｜片尾兩張空景
+
+交付目錄 `03_endless_war/assets/source/pic/cinematics/`。兩張均為 ImageGen 原生 941×1672 PNG。下列為可重製的構圖提示，勿將空景當作新角色設定。
+
+- `endless_war_ed09_lanterns_bridge.png`。以〈燈火〉第 1440 格為參照，直式二次元黃昏河畔，延續左側紫色遠山、斜陽雲霞、臨水樓群、跨河橋弧與沿橋暖燈，透視線和水岸高度對齊原片。不要人物、字、黑邊。只補底層，保留原角色表演。SHA-256 `c041779d174fd3c7a700b4f4bb7755133912cd654bcd23b5c521f2465be6d7e0`。
+- `endless_war_mirror_kunlun_empty.png`。參照 CG17 與崑崙設定，青銅機械神殿內部、天光穿過上方環架，青藍暗面與金色鑲邊，中央空置以便合成破碎核心及天神歸還的光，無人物、無字幕。SHA-256 `2ea6675d4d5618a027a1156d115f578a78aedab8d2e82c3762c319d67af4c28f`。
+- [六鏡、角色與提示詞](../handoffs/2026-12-13-endless-war-true-storyboard.md)。遊戲先接入有聲動態分鏡，待 DOT 正式動畫驗收後替換，未列為玩家定案。

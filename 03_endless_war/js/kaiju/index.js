@@ -33,11 +33,12 @@ async function launchKaiju(game, n, opts) {
   game.input?.reset();
   if (n === 1 && opts.intro) {
     const was = game.storyOn;
+    game.encounterOn = true;
     game.storyOn = true;
     try {
       const played = await firstEncounterIntro(game, data.kaiju[0].bgm, opts.canStart);
-      if (!played && (!opts.canStart || opts.canStart())) await cityIntro(game);
-    } finally { game.storyOn = was; }
+      if (!played && (!opts.canStart || opts.canStart())) await cityIntro(game, data.kaiju[0].bgm);
+    } finally { game.storyOn = was; game.encounterOn = false; }
     if (opts.canStart && !opts.canStart()) return null;
   }
   const started = battle => {

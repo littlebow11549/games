@@ -1,0 +1,9 @@
+set -e
+for f in orig final;do
+ffmpeg -v error -y -i $f.mp4 -map 0:v -f framemd5 $f.md5
+ffmpeg -v error -y -i $f.mp4 -map 0:a -c copy -f hash $f.aac.txt
+done
+cmp orig.aac.txt final.aac.txt;cat final.aac.txt
+paste <(grep '^0,' orig.md5) <(grep '^0,' final.md5) | awk '$6!=$12{if(!k)print "start",NR-1;end=NR-1;k++} END{print "last",end,"changed",k,"total",NR;if(k!=181||end!=1620||NR!=2160) exit 1}'
+ffmpeg -v error -y -ss 48 -i final.mp4 -frames:v 181 -vf 'crop=74:390:0:0,signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG:file=left.txt' -f null -
+awk -F= '/YAVG/{if(!n++||$2<low)low=$2} END{print "frames",n,"min Y",low;if(n!=181||low<65)exit 1}' left.txt

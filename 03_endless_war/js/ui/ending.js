@@ -73,16 +73,25 @@ export async function showEnding(game, preview = false) {
 }
 
 /** Main ending after 5-2. The separate Mirror Abyss ending retains its own track. */
-export async function showLanternEnding(game, preview = false) {
+export function showLanternEnding(game, preview = false) {
+  return playFilm(game, preview, 'assets/runtime/video/ending-lanterns', 'ed.start');
+}
+
+// Loaded exclusively by the true victory path or its explicit review link.
+export function showRestoration(game, preview = false) {
+  return playFilm(game, preview || game.reduceMotion, 'assets/review/mirror/restoration', 'ed.restore', 'zh-Hant');
+}
+
+async function playFilm(game, preview, path, title, fixedLang) {
   if (game.openingActive) return false;
   const box = document.createElement('section');
   box.id = 'story'; box.className = 'lantern-ending';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', t('ed.start'));
+  box.setAttribute('aria-label', t(title));
   box.innerHTML = '<video playsinline preload="metadata"><track kind="subtitles"></video><button class="ed-play" type="button"></button><button class="st-skip" type="button"></button>';
   const video = box.querySelector('video'), play = box.querySelector('.ed-play'), skip = box.querySelector('.st-skip');
-  play.textContent = t('ed.start'); skip.textContent = t('story.skip');
+  play.textContent = t(title); skip.textContent = t('story.skip');
   const old = { paused: game.paused, storyOn: game.storyOn };
   const previousFocus = document.activeElement;
   game.openingActive = true; game.paused = true; game.storyOn = true;
@@ -132,13 +141,13 @@ export async function showLanternEnding(game, preview = false) {
       };
       addEventListener('keydown',key,true);
       document.addEventListener('visibilitychange',visibility);
-      const lang = ['zh-Hant', 'en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant';
+      const lang = fixedLang ?? (['zh-Hant', 'en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant');
       const lyrics = video.querySelector('track');
       lyrics.srclang = lang;
       lyrics.label = t('lang.' + lang);
-      lyrics.src = 'assets/runtime/video/ending-lanterns.' + lang + '.vtt?v=' + globalThis.EW.VERSION;
+      lyrics.src = path + '.' + lang + '.vtt?v=' + globalThis.EW.VERSION;
       lyrics.track.mode = 'showing';
-      video.src = 'assets/runtime/video/ending-lanterns.mp4?v=' + globalThis.EW.VERSION;
+      video.src = path + '.mp4?v=' + globalThis.EW.VERSION;
       if (preview) play.focus({preventScroll:true});
       else { skip.focus({preventScroll:true}); start(); }
     });

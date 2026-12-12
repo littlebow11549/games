@@ -2554,8 +2554,7 @@
    "bytes": 980158,
    "srcBytes": 1449394,
    "loopJudge": "尾端未淡出（硬切）／頭端緩起／末2s−首2s 能量差 4.3 LU",
-   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b1-zhuyan",
@@ -2578,8 +2577,7 @@
    "bytes": 1313271,
    "srcBytes": 1956026,
    "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -1.8 LU",
-   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b2-xiangliu",
@@ -2602,8 +2600,7 @@
    "bytes": 1901758,
    "srcBytes": 2908044,
    "loopJudge": "尾端漸弱／頭端直接起奏／末2s−首2s 能量差 -6.6 LU",
-   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b3-kui",
@@ -2626,8 +2623,7 @@
    "bytes": 2593062,
    "srcBytes": 3796628,
    "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -12.4 LU",
-   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b4-paoxiao",
@@ -2650,8 +2646,7 @@
    "bytes": 1408566,
    "srcBytes": 2068428,
    "loopJudge": "尾端未淡出（硬切）／頭端直接起奏／末2s−首2s 能量差 2.2 LU",
-   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 1.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b5-zhulong",
@@ -2674,8 +2669,7 @@
    "bytes": 2835061,
    "srcBytes": 4177893,
    "loopJudge": "尾端漸弱／頭端淡入／末2s−首2s 能量差 -7.7 LU",
-   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 2.5s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_b6-dijiang",
@@ -2698,13 +2692,12 @@
    "bytes": 3571505,
    "srcBytes": 5257563,
    "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 5.8 LU",
-   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）",
-   "intro": "bgm_boss-intro"
+   "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
   },
   {
    "id": "bgm_boss-intro",
    "ar": "AR-045",
-   "use": "首領登場短音樂",
+   "use": "巨獸初現（朱厭首次變身遭遇演出限定）",
    "length": "0:06",
    "loop": {
     "mode": "none",

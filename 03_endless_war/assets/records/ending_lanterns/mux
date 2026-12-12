@@ -1,0 +1,8 @@
+set -e
+ffmpeg -y -v error -i orig.mp4 -map 0:v -c:v copy -f segment -segment_frames 1440,1621 -reset_timestamps 1 seg%d.mp4
+ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s 720x1280 -framerate 30 -i new.rgb -vf 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p' -c:v libx264 -crf 15 -preset fast -g 240 -bf 3 -profile:v high -level 3.1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360 -an corrected.mp4
+printf "file seg0.mp4\nduration 48\nfile corrected.mp4\nduration 6.033333\nfile seg2.mp4\n" >edl
+ffmpeg -v warning -y -f concat -i edl -i orig.mp4 -map 0:v -map 1:a -c copy -movflags +faststart final.mp4
+ffprobe -v error -show_entries stream=index,start_time,nb_frames,duration,codec_name -of csv final.mp4
+ffmpeg -v error -y -ss 52.6 -i final.mp4 -frames:v 1 preview.png
+ls -lh *.mp4

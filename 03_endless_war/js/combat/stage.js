@@ -46,7 +46,7 @@ export class Stage {
   installArt(bundle) {
     this.art = bundle;
     mountRoom(this, bundle.stage);
-    if (this.roomArt && this.g.cityReview) this.scenery = installCity(this);
+    if (this.roomArt && this.g.flags?.cityReview !== '0') this.scenery = installCity(this);
     if (this.core && !this.core.dead && !this.core.mesh.userData.coreArt) mountCore(this.core, bundle.prop_nestcore);
   }
 

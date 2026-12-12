@@ -64,6 +64,10 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       }
       if (one && fightOnly && start === '6-1') {
         await loadExtraChapter(fetchJson);
+        if (one === 'restoration') {
+          const { finishMirror } = await import('./mirror.js');
+          return await finishMirror(game, story, () => back, true);
+        }
         const { showEnding } = await import('./ending.js');
         return await showEnding(game, true);
       }

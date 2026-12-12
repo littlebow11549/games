@@ -1,3 +1,4 @@
+import { contactShadows } from './contact-shadows.js';
 import { SCREEN } from '../combat/screen-light.js';
 // AR-046. All positions use the dungeon's world coordinates. Art is never a collider.
 import * as THREE from 'three';
@@ -45,18 +46,58 @@ export function frontage(map, occupied) {
   return result;
 }
 
+// One world-space light map for the whole district. Red stores warm pools,
+// green stores edge occlusion and blue picks out the cool gate lights.
+function deckLights(map) {
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=768;
+  const c=canvas.getContext('2d');
+  c.scale(4,4); c.translate(16,16);
+  c.fillStyle='black'; c.fillRect(-16,-16,192,192);
+  c.globalCompositeOperation='lighter';
+  function pool(x,z,r,rgb){
+    const g=c.createRadialGradient(x,z,0,x,z,r);
+    for(const t of [0,.18,.48,1]) g.addColorStop(t,'rgba('+rgb+','+(1-t)**2+')');
+    c.fillStyle=g;c.fillRect(x-r,z-r,r*2,r*2);
+  }
+  const lamps=[];
+  for(const r of map.rooms) {
+    for(const side of [-1,1]){
+      const x=r.cx+side*(r.w*.5-.86),z=r.cz-side*(r.h*.5-1.1);
+      if(map.doors.some(d=>Math.hypot(d.x-x,d.z-z)<2.4)) continue;
+      lamps.push({x,z});pool(x,z,6.2,'255,0,0');
+    }
+    c.lineWidth=.6;
+    for(let i=0;i<4;i++) {
+      const a=.15+i*.54;
+      c.strokeStyle='rgb(0,'+[146,88,40,14][i]+',0)';
+      c.strokeRect(r.x0+a,r.z0+a,r.w-2*a,r.h-2*a);
+    }
+  }
+  for(const d of map.doors){
+    const h=['N','S'].includes(d.side);
+    for(const side of [-1,1])
+      pool(d.x+(h?1.98*side:0),d.z+(h?0:1.98*side),4,hotRooms.has(d.room)?'255,0,0':'0,0,255');
+  }
+  const tex=new THREE.CanvasTexture(canvas);
+  tex.flipY=false;
+  return {lamps,tex};
+}
+
 // Keep the baked hex tiles. A broken band of skylights throws long, interrupted
 // shadows; water stains and soot vary in world space, not with the camera.
-function daylight(mesh, reactor, clock) {
+function daylight(mesh, reactor, clock, tex) {
   const mat = mesh.material = mesh.material.clone();
   mat.customProgramCacheKey = () => 'city-deck-' + Number(reactor);
   mat.onBeforeCompile = s => {
     s.uniforms.uCityTime = clock;
+    s.uniforms.uLamps = {value:tex};
     s.vertexShader = 'varying vec2 deck;\n' + s.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\ndeck = position.xz;');
+      '#include <begin_vertex>\ndeck = (modelMatrix*vec4(position,1.)).xz;');
     s.fragmentShader = `
       varying vec2 deck;
       uniform float uCityTime;
+      uniform sampler2D uLamps;
       float grain(vec2 q) {
         vec3 p = fract(q.xyx * vec3(.1031,.103,.0973));
         p += dot(p, p.yzx + 33.33);
@@ -80,12 +121,24 @@ function daylight(mesh, reactor, clock) {
       float frame = 1.-smoothstep(.17,.26,abs(bay-2.3));
       float shade = max(bars*(1.-smoothstep(2.26,2.4,bay)),frame);
       float lit = (1.-shade*.58)*(.54+sun*.6);
-      vec3 skylight = ${reactor ? 'vec3(3.1,3.05,2.84)' : 'vec3(2.65,3.95,3.44)'};
-      vec3 wet = vec3(.13,.34,.39) * smoothstep(.585,.655,dust) *
-        (.22+.11*sin(q.y*23.+cloud(q*3.)*12.+uCityTime*1.4));
-      diffuseColor.rgb *= (skylight*lit + vec3(.15,.34,.52))*(.62+dust*.77);
-      diffuseColor.rgb += wet * lit;
-      ${reactor ? 'diffuseColor.rgb += vec3(.26,.099,.012) * pow(cloud(q*.146+5.),3.) * lit;' : ''}
+      vec3 lamps=texture2D(uLamps,(q+16.)/192.).rgb;
+      float aggregate=cloud(q*13.)*.65+grain(floor(q*26.))*.35;
+      float pit=smoothstep(.52,.77,aggregate+.16*dust);
+      float grit=.56+aggregate*.82+.30*pit;
+      vec3 tile=diffuseColor.rgb;
+      float luma=dot(tile,vec3(.25,.6,.15));
+      vec3 steel=mix(vec3(luma),tile,.40);
+      vec3 sky=${reactor ? 'vec3(1.65,1.23,1.04)' : 'vec3(1.08,1.42,1.69)'};
+      float oxide=smoothstep(.57,.82,1.-dust+.18*aggregate);
+      steel=mix(steel,luma*vec3(1.62,.86,.54),oxide*.79);
+      vec3 glow=vec3(1.,.36,.065)*lamps.r*(.92+.08*sin(uCityTime*4.+q.x))
+               +vec3(.04,.57,.78)*lamps.b*.52;
+      float wet=smoothstep(.54,.63,dust+.07*aggregate);
+      float streak=cloud(q*vec2(1.5,16.)+uCityTime*.07);
+      vec3 sheen=(vec3(.04,.09,.14)+glow*1.45)*wet*pow(streak,3.);
+      diffuseColor.rgb=(steel*sky*lit*grit*(.26+dust*1.2)+sheen)*(1.-lamps.g*.85)
+                      +glow*(.085+steel*7.)*grit;
+      ${reactor ? 'diffuseColor.rgb += vec3(.25,.064,.009) * pow(cloud(q*.146+5.),3.) * lit;' : ''}
     `);
   };
   return mat;
@@ -101,7 +154,10 @@ function canal(reactor, clock) {
       float a=sin(w.x*.67+w.y*.58+t*.6)+.32*sin(w.y*2.4-t*.58);
       float b=sin(w.y*7.9+a*3.+t*1.3)+.52*sin(w.y*17.5+w.x*2.5+t);
       float glints=smoothstep(1.27,1.5,b)*smoothstep(.1,1.3,a);
-      vec3 color=vec3(.012,.052,.098)+hue*(.19+.085*a+.029*b)+glints*vec3(.25,.56,.62);
+      float stripe=pow(max(0.,cos(w.x*2.15+.38*b+.18*sin(w.y*25.+t))),12.);
+      vec3 neon=mix(vec3(.02,.37,.52),vec3(.9,.36,.08),smoothstep(.33,.9,sin(w.x*.59)));
+      vec3 color=vec3(.004,.013,.031)+hue*(.046+.022*a+.011*b)+glints*vec3(.095,.25,.31)
+                +stripe*neon*(.07+.43*glints)*(.73+.27*b);
       gl_FragColor=vec4(color,1.);
       #include <colorspace_fragment>
     }`,
@@ -222,10 +278,15 @@ function brasswork(map) {
   return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));
 }
 
-function beacons(map, clock) {
+function beacons(map, clock, lamps) {
   const points=[],colors=[],sizes=[],phases=[];
   function place(x,y,z,c,s) {
     points.push(x,y,z);colors.push(...new THREE.Color(c).toArray());sizes.push(s);phases.push(x*2.8+z);
+  }
+  for(const {x,z} of lamps) {
+    place(x,.43,z,0xff983b,2.87);
+    place(x,.43,z,0xffecab,1.27);
+    for(let i=0;i<6;i++) place(x+.23*Math.cos(i*4.),.38+i*.21,z+.11*i,0xffb036,.11+i*.018);
   }
   // Exhaust only at the hot service bays. The depth test hides it behind the
   // front of the deck. Shader time freezes with the reduce-motion preference.
@@ -273,9 +334,23 @@ function beacons(map, clock) {
 
 // Scattered concrete chips stay at the margins, well below ankle height.
 // The single batch has no collision or shadow pass and no per-frame randomisation.
-function fragments(map) {
+function fragments(map,lamps) {
   const p=[],colors=[], seed=new THREE.IcosahedronGeometry(1,0);
   const attr=seed.getAttribute('position'),v=new THREE.Vector3();
+  // Bronze collars, finned housings and bright lenses share the debris batch.
+  for(const {x,z} of lamps) for(const [y,r,h,color] of [
+    [.11,.44,.22,0x212126],[.26,.32,.10,0xa65b26],[.41,.23,.18,0xffcc63],
+    [.55,.28,.06,0x673e26],[.60,.17,.05,0xffe795],
+  ]){
+    const geo=new THREE.CylinderGeometry(r*.88,r,h,8).toNonIndexed();
+    const a=geo.attributes.position, tint=new THREE.Color(color);
+    for(let j=0;j<a.count;j++){
+      p.push(x+a.getX(j),y+a.getY(j),z+a.getZ(j));
+      const k=.84+.16*geo.attributes.normal.getY(j);
+      colors.push(k*tint.r,k*tint.g,k*tint.b);
+    }
+    geo.dispose();
+  }
   let state=117;
   const rand=()=> (state=state*16807%2147483647)/2147483647;
   const palette=['#728599','#344754','#977754','#253440','#b6b7ad'].map(s=>new THREE.Color(s));
@@ -351,16 +426,18 @@ export function installCity(stage) {
   const reactor=stage.id==='1-2', clock={value:0}, occupied=[],owned=[];
   const floor=scene.getObjectByName('EW_Walkable_Union');
   if(!floor) return;
-  owned.push(daylight(floor,reactor,clock));
+  const {lamps,tex}=deckLights(map);
+  const shadows=contactShadows(stage,group);
+  owned.push(shadows,tex,daylight(floor,reactor,clock,tex));
   group.name='CityDepth';
-  for(const item of [canal(reactor,clock),brasswork(map),beacons(map,clock),fragments(map)]){
+  for(const item of [canal(reactor,clock),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){
     group.add(item);owned.push(item.geometry,item.material);
   }
   for (const l of map.links) {
     if(l.lock) owned.push(shutter(stage.box.locks.get(l.i),['N','S'].includes(l.sideA)));
   }
   // The original slabs underneath the frame would float over open water.
-  for(const node of scene.children) if(/Broken_retaining_strata|Basalt_structural_rock/.test(node.name)) node.visible=false;
+  for(const node of scene.children) if(/Broken_retaining_strata|Basalt_structural_rock|Sooted_blue_stone/.test(node.name)) node.visible=false;
   const sources=new Map();
   for(const obj of scene.children.filter(n=>n.name.startsWith('AR046__'))){
     const bounds=new THREE.Box3().setFromObject(obj);
@@ -398,7 +475,7 @@ export function installCity(stage) {
   }
   scene.add(group);
   return {
-    update(dt){if(!stage.g.reduceMotion)clock.value+=dt;},
+    update(dt){shadows.update();if(!stage.g.reduceMotion)clock.value+=dt;},
     dispose(){group.removeFromParent();for(const item of owned)item.dispose();},
   };
 }

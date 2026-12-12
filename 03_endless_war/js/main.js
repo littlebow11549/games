@@ -441,6 +441,7 @@ async function boot() {
   else if (quickPass && q.get('show') === 'prologue') void game.review.run('1-2', false, true);
   else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);
   else if (quickPass && q.get('show') === 'lanterns') void game.review.run('5-2', true, true);
+  else if (quickPass && q.get('show') === 'restoration') void game.review.run('6-1', true, 'restoration');
   else if (quickPass && q.get('show') === 'ending') void game.review.run('6-1', true, true);
   else if (quickPass) showMap();
   else $('#title-start').focus({ preventScroll: true });

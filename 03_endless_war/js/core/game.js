@@ -26,7 +26,7 @@ export class Game {
     this.data = data.combat; this.levels = levels; this.root = root; this.flags = flags; this.input = input; this.save = save; this.audio = audio;
     this.bless = new BlessingState(this.data.blessings); this.awakening = false; this.briefingOn = false; this.blessingOpen = false; this.result = null;
     this.stageIds = STAGES;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: (globalThis.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene = new THREE.Scene();
@@ -234,7 +234,7 @@ export class Game {
         this.pres.cutActive || this.stage?.done || !this.audio?.canSound)) this.footfalls.interrupt();
     if (this.kaijuOn) { this.input.endFrame(true); return; }
     this.pres.update(real);
-    if (!this.openingActive) this.updateMusic();
+    if (!this.openingActive && !this.encounterOn) this.updateMusic();
     // 大招定格期間保留最後一幀，避免重畫靜止的 3D 場景擠掉動畫影格。
     if (this.pres.cutActive && this.pres.cutEl?.dataset.ult) {
       this.input.endFrame(false);

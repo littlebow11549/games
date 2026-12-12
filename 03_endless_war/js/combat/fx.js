@@ -24,9 +24,32 @@ function shapeGeometry(s) {
   return g;
 }
 
+// The falloff is shared across all contacts. Keep the center brilliant and
+// let short incandescent filaments break up the edge of a dissipating hit.
+let flareMap;
+function flareTexture(){
+  if(flareMap) return flareMap;
+  const n=128, data=new Uint8Array(n*n*4);
+  for(let i=0;i<n*n;i++){
+    const x=(i%n+.5)*2/n-1, y=(Math.floor(i/n)+.5)*2/n-1;
+    const r=Math.hypot(x,y), a=Math.atan2(y,x);
+    const rays=Math.pow(.5+.5*Math.cos(a*13+Math.sin(a*5)+r*.87),14);
+    const v=Math.exp(-5*r*r)*.79+Math.exp(-75*r*r)+rays*(1-r)*.76;
+    data.fill(255,i*4,i*4+3);
+    data[i*4+3]=Math.round(Math.min(1,v)*255*(1-smooth((r-.66)/.34)));
+  }
+  flareMap=new THREE.DataTexture(data,n,n);
+  flareMap.magFilter=flareMap.minFilter=THREE.LinearFilter;
+  flareMap.needsUpdate=true;
+  return flareMap;
+}
+
 export class Fx {
   constructor(scene, layer, camera, reviewEnemyArt = false) {
     this.scene = scene; this.layer = layer; this.camera = camera;
+    // Keep one light in the scene, avoiding shader recompilation on every strike.
+    this.bounce = new THREE.PointLight(0xff6d19,0,4.5,1.6);
+    scene.add(this.bounce);
     this.items = []; this.tels = []; this.heals = new Set(); this.art = null;
     this.groundArt = new GroundArt(scene, () => this.reduce());
     this.enemyArt = reviewEnemyArt ? new EnemyArt(scene, () => this.reduce()) : null;
@@ -90,14 +113,15 @@ export class Fx {
     if (this.reduce() || this.items.length > 58) return;
     const hb=hit.hitbox, thrust=hb.shape==='rect', reach=hb.r ?? hb.len;
     const sign=h.combo%2 ? -1 : 1, vertices=[], uv=[], index=[];
-    const arc=(hb.arc ?? 360)*Math.PI/180;
+    // Follow-through is visual only. Preserve the facing and the original reach.
+    const arc=Math.min(360,(hb.arc ?? 360)+(hit.heavy?94:65))*Math.PI/180;
     for(let i=0;i<=56;i++){
       const t=i/56, a=(t-.5)*arc, k=i*2;
       for(const v of [-1,1]){
-        const r=reach*(.82+v*.47);
+        const r=reach*(.89+v*.56);
         const x=thrust ? v*hb.w*1.04 : r*Math.sin(a);
         const z=thrust ? .2+(reach-.2)*t : r*Math.cos(a);
-        vertices.push(sign*x,thrust ? .94+.18*t : .65+.77*t+.16*v,z);
+        vertices.push(sign*x,thrust ? .94+.18*t : .51+.94*t+.19*v+.09*Math.sin(t*6.28),z);
         uv.push(t,v);
       }
       if(i) index.push(k-2,k-1,k,k-1,k,k+1);
@@ -125,11 +149,13 @@ export class Fx {
           float t=clamp((u-tail)/max(.01,head-tail),0.,1.);
           float taper=max(0.,sin(t*3.14159));
           float hot=smoothstep(.0,.32,taper);
-          float w=(.165+.084*heavy)*pow(taper,.65)+.002;
+          float curl=sin(17.*u-8.*p)+.45*sin(37.*u-13.*p)+.26*sin(81.*u-26.*p);
+          float w=(.29+.075*heavy)*pow(taper,.65)*(.90+.09*curl)+.002;
+          v-=.045*curl*taper*(1.-bolt);
           float d=abs(v)/w;
-          float light=1.-smoothstep(.10,.48,d);
-          float body=1.-smoothstep(.74,1.18,d);
-          float flare=exp(-abs(v)*3.8)*hot;
+          float light=1.-smoothstep(.015,.23,d);
+          float body=1.-smoothstep(.28,1.5,d);
+          float flare=exp(-abs(v)*3.2)*hot;
           float strand=0.;
           if(bolt>.5){
             float zig=.17*tri(5.3*u+p*.6)+.066*tri(16.*u-p)+.042*tri(28.*u);
@@ -137,20 +163,21 @@ export class Fx {
             strand=1.-smoothstep(.006,.051,min(l,r));
             flare+=.7*exp(-min(l,r)*13.)*hot;
           }else{
-            float wave=sin(18.*u-10.*p);
-            float l=abs(v+.37*taper+.05*wave);
-            float r=abs(v-.23*taper-.06*sin(10.*u-5.*p));
-            strand=1.-smoothstep(.008,.04,min(l,r));
-            body=max(body,1.-smoothstep(.03,.105,abs(v+.15*taper+.09*wave)));
+            float l=abs(v+(.51+.075*curl)*taper);
+            float r=abs(v-(.32+.09*sin(11.*u-5.*p))*taper);
+            strand=(1.-smoothstep(.008,.057,min(l,r)))*(.69+.28*sin(23.*u+7.*p));
+            float fire=abs(v+.25*taper+.065*curl);
+            body=max(body,.63*(1.-smoothstep(.01,.21,fire)));
+            flare+=.36*exp(-fire*6.)*hot;
           }
-          float glint=length(vec2((u-head+.13)*5.,v));
+          float glint=length(vec2((u-head+.115)*5.,v));
           float tip=exp(-glint*4.)*hot;
-          vec3 deep=bolt>.5 ? vec3(.47,.13,1.) : mix(edge,vec3(1.,.17,.015),.6);
-          vec3 mid=bolt>.5 ? vec3(.76,.63,1.) : mix(edge,vec3(1.,.83,.22),.64);
-          vec3 col=mix(deep,mid,clamp(body+.58*strand+.32*flare,0.,1.));
-          col=mix(col,vec3(1.,1.,.99),min(1.,light+.72*strand+tip));
-          float alpha=max(max(body,strand)*hot,1.12*flare+tip);
-          float a=clamp(alpha,0.,1.)*(1.-smoothstep(.47,1.,p));
+          vec3 deep=bolt>.5 ? vec3(.42,.075,1.) : mix(edge,vec3(1.,.095,.003),.91);
+          vec3 mid=bolt>.5 ? vec3(.70,.48,1.) : vec3(1.,.65,.055);
+          vec3 col=mix(deep,mid,clamp(body*body+.66*strand,0.,1.));
+          col=mix(col,vec3(1.,.98,.87),min(1.,light+.84*strand+tip));
+          float alpha=max(max(body,strand)*hot,1.18*flare+tip);
+          float a=clamp(alpha,0.,1.)*(1.-smoothstep(.39,1.,p))*(1.-smoothstep(.80,1.,abs(v)));
           gl_FragColor=vec4(col*a,a);
         }
       `,
@@ -158,18 +185,21 @@ export class Fx {
     const m=new THREE.Mesh(geo,mat), yaw=yawOf(h.face);
     m.position.set(h.x,0,h.z); m.rotation.y=yaw; m.renderOrder=5;
     this.scene.add(m);
-    this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .28 : .21,yaw,turn:thrust?0:sign*.76});
+    this.bounce.color.set(thrust ? 0x874cff : 0xff6715);
+    this.bounce.position.set(h.x+1.1*h.face.x,1.3,h.z+1.1*h.face.z);
+    this.bounce.intensity=hit.heavy ? 5.8 : 4.2;
+    this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .34 : .27,yaw,turn:thrust?0:sign*.76});
   }
 
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }
   disc(x, z, r, color = COLORS.ally, life = 0.3) {
-    this._flash(new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2), x, 0.07, z, r, color, life);
+    this._flash(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), x, 0.07, z, r, color, life, flareTexture());
   }
-  _flash(geo, x, y, z, r, color, life) {
+  _flash(geo, x, y, z, r, color, life, map = null) {
     if (this.items.length > 60) return;
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN, opacity: 0.8 }));
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, map, ...SCREEN, opacity: 0.8 }));
     m.position.set(x, y, z);
     this.scene.add(m);
     this.items.push({ m, age: 0, life, r, kind: 'flash' });
@@ -324,6 +354,7 @@ export class Fx {
 
   // A brief follow-through during hitstop, without advancing actors or warnings.
   advanceTrails(dt, stopped = false) {
+    this.bounce.intensity=Math.max(0,this.bounce.intensity-dt*22);
     this.items = this.items.filter((i) => {
       if (stopped && i.kind !== 'sweep') return true;
       i.age += dt;
@@ -339,6 +370,7 @@ export class Fx {
     });
   }
   clear() {
+    this.bounce.intensity=0;
     this.ultimates?.clear();
     if (this.numberArt) {
       this.numberArt.healing = null;

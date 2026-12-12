@@ -74,15 +74,15 @@ test('進入自帶音軌的片頭時，立即清空所有 BGM 牌組，跳過後
   assert.equal(a.curMusic.id, 'bgm_title');
 });
 
-test('尾段交叉淡化重播；一次性曲目不循環；首領先 boss-intro 再接首領曲；勝利接結算', async () => {
+test('尾段交叉淡化重播；一次性曲目不循環；勝利接結算', async () => {
   let t = 0; const { a, els } = mk(catalog); a.now = () => t; a.unlock();
   a.music('bgm_z1-explore'); const el = els.find((e) => /bgm_z1-explore/.test(e.src));
   el.duration = 100; el.currentTime = 50; t += 2; a.tick(); assert.equal(els.filter((e) => /z1-explore/.test(e.src)).length, 1);
   el.currentTime = 99; t += 1; a.tick(); assert.equal(els.filter((e) => /z1-explore/.test(e.src)).length, 2, '尾段開第二個牌組重播');
-  a.music('bgm_b0-miniboss'); assert.equal(a.curMusic.id, 'bgm_boss-intro');
-  const intro = a.curMusic.deck.el; intro.duration = 5.4; intro.currentTime = 5.4; intro.ended = true; t += 1; a.tick();
+  a.music('bgm_b0-miniboss');
   assert.equal(a.curMusic.id, 'bgm_b0-miniboss');
-  a.music('bgm_win'); const win = a.curMusic.deck.el; win.duration = 3.2; win.currentTime = 3.2; win.ended = true; t += 1; a.tick();
+  a.music('bgm_win');
+  const win = a.curMusic.deck.el; win.duration = 3.2; win.currentTime = 3.2; win.ended = true; t += 1; a.tick();
   assert.equal(a.curMusic.id, 'bgm_result'); assert.equal(a.curMusic.want, 'bgm_win');
   a.music('bgm_lose'); const lose = a.curMusic.deck.el; lose.duration = 8; lose.currentTime = 8; lose.ended = true; t += 1; a.tick(); t += 1; a.tick();
   assert.ok(a.curMusic.done, '失敗曲播完不重播');
@@ -401,6 +401,26 @@ test('一鍵過關只播後段一次，正常通關完整播放', async () => {
   stage.done = false;
   stage.complete();
   assert.deepEqual(starts, [.82546, 0]);
+});
+
+test('巨獸初現只跟首次變身，接朱厭戰曲，重播與後續首領直接入戰曲', async () => {
+  const { encounterMusic } = await import('../../js/kaiju/intro.js');
+  const { a } = mk(catalog); a.unlock();
+  const tracks = readJson('data/combat/kaiju.json').kaiju.map(k => k.bgm);
+  encounterMusic(a, tracks[0]);
+  assert.equal(a.curMusic.id, 'bgm_boss-intro');
+  a.music(tracks[0]); // 播放中交棒給戰鬥
+  assert.equal(a.curMusic.id, 'bgm_boss-intro');
+  Object.assign(a.curMusic.deck.el, { duration:5.46, currentTime:5.46, ended:true });
+  a.tick();
+  assert.equal(a.curMusic.id, tracks[0]);
+  for (const id of ['bgm_b0-miniboss', ...tracks]) {
+    a.music('bgm_map');
+    a.music(id);
+    assert.equal(a.curMusic.id, id);
+  }
+  encounterMusic(a, tracks[0]);
+  assert.equal(a.curMusic.id, tracks[0]);
 });
 
 test('遭遇戰暫停探索曲，兩場戰鬥各恢復原播放秒數', () => {

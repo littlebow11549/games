@@ -315,10 +315,10 @@ export class GameAudio {
   }
 
   // ---------- 音樂與環境循環 ----------
-  music(id, { resumeExplore = false } = {}) {
+  music(id, { resumeExplore = false, introId } = {}) {
     this.resumeExplore = resumeExplore;
-    if (id === this.wantMusic) return;
-    this.wantMusic = id; this.applyMusic();
+    if (id === this.wantMusic && !introId) return;
+    this.wantMusic = id; this.applyMusic(introId);
   }
   /** A live stage owns one cursor; retries with a new Stage, menu and results discard it. */
   stageMusic(id, session) {
@@ -373,13 +373,13 @@ export class GameAudio {
       return d;
     });
   }
-  async applyMusic() {
+  async applyMusic(introId) {
     if (!this.ctx || !this.unlocked || !this.decks || !this.canSound || !this.musicEnabled) return;
     const id = this.wantMusic, cur = this.curMusic;
-    if (cur && cur.want === id) return;
+    if (cur && cur.want === id && !introId) return;
     const e = this.musicDefs.get(id);
     if (!this.deliverable(e) || this.missing.has(id)) { this.fadeOut(cur, 0.8); this.curMusic = null; return; }
-    const intro = this.musicDefs.get(e.intro);
+    const intro = this.musicDefs.get(introId);
     const first = this.deliverable(intro) && !this.missing.has(intro.id) ? intro : e;
     const startAt = this.resumeExplore && this.explorePosition?.id === id ? this.explorePosition.seconds : 0;
     this.startTrack(first, id, { fade: first === e && !(e.hard) ? 1.0 : 0.4, startAt });

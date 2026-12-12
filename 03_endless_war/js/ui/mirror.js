@@ -114,12 +114,15 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   await story(['cg22','cg23']);
   if (left()) return;
   const outcome = await battle('true');
-  if (outcome === 'win') {
-    music('bgm_win');
-    await story(['cg24']);
-    if (!left()) {
-      const { showEnding } = await import('./ending.js');
-      await showEnding(game);
-    }
-  }
+  if (outcome === 'win' && !left()) await finishMirror(game, story, left);
+}
+
+export async function finishMirror(game, story, left, preview = false) {
+  const { showRestoration, showEnding } = await import('./ending.js');
+  await showRestoration(game, preview);
+  if (left()) return;
+  game.menuTrack = 'bgm_win';
+  game.audio?.music(game.menuTrack);
+  await story(['cg24']);
+  if (!left()) await showEnding(game);
 }

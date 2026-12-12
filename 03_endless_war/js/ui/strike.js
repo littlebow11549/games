@@ -69,10 +69,15 @@ function tails(c,p) {
 }
 
 function motes(c,p,palette,fox,heavy) {
-  for(let i=0;i<(heavy?31:19);i++){
+  for(let i=0;i<(heavy?36:24);i++){
     const a=i*2.39996, t=clamp(p*(1+(i%5)*.09)), dist=12+(1-(1-t)**2)*(48+i*29%53);
     c.save();c.globalAlpha*=1-t*t;
-    c.translate(dist*Math.cos(a),dist*Math.sin(a));c.rotate(a);
+    c.translate(dist*Math.cos(a),dist*Math.sin(a)+t*t*12);c.rotate(a);
+    if(!fox && i%3===1){
+      c.globalAlpha*=1-t;
+      paint(c,palette[0],'M-52 0 Q-19 -2 5 -1 L11 0 Q-18 2 -52 0');
+      paint(c,palette[2],'M-26 0 L5 -.8 L10 0 L5 .8 Z');
+    }
     if(fox && i%3===0){
       c.rotate(t*4);c.scale(.6+t,.6+t);
       paint(c,i%2?'#fff0f7':'#ffb6d6','M-5 0Q-3 -5 6 -3L4 0L6 1Q0 5 -5 0');
@@ -98,7 +103,7 @@ export function createStrike(el,hero,heavy) {
     c.clearRect(-128,-128,256,256);
     c.save();c.globalCompositeOperation='screen';c.rotate(angle);c.scale(1,flip);
     c.globalAlpha=clamp((1-p)*2.1);
-    glow(c,palette[0],78,.88*(1-p));
+    glow(c,palette[0],98,.94*(1-p));
     c.save();
     const pulse=.45+.6*(1-(1-clamp(p*3.8))**3);
     c.scale(pulse,pulse*clamp(1.42-p*1.8));
@@ -110,7 +115,7 @@ export function createStrike(el,hero,heavy) {
     motes(c,p,palette,id==='baizhi',heavy);
     const heat=clamp(.84-p*2.15);
     if(heat>0){
-      glow(c,palette[1],38,.78*heat);
+      glow(c,palette[1],56,.92*heat);
       c.scale(heat,heat);
       glow(c,'#fffad7',27,1);
       paint(c,'#ffffff','M-26 0Q-2 -1 -1 -14Q1 -2 42 0Q2 1 0 19Q-2 1 -26 0');

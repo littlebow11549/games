@@ -4,6 +4,15 @@ import { keyCodeOf, systemKey } from '../core/input.js';
 import { playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const ENCOUNTER_SOUND = 'sfx_duel_first_encounter';
+// The sting belongs to the transformation, never to a battle track or a retry.
+const introduced = new WeakSet();
+export function encounterMusic(audio, bgm) {
+  if (!audio) return;
+  const first = !introduced.has(audio);
+  introduced.add(audio);
+  audio.music(bgm, first ? { introId:'bgm_boss-intro' } : undefined);
+}
+
 /** First encounter only. The supplied portrait MP4 is never cropped or re-encoded. */
 export async function firstEncounterIntro(game, bgm, canStart) {
   if (game.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -26,7 +35,7 @@ export async function firstEncounterIntro(game, bgm, canStart) {
       gate:document.getElementById('rotate'),
       muted:!!audio?.muted, volume:audio?.settings?.sfxVolume ?? 0.9,
       bindSound: separate ? audio.bindFilmSound.bind(audio) : undefined,
-      onPlaying() { unDuck = audio?.duckMusic?.(0.28); audio?.music(bgm); },
+      onPlaying() { unDuck = audio?.duckMusic?.(0.28); encounterMusic(audio, bgm); },
     });
   } finally {
     clearTimeout(warmup);
@@ -35,7 +44,8 @@ export async function firstEncounterIntro(game, bgm, canStart) {
   }
 }
 
-export function cityIntro(game) {
+export function cityIntro(game, bgm) {
+  encounterMusic(game.audio, bgm);
   const root = game.root;
   const panel = document.createElement('section');
   panel.id = 'story';

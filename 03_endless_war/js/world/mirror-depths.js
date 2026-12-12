@@ -1,3 +1,4 @@
+import { contactShadows } from './contact-shadows.js';
 // 鏡淵的橋面、金邊與鏡門取自同一張可走區，裝飾不參與碰撞。
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
@@ -83,6 +84,16 @@ function enamel(dial) {
       c.strokeRect(376,376,79,79); c.strokeRect(395,395,41,41);
     }
   }
+  // Flecks in the enamel and a worn highlight along each brushed tile.
+  let seed=689;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  for(let i=0;i<n*11;i++){
+    c.fillStyle=i%4?'#030d2066':'#b6dfff38';
+    c.fillRect((rand()-.5)*n,(rand()-.5)*n,1+rand()**5*13,rand()*2);
+  }
+  const gleam=c.createLinearGradient(-n*.5,0,n*.5,n*.25);
+  ['#03071688','#467da111','#9ecdf633','#050a1b44','#01061888'].forEach((v,i)=>gleam.addColorStop(i/4,v));
+  c.fillStyle=gleam;c.fillRect(-n/2,-n/2,n,n);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace=THREE.SRGBColorSpace; tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
   return tex;
@@ -95,6 +106,7 @@ export function installDepths(stage) {
   g.scene.add(group);
   const resources = new Set();
   const keep = obj => { resources.add(obj); return obj; };
+  const shadows=keep(contactShadows(stage,group));
   const metal = color => keep(new THREE.MeshStandardMaterial({color, metalness:.32, roughness:.36}));
   const light = color => keep(new THREE.MeshBasicMaterial({color}));
   const bronze = metal(0xb87733), rim = metal(0xffca78), body = metal(0x145968);
@@ -166,7 +178,7 @@ export function installDepths(stage) {
     if(!memory.has(index)){
       const map=index ? picture('runtime/bg/keyart_'+index+'-1.webp') : abyss;
       memory.set(index,keep(new THREE.MeshBasicMaterial({
-        map, color:zones[index-1] || 0x98cbff, transparent:true, opacity:index ? .32 : .29,
+        map, color:zones[index-1] || 0x98cbff, transparent:true, opacity:index ? .28 : .15,
         blending:THREE.AdditiveBlending, depthWrite:false,
       })));
     }
@@ -246,7 +258,7 @@ export function installDepths(stage) {
   }
   const voidPlane=keep(new THREE.PlaneGeometry(260,310));
   const depth=mesh(group,voidPlane,keep(new THREE.MeshBasicMaterial({
-    map:abyss,color:0x7593af,fog:false,
+    map:abyss,color:0x3f5278,fog:false,
   })),56,-19,80);
   depth.rotation.x=-Math.PI/2;
   abyss.wrapS=abyss.wrapT=THREE.MirroredRepeatWrapping;
@@ -305,6 +317,7 @@ export function installDepths(stage) {
     attachGuard,
     update(){
       returnThroughMirror(stage, g.party.active);
+      shadows.update();
       const time=g.reduceMotion?0:stage.time;
       const lens=stage.keys.has('lens');
       for(const {l,veil,lightRing,seal} of portals){
