@@ -110,7 +110,7 @@ async function boot() {
     entering = true;
     input.reset();
     try {
-      if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
+      if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion, save: game.save });
       await showLoading(root, async () => {
         await prepareStageArt(id, !!game.summons.current);
         game.startStage(id);

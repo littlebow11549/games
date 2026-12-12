@@ -146,12 +146,10 @@ const CSS = `
 #kj .end.on{display:flex}#kj .end div{display:flex;gap:14px}#kj .end button{min-width:120px;min-height:48px;font:700 16px system-ui;color:#fff;background:#2a5fb0;border:3px solid #9cf;border-radius:10px}
 #kj .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:5px;max-width:calc(100% - 220px);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
-#kj .rot.with-art{flex-direction:column;gap:12px}
-#kj .rot img{width:120px;height:120px;object-fit:contain}
 @media (orientation:portrait){#kj .rot{display:flex}}
 `;
 
-export function buildView(root = document.body, rotateArt = false, slug = '') {
+export function buildView(root = document.body, _rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
@@ -162,7 +160,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
   <div class="rush"><u class="rl"></u><u class="rr"></u><span></span></div><div class="cd"></div><div class="banner"></div><div class="tell"></div><div class="arrow"></div>
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
-  <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"></div>`;
+  <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"><div class="ew-rotate-prompt" data-orientation="landscape"><span class="ew-rotate-icon" aria-hidden="true"></span><span class="rot-text"></span></div></div>`;
   el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   el.dataset.kaiju = slug;
   const zone = { xiangliu:2, kui:3, paoxiao:4, zhulong:5 }[slug];
@@ -198,14 +196,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
-  const rotate = q('.rot');
-  rotate.textContent = t('dev.kaiju.rotate');
-  if (rotateArt) {
-    const icon = new Image();
-    icon.alt = '';
-    icon.onload = () => { rotate.classList.add('with-art'); rotate.prepend(icon); };
-    icon.src = `assets/runtime/ui/rotate_landscape.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
-  }
+  q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
   // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.

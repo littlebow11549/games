@@ -1,4 +1,9 @@
 {
+ "set.storyAuto": "ストーリーの自動送り",
+ "story.mode.auto": "自動",
+ "story.mode.manual": "手動",
+ "story.mode.toManual": "手動送りに切り替え",
+ "story.mode.toAuto": "自動送りに切り替え",
  "duel.missing": "あと{n}マス",
  "duel.cost": "{n}マス消費",
  "duel.gain": "{n}マス回復",

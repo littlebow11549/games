@@ -215,6 +215,21 @@ export class Presentation {
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
 
+  // The stage normally preloads this art. Recheck during the same cut-in if
+  // decoding is slower on first use; never restart the cut-in or replay its audio.
+  revealUltimate(c) {
+    if (!c.artKey) return false;
+    const root = this.cutEl;
+    const art = this.compositionArt.get(c.artKey);
+    const composition = art?.complete && art.naturalWidth > 0;
+    const fallback = c.artKey === 'weiyan-bifang' && this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
+    if (!composition && !fallback) return false;
+    root.dataset.art = composition ? 'composition' : c.artKey;
+    for (const [id, img] of this.compositionArt) img.classList.toggle('selected', composition && id === c.artKey);
+    presentUltimate(root, c.artKey, c.name, this.reduce(), c.sec);
+    return true;
+  }
+
   /** 以真實時間推進（不受 timeScale 影響）。回傳 hitstop 剩餘秒數供主迴圈扣除。 */
   update(dtReal) {
     this.clock += dtReal;
@@ -226,14 +241,10 @@ export class Presentation {
       delete this.cutEl.dataset.spirits;
       this.cutEl.classList.remove('spirit-pair', 'support-cut');
       for (const img of this.spiritArt.values()) delete img.dataset.slot;
-      const loaded = this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
-      this.cutEl.dataset.art = c.artKey === 'weiyan-bifang' && loaded ? c.artKey : '';
-      const art = this.compositionArt.get(c.artKey);
-      if (art?.complete && art.naturalWidth) this.cutEl.dataset.art = 'composition';
-      for (const [id, img] of this.compositionArt) img.classList.toggle('selected', this.cutEl.dataset.art === 'composition' && id === c.artKey);
+      this.cutEl.dataset.art = '';
+      for (const img of this.compositionArt.values()) img.classList.remove('selected');
       this.cutEl.style.setProperty('--hero', c.color);
-      if (this.cutEl.dataset.art) {
-        presentUltimate(this.cutEl, c.artKey, c.name, this.reduce(), c.sec);
+      if (this.revealUltimate(c)) {
         this.strikeAt = this.clock + 0.13;
       } else {
         delete this.cutEl.dataset.ult;
@@ -250,6 +261,7 @@ export class Presentation {
       }
       this.cutEl.classList.add('on');
     });
+    if (cur?.artKey && this.cutEl && !this.cutEl.dataset.art) this.revealUltimate(cur);
     if (cur?.resonance && this.cutEl && !this.cutEl.dataset.spirits &&
         (cur.resonance.support || cur.resonance.heroes.length === 2 || this.reduce() || cur.left <= cur.sec * .56)) {
       this.revealSpirits(cur);

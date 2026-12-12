@@ -9,9 +9,11 @@ export function cityIntro(game) {
   panel.className = 'city-intro';
   panel.tabIndex = -1;
   panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-label', t('btn.kaijuZhuyan'));
-  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress"></div><button type="button" class="st-skip"></button>';
+  panel.innerHTML = '<div class="city-back"></div><div class="city-frame"></div><div class="city-progress" aria-hidden="true"></div><button type="button" class="st-skip"></button><button type="button" class="st-mode ew-cinematic-action"></button>';
   const skip = panel.querySelector('button');
+  const mode = panel.querySelector('.st-mode');
   skip.textContent = t('story.skip');
   const frame = panel.querySelector('.city-frame');
   const backdrop = panel.querySelector('.city-back');
@@ -28,10 +30,25 @@ export function cityIntro(game) {
   root.append(panel);
   panel.focus({preventScroll:true});
   return new Promise(resolve => {
-    let index = -1, done = false, waiting = false, timer;
+    let index = -1, done = false, waiting = false, timer, decodeDeadline;
+    let auto = game.save?.settings.storyAuto === true;
+    const gate = document.getElementById('rotate');
+    const blocked = () => document.hidden || gate?.classList.contains('on');
+    const gateObserver = gate && new MutationObserver(queueAuto);
+    function paintMode() {
+      mode.textContent = t(auto ? 'story.mode.auto' : 'story.mode.manual');
+      mode.setAttribute('aria-label', t(auto ? 'story.mode.toManual' : 'story.mode.toAuto'));
+    }
+    function queueAuto() {
+      clearTimeout(timer);
+      if (!auto || done || waiting || index < 0 || blocked()) return;
+      timer = setTimeout(() => { if (!blocked()) void advance(); }, times[index]);
+    }
     function finish() {
       if (done) return;
-      done = true; clearTimeout(timer);
+      done = true; clearTimeout(timer); clearTimeout(decodeDeadline);
+      gateObserver?.disconnect();
+      document.removeEventListener('visibilitychange', queueAuto);
       window.removeEventListener('keydown', onKey, true);
       panel.remove();
       if (previous?.isConnected) previous.focus({preventScroll:true});
@@ -43,31 +60,45 @@ export function cityIntro(game) {
       clearTimeout(timer);
       if (++index === times.length) return finish();
       waiting = true;
-      timer = setTimeout(finish, 4500);
+      decodeDeadline = setTimeout(finish, 4500);
       const image = await shots[index];
       if (done) return;
-      clearTimeout(timer);
+      clearTimeout(decodeDeadline);
       waiting = false;
       if (!image) return advance();
       frame.replaceChildren(image);
       backdrop.style.backgroundImage = 'url("' + image.src + '")';
       panel.dataset.frame = index + 1;
       progress.children[index].classList.add('lit');
-      function tick() {
-        if (document.hidden || root.querySelector('#rotate.on')) timer = setTimeout(tick, 200);
-        else advance();
-      }
-      timer = setTimeout(tick, times[index]);
+      queueAuto();
     }
     function onKey(e) {
       if (systemKey(e)) return;
       const code = keyCodeOf(e);
-      if (!['Escape', 'Space', 'Enter', 'KeyJ'].includes(code)) return;
+      if (blocked()) return;
+      if (code === 'Tab') {
+        e.preventDefault(); e.stopImmediatePropagation();
+        (document.activeElement === mode || (document.activeElement !== skip && !e.shiftKey) ? skip : mode).focus();
+        return;
+      }
+      if (!['Escape', 'Space', 'Enter', 'KeyJ'].includes(code) ||
+          (code !== 'Escape' && [skip, mode].includes(e.target))) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      if (!e.repeat) (code === 'Escape' || e.target === skip ? finish : advance)();
+      if (!e.repeat) (code === 'Escape' ? finish : advance)();
     }
     window.addEventListener('keydown', onKey, true);
-    panel.onclick = e => e.target === skip ? finish() : advance();
+    panel.addEventListener('click', e => { if (!blocked() && !e.target.closest('button')) void advance(); });
+    skip.addEventListener('click', finish);
+    mode.addEventListener('click', () => {
+      if (blocked()) return;
+      auto = !auto;
+      if (game.save) { game.save.settings.storyAuto = auto; game.save.flush(); }
+      paintMode();
+      queueAuto();
+    });
+    paintMode();
+    document.addEventListener('visibilitychange', queueAuto);
+    gateObserver?.observe(gate, { attributes: true, attributeFilter: ['class'] });
     advance();
   });
 }

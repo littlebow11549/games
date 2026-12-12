@@ -39,7 +39,7 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
     game.input.reset();
     showMap();
   };
-  const story = ids => playStory(root, ids, { reduce: game.reduceMotion, onMap: () => { back = true; } });
+  const story = ids => playStory(root, ids, { reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
   const launch = async (n, form) => {
     const { startKaiju } = await import('../kaiju/index.js');
     return new Promise((resolve, reject) => {

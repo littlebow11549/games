@@ -1,4 +1,9 @@
 {
+ "set.storyAuto": "過場自動播放",
+ "story.mode.auto": "自動",
+ "story.mode.manual": "手動",
+ "story.mode.toManual": "切換成手動播放",
+ "story.mode.toAuto": "切換成自動播放",
  "duel.missing": "缺 {n} 格",
  "duel.cost": "消耗 {n} 格",
  "duel.gain": "回復 {n} 格",

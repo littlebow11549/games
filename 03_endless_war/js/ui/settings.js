@@ -1,45 +1,6 @@
 // 設定面板（選單與暫停畫面共用）：難度、靜音、減少動態。變更立即寫入存檔。
-import { hasKey, t } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { LEVELS } from '../combat/difficulty.js';
-
-// 設定可看核准的完整演出圖；其餘仍保留各自的技能圖示，不用概念稿冒充定案。
-const STARTER_ULT = ['weiyan', 'shenting', 'baizhi'];
-export function buildUltimateGallery(defs = []) {
-  const heroes = STARTER_ULT.map(id => defs.find(h => h.id === id)).filter(h => h?.ult);
-  if (!heroes.length) return null;
-  const gallery = document.createElement('details'); gallery.className = 'set-ult-gallery';
-  const title = document.createElement('summary'); title.textContent = t('set.ultGallery');
-  const items = document.createElement('ul'); items.className = 'set-ult-list';
-  for (const { id, nameZh, nameKey, ult } of heroes) {
-    const item = document.createElement('li');
-    const icon = document.createElement('img'); icon.width = 48; icon.height = 48;
-    icon.alt = ''; icon.loading = 'lazy'; icon.decoding = 'async';
-    const art = new URL(`../../assets/runtime/icons/icon_skill_${id}_ult.png`, import.meta.url);
-    art.search = new URL(import.meta.url).search;
-    icon.src = art.href;
-    const names = document.createElement('span');
-    const hero = document.createElement('small'); hero.textContent = nameKey && hasKey(nameKey) ? t(nameKey) : nameZh;
-    const skill = document.createElement('b'); skill.textContent = ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh;
-    names.append(hero, skill);
-    item.append(icon, names);
-    if (id === 'weiyan') {
-      const cutin = document.createElement('div');
-      cutin.className = 'set-ult-approved';
-      const files = ['weiyan_bg','weiyan','weiyan_fx'];
-      if (document.documentElement.lang === 'zh-Hant') files.push('title_weiyan_zh-Hant');
-      for (const file of files) {
-        const layer = new Image();
-        layer.alt = ''; layer.loading = 'lazy'; layer.decoding = 'async';
-        const url = new URL('../../assets/runtime/ui/ult-gallery/'+file+(file === 'weiyan_bg' ? '.webp' : '.png'), import.meta.url);
-        url.search = art.search; layer.src = url.href; cutin.append(layer);
-      }
-      item.append(cutin);
-    }
-    items.appendChild(item);
-  }
-  gallery.append(title, items);
-  return gallery;
-}
 
 export function buildSettings(g) {
   const box = document.createElement('div'); box.className = 'settings';
@@ -91,9 +52,7 @@ export function buildSettings(g) {
     });
     langRow.appendChild(b);
   }
-  box.append(langLab, langRow, lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'));
-  const ultGallery = buildUltimateGallery(g.data.heroes?.heroes);
-  if (ultGallery) box.appendChild(ultGallery);
+  box.append(langLab, langRow, lab, diff, ...check('muted', 'set.mute', (v) => g.audio?.setMuted(v)), ...slider('bgmVolume', 'set.music', (v) => g.audio.setMusicVolume(v)), ...slider('sfxVolume', 'set.sfx', (v) => g.audio.setSfxVolume(v)), ...check('reduceMotion', 'set.reduce'), ...check('storyAuto', 'set.storyAuto'));
   paint();
   return box;
 }

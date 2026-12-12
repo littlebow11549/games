@@ -120,13 +120,116 @@ function keepLocomotionInPlace(clip, model) {
   }
   return a;
 }
+// Author the two basic attacks on the existing Mixamo rig. Only upper-body
+// rotations are keyed; combat reach, hit timings, feet and root stay in gameplay.
+function makeBasicAttackClips(hero, model) {
+  if (hero.id !== 'weiyan' && hero.id !== 'shenting') return [];
+  const bones = new Map();
+  model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
+  const arms = ['Left','Right'].map(side => ['Arm','ForeArm','Hand'].map(key => bones.get(side + key)));
+  const spine = bones.get('Spine1'), chest = bones.get('Spine2');
+  if (!spine || !chest || arms.flat().some(b => !b)) return [];
+  const fingers = ['Left','Right'].map(side => ['Index','Middle','Ring','Pinky'].map(
+    finger => [1,2,3,4].map(j => bones.get(side+'Hand'+finger+j))).filter(chain => chain.every(Boolean)));
+  const drivenFingers = hero.id === 'shenting' ? fingers[0] : fingers.flat();
+  const keys = [spine, chest, ...arms.flat(), ...drivenFingers.flatMap(chain=>chain.slice(0,3))], bind = new Map(keys.map(b => [b,b.quaternion.clone()]));
+  const pos = o => model.worldToLocal(o.getWorldPosition(new THREE.Vector3()));
+  // Work in actor-local +Z, irrespective of world yaw or character scale.
+  const rootQ = model.getWorldQuaternion(new THREE.Quaternion());
+  const pulse = (phase, a, b, c) => Math.max(0, Math.min((phase-a)/(b-a), (c-phase)/(c-b), 1));
+  const smooth = x => x*x*(3-2*x);
+  const sampleTimes = Array.from({length:25},(_,i)=>i/24);
+  const vector = (x,y,z) => new THREE.Vector3(x,y,z);
+  const q = THREE.Quaternion, axisX = vector(1,0,0), axisY = vector(0,1,0);
+  const mix = THREE.MathUtils.lerp;
+
+  function pointBone(bone, current, goal) {
+    const turn = new q().setFromUnitVectors(current.normalize().applyQuaternion(rootQ),goal.normalize().applyQuaternion(rootQ));
+    const parentQ = bone.parent.getWorldQuaternion(new q());
+    bone.quaternion.copy(parentQ.clone().invert().multiply(turn).multiply(parentQ).multiply(bone.quaternion));
+    bone.updateWorldMatrix(false,true);
+  }
+  function solve([upper,lower,hand], target, pole, wristTip) {
+    const shoulder = pos(upper), elbow = pos(lower), before = pos(hand);
+    const u = elbow.distanceTo(shoulder), v = before.distanceTo(elbow);
+    const ray = target.clone().sub(shoulder);
+    const d = THREE.MathUtils.clamp(ray.length(), Math.abs(u-v)+.018, u+v-.017);
+    ray.normalize();
+    const e = (u*u-v*v+d*d)/(2*d);
+    const side = pole.clone().addScaledVector(ray,-pole.dot(ray)).normalize();
+    const bend = shoulder.clone().addScaledVector(ray,e).addScaledVector(side,Math.sqrt(Math.max(0,u*u-e*e)));
+    const wrist = shoulder.clone().addScaledVector(ray,d);
+    pointBone(upper,elbow.sub(shoulder),bend.clone().sub(shoulder));
+    const newElbow = pos(lower);
+    pointBone(lower,pos(hand).sub(newElbow),wrist.clone().sub(newElbow));
+    const handY = axisY.clone().applyQuaternion(hand.getWorldQuaternion(new q())).applyQuaternion(rootQ.clone().invert());
+    pointBone(hand,handY,wristTip ?? wrist.clone().sub(newElbow));
+  }
+  function closeFingers(side, strength) {
+    const hand = arms[side][2], n = vector(0,0,side === 0 ? -1 : 1);
+    n.applyQuaternion(hand.getWorldQuaternion(new q())).applyQuaternion(rootQ.clone().invert());
+    for(const chain of fingers[side]) for(let j=0;j<3;j++) {
+      const bone = chain[j], forward = pos(chain[j+1]).sub(pos(bone)).normalize();
+      const rotation = new q().setFromAxisAngle(
+        vector(0,0,0).crossVectors(forward,n).normalize(),[.62,.78,.47][j]*strength);
+      const pq = bone.parent.getWorldQuaternion(new q());
+      bone.quaternion.premultiply(pq.clone().invert().multiply(rootQ).multiply(rotation).multiply(rootQ.clone().invert()).multiply(pq));
+      bone.updateWorldMatrix(false,true);
+    }
+  }
+  function make(name, striking, finisher) {
+    const values = new Map(keys.map(b => [b,[]]));
+    const sign = striking === 0 ? 1 : -1, opposite = -sign;
+    const spear = hero.id === 'shenting';
+    for (const t of sampleTimes) {
+      for(const b of keys)b.quaternion.copy(bind.get(b));
+      model.updateWorldMatrix(true,true);
+      const draw = smooth(pulse(t,0,.17,.34));
+      const drive = smooth(pulse(t,.17,finisher ? .46 : .39,.86));
+      // Pull back visibly, then snap/chase straight through the target line.
+      const yaw = -sign * ((finisher ? .34 : .26)*drive - .18*draw);
+      const lean = (spear ? .095 : .14)*drive - .025*draw;
+      for(const [bone,factor] of [[spine,.57],[chest,.43]]) {
+        const target = new q().setFromAxisAngle(axisY,yaw*factor)
+          .multiply(new q().setFromAxisAngle(axisX,lean*factor));
+        const pq = bone.parent.getWorldQuaternion(new q());
+        const local = pq.clone().invert().multiply(rootQ).multiply(target).multiply(rootQ.clone().invert()).multiply(pq);
+        bone.quaternion.premultiply(local);
+        bone.updateWorldMatrix(false,true);
+      }
+      if(spear) {
+        // Front hand drives the spear; off hand follows behind the grip without
+        // popping to the wrong side. The existing prop stays on the left hand.
+        solve(arms[0],vector(mix(.35,.27,drive),1.17+.12*drive,.16-.11*draw+.36*drive),vector(.82,-1,-.10),vector(.26,-.37,.84));
+        solve(arms[1],vector(-.13+.16*drive,1.18+.02*drive,.17+.22*drive),vector(-.82,-1,-.10),vector(.71,-.2,.68));
+        closeFingers(0,.78);
+      } else {
+        const height = finisher ? 1.14+.21*drive : 1.15+.17*drive;
+        solve(arms[striking],vector(sign*(.25-.105*drive+.08*draw),height,.20-.18*draw+.34*drive),
+          vector(sign*.86,-1,-.08));
+        solve(arms[1-striking],vector(opposite*.21,1.22+.05*draw,.22-.07*drive),vector(opposite*.74,-1,.02),vector(-opposite*.30,.72,.64));
+        closeFingers(striking,.78+.22*drive);
+        closeFingers(1-striking,.69);
+      }
+      for(const b of keys) values.get(b).push(...b.quaternion.toArray());
+    }
+    for(const b of keys)b.quaternion.copy(bind.get(b));
+    model.updateWorldMatrix(true,true);
+    return new THREE.AnimationClip(name,1,keys.map(b => new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',sampleTimes,values.get(b))));
+  }
+  return hero.id === 'shenting'
+    ? [make('spear_thrust',0,false),make('spear_drive',0,true)]
+    : [make('punch_right',1,false),make('punch_left',0,false),make('punch_finish',1,true)];
+}
 const heroCue = (hero, cue) => {
   const caster = hero.id === 'baizhi';
   switch(cue?.name) {
     // Crop out multi-second stock anticipation/recovery; preserve the expressive beat.
     case 'attack':
       if (caster) return ['shoot', .54 + .07 * (cue.step % 3), 1.37, .045];
-      return cue.heavy ? ['chop', 1.83, 3.13, .045] : ['chop', 1.91 + .11 * (cue.step % 3), 2.82, .04];
+      if (hero.id === 'weiyan') return [cue.heavy ? 'punch_finish' : cue.step % 2 ? 'punch_left' : 'punch_right',0,1,.043];
+      if (hero.id === 'shenting') return [cue.heavy ? 'spear_drive' : 'spear_thrust',0,1,.047];
+      return ['chop',1.91,2.82,.04];
     case 'skill': return caster ? ['shoot', .39, 1.66, .065]
       : cue.skill === 'dash_burst' ? ['run', 0, .57, .055] : ['chop', 1.52, 2.97, .05];
     case 'dodge': return ['football_save', .45, 1.57, .04];
@@ -145,6 +248,7 @@ export function enableHero(hero, data) {
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
+    for (const clip of makeBasicAttackClips(hero, model)) clips.set(clip.name,clip);
     m.userData.artHero = { model, mixer, clips, current:null, mode:null, cue:null,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
@@ -170,13 +274,15 @@ export function tickHero(hero, party, dt) {
   const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');
   const spec = hasCue ? heroCue(hero,cue) : null;
   if (mode !== a.mode || (hasCue && newCue)) {
-    const raw = spec?.[0] ?? mode, clip = a.clips.get(raw) ?? a.clips.get('idle');
+    const requested = spec?.[0] ?? mode;
+    const raw = a.clips.has(requested) ? requested : (hasCue && cue.name === 'attack' && a.clips.has('chop') ? 'chop' : 'idle');
+    const clip = a.clips.get(raw);
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
     const blend = spec?.[3] ?? (mode === 'run' ? .13 : .16);
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
     if (spec) {
-      const [_, first, last] = spec;
+      const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
       const from = Math.min(first, clip.duration * .93), until = Math.min(last,clip.duration);
       next.setLoop(THREE.LoopOnce, 1);
       next.clampWhenFinished = true;

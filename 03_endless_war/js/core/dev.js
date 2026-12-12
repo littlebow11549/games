@@ -23,12 +23,12 @@ export function installDev(g) {
     skipDialog: () => { api.skipStory(); g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
     kaiju: async (n = 1, opts) => { const { startKaiju } = await import('../kaiju/index.js'); const b = await startKaiju(g, n, opts); return b.snapshot(); },
     kaijuState: async () => (await import('../kaiju/index.js')).currentKaiju()?.snapshot() ?? null,
-    story: (id = '1-1') => { import('../ui/story.js').then((m) => m.playStory(document.body, m.STORY_FLOW[id], { reduce: g.reduceMotion })); return true; },
+    story: (id = '1-1') => { import('../ui/story.js').then((m) => m.playStory(document.body, m.STORY_FLOW[id], { reduce: g.reduceMotion, save: g.save })); return true; },
     chapterStory: async (id) => {
       const { playStory, STORY_CHAPTER_REVIEW } = await import('../ui/story.js');
       if (!Object.hasOwn(STORY_CHAPTER_REVIEW, id) || g.storyOn || g.phase !== 'menu') return false;
       const was = g.paused; g.storyOn = true; g.paused = true; g.input.reset();
-      try { return await playStory(g.root, STORY_CHAPTER_REVIEW[id], { reduce: g.reduceMotion }); }
+      try { return await playStory(g.root, STORY_CHAPTER_REVIEW[id], { reduce: g.reduceMotion, save: g.save }); }
       finally { g.paused = was; g.storyOn = false; g.input.reset(); g.last = 0; }
     },
     state: () => ({

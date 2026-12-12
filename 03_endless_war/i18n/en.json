@@ -1,4 +1,9 @@
 {
+ "set.storyAuto": "Auto-advance story",
+ "story.mode.auto": "Auto",
+ "story.mode.manual": "Manual",
+ "story.mode.toManual": "Switch to manual advance",
+ "story.mode.toAuto": "Switch to auto-advance",
  "duel.missing": "Need {n} more",
  "duel.cost": "Cost {n}",
  "duel.gain": "Gain {n}",

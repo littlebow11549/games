@@ -2,7 +2,7 @@
 const KEYS = { normal: 'endless_war.save.v1', dev: 'endless_war.dev.v1' };
 const defaults = () => ({
   version: 1, seen: { cutscenes: [] }, cleared: [], shards: [], summons: { unlocked: [], equipped: [] }, bonds: { unlocked: ['bond_weiyan_shenting'] },
-  settings: { difficulty: 'normal', reduceMotion: false, muted: false, bgmVolume: 0.8, sfxVolume: 0.9, lang: 'zh-Hant' },
+  settings: { difficulty: 'normal', reduceMotion: false, muted: false, bgmVolume: 0.8, sfxVolume: 0.9, lang: 'zh-Hant', storyAuto: false },
 });
 
 export class Save {

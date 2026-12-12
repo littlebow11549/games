@@ -41,10 +41,10 @@ export async function loadCityScript(fetchJson) {
     const data = await fetchJson('data/story/city-review.zh-Hant.json');
     for (const [id, [img, lines]] of Object.entries(data)) {
       WAIST_UP_CGS.add(id);
-      inserts.set(id, lines.map(([speaker, text, expression], i) => {
+      inserts.set(id, lines.map(([speaker, text, expression, lineImage], i) => {
         const key = 'story.city.' + id + '.' + i;
         addDict({ [key]: text });
-        return { img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
+        return { img: lineImage || img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
       }));
     }
     return true;
@@ -63,7 +63,7 @@ export function playBeat(g, timings, after = () => {}) {
   if (!ids.length) { after(); return Promise.resolve(false); }
   const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
   const stage = g.stage;
-  return playStory(g.root, ids, { reduce: g.reduceMotion }).then(async (skipped) => {
+  return playStory(g.root, ids, { reduce: g.reduceMotion, save: g.save }).then(async (skipped) => {
     if (!skipped && (ids.at(-1) === 'cg05' || ids.includes('sync'))) await highlight(g, 'weiyan', () => g.stage === stage);
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
@@ -102,12 +102,12 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null, signal = null } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null } = {}) {
   return new Promise((resolve) => {
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
-    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
+    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small><button type="button" class="st-mode ew-cinematic-action"></button></div></div><button type="button" class="st-skip"></button>';
     const review = ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review';
     el.classList.toggle('dialog-review', review);
     const previousFocus = document.activeElement;
@@ -118,7 +118,10 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     root.appendChild(el);
     let img = el.querySelector('.st-img');
     const p = el.querySelector('p'), hint = el.querySelector('small'), skip = el.querySelector('.st-skip'), prog = el.querySelector('.st-prog');
+    const mode = el.querySelector('.st-mode');
     p.id = 'story-current-line';
+    p.setAttribute('aria-live', 'polite');
+    p.setAttribute('aria-atomic', 'true');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
     const portraitSource = (line) => line?.speaker === 'sijing' ? 'portrait_sijing_story'
@@ -146,7 +149,24 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       return sceneCache.get(id);
     };
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null, loading = false;
-    let waitTimer, cancelSceneWait;
+    let waitTimer, cancelSceneWait, autoTimer;
+    let auto = save?.settings.storyAuto === true;
+    const gate = document.getElementById('rotate');
+    const blocked = () => document.hidden || gate?.classList.contains('on');
+    const paintMode = () => {
+      mode.textContent = t(auto ? 'story.mode.auto' : 'story.mode.manual');
+      mode.setAttribute('aria-label', t(auto ? 'story.mode.toManual' : 'story.mode.toAuto'));
+    };
+    const queueAuto = () => {
+      clearTimeout(autoTimer);
+      if (done || !auto || loading || blocked()) return;
+      const chars = Array.from(p.textContent.trim()).length;
+      // Long lines remain visible proportionally longer; pause/resume gives a fresh reading window.
+      const cjk = /^(zh|ja)(-|$)/i.test(document.documentElement.lang);
+      const delay = Math.max(2300, 1050 + chars * (cjk ? 115 : 52));
+      autoTimer = setTimeout(() => { if (!blocked()) next(); }, delay);
+    };
+    const gateObserver = gate && new MutationObserver(queueAuto);
     const paintLine = (l) => {
       p.textContent = t(l.key); prog.textContent = `${i + 1}/${total}`;
       const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
@@ -198,10 +218,13 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         requestAnimationFrame(() => { if (!done) el.classList.add('in'); });
       }
       paintLine(l);
+      queueAuto();
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
+      done = true; clearTimeout(autoTimer); gateObserver?.disconnect();
+      document.removeEventListener('visibilitychange', queueAuto);
+      signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
       if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
       resolve(skipped);
     };
@@ -214,26 +237,45 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       back.addEventListener('click', e => { e.stopPropagation(); onMap(); finish(true); });
       el.append(back);
     }
-    const next = () => { if (loading) return; if (++i >= total) finish(false); else void show(); };
+    const next = () => {
+      if (loading || blocked()) return;
+      clearTimeout(autoTimer);
+      if (++i >= total) finish(false);
+      else void show();
+    };
     const onKey = (e) => {
       if (systemKey(e)) return;
       const code = keyCodeOf(e);
       if (code === 'Tab') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        (back && e.target === skip ? back : skip).focus({ preventScroll: true });
+        const buttons = [back, skip, mode].filter(Boolean);
+        const index = buttons.indexOf(document.activeElement);
+        const nextIndex = index < 0 ? (e.shiftKey ? buttons.length - 1 : 0)
+          : (index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+        buttons[nextIndex].focus({ preventScroll: true });
       } else if (code === 'Escape' && !e.repeat) {
         e.preventDefault();
         e.stopImmediatePropagation();
         finish(true);
-      } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && e.target !== skip && e.target !== back) {
+      } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && ![skip, back, mode].includes(e.target)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (!e.repeat) next();
       }
     };
     addEventListener('keydown', onKey, true);
-    el.addEventListener('click', (e) => { if (e.target !== skip) next(); });
+    el.addEventListener('click', (e) => { if (!e.target.closest('button')) next(); });
+    mode.addEventListener('click', () => {
+      if (blocked()) return;
+      auto = !auto;
+      if (save) { save.settings.storyAuto = auto; save.flush(); }
+      paintMode();
+      queueAuto();
+    });
+    paintMode();
+    document.addEventListener('visibilitychange', queueAuto);
+    gateObserver?.observe(gate, { attributes: true, attributeFilter: ['class'] });
     skip.addEventListener('click', () => finish(true));
     show();
     el.focus({ preventScroll: true });

@@ -47,6 +47,10 @@
     "type": "bool",
     "default": false
    },
+   "storyAuto": {
+    "type": "bool",
+    "default": false
+   },
    "reduceMotion": {
     "type": "bool",
     "default": false

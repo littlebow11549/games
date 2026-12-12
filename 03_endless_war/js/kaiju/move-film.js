@@ -33,7 +33,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     layer.setAttribute('aria-label', label);
     layer.style.cssText = 'position:absolute;inset:0;z-index:12;background:#050913;display:grid;place-items:center';
     skip.type = 'button'; skip.textContent = label;
-    skip.style.cssText = 'position:absolute;right:12px;top:12px;padding:8px 16px;color:white;background:#12212c;border:1px solid #ceab70';
+    skip.className = 'ew-film-skip';
     const oldFocus = document.activeElement;
     let settled = false, started = false, timer = 0, unbindSound;
     const finish = played => {
