@@ -1,6 +1,6 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
 import * as THREE from 'three';
-import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
+import { mountRoom, removeRoom, mountCore, attachFloodlight, syncFloodlight } from '../world/stage11-art.js';
 import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
 import { buildGreybox } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
@@ -42,6 +42,9 @@ export class Stage {
   installArt(bundle) {
     this.art = bundle;
     mountRoom(this, bundle.stage);
+    bundle.floodlight?.then(data => {
+      if (this.g.stage === this && this.art === bundle) attachFloodlight(this, data);
+    });
     if (this.core && !this.core.dead && !this.core.mesh.userData.coreArt) mountCore(this.core, bundle.prop_nestcore);
   }
 
@@ -280,6 +283,7 @@ export class Stage {
 
   grant(key) {
     this.keys.add(key);
+    if (key === 'floodlight') syncFloodlight(this);
     for (const l of this.activeLocks) if (l.lock.key === key) { this.openLocks.add(l.i); const m = this.box.locks.get(l.i); if (m) m.visible = false; }
     this.g.hud.banner(t('banner.unlock'), t(`grant.${key}`));
     this.g.audio?.play('sfx_door_open');

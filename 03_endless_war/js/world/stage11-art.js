@@ -25,10 +25,11 @@ export function heroArt(key) {
 }
 export async function levelArt(id) {
   if (!stageAsset[id]) return {};
+  const floodlight = id === '1-1' ? load('prop_floodlight') : null;
   const [stage, prop_nestcore] = await Promise.all([
     load(stageAsset[id]), id === '1-1' ? load('prop_nestcore') : null,
   ]);
-  return { stage, prop_nestcore };
+  return { stage, prop_nestcore, floodlight };
 }
 
 function setMeshFlags(scene, shouldCast) {
@@ -60,11 +61,53 @@ export function mountRoom(stage, data) {
   stage.roomArt = scene;
 }
 export function removeRoom(stage) {
+  if (stage.floodlightArt) {
+    stage.floodlightArt.root.removeFromParent();
+    for (const { mat } of stage.floodlightArt.emitters) mat.dispose();
+    stage.floodlightArt = null;
+  }
   if (!stage.roomArt) return;
   stage.roomArtMixer?.stopAllAction();
   stage.roomArtMixer?.uncacheRoot(stage.roomArt);
   stage.roomArt.removeFromParent();
 }
+// AR-051 A: the existing tower-clear grant is the only powered-state source.
+const floodEmit = {
+  LENS_CORE: { rgb:[.38,.92,1], boost:3.5 },
+  LENS_RING: { rgb:[.019,.66,.82], boost:1.45 },
+  POWER_STRIPE: { rgb:[.014,.69,.81], boost:2.4 },
+};
+export function attachFloodlight(stage, data) {
+  const tower = stage.map.byId.tower;
+  if (!data || stage.id !== '1-1' || !tower || stage.floodlightArt) return;
+  const root = data.scene.clone(true);
+  root.name = 'Stage11Floodlight';
+  // On the east side of the room, outside the southern doorway center line.
+  root.position.set(tower.cx + 4.15, 0, tower.cz + 4.5);
+  root.rotation.y = -.24;
+  const emitters = [];
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = false; o.receiveShadow = true;
+    const spec = floodEmit[o.name];
+    if (!spec || !o.material?.emissive) return;
+    const mat = o.material.clone();
+    o.material = mat;
+    mat.emissive.setRGB(...spec.rgb);
+    emitters.push({mat, boost:spec.boost});
+  });
+  stage.g.scene.add(root);
+  stage.floodlightArt = { root, emitters };
+  syncFloodlight(stage);
+}
+export function syncFloodlight(stage) {
+  if (!stage.floodlightArt) return;
+  const { root, emitters } = stage.floodlightArt;
+  const powered = stage.keys.has('floodlight');
+  root.userData.powered = powered;
+  for (const {mat, boost} of emitters) mat.emissiveIntensity = powered ? boost : 0;
+}
+
 function keepLocomotionInPlace(clip) {
   const a = clip.clone();
   for (const t of a.tracks) {
