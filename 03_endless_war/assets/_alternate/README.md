@@ -1,0 +1,7 @@
+# 無盡之戰備選素材
+
+AR-048 的 sfx_hero_hurt_v01～03 與 sfx_foe_die_v01～03 是先前的鼓擊與電子音，原位於 assets/runtime/audio/sfx/。20261212f6 換成分角色受擊聲及獸吼，舊 MP3 原封保留在此，不再載入。WAV 收件母檔與歷程保留在 assets/source/sfx/。新版對應表見 data/audio-catalog.json。
+
+同版移入舊戰鬥音效共 16 檔，包含 hero_atk_heavy、pres_impact_heavy、pres_crit、pres_ono_accent、foe_hit，另保留舊 kaiju_orb_shatter_v01。新碎玉聲從 v02 起。
+
+portrait_sijing_story.webp 原為全幅場景，現改用 assets/runtime/portraits 下的三張透明立繪。舊圖保留備選。

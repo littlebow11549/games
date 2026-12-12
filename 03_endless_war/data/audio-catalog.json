@@ -57,6 +57,38 @@
  },
  "sfx": [
   {
+   "id": "sfx_ui_start",
+   "ar": "AR-048",
+   "category": "介面",
+   "event": "開始遊戲",
+   "hook": "title-start click",
+   "refs": [],
+   "priority": 2,
+   "maxVoices": 1,
+   "tier": "normal",
+   "lufs": -18,
+   "truePeakMaxDb": -1,
+   "durSec": 0.7,
+   "loop": false,
+   "variants": 1,
+   "batch": "A",
+   "prompt": "short ascending three note crystal title confirmation, airy gold shimmer, no percussion",
+   "negativeExtra": "long reverb, melody, drums",
+   "source": "assets/source/sfx/endless_war_sfx_ui_start_v01.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_ui_start_v01.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_ui_start_v01.mp3"
+   ],
+   "measured": {
+    "lufs": -17.98,
+    "truePeakDb": -7.51,
+    "onsetMs": 0.5,
+    "variantsDelivered": 1,
+    "variantsRejected": 0
+   }
+  },
+  {
    "id": "sfx_ui_tap",
    "ar": "AR-048",
    "category": "介面",
@@ -584,20 +616,20 @@
    "loop": false,
    "variants": 3,
    "batch": "A",
-   "prompt": "heavy punch finisher impact: deep thump with a sharp crack and short rumble, punchy martial arts game",
+   "prompt": "fast martial arts finisher, close whip crack and tearing rush of air, dry transient without a drum or sub boom",
    "negativeExtra": "voice, music, long reverb",
-   "source": "assets/source/sfx/endless_war_sfx_hero_atk_heavy_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_hero_atk_heavy_v04.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v04.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v03.mp3"
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v04.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_atk_heavy_v06.mp3"
    ],
    "measured": {
-    "lufs": -16.6,
-    "truePeakDb": -1.7,
-    "onsetMs": 0,
+    "lufs": -15.99,
+    "truePeakDb": -2.55,
+    "onsetMs": 1.0,
     "variantsDelivered": 3,
     "variantsRejected": 0
    }
@@ -652,24 +684,41 @@
    "truePeakMaxDb": -1,
    "durSec": 0.4,
    "loop": false,
-   "variants": 3,
+   "variants": 6,
    "batch": "A",
-   "prompt": "player damage feedback: sharp body hit with a short electric buzz and a dull thud, clear and readable, no voice",
-   "negativeExtra": "voice, scream, music, long tail",
-   "source": "assets/source/sfx/endless_war_sfx_hero_hurt_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_hurt_v01.mp3",
+   "prompt": "brief dry voiced pain reactions, youthful bright lead, deeper teammate and clear female voice, two takes each",
+   "negativeExtra": "drum, thud, music, words, long tail",
+   "source": "assets/source/sfx/endless_war_sfx_hero_hurt_v04.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_hero_hurt_v04.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v03.mp3"
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v04.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v06.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v07.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v08.mp3",
+    "assets/runtime/audio/sfx/sfx_hero_hurt_v09.mp3"
    ],
    "measured": {
-    "lufs": -14.4,
-    "truePeakDb": -1.6,
-    "onsetMs": 0,
-    "variantsDelivered": 3,
+    "lufs": -14,
+    "truePeakDb": -2.3,
+    "onsetMs": 4,
+    "variantsDelivered": 6,
     "variantsRejected": 0
+   },
+   "voiceSets": {
+    "weiyan": [
+     0,
+     1
+    ],
+    "shenting": [
+     2,
+     3
+    ],
+    "baizhi": [
+     4,
+     5
+    ]
    }
   },
   {
@@ -727,20 +776,20 @@
    "loop": false,
    "variants": 3,
    "batch": "A",
-   "prompt": "heavy comic book impact frame accent: punchy low thud with sharp crack transient and a short sub boom, tight",
+   "prompt": "short blade-like shock of air, layered with a dry shell fracture, no percussion or bass boom",
    "negativeExtra": "voice, music, long reverb",
-   "source": "assets/source/sfx/endless_war_sfx_pres_impact_heavy_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_pres_impact_heavy_v04.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v04.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v03.mp3"
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v04.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_impact_heavy_v06.mp3"
    ],
    "measured": {
-    "lufs": -16.4,
-    "truePeakDb": -1.5,
-    "onsetMs": 0,
+    "lufs": -15.99,
+    "truePeakDb": -3.91,
+    "onsetMs": 0.6,
     "variantsDelivered": 3,
     "variantsRejected": 0
    }
@@ -801,19 +850,19 @@
    "loop": false,
    "variants": 2,
    "batch": "B",
-   "prompt": "bright sharp critical hit ping with a metallic snap and a tiny sparkle, very short",
+   "prompt": "sharp split and crystalline spray of tiny fragments, no drums or ringing chime",
    "negativeExtra": "voice, music, long tail",
-   "source": "assets/source/sfx/endless_war_sfx_pres_crit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_crit_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_pres_crit_v03.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_crit_v03.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_pres_crit_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_crit_v02.mp3"
+    "assets/runtime/audio/sfx/sfx_pres_crit_v03.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_crit_v04.mp3"
    ],
    "measured": {
-    "lufs": -15.4,
-    "truePeakDb": -2.1,
-    "onsetMs": 0,
+    "lufs": -15.35,
+    "truePeakDb": -1.67,
+    "onsetMs": 0.2,
     "variantsDelivered": 2,
     "variantsRejected": 0
    }
@@ -836,21 +885,21 @@
    "loop": false,
    "variants": 4,
    "batch": "B",
-   "prompt": "tiny tonal accent pop, short mallet on bronze with a soft click, clean, like a manga sound word appearing",
+   "prompt": "short airy swish for a manga sound word, no tonal percussion or mallet",
    "negativeExtra": "voice, speech, music, long tail",
-   "source": "assets/source/sfx/endless_war_sfx_pres_ono_accent_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_pres_ono_accent_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_pres_ono_accent_v05.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_pres_ono_accent_v05.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v03.mp3",
-    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v04.mp3"
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v06.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v07.mp3",
+    "assets/runtime/audio/sfx/sfx_pres_ono_accent_v08.mp3"
    ],
    "measured": {
-    "lufs": -18.4,
-    "truePeakDb": -1.8,
-    "onsetMs": 0,
+    "lufs": -17.95,
+    "truePeakDb": -4.29,
+    "onsetMs": 1.0,
     "variantsDelivered": 4,
     "variantsRejected": 0
    }
@@ -874,21 +923,21 @@
    "loop": false,
    "variants": 4,
    "batch": "A",
-   "prompt": "dull flesh and carapace impact, short wet thud with a crunchy shell crack, creature hit",
+   "prompt": "short dry contact snap with granular shell fracture, no low thud or drum",
    "negativeExtra": "voice, music, metal, long tail",
-   "source": "assets/source/sfx/endless_war_sfx_foe_hit_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_hit_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_foe_hit_v05.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_hit_v05.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_foe_hit_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_foe_hit_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_foe_hit_v03.mp3",
-    "assets/runtime/audio/sfx/sfx_foe_hit_v04.mp3"
+    "assets/runtime/audio/sfx/sfx_foe_hit_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v06.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v07.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_hit_v08.mp3"
    ],
    "measured": {
-    "lufs": -18.4,
-    "truePeakDb": -1.3,
-    "onsetMs": 0,
+    "lufs": -17.95,
+    "truePeakDb": -1.94,
+    "onsetMs": 0.6,
     "variantsDelivered": 4,
     "variantsRejected": 0
    }
@@ -900,8 +949,8 @@
    "event": "小怪倒下",
    "hook": "敵人死亡",
    "refs": [],
-   "priority": 3,
-   "maxVoices": 3,
+   "priority": 2,
+   "maxVoices": 2,
    "tier": "normal",
    "lufs": -18,
    "truePeakMaxDb": -1,
@@ -911,21 +960,22 @@
    "batch": "A",
    "prompt": "small mutated creature death: a short shriek cut off, body bursting into shimmering energy particles, quick",
    "negativeExtra": "music, long tail, human voice",
-   "source": "assets/source/sfx/endless_war_sfx_foe_die_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_foe_die_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_foe_die_v04.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_foe_die_v04.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_foe_die_v01.mp3",
-    "assets/runtime/audio/sfx/sfx_foe_die_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_foe_die_v03.mp3"
+    "assets/runtime/audio/sfx/sfx_foe_die_v04.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_die_v05.mp3",
+    "assets/runtime/audio/sfx/sfx_foe_die_v06.mp3"
    ],
    "measured": {
-    "lufs": -18.3,
-    "truePeakDb": -3.8,
-    "onsetMs": 0,
+    "lufs": -18,
+    "truePeakDb": -9,
+    "onsetMs": 2,
     "variantsDelivered": 3,
     "variantsRejected": 0
-   }
+   },
+   "minGapSec": 0.14
   },
   {
    "id": "sfx_tell_warn",
@@ -1493,9 +1543,20 @@
    "batch": "A",
    "prompt": "giant beast death: pained roar fading into a long groan, then a heavy collapse with rumbling ground and crystalline core cracking",
    "negativeExtra": "music, human voice, speech, long silence",
-   "source": "assets/source/sfx/endless_war_sfx_boss_die_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_boss_die.mp3",
-   "status": "等待外部交付"
+   "source": "assets/source/sfx/endless_war_sfx_boss_die_v03.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_boss_die_v03.mp3",
+   "status": "已交付",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_boss_die_v03.mp3",
+    "assets/runtime/audio/sfx/sfx_boss_die_v04.mp3"
+   ],
+   "measured": {
+    "lufs": -14.1,
+    "truePeakDb": -1.8,
+    "onsetMs": 1,
+    "variantsDelivered": 2,
+    "variantsRejected": 0
+   }
   },
   {
    "id": "sfx_nestcore_hatch",
@@ -1891,6 +1952,37 @@
   }
  ],
  "duelSfx": [
+  {
+   "id": "sfx_kaiju_orb_shatter",
+   "category": "戰鬥",
+   "event": "真寶玉破裂",
+   "hook": "kaiju/hitTarget",
+   "priority": 3,
+   "maxVoices": 3,
+   "tier": "ui",
+   "lufs": -21,
+   "truePeakMaxDb": -1,
+   "durSec": 0.3,
+   "loop": false,
+   "variants": 3,
+   "batch": "duel",
+   "status": "已交付",
+   "duelOnly": true,
+   "source": "assets/source/sfx/endless_war_sfx_kaiju_orb_shatter_v02.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v02.mp3",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v02.mp3",
+    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v03.mp3",
+    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v04.mp3"
+   ],
+   "measured": {
+    "lufs": -21.04,
+    "truePeakDb": -7.4,
+    "onsetMs": 0.2,
+    "variantsDelivered": 3,
+    "variantsRejected": 0
+   }
+  },
   {
     "id": "sfx_duel_first_encounter",
     "category": "戰鬥",

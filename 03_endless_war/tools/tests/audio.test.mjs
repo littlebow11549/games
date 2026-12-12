@@ -29,7 +29,7 @@ const settle = () => new Promise((r) => setTimeout(r, 5));
 
 test('未交付的音效（等待外部交付）：靜音、不請求檔案、不報錯', async () => {
   const pend = catalog.sfx.filter((s) => s.status === PENDING);
-  assert.equal(pend.length, 18);
+  assert.equal(pend.length, 17);
   const { a, ctx, fetched } = mk({ ...catalog, sfx: pend, music: [] });
   a.unlock();
   for (const s of pend) assert.equal(a.play(s.id), false);
@@ -350,5 +350,36 @@ test('移動試音限探索、實際位移與已解鎖音訊，兩句輪替，�
     a.setSfxVolume(0);run(50);
     assert.equal(ctx.log.started,n);
     for(const item of catalog.movement)assert(fs.existsSync(path.join(ROOT,item.runtime)));
+  }
+});
+
+test('開戰後解除靜音也載入分角色短聲，失敗的檔案不會串到其他角色', async () => {
+  const { a, tick } = mk(catalog);
+  a.loadBuffer = async name => name.endsWith('hero_hurt_v04.mp3') ? null : name;
+  a.makeCtx = () => ({ ...fakeCtx(), decodeAudioData: async file => ({ file, duration: .4 }) });
+  a.settings.muted = true;
+  a.preloadStage(); a.unlock(); a.setMuted(false);
+  await Promise.all(a.loading.values());
+  for (const [voice, ids] of Object.entries({ weiyan:['05'], shenting:['06','07'], baizhi:['08','09'] })) {
+    assert.deepEqual(a.buffers.get('sfx_hero_hurt:' + voice).map(b => b.file.match(/v(\d+).mp3/)[1]), ids);
+    assert.ok(a.play('sfx_hero_hurt', { voice }));
+  }
+  assert.ok(a.play('sfx_foe_die'));
+  tick(.06); assert.equal(a.play('sfx_foe_die'), false);
+  tick(.09); assert.ok(a.play('sfx_foe_die'));
+  assert.ok(a.play('sfx_boss_die'));
+  a.setMuted(true);
+  assert.equal(a.play('sfx_hero_hurt', {voice:'weiyan'}), false);
+});
+
+test('開始遊戲首觸等待預載，僅播放一次，靜音與過遲的解碼都不補播', async () => {
+  for (const mode of ['cold','late','mute']) {
+    const { a, tick } = mk(catalog);
+    a.unlock();
+    const pending = a.playStart();
+    if (mode === 'late') tick(.8);
+    if (mode === 'mute') a.setMuted(true);
+    assert.equal(await pending, mode === 'cold');
+    assert.deepEqual(a.sfxLog ?? [],mode === 'cold' ? ['sfx_ui_start'] : []);
   }
 });

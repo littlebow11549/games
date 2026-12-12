@@ -267,7 +267,7 @@ export class Foe {
     if (ks && o.dir && !this.def.isProp && this.state !== 'dash') { const d = normalize(o.dir.x, o.dir.z); this.kv.x += d.x * ks * 2.2; this.kv.z += d.z * ks * 2.2; }
     if (o.stun && !this.def.isBoss && !this.def.isProp && this.def.tier !== 'elite') { this.stun = Math.max(this.stun, o.stun); if (this.state === 'windup' && this.def.tier !== 'heavy') this.cancel(); }
     if (o.burn) this.burn = { dps: o.burn.dps, t: o.burn.sec, acc: 0 };
-    if (!o.contact && !o.quiet && !this.def.isBoss) g.audio?.play('sfx_foe_hit');
+    if (this.hp > 0 && !o.contact && !o.quiet && !this.def.isBoss) g.audio?.play('sfx_foe_hit');
     if (this.hp <= 0) { if (this.def.awaken) this.goDown(); else this.die(); }
   }
 
@@ -285,7 +285,10 @@ export class Foe {
     if (this.dead) return;
     this.dead = true;
     const g = this.g;
-    if (this.def.isBoss) g.audio?.play('sfx_boss_die'); else if (this.id === 'prop_nestcore') g.audio?.play('sfx_nestcore_break'); else g.audio?.play('sfx_foe_die');
+    if (this.def.isBoss) {
+      if (!this.down) g.audio?.play('sfx_boss_die');
+    } else if (this.id === 'prop_nestcore') g.audio?.play('sfx_nestcore_break');
+    else if (!this.def.isProp) g.audio?.play('sfx_foe_die', { pitch:this.def.tier === 'elite' ? -3 : 0 });
     if (!selfBurst && this.state === 'windup' && this.def.deathAttack) {
       const a = this.def.deathAttack;
       if (hitShape(a.telegraph, this, this.face, this.hero, this.hero.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(this.hero.x - this.x, this.hero.z - this.z), name: a.nameZh });

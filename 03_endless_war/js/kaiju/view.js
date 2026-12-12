@@ -188,14 +188,14 @@ const CSS = `
 #kj .k-support-wide{--support-accent:#7cffe3;position:absolute;inset:25% 2% 22%;z-index:20;overflow:hidden;isolation:isolate;
   background:linear-gradient(115deg,#08131c, #18323a 55%,#090e1c);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
   border-block:2px solid var(--support-accent);box-shadow:inset 0 0 38px #000;pointer-events:none;
-  animation:kjSupport .85s cubic-bezier(.16,.75,.2,1) both}
+  will-change:transform,opacity}
 #kj .k-support-wide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 20px,#b9ffff17 21px 22px,transparent 24px 58px),linear-gradient(110deg,transparent 46%,var(--support-accent) 46.2%,transparent 47.1%);opacity:.58}
 #kj .k-support-wide img{position:absolute;height:147%;width:46%;object-fit:contain;object-position:center top;top:0;filter:drop-shadow(0 0 13px #05070c)}
 #kj .k-support-wide .hero-art{left:1%;z-index:1}#kj .k-support-wide .support-spirit{display:block;right:0;top:0;height:100%;width:55%;object-fit:cover;object-position:67% 42%;opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 44%)}
 #kj .k-support-wide .support-label{position:absolute;left:25%;width:50%;bottom:11%;z-index:2;text-align:center;text-shadow:0 2px 2px #000,0 0 9px #000,0 0 16px #000}
 #kj .k-support-wide b{display:block;color:var(--support-accent);font:900 clamp(21px,9vh,54px)/1 system-ui;transform:skewX(-9deg);letter-spacing:.14em}
 #kj .k-support-wide small{display:block;margin-top:7px;font-size:clamp(12px,4vh,19px);color:#fff0d3}
-#kj.rm .k-support-wide{animation:none}@keyframes kjSupport{0%{opacity:0;transform:translateX(-14%)}18%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateX(4%)}}
+
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
 #kj .card .txt{font-size:30px;text-align:center;padding:0 16px}
@@ -317,20 +317,50 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     bolt.querySelector('.kj-bolt-sparks').setAttribute('d',`M${x-22} ${y-13}l-12-9m${36} 1l7-13m20 27l15-8m-40 34l-7 11m42-26l11 9`);
   };
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
+  // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in
+  // time can incur another fetch/decode even after a preload on mobile.
+  const supportArt = new Map();
+  const loadArt = async (className, ...paths) => {
+    for (const path of paths) {
+      const img = new Image();
+      img.className = className;
+      img.alt = '';
+      img.src = `assets/runtime/${path}.webp?v=${globalThis.EW?.VERSION ?? ''}`;
+      try { await img.decode(); return img; } catch { /* try the next size */ }
+    }
+    return null;
+  };
+  v.prepareSupport = hero => {
+    if (supportArt.has(hero)) return supportArt.get(hero).ready;
+    const pair = {};
+    const portraits = [`portraits/avatar_${hero}`];
+    if (hero !== 'shipo') portraits.unshift(`portraits/portrait_${hero}_neutral`);
+    pair.ready = Promise.all([
+      loadArt('hero-art', ...portraits).then(img => { pair.hero = img; }),
+      loadArt('support-spirit', `ui/ult-gallery/spirit_${hero}`).then(img => { pair.spirit = img; }),
+    ]);
+    supportArt.set(hero, pair);
+    return pair.ready;
+  };
   v.supportBanner = (hero, name) => {
-    const panel=document.createElement('div'), heroArt=new Image(), spirit=new Image(), label=document.createElement('div');
+    const panel = document.createElement('div'), label = document.createElement('div');
     panel.className='k-support-wide'; panel.setAttribute('aria-live','polite');
     panel.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
-    heroArt.alt=spirit.alt=''; heroArt.className='hero-art'; spirit.className='support-spirit'; label.className='support-label';
-    const ver=globalThis.EW?.VERSION??'';
-    const avatar=`assets/runtime/portraits/avatar_${hero}.webp?v=${ver}`;
-    heroArt.addEventListener('error',()=>{ if(heroArt.src!==new URL(avatar,location.href).href)heroArt.src=avatar; },{once:true});
-    heroArt.src=hero==='shipo'?avatar:`assets/runtime/portraits/portrait_${hero}_neutral.webp?v=${ver}`;
-    spirit.src=`assets/runtime/ui/ult-gallery/spirit_${hero}.webp?v=${ver}`;
+    label.className='support-label';
+    const pair = supportArt.get(hero);
+    // On a stalled connection the roster icon may be the only art available.
+    const avatar = !pair.hero && v.sup.querySelector(`img[src*="/avatar_${hero}.webp"]`);
+    if (pair.hero) panel.append(pair.hero);
+    else if (avatar?.naturalWidth) {
+      avatar.className = 'hero-art';
+      panel.append(avatar);
+    }
+    if (pair.spirit) panel.append(pair.spirit);
+    if (!pair.hero || !pair.spirit) supportArt.delete(hero); // retry next round
     const head=document.createElement('b'), text=document.createElement('small');
     head.textContent=t('dev.kaiju.support'); text.textContent=name;
-    label.append(head,text); panel.append(heroArt,spirit,label); el.append(panel);
-    return ()=>panel.remove();
+    label.append(head,text); panel.append(label); el.append(panel);
+    return panel;
   };
   // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.
   v.impact = (who, kind, reduce) => {

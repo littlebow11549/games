@@ -63,7 +63,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext1"
+     "key": "story.cg21.ext1",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "shenting",
@@ -77,11 +78,13 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext4"
+     "key": "story.cg21.ext4",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext5"
+     "key": "story.cg21.ext5",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "weiyan",
@@ -90,11 +93,13 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext7"
+     "key": "story.cg21.ext7",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext8"
+     "key": "story.cg21.ext8",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "yueli",
@@ -103,11 +108,13 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext10"
+     "key": "story.cg21.ext10",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext11"
+     "key": "story.cg21.ext11",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "weiyan",
@@ -116,7 +123,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext13"
+     "key": "story.cg21.ext13",
+     "portrait": "portrait_sijing_mirror"
     },
     {
      "speaker": "shenting",
@@ -125,7 +133,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext15"
+     "key": "story.cg21.ext15",
+     "portrait": "portrait_sijing_mirror"
     }
    ]
   },
@@ -204,7 +213,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg22.b16"
+     "key": "story.cg22.b16",
+     "portrait": "portrait_sijing_true"
     },
     {
      "speaker": "weiyan",
@@ -227,7 +237,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg23.ext2"
+     "key": "story.cg23.ext2",
+     "portrait": "portrait_sijing_true"
     },
     {
      "speaker": "weiyan",

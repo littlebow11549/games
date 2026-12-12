@@ -24,11 +24,16 @@ test('all six opponents get first and second exchange in each supported language
  }
 });
 
-test('orb hit uses the approved shared hit and film sounds have dedicated resources',()=>{
+test('orb hit uses a dedicated crystal sound and film sounds have dedicated resources',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../../data/audio-catalog.json',import.meta.url),'utf8'));
  const hit=catalog.sfx.find(e=>e.id==='sfx_foe_hit');
  assert(readFileSync(new URL('../../'+hit.runtime,import.meta.url)).length>1000);
- assert(!catalog.duelSfx.some(e=>e.id==='sfx_kaiju_orb_shatter'));
+ const orb=catalog.duelSfx.find(e=>e.id==='sfx_kaiju_orb_shatter');
+ assert.equal(orb.runtimeVariants.length,3);
+ for(const file of orb.runtimeVariants){
+  assert(!hit.runtimeVariants.includes(file));
+  assert(readFileSync(new URL('../../'+file,import.meta.url)).length>1000);
+ }
  for(const key of ['sfx_duel_first_encounter','sfx_duel_bifang_big','sfx_duel_bifang_small','sfx_duel_zhuyan_big','sfx_duel_zhuyan_small']){
   const e=catalog.duelSfx.find(x=>x.id===key);
   assert(e?.duelOnly);assert(readFileSync(new URL('../../'+e.runtime,import.meta.url)).length>1000);

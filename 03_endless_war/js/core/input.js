@@ -21,6 +21,19 @@ export function systemKey(e) {
     e.target?.closest?.('input,textarea,select,[contenteditable=true]');
 }
 
+// Mobile WebKit can ignore viewport zoom limits. Cancel browser gestures only:
+// pointer streams still drive both thumbs, and touchend still activates UI buttons.
+export function lockTouchZoom(doc) {
+  const capture = { capture:true, passive:false };
+  const cancel = e => { if (e.cancelable) e.preventDefault(); };
+  for (const name of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) {
+    doc.addEventListener(name, cancel, capture);
+  }
+  doc.addEventListener('touchmove', e => {
+    if (e.touches.length > 1) cancel(e);
+  }, capture);
+}
+
 export class Input {
   constructor(root, joyZone, base, knob) {
     this.down = new Set(); this.edge = new Map(); this.dirs = new Set(); this.joy = { x: 0, y: 0 }; this.enabled = true;

@@ -93,3 +93,21 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
   assert.equal(art.duel1[2], 'cg03_hat');
   assert.equal(art.lantern[2], 'cg18_touch');
 });
+
+test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', async () => {
+  const { loadStory, loadExtraChapter, storyLines } = await import(new URL('js/ui/story.js', root));
+  const read = async path => JSON.parse(fs.readFileSync(new URL(path, root), 'utf8'));
+  await loadStory(read);
+  const dean = storyLines(['cg02'])[0];
+  assert.equal(dean.speaker, 'sijing');
+  assert.equal(dean.portrait, undefined);
+  await loadExtraChapter(read);
+  const reveal = storyLines(['cg21']).filter(l => l.speaker === 'sijing');
+  assert.equal(reveal[0].portrait, undefined);
+  assert.ok(reveal.slice(1).every(l => l.portrait === 'portrait_sijing_mirror'));
+  const final = storyLines(['cg22','cg23']).filter(l => l.speaker === 'sijing');
+  assert.deepEqual(final.map(l => l.portrait), ['portrait_sijing_true','portrait_sijing_true']);
+  for (const form of ['dean','mirror','true']) {
+    assert.ok(fs.existsSync(new URL('assets/runtime/portraits/portrait_sijing_' + form + '.webp', root)));
+  }
+});

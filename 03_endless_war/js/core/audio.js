@@ -58,10 +58,19 @@ export class GameAudio {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
     this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? [])].map((s) => [s.id, s]));
+    // Decode each speaker independently so a missing take cannot shift the next voice into its place.
+    for (const s of this.catalog.sfx) {
+      for (const [voice, indices] of Object.entries(s.voiceSets ?? {})) {
+        const id = s.id + ':' + voice;
+        const runtimeVariants = indices.map(i => s.runtimeVariants[i]);
+        this.sfx.set(id, { ...s, id, runtime:runtimeVariants[0], runtimeVariants });
+      }
+    }
     this.musicDefs = new Map(this.catalog.music.map((m) => [m.id, m]));
     this.refs = new Map();
     for (const s of this.catalog.sfx) for (const r of s.refs ?? []) { if (!this.refs.has(r)) this.refs.set(r, []); this.refs.get(r).push({ id: s.id, windup: WINDUP.test(`${s.hook} ${s.event}`) }); }
     this.limiter = new VoiceLimiter(16);
+    this.lastCue = new Map();
     this.ctx = null; this.unlocked = false; this.hidden = false;
     this.buffers = new Map(); this.missing = new Set(); this.loading = new Map();
     this.wantMusic = null; this.curMusic = null; this.wantAmbient = []; this.amb = new Map();
@@ -86,6 +95,7 @@ export class GameAudio {
     this.ctx.addEventListener?.('statechange', () => this.notifyPlayback());
     this.initDecks();
     this.preloadBoot();
+    if (this.stageRequested) this.preloadStage();
     this.applyMusic(); this.applyAmbient();
   }
   bindUnlock(target = globalThis, ignore = () => false) {
@@ -126,7 +136,7 @@ export class GameAudio {
   }
   bindVisibility(doc = globalThis.document) { this.hidden = !!doc?.hidden; doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
   setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && !this.unlocked) this.tryAutoplay(); if (!h && this.canSound) this.applyMusic(); this.notifyPlayback(); }
-  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); this.applyMusic(); } this.notifyPlayback(); }
+  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); if (this.stageRequested) this.preloadStage(); this.applyMusic(); } this.notifyPlayback(); }
   /** 音樂／音效音量（0～1）：寫入設定並立即套到對應 bus；存檔由呼叫端 flush。 */
   setMusicEnabled(enabled) {
     if (enabled === this.musicEnabled) return;
@@ -204,7 +214,11 @@ export class GameAudio {
   preload(ids) { for (const id of ids) { const e = this.sfx.get(id); if (this.ctx && e && this.canSound) this.ensure(e); } }
   /** 首屏（第一次觸控解鎖後）只載入介面音效；戰鬥音效由 preloadStage 在進關時載入。 */
   preloadBoot() { this.preload(this.catalog.sfx.filter((s) => s.category === '\u4ecb\u9762').map((s) => s.id)); }
-  preloadStage() { this.preload(this.catalog.sfx.filter((s) => s.category !== '\u4ecb\u9762' && !s.loop).map((s) => s.id)); }
+  preloadStage() {
+    this.stageRequested = true;
+    const effects = this.catalog.sfx.filter(s => s.category !== '\u4ecb\u9762' && !s.loop);
+    this.preload(effects.flatMap(s => s.voiceSets ? Object.keys(s.voiceSets).map(v => s.id + ':' + v) : [s.id]));
+  }
 
   /** A silent video shares the same Web Audio session as the battle score. */
   bindFilmSound(video, id) {
@@ -240,6 +254,17 @@ export class GameAudio {
   }
 
   // ---------- 音效 ----------
+  // The first touch may be what unlocks Web Audio. Keep video.play() inside
+  // that gesture and only defer the cue if the title sample is still decoding.
+  async playStart() {
+    const id = 'sfx_ui_start';
+    if (!this.canSound) return false;
+    if (!this.buffers.has(id)) {
+      const at = this.now();
+      if (!await this.ensure(this.sfx.get(id)) || this.now() - at > .65) return false;
+    }
+    return this.play(id);
+  }
   stopEffect(id) {
     this.limiter.voices = this.limiter.voices.filter(v => {
       if (v.id !== id) return true;
@@ -247,21 +272,28 @@ export class GameAudio {
       return false;
     });
   }
-  play(id, { pitch = 0, vol = 1 } = {}) {
+  play(id, { pitch = 0, vol = 1, voice } = {}) {
+    if (voice) id += ':' + voice;
     this.stats.requested++;
     const e = this.sfx.get(id);
     if (!e) { this.stats.unknown++; return false; }
     if (!this.canSound) { this.stats.silent++; return false; }
     const list = this.buffers.get(id);
     if (!list) { this.ensure(e); this.stats.silent++; return false; }
+    const now = this.now();
+    if (e.minGapSec && now - (this.lastCue.get(id) ?? -Infinity) < e.minGapSec) {
+      this.stats.dropped++;
+      return false;
+    }
     const buf = list[list.length > 1 ? Math.floor(this.rng() * list.length) : 0];
     const rate = 2 ** (pitch / 12);
-    const r = this.limiter.request({ id, priority: e.priority, maxVoices: e.maxVoices, dur: buf.duration / rate }, this.now());
+    const r = this.limiter.request({ id, priority: e.priority, maxVoices: e.maxVoices, dur: buf.duration / rate }, now);
     for (const s of r.stolen) s.stop?.();
     if (!r.ok) { this.stats.dropped++; return false; }
     const src = this.ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
     const g = this.ctx.createGain(); g.gain.value = vol; // 母檔已依分層響度製作，不再二次增益
     src.connect(g); g.connect(this.sfxBus); src.start();
+    if (e.minGapSec) this.lastCue.set(id, now);
     r.voice.stop = () => { try { src.stop(); } catch { /* 已結束 */ } };
     this.stats.played++; (this.sfxLog ??= []).push(id); if (this.sfxLog.length > 200) this.sfxLog.shift();
     return true;
@@ -275,7 +307,7 @@ export class GameAudio {
   }
   playOno(onoId) {
     const a = this.catalog.onomatopoeiaAccent ?? {};
-    return this.play(a.sfx ?? 'sfx_pres_ono_accent', { pitch: a.pitchSemitones?.[onoId] ?? 0 });
+    return this.play(a.sfx ?? 'sfx_pres_ono_accent', { pitch: a.pitchSemitones?.[onoId] ?? 0, vol: .45 });
   }
 
   // ---------- 音樂與環境循環 ----------

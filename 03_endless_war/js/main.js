@@ -1,6 +1,6 @@
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, browserFetchJson, STAGES } from './core/data.js';
-import { Input, keyCodeOf, systemKey } from './core/input.js';
+import { Input, keyCodeOf, systemKey, lockTouchZoom } from './core/input.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { prepareStageArt } from './world/stage11-art.js';
@@ -38,7 +38,9 @@ const review = {
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
+  if (navigator.maxTouchPoints > 0) lockTouchZoom(document);
   const version = globalThis.EW.VERSION;
+  for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;
   const fetchJson = browserFetchJson(version);
   // Quick Pass borrows preferences only. Its progress and settings never reach campaign storage.
   const createSave = () => new Save(flags.dev || flags.quickPass, flags.quickPass ? null : undefined);
@@ -283,7 +285,10 @@ async function boot() {
     playOpening();
     $('#op-skip').focus({ preventScroll: true });
   };
-  $('#title-start').addEventListener('click', () => startOpening(false));
+  $('#title-start').addEventListener('click', () => {
+    void audio.playStart();
+    startOpening(false);
+  });
   replayButton.addEventListener('click', () => startOpening(true));
   video.addEventListener('ended', finishOpening);
   video.addEventListener('error', finishOpening);
@@ -308,7 +313,7 @@ async function boot() {
   $('#overlay').addEventListener('change', (event) => {
     if (!title.hidden && event.target.matches('[data-set="reduceMotion"]')) syncTitleFire();
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('#title button, #worldmap button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#title button:not(#title-start), #worldmap button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
   const cutSkip = $('#cutin .cut-skip');
   cutSkip.addEventListener('click', () => game.pres.skipCutIn());

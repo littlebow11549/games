@@ -165,19 +165,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     actions.append(watch, fight);
     const home = element(doc, 'button', t('map.title'), 'ew-quick-trigger');
     home.addEventListener('click', () => { panel.open = false; game.review.toMap(); });
-    const all = element(doc, 'button', t('quick.showcase'), 'ew-quick-trigger ew-all-ults');
-    all.addEventListener('click', () => {
-      if (!canPreview()) return;
-      panel.open = false;
-      void game.review.showcase();
-    });
-    const spirits = element(doc, 'button', t('quick.spirits'), 'ew-quick-trigger ew-all-ults');
-    spirits.addEventListener('click', () => {
-      if (!canPreview()) return;
-      panel.open = false;
-      void game.review.showcase(true);
-    });
-    body.append(home, all, spirits);
+    body.append(home);
   }
   const previews = element(doc, 'div', '', 'ew-quick-actions ew-quick-previews');
   previews.append(heroPicker, preview);

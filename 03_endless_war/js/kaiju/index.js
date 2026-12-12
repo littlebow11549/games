@@ -3,6 +3,7 @@ import { t } from '../core/i18n.js';
 import { playStory } from '../ui/story.js';
 import { cityIntro, firstEncounterIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
+import { encounterSupports } from './rules.js';
 import { KaijuBattle } from './stage.js';
 
 let current = null;
@@ -21,6 +22,7 @@ async function launchKaiju(game, n, opts) {
   const response = await fetch(`data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`);
   if (!response.ok) throw new Error('Kaiju data unavailable');
   const data = await response.json();
+  data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
   const form = n === 6 && game.evaluating ? opts.form : null;
   if (form === 'mirror') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:'bgm_s-reveal', hp:40, cpuHit:0.45 });

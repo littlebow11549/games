@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const { KaijuBattle } = await import('../../js/kaiju/stage.js');
-const { createMatch, planClash, resolveClash, endRound, chooseAction, resolveAttack } = await import('../../js/kaiju/rules.js');
+const { createMatch, planClash, resolveClash, endRound, chooseAction, resolveAttack, encounterSupports, useSupport } = await import('../../js/kaiju/rules.js');
 const data = JSON.parse(readFileSync(new URL('../../data/combat/kaiju.json', import.meta.url)));
 
 function element() {
@@ -27,7 +27,7 @@ test('Confirmed hits burst individually. Misses, decoys, expired and duplicate t
   mock('document',{ createElement:element });
   mock('matchMedia',()=>({matches:false}));
   mock('navigator',{vibrate:()=>buzz++});
-  const b=new KaijuBattle({data,audio:{play:id=>{ assert.equal(id,'sfx_foe_hit'); sound++; }}});
+  const b=new KaijuBattle({data,audio:{play:id=>{ assert.equal(id,'sfx_kaiju_orb_shatter'); sound++; }}});
   const field=element();
   b.v={field,world:{animate:()=>shake++},el:{querySelector:()=>null}};
   b.m={};b.clock=5;
@@ -56,9 +56,25 @@ test('Support closes on selection, calls the matching spirit once and stays used
   b.support('delay');assert.equal(b.m.supportUsed,false);
   b.keyAction('Space');b.keyAction('Digit4');
   assert.equal(b.m.mods.extraMs,1000);
-  const calls=[];b.v.supportBanner=(hero,line)=>{calls.push([hero,line]);return ()=>calls.push('removed');};
-  b.wait=async()=>{};
-  await b.cut(b.pendingCut);assert.deepEqual(calls.map(x=>Array.isArray(x)?x[0]:x),['hailan','removed']);
+  b.alive = true;
+  const calls = [];
+  b.v.el = element();
+  b.v.say = () => {};
+  let decode;
+  b.v.prepareSupport = () => new Promise(resolve => { decode = resolve; });
+  b.v.supportBanner = (hero,line) => { calls.push([hero,line]); return {style:{}, remove:()=>calls.push('removed')}; };
+  const pending = b.cut(b.pendingCut);
+  const tick = async ms => {
+    b.clock += ms;
+    b.timers = b.timers.filter(timer => { if (timer.at>b.clock) return true; timer.res(); return false; });
+    await new Promise(resolve=>setImmediate(resolve));
+  };
+  await tick(2500);
+  assert.deepEqual(calls,[]);
+  decode(); await tick(0); await tick(16);
+  await tick(1400); assert.equal(calls.length,1);
+  await tick(250); await pending;
+  assert.deepEqual(calls.map(x=>Array.isArray(x)?x[0]:x),['hailan','removed']);
   assert.equal(b.v.sup.classList.contains('on'),false);
   planClash(b.m);resolveClash(b.m,[],{cHits:[],fakeHits:0});
   if(b.m.phase==='choose'){chooseAction(b.m,'wait');resolveAttack(b.m,'none');}
@@ -84,4 +100,27 @@ test('Same board: first claimant breaks an orb; CPU never scores twice or takes 
   assert.equal(late.cpu,true); assert.notEqual(late.hit,true);
   assert.notEqual(fake.cpu,true); assert.notEqual(expired.cpu,true);
   assert.equal(b.v.field.children.length,2);
+});
+
+test('六場支援遵循當下劇情，受傷與離隊者不可點選或用快捷鍵叫出', () => {
+  const { stages } = JSON.parse(readFileSync(new URL('../../data/combat/progression.json', import.meta.url)));
+  const rosters = [
+    ['baizhi','shenting'], ['baizhi','shenting','yueli'], ['yueli','hailan'],
+    ['baizhi','yueli','hailan','shipo'], ['baizhi','shenting','yueli','hailan','shipo'],
+    ['baizhi','shenting','yueli','hailan','shipo'],
+  ];
+  for (const [i, expected] of rosters.entries()) {
+    const d = structuredClone(data);
+    d.shared.support = encounterSupports(d.shared.support, stages, i + 1);
+    assert.deepEqual(Object.values(d.shared.support).map(s => s.id), expected);
+    const b = new KaijuBattle({data:d, root:null, kaijuIndex:i});
+    b.m = createMatch({data:d,kaijuIndex:i});
+    for (const k of Object.keys(data.shared.support)) if (!d.shared.support[k]) assert.equal(useSupport(b.m,k),false);
+    b.v={sup:element(),supBtn:element(),hint:element(),el:{dataset:{}}};
+    b.ui='ready';b.refresh=()=>{}; b.keyAction('Space');
+    b.keyAction('Digit'+(expected.length+1));
+    assert.equal(b.m.supportUsed,false);
+    b.keyAction('Digit1');
+    assert.equal(b.pendingCut,'kcut_support_'+expected[0]);
+  }
 });

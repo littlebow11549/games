@@ -2,6 +2,13 @@
 // 回合：clash（對拼）→ choose（出招選擇）→ defend（防禦反應）→ resolve（結算）→ 下一回合 clash 或 over。
 // 呈現層負責計時與輸入，只把結果餵進這裡；模擬器用 simulateClash／policy 直接跑。
 
+// Direct review, retry and story entry all use the roster at this encounter.
+export function encounterSupports(support, stages, number) {
+  const stage = stages.find(s => s.boss === 'beast' + String(number).padStart(2, '0'));
+  const roster = stage?.bossRoster ?? stage?.roster ?? [];
+  return Object.fromEntries(Object.entries(support).filter(([, hero]) => roster.includes(hero.id)));
+}
+
 /** mulberry32：同一種子產生同一串亂數。 */
 export function makeRng(seed = 1) {
   let a = seed >>> 0;
@@ -227,7 +234,7 @@ export function endRound(m) {
 
 /** 每場一次的支援（回合開始、phase=clash 時）。kind: heal|interrupt|shield|delay|ironwall */
 export function useSupport(m, kind) {
-  need(m, 'clash'); if (m.supportUsed || m.clash) return false;
+  need(m, 'clash'); if (m.supportUsed || m.clash || !Object.hasOwn(m.sh.support, kind)) return false;
   const sp = m.sh.support; m.supportUsed = true;
   if (kind === 'heal') m.p.hp = Math.min(m.p.maxHp, m.p.hp + sp.heal.amount);
   else if (kind === 'interrupt') m.mods.cpuScorePenalty = sp.interrupt.cpuScore;

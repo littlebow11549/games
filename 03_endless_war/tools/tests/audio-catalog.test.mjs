@@ -71,7 +71,7 @@ test('音效：已交付者檔案存在、變體齊全、量測合格；其餘�
       assert.ok(s.measured.onsetMs <= 30, `${s.id} 起音`);
     } else { assert.equal(s.status, '等待外部交付', s.id); assert.ok(!fs.existsSync(path.join(ROOT, s.runtime)), s.id); }
   }
-  assert.equal(n, 36);
+  assert.equal(n, 38);
 });
 
 test('與 AR-048 需求單一致：每個 ID、LUFS、變體數都對得上', () => {

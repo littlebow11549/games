@@ -122,8 +122,8 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     p.setAttribute('aria-atomic', 'true');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
-    const portraitSource = (line) => line?.speaker === 'sijing' ? 'portrait_sijing_story'
-      : line?.portrait || (AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    const portraitSource = (line) => line?.portrait || (line?.speaker === 'sijing' ? 'portrait_sijing_dean'
+      : AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
     const portraitFor = (source) => {
       if (!portraitCache.has(source)) {
         const node = new Image();
@@ -179,13 +179,12 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         if (source !== visibleSource) {
           bust?.remove(); bust = null; visibleSource = null;
           // 立繪未解碼時先留原 CG，避免套上失焦背景卻沒有正確角色。
-          el.classList.remove('st-speaking', 'st-dean');
+          el.classList.remove('st-speaking');
           const lineIndex = i;
           if (source) portraitFor(source).then((node) => {
             if (!node || done || i !== lineIndex) return;
             img.after(node); bust = node; visibleSource = source;
             el.classList.add('st-speaking');
-            el.classList.toggle('st-dean', l.speaker === 'sijing');
           });
         }
         const upcoming = portraitSource(lines[i + 1]);

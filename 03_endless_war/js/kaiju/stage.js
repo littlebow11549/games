@@ -9,7 +9,6 @@ import { attachKaijuCity } from './city.js';
 import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
 
 // Only the final battle may reference the late-story form.
 export function cutHero(id, slug, support) {
@@ -19,6 +18,7 @@ export function cutHero(id, slug, support) {
 
 export class KaijuBattle {
   constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
+    this.supports = Object.keys(data.shared.support);
     this.data = data; this.rotateArt = rotateArt; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
     this.clock = 0; this.timers = []; this.ui = 'idle'; this.tickers = new Set(); this.alive = false; this.log = [];
   }
@@ -26,6 +26,7 @@ export class KaijuBattle {
   // ---------- 生命週期 ----------
   start() {
     this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug);
+    for (const { id } of Object.values(this.data.shared.support)) this.v.prepareSupport(id);
     this.v.el.classList.toggle('kj-review', !!this.evaluating);
     this.foe = this.evaluating && this.kaijuIndex < 5 ? t('duel.' + this.k.slug) : this.k.nameZh;
     if (this.form || this.k.slug === 'dijiang') this.v.el.dataset.form = this.form || 'true';
@@ -43,7 +44,7 @@ export class KaijuBattle {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
     }
-    this.audio?.preload?.(['sfx_foe_hit', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_kaiju_orb_shatter', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -149,7 +150,7 @@ export class KaijuBattle {
     }
     if (this.ui === 'ready' && this.v.sup.classList.contains('on')) {
       if (k === 'Escape') { this.toggleSupport(); return true; }
-      const kind = SUPPORTS[Number(k.replace('Digit', '')) - 1];
+      const kind = this.supports[Number(k.replace('Digit', '')) - 1];
       if (kind) { this.support(kind); return true; }
     }
     if (DIRS[k]) { this.swipe(DIRS[k]); return true; }
@@ -161,11 +162,11 @@ export class KaijuBattle {
   }
   swipe(dir) { if (!this.userPaused && this.ui === 'defend' && this.input?.dir) this.input.dir(dir); }
   toggleSupport() {
-    if (this.userPaused || this.ui !== 'ready' || this.m.supportUsed) return;
+    if (this.userPaused || this.ui !== 'ready' || this.m.supportUsed || !this.supports.length) return;
     const open = this.v.sup.classList.toggle('on');
     this.v.supBtn.setAttribute('aria-expanded', String(open));
     this.v.supBtn.textContent = t(open ? 'btn.cancel' : 'dev.kaiju.support');
-    this.cue(open ? 'assist' : this.evaluating ? 'ready' : 'readyOnce', open ? '1–5' : 'Space');
+    this.cue(open ? 'assist' : this.evaluating ? 'ready' : 'readyOnce', open ? '1–' + this.supports.length : 'Space');
   }
 
   // ---------- 主流程 ----------
@@ -230,7 +231,7 @@ export class KaijuBattle {
       v.rd.textContent = m.divine ? t('mirror.spark',{ n:0 }) : t('dev.kaiju.round', { n: m.round + 1 });
       m.supportUsed = false;
     }
-    for (const [i, kind] of SUPPORTS.entries()) {
+    for (const [i, kind] of this.supports.entries()) {
       const b = document.createElement('button');
       {
         const icon = new Image(); icon.alt = '';
@@ -242,9 +243,9 @@ export class KaijuBattle {
       b.append(t(nameKey));
       b.addEventListener('click', () => this.support(kind)); v.sup.appendChild(b);
     }
-    v.supBtn.disabled = m.supportUsed; v.sc.textContent = '';
+    v.supBtn.disabled = m.supportUsed || !this.supports.length; v.sc.textContent = '';
     this.showBattleTalk();
-    if (!m.supportUsed) {
+    if (!v.supBtn.disabled) {
       v.supBtn.textContent = t('dev.kaiju.support');
       v.supBtn.setAttribute('aria-expanded', 'false');
       this.cue(this.evaluating ? 'ready' : 'readyOnce','Space');
@@ -259,6 +260,7 @@ export class KaijuBattle {
     this.cue(''); v.sup.classList.remove('on'); v.say('');
     v.supBtn.disabled = true; this.ui = 'transition';
     if (this.pendingCut) { await this.cut(this.pendingCut); this.pendingCut = null; }
+    if (!this.alive) return;
     const clash = planClash(m); const r = await this.clashPhase(clash);
     this.cue('');
     if (this.evaluating) {
@@ -319,9 +321,30 @@ export class KaijuBattle {
     const hero = cutHero(id, this.form === 'mirror' ? 'mirror' : this.k.slug, this.data.shared.support);
     if (hero && id.startsWith('kcut_support_')) {
       const key = Object.keys(this.data.shared.support).find(k => this.data.shared.support[k].id === hero);
-      const remove = this.v.supportBanner(hero, t(`dev.kaiju.sup_${key}`));
+      const v = this.v;
+      // Both the load deadline and the animation follow the battle clock. A
+      // rotated phone, hidden tab or pause screen cannot consume the cut-in.
+      let loading = true;
+      this.wait(250).then(() => { if (loading && this.alive) v.say(t('boot.loading')); });
+      await Promise.race([v.prepareSupport(hero), this.wait(6000)]);
+      loading = false;
+      if (!this.alive || v !== this.v) return;
+      await this.wait(0); // first active landscape frame
+      v.say('');
+      const panel = v.supportBanner(hero, t(`dev.kaiju.sup_${key}`));
+      const still = this.reduce || v.el.classList.contains('still');
+      const duration = still ? 1200 : 1650;
+      const start = this.clock;
+      const animate = now => {
+        const enter = Math.max(0, 1 - (now - start) / 185);
+        const exit = Math.max(0, (now - start - duration + 185) / 185);
+        panel.style.opacity = 1 - enter - exit;
+        panel.style.transform = `translateX(${-14 * enter ** 3 + 5 * exit ** 2}%)`;
+      };
+      if (!still) { animate(start); this.tickers.add(animate); }
       this.audio?.play('sfx_pres_cutin_in');
-      try { await this.wait(this.reduce ? 480 : 850); } finally { remove(); }
+      try { await this.wait(duration); }
+      finally { this.tickers.delete(animate); panel.remove(); }
       return;
     }
     if (hero && this.playHero) {
@@ -428,7 +451,6 @@ export class KaijuBattle {
     en.el.remove();
     this.timers.push({ at:this.clock+(still?135:490),res:() => pieces.remove() });
     this.fx(this.v.fc,'cpuhit',160);
-    this.audio?.play('sfx_foe_hit',{vol:.48});
   }
   quake(ents) {
     if (this.reduce) return;
@@ -460,7 +482,7 @@ export class KaijuBattle {
     }
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_foe_hit');
+      this.audio?.play('sfx_kaiju_orb_shatter');
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */

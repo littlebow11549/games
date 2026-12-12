@@ -203,3 +203,14 @@ c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方�
 - 評測地圖「鏡淵」與劇情連播從 cg20 進 6-1 迷宮，再經 cg21 進巨靈戰。指定巨靈戰的捷徑仍可單獨驗收。沿用 12 室資料，書房可返第一面鏡，通過鏡門、鐘樓清敵、兩短一長（F、F、J）與休息處後擊破封鏡古鐘。揭曉前不顯示最終首領名。
 - 新場景在 js/world/mirror-depths.js，使用既有素材與實例化幾何。08 機械、10 守衛及古鐘為程式 3D，正式綁骨模型與完整時間回溯仍待補。勿標記為全關正式美術驗收完成。
 - 驗證涵蓋 Chromium 觸控與滑鼠、評測六區開放、地圖音樂與存檔隔離、直橫畫面、三人共鳴及合力分流。6-1 用開發工具分室與加速驗證解謎、擊破後接劇情與巨靈戰。尚未實機 iPhone 或以正常速度連續通關。
+
+## 手機操作與戰鬥回饋 20261212f6
+
+- index.html、js/main.js、css/game.css 與 js/version.js 讓兩個載入畫面共讀版本，右對齊在進度條上方 7px。js/ui/impact-letter.js 補正「咻」的亻。js/ui/quick-pass.js 與 css/quick-pass.css 移除評測面板兩個大招連播入口，保留單次試播、劇情連播與既有驗收網址。
+- js/core/input.js 在觸控機攔截瀏覽器縮放手勢與多指捏合，保留指標事件及單指捲動。評測下拉選單觸控字級 16px，避免 iOS 聚焦放大。系統輔助使用放大功能不受控制。
+- js/kaiju/index.js、rules.js、stage.js 從 progression.stages 的 bossRoster 或 roster 取得當場名單。正式、評測、重試及按鍵共用。六場各有 2、3、2、4、5、5 名支援。夔戰僅月璃、海瀾，燭龍戰依 cg16 歸隊。
+- js/core/audio.js、js/combat/party.js、foes.js、data/audio-catalog.json 接入 [AR-048 新版音訊與來源](../art-requests/2026-12-11_endless-war_sfx-slice.md#20261212f6-受擊與死亡音效回修)。僅實際直接受傷播放，石破暫借沈霆降調，月璃、海瀾借白芷變調，非獨立錄音。小怪退場間隔 140ms，最多同時兩聲，首領另用專屬倒地聲。舊六個 MP3 移至 assets/_alternate/。
+- 推送前 250 項測試通過，Chromium 17 張流程巡檢無頁面錯誤，實測六場支援、三種角色受傷與群怪死亡音訊路由。模擬觸控縮放維持 1 倍，可同步搖桿與技能，設定、評測可捲動。未驗證 iPhone 實機和手機喇叭。提交後由 GitHub Pages 發布，應核對 js/version.js 與音檔。
+- 巨靈支援改為每戰依名單預載透明人像與巨靈，直接重用解碼節點。按下後 250ms 還沒好會顯示載入中，最多等 6 秒，異常時保留已載入的圖、頭像或招式文字。入畫後才播切入音，戰鬥時鐘計 1650ms，減少動態為 1200ms。原為 CSS 850ms，會在圖片讀取中消失。Chromium 遮斷九尾狐網路 1.9 秒後放行，確認 640px 人像與 623px 巨靈同行，手動暫停及轉直式期間不消耗時間，重播和離戰均正常。故意讓白芷立繪載入失敗，頭像接替成功。
+- js/main.js、js/core/audio.js 獨立處理開始遊戲的上行音，免疊一般點擊，保持按下當刻啟動 OP。冷啟動超過 650ms 不延遲補音。js/kaiju/stage.js 只在玩家點中真寶玉播新碎玉，80ms 限頻，敵方搶到只給視覺。瀏覽器從標題進 OP、再進評測巨靈戰，錄到 1 次開始、1 次支援、6 次碎玉，未觸發一般擊中。打擊及音訊來源見 AR-048 本版末段。
+- 司鏡按 sheet10_sijing_v2 與 cast14_dijiang-true_v2_textless 重繪，三張透明原圖放 assets/source/pic/cinematics，執行圖放 assets/runtime/portraits。js/ui/story.js 預設院長，data/story/review.zh-Hant.json 於 CG21 面具破裂後切換半鏡，CG22 後段和 CG23 用真身。已對照 CG02 第 1 句、CG21 第 7 句與 CG23 第 2 句。遊戲總監複審通過，待使用者驗收。

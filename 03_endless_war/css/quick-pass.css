@@ -18,20 +18,23 @@
 .ew-quick-trigger::-webkit-details-marker { display: none; }
 .ew-quick-trigger::before { content: ''; width: 7px; height: 7px; margin-inline-end: 7px; border-radius: 50%; background: #ffc66d; }
 .ew-quick-panel {
+  touch-action: pan-y; overscroll-behavior: contain;
   position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
   width: min(310px, 86vw); max-height: min(340px, 70dvh); overflow: auto;
   background: #10181cfb; color: #ebf2ed; text-align: start;
   border: 1px solid #6e8d80; border-radius: 12px; box-shadow: 0 8px 32px #000b; padding: 14px;
   font: 14px/1.4 system-ui, sans-serif;
 }
+.ew-quick-panel > button:first-child { margin-bottom: 8px; }
 .ew-quick-panel p { margin: 0 0 10px; }
 .ew-quick-panel select { width: 100%; font: inherit; min-height: 44px; color: #e9f5f0;
   background: #1b2c30; border: 1px solid #688c81; border-radius: 6px; padding-inline: 8px; }
+@media (any-pointer: coarse) { .ew-quick-panel select { font-size: 16px; } }
 .ew-quick-actions { display: flex; gap: 8px; margin-block: 10px; }
 .ew-quick-actions button { flex: 1 1 0; min-height: 44px; border: 1px solid #5f8275; border-radius: 6px;
   color: #e8f7ed; background: #203c39; font: inherit; font-weight: 700; padding-inline: 6px; cursor: pointer; }
 .ew-quick-actions button:disabled { cursor: default; opacity: .55; }
-.ew-quick-exit { display: inline-flex; align-items: center; min-height: 36px; color: #b0d2c5; }
+.ew-quick-exit { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 36px; color: #b0d2c5; }
 .ew-quick-feedback:not(:empty) { color: #ffc66d; }
 .ew-quick-feedback:empty { display: none; }
 .ew-quick-bar :focus-visible { outline: 2px solid #ffd071; outline-offset: 2px; }
@@ -55,7 +58,6 @@ body:has(#menu:not([hidden]), #title:not([hidden])) .ew-quick-bar { display: non
 .ew-reviewing .ew-quick-bar, body:has(#kj) .ew-quick-bar { visibility: hidden; }
 body:has(.ew-quick-bar) #cutin { z-index: 36; }
 .ew-reviewing :is(#worldmap, #menu, #hud, #hud button, #hud #joy-zone) { pointer-events: none; }
-.ew-quick-panel .ew-all-ults { margin-left: 6px; color: #ffe094; }
 .ew-quick-panel { max-height: min(410px, 72dvh); }
 @media (max-width: 375px) {
   body:has(#worldmap:not([hidden])) .ew-quick-trigger { padding-inline: 7px; font-size: 12px; }

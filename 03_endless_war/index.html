@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title data-i18n="title">…</title>
 <link rel="icon" type="image/png" href="assets/runtime/ui/bifang-32.png" sizes="32x32">
@@ -23,7 +23,7 @@
   <div class="boot-stage">
     <img class="boot-scene" src="assets/runtime/bg/bg_loading.webp" alt="" fetchpriority="high">
     <img class="boot-logo" alt="" fetchpriority="high">
-    <div class="boot-status"><span data-i18n="boot.loading">…</span><div class="boot-track" aria-hidden="true"><i></i></div></div>
+    <div class="boot-status"><span data-i18n="boot.loading">…</span><i class="load-version"></i><div class="boot-track" aria-hidden="true"><i></i></div></div>
   </div>
 </div>
 
@@ -140,7 +140,7 @@
 <div id="overlay" hidden>
   <div class="ov-card"><h2 id="ov-title"></h2><p id="ov-body"></p><div id="ov-extra"></div><div class="ov-actions"></div></div>
 </div>
-<div id="loading" hidden><img alt="" draggable="false"><img class="ld-logo" alt="" draggable="false"><div class="ld-panel"><div class="ld-row"><b id="ld-title"></b><span id="ld-pct">0%</span></div><div class="ld-bar" role="progressbar" aria-labelledby="ld-title" aria-valuenow="0"><i></i></div><small id="ld-status" role="status" data-i18n="load.building"></small><button id="ld-reload" type="button" data-i18n="load.reload" hidden></button></div></div>
+<div id="loading" hidden><img alt="" draggable="false"><img class="ld-logo" alt="" draggable="false"><div class="ld-panel"><div class="ld-row"><b id="ld-title"></b><span id="ld-pct">0%</span></div><i class="load-version"></i><div class="ld-bar" role="progressbar" aria-labelledby="ld-title" aria-valuenow="0"><i></i></div><small id="ld-status" role="status" data-i18n="load.building"></small><button id="ld-reload" type="button" data-i18n="load.reload" hidden></button></div></div>
 <div id="rotate" aria-hidden="true"><div class="ew-rotate-prompt" data-orientation="portrait"><span class="ew-rotate-icon" aria-hidden="true"></span><span data-i18n="rotate.hint"></span></div></div>
 </body>
 </html>

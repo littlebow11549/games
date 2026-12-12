@@ -185,7 +185,11 @@ export class Party {
     if (o) { this.iframe = Math.max(this.iframe, this.common.hurtIframe); g.addMeter(g.data.resonance.meter.gain.hurt); g.lastHit = o.name ? t('death.moveOf', { who: o.from?.name ?? t('death.enemy'), move: o.name }) : (o.from?.name ?? t('death.enemy')); g.shake(0.35); }
     else g.lastHit = t('death.dot');
     g.fx.number(h.x, 2.2, h.z, String(Math.round(dmg)), 'dmg-hurt');
-    if (o) g.audio?.play('sfx_hero_hurt');
+    if (o && dmg > 0) {
+      const voice = { yueli:'baizhi', hailan:'baizhi', shipo:'shenting' }[h.id] ?? h.id;
+      const pitch = { yueli:-1.5, hailan:1, shipo:-2 }[h.id] ?? 0;
+      g.audio?.play('sfx_hero_hurt', { voice, pitch });
+    }
     if (h.hp <= 0 && this.bf.rescue(h)) return;
     if (h.hp <= 0) { h.hp = 0; h.alive = false; g.stage?.onHeroDown(h); const nx = this.nextAlive(); if (nx >= 0) this.switchTo(nx, true); else g.stage?.onWipe(); }
   }

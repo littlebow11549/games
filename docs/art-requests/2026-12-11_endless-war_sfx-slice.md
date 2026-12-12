@@ -51,7 +51,7 @@
 同播上限與優先級由程式使用：優先級 1 最高（永不被擠掉），4 最低；同一 ID 同時播放超過上限時，丟掉最舊的那個。批次 A = 切片必要、先生；批次 B = 加分，可後補。
 
 ## 配音與擬聲字的決定
-- 擬聲字（轟、鏘、砰…）是畫面上的字，不配人聲：三語介面下人聲會與字不同步，也會和招式音效、Suno 配樂搶頻段。改用一條 `sfx_pres_ono_accent`（短促銅器點音），程式依擬聲字 ID 調音高（見 `audio-catalog.json` 的 `onomatopoeiaAccent`），讓每個字有各自的音色而不用多生成。
+- 擬聲字（轟、鏘、砰…）是畫面上的字，不配人聲：三語介面下人聲會與字不同步，也會和招式音效、Suno 配樂搶頻段。改用一條 `sfx_pres_ono_accent`（短促破風聲），程式依擬聲字 ID 調音高（見 `audio-catalog.json` 的 `onomatopoeiaAccent`），讓每個字有各自的音色而不用多生成。
 - 喊招字卡（招式名）只配 `sfx_pres_cutin_in` 進場音，不配招式名配音。配音等劇情與語言定案後另開需求單。
 - 隊員受傷、敵人與首領的吼聲都是非語言音效，不算配音。
 
@@ -63,6 +63,7 @@
 | ID | 事件／程式呼叫 | 優先級 | 同播上限 | LUFS | 長度（秒） | 循環 | 變體數 | 批次 | 正向 prompt | 額外負向 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `sfx_ui_tap` | 按鈕點選、選單移動；ui 按鈕 click/移動焦點 | 4 | 2 | -20 | 0.15 | 否 | 2 | B | short soft digital interface tick, clean glassy click, sci-fi menu button, dry, subtle | long tail, beep melody |
+| `sfx_ui_start` | 開始遊戲；title-start click | 2 | 1 | -18 | 0.7 | 否 | 1 | A | short ascending three note crystal title confirmation, airy gold shimmer, no percussion | long reverb, melody, drums |
 | `sfx_ui_confirm` | 確認、出擊、選角；ui 確認/出擊/選角 | 3 | 1 | -20 | 0.5 | 否 | 1 | A | two-note rising sci-fi confirm chime with a faint bronze bell overtone, clean, short | long reverb, melody, drums |
 | `sfx_ui_clear` | 通關結算；關卡完成事件 | 1 | 1 | -15 | 3.0 | 否 | 1 | A | short heroic victory stinger sound effect, bronze bianzhong bell strikes with a rising synth swell and a soft taiko hit, resolves cleanly in 3 seconds | full song, vocals, long melody |
 
@@ -85,9 +86,9 @@
 | `sfx_bz_healzone` | 治療區・淨化；技能 baizhi_healzone 施放 | 2 | 1 | -16 | 1.5 | 否 | 2 | A | healing zone cast: warm magical shimmer with soft chimes and a gentle purifying whoosh, comforting | voice, music, melody, harsh |
 | `sfx_bz_foxorbs` | 狐火散華；技能 baizhi_foxorbs 施放 | 2 | 2 | -16 | 1.0 | 否 | 2 | A | burst of many small fox fire orbs scattering outwards: rapid airy ignition pops and light whooshes | voice, music, big explosion |
 | `sfx_bz_ult` | 九尾天狐（大招）；大招 baizhi_ult | 1 | 1 | -14 | 2.5 | 否 | 2 | A | nine-tailed fox ultimate: mystical rising chime shimmer, ethereal swell, then a bright radiant burst of spirit fire, cinematic | music, voice, singing |
-| `sfx_hero_atk_heavy` | 第三擊重拳與一般重擊（共用）；heavy:true 的 hit；以及落地技（tagIn）著地 | 2 | 2 | -16 | 0.6 | 否 | 3 | A | heavy punch finisher impact: deep thump with a sharp crack and short rumble, punchy martial arts game | voice, music, long reverb |
+| `sfx_hero_atk_heavy` | 第三擊重拳與一般重擊（共用）；heavy:true 的 hit；以及落地技（tagIn）著地 | 2 | 2 | -16 | 0.6 | 否 | 3 | A | fast martial arts finisher, close whip crack and tearing rush of air, dry transient without a drum or sub boom | voice, music, long reverb |
 | `sfx_hero_dodge` | 閃避／焰步／雷閃／狐影（共用，程式依角色調音高）；dodge 觸發 | 2 | 2 | -18 | 0.35 | 否 | 3 | A | quick dash evade whoosh, airy short swish with a light cloth rustle, dry | voice, music, impact |
-| `sfx_hero_hurt` | 隊員受傷；隊員被擊中 | 1 | 2 | -14 | 0.4 | 否 | 3 | A | player damage feedback: sharp body hit with a short electric buzz and a dull thud, clear and readable, no voice | voice, scream, music, long tail |
+| `sfx_hero_hurt` | 隊員受傷；隊員被擊中 | 1 | 2 | -14 | 0.4 | 否 | 6 | A | brief dry voiced pain reactions, youthful bright lead, deeper teammate and clear female voice, two takes each | drum, thud, music, words, long tail |
 
 ### 隊員・沈霆
 
@@ -106,17 +107,17 @@
 | ID | 事件／程式呼叫 | 優先級 | 同播上限 | LUFS | 長度（秒） | 循環 | 變體數 | 批次 | 正向 prompt | 額外負向 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `sfx_pres_cutin_in` | 喊招字卡進場；cutIn 開始（Presentation.cutIn） | 1 | 1 | -14 | 0.7 | 否 | 2 | A | manga cut-in card slam: fast rising whoosh into a sharp paper snap and a low thud with a bronze bell hit, short and dramatic | voice, music, long tail |
-| `sfx_pres_impact_heavy` | 衝擊格重擊 accent；impact()，category heavy/crit/summon/kaijuThrow/buildingCollapse | 2 | 2 | -16 | 0.5 | 否 | 3 | A | heavy comic book impact frame accent: punchy low thud with sharp crack transient and a short sub boom, tight | voice, music, long reverb |
+| `sfx_pres_impact_heavy` | 衝擊格重擊 accent；impact()，category heavy/crit/summon/kaijuThrow/buildingCollapse | 2 | 2 | -16 | 0.5 | 否 | 3 | A | short blade-like shock of air, layered with a dry shell fracture, no percussion or bass boom | voice, music, long reverb |
 | `sfx_pres_impact_invert` | 黑白反轉格／破防／首領階段轉換；impact({invert:true})、guardBreak、bossPhase；反轉被限流略過時仍播 | 1 | 1 | -14 | 0.8 | 否 | 2 | A | black and white inversion flash: reverse suck-in then a glassy crack with metal clang and a sub drop, sharp and dramatic | voice, music, melody |
-| `sfx_pres_crit` | 暴擊；systemic.crit | 2 | 2 | -15 | 0.3 | 否 | 2 | B | bright sharp critical hit ping with a metallic snap and a tiny sparkle, very short | voice, music, long tail |
-| `sfx_pres_ono_accent` | 擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）；onomatopoeia() 顯示時 | 3 | 2 | -18 | 0.25 | 否 | 4 | B | tiny tonal accent pop, short mallet on bronze with a soft click, clean, like a manga sound word appearing | voice, speech, music, long tail |
+| `sfx_pres_crit` | 暴擊；systemic.crit | 2 | 2 | -15 | 0.3 | 否 | 2 | B | sharp split and crystalline spray of tiny fragments, no drums or ringing chime | voice, music, long tail |
+| `sfx_pres_ono_accent` | 擬聲字出現的強調音（程式依擬聲字調音高，不配人聲）；onomatopoeia() 顯示時 | 3 | 2 | -18 | 0.25 | 否 | 4 | B | short airy swish for a manga sound word, no tonal percussion or mallet | voice, speech, music, long tail |
 
 ### 敵人
 
 | ID | 事件／程式呼叫 | 優先級 | 同播上限 | LUFS | 長度（秒） | 循環 | 變體數 | 批次 | 正向 prompt | 額外負向 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `sfx_foe_hit` | 敵人受擊（共用，含 enemy03 噬群幼獸咬擊）；敵人受傷 | 3 | 4 | -18 | 0.3 | 否 | 4 | A | dull flesh and carapace impact, short wet thud with a crunchy shell crack, creature hit | voice, music, metal, long tail |
-| `sfx_foe_die` | 小怪倒下；敵人死亡 | 3 | 3 | -18 | 0.8 | 否 | 3 | A | small mutated creature death: a short shriek cut off, body bursting into shimmering energy particles, quick | music, long tail, human voice |
+| `sfx_foe_hit` | 敵人受擊（共用，含 enemy03 噬群幼獸咬擊）；敵人受傷 | 3 | 4 | -18 | 0.3 | 否 | 4 | A | short dry contact snap with granular shell fracture, no low thud or drum | voice, music, metal, long tail |
+| `sfx_foe_die` | 小怪倒下；敵人死亡 | 2 | 2 | -18 | 0.8 | 否 | 3 | A | small mutated creature death: a short shriek cut off, body bursting into shimmering energy particles, quick | music, long tail, human voice |
 | `sfx_tell_warn` | 敵人預警（攻擊前搖提示，所有 telegraph 共用）；telegraph 出現（tell.* / cue.* 前搖） | 1 | 2 | -14 | 0.35 | 否 | 1 | A | short clear danger warning blip, two sharp electronic pings, readable and urgent, not musical | melody, music, long tail, soft |
 | `sfx_foe_e01_charge` | enemy01 異化衝撞獸：衝撞；enemy01_charge 前搖 | 2 | 2 | -16 | 0.9 | 否 | 3 | A | mutated beast growl then fast charging rush, low guttural snarl into a rapid stomping dash | music, human voice, long tail |
 | `sfx_foe_e02_spit` | enemy02 腐蝕吐息獸：吐息；enemy02_spit | 2 | 2 | -16 | 0.8 | 否 | 3 | A | corrosive spit: wet gurgle then a hissing acid spray with sizzle | music, human voice, explosion |
@@ -195,3 +196,24 @@
 - 42 檔逐一查核 WAV 長度、聲道、44.1 kHz／16-bit、真峰值 ≤ −1 dBTP、指定響度 ±2 LU、非循環音起音 ≤ 10 ms 及 SHA256；3 條循環 WAV 另核對了 PCM 首尾樣本。
 - [來源與重現](../../03_endless_war/assets/source/sfx/ar048-candidate-qa/README.md) · [逐檔來源／量測](../../03_endless_war/assets/source/sfx/endless_war_ar048_sources.csv)。
 - 只提交候選原檔；未改 runtime、正式版、混音或遊戲程式。待中央／音訊部逐一驗收後採用。
+
+### 20261212f6 受擊與死亡音效回修
+
+依使用者要求將原「無人聲」限制從隊員受擊欄位移除。首發三人各兩聲，另交小怪三聲與首領兩聲。主檔為 assets/source/sfx/endless_war_〈ID〉_vNN.wav，實機為 assets/runtime/audio/sfx/〈ID〉_vNN.mp3。各檔來源均為 OpenGameArt [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，未使用付費服務。時間點單位為秒。
+
+| ID 與版本 | 來源、作者 | 擷取起點與處理 |
+| --- | --- | --- |
+| sfx_hero_hurt v04 | [qubodup](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) sls.mp3 | 1.47，衛焰 1.135 倍速 |
+| sfx_hero_hurt v05 | [EZduzziteh](https://opengameart.org/content/hurt-sound-effects) hurt_01.mp3 | 0，衛焰 1.19 倍速 |
+| sfx_hero_hurt v06、07 | [thebardofblasphemy](https://opengameart.org/content/grunts-male-death-and-pain) death pain grunts.wav | 6.91、29.84，沈霆 1.12、1.16 倍速 |
+| sfx_hero_hurt v08、09 | [Nocturnal_Vanguard／AuraVoice](https://opengameart.org/content/female-hurt-grunts-groans) female_hurt_grunts_groans_1.ogg | 3.70、2.09，白芷 1.08、1.15 倍速 |
+| sfx_foe_die v04～06 | [thebardofblasphemy](https://opengameart.org/content/grunts-male-death-and-pain) death pain grunts.wav | 27.56、8.33、31.46，三層降調、顫音、帶通濾波和合成碎光尾音 |
+| sfx_boss_die v03、04 | [thebardofblasphemy](https://opengameart.org/content/grunts-male-death-and-pain) death pain grunts.wav | 10.00、20.32，三層變速獸吼、低頻崩落、晶體泛音與延遲 |
+
+音效手工裁剪、高通、淡出與限峰，合成噪音亂數種子 61212。單聲道 PCM16 WAV 44.1 kHz、MP3 96 kbps。FFmpeg 量測交付 MP3，受擊 −14.02～−13.96 LUFS、小怪 −18.02～−17.94 LUFS、首領 −14.26～−14.01 LUFS，最高真峰 −1.81 dBTP，起音 0.5～3.2 ms。實機以事件 ID 及 voiceSets 選取，禁用舊鼓聲與電子音。54 項中 37 項已接，17 項仍列等待外部交付。
+
+### 20261212f6 開始遊戲、命中與碎玉聲
+
+- 新增開始遊戲確認音，主清單共 55 項，38 項已接，17 項待交付。另在 duelSfx 新增專用碎玉聲 v02～04。原創正弦泛音、濾波噪聲與短包絡合成，種子 100。起始確認音 −17.98 LUFS，碎玉 −21.04～−20.92 LUFS，最高真峰 −7.4 dBTP。
+- 16 個變體替換重拳、衝擊格、暴擊、擬聲字和一般受擊。沿用專案內勇氣超人的 brave_guy_sfx13～17 打擊和揮擊錄音，混合破風及碎裂瞬態，種子 22。擬聲字只用濾波氣流，混音音量 45%。MP3 最高真峰 −1.67 dBTP，最慢起音 1.6 ms。朱厭劇情戰鼓保留。
+- PCM16 WAV 單聲道 44.1 kHz 母檔放 assets/source/sfx，96 kbps MP3 放 assets/runtime/audio/sfx。每組 measured 記首檔 LUFS、全組最高真峰與最慢起音。淘汰 MP3 移到 assets/_alternate。

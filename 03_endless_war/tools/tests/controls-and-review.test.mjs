@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Input } from '../../js/core/input.js';
+import { Input, lockTouchZoom } from '../../js/core/input.js';
 import { chapter } from '../../js/ui/review.js';
 import { ULT_STYLE } from '../../js/ui/ultimate.js';
 import { heroUltArtKey } from '../../js/ui/presentation.js';
@@ -100,4 +100,14 @@ test('兩指同按與長按，移動及普攻互不釋放，失去捕捉不黏�
   send(target,'lostpointercapture',3);assert(!i.held('attack'));
   assert.equal(i.move.x,1);
   send(zone,'pointercancel',1);assert.equal(i.move.x,0);
+});
+
+test('手機只攔截縮放，保留單指捲動、雙拇指指標、點擊及放開', () => {
+  const doc = new EventTarget();
+  lockTouchZoom(doc);
+  const send = (name, n) => doc.dispatchEvent(Object.assign(new Event(name, {cancelable:true}), {touches:Array(n)}));
+  for (const name of ['gesturestart','gesturechange','gestureend','dblclick']) assert.equal(send(name,2), false);
+  assert.equal(send('touchmove',2), false);
+  assert.equal(send('touchmove',1), true);
+  for (const name of ['touchstart','touchend','pointerdown','pointermove','pointerup','click']) assert.equal(send(name,2),true);
 });
