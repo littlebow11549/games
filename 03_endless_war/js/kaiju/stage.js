@@ -30,7 +30,7 @@ export class KaijuBattle {
     this.foe = this.evaluating && this.kaijuIndex < 5 ? t('duel.' + this.k.slug) : this.k.nameZh;
     if (this.form) this.v.el.dataset.form = this.form;
     if (this.evaluating) {
-      this.stats = { hits:0, total:0, first:0, reflect:0 };
+      this.stats = { hits:0, total:0, first:0 };
       this.v.el.classList.toggle('still', this.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches);
       this.v.el.querySelectorAll('.gm').forEach(node => node.textContent = t('duel.provisional'));
       const orb = new Image();
@@ -372,7 +372,6 @@ export class KaijuBattle {
     this.fx(att, `lunge-${a.who}`, 500);
     if (this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
     else await this.cut(a.cutscene);
-    if (this.evaluating && res.reflected) this.stats.reflect++;
     if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
     else if ((this.evaluating || this.k.slug === 'zhuyan' || this.form) && (res.blockedByShield || outcome === 'block')) {
       this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');

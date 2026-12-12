@@ -2,6 +2,10 @@
 // CPU score, attacks, progression and saved rewards. Decoys never enter the denominator.
 import { t } from '../core/i18n.js';
 
+export function playerReflections(log) {
+  return log.filter(e => e.type === 'reflect' && e.by === 'p').length;
+}
+
 export function orbGrade(hits, total, partial = .7) {
   if (!total) return null;
   return hits === total ? 'S' : hits / total >= partial ? 'A' : hits * 2 >= total ? 'B' : 'C';
@@ -50,7 +54,7 @@ export function renderScore(end, battle, foe) {
   for (const [name, number] of [
     ['accuracy', stats.hits+' / '+stats.total],
     ['first', stats.first+' / '+m.round],
-    ['reflected', stats.reflect]
+    ['reflected', playerReflections(m.log)]
   ]) detail.append(label('dt',t('duel.'+name),'metric'),label('dd',number,'value'));
   score.append(detail);
   end.prepend(label('small',foe+'  /  '+t('dev.kaiju.round',{n:m.round}),'stage-name'));
