@@ -47,8 +47,8 @@ export class Party {
   update(dt, input) {
     const g = this.g, h = this.active, C = this.common;
     const startX = h.x, startZ = h.z;
-    for (const k in h.cds) h.cds[k] -= dt;
-    this.atkLock -= dt; this.dodgeCd -= dt; this.iframe -= dt; this.switchCd -= dt; this.dodgeWin -= dt; this.hurtFlash -= dt; this.castLock -= dt;
+    for (const k in h.cds) h.cds[k] = Math.max(0, h.cds[k] - dt);
+    this.atkLock -= dt; this.dodgeCd = Math.max(0, this.dodgeCd - dt); this.iframe -= dt; this.switchCd = Math.max(0, this.switchCd - dt); this.dodgeWin -= dt; this.hurtFlash -= dt; this.castLock -= dt;
     h.comboT -= dt; this.bf.update(dt);
     if (h.comboT <= 0) h.combo = 0;
     for (const o of this.heroes) if (o !== h && o.alive && o.hp < o.maxHp * C.bench.regenCap) o.hp = Math.min(o.maxHp * C.bench.regenCap, o.hp + o.maxHp * C.bench.regenPerSec * dt);
@@ -218,13 +218,13 @@ export class Party {
   // ---------- 閃避 ----------
   tryDodge(mv, ml) {
     const h = this.active, d = this.common.dodgeDefault;
-    if (this.dodgeCd > 0) return;
+    if (this.dodge || this.dodgeCd > 0) return;
     const dir = ml > 0.1 ? normalize(mv.x, mv.z) : h.face;
     const bm = this.bf.dodgeStart(h, d);
     const dist = d.dist * this.mods().dodgeMul * bm.distMul;
     h.artCue = { name: 'dodge', sec: d.time };
     this.dodge = { t: d.time, dir, speed: dist / d.time }; this.bf.dodgeDir = dir;
-    this.iframe = Math.max(this.iframe, d.iframe + bm.iframeAdd); this.dodgeCd = d.cd * bm.cdMul; this.pdUsed = false; this.atkLock = 0;
+    this.iframe = Math.max(this.iframe, d.iframe + bm.iframeAdd); this.dodgeCd = this.g.evaluating ? 0 : d.cd * bm.cdMul; this.pdUsed = false; this.atkLock = 0;
     this.g.audio?.play('sfx_hero_dodge', { pitch: this.idx * 2 - 2 });
     if (ml > 0.1) h.face = dir;
     this.g.fx.disc(h.x, h.z, 0.9, h.color, 0.2);
@@ -238,7 +238,7 @@ export class Party {
     const inWin = this.dodge || this.dodgeWin > 0;
     const s = (inWin && this.skillOf('dodge')) || this.skillOf('tap');
     if (!s || (h.cds[s.id] ?? 0) > 0) return;
-    h.cds[s.id] = s.cd * (1 - this.g.bless.cdr('skill')); this.skillHits = 0;
+    h.cds[s.id] = this.g.evaluating ? 0 : s.cd * (1 - this.g.bless.cdr('skill')); this.skillHits = 0;
     this.runSkill(s, h, {});
     this.bf.skillCast(s, h);
     if (s.id.endsWith('flamedash') || s.kind === 'chain') this.g.ono(s.kind === 'chain' ? 'ono_pi' : 'ono_xiu', h, 'normal');
@@ -328,14 +328,16 @@ export class Party {
   tryUlt() {
     const g = this.g, h = this.active, bond = this.bondFor(), u = bond ?? h.def.ult, cost = bond ? g.data.resonance.bonds.trigger.meterCost : u.cost;
     if (g.meter < cost) { g.hud?.toast(t('hud.meterNotFull')); return; }
-    g.meter -= cost; this.skillHits = 0; this.bf.feather('ult');
-    if (!bond) g.overdrive.gain(h.id, g.data.resonance.overdrive.gain.ultCast);
+    if (!g.evaluating) g.meter -= cost;
+    this.skillHits = 0; this.bf.feather('ult');
+    if (!bond && !g.evaluating) g.overdrive.gain(h.id, g.data.resonance.overdrive.gain.ultCast);
     const sec = bond ? 0.8 : u.params.castSec;
     h.artCue = { name: 'ult', sec };
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     const move = bond ?? u;
     g.pres.cutIn({ heroId: h.id, name: move.nameKey && hasKey(move.nameKey) ? t(move.nameKey) : move.nameZh,
+      resonance: g.evaluating ? { heroes: bond?.heroes ?? [h.id], key: bond?.id ?? h.id } : null,
       color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: move.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
     g.pres.impact(u.impactFrame);
     g.ono(u.onomatopoeia, h, 'heroUlt');
@@ -383,7 +385,7 @@ export class Party {
     to.x = from.x; to.z = from.z; to.face = from.face; to.vx = to.vz = 0;
     from.artCue = null; to.artCue = null; to.artSpeed = 0; to.artFacing = null;
     this.idx = i; to.mesh.visible = true;
-    this.switchCd = this.common.switchCd * (1 - g.bless.cdr('switch')); this.tagT = this.common.tagIn.iframe;
+    this.switchCd = g.evaluating ? 0 : this.common.switchCd * (1 - g.bless.cdr('switch')); this.tagT = this.common.tagIn.iframe;
     this.iframe = Math.max(this.iframe, this.common.tagIn.iframe);
     this.dodge = null; this.atkLock = 0; this.skillHits = 0;
     this.lastSwitch = { at: g.time, from: from.id };

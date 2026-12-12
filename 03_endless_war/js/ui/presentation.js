@@ -27,6 +27,7 @@ export class Presentation {
     this.cutEl = root.querySelector('#cutin');
     this.approvedArt = null;
     this.compositionArt = new Map();
+    this.spiritArt = new Map();
     this.titleArt = new Map();
     this.impactEl = root.querySelector('#impact');
     this.onoLayer = root.querySelector('#ono-layer');
@@ -148,11 +149,52 @@ export class Presentation {
     const img = key === 'weiyan-bifang' ? this.approvedArt : this.compositionArt.get(key);
     await Promise.allSettled([img?.decode(), this.titleArt.get(key)?.decode(), this.ultFont]);
   }
-  cutIn({ heroId, name, color, sec = 1, portrait, artKey, impactSound = false }) {
+  warmSpirits(ids, bonds = []) {
+    if (!this.cutEl || typeof Image === 'undefined') return;
+    this.ultWindow ??= mountUltimate(this.cutEl);
+    const pending = [];
+    for (const id of ids) {
+      let img = this.spiritArt.get(id);
+      if (!img) {
+        img = new Image(); img.className = 'spirit-art'; img.alt = ''; img.draggable = false;
+        img.dataset.spirit = id;
+        img.src = 'assets/runtime/ui/ult-gallery/spirit_' + id + '.webp?v=' + (globalThis.EW?.VERSION ?? '0');
+        this.spiritArt.set(id, img);
+        this.ultWindow.append(img);
+      }
+      pending.push(img.decode());
+    }
+    for (const key of [...ids, ...bonds.filter(b => b.heroes.every(id => ids.includes(id))).map(b => b.id)]) {
+      pending.push(warmTitle(this.cutEl, key)?.decode());
+    }
+    return Promise.allSettled(pending);
+  }
+
+  // Use the game clock so skipping, pausing and the next queued cut-in have no stale timers.
+  revealSpirits(c) {
+    const root = this.cutEl;
+    const { heroes, key } = c.resonance;
+    const art = heroes.map(id => this.spiritArt.get(id));
+    if (!art.every(img => img?.complete && img.naturalWidth)) return;
+    const pair = art.length === 2;
+    // 雷火同心 reads thunder then fire, other titles follow the order in the bond data.
+    if (key === 'bond_weiyan_shenting') art.reverse();
+    art.forEach((img, i) => img.dataset.slot = pair ? ['left','right'][i] : 'solo');
+    root.dataset.spirits = key;
+    root.dataset.art = 'composition';
+    presentUltimate(root, heroUltArtKey(heroes[0]), c.name, this.reduce(), c.left, key);
+    root.classList.toggle('spirit-pair', pair);
+  }
+
+  cutIn({ heroId, name, color, sec = 1, portrait, artKey, impactSound = false, resonance = null }) {
+    if (resonance) {
+      this.warmSpirits(resonance.heroes, [ { id: resonance.key, heroes: resonance.heroes } ]);
+      sec = 1.6;
+    }
     this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
     if (artKey === 'weiyan-bifang') this.warmApprovedArt();
     else this.warmComposition(artKey);
-    this.cut.push({ heroId, name, color, impactSound, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
+    this.cut.push({ heroId, name, color, impactSound, resonance, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
 
@@ -164,6 +206,9 @@ export class Presentation {
     if (this.panelTimer > 0 && (this.panelTimer -= dtReal) <= 0) this.panelEl?.classList.remove('on');
     const cur = this.cut.tick(dtReal, (c) => {
       if (!this.cutEl) return;
+      delete this.cutEl.dataset.spirits;
+      this.cutEl.classList.remove('spirit-pair');
+      for (const img of this.spiritArt.values()) delete img.dataset.slot;
       const loaded = this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
       this.cutEl.dataset.art = c.artKey === 'weiyan-bifang' && loaded ? c.artKey : '';
       const art = this.compositionArt.get(c.artKey);
@@ -188,6 +233,10 @@ export class Presentation {
       }
       this.cutEl.classList.add('on');
     });
+    if (cur?.resonance && this.cutEl && !this.cutEl.dataset.spirits &&
+        (cur.resonance.heroes.length === 2 || this.reduce() || cur.left <= cur.sec * .56)) {
+      this.revealSpirits(cur);
+    }
     if (cur && this.strikeAt && this.clock >= this.strikeAt) {
       if (!cur.impactSound) this.audio?.play('sfx_pres_impact_heavy');
       this.strikeAt = null;
@@ -196,7 +245,19 @@ export class Presentation {
   }
 }
 
-export async function playHighlight(game, id, canStart) {
+export async function playHighlight(game, id, canStart, spirits = false) {
+  if (spirits && game.evaluating) {
+    const bond = game.data.resonance.bonds.list.find(b => b.id === id);
+    const heroes = bond?.heroes ?? [id];
+    await game.pres.warmSpirits(heroes, bond ? [bond] : []);
+    if (bond) {
+      if (!canStart()) return;
+      game.start?.();
+      game.pres.cutIn({ heroId: heroes[0], name: t(bond.nameKey), color: '#ffb23b',
+        portrait: bond.cutIn.portrait, resonance: { heroes, key: id } });
+      return;
+    }
+  }
   const hero = game.data.heroes.heroes.find(h => h.id === id);
   const ult = hero?.ult, artKey = heroUltArtKey(id);
   if (!artKey || (!ult && id !== 'divine')) return;
@@ -205,11 +266,12 @@ export async function playHighlight(game, id, canStart) {
   game.start?.();
   const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
   game.pres.cutIn({ heroId: id, name, color: hero?.idColor ?? '#ef7d2c',
+    resonance: spirits && game.evaluating ? { heroes: [id], key: id } : null,
     sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey });
 }
 
-export async function highlight(game, id, canStart = () => true) {
-  await playHighlight(game, id, canStart);
+export async function highlight(game, id, canStart = () => true, spirits = false) {
+  await playHighlight(game, id, canStart, spirits);
   while (canStart() && (game.pres.cutActive || game.pres.cut.queue.length)) {
     await new Promise(resolve => requestAnimationFrame(resolve));
   }

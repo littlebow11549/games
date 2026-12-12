@@ -54,6 +54,9 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     const opt = element(doc, 'option', h.nameKey && hasKey(h.nameKey) ? t(h.nameKey) : h.nameZh);
     opt.value = h.id; heroPicker.append(opt);
   }
+  for (const bond of game.data.resonance?.bonds?.list ?? []) {
+    const opt = element(doc, 'option', t(bond.nameKey)); opt.value = bond.id; heroPicker.append(opt);
+  }
   const divine = element(doc, 'option', t('quick.divine')); divine.value = 'divine'; heroPicker.append(divine);
   const go = element(doc, 'button', t('quick.go'));
   const clear = element(doc, 'button', t('quick.clear'), 'ew-quick-trigger ew-quick-clear');
@@ -112,7 +115,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
         if (!canPreview() || game.stage !== stage || !panel.open) return false;
         panel.open = false;
         return true;
-      });
+      }, heroPicker.value !== 'divine');
     } finally { preview.disabled = false; }
   });
   actions.append(go);
@@ -133,7 +136,13 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
       panel.open = false;
       void game.review.showcase();
     });
-    body.append(home, all);
+    const spirits = element(doc, 'button', t('quick.spirits'), 'ew-quick-trigger ew-all-ults');
+    spirits.addEventListener('click', () => {
+      if (!canPreview()) return;
+      panel.open = false;
+      void game.review.showcase(true);
+    });
+    body.append(home, all, spirits);
   }
   const previews = element(doc, 'div', '', 'ew-quick-actions ew-quick-previews');
   previews.append(heroPicker, preview);

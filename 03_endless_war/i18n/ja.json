@@ -1,4 +1,10 @@
 {
+ "combat.bond.bond_weiyan_shenting.name": "雷火同心",
+ "combat.bond.bond_shenting_baizhi.name": "雷狐浄天",
+ "combat.bond.bond_weiyan_baizhi.name": "焔狐共闘",
+ "combat.bond.bond_yueli_weiyan.name": "昼焔鎮魂",
+ "combat.bond.bond_hailan_shipo.name": "潮岩共陣",
+ "quick.spirits": "共鳴技を連続再生",
  "quick.entry": "クイッククリアテスト",
  "quick.mode": "テストモード",
  "quick.explain": "全エリア開放。1-1、1-2 は実戦、以降は物語と巨獣戦を体験できます。進行は保存されません。",

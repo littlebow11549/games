@@ -31,6 +31,7 @@ export async function startKaiju(game, n = 1, opts = {}) {
   };
   const make = () => {
     const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; opts.onExit?.(b.m?.over ?? null); } });
+    b.evaluating = game.evaluating;
     b.present = game.pres;
     b.playHero = id => highlight(game, id, () => b.alive);
     b.onRetry = () => { current = make().start(); started(current); };

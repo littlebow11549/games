@@ -77,3 +77,12 @@ dd15929ef232d9ccaeb5f348898bbc37be7e8f30035ee57021009f66d788b641  03_endless_war
 - `css/game.css`、`js/ui/hud.js`、`js/main.js` 的出擊簡報、勝敗結算、暫停操作列共用開始遊戲按鈕的漸層與切角，兩鍵等寬，單鍵滿寬，返回箭頭反向，危險確認保留紅色。朱厭再戰入口同樣使用金色。保留原角色排布、主選單、出擊選單和按鍵行為。
 - 同一 CSS 移除互相覆蓋的寬度規則，七張大招以螢幕短邊 94% 為基準，上限 530 CSS px，寬高 184∶128。橫式兩側淡入光軌，保留原取景和文字。無新增圖檔，OP、模型、戰鬥數值與存檔不動。版本來源 `js/version.js`。
 - 本機驗證 390×844 與 844×390 切換時七張皆約 366.6×255.0，320 寬繁中、英、日的簡報、暫停、確認、勝敗均等寬。17 張巡檢無程式錯誤。未實機驗證。b5 提交時待 Pages 部署，應核對公開站版本再複驗。
+
+## 20261212c1　先交共鳴守護靈與評測資源
+
+- 使用者指定消耗 100 共鳴值的個人大招與切換後 2 秒合力技。保留 Q 獸魂、原本的衛焰人物圖、DOT 83f5610 的畢方 V2 和出擊流程。新美術限評測，待本人核定再移入一般模式。
+- 入口為 03_endless_war/?quickpass=1&stage=1-1&show=spirits。遊戲中按 F 或點大招。評測下拉可點名六個個人技和五組合力技。後三人只有演出評測，未取代正式三人編成。原有七套人物連播保留。
+- js/ui/presentation.js、ultimate.js、review.js、quick-pass.js、css/game.css 負責首拍人物、次拍靈獸與合力同框，橫直共用 184×128 比例。減少動態時保留靜態靈獸。繁中用獨立透明字，英日共用 SVG 在地文字。
+- assets/source/pic/ui/ar044/ 的 endless_war_resonance_v1.png 為共鳴共用母圖，1254 方圖兩欄三排，依序衛焰、沈霆、白芷、月璃、海瀾、石破。沿用六張精靈設定，提示方向為斜俯衝、右上眼神、左下留招式字、少年漫畫硬邊和屬性逆光。格內四周各收 2px，623×414 WebP 無損。endless_war_bond_titles_zh-Hant_v1.png 1536×1024，兩欄三排前五格依 resonance.json 順序，末格備用。endless_war_bifang_title_zh-Hant_v1.png 2172×724 為衛焰靈獸第二拍專用。繁中招名採斜體硬黑邊與雙色金屬亮面。tools/art/split-resonance.mjs 記錄格位、跑 RGBA 比對，輸出 assets/runtime/ui/ult-gallery/。字左下，主圖中心，雙圖以角色個別偏移補正。
+- js/core/game.js、combat/party.js、summon.js、bless-fx.js、kaiju/index.js、stage.js 只在 quickpass=1 或 dev=all 常滿共鳴與我方五格能量，免技能、換人、閃避、獸魂及祝福計時冷卻。不縮短動作、強制開新召喚、灌滿敵方或靠空溢出增加失控。
+- 本機 Chromium 390×844 逐張檢查 11 張，844×390 試鍵盤 F、2→F、Shift、K 與觸控大招，確認共鳴 100、冷卻 0。17 畫面巡檢無腳本錯誤，12 個新檔 RGBA 比對通過。尚無實體 iPhone 驗收。提交時 Pages 尚待發布。圖解分頁與 1-2 劇情另批。

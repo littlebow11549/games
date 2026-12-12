@@ -345,7 +345,9 @@ async function boot() {
   else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);
   else if (quickPass) showMap();
   else $('#title-start').focus({ preventScroll: true });
-  if (quickPass && q.get('show') === 'ult' && game.phase === 'combat') {
+  if (quickPass && q.get('show') === 'spirits' && game.phase === 'combat') {
+    void game.review.showcase(true);
+  } else if (quickPass && q.get('show') === 'ult' && game.phase === 'combat') {
     game.hud.overlay(t('quick.showcase'), '', [
       [t('quick.preview'), () => void game.review.showcase()], [t('map.title'), game.review.toMap],
     ]);

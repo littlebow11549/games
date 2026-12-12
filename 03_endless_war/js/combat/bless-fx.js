@@ -41,7 +41,7 @@ export class BlessFx {
   dealMod(foe, o) {
     const b = this.b; let mul = 1, add = 0;
     if (o.lastHit && b.has('bless01_a')) mul *= 1 + b.v('bless01_a') / 100;
-    if (b.has('bless01_c') && this.songT <= 0) { add += b.v('bless01_c'); this.songT = 8; if (b.has('duo01')) this.feather('song'); }
+    if (b.has('bless01_c') && this.songT <= 0) { add += b.v('bless01_c'); this.songT = this.g.evaluating ? 0 : 8; if (b.has('duo01')) this.feather('song'); }
     if (o.tagIn) {
       if (b.has('bless01_d') && this.dodgeAgo() <= 1) mul *= 1 + b.v('bless01_d') / 100;
       if (b.has('bless05_a') && this.dodgeAgo() <= 1.5) mul *= 1 + b.v('bless05_a') / 100;

@@ -1,4 +1,10 @@
 {
+ "combat.bond.bond_weiyan_shenting.name": "Thunderflame",
+ "combat.bond.bond_shenting_baizhi.name": "Stormfox Purge",
+ "combat.bond.bond_weiyan_baizhi.name": "Foxfire Union",
+ "combat.bond.bond_yueli_weiyan.name": "Daybreak Seal",
+ "combat.bond.bond_hailan_shipo.name": "Tidal Bastion",
+ "quick.spirits": "Resonance showcase",
  "quick.entry": "Quick Pass test",
  "quick.mode": "Test mode",
  "quick.explain": "All areas open. Play 1-1 and 1-2, then review story scenes and fight giants. No campaign progress is saved.",

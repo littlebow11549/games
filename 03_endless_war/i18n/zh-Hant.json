@@ -1,4 +1,10 @@
 {
+ "combat.bond.bond_weiyan_shenting.name": "雷火同心",
+ "combat.bond.bond_shenting_baizhi.name": "雷狐淨天",
+ "combat.bond.bond_weiyan_baizhi.name": "焰狐並肩",
+ "combat.bond.bond_yueli_weiyan.name": "晝焰鎮魂",
+ "combat.bond.bond_hailan_shipo.name": "潮岩共陣",
+ "quick.spirits": "共鳴技連播",
  "quick.entry": "快速過關測試",
  "quick.mode": "測試模式",
  "quick.explain": "全區開放，1-1、1-2 可實戰，後續關卡可看劇情並挑戰巨獸。評測不記錄進度。",

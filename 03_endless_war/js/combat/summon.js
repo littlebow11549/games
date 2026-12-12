@@ -22,7 +22,7 @@ export class Summons {
     if (!d || this.cd > 0 || this.run || !h.alive || g.party.busy) return false;
     const foe = g.nearestFoe(h.x, h.z, 14);
     if (!foe) { g.hud.toast(t('summon.noTarget')); return false; }
-    this.cd = d.cd;
+    this.cd = g.evaluating ? 0 : d.cd;
     const mesh = placeholderMesh('beast01', { radius: 0.9, height: 2.4, color: COLORS.ally });
     mesh.position.set(h.x, 0, h.z); g.scene.add(mesh);
     this.run = { d, mesh, x: h.x, z: h.z, slams: d.params.slams, phase: 'jump', t: 0.4, from: { x: h.x, z: h.z }, to: { x: foe.x, z: foe.z }, tel: null };

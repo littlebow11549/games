@@ -54,6 +54,7 @@ export class Game {
     document.addEventListener('visibilitychange', () => { this.last = 0; });
   }
 
+  get evaluating() { return !!(this.flags.dev || this.flags.quickPass); }
   get diff() { return getDifficulty(this.data.difficulty, this.save.data.settings.difficulty); }
   get reduceMotion() { return this.flags.reduce || this.save.data.settings.reduceMotion || matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
 
@@ -69,7 +70,8 @@ export class Game {
     this.cleanup(); this.foeOverlays?.warm(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
     this.stage = new Stage(this, id);
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
-    this.meter = this.flags.quickPass ? this.data.resonance.meter.max : 0;
+    if (this.evaluating) this.pres.warmSpirits(this.party.heroes.map(h => h.id), this.data.resonance.bonds.list);
+    this.meter = this.evaluating ? this.data.resonance.meter.max : 0;
     this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
@@ -163,6 +165,7 @@ export class Game {
   damageHero(dmg, o) { return this.party.hurt(dmg, o); }
   /** 共鳴值增加（吃難度倍率；raw＝固定量）。滿值後多出的部分換成失控度。 */
   addMeter(n, raw = false) {
+    if (this.evaluating) { this.meter = this.data.resonance.meter.max; return; }
     const max = this.data.resonance.meter.max, v = this.meter + n * (raw ? 1 : this.diff.resonanceGainMul);
     this.meter = Math.min(max, v);
     if (v > max) this.overdrive.overflow(v - max);

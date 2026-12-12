@@ -97,7 +97,9 @@ export class KaijuBattle {
   // ---------- 主流程 ----------
   async play() {
     const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
-    const m = this.m; v.setSide(0, t('dev.kaiju.me'), m.p); v.setSide(1, this.k.nameZh, m.c);
+    const m = this.m;
+    if (this.evaluating) m.p.energy = m.sh.energy.max;
+    v.setSide(0, t('dev.kaiju.me'), m.p); v.setSide(1, this.k.nameZh, m.c);
     while (this.alive && m.phase !== 'over') await this.round();
     if (!this.alive) return;
     await this.endScreen();
@@ -251,7 +253,9 @@ export class KaijuBattle {
       });
       v.acts.innerHTML = '';
     } else { kind = cpuChoose(m); }
-    const a = chooseAction(m, kind); this.refresh(); this.ui = 'attack';
+    const a = chooseAction(m, kind);
+    if (this.evaluating) m.p.energy = m.sh.energy.max;
+    this.refresh(); this.ui = 'attack';
     if (a.kind === 'wait') { v.say(a.who === 'p' ? t('dev.kaiju.wait') : t('dev.kaiju.tell_wait')); resolveAttack(m, 'none'); await this.wait(800); v.say(''); return; }
     let outcome;
     if (a.who === 'c') {

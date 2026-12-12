@@ -15,7 +15,7 @@ export const ULT_STYLE = {
 // The raster art spells these exact titles. Never pair it with a different translation or skill.
 export function warmTitle(root, key, requestedName) {
   if (document.documentElement.lang !== 'zh-Hant' || key === 'weiyan-bifang') return;
-  const name = t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
+  const name = key.startsWith('bond_') ? t('combat.bond.' + key + '.name') : t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
   if (requestedName !== undefined && requestedName !== name) return;
   const mark = root.querySelector('.ult-mark');
   if (!mark) return;
@@ -73,14 +73,14 @@ export function mountUltimate(root) {
   return windowEl;
 }
 
-export function presentUltimate(root, key, name, reduce, sec) {
+export function presentUltimate(root, key, name, reduce, sec, titleKey = key) {
   const [w, x, y, main, shade, light, hot] = ULT_STYLE[key];
   for (const [prop, value] of Object.entries({
     '--w': w+'%', '--x': x+'%', '--y': y+'%', '--hero': main, '--shade': shade,
     '--glint': light, '--white-hot': hot, '--life': sec + 's',
   })) root.style.setProperty(prop, value);
   root.dataset.ult = key;
-  const title = warmTitle(root, key, name);
+  const title = warmTitle(root, titleKey, name);
   const painted = title?.complete && title.naturalWidth > 0;
   for (const img of root.querySelectorAll('.ult-mark img')) {
     img.classList.toggle('selected', !!painted && img === title);

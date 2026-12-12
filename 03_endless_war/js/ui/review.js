@@ -70,17 +70,19 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
       toMap();
     }
   }
-  async function showcase() {
+  async function showcase(spirits = false) {
     if (busy || game.storyOn || game.kaijuOn || game.paused || game.pres.cutActive) return;
     busy = true;
     game.input.reset();
     game.paused = true;
     root.classList.add('ew-reviewing');
     try {
-      const ids = [...game.data.heroes.heroes.filter(h => heroUltArtKey(h.id)).map(h => h.id), 'divine'];
+      const ids = [...game.data.heroes.heroes.filter(h => heroUltArtKey(h.id)).map(h => h.id)];
+      if (spirits) ids.push(...game.data.resonance.bonds.list.map(b => b.id));
+      else ids.push('divine');
       for (const [i, id] of ids.entries()) {
         if (ids[i + 1]) game.pres.warmComposition(ids[i + 1]);
-        await highlight(game, id);
+        await highlight(game, id, undefined, spirits);
       }
     } finally {
       game.paused = false;
