@@ -9,6 +9,10 @@ exclude:
   - 02_brave_guy/assets/_alternate/stage-map-review
   - 02_brave_guy/assets/_alternate/audio-unused
   - 02_brave_guy/assets/_alternate/recovered-art
+  - 03_endless_war/assets/records/ar041_effects
+  - 03_endless_war/assets/records/ar041_spirits
+  - 03_endless_war/assets/records/ar042_portrait_delivery
+  - 03_endless_war/assets/records/ar043_review
   - 03_endless_war/assets/records/opening_verse1
   - 03_endless_war/data/story/cg-scripts.json
   - 03_endless_war/i18n/story.zh-Hant.json

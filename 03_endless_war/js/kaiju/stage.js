@@ -10,14 +10,15 @@ const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
 const SUPPORTS = ['heal', 'interrupt', 'shield', 'delay', 'ironwall'];
 
 export class KaijuBattle {
-  constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
-    this.data = data; this.rotateArt = rotateArt; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
+  constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reviewArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
+    this.data = data; this.rotateArt = rotateArt; this.reviewArt = reviewArt; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
     this.clock = 0; this.timers = []; this.ui = 'idle'; this.tickers = new Set(); this.alive = false; this.log = [];
   }
 
   // ---------- 生命週期 ----------
   start() {
-    this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug);
+    this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug, this.reviewArt);
+    if (this.reviewArt) this.v.el.classList.toggle('rm', !!this.reduce);
     this.city = attachKaijuCity(this.k.slug, this.v.el);
     this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
     this.bindInput(); this.audio?.music(this.k.bgm);

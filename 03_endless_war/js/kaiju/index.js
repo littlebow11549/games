@@ -10,8 +10,12 @@ export async function startKaiju(game, n = 1, opts = {}) {
   if (!response.ok) throw new Error('Kaiju data unavailable');
   const data = await response.json();
   if (opts.canStart && !opts.canStart()) return null;
+  const requested = game.flags?.dev && !opts.canStart
+    ? new URLSearchParams(globalThis.location?.search).get('kaijuArt')
+    : null;
+  const artIndex = data.kaiju.findIndex(foe => foe.slug === requested);
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; } });
+    const b = new KaijuBattle({ data, kaijuIndex: artIndex >= 0 ? artIndex : n - 1, reviewArt: artIndex >= 0, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; } });
     b.onRetry = () => { current = make().start(); };
     return b;
   };

@@ -33,6 +33,19 @@ const CSS = `
 #kj .fighter.has-model:before,#kj .fighter.has-model:after,#kj .fighter.has-model .gm{display:none}
 #kj .fighter.has-model.guard .kaiju-model{filter:drop-shadow(0 0 4px #7ad) drop-shadow(0 0 7px #7ad)}
 #kj .fighter .gm{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);padding:1px 8px;font-size:13px;font-weight:700;line-height:17px;white-space:nowrap;background:#000a;border:1px solid #fff7;border-radius:9px;color:#ddd}
+#kj .review-layer{position:absolute;inset:0;pointer-events:none;background-position:50% 50%;background-size:cover;background-repeat:no-repeat}
+@media (prefers-reduced-motion:no-preference){
+#kj.review-scenery:not(.rm) .review-layer{inset:0 -3%;transition:transform .28s ease-out}
+#kj .review-layer[data-plane=far]{--pan:2px}#kj .review-layer[data-plane=mid]{--pan:7px}#kj .review-layer[data-plane=near]{--pan:15px}
+#kj.review-scenery:not(.rm) .world:has(.lunge-p) .review-layer{transform:translateX(calc(-1 * var(--pan)))}
+#kj.review-scenery:not(.rm) .world:has(.lunge-c) .review-layer{transform:translateX(var(--pan))}
+}
+#kj.review-scenery .bgimg{visibility:hidden}
+#kj.has-standing-art .fighter{width:34%;height:70%;bottom:14%;background:none;border-radius:0;box-shadow:none}
+#kj.has-standing-art .bifang{left:4%}#kj.has-standing-art .kaiju{right:4%}
+#kj.has-standing-art .fighter:before,#kj.has-standing-art .fighter:after,#kj.has-standing-art .fighter .gm,#kj.has-standing-art .fighter .kaiju-model{display:none}
+#kj .review-standing{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;pointer-events:none}
+#kj.has-standing-art .fighter.guard .review-standing{filter:drop-shadow(0 0 5px #8beaff)}
 #kj .fighter.idle{animation:kjbob 1.2s ease-in-out infinite}
 #kj .fighter.hit{filter:brightness(2.2)}
 #kj .fighter.lunge-p{transform:translateX(30vw)}#kj .fighter.lunge-c{transform:translateX(-30vw)}
@@ -134,7 +147,7 @@ const CSS = `
 @media (orientation:portrait){#kj .rot{display:flex}}
 `;
 
-export function buildView(root = document.body, rotateArt = false, slug = '') {
+export function buildView(root = document.body, rotateArt = false, slug = '', reviewArt = false) {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
@@ -174,6 +187,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   el.querySelectorAll('.gm').forEach((g) => { g.textContent = t('dev.kaiju.gray'); });
+  if (reviewArt) mountReviewArt(el, slug).catch(() => {});
   const rotate = q('.rot');
   rotate.textContent = t('dev.kaiju.rotate');
   if (rotateArt) {
@@ -193,4 +207,40 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   v.showCard = (label) => { v.card.innerHTML = `<div class="txt">${label}</div><small></small><button class="skip" type="button">${t('dev.kaiju.skip')}</button>`; v.skip = v.card.querySelector('.skip'); v.card.classList.add('on'); };
   v.hideCard = () => v.card.classList.remove('on');
   return v;
+}
+
+// Only an explicitly selected QA battle loads its new sprites and parallax art.
+async function mountReviewArt(el, slug) {
+  const base = new URL('../../assets/runtime/bg/ar043/', import.meta.url);
+  const load = async file => {
+    const url = new URL(file + '.webp', base);
+    url.search = new URL(import.meta.url).search;
+    const im = new Image();
+    im.alt = '';
+    im.src = url.href;
+    await im.decode();
+    return im;
+  };
+  const ally = slug === 'dijiang' ? 'divine' : 'bifang';
+  const scenery = slug === 'zhuyan' ? [] : ['far', 'mid', 'near'];
+  const [player, foe, ...plates] = await Promise.all([
+    load('fighters/' + ally), load('fighters/' + slug),
+    ...scenery.map(name => load(slug + '/' + name)),
+  ]);
+  if (!el.isConnected) return;
+  const world = el.querySelector('.world');
+  const hero = world.querySelector('.bifang');
+  for (const [i, image] of plates.entries()) {
+    const layer = document.createElement('div');
+    layer.className = 'review-layer';
+    layer.dataset.plane = scenery[i];
+    layer.style.backgroundImage = `url("${image.src}")`;
+    world.insertBefore(layer, i === 2 ? null : hero);
+  }
+  player.className = foe.className = 'review-standing';
+  hero.appendChild(player);
+  world.querySelector('.kaiju').appendChild(foe);
+  el.classList.add('has-standing-art');
+  el.classList.toggle('review-scenery', plates.length > 0);
+  el.dataset.artStage = slug;
 }
