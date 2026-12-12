@@ -362,7 +362,7 @@ async function boot() {
     if (inMap) { node.focus(); node.scrollIntoView({ block: 'center' }); }
     else { node.click(); $('#menu-start').focus({ preventScroll: true }); }
   });
-  const mountPass = () => mountQuickPass({ root, title, game, levels, order, enabled: evaluating, picked: () => picked,
+  const mountPass = () => mountQuickPass({ root, title: title.querySelector('.title-poster'), game, levels, order, enabled: evaluating, picked: () => picked,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id]?.title.split('・').pop(),
     onEnter: enterReview });
   async function enterReview(link) {

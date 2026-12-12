@@ -28,7 +28,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   const doc = root.ownerDocument;
   const href = doc.location.href;
   if (!enabled) {
-    const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry');
+    const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry ew-secondary');
     enter.href = quickPassHref(href, true);
     if (onEnter) enter.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;

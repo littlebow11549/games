@@ -11,15 +11,15 @@
   --ew-nav-ink:#1a1207;
   --ew-nav-cut:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
 }
-body :is(.ew-cinematic-action,#title-replay,#opening #op-play,#opening #op-skip,#story.dialog-review .st-skip,#story .st-map,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
+body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story.dialog-review .st-skip,#story .st-map,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled {
   min-height:44px; border:0; border-image:none; border-radius:0;
   color:var(--ew-nav-ink); background:var(--ew-nav-gold); clip-path:var(--ew-nav-cut);
   font-weight:800; text-shadow:none; cursor:pointer; touch-action:manipulation;
 }
-body :is(.ew-cinematic-action,#title-replay,#opening #op-play,#opening #op-skip,#story .st-map,#story.dialog-review .st-skip,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
+body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story .st-map,#story.dialog-review .st-skip,#story .st-skip,#story.lantern-ending .ed-play,#story .ed-start,#kj.kj-review .kj-skip,#kj .kj-skip,#kj .card .skip,#kj [data-move-film] .ew-film-skip,#kj.kj-review .end button,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:focus-visible {
   outline:2px solid var(--ew-nav-ink); outline-offset:-5px;
 }
-body :is(.ew-cinematic-action,#title-replay,#opening #op-play,#opening #op-skip,#story .st-map,#story .st-skip,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .card .skip,.ew-film-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
+body :is(.ew-cinematic-action,#opening #op-play,#opening #op-skip,#story .st-map,#story .st-skip,#story .ed-play,#story .ed-start,#kj .kj-skip,#kj .card .skip,.ew-film-skip,#kj .end button,#overlay:has(.settings) .ov-actions button):enabled:active { filter:brightness(.9); }
 #kj [data-move-film] .ew-film-skip {
   position:absolute; min-width:64px; padding:0 16px;
   right:calc(12px + env(safe-area-inset-right,0px)); top:calc(12px + env(safe-area-inset-top,0px));

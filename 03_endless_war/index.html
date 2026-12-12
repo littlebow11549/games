@@ -10,6 +10,14 @@
 <script src="js/version.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="settings-glyph" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M8.94 4.61 10.06 4.24 10.16 1.56 13.84 1.56 13.94 4.24 15.06 4.61 16.12 5.14 18.08 3.32 20.68 5.92 18.86 7.88 19.39 8.94 19.76 10.06 22.44 10.16 22.44 13.84 19.76 13.94 19.39 15.06 18.86 16.12 20.68 18.08 18.08 20.68 16.12 18.86 15.06 19.39 13.94 19.76 13.84 22.44 10.16 22.44 10.06 19.76 8.94 19.39 7.88 18.86 5.92 20.68 3.32 18.08 5.14 16.12 4.61 15.06 4.24 13.94 1.56 13.84 1.56 10.16 4.24 10.06 4.61 8.94 5.14 7.88 3.32 5.92 5.92 3.32 7.88 5.14ZM12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8Z"/>
+  </symbol>
+  <symbol id="back-glyph" viewBox="0 0 24 24">
+    <path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
 <canvas id="view"></canvas>
 <div id="boot" role="status">
   <div class="boot-stage">
@@ -22,9 +30,21 @@
 <section id="title" hidden data-i18n-aria="title">
   <div class="title-poster">
     <div class="title-logo"><canvas class="title-flames" aria-hidden="true"></canvas><img alt="" draggable="false" width="640" height="487"></div>
-    <button id="enable-music" type="button" hidden data-i18n="title.enableMusic"></button>
-    <button id="title-settings" class="ew-menu-gear" type="button" data-i18n-aria="menu.settings"></button>
-    <button id="title-replay" type="button" hidden data-i18n="opening.replay"></button>
+    <div class="title-tools">
+      <button id="enable-music" class="ew-secondary ew-tool" type="button" hidden data-i18n-aria="title.enableMusic">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 5 21 2v13.5c0 2.1-2 3.8-4.5 3.8-2 0-3.5-1.1-3.5-2.8s2-3.5 4.4-3.5c.5 0 .9 0 1.3.2V7L10.3 9v9.1c0 2-2.1 3.7-4.5 3.7-2 0-3.5-1.1-3.5-2.8s2-3.5 4.4-3.5c.5 0 .9 0 1.3.2Z"/>
+        </svg>
+      </button>
+      <button id="title-settings" class="ew-secondary ew-tool" type="button" data-i18n-aria="menu.settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#settings-glyph"/></svg></button>
+    </div>
+    <button id="title-replay" class="ew-secondary" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 10a9 9 0 1 1 .5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M1 5.5 7.5 10 1 11ZM10 7.5l7 4.5-7 4.5Z"/>
+      </svg>
+      <span data-i18n="opening.replay"></span>
+    </button>
     <div class="title-action-halo">
       <button id="title-start" class="ew-menu-action" type="button" data-i18n="title.start"></button>
     </div>
@@ -41,16 +61,20 @@
 
 <div id="worldmap" hidden>
   <div class="wm-scroll"><div class="wm-stage"><img class="wm-bg" alt="" draggable="false"><div class="wm-nodes"></div></div></div>
-  <header class="wm-head"><button id="wm-back" class="nav-back" type="button" data-i18n-aria="nav.toTitle"></button><h2 data-i18n="map.title"></h2><button id="wm-gear" class="ew-menu-gear" type="button" data-i18n-aria="menu.settings"></button></header>
+  <header class="wm-head">
+    <button id="wm-back" class="ew-secondary ew-tool" type="button" data-i18n-aria="nav.toTitle"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#back-glyph"/></svg></button>
+    <h2 data-i18n="map.title"></h2>
+    <button id="wm-gear" class="ew-secondary ew-tool" type="button" data-i18n-aria="menu.settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#settings-glyph"/></svg></button>
+  </header>
   <footer class="wm-foot"><span data-i18n="map.open"></span><b class="wm-count"></b></footer>
   <div class="wm-hint" role="status" aria-live="polite"></div>
 </div>
 
 <div id="menu" hidden>
-  <button id="menu-back" class="nav-back" type="button" data-i18n-aria="nav.toMap"></button>
+  <button id="menu-back" class="ew-secondary ew-tool" type="button" data-i18n-aria="nav.toMap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#back-glyph"/></svg></button>
   <img class="logo" alt="" draggable="false">
   <h1 data-i18n="title"></h1>
-  <button id="menu-gear" class="corner" type="button" data-i18n-aria="menu.settings"></button>
+  <button id="menu-gear" class="ew-secondary ew-tool" type="button" data-i18n-aria="menu.settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#settings-glyph"/></svg></button>
   <section class="brief">
     <div class="brief-head"><span data-i18n="menu.zone"></span><b id="menu-code"></b></div>
     <h2 id="menu-area"></h2>

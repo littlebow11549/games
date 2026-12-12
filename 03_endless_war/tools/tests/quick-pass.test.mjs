@@ -46,7 +46,7 @@ function fixture(enabled, onEnter) {
 test('normal mode adds only a labeled opt-in link, with no combat controls or writes', () => {
   const { title, root, launches } = fixture(false);
   assert.equal(root.children.length, 0);
-  assert.equal(title.children[0].className, 'ew-quick-entry');
+  assert.equal(title.children[0].className, 'ew-quick-entry ew-secondary');
   assert.match(title.children[0].href, /quickpass=1$/);
   assert.deepEqual(launches, []);
 });

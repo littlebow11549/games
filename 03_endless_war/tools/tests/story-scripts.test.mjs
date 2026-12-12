@@ -23,7 +23,12 @@ test('每筆 2~4 句，key 有文字，字數合規，說話者與立繪合法',
       assert.ok(SPEAKERS.has(l.speaker), `${l.key} speaker`);
       assert.ok(typeof text[l.key] === 'string' && text[l.key].length > 0, `${l.key} 缺文字`);
       assert.ok([...text[l.key]].length <= MAX, `${l.key} 超過 ${MAX} 字`);
-      if (l.portrait) {
+      if (l.key === 'story.cg10.l3') {
+        // 沈霆以夔的形態說話，這一格有獨立立繪。
+        assert.equal(l.speaker, 'shenting');
+        assert.equal(l.portrait, 'portrait_kui');
+        assert.ok(fs.existsSync(new URL('assets/runtime/portraits/portrait_kui.webp', root)));
+      } else if (l.portrait) {
         const m = l.portrait.match(/^portrait_(\w+)_(\w+)$/);
         assert.ok(m && m[1] === l.speaker && PLAYABLE.includes(m[1]) && EXPR.includes(m[2]), `${l.key} portrait`);
       }
