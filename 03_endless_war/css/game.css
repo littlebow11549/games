@@ -666,6 +666,9 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
     0 95%,42% 89%,9% 96%,86% 85%,54% 93%,100% 89%,100% 100%,0 100%);
 }
 .ult-mark { position:absolute; width:85%; left:-1%; top:52%; transform:rotate(-8deg); }
+.ult-mark img, .ult-mark.painted svg { display:none; }
+.ult-mark.painted { width:76%; left:4%; top:50%; transform:rotate(-3deg); }
+.ult-mark.painted img.selected { display:block; width:100%; height:auto; }
 .ult-mark svg { display:block; width:100%; overflow:visible; font-family:EWUltimate,sans-serif; font-weight:900; }
 #cutin[data-ult] :is(.ult-stage, .cut-approved) { width:min(94vw, 720px, 110dvh); }
 #cutin[data-ult] { overflow:hidden; background:#02031191; }
@@ -680,7 +683,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #cutin[data-ult].ult-motion.on :is(.ult-stage,.cut-approved) {
   animation:ult-hit .24s linear both;
 }
-.ult-motion.on .ult-mark svg { animation:ult-type .28s cubic-bezier(.11,.8,.18,1) both; }
+.ult-motion.on .ult-mark :is(svg, img.selected) { animation:ult-type .28s cubic-bezier(.11,.8,.18,1) both; }
 .ult-motion.on .cut-composition.selected { animation:ult-push var(--life) ease-out both; }
 .ult-motion.on .ult-window::after { animation:ult-lines var(--life) ease-out both; }
 #cutin[data-ult].ult-motion.on::before { animation:ult-trail .38s ease-out both; }
