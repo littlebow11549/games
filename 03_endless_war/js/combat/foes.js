@@ -266,7 +266,7 @@ export class Foe {
     if (ks && o.dir && !this.def.isProp && this.state !== 'dash') { const d = normalize(o.dir.x, o.dir.z); this.kv.x += d.x * ks * 2.2; this.kv.z += d.z * ks * 2.2; }
     if (o.stun && !this.def.isBoss && !this.def.isProp && this.def.tier !== 'elite') { this.stun = Math.max(this.stun, o.stun); if (this.state === 'windup' && this.def.tier !== 'heavy') this.cancel(); }
     if (o.burn) this.burn = { dps: o.burn.dps, t: o.burn.sec, acc: 0 };
-    if (!o.quiet && !this.def.isBoss) g.audio?.play('sfx_foe_hit');
+    if (!o.contact && !o.quiet && !this.def.isBoss) g.audio?.play('sfx_foe_hit');
     if (this.hp <= 0) { if (this.def.awaken) this.goDown(); else this.die(); }
   }
 

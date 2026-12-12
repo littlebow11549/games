@@ -1,5 +1,6 @@
 // 三人小隊：同一時間只有一人在場，其餘在場下回血。數值全部來自 heroes.json。
 // 動作：普攻連段、技能（tap／閃避派生／登場技）、閃避、大招、切換。共鳴值規則來自 resonance.json。
+import { Contact } from './contact.js';
 import { modelRoot } from '../core/assets.js';
 import { tickHero } from '../world/stage11-art.js';
 import { TargetLock } from './target-lock.js';
@@ -14,6 +15,7 @@ const hex = (s) => parseInt(s.replace('#', ''), 16);
 export class Party {
   constructor(g) {
     this.g = g;
+    this.contact = new Contact();
     const H = g.data.heroes;
     this.common = H.common;
     this.heroes = HERO_ORDER.map((id) => {
@@ -33,6 +35,7 @@ export class Party {
 
   reset(x = 0, z = 0) {
     this.targetLock?.reset();
+    this.contact.reset();
     for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.artCue = null; h.artSpeed = 0; h.artFacing = null; h.mesh.visible = false; }
     this.idx = 0; this.active.mesh.visible = true;
     Object.assign(this, { atkLock: 0, dodge: null, dodgeCd: 0, dodgeWin: 0, iframe: 0, switchCd: 0, cast: null, dash: null, tagT: 0, hurtFlash: 0, castLock: 0, skillHits: 0, pdUsed: false, bonusT: 0 }); this.lastSwitch = null; this.bf.reset();
@@ -131,12 +134,17 @@ export class Party {
     const bm = this.bf.dealMod(foe, o);
     dmg = (dmg * bm.mul + bm.add) * this.mods().dmgMul * g.overdrive.mods(this.active).dmgMul * (crit ? C.critMul : 1);
     const was = foe.hp;
-    foe.hurt(dmg, { ...o, crit });
+    foe.hurt(dmg, { ...o, crit, contact: g.cityReview });
+    if (g.cityReview && !(was > foe.hp)) return 0;
     this.bf.afterHit(foe, o, this.active);
     const meter = g.data.resonance.meter.gain;
     if (o.tagIn) g.addMeter(meter.tagInHit);
     else if (o.skill) { if (this.skillHits < meter.skillHitsCapPerCast) { this.skillHits++; g.addMeter(meter.skillHit); } }
     else g.addMeter(meter.hit);
+    if (g.cityReview) {
+      this.contact.add(foe, o.hero ?? this.active, o, crit, was - foe.hp);
+      return was - foe.hp;
+    }
     const sys = g.data.presentation.systemic;
     if (crit) { g.audio?.play('sfx_pres_crit'); g.pres.impact(sys.crit.impactFrame); g.ono(sys.crit.onomatopoeia, foe, 'crit'); }
     else if (o.heavy) { g.pres.impact(o.impactFrame ?? { intensity: 0.5, invert: false, hitstop: 0.08 }); if (o.onomatopoeia) g.ono(o.onomatopoeia, foe, 'heavy'); }
@@ -195,17 +203,19 @@ export class Party {
     h.artCue = { name: 'attack', sec: hit.t, heavy: !!hit.heavy, step: h.combo % A.hits.length };
     const o = { knock: hit.knock, stop: hit.stop, stun: hit.stun, heavy: hit.heavy, impactFrame: hit.impactFrame, onomatopoeia: hit.onomatopoeia, lastHit: last, attackId: A.id };
     this.bf.feather('atk');
-    if (hit.heavy) g.audio?.play('sfx_hero_atk_heavy'); else g.audio?.playRef(A.id);
+    if (g.cityReview && !hit.projectile) g.audio?.play('sfx_brave_swing', { vol:.65 });
+    else if (hit.heavy) g.audio?.play('sfx_hero_atk_heavy'); else g.audio?.playRef(A.id);
     if (hit.projectile) {
       const p = hit.projectile;
-      g.projectiles.spawn({ team: 'hero', x: h.x + h.face.x * 0.6, z: h.z + h.face.z * 0.6, dir: h.face, speed: p.speed, range: p.range, r: p.r, dmg: hit.dmg, knock: hit.knock, homing: p.homing, pierce: (p.pierce ?? 0) + (g.bless.has('bless07_c') && h.id === 'baizhi' ? 1 : 0), color: h.color, hero: h, meta: { attackId: A.id } });
+      g.projectiles.spawn({ team: 'hero', x: h.x + h.face.x * 0.6, z: h.z + h.face.z * 0.6, dir: h.face, speed: p.speed, range: p.range, r: p.r, dmg: hit.dmg, knock: hit.knock, homing: p.homing, pierce: (p.pierce ?? 0) + (g.bless.has('bless07_c') && h.id === 'baizhi' ? 1 : 0), color: h.color, hero: h, meta: g.cityReview ? o : { attackId: A.id } });
     } else {
       for (const f of g.foes) {
         if (f.dead) continue;
         if (hitShape(hit.hitbox, h, h.face, f, f.radius)) this.dealDamage(f, hit.dmg, { ...o, dir: h.face });
       }
       const hb = hit.hitbox, r = hb.r ?? hb.len;
-      g.fx.disc(h.x + h.face.x * r * 0.5, h.z + h.face.z * r * 0.5, Math.min(1.6, r * 0.55), h.color, 0.12);
+      if (g.cityReview) g.fx.sweep(h, hit);
+      else g.fx.disc(h.x + h.face.x * r * 0.5, h.z + h.face.z * r * 0.5, Math.min(1.6, r * 0.55), h.color, 0.12);
       this.bf.attackWave(h, hit, last);
     }
     h.combo++;

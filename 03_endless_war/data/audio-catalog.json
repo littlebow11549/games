@@ -1782,6 +1782,40 @@
    "status": "等待外部交付"
   }
  ],
+ "mazeSfx": [
+  {
+   "id": "sfx_brave_hit",
+   "runtime": "assets/runtime/audio/sfx/brave_guy_sfx14_brave_hit_light.wav",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/brave_guy_sfx14_brave_hit_light.wav",
+    "assets/runtime/audio/sfx/brave_guy_sfx16_brave_hit_snap.wav",
+    "assets/runtime/audio/sfx/brave_guy_sfx15_brave_hit_sharp.wav"
+   ],
+   "priority": 3,
+   "maxVoices": 2,
+   "status": "已交付"
+  },
+  {
+   "id": "sfx_brave_heavy",
+   "runtime": "assets/runtime/audio/sfx/brave_guy_sfx13_brave_hit_heavy.wav",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/brave_guy_sfx13_brave_hit_heavy.wav"
+   ],
+   "priority": 2,
+   "maxVoices": 2,
+   "status": "已交付"
+  },
+  {
+   "id": "sfx_brave_swing",
+   "runtime": "assets/runtime/audio/sfx/brave_guy_sfx17_brave_swing_whoosh.wav",
+   "runtimeVariants": [
+    "assets/runtime/audio/sfx/brave_guy_sfx17_brave_swing_whoosh.wav"
+   ],
+   "priority": 3,
+   "maxVoices": 2,
+   "status": "已交付"
+  }
+ ],
  "duelSfx": [
   {
     "id": "sfx_kaiju_orb_shatter",

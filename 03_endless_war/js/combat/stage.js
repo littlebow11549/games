@@ -1,4 +1,5 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
+import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
 import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
 import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
@@ -42,6 +43,7 @@ export class Stage {
   installArt(bundle) {
     this.art = bundle;
     mountRoom(this, bundle.stage);
+    if (this.roomArt && this.g.cityReview) this.scenery = installCity(this);
     if (this.core && !this.core.dead && !this.core.mesh.userData.coreArt) mountCore(this.core, bundle.prop_nestcore);
   }
 
@@ -110,6 +112,7 @@ export class Stage {
     const g = this.g, h = g.party.active;
     this.time += dt;
     this.roomArtMixer?.update(dt);
+    this.scenery?.update(dt);
     for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
     let r = roomAt(this.map, h.x, h.z);
     if (this.partyRadius && r?.fight && !this.rooms[r.id].cleared && !this.rooms[r.id].active) {
@@ -356,6 +359,7 @@ export class Stage {
   }
 
   dispose() {
+    this.scenery?.dispose();
     removeRoom(this);
     this.g.scene.remove(this.box.group); this.box.dispose();
     for (const p of this.pickups) { this.g.scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }

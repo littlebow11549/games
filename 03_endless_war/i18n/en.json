@@ -325,8 +325,8 @@
  "menu.stage.6-1": "Mirror Abyss",
  "menu.desc.6-1": "Cross the mirror and discover the truth."
 ,
- "duel.qiLost": "Qi −{n}",
- "duel.emptyQiHit": "Qi depleted · Damage ×{n}",
+ "duel.qiLost": "Fighting Spirit −{n}",
+ "duel.emptyQiHit": "Fighting Spirit depleted · Damage ×{n}",
  "duel.bossComeback": "The Boss Strikes Back",
  "duel.banter.zhuyan.0.c": "Think you can hold this city together?",
  "duel.banter.zhuyan.0.p": "Only one way to find out.",

@@ -54,6 +54,7 @@ export class Game {
     document.addEventListener('visibilitychange', () => { this.last = 0; });
   }
 
+  get cityReview() { return this.flags.cityReview === '1' || (this.evaluating && this.flags.cityReview !== '0'); }
   get evaluating() { return !!(this.flags.dev || this.flags.quickPass); }
   get diff() { return getDifficulty(this.data.difficulty, this.save.data.settings.difficulty); }
   get reduceMotion() { return this.flags.reduce || this.save.data.settings.reduceMotion || matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
@@ -95,7 +96,9 @@ export class Game {
     this.input.reset(); this.phase = 'combat';
     this.hud.bossBar(null);
     this.hud.closeOverlay();
-    this.audio?.play('sfx_ui_confirm'); this.audio?.preloadStage(); this.hasPlayed = true;
+    this.audio?.play('sfx_ui_confirm'); this.audio?.preloadStage();
+    if (this.cityReview) this.audio?.preload(this.audio.catalog.mazeSfx.map(s => s.id));
+    this.hasPlayed = true;
     if (briefing) this.briefing(true);
     this.start();
   }
@@ -181,7 +184,7 @@ export class Game {
   applyBlessing(c) { this.bless.pick(c); this.party.bf.refresh(); this.audio?.play('sfx_pickup_blessing'); }
   toScreen(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.camera); return { sx: v.x * 0.5 + 0.5, sy: -v.y * 0.5 + 0.5 }; }
   /** 命中火花（貼圖 fx_manga_hit_spark）：受 presentation.json global.hitSpark 的上限約束。 */
-  spark(target, priority = 'normal') { if (!target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) * 0.6, target.z); this.pres.hitSpark(p.sx, p.sy, priority); }
+  spark(target, priority = 'normal', hero = null) { if (!target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) * 0.6, target.z); this.pres.hitSpark(p.sx, p.sy, priority, hero); }
   ono(id, target, priority) { if (!id || !target) return; const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z); this.pres.onomatopoeia(id, p.sx, p.sy, priority); }
 
   // ---------- 主迴圈 ----------
@@ -230,6 +233,7 @@ export class Game {
     for (const f of this.foes) f.update(dt);
     this.separate();
     this.projectiles.update(dt);
+    if (this.cityReview) this.party.contact.flush(this);
     this.fx.update(dt, this.party.active);
     this.stage.update(dt);
     this.foes = this.foes.filter((f) => !f.dead);

@@ -23,7 +23,7 @@ const quickPass = q.get('quickpass') === '1';
 const dev = !quickPass && q.get('dev') === 'all';
 const requestedStage = q.get('stage');
 const flags = {
-  dev, quickPass, reduce: q.get('reduce') === '1',
+  dev, quickPass, cityReview: q.get('maze'), reduce: q.get('reduce') === '1',
   autostart: requestedStage,
   enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
 };

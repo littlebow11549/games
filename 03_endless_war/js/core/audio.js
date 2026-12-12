@@ -57,7 +57,7 @@ export class GameAudio {
   constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
-    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? [])].map((s) => [s.id, s]));
+    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? [])].map((s) => [s.id, s]));
     this.musicDefs = new Map(this.catalog.music.map((m) => [m.id, m]));
     this.refs = new Map();
     for (const s of this.catalog.sfx) for (const r of s.refs ?? []) { if (!this.refs.has(r)) this.refs.set(r, []); this.refs.get(r).push({ id: s.id, windup: WINDUP.test(`${s.hook} ${s.event}`) }); }

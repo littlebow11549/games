@@ -83,6 +83,44 @@ export class Fx {
     t.k = k; t.pulse = pulse;
   }
 
+  // Draw the sweep in world space, tapering both ends to a point. A hot
+  // core and two elemental trails share one draw and the actual attack reach.
+  sweep(h, hit) {
+    if (this.reduce() || this.items.length > 58) return;
+    const hb = hit.hitbox, thrust = hb.shape === 'rect', reach = hb.r ?? hb.len;
+    const vertices = [], colors = [], index = [];
+    const core = new THREE.Color(0xfffce2), tint = new THREE.Color(h.color);
+    const sign = h.combo % 2 ? -1 : 1;
+    for (let lane=0; lane<3; lane++) {
+      for (let i=0;i<=24;i++) {
+        const t=i/24, taper=Math.sin(Math.PI*t), k=vertices.length/3;
+        const angle=(t-.5)*(hb.arc ?? 0)*Math.PI/180;
+        const jitter=thrust && lane ? Math.sin(i*2.31+lane)*.12*taper : 0;
+        for (const side of [-1,1]) {
+          const width=side*taper*(hit.heavy ? .16:.102)*(lane ? .37:1);
+          const radius=reach*(.87-lane*.105)+width;
+          const x=thrust ? (lane===0?0:lane===1?.32:-.32)*taper+width+jitter : radius*Math.sin(angle);
+          const z=thrust ? .35+(reach-.35)*t : radius*Math.cos(angle);
+          vertices.push(sign*x,.84+lane*.08+(t-.5)*.77+jitter,z);
+          colors.push(...(side>0 && lane===0 ? core : tint).toArray());
+        }
+        if(i>0) index.push(k-2,k-1,k,k-1,k,k+1);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    geo.setIndex(index);
+    const m = new THREE.Mesh(geo,new THREE.MeshBasicMaterial({
+      vertexColors:true, side:THREE.DoubleSide, transparent:true, depthWrite:false,
+    }));
+    m.position.set(h.x,0,h.z);
+    const yaw=yawOf(h.face);
+    m.rotation.y=yaw;
+    this.scene.add(m);
+    this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .21 : .15,yaw,turn:thrust ? 0:sign*.46});
+  }
+
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }
@@ -245,7 +283,11 @@ export class Fx {
       i.age += dt;
       const p = i.age / i.life;
       if (i.kind === 'flash') { i.m.scale.setScalar(i.r * (0.4 + 0.6 * Math.min(1, p))); i.m.material.opacity = 0.8 * (1 - p); }
-      else i.m.material.opacity = 1 - p;
+      else if (i.kind === 'sweep') {
+        i.m.rotation.y = i.yaw + i.turn * (p - .32);
+        i.m.scale.setScalar(.86 + .16 * smooth(p * 2));
+        i.m.material.opacity = Math.max(0,1-p*p);
+      } else i.m.material.opacity = 1 - p;
       if (p >= 1) { this.scene.remove(i.m); i.m.geometry.dispose(); i.m.material.dispose(); return false; }
       return true;
     });

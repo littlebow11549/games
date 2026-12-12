@@ -71,10 +71,10 @@ export class Presentation {
   get cutActive() { return !!this.cut.current; }
 
   /** 衝擊格：intensity 0～1（速度線）、invert（黑白反轉一幀）、hitstop（秒，上限 maxHitstopSec）。 */
-  impact({ intensity = 0.5, invert = false, hitstop = 0.05 } = {}) {
+  impact({ intensity = 0.5, invert = false, hitstop = 0.05, silent = false } = {}) {
     const max = this.cfg.global.impactFrame.maxHitstopSec;
     this.hitstop = Math.max(this.hitstop, Math.min(max, hitstop));
-    this.audio?.play(invert ? 'sfx_pres_impact_invert' : 'sfx_pres_impact_heavy');
+    if (!silent) this.audio?.play(invert ? 'sfx_pres_impact_invert' : 'sfx_pres_impact_heavy');
     if (this.reduce()) return;
     if (invert || intensity >= 0.7) this.mangaPanel('focus', 0.24); // 暴擊 0.7、破防／首領階段 invert
     else if (intensity >= 0.45) this.mangaPanel('speed', 0.16); // 重擊
@@ -90,7 +90,7 @@ export class Presentation {
   }
 
   /** 命中火花：超過同屏數量或每秒次數上限就略過（不排隊補放）；減少動態不顯示。DOM 精靈圖逐格播放一次。 */
-  hitSpark(sx, sy, priority = 'normal') {
+  hitSpark(sx, sy, priority = 'normal', hero = null) {
     if (this.reduce() || !this.sparkLayer) return false;
     if (!this.sparkLimit.tryFlash(this.clock)) { this.stats.sparkSkipped++; return false; }
     const r = this.sparkQ.push(this.clock, { priority });
@@ -98,8 +98,19 @@ export class Presentation {
     const el = document.createElement('i');
     el.className = `spark ${priority}`; el.dataset.assetId = 'fx_manga_hit_spark';
     el.style.left = `${Math.min(0.95, Math.max(0.05, sx)) * 100}%`; el.style.top = `${Math.min(0.9, Math.max(0.1, sy)) * 100}%`;
+    if (hero) {
+      el.classList.add('contact');
+      el.style.setProperty('--ink', hero.css || '#ffc456');
+      el.style.setProperty('--hue', ({ shenting:'222deg', baizhi:'136deg' })[hero.id] ?? '0deg');
+      el.style.setProperty('--tilt', hero.face.x < 0 ? '24deg' : '-24deg');
+    }
     this.sparkLayer.appendChild(el); this.stats.sparks++;
-    setTimeout(() => el.remove(), this.sparkQ.life * 1000);
+    if (hero) {
+      el.addEventListener('animationend', event => {
+        if (event.animationName === 'contact-fade') el.remove();
+      });
+    }
+    setTimeout(() => el.remove(), hero ? 1000 : this.sparkQ.life * 1000);
     return true;
   }
 
