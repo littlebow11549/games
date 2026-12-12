@@ -1,0 +1,354 @@
+{
+  "format": "rgba8",
+  "order": "row-major",
+  "effects": [
+    {
+      "id": "flame",
+      "label": "火焰",
+      "source": "assets/source/pic/fx/endless_war_fx_flame_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 4,
+      "cell": 256,
+      "frames": 16,
+      "playback": "loop",
+      "fps": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "fb9aa40efac6971faead467765c58654a7daa8723bfe46896973961779ad6029",
+      "runtime": "assets/runtime/fx/elements/flame.webp"
+    },
+    {
+      "id": "fire_feather",
+      "label": "火羽",
+      "source": "assets/source/pic/fx/endless_war_fx_fire_feather_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 4,
+      "cell": 256,
+      "frames": 16,
+      "playback": "loop",
+      "fps": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "20c390b1ec4e2ef54e1cd1c87d11018fb6a49e3200beda27c58c1d81d5d40612",
+      "runtime": "assets/runtime/fx/elements/fire_feather.webp"
+    },
+    {
+      "id": "lightning_blue",
+      "label": "藍白分岔閃電",
+      "source": "assets/source/pic/fx/endless_war_fx_lightning_blue_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 2,
+      "usedRows": 2,
+      "cell": 512,
+      "frames": 4,
+      "playback": "variant",
+      "fps": 0,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7766afd67f37f71d962a6e1b955681d45b83b88c6a3bd5007c1c9617fcf844ad",
+      "runtime": "assets/runtime/fx/elements/lightning_blue.webp"
+    },
+    {
+      "id": "lightning_violet",
+      "label": "紫電分岔閃電",
+      "source": "assets/source/pic/fx/endless_war_fx_lightning_violet_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 2,
+      "usedRows": 2,
+      "cell": 512,
+      "frames": 4,
+      "playback": "variant",
+      "fps": 0,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "1fd32384e0093b859bdfa6b0d8c5134836c0b636858474ad63e215f3ca317e33",
+      "runtime": "assets/runtime/fx/elements/lightning_violet.webp"
+    },
+    {
+      "id": "foxfire",
+      "label": "青白狐火",
+      "source": "assets/source/pic/fx/endless_war_fx_foxfire_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "7930d9dc3418bfc2f76654bb5290d72330d13607019cfb63f260a2ecbf6913af",
+      "runtime": "assets/runtime/fx/elements/foxfire.webp"
+    },
+    {
+      "id": "sacred_feather",
+      "label": "白金聖羽",
+      "source": "assets/source/pic/fx/endless_war_fx_sacred_feather_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c6854fd8bae5c0c9c4cc28f7c918960874732e8ac2a37c506868ed9f55b36e23"
+    },
+    {
+      "id": "halo",
+      "label": "白金光環",
+      "source": "assets/source/pic/fx/endless_war_fx_halo_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2b303cfd17a5abf770c17fe2b5f5fe8ba9b91a74deb9f4e6a5b377f82afb870c",
+      "runtime": "assets/runtime/fx/elements/halo.webp"
+    },
+    {
+      "id": "splash",
+      "label": "水花",
+      "source": "assets/source/pic/fx/endless_war_fx_splash_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3e1721beb68d4b625653691438d3a21bf7fb6bfe0f0cfbba9cdb6deec9e07cba"
+    },
+    {
+      "id": "wave",
+      "label": "浪線",
+      "source": "assets/source/pic/fx/endless_war_fx_wave_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "3abed9c7d2ded085ff25b820b6da9c5e91dc72ed8805927e27253f94b259e37f"
+    },
+    {
+      "id": "rocks",
+      "label": "岩塊",
+      "source": "assets/source/pic/fx/endless_war_fx_rocks_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "4e1755a834c0f5850c33917f5cb9caf92204882c3ead549936089f597cf1a680"
+    },
+    {
+      "id": "shards",
+      "label": "碎石",
+      "source": "assets/source/pic/fx/endless_war_fx_shards_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "59d29dcade5019074d40dfdeba808f85a84c3c92d4671e992cd7bf3c75483544"
+    },
+    {
+      "id": "beast_core",
+      "label": "獸核脈光",
+      "source": "assets/source/pic/fx/endless_war_fx_beast_core_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "2e25d7af09b74bf5b35ac15b9c4cb88846707917a045e007e44aafdb5a302078"
+    },
+    {
+      "id": "awakening",
+      "label": "人性回歸",
+      "source": "assets/source/pic/fx/endless_war_fx_awakening_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "89c6e28a015cd13ec094714b86a19db89c5bf0c31d742356a6324c992ac38de7"
+    },
+    {
+      "id": "reverse_clock",
+      "label": "逆熵時鐘",
+      "source": "assets/source/pic/fx/endless_war_fx_reverse_clock_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 3,
+      "cell": 256,
+      "frames": 12,
+      "playback": "loop",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "142217ae48cdae2d9d90566450ef635fe0c823cc8b4b380d4cb613eb11ee302c"
+    },
+    {
+      "id": "mirror_crack",
+      "label": "鏡面裂痕",
+      "source": "assets/source/pic/fx/endless_war_fx_mirror_crack_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 2,
+      "usedRows": 2,
+      "cell": 512,
+      "frames": 4,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "85332b75a520d994a8cd2039c04f5aaf495aa886812880c73a4579298eb9ab35"
+    },
+    {
+      "id": "building_dust",
+      "label": "建築碎裂塵爆",
+      "source": "assets/source/pic/fx/endless_war_fx_building_dust_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 4,
+      "cell": 256,
+      "frames": 16,
+      "playback": "once",
+      "fps": 16,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "c62c73d4cf570bbe10e29da65f869a26d9e3948a6d46b1fbc489744f4145eafd"
+    },
+    {
+      "id": "wing_sweep",
+      "label": "火翼掃擊殘影",
+      "source": "assets/source/pic/fx/endless_war_fx_wing_sweep_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "6c5f1772e5616cfdc3717b5d2acf1e0786d5f8d7aadef285b23e25c95589e559"
+    },
+    {
+      "id": "footprint",
+      "label": "巨獸腳印衝擊",
+      "source": "assets/source/pic/fx/endless_war_fx_footprint_v1.png",
+      "width": 1024,
+      "height": 1024,
+      "columns": 4,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 8,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "08b24b0250611d8dbf9aa08af5e4a58de2f4778af07c2301d183d8589e7b5cab"
+    },
+    {
+      "id": "dodge_echo",
+      "label": "閃避殘影",
+      "source": "assets/source/pic/fx/endless_war_fx_dodge_echo_v1.png",
+      "width": 512,
+      "height": 512,
+      "columns": 2,
+      "usedRows": 2,
+      "cell": 256,
+      "frames": 4,
+      "playback": "once",
+      "fps": 12,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sha256": "40eb8ce18f02a2f7e0478eb5b5ebff61aa1fb6ab75305356bb3942283c5576a9"
+    }
+  ]
+}

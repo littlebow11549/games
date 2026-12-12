@@ -228,6 +228,7 @@ export class Party {
     const s = (inWin && this.skillOf('dodge')) || this.skillOf('tap');
     if (!s || (h.cds[s.id] ?? 0) > 0) return;
     h.cds[s.id] = s.cd * (1 - this.g.bless.cdr('skill')); this.skillHits = 0;
+    this.g.spiritArt?.cast(h);
     this.runSkill(s, h, {});
     this.bf.skillCast(s, h);
     if (s.id.endsWith('flamedash') || s.kind === 'chain') this.g.ono(s.kind === 'chain' ? 'ono_pi' : 'ono_xiu', h, 'normal');
@@ -236,6 +237,7 @@ export class Party {
   runSkill(s, h, extra) {
     const g = this.g, p = s.params, o = { skill: true, skillId: s.id, ...extra };
     g.audio?.playRef(s.id);
+    g.fx.elementArt?.cast(s.id, h);
     const circle = (r, dmg, extraO = {}, groundKind) => {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
       if (!groundKind || !g.fx.groundArt?.show(groundKind, h, r, 0.25)) g.fx.disc(h.x, h.z, r, h.color, 0.25);
@@ -249,7 +251,7 @@ export class Party {
         for (let i = 0; i < p.jumps + (g.bless.has('bless02_b') ? 1 : 0); i++) {
           const t = g.foes.filter((f) => !f.dead && !hit.has(f) && Math.hypot(f.x - from.x, f.z - from.z) <= (i === 0 ? p.range : p.hop)).sort((a, b) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(b.x - from.x, b.z - from.z))[0];
           if (!t) break;
-          hit.add(t); g.fx.bolt(from, t); this.dealDamage(t, dmg, { ...o, stun: p.stun, knock: 2, dir: normalize(t.x - from.x, t.z - from.z) });
+          hit.add(t); g.fx.bolt(from, t, undefined, undefined, true); this.dealDamage(t, dmg, { ...o, stun: p.stun, knock: 2, dir: normalize(t.x - from.x, t.z - from.z) });
           dmg *= p.decay; from = t;
         }
         break;
@@ -269,7 +271,7 @@ export class Party {
         break;
       }
       case 'landing_aoe': circle(p.r, p.dmg, { knock: p.knock, tagIn: true }); break;
-      case 'strike_nearest': { const t = this.nearest(h, p.range); if (t) { g.fx.bolt({ x: t.x, z: t.z - 4 }, t, 0xffffff); this.dealDamage(t, p.dmg, { ...o, stun: p.stun, tagIn: true }); } break; }
+      case 'strike_nearest': { const t = this.nearest(h, p.range); if (t) { g.fx.bolt({ x: t.x, z: t.z - 4 }, t, 0xffffff, 0.18, true); this.dealDamage(t, p.dmg, { ...o, stun: p.stun, tagIn: true }); } break; }
       case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; g.fx.ring(h.x, h.z, 1.8); break;
       default:
     }
@@ -316,6 +318,7 @@ export class Party {
   tryUlt() {
     const g = this.g, h = this.active, bond = this.bondFor(), u = bond ?? h.def.ult, cost = bond ? g.data.resonance.bonds.trigger.meterCost : u.cost;
     if (g.meter < cost) { g.hud?.toast(t('hud.meterNotFull')); return; }
+    g.spiritArt?.cast(h);
     g.meter -= cost; this.skillHits = 0; this.bf.feather('ult');
     if (!bond) g.overdrive.gain(h.id, g.data.resonance.overdrive.gain.ultCast);
     const sec = bond ? 0.8 : u.params.castSec;
@@ -337,7 +340,7 @@ export class Party {
     else if (ult.kind === 'leap_slam') circle(p.r, p.dmg, { burn: { dps: p.burnDps, sec: p.burnSec }, knock: 8, heavy: true });
     else if (ult.kind === 'multi_bolt') {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);
-      for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
+      for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3, true); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
       for (const o of this.heroes) this.heal(o, o.maxHp * p.healPct);
       h.dot = null; g.overdrive.purify(p.overdriveMinus); g.fx.ring(h.x, h.z, 6, h.color, 0.5);
