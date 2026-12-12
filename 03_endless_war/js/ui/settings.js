@@ -23,14 +23,16 @@ export function buildUltimateGallery(defs = []) {
     names.append(hero, skill);
     item.append(icon, names);
     if (id === 'weiyan') {
-      const cutin = document.createElement('img');
+      const cutin = document.createElement('div');
       cutin.className = 'set-ult-approved';
-      cutin.alt = skill.textContent;
-      cutin.width = 270; cutin.height = 442;
-      cutin.loading = 'lazy'; cutin.decoding = 'async';
-      const approved = new URL('../../assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png', import.meta.url);
-      approved.search = art.search;
-      cutin.src = approved.href;
+      const files = ['weiyan_bg','weiyan','weiyan_fx'];
+      if (document.documentElement.lang === 'zh-Hant') files.push('title_weiyan_zh-Hant');
+      for (const file of files) {
+        const layer = new Image();
+        layer.alt = ''; layer.loading = 'lazy'; layer.decoding = 'async';
+        const url = new URL('../../assets/runtime/ui/ult-gallery/'+file+(file === 'weiyan_bg' ? '.webp' : '.png'), import.meta.url);
+        url.search = art.search; layer.src = url.href; cutin.append(layer);
+      }
       item.append(cutin);
     }
     items.appendChild(item);

@@ -1,5 +1,6 @@
 // 巨獸決戰入口：正式 1-2 喚醒結算與既有 QA 入口共用。
 import { t } from '../core/i18n.js';
+import { playStory } from '../ui/story.js';
 import { cityIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
 import { KaijuBattle } from './stage.js';
@@ -12,6 +13,12 @@ export async function startKaiju(game, n = 1, opts = {}) {
   const response = await fetch(`data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`);
   if (!response.ok) throw new Error('Kaiju data unavailable');
   const data = await response.json();
+  const form = n === 6 && game.evaluating ? opts.form : null;
+  if (form === 'mirror') {
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:'bgm_s-reveal', hp:40, cpuHit:0.45 });
+  } else if (form === 'true') {
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), fakeTargets:2 });
+  }
   if (opts.canStart && !opts.canStart()) return null;
   game.input?.reset();
   if (n === 1 && opts.intro) {
@@ -30,7 +37,11 @@ export async function startKaiju(game, n = 1, opts = {}) {
     opts.onStart?.(battle);
   };
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; opts.onExit?.(b.m?.over ?? null); } });
+    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; if (!form && game.audio?.wantMusic) game.audio.wantMusic = null; current = null; opts.onExit?.(b.m?.over ?? null); } });
+    b.form = form;
+    if (game.evaluating && game.flags?.director && n <= 5) {
+      b.interlude = signal => playStory(b.v.el,['duel'+n],{reduce:b.reduce,signal});
+    }
     b.evaluating = game.evaluating;
     b.present = game.pres;
     b.playHero = id => highlight(game, id, () => b.alive);

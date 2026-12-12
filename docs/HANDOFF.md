@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》20261212c2 衛焰原畫修復、巨獸戰與介面評測、片尾交 DOT。[盤點與操作入口](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#20261212c2衛焰清晰度與全遊戲介面盤點)
+
 《無盡之戰》c1 評測新增六張共鳴守護靈與五組合力技、我方資源常滿。[入口及驗收](handoffs/2026-12-12-game-hub-and-ultimate-flow.md)
 
 《無盡之戰》b6：第一場巨獸戰接入巨靈畢方 V2、沈霆雷槍、三人動作及治療魔法。[接入位置與驗收](handoffs/2026-12-12-endless-war-first-kaiju-bifang.md)

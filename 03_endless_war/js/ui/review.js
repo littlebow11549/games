@@ -1,13 +1,27 @@
 // 評測用劇情路徑。未完成的地城不建立 Stage，也不登記勝利或獎勵。
 import { t } from '../core/i18n.js';
-import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW } from './story.js';
+import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
 const highlights = {
   '1-2': 'weiyan', '2-1': 'yueli', '2-2': 'hailan', '3-2': 'baizhi',
   '4-2': 'shipo', '5-2': 'shenting', '6-1': 'divine',
 };
-export function chapter(id) {
+const duels = {
+  '2-2': [['net'], ['cg08','harbour']],
+  '3-2': [['sleeve'], ['shield','cg10','cg11','cg12','empty']],
+  '4-2': [['ledger'], ['cg14','names']],
+  '5-2': [['seat','cg16'], ['cg17','lantern','cg18','dawn','cg19']],
+};
+export function chapter(id, director = false) {
+  if (director === true && id === '1-2') return {
+    scenes: CITY_BEFORE.flatMap(key => CITY_BEATS[key]), ult: highlights[id],
+    fight: 1, ending: CITY_BEATS.after_duel,
+  };
+  if (director === true && duels[id]) {
+    const [scenes, ending] = duels[id];
+    return { scenes, ending, ult:highlights[id], fight:Number(id[0]) };
+  }
   const extra = id === '6-1';
   return {
     scenes: extra ? ['cg20', 'cg21', 'cg22', 'cg23'] : STORY_CHAPTER_REVIEW[id],
@@ -26,16 +40,16 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
     showMap();
   };
   const story = ids => playStory(root, ids, { reduce: game.reduceMotion, onMap: () => { back = true; } });
-  const launch = async n => {
+  const launch = async (n, form) => {
     const { startKaiju } = await import('../kaiju/index.js');
-    await new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       startKaiju(game, n, {
         intro: n === 1, difficulty: game.save.settings.difficulty, onExit: resolve,
-        skippable: true,
+        skippable: true, form,
       }).catch(reject);
     });
   };
-  async function run(start, fightOnly = false) {
+  async function run(start, fightOnly = false, one = false) {
     if (busy || game.storyOn || game.kaijuOn || !order.includes(start)) return;
     busy = true; back = false;
     if (game.phase !== 'menu') game.toMenu();
@@ -44,22 +58,33 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
     root.classList.add('ew-reviewing');
     game.storyOn = true;
     try {
+      const mirror = async () => {
+        await loadExtraChapter(fetchJson);
+        const { runMirror } = await import('./mirror.js');
+        return runMirror(game, story, () => back, form => launch(6, form));
+      };
+      if (one && fightOnly && start === '6-1') {
+        await loadExtraChapter(fetchJson);
+        const { showEnding } = await import('./ending.js');
+        return await showEnding(game, true);
+      }
+      if (fightOnly && start === '6-1') return await mirror();
       if (fightOnly) {
         await launch(Number(start[0]));
         return;
       }
       for (const id of order.slice(order.indexOf(start))) {
         select(id);
-        if (id === '6-1') await loadExtraChapter(fetchJson);
-        const { scenes, ult, fight, ending } = chapter(id);
+        if (id === '6-1') { await mirror(); break; }
+        const { scenes, ult, fight, ending } = chapter(id, game.flags.director);
         if (ult && ult !== 'weiyan') game.pres.warmComposition(ult);
         if (ult === 'weiyan') game.pres.warmApprovedArt();
         await story(scenes);
         if (back) break;
         if (ult) await highlight(game, ult);
-        if (fight) await launch(fight);
+        if (fight && await launch(fight) === 'lose') break;
         if (ending.length) await story(ending);
-        if (back) break;
+        if (back || one) break;
       }
     } catch (err) {
       console.error(err);

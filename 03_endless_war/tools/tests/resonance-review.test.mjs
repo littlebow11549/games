@@ -20,3 +20,99 @@ test('六名守護靈與五組合力技有圖、有繁中原字稿、英日有�
     if (move.heroes) for (const id of move.heroes) assert.ok(heroes.some(h=>h.id===id));
   }
 });
+
+import { chapter } from '../../js/ui/review.js';
+import { echoStep } from '../../js/ui/mirror.js';
+import { loadStory, loadCityScript, loadExtraChapter, storyLines } from '../../js/ui/story.js';
+import { t } from '../../js/core/i18n.js';
+import { existsSync } from 'node:fs';
+
+test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 CG 可讀',async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  assert.ok(await loadCityScript(json));
+  const city = chapter('1-2', true);
+  assert.equal(city.fight,1);
+  assert.equal(storyLines(city.scenes).length,29);
+  assert.ok(!city.scenes.includes('cg06'));
+  assert.equal(storyLines(city.ending).length,7);
+  assert.equal(t(storyLines(city.ending)[0].key),'……救我……');
+  assert.deepEqual(chapter('1-2').scenes, ['cg03','cg04','cg05','cg06']);
+  await loadExtraChapter(json);
+  const final = chapter('6-1');
+  const reveal = storyLines(['cg21']).map(l=>t(l.key)).join('');
+  for (const motive of ['白崇','手套','神界','逆熵']) assert.ok(reveal.includes(motive));
+  for (const line of storyLines([...city.scenes,...city.ending,...final.scenes,...final.ending])) {
+    assert.notEqual(t(line.key),line.key);
+    const path = Number(line.img.slice(2)) >= 20 ? 'review/chapters/' : 'runtime/cg/';
+    assert.ok(existsSync(new URL('../../assets/'+path+line.img+'.webp',import.meta.url)));
+    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)));
+  }
+});
+
+test('回聲廊只有兩短一長可開門，錯誤輸入可就地重試', () => {
+  const play = notes => notes.reduce(echoStep,0);
+  assert.equal(play(['short','long']),0);
+  assert.equal(play(['short','short','short']),0);
+  assert.equal(play(['long','short','short','long']),3);
+});
+
+import { createMatch, planClash, resolveClash, chooseAction, cpuDefend } from '../../js/kaiju/rules.js';
+import { cueSeconds } from '../../js/ui/ending.js';
+test('神焰只在真身戰擊破三顆真珠後取得先攻與三倍大招', () => {
+  const hits = n => Array.from({length:n},()=>({judge:'hit'}));
+  for (const [divine,n,active] of [[false,3,false],[true,2,false],[true,3,true]]) {
+    const m = createMatch({data:readJson('data/combat/kaiju.json'),kaijuIndex:5});
+    m.divine = divine;
+    planClash(m);
+    const r = resolveClash(m,hits(n),{cHits:hits(9),fakeHits:1});
+    assert.equal(m.awakened,active);
+    assert.equal(r.winner,active?'p':'c');
+    if (active) {
+      m.p.energy = m.sh.energy.max;
+      assert.equal(chooseAction(m,'big').damage,3*m.sh.big.damage);
+      assert.equal(cpuDefend(m),'none');
+    }
+  }
+});
+test('片尾六張圖、獨立感謝句與 28.8 秒曲長', () => {
+  const {text} = readJson('data/story/review.zh-Hant.json');
+  assert.equal(text['ed.thanks'],'謝謝你陪我走到這裡。');
+  assert.equal(cueSeconds.length,8);
+  assert.equal(cueSeconds.at(-1),28.8);
+  for (const file of ['last-train.mp3',...Array.from({length:6},(_,i)=>'ed'+(i+1)+'.png')]) {
+    assert.ok(existsSync(new URL('../../assets/review/mirror/'+file,import.meta.url)));
+  }
+});
+
+test('五場巨獸戰有獨立戰中段落，喚醒和墜落留到戰後',async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  for (let n=1;n<=5;n++) {
+    const {scenes,ending,fight}=chapter(n+'-2', true);
+    assert.equal(fight,n);
+    const mid = storyLines(['duel'+n]);
+    assert.ok(mid.length>=4);
+    for (const line of [...storyLines(scenes),...mid,...storyLines(ending)]) {
+      assert.notEqual(t(line.key),line.key);
+      const folder=line.img.startsWith('keyart_')?'bg':'cg';
+      assert.ok(existsSync(new URL('../../assets/runtime/'+folder+'/'+line.img+'.webp',import.meta.url)));
+      if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)));
+    }
+    const aftermath=['','cg06','cg08','cg11','cg14','cg18'][n];
+    assert.ok(!scenes.includes(aftermath) && ending.includes(aftermath));
+  }
+  assert.ok(chapter('5-2',true).scenes.includes('cg16'));
+});
+
+test('衛焰原生人物、火羽、背景與透明藝術字保留原尺寸', () => {
+  for (const file of ['weiyan.png','weiyan_fx.png','title_weiyan_zh-Hant.png']) {
+    const img = asset(file);
+    assert.deepEqual([img.readUInt32BE(16),img.readUInt32BE(20)],file.startsWith('title')?[2172,724]:[1600,900]);
+  }
+  const bg = asset('weiyan_bg.webp');
+  assert.equal(bg.toString('ascii',12,16),'VP8L');
+  const dimensions = bg.readUInt32LE(21);
+  assert.deepEqual([1+(dimensions&16383),1+((dimensions>>>14)&16383)],[1600,900]);
+});

@@ -7,7 +7,7 @@ import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
-import { playBeat } from '../ui/story.js';
+import { playBeat, CITY_BEFORE } from '../ui/story.js';
 
 const OBJECTIVES = {
   '1-1': (k, s) => t(!k.has('floodlight') ? 'obj.11.tower' : !s.bossDead ? 'obj.11.beast' : 'obj.11.core'),
@@ -152,6 +152,12 @@ export class Stage {
     const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss']
       : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
+      if (g.flags?.director && this.id === '1-2') {
+        this.pendingSummon = sm;
+        g.awakening = false;
+        this.complete();
+        return;
+      }
       if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
       g.audio?.play('sfx_ui_confirm');
       this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
@@ -275,6 +281,7 @@ export class Stage {
     };
     // 研究室的戰鬥結束才揭露父女對話，先播過場，再呈現祝福。
     if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
+    else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
     else offer();
   }
 
@@ -307,7 +314,7 @@ export class Stage {
     if (!(this.g.flags.quickPass || this.g.flags.dev) || this.done) return false;
     this.done = true; this.pending = [];
     this.g.hud.bossBar(null);
-    if (this.id === '1-2') this.beat(['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
+    if (this.id === '1-2') this.beat(this.g.flags?.director ? CITY_BEFORE : ['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
   }
@@ -318,6 +325,7 @@ export class Stage {
   resolveClear(preview) {
     const g = this.g;
     const result = () => {
+      if (!preview && this.pendingSummon && g.evaluating) g.hud.banner(t('awaken.done'), t('awaken.gain', { name: this.pendingSummon.nameZh }));
       if (!preview) g.save.markClear(this.id);
       g.result = 'win'; g.audio?.play('sfx_ui_clear');
       g.hud.showEnd(true, this.endStats());

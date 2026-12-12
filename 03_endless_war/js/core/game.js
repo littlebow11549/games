@@ -109,8 +109,10 @@ export class Game {
       if (!current()) return;
       this.storyOn = false;
       this.input.reset();
-      if (outcome === 'win' || (!outcome && skippable)) result();
-      else this.toMenu();
+      if (outcome === 'win' || (!outcome && skippable)) {
+        if (this.flags.director) stage.beat('after_duel', result);
+        else result();
+      } else this.toMenu();
     };
     try {
       const { startKaiju } = await import('../kaiju/index.js');

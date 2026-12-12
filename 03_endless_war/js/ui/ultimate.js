@@ -3,7 +3,7 @@ import { t } from '../core/i18n.js';
 // 核准手機畫幅 184:128。原稿保留，依各張眼睛位置設定近景取景範圍。
 // width, left, top (%), 主色／深色／亮面／反光。預覽與實戰共用。
 export const ULT_STYLE = {
-  'weiyan-bifang': [100, 0, 0, '#E88826', '#c01900', '#ffcf36', '#fff2bd'],
+  'weiyan-bifang': [124, -13, 0, '#E88826', '#c01900', '#ffcf36', '#fff2bd'],
   shenting: [176, -54, -2, '#6F6CFF', '#4113b8', '#b594ff', '#f2eaff'],
   baizhi:   [173, -53, -5, '#3FD0A8', '#00735c', '#66ffd0', '#e0fff2'],
   yueli:    [169, -48, -7, '#cf98ff', '#8546cc', '#ffdf97', '#fff6dc'],
@@ -14,7 +14,8 @@ export const ULT_STYLE = {
 
 // The raster art spells these exact titles. Never pair it with a different translation or skill.
 export function warmTitle(root, key, requestedName) {
-  if (document.documentElement.lang !== 'zh-Hant' || key === 'weiyan-bifang') return;
+  if (document.documentElement.lang !== 'zh-Hant') return;
+  if (key === 'weiyan-bifang') key = 'weiyan';
   const name = key.startsWith('bond_') ? t('combat.bond.' + key + '.name') : t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
   if (requestedName !== undefined && requestedName !== name) return;
   const mark = root.querySelector('.ult-mark');

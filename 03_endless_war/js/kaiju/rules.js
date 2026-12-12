@@ -106,7 +106,9 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   const p = tally(m, pHits, 'p', fakeHits), c = tally(m, ch, 'c');
   if (m.sh.cpu.adapt) m.pRate = m.pRate * (1 - m.sh.cpu.adapt.weight) + p.ratio * m.sh.cpu.adapt.weight;
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
-  const winner = p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
+  // A gift for this clash only. Decoys never count as real hits.
+  m.awakened = !!m.divine && p.ok >= 3;
+  const winner = m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
   applyStreaks(m, winner);
   m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
@@ -136,7 +138,9 @@ export function chooseAction(m, kind) {
     go(m, 'defend'); return m.action;
   }
   const def = sh[kind]; s.energy -= def.cost;
-  let dmg = def.damage; const combo = s.comboReady; if (combo) { dmg *= sh.combo.damageMul; s.comboReady = false; }
+  let dmg = def.damage;
+  if (m.awakened && who === 'p' && kind === 'big') dmg *= 3;
+  const combo = s.comboReady; if (combo) { dmg *= sh.combo.damageMul; s.comboReady = false; }
   const target = who === 'p' ? m.c : m.p;
   const reflectRound = m.round % sh.defense.reflectEvery === 0;
   m.action = { who, kind, damage: Math.round(dmg), combo, reflectRound, windowMs: kind === 'big' ? sh.defense.bigWindowMs : sh.defense.smallWindowMs, reflectMs: sh.defense.reflectWindowMs, cutscene: cut(m, `${who === 'p' ? 'bifang_' : ''}${kind}`), target: who === 'p' ? 'c' : 'p', shielded: target.shield };
@@ -148,6 +152,7 @@ export function chooseAction(m, kind) {
 /** CPU 防禦（被打的是巨獸時）：回傳 'none'|'block'|'reflect'。 */
 export function cpuDefend(m) {
   const a = m.action, rng = m.rng;
+  if (m.awakened && a.who === 'p' && a.kind === 'big') return 'none';
   if (a.reflectRound && rng() < m.k.reflectChance) return 'reflect';
   return rng() < (a.kind === 'big' ? m.sh.cpu.defendBig : m.sh.cpu.defendSmall) ? 'block' : 'none';
 }

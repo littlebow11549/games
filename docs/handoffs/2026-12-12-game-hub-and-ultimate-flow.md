@@ -86,3 +86,31 @@ dd15929ef232d9ccaeb5f348898bbc37be7e8f30035ee57021009f66d788b641  03_endless_war
 - assets/source/pic/ui/ar044/ 的 endless_war_resonance_v1.png 為共鳴共用母圖，1254 方圖兩欄三排，依序衛焰、沈霆、白芷、月璃、海瀾、石破。沿用六張精靈設定，提示方向為斜俯衝、右上眼神、左下留招式字、少年漫畫硬邊和屬性逆光。格內四周各收 2px，623×414 WebP 無損。endless_war_bond_titles_zh-Hant_v1.png 1536×1024，兩欄三排前五格依 resonance.json 順序，末格備用。endless_war_bifang_title_zh-Hant_v1.png 2172×724 為衛焰靈獸第二拍專用。繁中招名採斜體硬黑邊與雙色金屬亮面。tools/art/split-resonance.mjs 記錄格位、跑 RGBA 比對，輸出 assets/runtime/ui/ult-gallery/。字左下，主圖中心，雙圖以角色個別偏移補正。
 - js/core/game.js、combat/party.js、summon.js、bless-fx.js、kaiju/index.js、stage.js 只在 quickpass=1 或 dev=all 常滿共鳴與我方五格能量，免技能、換人、閃避、獸魂及祝福計時冷卻。不縮短動作、強制開新召喚、灌滿敵方或靠空溢出增加失控。
 - 本機 Chromium 390×844 逐張檢查 11 張，844×390 試鍵盤 F、2→F、Shift、K 與觸控大招，確認共鳴 100、冷卻 0。17 畫面巡檢無腳本錯誤，12 個新檔 RGBA 比對通過。尚無實體 iPhone 驗收。提交時 Pages 尚待發布。圖解分頁與 1-2 劇情另批。
+
+## 20261212c2　衛焰清晰度與全遊戲介面盤點
+
+### 一般遊戲與評測共用
+
+- 衛焰「畢方焚天」第一拍曾從手機截圖擷取 184×128，再放大到遊戲尺寸。現在改載 AR-040 原始 1600×900 場景、人物及特效三層，另疊繁中 2172×724 藝術字，英日沿用各自招名。檔案在 assets/runtime/ui/ult-gallery/weiyan{_bg.webp,.png,_fx.png}。js/ui/presentation.js、ultimate.js、settings.js 及 css/game.css 共用。若高畫質素材未就緒仍可顯示舊圖。橫直式維持原切框比例、同一尺寸上限，含巨獸戰。保留共鳴第二拍、主選單、OP、地圖選區與出擊構圖。
+- 保留現有設計的畫面包括主選單、讀取、出擊、隊伍、鎖定、設定與暫停按鈕。勿覆蓋 DOT 已接的畢方 V2，勿把設定集放入遊戲。
+
+### 已補進評測的介面
+
+- 地圖、視窗、祝福、角色姓名、任務目標、通知及首領登場調整標題層級。暖金與青玉分別強調行動與狀態。九種擬聲字有三語文字和屬性配色。css/typography.css 與 assets/runtime/fonts/ew-display.otf 使用思源宋體系 Noto Serif CJK TC Black 子集，增字請重跑 tools/art/display-type.py。
+- 設定及暫停中的操作說明改為三個圖解分頁。js/ui/guide.js 支援繁中、英、日。鍵盤與觸控提示依階段切換。
+- 巨獸戰重排雙方名稱、血量、能量、比分、回合、倒數與攻防提示。支援選擇、反擊、防禦、勝敗告示共用戰鬥字樣。滿格時不再顯示多得能量。js/kaiju/stage.js、view.js 和 css/typography.css。
+- 青銅寶珠採 assets/runtime/ui/kaiju_orb.webp。點擊或 F／J 觸發十片碎裂、能量環、畫面震動及裝置支援時的 18 ms 震動，可減少動態。評測維持我方能量全滿。
+
+### 尚缺專屬美術或驗收
+
+1. AR-040 第 22～28 項的專屬姓名牌、大中小命中輪廓、敵方爪痕、回合與蓄力印記、招式消耗與不可用狀態仍需逐件核圖。勝敗已有即時字效，獨立結算插畫和 S/A/B/C 評級章未接。
+2. 房間目標與通知仍缺專屬小圖示。九組擬聲字目前為字型與樣式，若要逐字手繪仍需製作。石破、炎烈及白崇等缺完整對話半身像的段落沿用插圖或文字。
+3. AR-040 第 35 項編成抽屜的空位及鎖定狀態尚無完整使用流程。assets/runtime/ui/v2/ 的音樂、隊伍、圖鑑底框尚未啟用。圖鑑涉及劇透，待核定後再處理。
+4. 第二至五場以現有素材和即時演出銜接，缺件仍待補模型及影片。首場 14 支動態過場須依需求單逐支驗收。劇情增寫目前僅繁中。實體 iPhone 震動、Mac 鍵盤與低階裝置效能未驗收。
+
+### 劇情與 DOT 交接
+
+- 以下新內容限評測。從 03_endless_war/ 加上 ?quickpass=1&show=duel&chapter=1-2 進入，章號依序改成 2-2、3-2、4-2、5-2。?quickpass=1&show=city 可直接進朱厭。data/story/city-review.zh-Hant.json 收錄 22 段、91 句。戰前、首回合間與戰後穿插朱厭末班車、相柳漁網、夔與第三頻道、狍鴞名單、燭龍父女及歸隊。回合中暫停，演出後恢復。分鏡見 docs/art-requests/2026-12-11_endless-war_kaiju-cutscenes.md。
+- ?quickpass=1&stage=6-1 進終章。青銅鐘 F、F、J 後司鏡自白，新增輪迴與手套細節待核。鏡身兩回合後揭露帝江，強制 18 秒演出先表現無力，再由天光帶出上古神、解釋降臨並賜力。第二場單回合擊破三珠取得先手，按 2 釋放三倍穿防招式。兩段配樂依序為〈實惟帝江也〉及〈逆神之意〉。勝利才接片尾。js/ui/mirror.js、js/kaiju/index.js、rules.js、data/story/review.zh-Hant.json。終章為插畫評測，仍待正式模型。
+- ?quickpass=1&show=ending 可單看 28.8 秒替代過場。DOT 負責正式影片，請依 assets/records/ending_short/storyboard.md 製作。js/ui/ending.js 取 assets/review/mirror/ed1～6.png。ed5 已採用確認過的手部修正版，tools/art/split-mirror.mjs 保留此圖。僅下載已核准 Suno A 一次，原檔 assets/source/music/endless_war_bgm_36_last-train.mp3，遊戲版 last-train.mp3 已淡出。20 秒起 STAFF，25.2 秒起「謝謝你陪我走到這裡。」。正式影片交付前保留本段。
+- 本機 188 項測試全過，17 畫面巡檢無腳本錯誤。Chromium 兩倍像素密度檢查 390×844、844×390、640×320、360×800 大招三層皆載入 1600 px。檢查五戰第一回合、略過與戰後對話，未逐場打完。終章另測雙階段及銜接片尾。提交時尚待 Pages 更新。

@@ -21,6 +21,21 @@
      "speaker": "yueli",
      "key": "story.cg20.l3",
      "portrait": "portrait_yueli_sad"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg20.ext1",
+     "portrait": "portrait_shenting_neutral"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg20.ext2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg20.ext3",
+     "portrait": "portrait_weiyan_angry"
     }
    ]
   },
@@ -45,6 +60,72 @@
      "speaker": "shenting",
      "key": "story.cg21.l3",
      "portrait": "portrait_shenting_angry"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext1"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.ext2",
+     "portrait": "portrait_shenting_angry"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg21.ext3",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext4"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext5"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.ext6",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext7"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext8"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.ext9",
+     "portrait": "portrait_yueli_neutral"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext10"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext11"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.ext12",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext13"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.ext14",
+     "portrait": "portrait_shenting_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext15"
     }
    ]
   },
@@ -58,16 +139,77 @@
    "lines": [
     {
      "speaker": "narration",
-     "key": "story.cg22.l1"
+     "key": "story.cg22.b1"
     },
     {
      "speaker": "narration",
-     "key": "story.cg22.l2"
+     "key": "story.cg22.b2"
+    },
+    {
+     "speaker": "shu",
+     "key": "story.cg22.b3"
     },
     {
      "speaker": "weiyan",
-     "key": "story.cg22.l3",
-     "portrait": "portrait_weiyan_angry"
+     "key": "story.cg22.b4",
+     "portrait": "portrait_weiyan_neutral"
+    },
+    {
+     "speaker": "hu",
+     "key": "story.cg22.b5"
+    },
+    {
+     "speaker": "queen",
+     "key": "story.cg22.b6"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg22.b7",
+     "portrait": "portrait_baizhi_neutral"
+    },
+    {
+     "speaker": "dragon",
+     "key": "story.cg22.b8"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b9"
+    },
+    {
+     "speaker": "xingtian",
+     "key": "story.cg22.b10"
+    },
+    {
+     "speaker": "shu",
+     "key": "story.cg22.b11"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg22.b12",
+     "portrait": "portrait_shenting_neutral"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg22.b13",
+     "portrait": "portrait_baizhi_neutral"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.b14",
+     "portrait": "portrait_yueli_neutral"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b15"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg22.b16"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.b17",
+     "portrait": "portrait_weiyan_neutral"
     }
    ]
   },
@@ -79,6 +221,19 @@
    "stage": "hidden",
    "timing": "hidden_boss_mid",
    "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg23.ext1"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg23.ext2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.ext3",
+     "portrait": "portrait_weiyan_sad"
+    },
     {
      "speaker": "weiyan",
      "key": "story.cg23.l1",
@@ -92,6 +247,10 @@
      "speaker": "weiyan",
      "key": "story.cg23.l3",
      "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.power"
     }
    ]
   },
@@ -116,6 +275,15 @@
      "speaker": "weiyan",
      "key": "story.cg24.l3",
      "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.ext1"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg24.ext2",
+     "portrait": "portrait_shenting_smile"
     }
    ]
   }
@@ -127,9 +295,6 @@
   "story.cg21.l1": "辛苦了，孩子們。我等這一刻很久了。",
   "story.cg21.l2": "院長……你的臉！",
   "story.cg21.l3": "司鏡就是藏鏡者……原來一直是你。",
-  "story.cg22.l1": "儵與忽、西王母、刑天、燭龍降臨。",
-  "story.cg22.l2": "古神的力量，匯進衛焰的身體。",
-  "story.cg22.l3": "這次，換我們把時間往前推！",
   "story.cg23.l1": "神焰・畢方！",
   "story.cg23.l2": "火焰化為巨大神將，與叛神並立。",
   "story.cg23.l3": "我們不會被你倒轉！",
@@ -139,6 +304,82 @@
   "story.name.shenting": "沈霆",
   "story.name.sijing": "司鏡",
   "story.name.weiyan": "衛焰",
-  "story.name.yueli": "月璃"
+  "story.name.yueli": "月璃",
+  "story.cg20.ext1": "車站的鐘又響了。指針在往回走。",
+  "story.cg20.ext2": "那班車明明開走了……我又聽見他敲管子的聲音了。",
+  "story.cg20.ext3": "兩短，一長。別讓他再等一次。",
+  "story.cg21.ext1": "沈霆，左手還在抖？把拇指收進掌心。小時候我怎麼教你的？",
+  "story.cg21.ext2": "……別再用那個聲音跟我說話。",
+  "story.cg21.ext3": "我爸爸的研究筆記裡，為什麼有你的字？",
+  "story.cg21.ext4": "白崇問我，怎樣才能讓妳活下去。我把無限動力的最後一頁，放在了他桌上。",
+  "story.cg21.ext5": "他以為自己只要成功一次，就能救回女兒。我需要他成功無數次。",
+  "story.cg21.ext6": "你到底想回到哪一天？",
+  "story.cg21.ext7": "儵與忽鑿開我第七竅的前一天。那天，我還在神界。",
+  "story.cg21.ext8": "他們把我鎖進時間，逐我下來。我叫帝江。我要讓時間倒流，趕在那一鑿落下以前，回家。",
+  "story.cg21.ext9": "所以你等我們喚醒所有巨獸，等人、獸、神的心跳合在一起。",
+  "story.cg21.ext10": "那一瞬的秩序，足夠我讓世界倒退一步。你們稱它為奇蹟。我稱它為逆熵。",
+  "story.cg21.ext11": "每退一步，裂變就得重來。你們會忘記彼此。月璃，妳每救一個人，忘掉的那個名字，也在我這裡。",
+  "story.cg21.ext12": "那年下雪，你背著我和沈霆走了一整夜。這件事……你做過幾次？",
+  "story.cg21.ext13": "三百一十七次。第二次起，我就記得多帶一雙小手套。",
+  "story.cg21.ext14": "你記得我們怕冷，卻還是把我們丟回那場雪裡？",
+  "story.cg21.ext15": "……是。下一次，我也會去接你們。",
+  "story.cg23.ext1": "帝江六足踏下。這一次，衛焰單手托住了塌落的天空。",
+  "story.cg23.ext2": "衛焰。你讓開，我就能回家了。",
+  "story.cg23.ext3": "你教過我，回家的時候，要先數一數人有沒有到齊。",
+  "story.cg24.ext1": "衛焰在雪地裡撿到一雙小手套。左右兩隻，繡著不同的名字。",
+  "story.cg24.ext2": "這次，換我們自己走回去吧。",
+  "mirror.bell": "鏡淵　／　回聲廊",
+  "mirror.task": "敲出末班車的暗號，讓失落的記憶回到原位。",
+  "mirror.pattern": "兩短，一長",
+  "mirror.short": "短鳴",
+  "mirror.long": "長鳴",
+  "mirror.fail": "回聲散了，再試一次。",
+  "mirror.done": "遠處有人回應了。",
+  "mirror.form1": "司鏡・鏡身",
+  "mirror.form2": "帝江・真身",
+  "mirror.rewind": "逆熵　傷勢回溯",
+  "mirror.cut": "劇情演出　／　逆熵",
+  "mirror.loss0": "白芷　「我明明治好了……為什麼光全回到我手上了？」",
+  "mirror.loss1": "衛焰　「沈霆，把手給我！就差一點……」",
+  "mirror.loss2": "衛焰　「院長……我不要贏了。把他們還給我，好不好？」",
+  "mirror.loss3": "司鏡　「上一次，你也是這樣求我的。」",
+  "story.cg22.b1": "天光擊碎了鏡淵。雨滴懸在半空，接著，一滴一滴，重新落下。",
+  "story.cg22.b2": "光柱裡，儵與忽並肩走出。西王母、刑天與燭龍在他們身後現身。",
+  "story.cg22.b3": "當年，是我和忽鑿開帝江的七竅，把他困在了時間裡。",
+  "story.cg22.b4": "那他為什麼偏偏來到我們這個時代？",
+  "story.cg22.b5": "因為白崇在這個時代點亮了無限動力。從那天起，人、獸、神才有機會在同一刻歸一。",
+  "story.cg22.b6": "每次你們救回最後一頭巨獸，他就取走那一瞬的秩序，倒轉世間。你們一生的努力，只夠他往家走一步。",
+  "story.cg22.b7": "那爸爸最後聽見我叫他了嗎？",
+  "story.cg22.b8": "聽見了。他鬆手放我走時，還請我替他回妳一聲。",
+  "story.cg22.b9": "燭龍輕叩地面。兩短，一長。白芷抹掉眼淚，照樣敲了回去。",
+  "story.cg22.b10": "我把這口不肯倒下的氣給你們。站起來，去握住那隻手！",
+  "story.cg22.b11": "我們能讓時間向前走一瞬。這一次，力量交到誰手上，由你們選。",
+  "story.cg22.b12": "笨蛋。我手還在抖。你倒是……拉緊一點。",
+  "story.cg22.b13": "抓到了！三個人，誰都不准鬆手。",
+  "story.cg22.b14": "衛焰，我還記得你的名字。這一次，我陪你一起往前走。",
+  "story.cg22.b15": "五道獸魂循著隊友的心跳，和古神賜下的光一同湧入衛焰掌心。",
+  "story.cg22.b16": "等等……歸一明明完成了。為什麼，這次我什麼也拿不到？",
+  "story.cg22.b17": "因為他們把那一瞬給了我。",
+  "story.name.shu": "儵",
+  "story.name.hu": "忽",
+  "story.name.queen": "西王母",
+  "story.name.dragon": "燭龍",
+  "story.name.xingtian": "刑天",
+  "story.name.baizhi": "白芷",
+  "mirror.loss4": "四翼蔽天。帝江每踏出一步，人間就失去一年。",
+  "mirror.loss5": "一道巨光從天頂直貫大地。天地震動，倒走的鐘，停了。",
+  "mirror.burst": "神焰爆發",
+  "mirror.power": "必定先攻　大招三倍傷害",
+  "mirror.spark": "神焰 {n}/3",
+  "story.cg23.power": "每回合擊破三顆真寶珠，必定先攻。點「神焰爆發」或按 2，打出無法格擋的三倍大招。",
+  "ed.start": "▶　末班車的燈火",
+  "ed.staff": "企劃・導演　故事・角色設計\n美術・動畫　程式・遊戲設計\n音樂・音效　測試・製作",
+  "ed.music": "《末班車的燈火》　Suno",
+  "ed.thanks": "謝謝你陪我走到這裡。",
+  "ed.line0": "那天，車站的鐘終於走過了零點。",
+  "ed.line1": "「衛焰、沈霆、白芷……」\n月璃把每個名字都念了一遍。",
+  "ed.line2": "「爸，我到家了。」\n白芷在窗框上敲了兩短一長。",
+  "ed.line3": "橋合攏那天，海瀾和石破\n搶著當第一個過橋的人。",
+  "ed.line4": "「衛焰，快點！末班車要開了！」"
  }
 }

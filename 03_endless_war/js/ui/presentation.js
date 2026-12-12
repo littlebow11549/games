@@ -1,5 +1,5 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
-// 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
+// 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；評測擬聲字依屬性與語系呈現。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { t, hasKey } from '../core/i18n.js';
 import { mountUltimate, presentUltimate, warmTitle } from './ultimate.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
@@ -114,7 +114,7 @@ export class Presentation {
     const y = Math.min(0.72, Math.max(0.18, sy - 0.08));
     if (r.replaced) this.onoLayer.querySelector(`[data-ono-t="${r.replaced.t}"]`)?.remove();
     const el = document.createElement('span');
-    el.className = 'ono'; el.textContent = def.zh; el.dataset.assetId = id; el.dataset.onoT = String(this.clock);
+    el.className = 'ono'; el.textContent = this.root.classList?.contains('ew-polish') && hasKey(def.key) ? t(def.key) : def.zh; el.dataset.assetId = id; el.dataset.onoT = String(this.clock);
     el.style.left = `${Math.min(0.9, Math.max(0.1, sx)) * 100}%`; el.style.top = `${y * 100}%`;
     this.onoLayer.appendChild(el);
     this.stats.onoShown++; this.audio?.playOno(id);
@@ -128,6 +128,22 @@ export class Presentation {
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
     frame.append(img); this.cutEl.append(frame);
     this.approvedArt = img; img.src = approvedCutIn();
+    // Original phone reference remains the fallback while the native layers decode.
+    this.ultWindow ??= mountUltimate(this.cutEl);
+    const key = 'weiyan-bifang', title = warmTitle(this.cutEl,key);
+    if (title) this.titleArt.set(key,title);
+    else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
+    const layers = ['_bg','','_fx'].map(suffix => {
+      const layer = new Image();
+      layer.className = 'cut-composition wy-layer';
+      layer.alt = ''; layer.draggable = false;
+      layer.src = 'assets/runtime/ui/ult-gallery/weiyan'+suffix+(suffix === '_bg' ? '.webp' : '.png')+'?v='+globalThis.EW.VERSION;
+      this.ultWindow.append(layer);
+      return layer;
+    });
+    this.wyReady = Promise.all(layers.map(layer=>layer.decode())).then(() => {
+      this.compositionArt.set(key,layers[1]);
+    }).catch(() => {});
   }
 
   warmComposition(id) {
@@ -147,7 +163,7 @@ export class Presentation {
     if (key === 'weiyan-bifang') this.warmApprovedArt();
     else this.warmComposition(key);
     const img = key === 'weiyan-bifang' ? this.approvedArt : this.compositionArt.get(key);
-    await Promise.allSettled([img?.decode(), this.titleArt.get(key)?.decode(), this.ultFont]);
+    await Promise.allSettled([key === 'weiyan-bifang' && this.wyReady, img?.decode(), this.titleArt.get(key)?.decode(), this.ultFont]);
   }
   warmSpirits(ids, bonds = []) {
     if (!this.cutEl || typeof Image === 'undefined') return;

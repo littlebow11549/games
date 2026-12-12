@@ -29,6 +29,27 @@ export const STORY_CHAPTER_REVIEW = {
   '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': Object.values(STORY_BEATS['5-2']).flat(),
   'ending': ['cg18', 'cg19'],
 };
+// Director review only. Reuse approved scenes while the inserts await production.
+export const CITY_BEATS = {
+  valve1:['pipe'], valve2:['reply'], card:['badge'], boss_intro:['cg03','knock'],
+  boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home'],
+};
+export const CITY_BEFORE = ['valve1','valve2','card','boss_intro','boss_mid','boss_awaken'];
+const inserts = new Map();
+export async function loadCityScript(fetchJson) {
+  try {
+    const data = await fetchJson('data/story/city-review.zh-Hant.json');
+    for (const [id, [img, lines]] of Object.entries(data)) {
+      WAIST_UP_CGS.add(id);
+      inserts.set(id, lines.map(([speaker, text, expression], i) => {
+        const key = 'story.city.' + id + '.' + i;
+        addDict({ [key]: text });
+        return { img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
+      }));
+    }
+    return true;
+  } catch { return false; }
+}
 const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
 
 /** 戰鬥中播劇情卡：暫停戰鬥時鐘與輸入，播完（或跳過）恢復再呼叫 after。
@@ -36,21 +57,21 @@ const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
 export function playBeat(g, timings, after = () => {}) {
   const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
   for (const tm of [].concat(timings)) {
-    const key = `${id}:${tm}`, list = STORY_BEATS[id]?.[tm];
+    const key = `${id}:${tm}`, list = g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     if (list?.length && !seen.has(key)) { seen.add(key); ids.push(...list); }
   }
   if (!ids.length) { after(); return Promise.resolve(false); }
   const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
   const stage = g.stage;
   return playStory(g.root, ids, { reduce: g.reduceMotion }).then(async (skipped) => {
-    if (!skipped && ids.at(-1) === 'cg05') await highlight(g, 'weiyan', () => g.stage === stage);
+    if (!skipped && (ids.at(-1) === 'cg05' || ids.includes('sync'))) await highlight(g, 'weiyan', () => g.stage === stage);
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
-const url = (id) => `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+const url = (id) => id.startsWith('keyart_') ? `assets/runtime/bg/${id}.webp?v=${V()}` : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const payload = await fetchJson('data/story/review.zh-Hant.json');
@@ -73,6 +94,7 @@ export async function loadStory(fetchJson, lang = 'zh-Hant') {
 export function storyLines(ids) {
   const out = [];
   for (const id of ids) {
+    if (inserts.has(id)) { out.push(...inserts.get(id)); continue; }
     const cg = scripts?.cgs.find((c) => c.id.startsWith(`${id}_`));
     if (cg) for (const l of cg.lines) out.push({ img: id, speaker: l.speaker, key: l.key, portrait: l.portrait });
     else out.push({ img: id, speaker: 'narration', key: `story.${id}` });
@@ -80,9 +102,9 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null, signal = null } = {}) {
   return new Promise((resolve) => {
-    if (!ids?.length) { resolve(false); return; }
+    if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><button type="button" class="st-skip"></button>';
@@ -151,7 +173,7 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
         const upcoming = portraitSource(lines[i + 1]);
         if (upcoming) portraitFor(upcoming);
       }
-      hint.textContent = t(i + 1 < total ? 'story.next' : 'story.go');
+      hint.textContent = t(i + 1 < total || ids.some(id => inserts.has(id) || reviewImages.has(id)) ? 'story.next' : 'story.go');
     };
     const show = async () => {
       const l = lines[i];
@@ -179,10 +201,12 @@ export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
+      done = true; signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
       if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
       resolve(skipped);
     };
+    const abort = () => finish(true);
+    signal?.addEventListener('abort',abort,{once:true});
     let back;
     if (onMap) {
       back = document.createElement('button');

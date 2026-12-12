@@ -191,7 +191,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
     }).catch(() => {}); // Missing layers must leave the existing city intact.
   }
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
-  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   el.querySelectorAll('.gm').forEach((g) => { g.textContent = t('dev.kaiju.gray'); });
   const rotate = q('.rot');
@@ -227,11 +227,53 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   };
   v.setSide = (i, name, s) => {
     v.nm[i].textContent = `${name}  ${Math.round(s.hp)}/${s.maxHp}${s.berserk ? '  ' + t('dev.kaiju.berserk') : ''}`;
+    if (el.classList.contains('kj-review')) {
+      const label = document.createElement('strong'), hp = document.createElement('span');
+      label.textContent = name;
+      hp.textContent = v.nm[i].textContent.slice(name.length);
+      v.nm[i].replaceChildren(label,hp);
+    }
     v.bar[i].style.width = `${Math.max(0, (s.hp / s.maxHp) * 100)}%`; v.bar[i].classList.toggle('low', s.hp / s.maxHp < 0.3);
     [...v.pips[i].querySelectorAll('b')].forEach((b, k) => b.classList.toggle('on', k < s.energy)); v.pips[i].querySelector('.pn').textContent = `${s.energy}/5`;
   };
-  v.say = (text, sub = '') => { v.banner.innerHTML = text ? `${text}${sub ? `<small>${sub}</small>` : ''}` : ''; };
+  v.say = (text, sub = '') => { v.banner.replaceChildren();
+    if (!text && (!sub || !el.classList.contains("kj-review"))) return;
+    const title = document.createElement('b');
+    title.textContent = text || sub;
+    v.banner.append(title);
+    if (text && sub) {
+      const detail = document.createElement('small');
+      detail.textContent = sub;
+      v.banner.append(detail);
+    } };
   v.showCard = (label) => { v.card.innerHTML = `<div class="txt">${label}</div><small></small><button class="skip" type="button">${t('dev.kaiju.skip')}</button>`; v.skip = v.card.querySelector('.skip'); v.card.classList.add('on'); };
   v.hideCard = () => v.card.classList.remove('on');
   return v;
+}
+
+// Separate, non-interactive pieces so a tap can never score twice.
+export function shatterOrb(v, target, reduce) {
+  const burst = document.createElement('div');
+  burst.className = 'kj-shards';
+  burst.setAttribute('aria-hidden','true');
+  for (const key of ['left','top','width','height','translate']) burst.style[key] = target.style[key];
+  const ray = (a,r) => (50+r*Math.cos(a))+'% '+(50+r*Math.sin(a))+'%';
+  const edges = [0, .49, 1.23, 1.84, 2.23, 3.03, 3.86, 4.26, 5.1, 5.72, Math.PI*2];
+  const seam = a => ray(a+.13,27)+','+ray(a,64);
+  for (let i=1; i<edges.length; i++) {
+    const shard = document.createElement('i');
+    const a = edges[i-1], b = edges[i], mid = (a+b)/2;
+    shard.style.clipPath = 'polygon(48% 52%,'+seam(a)+','+ray(b,64)+','+ray(b+.13,27)+')';
+    const force = 32 + (i*17)%36;
+    shard.style.setProperty('--x', (Math.cos(mid)*force)+'%');
+    shard.style.setProperty('--y', (Math.sin(mid)*force+13)+'%');
+    shard.style.setProperty('--spin', (i%2 ? -33 : 47)+'deg');
+    burst.append(shard);
+  }
+  burst.classList.toggle('still',reduce);
+  v.targets.append(burst);
+  if (reduce) return burst;
+  try { navigator.vibrate?.(18); } catch { /* iOS or embedded context */ }
+  v.world.animate?.(['translate(0)','translate(-4px,2px)','translate(3px,-2px)','translate(-1px,1px)','translate(0)'].map(transform=>({transform})),{duration:145});
+  return burst;
 }

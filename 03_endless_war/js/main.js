@@ -15,7 +15,8 @@ import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
-import { playStory, showLoading, loadStory, STORY_FLOW } from './ui/story.js';
+import { guide } from './ui/guide.js';
+import { playStory, showLoading, loadStory, loadCityScript, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -45,19 +46,22 @@ async function boot() {
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
   document.documentElement.lang = lang;
   const [{ combat, levels, audio: catalog }] = [await loadAll(fetchJson), await loadLang(fetchJson, lang)];
-  await loadStory(fetchJson); applyDom(document);
+  await loadStory(fetchJson);
+  flags.director = (quickPass || dev) && await loadCityScript(fetchJson);
+  applyDom(document);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
   const evaluating = dev || quickPass;
+  document.body.classList.toggle('ew-polish',evaluating);
   const order = evaluating ? combat.progression.stageOrder : STAGES;
   game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
 
   // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有戰鬥進行中可橫式。
   const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
-  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: !show() && (game.kaijuOn || game.phase === 'combat' && (!game.paused || game.blessingOpen)) ? 'combat' : 'menu', helpOpen: false }));
+  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: (game.kaijuOn || (!show() && game.phase === 'combat' && (!game.paused || game.blessingOpen))) ? 'combat' : 'menu', helpOpen: false }));
   input.canPlay = () => game.phase === 'combat' && !game.paused && !game.storyOn && !game.kaijuOn
     && !game.openingActive && !game.stage?.done && !show() && !$('.ew-quick-pass[open]');
   const syncGate = () => {
@@ -256,7 +260,8 @@ async function boot() {
   $('#menu-back').addEventListener('click', showMap);
   $('#wm-back').addEventListener('click', () => showTitle($('#title-start')));
   const openSettings = () => {
-    game.hud.overlay(t('menu.settings'), '', [], buildSettings(game), { close: true });
+    const actions = evaluating ? [[t('pause.helpBtn'), () => guide(game, openSettings)]] : [];
+    game.hud.overlay(t('menu.settings'), '', actions, buildSettings(game), { close: true });
   };
   $('#menu-gear').addEventListener('click', openSettings);
   $('#title-settings').addEventListener('click', openSettings);
@@ -273,8 +278,10 @@ async function boot() {
     const acts = $('#overlay .ov-actions'), body = $('#ov-body');
     const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); return b; };
     const home = () => {
-      const help = mk(t('pause.helpBtn'), '', () => { const on = !body.textContent; body.textContent = on ? t('pause.help') : ''; help.setAttribute('aria-expanded', String(on)); });
-      help.setAttribute('aria-expanded', 'false');
+      const help = mk(t('pause.helpBtn'), '', () => {
+        if (evaluating) return guide(game, () => $('#btn-help').click());
+        const on = !body.textContent; body.textContent = on ? t('pause.help') : ''; help.setAttribute('aria-expanded', String(on)); });
+      if (!evaluating) help.setAttribute('aria-expanded', 'false');
       const menu = mk(t('btn.menu'), '', () => {
         body.textContent = t('pause.confirmMenu');
         acts.replaceChildren(mk(t('btn.cancel'), '', () => { body.textContent = ''; home(); }), mk(t('btn.menu'), 'danger', () => game.toMenu()));
@@ -342,7 +349,10 @@ async function boot() {
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  else if (quickPass && q.get('show') === 'duel' && /^[1-5]-2$/.test(q.get('chapter'))) void game.review.run(q.get('chapter'),false,true);
+  else if (quickPass && q.get('show') === 'prologue') void game.review.run('1-2', false, true);
   else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);
+  else if (quickPass && q.get('show') === 'ending') void game.review.run('6-1', true, true);
   else if (quickPass) showMap();
   else $('#title-start').focus({ preventScroll: true });
   if (quickPass && q.get('show') === 'spirits' && game.phase === 'combat') {
