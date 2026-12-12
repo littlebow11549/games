@@ -101,7 +101,7 @@ export class Hud {
 
   /** html 可以是字串或 DOM 節點。opts.close：右上 X（關閉面板，可附 onClose）。opts.kind：面板框（dialog 通用／win 勝利／lose 失敗）。 */
   overlay(title, body, actions, html = '', opts = {}) {
-    const o = this.el.overlay; o.hidden = false; o.dataset.kind = opts.kind ?? 'dialog'; o.querySelectorAll('.ov-close').forEach((e) => e.remove());
+    const o = this.el.overlay; o.classList.toggle('still', this.g.reduceMotion); o.hidden = false; o.dataset.kind = opts.kind ?? 'dialog'; o.querySelectorAll('.ov-close').forEach((e) => e.remove());
     if (opts.close) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ov-close'; x.setAttribute('aria-label', t('btn.close')); x.addEventListener('click', () => { this.closeOverlay(); opts.onClose?.(); }); $(o, '.ov-card').appendChild(x); }
     $(o, '#ov-title').textContent = title; $(o, '#ov-body').textContent = body;
     const ex = $(o, '#ov-extra'); ex.innerHTML = ''; if (typeof html === 'string') ex.innerHTML = html; else ex.appendChild(html);
@@ -178,7 +178,7 @@ export class Hud {
     box.appendChild(grid);
     if (win && g.stage.id === '1-2' && (g.flags.quickPass || g.flags.dev || stats.awakenedBossId === 'beast01')) {
       const challenge = document.createElement('button');
-      challenge.type = 'button'; challenge.className = 'card choice'; challenge.textContent = t('btn.kaijuZhuyan');
+      challenge.type = 'button'; challenge.className = 'ew-menu-action'; challenge.textContent = t('btn.kaijuZhuyan');
       challenge.addEventListener('click', async () => {
         if (challenge.disabled || g.kaijuOn) return;
         challenge.disabled = true;

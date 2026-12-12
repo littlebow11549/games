@@ -275,7 +275,7 @@ async function boot() {
     const home = () => {
       const help = mk(t('pause.helpBtn'), '', () => { const on = !body.textContent; body.textContent = on ? t('pause.help') : ''; help.setAttribute('aria-expanded', String(on)); });
       help.setAttribute('aria-expanded', 'false');
-      const menu = mk(t('btn.menu'), 'ic-back', () => {
+      const menu = mk(t('btn.menu'), '', () => {
         body.textContent = t('pause.confirmMenu');
         acts.replaceChildren(mk(t('btn.cancel'), '', () => { body.textContent = ''; home(); }), mk(t('btn.menu'), 'danger', () => game.toMenu()));
       });

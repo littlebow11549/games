@@ -88,8 +88,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ov-card { max-height: calc(100dvh - 32px); overflow-y: auto; width: min(380px, 100%); background: #20242b; border: 2px solid #E88826; border-radius: 10px; padding: 18px; text-align: center; }
 .ov-card h2 { margin: 0 0 8px; color: #E88826; }
 #ov-extra { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
-.ov-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
-.ov-actions button { min-height: 44px; min-width: 96px; background: #E88826; color: #111; border: 0; border-radius: 6px; font-weight: 700; }
+.ov-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.ov-actions > :only-child { grid-column: 1 / -1; }
 .card { min-height: 64px; text-align: left; background: #2b3039; border: 2px solid #5b6270; border-radius: 8px; padding: 8px 12px; display: grid; gap: 2px; }
 .card small { opacity: .75; font-size: 13px; } .card span { font-size: 13px; opacity: .9; }
 #rotate { position: fixed; inset: 0; z-index: 60; background: var(--ink); display: none; place-items: center; font-size: 20px; }
@@ -151,7 +151,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opt input[type=checkbox] { flex: 0 0 70px; }
 .ov-card { position: relative; }
 .ov-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: var(--ui-close) center / 36px 36px no-repeat; }
-.ic-back::before { content: ''; display: inline-block; width: 20px; height: 20px; margin-right: 4px; vertical-align: -5px; background: var(--ui-back) center / contain no-repeat; }
 #spark-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .spark { position: absolute; width: 80px; height: 160px; margin: -80px 0 0 -40px; background: var(--fx-spark) 0 0 / 400% 200% no-repeat; animation: spark .34s steps(1, end) forwards; }
 .spark.crit, .spark.heavy { transform: scale(1.35); }
@@ -279,8 +278,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #ov-body:empty { display: none; }
 #ov-body { font-size: 14px; line-height: 1.5; margin: 0 0 8px; }
 .ov-actions:empty { display: none; }
-.ov-actions { flex-wrap: wrap; }
-.ov-actions button.danger { background: #B3261E; color: #fff; }
 #grey-tag { position: absolute; left: 8px; bottom: calc(6px + var(--safe-b)); padding: 1px 8px; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 1px; color: #fff; background: #3a404acc; border: 1px solid #ffffff55; border-radius: 4px; pointer-events: none; }
 /* 評測模式：頂部中央的 DEBUG 膠囊佔 18px，右側 HUD 整體下移避免蓋字 */
 /* 各關主視覺圖層（AR-050）：在選單背景色之上、內容之下；左右滑動換關 */
@@ -290,8 +287,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #menu > :not(.ka-wrap) { z-index: 1; }
 #menu .brief { position: relative; }
 
-/* 多鈕彈窗：第一顆是主要（橘底），其餘是次要（暗底描邊）；危險確認維持紅底 */
-.ov-actions button:not(:first-child):not(.danger) { background: #2b3039; color: #ecebe6; border: 2px solid #8a929e; }
 .set-row.diff.lang button { min-width: 0; padding: 0 10px; }
 
 
@@ -473,15 +468,15 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #title-start { position: relative; width: 100%; overflow: hidden; }
 #title-start::before { z-index: -1; }
 
-.ew-menu-action {
+.ew-menu-action, .ov-actions > button {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 60px; padding: 0 22px; border: 0;
   color: #1a1207; font-size: 22px; font-weight: 900; letter-spacing: 6px;
   background: linear-gradient(90deg, #f4d486, #e8a84a);
   clip-path: polygon(0 0, 100% 0, 100% 72%, calc(100% - 16px) 100%, 0 100%);
 }
-.ew-menu-action::after { content: '⟶'; font-size: 26px; font-weight: 400; letter-spacing: 0; }
-.ew-menu-action:active, .ew-menu-gear:active,
+.ew-menu-action::after, .ov-actions > button::after { content: '⟶'; font-size: 26px; font-weight: 400; letter-spacing: 0; }
+.ew-menu-action:active, .ov-actions > button:active, .ew-menu-gear:active,
 .ew-menu-action.is-pressed, .ew-menu-gear.is-pressed { filter: brightness(.9); }
 .ew-menu-action:disabled { color: #cfc6b4; background: linear-gradient(90deg, #4a4438, #3a352c); cursor: default; }
 .ew-menu-action:disabled::after { visibility: hidden; }
@@ -492,7 +487,29 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 }
 .ew-menu-gear::before { content: '⚙︎'; }
 
-.ew-menu-action:focus-visible { box-shadow: inset 0 0 0 3px #101923; }
+/* 主選單定案樣式縮成雙鍵，保留同一切角、字重與方向標記。 */
+.ov-actions > button, .end-ex > .ew-menu-action {
+  position:relative; overflow:hidden; min-width:0; min-height:48px; border-radius:0;
+  padding:7px clamp(10px,3.4vw,16px); gap:4px; text-align:left;
+  font-size:clamp(14px,4.2vw,17px); line-height:1.25; letter-spacing:.08em; overflow-wrap:anywhere;
+}
+.ov-actions > button::after, .end-ex > .ew-menu-action::after { font-size:21px; flex:none; }
+@media (max-width:369px) {
+  .ov-actions > button { padding-inline:8px; font-size:14px; letter-spacing:0; }
+  .ov-actions > button::after { font-size:17px; }
+}
+.ov-actions > button + button {
+  color:#f8d693; background:linear-gradient(90deg,#59452e,#392d20);
+}
+.ov-actions > button + button::after { content:'⟵'; }
+.ov-actions > button.danger { color:#fff5ea; background:linear-gradient(90deg,#af3f2f,#86241c); }
+.ew-menu-action:focus-visible, .ov-actions > button:focus-visible { outline:2px solid #fff6d6; outline-offset:-4px; }
+@media (prefers-reduced-motion:no-preference) {
+  #overlay:not(.still):not(:has(#set-reduceMotion:checked)) .ov-actions > button:first-child::before {
+    content:''; position:absolute; z-index:-1; inset:0 auto 0 -40%; width:34%; pointer-events:none;
+    background:linear-gradient(100deg,#fff0,#fffc 50%,#fff0); transform:skewX(-20deg); animation:start-sweep 2.6s ease-in-out infinite;
+  }
+}
 .ew-menu-gear:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
 
 /* AR-040 世界地圖與返回入口 */
@@ -609,7 +626,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #cutin[data-art="weiyan-bifang"] .cut-name { display:none; }
 .cut-approved { display:none; }
 #cutin[data-art="weiyan-bifang"] .cut-approved {
-  display:block; position:relative; width:min(94vw, 530px, 100dvh); aspect-ratio:184/128;
+  display:block; position:relative; width:var(--ult-frame); aspect-ratio:184/128;
   pointer-events:none; overflow:hidden; clip-path:polygon(
     0 36%, 7% 34%, 19% 27%, 30% 25%, 50% 18%, 60% 16%, 68% 10%,
     79% 4%, 89% 1%, 100% 1%, 100% 91%, 94% 92%, 85% 94%,
@@ -639,7 +656,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .ult-stage,.cut-composition { display:none; }
 #cutin[data-art=composition][data-ult] :is(.cut-ports,.cut-art,.cut-name) { display:none; }
 #cutin[data-art=composition][data-ult] .ult-stage {
-  display:block; position:relative; isolation:isolate; width:min(94vw, 530px, 100dvh);
+  display:block; position:relative; isolation:isolate; width:var(--ult-frame);
   aspect-ratio:184/128; pointer-events:none;
 }
 .ult-window {
@@ -670,7 +687,15 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .ult-mark.painted { width:76%; left:4%; top:50%; transform:rotate(-3deg); }
 .ult-mark.painted img.selected { display:block; width:100%; height:auto; }
 .ult-mark svg { display:block; width:100%; overflow:visible; font-family:EWUltimate,sans-serif; font-weight:900; }
-#cutin[data-ult] :is(.ult-stage, .cut-approved) { width:min(94vw, 720px, 110dvh); }
+/* 鎖定直式短邊，轉橫時不重算取景。兩種大招都使用同一畫幅。 */
+#cutin { --ult-frame:min(94vmin, 530px); --ult-frame:min(94vw, 94dvh, 530px); }
+@media (orientation:landscape) {
+  #cutin[data-ult] :is(.ult-window, .cut-approved) {
+    /* 直式邊界收進光軌，人物和字稿不做橫向拉伸。 */
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
+  }
+}
 #cutin[data-ult] { overflow:hidden; background:#02031191; }
 #cutin[data-ult]::before, #cutin[data-ult]::after {
   content:""; position:absolute; width:min(150vw, 170dvh, 940px); height:min(95vw, 97dvh, 620px);
