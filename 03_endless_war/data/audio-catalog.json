@@ -1953,37 +1953,6 @@
  ],
  "duelSfx": [
   {
-   "id": "sfx_kaiju_orb_shatter",
-   "category": "戰鬥",
-   "event": "真寶玉破裂",
-   "hook": "kaiju/hitTarget",
-   "priority": 3,
-   "maxVoices": 3,
-   "tier": "ui",
-   "lufs": -21,
-   "truePeakMaxDb": -1,
-   "durSec": 0.3,
-   "loop": false,
-   "variants": 3,
-   "batch": "duel",
-   "status": "已交付",
-   "duelOnly": true,
-   "source": "assets/source/sfx/endless_war_sfx_kaiju_orb_shatter_v02.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v02.mp3",
-   "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v02.mp3",
-    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v03.mp3",
-    "assets/runtime/audio/sfx/sfx_kaiju_orb_shatter_v04.mp3"
-   ],
-   "measured": {
-    "lufs": -21.04,
-    "truePeakDb": -7.4,
-    "onsetMs": 0.2,
-    "variantsDelivered": 3,
-    "variantsRejected": 0
-   }
-  },
-  {
     "id": "sfx_duel_first_encounter",
     "category": "戰鬥",
     "event": "首次巨靈變身影片原音",

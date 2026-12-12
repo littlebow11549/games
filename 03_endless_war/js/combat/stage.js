@@ -360,7 +360,9 @@ export class Stage {
     const result = () => {
       if (!preview && this.pendingSummon && g.evaluating) g.hud.banner(t('awaken.done'), t('awaken.gain', { name: this.pendingSummon.nameZh }));
       if (!preview) g.save.markClear(this.id);
-      g.result = 'win'; g.audio?.play('sfx_ui_clear');
+      g.result = 'win';
+      // The quick clear uses only the second phrase, after the opening drum.
+      g.audio?.play('sfx_ui_clear', preview ? { offset: .82546, vol: 1.7 } : undefined);
       g.hud.showEnd(true, this.endStats());
     };
     if (this.id === '6-1' && g.review) {

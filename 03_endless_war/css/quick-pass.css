@@ -33,7 +33,6 @@
 .ew-quick-actions { display: flex; gap: 8px; margin-block: 10px; }
 .ew-quick-actions button { flex: 1 1 0; min-height: 44px; border: 1px solid #5f8275; border-radius: 6px;
   color: #e8f7ed; background: #203c39; font: inherit; font-weight: 700; padding-inline: 6px; cursor: pointer; }
-.ew-quick-actions button:disabled { cursor: default; opacity: .55; }
 .ew-quick-exit { margin-inline-start: 12px; display: inline-flex; align-items: center; min-height: 36px; color: #b0d2c5; }
 .ew-quick-feedback:not(:empty) { color: #ffc66d; }
 .ew-quick-feedback:empty { display: none; }
@@ -46,8 +45,6 @@ body:has(#story) .ew-quick-bar { visibility: hidden; }
 body:has(#overlay:not([hidden])) .ew-quick-bar, body:has(#cutin.on) .ew-quick-bar { visibility: hidden; }
 body:has(#menu:not([hidden])) .ew-quick-clear, body:has(#title:not([hidden])) .ew-quick-clear,
 body:has(#worldmap:not([hidden])) .ew-quick-clear { display: none; }
-
-.ew-quick-previews select,.ew-quick-previews button { flex:1 1 0; width:auto; min-width:0; }
 
 /* 評測地圖保留右側的已開放區域數，預覽時只留當前演出。 */
 .wm-foot:has(.ew-play-story) { align-items: center; padding-top: 8px; }

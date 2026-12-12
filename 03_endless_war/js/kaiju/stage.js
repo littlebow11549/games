@@ -44,7 +44,7 @@ export class KaijuBattle {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
     }
-    this.audio?.preload?.(['sfx_kaiju_orb_shatter', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_brave_hit', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -482,7 +482,7 @@ export class KaijuBattle {
     }
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_kaiju_orb_shatter');
+      this.audio?.play('sfx_brave_hit');
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */

@@ -1,5 +1,4 @@
-import { hasKey, t } from '../core/i18n.js';
-import { playHighlight, heroUltArtKey } from './presentation.js';
+import { t } from '../core/i18n.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
 export function quickPassHref(href, active) {
   const url = new URL(href);
@@ -82,23 +81,9 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     select.append(opt);
   }
   const actions = element(doc, 'div', '', 'ew-quick-actions');
-  const heroPicker = element(doc, 'select');
-  heroPicker.setAttribute('aria-label', t('quick.hero'));
-  const heroes = (game.data.heroes?.heroes ?? []).filter(h => h.ult && heroUltArtKey(h.id));
-  for (const h of heroes) {
-    const opt = element(doc, 'option', h.nameKey && hasKey(h.nameKey) ? t(h.nameKey) : h.nameZh);
-    opt.value = h.id; heroPicker.append(opt);
-  }
-  for (const bond of game.data.resonance?.bonds?.list ?? []) {
-    const opt = element(doc, 'option', t(bond.nameKey)); opt.value = bond.id; heroPicker.append(opt);
-  }
-  const divine = element(doc, 'option', t('quick.divine')); divine.value = 'divine'; heroPicker.append(divine);
   const go = element(doc, 'button', t('quick.go'));
   const clear = element(doc, 'button', t('quick.clear'), 'ew-quick-trigger ew-quick-clear');
-  const preview = element(doc, 'button', t('quick.preview'));
-  for (const control of [heroPicker, preview]) control.addEventListener('pointerenter', () => game.pres?.warmComposition(heroPicker.value), { passive: true });
-  heroPicker.addEventListener('change', () => game.pres?.warmComposition(heroPicker.value));
-  go.type = clear.type = preview.type = 'button';
+  go.type = clear.type = 'button';
   const exit = element(doc, 'a', t('quick.exit'), 'ew-quick-exit');
   exit.href = quickPassHref(href, false);
   const feedback = element(doc, 'p', '', 'ew-quick-feedback');
@@ -138,27 +123,15 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     panel.open = false;
     game.stage.clearForQuickPass();
   });
-  const canPreview = () => canAct() || (game.phase === 'menu' && !game.storyOn && !game.kaijuOn
+  const canStartReview = () => canAct() || (game.phase === 'menu' && !game.storyOn && !game.kaijuOn
     && !game.openingActive && !game.pres.cutActive && doc.getElementById('overlay').hidden
     && doc.getElementById('loading').hidden && !doc.getElementById('story'));
-  preview.addEventListener('click', async () => {
-    if (!canPreview()) return;
-    const stage = game.stage;
-    preview.disabled = true;
-    try {
-      await playHighlight(game, heroPicker.value, () => {
-        if (!canPreview() || game.stage !== stage || !panel.open) return false;
-        panel.open = false;
-        return true;
-      }, heroPicker.value !== 'divine');
-    } finally { preview.disabled = false; }
-  });
   actions.append(go);
   if (game.review) {
     const watch = element(doc, 'button', t('quick.story'));
     const fight = element(doc, 'button', t('quick.battle'));
     for (const btn of [watch, fight]) btn.addEventListener('click', () => {
-      if (!canPreview()) return;
+      if (!canStartReview()) return;
       panel.open = false;
       void game.review.run(select.value, btn === fight);
     });
@@ -167,9 +140,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     home.addEventListener('click', () => { panel.open = false; game.review.toMap(); });
     body.append(home);
   }
-  const previews = element(doc, 'div', '', 'ew-quick-actions ew-quick-previews');
-  previews.append(heroPicker, preview);
-  body.append(explain, select, actions, previews, clear, exit, feedback);
+  body.append(explain, select, actions, clear, exit, feedback);
   panel.append(control, body);
   const bar = element(doc, 'div', '', 'ew-quick-bar');
   bar.append(panel);

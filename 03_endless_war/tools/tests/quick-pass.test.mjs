@@ -26,7 +26,7 @@ class FakeNode extends EventTarget {
   append(...items) { this.children.push(...items); }
   setAttribute(k, v) { this.attributes.set(k, v); }
 }
-function fixture(enabled, onEnter) {
+function fixture(enabled, onEnter, review) {
   setDict(readJson('i18n/zh-Hant.json'));
   const doc = Object.assign(new EventTarget(), {
     defaultView:new EventTarget(),
@@ -38,7 +38,7 @@ function fixture(enabled, onEnter) {
   const root = doc.createElement('body'), title = doc.createElement('section');
   const order = ['1-1', '1-2', '2-1', '2-2'], levels = {'1-1':{}, '1-2':{}, '2-1':{}};
   const launches = [];
-  const game = { phase: 'combat', data: { heroes: readJson('data/combat/heroes.json') },
+  const game = { phase: 'combat', review, pres: { cutActive: false },
     stage: { id:'1-1', clearForQuickPass() { this.done = true; } }, storyOn: false, storySeen: new Set(['old']),
     startStage(id, options) { launches.push([id, options]); this.stage.id = id; } };
   mountQuickPass({ root, title, enabled, onEnter, game, levels, order, stageLabel: id => id });
@@ -50,12 +50,11 @@ test('normal mode exposes no visible testing controls or writes', () => {
   assert.equal(title.children.length, 0);
   assert.deepEqual(launches, []);
 });
-test('快速評測可選已製作關卡、預覽大招，演出與載入時禁止結算', async () => {
+test('快速評測只選已製作關卡，演出與載入時禁止結算', () => {
   const { doc, root, game, launches } = fixture(true);
   const [details] = root.children[0].children;
-  const [, select, actions, previews, clear, exit] = details.children[1].children;
+  const [, select, actions, clear, exit] = details.children[1].children;
   const [go] = actions.children;
-  const [heroes, preview] = previews.children;
   const click = n => n.dispatchEvent(new Event('click'));
   assert.deepEqual(select.children.map(c => c.value), ['1-1','1-2','2-1']);
   details.open = true;
@@ -76,14 +75,6 @@ test('快速評測可選已製作關卡、預覽大招，演出與載入時禁�
   click(go);
   assert.deepEqual(launches, [['2-1',{briefing:false}]]);
   assert.doesNotMatch(exit.href, /quickpass/);
-  assert.equal(heroes.children.length, 7);
-  let shown;
-  game.pres = { prepareUltArt: async () => {}, cutIn: info => { shown = info; } };
-  details.open = true; // 換關後重新打開面板才可操作預覽。
-  heroes.value = 'divine';
-  click(preview);
-  await Promise.resolve();
-  assert.equal(shown.artKey, 'divine');
   game.pres.cutActive = true;
   click(clear);
   assert.ok(!game.stage.done);
@@ -91,6 +82,24 @@ test('快速評測可選已製作關卡、預覽大招，演出與載入時禁�
   click(clear);
   assert.equal(game.stage.done, true);
 });
+test('地圖及戰鬥評測只留關卡選單，劇情與巨獸戰使用所選關卡', () => {
+  const runs = [];
+  const { root, game } = fixture(true, null, { run: (...args) => runs.push(args) });
+  const panel = root.children[0].children[0].children[1];
+  const nodes = panel.children.flatMap(n => [n, ...n.children]);
+  const selects = nodes.filter(n => n.tagName === 'select');
+  assert.equal(selects.length, 1);
+  assert.deepEqual(nodes.filter(n => n.tagName === 'button').map(n => n.textContent),
+    ['世界地圖', '進入關卡', '劇情連播', '巨獸戰', '一鍵過關']);
+  const [, story, battle] = panel.children.find(n => n.className === 'ew-quick-actions').children;
+  selects[0].value = '1-2';
+  game.phase = 'menu';
+  story.dispatchEvent(new Event('click'));
+  game.phase = 'combat';
+  battle.dispatchEvent(new Event('click'));
+  assert.deepEqual(runs, [['1-2', false], ['1-2', true]]);
+});
+
 test('main wires quick mode to memory-only Save, without changing storage in normal mode', async () => {
   const main = await readFile(new URL('../../js/main.js', import.meta.url), 'utf8');
   assert.match(main, /const quickPass = q.get\('quickpass'\) === '1';/);

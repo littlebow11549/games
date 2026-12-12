@@ -272,7 +272,7 @@ export class GameAudio {
       return false;
     });
   }
-  play(id, { pitch = 0, vol = 1, voice } = {}) {
+  play(id, { pitch = 0, vol = 1, voice, offset = 0 } = {}) {
     if (voice) id += ':' + voice;
     this.stats.requested++;
     const e = this.sfx.get(id);
@@ -287,12 +287,12 @@ export class GameAudio {
     }
     const buf = list[list.length > 1 ? Math.floor(this.rng() * list.length) : 0];
     const rate = 2 ** (pitch / 12);
-    const r = this.limiter.request({ id, priority: e.priority, maxVoices: e.maxVoices, dur: buf.duration / rate }, now);
+    const r = this.limiter.request({ id, priority: e.priority, maxVoices: e.maxVoices, dur: (buf.duration - offset) / rate }, now);
     for (const s of r.stolen) s.stop?.();
     if (!r.ok) { this.stats.dropped++; return false; }
     const src = this.ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
     const g = this.ctx.createGain(); g.gain.value = vol; // 母檔已依分層響度製作，不再二次增益
-    src.connect(g); g.connect(this.sfxBus); src.start();
+    src.connect(g); g.connect(this.sfxBus); src.start(0, offset);
     if (e.minGapSec) this.lastCue.set(id, now);
     r.voice.stop = () => { try { src.stop(); } catch { /* 已結束 */ } };
     this.stats.played++; (this.sfxLog ??= []).push(id); if (this.sfxLog.length > 200) this.sfxLog.shift();

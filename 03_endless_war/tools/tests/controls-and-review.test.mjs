@@ -92,14 +92,30 @@ test('兩指同按與長按，移動及普攻互不釋放，失去捕捉不黏�
   const target=Object.assign(new EventTarget(),{dataset:{act:'attack'},classList:{add(){},remove(){}}});
   const zone=Object.assign(new EventTarget(),{getBoundingClientRect:()=>({left:0,bottom:350,width:180}),setPointerCapture(){}});
   const i=new Input({querySelectorAll:()=>[target]},zone,{style:{},classList:{add(){},remove(){}}},{style:{}});
-  const send=(o,type,pointerId,clientX=0)=>o.dispatchEvent(Object.assign(new Event(type),{pointerId,clientX,clientY:0}));
+  const send=(o,type,pointerId,clientX=0)=>o.dispatchEvent(Object.assign(new Event(type),{pointerId,clientX,clientY:0,pointerType:"touch"}));
   send(zone,'pointerdown',1);send(zone,'pointermove',1,46);
   send(target,'pointerdown',2);assert(i.pressed('attack'));
   send(target,'pointerdown',3);assert(!i.pressed('attack'));
   send(target,'pointerup',2);assert(i.held('attack'));
   send(target,'lostpointercapture',3);assert(!i.held('attack'));
   assert.equal(i.move.x,1);
-  send(zone,'pointercancel',1);assert.equal(i.move.x,0);
+  send(target,'pointerdown',4);
+  send(window,'pointerup',4);
+  assert(!i.held('attack'));
+  assert.equal(i.move.x,1);
+  send(target,'pointerdown',5);
+  zone.contains = el => el === zone;
+  target.contains = el => el === target;
+  window.dispatchEvent(Object.assign(new Event('touchend'),{touches:[{target:zone}]}));
+  assert(!i.held('attack'));
+  assert.equal(i.move.x,1);
+  send(target,'pointerdown',6);
+  window.dispatchEvent(Object.assign(new Event('touchcancel'),{touches:[{target}]}));
+  assert.equal(i.move.x,0);
+  assert(i.held('attack'));
+  send(window,'pointercancel',6);assert(!i.held('attack'));
+  send(zone,'pointerdown',7);send(zone,'pointermove',7,46);
+  send(zone,'pointercancel',7);assert.equal(i.move.x,0);
 });
 
 test('手機只攔截縮放，保留單指捲動、雙拇指指標、點擊及放開', () => {

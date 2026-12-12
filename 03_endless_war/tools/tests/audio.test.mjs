@@ -383,3 +383,22 @@ test('開始遊戲首觸等待預載，僅播放一次，靜音與過遲的解�
     assert.deepEqual(a.sfxLog ?? [],mode === 'cold' ? ['sfx_ui_start'] : []);
   }
 });
+
+test('一鍵過關只播後段一次，正常通關完整播放', async () => {
+  const { Stage } = await import('../../js/combat/stage.js');
+  const { a, ctx, tick } = mk(catalog);
+  a.unlock(); await settle();
+  const starts = [];
+  const source = ctx.createBufferSource;
+  ctx.createBufferSource = () => ({ ...source(), start: (when, offset) => starts.push(offset) });
+  const stage = Object.assign(Object.create(Stage.prototype), {
+    id:'1-1', shards:[], blessings:[], g:{ flags:{quickPass:true}, audio:a, hud:{bossBar(){},showEnd(){}}, save:{markClear(){}} }
+  });
+  stage.clearForQuickPass();
+  stage.clearForQuickPass();
+  assert.deepEqual(starts, [.82546]);
+  tick(4);
+  stage.done = false;
+  stage.complete();
+  assert.deepEqual(starts, [.82546, 0]);
+});

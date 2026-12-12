@@ -64,6 +64,18 @@ export class Input {
     });
     for (const type of ['blur', 'pagehide']) window.addEventListener(type, () => this.reset());
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
+    // A release can land outside the original button if WebKit loses pointer capture.
+    const releases = new Map();
+    const finish = e => releases.get(e.pointerId)?.up(e);
+    for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, finish, true);
+    // iOS interruptions can end a touch without its matching pointerup. Touch and
+    // pointer IDs differ, so check which controls still own a finger by target.
+    const finishTouches = e => {
+      for (const [pointerId, { control, up }] of releases) {
+        if (control && !Array.from(e.touches).some(t => control.contains(t.target))) up({ pointerId });
+      }
+    };
+    for (const type of ['touchend','touchcancel']) window.addEventListener(type, finishTouches, true);
     root.querySelectorAll('[data-act]').forEach((b) => {
       const act = b.dataset.act;
       const fingers = new Set();
@@ -75,13 +87,16 @@ export class Input {
         e.preventDefault();
         if (!this.down.has(act)) fingers.clear();
         fingers.add(e.pointerId);
+        releases.set(e.pointerId, { control: e.pointerType === 'touch' ? b : null, up });
         if (!this.held(act)) this.edge.set(act, performance.now());
         this.down.add(act);
         b.classList.add('on');
         b.setPointerCapture?.(e.pointerId);
       });
       const up = e => {
-        if (!fingers.delete(e.pointerId) || fingers.size) return;
+        if (!fingers.delete(e.pointerId)) return;
+        releases.delete(e.pointerId);
+        if (fingers.size) return;
         this.down.delete(act); b.classList.remove('on');
       };
       for (const event of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(event, up);
@@ -89,7 +104,10 @@ export class Input {
     let pid = null, ox = 0, oy = 0;
     const R = 46;
     joyZone.addEventListener('pointerdown', (e) => {
-      if (pid !== null || !this.enabled || !this.canPlay()) return; pid = e.pointerId; ox = e.clientX; oy = e.clientY; joyZone.setPointerCapture(pid);
+      if (pid !== null || !this.enabled || !this.canPlay()) return;
+      pid = e.pointerId; ox = e.clientX; oy = e.clientY;
+      releases.set(pid, { control: e.pointerType === 'touch' ? joyZone : null, up: end });
+      joyZone.setPointerCapture(pid);
       base.classList.remove('rest'); base.style.left = ox + 'px'; base.style.top = oy + 'px'; knob.style.transform = 'translate(-50%,-50%)';
     });
     joyZone.addEventListener('pointermove', (e) => {
@@ -101,11 +119,12 @@ export class Input {
     // 靜止時搖桿停在左下固定位置，讓玩家看得到左手的移動操作；按下時移到手指位置。
     const rest = () => { const r = joyZone.getBoundingClientRect(); base.classList.add('rest'); base.style.left = (r.left + Math.min(96, r.width * 0.35)) + 'px'; base.style.top = (r.bottom - 120) + 'px'; knob.style.transform = 'translate(-50%,-50%)'; };
     this.release = () => {
+      releases.clear();
       if (pid !== null) { pid = null; rest(); }
       root.querySelectorAll('[data-act].on').forEach(b => b.classList.remove('on'));
     };
     rest(); window.addEventListener('resize', () => { this.reset(); rest(); });
-    const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.joy = { x: 0, y: 0 }; rest(); };
+    const end = (e) => { if (e.pointerId !== pid) return; releases.delete(pid); pid = null; this.joy = { x: 0, y: 0 }; rest(); };
     joyZone.addEventListener('pointerup', end); joyZone.addEventListener('pointercancel', end); joyZone.addEventListener('lostpointercapture', end);
   }
 
