@@ -72,7 +72,10 @@ function setLogo(image, game, decorative = false) {
 function collectionIcon(game) {
  const image = document.createElement('img');
  image.className = 'game-icon'; image.alt = '';
- if (game.id === 'endless-war') image.classList.add('ew-dawn');
+ if (game.id === 'endless-war') {
+  const clean = new URLSearchParams(location.search).get('ewIcon') === 'clean';
+  image.classList.add(clean ? 'ew-clean' : 'ew-dawn');
+ }
  // The Endless War collection badge uses the original illustrated title in each locale.
  image.src = game.id === 'endless-war' ? GAME_LOGOS[game.id][language] : game.icon;
  image.width = 140; image.height = 140; image.loading = 'lazy'; image.decoding = 'async';

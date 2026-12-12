@@ -256,3 +256,18 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  border-color:#ffba52a8;
  box-shadow:0 0 0 2px #130e1b,0 5px 17px #0306129c,0 0 26px #f6711e35;
 }
+
+/* Quiet enamel behind the original localized phoenix. */
+.game-card[data-game-id="endless-war"] .game-icon.ew-clean {
+ box-sizing:border-box;
+ object-position:center;
+ padding:0 4px;
+ border:1px solid transparent;
+ background:
+   radial-gradient(ellipse 47% 17% at 50% 105%,#ffc76e99,transparent 95%) padding-box,
+   radial-gradient(ellipse 76% 53% at 50% 112%,#ad401d 0%,#622422 41%,transparent 94%) padding-box,
+   radial-gradient(ellipse 88% 65% at 50% -11%,#26496b,transparent 93%) padding-box,
+   linear-gradient(155deg,#102039,#070e20 58%,#140f20) padding-box,
+   linear-gradient(143deg,#fff1c4 2%,#bd8947 19%,#745037 42%,#67452f 62%,#edb766 86%,#875528) border-box;
+ box-shadow:inset 0 0 0 1px #0e142383,0 4px 13px #03071185;
+}

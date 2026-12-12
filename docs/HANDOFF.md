@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》遊戲中心圖示簡潔版可用 `?ewIcon=clean#games` 預覽。保留原三語標題與鳳凰，僅換收藏卡底色。[底圖交接](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#收藏卡三語圖示簡潔版-20261212hubclean1)
+
 《無盡之戰》20261212e7 評測版沿用 e6 三人動作與合擊。新增雙方 Screen 光軌、衛焰沈霆四招、戰鬥鍵位與行走試音。獸魂與共鳴分開，朱厭不耗共鳴。請保留共用寶珠音效。[操作及光效驗證](handoffs/2026-12-12-endless-war-art-audit.md) · [配音與腳步](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
 
 《無盡之戰》第二區起已有逐關規劃與建模分批單。先核對月璃、海瀾、輕型機甲和相柳，避免重複認領。未開放正式關卡。[第二區與後續驗收](handoffs/2026-12-12-endless-war-next-stages.md) · [AR-052](art-requests/2026-12-12_endless-war_model-waves.md)
