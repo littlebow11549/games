@@ -4,7 +4,7 @@ import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
 import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
 import { buildGreybox } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
-import { COLORS } from '../core/config.js';
+import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
 import { playBeat } from '../ui/story.js';
@@ -18,6 +18,10 @@ export class Stage {
   constructor(g, id) {
     this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
+    // 共用隊伍最大移動半徑，避免貼橋邊換人後站進牆內。
+    if (id === '1-1' || id === '1-2') {
+      this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
+    }
     this.map = buildMap(d); this.checkpoint = this.map.start;
     this.box = buildGreybox(this.map);
     g.scene.add(this.box.group);
@@ -53,7 +57,13 @@ export class Stage {
   }
 
   canWalk(x, z, r, who) {
-    if (this.sealed) return inRect(this.map.byId[this.sealed], x, z, r * 0.5);
+    const player = this.partyRadius && who === this.g.party.active;
+    if (player) r = this.partyRadius;
+    if (this.sealed) {
+      const inside = inRect(this.map.byId[this.sealed], x, z, player ? r : r * 0.5);
+      // 清場只解除房間邊界，玩家在戰鬥中仍須遵守實牆與鎖門碰撞。
+      if (!inside || !player) return inside;
+    }
     for (const l of this.activeLocks) {
       if (this.openLocks.has(l.i)) continue;
       const k = l.lock.rect;
@@ -62,10 +72,37 @@ export class Stage {
     for (const l of this.map.links) {
       const gt = l.gate;
       if (!gt || !who) continue;
-      if (inRect(gt.rect, x, z) && !inRect(gt.rect, who.x, who.z) && inRect(this.map.byId[gt.room], who.x, who.z)) return false;
+      // 單向門的模型在房外，慢走時會先離開房間才抵達模型。在門檻攔下逆行。
+      const room = this.map.byId[gt.room];
+      if (!inRect(room, who.x, who.z) || inRect(room, x, z)) continue;
+      const horizontal = l.sideB === 'N' || l.sideB === 'S';
+      const across = horizontal ? Math.abs(x - l.pb.x) : Math.abs(z - l.pb.z);
+      const outside = horizontal ? (z - l.pb.z) * (gt.at.z - l.pb.z) : (x - l.pb.x) * (gt.at.x - l.pb.x);
+      if (across <= WORLD.doorW / 2 && outside > 0) return false;
     }
     // 只能站在房間或走廊的可走區內（牆＝可走區之外）；之前漏了這一條，角色會穿牆
     return isWalkable(this.map, x, z, r) && !hitsWall(this.map, x, z, r);
+  }
+
+  // 短橋兩端的門心有偏移。直推撞到折角時，沿橋面側移一步，仍逐步檢查碰撞。
+  followBridge(hero, dx, dz) {
+    if (!this.partyRadius || this.sealed || roomAt(this.map, hero.x, hero.z)) return;
+    const axis = Math.abs(dx) > Math.abs(dz) ? 'x' : 'z';
+    const cross = axis === 'x' ? 'z' : 'x';
+    const forward = axis === 'x' ? dx : dz;
+    const lateral = axis === 'x' ? dz : dx;
+    if (Math.abs(lateral) > Math.abs(forward) * 0.25) return;
+    const link = this.map.links.find(l => l.segs.some(s => inRect(s, hero.x, hero.z)));
+    if (!link || link.lock || link.gate) return;
+    const { pa, pb } = link;
+    const vertical = link.sideA === 'N' || link.sideA === 'S';
+    if (vertical !== (axis === 'z') || Math.abs(pa[cross] - pb[cross]) > WORLD.corridorW) return;
+    const target = (pb[axis] - pa[axis]) * forward > 0 ? pb : pa;
+    const offset = target[cross] - hero[cross];
+    const step = Math.sign(offset) * Math.min(Math.abs(offset), Math.abs(forward));
+    const x = hero.x + (cross === 'x' ? step : 0);
+    const z = hero.z + (cross === 'z' ? step : 0);
+    if (this.canWalk(x, z, this.partyRadius, hero)) hero[cross] += step;
   }
 
   // ---------- 每幀 ----------
@@ -75,8 +112,8 @@ export class Stage {
     this.roomArtMixer?.update(dt);
     for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
     let r = roomAt(this.map, h.x, h.z);
-    if ((this.id === '1-1' || this.id === '1-2') && r?.fight && !this.rooms[r.id].cleared && !this.rooms[r.id].active) {
-      const sealInset = Math.max(h.radius, ...g.party.heroes.map(a => a.radius)) * .5 + .02;
+    if (this.partyRadius && r?.fight && !this.rooms[r.id].cleared && !this.rooms[r.id].active) {
+      const sealInset = this.partyRadius + .02;
       if (!inRect(r, h.x, h.z, sealInset)) r = null;
     }
     if (r !== this.current) {

@@ -1,3 +1,5 @@
+import {setDict} from '../../js/core/i18n.js';
+import {readJson} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -50,6 +52,7 @@ for(const id of ['1-1','1-2']) {
   });
 }
 test('mounted HUD updates only visual state, toggles, localizes, and resets on stage change',()=>{
+  setDict(readJson('i18n/zh-Hant.json'));
   const root=rootStub(), hud=new Minimap(root), map=mapOf('1-1'), room=map.byId[map.start], hero={x:room.cx,z:room.cz,face:{x:1,z:0}};
   const stage={id:'1-1',map,rooms:{},openLocks:new Set(),sealed:null};
   const g={stage,phase:'combat',party:{active:hero},paused:false};
@@ -61,6 +64,7 @@ test('mounted HUD updates only visual state, toggles, localizes, and resets on s
   assert.equal(findClass(root.dock,'ew-mm-current').length,1);
   assert.ok(hud.marker.getAttribute('transform').endsWith('rotate(90.0)'));
   hud.toggle.listeners.click();assert.equal(hud.toggle.getAttribute('aria-expanded'),'true');
+  setDict(readJson('i18n/en.json'));
   root.ownerDocument.documentElement.lang='en';hud.update(g);assert.equal(hud.title.textContent,'Minimap');
   g.paused=true;hud.update(g); assert.equal(hud.panel.hidden,true);
   g.paused=false;

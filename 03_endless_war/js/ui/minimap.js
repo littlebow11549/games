@@ -1,15 +1,7 @@
+import { t } from '../core/i18n.js';
 // Navigation is read-only: use the same room and corridor geometry that drives collision.
 const NS = 'http://www.w3.org/2000/svg';
 const W = 164, H = 105, INSET = 9;
-const labels = {
-  'zh-Hant': ['小地圖','展開小地圖','縮小小地圖','目前位置','通道','北'],
-  'zh-Hans': ['小地图','展开小地图','缩小小地图','当前位置','通道','北'],
-  'ja': ['ミニマップ','ミニマップを拡大','ミニマップを縮小','現在地','通路','北'],
-  'ko': ['미니맵','미니맵 확대','미니맵 축소','현재 위치','통로','북'],
-  'es': ['Minimapa','Ampliar minimapa','Reducir minimapa','Posición actual','Pasillo','N'],
-  'en': ['Minimap','Expand minimap','Shrink minimap','Current position','Corridor','N'],
-};
-const locale = lang => labels[lang] ?? labels[lang?.split('-')[0]] ?? labels.en;
 const pointInside = (r, x, z) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1;
 const svg = (doc, tag, props) => {
   const el = doc.createElementNS(NS, tag);
@@ -58,7 +50,7 @@ export class Minimap {
     this.toggle.setAttribute('aria-expanded', 'false');
     this.toggle.setAttribute('aria-controls', 'ew-minimap-svg');
     this.title = d.createElement('b'); this.title.className = 'ew-mm-title';
-    this.zoom = d.createElement('span'); this.zoom.className = 'ew-mm-zoom'; this.zoom.textContent = '＋';
+    this.zoom = d.createElement('span'); this.zoom.className = 'ew-mm-zoom'; this.zoom.textContent = '+';
     this.zoom.setAttribute('aria-hidden', 'true'); this.toggle.append(this.title, this.zoom);
     const face = d.createElement('div'); face.className = 'ew-mm-face';
     this.surface = svg(d, 'svg', { id: 'ew-minimap-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', focusable: 'false' });
@@ -78,7 +70,7 @@ export class Minimap {
     this.expanded = on;
     this.panel.toggleAttribute('data-expanded', on);
     this.toggle.setAttribute('aria-expanded', String(on));
-    this.zoom.textContent = on ? '−' : '＋';
+    this.zoom.textContent = on ? '−' : '+';
     if (this.language) this.toggle.setAttribute('aria-label', this.language[on ? 2 : 1]);
   }
   draw(stage, current) {
@@ -123,13 +115,17 @@ export class Minimap {
       this.expand(false);
     }
     if (!visible) return;
-    const language = locale(this.doc.documentElement.lang);
-    if (language !== this.language) {
+    const lang = this.doc.documentElement.lang;
+    if (lang !== this.lang) {
+      this.lang = lang;
+      const language = [t('minimap.title'), t('minimap.expand'), t('minimap.shrink'),
+        t('minimap.here'), t('minimap.corridor'), t('minimap.north')];
       this.language = language; this.title.textContent = language[0]; this.north.textContent = language[5];
       this.toggle.setAttribute('aria-label', language[this.expanded ? 2 : 1]); this.lastLocation = '';
     }
     const current = discover(stage.map, this.visited, h.x, h.z);
     const room = stage.map.byId[current];
+    const language = this.language;
     const name = room ? (room.name || room.label || language[3]) : language[4];
     if (name !== this.lastLocation) {
       this.lastLocation = name; this.location.textContent = name;

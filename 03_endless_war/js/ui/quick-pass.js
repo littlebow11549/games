@@ -1,24 +1,6 @@
 import { hasKey, t } from '../core/i18n.js';
 import { heroUltArtKey } from './presentation.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
-const TEXT = {
-  'zh-Hant': {
-    entry: '快速過關測試', mode: '測試模式', explain: '自由選關或一鍵結算，不記錄通關與獎勵。',
-    stages: '測試關卡', go: '進入關卡', clear: '一鍵過關', preview: '試播大招', hero: '選擇大招角色', divine: '神焰・畢方（演出預覽）',
-    exit: '回正式模式', busy: '演出進行中，結束後即可換關。',
-  },
-  en: {
-    entry: 'Quick Pass test', mode: 'Test mode', explain: 'Choose a stage or clear it in one tap. Progress and rewards are not saved.',
-    stages: 'Test stage', go: 'Enter stage', clear: 'Clear stage now', preview: 'Preview ultimate', hero: 'Ultimate character', divine: 'Divine Bifang (art preview)',
-    exit: 'Return to normal mode', busy: 'Wait for the current sequence to finish.',
-  },
-  ja: {
-    entry: 'クイッククリアテスト', mode: 'テストモード', explain: 'ステージ選択とワンタップクリアができます。進行や報酬は保存されません。',
-    stages: 'テストステージ', go: 'ステージへ', clear: '即時クリア', preview: '必殺技をプレビュー', hero: '必殺技を試すキャラクター', divine: '神焔・畢方（演出プレビュー）',
-    exit: '通常モードに戻る', busy: '演出が終わってから切り替えてください。',
-  },
-};
-
 export function quickPassHref(href, active) {
   const url = new URL(href);
   const settings = new URLSearchParams();
@@ -42,9 +24,8 @@ function element(doc, tag, text, cls) {
   return n;
 }
 
-export function mountQuickPass({ root, title, enabled, game, levels, order, lang, stageLabel }) {
+export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel }) {
   const doc = root.ownerDocument;
-  const words = TEXT[lang] ?? TEXT['zh-Hant'];
   const style = doc.createElement('link');
   style.rel = 'stylesheet';
   const css = new URL('../../css/quick-pass.css', import.meta.url);
@@ -53,7 +34,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
   doc.head.append(style);
   const href = doc.location.href;
   if (!enabled) {
-    const enter = element(doc, 'a', words.entry, 'ew-quick-entry');
+    const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry');
     enter.href = quickPassHref(href, true);
     title.append(enter);
     return;
@@ -61,11 +42,11 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
 
   const stages = order.filter(id => Object.hasOwn(levels, id) && levels[id]);
   const panel = element(doc, 'details', '', 'ew-quick-pass');
-  const control = element(doc, 'summary', words.mode, 'ew-quick-trigger');
+  const control = element(doc, 'summary', t('quick.mode'), 'ew-quick-trigger');
   const body = element(doc, 'div', '', 'ew-quick-panel');
-  const explain = element(doc, 'p', words.explain);
+  const explain = element(doc, 'p', t('quick.explain'));
   const select = element(doc, 'select');
-  select.setAttribute('aria-label', words.stages);
+  select.setAttribute('aria-label', t('quick.stages'));
   for (const id of stages) {
     const opt = element(doc, 'option', id + ' · ' + (stageLabel(id) || id));
     opt.value = id;
@@ -73,20 +54,20 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
   }
   const actions = element(doc, 'div', '', 'ew-quick-actions');
   const heroPicker = element(doc, 'select');
-  heroPicker.setAttribute('aria-label', words.hero);
+  heroPicker.setAttribute('aria-label', t('quick.hero'));
   const heroes = (game.data.heroes?.heroes ?? []).filter(h => h.ult && heroUltArtKey(h.id));
   for (const h of heroes) {
     const opt = element(doc, 'option', h.nameKey && hasKey(h.nameKey) ? t(h.nameKey) : h.nameZh);
     opt.value = h.id; heroPicker.append(opt);
   }
-  const divine = element(doc, 'option', words.divine); divine.value = 'divine'; heroPicker.append(divine);
-  const go = element(doc, 'button', words.go);
-  const clear = element(doc, 'button', words.clear, 'ew-quick-trigger ew-quick-clear');
-  const preview = element(doc, 'button', words.preview);
+  const divine = element(doc, 'option', t('quick.divine')); divine.value = 'divine'; heroPicker.append(divine);
+  const go = element(doc, 'button', t('quick.go'));
+  const clear = element(doc, 'button', t('quick.clear'), 'ew-quick-trigger ew-quick-clear');
+  const preview = element(doc, 'button', t('quick.preview'));
   for (const control of [heroPicker, preview]) control.addEventListener('pointerenter', () => game.pres?.warmComposition(heroPicker.value), { passive: true });
   heroPicker.addEventListener('change', () => game.pres?.warmComposition(heroPicker.value));
   go.type = clear.type = preview.type = 'button';
-  const exit = element(doc, 'a', words.exit, 'ew-quick-exit');
+  const exit = element(doc, 'a', t('quick.exit'), 'ew-quick-exit');
   exit.href = quickPassHref(href, false);
   const feedback = element(doc, 'p', '', 'ew-quick-feedback');
   feedback.setAttribute('aria-live', 'polite');
@@ -95,7 +76,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
     if (!stages.includes(id)) return;
     if (game.storyOn || game.kaijuOn || game.openingActive || doc.getElementById('story')
       || !doc.getElementById('loading')?.hidden) {
-      feedback.textContent = words.busy;
+      feedback.textContent = t('quick.busy');
       return;
     }
     feedback.textContent = '';
@@ -136,7 +117,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, lang
       await game.pres.prepareUltArt(previewKey);
       if (!canAct() || game.stage !== stage) return;
       panel.open = false;
-      const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : words.divine.split(/[（(]/)[0].trim();
+      const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
       game.pres.cutIn({ heroId: id, name, color: h?.color ?? '#ef7d2c',
         sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey: previewKey });
     } finally { preview.disabled = false; }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { readJson } from './helpers.mjs';
+import { setDict } from '../../js/core/i18n.js';
 import { mountQuickPass, quickPassHref, quickPassStage } from '../../js/ui/quick-pass.js';
 
 test('mode entry and exit preserve only harmless display parameters', () => {
@@ -25,18 +27,20 @@ class FakeNode extends EventTarget {
   setAttribute(k, v) { this.attributes.set(k, v); }
 }
 function fixture(enabled) {
+  setDict(readJson('i18n/zh-Hant.json'));
   const doc = {
     location: new URL('https://example.test/03_endless_war/' + (enabled ? '?quickpass=1' : '')),
     createElement(tag) { return new FakeNode(tag, this); },
-    getElementById(id) { return this[id]; }, story: null, loading: { hidden: true },
+    getElementById(id) { return this[id]; }, story: null, loading: { hidden: true }, overlay: { hidden: true },
   };
   doc.head = doc.createElement('head');
   const root = doc.createElement('body'), title = doc.createElement('section');
   const order = ['1-1', '1-2', '2-1', '2-2'], levels = {'1-1':{}, '1-2':{}, '2-1':{}};
   const launches = [];
-  const game = { stage: { id:'1-1' }, storyOn: false, storySeen: new Set(['old']),
+  const game = { phase: 'combat', data: { heroes: readJson('data/combat/heroes.json') },
+    stage: { id:'1-1', clearForQuickPass() { this.done = true; } }, storyOn: false, storySeen: new Set(['old']),
     startStage(id, options) { launches.push([id, options]); this.stage.id = id; } };
-  mountQuickPass({ root, title, enabled, game, levels, order, lang: 'zh-Hant', stageLabel: id => id });
+  mountQuickPass({ root, title, enabled, game, levels, order, stageLabel: id => id });
   return { doc, title, root, game, launches };
 }
 test('normal mode adds only a labeled opt-in link, with no combat controls or writes', () => {
@@ -46,28 +50,45 @@ test('normal mode adds only a labeled opt-in link, with no combat controls or wr
   assert.match(title.children[0].href, /quickpass=1$/);
   assert.deepEqual(launches, []);
 });
-test('test controls can select or skip, exclude absent stages, and guard active cutscenes', () => {
+test('快速評測可選已製作關卡、預覽大招，演出與載入時禁止結算', async () => {
   const { doc, root, game, launches } = fixture(true);
-  const details = root.children[0], panel = details.children[1];
-  const select = panel.children[1], [go, skip] = panel.children[2].children;
+  const [clear, details] = root.children[0].children;
+  const [, select, actions, previews, exit] = details.children[1].children;
+  const [go] = actions.children;
+  const [heroes, preview] = previews.children;
   const click = n => n.dispatchEvent(new Event('click'));
-  const open = () => { details.open = true; details.dispatchEvent(new Event('toggle')); };
-  assert.equal(select.children.length, 3);
-  open();
+  assert.deepEqual(select.children.map(c => c.value), ['1-1','1-2','2-1']);
+  details.open = true;
+  details.dispatchEvent(new Event('toggle'));
   assert.equal(select.value, '1-1');
+  select.value = '2-1';
   game.storyOn = true;
-  click(skip); assert.deepEqual(launches, []);
-  game.storyOn = false; doc.loading.hidden = false;
-  click(skip); assert.deepEqual(launches, []);
+  click(clear); click(go);
+  game.storyOn = false;
+  doc.loading.hidden = false;
+  click(clear); click(go);
+  assert.deepEqual(launches, []);
+  assert.ok(!game.stage.done);
   doc.loading.hidden = true;
-  click(skip); assert.deepEqual(launches, [['1-2',{briefing:false}]]);
+  click(go);
   assert.equal(game.storySeen, null);
-  open(); select.value = '2-1'; click(go);
-  assert.deepEqual(launches[1], ['2-1',{briefing:false}]);
-  open(); assert.equal(skip.disabled, true);
-  click(skip); assert.equal(launches.length, 2);
-  select.value = '2-2'; click(go); assert.equal(launches.length, 2);
-  assert.doesNotMatch(panel.children[3].href, /quickpass/);
+  select.value = '2-2';
+  click(go);
+  assert.deepEqual(launches, [['2-1',{briefing:false}]]);
+  assert.doesNotMatch(exit.href, /quickpass/);
+  assert.equal(heroes.children.length, 7);
+  let shown;
+  game.pres = { prepareUltArt: async () => {}, cutIn: info => { shown = info; } };
+  heroes.value = 'divine';
+  click(preview);
+  await Promise.resolve();
+  assert.equal(shown.artKey, 'divine');
+  game.pres.cutActive = true;
+  click(clear);
+  assert.ok(!game.stage.done);
+  game.pres.cutActive = false;
+  click(clear);
+  assert.equal(game.stage.done, true);
 });
 test('main wires quick mode to memory-only Save, without changing storage in normal mode', async () => {
   const main = await readFile(new URL('../../js/main.js', import.meta.url), 'utf8');

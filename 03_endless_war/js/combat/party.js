@@ -68,8 +68,8 @@ export class Party {
         const d = { x: mv.x / Math.max(1, ml), z: mv.z / Math.max(1, ml) };
         h.vx = d.x * sp; h.vz = d.z * sp;
         if (this.atkLock <= 0) h.face = normalize(mv.x, mv.z);
+        this.walk(h, h.vx * dt, h.vz * dt);
       } else { h.vx = 0; h.vz = 0; }
-      this.move(h, h.vx * dt, h.vz * dt);
     }
     if (this.dodge) {
       this.bf.redirect(this.dodge, mv, ml);
@@ -94,6 +94,13 @@ export class Party {
     }
     this.syncMesh();
     tickHero(this.active, this, dt);
+  }
+
+  walk(h, dx, dz) {
+    const x = h.x, z = h.z;
+    this.move(h, dx, dz);
+    const blocked = Math.abs(dx) > Math.abs(dz) ? h.x === x : h.z === z;
+    if (blocked) this.g.stage.followBridge(h, dx, dz);
   }
 
   move(h, dx, dz) {

@@ -34,8 +34,15 @@ function serve() {
     page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
     page.on('response', (r) => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`); });
     page.on('requestfinished', async (rq) => { try { bytes += (await rq.sizes()).responseBodySize; } catch { /* 略過 */ } });
+    const earlyCutIns = [];
+    const trackCutIns = rq => {
+      if (rq.url().includes('/ult-gallery/')) earlyCutIns.push(rq.url());
+    };
+    page.on('request', trackCutIns);
     await page.goto(`${base}/index.html?dev=all`);
     await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 20000 });
+    page.off('request', trackCutIns);
+    if (earlyCutIns.length) problems.push('首屏提前載入大招圖 ' + earlyCutIns.join(', '));
     const firstScreenBytes = bytes;
     const ver = await page.evaluate(() => __dev.state().version);
     await page.evaluate((s) => __dev.start(s), stage);
@@ -146,11 +153,14 @@ function serve() {
 
     // 合力技：切換後 2 秒內按大招鍵＝合力技；沒切換＝角色大招
     await ev(() => { __dev.fill(); __dev.god(true); __dev.goto('street'); }); await page.waitForTimeout(1500);
-    await page.keyboard.press('Tab'); await page.waitForTimeout(150); await page.keyboard.press('l'); await page.waitForTimeout(200);
+    await page.keyboard.press('Tab');
+    await until(() => !!__game.party.bondFor());
+    await page.keyboard.press('l');
+    await until(() => !!__game.party.cast);
     const bond = await ev(() => ({ bond: !!__game.party.cast?.bond, name: __game.party.cast?.ult?.nameZh ?? null, meter: Math.round(__game.meter), cut: __dev.state().pres.cutIns }));
     await page.screenshot({ path: path.join(OUT, 'bond-cutin.png') });
     await until(() => !__game.party.cast && !__game.pres.cutActive, null, 30000); await page.waitForTimeout(500);
-    await until(() => !__game.party.bondFor()); await ev(() => { __dev.fill(); }); await page.keyboard.press('l'); await page.waitForTimeout(200);
+    await until(() => !__game.party.bondFor()); await ev(() => { __dev.fill(); }); await page.keyboard.press('l'); await until(() => !!__game.party.cast);
     const ult = await ev(() => ({ bond: !!__game.party.cast?.bond, cast: !!__game.party.cast, name: __game.party.cast?.ult?.nameZh ?? null }));
     await until(() => !__game.party.cast && !__game.pres.cutActive, null, 30000);
     sys.bond = { bond, ult };

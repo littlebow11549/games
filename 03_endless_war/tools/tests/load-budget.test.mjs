@@ -1,5 +1,5 @@
 // 載入預算：首屏（index.html、樣式、全部 js 模組、three、啟動時讀的 JSON）≤ 5 MB。
-// 正式素材（assets/runtime）目前沒有檔案，交付後以「首屏會載入的檔案」為準追加到下面清單。
+// 首屏另用 slice-smoke.cjs 量測網路請求，檢查大招圖只在進關後載入。
 import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,11 +21,24 @@ test('首屏載入量 ≤ 5 MB', () => {
   assert.ok(total <= BUDGET);
 });
 
-test('assets/runtime 下的檔案不得有超過單檔 2 MB 的圖（首屏預算保護）', () => {
+test('一般圖片限 2 MiB，戰鬥專用的五張無損大招圖不得超過原交付大小', () => {
+  // 僅限 2026-12-12 交接的原尺寸構圖。首屏請求任何大招圖均由 slice-smoke 判失敗。
+  const combatOnly = new Map([
+    ['cutin_baizhi_composition.webp', 2299070],
+    ['cutin_yueli_composition.webp', 2314950],
+    ['cutin_hailan_composition.webp', 2274772],
+    ['cutin_shipo_composition.webp', 2287634],
+    ['cutin_divine_composition.webp', 2249100],
+  ]);
   const dir = path.join(ROOT, 'assets', 'runtime');
   if (!fs.existsSync(dir)) return;
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-  for (const f of walk(dir).filter((x) => /\.(png|webp|jpg)$/.test(x))) assert.ok(fs.statSync(f).size <= 2 * 1024 * 1024, f);
+  const gallery = path.join(dir, 'ui', 'ult-gallery');
+  for (const name of combatOnly.keys()) assert.ok(fs.existsSync(path.join(gallery, name)), name);
+  for (const f of walk(dir).filter((x) => /\.(png|webp|jpg)$/.test(x))) {
+    const limit = combatOnly.get(path.relative(gallery, f)) ?? 2 * 1024 * 1024;
+    assert.ok(fs.statSync(f).size <= limit, f);
+  }
 });
 
 test('未交付的音檔不算首屏：audio-catalog 狀態為等待外部交付的檔案不會被請求', () => {

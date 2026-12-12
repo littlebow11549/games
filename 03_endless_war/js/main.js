@@ -262,7 +262,7 @@ async function boot() {
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
-  mountQuickPass({ root, title, game, levels, order: STAGES, lang, enabled: flags.quickPass,
+  mountQuickPass({ root, title, game, levels, order: STAGES, enabled: flags.quickPass,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop() });
   const directStage = flags.autostart && levels[flags.autostart];
   const chapterPreview = flags.dev && q.has('storyChapter');
