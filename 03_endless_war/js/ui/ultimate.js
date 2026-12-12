@@ -1,3 +1,5 @@
+import { t } from '../core/i18n.js';
+
 // 核准手機畫幅 184:128。原稿保留，依各張眼睛位置設定近景取景範圍。
 // width, left, top (%), 主色／深色／亮面／反光。預覽與實戰共用。
 export const ULT_STYLE = {
@@ -10,7 +12,25 @@ export const ULT_STYLE = {
   divine:   [158, -34, 0, '#ff5230', '#bf0023', '#ffb322', '#fffed3'],
 };
 
-// Live type: a single localised title supplies every bevel, rim and extrusion.
+// The raster art spells these exact titles. Never pair it with a different translation or skill.
+export function warmTitle(root, key, requestedName) {
+  if (document.documentElement.lang !== 'zh-Hant' || key === 'weiyan-bifang') return;
+  const name = t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
+  if (requestedName !== undefined && requestedName !== name) return;
+  const mark = root.querySelector('.ult-mark');
+  if (!mark) return;
+  let img = mark.querySelector('[data-title="' + key + '"]');
+  if (img) return img;
+  img = new Image();
+  img.dataset.title = key;
+  img.alt = name;
+  img.draggable = false;
+  img.src = 'assets/runtime/ui/ult-gallery/title_' + key + '_zh-Hant.png?v=' + (globalThis.EW?.VERSION ?? '0');
+  mark.append(img);
+  return img;
+}
+
+// Localised fallback for translations without finished lettering.
 function lettering() {
   const el = document.createElement('div');
   el.className = 'ult-mark';
@@ -60,6 +80,12 @@ export function presentUltimate(root, key, name, reduce, sec) {
     '--glint': light, '--white-hot': hot, '--life': sec + 's',
   })) root.style.setProperty(prop, value);
   root.dataset.ult = key;
+  const title = warmTitle(root, key, name);
+  const painted = title?.complete && title.naturalWidth > 0;
+  for (const img of root.querySelectorAll('.ult-mark img')) {
+    img.classList.toggle('selected', !!painted && img === title);
+  }
+  root.querySelector('.ult-mark')?.classList.toggle('painted', !!painted);
   const label = root.querySelector('#ult-label');
   if (label) {
     const latin = /^[A-Za-z]/.test(name);

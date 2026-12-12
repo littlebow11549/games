@@ -41,3 +41,20 @@ caed7a59057f22b304f64126404cb0b3a74c93080647b3efe5ffeed39277328f  03_endless_war
 756908cb8155f3e33ab0675c641f3e0759dd73f19b2fc55338bc0a842a3c983b  03_endless_war/assets/review/chapters/cg24.webp
 f909281a94f0d82fb7a64c381ce209e46f098305f55d5fc3b1c8671eb61c1e82  03_endless_war/assets/runtime/fonts/ew-strike.otf
 ~~~
+
+## 繁中大招藝術字
+
+20261212b3，承接 7a5c140 及其他對話更新遊戲中心的 0f12d30。b2 Pages 48919021303 已成功，線上驗過 24 幕、七招、六戰入口及鍵盤。b2 繁中套字被退回。使用者要求「直接做藝術字」，已在對話展示新六款及手機戰鬥對照。整體入場、字形及位置待使用者驗收。原始截圖衛焰「畢方焚天」未改，其他角色沿用既有插畫。請勿把此批推成正式預設或把 b2 字型宣稱為定案字。
+
+- [直式評測連播](https://littlebow11549.github.io/games/03_endless_war/?quickpass=1&stage=1-1&show=ult&lang=zh-Hant) 點「試播大招」。js/ui/ultimate.js、presentation.js、css/game.css 依語系和招名顯示單一圖層。與角色構圖一起預載，等圖片解碼再試播。載入失敗、其他語種保留舊文字備援。遊戲面板內字寬 76%、左 4%、頂 50%、傾角 -3°，較初排上移 3% 避免壓底邊。OP、其他對話的遊戲中心及角色數值不變。
+- 03_endless_war/assets/source/pic/ui/ar044/endless_war_ultimate_titles_zh-Hant_v3.png 為生成原圖 exec-41101ccd-14f2-48f4-aa1a-8200bef880ef.png。參照 cutin-approved/weiyan-bifang-fentian-user.png 的斜勢，以繁中六款一組保持一致，提示重點為前傾尖筆、金屬亮面下緣、厚黑投影、分角色色、透明底、無底牌。原生 RGBA 1536×1024。兩欄三列依序為沈霆「雷霆萬鈞」紫、白芷「九尾天狐」綠、月璃「聖女的奇蹟」紫金、海瀾「文鰩潮嘯」藍、石破「旋龜鎮岳」琥珀、神焰「神焰・畢方」紅金。招名依 i18n/zh-Hant.json，未改劇本文字。圖像中繁體筆畫高度風格化，請逐字複審，尤其龜、岳、鰩、嘯。
+- node tools/art/split-ultimate-titles.mjs 從 x=0/761、y=44/360/676 分件至 assets/runtime/ui/ult-gallery/title_{角色ID}_zh-Hant.png。左欄 761×316、右欄 775×316，六份均已比對 RGBA 相同。180 項測試通過。Chromium 手機尺寸連播核對各圖解碼、舊字層隱藏與接關。測試核對語系表與圖檔格式，無法自動保證藝術字筆形。未測實機。b3 隨本次提交送 Pages，請依 js/version.js 確認實際部署。未向其他對話發訊。
+~~~
+60ab689e27ab4c95599ec7faf1b35f4dc1db7e84f25e67562f0ab688e135852d  03_endless_war/assets/source/pic/ui/ar044/endless_war_ultimate_titles_zh-Hant_v3.png
+dde7b57e4f6166cbf64a3e5d5f96d91f12a14b0a24a05e37c20fb021b82db0ae  03_endless_war/assets/runtime/ui/ult-gallery/title_baizhi_zh-Hant.png
+68e159c1150264908c98ae58f5bd30aaf1f1ee839065a99d6a0042584286832f  03_endless_war/assets/runtime/ui/ult-gallery/title_divine_zh-Hant.png
+bc37940affc8cda7def4d9188f777d76b0c4fab7141b48fd79e6f1626984f5c7  03_endless_war/assets/runtime/ui/ult-gallery/title_hailan_zh-Hant.png
+f853f28582d4f3ca4b78556b302842d2f72410a77fa2d25862492e17009ec6b2  03_endless_war/assets/runtime/ui/ult-gallery/title_shenting_zh-Hant.png
+d5259e28a13c208b32577cb437b63b428c7b4fbb46aac77adff5ec308d377b31  03_endless_war/assets/runtime/ui/ult-gallery/title_shipo_zh-Hant.png
+dd15929ef232d9ccaeb5f348898bbc37be7e8f30035ee57021009f66d788b641  03_endless_war/assets/runtime/ui/ult-gallery/title_yueli_zh-Hant.png
+~~~

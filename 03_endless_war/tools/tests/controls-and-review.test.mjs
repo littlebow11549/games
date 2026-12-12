@@ -62,3 +62,23 @@ test('評測按劇本排序接齊 24 幕、七套演出、六戰，隱藏章節�
     assert(file.length <= 2600000);
   }
 });
+
+test('六張招式藝術字對應繁中原文，與衛焰核准圖及英日文隔離', () => {
+  const TITLE_ART = {
+    shenting: '雷霆萬鈞', baizhi: '九尾天狐', yueli: '聖女的奇蹟',
+    hailan: '文鰩潮嘯', shipo: '旋龜鎮岳', divine: '神焰・畢方',
+  };
+  const [zh, en, ja] = ['zh-Hant', 'en', 'ja'].map(lang => readJson('i18n/' + lang + '.json'));
+  assert.deepEqual(Object.keys(TITLE_ART).sort(), Object.keys(ULT_STYLE).filter(k => k !== 'weiyan-bifang').sort());
+  for (const [id, name] of Object.entries(TITLE_ART)) {
+    const key = id === 'divine' ? 'quick.divineName' : 'combat.ult.' + id + '_ult.name';
+    assert.equal(zh[key], name);
+    assert.notEqual(en[key], name);
+    assert.notEqual(ja[key], name);
+    const png = readFileSync(new URL('../../assets/runtime/ui/ult-gallery/title_' + id + '_zh-Hant.png', import.meta.url));
+    assert.equal(png.toString('ascii', 1, 4), 'PNG');
+    assert.ok([761,775].includes(png.readUInt32BE(16)));
+    assert.equal(png.readUInt32BE(20), 316);
+    assert.equal(png[25], 6); // RGBA
+  }
+});

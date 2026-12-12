@@ -1,6 +1,6 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
-import { mountUltimate, presentUltimate } from './ultimate.js';
+import { mountUltimate, presentUltimate, warmTitle } from './ultimate.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
 const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png?v=${globalThis.EW?.VERSION ?? '0'}`;
@@ -27,6 +27,7 @@ export class Presentation {
     this.cutEl = root.querySelector('#cutin');
     this.approvedArt = null;
     this.compositionArt = new Map();
+    this.titleArt = new Map();
     this.impactEl = root.querySelector('#impact');
     this.onoLayer = root.querySelector('#ono-layer');
     this.sparkLayer = root.querySelector('#spark-layer');
@@ -129,11 +130,14 @@ export class Presentation {
   }
 
   warmComposition(id) {
-    if (!HERO_ART.has(id) || this.compositionArt.has(id) || !this.cutEl || typeof Image === 'undefined') return;
+    if (!HERO_ART.has(id) || !this.cutEl || typeof Image === 'undefined') return;
     if (this.reviewArt) {
       this.ultWindow ??= mountUltimate(this.cutEl);
-      this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
+      const title = warmTitle(this.cutEl, id);
+      if (title) this.titleArt.set(id, title);
+      else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
     }
+    if (this.compositionArt.has(id)) return;
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
     this.compositionArt.set(id, img);
@@ -144,7 +148,7 @@ export class Presentation {
     if (key === 'weiyan-bifang') this.warmApprovedArt();
     else this.warmComposition(key);
     const img = key === 'weiyan-bifang' ? this.approvedArt : this.compositionArt.get(key);
-    try { await Promise.all([img?.decode(), this.ultFont]); } catch { /* The existing cut-in remains the fallback. */ }
+    await Promise.allSettled([img?.decode(), this.titleArt.get(key)?.decode(), this.ultFont]);
   }
   cutIn({ heroId, name, color, sec = 1, portrait, artKey, impactSound = false }) {
     this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
