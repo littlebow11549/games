@@ -10,6 +10,7 @@ export function prepareMoveFilm(kind = "big", actor = "bifang") {
   video.playsInline = true;
   video.preload = 'metadata';
   video.dataset.moveId = film[0];
+  video.dataset.sound = 'sfx_duel_' + film[1].replace('-', '_');
   video.disablePictureInPicture = true;
   video.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
   video.src = 'assets/runtime/video/kaiju/' + film[1] + '.mp4?v=' + globalThis.EW.VERSION;
@@ -23,7 +24,7 @@ export function disposeMoveFilm(video) {
   video.load();
 }
 
-export function playMoveFilm(video, root, { signal, label, muted, volume }) {
+export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound }) {
   if (signal?.aborted || video.error) return Promise.resolve(false);
   return new Promise(resolve => {
     const layer = document.createElement('div'), skip = document.createElement('button');
@@ -34,7 +35,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume }) {
     skip.type = 'button'; skip.textContent = label;
     skip.style.cssText = 'position:absolute;right:12px;top:12px;padding:8px 16px;color:white;background:#12212c;border:1px solid #ceab70';
     const oldFocus = document.activeElement;
-    let settled = false, started = false, timer = 0;
+    let settled = false, started = false, timer = 0, unbindSound;
     const finish = played => {
       if (settled) return;
       settled = true;
@@ -43,6 +44,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume }) {
       document.removeEventListener('visibilitychange', sync);
       removeEventListener('resize', sync);
       signal?.removeEventListener('abort', abort);
+      unbindSound?.();
       video.pause(); video.remove(); layer.remove();
       if (oldFocus?.isConnected) oldFocus.focus({ preventScroll: true });
       resolve(played);
@@ -82,7 +84,8 @@ export function playMoveFilm(video, root, { signal, label, muted, volume }) {
     if (video.currentTime !== 0) video.currentTime = 0;
     const requestedVolume = Math.min(1, Math.max(0, Number(volume) || 0));
     video.volume = requestedVolume;
-    video.muted = muted || requestedVolume === 0;
+    video.muted = !!bindSound || muted || requestedVolume === 0;
+    if (bindSound) unbindSound = bindSound(video, video.dataset.sound);
     sync();
   });
 }

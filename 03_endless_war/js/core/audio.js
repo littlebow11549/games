@@ -57,7 +57,7 @@ export class GameAudio {
   constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
-    this.sfx = new Map(this.catalog.sfx.map((s) => [s.id, s]));
+    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? [])].map((s) => [s.id, s]));
     this.musicDefs = new Map(this.catalog.music.map((m) => [m.id, m]));
     this.refs = new Map();
     for (const s of this.catalog.sfx) for (const r of s.refs ?? []) { if (!this.refs.has(r)) this.refs.set(r, []); this.refs.get(r).push({ id: s.id, windup: WINDUP.test(`${s.hook} ${s.event}`) }); }
@@ -162,6 +162,39 @@ export class GameAudio {
   /** 首屏（第一次觸控解鎖後）只載入介面音效；戰鬥音效由 preloadStage 在進關時載入。 */
   preloadBoot() { this.preload(this.catalog.sfx.filter((s) => s.category === '\u4ecb\u9762').map((s) => s.id)); }
   preloadStage() { this.preload(this.catalog.sfx.filter((s) => s.category !== '\u4ecb\u9762' && !s.loop).map((s) => s.id)); }
+
+  /** A silent video shares the same Web Audio session as the battle score. */
+  bindFilmSound(video, id) {
+    const e = this.sfx.get(id);
+    let voice = null, epoch = 0, closed = false;
+    const stop = () => {
+      epoch++;
+      if (voice) { try { voice.stop(); } catch {} voice.disconnect?.(); voice = null; }
+    };
+    const start = async () => {
+      stop();
+      const serial = epoch;
+      if (closed || !this.canSound || !this.sfxBus || video.paused || video.ended) return;
+      const buffer = (await this.ensure(e))?.[0];
+      if (!buffer || closed || serial !== epoch || !this.canSound || video.paused || video.ended) return;
+      const offset = video.currentTime;
+      if (offset >= buffer.duration) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = video.playbackRate;
+      src.connect(this.sfxBus);
+      src.onended = () => { if (voice === src) { voice = null; src.disconnect?.(); } };
+      voice = src;
+      src.start(0, offset);
+    };
+    const on = [['playing', start], ['seeked', start], ['ratechange', start],
+      ['pause', stop], ['waiting', stop], ['seeking', stop], ['ended', stop]];
+    for (const [name, action] of on) video.addEventListener(name, action);
+    return () => {
+      closed = true; stop();
+      for (const [name, action] of on) video.removeEventListener(name, action);
+    };
+  }
 
   // ---------- 音效 ----------
   play(id, { pitch = 0, vol = 1 } = {}) {

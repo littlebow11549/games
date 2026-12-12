@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》巨獸戰影片保留配樂與原音，換真寶玉碎裂聲、補六場雙語句對話。[接入與驗證](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
+
 《無盡之戰》首戰四支招式影片齊備。朱厭 K-02／K-07 接於防禦窗之後，保留原片聲音。[交接](handoffs/2026-12-12-endless-war-zhuyan-films.md)
 
 《無盡之戰》K-01／K-06 巨靈畢方以獨立招式影片接入，保留原音效。[來源、接點與測試](handoffs/2026-12-12-endless-war-bifang-films.md)

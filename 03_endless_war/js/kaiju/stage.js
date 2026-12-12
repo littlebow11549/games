@@ -44,6 +44,7 @@ export class KaijuBattle {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
     }
+    this.audio?.preload?.(['sfx_kaiju_orb_shatter', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -151,6 +152,22 @@ export class KaijuBattle {
     this.v.hint.textContent = kind ? (this.v.touch || !keys ? '' : keys + '  ') + t('duel.'+kind) : '';
   }
 
+  showBattleTalk() {
+    this.battleTalk?.remove();
+    this.battleTalk = null;
+    if (this.m.round > 1) return;
+    const { slug, nameZh } = this.k, key = 'duel.banter.' + slug + '.' + this.m.round;
+    const first = t(key + '.c'), second = t(key + '.p');
+    if (first === key + '.c' || second === key + '.p') return;
+    const box = document.createElement('div');
+    box.className = 'kj-banter'; box.setAttribute('aria-live', 'polite');
+    const localized = t('duel.' + slug);
+    for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('dev.kaiju.me'), second]]) {
+      const p = document.createElement('p'), name = document.createElement('strong');
+      name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
+    }
+    this.v.el.append(box); this.battleTalk = box;
+  }
   async round() {
     const { v, m } = this; this.ui = 'ready';
     v.el.classList.remove('divine-on');
@@ -172,6 +189,7 @@ export class KaijuBattle {
       b.addEventListener('click', () => this.support(kind)); v.sup.appendChild(b);
     }
     v.supBtn.disabled = m.supportUsed; v.sc.textContent = '';
+    this.showBattleTalk();
     if (!m.supportUsed) {
       v.supBtn.textContent = t('dev.kaiju.support');
       v.supBtn.setAttribute('aria-expanded', 'false');
@@ -182,7 +200,8 @@ export class KaijuBattle {
       this.tickers.add(progress);
       await this.waitInput(duration, finish => ({ confirm:finish }));
       this.tickers.delete(progress);
-    } else await this.wait(900);
+    } else await this.wait(this.battleTalk ? 2400 : 900);
+    this.battleTalk?.remove(); this.battleTalk = null;
     this.cue(''); v.sup.classList.remove('on'); v.say('');
     v.supBtn.disabled = true; this.ui = 'transition';
     if (this.pendingCut) { await this.cut(this.pendingCut); this.pendingCut = null; }
@@ -368,7 +387,7 @@ export class KaijuBattle {
     }
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_ui_tap');
+      this.audio?.play('sfx_kaiju_orb_shatter');
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */
@@ -417,6 +436,7 @@ export class KaijuBattle {
         played = await playMoveFilm(film, v.el, {
           signal: this.moveFilmAbort.signal, label: t('story.skip'),
           muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
+          bindSound: this.audio?.bindFilmSound?.bind(this.audio),
         });
       } finally {
         this.moveFilmAbort = null;
