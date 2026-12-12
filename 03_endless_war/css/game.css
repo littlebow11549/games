@@ -910,3 +910,9 @@ body:has(#kj) #cutin.on { z-index:9010; }
 /* Restore the three original production layers without cropping a phone screenshot. */
 #cutin[data-art=composition][data-ult=weiyan-bifang]:not([data-spirits]) .wy-layer { display:block; position:absolute; top:var(--y); left:var(--x); width:var(--w); height:auto; max-width:none; }
 #cutin[data-ult=weiyan-bifang]:not([data-spirits]) .ult-mark.painted { width:77%; left:1%; top:52%; transform:rotate(-6deg); }
+
+#story.lantern-ending{position:fixed;inset:0;z-index:151;background:#000;display:grid;place-items:center;padding:0}
+#story.lantern-ending video{width:100%;height:100%;min-height:0;display:block;object-fit:contain}
+#story.lantern-ending .ed-play{position:absolute;bottom:calc(11% + env(safe-area-inset-bottom,0px));padding:12px 24px;background:#101e28;color:#fff2c2;border:1px solid #d7a65f;border-radius:6px;font:inherit;cursor:pointer}
+#story.lantern-ending .ed-play[hidden]{display:none}
+#story.lantern-ending .st-skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}

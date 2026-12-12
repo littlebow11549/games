@@ -71,3 +71,85 @@ export async function showEnding(game, preview = false) {
     cancelAnimationFrame(raf); cancel?.(); box.remove(); game.input.reset();
   }
 }
+
+/** Main ending after 5-2. The separate Mirror Abyss ending retains its own track. */
+export async function showLanternEnding(game, preview = false) {
+  if (game.openingActive) return false;
+  const box = document.createElement('section');
+  box.id = 'story'; box.className = 'lantern-ending';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', t('ed.start'));
+  box.innerHTML = '<video playsinline preload="metadata"><track kind="subtitles"></video><button class="ed-play" type="button"></button><button class="st-skip" type="button"></button>';
+  const video = box.querySelector('video'), play = box.querySelector('.ed-play'), skip = box.querySelector('.st-skip');
+  play.textContent = t('ed.start'); skip.textContent = t('story.skip');
+  const old = { paused: game.paused, storyOn: game.storyOn };
+  const previousFocus = document.activeElement;
+  game.openingActive = true; game.paused = true; game.storyOn = true;
+  game.input.reset();
+  game.audio?.stopMusicForVideo();
+  video.volume = game.save.data.settings.bgmVolume ?? 0.8;
+  video.muted = !!game.audio?.muted || video.volume === 0;
+  game.root.append(box);
+  let timer, key, visibility, finish;
+  try {
+    return await new Promise(resolve => {
+      let wanted = !preview, settled = false;
+      finish = (ok = false) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(ok);
+      };
+      const start = () => {
+        wanted = true;
+        if (settled || document.hidden) return;
+        play.hidden = true;
+        clearTimeout(timer);
+        timer = setTimeout(() => finish(false), 12000);
+        video.play().then(() => clearTimeout(timer)).catch(err => {
+          if (settled || document.hidden) return;
+          clearTimeout(timer);
+          if (err.name === 'NotAllowedError') { play.hidden = false; play.focus({preventScroll:true}); }
+          else if (err.name !== 'AbortError') finish(false);
+        });
+      };
+      video.addEventListener('ended', () => finish(true), {once:true});
+      video.addEventListener('error', () => finish(false), {once:true});
+      video.addEventListener('waiting', () => {
+        if (wanted && !document.hidden) { clearTimeout(timer); timer = setTimeout(() => finish(false), 12000); }
+      });
+      video.addEventListener('playing', () => clearTimeout(timer));
+      play.onclick = start;
+      skip.onclick = () => finish(false);
+      key = ev => {
+        if (ev.key !== 'Escape') return;
+        ev.preventDefault(); ev.stopImmediatePropagation(); finish(false);
+      };
+      visibility = () => {
+        if (document.hidden) { clearTimeout(timer); video.pause(); }
+        else if (wanted && play.hidden && !video.ended) start();
+      };
+      addEventListener('keydown',key,true);
+      document.addEventListener('visibilitychange',visibility);
+      const lang = ['zh-Hant', 'en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant';
+      const lyrics = video.querySelector('track');
+      lyrics.srclang = lang;
+      lyrics.label = t('lang.' + lang);
+      lyrics.src = 'assets/runtime/video/ending-lanterns.' + lang + '.vtt?v=' + globalThis.EW.VERSION;
+      lyrics.track.mode = 'showing';
+      video.src = 'assets/runtime/video/ending-lanterns.mp4?v=' + globalThis.EW.VERSION;
+      if (preview) play.focus({preventScroll:true});
+      else { skip.focus({preventScroll:true}); start(); }
+    });
+  } finally {
+    clearTimeout(timer);
+    if (key) removeEventListener('keydown',key,true);
+    if (visibility) document.removeEventListener('visibilitychange',visibility);
+    video.pause(); video.removeAttribute('src'); video.load();
+    box.remove(); game.openingActive = false;
+    game.paused = old.paused; game.storyOn = old.storyOn;
+    game.last = 0; game.input.reset();
+    if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
+  }
+}

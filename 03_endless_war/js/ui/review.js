@@ -63,6 +63,10 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
         const { runMirror } = await import('./mirror.js');
         return runMirror(game, story, () => back, form => launch(6, form));
       };
+      if (one && fightOnly && start === '5-2') {
+        const { showLanternEnding } = await import('./ending.js');
+        return await showLanternEnding(game, true);
+      }
       if (one && fightOnly && start === '6-1') {
         await loadExtraChapter(fetchJson);
         const { showEnding } = await import('./ending.js');
@@ -84,6 +88,10 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
         if (ult) await highlight(game, ult);
         if (fight && await launch(fight) === 'lose') break;
         if (ending.length) await story(ending);
+        if (id === '5-2' && !back) {
+          const { showLanternEnding } = await import('./ending.js');
+          await showLanternEnding(game);
+        }
         if (back || one) break;
       }
     } catch (err) {

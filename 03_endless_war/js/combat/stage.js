@@ -332,6 +332,13 @@ export class Stage {
     };
     if (this.id === '1-2' && (preview || this.awakenedBossId === 'beast01')) {
       void g.cityShowdown(this, result);
+    } else if (this.id === '5-2' && !preview) {
+      const stillHere = () => g.stage === this;
+      void import('../ui/ending.js').then(({ showLanternEnding }) => {
+        if (stillHere()) return showLanternEnding(g);
+      }).catch(err => console.warn('Ending playback failed', err)).finally(() => {
+        if (stillHere()) result();
+      });
     } else result();
   }
 
