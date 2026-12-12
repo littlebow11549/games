@@ -20,7 +20,7 @@ test('注音實體鍵位、別名釋放、Command 組合、失焦重置、選單
   assert.equal(i.move.y, 1);
   send('KeyW', { key:'w' }, 'keyup');
   assert.equal(i.move.y, 0);
-  for (const [code, action] of Object.entries({KeyJ:'attack',KeyE:'interact',KeyQ:'summon',KeyR:'skill',
+  for (const [code, action] of Object.entries({KeyH:'cycleTarget',KeyI:'summon',KeyU:'switch',KeyJ:'attack',KeyE:'interact',KeyQ:'summon',KeyR:'skill',
     KeyK:'skill',KeyO:'ult',KeyL:'ult',KeyF:'ult',KeyT:'cycleTarget',KeyY:'cycleTarget',Tab:'switch',
     Space:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',Digit1:'switch0',Digit2:'switch1',Digit3:'switch2'})) {
     assert.equal(send(code), false);
@@ -83,4 +83,21 @@ test('六張招式藝術字對應繁中原文，與衛焰核准圖及英日文�
     assert.equal(png.readUInt32BE(20), 316);
     assert.equal(png[25], 6); // RGBA
   }
+});
+
+test('兩指同按與長按，移動及普攻互不釋放，失去捕捉不黏鍵', t=>{
+  globalThis.window=new EventTarget();
+  globalThis.document=new EventTarget();
+  t.after(()=>{delete globalThis.window;delete globalThis.document;});
+  const target=Object.assign(new EventTarget(),{dataset:{act:'attack'},classList:{add(){},remove(){}}});
+  const zone=Object.assign(new EventTarget(),{getBoundingClientRect:()=>({left:0,bottom:350,width:180}),setPointerCapture(){}});
+  const i=new Input({querySelectorAll:()=>[target]},zone,{style:{},classList:{add(){},remove(){}}},{style:{}});
+  const send=(o,type,pointerId,clientX=0)=>o.dispatchEvent(Object.assign(new Event(type),{pointerId,clientX,clientY:0}));
+  send(zone,'pointerdown',1);send(zone,'pointermove',1,46);
+  send(target,'pointerdown',2);assert(i.pressed('attack'));
+  send(target,'pointerdown',3);assert(!i.pressed('attack'));
+  send(target,'pointerup',2);assert(i.held('attack'));
+  send(target,'lostpointercapture',3);assert(!i.held('attack'));
+  assert.equal(i.move.x,1);
+  send(zone,'pointercancel',1);assert.equal(i.move.x,0);
 });

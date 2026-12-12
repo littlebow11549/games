@@ -52,8 +52,8 @@ test('normal mode adds only a labeled opt-in link, with no combat controls or wr
 });
 test('快速評測可選已製作關卡、預覽大招，演出與載入時禁止結算', async () => {
   const { doc, root, game, launches } = fixture(true);
-  const [clear, details] = root.children[0].children;
-  const [, select, actions, previews, exit] = details.children[1].children;
+  const [details] = root.children[0].children;
+  const [, select, actions, previews, clear, exit] = details.children[1].children;
   const [go] = actions.children;
   const [heroes, preview] = previews.children;
   const click = n => n.dispatchEvent(new Event('click'));

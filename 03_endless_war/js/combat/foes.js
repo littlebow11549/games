@@ -237,7 +237,8 @@ export class Foe {
       if (hitShape(t, origin, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - origin.x, h.z - origin.z), dot: a.dot, name: a.nameZh });
       if (a.hitsEnemies) for (const f of g.foes) if (f !== this && !f.dead && hitShape(t, origin, this.face, f, f.radius)) f.hurt(a.dmg, { dir: normalize(f.x - origin.x, f.z - origin.z), knock: a.knock });
       const burst = a.selfDestruct && g.fx.enemyArt?.play('burst', origin.x, 0.4, origin.z, 2 * t.r, 0.52);
-      if (!burst) g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
+      const slash = !burst && g.fx.team?.enemyStrike(origin, this.face, t, this.def.isBoss);
+      if (!burst && !slash) g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
       g.shake(a.isUlt || this.def.isBoss ? 0.5 : 0.18);
     }
     g.audio?.playRef(a.id);

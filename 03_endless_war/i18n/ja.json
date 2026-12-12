@@ -122,6 +122,8 @@
  "target.locked": "ロック中：{name}。押すと標的を切り替えます。",
  "act.dodge": "回避",
  "act.switch": "交代",
+ "act.resonance": "共鳴",
+ "act.soul": "獣魂",
  "act.ult": "合力",
  "act.interact": "覚醒",
  "pause.title": "一時停止",

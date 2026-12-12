@@ -16,7 +16,7 @@ function paint(c, color, path) {
 function glow(c, color, radius, intensity) {
   const g=c.createRadialGradient(0,0,0,0,0,radius);
   g.addColorStop(0,color);g.addColorStop(.34,color+'98');g.addColorStop(1,color+'00');
-  c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=intensity;
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha*=intensity;
   c.fillStyle=g;c.fillRect(-radius,-radius,2*radius,2*radius);c.restore();
 }
 
@@ -96,9 +96,9 @@ export function createStrike(el,hero,heavy) {
   return (p)=>{
     c.setTransform(el.width/256,0,0,el.width/256,el.width/2,el.height/2);
     c.clearRect(-128,-128,256,256);
-    c.save();c.rotate(angle);c.scale(1,flip);
+    c.save();c.globalCompositeOperation='screen';c.rotate(angle);c.scale(1,flip);
     c.globalAlpha=clamp((1-p)*2.1);
-    glow(c,palette[0],66,.83*(1-p));
+    glow(c,palette[0],78,.88*(1-p));
     c.save();
     const pulse=.45+.6*(1-(1-clamp(p*3.8))**3);
     c.scale(pulse,pulse*clamp(1.42-p*1.8));

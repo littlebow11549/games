@@ -12,6 +12,7 @@ import { Stage } from '../combat/stage.js';
 import { Presentation } from '../ui/presentation.js';
 import { Hud } from '../ui/hud.js';
 import { STAGES } from './data.js';
+import { Footfalls } from './footfalls.js';
 import { musicFor } from './audio.js';
 import { t } from './i18n.js';
 import { BlessingState } from '../combat/blessings.js';
@@ -72,12 +73,16 @@ export class Game {
     if (!this.cityReview || this.fx.team) return;
     this.fx.team = new TeamMotion(this);
     this.pres.pairMotion = true;
+    this.footfalls = new Footfalls(this.audio);
+    this.root?.querySelector('#pad')?.classList.add('combat-arc');
   }
 
   startStage(id, { briefing = true } = {}) {
     this.prepareTeamMotion();
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
-    this.cleanup(); this.foeOverlays?.warm(); this.fx.warm();
+    this.cleanup();
+    if (this.cityReview) this.audio?.preload((this.audio.catalog.movement ?? []).map(s => s.id));
+    this.foeOverlays?.warm(); this.fx.warm();
     const members = this.party.heroes.map(h => h.id);
     this.pres.warm(members);
     this.pres.warmSpirits(members, this.data.resonance.bonds.list);
@@ -152,6 +157,7 @@ export class Game {
   }
 
   cleanup() {
+    this.footfalls?.reset();
     this.foeOverlays?.clear();
     if (this.flags.bossBanner) this.hud.bossBar(null);
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
@@ -223,6 +229,8 @@ export class Game {
   frame(now) {
     requestAnimationFrame((t) => this.frame(t));
     const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
+    if (this.footfalls && (this.paused || this.phase !== 'combat' || this.kaijuOn || this.storyOn ||
+        this.pres.cutActive || this.stage?.done || !this.audio?.canSound)) this.footfalls.interrupt();
     if (this.kaijuOn) { this.input.endFrame(true); return; }
     this.pres.update(real);
     if (!this.openingActive) this.updateMusic();

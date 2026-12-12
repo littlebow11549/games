@@ -1,6 +1,6 @@
 # 專案交接入口
 
-《無盡之戰》20261212e6 評測版更新三人動作、三組雙人合擊與角色色特效。主選單「快速通關測試」可進入。一般模式維持原版，請保留朱厭召喚圖與共用寶珠音效。[動作交接與測試](handoffs/2026-12-12-endless-war-art-audit.md)
+《無盡之戰》20261212e7 評測版沿用 e6 三人動作與合擊。新增雙方 Screen 光軌、衛焰沈霆四招、戰鬥鍵位與行走試音。獸魂與共鳴分開，朱厭不耗共鳴。請保留共用寶珠音效。[操作及光效驗證](handoffs/2026-12-12-endless-war-art-audit.md) · [配音與腳步](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
 
 《無盡之戰》第二區起已有逐關規劃與建模分批單。先核對月璃、海瀾、輕型機甲和相柳，避免重複認領。未開放正式關卡。[第二區與後續驗收](handoffs/2026-12-12-endless-war-next-stages.md) · [AR-052](art-requests/2026-12-12_endless-war_model-waves.md)
 

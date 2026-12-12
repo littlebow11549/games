@@ -1035,3 +1035,68 @@ body:has(#kj) #cutin.on { z-index:9010; }
   28% { transform:scale(1.13); opacity:1; }
   to { transform:none; opacity:.93; }
 }
+
+/* 濾色只作用於光層，保留人物、寶珠碎片、招式字和預警的原色。 */
+#spark-layer, #impact, #cutin .ult-window::after, #cutin.spirit-pair .ult-window::before,
+#kj .k-impact, #kj .kj-shards::before, #kj .kj-shards::after { mix-blend-mode:screen; }
+
+/* Thumb arc in the combat preview. Hit targets include the whole bronze rim. */
+#pad.combat-arc {
+  width:226px; height:238px; right:max(12px,env(safe-area-inset-right));
+  bottom:calc(21px + var(--safe-b));
+}
+.combat-arc .btn { touch-action:none; transition:transform .08s; }
+.combat-arc .btn.on { transform:scale(.94); }
+.combat-arc .atk { width:88px; height:88px; }
+.combat-arc .dodge { width:68px; height:68px; right:99px; bottom:2px; }
+.combat-arc .skill { width:70px; height:70px; right:3px; bottom:103px; }
+.combat-arc .swap { width:54px; height:54px; right:174px; bottom:48px; }
+.combat-arc .ult { width:68px; height:68px; right:89px; bottom:94px; }
+.combat-arc .summon, .combat-arc .interact { width:54px; height:54px; right:141px; bottom:184px; }
+.combat-arc #ew-target-toggle { right:0; bottom:193px; }
+.combat-arc :is(.ult,.summon,.interact) { overflow:visible; }
+.combat-arc .interact b {
+  inset:0; display:grid; place-items:center; width:auto; height:auto;
+  clip-path:none; color:#fff3ce; font-size:12px;
+}
+.combat-arc :is(.ult,.summon)::after {
+  content:attr(data-label); position:absolute; bottom:-7px; left:50%; transform:translateX(-50%);
+  white-space:nowrap; pointer-events:none; font:800 12px/16px system-ui; letter-spacing:.07em;
+  color:#ffe398; background:#172224f5; border:1px solid #cda560; border-radius:3px;
+  padding:0 6px; box-shadow:0 2px 4px #0007;
+}
+.combat-arc .summon::after { color:#c9f6ff; border-color:#6fbad3; }
+@media (hover:hover) and (pointer:fine) {
+  .combat-arc :is(.ult,.summon) .key { left:95%; top:-4px; bottom:auto; }
+}
+@media (max-width:360px), (max-height:430px) {
+  #pad.combat-arc { transform:scale(.86); transform-origin:bottom right; }
+  .combat-arc #ew-target-toggle { min-height:52px; bottom:188px; }
+}
+@media (max-height:360px) and (orientation:landscape) {
+  #pad.combat-arc { bottom:calc(12px + var(--safe-b)); }
+  .combat-arc .summon, .combat-arc .interact { right:178px; bottom:135px; }
+}
+@media (orientation:portrait) {
+  body:has(#hud:not([hidden]) .combat-arc) .ew-quick-bar {
+    left:10px; transform:none; bottom:calc(10px + var(--safe-b));
+  }
+  body:has(#hud:not([hidden]) .combat-arc) .ew-quick-panel { left:0; transform:none; }
+}
+/* Short landscapes leave a lane below the minimap for the primary actions. */
+@media (orientation:landscape) and (max-height:510px) {
+  .combat-arc #ew-target-toggle { right:246px; bottom:74px; }
+  .combat-arc :is(.summon,.interact) { right:177px; bottom:138px; }
+  #hud:has(.combat-arc) .ew-minimap:not([data-expanded]) { width:96px; }
+  #hud:has(.combat-arc) .ew-minimap:not([data-expanded]) .ew-mm-location { display:none; }
+  #hud:has(.combat-arc) .ew-minimap[data-expanded] {
+    right:50%; transform:translateX(50%); width:min(215px,30vw);
+  }
+}
+@media (orientation:landscape) and (max-height:350px) {
+  #hud:has(.combat-arc) .ew-minimap:not([data-expanded]) .ew-mm-face svg { max-height:42px; }
+}
+@media (max-width:360px) and (orientation:portrait) {
+  #hud:has(.combat-arc) #objective { left:124px; right:59px; font-size:12px; }
+  #hud:has(.combat-arc) #objective .tag { display:none; }
+}

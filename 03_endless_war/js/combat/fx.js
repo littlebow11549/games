@@ -1,3 +1,4 @@
+import { SCREEN } from './screen-light.js';
 // 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
 // AR-051 E 的地面貼花可從戰鬥審稿入口檢查。
 import * as THREE from 'three';
@@ -108,7 +109,7 @@ export class Fx {
     const mat=new THREE.ShaderMaterial({
       uniforms:{ age:{value:0}, bolt:{value:thrust?1:0}, heavy:{value:hit.heavy?1:0},
         edge:{value:new THREE.Color(h.color).convertLinearToSRGB()} },
-      transparent:true, side:THREE.DoubleSide, depthWrite:false, forceSinglePass:true,
+      ...SCREEN, side:THREE.DoubleSide, forceSinglePass:true,
       vertexShader:`
         varying vec2 st;
         void main(){ st=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }
@@ -128,7 +129,7 @@ export class Fx {
           float d=abs(v)/w;
           float light=1.-smoothstep(.10,.48,d);
           float body=1.-smoothstep(.74,1.18,d);
-          float flare=exp(-abs(v)*5.)*hot;
+          float flare=exp(-abs(v)*3.8)*hot;
           float strand=0.;
           if(bolt>.5){
             float zig=.17*tri(5.3*u+p*.6)+.066*tri(16.*u-p)+.042*tri(28.*u);
@@ -149,7 +150,8 @@ export class Fx {
           vec3 col=mix(deep,mid,clamp(body+.58*strand+.32*flare,0.,1.));
           col=mix(col,vec3(1.,1.,.99),min(1.,light+.72*strand+tip));
           float alpha=max(max(body,strand)*hot,1.12*flare+tip);
-          gl_FragColor=vec4(col,min(1.,alpha)*(1.-smoothstep(.47,1.,p)));
+          float a=clamp(alpha,0.,1.)*(1.-smoothstep(.47,1.,p));
+          gl_FragColor=vec4(col*a,a);
         }
       `,
     });
@@ -167,7 +169,7 @@ export class Fx {
   }
   _flash(geo, x, y, z, r, color, life) {
     if (this.items.length > 60) return;
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.8, depthWrite: false }));
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN, opacity: 0.8 }));
     m.position.set(x, y, z);
     this.scene.add(m);
     this.items.push({ m, age: 0, life, r, kind: 'flash' });
@@ -175,7 +177,7 @@ export class Fx {
   bolt(a, b, color = 0xc9c7ff, life = 0.18) {
     if (this.items.length > 60) return;
     const pts = [new THREE.Vector3(a.x, 1.0, a.z), new THREE.Vector3((a.x + b.x) / 2 + (Math.random() - 0.5), 1.4, (a.z + b.z) / 2 + (Math.random() - 0.5)), new THREE.Vector3(b.x, 1.0, b.z)];
-    const m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true }));
+    const m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, ...SCREEN }));
     this.scene.add(m);
     this.items.push({ m, age: 0, life, kind: 'line' });
   }
@@ -197,7 +199,7 @@ export class Fx {
     const leaf = new THREE.ShapeGeometry(petal, 5);
     const small = new THREE.OctahedronGeometry(.07);
     const material = (color, opacity) => new THREE.MeshBasicMaterial({
-      color, transparent: true, opacity, toneMapped: false, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+      color, ...SCREEN, opacity, toneMapped: false, side: THREE.DoubleSide,
     });
     const count = still ? 9 : variant === 'storm' ? 34 : 22;
     const flora = new THREE.InstancedMesh(leaf, material(0x62ffd5, 1), count);
@@ -239,8 +241,8 @@ export class Fx {
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
       uniforms: { amount: { value: 0 } },
       vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: 'varying vec2 vUv; uniform float amount; void main(){float r=length(vUv-.5)*2.; float haze=pow(max(0.,1.-r),1.6); gl_FragColor=vec4(.28,.93,.72,amount*haze);}',
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      fragmentShader: 'varying vec2 vUv; uniform float amount; void main(){float r=length(vUv-.5)*2.; float haze=pow(max(0.,1.-r),1.6); float a=clamp(amount*haze,0.,1.); gl_FragColor=vec4(vec3(.28,.93,.72)*a,a);}',
+      ...SCREEN, toneMapped: false,
     }));
     const glowSize = Math.min(3.4, radius * 1.25);
     glow.scale.set(glowSize * 2, 1, glowSize * 2);

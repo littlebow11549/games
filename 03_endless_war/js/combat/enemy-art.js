@@ -1,3 +1,4 @@
+import { SCREEN } from './screen-light.js';
 // AR-051 C. Four 256 px flipbooks in rows of four. Only loaded by the art review.
 import * as THREE from 'three';
 
@@ -48,7 +49,7 @@ export class EnemyArt {
   mesh(kind, size, dir) {
     const clip = clips[kind], frames = this.frames[clip.sheet];
     if (!frames) return null;
-    const material = new THREE.MeshBasicMaterial({ map: frames[clip.first], transparent: true, depthWrite: false, toneMapped: false });
+    const material = new THREE.MeshBasicMaterial({ map: frames[clip.first], ...SCREEN, toneMapped: false });
     const m = new THREE.Mesh(kind === 'spit' || kind === 'tracer' ? flight : ground, material);
     m.userData.enemyFx = kind;
     m.scale.setScalar(size);

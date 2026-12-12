@@ -106,3 +106,70 @@ test('Bond effects preserve damage, healing, cleanse and the rectangular lane fo
   for(const ult of pairs)for(const reverse of [false,true])
     assert.deepEqual(run(ult,true,reverse),run(ult,false,reverse));
 });
+
+test('Screen ribbons follow both projectile teams and real dash samples, then disappear',()=>{
+  const {game,hero}=setup();
+  const team=new TeamMotion(game);
+  const mat=team.lines.mesh.material;
+  assert.equal(mat.blending,THREE.CustomBlending);
+  assert.equal(mat.blendSrc,THREE.OneFactor);
+  assert.equal(mat.blendDst,THREE.OneMinusSrcColorFactor);
+  assert.equal(mat.premultipliedAlpha,true);
+  assert.equal(mat.depthWrite,false);
+  const enemy={team:'foe',r:.2}, fox={team:'hero',hero:{id:'baizhi'},r:.2};
+  game.projectiles={list:[enemy,fox]};
+  game.party.dash={h:hero,dir:hero.face};
+  const foe={state:'dash',targets:[]};
+  game.foes=[foe];
+  for(let i=0;i<6;i++) {
+    for(const o of [enemy,fox,hero,foe]){o.x=.2*i;o.z=.02*i*i;}
+    team.update(hero,1/30);
+  }
+  assert.equal(team.lines.n,6*5*2);
+  const data=team.lines.data.array;
+  assert(data[3]>data[4]);
+  assert(data[10*9+3]<data[10*9+4]);
+  assert(Math.abs((data[2*9+2]+data[3*9+2])/2-.32)<1e-5);
+  game.projectiles.list=[];game.party.dash=null;foe.state='recover';
+  team.update(hero,1/30);
+  assert.equal(team.lines.n,0);
+});
+
+test('enemy swings survive a player cast, expire and clear in reduced motion',()=>{
+  const {game,hero,cast}=setup();
+  const team=new TeamMotion(game);
+  for(const shape of [{shape:'circle',r:2},{shape:'ring',rIn:2,rOut:4},{shape:'cone',arc:110,r:3},
+    {shape:'rect',len:5,w:1},{shape:'trail',len:4,w:2}]){
+    assert(team.enemyStrike(hero,hero.face,shape,true));
+  }
+  team.begin(cast);
+  team.update(hero,.04);
+  assert.equal(team.arcs.length,5);
+  assert(team.lines.data.array.slice(0,team.lines.n*9).every(Number.isFinite));
+  game.party.cast=null;
+  team.update(hero,.4);
+  assert.equal(team.lines.n,0);
+  team.enemyStrike(hero,hero.face,{shape:'circle',r:3},false);
+  game.reduceMotion=true;
+  team.update(hero,.02);
+  assert.equal(team.arcs.length,0);
+  assert.equal(team.lines.mesh.visible,false);
+});
+
+test('chain hops, thunder stomp and fire skills share the Screen batch, including rapid recasts',()=>{
+  const {game,hero}=setup();
+  const team=new TeamMotion(game);
+  for(let i=0;i<6;i++)assert(team.lightning({x:i,z:2},{x:i+1,z:3},i));
+  for(const kind of ['stomp','spin_aoe','dash_burst'])assert(team.shock(hero,3,kind));
+  team.update(hero,.03);
+  assert.equal(team.links.filter(l=>l.age>0).length,1);
+  for(let i=0;i<20;i++) {
+    team.update(hero,1/30);
+    assert(team.lines.n<4096);
+    assert(team.lines.data.array.slice(0,team.lines.n*9).every(Number.isFinite));
+  }
+  assert.equal(team.lines.n,0);
+  game.reduceMotion=true;
+  assert.equal(team.lightning(hero,hero,0),false);
+  assert.equal(team.shock(hero,2,'stomp'),false);
+});

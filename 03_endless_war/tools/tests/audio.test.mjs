@@ -321,3 +321,34 @@ test('encounter duck preserves the user setting and restores latest music level 
  assert.equal(a.bgmBus.gain.value,0.6);
  clearInterval(a.timer);
 });
+
+test('移動試音限探索、實際位移與已解鎖音訊，兩句輪替，戰鬥與暫停讓聲',async()=>{
+  const {Footfalls}=await import('../../js/core/footfalls.js');
+  for(const id of ['weiyan','shenting','baizhi']){
+    const {a,tick,ctx}=mk(catalog);
+    const walk=new Footfalls(a);
+    const run=(n,distance=.2,explore=true)=>{
+      for(let i=0;i<n;i++){tick(1/30);walk.update(1/30,id,distance,explore);}
+    };
+    run(40);
+    a.unlock();a.preload(catalog.movement.map(s=>s.id));await settle();
+    run(50,0);run(50,1);
+    assert.equal(ctx.log.started,0);
+    run(40,.2,false);
+    assert(a.sfxLog.every(s=>s.startsWith('step_')));
+    run(32);
+    assert(a.sfxLog.includes('walk_'+id+'1'));
+    const before=ctx.log.stopped;
+    run(1,.2,false);
+    assert(ctx.log.stopped>before);
+    run(450);
+    assert.equal(a.sfxLog.filter(s=>s.startsWith('walk_')).length,1);
+    run(120);
+    assert(a.sfxLog.includes('walk_'+id+'2'));
+    walk.interrupt();
+    const n=ctx.log.started;
+    a.setSfxVolume(0);run(50);
+    assert.equal(ctx.log.started,n);
+    for(const item of catalog.movement)assert(fs.existsSync(path.join(ROOT,item.runtime)));
+  }
+});

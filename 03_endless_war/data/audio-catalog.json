@@ -1782,6 +1782,80 @@
    "status": "等待外部交付"
   }
  ],
+ "movement": [
+   {
+     "id": "step_1",
+     "runtime": "assets/runtime/audio/sfx/step_1.mp3",
+     "source": "assets/source/sfx/endless_war_step_1.wav",
+     "priority": 7,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "step_2",
+     "runtime": "assets/runtime/audio/sfx/step_2.mp3",
+     "source": "assets/source/sfx/endless_war_step_2.wav",
+     "priority": 7,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "step_3",
+     "runtime": "assets/runtime/audio/sfx/step_3.mp3",
+     "source": "assets/source/sfx/endless_war_step_3.wav",
+     "priority": 7,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_baizhi1",
+     "runtime": "assets/runtime/audio/sfx/walk_baizhi1.mp3",
+     "source": "assets/source/sfx/endless_war_walk_baizhi1.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_baizhi2",
+     "runtime": "assets/runtime/audio/sfx/walk_baizhi2.mp3",
+     "source": "assets/source/sfx/endless_war_walk_baizhi2.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_shenting1",
+     "runtime": "assets/runtime/audio/sfx/walk_shenting1.mp3",
+     "source": "assets/source/sfx/endless_war_walk_shenting1.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_shenting2",
+     "runtime": "assets/runtime/audio/sfx/walk_shenting2.mp3",
+     "source": "assets/source/sfx/endless_war_walk_shenting2.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_weiyan1",
+     "runtime": "assets/runtime/audio/sfx/walk_weiyan1.mp3",
+     "source": "assets/source/sfx/endless_war_walk_weiyan1.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   },
+   {
+     "id": "walk_weiyan2",
+     "runtime": "assets/runtime/audio/sfx/walk_weiyan2.mp3",
+     "source": "assets/source/sfx/endless_war_walk_weiyan2.wav",
+     "priority": 4,
+     "maxVoices": 1,
+     "status": "評測試音"
+   }
+ ],
  "mazeSfx": [
   {
    "id": "sfx_brave_hit",

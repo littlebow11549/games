@@ -86,6 +86,13 @@ export class Hud {
     const m = g.meter; this.el.meter.style.setProperty('--p', `${m}%`); this.el.meterTxt.textContent = t('hud.meter', { n: Math.floor(m) });
     this.el.ult.classList.toggle('ready', m >= 100);
     const bond = P.bondFor?.();
+    const mode = bond ? 'act.ult' : 'act.resonance';
+    const label = t(mode);
+    if (this.el.ult.dataset.label !== label) {
+      this.el.ult.dataset.label = label;
+      this.el.ult.setAttribute('aria-label', label);
+    }
+    if (this.el.summon.dataset.label !== t('act.soul')) this.el.summon.dataset.label = t('act.soul');
     setHudIcon(this.ico.ult, bond ? `icon_skill_${bond.id}` : `icon_skill_${P.active.id}_ult`);
     const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);

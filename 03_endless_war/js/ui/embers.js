@@ -33,7 +33,7 @@ export function startEmbers(host, { reduce = () => false } = {}) {
     if (cv.clientWidth !== W || cv.clientHeight !== H) resize();
     if (!ps.length) for (const L of LAYERS) for (let i = 0; i < L.n; i++) ps.push(spawn({}, L, true));
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; T += dt;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'screen';
     for (const p of ps) {
       p.life += dt;
       const k = p.life / p.max;

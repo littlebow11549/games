@@ -151,9 +151,9 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   }
   const previews = element(doc, 'div', '', 'ew-quick-actions ew-quick-previews');
   previews.append(heroPicker, preview);
-  body.append(explain, select, actions, previews, exit, feedback);
+  body.append(explain, select, actions, previews, clear, exit, feedback);
   panel.append(control, body);
   const bar = element(doc, 'div', '', 'ew-quick-bar');
-  bar.append(clear, panel);
+  bar.append(panel);
   root.append(bar);
 }

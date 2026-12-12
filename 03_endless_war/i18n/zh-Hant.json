@@ -122,6 +122,8 @@
  "target.locked": "已鎖定：{name}。按下切換目標。",
  "act.dodge": "閃避",
  "act.switch": "切換",
+ "act.resonance": "共鳴",
+ "act.soul": "獸魂",
  "act.ult": "合力",
  "act.interact": "喚醒",
  "pause.title": "暫停",

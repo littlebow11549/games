@@ -1,3 +1,4 @@
+import { SCREEN } from './screen-light.js';
 // One pooled, depth-tested ribbon batch for the entire team. World-space
 // centrelines use camera-facing edges so a slash stays legible at both FOVs.
 import * as THREE from 'three';
@@ -8,6 +9,7 @@ const sat = t => Math.min(1,Math.max(0,t));
 const out = t => 1-(1-sat(t))**3;
 const color = { weiyan:0xff5410, shenting:0x882fff, baizhi:0x03e0b1 };
 const v = new THREE.Vector3();
+const hostile = 0xff198e;
 const capacity = 4096;
 
 class Threads {
@@ -25,7 +27,7 @@ class Threads {
     this.ally=new THREE.Vector3();
     const mat=new THREE.ShaderMaterial({
       uniforms:{phase:this.phase,center:{value:this.center},ally:{value:this.ally}},
-      side:THREE.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true,
+      side:THREE.DoubleSide,...SCREEN,forceSinglePass:true,
       vertexShader:`
         uniform vec3 center, ally;
         attribute vec3 ink, edge; varying vec3 pigment, coord;
@@ -40,7 +42,7 @@ class Threads {
         uniform float phase;
         varying vec3 pigment,coord;
         void main() {
-          float s=coord.y, v=coord.x;
+          float s=coord.y, v=coord.x*1.72;
           float fire=step(.9,pigment.r), fox=step(.8,pigment.g);
           float flow=sin(17.*s-phase)+.4*sin(29.*s+phase*1.2);
           float d=abs(v+.12*flow*fire);
@@ -49,13 +51,15 @@ class Threads {
           float body=1.-smoothstep(.27,.49,d);
           float thread=1.-smoothstep(.014,.073,abs(v+.52+.08*flow));
           float feather=1.-smoothstep(.02,.17,abs(v-.34-flame*.53));
-          float glow=pow(max(0.,1.-d),1.45);
+          float glow=pow(max(0.,1.-abs(coord.x)),2.2);
           vec3 tint=mix(vec3(.77,.60,1.),vec3(1.,.80,.14),fire);
           tint=mix(tint,vec3(.54,1.,.97),fox);
+          if(fire>.5 && pigment.g<.2) tint=vec3(1.,.46,.76);
           vec3 c=mix(pigment,tint,clamp(.7*body+thread,0.,1.));
           c=mix(c,vec3(1.),hot);
           float alpha=max(body,thread*.82)+fire*feather*.7+.84*glow;
-          gl_FragColor=vec4(c,coord.z*min(1.,alpha));
+          float a=clamp(coord.z*alpha,0.,1.);
+          gl_FragColor=vec4(c*a,a);
         }`
     });
     this.mesh=new THREE.Mesh(geometry,mat);
@@ -81,7 +85,7 @@ class Threads {
       const [x,y,z]=point, dx=next[0]-prev[0],dy=next[1]-prev[1],dz=next[2]-prev[2];
       const ex=eye.x-x,ey=eye.y-y,ez=eye.z-z;
       const nx=dy*ez-dz*ey, ny=dz*ex-dx*ez, nz=dx*ey-dy*ex;
-      const w=i===0||i===steps ? 0 : width*Math.sqrt(Math.sin(t*Math.PI))/Math.max(.00001,Math.hypot(nx,ny,nz));
+      const w=i===0||i===steps ? 0 : 1.72*width*Math.sqrt(Math.sin(t*Math.PI))/Math.max(.00001,Math.hypot(nx,ny,nz));
       for(let side=-1;side<=1;side+=2){
         let k=9*this.n++;
         a[k++]=x+side*nx*w;a[k++]=y+side*ny*w;a[k++]=z+side*nz*w;
@@ -105,6 +109,11 @@ export class TeamMotion {
     this.g=g;
     this.lines=new Threads(g.scene,g.camera);
     this.path=[];
+    this.arcs=[];
+    this.links=[];
+    this.waves=[];
+    this.clock=0;
+    this.history=new WeakMap();
   }
   releasePartner() {
     const p=this.partner;
@@ -123,13 +132,18 @@ export class TeamMotion {
     this.partner=null;
   }
   clear() {
+    this.arcs.length=this.links.length=this.waves.length=0;
+    this.history=new WeakMap();
+    this.stopCast();
+  }
+  stopCast() {
     this.releasePartner();
     this.lines.reset();
     this.path.length=0;
     this.cast=this.burst=this.cue=null;
   }
   begin(cast) {
-    this.clear();
+    this.stopCast();
     if(this.g.reduceMotion)return;
     this.cast=cast;
     this.duration=cast.t;
@@ -164,7 +178,7 @@ export class TeamMotion {
     this.lines.phase.value=(this.lines.phase.value+dt*13)% (TAU*5);
     if(this.g.reduceMotion){ this.clear();return; }
     const party=this.g.party;
-    if(this.cast && this.cast!==party.cast)this.clear();
+    if(this.cast && this.cast!==party.cast)this.stopCast();
     this.lines.reset();
     const casting=!!(this.cast||this.burst);
     this.lines.center.set(h.x,casting ? .86 : -100,h.z);
@@ -196,7 +210,134 @@ export class TeamMotion {
       } else this.charge(h);
     }
     this.follow(h);
+    this.trajectories(dt);
+    this.skills(dt);
     this.lines.commit();
+  }
+  // Sample positions after movement/collision, never extend a path past a wall.
+  trace(key,actor,ink,width,y) {
+    let samples=this.history.get(key);
+    if(!samples)this.history.set(key,samples=[]);
+    samples.unshift([actor.x,y,actor.z,this.clock]);
+    while(samples.length>2 && (samples.length>16 || this.clock-samples.at(-1)[3]>.16)) samples.pop();
+    if(samples.length<3)return;
+    this.lines.line(ink,width,.96,samples.length-1,s=>samples[Math.round(s*(samples.length-1))]);
+  }
+  enemyStrike({x,z},dir,shape,boss) {
+    if(this.g.reduceMotion || this.arcs.length>=12)return false;
+    this.arcs.push({x,z,yaw:Math.atan2(dir.z,dir.x),shape,boss,age:0});
+    return true;
+  }
+  trajectories(dt) {
+    this.clock+=dt;
+    for(const p of this.g.projectiles?.list??[]){
+      const ink=p.team==='foe' ? hostile : color[p.hero?.id]??0x40ceff;
+      this.trace(p,p,ink,Math.max(.18,p.r*1.28),1);
+    }
+    const dash=this.g.party.dash;
+    if(dash){
+      this.trace(dash,dash.h,color[dash.h.id],.54,.73);
+      const samples=this.history.get(dash);
+      if(samples.length>=3)for(const side of [-1,1]){
+        this.lines.line(color.weiyan,.35,.96,samples.length-1,s=>{
+          const [x,y,z]=samples[Math.round(s*(samples.length-1))];
+          const wing=side*(.33+.74*s);
+          return [x-dash.dir.z*wing,y+.85*s*s,z+dash.dir.x*wing];
+        });
+      }
+    }
+    for(const f of this.g.foes??[]){
+      if(f.state==='dash' && !f.dead)this.trace(f.targets,f,hostile,.52,.75);
+    }
+    for(let i=this.arcs.length-1;i>=0;i--){
+      const a=this.arcs[i],{x,z,yaw,shape:q,boss}=a;
+      const t=(a.age+=dt)/(boss ? .35 : .24);
+      if(t>=1){this.arcs.splice(i,1);continue;}
+      const alpha=1-t*t, width=boss ? .46 : .29;
+      if(q.shape==='rect'||q.shape==='trail'){
+        const dx=Math.cos(yaw),dz=Math.sin(yaw);
+        for(const side of [-1,1])this.lines.line(hostile,width,alpha,16,s=>{
+          const d=q.len*(s+(1-s)*t*t), b=side*q.w*.36*Math.sin(s*Math.PI);
+          return [x+d*dx-b*dz,.58+.36*s,z+d*dz+b*dx];
+        });
+      }else{
+        const cone=q.shape==='cone', span=cone?q.arc*Math.PI/180:TAU;
+        const reach=q.rOut??q.r;
+        const r=(q.rIn??0)+(reach-(q.rIn??0))*(.62+.38*out(t));
+        // Follow the actual hit sector. Split the ring into offset crescents.
+        for(let j=0;j<2;j++)this.lines.line(hostile,width*(j ? .54 : 1),alpha,28,s=>{
+          const theta=yaw+span*(cone ? s-.5 : .55*s+j*.5+.12*t);
+          const d=j ? Math.max(q.rIn??0,r*.87) : r;
+          return [x+d*Math.cos(theta),cone ? .4+.68*s+.19*j : .18+.23*j,z+d*Math.sin(theta)];
+        });
+      }
+    }
+  }
+  // Snapshot each link at impact. The stagger below affects only the light,
+  // never combat timing or which enemy the next hop can reach.
+  lightning(from,to,hop) {
+    if(this.g.reduceMotion || this.links.length>=12)return false;
+    this.links.push({x:from.x,z:from.z,dx:to.x-from.x,dz:to.z-from.z,hop,age:-hop*.038});
+    return true;
+  }
+  shock(h,r,kind) {
+    if(this.g.reduceMotion)return false;
+    if(this.waves.length>=3)this.waves.shift();
+    this.waves.push({x:h.x,z:h.z,yaw:Math.atan2(h.face.z,h.face.x),kind,r,age:0});
+    return true;
+  }
+  skills(dt) {
+    const lines=this.lines;
+    for(let i=this.links.length-1;i>=0;i--) {
+      const l=this.links[i],{x,z,dx,dz,hop}=l;
+      const t=(l.age+=dt)/.37;
+      if(t>=1){this.links.splice(i,1);continue;}
+      if(t<=0)continue;
+      const flicker=1-.26*Math.sin(10*t)**2;
+      const alpha=(1-t*t)*flicker, reach=out(t*5);
+      const point=s=>{
+        const u=s*reach, k=Math.round(s*16)*51+hop*7;
+        const jitter=.085*Math.sin(u*Math.PI)*Math.sin(k+t*6);
+        return [x+dx*u-dz*jitter,1+.36*Math.sin(u*Math.PI)+.22*Math.sin(k*1.31+t*7)*Math.sin(u*Math.PI),z+dz*u+dx*jitter];
+      };
+      lines.line(color.shenting,hop ? .32 : .46,alpha,16,point);
+      for(const side of [-1,1]) {
+        const [bx,by,bz]=point(side===1 ? .375 : .6875);
+        lines.line(color.shenting,.15,alpha,8,s=>[bx+(dx*.19-dz*.24*side)*s,by-.7*s+.12*Math.sin(31*s),bz+(dz*.19+dx*.24*side)*s]);
+      }
+      const [ex,ey,ez]=point(1);
+      for(let j=0;j<3;j++){
+        const a=j*Math.PI/3+.21;
+        lines.line(color.shenting,.19,alpha,8,s=>{
+          const r=(s-.5)*2.1*(1-t);
+          return [ex+Math.cos(a)*r,ey+Math.sin(a)*r,ez];
+        });
+      }
+    }
+    for(let i=this.waves.length-1;i>=0;i--){
+      const w=this.waves[i],{x,z,yaw,kind,r}=w;
+      const t=(w.age+=dt)/.44;
+      if(t>=1){this.waves.splice(i,1);continue;}
+      const spin=kind==='spin_aoe', thunder=kind==='stomp';
+      const ink=thunder ? color.shenting : color.weiyan;
+      const fade=1-t*t, reach=r*out(t*1.75);
+      const polar=(a,d,y)=>[x+d*Math.cos(a),y,z+d*Math.sin(a)];
+      if(spin){
+        for(let j=0;j<3;j++)lines.line(ink,j===0 ? .52 : .18,fade,38,s=>
+          polar(yaw+TAU*(out(t)-s*.7)-.21*j,r*(.94-.35*s-.09*j),.47+.93*s+.13*j));
+      }else{
+        for(let j=0;j<2;j++)lines.line(ink,.28,fade,32,s=>
+          polar(yaw+Math.PI*(j+s*1.1),reach*(thunder ? .96+.04*Math.sin(92*s):1),.2));
+      }
+      for(let j=0;j<9;j++){
+        const a=yaw+TAU*j/9;
+        if(spin && j/9>out(t))continue;
+        lines.line(ink,thunder ? .19 : .28,fade,12,s=>{
+          if(thunder)return polar(a+.12*Math.sin(47*s+j),reach*s,.18+.48*s*s+.1*Math.sin(74*s));
+          return polar(a-.47*s-t,reach*(.44+.55*s),.18+(1.1+.66*(j%2))*s*s*(1-t));
+        });
+      }
+    }
   }
   follow(h) {
     const a=h.mesh.userData.artHero, cue=h.artCue;

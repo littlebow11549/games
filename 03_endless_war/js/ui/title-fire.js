@@ -54,7 +54,7 @@ export function paintFire(canvas, elapsed) {
   ctx.setTransform(width / 440, 0, 0, height / 363.5, 0, 0);
   ctx.clearRect(0, 0, 440, 363.5);
   ctx.save(); ctx.translate(margin, margin);
-  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalCompositeOperation = 'screen';
   for (const [x,y,dx,rise,w,offset] of feathers) {
     const a = tau * (phase+offset);
     const gx = x + dx*.5, gy = y - rise*.5;

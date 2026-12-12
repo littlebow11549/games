@@ -1,3 +1,4 @@
+import { SCREEN } from '../combat/screen-light.js';
 // AR-046. All positions use the dungeon's world coordinates. Art is never a collider.
 import * as THREE from 'three';
 
@@ -248,7 +249,7 @@ function beacons(map, clock) {
   for(const [k,arr,d] of [['position',points,3],['tint',colors,3],['size',sizes,1],['phase',phases,1]])
     geo.setAttribute(k,new THREE.Float32BufferAttribute(arr,d));
   return new THREE.Points(geo,new THREE.ShaderMaterial({
-    uniforms:{time:clock},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{time:clock},...SCREEN,
     vertexShader:`attribute float size,phase;attribute vec3 tint;varying vec3 vTint;varying float steam;uniform float time;
       void main(){
         vec3 p=position;
@@ -266,7 +267,7 @@ function beacons(map, clock) {
     fragmentShader:`varying vec3 vTint;varying float steam;
       void main(){vec2 p=gl_PointCoord-.5;float r=length(p);
       float alpha=steam>0.?steam*exp(-r*r*19.):exp(-r*9.)*.91+exp(-abs(p.y)*98.-abs(p.x)*9.)*.8;
-      gl_FragColor=vec4(vTint,alpha);}`,
+      alpha=min(1.,alpha); gl_FragColor=vec4(vTint*alpha,alpha);}`,
   }));
 }
 

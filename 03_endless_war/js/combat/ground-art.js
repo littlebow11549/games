@@ -1,3 +1,4 @@
+import { SCREEN } from './screen-light.js';
 // AR-051 E. These ground marks sit below hostile telegraphs and above the floor.
 import * as THREE from 'three';
 
@@ -39,7 +40,7 @@ export class GroundArt {
     const tx = this.textures.get(kind);
     if (!tx || this.active.size >= 64) return null;
     const layer = (map, color, opacity, order) => {
-      const mat = new THREE.MeshBasicMaterial({map, color, opacity, transparent:true, depthWrite:false, toneMapped:false});
+      const mat = new THREE.MeshBasicMaterial({map, color, opacity, ...(order===1 ? SCREEN : {transparent:true, depthWrite:false}), toneMapped:false});
       const mesh = new THREE.Mesh(this.plane, mat);
       mesh.renderOrder = order;
       return mesh;

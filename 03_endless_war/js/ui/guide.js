@@ -5,14 +5,14 @@ const pages = {
   basics: [
     ['move', 'portraits/avatar_weiyan.webp', 'WASD / ↑ ↓ ← →'],
     ['strike', 'icons/icon_skill_weiyan_atk.png', 'J   ·   K / R'],
-    ['dodge', 'icons/icon_skill_dodge.png', 'Shift / Space'],
-    ['use', 'icons/icon_skill_switch.png', 'E   ·   T / Y   ·   Esc / P'],
+    ['dodge', 'icons/icon_skill_dodge.png', 'Space / Shift'],
+    ['use', 'icons/icon_skill_switch.png', 'E   ·   H / T / Y   ·   Esc / P'],
   ],
   resonance: [
-    ['cast', 'icons/icon_skill_weiyan_ult.png', 'F / L / O'],
-    ['swap', 'icons/icon_skill_switch.png', 'Tab / 1–3'],
-    ['bond', 'icons/icon_skill_bond_weiyan_shenting.png', 'Tab  →  F'],
-    ['soul', 'icons/icon_soul_zhuyan.png', 'Q'],
+    ['cast', 'icons/icon_skill_weiyan_ult.png', 'L / F / O'],
+    ['swap', 'icons/icon_skill_switch.png', 'U / Tab / 1–3'],
+    ['bond', 'icons/icon_skill_bond_weiyan_shenting.png', 'U  →  L'],
+    ['soul', 'icons/icon_soul_zhuyan.png', 'I / Q'],
   ],
   giant: [
     ['help', 'portraits/avatar_baizhi.webp', 'Space  →  1–5'],

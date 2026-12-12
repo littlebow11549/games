@@ -58,6 +58,7 @@ export class Party {
     if (h.dot && (h.dot.t -= dt) > 0) { h.dot.acc = (h.dot.acc ?? 0) + dt; if (h.dot.acc >= 1) { h.dot.acc = 0; this.applyHurt(h.dot.dps, null); } } else h.dot = null;
     this.updateZones(dt);
 
+    const displaced = !!(this.dodge || this.dash || this.cast);
     if (this.cast) { this.cast.t -= dt; if (this.cast.t <= 0) { const c = this.cast; this.cast = null; this.finishUlt(c); } }
     if (this.dash) this.updateDash(dt);
 
@@ -97,6 +98,13 @@ export class Party {
       else if ((input.held('attack') || input.pressed('attack')) && this.atkLock <= 0 && !this.dodge) this.attack();
     }
     this.active.artSpeed = this.active === h && dt > 0 ? Math.hypot(h.x - startX, h.z - startZ) / dt : 0;
+    if (g.footfalls) {
+      const walking = !displaced && ml > .05 && this.active === h && h.alive && !this.cast &&
+        !this.dash && !this.dodge && this.atkLock <= 0 && this.hurtFlash <= 0 && !g.storyOn && !g.pres.cutActive;
+      g.footfalls.update(dt, this.active.id, walking ? this.active.artSpeed * dt : 0,
+        !g.stage?.sealed && !g.stage?.done && !g.summons?.run && !this.tagT && !this.busy &&
+        !g.foes.some(f => !f.dead && !f.def?.isProp && Math.hypot(f.x-h.x,f.z-h.z)<8));
+    }
     this.syncMesh(dt);
     tickHero(this.active, this, dt);
   }
@@ -262,7 +270,9 @@ export class Party {
     g.audio?.playRef(s.id);
     const circle = (r, dmg, extraO = {}, groundKind) => {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
-      if (!groundKind || !g.fx.groundArt?.show(groundKind, h, r, 0.25)) g.fx.disc(h.x, h.z, r, h.color, 0.25);
+      const wave = (s.kind === 'stomp' || s.kind === 'spin_aoe') && g.fx.team?.shock(h, r, s.kind);
+      const decal = groundKind && g.fx.groundArt?.show(groundKind, h, r, 0.25);
+      if (!wave && !decal) g.fx.disc(h.x, h.z, r, h.color, 0.25);
     };
     switch (s.kind) {
       case 'dash_burst': { const t = this.nearest(h, 8); if (t) h.face = normalize(t.x - h.x, t.z - h.z); this.dash = { t: p.time, dir: { ...h.face }, speed: p.dist / p.time, p, hit: new Set(), h }; this.iframe = Math.max(this.iframe, p.iframe); break; }
@@ -273,7 +283,9 @@ export class Party {
         for (let i = 0; i < p.jumps + (g.bless.has('bless02_b') ? 1 : 0); i++) {
           const t = g.foes.filter((f) => !f.dead && !hit.has(f) && Math.hypot(f.x - from.x, f.z - from.z) <= (i === 0 ? p.range : p.hop)).sort((a, b) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(b.x - from.x, b.z - from.z))[0];
           if (!t) break;
-          hit.add(t); g.fx.bolt(from, t); this.dealDamage(t, dmg, { ...o, stun: p.stun, knock: 2, dir: normalize(t.x - from.x, t.z - from.z) });
+          hit.add(t);
+          if (!g.fx.team?.lightning(from, t, i)) g.fx.bolt(from, t);
+          this.dealDamage(t, dmg, { ...o, stun: p.stun, knock: 2, dir: normalize(t.x - from.x, t.z - from.z) });
           dmg *= p.decay; from = t;
         }
         break;
@@ -307,7 +319,7 @@ export class Party {
     if (d.t <= 0) {
       this.dash = null;
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r: d.p.burstR }, h, h.face, f, f.radius)) this.dealDamage(f, d.p.burstDmg, { skill: true, knock: d.p.knock, dir: normalize(f.x - h.x, f.z - h.z), heavy: true, onomatopoeia: 'ono_hong' });
-      g.fx.disc(h.x, h.z, d.p.burstR, h.color, 0.3);
+      if (!g.fx.team?.shock(h, d.p.burstR, 'dash_burst')) g.fx.disc(h.x, h.z, d.p.burstR, h.color, 0.3);
     }
   }
 

@@ -1,3 +1,4 @@
+import { SCREEN } from './screen-light.js';
 // 投射物：我方狐火與敵方吐息、點射。命中判定走 hitShape 之外的簡單圓形。
 import * as THREE from 'three';
 
@@ -21,14 +22,12 @@ const foxHeader = `
   varying vec2 vUv;
   uniform float uTime;
 `;
-function foxMaterial(body, glow = false) {
+function foxMaterial(body) {
   return new THREE.ShaderMaterial({
     uniforms: { uTime: { value: 0 } },
     vertexShader: foxVertex,
     fragmentShader: foxHeader + body,
-    transparent: glow,
-    blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending,
-    depthWrite: !glow,
+    ...SCREEN,
   });
 }
 const foxTrail = new THREE.BufferGeometry();
@@ -73,21 +72,23 @@ function createFoxOrb(r, dir) {
   const aura = new THREE.Mesh(foxSphere, foxMaterial(`
     void main() {
       float f = clamp(dot(normalize(vN), normalize(vEye)), 0., 1.);
-      gl_FragColor = vec4(.15, .85, 1., pow(f, 2.) * .60);
+      float a = pow(f, 3.2) * .66;
+      gl_FragColor = vec4(vec3(.15, .85, 1.) * a, a);
     }
-  `, true));
+  `));
   const tail = new THREE.Mesh(foxTrail, foxMaterial(`
     void main() {
       float t = vUv.x;
       float f = abs(dot(normalize(vN), normalize(vEye)));
       float pulse = .75 + .25 * sin(t * 17. - uTime * 26.);
       vec3 col = mix(vec3(.60, 1., .95), vec3(.03, .58, .94), t);
-      gl_FragColor = vec4(col, (1. - t) * pulse * (.37 + .51 * f));
+      float a = (1. - t) * pulse * (.37 + .51 * f);
+      gl_FragColor = vec4(col * a, a);
     }
-  `, true));
+  `));
   const size = Math.max(.26, r * 1.45);
   core.scale.setScalar(size);
-  aura.scale.setScalar(size * 1.8);
+  aura.scale.setScalar(size * 2.35);
   tail.scale.set(size * 1.10, size, size * 1.52);
   group.add(core, aura, tail);
   return group;
@@ -105,7 +106,7 @@ export class Projectiles {
     const art = this.g.fx.enemyArt, kind = FLIGHT_ART[attackId];
     const painted = kind && art?.mesh(kind, kind === 'spit' ? 1.8 : 2.2, dir);
     const fox = team === 'hero' && hero?.id === 'baizhi' && (meta.attackId === 'baizhi_atk' || meta.skill === true);
-    const m = fox ? createFoxOrb(r, dir) : painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color }));
+    const m = fox ? createFoxOrb(r, dir) : painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN }));
     if (!painted && !fox) m.scale.setScalar(r);
     if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     m.position.set(x, 1.0, z);

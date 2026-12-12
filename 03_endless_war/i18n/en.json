@@ -122,6 +122,8 @@
  "target.locked": "Locked: {name}. Press to switch target.",
  "act.dodge": "Dodge",
  "act.switch": "Switch",
+ "act.resonance": "Burst",
+ "act.soul": "Soul",
  "act.ult": "Combo",
  "act.interact": "Wake",
  "pause.title": "Paused",

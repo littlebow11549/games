@@ -1,5 +1,6 @@
 // 輸入：虛擬搖桿（觸控）、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
 const KEYS = {
+  KeyU: 'switch', KeyI: 'summon', KeyH: 'cycleTarget',
   KeyJ: 'attack', Space: 'dodge', ShiftLeft: 'dodge', ShiftRight: 'dodge',
   KeyK: 'skill', KeyR: 'skill', Tab: 'switch', KeyT: 'cycleTarget', KeyY: 'cycleTarget',
   KeyL: 'ult', KeyF: 'ult', KeyO: 'ult', KeyQ: 'summon', KeyE: 'interact',
@@ -52,15 +53,30 @@ export class Input {
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.reset(); });
     root.querySelectorAll('[data-act]').forEach((b) => {
       const act = b.dataset.act;
-      if (act === 'cycleTarget') b.addEventListener('click', (e) => { if (this.enabled && e.detail === 0) this.edge.set(act, performance.now()); });
-      b.addEventListener('pointerdown', (e) => { if (!this.enabled) return; e.preventDefault(); this.down.add(act); this.edge.set(act, performance.now()); b.classList.add('on'); b.setPointerCapture?.(e.pointerId); });
-      const up = () => { this.down.delete(act); b.classList.remove('on'); };
-      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+      const fingers = new Set();
+      b.addEventListener('click', e => {
+        if (this.enabled && e.detail === 0 && this.canPlay()) this.edge.set(act, performance.now());
+      });
+      b.addEventListener('pointerdown', e => {
+        if (!this.enabled || !this.canPlay() || e.button > 0) return;
+        e.preventDefault();
+        if (!this.down.has(act)) fingers.clear();
+        fingers.add(e.pointerId);
+        if (!this.held(act)) this.edge.set(act, performance.now());
+        this.down.add(act);
+        b.classList.add('on');
+        b.setPointerCapture?.(e.pointerId);
+      });
+      const up = e => {
+        if (!fingers.delete(e.pointerId) || fingers.size) return;
+        this.down.delete(act); b.classList.remove('on');
+      };
+      for (const event of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(event, up);
     });
     let pid = null, ox = 0, oy = 0;
     const R = 46;
     joyZone.addEventListener('pointerdown', (e) => {
-      if (pid !== null) return; pid = e.pointerId; ox = e.clientX; oy = e.clientY; joyZone.setPointerCapture(pid);
+      if (pid !== null || !this.enabled || !this.canPlay()) return; pid = e.pointerId; ox = e.clientX; oy = e.clientY; joyZone.setPointerCapture(pid);
       base.classList.remove('rest'); base.style.left = ox + 'px'; base.style.top = oy + 'px'; knob.style.transform = 'translate(-50%,-50%)';
     });
     joyZone.addEventListener('pointermove', (e) => {
@@ -75,9 +91,9 @@ export class Input {
       if (pid !== null) { pid = null; rest(); }
       root.querySelectorAll('[data-act].on').forEach(b => b.classList.remove('on'));
     };
-    rest(); window.addEventListener('resize', rest);
+    rest(); window.addEventListener('resize', () => { this.reset(); rest(); });
     const end = (e) => { if (e.pointerId !== pid) return; pid = null; this.joy = { x: 0, y: 0 }; rest(); };
-    joyZone.addEventListener('pointerup', end); joyZone.addEventListener('pointercancel', end);
+    joyZone.addEventListener('pointerup', end); joyZone.addEventListener('pointercancel', end); joyZone.addEventListener('lostpointercapture', end);
   }
 
   get move() {
