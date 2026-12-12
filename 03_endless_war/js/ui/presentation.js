@@ -2,6 +2,7 @@
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；評測擬聲字依屬性與語系呈現。減少動態：不反轉、不畫速度線、擬聲字靜態。
 import { t, hasKey } from '../core/i18n.js';
 import { mountUltimate, presentUltimate, warmTitle } from './ultimate.js';
+import { createStrike } from './strike.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
 const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png?v=${globalThis.EW?.VERSION ?? '0'}`;
@@ -31,6 +32,7 @@ export class Presentation {
     this.titleArt = new Map();
     this.impactEl = root.querySelector('#impact');
     this.onoLayer = root.querySelector('#ono-layer');
+    this.strikes = new Set();
     this.sparkLayer = root.querySelector('#spark-layer');
     this.ports = [...(this.cutEl?.querySelectorAll('.cut-ports img') ?? [])];
     this.seen = new Set();
@@ -71,14 +73,14 @@ export class Presentation {
   get cutActive() { return !!this.cut.current; }
 
   /** 衝擊格：intensity 0～1（速度線）、invert（黑白反轉一幀）、hitstop（秒，上限 maxHitstopSec）。 */
-  impact({ intensity = 0.5, invert = false, hitstop = 0.05, silent = false } = {}) {
+  impact({ intensity = 0.5, invert = false, hitstop = 0.05, silent = false, local = false } = {}) {
     const max = this.cfg.global.impactFrame.maxHitstopSec;
     this.hitstop = Math.max(this.hitstop, Math.min(max, hitstop));
     if (!silent) this.audio?.play(invert ? 'sfx_pres_impact_invert' : 'sfx_pres_impact_heavy');
     if (this.reduce()) return;
     if (invert || intensity >= 0.7) this.mangaPanel('focus', 0.24); // 暴擊 0.7、破防／首領階段 invert
     else if (intensity >= 0.45) this.mangaPanel('speed', 0.16); // 重擊
-    if (this.impactEl) {
+    if (this.impactEl && !local) {
       this.impactEl.style.setProperty('--ii', String(intensity));
       this.impactEl.classList.add('on');
       this.impactTimer = 0.12;
@@ -95,22 +97,20 @@ export class Presentation {
     if (!this.sparkLimit.tryFlash(this.clock)) { this.stats.sparkSkipped++; return false; }
     const r = this.sparkQ.push(this.clock, { priority });
     if (!r.accepted) { this.stats.sparkSkipped++; return false; }
-    const el = document.createElement('i');
-    el.className = `spark ${priority}`; el.dataset.assetId = 'fx_manga_hit_spark';
-    el.style.left = `${Math.min(0.95, Math.max(0.05, sx)) * 100}%`; el.style.top = `${Math.min(0.9, Math.max(0.1, sy)) * 100}%`;
-    if (hero) {
-      el.classList.add('contact');
-      el.style.setProperty('--ink', hero.css || '#ffc456');
-      el.style.setProperty('--hue', ({ shenting:'222deg', baizhi:'136deg' })[hero.id] ?? '0deg');
-      el.style.setProperty('--tilt', hero.face.x < 0 ? '24deg' : '-24deg');
-    }
+    const el = document.createElement(hero ? 'canvas' : 'i');
+    el.className = `spark ${priority}`;
+    el.style.left = `${Math.min(0.95, Math.max(0.05, sx)) * 100}%`;
+    el.style.top = `${Math.min(0.9, Math.max(0.1, sy)) * 100}%`;
     this.sparkLayer.appendChild(el); this.stats.sparks++;
     if (hero) {
-      el.addEventListener('animationend', event => {
-        if (event.animationName === 'contact-fade') el.remove();
-      });
+      el.classList.add('contact');
+      const draw = createStrike(el, hero, priority !== 'normal');
+      draw(0);
+      this.strikes.add({ el, draw, birth:this.clock });
+    } else {
+      el.dataset.assetId = 'fx_manga_hit_spark';
+      setTimeout(() => el.remove(), this.sparkQ.life * 1000);
     }
-    setTimeout(() => el.remove(), hero ? 1000 : this.sparkQ.life * 1000);
     return true;
   }
 
@@ -244,6 +244,13 @@ export class Presentation {
   /** 以真實時間推進（不受 timeScale 影響）。回傳 hitstop 剩餘秒數供主迴圈扣除。 */
   update(dtReal) {
     this.clock += dtReal;
+    for (const item of this.strikes) {
+      const p = (this.clock - item.birth) / this.sparkQ.life;
+      if (p >= 1 || this.reduce() || !item.el.isConnected) {
+        item.el.remove();
+        this.strikes.delete(item);
+      } else item.draw(p);
+    }
     if (this.invertTimer > 0 && (this.invertTimer -= dtReal) <= 0) this.root.classList.remove('invert');
     if (this.impactTimer > 0 && (this.impactTimer -= dtReal) <= 0) this.impactEl?.classList.remove('on');
     if (this.panelTimer > 0 && (this.panelTimer -= dtReal) <= 0) this.panelEl?.classList.remove('on');

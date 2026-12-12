@@ -57,3 +57,29 @@ test('迷宮命中沿用勇氣超人原始 WAV',()=>{
     if(fs.existsSync(original)) assert.deepEqual(wav,fs.readFileSync(original));
   }
 });
+
+test('近戰空揮也有光刃，停擊只推進拖尾，減少動態不建立光刃',async()=>{
+  const { Fx }=await import('../../js/combat/fx.js');
+  const fx = new Fx({add(){},remove(){}},null,null);
+  const h = {x:0,z:0,face:{x:0,z:1},combo:0,color:0xffa540};
+  const fist={hitbox:{shape:'cone',r:2,arc:110}};
+  const spear={hitbox:{shape:'rect',len:4,w:1.1},heavy:true};
+  fx.reduce=()=>true;
+  fx.sweep(h,fist);
+  assert.equal(fx.items.length,0);
+  fx.reduce=()=>false;
+  fx.sweep(h,fist);
+  fx.sweep({...h,combo:1},fist);
+  fx.sweep(h,spear);
+  fx.disc(0,0,1);
+  const [left,right,pierce,disc]=fx.items;
+  assert.equal(left.turn,-right.turn);
+  assert.equal(pierce.turn,0);
+  assert.equal(pierce.m.material.uniforms.bolt.value,1);
+  assert.ok(pierce.life>left.life);
+  fx.advanceTrails(.026,true);
+  assert.ok(pierce.m.material.uniforms.age.value>0);
+  assert.equal(disc.age,0);
+  fx.advanceTrails(.4,true);
+  assert.deepEqual(fx.items,[disc]);
+});

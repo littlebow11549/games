@@ -21,7 +21,7 @@ export class Contact {
       const crit = g.data.presentation.systemic.crit;
       const frame = rank === 2 ? crit.impactFrame : options.impactFrame;
       // Keep the existing impact panel, without a second audio transient on top of the sample.
-      g.pres.impact({ intensity:.58, ...frame, hitstop:Math.max(frame?.hitstop ?? 0, rank === 2 ? .112 : .096), silent:true });
+      g.pres.impact({ intensity:.58, ...frame, hitstop:Math.max(frame?.hitstop ?? 0, rank === 2 ? .112 : .096), silent:true, local:true });
       const ono = rank === 2 ? crit.onomatopoeia : options.onomatopoeia;
       if (ono) g.ono(ono, target, priority);
     } else {

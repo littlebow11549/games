@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261212d7';
+  const VERSION = '20261212d8';
   const MODULES = [
     'main.js',
     'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/ending.js', 'ui/ultimate.js',
@@ -11,7 +11,7 @@
     'world/dungeon.js', 'world/city-layer.js', 'world/greybox.js', 'world/stage11-art.js', 'world/hero-spear.js',
     'combat/contact.js', 'combat/shapes.js', 'combat/tele-art.js', 'combat/enemy-art.js', 'combat/ground-art.js', 'combat/number-art.js', 'combat/fx.js', 'combat/proj.js', 'combat/difficulty.js', 'combat/blessings.js', 'combat/bless-fx.js', 'combat/overdrive.js', 'combat/summon.js', 'combat/foes.js', 'combat/party.js', 'combat/stage.js',
     'kaiju/intro.js', 'kaiju/move-film.js', 'kaiju/rules.js', 'kaiju/view.js', 'kaiju/duel-art.js', 'kaiju/model.js', 'kaiju/city.js', 'kaiju/stage.js', 'kaiju/index.js',
-    'ui/limiter.js', 'ui/story.js', 'ui/embers.js', 'ui/title-fire.js', 'ui/worldmap.js', 'ui/stage-keyart.js', 'ui/presentation.js', 'ui/settings.js', 'ui/hud.js', 'ui/foe-overlays.js',
+    'ui/limiter.js', 'ui/story.js', 'ui/embers.js', 'ui/title-fire.js', 'ui/worldmap.js', 'ui/stage-keyart.js', 'ui/presentation.js', 'ui/strike.js', 'ui/settings.js', 'ui/hud.js', 'ui/foe-overlays.js',
   ];
   // CSS 用的貼圖（url() 本身不能接版本字串，所以由這裡產生帶 ?v= 的自訂屬性）。換檔時檔名不變、版本字串一改就重抓。
   const ART_CSS = {

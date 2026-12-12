@@ -205,7 +205,7 @@ export class Game {
     if (this.phase === 'combat' && this.stage) {
       let dt = real;
       if (this.paused || this.pres.cutActive) dt = 0;
-      else if (this.pres.hitstop > 0) { this.pres.hitstop -= real; dt = 0; }
+      else if (this.pres.hitstop > 0) { this.pres.hitstop -= real; dt = 0; if (this.cityReview) this.fx.advanceTrails(real * .48, true); }
       else if (this.slow.t > 0) { this.slow.t -= real; dt = real * this.slow.scale; }
       if (dt > 0) { this.step(dt); stepped = true; }
       const h = this.party.active;

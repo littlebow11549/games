@@ -83,42 +83,80 @@ export class Fx {
     t.k = k; t.pulse = pulse;
   }
 
-  // Draw the sweep in world space, tapering both ends to a point. A hot
-  // core and two elemental trails share one draw and the actual attack reach.
+  // Ribbon in attack space. The white cutting edge, coloured shell,
+  // secondary filaments and soft bloom share a single draw call.
   sweep(h, hit) {
     if (this.reduce() || this.items.length > 58) return;
-    const hb = hit.hitbox, thrust = hb.shape === 'rect', reach = hb.r ?? hb.len;
-    const vertices = [], colors = [], index = [];
-    const core = new THREE.Color(0xfffce2), tint = new THREE.Color(h.color);
-    const sign = h.combo % 2 ? -1 : 1;
-    for (let lane=0; lane<3; lane++) {
-      for (let i=0;i<=24;i++) {
-        const t=i/24, taper=Math.sin(Math.PI*t), k=vertices.length/3;
-        const angle=(t-.5)*(hb.arc ?? 0)*Math.PI/180;
-        const jitter=thrust && lane ? Math.sin(i*2.31+lane)*.12*taper : 0;
-        for (const side of [-1,1]) {
-          const width=side*taper*(hit.heavy ? .16:.102)*(lane ? .37:1);
-          const radius=reach*(.87-lane*.105)+width;
-          const x=thrust ? (lane===0?0:lane===1?.32:-.32)*taper+width+jitter : radius*Math.sin(angle);
-          const z=thrust ? .35+(reach-.35)*t : radius*Math.cos(angle);
-          vertices.push(sign*x,.84+lane*.08+(t-.5)*.77+jitter,z);
-          colors.push(...(side>0 && lane===0 ? core : tint).toArray());
-        }
-        if(i>0) index.push(k-2,k-1,k,k-1,k,k+1);
+    const hb=hit.hitbox, thrust=hb.shape==='rect', reach=hb.r ?? hb.len;
+    const sign=h.combo%2 ? -1 : 1, vertices=[], uv=[], index=[];
+    const arc=(hb.arc ?? 360)*Math.PI/180;
+    for(let i=0;i<=56;i++){
+      const t=i/56, a=(t-.5)*arc, k=i*2;
+      for(const v of [-1,1]){
+        const r=reach*(.82+v*.47);
+        const x=thrust ? v*hb.w*1.04 : r*Math.sin(a);
+        const z=thrust ? .2+(reach-.2)*t : r*Math.cos(a);
+        vertices.push(sign*x,thrust ? .94+.18*t : .65+.77*t+.16*v,z);
+        uv.push(t,v);
       }
+      if(i) index.push(k-2,k-1,k,k-1,k,k+1);
     }
-    const geo = new THREE.BufferGeometry();
+    const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
-    geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     geo.setIndex(index);
-    const m = new THREE.Mesh(geo,new THREE.MeshBasicMaterial({
-      vertexColors:true, side:THREE.DoubleSide, transparent:true, depthWrite:false,
-    }));
-    m.position.set(h.x,0,h.z);
-    const yaw=yawOf(h.face);
-    m.rotation.y=yaw;
+    const mat=new THREE.ShaderMaterial({
+      uniforms:{ age:{value:0}, bolt:{value:thrust?1:0}, heavy:{value:hit.heavy?1:0},
+        edge:{value:new THREE.Color(h.color).convertLinearToSRGB()} },
+      transparent:true, side:THREE.DoubleSide, depthWrite:false, forceSinglePass:true,
+      vertexShader:`
+        varying vec2 st;
+        void main(){ st=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }
+      `,
+      fragmentShader:`
+        varying vec2 st;
+        uniform float age, bolt, heavy;
+        uniform vec3 edge;
+        float tri(float x){return abs(fract(x)-.5)*4.-1.;}
+        void main(){
+          float u=st.x, v=st.y, p=age;
+          float head=min(1.,.71+p*2.3), tail=max(0.,p*1.34-.60);
+          float t=clamp((u-tail)/max(.01,head-tail),0.,1.);
+          float taper=max(0.,sin(t*3.14159));
+          float hot=smoothstep(.0,.32,taper);
+          float w=(.165+.084*heavy)*pow(taper,.65)+.002;
+          float d=abs(v)/w;
+          float light=1.-smoothstep(.10,.48,d);
+          float body=1.-smoothstep(.74,1.18,d);
+          float flare=exp(-abs(v)*5.)*hot;
+          float strand=0.;
+          if(bolt>.5){
+            float zig=.17*tri(5.3*u+p*.6)+.066*tri(16.*u-p)+.042*tri(28.*u);
+            float l=abs(v-(.30+zig)*taper), r=abs(v+(.32-.15*tri(6.7*u-p)-.075*tri(16.*u+p))*taper);
+            strand=1.-smoothstep(.006,.051,min(l,r));
+            flare+=.7*exp(-min(l,r)*13.)*hot;
+          }else{
+            float wave=sin(18.*u-10.*p);
+            float l=abs(v+.37*taper+.05*wave);
+            float r=abs(v-.23*taper-.06*sin(10.*u-5.*p));
+            strand=1.-smoothstep(.008,.04,min(l,r));
+            body=max(body,1.-smoothstep(.03,.105,abs(v+.15*taper+.09*wave)));
+          }
+          float glint=length(vec2((u-head+.13)*5.,v));
+          float tip=exp(-glint*4.)*hot;
+          vec3 deep=bolt>.5 ? vec3(.47,.13,1.) : mix(edge,vec3(1.,.17,.015),.6);
+          vec3 mid=bolt>.5 ? vec3(.76,.63,1.) : mix(edge,vec3(1.,.83,.22),.64);
+          vec3 col=mix(deep,mid,clamp(body+.58*strand+.32*flare,0.,1.));
+          col=mix(col,vec3(1.,1.,.99),min(1.,light+.72*strand+tip));
+          float alpha=max(max(body,strand)*hot,1.12*flare+tip);
+          gl_FragColor=vec4(col,min(1.,alpha)*(1.-smoothstep(.47,1.,p)));
+        }
+      `,
+    });
+    const m=new THREE.Mesh(geo,mat), yaw=yawOf(h.face);
+    m.position.set(h.x,0,h.z); m.rotation.y=yaw; m.renderOrder=5;
     this.scene.add(m);
-    this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .21 : .15,yaw,turn:thrust ? 0:sign*.46});
+    this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .28 : .21,yaw,turn:thrust?0:sign*.76});
   }
 
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
@@ -279,14 +317,20 @@ export class Fx {
       this.scene.remove(t.grp); t.base.geometry.dispose(); t.base.material.dispose(); t.fill.material.dispose();
       return false;
     });
+    this.advanceTrails(dt);
+  }
+
+  // A brief follow-through during hitstop, without advancing actors or warnings.
+  advanceTrails(dt, stopped = false) {
     this.items = this.items.filter((i) => {
+      if (stopped && i.kind !== 'sweep') return true;
       i.age += dt;
       const p = i.age / i.life;
       if (i.kind === 'flash') { i.m.scale.setScalar(i.r * (0.4 + 0.6 * Math.min(1, p))); i.m.material.opacity = 0.8 * (1 - p); }
       else if (i.kind === 'sweep') {
         i.m.rotation.y = i.yaw + i.turn * (p - .32);
         i.m.scale.setScalar(.86 + .16 * smooth(p * 2));
-        i.m.material.opacity = Math.max(0,1-p*p);
+        i.m.material.uniforms.age.value=p;
       } else i.m.material.opacity = 1 - p;
       if (p >= 1) { this.scene.remove(i.m); i.m.geometry.dispose(); i.m.material.dispose(); return false; }
       return true;
