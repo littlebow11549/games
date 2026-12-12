@@ -1,5 +1,5 @@
 /* Isolated QA controls: never repurpose a normal attack or movement button. */
-.ew-quick-entry, .ew-quick-trigger {
+.ew-quick-trigger {
   padding: 0 .8rem; box-sizing: border-box; font: 700 13px/1.2 system-ui, sans-serif; letter-spacing: .05em;
   text-decoration: none; cursor: pointer; touch-action: manipulation;
 }
@@ -9,7 +9,6 @@
   color: #e4f8f0; background: #14272af5; border: 1px solid #5d9282;
   border-radius: 7px;
 }
-.ew-quick-entry { position: absolute; z-index: 3; top: calc(14px + env(safe-area-inset-top)); left: 22px; }
 .ew-quick-bar { display: flex; gap: 8px; align-items: center; position: fixed; z-index: 34; margin: 0; left: 50%; transform: translateX(-50%);
   bottom: calc(max(12px, env(safe-area-inset-bottom)) + 3px); text-align: center; }
 .ew-quick-pass { position: static; }

@@ -26,7 +26,7 @@ export function chapter(id, director = false) {
   };
 }
 
-export function mountReview({ game, order, fetchJson, showMap, select }) {
+export function mountReview({ game, order, fetchJson, showMap, loadStage, select }) {
   const root = game.root;
   let busy = false, back = false;
   const toMap = () => {
@@ -44,7 +44,7 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
       }).catch(reject);
     });
   };
-  async function run(start, fightOnly = false, one = false) {
+  async function run(start, fightOnly = false, one = false, mazeCleared = false) {
     if (busy || game.storyOn || game.kaijuOn || !order.includes(start)) return;
     busy = true; back = false;
     if (game.phase !== 'menu') game.toMenu();
@@ -56,7 +56,7 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
       const mirror = async () => {
         await loadExtraChapter(fetchJson);
         const { runMirror } = await import('./mirror.js');
-        return runMirror(game, story, () => back, form => launch(6, form));
+        return runMirror(game, story, () => back, form => launch(6, form), mazeCleared);
       };
       if (one && fightOnly && start === '5-2') {
         const { showLanternEnding } = await import('./ending.js');
@@ -74,7 +74,12 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
       }
       for (const id of order.slice(order.indexOf(start))) {
         select(id);
-        if (id === '6-1') { await mirror(); break; }
+        if (id === '6-1') {
+          await loadExtraChapter(fetchJson);
+          await story(['cg20']);
+          if (!back) await loadStage(id);
+          break;
+        }
         const { scenes, fight, ending } = chapter(id, game.flags.director);
         await story(scenes);
         if (back) break;
@@ -92,7 +97,7 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
     } finally {
       busy = false; game.storyOn = false;
       root.classList.remove('ew-reviewing');
-      toMap();
+      if (game.phase !== 'combat') toMap();
     }
   }
   async function showcase(spirits = false) {
@@ -121,5 +126,5 @@ export function mountReview({ game, order, fetchJson, showMap, select }) {
   play.textContent = t('quick.story');
   play.addEventListener('click', () => run(order[0]));
   root.querySelector('.wm-foot').prepend(play);
-  return { run, toMap, showcase };
+  return { run, toMap, showcase, finishMaze: () => run('6-1', true, false, true) };
 }

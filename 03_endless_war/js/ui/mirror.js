@@ -7,7 +7,7 @@ export function echoStep(step, note) {
   return pattern[step] === note ? step + 1 : 0;
 }
 
-function echoes(game) {
+export function echoes(game) {
   return new Promise(resolve => {
     const box = document.createElement('section');
     box.id = 'story'; box.className = 'mirror-bell';
@@ -92,11 +92,14 @@ async function collapse(game, frames) {
   } finally { layer.remove(); game.input.reset(); }
 }
 
-export async function runMirror(game, story, left, battle) {
+export async function runMirror(game, story, left, battle, mazeCleared = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
-  music('bgm_z6-explore');
-  await story(['cg20']);
-  if (left() || !await echoes(game)) return;
+  // The direct fight shortcut still includes the story setup and bell puzzle.
+  if (!mazeCleared) {
+    music('bgm_z6-explore');
+    await story(['cg20']);
+    if (left() || !await echoes(game)) return;
+  }
   music('bgm_s-reveal');
   const frames = ['loss0','loss1','loss2','true'].map(i => {
     const img = new Image(); img.alt = '';

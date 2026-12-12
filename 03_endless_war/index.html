@@ -27,6 +27,13 @@
   </div>
 </div>
 
+<dialog id="review-confirm" aria-labelledby="review-question" aria-describedby="review-description">
+  <form method="dialog">
+    <h2 id="review-question" data-i18n="quick.question"></h2>
+    <p id="review-description" data-i18n="quick.notice"></p>
+    <div><button value="cancel" autofocus data-i18n="btn.cancel"></button><button value="enter" data-i18n="quick.enter"></button></div>
+  </form>
+</dialog>
 <section id="title" hidden data-i18n-aria="title">
   <div class="title-poster">
     <div class="title-logo"><canvas class="title-flames" aria-hidden="true"></canvas><img alt="" draggable="false" width="640" height="487"></div>
@@ -39,12 +46,12 @@
       </button>
       <button id="title-settings" class="ew-secondary ew-tool" type="button" data-i18n-aria="menu.settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#settings-glyph"/></svg></button>
     </div>
-    <button id="title-replay" class="ew-secondary" type="button" hidden>
+    <button id="title-replay" class="ew-secondary" type="button" data-i18n-aria="opening.replay" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M3 10a9 9 0 1 1 .5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
         <path d="M1 5.5 7.5 10 1 11ZM10 7.5l7 4.5-7 4.5Z"/>
       </svg>
-      <span data-i18n="opening.replay"></span>
+      <span data-i18n="opening.short"></span>
     </button>
     <div class="title-action-halo">
       <button id="title-start" class="ew-menu-action" type="button" data-i18n="title.start"></button>
@@ -96,7 +103,7 @@
   <div id="objective"><span class="tag" data-i18n="hud.objective"></span><span id="obj-text"></span></div>
   <div id="room-name"></div>
   <div id="meter"><i></i><b></b></div>
-  <div id="bossbar" hidden><div class="bb-name"></div><div class="bb-bar"><i></i></div></div>
+  <div id="bossbar" hidden><div class="bb-head"><span data-i18n="banner.boss"></span><div class="bb-name"></div></div><div class="bb-bar"><i></i></div></div>
   <button id="btn-help" class="corner" data-i18n-aria="hud.pause"></button>
   <div id="banner"><b></b><span></span></div>
   <div id="toast"></div>

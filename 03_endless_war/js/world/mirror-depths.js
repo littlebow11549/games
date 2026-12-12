@@ -1,0 +1,329 @@
+// 鏡淵的橋面、金邊與鏡門取自同一張可走區，裝飾不參與碰撞。
+import * as THREE from 'three';
+import { t } from '../core/i18n.js';
+const TAU = Math.PI * 2;
+const jade = 0x69f7ff, ink = 0x112740;
+
+export function mirrorObjective(keys, stage) {
+  const room = stage.current?.id;
+  const step = keys.has('bell') ? 'depths' : !keys.has('lens') ? 'study'
+    : room === 'study' ? 'return' : room === 'belltower' ? 'bell' : 'tower';
+  return t(`obj.61.${step}`);
+}
+
+// The clock's seal fights before the reveal. Reserve the true name, form and
+// scripted rewind for the duel. Only use shapes the dungeon can telegraph.
+export function mirrorSentinel(def) {
+  def.nameKey = 'mirror.sentinel';
+  def.titleZh = def.nameZh = t(def.nameKey);
+  def.height = 5.4;
+  def.hp = Math.round(def.hp * .1);
+  const moves = ['dijiang_bell','dijiang_trample','dijiang_wings'];
+  def.phases = [
+    { hpFrom:1, hpTo:.5, moves, attackGap:[.85,1.25] },
+    { hpFrom:.5, hpTo:0, moves:[...moves,'dijiang_chaos'], attackGap:[.5,.9] },
+  ];
+}
+
+// The one-way study door skips the 190 m service loop around the map.
+export function returnThroughMirror(stage, hero) {
+  if (stage.sealed || !stage.keys.has('lens')) return false;
+  const gate=stage.map.links.find(l=>l.oneWay && l.a==='study');
+  if(!gate || Math.hypot(hero.x-gate.pa.x,hero.z-gate.pa.z)>1.25) return false;
+  const {g}=stage;
+  g.party.place(gate.pb.x,gate.pb.z+2);
+  g.camRig.snap(gate.pb.x,gate.pb.z+2);
+  g.input.reset();
+  g.fx.ring(hero.x,hero.z,3,jade,.6);
+  g.audio?.play('sfx_door_open');
+  return true;
+}
+
+// Enamel tiles with an inlaid astronomical dial, generated once per scene.
+function enamel(dial) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = dial ? 1024 : 256;
+  const c = canvas.getContext('2d'), n = canvas.width;
+  c.translate(n/2,n/2);
+  const fill = c.createLinearGradient(-n/2,-n/2,n/2,n/2);
+  ['#102339','#284760','#172940','#31516b','#112032'].forEach((s,i)=>fill.addColorStop(i/4,s));
+  c.fillStyle = fill;
+  c.fillRect(-n/2,-n/2,n,n);
+  const grid = dial ? 8 : 2;
+  for(let i=0;i<grid;i++) for(let j=0;j<grid;j++) {
+    const x=i*128-n/2, y=j*128-n/2;
+    c.fillStyle=(i+j)%2?'#030d1e24':'#66eaff08';
+    c.fillRect(x,y,128,128);
+    c.strokeStyle='#06162b'; c.lineWidth=3; c.strokeRect(x,y,128,128);
+    c.strokeStyle='#84d0ec52'; c.lineWidth=1; c.strokeRect(x+3,y+3,122,122);
+    c.strokeStyle='#e4b97080'; c.strokeRect(x+10,y+10,108,108);
+    c.fillStyle='#dfae65'; c.fillRect(x-3,y-3,6,6);
+  }
+  if (dial) {
+    function line(radius, thickness, color) {
+      c.strokeStyle=color; c.lineWidth=thickness; c.beginPath(); c.arc(0,0,radius,0,TAU); c.stroke();
+    }
+    for (const r of [126,303,414,454]) {
+      line(r,22,'#0b233d'); line(r-10,2,'#9a7147'); line(r+10,3,'#e3bf7c');
+      line(r,1.6,'#74effa');
+    }
+    for (let i=0;i<120;i++) {
+      c.rotate(TAU/120); c.fillStyle=i%5?'#93ccda':'#ffe7af';
+      c.fillRect(-1.5,425,3,i%5?8:19);
+      if (i%10) continue;
+      c.beginPath(); c.moveTo(0,385); c.lineTo(-13,350); c.lineTo(0,318);
+      c.lineTo(13,350); c.closePath(); c.fillStyle='#54cfde99'; c.fill();
+      c.strokeStyle='#f0c888'; c.lineWidth=3; c.stroke();
+      c.beginPath(); c.moveTo(0,144); c.quadraticCurveTo(18,222,0,290);
+      c.lineTo(-20,205); c.closePath(); c.fillStyle='#ebc78f4a'; c.fill();
+    }
+    for(let i=0;i<4;i++) {
+      c.rotate(TAU/4); c.strokeStyle='#c9924f'; c.lineWidth=5;
+      c.beginPath(); c.moveTo(478,185); c.lineTo(478,478); c.lineTo(185,478); c.stroke();
+      c.strokeRect(376,376,79,79); c.strokeRect(395,395,41,41);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace=THREE.SRGBColorSpace; tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  return tex;
+}
+
+export function installDepths(stage) {
+  const {map, g} = stage, group = new THREE.Group();
+  map.byId.boss.name = t('mirror.depths');
+  group.name = 'MirrorDepths';
+  g.scene.add(group);
+  const resources = new Set();
+  const keep = obj => { resources.add(obj); return obj; };
+  const metal = color => keep(new THREE.MeshStandardMaterial({color, metalness:.32, roughness:.36}));
+  const light = color => keep(new THREE.MeshBasicMaterial({color}));
+  const bronze = metal(0xb87733), rim = metal(0xffca78), body = metal(0x145968);
+  const bright = light(jade), amber = light(0xffdc90), obsidian = metal(ink);
+  const box = keep(new THREE.BoxGeometry()), gem = keep(new THREE.OctahedronGeometry(.5));
+  const hoop = keep(new THREE.TorusGeometry(1,.022,6,48));
+  const parts = new Map();
+  const stamp = new THREE.Object3D();
+  function add(geo, mat, x,y,z, w,h,d, angle=0) {
+    const key=geo.uuid+mat.uuid;
+    if(!parts.has(key)) parts.set(key,{geo,mat,list:[]});
+    stamp.position.set(x,y,z); stamp.rotation.set(0,angle,0); stamp.scale.set(w,h,d);
+    stamp.updateMatrix(); parts.get(key).list.push(stamp.matrix.clone());
+  }
+  function mesh(parent, geo, mat, x,y,z, size=1) {
+    const m = new THREE.Mesh(geo,mat);
+    parent.add(m); m.position.set(x,y,z); m.scale.setScalar(size); return m;
+  }
+  const loader = new THREE.TextureLoader();
+  const picture = path => {
+    const tex = keep(loader.load('assets/' + path + '?v=' + globalThis.EW.VERSION));
+    tex.colorSpace=THREE.SRGBColorSpace;
+    return tex;
+  };
+  const abyss = picture('review/mirror/abyss.png');
+  const reflection = keep(new THREE.PlaneGeometry());
+  const dial = keep(enamel(true)), tile = keep(enamel(false));
+  const floor = keep(new THREE.MeshStandardMaterial({map:dial,roughness:.46,metalness:.17}));
+  const bridge = keep(new THREE.MeshStandardMaterial({map:tile,roughness:.42}));
+  const rail = (x,z,w,d) => {
+    if(w<=.5 && d<=.5)return;
+    add(box,obsidian,x,.14,z,w,.38,d);
+    add(box,rim,x,.35,z,w,.055,d);
+    add(box,bright,x,.39,z,w>.5?w:.045,.015,d>.5?d:.045);
+  };
+  // Stagger corridor and room surfaces to keep the joints free of z-fighting.
+  for(const s of map.walk) {
+    const w=s.x1-s.x0, d=s.z1-s.z0, x=s.x0+w/2,z=s.z0+d/2;
+    if(s.room) {
+      add(box,floor,x,-.47,z,w,.94,d);
+      add(box,bronze,x,-.73,z,w+.12,.08,d+.12);
+      add(box,obsidian,x,-1.9,z,w-.28,2.4,d-.28);
+      for(const dx of [-1,1]) for(const dz of [-1,1]) {
+        const a=x+dx*(w/2-.42),b=z+dz*(d/2-.42);
+        for(const [y,size,height,m] of [[.3,.85,.6,bronze],[1,.63,1.1,body],[1.6,.76,.14,rim],[1.75,.62,.1,bright]]) {
+          add(box,m,a,y,b,size,height,size);
+        }
+        add(gem,bright,a,2.25,b,.36,.84,.36);
+      }
+    } else {
+      const count=Math.ceil(Math.max(w,d)/3);
+      for(let i=0;i<count;i++){
+        const f=(i+.5)/count-.5;
+        add(box,bridge,x+(w>d?w*f:0),-.32-(w>d ? .01 : .02),z+(w>d?0:d*f),w>d?w/count:w,.64,w>d?d:d/count);
+      }
+      for(const side of [-1,1]){
+        const a=x+(w>d?0:side*(w/2-.08)),b=z+(w>d?side*(d/2-.08):0);
+        add(box,bronze,a,-.18,b,w>d?w:.18,.31,w>d?.18:d);
+        add(box,bright,a,-.008,b,w>d?w:.048,.012,w>d?.048:d);
+      }
+    }
+  }
+  for (const r of map.walls) rail((r.x0+r.x1)/2,(r.z0+r.z1)/2,Math.max(.18,r.x1-r.x0),Math.max(.18,r.z1-r.z0));
+  // The floor catches fragments of the five places the party has already visited.
+  const zones = [0xfbc775,0x7af4fd,0xb088ff,0xff9a5f,0x85baff];
+  const memory = new Map();
+  function reflect(r) {
+    const index = r.id.startsWith('frag') ? Number(r.id.slice(4)) : 0;
+    if(!memory.has(index)){
+      const map=index ? picture('runtime/bg/keyart_'+index+'-1.webp') : abyss;
+      memory.set(index,keep(new THREE.MeshBasicMaterial({
+        map, color:zones[index-1] || 0x98cbff, transparent:true, opacity:index ? .32 : .29,
+        blending:THREE.AdditiveBlending, depthWrite:false,
+      })));
+    }
+    const m=mesh(group,reflection,memory.get(index),r.cx,.012,r.cz);
+    m.scale.set(r.w,r.h,1); m.rotation.x=-Math.PI/2;
+    if(index) m.rotation.z=Math.PI;
+  }
+  map.rooms.forEach(reflect);
+  const archGeo=keep(new THREE.TorusGeometry(1,.065,8,40,Math.PI));
+  const portals=[];
+  for(const l of map.links) {
+    if (!l.lock && !l.gate) continue;
+    const {x,z}=l.pa, arch=new THREE.Group();
+    arch.position.set(x,0,z);
+    if (l.sideA==='E'||l.sideA==='W') arch.rotation.y=Math.PI/2;
+    group.add(arch);
+    for(const side of [-1,1]){
+      mesh(arch,box,body,side*1.55,1,0).scale.set(.25,2,.25);
+      for(const y of [.12,1.75,2]) mesh(arch,box,rim,side*1.55,y,0).scale.set(.4,.13,.4);
+    }
+    mesh(arch,archGeo,rim,0,2,0,1.55);
+    const lightRing=mesh(arch,archGeo,bright,0,2,0,1.43);
+    const seal=mesh(arch,gem,amber,0,3.5,0); seal.scale.set(.51,.94,.51);
+    const veil=mesh(arch,reflection,keep(new THREE.MeshBasicMaterial({
+      map:abyss,color:0x50aef5,side:THREE.DoubleSide,transparent:true,opacity:.84,
+    })),0,1.27,0);
+    veil.scale.set(3,2.54,1);
+    portals.push({l,veil,lightRing,seal});
+  }
+  // Keep collision from the level data, replace generic blocks with arches.
+  stage.box.group.visible=false;
+  // A trail of gilt chevrons points to open exits, following the actual corridor bends.
+  const trails=[];
+  for(const l of map.links){
+    if(l.gate) continue;
+    const path=l.path;
+    const marks=new THREE.Group(); group.add(marks);
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1], b=path[i],dx=b.x-a.x,dz=b.z-a.z;
+      const n=Math.floor(Math.hypot(dx,dz)/2.6);
+      for(let j=0;j<n;j++){
+        const f=(j+.5)/n;
+        const arrow=new THREE.Group(); marks.add(arrow);
+        arrow.position.set(a.x+dx*f,.035,a.z+dz*f); arrow.rotation.y=Math.atan2(dx,dz);
+        for(const sign of [-1,1]){
+          const wing=mesh(arrow,box,amber,sign*.16,0,0);
+          wing.scale.set(.40,.018,.072); wing.rotation.y=sign*.56;
+        }
+      }
+    }
+    trails.push({l,marks});
+  }
+  // At the study and tower, place the landmarks beyond the collision walls.
+  const study=map.byId.study;
+  for(let i=-8;i<=8;i++){
+    const x=study.cx+i*1.1, z=study.z0-.5;
+    add(box,body,x,2,z,1.08,4,.75);
+    for(let row=0;row<4;row++){
+      add(box,rim,x,1+row,z+.1,1.1,.08,.85);
+      for(let j=-2;j<=2;j++) add(box,(j+row)%2?bronze:obsidian,x+j*.19,.52+row,z+.5,.16,.68,.25);
+    }
+  }
+  for(const r of map.rooms){
+    const torch=r.id==='study'?amber:bright;
+    for(const sign of [-1,1]) {
+      add(box,bronze,r.cx+sign*2.2,1.2,r.z0, .21,2.4,.21);
+      add(gem,torch,r.cx+sign*2.2,2.45,r.z0,.36,1.2,.36);
+    }
+  }
+  // Suspended reflected ruins give parallax below the open edges of each bridge.
+  for(let i=0;i<280;i++){
+    const x=Math.sin(i*317)*68+58,z=Math.cos(i*73)*93+85, h=3+i%9;
+    add(box,obsidian,x,-10-h/2,z,2,h,2,.37*i);
+    add(box,body,x,-10,z,2.16,.5,2.16,.37*i);
+    add(box,i%3?bright:amber,x,-9.74,z,1.9,.08,.1,.37*i);
+    add(gem,i%4?body:rim,x,-5-i%7,z,.65,1.5+i%3,.35,i);
+  }
+  const voidPlane=keep(new THREE.PlaneGeometry(260,310));
+  const depth=mesh(group,voidPlane,keep(new THREE.MeshBasicMaterial({
+    map:abyss,color:0x7593af,fog:false,
+  })),56,-19,80);
+  depth.rotation.x=-Math.PI/2;
+  abyss.wrapS=abyss.wrapT=THREE.MirroredRepeatWrapping;
+  const uv=voidPlane.attributes.uv;
+  for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*6,uv.getY(i)*5);
+  for(const {geo,mat,list} of parts.values()){
+    const batch=keep(new THREE.InstancedMesh(geo,mat,list.length));
+    list.forEach((m,i)=>batch.setMatrixAt(i,m)); batch.receiveShadow=true; group.add(batch);
+  }
+  const bellShell=keep(new THREE.LatheGeometry([[1.42,.3],[1.46,.43],[1.32,.56],[1.05,1.04],[.91,2.26],[.8,2.49],[.44,2.6],[0,2.64]].map(p=>new THREE.Vector2(...p)),32));
+  function makeBell(parent) {
+    const bell=new THREE.Group(); parent.add(bell);
+    mesh(bell,bellShell,body,0,0,0);
+    for (const [y,r,m] of [[.32,1.455,rim],[.46,1.46,bronze],[.62,1.31,amber],[1.07,1.07,rim],[1.22,1.05,bronze],[2.14,.95,rim],[2.27,.93,bright],[2.46,.84,rim]]) {
+      mesh(bell,hoop,m,0,y,0,r).rotation.x=Math.PI/2;
+    }
+    for(let i=0;i<12;i++){
+      const a=TAU*i/12;
+      const scale=mesh(bell,gem,rim,Math.cos(a),1.7,Math.sin(a));
+      scale.scale.set(.28,.82,.28);
+    }
+    mesh(bell,hoop,rim,0,2.9,0,.4);
+    mesh(bell,gem,amber,0,.22,0,.62);
+    return bell;
+  }
+  const tower=map.byId.belltower;
+  const bell=makeBell(group); bell.position.set(tower.cx,.65,tower.z0-1.4); bell.scale.setScalar(2);
+  const guards=new Map();
+  function attachGuard(f){
+    if(!['enemy08','enemy10','beast06'].includes(f.id))return;
+    const root=new THREE.Group(); f.mesh.add(root);
+    if(f.def.isBoss){
+      makeBell(root).scale.setScalar(1.42);
+      for(const sign of [-1,1]) mesh(root,hoop,sign>0?rim:bright,0,2,0,2.42).rotation.set(.9,sign*.68,0);
+    } else {
+      const heavy=f.id==='enemy08';
+      const part=(m,x,y,z,w,h,d)=>mesh(root,box,m,x,y,z).scale.set(w,h,d);
+      part(obsidian,0,1,0,.84,.91,.52); part(body,0,1.45,0,1,.31,.65);
+      part(bronze,0,1.73,0,.53,.4,.5); part(amber,0,1.75,.26,.45,.09,.04);
+      mesh(root,gem,bright,0,1.34,.36,.34);
+      for(const side of [-1,1]){
+        part(body,side*.27,.39,0,.34,.76,.37);
+        part(rim,side*.27,.48,.2,.34,.1,.05);
+        part(obsidian,side*.27,.09,.07,.42,.17,.58);
+        part(bronze,side*.63,1.39,0,.43,.46,.69);
+        part(body,side*.63,.98,.16,.39,.52,.42);
+        if(heavy) part(obsidian,side*.63,1.24,.46,.26,.26,.59);
+        else mesh(root,gem,rim,side*.65,1,.53).scale.set(.68,1.68,.27);
+      }
+      root.scale.setScalar(heavy?1.25:1);
+    }
+    guards.set(f,root);
+    f.mesh.addEventListener('removed',()=>{ root.removeFromParent(); guards.delete(f); });
+  }
+  return {
+    attachGuard,
+    update(){
+      returnThroughMirror(stage, g.party.active);
+      const time=g.reduceMotion?0:stage.time;
+      const lens=stage.keys.has('lens');
+      for(const {l,veil,lightRing,seal} of portals){
+        const open=l.lock?stage.openLocks.has(l.i):lens;
+        veil.visible=!open; lightRing.visible=open;
+        seal.material=open?bright:amber;
+      }
+      for(const {l,marks} of trails){
+        marks.visible=!stage.sealed && (lens ? ['belltower','rest'].includes(l.a) || l.b==='belltower'
+          : ['frag1','frag2','frag3','frag4','study'].includes(l.b) && !l.gate);
+      }
+      bell.rotation.z=stage.keys.has('bell')?0:Math.sin(time*1.5)*.07;
+      for(const [f,art] of guards){
+        if(f.dead) { guards.delete(f); continue; }
+        art.position.y=f.def.isBoss ? .63+Math.sin(time*2)*.13 : Math.abs(Math.sin(time*7))*.055;
+        art.rotation.x=f.state==='windup'?-.18:0;
+        if(f.def.isBoss) art.rotation.y=-time*.36;
+      }
+    },
+    dispose(){ group.removeFromParent(); for(const item of resources)item.dispose(); guards.clear(); },
+  };
+}

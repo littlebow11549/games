@@ -39,7 +39,8 @@ export async function prepareStageArt(id, summon = false) {
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
   if (summon && id !== '1-2') actors.push('beast01');
-  actors.push(stageAsset[id]);
+  if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
+  if (stageAsset[id]) actors.push(stageAsset[id]);
   await Promise.all(actors.map(async key => {
     if (!await load(key)) throw new Error('Could not load ' + key);
   }));
@@ -429,7 +430,7 @@ export function enableEnemy(foe) {
   const stage = foe.g.stage;
   const key = foe.def.model;
   const spec = enemyClips[key];
-  if (!spec || !['1-1','1-2'].includes(stage?.id)) return;
+  if (!spec || !['1-1','1-2','6-1'].includes(stage?.id)) return;
   return load(key).then(data => {
     const {mesh,bar} = foe;
     if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;

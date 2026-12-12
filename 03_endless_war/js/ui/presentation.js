@@ -153,7 +153,7 @@ export class Presentation {
   warmApprovedArt() {
     if (this.approvedArt || !this.cutEl || typeof Image === 'undefined') return;
     const frame = document.createElement('div'); frame.className = 'cut-approved';
-    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    const img = new Image(); img.alt = ''; img.decoding = 'sync'; img.draggable = false;
     frame.append(img); this.cutEl.append(frame);
     this.approvedArt = img; img.src = approvedCutIn();
     // Original phone reference remains the fallback while the native layers decode.
@@ -181,10 +181,11 @@ export class Presentation {
     if (title) this.titleArt.set(id, title);
     else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
     if (this.compositionArt.has(id)) return;
-    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
+    const img = new Image(); img.alt = ''; img.decoding = 'sync'; img.draggable = false;
     img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
     this.compositionArt.set(id, img);
     img.src = `${EXTRA_COMPOSITIONS[id] ?? 'assets/runtime/ui/ult-gallery/cutin_' + id + '_composition.webp'}?v=${globalThis.EW?.VERSION ?? '0'}`;
+    void img.decode().catch(() => {});
   }
 
   async prepareUltArt(key) {

@@ -174,7 +174,7 @@ export class TeamMotion {
     if(this.cast?.bond)return .265*Math.sin(Math.PI*.5*(1-this.cast.t/this.duration))**2;
     return this.burst?.ids.length===2 ? .265*(1-out(this.burst.time/.24)) : 0;
   }
-  update(h,dt) {
+  update(h,dt,ultimatesOnly=false) {
     this.lines.phase.value=(this.lines.phase.value+dt*13)% (TAU*5);
     if(this.g.reduceMotion){ this.clear();return; }
     const party=this.g.party;
@@ -209,9 +209,11 @@ export class TeamMotion {
         if(b.time>=b.life)this.burst=null;
       } else this.charge(h);
     }
-    this.follow(h);
-    this.trajectories(dt);
-    this.skills(dt);
+    if(!ultimatesOnly) {
+      this.follow(h);
+      this.trajectories(dt);
+      this.skills(dt);
+    }
     this.lines.commit();
   }
   // Sample positions after movement/collision, never extend a path past a wall.

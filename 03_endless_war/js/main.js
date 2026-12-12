@@ -115,12 +115,16 @@ async function boot() {
   const enterStage = async (id) => {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
     picked = id;
-    if (!levels[id]) return game.review?.run(id);
+    if (id === '6-1' || !levels[id]) return game.review?.run(id);
+    return loadStage(id);
+  };
+  const loadStage = async id => {
     entering = true;
     input.reset();
     try {
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion, save: game.save });
       await showLoading(root, async () => {
+        if (id === '6-1') levels[id] ??= await fetchJson('levels/6-1.dungeon.json');
         await prepareStageArt(id, !!game.summons.current);
         game.startStage(id);
         const portraits = root.querySelectorAll('#overlay .br-party img');
@@ -148,7 +152,7 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t(levels[picked] ? 'menu.start' : 'quick.story');
+    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : 'quick.story');
     paintParty();
   };
   const paintParty = () => {
@@ -211,7 +215,7 @@ async function boot() {
     audio.music(game.menuTrack);
     $('.wm-node.open')?.focus({ preventScroll: true });
   };
-  const createReview = () => mountReview({ game, order, fetchJson, showMap,
+  const createReview = () => mountReview({ game, order, fetchJson, showMap, loadStage,
     select(id) {
       picked = id;
       title.hidden = true;
@@ -333,7 +337,7 @@ async function boot() {
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
   // 不攔截輸入欄、瀏覽器組合鍵和對話播放器。選單保留 Tab 原生導覽。
   window.addEventListener('keydown', e => {
-    if (splash.isConnected || e.defaultPrevented || e.repeat || game.kaijuOn || show()) return;
+    if ($('#review-confirm').open || splash.isConnected || e.defaultPrevented || e.repeat || game.kaijuOn || show()) return;
     const code = keyCodeOf(e);
     if (e.metaKey || e.altKey || e.ctrlKey || (systemKey(e) && code !== 'Escape')) return;
     if (root.classList.contains('ew-reviewing') || game.storyOn) {
@@ -378,10 +382,10 @@ async function boot() {
   const mountPass = () => mountQuickPass({ root, title: title.querySelector('.title-poster'), game, levels, order, enabled: evaluating, picked: () => picked,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id]?.title.split('・').pop(),
     onEnter: enterReview });
-  async function enterReview(link) {
+  async function enterReview(href) {
     if (evaluating || title.hidden) return;
     // Keep the user's audio activation. A new document would lose it on Safari.
-    history.pushState(null, '', link.href);
+    history.pushState(null, '', href);
     addEventListener('popstate', () => location.reload(), { once: true });
     evaluating = flags.quickPass = true;
     game.prepareTeamMotion();
@@ -391,7 +395,7 @@ async function boot() {
     audio.settings = save.settings;
     order = game.stageIds = combat.progression.stageOrder;
     root.classList.add('ew-polish');
-    link.remove();
+    removeHold();
     game.review = createReview();
     showMap();
     for (const name of ['typography', 'duel']) {
@@ -403,7 +407,7 @@ async function boot() {
     mountPass();
     flags.director = await script;
   }
-  mountPass();
+  const removeHold = mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
   if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart, !!game.summons.current);

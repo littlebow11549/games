@@ -339,7 +339,7 @@ export class Fx {
     });
   }
   clear() {
-    this.team?.clear();
+    this.ultimates?.clear();
     if (this.numberArt) {
       this.numberArt.healing = null;
       this.layer?.querySelectorAll('.dmg').forEach(el => el.remove());

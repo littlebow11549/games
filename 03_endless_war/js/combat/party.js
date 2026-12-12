@@ -362,18 +362,18 @@ export class Party {
     h.artCue = { name: 'ult', sec };
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
-    g.fx?.team?.begin(this.cast);
+    g.fx?.ultimates?.begin(this.cast);
     g.pres.cutIn({ heroId: h.id, name: u.nameKey && hasKey(u.nameKey) ? t(u.nameKey) : u.nameZh,
       resonance: bond ? { heroes: bond.heroes, key: bond.id } : null,
       color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: u.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
-    g.pres.impact(u.impactFrame);
+    g.pres.impact({ ...u.impactFrame, local:true, invert:false });
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }
 
   finishUlt(cast) {
     const { ult, hero: h, bond } = cast;
     const g = this.g, p = ult.params;
-    const animated = g.fx.team?.release(cast);
+    const animated = g.fx.ultimates?.release(cast);
     g.shake(0.6);
     g.audio?.playRef(bond ? 'sfx_hero_atk_heavy' : ult.id);
     const circle = (r, dmg, o) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { skill: true, ult: true, dir: normalize(f.x - h.x, f.z - h.z), ...o }); if (!animated) g.fx.disc(h.x, h.z, r, h.color, 0.4); };

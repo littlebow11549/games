@@ -24,19 +24,49 @@ function element(doc, tag, text, cls) {
   return n;
 }
 
+// Match Brave Guy's 5-second hold and 16 px tolerance. Never start on a control.
+export function bindReviewHold(title, request) {
+  const doc = title.ownerDocument;
+  const listeners = new AbortController(), options = { signal:listeners.signal };
+  let down = null, timer;
+  function cancel() {
+    clearTimeout(timer);
+    down = null;
+  }
+  title.addEventListener('pointerdown', e => {
+    cancel();
+    if (!e.isPrimary || e.button !== 0 || e.target.closest('button,a,input,select,textarea,[role="button"],dialog')) return;
+    e.preventDefault();
+    title.setPointerCapture(e.pointerId);
+    down = e;
+    timer = setTimeout(() => {
+      cancel();
+      request();
+    }, 5000);
+  }, options);
+  title.addEventListener('pointermove', e => {
+    if (down && e.pointerId === down.pointerId && Math.hypot(e.clientX-down.clientX, e.clientY-down.clientY)>16) cancel();
+  }, options);
+  title.addEventListener('contextmenu', e => { if (down) e.preventDefault(); }, options);
+  for (const name of ['pointercancel','pointerup','lostpointercapture']) title.addEventListener(name, cancel, options);
+  doc.defaultView.addEventListener('blur', cancel, options);
+  doc.addEventListener('visibilitychange', cancel, options);
+  return () => { cancel(); listeners.abort(); };
+}
+
 export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked, onEnter }) {
   const doc = root.ownerDocument;
   const href = doc.location.href;
   if (!enabled) {
-    const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry ew-secondary');
-    enter.href = quickPassHref(href, true);
-    if (onEnter) enter.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button || event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;
-      event.preventDefault();
-      onEnter(enter);
+    return bindReviewHold(title, () => {
+      const dialog = doc.getElementById('review-confirm');
+      if (doc.hidden || doc.getElementById('title').hidden || !doc.getElementById('overlay').hidden || dialog.open) return;
+      dialog.returnValue = '';
+      dialog.addEventListener('close', () => {
+        if (dialog.returnValue === 'enter') onEnter(quickPassHref(href, true));
+      }, { once:true });
+      dialog.showModal();
     });
-    title.append(enter);
-    return;
   }
 
   const stages = game.review ? order : order.filter(id => Object.hasOwn(levels, id) && levels[id]);

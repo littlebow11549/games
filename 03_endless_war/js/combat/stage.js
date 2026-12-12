@@ -1,4 +1,5 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
+import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-depths.js';
 import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
 import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
@@ -11,6 +12,7 @@ import { maxConcurrent } from './difficulty.js';
 import { playBeat, CITY_BEFORE } from '../ui/story.js';
 
 const OBJECTIVES = {
+  '6-1': mirrorObjective,
   '1-1': (k, s) => t(!k.has('floodlight') ? 'obj.11.tower' : !s.bossDead ? 'obj.11.beast' : 'obj.11.core'),
   '1-2': (k, s) => t(!k.has('valve1') ? 'obj.12.valve1' : !k.has('valve2') ? 'obj.12.valve2' : !k.has('card') ? 'obj.12.card' : s.awakenFoe ? 'obj.12.awaken' : 'obj.12.boss'),
 };
@@ -20,7 +22,7 @@ export class Stage {
     this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
     // 共用隊伍最大移動半徑，避免貼橋邊換人後站進牆內。
-    if (id === '1-1' || id === '1-2') {
+    if (id === '1-1' || id === '1-2' || id === '6-1') {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
     this.map = buildMap(d); this.checkpoint = this.map.start;
@@ -37,6 +39,7 @@ export class Stage {
     const s = this.map.byId[this.map.start];
     this.startPos = { x: s.cx, z: s.cz + 1 };
     this.activeLocks = this.map.links.filter((l) => l.lock);
+    if (id === '6-1') this.scenery = installDepths(this);
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
 
@@ -246,7 +249,10 @@ export class Stage {
   }
 
   spawnNow(id, x, z) {
-    const f = new Foe(this.g, resolveDef(this.g.data, id), x, z);
+    const def = resolveDef(this.g.data, id);
+    if (id === 'beast06' && this.id === '6-1') mirrorSentinel(def);
+    const f = new Foe(this.g, def, x, z);
+    this.scenery?.attachGuard?.(f);
     if (id === 'prop_nestcore') mountCore(f, this.art?.prop_nestcore);
     this.g.foes.push(f);
     return f;
@@ -278,6 +284,10 @@ export class Stage {
     for (const h of g.party.heroes) if (!h.alive) { h.alive = true; h.hp = h.maxHp * g.data.heroes.common.downed.reviveOnRoomClear; }
     g.hud.toast(t('toast.cleared', { room: r.label.replace(/\u3014.*\u3015/, '') }));
     g.party.bf.roomClear();
+    if (this.id === '6-1' && r.grants === 'bell') {
+      void this.ringBell();
+      return;
+    }
     if (r.grants) this.grant(r.grants);
     const offer = () => {
       if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
@@ -286,6 +296,26 @@ export class Stage {
     if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
     else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
     else offer();
+  }
+
+  async ringBell() {
+    const g = this.g;
+    g.storyOn = g.paused = true;
+    g.input.reset();
+    try {
+      const { echoes } = await import('../ui/mirror.js');
+      if (g.stage !== this) return;
+      const solved = await echoes(g);
+      if (g.stage !== this) return;
+      if (solved) this.grant('bell');
+      else g.review.toMap();
+    } catch (err) {
+      console.error(err);
+      if (g.stage === this) g.review.toMap();
+    } finally {
+      g.storyOn = g.paused = false;
+      g.input.reset();
+    }
   }
 
   grant(key) {
@@ -333,7 +363,13 @@ export class Stage {
       g.result = 'win'; g.audio?.play('sfx_ui_clear');
       g.hud.showEnd(true, this.endStats());
     };
-    if (this.id === '1-2' && (preview || this.awakenedBossId === 'beast01')) {
+    if (this.id === '6-1' && g.review) {
+      // Finish the current simulation tick before retiring its scene and actors.
+      g.paused = true;
+      queueMicrotask(() => {
+        if (g.stage === this) void g.review.finishMaze();
+      });
+    } else if (this.id === '1-2' && (preview || this.awakenedBossId === 'beast01')) {
       void g.cityShowdown(this, result);
     } else if (this.id === '5-2' && !preview) {
       const stillHere = () => g.stage === this;
@@ -375,7 +411,7 @@ export class Stage {
   /** 開發用：直接把隊伍送到首領房（並解開所有鑰匙）。 */
   jumpToBoss() {
     const g = this.g;
-    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'] }[this.id];
+    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '6-1': ['lens', 'bell'] }[this.id];
     for (const k of keys) this.grant(k);
     const r = this.map.byId[this.map.goal];
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }

@@ -1,8 +1,8 @@
 /* Review layer. Never style approved title, deployment, loading or ultimate art. */
 @font-face { font-family:EWDisplay; src:url(../assets/runtime/fonts/ew-display.otf) format('opentype'); font-weight:400 1000; font-display:swap; }
 .ew-polish { --display:EWDisplay,"Noto Serif TC",serif; --gold:#ffdc8c; --jade:#8de7d9; --metal:#cd9a50; --cut:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%); }
-.ew-polish :is(.wm-head h2,.ov-card h2,.bc-head b,.st-who b,.ew-guide nav button,.mirror-bell h2,#banner b,#banner.boss-intro span) { font-family:var(--display); font-weight:900; }
-.ew-polish .wm-head h2,.ew-polish #banner.boss-intro span { color:#ffedc8; text-shadow:0 2px #602900,0 3px 6px #050c11; }
+.ew-polish :is(.wm-head h2,.ov-card h2,.bc-head b,.st-who b,.ew-guide nav button,.mirror-bell h2,#banner b,#bossbar .bb-name) { font-family:var(--display); font-weight:900; }
+.ew-polish .wm-head h2,.ew-polish #bossbar .bb-name { color:#ffedc8; text-shadow:0 2px #602900,0 3px 6px #050c11; }
 .ew-polish .wm-label b { font-size:14px; letter-spacing:.04em; color:#fff1ca; }
 .ew-polish .wm-label small { color:#e7dbc7; }
 .ew-polish .wm-node.locked .wm-label b { color:#acb4ba; }

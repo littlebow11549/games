@@ -28,11 +28,12 @@ class FakeNode extends EventTarget {
 }
 function fixture(enabled, onEnter) {
   setDict(readJson('i18n/zh-Hant.json'));
-  const doc = {
+  const doc = Object.assign(new EventTarget(), {
+    defaultView:new EventTarget(),
     location: new URL('https://example.test/03_endless_war/' + (enabled ? '?quickpass=1' : '')),
     createElement(tag) { return new FakeNode(tag, this); },
     getElementById(id) { return this[id]; }, story: null, loading: { hidden: true }, overlay: { hidden: true },
-  };
+  });
   doc.head = doc.createElement('head');
   const root = doc.createElement('body'), title = doc.createElement('section');
   const order = ['1-1', '1-2', '2-1', '2-2'], levels = {'1-1':{}, '1-2':{}, '2-1':{}};
@@ -43,11 +44,10 @@ function fixture(enabled, onEnter) {
   mountQuickPass({ root, title, enabled, onEnter, game, levels, order, stageLabel: id => id });
   return { doc, title, root, game, launches };
 }
-test('normal mode adds only a labeled opt-in link, with no combat controls or writes', () => {
+test('normal mode exposes no visible testing controls or writes', () => {
   const { title, root, launches } = fixture(false);
   assert.equal(root.children.length, 0);
-  assert.equal(title.children[0].className, 'ew-quick-entry ew-secondary');
-  assert.match(title.children[0].href, /quickpass=1$/);
+  assert.equal(title.children.length, 0);
   assert.deepEqual(launches, []);
 });
 test('快速評測可選已製作關卡、預覽大招，演出與載入時禁止結算', async () => {
@@ -100,13 +100,35 @@ test('main wires quick mode to memory-only Save, without changing storage in nor
   assert.ok(version.includes("'ui/quick-pass.js'"));
 });
 
-test('review tap stays in this document, modified clicks still open the direct link', () => {
-  let selected;
-  const { title } = fixture(false, link => { selected = link; });
-  const link = title.children[0];
-  const modified = Object.assign(new Event('click', { cancelable: true }), { metaKey: true });
-  assert.equal(link.dispatchEvent(modified), true);
-  assert.equal(selected, undefined);
-  assert.equal(link.dispatchEvent(new Event('click', { cancelable: true })), false);
-  assert.equal(selected, link);
+test('title hold requires five seconds and positive confirmation, movement cancels', ctx => {
+  ctx.mock.timers.enable({apis:['setTimeout']});
+  let url;
+  const {title,doc}=fixture(false, href=>{ url=href; });
+  title.closest=()=>null;
+  title.setPointerCapture=()=>{};
+  doc.title=title;
+  title.hidden=false;
+  doc['review-confirm']=new FakeNode('dialog',doc);
+  const modal=doc['review-confirm'];
+  modal.showModal=()=>{ modal.open=true; };
+  const pointer=(type,x=0)=>title.dispatchEvent(Object.assign(new Event(type,{cancelable:true}),{
+    pointerId:1,isPrimary:true,button:0,clientX:x,clientY:10,
+  }));
+  for (const cancel of ['pointerup','pointercancel','pointermove','lostpointercapture']) {
+    pointer('pointerdown');
+    ctx.mock.timers.tick(4999);
+    pointer(cancel,17);
+    ctx.mock.timers.tick(2);
+    assert.equal(modal.open,false);
+  }
+  for (const answer of ['cancel','enter']) {
+    pointer('pointerdown');
+    ctx.mock.timers.tick(5000);
+    assert.equal(modal.open,true);
+    assert.equal(url,undefined);
+    modal.returnValue=answer;
+    modal.open=false;
+    modal.dispatchEvent(new Event('close'));
+  }
+  assert.match(url,/quickpass=1$/);
 });

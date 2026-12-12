@@ -1,5 +1,5 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
-import { hasKey, t } from '../core/i18n.js';
+import { t } from '../core/i18n.js';
 import { Minimap } from './minimap.js';
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
@@ -44,30 +44,37 @@ export class Hud {
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
     for (const h of g.data.heroes.heroes) for (const k of [h.attack, h.ult, h.dodge, ...(h.skills ?? [])]) if (k?.id && k.nameZh) this.skillNames.set(k.id, k.nameZh);
-    this.bossFoe = null; this.toastT = 0; this.bannerT = 0; this.hold = false;
+    this.bossFoe = null; this.toastT = 0; this.toastDelay = 0; this.bannerT = 0; this.hold = false;
     g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
 
-  toast(text) { this.el.toast.textContent = text; this.el.toast.classList.add('on'); this.toastT = 1.8; }
+  toast(text) {
+    this.el.toast.textContent = text;
+    this.toastT = 1.8;
+    this.el.toast.classList.toggle('on', this.toastDelay <= 0);
+  }
   banner(title, sub = '', boss = null) {
     const el = this.el.banner;
-    const entrance = !!boss && !!this.g.flags?.bossBanner;
-    el.classList.toggle('boss-intro', entrance);
+    if (boss && this.g.flags?.bossBanner) {
+      el.classList.remove('on');
+      this.el.boss.classList.add('arriving');
+      this.bannerT = 1.4;
+      return;
+    }
+    // Leave the center clear until the banner has faded. Keep only the latest notice.
+    this.el.toast.classList.remove('on');
+    this.bannerT = 1.4;
+    this.toastDelay = this.bannerT + 0.25;
     el.querySelector('b').textContent = title;
-    if (entrance) sub = hasKey(boss.nameKey) ? t(boss.nameKey) : boss.nameZh;
     el.querySelector('span').textContent = sub;
     el.classList.add('on');
-    this.bannerT = 1.4;
   }
   setRoom(n) { this.el.room.textContent = n; }
   bossBar(foe, name) {
     this.bossFoe = foe;
     this.el.boss.hidden = !foe;
     if (foe) this.el.bossName.textContent = name ?? foe.def.titleZh;
-    else if (this.el.banner.classList.contains('boss-intro')) {
-      this.el.banner.classList.remove('on', 'boss-intro');
-      this.bannerT = 0;
-    }
+    else this.el.boss.classList.remove('arriving');
   }
   /** 喚醒提示：靠近倒地的首領時顯示長按互動的進度。 */
   holdPrompt(show, frac) { this.hold = show; this.el.hold.hidden = !show; this.el.interact.hidden = !show; this.el.holdFill.style.width = `${Math.min(1, frac) * 100}%`; }
@@ -106,8 +113,14 @@ export class Hud {
     if (sm) { setHudIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
     this.el.obj.textContent = g.stage?.objective ?? '';
     if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);
-    if (this.toastT > 0 && (this.toastT -= dt) <= 0) this.el.toast.classList.remove('on');
-    if (this.bannerT > 0 && (this.bannerT -= dt) <= 0) this.el.banner.classList.remove('on');
+    if (this.toastDelay > 0) {
+      this.toastDelay -= dt;
+      if (this.toastDelay <= 0 && this.toastT > 0) this.el.toast.classList.add('on');
+    } else if (this.toastT > 0 && (this.toastT -= dt) <= 0) this.el.toast.classList.remove('on');
+    if (this.bannerT > 0 && (this.bannerT -= dt) <= 0) {
+      this.el.banner.classList.remove('on');
+      this.el.boss.classList.remove('arriving');
+    }
   }
 
   /** html 可以是字串或 DOM 節點。opts.close：右上 X（關閉面板，可附 onClose）。opts.kind：面板框（dialog 通用／win 勝利／lose 失敗）。 */
@@ -171,7 +184,7 @@ export class Hud {
     }
     box.appendChild(row);
     const boss = g.data.bosses?.bosses?.find((b) => b.stage === st.id);
-    if (boss) { const r = document.createElement('div'); r.className = 'br-boss'; r.innerHTML = '<span></span><b></b>'; r.firstChild.textContent = t('brief.boss'); r.lastChild.textContent = boss.titleZh ?? boss.nameZh; box.appendChild(r); }
+    if (boss && st.id !== '6-1') { const r = document.createElement('div'); r.className = 'br-boss'; r.innerHTML = '<span></span><b></b>'; r.firstChild.textContent = t('brief.boss'); r.lastChild.textContent = boss.titleZh ?? boss.nameZh; box.appendChild(r); }
     this.overlay(`${st.id} ${st.map.title}`, t('briefing.objective', { text: st.objective }), [[t('btn.sortie'), () => {}], [t('btn.back'), () => g.toMenu()]], box);
   }
 
