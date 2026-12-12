@@ -67,10 +67,12 @@ export class Game {
   // ---------- 流程 ----------
   startStage(id, { briefing = true } = {}) {
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
-    this.cleanup(); this.foeOverlays?.warm(); this.fx.warm(); this.pres.warm(this.party.heroes.map((h) => h.id));
+    this.cleanup(); this.foeOverlays?.warm(); this.fx.warm();
+    const members = this.party.heroes.map(h => h.id);
+    this.pres.warm(members);
+    this.pres.warmSpirits(members, this.data.resonance.bonds.list);
     this.stage = new Stage(this, id);
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
-    if (this.evaluating) this.pres.warmSpirits(this.party.heroes.map(h => h.id), this.data.resonance.bonds.list);
     this.meter = this.evaluating ? this.data.resonance.meter.max : 0;
     this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
     this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;

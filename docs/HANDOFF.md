@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》20261212d1 一般關卡共鳴個人技與羈絆雙靈啟用，取代 c1 僅限評測的註記。[交接及測試](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#20261212d1共鳴大招在正式關卡啟用)
+
 《無盡之戰》巨獸戰影片保留配樂與原音，換真寶玉碎裂聲、補六場雙語句對話。[接入與驗證](handoffs/2026-12-12-endless-war-duel-audio-banter.md)
 
 《無盡之戰》首戰四支招式影片齊備。朱厭 K-02／K-07 接於防禦窗之後，保留原片聲音。[交接](handoffs/2026-12-12-endless-war-zhuyan-films.md)

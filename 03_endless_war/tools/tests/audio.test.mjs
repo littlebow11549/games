@@ -8,6 +8,7 @@ import { readJson, ROOT, jsFiles } from './helpers.mjs';
 
 const { GameAudio, VoiceLimiter, musicFor, PENDING } = await import('../../js/core/audio.js');
 const catalog = readJson('data/audio-catalog.json');
+const { prepareMoveFilm } = await import('../../js/kaiju/move-film.js');
 
 const fakeCtx = () => {
   const log = { sources: 0, started: 0, stopped: 0, suspend: 0, resume: 0 };
@@ -179,11 +180,27 @@ test('playRef：依 catalog refs 找音效；前搖與施放分開', async () =>
 });
 
 test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 refs 有被至少一個呼叫點對應', () => {
-  const ids = new Set(catalog.sfx.map((s) => s.id)); const used = new Set();
+  const sounds = [...catalog.sfx, ...catalog.duelSfx];
+  const ids = new Set(sounds.map(s => s.id));
+  const used = new Set();
+  // Resolve the four movie cues through the runtime builder instead of testing its prefix as a file.
+  const { document, EW } = globalThis;
+  try {
+    globalThis.document = { createElement: () => ({ dataset: {}, style: {} }) };
+    globalThis.EW = { VERSION: 'test' };
+    for (const actor of ['bifang', 'zhuyan']) for (const kind of ['small', 'big']) {
+      const id = prepareMoveFilm(kind, actor).dataset.sound;
+      assert.ok(ids.has(id), id);
+      used.add(id);
+    }
+  } finally {
+    if (document === undefined) delete globalThis.document; else globalThis.document = document;
+    if (EW === undefined) delete globalThis.EW; else globalThis.EW = EW;
+  }
   const src = jsFiles().map((f) => fs.readFileSync(path.join(ROOT, 'js', f), 'utf8')).join('\n');
-  for (const m of src.matchAll(/'(sfx_[a-z0-9_]+)'/g)) { assert.ok(ids.has(m[1]), `${m[1]} 不在 audio-catalog`); used.add(m[1]); }
+  for (const m of src.matchAll(/'(sfx_[a-z0-9_]+)'(?!\s*\+)/g)) { assert.ok(ids.has(m[1]), `${m[1]} 不在 audio-catalog`); used.add(m[1]); }
   const dynamic = ['sfx_wy_', 'sfx_st_', 'sfx_bz_', 'sfx_foe_e', 'sfx_boss_zy', 'sfx_boss_grunt', 'sfx_boss_slam_hit', 'sfx_boss_charge', 'sfx_boss_sweep', 'sfx_boss_brood', 'sfx_hero_atk_heavy', 'sfx_env_vent_burst'];
-  const never = catalog.sfx.filter((s) => !used.has(s.id) && !dynamic.some((d) => s.id.startsWith(d)));
+  const never = sounds.filter((s) => !used.has(s.id) && !dynamic.some((d) => s.id.startsWith(d)));
   assert.deepEqual(never.map((s) => s.id), [], '這些音效沒有任何呼叫點');
   assert.ok(src.includes('playRef(a.id'), '敵人技用 refs 播放');
   assert.ok(src.includes('playRef(s.id)') && src.includes('playRef(A.id)'), '英雄技能與普攻用 refs 播放');
