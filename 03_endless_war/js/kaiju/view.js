@@ -191,7 +191,7 @@ const CSS = `
   animation:kjSupport .85s cubic-bezier(.16,.75,.2,1) both}
 #kj .k-support-wide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 20px,#b9ffff17 21px 22px,transparent 24px 58px),linear-gradient(110deg,transparent 46%,var(--support-accent) 46.2%,transparent 47.1%);opacity:.58}
 #kj .k-support-wide img{position:absolute;height:147%;width:46%;object-fit:contain;object-position:center top;top:0;filter:drop-shadow(0 0 13px #05070c)}
-#kj .k-support-wide .hero-art{left:1%;z-index:1}#kj .k-support-wide .spirit-art{right:0;height:120%;width:50%;opacity:.97}
+#kj .k-support-wide .hero-art{left:1%;z-index:1}#kj .k-support-wide .support-spirit{display:block;right:0;top:0;height:100%;width:55%;object-fit:cover;object-position:67% 42%;opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 44%)}
 #kj .k-support-wide .support-label{position:absolute;left:25%;width:50%;bottom:11%;z-index:2;text-align:center;text-shadow:0 2px 2px #000,0 0 9px #000,0 0 16px #000}
 #kj .k-support-wide b{display:block;color:var(--support-accent);font:900 clamp(21px,9vh,54px)/1 system-ui;transform:skewX(-9deg);letter-spacing:.14em}
 #kj .k-support-wide small{display:block;margin-top:7px;font-size:clamp(12px,4vh,19px);color:#fff0d3}
@@ -321,7 +321,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     const panel=document.createElement('div'), heroArt=new Image(), spirit=new Image(), label=document.createElement('div');
     panel.className='k-support-wide'; panel.setAttribute('aria-live','polite');
     panel.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
-    heroArt.alt=spirit.alt=''; heroArt.className='hero-art'; spirit.className='spirit-art'; label.className='support-label';
+    heroArt.alt=spirit.alt=''; heroArt.className='hero-art'; spirit.className='support-spirit'; label.className='support-label';
     const ver=globalThis.EW?.VERSION??'';
     const avatar=`assets/runtime/portraits/avatar_${hero}.webp?v=${ver}`;
     heroArt.addEventListener('error',()=>{ if(heroArt.src!==new URL(avatar,location.href).href)heroArt.src=avatar; },{once:true});
