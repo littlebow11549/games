@@ -11,7 +11,7 @@
 - `_alternate/`：尚未使用的備選素材。
 - `records/`：交付、提示詞、檢查、來源和新舊檔名對照。
 
-使用狀態：{'現役載入': 2, '正式母檔／設計參考': 1, '未使用備選': 0}。正式母檔／設計參考不等於已載入遊戲；不以收錄在索引內當作使用證據。
+使用狀態：{'現役載入': 2, '正式母檔／設計參考': 2, '預覽載入': 1, '未使用備選': 0}。正式母檔／設計參考不等於已載入遊戲；不以收錄在索引內當作使用證據。
 
 [新舊檔名對照](./game_center_asset-renames.json) · [機器可讀索引](./game_center_asset-inventory.json)
 
@@ -27,6 +27,15 @@
 | 檔案 | 大小 |
 |---|---:|
 | [game_center_branding01_banner_01.png](../source/pic/banner/game_center_branding01_banner_01.png) | 1,820,990 B |
+| [game_center_branding08_endless_war_dawn.png](../source/pic/icons/game_center_branding08_endless_war_dawn.png) | 2,112,559 B |
+
+## 預覽載入
+
+遊戲中心加 ?ewIcon=1 時，僅在《無盡之戰》收藏卡套用 420 × 420 無損 WebP。原始底圖 1254 × 1254，無字，三語標題沿用遊戲的 logo06。
+
+| 檔案 | 大小 |
+|---|---:|
+| [game_center_branding08_endless_war_dawn_420.webp](../runtime/pic/game_center_branding08_endless_war_dawn_420.webp) | 218,114 B |
 
 ## 未使用備選
 

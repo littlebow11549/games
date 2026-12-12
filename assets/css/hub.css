@@ -245,3 +245,14 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 .game-card[data-game-id="brave-guy"] .game-icon { border-color:#a3dd6466; }
 .game-card[data-game-id="endless-war"] .game-icon { border-color:#eca35465; }
 .game-icon { display:block; object-fit:contain; background:none; padding:0; }
+
+/* Logo06 stays on the localized img. The shared skyline is only on this tile. */
+.game-card[data-game-id="endless-war"] .game-icon.ew-dawn {
+ box-sizing:border-box;
+ object-position:50% 28%;
+ padding:0 4px;
+ background:radial-gradient(ellipse at 50% 45%,#fd660c40,transparent 57%),
+   #070d27 url('../runtime/pic/game_center_branding08_endless_war_dawn_420.webp') center/cover no-repeat;
+ border-color:#ffba52a8;
+ box-shadow:0 0 0 2px #130e1b,0 5px 17px #0306129c,0 0 26px #f6711e35;
+}

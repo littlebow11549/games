@@ -1,6 +1,7 @@
 # The game loads the shipped WebP tiles. Keep scene paint masters in the Git archive.
 # GitHub Pages limit is 1 GB: masters, archives and artbook PDFs stay in Git but are not published.
 exclude:
+  - assets/source/pic/icons
   - 02_brave_guy/assets/source/pic/scene
   - 02_brave_guy/assets/source/pic/cinematics
   - 03_endless_war/assets/source

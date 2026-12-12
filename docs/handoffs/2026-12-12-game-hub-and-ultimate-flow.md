@@ -128,3 +128,10 @@ dd15929ef232d9ccaeb5f348898bbc37be7e8f30035ee57021009f66d788b641  03_endless_war
 ### c4 反彈歸屬複驗
 
 c3 提交後另跑五回合全奪先手卻記了一次反彈，查明是敵方反彈也進入我方計數。js/kaiju/duel-art.js 改從該場 m.log 篩選 type 為 reflect 且 by 為 p 的事件，移除 stage.js 的雙邊加總。沒有改玩法、控制和畫面構圖。tools/tests/duel-art.test.mjs 新增雙方反彈及護盾優先的回歸測試。192 項測試通過，未變的介面已跑過 17 畫面。c3 的畫面驗收沿用，結算數字請以 c4 為準。提交時待 Pages 更新。
+
+## 收藏卡三語圖示晨光版
+
+- 使用者指定優先做好圖示，保留 Logo 和文字、補足底部。開啟 [晨光版](https://littlebow11549.github.io/games/?ewIcon=1#games) 與 [原版](https://littlebow11549.github.io/games/#games) 比較。依預覽守則先保留開關，核准後再移除 ewIcon 判斷。提交時尚待 Pages 建置。
+- 圖像生成方向為方形無字、深藍天空中央留白、左右赤金飛羽、青銅紋樣和藍綠高架軌道向底部日出收束。遊戲中心原本只有橫幅分類，方形收藏圖依規範歸入 assets/source/pic/icons/game_center_branding08_endless_war_dawn.png，1254 × 1254 母檔留 Git。assets/runtime/pic/game_center_branding08_endless_war_dawn_420.webp 供最大 140 CSS px 三倍顯示，縮圖後無損編碼並逐像素核對。雜湊及大小見 assets/records/game_center_asset-inventory.json。
+- index.html 更新快取版本，assets/js/hub.js 只在指定卡片加類別，assets/css/hub.css 將三語 ui_logo_title 原圖置於背景上方，垂直定位 28%。未更動其他遊戲、橫幅、遊戲內選單、片尾與出擊。載入、音樂及招式語系另批。
+- Chromium 本機測 320、390、1280 px，三語共九組，圖示分別為 96、112、140 px 正方形，標題與圖檔隨語言同步，底圖可解碼，移除參數即回原版。未用實機。遊戲與語系測試 191/192，既有遊戲版號 20261212c5ed 不符測試格式，留給下次遊戲換版處理。

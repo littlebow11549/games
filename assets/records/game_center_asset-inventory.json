@@ -23,5 +23,21 @@
     ],
     "sha256": "6d3965eb842ec80753cdf9faadac1151b6f78dbd0e9a24eea76c7c66e400f9d6",
     "bytes": 1679301
+  },
+  {
+    "path": "assets/source/pic/icons/game_center_branding08_endless_war_dawn.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "e4ff0fbf3b2c656042cc53ff4b19a48635672dd29225e670d320fa1bd308a76b",
+    "bytes": 2112559
+  },
+  {
+    "path": "assets/runtime/pic/game_center_branding08_endless_war_dawn_420.webp",
+    "status": "預覽載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "fcf4b329bed2a6244adb3e86cb5dcc2f4f9bc261e2ce85fa261b1cee2771cbb0",
+    "bytes": 218114
   }
 ]

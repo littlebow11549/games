@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》收藏卡三語 Icon 晨光底圖先行預覽，預設不變。[規格與驗證](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#收藏卡三語圖示晨光版)
+
 《無盡之戰》〈燈火〉72 秒主線片尾、三語歌詞及首戰四支影片分工。[接入與驗收](handoffs/2026-12-12-endless-war-lantern-ending.md)
 《無盡之戰》20261212c4 巨獸戰回合、招式消耗與破珠評級已接評測，修正敵我反彈歸屬。[操作、規格與驗收](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#20261212c3巨獸決戰介面與破珠評級)
 

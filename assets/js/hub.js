@@ -13,6 +13,7 @@ const COPY = {
 };
 const LANGUAGE_KEY='gamehub_language';
 const FAVORITES_KEY='gamehub_favorites';
+const reviewDawnIcon = new URLSearchParams(location.search).get("ewIcon") === "1";
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'}];
 const grid=document.getElementById('grid');
@@ -72,6 +73,7 @@ function setLogo(image, game, decorative = false) {
 function collectionIcon(game) {
  const image = document.createElement('img');
  image.className = 'game-icon'; image.alt = '';
+ if (reviewDawnIcon && game.id === 'endless-war') image.classList.add('ew-dawn');
  // The Endless War collection badge uses the original illustrated title in each locale.
  image.src = game.id === 'endless-war' ? GAME_LOGOS[game.id][language] : game.icon;
  image.width = 140; image.height = 140; image.loading = 'lazy'; image.decoding = 'async';
