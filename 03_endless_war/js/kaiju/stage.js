@@ -6,6 +6,7 @@ import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
 import { attachKaijuModel } from './model.js';
 import { attachKaijuCity } from './city.js';
+import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 const GLYPH = { up: '↑', down: '↓', left: '←', right: '→' };
@@ -39,6 +40,7 @@ export class KaijuBattle {
     this.city = attachKaijuCity(this.k.slug, this.v.el);
     this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
     this.bifangModel = attachKaijuModel(this.k.slug, this.v.fp, this.reduce, { side: 'player' });
+    if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) this.moveFilms = { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') };
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -47,6 +49,8 @@ export class KaijuBattle {
   }
   teardown() {
     this.interludeAbort?.abort();
+    this.moveFilmAbort?.abort();
+    for (const film of Object.values(this.moveFilms ?? {})) disposeMoveFilm(film);
     if (this.playingHero) this.present.skipCutIn();
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
@@ -57,7 +61,7 @@ export class KaijuBattle {
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
-    if (innerWidth >= innerHeight && !document.hidden && this.ui !== 'interlude') { if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    if (innerWidth >= innerHeight && !document.hidden && this.ui !== 'interlude' && this.ui !== 'move-film') { if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
     this.raf = requestAnimationFrame((n) => this.loop(n));
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
@@ -92,6 +96,10 @@ export class KaijuBattle {
     this.unbind = () => removeEventListener('keydown', onKey, true);
   }
   keyAction(k) {
+    if (this.ui === 'move-film') {
+      if (['Escape', 'Enter', 'Space'].includes(k)) this.moveFilmAbort?.abort();
+      return true;
+    }
     if (this.playingHero) {
       if (['Escape', 'Enter', 'Space', 'KeyJ'].includes(k)) this.present.skipCutIn();
       return true;
@@ -397,10 +405,27 @@ export class KaijuBattle {
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
     // Play the cut-in first where it exists; then the actual strike remains visible in the arena.
     const animatedIntro = (this.evaluating || this.k.slug === 'zhuyan' || this.form) && cutHero(a.cutscene, this.k.slug, this.data.shared.support) && this.playHero;
-    if (animatedIntro) await this.cut(a.cutscene);
+    let played = false;
+    const film = this.moveFilms?.[a.kind];
+    if (film && a.who === 'p' && !m.divine) {
+      this.ui = 'move-film';
+      this.moveFilmAbort = new AbortController();
+      try {
+        played = await playMoveFilm(film, v.el, {
+          signal: this.moveFilmAbort.signal, label: t('story.skip'),
+          muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
+        });
+      } finally {
+        this.moveFilmAbort = null;
+        this.ui = 'attack';
+        this.last = performance.now();
+      }
+    }
+    if (!this.alive) return;
+    if (animatedIntro && !played) await this.cut(a.cutscene);
     this.fx(att, `lunge-${a.who}`, 500);
     if (this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
-    else await this.cut(a.cutscene);
+    else if (!played) await this.cut(a.cutscene);
     if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
     else if ((this.evaluating || this.k.slug === 'zhuyan' || this.form) && (res.blockedByShield || outcome === 'block')) {
       this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');

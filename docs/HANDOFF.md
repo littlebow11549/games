@@ -1,5 +1,6 @@
 # 專案交接入口
 
+《無盡之戰》K-01／K-06 巨靈畢方以獨立招式影片接入，保留原音效。[來源、接點與測試](handoffs/2026-12-12-endless-war-bifang-films.md)
 《無盡之戰》20261212c7 巨獸戰支援雙主體橫幅、命中碎珠節流及已有正式美術的原型清理。[盤點與驗證](handoffs/2026-12-12-endless-war-art-audit.md)
 
 《無盡之戰》20261212c6 開場載入與評測地圖音樂修復。[接入與驗證](handoffs/2026-12-12-game-hub-and-ultimate-flow.md#開場載入與評測音樂)

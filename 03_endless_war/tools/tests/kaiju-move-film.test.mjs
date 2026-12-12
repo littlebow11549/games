@@ -1,0 +1,45 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareMoveFilm, playMoveFilm, disposeMoveFilm} from '../../js/kaiju/move-film.js';
+class Element extends EventTarget {
+  constructor(tag){super();this.tag=tag;this.dataset={};this.style={};this.children=[];this.paused=true;this.currentTime=0;this.isConnected=true;}
+  setAttribute(){}
+  append(...x){this.children.push(...x); for(const e of x)e.parent=this;}
+  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);}
+  focus(){}
+  pause(){this.paused=true;}
+  play(){this.paused=false;this.dispatchEvent(new Event('playing'));return Promise.resolve();}
+  removeAttribute(key){delete this[key];}
+  load(){}
+}
+const win=new EventTarget();
+globalThis.addEventListener=win.addEventListener.bind(win);
+globalThis.removeEventListener=win.removeEventListener.bind(win);
+globalThis.document=Object.assign(new EventTarget(),{createElement:tag=>new Element(tag),hidden:false,activeElement:new Element('button')});
+globalThis.innerWidth=844; globalThis.innerHeight=390; globalThis.EW={VERSION:'test'};
+test('K-01 uses actor file, preserves clip audio and clears on end',async()=>{
+ const v=prepareMoveFilm(), root=new Element('main');
+ assert.match(v.src,/bifang-big.mp4\?v=test$/);
+ const done=playMoveFilm(v,root,{label:'跳過',muted:false,volume:.64});
+ assert.equal(v.volume,.64);assert.equal(v.muted,false);assert.equal(v.paused,false);
+ assert.equal(root.children[0].dataset.moveFilm,'k01');
+ v.dispatchEvent(new Event('ended'));
+ assert.equal(await done,true);assert.equal(root.children.length,0);
+ disposeMoveFilm(v);assert.equal(v.src,undefined);
+});
+test('K-01 respects mute, orientation and skip',async()=>{
+ const v=prepareMoveFilm(), root=new Element('main'), ac=new AbortController();
+ const done=playMoveFilm(v,root,{label:'跳過',muted:true,volume:.7,signal:ac.signal});
+ assert.equal(v.muted,true);
+ innerWidth=380;win.dispatchEvent(new Event('resize'));assert.equal(v.paused,true);
+ innerWidth=844;win.dispatchEvent(new Event('resize'));assert.equal(v.paused,false);
+ ac.abort();assert.equal(await done,true);assert.equal(root.children.length,0);
+});
+test('missing or blocked asset returns to existing presentation',async()=>{
+ const v=prepareMoveFilm(), root=new Element('main');
+ v.play=()=>Promise.reject(new DOMException('blocked','NotAllowedError'));
+ assert.equal(await playMoveFilm(v,root,{label:'跳過',volume:1}),false);
+ assert.equal(root.children.length,0);
+ v.error=new Error('missing');
+ assert.equal(await playMoveFilm(v,root,{label:'跳過',volume:1}),false);
+});
