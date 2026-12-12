@@ -24,10 +24,10 @@ function shapeGeometry(s) {
 }
 
 export class Fx {
-  constructor(scene, layer, camera, reviewEnemyArt = false, reviewGroundArt = false) {
+  constructor(scene, layer, camera, reviewEnemyArt = false) {
     this.scene = scene; this.layer = layer; this.camera = camera;
-    this.items = []; this.tels = []; this.art = null;
-    this.groundArt = reviewGroundArt ? new GroundArt(scene, () => this.reduce()) : null;
+    this.items = []; this.tels = []; this.heals = new Set(); this.art = null;
+    this.groundArt = new GroundArt(scene, () => this.reduce());
     this.enemyArt = reviewEnemyArt ? new EnemyArt(scene, () => this.reduce()) : null;
     // 減少動態：預警不脈動，只保留接近發動時的不透明度爬升。由 game 指定；未指定時看系統偏好與 ?reduce=1。
     this.reduce = () => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (typeof location !== 'undefined' && /[?&]reduce=1\b/.test(location.search));
@@ -104,6 +104,114 @@ export class Fx {
     this.items.push({ m, age: 0, life, kind: 'line' });
   }
 
+  /** 白芷的玉光療癒：原畫地印是底層，舞動花瓣與向上生長的光絲不依賴貼圖載入。 */
+  healMagic(pos, radius, life, variant = 'mend') {
+    while (this.heals.size >= 6) this._removeHeal(this.heals.values().next().value);
+    const group = new THREE.Group();
+    group.userData.fx = 'healing-magic';
+    group.userData.variant = variant;
+    group.position.set(pos.x, 0, pos.z);
+    const ground = this.groundArt.show('heal', pos, radius, life, {fade: variant === 'zone' ? .34 : .48});
+    const spread = variant === 'storm' ? radius * .82 : radius * .87;
+    const still = this.reduce();
+    const petal = new THREE.Shape();
+    petal.moveTo(0, -.18);
+    petal.quadraticCurveTo(-.13, -.02, 0, .18);
+    petal.quadraticCurveTo(.13, .02, 0, -.18);
+    const leaf = new THREE.ShapeGeometry(petal, 5);
+    const small = new THREE.OctahedronGeometry(.07);
+    const material = (color, opacity) => new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity, toneMapped: false, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const count = still ? 9 : variant === 'storm' ? 34 : 22;
+    const flora = new THREE.InstancedMesh(leaf, material(0x62ffd5, 1), count);
+    const glints = new THREE.InstancedMesh(small, material(0xffeda8, .9), still ? 5 : 13);
+    flora.frustumCulled = glints.frustumCulled = false;
+    flora.renderOrder = glints.renderOrder = 1;
+    group.add(flora, glints);
+    // Three traveling curved shafts read as rising restorative energy, not a hostile ground telegraph.
+    const shafts = [];
+    for (let j = 0; j < 3; j++) {
+      const a = j * Math.PI * 2 / 3;
+      const p = [];
+      for (let k = 0; k <= 9; k++) {
+        const t = k / 9, theta = a + 1.15 * t, r = (.81 - .45 * t) * radius;
+        p.push(new THREE.Vector3(r * Math.cos(theta), .04 + (variant === 'storm' ? 3.8 : 2.5) * t ** 1.8, r * Math.sin(theta)));
+      }
+      const curve = new THREE.CatmullRomCurve3(p);
+      const g = new THREE.TubeGeometry(curve, 24, .048, 5, false);
+      const vertices = g.attributes.position, v = new THREE.Vector3();
+      for (let k = 0; k <= 24; k++) {
+        const t = k / 24, c = curve.getPointAt(t);
+        const taper = .095 + .905 * Math.sin(Math.PI * t) ** .9;
+        for (let j = 0; j <= 5; j++) {
+          const i = k * 6 + j;
+          v.fromBufferAttribute(vertices, i).sub(c).multiplyScalar(taper).add(c);
+          vertices.setXYZ(i, v.x, v.y, v.z);
+        }
+      }
+      const m = new THREE.Mesh(g, material(j % 2 ? 0xffeeaf : 0x58ffca, .55));
+      m.renderOrder = 1;
+      shafts.push(m); group.add(m);
+    }
+    // Public gameplay should still read the zone boundary while its WebP textures finish loading.
+    if (variant === 'zone' && !ground) {
+      const footprint = new THREE.Mesh(new THREE.RingGeometry(radius * .94, radius, 56).rotateX(-Math.PI / 2), material(0x53f9bf, .36));
+      footprint.position.y = .046; group.add(footprint);
+    }
+    // Soft luminous lift under the target. Unlike a solid disk, the center and edges stay transparent.
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+      uniforms: { amount: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader: 'varying vec2 vUv; uniform float amount; void main(){float r=length(vUv-.5)*2.; float haze=pow(max(0.,1.-r),1.6); gl_FragColor=vec4(.28,.93,.72,amount*haze);}',
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    }));
+    const glowSize = Math.min(3.4, radius * 1.25);
+    glow.scale.set(glowSize * 2, 1, glowSize * 2);
+    glow.position.y = .041;
+    group.add(glow);
+    this.scene.add(group);
+    const e = { group, glow, ground, flora, glints, shafts, spread, pos, variant, life, age: 0, still, dummy: new THREE.Object3D() };
+    this.heals.add(e); this._placeHeal(e);
+    return { remove: () => this._removeHeal(e) };
+  }
+
+  _placeHeal(e) {
+    const { age, life, variant, still, spread, dummy, flora, glints } = e;
+    const burst = variant !== 'zone';
+    const open = Math.min(1, age / (burst ? .12 : .23) + .18);
+    const fade = Math.min(open, Math.max(0, (life - age) / (burst ? .31 : .42)));
+    e.glow.material.uniforms.amount.value = fade * (variant === 'storm' ? .56 : .31);
+    if (variant === 'mend') e.group.position.set(e.pos.x, 0, e.pos.z);
+    for (const [layer, gold] of [[flora, false], [glints, true]]) {
+      layer.material.opacity = fade * (gold ? .95 : .88);
+      for (let j = 0; j < layer.count; j++) {
+        const phase = ((j * .381966 + (gold ? .21 : 0)) % 1);
+        const t = still ? phase : burst ? Math.min(1, age / life * 1.04 + phase * .32) : (age * (.5 + phase * .27) + phase) % 1;
+        const theta = j * 2.399963 + (still ? 0 : age * .55) + t * .9;
+        const rr = spread * (.32 + .68 * phase) * (burst ? .55 + .55 * t : 1 - .35 * t);
+        dummy.position.set(rr * Math.cos(theta), .16 + t * (variant === 'storm' ? 3.8 : 2.55), rr * Math.sin(theta));
+        dummy.rotation.set(-.38 + .75 * Math.sin(theta), -theta, .4 * Math.sin(j + (still ? 0 : age * 3)));
+        dummy.scale.setScalar((gold ? 1.25 : .86) * (.26 + .74 * Math.sin(Math.PI * t)) * (.78 + phase * .65));
+        dummy.updateMatrix(); layer.setMatrixAt(j, dummy.matrix);
+      }
+      layer.instanceMatrix.needsUpdate = true;
+    }
+    for (const [i, s] of e.shafts.entries()) {
+      s.rotation.y = still ? 0 : age * (burst ? .95 : .48);
+      s.material.opacity = fade * (.43 + .1 * i) * (burst ? Math.max(0, 1 - age * .6) : 1);
+    }
+  }
+
+  _removeHeal(e) {
+    if (!this.heals.delete(e)) return;
+    e.ground?.remove();
+    this.scene.remove(e.group);
+    for (const m of e.group.children) {
+      m.geometry.dispose(); m.material.dispose(); m.dispose?.();
+    }
+  }
+
   /** 傷害數字：投影到螢幕座標的 DOM。 */
   number(x, y, z, text, cls = '') {
     if (!this.layer || this.layer.childElementCount > 24) return;
@@ -126,6 +234,7 @@ export class Fx {
     if (gained) this.number(activeHero.x, 2.4, activeHero.z, String(gained), 'dmg-heal');
     this.groundArt?.update(dt);
     this.enemyArt?.update(dt);
+    for (const e of this.heals) { e.age += dt; if (e.age >= e.life) this._removeHeal(e); else this._placeHeal(e); }
     for (const t of this.tels) { t.age += dt; this._place(t); if (t.age > t.dur + 0.6) t.dead = true; }
     this.tels = this.tels.filter((t) => {
       if (!t.dead) return true;
@@ -146,6 +255,7 @@ export class Fx {
       this.numberArt.healing = null;
       this.layer?.querySelectorAll('.dmg').forEach(el => el.remove());
     }
+    for (const e of this.heals) this._removeHeal(e);
     this.groundArt?.clear();
     this.enemyArt?.clear();
     for (const t of this.tels) t.dead = true;

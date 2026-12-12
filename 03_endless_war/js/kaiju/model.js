@@ -3,6 +3,7 @@ import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 
 const ART = {
   zhuyan: { file: 'beast01.glb', yaw: -0.44 },
+  bifang: { file: 'model08.glb', yaw: 0.58 },
 };
 
 function disposeTree(root) {
@@ -26,7 +27,8 @@ function disposeTree(root) {
 // Render in the existing CSS fighter slot: lunge, hit, clash and guard still
 // come from its existing classes. No model bounds participate in fight rules.
 export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
-  const art = Object.hasOwn(ART, slug) ? ART[slug] : null;
+  const key = deps.side === 'player' ? (slug === 'zhuyan' ? 'bifang' : '') : slug;
+  const art = Object.hasOwn(ART, key) ? ART[key] : null;
   if (!art || !slot) return null;
   const makeRenderer = deps.makeRenderer ?? (() => new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }));
   const load = deps.load ?? (url => new GLTFLoader().loadAsync(url));
@@ -38,6 +40,7 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     if (disposed) return;
     disposed = true;
     slot.classList.remove('has-model');
+    delete slot.dataset.modelClip;
     canvas?.removeEventListener('webglcontextlost', dispose);
     canvas?.remove();
     if (gltf) {
@@ -68,9 +71,10 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
       }
       if (!resized && !mixer && slot.classList.contains('has-model')) return;
       if (mixer) {
-        const state = defeated ? 'fall' : slot.classList.contains('hit') ? 'hurt' : slot.classList.contains('lunge-c') ? 'slash' : 'idle';
+        const state = defeated ? 'fall' : slot.classList.contains('hit') ? 'hurt' : (slot.classList.contains('lunge-c') || slot.classList.contains('lunge-p')) ? 'slash' : 'idle';
         const action = actions.get(state) ?? actions.get('idle');
         if (action && action !== activeAction) {
+          slot.dataset.modelClip = action.getClip().name;
           activeAction?.fadeOut(.12);
           action.reset().setEffectiveWeight(1).fadeIn(.12).play();
           activeAction = action;
@@ -128,8 +132,9 @@ export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
     const midY = (Math.min(...ndc.map(p => p.y)) + Math.max(...ndc.map(p => p.y))) / 2;
     const offset = new THREE.Vector3(midX, midY, 0).applyQuaternion(camera.quaternion);
     camera.position.add(offset);
-    framing.width = 2.12 * Math.max(...ndc.map(p => Math.abs(p.x - midX)));
-    framing.height = 2.12 * Math.max(...ndc.map(p => Math.abs(p.y - midY)));
+    const safety = deps.side === 'player' ? 2.28 : 2.12;
+    framing.width = safety * Math.max(...ndc.map(p => Math.abs(p.x - midX)));
+    framing.height = safety * Math.max(...ndc.map(p => Math.abs(p.y - midY)));
     if (!reduce && loaded.animations?.length) {
       mixer = new THREE.AnimationMixer(gltf.scene);
       for (const clip of loaded.animations) {

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
+import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 
 const loader = new GLTFLoader();
 const home = new URL('../../assets/runtime/models/', import.meta.url);
@@ -65,17 +66,33 @@ export function removeRoom(stage) {
   stage.roomArtMixer?.uncacheRoot(stage.roomArt);
   stage.roomArt.removeFromParent();
 }
-function keepLocomotionInPlace(clip) {
+function keepLocomotionInPlace(clip, model) {
   const a = clip.clone();
+  let hips = null;
+  model.traverse(o => { if (o.isBone && /hips$/i.test(o.name)) hips = o; });
   for (const t of a.tracks) {
     if (!/hips\.position$/i.test(t.name) || t.getValueSize() !== 3) continue;
-    for (let i = 3; i < t.values.length; i += 3) {
-      t.values[i] = t.values[0];
-      t.values[i+2] = t.values[2];
-    }
+    const x = hips?.position.x ?? t.values[0], z = hips?.position.z ?? t.values[2];
+    for (let i = 0; i < t.values.length; i += 3) { t.values[i] = x; t.values[i+2] = z; }
   }
   return a;
 }
+const heroCue = (hero, cue) => {
+  const caster = hero.id === 'baizhi';
+  switch(cue?.name) {
+    // Crop out multi-second stock anticipation/recovery; preserve the expressive beat.
+    case 'attack':
+      if (caster) return ['shoot', .54 + .07 * (cue.step % 3), 1.37, .045];
+      return cue.heavy ? ['chop', 1.83, 3.13, .045] : ['chop', 1.91 + .11 * (cue.step % 3), 2.82, .04];
+    case 'skill': return caster ? ['shoot', .39, 1.66, .065]
+      : cue.skill === 'dash_burst' ? ['run', 0, .57, .055] : ['chop', 1.52, 2.97, .05];
+    case 'dodge': return ['football_save', .45, 1.57, .04];
+    case 'hurt': return ['hit_to_body_01', .03, .61, .045];
+    case 'tag': return caster ? ['shoot', .56, 1.52, .055] : ['chop', 1.9, 2.89, .05];
+    case 'ult': return caster ? ['shoot', .41, 1.68, .075] : ['chop', 1.19, 3.33, .07];
+    default: return null;
+  }
+};
 const setPlaceholders = (mesh, show) => mesh.children.forEach(o => {
   if (o === mesh.userData.body || o.userData.originalNose) o.visible = show;
 });
@@ -88,35 +105,63 @@ export function enableHero(hero, data) {
     model.name = 'Stage11Hero_' + hero.id;
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
-    const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a)]));
-    m.userData.artHero = { model, mixer, clips, current:null, mode:null };
+    const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
+    m.userData.artHero = { model, mixer, clips, current:null, mode:null, cue:null,
+      activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
   const a = m.userData.artHero;
   if (a) {
     a.on = !!data;
     a.model.visible = a.on;
     setPlaceholders(m, !a.on);
-    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; }
+    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; }
   }
 }
 export function tickHero(hero, party, dt) {
   const a = hero.mesh.userData.artHero;
   if (!a?.on) return;
-  const mode = party.hurtFlash > 0 ? 'hit_to_body_01' : party.dodge ? 'football_save'
-    : party.cast || party.dash || party.atkLock > 0 ? (hero.id === 'baizhi' ? 'shoot' : 'chop')
-    : Math.hypot(hero.vx, hero.vz) > 0.2 ? 'run' : 'idle';
-  if (mode !== a.mode) {
-    const clip = a.clips.get(mode) ?? a.clips.get('idle');
+  const cue = hero.artCue, newCue = cue !== a.cue;
+  if (newCue) {
+    a.cue = cue;
+    a.activeFor = cue ? Math.max(.12, cue.sec || .28) : 0;
+    if (!cue) a.speed = 0;
+  }
+  const hasCue = a.activeFor > 0 && !!heroCue(hero,cue);
+  const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
+  a.speed += (move - a.speed) * (1 - Math.exp(-18 * dt));
+  const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');
+  const spec = hasCue ? heroCue(hero,cue) : null;
+  if (mode !== a.mode || (hasCue && newCue)) {
+    const raw = spec?.[0] ?? mode, clip = a.clips.get(raw) ?? a.clips.get('idle');
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
-    if (mode === 'idle' || mode === 'run') next.setLoop(THREE.LoopRepeat, Infinity);
-    else { next.setLoop(THREE.LoopOnce, 1); next.clampWhenFinished = true; }
-    next.reset().fadeIn(.10).play();
-    if (a.current && a.current !== next) a.current.fadeOut(.10);
+    const blend = spec?.[3] ?? (mode === 'run' ? .13 : .16);
+    next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
+    if (spec) {
+      const [_, first, last] = spec;
+      const from = Math.min(first, clip.duration * .93), until = Math.min(last,clip.duration);
+      next.setLoop(THREE.LoopOnce, 1);
+      next.clampWhenFinished = true;
+      next.time = from;
+      next.setEffectiveTimeScale(Math.max(.05,until - from)/a.activeFor);
+    } else {
+      next.setLoop(THREE.LoopRepeat, Infinity);
+      next.clampWhenFinished = false;
+    }
+    if (a.current !== next) {
+      if (a.current) { next.fadeIn(blend); a.current.fadeOut(blend); }
+      next.play();
+    } else next.play(); // Same-clip combo attacks still restart at their own contact beat.
     a.current = next; a.mode = mode;
-    hero.mesh.userData.artClip = mode;
+    hero.mesh.userData.artClip = raw;
+    hero.mesh.userData.artMotion = mode;
   }
-  a.mixer.update(dt);
+  if (mode === 'run' && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / 4.5,.66,1.65));
+  // Don't advance past the curated section if the frame crosses its end.
+  a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
+  a.activeFor = Math.max(0,a.activeFor - dt);
+  updateThunderSpear(a.weapon, hero.mesh, mode, dt);
+
 }
 
 export function mountCore(foe, data) {

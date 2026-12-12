@@ -1,4 +1,4 @@
-// 巨獸決戰灰模：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
+// 巨獸決戰：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
 import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
@@ -27,6 +27,7 @@ export class KaijuBattle {
     this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug);
     this.city = attachKaijuCity(this.k.slug, this.v.el);
     this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
+    this.bifangModel = attachKaijuModel(this.k.slug, this.v.fp, this.reduce, { side: 'player' });
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -36,15 +37,15 @@ export class KaijuBattle {
   teardown() {
     if (this.playingHero) this.present.skipCutIn();
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
-    this.city?.dispose(); this.model?.dispose();
-    this.city = this.model = null;
+    this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
+    this.city = this.model = this.bifangModel = null;
     this.v?.el.remove(); this.timers.length = 0; this.tickers.clear();
   }
   stop() { if (!this.alive) return; this.teardown(); this.onExit(); }
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;
-    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
+    if (innerWidth >= innerHeight && !document.hidden) { this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
     this.raf = requestAnimationFrame((n) => this.loop(n));
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
@@ -135,9 +136,21 @@ export class KaijuBattle {
       finally { this.playingHero = false; }
       return;
     }
+    if (this.k.slug === 'zhuyan') {
+      const supportId = Object.keys(this.data.shared.support).find(key => id === 'kcut_support_' + this.data.shared.support[key].id);
+      const player = supportId || !id || id.includes('_bifang_');
+      const kind = supportId === 'heal' ? 'heal' : supportId ? 'shield' : !id || id.includes('reflect') ? 'reflect' : id.endsWith('_big') ? 'big' : 'small';
+      this.liveImpact(player ? 'p' : 'c', kind);
+      await this.wait(420);
+      return;
+    }
     const v = this.v; v.showCard(this.cutLabel(id));
     await new Promise((res) => { let done = false; const fin = () => { if (done) return; done = true; res(); }; this.timers.push({ at: this.clock + 1000, res: fin }); v.skip.addEventListener('click', fin); });
     v.hideCard();
+  }
+  liveImpact(who, kind) {
+    const remove = this.v.impact(who, kind, this.reduce);
+    this.timers.push({ at: this.clock + 700, res: remove });
   }
   fx(el, cls, ms = 220) { el.classList.add(cls); this.timers.push({ at: this.clock + ms, res: () => el.classList.remove(cls) }); }
 
@@ -247,10 +260,16 @@ export class KaijuBattle {
     } else { outcome = cpuDefend(m); }
     const res = resolveAttack(m, outcome); this.refresh();
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
+    // Play the cut-in first where it exists; then the actual strike remains visible in the arena.
+    const animatedIntro = this.k.slug === 'zhuyan' && cutHero(a.cutscene, this.k.slug, this.data.shared.support) && this.playHero;
+    if (animatedIntro) await this.cut(a.cutscene);
     this.fx(att, `lunge-${a.who}`, 500);
-    await this.cut(a.cutscene);
+    if (this.k.slug === 'zhuyan') this.liveImpact(a.who, a.kind);
+    else await this.cut(a.cutscene);
     if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
-    else this.fx(def, 'hit', 300);
+    else if (this.k.slug === 'zhuyan' && (res.blockedByShield || outcome === 'block')) {
+      this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');
+    } else this.fx(def, 'hit', 300);
     v.say(res.blockedByShield ? '' : outcome === 'block' ? t('dev.kaiju.block') : a.combo ? t('dev.kaiju.combo') : '', res.reflected ? `-${res.reflected}` : `-${res.damage}`);
     await this.wait(800); v.say('');
   }
@@ -266,6 +285,7 @@ export class KaijuBattle {
   async endScreen() {
     const { v, m } = this; this.ui = 'end'; v.end.classList.add('on');
     if (m.over === 'win') this.model?.setDefeated();
+    else this.bifangModel?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;
     v.end.querySelector('[data-a=exit]').focus({ preventScroll: true });
     v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });

@@ -35,7 +35,7 @@ export class GroundArt {
     return this.loading;
   }
 
-  show(kind, center, radius, life) {
+  show(kind, center, radius, life, opts = {}) {
     const tx = this.textures.get(kind);
     if (!tx || this.active.size >= 64) return null;
     const layer = (map, color, opacity, order) => {
@@ -55,7 +55,7 @@ export class GroundArt {
     const span = 2 * radius * 1024 / 920;
     group.scale.set(span, 1, span);
     this.scene.add(group);
-    const effect = {kind, group, paint, light, life, age:0};
+    const effect = {kind, group, paint, light, life, age:0, fade:opts.fade ?? 0};
     this.active.add(effect);
     return { remove: () => this.remove(effect) };
   }
@@ -65,7 +65,8 @@ export class GroundArt {
       effect.age += dt;
       if (effect.age >= effect.life) { this.remove(effect); continue; }
       const p = effect.age / effect.life;
-      const fade = effect.kind === 'quake' ? Math.min(1, (1-p)*3) : 1;
+      const fade = effect.fade > 0 ? Math.min(1, (effect.life-effect.age)/effect.fade)
+        : effect.kind === 'quake' ? Math.min(1, (1-p)*3) : 1;
       effect.paint.material.opacity = fade;
       effect.light.material.opacity = fade * (this.reduce() ? 0.12 : 0.08 + 0.18*p);
     }

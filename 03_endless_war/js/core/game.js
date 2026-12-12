@@ -37,7 +37,7 @@ export class Game {
     this.sun.position.set(-8, 16, 6); this.sun.castShadow = true; this.sun.shadow.mapSize.set(1024, 1024);
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
-    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, flags.groundArt); this.fx.reduce = () => this.reduceMotion;
+    this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt); this.fx.reduce = () => this.reduceMotion;
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);

@@ -33,7 +33,7 @@ export class Party {
 
   reset(x = 0, z = 0) {
     this.targetLock?.reset();
-    for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.mesh.visible = false; }
+    for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.artCue = null; h.artSpeed = 0; h.artFacing = null; h.mesh.visible = false; }
     this.idx = 0; this.active.mesh.visible = true;
     Object.assign(this, { atkLock: 0, dodge: null, dodgeCd: 0, dodgeWin: 0, iframe: 0, switchCd: 0, cast: null, dash: null, tagT: 0, hurtFlash: 0, castLock: 0, skillHits: 0, pdUsed: false, bonusT: 0 }); this.lastSwitch = null; this.bf.reset();
     for (const z of this.zones) z.mesh.remove(); this.zones = [];
@@ -46,6 +46,7 @@ export class Party {
   // ---------- 每幀 ----------
   update(dt, input) {
     const g = this.g, h = this.active, C = this.common;
+    const startX = h.x, startZ = h.z;
     for (const k in h.cds) h.cds[k] -= dt;
     this.atkLock -= dt; this.dodgeCd -= dt; this.iframe -= dt; this.switchCd -= dt; this.dodgeWin -= dt; this.hurtFlash -= dt; this.castLock -= dt;
     h.comboT -= dt; this.bf.update(dt);
@@ -92,7 +93,8 @@ export class Party {
       else if (input.pressed('skill')) this.trySkill();
       else if ((input.held('attack') || input.pressed('attack')) && this.atkLock <= 0 && !this.dodge) this.attack();
     }
-    this.syncMesh();
+    this.active.artSpeed = this.active === h && dt > 0 ? Math.hypot(h.x - startX, h.z - startZ) / dt : 0;
+    this.syncMesh(dt);
     tickHero(this.active, this, dt);
   }
 
@@ -109,10 +111,16 @@ export class Party {
     if (g.canWalk(h.x, h.z + dz, h.radius * 0.8, h)) h.z += dz;
   }
 
-  syncMesh() {
+  syncMesh(dt = 0) {
     const h = this.active, m = h.mesh;
     m.position.set(h.x, 0, h.z);
-    m.rotation.y = Math.atan2(h.face.x, h.face.z);
+    const targetYaw = Math.atan2(h.face.x, h.face.z);
+    if (h.artFacing == null || !m.userData.artHero?.on || !dt) h.artFacing = targetYaw;
+    else {
+      const delta = Math.atan2(Math.sin(targetYaw - h.artFacing), Math.cos(targetYaw - h.artFacing));
+      h.artFacing += delta * (1 - Math.exp(-24 * dt));
+    }
+    m.rotation.y = h.artFacing;
     const flash = this.hurtFlash > 0 || (this.iframe > 0 && Math.floor(this.g.time * 20) % 2 === 0);
     m.userData.body.material.emissive.setHex(this.hurtFlash > 0 ? 0xffffff : 0x000000);
     m.userData.body.material.opacity = flash && this.hurtFlash <= 0 ? 0.55 : 1;
@@ -160,6 +168,7 @@ export class Party {
   applyHurt(dmg, o) {
     const g = this.g, h = this.active;
     h.hp -= dmg; this.hurtFlash = 0.1;
+    if (o) h.artCue = { name: 'hurt', sec: .24 };
     if (o) { this.iframe = Math.max(this.iframe, this.common.hurtIframe); g.addMeter(g.data.resonance.meter.gain.hurt); g.lastHit = o.name ? t('death.moveOf', { who: o.from?.name ?? t('death.enemy'), move: o.name }) : (o.from?.name ?? t('death.enemy')); g.shake(0.35); }
     else g.lastHit = t('death.dot');
     g.fx.number(h.x, 2.2, h.z, String(Math.round(dmg)), 'dmg-hurt');
@@ -187,6 +196,7 @@ export class Party {
     if (t) h.face = normalize(t.x - h.x, t.z - h.z);
     this.atkLock = hit.t; h.comboT = A.comboReset + hit.t; this.skillHits = 0;
     const last = h.combo % A.hits.length === A.hits.length - 1;
+    h.artCue = { name: 'attack', sec: hit.t, heavy: !!hit.heavy, step: h.combo % A.hits.length };
     const o = { knock: hit.knock, stop: hit.stop, stun: hit.stun, heavy: hit.heavy, impactFrame: hit.impactFrame, onomatopoeia: hit.onomatopoeia, lastHit: last, attackId: A.id };
     this.bf.feather('atk');
     if (hit.heavy) g.audio?.play('sfx_hero_atk_heavy'); else g.audio?.playRef(A.id);
@@ -212,6 +222,7 @@ export class Party {
     const dir = ml > 0.1 ? normalize(mv.x, mv.z) : h.face;
     const bm = this.bf.dodgeStart(h, d);
     const dist = d.dist * this.mods().dodgeMul * bm.distMul;
+    h.artCue = { name: 'dodge', sec: d.time };
     this.dodge = { t: d.time, dir, speed: dist / d.time }; this.bf.dodgeDir = dir;
     this.iframe = Math.max(this.iframe, d.iframe + bm.iframeAdd); this.dodgeCd = d.cd * bm.cdMul; this.pdUsed = false; this.atkLock = 0;
     this.g.audio?.play('sfx_hero_dodge', { pitch: this.idx * 2 - 2 });
@@ -235,6 +246,7 @@ export class Party {
 
   runSkill(s, h, extra) {
     const g = this.g, p = s.params, o = { skill: true, skillId: s.id, ...extra };
+    h.artCue = { name: extra.tagIn ? 'tag' : 'skill', sec: p.time ?? .40, skill: s.kind };
     g.audio?.playRef(s.id);
     const circle = (r, dmg, extraO = {}, groundKind) => {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
@@ -257,7 +269,7 @@ export class Party {
       case 'heal_zone': {
         const pos = { x: h.x, z: h.z };
         const zr = p.r + (g.bless.has('bless06_d') ? 0.6 : 0);
-        const mesh = g.fx.groundArt?.show('heal', pos, zr, p.sec) ?? g.fx.telegraph({ shape: 'circle', r: zr }, () => pos, () => ({ x: 0, z: 1 }), p.sec, 0x7fc8ff);
+        const mesh = g.fx.healMagic(pos, zr, p.sec, 'zone');
         this.zones.push({ x: h.x, z: h.z, r: zr, t: p.sec, p, mesh, acc: 0, mesh2: null });
         break;
       }
@@ -270,7 +282,7 @@ export class Party {
       }
       case 'landing_aoe': circle(p.r, p.dmg, { knock: p.knock, tagIn: true }); break;
       case 'strike_nearest': { const t = this.nearest(h, p.range); if (t) { g.fx.bolt({ x: t.x, z: t.z - 4 }, t, 0xffffff); this.dealDamage(t, p.dmg, { ...o, stun: p.stun, tagIn: true }); } break; }
-      case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; g.fx.ring(h.x, h.z, 1.8); break;
+      case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; g.fx.healMagic(h, 1.8, .82, 'mend'); break;
       default:
     }
   }
@@ -319,6 +331,7 @@ export class Party {
     g.meter -= cost; this.skillHits = 0; this.bf.feather('ult');
     if (!bond) g.overdrive.gain(h.id, g.data.resonance.overdrive.gain.ultCast);
     const sec = bond ? 0.8 : u.params.castSec;
+    h.artCue = { name: 'ult', sec };
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     const move = bond ?? u;
@@ -340,7 +353,7 @@ export class Party {
       for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
       for (const o of this.heroes) this.heal(o, o.maxHp * p.healPct);
-      h.dot = null; g.overdrive.purify(p.overdriveMinus); g.fx.ring(h.x, h.z, 6, h.color, 0.5);
+      h.dot = null; g.overdrive.purify(p.overdriveMinus); g.fx.healMagic(h, 6, 1.28, 'storm');
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= 10);
       for (let i = 0; i < p.orbs && pool.length; i++) { const t = pool[i % pool.length]; if (!t.dead) this.dealDamage(t, p.orbDmg, { skill: true, ult: true }); }
     }
@@ -368,6 +381,7 @@ export class Party {
     const g = this.g, from = this.active, to = this.heroes[i];
     from.mesh.visible = false;
     to.x = from.x; to.z = from.z; to.face = from.face; to.vx = to.vz = 0;
+    from.artCue = null; to.artCue = null; to.artSpeed = 0; to.artFacing = null;
     this.idx = i; to.mesh.visible = true;
     this.switchCd = this.common.switchCd * (1 - g.bless.cdr('switch')); this.tagT = this.common.tagIn.iframe;
     this.iframe = Math.max(this.iframe, this.common.tagIn.iframe);

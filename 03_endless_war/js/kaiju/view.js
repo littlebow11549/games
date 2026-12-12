@@ -1,4 +1,4 @@
-// 巨獸決戰灰模畫面：橫式側視、色塊角色、HUD。只負責 DOM 與樣式，不含規則。字串走 i18n（dev.kaiju.*）。
+// 巨獸決戰畫面：橫式側視、城市層、巨獸和 HUD。只負責 DOM 與樣式，不含規則。字串走 i18n（dev.kaiju.*）。
 import { t } from '../core/i18n.js';
 
 const CSS = `
@@ -29,6 +29,7 @@ const CSS = `
 #kj.city-webgl .city-layers,#kj.city-webgl .city-fore,#kj.city-webgl .bgimg,
 #kj.city-ready .bgimg{visibility:hidden}
 #kj .fighter .kaiju-model{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#kj .bifang.has-model{left:1.5%;bottom:19%;width:36%;height:64%;box-shadow:none}
 #kj .fighter.has-model{background:none;border-radius:0}
 #kj .fighter.has-model:before,#kj .fighter.has-model:after,#kj .fighter.has-model .gm{display:none}
 #kj .fighter.has-model.guard .kaiju-model{filter:drop-shadow(0 0 4px #7ad) drop-shadow(0 0 7px #7ad)}
@@ -36,6 +37,21 @@ const CSS = `
 #kj .fighter.idle{animation:kjbob 1.2s ease-in-out infinite}
 #kj .fighter.hit{filter:brightness(2.2)}
 #kj .fighter.lunge-p{transform:translateX(30vw)}#kj .fighter.lunge-c{transform:translateX(-30vw)}
+
+#kj .fighter.lunge-p,#kj .fighter.lunge-c{animation:none}
+#kj .k-impact{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#kj .k-impact>i{position:absolute;left:var(--ix);top:var(--iy);display:block;opacity:0}
+#kj .k-impact .k-slice{width:min(var(--spread),43vw);height:clamp(24px,8vh,68px);transform-origin:50% 50%;background:linear-gradient(95deg,transparent 4%,var(--edge) 30%,var(--flare) 61%,#fff5 76%,transparent 92%);clip-path:polygon(0 73%,23% 48%,4% 50%,49% 29%,36% 33%,88% 9%,72% 25%,100% 8%,86% 47%,64% 65%,79% 62%,39% 90%);animation:kjSlice .48s cubic-bezier(.13,.55,.35,1) both}
+#kj .k-impact .k-wave{width:clamp(78px,26vw,385px);aspect-ratio:2.9;border:2px solid var(--edge);border-radius:50%;box-shadow:0 0 17px var(--edge),inset 0 0 18px var(--edge);animation:kjWave .64s ease-out both}
+#kj .k-impact .k-dust{width:clamp(95px,24vw,350px);aspect-ratio:2.6;border-radius:50%;background:radial-gradient(ellipse,var(--dust),transparent 65%);animation:kjDust .68s ease-out both}
+#kj .k-impact .k-spark{width:clamp(4px,1vw,14px);height:3px;border-radius:50%;background:var(--flare);box-shadow:0 0 6px var(--edge);animation:kjSpark .52s ease-out both}
+@keyframes kjSlice{0%{opacity:0;transform:translate(-75%,-40%) rotate(var(--tilt)) scale(.32)}29%{opacity:.92}100%{opacity:0;transform:translate(-44%,-61%) rotate(var(--tilt)) scale(1.08)}}
+@keyframes kjWave{0%{opacity:0;transform:translate(-50%,-50%) scale(.28)}20%{opacity:.7}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes kjDust{0%{opacity:0;transform:translate(-50%,-24%) scale(.4)}30%{opacity:.55}100%{opacity:0;transform:translate(-50%,-65%) scale(1.3)}}
+@keyframes kjSpark{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle))}20%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--angle))}}
+#kj .k-impact.still>i{animation:none;opacity:.42;transform:translate(-50%,-50%) rotate(var(--tilt))}
+#kj .k-impact.still .k-slice,#kj .k-impact.still .k-spark{display:none}
+
 #kj .fighter.guard:after{box-shadow:0 0 0 3px #7ad}
 @keyframes kjbob{50%{transform:translateY(-1.2%)}}
 #kj .hud{z-index:3;position:absolute;left:0;right:0;top:0;padding:4px calc(env(safe-area-inset-right,0px) + 10px) 0 calc(env(safe-area-inset-left,0px) + 10px);display:flex;gap:10px;align-items:flex-start;pointer-events:none}
@@ -98,6 +114,9 @@ const CSS = `
 #kj .rush u{position:absolute;top:44%;height:22%;width:42%;border-radius:40px;animation:kjl .3s ease-in both}
 #kj .rush .rl{left:0;background:linear-gradient(90deg,#0000,#E88826);--dx:60%}
 #kj .rush .rr{right:0;background:linear-gradient(270deg,#0000,#9a4a30);--dx:-60%}
+#kj[data-kaiju="zhuyan"] .rush u{top:47%;height:10%;width:36%;border-radius:0;clip-path:polygon(0 46%,72% 8%,100% 50%,70% 92%);mix-blend-mode:screen}
+#kj[data-kaiju="zhuyan"] .rush .rl{background:linear-gradient(90deg,transparent,#fc9e4330,#ffd27a98)}
+#kj[data-kaiju="zhuyan"] .rush .rr{background:linear-gradient(270deg,transparent,#d77d4930,#efba7d90);clip-path:polygon(100% 46%,28% 8%,0 50%,30% 92%)}
 #kj.rm .rush u{animation:none}
 @keyframes kjl{0%{transform:translateX(calc(var(--dx)*-1.6));opacity:0}100%{transform:none;opacity:1}}
 #kj .rush span{position:relative;font-size:34px;font-weight:900;letter-spacing:4px;text-shadow:0 0 12px #fc0,0 2px 6px #000;color:#ffe08a}
@@ -147,6 +166,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
   <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"></div>`;
   el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
+  el.dataset.kaiju = slug;
   root.appendChild(el);
   const q = (s) => el.querySelector(s);
   // Port the authored 2.5D environment planes, not the prototype controls or actor sprites.
@@ -184,6 +204,27 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   }
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); q('.hint').textContent = t(v.touch ? 'dev.kaiju.hint_touch' : 'dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
+  // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.
+  v.impact = (who, kind, reduce) => {
+    const effect = document.createElement('div'); effect.className = 'k-impact' + (reduce ? ' still' : '');
+    effect.dataset.impact = kind; effect.setAttribute('aria-hidden', 'true');
+    const player = who === 'p', shield = ['block', 'reflect', 'heal', 'shield'].includes(kind);
+    const x = shield ? (player ? 23 : 77) : kind === 'big' ? 52 : player ? 66 : 34;
+    const y = shield ? 52 : 58;
+    const colors = shield ? ['#69ddec','#f1ffff','#77f4f040'] : player ? ['#ff752e','#fff1aa','#ff95375e'] : ['#c39861','#ffe8bc','#a2764e73'];
+    Object.entries({'--ix':x+'%','--iy':y+'%','--edge':colors[0],'--flare':colors[1],'--dust':colors[2],
+      '--tilt':(player ? -18 : 18)+'deg','--spread':kind==='big'?'400px':'260px'}).forEach(([k,val])=>effect.style.setProperty(k,val));
+    function add(cls){ const n=document.createElement('i'); n.className=cls; effect.append(n); return n; }
+    add('k-wave');
+    if (!shield) { add('k-slice'); add('k-dust'); }
+    const total = kind==='big' ? 13 : 8;
+    if (!reduce) for (let j=0;j<total;j++){
+      const a = j * 2.399963, d = 28 + 7*j;
+      const n=add('k-spark');n.style.setProperty('--angle',a+'rad');
+      n.style.setProperty('--dx',Math.round(Math.cos(a)*d)+'px');n.style.setProperty('--dy',Math.round(Math.sin(a)*d*.57)+'px');
+    }
+    el.append(effect); return () => effect.remove();
+  };
   v.setSide = (i, name, s) => {
     v.nm[i].textContent = `${name}  ${Math.round(s.hp)}/${s.maxHp}${s.berserk ? '  ' + t('dev.kaiju.berserk') : ''}`;
     v.bar[i].style.width = `${Math.max(0, (s.hp / s.maxHp) * 100)}%`; v.bar[i].classList.toggle('low', s.hp / s.maxHp < 0.3);
