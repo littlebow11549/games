@@ -12,12 +12,19 @@ const CSS = `
 #kj .mid{position:absolute;left:0;right:0;bottom:30%;height:30%;background:repeating-linear-gradient(90deg,#2b2630 0 8%,#34303a 8% 13%,#262229 13% 21%)}
 #kj .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#3a2e2a,#241c1a)}
 #kj .fighter{position:absolute;bottom:20%;transition:transform .18s}
-#kj .bifang{left:10%;width:15%;height:44%;background:#e0592a;border-radius:40% 40% 18% 18%;box-shadow:0 0 28px #ff8a3c}
-#kj .bifang:before{content:"";position:absolute;left:-30%;top:18%;width:60%;height:50%;background:#b8381a;clip-path:polygon(100% 0,0 50%,100% 100%)}
-#kj .bifang:after{content:"";position:absolute;right:12%;top:14%;width:16%;height:10%;background:#fff;border-radius:50%}
-#kj .kaiju{right:9%;width:21%;height:62%;background:#8d8a94;border-radius:28% 28% 10% 10%}
-#kj .kaiju:before{content:"";position:absolute;left:8%;top:12%;width:38%;height:18%;background:#c23b3b;border-radius:30%}
-#kj .kaiju:after{content:"";position:absolute;left:-14%;bottom:18%;width:30%;height:14%;background:#6e6b76;border-radius:30%}
+#kj .bifang{left:1.5%;bottom:19%;width:36%;height:64%}
+#kj .kaiju{right:9%;width:21%;height:62%}
+/* Use the complete illustration until the stage and both actors can replace it together. */
+#kj[data-kaiju=zhuyan]:not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg),
+#kj[data-kaiju=zhuyan]:not(.city-ready,.city-webgl) .fighter{visibility:hidden}
+#kj[data-kaiju=zhuyan]:not(:has(.bifang.has-model):has(.kaiju.has-model)) .bgimg{visibility:visible}
+#kj.illustrated .bgimg{background:var(--kj-scene) center 23%/cover;filter:blur(15px) brightness(.47);transform:scale(1.12)}
+#kj.illustrated .kaiju{right:0;bottom:0;width:min(63vw,138vh);height:100%;background:var(--kj-scene) center 6%/cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 29%)}
+#kj[data-kaiju=kui] .kaiju,#kj[data-kaiju=zhulong] .kaiju{background-position:center top}
+#kj.illustrated .world::after{content:"";position:absolute;inset:0;background:linear-gradient(#040e2188,transparent 30% 66%,#030c1ec9);pointer-events:none}
+#kj.illustrated .bifang{left:2%;width:40%;height:72%;bottom:12%}
+#kj.illustrated .bifang:not(.has-model){background:var(--kj-bird) left center/auto 100% no-repeat;mask-image:linear-gradient(90deg,#000 65%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 65%,transparent)}
 #kj .city-canvas,#kj .city-layers,#kj .city-layer{position:absolute;inset:0;pointer-events:none}
 #kj .city-layer{background:var(--kj-layer) center center/cover no-repeat}
 #kj .city-fore{position:absolute;inset:0;pointer-events:none}
@@ -29,11 +36,7 @@ const CSS = `
 #kj.city-webgl .city-layers,#kj.city-webgl .city-fore,#kj.city-webgl .bgimg,
 #kj.city-ready .bgimg{visibility:hidden}
 #kj .fighter .kaiju-model{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#kj .bifang.has-model{left:1.5%;bottom:19%;width:36%;height:64%;box-shadow:none}
-#kj .fighter.has-model{background:none;border-radius:0}
-#kj .fighter.has-model:before,#kj .fighter.has-model:after,#kj .fighter.has-model .gm{display:none}
 #kj .fighter.has-model.guard .kaiju-model{filter:drop-shadow(0 0 4px #7ad) drop-shadow(0 0 7px #7ad)}
-#kj .fighter .gm{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);padding:1px 8px;font-size:13px;font-weight:700;line-height:17px;white-space:nowrap;background:#000a;border:1px solid #fff7;border-radius:9px;color:#ddd}
 #kj .fighter.idle{animation:kjbob 1.2s ease-in-out infinite}
 #kj .fighter.hit{filter:brightness(2.2)}
 #kj .fighter.lunge-p{transform:translateX(30vw)}#kj .fighter.lunge-c{transform:translateX(-30vw)}
@@ -92,13 +95,8 @@ const CSS = `
 #kj .tg.S{background:#6b4a22}#kj .tg.S:before{width:76%;height:76%}
 #kj .tg.on{display:block;animation:kjpop .18s cubic-bezier(.2,1.6,.4,1) both}
 #kj .tg.fake{background:radial-gradient(circle,#2a0a08,#7A2E1F);border-color:#b86a4a;box-shadow:0 0 12px #7A2E1F}#kj .tg.fake:before{width:46%;height:46%;background:#140403;box-shadow:none}
-#kj .tg.burst{display:block;pointer-events:none;animation:kjburst .3s ease-out both}
-#kj .tg.burst:after{content:"";position:absolute;inset:-6px;border:4px solid #7ff;border-radius:50%;animation:kjring .3s ease-out both}
-#kj.rm .tg.burst{animation:kjfade .2s ease-out both}#kj.rm .tg.burst:after{animation:none}
 #kj .tg.gone{display:block;pointer-events:none;filter:grayscale(1) brightness(.55);animation:kjfade .25s ease-out both}
 @keyframes kjpop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
-@keyframes kjburst{0%{transform:scale(1);opacity:1;filter:brightness(2)}100%{transform:scale(1.6);opacity:0}}
-@keyframes kjring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
 @keyframes kjfade{0%{opacity:.8}100%{opacity:0}}
 #kj.clashing .bgimg:after{background:linear-gradient(#000c,#000d 60%,#000e)}
 #kj .aura{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -158,7 +156,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
   el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"><span class="gm"></span></div><div class="fighter kaiju idle" data-f="c"><span class="gm"></span></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
@@ -167,6 +165,13 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"></div>`;
   el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   el.dataset.kaiju = slug;
+  const zone = { xiangliu:2, kui:3, paoxiao:4, zhulong:5 }[slug];
+  if (zone) {
+    const ver = globalThis.EW?.VERSION ?? '';
+    el.classList.add('illustrated');
+    el.style.setProperty('--kj-scene', `url("assets/runtime/bg/keyart_${zone}-2.webp?v=${ver}")`);
+    el.style.setProperty('--kj-bird', 'var(--kj-bg)');
+  }
   root.appendChild(el);
   const q = (s) => el.querySelector(s);
   // Port the authored 2.5D environment planes, not the prototype controls or actor sprites.
@@ -193,7 +198,6 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
-  el.querySelectorAll('.gm').forEach((g) => { g.textContent = t('dev.kaiju.gray'); });
   const rotate = q('.rot');
   rotate.textContent = t('dev.kaiju.rotate');
   if (rotateArt) {
@@ -202,7 +206,7 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
     icon.onload = () => { rotate.classList.add('with-art'); rotate.prepend(icon); };
     icon.src = `assets/runtime/ui/rotate_landscape.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
   }
-  v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); q('.hint').textContent = t(v.touch ? 'dev.kaiju.hint_touch' : 'dev.kaiju.hint'); v.supBtn.textContent = t('dev.kaiju.support');
+  v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
   // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.
   v.impact = (who, kind, reduce) => {
@@ -252,11 +256,16 @@ export function buildView(root = document.body, rotateArt = false, slug = '') {
 }
 
 // Separate, non-interactive pieces so a tap can never score twice.
-export function shatterOrb(v, target, reduce) {
+export function shatterOrb(v, target, { still, kick, buzz }) {
   const burst = document.createElement('div');
   burst.className = 'kj-shards';
   burst.setAttribute('aria-hidden','true');
-  for (const key of ['left','top','width','height','translate']) burst.style[key] = target.style[key];
+  // Sample the animated location, including entrance travel and enemy interference.
+  const rect = target.getBoundingClientRect(), field = v.field.getBoundingClientRect();
+  const size = rect.width || target.offsetWidth;
+  burst.style.width = burst.style.height = size + 'px';
+  burst.style.left = (rect.left - field.left + (rect.width - size) / 2) + 'px';
+  burst.style.top = (rect.top - field.top + (rect.height - size) / 2) + 'px';
   const ray = (a,r) => (50+r*Math.cos(a))+'% '+(50+r*Math.sin(a))+'%';
   const edges = [0, .49, 1.23, 1.84, 2.23, 3.03, 3.86, 4.26, 5.1, 5.72, Math.PI*2];
   const seam = a => ray(a+.13,27)+','+ray(a,64);
@@ -270,10 +279,21 @@ export function shatterOrb(v, target, reduce) {
     shard.style.setProperty('--spin', (i%2 ? -33 : 47)+'deg');
     burst.append(shard);
   }
-  burst.classList.toggle('still',reduce);
-  v.targets.append(burst);
-  if (reduce) return burst;
-  try { navigator.vibrate?.(18); } catch { /* iOS or embedded context */ }
-  v.world.animate?.(['translate(0)','translate(-4px,2px)','translate(3px,-2px)','translate(-1px,1px)','translate(0)'].map(transform=>({transform})),{duration:145});
+  burst.classList.toggle('still', still);
+  burst.classList.toggle('light', !kick && !still);
+  // Keep the last hit alive after the target list is cleared at round end.
+  v.field.append(burst);
+  if (buzz) {
+    try { navigator.vibrate?.(18); } catch { /* Haptics may be unavailable. */ }
+  }
+  if (kick) {
+    // Move the stage and HUD together. Input targets stay fixed for the next tap.
+    const sign = rect.left + rect.width / 2 < field.left + field.width / 2 ? 1 : -1;
+    const frames = [[0,0],[5,-3],[-4,2],[2,-1],[-1,0],[0,0]]
+      .map(([x,y]) => ({ translate: (sign*x) + 'px ' + y + 'px' }));
+    for (const layer of [v.world, v.el.querySelector('.hud')]) {
+      layer?.animate?.(frames, { duration:135, easing:'ease-out' });
+    }
+  }
   return burst;
 }

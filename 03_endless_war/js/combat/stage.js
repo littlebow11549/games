@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
 import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
-import { buildGreybox } from '../world/greybox.js';
+import { buildGates } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
@@ -23,7 +23,7 @@ export class Stage {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
     this.map = buildMap(d); this.checkpoint = this.map.start;
-    this.box = buildGreybox(this.map);
+    this.box = buildGates(this.map);
     g.scene.add(this.box.group);
     this.keys = new Set(); this.rooms = {}; this.sealed = null; this.pending = []; this.bossDead = false; this.done = false;
     this.shards = []; this.blessings = []; this.openLocks = new Set(); this.pickups = []; this.queues = {}; this.awakenFoe = null; this.hold = 0; this.lastFight = null;

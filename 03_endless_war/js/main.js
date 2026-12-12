@@ -1,9 +1,9 @@
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, browserFetchJson, STAGES } from './core/data.js';
 import { Input, keyCodeOf, systemKey } from './core/input.js';
-import { GREYBOX } from './core/config.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
+import { prepareStageArt } from './world/stage11-art.js';
 import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
@@ -112,6 +112,7 @@ async function boot() {
     try {
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
       await showLoading(root, async () => {
+        await prepareStageArt(id, !!game.summons.current);
         game.startStage(id);
         const portraits = root.querySelectorAll('#overlay .br-party img');
         await Promise.all(Array.from(portraits, (portrait) => portrait.decode()));
@@ -391,6 +392,7 @@ async function boot() {
   mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
+  if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart, !!game.summons.current);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
   if (standardEntry) {
     progress(86);
@@ -407,7 +409,6 @@ async function boot() {
     title.inert = false;
   }
   splash.remove();
-  $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });

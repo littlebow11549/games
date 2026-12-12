@@ -25,6 +25,3 @@ export const HERO_ORDER = ['weiyan', 'shenting', 'baizhi'];
 
 // 預警貼圖（assets/runtime/fx/fx_telegraph_*）：填色用 mask 乘上 tint，所以預警紅可在這裡調（或換 mask／貼圖檔）。
 export const TELE = { tint: COLORS.warn, fillOpacity: 0.5, artOpacity: 0.92 };
-
-// 3D 場景目前全是灰模：true 時左下角顯示「灰模」標籤；換上正式場景美術後改成 false。
-export const GREYBOX = true;

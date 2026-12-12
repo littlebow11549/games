@@ -1,12 +1,11 @@
 // 敵人、小首領、首領、巢核：同一套行為機。數值與招式全部來自 enemies.json／bosses.json。
 // 招式規格：windup 預警秒數、telegraph 形狀、dmg、knock、recover、opening（破綻）、adds（召喚）、speed（衝撞）。
-import { placeholderMesh } from '../core/assets.js';
+import { modelRoot } from '../core/assets.js';
 import { hitShape, normalize } from './shapes.js';
 import * as THREE from 'three';
 import { tickCore, enableEnemy, tickEnemy } from '../world/stage11-art.js';
 import { t } from '../core/i18n.js';
 
-const TIER_COLOR = { fodder: 0x9a7a52, minion: 0x8c6a4a, heavy: 0x7a4b3a, elite: 0x6b3f6b, boss: 0x7a3030, prop: 0xa05a3a };
 const barGeo = new THREE.PlaneGeometry(1, 0.125);
 // 頭頂血條（AR-051 D段）：框疊在填色上；填色依血量從右側裁掉（各敵人 clone 一份貼圖以各自調 repeat）
 const BAR_TEX = {};
@@ -46,7 +45,7 @@ export class Foe {
     this.gap = (0.6 + Math.random() * 0.6) * g.diff.attackGapMul; this.stun = 0; this.vuln = { t: 0, mul: 1 }; this.burn = null; this.kv = { x: 0, z: 0 };
     this.phase = 0; this.queue = []; this.tels = []; this.flash = 0; this.invuln = false; this.spawnT = def.spawner?.every ?? 0;
     this.down = false; this.wet = 0; this.wetSlow = 0; this.poison = null; this.marked = 0; this.pillarHits = 0; this.w = 0;
-    this.mesh = placeholderMesh(def.model, { radius: def.radius, height: def.height, color: TIER_COLOR[def.tier] ?? 0x888888, box: def.isProp });
+    this.mesh = modelRoot(def.model);
     this.mesh.position.set(x, 0, z);
     this.bar = new THREE.Group();
     const strong = def.tier === 'elite' || def.isBoss;
@@ -275,7 +274,6 @@ export class Foe {
   goDown() {
     this.down = true; this.hp = 0; this.state = 'down'; this.invuln = true;
     this.tels.forEach((x) => x.remove()); this.tels = []; this.mesh.scale.y = 1;
-    this.mesh.userData.body.rotation.x = -1.2; this.mesh.userData.body.position.y = this.radius;
     this.g.audio?.play('sfx_boss_die'); this.g.pres.impact({ intensity: 0.9, invert: true, hitstop: 0.16 });
     this.g.stage?.onBossDown(this);
   }
@@ -313,7 +311,6 @@ export class Foe {
     const m = this.mesh;
     m.position.set(this.x, 0, this.z);
     m.rotation.y = Math.atan2(this.face.x, this.face.z);
-    m.userData.body.material.emissive?.setHex(this.flash > 0 ? 0xffffff : (this.vuln.t > 0 ? 0x553300 : 0x000000));
     const hf = Math.max(0.001, this.hpFrac);
     this.fill.scale.x = hf; this.fill.position.x = -(1 - hf) / 2; this.fill.material.map.repeat.x = hf;
     this.bar.quaternion.copy(this.g.camera.quaternion);

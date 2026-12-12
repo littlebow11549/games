@@ -1,6 +1,6 @@
 // 三人小隊：同一時間只有一人在場，其餘在場下回血。數值全部來自 heroes.json。
 // 動作：普攻連段、技能（tap／閃避派生／登場技）、閃避、大招、切換。共鳴值規則來自 resonance.json。
-import { placeholderMesh } from '../core/assets.js';
+import { modelRoot } from '../core/assets.js';
 import { tickHero } from '../world/stage11-art.js';
 import { TargetLock } from './target-lock.js';
 import { HERO_ORDER } from '../core/config.js';
@@ -18,7 +18,7 @@ export class Party {
     this.common = H.common;
     this.heroes = HERO_ORDER.map((id) => {
       const d = H.heroes.find((h) => h.id === id);
-      const mesh = placeholderMesh(d.model, { radius: d.stats.radius, height: d.stats.height, color: hex(d.idColor) });
+      const mesh = modelRoot(d.model);
       mesh.visible = false;
       g.scene.add(mesh);
       return { def: d, id, name: d.nameZh, color: hex(d.idColor), css: d.idColor, hp: d.stats.hp, maxHp: d.stats.hp, alive: true, radius: d.stats.radius, height: d.stats.height, mesh, x: 0, z: 0, vx: 0, vz: 0, face: { x: 0, z: 1 }, cds: {}, combo: 0, comboT: 0 };
@@ -121,10 +121,6 @@ export class Party {
       h.artFacing += delta * (1 - Math.exp(-24 * dt));
     }
     m.rotation.y = h.artFacing;
-    const flash = this.hurtFlash > 0 || (this.iframe > 0 && Math.floor(this.g.time * 20) % 2 === 0);
-    m.userData.body.material.emissive.setHex(this.hurtFlash > 0 ? 0xffffff : 0x000000);
-    m.userData.body.material.opacity = flash && this.hurtFlash <= 0 ? 0.55 : 1;
-    m.userData.body.material.transparent = true;
   }
 
   // ---------- 傷害 ----------

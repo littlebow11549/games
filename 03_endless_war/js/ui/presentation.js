@@ -197,6 +197,7 @@ export class Presentation {
     if (key === 'bond_weiyan_shenting') art.reverse();
     art.forEach((img, i) => img.dataset.slot = pair ? ['left','right'][i] : 'solo');
     root.dataset.spirits = key;
+    root.classList.toggle('support-cut', !!c.resonance.support);
     root.dataset.art = 'composition';
     presentUltimate(root, heroUltArtKey(heroes[0]), c.name, this.reduce(), c.left, key);
     root.classList.toggle('spirit-pair', pair);
@@ -223,7 +224,7 @@ export class Presentation {
     const cur = this.cut.tick(dtReal, (c) => {
       if (!this.cutEl) return;
       delete this.cutEl.dataset.spirits;
-      this.cutEl.classList.remove('spirit-pair');
+      this.cutEl.classList.remove('spirit-pair', 'support-cut');
       for (const img of this.spiritArt.values()) delete img.dataset.slot;
       const loaded = this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
       this.cutEl.dataset.art = c.artKey === 'weiyan-bifang' && loaded ? c.artKey : '';
@@ -250,7 +251,7 @@ export class Presentation {
       this.cutEl.classList.add('on');
     });
     if (cur?.resonance && this.cutEl && !this.cutEl.dataset.spirits &&
-        (cur.resonance.heroes.length === 2 || this.reduce() || cur.left <= cur.sec * .56)) {
+        (cur.resonance.support || cur.resonance.heroes.length === 2 || this.reduce() || cur.left <= cur.sec * .56)) {
       this.revealSpirits(cur);
     }
     if (cur && this.strikeAt && this.clock >= this.strikeAt) {
@@ -262,7 +263,8 @@ export class Presentation {
 }
 
 export async function playHighlight(game, id, canStart, spirits = false) {
-  if (spirits && game.evaluating) {
+  const support = spirits === 'support';
+  if (!support && spirits && game.evaluating) {
     const bond = game.data.resonance.bonds.list.find(b => b.id === id);
     const heroes = bond?.heroes ?? [id];
     await game.pres.warmSpirits(heroes, bond ? [bond] : []);
@@ -277,12 +279,13 @@ export async function playHighlight(game, id, canStart, spirits = false) {
   const hero = game.data.heroes.heroes.find(h => h.id === id);
   const ult = hero?.ult, artKey = heroUltArtKey(id);
   if (!artKey || (!ult && id !== 'divine')) return;
-  await game.pres.prepareUltArt(artKey);
+  if (support) await Promise.all([game.pres.prepareUltArt(artKey), game.pres.warmSpirits([id])]);
+  else await game.pres.prepareUltArt(artKey);
   if (!canStart()) return;
   game.start?.();
   const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
   game.pres.cutIn({ heroId: id, name, color: hero?.idColor ?? '#ef7d2c',
-    resonance: spirits && game.evaluating ? { heroes: [id], key: id } : null,
+    resonance: support || (spirits && game.evaluating) ? { heroes: [id], key: id, support } : null,
     sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey });
 }
 

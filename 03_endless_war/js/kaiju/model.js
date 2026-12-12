@@ -27,7 +27,9 @@ function disposeTree(root) {
 // Render in the existing CSS fighter slot: lunge, hit, clash and guard still
 // come from its existing classes. No model bounds participate in fight rules.
 export function attachKaijuModel(slug, slot, reduce = false, deps = {}) {
-  const key = deps.side === 'player' ? (slug === 'zhuyan' ? 'bifang' : '') : slug;
+  const player = deps.side === 'player';
+  if (player && !['zhuyan', 'xiangliu', 'kui', 'paoxiao', 'zhulong'].includes(slug)) return null;
+  const key = player ? 'bifang' : slug;
   const art = Object.hasOwn(ART, key) ? ART[key] : null;
   if (!art || !slot) return null;
   const makeRenderer = deps.makeRenderer ?? (() => new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }));

@@ -32,6 +32,52 @@ export async function levelArt(id) {
   return { stage, prop_nestcore };
 }
 
+// Warm only the models used in this dungeon. Reuse the parsed GLBs when
+// spawning waves, including on retries. Failed reads must surface in Loading.
+export async function prepareStageArt(id, summon = false) {
+  const actors = ['model01','model02','model03','enemy01','enemy02','enemy03','enemy04'];
+  if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
+  if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
+  if (summon && id !== '1-2') actors.push('beast01');
+  actors.push(stageAsset[id]);
+  await Promise.all(actors.map(async key => {
+    if (!await load(key)) throw new Error('Could not load ' + key);
+  }));
+}
+
+export async function mountSummon(root) {
+  const data = await load('beast01');
+  if (!root.parent || !data) return;
+  const model = clone(data.scene);
+  model.scale.setScalar(2.4 / enemyClips.beast01[3]);
+  const materials = [];
+  model.traverse(node => {
+    if (!node.isMesh) return;
+    const tint = src => {
+      const mat = src.clone();
+      mat.emissive?.setHex(0x145a88);
+      mat.transparent = true;
+      mat.opacity = .85;
+      materials.push(mat);
+      return mat;
+    };
+    node.material = Array.isArray(node.material) ? node.material.map(tint) : tint(node.material);
+  });
+  model.name = 'SummonedZhuyan';
+  root.add(model);
+  const mixer = new THREE.AnimationMixer(model);
+  const clip = data.animations.find(a => a.name === 'slash');
+  const action = clip && mixer.clipAction(clip);
+  action?.setLoop(THREE.LoopOnce, 1);
+  root.userData.spirit = { mixer, action };
+  root.addEventListener('removed', () => {
+    mixer.stopAllAction();
+    mixer.uncacheRoot(model);
+    for (const mat of materials) mat.dispose();
+    model.traverse(node => node.skeleton?.dispose());
+  });
+}
+
 function setMeshFlags(scene, shouldCast) {
   scene.traverse(o => {
     if (!o.isMesh) return;
@@ -43,9 +89,6 @@ function setMeshFlags(scene, shouldCast) {
 export function mountRoom(stage, data) {
   if (!data) return;
   const scene = data.scene.clone(true);
-  const preserved = new Set(stage.box.locks.values());
-  for (const gate of stage.box.gates) preserved.add(gate);
-  for (const o of stage.box.group.children) if (!preserved.has(o)) o.visible = false;
   setMeshFlags(scene, o => {
     if (stage.id !== '1-2') return !/walkable|slab|inlay|water|wall_panel/i.test(o.name);
     // Cap shadow draw calls on the larger scene: major forms cast, the grid/trim receive.
@@ -93,13 +136,9 @@ const heroCue = (hero, cue) => {
     default: return null;
   }
 };
-const setPlaceholders = (mesh, show) => mesh.children.forEach(o => {
-  if (o === mesh.userData.body || o.userData.originalNose) o.visible = show;
-});
 export function enableHero(hero, data) {
   const m = hero.mesh;
   if (!m.userData.artHero && data) {
-    m.children.filter(x => x !== m.userData.body).forEach(o => { o.userData.originalNose = true; });
     const model = clone(data.scene);
     setMeshFlags(model, () => true);
     model.name = 'Stage11Hero_' + hero.id;
@@ -113,7 +152,6 @@ export function enableHero(hero, data) {
   if (a) {
     a.on = !!data;
     a.model.visible = a.on;
-    setPlaceholders(m, !a.on);
     if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; }
   }
 }
@@ -187,7 +225,6 @@ export function mountCore(foe, data) {
     };
     o.material = Array.isArray(o.material) ? o.material.map(copy) : copy(o.material);
   });
-  for (const o of foe.mesh.children) if (o !== foe.bar) o.visible = false;
   foe.mesh.add(pivot);
   foe.mesh.userData.coreArt = materials;
 }
@@ -234,7 +271,6 @@ export function enableEnemy(foe) {
       const make = m => { const n=m.clone(); mats.push({n,glow:n.emissive?.clone(),strength:n.emissiveIntensity}); return n; };
       o.material = Array.isArray(o.material) ? o.material.map(make) : make(o.material);
     });
-    for(const child of mesh.children) if(child !== bar) child.visible = false;
     mesh.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(c => [c.name,c]));

@@ -295,7 +295,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #ov-body:empty { display: none; }
 #ov-body { font-size: 14px; line-height: 1.5; margin: 0 0 8px; }
 .ov-actions:empty { display: none; }
-#grey-tag { position: absolute; left: 8px; bottom: calc(6px + var(--safe-b)); padding: 1px 8px; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 1px; color: #fff; background: #3a404acc; border: 1px solid #ffffff55; border-radius: 4px; pointer-events: none; }
 /* 評測模式：頂部中央的 DEBUG 膠囊佔 18px，右側 HUD 整體下移避免蓋字 */
 /* 各關主視覺圖層（AR-050）：在選單背景色之上、內容之下；左右滑動換關 */
 #menu { background: var(--ink); isolation: isolate; touch-action: pan-y; }
@@ -831,12 +830,12 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj.kj-review .end.on { z-index:8; }
 
 /* 青銅托座與按壓回饋只換畫面，沿用所有命中區及時序。 */
-#kj.kj-review.orb-ready .tg:not(.fake) {
+#kj.orb-ready .tg:not(.fake) {
   border:0; background:transparent url(../assets/runtime/ui/kaiju_orb.webp) center/contain no-repeat;
   box-shadow:0 3px 4px #050810cb, 0 0 13px #45f5ed88;
 }
-#kj.kj-review.orb-ready .tg:not(.fake)::before {
-  inset:12%; width:auto; height:auto; background:radial-gradient(ellipse at 35% 18%,#fffe,transparent 35%); opacity:.4;
+#kj.orb-ready .tg:not(.fake)::before {
+  inset:12%; transform:none; width:auto; height:auto; background:radial-gradient(ellipse at 35% 18%,#fffe,transparent 35%); opacity:.4;
 }
 #story.mirror-bell,#story.mirror-loss { display:grid; place-items:center; text-align:center; cursor:default; isolation:isolate; overflow:hidden; background:linear-gradient(#06173744,#03091bc9),url(../assets/review/mirror/abyss.png) center/cover; }
 .mirror-bell>div { max-width:min(90vw,420px); padding:24px 18px; color:white; background:#061423e6; border-block:1px solid #c0a67c; }
@@ -855,7 +854,6 @@ body:has(#kj) #cutin.on { z-index:9010; }
 .mirror-loss progress { position:absolute; bottom:calc(14px + var(--safe-b)); height:4px; width:74%; accent-color:#ffd483; }
 #kj[data-form] .bgimg { background-image:url(../assets/review/mirror/abyss.png); background-position:center; }
 #kj[data-form] .fighter { background:transparent center bottom/contain no-repeat; box-shadow:none; border-radius:0; width:39%; height:70%; bottom:14%; }
-#kj[data-form] .fighter::before,#kj[data-form] .fighter::after,#kj[data-form] .gm { display:none; }
 #kj[data-form] .bifang { left:4%; }
 #kj[data-form] .kaiju { right:4%; }
 #kj[data-form=mirror] .fighter { clip-path:polygon(8% 0,100% 0,90% 90%,0 100%); }
@@ -866,20 +864,21 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj[data-form].rewind .world { filter:grayscale(.88) saturate(.4); }
 #kj[data-form].rewind .side.r .bar i { transition:width 1.1s; background:#97ddff; }
 
-#kj.kj-review.orb-ready .tg.burst:not(.fake) { visibility:hidden; animation:none; }
+.kj-shards.light::before { opacity:.35; }
+.kj-shards.light::after { display:none; }
+.kj-shards.light i { animation-duration:.3s; }
 #kj .kj-shards { position:absolute; pointer-events:none; z-index:3; }
 .kj-shards i,.kj-shards::after,.kj-shards::before { position:absolute; inset:0; }
-.kj-shards i { background:url(../assets/runtime/ui/kaiju_orb.webp) center/contain no-repeat; animation:jade-split .46s ease-out both; }
+.kj-shards i { background:url(../assets/runtime/ui/kaiju_orb.webp) center/contain no-repeat; animation:jade-split .46s cubic-bezier(.12,.62,.33,1) both; }
 .kj-shards::before,.kj-shards::after { content:""; border-radius:50%; }
 .kj-shards::before { background:radial-gradient(white 9%,#adfffbee 28%,#5fefffa1 39%,transparent 66%); animation:jade-core .32s both; }
 .kj-shards::after { border:3px solid #d6fffb; box-shadow:0 0 16px #14ffe0,inset 0 0 12px cyan; animation:jade-wave .39s both; }
 .kj-shards.still i { animation:none; transform:scale(.94) translate(calc(.08 * var(--x)),calc(.08 * var(--y))); }
 .kj-shards.still::before,.kj-shards.still::after { animation:none; }
 @keyframes jade-split {
-  0% { transform:scale(.95); }
-  14% { transform:scale(.88) translate(calc(.12 * var(--x)),calc(.12 * var(--y))); filter:brightness(1.65); }
-  49% { opacity:.96; }
-  to { transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.58); opacity:0; }
+  from { transform:translate3d(0,0,0) rotate(0deg) scale(1); }
+  36% { opacity:1; }
+  to { transform:translate3d(var(--x),var(--y),0) rotate(var(--spin)) scale(.56); opacity:0; }
 }
 @keyframes jade-core { from { transform:scale(.28); } 45% { transform:scale(1.35); } to { transform:scale(1.6); opacity:0; } }
 @keyframes jade-wave { from { transform:scale(.26); } to { transform:scale(1.68); opacity:0; } }
@@ -933,3 +932,37 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #story.lantern-ending .ed-play{position:absolute;bottom:calc(11% + env(safe-area-inset-bottom,0px));padding:12px 24px;background:#101e28;color:#fff2c2;border:1px solid #d7a65f;border-radius:6px;font:inherit;cursor:pointer}
 #story.lantern-ending .ed-play[hidden]{display:none}
 #story.lantern-ending .st-skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+
+/* 同一畫幅雙主體，隊員在右，巨靈在左。單人共鳴與羈絆沿用原構圖。 */
+#cutin.support-cut[data-spirits] .cut-composition.selected {
+  display:block; width:calc(var(--w) * 1.28); left:calc(var(--x) * 1.28 - 20%); top:calc(var(--y) - 6%);
+}
+#cutin.support-cut[data-spirits] .spirit-art[data-slot=solo] {
+  width:60%; height:82%; object-position:60% 40%;
+  clip-path:polygon(0 0,100% 0,80% 36%,92% 29%,69% 54%,78% 51%,41% 100%,0 100%);
+}
+#cutin.support-cut[data-spirits=baizhi] .spirit-art[data-slot=solo] { object-position:84% center; }
+#cutin.support-cut[data-spirits=shipo] .spirit-art[data-slot=solo] { object-position:8% center; }
+#cutin.support-cut[data-spirits] .ult-window::before {
+  mix-blend-mode:screen; background:linear-gradient(126deg,var(--hero),var(--white-hot),var(--hero));
+  clip-path:polygon(59% 0,47% 30%,55% 24%,40% 45%,47% 42%,23% 82%,44% 44%,37% 48%,52% 27%,45% 32%);
+}
+#kj .ctl:has(button:disabled) { visibility:hidden; }
+#kj .ctl button:enabled { position:relative; overflow:hidden; color:#211a0e; background:linear-gradient(105deg,#ffe4a2,#eca83e); border:1px solid #ffe4a2; }
+#kj .ctl button:enabled::after {
+  content:""; position:absolute; bottom:0; left:0; width:100%; height:4px; background:#00685d;
+  transform-origin:left; transform:scaleX(var(--remaining,1));
+}
+#kj:not(.kj-review) .sup.on { z-index:6; max-height:calc(100% - 68px); overflow:auto; padding:5px; background:#071320ee; border-top:2px solid #f3c273; }
+#kj:not(.kj-review) .sup button { display:flex; align-items:center; gap:7px; padding-left:3px; border:1px solid #758998; border-radius:2px; background:#102539; font-size:14px; min-height:clamp(35px,11vh,50px); }
+#kj:not(.kj-review) .sup img { height:clamp(29px,9vh,44px); aspect-ratio:1; }
+#kj.touch .sup kbd { display:none; }
+#kj:not(.kj-review) .hint:not(:empty) { color:#fff1d5; padding:5px 15px; background:#071827ee; }
+#kj:has(.sup.on) .banner { visibility:hidden; }
+#kj .hint { pointer-events:none; }
+#cutin.support-cut[data-spirits=hailan] .spirit-art[data-slot=solo] { top:-3%; object-position:76% center; }
+#kj:not(.kj-review) .ctl, #kj:not(.kj-review) .sup { left:calc(10px + env(safe-area-inset-left,0px)); }
+#kj:not(.kj-review) .ctl button { border-radius:0; clip-path:polygon(0 0,100% 0,100% 72%,86% 100%,0 100%); }
+#kj:not(.kj-review) .ctl button[aria-expanded=true] { background:#124345; color:#affeef; }
+#kj .field:has(.kj-shards) { overflow:visible; }
+#kj .field .targets { overflow:hidden; }

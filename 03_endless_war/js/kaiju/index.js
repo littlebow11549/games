@@ -44,7 +44,7 @@ export async function startKaiju(game, n = 1, opts = {}) {
     }
     b.evaluating = game.evaluating;
     b.present = game.pres;
-    b.playHero = id => highlight(game, id, () => b.alive);
+    b.playHero = (id, support) => highlight(game, id, () => b.alive, support ? 'support' : false);
     b.onRetry = () => { current = make().start(); started(current); };
     return b;
   };

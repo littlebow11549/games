@@ -1,6 +1,7 @@
 // 召喚技（bosses.json summon）：首領被喚醒後成為獸魂召喚技，按召喚鍵（Q）發動。
 // 目前只有朱厭（summon_zhuyan）有可用場景：獸魂跳向最近的敵人，連續重砸。其他首領的召喚技資料已有、關卡還沒開，這裡不實作。
-import { placeholderMesh } from '../core/assets.js';
+import { modelRoot } from '../core/assets.js';
+import { mountSummon } from '../world/stage11-art.js';
 import { COLORS } from '../core/config.js';
 import { hitShape } from './shapes.js';
 import { t } from '../core/i18n.js';
@@ -23,8 +24,10 @@ export class Summons {
     const foe = g.nearestFoe(h.x, h.z, 14);
     if (!foe) { g.hud.toast(t('summon.noTarget')); return false; }
     this.cd = g.evaluating ? 0 : d.cd;
-    const mesh = placeholderMesh('beast01', { radius: 0.9, height: 2.4, color: COLORS.ally });
+    const mesh = modelRoot('beast01');
     mesh.position.set(h.x, 0, h.z); g.scene.add(mesh);
+    mesh.rotation.y = Math.atan2(foe.x - h.x, foe.z - h.z);
+    void mountSummon(mesh);
     this.run = { d, mesh, x: h.x, z: h.z, slams: d.params.slams, phase: 'jump', t: 0.4, from: { x: h.x, z: h.z }, to: { x: foe.x, z: foe.z }, tel: null };
     g.pres.cutIn({ heroId: 'summon', name: d.nameZh, color: '#7fc8ff', sec: d.cutIn.sec, portrait: d.cutIn.portrait });
     g.pres.impact(d.impactFrame); g.ono(d.onomatopoeia, h, 'summon');
@@ -35,6 +38,7 @@ export class Summons {
   update(dt) {
     this.cd = Math.max(0, this.cd - dt);
     const r = this.run; if (!r) return;
+    r.mesh.userData.spirit?.mixer.update(dt);
     r.t -= dt;
     if (r.phase === 'jump') {
       const k = 1 - Math.max(0, r.t) / 0.4;
@@ -48,6 +52,8 @@ export class Summons {
   aim(r) {
     const g = this.g, p = r.d.params, f = g.nearestFoe(r.x, r.z, 16);
     if (!f) { this.cancel(); return; }
+    r.mesh.rotation.y = Math.atan2(f.x - r.x, f.z - r.z);
+    r.mesh.userData.spirit?.action?.reset().setDuration(p.windup + .35).play();
     r.to = { x: f.x, z: f.z }; r.phase = 'wind'; r.t = p.windup;
     r.mesh.position.set(r.x, 0, r.z);
     r.tel = g.fx.groundArt?.show('summon', r.to, p.r, p.windup) ?? g.fx.telegraph({ shape: 'circle', r: p.r }, () => r.to, () => ({ x: 0, z: 1 }), p.windup, COLORS.ally);

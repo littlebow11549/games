@@ -1,40 +1,11 @@
-// 灰盒地圖的 THREE 物件：地坪與牆各用一個 InstancedMesh（2 個 draw call），鎖門與單向門另計。
+// Keep only interactive gates. Floors and walls come from the stage GLB.
+// Walkability and collision are still computed from dungeon data.
 import * as THREE from 'three';
-import { COLORS, WORLD } from '../core/config.js';
+import { COLORS } from '../core/config.js';
 
-const tmp = new THREE.Object3D();
-
-export function buildGreybox(map) {
+export function buildGates(map) {
   const group = new THREE.Group();
-  group.name = 'greybox';
-
-  const floors = [
-    ...map.rooms.map((r) => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1, color: COLORS.floor[r.type] ?? 0x555b63, y: 0 })),
-    ...map.links.flatMap((l) => l.segs.map((s) => ({ ...s, color: COLORS.corridor, y: -0.02 }))),
-  ];
-  const fm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.3, 1), new THREE.MeshStandardMaterial({ roughness: 0.95 }), floors.length);
-  floors.forEach((f, i) => {
-    tmp.position.set((f.x0 + f.x1) / 2, -0.15 + f.y, (f.z0 + f.z1) / 2);
-    tmp.scale.set(f.x1 - f.x0, 1, f.z1 - f.z0);
-    tmp.rotation.set(0, 0, 0);
-    tmp.updateMatrix();
-    fm.setMatrixAt(i, tmp.matrix);
-    fm.setColorAt(i, new THREE.Color(f.color));
-  });
-  fm.receiveShadow = true;
-  fm.userData.assetId = 'floor_greybox';
-  group.add(fm);
-
-  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: COLORS.wall, roughness: 0.9 }), Math.max(1, map.walls.length));
-  map.walls.forEach((w, i) => {
-    tmp.position.set((w.x0 + w.x1) / 2, WORLD.wallH / 2, (w.z0 + w.z1) / 2);
-    tmp.scale.set(w.x1 - w.x0, WORLD.wallH, w.z1 - w.z0);
-    tmp.updateMatrix();
-    wm.setMatrixAt(i, tmp.matrix);
-  });
-  wm.castShadow = true;
-  wm.userData.assetId = 'wall_greybox';
-  group.add(wm);
+  group.name = 'stage-gates';
 
   // 鎖門：青銅色柵欄（紅色只留給預警）
   const locks = new Map();
