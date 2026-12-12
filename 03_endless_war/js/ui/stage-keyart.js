@@ -1,6 +1,6 @@
 // 標題選關：每關主視覺當背景，左右滑動換關。未交付的關卡沿用通用標題圖。
 const FALLBACK = 'bg/bg_title.webp';
-export const KEYART = { '1-1': 'bg/keyart_1-1.webp', ...Object.fromEntries('1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split(' ').map((id) => [id, `bg/keyart_${id}.webp`])) };
+export const KEYART = { '1-1': 'bg/keyart_1-1.webp', '3-2': 'bg/keyart_3-2_brief.webp', ...Object.fromEntries('1-2 2-1 2-2 3-1 4-1 4-2 5-1 5-2'.split(' ').map((id) => [id, `bg/keyart_${id}.webp`])) };
 
 export function mountKeyart(menu, { version, reduce = () => false }) {
   const wrap = document.createElement('div'); wrap.className = 'ka-wrap'; wrap.setAttribute('aria-hidden', 'true');
