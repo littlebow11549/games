@@ -304,10 +304,12 @@ export class Stage {
   endStats(cause) { return { time: this.time, kills: this.kills, shards: this.shards.length, bless: this.blessings.length, awakenedBossId: this.awakenedBossId, cause: cause ?? null }; }
   /** In QA mode only: show the real result screen without recording a clear. */
   clearForQuickPass() {
-    if (!this.g.flags.quickPass || this.done) return false;
+    if (!(this.g.flags.quickPass || this.g.flags.dev) || this.done) return false;
     this.done = true; this.pending = [];
     this.g.result = 'win'; this.g.hud.bossBar(null); this.g.audio?.play('sfx_ui_clear');
-    this.g.hud.showEnd(true, this.endStats());
+    const result = () => this.g.hud.showEnd(true, this.endStats());
+    if (this.id === '1-2') this.beat(['boss_intro', 'boss_mid', 'boss_awaken'], result);
+    else result();
     return true;
   }
   complete() {

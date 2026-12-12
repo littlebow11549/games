@@ -1,0 +1,144 @@
+{
+ "version": 1,
+ "cgs": [
+  {
+   "id": "cg20_mirror-shatters",
+   "cg": 20,
+   "hidden": true,
+   "spoiler": false,
+   "stage": "hidden",
+   "timing": "hidden_entry",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l2"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg21_sijing-reveal",
+   "cg": 21,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_intro",
+   "lines": [
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.l3",
+     "portrait": "portrait_shenting_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg22_gods-descend",
+   "cg": 22,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg22.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.l3",
+     "portrait": "portrait_weiyan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg23_divine-bifang",
+   "cg": 23,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l1",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l3",
+     "portrait": "portrait_weiyan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg24_order-restored",
+   "cg": 24,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_ending",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg24.l1"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.l2",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg24.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "story.cg20.l1": "完美的畫面，裂出了一道痕。",
+  "story.cg20.l2": "時間，開始倒流。",
+  "story.cg20.l3": "這種感覺……不對勁。",
+  "story.cg21.l1": "辛苦了，孩子們。我等這一刻很久了。",
+  "story.cg21.l2": "院長……你的臉！",
+  "story.cg21.l3": "司鏡就是藏鏡者……原來一直是你。",
+  "story.cg22.l1": "儵與忽、西王母、刑天、燭龍降臨。",
+  "story.cg22.l2": "古神的力量，匯進衛焰的身體。",
+  "story.cg22.l3": "這次，換我們把時間往前推！",
+  "story.cg23.l1": "神焰・畢方！",
+  "story.cg23.l2": "火焰化為巨大神將，與叛神並立。",
+  "story.cg23.l3": "我們不會被你倒轉！",
+  "story.cg24.l1": "時間重新向前，無數輪的記憶回到人間。",
+  "story.cg24.l2": "衛焰……我想起來了。",
+  "story.cg24.l3": "嗯，這次，我們都記得了。",
+  "story.name.shenting": "沈霆",
+  "story.name.sijing": "司鏡",
+  "story.name.weiyan": "衛焰",
+  "story.name.yueli": "月璃"
+ }
+}

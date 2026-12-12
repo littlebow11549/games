@@ -79,6 +79,7 @@ test('快速評測可選已製作關卡、預覽大招，演出與載入時禁�
   assert.equal(heroes.children.length, 7);
   let shown;
   game.pres = { prepareUltArt: async () => {}, cutIn: info => { shown = info; } };
+  details.open = true; // 換關後重新打開面板才可操作預覽。
   heroes.value = 'divine';
   click(preview);
   await Promise.resolve();

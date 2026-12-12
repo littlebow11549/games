@@ -323,7 +323,7 @@ export class Party {
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     const move = bond ?? u;
     g.pres.cutIn({ heroId: h.id, name: move.nameKey && hasKey(move.nameKey) ? t(move.nameKey) : move.nameZh,
-      color: h.css, sec: u.cutIn.sec, portrait: move.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
+      color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: move.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
     g.pres.impact(u.impactFrame);
     g.ono(u.onomatopoeia, h, 'heroUlt');
   }

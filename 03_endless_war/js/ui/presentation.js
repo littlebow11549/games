@@ -1,5 +1,6 @@
 // 少年漫畫演出：喊招字卡、衝擊格、擬聲字。上限來自 data/combat/presentation.json。
 // 已接美術：命中火花（fx_manga_hit_spark）、衝擊格遮罩（fx_manga_impact_mask）、漫畫衝擊格（manga_speed／manga_focus）、喊招字卡的角色立繪（portrait_*）；字卡色塊與擬聲字仍是佔位（cutin_*、ono_*）。減少動態：不反轉、不畫速度線、擬聲字靜態。
+import { mountUltimate, presentUltimate } from './ultimate.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
 const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png?v=${globalThis.EW?.VERSION ?? '0'}`;
@@ -9,7 +10,8 @@ const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); 
 export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
 export class Presentation {
-  constructor(cfg, root, getReduce, audio = null) {
+  constructor(cfg, root, getReduce, audio = null, reviewArt = false) {
+    this.reviewArt = reviewArt;
     this.audio = audio;
     const g = cfg.global;
     this.cfg = cfg; this.root = root; this.reduce = getReduce;
@@ -128,8 +130,12 @@ export class Presentation {
 
   warmComposition(id) {
     if (!HERO_ART.has(id) || this.compositionArt.has(id) || !this.cutEl || typeof Image === 'undefined') return;
+    if (this.reviewArt) {
+      this.ultWindow ??= mountUltimate(this.cutEl);
+      this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
+    }
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
-    img.className = 'cut-composition'; this.cutEl.append(img);
+    img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
     this.compositionArt.set(id, img);
     img.src = `assets/runtime/ui/ult-gallery/cutin_${id}_composition.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
   }
@@ -138,13 +144,13 @@ export class Presentation {
     if (key === 'weiyan-bifang') this.warmApprovedArt();
     else this.warmComposition(key);
     const img = key === 'weiyan-bifang' ? this.approvedArt : this.compositionArt.get(key);
-    try { await img?.decode(); } catch { /* The existing cut-in remains the fallback. */ }
+    try { await Promise.all([img?.decode(), this.ultFont]); } catch { /* The existing cut-in remains the fallback. */ }
   }
-  cutIn({ heroId, name, color, sec = 1, portrait, artKey }) {
+  cutIn({ heroId, name, color, sec = 1, portrait, artKey, impactSound = false }) {
     this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
     if (artKey === 'weiyan-bifang') this.warmApprovedArt();
     else this.warmComposition(artKey);
-    this.cut.push({ heroId, name, color, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
+    this.cut.push({ heroId, name, color, impactSound, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
 
@@ -162,13 +168,28 @@ export class Presentation {
       if (art?.complete && art.naturalWidth) this.cutEl.dataset.art = 'composition';
       for (const [id, img] of this.compositionArt) img.classList.toggle('selected', this.cutEl.dataset.art === 'composition' && id === c.artKey);
       this.cutEl.style.setProperty('--hero', c.color);
+      if (this.reviewArt && this.cutEl.dataset.art) {
+        presentUltimate(this.cutEl, c.artKey, c.name, this.reduce(), c.sec);
+        this.strikeAt = this.clock + 0.13;
+      } else {
+        delete this.cutEl.dataset.ult;
+        this.strikeAt = null;
+      }
       this.cutEl.querySelector('.cut-name').textContent = c.name;
       this.cutEl.querySelector('.cut-art').dataset.assetId = [].concat(c.portrait ?? '').join(' ');
       const ids = [].concat(c.portrait ?? []).map((p) => p.replace(/^cutin_/, '')).filter((h) => PORTRAITS.has(h)).slice(0, 2);
       this.ports.forEach((img, i) => { const u = ids[i] ? portraitUrl(ids[i], c.heroId === 'awaken' || c.heroId === 'summon' ? 'neutral' : 'angry') : null; img.hidden = !u; if (u) { img.src = u; img.dataset.assetId = `portrait_${ids[i]}`; } });
       this.cutEl.dataset.ports = String(ids.length);
+      if (this.cutEl.classList.contains('on')) {
+        this.cutEl.classList.remove('on');
+        void this.cutEl.offsetWidth;
+      }
       this.cutEl.classList.add('on');
     });
+    if (cur && this.strikeAt && this.clock >= this.strikeAt) {
+      if (!cur.impactSound) this.audio?.play('sfx_pres_impact_heavy');
+      this.strikeAt = null;
+    }
     if (!cur && this.cutEl?.classList.contains('on')) { this.cutEl.classList.remove('on'); this.mangaPanel('focus', 0.3); } // 喊招字卡收起 → 回到中景接一格集中線
   }
 }

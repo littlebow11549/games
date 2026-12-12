@@ -21,3 +21,23 @@
 - 本機 `node --test 03_endless_war/tools/tests/*.test.mjs tools/tests/i18n-langs.test.mjs` 通過 177 項。新增 `tools/tests/bridge.test.mjs`，逐段測兩關 25 條路徑及回程、鎖與單向規則、3 種步長與 3 種方向偏差、換人、牆邊清場。slice-smoke 通過，包括 390×844 一般選單進關與 844×390 戰鬥。
 - Chromium 行動尺寸、軟體 WebGL、評測模式加速擊敵，沿路行走不跳房。1-1 從月台經廣場、運河，在運河北門用模擬觸控直推到塔內。取得 floodlight 後走單向捷徑回廣場，進大廳擊倒首領與巢核，結算 win。1-2 從檢查站經大道、西廠、回大道、管廊、壓力槽、冷卻塔、休息站至中庭，依序取得 valve1、valve2、card，喚醒 beast01 並結算 win。兩次頁面錯誤為零。
 - 發布前公開站仍為 20261212zhuyan3d1，舊工作 48847687353 排隊中。發布後請核對 js/version.js 至少包含本次修正，再從公開入口重走上列路徑。iPhone 真機、一般難度全程真人戰鬥、整關美術及物件狀態仍待驗收。
+
+## 全圖評測與大招字型
+
+20261212b2，接在遊戲中心圖示修訂 80927af 後。基準版 b1 的 Pages 48916154708 已成功，正式站 1-1 觸控過橋及 1-2 路線測至結算，有加速清敵，未以傳送代替走路。b2 隨本次提交送 Pages，發布完成須查 js/version.js 及線上操作。未向其他對話發送通知。
+
+- [中央車站大招連播](https://littlebow11549.github.io/games/03_endless_war/?quickpass=1&stage=1-1&show=ult) 按試播，依序看衛焰、沈霆、白芷、月璃、海瀾、石破、神焰・畢方。繁中手機版逐張在對話展示。衛焰是核准對照，其餘六套待使用者確認。依守則只在 quickpass 或 dev 評測套用新設計，正式預設與其他對話製作的選單、出擊、OP 保留。勿以舊白字卡替換。
+- 03_endless_war/js/ui/ultimate.js、presentation.js、css/game.css 共用手機斜幅、近景取景、震入／停頓／收招與減少動態。沿用 assets/runtime/ui/ult-gallery 的衛焰繁中合成圖及既有 1672×941 構圖，沒有重畫人物。原圖未提供可編輯字型。tools/art/ultimate-type.py 由 Noto Serif CJK TC Black 生成 EW Strike 招名子集，重畫九、天、文、女、方、岳及調整其餘漢字輪廓。字檔、來源、授權獨立置於 assets/runtime/fonts，避免混進圖集。六套文字使用三語表。雷紫、狐綠採角色色，月璃紫金、海瀾海藍、石破琥珀、神焰赤金按畫稿取色。字、殘影和切線同色。播出時暫停底景重繪，避免慢機先播完動態。
+- [全圖評測](https://littlebow11549.github.io/games/03_endless_war/?quickpass=1) 使用記憶體存檔。js/ui/review.js、story.js、quick-pass.js、stage-keyart.js、js/main.js 及 js/kaiju 串起六區十一關。可選劇情連播或指定章節、巨獸戰。前兩關有地城，後九關走劇情評測。24 張靜態 CG、72 句繁中、七次大招、六次決戰，5-2、6-1 戰後續播。朱厭以外仍是既有原型場景。尚未找到另列 14 支動畫的完整交付，勿混計 OP。正常模式不開放後段。
+- data/story/review.zh-Hant.json 與 assets/review/chapters/cg20～24.webp 分開放置，避免正式劇情清單引用後段。五張由原圖無損轉出，像素差為零。僅評測讀取，靜態網址本身公開。更新劇本後執行 node tools/story/build-public-story.mjs --check。
+- js/core/input.js、game.js、js/kaiju/stage.js 優先讀實體鍵，處理輸入法、失焦、快捷鍵與按鍵釋放。方向鍵或 WASD 移動，J 攻擊，Shift／空白閃避，K／R 技能，F／L／O 大招，Q 召喚，E 互動，Tab 或 1～3 換人，T／Y 換目標，Esc／P 暫停。決戰依提示使用 F／J、方向、1～3 與空白。
+- 本機 179 項測試通過，slice-smoke 通過。Chromium 模擬 Mac 鍵盤和手機尺寸，測試切人出招、七套連播、1-2 結算銜接、全劇情逐句、進入六場後略過並返回地圖。尚未驗證實機 Mac Safari、iPhone 或六場逐一自然勝利。新增檔案的 SHA256 如下。
+
+~~~
+caed7a59057f22b304f64126404cb0b3a74c93080647b3efe5ffeed39277328f  03_endless_war/assets/review/chapters/cg20.webp
+226afcfb447ad050cf9bd47e35e9b99483cce2282d82a1305ed2d2e608b0efa9  03_endless_war/assets/review/chapters/cg21.webp
+0fdd390d755ee742e8f3cd99bc58287b9d023b3c4218ff40beabf27fdb9a52df  03_endless_war/assets/review/chapters/cg22.webp
+20b5d0f817270a10b5b0cc8d92aa03066dc8f30f6050a7ae478b556d13386855  03_endless_war/assets/review/chapters/cg23.webp
+756908cb8155f3e33ab0675c641f3e0759dd73f19b2fc55338bc0a842a3c983b  03_endless_war/assets/review/chapters/cg24.webp
+f909281a94f0d82fb7a64c381ce209e46f098305f55d5fc3b1c8671eb61c1e82  03_endless_war/assets/runtime/fonts/ew-strike.otf
+~~~

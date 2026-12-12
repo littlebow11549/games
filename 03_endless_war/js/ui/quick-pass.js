@@ -1,4 +1,5 @@
 import { hasKey, t } from '../core/i18n.js';
+import { playHighlight } from './review.js';
 import { heroUltArtKey } from './presentation.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
 export function quickPassHref(href, active) {
@@ -24,14 +25,8 @@ function element(doc, tag, text, cls) {
   return n;
 }
 
-export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel }) {
+export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked }) {
   const doc = root.ownerDocument;
-  const style = doc.createElement('link');
-  style.rel = 'stylesheet';
-  const css = new URL('../../css/quick-pass.css', import.meta.url);
-  css.search = new URL(import.meta.url).search;
-  style.href = css.href;
-  doc.head.append(style);
   const href = doc.location.href;
   if (!enabled) {
     const enter = element(doc, 'a', t('quick.entry'), 'ew-quick-entry');
@@ -40,7 +35,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     return;
   }
 
-  const stages = order.filter(id => Object.hasOwn(levels, id) && levels[id]);
+  const stages = game.review ? order : order.filter(id => Object.hasOwn(levels, id) && levels[id]);
   const panel = element(doc, 'details', '', 'ew-quick-pass');
   const control = element(doc, 'summary', t('quick.mode'), 'ew-quick-trigger');
   const body = element(doc, 'div', '', 'ew-quick-panel');
@@ -87,7 +82,8 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   }
   function refresh() {
     if (!panel.open) return;
-    const current = game.stage?.id;
+    game.input?.reset();
+    const current = game.stage?.id ?? picked?.();
     if (stages.includes(current)) select.value = current;
     feedback.textContent = '';
   }
@@ -105,24 +101,41 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     panel.open = false;
     game.stage.clearForQuickPass();
   });
+  const canPreview = () => canAct() || (game.phase === 'menu' && !game.storyOn && !game.kaijuOn
+    && !game.openingActive && !game.pres.cutActive && doc.getElementById('overlay').hidden
+    && doc.getElementById('loading').hidden && !doc.getElementById('story'));
   preview.addEventListener('click', async () => {
-    if (!canAct()) return;
-    const id = heroPicker.value, stage = game.stage;
-    const h = heroes.find(x => x.id === id);
-    const ult = h?.ult;
-    if (!ult && id !== 'divine') return;
-    const previewKey = heroUltArtKey(id);
+    if (!canPreview()) return;
+    const stage = game.stage;
     preview.disabled = true;
     try {
-      await game.pres.prepareUltArt(previewKey);
-      if (!canAct() || game.stage !== stage) return;
-      panel.open = false;
-      const name = ult ? (ult.nameKey && hasKey(ult.nameKey) ? t(ult.nameKey) : ult.nameZh) : t('quick.divineName');
-      game.pres.cutIn({ heroId: id, name, color: h?.color ?? '#ef7d2c',
-        sec: ult?.cutIn.sec ?? 1.5, portrait: ult?.cutIn.portrait, artKey: previewKey });
+      await playHighlight(game, heroPicker.value, () => {
+        if (!canPreview() || game.stage !== stage || !panel.open) return false;
+        panel.open = false;
+        return true;
+      });
     } finally { preview.disabled = false; }
   });
   actions.append(go);
+  if (game.review) {
+    const watch = element(doc, 'button', t('quick.story'));
+    const fight = element(doc, 'button', t('quick.battle'));
+    for (const btn of [watch, fight]) btn.addEventListener('click', () => {
+      if (!canPreview()) return;
+      panel.open = false;
+      void game.review.run(select.value, btn === fight);
+    });
+    actions.append(watch, fight);
+    const home = element(doc, 'button', t('map.title'), 'ew-quick-trigger');
+    home.addEventListener('click', () => { panel.open = false; game.review.toMap(); });
+    const all = element(doc, 'button', t('quick.showcase'), 'ew-quick-trigger ew-all-ults');
+    all.addEventListener('click', () => {
+      if (!canPreview()) return;
+      panel.open = false;
+      void game.review.showcase();
+    });
+    body.append(home, all);
+  }
   const previews = element(doc, 'div', '', 'ew-quick-actions ew-quick-previews');
   previews.append(heroPicker, preview);
   body.append(explain, select, actions, previews, exit, feedback);

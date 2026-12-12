@@ -1,6 +1,7 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
 // 公開版只載入 1–19 幕的發行資料；製作中的台詞不進公開遊戲包。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
+import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
 
 /** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
@@ -45,12 +46,24 @@ export function playBeat(g, timings, after = () => {}) {
 }
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
 const V = () => globalThis.EW?.VERSION ?? '0';
-const url = (id) => `assets/runtime/cg/${id}.webp?v=${V()}`;
+const reviewImages = new Set();
+const url = (id) => `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+export async function loadExtraChapter(fetchJson) {
+  if (reviewImages.size) return;
+  const payload = await fetchJson('data/story/review.zh-Hant.json');
+  scripts.cgs.push(...payload.cgs);
+  addDict(payload.text);
+  for (const scene of payload.cgs) {
+    const id = 'cg' + scene.cg;
+    reviewImages.add(id);
+    WAIST_UP_CGS.add(id);
+  }
+}
 let scripts = null;
 
 /** 開機時載入劇情腳本與文字（失敗只退回舊文字，不擋遊戲）。 */
 export async function loadStory(fetchJson, lang = 'zh-Hant') {
-  try { const payload = await fetchJson(`data/story/public.${lang}.json`); scripts = payload; addDict(payload.text); } catch { scripts = null; }
+  try { const payload = await fetchJson(`data/story/public.${lang}.json`); scripts = payload; reviewImages.clear(); addDict(payload.text); } catch { scripts = null; }
 }
 
 /** 一組 CG id → 逐句清單 [{ img, speaker, key, portrait }]。 */
@@ -64,7 +77,7 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null } = {}) {
   return new Promise((resolve) => {
     if (!ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
@@ -148,7 +161,7 @@ export function playStory(root, ids, { reduce = false } = {}) {
         hint.textContent = t('boot.loading');
         const deadline = new Promise(resolve => {
           cancelSceneWait = () => resolve(null);
-          waitTimer = setTimeout(cancelSceneWait, 1200);
+          waitTimer = setTimeout(cancelSceneWait, reviewImages.has(l.img) ? 15000 : 4500);
         });
         const node = await Promise.race([candidate, deadline]);
         clearTimeout(waitTimer); cancelSceneWait = null;
@@ -167,17 +180,26 @@ export function playStory(root, ids, { reduce = false } = {}) {
       if (previousFocus?.isConnected && !previousFocus.closest('[hidden], [inert]')) previousFocus.focus({ preventScroll: true });
       resolve(skipped);
     };
+    let back;
+    if (onMap) {
+      back = document.createElement('button');
+      back.className = 'st-map'; back.type = 'button'; back.textContent = t('map.title');
+      back.addEventListener('click', e => { e.stopPropagation(); onMap(); finish(true); });
+      el.append(back);
+    }
     const next = () => { if (loading) return; if (++i >= total) finish(false); else void show(); };
     const onKey = (e) => {
-      if (e.key === 'Tab') {
+      if (systemKey(e)) return;
+      const code = keyCodeOf(e);
+      if (code === 'Tab') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        skip.focus({ preventScroll: true });
-      } else if (e.key === 'Escape') {
+        (back && e.target === skip ? back : skip).focus({ preventScroll: true });
+      } else if (code === 'Escape' && !e.repeat) {
         e.preventDefault();
         e.stopImmediatePropagation();
         finish(true);
-      } else if ((e.key === ' ' || e.key === 'Enter') && e.target !== skip) {
+      } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && e.target !== skip && e.target !== back) {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (!e.repeat) next();

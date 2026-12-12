@@ -2,7 +2,9 @@
 export function installDev(g) {
   const api = {
     stages: () => g.stageIds.slice(),
-    start: (id = '1-1') => { g.startStage(id, { briefing: false }); return api.state(); },
+    start: (id = '1-1') => { if (g.levels[id]) g.startStage(id, { briefing: false });
+      else if (g.stageIds.includes(id)) void g.review?.run(id);
+      return api.state(); },
     gotoStage: (id) => api.start(id),
     jumpToBoss: () => { g.stage?.jumpToBoss(); return api.state(); },
     gotoBoss: () => api.jumpToBoss(),
@@ -17,7 +19,7 @@ export function installDev(g) {
     /** 關掉正在播的劇情卡（等同按「跳過」）；沒有劇情卡回傳 false。 */
     skipStory: () => { const b = document.querySelector('#story .st-skip'); b?.click(); return !!b; },
     /** 目前劇情卡的 CG 用途 ID 與進度（沒有則 null）。 */
-    storyState: () => { const el = document.querySelector('#story'); return el ? { cg: el.querySelector('.st-img').src.match(/cg\/(cg\d+)\.webp/)?.[1] ?? null, prog: el.querySelector('.st-prog').textContent, paused: g.paused } : null; },
+    storyState: () => { const el = document.querySelector('#story'); return el ? { cg: el.querySelector('.st-img').src.match(/(?:cg|chapters)\/(cg\d+)\.webp/)?.[1] ?? null, prog: el.querySelector('.st-prog').textContent, paused: g.paused } : null; },
     skipDialog: () => { api.skipStory(); g.pres.skipCutIn(); g.hud.el.overlay.hidden = true; g.paused = false; g.briefing?.(false); return true; },
     kaiju: async (n = 1, opts) => { const { startKaiju } = await import('../kaiju/index.js'); const b = await startKaiju(g, n, opts); return b.snapshot(); },
     kaijuState: async () => (await import('../kaiju/index.js')).currentKaiju()?.snapshot() ?? null,

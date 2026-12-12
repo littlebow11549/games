@@ -10,14 +10,15 @@ export async function startKaiju(game, n = 1, opts = {}) {
   if (!response.ok) throw new Error('Kaiju data unavailable');
   const data = await response.json();
   if (opts.canStart && !opts.canStart()) return null;
+  game.input?.reset();
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; } });
-    b.onRetry = () => { current = make().start(); };
+    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; game.audio?.wantMusic && (game.audio.wantMusic = null); current = null; opts.onExit?.(); } });
+    b.onRetry = () => { current = make().start(); opts.onStart?.(current); };
     return b;
   };
   const launched = make();
   game.kaijuOn = true;
-  try { current = launched.start(); return current; }
+  try { current = launched.start(); opts.onStart?.(current); return current; }
   catch (error) { launched.teardown(); game.kaijuOn = false; current = null; throw error; }
 }
 export const currentKaiju = () => current;

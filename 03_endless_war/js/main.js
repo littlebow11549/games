@@ -1,6 +1,6 @@
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, browserFetchJson, STAGES } from './core/data.js';
-import { Input } from './core/input.js';
+import { Input, keyCodeOf, systemKey } from './core/input.js';
 import { GREYBOX } from './core/config.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
@@ -9,6 +9,7 @@ import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
+import { mountReview } from './ui/review.js';
 import { mountQuickPass } from './ui/quick-pass.js';
 import { mountWorldMap } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
@@ -22,7 +23,7 @@ const dev = !quickPass && q.get('dev') === 'all';
 const requestedStage = q.get('stage');
 const flags = {
   dev, quickPass, reduce: q.get('reduce') === '1',
-  autostart: quickPass && !STAGES.includes(requestedStage) ? STAGES[0] : requestedStage,
+  autostart: requestedStage,
   enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
 };
 // Only explicit review URLs trigger scripted demonstrations.
@@ -49,13 +50,23 @@ async function boot() {
   audio.bindUnlock(); audio.bindVisibility(); audio.music('bgm_title');
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
+  const evaluating = dev || quickPass;
+  const order = evaluating ? combat.progression.stageOrder : STAGES;
+  game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
 
   // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有戰鬥進行中可橫式。
   const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
   const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: !show() && (game.kaijuOn || game.phase === 'combat' && (!game.paused || game.blessingOpen)) ? 'combat' : 'menu', helpOpen: false }));
-  setInterval(() => { const b = gate.sync(); input.enabled = !b; }, 250);
-  addEventListener('resize', () => gate.sync());
+  input.canPlay = () => game.phase === 'combat' && !game.paused && !game.storyOn && !game.kaijuOn
+    && !game.openingActive && !game.stage?.done && !show() && !$('.ew-quick-pass[open]');
+  const syncGate = () => {
+    const blocked = gate.sync();
+    if (blocked && input.enabled) input.reset();
+    input.enabled = !blocked;
+  };
+  setInterval(syncGate, 250);
+  addEventListener('resize', syncGate);
 
   const root = document.body, V = encodeURIComponent(version);
   const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
@@ -64,8 +75,11 @@ async function boot() {
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const enterStage = async (id) => {
-    if (entering || !$('#loading').hidden) return;
+    if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
+    picked = id;
+    if (!levels[id]) return game.review?.run(id);
     entering = true;
+    input.reset();
     try {
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion });
       await showLoading(root, async () => {
@@ -81,8 +95,8 @@ async function boot() {
   const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-1': ['weiyan', 'shenting', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
     '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'shenting'] };
   const zoneOf = id => Number(id.split('-')[0]);
-  const zoneStages = zone => STAGES.filter(id => zoneOf(id) === zone);
-  const unlocked = id => save.isUnlocked(id, STAGES);
+  const zoneStages = zone => order.filter(id => zoneOf(id) === zone);
+  const unlocked = id => order.includes(id) && save.isUnlocked(id, order);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
   const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
@@ -95,7 +109,7 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t('menu.start');
+    $('#menu-start span').textContent = t(levels[picked] ? 'menu.start' : 'quick.story');
     paintParty();
   };
   const paintParty = () => {
@@ -121,7 +135,7 @@ async function boot() {
       const ok = unlocked(id);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
       b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
-      b.addEventListener('click', () => { const d = Math.sign(STAGES.indexOf(id) - STAGES.indexOf(picked)); picked = id; paintBrief(d); });
+      b.addEventListener('click', () => { const d = Math.sign(order.indexOf(id) - order.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
     paintBrief();
@@ -157,8 +171,17 @@ async function boot() {
     map.show();
     game.menuTrack = 'bgm_map';
     audio.music(game.menuTrack);
-    $('#wm-back').focus({ preventScroll: true });
+    $('.wm-node.open')?.focus({ preventScroll: true });
   };
+  if (evaluating) game.review = mountReview({ game, order, fetchJson, showMap,
+    select(id) {
+      picked = id;
+      title.hidden = true;
+      map.hide();
+      $('#menu').hidden = false;
+      buildMenu();
+    },
+  });
   const opening = $('#opening'), video = opening.querySelector('video'), playButton = $('#op-play');
   const playOpening = () => {
     if (opening.hidden || document.hidden || gate.sync()) return;
@@ -262,17 +285,70 @@ async function boot() {
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
-  mountQuickPass({ root, title, game, levels, order: STAGES, enabled: flags.quickPass,
+  // 不攔截輸入欄、瀏覽器組合鍵和對話播放器。選單保留 Tab 原生導覽。
+  window.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.repeat || game.kaijuOn || show()) return;
+    const code = keyCodeOf(e);
+    if (e.metaKey || e.altKey || e.ctrlKey || (systemKey(e) && code !== 'Escape')) return;
+    if (root.classList.contains('ew-reviewing') || game.storyOn) {
+      if (game.pres.cutActive && ['Escape', 'Enter', 'Space'].includes(code)) game.pres.skipCutIn();
+      e.preventDefault();
+      return;
+    }
+    const quick = $('.ew-quick-pass[open]');
+    if (quick) {
+      if (code === 'Escape') { quick.open = false; quick.querySelector('summary').focus(); }
+      return;
+    }
+    if (!$('#overlay').hidden) {
+      if (code === 'Escape' || (code === 'KeyP' && game.phase === 'combat')) $('#overlay .ov-close')?.click();
+      return;
+    }
+    if (game.pres.cutActive) {
+      if (code === 'Escape' || code === 'Enter') game.pres.skipCutIn();
+      return;
+    }
+    if (code === 'Escape' || code === 'KeyP') {
+      if (input.canPlay()) $('#btn-help').click();
+      else if (code === 'Escape') {
+        if (!opening.hidden) $('#op-skip').click();
+        else if (!$('#menu').hidden) showMap();
+        else if (!$('#worldmap').hidden) showTitle($('#title-start'));
+      }
+      return;
+    }
+    const direction = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[code];
+    if (!direction) return;
+    const inMap = !$('#worldmap').hidden;
+    if (!inMap && $('#menu').hidden) return;
+    const nodes = Array.from(document.querySelectorAll(inMap ? '.wm-node.open' : '#stage-list button:enabled'));
+    const index = nodes.indexOf(inMap ? document.activeElement : $('#stage-list .on'));
+    const node = nodes[(Math.max(0, index) + direction + nodes.length) % nodes.length];
+    if (!node) return;
+    e.preventDefault();
+    if (inMap) { node.focus(); node.scrollIntoView({ block: 'center' }); }
+    else { node.click(); $('#menu-start').focus({ preventScroll: true }); }
+  });
+  mountQuickPass({ root, title, game, levels, order, enabled: evaluating, picked: () => picked,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop() });
-  const directStage = flags.autostart && levels[flags.autostart];
+  const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
   title.hidden = !!(directStage || chapterPreview);
   $('#menu').hidden = !chapterPreview || !!directStage;
   $('#boot').remove();
   $('#grey-tag').hidden = !GREYBOX;
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
-  if (flags.autostart && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
-  else if (flags.dev && q.has('storyChapter')) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  if (directStage) picked = flags.autostart;
+  if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
+  else if (directStage) void game.review.run(flags.autostart);
+  else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  else if (quickPass) showMap();
+  else $('#title-start').focus({ preventScroll: true });
+  if (quickPass && q.get('show') === 'ult' && game.phase === 'combat') {
+    game.hud.overlay(t('quick.showcase'), '', [
+      [t('quick.preview'), () => void game.review.showcase()], [t('map.title'), game.review.toMap],
+    ]);
+  }
   if (review.enemyArt && flags.autostart === '1-1') {
     const stage = game.stage;
     game.fx.enemyArt.ready.then(() => {
