@@ -50,7 +50,7 @@ const GAME_LOGOS = {
   "ja": "02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding10_logo_ja.webp"
  },
  "endless-war": {
-  "zh-Hant": "assets/runtime/pic/game_center_endless_war_logo_tc_v2.webp",
+  "zh-Hant": "03_endless_war/assets/runtime/ui/ui_logo_title.webp",
   "en": "03_endless_war/assets/runtime/ui/ui_logo_title_en.webp",
   "ja": "03_endless_war/assets/runtime/ui/ui_logo_title_ja.webp"
  }
