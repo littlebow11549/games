@@ -1,0 +1,161 @@
+/* AR-040. Bronze, jade and rust. All measurements are presentation-only. */
+#kj.kj-review .side { --tone:#f5ba54; }
+#kj.kj-review .side.r { --tone:#ef7550; }
+#kj.kj-review .nm { align-items:center; margin-bottom:2px; }
+#kj.kj-review .nm strong {
+  display:flex; align-items:center; gap:7px; padding:1px 26px 2px 6px;
+  background:linear-gradient(100deg,#372411,#1b1e25 72%,#c68234);
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);
+}
+#kj.kj-review .side.r .nm strong {
+  flex-direction:row-reverse; padding:1px 6px 2px 26px;
+  background:linear-gradient(260deg,#431f1c,#241b21 72%,#bf593b);
+  clip-path:polygon(0 0,100% 0,100% 100%,14px 100%);
+}
+#kj.kj-review .nm strong::before {
+  content:''; width:7px; height:7px; transform:rotate(45deg);
+  border:2px solid var(--tone); background:#fff3b0; box-shadow:inset 0 0 0 1px #352319;
+}
+#kj.kj-review .bar { position:relative; background:#080e17; }
+#kj.kj-review .bar::after { content:''; position:absolute; inset:0; background:linear-gradient(#fff5,transparent 40%,#0003),repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#09152570 calc(10% - 1px) 10%); }
+#kj.kj-review .pips b { height:clamp(9px,3vh,14px); background:#051526b0; border:1px solid #79909e; }
+#kj.kj-review .pips b.on { background:linear-gradient(#fff9ca,var(--tone) 46%,#0003 55%),var(--tone); border-color:var(--tone); }
+#kj.kj-review .tug { overflow:visible; width:100%; border-color:#dcb880; background:linear-gradient(90deg,#d44938,#561e28); }
+#kj.kj-review .tug i { background:linear-gradient(90deg,#0a425d,#0a9baf); border-right:none; }
+#kj.kj-review .tug i::after {
+  content:''; position:absolute; top:-3px; bottom:-3px; right:-6px; width:12px; background:linear-gradient(#ffca52,#ffffce,#eda349);
+  clip-path:polygon(50% 0,100% 25%,68% 48%,100% 75%,50% 100%,0 75%,32% 48%,0 25%);
+}
+#kj.kj-review .tug b.sc { text-shadow:1px 1px 1px #000,-1px -1px 1px #000,0 1px 4px #000,1px -1px #000,-1px 1px #000; }
+#kj.kj-review:not(.clashing) .tug { display:none; }
+#kj.kj-review .cm {
+  border:none; border-radius:0; width:clamp(54px,10vw,94px); height:auto; aspect-ratio:1;
+  margin:0; right:7%; top:-3%; background:url(../assets/runtime/ui/v2/duel_cpu_claw.png) 0 0/300% 100%;
+  filter:drop-shadow(1px 2px #41130c); animation:duel-flip .19s steps(2,end) forwards,duel-claw .39s ease-out both;
+}
+#kj.kj-review .cm::before { content:none; }
+@keyframes duel-flip { to { background-position:100% 0; } }
+@keyframes duel-claw { 0%{opacity:.1;transform:translate(12%,-15%)} 24%,64%{opacity:1;transform:none} 100%{opacity:0;transform:translate(-6%,10%)} }
+#kj.kj-review.orb-ready .tg.on:not(.fake)::after {
+  content:''; position:absolute; inset:-4%; pointer-events:none;
+  background:url(../assets/runtime/ui/v2/duel_rims.png) var(--rim,0%) center/300% 100% no-repeat;
+}
+#kj.kj-review .tg.M { --rim:50%; }
+#kj.kj-review .tg.S { --rim:100%; }
+#kj.kj-review .kj-shards::before {
+  inset:-22%; background:url(../assets/runtime/ui/v2/duel_target_hit.png) 0 0/300% 100% no-repeat,radial-gradient(#fffce8 4%,#5dffefaf 25%,transparent 63%);
+  animation:duel-flip .2s steps(2,end) forwards,jade-core .37s both;
+}
+#kj.kj-review .kj-shards.still::before { animation:none; background-position:50% 0; }
+#kj.kj-review[data-cue=ready] .banner:not(:empty) {
+  width:clamp(270px,44vw,405px); aspect-ratio:4; padding:0 7%; display:grid; align-content:center;
+  background:transparent url(../assets/runtime/ui/v2/duel_round.png) center/100% 100% no-repeat;
+}
+#kj.kj-review[data-cue=ready] .banner::before,#kj.kj-review[data-cue=ready] .banner::after { display:none; }
+#kj.kj-review[data-cue=ready] .banner b { font-size:clamp(19px,6.6vh,28px); line-height:1.13; }
+#kj.kj-review[data-cue=ready] .banner small { margin:3px 0 0; font-size:clamp(12px,3.5vh,16px); }
+#kj.kj-review .banner.perfect { top:30%; }
+#kj.kj-review .banner.perfect small {
+  position:absolute; width:clamp(217px,32vw,260px); aspect-ratio:260/120;
+  left:50%; transform:translateX(-50%); top:76%; margin:0; padding-top:0;
+  background:url(../assets/runtime/ui/v2/duel_perfect.png) center/contain no-repeat; color:#ffefba;
+  font:900 clamp(12px,3.4vh,16px)/1.18 var(--display); text-shadow:0 1px #211405;
+  display:grid; align-content:center;
+}
+#kj.kj-review .banner.perfect small i { font:700 12px/1 system-ui; color:#b4fff4; }
+#kj.kj-review .acts { bottom:max(17%,calc(env(safe-area-inset-bottom) + 42px)); gap:clamp(5px,1.6vw,15px); }
+#kj.kj-review .acts button {
+  display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; position:relative; align-content:center; justify-items:start;
+  column-gap:clamp(6px,1.5vw,14px); min-width:0; width:min(24vw,172px); min-height:clamp(48px,16vh,68px);
+  padding:4px 6px 5px min(2.2vw,17px); text-align:left; border-color:#ffcf77;
+  background:linear-gradient(120deg,#234152,#101f2d 42%),#0b1d29; box-shadow:inset 0 -3px #0004;
+}
+#kj.kj-review .acts button.big { background:linear-gradient(110deg,#ffdfa2,#ffd270 52%,#de8d2f); border-color:#ffecac; }
+#kj.kj-review .acts button.wait { background:linear-gradient(110deg,#165154,#0d2d39); }
+#kj.kj-review .acts .move-title { font:900 clamp(15px,min(2.55vw,5vh),22px)/1.22 var(--display); }
+#kj.kj-review .acts .move-note { font:750 clamp(11px,3.4vh,14px)/1.4 system-ui; }
+#kj.kj-review .acts .move-gem {
+  grid-row:1/3; width:clamp(15px,3vw,25px); aspect-ratio:.85; align-self:center; background:currentColor;
+  clip-path:polygon(10% 66%,92% 0,60% 43%,94% 35%,17% 100%,39% 60%);
+}
+#kj.kj-review .acts .big .move-gem { clip-path:polygon(0 100%,12% 42%,23% 62%,48% 0,62% 50%,100% 14%,75% 89%,56% 100%,57% 67%,33% 100%); }
+#kj.kj-review .acts .wait .move-gem { clip-path:polygon(50% 0,100% 40%,100% 61%,50% 25%,0 61%,0 40%,50% 0,50% 44%,100% 80%,100% 100%,50% 69%,0 100%,0 80%,50% 44%); }
+#kj.kj-review .acts button:disabled { color:#a1a8b0; background:#242f3b; border-color:#617280; filter:none; }
+#kj.kj-review .acts button:disabled .move-gem { background:repeating-linear-gradient(45deg,#8593a2 0 3px,transparent 3px 5px); }
+#kj.kj-review .acts button:enabled:active,#kj.kj-review .ctl button:enabled:active { box-shadow:inset 0 0 0 3px #fff4bd; filter:brightness(1.18); transform:translateY(2px); }
+#kj.kj-review .acts kbd { position:absolute; right:6px; top:6px; line-height:1.15; }
+#kj.kj-review .ctl button:enabled::before { content:""; display:inline-block; width:12px; height:12px; background:currentColor; margin-right:5px; clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%); }
+#kj.kj-review:has(.sup.on) .ctl button { color:#affeef; border-color:#82d8cb; background:#124345; }
+#kj.kj-review .end.on {
+  --accent:#ffe2a3; display:flex; align-items:flex-start; gap:clamp(7px,3vh,24px); padding-left:max(7vw,env(safe-area-inset-left));
+  background:linear-gradient(104deg,#071621 9%,#081a27fc 37%,#061725e6 52%,transparent 74%),
+    var(--battle-illustration) right center/max(68%,151vh) auto no-repeat,#071520;
+}
+#kj.kj-review .end[data-result=lose] {
+  --accent:#ff9679; background:linear-gradient(104deg,#190e17 5%,#200f1af7 36%,#2d1322ec 53%,transparent 76%),
+    var(--battle-illustration) right 24%/max(62%,57vh) auto no-repeat,#110f1a;
+}
+#kj.kj-review .end small.stage-name { font-size:clamp(12px,3.8vh,18px); border:0; color:var(--accent); padding:0; }
+#kj.kj-review .end.on>span { font-size:clamp(32px,14vh,76px); line-height:1.14; }
+#kj.kj-review .duel-score {
+  display:flex; align-items:center; gap:1.5vw; border-block:1px solid #ffd79f70; padding:2vh 0;
+  width:min(48vw,420px); font:700 clamp(13px,3.85vh,20px)/1.55 system-ui;
+}
+#kj.kj-review .duel-rank {
+  display:grid; place-items:center; flex:none; position:relative; width:min(24vh,14vw,118px); aspect-ratio:1;
+  background:url(../assets/runtime/ui/v2/duel_ranks.png) var(--medal,0%) 0/400% 100%;
+  font:900 min(10vh,5vw,54px)/1 Georgia,serif; color:#ffe595; text-shadow:0 2px #8f4717;
+}
+#kj.kj-review [data-rank=A] { --medal:33.3333%; color:#81ffef; }
+#kj.kj-review [data-rank=B] { --medal:66.6667%; color:#bedbff; }
+#kj.kj-review [data-rank=C] { --medal:100%; color:#f1af80; }
+#kj.kj-review .duel-score dl { display:grid; grid-template-columns:auto auto; column-gap:8px; flex:1; margin:0; }
+#kj.kj-review .duel-score dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; color:var(--accent); }
+#kj.kj-review .end.on>div { width:min(48vw,420px); gap:10px; }
+#kj.kj-review .end.on button { min-width:0; flex:1; min-height:44px; font-size:clamp(15px,4vh,20px); }
+#kj.kj-review .end.on button:last-child::after { content:"⟶"; margin-left:1vw; }
+#kj.kj-review .rot { z-index:12; }
+@media(max-width:690px) {
+  #kj.kj-review .nm strong::before { display:none; }
+  #kj.kj-review .nm strong,#kj.kj-review .side.r .nm strong { padding-inline:4px; clip-path:none; }
+  #kj.kj-review .nm { gap:2px; }
+  #kj.kj-review .nm span { font-size:11px; }
+  #kj.kj-review .end.on>div,#kj.kj-review .duel-score { width:54vw; }
+  #kj.kj-review .acts button { width:27vw; padding-left:8px; }
+}
+@media(max-height:340px) {
+  #kj.kj-review .end.on { gap:6px; }
+  #kj.kj-review .banner.perfect { top:27%; }
+  #kj.kj-review .acts { bottom:max(18%,calc(env(safe-area-inset-bottom) + 40px)); }
+}
+#kj.kj-review .end[data-result=lose] button:first-child { background:linear-gradient(100deg,#ffe4a2,#eca83e); color:#1b1816; }
+#kj.kj-review .end[data-result=lose] button:last-child { background:#181622ee; border-color:#db9b84; color:#ffcfb9; }
+#kj.kj-review .end[data-result=lose] button:last-child::after { content:none; }
+#kj.kj-review .rd:empty { visibility:hidden; }
+#kj.kj-review .side.r .pips { padding-left:3px; }
+#kj.kj-review .banner.perfect small { text-shadow:0 2px 2px #041014,0 0 5px #062626; }
+#kj.kj-review.still .cdn,#kj.kj-review.still .tg,#kj.kj-review.still .rush u,#kj.kj-review.still .aura { animation:none; }
+#kj.kj-review .duel-score dd { text-shadow:0 1px 3px #05111a; }
+#kj.kj-review .duel-rank::after {
+  position:absolute; top:80%; background:#06141efa; padding:0 6px; color:#fff4d3;
+  content:attr(data-label); white-space:nowrap; font:700 clamp(10px,3vh,14px)/1.45 system-ui; text-shadow:none;
+}
+#kj.kj-review .duel-score { padding:2.5vh 0; }
+#kj.kj-review .acts .big .move-title { white-space:nowrap; }
+#kj.kj-review .nm span { min-width:0; text-overflow:ellipsis; overflow:hidden; }
+@media(max-width:620px) {
+  #kj.kj-review .mid-hud { width:25vw; }
+  #kj.kj-review .side .pips b { width:2.9vw; }
+  #kj.kj-review .mid-hud .tug { width:100%; }
+  #kj.kj-review .end.on { padding-left:max(4vw,env(safe-area-inset-left)); }
+  #kj.kj-review .acts .big .move-title { font-size:14px; }
+}
+.ew-polish #room-name:not(:empty)::before,.ew-polish #toast.on::before,.ew-polish #objective .tag::before {
+  content:""; display:inline-block; width:16px; height:16px; margin-right:5px; vertical-align:-3px;
+  background:url(../assets/runtime/ui/v2/duel_hud.png) 0 0/300% 100% no-repeat;
+}
+.ew-polish #toast.on::before { background-position:50% 0; }
+.ew-polish #objective .tag::before { background-position:100% 0; }
+@media(max-width:460px) {
+  .ew-polish #objective .tag::before { display:none; }
+}

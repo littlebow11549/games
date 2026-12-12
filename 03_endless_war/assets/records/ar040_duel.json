@@ -1,0 +1,195 @@
+{
+  "source": "tools/art/duel-plates.cjs",
+  "status": "review",
+  "consumer": "css/duel.css",
+  "format": "RGBA PNG",
+  "scale": 2,
+  "layout": "one row, left to right, no gutter, centered, no baked labels",
+  "sheets": [
+    {
+      "file": "assets/runtime/ui/v2/duel_hud.png",
+      "sha256": "739c1dc3981aa8191ff6a65a509bb6658aca925ef95e83ac2ecfbda4bef8bb3a",
+      "columns": 3,
+      "cell": [
+        48,
+        48
+      ],
+      "slots": [
+        {
+          "key": "hud_room",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_hud_room.png",
+          "x": 0,
+          "sha256": "5d219b11f39e79fbb2054bc7c1e39c232019b84af28006714310345a2df76081"
+        },
+        {
+          "key": "hud_notice",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_hud_notice.png",
+          "x": 48,
+          "sha256": "18194aef16d7008a507f74828ce09c56f156f055488ccd8840653986f4fd6ea8"
+        },
+        {
+          "key": "hud_goal",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_hud_goal.png",
+          "x": 96,
+          "sha256": "da38cf0ed97a586cf25ef356360a43745040ccc43ddf0d8d4cac330f8e772fcc"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_ranks.png",
+      "sha256": "b21bf7d614970ce643f746e1ffd8fb2275b3c9022845ce9db795c74a692e0cf3",
+      "columns": 4,
+      "cell": [
+        192,
+        192
+      ],
+      "slots": [
+        {
+          "key": "result_badge_s",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_result_badge_s.png",
+          "x": 0,
+          "sha256": "61a7abadc8d26ee5f914eb1908b9b48cdb8e7989293c1a40727a4218eecab794"
+        },
+        {
+          "key": "result_badge_a",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_result_badge_a.png",
+          "x": 192,
+          "sha256": "64dfb12004b46c06a624e4f32c54957c63158cabf30139ffba19ca99b7bdae3f"
+        },
+        {
+          "key": "result_badge_b",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_result_badge_b.png",
+          "x": 384,
+          "sha256": "5023b9efe95b9e26897f1f2d5a6f533595538eb5d2ba97fc1ccfeccfcd597c17"
+        },
+        {
+          "key": "result_badge_c",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_result_badge_c.png",
+          "x": 576,
+          "sha256": "742ffba1b59b236506cbff256391507f21ee6dafe115188e00a4ce19204d958e"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_rims.png",
+      "sha256": "443fb37bc306a75e5c3c5e27ed06c733fdf2030a009f6d2530a2234abf2c2bc6",
+      "columns": 3,
+      "cell": [
+        340,
+        340
+      ],
+      "slots": [
+        {
+          "key": "kaiju_target_rim_l",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_rim_l.png",
+          "x": 0,
+          "sha256": "ff02fc631323c66124bdca82b19d40f8b8a96793a90eea603d51d403f9f468c7"
+        },
+        {
+          "key": "kaiju_target_rim_m",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_rim_m.png",
+          "x": 340,
+          "sha256": "7bdd2d102ebd4d7ff342ae798f3710c136be658e4037bbddd0334e9a56c66a42"
+        },
+        {
+          "key": "kaiju_target_rim_s",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_rim_s.png",
+          "x": 680,
+          "sha256": "609454a2a3ea82a139d430fbd83ac68d55980207c7ee52c46db94c98a5fd0ea5"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_target_hit.png",
+      "sha256": "828928735609d7cc4b866b4cf9653342f819bb16cbe0182de3ebed312a99121e",
+      "columns": 3,
+      "cell": [
+        340,
+        340
+      ],
+      "slots": [
+        {
+          "key": "kaiju_target_hit_1",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_hit_1.png",
+          "x": 0,
+          "sha256": "efce06f88b230a615efbcce2ea99b68d337f4558872384feac84eab1b633d17d"
+        },
+        {
+          "key": "kaiju_target_hit_2",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_hit_2.png",
+          "x": 340,
+          "sha256": "cdccebff605b5071bed3a2ac4deed7ba1987bf318db04e05742cad6e981bb9a2"
+        },
+        {
+          "key": "kaiju_target_hit_3",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_target_hit_3.png",
+          "x": 680,
+          "sha256": "67be99927819f6db72d191c4da8e37ff77d4f1a51bd6aa12eca21d87485ee06c"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_cpu_claw.png",
+      "sha256": "63d519c3b1d170942798af8c2f1e8e7ce31568d0b128a41b0a32cd476d065d50",
+      "columns": 3,
+      "cell": [
+        340,
+        340
+      ],
+      "slots": [
+        {
+          "key": "kaiju_cpu_claw_1",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_cpu_claw_1.png",
+          "x": 0,
+          "sha256": "b7890f2b23855a0fbb18182719a845afde4f0bec8334cc8a8ab78f4da7eb9508"
+        },
+        {
+          "key": "kaiju_cpu_claw_2",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_cpu_claw_2.png",
+          "x": 340,
+          "sha256": "2d710ef972f930c3df6b088e5b3d3b4763e7829ee33760d6f54c45721b701976"
+        },
+        {
+          "key": "kaiju_cpu_claw_3",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_cpu_claw_3.png",
+          "x": 680,
+          "sha256": "519701684468e91d8f2c7e9790628749572d88c400839e91b0d243139f25f25c"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_round.png",
+      "sha256": "7c5b4a8dd6eb72df712ff20f3821d75703bc6e1adf934d4b68b87b3800e8d1a6",
+      "columns": 1,
+      "cell": [
+        720,
+        180
+      ],
+      "slots": [
+        {
+          "key": "kaiju_round_plate",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_round_plate.png",
+          "x": 0,
+          "sha256": "1748c58a872b030076785c0402ef20240b97870ca125e6d027952b0a4e3f3720"
+        }
+      ]
+    },
+    {
+      "file": "assets/runtime/ui/v2/duel_perfect.png",
+      "sha256": "4cf908abadeb8057af82f0d1490f6f6fa5b69a0ef8798086721eb2580fb898ba",
+      "columns": 1,
+      "cell": [
+        520,
+        240
+      ],
+      "slots": [
+        {
+          "key": "kaiju_perfect_stamp",
+          "file": "assets/source/pic/ui/ar040_v2/endless_war_ui_kaiju_perfect_stamp.png",
+          "x": 0,
+          "sha256": "df3ac9ecd451a35125a54e5f18b1b0ccca889a562bbaab664f3f8bc91b979cb0"
+        }
+      ]
+    }
+  ]
+}
