@@ -56,3 +56,9 @@
 - 新增 `.claude/skills/oss-game-tools/SKILL.md`：外部開源工具（Effekseer、Recast Navigation、Godot Voxel、ozz-animation）引入門檻、適配結論與 Recast 接入步驟。結論：目前皆不引入；Recast 待敵人卡牆等觸發條件成立且使用者同意後再接。
 - 純文件改動，未動程式、未跑 UI 驗證、未發布。
 - 1-1 3D 美術接入仍在等 GLB 原檔（model01–03、prop_nestcore、1-1 場景包），repo 與各分支皆無。
+
+## 2026-12-13 進度同步
+
+- 共同分支 `claude/fervent-ride-4h0vjm` 已到 `87cab6f9`（VERSION 20261214a2），比本工作分支多 150 個提交，Pages 部署 success。
+- 三主角 GLB（model01–03）、1-1／1-2 場景（stage11／stage12）、巢核 prop_nestcore 已由另一條線於 `27c9c5b0`（12/12）接入，`js/world/stage11-art.js` 負責。本工作分支先前的「找不到 GLB」結論僅限當時查到的分支，已過時。
+- 共同分支已有自己的 worldmap、敵人血條貼圖、搖桿 releaseAll。本工作分支 WIP `50b18e1`（主選單／搖桿／血條／總監修正）未合入，與現行主線大幅分歧，不建議硬合；後續工作應從共同分支最新版開新分支。
