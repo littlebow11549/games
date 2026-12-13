@@ -77,6 +77,7 @@ export class Game {
   }
 
   startStage(id, { briefing = true } = {}) {
+    delete this.root.dataset.clearedDuel;
     this.prepareTeamMotion();
     this.fx.ultimates ??= new TeamMotion(this);
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
@@ -138,8 +139,7 @@ export class Game {
       this.storyOn = false;
       this.input.reset();
       if (outcome === 'win' || (outcome === 'skip' && skippable)) {
-        if (this.flags.director || stage.id === '2-2') stage.beat('after_duel', result);
-        else result();
+        this.finishDuel(stage, result);
       } else this.toMenu();
     };
     try {
@@ -160,6 +160,19 @@ export class Game {
     }
   }
 
+  finishDuel(stage, result) {
+    // Cover the retired arena before the first post-battle shot decodes.
+    this.root.dataset.clearedDuel = stage.id;
+    const finish = () => {
+      if (this.stage !== stage) return;
+      result(); // Snapshot stats and the next destination before releasing the maze.
+      this.cleanup();
+      this.phase = 'result';
+    };
+    if (this.flags.director || stage.id === '2-2') stage.beat('after_duel', finish);
+    else finish();
+  }
+
   briefing(on) {
     if (!on) return;
     this.briefingOn = true;
@@ -176,7 +189,7 @@ export class Game {
     this.stage?.dispose(); this.stage = null; this.audio?.ambient([]);
   }
 
-  toMenu() { this.cleanup(); this.phase = 'menu'; this.hud.closeOverlay(); this.root.querySelector('#menu').hidden = false; this.root.dispatchEvent(new Event('menu')); }
+  toMenu() { delete this.root.dataset.clearedDuel; this.cleanup(); this.phase = 'menu'; this.hud.closeOverlay(); this.root.querySelector('#menu').hidden = false; this.root.dispatchEvent(new Event('menu')); }
   nextStageId() { return this.stageIds[this.stageIds.indexOf(this.stage.id) + 1] ?? null; }
 
   // ---------- 服務 ----------
@@ -215,7 +228,7 @@ export class Game {
     if (!id || !target) return;
     const p = this.toScreen(target.x, (target.def?.height ?? target.height ?? 1.5) + 0.5, target.z);
     let art;
-    if (this.cityReview) {
+    if (this.cityReview || ['en','ja'].includes(globalThis.document?.documentElement?.lang)) {
       const avoid = [];
       for (const actor of [this.party.active, this.stage?.boss]) {
         if (!actor || actor.dead) continue;
@@ -270,6 +283,7 @@ export class Game {
 
   updateMusic() {
     const a = this.audio, s = this.stage; if (!a || this.kaijuOn) return;
+    if (this.phase === 'result') return a.stageMusic('bgm_win', null);
     const r = s?.activeRoom;
     a.stageMusic(musicFor({ phase: this.phase, menuTrack: this.menuTrack ?? null, returned: !!this.hasPlayed, stageId: s?.id, bellPuzzle: s?.bellPuzzle, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, awakening: this.awakening, result: s?.done ? this.result : null }), this.phase === 'combat' && !s?.done ? s ?? null : null);
   }

@@ -19,3 +19,22 @@ export function browserFetchJson(version) {
     return r.json();
   };
 }
+
+// Only translate display strings in the freshly loaded records. Slugs and gameplay keys stay stable.
+const DISPLAY_FIELDS = new Set(['nameZh', 'titleZh', 'descZh', 'abilityZh', 'beastZh', 'lineZh', 'wipeRuleZh']);
+export function localizeRecords(data, fields) {
+  if (!fields || !data || typeof data !== 'object') return;
+  for (const [key, value] of Object.entries(data)) {
+    if (DISPLAY_FIELDS.has(key) && typeof value === 'string' && Object.hasOwn(fields, value)) data[key] = fields[value];
+    else if (value && typeof value === 'object') localizeRecords(value, fields);
+  }
+}
+
+export function localizeLevel(level, fields) {
+  if (!fields) return level;
+  level.title = fields[level.title] ?? level.title;
+  for (const room of level.rooms) {
+    if (fields[room.name]) room.label = room.name = fields[room.name];
+  }
+  return level;
+}

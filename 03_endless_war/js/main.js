@@ -1,5 +1,5 @@
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
-import { loadAll, browserFetchJson, STAGES } from './core/data.js';
+import { loadAll, localizeRecords, localizeLevel, browserFetchJson, STAGES } from './core/data.js';
 import { Input, keyCodeOf, systemKey, lockTouchZoom } from './core/input.js';
 import { Save } from './core/save.js';
 import { Game } from './core/game.js';
@@ -48,7 +48,7 @@ async function boot() {
   const createSave = () => new Save(flags.dev || flags.quickPass, flags.quickPass ? null : undefined);
   let save = createSave();
   if (quickPass) Object.assign(save.settings, new Save(false).settings);
-  // 語系：網址 ?lang= 優先，其次存檔設定；劇情文字目前只有繁中。
+  // 語系：網址 ?lang= 優先，其次存檔設定。
   const LANGS = ['zh-Hant', 'en', 'ja'], qLang = new URLSearchParams(location.search).get('lang');
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
   document.documentElement.lang = lang;
@@ -65,14 +65,17 @@ async function boot() {
   poster.src = `assets/runtime/bg/title_trio_v5.webp?v=${version}`;
   const art = Promise.allSettled([logo.decode(), poster.decode(), $('.boot-scene').decode()]);
   progress(20);
-  const [{ combat, levels, audio: catalog }] = await Promise.all([
+  const [{ combat, levels, audio: catalog }, fields] = await Promise.all([
     loadAll(fetchJson),
+    lang === 'zh-Hant' ? null : fetchJson('i18n/fields.' + lang + '.json'),
     loadLang(fetchJson, lang).then(() => {
       $('.boot-status span').textContent = t('boot.loading');
       progress(42);
-      return loadStory(fetchJson);
+      return loadStory(fetchJson, lang);
     }),
   ]);
+  localizeRecords(combat, fields);
+  for (const level of Object.values(levels)) localizeLevel(level, fields);
   progress(68);
   flags.director = await loadCityScript(fetchJson);
   applyDom(document);
@@ -117,7 +120,7 @@ async function boot() {
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const loadMaze = async id => {
-    if (id === '6-1') levels[id] ??= await fetchJson('levels/' + id + '.dungeon.json');
+    if (id === '6-1') levels[id] ??= localizeLevel(await fetchJson('levels/' + id + '.dungeon.json'), fields);
   };
   const enterStage = async (id) => {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;

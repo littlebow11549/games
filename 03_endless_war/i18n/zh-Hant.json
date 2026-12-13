@@ -391,8 +391,7 @@
  "quick.skipFight": "略過決戰",
  "quick.loadFailed": "載入失敗，請回地圖重試。",
  "menu.stage.6-1": "鏡淵",
- "menu.desc.6-1": "敲響青銅鐘，阻止災難一場場重演。"
-,
+ "menu.desc.6-1": "敲響青銅鐘，阻止災難一場場重演。",
  "duel.qiLost": "鬥氣 −{n}",
  "duel.emptyQiHit": "鬥氣耗盡 · 傷害 ×{n}",
  "duel.counterClash": "敵方先攻，搶珠蓄力準備防守",
@@ -420,5 +419,7 @@
  "duel.banter.dijiang.0.c": "這一幕，我已看過太多次。",
  "duel.banter.dijiang.0.p": "那你這次看仔細。",
  "duel.banter.dijiang.1.c": "你總會回到這裡。",
- "duel.banter.dijiang.1.p": "但這次，我不照你的劇本走。"
+ "duel.banter.dijiang.1.p": "但這次，我不照你的劇本走。",
+ "ed.staffLabel": "製作團隊",
+ "duel.dijiang": "帝江"
 }

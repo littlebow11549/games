@@ -46,6 +46,15 @@ export function buildSettings(g) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.lang = id; b.textContent = name; b.lang = id; b.classList.toggle('on', id === cur);
     b.addEventListener('click', () => {
       if (id === cur) return; S.lang = id; save();
+      // Review sessions do not persist a save. Keep explicit URL overrides in sync too.
+      const pages = window.frameElement?.id === 'ew-h5' ? [window, window.parent] : [window];
+      for (const page of pages) {
+        const url = new URL(page.location.href);
+        if (url.searchParams.has('lang') || g.flags?.quickPass || url.searchParams.has('quickpass')) {
+          url.searchParams.set('lang', id);
+          page.history.replaceState(page.history.state, '', url);
+        }
+      }
       for (const x of langRow.querySelectorAll('button')) x.classList.toggle('on', x === b);
       if (g.phase === 'menu') { location.reload(); return; }
       g.pendingLangReload = true; g.hud?.toast?.(t('set.langLater'));

@@ -72,3 +72,16 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 #story .st-actions .st-speed { --tool-width:52px; font-size:13px; font-variant-numeric:tabular-nums; }
 #story .st-speed:has(+ .st-mode[data-playing="true"]) { color:#ffe099; }
 #story .st-speed:has(+ .st-mode[data-playing="true"])::before { border-color:#f6ca75; background:#271a0ded; }
+
+/* Xiangliu's boat interlude hides combat pause. Give Skip the outside slot. */
+#kj[data-kaiju="xiangliu"] > .ew-encounter-film[data-move-film="port-boat"] .ew-film-skip {
+  right:max(6px, env(safe-area-inset-right, 0px));
+}
+#kj[data-kaiju="xiangliu"] > #story.kj-story {
+  width:auto;
+  right:max(6px, env(safe-area-inset-right, 0px));
+  left:max(6px, env(safe-area-inset-left, 0px));
+  padding-right:0;
+}
+body:has(#kj[data-kaiju="xiangliu"] > [data-move-film="port-boat"]) .kj-pause-ui { display:none; }
+.kj-pause-ui:lang(en) .kj-pause-stats { flex-wrap:wrap; row-gap:1px; }

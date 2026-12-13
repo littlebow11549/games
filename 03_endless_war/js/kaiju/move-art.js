@@ -1,6 +1,6 @@
 // A film and its illustrated fallback share the same strike lettering and palette.
 import { t } from '../core/i18n.js';
-
+import { titleURL, ultimateTitle } from '../ui/ultimate.js';
 
 const colors = {
   weiyan: ['#ff6b16','#ad1300','#ffcc27','#fff5c3'],
@@ -28,9 +28,9 @@ export function movePath(actor) {
 
 export function moveTitle(actor,kind,lang='zh-Hant') {
   if (kind === 'wait') return 'ui/ult-gallery/title_duel_' + actor + '_wait_' + lang + '.webp';
-  const file = actor === 'bifang' && kind === 'big' ? 'weiyan_zh-Hant.png' :
-    'duel_' + actor + '_' + kind + '_zh-Hant.webp';
-  return 'ui/ult-gallery/title_' + file;
+  if (actor === 'bifang' && kind === 'big') return ultimateTitle('weiyan',lang);
+  if (lang === 'en' || lang === 'ja') return '../../i18n/lettering/duel_' + actor + '.svg#' + kind + '-' + lang;
+  return 'ui/ult-gallery/title_duel_' + actor + '_' + kind + '_zh-Hant.webp';
 }
 
 function moveName(actor,kind) {
@@ -43,7 +43,7 @@ function titleImage(actor,kind) {
   img.draggable = false;
   img.className = 'selected';
   const lang = document.documentElement?.lang || 'zh-Hant';
-  img.src = 'assets/runtime/' + moveTitle(actor,kind,lang) + '?v=' + globalThis.EW.VERSION;
+  img.src = titleURL(moveTitle(actor,kind,lang));
   return img;
 }
 

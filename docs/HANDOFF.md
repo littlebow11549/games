@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[繁中、英文、日文與巨靈戰後流程 a2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a2)。
+
 《無盡之戰》[鎖定箭頭與巨靈戰暫停 a1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a1)。
 
 《無盡之戰》[月璃、搶珠與畢方焚天 j9](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j9)。

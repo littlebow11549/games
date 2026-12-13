@@ -89,7 +89,7 @@ export async function loadCityScript(fetchJson) {
       WAIST_UP_CGS.add(id);
       inserts.set(id, lines.map(([speaker, text, expression, lineImage, coveredBy], i) => {
         const key = 'story.city.' + id + '.' + i;
-        addDict({ [key]: text });
+        addDict({ [key]: localizedLines[key] ?? text });
         return { coveredBy, img: lineImage || img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
       }));
     }
@@ -185,9 +185,13 @@ const url = (id) => id.startsWith('keyart_')
   : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
-  const payload = await fetchJson('data/story/review.zh-Hant.json');
+  const [payload, translation] = await Promise.all([
+    fetchJson('data/story/review.zh-Hant.json'),
+    storyLang === 'zh-Hant' ? null : fetchJson('i18n/review.' + storyLang + '.json'),
+  ]);
   scripts.cgs.push(...payload.cgs);
   addDict(payload.text);
+  addDict(translation);
   for (const id of ['restoration','duel6',...Object.values(MIRROR_BEATS).flat()]) {
     if (!payload[id]) continue;
     inserts.set(id, payload[id]);
@@ -202,11 +206,23 @@ export async function loadExtraChapter(fetchJson) {
     WAIST_UP_CGS.add(id);
   }
 }
-let scripts = null;
+let scripts = null, storyLang = 'zh-Hant', localizedLines = {};
 
 /** 開機時載入劇情腳本與文字（失敗只退回舊文字，不擋遊戲）。 */
 export async function loadStory(fetchJson, lang = 'zh-Hant') {
-  try { const payload = await fetchJson(`data/story/public.${lang}.json`); scripts = payload; reviewImages.clear(); addDict(payload.text); } catch { scripts = null; }
+  storyLang = lang;
+  inserts.clear();
+  reviewImages.clear();
+  localizedLines = {};
+  try {
+    scripts = await fetchJson('data/story/public.zh-Hant.json');
+    addDict(scripts.text);
+  } catch { scripts = null; return; }
+  // Share the shot list, portraits and film coverage across languages.
+  if (lang !== 'zh-Hant') {
+    localizedLines = await fetchJson('i18n/lines.' + lang + '.json');
+    addDict(localizedLines);
+  }
 }
 
 /** 一組 CG id → 逐句清單 [{ img, speaker, key, portrait }]。 */

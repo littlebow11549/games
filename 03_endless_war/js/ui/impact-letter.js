@@ -1,3 +1,5 @@
+import { impactGlyphs } from './impact-glyphs.js';
+
 // Original cut lettering in a 100-unit em. Each radical is drawn with
 // tapered wedges so the silhouette survives the small combat HUD scale.
 const bar=(x,y,w,h=8)=>`M${x} ${y}q${w*.52} 2 ${w} -3l-3 ${h*.72} 3 ${h*.63}q${-w*.63} -1 ${-w+4} 2Z`;
@@ -51,13 +53,15 @@ const colors={
 const defaults={pi:'shenting',weng:'shenting',qiang:'yueli',hua:'hailan',xiu:'baizhi',ka:'shipo'};
 let serial=0;
 
-export function letterArt(id,hero) {
+export function letterArt(id,hero,label) {
   const key=id.slice(4);
   if(!Object.hasOwn(glyph,key))return '';
   const [top,mid,low,tip]=colors[hero] ?? colors[defaults[key]] ?? colors.weiyan;
-  const n='ewGlyph'+(++serial), path=glyph[key];
+  const n='ewGlyph'+(++serial);
+  if (label && !Object.hasOwn(impactGlyphs,label)) return '';
+  const path=label ? impactGlyphs[label] : glyph[key];
   // Keep the counters of the dense characters open at mobile resolution.
-  const edge=['hong','qiang','pi','hua'].includes(key)?4.6:6.8;
+  const edge=label ? 5.5 : ['hong','qiang','pi','hua'].includes(key)?4.6:6.8;
   return `<svg viewBox="-37 -22 177 152" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="${n}g" x1="0" y1="0" x2=".12" y2="1">

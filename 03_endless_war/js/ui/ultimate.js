@@ -13,26 +13,43 @@ export const ULT_STYLE = {
   divine:   [158, -34, 0, '#ff5230', '#bf0023', '#ffb322', '#fffed3'],
 };
 
-// The raster art spells these exact titles. Never pair it with a different translation or skill.
+// Paths are relative to assets/runtime, including the localized SVG sheets.
+// Keep the cache key before the fragment so the browser selects the right card.
+export function titleURL(file) {
+  const [path, fragment] = file.split('#');
+  return 'assets/runtime/' + path + '?v=' + (globalThis.EW?.VERSION ?? '0') + (fragment ? '#' + fragment : '');
+}
+
+export function ultimateTitle(key, lang) {
+  if (lang === 'en' || lang === 'ja') {
+    const actor = key.startsWith('bond_') ? key.split('_')[1] : key;
+    return '../../i18n/lettering/title_' + actor + '.svg#' + key + '-' + lang;
+  }
+  return 'ui/ult-gallery/title_' + key + '_zh-Hant.png';
+}
+
+// Never pair a title with another skill or translation.
 export function warmTitle(root, key, requestedName) {
-  if (key === 'summon_zhuyan' || document.documentElement.lang !== 'zh-Hant') return;
+  const lang = document.documentElement.lang;
+  if (key === 'summon_zhuyan' || !['zh-Hant','en','ja'].includes(lang)) return;
   if (key === 'weiyan-bifang') key = 'weiyan';
   const name = key.startsWith('bond_') ? t('combat.bond.' + key + '.name') : t(key === 'divine' ? 'quick.divineName' : 'combat.ult.' + key + '_ult.name');
   if (requestedName !== undefined && requestedName !== name) return;
   const mark = root.querySelector('.ult-mark');
   if (!mark) return;
-  let img = mark.querySelector('[data-title="' + key + '"]');
+  let img = mark.querySelector('[data-title="' + key + '"][lang="' + lang + '"]');
   if (img) return img;
   img = new Image();
   img.dataset.title = key;
+  img.lang = lang;
   img.alt = name;
   img.draggable = false;
-  img.src = 'assets/runtime/ui/ult-gallery/title_' + key + '_zh-Hant.png?v=' + (globalThis.EW?.VERSION ?? '0');
+  img.src = titleURL(ultimateTitle(key,lang));
   mark.append(img);
   return img;
 }
 
-// Localised fallback for translations without finished lettering.
+// Live, localised fallback for failed downloads and custom skill names.
 function lettering() {
   const el = document.createElement('div');
   el.className = 'ult-mark';

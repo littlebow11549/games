@@ -69,7 +69,7 @@ export class KaijuBattle {
     this.alive = true; this.k = this.data.kaiju[this.kaijuIndex]; this.v = buildView(this.root, this.rotateArt, this.k.slug);
     for (const { id } of Object.values(this.data.shared.support)) this.v.prepareSupport(id);
     this.v.el.classList.toggle('kj-review', !!this.evaluating);
-    this.foe = this.evaluating && this.kaijuIndex < 5 ? t('duel.' + this.k.slug) : this.k.nameZh;
+    this.foe = this.form ? this.k.nameZh : t('duel.' + this.k.slug);
     if (this.form || this.k.slug === 'dijiang') this.v.el.dataset.form = this.form || 'true';
     if (this.evaluating) {
       this.stats = { hits:0, total:0, first:0 };

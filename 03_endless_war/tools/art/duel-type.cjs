@@ -1,28 +1,62 @@
 // Build transparent move wordmarks. Supply NotoSerifCJKtc-Black.otf
 // (OFL, same master as ultimate-type.py). Node + sharp; fontTools extracts vector outlines.
-const fs = require('node:fs');
-const sharp = require('sharp');
+
+const localized = process.argv.includes('--localized');
 const {execFileSync} = require('node:child_process');
 const {resolve} = require('node:path');
 const root = resolve(__dirname,'../..');
 const titles = Object.entries(require(root+'/i18n/zh-Hant.json'))
   .filter(([key]) => key.startsWith('duel.move.') && key !== 'duel.move.bifang.big');
 const charge = ['zh-Hant','ja','en'].map(lang => [lang,require(root+'/i18n/'+lang+'.json')['dev.kaiju.wait']]);
-const chars = [...new Set([...titles,...charge].map(([,title]) => title).join(''))].join('');
-const [outlines,advance] = JSON.parse(execFileSync('python', ['-c', `
+const translations = localized ? ['en','ja'].map(lang => [lang, require(root+'/i18n/'+lang+'.json')]) : [];
+const titleKey = /^(duel\.move\..+|combat\.ono\..+|combat\.(ult|bond)\..+\.name|quick\.divineName)$/;
+const words = localized ? translations.flatMap(([,dict]) => Object.entries(dict).filter(([k]) => titleKey.test(k))) : [...titles,...charge];
+const chars = [...new Set(words.map(([,title]) => localized ? title+title.toUpperCase() : title).join(''))].join('');
+const [outlines,advance,impacts] = JSON.parse(execFileSync('python', ['-c', `
 import sys,json
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 font=TTFont(sys.argv[1])
 glyphs=font.getGlyphSet()
+cmap=font.getBestCmap().copy()
+# The TC master also carries Japanese-specific shapes, selected via OpenType locl.
+if sys.argv[3]=='localized':
+    gsub=font['GSUB'].table
+    hani=next(s.Script for s in gsub.ScriptList.ScriptRecord if s.ScriptTag=='hani')
+    jan=next(s.LangSys for s in hani.LangSysRecord if s.LangSysTag=='JAN ')
+    for i in jan.FeatureIndex:
+        f=gsub.FeatureList.FeatureRecord[i]
+        if f.FeatureTag!='locl': continue
+        for j in f.Feature.LookupListIndex:
+            for st in gsub.LookupList.Lookup[j].SubTable:
+                st=getattr(st,"ExtSubTable",st)
+                for c in sys.argv[2]:
+                    if ord(c)>=0x3000:
+                        cmap[ord(c)]=st.mapping.get(cmap[ord(c)],cmap[ord(c)])
 out={}
 for c in sys.argv[2]:
     pen=SVGPathPen(glyphs)
-    glyphs[font.getBestCmap()[ord(c)]].draw(pen)
+    glyphs[cmap[ord(c)]].draw(pen)
     out[c]=pen.getCommands()
-widths = {c:font['hmtx'][font.getBestCmap()[ord(c)]][0] for c in sys.argv[2]}
-print(json.dumps([out,widths],ensure_ascii=False))
-`,process.argv[2],chars]));
+widths = {c:font['hmtx'][cmap[ord(c)]][0] for c in sys.argv[2]}
+# Fit the impact word into the same 100 em local coordinate system as the
+# original single-character drawings. The game adds shear, rim and cast shadow.
+impacts={}
+for word in json.loads(sys.argv[4]):
+    latin=word.isascii()
+    total=sum(widths[c]+50 for c in word)-50
+    scale=134/total
+    pen=SVGPathPen(glyphs,ntos=lambda x: str(round(x,1)).removesuffix('.0'))
+    x=-17
+    for c in word:
+        transform=(scale,0,0,-.084 if latin else -.069,x,82 if latin else 76)
+        glyphs[cmap[ord(c)]].draw(TransformPen(pen,transform))
+        x+=scale*(widths[c]+50)
+    impacts[word]=pen.getCommands()
+print(json.dumps([out,widths,impacts],ensure_ascii=False))
+`,process.argv[2],chars,localized?'localized':'original',
+ JSON.stringify(words.filter(([k])=>k.startsWith('combat.ono.')).map(([,v])=>v))]));
 // The longest cuts run with the attack direction. Keep interior counters open.
 const cuts = {
  '一':'M-18 440 Q486 421 1020 561 L947 387 Q433 394 -13 297 Z',
@@ -82,9 +116,11 @@ async function render(id,title,lang='zh-Hant') {
  <use href="#name" y="3" fill="url(#face)" stroke="url(#face)" stroke-width="0"/>
  </g></svg>`;
  const file=root+'/assets/runtime/ui/ult-gallery/title_duel_'+id+'_'+lang+'.webp';
- await sharp(Buffer.from(svg)).resize(width/4).webp({lossless:true}).toFile(file);
+ await require('sharp')(Buffer.from(svg)).resize(width/4).webp({lossless:true}).toFile(file);
 }
-(async()=>{
+if (localized) {
+ require('./localized-titles.cjs')({root,translations,outlines:{...outlines,...cuts},advance,enamel,impacts});
+} else (async()=>{
  if (!process.argv.includes('--charge-only')) {
    for (const [key,title] of titles) await render(key.split('.').slice(2).join('_'),title);
  }

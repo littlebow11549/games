@@ -121,8 +121,8 @@ export class Presentation {
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal', art = null) {
     const def = this.onoSet[id]; if (!def) return false;
-    const label = this.root.classList?.contains('ew-polish') && hasKey(def.key) ? t(def.key) : def.zh;
-    const vector = art && label === def.zh ? letterArt(id,art.hero) : null;
+    const label = hasKey(def.key) ? t(def.key) : def.zh;
+    const vector = art ? letterArt(id,art.hero,label === def.zh ? null : label) : null;
     const spot = vector && placeLetter(this.root,sx,sy,art.avoid);
     if (vector && !spot) { this.audio?.playOno(id); return false; }
     const r = this.ono.push(this.clock, { id, priority });

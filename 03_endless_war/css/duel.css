@@ -159,3 +159,11 @@
 @media(max-width:460px) {
   .ew-polish #objective .tag::before { display:none; }
 }
+
+/* Reserve the numeric column for HP, including the longer final forms. */
+#kj.kj-review:lang(en) .side .nm span { flex:none; font-size:clamp(10px,1.65vw,14px); }
+#kj.kj-review:lang(en) .side .nm strong { font-size:clamp(12px,2vw,18px); }
+#kj.kj-review:lang(en)[data-kaiju="dijiang"] .side .nm strong {
+  font-size:clamp(11px,1.65vw,16px); padding-inline:5px; clip-path:none; letter-spacing:-.02em;
+}
+#kj.kj-review:lang(en)[data-kaiju="dijiang"] .side .nm strong::before { display:none; }

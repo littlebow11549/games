@@ -7,7 +7,8 @@ export const cueSeconds = [0,4,8,12,16,20,25.2,28.8];
 export async function showEnding(game, preview = false) {
   const box = document.createElement('section');
   box.id = 'story'; box.className = 'mirror-ending';
-  box.innerHTML = '<figure></figure><p aria-live="polite"></p><div><small>STAFF</small><strong>LilinS</strong><span></span><em></em></div><button class="st-skip"></button>';
+  box.innerHTML = '<figure></figure><p aria-live="polite"></p><div><small></small><strong>LilinS</strong><span></span><em></em></div><button class="st-skip"></button>';
+  box.querySelector('small').textContent = t('ed.staffLabel');
   const figure = box.querySelector('figure'), caption = box.querySelector('p'), skip = box.querySelector('button');
   const images = endingPlates.map(file => {
     const image = new Image();
@@ -80,10 +81,10 @@ export function showLanternEnding(game, preview = false) {
 
 // Loaded exclusively by the true victory path or its explicit review link.
 export function showRestoration(game, preview = false) {
-  return playFilm(game, preview || game.reduceMotion, 'assets/review/mirror/restoration', 'ed.restore', 'zh-Hant');
+  return playFilm(game, preview || game.reduceMotion, 'assets/review/mirror/restoration', 'ed.restore');
 }
 
-async function playFilm(game, preview, path, title, fixedLang) {
+async function playFilm(game, preview, path, title) {
   if (game.openingActive) return false;
   const box = document.createElement('section');
   box.id = 'story'; box.className = 'lantern-ending';
@@ -142,7 +143,7 @@ async function playFilm(game, preview, path, title, fixedLang) {
       };
       addEventListener('keydown',key,true);
       document.addEventListener('visibilitychange',visibility);
-      const lang = fixedLang ?? (['zh-Hant', 'en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant');
+      const lang = (['zh-Hant', 'en', 'ja'].includes(document.documentElement.lang) ? document.documentElement.lang : 'zh-Hant');
       const lyrics = video.querySelector('track');
       lyrics.srclang = lang;
       lyrics.label = t('lang.' + lang);
