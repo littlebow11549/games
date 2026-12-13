@@ -1,0 +1,80 @@
+// Build transparent Traditional Chinese move wordmarks. Supply NotoSerifCJKtc-Black.otf
+// (OFL, same master as ultimate-type.py). Node + sharp; fontTools extracts vector outlines.
+const fs = require('node:fs');
+const sharp = require('sharp');
+const {execFileSync} = require('node:child_process');
+const {resolve} = require('node:path');
+const root = resolve(__dirname,'../..');
+const titles = Object.entries(require(root+'/i18n/zh-Hant.json'))
+  .filter(([key]) => key.startsWith('duel.move.') && key !== 'duel.move.bifang.big');
+const chars = [...new Set(titles.map(([,title]) => title).join(''))].join('');
+const outlines = JSON.parse(execFileSync('python', ['-c', `
+import sys,json
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+font=TTFont(sys.argv[1])
+glyphs=font.getGlyphSet()
+out={}
+for c in sys.argv[2]:
+    pen=SVGPathPen(glyphs)
+    glyphs[font.getBestCmap()[ord(c)]].draw(pen)
+    out[c]=pen.getCommands()
+print(json.dumps(out,ensure_ascii=False))
+`,process.argv[2],chars]));
+// The longest cuts run with the attack direction. Keep interior counters open.
+const cuts = {
+ '一':'M-18 440 Q486 421 1020 561 L947 387 Q433 394 -13 297 Z',
+ '天':'M34 735 Q493 718 994 867 L906 710 L572 665 L548 480 Q785 488 1043 575 L955 419 L567 366 Q739 88 1070 113 L858 -73 Q554 78 477 294 Q337 7 -112 -103 Q262 100 364 351 Q149 340 -36 289 L-10 423 L391 457 L419 642 Q242 627 78 588 Z',
+ '之':'M263 824 Q550 835 663 755 L514 600 Q471 732 263 824 Z M37 542 Q451 533 953 653 Q677 352 284 162 Q550 77 1060 163 L917 -54 Q552 -48 248 93 L-48 -97 L32 139 L160 149 Q478 343 592 485 Q373 476 95 396 Z'
+};
+// Build in glyph coordinates. Each face has a separate bevel, even where tails overlap.
+function letters(title) {
+ return Array.from(title, (c,i) => {
+   const x = [267,1235,2199,3162][i], y = [1038,1016,1003,992][i];
+   const scale = [1.06,1,1,1.075][i];
+   const path = cuts[c] || outlines[c];
+   return '<path transform="translate('+x+' '+y+') matrix(.958 -.095 .3 '+(-scale)+' 0 0)" d="'+path+'"/>';
+ }).join('');
+}
+// Low, enamel, mid, reflection and apex for each caster. The glints stay neutral.
+const enamel = {
+ weiyan: 'bd1801 ff4901 ff8700 ffc000 fff295',
+ bifang: 'a90000 ff1300 ff5300 ffa000 ffe763',
+ divine: 'ba4700 ff8b00 ffc111 fff17b fffff6',
+ zhuyan: '890214 e60712 ff3621 ff8930 ffd692',
+ xiangliu: '003e90 008cb8 00d1ce 2dffea cbfffb',
+ kui: '420699 7723ea a354ff c68aff f1d9ff',
+ paoxiao: '870046 ec006c ff2089 ff70b7 ffd6f3',
+ zhulong: 'a80b01 f73400 ff7215 ffb232 fff5ae',
+ sijing: '312177 5449ce 8184ff 9cdfff e8fcff',
+ dijiang: '490699 8420ff a64fff 56dfff d5ffff',
+};
+async function render([key,title]) {
+ const id = key.split('.').slice(2).join('_');
+ const [base,red,mid,hot,tip]=enamel[id.split('_')[0]].split(' ');
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="660" viewBox="0 0 4400 1320">
+ <defs>
+ <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" x2="95" y1="863" y2="-76">
+ <stop stop-color="#${base}"/><stop offset=".13" stop-color="#${red}"/>
+ <stop offset=".38" stop-color="#${mid}"/><stop offset=".59" stop-color="#${hot}"/>
+ <stop offset=".81" stop-color="#${tip}"/><stop offset=".91" stop-color="#${tip}"/>
+ <stop offset=".98" stop-color="#ffffff"/><stop offset="1" stop-color="#${hot}"/>
+ </linearGradient>
+ <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="844" y2="-86">
+ <stop stop-color="#${base}"/><stop offset=".42" stop-color="#${red}"/>
+ <stop offset=".77" stop-color="#${hot}"/><stop offset="1" stop-color="#${mid}"/>
+ </linearGradient>
+ <g id="name" stroke-linejoin="miter" stroke-miterlimit="2.5">${letters(title)}</g>
+ </defs>
+ <g transform="translate(0 91)">
+ <use href="#name" y="14" fill="#120608" stroke="#10050b" stroke-width="84"/>
+ <use href="#name" fill="#3a0a03" stroke="#${base}" stroke-width="53"/>
+ <use href="#name" fill="url(#rim)" stroke="url(#rim)" stroke-width="25"/>
+ <use href="#name" y="-6" x="-3" fill="#${tip}" stroke="#${tip}" stroke-width="11"/>
+ <use href="#name" x="-6" y="-9" fill="#ffffff" stroke="#ffffff" stroke-width="5"/>
+ <use href="#name" y="3" fill="url(#face)" stroke="url(#face)" stroke-width="0"/>
+ </g></svg>`;
+ const file=root+'/assets/runtime/ui/ult-gallery/title_duel_'+id+'_zh-Hant.webp';
+ await sharp(Buffer.from(svg)).resize(1100).webp({lossless:true}).toFile(file);
+}
+(async()=>{for (const title of titles) await render(title);})();

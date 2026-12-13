@@ -87,7 +87,8 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
   assert.equal(art.pipe[1], 'cg03_listen');
   assert.equal(art.reply[2], 'cg03_reply');
   assert.ok(!Object.values(art).flat().includes('cg02'));
-  assert.equal(art.net.indexOf('keyart_2-2'), 4);
+  assert.equal(art.net.includes('keyart_2-2'), false);
+  assert.deepEqual(art.tideRise, ['keyart_2-2']);
   assert.equal(art.sleeve.indexOf('cg10_sleeve_kui'), 4);
   assert.equal(art.ledger.indexOf('keyart_4-2'), 4);
   assert.equal(art.duel1[2], 'cg03_hat');
@@ -104,10 +105,24 @@ test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', as
   await loadExtraChapter(read);
   const reveal = storyLines(['cg21']).filter(l => l.speaker === 'sijing');
   assert.equal(reveal[0].portrait, undefined);
-  assert.ok(reveal.slice(1).every(l => l.portrait === 'portrait_sijing_mirror'));
+  assert.ok(reveal.every(l => l.img === 'cg21' && !l.portrait));
+  assert.equal(storyLines(['cg21']).at(-1).img, 'mirror_crack');
+  assert.equal(storyLines(['cg22']).at(-1).img, 'mirror_awaken');
   const final = storyLines(['cg22','cg23']).filter(l => l.speaker === 'sijing');
   assert.deepEqual(final.map(l => l.portrait), ['portrait_sijing_true','portrait_sijing_true']);
   for (const form of ['dean','mirror','true']) {
     assert.ok(fs.existsSync(new URL('assets/runtime/portraits/portrait_sijing_' + form + '.webp', root)));
+  }
+});
+
+test('港區影片播過才省略對應旁白，保留海瀾的回憶與無影片的敘事', async () => {
+  const {loadCityScript, storyLines} = await import(new URL('js/ui/story.js', root));
+  await loadCityScript(async path => JSON.parse(fs.readFileSync(new URL(path, root))));
+  for (const [id, film] of [['net','net'],['duel2','boat']]) {
+    const original = storyLines([id]);
+    const shown = storyLines([id],[film]);
+    assert.equal(original.length,shown.length + 1);
+    assert.deepEqual(shown,original.filter(line => line.speaker !== 'narration'));
+    assert.deepEqual(storyLines([id],['dock']),original);
   }
 });

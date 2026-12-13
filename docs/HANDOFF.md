@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[鏡淵真身、天光授力與巨靈招式字稿 h5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h5)。
+
 《無盡之戰》[標題開始遊戲音效 h4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h4)。
 
 《無盡之戰》[修正相柳第一回合後黑屏 h3](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h3)。

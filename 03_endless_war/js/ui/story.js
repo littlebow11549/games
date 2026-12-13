@@ -42,10 +42,10 @@ export async function loadCityScript(fetchJson) {
     const data = await fetchJson('data/story/city-review.zh-Hant.json');
     for (const [id, [img, lines]] of Object.entries(data)) {
       WAIST_UP_CGS.add(id);
-      inserts.set(id, lines.map(([speaker, text, expression, lineImage], i) => {
+      inserts.set(id, lines.map(([speaker, text, expression, lineImage, coveredBy], i) => {
         const key = 'story.city.' + id + '.' + i;
         addDict({ [key]: text });
-        return { img: lineImage || img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
+        return { coveredBy, img: lineImage || img, speaker, key, portrait: expression ? 'portrait_' + speaker + '_' + expression : undefined };
       }));
     }
     return true;
@@ -62,7 +62,7 @@ export function playBeat(g, timings, after = () => {}) {
     const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
       ? ((g.flags?.director || g.flags?.seaStory) ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
-    const shot = typeof document !== 'undefined' && !g.reduceMotion && g.stage.tides && (id === '2-1'
+    const shot = typeof document !== 'undefined' && g.stage.tides && (id === '2-1'
       ? {market:'beacon',lighthouse:'rescue'} : {boss_intro:'net',boss_awaken:'rise',after_duel:'coat'})[tm];
     if (!seen.has(key) && (list?.length || shot)) {
       seen.add(key);
@@ -74,8 +74,14 @@ export function playBeat(g, timings, after = () => {}) {
   const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
   const stage = g.stage;
   return (async () => {
-    for (const film of films) if (film !== 'coat') await harbourFilm(g, film);
-    const skipped = ids.length && await playStory(g.root, ids, { reduce: g.reduceMotion, save: g.save });
+    const shownFilms = [];
+    for (const film of films) {
+      if (film !== 'coat' && film !== 'rise' && await harbourFilm(g, film)) shownFilms.push(film);
+    }
+    const skipped = ids.length && await playStory(g.root, ids, { shownFilms, reduce: g.reduceMotion, save: g.save });
+    if (films.includes('rise') && !await harbourFilm(g,'rise') && inserts.has('tideRise')) {
+      await playStory(g.root,['tideRise'],{ reduce:g.reduceMotion, save:g.save });
+    }
     if (films.includes('coat')) await harbourFilm(g,'coat');
     return skipped;
   })().then((skipped) => {
@@ -95,6 +101,7 @@ export async function loadExtraChapter(fetchJson) {
   for (const scene of payload.cgs) {
     const id = 'cg' + scene.cg;
     reviewImages.add(id);
+    for (const line of scene.lines) if (line.img) reviewImages.add(line.img);
     WAIST_UP_CGS.add(id);
   }
 }
@@ -106,21 +113,22 @@ export async function loadStory(fetchJson, lang = 'zh-Hant') {
 }
 
 /** 一組 CG id → 逐句清單 [{ img, speaker, key, portrait }]。 */
-export function storyLines(ids) {
+export function storyLines(ids, shownFilms = []) {
   const out = [];
   for (const id of ids) {
-    if (inserts.has(id)) { out.push(...inserts.get(id)); continue; }
+    if (inserts.has(id)) { out.push(...inserts.get(id).filter(line => !shownFilms.includes(line.coveredBy))); continue; }
     const cg = scripts?.cgs.find((c) => c.id.startsWith(`${id}_`));
-    if (cg) for (const l of cg.lines) out.push({ img: id, speaker: l.speaker, key: l.key, portrait: l.portrait });
+    if (cg) for (const l of cg.lines) out.push({ img: l.img || id, speaker: l.speaker, key: l.key, portrait: l.portrait });
     else out.push({ img: id, speaker: 'narration', key: `story.${id}` });
   }
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false, onScene = null } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false, shownFilms = [], onScene = null } = {}) {
   return new Promise((resolve) => {
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
-    const lines = storyLines(ids), total = lines.length;
+    const lines = storyLines(ids, shownFilms), total = lines.length;
+    if (!total) { resolve(false); return; }
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
     const review = !compact && (ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review');
@@ -140,8 +148,11 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     p.setAttribute('aria-atomic', 'true');
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
-    const portraitSource = (line) => line?.portrait || (line?.speaker === 'sijing' ? 'portrait_sijing_dean'
-      : AVATARS.has(line?.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    const portraitSource = line => {
+      if (!line || line.img.startsWith('mirror_') || (line.img === 'cg21' && line.speaker === 'sijing')) return null;
+      return line.portrait || (line.speaker === 'sijing' ? 'portrait_sijing_dean'
+        : AVATARS.has(line.speaker) ? `portrait_${line.speaker}_neutral` : null);
+    };
     const portraitFor = (source) => {
       if (!portraitCache.has(source)) {
         const node = new Image();
@@ -228,7 +239,8 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         if (done) return;
         loading = false; el.removeAttribute('aria-busy'); cur = l.img;
         onScene?.(cur);
-        el.classList.remove('in');
+        if (!reviewImages.has(cur)) el.classList.remove('in');
+        else el.classList.add('in');
         if (node) { img.replaceWith(node); img = node; img.hidden = false; }
         else { img.hidden = true; } // 缺圖或逾時時只保留新字幕，不拿舊 CG 冒充。
         requestAnimationFrame(() => { if (!done) el.classList.add('in'); });

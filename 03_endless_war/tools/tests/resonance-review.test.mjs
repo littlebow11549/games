@@ -44,7 +44,7 @@ test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 C
   for (const motive of ['白崇','手套','神界','逆熵']) assert.ok(reveal.includes(motive));
   for (const line of storyLines([...city.scenes,...city.ending,...final.scenes,...final.ending])) {
     assert.notEqual(t(line.key),line.key);
-    const path = Number(line.img.slice(2)) >= 20 ? 'review/chapters/' : 'runtime/cg/';
+    const path = line.img.startsWith('mirror_') || Number(line.img.slice(2)) >= 20 ? 'review/chapters/' : 'runtime/cg/';
     assert.ok(existsSync(new URL('../../assets/'+path+line.img+'.webp',import.meta.url)));
     if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)));
   }
@@ -115,4 +115,19 @@ test('衛焰原生人物、火羽、背景與透明藝術字保留原尺寸', ()
   assert.equal(bg.toString('ascii',12,16),'VP8L');
   const dimensions = bg.readUInt32LE(21);
   assert.deepEqual([1+(dimensions&16383),1+((dimensions>>>14)&16383)],[1600,900]);
+});
+
+test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async () => {
+  const { mirrorShots } = await import('../../js/ui/mirror.js');
+  const { MIRROR_TRACKS } = await import('../../js/core/audio.js');
+  assert.deepEqual(mirrorShots.map(([name]) => name),
+    ['fracture','wings','descent','loss0','loss1','loss2','loss2','loss2','light']);
+  const {text} = readJson('data/story/review.zh-Hant.json');
+  for (const [name,line,ms] of mirrorShots) {
+    const path = name.startsWith('loss') ? 'mirror/'+name+'.png' : 'chapters/mirror_'+name+'.webp';
+    assert.ok(existsSync(new URL('../../assets/review/'+path,import.meta.url)),path);
+    assert.ok(text['mirror.'+line] && ms >= 3000);
+  }
+  assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,5);
+  assert.ok((readJson('data/audio-catalog.json')).music.some(track => track.id === MIRROR_TRACKS.rescue));
 });

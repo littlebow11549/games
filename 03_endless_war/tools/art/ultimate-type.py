@@ -14,7 +14,7 @@ letters = set()
 for lang in ['zh-Hant', 'ja', 'en']:
     d = json.loads((root / f'i18n/{lang}.json').read_text())
     for k, v in d.items():
-        if k.startswith('combat.ult.') or k == 'quick.divineName':
+        if k.startswith(('combat.ult.', 'duel.move.')) or k == 'quick.divineName':
             letters.update(v + v.upper())
 
 # The broad, simple glyphs carry the long attack strokes, in 1000 UPM.

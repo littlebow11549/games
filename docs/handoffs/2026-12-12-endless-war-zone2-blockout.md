@@ -194,3 +194,63 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 
 - `assets/source/sfx/endless_war_sfx_ui_start_v02.wav`  68874 B SHA256 26ad972a82ed06234c58c9b97cf0ffd59f31096e2a8bbce5d83f2576f6624cbe
 - `assets/runtime/audio/sfx/sfx_ui_start_v02.mp3`  10075 B SHA256 971a70c9e520dc8606fbe640e2a1ee5c17875dae2ca07f69f8fc2cae67160690
+
+## 20261213h5
+
+- 使用者指定圖 3 與 20 招字稿版型。依最後指示保留筆鋒、字距、光邊與角度，主色跟出招者。assets/runtime/ui/ult-gallery/title_weiyan_zh-Hant.png 沿用原圖。19 張透明字稿由 node tools/art/duel-type.cjs NotoSerifCJKtc-Black.otf 產出，OFL 字型母檔 SHA256 3ad2c936d8757c8c4d661394592a40d29bd66351d0e6971310f19b159d380db7。tools/art/ultimate-type.py 同步擴充失敗備援字型。i18n/zh-Hant.json 的 duel.move.* 共十型態二十招，新增的招式名待使用者確認。改名後應重跑字稿工具。
+- js/kaiju/{stage,arena-art,move-art,move-film}.js 與 css/arena.css 支援分側橫版插畫、速度線、震動、暫停及減少動態。朱厭只翻插畫，相柳只翻影片，字保持正讀。畢方、朱厭、相柳保留 6 影片。後段大小招共用各型態插圖，大小招分別設計字稿、時長與幅度。即夢新影片待後補。相柳原件從 runtime/video/kaiju/xiangliu-{big,small}.mp4 移至 source/video/endless_war_xiangliu_{big,small}.mp4。行動交付版使用 ffmpeg libx264 8-bit yuv420p high 4.2 crf16 veryfast faststart，保留 1080p60 與原音。WebKit 原 High 10 黑畫面重現，換檔後實測兩招可見。
+- ImageGen 生成母檔映射，檔名以 exec UUID 前六碼記錄。b42847 → duel_mirror → mirror_weiyan/sijing。fa8fb2 → mirror_reveal、3e203b → mirror_grace、e5ef87 → mirror_power 分切為鏡裂、展翼、壓境、天光、伸手、授力、覺醒等八張過場。7fc3a8 → duel_moves_foes 與 5d8b6a → duel_moves_mirror 分為 8 張 cutin_duel_*。均保留 PNG 母檔與 WebP 無損遊戲分片。299c42 → cover33b_sky，封面已套到 Suno A 版。
+- 使用者授權下載 Suno A 版 817705a8-f3e3-4e38-a7a5-0c5537ed7ced 一次。歌曲 33.5 天光接住了我們，92.76 秒，遊戲音檔 128kbps、-16 LUFS。data/audio-catalog.json、js/core/audio.js 和 js/ui/mirror.js 在眾人失敗與短暫沉默後天光出現時進歌，授力完接 34。cg21 自白全程使用使用者指定的無面眼鏡造型，戰後鏡裂至授力前 32.5 秒強制演出，cg22 加上衛焰接住沈霆與火焰成形的過程。js/ui/{story,review}.js 和 js/kaiju/index.js 跟蹤港區影片播放，刪除影片已演出的重複旁白，保留無片敘事。修復片後以車站再會銜接。
+- node --test tools/tests/*.test.mjs 在完整資產映射下 295 項通過。WebKit、Chromium 模擬手機逐一檢視 20 招與 6 段影片，總監複核 9 張。Chromium 加速戰鬥時鐘與鍵盤通關 1 至 6 及鏡身倒轉，真身勝利進復原影片，評測略過真身亦進復原、CG24 與片尾。相柳劇情連播網片後 1/3 直接海瀾台詞，現身片後直接戰鬥。真機 iPhone 未測。WebKit 測試環境曾啟動崩潰，重跑完成。入口 ?quickpass=1&show=mirror 直接到自白，不改正式存檔。交付目標 claude/fervent-ride-4h0vjm，提交時待 GitHub Pages 發布複核。
+
+- `assets/source/pic/concept/endless_war_duel_mirror.png` 1774x887 2277059 B SHA256 1472a9da3d2024736fd91e8ccddebeeb8959692c6c69d42b0ea228cb8ebb54da
+- `assets/source/pic/concept/endless_war_duel_moves_foes.png` 1536x1024 3776086 B SHA256 a533bbdcf99c48c7dd0c6fde224f710ec98642b3ce72a521dfac858f0f1033c9
+- `assets/source/pic/concept/endless_war_duel_moves_mirror.png` 1536x1024 3193064 B SHA256 0151d01e3e16bb2878381bbe4c0c9657e1840939bda58d7792588f7531238ebc
+- `assets/source/pic/concept/endless_war_mirror_grace.png` 1536x1024 2910392 B SHA256 148e37f73b7a62fefaa580632405831112e4e95e4d5fdce50ef34a932228986b
+- `assets/source/pic/concept/endless_war_mirror_power.png` 887x1774 3204095 B SHA256 b83971a205de4e028177fa3ca866038562e9d12f662b92c1d74fd5852ac000de
+- `assets/source/pic/concept/endless_war_mirror_reveal.png` 1536x1024 3804076 B SHA256 7b3ce19daeae912e9c70fef14bc9f9e3b44c54d8b2d4bb7bf367d7476ce15b00
+- `assets/source/pic/reference/endless_war_cover33b_sky.png` 1254x1254 3332012 B SHA256 f76dc7d57e47cec266a287c477ea23b58028d349d50f908964e028d305b38763
+- `assets/source/music/endless_war_bgm_33b_sky.mp3`  2192488 B SHA256 ff32ec9201b169f7ed3923d114e6b10dbf60bf28c59efbb62164d41b3840d30d
+- `assets/runtime/audio/music/bgm_sky.mp3`  1484972 B SHA256 aedac839aa9abd177b347df5e695778133d4984017591f5959cab1589e81f227
+- `assets/runtime/bg/duel/mirror_sijing.webp` 903x878 922118 B SHA256 8c3054f3740d7077d46825f8dd690d53574caadb463dcfd6d82df9c04ca3e77c
+- `assets/runtime/bg/duel/mirror_weiyan.webp` 871x878 743430 B SHA256 667f2b77de88d3659e7bc0789ee5e4d32c8d4e5d6ccd1298ac802a56fc0f0b8e
+- `assets/review/chapters/mirror_awaken.webp` 440x1010 808406 B SHA256 20e569d815ae8e298b23a3c3fd3b6391e458c862ce7a44a0467ea734e1e77a9c
+- `assets/review/chapters/mirror_crack.webp` 508x1024 641048 B SHA256 48be2f3137f0954b490b0e0c11f543e1af10f276c7269e99e552d6dcdd342813
+- `assets/review/chapters/mirror_descent.webp` 508x1024 1030074 B SHA256 a7e671560f67047a395d4be3ebd718439edd8efa724a962a3dfea67dfd92d5a6
+- `assets/review/chapters/mirror_fracture.webp` 508x1024 901854 B SHA256 651e59162fcb13a6d723080f6f407275dac43a3f9278ddd08136b6284674ef8c
+- `assets/review/chapters/mirror_gift.webp` 508x1024 785892 B SHA256 d4543c7e6cabe52944e0b93889357eca61f39723bd0143e5aecf82f41498a60c
+- `assets/review/chapters/mirror_grasp.webp` 440x958 666590 B SHA256 ad8b256a08e66674727330f24822ffe1bc8b6d5441c197b4adcf66b25928f898
+- `assets/review/chapters/mirror_light.webp` 508x1024 810914 B SHA256 e78909b80c701a621ad5945b206ab0f9889f81c3faaf04139d768b2abeb3a043
+- `assets/review/chapters/mirror_wings.webp` 508x1024 968426 B SHA256 95660add2ff0fea619d7a4d66cf2321530066e7d5481ab4f30e42c796542cc06
+- `assets/runtime/ui/ult-gallery/cutin_duel_bifang_composition.webp` 764x508 606744 B SHA256 17c0b48367cfa7c11b15504a6cf84f807eefd03ff591fe21f5fa68a438c309ad
+- `assets/runtime/ui/ult-gallery/cutin_duel_dijiang_composition.webp` 764x508 777700 B SHA256 907462616c2a16f7bc2dc7a5db4aede746daa98546cbd7c6f690076778988b64
+- `assets/runtime/ui/ult-gallery/cutin_duel_divine_composition.webp` 764x508 698340 B SHA256 fb510ed1b6f3e5dfb9a4f5aac97c7cb07a442dfe42a3ded28757d6589b1ba2bc
+- `assets/runtime/ui/ult-gallery/cutin_duel_kui_composition.webp` 764x508 654710 B SHA256 c6d80834b51a9d99079c89a0c0e6b8499b4f1c2de90f53c92b26d20d59882e2c
+- `assets/runtime/ui/ult-gallery/cutin_duel_paoxiao_composition.webp` 764x508 675980 B SHA256 43911f3c8c05a28d34888b87b05a3b531acf87b57e71069c48f7f40c20433861
+- `assets/runtime/ui/ult-gallery/cutin_duel_sijing_composition.webp` 764x508 595486 B SHA256 d979a3f4a04ca64aff7688484326deafb601897e5ed1f7f41394646b05abf265
+- `assets/runtime/ui/ult-gallery/cutin_duel_weiyan_composition.webp` 764x508 577250 B SHA256 a34fb23b6dabfd36dd36001674ed8cb8be1aa081cdb5830b5d9ed09574dcf513
+- `assets/runtime/ui/ult-gallery/cutin_duel_zhulong_composition.webp` 764x508 685456 B SHA256 980d892fa3b21e070ac91f2ec7ed11a9a34cf52c85c859bb7da055246fc16e40
+- `assets/runtime/ui/ult-gallery/title_duel_bifang_small_zh-Hant.webp` 1100x330 152444 B SHA256 9ebfff0abba3f7ca2b987de85b592788a375f3c10971ed139a43368a5bad2921
+- `assets/runtime/ui/ult-gallery/title_duel_dijiang_big_zh-Hant.webp` 1100x330 124566 B SHA256 8903e3e0f1807380d6ad778d04f9b38c5df3d996e7aeb5712ec727350d87e3f1
+- `assets/runtime/ui/ult-gallery/title_duel_dijiang_small_zh-Hant.webp` 1100x330 165722 B SHA256 fe91c744f74ae98550c0587c6015bd50d6994416e3c9550b4f3385a5b465a0e0
+- `assets/runtime/ui/ult-gallery/title_duel_divine_big_zh-Hant.webp` 1100x330 156284 B SHA256 cc2b3379e08ccab5daa58a5bbdd89df787d801145eb9a7457b198f9158d461ed
+- `assets/runtime/ui/ult-gallery/title_duel_divine_small_zh-Hant.webp` 1100x330 128228 B SHA256 f0804a5a0fe9cf2ab70ee5bf5445bac4d63c5e56e6f410aa527f886db246dd5e
+- `assets/runtime/ui/ult-gallery/title_duel_kui_big_zh-Hant.webp` 1100x330 119112 B SHA256 5e5d4ca5ca9a6f42f6e061411aa6eee2bdac314dff8dbcb4a7ae2fea74850a25
+- `assets/runtime/ui/ult-gallery/title_duel_kui_small_zh-Hant.webp` 1100x330 110962 B SHA256 2348c26f41820013cde459d6615423c81edef9d06eea98c3f32339ec84d53d84
+- `assets/runtime/ui/ult-gallery/title_duel_paoxiao_big_zh-Hant.webp` 1100x330 144544 B SHA256 eba48ec685cfa61ebba5553653d3bbf2cf2b46b85946a9b11138713e0aa1a105
+- `assets/runtime/ui/ult-gallery/title_duel_paoxiao_small_zh-Hant.webp` 1100x330 134424 B SHA256 7f6bcdcaf43d92c93beed68372f1e83eeca77d7b4a6b7dc3c1da42c0329ecb97
+- `assets/runtime/ui/ult-gallery/title_duel_sijing_big_zh-Hant.webp` 1100x330 160620 B SHA256 aab91b8d3ed9e6c665933444dbe05ae999f99e496388db6116a122a08fc2737a
+- `assets/runtime/ui/ult-gallery/title_duel_sijing_small_zh-Hant.webp` 1100x330 153174 B SHA256 062be694414ab99c8adae4ad392946fd87b4c00b050e2c8128841205084f6362
+- `assets/runtime/ui/ult-gallery/title_duel_weiyan_big_zh-Hant.webp` 1100x330 155370 B SHA256 e5cd2b97ba85c8466dabe957b13ec592e05982cc29580310cb3daa7ce6304d52
+- `assets/runtime/ui/ult-gallery/title_duel_weiyan_small_zh-Hant.webp` 1100x330 152106 B SHA256 b4861122a7aad7a9e07082c020fa05cc493f922754b370742e2be26c9a745b60
+- `assets/runtime/ui/ult-gallery/title_duel_xiangliu_big_zh-Hant.webp` 1100x330 140102 B SHA256 f9ec578242ba74e0c7070284fafcfe923e3306b27db18aed76bf067ad0904c41
+- `assets/runtime/ui/ult-gallery/title_duel_xiangliu_small_zh-Hant.webp` 1100x330 141966 B SHA256 9899312f4713e94bfa4304cf52a20c96e6a05b0a1ca3f08d866fc01d953f65db
+- `assets/runtime/ui/ult-gallery/title_duel_zhulong_big_zh-Hant.webp` 1100x330 150076 B SHA256 d2885d1649bf7324ce6cc13c721672a2bf8ad46f5e557bee4c121e56d6229e5d
+- `assets/runtime/ui/ult-gallery/title_duel_zhulong_small_zh-Hant.webp` 1100x330 147752 B SHA256 0771fb0c01d1502bdda567d17b625c6138d0e160bc9dcdd7a29abd1103fd4c4e
+- `assets/runtime/ui/ult-gallery/title_duel_zhuyan_big_zh-Hant.webp` 1100x330 150326 B SHA256 3d2664b5b4d4f67d0be99c1aa73b8ea62cc8d5f1e7f32459bf376bbccb8a70b2
+- `assets/runtime/ui/ult-gallery/title_duel_zhuyan_small_zh-Hant.webp` 1100x330 141782 B SHA256 30bf67e0de675bd357ae671aed709e250a5e75c9e831d123798493b045ab24a3
+- `assets/runtime/fonts/ew-strike.otf`  100796 B SHA256 e1039cc63fa4e2ef2f2c68a18f860ba478f5e5ea5191e8ece982dbea63a8a2fb
+- `assets/source/video/endless_war_xiangliu_big.mp4`  17770929 B SHA256 ccd258a55c1ef61017c93b5e2882e60c51989945bcb44035f14e2ff712c5cb59
+- `assets/source/video/endless_war_xiangliu_small.mp4`  19449218 B SHA256 a6d5abbf81913bbfcc0cca9aac2d3d2e458e3b2dbf64d57e36f4705782f27e14
+- `assets/runtime/video/kaiju/xiangliu-big.mp4`  7386956 B SHA256 0876721476224c56947176837ad97602ec88d64dba7067c5087839634b442c2e
+- `assets/runtime/video/kaiju/xiangliu-small.mp4`  7968311 B SHA256 b7100e82a72ff9085f19f9a48042e1fadca79d457ad04d9a66295d36537ef4b8

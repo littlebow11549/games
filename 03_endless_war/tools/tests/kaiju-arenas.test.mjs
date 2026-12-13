@@ -18,8 +18,8 @@ test('每場都有獨立戰場、敵方與我方，所有分片可載入',()=>{
 });
 test('司鏡與衛焰對峙時不使用神焰與帝江真身立繪',()=>{
   const human=composition('dijiang','mirror'), awaken=composition('dijiang','true');
-  assert.match(human.ally[0],/portrait_weiyan/);
-  assert.match(human.foe[0],/portrait_sijing/);
+  assert.match(human.ally[0],/mirror_weiyan/);
+  assert.match(human.foe[0],/mirror_sijing/);
   assert.match(awaken.ally[0],/divine/);
   assert.match(awaken.foe[0],/dijiang/);
   for(const boss of bosses.slice(0,5)) assert.match(composition(boss.slug).ally[0],/bifang/);
@@ -40,4 +40,27 @@ test('潮汐大廳三段退水後減速範圍隨水面縮小',async()=>{
   assert.equal(tide.speed({x:40,z:56}),.78);
   tide.steps.tidehall=3;
   assert.equal(tide.speed({x:40,z:56}),1);
+});
+
+test('十種出招型態各有大小招字稿與橫幅',async()=>{
+  const {moveActor, movePath, moveTitle} = await import('../../js/kaiju/move-art.js');
+  const forms = new Set(), names = new Set(), files = new Set();
+  const text = json('i18n/zh-Hant.json');
+  for (const {slug} of bosses) for (const side of ['p','c']) {
+    forms.add(moveActor(slug,'true',side));
+    forms.add(moveActor(slug,'mirror',side));
+  }
+  assert.equal(forms.size,10);
+  for (const actor of forms) {
+    files.add(movePath(actor)+'.webp');
+    for (const kind of ['big','small']) {
+      const name = text['duel.move.'+actor+'.'+kind];
+      assert.equal(name.length,4);
+      names.add(name);
+      files.add(moveTitle(actor,kind));
+    }
+  }
+  assert.equal(names.size,20);
+  assert.equal(files.size,30);
+  for (const file of files) assert.ok(existsSync(new URL('../../assets/runtime/'+file,import.meta.url)),file);
 });

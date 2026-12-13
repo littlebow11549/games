@@ -63,8 +63,7 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext1",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext1"
     },
     {
      "speaker": "shenting",
@@ -78,13 +77,11 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext4",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext4"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext5",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext5"
     },
     {
      "speaker": "weiyan",
@@ -93,13 +90,11 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext7",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext7"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext8",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext8"
     },
     {
      "speaker": "yueli",
@@ -108,13 +103,11 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext10",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext10"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext11",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext11"
     },
     {
      "speaker": "weiyan",
@@ -123,8 +116,7 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext13",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext13"
     },
     {
      "speaker": "shenting",
@@ -133,8 +125,12 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext15",
-     "portrait": "portrait_sijing_mirror"
+     "key": "story.cg21.ext15"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.crack",
+     "img": "mirror_crack"
     }
    ]
   },
@@ -193,14 +189,29 @@
      "key": "story.cg22.b11"
     },
     {
+     "key": "story.cg22.reach",
+     "speaker": "narration",
+     "img": "mirror_grasp"
+    },
+    {
+     "key": "story.cg22.pulse",
+     "speaker": "weiyan",
+     "img": "mirror_grasp"
+    },
+    {
+     "key": "story.cg22.hold",
+     "speaker": "weiyan",
+     "img": "mirror_grasp"
+    },
+    {
      "speaker": "shenting",
      "key": "story.cg22.b12",
-     "portrait": "portrait_shenting_neutral"
+     "img": "mirror_grasp"
     },
     {
      "speaker": "baizhi",
      "key": "story.cg22.b13",
-     "portrait": "portrait_baizhi_neutral"
+     "img": "mirror_gift"
     },
     {
      "speaker": "yueli",
@@ -209,7 +220,23 @@
     },
     {
      "speaker": "narration",
-     "key": "story.cg22.b15"
+     "key": "story.cg22.b15",
+     "img": "mirror_gift"
+    },
+    {
+     "key": "story.cg22.gift",
+     "speaker": "hu",
+     "img": "mirror_gift"
+    },
+    {
+     "key": "story.cg22.vow",
+     "speaker": "weiyan",
+     "img": "mirror_gift"
+    },
+    {
+     "key": "story.cg22.lift",
+     "speaker": "narration",
+     "img": "mirror_awaken"
     },
     {
      "speaker": "sijing",
@@ -219,7 +246,7 @@
     {
      "speaker": "weiyan",
      "key": "story.cg22.b17",
-     "portrait": "portrait_weiyan_neutral"
+     "img": "mirror_awaken"
     }
    ]
   },
@@ -309,7 +336,7 @@
   "story.cg23.l1": "神焰・畢方！",
   "story.cg23.l2": "火焰化為巨大神將，與叛神並立。",
   "story.cg23.l3": "我們不會被你倒轉！",
-  "story.cg24.l1": "時間重新向前，無數輪的記憶回到人間。",
+  "story.cg24.l1": "售票口前，有人喊出失散多年的名字。隔著人潮，有人應了聲。",
   "story.cg24.l2": "衛焰……我想起來了。",
   "story.cg24.l3": "嗯，這次，我們都記得了。",
   "story.name.shenting": "沈霆",
@@ -334,7 +361,7 @@
   "story.cg21.ext13": "三百一十七次。第二次起，我就記得多帶一雙小手套。",
   "story.cg21.ext14": "你記得我們怕冷，卻還是把我們丟回那場雪裡？",
   "story.cg21.ext15": "……是。下一次，我也會去接你們。",
-  "story.cg23.ext1": "帝江六足踏下。這一次，衛焰單手托住了塌落的天空。",
+  "story.cg23.ext1": "帝江六足踏下。衛焰舉起右手，掌心的火迎風展翼，托住了塌落的天空。",
   "story.cg23.ext2": "衛焰。你讓開，我就能回家了。",
   "story.cg23.ext3": "你教過我，回家的時候，要先數一數人有沒有到齊。",
   "story.cg24.ext1": "衛焰在雪地裡撿到一雙小手套。左右兩隻，繡著不同的名字。",
@@ -363,11 +390,12 @@
   "mirror.form2": "帝江・真身",
   "mirror.rewind": "逆熵　傷勢回溯",
   "mirror.cut": "劇情演出　／　逆熵",
+  "mirror.dawn": "天光　／　眾神降臨",
   "mirror.loss0": "白芷　「我明明治好了……為什麼光全回到我手上了？」",
   "mirror.loss1": "衛焰　「沈霆，把手給我！就差一點……」",
   "mirror.loss2": "衛焰　「院長……我不要贏了。把他們還給我，好不好？」",
-  "mirror.loss3": "司鏡　「上一次，你也是這樣求我的。」",
-  "story.cg22.b1": "天光擊碎了鏡淵。雨滴懸在半空，接著，一滴一滴，重新落下。",
+  "mirror.loss3": "帝江　「上一次，你也是這樣求我的。」",
+  "story.cg22.b1": "倒走的鐘停了。懸在半空的雨，一滴一滴，重新落下。",
   "story.cg22.b2": "光柱裡，儵與忽並肩走出。西王母、刑天與燭龍在他們身後現身。",
   "story.cg22.b3": "當年，是我和忽鑿開帝江的七竅，把他困在了時間裡。",
   "story.cg22.b4": "那他為什麼偏偏來到我們這個時代？",
@@ -381,17 +409,17 @@
   "story.cg22.b12": "笨蛋。我手還在抖。你倒是……拉緊一點。",
   "story.cg22.b13": "抓到了！三個人，誰都不准鬆手。",
   "story.cg22.b14": "衛焰，我還記得你的名字。這一次，我陪你一起往前走。",
-  "story.cg22.b15": "五道獸魂循著隊友的心跳，和古神賜下的光一同湧入衛焰掌心。",
+  "story.cg22.b15": "刑天把斧柄往地上一頓。五位古神同時張開手，衛焰聽見胸口傳來一聲鳥鳴。",
   "story.cg22.b16": "等等……歸一明明完成了。為什麼，這次我什麼也拿不到？",
-  "story.cg22.b17": "因為他們把那一瞬給了我。",
+  "story.cg22.b17": "因為他們把這一瞬給了我。這一拳，換我來接！",
   "story.name.shu": "儵",
   "story.name.hu": "忽",
   "story.name.queen": "西王母",
   "story.name.dragon": "燭龍",
   "story.name.xingtian": "刑天",
   "story.name.baizhi": "白芷",
-  "mirror.loss4": "四翼蔽天。帝江每踏出一步，人間就失去一年。",
-  "mirror.loss5": "一道巨光從天頂直貫大地。天地震動，倒走的鐘，停了。",
+  "mirror.loss4": "六足落下，鐘樓齊腰折斷。帝江腳下，整座城的燈火一盞盞熄滅。",
+  "mirror.loss5": "天頂迸開一道金光。鏡淵劇震。衛焰掌心，忽然多了一點溫度。",
   "mirror.burst": "神焰爆發",
   "mirror.power": "必定先攻　大招三倍傷害",
   "mirror.spark": "神焰 {n}/3",
@@ -405,6 +433,19 @@
   "ed.line1": "「衛焰、沈霆、白芷……」\n月璃把每個名字都念了一遍。",
   "ed.line2": "「爸，我到家了。」\n白芷在窗框上敲了兩短一長。",
   "ed.line3": "橋合攏那天，海瀾和石破\n搶著當第一個過橋的人。",
-  "ed.line4": "「衛焰，快點！末班車要開了！」"
+  "ed.line4": "「衛焰，快點！末班車要開了！」",
+  "story.cg21.crack": "眼鏡滑了一下。司鏡習慣性地伸手去扶，指尖卻碰到了一道滾燙的裂痕。",
+  "mirror.tell_small": "碎鏡・小招",
+  "mirror.tell_big": "逆熵・大招",
+  "mirror.tell_wait": "司鏡蓄勢",
+  "mirror.unmask": "衛焰　「院長……你在哭嗎？」",
+  "mirror.wings": "淚珠還沒落地，四翼已撕開白袍。最後一聲「孩子們」，從四面八方傳來。",
+  "mirror.silence": "衛焰伸著手，等了很久。這一次，連敲回來的那兩聲也沒了。",
+  "story.cg22.reach": "衛焰第三次伸手。前兩次，他只抓到一把碎光。這次，掌心裡是沈霆粗糙的袖口。",
+  "story.cg22.pulse": "沈霆，別動。讓我數一下……一、二、三。",
+  "story.cg22.hold": "第三下了。你的心跳還在。",
+  "story.cg22.gift": "衛焰，我們把這一瞬借給你。鐘聲一落，我們就得收回神力。",
+  "story.cg22.vow": "一瞬就夠了。白芷，沈霆，這回你們抓緊我。",
+  "story.cg22.lift": "他把顫抖的右拳舉過頭頂。五道神光穿過指縫，沿著手臂的舊傷，一路燒到胸口。"
  }
 }

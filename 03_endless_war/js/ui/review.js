@@ -35,7 +35,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     game.input.reset();
     showMap();
   };
-  const story = (ids, onScene) => playStory(root, ids, { onScene, reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
+  const story = (ids, onScene, shownFilms) => playStory(root, ids, { onScene, shownFilms, reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
   const launch = async (n, form, intro = n === 1) => {
     const { startKaiju } = await import('../kaiju/index.js');
     return new Promise((resolve, reject) => {
@@ -97,14 +97,15 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         }
         const { scenes, fight, ending } = chapter(id, game.flags.director);
         if (id === '2-1') await harbourFilm(game,'dock');
-        if (id === '2-2') await harbourFilm(game,'net');
-        await story(scenes);
+        const netShown = id === '2-2' && await harbourFilm(game,'net');
+        await story(scenes, undefined, netShown ? ['net'] : []);
         if (back) break;
         if (id === '2-1') {
           await harbourFilm(game,'beacon');
           await harbourFilm(game,'rescue');
         }
-        if (id === '2-2') await harbourFilm(game,'rise');
+        if (id === '2-2' && !await harbourFilm(game,'rise') && game.flags.director) await story(['tideRise']);
+        if (back) break;
         if (fight && !['win', 'skip'].includes(await launch(fight))) break;
         if (ending.length) await story(ending);
         if (id === '2-2' && !back) await harbourFilm(game,'coat');

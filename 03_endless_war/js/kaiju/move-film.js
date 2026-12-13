@@ -1,3 +1,5 @@
+import { markMove } from './move-art.js';
+
 // Films belong to a form and move, not a particular opponent.
 const FILMS = {
   xiangliu: { big: ['xiangliu-big', 'xiangliu-big'], small: ['xiangliu-small', 'xiangliu-small'] },
@@ -13,7 +15,7 @@ export function prepareMoveFilm(kind = "big", actor = "bifang") {
   video.dataset.moveId = film[0];
   video.dataset.sound = 'sfx_duel_' + film[1].replace('-', '_');
   video.disablePictureInPicture = true;
-  video.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
+  video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block';
   // The supplied encounter faces right. Hostile Xiangliu occupies the right flank.
   if (actor === 'xiangliu') video.style.transform = 'scaleX(-1)';
   video.src = 'assets/runtime/video/kaiju/' + film[1] + '.mp4?v=' + globalThis.EW.VERSION;
@@ -27,7 +29,7 @@ export function disposeMoveFilm(video) {
   video.load();
 }
 
-export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, pauseGate = null, requireLandscape = true, intro = false, guardFrames = false, onPlaying }) {
+export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, pauseGate = null, requireLandscape = true, intro = false, guardFrames = false, onPlaying, actor, kind }) {
   if (signal?.aborted || video.error) return Promise.resolve(false);
   return new Promise(resolve => {
     const layer = document.createElement('div'), skip = document.createElement('button');
@@ -115,7 +117,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
         watchdog();
       }],
       ['ended', () => finish(true)],
-      ['error', () => finish(false)],
+      ['error', () => finish(!intro && started)],
     ];
     for (const [name,fn] of events) video.addEventListener(name, fn);
     const observer = (gate || pauseGate) && new MutationObserver(sync);
@@ -125,7 +127,9 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     addEventListener('resize', sync);
     signal?.addEventListener('abort', abort, { once: true });
     skip.onclick = abort;
-    layer.append(video, skip); root.append(layer);
+    layer.append(video, skip);
+    if (actor && kind) markMove(layer,actor,kind);
+    root.append(layer);
     skip.focus({ preventScroll: true });
     if (video.currentTime !== 0) video.currentTime = 0;
     const requestedVolume = Math.min(1, Math.max(0, Number(volume) || 0));

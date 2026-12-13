@@ -2914,7 +2914,7 @@
   {
    "id": "bgm_s-reveal",
    "ar": "AR-045",
-   "use": "實惟帝江也｜司鏡・鏡身初戰至天神賦力",
+   "use": "實惟帝江也｜司鏡・鏡身初戰至逆熵奪回時間",
    "length": "mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor（改用原曲，不生成）",
    "loop": {
     "mode": "xfade",
@@ -2933,6 +2933,21 @@
    "srcBytes": 4917730,
    "loopJudge": "尾端淡出至近靜音／頭端淡入／末2s−首2s 能量差 -5.2 LU",
    "loopHow": "尾段 3.0s 交叉淡化重播（等功率）"
+  },
+  {
+   "id": "bgm_sky",
+   "ar": "AR-045",
+   "use": "33.5 天光接住了我們｜天光降臨至古神授力",
+   "length": "Suno A · 817705a8-f3e3-4e38-a7a5-0c5537ed7ced",
+   "loop": { "mode": "xfade", "startSec": 0, "endSec": 92.76, "xfadeSec": 2.5 },
+   "source": "assets/source/music/endless_war_bgm_33b_sky.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_sky.mp3",
+   "status": "已交付",
+   "durSec": 92.76,
+   "lufs": -16.0,
+   "truePeakDb": -4.9,
+   "bytes": 1484972,
+   "srcBytes": 2192488
   },
   {
    "id": "bgm_s-bond",

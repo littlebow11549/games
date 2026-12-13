@@ -8,7 +8,7 @@ export const PENDING = '\u7b49\u5f85\u5916\u90e8\u4ea4\u4ed8';
 const WINDUP = /\u524d\u6416/;
 // #31 accompanies the bell and story. Only #33 owns the maze playback cursor.
 export const MIRROR_TRACKS = Object.freeze({
-  bell: 'bgm_z6-explore', maze: 'bgm_z6-combat', first: 'bgm_s-reveal', transformed: 'bgm_b6-dijiang',
+  bell: 'bgm_z6-explore', maze: 'bgm_z6-combat', first: 'bgm_s-reveal', rescue: 'bgm_sky', transformed: 'bgm_b6-dijiang',
 });
 const isMazeMusic = id => id === MIRROR_TRACKS.maze || (id !== MIRROR_TRACKS.bell && /^bgm_z[0-9]+-explore$/.test(id));
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };

@@ -12,7 +12,7 @@ export const arenas = {
 export function composition(slug, form) {
   const set=arenas[slug];
   if (slug==='dijiang' && form==='mirror') return {
-    ...set, ally:['portraits/portrait_weiyan_angry'], foe:['portraits/portrait_sijing_mirror']
+    ...set, ally:['bg/duel/mirror_weiyan'], foe:['bg/duel/mirror_sijing'], light:'#9ea4ff'
   };
   return {...set, ally:halves(slug==='dijiang' ? 'divine' : 'bifang')};
 }
@@ -59,14 +59,12 @@ export async function paintArena(v,slug,form) {
   el.style.setProperty('--enemy-light',scene.light);
   el.classList.remove('illustrated');
   el.classList.replace('painting','painted');
-  // Wait for the reveal cue. Never show the true form during the human confrontation.
   if (form==='mirror') {
-    const reveal=join(arenas.dijiang.foe).catch(()=>null);
-    v.reveal=async()=>{
-      const image=await reveal;
-      if (!image || !el.isConnected || !el.classList.contains('rewind')) return;
-      fc.replaceChildren(image); fc.classList.add('revealed');
-    };
+    for (const actor of [bird,enemy]) {
+      const reflection=actor.cloneNode(false);
+      reflection.className='reflection';
+      actor.after(reflection);
+    }
   }
 }
 

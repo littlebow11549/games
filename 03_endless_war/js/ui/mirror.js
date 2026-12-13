@@ -1,5 +1,6 @@
 // Loaded only from the hidden chapter. No campaign unlocks or rewards.
 import { MIRROR_TRACKS } from '../core/audio.js';
+import { isHandheld } from '../core/orientation.js';
 import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 
@@ -54,43 +55,84 @@ export function echoes(game) {
   });
 }
 
-// No skip input, no match clock. Only advance while the shot can actually be seen.
-async function collapse(game, frames) {
+// Each shot starts only after that plate has decoded and the portrait stage is visible.
+// The defeat is mandatory, including when review skips the playable mirror duel.
+export const mirrorShots = [
+  ['fracture','unmask',3200],
+  ['wings','wings',4100],
+  ['descent','loss4',4100],
+  ['loss0','loss0',3500],
+  ['loss1','loss1',3000],
+  ['loss2','loss2',3900],
+  ['loss2','loss3',3000],
+  ['loss2','silence',3600],
+  ['light','loss5',4100],
+];
+
+function prepareShots() {
+  const plates = new Map();
+  for (const [shot] of mirrorShots) {
+    if (plates.has(shot)) continue;
+    const img = new Image(); img.alt = '';
+    const path = shot.startsWith('loss') ? 'mirror/' + shot + '.png' : 'chapters/mirror_' + shot + '.webp';
+    img.src = 'assets/review/' + path + '?v=' + globalThis.EW.VERSION;
+    plates.set(shot,img.decode().then(() => img, () => null));
+  }
+  return plates;
+}
+
+async function collapse(game, frames, music) {
   const layer = document.createElement('section');
   layer.id = 'story'; layer.className = 'mirror-loss';
+  layer.classList.toggle('motion', !game.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   layer.tabIndex = -1;
-  layer.innerHTML = '<small></small><p aria-live="polite"></p><progress max="18000"></progress>';
-  layer.querySelector('small').textContent = t('mirror.cut');
+  layer.innerHTML = '<small></small><p aria-live="polite"></p><progress></progress>';
+  const progress = layer.querySelector('progress');
+  progress.max = mirrorShots.reduce((sum,shot) => sum + shot[2],0);
+  const caption = layer.querySelector('p'), title = layer.querySelector('small');
+  title.textContent = t('mirror.cut');
   game.root.append(layer); layer.focus({preventScroll:true});
   game.input.reset();
+  let current, elapsed = 0, unduck;
+  const visible = () => !document.hidden && !(innerWidth > innerHeight && isHandheld()) && !document.querySelector('#rotate.on');
   try {
-    await Promise.race([Promise.allSettled(frames.map(img => img.decode())), new Promise(r => setTimeout(r,2500))]);
-    const times = [0,3400,6500,10300,13200,15600];
-    let beat = -1, elapsed = 0, prev = performance.now(), current;
-    await new Promise(resolve => {
-      const tick = now => {
-        if (!document.hidden && !document.querySelector('#rotate.on')) elapsed += Math.min(now - prev,100);
-        prev = now;
-        if (elapsed >= 18000) return resolve();
-        if (elapsed >= times[beat + 1]) {
-          beat++;
-          const frame = frames[beat >= 4 ? 3 : Math.min(beat,2)];
-          if (current !== frame && frame.naturalWidth) {
-            current?.remove(); layer.prepend(frame); current = frame;
-          }
-          layer.dataset.beat = beat;
-          layer.querySelector('p').textContent = t('mirror.loss'+beat);
-          if (beat === 5 && !game.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            layer.classList.add('tremor');
-          }
-          if (beat === 0 || beat === 5) game.audio?.play('sfx_pres_impact_heavy');
-        }
-        layer.querySelector('progress').value = elapsed;
+    for (const [shot,line,duration] of mirrorShots) {
+      let timeout;
+      const frame = await Promise.race([frames.get(shot),new Promise(resolve => {
+        timeout = setTimeout(() => resolve(null),8000);
+      })]);
+      clearTimeout(timeout);
+      while (!visible()) await new Promise(requestAnimationFrame);
+      if (frame !== current) {
+        current?.remove();
+        if (frame) layer.prepend(frame);
+        current = frame;
+      }
+      layer.dataset.shot = shot;
+      caption.textContent = t('mirror.' + line);
+      if (shot === 'fracture') game.audio?.play('sfx_nestcore_break',{ vol:.65 });
+      if (shot === 'wings') game.audio?.play('sfx_pres_cutin_in');
+      if (shot === 'descent') game.audio?.play('sfx_pres_impact_invert');
+      if (line === 'silence') unduck = game.audio?.duckMusic?.(.08);
+      if (shot === 'light') {
+        title.textContent = t('mirror.dawn');
+        music(MIRROR_TRACKS.rescue);
+        unduck?.(); unduck = null;
+      }
+      const until = elapsed + duration;
+      let prev = performance.now();
+      await new Promise(resolve => {
+        const tick = now => {
+          if (visible()) elapsed = Math.min(until,elapsed + Math.max(0,Math.min(now-prev,100)));
+          prev = now;
+          progress.value = elapsed;
+          if (elapsed >= until) resolve();
+          else requestAnimationFrame(tick);
+        };
         requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  } finally { layer.remove(); game.input.reset(); }
+      });
+    }
+  } finally { unduck?.(); layer.remove(); game.input.reset(); }
 }
 
 export async function runMirror(game, story, left, battle, mazeCleared = false) {
@@ -101,16 +143,13 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
     await story(['cg20']);
     if (left() || !await echoes(game)) return;
   }
-  const frames = ['loss0','loss1','loss2','true'].map(i => {
-    const img = new Image(); img.alt = '';
-    img.src = 'assets/review/mirror/' + i + '.png?v=' + globalThis.EW.VERSION;
-    return img;
-  });
+  const frames = prepareShots();
+  game.audio?.preload?.(['sfx_nestcore_break','sfx_pres_cutin_in','sfx_pres_impact_invert']);
   await story(['cg21']);
   if (left()) return;
   music(MIRROR_TRACKS.first);
   await battle('mirror');
-  await collapse(game, frames);
+  await collapse(game, frames, music);
   await story(['cg22','cg23'], scene => {
     if (scene === 'cg23') music(MIRROR_TRACKS.transformed);
   });
