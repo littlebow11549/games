@@ -668,3 +668,12 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/source/sfx/endless_war_hero_breath_v04.wav`  36282 B SHA256 5fe4c224e1fc86feb8cbd7b27ad7b878b82711e9acdaf2d4e3baab046525fba4
 - `assets/source/sfx/endless_war_hero_breath_v05.wav`  51928 B SHA256 2cffdb04e266bf1aa69dc0c5460393e8de0c29a8ac349a0228de7a54d28403a4
 - `assets/source/sfx/endless_war_hero_breath_v06.wav`  42470 B SHA256 8c85e1719f9af5befc5728757ef3be4cd22ac9e06c480bd6f721b79dab38cde7
+
+## 20261213i7
+
+- 使用者授權 1 點，下載原聲帶歌單收錄之 34.5〈神炎破曉〉Suno A 版 162fbb32-f308-41f4-8440-42079b6acff4。保留含封面母檔，遊戲版 128 kbps，長 201.874 秒，實測 -16.4 LUFS、-5.0 dBTP。
+- 第二場仍用〈逆神之意〉，眾神援手沿用〈天光接住了我們〉，衛焰睜眼時才換〈神炎破曉〉。第三場與略過過場、直接進場共用新曲，靜音時半曲保護時間依曲長調整為 100.937 秒。
+- 311 項測試通過，手機尺寸 Chromium 和 WebKit 確認新曲由睜眼連續播放至破鏡。?quickpass=1&show=awakening 可看覺醒，?quickpass=1&show=mirror 可跑三場。
+
+- `assets/source/music/endless_war_bgm_34b_bifang.mp3`  4922330 B SHA256 9162e47f429de6cc56bd5f1af44d33a05de7fa2450acca8881b8f8a7426c8824
+- `assets/runtime/audio/music/bgm_bifang_dawn.mp3`  3230478 B SHA256 8d769992b2d6805ad86baca1549cd3210f3798fead1ee9e615f0802accfd0809

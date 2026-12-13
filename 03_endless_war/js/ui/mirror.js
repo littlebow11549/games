@@ -149,7 +149,7 @@ export function showAwakening(game, story, preview = false) {
   const score = id => { game.menuTrack = id; game.audio?.music(id); };
   if (preview) score(MIRROR_TRACKS.rescue);
   return story(preview ? ['cg23'] : ['cg22','cg23'], image => {
-    if (image === 'mirror_sunburst') score(MIRROR_TRACKS.transformed);
+    if (image === 'mirror_ignition') score(MIRROR_TRACKS.transformed);
   });
 }
 

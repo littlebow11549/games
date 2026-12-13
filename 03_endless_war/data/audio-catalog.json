@@ -2970,6 +2970,27 @@
    "srcBytes": 2192488
   },
   {
+   "id": "bgm_bifang_dawn",
+   "ar": "AR-045",
+   "use": "34.5 神炎破曉｜衛焰睜眼、畢方破鏡至第三場決戰",
+   "length": "Suno A · 162fbb32-f308-41f4-8440-42079b6acff4",
+   "hard": true,
+   "loop": {
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 201.874,
+    "xfadeSec": 2.5
+   },
+   "source": "assets/source/music/endless_war_bgm_34b_bifang.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_bifang_dawn.mp3",
+   "status": "已交付",
+   "durSec": 201.874,
+   "lufs": -16.4,
+   "truePeakDb": -5.0,
+   "bytes": 3230478,
+   "srcBytes": 4922330
+  },
+  {
    "id": "bgm_s-bond",
    "ar": "AR-045",
    "use": "小隊羈絆、希望",

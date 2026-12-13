@@ -128,7 +128,7 @@ test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async
     assert.ok(existsSync(new URL('../../assets/review/'+path,import.meta.url)),path);
     assert.ok(text['mirror.'+line] && ms >= 3000);
   }
-  assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,5);
+  assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,6);
   assert.ok((readJson('data/audio-catalog.json')).music.some(track => track.id === MIRROR_TRACKS.rescue));
 });
 
@@ -358,4 +358,28 @@ test('鏡淵覺醒由睜眼接畢方顯形，只在顯形一刻使用最強震�
   assert.equal(storyCues[lines[index].key].sound,'story_breath_m');
   assert.deepEqual(Object.keys(storyCues).filter(k=>storyCues[k].impact==='awakening'),[lines[index+1].key]);
   for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/review/chapters/'+img+'.webp',import.meta.url)));
+});
+
+test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後沿用至決戰', async () => {
+  const { showAwakening } = await import('../../js/ui/mirror.js');
+  const { MIRROR_TRACKS: tracks } = await import('../../js/core/audio.js');
+  const played = [];
+  const game = { audio:{music:id=>played.push(id)} };
+  assert.equal(tracks.inverse, 'bgm_b6-dijiang');
+  assert.equal(tracks.rescue, 'bgm_sky');
+  const scenes = readJson('data/story/review.zh-Hant.json').cgs;
+  await showAwakening(game, (ids, show) => {
+    assert.deepEqual(ids,['cg23']);
+    for (const {img} of scenes.find(c=>c.cg===23).lines) {
+      show(img);
+      if (img==='mirror_ascend') assert.deepEqual(played,[tracks.rescue]);
+      if (img==='mirror_ignition') assert.equal(game.menuTrack,tracks.transformed);
+    }
+  },true);
+  assert.deepEqual(played,[tracks.rescue,tracks.transformed]);
+  const song=readJson('data/audio-catalog.json').music.find(x=>x.id===tracks.transformed);
+  const boss=readJson('data/combat/kaiju.json').kaiju[5];
+  assert.equal(song.id,boss.bgm);
+  assert.match(song.use,/神炎破曉/);
+  assert.equal(song.durSec/2,boss.finale.halfSec);
 });
