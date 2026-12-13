@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
+import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 
 const loader = new GLTFLoader();
@@ -42,9 +43,11 @@ export async function prepareStageArt(id, summon = false) {
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (stageAsset[id]) actors.push(stageAsset[id]);
+  const surfaces = warmTerrain(id);
   await Promise.all(actors.map(async key => {
     if (!await load(key)) throw new Error('Could not load ' + key);
   }));
+  await surfaces;
 }
 
 export async function mountSummon(root) {

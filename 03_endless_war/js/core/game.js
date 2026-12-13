@@ -100,7 +100,13 @@ export class Game {
     if (liveStage.tides || id === '1-1' || id === '1-2' || id === '6-1') {
       for (const hero of this.party.heroes) {
         heroArt(hero.def.model).then(model => {
-          if (this.stage === liveStage) enableHero(hero, model, this.cityReview);
+          if (this.stage !== liveStage) return;
+          enableHero(hero, model, this.cityReview);
+          const art = hero.mesh.userData.artHero;
+          if (art && model) {
+            art.nativeScale ??= art.model.scale.clone();
+            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides ? 1.32 : 1.16);
+          }
         });
       }
       if (!liveStage.tides && id !== '6-1') levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });

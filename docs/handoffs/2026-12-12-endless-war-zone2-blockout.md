@@ -49,3 +49,17 @@
 正式存檔採 1-1 → 1-2 → 2-1 → 2-2。世界地圖、出擊簡報與結算下一關共用資料。2-1 的燈塔為護送守點終點，2-2 啟用戰前、戰中、戰後插段。正式勝利後登記相柳和通關，評測無正式進度。未補造模型，沿用現有代用外觀，測試標籤只出現在評測。g3 音樂一併交付。
 
 檔案在 03_endless_war/js/ 的 core/{data,dev}.js、main.js、combat/stage.js、kaiju/index.js、ui/story.js、world/{tides,tide-art}.js 與 version.js。無新增媒體。tools/tests/{dungeon-map,story-chapter-review,tides}.test.mjs 同步更新。276 項測試通過。Chromium 390×844 搭配決戰橫式，以模擬既有存檔從標題及地圖進入 2-1，下一關接 2-2、喚醒、相柳決戰、過場和存檔。測試透過本地程式掛鉤跳房、加速清場並注入決戰勝利，未做手機實機無輔助通關。準備推送 Pages 來源分支，待線上版本確認。
+
+## 20261213g5
+
+- g4 已驗證公開版本。g5 依 AR-053 及 V3 第 48、93 頁製作。js/world/tide-art、tide-surface、tide-ruins、terrain-maps、stage11-art 處理地坪、水光、景深、鐘柱、發光蕈與立繪。js/core/camera、game 調整相機與人物比例，js/ui/hud 與 css/game.css 共用首領列，js/version 登記模組。
+- 原生 PNG 無損轉 WebP，兩片式載入後合併，回組逐像素 AE=0。相柳為臨時立繪，四個模型待換。手機尺寸 Chromium 直橫向渲染，修正徽章網址後重跑相柳預警及正式流程，測試以程式完成燈塔及決戰勝利，驗證 2-2 寫入。276 個測試通過。未做 iPhone 實機效能驗收。
+
+- `assets/source/pic/concept/endless_war_terrain22_station.png` 2172x724 2679328 B SHA256 5d1b7c1f229f814807689c78a362d2a0636c93899f6684bafb5ebcbc3b3466bb
+- `assets/source/pic/concept/endless_war_terrain22_tidal_court.png` 1254x1254 2844314 B SHA256 3f83af2ea0ac94b3b856bbf1416ec6d0a6a9ff54aba190236911da107de54c78
+- `assets/source/pic/concept/endless_war_terrain22_xiangliu.png` 1254x1254 3132440 B SHA256 e02042546942cfacfcba89819606e301f0fb471d0d8847a2c252f3bfd6f51246
+- `assets/runtime/bg/endless_war_terrain22_station.webp` 2172x724 2060546 B SHA256 dc2e1ffd9aa9761a5b7fb3d56fbdbabd3a9e15a77d96cfc96442dbb851b9971a
+- `assets/runtime/bg/endless_war_terrain22_tidal_court_0.webp` 1254x627 1104788 B SHA256 81428e60ebc4d821c5b08b34f06bb452f2113f870c2fe131d439b54b7f4de06d
+- `assets/runtime/bg/endless_war_terrain22_tidal_court_1.webp` 1254x627 1079966 B SHA256 4bcb2888b4936b7f63d183117fe39a18986230a3a7114cbf17df646467a0f6b9
+- `assets/runtime/bg/endless_war_terrain22_xiangliu_0.webp` 1254x627 1121894 B SHA256 ce76e3eef681db9248d83bb93877c8534591de0db0082f39ada0a29f33b3de5b
+- `assets/runtime/bg/endless_war_terrain22_xiangliu_1.webp` 1254x627 1215138 B SHA256 7d292ccf6668d6ffc9af7e2c56654b71ab63b68832182a1f7643f530df0a2e89

@@ -76,7 +76,12 @@ export class Hud {
   bossBar(foe, name) {
     this.bossFoe = foe;
     this.el.boss.hidden = !foe;
-    if (foe) this.el.bossName.textContent = name ?? foe.def.titleZh;
+    if (foe) {
+      const soul = { beast01:'zhuyan', beast02:'xiangliu', beast03:'kui', beast04:'paoxiao', beast05:'zhulong' }[foe.id];
+      const crest = soul && new URL(`assets/runtime/icons/icon_soul_${soul}.png?v=${globalThis.EW.VERSION}`, document.baseURI);
+      this.el.boss.style.setProperty('--crest', crest ? `url("${crest.href}")` : 'radial-gradient(closest-side,#fff3c7 10%,#da962e 24%,#152530 40%,#d7ab66 48%,transparent 58%)');
+      this.el.bossName.textContent = name ?? (soul ? foe.def.nameZh : foe.def.titleZh);
+    }
     else this.el.boss.classList.remove('arriving');
   }
   /** 喚醒提示：靠近倒地的首領時顯示長按互動的進度。 */

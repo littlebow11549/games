@@ -31,6 +31,7 @@ export class CameraRig {
   }
 
   targetDist() {
+    if (this.boss && this.temple && !this.portrait) return 24;
     if (!this.portrait) return this.boss ? this.p.distBoss : this.p.dist;
     const halfW = (this.boss ? this.p.widthBoss : this.p.width) / 2;
     return halfW / (Math.tan(THREE.MathUtils.degToRad(this.p.fov / 2)) * this.aspect);
@@ -55,9 +56,12 @@ export class CameraRig {
 
   update(dt, target, vel, trauma, time, pushIn = 0) {
     const k = 1 - Math.exp(-CAM.follow * dt);
-    const lx = target.x + vel.x * CAM.lookAhead * 0.16;
+    const opponent = this.boss && this.temple?.boss;
+    const midpoint = opponent && !this.portrait ? THREE.MathUtils.clamp((opponent.z-target.z)*.50-2.5,-6.5,2) : 0;
+    const track = opponent && !this.portrait ? THREE.MathUtils.clamp((opponent.x-target.x)*.32,-3.5,3.5) : 0;
+    const lx = target.x + track + vel.x * CAM.lookAhead * 0.16;
     // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
-    const lz = target.z + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? this.p.bossBias ?? 0 : 0);
+    const lz = target.z + midpoint + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? (this.temple ? 4 : this.p.bossBias ?? 0) : 0);
     this.focus.x += (lx - this.focus.x) * k;
     this.focus.z += (lz - this.focus.z) * k;
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));
