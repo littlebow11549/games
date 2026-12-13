@@ -50,3 +50,9 @@
 ## 已知限制與未驗證
 - 真機（iPhone Safari／Android）未測；軟體 WebGL 的幀時間不能當效能證據
 - 巨獸決戰仍是灰模，只能從評測模式進
+
+## 2026-12-13 新增技能 oss-game-tools
+
+- 新增 `.claude/skills/oss-game-tools/SKILL.md`：外部開源工具（Effekseer、Recast Navigation、Godot Voxel、ozz-animation）引入門檻、適配結論與 Recast 接入步驟。結論：目前皆不引入；Recast 待敵人卡牆等觸發條件成立且使用者同意後再接。
+- 純文件改動，未動程式、未跑 UI 驗證、未發布。
+- 1-1 3D 美術接入仍在等 GLB 原檔（model01–03、prop_nestcore、1-1 場景包），repo 與各分支皆無。
