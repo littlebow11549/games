@@ -389,3 +389,83 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/portraits/portrait_xingtian_neutral.webp` 512x512 108500 B SHA256 d1effbcf5d4cbd6ca4d2108cc58dbb4d52b88de5ab0843ba407237da9edcd1d2
 - `assets/runtime/portraits/portrait_yanlie_neutral.webp` 627x627 116844 B SHA256 7957ea008b1466d51feaf8e6b0ba19c39ee2b47e49532f9dc3f6cf853299c4cc
 - `assets/runtime/portraits/portrait_zhuyan_neutral.webp` 627x627 116084 B SHA256 6e4bdb81e2f20426aa85f8f8ea067bca4a89373351f041f819c55d86ad1d09a6
+
+## 20261213i4
+
+- 劇情連播與關卡共用過場。十片鏡子、末班車、小滿、奇蹟代價、前一班礦工、五人接力與六人歸一補完。已補相柳收網後落地、雷塔、礦坑及崑崙畢方出場與收束。院長鏡身段保留人身戰。三至五章仍為劇情與巨靈戰，沒有新增可操作迷宮。
+- 18 張無字過場插畫，依現有角色立繪、巨靈招式圖與章節設定由 OpenAI ImageGen 新繪，繁中字幕另疊。已在聊天展示遊戲預覽，依指示接入更新版，待使用者美術驗收。cg09_hands 取左、中、右三格為 cg03_static、cg09_lever、cg09_train。cg10_hands 僅取左、右為 cg10_cup、cg10_spark。中格缺手不採用，改用整張 cg10_lift。cg10_band 只反轉底圖，左腕依角色自身方向。其餘同名 PNG 對應 WebP。舊劇情與版本替換圖、片另存 assets/_alternate/cinematics，索引附雜湊，舊插圖保留原路徑。
+- 白芷九尾、沈霆夔、石破旋龜、海瀾文鰩、月璃燭龍分別對應 cg03_fox、cg10_drums、cg13_shell、cg14_fish、cg16_sun。cg10_change 是失控的過渡。cg10/14/16_wings 為畢方。cg16_fist、mirror_tremor 回收左手伏筆。
+- 19 段短聲音。中文以 Kokoro-82M（Apache 2.0，zm_yunxi、zm_yunjian、zf_xiaoxiao）合成，孩童以調音處理，群眾多軌疊合，另有呼吸與專案原有 boss_die v03/v04 加工的吼聲。storyCues 按台詞鍵配對，改台詞索引時同步調整，已加自動檢查。畫面速度線與晃動避開字幕，減少動態時停用。戰鬥用雙方圓框與戰中頭像。
+- 306 項測試通過。Chromium 390×844 評測連播以略過決戰走完兩個結局。Chromium、WebKit 390×825 及 844×390 檢查左手、巨靈、字幕與圓框。19 段音效解碼，實測觸發、略過、靜音。實體 iPhone 待驗。
+
+- `assets/review/chapters/mirror_tremor.webp` 941x1672 384622 B SHA256 3c8667c16e46e43ab5cfeb5095fd45ccf09b28d7159b29fe923d71652bb14315
+- `assets/runtime/audio/sfx/story_back.mp3`  20419 B SHA256 14c90f9eadacbb6fe3a094509319f620ee15c27610a98a062da4a354f0d1907b
+- `assets/runtime/audio/sfx/story_breath_f.mp3`  8194 B SHA256 f4aa71700540e29823d32fd17eea4a6351492506bdf4efc5c3826e9bab8908d9
+- `assets/runtime/audio/sfx/story_breath_m.mp3`  6313 B SHA256 2902876eb6cd968d81b5f6cc5bf62a087d721ad9e446a1091f375446ef984b44
+- `assets/runtime/audio/sfx/story_brother.mp3`  21359 B SHA256 754cdad7f0c82ed0f2a24587239b7fdc30a43dda2604940a35de98cb7439d0a2
+- `assets/runtime/audio/sfx/story_child.mp3`  22927 B SHA256 42929ac2d12d59ab666f0e55e2ffc09364811ddd7d2b443166e45562374f083d
+- `assets/runtime/audio/sfx/story_dean.mp3`  22300 B SHA256 179d8c5b9dcece1ca22a4777c2bfa93656bd79e04221fc0e17f2fd3bd5539471
+- `assets/runtime/audio/sfx/story_father.mp3`  27315 B SHA256 4512a2701a55cd5488de9cb3a29977820f512c55488601df932be3007bbb8ba6
+- `assets/runtime/audio/sfx/story_god.mp3`  19479 B SHA256 f1e6bfd816e7107ee58d2eb673085efc49501443d1036dce01a7ce0a5e7ac598
+- `assets/runtime/audio/sfx/story_growl.mp3`  26375 B SHA256 43dd67c5971117b4ae904628998cbdb7995427c209d9cd69fac7f338e17b7550
+- `assets/runtime/audio/sfx/story_hailan.mp3`  17911 B SHA256 b0e8c3df433e87dae9cb455da73b786ab2dceefc8c534e7e79dab1957bd38878
+- `assets/runtime/audio/sfx/story_order.mp3`  32017 B SHA256 744e8829e3487f19c402429120a4a27c3ce032d29398ca28492e239be89346f2
+- `assets/runtime/audio/sfx/story_panic.mp3`  44556 B SHA256 eaad9c9119163b636ceb89f7661f25d94132fdeed492d322c162e536ca1ccbd0
+- `assets/runtime/audio/sfx/story_return.mp3`  14463 B SHA256 85817647f850b1154c19591b9804c7bb31d90c7e69b4b419d86a38249a31d4cb
+- `assets/runtime/audio/sfx/story_reunion.mp3`  44556 B SHA256 4446334a3ff171c842fcd519fbec154b4e6e498dffe9342839f744ae8170d8fc
+- `assets/runtime/audio/sfx/story_roar.mp3`  21046 B SHA256 81cbe6988523e5a381eafb73f2cf822e22d39e28364b2d79b96b17db3fa7a46f
+- `assets/runtime/audio/sfx/story_shout.mp3`  17911 B SHA256 e612ea1043e21263d018fdb57548b4a8f87a9355000a17fa5f3c683ffcab8381
+- `assets/runtime/audio/sfx/story_sister.mp3`  13209 B SHA256 8f915a925c260daddc8cb96777f010c07f7d52a63e32ea3a6759392f077edf5a
+- `assets/runtime/audio/sfx/story_woman.mp3`  12582 B SHA256 666714c0e0765532044a7858bdb9c76b5afeef93df70929c6bb64796308f2a9b
+- `assets/runtime/audio/sfx/story_yueli.mp3`  15717 B SHA256 b25958a5359c8e3e3a9c3bcdd9baaba6ae244d69905262c807a2b46953aa6789
+- `assets/runtime/cg/cg03_fox.webp` 941x1672 511668 B SHA256 c987872817bc6091fbbd26219919878f6bfac5f8274fb8f52b07be51aac7db23
+- `assets/runtime/cg/cg03_static.webp` 504x1024 165814 B SHA256 613919a1da3f542c0ae5fc7948fecbc32fe0b0ab3fcdd5c2ed2a7636ef0fbe29
+- `assets/runtime/cg/cg09_lever.webp` 504x1024 209530 B SHA256 065b5a9726fe57c20cdd1cd4fb77510cbb3965b2d00479edbe7e955f32601c1a
+- `assets/runtime/cg/cg09_train.webp` 504x1024 141416 B SHA256 3ccef4d65047e840c3f40e03147a51d53c0ab320756331615be28b815d838a47
+- `assets/runtime/cg/cg10_band.webp` 941x1672 404378 B SHA256 1e2dc655317e87e72806a3de61dbfb36316b8fecd6edf8e2ffa3afc654e16bf6
+- `assets/runtime/cg/cg10_change.webp` 941x1672 643320 B SHA256 87b94ccd5784fa898a9ef12f38f175d3caa1b491681eb1d4ca30cbf6531a098b
+- `assets/runtime/cg/cg10_cup.webp` 504x1024 168246 B SHA256 49a3c4015215de53f55351336176b21ff6ac2a5607e715fbd617c8f034c02ff9
+- `assets/runtime/cg/cg10_drums.webp` 941x1672 532904 B SHA256 ad796235798a24d39b0126b24504c50a2ae301128251fddc05cd4f52d653c37a
+- `assets/runtime/cg/cg10_lift.webp` 941x1672 535288 B SHA256 65964f0cdba6c9feefe96b7d16ea2a84552d84169d41bfd9d929b8918918afe6
+- `assets/runtime/cg/cg10_spark.webp` 504x1024 198560 B SHA256 bd7beb5bf25f77f6cdfddcab4644548037d3e0483bf66dbb53d8c82bed824ce7
+- `assets/runtime/cg/cg10_wings.webp` 941x1672 704204 B SHA256 8fdb51495b5018cf688a6bd968ead22638f2b0cdc4688c4c8e0a0a39d4dbe5ae
+- `assets/runtime/cg/cg13_shell.webp` 941x1672 589300 B SHA256 450ca3f63e3faa9984bc40a5c1844b45ac1782d4a006dbf92e3eb03e977c3cca
+- `assets/runtime/cg/cg14_fish.webp` 941x1672 640918 B SHA256 11eb992ac6572515b1aad5a39494bb84bd6a9858ad457b0f352dacc982a1135a
+- `assets/runtime/cg/cg14_wings.webp` 941x1672 536046 B SHA256 79c1e36b27a9f9e31bf820f464956526cdb171f9b6283ee09a146eac4b5c6b76
+- `assets/runtime/cg/cg16_fist.webp` 941x1672 433638 B SHA256 8d58e6f89d09025eee6453aa0021d6b0cca4ddb00e21bdd64c3c4fdf380aeca1
+- `assets/runtime/cg/cg16_sun.webp` 941x1672 588164 B SHA256 08b22dc9b6e95a0e8155ca50d4d9712ffb1adb0ba9ed789c6c83d896c55d5899
+- `assets/runtime/cg/cg16_wings.webp` 941x1672 615816 B SHA256 4d576fbff6d57b3f6d962b52c1324a18c854ad27a84df3ab8f4ff8f6f0e0fbab
+- `assets/source/pic/cinematics/endless_war_cg03_fox.png` 941x1672 2984731 B SHA256 4bb7978ca0233f26b2122da1be34b888fad611655b1d0da6b9bdee3732767318
+- `assets/source/pic/cinematics/endless_war_cg09_hands.png` 1536x1024 3043743 B SHA256 3e19cb2de7ec693316716e2ddf4c8dcd7ff93feae4ec566a41f5aa642720eba3
+- `assets/source/pic/cinematics/endless_war_cg10_band.png` 941x1672 2709349 B SHA256 3cc90617d633ef44f931173e913b0caa73e85af74843ff6e16436f12f998ec09
+- `assets/source/pic/cinematics/endless_war_cg10_change.png` 941x1672 3368589 B SHA256 a2448c78a1606355a8bcdc23a4be4dc0eb267a9b17f83e0c6e863f00b3171dc4
+- `assets/source/pic/cinematics/endless_war_cg10_drums.png` 941x1672 3032286 B SHA256 9f0844f9f5c98e16e9d6b7453aceb862d07ee416fe4a674d845f0e4381296819
+- `assets/source/pic/cinematics/endless_war_cg10_hands.png` 1536x1024 3072388 B SHA256 4beded1efb1f2e256a57a69142429c71a546ee546130e52a21d35c3b14e421d3
+- `assets/source/pic/cinematics/endless_war_cg10_lift.png` 941x1672 2937874 B SHA256 78906a9a36bb4825eff18a82fabd56d157e28074483b7e378aa78b6d1494f7e9
+- `assets/source/pic/cinematics/endless_war_cg10_wings.png` 941x1672 3479385 B SHA256 fbe9cdef5be7277092f86e40e2ca6f6f7b693e7371f17af9f50556d95433d32d
+- `assets/source/pic/cinematics/endless_war_cg13_shell.png` 941x1672 3149834 B SHA256 7f4cb1c81d3f8462743e883d527af3caa8282febc0807df4bb3e57f8ad0aaf41
+- `assets/source/pic/cinematics/endless_war_cg14_fish.png` 941x1672 3201780 B SHA256 2159b5abe232409b46a3642c5b704fe631a931a769d11e97ebdd853e98d528b9
+- `assets/source/pic/cinematics/endless_war_cg14_wings.png` 941x1672 2925251 B SHA256 c678da1b612c734c50519bc31e5700c811fc12a49dfff80ce97666050deebde7
+- `assets/source/pic/cinematics/endless_war_cg16_fist.png` 941x1672 2667001 B SHA256 e4cbdaea1151403d0bedebec7b41400c2085b373b99ac2fcf62599f49092bbbf
+- `assets/source/pic/cinematics/endless_war_cg16_sun.png` 941x1672 3178768 B SHA256 d2074a37cf74cd1f326b6e5dcd15bae6d92ac44f0ed5fd49f422a10bb324495e
+- `assets/source/pic/cinematics/endless_war_cg16_wings.png` 941x1672 3110285 B SHA256 044949696982bbcf55c9650546c0bb3024940ac04b6902eee405698743506056
+- `assets/source/pic/cinematics/endless_war_mirror_tremor.png` 941x1672 2671249 B SHA256 bffd5bf6f09eeea7ea5ddcda762bfb77a082dab8174c31f46b0b5985139bcb6c
+- `assets/source/sfx/endless_war_story_back.wav`  78020 B SHA256 63e2d23df408c6ac9754b5bde7b26a9b724c40c03611870ff029d3014fdffc23
+- `assets/source/sfx/endless_war_story_breath_f.wav`  29790 B SHA256 0d9e5e9868683ef0f7ccc68cc5ee90baf43272444facf03f41460f2e1923d5a7
+- `assets/source/sfx/endless_war_story_breath_m.wav`  21752 B SHA256 13d01c9342f38c6b9c816d84b598ab4b85a7babd695eb669fde40b02ff9587b9
+- `assets/source/sfx/endless_war_story_brother.wav`  82250 B SHA256 64d24e03e1d762a8712b347815e0f9f18d9f980b174376536cfff8e73be70ef1
+- `assets/source/sfx/endless_war_story_child.wav`  88834 B SHA256 13f5938e0b9521e56ffaf41106b89965ccf3a87044dfe36c1bc7b97479d6a16a
+- `assets/source/sfx/endless_war_story_dean.wav`  86088 B SHA256 4bfdee5f378bb9c651a4ac127c584e615a1a4f360095bf786a2ec9908a2d00d5
+- `assets/source/sfx/endless_war_story_father.wav`  105442 B SHA256 3b7fae1e8c2fd1994a4d03f92d25f655c1a43427ee6fe635d1a5575e4d1f420f
+- `assets/source/sfx/endless_war_story_god.wav`  75264 B SHA256 95a5cf651263b258afec6ea9285f1dfb6fae9ad35d12797a114bf72bcbffd437
+- `assets/source/sfx/endless_war_story_growl.wav`  101802 B SHA256 beb91221573c184a9df42b554e4a9954ba0dc967cbc1fe8c573defa692b8ee9f
+- `assets/source/sfx/endless_war_story_hailan.wav`  68846 B SHA256 6eb9e3b6c2bcfc20b924fded64a141883c6b7e207ce268ddb54e6f3173fd3076
+- `assets/source/sfx/endless_war_story_order.wav`  125320 B SHA256 b5bdf9e669c4b5f7c5546c1d0729266d962faf1972b489259e2e5e78f8e5acfe
+- `assets/source/sfx/endless_war_story_panic.wav`  175244 B SHA256 04fb051415e826409c7097599c650ab90614472af63d0035aceb62aa80d767aa
+- `assets/source/sfx/endless_war_story_return.wav`  54780 B SHA256 0c71476b0c7ae3b3a0b85b01ea8bf2fce77e3a8d2834c650ca8f016e04411af8
+- `assets/source/sfx/endless_war_story_reunion.wav`  175244 B SHA256 cb1e32b06aa06cc180e7534757872e82f037aec3379efedb2e7cb12d479ad110
+- `assets/source/sfx/endless_war_story_roar.wav`  80682 B SHA256 9fc4e3e80c0e499cfb579e7ad82b4f22afedbacdcd30a538376830356d27214e
+- `assets/source/sfx/endless_war_story_shout.wav`  68374 B SHA256 5a304e1ec8cd1a57d691eb9a119ae1be4007aec954ac097c3eea7ac2d82b6475
+- `assets/source/sfx/endless_war_story_sister.wav`  49766 B SHA256 cbe08adee94fda03bf4c983ee8c34c98a45207af6f28579dab3e07f302bc9aea
+- `assets/source/sfx/endless_war_story_woman.wav`  47310 B SHA256 3054584046684c1d36d2b2190e02aa8a619ea89edc67f3941ddf6a0223db60a7
+- `assets/source/sfx/endless_war_story_yueli.wav`  60086 B SHA256 2948d2f17a1f2100b7873499951e05677c8f8c97ce36bdce4f8ab944c1e87d95

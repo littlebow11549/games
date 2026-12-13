@@ -229,13 +229,32 @@ export class KaijuBattle {
     const localized = t('duel.' + slug);
     for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('combat.hero.weiyan.name'), second]]) {
       const p = document.createElement('p'), name = document.createElement('strong');
+      if (!box.childElementCount) {
+        const icon = document.createElement('canvas');
+        icon.width = icon.height = 96;
+        icon.setAttribute('aria-hidden','true');
+        p.append(icon);
+        // Some opponents use a joined canvas. Crop once after both halves decode.
+        this.artReady.then(() => {
+          if (!icon.isConnected) return;
+          const art = this.v.fc.querySelector('img,canvas');
+          if (!art) { icon.remove(); return; }
+          const w = art.naturalWidth || art.width, h = art.naturalHeight || art.height;
+          const [x,y,scale] = this.form === 'mirror' ? [.465,.135,.24] : {
+            zhuyan:[.27,.22,.39], kui:[.79,.155,.31], xiangliu:[.51,.115,.22],
+            paoxiao:[.35,.195,.38], zhulong:[.37,.15,.30], dijiang:[.45,.41,.4],
+          }[slug] ?? [.5,.36,.72];
+          const size = Math.min(w,h) * scale;
+          icon.getContext('2d').drawImage(art,w*x-size/2,h*y-size/2,size,size,0,0,96,96);
+        });
+      } else {
+        const hero = new Image();
+        hero.alt = ''; hero.draggable = false;
+        hero.src = 'assets/runtime/portraits/avatar_weiyan.webp?v=' + globalThis.EW.VERSION;
+        p.append(hero);
+      }
       name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
     }
-    // The enemy is already on the right of the arena. Give the hero a matching reply portrait.
-    const hero = new Image();
-    hero.alt = ''; hero.draggable = false;
-    hero.src = 'assets/runtime/portraits/portrait_weiyan_angry.webp?v=' + globalThis.EW.VERSION;
-    box.append(hero);
     this.v.el.append(box); this.battleTalk = box;
   }
   syncFinaleMusic() {

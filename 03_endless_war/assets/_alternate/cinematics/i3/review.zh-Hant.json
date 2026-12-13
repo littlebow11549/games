@@ -1,0 +1,1026 @@
+{
+ "version": 1,
+ "cgs": [
+  {
+   "id": "cg20_mirror-shatters",
+   "cg": 20,
+   "hidden": true,
+   "spoiler": false,
+   "stage": "hidden",
+   "timing": "hidden_entry",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg20.glass"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg20.steam"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.l2"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.l3",
+     "portrait": "portrait_yueli_sad"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg20.ext1",
+     "portrait": "portrait_shenting_neutral"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg20.ext2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg20.ext3",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.go0",
+     "img": "cg20"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.go1",
+     "img": "cg20"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg20.go2",
+     "img": "cg20"
+    },
+    {
+     "key": "story.cg20.plan",
+     "speaker": "narration",
+     "img": "mirror_brief"
+    },
+    {
+     "key": "story.cg20.bank",
+     "speaker": "baizhi",
+     "img": "mirror_brief"
+    },
+    {
+     "key": "story.cg20.path",
+     "speaker": "shenting",
+     "img": "mirror_brief"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg20.go3",
+     "img": "mirror_brief"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg20.rope",
+     "img": "mirror_brief"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg20.ring",
+     "img": "mirror_brief"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg20.knot",
+     "img": "mirror_brief",
+     "portrait": "portrait_hailan_neutral"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.thread",
+     "img": "mirror_brief",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.door"
+    }
+   ]
+  },
+  {
+   "id": "cg21_sijing-reveal",
+   "cg": 21,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_intro",
+   "lines": [
+    {
+     "key": "story.road.gate",
+     "speaker": "narration",
+     "img": "mirror_desk"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.cards"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.pages"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.voice"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.l3",
+     "portrait": "portrait_shenting_angry"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext1"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.ext2",
+     "portrait": "portrait_shenting_angry"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg21.ext3",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext4"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext5"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.ext6",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext7"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext8"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.ext9",
+     "portrait": "portrait_yueli_neutral"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext10"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext11"
+    },
+    {
+     "key": "story.cg21.lost",
+     "speaker": "yueli",
+     "img": "cg21"
+    },
+    {
+     "key": "story.cg21.theft",
+     "speaker": "sijing",
+     "img": "cg21"
+    },
+    {
+     "key": "story.cg21.why",
+     "speaker": "yueli",
+     "img": "cg21"
+    },
+    {
+     "key": "story.cg21.rewind",
+     "speaker": "sijing",
+     "img": "cg21"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.offer",
+     "img": "cg21"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.palm",
+     "img": "cg21"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.choice",
+     "img": "cg21",
+     "portrait": "portrait_yueli_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg21.ext12",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext13"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg21.ext14",
+     "portrait": "portrait_shenting_sad"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg21.ext15"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.crack",
+     "img": "mirror_crack"
+    }
+   ]
+  },
+  {
+   "id": "cg22_gods-descend",
+   "cg": 22,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b2"
+    },
+    {
+     "speaker": "shu",
+     "key": "story.cg22.b3"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.b4",
+     "portrait": "portrait_weiyan_neutral"
+    },
+    {
+     "speaker": "hu",
+     "key": "story.cg22.b5"
+    },
+    {
+     "speaker": "queen",
+     "key": "story.cg22.b6"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg22.b7",
+     "portrait": "portrait_baizhi_neutral"
+    },
+    {
+     "speaker": "dragon",
+     "key": "story.cg22.b8"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b9"
+    },
+    {
+     "speaker": "xingtian",
+     "key": "story.cg22.b10"
+    },
+    {
+     "speaker": "shu",
+     "key": "story.cg22.b11"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.shore",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg22.letgo",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg22.stay",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.tide",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.answer",
+     "img": "cg22",
+     "portrait": "portrait_yueli_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.guide",
+     "img": "mirror_grasp"
+    },
+    {
+     "key": "story.cg22.reach",
+     "speaker": "narration",
+     "img": "mirror_grasp"
+    },
+    {
+     "key": "story.cg22.pulse",
+     "speaker": "weiyan",
+     "img": "mirror_grasp"
+    },
+    {
+     "key": "story.cg22.hold",
+     "speaker": "weiyan",
+     "img": "mirror_grasp"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg22.b12",
+     "img": "mirror_grasp"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg22.b13",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.b14",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg22.pledge0",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg22.pledge1",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg22.pledge2",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg22.pledge3",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.pledge4",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.pledge5",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.pledge6",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.pledge7",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.echo",
+     "speaker": "narration",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.wing",
+     "speaker": "baizhi",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.call",
+     "speaker": "weiyan",
+     "img": "mirror_unity"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.b15",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.gift",
+     "speaker": "hu",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.vow",
+     "speaker": "weiyan",
+     "img": "mirror_unity"
+    },
+    {
+     "key": "story.cg22.lift",
+     "speaker": "narration",
+     "img": "mirror_awaken"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg22.b16",
+     "portrait": "portrait_sijing_true"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg22.b17",
+     "img": "mirror_awaken"
+    }
+   ]
+  },
+  {
+   "id": "cg23_divine-bifang",
+   "cg": 23,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg23.ext1"
+    },
+    {
+     "speaker": "sijing",
+     "key": "story.cg23.ext2",
+     "portrait": "portrait_sijing_true"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.ext3",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l1",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg23.l3",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.power"
+    }
+   ]
+  },
+  {
+   "id": "cg24_order-restored",
+   "cg": 24,
+   "hidden": true,
+   "spoiler": true,
+   "stage": "hidden",
+   "timing": "hidden_ending",
+   "lines": [
+    {
+     "speaker": "hailan",
+     "key": "story.cg24.count",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg24.home",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.rescue",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg24.bridge",
+     "img": "cg24",
+     "portrait": "portrait_hailan_smile"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg24.yes",
+     "img": "cg24"
+    },
+    {
+     "key": "story.cg24.memory",
+     "speaker": "narration",
+     "img": "cg24"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.l1"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.l2",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg24.l3",
+     "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.first"
+    },
+    {
+     "key": "story.cg24.boy",
+     "speaker": "yueli",
+     "img": "mirror_hat"
+    },
+    {
+     "key": "story.cg24.turn",
+     "speaker": "narration",
+     "img": "mirror_hat"
+    },
+    {
+     "key": "story.cg24.reply",
+     "speaker": "narration",
+     "img": "mirror_hat"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.hand",
+     "img": "cg24"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.promise",
+     "img": "cg24",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.name",
+     "img": "cg24"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.ext1"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg24.ext2",
+     "portrait": "portrait_shenting_smile"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "story.cg20.l1": "完美的畫面，裂出了一道痕。",
+  "story.cg20.l2": "時間，開始倒流。",
+  "story.cg20.l3": "這種感覺……不對勁。",
+  "story.cg21.l1": "辛苦了，孩子們。我等這一刻很久了。",
+  "story.cg21.l2": "院長……你的臉！",
+  "story.cg21.l3": "司鏡就是藏鏡者……原來一直是你。",
+  "story.cg23.l1": "神焰・畢方！",
+  "story.cg23.l2": "火焰化為巨大神將，與叛神並立。",
+  "story.cg23.l3": "我們不會被你倒轉！",
+  "story.cg24.l1": "售票口前，有人喊出失散多年的名字。隔著人潮，有人應了聲。",
+  "story.cg24.l2": "衛焰……我想起來了。",
+  "story.cg24.l3": "嗯，這次，我們都記得了。",
+  "story.name.shenting": "沈霆",
+  "story.name.sijing": "司鏡",
+  "story.name.weiyan": "衛焰",
+  "story.name.yueli": "月璃",
+  "story.cg20.ext1": "車站的鐘又響了。指針在往回走。",
+  "story.cg20.ext2": "那班車明明開走了……我又聽見他敲管子的聲音了。",
+  "story.cg20.ext3": "兩短，一長。別讓他再等一次。",
+  "story.cg21.ext1": "沈霆，左手還在抖？把拇指收進掌心。小時候我怎麼教你的？",
+  "story.cg21.ext2": "……別再用那個聲音跟我說話。",
+  "story.cg21.ext3": "我爸爸的研究筆記裡，為什麼有你的字？",
+  "story.cg21.ext4": "白崇問我，怎樣才能讓妳活下去。我把無限動力的最後一頁，放在了他桌上。",
+  "story.cg21.ext5": "他以為自己只要成功一次，就能救回女兒。我需要他成功無數次。",
+  "story.cg21.ext6": "你到底想回到哪一天？",
+  "story.cg21.ext7": "儵與忽鑿開我第七竅的前一天。那天，我還在神界。",
+  "story.cg21.ext8": "他們把我鎖進時間，逐我下來。我叫帝江。我要讓時間倒流，趕在那一鑿落下以前，回家。",
+  "story.cg21.ext9": "所以你等我們喚醒所有巨獸，等人、獸、神的心跳合在一起。",
+  "story.cg21.ext10": "那一瞬的秩序，足夠我讓世界倒退一步。你們稱它為奇蹟。我稱它為逆熵。",
+  "story.cg21.ext11": "每退一步，裂變就得重來。你們會忘記彼此。月璃，妳每救一個人，忘掉的那個名字，也在我這裡。",
+  "story.cg21.ext12": "那年下雪，你背著我和沈霆走了一整夜。這件事……你做過幾次？",
+  "story.cg21.ext13": "三百一十七次。第二次起，我就記得多帶一雙小手套。",
+  "story.cg21.ext14": "你記得我們怕冷，卻還是把我們丟回那場雪裡？",
+  "story.cg21.ext15": "……是。下一次，我也會去接你們。",
+  "story.cg23.ext1": "帝江六足踏下。衛焰舉起右手，掌心的火迎風展翼，托住了塌落的天空。",
+  "story.cg23.ext2": "衛焰。你讓開，我就能回家了。",
+  "story.cg23.ext3": "你教過我，回家的時候，要先數一數人有沒有到齊。",
+  "story.cg24.ext1": "衛焰在雪地裡撿到一雙小手套。左右兩隻，繡著不同的名字。",
+  "story.cg24.ext2": "這次，換我們自己走回去吧。",
+  "obj.61.study": "穿過倒影，到司鏡的書房找逆鏡",
+  "obj.61.return": "穿過書房鏡門，返回倒映之城",
+  "obj.61.tower": "從倒映之城東南側前往青銅鐘樓",
+  "obj.61.bell": "擊退守衛，敲出兩短一長",
+  "obj.61.depths": "向南穿過休息處，擊破封鏡古鐘",
+  "grant.lens": "取得逆鏡，三道鏡門已開",
+  "grant.bell": "倒流停止，鏡淵開啟",
+  "mirror.depths": "鏡淵之底",
+  "mirror.sentinel": "封鏡古鐘",
+  "mirror.bell": "鏡淵　／　回聲廊",
+  "mirror.task": "敲出末班車的暗號，讓失落的記憶回到原位。",
+  "mirror.pattern": "兩短，一長",
+  "mirror.short": "短鳴",
+  "mirror.long": "長鳴",
+  "mirror.fail": "回聲散了，再試一次。",
+  "mirror.done": "遠處有人回應了。",
+  "mirror.banter.0.c": "鐘聲一停，你們就會忘了彼此。",
+  "mirror.banter.0.p": "我聽見了。大家還在敲。",
+  "mirror.banter.1.c": "借來的火，能燒多久？",
+  "mirror.banter.1.p": "燒到第一班車開出去就夠了。",
+  "mirror.form1": "司鏡・鏡身",
+  "mirror.form2": "帝江・真身",
+  "mirror.rewind": "逆熵　傷勢回溯",
+  "mirror.cut": "劇情演出　／　逆熵",
+  "mirror.dawn": "天光　／　眾神降臨",
+  "mirror.loss0": "白芷　「我明明治好了……為什麼光全回到我手上了？」",
+  "mirror.loss1": "衛焰　「沈霆，把手給我！就差一點……」",
+  "mirror.loss2": "衛焰　「院長……我不要贏了。把他們還給我，好不好？」",
+  "mirror.loss3": "帝江　「上一次，你也是這樣求我的。」",
+  "story.cg22.b1": "倒走的鐘停了。懸在半空的雨，一滴一滴，重新落下。",
+  "story.cg22.b2": "光柱裡，儵與忽並肩走出。西王母、刑天與燭龍在他們身後現身。",
+  "story.cg22.b3": "當年，是我和忽鑿開帝江的七竅，把他困在了時間裡。",
+  "story.cg22.b4": "那他為什麼偏偏來到我們這個時代？",
+  "story.cg22.b5": "因為白崇在這個時代點亮了無限動力。從那天起，人、獸、神才有機會在同一刻歸一。",
+  "story.cg22.b6": "每次你們救回最後一頭巨獸，他就取走那一瞬的秩序，倒轉世間。你們一生的努力，只夠他往家走一步。",
+  "story.cg22.b7": "那爸爸最後聽見我叫他了嗎？",
+  "story.cg22.b8": "聽見了。他鬆手放我走時，還請我替他回妳一聲。",
+  "story.cg22.b9": "燭龍輕叩地面。兩短，一長。白芷抹掉眼淚，照樣敲了回去。",
+  "story.cg22.b10": "我把這口不肯倒下的氣給你們。站起來，去握住那隻手！",
+  "story.cg22.b11": "我們能讓時間向前走一瞬。這一次，力量交到誰手上，由你們選。",
+  "story.cg22.b12": "笨蛋。我手還在抖。你倒是……拉緊一點。",
+  "story.cg22.b13": "我抓住你們了！月璃，繩子那頭的兩個人呢？",
+  "story.cg22.b14": "都在。上次我們把痛分給六個人。這一次，我想把六個人的力量送到同一個地方。",
+  "story.cg22.b15": "刑天把斧柄往地上一頓。五位古神同時張開手，衛焰聽見胸口傳來一聲鳥鳴。",
+  "story.cg22.b16": "等等……歸一明明完成了。為什麼，這次我什麼也拿不到？",
+  "story.cg22.b17": "因為這一瞬，我們已經用來把彼此拉回來了。剩下這一拳，換我來接！",
+  "story.name.shu": "儵",
+  "story.name.hu": "忽",
+  "story.name.queen": "西王母",
+  "story.name.dragon": "燭龍",
+  "story.name.xingtian": "刑天",
+  "story.name.baizhi": "白芷",
+  "mirror.loss4": "六足落下，鐘樓齊腰折斷。帝江腳下，整座城的燈火一盞盞熄滅。",
+  "mirror.loss5": "天頂迸開一道金光。鏡淵劇震。衛焰掌心，忽然多了一點溫度。",
+  "mirror.burst": "神焰爆發",
+  "mirror.power": "必定先攻　大招三倍傷害",
+  "mirror.spark": "神焰 {n}/3",
+  "story.cg23.power": "每回合擊破三顆真寶珠，必定先攻。點「神焰爆發」或按 2，打出無法格擋的三倍大招。",
+  "ed.restore": "▶　崑崙再鳴",
+  "ed.start": "▶　末班車的燈火",
+  "ed.staff": "企劃・導演　故事・角色設計\n美術・動畫　程式・遊戲設計\n音樂・音效　測試・製作",
+  "ed.music": "《末班車的燈火》　Suno",
+  "ed.thanks": "謝謝你陪我走到這裡。",
+  "ed.line0": "那天，車站的鐘終於走過了零點。",
+  "ed.line1": "「衛焰、沈霆、白芷……」\n月璃把每個名字都念了一遍。",
+  "ed.line2": "「爸，我到家了。」\n白芷在窗框上敲了兩短一長。",
+  "ed.line3": "橋合攏那天，海瀾和石破\n搶著當第一個過橋的人。",
+  "ed.line4": "「衛焰，快點！末班車要開了！」",
+  "story.cg21.crack": "眼鏡滑了一下。司鏡習慣性地伸手去扶，指尖卻碰到了一道滾燙的裂痕。",
+  "mirror.tell_small": "碎鏡・小招",
+  "mirror.tell_big": "逆熵・大招",
+  "mirror.tell_wait": "司鏡蓄勢",
+  "mirror.unmask": "衛焰　「院長……你在哭嗎？」",
+  "mirror.wings": "淚珠還沒落地，四翼已撕開白袍。最後一聲「孩子們」，從四面八方傳來。",
+  "mirror.silence": "衛焰伸著手，等了很久。這一次，連敲回來的那兩聲也沒了。",
+  "story.cg22.reach": "衛焰第三次伸手。前兩次，他只抓到一把碎光。這次，掌心裡是沈霆粗糙的袖口。",
+  "story.cg22.pulse": "沈霆，別動。讓我數一下……一、二、三。",
+  "story.cg22.hold": "第三下了。你的心跳還在。",
+  "story.cg22.gift": "衛焰，我們把這一瞬借給你。鐘聲一落，我們就得收回神力。",
+  "story.cg22.vow": "一瞬就夠了。院長，這回六個人都到齊了！",
+  "story.cg22.lift": "他把顫抖的右拳舉過頭頂。五道神光穿過指縫，沿著手臂的舊傷，一路燒到胸口。",
+  "story.cg20.glass": "十枚碎片在桌上拼成一面小鏡子。鏡裡的六個人也在吃麵，只有一件事不一樣。",
+  "story.cg20.steam": "衛焰，鏡子裡的熱氣……怎麼都回到碗裡去了？",
+  "story.cg20.rope": "你們進去。我跟石破守在這頭，拉住繩子。你們有幾個人進去，我就接幾個人回來。",
+  "story.cg20.door": "鏡後是一座倒懸的城。只有院長書房的燈還亮著。窗玻璃裡，映著他們要找的鐘。",
+  "story.cg21.cards": "逆鏡裡，院長書房的送行卡一張接一張翻過。不同的年份，同一天，同一句「平安回來」。",
+  "story.cg21.pages": "這一頁畫的是我們……我懂了。《山海經》記下的，是一次又一次被抹去的世界。",
+  "story.cg21.voice": "鐘聲止息。一個人抬手扶了扶眼鏡。衛焰認得這個動作。",
+  "story.cg24.first": "那頂黃帽子的小主人叫什麼，我記起來了。我要親口叫他一次。",
+  "story.cg24.count": "有回音了！一、二、三、四……石破，拉！",
+  "story.cg24.home": "四個都上來了。海瀾，抓住我的手！這次換我拉妳！",
+  "story.restore.0": "神焰擊穿逆鏡。四翼崩裂，帝江在光中一點一點消散。",
+  "story.restore.1": "下回下雪……記得把手套戴上。",
+  "story.restore.2": "……知道了，院長。",
+  "story.restore.3": "借給你們的力量，該還了。",
+  "story.restore.4": "我們鑿開的裂縫，這次，由我們親手補上。",
+  "story.restore.5": "五道神光離開衛焰，托起破碎的崑崙核心。最後一片晶石歸位。",
+  "story.restore.6": "兩短，一長。齒輪咬合。世界又往前走了一秒。",
+  "story.cg20.ring": "繩子給我。穿這個鐵環，跟斷橋那次一樣。",
+  "story.cg20.knot": "我阿爸教的結，有人拉就會收緊。要是連聲音都沒了，就敲繩子。兩短一長，我收得到。",
+  "story.cg20.thread": "海瀾，另一頭繫在我手上。妳的字還在，我能摸到。",
+  "story.cg21.offer": "月璃，鬆開那條繩子。我把妳失去的記憶全還給妳。從那個戴黃帽子的孩子開始。",
+  "story.cg21.palm": "她聽見小男孩反覆念著自己的名字。原來那頂黃帽子，是他過生日時媽媽送的。",
+  "story.cg21.choice": "我想記起來。可是下一次，他又得一個人在車上等爸爸。院長，我不跟你換。",
+  "story.cg22.shore": "鏡外，整條街正在往水底滑。石破把旋龜盾壓進路面的裂縫，肩頭傳來一聲脆響。",
+  "story.cg22.letgo": "海瀾，放開我這頭！再拖下去，妳也會掉下來！",
+  "story.cg22.stay": "我說過要來接你們。石破，你也算在裡面。",
+  "story.cg22.tide": "海瀾逆著倒流的水拉緊纜繩。一聲，兩聲。第三聲拖得很長，從她的掌心傳進鏡裡。",
+  "story.cg22.answer": "海瀾！我在！衛焰，把手給我，我知道沈霆在哪裡了！",
+  "story.cg22.guide": "月璃沿線攤開手掌。海瀾寫下的名字一個個亮起來。她抓住「沈霆」那一點微光，放進衛焰手裡。",
+  "story.cg23.current": "衛焰，別追影子！水面上有六個倒影，只有一個會把浪推開！",
+  "story.cg23.brace": "找到了！我卡住鏡面。海瀾，妳來喊！",
+  "story.cg23.call": "月璃，第三下！跟我們一起拉！",
+  "story.cg23.beat": "一、二……就是現在！沈霆，白芷，讓他看見！",
+  "story.cg23.mark": "雷光沿著水線奔去，狐火照亮了帝江的真身。",
+  "story.cg23.six": "我看見了！這一拳，我們六個一起出！",
+  "story.cg24.rescue": "盾面裂開了。海瀾把石破也拖上岸，他掌心裡還緊緊扣著那個繩結。",
+  "story.cg24.bridge": "等你的肩膀好了，跟我去修橋吧。那座橋的名字，留給你寫。",
+  "story.cg24.yes": "好。我這回，會先問清楚每個人的名字。",
+  "story.cg24.hand": "月璃把手伸到雨裡。墨水化開了，她還是能叫出每個人的名字。",
+  "story.cg24.promise": "海瀾，手給我。這次換我寫。",
+  "story.cg24.name": "她在海瀾掌心寫下兩個字。回家。",
+  "story.cg20.go0": "鏡裡的車站退回停電那一晚。黃帽子男孩已經跑進父親懷裡，下一秒，又獨自站在空蕩的車廂。",
+  "story.cg20.go1": "我們從車站、港口一路撿回來的十枚碎片，每一片都留著一段沒倒退的時間。拼在一起，才能看見是誰在動那座鐘。",
+  "story.cg20.go2": "每響一下，就有一個地方退回災難發生的那天。下一聲輪到漁村了。",
+  "story.cg20.go3": "進去找鐘。先讓時間停下來，別讓我們救回來的人再死一次。",
+  "story.road.echo0": "倒映之城裡，被擊退的異獸又從同一個街角衝出。白芷認出牠腳上繫的，是車站那條斷掉的紅繩。",
+  "story.road.echo1": "牠連摔倒的地方都一樣。這些倒影一直在重演出事那天，把我們困在原地。",
+  "story.road.echo2": "前面還有整片倒過來的海。海瀾，妳聽得到嗎？",
+  "story.road.echo3": "看水。船往回走，船後面的浪卻往前推。跟著浪走，別跟倒影跑。",
+  "story.road.track0": "逆行列車打開車門。獵獸部隊重新衝出車廂。隊尾那個人的臂章下，露出一行帶著塗改痕跡的名字。",
+  "story.road.track1": "那是我的舊編號。當年我跟著這班車下礦，回來只剩一箱獸核。",
+  "story.road.track2": "這次你在繩子那頭。石破，幫我拉住車門，讓他們下車。",
+  "story.road.track3": "車門沒再關上。隊尾的士兵回頭看了一眼，和同伴們一起走進光裡。",
+  "story.road.lens0": "守衛碎成紙片。司鏡的書桌上，幾百封信自己滑回抽屜。月璃搶在它關上前，抽出一面逆鏡。",
+  "story.road.lens1": "衛焰，你看這兩張送行卡。連我把沈霆的頭髮塗出格子的地方都一模一樣。",
+  "story.road.lens2": "這一張我記得。另一張……我根本沒畫過。",
+  "story.road.lens3": "逆鏡映出一扇通往鐘樓的門。衛焰回頭，身後卻只有剛走過的街道。",
+  "story.road.lens4": "得帶著逆鏡回到街口。門藏在倒影裡。白芷，記得那個讓大家認出彼此的暗號嗎？",
+  "story.road.lens5": "兩短，一長。這次換我們敲給整座城聽。",
+  "story.road.bell0": "青銅鐘樓前，最後一尊守衛散成無數張送行卡。每一張都寫著同一句祝福。",
+  "story.road.bell1": "鐘聲一響，這些卡片就會消失。拿穩逆鏡，我要把它們留下來。",
+  "story.cg22.pledge0": "這面盾還能撐一下。我把鏡子固定住。衛焰，你腳下那塊地，算我的！",
+  "story.cg22.pledge1": "我的水穿得過鏡縫。順著繩結走，你們四個加上我們兩個，這一回接通了！",
+  "story.cg22.pledge2": "雷過水，六個人的心跳就能同時到。衛焰，還記得塔裡那三面鼓嗎？",
+  "story.cg22.pledge3": "我把狐火留在每個人手上。誰要是鬆開，我們就一起把他拉回來。",
+  "story.cg22.pledge4": "衛焰，你總是第一個伸手。今天換我們推你一把。你願意接嗎？",
+  "story.cg22.pledge5": "願意。可是月璃，等一下妳要記得叫我。我怕我也找不到回來的路。",
+  "story.cg22.pledge6": "衛焰。我現在就叫，一直叫到你回來。",
+  "story.cg22.pledge7": "岩盾托起水光，紫雷沿水而至，狐火在六人掌中相繼亮起。月璃將金光合進衛焰的火裡，六道光終於有了同一個方向。",
+  "story.road.route": "書房就在礦坑後面。左邊的海，右邊的列車，都通往礦坑。別被熟人的聲音帶走。",
+  "story.road.sea": "倒懸之海上，母親又站在沉船邊，朝海瀾招手。女孩的聲音從繩子另一頭傳來。",
+  "story.road.mother": "差一點就想鬆手游過去了。還好剛才阿娘從我背後敲了我一下。她說，記得去接你們。",
+  "story.road.pit": "上墜的礦坑裡，斷橋接了回去，礦工卻一個接一個退回坑底。衛焰伸手，抓住的只是一把灰。",
+  "story.road.rock": "我也想回去，早一天把那扇門打開。可是他們都已經出來了。衛焰，幫我守住這一天。",
+  "story.road.lamp": "一定。書房的燈就在上面，走！",
+  "story.road.eye": "芷兒，妳回來了？爸爸煮了妳最愛的麵。",
+  "story.road.remember": "……我最愛吃的是你煮糊的那一鍋。爸，我也好想你。可是你讓我們先過橋，我不能再往回走了。",
+  "story.road.seal": "鐘樓能讓時間暫停。底下那口封鏡古鐘，卻在替藏鏡的人守門。先敲響這裡的鐘，再趁它停住時打碎封印！",
+  "story.road.gate": "封鏡古鐘裂成兩半。鐘腹裡沒有鐘舌，只有一條被人反覆劃掉，又重新刻上去的回家路線。",
+  "story.cg20.plan": "六個人追到河邊。倒影裡，逆行的鐘懸在城底。衛焰撿起石頭丟進去。水紋一散，石頭也不見了。",
+  "story.cg20.bank": "這就是鏡淵。進去容易，可是兩邊的時間反著走，我們怎麼找得到回來的路？",
+  "story.cg20.path": "我把電流送進纜繩。只要岸上有人拉著，白芷就能沿著電光找到出口。",
+  "story.cg21.lost": "我在崑崙的瞳鏡裡看見的金光……是我借出去的那些日子？",
+  "story.cg21.theft": "燭龍每次送人回來，都會把妳引路的記憶送還給妳。我在半路放了一面鏡子。",
+  "story.cg21.why": "所以我一次比一次記不清，最後連為誰哭都忘了。你拿走那些日子做什麼？",
+  "story.cg21.rewind": "我要記住回去的路。三百多次了，月璃。連我也怕忘記家在哪裡。",
+  "story.cg22.echo": "遠處有人敲了兩短一長。是車站的朱厭。相柳托起浪，夔敲響雷鼓，狍鴞的吼聲穿過地底，燭龍睜開了眼。",
+  "story.cg22.wing": "衛焰，還記得車站那天嗎？你讓畢方把翅膀張開，接住了那麼大一隻手。這次，接住我們！",
+  "story.cg22.call": "聽見了！畢方，把翅膀張到最大。讓他們每一個人的聲音，都能飛過去！",
+  "story.cg24.memory": "逆鏡碎了。金色的光點沿著回家的路鑽進月璃掌心。她想起了海瀾第一次握住她的力道，想起了守在第三頻道前的每一個夜晚。",
+  "story.cg24.boy": "小滿！",
+  "story.cg24.turn": "黃帽子在人群裡猛地一轉。男孩鬆開爸爸的手，朝她跑來。",
+  "story.cg24.reply": "「姊姊！」他撲進月璃懷裡。「我就知道，妳一定會記得！」"
+ },
+ "restoration": [
+  {
+   "speaker": "narration",
+   "img": "cg23",
+   "key": "story.restore.0"
+  },
+  {
+   "speaker": "sijing",
+   "img": "mirror_crack",
+   "key": "story.restore.1"
+  },
+  {
+   "speaker": "weiyan",
+   "img": "mirror_light",
+   "key": "story.restore.2"
+  },
+  {
+   "speaker": "shu",
+   "img": "cg22",
+   "key": "story.restore.3"
+  },
+  {
+   "speaker": "hu",
+   "img": "cg22",
+   "key": "story.restore.4"
+  },
+  {
+   "speaker": "narration",
+   "img": "mirror_light",
+   "key": "story.restore.5"
+  },
+  {
+   "speaker": "narration",
+   "img": "cg24",
+   "key": "story.restore.6"
+  }
+ ],
+ "duel6": [
+  {
+   "speaker": "hailan",
+   "key": "story.cg23.current",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "shipo",
+   "key": "story.cg23.brace",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "hailan",
+   "key": "story.cg23.call",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "yueli",
+   "key": "story.cg23.beat",
+   "img": "cg22"
+  },
+  {
+   "speaker": "narration",
+   "key": "story.cg23.mark",
+   "img": "cg23"
+  },
+  {
+   "speaker": "weiyan",
+   "key": "story.cg23.six",
+   "img": "mirror_unity"
+  }
+ ],
+ "crossings": [
+  {
+   "speaker": "narration",
+   "key": "story.road.echo0",
+   "img": "cg20"
+  },
+  {
+   "speaker": "baizhi",
+   "key": "story.road.echo1",
+   "img": "cg20"
+  },
+  {
+   "speaker": "weiyan",
+   "key": "story.road.echo2",
+   "img": "cg20"
+  },
+  {
+   "speaker": "hailan",
+   "key": "story.road.echo3",
+   "img": "cg20"
+  },
+  {
+   "key": "story.road.route",
+   "speaker": "yueli",
+   "img": "cg20"
+  }
+ ],
+ "reverseTrain": [
+  {
+   "speaker": "narration",
+   "key": "story.road.track0",
+   "img": "cg20"
+  },
+  {
+   "speaker": "shipo",
+   "key": "story.road.track1",
+   "img": "cg20"
+  },
+  {
+   "speaker": "shenting",
+   "key": "story.road.track2",
+   "img": "cg20"
+  },
+  {
+   "speaker": "narration",
+   "key": "story.road.track3",
+   "img": "cg20"
+  }
+ ],
+ "studyLens": [
+  {
+   "speaker": "narration",
+   "key": "story.road.lens0",
+   "img": "mirror_desk"
+  },
+  {
+   "speaker": "yueli",
+   "key": "story.road.lens1",
+   "img": "mirror_desk"
+  },
+  {
+   "speaker": "weiyan",
+   "key": "story.road.lens2",
+   "img": "mirror_desk"
+  },
+  {
+   "speaker": "narration",
+   "key": "story.road.lens3",
+   "img": "mirror_desk"
+  },
+  {
+   "speaker": "shenting",
+   "key": "story.road.lens4",
+   "img": "mirror_desk"
+  },
+  {
+   "speaker": "baizhi",
+   "key": "story.road.lens5",
+   "img": "mirror_desk"
+  }
+ ],
+ "beforeBell": [
+  {
+   "speaker": "narration",
+   "key": "story.road.bell0",
+   "img": "cg20"
+  },
+  {
+   "speaker": "yueli",
+   "key": "story.road.bell1",
+   "img": "cg20"
+  },
+  {
+   "key": "story.road.seal",
+   "speaker": "shenting",
+   "img": "cg20"
+  }
+ ],
+ "seaEcho": [
+  {
+   "key": "story.road.sea",
+   "speaker": "narration",
+   "img": "cg08_boat"
+  },
+  {
+   "key": "story.road.mother",
+   "speaker": "hailan",
+   "img": "cg08_boat"
+  }
+ ],
+ "pitEcho": [
+  {
+   "key": "story.road.pit",
+   "speaker": "narration",
+   "img": "cg13_bridge"
+  },
+  {
+   "key": "story.road.rock",
+   "speaker": "shipo",
+   "img": "cg13_bridge"
+  },
+  {
+   "key": "story.road.lamp",
+   "speaker": "weiyan",
+   "img": "cg20"
+  }
+ ],
+ "eyeEcho": [
+  {
+   "key": "story.road.eye",
+   "speaker": "baichong",
+   "img": "cg15_archive"
+  },
+  {
+   "key": "story.road.remember",
+   "speaker": "baizhi",
+   "img": "cg15_archive"
+  }
+ ]
+}

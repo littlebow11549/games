@@ -932,8 +932,8 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #story.mirror-loss p { padding-bottom:calc(4vh + var(--safe-b)); }
 #story.mirror-loss progress { height:2px; accent-color:#b6bdff; }
 #story.mirror-loss[data-shot=light] progress { accent-color:#ffda83; }
-.mirror-loss.motion img { animation:mirror-enter .38s ease-out; }
-.mirror-loss.motion:is([data-shot=descent],[data-shot=light]) img { animation:skyshake .52s ease-out; }
+.mirror-loss.motion img:not(.loss-bust) { animation:mirror-enter .38s ease-out; }
+.mirror-loss.motion:is([data-shot=descent],[data-shot=light]) img:not(.loss-bust) { animation:skyshake .52s ease-out; }
 .mirror-loss.motion:is([data-shot=descent],[data-shot=light])::after {
   content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen;
   background:radial-gradient(ellipse at 50% 28%,white,#acaaff99 30%,transparent 80%); animation:mirror-flare .86s both;
@@ -1168,12 +1168,42 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #story.dialog-review.st-inset.st-speaking .st-cap {padding-left:min(43%,26vh);padding-right:14px;}
 #story.dialog-review.st-inset.st-speaking .st-cap p {font-size:clamp(15px,4.25vw,19px);line-height:1.46;}
 #story.dialog-review.st-inset.st-speaking .st-foot {margin-left:0;}
-#kj .kj-banter > img {
-  position:absolute;right:99%;bottom:-4px;width:min(15vw,27vh);height:min(23vw,40vh);
-  object-fit:contain;object-position:bottom;mask-image:linear-gradient(black 75%,transparent);pointer-events:none;
+#kj .kj-banter p {align-items:center;padding:3px 8px;gap:6px}
+#kj .kj-banter :is(img,canvas) {
+  width:clamp(24px,8vh,36px);aspect-ratio:1;flex:none;border-radius:50%;object-fit:cover;
+  background:radial-gradient(#435764,#111b2c);border:1px solid #dbb674;box-shadow:0 0 0 2px #060e18;
 }
+#kj .kj-banter img {border-color:#91d6cd}
 #story.mirror-loss .loss-bust {
   z-index:1;left:0;bottom:calc(25px + var(--safe-b));object-fit:contain;object-position:center bottom;
   width:32%;height:32%;mask-image:linear-gradient(black 78%,transparent);
 }
 #story.mirror-loss:has(.loss-bust) p {padding-inline:34% 5%;text-align:left;}
+
+/* Keep the captions and tap targets still, even on impact. */
+#story .st-streaks {display:none}
+#story.dialog-review .st-img[src*="cg10_band."] {scale:-1 1}
+#story.dialog-review .st-img:is([src*="cg10_lift."],[src*="cg09_train."],[src*="cg10_cup."],[src*="cg09_lever."],[src*="cg16_fist."]) {
+  height:88%;object-position:center top;mask-image:linear-gradient(black 81%,transparent 100%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #story.dialog-review[data-impact=teal] {--ray:#9bfffa}
+  #story.dialog-review[data-impact=violet] {--ray:#e3cdff}
+  #story.mirror-loss.motion:is([data-shot=descent],[data-shot=light])::before,
+  #story.dialog-review:not(.still)[data-impact] .st-streaks {
+    content:'';
+    display:block;position:absolute;inset:0;pointer-events:none;
+    background:repeating-conic-gradient(from 13deg,transparent 0 2deg,#fff9 2.1deg,transparent 2.35deg 5deg,
+      var(--ray,#ffdc87) 5.2deg,transparent 5.56deg 6deg,#fff7 6.1deg,transparent 6.33deg 11deg);
+    mask-image:radial-gradient(ellipse,transparent 39%,#000b 69%,#000 94%);
+    mix-blend-mode:screen;opacity:0;animation:story-rays .6s ease-out;
+  }
+  #story.dialog-review:not(.still)[data-impact] .st-img {animation:story-jolt .37s ease-out}
+}
+@keyframes story-rays {
+  0%{transform:scale(.97);opacity:0} 20%{opacity:1} 100%{transform:scale(1.28);opacity:0}
+}
+@keyframes story-jolt {
+  10%{translate:-4px 3px}25%{translate:5px -5px}42%{translate:-4px -2px}
+  58%{translate:3px 2px}76%{translate:-2px 1px}100%{translate:0 0}
+}

@@ -111,9 +111,9 @@ async function collapse(game, frames, music) {
       })]);
       clearTimeout(timeout);
       while (!visible()) await new Promise(requestAnimationFrame);
-      if (frame !== current) {
+      if (frame && frame !== current) {
         current?.remove();
-        if (frame) layer.prepend(frame);
+        layer.prepend(frame);
         current = frame;
       }
       layer.querySelector('.loss-bust')?.remove();

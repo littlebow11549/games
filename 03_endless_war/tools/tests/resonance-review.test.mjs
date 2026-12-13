@@ -33,9 +33,9 @@ test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 C
   assert.ok(await loadCityScript(json));
   const city = chapter('1-2', true);
   assert.equal(city.fight,1);
-  assert.equal(storyLines(city.scenes).length,52);
+  assert.equal(storyLines(city.scenes).length,57);
   assert.ok(!city.scenes.includes('cg06'));
-  assert.equal(storyLines(city.ending).length,24);
+  assert.equal(storyLines(city.ending).length,27);
   assert.equal(t(storyLines(city.ending)[0].key),'……救我……');
   assert.deepEqual(chapter('1-2').scenes, ['cg03','cg04','cg05','cg06']);
   await loadExtraChapter(json);
@@ -310,4 +310,35 @@ test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回�
   assert.match(prose(...chapter('1-1',true).scenes),/疏散列車.*山海雨.*最後一條路.*封鎖.*第一次出勤/);
   assert.match(prose(...chapter('1-2',true).scenes),/畢方.*巨靈化.*衛焰.*開門了/);
   assert.match(prose('fare','empty','cg21','cg24'),/燭龍.*掌心.*半路放了一面鏡子.*小滿/);
+});
+
+test('過場語音與震動對應現有台詞，五位同伴各有行動，雷鼓與失控不混用',async()=>{
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  await loadExtraChapter(json);
+  const {storySfx,storyCues} = readJson('data/audio-catalog.json');
+  for (const [key,cue] of Object.entries(storyCues)) {
+    assert.notEqual(t(key),key);
+    if (cue.sound) assert.ok(storySfx.some(s=>s.id===cue.sound),key);
+  }
+  for (const s of storySfx) {
+    assert.ok(Object.values(storyCues).some(cue=>cue.sound===s.id),s.id);
+    assert.ok(existsSync(new URL('../../'+s.runtime,import.meta.url)),s.runtime);
+  }
+  for (const [id,img] of Object.entries({badge:'cg03_fox',thunderHall:'cg10_drums',evacuation:'cg13_shell',pumps:'cg14_fish',seat:'cg16_sun'})) {
+    assert.ok(storyLines([id]).some(l=>l.img===img && l.speaker==='narration'),id);
+  }
+  const scenes = storyLines(['plan32','thunderHall','sleeve']);
+  const {operationScore} = await import('../../js/ui/story.js');
+  const changes = [];
+  const score = operationScore({audio:{music:id=>changes.push(id)}},'3-2',true);
+  for (const line of scenes) {
+    score(line.img);
+    if (line.img==='cg10_cup') assert.deepEqual(changes,['bgm_briefing']);
+  }
+  assert.deepEqual(changes,['bgm_briefing','bgm_z3-explore']);
+  const shots = scenes.map(l=>l.img);
+  const ordered = ['cg10_drums','cg10_lift','cg10_band','cg10_spark','cg10_change','cg10_sleeve_kui','cg10_wings'];
+  assert.deepEqual([...new Set(shots.filter(s=>ordered.includes(s)))], ordered);
 });

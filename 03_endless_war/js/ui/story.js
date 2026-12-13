@@ -43,7 +43,7 @@ export function operationScore(game, id, replay = false) {
     if (image.endsWith('_brief')) {
       briefing = true;
       track = 'bgm_briefing';
-    } else if (replay && briefing && (id !== '1-1' || image === 'keyart_1-1')) {
+    } else if (replay && briefing && image !== 'cg10_cup' && (id !== '1-1' || image === 'keyart_1-1')) {
       briefing = false;
       track = musicFor({ phase:'combat', stageId:id });
     }
@@ -64,7 +64,7 @@ export const MIRROR_BEATS = {
   frag1:['crossings'], frag2:['seaEcho'], frag3:['reverseTrain'], frag4:['pitEcho'],
   frag5:['eyeEcho'], study:['studyLens'], belltower:['beforeBell'],
 };
-export const SEA_BEATS = { boss_intro:['net'], boss_awaken:['tideWings'], after_duel:['cg08','harbour'] };
+export const SEA_BEATS = { boss_intro:['net'], boss_awaken:['tideWings'], after_duel:['releaseNet','cg08','harbour'] };
 const inserts = new Map();
 export async function loadCityScript(fetchJson) {
   try {
@@ -108,9 +108,9 @@ export function playBeat(g, timings, after = () => {}) {
     for (const film of films) {
       if (film !== 'coat' && film !== 'rise' && await harbourFilm(g, film)) shownFilms.push(film);
     }
-    const skipped = ids.length && await playStory(g.root, ids, { shownFilms, reduce: g.reduceMotion, save: g.save });
+    const skipped = ids.length && await playStory(g.root, ids, { audio:g.audio, shownFilms, reduce: g.reduceMotion, save: g.save });
     if (films.includes('rise') && !await harbourFilm(g,'rise') && inserts.has('tideRise')) {
-      await playStory(g.root,['tideRise'],{ reduce:g.reduceMotion, save:g.save });
+      await playStory(g.root,['tideRise'],{ audio:g.audio, reduce:g.reduceMotion, save:g.save });
     }
     if (films.includes('coat')) await harbourFilm(g,'coat');
     return skipped;
@@ -121,6 +121,9 @@ export function playBeat(g, timings, after = () => {}) {
 }
 // 群戲與動作鏡頭用靠近字幕的半身像，保留畫面上方的敘事。
 const FULL_SHOTS = new Set([
+  'cg03_static','cg03_fox','cg09_lever','cg09_train','cg10_cup','cg10_drums','cg10_lift',
+  'cg10_band','cg10_spark','cg10_change','cg10_wings','cg13_shell','cg14_fish','cg14_wings',
+  'cg16_sun','cg16_fist','cg16_wings','mirror_tremor',
   'cg01_sos','cg01_rain','cg05_lesson','cg06_hat','cg12_names','mirror_hat',
   'cg02_brief','cg03_brief','cg07_brief','cg08_brief','cg09_brief','cg10_brief',
   'cg13_brief','cg14_brief','cg15_brief','cg16_brief','mirror_brief',
@@ -179,7 +182,7 @@ export function storyLines(ids, shownFilms = []) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false, shownFilms = [], onScene = null } = {}) {
+export function playStory(root, ids, { audio = null, reduce = false, onMap = null, signal = null, save = null, compact = false, shownFilms = [], onScene = null } = {}) {
   return new Promise((resolve) => {
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids, shownFilms), total = lines.length;
@@ -203,6 +206,8 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     p.setAttribute('aria-atomic', 'true');
     const who = el.querySelector('.st-who'), whoName = who.querySelector('b');
     const portraitCache = new Map();
+    const face = l => compact && ['weiyan','baizhi','shenting','hailan','shipo','yueli'].includes(l?.speaker)
+      ? 'avatar_' + l.speaker : portraitSource(l);
     const portraitFor = (source) => {
       if (!portraitCache.has(source)) {
         const node = new Image();
@@ -231,6 +236,33 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     let auto = save?.settings.storyAuto === true;
     const gate = document.getElementById('rotate');
     const blocked = () => document.hidden || (compact ? innerWidth < innerHeight : gate?.classList.contains('on'));
+    const cues = audio?.catalog?.storyCues ?? {};
+    const streaks = document.createElement('div');
+    streaks.className = 'st-streaks';
+    who.parentNode.before(streaks);
+    let activeVoice, timer, cueEpoch = 0;
+    const stopCue = () => {
+      ++cueEpoch;
+      clearTimeout(timer);
+      if (activeVoice) audio.stopEffect(activeVoice);
+      activeVoice = null;
+      delete el.dataset.impact;
+    };
+    const playCue = key => {
+      const { sound, impact } = cues[key] ?? {};
+      if (impact && !compact && !reduce && !blocked()) {
+        void streaks.offsetWidth;
+        el.dataset.impact = impact;
+      }
+      if (!sound || !audio?.canSound) return;
+      const epoch = cueEpoch;
+      timer = setTimeout(async () => {
+        const decoded = await audio.ensure(audio.sfx.get(sound));
+        if (decoded && !done && epoch === cueEpoch && !blocked() && audio.canSound) {
+          if (audio.play(sound)) activeVoice = sound;
+        }
+      }, 110);
+    };
     const paintMode = () => {
       mode.dataset.playing = String(auto);
       mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
@@ -250,7 +282,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
       who.hidden = !named; who.dataset.speaker = l.speaker;
       if (named) whoName.textContent = t(`story.name.${l.speaker}`);
-      const source = portraitSource(l);
+      const source = face(l);
       el.classList.toggle('st-inset', !compact && (FULL_SHOTS.has(l.img) || l.img.startsWith('mirror_') || l.img === 'cg21'));
       if (source !== visibleSource) {
         bust?.remove(); bust = null; visibleSource = null;
@@ -266,12 +298,13 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     };
     const show = async () => {
       const l = lines[i];
+      audio?.preload?.(lines.slice(i,i+3).map(line=>cues[line.key]?.sound).filter(Boolean));
       const candidate = compact || l.img === cur ? null : sceneFor(l.img);
       const nextScene = lines.find((line, index) => index > i && line.img !== l.img);
       if (!compact && nextScene) sceneFor(nextScene.img);
-      const source = portraitSource(l);
+      const source = face(l);
       const portrait = source && source !== visibleSource ? portraitFor(source) : null;
-      const upcoming = portraitSource(lines[i + 1]);
+      const upcoming = face(lines[i + 1]);
       if (upcoming) portraitFor(upcoming);
       if (candidate || portrait) {
         // 解碼之前不換字幕；快取落空時先留上一個完整畫面。
@@ -292,18 +325,18 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         if (candidate) {
           cur = l.img;
           onScene?.(cur);
-          el.classList.toggle('in', reviewImages.has(cur));
+          el.classList.add('in');
           if (node) { img.replaceWith(node); img = node; img.hidden = false; }
-          else img.hidden = true;
-          requestAnimationFrame(() => { if (!done) el.classList.add('in'); });
+          else if (!img.src) img.hidden = true;
         }
       }
       paintLine(l);
+      playCue(l.key);
       queueAuto();
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; clearTimeout(autoTimer); gateObserver?.disconnect();
+      done = true; stopCue(); clearTimeout(autoTimer); gateObserver?.disconnect();
       document.removeEventListener('visibilitychange', queueAuto);
       if (compact) removeEventListener('resize', queueAuto);
       signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
@@ -322,6 +355,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     const next = () => {
       if (loading || blocked()) return;
       clearTimeout(autoTimer);
+      stopCue();
       if (++i >= total) finish(false);
       else void show();
     };
@@ -351,6 +385,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     mode.addEventListener('click', () => {
       if (blocked()) return;
       auto = !auto;
+      if (!auto) stopCue();
       if (save) { save.settings.storyAuto = auto; save.flush(); }
       paintMode();
       queueAuto();

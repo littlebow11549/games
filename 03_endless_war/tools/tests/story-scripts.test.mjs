@@ -89,7 +89,7 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
   assert.ok(!Object.values(art).flat().includes('cg02'));
   assert.equal(art.net.includes('keyart_2-2'), false);
   assert.deepEqual(art.tideRise, ['keyart_2-2']);
-  assert.equal(art.sleeve.indexOf('cg10_sleeve_kui'), 6);
+  assert.deepEqual(art.sleeve.slice(5,8), ['cg10_spark','cg10_change','cg10_sleeve_kui']);
   assert.equal(art.ledger.indexOf('keyart_4-2'), 4);
   assert.equal(art.duel1[2], 'cg03_hat');
   assert.equal(art.lantern[5], 'cg18_touch');

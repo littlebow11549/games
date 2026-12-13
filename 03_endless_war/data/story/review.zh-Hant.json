@@ -152,6 +152,11 @@
      "key": "story.cg21.ext1"
     },
     {
+     "speaker": "narration",
+     "key": "story.cg21.tremor",
+     "img": "mirror_tremor"
+    },
+    {
      "speaker": "shenting",
      "key": "story.cg21.ext2",
      "portrait": "portrait_shenting_angry"
@@ -250,6 +255,11 @@
      "key": "story.cg21.ext15"
     },
     {
+     "speaker": "weiyan",
+     "key": "story.cg21.stand",
+     "img": "mirror_crack"
+    },
+    {
      "speaker": "narration",
      "key": "story.cg21.crack",
      "img": "mirror_crack"
@@ -288,6 +298,11 @@
     {
      "speaker": "queen",
      "key": "story.cg22.b6"
+    },
+    {
+     "speaker": "hu",
+     "key": "story.cg22.opening",
+     "img": "cg22"
     },
     {
      "speaker": "baizhi",
@@ -608,7 +623,7 @@
   "story.cg21.l2": "院長……你的臉！",
   "story.cg21.l3": "司鏡就是藏鏡者……原來一直是你。",
   "story.cg23.l1": "神焰・畢方！",
-  "story.cg23.l2": "火焰化為巨大神將，與叛神並立。",
+  "story.cg23.l2": "畢方的火翼托起五道神光。衛焰在火中睜開眼，身後五道心跳和他一起，迎向帝江。",
   "story.cg23.l3": "我們不會被你倒轉！",
   "story.cg24.l1": "售票口前，有人喊出失散多年的名字。隔著人潮，有人應了聲。",
   "story.cg24.l2": "衛焰……我想起來了。",
@@ -813,7 +828,10 @@
   "story.cg24.memory": "逆鏡碎了。金色的光點沿著回家的路鑽進月璃掌心。她想起了海瀾第一次握住她的力道，想起了守在第三頻道前的每一個夜晚。",
   "story.cg24.boy": "小滿！",
   "story.cg24.turn": "黃帽子在人群裡猛地一轉。男孩鬆開爸爸的手，朝她跑來。",
-  "story.cg24.reply": "「姊姊！」他撲進月璃懷裡。「我就知道，妳一定會記得！」"
+  "story.cg24.reply": "「姊姊！」他撲進月璃懷裡。「我就知道，妳一定會記得！」",
+  "story.cg21.tremor": "紫光從左手的指縫竄出。沈霆差點照做。那是院長在雪地裡，教他暖手的動作。",
+  "story.cg21.stand": "阿霆，替我守著繩子。鏡子裡的他動一下，鐘就退一格。趁他還是人，我去打碎那面鏡子！",
+  "story.cg22.opening": "以前鐘一倒轉，我們就找不到你們了。這一次，十塊鏡片留住了路。你們六個拉緊繩子，才替我們撐開了一道縫。"
  },
  "restoration": [
   {

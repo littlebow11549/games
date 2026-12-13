@@ -1,0 +1,527 @@
+{
+ "version": 1,
+ "cgs": [
+  {
+   "id": "cg01_prologue-city",
+   "cg": 1,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "prologue",
+   "timing": "before_stage",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l2"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg01.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg02_first-mission",
+   "cg": 2,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "sijing",
+     "key": "story.cg02.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg02.l2",
+     "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg02.l3",
+     "portrait": "portrait_shenting_neutral"
+    }
+   ]
+  },
+  {
+   "id": "cg03_zhuyan-rises",
+   "cg": 3,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_intro",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg03.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg03.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg03.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg04_yueli-descends",
+   "cg": 4,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg04.l1"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg04.l2",
+     "portrait": "portrait_yueli_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg04.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg05_the-bet",
+   "cg": 5,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "weiyan",
+     "key": "story.cg05.l1",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg05.l2",
+     "portrait": "portrait_baizhi_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg05.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg06_save-me",
+   "cg": 6,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "1-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "zhuyan",
+     "key": "story.cg06.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg06.l2",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg06.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg07_hailan-ambush",
+   "cg": 7,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "2-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "hailan",
+     "key": "story.cg07.l1",
+     "portrait": "portrait_hailan_angry"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg07.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg07.l3",
+     "portrait": "portrait_hailan_angry"
+    }
+   ]
+  },
+  {
+   "id": "cg08_village-memory",
+   "cg": 8,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "2-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg08.l1"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg08.l2",
+     "portrait": "portrait_hailan_sad"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg08.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg09_confession",
+   "cg": 9,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-1",
+   "timing": "stage_mid",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg09.l1",
+     "portrait": "portrait_baizhi_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg09.l2",
+     "portrait": "portrait_shenting_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg09.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg10_kui-shield",
+   "cg": 10,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "boss_fight",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg10.l1"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg10.l2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg10.l3",
+     "portrait": "portrait_shenting_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg11_fall",
+   "cg": 11,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "boss_end",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg11.l1"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg11.l2"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg11.l3",
+     "portrait": "portrait_weiyan_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg12_blame",
+   "cg": 12,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "3-2",
+   "timing": "after_boss",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg12.l1",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg12.l2",
+     "portrait": "portrait_weiyan_sad"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg12.l3",
+     "portrait": "portrait_yueli_sad"
+    }
+   ]
+  },
+  {
+   "id": "cg13_shipo-defects",
+   "cg": 13,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "4-1",
+   "timing": "stage_intro",
+   "lines": [
+    {
+     "speaker": "shipo",
+     "key": "story.cg13.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg13.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg13.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg14_brother",
+   "cg": 14,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "4-2",
+   "timing": "boss_awaken",
+   "lines": [
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l1"
+    },
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l2"
+    },
+    {
+     "speaker": "yanlie",
+     "key": "story.cg14.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg15_father",
+   "cg": 15,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-1",
+   "timing": "stage_mid",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg15.l1",
+     "portrait": "portrait_baizhi_angry"
+    },
+    {
+     "speaker": "baichong",
+     "key": "story.cg15.l2"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg15.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg16_shenting-returns",
+   "cg": 16,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-2",
+   "timing": "boss_mid",
+   "lines": [
+    {
+     "speaker": "yueli",
+     "key": "story.cg16.l1",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "shenting",
+     "key": "story.cg16.l2",
+     "portrait": "portrait_shenting_neutral"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg16.l3",
+     "portrait": "portrait_weiyan_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg17_all-to-yueli",
+   "cg": 17,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "5-2",
+   "timing": "boss_final",
+   "lines": [
+    {
+     "speaker": "baizhi",
+     "key": "story.cg17.l1",
+     "portrait": "portrait_baizhi_smile"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg17.l2",
+     "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg17.l3",
+     "portrait": "portrait_yueli_smile"
+    }
+   ]
+  },
+  {
+   "id": "cg18_baichong-stays",
+   "cg": 18,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "ending",
+   "timing": "ending",
+   "lines": [
+    {
+     "speaker": "baichong",
+     "key": "story.cg18.l1"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg18.l2",
+     "portrait": "portrait_baizhi_sad"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg18.l3"
+    }
+   ]
+  },
+  {
+   "id": "cg19_carnival",
+   "cg": 19,
+   "hidden": false,
+   "spoiler": false,
+   "stage": "ending",
+   "timing": "ending",
+   "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg19.l1"
+    },
+    {
+     "speaker": "weiyan",
+     "key": "story.cg19.l2",
+     "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg19.l3",
+     "portrait": "portrait_yueli_smile"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "story.cg01.l1": "無限動力照亮了整座城市，夜晚亮如白晝。",
+  "story.cg01.l2": "沒有人問過，這些光是從哪裡來的。",
+  "story.cg01.l3": "直到崑崙的天空裂開的那一天。",
+  "story.cg02.l1": "去吧，孩子們。平安回來就好。",
+  "story.cg02.l2": "放心啦院長！第一次出任務，我超有幹勁！",
+  "story.cg02.l3": "別衝太前面，跟著我。",
+  "story.cg03.l1": "反應爐街區的地面，開始震動。",
+  "story.cg03.l2": "那是什麼……比大樓還高！",
+  "story.cg03.l3": "朱厭甦醒。見則大兵，戰爭開始了。",
+  "story.cg04.l1": "一道光落下，巨獸停下了腳步。",
+  "story.cg04.l2": "別怕。牠的眼睛裡，還有人。",
+  "story.cg04.l3": "妳是……聖女？",
+  "story.cg05.l1": "我跟你打賭！你一定還是人！",
+  "story.cg05.l2": "衛焰，你又亂來了。",
+  "story.cg05.l3": "賭贏了，我就帶你回家！",
+  "story.cg06.l1": "……救我……",
+  "story.cg06.l2": "我聽到了。我一定會救你。",
+  "story.cg06.l3": "牠真的是人……",
+  "story.cg07.l1": "獵獸部隊，一個都別想走！",
+  "story.cg07.l2": "等等！我們不是你的敵人！",
+  "story.cg07.l3": "少騙我！",
+  "story.cg08.l1": "九張臉，一張張變回了人的模樣。",
+  "story.cg08.l2": "阿爸……阿娘……是你們嗎？",
+  "story.cg08.l3": "巨獸是人。這下確定了。",
+  "story.cg09.l1": "阿霆，我也一直喜歡你。",
+  "story.cg09.l2": "我只想一直陪著妳。",
+  "story.cg09.l3": "……原來是這樣啊。",
+  "story.cg10.l1": "夔在最後一刻，認出了她。",
+  "story.cg10.l2": "阿霆……不要……",
+  "story.cg10.l3": "白芷……活下去。",
+  "story.cg11.l1": "雷暴吞沒了他。",
+  "story.cg11.l2": "隊伍名單上，多了一個空位。",
+  "story.cg11.l3": "沈霆！回答我啊！",
+  "story.cg12.l1": "都是你！你為什麼沒擋住他！",
+  "story.cg12.l2": "我……我的火焰，停不下來……",
+  "story.cg12.l3": "冷靜下來。我在這裡。",
+  "story.cg13.l1": "聯邦把獸核送進反應爐。這就是真相。",
+  "story.cg13.l2": "沈霆的獸核，在嚴烈手上？",
+  "story.cg13.l3": "我背著罪。這次，我站你們這邊。",
+  "story.cg14.l1": "那隻吃掉我家人的巨獸……",
+  "story.cg14.l2": "是我的弟弟啊……",
+  "story.cg14.l3": "拿去吧。沈霆的獸核，還給你們。",
+  "story.cg15.l1": "爸！用人命點亮城市，是你做的嗎！",
+  "story.cg15.l2": "我只想終結裂變，芷兒。",
+  "story.cg15.l3": "燭龍的眼睛，緩緩睜開了一半。",
+  "story.cg16.l1": "回來吧，沈霆。大家都在等你。",
+  "story.cg16.l2": "讓你們久等了。",
+  "story.cg16.l3": "慢死了！快來扛前鋒啦！",
+  "story.cg17.l1": "月璃，妳不是一個人。",
+  "story.cg17.l2": "全部的力量，交給妳！",
+  "story.cg17.l3": "謝謝你們……",
+  "story.cg18.l1": "芷兒，對不起。也謝謝妳。",
+  "story.cg18.l2": "爸……不要走。",
+  "story.cg18.l3": "他留在光裡，換回了所有人。",
+  "story.cg19.l1": "城市重新亮起，到處都是笑聲。",
+  "story.cg19.l2": "今天，跳到天亮吧！",
+  "story.cg19.l3": "這就是大家守護的世界。",
+  "story.name.baichong": "白崇",
+  "story.name.baizhi": "白芷",
+  "story.name.hailan": "海瀾",
+  "story.name.shenting": "沈霆",
+  "story.name.shipo": "石破",
+  "story.name.sijing": "司鏡",
+  "story.name.weiyan": "衛焰",
+  "story.name.yanlie": "嚴烈",
+  "story.name.yueli": "月璃",
+  "story.name.zhuyan": "朱厭"
+ }
+}

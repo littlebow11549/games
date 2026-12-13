@@ -1,0 +1,247 @@
+[
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "13e83e1fde59882160995b818681d403fd9893bd",
+    "archive": "assets/_alternate/cinematics/13e83e1f/city-review.zh-Hant.json",
+    "bytes": 55401,
+    "sha256": "136fc1608e20757257649609b2ba8d3e99be422659a274945e3832929d4bdf22"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "3c30bd67616051015ac3c68b9ca68f126f228df7",
+    "archive": "assets/_alternate/cinematics/3c30bd67/city-review.zh-Hant.json",
+    "bytes": 19448,
+    "sha256": "9edd77c33f3ef8bf65a995d93bfec0690318acadcf6a264e929fb7623f6dcbdd"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "3c30bd67616051015ac3c68b9ca68f126f228df7",
+    "archive": "assets/_alternate/cinematics/3c30bd67/review.zh-Hant.json",
+    "bytes": 23160,
+    "sha256": "169dd095dba84068e781c456b9f6743c9d1ebf8f67bfcedf196e5a4404ee0ccf"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "edf4bab36994357f3858c668619638e772866ff5",
+    "archive": "assets/_alternate/cinematics/edf4bab3/city-review.zh-Hant.json",
+    "bytes": 18024,
+    "sha256": "a9447cfcf4b5c3a3dfbe3d62adf967685c663796403559760b1bcb3de3b2ae10"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "edf4bab36994357f3858c668619638e772866ff5",
+    "archive": "assets/_alternate/cinematics/edf4bab3/review.zh-Hant.json",
+    "bytes": 18173,
+    "sha256": "8ef5a19d91e41690f4a491e6f584ab50bf937e6359b066ea3a4d6c2ecda3387e"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "50042d7322f530702641b891bda7d4d7967e79ce",
+    "archive": "assets/_alternate/cinematics/50042d73/city-review.zh-Hant.json",
+    "bytes": 12239,
+    "sha256": "15caee30b616be8272d1574e1c43486a69c90695bb372ff87fc7f8ef0a4afeb9"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "50042d7322f530702641b891bda7d4d7967e79ce",
+    "archive": "assets/_alternate/cinematics/50042d73/review.zh-Hant.json",
+    "bytes": 15190,
+    "sha256": "52b94b93eca8669bbafd60fd5e995c43dfe4771536b058e2abca4d3292279b27"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "2c5dc2240ef00539c336ad9b7a22e682934f5298",
+    "archive": "assets/_alternate/cinematics/2c5dc224/city-review.zh-Hant.json",
+    "bytes": 9096,
+    "sha256": "66ef79455016d36926bef3b78d88c7458e13a3da2337f75663b92c6b66c82995"
+  },
+  {
+    "original": "assets/runtime/video/kaiju/xiangliu-big.mp4",
+    "replaced_by": "ab49c0af9591815c39d418ee88902c8fdf9a2f2d",
+    "archive": "assets/_alternate/cinematics/ab49c0af/xiangliu-big.mp4",
+    "bytes": 17770929,
+    "sha256": "ccd258a55c1ef61017c93b5e2882e60c51989945bcb44035f14e2ff712c5cb59"
+  },
+  {
+    "original": "assets/runtime/video/kaiju/xiangliu-small.mp4",
+    "replaced_by": "ab49c0af9591815c39d418ee88902c8fdf9a2f2d",
+    "archive": "assets/_alternate/cinematics/ab49c0af/xiangliu-small.mp4",
+    "bytes": 19449218,
+    "sha256": "a6d5abbf81913bbfcc0cca9aac2d3d2e458e3b2dbf64d57e36f4705782f27e14"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "ab49c0af9591815c39d418ee88902c8fdf9a2f2d",
+    "archive": "assets/_alternate/cinematics/ab49c0af/city-review.zh-Hant.json",
+    "bytes": 9053,
+    "sha256": "7fbd77b4110eda256352e5ddbf453d9997e6c18faba8c8669b54778fe169ce9c"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "ab49c0af9591815c39d418ee88902c8fdf9a2f2d",
+    "archive": "assets/_alternate/cinematics/ab49c0af/review.zh-Hant.json",
+    "bytes": 13613,
+    "sha256": "0593e28eb6fb69835f816d7472be13860fc0608a057c9a4c8fa2302fa753a277"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "616280b42cfe75401fd8f0b37bcd63dd097e8068",
+    "archive": "assets/_alternate/cinematics/616280b4/review.zh-Hant.json",
+    "bytes": 13361,
+    "sha256": "12a9b609200497765a5dbd2ac298fe733d918a6c49bb5a07bf0080cbebe13633"
+  },
+  {
+    "original": "assets/runtime/video/ending-lanterns.mp4",
+    "replaced_by": "93c1297f31d18934a695f9c0c4729ec028461bac",
+    "archive": "assets/_alternate/cinematics/93c1297f/ending-lanterns.mp4",
+    "bytes": 12455759,
+    "sha256": "78fa19413cd8556f75ce15fb78e5442c804535f0804ef220133576d0ca83c072"
+  },
+  {
+    "original": "assets/runtime/video/ending-lanterns.zh-Hant.vtt",
+    "replaced_by": "93c1297f31d18934a695f9c0c4729ec028461bac",
+    "archive": "assets/_alternate/cinematics/93c1297f/ending-lanterns.zh-Hant.vtt",
+    "bytes": 858,
+    "sha256": "21ea3abfb028094532041d73dcb9828f9ac4cbe2df4b0a3fecfdbe92a9eb858c"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "93c1297f31d18934a695f9c0c4729ec028461bac",
+    "archive": "assets/_alternate/cinematics/93c1297f/review.zh-Hant.json",
+    "bytes": 13323,
+    "sha256": "e602527d5a912b276c28db9ad8650103254139f8fa66fcfde4822296756214b3"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "399a01e2be73c5d5f0c63ff65747b046402dda92",
+    "archive": "assets/_alternate/cinematics/399a01e2/review.zh-Hant.json",
+    "bytes": 12854,
+    "sha256": "064447e451b8f344c64e36fa5b93ae2be07c85aa0bb680ff45a2c5067dcaaf51"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "d3164bb975f926119b68631aaa1e30b59b51ee6d",
+    "archive": "assets/_alternate/cinematics/d3164bb9/review.zh-Hant.json",
+    "bytes": 12373,
+    "sha256": "c9ffe9c1f6e5235bf2e0aa63337eb1a767a36b3585f7ac63eeff84fac73cc9fa"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "d72455e586cd8114fefd06a06175ad03d8d9aab9",
+    "archive": "assets/_alternate/cinematics/d72455e5/city-review.zh-Hant.json",
+    "bytes": 8521,
+    "sha256": "99ddd6dfab64215f71f4e967a3ae6bafcb8604a9c5cf848b40f775ec6fc61b58"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "replaced_by": "16f13a7a163164812ee32af54c27fede13266577",
+    "archive": "assets/_alternate/cinematics/16f13a7a/city-review.zh-Hant.json",
+    "bytes": 8496,
+    "sha256": "5d677b967a10d76d7c4d4d1ecf4b4e58b6b562a9a995c712dbbb40517ed3cf5a"
+  },
+  {
+    "original": "data/story/public.zh-Hant.json",
+    "replaced_by": "16f13a7a163164812ee32af54c27fede13266577",
+    "archive": "assets/_alternate/cinematics/16f13a7a/public.zh-Hant.json",
+    "bytes": 11930,
+    "sha256": "934482e538d6b06037ba5211be9badcfe28bd4eb2c96c6bf69c1fc0b9358883b"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "replaced_by": "4b447d67124357f3fd7a9458e4695d0fc4c0599a",
+    "archive": "assets/_alternate/cinematics/4b447d67/review.zh-Hant.json",
+    "bytes": 3255,
+    "sha256": "ae497c8a93be6c73e266c12b53e96554a69d1b38ad85447eadbd5f987838dd59"
+  },
+  {
+    "original": "assets/runtime/video/opening-verse1.mp4",
+    "replaced_by": "403d4814adc3b07923b53ca62f2493ad450641ac",
+    "archive": "assets/_alternate/cinematics/403d4814/opening-verse1.mp4",
+    "bytes": 15278807,
+    "sha256": "d5ea172a1b2cb45f5e6e2c1f4324136428208f15d93c43f38f5401970f74143f"
+  },
+  {
+    "original": "assets/runtime/video/opening-verse1.mp4",
+    "replaced_by": "cba305aea35b66fb7fb18fba35817fa4dfc85b2f",
+    "archive": "assets/_alternate/cinematics/cba305ae/opening-verse1.mp4",
+    "bytes": 5609759,
+    "sha256": "55024f82cce6b46c9acd9de2a55959aeeb3c7210e5339870878a2a1a0e760bc0"
+  },
+  {
+    "original": "assets/runtime/cg/cg04.webp",
+    "replaced_by": "7e20ed840b0ba1b8cd1fff7a18a8d69ba620d625",
+    "archive": "assets/_alternate/cinematics/7e20ed84/cg04.webp",
+    "bytes": 152660,
+    "sha256": "a07d67d5f8616382d12595600ac22fa1d4ede6ec7acafd7160828b1a4e915d6d"
+  },
+  {
+    "original": "assets/runtime/cg/cg05.webp",
+    "replaced_by": "7e20ed840b0ba1b8cd1fff7a18a8d69ba620d625",
+    "archive": "assets/_alternate/cinematics/7e20ed84/cg05.webp",
+    "bytes": 165794,
+    "sha256": "f4fddf681d2db37b63c9db7d0716424b760aaab9673997c577afce1e84492213"
+  },
+  {
+    "original": "assets/runtime/video/opening-verse1.mp4",
+    "replaced_by": "df5b5e989e3f41322cba4697289967e8338c7d0f",
+    "archive": "assets/_alternate/cinematics/df5b5e98/opening-verse1.mp4",
+    "bytes": 5365016,
+    "sha256": "552ed20dce9fded08a952d615b7289d43c9d158cf4ec551dbd6e8f8f70a480ce"
+  },
+  {
+    "original": "assets/runtime/cg/cg04.webp",
+    "replaced_by": "569d2c5445a5070a7a67e6a50d1268d62b801726",
+    "archive": "assets/_alternate/cinematics/569d2c54/cg04.webp",
+    "bytes": 145046,
+    "sha256": "1061db840458b62b78a6ce5fe93722bdb1076048f28c020b3b123c0da1e298eb"
+  },
+  {
+    "original": "assets/runtime/cg/cg05.webp",
+    "replaced_by": "569d2c5445a5070a7a67e6a50d1268d62b801726",
+    "archive": "assets/_alternate/cinematics/569d2c54/cg05.webp",
+    "bytes": 143890,
+    "sha256": "4c9f8dec0b6b6281868d89b5abe2b776912168e265ac5737319f7dd1e1e89c9a"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/city-review.zh-Hant.json",
+    "bytes": 57118,
+    "sha256": "992012c7f1d4d1e88266144fae0dd3506d03703bdd30f8b3b244be9685427599"
+  },
+  {
+    "original": "data/story/public.zh-Hant.json",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/public.zh-Hant.json",
+    "bytes": 11921,
+    "sha256": "4b8684b2940bc3b5b8837a36059d083849ce6a01785f6903aca9a8d149d1e575"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/review.zh-Hant.json",
+    "bytes": 34590,
+    "sha256": "aa75ae452fbbb4c807c8e457b20aab346d0986d121706fe01a1a73b63fdc8d1a"
+  },
+  {
+    "original": "js/ui/story.js",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/story.js.txt",
+    "bytes": 20560,
+    "sha256": "45a35ae0ee6c12b5ec881424b9bad1c4059cb824048597ea8dd161377531900f"
+  },
+  {
+    "original": "js/ui/review.js",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/review.js.txt",
+    "bytes": 8724,
+    "sha256": "a6bb33420485cf2774ba46254fe8d4cd2e9a454f22c70fdf8080e62d0c7fbc7c"
+  },
+  {
+    "original": "js/ui/mirror.js",
+    "source": "13e83e1f",
+    "archive": "assets/_alternate/cinematics/i3/mirror.js.txt",
+    "bytes": 8302,
+    "sha256": "48461785ecb00d93627d8e82551d4cb81df6a41f8026a56df092dee4ddcdab92"
+  }
+]

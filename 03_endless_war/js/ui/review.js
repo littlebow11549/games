@@ -7,7 +7,7 @@ import { heroUltArtKey, highlight } from './presentation.js';
 const chapters = {
   '1-1': [OPENING_SCENES['1-1'], []],
   '2-1': [OPENING_SCENES['2-1'], []],
-  '2-2': [[...OPENING_SCENES['2-2'],...SEA_BEATS.boss_intro,...SEA_BEATS.boss_awaken], ['cg08','harbour']],
+  '2-2': [[...OPENING_SCENES['2-2'],...SEA_BEATS.boss_intro,...SEA_BEATS.boss_awaken], SEA_BEATS.after_duel],
   '3-1': [['plan31','flight','lastTrain','switchyard','carriage','cg09','promise','platform'], []],
   '3-2': [['plan32','thunderHall','ambush','summit','sleeve'], ['shield','cg10','cg11','cg12','empty']],
   '4-1': [['signal','plan41','stockade','prison','cg13','witness','evacuation'], []],
@@ -43,7 +43,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     game.input.reset();
     showMap();
   };
-  const story = (ids, onScene, shownFilms) => playStory(root, ids, { onScene, shownFilms, reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
+  const story = (ids, onScene, shownFilms) => playStory(root, ids, { audio:game.audio, onScene, shownFilms, reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
   const launch = async (n, form, intro = n === 1) => {
     const { startKaiju } = await import('../kaiju/index.js');
     return new Promise((resolve, reject) => {

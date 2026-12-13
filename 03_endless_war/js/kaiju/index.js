@@ -72,7 +72,7 @@ async function launchKaiju(game, n, opts) {
           try { boatShown = await harbourFilm(game,'boat',{root:b.v.el,battle:true,signal,boat}); }
           finally { boat = null; }
         }
-        if (!signal.aborted) await playStory(b.v.el,['duel'+n],{reduce:b.reduce,signal,save:game.save,compact:true,shownFilms:boatShown?['boat']:[]});
+        if (!signal.aborted) await playStory(b.v.el,['duel'+n],{audio:game.audio,reduce:b.reduce,signal,save:game.save,compact:true,shownFilms:boatShown?['boat']:[]});
       };
     }
     b.evaluating = game.evaluating;

@@ -128,7 +128,7 @@ async function boot() {
     flags.director ||= await loadCityScript(fetchJson);
     const intro = flags.director && OPENING_SCENES[id] || STORY_FLOW[id];
     if (!intro) return;
-    const options = { reduce: game.reduceMotion, save: game.save, onScene: operationScore(game,id) };
+    const options = { audio: game.audio, reduce: game.reduceMotion, save: game.save, onScene: operationScore(game,id) };
     const dock = id === '2-1';
     if (dock && flags.director) await playStory(root, intro.slice(0,1), options);
     const shown = dock && await harbourFilm(game,'dock');

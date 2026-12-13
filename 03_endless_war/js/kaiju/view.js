@@ -267,8 +267,8 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
   margin-inline:auto;width:min(660px,78%);transform:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
   padding:7px 9px;background:#0a1520f7;border-block-start:1px solid #deb572;box-shadow:0 6px 21px #0008;z-index:40;cursor:pointer}
 #kj > #story.kj-story .st-img{display:none}
-#kj > #story.kj-story.st-speaking{padding-left:min(19vw,37vh)}
-#kj > #story.kj-story .st-bust{position:absolute;left:0;bottom:0;height:clamp(104px,48vh,255px);width:min(19vw,37vh);object-fit:contain;object-position:50% 100%;mask-image:linear-gradient(black 76%,transparent);pointer-events:none}
+#kj > #story.kj-story.st-speaking{--face:clamp(38px,14vh,60px);padding-left:calc(var(--face) + 20px);min-height:calc(var(--face) + 12px)}
+#kj > #story.kj-story .st-bust{position:absolute;left:9px;top:50%;translate:0 -50%;height:var(--face);width:var(--face);border-radius:50%;background:#12202c;border:1.5px solid #e5c88e;box-shadow:0 0 0 2px #081322,0 0 0 3px #d9af6860;object-fit:cover;object-position:50% 10%;mask-image:none;pointer-events:none}
 #kj > #story.kj-story .st-cap{position:static;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;background:none;border:0;padding:2px 0;font:650 clamp(13px,3.7vh,17px)/1.28 system-ui,sans-serif}
 #kj > #story.kj-story .st-who{grid-column:1 / -1;margin:0 0 3px;padding:0;display:flex;gap:5px;background:none;color:#ffd594;border-radius:0;box-shadow:none;letter-spacing:.05em;font-size:12px}
 #kj > #story.kj-story .st-who[hidden]{display:none}

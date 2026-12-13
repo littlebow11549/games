@@ -62,7 +62,7 @@ export class GameAudio {
   constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
-    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? [])].map((s) => [s.id, s]));
+    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].map((s) => [s.id, s]));
     // Decode each speaker independently so a missing take cannot shift the next voice into its place.
     for (const s of this.catalog.sfx) {
       for (const [voice, indices] of Object.entries(s.voiceSets ?? {})) {
@@ -302,7 +302,15 @@ export class GameAudio {
     const g = this.ctx.createGain(); g.gain.value = vol; // 母檔已依分層響度製作，不再二次增益
     src.connect(g); g.connect(this.sfxBus); src.start(0, offset);
     if (e.minGapSec) this.lastCue.set(id, now);
-    r.voice.stop = () => { try { src.stop(); } catch { /* 已結束 */ } };
+    r.voice.stop = () => {
+      try {
+        if (id.startsWith('story_')) {
+          const t = this.ctx.currentTime;
+          g.gain.setTargetAtTime(0, t, .008);
+          src.stop(t + .04);
+        } else src.stop();
+      } catch { /* already stopped */ }
+    };
     this.stats.played++; (this.sfxLog ??= []).push(id); if (this.sfxLog.length > 200) this.sfxLog.shift();
     return true;
   }
