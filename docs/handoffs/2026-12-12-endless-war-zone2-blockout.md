@@ -677,3 +677,12 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 
 - `assets/source/music/endless_war_bgm_34b_bifang.mp3`  4922330 B SHA256 9162e47f429de6cc56bd5f1af44d33a05de7fa2450acca8881b8f8a7426c8824
 - `assets/runtime/audio/music/bgm_bifang_dawn.mp3`  3230478 B SHA256 8d769992b2d6805ad86baca1549cd3210f3798fead1ee9e615f0802accfd0809
+
+## 20261213i8
+
+- 依使用者指定分開兩首配樂。保留 34.5 原版 A 給衛焰睜眼、神炎畢方覺醒及破鏡。移除過場結束時強制補播原版的行為。依授權扣 1 點下載 Suno〈神炎破曉（戰神頌）〉B 版 6a88786e-3379-4c00-94b6-d153684ef03f，只在第三場帝江真身戰的競技場掛載時開始播放。原聲專輯與歌單未改。
+- 更新 js/core/audio.js、js/ui/mirror.js、js/kaiju/index.js、data/audio-catalog.json、data/combat/kaiju.json、js/version.js 及 tools/tests 下的 audio-catalog 和 resonance-review 測試。戰鬥音樂靜音時採用新曲半長 110.0015 秒。前兩場及眾神援手沿用原曲。
+- 音樂母檔 assets/source/music/endless_war_bgm_34c_bifang_hymn.mp3，含封面，48 kHz，5240495 B，SHA256 ddc939c2b01ca7c3f8d75d886ce4f49372ee8b61a96c34f1f5b198f05e70d65a。
+- 遊戲版 assets/runtime/audio/music/bgm_bifang_hymn.mp3，44.1 kHz 雙聲道 128 kbps，220.003 秒，-16.1 LUFS、-5.1 dBTP，3520513 B，SHA256 e2f60597a36a8f19c6d7876002398a953ae14420324f0ea89ce58727431594e5。
+- 完整測試目錄下 311 項全數通過。手機尺寸 Chromium 略過覺醒時只觸發一次戰頌，略過戰鬥仍可接到真結局、片尾與地圖。真機聽感待確認。預計隨本次提交發佈，待 Pages 核對。可用 ?quickpass=1&show=mirror 驗證三段決戰，或 ?quickpass=1&show=arena&chapter=6-1 直達第三場。
+- Chromium 略過第一場後，實跑逆神五回合及授力過場，確認原版從睜眼播至破鏡，戰頌只在第三場掛載後啟動。WebKit 直入第三場確認 B 版播放時間前進。無頭 WebKit 的覺醒單獨預覽曾發生頁面程序退出，停用 JIT 及合成加速重測後，確認原曲在第 5 至 7 幕持續播放。手機版仍需真機試聽。

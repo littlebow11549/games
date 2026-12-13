@@ -199,8 +199,8 @@
    "reflectChance": 0.12,
    "interference": "mirror",
    "interferenceNote": "鏡像：點擊區左右鏡像出現，順序倒反",
-   "bgm": "bgm_bifang_dawn",
-   "finale": { "halfSec": 100.937, "playerDamageMul": 0.4, "bossDamageMul": 0.8 },
+   "bgm": "bgm_bifang_hymn",
+   "finale": { "halfSec": 110.0015, "playerDamageMul": 0.4, "bossDamageMul": 0.8 },
    "pace": 1.09
   }
  ],

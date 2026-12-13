@@ -179,8 +179,7 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   if (left()) return;
   await showAwakening(game, story);
   if (left()) return;
-  // Skipping the cutscene can bypass the transformation frame.
-  if (game.menuTrack !== MIRROR_TRACKS.transformed) music(MIRROR_TRACKS.transformed);
+  // The arena starts its own track when mounted, even if awakening was skipped.
   const outcome = await battle('true');
   if (!shouldPlayRestoration(outcome, game.evaluating) || left()) return;
   await finishMirror(game, story, left);

@@ -31,7 +31,7 @@ async function launchKaiju(game, n, opts) {
   } else if (form === 'inverse') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5 });
   } else if (form === 'true') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.transformed, fakeTargets:2 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.finale, fakeTargets:2 });
   }
   if (opts.canStart && !opts.canStart()) return null;
   game.input?.reset();
@@ -46,6 +46,7 @@ async function launchKaiju(game, n, opts) {
     if (opts.canStart && !opts.canStart()) return null;
   }
   const started = battle => {
+    if (form === 'true') game.menuTrack = battle.k.bgm;
     if (opts.skippable) {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'kj-skip'; btn.textContent = t('quick.skipFight');

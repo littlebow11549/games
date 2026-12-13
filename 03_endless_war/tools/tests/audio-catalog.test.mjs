@@ -44,8 +44,8 @@ test('響度分層由大到小：關鍵 > 獎勵 > 技能 > 一般 > 介面 > �
   assert.ok(hurt.lufs > atk.lufs, '受傷音要比一般攻擊大聲');
 });
 
-test('音樂：37 首已交付，loop 資訊完整，檔案存在且為 mp3', () => {
-  assert.equal(cat.music.length, 37);
+test('音樂：38 首已交付，loop 資訊完整，檔案存在且為 mp3', () => {
+  assert.equal(cat.music.length, 38);
   const ONCE = new Set(['bgm_op', 'bgm_ed', 'bgm_boss-intro', 'bgm_win', 'bgm_lose']);
   for (const m of cat.music) {
     assert.equal(m.ar, 'AR-045'); assert.match(m.id, /^bgm_/);

@@ -2972,7 +2972,7 @@
   {
    "id": "bgm_bifang_dawn",
    "ar": "AR-045",
-   "use": "34.5 神炎破曉｜衛焰睜眼、畢方破鏡至第三場決戰",
+   "use": "34.5 神炎破曉｜衛焰睜眼至神炎畢方破鏡過場",
    "length": "Suno A · 162fbb32-f308-41f4-8440-42079b6acff4",
    "hard": true,
    "loop": {
@@ -2989,6 +2989,27 @@
    "truePeakDb": -5.0,
    "bytes": 3230478,
    "srcBytes": 4922330
+  },
+  {
+   "id": "bgm_bifang_hymn",
+   "ar": "AR-045",
+   "use": "34.5 神炎破曉（戰神頌）｜覺醒畢方對帝江真身第三場決戰",
+   "length": "Suno B · 6a88786e-3379-4c00-94b6-d153684ef03f",
+   "hard": true,
+   "loop": {
+    "mode": "xfade",
+    "startSec": 0,
+    "endSec": 220.003,
+    "xfadeSec": 2.5
+   },
+   "source": "assets/source/music/endless_war_bgm_34c_bifang_hymn.mp3",
+   "runtime": "assets/runtime/audio/music/bgm_bifang_hymn.mp3",
+   "status": "已交付",
+   "durSec": 220.003,
+   "lufs": -16.1,
+   "truePeakDb": -5.1,
+   "bytes": 3520513,
+   "srcBytes": 5240495
   },
   {
    "id": "bgm_s-bond",

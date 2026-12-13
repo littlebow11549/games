@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[神炎畢方覺醒原曲、第三場戰神頌 B 版 i8](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i8)。
+
 《無盡之戰》[神炎破曉接入覺醒與第三場決戰 i7](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i7)。
 
 《無盡之戰》[逆神五次倒轉、神炎覺醒與迷宮呼吸 i6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i6)。

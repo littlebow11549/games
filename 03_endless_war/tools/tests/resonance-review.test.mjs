@@ -128,7 +128,7 @@ test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async
     assert.ok(existsSync(new URL('../../assets/review/'+path,import.meta.url)),path);
     assert.ok(text['mirror.'+line] && ms >= 3000);
   }
-  assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,6);
+  assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,7);
   assert.ok((readJson('data/audio-catalog.json')).music.some(track => track.id === MIRROR_TRACKS.rescue));
 });
 
@@ -360,7 +360,7 @@ test('鏡淵覺醒由睜眼接畢方顯形，只在顯形一刻使用最強震�
   for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/review/chapters/'+img+'.webp',import.meta.url)));
 });
 
-test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後沿用至決戰', async () => {
+test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後才由決戰切至戰神頌', async () => {
   const { showAwakening } = await import('../../js/ui/mirror.js');
   const { MIRROR_TRACKS: tracks } = await import('../../js/core/audio.js');
   const played = [];
@@ -377,9 +377,13 @@ test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後沿�
     }
   },true);
   assert.deepEqual(played,[tracks.rescue,tracks.transformed]);
-  const song=readJson('data/audio-catalog.json').music.find(x=>x.id===tracks.transformed);
-  const boss=readJson('data/combat/kaiju.json').kaiju[5];
-  assert.equal(song.id,boss.bgm);
-  assert.match(song.use,/神炎破曉/);
-  assert.equal(song.durSec/2,boss.finale.halfSec);
+  const music = readJson('data/audio-catalog.json').music;
+  const film = music.find(x=>x.id===tracks.transformed);
+  const battle = music.find(x=>x.id===tracks.finale);
+  const boss = readJson('data/combat/kaiju.json').kaiju[5];
+  assert.equal(film.id, 'bgm_bifang_dawn');
+  assert.equal(battle.id, boss.bgm);
+  assert.notEqual(film.runtime, battle.runtime);
+  assert.match(battle.use, /戰神頌/);
+  assert.equal(battle.durSec/2, boss.finale.halfSec);
 });
