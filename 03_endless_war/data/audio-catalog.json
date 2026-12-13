@@ -2490,7 +2490,7 @@
   {
    "id": "bgm_z6-combat",
    "ar": "AR-045",
-   "use": "隱藏章 戰鬥",
+   "use": "鏡淵裂戰｜鏡淵迷宮全程、守門與揭曉",
    "length": "divine mirror battle, ritual bianzhong patterns, dark orchestral, glitchy reversed synths, war taiko, sacred terror, 152 BPM, F# minor, loopable",
    "loop": {
     "mode": "xfade",
@@ -2674,7 +2674,7 @@
   {
    "id": "bgm_b6-dijiang",
    "ar": "AR-045",
-   "use": "帝江（藏鏡者，最終真身）",
+   "use": "逆神之意｜變身與帝江真身戰",
    "length": "final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable（改用原曲，不生成）",
    "loop": {
     "mode": "xfade",
@@ -2743,7 +2743,7 @@
   {
    "id": "bgm_s-reveal",
    "ar": "AR-045",
-   "use": "真相揭露",
+   "use": "實惟帝江也｜司鏡・鏡身初戰至天神賦力",
    "length": "mysterious revelation underscore, low drones, sparse bells, unsettling harmony, 64 BPM, D minor（改用原曲，不生成）",
    "loop": {
     "mode": "xfade",

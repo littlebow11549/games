@@ -160,7 +160,7 @@ test('實際播放時 maxVoices 被遵守', async () => {
 test('BGM 對照：選單、探索、戰鬥、首領、休息、勝敗', () => {
   assert.equal(musicFor({ phase: 'menu' }), 'bgm_title'); assert.equal(musicFor({ phase: 'menu', returned: true }), 'bgm_base');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-2' }), 'bgm_z1-explore');
-  assert.equal(musicFor({ phase: 'combat', stageId: '1-2', fighting: true, roomType: 'combat' }), 'bgm_z1-combat');
+  assert.equal(musicFor({ phase: 'combat', stageId: '1-2', fighting: true, roomType: 'combat' }), 'bgm_z1-explore');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-1', fighting: true, roomType: 'boss', bossId: 'miniboss01' }), 'bgm_b0-miniboss');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-2', fighting: true, roomType: 'boss', bossId: 'beast01' }), 'bgm_b1-zhuyan');
   assert.equal(musicFor({ phase: 'combat', roomType: 'rest' }), 'bgm_rest');
@@ -423,27 +423,42 @@ test('巨獸初現只跟首次變身，接朱厭戰曲，重播與後續首領�
   assert.equal(a.curMusic.id, tracks[0]);
 });
 
-test('遭遇戰暫停探索曲，兩場戰鬥各恢復原播放秒數', () => {
-  const { a } = mk(catalog); a.unlock();
-  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
-  a.stageMusic(explore, stage);
-  for (const offset of [26.375, 61.625]) {
-    const previous = a.curMusic.deck;
-    previous.el.currentTime = offset;
-    const pauses = previous.el.pauses;
-    a.stageMusic(combat, stage);
-    assert.equal(a.curMusic.want, combat);
-    assert.equal(a.curMusic.deck.el.currentTime, 0);
-    assert.ok(previous.el.pauses > pauses, 'encounter freezes the exploration clock');
-    a.stageMusic(combat, stage); // frame updates must not replace the saved cursor
-    a.stageMusic(explore, stage);
-    assert.equal(a.curMusic.deck.el.currentTime, offset);
+test('各區進房、遇敵、增援與清場保持同一串流且不中斷', () => {
+  for (const z of [1, 2, 3, 4, 5, 6]) {
+    const { a } = mk(catalog); a.unlock();
+    const stage = { phase: 'combat', stageId: z + '-1' };
+    const track = z === 6 ? 'bgm_z6-combat' : `bgm_z${z}-explore`;
+    a.stageMusic(musicFor(stage), stage);
+    assert.equal(a.curMusic.id, track);
+    const { deck } = a.curMusic, pauses = deck.el.pauses;
+    deck.el.currentTime = 26.375;
+    for (const fighting of [true, true, false, true, false]) {
+      a.stageMusic(musicFor({ ...stage, roomType: 'combat', fighting }), stage);
+      assert.equal(a.curMusic.deck, deck);
+      assert.equal(deck.el.currentTime, 26.375);
+      assert.equal(deck.el.pauses, pauses);
+    }
   }
 });
 
-test('關音樂、暫停後的戰鬥切換會延後復播；重開關卡不沿用舊秒數', () => {
+test('鏡淵進場、休息、守門與覺醒都不提前播放帝江戰曲', () => {
+  const stage = { phase: 'combat', stageId: '6-1' };
   const { a } = mk(catalog); a.unlock();
-  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
+  a.music('bgm_z6-combat');
+  const { deck } = a.curMusic;
+  deck.el.currentTime = 19.5;
+  for (const state of [{ briefing: true }, { roomType: 'rest' }, { roomType: 'boss', fighting: true, bossId: 'beast06' }, { awakening: true }]) {
+    a.stageMusic(musicFor({ ...stage, ...state }), stage);
+    assert.equal(a.curMusic.id, 'bgm_z6-combat');
+    assert.equal(a.curMusic.deck, deck);
+    assert.equal(deck.el.currentTime, 19.5);
+  }
+  assert.equal(musicFor({ ...stage, result: 'lose' }), 'bgm_lose');
+});
+
+test('關音樂、暫停後的首領戰切換會延後復播；重開關卡不沿用舊秒數', () => {
+  const { a } = mk(catalog); a.unlock();
+  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_b1-zhuyan';
   a.stageMusic(explore, stage);
   a.curMusic.deck.el.currentTime = 46.25;
   a.setMusicVolume(0);
@@ -477,7 +492,7 @@ test('需要讀取 metadata 的串流也復播到正確位置，結算後不沿�
     };
   };
   const a = new GameAudio({ catalog, makeCtx: () => ctx, makeEl, loadBuffer: async () => new ArrayBuffer(1) }); a.unlock();
-  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_z1-combat';
+  const stage = {}, explore = 'bgm_z1-explore', combat = 'bgm_b1-zhuyan';
   a.stageMusic(explore, stage);
   a.curMusic.deck.el.loadMeta();
   a.curMusic.deck.el.currentTime = 20.125;

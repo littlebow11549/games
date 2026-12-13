@@ -7,6 +7,10 @@ export const PENDING = '\u7b49\u5f85\u5916\u90e8\u4ea4\u4ed8';
 // catalog 的 hook 欄用「前搖」標記預警階段的音效。
 const WINDUP = /\u524d\u6416/;
 const STAGE_EXPLORE = /^bgm_z[0-9]+-explore$/;
+// #33 follows the maze through the gatekeeper. Only the two duels use #32 / #34.
+export const MIRROR_TRACKS = Object.freeze({
+  maze: 'bgm_z6-combat', first: 'bgm_s-reveal', transformed: 'bgm_b6-dijiang',
+});
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };
 
 /** 同時播放數限制：同 ID 最多 maxVoices；總數最多 maxTotal。優先度數字越小越重要。 */
@@ -36,6 +40,7 @@ export class VoiceLimiter {
 export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
   if (phase !== 'combat') return menuTrack ?? (returned ? 'bgm_base' : 'bgm_title');
   if (result) return result === 'win' ? 'bgm_win' : 'bgm_lose';
+  if (stageId === '6-1') return MIRROR_TRACKS.maze;
   if (briefing) return 'bgm_briefing';
   if (awakening) return 'bgm_s-humanity';
   const z = String(stageId)[0];
@@ -44,7 +49,7 @@ export function musicFor({ phase = 'menu', menuTrack = null, returned = false, s
     return n ? `bgm_b${n[1]}-${BOSS_TRACK[n[1]]}` : 'bgm_b0-miniboss';
   }
   if (roomType === 'rest') return 'bgm_rest';
-  return fighting ? `bgm_z${z}-combat` : `bgm_z${z}-explore`;
+  return `bgm_z${z}-explore`;
 }
 
 const defaultCtx = () => { const C = globalThis.AudioContext ?? globalThis.webkitAudioContext; return C ? new C() : null; };
@@ -332,7 +337,7 @@ export class GameAudio {
         this.wantMusic = null;
       }
     } else if (session && id !== this.wantMusic && this.rememberExplorePosition()) {
-      // Stop the exploration clock right at the encounter, not at the end of a fade.
+      // Stop the exploration clock when entering a boss or rest room, not at the end of a fade.
       const previous = this.curMusic?.id;
       for (const d of this.decks ?? []) if (d.busy && d.id === previous) this.releaseDeck(d);
       this.curMusic = null;

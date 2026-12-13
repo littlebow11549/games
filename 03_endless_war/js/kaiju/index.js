@@ -4,6 +4,7 @@ import { playStory } from '../ui/story.js';
 import { cityIntro, firstEncounterIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
 import { encounterSupports } from './rules.js';
+import { MIRROR_TRACKS } from '../core/audio.js';
 import { KaijuBattle } from './stage.js';
 
 let current = null;
@@ -25,9 +26,9 @@ async function launchKaiju(game, n, opts) {
   data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
   const form = n === 6 && game.evaluating ? opts.form : null;
   if (form === 'mirror') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:'bgm_s-reveal', hp:40, cpuHit:0.45 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, cpuHit:0.45 });
   } else if (form === 'true') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), fakeTargets:2 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.transformed, fakeTargets:2 });
   }
   if (opts.canStart && !opts.canStart()) return null;
   game.input?.reset();

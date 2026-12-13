@@ -102,7 +102,7 @@ export function storyLines(ids) {
   return out;
 }
 
-export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false } = {}) {
+export function playStory(root, ids, { reduce = false, onMap = null, signal = null, save = null, compact = false, onScene = null } = {}) {
   return new Promise((resolve) => {
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids), total = lines.length;
@@ -212,6 +212,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         clearTimeout(waitTimer); cancelSceneWait = null;
         if (done) return;
         loading = false; el.removeAttribute('aria-busy'); cur = l.img;
+        onScene?.(cur);
         el.classList.remove('in');
         if (node) { img.replaceWith(node); img = node; img.hidden = false; }
         else { img.hidden = true; } // 缺圖或逾時時只保留新字幕，不拿舊 CG 冒充。

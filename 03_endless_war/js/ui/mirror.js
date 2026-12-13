@@ -1,4 +1,5 @@
 // Loaded only from the hidden chapter. No campaign unlocks or rewards.
+import { MIRROR_TRACKS } from '../core/audio.js';
 import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 
@@ -95,12 +96,11 @@ async function collapse(game, frames) {
 export async function runMirror(game, story, left, battle, mazeCleared = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
   // The direct fight shortcut still includes the story setup and bell puzzle.
+  music(MIRROR_TRACKS.maze);
   if (!mazeCleared) {
-    music('bgm_z6-explore');
     await story(['cg20']);
     if (left() || !await echoes(game)) return;
   }
-  music('bgm_s-reveal');
   const frames = ['loss0','loss1','loss2','true'].map(i => {
     const img = new Image(); img.alt = '';
     img.src = 'assets/review/mirror/' + i + '.png?v=' + globalThis.EW.VERSION;
@@ -108,11 +108,15 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   });
   await story(['cg21']);
   if (left()) return;
+  music(MIRROR_TRACKS.first);
   await battle('mirror');
   await collapse(game, frames);
-  music('bgm_b6-dijiang');
-  await story(['cg22','cg23']);
+  await story(['cg22','cg23'], scene => {
+    if (scene === 'cg23') music(MIRROR_TRACKS.transformed);
+  });
   if (left()) return;
+  // Skipping the cutscene can bypass the transformation frame.
+  if (game.menuTrack !== MIRROR_TRACKS.transformed) music(MIRROR_TRACKS.transformed);
   const outcome = await battle('true');
   if (shouldPlayRestoration(outcome, game.evaluating) && !left()) await finishMirror(game, story, left);
 }
