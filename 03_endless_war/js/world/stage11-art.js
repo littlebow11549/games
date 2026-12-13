@@ -129,32 +129,9 @@ function keepLocomotionInPlace(clip, model) {
   }
   return a;
 }
-// Bake actor-local IK once per rig. The simulation root and hitboxes stay put.
-function makeBasicAttackClips(hero, model, review) {
-  const caster = hero.id === 'baizhi';
-  if (!['weiyan','shenting'].includes(hero.id) && !(caster && review)) return [];
-  const bones = new Map();
-  model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
-  const arms = ['Left','Right'].map(side => ['Arm','ForeArm','Hand'].map(key => bones.get(side + key)));
-  const spine = bones.get('Spine1'), chest = bones.get('Spine2');
-  if (!spine || !chest || arms.flat().some(b => !b)) return [];
-  const fingers = ['Left','Right'].map(side => ['Index','Middle','Ring','Pinky'].map(
-    finger => [1,2,3,4].map(j => bones.get(side+'Hand'+finger+j))).filter(chain => chain.every(Boolean)));
-  const hips = bones.get('Hips');
-  const legs = ['Left','Right'].map(side => ['UpLeg','Leg','Foot'].map(key => bones.get(side + key)));
-  const brace = review && hips && legs.flat().every(Boolean);
-  const drivenFingers = caster ? [] : hero.id === 'shenting' ? fingers[0] : fingers.flat();
-  const keys = [spine, chest, ...(brace ? legs.flat() : []), ...arms.flat(), ...drivenFingers.flatMap(chain=>chain.slice(0,3))], bind = new Map(keys.map(b => [b,b.quaternion.clone()]));
+function limbSolver(model, rootQ) {
+  const q = THREE.Quaternion, axisY = new THREE.Vector3(0,1,0);
   const pos = o => model.worldToLocal(o.getWorldPosition(new THREE.Vector3()));
-  // Work in actor-local +Z, irrespective of world yaw or character scale.
-  const rootQ = model.getWorldQuaternion(new THREE.Quaternion());
-  const pulse = (phase, a, b, c) => Math.max(0, Math.min((phase-a)/(b-a), (c-phase)/(c-b), 1));
-  const smooth = x => x*x*(3-2*x);
-  const sampleTimes = Array.from({length:25},(_,i)=>i/24);
-  const vector = (x,y,z) => new THREE.Vector3(x,y,z);
-  const q = THREE.Quaternion, axisX = vector(1,0,0), axisY = vector(0,1,0);
-  const mix = THREE.MathUtils.lerp;
-
   function pointBone(bone, current, goal) {
     const turn = new q().setFromUnitVectors(current.normalize().applyQuaternion(rootQ),goal.normalize().applyQuaternion(rootQ));
     const parentQ = bone.parent.getWorldQuaternion(new q());
@@ -177,6 +154,105 @@ function makeBasicAttackClips(hero, model, review) {
     const handY = axisY.clone().applyQuaternion(hand.getWorldQuaternion(new q())).applyQuaternion(rootQ.clone().invert());
     pointBone(hand,handY,wristTip ?? wrist.clone().sub(newElbow));
   }
+  return { pos, solve };
+}
+// Sample the authored pose once. Bake a looping weight transfer with both
+// feet planted, so runtime playback uses the same mixer as every other clip.
+function relaxedIdle(model, source, id) {
+  if (!source) return source;
+  const bones = new Map();
+  model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
+  const sides = ['Left','Right'];
+  const legs = sides.map(side => ['UpLeg','Leg','Foot'].map(part => bones.get(side + part)));
+  const arms = sides.map(side => ['Shoulder','Arm','ForeArm'].map(part => bones.get(side + part)));
+  const [hips,spine,chest,head] = ['Hips','Spine1','Spine2','Head'].map(k => bones.get(k));
+  const driven = [hips,spine,chest,head,...legs.flat(),...arms.flat()];
+  if (driven.some(b => !b)) return source;
+  const mixer = new THREE.AnimationMixer(model);
+  mixer.clipAction(source).play();
+  mixer.update(0);
+  model.updateWorldMatrix(true,true);
+  const root = model.getWorldQuaternion(new THREE.Quaternion());
+  const { pos, solve } = limbSolver(model,root);
+  const V = THREE.Vector3, Q = THREE.Quaternion;
+  const rest = driven.map(b => b.quaternion.clone()), origin = pos(hips);
+  const fox = id === 'baizhi', spear = id === 'shenting', lead = spear ? -1 : 1;
+  const feet = legs.map(([, ,foot],i) => {
+    const side = i ? -1 : 1;
+    return { target:pos(foot).add(new V(side*(fox ? .058 : .093),0,side*lead*.082)),
+      orientation:foot.getWorldQuaternion(new Q()) };
+  });
+  const turn = (b,x,y,z) => {
+    const basis = b.parent.getWorldQuaternion(new Q()).invert().multiply(root);
+    const rotation = new Q().setFromEuler(new THREE.Euler(x,y,z));
+    b.quaternion.premultiply(basis.clone().multiply(rotation).multiply(basis.invert()));
+    b.updateWorldMatrix(false,false);
+  };
+  const times = [], positions = [], rotations = driven.map(()=>[]);
+  const duration = fox ? 7.4 : spear ? 9.2 : 8.2;
+  for (let k=0;k<=48;k++) {
+    const phase = k/48 * Math.PI*2;
+    const weight = lead * (.32 + .68*Math.cos(phase));
+    const breath = Math.sin(phase*2), glance = Math.sin(phase-.7)**5;
+    times.push(k/48 * duration);
+    driven.forEach((b,i) => b.quaternion.copy(rest[i]));
+    const shift = new V(weight*.066, -.047 + .007*breath, .013);
+    hips.position.copy(hips.parent.worldToLocal(model.localToWorld(shift.add(origin))));
+    turn(hips,0,lead*.10,weight*.055);
+    turn(spine,.055-.025*breath,-lead*.08,-weight*.095);
+    turn(chest,-.025-.012*breath,-.06*weight,.028*weight);
+    turn(head,-.025+.025*breath,(fox ? .32 : .21)*glance,.044*glance);
+    for (let i=0;i<2;i++) {
+      const side = i ? -1 : 1;
+      const [shoulder,upper,forearm] = arms[i];
+      turn(shoulder,0,0,-side*(.105-.035*breath));
+      turn(upper,-.05+side*.045*weight,0,side*(.12+.022*breath));
+      turn(forearm,-(fox ? .35 : .16)-side*.095*weight,0,-side*.065);
+      const foot=legs[i][2];
+      solve(legs[i],feet[i].target,new V(side*.23,0,1));
+      foot.quaternion.copy(foot.parent.getWorldQuaternion(new Q()).invert().multiply(feet[i].orientation));
+    }
+    positions.push(...hips.position.toArray());
+    driven.forEach((b,i) => rotations[i].push(...b.quaternion.toArray()));
+  }
+  mixer.stopAllAction();
+  mixer.uncacheRoot(model);
+  model.updateWorldMatrix(true,true);
+  const tracks = driven.map((b,i) => new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',times,rotations[i]));
+  tracks.push(new THREE.VectorKeyframeTrack(hips.name+'.position',times,positions));
+  const names = new Set(tracks.map(t=>t.name));
+  for (const t of source.tracks) if (!names.has(t.name)) {
+    // Retain the original hand curl and joint lengths without a second loop clock.
+    tracks.push(new t.constructor(t.name,[0],t.values.slice(0,t.getValueSize())));
+  }
+  return new THREE.AnimationClip('idle',duration,tracks);
+}
+// Bake actor-local IK once per rig. The simulation root and hitboxes stay put.
+function makeBasicAttackClips(hero, model, review) {
+  const caster = hero.id === 'baizhi';
+  if (!['weiyan','shenting'].includes(hero.id) && !(caster && review)) return [];
+  const bones = new Map();
+  model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
+  const arms = ['Left','Right'].map(side => ['Arm','ForeArm','Hand'].map(key => bones.get(side + key)));
+  const spine = bones.get('Spine1'), chest = bones.get('Spine2');
+  if (!spine || !chest || arms.flat().some(b => !b)) return [];
+  const fingers = ['Left','Right'].map(side => ['Index','Middle','Ring','Pinky'].map(
+    finger => [1,2,3,4].map(j => bones.get(side+'Hand'+finger+j))).filter(chain => chain.every(Boolean)));
+  const hips = bones.get('Hips');
+  const legs = ['Left','Right'].map(side => ['UpLeg','Leg','Foot'].map(key => bones.get(side + key)));
+  const brace = review && hips && legs.flat().every(Boolean);
+  const drivenFingers = caster ? [] : hero.id === 'shenting' ? fingers[0] : fingers.flat();
+  const keys = [spine, chest, ...(brace ? legs.flat() : []), ...arms.flat(), ...drivenFingers.flatMap(chain=>chain.slice(0,3))], bind = new Map(keys.map(b => [b,b.quaternion.clone()]));
+  // Work in actor-local +Z, irrespective of world yaw or character scale.
+  const rootQ = model.getWorldQuaternion(new THREE.Quaternion());
+  const {pos, solve} = limbSolver(model,rootQ);
+  const pulse = (phase, a, b, c) => Math.max(0, Math.min((phase-a)/(b-a), (c-phase)/(c-b), 1));
+  const smooth = x => x*x*(3-2*x);
+  const sampleTimes = Array.from({length:25},(_,i)=>i/24);
+  const vector = (x,y,z) => new THREE.Vector3(x,y,z);
+  const q = THREE.Quaternion, axisX = vector(1,0,0), axisY = vector(0,1,0);
+  const mix = THREE.MathUtils.lerp;
+
   function closeFingers(side, strength) {
     const hand = arms[side][2], n = vector(0,0,side === 0 ? -1 : 1);
     n.applyQuaternion(hand.getWorldQuaternion(new q())).applyQuaternion(rootQ.clone().invert());
@@ -313,6 +389,7 @@ export function enableHero(hero, data, review = false) {
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
+    if (clips.has('idle')) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {

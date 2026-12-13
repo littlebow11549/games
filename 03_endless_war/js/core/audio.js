@@ -37,6 +37,14 @@ export class VoiceLimiter {
   }
 }
 
+// Only the visible stage picker previews these themes. Story and maze music have their own cues.
+export function stageSelectMusic(stageId) {
+  if (stageId === '1-1') return 'bgm_title';
+  if (stageId === '6-1') return MIRROR_TRACKS.bell;
+  const [zone, stage] = stageId.split('-');
+  return stage === '1' ? `bgm_z${zone}-explore` : `bgm_b${zone}-${BOSS_TRACK[zone]}`;
+}
+
 /** 依關卡與狀態決定 BGM ID（純函式）。 */
 export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, result = null, awakening = false } = {}) {
   if (phase !== 'combat') return menuTrack ?? (returned ? 'bgm_base' : 'bgm_title');

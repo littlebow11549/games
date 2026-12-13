@@ -7,7 +7,7 @@ import { prepareStageArt } from './world/stage11-art.js';
 import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
-import { GameAudio } from './core/audio.js';
+import { GameAudio, stageSelectMusic } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { mountReview } from './ui/review.js';
 import { mountQuickPass } from './ui/quick-pass.js';
@@ -161,8 +161,8 @@ async function boot() {
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   const paintBrief = (dir = 0) => {
     keyart.show(picked, dir);
-    if (game.phase === 'menu' && !game.storyOn) {
-      game.menuTrack = 'bgm_map';
+    if (!$('#menu').hidden && game.phase === 'menu' && !game.storyOn) {
+      game.menuTrack = stageSelectMusic(picked);
       audio.music(game.menuTrack);
     }
     const [c, n] = picked.split('-');
@@ -200,7 +200,6 @@ async function boot() {
       b.addEventListener('click', () => { const d = Math.sign(order.indexOf(id) - order.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
-    paintBrief();
   };
   $('#menu-start').addEventListener('click', () => { if (unlocked(picked)) enterStage(picked); });
   onHorizontalSwipe($('#menu'), (dir) => {

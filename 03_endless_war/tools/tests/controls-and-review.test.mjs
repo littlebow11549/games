@@ -69,7 +69,7 @@ test('評測按劇本排序接齊 24 幕、六戰，大招只供獨立試播或�
 test('六張招式藝術字對應繁中原文，與衛焰核准圖及英日文隔離', () => {
   const TITLE_ART = {
     shenting: '雷霆萬鈞', baizhi: '九尾天狐', yueli: '聖女的奇蹟',
-    hailan: '文鰩潮嘯', shipo: '旋龜鎮岳', divine: '神焰・畢方',
+    hailan: '文鰩潮嘯', shipo: '旋龜鎮岳', divine: '神炎・畢方',
   };
   const [zh, en, ja] = ['zh-Hant', 'en', 'ja'].map(lang => readJson('i18n/' + lang + '.json'));
   assert.deepEqual(Object.keys(TITLE_ART).sort(), Object.keys(ULT_STYLE).filter(k => k !== 'weiyan-bifang' && k !== 'summon_zhuyan').sort());
@@ -127,4 +127,38 @@ test('手機只攔截縮放，保留單指捲動、雙拇指指標、點擊及�
   assert.equal(send('touchmove',2), false);
   assert.equal(send('touchmove',1), true);
   for (const name of ['touchstart','touchend','pointerdown','pointermove','pointerup','click']) assert.equal(send(name,2),true);
+});
+
+test('場地左鍵連擊、右鍵及 Mac 次要點按閃避，選單與觸控不出招', t => {
+  globalThis.window = new EventTarget();
+  globalThis.document = new EventTarget();
+  t.after(() => { delete globalThis.window; delete globalThis.document; });
+  const view = new EventTarget();
+  const zone = Object.assign(new EventTarget(), { getBoundingClientRect: () => ({left:0, bottom:320, width:200}) });
+  const root = {querySelector: () => view, querySelectorAll: () => []};
+  const input = new Input(root, zone, {style:{}, classList:{add(){}}}, {style:{}});
+  const send = (where,type,button=0,extra={}) => where.dispatchEvent(Object.assign(
+    new Event(type,{cancelable:true}),{button,pointerType:'mouse',...extra}));
+  send(view,'pointerdown');
+  assert(input.held('attack') && input.pressed('attack'));
+  send(view,'mousedown',2,{buttons:3});
+  assert(input.pressed('dodge') && input.held('attack'));
+  send(window,'mouseup',0);
+  assert(!input.held('attack'));
+  send(zone,'pointerdown',2);
+  assert(input.pressed('dodge') && !input.held('attack'));
+  send(window,'keydown',0,{code:'KeyW'});
+  send(window,'keydown',0,{ctrlKey:true,key:'Control',code:'ControlLeft'});
+  send(view,'pointerdown',0,{ctrlKey:true});
+  assert(input.pressed('dodge') && !input.pressed('attack'));
+  assert.equal(input.move.y,1);
+  send(view,'pointerdown',0,{pointerType:'touch'});
+  assert(!input.held('attack'));
+  send(view,'pointerdown');
+  send(window,'blur');
+  assert(!input.held('attack'));
+  input.canPlay = () => false;
+  send(view,'pointerdown');send(view,'pointerdown',2);
+  assert(!input.pressed('attack') && !input.pressed('dodge'));
+  assert.equal(send(document,'contextmenu',2),false);
 });

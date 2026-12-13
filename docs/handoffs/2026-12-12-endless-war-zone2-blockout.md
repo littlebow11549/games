@@ -735,3 +735,10 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 b61da18e54a4b1c6d876ae95e663d39c3fe615c1f5aad03cec9033e57f488c42  assets/source/pic/reference/endless_war_cover34b_bifang.png
 491883e76388f79de3782c798f57441dedbc925ef05b6997734847832b748727  assets/source/pic/reference/endless_war_cover34b_bifang_concept.png
 42eb822244d5f4ab173551aeeaace54339064188da3e2baed2777bf6e9b70d53  assets/source/pic/reference/endless_war_cover34c_bifang_hymn.png
+
+<a id="20261213j4"></a>
+## 20261213j4
+- 依 50042d73 恢復選關的 11 首對應曲，連播、過場與迷宮保留各自切歌點。Chromium、WebKit 測試實際播放進度。
+- 電腦迷宮左擊攻擊、按住連擊，次要點按或 Control 加左鍵閃避。遊戲全頁攔截滑鼠右鍵選單。三語說明同步，失焦清除輸入。
+- 衛焰、沈霆、白芷的站姿依骨架快取呼吸及重心動畫。326 項測試通過。電腦操作在 Chromium 驗證，未於實機 Mac 驗證。
+- 設定集另行交付，歷代美術源稿保留於封存版本。

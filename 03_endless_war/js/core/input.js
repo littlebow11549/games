@@ -1,4 +1,4 @@
-// 輸入：虛擬搖桿（觸控）、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
+// 輸入：虛擬搖桿（觸控）、滑鼠、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
 const KEYS = {
   KeyU: 'switch', KeyH: 'cycleTarget',
   KeyJ: 'attack', Space: 'dodge', ShiftLeft: 'dodge', ShiftRight: 'dodge',
@@ -37,9 +37,11 @@ export function lockTouchZoom(doc) {
 export class Input {
   constructor(root, joyZone, base, knob) {
     this.down = new Set(); this.edge = new Map(); this.dirs = new Set(); this.joy = { x: 0, y: 0 }; this.enabled = true;
-    this.keys = new Set();
+    this.keys = new Set(); this.mouseAttack = false;
     this.canPlay = () => true;
     window.addEventListener('keydown', (e) => {
+      // Control by itself can be the first half of a Mac secondary click while moving.
+      if (e.key === 'Control' && !e.metaKey && !e.altKey) return;
       // Safari 可能不送出 Command 組合期間的 keyup。
       if (e.metaKey || e.ctrlKey || e.altKey) { this.reset(); return; }
       if (!this.enabled || e.defaultPrevented || systemKey(e) || !this.canPlay()) return;
@@ -101,10 +103,36 @@ export class Input {
       };
       for (const event of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(event, up);
     });
+    // Only playfield surfaces handle mouse combat. HUD controls keep their own actions.
+    const mouseReady = () => this.enabled && this.canPlay();
+    for (const surface of [root.querySelector?.('#view'), joyZone]) {
+      if (!surface) continue;
+      surface.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || !mouseReady() || e.metaKey || e.altKey) return;
+        if (e.button === 2 || (e.button === 0 && e.ctrlKey)) {
+          this.edge.set('dodge', performance.now());
+        } else if (e.button === 0) {
+          if (!this.held('attack')) this.edge.set('attack', performance.now());
+          this.mouseAttack = true;
+        }
+      });
+      // Pointer Events only send pointerdown for the first held mouse button.
+      surface.addEventListener('mousedown', e => {
+        if (e.button === 2 && (e.buttons & 1) && mouseReady()) this.edge.set('dodge', performance.now());
+      });
+    }
+    // Keep the browser's image-save menu off artwork and combat alike.
+    document.addEventListener('contextmenu', e => {
+      if (!e.pointerType || e.pointerType === 'mouse') e.preventDefault();
+    }, true);
+    const releaseMouse = e => {
+      if (e.type === 'mouseup' ? e.button === 0 : e.pointerType === 'mouse') this.mouseAttack = false;
+    };
+    for (const type of ['mouseup', 'pointerup', 'pointercancel']) window.addEventListener(type, releaseMouse, true);
     let pid = null, ox = 0, oy = 0;
     const R = 46;
     joyZone.addEventListener('pointerdown', (e) => {
-      if (pid !== null || !this.enabled || !this.canPlay()) return;
+      if (e.pointerType === 'mouse' || pid !== null || !this.enabled || !this.canPlay()) return;
       pid = e.pointerId; ox = e.clientX; oy = e.clientY;
       releases.set(pid, { control: e.pointerType === 'touch' ? joyZone : null, up: end });
       joyZone.setPointerCapture(pid);
@@ -135,11 +163,12 @@ export class Input {
   }
   pressed(a) { return this.edge.delete(a); }
   held(a) {
+    if (a === 'attack' && this.mouseAttack) return true;
     if (this.down.has(a)) return true;
     for (const code of this.keys) if (KEYS[code] === a) return true;
     return false;
   }
   /** 有推進遊戲時清掉邊緣輸入；命中停頓、字卡期間不推進，輸入保留 0.2 秒（輸入緩衝），避免吃鍵。 */
   endFrame(stepped = true) { const now = performance.now(); for (const [a, t] of this.edge) if (stepped || now - t > 200) this.edge.delete(a); }
-  reset() { this.release(); this.keys.clear(); this.down.clear(); this.edge.clear(); this.dirs.clear(); this.joy = { x: 0, y: 0 }; }
+  reset() { this.mouseAttack = false; this.release(); this.keys.clear(); this.down.clear(); this.edge.clear(); this.dirs.clear(); this.joy = { x: 0, y: 0 }; }
 }

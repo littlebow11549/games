@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, ROOT, jsFiles } from './helpers.mjs';
 
-const { GameAudio, VoiceLimiter, musicFor, PENDING } = await import('../../js/core/audio.js');
+const { GameAudio, VoiceLimiter, musicFor, stageSelectMusic, PENDING } = await import('../../js/core/audio.js');
 const catalog = readJson('data/audio-catalog.json');
 const { prepareMoveFilm } = await import('../../js/kaiju/move-film.js');
 
@@ -543,4 +543,22 @@ test('快速略過作戰前夜只交叉淡化簡報與迷宮曲，回收尚在�
   assert.deepEqual(busy(),['bgm_briefing','bgm_z2-explore']);
   tick(1.2); a.tick();
   assert.deepEqual(busy(),['bgm_z2-explore']);
+});
+
+test('作戰區域依選關預聽各關原曲，世界地圖及實際迷宮各自選曲', () => {
+  const expected = {
+    '1-1': 'bgm_title',      '1-2': 'bgm_b1-zhuyan',
+    '2-1': 'bgm_z2-explore', '2-2': 'bgm_b2-xiangliu',
+    '3-1': 'bgm_z3-explore', '3-2': 'bgm_b3-kui',
+    '4-1': 'bgm_z4-explore', '4-2': 'bgm_b4-paoxiao',
+    '5-1': 'bgm_z5-explore', '5-2': 'bgm_b5-zhulong',
+    '6-1': 'bgm_z6-explore',
+  };
+  for (const [stageId, track] of Object.entries(expected)) {
+    assert.equal(stageSelectMusic(stageId), track, stageId);
+    assert.ok(catalog.music.some(e => e.id === track && e.runtime), track);
+  }
+  assert.equal(musicFor({ menuTrack:'bgm_map' }), 'bgm_map');
+  assert.equal(musicFor({ phase:'combat', stageId:'1-2' }), 'bgm_z1-explore');
+  assert.equal(musicFor({ phase:'combat', stageId:'6-1' }), 'bgm_z6-combat');
 });
