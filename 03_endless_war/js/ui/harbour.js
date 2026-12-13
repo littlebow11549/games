@@ -29,7 +29,7 @@ export async function harbourFilm(game, name, { root = game.root, signal, battle
   video.preload = 'auto';
   video.dataset.moveId = 'port-' + name;
   video.dataset.sound = cues[name];
-  // The duel uses a landscape crop with its original audio on the existing SFX bus.
+  // The duel uses a landscape crop with the same Suno cue as the portrait film.
   const boatBattle = battle && name === 'boat';
   video.style.cssText = boatBattle
     ? 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block'

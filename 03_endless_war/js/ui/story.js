@@ -37,11 +37,17 @@ export const OPENING_SCENES = {
   '1-2':['plan12','factory'], '2-1':['plan21','landfall','cg07'], '2-2':['plan22','temple'],
 };
 // 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
+export function openingTrack(id) {
+  if (id === '1-1') return 'bgm_s-sacrifice';
+  if (id === '6-1') return MIRROR_TRACKS.bell;
+  return 'bgm_briefing';
+}
+
 export function operationScore(game, id, replay = false) {
   // Fade out the map before the distress call. Returning to the train must not restart the cue.
   // The hidden chapter also needs a fresh cue because the credits stopped playback.
   if (id === '1-1' || id === '6-1') {
-    game.menuTrack = id === '1-1' ? 'bgm_s-sacrifice' : MIRROR_TRACKS.bell;
+    game.menuTrack = openingTrack(id);
     game.audio?.music(game.menuTrack);
   }
   // The bell continues across the hidden briefing. Only a real maze entry
@@ -215,6 +221,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
     if (signal?.aborted || !ids?.length) { resolve(false); return; }
     const lines = storyLines(ids, shownFilms), total = lines.length;
     if (!total) { resolve(false); return; }
+    audio?.preload?.(['sfx_page_key']);
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
     el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
     const review = !compact && (ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review');
@@ -387,8 +394,9 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       back.addEventListener('click', e => { e.stopPropagation(); onMap(); finish(true); });
       el.querySelector('.st-actions').before(back);
     }
-    const next = () => {
-      if (loading || blocked()) return;
+    const next = (manual = false) => {
+      if (done || loading || blocked()) return;
+      if (manual) audio?.play?.('sfx_page_key');
       autoTimer.clear();
       stopCue();
       if (++i >= total) finish(false);
@@ -412,11 +420,11 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && ![skip, back, mode, autoTimer.button].includes(e.target)) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (!e.repeat) next();
+        if (!e.repeat) next(true);
       }
     };
     addEventListener('keydown', onKey, true);
-    el.addEventListener('click', (e) => { if (!e.target.closest('button')) next(); });
+    el.addEventListener('click', (e) => { if (!e.target.closest('button')) next(true); });
     mode.addEventListener('click', () => {
       if (blocked()) return;
       auto = !auto;

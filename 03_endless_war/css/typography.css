@@ -66,12 +66,6 @@
 #kj.kj-review .cd { font-size:clamp(18px,5vh,24px); color:#ffdb8c; bottom:13%; }
 #kj.kj-review .tell.on { border:0; border-block:1px solid #ebbb73; padding:4px 28px; border-radius:0; font:900 clamp(16px,5vh,24px)/1.45 var(--display); color:#fff1ba; background:#081523ed; }
 #kj.kj-review .tell.big { border-color:#fa7858; color:#ffb299; }
-#kj.kj-review .arrow { --arrow:#8ef5f2; border:3px double var(--arrow); color:transparent; font-size:0; width:clamp(78px,26vh,124px); height:auto; aspect-ratio:1; margin:0; transform:translate(-50%,-50%); background:radial-gradient(#214356,#061c27 66%); box-shadow:0 0 0 4px #091921,0 0 0 6px #97643a,0 0 22px var(--arrow); }
-#kj.kj-review .arrow.gold { --arrow:#ffdc78; }
-#kj.kj-review .arrow::after { content:''; position:absolute; inset:15%; background:var(--arrow); clip-path:polygon(50% 0,100% 46%,100% 64%,62% 39%,62% 100%,38% 100%,38% 39%,0 64%,0 46%); }
-#kj.kj-review .arrow[data-dir=down]::after { transform:rotate(180deg); }
-#kj.kj-review .arrow[data-dir=left]::after { transform:rotate(-90deg); }
-#kj.kj-review .arrow[data-dir=right]::after { transform:rotate(90deg); }
 #kj.kj-review .hint:not(:empty) { font-size:clamp(13px,3.5vh,17px); line-height:20px; padding:5px 20px; bottom:max(6px,env(safe-area-inset-bottom)); background:linear-gradient(100deg,transparent,#061524ee 12% 88%,transparent); opacity:1; color:#f8f4e8; }
 #kj.kj-review .acts button,#kj.kj-review .end button,#kj.kj-review .ctl button { font:900 clamp(15px,4.3vh,20px)/1.35 var(--display); }
 #kj.kj-review :is(.acts,.ctl,.sup,.end) button:active { transform:translateY(2px); filter:brightness(1.2); }

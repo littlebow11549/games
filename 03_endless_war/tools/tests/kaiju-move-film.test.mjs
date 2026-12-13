@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {prepareMoveFilm, playMoveFilm, disposeMoveFilm} from '../../js/kaiju/move-film.js';
+import {prepareBattleFilms, prepareMoveFilm, playMoveFilm, disposeMoveFilm} from '../../js/kaiju/move-film.js';
 class Element extends EventTarget {
   constructor(tag){super();this.tag=tag;this.dataset={};this.style={};this.children=[];this.paused=true;this.currentTime=0;this.isConnected=true;}
   setAttribute(){}
@@ -159,4 +159,13 @@ test('只有普通畢方使用蓄勢影片，未出首幀就報錯時交回大�
  v.dispatchEvent(new Event('error'));
  assert.equal(await done,false);
  assert.equal(root.children.length,0);
+});
+
+test('逆神只有普通畢方大招播 K01，鏡身和神炎不播放舊影片', () => {
+  const films = prepareBattleFilms('dijiang','inverse');
+  assert.deepEqual(Object.keys(films), ['p']);
+  assert.deepEqual(Object.keys(films.p), ['big']);
+  assert.equal(films.p.big.dataset.moveId,'k01');
+  for (const form of ['mirror','true',null]) assert.equal(prepareBattleFilms('dijiang',form),undefined);
+  assert.equal(prepareBattleFilms('xiangliu').c.small.dataset.moveId,'xiangliu-small');
 });

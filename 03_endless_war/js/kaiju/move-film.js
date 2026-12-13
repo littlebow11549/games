@@ -6,6 +6,16 @@ const FILMS = {
   bifang: { wait: ['bifang-wait', 'bifang-wait'], big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] },
   zhuyan: { big: ["k02", "zhuyan-big"], small: ["k07", "zhuyan-small"] },
 };
+export function prepareBattleFilms(slug, form) {
+  if (slug === 'dijiang' && form === 'inverse') return { p: { big: prepareMoveFilm('big') } };
+  if (form || slug === 'dijiang') return;
+  const films = { p: { wait: prepareMoveFilm('wait'), big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
+  if (['xiangliu', 'zhuyan'].includes(slug)) {
+    films.c = { big: prepareMoveFilm('big', slug), small: prepareMoveFilm('small', slug) };
+  }
+  return films;
+}
+
 export function prepareMoveFilm(kind = "big", actor = "bifang") {
   const film = Object.hasOwn(FILMS, actor) && Object.hasOwn(FILMS[actor], kind) ? FILMS[actor][kind] : null;
   if (!film) return null;

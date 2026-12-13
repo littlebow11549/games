@@ -1,13 +1,13 @@
 // 巨獸決戰：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
-import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
+import { createMatch, planClash, orbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
 import { attachKaijuModel, SIGNATURE_MOVES } from './model.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
 import { paintArena } from './arena-art.js';
-import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
+import { prepareBattleFilms, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 
@@ -15,6 +15,40 @@ const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: '
 export function cutHero(id, slug, support) {
   if (id === 'kcut_' + slug + '_bifang_big') return slug === 'dijiang' ? 'divine' : 'weiyan';
   return Object.values(support).find(s => id === 'kcut_support_' + s.id)?.id;
+}
+
+// Each row follows the order of the voices in the corresponding story exchange.
+const FINAL_VOICES = {
+  face: [['c', 'shenting', 'p'], ['c', 'p', 'baizhi']],
+  loop: [['c', 'hailan', 'shipo'], ['shipo', 'hailan', 'p'], ['shenting', 'p', 'yueli'], ['c', 'shenting', 'baizhi'], ['baizhi', 'yueli', 'p']],
+  banter: [['c', 'shenting', 'baizhi'], ['shenting', 'baizhi', 'p'], ['shipo', 'p', 'hailan'], ['hailan', 'shipo', 'yueli'], ['c', 'yueli', 'hailan'], ['yueli', 'p'], ['shenting', 'p', 'shenting'], ['c', 'p'], ['baizhi', 'p', 'baizhi'], ['shipo', 'p', 'hailan']],
+  critical: [['c', 'yueli', 'p']],
+  wounded: [['shenting', 'baizhi', 'p']],
+  counter: [['shipo', 'hailan', 'yueli']],
+  heal: [['baizhi', 'shenting', 'p']],
+};
+
+export function battleExchange(m, form, seen) {
+  const i = m.round;
+  if (!form) return i < 2 ? { key: 'duel.banter.' + m.k.slug + '.' + i, voices: ['c','p'] } : null;
+  let scene = form === 'mirror' ? 'face' : form === 'inverse' ? 'loop' : 'banter';
+  let index = i;
+  if (form === 'true') {
+    const healed = m.log.some(e => e.round === i && e.type === 'heal');
+    const cue = [
+      ['critical', m.c.hp <= m.c.maxHp * .3],
+      ['wounded', m.p.hp <= m.p.maxHp * .3],
+      ['heal', healed],
+      ['counter', m.playerAttacks >= m.sh.bossComebackAfter],
+    ].find(([id, active]) => active && !seen.has(id));
+    if (cue) {
+      scene = cue[0];
+      seen.add(scene);
+      index = 0;
+    } else index -= seen.size;
+  }
+  const voices = FINAL_VOICES[scene][index];
+  return voices ? { key: 'mirror.' + scene + '.' + index, voices } : null;
 }
 
 export class KaijuBattle {
@@ -38,7 +72,7 @@ export class KaijuBattle {
     const orb = new Image();
     orb.onload = () => this.v?.el.classList.add('orb-ready');
     orb.src = 'assets/runtime/ui/kaiju_orb.webp?v=' + globalThis.EW.VERSION;
-    if (this.k.fakeTargets) {
+    if (this.k.fakeTargets || this.data.shared.clash.orbWaves.length) {
       const trap = new Image();
       trap.onload = () => {
         this.v.el.style.setProperty('--trap-image', 'url("' + trap.src + '")');
@@ -53,13 +87,8 @@ export class KaijuBattle {
     }
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
-    if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
-      this.moveFilms = { p: { wait: prepareMoveFilm('wait'), big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
-      if (['xiangliu', 'zhuyan'].includes(this.k.slug)) {
-        this.moveFilms.c = { big: prepareMoveFilm('big', this.k.slug), small: prepareMoveFilm('small', this.k.slug) };
-      }
-    }
-    this.audio?.preload?.(['sfx_brave_hit', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
+    this.audio?.preload?.(['sfx_jade', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewindRounds ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -201,6 +230,7 @@ export class KaijuBattle {
     const m = this.m;
     m.divine = this.form === 'true';
     if (!this.k.rewindRounds && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
+    this.seenCues = new Set();
     this.refresh();
     v.supBtn.disabled = true;
     v.say(t('dev.kaiju.ready'));
@@ -222,23 +252,26 @@ export class KaijuBattle {
 
   cue(kind, keys = '') {
     this.v.el.dataset.cue = kind;
-    const hint = kind === 'clash' && this.k.fakeTargets ? 'trap' : kind;
+    const hint = kind === 'clash' && this.m.clash?.traps ? 'trap' : kind;
     this.v.hint.textContent = kind ? (this.v.touch || !keys ? '' : keys + '  ') + t('duel.'+hint) : '';
   }
 
   showBattleTalk() {
     this.battleTalk?.remove();
     this.battleTalk = null;
-    if (this.m.round >= (this.k.rewindRounds || 2)) return;
-    const { slug, nameZh } = this.k, key = (this.k.rewindRounds ? 'mirror.loop.' : this.form==='true' ? 'mirror.banter.' : 'duel.banter.' + slug + '.') + this.m.round;
-    const first = t(key + '.c'), second = t(key + '.p');
-    if (first === key + '.c' || second === key + '.p') return;
+    const exchange = battleExchange(this.m, this.form, this.seenCues);
+    if (!exchange) return;
+    const { key, voices } = exchange, { slug, nameZh } = this.k;
+    if (voices.some(id => t(key + '.' + id) === key + '.' + id)) return;
     const box = document.createElement('div');
     box.className = 'kj-banter'; box.setAttribute('aria-live', 'polite');
     const localized = this.form ? nameZh : t('duel.' + slug);
-    for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('combat.hero.weiyan.name'), second]]) {
+    for (const id of voices) {
+      const heroId = id === 'p' ? 'weiyan' : id;
+      const speaker = id === 'c' ? (localized === 'duel.' + slug ? nameZh : localized) : t('combat.hero.' + heroId + '.name');
+      const line = t(key + '.' + id);
       const p = document.createElement('p'), name = document.createElement('strong');
-      if (!box.childElementCount) {
+      if (id === 'c') {
         const icon = document.createElement('canvas');
         icon.width = icon.height = 96;
         icon.setAttribute('aria-hidden','true');
@@ -259,7 +292,7 @@ export class KaijuBattle {
       } else {
         const hero = new Image();
         hero.alt = ''; hero.draggable = false;
-        hero.src = 'assets/runtime/portraits/avatar_weiyan.webp?v=' + globalThis.EW.VERSION;
+        hero.src = 'assets/runtime/portraits/avatar_' + heroId + '.webp?v=' + globalThis.EW.VERSION;
         p.append(hero);
       }
       name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
@@ -304,17 +337,18 @@ export class KaijuBattle {
     }
     v.supBtn.disabled = m.supportUsed || !this.supports.length; v.sc.textContent = '';
     this.showBattleTalk();
+    const readMs = this.form && this.battleTalk ? 1500 * this.battleTalk.childElementCount + 600 : 0;
     if (!v.supBtn.disabled) {
       v.supBtn.textContent = t('dev.kaiju.support');
       v.supBtn.setAttribute('aria-expanded', 'false');
       this.cue(this.evaluating ? 'ready' : 'readyOnce','Space');
-      const start = this.clock, duration = m.round === 0 ? 4000 : 2800;
+      const start = this.clock, duration = Math.max(readMs, m.round === 0 ? 4000 : 2800);
       const progress = now => v.supBtn.style.setProperty('--remaining', Math.max(0, 1 - (now - start) / duration));
       progress(start);
       this.tickers.add(progress);
       await this.waitInput(duration, finish => ({ confirm:finish }));
       this.tickers.delete(progress);
-    } else await this.wait(this.battleTalk ? 2400 : 900);
+    } else await this.wait(readMs || (this.battleTalk ? 2400 : 900));
     v.el.classList.remove('round-opening');
     this.battleTalk?.remove(); this.battleTalk = null;
     this.cue(''); v.sup.classList.remove('on'); v.say('');
@@ -344,7 +378,7 @@ export class KaijuBattle {
       v.el.classList.add('rewind');
       const [event] = endRound(m);
       v.say(t('mirror.turn',{n:event.round,total:this.k.rewindRounds}),t('mirror.undo.'+(event.winner || 'tie')));
-      this.audio?.play('sfx_pres_impact_invert',{vol:.52});
+      this.audio?.play('sfx_clock_reverse',{vol:.52});
       this.refresh();
       await this.wait(m.over ? 2250 : 1700);
       if (!this.alive) return;
@@ -415,7 +449,7 @@ export class KaijuBattle {
         panel.style.transform = `translateX(${-14 * enter ** 3 + 5 * exit ** 2}%)`;
       };
       if (!still) { animate(start); this.tickers.add(animate); }
-      this.audio?.play('sfx_pres_cutin_in');
+      this.audio?.play('sfx_wing_pass');
       try { await this.wait(duration); }
       finally { this.tickers.delete(animate); panel.remove(); }
       return;
@@ -451,16 +485,17 @@ export class KaijuBattle {
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
     // 避開「支援」鈕（含邊距）；頂部 HUD 帶與底部提示列在 .field 之外，天然避開。重疊以圓心距／半徑和衡量，盡量 ≥ MIN_SEP
-    const excluded = [v.supBtn, v.pauseBtn].filter(Boolean).map(button => button.getBoundingClientRect())
+    const excluded = [v.supBtn, v.pauseBtn, v.el.querySelector('.kj-skip')].filter(Boolean).map(button => button.getBoundingClientRect())
       .filter(b => b.width && b.height).map(b => ({ x0:b.left - fr.left - 8, y0:b.top - fr.top - 8, x1:b.right - fr.left + 8, y1:b.bottom - fr.top + 8 }));
     const hitEx = (cx, cy, r) => excluded.some(ex =>
       Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r);
     const GAP = 6, dur = clash.durationMs;
-    // 同時存活的點擊區彼此不重疊（留 GAP）；放不下就把出現時間往後延（壽命不變、總數不減），延到對拼結束前仍放不下才退而求其次
-    clash.targets.map((x) => ({ ...x })).sort((x, y) => x.spawnMs - y.spawnMs).forEach((tg) => {
-      const d = Math.min(tg.px * k * tg.scale, fr.height * 0.6), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
+    // 青玉先排。殘血時縮小兩色的直徑上限，讓玩家靠顏色判斷，不靠大小。
+    const cap = clash.wave ? Math.sqrt(fr.width * fr.height / (22 + clash.traps * .8)) : fr.height * (clash.traps ? .42 : .6);
+    clash.targets.map((x) => ({ ...x })).sort((x, y) => Number(x.fake) - Number(y.fake) || x.spawnMs - y.spawnMs).forEach((tg) => {
+      const d = Math.min(tg.px * k * tg.scale, cap), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
-      for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + 500 && !ok; delay += 50) {
+      for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + (tg.fake ? 0 : 500) && !ok; delay += 50) {
         const s1 = s0 + delay, e1 = s1 + Math.round(life0 * lm);
         for (let i = 0; i < 70; i++) {
           const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
@@ -472,8 +507,9 @@ export class KaijuBattle {
       tg.spawnMs = best.s1; tg.endMs = best.e1;
       placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9999, bd);
       el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x - r}px`; el.style.top = `${best.y - r}px`;
-      if (tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
-      v.targets.appendChild(el);
+      if (!clash.wave && !tg.fake && tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
+      if (tg.fake) v.targets.prepend(el);
+      else v.targets.appendChild(el);
       const en = { tg, el, hit: false, cpu: false, cpuAt: Infinity, done: false, shown: false };
       el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button === 0) this.hitTarget(en); });
       ents.push(en);
@@ -499,8 +535,7 @@ export class KaijuBattle {
         if (en.shown && e >= en.cpuAt && e <= tg.endMs) { this.claimCpuOrb(en); continue; }
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
-      const raw = ents.filter((x) => x.hit).length - this.cur.fakeHits;
-      const pS = this.evaluating ? Math.max(0,raw) : raw, cS = ents.filter(x => x.cpu).length;
+      const pS = orbScore(m, ents.filter(x => x.hit).length, this.cur.fakeHits), cS = ents.filter(x => x.cpu).length;
       v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.cdn.textContent = Math.max(0, Math.ceil((clash.durationMs - e) / 1000)); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
       const frac = pS + cS ? pS / (pS + cS) : 0.5; v.aura.firstChild.style.setProperty('--o', (0.25 + frac * 0.75).toFixed(2)); v.aura.lastChild.style.setProperty('--o', (0.25 + (1 - frac) * 0.75).toFixed(2));
       if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
@@ -539,8 +574,14 @@ export class KaijuBattle {
     if (this.clock - this.cur.start > en.tg.endMs) return;
     if (this.clock - this.cur.start >= en.cpuAt) { this.claimCpuOrb(en); return; }
     en.done = true;
-    if (en.tg.fake) { this.cur.fakeHits++; en.el.remove(); return; }
-    en.hit = true;
+    if (en.tg.fake) this.cur.fakeHits++;
+    else en.hit = true;
+    if (this.m.divine && !this.m.clash.comeback) {
+      const count = orbScore(this.m, this.cur.ents.filter(x => x.hit).length, this.cur.fakeHits);
+      this.v.rd.textContent = count >= 3 ? t('mirror.burst') : t('mirror.spark',{n:count});
+      this.v.el.classList.toggle('divine-on', count >= 3);
+    }
+    if (en.tg.fake) { en.el.remove(); return; }
     const still = this.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches;
     const now = performance.now();
     const kick = !still && now >= (this.nextKick ?? 0);
@@ -550,14 +591,9 @@ export class KaijuBattle {
     const pieces = shatterOrb(this.v, en.el, { still, kick, buzz });
     en.el.remove();
     this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
-    if (this.m.divine && !this.m.clash.comeback) {
-      const count = this.cur.ents.filter(x=>x.hit).length;
-      this.v.rd.textContent = count >= 3 ? t('mirror.burst') : t('mirror.spark',{n:count});
-      if (count === 3) this.v.el.classList.add('divine-on');
-    }
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_brave_hit');
+      this.audio?.play('sfx_jade');
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */
@@ -576,7 +612,7 @@ export class KaijuBattle {
       this.moveFilmAbort = new AbortController();
       try {
         played = await playMoveFilm(film, this.v.el, {
-          actor: caster, kind: a.kind, guardFrames: a.kind === 'wait', signal: this.moveFilmAbort.signal, label: t('story.skip'), pauseGate: this.v.el,
+          actor: caster, kind: a.kind, guardFrames: a.kind === 'wait' || this.form === 'inverse', signal: this.moveFilmAbort.signal, label: t('story.skip'), pauseGate: this.v.el,
           muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
           bindSound: this.audio?.bindFilmSound?.bind(this.audio),
         });
@@ -616,9 +652,12 @@ export class KaijuBattle {
       if (!this.alive) return;
       const actor = a.who === 'p' ? v.fp : v.fc;
       actor.classList.add('charging');
-      v.say(t(a.who === 'p' ? 'dev.kaiju.wait' : this.form==='mirror' ? 'mirror.tell_wait' : 'dev.kaiju.tell_wait'), m[a.who].energy + ' / ' + m.sh.energy.max);
-      resolveAttack(m, 'none');
-      await this.wait(520);
+      const { healed } = resolveAttack(m, 'none');
+      if (healed) this.refresh();
+      const charge = m[a.who].energy + ' / ' + m.sh.energy.max;
+      v.say(t(a.who === 'p' ? 'dev.kaiju.wait' : this.form==='mirror' ? 'mirror.tell_wait' : 'dev.kaiju.tell_wait'),
+        healed ? 'HP +' + healed + '  ·  ' + charge : charge);
+      await this.wait(healed ? 1050 : 520);
       actor.classList.remove('charging');
       v.say('');
       return;
@@ -655,7 +694,7 @@ export class KaijuBattle {
     }
     if (!this.alive) return;
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
-    if (!played) this.audio?.play('sfx_brave_hit',{ vol:a.kind==='big' ? 1 : .72 });
+    if (!played) this.audio?.play('sfx_mirror_shards',{ vol:a.kind==='big' ? .84 : .6 });
     const res = resolveAttack(m, outcome);
     this.refresh();
     if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
@@ -670,11 +709,13 @@ export class KaijuBattle {
   async defendPhase(a) {
     const { v } = this; this.ui = 'defend'; const dirs = Object.values(DIRS); const dir = dirs[Math.floor(this.m.rng() * 4)];
     const gold = a.reflectRound, ms = gold ? a.reflectMs : a.windowMs;
-    this.cue(gold ? 'reflect' : 'defend', 'WASD / ↑ ↓ ← →');
-    v.arrow.dataset.dir = dir;
-    v.arrow.textContent = t('duel.dir.'+dir); v.arrow.className = `arrow on${gold ? ' gold' : ''}`;
+    this.cue(gold ? 'reflect' : 'defend', 'WASD');
+    const direction = document.createElement('span');
+    direction.style.color = gold ? '#ffdc78' : '#8ef5f2';
+    direction.textContent = '・' + t('duel.dir.' + dir);
+    v.tell.append(direction);
     const ok = await this.waitInput(ms, (finish) => ({ dir: (d) => finish(d === dir), timeout: false }));
-    this.cue(''); v.arrow.className = 'arrow';
+    this.cue(''); direction.remove();
     return ok ? (gold ? 'reflect' : 'block') : 'none';
   }
 

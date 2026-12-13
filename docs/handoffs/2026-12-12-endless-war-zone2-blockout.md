@@ -713,3 +713,11 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - 兩份 assets/source/pic/cinematics/endless_war_cg15_{choice,echo}_sequence.png 皆為 1536×1024。assets/runtime/cg/cg15_{plea,seven,touch,heartbeat,stair,resolve}.webp 按 assets/records/story-j2.json 格位原生擷取，500×1024，天梯取 500×882 以排除不符燭龍設定的額外龍頭。六圖均無損，逐像素比較差異 0，來源及雜湊已存。
 - js/ui/story-speed.js 為 js/ui/story.js、js/kaiju/intro.js 提供 1、1.5、2 倍閱讀計時，切速換算剩餘時間，手動模式只改偏好。js/core/save.js、data/combat/save-schema.json、三語字典和 css/cinematic-ui.css 同步，js/version.js 已登錄新模組。不改影片、音樂及解碼期限。
 - 6-1 的 operationScore 只在開場要求青銅之鐘，簡報不換曲。實際進入迷宮由 stageMusic 接鏡淵裂戰，敲鐘及決戰保留原設定。tools/tests 下 story-speed、story-scripts、resonance-review 的回歸測試與完整套件共 317 項通過。Chromium 手機尺寸驗過 5-1 全段、切速與暫停、6-1 全部 20 幕及迷宮起點。實體手機尚未驗收。j1 公開檔案核對完成，本次 j2 隨提交推送，待 Pages 核對。
+
+## 20261213j3
+
+- 逆神第二場普通畢方恢復 K01 畢方焚天影片，保留招式名、略過、失敗備援及必定倒轉五輪。鏡身、神炎和敵招不借用 K01。三段決戰採用 21 組繁中接話（含四種戰況），同伴用各自的頭像，控制讀取時間，文字無口白。敵方防禦方向併入招式列，移除大箭頭。
+- 紅玉平時依朱厭→相柳→夔→狍鴞→燭龍→鏡身→逆神→真身為 0–7。三成血時加至兩倍加二，一成半時三倍加四，青玉各多 3、6 顆。青玉先排，避開支援、略過與暫停。神焰以淨分達 3 觸發，巨靈反攻例外。只有 CPU 蓄勢回復最大生命 8%，不超過滿血，畫面報實補量。
+- 連播在讀取第一張畫前切走地圖曲，正式進關沿用各關原曲與切換點。手動推進對話才觸發 61 ms 低音量鍵聲。勝利移除原 sfx_ui_clear 整段鼓點，保留一條新短樂。開始鍵、寶玉三個音色、神鏡轉場、呼吸、獸聲、首遇及港區七段由 Suno Sounds 供料後剪輯、濾波與混音，舊片和原音留在原路徑。另有已採用 Suno 片頭、片尾、戰鬥原曲和招式影片，不替換。音訊來源及實際版本記在 data/audio-catalog.json 和 assets/source/sfx/suno-cinema/。
+- 第四版設定集另交付私人下載。225 頁，243 書籤，406 內鏈，新增 181–225。手機版修正第 28、29 頁壓縮後字型，核對主冊與四分冊每頁抽字、目錄、跳轉。原畫質 SHA256 c8899247ccc48ade42e336823ab18a7d1d9a5f889f1d211c2638e700264713f2。
+- 完整資產環境 node --test tools/tests/*.test.mjs 324 項通過。Chromium 橫式跑完逆神五回合，第四回合帝江出招。WebKit 及 Chromium 觸控淨分扣回，Chromium 直式逐關按連播確認第一幕無地圖曲，開始鍵及過場點擊觸發驗證。未驗證實機 iPhone。上一版 j2 已核對 GitHub Pages，j3 需待發佈。

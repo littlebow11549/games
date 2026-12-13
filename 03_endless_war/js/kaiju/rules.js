@@ -45,21 +45,23 @@ export function planClash(m) {
   need(m, 'clash');
   m.round += 1;
   const c = m.sh.clash, rng = m.rng, berserk = m.p.berserk;
-  const n = rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
+  const wave = c.orbWaves.find(w => m.c.hp <= m.c.maxHp * w.hpRatio);
+  const traps = (m.k.fakeTargets ?? 0) * (wave?.trapMultiplier ?? 1) + (wave?.extraTraps ?? 0);
+  const n = (wave?.extraReal ?? 0) + rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
   const dur = c.durationMs + m.mods.extraMs, lifeMul = m.p.widen ? m.sh.combo.widenLifeMul : 1;
   const kinds = Object.keys(c.sizes);
   const spot = () => { for (;;) { const x = rng(), y = rng(); if (!(x < c.avoid.x && y > c.avoid.y)) return [+x.toFixed(3), +y.toFixed(3)]; } };
   const wsum = kinds.reduce((a, k) => a + (c.sizes[k].weight ?? 1), 0);
   const pickSize = () => { let r = rng() * wsum; for (const k of kinds) { r -= c.sizes[k].weight ?? 1; if (r < 0) return k; } return kinds[kinds.length - 1]; };
   const make = (i, fake) => {
-    const size = pickSize(), sz = c.sizes[size], life = Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
-    const spawnMs = Math.round(fake ? rng() * (dur - life) : ((dur - 1300) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
+    const size = pickSize(), sz = c.sizes[size], life = fake ? rng.int(950, 1350) : Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
+    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps : ((dur - 1300) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
     const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
     return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
   };
   const targets = [];
   for (let i = 0; i < n; i++) targets.push(make(i, false));
-  if (m.k.fakeTargets) for (let f = 0; f < m.k.fakeTargets; f++) targets.push(make(n + f, true));
+  for (let f = 0; f < traps; f++) targets.push(make(n + f, true));
   if (m.k.interference === 'mirror') for (const t of targets) if (!t.fake && t.i % 2) t.x = +(1 - t.x).toFixed(3);
   const quakes = m.k.interference === 'quake' ? Array.from({ length: m.data.interferenceParams.quake.perRound }, () => rng.int(1200, dur - 600)).sort((a, b) => a - b) : [];
   const pressure = m.sh.cpu.pressure;
@@ -72,7 +74,7 @@ export function planClash(m) {
   }
   // Decide before the first orb so the HUD can announce a counterattack.
   const comeback = m.playerAttacks >= m.sh.bossComebackAfter;
-  m.clash = { n, durationMs: dur, targets, quakes, surge, comeback };
+  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback };
   ev(m, 'clash', { n });
   return m.clash;
 }
@@ -99,10 +101,14 @@ export function cpuClash(m, targets = m.clash.targets) {
   });
 }
 
+export function orbScore(m, hits, mistakes) {
+  return Math.max(0, hits - mistakes * (m.data.interferenceParams.devour?.penalty ?? 1));
+}
+
 /** 單方結果：分數、命中比例、充能。hits 為各點擊區判定（不含假點擊區）；fakeHits 為誤點假區次數。 */
 export function tally(m, hits, who, fakeHits = 0) {
   const sh = m.sh, n = m.clash.n, ok = hits.filter((h) => h.judge !== 'miss').length;
-  let score = ok - fakeHits * (m.data.interferenceParams.devour?.penalty ?? 1);
+  let score = orbScore(m, ok, fakeHits);
   if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
   score = Math.max(0, score);
   const ratio = n ? ok / n : 0, full = ratio >= sh.charge.fullRatio - 1e-9;
@@ -131,12 +137,12 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   if (m.sh.cpu.adapt) m.pRate = m.pRate * (1 - m.sh.cpu.adapt.weight) + p.ratio * m.sh.cpu.adapt.weight;
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   // A gift for this clash only. Decoys never count as real hits.
-  m.awakened = !!m.divine && p.ok >= 3;
+  m.awakened = !!m.divine && p.score >= 3;
   const { comeback } = m.clash;
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
-  // Three real orbs promise an immediately usable burst, even from an empty gauge.
+  // Three net points promise an immediately usable burst, even from an empty gauge.
   if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
   // A bite primes the tidal wave on Xiangliu's next initiative. No extra turn or free attack.
   if (winner === 'c' && m.k.slug === 'xiangliu' && m.c.energy < m.sh.big.cost && usedEnemyMove(m, 'small') && !usedEnemyMove(m, 'big')) {
@@ -233,7 +239,11 @@ const berserkCheck = (m, s, who) => {
 export function resolveAttack(m, outcome) {
   need(m, 'defend'); const a = m.action;
   const res = { outcome, damage: 0, reflected: 0, blockedByShield: false, energyLost: 0, damageMultiplier: 1 };
-  if (a.kind !== 'wait') {
+  if (a.kind === 'wait' && a.who === 'c') {
+    res.healed = Math.min(m.c.maxHp - m.c.hp, Math.round(m.c.maxHp * m.sh.charge.bossWaitHealRatio));
+    m.c.hp += res.healed;
+    if (res.healed) ev(m, 'heal', { who: 'c', amount: res.healed });
+  } else if (a.kind !== 'wait') {
     const atk = a.who === 'p' ? m.p : m.c, def = a.who === 'p' ? m.c : m.p;
     let dmg = a.damage;
     if (def.shield) { def.shield = false; res.blockedByShield = true; dmg = 0; }

@@ -29,9 +29,9 @@ async function launchKaiju(game, n, opts) {
   if (form === 'mirror') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, finale:{ buildUpSec:40, playerDamageMul:1, bossDamageMul:1 } });
   } else if (form === 'inverse') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5, fakeTargets:6 });
   } else if (form === 'true') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.finale, fakeTargets:2 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.finale, fakeTargets:7 });
   }
   if (opts.canStart && !opts.canStart()) return null;
   game.input?.reset();

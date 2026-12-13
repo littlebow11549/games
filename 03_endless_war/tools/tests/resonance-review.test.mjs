@@ -59,13 +59,13 @@ test('回聲廊只有兩短一長可開門，錯誤輸入可就地重試', () =>
 
 import { createMatch, planClash, resolveClash, chooseAction, cpuDefend } from '../../js/kaiju/rules.js';
 import { cueSeconds } from '../../js/ui/ending.js';
-test('神焰只在真身戰擊破三顆真珠後取得先攻與三倍大招', () => {
+test('神焰只在真身戰取得淨三分後取得先攻與三倍大招', () => {
   const hits = n => Array.from({length:n},()=>({judge:'hit'}));
-  for (const [divine,n,active] of [[false,3,false],[true,2,false],[true,3,true]]) {
+  for (const [divine,n,fakeHits,active] of [[false,3,0,false],[true,2,0,false],[true,3,0,true],[true,3,1,false],[true,4,1,true]]) {
     const m = createMatch({data:readJson('data/combat/kaiju.json'),kaijuIndex:5});
     m.divine = divine;
     planClash(m);
-    const r = resolveClash(m,hits(n),{cHits:hits(9),fakeHits:1});
+    const r = resolveClash(m,hits(n),{cHits:hits(9),fakeHits});
     assert.equal(m.awakened,active);
     assert.equal(r.winner,active?'p':'c');
     if (active) {
@@ -401,4 +401,14 @@ test('末班車求救不沿用世界地圖曲，回到孩子身上時音樂不�
   score('cg02_cut');
   score('keyart_1-1');
   assert.deepEqual(played, ['bgm_s-sacrifice', 'bgm_briefing', 'bgm_z1-explore']);
+});
+
+test('劇情連播由地圖切入時，讀圖前即有各章配樂，正式關卡保留原曲',async()=>{
+  const { openingTrack } = await import('../../js/ui/story.js');
+  const { musicFor, MIRROR_TRACKS } = await import('../../js/core/audio.js');
+  for(const id of readJson('data/combat/progression.json').stageOrder){
+    const music=openingTrack(id);
+    assert.equal(music,id==='1-1'?'bgm_s-sacrifice':id==='6-1'?MIRROR_TRACKS.bell:'bgm_briefing');
+    assert.equal(musicFor({phase:'combat',stageId:id}),id==='6-1'?MIRROR_TRACKS.maze:'bgm_z'+id[0]+'-explore');
+  }
 });

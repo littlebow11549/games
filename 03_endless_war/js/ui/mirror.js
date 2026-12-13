@@ -11,6 +11,7 @@ export function echoStep(step, note) {
 }
 
 export function echoes(game) {
+  game.audio?.preload?.(['sfx_bell_short','sfx_bell_long']);
   return new Promise(resolve => {
     const box = document.createElement('section');
     box.id = 'story'; box.className = 'mirror-bell';
@@ -31,7 +32,7 @@ export function echoes(game) {
     function note(kind) {
       if (closed || step === 3) return;
       step = echoStep(step, kind);
-      game.audio?.play(step === 3 ? 'sfx_ui_confirm' : 'sfx_ui_tap', { pitch: kind === 'short' ? 4 : -5 });
+      game.audio?.play(kind === 'short' ? 'sfx_bell_short' : 'sfx_bell_long');
       box.querySelectorAll('li').forEach((el,i) => el.classList.toggle('lit',i<step));
       state.textContent = t(!step ? 'mirror.fail' : step === 3 ? 'mirror.done' : 'mirror.pattern');
       if (step === 3) setTimeout(() => finish(true), 850);
@@ -120,9 +121,9 @@ async function collapse(game, frames, music, shots) {
       if (actor) layer.append(actor);
       layer.dataset.shot = shot;
       caption.textContent = t('mirror.' + line);
-      if (shot === 'fracture') game.audio?.play('sfx_nestcore_break',{ vol:.65 });
-      if (shot === 'wings') game.audio?.play('sfx_pres_cutin_in');
-      if (shot === 'descent') game.audio?.play('sfx_pres_impact_invert');
+      if (shot === 'fracture') game.audio?.play('sfx_fracture',{ vol:.65 });
+      if (shot === 'wings') game.audio?.play('sfx_wings');
+      if (shot === 'descent') game.audio?.play('sfx_descent');
       if (line === 'silence') unduck = game.audio?.duckMusic?.(.08);
       if (shot === 'light') {
         title.textContent = t('mirror.dawn');
@@ -163,7 +164,7 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   music(MIRROR_TRACKS.bell);
   if (!mazeCleared && !await echoes(game)) return;
   const frames = prepareShots();
-  game.audio?.preload?.(['sfx_nestcore_break','sfx_pres_cutin_in','sfx_pres_impact_invert']);
+  game.audio?.preload?.(['sfx_fracture','sfx_wings','sfx_descent']);
   await story(['cg21']);
   if (left()) return;
   music(MIRROR_TRACKS.first);

@@ -93,7 +93,7 @@ export async function playMoveArt(battle, action, actor) {
   layer.append(frame,skip);
   markMove(layer,actor,action.kind);
   v.el.append(layer);
-  battle.audio?.play('sfx_pres_cutin_in',{ vol:big ? 1 : .72, pitch:big ? 0 : 3 });
+  battle.audio?.play('sfx_wing_pass',{ vol:big ? 1 : .72, pitch:big ? 0 : 3 });
   try {
     await battle.waitInput(big ? 1550 : action.kind === 'wait' ? 1200 : 880, finish => {
       battle.dismissMove = skip.onclick = () => finish(true);

@@ -125,8 +125,8 @@ test('整場自動跑：結束時有勝負、回合數合理、同種子結果�
   assert.equal(run(11), run(11)); assert.match(run(11), /^(win|lose)/);
 });
 
-test('鏡像／假點擊區：狍鴞有 2 個假區，帝江 x 鏡像', () => {
-  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 2);
+test('狍鴞混入紅玉，朱厭震地兩次', () => {
+  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 3);
   const z = mk(); planClash(z); assert.equal(z.clash.quakes.length, 2);
 });
 
@@ -357,4 +357,77 @@ test('前四戰與鏡身保留配樂鋪陳，靜音時依戰鬥時鐘解除限�
     KaijuBattle.prototype.syncFinaleMusic.call(ctx);
     assert.equal(strike(),Math.round(m.sh.big.damage*m.sh.combo.damageMul));
   }
+});
+
+test('紅玉隨章節與 Boss 殘血量增加，青玉同步加量，CPU 只搶青玉', () => {
+  for (let i = 0; i < 6; i++) {
+    let initial;
+    for (const [hp,extra,traps] of [[1,0,i],[.3,3,i*2+2],[.15,6,i*3+4]]) {
+      const m = mk({kaijuIndex:i});
+      m.c.hp = m.c.maxHp * hp;
+      const c = planClash(m);
+      initial ??= c.n;
+      assert.equal(c.n, initial + extra);
+      assert.equal(c.targets.filter(t => t.fake).length, traps);
+      assert.deepEqual(cpuClash(m).map(t=>t.i), c.targets.filter(t=>!t.fake).map(t=>t.i));
+      assert.ok(c.targets.every(t=>t.spawnMs>=0 && t.endMs<=c.durationMs && t.endMs>t.spawnMs));
+    }
+  }
+});
+test('9 對 8 時，誤觸零、一、兩顆紅玉依次得到先攻、平手、敵攻', () => {
+  for (const [fakeHits,expected] of [[0,'p'],[1,null],[2,'c']]) {
+    const m = mk({kaijuIndex:4});
+    planClash(m);
+    const score = n => hits(m,t=>t.i<n?'hit':'miss');
+    assert.equal(resolveClash(m,score(9),{cHits:score(8),fakeHits}).winner,expected);
+  }
+});
+
+test('蓄勢只讓敵方恢復 8% 最大生命，滿血封頂，玩家只集氣', () => {
+  for (const [attacker,hp,gain] of [['p',42,0],['c',42,8],['c',98,2],['c',100,0]]) {
+    const m = mk({kaijuIndex:1});
+    clash(m,attacker==='p'?'hit':'miss',attacker==='c'?'hit':'miss');
+    m[attacker].hp = hp;
+    const start = m[attacker].energy;
+    chooseAction(m,'wait');
+    const result = resolveAttack(m,'none');
+    assert.equal(m[attacker].hp,hp+gain);
+    assert.equal(result.healed??0,gain);
+    assert.equal(m[attacker].energy,start+1);
+    assert.equal(m.log.filter(e=>e.type==='heal').length,Number(gain>0));
+  }
+});
+
+test('決戰接話從鏡身兩輪到倒轉五輪，六人同場，戰況插話不吃掉下一輪',async()=>{
+  const {battleExchange} = await import('../../js/kaiju/stage.js');
+  const {text} = readJson('data/story/review.zh-Hant.json');
+  const m = mk({kaijuIndex:5});
+  for (const [form,n] of [['mirror',2],['inverse',5],['true',10]]) {
+    const seen=new Set(), team=new Set();
+    for (m.round=0;m.round<n;m.round++) {
+      const {key,voices}=battleExchange(m,form,seen);
+      for (const v of voices) {
+        assert.ok(text[key+'.'+v],key+'.'+v);
+        team.add(v);
+      }
+    }
+    if(form!=='mirror')assert.deepEqual(team,new Set(['c','p','shipo','hailan','shenting','baizhi','yueli']));
+    assert.equal(battleExchange(m,form,seen),null);
+  }
+  const seen=new Set();
+  m.round=3;
+  m.c.hp=10;
+  m.p.hp=10;
+  const cue=()=>battleExchange(m,'true',seen).key;
+  assert.equal(cue(),'mirror.critical.0');
+  m.round++;
+  assert.equal(cue(),'mirror.wounded.0');
+  m.round++;
+  m.log.push({type:'heal',round:m.round});
+  assert.equal(cue(),'mirror.heal.0');
+  m.round++;
+  m.playerAttacks=3;
+  assert.equal(cue(),'mirror.counter.0');
+  m.round++;
+  assert.equal(cue(),'mirror.banter.3');
 });

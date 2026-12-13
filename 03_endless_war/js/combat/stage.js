@@ -374,8 +374,7 @@ export class Stage {
     const result = () => {
       if (!preview) g.save.markClear(this.id);
       g.result = 'win';
-      // The quick clear uses only the second phrase, after the opening drum.
-      g.audio?.play('sfx_ui_clear', preview ? { offset: .82546, vol: 1.7 } : undefined);
+      // The result music carries the entire victory cue.
       g.hud.showEnd(true, this.endStats());
     };
     if (this.id === '6-1' && g.review) {

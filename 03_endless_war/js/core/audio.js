@@ -63,7 +63,7 @@ export class GameAudio {
   constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
-    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].map((s) => [s.id, s]));
+    this.sfx = new Map([...this.catalog.sfx.filter(s => !s.archived), ...(this.catalog.cinematicSfx ?? []), ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].map((s) => [s.id, s]));
     // Decode each speaker independently so a missing take cannot shift the next voice into its place.
     for (const s of this.catalog.sfx) {
       for (const [voice, indices] of Object.entries(s.voiceSets ?? {})) {
@@ -222,7 +222,7 @@ export class GameAudio {
   /** 解鎖後預先載入已交付的音效（缺檔不處理）。 */
   preload(ids) { for (const id of ids) { const e = this.sfx.get(id); if (this.ctx && e && this.canSound) this.ensure(e); } }
   /** 首屏（第一次觸控解鎖後）只載入介面音效；戰鬥音效由 preloadStage 在進關時載入。 */
-  preloadBoot() { this.preload(this.catalog.sfx.filter((s) => s.category === '\u4ecb\u9762').map((s) => s.id)); }
+  preloadBoot() { this.preload(this.catalog.sfx.filter((s) => !s.archived && s.category === '\u4ecb\u9762').map((s) => s.id)); }
   preloadStage() {
     this.stageRequested = true;
     const effects = this.catalog.sfx.filter(s => s.category !== '\u4ecb\u9762' && !s.loop);

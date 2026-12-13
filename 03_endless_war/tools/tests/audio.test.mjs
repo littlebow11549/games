@@ -180,7 +180,7 @@ test('playRef：依 catalog refs 找音效；前搖與施放分開', async () =>
 });
 
 test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 refs 有被至少一個呼叫點對應', () => {
-  const sounds = [...catalog.sfx, ...catalog.duelSfx, ...catalog.mazeSfx];
+  const sounds = [...catalog.sfx.filter(s => !s.archived), ...catalog.cinematicSfx, ...catalog.duelSfx, ...catalog.mazeSfx];
   const ids = new Set(sounds.map(s => s.id));
   const used = new Set();
   // Resolve the movie cues through the runtime builder instead of testing its prefix as a file.
@@ -391,7 +391,7 @@ test('開始遊戲首觸等待預載，僅播放一次，靜音與過遲的解�
   }
 });
 
-test('一鍵過關只播後段一次，正常通關完整播放', async () => {
+test('一鍵過關和正式過關只留勝利配樂，無額外鼓聲', async () => {
   const { Stage } = await import('../../js/combat/stage.js');
   const { a, ctx, tick } = mk(catalog);
   a.unlock(); await settle();
@@ -403,11 +403,13 @@ test('一鍵過關只播後段一次，正常通關完整播放', async () => {
   });
   stage.clearForQuickPass();
   stage.clearForQuickPass();
-  assert.deepEqual(starts, [.82546]);
+  assert.deepEqual(starts, []);
+  assert.equal(stage.g.result,'win');
   tick(4);
   stage.done = false;
   stage.complete();
-  assert.deepEqual(starts, [.82546, 0]);
+  assert.deepEqual(starts, []);
+  assert.equal(stage.g.result,'win');
 });
 
 test('巨獸初現只跟首次變身，接朱厭戰曲，重播與後續首領直接入戰曲', async () => {

@@ -28,14 +28,14 @@ export async function firstEncounterIntro(game, bgm, canStart) {
   const { audio } = game;
   let unDuck, warmup;
   try {
-    const separate = await Promise.race([audio?.prepareFilmSound?.(ENCOUNTER_SOUND),
+    await Promise.race([audio?.prepareFilmSound?.(ENCOUNTER_SOUND),
       new Promise(resolve => { warmup = setTimeout(() => resolve(false), 1000); })]);
     if (canStart && !canStart()) return true; // Calling entry rechecks and exits; no stale overlay.
     return await playMoveFilm(video, game.root, {
       label: t('story.skip'), intro:true, requireLandscape:false,
       gate:document.getElementById('rotate'),
-      muted:!!audio?.muted, volume:audio?.settings?.sfxVolume ?? 0.9,
-      bindSound: separate ? audio.bindFilmSound.bind(audio) : undefined,
+      muted:true, volume:audio?.settings?.sfxVolume ?? 0.9,
+      bindSound: audio?.bindFilmSound?.bind(audio),
       onPlaying() { unDuck = audio?.duckMusic?.(0.28); encounterMusic(audio, bgm); },
     });
   } finally {
@@ -71,6 +71,7 @@ export function cityIntro(game, bgm) {
     progress.append(document.createElement('i'));
     return img.decode().then(() => img, () => null);
   });
+  game.audio?.preload?.(['sfx_page_key']);
   root.append(panel);
   panel.focus({preventScroll:true});
   return new Promise(resolve => {
@@ -101,8 +102,9 @@ export function cityIntro(game, bgm) {
       game.input.reset();
       resolve();
     }
-    async function advance() {
+    async function advance(manual = false) {
       if (done || waiting) return;
+      if (manual) game.audio?.play?.('sfx_page_key');
       timer.clear();
       if (++index === times.length) return finish();
       waiting = true;
@@ -132,10 +134,10 @@ export function cityIntro(game, bgm) {
       if (!['Escape', 'Space', 'Enter', 'KeyJ'].includes(code) ||
           (code !== 'Escape' && controls.includes(e.target))) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      if (!e.repeat) (code === 'Escape' ? finish : advance)();
+      if (!e.repeat) code === 'Escape' ? finish() : advance(true);
     }
     window.addEventListener('keydown', onKey, true);
-    panel.addEventListener('click', e => { if (!blocked() && !e.target.closest('button')) void advance(); });
+    panel.addEventListener('click', e => { if (!blocked() && !e.target.closest('button')) void advance(true); });
     skip.addEventListener('click', finish);
     mode.addEventListener('click', () => {
       if (blocked()) return;

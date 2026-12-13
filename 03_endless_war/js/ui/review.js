@@ -1,7 +1,7 @@
 // 主線與評測共用過場。未製作的地城不建立 Stage，評測不寫正式進度。
 import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
-import { playStory, operationScore, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, OPENING_SCENES, SEA_BEATS, PORT_BEATS, CITY_BEATS, CITY_BEFORE } from './story.js';
+import { playStory, openingTrack, operationScore, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, OPENING_SCENES, SEA_BEATS, PORT_BEATS, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
 const chapters = {
@@ -63,6 +63,12 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     root.classList.add('ew-reviewing');
     game.storyOn = true;
     try {
+      // Claim the score in the click handler, before fetching scripts or decoding the first plate.
+      if (!fightOnly) {
+        if (game.audio?.wantMusic === 'bgm_map' || game.menuTrack === 'bgm_map') game.audio?.stopMusicForVideo?.();
+        game.menuTrack = openingTrack(start);
+        game.audio?.music(game.menuTrack);
+      }
       if (start !== '6-1') {
         extended ||= await loadCityScript(fetchJson);
         if (!extended) throw new Error('Chapter script unavailable');

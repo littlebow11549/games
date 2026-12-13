@@ -21,6 +21,10 @@
   },
   "clash": {
    "durationMs": 5000,
+   "orbWaves": [
+    { "hpRatio": 0.15, "extraReal": 6, "trapMultiplier": 3, "extraTraps": 4 },
+    { "hpRatio": 0.30, "extraReal": 3, "trapMultiplier": 2, "extraTraps": 2 }
+   ],
    "targetsMin": 22,
    "targetsMax": 26,
    "sizes": {
@@ -56,6 +60,7 @@
    "partialBonus": 1,
    "winnerBonus": 1,
    "waitBonus": 1,
+   "bossWaitHealRatio": 0.08,
    "fullRatio": 1.0
   },
   "choiceTimeoutMs": 3000,
@@ -137,6 +142,7 @@
   {
    "id": "zhuyan",
    "slug": "zhuyan",
+   "fakeTargets": 0,
    "nameZh": "朱厭",
    "hp": 90,
    "cpuHit": 0.45,
@@ -150,6 +156,7 @@
   {
    "id": "xiangliu",
    "slug": "xiangliu",
+   "fakeTargets": 1,
    "nameZh": "相柳",
    "hp": 100,
    "cpuHit": 0.5,
@@ -163,6 +170,7 @@
   {
    "id": "kui",
    "slug": "kui",
+   "fakeTargets": 2,
    "nameZh": "夔",
    "hp": 110,
    "cpuHit": 0.55,
@@ -176,13 +184,13 @@
   {
    "id": "paoxiao",
    "slug": "paoxiao",
+   "fakeTargets": 3,
    "nameZh": "狍鴞",
    "hp": 120,
    "cpuHit": 0.6,
    "reflectChance": 0.08,
    "interference": "devour",
-   "interferenceNote": "吞噬：混入 2 個假點擊區，點到扣 1 分",
-   "fakeTargets": 2,
+   "interferenceNote": "吞噬：紅色寶玉每顆扣 1 分，殘血時增加",
    "bgm": "bgm_b4-paoxiao",
    "finale": { "halfSec": 44.005, "playerDamageMul": 1, "bossDamageMul": 1 },
    "pace": 1.05
@@ -190,6 +198,7 @@
   {
    "id": "zhulong",
    "slug": "zhulong",
+   "fakeTargets": 4,
    "nameZh": "燭龍",
    "hp": 130,
    "cpuHit": 0.65,
@@ -203,6 +212,7 @@
   {
    "id": "dijiang",
    "slug": "dijiang",
+   "fakeTargets": 5,
    "nameZh": "藏鏡者（帝江）",
    "hp": 150,
    "cpuHit": 0.7,

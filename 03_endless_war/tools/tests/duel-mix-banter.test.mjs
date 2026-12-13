@@ -24,13 +24,28 @@ test('all six opponents get first and second exchange in each supported language
  }
 });
 
-test('orb hit shares the normal maze contact sounds and film sounds have dedicated resources',()=>{
+test('jade clicks, maze hits and film sounds have dedicated resources',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../../data/audio-catalog.json',import.meta.url),'utf8'));
  const hit=catalog.mazeSfx.find(e=>e.id==='sfx_brave_hit');
+ const jade=catalog.cinematicSfx.find(e=>e.id==='sfx_jade');
+ assert.equal(jade.runtimeVariants.length,3);
+ assert.ok(jade.runtimeVariants.every(f=>!hit.runtimeVariants.includes(f)));
  assert.equal(hit.runtimeVariants.length,3);
  for(const file of hit.runtimeVariants) assert(readFileSync(new URL('../../'+file,import.meta.url)).length>1000);
  for(const key of ['sfx_duel_first_encounter','sfx_duel_bifang_big','sfx_duel_bifang_small','sfx_duel_bifang_wait','sfx_duel_zhuyan_big','sfx_duel_zhuyan_small']){
   const e=catalog.duelSfx.find(x=>x.id===key);
   assert(e?.duelOnly);assert(readFileSync(new URL('../../'+e.runtime,import.meta.url)).length>1000);
  }
+});
+
+test('過場一律使用已下載的 Suno 聲軌。結算音樂單獨播放，舊鼓聲不上線',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('../../data/audio-catalog.json',import.meta.url),'utf8'));
+  const audio = new GameAudio({catalog});
+  assert.equal(audio.sfx.has('sfx_ui_clear'),false);
+  const films=catalog.duelSfx.filter(s=>s.id.includes('harbour_') || s.id==='sfx_duel_first_encounter');
+  assert.equal(films.length,8);
+  for (const clip of [...catalog.cinematicSfx,...catalog.storySfx,...films,...catalog.music.filter(s=>s.id==='bgm_win')]) {
+    assert.match(clip.sunoId,/^[0-9a-f-]{36}$/);
+    for(const file of [clip.source,...(clip.runtimeVariants??[clip.runtime])])assert.ok(readFileSync(new URL('../../'+file,import.meta.url)).length>1000,file);
+  }
 });
