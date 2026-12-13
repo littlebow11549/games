@@ -6,11 +6,11 @@
 export const PENDING = '\u7b49\u5f85\u5916\u90e8\u4ea4\u4ed8';
 // catalog 的 hook 欄用「前搖」標記預警階段的音效。
 const WINDUP = /\u524d\u6416/;
-const STAGE_EXPLORE = /^bgm_z[0-9]+-explore$/;
-// #33 follows the maze through the gatekeeper. Only the two duels use #32 / #34.
+// #31 accompanies the bell and story. Only #33 owns the maze playback cursor.
 export const MIRROR_TRACKS = Object.freeze({
-  maze: 'bgm_z6-combat', first: 'bgm_s-reveal', transformed: 'bgm_b6-dijiang',
+  bell: 'bgm_z6-explore', maze: 'bgm_z6-combat', first: 'bgm_s-reveal', transformed: 'bgm_b6-dijiang',
 });
+const isMazeMusic = id => id === MIRROR_TRACKS.maze || (id !== MIRROR_TRACKS.bell && /^bgm_z[0-9]+-explore$/.test(id));
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };
 
 /** 同時播放數限制：同 ID 最多 maxVoices；總數最多 maxTotal。優先度數字越小越重要。 */
@@ -37,10 +37,10 @@ export class VoiceLimiter {
 }
 
 /** 依關卡與狀態決定 BGM ID（純函式）。 */
-export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
+export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
   if (phase !== 'combat') return menuTrack ?? (returned ? 'bgm_base' : 'bgm_title');
   if (result) return result === 'win' ? 'bgm_win' : 'bgm_lose';
-  if (stageId === '6-1') return MIRROR_TRACKS.maze;
+  if (stageId === '6-1') return bellPuzzle ? MIRROR_TRACKS.bell : MIRROR_TRACKS.maze;
   if (briefing) return 'bgm_briefing';
   if (awakening) return 'bgm_s-humanity';
   const z = String(stageId)[0];
@@ -328,9 +328,11 @@ export class GameAudio {
   /** A live stage owns one cursor; retries with a new Stage, menu and results discard it. */
   stageMusic(id, session) {
     if (session !== this.stageMusicSession) {
+      // A prestarted mirror maze can hand its live track to the first stage.
+      const keepIntro = !this.stageMusicSession && id === MIRROR_TRACKS.maze;
       this.stageMusicSession = session;
       this.explorePosition = null;
-      if (session && this.curMusic?.want === id && STAGE_EXPLORE.test(id)) {
+      if (session && !keepIntro && this.curMusic?.want === id && isMazeMusic(id)) {
         // A different stage may use the same region track; its cursor starts fresh.
         for (const d of this.decks ?? []) if (d.busy && d.id === id) this.releaseDeck(d);
         this.curMusic = null;
@@ -342,11 +344,11 @@ export class GameAudio {
       for (const d of this.decks ?? []) if (d.busy && d.id === previous) this.releaseDeck(d);
       this.curMusic = null;
     }
-    this.music(id, { resumeExplore: !!session && STAGE_EXPLORE.test(id) });
+    this.music(id, { resumeExplore: !!session && isMazeMusic(id) });
   }
   rememberExplorePosition() {
     const cur = this.curMusic;
-    if (!this.stageMusicSession || !this.resumeExplore || !cur?.deck.busy || !STAGE_EXPLORE.test(cur.id)) return false;
+    if (!this.stageMusicSession || !this.resumeExplore || !cur?.deck.busy || !isMazeMusic(cur.id)) return false;
     const seconds = cur.deck.seek?.position ?? cur.deck.el.currentTime;
     if (!Number.isFinite(seconds) || seconds < 0) return false;
     this.explorePosition = { id: cur.want, seconds };

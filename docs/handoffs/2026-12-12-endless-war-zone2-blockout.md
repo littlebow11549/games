@@ -167,3 +167,14 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/video/kaiju/xiangliu-small.mp4`  19449218 B SHA256 a6d5abbf81913bbfcc0cca9aac2d3d2e458e3b2dbf64d57e36f4705782f27e14
 - `assets/runtime/audio/sfx/xiangliu-big.m4a`  100001 B SHA256 67e05ecd6e1e0802fbc356bc631904b442e19906aaced7aa472f3db742ca485d
 - `assets/runtime/audio/sfx/xiangliu-small.m4a`  100061 B SHA256 ea896de9e6ff97fb326bc005e2c09c17b6dca3e26157ca6dba05aaefaaf4ef31
+
+## 20261213h2
+
+- 修正 g3 將迷宮配樂套到選關與劇情的範圍問題。js/main.js、js/ui/mirror.js、js/core/{game,audio}.js、js/combat/stage.js 及 data/audio-catalog.json 依畫面分流。既有 #31 青銅之鐘（bgm_z6-explore.mp3）於選關、cg20、敲鐘和 cg21 播放。#33 鏡淵裂戰（bgm_z6-combat.mp3）在實際迷宮與守門戰播放，敲鐘後回原秒數。帝江初戰 #32 實惟帝江也，cg23 變身起接 #34 逆神之意。未更動音樂檔及其他迷宮的遇敵規則。
+- tools/tests/audio.test.mjs 補充第 21.5 秒開始解謎後續播的測試，290 項通過。行動版 Chromium 由港區切到鏡淵連播，觸發敲鐘並按 F/F/J，經守門、揭曉、鏡身、強制演出、真身，記錄實際播放中的音軌為 31→33→31→33→31→32→34。測試用開發模式跳房及略過首戰，尚未用實體 iPhone 驗證。
+- 前版 h1 加速實戰補測六場及鏡身、真結局均通過，24 秒錄屏的蓄勢到過場及相柳兩支影片期間未偵測到黑屏。h2 隨本次提交送 Pages，正式環境需核對版本及以上音軌。
+
+- `assets/runtime/audio/music/bgm_z6-explore.mp3` SHA256 b808e5a95579018bc37b8eac32843d5a368abdf7b213608f4170b0ad2d090cf2
+- `assets/runtime/audio/music/bgm_z6-combat.mp3` SHA256 007672f0c7a8703c4a1acc05ec493cd09e9174baed3b7dcb4b12e25bd9e4ed82
+- `assets/runtime/audio/music/bgm_s-reveal.mp3` SHA256 9756bd36382aa6523e82d394f74e1d2b609b9a1005a84096f41b6fe473672327
+- `assets/runtime/audio/music/bgm_b6-dijiang.mp3` SHA256 65a2c4f60ffcb36f4fab3a5528d6e6611062dcdc3ff805f74c59cbd007a9ec59

@@ -152,7 +152,7 @@ async function boot() {
   // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
   const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
   const menuBgm = (id) => {
-    if (id === '6-1') return MIRROR_TRACKS.maze;
+    if (id === '6-1') return MIRROR_TRACKS.bell;
     const [z, n] = id.split('-');
     return n === '1' ? (z === '1' ? 'bgm_title' : `bgm_z${z}-explore`) : `bgm_${BOSS_BGM[z]}`;
   };

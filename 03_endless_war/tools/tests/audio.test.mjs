@@ -508,3 +508,16 @@ test('需要讀取 metadata 的串流也復播到正確位置，結算後不沿�
   a.curMusic.deck.el.loadMeta();
   assert.equal(a.curMusic.deck.el.currentTime, 0);
 });
+
+test('鏡淵敲鐘回到青銅之鐘，解謎後鏡淵裂戰從原秒數續播', () => {
+  const { a } = mk(catalog); a.unlock();
+  const stage = { phase: 'combat', stageId: '6-1' };
+  a.stageMusic(musicFor(stage), stage);
+  a.curMusic.deck.el.currentTime = 21.5;
+  a.stageMusic(musicFor({ ...stage, bellPuzzle: true }), stage);
+  assert.equal(a.curMusic.id, 'bgm_z6-explore');
+  a.curMusic.deck.el.currentTime = 3.25;
+  a.stageMusic(musicFor(stage), stage);
+  assert.equal(a.curMusic.id, 'bgm_z6-combat');
+  assert.equal(a.curMusic.deck.el.currentTime, 21.5);
+});

@@ -96,7 +96,7 @@ async function collapse(game, frames) {
 export async function runMirror(game, story, left, battle, mazeCleared = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
   // The direct fight shortcut still includes the story setup and bell puzzle.
-  music(MIRROR_TRACKS.maze);
+  music(MIRROR_TRACKS.bell);
   if (!mazeCleared) {
     await story(['cg20']);
     if (left() || !await echoes(game)) return;

@@ -2638,7 +2638,7 @@
   {
    "id": "bgm_z6-explore",
    "ar": "AR-045",
-   "use": "隱藏章 鏡淵（青銅之鐘、深藍虛空）",
+   "use": "青銅之鐘｜鏡淵選關、開場、敲鐘解謎及司鏡揭曉",
    "length": "mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable（改用原曲，不生成）",
    "loop": {
     "mode": "xfade",
@@ -2661,7 +2661,7 @@
   {
    "id": "bgm_z6-combat",
    "ar": "AR-045",
-   "use": "鏡淵裂戰｜鏡淵迷宮全程、守門與揭曉",
+   "use": "鏡淵裂戰｜鏡淵迷宮探索、遇敵與守門，敲鐘後續播",
    "length": "divine mirror battle, ritual bianzhong patterns, dark orchestral, glitchy reversed synths, war taiko, sacred terror, 152 BPM, F# minor, loopable",
    "loop": {
     "mode": "xfade",

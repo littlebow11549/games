@@ -312,6 +312,7 @@ export class Stage {
     try {
       const { echoes } = await import('../ui/mirror.js');
       if (g.stage !== this) return;
+      this.bellPuzzle = true;
       const solved = await echoes(g);
       if (g.stage !== this) return;
       if (solved) this.grant('bell');
@@ -320,6 +321,7 @@ export class Stage {
       console.error(err);
       if (g.stage === this) g.review.toMap();
     } finally {
+      this.bellPuzzle = false;
       g.storyOn = g.paused = false;
       g.input.reset();
     }

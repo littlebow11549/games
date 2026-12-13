@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[恢復鏡淵青銅之鐘 h2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h2)。
+
 《無盡之戰》[相柳雙招與蓄勢黑屏修正 h1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h1)。
 
 《無盡之戰》[四區橋面與場外景物 h0](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h0)。
