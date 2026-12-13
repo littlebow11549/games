@@ -46,18 +46,36 @@ body:has(#overlay:not([hidden])) .ew-quick-bar, body:has(#cutin.on) .ew-quick-ba
 body:has(#menu:not([hidden])) .ew-quick-clear, body:has(#title:not([hidden])) .ew-quick-clear,
 body:has(#worldmap:not([hidden])) .ew-quick-clear { display: none; }
 
-/* 評測地圖保留右側的已開放區域數，預覽時只留當前演出。 */
-.wm-foot:has(.ew-play-story) { align-items: center; padding-top: 8px; }
-.wm-foot:has(.ew-play-story) span { display: none; }
-.wm-foot .ew-play-story { pointer-events: auto; background: #f2c14e; color: #172129; border-color: #ffdb8c; }
-.wm-foot .ew-play-story::before { display: none; }
+/* 評測選單和地圖共用畫幅。連播由面板選關後啟動。 */
+body:has(.ew-quick-bar) .wm-foot {
+  align-items: center; justify-content: flex-end;
+  padding: 8px 16px calc(var(--safe-b) + 12px);
+}
+body:has(.ew-quick-bar) .wm-foot .wm-count { line-height: 44px; }
+body:has(.ew-quick-bar) .wm-foot span { display: none; }
+body:has(#worldmap:not([hidden])) .ew-quick-bar {
+  left: calc((100% - var(--wm-width, 100vw)) / 2 + 12px);
+  bottom: calc(var(--safe-b) + 12px); transform: none;
+}
+body:has(#worldmap:not([hidden])) .ew-quick-panel { left: 0; transform: none; }
+/* Keep a 44px touch target around the 30px face. */
+body:has(#worldmap:not([hidden])) .ew-quick-pass > summary {
+  position: relative; isolation: isolate; padding-inline: 9px;
+  background: none; border: 0; clip-path: none; font-size: 11px;
+}
+body:has(#worldmap:not([hidden])) .ew-quick-pass > summary::before {
+  width: 5px; height: 5px; margin-inline-end: 5px;
+}
+body:has(#worldmap:not([hidden])) .ew-quick-pass > summary::after {
+  content: ''; position: absolute; inset: 7px 0; z-index: -1;
+  background: #101f2cf2; border: 1px solid #ba995b; clip-path: var(--cut);
+}
 body:has(#menu:not([hidden]), #title:not([hidden])) .ew-quick-bar { display: none; }
 .ew-reviewing .ew-quick-bar, body:has(#kj) .ew-quick-bar { visibility: hidden; }
 body:has(.ew-quick-bar) #cutin { z-index: 36; }
 .ew-reviewing :is(#worldmap, #menu, #hud, #hud button, #hud #joy-zone) { pointer-events: none; }
 .ew-quick-panel { max-height: min(410px, 72dvh); }
 @media (max-width: 375px) {
-  body:has(#worldmap:not([hidden])) .ew-quick-trigger { padding-inline: 7px; font-size: 12px; }
   .wm-foot b { font-size: 12px; }
 }
 #story .st-map, #kj .kj-skip {

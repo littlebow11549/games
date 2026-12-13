@@ -71,7 +71,7 @@ export class GameAudio {
   constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
-    this.sfx = new Map([...this.catalog.sfx.filter(s => !s.archived), ...(this.catalog.cinematicSfx ?? []), ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].map((s) => [s.id, s]));
+    this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.cinematicSfx ?? []), ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].filter(s => !s.archived).map((s) => [s.id, s]));
     // Decode each speaker independently so a missing take cannot shift the next voice into its place.
     for (const s of this.catalog.sfx) {
       for (const [voice, indices] of Object.entries(s.voiceSets ?? {})) {

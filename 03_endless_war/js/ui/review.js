@@ -204,10 +204,5 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
   }
   const route = { run, toMap, finishMaze: () => run('6-1', true, false, true) };
   if (campaign) return route;
-  const play = document.createElement('button');
-  play.type = 'button'; play.className = 'ew-play-story ew-quick-trigger';
-  play.textContent = t('quick.story');
-  play.addEventListener('click', () => run(order[0]));
-  root.querySelector('.wm-foot').prepend(play);
   return { ...route, showcase };
 }

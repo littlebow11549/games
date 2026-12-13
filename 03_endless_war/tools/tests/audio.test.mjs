@@ -180,7 +180,7 @@ test('playRef：依 catalog refs 找音效；前搖與施放分開', async () =>
 });
 
 test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 refs 有被至少一個呼叫點對應', () => {
-  const sounds = [...catalog.sfx.filter(s => !s.archived), ...catalog.cinematicSfx, ...catalog.duelSfx, ...catalog.mazeSfx];
+  const sounds = [...catalog.sfx, ...catalog.cinematicSfx, ...catalog.duelSfx, ...catalog.mazeSfx].filter(s => !s.archived);
   const ids = new Set(sounds.map(s => s.id));
   const used = new Set();
   // Resolve the movie cues through the runtime builder instead of testing its prefix as a file.

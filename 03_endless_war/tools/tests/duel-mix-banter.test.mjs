@@ -24,10 +24,16 @@ test('all six opponents get first and second exchange in each supported language
  }
 });
 
-test('jade clicks, maze hits and film sounds have dedicated resources',()=>{
+test('Orb taps use the short hit sound while jade is archived and film sounds stay dedicated',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../../data/audio-catalog.json',import.meta.url),'utf8'));
  const hit=catalog.mazeSfx.find(e=>e.id==='sfx_brave_hit');
  const jade=catalog.cinematicSfx.find(e=>e.id==='sfx_jade');
+ const audio=new GameAudio({catalog});
+ assert.equal(jade.archived,true);
+ assert.equal(audio.sfx.has('sfx_jade'),false);
+ const strike=audio.sfx.get('sfx_foe_hit');
+ assert.ok(strike.runtimeVariants.length>0);
+ for(const file of strike.runtimeVariants) assert.ok(readFileSync(new URL('../../'+file,import.meta.url)).length>1000);
  assert.equal(jade.runtimeVariants.length,3);
  assert.ok(jade.runtimeVariants.every(f=>!hit.runtimeVariants.includes(f)));
  assert.equal(hit.runtimeVariants.length,3);

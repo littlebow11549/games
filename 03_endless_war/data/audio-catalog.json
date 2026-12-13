@@ -3069,6 +3069,7 @@
  "cinematicSfx": [
   {
    "id": "sfx_jade",
+   "archived": true,
    "status": "已交付",
    "maxVoices": 3,
    "priority": 2,

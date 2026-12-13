@@ -94,7 +94,7 @@ export class KaijuBattle {
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
-    this.audio?.preload?.(['sfx_jade', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewindRounds ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_foe_hit', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewindRounds ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -600,7 +600,7 @@ export class KaijuBattle {
     this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_jade');
+      this.audio?.play('sfx_foe_hit', { vol: .55 });
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */

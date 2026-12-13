@@ -607,7 +607,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .wm-hint.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .wm-node.open .wm-pin::before, .wm-node.nope { animation: none; } .wm-hint { transition: none; } }
 @media (min-aspect-ratio: 3/4) {
-  #worldmap { left: 50%; right: auto; width: min(100vw, max(390px, 56.25vh)); transform: translateX(-50%); box-shadow: 0 0 0 100vmax #06090d; }
+  :root { --wm-width: min(100vw, max(390px, 56.25vh)); }
+  #worldmap { left: 50%; right: auto; width: var(--wm-width); transform: translateX(-50%); box-shadow: 0 0 0 100vmax #06090d; }
 }
 
 
@@ -1133,10 +1134,10 @@ body:has(#kj) #cutin.on { z-index:9010; }
   .combat-arc .interact { right:178px; bottom:135px; }
 }
 @media (orientation:portrait) {
-  body:has(#hud:not([hidden]) .combat-arc) .ew-quick-bar {
+  body:has(#worldmap[hidden]):has(#hud:not([hidden]) .combat-arc) .ew-quick-bar {
     left:10px; transform:none; bottom:calc(10px + var(--safe-b));
   }
-  body:has(#hud:not([hidden]) .combat-arc) .ew-quick-panel { left:0; transform:none; }
+  body:has(#worldmap[hidden]):has(#hud:not([hidden]) .combat-arc) .ew-quick-panel { left:0; transform:none; }
 }
 /* Short landscapes leave a lane below the minimap for the primary actions. */
 @media (orientation:landscape) and (max-height:510px) {
@@ -1171,7 +1172,7 @@ body:has(#kj) #cutin.on { z-index:9010; }
   #bossbar .bb-head span {font-size:10px;}
 }
 @media (orientation:landscape) {
-  body:has(#bossbar:not([hidden])) .ew-quick-bar:not(:has([open])) { left:31%; }
+  body:has(#worldmap[hidden]):has(#bossbar:not([hidden])) .ew-quick-bar:not(:has([open])) { left:31%; }
 }
 
 /* Keep the action readable behind a dialogue portrait. */

@@ -759,3 +759,12 @@ b61da18e54a4b1c6d876ae95e663d39c3fe615c1f5aad03cec9033e57f488c42  assets/source/
 - [AR-057 母稿及交付表](../art-requests/2026-12-13_endless-war_mirror-crossing.md)。18 張新繪，19 張主線原尺寸交付。5-2 取消放大，6-1 採無人鐘樓。移除首次變身影片額外 first.mp3 及壓低配樂，保留巨獸初現及朱厭。音檔原件仍保留。
 - 鏡淵第一戰後補帝江破鏡、衛焰護住沈霆的普通畢方變身。第二戰及神炎覺醒時機不變。評測參數 quickpass=1 搭配 show=shards、crossing、ending 分別進鏡淵開頭、雙變身、真片尾。
 - 本地 329 項測試通過。Chromium 手機及 H5 桌面各檢查 713 句、213 種圖，無漏圖及左右黑邊。WebKit 375 及 Chromium 320 和桌機測試天光橫排。另驗證片尾六幕、首戰影片靜音。桌機評測跳過戰鬥檢查轉場。尚待實體機與玩家驗收。提交後以 Pages 版本號及交付檔比對確認發布。
+
+<a id="20261213j8"></a>
+## 20261213j8
+
+- 世界地圖左下保留單一「評測模式」。移除 js/ui/review.js 的第二個連播入口，原面板的選關及連播保留。css/game.css 限制戰鬥定位的生效時機，css/quick-pass.css 讓中文版按鈕外觀約 74 × 30，觸控高度維持 44 CSS px，i18n/zh-Hant.json 同步名稱。一般模式不變。
+- js/kaiju/stage.js 預載及命中時改用現有四個 sfx_foe_hit 音檔，音量係數 0.55。保留 80 ms 間隔及假玉、逾時、重複點擊靜音。data/audio-catalog.json、js/core/audio.js 將原 sfx_jade 標為封存，原檔保留。無新增素材。js/version.js 更新快取鍵。
+- 本地 329 項通過。巡檢涵蓋標題到巨靈戰，Chromium、WebKit 手機 320、375、390、393、430 寬及桌機 Chromium H5 兩種寬度檢查三語按鈕與命中範圍。模擬展開連播及回地圖再開啟，測試第一戰真玉命中後 Web Audio 回報播放成功。未在實體手機試聽。
+- 未修改蓄勢影片、立繪、模型或決戰演出。畢方原片 bifang-wait.mp4 1280 × 720，Git 物件 0fba779ed752040f5c5e3644455fdc2259d98160。相柳戰六片素材核對線上 j7 相符。舊版 play() 載入失敗或逾時會進入模型備援，沒有當事裝置紀錄，觸發原因未確認。未更動該流程。
+- 本紀錄隨 j8 提交，發布以 GitHub Pages 實際版本及檔案核對為準。
