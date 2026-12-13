@@ -722,3 +722,16 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - 第四版設定集另交付私人下載。225 頁，243 書籤，406 內鏈，新增 181–225。手機版修正第 28、29 頁壓縮後字型，核對主冊與四分冊每頁抽字、目錄、跳轉。原畫質 SHA256 92430fde63b8e7db9e1d49b3692cf554cbcab6216231cb1ecd3c12cb9b727ee5。
 - 完整資產環境 node --test tools/tests/*.test.mjs 324 項通過。Chromium 橫式跑完逆神五回合，第四回合帝江出招。WebKit 及 Chromium 觸控淨分扣回，Chromium 直式逐關按連播確認第一幕無地圖曲，開始鍵及過場點擊觸發驗證。未驗證實機 iPhone。GitHub Pages 已核對 j3 共 44 個發佈檔案與本機位元組相同。
 - 設定冊原聲修訂依 [Suno 正式專輯](https://suno.com/album/7a6a98fc-5ab1-48bf-a952-5a6937dca556) 更新第 112–117 頁的 35 張封面、曲序和歌名。第 109–117、223–225 頁各提供專輯連結。第 206 頁改為「橋上的兩盞燈」，第 224–225 頁標出遊戲追加曲 33.5、34.5 及戰神頌 B 版。未換封面的錄音不列入採用，移除 36 的介紹。此為設定冊編修，未改遊戲片尾播放內容或 Suno 專輯與歌單。
+
+<a id="ost-hymn-cover"></a>
+## 神炎破曉雙封面與設定冊修訂
+
+- 本次僅更新原畫、設定冊與 Suno 兩首錄音的封面。遊戲仍為 20261213j3，未改動音樂、劇情或執行程式。遊戲曲號 34.5。Suno 上以錄音 ID 辨識，沒有改名或調整專輯。
+- 第 224 頁使用 [神炎破曉](https://suno.com/song/162fbb32-f308-41f4-8440-42079b6acff4) 的赤金展翼圖。第 225 頁使用 [戰神頌 B](https://suno.com/song/6a88786e-3379-4c00-94b6-d153684ef03f) 的衛焰與畢方合鳴圖。白羽初曉為概念稿，收於第 226 頁。舊共用封面歸檔至 assets/_alternate/endless_war_cover34b_bifang_v1.png。
+- 原畫由 OpenAI ImageGen 依本作封面及角色設定製作，每張 1254 × 1254。保留原始 Suno MP3，另交付重嵌封面的副本，逐首比較 MPEG 音訊 SHA-256 一致。
+- 主冊 226 頁、244 個書籤、408 個內部連結、13 個正式專輯連結。主冊 SHA256 9c2fb176dce32bffe00f70a43a0e60efb0ca00ac14ad61190888aded528322c8。音樂分冊 14 頁，35 個單曲連結。過場圖索引 41 頁，對應 assets/runtime/cg 的 162 個檔案，逐一核對 Git blob。其他目錄未納入這份索引。手機版已檢查每頁抽字與連結，未驗證 iPhone 實機。
+
+封面檔案 SHA-256
+b61da18e54a4b1c6d876ae95e663d39c3fe615c1f5aad03cec9033e57f488c42  assets/source/pic/reference/endless_war_cover34b_bifang.png
+491883e76388f79de3782c798f57441dedbc925ef05b6997734847832b748727  assets/source/pic/reference/endless_war_cover34b_bifang_concept.png
+42eb822244d5f4ab173551aeeaace54339064188da3e2baed2777bf6e9b70d53  assets/source/pic/reference/endless_war_cover34c_bifang_hymn.png
