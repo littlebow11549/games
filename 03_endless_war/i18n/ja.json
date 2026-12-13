@@ -6,6 +6,7 @@
  "set.storyAuto": "ストーリーの自動送り",
  "story.mode.auto": "自動",
  "story.mode.manual": "手動",
+ "story.speed": "自動送り速度 {speed} 倍、タップで変更",
  "story.mode.play": "ストーリーを再生",
  "story.mode.pause": "自動再生を一時停止",
  "story.mode.toManual": "手動送りに切り替え",

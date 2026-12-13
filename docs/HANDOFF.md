@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[白崇合一七鏡、過場倍速與隱藏章配樂 j2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j2)。
+
 《無盡之戰》[鬥氣反攻、影廊獸核與白崇合一 j1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j1)。
 
 《無盡之戰》[巨靈戰五人支援近景與破框構圖 j0](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j0)。

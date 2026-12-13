@@ -1,4 +1,5 @@
 // AR-049: the six city storyboard cells are separate, losslessly extracted stills.
+import { storyTimer } from '../ui/story-speed.js';
 import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { playMoveFilm, disposeMoveFilm } from './move-film.js';
@@ -73,23 +74,25 @@ export function cityIntro(game, bgm) {
   root.append(panel);
   panel.focus({preventScroll:true});
   return new Promise(resolve => {
-    let index = -1, done = false, waiting = false, timer, decodeDeadline;
+    let index = -1, done = false, waiting = false, decodeDeadline;
     let auto = game.save?.settings.storyAuto === true;
     const gate = document.getElementById('rotate');
     const blocked = () => document.hidden || gate?.classList.contains('on');
+    const timer = storyTimer(mode, game.save, blocked, advance);
+    const controls = [timer.button, mode, skip];
     const gateObserver = gate && new MutationObserver(queueAuto);
     function paintMode() {
       mode.dataset.playing = String(auto);
       mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
     }
     function queueAuto() {
-      clearTimeout(timer);
+      timer.clear();
       if (!auto || done || waiting || index < 0 || blocked()) return;
-      timer = setTimeout(() => { if (!blocked()) void advance(); }, times[index]);
+      timer.start(times[index]);
     }
     function finish() {
       if (done) return;
-      done = true; clearTimeout(timer); clearTimeout(decodeDeadline);
+      done = true; timer.clear(); clearTimeout(decodeDeadline);
       gateObserver?.disconnect();
       document.removeEventListener('visibilitychange', queueAuto);
       window.removeEventListener('keydown', onKey, true);
@@ -100,7 +103,7 @@ export function cityIntro(game, bgm) {
     }
     async function advance() {
       if (done || waiting) return;
-      clearTimeout(timer);
+      timer.clear();
       if (++index === times.length) return finish();
       waiting = true;
       decodeDeadline = setTimeout(finish, 4500);
@@ -121,11 +124,13 @@ export function cityIntro(game, bgm) {
       if (blocked()) return;
       if (code === 'Tab') {
         e.preventDefault(); e.stopImmediatePropagation();
-        (document.activeElement === skip || (document.activeElement !== mode && !e.shiftKey) ? mode : skip).focus();
+        const i = controls.indexOf(document.activeElement);
+        const step = e.shiftKey ? -1 : 1;
+        controls[(i < 0 ? (e.shiftKey ? controls.length-1 : 0) : (i + step + controls.length) % controls.length)].focus();
         return;
       }
       if (!['Escape', 'Space', 'Enter', 'KeyJ'].includes(code) ||
-          (code !== 'Escape' && [skip, mode].includes(e.target))) return;
+          (code !== 'Escape' && controls.includes(e.target))) return;
       e.preventDefault(); e.stopImmediatePropagation();
       if (!e.repeat) (code === 'Escape' ? finish : advance)();
     }

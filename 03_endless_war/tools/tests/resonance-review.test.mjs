@@ -281,7 +281,7 @@ test('十關出發理由、迷宮遭遇、六人歸一與鏡淵呼應都有演�
   for (const {name} of readJson('assets/records/story-inserts-h9.json')) assert.ok(seen.has(name),name);
 });
 
-test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回所在區域', async () => {
+test('前十關簡報播放作戰前夜，隱藏章保留青銅之鐘至進入迷宮', async () => {
   const json = async path => readJson(path);
   await loadStory(json);
   await loadCityScript(json);
@@ -305,9 +305,9 @@ test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回�
       for (const img of shots) {
         if (img === meetings[0]) assert.deepEqual(changes,opening);
         score(img);
-        if (img === meetings[0]) assert.deepEqual(changes,[...opening,'bgm_briefing']);
+        if (img === meetings[0] && stageId !== '6-1') assert.deepEqual(changes,[...opening,'bgm_briefing']);
       }
-      assert.deepEqual(changes,[...opening,'bgm_briefing',...(replay ? [maze] : [])],stageId);
+      assert.deepEqual(changes,stageId === '6-1' ? opening : [...opening,'bgm_briefing',...(replay ? [maze] : [])],stageId);
     }
   }
   assert.equal(paintings.size,11);

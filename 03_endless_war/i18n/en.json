@@ -6,6 +6,7 @@
  "set.storyAuto": "Auto-advance story",
  "story.mode.auto": "Auto",
  "story.mode.manual": "Manual",
+ "story.speed": "Auto-play speed {speed}×. Tap to change",
  "story.mode.play": "Play story",
  "story.mode.pause": "Pause auto-play",
  "story.mode.toManual": "Switch to manual advance",

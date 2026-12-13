@@ -2,6 +2,7 @@
 // 開機載入 1–19 幕及擴充對話，鏡淵在隱藏章入口載入。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { musicFor, MIRROR_TRACKS } from '../core/audio.js';
+import { storyTimer } from './story-speed.js';
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
@@ -43,13 +44,16 @@ export function operationScore(game, id, replay = false) {
     game.menuTrack = id === '1-1' ? 'bgm_s-sacrifice' : MIRROR_TRACKS.bell;
     game.audio?.music(game.menuTrack);
   }
+  // The bell continues across the hidden briefing. Only a real maze entry
+  // starts its exploration track, never a dialogue or fight-only shortcut.
+  if (id === '6-1') return () => {};
   let briefing = false;
   return image => {
     let track;
     if (image.endsWith('_brief')) {
       briefing = true;
       track = 'bgm_briefing';
-    } else if (replay && briefing && image !== 'cg10_cup' && image !== 'mirror_knot' && (id !== '1-1' || image === 'keyart_1-1')) {
+    } else if (replay && briefing && image !== 'cg10_cup' && (id !== '1-1' || image === 'keyart_1-1')) {
       briefing = false;
       track = musicFor({ phase:'combat', stageId:id });
     }
@@ -134,6 +138,7 @@ const FULL_SHOTS = new Set([
   'cg09_edge','cg09_escape','cg10_snap','cg10_pull','cg10_target','cg13_slope',
   'cg13_rubble','cg13_apprentice','cg13_catch','cg13_message','cg13_lens','cg14_pipes',
   'cg14_valve','cg14_song','cg14_memory','cg14_tags','cg14_rage','cg14_swallow',
+  'cg15_plea','cg15_seven','cg15_touch','cg15_heartbeat','cg15_stair','cg15_resolve',
   'cg14_change','cg14_roar','cg15_foxes','cg15_pulse','cg15_eye','cg15_dark','cg15_fusion',
   'cg16_fall','cg16_radio','cg17_remember','cg17_current','cg17_share','mirror_bowls',
   'mirror_station','mirror_inverted','mirror_sea','mirror_train','mirror_pit','mirror_noodles',
@@ -255,7 +260,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       return sceneCache.get(id);
     };
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null, loading = false;
-    let waitTimer, portraitTimer, cancelSceneWait, autoTimer;
+    let waitTimer, portraitTimer, cancelSceneWait;
     let auto = save?.settings.storyAuto === true;
     const gate = document.getElementById('rotate');
     const blocked = () => document.hidden || (compact ? innerWidth < innerHeight : gate?.classList.contains('on'));
@@ -296,14 +301,15 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       mode.dataset.playing = String(auto);
       mode.setAttribute('aria-label', t(auto ? 'story.mode.pause' : 'story.mode.play'));
     };
+    const autoTimer = storyTimer(mode, save, blocked, () => next());
     const queueAuto = () => {
-      clearTimeout(autoTimer);
+      autoTimer.clear();
       if (done || !auto || loading || blocked()) return;
       const chars = Array.from(p.textContent.trim()).length;
       // Long lines remain visible proportionally longer; pause/resume gives a fresh reading window.
       const cjk = /^(zh|ja)(-|$)/i.test(document.documentElement.lang);
       const delay = Math.max(2300, 1050 + chars * (cjk ? 115 : 52));
-      autoTimer = setTimeout(() => { if (!blocked()) next(); }, delay);
+      autoTimer.start(delay);
     };
     const gateObserver = gate && new MutationObserver(queueAuto);
     const paintLine = (l) => {
@@ -365,7 +371,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; stopCue(); clearTimeout(autoTimer); gateObserver?.disconnect();
+      done = true; stopCue(); autoTimer.clear(); gateObserver?.disconnect();
       document.removeEventListener('visibilitychange', queueAuto);
       if (compact) removeEventListener('resize', queueAuto);
       signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
@@ -383,7 +389,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
     }
     const next = () => {
       if (loading || blocked()) return;
-      clearTimeout(autoTimer);
+      autoTimer.clear();
       stopCue();
       if (++i >= total) finish(false);
       else void show();
@@ -394,7 +400,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       if (code === 'Tab') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        const buttons = [back, mode, skip].filter(Boolean);
+        const buttons = [back, autoTimer.button, mode, skip].filter(Boolean);
         const index = buttons.indexOf(document.activeElement);
         const nextIndex = index < 0 ? (e.shiftKey ? buttons.length - 1 : 0)
           : (index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
@@ -403,7 +409,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
         e.preventDefault();
         e.stopImmediatePropagation();
         finish(true);
-      } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && ![skip, back, mode].includes(e.target)) {
+      } else if (['Space', 'KeyJ', 'Enter', 'NumpadEnter'].includes(code) && ![skip, back, mode, autoTimer.button].includes(e.target)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (!e.repeat) next();

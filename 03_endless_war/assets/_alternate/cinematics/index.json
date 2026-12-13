@@ -285,5 +285,12 @@
     "archive": "assets/_alternate/cinematics/j1/cg15_dark.webp",
     "bytes": 195590,
     "sha256": "bc194bcd8ae0e8088bf369bc75b76d1e3ae5afb288f8a4c41ec0c35eaee80385"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "source": "3c14ba02",
+    "archive": "assets/_alternate/cinematics/j2/city-review.zh-Hant.json",
+    "bytes": 67616,
+    "sha256": "49d4a5e97b7393b5144d37666ce9270aa70d94637c109662d87bb3d0a60e8d69"
   }
 ]

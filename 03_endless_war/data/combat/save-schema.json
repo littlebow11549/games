@@ -47,6 +47,11 @@
     "type": "bool",
     "default": false
    },
+   "storySpeed": {
+    "type": "enum",
+    "default": 1,
+    "values": [1, 1.5, 2]
+   },
    "storyAuto": {
     "type": "bool",
     "default": false

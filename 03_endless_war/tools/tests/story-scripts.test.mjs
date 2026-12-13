@@ -174,6 +174,7 @@ test('影廊的沈霆仍是獸核，白崇按下核心後才進入燭龍合一�
   assert.match(chase[1], /月璃懷裡的紫晶/);
   const lines = city.origin[1];
   const fusion = lines.findIndex(line=>line[3]==='cg15_fusion');
+  assert.equal(new Set(lines.slice(-7).map(line=>line[3])).size, 7);
   assert.match(lines[fusion-1][1], /按上核心/);
   assert.equal(lines[fusion][0],'narration');
   assert.equal(storyCues['story.city.origin.'+fusion].sound,'story_roar');

@@ -26,6 +26,7 @@
  "set.storyAuto": "過場自動播放",
  "story.mode.auto": "自動",
  "story.mode.manual": "手動",
+ "story.speed": "自動播放速度 {speed} 倍，點按切換",
  "story.mode.play": "播放劇情",
  "story.mode.pause": "暫停自動播放",
  "story.mode.toManual": "切換成手動播放",

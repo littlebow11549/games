@@ -46,7 +46,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
   background:linear-gradient(90deg,transparent 8%,currentColor 8% 38%,transparent 38% 62%,currentColor 62% 92%,transparent 92%);
 }
 
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) {
   box-sizing:border-box; width:var(--tool-width,44px); height:44px; min-width:44px; min-height:44px;
   display:inline-grid; place-items:center; flex:none; isolation:isolate;
@@ -54,7 +54,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
   font:650 11px/1 system-ui,sans-serif; letter-spacing:0; white-space:nowrap;
   color:#f7e6c3; text-shadow:0 1px 2px #0009; background:none; touch-action:manipulation;
 }
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip)::before {
   content:""; position:absolute; box-sizing:border-box; z-index:-1; inset:7px; pointer-events:none;
   border:1px solid #e5bf788c;
@@ -64,7 +64,11 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 :is(#title, #worldmap, #menu) .ew-tool::after { content:none; }
 #story .st-map { top:calc(6px + var(--safe-t)); left:max(6px, env(safe-area-inset-left)); --tool-width:auto; --tool-padding:15px; }
 :lang(ja):is(#story .st-mode, #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) { --tool-width:66px; }
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip):focus-visible {
   outline:2px solid #fff4ce; outline-offset:-5px;
 }
+
+#story .st-actions .st-speed { --tool-width:52px; font-size:13px; font-variant-numeric:tabular-nums; }
+#story .st-speed:has(+ .st-mode[data-playing="true"]) { color:#ffe099; }
+#story .st-speed:has(+ .st-mode[data-playing="true"])::before { border-color:#f6ca75; background:#271a0ded; }

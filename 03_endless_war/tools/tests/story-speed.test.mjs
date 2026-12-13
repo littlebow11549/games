@@ -1,0 +1,30 @@
+import './register.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { storyTimer } from '../../js/ui/story-speed.js';
+
+test('過場切速只換算剩餘閱讀時間，手動模式不會被切速啟動', async t => {
+  const original = globalThis.document;
+  t.after(() => { if (original) globalThis.document = original; else delete globalThis.document; });
+  globalThis.document = {createElement:()=>Object.assign(new EventTarget(),{setAttribute(){}})};
+  let now=0, advances=0, blocked=false;
+  t.mock.method(performance, 'now', ()=>now);
+  t.mock.timers.enable({apis:['setTimeout']});
+  const step = ms => { now+=ms; t.mock.timers.tick(ms); };
+  const save={settings:{storySpeed:99},flush(){}};
+  const timer=storyTimer({before(){}},save,()=>blocked,()=>advances++);
+  const cycle=()=>timer.button.dispatchEvent(new Event('click'));
+  assert.equal(timer.button.textContent,'1×');
+  timer.start(4000);
+  step(1000); cycle();
+  assert.equal(save.settings.storySpeed,1.5);
+  step(1000); cycle();
+  assert.equal(save.settings.storySpeed,2);
+  step(749);assert.equal(advances,0);
+  step(1);assert.equal(advances,1);
+  timer.start(3500);timer.clear();cycle();step(5000);
+  assert.equal(advances,1);
+  assert.equal(save.settings.storySpeed,1);
+  blocked=true;cycle();
+  assert.equal(save.settings.storySpeed,1);
+});

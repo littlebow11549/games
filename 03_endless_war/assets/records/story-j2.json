@@ -1,0 +1,110 @@
+{
+  "version": "20261213j2",
+  "chapter": "5-1",
+  "origin": "ImageGen with existing character, guardian and temple references",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "delivery": "WebP lossless native tiles. x,y,w,h from each PNG, AE=0. Avoid panel seams and exclude non-canonical animal head above ascent.",
+  "sheets": [
+    {
+      "source": {
+        "path": "assets/source/pic/cinematics/endless_war_cg15_choice_sequence.png",
+        "bytes": 2825791,
+        "sha256": "eee1ab4744d035882c39eb64691fbce54d772f687ba84361dd413123e8e3592b"
+      },
+      "original": "exec-8b42ed46-5fb3-4517-b62f-d4951fd98883.png",
+      "shots": {
+        "cg15_plea": {
+          "tile": [
+            6,
+            0,
+            500,
+            1024
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_plea.webp",
+            "bytes": 630728,
+            "sha256": "027aa51a78a04bf6a828ba4c7695ab5721a8a49d0730a5f6b31e80ba2aebbb63"
+          }
+        },
+        "cg15_seven": {
+          "tile": [
+            518,
+            0,
+            500,
+            1024
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_seven.webp",
+            "bytes": 608938,
+            "sha256": "ffa7ea2e5c3a0069afab32be0119040cf88252cacf99546444bf4d242fccf36d"
+          }
+        },
+        "cg15_touch": {
+          "tile": [
+            1030,
+            0,
+            500,
+            1024
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_touch.webp",
+            "bytes": 784676,
+            "sha256": "93c753e25ba5b941ffe35122a79d215232e55f350c828605fe0a096fb1543288"
+          }
+        }
+      }
+    },
+    {
+      "source": {
+        "path": "assets/source/pic/cinematics/endless_war_cg15_echo_sequence.png",
+        "bytes": 3199389,
+        "sha256": "afa407fd07f2fccc293d20d4f2cb6efabf729577a02fed864c588c1638ef7326"
+      },
+      "original": "exec-7f002525-5053-4b86-8759-c47470e3b066.png",
+      "shots": {
+        "cg15_heartbeat": {
+          "tile": [
+            6,
+            0,
+            500,
+            1024
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_heartbeat.webp",
+            "bytes": 795876,
+            "sha256": "112f3544b608fed89050d9e84566b481b115b7cb23e35660bcf62259917fe078"
+          }
+        },
+        "cg15_stair": {
+          "tile": [
+            518,
+            142,
+            500,
+            882
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_stair.webp",
+            "bytes": 657780,
+            "sha256": "3bcd5229320d6fb9d69a858cad592814896c39a6af5f8c2d6a7dd92f8108cfce"
+          }
+        },
+        "cg15_resolve": {
+          "tile": [
+            1030,
+            0,
+            500,
+            1024
+          ],
+          "runtime": {
+            "path": "assets/runtime/cg/cg15_resolve.webp",
+            "bytes": 743934,
+            "sha256": "eabbd8e38fe2a8db87cb34a786de86e8591c6f00b21c1c3d02c35dc67349f934"
+          }
+        }
+      }
+    }
+  ]
+}

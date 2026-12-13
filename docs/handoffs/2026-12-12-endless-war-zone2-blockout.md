@@ -706,3 +706,10 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - data/story/city-review.zh-Hant.json、data/audio-catalog.json、js/ui/story.js、css/game.css 更正 5-1 影廊中尚未復原的沈霆及尚未抵達的石破，進研究室後換檔案室圖。第 50 幕白崇和燭龍合一，獸吼與金光震動跟新圖同幕，接月璃和白芷的反應。恢復人形和支援名單維持在 5-2 原先的時間點。
 - 原圖 assets/source/pic/cinematics/endless_war_cg15_{dark_core,fusion}.png，941×1672。assets/runtime/cg/cg15_{dark,fusion}.webp 取上方 941×1344 原生區域並淡入字幕，逐像素差異均為 0。檔案規格與 SHA256 見 assets/records/story-j1.json。舊圖與舊稿歸檔 assets/_alternate/cinematics/j1/ 及同層級索引。
 - tools/tests/{kaiju,story-scripts}.test.mjs 補上回歸測試。完整資產目錄 316 項通過。另跑六關、四種點擊間隔各 300 場的搶珠模擬，未見四連攻。Chromium 390×844 逐格跑 5-1 共 53 幕，確認第 14、50 幕與字幕，844×390 測了加速、觸控及強制反攻出招。非實體手機，分關體感與配樂聽感仍待實玩。j0 已驗證上線，js/version.js 本次改為 20261213j1，隨提交發佈，Pages 待核對。
+
+## 20261213j2
+
+- 03_endless_war/data/story/city-review.zh-Hant.json 的 5-1 第 47 至 53 幕由白芷質問、七秒回憶、按下核心、父親合一、月璃聆聽、共鳴台天梯和白芷決心銜接。沿用第 50 幕 cg15_fusion，新增六張，影廊仍用 j1 的獸核新版。原稿保留於 assets/_alternate/cinematics/j2/ 並更新索引。
+- 兩份 assets/source/pic/cinematics/endless_war_cg15_{choice,echo}_sequence.png 皆為 1536×1024。assets/runtime/cg/cg15_{plea,seven,touch,heartbeat,stair,resolve}.webp 按 assets/records/story-j2.json 格位原生擷取，500×1024，天梯取 500×882 以排除不符燭龍設定的額外龍頭。六圖均無損，逐像素比較差異 0，來源及雜湊已存。
+- js/ui/story-speed.js 為 js/ui/story.js、js/kaiju/intro.js 提供 1、1.5、2 倍閱讀計時，切速換算剩餘時間，手動模式只改偏好。js/core/save.js、data/combat/save-schema.json、三語字典和 css/cinematic-ui.css 同步，js/version.js 已登錄新模組。不改影片、音樂及解碼期限。
+- 6-1 的 operationScore 只在開場要求青銅之鐘，簡報不換曲。實際進入迷宮由 stageMusic 接鏡淵裂戰，敲鐘及決戰保留原設定。tools/tests 下 story-speed、story-scripts、resonance-review 的回歸測試與完整套件共 317 項通過。Chromium 手機尺寸驗過 5-1 全段、切速與暫停、6-1 全部 20 幕及迷宮起點。實體手機尚未驗收。j1 公開檔案核對完成，本次 j2 隨提交推送，待 Pages 核對。
