@@ -132,8 +132,6 @@ body:has(#cutin.on) :is(#btn-help,#impact,#manga-panel,#ono-layer) { visibility:
 .pm-od i { display: block; height: 100%; width: 0; background: #c05cff; }
 .pm-od.berserk i { background: #ff4a3a; }
 .pm-od.q { background: none; }
-.btn.summon { right: 150px; bottom: 134px; width: 52px; height: 52px; border-color: #7fc8ff; font-size: 13px; }
-.btn.summon.ready { box-shadow: 0 0 10px #7fc8ff; }
 .btn.interact { right: 146px; bottom: 132px; width: 56px; height: 56px; border-color: #6fd08a; }
 .btn[hidden] { display: none; }
 #hold { pointer-events:none; border:1px solid #c89856; color:#fff1c9; position: absolute; left: 50%; bottom: calc(269px + var(--safe-b)); transform: translateX(-50%); padding: 6px 12px; background: #1c2027e6; border-radius: 8px; font-size: 13px; text-align: center; }
@@ -155,7 +153,6 @@ body:has(#cutin.on) :is(#btn-help,#impact,#manga-panel,#ono-layer) { visibility:
 .btn.cooling { background: var(--ui-action-cooldown) center / 100% 100% no-repeat; }
 .btn.ult:not(.ready) { background: var(--ui-action-disabled) center / 100% 100% no-repeat; opacity: .85; }
 .btn.ult.ready { box-shadow: 0 0 12px #ffd25a; }
-.btn.summon.ready { box-shadow: 0 0 10px #7fc8ff; }
 .btn .ico { position: absolute; inset: 11%; width: 78%; height: 78%; border-radius: 50%; background: center / contain no-repeat; pointer-events: none; }
 .btn .ico.atlas { background-image: var(--hud-glyph-sheet); background-size: 800% 500%; }
 .btn .cd { border-radius: 50%; }
@@ -1076,24 +1073,24 @@ body:has(#kj) #cutin.on { z-index:9010; }
 .combat-arc .skill { width:70px; height:70px; right:3px; bottom:103px; }
 .combat-arc .swap { width:54px; height:54px; right:174px; bottom:48px; }
 .combat-arc .ult { width:68px; height:68px; right:89px; bottom:94px; }
-.combat-arc .summon, .combat-arc .interact { width:54px; height:54px; right:141px; bottom:184px; }
+.combat-arc .interact { width:54px; height:54px; right:141px; bottom:184px; }
 .combat-arc #ew-target-toggle { right:0; bottom:193px; }
-.combat-arc :is(.ult,.summon,.interact) { overflow:visible; }
+.combat-arc :is(.ult,.interact) { overflow:visible; }
 .combat-arc .interact b {
   inset:0; display:grid; place-items:center; width:auto; height:auto;
   clip-path:none; color:#fff3ce; font-size:12px;
 }
 .btn.bond { right:79px; bottom:150px; width:52px; height:52px; overflow:visible; box-shadow:0 0 10px #5cdbff; }
 .combat-arc .bond { right:81px; bottom:184px; }
-.btn.bond::after, .combat-arc :is(.ult,.summon)::after {
+.btn.bond::after, .combat-arc .ult::after {
   content:attr(data-label); position:absolute; bottom:-7px; left:50%; transform:translateX(-50%);
   white-space:nowrap; pointer-events:none; font:800 12px/16px system-ui; letter-spacing:.07em;
   color:#ffe398; background:#172224f5; border:1px solid #cda560; border-radius:3px;
   padding:0 6px; box-shadow:0 2px 4px #0007;
 }
-.btn.bond::after, .combat-arc .summon::after { color:#c9f6ff; border-color:#6fbad3; }
+.btn.bond::after { color:#c9f6ff; border-color:#6fbad3; }
 @media (hover:hover) and (pointer:fine) {
-  .combat-arc :is(.ult,.summon) .key { left:95%; top:-4px; bottom:auto; }
+  .combat-arc .ult .key { left:95%; top:-4px; bottom:auto; }
 }
 @media (max-width:360px), (max-height:430px) {
   #pad.combat-arc { transform:scale(.86); transform-origin:bottom right; }
@@ -1101,7 +1098,7 @@ body:has(#kj) #cutin.on { z-index:9010; }
 }
 @media (max-height:360px) and (orientation:landscape) {
   #pad.combat-arc { bottom:calc(12px + var(--safe-b)); }
-  .combat-arc .summon, .combat-arc .interact { right:178px; bottom:135px; }
+  .combat-arc .interact { right:178px; bottom:135px; }
 }
 @media (orientation:portrait) {
   body:has(#hud:not([hidden]) .combat-arc) .ew-quick-bar {
@@ -1112,7 +1109,7 @@ body:has(#kj) #cutin.on { z-index:9010; }
 /* Short landscapes leave a lane below the minimap for the primary actions. */
 @media (orientation:landscape) and (max-height:510px) {
   .combat-arc #ew-target-toggle { right:246px; bottom:74px; }
-  .combat-arc :is(.summon,.interact) { right:177px; bottom:138px; }
+  .combat-arc .interact { right:177px; bottom:138px; }
   #hud:has(.combat-arc) .ew-minimap:not([data-expanded]) { width:96px; }
   #hud:has(.combat-arc) .ew-minimap:not([data-expanded]) .ew-mm-location { display:none; }
   #hud:has(.combat-arc) .ew-minimap[data-expanded] {

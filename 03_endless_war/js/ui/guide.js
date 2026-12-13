@@ -12,7 +12,6 @@ const pages = {
     ['cast', 'icons/icon_skill_weiyan_ult.png', 'L / F / O'],
     ['swap', 'icons/icon_skill_switch.png', 'U / Tab / 1–3'],
     ['bond', 'icons/icon_skill_bond_weiyan_shenting.png', 'U  →  G'],
-    ['soul', 'icons/icon_soul_zhuyan.png', 'I / Q'],
   ],
   giant: [
     ['help', 'portraits/avatar_baizhi.webp', 'Space  →  1–5'],

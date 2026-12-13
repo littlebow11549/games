@@ -120,7 +120,6 @@ export class Party {
       if (od.locked) { if (this.atkLock <= 0 && !this.dodge && this.nearest(a, 6)) this.attack(); }
       else if (input.pressed('ult')) this.tryUlt();
       else if (input.pressed('bond')) this.tryUlt(true);
-      else if (input.pressed('summon')) g.summons.try();
       else if (input.pressed('dodge')) this.tryDodge(mv, ml);
       else if (input.pressed('skill')) this.trySkill();
       else if ((input.held('attack') || input.pressed('attack')) && this.atkLock <= 0 && !this.dodge) this.attack();
@@ -130,7 +129,7 @@ export class Party {
       const walking = !displaced && ml > .05 && this.active === h && h.alive && !this.cast &&
         !this.dash && !this.dodge && this.atkLock <= 0 && this.hurtFlash <= 0 && !g.storyOn && !g.pres.cutActive;
       g.footfalls.update(dt, this.active.id, walking ? this.active.artSpeed * dt : 0,
-        !g.stage?.sealed && !g.stage?.done && !g.summons?.run && !this.tagT && !this.busy &&
+        !g.stage?.sealed && !g.stage?.done && !this.tagT && !this.busy &&
         !g.foes.some(f => !f.dead && !f.def?.isProp && Math.hypot(f.x-h.x,f.z-h.z)<8));
     }
     this.syncMesh(dt);

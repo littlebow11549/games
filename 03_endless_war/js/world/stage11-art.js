@@ -35,11 +35,10 @@ export async function levelArt(id) {
 
 // Warm only the models used in this dungeon. Reuse the parsed GLBs when
 // spawning waves, including on retries. Failed reads must surface in Loading.
-export async function prepareStageArt(id, summon = false) {
+export async function prepareStageArt(id) {
   const actors = ['model01','model02','model03','enemy01','enemy02','enemy03','enemy04'];
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
-  if (summon && id !== '1-2') actors.push('beast01');
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (stageAsset[id]) actors.push(stageAsset[id]);

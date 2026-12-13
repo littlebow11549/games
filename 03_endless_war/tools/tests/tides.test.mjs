@@ -132,5 +132,5 @@ test('正式存檔跨章解鎖，機關不依賴評測開關，相柳勝利後�
   assert.deepEqual(g.save.data.summons.unlocked, []);
   victory();
   assert.deepEqual(new Save(false,store).data.cleared, STAGES);
-  assert.deepEqual(new Save(false,store).data.summons.unlocked,['summon_xiangliu']);
+  assert.deepEqual(new Save(false,store).data.summons.unlocked,[]);
 });

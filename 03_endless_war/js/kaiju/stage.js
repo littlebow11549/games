@@ -42,6 +42,7 @@ export class KaijuBattle {
     this.bifangModel = attachKaijuModel(this.k.slug, this.v.fp, this.reduce, { side: 'player' });
     if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
+      if (this.k.slug === 'xiangliu') this.moveFilms.c = { big: prepareMoveFilm('big', 'xiangliu') };
       if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
     }
     this.audio?.preload?.(['sfx_brave_hit', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
@@ -527,7 +528,7 @@ export class KaijuBattle {
     this.syncFinaleMusic();
     const signature = this.k.slug === 'zhuyan' && SIGNATURE_MOVES[a.who]?.[a.kind];
     let res;
-    if (!signature) { res = resolveAttack(m, outcome); this.refresh(); }
+    if (!signature && !this.moveFilms?.[a.who]?.[a.kind]) { res = resolveAttack(m, outcome); this.refresh(); }
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
     // Play the cut-in first where it exists; then the actual strike remains visible in the arena.
     const animatedIntro = (this.evaluating || this.k.slug === 'zhuyan' || this.form) && cutHero(a.cutscene, this.k.slug, this.data.shared.support) && this.playHero;

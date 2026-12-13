@@ -18,7 +18,6 @@ import { t } from './i18n.js';
 import { BlessingState } from '../combat/blessings.js';
 import { Overdrive } from '../combat/overdrive.js';
 import { TeamMotion } from '../combat/team-motion.js';
-import { Summons } from '../combat/summon.js';
 import { getDifficulty, wipeAction } from '../combat/difficulty.js';
 
 export class Game {
@@ -45,7 +44,7 @@ export class Game {
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
     this.dev = { god: false };
     this.party = new Party(this);
-    this.overdrive = new Overdrive(this); this.summons = new Summons(this);
+    this.overdrive = new Overdrive(this);
     this.hud = new Hud(root, this);
     if (flags.foeOverlays) this.foeOverlays = new FoeOverlays(root.querySelector('#hud'));
     this.foes = []; this.stage = null; this.meter = 0; this.time = 0; this.trauma = 0; this.paused = false; this.phase = 'menu';
@@ -92,7 +91,7 @@ export class Game {
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
     this.meter = this.evaluating ? this.data.resonance.meter.max : 0;
     this.mods = { dmgMul: 1, dodgeMul: 1, speedMul: 1 }; this.lastHit = null;
-    this.bless.clear(); this.overdrive.reset(); this.summons.reset(); this.awakening = false; this.result = null;
+    this.bless.clear(); this.overdrive.reset(); this.awakening = false; this.result = null;
     const s = this.stage.startPos;
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
     const liveStage = this.stage;
@@ -172,7 +171,7 @@ export class Game {
     this.foeOverlays?.clear();
     if (this.flags.bossBanner) this.hud.bossBar(null);
     for (const f of this.foes) { if (!f.dead) { f.dead = true; this.scene.remove(f.mesh); } }
-    this.foes.length = 0; this.projectiles.clear(); this.fx.clear(); this.summons.cancel();
+    this.foes.length = 0; this.projectiles.clear(); this.fx.clear();
     this.stage?.dispose(); this.stage = null; this.audio?.ambient([]);
   }
 
@@ -184,7 +183,7 @@ export class Game {
   retryAfterWipe() {
     const a = wipeAction(this.diff), st = this.stage;
     if (a === 'stage') { this.startStage(st.id, { briefing: false }); return; }
-    this.hud.closeOverlay(); this.summons.cancel();
+    this.hud.closeOverlay();
     st.respawnAt(a === 'room' && st.lastFight ? st.lastFight : st.checkpoint);
     this.input.reset(); this.phase = 'combat'; this.result = null;
   }
@@ -278,7 +277,7 @@ export class Game {
     this.time += dt;
     this.trauma = Math.max(0, this.trauma - dt * 1.6);
     this.party.update(dt, this.input);
-    this.overdrive.update(dt); this.summons.update(dt);
+    this.overdrive.update(dt);
     for (const f of this.foes) f.update(dt);
     this.separate();
     this.projectiles.update(dt);

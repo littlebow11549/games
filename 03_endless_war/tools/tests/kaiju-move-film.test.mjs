@@ -48,7 +48,9 @@ test('enemy films select the right reusable 朱厭 clips',()=>{
  const big=prepareMoveFilm('big','zhuyan'), small=prepareMoveFilm('small','zhuyan');
  assert.match(big.src,/zhuyan-big.mp4/);assert.equal(big.dataset.moveId,'k02');
  assert.match(small.src,/zhuyan-small.mp4/);assert.equal(small.dataset.moveId,'k07');
- assert.equal(prepareMoveFilm('big','xiangliu'),null);
+ const enemy=prepareMoveFilm('big','xiangliu');
+ assert.match(enemy.src,/xiangliu-big.mp4/); assert.equal(enemy.style.transform,'scaleX(-1)');
+ assert.equal(prepareMoveFilm('small','xiangliu'),null);
  assert.equal(prepareMoveFilm('wait','zhuyan'),null);
 });
 test('requested zero SFX mutes even if an iPhone ignores volume writes',async()=>{
@@ -70,4 +72,17 @@ test('first encounter allows portrait, calls cue once, and clears on skip', asyn
   root.children[0].children[1].onclick();
   assert.equal(await done,true); assert.equal(root.children.length,0);
  } finally { innerWidth=844;innerHeight=390; }
+});
+
+test('相柳只在取得主攻、能量足夠時優先使用首次大招', async()=>{
+ const {createMatch,cpuChoose,chooseAction}=await import('../../js/kaiju/rules.js');
+ const {readFileSync}=await import('node:fs');
+ const data=JSON.parse(readFileSync(new URL('../../data/combat/kaiju.json',import.meta.url)));
+ const m=createMatch({data,kaijuIndex:1,rng:()=>.99});
+ m.attacker='c';m.phase='choose';m.c.energy=0;
+ assert.notEqual(cpuChoose(m),'big');
+ m.c.energy=m.sh.big.cost;
+ assert.equal(chooseAction(m,cpuChoose(m)).kind,'big');
+ m.c.energy=m.sh.big.cost;
+ assert.notEqual(cpuChoose(m),'big');
 });

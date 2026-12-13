@@ -63,3 +63,29 @@
 - `assets/runtime/bg/endless_war_terrain22_tidal_court_1.webp` 1254x627 1079966 B SHA256 4bcb2888b4936b7f63d183117fe39a18986230a3a7114cbf17df646467a0f6b9
 - `assets/runtime/bg/endless_war_terrain22_xiangliu_0.webp` 1254x627 1121894 B SHA256 ce76e3eef681db9248d83bb93877c8534591de0db0082f39ada0a29f33b3de5b
 - `assets/runtime/bg/endless_war_terrain22_xiangliu_1.webp` 1254x627 1215138 B SHA256 7d292ccf6668d6ffc9af7e2c56654b71ab63b68832182a1f7643f530df0a2e89
+
+## 20261213g6
+
+- g5 正式站已核對。使用者提供 Dropbox 合輯 c2_7seg_1080_crf26.mp4（1080×1920，24 fps），原檔存 source/video，依第 0、145、290、485、655、848、1042 幀串流複製為七段，解碼比對縮圖序列覆蓋全部 1235 幀。dock 入港、beacon 漁市吊橋、rescue 燈塔、net 舊網、rise 喚醒後、boat 首輪插敘、coat 回港。js/ui/{harbour,review,story}、js/main、js/combat/stage、js/kaiju/index 負責觸發。略過巨靈戰會略過戰內鏡頭，減少動態時保留對話。
+- 使用者交付 jimeng-2026-12-13-3660 相柳（1920×1080）原檔改名 runtime/video/kaiju/xiangliu-big.mp4，js/kaiju/{move-film,stage,rules} 中取得主攻且能量足夠首次優先大招。原片朝右，播放時水平翻轉，右向左。八段音軌無重新編碼，data/audio-catalog.json 登錄以 Web Audio 同步。5181「我方召喚大招九首潮湧」原片只歸檔，使用者已取消獸魂。
+- 移除召喚模組、I/Q、HUD、冷卻及喚醒獎勵、教學、載入朱厭與暖圖。保留舊存檔欄位不執行，角色共鳴與支援獨立。更新對應 JS、HTML、CSS、三語說明、版本與測試。
+- 277 項測試通過。Chromium 手機尺寸正式進關腳本以事件完成守塔、喚醒與勝利，另測開關減少動態、評測直達、劇情連播、手動觸發戰中插敘和大招，確認載入、跳過、原片方向、存檔。未以 iPhone 驗收。
+
+- `assets/source/video/c2_7seg_1080_crf26.mp4`  16719424 B SHA256 655ee4fd1d22fd437affe7c4337dcc94eb051343ed5ad6a7d8a7146d1de3cef1
+- `assets/source/video/endless_war_xiangliu_summon_5181.mp4`  17770929 B SHA256 ccd258a55c1ef61017c93b5e2882e60c51989945bcb44035f14e2ff712c5cb59
+- `assets/runtime/video/harbour-beacon.mp4`  1660738 B SHA256 cda3edd99916680d86b81e71dc756edbfea48a13ab9fb7237f04e945f9771076
+- `assets/runtime/video/harbour-boat.mp4`  3502533 B SHA256 fd5bd71c49c90f2463560b26abbf305106a13a8c8e0e33ffe1cc24c0ea82fd66
+- `assets/runtime/video/harbour-coat.mp4`  2642730 B SHA256 c8255fda77ad65fb5a74aebcfed93fda7c0a7418468342690cfe685105ff436b
+- `assets/runtime/video/harbour-dock.mp4`  2399531 B SHA256 be80baa53f86172c3fd293d4e6c0387348630dedc20ecc809c623bea1ce93621
+- `assets/runtime/video/harbour-net.mp4`  2019721 B SHA256 7dcdc7c96fffe0c18a308a31c76f38d771821c3dfefaada90a766fdd4e92e660
+- `assets/runtime/video/harbour-rescue.mp4`  3839362 B SHA256 f0fc3ce00a4962aba7c8583f035c094a90bd284aaefe4ca3cd70d61171085a2f
+- `assets/runtime/video/harbour-rise.mp4`  2467792 B SHA256 c2006bcd508d991af904d38e5c532fdc971188dc83afe1b6d2b6ff578175d9a1
+- `assets/runtime/video/kaiju/xiangliu-big.mp4`  19449218 B SHA256 a6d5abbf81913bbfcc0cca9aac2d3d2e458e3b2dbf64d57e36f4705782f27e14
+- `assets/runtime/audio/sfx/harbour-beacon.m4a`  123364 B SHA256 de3ebfb4aad30bc321c90eb4a1770f05923d1e058301e2cf86cff589dbfebe5c
+- `assets/runtime/audio/sfx/harbour-boat.m4a`  165949 B SHA256 a265883fabc82aaa3a183fb862980c7dbda4849fd51860c5c40f75824cc68a17
+- `assets/runtime/audio/sfx/harbour-coat.m4a`  167336 B SHA256 bdc7cb4752f03ece374fb1c45d6966a787232619fd805f7b3f206c656b7d4855
+- `assets/runtime/audio/sfx/harbour-dock.m4a`  121747 B SHA256 587945c985bdb1c6297405bd291d178f901b14afb7a6f74fbf089a42f446d3a7
+- `assets/runtime/audio/sfx/harbour-net.m4a`  144688 B SHA256 e948be487592f1fc6313c3d428b8fbd8d39990c3348dc2ca22caa97a3ba43cba
+- `assets/runtime/audio/sfx/harbour-rescue.m4a`  187437 B SHA256 072abac5039a7e2168ca066bea39edb2fa4cd95a2c5166cc16169769498affd2
+- `assets/runtime/audio/sfx/harbour-rise.m4a`  177189 B SHA256 5ca563571f54aa1bba56f8a4fca0418db8a9548e15fd6bd69afbf7465c7710f7
+- `assets/runtime/audio/sfx/xiangliu-big.m4a`  100061 B SHA256 ea896de9e6ff97fb326bc005e2c09c17b6dca3e26157ca6dba05aaefaaf4ef31

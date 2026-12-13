@@ -130,6 +130,8 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
 /** CPU 出招 AI（規格 §5）。 */
 export function cpuChoose(m) {
   const sh = m.sh, rng = m.rng, e = m.c.energy;
+  // Reveal the signature once at the first affordable enemy opening. Never bypass the clash.
+  if (m.k.slug === 'xiangliu' && e >= sh.big.cost && !m.log.some(x => x.type === 'attack' && x.who === 'c' && x.kind === 'big')) return 'big';
   const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)));
   if (e >= sh.big.cost && m.p.hp <= big * energyDamageMul(m, m.p)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';

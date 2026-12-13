@@ -183,12 +183,12 @@ test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 ref
   const sounds = [...catalog.sfx, ...catalog.duelSfx, ...catalog.mazeSfx];
   const ids = new Set(sounds.map(s => s.id));
   const used = new Set();
-  // Resolve the four movie cues through the runtime builder instead of testing its prefix as a file.
+  // Resolve the movie cues through the runtime builder instead of testing its prefix as a file.
   const { document, EW } = globalThis;
   try {
     globalThis.document = { createElement: () => ({ dataset: {}, style: {} }) };
     globalThis.EW = { VERSION: 'test' };
-    for (const actor of ['bifang', 'zhuyan']) for (const kind of ['small', 'big']) {
+    for (const actor of ['bifang', 'zhuyan', 'xiangliu']) for (const kind of actor === 'xiangliu' ? ['big'] : ['small', 'big']) {
       const id = prepareMoveFilm(kind, actor).dataset.sound;
       assert.ok(ids.has(id), id);
       used.add(id);

@@ -152,7 +152,7 @@ export class Stage {
     if (this.hold >= need) this.awaken();
   }
   awaken() {
-    const g = this.g, b = this.awakenFoe, sm = b.def.summon;
+    const g = this.g, b = this.awakenFoe;
     this.awakenFoe = null; this.hold = 0; g.hud.holdPrompt(false, 0);
     g.awakening = true; b.dead = true; g.scene.remove(b.mesh);
     g.fx.disc(b.x, b.z, 4, COLORS.ally, 0.8); g.fx.ring(b.x, b.z, 6, COLORS.ally, 0.8);
@@ -163,12 +163,10 @@ export class Stage {
       : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
       if (this.tides || (g.flags?.director && this.id === '1-2')) {
-        this.pendingSummon = sm;
         g.awakening = false;
         this.complete();
         return;
       }
-      if (sm) { g.save.unlockSummon(sm.id); g.pres.cutIn({ heroId: 'awaken', name: sm.nameZh, color: '#7fc8ff', sec: sm.cutIn.sec, portrait: sm.cutIn.portrait }); g.hud.banner(t('awaken.done'), t('awaken.gain', { name: sm.nameZh })); }
       g.audio?.play('sfx_ui_confirm');
       this.pending.push({ t: 1.6, room: null, fn: () => { g.awakening = false; this.complete(); } });
     });
@@ -296,12 +294,13 @@ export class Stage {
       return;
     }
     if (r.grants) this.grant(r.grants);
-    if (this.tides && r.id === 'lighthouse') { this.complete(); return; }
+    if (this.tides && r.id === 'lighthouse') { this.beat('lighthouse', () => this.complete()); return; }
     const offer = () => {
       if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
     };
     // 研究室的戰鬥結束才揭露父女對話，先播過場，再呈現祝福。
-    if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
+    if (this.id === '2-1' && r.id === 'market') this.beat('market', offer);
+    else if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
     else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
     else offer();
   }
@@ -357,7 +356,7 @@ export class Stage {
     this.tides?.hide(); this.tides?.stopHazards();
     this.g.hud.bossBar(null);
     if (this.id === '1-2') this.beat(this.g.flags?.director ? CITY_BEFORE : ['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
-    else if (this.tides && this.id === '2-2') this.beat('boss_intro', () => this.resolveClear(true));
+    else if (this.tides && this.id === '2-2') this.beat(['boss_intro','boss_awaken'], () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
   }
@@ -368,8 +367,6 @@ export class Stage {
   resolveClear(preview) {
     const g = this.g;
     const result = () => {
-      if (!preview && this.pendingSummon && !g.evaluating) g.save.unlockSummon(this.pendingSummon.id);
-      if (!preview && this.pendingSummon) g.hud.banner(t('awaken.done'), t('awaken.gain', { name: this.pendingSummon.nameZh }));
       if (!preview) g.save.markClear(this.id);
       g.result = 'win';
       // The quick clear uses only the second phrase, after the opening drum.

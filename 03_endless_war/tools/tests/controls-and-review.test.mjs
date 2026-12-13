@@ -16,11 +16,12 @@ test('注音實體鍵位、別名釋放、Command 組合、失焦重置、選單
   const i = new Input({ querySelectorAll: () => [] }, zone, { style:{}, classList:{ add(){} } }, { style:{} });
   const send = (code, extra = {}, type = 'keydown') => win.dispatchEvent(Object.assign(
     new Event(type, { cancelable:true }), { code, key:'Process', isComposing:true, ...extra }));
+  assert.equal(send('KeyI'), true); assert.equal(send('KeyQ'), true);
   assert.equal(send('KeyW'), false);
   assert.equal(i.move.y, 1);
   send('KeyW', { key:'w' }, 'keyup');
   assert.equal(i.move.y, 0);
-  for (const [code, action] of Object.entries({KeyH:'cycleTarget',KeyI:'summon',KeyU:'switch',KeyJ:'attack',KeyE:'interact',KeyQ:'summon',KeyR:'skill',
+  for (const [code, action] of Object.entries({KeyH:'cycleTarget',KeyU:'switch',KeyJ:'attack',KeyE:'interact',KeyR:'skill',
     KeyG:'bond',KeyK:'skill',KeyO:'ult',KeyL:'ult',KeyF:'ult',KeyT:'cycleTarget',KeyY:'cycleTarget',Tab:'switch',
     Space:'dodge',ShiftLeft:'dodge',ShiftRight:'dodge',Digit1:'switch0',Digit2:'switch1',Digit3:'switch2'})) {
     assert.equal(send(code), false);

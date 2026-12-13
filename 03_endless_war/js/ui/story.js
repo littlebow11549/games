@@ -1,6 +1,7 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
 // 公開版只載入 1–19 幕的發行資料；製作中的台詞不進公開遊戲包。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
+import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
 
@@ -56,15 +57,29 @@ const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
  *  timings 可給陣列，未播過的依序合併（例：一擊跳過第二階段時，喚醒前補播 boss_mid）。同一次挑戰每段只播一次。 */
 export function playBeat(g, timings, after = () => {}) {
   const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
+  const films = [];
   for (const tm of [].concat(timings)) {
     const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
       ? ((g.flags?.director || g.flags?.seaStory) ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
-    if (list?.length && !seen.has(key)) { seen.add(key); ids.push(...list); }
+    const shot = typeof document !== 'undefined' && !g.reduceMotion && g.stage.tides && (id === '2-1'
+      ? {market:'beacon',lighthouse:'rescue'} : {boss_intro:'net',boss_awaken:'rise',after_duel:'coat'})[tm];
+    if (!seen.has(key) && (list?.length || shot)) {
+      seen.add(key);
+      if (shot) films.push(shot);
+      if (list) ids.push(...list);
+    }
   }
-  if (!ids.length) { after(); return Promise.resolve(false); }
+  if (!ids.length && !films.length) { after(); return Promise.resolve(false); }
   const was = g.paused; g.paused = true; g.storyOn = true; g.input?.reset();
-  return playStory(g.root, ids, { reduce: g.reduceMotion, save: g.save }).then((skipped) => {
+  const stage = g.stage;
+  return (async () => {
+    for (const film of films) if (film !== 'coat') await harbourFilm(g, film);
+    const skipped = ids.length && await playStory(g.root, ids, { reduce: g.reduceMotion, save: g.save });
+    if (films.includes('coat')) await harbourFilm(g,'coat');
+    return skipped;
+  })().then((skipped) => {
+    if (g.stage !== stage) return false;
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }

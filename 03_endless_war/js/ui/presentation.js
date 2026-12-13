@@ -118,7 +118,7 @@ export class Presentation {
   }
 
   /** 戰鬥開始時預載隊員立繪（喊招用），首屏不載。 */
-  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); this.warmComposition('summon_zhuyan'); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
+  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal', art = null) {

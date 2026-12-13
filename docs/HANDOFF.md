@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[港區七鏡、相柳巨靈大招、移除獸魂 g6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g6)。
+
 《無盡之戰》[深海神殿與首領血條 g5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g5)。
 
 《無盡之戰》[第二章正式進度 g4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g4)。1-2 通關解鎖港區，燈塔守成解鎖神殿。正式進度、評測直達兩者並存，角色與敵人仍有四隻待換正式模型。

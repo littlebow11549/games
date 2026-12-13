@@ -38,8 +38,8 @@ export class Hud {
     this.minimap = new Minimap(root);
     this.el = { party: [...root.querySelectorAll('.pm')], obj: $(root, '#obj-text'), room: $(root, '#room-name'), meter: $(root, '#meter i'), meterTxt: $(root, '#meter b'), boss: $(root, '#bossbar'), bossName: $(root, '.bb-name'), bossFill: $(root, '.bb-bar i'),
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), bond: $(root, '.btn.bond'), dev: $(root, '#devbar'),
-      summon: $(root, '.btn.summon'), summonCd: $(root, '.btn.summon .cd'), interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
-    this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond', 'summon'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
+      interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
+    this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
     setHudIcon(this.ico.dodge, 'icon_skill_dodge'); setHudIcon(this.ico.swap, 'icon_skill_switch');
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
@@ -117,14 +117,11 @@ export class Hud {
       this.el.ult.dataset.label = label;
       this.el.ult.setAttribute('aria-label', label);
     }
-    if (this.el.summon.dataset.label !== t('act.soul')) this.el.summon.dataset.label = t('act.soul');
     setHudIcon(this.ico.ult, `icon_skill_${P.active.id}_ult`);
     const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
     setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setHudIcon(this.ico.skill, `icon_skill_${s.id}`);
     $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
-    const sm = g.summons.current; this.el.summon.hidden = !sm || this.hold;
-    if (sm) { setHudIcon(this.ico.summon, `icon_soul_${sm.id.replace(/^summon_/, '')}`); this.el.summonCd.style.transform = `scaleY(${g.summons.cdFrac})`; this.el.summon.classList.toggle('cooling', g.summons.cd > 0); this.el.summon.classList.toggle('ready', g.summons.cd <= 0); $(this.el.summon, 'b').textContent = sm.nameZh.replace(/^[^:\uff1a]*[:\uff1a]/, ''); }
     this.el.obj.textContent = g.stage?.objective ?? '';
     if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);
     if (this.toastDelay > 0) {

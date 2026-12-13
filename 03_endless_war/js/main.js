@@ -16,6 +16,7 @@ import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
+import { harbourFilm } from './ui/harbour.js';
 import { playStory, showLoading, loadStory, loadCityScript, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
@@ -128,10 +129,11 @@ async function boot() {
     entering = true;
     input.reset();
     try {
+      if (id === '2-1') await harbourFilm(game,'dock');
       if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion, save: game.save });
       await showLoading(root, async () => {
         await loadMaze(id);
-        await prepareStageArt(id, !!game.summons.current);
+        await prepareStageArt(id);
         game.startStage(id);
         const portraits = root.querySelectorAll('#overlay .br-party img');
         await Promise.all(Array.from(portraits, (portrait) => portrait.decode()));
@@ -424,7 +426,7 @@ async function boot() {
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
   if (directStage && flags.autostart === '2-2') await loadMaze(flags.autostart);
-  if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart, !!game.summons.current);
+  if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
   if (standardEntry) {
     progress(86);
@@ -443,6 +445,10 @@ async function boot() {
   splash.remove();
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
+  if (directStage && flags.autostart === '2-1' && !flags.dev) {
+    await harbourFilm(game,'dock');
+    await playStory(root,STORY_FLOW['2-1'],{ reduce:game.reduceMotion,save:game.save });
+  }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));

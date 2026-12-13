@@ -1,4 +1,5 @@
 // 評測用劇情路徑。未完成的地城不建立 Stage，也不登記勝利或獎勵。
+import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
 import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
@@ -85,10 +86,18 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           break;
         }
         const { scenes, fight, ending } = chapter(id, game.flags.director);
+        if (id === '2-1') await harbourFilm(game,'dock');
+        if (id === '2-2') await harbourFilm(game,'net');
         await story(scenes);
         if (back) break;
+        if (id === '2-1') {
+          await harbourFilm(game,'beacon');
+          await harbourFilm(game,'rescue');
+        }
+        if (id === '2-2') await harbourFilm(game,'rise');
         if (fight && !['win', 'skip'].includes(await launch(fight))) break;
         if (ending.length) await story(ending);
+        if (id === '2-2' && !back) await harbourFilm(game,'coat');
         if (id === '5-2' && !back) {
           const { showLanternEnding } = await import('./ending.js');
           await showLanternEnding(game);

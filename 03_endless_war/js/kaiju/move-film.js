@@ -1,5 +1,6 @@
 // Films belong to a form and move, not a particular opponent.
 const FILMS = {
+  xiangliu: { big: ['xiangliu-big', 'xiangliu-big'] },
   bifang: { big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] },
   zhuyan: { big: ["k02", "zhuyan-big"], small: ["k07", "zhuyan-small"] },
 };
@@ -13,6 +14,8 @@ export function prepareMoveFilm(kind = "big", actor = "bifang") {
   video.dataset.sound = 'sfx_duel_' + film[1].replace('-', '_');
   video.disablePictureInPicture = true;
   video.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
+  // The supplied encounter faces right. Hostile Xiangliu occupies the right flank.
+  if (actor === 'xiangliu') video.style.transform = 'scaleX(-1)';
   video.src = 'assets/runtime/video/kaiju/' + film[1] + '.mp4?v=' + globalThis.EW.VERSION;
   return video;
 }
@@ -52,9 +55,10 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       resolve(played);
     };
     const abort = () => finish(true);
+    const filmWait = video.dataset.moveId === 'xiangliu-big';
     const watchdog = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => finish(intro ? false : started), started ? 8000 : intro ? 4500 : 1800);
+      timer = setTimeout(() => finish(intro ? false : started), started ? 8000 : intro || filmWait ? 8000 : 1800);
     };
     const allowedNow = () => (!requireLandscape || innerWidth >= innerHeight) && !document.hidden && !gate?.classList.contains('on');
     const sync = () => {

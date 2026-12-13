@@ -1,9 +1,9 @@
 // 輸入：虛擬搖桿（觸控）、鍵盤 WASD／方向鍵、畫面按鈕。按鈕以 data-act 標記。
 const KEYS = {
-  KeyU: 'switch', KeyI: 'summon', KeyH: 'cycleTarget',
+  KeyU: 'switch', KeyH: 'cycleTarget',
   KeyJ: 'attack', Space: 'dodge', ShiftLeft: 'dodge', ShiftRight: 'dodge',
   KeyK: 'skill', KeyR: 'skill', Tab: 'switch', KeyT: 'cycleTarget', KeyY: 'cycleTarget',
-  KeyL: 'ult', KeyF: 'ult', KeyG: 'bond', KeyO: 'ult', KeyQ: 'summon', KeyE: 'interact',
+  KeyL: 'ult', KeyF: 'ult', KeyG: 'bond', KeyO: 'ult', KeyE: 'interact',
   Digit1: 'switch0', Digit2: 'switch1', Digit3: 'switch2',
 };
 const DIRS = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1],
