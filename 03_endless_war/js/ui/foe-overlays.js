@@ -78,7 +78,7 @@ export class FoeOverlays {
     return view;
   }
 
-  draw(foes, camera) {
+  draw(foes, camera, locked) {
     if (this.loading) return;
     for (const [foe, view] of this.views) {
       if (foe.dead || !foe.mesh.parent) {
@@ -100,6 +100,7 @@ export class FoeOverlays {
       }
       view ??= this.makeView(foe);
       view.root.hidden = false;
+      view.root.classList.toggle('is-locked', foe === locked);
       view.root.style.transform = `translate(${Math.round(x)-32}px,${Math.round(y)-4}px)`;
       if (view.gauge) {
         // 128px 原稿中可消耗區介於 x=17 與 120.5；左側端飾恆定。

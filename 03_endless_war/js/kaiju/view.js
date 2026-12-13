@@ -222,12 +222,52 @@ const CSS = `
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
 .kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden]{display:none}
 #kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 64px)}
-.kj-pause-panel{position:absolute;inset:0;display:grid;place-items:center;background:#030a14da;pointer-events:auto;touch-action:manipulation}
-.kj-pause-panel>div{width:min(260px,80vw);padding:22px 20px;display:grid;gap:14px;background:#0e1a2a;border:1px solid #efc56f;text-align:center}
-.kj-pause-panel h2{margin:0;font-size:clamp(21px,6vmin,32px)}
-.kj-pause-panel button{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:#1a1207;background:linear-gradient(100deg,#ffe4a2,#eca83e);border:0}
-.kj-pause-panel .kj-return{background:#172838;color:#ffe2ad;border:1px solid #bd9655}
-.kj-pause-panel button:focus-visible{outline:2px solid #0e1a2a;outline-offset:-5px}
+.kj-pause-panel{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;
+  background:radial-gradient(ellipse,#040b15a8,#020712e8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  --gold:#ffdb8f;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.kj-pause-frame{
+  width:min(600px,85vw,160dvh);padding:1px;clip-path:var(--cut);
+  background:linear-gradient(120deg,#fff3cd,#8c6f3e 33%,#ffe3a7 65%,#a27435);
+}
+.kj-pause-body{clip-path:var(--cut);background:linear-gradient(110deg,#172941,#071323 65%,#101d2d)}
+.kj-pause-panel header,.kj-pause-actions{display:flex;align-items:center;gap:12px;padding:clamp(10px,3.8dvh,21px) 5%}
+.kj-pause-panel h2{display:flex;align-items:center;gap:12px;margin:0;color:#fff1d4;letter-spacing:.06em;font:900 clamp(18px,5.8dvh,30px)/1.2 serif}
+.kj-pause-panel h2:before{content:"";height:.74em;width:.56em;background:linear-gradient(90deg,var(--gold) 34%,transparent 34% 66%,var(--gold) 66%)}
+.kj-pause-panel header:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f3c8758c,#f3c87526)}
+.kj-pause-round{order:1;color:var(--gold);font-size:clamp(12px,3.4dvh,16px);letter-spacing:.06em}
+.kj-pause-duel{display:flex;position:relative;isolation:isolate;border-block:1px solid #c39b5859;overflow:hidden;background:#081528}
+.kj-pause-side{
+  --accent:#ffbe55;position:relative;width:50%;height:clamp(114px,40dvh,210px);
+  display:flex;flex-direction:column;justify-content:end;gap:5px;padding:0 5% clamp(10px,3.5dvh,18px);
+}
+.kj-pause-side:last-child{--accent:#ff8975;text-align:right}
+.kj-pause-side .kj-plate{position:absolute;inset:0 -5% 0 0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at top,#ac4e1c,#142033 89%)}
+.kj-pause-side:last-child .kj-plate{inset:0 0 0 -5%;background:radial-gradient(ellipse at top,#345576,#101d2b 89%);clip-path:polygon(9.52% 0,100% 0,100% 100%,0 100%)}
+.kj-plate canvas{width:100%;height:100%;object-fit:cover;object-position:50% 21%}
+.kj-pause-side:last-child canvas{object-position:50% 5%}
+.kj-pause-frame[data-enemy=dijiang] .kj-pause-side:last-child canvas{object-position:50% 33%}
+.kj-plate:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 22%,#050d19ad 57%,#050d19 94%)}
+.kj-pause-duel:after{content:"";position:absolute;inset:0;background:linear-gradient(#926637,#ffe69c,#ae7431);clip-path:polygon(52.35% 0,52.65% 0,47.65% 100%,47.35% 100%)}
+.kj-pause-name{font:900 clamp(15px,4.8dvh,24px)/1.2 serif;text-shadow:0 1px 4px #000}
+.kj-pause-health{height:5px;transform:skew(-22deg);box-shadow:0 0 0 1px #fff3ce66;background:#06101c}
+.kj-pause-health i{display:block;height:100%;background:linear-gradient(0deg,var(--accent),#fff0be)}
+.kj-pause-side:last-child i{margin-left:auto}
+.kj-pause-stats{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 clamp(11px,3.3dvh,15px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.kj-pause-stats span:last-child{color:var(--accent)}
+.kj-pause-actions button{
+  flex:1;min-height:44px;padding:clamp(9px,3dvh,16px) 5px;font:inherit;font-size:clamp(14px,4dvh,19px);
+  display:flex;align-items:center;justify-content:center;gap:.7em;cursor:pointer;
+  color:#201603;background:linear-gradient(115deg,#ffe299,#e9aa47);border:1px solid #ffe5a3;clip-path:var(--cut);
+}
+.kj-pause-actions .kj-return{background:#101e2e;color:#ffe2ad;border-color:#af8e55;clip-path:none}
+.kj-pause-actions button svg{height:1em;width:1em;fill:currentColor}
+.kj-pause-actions button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.kj-pause-actions button:active{filter:brightness(.8)}
+@media (hover:hover){.kj-pause-actions button:hover{filter:brightness(1.15)}}
+@media (max-height:270px){.kj-pause-side{height:38dvh}.kj-pause-panel header,.kj-pause-actions{padding-block:6px}}
+
 #kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
 body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
 /* Story interludes use the same controls but leave the actual fight visible. */
@@ -273,16 +313,28 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   }
   root.appendChild(el);
   const pauseUI = document.createElement('div'); pauseUI.className = 'kj-pause-ui';
-  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button><button type="button" class="kj-return"></button></div></section>`;
+  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden>
+    <div class="kj-pause-frame"><div class="kj-pause-body">
+      <header><h2 id="kj-pause-title"></h2><span class="kj-pause-round"></span></header>
+      <div class="kj-pause-duel">${`<div class="kj-pause-side">
+        <div class="kj-plate" aria-hidden="true"><canvas></canvas></div>
+        <strong class="kj-pause-name"></strong><div class="kj-pause-health"><i></i></div>
+        <div class="kj-pause-stats"><span></span><span></span></div>
+      </div>`.repeat(2)}</div>
+      <div class="kj-pause-actions">
+        <button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg></button>
+        <button type="button" class="kj-return"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1h10v18H8v-2h8V3H8zM1 10l6-6v5h6v2H7v5z"/></svg></button>
+      </div>
+    </div></div></section>`;
   root.appendChild(pauseUI);
   const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
   const resumeBtn = pausePanel.querySelector('button');
   pauseBtn.setAttribute('aria-label', t('pause.title'));
   pauseBtn.title = t('pause.title');
-  pausePanel.querySelector('h2').textContent = t('pause.title');
-  resumeBtn.textContent = t('btn.resume');
+  pausePanel.querySelector('h2').textContent = t('duel.paused');
+  resumeBtn.append(t('btn.resume'));
   const menuBtn = pausePanel.querySelector('.kj-return');
-  menuBtn.textContent = t('btn.menu');
+  menuBtn.append(t('btn.menu'));
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
@@ -470,7 +522,31 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     el.append(svg);
     return () => svg.remove();
   };
+  const pauseSides = [...pausePanel.querySelectorAll('.kj-pause-side')];
+  v.pauseRound = pausePanel.querySelector('.kj-pause-round');
+  v.snapshot = m => {
+    pausePanel.querySelector('.kj-pause-frame').dataset.enemy = el.dataset.form === 'mirror' ? 'mirror' : slug;
+    pauseSides.forEach((side, i) => {
+      const actor = i ? v.fc : v.fp, stats = i ? m.c : m.p;
+      const art = actor.querySelector('img:not(.reflection),canvas:not(.kaiju-model)');
+      const plate = side.querySelector('canvas');
+      if (art && !plate.dataset.drawn) {
+        const w = art.naturalWidth || art.width, h = art.naturalHeight || art.height;
+        if (w && h) {
+          plate.width = Math.min(768, w);
+          plate.height = Math.round(h * plate.width / w);
+          plate.getContext('2d')?.drawImage(art, 0, 0, plate.width, plate.height);
+          plate.dataset.drawn = '1';
+        }
+      }
+      side.querySelector('i').style.width = Math.max(0, stats.hp / stats.maxHp * 100) + '%';
+      const [hp, qi] = side.querySelectorAll('span');
+      hp.textContent = 'HP ' + Math.max(0, Math.round(stats.hp)) + '/' + stats.maxHp;
+      qi.textContent = t('duel.energy') + ' ' + stats.energy + '/' + m.sh.energy.max;
+    });
+  };
   v.setSide = (i, name, s) => {
+    pauseSides[i].querySelector('.kj-pause-name').textContent = name;
     v.nm[i].textContent = `${name}  ${Math.round(s.hp)}/${s.maxHp}${s.berserk ? '  ' + t('dev.kaiju.berserk') : ''}`;
     if (el.classList.contains('kj-review')) {
       const label = document.createElement('strong'), hp = document.createElement('span');

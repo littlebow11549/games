@@ -154,6 +154,7 @@ export class KaijuBattle {
       if (paused) this.cutInWasInert = cutin.inert;
       cutin.inert = paused || this.cutInWasInert;
     }
+    if (paused && this.m) v.snapshot(this.m);
     v.pauseBtn.hidden = paused;
     v.pausePanel.hidden = !paused;
     this.audio?.setScenePaused?.(paused);
@@ -251,6 +252,7 @@ export class KaijuBattle {
       }
     }
     this.clock = 0;
+    if (this.userPaused) v.snapshot(m);
     while (this.alive && m.phase !== 'over') await this.round();
     if (!this.alive) return;
     await this.endScreen();
@@ -324,6 +326,7 @@ export class KaijuBattle {
   async round() {
     const { v, m } = this; this.ui = 'ready';
     v.el.classList.remove('divine-on');
+    v.pauseRound.textContent = t('dev.kaiju.round', { n: m.round + 1 });
     v.el.classList.add('round-opening');
     v.say(t('dev.kaiju.round', { n: m.round + 1 }), t('dev.kaiju.ready')); v.sup.innerHTML = '';
     if (this.evaluating) {

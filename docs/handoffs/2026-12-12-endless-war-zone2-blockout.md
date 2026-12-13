@@ -776,3 +776,12 @@ b61da18e54a4b1c6d876ae95e663d39c3fe615c1f5aad03cec9033e57f488c42  assets/source/
 - 鏡淵迷宮個人技「畢方焚天」沿用 assets/runtime/ui/ult-gallery/ 內 weiyan_bg.webp、weiyan.png、weiyan_fx.png 各 1600 × 900 與 title_weiyan_zh-Hant.png 2172 × 724。js/main.js 提前預載，js/ui/presentation.js 分開處理圖層載入，避免解碼失敗阻斷人物，出招中可補上高清圖。css/game.css 移除放大舊截圖的樣式。舊 weiyan-bifang-fentian.png（270 × 442）原檔保留供追溯，已停用。無素材改動。巨靈蓄勢繼續使用 j8 的影片與判定邏輯。
 - 本地 332 項測試全部通過，包含 tools/tests/kaiju.test.mjs 與 tools/tests/resonance-review.test.mjs。相柳戰實點月璃確認鬥氣由 0 變 1、無護盾及對拼 6000 毫秒。用 dev=all&handheld=1&stage=6-1 跳過劇情，填滿共鳴後施放衛焰個人技。在 Chromium、WebKit 各測普通載入、出招後才放行人物圖、首次人物圖斷線並模擬火羽 decode 拒絕，均確認三層與繁中字稿以原生尺寸載入，沒有請求舊截圖。尚未在實體 iPhone 驗證。
 - 本紀錄隨 js/version.js 的 j9 提交，部署狀態須以 GitHub Pages 回傳版本與檔案比對為準。
+
+<a id="20261214a1"></a>
+## 20261214a1
+
+- 前版 6727451f 已在 Pages 確認 j9 版本及 16 個發布檔。接續要求限於迷宮鎖定箭頭、巨靈戰暫停介面。
+- 03_endless_war/js/core/game.js 將明確鎖定的 targetLock.target 交給 js/ui/foe-overlays.js。css/target-lock.css 的金色向下箭頭為 32 × 28 CSS 像素 SVG，跟隨怪物實際血條投影。狀態圖示上移讓出空間。未改自動選敵、傷害、巨靈出招及蓄勢影片。
+- js/kaiju/view.js 與 js/kaiju/stage.js 使用當場已載入的雙方戰鬥圖，暫停時顯示回合、名稱、HP、鬥氣與兩個操作。沿用對戰 HUD 的名稱和劇情形態。無新下載、無圖檔替換。標題和鬥氣標示在 i18n/{zh-Hant,en,ja}.json。操作沿用 P、Esc、Tab、繼續、回選單。
+- 新增 tools/tests/target-lock.test.mjs 測試。333 項通過，17 幕巡檢無程式錯誤。以 dev=all&stage=1-1 在近距離放置 enemy01、enemy05，按目標切換，以 T 解除並測死亡清除。Chromium 手機樣式與 WebKit 均驗證鎖定。用 quickpass=1&show=arena&chapter=2-2 等入口逐場檢查，Chromium 橫向六區、桌面 1440 × 850 鏡身，檢查暫停時間停止、繼續後推進、回選單退出、三語和小螢幕。WebKit 首關及朱厭進場測試曾有網頁程序中斷，另行測試可通過，尚未確認實體 iPhone 表現。
+- 版本 js/version.js 20261214a1。交接紀錄與本版一併提交，發布後仍需核對 Pages。

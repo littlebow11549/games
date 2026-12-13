@@ -33,6 +33,8 @@
  "duel.reflect": "Reflect in the shown direction",
  "duel.result": "Battle result",
  "duel.follow": "Continue",
+ "duel.paused": "Battle paused",
+ "duel.energy": "Energy",
  "duel.strike": "Fighting Spirit",
  "duel.full": "Perfect charge",
  "duel.partial": "Fighting Spirit charged",

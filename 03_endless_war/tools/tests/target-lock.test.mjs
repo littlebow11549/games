@@ -1,3 +1,4 @@
+import './register.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { targetCandidates, chooseTarget, preferredTarget, TargetLock } from '../../js/combat/target-lock.js';
@@ -35,4 +36,28 @@ test('reticle follows the projected live foe; defeat and reset clear aim and acc
   assert.equal(lock.target,null); assert.equal(elements['#ew-target-mark'].hidden,true);
   lock.update(hero,true,.02); lock.reset();
   assert.equal(elements['#ew-target-toggle'].getAttribute('aria-pressed'),'false');
+});
+
+test('the overhead arrow follows the live lock and clears on release or death', async () => {
+  const { FoeOverlays } = await import('../../js/ui/foe-overlays.js');
+  const foes = [0, 0.5].map(x => ({
+    def: {}, mesh: { parent: {}, visible: true },
+    bar: { getWorldPosition(point) { point.x = x; return point; } },
+  }));
+  const overlays = Object.assign(Object.create(FoeOverlays.prototype), {
+    point: { project() {}, y: 0, z: 0 }, layer: { clientWidth: 390, clientHeight: 700 },
+    views: new Map(foes.map(foe => [foe, {
+      root: { style: {}, remove() {}, classList: { toggle(key, value) { this[key] = value; } } },
+      chips: { wet: { chip: {} }, poison: { chip: {} }, mark: { chip: {} } },
+    }])),
+  });
+  const marked = locked => {
+    overlays.draw(foes, { updateMatrixWorld() {} }, locked);
+    return foes.filter(foe => overlays.views.get(foe)?.root.classList['is-locked']);
+  };
+  assert.deepEqual(marked(foes[0]), [foes[0]]);
+  assert.deepEqual(marked(foes[1]), [foes[1]]);
+  assert.deepEqual(marked(null), []);
+  foes[0].dead = true;
+  assert.deepEqual(marked(foes[0]), []);
 });

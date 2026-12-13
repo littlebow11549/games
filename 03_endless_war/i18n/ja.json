@@ -33,6 +33,8 @@
  "duel.reflect": "表示の方向に反射",
  "duel.result": "決戦結果",
  "duel.follow": "次へ",
+ "duel.paused": "巨霊戦 一時停止",
+ "duel.energy": "闘気",
  "duel.strike": "闘気激突",
  "duel.full": "完全充填",
  "duel.partial": "闘気充填",

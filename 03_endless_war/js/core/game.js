@@ -261,7 +261,7 @@ export class Game {
       this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time, this.fx.ultimates?.pushIn);
       this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
-      this.foeOverlays?.draw(this.foes, this.camera);
+      this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target);
       this.renderer.render(this.scene, this.camera);
       this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
     }
