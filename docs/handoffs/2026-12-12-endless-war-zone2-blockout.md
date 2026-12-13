@@ -89,3 +89,44 @@
 - `assets/runtime/audio/sfx/harbour-rescue.m4a`  187437 B SHA256 072abac5039a7e2168ca066bea39edb2fa4cd95a2c5166cc16169769498affd2
 - `assets/runtime/audio/sfx/harbour-rise.m4a`  177189 B SHA256 5ca563571f54aa1bba56f8a4fca0418db8a9548e15fd6bd69afbf7465c7710f7
 - `assets/runtime/audio/sfx/xiangliu-big.m4a`  100061 B SHA256 ea896de9e6ff97fb326bc005e2c09c17b6dca3e26157ca6dba05aaefaaf4ef31
+
+## 20261213g8
+
+AR-053、054、055。六場巨靈戰改用獨立立繪和場景。既有影片、共鳴與巨靈支援分開處理。決戰新版美術與迷宮用 3D 角色分工，後者仍待 Dot。城市加列車與冷卻管，海港加潮水、浮標、碼頭和岸燈。第一章首領拉遠入場鏡頭，第二章補橋與退水文字。
+評測直達參數 `?quickpass=1&show=arena&chapter=2-2`，章節可改 1-2 至 5-2，6-1 直達真身，附加 &form=mirror 看鏡身。正常劇情連播不使用直達入口。
+本機 Chromium 七組決戰畫面、17 張流程巡檢、第二章模擬完成存檔與跳過帝江後接修復影片均已檢查。281 項自動測試通過。總監複驗確認朱厭鏡頭與港區敵人，指出的通行提示缺字已修。未在實體 iPhone 驗證，未代表每場都以手動實戰通關。素材原圖與 WebP 尺寸、雜湊如下。
+
+- `assets/source/pic/concept/endless_war_terrain11_station.png` 1254x1254 2754319 B SHA256 6b8aa52eebdc499caa8cbf905b0052dc8abf9c7fcbb16aa9efee2a1b9ac31326
+- `assets/source/pic/concept/endless_war_terrain12_reactor.png` 1254x1254 2883943 B SHA256 acad2e22f8387213b2d8e0fcaa938e81de31ada2115e2700b2765d0f176d10aa
+- `assets/source/pic/concept/endless_war_terrain21_port.png` 1254x1254 3301595 B SHA256 472c387c8b68bb37335a8f9c2a38d880191b4d51a35bf983037552465a73d4a1
+- `assets/source/pic/concept/endless_war_terrain_sea.png` 1254x1254 2152694 B SHA256 417bf8c692bc26faea971388a063779abbccd0da0d1e5ae5d6862edceee93b66
+- `assets/runtime/bg/endless_war_terrain11_station_0.webp` 1254x627 1035478 B SHA256 3948a692a6855886079ae6fb89b856afd3d8eb4136d067bbf2396ff9659d7191
+- `assets/runtime/bg/endless_war_terrain11_station_1.webp` 1254x627 1008170 B SHA256 d8fcc5508e058fa306cd4e97407b46bb19cb557ac7c2b1cf245cd923d4622d74
+- `assets/runtime/bg/endless_war_terrain12_reactor_0.webp` 1254x627 1030776 B SHA256 9a596b8b9be9d143f37b55257884a1feb081e3adf1ccaabacca404f2e29d8a28
+- `assets/runtime/bg/endless_war_terrain12_reactor_1.webp` 1254x627 1009120 B SHA256 a9a4323865797407f321bce8fef08f0f926cbbaab18b4240183b99f2a037d794
+- `assets/runtime/bg/endless_war_terrain21_port_0.webp` 1254x627 1205032 B SHA256 f02cb3e3fab97ba6e55d3a849a995b58d3149452055da7527b322e843448da38
+- `assets/runtime/bg/endless_war_terrain21_port_1.webp` 1254x627 1184532 B SHA256 8a332e11695910f3873b3ed84ca1d9605f8942dc26529cfb0f814395ca734af5
+- `assets/runtime/bg/endless_war_terrain_sea_0.webp` 1254x627 903410 B SHA256 b82ae27136f81eafdea1ee6bdff09e37227dd08c046033c7a42c07b6a8d08643
+- `assets/runtime/bg/endless_war_terrain_sea_1.webp` 1254x627 864604 B SHA256 e699955cc64848ee71e590a0d97dd408fc32a79f1c65661372d3fd279dbc9df4
+- `assets/source/pic/concept/endless_war_duel_beasts.png` 1254x1254 2842557 B SHA256 1e49274e12d785fac7a8aa388eebe77986f72c9280c4f398deafd471a16950b1
+- `assets/source/pic/concept/endless_war_duel_bifang.png` 1254x1254 2173998 B SHA256 b9e44d9614a36b9bded28a7068b1d47709178c8558706216f73976fef7151058
+- `assets/source/pic/concept/endless_war_duel_dijiang.png` 1254x1254 3360304 B SHA256 0c3413caca6fbcd6183262db0e8d0aeb936235527c870ea4b2ed585e4a19a04f
+- `assets/source/pic/concept/endless_war_duel_divine.png` 1254x1254 3103834 B SHA256 a6b8887bf245819fa02381ce026c561046d1f901c562c14e950b6a8cfd2c6e6f
+- `assets/source/pic/concept/endless_war_duel_sea.png` 1774x887 3135839 B SHA256 11d9e42fcbb7d5e6d7d291974807e1ea0218e078392dff13425a88ac3258d8ee
+- `assets/source/pic/concept/endless_war_duel_worlds.png` 1774x887 3204830 B SHA256 0ed3e43eacc3720954bf48e8c0d1409ec7e3ee8077ab6593f8a40b1c0e34c69a
+- `assets/runtime/bg/duel/beasts_0.webp` 627x627 551820 B SHA256 9721497b15aa43e5f4cfce0eaa2de6aee081851077511fc854ce2ecb614146f6
+- `assets/runtime/bg/duel/beasts_1.webp` 627x627 412038 B SHA256 96650fe68bc67e8a4a9a5fb52eed6afa9507037329cfa4d824d878d1ffc4553c
+- `assets/runtime/bg/duel/beasts_2.webp` 627x627 527046 B SHA256 bb65c02f3802878eb6613e86972c34692ede2516c720e15eb8cd3d927226c0ae
+- `assets/runtime/bg/duel/beasts_3.webp` 627x627 484240 B SHA256 126dbb3b8d5b1c74d7a53195d065f939544500cefc474a5f2ef53e39d869ac5a
+- `assets/runtime/bg/duel/bifang_0.webp` 1254x627 963652 B SHA256 c8d6c504e2c11ef994ed471cb4b18dcc88c0c8bfaedaf2e6aa970814978b3a3f
+- `assets/runtime/bg/duel/bifang_1.webp` 1254x627 718394 B SHA256 ae47898998a2deb375223621a1394d8dc014b3819f7ea490d8a4003db32e41d7
+- `assets/runtime/bg/duel/dijiang_0.webp` 1254x627 1474176 B SHA256 b3e64cd573dd222f92da59dbcf326f4bea75737601eabfe2bf1561a41d5c78f1
+- `assets/runtime/bg/duel/dijiang_1.webp` 1254x627 1086938 B SHA256 ff67382da0a7d0943b7853476a419cd07d3969f5e7f7e4b0eca34fc068004105
+- `assets/runtime/bg/duel/divine_0.webp` 1254x627 1276680 B SHA256 5daa2a2bae54ad08215808d554ac0ac3564fe9a372e2922b493c1383285c047d
+- `assets/runtime/bg/duel/divine_1.webp` 1254x627 1097630 B SHA256 0f0c493325a569b173487170cf1023b6c4be853a7cd5d0b5fc832fe950e666b1
+- `assets/runtime/bg/duel/sea_0.webp` 1774x444 1254014 B SHA256 cf5c2075e5ec66a2442d95ab847fc703baec536b33d2a9988a110e6284c24622
+- `assets/runtime/bg/duel/sea_1.webp` 1774x443 1272358 B SHA256 df84a7000dd23bf9827a6e9fa3228d2bf241962e5a0a50e7e934a0053d41695b
+- `assets/runtime/bg/duel/worlds_0.webp` 887x444 607160 B SHA256 77f3c1089de666b942849b8b9c74e00dc69e6ba8a5dd24f7e0ca19a900bb73d2
+- `assets/runtime/bg/duel/worlds_1.webp` 887x444 653278 B SHA256 297febe8dbfd9b3028cfa18afa4cf7b1d2ab0c7a5c882d32a54c180a5adbb07b
+- `assets/runtime/bg/duel/worlds_2.webp` 887x443 606708 B SHA256 c8b637cd5d2f3327fe79200868d06e9e05829023b98217b8ee3bde41f413a15e
+- `assets/runtime/bg/duel/worlds_3.webp` 887x443 575896 B SHA256 f4e73d9f607629f9a5de9d4d878a361e8a68cef6aec02184e0ec62e14a123230

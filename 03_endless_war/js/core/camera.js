@@ -31,7 +31,15 @@ export class CameraRig {
   }
 
   targetDist() {
-    if (this.boss && this.temple && !this.portrait) return 24;
+    const stage=this.temple ?? this.city;
+    const enemy=this.boss && stage?.boss;
+    if (enemy) {
+      const gap=Math.abs(enemy.z-stage.g.party.active.z);
+      // Leave a clear band below the HUD on entry, and close in again for melee.
+      if (!this.portrait) return THREE.MathUtils.clamp(13 + gap * (this.city ? 1.47 : 1.21), 24, 41);
+      const wide=Math.max(this.p.widthBoss, this.city ? Math.min(23.5, gap * .95 + 6.5) : Math.min(20.5, gap * .71 + 6.7));
+      return wide / (2 * Math.tan(THREE.MathUtils.degToRad(this.p.fov / 2)) * this.aspect);
+    }
     if (!this.portrait) return this.boss ? this.p.distBoss : this.p.dist;
     const halfW = (this.boss ? this.p.widthBoss : this.p.width) / 2;
     return halfW / (Math.tan(THREE.MathUtils.degToRad(this.p.fov / 2)) * this.aspect);
@@ -56,12 +64,14 @@ export class CameraRig {
 
   update(dt, target, vel, trauma, time, pushIn = 0) {
     const k = 1 - Math.exp(-CAM.follow * dt);
-    const opponent = this.boss && this.temple?.boss;
-    const midpoint = opponent && !this.portrait ? THREE.MathUtils.clamp((opponent.z-target.z)*.50-2.5,-6.5,2) : 0;
+    const opponent = this.boss && (this.temple ?? this.city)?.boss;
+    const gap=opponent ? target.z-opponent.z : 0;
+    const bossFocus = opponent ? THREE.MathUtils.clamp(this.city ? .56*gap+2.55 : .51*gap+1.35, -3, this.city ? 13.2 : 11.4) : this.p.bossBias ?? 0;
+    const midpoint = opponent && !this.portrait ? THREE.MathUtils.clamp(-gap*.46-(this.city ? 2.05 : 1.38),-11.4,4) : 0;
     const track = opponent && !this.portrait ? THREE.MathUtils.clamp((opponent.x-target.x)*.32,-3.5,3.5) : 0;
     const lx = target.x + track + vel.x * CAM.lookAhead * 0.16;
     // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
-    const lz = target.z + midpoint + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? (this.temple ? 4 : this.p.bossBias ?? 0) : 0);
+    const lz = target.z + midpoint + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? bossFocus : 0);
     this.focus.x += (lx - this.focus.x) * k;
     this.focus.z += (lz - this.focus.z) * k;
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));

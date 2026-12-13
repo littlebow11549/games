@@ -36,11 +36,11 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     showMap();
   };
   const story = (ids, onScene) => playStory(root, ids, { onScene, reduce: game.reduceMotion, save: game.save, onMap: () => { back = true; } });
-  const launch = async (n, form) => {
+  const launch = async (n, form, intro = n === 1) => {
     const { startKaiju } = await import('../kaiju/index.js');
     return new Promise((resolve, reject) => {
       startKaiju(game, n, {
-        intro: n === 1, difficulty: game.save.settings.difficulty, onExit: resolve,
+        intro, difficulty: game.save.settings.difficulty, onExit: resolve,
         skippable: true, form,
       }).catch(reject);
     });
@@ -59,6 +59,16 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         const { runMirror } = await import('./mirror.js');
         return runMirror(game, story, () => back, form => launch(6, form), mazeCleared);
       };
+      if (fightOnly && (one==='arena' || one==='arena-mirror')) {
+        const form = start==='6-1' ? (one==='arena-mirror' ? 'mirror' : 'true') : undefined;
+        if (form) await loadExtraChapter(fetchJson);
+        const outcome = await launch(Number(start[0]), form, false);
+        if (form==='true' && !back) {
+          const { shouldPlayRestoration, finishMirror } = await import('./mirror.js');
+          if (shouldPlayRestoration(outcome, game.evaluating)) await finishMirror(game, story, () => back);
+        }
+        return;
+      }
       if (one && fightOnly && start === '5-2') {
         const { showLanternEnding } = await import('./ending.js');
         return await showLanternEnding(game, true);

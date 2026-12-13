@@ -104,7 +104,7 @@ export class Game {
           const art = hero.mesh.userData.artHero;
           if (art && model) {
             art.nativeScale ??= art.model.scale.clone();
-            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides ? 1.32 : 1.16);
+            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? 1.32 : 1.16);
           }
         });
       }

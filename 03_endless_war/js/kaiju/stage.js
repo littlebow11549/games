@@ -5,7 +5,7 @@ import { createMatch, planClash, resolveClash, cpuClash, cpuChoose, chooseAction
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
 import { attachKaijuModel, SIGNATURE_MOVES } from './model.js';
-import { attachKaijuCity } from './city.js';
+import { paintArena } from './arena-art.js';
 import { prepareMoveFilm, playMoveFilm, disposeMoveFilm } from './move-film.js';
 
 const DIRS = { KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
@@ -37,9 +37,8 @@ export class KaijuBattle {
     const orb = new Image();
     orb.onload = () => this.v?.el.classList.add('orb-ready');
     orb.src = 'assets/runtime/ui/kaiju_orb.webp?v=' + globalThis.EW.VERSION;
-    this.city = attachKaijuCity(this.k.slug, this.v.el);
-    this.model = attachKaijuModel(this.k.slug, this.v.fc, this.reduce);
-    this.bifangModel = attachKaijuModel(this.k.slug, this.v.fp, this.reduce, { side: 'player' });
+    this.v.el.classList.add('painting');
+    this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (this.k.slug === 'xiangliu') this.moveFilms.c = { big: prepareMoveFilm('big', 'xiangliu') };
@@ -183,11 +182,18 @@ export class KaijuBattle {
     m.divine = this.form === 'true';
     if (this.form !== 'mirror' && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
     this.refresh();
-    if (this.evaluating && this.kaijuIndex === 0) {
-      v.supBtn.disabled = true;
-      v.say(t('dev.kaiju.ready'));
-      await Promise.race([this.wait(4500), Promise.allSettled([this.bifangModel?.ready, this.model?.ready, this.city?.ready])]);
+    v.supBtn.disabled = true;
+    v.say(t('dev.kaiju.ready'));
+    await Promise.race([this.artReady, this.wait(12000)]);
+    if (!this.alive) return;
+    // A missing image must never trap the player on the loading screen.
+    if (v.el.classList.contains('painting')) {
+      v.el.classList.remove('painting');
+      if (!['dijiang','zhuyan'].includes(this.k.slug)) {
+        this.bifangModel = attachKaijuModel(this.k.slug, v.fp, this.reduce, { side:'player' });
+      }
     }
+    this.clock = 0;
     while (this.alive && m.phase !== 'over') await this.round();
     if (!this.alive) return;
     await this.endScreen();
@@ -203,13 +209,13 @@ export class KaijuBattle {
     this.battleTalk?.remove();
     this.battleTalk = null;
     if (this.m.round > 1) return;
-    const { slug, nameZh } = this.k, key = 'duel.banter.' + slug + '.' + this.m.round;
+    const { slug, nameZh } = this.k, key = (this.form==='true' ? 'mirror.banter.' : 'duel.banter.' + slug + '.') + this.m.round;
     const first = t(key + '.c'), second = t(key + '.p');
     if (first === key + '.c' || second === key + '.p') return;
     const box = document.createElement('div');
     box.className = 'kj-banter'; box.setAttribute('aria-live', 'polite');
     const localized = t('duel.' + slug);
-    for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('dev.kaiju.me'), second]]) {
+    for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('combat.hero.weiyan.name'), second]]) {
       const p = document.createElement('p'), name = document.createElement('strong');
       name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
     }
@@ -233,6 +239,7 @@ export class KaijuBattle {
   async round() {
     const { v, m } = this; this.ui = 'ready';
     v.el.classList.remove('divine-on');
+    v.el.classList.add('round-opening');
     v.say(t('dev.kaiju.round', { n: m.round + 1 }), t('dev.kaiju.ready')); v.sup.innerHTML = '';
     if (this.evaluating) {
       v.rd.textContent = m.divine ? t('mirror.spark',{ n:0 }) : t('dev.kaiju.round', { n: m.round + 1 });
@@ -263,6 +270,7 @@ export class KaijuBattle {
       await this.waitInput(duration, finish => ({ confirm:finish }));
       this.tickers.delete(progress);
     } else await this.wait(this.battleTalk ? 2400 : 900);
+    v.el.classList.remove('round-opening');
     this.battleTalk?.remove(); this.battleTalk = null;
     this.cue(''); v.sup.classList.remove('on'); v.say('');
     v.supBtn.disabled = true; this.ui = 'transition';
@@ -289,6 +297,7 @@ export class KaijuBattle {
       this.ui = 'rewind';
       v.say(t('mirror.rewind'));
       v.el.classList.add('rewind');
+      v.reveal?.();
       this.k.nameZh = t('mirror.form2');
       m.c.hp = m.c.maxHp; this.refresh();
       await this.wait(2200);
@@ -360,7 +369,7 @@ export class KaijuBattle {
       finally { this.playingHero = false; }
       return;
     }
-    if (this.evaluating || this.k.slug === 'zhuyan' || this.form) {
+    if (this.v.el.classList.contains('painted') || this.evaluating || this.k.slug === 'zhuyan' || this.form) {
       const supportId = Object.keys(this.data.shared.support).find(key => id === 'kcut_support_' + this.data.shared.support[key].id);
       const player = supportId || !id || id.includes('_bifang_');
       const kind = supportId === 'heal' ? 'heal' : supportId ? 'shield' : !id || id.includes('reflect') ? 'reflect' : id.endsWith('_big') ? 'big' : 'small';
@@ -557,7 +566,8 @@ export class KaijuBattle {
       const still = this.reduce || v.el.classList.contains('still');
       // Keep the real arena action visible after a film or a skipped film.
       if (!still) {
-        actor?.playSignature?.(a.kind);
+        if (actor) actor.playSignature?.(a.kind);
+        else this.fx(att, 'strike-'+a.who, signature.cue+160);
         await this.wait(signature.cue);
         if (!this.alive) return;
       }
@@ -567,7 +577,7 @@ export class KaijuBattle {
       else this.liveImpact(a.who,a.kind);
     } else {
       this.fx(att, `lunge-${a.who}`, 500);
-      if (this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
+      if (v.el.classList.contains('painted') || this.evaluating || this.k.slug === 'zhuyan' || this.form) this.liveImpact(a.who, a.kind);
       else if (!played) await this.cut(a.cutscene);
     }
     if (!this.alive) return;

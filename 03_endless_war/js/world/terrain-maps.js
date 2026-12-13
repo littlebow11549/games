@@ -24,13 +24,17 @@ function request(key) {
   return cache.get(key);
 }
 export async function warmTerrain(id) {
-  const keys={'2-2':['22_station','22_tidal_court','22_xiangliu']}[id]??[];
+  const keys={
+    '1-1':['_sea','11_station'], '1-2':['_sea','12_reactor'],
+    '2-1':['_sea','21_port'], '2-2':['_sea','22_station','22_tidal_court','22_xiangliu']
+  }[id]??[];
   for(const key of cache.keys()) if(!keys.includes(key))cache.delete(key);
   await Promise.all(keys.map(request));
 }
 export function terrainMap(key) {
   const map=new THREE.Texture();
   map.colorSpace=THREE.SRGBColorSpace;
+  if(key==='_sea') map.wrapS=map.wrapT=THREE.MirroredRepeatWrapping;
   map.anisotropy=4;
   request(key).then(img=>{if(img){map.image=img;map.needsUpdate=true;}});
   return map;

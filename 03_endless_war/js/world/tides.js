@@ -53,8 +53,13 @@ export class Tides {
     if (this.data.escort) return !this.steps.sluice;
     return i<2 ? !k.has('tide1') : !k.has('tide2');
   }
+  waterSpan(i) {
+    const [,z,,v] = this.data.water[i];
+    const drained = !this.data.escort && i===1 ? (this.steps.tidehall ?? 0) / 3 : 0;
+    return (v-z) * Math.max(0,1-drained);
+  }
   speed(h) {
-    return this.data.water.some((r,i)=>this.wet(i) && inside(h,r)) ? this.data.slow : 1;
+    return this.data.water.some((r,i)=>this.wet(i) && inside(h,r) && Math.abs(2*h.z-r[1]-r[3]) < this.waterSpan(i)) ? this.data.slow : 1;
   }
   waveReady(r,st) {
     if (r.id==='tidehall') return (this.steps.tidehall??0) > st.wave+1;

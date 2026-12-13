@@ -35,6 +35,7 @@ export async function levelArt(id) {
 
 // Warm only the models used in this dungeon. Reuse the parsed GLBs when
 // spawning waves, including on retries. Failed reads must surface in Loading.
+const warmedEnemies = new Map();
 export async function prepareStageArt(id) {
   const actors = ['model01','model02','model03','enemy01','enemy02','enemy03','enemy04'];
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
@@ -44,7 +45,9 @@ export async function prepareStageArt(id) {
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = warmTerrain(id);
   await Promise.all(actors.map(async key => {
-    if (!await load(key)) throw new Error('Could not load ' + key);
+    const data = await load(key);
+    if (!data) throw new Error('Could not load ' + key);
+    if (key.startsWith('enemy')) warmedEnemies.set(key,data);
   }));
   await surfaces;
 }
@@ -434,7 +437,7 @@ export function enableEnemy(foe) {
   const key = foe.def.model;
   const spec = enemyClips[key];
   if (!spec || !['1-1','1-2','2-1','2-2','6-1'].includes(stage?.id)) return;
-  return load(key).then(data => {
+  const attach = data => {
     const {mesh,bar} = foe;
     if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;
     const model = clone(data.scene);
@@ -461,7 +464,9 @@ export function enableEnemy(foe) {
       for (const {n} of mats) n.dispose();
     });
     tickEnemy(foe,0);
-  });
+  };
+  if (warmedEnemies.has(key)) return attach(warmedEnemies.get(key));
+  return load(key).then(attach);
 }
 
 export function tickEnemy(foe, dt) {

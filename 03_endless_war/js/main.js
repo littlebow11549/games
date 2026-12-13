@@ -452,6 +452,9 @@ async function boot() {
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
+  else if (quickPass && q.get('show') === 'arena' && /^(?:[1-5]-2|6-1)$/.test(q.get('chapter'))) {
+    void game.review.run(q.get('chapter'), true, q.get('form') === 'mirror' ? 'arena-mirror' : 'arena');
+  }
   else if (quickPass && q.get('show') === 'duel' && /^[1-5]-2$/.test(q.get('chapter'))) void game.review.run(q.get('chapter'),false,true);
   else if (quickPass && q.get('show') === 'prologue') void game.review.run('1-2', false, true);
   else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);

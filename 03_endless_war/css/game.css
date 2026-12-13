@@ -1138,3 +1138,6 @@ body:has(#kj) #cutin.on { z-index:9010; }
   #bossbar .bb-name { font-size:14px; }
   #bossbar .bb-head span {font-size:10px;}
 }
+@media (orientation:landscape) {
+  body:has(#bossbar:not([hidden])) .ew-quick-bar:not(:has([open])) { left:31%; }
+}

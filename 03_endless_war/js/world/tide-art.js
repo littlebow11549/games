@@ -33,14 +33,15 @@ export function installTideArt(sys) {
     root.add(o); return o;
   }
   const current=keep(makeCurrent());
-  const ocean=keep(water(clock,current,temple?0x073334:0x092749,1));
-  const shallow=keep(water(clock,current,0x098489,.43)), deep=keep(water(clock,current,0x031427,.94));
+  const waves=keep(terrainMap('_sea'));
+  const ocean=keep(water(clock,current,waves,temple?0x073334:0x092749,1));
+  const shallow=keep(water(clock,current,waves,0x098489,.43)), deep=keep(water(clock,current,waves,0x031427,.94));
   mesh(plane,ocean,55,-.8,80,220,1,280);
-  const court=temple&&keep(terrainMap('22_tidal_court'));
+  const court=keep(terrainMap(temple?'22_tidal_court':'21_port'));
   const hydra=temple&&keep(terrainMap('22_xiangliu'));
   const station=temple&&keep(terrainMap('22_station'));
   const slabs=[];
-  const painted=new Set(temple?['start','tidehall','boss','eliteroom','drain']:[]);
+  const painted=new Set(temple?['start','tidehall','boss','eliteroom','drain']:['start','harbor','market','boathouse','lighthouse','vault']);
   const deck=floorMaterial(keep,clock,current,temple);
   // One floor batch, continuous UVs across corridor joins.
   const pos=[],uv=[],indices=[];
@@ -54,7 +55,7 @@ export function installTideArt(sys) {
   geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   geo.setIndex(indices);geo.computeVertexNormals();
   mesh(geo,deck,0,0,0).receiveShadow=true;
-  if(temple) {
+  {
     const paint=courtMaterial(keep,clock,current,court);
     for (const r of map.rooms) if (painted.has(r.id)) {
       const slab=mesh(plane,paint,r.cx,.006,r.cz,r.w,1,r.h);
@@ -96,9 +97,49 @@ export function installTideArt(sys) {
     mesh(plane,brass,r.cx,.018,r.cz,size,1,size).renderOrder=-5;
   }
   const pool=(a,mat,y)=>mesh(plane,mat,(a[0]+a[2])/2,y,(a[1]+a[3])/2,a[2]-a[0],1,a[3]-a[1]);
+  // Keep a short trail of real contact positions; no new geometry or allocation per step.
+  const wakes=shallow.uniforms.wakes.value;
+  let lastSplash=0;
+  function footsteps(){
+    const h=g.party.active, t=clock.value, last=wakes[0];
+    if(t-lastSplash<.18 || Math.hypot(h.x-last.x,h.z-last.y)<.36 || sys.speed(h)>=1)return;
+    const pulse=wakes.pop();
+    pulse.set(h.x,h.z,t);
+    wakes.unshift(pulse);
+    lastSplash=t;
+  }
   const pools=sys.data.water.map(a=>pool(a,shallow,.029));
   const holes=sys.data.deep.map(a=>pool(a,deep,.039));
   for (const surface of [...pools,...holes]) surface.renderOrder=-4;
+  // A physical float line makes the deep-water return boundary readable even when still.
+  const buoys=[];
+  const sphere=keep(new THREE.SphereGeometry(.176,12,8));
+  const vermilion=solid(0xf9611c),ivory=glow(0xffe0a2);
+  const stripe=keep(new THREE.CylinderGeometry(.18,.18,.079,12));
+  const line=keep(new THREE.CylinderGeometry(.026,.026,1,6));
+  for(const [x,z,u,v] of sys.data.deep){
+    const group=new THREE.Group();root.add(group);buoys.push(group);
+    const parts=new Map();
+    const mark=(geo,mat,x,z)=>{
+      if(!parts.has(geo))parts.set(geo,{mat,transforms:[]});
+      const marker=new THREE.Object3D();
+      marker.position.set(x,.127,z);
+      parts.get(geo).transforms.push(marker);
+      return marker;
+    };
+    for(const [a,b,w,d] of [[x,z,u-x,0],[u,z,0,v-z],[u,v,x-u,0],[x,v,0,z-v]]){
+      const count=Math.ceil(Math.abs(w+d)/1.28);
+      const rope=mark(line,bronze,a+w*.5,b+d*.5);
+      rope.scale.y=Math.abs(w+d); if(w)rope.rotation.z=Math.PI/2;else rope.rotation.x=Math.PI/2;
+      for(let i=0;i<count;i++)for(const [geo,mat] of [[sphere,vermilion],[stripe,ivory]])
+        mark(geo,mat,a+w*i/count,b+d*i/count);
+    }
+    for(const [geo,{mat,transforms}] of parts) {
+      const batch=keep(new THREE.InstancedMesh(geo,mat,transforms.length));
+      transforms.forEach((item,i)=>{item.updateMatrix();batch.setMatrixAt(i,item.matrix);});
+      group.add(batch);
+    }
+  }
   const controls=[];
   // Port cargo and temple buttresses are outside the playable hull and door gaps.
   for (const r of map.rooms) {
@@ -136,7 +177,7 @@ export function installTideArt(sys) {
     }
     controls.push({id,c,halo,cap});
   }
-  const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:court,station});
+  const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:temple&&court,station,waves});
   let bossArt;
   const sprites=new Map();
   function token(obj,file,size,height) {
@@ -176,7 +217,7 @@ export function installTideArt(sys) {
       }
     },
     update(dt){
-      if(!g.reduceMotion)clock.value+=dt;
+      if(!g.reduceMotion) {clock.value+=dt; footsteps();}
       if(court?.image && slabs.length) {
         for(const slab of slabs)slab.visible=true;
         slabs.length=0;
@@ -193,9 +234,13 @@ export function installTideArt(sys) {
       }
       pools.forEach((p,i)=>{
         p.visible=sys.wet(i);
-        if (temple && i===1) p.scale.z=(sys.data.water[i][3]-sys.data.water[i][1])*(1-(sys.steps.tidehall??0)/3);
+        if (temple && i===1) p.scale.z=sys.waterSpan(i);
       });
       holes.forEach(p=>p.visible=sys.wet(0));
+      for(const group of buoys) {
+        group.visible=sys.wet(0);
+        group.position.y=.037*Math.sin(clock.value*3.42);
+      }
       for(const {id,c,halo,cap} of controls) {
         if(!c) continue;
         const done=sys.steps[id]>=c.steps || stage.rooms[id].cleared;

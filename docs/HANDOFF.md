@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[第一、二章迷宮與六場巨靈戰 g8](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g8)。
+
 《無盡之戰》[港區七鏡、相柳巨靈大招、移除獸魂 g6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g6)。
 
 《無盡之戰》[深海神殿與首領血條 g5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g5)。

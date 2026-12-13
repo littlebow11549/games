@@ -163,9 +163,10 @@ export function floorMaterial(keep,clock,current,temple) {
   return keep(mat);
 }
 
-export function water(clock,current,tint,depth) {
+export function water(clock,current,waves,tint,depth) {
   return new THREE.ShaderMaterial({
-    uniforms:{seaTime:clock,current:{value:current},tint:{value:new THREE.Color(tint)},depth:{value:depth}},
+    uniforms:{seaTime:clock,current:{value:current},waves:{value:waves},
+      wakes:{value:Array.from({length:4},()=>new THREE.Vector3(0,0,-10))},tint:{value:new THREE.Color(tint)},depth:{value:depth}},
     transparent:depth<1,depthWrite:depth===1,
     vertexShader:`varying vec2 ground,local;
       void main(){
@@ -175,28 +176,47 @@ export function water(clock,current,tint,depth) {
       }`,
     fragmentShader:flow+`
       varying vec2 ground,local;
+      uniform sampler2D waves;
       uniform float depth;
-      uniform vec3 tint;
+      uniform vec3 wakes[4], tint;
       void main(){
-        vec3 l=seaLight(ground);
-        vec2 uv=ground*vec2(.034,.14);
-        float w=texture2D(current,uv+vec2(.002,.009)*seaTime+.05*l.z).r;
-        float s=texture2D(current,uv.yx*1.86-vec2(.023,.008)*seaTime).g;
-        float glint=pow(max(0.,w*.75+s*.46),8.)*(.21+.79*l.x);
-        vec3 c=tint*(.42+w*w+l.x*.62)+vec3(.06,.84,.89)*l.y*.22;
-        c+=vec3(.38,.79,.92)*glint*.55;
+        float t=seaTime;
+        vec2 wind=vec2(.061,.022);
+        vec2 swell=texture2D(current,ground*.038-wind*t*.19).rg-.5;
+        vec2 crosswind=texture2D(current,ground.yx*.13+wind.yx*t*.72).gr-.5;
+        vec2 p=ground+swell*.71+crosswind*.11;
+        // Separate long swells and capillary waves; neither scrolls with the camera.
+        vec3 a=texture2D(waves,p*.072-t*wind*.28).rgb;
+        vec3 b=texture2D(waves,mat2(.81,-.58,.58,.81)*p*.116+t*wind.yx*.48).rgb;
+        float crest=max(a.g,b.g*.81);
+        vec3 c=(a*.85+b*.54)*(.78+.7*swell.y)+tint*(.18+.24*swell.x);
+        float glitter=smoothstep(.13,.62,crest+crosswind.x*.19);
+        float lantern=pow(max(0.,cos(p.x*.88+crosswind.x*3.+swell.y*2.)),14.);
+        c+=glitter*vec3(.37,.73,.83)+vec3(1.,.44,.115)*lantern*(.014+crest*.78);
         float alpha=depth;
         if(depth<1.) {
           vec2 edge=min(local,1.-local);
-          float e=min(edge.x,edge.y);
-          float coast=e+(s-.45)*.066+(w-.47)*.052;
-          float foam=1.-smoothstep(.0,.035,abs(coast-.052));
-          float fall=smoothstep(.055,.17,coast);
+          float distanceToBank=min(edge.x,edge.y);
+          float coast=distanceToBank+.108*swell.y+.079*crosswind.x+.048*sin(p.x*2.1+p.y+t*.54);
+          float foam=1.-smoothstep(.004,.042,abs(coast-.052));
           float plunge=step(.8,depth);
-          c*=1.-.58*fall*plunge;
-          c+=vec3(.18,.64,.72)*foam*(.18+1.6*l.y+.38*w)*(.37+.63*plunge);
-          c+=vec3(.01,.19,.26)*plunge*(1.-fall);
-          alpha=smoothstep(-.012,.065,coast)*min(.97,depth+.25*foam);
+          float shallows=1.-smoothstep(.05,.22,coast);
+          c+=vec3(.003,.073,.072)*(.53+shallows);
+          c*=1.-.79*plunge*(1.-shallows);
+          float spindrift=foam*(.12+min(1.,crest*5.)+crosswind.y*.37);
+          c+=vec3(.59,.96,1.)*spindrift*(.21+.88*plunge);
+          alpha=smoothstep(.0,.116,coast+.071*plunge)*min(.99,depth+.32*foam+glitter);
+          if(plunge<.5) {
+            float ripple=0.;
+            for(int i=0;i<4;++i) {
+              float age=t-wakes[i].z;
+              float d=length(ground-wakes[i].xy+crosswind*.24);
+              float dr=d-.13-age*1.63;
+              ripple+=(1.-smoothstep(.01,.135,abs(dr)))*(1.-smoothstep(.08,.74,age));
+            }
+            c+=vec3(.32,.85,1.)*ripple;
+            alpha=min(1.,alpha+.45*ripple);
+          }
         }
         gl_FragColor=vec4(c,alpha);
         #include <colorspace_fragment>

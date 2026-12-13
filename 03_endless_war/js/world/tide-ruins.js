@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { SCREEN } from '../combat/screen-light.js';
 import { randomStream } from './tide-surface.js';
 
-export function ruins(sys,{keep,mesh,root,clock,plane,art,station}) {
+export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   const {map}=sys.s, temple=!!art, rand=randomStream(226);
   const groups=new Map();
   const glow=keep(new THREE.RingGeometry(.57,.615,32).rotateX(-Math.PI/2));
@@ -69,6 +69,57 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station}) {
     }
   }
   const walk=(x,z,margin)=>map.walk.some(q=>x>=q.x0-margin&&x<=q.x1+margin&&z>=q.z0-margin&&z<=q.z1+margin);
+  // Crossings have fixed bollards and ropes. Link gaps remain open.
+  let beacon;
+  if(!temple) {
+    const spar=lathe([[.86,0],[.96,.08],[.89,.21],[.76,.25],[.72,1.75],[.98,1.81],[1,1.96],[.76,2],[0,2]],12);
+    const lens=lathe([[0,0],[.5,.03],[.88,.24],[1,.65],[.84,.94],[.5,1.1],[0,1.1]],12);
+    for(const r of map.rooms) {
+      if(!['start','harbor','market','boathouse','lighthouse','sluice'].includes(r.id)) continue;
+      for(const side of [-1,1]) {
+        const z=(side===1?r.z1:r.z0)+.52*side;
+        let last=null;
+        const count=Math.ceil(r.w/2.55);
+        for(let j=0;j<=count;j++) {
+          const x=r.x0+.36+(r.w-.72)*j/count;
+          if(walk(x,z,.46)){last=null;continue;}
+          const height=side>0?1.36:1.84;
+          add(spar,stone,0x603d2b,x,-1,z,.28,height/2,.28);
+          for(let k=0;k<3;k++) add(band,gild,k===2?metal:antique,x,height-1.4+k*.11,z,.235,.28,.235);
+          if(j%2===0 && side<0) {
+            add(lens,light,0xffbe61,x,.83,z,.175,.37,.175);
+            add(base,gild,antique,x,1.19,z,.23,.24,.23);
+            add(base,gild,metal,x,.77,z,.22,.16,.22);
+          }
+          if(last!==null&&!walk((x+last)/2,z,.45)){
+            const dx=(x-last)/7;
+            for(let k=0;k<7;k++){
+              const u=(k+.5)/7;
+              add(box,stone,0xc8965d,last+dx*(k+.5),height-1.23-.27*Math.sin(u*Math.PI),z,dx*1.12,.064,.064,0,-.85*Math.cos(u*Math.PI)/(x-last));
+            }
+          }
+          last=x;
+        }
+      }
+    }
+    // Twelve-sided lamp chamber at the actual defence site.
+    const r=map.byId.lighthouse;
+    const x=r.cx-.96,z=r.z0-2.2;
+    const tower=lathe([[1.78,0],[1.66,.8],[1.54,.96],[1.15,4.31],[1.45,4.65],[1.52,4.8],[0,4.8]],18);
+    add(tower,stone,0xa4b2af,x,-.94,z,1,1,1);
+    for(let j=0;j<3;j++)trim(x,.36+j*1.55,z,1.55-.136*j);
+    add(base,gild,antique,x,3.56,z,1.54,.78,1.54);
+    add(lens,light,0xffdf94,x,4.02,z,.91,1.41,.91);
+    for(let j=0;j<10;j++)add(box,stone,0x142332,x+1.08*Math.sin(.628*j),4.8,z+1.08*Math.cos(.628*j),.11,1.76,.11);
+    add(base,gild,metal,x,5.66,z,1.54,.61,1.54);
+    const dome=lathe([[1.65,0],[1.39,.19],[.75,.78],[.12,.91],[0,1.42]]);
+    add(dome,stone,0x267d7f,x,5.94,z,1,1,1);
+    const beam=keep(new THREE.ConeGeometry(1.88,11,24,1,true).rotateZ(Math.PI/2).translate(5.5,0,0));
+    const beamMat=keep(new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      vertexShader:'varying float fade;void main(){fade=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'varying float fade;void main(){gl_FragColor=vec4(1.,.81,.43,.3*fade*fade);}'}));
+    beacon=mesh(beam,beamMat,x,4.81,z);
+  }
   const rear=station&&keep(new THREE.MeshBasicMaterial({map:station,transparent:true,depthWrite:false}));
   const upright=keep(new THREE.PlaneGeometry());
   for (const r of map.rooms) {
@@ -100,12 +151,15 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station}) {
   // Nine recessed shafts, riveted collars and a moving optical vortex below the lip.
   const wellFace=keep(new THREE.CircleGeometry(.92,40).rotateX(-Math.PI/2));
   const well=keep(new THREE.ShaderMaterial({
-    uniforms:{phase:clock},vertexShader:`varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 v;uniform float phase;
+    uniforms:{phase:clock,sea:{value:waves}},vertexShader:`varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 v;uniform float phase;uniform sampler2D sea;
       void main(){
-        float r=length(v)*2.;float a=atan(v.y,v.x)+r*6.+phase;
-        float s=pow(.5+.5*cos(a*4.+sin(7.*r-phase)),5.);
-        vec3 c=vec3(.002,.016,.033)+vec3(.01,.36,.39)*(s*.6+pow(r,8.))*r;
+        float r=length(v)*2.;float a=phase*1.9+2.9*log(.14+r);
+        vec2 q=mat2(cos(a),-sin(a),sin(a),cos(a))*v;
+        vec3 flow=texture2D(sea,q+.5).rgb;
+        float foam=smoothstep(.075,.24,flow.b+.052*sin(35.*r+phase*4.));
+        vec3 c=vec3(.002,.016,.033)+r*(flow*1.8+vec3(.05,.43,.47)*pow(r,6.)
+           +vec3(.35,.82,.83)*foam*(.25+pow(r,3.)));
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`}));
@@ -148,6 +202,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station}) {
   let lastX,lastZ;
   const tint=new THREE.Color();
   function update() {
+    if(beacon)beacon.rotation.y=.6*Math.sin(clock.value*.86)-.39;
     for(const [m,p] of signals)m.visible=sys.hazard?.well===p;
     const h=sys.s.g.party.active;
     locator.position.set(h.x,.094,h.z);

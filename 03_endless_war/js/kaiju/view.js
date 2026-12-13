@@ -1,5 +1,6 @@
 // 巨獸決戰畫面：橫式側視、城市層、巨獸和 HUD。只負責 DOM 與樣式，不含規則。字串走 i18n（dev.kaiju.*）。
 import { t } from '../core/i18n.js';
+import { energyTrail } from './arena-art.js';
 
 const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
@@ -24,9 +25,9 @@ const CSS = `
 }
 
 /* Use the complete illustration until the stage and both actors can replace it together. */
-#kj[data-kaiju=zhuyan]:not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg),
-#kj[data-kaiju=zhuyan]:not(.city-ready,.city-webgl) .fighter{visibility:hidden}
-#kj[data-kaiju=zhuyan]:not(:has(.bifang.has-model):has(.kaiju.has-model)) .bgimg{visibility:visible}
+#kj[data-kaiju=zhuyan]:not(.painted):not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg),
+#kj[data-kaiju=zhuyan]:not(.painted):not(.city-ready,.city-webgl) .fighter{visibility:hidden}
+#kj[data-kaiju=zhuyan]:not(.painted):not(:has(.bifang.has-model):has(.kaiju.has-model)) .bgimg{visibility:visible}
 #kj.illustrated .bgimg{background:var(--kj-scene) center 23%/cover;filter:blur(15px) brightness(.47);transform:scale(1.12)}
 #kj.illustrated .kaiju{right:0;bottom:0;width:min(63vw,138vh);height:100%;background:var(--kj-scene) center 6%/cover no-repeat;
   mask-image:linear-gradient(90deg,transparent,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 29%)}
@@ -265,27 +266,6 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   pausePanel.querySelector('h2').textContent = t('pause.title');
   resumeBtn.textContent = t('btn.resume');
   const q = (s) => el.querySelector(s);
-  // Port the authored 2.5D environment planes, not the prototype controls or actor sprites.
-  if (slug === 'zhuyan') {
-    const layers = ['far', 'city', 'deck', 'scale', 'gravel', 'fore'];
-    const ver = globalThis.EW?.VERSION ?? '';
-    const ready = layers.map(async (name, i) => {
-      const img = new Image();
-      img.src = `assets/runtime/bg/kaiju01/${name}.webp?v=${ver}`;
-      await img.decode();
-      const layer = document.createElement('div'); layer.className = 'city-layer';
-      layer.dataset.layer = name;
-      layer.style.setProperty('--kj-layer', `url("${img.src}")`);
-      layer.style.zIndex = i;
-      return layer;
-    });
-    Promise.all(ready).then((planes) => {
-      if (!el.isConnected) return;
-      q('.city-layers').append(...planes.slice(0, 4));
-      q('.city-fore').append(...planes.slice(4));
-      el.classList.add('city-ready');
-    }).catch(() => {}); // Missing layers must leave the existing city intact.
-  }
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), arrow: q('.arrow'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
@@ -369,11 +349,12 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     const player = who === 'p', shield = ['block', 'reflect', 'heal', 'shield'].includes(kind);
     const x = shield ? (player ? 23 : 77) : kind === 'big' ? 52 : player ? 66 : 34;
     const y = shield ? 52 : 58;
-    const colors = shield ? ['#69ddec','#f1ffff','#77f4f040'] : player ? ['#ff752e','#fff1aa','#ff95375e'] : ['#c39861','#ffe8bc','#a2764e73'];
+    const colors = shield ? ['#69ddec','#f1ffff','#77f4f040'] : player ? ['#ff752e','#fff1aa','#ff95375e'] : ['var(--enemy-light,#c39861)','#fff4ee','color-mix(in srgb,var(--enemy-light,#a2764e) 44%,transparent)'];
     Object.entries({'--ix':x+'%','--iy':y+'%','--edge':colors[0],'--flare':colors[1],'--dust':colors[2],
       '--tilt':(player ? -18 : 18)+'deg','--spread':kind==='big'?'400px':'260px'}).forEach(([k,val])=>effect.style.setProperty(k,val));
     function add(cls){ const n=document.createElement('i'); n.className=cls; effect.append(n); return n; }
     add('k-wave');
+    if (!reduce) energyTrail(el, effect, who, kind);
     if (!shield) { add('k-slice'); add('k-dust'); }
     const total = kind==='big' ? 13 : 8;
     if (!reduce) for (let j=0;j<total;j++){

@@ -1,0 +1,92 @@
+/* AR-055. Keep the combat transform on the outer slot, never stretch the painting. */
+#kj.painting .world { visibility:hidden; }
+#kj.painted .world { isolation:isolate; background:#060b16; }
+#kj.painted .bgimg { background:none; }
+#kj.painted .bgimg > *,#kj.painted .city-layers img,#kj.painted .city-fore img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+#kj.painted .bgimg:after { background:linear-gradient(#05132bbb, #040d2338 33%, #0c0c1e33 69%, #030718cb); }
+#kj.painted .world:after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#02081387,transparent 23% 73%,#030717b0), radial-gradient(ellipse at center,transparent 50%,#01041355);
+}
+#kj.painted .world .fighter {
+  width:45%; height:71%; bottom:13%; background:none; mask-image:none; -webkit-mask-image:none; clip-path:none;
+  isolation:isolate; --light:#ff8e28; animation:none;
+}
+#kj.painted .world .bifang { left:3%; }
+#kj.painted .world .kaiju { right:3%; --light:var(--enemy-light); }
+#kj.painted .world .fighter > :is(canvas,img) {
+  width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;
+  filter:drop-shadow(0 5px 4px #040419b5) drop-shadow(0 0 3px color-mix(in srgb,var(--light) 60%,transparent));
+}
+#kj.painted .fighter::before,#kj.painted .fighter::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+}
+#kj.painted .fighter::before { inset:0;
+  background:radial-gradient(closest-side, color-mix(in srgb,var(--light) 58%,transparent),transparent);
+}
+#kj.painted .fighter::after { inset:92% 12% -6%; border-radius:50%;
+  background:radial-gradient(closest-side,#020718dd 12%,#0807218c 56%,transparent);
+}
+#kj.painted .fighter.guard::after { inset:0 16%; border:2px solid #c4ffff;
+  background:radial-gradient(closest-side,transparent 61%,#65faff75);box-shadow:0 0 24px #3ef8ffad;z-index:1;
+}
+#kj.painted[data-kaiju=kui] .kaiju img { transform:scaleX(-1); }
+#kj.painted[data-form=true] .world .fighter { height:77%; width:49%; bottom:9%; }
+#kj.painted[data-form=true] .world .bifang { left:1%; --light:#ffbc37; }
+#kj.painted[data-form=true] .world .kaiju { right:1%; }
+#kj.painted[data-form=mirror] .world .fighter:not(.revealed) { height:85%; bottom:0; mask-image:linear-gradient(black 73%,transparent 100%); }
+#kj.painted[data-form=mirror] .world .fighter:not(.revealed):after { display:none; }
+#kj.painted.divine-on .bifang::before { inset:-25%; opacity:1; filter:brightness(1.7); }
+#kj.painted .arena-lights { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; }
+#kj.painted .arena-lights i { position:absolute; width:2px;height:4px;border-radius:50%;
+  color:#ff9c37; background:#fffcdb; box-shadow:0 0 4px 1px currentColor,0 0 12px 3px currentColor;
+  animation:arena-lift ease-out infinite; opacity:0;
+}
+#kj.painted .arena-lights i:nth-child(even) { color:var(--enemy-light);height:2px; }
+#kj.painted .world .fighter.lunge-p { transform:translateX(23vw); }
+#kj.painted .world .fighter.lunge-c { transform:translateX(-23vw); }
+#kj.painted .world .fighter.strike-p { transform:translateX(5vw); }
+#kj.painted .world .fighter.strike-c { transform:translateX(-5vw); }
+#kj.painted .world .fighter:is(.lunge-c,.lunge-p,.strike-p,.strike-c) { z-index:1;transition:transform .17s cubic-bezier(.14,.87,.29,1); }
+#kj.painted:not(.still) .bifang canvas,#kj.painted:not(.still)[data-form=true] .kaiju canvas {
+  animation:arena-hover 3.8s ease-in-out infinite alternate;
+}
+#kj.painted:not(.still)[data-form=true] .kaiju canvas { animation-delay:-2s; }
+#kj.painted:not(.still)[data-form=true] .fighter::before { animation:arena-burn 2s ease-in-out infinite alternate; }
+#kj.painted.still .arena-lights { display:none; }
+#kj.painted.still .world .fighter { transform:none; }
+#kj.painted .k-impact { mix-blend-mode:screen; }
+#kj.painted.clashing .world { filter:brightness(.66); }
+@keyframes arena-lift {
+  0% {opacity:0;transform:translate(0,0)} 16% {opacity:.88} 100% {opacity:0;transform:translate(4vw,-55vh)}
+}
+@keyframes arena-hover { from {translate:0 0} to {translate:0 -1.4vh} }
+@keyframes arena-burn { from {opacity:.6} to {opacity:1;inset:-12%} }
+#kj.painting .world :is(.fighter,.bgimg) { background:none; }
+#kj.painted.round-opening .banner:not(:empty) {
+  z-index:4; width:fit-content; min-width:0; max-width:32vw; aspect-ratio:auto;
+  padding:3px 2.4vw; top:clamp(22px,7vh,48px);
+  background:linear-gradient(90deg,transparent,#071625e6 20% 80%,transparent);
+  border-image:linear-gradient(90deg,transparent,#c49a4d,transparent) 1;
+  border-block:1px solid transparent; margin:auto;
+}
+#kj.painted.round-opening .banner:not(:empty)::before,#kj.painted.round-opening .banner:not(:empty)::after { display:none; }
+#kj.painted.round-opening.kj-review .banner:not(:empty) b { display:none; }
+#kj.painted.round-opening .banner:not(:empty) b { font-size:clamp(13px,3.8vh,18px); }
+#kj.painted.round-opening .banner:not(:empty) small {
+  margin:0; font-size:clamp(12px,3.5vh,17px);color:#ffdfa4;letter-spacing:.12em;line-height:1.4;
+}
+#kj.painted.round-opening .mid-hud .tug { visibility:hidden; }
+#kj .arena-trail {
+  position:absolute; inset:0; width:100%; height:100%; fill:none; stroke:#fff9dc;
+  stroke-linecap:round; stroke-linejoin:bevel;
+  filter:drop-shadow(0 0 2px var(--edge)) drop-shadow(0 0 6px var(--edge));
+}
+#kj .arena-trail path { stroke-dasharray:70 130; animation:arena-volley .46s ease-out both; }
+@keyframes arena-volley {
+  from { stroke-dashoffset:72; opacity:0; }
+  23% { opacity:1; }
+  70% { opacity:.9; }
+  to { stroke-dashoffset:-105; opacity:0; }
+}

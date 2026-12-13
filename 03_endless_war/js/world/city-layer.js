@@ -1,3 +1,6 @@
+import { serviceTier } from './city-props.js';
+import { terrainMap } from './terrain-maps.js';
+import { makeCurrent, water } from './tide-surface.js';
 import { contactShadows } from './contact-shadows.js';
 import { SCREEN } from '../combat/screen-light.js';
 // AR-046. All positions use the dungeon's world coordinates. Art is never a collider.
@@ -86,11 +89,15 @@ function deckLights(map) {
 
 // Keep the baked hex tiles. A broken band of skylights throws long, interrupted
 // shadows; water stains and soot vary in world space, not with the camera.
-function daylight(mesh, reactor, clock, tex) {
+function daylight(mesh, reactor, clock, tex, map,art) {
+  // Room-local UVs keep the seal centred on each plaza. The outer catwalks keep their baked surface.
+  const bounds=map.rooms.map(r=>new THREE.Vector4(r.x0,r.z0,1/r.w,1/r.h));
   const mat = mesh.material = mesh.material.clone();
   mat.customProgramCacheKey = () => 'city-deck-' + Number(reactor);
   mat.onBeforeCompile = s => {
     s.uniforms.uCityTime = clock;
+    s.uniforms.uPlate={value:art};
+    s.uniforms.uBounds={value:bounds};
     s.uniforms.uLamps = {value:tex};
     s.vertexShader = 'varying vec2 deck;\n' + s.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\ndeck = (modelMatrix*vec4(position,1.)).xz;');
@@ -98,6 +105,8 @@ function daylight(mesh, reactor, clock, tex) {
       varying vec2 deck;
       uniform float uCityTime;
       uniform sampler2D uLamps;
+      uniform sampler2D uPlate;
+      uniform vec4 uBounds[${bounds.length}];
       float grain(vec2 q) {
         vec3 p = fract(q.xyx * vec3(.1031,.103,.0973));
         p += dot(p, p.yzx + 33.33);
@@ -139,29 +148,34 @@ function daylight(mesh, reactor, clock, tex) {
       diffuseColor.rgb=(steel*sky*lit*grit*(.26+dust*1.2)+sheen)*(1.-lamps.g*.85)
                       +glow*(.085+steel*7.)*grit;
       ${reactor ? 'diffuseColor.rgb += vec3(.25,.064,.009) * pow(cloud(q*.146+5.),3.) * lit;' : ''}
+    `).replace('#include <opaque_fragment>', `
+      vec2 uvDeck=vec2(-1.);
+      for (int i=0;i<${bounds.length};i++) {
+        vec4 b=uBounds[i];
+        vec2 p=(deck-b.xy)*b.zw;
+        if(all(greaterThanEqual(p,vec2(0.)))&&all(lessThanEqual(p,vec2(1.)))) {
+          uvDeck=vec2(p.x,1.-p.y);
+          if(mod(float(i),2.)>.5)uvDeck=1.-uvDeck;
+        }
+      }
+      vec3 plate=texture2D(uPlate,clamp(uvDeck,0.,1.)).rgb;
+      if (uvDeck.x>=0. && dot(plate,vec3(1.))>.0001) {
+        float vent=max(0.,plate.r-1.35*plate.b);
+        vec3 heat=vec3(1.,.29,.048)*vent*(1.+.24*sin(3.1*uCityTime+deck.y));
+        vec3 surface=plate*(.64+.46*lit+.23*sun)+glow*.138;
+        surface*=1.-.68*lamps.g;
+        outgoingLight=mix(outgoingLight,surface,.87)+${reactor?'heat*.71':'plate*vec3(.08,.077,.045)'};
+      }
+      #include <opaque_fragment>
     `);
   };
   return mat;
 }
 
-function canal(reactor, clock) {
-  const mat = new THREE.ShaderMaterial({
-    uniforms: { t:clock, hue:{value:new THREE.Color(reactor ? 0x267a87 : 0x1eacbf)} },
-    vertexShader: `varying vec2 w;
-    void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-    fragmentShader: `uniform float t;uniform vec3 hue;varying vec2 w;
-    void main(){
-      float a=sin(w.x*.67+w.y*.58+t*.6)+.32*sin(w.y*2.4-t*.58);
-      float b=sin(w.y*7.9+a*3.+t*1.3)+.52*sin(w.y*17.5+w.x*2.5+t);
-      float glints=smoothstep(1.27,1.5,b)*smoothstep(.1,1.3,a);
-      float stripe=pow(max(0.,cos(w.x*2.15+.38*b+.18*sin(w.y*25.+t))),12.);
-      vec3 neon=mix(vec3(.02,.37,.52),vec3(.9,.36,.08),smoothstep(.33,.9,sin(w.x*.59)));
-      vec3 color=vec3(.004,.013,.031)+hue*(.046+.022*a+.011*b)+glints*vec3(.095,.25,.31)
-                +stripe*neon*(.07+.43*glints)*(.73+.27*b);
-      gl_FragColor=vec4(color,1.);
-      #include <colorspace_fragment>
-    }`,
-  });
+function canal(reactor,clock,owned) {
+  const current=makeCurrent(),waves=terrainMap('_sea');
+  owned.push(current,waves);
+  const mat=water(clock,current,waves,reactor?0x10415a:0x087485,1);
   const pond = new THREE.Mesh(new THREE.PlaneGeometry(240,240).rotateX(-Math.PI/2),mat);
   pond.position.set(50,-6,50);
   return pond;
@@ -204,7 +218,7 @@ function brasswork(map) {
     const light=warm ? gilt : frost;
     const emblem = motifs[signs[map.stage][r.id]];
     const unit=Math.min(.14,r.w/100,r.h/100);
-    for(const path of emblem) {
+    if (map.stage!=='1-2') for(const path of emblem) {
       const pts=path.split(' ').map(pair=>pair.split(',').map(Number));
       for(let j=1;j<pts.length;j++){
         const [a,b]=pts[j-1], [c,d]=pts[j];
@@ -228,28 +242,6 @@ function brasswork(map) {
         strip(.74,.61,.9,.067,gilt);strip(1.42,.61,.23,.067,bronze);
       }
       quad(x-sx*.44,z-sz*.44,.54,.088,-sx*sz*Math.PI/4,gilt);
-    }
-    // Raised bronze wing inlays on the rail platforms, and the repeating
-    // turbine vanes on the corresponding industrial decks.
-    if (r.w>13 || r.id==='start') {
-      const rad=Math.min(r.w,r.h)*.173;
-      const turbine=map.stage==='1-2';
-      for (const sign of [-1,1]) {
-        for (let i=0; i<4; i++) {
-          const a=sign*(.52+i*.254), ring=rad*(turbine?1.11:1.02);
-          const x=r.cx+Math.sin(a)*ring,z=r.cz-Math.cos(a)*ring;
-          const angle=a+sign*(turbine ? .84 : -.42);
-          const len=(turbine ? .49 : .72-i*.114)*rad;
-          quad(x,z,len,.19,angle,dark,.037);
-          quad(x,z,len*.96,.117,angle,bronze,.041);
-          quad(x,z,len*.85,.042,angle,gilt,.045);
-          if(turbine) {
-            quad(2*r.cx-x,2*r.cz-z,len,.18,angle,dark,.037);
-            quad(2*r.cx-x,2*r.cz-z,len*.93,.085,angle,gilt,.041);
-          }
-        }
-      }
-      for (const a of [0,1]) quad(r.cx,r.cz-rad,.5-a*.24,.5-a*.24,.785,a?light:dark,.041+a*.004);
     }
     // Pair of recessed transit rails; broken sections keep the floor legible.
     const across=['shop','market','underpass','westplant','valve2','canal','cooling'].includes(r.id);
@@ -428,9 +420,14 @@ export function installCity(stage) {
   if(!floor) return;
   const {lamps,tex}=deckLights(map);
   const shadows=contactShadows(stage,group);
-  owned.push(shadows,tex,daylight(floor,reactor,clock,tex));
+  const rim=new THREE.PointLight(0xffe3b1,6,4);
+  group.add(rim);
+  stage.g.camRig.city=stage;
+  const art=terrainMap(reactor?'12_reactor':'11_station');
+  owned.push(art,shadows,tex,daylight(floor,reactor,clock,tex,map,art));
+  serviceTier(group,map,reactor,owned);
   group.name='CityDepth';
-  for(const item of [canal(reactor,clock),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){
+  for(const item of [canal(reactor,clock,owned),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){
     group.add(item);owned.push(item.geometry,item.material);
   }
   for (const l of map.links) {
@@ -468,14 +465,13 @@ export function installCity(stage) {
   }
   // A lower transport / maintenance tier runs beneath the playable decks.
   for(const r of map.rooms) {
-    const key=reactor?'pipe_gantry':'monorail_segment';
-    fit(key,r.cx,r.z0-2.8,Math.min(14,r.w+1),6,-1.1,reactor?0:Math.PI/2);
+
     fit(reactor?'twin_pressure_tanks':'traffic_tower',r.x0-2.3,r.cz+1,5.4,6.8,-.7);
     fit(reactor?'western_condensers':'canal_broken_bank',r.x1+2.4,r.cz,6.5,8,-.8,Math.PI/2);
   }
   scene.add(group);
   return {
-    update(dt){shadows.update();if(!stage.g.reduceMotion)clock.value+=dt;},
-    dispose(){group.removeFromParent();for(const item of owned)item.dispose();},
+    update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();if(!stage.g.reduceMotion)clock.value+=dt;},
+    dispose(){if(stage.g.camRig.city===stage)stage.g.camRig.city=null;group.removeFromParent();for(const item of owned)item.dispose();},
   };
 }
