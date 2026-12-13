@@ -41,8 +41,9 @@ export class KaijuBattle {
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
       this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
-      if (this.k.slug === 'xiangliu') this.moveFilms.c = { big: prepareMoveFilm('big', 'xiangliu') };
-      if (this.k.slug === 'zhuyan') this.moveFilms.c = { big: prepareMoveFilm('big', 'zhuyan'), small: prepareMoveFilm('small', 'zhuyan') };
+      if (['xiangliu', 'zhuyan'].includes(this.k.slug)) {
+        this.moveFilms.c = { big: prepareMoveFilm('big', this.k.slug), small: prepareMoveFilm('small', this.k.slug) };
+      }
     }
     this.audio?.preload?.(['sfx_brave_hit', 'sfx_pres_cutin_in', ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
@@ -528,7 +529,16 @@ export class KaijuBattle {
     this.cue('');
     const a = chooseAction(m, kind);
     this.refresh(); this.ui = 'attack';
-    if (a.kind === 'wait') { v.say(a.who === 'p' ? t('dev.kaiju.wait') : t('dev.kaiju.tell_wait')); resolveAttack(m, 'none'); await this.wait(800); v.say(''); return; }
+    if (a.kind === 'wait') {
+      const actor = a.who === 'p' ? v.fp : v.fc;
+      actor.classList.add('charging');
+      v.say(t(a.who === 'p' ? 'dev.kaiju.wait' : 'dev.kaiju.tell_wait'), m[a.who].energy + ' / ' + m.sh.energy.max);
+      resolveAttack(m, 'none');
+      await this.wait(800);
+      actor.classList.remove('charging');
+      v.say('');
+      return;
+    }
     let outcome;
     if (a.who === 'c') {
       v.tell.textContent = t(`dev.kaiju.tell_${a.kind}`); v.tell.className = `tell on ${a.kind}`; await this.wait(700);

@@ -50,7 +50,9 @@ test('enemy films select the right reusable 朱厭 clips',()=>{
  assert.match(small.src,/zhuyan-small.mp4/);assert.equal(small.dataset.moveId,'k07');
  const enemy=prepareMoveFilm('big','xiangliu');
  assert.match(enemy.src,/xiangliu-big.mp4/); assert.equal(enemy.style.transform,'scaleX(-1)');
- assert.equal(prepareMoveFilm('small','xiangliu'),null);
+ const bite=prepareMoveFilm('small','xiangliu');
+ assert.match(bite.src,/xiangliu-small.mp4/);assert.equal(bite.style.transform,'scaleX(-1)');
+ assert.notEqual(bite.dataset.sound,enemy.dataset.sound);
  assert.equal(prepareMoveFilm('wait','zhuyan'),null);
 });
 test('requested zero SFX mutes even if an iPhone ignores volume writes',async()=>{
@@ -85,4 +87,34 @@ test('相柳只在取得主攻、能量足夠時優先使用首次大招', async
  assert.equal(chooseAction(m,cpuChoose(m)).kind,'big');
  m.c.energy=m.sh.big.cost;
  assert.notEqual(cpuChoose(m),'big');
+});
+
+test('相柳低能量先突咬，再次取得主攻時發動潮湧',async()=>{
+ const {createMatch,planClash,resolveClash,cpuChoose,chooseAction,resolveAttack,endRound}=await import('../../js/kaiju/rules.js');
+ const {readFileSync}=await import('node:fs');
+ const data=JSON.parse(readFileSync(new URL('../../data/combat/kaiju.json',import.meta.url)));
+ const m=createMatch({data,kaijuIndex:1,seed:9});
+ for (const kind of ['small','big']) {
+   planClash(m);
+   const r=resolveClash(m,[],{cHits:[{i:0,judge:'hit'}]});
+   assert.equal(r.winner,'c');
+   assert.equal(chooseAction(m,cpuChoose(m)).kind,kind);
+   assert.equal(m.c.energy,0);
+   resolveAttack(m,'block');endRound(m);
+ }
+});
+
+test('過場與相柳出招首幀前保留戰場，重播與略過不殘留舊畫面',async()=>{
+ const v=prepareMoveFilm('big','xiangliu'), root=new Element('main');
+ let frame;
+ v.requestVideoFrameCallback=fn=>{frame=fn;return 1};
+ for (const intro of [true,false]) {
+   v.readyState=2;
+   const done=playMoveFilm(v,root,{label:'跳過',volume:0,intro});
+   assert.equal(v.style.opacity,'0');
+   assert.match(root.children[0].style.cssText,/background:transparent/);
+   frame();assert.equal(v.style.opacity,'1');
+   root.children[0].children[1].onclick();
+   assert.equal(await done,true);assert.equal(root.children.length,0);
+ }
 });

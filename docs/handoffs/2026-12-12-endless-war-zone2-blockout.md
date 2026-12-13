@@ -154,3 +154,16 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/bg/endless_war_terrain_walk_1.webp` 627x627 669842 B SHA256 825e15ba3bea339301ddba0fd1d681ac93a9cce7061572fbb7ce9ddd1a4385ca
 - `assets/runtime/bg/endless_war_terrain_walk_2.webp` 627x627 674608 B SHA256 66ff4917393e79ddc542948c98949e882ebcdd9c257b1d9e4edb71ca58b4795a
 - `assets/runtime/bg/endless_war_terrain_walk_3.webp` 627x627 646546 B SHA256 7cf62e637546637b5cdc5324758b521d4991d6a8b37f18121b847582cbee38d1
+
+## 20261213h1
+
+- 前版 h0 e9a5cd16 已上線，32 個線上檔案比對一致。h1 隨本次提交送 Pages，部署結果以正式站為準。
+- 更正早前分類。大招〈九首潮湧〉使用使用者提供的 5181（assets/source/video/endless_war_xiangliu_summon_5181.mp4），小招用 3660 突咬。兩支保留 1920×1080、6 秒 H.264 原片與 AAC 分軌，已核對音軌封包一致。js/kaiju/{stage,move-film}.js 依攻方及大小招選片，敵方水平翻轉；data/audio-catalog.json 獨立登記。
+- js/kaiju/rules.js 只在相柳獲得主攻時依能量優先尚未展示的招式；若先突咬，下次取得主攻且未滿大招所需能量時補一格。未強迫玩家輸掉對拼。減少動態仍略過影片。
+- 首回合蓄勢後的船過場，模擬延遲 1600 ms 重現整片黑底。改為首幀就緒才遮住戰場，略過、失敗、重播仍可銜接；css/arena.css 蓄勢加聚光、能量格數，載入時跳過鍵避開血條。
+- tools/tests/{audio,kaiju-move-film}.test.mjs 等 289 項通過。行動 Chromium 844×390 加速回合，以鍵盤輸入首輪蓄勢、第二輪相柳九首潮湧、第三輪突咬，驗證影片及原音 ID、方向、自然結束與跳過。全流程 17 張截圖無頁面錯誤。未驗實體 iPhone。待 Dot 交月璃完整模型。
+
+- `assets/runtime/video/kaiju/xiangliu-big.mp4`  17770929 B SHA256 ccd258a55c1ef61017c93b5e2882e60c51989945bcb44035f14e2ff712c5cb59
+- `assets/runtime/video/kaiju/xiangliu-small.mp4`  19449218 B SHA256 a6d5abbf81913bbfcc0cca9aac2d3d2e458e3b2dbf64d57e36f4705782f27e14
+- `assets/runtime/audio/sfx/xiangliu-big.m4a`  100001 B SHA256 67e05ecd6e1e0802fbc356bc631904b442e19906aaced7aa472f3db742ca485d
+- `assets/runtime/audio/sfx/xiangliu-small.m4a`  100061 B SHA256 ea896de9e6ff97fb326bc005e2c09c17b6dca3e26157ca6dba05aaefaaf4ef31

@@ -121,6 +121,10 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
   // Three real orbs promise an immediately usable burst, even from an empty gauge.
   if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
+  // A bite primes the tidal wave on Xiangliu's next initiative. No extra turn or free attack.
+  if (winner === 'c' && m.k.slug === 'xiangliu' && m.c.energy < m.sh.big.cost && usedEnemyMove(m, 'small') && !usedEnemyMove(m, 'big')) {
+    addEnergy(m, m.c, 1);
+  }
   applyStreaks(m, winner);
   m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
   m.clash.result = { winner, p, c, cHits: ch, comeback };
@@ -129,11 +133,16 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   return m.clash.result;
 }
 
+const usedEnemyMove = (m, kind) => m.log.some(x => x.type === 'attack' && x.who === 'c' && x.kind === kind);
+
 /** CPU 出招 AI（規格 §5）。 */
 export function cpuChoose(m) {
   const sh = m.sh, rng = m.rng, e = m.c.energy;
   // Reveal the signature once at the first affordable enemy opening. Never bypass the clash.
-  if (m.k.slug === 'xiangliu' && e >= sh.big.cost && !m.log.some(x => x.type === 'attack' && x.who === 'c' && x.kind === 'big')) return 'big';
+  if (m.k.slug === 'xiangliu') {
+    if (e >= sh.big.cost && !usedEnemyMove(m, 'big')) return 'big';
+    if (e >= sh.small.cost && !usedEnemyMove(m, 'small')) return 'small';
+  }
   const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)));
   if (e >= sh.big.cost && m.p.hp <= big * energyDamageMul(m, m.p)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';

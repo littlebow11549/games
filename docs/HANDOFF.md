@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[相柳雙招與蓄勢黑屏修正 h1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h1)。
+
 《無盡之戰》[四區橋面與場外景物 h0](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h0)。
 
 《無盡之戰》[神焰爆發充能與六場通關紀錄 g9](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213g9)。
