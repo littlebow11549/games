@@ -89,22 +89,22 @@ function prepareShots() {
   return plates;
 }
 
-async function collapse(game, frames, music) {
+async function collapse(game, frames, music, shots) {
   const layer = document.createElement('section');
   layer.id = 'story'; layer.className = 'mirror-loss';
   layer.classList.toggle('motion', !game.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   layer.tabIndex = -1;
   layer.innerHTML = '<small></small><p aria-live="polite"></p><progress></progress>';
   const progress = layer.querySelector('progress');
-  progress.max = mirrorShots.reduce((sum,shot) => sum + shot[2],0);
+  progress.max = shots.reduce((sum,shot) => sum + shot[2],0);
   const caption = layer.querySelector('p'), title = layer.querySelector('small');
-  title.textContent = t('mirror.cut');
+  title.textContent = t(shots[0][0] === 'fracture' ? 'mirror.appear' : 'mirror.cut');
   game.root.append(layer); layer.focus({preventScroll:true});
   game.input.reset();
   let current, elapsed = 0, unduck;
   const visible = () => !document.hidden && !(innerWidth > innerHeight && isHandheld()) && !document.querySelector('#rotate.on');
   try {
-    for (const [shot,line,duration] of mirrorShots) {
+    for (const [shot,line,duration] of shots) {
       let timeout;
       const [frame,actor] = await Promise.race([Promise.all([frames.get(shot), frames.get(lossCast[line])]),new Promise(resolve => {
         timeout = setTimeout(() => resolve([]),8000);
@@ -145,6 +145,14 @@ async function collapse(game, frames, music) {
   } finally { unduck?.(); layer.remove(); game.input.reset(); }
 }
 
+export function showAwakening(game, story, preview = false) {
+  const score = id => { game.menuTrack = id; game.audio?.music(id); };
+  if (preview) score(MIRROR_TRACKS.rescue);
+  return story(preview ? ['cg23'] : ['cg22','cg23'], image => {
+    if (image === 'mirror_sunburst') score(MIRROR_TRACKS.transformed);
+  });
+}
+
 export async function runMirror(game, story, left, battle, mazeCleared = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
   // The direct fight shortcut still includes the story setup and bell puzzle.
@@ -161,10 +169,15 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   music(MIRROR_TRACKS.first);
   const first = await battle('mirror');
   if (first !== 'rewind' && !(game.evaluating && first === 'skip')) return;
-  await collapse(game, frames, music);
-  await story(['cg22','cg23'], scene => {
-    if (scene === 'cg23') music(MIRROR_TRACKS.transformed);
-  });
+  const loss = mirrorShots.findIndex(([shot]) => shot === 'loss0');
+  await collapse(game, frames, music, mirrorShots.slice(0,loss));
+  if (left()) return;
+  music(MIRROR_TRACKS.inverse);
+  const second = await battle('inverse');
+  if (second !== 'despair' && !(game.evaluating && second === 'skip')) return;
+  await collapse(game, frames, music, mirrorShots.slice(loss));
+  if (left()) return;
+  await showAwakening(game, story);
   if (left()) return;
   // Skipping the cutscene can bypass the transformation frame.
   if (game.menuTrack !== MIRROR_TRACKS.transformed) music(MIRROR_TRACKS.transformed);

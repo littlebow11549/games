@@ -77,8 +77,8 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         const { runMirror } = await import('./mirror.js');
         return runMirror(game, story, () => back, form => launch(6, form), mazeCleared);
       };
-      if (fightOnly && (one==='arena' || one==='arena-mirror')) {
-        const form = start==='6-1' ? (one==='arena-mirror' ? 'mirror' : 'true') : undefined;
+      if (fightOnly && (one==='arena' || one==='arena-mirror' || one==='arena-inverse')) {
+        const form = start==='6-1' ? (one==='arena-inverse' ? 'inverse' : one==='arena-mirror' ? 'mirror' : 'true') : undefined;
         if (form) await loadExtraChapter(fetchJson);
         const outcome = await launch(Number(start[0]), form, false);
         if (form==='true' && !back) {
@@ -99,6 +99,10 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       }
       if (one && fightOnly && start === '6-1') {
         await loadExtraChapter(fetchJson);
+        if (one === 'awakening') {
+          const { showAwakening } = await import('./mirror.js');
+          return await showAwakening(game, story, true);
+        }
         if (one === 'restoration') {
           const { finishMirror } = await import('./mirror.js');
           return await finishMirror(game, story, () => back, true);

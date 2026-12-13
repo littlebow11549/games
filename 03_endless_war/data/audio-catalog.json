@@ -682,26 +682,26 @@
    "tier": "critical",
    "lufs": -14,
    "truePeakMaxDb": -1,
-   "durSec": 0.4,
+   "durSec": 0.6,
    "loop": false,
    "variants": 6,
    "batch": "A",
-   "prompt": "brief dry voiced pain reactions, youthful bright lead, deeper teammate and clear female voice, two takes each",
+   "prompt": "six wordless, unvoiced short breaths and gasps from the two existing story breath masters, shared across languages",
    "negativeExtra": "drum, thud, music, words, long tail",
-   "source": "assets/source/sfx/endless_war_sfx_hero_hurt_v04.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_hero_hurt_v04.mp3",
+   "source": "assets/source/sfx/endless_war_hero_breath_v01.wav",
+   "runtime": "assets/runtime/audio/sfx/hero_breath_v01.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v04.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v05.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v06.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v07.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v08.mp3",
-    "assets/runtime/audio/sfx/sfx_hero_hurt_v09.mp3"
+    "assets/runtime/audio/sfx/hero_breath_v01.mp3",
+    "assets/runtime/audio/sfx/hero_breath_v02.mp3",
+    "assets/runtime/audio/sfx/hero_breath_v03.mp3",
+    "assets/runtime/audio/sfx/hero_breath_v04.mp3",
+    "assets/runtime/audio/sfx/hero_breath_v05.mp3",
+    "assets/runtime/audio/sfx/hero_breath_v06.mp3"
    ],
    "measured": {
-    "lufs": -14,
-    "truePeakDb": -2.3,
+    "lufs": -14.4,
+    "truePeakDb": -4.5,
     "onsetMs": 4,
     "variantsDelivered": 6,
     "variantsRejected": 0
@@ -2865,7 +2865,7 @@
   {
    "id": "bgm_b6-dijiang",
    "ar": "AR-045",
-   "use": "逆神之意｜變身與帝江真身戰",
+   "use": "逆神之意｜第二場逆神，五次倒轉到白芷絕望",
    "length": "final god boss, ritual bronze bells, chaotic orchestral, distorted synth choir without words, divine overwhelming, 160 BPM, F# minor, loopable（改用原曲，不生成）",
    "loop": {
     "mode": "xfade",
@@ -3251,6 +3251,13 @@
   },
   "story.cg24.boy": {
    "sound": "story_breath_f"
+  },
+  "story.cg23.l2": {
+   "sound": "story_breath_m",
+   "impact": "ignition"
+  },
+  "story.cg23.break": {
+   "impact": "awakening"
   }
  }
 }

@@ -28,6 +28,8 @@ async function launchKaiju(game, n, opts) {
   const form = n === 6 ? opts.form : null;
   if (form === 'mirror') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, cpuHit:0.45 });
+  } else if (form === 'inverse') {
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5 });
   } else if (form === 'true') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.transformed, fakeTargets:2 });
   }

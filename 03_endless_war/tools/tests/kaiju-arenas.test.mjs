@@ -71,3 +71,13 @@ test('十種出招型態各有大小招字稿與橫幅',async()=>{
   assert.equal(files.size,30);
   for (const file of files) assert.ok(existsSync(new URL('../../assets/runtime/'+file,import.meta.url)),file);
 });
+
+test('第二場仍用一般畢方，第三場才有覺醒立繪及招式',async()=>{
+  const {moveActor}=await import('../../js/kaiju/move-art.js');
+  const second=composition('dijiang','inverse');
+  assert.match(second.ally[0],/bifang/);
+  assert.match(second.foe[0],/dijiang/);
+  assert.equal(moveActor('dijiang','inverse','p'),'bifang');
+  assert.equal(moveActor('dijiang','inverse','c'),'dijiang');
+  assert.equal(moveActor('dijiang','true','p'),'divine');
+});

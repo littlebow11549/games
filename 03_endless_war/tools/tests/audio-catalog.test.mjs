@@ -106,3 +106,11 @@ test('refs 引用的資料 ID 在戰鬥資料或關卡檔裡存在', () => {
 });
 
 test('缺檔策略：靜音不報錯', () => assert.equal(cat.missingFilePolicy, 'silent-no-error'));
+
+test('迷宮受擊只載入六段無台詞呼吸，不依語系載入人聲', () => {
+  const hurt = cat.sfx.find(s=>s.id==='sfx_hero_hurt');
+  assert.equal(hurt.runtime, hurt.runtimeVariants[0]);
+  assert.equal(new Set(hurt.runtimeVariants).size, 6);
+  for (const file of hurt.runtimeVariants) assert.match(file,/\/hero_breath_v0[1-6]\.mp3$/);
+  assert.deepEqual(Object.values(hurt.voiceSets).flat().sort(),[0,1,2,3,4,5]);
+});

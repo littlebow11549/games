@@ -17,7 +17,7 @@ const colors = {
 
 export function moveActor(slug, form, who) {
   if (slug === 'dijiang' && form === 'mirror') return who === 'p' ? 'weiyan' : 'sijing';
-  if (who === 'p') return slug === 'dijiang' ? 'divine' : 'bifang';
+  if (who === 'p') return slug === 'dijiang' && form !== 'inverse' ? 'divine' : 'bifang';
   return slug;
 }
 

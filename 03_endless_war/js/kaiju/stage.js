@@ -200,7 +200,7 @@ export class KaijuBattle {
     const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
     const m = this.m;
     m.divine = this.form === 'true';
-    if (this.form !== 'mirror' && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
+    if (this.form !== 'mirror' && !this.k.rewindRounds && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
     this.refresh();
     v.supBtn.disabled = true;
     v.say(t('dev.kaiju.ready'));
@@ -229,13 +229,13 @@ export class KaijuBattle {
   showBattleTalk() {
     this.battleTalk?.remove();
     this.battleTalk = null;
-    if (this.m.round > 1) return;
-    const { slug, nameZh } = this.k, key = (this.form==='true' ? 'mirror.banter.' : 'duel.banter.' + slug + '.') + this.m.round;
+    if (this.m.round >= (this.k.rewindRounds || 2)) return;
+    const { slug, nameZh } = this.k, key = (this.k.rewindRounds ? 'mirror.loop.' : this.form==='true' ? 'mirror.banter.' : 'duel.banter.' + slug + '.') + this.m.round;
     const first = t(key + '.c'), second = t(key + '.p');
     if (first === key + '.c' || second === key + '.p') return;
     const box = document.createElement('div');
     box.className = 'kj-banter'; box.setAttribute('aria-live', 'polite');
-    const localized = t('duel.' + slug);
+    const localized = this.form ? nameZh : t('duel.' + slug);
     for (const [speaker, line] of [[localized === 'duel.' + slug ? nameZh : localized, first], [t('combat.hero.weiyan.name'), second]]) {
       const p = document.createElement('p'), name = document.createElement('strong');
       if (!box.childElementCount) {
@@ -338,6 +338,20 @@ export class KaijuBattle {
     }
     await this.wait(1100); v.say(''); v.banner.classList.remove('perfect');
     if (m.phase === 'choose') await this.attackPhase();
+    if (!this.alive) return;
+    if (this.k.rewindRounds) {
+      this.ui = 'rewind';
+      v.el.classList.add('rewind');
+      const [event] = endRound(m);
+      v.say(t('mirror.turn',{n:event.round,total:this.k.rewindRounds}),t('mirror.undo.'+(event.winner || 'tie')));
+      this.audio?.play('sfx_pres_impact_invert',{vol:.52});
+      this.refresh();
+      await this.wait(m.over ? 2250 : 1700);
+      if (!this.alive) return;
+      v.el.classList.remove('rewind'); v.say('');
+      if (m.over) this.stop();
+      return;
+    }
     if (this.form === 'mirror' && (m.c.hp <= 0 || m.p.hp <= 0 || m.round >= 2)) {
       this.ui = 'rewind';
       v.say(t('mirror.rewind'));
@@ -377,7 +391,7 @@ export class KaijuBattle {
     return T('cut_ph', { name: `${mine || !id ? T('me') : this.k.nameZh}・${T(`act_${rest || 'reflect'}`)}` });
   }
   async cut(id) {
-    const hero = cutHero(id, this.form === 'mirror' ? 'mirror' : this.k.slug, this.data.shared.support);
+    const hero = cutHero(id, this.form === 'mirror' || this.form === 'inverse' ? this.form : this.k.slug, this.data.shared.support);
     if (hero && id.startsWith('kcut_support_')) {
       const key = Object.keys(this.data.shared.support).find(k => this.data.shared.support[k].id === hero);
       const v = this.v;

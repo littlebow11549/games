@@ -191,3 +191,24 @@
   #kj [data-move-actor] > video { object-fit:cover!important; }
   #kj [data-side=foe] > video { object-position:center top; }
 }
+
+/* The inverse phase still uses ordinary Bifang. Only the arena runs backwards. */
+#kj[data-form=inverse].rewind .side.l .bar i { transition:width 1.1s; background:#97ddff; }
+@media (prefers-reduced-motion:no-preference) {
+  #kj[data-form=inverse]:not(.still).rewind .world { animation:inverse-clock 1.6s ease-out both; }
+  #kj[data-form=inverse]:not(.still).rewind .world::after {
+    background:repeating-conic-gradient(from -1deg,#d7edffdc 0deg .45deg,transparent .55deg 6deg);
+    mask-image:radial-gradient(circle,transparent 21%,#0008 36%,#000 38%,transparent 39%);
+    animation:inverse-dial 1.6s ease-out both;
+  }
+}
+@keyframes inverse-clock {
+  0%,100%{transform:none;filter:none}
+  18%{transform:scale(1.09);filter:grayscale(1) contrast(1.35)}
+  70%{transform:scale(1.02);filter:grayscale(.9)}
+}
+@keyframes inverse-dial {
+  from{transform:rotate(30deg) scale(1.3);opacity:0}
+  20%{opacity:1}
+  to{transform:rotate(-120deg) scale(.72);opacity:0}
+}

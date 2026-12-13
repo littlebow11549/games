@@ -458,7 +458,7 @@ async function boot() {
   else if (directStage) void game.review.run(flags.autostart);
   else if (chapterPreview) void globalThis.__dev.chapterStory(q.get('storyChapter'));
   else if (quickPass && q.get('show') === 'arena' && /^(?:[1-5]-2|6-1)$/.test(q.get('chapter'))) {
-    void game.review.run(q.get('chapter'), true, q.get('form') === 'mirror' ? 'arena-mirror' : 'arena');
+    void game.review.run(q.get('chapter'), true, q.get('form') === 'inverse' ? 'arena-inverse' : q.get('form') === 'mirror' ? 'arena-mirror' : 'arena');
   }
   else if (quickPass && q.get('show') === 'mirror') void game.review.run('6-1',true,false,true);
   else if (quickPass && q.get('show') === 'duel' && /^[1-5]-2$/.test(q.get('chapter'))) void game.review.run(q.get('chapter'),false,true);
@@ -466,6 +466,7 @@ async function boot() {
   else if (quickPass && q.get('show') === 'city') void game.review.run('1-2', true);
   else if (quickPass && q.get('show') === 'supper') void game.review.run('5-2', true, 'supper');
   else if (quickPass && q.get('show') === 'lanterns') void game.review.run('5-2', true, true);
+  else if (quickPass && q.get('show') === 'awakening') void game.review.run('6-1', true, 'awakening');
   else if (quickPass && q.get('show') === 'restoration') void game.review.run('6-1', true, 'restoration');
   else if (quickPass && q.get('show') === 'ending') void game.review.run('6-1', true, true);
   else if (quickPass) showMap();

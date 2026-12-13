@@ -263,3 +263,25 @@ test('帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻�
     assert.equal(cpuDefend(m),'none');
   }
 });
+
+test('逆神只在第五回合接絕望，連勝、全敗、平手和致死傷害都回溯', () => {
+  for (const winner of ['p','c',null]) {
+    const data=quiet();
+    data.kaiju[5].rewindRounds = 5;
+    const m=mk({data,kaijuIndex:5});
+    for(let i=1;i<=5;i++) {
+      const r=clash(m,winner==='p'?'hit':'miss',winner==='c'?'hit':'miss');
+      assert.equal(r.winner,winner);
+      if(winner) {
+        const defender = winner==='p'?m.c:m.p;
+        defender.hp=1;
+        chooseAction(m,'small'); resolveAttack(m,'none');
+        assert.equal(defender.hp,0);
+      }
+      const [event]=endRound(m);
+      assert.equal(event.type,'rewind');assert.equal(event.round,i);
+      assert.equal(m.p.hp,m.p.maxHp);assert.equal(m.c.hp,m.c.maxHp);
+      assert.equal(m.phase,i<5?'clash':'over');assert.equal(m.over,i<5?null:'despair');
+    }
+  }
+});

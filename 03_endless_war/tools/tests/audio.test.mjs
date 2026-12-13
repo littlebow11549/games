@@ -355,13 +355,13 @@ test('移動試音限探索、實際位移與已解鎖音訊，兩句輪替，�
 
 test('開戰後解除靜音也載入分角色短聲，失敗的檔案不會串到其他角色', async () => {
   const { a, tick } = mk(catalog);
-  a.loadBuffer = async name => name.endsWith('hero_hurt_v04.mp3') ? null : name;
+  a.loadBuffer = async name => name.endsWith('hero_breath_v01.mp3') ? null : name;
   a.makeCtx = () => ({ ...fakeCtx(), decodeAudioData: async file => ({ file, duration: .4 }) });
   a.settings.muted = true;
   a.preloadStage(); a.unlock(); a.setMuted(false);
   await Promise.all(a.loading.values());
-  for (const [voice, ids] of Object.entries({ weiyan:['05'], shenting:['06','07'], baizhi:['08','09'] })) {
-    assert.deepEqual(a.buffers.get('sfx_hero_hurt:' + voice).map(b => b.file.match(/v(\d+).mp3/)[1]), ids);
+  for (const [voice, ids] of Object.entries({ weiyan:['02'], shenting:['03','04'], baizhi:['05','06'] })) {
+    assert.deepEqual(a.buffers.get('sfx_hero_hurt:' + voice).map(b => b.file.match(/hero_breath_v(\d+)\.mp3/)[1]), ids);
     assert.ok(a.play('sfx_hero_hurt', { voice }));
   }
   assert.ok(a.play('sfx_foe_die'));

@@ -115,7 +115,7 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.ok >= 3;
-  const comeback = m.p.winStreak >= (m.sh.bossComebackAfter ?? Infinity);
+  const comeback = !m.k.rewindRounds && m.p.winStreak >= (m.sh.bossComebackAfter ?? Infinity);
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
@@ -234,6 +234,15 @@ export function resolveAttack(m, outcome) {
 /** 回合結束：暴走自損、暴走判定、勝負、進下一回合。回傳 events。 */
 export function endRound(m) {
   need(m, 'resolve'); const before = m.log.length;
+  // The broken clock restores health, even after a lethal hit. Keep earned energy.
+  if (m.k.rewindRounds) {
+    ev(m, 'rewind', { winner:m.clash.result.winner, playerHp:m.p.hp, enemyHp:m.c.hp });
+    m.p.hp = m.p.maxHp; m.c.hp = m.c.maxHp;
+    m.action = m.attacker = m.clash = null;
+    if (m.round >= m.k.rewindRounds) { m.over = 'despair'; go(m, 'over'); }
+    else go(m, 'clash');
+    return m.log.slice(before);
+  }
   for (const [who, s] of [['p', m.p], ['c', m.c]]) if (s.berserk && s.hp > 1) {
     const damage = Math.min(s.hp - 1, m.finale ? 1 : m.sh.berserk.selfDamage);
     s.hp -= damage; ev(m, 'selfHurt', { who, damage });

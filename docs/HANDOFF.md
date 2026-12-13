@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[逆神五次倒轉、神炎覺醒與迷宮呼吸 i6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i6)。
+
 《無盡之戰》[逐章分鏡、燈火片尾、青銅之鐘與蓄勢 i5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i5)。
 
 《無盡之戰》[同伴巨靈化、左手伏筆與過場聲畫 i4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i4)。

@@ -349,3 +349,13 @@ test('過場語音與震動對應現有台詞，五位同伴各有行動，雷�
   const ordered = ['cg10_drums','cg10_lift','cg10_band','cg10_spark','cg10_change','cg10_sleeve_kui','cg10_wings'];
   assert.deepEqual([...new Set(shots.filter(s=>ordered.includes(s)))], ordered);
 });
+
+test('鏡淵覺醒由睜眼接畢方顯形，只在顯形一刻使用最強震動', () => {
+  const lines = readJson('data/story/review.zh-Hant.json').cgs.find(c=>c.cg===23).lines;
+  const {storyCues} = readJson('data/audio-catalog.json');
+  const index = lines.findIndex(l=>l.key==='story.cg23.l2');
+  assert.deepEqual(lines.slice(index,index+3).map(l=>l.img), ['mirror_ignition','mirror_sunburst','mirror_sunburst']);
+  assert.equal(storyCues[lines[index].key].sound,'story_breath_m');
+  assert.deepEqual(Object.keys(storyCues).filter(k=>storyCues[k].impact==='awakening'),[lines[index+1].key]);
+  for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/review/chapters/'+img+'.webp',import.meta.url)));
+});

@@ -268,6 +268,9 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       clearTimeout(timer);
       if (activeVoice) audio.stopEffect(activeVoice);
       activeVoice = null;
+      if (el.dataset.impact === 'awakening') {
+        try { navigator.vibrate?.(0); } catch { /* No haptics available. */ }
+      }
       delete el.dataset.impact;
     };
     const playCue = key => {
@@ -275,6 +278,9 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       if (impact && !compact && !reduce && !blocked()) {
         void streaks.offsetWidth;
         el.dataset.impact = impact;
+        if (impact === 'awakening' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          try { navigator.vibrate?.([65, 42, 145]); } catch { /* Optional on handhelds. */ }
+        }
       }
       if (!sound || !audio?.canSound) return;
       const epoch = cueEpoch;

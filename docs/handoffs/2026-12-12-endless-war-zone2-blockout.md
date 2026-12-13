@@ -644,3 +644,27 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/source/pic/cinematics/endless_war_mirror_sea_sequence.png` 1536x1024 3481641 B SHA256 11cae12fa7017c57862f9fa9988ed981bc752994e52a5a7a3c45d5ee371833b0
 - `assets/source/pic/cinematics/endless_war_mirror_stand_sequence.png` 1536x1024 3600607 B SHA256 e799df3f4803c7a0a36a3fecf6978c7b4c0a6af5833b9f6295a9622cb47fd11b
 - `assets/source/pic/ui/endless_war_kaiju_trap.png` 1254x1254 2268648 B SHA256 461a63e5677611bc5512126dc332f04e460d7eaea32484f566a6b2ee9b402fac
+
+## 20261213i6
+
+- 司鏡鏡身戰後顯形，普通畢方迎戰帝江逆神。五回合實際爭珠、結算傷害、還原生命，玩家可連勝並保留能量。第五次才接白芷絕望，眾神援手之後才出現覺醒形態。保留評測略過和真結局流程。入口 ?quickpass=1&show=mirror，單看覺醒 ?quickpass=1&show=awakening。
+- CG23 新增兩張 ImageGen 直幅劇照，參照既有衛焰和畢方造型。睜眼與破鏡分兩拍，最強震動僅在顯形時，保留減少動態及略過。新曲 34.5 神炎破曉已在 Suno 產生兩版並套用同一張 ImageGen 封面。A 162fbb32-f308-41f4-8440-42079b6acff4、B b801fa52-fc00-430e-ad62-64bf54d6bb46。下載仍待確認，本版覺醒先沿用原最終戰配樂。
+- 迷宮受擊沿用遊戲自有無台詞呼吸，六個變體的製作方式見 assets/records/maze-breaths.sh，舊受擊素材未再引用。Chromium 觸發六位隊員受擊，只有新喘息檔。310 項測試通過，Chromium 模擬手機連勝五回合逐次倒轉，略過第三場後進真結局。Chromium、WebKit 核對覺醒劇照、動畫及震動呼叫，實機體感與美術仍待玩家驗收。
+
+- `assets/review/chapters/mirror_ignition.webp` 941x1672 616310 B SHA256 8a667d32751a73e198cf36bf74701a795d7c66153f416ac2ee6ead4a1353e57c
+- `assets/review/chapters/mirror_sunburst.webp` 941x1672 731518 B SHA256 25d09c109646334a0dba408469104c01c0e8bd03985718fbb914387a5e325381
+- `assets/runtime/audio/sfx/hero_breath_v01.mp3`  5999 B SHA256 270cc2f842995cbbf171771593fd66973999e2a7ed7bd674494647792c4aca68
+- `assets/runtime/audio/sfx/hero_breath_v02.mp3`  5686 B SHA256 f5d63378a2ff776d94e646acd1e672123b575e3fd113a470b5fbdfe625dc5dae
+- `assets/runtime/audio/sfx/hero_breath_v03.mp3`  6626 B SHA256 ddc6c92a1dd845c9db84a2bbb70a1a7239f61713bc1d8ed24b53409ea24d5678
+- `assets/runtime/audio/sfx/hero_breath_v04.mp3`  5686 B SHA256 e39afea27fcb95192ebb2eb0fce43fd256c58782e5c87e86a39824326e399e17
+- `assets/runtime/audio/sfx/hero_breath_v05.mp3`  7880 B SHA256 56bf62d94cdd2417e62fe1995961023201dab4b4418915e9bcb0814053f1a924
+- `assets/runtime/audio/sfx/hero_breath_v06.mp3`  6626 B SHA256 9a78beb0a20d7717daf2bb698fbbb4ea7f7b19e766a0c17329ff78be181fbc6f
+- `assets/source/pic/cinematics/endless_war_mirror_ignition.png` 941x1672 3152388 B SHA256 f1cfa21c9949bd80b039c8f386f99a38fda4acc3a4f8686c6970a5e02d0bf6b4
+- `assets/source/pic/cinematics/endless_war_mirror_sunburst.png` 941x1672 3485638 B SHA256 28fdab4209ae7ecd5047cff5b53193a0a4bada02c868a604da92a53f1cf3ff8e
+- `assets/source/pic/reference/endless_war_cover34b_bifang.png` 1254x1254 3577586 B SHA256 875198e683e4ab87c38fcc6d5b9633db78f584140b05ba2e6b01f7ab493f49dd
+- `assets/source/sfx/endless_war_hero_breath_v01.wav`  37184 B SHA256 3e69354c2ea286bcfa45e95279751406b2670996b7ff4b99a19df974e09eca99
+- `assets/source/sfx/endless_war_hero_breath_v02.wav`  36240 B SHA256 135cdfbe21672e2d77508af9449c54082f4481393fd43461549dfe6a5c8d8693
+- `assets/source/sfx/endless_war_hero_breath_v03.wav`  42252 B SHA256 55c8ca1c10b68b156457c0680776ee4b0d01015f9a10e8c0e75da8e172a89347
+- `assets/source/sfx/endless_war_hero_breath_v04.wav`  36282 B SHA256 5fe4c224e1fc86feb8cbd7b27ad7b878b82711e9acdaf2d4e3baab046525fba4
+- `assets/source/sfx/endless_war_hero_breath_v05.wav`  51928 B SHA256 2cffdb04e266bf1aa69dc0c5460393e8de0c29a8ac349a0228de7a54d28403a4
+- `assets/source/sfx/endless_war_hero_breath_v06.wav`  42470 B SHA256 8c85e1719f9af5befc5728757ef3be4cd22ac9e06c480bd6f721b79dab38cde7

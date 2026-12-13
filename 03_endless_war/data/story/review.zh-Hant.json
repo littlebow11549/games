@@ -528,12 +528,18 @@
     {
      "speaker": "narration",
      "key": "story.cg23.l2",
-     "img": "mirror_ascend"
+     "img": "mirror_ignition"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg23.break",
+     "img": "mirror_sunburst"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg23.l3",
-     "portrait": "portrait_weiyan_angry"
+     "portrait": "portrait_weiyan_angry",
+     "img": "mirror_sunburst"
     },
     {
      "speaker": "narration",
@@ -654,8 +660,8 @@
   "story.cg21.l1": "辛苦了，孩子們。我等這一刻很久了。",
   "story.cg21.l2": "院長……你的臉！",
   "story.cg21.l3": "司鏡就是藏鏡者……原來一直是你。",
-  "story.cg23.l1": "神焰・畢方！",
-  "story.cg23.l2": "畢方的火翼托起五道神光。衛焰在火中睜開眼，身後五道心跳和他一起，迎向帝江。",
+  "story.cg23.l1": "神炎・覺醒畢方！",
+  "story.cg23.l2": "衛焰在火中睜開眼。胸口急促的心跳，慢慢跟身後那五道心跳合在了一起。",
   "story.cg23.l3": "我們不會被你倒轉！",
   "story.cg24.l1": "售票口前，有人喊出失散多年的名字。隔著人潮，有人應了聲。",
   "story.cg24.l2": "衛焰……我想起來了。",
@@ -708,9 +714,25 @@
   "mirror.banter.1.c": "借來的火，能燒多久？",
   "mirror.banter.1.p": "燒到第一班車開出去就夠了。",
   "mirror.form1": "司鏡・鏡身",
+  "mirror.inverse": "帝江・逆神",
+  "mirror.turn": "逆神　倒轉 {n}／{total}",
+  "mirror.undo.p": "你贏了對拚，帝江卻抹去了這一擊。",
+  "mirror.undo.c": "傷口消失了，鐘又退了一格。",
+  "mirror.undo.tie": "兩股力量相抵，時間仍在倒流。",
+  "mirror.loop.0.c": "畢方的火，也會燒回去。",
+  "mirror.loop.0.p": "畢方，展翼！我去攔住他！",
+  "mirror.loop.1.c": "你打碎的東西，都會復原。",
+  "mirror.loop.1.p": "阿霆，幫我盯著鐘擺！",
+  "mirror.loop.2.c": "你喊的那個人，還在嗎？",
+  "mirror.loop.2.p": "阿霆？回我兩聲就好！",
+  "mirror.loop.3.c": "再退一步，你們就沒遇見過。",
+  "mirror.loop.3.p": "白芷！抓住他，別鬆手！",
+  "mirror.loop.4.c": "這一次，連她也會忘了。",
+  "mirror.loop.4.p": "白芷，聽得見我嗎？白芷！",
   "mirror.form2": "帝江・真身",
   "mirror.rewind": "逆熵　傷勢回溯",
-  "mirror.cut": "劇情演出　／　逆熵",
+  "mirror.appear": "帝江現身",
+  "mirror.cut": "逆神　／　絕望",
   "mirror.dawn": "天光　／　眾神降臨",
   "mirror.loss0": "白芷　「我明明治好了……為什麼光全回到我手上了？」",
   "mirror.loss1": "衛焰　「沈霆，把手給我！就差一點……」",
@@ -739,7 +761,7 @@
   "story.name.dragon": "燭龍",
   "story.name.xingtian": "刑天",
   "story.name.baizhi": "白芷",
-  "mirror.loss4": "六足落下，鐘樓齊腰折斷。帝江腳下，整座城的燈火一盞盞熄滅。",
+  "mirror.loss4": "帝江六足踏碎鐘樓。衛焰護住身後的同伴，胸口的火種再度張開雙翼。畢方迎了上去。",
   "mirror.loss5": "天頂迸開一道金光。鏡淵劇震。衛焰掌心，忽然多了一點溫度。",
   "mirror.burst": "神焰爆發",
   "mirror.power": "必定先攻　大招三倍傷害",
@@ -863,7 +885,8 @@
   "story.cg24.reply": "「姊姊！」他撲進月璃懷裡。「我就知道，妳一定會記得！」",
   "story.cg21.tremor": "紫光從左手的指縫竄出。沈霆差點照做。那是院長在雪地裡，教他暖手的動作。",
   "story.cg21.stand": "阿霆，替我守著繩子。鏡子裡的他動一下，鐘就退一格。趁他還是人，我去打碎那面鏡子！",
-  "story.cg22.opening": "以前鐘一倒轉，我們就找不到你們了。這一次，十塊鏡片留住了路。你們六個拉緊繩子，才替我們撐開了一道縫。"
+  "story.cg22.opening": "以前鐘一倒轉，我們就找不到你們了。這一次，十塊鏡片留住了路。你們六個拉緊繩子，才替我們撐開了一道縫。",
+  "story.cg23.break": "六顆心同時一跳，倒轉的鐘輪應聲碎裂。畢方單足踏破鏡海，五道神光沿著雙翼直衝天際。"
  },
  "restoration": [
   {

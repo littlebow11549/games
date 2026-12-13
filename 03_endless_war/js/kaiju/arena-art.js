@@ -14,7 +14,7 @@ export function composition(slug, form) {
   if (slug==='dijiang' && form==='mirror') return {
     ...set, ally:['bg/duel/mirror_weiyan'], foe:['bg/duel/mirror_sijing'], light:'#9ea4ff'
   };
-  return {...set, ally:halves(slug==='dijiang' ? 'divine' : 'bifang')};
+  return {...set, ally:halves(slug==='dijiang' && form !== 'inverse' ? 'divine' : 'bifang')};
 }
 async function read(name) {
   const img = new Image();

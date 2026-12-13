@@ -88,7 +88,7 @@
 | `sfx_bz_ult` | 九尾天狐（大招）；大招 baizhi_ult | 1 | 1 | -14 | 2.5 | 否 | 2 | A | nine-tailed fox ultimate: mystical rising chime shimmer, ethereal swell, then a bright radiant burst of spirit fire, cinematic | music, voice, singing |
 | `sfx_hero_atk_heavy` | 第三擊重拳與一般重擊（共用）；heavy:true 的 hit；以及落地技（tagIn）著地 | 2 | 2 | -16 | 0.6 | 否 | 3 | A | fast martial arts finisher, close whip crack and tearing rush of air, dry transient without a drum or sub boom | voice, music, long reverb |
 | `sfx_hero_dodge` | 閃避／焰步／雷閃／狐影（共用，程式依角色調音高）；dodge 觸發 | 2 | 2 | -18 | 0.35 | 否 | 3 | A | quick dash evade whoosh, airy short swish with a light cloth rustle, dry | voice, music, impact |
-| `sfx_hero_hurt` | 隊員受傷；隊員被擊中 | 1 | 2 | -14 | 0.4 | 否 | 6 | A | brief dry voiced pain reactions, youthful bright lead, deeper teammate and clear female voice, two takes each | drum, thud, music, words, long tail |
+| `sfx_hero_hurt` | 隊員受傷；隊員被擊中 | 1 | 2 | -14 | 0.6 | 否 | 6 | A | six wordless, unvoiced short breaths and gasps from the two existing story breath masters, shared across languages | drum, thud, music, words, long tail |
 
 ### 隊員・沈霆
 
@@ -199,10 +199,11 @@
 
 ### 20261212f6 受擊與死亡音效回修
 
-依使用者要求將原「無人聲」限制從隊員受擊欄位移除。首發三人各兩聲，另交小怪三聲與首領兩聲。主檔為 assets/source/sfx/endless_war_〈ID〉_vNN.wav，實機為 assets/runtime/audio/sfx/〈ID〉_vNN.mp3。各檔來源均為 OpenGameArt [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，未使用付費服務。時間點單位為秒。
+i6 受擊改為無台詞呼吸，沿用遊戲呼吸原檔。以下為舊受擊音與怪物音的來源紀錄。首發三人各兩聲，另交小怪三聲與首領兩聲。主檔為 assets/source/sfx/endless_war_〈ID〉_vNN.wav，實機為 assets/runtime/audio/sfx/〈ID〉_vNN.mp3。各檔來源均為 OpenGameArt [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，未使用付費服務。時間點單位為秒。
 
 | ID 與版本 | 來源、作者 | 擷取起點與處理 |
 | --- | --- | --- |
+| hero_breath v01–06 | story_breath_m、story_breath_f | i6 現役，製法見 assets/records/maze-breaths.sh。下列 v04–09 舊人聲已停用。 |
 | sfx_hero_hurt v04 | [qubodup](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) sls.mp3 | 1.47，衛焰 1.135 倍速 |
 | sfx_hero_hurt v05 | [EZduzziteh](https://opengameart.org/content/hurt-sound-effects) hurt_01.mp3 | 0，衛焰 1.19 倍速 |
 | sfx_hero_hurt v06、07 | [thebardofblasphemy](https://opengameart.org/content/grunts-male-death-and-pain) death pain grunts.wav | 6.91、29.84，沈霆 1.12、1.16 倍速 |
