@@ -1,4 +1,4 @@
-// Build transparent Traditional Chinese move wordmarks. Supply NotoSerifCJKtc-Black.otf
+// Build transparent move wordmarks. Supply NotoSerifCJKtc-Black.otf
 // (OFL, same master as ultimate-type.py). Node + sharp; fontTools extracts vector outlines.
 const fs = require('node:fs');
 const sharp = require('sharp');
@@ -7,8 +7,9 @@ const {resolve} = require('node:path');
 const root = resolve(__dirname,'../..');
 const titles = Object.entries(require(root+'/i18n/zh-Hant.json'))
   .filter(([key]) => key.startsWith('duel.move.') && key !== 'duel.move.bifang.big');
-const chars = [...new Set(titles.map(([,title]) => title).join(''))].join('');
-const outlines = JSON.parse(execFileSync('python', ['-c', `
+const charge = ['zh-Hant','ja','en'].map(lang => [lang,require(root+'/i18n/'+lang+'.json')['dev.kaiju.wait']]);
+const chars = [...new Set([...titles,...charge].map(([,title]) => title).join(''))].join('');
+const [outlines,advance] = JSON.parse(execFileSync('python', ['-c', `
 import sys,json
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -19,7 +20,8 @@ for c in sys.argv[2]:
     pen=SVGPathPen(glyphs)
     glyphs[font.getBestCmap()[ord(c)]].draw(pen)
     out[c]=pen.getCommands()
-print(json.dumps(out,ensure_ascii=False))
+widths = {c:font['hmtx'][font.getBestCmap()[ord(c)]][0] for c in sys.argv[2]}
+print(json.dumps([out,widths],ensure_ascii=False))
 `,process.argv[2],chars]));
 // The longest cuts run with the attack direction. Keep interior counters open.
 const cuts = {
@@ -28,10 +30,14 @@ const cuts = {
  '之':'M263 824 Q550 835 663 755 L514 600 Q471 732 263 824 Z M37 542 Q451 533 953 653 Q677 352 284 162 Q550 77 1060 163 L917 -54 Q552 -48 248 93 L-48 -97 L32 139 L160 149 Q478 343 592 485 Q373 476 95 396 Z'
 };
 // Build in glyph coordinates. Each face has a separate bevel, even where tails overlap.
-function letters(title) {
+function letters(title,lang) {
+ let pen = 238;
  return Array.from(title, (c,i) => {
-   const x = [267,1235,2199,3162][i], y = [1038,1016,1003,992][i];
-   const scale = [1.06,1,1,1.075][i];
+   const latin = lang === 'en';
+   const x = latin ? pen : [267,1235,2199,3162][i];
+   const y = latin ? 1030 - i*16 : [1038,1016,1003,992][i];
+   const scale = latin ? 1 : [1.06,1,1,1.075][i];
+   pen += advance[c];
    const path = cuts[c] || outlines[c];
    return '<path transform="translate('+x+' '+y+') matrix(.958 -.095 .3 '+(-scale)+' 0 0)" d="'+path+'"/>';
  }).join('');
@@ -49,10 +55,11 @@ const enamel = {
  sijing: '312177 5449ce 8184ff 9cdfff e8fcff',
  dijiang: '490699 8420ff a64fff 56dfff d5ffff',
 };
-async function render([key,title]) {
- const id = key.split('.').slice(2).join('_');
+async function render(id,title,lang='zh-Hant') {
+ // Keep the original em size and bevel for the two-character charge label.
+ const width = title.length === 2 ? 2480 : 4400;
  const [base,red,mid,hot,tip]=enamel[id.split('_')[0]].split(' ');
- const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="660" viewBox="0 0 4400 1320">
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width/2}" height="660" viewBox="0 0 ${width} 1320">
  <defs>
  <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" x2="95" y1="863" y2="-76">
  <stop stop-color="#${base}"/><stop offset=".13" stop-color="#${red}"/>
@@ -64,7 +71,7 @@ async function render([key,title]) {
  <stop stop-color="#${base}"/><stop offset=".42" stop-color="#${red}"/>
  <stop offset=".77" stop-color="#${hot}"/><stop offset="1" stop-color="#${mid}"/>
  </linearGradient>
- <g id="name" stroke-linejoin="miter" stroke-miterlimit="2.5">${letters(title)}</g>
+ <g id="name" stroke-linejoin="miter" stroke-miterlimit="2.5">${letters(title,lang)}</g>
  </defs>
  <g transform="translate(0 91)">
  <use href="#name" y="14" fill="#120608" stroke="#10050b" stroke-width="84"/>
@@ -74,7 +81,14 @@ async function render([key,title]) {
  <use href="#name" x="-6" y="-9" fill="#ffffff" stroke="#ffffff" stroke-width="5"/>
  <use href="#name" y="3" fill="url(#face)" stroke="url(#face)" stroke-width="0"/>
  </g></svg>`;
- const file=root+'/assets/runtime/ui/ult-gallery/title_duel_'+id+'_zh-Hant.webp';
- await sharp(Buffer.from(svg)).resize(1100).webp({lossless:true}).toFile(file);
+ const file=root+'/assets/runtime/ui/ult-gallery/title_duel_'+id+'_'+lang+'.webp';
+ await sharp(Buffer.from(svg)).resize(width/4).webp({lossless:true}).toFile(file);
 }
-(async()=>{for (const title of titles) await render(title);})();
+(async()=>{
+ if (!process.argv.includes('--charge-only')) {
+   for (const [key,title] of titles) await render(key.split('.').slice(2).join('_'),title);
+ }
+ for (const actor of Object.keys(enamel)) {
+   for (const [lang,title] of charge) await render(actor+'_wait',title,lang);
+ }
+})();

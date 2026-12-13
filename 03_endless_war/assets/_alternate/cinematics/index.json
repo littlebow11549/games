@@ -243,5 +243,33 @@
     "archive": "assets/_alternate/cinematics/i3/mirror.js.txt",
     "bytes": 8302,
     "sha256": "48461785ecb00d93627d8e82551d4cb81df6a41f8026a56df092dee4ddcdab92"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "source": "2f5723fd",
+    "archive": "assets/_alternate/cinematics/i4/city-review.zh-Hant.json",
+    "bytes": 62935,
+    "sha256": "49fd2960eb55cac30293564d46bc350fdd68c121a1e3efe14db2c32d1a057db9"
+  },
+  {
+    "original": "data/story/review.zh-Hant.json",
+    "source": "2f5723fd",
+    "archive": "assets/_alternate/cinematics/i4/review.zh-Hant.json",
+    "bytes": 35401,
+    "sha256": "f2bb4225acead63c4803fae004fcd45c1b1f43501b2f0e1245d8ad9d5129be1e"
+  },
+  {
+    "original": "data/audio-catalog.json",
+    "source": "2f5723fd",
+    "archive": "assets/_alternate/cinematics/i4/audio-catalog.json",
+    "bytes": 97789,
+    "sha256": "3284870c5c08597291ccdcb8f9277e9170c8bece926567c69dba1716086ee92b"
+  },
+  {
+    "original": "assets/runtime/video/ending-lanterns.mp4",
+    "source": "2f5723fd",
+    "archive": "assets/_alternate/cinematics/i4/ending-lanterns.mp4",
+    "bytes": 14468308,
+    "sha256": "279cf0485da187c80189c7f458450a44d6420a2c322f9e6d25c5a5d52301779b"
   }
 ]

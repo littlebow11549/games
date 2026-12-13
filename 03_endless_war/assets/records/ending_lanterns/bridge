@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# 以 i4 版 orig.mp4 、白芷與沈霆橋上原畫 plate.png 及衛焰回望 watch.png 為輸入，輸出 final.mp4。
+set -euo pipefail
+ffmpeg -v error -y -i orig.mp4 -map 0:v -c:v copy -f segment -segment_frames 897,1250,1799,1981 -reset_timestamps 1 shot%d.mp4
+# 以兩人的肩線為構圖中心。緩入緩出，最後留八格定鏡再切燈火。
+t='min(on/173,1)'
+z="1+0.85*(1-($t)*($t)*(3-2*($t)))"
+ffmpeg -v error -y -i plate.png -vf "format=gbrp,scale=4320:7680:flags=lanczos,zoompan=z='$z':x='(iw-iw/zoom)*0.50':y='(ih-ih/zoom)*0.21':d=182:fps=30:s=1440x2560,scale=720:1280:out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd,format=yuv420p" \
+ -an -frames:v 182 -c:v libx264 -crf 16 -preset fast -g 240 -bf 3 -profile:v high -level 3.1 \
+ -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360 bridge.mp4
+# 最後的燈火保留原片淡出的起訖時間，切到衛焰看向橋上的反打。
+ffmpeg -v error -y -loop 1 -framerate 30 -i watch.png -vf "scale=720:1280:out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd,setsar=1,format=yuv420p,fade=t=out:s=71:n=105" \
+ -an -frames:v 179 -c:v libx264 -crf 16 -preset fast -g 240 -bf 3 -profile:v high -level 3.1 \
+ -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360 watch.mp4
+# 保留海瀾與村民的前段和三人重逢的後段。插入第 966 至 1067 格的交燈、1068 至 1179 格的月璃。
+ffmpeg -v error -y -i shot1.mp4 -i gift.png -i saint.png -filter_complex "
+ [0:v]split[before][after];
+ [before]trim=end_frame=69,setpts=PTS-STARTPTS,setsar=1[a];
+ [after]trim=start_frame=283,setpts=PTS-STARTPTS,setsar=1[d];
+ [1:v]format=gbrp,scale=3600:6400:flags=lanczos,zoompan=z='1+0.075*on/101':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.36':d=102:fps=30:s=1080x1920,scale=720:1280:out_color_matrix=bt709,format=yuv420p,setsar=1[b];
+ [2:v]format=gbrp,scale=3600:6400:flags=lanczos,zoompan=z='1.08-0.08*on/111':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.38':d=112:fps=30:s=1080x1920,scale=720:1280:out_color_matrix=bt709,format=yuv420p,setsar=1[c];
+ [a][b][c][d]concat=n=4:v=1:a=0[out]" \
+ -map '[out]' -an -r 30 -frames:v 353 -c:v libx264 -crf 16 -preset fast -g 240 -bf 3 -profile:v high -level 3.1 \
+ -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360 interlude.mp4
+printf 'file shot0.mp4\nduration 29.9\nfile interlude.mp4\nduration 11.766667\nfile shot2.mp4\nduration 18.3\nfile bridge.mp4\nduration 6.066667\nfile watch.mp4\n' >bridge.edl
+ffmpeg -v error -y -f concat -i bridge.edl -i orig.mp4 -map 0:v -map 1:a -c copy -movflags +faststart final.mp4
+for f in orig final; do
+ ffmpeg -v error -y -i "$f.mp4" -map 0:v -f framemd5 "$f.md5" -map 0:a -c:a copy -f hash "$f.audio"
+done
+cmp orig.audio final.audio
+paste <(grep '^0,' orig.md5) <(grep '^0,' final.md5) | awk '
+ {if ($2!=$8 || $3!=$9 || ((NR<=897 || (NR>1250 && NR<=1799)) && $6!=$12) || ((NR==967 || NR==1069 || NR==1800 || NR==1982) && $6==$12)) exit 1}
+ END{if(NR!=2160) exit 1}'
+ffprobe -v error -show_entries stream=start_time,nb_frames,duration,codec_name -of csv final.mp4

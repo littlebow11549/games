@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[逐章分鏡、燈火片尾、青銅之鐘與蓄勢 i5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i5)。
+
 《無盡之戰》[同伴巨靈化、左手伏筆與過場聲畫 i4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i4)。
 
 《無盡之戰》[海底神殿、角色半身與通訊劇照 i3](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i3)。

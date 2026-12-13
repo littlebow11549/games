@@ -873,6 +873,11 @@ body:has(#kj) #cutin.on { z-index:9010; }
 #kj.kj-review .end.on { z-index:8; }
 
 /* 青銅托座與按壓回饋只換畫面，沿用所有命中區及時序。 */
+#kj.trap-ready .tg.fake {
+  border:0; background:transparent var(--trap-image) center/contain no-repeat;
+  box-shadow:0 3px 4px #050810cb,0 0 13px #ff322788;
+}
+#kj.trap-ready .tg.fake::before { display:none; }
 #kj.orb-ready .tg:not(.fake) {
   border:0; background:transparent url(../assets/runtime/ui/kaiju_orb.webp) center/contain no-repeat;
   box-shadow:0 3px 4px #050810cb, 0 0 13px #45f5ed88;

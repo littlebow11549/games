@@ -51,6 +51,13 @@ test('十種出招型態各有大小招字稿與橫幅',async()=>{
     forms.add(moveActor(slug,'mirror',side));
   }
   assert.equal(forms.size,10);
+  const charge = new Set();
+  for (const actor of forms) for (const lang of ['zh-Hant','en','ja']) {
+    const path = moveTitle(actor,'wait',lang);
+    assert.ok(existsSync(new URL('../../assets/runtime/'+path,import.meta.url)),path);
+    charge.add(path);
+  }
+  assert.equal(charge.size,30);
   for (const actor of forms) {
     files.add(movePath(actor)+'.webp');
     for (const kind of ['big','small']) {

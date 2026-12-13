@@ -38,6 +38,14 @@ export class KaijuBattle {
     const orb = new Image();
     orb.onload = () => this.v?.el.classList.add('orb-ready');
     orb.src = 'assets/runtime/ui/kaiju_orb.webp?v=' + globalThis.EW.VERSION;
+    if (this.k.fakeTargets) {
+      const trap = new Image();
+      trap.onload = () => {
+        this.v.el.style.setProperty('--trap-image', 'url("' + trap.src + '")');
+        this.v.el.classList.add('trap-ready');
+      };
+      trap.src = 'assets/runtime/ui/kaiju_trap.webp?v=' + globalThis.EW.VERSION;
+    }
     this.v.el.classList.add('painting');
     this.moveArt = {};
     for (const who of ['p','c']) {
@@ -214,7 +222,8 @@ export class KaijuBattle {
 
   cue(kind, keys = '') {
     this.v.el.dataset.cue = kind;
-    this.v.hint.textContent = kind ? (this.v.touch || !keys ? '' : keys + '  ') + t('duel.'+kind) : '';
+    const hint = kind === 'clash' && this.k.fakeTargets ? 'trap' : kind;
+    this.v.hint.textContent = kind ? (this.v.touch || !keys ? '' : keys + '  ') + t('duel.'+hint) : '';
   }
 
   showBattleTalk() {

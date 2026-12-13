@@ -2656,6 +2656,7 @@
   },
   {
    "id": "bgm_z6-explore",
+   "hard": true,
    "ar": "AR-045",
    "use": "青銅之鐘｜鏡淵選關、開場、敲鐘解謎及司鏡揭曉",
    "length": "mirror abyss hidden chapter, reversed bell echoes, ancient bronze bells, eerie bowed metal, deep void drones, dreamlike and unsettling, 72 BPM, F# minor, loopable（改用原曲，不生成）",
@@ -3063,15 +3064,6 @@
  ],
  "storySfx": [
   {
-   "id": "story_back",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_back.mp3",
-   "source": "assets/source/sfx/endless_war_story_back.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.67
-  },
-  {
    "id": "story_breath_f",
    "status": "已交付",
    "runtime": "assets/runtime/audio/sfx/story_breath_f.mp3",
@@ -3090,51 +3082,6 @@
    "durSec": 0.5
   },
   {
-   "id": "story_brother",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_brother.mp3",
-   "source": "assets/source/sfx/endless_war_story_brother.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.75
-  },
-  {
-   "id": "story_child",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_child.mp3",
-   "source": "assets/source/sfx/endless_war_story_child.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.88
-  },
-  {
-   "id": "story_dean",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_dean.mp3",
-   "source": "assets/source/sfx/endless_war_story_dean.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.83
-  },
-  {
-   "id": "story_father",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_father.mp3",
-   "source": "assets/source/sfx/endless_war_story_father.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 2.25
-  },
-  {
-   "id": "story_god",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_god.mp3",
-   "source": "assets/source/sfx/endless_war_story_god.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.59
-  },
-  {
    "id": "story_growl",
    "status": "已交付",
    "runtime": "assets/runtime/audio/sfx/story_growl.mp3",
@@ -3144,51 +3091,6 @@
    "durSec": 2.17
   },
   {
-   "id": "story_hailan",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_hailan.mp3",
-   "source": "assets/source/sfx/endless_war_story_hailan.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.46
-  },
-  {
-   "id": "story_order",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_order.mp3",
-   "source": "assets/source/sfx/endless_war_story_order.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 2.64
-  },
-  {
-   "id": "story_panic",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_panic.mp3",
-   "source": "assets/source/sfx/endless_war_story_panic.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 3.68
-  },
-  {
-   "id": "story_return",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_return.mp3",
-   "source": "assets/source/sfx/endless_war_story_return.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.18
-  },
-  {
-   "id": "story_reunion",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_reunion.mp3",
-   "source": "assets/source/sfx/endless_war_story_reunion.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 3.68
-  },
-  {
    "id": "story_roar",
    "status": "已交付",
    "runtime": "assets/runtime/audio/sfx/story_roar.mp3",
@@ -3196,69 +3098,15 @@
    "priority": 1,
    "maxVoices": 1,
    "durSec": 1.72
-  },
-  {
-   "id": "story_shout",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_shout.mp3",
-   "source": "assets/source/sfx/endless_war_story_shout.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.46
-  },
-  {
-   "id": "story_sister",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_sister.mp3",
-   "source": "assets/source/sfx/endless_war_story_sister.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.07
-  },
-  {
-   "id": "story_woman",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_woman.mp3",
-   "source": "assets/source/sfx/endless_war_story_woman.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.02
-  },
-  {
-   "id": "story_yueli",
-   "status": "已交付",
-   "runtime": "assets/runtime/audio/sfx/story_yueli.mp3",
-   "source": "assets/source/sfx/endless_war_story_yueli.wav",
-   "priority": 1,
-   "maxVoices": 1,
-   "durSec": 1.28
   }
  ],
  "storyCues": {
-  "story.city.lastCall.2": {
-   "sound": "story_child"
-  },
-  "story.cg02.l1": {
-   "sound": "story_dean"
-  },
   "story.cg03.l1": {
    "sound": "story_growl",
    "impact": "gold"
   },
-  "story.city.badge.3": {
-   "sound": "story_panic"
-  },
-  "story.city.home.1": {
-   "sound": "story_return"
-  },
   "story.city.fare.1": {
    "sound": "story_breath_f"
-  },
-  "story.cg08.l2": {
-   "sound": "story_hailan"
-  },
-  "story.city.harbour.7": {
-   "sound": "story_order"
   },
   "story.city.switchyard.8": {
    "sound": "story_breath_m"
@@ -3274,12 +3122,6 @@
    "sound": "story_roar",
    "impact": "violet"
   },
-  "story.city.sleeve.9": {
-   "sound": "story_shout"
-  },
-  "story.cg10.l2": {
-   "sound": "story_woman"
-  },
   "story.city.empty.4": {
    "sound": "story_breath_f"
   },
@@ -3288,51 +3130,22 @@
    "impact": "gold"
   },
   "story.city.evacuation.6": {
-   "sound": "story_panic",
    "impact": "gold"
-  },
-  "story.city.ledger.4": {
-   "sound": "story_growl",
-   "impact": "gold"
-  },
-  "story.cg14.l2": {
-   "sound": "story_brother"
   },
   "story.city.seat.8": {
    "sound": "story_breath_f"
   },
-  "story.cg16.l2": {
-   "sound": "story_back"
-  },
-  "story.city.lantern.6": {
-   "sound": "story_father"
-  },
-  "story.city.returns.0": {
-   "sound": "story_reunion"
-  },
   "story.cg21.tremor": {
    "sound": "story_breath_m"
-  },
-  "story.cg22.vow": {
-   "sound": "story_god"
   },
   "story.cg23.ext1": {
    "sound": "story_roar",
    "impact": "gold"
   },
-  "story.cg24.boy": {
-   "sound": "story_yueli"
-  },
-  "story.cg24.reply": {
-   "sound": "story_sister"
-  },
   "story.city.fallout.0": {
    "impact": "gold"
   },
   "story.city.sync.6": {
-   "impact": "gold"
-  },
-  "story.city.ledger.10": {
    "impact": "gold"
   },
   "story.city.shadowway.0": {
@@ -3394,6 +3207,50 @@
   },
   "story.cg21.crack": {
    "impact": "violet"
+  },
+  "story.city.ledger.14": {
+   "impact": "gold"
+  },
+  "story.city.ledger.8": {
+   "sound": "story_growl",
+   "impact": "gold"
+  },
+  "story.city.ledger.7": {
+   "impact": "violet"
+  },
+  "story.city.lastTrain.11": {
+   "impact": "gold",
+   "sound": "story_breath_m"
+  },
+  "story.city.home.0": {
+   "sound": "story_breath_m"
+  },
+  "story.city.sync.1": {
+   "sound": "story_breath_m"
+  },
+  "story.city.signal.1": {
+   "sound": "story_breath_m"
+  },
+  "story.city.ledger.4": {
+   "sound": "story_breath_m"
+  },
+  "story.city.lifeline.0": {
+   "sound": "story_breath_f"
+  },
+  "story.city.harbour.3": {
+   "sound": "story_breath_f"
+  },
+  "story.city.summit.2": {
+   "sound": "story_breath_f"
+  },
+  "story.city.evacuation.11": {
+   "sound": "story_breath_f"
+  },
+  "story.city.returns.1": {
+   "sound": "story_breath_f"
+  },
+  "story.cg24.boy": {
+   "sound": "story_breath_f"
   }
  }
 }

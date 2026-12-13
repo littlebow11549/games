@@ -90,9 +90,15 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
   assert.equal(art.net.includes('keyart_2-2'), false);
   assert.deepEqual(art.tideRise, ['keyart_2-2']);
   assert.deepEqual(art.sleeve.slice(5,8), ['cg10_spark','cg10_change','cg10_sleeve_kui']);
-  assert.equal(art.ledger.indexOf('keyart_4-2'), 4);
+  assert.deepEqual(art.ledger.slice(4,10), [
+    'cg14_tags','cg14_rage','cg14_swallow','cg14_change','cg14_roar','keyart_4-2',
+  ]);
+  assert.deepEqual(art.signal.slice(0,3), ['cg12_vigil','cg12_search','cg13_call']);
+  for (const id of ['empty','signal','witness','evacuation']) assert.ok(!art[id].includes('cg12'));
+  assert.deepEqual(art.lastTrain.slice(-2), ['cg09_broken','cg09_lantern']);
   assert.equal(art.duel1[2], 'cg03_hat');
   assert.equal(art.lantern[5], 'cg18_touch');
+  assert.deepEqual(art.supper.slice(-4), ['cg19_supper','cg19_stranger','cg19_glasses','cg19_glasses']);
 });
 
 test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', async () => {

@@ -266,7 +266,11 @@ test('十關出發理由、迷宮遭遇、六人歸一與鏡淵呼應都有演�
     }
   }
   for (const [ids,frame] of [[['cg17','together'],'cg17'],[['cg22'],'mirror_unity']]) {
-    const shot = storyLines(ids).filter(l=>l.img===frame);
+    const frames = frame === 'cg17'
+      ? ['cg17','cg17_current','cg17_remember','cg17_share']
+      : ['mirror_unity','mirror_sparks','mirror_tether','mirror_bond'];
+    const shot = storyLines(ids).filter(l=>frames.includes(l.img));
+    for (const img of frames) assert.ok(shot.some(l=>l.img===img),img);
     seen.add(frame);
     for (const hero of ['weiyan','baizhi','shenting','yueli','hailan','shipo']) {
       assert.ok(shot.some(l=>l.speaker===hero), frame+' '+hero);
@@ -296,12 +300,14 @@ test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回�
     for (const replay of [false,true]) {
       const changes = [];
       const score = operationScore({audio:{music:id=>changes.push(id)}},stageId,replay);
+      const opening = stageId === '6-1' ? [MIRROR_TRACKS.bell] : [];
+      assert.deepEqual(changes,opening);
       for (const img of shots) {
-        if (img === meetings[0]) assert.deepEqual(changes,[]);
+        if (img === meetings[0]) assert.deepEqual(changes,opening);
         score(img);
-        if (img === meetings[0]) assert.deepEqual(changes,['bgm_briefing']);
+        if (img === meetings[0]) assert.deepEqual(changes,[...opening,'bgm_briefing']);
       }
-      assert.deepEqual(changes,replay ? ['bgm_briefing',maze] : ['bgm_briefing'],stageId);
+      assert.deepEqual(changes,[...opening,'bgm_briefing',...(replay ? [maze] : [])],stageId);
     }
   }
   assert.equal(paintings.size,11);
@@ -318,6 +324,7 @@ test('過場語音與震動對應現有台詞，五位同伴各有行動，雷�
   await loadCityScript(json);
   await loadExtraChapter(json);
   const {storySfx,storyCues} = readJson('data/audio-catalog.json');
+  assert.deepEqual(storySfx.map(x=>x.id).sort(), ['story_breath_f','story_breath_m','story_growl','story_roar']);
   for (const [key,cue] of Object.entries(storyCues)) {
     assert.notEqual(t(key),key);
     if (cue.sound) assert.ok(storySfx.some(s=>s.id===cue.sound),key);

@@ -11,15 +11,18 @@
    "lines": [
     {
      "speaker": "narration",
-     "key": "story.cg20.glass"
+     "key": "story.cg20.glass",
+     "img": "mirror_bowls"
     },
     {
      "speaker": "baizhi",
-     "key": "story.cg20.steam"
+     "key": "story.cg20.steam",
+     "img": "mirror_bowls"
     },
     {
      "speaker": "narration",
-     "key": "story.cg20.l1"
+     "key": "story.cg20.l1",
+     "img": "mirror_bowls"
     },
     {
      "speaker": "narration",
@@ -33,22 +36,25 @@
     {
      "speaker": "shenting",
      "key": "story.cg20.ext1",
-     "portrait": "portrait_shenting_neutral"
+     "portrait": "portrait_shenting_neutral",
+     "img": "mirror_station"
     },
     {
      "speaker": "baizhi",
      "key": "story.cg20.ext2",
-     "portrait": "portrait_baizhi_sad"
+     "portrait": "portrait_baizhi_sad",
+     "img": "mirror_station"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg20.ext3",
-     "portrait": "portrait_weiyan_angry"
+     "portrait": "portrait_weiyan_angry",
+     "img": "mirror_station"
     },
     {
      "speaker": "narration",
      "key": "story.cg20.go0",
-     "img": "cg20"
+     "img": "mirror_station"
     },
     {
      "speaker": "yueli",
@@ -88,23 +94,24 @@
     {
      "speaker": "shipo",
      "key": "story.cg20.ring",
-     "img": "mirror_brief"
+     "img": "mirror_knot"
     },
     {
      "speaker": "hailan",
      "key": "story.cg20.knot",
-     "img": "mirror_brief",
+     "img": "mirror_knot",
      "portrait": "portrait_hailan_neutral"
     },
     {
      "speaker": "yueli",
      "key": "story.cg20.thread",
-     "img": "mirror_brief",
+     "img": "mirror_knot",
      "portrait": "portrait_yueli_smile"
     },
     {
      "speaker": "narration",
-     "key": "story.cg20.door"
+     "key": "story.cg20.door",
+     "img": "mirror_inverted"
     }
    ]
   },
@@ -123,11 +130,13 @@
     },
     {
      "speaker": "narration",
-     "key": "story.cg21.cards"
+     "key": "story.cg21.cards",
+     "img": "mirror_desk"
     },
     {
      "speaker": "yueli",
-     "key": "story.cg21.pages"
+     "key": "story.cg21.pages",
+     "img": "mirror_desk"
     },
     {
      "speaker": "narration",
@@ -159,12 +168,14 @@
     {
      "speaker": "shenting",
      "key": "story.cg21.ext2",
-     "portrait": "portrait_shenting_angry"
+     "portrait": "portrait_shenting_angry",
+     "img": "mirror_tremor"
     },
     {
      "speaker": "baizhi",
      "key": "story.cg21.ext3",
-     "portrait": "portrait_baizhi_angry"
+     "portrait": "portrait_baizhi_angry",
+     "img": "mirror_desk"
     },
     {
      "speaker": "sijing",
@@ -177,7 +188,8 @@
     {
      "speaker": "weiyan",
      "key": "story.cg21.ext6",
-     "portrait": "portrait_weiyan_sad"
+     "portrait": "portrait_weiyan_sad",
+     "img": "mirror_prison"
     },
     {
      "speaker": "sijing",
@@ -190,7 +202,8 @@
     {
      "speaker": "yueli",
      "key": "story.cg21.ext9",
-     "portrait": "portrait_yueli_neutral"
+     "portrait": "portrait_yueli_neutral",
+     "img": "mirror_prison"
     },
     {
      "speaker": "sijing",
@@ -203,7 +216,7 @@
     {
      "key": "story.cg21.lost",
      "speaker": "yueli",
-     "img": "cg21"
+     "img": "mirror_gold"
     },
     {
      "key": "story.cg21.theft",
@@ -213,7 +226,7 @@
     {
      "key": "story.cg21.why",
      "speaker": "yueli",
-     "img": "cg21"
+     "img": "mirror_gold"
     },
     {
      "key": "story.cg21.rewind",
@@ -228,18 +241,19 @@
     {
      "speaker": "narration",
      "key": "story.cg21.palm",
-     "img": "cg21"
+     "img": "mirror_gold"
     },
     {
      "speaker": "yueli",
      "key": "story.cg21.choice",
-     "img": "cg21",
+     "img": "mirror_gold",
      "portrait": "portrait_yueli_sad"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg21.ext12",
-     "portrait": "portrait_weiyan_sad"
+     "portrait": "portrait_weiyan_sad",
+     "img": "mirror_snow"
     },
     {
      "speaker": "sijing",
@@ -248,7 +262,8 @@
     {
      "speaker": "shenting",
      "key": "story.cg21.ext14",
-     "portrait": "portrait_shenting_sad"
+     "portrait": "portrait_shenting_sad",
+     "img": "mirror_snow"
     },
     {
      "speaker": "sijing",
@@ -276,7 +291,8 @@
    "lines": [
     {
      "speaker": "narration",
-     "key": "story.cg22.b1"
+     "key": "story.cg22.b1",
+     "img": "mirror_drops"
     },
     {
      "speaker": "narration",
@@ -293,11 +309,13 @@
     },
     {
      "speaker": "hu",
-     "key": "story.cg22.b5"
+     "key": "story.cg22.b5",
+     "img": "mirror_drops"
     },
     {
      "speaker": "queen",
-     "key": "story.cg22.b6"
+     "key": "story.cg22.b6",
+     "img": "mirror_drops"
     },
     {
      "speaker": "hu",
@@ -307,15 +325,18 @@
     {
      "speaker": "baizhi",
      "key": "story.cg22.b7",
-     "portrait": "portrait_baizhi_neutral"
+     "portrait": "portrait_baizhi_neutral",
+     "img": "mirror_knock"
     },
     {
      "speaker": "dragon",
-     "key": "story.cg22.b8"
+     "key": "story.cg22.b8",
+     "img": "mirror_knock"
     },
     {
      "speaker": "narration",
-     "key": "story.cg22.b9"
+     "key": "story.cg22.b9",
+     "img": "mirror_knock"
     },
     {
      "speaker": "xingtian",
@@ -338,12 +359,12 @@
     {
      "speaker": "hailan",
      "key": "story.cg22.stay",
-     "img": "mirror_anchor"
+     "img": "mirror_tether"
     },
     {
      "speaker": "narration",
      "key": "story.cg22.tide",
-     "img": "mirror_anchor"
+     "img": "mirror_tether"
     },
     {
      "speaker": "yueli",
@@ -389,22 +410,22 @@
     {
      "speaker": "shipo",
      "key": "story.cg22.pledge0",
-     "img": "mirror_unity"
+     "img": "mirror_tether"
     },
     {
      "speaker": "hailan",
      "key": "story.cg22.pledge1",
-     "img": "mirror_unity"
+     "img": "mirror_tether"
     },
     {
      "speaker": "shenting",
      "key": "story.cg22.pledge2",
-     "img": "mirror_unity"
+     "img": "mirror_sparks"
     },
     {
      "speaker": "baizhi",
      "key": "story.cg22.pledge3",
-     "img": "mirror_unity"
+     "img": "mirror_sparks"
     },
     {
      "speaker": "yueli",
@@ -424,22 +445,22 @@
     {
      "speaker": "narration",
      "key": "story.cg22.pledge7",
-     "img": "mirror_unity"
+     "img": "mirror_bond"
     },
     {
      "key": "story.cg22.echo",
      "speaker": "narration",
-     "img": "mirror_unity"
+     "img": "mirror_bond"
     },
     {
      "key": "story.cg22.wing",
      "speaker": "baizhi",
-     "img": "mirror_unity"
+     "img": "mirror_bond"
     },
     {
      "key": "story.cg22.call",
      "speaker": "weiyan",
-     "img": "mirror_unity"
+     "img": "mirror_bond"
     },
     {
      "speaker": "narration",
@@ -454,7 +475,7 @@
     {
      "key": "story.cg22.vow",
      "speaker": "weiyan",
-     "img": "mirror_unity"
+     "img": "mirror_bond"
     },
     {
      "key": "story.cg22.lift",
@@ -483,26 +504,31 @@
    "lines": [
     {
      "speaker": "narration",
-     "key": "story.cg23.ext1"
+     "key": "story.cg23.ext1",
+     "img": "mirror_stand"
     },
     {
      "speaker": "sijing",
      "key": "story.cg23.ext2",
-     "portrait": "portrait_sijing_true"
+     "portrait": "portrait_sijing_true",
+     "img": "mirror_stand"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg23.ext3",
-     "portrait": "portrait_weiyan_sad"
+     "portrait": "portrait_weiyan_sad",
+     "img": "mirror_stand"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg23.l1",
-     "portrait": "portrait_weiyan_angry"
+     "portrait": "portrait_weiyan_angry",
+     "img": "mirror_ascend"
     },
     {
      "speaker": "narration",
-     "key": "story.cg23.l2"
+     "key": "story.cg23.l2",
+     "img": "mirror_ascend"
     },
     {
      "speaker": "weiyan",
@@ -556,21 +582,25 @@
     },
     {
      "speaker": "narration",
-     "key": "story.cg24.l1"
+     "key": "story.cg24.l1",
+     "img": "mirror_reunion"
     },
     {
      "speaker": "yueli",
      "key": "story.cg24.l2",
-     "portrait": "portrait_yueli_smile"
+     "portrait": "portrait_yueli_smile",
+     "img": "mirror_reunion"
     },
     {
      "speaker": "weiyan",
      "key": "story.cg24.l3",
-     "portrait": "portrait_weiyan_smile"
+     "portrait": "portrait_weiyan_smile",
+     "img": "mirror_reunion"
     },
     {
      "speaker": "yueli",
-     "key": "story.cg24.first"
+     "key": "story.cg24.first",
+     "img": "mirror_reunion"
     },
     {
      "key": "story.cg24.boy",
@@ -590,27 +620,29 @@
     {
      "speaker": "narration",
      "key": "story.cg24.hand",
-     "img": "cg24"
+     "img": "mirror_home"
     },
     {
      "speaker": "yueli",
      "key": "story.cg24.promise",
-     "img": "cg24",
+     "img": "mirror_home",
      "portrait": "portrait_yueli_smile"
     },
     {
      "speaker": "narration",
      "key": "story.cg24.name",
-     "img": "cg24"
+     "img": "mirror_home"
     },
     {
      "speaker": "narration",
-     "key": "story.cg24.ext1"
+     "key": "story.cg24.ext1",
+     "img": "mirror_gloves"
     },
     {
      "speaker": "shenting",
      "key": "story.cg24.ext2",
-     "portrait": "portrait_shenting_smile"
+     "portrait": "portrait_shenting_smile",
+     "img": "mirror_gloves"
     }
    ]
   }
@@ -916,39 +948,39 @@
   {
    "speaker": "weiyan",
    "key": "story.road.echo2",
-   "img": "cg20"
+   "img": "mirror_inverted"
   },
   {
    "speaker": "hailan",
    "key": "story.road.echo3",
-   "img": "cg20"
+   "img": "mirror_inverted"
   },
   {
    "key": "story.road.route",
    "speaker": "yueli",
-   "img": "cg20"
+   "img": "mirror_inverted"
   }
  ],
  "reverseTrain": [
   {
    "speaker": "narration",
    "key": "story.road.track0",
-   "img": "cg20"
+   "img": "mirror_train"
   },
   {
    "speaker": "shipo",
    "key": "story.road.track1",
-   "img": "cg20"
+   "img": "mirror_train"
   },
   {
    "speaker": "shenting",
    "key": "story.road.track2",
-   "img": "cg20"
+   "img": "mirror_train"
   },
   {
    "speaker": "narration",
    "key": "story.road.track3",
-   "img": "cg20"
+   "img": "mirror_train"
   }
  ],
  "studyLens": [
@@ -1004,41 +1036,41 @@
   {
    "key": "story.road.sea",
    "speaker": "narration",
-   "img": "cg08_boat"
+   "img": "mirror_sea"
   },
   {
    "key": "story.road.mother",
    "speaker": "hailan",
-   "img": "cg08_boat"
+   "img": "mirror_sea"
   }
  ],
  "pitEcho": [
   {
    "key": "story.road.pit",
    "speaker": "narration",
-   "img": "cg13_bridge"
+   "img": "mirror_pit"
   },
   {
    "key": "story.road.rock",
    "speaker": "shipo",
-   "img": "cg13_bridge"
+   "img": "mirror_pit"
   },
   {
    "key": "story.road.lamp",
    "speaker": "weiyan",
-   "img": "cg20"
+   "img": "mirror_pit"
   }
  ],
  "eyeEcho": [
   {
    "key": "story.road.eye",
    "speaker": "baichong",
-   "img": "cg15_archive"
+   "img": "mirror_noodles"
   },
   {
    "key": "story.road.remember",
    "speaker": "baizhi",
-   "img": "cg15_archive"
+   "img": "mirror_noodles"
   }
  ]
 }

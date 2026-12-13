@@ -1,0 +1,173 @@
+{
+  "width": 504,
+  "height": 1024,
+  "x": [
+    4,
+    516,
+    1028
+  ],
+  "y": 0,
+  "webpQuality": 92,
+  "sheets": {
+    "endless_war_cg12_vigil_sequence.png": [
+      "cg12_vigil",
+      "cg12_search",
+      "cg13_call"
+    ],
+    "endless_war_cg12_ash_sequence.png": [
+      "cg12_ash",
+      "cg12_calm",
+      "cg12_forgot"
+    ],
+    "endless_war_cg12_salvage_sequence.png": [
+      "cg12_salvage",
+      "cg13_radio",
+      "cg13_gate"
+    ],
+    "endless_war_cg02_cut_sequence.png": [
+      "cg02_cut",
+      "cg02_tags",
+      "cg04_board"
+    ],
+    "endless_war_cg04_dad_sequence.png": [
+      "cg04_dad",
+      null,
+      "cg05_beat"
+    ],
+    "endless_war_cg06_catch_sequence.png": [
+      "cg06_catch",
+      "cg06_fade",
+      "cg06_token"
+    ],
+    "endless_war_cg07_cage_sequence.png": [
+      "cg07_cage",
+      "cg07_list",
+      "cg07_hand"
+    ],
+    "endless_war_cg08_heart_sequence.png": [
+      "cg08_heart",
+      "cg08_again",
+      "cg08_freight"
+    ],
+    "endless_war_cg09_air_sequence.png": [
+      "cg09_air",
+      "cg09_edge",
+      "cg09_escape"
+    ],
+    "endless_war_cg10_snap_sequence.png": [
+      "cg10_snap",
+      "cg10_pull",
+      "cg10_target"
+    ],
+    "endless_war_cg13_slope_sequence.png": [
+      "cg13_slope",
+      "cg13_rubble",
+      "cg13_apprentice"
+    ],
+    "endless_war_cg13_catch_sequence.png": [
+      "cg13_catch",
+      "cg13_message",
+      "cg13_lens"
+    ],
+    "endless_war_cg14_pipes_sequence.png": [
+      "cg14_pipes",
+      "cg14_valve",
+      "cg14_song"
+    ],
+    "endless_war_cg14_memory_sequence.png": [
+      "cg14_memory",
+      "cg14_tags",
+      "cg14_rage"
+    ],
+    "endless_war_cg14_swallow_sequence.png": [
+      "cg14_swallow",
+      "cg14_change",
+      "cg14_roar"
+    ],
+    "endless_war_cg15_foxes_sequence.png": [
+      "cg15_foxes",
+      "cg15_pulse",
+      "cg15_eye"
+    ],
+    "endless_war_cg15_dark_sequence.png": [
+      "cg15_dark",
+      "cg16_fall",
+      "cg16_radio"
+    ],
+    "endless_war_cg17_remember_sequence.png": [
+      "cg17_remember",
+      "cg17_current",
+      "cg17_share"
+    ],
+    "endless_war_mirror_bowls_sequence.png": [
+      "mirror_bowls",
+      "mirror_station",
+      "mirror_inverted"
+    ],
+    "endless_war_mirror_sea_sequence.png": [
+      "mirror_sea",
+      "mirror_train",
+      "mirror_pit"
+    ],
+    "endless_war_mirror_noodles_sequence.png": [
+      "mirror_noodles",
+      "mirror_gold",
+      "mirror_snow"
+    ],
+    "endless_war_mirror_knock_sequence.png": [
+      "mirror_knock",
+      "mirror_tether",
+      "mirror_sparks"
+    ],
+    "endless_war_mirror_bond_sequence.png": [
+      "mirror_bond",
+      "mirror_home",
+      "mirror_gloves"
+    ],
+    "endless_war_cg18_shore_sequence.png": [
+      "cg18_shore",
+      "cg18_sorry",
+      "cg19_supper"
+    ],
+    "endless_war_cg09_shelter_sequence.png": [
+      "cg09_shelter",
+      "cg09_sound",
+      null
+    ],
+    "endless_war_cg04_cover_sequence.png": [
+      "cg04_cover",
+      "cg06_under",
+      null
+    ],
+    "endless_war_cg09_huan_sequence.png": [
+      "cg09_huan",
+      "cg09_broken",
+      "cg09_lantern"
+    ],
+    "endless_war_cg05_feather_sequence.png": [
+      "cg05_feather",
+      "cg05_door",
+      "cg08_lamp"
+    ],
+    "endless_war_cg14_pulse_sequence.png": [
+      "cg14_pulse",
+      "cg15_song",
+      "cg15_truce"
+    ],
+    "endless_war_cg16_cross_sequence.png": [
+      "cg16_cross",
+      "cg16_wall",
+      "cg16_drain"
+    ],
+    "endless_war_mirror_knot_sequence.png": [
+      "mirror_knot",
+      "mirror_prison",
+      "mirror_drops"
+    ],
+    "endless_war_mirror_stand_sequence.png": [
+      "mirror_stand",
+      "mirror_ascend",
+      "mirror_reunion"
+    ]
+  }
+}

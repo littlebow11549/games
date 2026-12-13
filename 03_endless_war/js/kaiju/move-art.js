@@ -26,23 +26,29 @@ export function movePath(actor) {
   return 'ui/ult-gallery/cutin_duel_' + actor + '_composition';
 }
 
-export function moveTitle(actor,kind) {
+export function moveTitle(actor,kind,lang='zh-Hant') {
+  if (kind === 'wait') return 'ui/ult-gallery/title_duel_' + actor + '_wait_' + lang + '.webp';
   const file = actor === 'bifang' && kind === 'big' ? 'weiyan_zh-Hant.png' :
     'duel_' + actor + '_' + kind + '_zh-Hant.webp';
   return 'ui/ult-gallery/title_' + file;
 }
 
+function moveName(actor,kind) {
+  return t(kind === 'wait' ? 'dev.kaiju.wait' : 'duel.move.' + actor + '.' + kind);
+}
+
 function titleImage(actor,kind) {
   const img = new Image();
-  img.alt = t('duel.move.' + actor + '.' + kind);
+  img.alt = moveName(actor,kind);
   img.draggable = false;
   img.className = 'selected';
-  img.src = 'assets/runtime/' + moveTitle(actor,kind) + '?v=' + globalThis.EW.VERSION;
+  const lang = document.documentElement?.lang || 'zh-Hant';
+  img.src = 'assets/runtime/' + moveTitle(actor,kind,lang) + '?v=' + globalThis.EW.VERSION;
   return img;
 }
 
 export function prepareMoveArt(actor) {
-  for (const kind of ['small','big']) titleImage(actor,kind).decode().catch(() => {});
+  for (const kind of ['small','big','wait']) titleImage(actor,kind).decode().catch(() => {});
   const img = new Image();
   img.alt = ''; img.draggable = false;
   img.src = 'assets/runtime/' + movePath(actor) + '.webp?v=' + globalThis.EW.VERSION;
@@ -50,7 +56,7 @@ export function prepareMoveArt(actor) {
 }
 
 export function markMove(layer, actor, kind) {
-  const name = kind === 'wait' ? t('dev.kaiju.wait') : t('duel.move.' + actor + '.' + kind);
+  const name = moveName(actor,kind);
   layer.dataset.moveActor = actor;
   layer.dataset.power = kind;
   layer.setAttribute('aria-label',name);
@@ -59,12 +65,6 @@ export function markMove(layer, actor, kind) {
   }
   layer.dataset.side = ['weiyan','bifang','divine'].includes(actor) ? 'ally' : 'foe';
   const mark = document.createElement('div');
-  if (kind === 'wait') {
-    mark.className = 'ult-mark charge-mark';
-    mark.textContent = mark.dataset.label = name;
-    layer.append(mark);
-    return;
-  }
   const img = titleImage(actor,kind);
   mark.className = 'ult-mark painted';
   // Keep the move readable on a cold cache or a failed image request.

@@ -35,6 +35,11 @@
     "bytes": 579864
   },
   {
+    "original": "assets/runtime/cg/cg03_fox.webp",
+    "sha256": "c987872817bc6091fbbd26219919878f6bfac5f8274fb8f52b07be51aac7db23",
+    "bytes": 511668
+  },
+  {
     "original": "assets/runtime/cg/cg03_hat.webp",
     "sha256": "a1d66fa7c9bc743a3468b10ee07c204a75cb0f99d9b836b00f3ef5ffc661aaae",
     "bytes": 630590
@@ -53,6 +58,11 @@
     "original": "assets/runtime/cg/cg03_reply.webp",
     "sha256": "13b98001ef919dd6e35f3ad25a6b282af25a01d878d726c7aeed385d3678df80",
     "bytes": 1026260
+  },
+  {
+    "original": "assets/runtime/cg/cg03_static.webp",
+    "sha256": "613919a1da3f542c0ae5fc7948fecbc32fe0b0ab3fcdd5c2ed2a7636ef0fbe29",
+    "bytes": 165814
   },
   {
     "original": "assets/runtime/cg/cg03_valve.webp",
@@ -150,14 +160,29 @@
     "bytes": 799728
   },
   {
+    "original": "assets/runtime/cg/cg09_lever.webp",
+    "sha256": "065b5a9726fe57c20cdd1cd4fb77510cbb3965b2d00479edbe7e955f32601c1a",
+    "bytes": 209530
+  },
+  {
     "original": "assets/runtime/cg/cg09_rail.webp",
     "sha256": "0992ab3dc31f74469e7d46ef77fecbe834801ed1f0fb35e99f15eef81d97b022",
     "bytes": 913552
   },
   {
+    "original": "assets/runtime/cg/cg09_train.webp",
+    "sha256": "3ccef4d65047e840c3f40e03147a51d53c0ab320756331615be28b815d838a47",
+    "bytes": 141416
+  },
+  {
     "original": "assets/runtime/cg/cg10.webp",
     "sha256": "807ddc88c109fa087394d59f3d2cbb1a9d404128bb93d6312ae743e0c258c85c",
     "bytes": 206308
+  },
+  {
+    "original": "assets/runtime/cg/cg10_band.webp",
+    "sha256": "1e2dc655317e87e72806a3de61dbfb36316b8fecd6edf8e2ffa3afc654e16bf6",
+    "bytes": 404378
   },
   {
     "original": "assets/runtime/cg/cg10_bo.webp",
@@ -175,14 +200,44 @@
     "bytes": 1137476
   },
   {
+    "original": "assets/runtime/cg/cg10_change.webp",
+    "sha256": "87b94ccd5784fa898a9ef12f38f175d3caa1b491681eb1d4ca30cbf6531a098b",
+    "bytes": 643320
+  },
+  {
+    "original": "assets/runtime/cg/cg10_cup.webp",
+    "sha256": "49a3c4015215de53f55351336176b21ff6ac2a5607e715fbd617c8f034c02ff9",
+    "bytes": 168246
+  },
+  {
+    "original": "assets/runtime/cg/cg10_drums.webp",
+    "sha256": "ad796235798a24d39b0126b24504c50a2ae301128251fddc05cd4f52d653c37a",
+    "bytes": 532904
+  },
+  {
+    "original": "assets/runtime/cg/cg10_lift.webp",
+    "sha256": "65964f0cdba6c9feefe96b7d16ea2a84552d84169d41bfd9d929b8918918afe6",
+    "bytes": 535288
+  },
+  {
     "original": "assets/runtime/cg/cg10_sleeve_kui.webp",
     "sha256": "94bf5f5b1ac6250cd52c3373dbf18689103b1c8342ac2d62c0f43a64fc9012fd",
     "bytes": 410264
   },
   {
+    "original": "assets/runtime/cg/cg10_spark.webp",
+    "sha256": "bd7beb5bf25f77f6cdfddcab4644548037d3e0483bf66dbb53d8c82bed824ce7",
+    "bytes": 198560
+  },
+  {
     "original": "assets/runtime/cg/cg10_window.webp",
     "sha256": "f6cc664425d6d5a100acb64249bfe4c19f75418d9b65d4a476063b895ac57b30",
     "bytes": 769030
+  },
+  {
+    "original": "assets/runtime/cg/cg10_wings.webp",
+    "sha256": "8fdb51495b5018cf688a6bd968ead22638f2b0cdc4688c4c8e0a0a39d4dbe5ae",
+    "bytes": 704204
   },
   {
     "original": "assets/runtime/cg/cg11.webp",
@@ -220,6 +275,11 @@
     "bytes": 677404
   },
   {
+    "original": "assets/runtime/cg/cg13_shell.webp",
+    "sha256": "450ca3f63e3faa9984bc40a5c1844b45ac1782d4a006dbf92e3eb03e977c3cca",
+    "bytes": 589300
+  },
+  {
     "original": "assets/runtime/cg/cg14.webp",
     "sha256": "6337a517ec313b25519ea082b8385045ac71d266c8106299cc1ca484c21278e0",
     "bytes": 102098
@@ -235,6 +295,11 @@
     "bytes": 743408
   },
   {
+    "original": "assets/runtime/cg/cg14_fish.webp",
+    "sha256": "11eb992ac6572515b1aad5a39494bb84bd6a9858ad457b0f352dacc982a1135a",
+    "bytes": 640918
+  },
+  {
     "original": "assets/runtime/cg/cg14_ledger.webp",
     "sha256": "0386eed8f0e944b981c5b74b4bcc90d321b153a46ae374e49ac696bfad6556b2",
     "bytes": 633750
@@ -243,6 +308,11 @@
     "original": "assets/runtime/cg/cg14_order.webp",
     "sha256": "fe87f7924a545b1bef2396407515eeead0d75bef663cc16465f3d404c139c66b",
     "bytes": 561178
+  },
+  {
+    "original": "assets/runtime/cg/cg14_wings.webp",
+    "sha256": "79c1e36b27a9f9e31bf820f464956526cdb171f9b6283ee09a146eac4b5c6b76",
+    "bytes": 536046
   },
   {
     "original": "assets/runtime/cg/cg15.webp",
@@ -285,9 +355,24 @@
     "bytes": 748326
   },
   {
+    "original": "assets/runtime/cg/cg16_fist.webp",
+    "sha256": "8d58e6f89d09025eee6453aa0021d6b0cca4ddb00e21bdd64c3c4fdf380aeca1",
+    "bytes": 433638
+  },
+  {
     "original": "assets/runtime/cg/cg16_ring.webp",
     "sha256": "f817da711a7ff910ebb696a3f946c095a0c283926d8383a960a838d41f18ceb5",
     "bytes": 948506
+  },
+  {
+    "original": "assets/runtime/cg/cg16_sun.webp",
+    "sha256": "08b22dc9b6e95a0e8155ca50d4d9712ffb1adb0ba9ed789c6c83d896c55d5899",
+    "bytes": 588164
+  },
+  {
+    "original": "assets/runtime/cg/cg16_wings.webp",
+    "sha256": "4d576fbff6d57b3f6d962b52c1324a18c854ad27a84df3ab8f4ff8f6f0e0fbab",
+    "bytes": 615816
   },
   {
     "original": "assets/runtime/cg/cg17.webp",
@@ -433,6 +518,11 @@
     "original": "assets/review/chapters/mirror_light.webp",
     "sha256": "e78909b80c701a621ad5945b206ab0f9889f81c3faaf04139d768b2abeb3a043",
     "bytes": 810914
+  },
+  {
+    "original": "assets/review/chapters/mirror_tremor.webp",
+    "sha256": "3c8667c16e46e43ab5cfeb5095fd45ccf09b28d7159b29fe923d71652bb14315",
+    "bytes": 384622
   },
   {
     "original": "assets/review/chapters/mirror_unity.webp",

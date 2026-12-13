@@ -67,6 +67,11 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         extended ||= await loadCityScript(fetchJson);
         if (!extended) throw new Error('Chapter script unavailable');
       }
+      const mirrorOpening = async () => {
+        const score = operationScore(game,'6-1');
+        await loadExtraChapter(fetchJson);
+        await story(['cg20'],score);
+      };
       const mirror = async () => {
         await loadExtraChapter(fetchJson);
         const { runMirror } = await import('./mirror.js');
@@ -83,8 +88,14 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         return;
       }
       if (one && fightOnly && start === '5-2') {
+        if (one === 'supper') {
+          await story(['cg19','supper']);
+          if (back) return;
+        }
         const { showLanternEnding } = await import('./ending.js');
-        return await showLanternEnding(game, true);
+        await showLanternEnding(game, true);
+        if (one === 'supper' && !back) await mirrorOpening();
+        return;
       }
       if (one && fightOnly && start === '6-1') {
         await loadExtraChapter(fetchJson);
@@ -104,8 +115,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         if (!canEnter(id) || (campaign && id !== '6-1' && game.levels[id])) break;
         select(id);
         if (id === '6-1') {
-          await loadExtraChapter(fetchJson);
-          await story(['cg20'], operationScore(game,id));
+          await mirrorOpening();
           if (!back) await loadStage(id);
           break;
         }
@@ -148,7 +158,8 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         }
         if (back) break;
         if (campaign) game.save.completeStory(id, game.data.progression);
-        if (one || (campaign && id === '5-2')) break;
+        // 片尾不打斷已解鎖的隱藏章，下一輪仍先檢查碎片與通關條件。
+        if (one) break;
       }
     } catch (err) {
       console.error(err);

@@ -27,3 +27,14 @@ node render.cjs movie | ffmpeg -f image2pipe -framerate 25 -i - -i EW-DOT-True/v
 ```
 
 本檔是重製步驟。編碼器版本與圖形環境可能導致位元組不同。交付時長 30 秒，共 750 格，字幕另放同名 zh-Hant.vtt。
+
+## i5 燈火交接、橋上與河岸
+
+在空白的暫存目錄，用 assets/_alternate/cinematics/i4/ending-lanterns.mp4 作為 orig.mp4。從 assets/source/pic/cinematics 複製下列原畫並改名。
+
+- endless_war_ed06_gift.png → gift.png，石破交燈給海瀾
+- endless_war_ed07_saint.png → saint.png，月璃看掌中的光
+- endless_war_ed11_baizhi_shenting.png → plate.png，白芷與沈霆由近拉遠
+- endless_war_ed12_watch.png → watch.png，衛焰看著橋上的兩人與燈火
+
+複製 bridge 到同一目錄執行 `bash bridge`。交付 final.mp4，保留原音及三語字幕。30 fps 的 2160 格中，重新編碼區間為 897–1249 及 1799–2159（從 0 起算）。第 31 首〈青銅之鐘〉由遊戲在鏡淵開場啟動，未混入影片。

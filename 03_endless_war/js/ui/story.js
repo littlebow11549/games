@@ -1,7 +1,7 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
 // 開機載入 1–19 幕及擴充對話，鏡淵在隱藏章入口載入。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
-import { musicFor } from '../core/audio.js';
+import { musicFor, MIRROR_TRACKS } from '../core/audio.js';
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
@@ -37,13 +37,18 @@ export const OPENING_SCENES = {
 };
 // 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
 export function operationScore(game, id, replay = false) {
+  // 片尾已經停掉音樂，即使選單記住同一首，仍須在第一張鏡中倒影前啟動。
+  if (id === '6-1') {
+    game.menuTrack = MIRROR_TRACKS.bell;
+    game.audio?.music(game.menuTrack);
+  }
   let briefing = false;
   return image => {
     let track;
     if (image.endsWith('_brief')) {
       briefing = true;
       track = 'bgm_briefing';
-    } else if (replay && briefing && image !== 'cg10_cup' && (id !== '1-1' || image === 'keyart_1-1')) {
+    } else if (replay && briefing && image !== 'cg10_cup' && image !== 'mirror_knot' && (id !== '1-1' || image === 'keyart_1-1')) {
       briefing = false;
       track = musicFor({ phase:'combat', stageId:id });
     }
@@ -121,6 +126,23 @@ export function playBeat(g, timings, after = () => {}) {
 }
 // 群戲與動作鏡頭用靠近字幕的半身像，保留畫面上方的敘事。
 const FULL_SHOTS = new Set([
+  'cg12_vigil','cg12_search','cg13_call','cg12_ash','cg12_calm','cg12_forgot',
+  'cg12_salvage','cg13_radio','cg13_gate','cg02_cut','cg02_tags','cg04_board',
+  'cg04_dad','cg05_beat','cg06_catch','cg06_fade','cg06_token','cg07_cage',
+  'cg07_list','cg07_hand','cg08_heart','cg08_again','cg08_freight','cg09_air',
+  'cg09_edge','cg09_escape','cg10_snap','cg10_pull','cg10_target','cg13_slope',
+  'cg13_rubble','cg13_apprentice','cg13_catch','cg13_message','cg13_lens','cg14_pipes',
+  'cg14_valve','cg14_song','cg14_memory','cg14_tags','cg14_rage','cg14_swallow',
+  'cg14_change','cg14_roar','cg15_foxes','cg15_pulse','cg15_eye','cg15_dark',
+  'cg16_fall','cg16_radio','cg17_remember','cg17_current','cg17_share','mirror_bowls',
+  'mirror_station','mirror_inverted','mirror_sea','mirror_train','mirror_pit','mirror_noodles',
+  'mirror_gold','mirror_snow','mirror_knock','mirror_tether','mirror_sparks','mirror_bond',
+  'mirror_home','mirror_gloves','cg18_shore','cg18_sorry','cg19_supper','cg09_shelter',
+  'cg09_sound','cg04_cover','cg06_under','cg09_huan','cg09_broken','cg09_lantern',
+  'cg05_feather','cg05_door','cg08_lamp','cg14_pulse','cg15_song',
+  'cg15_truce','cg16_cross','cg16_wall','cg16_drain','mirror_knot',
+  'mirror_prison','mirror_drops','mirror_stand','mirror_ascend','mirror_reunion',
+  'cg19_stranger','cg19_glasses',
   'cg03_static','cg03_fox','cg09_lever','cg09_train','cg10_cup','cg10_drums','cg10_lift',
   'cg10_band','cg10_spark','cg10_change','cg10_wings','cg13_shell','cg14_fish','cg14_wings',
   'cg16_sun','cg16_fist','cg16_wings','mirror_tremor',
