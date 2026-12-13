@@ -521,3 +521,17 @@ test('鏡淵敲鐘回到青銅之鐘，解謎後鏡淵裂戰從原秒數續播',
   assert.equal(a.curMusic.id, 'bgm_z6-combat');
   assert.equal(a.curMusic.deck.el.currentTime, 21.5);
 });
+
+test('快速略過作戰前夜只交叉淡化簡報與迷宮曲，回收尚在淡出的選單曲', () => {
+  const {a,tick} = mk(catalog);
+  a.unlock();
+  const busy = () => a.decks.filter(d=>d.busy).map(d=>d.id).sort();
+  for (const id of ['bgm_title','bgm_map','bgm_briefing']) {
+    a.music(id); tick(.12); a.tick();
+  }
+  assert.deepEqual(busy(),['bgm_briefing','bgm_map']);
+  a.stageMusic('bgm_z2-explore',{});
+  assert.deepEqual(busy(),['bgm_briefing','bgm_z2-explore']);
+  tick(1.2); a.tick();
+  assert.deepEqual(busy(),['bgm_z2-explore']);
+});

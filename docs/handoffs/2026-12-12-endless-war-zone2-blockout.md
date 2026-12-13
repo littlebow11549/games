@@ -345,3 +345,8 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/cg/cg16_brief.webp` 941x1672 748326 B SHA256 ed15f6dd4bf310b0590da7a3a4a95457161fa1616ea6af66e2ef95c5646e5770
 - `assets/source/pic/cinematics/endless_war_mirror_brief.png` 941x1672 3412700 B SHA256 54005403ea6d2d6a612fdf3c7777e6c53505ed05d34efc16d837135ee882d317
 - `assets/review/chapters/mirror_brief.webp` 941x1672 847982 B SHA256 0f1fd9e85180d1da3597460de21242136a23cdf6d9e07b59a9b894aa37d25019
+
+## 20261213i0
+
+- 版本從 h9 接續 i0。進出作戰前夜時提前釋放更早且仍在淡出的音樂，保留本次交叉淡化，避免快速跳過時同時播放三軌。資料、台本與 29 張圖均沿用 h9。
+- 302 測試通過。Linux WebKit 原本在快速點進關卡時曾關閉頁面，調整後已重測 1-2、2-1、2-2，均收到遊戲音樂播放與時間推進，實機仍待驗。

@@ -392,6 +392,12 @@ export class GameAudio {
   }
   fadeOut(t, sec) { if (t?.deck) t.deck.fade = { from: t.deck.level ?? 1, to: 0, t0: this.now(), dur: sec }; }
   startTrack(def, want, { fade = 1.0, from = this.curMusic, startAt = 0 } = {}) {
+    // 快速跳過簡報時地圖曲可能還未淡完。只保留本次交叉淡化的兩首。
+    if (want === 'bgm_briefing' || from?.want === 'bgm_briefing') {
+      for (const old of this.decks) {
+        if (old.busy && old !== from?.deck && old.fade?.to === 0) this.releaseDeck(old);
+      }
+    }
     const d = this.decks.find((x) => !x.busy) ?? this.decks.reduce((a, b) => ((a.fade && !b.fade) || (a.fade && b.fade && a.fade.t0 < b.fade.t0) ? a : b));
     this.fadeOut(from, fade);
     d.busy = true; d.id = def.id; d.level = 0; d.fade = { from: 0, to: 1, t0: this.now(), dur: fade };

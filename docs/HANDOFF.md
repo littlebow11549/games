@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[簡報快速略過的音樂銜接 i0](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i0)。
+
 《無盡之戰》[逐關作戰前夜、迷宮劇情與六人歸一 h9](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h9)。
 
 《無盡之戰》[六人決戰與鏡外救援 h8](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h8)。
