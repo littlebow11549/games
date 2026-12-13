@@ -431,3 +431,17 @@ test('決戰接話從鏡身兩輪到倒轉五輪，六人同場，戰況插話�
   m.round++;
   assert.equal(cue(),'mirror.banter.3');
 });
+
+test('決戰同一人再次接話時，保留第一句並播放回答', async () => {
+  const {battleExchange, exchangeLines} = await import('../../js/kaiju/stage.js');
+  const {text} = readJson('data/story/review.zh-Hant.json');
+  const m = mk({kaijuIndex:5});
+  for (const [round, expected] of [
+    [6, ['小焰，還撐得住嗎？', '有點怕。你再敲兩下。', '聽著。這回第三下也會到。']],
+    [8, ['衛焰，你握得太緊了。鬆一點。', '我怕一鬆手，你們又不見了。', '那就張開手。這次換我們握著你。']],
+  ]) {
+    m.round = round;
+    const lines = exchangeLines(battleExchange(m,'true',new Set()));
+    assert.deepEqual(lines.map(({textKey}) => text[textKey]), expected);
+  }
+});

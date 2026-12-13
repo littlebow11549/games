@@ -51,6 +51,12 @@ export function battleExchange(m, form, seen) {
   return voices ? { key: 'mirror.' + scene + '.' + index, voices } : null;
 }
 
+export function exchangeLines({key, voices}) {
+  return voices.map((id, i) => ({
+    id, textKey: key + '.' + id + (voices.indexOf(id) < i ? '.reply' : ''),
+  }));
+}
+
 export class KaijuBattle {
   constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
     this.supports = Object.keys(data.shared.support);
@@ -262,15 +268,15 @@ export class KaijuBattle {
     this.battleTalk = null;
     const exchange = battleExchange(this.m, this.form, this.seenCues);
     if (!exchange) return;
-    const { key, voices } = exchange, { slug, nameZh } = this.k;
-    if (voices.some(id => t(key + '.' + id) === key + '.' + id)) return;
+    const lines = exchangeLines(exchange), { slug, nameZh } = this.k;
+    if (lines.some(({textKey}) => t(textKey) === textKey)) return;
     const box = document.createElement('div');
     box.className = 'kj-banter'; box.setAttribute('aria-live', 'polite');
     const localized = this.form ? nameZh : t('duel.' + slug);
-    for (const id of voices) {
+    for (const {id, textKey} of lines) {
       const heroId = id === 'p' ? 'weiyan' : id;
       const speaker = id === 'c' ? (localized === 'duel.' + slug ? nameZh : localized) : t('combat.hero.' + heroId + '.name');
-      const line = t(key + '.' + id);
+      const line = t(textKey);
       const p = document.createElement('p'), name = document.createElement('strong');
       if (id === 'c') {
         const icon = document.createElement('canvas');
