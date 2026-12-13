@@ -27,7 +27,7 @@ export function disposeMoveFilm(video) {
   video.load();
 }
 
-export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, pauseGate = null, requireLandscape = true, intro = false, onPlaying }) {
+export function playMoveFilm(video, root, { signal, label, muted, volume, bindSound, gate = null, pauseGate = null, requireLandscape = true, intro = false, guardFrames = false, onPlaying }) {
   if (signal?.aborted || video.error) return Promise.resolve(false);
   return new Promise(resolve => {
     const layer = document.createElement('div'), skip = document.createElement('button');
@@ -60,9 +60,11 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     };
     const abort = () => finish(true);
     const filmWait = video.dataset.moveId?.startsWith('xiangliu-');
+    let lastTime = -1;
     const watchdog = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => finish(intro ? false : started), started ? 8000 : intro || filmWait ? 8000 : 1800);
+      const timeout = guardFrames ? (started ? 1600 : 4500) : (started || intro || filmWait ? 8000 : 1800);
+      timer = setTimeout(() => finish(intro ? false : started), timeout);
     };
     const allowedNow = () => (!requireLandscape || innerWidth >= innerHeight) && !document.hidden && !gate?.classList.contains('on');
     const sync = () => {
@@ -82,15 +84,22 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     };
     const reveal = () => {
       if (settled || video.paused || video.seeking || video.readyState < 2 || !allowedNow()) return;
+      // WebKit can emit playing and an initial timeupdate on a stalled, blank surface.
+      if (guardFrames && video.currentTime < .05) return;
       video.style.opacity = '1';
       delete layer.dataset.buffering;
-      layer.style.background = '#050913';
+      if (!guardFrames) layer.style.background = '#050913';
+    };
+    const painted = () => {
+      if (settled) return;
+      reveal();
+      if (guardFrames && video.style.opacity === '0') frame = video.requestVideoFrameCallback(painted);
     };
     const playing = () => {
       if (pauseGate?.classList.contains('is-user-paused')) return;
       if (!started) {
         onPlaying?.();
-        if (video.requestVideoFrameCallback) frame = video.requestVideoFrameCallback(reveal);
+        if (video.requestVideoFrameCallback) frame = video.requestVideoFrameCallback(painted);
         else reveal();
       }
       started = true;
@@ -100,7 +109,9 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       ['playing', playing],
       ['timeupdate', () => {
         if (!started || video.paused || !allowedNow()) return;
-        if (video.currentTime > 0 && video.style.opacity === '0') reveal();
+        if (guardFrames && video.currentTime <= lastTime) return;
+        lastTime = video.currentTime;
+        if (lastTime > 0 && video.style.opacity === '0' && !(guardFrames && video.requestVideoFrameCallback)) reveal();
         watchdog();
       }],
       ['ended', () => finish(true)],

@@ -1,6 +1,6 @@
 // 巨獸決戰入口：正式 1-2 喚醒結算與既有 QA 入口共用。
 import { t } from '../core/i18n.js';
-import { harbourFilm } from '../ui/harbour.js';
+import { harbourFilm, prepareBoat } from '../ui/harbour.js';
 import { playStory } from '../ui/story.js';
 import { cityIntro, firstEncounterIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
@@ -61,8 +61,16 @@ async function launchKaiju(game, n, opts) {
     } });
     b.form = form;
     if ((game.evaluating && game.flags?.director && n <= 5) || (n === 2 && game.flags?.seaStory)) {
+      let boat;
+      if (n === 2) {
+        b.interludeAbort = new AbortController();
+        boat = prepareBoat(game, b.interludeAbort.signal);
+      }
       b.interlude = async signal => {
-        if (n === 2) await harbourFilm(game,'boat',{root:b.v.el,battle:true,signal});
+        if (boat) {
+          try { await harbourFilm(game,'boat',{root:b.v.el,battle:true,signal,boat}); }
+          finally { boat = null; }
+        }
         if (!signal.aborted) await playStory(b.v.el,['duel'+n],{reduce:b.reduce,signal,save:game.save,compact:true});
       };
     }

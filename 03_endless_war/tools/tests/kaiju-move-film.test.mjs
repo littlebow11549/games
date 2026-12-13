@@ -118,3 +118,30 @@ test('過場與相柳出招首幀前保留戰場，重播與略過不殘留舊�
    assert.equal(await done,true);assert.equal(root.children.length,0);
  }
 });
+
+test('救援船時間只走到 0.017 秒時保留戰場，實際送出後續影格才顯示',async()=>{
+ const v=prepareMoveFilm(), root=new Element('main');
+ let frame;
+ v.readyState=4;v.requestVideoFrameCallback=fn=>{frame=fn;return 1};
+ const done=playMoveFilm(v,root,{label:'跳過',volume:0,intro:true,guardFrames:true});
+ v.currentTime=.017;
+ v.dispatchEvent(new Event('timeupdate'));frame();
+ assert.equal(v.style.opacity,'0');
+ v.currentTime=.26;
+ v.dispatchEvent(new Event('timeupdate'));
+ assert.equal(v.style.opacity,'0');
+ frame();
+ assert.equal(v.style.opacity,'1');
+ assert.equal(root.children[0].style.background,undefined);
+ v.dispatchEvent(new Event('ended'));
+ assert.equal(await done,true);assert.equal(root.children.length,0);
+});
+
+test('救援船無進度時自動結束、清除聲音並還原戰場',async()=>{
+ const v=prepareMoveFilm(), root=new Element('main');
+ let closed=false;
+ const done=playMoveFilm(v,root,{label:'跳過',volume:.8,intro:true,guardFrames:true,bindSound:()=>()=>{closed=true}});
+ v.currentTime=.007;v.dispatchEvent(new Event('timeupdate'));
+ assert.equal(v.style.opacity,'0');
+ assert.equal(await done,false);assert.equal(root.children.length,0);assert.ok(closed);
+});

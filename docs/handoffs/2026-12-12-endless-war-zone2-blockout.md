@@ -178,3 +178,11 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/audio/music/bgm_z6-combat.mp3` SHA256 007672f0c7a8703c4a1acc05ec493cd09e9174baed3b7dcb4b12e25bd9e4ed82
 - `assets/runtime/audio/music/bgm_s-reveal.mp3` SHA256 9756bd36382aa6523e82d394f74e1d2b609b9a1005a84096f41b6fe473672327
 - `assets/runtime/audio/music/bgm_b6-dijiang.mp3` SHA256 65a2c4f60ffcb36f4fab3a5528d6e6611062dcdc3ff805f74c59cbd007a9ec59
+
+## 20261213h3
+
+- h2 在行動 WebKit 橫向 844×390 重現。第一回合蓄勢後播放 port-boat 時，playing 已觸發，currentTime 卻停在 0.017 秒，錄影有 8.12 秒黑屏。Chromium 直片則占 844×1500，超出畫面。原始直片本身無黑幀。
+- js/ui/harbour.js、js/kaiju/{index,stage,move-film}.js。沿用使用者第二章救援船原片，從 assets/runtime/video/harbour-boat.mp4 另取橫向運鏡，完整保留 194 幀（960×540、H.264 Main 3.1、24 fps、8.083 秒），原音沿用 sfx_duel_harbour_boat 的獨立 AAC。保留直式原檔及第二章母片。戰前預讀並以 Blob 播放，結束釋放，無進度時保留戰場並接回五句對話。僅此段採用影格確認與短逾時。js/version.js 更新為 h3。
+- tools/tests/kaiju-move-film.test.mjs 新增兩個案例，共 292 項通過。行動 WebKit、Chromium 實際進 2-2 決戰，按鍵加速第一回合，完整播放到 ended 再逐句進到第二回合準備。WebKit 同路徑錄影 27 秒無黑段。未測實體 iPhone。隨本次提交送 GitHub Pages，以正式站回讀為準。
+
+- `assets/runtime/video/harbour-boat-battle.mp4`  3036542 B SHA256 1f41ad594f4a5a189d5e276b70c33d8a3fdf8209220a795434521ba9b8f711f2

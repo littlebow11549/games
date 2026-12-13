@@ -308,7 +308,7 @@ export class KaijuBattle {
     }
     if (this.interlude && m.round === 1 && m.p.hp > 0) {
       this.ui = 'interlude';
-      this.interludeAbort = new AbortController();
+      this.interludeAbort ??= new AbortController();
       await this.interlude(this.interludeAbort.signal);
       if (!this.alive) return;
       this.ui = 'transition';
