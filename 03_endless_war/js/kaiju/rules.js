@@ -119,6 +119,8 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
+  // Three real orbs promise an immediately usable burst, even from an empty gauge.
+  if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
   applyStreaks(m, winner);
   m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
   m.clash.result = { winner, p, c, cHits: ch, comeback };

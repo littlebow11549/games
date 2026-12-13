@@ -243,3 +243,23 @@ test('正式與快速評測入口第一次更新 HUD 都是 0/0，不預充', as
     await KaijuBattle.prototype.play.call(battle);
   }
 });
+
+test('帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻與普通場不補能量', () => {
+  for (const [divine,count,streak,expected] of [[true,3,0,true],[true,2,0,false],[true,3,2,false],[false,3,0,false]]) {
+    const m=mk({kaijuIndex:5}); m.divine=divine; m.p.winStreak=streak;
+    let left=count;
+    const r=clash(m,()=>left-- > 0 ? 'hit':'miss','miss');
+    assert.equal(r.p.ok,count);
+    assert.equal(m.awakened,expected);
+    if (!expected) {
+      assert.ok(m.p.energy<m.sh.big.cost);
+      continue;
+    }
+    assert.equal(m.p.energy,m.sh.big.cost);
+    const a=chooseAction(m,'big');
+    assert.equal(a.kind,'big');
+    assert.equal(a.damage,3*m.sh.big.damage);
+    assert.equal(m.p.energy,0);
+    assert.equal(cpuDefend(m),'none');
+  }
+});
