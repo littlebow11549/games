@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
+import { ASSETS } from '../core/assets.js';
 import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 
@@ -23,7 +24,7 @@ function load(key) {
   return loading.get(key);
 }
 export function heroArt(key) {
-  return ['model01', 'model02', 'model03'].includes(key) ? load(key) : Promise.resolve(null);
+  return /^model0[1-6]$/.test(key) && ASSETS[key]?.status==='ready' ? load(key) : Promise.resolve(null);
 }
 export async function levelArt(id) {
   if (!stageAsset[id]) return {};
@@ -42,6 +43,7 @@ export async function prepareStageArt(id) {
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
+  if ((id==='2-1' || id==='2-2') && ASSETS.model04.status==='ready') actors.push('model04');
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = warmTerrain(id);
   await Promise.all(actors.map(async key => {

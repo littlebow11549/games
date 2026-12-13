@@ -1,3 +1,4 @@
+import { district } from './district.js';
 // Sunken district. The hulls, seams, shallow water and pressure plates use dungeon coordinates.
 // Portrait tokens represent missing models until the four new rigs arrive.
 import * as THREE from 'three';
@@ -82,14 +83,7 @@ export function installTideArt(sys) {
       if (temple) part(bronze,u,.83,v,.47,.09,.47);
     }
   }
-  for (const l of map.links) for (const seg of l.segs) {
-    const x=(seg.x0+seg.x1)/2,z=(seg.z0+seg.z1)/2,w=seg.x1-seg.x0,d=seg.z1-seg.z0;
-    for(const side of [-1,1]){
-      const u=x+(w>d?0:side*(w/2-.14)),v=z+(w>d?side*(d/2-.14):0);
-      part(bronze,u,.008,v,w>d?w:.19,.014,w>d?.19:d);
-      part(jade,u,.02,v,w>d?w*.64:.05,.01,w>d?.05:d*.64);
-    }
-  }
+  // district() trims only exposed edges so turns stay open.
   const brass=keep(new THREE.MeshBasicMaterial({map:keep(medallion(temple)),transparent:true,opacity:.87,depthWrite:false}));
   for (const r of map.rooms) {
     if(painted.has(r.id))continue;
@@ -177,6 +171,7 @@ export function installTideArt(sys) {
     }
     controls.push({id,c,halo,cap});
   }
+  const updateDistrict=district(root,stage,keep,clock);
   const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:temple&&court,station,waves});
   let bossArt;
   const sprites=new Map();
@@ -189,10 +184,13 @@ export function installTideArt(sys) {
     const spr=new THREE.Sprite(sprites.get(file));
     spr.scale.set(size,size,1);spr.position.y=height;
     obj.add(spr);tokens.push(spr);
-
+    return spr;
   }
-  for (const h of g.party.heroes) if (['yueli','hailan'].includes(h.id))
-    token(h.mesh,'portraits/avatar_'+h.id+'.webp',1.85,1.18);
+  const placeholders=[];
+  for (const h of g.party.heroes) if (['yueli','hailan'].includes(h.id)) {
+    const portrait=token(h.mesh,'portraits/avatar_'+h.id+'.webp',1.85,1.18);
+    placeholders.push({hero:h,portrait});
+  }
   const escort=sys.data.escort;
   if (escort) {
     const post=mesh(ring,jade,escort.x,.08,escort.z,2.6,1,2.6);
@@ -222,8 +220,11 @@ export function installTideArt(sys) {
         for(const slab of slabs)slab.visible=true;
         slabs.length=0;
       }
+      // Never draw a portrait on top of a loaded character, including on retry.
+      for(const {hero,portrait} of placeholders) portrait.visible=!hero.mesh.userData.artHero?.on;
       shadows.update();
       updateRuins();
+      updateDistrict();
       if(bossArt){
         const {f,image}=bossArt, h=g.party.active;
         const behind=Math.abs(f.x-h.x)<3.4 && h.z<f.z+.65 && h.z>f.z-7;

@@ -137,3 +137,20 @@ AR-053、054、055。六場巨靈戰改用獨立立繪和場景。既有影片�
 
 - g8 用 Chromium 模擬行動版，以加速回合時鐘及鍵盤輸入進行評測戰，未改寫血量或關卡結果。朱厭、相柳、夔、狍鴞、燭龍與帝江真身皆達到勝利，司鏡鏡身進入逆熵。真身勝利離場與按略過兩種路徑均看到修復影片。
 - g9 追加三顆起手、兩顆、反攻、普通場及三倍傷害回歸測試，共 282 個測試通過。
+
+## 20261213h0
+
+AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與龍首使用走道下的場景層，四區橋面依原走道轉折和門檻配置。欄燈隨鎖變化，橋欄只送出鏡頭附近的實例。兩章共四關入口、橋面、兩場首領及 17 張流程巡檢完成，繁中畫面複審通過。修復既有英日介面三項解除機關提示缺字。新舊版對照使用同一台 Chromium 模擬手機，港區入口三角形從未裁切的 112581 降至 63083，非實機幀率。原有地圖、碰撞與劇情保留。
+
+月璃預留 assets/runtime/models/model04.glb，尚未收到模型，仍用過渡頭像。Dot 交付時要先確認骨架、比例、手部及動作，之後將 js/core/assets.js 的 model04 設為 ready 並驗收 2-1 和 2-2 換人、攻擊、技能與復活。頭像在 3D 載入成功後隱藏。
+
+- `assets/source/pic/concept/endless_war_terrain_district.png` 1774x887 3248620 B SHA256 5e8bd75e4f3e682fac0fa2b8090e91ffc7aff58fabe70b43deec156e9719d1e2
+- `assets/source/pic/concept/endless_war_terrain_walk.png` 1254x1254 3780431 B SHA256 4837b2e2d0316b5ea8325d591cb531a7172134793c1d971d9317d6347d533637
+- `assets/runtime/bg/endless_war_terrain_district_0.webp` 887x444 586846 B SHA256 c91992b00bfff37c61d425941516c317a3a09cd03a317979451f962f5fed51d1
+- `assets/runtime/bg/endless_war_terrain_district_1.webp` 887x444 611304 B SHA256 3e2afe9077cb8babdc9ea7cdaf93e3d09d06a712c1e1995ec61e08f912e9d159
+- `assets/runtime/bg/endless_war_terrain_district_2.webp` 887x443 622530 B SHA256 7203b2ae1c882be2a64bd6fd61041c8ec7b651212013025ed30a29b07e058f74
+- `assets/runtime/bg/endless_war_terrain_district_3.webp` 887x443 656276 B SHA256 3331fd1bd3b523a233810c08b12afbbc001497ef657b73a5d54c2e3bc4a5e57e
+- `assets/runtime/bg/endless_war_terrain_walk_0.webp` 627x627 647680 B SHA256 4efe4d022b84993bccc25e06afeb13e3dfbc200ce094e1106f8fccf2281639ba
+- `assets/runtime/bg/endless_war_terrain_walk_1.webp` 627x627 669842 B SHA256 825e15ba3bea339301ddba0fd1d681ac93a9cce7061572fbb7ce9ddd1a4385ca
+- `assets/runtime/bg/endless_war_terrain_walk_2.webp` 627x627 674608 B SHA256 66ff4917393e79ddc542948c98949e882ebcdd9c257b1d9e4edb71ca58b4795a
+- `assets/runtime/bg/endless_war_terrain_walk_3.webp` 627x627 646546 B SHA256 7cf62e637546637b5cdc5324758b521d4991d6a8b37f18121b847582cbee38d1

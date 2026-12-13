@@ -17,6 +17,8 @@ add('key_item', 'assets/runtime/models/key_item.glb', 'model');
 for (const item of Object.values(reg)) {
   if (item.kind === 'model' && !['enemy08', 'enemy10', 'miniboss01', 'shard', 'key_item'].includes(item.id)) item.status = 'ready';
 }
+// Mark a rig ready here only when the matching GLB and its clips have been checked.
+add('model04', 'assets/runtime/models/model04.glb', 'model', {status:'placeholder'});
 export const ASSETS = reg;
 export const assetPath = (id) => reg[id]?.path ?? null;
 

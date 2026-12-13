@@ -1,3 +1,4 @@
+import { district } from './district.js';
 import { serviceTier } from './city-props.js';
 import { terrainMap } from './terrain-maps.js';
 import { makeCurrent, water } from './tide-surface.js';
@@ -426,6 +427,7 @@ export function installCity(stage) {
   const art=terrainMap(reactor?'12_reactor':'11_station');
   owned.push(art,shadows,tex,daylight(floor,reactor,clock,tex,map,art));
   serviceTier(group,map,reactor,owned);
+  const updateDistrict=district(group,stage,o=>{owned.push(o);return o;},clock);
   group.name='CityDepth';
   for(const item of [canal(reactor,clock,owned),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){
     group.add(item);owned.push(item.geometry,item.material);
@@ -471,7 +473,7 @@ export function installCity(stage) {
   }
   scene.add(group);
   return {
-    update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();if(!stage.g.reduceMotion)clock.value+=dt;},
+    update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();updateDistrict();if(!stage.g.reduceMotion)clock.value+=dt;},
     dispose(){if(stage.g.camRig.city===stage)stage.g.camRig.city=null;group.removeFromParent();for(const item of owned)item.dispose();},
   };
 }

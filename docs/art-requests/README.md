@@ -80,6 +80,7 @@
 | AR-053 | 無盡之戰 | 深海神殿石坪、遠廊、相柳過渡立繪 | g5 接入 | [第 48 頁比對](2026-12-13_endless-war_tidal-floor.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-054 | 無盡之戰 | 第一章中央車站與反應爐街區材質 | g8 已接入，待使用者驗收 | [第 47 頁比對](2026-12-13_endless-war_city-materials.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-055 | 無盡之戰 | 六場巨靈決戰 2D 分層與隱藏關雙形態 | g8 已接入，待使用者驗收 | [場景與角色](2026-12-13_endless-war_kaiju-layers.md) | `03_endless_war/assets/source/pic/concept/` |
+| AR-056 | 無盡之戰 | 迷宮場外景物 | h0 已接入，待使用者驗收 | [四區景物](2026-12-13_endless-war_districts.md) | `03_endless_war/assets/runtime/bg/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

@@ -6,7 +6,7 @@ function image(key) {
   return loader.loadAsync('assets/runtime/bg/endless_war_terrain'+key+'.webp?v='+globalThis.EW.VERSION);
 }
 async function load(key) {
-  if (key === '22_station') return image(key);
+  if (key === '22_station' || key.startsWith('_district_') || key.startsWith('_walk_')) return image(key);
   const [upper,lower]=await Promise.all([image(key+'_0'),image(key+'_1')]);
   const canvas=document.createElement('canvas');
   canvas.width=upper.width;canvas.height=upper.height+lower.height;
@@ -28,6 +28,8 @@ export async function warmTerrain(id) {
     '1-1':['_sea','11_station'], '1-2':['_sea','12_reactor'],
     '2-1':['_sea','21_port'], '2-2':['_sea','22_station','22_tidal_court','22_xiangliu']
   }[id]??[];
+  const zone=['1-1','1-2','2-1','2-2'].indexOf(id);
+  if(zone>=0)keys.push('_district_'+zone,'_walk_'+zone);
   for(const key of cache.keys()) if(!keys.includes(key))cache.delete(key);
   await Promise.all(keys.map(request));
 }

@@ -31,3 +31,11 @@ test('dungeon art only keeps interactive locks and gates alongside the GLB', () 
     dispose();
   }
 });
+
+test('月璃沿用角色檔模型編號，未交付的模型不發出下載要求',async()=>{
+  const {heroArt}=await import('../../js/world/stage11-art.js');
+  const {heroes}=readJson('data/combat/heroes.json');
+  const model=heroes.find(h=>h.id==='yueli').model;
+  assert.equal(ASSETS[model].path,'assets/runtime/models/model04.glb');
+  if(ASSETS[model].status!=='ready') assert.equal(await heroArt(model),null);
+});
