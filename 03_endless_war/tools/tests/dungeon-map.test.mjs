@@ -26,7 +26,7 @@ for (const stage of STAGES) {
   });
   test(`${stage} 起點、目標、碎片、祝福`, () => {
     assert.equal(map.byId[map.start].type, 'start');
-    assert.equal(map.byId[map.goal].type, 'boss');
+    assert.equal(map.byId[map.goal].type, stage === '2-1' ? 'objective' : 'boss');
     assert.equal(map.rooms.filter((r) => r.shard).length, 1, '每關一片碎片');
     assert.ok(map.rooms.some((r) => r.bless && r.bless.pool.length === 3), '至少一間三選一祝福房');
     assert.ok(isWalkable(map, map.byId[map.start].cx, map.byId[map.start].cz));
@@ -42,7 +42,14 @@ for (const stage of STAGES) {
       const id = e.id === 'enemy06' && r.type === 'boss' ? 'miniboss01' : e.id;
       assert.ok(resolveDef(combat, id).hp > 0, id);
     }
-    assert.ok(resolveDef(combat, d.rooms.find((r) => r.id === d.goal).boss.id === 'minibeast' ? 'miniboss01' : d.rooms.find((r) => r.id === d.goal).boss.id).isBoss);
+    const goal = d.rooms.find(r => r.id === d.goal);
+    if (stage === '2-1') {
+      assert.equal(goal.id, 'lighthouse');
+      assert.equal(goal.elite, 'elite02');
+      assert.ok(goal.fight.waves.flat().some(e => e.id === goal.elite));
+    } else {
+      assert.ok(resolveDef(combat, goal.boss.id === 'minibeast' ? 'miniboss01' : goal.boss.id).isBoss);
+    }
   });
 }
 test('1-1 目標是巢核、1-2 依序 valve1 -> valve2 -> card', () => {

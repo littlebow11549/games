@@ -114,14 +114,14 @@ async function boot() {
   $('#menu .logo').src = logo.src;
   let entering = false;
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
-  const tidal = id => evaluating && (id === '2-1' || id === '2-2');
   const loadMaze = async id => {
-    if (tidal(id) || id === '6-1') levels[id] ??= await fetchJson('levels/' + id + '.dungeon.json');
+    if (id === '6-1') levels[id] ??= await fetchJson('levels/' + id + '.dungeon.json');
+    if (id === '2-2' && !flags.seaStory) flags.seaStory = flags.director || await loadCityScript(fetchJson);
   };
   const enterStage = async (id) => {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
     picked = id;
-    if (id === '6-1' || (!levels[id] && !tidal(id))) return game.review?.run(id);
+    if (id === '6-1' || !levels[id]) return game.review?.run(id);
     return loadStage(id);
   };
   const loadStage = async id => {
@@ -162,7 +162,7 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t(levels[picked] || tidal(picked) || picked === '6-1' ? 'menu.start' : 'quick.story');
+    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : 'quick.story');
     paintParty();
   };
   const paintParty = () => {
@@ -423,7 +423,7 @@ async function boot() {
   const removeHold = mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
-  if (directStage && tidal(flags.autostart)) await loadMaze(flags.autostart);
+  if (directStage && flags.autostart === '2-2') await loadMaze(flags.autostart);
   if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart, !!game.summons.current);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
   if (standardEntry) {

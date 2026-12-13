@@ -59,7 +59,7 @@ async function launchKaiju(game, n, opts) {
       opts.onExit?.(outcome);
     } });
     b.form = form;
-    if (game.evaluating && game.flags?.director && n <= 5) {
+    if ((game.evaluating && game.flags?.director && n <= 5) || (n === 2 && game.flags?.seaStory)) {
       b.interlude = signal => playStory(b.v.el,['duel'+n],{reduce:b.reduce,signal,save:game.save,compact:true});
     }
     b.evaluating = game.evaluating;

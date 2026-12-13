@@ -1,4 +1,4 @@
-// Chapter 2 preview. Coordinates use the dungeon's X / south-positive Z plane.
+// Chapter 2. Coordinates use the dungeon's X / south-positive Z plane.
 import { t } from '../core/i18n.js';
 import { installTideArt } from './tide-art.js';
 

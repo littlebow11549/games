@@ -43,3 +43,9 @@
 - `js/main.js`、`js/core/{dev,game}.js`、`js/ui/{hud,story,presentation}.js`、`js/combat/party.js`、`data/combat/heroes.json`、`i18n/*.json`、`css/game.css` 負責入口、按劇情編隊、月璃與海瀾技能、互動提示及切場。沿用既有招式色彩。切場清掉大招播放佇列，避免未結束的招式擋住巨靈戰。
 - `js/world/{tide-art,city-layer,stage11-art}.js` 為可玩配置預覽。走道與模型測試場地由同一份路網生成，沿用門鎖、正式隊員與已備妥的敵人模型。無新增外部素材。Dot 正製作 model04、model05、enemy08、beast02，交付前使用既有肖像、獸魂標記及機甲測試方塊，HUD 註明狀態。交付後須對齊動畫、比例、輪廓與接地，同時移除代用標記。正式場景細節、相柳九頭演出、巨靈戰新影片左右構圖尚待實檔驗收。
 - 測試在 `tools/tests/tides.test.mjs`、`tools/tests/bridge.test.mjs`。節點測試 264/264 通過，含通道正逆行、門鎖、角色、機關、護送失敗、三次淨化與倒地停噴。Chromium 手機尺寸測試用傳送、加速計時與清敵驗證關鍵節點。17 份流程巡檢無腳本錯誤。總監複核後加註模型測試狀態並縮小相柳標記。未做實體手機及無輔助通關驗收。本地評測分支，尚未發布。
+
+## 20261213g4
+
+正式存檔採 1-1 → 1-2 → 2-1 → 2-2。世界地圖、出擊簡報與結算下一關共用資料。2-1 的燈塔為護送守點終點，2-2 啟用戰前、戰中、戰後插段。正式勝利後登記相柳和通關，評測無正式進度。未補造模型，沿用現有代用外觀，測試標籤只出現在評測。g3 音樂一併交付。
+
+檔案在 03_endless_war/js/ 的 core/{data,dev}.js、main.js、combat/stage.js、kaiju/index.js、ui/story.js、world/{tides,tide-art}.js 與 version.js。無新增媒體。tools/tests/{dungeon-map,story-chapter-review,tides}.test.mjs 同步更新。276 項測試通過。Chromium 390×844 搭配決戰橫式，以模擬既有存檔從標題及地圖進入 2-1，下一關接 2-2、喚醒、相柳決戰、過場和存檔。測試透過本地程式掛鉤跳房、加速清場並注入決戰勝利，未做手機實機無輔助通關。準備推送 Pages 來源分支，待線上版本確認。

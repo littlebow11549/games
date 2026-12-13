@@ -3,7 +3,6 @@ export function installDev(g) {
   const api = {
     stages: () => g.stageIds.slice(),
     start: (id = '1-1') => { if (g.levels[id]) g.startStage(id, { briefing: false });
-      else if (g.evaluating && ['2-1','2-2'].includes(id)) void g.enterStage(id);
       else if (g.stageIds.includes(id)) void g.review?.run(id);
       return api.state(); },
     gotoStage: (id) => api.start(id),

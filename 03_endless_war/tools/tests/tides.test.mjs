@@ -9,10 +9,10 @@ const {STAGES} = await import('../../js/core/data.js');
 const {setDict} = await import('../../js/core/i18n.js');
 setDict(readJson('i18n/zh-Hant.json'));
 
-function fixture(id) {
+function fixture(id, evaluating = true) {
   const h={x:0,z:0,radius:.4,alive:true};
   const noop=()=>{};
-  const g={levels:{[id]:readJson('levels/'+id+'.dungeon.json')},evaluating:true,flags:{quickPass:true},
+  const g={levels:{[id]:readJson('levels/'+id+'.dungeon.json')},evaluating,flags:{quickPass:evaluating},
     data:{encounters:readJson('data/combat/encounters.json')},scene:new THREE.Scene(),foes:[],diff:{},
     party:{active:h,heroes:[h],bf:{roomClear:noop,roomEnter:noop},
       place(x,z){Object.assign(h,{x,z});},move(_,x,z){h.x+=x;h.z+=z;},hurt(){g.hits++;}},
@@ -35,8 +35,8 @@ function fixture(id) {
   const clear=()=>{for(const f of g.foes) f.dead=true;};
   return {g,h,s,enter,tick,clear};
 }
-test('第 2 章只在評測開放，兩隊按關卡換人，回第一章恢復原編成',()=>{
-  assert.deepEqual(STAGES,['1-1','1-2']);
+test('第 2 章加入正式流程，兩隊按關卡換人，回第一章恢復原編成',()=>{
+  assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2']);
   const p=Object.create(Party.prototype);
   p.g={levels:{'2-1':readJson('levels/2-1.dungeon.json'),'2-2':readJson('levels/2-2.dungeon.json')}};
   p.pool=new Map();p.createHero=id=>({id,mesh:{}});
@@ -102,4 +102,35 @@ test('九井輪流發動、淨化三次，倒地取消傷害。評測快轉接�
   s.boss.down=true;s.onBossDown(s.boss);tick(4);
   assert.equal(g.hits,1);assert.equal(s.tides.hazard,null);
   assert.ok(s.clearForQuickPass());assert.equal(g.duel,'2-2');assert.ok(!g.saved);
+});
+
+test('正式存檔跨章解鎖，機關不依賴評測開關，相柳勝利後才結算', async () => {
+  const { Save } = await import('../../js/core/save.js');
+  const data = new Map();
+  const store = { getItem: k=>data.get(k), setItem: (k,v)=>data.set(k,v) };
+  const save = new Save(false,store);
+  save.markClear('1-1');
+  assert.equal(save.isUnlocked('2-1',STAGES),false);
+  save.markClear('1-2');
+  assert.ok(new Save(false,store).isUnlocked('2-1',STAGES));
+  assert.equal(save.isUnlocked('2-2',STAGES),false);
+  const port = fixture('2-1',false);
+  port.g.save = save;
+  assert.ok(port.s.tides);
+  assert.equal(port.s.clearForQuickPass(),false);
+  port.s.complete();
+  const temple = fixture('2-2',false);
+  const g = temple.g;
+  g.save = new Save(false,store);
+  assert.ok(g.save.isUnlocked('2-2',STAGES));
+  assert.equal(temple.s.tides.wells.length,9);
+  let victory;
+  g.cityShowdown = (s,finish)=>{victory=finish;};
+  temple.s.pendingSummon = {id:'summon_xiangliu'};
+  temple.s.complete();
+  assert.deepEqual(g.save.data.cleared, ['1-1','1-2','2-1']);
+  assert.deepEqual(g.save.data.summons.unlocked, []);
+  victory();
+  assert.deepEqual(new Save(false,store).data.cleared, STAGES);
+  assert.deepEqual(new Save(false,store).data.summons.unlocked,['summon_xiangliu']);
 });

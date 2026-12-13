@@ -58,7 +58,7 @@ export function playBeat(g, timings, after = () => {}) {
   const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
   for (const tm of [].concat(timings)) {
     const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
-      ? (g.flags?.director ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      ? ((g.flags?.director || g.flags?.seaStory) ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     if (list?.length && !seen.has(key)) { seen.add(key); ids.push(...list); }
   }

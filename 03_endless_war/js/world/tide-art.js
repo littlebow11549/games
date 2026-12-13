@@ -1,5 +1,5 @@
 // Playable blockout. The hulls, seams, shallow water and pressure plates use dungeon coordinates.
-// Portrait tokens are confined to the preview until the four new rigs arrive.
+// Portrait tokens represent missing models until the four new rigs arrive.
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { contactShadows } from './contact-shadows.js';
@@ -72,7 +72,7 @@ export function installTideArt(sys) {
   const keep=o=>{owned.add(o);return o;};
   const label=document.createElement('div');
   label.className='sea-preview'; label.textContent=t('sea.preview');
-  g.root.querySelector('#party').append(label);
+  if (g.evaluating) g.root.querySelector('#party').append(label);
   const plane=keep(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2));
   const cube=keep(new THREE.BoxGeometry());
   const ring=keep(new THREE.RingGeometry(.93,1,64).rotateX(-Math.PI/2));

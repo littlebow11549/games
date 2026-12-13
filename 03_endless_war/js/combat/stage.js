@@ -40,7 +40,7 @@ export class Stage {
     const s = this.map.byId[this.map.start];
     this.startPos = { x: s.cx, z: s.cz + 1 };
     this.activeLocks = this.map.links.filter((l) => l.lock);
-    if (d.tides && g.evaluating) this.tides = new Tides(this, d.tides);
+    if (d.tides) this.tides = new Tides(this, d.tides);
     if (id === '6-1') this.scenery = installDepths(this);
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
@@ -368,7 +368,8 @@ export class Stage {
   resolveClear(preview) {
     const g = this.g;
     const result = () => {
-      if (!preview && this.pendingSummon && g.evaluating) g.hud.banner(t('awaken.done'), t('awaken.gain', { name: this.pendingSummon.nameZh }));
+      if (!preview && this.pendingSummon && !g.evaluating) g.save.unlockSummon(this.pendingSummon.id);
+      if (!preview && this.pendingSummon) g.hud.banner(t('awaken.done'), t('awaken.gain', { name: this.pendingSummon.nameZh }));
       if (!preview) g.save.markClear(this.id);
       g.result = 'win';
       // The quick clear uses only the second phrase, after the opening drum.
