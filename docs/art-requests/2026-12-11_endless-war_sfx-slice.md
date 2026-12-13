@@ -63,7 +63,7 @@
 | ID | 事件／程式呼叫 | 優先級 | 同播上限 | LUFS | 長度（秒） | 循環 | 變體數 | 批次 | 正向 prompt | 額外負向 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `sfx_ui_tap` | 按鈕點選、選單移動；ui 按鈕 click/移動焦點 | 4 | 2 | -20 | 0.15 | 否 | 2 | B | short soft digital interface tick, clean glassy click, sci-fi menu button, dry, subtle | long tail, beep melody |
-| `sfx_ui_start` | 開始遊戲；title-start click | 2 | 1 | -18 | 0.7 | 否 | 1 | A | short ascending three note crystal title confirmation, airy gold shimmer, no percussion | long reverb, melody, drums |
+| `sfx_ui_start` | 開始遊戲；title-start click | 2 | 1 | -15 | 0.78 | 否 | 1 | A | single bronze snap and flame ignition, resonant G and D shimmer into the opening, no percussion | long reverb, melody, drums |
 | `sfx_ui_confirm` | 確認、出擊、選角；ui 確認/出擊/選角 | 3 | 1 | -20 | 0.5 | 否 | 1 | A | two-note rising sci-fi confirm chime with a faint bronze bell overtone, clean, short | long reverb, melody, drums |
 | `sfx_ui_clear` | 通關結算；關卡完成事件 | 1 | 1 | -15 | 3.0 | 否 | 1 | A | short heroic victory stinger sound effect, bronze bianzhong bell strikes with a rising synth swell and a soft taiko hit, resolves cleanly in 3 seconds | full song, vocals, long melody |
 

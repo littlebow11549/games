@@ -65,25 +65,25 @@
    "refs": [],
    "priority": 2,
    "maxVoices": 1,
-   "tier": "normal",
-   "lufs": -18,
+   "tier": "reward",
+   "lufs": -15,
    "truePeakMaxDb": -1,
-   "durSec": 0.7,
+   "durSec": 0.78,
    "loop": false,
    "variants": 1,
    "batch": "A",
-   "prompt": "short ascending three note crystal title confirmation, airy gold shimmer, no percussion",
+   "prompt": "single bronze snap and flame ignition, resonant G and D shimmer into the opening, no percussion",
    "negativeExtra": "long reverb, melody, drums",
-   "source": "assets/source/sfx/endless_war_sfx_ui_start_v01.wav",
-   "runtime": "assets/runtime/audio/sfx/sfx_ui_start_v01.mp3",
+   "source": "assets/source/sfx/endless_war_sfx_ui_start_v02.wav",
+   "runtime": "assets/runtime/audio/sfx/sfx_ui_start_v02.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/sfx_ui_start_v01.mp3"
+    "assets/runtime/audio/sfx/sfx_ui_start_v02.mp3"
    ],
    "measured": {
-    "lufs": -17.98,
-    "truePeakDb": -7.51,
-    "onsetMs": 0.5,
+    "lufs": -15.26,
+    "truePeakDb": -2.73,
+    "onsetMs": 0,
     "variantsDelivered": 1,
     "variantsRejected": 0
    }

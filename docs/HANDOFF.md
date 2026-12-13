@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[標題開始遊戲音效 h4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h4)。
+
 《無盡之戰》[修正相柳第一回合後黑屏 h3](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h3)。
 
 《無盡之戰》[恢復鏡淵青銅之鐘 h2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h2)。

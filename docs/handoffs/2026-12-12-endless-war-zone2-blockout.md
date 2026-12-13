@@ -186,3 +186,11 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - tools/tests/kaiju-move-film.test.mjs 新增兩個案例，共 292 項通過。行動 WebKit、Chromium 實際進 2-2 決戰，按鍵加速第一回合，完整播放到 ended 再逐句進到第二回合準備。WebKit 同路徑錄影 27 秒無黑段。未測實體 iPhone。隨本次提交送 GitHub Pages，以正式站回讀為準。
 
 - `assets/runtime/video/harbour-boat-battle.mp4`  3036542 B SHA256 1f41ad594f4a5a189d5e276b70c33d8a3fdf8209220a795434521ba9b8f711f2
+
+## 20261213h4
+
+- 標題頁「開始遊戲」改用單次金屬扣擊、火焰破風、G／D 共鳴尾音，與片頭開頭銜接。原創合成母檔 44.1 kHz、單聲道、16-bit PCM、0.78 秒；遊戲檔 MP3 96 kbps，量測 −15.26 LUFS、−2.73 dBTP。v01 保留。已同步 AR-048 需求單、data/audio-catalog.json 及 js/version.js，沿用 sfx_ui_start 的首觸與靜音機制，未變動 BGM 和其他按鈕。
+- Node 292 項測試通過。Chromium、WebKit 行動視窗以觸控和鍵盤各觸發一次、靜音零次，均載入 v02。Chromium 測到片頭時間前進；WebKit 本機靜態測試站未驗證片頭播放，未測實體 iPhone。h4 隨本次提交送 GitHub Pages，以正式站回讀為準。
+
+- `assets/source/sfx/endless_war_sfx_ui_start_v02.wav`  68874 B SHA256 26ad972a82ed06234c58c9b97cf0ffd59f31096e2a8bbce5d83f2576f6624cbe
+- `assets/runtime/audio/sfx/sfx_ui_start_v02.mp3`  10075 B SHA256 971a70c9e520dc8606fbe640e2a1ee5c17875dae2ca07f69f8fc2cae67160690
