@@ -153,6 +153,7 @@ const FULL_SHOTS = new Set([
   'cg09_sound','cg04_cover','cg06_under','cg09_huan','cg09_broken','cg09_lantern',
   'cg05_feather','cg05_door','cg08_lamp','cg14_pulse','cg15_song',
   'cg15_truce','cg16_cross','cg16_wall','cg16_drain','mirror_knot',
+  'keyart_6-1_brief','mirror_platform','mirror_harbor','mirror_storm','mirror_forge','mirror_prism','mirror_cards',
   'mirror_prison','mirror_drops','mirror_stand','mirror_ascend','mirror_reunion',
   'cg19_stranger','cg19_glasses',
   'cg03_static','cg03_fox','cg09_lever','cg09_train','cg10_cup','cg10_drums','cg10_lift',
@@ -169,7 +170,7 @@ export function portraitSource(line) {
   if (!line || line.speaker === 'narration') return null;
   if (line.portrait) return line.portrait;
   if (line.speaker === 'sijing') {
-    if (line.img === 'cg21') return 'portrait_sijing_mask';
+    if (line.key?.startsWith('story.cg21.') || line.img === 'cg21') return 'portrait_sijing_mask';
     if (line.img === 'mirror_crack') return 'portrait_sijing_mirror';
     return 'portrait_sijing_dean';
   }
@@ -177,7 +178,11 @@ export function portraitSource(line) {
 }
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
-const url = (id) => id.startsWith('keyart_') ? `assets/runtime/bg/${id}.webp?v=${V()}` : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+const masterShot = id => /^cg(?:0[1-9]|1[0-9])$/.test(id);
+// Keep the story ID stable. An image ID ending in _brief also changes the score.
+const url = (id) => id.startsWith('keyart_')
+  ? `assets/runtime/bg/${id === 'keyart_5-2' ? 'keyart_5-2_brief' : id}.webp?v=${V()}`
+  : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const payload = await fetchJson('data/story/review.zh-Hant.json');
@@ -261,8 +266,16 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
         const node = new Image();
         node.className = 'st-img'; node.alt = ''; node.draggable = false;
         if (FULL_SHOTS.has(id) || id === 'mirror_unity' || id === 'mirror_desk') node.classList.add('st-ensemble');
-        node.src = url(id);
-        sceneCache.set(id, node.decode().then(() => node, () => null));
+        const decode = async () => {
+          if (masterShot(id)) {
+            node.src = `assets/runtime/cg/hd/${id}.webp?v=${V()}`;
+            try { await node.decode(); return node; }
+            catch { /* Older installations can still load the original compact plate. */ }
+          }
+          node.src = url(id);
+          return node.decode().then(() => node, () => null);
+        };
+        sceneCache.set(id, decode());
       }
       return sceneCache.get(id);
     };

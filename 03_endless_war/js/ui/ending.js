@@ -1,6 +1,7 @@
 // Hidden review only. The last train stays on screen as credits give way to thanks.
 import { t } from '../core/i18n.js';
 
+export const endingPlates = ['ed1.webp','ed2.webp','ed3.webp','ed4.webp','ed5.png','ed6.webp'];
 export const cueSeconds = [0,4,8,12,16,20,25.2,28.8];
 
 export async function showEnding(game, preview = false) {
@@ -8,9 +9,9 @@ export async function showEnding(game, preview = false) {
   box.id = 'story'; box.className = 'mirror-ending';
   box.innerHTML = '<figure></figure><p aria-live="polite"></p><div><small>STAFF</small><strong>LilinS</strong><span></span><em></em></div><button class="st-skip"></button>';
   const figure = box.querySelector('figure'), caption = box.querySelector('p'), skip = box.querySelector('button');
-  const images = Array.from({length:6}, (_,i) => {
+  const images = endingPlates.map(file => {
     const image = new Image();
-    image.src = 'assets/review/mirror/ed'+(i+1)+'.png?v='+globalThis.EW.VERSION;
+    image.src = 'assets/review/mirror/'+file+'?v='+globalThis.EW.VERSION;
     image.alt = '';
     return image;
   });

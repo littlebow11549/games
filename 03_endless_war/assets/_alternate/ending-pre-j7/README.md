@@ -1,0 +1,10 @@
+# 2026-12-13 更新前的劇照
+
+舊版真結局第 1、2、3、4、6 幕與月璃送孩子上車的原交付檔。現行檔案與母稿雜湊見 AR-057。
+
+- cg04_board.webp `99ec311d0040b682eddcccbcdc3dd11fe86f9bd87178e5748fb4dd6599de0e91`
+- ed1.png `227484d4ce803ff05d524d20cfcfff156857b36834b7aa4cdd037dd651c15fb1`
+- ed2.png `3a7aeea11f641899d7df9e9ed664f63125c2098ed2a192e7a8ebb48e88cb9fe1`
+- ed3.png `e37af042d297153961d4471d7c06a7c7b08b77f3d8540f7118e17e1ee169addb`
+- ed4.png `a31af53998ae535a96952d21061d7b189b6a60ef75fedac6b10ddac5a4b38308`
+- ed6.png `f27cb219c13beee8573713f9bc96d99663f3cac2609a665c2deeceaac3fc6bd1`

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[鏡淵、雙變身與片尾 j7](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j7)。
+
 《無盡之戰》[帝江真身戰接話 j6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j6)。
 
 《無盡之戰》[桌機 H5 畫幅、巨靈戰暫停回選單 j5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j5)。

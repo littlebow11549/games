@@ -460,6 +460,8 @@ async function boot() {
   else if (quickPass && q.get('show') === 'arena' && /^(?:[1-5]-2|6-1)$/.test(q.get('chapter'))) {
     void game.review.run(q.get('chapter'), true, q.get('form') === 'inverse' ? 'arena-inverse' : q.get('form') === 'mirror' ? 'arena-mirror' : 'arena');
   }
+  else if (quickPass && q.get('show') === 'shards') void game.review.run('6-1',true);
+  else if (quickPass && q.get('show') === 'crossing') void game.review.run('6-1',true,'crossing');
   else if (quickPass && q.get('show') === 'mirror') void game.review.run('6-1',true,false,true);
   else if (quickPass && q.get('show') === 'duel' && /^[1-5]-2$/.test(q.get('chapter'))) void game.review.run(q.get('chapter'),false,true);
   else if (quickPass && q.get('show') === 'prologue') void game.review.run('1-2', false, true);

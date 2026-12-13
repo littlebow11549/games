@@ -62,7 +62,14 @@ export function echoes(game) {
 export const mirrorShots = [
   ['fracture','unmask',3200],
   ['wings','wings',4100],
-  ['descent','loss4',4100],
+  ['rupture','rupture',3100],
+  ['descent','loss4',4200],
+  ['snow','mittens',4500],
+  ['hesitation','hesitation',4200],
+  ['tremor','turn',4200],
+  ['hesitation','promise',3700],
+  ['shelter','shelter',3200],
+  ['fledged','fledged',4200],
   ['loss0','loss0',3500],
   ['loss1','loss1',3000],
   ['loss2','loss2',3900],
@@ -71,7 +78,7 @@ export const mirrorShots = [
   ['light','loss5',4100],
 ];
 
-const lossCast = { unmask:'weiyan_sad', loss0:'baizhi_sad', loss1:'weiyan_angry', loss2:'weiyan_sad', loss3:'sijing_true' };
+const lossCast = { unmask:'weiyan_sad', hesitation:'weiyan_sad', promise:'weiyan_sad', shelter:'weiyan_angry', loss0:'baizhi_sad', loss1:'weiyan_angry', loss2:'weiyan_sad', loss3:'sijing_true' };
 function prepareShots() {
   const plates = new Map();
   for (const [shot] of mirrorShots) {
@@ -95,7 +102,8 @@ async function collapse(game, frames, music, shots) {
   layer.id = 'story'; layer.className = 'mirror-loss';
   layer.classList.toggle('motion', !game.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   layer.tabIndex = -1;
-  layer.innerHTML = '<small></small><p aria-live="polite"></p><progress></progress>';
+  layer.innerHTML = '<small></small><div class="loss-caption" aria-live="polite"><b></b><p></p></div><progress></progress>';
+  const name = layer.querySelector('b');
   const progress = layer.querySelector('progress');
   progress.max = shots.reduce((sum,shot) => sum + shot[2],0);
   const caption = layer.querySelector('p'), title = layer.querySelector('small');
@@ -118,12 +126,22 @@ async function collapse(game, frames, music, shots) {
         current = frame;
       }
       layer.querySelector('.loss-bust')?.remove();
-      if (actor) layer.append(actor);
+      if (actor) layer.insertBefore(actor,caption.parentElement);
       layer.dataset.shot = shot;
-      caption.textContent = t('mirror.' + line);
+      const text = t('mirror.' + line);
+      const split = lossCast[line] ? text.indexOf('\u3000') : -1;
+      name.textContent = split < 0 ? '' : text.slice(0,split);
+      caption.textContent = split < 0 ? text : text.slice(split+1);
+      if (shot === 'snow') {
+        title.hidden = true;
+        unduck = game.audio?.duckMusic?.(.38);
+      }
+      if (line === 'hesitation') game.audio?.play('story_breath_m',{vol:.34});
+      if (line === 'turn') { unduck?.(); unduck = null; }
+      if (line === 'shelter') game.audio?.play('sfx_wing_pass',{vol:.72});
       if (shot === 'fracture') game.audio?.play('sfx_fracture',{ vol:.65 });
       if (shot === 'wings') game.audio?.play('sfx_wings');
-      if (shot === 'descent') game.audio?.play('sfx_descent');
+      if (shot === 'rupture') game.audio?.play('sfx_descent');
       if (line === 'silence') unduck = game.audio?.duckMusic?.(.08);
       if (shot === 'light') {
         title.textContent = t('mirror.dawn');
@@ -154,22 +172,26 @@ export function showAwakening(game, story, preview = false) {
   });
 }
 
-export async function runMirror(game, story, left, battle, mazeCleared = false) {
+export async function runMirror(game, story, left, battle, mazeCleared = false, previewCrossing = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
   // The direct fight shortcut still includes the story setup and bell puzzle.
-  if (!mazeCleared) {
+  if (!mazeCleared && !previewCrossing) {
     await story(['cg20',...Object.values(MIRROR_BEATS).flat()], operationScore(game,'6-1',true));
     if (left()) return;
   }
-  music(MIRROR_TRACKS.bell);
-  if (!mazeCleared && !await echoes(game)) return;
+  if (!previewCrossing) {
+    music(MIRROR_TRACKS.bell);
+    if (!mazeCleared && !await echoes(game)) return;
+  }
   const frames = prepareShots();
-  game.audio?.preload?.(['sfx_fracture','sfx_wings','sfx_descent']);
-  await story(['cg21']);
-  if (left()) return;
-  music(MIRROR_TRACKS.first);
-  const first = await battle('mirror');
-  if (first !== 'rewind' && !(game.evaluating && first === 'skip')) return;
+  game.audio?.preload?.(['sfx_fracture','sfx_wings','sfx_descent','sfx_wing_pass','story_breath_m']);
+  if (!previewCrossing) {
+    await story(['cg21']);
+    if (left()) return;
+    music(MIRROR_TRACKS.first);
+    const first = await battle('mirror');
+    if (first !== 'rewind' && !(game.evaluating && first === 'skip')) return;
+  } else music(MIRROR_TRACKS.first);
   const loss = mirrorShots.findIndex(([shot]) => shot === 'loss0');
   await collapse(game, frames, music, mirrorShots.slice(0,loss));
   if (left()) return;

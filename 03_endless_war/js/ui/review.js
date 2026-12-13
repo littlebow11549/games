@@ -81,7 +81,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       const mirror = async () => {
         await loadExtraChapter(fetchJson);
         const { runMirror } = await import('./mirror.js');
-        return runMirror(game, story, () => back, form => launch(6, form), mazeCleared);
+        return runMirror(game, story, () => back, form => launch(6, form), mazeCleared, one === 'crossing');
       };
       if (fightOnly && (one==='arena' || one==='arena-mirror' || one==='arena-inverse')) {
         const form = start==='6-1' ? (one==='arena-inverse' ? 'inverse' : one==='arena-mirror' ? 'mirror' : 'true') : undefined;
@@ -103,6 +103,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         if (one === 'supper' && !back) await mirrorOpening();
         return;
       }
+      if (one === 'crossing' && fightOnly && start === '6-1') return await mirror();
       if (one && fightOnly && start === '6-1') {
         await loadExtraChapter(fetchJson);
         if (one === 'awakening') {

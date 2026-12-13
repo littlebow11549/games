@@ -58,7 +58,7 @@ test('回聲廊只有兩短一長可開門，錯誤輸入可就地重試', () =>
 });
 
 import { createMatch, planClash, resolveClash, chooseAction, cpuDefend } from '../../js/kaiju/rules.js';
-import { cueSeconds } from '../../js/ui/ending.js';
+import { cueSeconds, endingPlates } from '../../js/ui/ending.js';
 test('神焰只在真身戰取得淨三分後取得先攻與三倍大招', () => {
   const hits = n => Array.from({length:n},()=>({judge:'hit'}));
   for (const [divine,n,fakeHits,active] of [[false,3,0,false],[true,2,0,false],[true,3,0,true],[true,3,1,false],[true,4,1,true]]) {
@@ -80,7 +80,8 @@ test('片尾六張圖、獨立感謝句與 28.8 秒曲長', () => {
   assert.equal(text['ed.thanks'],'謝謝你陪我走到這裡。');
   assert.equal(cueSeconds.length,8);
   assert.equal(cueSeconds.at(-1),28.8);
-  for (const file of ['last-train.mp3',...Array.from({length:6},(_,i)=>'ed'+(i+1)+'.png')]) {
+  assert.equal(endingPlates.length,6);
+  for (const file of ['last-train.mp3',...endingPlates]) {
     assert.ok(existsSync(new URL('../../assets/review/mirror/'+file,import.meta.url)));
   }
 });
@@ -121,13 +122,18 @@ test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async
   const { mirrorShots } = await import('../../js/ui/mirror.js');
   const { MIRROR_TRACKS } = await import('../../js/core/audio.js');
   assert.deepEqual(mirrorShots.map(([name]) => name),
-    ['fracture','wings','descent','loss0','loss1','loss2','loss2','loss2','light']);
+    ['fracture','wings','rupture','descent','snow','hesitation','tremor','hesitation','shelter','fledged',
+     'loss0','loss1','loss2','loss2','loss2','light']);
   const {text} = readJson('data/story/review.zh-Hant.json');
   for (const [name,line,ms] of mirrorShots) {
     const path = name.startsWith('loss') ? 'mirror/'+name+'.png' : 'chapters/mirror_'+name+'.webp';
     assert.ok(existsSync(new URL('../../assets/review/'+path,import.meta.url)),path);
     assert.ok(text['mirror.'+line] && ms >= 3000);
   }
+  const beforeDuel = mirrorShots.slice(0,mirrorShots.findIndex(([id]) => id==='loss0'))
+    .map(([,line]) => text['mirror.'+line]).join('');
+  assert.match(beforeDuel,/鐘輪炸裂.*帝江.*小手套.*下不了手.*沈霆.*一個都沒丟下.*化身畢方/);
+  assert.doesNotMatch(beforeDuel,/神炎|神焰/);
   assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,7);
   assert.ok((readJson('data/audio-catalog.json')).music.some(track => track.id === MIRROR_TRACKS.rescue));
 });
@@ -261,7 +267,7 @@ test('十關出發理由、迷宮遭遇、六人歸一與鏡淵呼應都有演�
     for (const l of storyLines(ids)) {
       seen.add(l.img);
       assert.notEqual(t(l.key),l.key);
-      const folder = /^(mirror_|cg2[0-4]$)/.test(l.img) ? 'review/chapters' : 'runtime/cg';
+      const folder = /^(mirror_|cg2[0-4]$)/.test(l.img) ? 'review/chapters' : l.img.startsWith('keyart_') ? 'runtime/bg' : 'runtime/cg';
       assert.ok(existsSync(new URL('../../assets/'+folder+'/'+l.img+'.webp',import.meta.url)));
     }
   }

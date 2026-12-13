@@ -4,7 +4,6 @@ import { t } from '../core/i18n.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { playMoveFilm, disposeMoveFilm } from './move-film.js';
 
-const ENCOUNTER_SOUND = 'sfx_duel_first_encounter';
 // The sting belongs to the transformation, never to a battle track or a retry.
 const introduced = new WeakSet();
 export function encounterMusic(audio, bgm) {
@@ -22,25 +21,17 @@ export async function firstEncounterIntro(game, bgm, canStart) {
   video.preload = 'auto';
   video.disablePictureInPicture = true;
   video.dataset.moveId = 'first-encounter';
-  video.dataset.sound = ENCOUNTER_SOUND;
   video.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
   video.src = 'assets/runtime/video/kaiju/first-encounter.mp4?v=' + globalThis.EW.VERSION;
-  const { audio } = game;
-  let unDuck, warmup;
   try {
-    await Promise.race([audio?.prepareFilmSound?.(ENCOUNTER_SOUND),
-      new Promise(resolve => { warmup = setTimeout(() => resolve(false), 1000); })]);
-    if (canStart && !canStart()) return true; // Calling entry rechecks and exits; no stale overlay.
+    if (canStart && !canStart()) return true;
+    // The encounter already has a score. Keep both the movie and the separate music stem silent.
     return await playMoveFilm(video, game.root, {
       label: t('story.skip'), intro:true, requireLandscape:false,
-      gate:document.getElementById('rotate'),
-      muted:true, volume:audio?.settings?.sfxVolume ?? 0.9,
-      bindSound: audio?.bindFilmSound?.bind(audio),
-      onPlaying() { unDuck = audio?.duckMusic?.(0.28); encounterMusic(audio, bgm); },
+      gate:document.getElementById('rotate'), muted:true,
+      onPlaying() { encounterMusic(game.audio, bgm); },
     });
   } finally {
-    clearTimeout(warmup);
-    unDuck?.();
     disposeMoveFilm(video);
   }
 }

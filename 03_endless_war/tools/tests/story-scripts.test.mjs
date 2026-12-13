@@ -102,7 +102,7 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
 });
 
 test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', async () => {
-  const { loadStory, loadExtraChapter, storyLines } = await import(new URL('js/ui/story.js', root));
+  const { loadStory, loadExtraChapter, storyLines, portraitSource } = await import(new URL('js/ui/story.js', root));
   const read = async path => JSON.parse(fs.readFileSync(new URL(path, root), 'utf8'));
   await loadStory(read);
   const dean = storyLines(['cg02'])[0];
@@ -111,7 +111,7 @@ test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', as
   await loadExtraChapter(read);
   const reveal = storyLines(['cg21']).filter(l => l.speaker === 'sijing');
   assert.equal(reveal[0].portrait, undefined);
-  assert.ok(reveal.every(l => l.img === 'cg21' && !l.portrait));
+  assert.ok(reveal.every(l => portraitSource(l) === 'portrait_sijing_mask'));
   assert.equal(storyLines(['cg21']).at(-1).img, 'mirror_crack');
   assert.equal(storyLines(['cg22']).at(-1).img, 'mirror_awaken');
   const final = storyLines(['cg22','cg23']).filter(l => l.speaker === 'sijing');
@@ -180,4 +180,25 @@ test('影廊的沈霆仍是獸核，白崇按下核心後才進入燭龍合一�
   assert.equal(storyCues['story.city.origin.'+fusion].sound,'story_roar');
   assert.equal(lines[fusion+1][0],'yueli');
   assert.ok(lines.slice(fusion).every(line=>line[3] && line[3]!=='cg15'));
+});
+
+test('鏡淵五區與鐘樓各有對應畫面，倒流全景只在開場連用兩句', async () => {
+  const {loadStory, loadExtraChapter, storyLines, MIRROR_BEATS} = await import('../../js/ui/story.js');
+  const {KEYART} = await import('../../js/ui/stage-keyart.js');
+  const read = async path => JSON.parse(fs.readFileSync(new URL(path, root), 'utf8'));
+  await loadStory(read);
+  await loadExtraChapter(read);
+  const lines = storyLines(['cg20', ...Object.values(MIRROR_BEATS).flat(), 'cg21', 'cg22', 'cg23', 'cg24']);
+  assert.deepEqual(lines.filter(l => l.img === 'cg20').map(l=>l.key), ['story.cg20.l2','story.cg20.l3']);
+  for (const [part,shot] of Object.entries({
+    'cg20.ext1':'platform', 'road.echo2':'harbor', 'road.pit':'forge',
+    'road.lens3':'cards', 'cg21.ext4':'prism', 'cg21.ext10':'storm',
+  })) {
+    assert.equal(lines.find(l=>l.key==='story.'+part)?.img, 'mirror_'+shot);
+  }
+  for (const stage of ['5-2','6-1']) {
+    assert.equal(KEYART[stage], 'bg/keyart_'+stage+'_brief.webp');
+    assert.ok(fs.existsSync(new URL('assets/runtime/'+KEYART[stage],root)));
+  }
+  for (let i=1;i<=19;i++) assert.ok(fs.existsSync(new URL('assets/runtime/cg/hd/cg'+String(i).padStart(2,'0')+'.webp',root)));
 });

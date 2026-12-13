@@ -308,7 +308,7 @@ test('saved title music off remains silent on autoplay and ordinary interaction'
   assert.equal(a.curMusic.id, 'bgm_title');
 });
 
-test('encounter duck preserves the user setting and restores latest music level on exit',async()=>{
+test('cinematic duck preserves the user setting and restores latest music level on exit',async()=>{
  const { a } = mk(catalog); a.unlock();
  a.setMusicVolume(0.45);
  const release = a.duckMusic(0.28);
@@ -316,7 +316,7 @@ test('encounter duck preserves the user setting and restores latest music level 
  assert.equal(a.settings.bgmVolume, 0.45);
  a.setMusicVolume(0.6);
  assert.equal(a.bgmBus.gain.value, 0.6 * 0.28);
- assert.equal(await a.prepareFilmSound('sfx_duel_first_encounter'),true);
+ assert.equal(await a.prepareFilmSound('sfx_duel_bifang_big'),true);
  release(); release();
  assert.equal(a.bgmBus.gain.value,0.6);
  clearInterval(a.timer);

@@ -1,12 +1,14 @@
 // 標題選關：每關主視覺當背景，左右滑動換關。未交付的關卡沿用通用標題圖。
 const FALLBACK = 'bg/bg_title.webp';
-export const KEYART = { '1-1': 'bg/keyart_1-1.webp', '3-2': 'bg/keyart_3-2_brief.webp', ...Object.fromEntries('1-2 2-1 2-2 3-1 4-1 4-2 5-1 5-2'.split(' ').map((id) => [id, `bg/keyart_${id}.webp`])) };
+export const KEYART = { '1-1': 'bg/keyart_1-1.webp', '3-2': 'bg/keyart_3-2_brief.webp',
+  '5-2': 'bg/keyart_5-2_brief.webp', '6-1': 'bg/keyart_6-1_brief.webp',
+  ...Object.fromEntries('1-2 2-1 2-2 3-1 4-1 4-2 5-1'.split(' ').map((id) => [id, `bg/keyart_${id}.webp`])) };
 
 export function mountKeyart(menu, { version, reduce = () => false }) {
   const wrap = document.createElement('div'); wrap.className = 'ka-wrap'; wrap.setAttribute('aria-hidden', 'true');
   menu.insertBefore(wrap, menu.firstChild);
   let cur = null, curSrc = '', shown = '', seq = 0;
-  const urlOf = (id) => id === '6-1' ? `assets/review/chapters/cg20.webp?v=${version}` : `assets/runtime/${KEYART[id] ?? FALLBACK}?v=${version}`;
+  const urlOf = (id) => `assets/runtime/${KEYART[id] ?? FALLBACK}?v=${version}`;
   // 新圖解碼完成才開始轉場，舊圖留在底下直到新圖蓋滿；慢網路下不會出現沒有背景的空檔。
   // seq 丟棄過期的載入（快速連滑時只顯示最後一張）；載入失敗保留舊圖，沒有舊圖時用標題圖。
   /** dir：1＝往下一關（新圖從右滑入），-1＝往上一關，0＝不滑動 */

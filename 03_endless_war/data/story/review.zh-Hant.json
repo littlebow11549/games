@@ -37,13 +37,13 @@
      "speaker": "shenting",
      "key": "story.cg20.ext1",
      "portrait": "portrait_shenting_neutral",
-     "img": "mirror_station"
+     "img": "mirror_platform"
     },
     {
      "speaker": "baizhi",
      "key": "story.cg20.ext2",
      "portrait": "portrait_baizhi_sad",
-     "img": "mirror_station"
+     "img": "mirror_platform"
     },
     {
      "speaker": "weiyan",
@@ -59,12 +59,12 @@
     {
      "speaker": "yueli",
      "key": "story.cg20.go1",
-     "img": "cg20"
+     "img": "mirror_harbor"
     },
     {
      "speaker": "shenting",
      "key": "story.cg20.go2",
-     "img": "cg20"
+     "img": "mirror_harbor"
     },
     {
      "key": "story.cg20.plan",
@@ -89,7 +89,7 @@
     {
      "speaker": "hailan",
      "key": "story.cg20.rope",
-     "img": "mirror_brief"
+     "img": "mirror_knot"
     },
     {
      "speaker": "shipo",
@@ -131,12 +131,12 @@
     {
      "speaker": "narration",
      "key": "story.cg21.cards",
-     "img": "mirror_desk"
+     "img": "mirror_cards"
     },
     {
      "speaker": "yueli",
      "key": "story.cg21.pages",
-     "img": "mirror_desk"
+     "img": "mirror_cards"
     },
     {
      "speaker": "narration",
@@ -158,7 +158,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext1"
+     "key": "story.cg21.ext1",
+     "img": "mirror_tremor"
     },
     {
      "speaker": "narration",
@@ -179,11 +180,13 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext4"
+     "key": "story.cg21.ext4",
+     "img": "mirror_prism"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext5"
+     "key": "story.cg21.ext5",
+     "img": "mirror_prism"
     },
     {
      "speaker": "weiyan",
@@ -193,11 +196,13 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext7"
+     "key": "story.cg21.ext7",
+     "img": "mirror_prison"
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext8"
+     "key": "story.cg21.ext8",
+     "img": "mirror_prison"
     },
     {
      "speaker": "yueli",
@@ -207,7 +212,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext10"
+     "key": "story.cg21.ext10",
+     "img": "mirror_storm"
     },
     {
      "speaker": "sijing",
@@ -236,12 +242,12 @@
     {
      "speaker": "sijing",
      "key": "story.cg21.offer",
-     "img": "cg21"
+     "img": "mirror_hat"
     },
     {
      "speaker": "narration",
      "key": "story.cg21.palm",
-     "img": "mirror_gold"
+     "img": "mirror_hat"
     },
     {
      "speaker": "yueli",
@@ -257,7 +263,8 @@
     },
     {
      "speaker": "sijing",
-     "key": "story.cg21.ext13"
+     "key": "story.cg21.ext13",
+     "img": "mirror_gloves"
     },
     {
      "speaker": "shenting",
@@ -682,7 +689,7 @@
   "story.cg21.ext7": "儵與忽鑿開我第七竅的前一天。那天，我還在神界。",
   "story.cg21.ext8": "他們把我鎖進時間，逐我下來。我叫帝江。我要讓時間倒流，趕在那一鑿落下以前，回家。",
   "story.cg21.ext9": "所以你等我們喚醒所有巨獸，等人、獸、神的心跳合在一起。",
-  "story.cg21.ext10": "那一瞬的秩序，足夠我讓世界倒退一步。你們稱它為奇蹟。我稱它為逆熵。",
+  "story.cg21.ext10": "看，雷神塔又裂開了。你們喚醒巨獸的那一刻，足夠我讓世界倒退一步。你們稱它為奇蹟。我稱它為逆熵。",
   "story.cg21.ext11": "每退一步，裂變就得重來。你們會忘記彼此。月璃，妳每救一個人，忘掉的那個名字，也在我這裡。",
   "story.cg21.ext12": "那年下雪，你背著我和沈霆走了一整夜。這件事……你做過幾次？",
   "story.cg21.ext13": "三百一十七次。第二次起，我就記得多帶一雙小手套。",
@@ -772,7 +779,7 @@
   "mirror.heal.0.p": "那就攔住他下一擊。阿霆，跟我上！",
   "mirror.form1": "司鏡・鏡身",
   "mirror.inverse": "帝江・逆神",
-  "mirror.turn": "逆神　倒轉 {n}／{total}",
+  "mirror.turn": "金爪越過衛焰，直落向沈霆。阿霆又在發抖，拇指慢慢收進掌心。",
   "mirror.undo.p": "你贏了對拚，帝江卻抹去了這一擊。",
   "mirror.undo.c": "傷口消失了，鐘又退了一格。",
   "mirror.undo.tie": "兩股力量相抵，時間仍在倒流。",
@@ -808,7 +815,13 @@
   "story.name.dragon": "燭龍",
   "story.name.xingtian": "刑天",
   "story.name.baizhi": "白芷",
-  "mirror.loss4": "帝江六足踏碎鐘樓。衛焰護住身後的同伴，胸口的火種再度張開雙翼。畢方迎了上去。",
+  "mirror.rupture": "鐘輪炸裂。那張熟悉的臉，在鏡晶深處一閃就消失了。",
+  "mirror.loss4": "帝江展開四翼，六足懸在鏡淵上空。衛焰跪在碎鏡間，掌心的火越來越小。",
+  "mirror.mittens": "他還記得那場雪。院長騰不出手，就低下頭，用牙齒把他的小手套往上拉。",
+  "mirror.hesitation": "衛焰　「畢方……我下不了手。是他背我們回家的啊。」",
+  "mirror.promise": "衛焰　「院長，那天您一個都沒丟下。我也做不到。」",
+  "mirror.shelter": "衛焰　「阿霆，抓緊了！畢方，跟我一起擋住他！」",
+  "mirror.fledged": "火羽沿著雙臂張成巨翼。衛焰化身畢方，把沈霆護在翼下，用背脊接住了那一爪。",
   "mirror.loss5": "天頂迸開一道金光。鏡淵劇震。衛焰掌心，忽然多了一點溫度。",
   "mirror.burst": "神焰爆發",
   "mirror.power": "必定先攻　大招三倍傷害",
@@ -909,7 +922,7 @@
   "story.road.route": "書房就在礦坑後面。左邊的海，右邊的列車，都通往礦坑。別被熟人的聲音帶走。",
   "story.road.sea": "倒懸之海上，母親又站在沉船邊，朝海瀾招手。女孩的聲音從繩子另一頭傳來。",
   "story.road.mother": "差一點就想鬆手游過去了。還好剛才阿娘從我背後敲了我一下。她說，記得去接你們。",
-  "story.road.pit": "上墜的礦坑裡，斷橋接了回去，礦工卻一個接一個退回坑底。衛焰伸手，抓住的只是一把灰。",
+  "story.road.pit": "斷橋在他頭頂一節節接回去。礦工卻一個個退回坑底。衛焰伸手去撈那頂安全帽，指間只剩下一把灰。",
   "story.road.rock": "我也想回去，早一天把那扇門打開。可是他們都已經出來了。衛焰，幫我守住這一天。",
   "story.road.lamp": "一定。書房的燈就在上面，走！",
   "story.road.eye": "芷兒，妳回來了？爸爸煮了妳最愛的麵。",
@@ -1008,22 +1021,22 @@
   {
    "speaker": "narration",
    "key": "story.road.echo0",
-   "img": "cg20"
+   "img": "mirror_inverted"
   },
   {
    "speaker": "baizhi",
    "key": "story.road.echo1",
-   "img": "cg20"
+   "img": "mirror_inverted"
   },
   {
    "speaker": "weiyan",
    "key": "story.road.echo2",
-   "img": "mirror_inverted"
+   "img": "mirror_harbor"
   },
   {
    "speaker": "hailan",
    "key": "story.road.echo3",
-   "img": "mirror_inverted"
+   "img": "mirror_harbor"
   },
   {
    "key": "story.road.route",
@@ -1067,39 +1080,39 @@
   {
    "speaker": "weiyan",
    "key": "story.road.lens2",
-   "img": "mirror_desk"
+   "img": "mirror_cards"
   },
   {
    "speaker": "narration",
    "key": "story.road.lens3",
-   "img": "mirror_desk"
+   "img": "mirror_cards"
   },
   {
    "speaker": "shenting",
    "key": "story.road.lens4",
-   "img": "mirror_desk"
+   "img": "mirror_inverted"
   },
   {
    "speaker": "baizhi",
    "key": "story.road.lens5",
-   "img": "mirror_desk"
+   "img": "mirror_inverted"
   }
  ],
  "beforeBell": [
   {
    "speaker": "narration",
    "key": "story.road.bell0",
-   "img": "cg20"
+   "img": "keyart_6-1_brief"
   },
   {
    "speaker": "yueli",
    "key": "story.road.bell1",
-   "img": "cg20"
+   "img": "keyart_6-1_brief"
   },
   {
    "key": "story.road.seal",
    "speaker": "shenting",
-   "img": "cg20"
+   "img": "keyart_6-1_brief"
   }
  ],
  "seaEcho": [
@@ -1118,7 +1131,7 @@
   {
    "key": "story.road.pit",
    "speaker": "narration",
-   "img": "mirror_pit"
+   "img": "mirror_forge"
   },
   {
    "key": "story.road.rock",
