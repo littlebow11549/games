@@ -212,3 +212,24 @@ test('全篇含港口同伴、失憶代價、三幅新插圖、雙結局，港�
     assert.ok(existsSync(new URL('../../assets/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
   }
 });
+
+test('海瀾、石破、月璃在燭龍戰、授力、帝江真身第一回合及回程都有台詞', async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  await loadExtraChapter(json);
+  for (const id of ['duel5','cg22','duel6','cg24']) {
+    const lines = storyLines([id]);
+    for (const role of ['hailan','shipo','yueli']) {
+      const line = lines.find(l=>l.speaker === role);
+      assert.ok(line, id+' '+role);
+      assert.notEqual(t(line.key),line.key);
+      assert.notEqual(t('story.name.'+role),'story.name.'+role);
+    }
+  }
+  const power = storyLines(['cg22']);
+  const anchor = power.findIndex(l=>l.img==='mirror_anchor');
+  assert.ok(anchor > 0 && anchor < power.findIndex(l=>l.img==='mirror_grasp'));
+  assert.ok(power.findIndex(l=>l.img==='mirror_grasp') < power.findIndex(l=>l.img==='mirror_awaken'));
+  assert.ok(storyLines(['cg21']).some(l=>l.speaker==='yueli' && t(l.key).includes('不跟你換')));
+});

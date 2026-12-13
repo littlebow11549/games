@@ -101,10 +101,11 @@ export async function loadExtraChapter(fetchJson) {
   const payload = await fetchJson('data/story/review.zh-Hant.json');
   scripts.cgs.push(...payload.cgs);
   addDict(payload.text);
-  if (payload.restoration) {
-    inserts.set('restoration', payload.restoration);
-    for (const line of payload.restoration) reviewImages.add(line.img);
-    WAIST_UP_CGS.add('restoration');
+  for (const id of ['restoration','duel6']) {
+    if (!payload[id]) continue;
+    inserts.set(id, payload[id]);
+    for (const line of payload[id]) reviewImages.add(line.img);
+    WAIST_UP_CGS.add(id);
   }
   for (const scene of payload.cgs) {
     const id = 'cg' + scene.cg;

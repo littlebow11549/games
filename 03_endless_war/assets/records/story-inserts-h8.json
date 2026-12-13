@@ -1,0 +1,24 @@
+[
+  {
+    "name": "mirror_anchor",
+    "refs": [
+      "portrait_hailan_neutral",
+      "ed4",
+      "cg20",
+      "cg13"
+    ],
+    "prompt": "Draw an original vertical 9:16 anime JRPG story CG for this game's final boss encounter. A new shot, exactly two characters in a tense, desperate rescue at the shattered waterfront in reference 3. Follow the designs in reference 1 and 2 exactly, clothing details, face, hair and body shapes. Reference 4 is for the rocky hexagonal shield design on the man's back only. Night, fractured rain, gleaming inverted fractured black mirrors overhead, seawater suspended, lanterns and a skyline beyond, wind whipping their hair. The key image is an ordinary thick braided sailor's rescue rope pulled taut diagonally from a huge dark stone anchor shield wedged firmly into the pavement at the man's side and out of the frame towards the bottom right, streaked with tiny threads of golden light. The strong muscular dark spiky haired young adult man with dark tactical sleeveless black outfit, yellow straps and black gloves kneels to the left in profile, shoulder braced powerfully against his grounded large rock tortoise-shell hexagon plate shield, shielding the girl from flying shards, strong determined face, grimacing. The teenage girl in red jacket with ocean teal high ponytail on right, in front of him, throws her full weight back against the thick rope in both black gloved hands, looking into the lower right abyss at her unseen friends with teeth clenched, teary eyes, defiant, straining to save them. A thin turquoise illuminated stream of water coils around that single rope. Clear silhouettes, natural grip and human anatomy. Dramatic medium close shot. Keep both faces, rope and shield clearly within central 75% width, faces upper half, bottom 22% naturally dark for subtitle overlay. Brilliant cyan rim light and warm gold sparks, rich detailed cinematic atmosphere, same exquisite face drawing, modern anime ink and cel shaded finish as reference 2, deep perspective, beautiful storytelling. No writing, no signs, no UI, no borders or panels.",
+    "generator": "OpenAI ImageGen",
+    "version": "20261213h8",
+    "original": "exec-89cf8c52-5f46-4beb-8574-6d2a17a1d99e.png",
+    "status": "in game, pending art review",
+    "dimensions": "941x1672",
+    "source": "assets/source/pic/cinematics/endless_war_mirror_anchor.png",
+    "sourceSHA256": "7c344eec85ab6d17a5e5c0f2bd907296fdd913804521e5fb6f5b30b5615516c2",
+    "runtime": "assets/review/chapters/mirror_anchor.webp",
+    "runtimeSHA256": "ae984131562fa486d5df354e30a3f39e522485f3b2118cbcc7444b63d817af19",
+    "usage": "data/story/review.zh-Hant.json",
+    "locale": "all",
+    "format": "full portrait, no crop"
+  }
+]

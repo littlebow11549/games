@@ -270,3 +270,12 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/runtime/cg/cg09_drinks.webp` 941x1672 342496 B SHA256 c8d7007acd5f6f4b618f8e87390a7ef26c5cb763da85bd8ca515f2698e64fbb9
 - `assets/runtime/cg/cg13_bridge.webp` 941x1672 558912 B SHA256 a9da12c49e6e0a22ea9f3eab65e82f3eeee28ff52d7d97a3c0da424e44427236
 - `assets/runtime/cg/cg15_threshold.webp` 941x1672 431480 B SHA256 326d860df9055a60b4de25e42689f20fe4be10a0afdf7898011c59028bc2a281
+
+## 20261213h8
+
+- 從浮城、斷橋、回收單鋪陳到燭龍戰。海瀾把名字寫在月璃掌心，石破交代當年堵門的責任。鏡淵以兩人守在鏡外，其他四人入鏡。月璃拒絕司鏡的交換條件，海瀾和石破把敲擊訊號送進鏡中。第一回合後插入帝江真身戰六句合力對話，保留原戰鬥難度與通關條件。真結局回收繩結、掌心與橋的伏筆。
+- 新畫面 mirror_anchor 直式 941×1672，對照船員服、旋龜盾、嘉年華海岸與片尾兩人造型，原生母檔與交付追溯見 assets/records/story-inserts-h8.json，已接入待美術驗收。
+- 全 299 項測試通過。在 Chromium 手機尺寸，以具備十碎片的存檔進鏡淵，測試用呼叫迷宮完成，鍵盤輸入加速兩戰，確認第一戰倒轉、新插圖、真身戰戰中插段、勝利回程、謝幕與正式進度。評測連播另驗證過場。目標沿用 GitHub Pages 發布分支。
+
+- `assets/review/chapters/mirror_anchor.webp` 941x1672 676630 B SHA256 ae984131562fa486d5df354e30a3f39e522485f3b2118cbcc7444b63d817af19
+- `assets/source/pic/cinematics/endless_war_mirror_anchor.png` 941x1672 3311808 B SHA256 7c344eec85ab6d17a5e5c0f2bd907296fdd913804521e5fb6f5b30b5615516c2

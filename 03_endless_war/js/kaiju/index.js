@@ -60,7 +60,7 @@ async function launchKaiju(game, n, opts) {
       opts.onExit?.(outcome);
     } });
     b.form = form;
-    if ((opts.extended || game.flags?.director) && n <= 5) {
+    if (((opts.extended || game.flags?.director) && n <= 5) || form === 'true') {
       let boat;
       if (n === 2) {
         b.interludeAbort = new AbortController();

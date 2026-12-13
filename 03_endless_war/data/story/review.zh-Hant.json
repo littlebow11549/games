@@ -50,6 +50,23 @@
      "key": "story.cg20.rope"
     },
     {
+     "speaker": "shipo",
+     "key": "story.cg20.ring",
+     "img": "cg20"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg20.knot",
+     "img": "cg20",
+     "portrait": "portrait_hailan_neutral"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg20.thread",
+     "img": "cg20",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
      "speaker": "narration",
      "key": "story.cg20.door"
     }
@@ -138,6 +155,22 @@
      "key": "story.cg21.ext11"
     },
     {
+     "speaker": "sijing",
+     "key": "story.cg21.offer",
+     "img": "cg21"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.palm",
+     "img": "cg21"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.choice",
+     "img": "cg21",
+     "portrait": "portrait_yueli_sad"
+    },
+    {
      "speaker": "weiyan",
      "key": "story.cg21.ext12",
      "portrait": "portrait_weiyan_sad"
@@ -215,6 +248,37 @@
     {
      "speaker": "shu",
      "key": "story.cg22.b11"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.shore",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg22.letgo",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg22.stay",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.tide",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg22.answer",
+     "img": "cg22",
+     "portrait": "portrait_yueli_angry"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg22.guide",
+     "img": "mirror_grasp"
     },
     {
      "key": "story.cg22.reach",
@@ -330,11 +394,29 @@
    "lines": [
     {
      "speaker": "hailan",
-     "key": "story.cg24.count"
+     "key": "story.cg24.count",
+     "img": "mirror_anchor"
     },
     {
      "speaker": "shipo",
-     "key": "story.cg24.home"
+     "key": "story.cg24.home",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.rescue",
+     "img": "mirror_anchor"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg24.bridge",
+     "img": "cg24",
+     "portrait": "portrait_hailan_smile"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg24.yes",
+     "img": "cg24"
     },
     {
      "speaker": "narration",
@@ -353,6 +435,22 @@
     {
      "speaker": "yueli",
      "key": "story.cg24.first"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.hand",
+     "img": "cg24"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.promise",
+     "img": "cg24",
+     "portrait": "portrait_yueli_smile"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg24.name",
+     "img": "cg24"
     },
     {
      "speaker": "narration",
@@ -495,15 +593,39 @@
   "story.cg21.pages": "這一頁畫的是我們……我懂了。《山海經》記下的，是一次又一次被抹去的世界。",
   "story.cg21.voice": "鐘聲止息。一個人抬手扶了扶眼鏡。衛焰認得這個動作。",
   "story.cg24.first": "那頂黃帽子的小主人叫什麼，我記起來了。我要親口叫他一次。",
-  "story.cg24.count": "繩子動了！一、二、三、四……石破，快搭把手！",
-  "story.cg24.home": "都回來了。這次，一個也沒少。",
+  "story.cg24.count": "有回音了！一、二、三、四……石破，拉！",
+  "story.cg24.home": "四個都上來了。海瀾，抓住我的手！這次換我拉妳！",
   "story.restore.0": "神焰擊穿逆鏡。四翼崩裂，帝江在光中一點一點消散。",
   "story.restore.1": "下回下雪……記得把手套戴上。",
   "story.restore.2": "……知道了，院長。",
   "story.restore.3": "借給你們的力量，該還了。",
   "story.restore.4": "我們鑿開的裂縫，這次，由我們親手補上。",
   "story.restore.5": "五道神光離開衛焰，托起破碎的崑崙核心。最後一片晶石歸位。",
-  "story.restore.6": "兩短，一長。齒輪咬合。世界又往前走了一秒。"
+  "story.restore.6": "兩短，一長。齒輪咬合。世界又往前走了一秒。",
+  "story.cg20.ring": "繩子給我。穿這個鐵環，跟斷橋那次一樣。",
+  "story.cg20.knot": "我阿爸教的結，有人拉就會收緊。要是連聲音都沒了，就敲繩子。兩短一長，我收得到。",
+  "story.cg20.thread": "海瀾，另一頭繫在我手上。妳的字還在，我能摸到。",
+  "story.cg21.offer": "月璃，鬆開那條繩子。我把妳失去的記憶全還給妳。從那個戴黃帽子的孩子開始。",
+  "story.cg21.palm": "她聽見小男孩反覆念著自己的名字。原來那頂黃帽子，是他過生日時媽媽送的。",
+  "story.cg21.choice": "我想記起來。可是下一次，他又得一個人在車上等爸爸。院長，我不跟你換。",
+  "story.cg22.shore": "鏡外，整條街正在往水底滑。石破把旋龜盾壓進路面的裂縫，肩頭傳來一聲脆響。",
+  "story.cg22.letgo": "海瀾，放開我這頭！再拖下去，妳也會掉下來！",
+  "story.cg22.stay": "我說過要來接你們。石破，你也算在裡面。",
+  "story.cg22.tide": "海瀾逆著倒流的水拉緊纜繩。一聲，兩聲。第三聲拖得很長，從她的掌心傳進鏡裡。",
+  "story.cg22.answer": "海瀾！我在！衛焰，把手給我，我知道沈霆在哪裡了！",
+  "story.cg22.guide": "月璃沿線攤開手掌。海瀾寫下的名字一個個亮起來。她抓住「沈霆」那一點微光，放進衛焰手裡。",
+  "story.cg23.current": "衛焰，別追影子！水面上有六個倒影，只有一個會把浪推開！",
+  "story.cg23.brace": "找到了！我卡住鏡面。海瀾，妳來喊！",
+  "story.cg23.call": "月璃，第三下！跟我們一起拉！",
+  "story.cg23.beat": "一、二……就是現在！沈霆，白芷，讓他看見！",
+  "story.cg23.mark": "雷光沿著水線奔去，狐火照亮了帝江的真身。",
+  "story.cg23.six": "我看見了！這一拳，我們六個一起出！",
+  "story.cg24.rescue": "盾面裂開了。海瀾把石破也拖上岸，他掌心裡還緊緊扣著那個繩結。",
+  "story.cg24.bridge": "等你的肩膀好了，跟我去修橋吧。那座橋的名字，留給你寫。",
+  "story.cg24.yes": "好。我這回，會先問清楚每個人的名字。",
+  "story.cg24.hand": "月璃把手伸到雨裡。墨水化開了，她還是能叫出每個人的名字。",
+  "story.cg24.promise": "海瀾，手給我。這次換我寫。",
+  "story.cg24.name": "她在海瀾掌心寫下兩個字。回家。"
  },
  "restoration": [
   {
@@ -540,6 +662,38 @@
    "speaker": "narration",
    "img": "cg24",
    "key": "story.restore.6"
+  }
+ ],
+ "duel6": [
+  {
+   "speaker": "hailan",
+   "key": "story.cg23.current",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "shipo",
+   "key": "story.cg23.brace",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "hailan",
+   "key": "story.cg23.call",
+   "img": "mirror_anchor"
+  },
+  {
+   "speaker": "yueli",
+   "key": "story.cg23.beat",
+   "img": "cg22"
+  },
+  {
+   "speaker": "narration",
+   "key": "story.cg23.mark",
+   "img": "cg23"
+  },
+  {
+   "speaker": "weiyan",
+   "key": "story.cg23.six",
+   "img": "cg23"
   }
  ]
 }
