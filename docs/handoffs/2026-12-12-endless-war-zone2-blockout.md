@@ -686,3 +686,9 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - 遊戲版 assets/runtime/audio/music/bgm_bifang_hymn.mp3，44.1 kHz 雙聲道 128 kbps，220.003 秒，-16.1 LUFS、-5.1 dBTP，3520513 B，SHA256 e2f60597a36a8f19c6d7876002398a953ae14420324f0ea89ce58727431594e5。
 - 完整測試目錄下 311 項全數通過。手機尺寸 Chromium 略過覺醒時只觸發一次戰頌，略過戰鬥仍可接到真結局、片尾與地圖。真機聽感待確認。預計隨本次提交發佈，待 Pages 核對。可用 ?quickpass=1&show=mirror 驗證三段決戰，或 ?quickpass=1&show=arena&chapter=6-1 直達第三場。
 - Chromium 略過第一場後，實跑逆神五回合及授力過場，確認原版從睜眼播至破鏡，戰頌只在第三場掛載後啟動。WebKit 直入第三場確認 B 版播放時間前進。無頭 WebKit 的覺醒單獨預覽曾發生頁面程序退出，停用 JIT 及合成加速重測後，確認原曲在第 5 至 7 幕持續播放。手機版仍需真機試聽。
+
+## 20261213i9
+
+- 1-1 正式進關與劇情連播共用 js/ui/story.js 的 operationScore。求救前改用現有第 29 首〈白崇的最後一束光〉，前 18 格不中斷，第 19 格院長簡報接第 5 首，進迷宮沿用第 6 首。標題與主題曲動畫未改。無新增歌曲或下載點數。
+- 之前只換了受擊，評測探索仍會觸發 6 段台詞。js/core/game.js、js/core/footfalls.js 及 data/audio-catalog.json 改用原有男女無字換氣，連續移動 2.5 秒後才以 42% 音量播放，冷卻 18 秒，進戰、切換角色、暫停時讓聲。六段舊 walk_* MP3 和對應 WAV 原樣移入 assets/_alternate/maze-dialogue/，保留腳步、攻擊效果、怪物音與文字。
+- js/version.js 統一 i9，tools/tests 下的 audio 和 resonance-review 補回歸測試。完整資產測試目錄 312 項通過。手機尺寸 Chromium 驗證進關、略過、連播回地圖以及六名角色移動與受擊請求，走路台詞載入數為零。i8 WebKit 覺醒預覽以原設定單獨重試也通過。真機試聽未驗證。隨此提交推送，Pages 待核對。

@@ -81,7 +81,7 @@ export class Game {
     this.fx.ultimates ??= new TeamMotion(this);
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup();
-    if (this.cityReview) this.audio?.preload((this.audio.catalog.movement ?? []).map(s => s.id));
+    this.footfalls?.preload();
     if (this.party.selectTeam(id)) this.hud.refreshParty();
     this.foeOverlays?.warm(); this.fx.warm();
     const members = this.party.heroes.map(h => h.id);

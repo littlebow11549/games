@@ -37,9 +37,10 @@ export const OPENING_SCENES = {
 };
 // 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
 export function operationScore(game, id, replay = false) {
-  // 片尾已經停掉音樂，即使選單記住同一首，仍須在第一張鏡中倒影前啟動。
-  if (id === '6-1') {
-    game.menuTrack = MIRROR_TRACKS.bell;
+  // Fade out the map before the distress call. Returning to the train must not restart the cue.
+  // The hidden chapter also needs a fresh cue because the credits stopped playback.
+  if (id === '1-1' || id === '6-1') {
+    game.menuTrack = id === '1-1' ? 'bgm_s-sacrifice' : MIRROR_TRACKS.bell;
     game.audio?.music(game.menuTrack);
   }
   let briefing = false;

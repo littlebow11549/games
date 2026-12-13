@@ -1,9 +1,16 @@
-// Preview only. Do not count frames or joystick pressure as distance travelled.
+// Count real travel only. All languages share the wordless story breaths.
+const breaths = {
+  weiyan: ['story_breath_m', 2], shenting: ['story_breath_m', 0], shipo: ['story_breath_m', -2],
+  baizhi: ['story_breath_f', 1], hailan: ['story_breath_f', 0], yueli: ['story_breath_f', -1],
+};
+
 export class Footfalls {
   constructor(audio) {
     this.audio=audio;
-    this.next=new Map();
     this.reset();
+  }
+  preload() {
+    this.audio?.preload([...(this.audio.catalog.movement ?? []).map(s => s.id), 'story_breath_m', 'story_breath_f']);
   }
   interrupt() {
     if(this.voice)this.audio?.stopEffect(this.voice);
@@ -36,18 +43,16 @@ export class Footfalls {
       this.step=this.step%3+1;
       a.play('step_'+this.step,{vol:.62,pitch:id==='baizhi'?2:id==='shenting'?-1:0});
     }
-    if(!exploring || this.cooldown || !['weiyan','shenting','baizhi'].includes(id)) {
+    if(!exploring || this.cooldown || !breaths[id]) {
       this.moving=0;
       return;
     }
     this.moving+=dt;
-    if(this.moving<.8)return;
-    const n=this.next.get(id)??1;
-    const voice='walk_'+id+n;
+    if(this.moving<2.5)return;
+    const [voice,pitch]=breaths[id];
     this.moving=0;
-    if(a.play(voice)){
+    if(a.play(voice,{pitch,vol:.42})){
       this.voice=voice;
-      this.next.set(id,3-n);
       this.cooldown=18;
     }
   }

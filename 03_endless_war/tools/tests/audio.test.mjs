@@ -12,7 +12,7 @@ const { prepareMoveFilm } = await import('../../js/kaiju/move-film.js');
 
 const fakeCtx = () => {
   const log = { sources: 0, started: 0, stopped: 0, suspend: 0, resume: 0 };
-  const node = () => ({ gain: { value: 1 }, connect() {}, playbackRate: { value: 1 } });
+  const node = () => ({ gain: { value: 1, setTargetAtTime(v) { this.value = v; } }, connect() {}, playbackRate: { value: 1 } });
   const ctx = { log, currentTime: 0, destination: {}, createGain: node, createMediaElementSource() { return node(); }, resume() { log.resume++; }, suspend() { log.suspend++; },
     createBufferSource() { log.sources++; const n = node(); n.start = () => log.started++; n.stop = () => log.stopped++; return n; },
     decodeAudioData: async () => ({ duration: 1 }) };
@@ -322,29 +322,36 @@ test('encounter duck preserves the user setting and restores latest music level 
  clearInterval(a.timer);
 });
 
-test('移動試音限探索、實際位移與已解鎖音訊，兩句輪替，戰鬥與暫停讓聲',async()=>{
+test('探索移動只有腳步與無字喘息，六位角色不載入走路台詞，戰鬥與暫停讓聲',async()=>{
   const {Footfalls}=await import('../../js/core/footfalls.js');
-  for(const id of ['weiyan','shenting','baizhi']){
+  assert.deepEqual(catalog.movement.map(s=>s.id),['step_1','step_2','step_3']);
+  for(const id of ['weiyan','shenting','baizhi','hailan','yueli','shipo']){
+    const breath=['weiyan','shenting','shipo'].includes(id)?'story_breath_m':'story_breath_f';
     const {a,tick,ctx}=mk(catalog);
     const walk=new Footfalls(a);
     const run=(n,distance=.2,explore=true)=>{
       for(let i=0;i<n;i++){tick(1/30);walk.update(1/30,id,distance,explore);}
     };
     run(40);
-    a.unlock();a.preload(catalog.movement.map(s=>s.id));await settle();
+    a.unlock();walk.preload();await settle();
+    assert(![...a.sfx.keys()].some(s=>s.startsWith('walk_')));
+    assert(a.buffers.has(breath));
     run(50,0);run(50,1);
     assert.equal(ctx.log.started,0);
     run(40,.2,false);
     assert(a.sfxLog.every(s=>s.startsWith('step_')));
     run(32);
-    assert(a.sfxLog.includes('walk_'+id+'1'));
+    assert(!a.sfxLog.includes(breath));
+    run(46);
+    assert(a.sfxLog.includes(breath));
     const before=ctx.log.stopped;
     run(1,.2,false);
     assert(ctx.log.stopped>before);
     run(450);
-    assert.equal(a.sfxLog.filter(s=>s.startsWith('walk_')).length,1);
-    run(120);
-    assert(a.sfxLog.includes('walk_'+id+'2'));
+    assert.equal(a.sfxLog.filter(s=>s===breath).length,1);
+    run(180);
+    assert.equal(a.sfxLog.filter(s=>s===breath).length,2);
+    assert(a.sfxLog.every(s=>s===breath||s.startsWith('step_')));
     walk.interrupt();
     const n=ctx.log.started;
     a.setSfxVolume(0);run(50);

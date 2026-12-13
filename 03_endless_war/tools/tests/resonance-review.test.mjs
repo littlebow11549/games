@@ -300,7 +300,7 @@ test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回�
     for (const replay of [false,true]) {
       const changes = [];
       const score = operationScore({audio:{music:id=>changes.push(id)}},stageId,replay);
-      const opening = stageId === '6-1' ? [MIRROR_TRACKS.bell] : [];
+      const opening = stageId === '1-1' ? ['bgm_s-sacrifice'] : stageId === '6-1' ? [MIRROR_TRACKS.bell] : [];
       assert.deepEqual(changes,opening);
       for (const img of shots) {
         if (img === meetings[0]) assert.deepEqual(changes,opening);
@@ -386,4 +386,19 @@ test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後才�
   assert.notEqual(film.runtime, battle.runtime);
   assert.match(battle.use, /戰神頌/);
   assert.equal(battle.durSec/2, boss.finale.halfSec);
+});
+
+test('末班車求救不沿用世界地圖曲，回到孩子身上時音樂不中斷', async () => {
+  const { operationScore } = await import('../../js/ui/story.js');
+  const played = [];
+  const game = { menuTrack:'bgm_map', audio:{ music:id => played.push(id) } };
+  const score = operationScore(game, '1-1', true);
+  for (const image of ['cg01_sos', 'cg01', 'cg01_rain', 'cg01_sos']) {
+    score(image);
+    assert.equal(game.menuTrack, 'bgm_s-sacrifice');
+  }
+  score('cg02_brief');
+  score('cg02_cut');
+  score('keyart_1-1');
+  assert.deepEqual(played, ['bgm_s-sacrifice', 'bgm_briefing', 'bgm_z1-explore']);
 });
