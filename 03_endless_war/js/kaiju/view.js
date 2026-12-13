@@ -213,37 +213,6 @@ const CSS = `
 #kj .k-clash-bolts .core{stroke:#fff4db;stroke-width:1.4}
 #kj .k-clash-bolts .branch{stroke-width:1.2;opacity:.72}
 #kj .orb-fx.cpu-orb,#kj .cpu-orb{filter:hue-rotate(335deg) saturate(1.55)}
-#kj .k-support-surge{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;
-  background:radial-gradient(ellipse,#0a122200 25%,#060e22a8 100%);will-change:transform,opacity}
-#kj .support-rays{position:absolute;inset:0;width:100%;height:100%;fill:var(--support-accent);
-  mix-blend-mode:screen;overflow:visible}
-#kj .support-rays path{transform-origin:center;opacity:.58}
-#kj .support-rays path:nth-child(2n){fill:#fff;opacity:.36}
-#kj .support-rays path:nth-child(3){opacity:.88}
-#kj .k-support-wide::after{content:"";position:absolute;inset:-12% -24%;z-index:1;mix-blend-mode:screen;
-  mask-image:linear-gradient(#000 9%,transparent 32% 72%,#000 92%);
-  background:repeating-linear-gradient(-4deg,transparent 0 5px,#fff9 6px,transparent 7px 19px,var(--support-accent) 20px,transparent 23px 36px)}
-@keyframes kj-speed-in{0%{transform:scale(1.24);opacity:.16}28%{opacity:.86}100%{transform:scale(.88);opacity:.12}}
-@keyframes kj-speed-sweep{from{transform:translateX(-15%)}to{transform:translateX(15%)}}
-@media(prefers-reduced-motion:no-preference){
-  #kj:not(.still) .support-rays path{animation:kj-speed-in .39s linear infinite}
-  #kj:not(.still) .support-rays path:nth-child(2){animation-delay:-.18s;animation-duration:.49s}
-  #kj:not(.still) .support-rays path:nth-child(3){animation-delay:-.29s}
-  #kj:not(.still) .support-rays path:nth-child(4){animation-delay:-.07s;animation-duration:.55s}
-  #kj:not(.still) .k-support-wide::after{animation:kj-speed-sweep .32s linear infinite}
-}
-#kj.is-user-paused .support-rays path,#kj.is-user-paused .k-support-wide::after{animation-play-state:paused!important}
-#kj .k-support-wide{position:absolute;inset:25% 2% 22%;z-index:20;overflow:hidden;isolation:isolate;
-  background:linear-gradient(115deg,#08131c, #18323a 55%,#090e1c);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
-  border-block:2px solid var(--support-accent);box-shadow:inset 0 0 38px #000;pointer-events:none;
-  will-change:transform,opacity}
-#kj .k-support-wide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 20px,#b9ffff17 21px 22px,transparent 24px 58px),linear-gradient(110deg,transparent 46%,var(--support-accent) 46.2%,transparent 47.1%);opacity:.58}
-#kj .k-support-wide img{position:absolute;height:147%;width:46%;object-fit:contain;object-position:center top;top:0;filter:drop-shadow(0 0 13px #05070c)}
-#kj .k-support-wide .hero-art{left:1%;z-index:1}#kj .k-support-wide .support-spirit{display:block;right:0;top:0;height:100%;width:55%;object-fit:cover;object-position:67% 42%;opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 44%)}
-#kj .k-support-wide .support-label{position:absolute;left:25%;width:50%;bottom:11%;z-index:2;text-align:center;text-shadow:0 2px 2px #000,0 0 9px #000,0 0 16px #000}
-#kj .k-support-wide b{display:block;color:var(--support-accent);font:900 clamp(21px,9vh,54px)/1 system-ui;transform:skewX(-9deg);letter-spacing:.14em}
-#kj .k-support-wide small{display:block;margin-top:7px;font-size:clamp(12px,4vh,19px);color:#fff0d3}
-
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
 #kj .card .txt{font-size:30px;text-align:center;padding:0 16px}
@@ -362,6 +331,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     if (supportArt.has(hero)) return supportArt.get(hero).ready;
     const pair = {};
     const portraits = [`portraits/portrait_${hero}_neutral`, `portraits/avatar_${hero}`];
+    if (hero === 'hailan' || hero === 'shenting') portraits.unshift(`portraits/portrait_${hero}_angry`);
     pair.ready = Promise.all([
       loadArt('hero-art', ...portraits).then(img => { pair.hero = img; }),
       loadArt('support-spirit', `ui/ult-gallery/spirit_${hero}`).then(img => { pair.spirit = img; }),
@@ -373,6 +343,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   v.supportBanner = (hero, name) => {
     const surge = document.createElement('div');
     surge.className='k-support-surge';
+    surge.dataset.assist = hero;
     const panel = document.createElement('div'), label = document.createElement('div');
     panel.className='k-support-wide'; panel.setAttribute('aria-live','polite');
     surge.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
@@ -380,15 +351,27 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     const pair = supportArt.get(hero);
     // On a stalled connection the roster icon may be the only art available.
     const avatar = !pair.hero && v.sup.querySelector(`img[src*="/avatar_${hero}.webp"]`);
-    if (pair.hero) panel.append(pair.hero);
-    else if (avatar?.naturalWidth) {
-      avatar.className = 'hero-art';
-      panel.append(avatar);
+    const band = document.createElement('div');
+    band.className = 'support-band';
+    panel.append(band);
+    const portrait = pair.hero || (avatar?.naturalWidth && avatar.cloneNode(false));
+    if (portrait) {
+      portrait.className = 'hero-art';
+      if (portrait.src.includes('/avatar_')) panel.classList.add('avatar-only');
+      panel.append(portrait);
     }
-    if (pair.spirit) panel.append(pair.spirit);
+    if (pair.spirit) band.append(pair.spirit);
     if (!pair.hero || !pair.spirit) supportArt.delete(hero); // retry next round
     const head=document.createElement('b'), text=document.createElement('small');
-    head.textContent=t('dev.kaiju.support'); text.textContent=name;
+    // Keep the same localized name and effect as the support button.
+    const parts = name.split(/\u3000|: /, 2);
+    if (parts.length === 2) {
+      const actor = document.createElement('strong');
+      actor.textContent = parts[0];
+      label.append(actor);
+    }
+    head.textContent=t('dev.kaiju.support');
+    text.textContent=parts.at(-1);
     label.append(head,text); panel.append(label);
     rays ??= supportRays();
     surge.append(rays,panel);

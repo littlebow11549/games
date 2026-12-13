@@ -692,3 +692,9 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - 1-1 正式進關與劇情連播共用 js/ui/story.js 的 operationScore。求救前改用現有第 29 首〈白崇的最後一束光〉，前 18 格不中斷，第 19 格院長簡報接第 5 首，進迷宮沿用第 6 首。標題與主題曲動畫未改。無新增歌曲或下載點數。
 - 之前只換了受擊，評測探索仍會觸發 6 段台詞。js/core/game.js、js/core/footfalls.js 及 data/audio-catalog.json 改用原有男女無字換氣，連續移動 2.5 秒後才以 42% 音量播放，冷卻 18 秒，進戰、切換角色、暫停時讓聲。六段舊 walk_* MP3 和對應 WAV 原樣移入 assets/_alternate/maze-dialogue/，保留腳步、攻擊效果、怪物音與文字。
 - js/version.js 統一 i9，tools/tests 下的 audio 和 resonance-review 補回歸測試。完整資產測試目錄 312 項通過。手機尺寸 Chromium 驗證進關、略過、連播回地圖以及六名角色移動與受擊請求，走路台詞載入數為零。i8 WebKit 覺醒預覽以原設定單獨重試也通過。真機試聽未驗證。隨此提交推送，Pages 待核對。
+
+## 20261213j0
+
+- 03_endless_war/js/kaiju/view.js 和 css/arena.css 將巨靈戰的支援人物移出斜框，白芷、沈霆、海瀾、月璃、石破各自調整人物尺寸、角度與巨靈的取景。左下姓名與效果沿用三語字典。保留原有速度線、暫停、減少動態與支援時長，讀圖失敗時可借用隊列頭像並於下一輪重試。
+- 沿用 assets/runtime/portraits/ 透明 WebP 及 ui/ult-gallery/ 的 spirit_*.webp，沈霆、海瀾優先用 angry 表情。無新增或覆蓋原圖，未調整戰鬥數值。js/version.js 升到 20261213j0。
+- 完整資產測試目錄 312 項全過。Chromium 橫式 844×390、768×576 及英文 915×390 驗過五人，日文模擬白芷兩張圖失敗再重試也通過。無頭 WebKit 停用 JIT 及合成的測試曾中止，改用預設設定獨立重跑，五人、暫停、減少動態與退場通過。未在實體手機驗收。隨此提交發佈，Pages 待核對。評測入口 ?quickpass=1&show=arena&chapter=5-2。

@@ -212,3 +212,86 @@
   20%{opacity:1}
   to{transform:rotate(-120deg) scale(.72);opacity:0}
 }
+
+/* The portrait stands in front of the inclined spirit plate. The stage clips
+   the artwork only at the viewport, so the head can break the upper edge. */
+#kj .k-support-surge {
+  --center:26%; --size:180%; --lift:-4%; --look:-1; --lean:4deg;
+  --aim:66% 43%; --depth:0deg; --ink:#050a19;
+  position:absolute; inset:0; z-index:20; overflow:hidden; pointer-events:none; isolation:isolate;
+  background:linear-gradient(165deg,#020815cf,#04082191 50%,#030617ed);
+  will-change:transform,opacity;
+}
+#kj [data-assist=shenting] { --center:25%; --size:203%; --lift:-9%; --lean:8deg; --aim:45% 37%; --depth:2deg }
+#kj [data-assist=yueli] { --center:28%; --size:186%; --lift:-3%; --lean:-4deg; --aim:55% 29%; --depth:-2deg }
+#kj [data-assist=hailan] { --center:21%; --size:169%; --lift:-14%; --look:1; --lean:6deg; --aim:57% 44%; --depth:1deg }
+#kj [data-assist=shipo] { --center:21%; --size:140%; --lift:0%; --lean:6deg; --aim:24% 43%; --depth:-1deg }
+#kj .k-support-wide { position:absolute; inset:0; isolation:isolate; }
+#kj .support-band {
+  position:absolute; inset:22% -4% 9%; transform:skewY(calc(-4deg + var(--depth)));
+  background:radial-gradient(ellipse closest-side at 22% 40%,var(--support-accent),#10223c 89%,var(--ink));
+  border-block:solid max(2px,.65vh) var(--support-accent);
+  box-shadow:0 0 0 1px white,0 0 15px var(--support-accent); overflow:hidden;
+}
+#kj .support-band::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(125deg,transparent 15%,#fff9 15.2%,transparent 16% 22%,#fff4 22.1%,transparent 24% 35%,#fff8 35.3%,transparent 36%),
+    repeating-linear-gradient(173deg,transparent 0 4%,#fff2 4.2%,transparent 4.6% 9%);
+}
+#kj .support-band .support-spirit {
+  display:block; position:absolute; width:72%; height:133%; right:2%; top:-16%;
+  object-fit:cover; object-position:var(--aim);
+  transform:skewY(calc(4deg - var(--depth)));
+  mask-image:linear-gradient(105deg,transparent 3%,black 35%);
+}
+#kj .k-support-wide .hero-art {
+  position:absolute; height:min(var(--size),132vw); width:auto; max-width:none; top:var(--lift); left:var(--center);
+  transform-origin:50% 28%; transform:translateX(-50%) rotate(var(--lean)) scaleX(var(--look));
+  filter:drop-shadow(1.5px 0 0 white) drop-shadow(3px .3vh 0 var(--support-accent)) drop-shadow(.7vh 1vh 1vh #040712c9);
+}
+#kj .k-support-wide.avatar-only .hero-art { height:min(63%,43vw); top:11%; left:24%; border-radius:50%; transform:translateX(-50%); }
+#kj .support-label {
+  position:absolute; left:max(5%,env(safe-area-inset-left)); bottom:5%; display:flex; align-items:baseline; gap:1.6vh;
+  transform:rotate(-5deg); transform-origin:0 70%; white-space:nowrap;
+  font:900 min(4vw,6.5vh)/1.15 EWDisplay,serif; color:white;
+}
+#kj .support-label::before {
+  content:""; position:absolute; inset:24% -11% -11% -27%; z-index:-1;
+  background:linear-gradient(90deg,#03071bf0 65%,#03081ed9 88%,#03162b00);
+  clip-path:polygon(0 8%,100% 0,91% 28%,100% 30%,93% 63%,99% 59%,82% 91%,0 100%);
+}
+#kj .support-label::after {
+  content:""; position:absolute; left:-15%; bottom:-5%; width:127%; height:5%; z-index:-1;
+  background:linear-gradient(90deg,var(--support-accent),white 43%,var(--support-accent) 82%,transparent);
+  clip-path:polygon(0 0,100% 60%,0 100%);
+}
+#kj .support-label strong {
+  font:900 min(10.5vw,18vh)/1.22 EWDisplay,serif; letter-spacing:-.09em; padding:0 .15em .03em .05em;
+  transform:skewX(-13deg); color:var(--support-accent); background:linear-gradient(white 17%,var(--support-accent) 53%,#fff 55%,var(--support-accent) 80%);
+  background-clip:text; -webkit-text-fill-color:transparent; -webkit-text-stroke:.009em var(--support-accent);
+  filter:drop-shadow(0 .5vh 0 #04071c) drop-shadow(0 0 .25vh #04071c);
+}
+#kj .support-label b {
+  font:900 .83em/1.35 EWDisplay,serif; background:var(--support-accent); color:#081125;
+  padding:0 .37em; transform:skewX(-10deg);
+}
+#kj .support-label small {font:800 .88em/1.2 system-ui,sans-serif; text-shadow:0 2px 3px #010714; }
+#kj:lang(en) .support-label strong {font-size:min(8vw,13vh); letter-spacing:-.05em}
+#kj .support-rays{position:absolute;inset:0;width:100%;height:100%;fill:var(--support-accent);
+  mix-blend-mode:screen;overflow:visible}
+#kj .support-rays path{transform-origin:center;opacity:.40}
+#kj .support-rays path:nth-child(2n){fill:#fff;opacity:.36}
+#kj .support-rays path:nth-child(3){opacity:.6}
+#kj .support-band::after{content:"";position:absolute;inset:-12% -24%;z-index:1;mix-blend-mode:screen;
+  mask-image:linear-gradient(#000 9%,transparent 32% 72%,#000 92%);
+  background:repeating-linear-gradient(-4deg,transparent 0 5px,#fff9 6px,transparent 7px 19px,var(--support-accent) 20px,transparent 23px 36px)}
+@keyframes kj-speed-in{0%{transform:scale(1.24);opacity:.16}28%{opacity:.86}100%{transform:scale(.88);opacity:.12}}
+@keyframes kj-speed-sweep{from{transform:translateX(-15%)}to{transform:translateX(15%)}}
+@media(prefers-reduced-motion:no-preference){
+  #kj:not(.still) .support-rays path{animation:kj-speed-in .39s linear infinite}
+  #kj:not(.still) .support-rays path:nth-child(2){animation-delay:-.18s;animation-duration:.49s}
+  #kj:not(.still) .support-rays path:nth-child(3){animation-delay:-.29s}
+  #kj:not(.still) .support-rays path:nth-child(4){animation-delay:-.07s;animation-duration:.55s}
+  #kj:not(.still) .support-band::after{animation:kj-speed-sweep .32s linear infinite}
+}
+#kj.is-user-paused .support-rays path,#kj.is-user-paused .support-band::after{animation-play-state:paused!important}
