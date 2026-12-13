@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[桌機 H5 畫幅、巨靈戰暫停回選單 j5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j5)。
+
 《無盡之戰》[各關配樂、電腦操作與三人待機 j4](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j4)。
 
 《無盡之戰》[第四版設定冊雙封面、白羽概念稿與過場圖索引](handoffs/2026-12-12-endless-war-zone2-blockout.md#ost-hymn-cover)。

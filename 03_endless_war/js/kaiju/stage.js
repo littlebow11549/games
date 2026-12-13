@@ -112,10 +112,10 @@ export class KaijuBattle {
     this.city = this.model = this.bifangModel = null;
     this.v?.el.remove(); this.v?.pauseUI?.remove(); this.timers.length = 0; this.tickers.clear();
   }
-  stop({ skipped = false } = {}) {
+  stop({ skipped = false, menu = false } = {}) {
     if (!this.alive) return;
     // Only the review button requests a skip. Never turn a teardown into a victory.
-    const outcome = this.m?.over ?? (skipped && this.evaluating ? 'skip' : null);
+    const outcome = menu ? 'menu' : this.m?.over ?? (skipped && this.evaluating ? 'skip' : null);
     this.teardown();
     this.onExit(outcome);
   }
@@ -162,13 +162,13 @@ export class KaijuBattle {
     const onKey = (e) => {
       if (!this.alive || systemKey(e) || this.ui === 'end' || this.ui === 'interlude') return;
       const k = keyCodeOf(e);
-      const focusedPause = e.target === v.pauseBtn || e.target === v.resumeBtn;
+      const focusedPause = e.target === v.pauseBtn || e.target === v.resumeBtn || e.target === v.menuBtn;
       if (focusedPause && ['Space','Enter'].includes(k)) return; // preserve native button activation
       const pauseKey = k === 'KeyP' || (k === 'Escape' && this.userPaused);
       if (pauseKey || this.userPaused) {
         e.preventDefault(); e.stopImmediatePropagation();
         if (pauseKey && !e.repeat) this.setPaused(!this.userPaused);
-        else if (k === 'Tab') v.resumeBtn.focus({ preventScroll:true });
+        else if (k === 'Tab') (e.target === v.resumeBtn ? v.menuBtn : v.resumeBtn).focus({ preventScroll:true });
         return;
       }
       if (e.repeat) { if (k === 'Space' || DIRS[k]) e.preventDefault(); return; }
@@ -186,6 +186,7 @@ export class KaijuBattle {
     v.el.addEventListener('pointerdown', down); v.el.addEventListener('pointerup', up);
     v.supBtn.addEventListener('click', () => this.toggleSupport());
     v.pauseBtn.addEventListener('click', () => { sid = null; this.setPaused(true); });
+    v.menuBtn.addEventListener('click', () => { if (this.userPaused) this.stop({ menu: true }); });
     v.resumeBtn.addEventListener('click', () => this.setPaused(false));
     this.unbind = () => removeEventListener('keydown', onKey, true);
   }

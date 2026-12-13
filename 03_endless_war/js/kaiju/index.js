@@ -60,6 +60,7 @@ async function launchKaiju(game, n, opts) {
       game.kaijuOn = false;
       if (!form && game.audio?.wantMusic) game.audio.wantMusic = null;
       current = null;
+      if (outcome === 'menu' && !opts.onExit) game.toMenu();
       opts.onExit?.(outcome);
     } });
     b.form = form;

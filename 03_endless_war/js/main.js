@@ -5,7 +5,7 @@ import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { prepareStageArt } from './world/stage11-art.js';
 import { installDev } from './core/dev.js';
-import { OrientationGate, isHandheld } from './core/orientation.js';
+import { OrientationGate, isHandheld, mountDesktopH5 } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio, stageSelectMusic } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
@@ -39,6 +39,7 @@ const review = {
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
+  if (mountDesktopH5()) return;
   if (navigator.maxTouchPoints > 0) lockTouchZoom(document);
   const version = globalThis.EW.VERSION;
   for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;

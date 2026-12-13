@@ -162,3 +162,14 @@ test('場地左鍵連擊、右鍵及 Mac 次要點按閃避，選單與觸控不
   assert(!input.pressed('attack') && !input.pressed('dodge'));
   assert.equal(send(document,'contextmenu',2),false);
 });
+
+test('desktop H5 preserves portrait and limits the duel reach on large and small displays', async () => {
+  const { h5Bounds } = await import('../../js/core/orientation.js');
+  for (const [w,h] of [[1920,1080],[1366,768],[1024,520],[800,450],[380,700]]) {
+    const portrait = h5Bounds(w,h,false), arena = h5Bounds(w,h,true);
+    assert.ok(Math.abs(portrait.width/portrait.height-9/16)<.002);
+    assert.ok(Math.abs(arena.width/arena.height-16/9)<.002);
+    assert.ok(arena.width*arena.scale<=Math.min(864,w*.88)+1);
+    assert.ok(arena.height*arena.scale<=h*.82+1);
+  }
+});

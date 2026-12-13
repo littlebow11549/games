@@ -1265,3 +1265,11 @@ body:has(#kj) #cutin.on { z-index:9010; }
   height:75%; object-fit:cover; object-position:70% 34%;
   mask-image:linear-gradient(black 75%,transparent 100%);
 }
+
+/* Desktop H5 keeps the same portrait layout even on ultrawide monitors. */
+body:has(> #ew-h5) { background:#06090d; }
+#ew-h5 { position:fixed; left:50%; top:50%; border:0; display:block; transform-origin:center; }
+html.desktop-h5 video,
+html.desktop-h5 #story:not(.kj-story) .st-img,
+html.desktop-h5 #story.mirror-loss > img:not(.loss-bust),
+html.desktop-h5 .mirror-ending figure img { object-fit:contain !important; }

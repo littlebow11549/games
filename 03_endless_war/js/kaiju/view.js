@@ -226,6 +226,7 @@ const CSS = `
 .kj-pause-panel>div{width:min(260px,80vw);padding:22px 20px;display:grid;gap:14px;background:#0e1a2a;border:1px solid #efc56f;text-align:center}
 .kj-pause-panel h2{margin:0;font-size:clamp(21px,6vmin,32px)}
 .kj-pause-panel button{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:#1a1207;background:linear-gradient(100deg,#ffe4a2,#eca83e);border:0}
+.kj-pause-panel .kj-return{background:#172838;color:#ffe2ad;border:1px solid #bd9655}
 .kj-pause-panel button:focus-visible{outline:2px solid #0e1a2a;outline-offset:-5px}
 #kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
 body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
@@ -272,7 +273,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   }
   root.appendChild(el);
   const pauseUI = document.createElement('div'); pauseUI.className = 'kj-pause-ui';
-  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button></div></section>`;
+  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button><button type="button" class="kj-return"></button></div></section>`;
   root.appendChild(pauseUI);
   const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
   const resumeBtn = pausePanel.querySelector('button');
@@ -280,9 +281,11 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   pauseBtn.title = t('pause.title');
   pausePanel.querySelector('h2').textContent = t('pause.title');
   resumeBtn.textContent = t('btn.resume');
+  const menuBtn = pausePanel.querySelector('.kj-return');
+  menuBtn.textContent = t('btn.menu');
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
-  const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
