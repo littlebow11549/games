@@ -271,5 +271,19 @@
     "archive": "assets/_alternate/cinematics/i4/ending-lanterns.mp4",
     "bytes": 14468308,
     "sha256": "279cf0485da187c80189c7f458450a44d6420a2c322f9e6d25c5a5d52301779b"
+  },
+  {
+    "original": "data/story/city-review.zh-Hant.json",
+    "source": "2fb3b2b2",
+    "archive": "assets/_alternate/cinematics/j1/city-review.zh-Hant.json",
+    "bytes": 67272,
+    "sha256": "892cae932934f0686633784eb14e9311cc37e5d52c87b4f3e516a51837745655"
+  },
+  {
+    "original": "assets/runtime/cg/cg15_dark.webp",
+    "source": "2fb3b2b2",
+    "archive": "assets/_alternate/cinematics/j1/cg15_dark.webp",
+    "bytes": 195590,
+    "sha256": "bc194bcd8ae0e8088bf369bc75b76d1e3ae5afb288f8a4c41ec0c35eaee80385"
   }
 ]

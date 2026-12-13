@@ -9,7 +9,7 @@
    "start": 0
   },
   "playerMaxHp": 100,
-  "bossComebackAfter": 2,
+  "bossComebackAfter": 3,
   "damageEnergy": { "loss": 1, "emptyMultiplier": 2 },
   "small": {
    "cost": 1,
@@ -79,12 +79,18 @@
    "widenLifeMul": 1.2
   },
   "cpu": {
-   "noise": 0.1,
+   "noise": 0,
+   "pressure": {
+    "reaction": [0.36, 0.33, 0.30, 0.27, 0.24, 0.21],
+    "surgeChance": [0.35, 0.43, 0.51, 0.59, 0.67, 0.75],
+    "surgeMs": [1900, 2000, 2100, 2200, 2300, 2400],
+    "minReactionMs": 230
+   },
    "defendSmall": 0.45,
    "defendBig": 0.3,
    "bigChanceHighEnergy": 0.7,
    "highEnergy": 4,
-   "waitChance": 0.3,
+   "waitChance": 0.12,
    "adapt": {
     "start": 0.8,
     "weight": 0.5,
@@ -138,6 +144,7 @@
    "interference": "quake",
    "interferenceNote": "震地：每回合 2 次畫面震動，點擊區位移",
    "bgm": "bgm_b1-zhuyan",
+   "finale": { "halfSec": 41.025, "playerDamageMul": 1, "bossDamageMul": 1 },
    "pace": 0.99
   },
   {
@@ -150,6 +157,7 @@
    "interference": "poison",
    "interferenceNote": "毒霧：霧區遮住部分點擊區並緩慢移動",
    "bgm": "bgm_b2-xiangliu",
+   "finale": { "halfSec": 59.415, "playerDamageMul": 1, "bossDamageMul": 1 },
    "pace": 1.01
   },
   {
@@ -162,6 +170,7 @@
    "interference": "thunder",
    "interferenceNote": "雷鼓：節奏忽快忽慢，收縮速度改變",
    "bgm": "bgm_b3-kui",
+   "finale": { "halfSec": 81.02, "playerDamageMul": 1, "bossDamageMul": 1 },
    "pace": 1.03
   },
   {
@@ -175,6 +184,7 @@
    "interferenceNote": "吞噬：混入 2 個假點擊區，點到扣 1 分",
    "fakeTargets": 2,
    "bgm": "bgm_b4-paoxiao",
+   "finale": { "halfSec": 44.005, "playerDamageMul": 1, "bossDamageMul": 1 },
    "pace": 1.05
   },
   {

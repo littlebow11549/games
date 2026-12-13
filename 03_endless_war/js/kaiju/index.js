@@ -27,7 +27,7 @@ async function launchKaiju(game, n, opts) {
   data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
   const form = n === 6 ? opts.form : null;
   if (form === 'mirror') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, cpuHit:0.45 });
+    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, finale:{ buildUpSec:40, playerDamageMul:1, bossDamageMul:1 } });
   } else if (form === 'inverse') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5 });
   } else if (form === 'true') {

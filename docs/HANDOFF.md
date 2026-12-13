@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[鬥氣反攻、影廊獸核與白崇合一 j1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j1)。
+
 《無盡之戰》[巨靈戰五人支援近景與破框構圖 j0](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213j0)。
 
 《無盡之戰》[末班列車求救配樂與迷宮無台詞換氣 i9](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i9)。

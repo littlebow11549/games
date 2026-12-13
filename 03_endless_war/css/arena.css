@@ -295,3 +295,10 @@
   #kj:not(.still) .support-band::after{animation:kj-speed-sweep .32s linear infinite}
 }
 #kj.is-user-paused .support-rays path,#kj.is-user-paused .support-band::after{animation-play-state:paused!important}
+
+/* An enemy surge lights the contested edge without covering the orbs. */
+#kj.clashing.cpu-surge .mid-hud .tug {
+  border-color:#ffcc8c; background:linear-gradient(90deg,#ae141e,#ff5420);
+  box-shadow:3px 0 10px #ff5019,9px 0 25px #ff3116ba;
+}
+#kj.clashing.cpu-surge .side.r .nm { color:#fff1c0; text-shadow:0 0 5px #f30,0 0 12px #ff6122; }

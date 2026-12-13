@@ -26,7 +26,7 @@ export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed 
   if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
   const side = (hp) => ({ hp, maxHp: hp, energy: sh.energy.start, winStreak: 0, loseStreak: 0, comboReady: false, widen: false, berserk: false, berserkUsed: false, shield: false, ironwall: false });
   const m = {
-    data, sh, k, difficulty, rng: rng ?? makeRng(seed), round: 0, phase: 'clash', over: null, tick: 0,
+    data, sh, k, kaijuIndex, playerAttacks: 0, difficulty, rng: rng ?? makeRng(seed), round: 0, phase: 'clash', over: null, tick: 0,
     p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
   };
   m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
@@ -62,7 +62,17 @@ export function planClash(m) {
   if (m.k.fakeTargets) for (let f = 0; f < m.k.fakeTargets; f++) targets.push(make(n + f, true));
   if (m.k.interference === 'mirror') for (const t of targets) if (!t.fake && t.i % 2) t.x = +(1 - t.x).toFixed(3);
   const quakes = m.k.interference === 'quake' ? Array.from({ length: m.data.interferenceParams.quake.perRound }, () => rng.int(1200, dur - 600)).sort((a, b) => a - b) : [];
-  m.clash = { n, durationMs: dur, targets, quakes };
+  const pressure = m.sh.cpu.pressure;
+  const bonus = m.sh.difficultyPaceBonus[m.difficulty] ?? 0;
+  let surge = null;
+  if (rng() < pressure.surgeChance[m.kaijuIndex] + bonus) {
+    const span = pressure.surgeMs[m.kaijuIndex];
+    const start = rng.int(500, dur - span - 1100);
+    surge = { start, end: start + span };
+  }
+  // Decide before the first orb so the HUD can announce a counterattack.
+  const comeback = m.playerAttacks >= m.sh.bossComebackAfter;
+  m.clash = { n, durationMs: dur, targets, quakes, surge, comeback };
   ev(m, 'clash', { n });
   return m.clash;
 }
@@ -75,12 +85,19 @@ export function cpuRate(m) {
   return Math.max(m.cpuHit, Math.min(a.max, m.pRate * pace));
 }
 
-export function cpuClash(m) {
-  const sh = m.sh, rng = m.rng, hits = [], rate = cpuRate(m);
-  for (const t of m.clash.targets) if (!t.fake) hits.push({ i: t.i, atMs: Math.round(t.spawnMs + (t.endMs - t.spawnMs) * (0.2 + rng() * 0.6)), judge: rng() < rate ? 'hit' : 'miss' });
-  return hits;
+export function cpuClash(m, targets = m.clash.targets) {
+  const { rng, sh, clash } = m;
+  const rate = cpuRate(m), pressure = sh.cpu.pressure;
+  const base = pressure.reaction[m.kaijuIndex] - (sh.difficultyPaceBonus[m.difficulty] ?? 0);
+  // Use the visible window after layout, including delayed and shortened orbs.
+  return targets.filter(t => !t.fake).map(t => {
+    const fast = clash.surge && t.spawnMs >= clash.surge.start && t.spawnMs < clash.surge.end;
+    const fraction = (base + rng() * .20) * (fast ? .44 : 1);
+    const delay = Math.max(pressure.minReactionMs, Math.round((t.endMs - t.spawnMs) * fraction));
+    const hit = rng() < (fast ? Math.min(.99, rate + .36) : rate);
+    return { i: t.i, atMs: t.spawnMs + delay, judge: hit ? 'hit' : 'miss' };
+  });
 }
-
 
 /** 單方結果：分數、命中比例、充能。hits 為各點擊區判定（不含假點擊區）；fakeHits 為誤點假區次數。 */
 export function tally(m, hits, who, fakeHits = 0) {
@@ -115,7 +132,7 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.ok >= 3;
-  const comeback = !m.k.rewindRounds && m.p.winStreak >= (m.sh.bossComebackAfter ?? Infinity);
+  const { comeback } = m.clash;
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
@@ -160,6 +177,8 @@ export function chooseAction(m, kind) {
     m.action = { who, kind: 'wait' }; ev(m, 'wait', { who });
     go(m, 'defend'); return m.action;
   }
+  // A draw or a charge is not an attack. Blocks and reflects still count.
+  m.playerAttacks = who === 'p' ? m.playerAttacks + 1 : 0;
   const def = sh[kind]; s.energy -= def.cost;
   let dmg = def.damage;
   if (m.awakened && who === 'p' && kind === 'big') dmg *= 3;
@@ -180,14 +199,15 @@ export function cpuDefend(m) {
   return rng() < (a.kind === 'big' ? m.sh.cpu.defendBig : m.sh.cpu.defendSmall) ? 'block' : 'none';
 }
 
-// Both participants take gentler hits in the finale, including reflected hits.
+// Pace the opening exchanges against the battle theme, including reflected hits.
 export function finaleDamage(m, target, damage) {
   if (!m.finale) return Math.round(damage);
   const mul = target === m.p ? m.finale.playerDamageMul : m.finale.bossDamageMul;
   const scaled = damage > 0 ? Math.max(1, Math.round(damage * mul)) : 0;
   if (m.finale.halfHeard) return scaled;
   // Budget each hit against a fast active round; allow a real KO, never hold at 1 HP.
-  const budget = Math.max(1, Math.floor(target.maxHp * 7.25 / (m.finale.halfSec + 5.5)) - 1);
+  const buildUp = m.finale.buildUpSec ?? m.finale.halfSec;
+  const budget = Math.max(1, Math.floor(target.maxHp * 7.25 / (buildUp + 5.5)) - 1);
   return Math.min(scaled, budget);
 }
 

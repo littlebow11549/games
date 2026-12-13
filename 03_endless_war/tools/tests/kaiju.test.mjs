@@ -3,7 +3,7 @@ import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-import { createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
+import { createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
 const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; return d; };
@@ -98,8 +98,7 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
   const m = mk();
   for (let i = 0; i < 2; i++) { clash(m, 'hit', 'miss'); chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m); }
   assert.equal(m.p.comboReady, true); assert.equal(m.c.widen, true);
-  const counter = clash(m, 'hit', 'miss'); assert.equal(counter.winner, 'c'); assert.equal(counter.comeback, true);
-  chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m);
+  assert.equal(m.playerAttacks, 0);
   clash(m, 'hit', 'miss'); m.p.energy = 5; m.c.energy = 1; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
   resolveAttack(m, 'none'); endRound(m);
   const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'hit'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
@@ -144,14 +143,14 @@ test('五名支援、畢方重擊與最終形態採用正確演出，敵方不�
   }
 });
 
-test('巨靈反攻：兩連勝後只拿一回合，神焰、同分和實際點擊紀錄不衝突', () => {
+test('巨靈反攻：連攻三招後只拿一回合，神焰、同分和實際點擊紀錄不衝突', () => {
   const m = mk({kaijuIndex: 5}); m.divine = true;
-  for (const [winner, comeback] of [['p', false], ['p', false], ['c', true], ['p', false]]) {
+  for (const [winner, comeback] of [['p', false], ['p', false], ['p', false], ['c', true], ['p', false]]) {
     const r = clash(m, 'hit', 'miss');
     assert.equal(r.winner, winner); assert.equal(r.comeback, comeback);
     assert.ok(r.p.score > r.c.score); assert.equal(m.awakened, !comeback);
-    if (comeback) assert.notEqual(cpuChoose(m), 'wait');
-    chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m);
+    const action = chooseAction(m, comeback ? cpuChoose(m) : 'small');
+    assert.notEqual(action.kind, 'wait'); resolveAttack(m, 'none'); endRound(m);
   }
   const tie = mk();
   assert.equal(clash(tie, 'hit', 'miss').winner, 'p');
@@ -245,8 +244,8 @@ test('正式與快速評測入口第一次更新 HUD 都是 0/0，不預充', as
 });
 
 test('帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻與普通場不補能量', () => {
-  for (const [divine,count,streak,expected] of [[true,3,0,true],[true,2,0,false],[true,3,2,false],[false,3,0,false]]) {
-    const m=mk({kaijuIndex:5}); m.divine=divine; m.p.winStreak=streak;
+  for (const [divine,count,streak,expected] of [[true,3,0,true],[true,2,0,false],[true,3,3,false],[false,3,0,false]]) {
+    const m=mk({kaijuIndex:5}); m.divine=divine; m.playerAttacks=streak;
     let left=count;
     const r=clash(m,()=>left-- > 0 ? 'hit':'miss','miss');
     assert.equal(r.p.ok,count);
@@ -271,9 +270,10 @@ test('逆神只在第五回合接絕望，連勝、全敗、平手和致死傷�
     const m=mk({data,kaijuIndex:5});
     for(let i=1;i<=5;i++) {
       const r=clash(m,winner==='p'?'hit':'miss',winner==='c'?'hit':'miss');
-      assert.equal(r.winner,winner);
-      if(winner) {
-        const defender = winner==='p'?m.c:m.p;
+      const expected = winner === 'p' && i === 4 ? 'c' : winner;
+      assert.equal(r.winner,expected);
+      if(expected) {
+        const defender = expected==='p'?m.c:m.p;
         defender.hp=1;
         chooseAction(m,'small'); resolveAttack(m,'none');
         assert.equal(defender.hp,0);
@@ -283,5 +283,78 @@ test('逆神只在第五回合接絕望，連勝、全敗、平手和致死傷�
       assert.equal(m.p.hp,m.p.maxHp);assert.equal(m.c.hp,m.c.maxHp);
       assert.equal(m.phase,i<5?'clash':'over');assert.equal(m.over,i<5?null:'despair');
     }
+  }
+});
+
+test('每四招至少一擊來自敵方，平手及雙方蓄勢不會洗掉反攻', () => {
+  for (const kaijuIndex of DATA.kaiju.keys()) {
+    const m = mk({kaijuIndex});
+    const act = (side, kind) => {
+      const r = clash(m, side==='p'?'hit':'miss', side==='c'?'hit':'miss');
+      if (r.winner) {
+        chooseAction(m, kind ?? cpuChoose(m));
+        resolveAttack(m, 'block');
+      }
+      endRound(m);
+      return r;
+    };
+    for (let cycle=0; cycle<2; cycle++) {
+      act('p','small'); act('p','wait'); act('c','wait'); act('p','small');
+      act(null); act('p','small');
+      assert.equal(m.playerAttacks,3);
+      m.c.energy = 0;
+      const result = act('p');
+      assert.equal(result.comeback,true);
+      assert.equal(m.playerAttacks,0);
+    }
+    assert.equal(m.log.filter(e=>e.type==='attack').map(e=>e.who).join(''),'pppcpppc');
+  }
+});
+
+test('六關逐步加速，難度和突發搶珠縮短反應時間，跳過假珠', () => {
+  function sample(kaijuIndex,difficulty,fast) {
+    const m=mk({kaijuIndex,difficulty});
+    planClash(m);
+    m.rng=makeRng(4931);
+    m.clash.surge=fast ? {start:100,end:900} : null;
+    const orbs=[0,1,2].map(i=>({i,spawnMs:200,endMs:1800,fake:i===1}));
+    const jobs=cpuClash(m,orbs);
+    assert.deepEqual(jobs.map(j=>j.i),[0,2]);
+    return jobs[0].atMs-200;
+  }
+  for (const i of DATA.kaiju.keys()) {
+    const normal = sample(i,'normal',false);
+    assert.ok(normal > sample(i,'normal',true));
+    assert.ok(sample(i,'easy',false)>normal && normal>sample(i,'hard',false));
+    if (i) {
+      assert.ok(normal<sample(i-1,'normal',false));
+      const odds=DATA.shared.cpu.pressure.surgeChance;
+      assert.ok(odds[i]>odds[i-1]);
+    }
+  }
+  const rolls=Array.from({length:60},(_,seed)=>planClash(mk({seed})).surge?.start);
+  assert.ok(rolls.includes(undefined) && new Set(rolls).size>5);
+});
+
+test('前四戰與鏡身保留配樂鋪陳，靜音時依戰鬥時鐘解除限制', async () => {
+  const {KaijuBattle}=await import('../../js/kaiju/stage.js');
+  const tracks=readJson('data/audio-catalog.json').music;
+  for (const kaijuIndex of [0,1,2,3,5]) {
+    const m=mk({kaijuIndex});
+    m.finale=kaijuIndex===5 ? {buildUpSec:40,bossDamageMul:1,playerDamageMul:1} : {...m.k.finale};
+    const seconds=m.finale.buildUpSec ?? m.finale.halfSec;
+    if (kaijuIndex!==5) assert.equal(seconds,tracks.find(x=>x.id===m.k.bgm).durSec/2);
+    const ctx={m,k:m.k,clock:0};
+    const strike=()=>{
+      clash(m,'hit','miss'); m.c.energy=1;
+      chooseAction(m,'big');
+      const {damage}=resolveAttack(m,'none');endRound(m);
+      return damage;
+    };
+    KaijuBattle.prototype.syncFinaleMusic.call(ctx);
+    assert.ok(strike()<28);
+    ctx.clock=(seconds+6)*1000;
+    KaijuBattle.prototype.syncFinaleMusic.call(ctx);
+    assert.equal(strike(),Math.round(m.sh.big.damage*m.sh.combo.damageMul));
   }
 });

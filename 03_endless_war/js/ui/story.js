@@ -134,7 +134,7 @@ const FULL_SHOTS = new Set([
   'cg09_edge','cg09_escape','cg10_snap','cg10_pull','cg10_target','cg13_slope',
   'cg13_rubble','cg13_apprentice','cg13_catch','cg13_message','cg13_lens','cg14_pipes',
   'cg14_valve','cg14_song','cg14_memory','cg14_tags','cg14_rage','cg14_swallow',
-  'cg14_change','cg14_roar','cg15_foxes','cg15_pulse','cg15_eye','cg15_dark',
+  'cg14_change','cg14_roar','cg15_foxes','cg15_pulse','cg15_eye','cg15_dark','cg15_fusion',
   'cg16_fall','cg16_radio','cg17_remember','cg17_current','cg17_share','mirror_bowls',
   'mirror_station','mirror_inverted','mirror_sea','mirror_train','mirror_pit','mirror_noodles',
   'mirror_gold','mirror_snow','mirror_knock','mirror_tether','mirror_sparks','mirror_bond',

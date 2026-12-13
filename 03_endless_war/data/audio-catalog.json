@@ -3145,6 +3145,10 @@
   "story.city.shadowway.0": {
    "impact": "gold"
   },
+  "story.city.origin.7": {
+   "sound": "story_roar",
+   "impact": "gold"
+  },
   "story.city.porcupine.0": {
    "impact": "gold"
   },

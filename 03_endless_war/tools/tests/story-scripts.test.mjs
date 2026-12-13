@@ -166,3 +166,17 @@ test('神殿先共鳴再播相柳，戰後通訊與護核各有劇照', async ()
   assert.ok(after.some(l=>l.img==='cg08_order' && l.speaker==='yanlie'));
   assert.ok(after.some(l=>l.img==='cg08_core' && l.speaker==='yueli'));
 });
+
+test('影廊的沈霆仍是獸核，白崇按下核心後才進入燭龍合一劇照', () => {
+  const city = JSON.parse(fs.readFileSync(new URL('data/story/city-review.zh-Hant.json', root)));
+  const {storyCues} = JSON.parse(fs.readFileSync(new URL('data/audio-catalog.json', root)));
+  const chase = city.shadowway[1].find(line=>line[0]==='narration' && line[3]==='cg15_dark');
+  assert.match(chase[1], /月璃懷裡的紫晶/);
+  const lines = city.origin[1];
+  const fusion = lines.findIndex(line=>line[3]==='cg15_fusion');
+  assert.match(lines[fusion-1][1], /按上核心/);
+  assert.equal(lines[fusion][0],'narration');
+  assert.equal(storyCues['story.city.origin.'+fusion].sound,'story_roar');
+  assert.equal(lines[fusion+1][0],'yueli');
+  assert.ok(lines.slice(fusion).every(line=>line[3] && line[3]!=='cg15'));
+});

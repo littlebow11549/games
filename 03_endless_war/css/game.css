@@ -1259,3 +1259,9 @@ body:has(#kj) #cutin.on { z-index:9010; }
   41%{transform:scale(1.16);opacity:.95}
   100%{transform:scale(1.6);opacity:0}
 }
+
+/* Portrait story tiles fade into the dialogue area below the action. */
+#story.dialog-review .st-img:is([src*="/cg15_dark."],[src*="/cg15_fusion."]) {
+  height:75%; object-fit:cover; object-position:70% 34%;
+  mask-image:linear-gradient(black 75%,transparent 100%);
+}

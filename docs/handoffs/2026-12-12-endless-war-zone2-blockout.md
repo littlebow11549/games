@@ -698,3 +698,11 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - 03_endless_war/js/kaiju/view.js 和 css/arena.css 將巨靈戰的支援人物移出斜框，白芷、沈霆、海瀾、月璃、石破各自調整人物尺寸、角度與巨靈的取景。左下姓名與效果沿用三語字典。保留原有速度線、暫停、減少動態與支援時長，讀圖失敗時可借用隊列頭像並於下一輪重試。
 - 沿用 assets/runtime/portraits/ 透明 WebP 及 ui/ult-gallery/ 的 spirit_*.webp，沈霆、海瀾優先用 angry 表情。無新增或覆蓋原圖，未調整戰鬥數值。js/version.js 升到 20261213j0。
 - 完整資產測試目錄 312 項全過。Chromium 橫式 844×390、768×576 及英文 915×390 驗過五人，日文模擬白芷兩張圖失敗再重試也通過。無頭 WebKit 停用 JIT 及合成的測試曾中止，改用預設設定獨立重跑，五人、暫停、減少動態與退場通過。未在實體手機驗收。隨此提交發佈，Pages 待核對。評測入口 ?quickpass=1&show=arena&chapter=5-2。
+
+## 20261213j1
+
+- 03_endless_war/data/combat/kaiju.json、js/kaiju/{index,rules,stage}.js、css/arena.css、i18n 三語調整搶珠。普通難度六關每輪突進率依序為 35%、43%、51%、59%、67%、75%，每輪至多一段 1.9 至 2.4 秒，最低反應時間 230 ms。紅色拉鋸條提示加速。依版面實際出現時間爭珠，取消結算時的分數浮動。連續三次實際玩家攻擊後預告反攻，下一擊必為敵招。平手與蓄勢均不算攻擊，反彈及格擋照常。逆神仍在第五輪結束，真身戰非反攻回合保留三珠覺醒。
+- 用既有音樂進度控制前四場和鏡身戰開局的傷害上限。前四場以半曲為準，鏡身為 40 秒。正常擊殺、略過、音樂封鎖或靜音時的戰鬥時鐘均保留。未換曲。
+- data/story/city-review.zh-Hant.json、data/audio-catalog.json、js/ui/story.js、css/game.css 更正 5-1 影廊中尚未復原的沈霆及尚未抵達的石破，進研究室後換檔案室圖。第 50 幕白崇和燭龍合一，獸吼與金光震動跟新圖同幕，接月璃和白芷的反應。恢復人形和支援名單維持在 5-2 原先的時間點。
+- 原圖 assets/source/pic/cinematics/endless_war_cg15_{dark_core,fusion}.png，941×1672。assets/runtime/cg/cg15_{dark,fusion}.webp 取上方 941×1344 原生區域並淡入字幕，逐像素差異均為 0。檔案規格與 SHA256 見 assets/records/story-j1.json。舊圖與舊稿歸檔 assets/_alternate/cinematics/j1/ 及同層級索引。
+- tools/tests/{kaiju,story-scripts}.test.mjs 補上回歸測試。完整資產目錄 316 項通過。另跑六關、四種點擊間隔各 300 場的搶珠模擬，未見四連攻。Chromium 390×844 逐格跑 5-1 共 53 幕，確認第 14、50 幕與字幕，844×390 測了加速、觸控及強制反攻出招。非實體手機，分關體感與配樂聽感仍待實玩。j0 已驗證上線，js/version.js 本次改為 20261213j1，隨提交發佈，Pages 待核對。

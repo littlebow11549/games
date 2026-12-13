@@ -200,7 +200,7 @@ export class KaijuBattle {
     const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
     const m = this.m;
     m.divine = this.form === 'true';
-    if (this.form !== 'mirror' && !this.k.rewindRounds && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
+    if (!this.k.rewindRounds && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
     this.refresh();
     v.supBtn.disabled = true;
     v.say(t('dev.kaiju.ready'));
@@ -273,12 +273,12 @@ export class KaijuBattle {
     if (track?.want === this.k.bgm && this.audio?.canSound && !this.audio.muted && this.audio.settings?.bgmVolume !== 0 && !track.deck.blocked) {
       if (track.id !== this.k.bgm) return; // Lead-in is not part of the song.
       if (media?.duration > 0 && Number.isFinite(media.duration)) {
-        f.halfHeard = media.currentTime >= media.duration / 2;
+        f.halfHeard = media.currentTime >= (f.buildUpSec ?? media.duration / 2);
         return;
       }
     }
     // Muted, unavailable or blocked music must not prolong battle indefinitely.
-    f.halfHeard = this.clock >= (f.halfSec + 5.5) * 1000;
+    f.halfHeard = this.clock >= ((f.buildUpSec ?? f.halfSec) + 5.5) * 1000;
   }
 
   async round() {
@@ -447,7 +447,7 @@ export class KaijuBattle {
   // ---------- 對拼 ----------
   async clashPhase(clash) {
     const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
-    const cHits = cpuClash(m), ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
+    const ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
     // 避開「支援」鈕（含邊距）；頂部 HUD 帶與底部提示列在 .field 之外，天然避開。重疊以圓心距／半徑和衡量，盡量 ≥ MIN_SEP
@@ -458,7 +458,6 @@ export class KaijuBattle {
     const GAP = 6, dur = clash.durationMs;
     // 同時存活的點擊區彼此不重疊（留 GAP）；放不下就把出現時間往後延（壽命不變、總數不減），延到對拼結束前仍放不下才退而求其次
     clash.targets.map((x) => ({ ...x })).sort((x, y) => x.spawnMs - y.spawnMs).forEach((tg) => {
-      const {spawnMs:originalStart,endMs:originalEnd} = tg;
       const d = Math.min(tg.px * k * tg.scale, fr.height * 0.6), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
       for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + 500 && !ok; delay += 50) {
@@ -474,23 +473,26 @@ export class KaijuBattle {
       placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9999, bd);
       el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x - r}px`; el.style.top = `${best.y - r}px`;
       if (tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
-      v.targets.appendChild(el); const job = cHits.find(h => h.i === tg.i);
-      // Keep the CPU's reaction ratio even if layout moves the orb's visible window.
-      const rate = job ? (job.atMs-originalStart)/Math.max(1,originalEnd-originalStart) : 0;
-      const cpuAt = job?.judge === 'hit' ? tg.spawnMs + (tg.endMs-tg.spawnMs)*Math.max(.56,rate) : Infinity;
-      const en = { tg, el, hit: false, cpu: false, cpuAt, done: false, shown: false };
+      v.targets.appendChild(el);
+      const en = { tg, el, hit: false, cpu: false, cpuAt: Infinity, done: false, shown: false };
       el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button === 0) this.hitTarget(en); });
       ents.push(en);
     });
+    const jobs = cpuClash(m, ents.map(en => en.tg));
+    const byId = new Map(ents.map(en => [en.tg.i, en]));
+    for (const job of jobs) if (job.judge === 'hit') byId.get(job.i).cpuAt = job.atMs;
     v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('dev.kaiju.clashcard'); v.cd.textContent = t('dev.kaiju.lastsec');
-    this.cue('clash','F / J');
-    if (this.evaluating) v.rushTxt.textContent = t('duel.strike');
+    this.cue(clash.comeback ? 'counterClash' : 'clash','F / J');
+    if (clash.comeback) v.rd.textContent = v.rushTxt.textContent = t('duel.bossComeback');
+    else if (this.evaluating) v.rushTxt.textContent = t('duel.strike');
     v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0;
     const tick = (c) => {
       const e = c - start;
+      const surge = clash.surge;
+      v.el.classList.toggle('cpu-surge', !!surge && e >= surge.start && e < surge.end);
       for (const en of ents) {
         const { tg } = en; if (en.done) continue;
         if (!en.shown && e >= tg.spawnMs) { en.shown = true; en.el.classList.add('on'); }
@@ -506,7 +508,7 @@ export class KaijuBattle {
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
-    v.el.classList.remove('clashing', 'last'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
+    v.el.classList.remove('clashing', 'last', 'cpu-surge'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     const claimed = ents.filter(x => !x.tg.fake).map(x => ({ i:x.tg.i, atMs:x.cpu ? Math.round(x.cpuAt) : x.tg.spawnMs, judge:x.cpu ? 'hit' : 'miss' }));
     return resolveClash(m, pHits, { cHits:claimed, fakeHits });
@@ -548,7 +550,7 @@ export class KaijuBattle {
     const pieces = shatterOrb(this.v, en.el, { still, kick, buzz });
     en.el.remove();
     this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
-    if (this.m.divine && this.m.p.winStreak < (this.m.sh.bossComebackAfter ?? Infinity)) {
+    if (this.m.divine && !this.m.clash.comeback) {
       const count = this.cur.ents.filter(x=>x.hit).length;
       this.v.rd.textContent = count >= 3 ? t('mirror.burst') : t('mirror.spark',{n:count});
       if (count === 3) this.v.el.classList.add('divine-on');
