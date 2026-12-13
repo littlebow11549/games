@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[遊戲開發技能新增四項，含特效、尋路、骨骼動畫與體素地形](handoffs/2026-12-02-game-dev-skills.md#game-tools-4)。
+
 《無盡之戰》[繁中、英文、日文與巨靈戰後流程 a2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a2)。
 
 《無盡之戰》[鎖定箭頭與巨靈戰暫停 a1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a1)。
