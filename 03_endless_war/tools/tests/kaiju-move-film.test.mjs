@@ -145,3 +145,18 @@ test('救援船無進度時自動結束、清除聲音並還原戰場',async()=>
  assert.equal(v.style.opacity,'0');
  assert.equal(await done,false);assert.equal(root.children.length,0);assert.ok(closed);
 });
+
+test('只有普通畢方使用蓄勢影片，未出首幀就報錯時交回大招圖', async () => {
+ const v=prepareMoveFilm('wait','bifang'), root=new Element('main');
+ assert.match(v.src,/bifang-wait\.mp4\?v=test$/);
+ assert.equal(v.dataset.sound,'sfx_duel_bifang_wait');
+ assert.notEqual(v.style.transform,'scaleX(-1)');
+ for(const actor of ['weiyan','divine','zhuyan','xiangliu','kui','paoxiao','zhulong','sijing','dijiang']){
+  assert.equal(prepareMoveFilm('wait',actor),null,actor);
+ }
+ const done=playMoveFilm(v,root,{guardFrames:true,label:'跳過',muted:true});
+ assert.equal(v.style.opacity,'0');
+ v.dispatchEvent(new Event('error'));
+ assert.equal(await done,false);
+ assert.equal(root.children.length,0);
+});

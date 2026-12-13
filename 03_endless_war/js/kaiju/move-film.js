@@ -3,7 +3,7 @@ import { markMove } from './move-art.js';
 // Films belong to a form and move, not a particular opponent.
 const FILMS = {
   xiangliu: { big: ['xiangliu-big', 'xiangliu-big'], small: ['xiangliu-small', 'xiangliu-small'] },
-  bifang: { big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] },
+  bifang: { wait: ['bifang-wait', 'bifang-wait'], big: ["k01", "bifang-big"], small: ["k06", "bifang-small"] },
   zhuyan: { big: ["k02", "zhuyan-big"], small: ["k07", "zhuyan-small"] },
 };
 export function prepareMoveFilm(kind = "big", actor = "bifang") {
@@ -63,10 +63,12 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
     const abort = () => finish(true);
     const filmWait = video.dataset.moveId?.startsWith('xiangliu-');
     let lastTime = -1;
+    // A stalled first frame must fall back to the illustration, even after 'playing'.
+    const presented = () => !intro && started && (!guardFrames || video.style.opacity === '1');
     const watchdog = () => {
       clearTimeout(timer);
       const timeout = guardFrames ? (started ? 1600 : 4500) : (started || intro || filmWait ? 8000 : 1800);
-      timer = setTimeout(() => finish(intro ? false : started), timeout);
+      timer = setTimeout(() => finish(presented()), timeout);
     };
     const allowedNow = () => (!requireLandscape || innerWidth >= innerHeight) && !document.hidden && !gate?.classList.contains('on');
     const sync = () => {
@@ -117,7 +119,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
         watchdog();
       }],
       ['ended', () => finish(true)],
-      ['error', () => finish(!intro && started)],
+      ['error', () => finish(presented())],
     ];
     for (const [name,fn] of events) video.addEventListener(name, fn);
     const observer = (gate || pauseGate) && new MutationObserver(sync);

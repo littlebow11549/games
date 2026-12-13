@@ -50,7 +50,7 @@ export function prepareMoveArt(actor) {
 }
 
 export function markMove(layer, actor, kind) {
-  const name = t('duel.move.' + actor + '.' + kind);
+  const name = kind === 'wait' ? t('dev.kaiju.wait') : t('duel.move.' + actor + '.' + kind);
   layer.dataset.moveActor = actor;
   layer.dataset.power = kind;
   layer.setAttribute('aria-label',name);
@@ -58,7 +58,14 @@ export function markMove(layer, actor, kind) {
     layer.style.setProperty(key,colors[actor][i]);
   }
   layer.dataset.side = ['weiyan','bifang','divine'].includes(actor) ? 'ally' : 'foe';
-  const mark = document.createElement('div'), img = titleImage(actor,kind);
+  const mark = document.createElement('div');
+  if (kind === 'wait') {
+    mark.className = 'ult-mark charge-mark';
+    mark.textContent = mark.dataset.label = name;
+    layer.append(mark);
+    return;
+  }
+  const img = titleImage(actor,kind);
   mark.className = 'ult-mark painted';
   // Keep the move readable on a cold cache or a failed image request.
   mark.textContent = name;
@@ -72,7 +79,8 @@ export function markMove(layer, actor, kind) {
 export async function playMoveArt(battle, action, actor) {
   const { v, moveArt } = battle;
   const img = await Promise.race([moveArt[action.who],battle.wait(3500)]);
-  if (!battle.alive) return;
+  // Keep the live arena visible if neither the movie nor the big-move art loaded.
+  if (!battle.alive || (!img && action.kind === 'wait')) return;
   const big = action.kind === 'big';
   const layer = document.createElement('div'), frame = document.createElement('div');
   layer.className = 'duel-splash';
@@ -87,7 +95,7 @@ export async function playMoveArt(battle, action, actor) {
   v.el.append(layer);
   battle.audio?.play('sfx_pres_cutin_in',{ vol:big ? 1 : .72, pitch:big ? 0 : 3 });
   try {
-    await battle.waitInput(big ? 1550 : 880, finish => {
+    await battle.waitInput(big ? 1550 : action.kind === 'wait' ? 1200 : 880, finish => {
       battle.dismissMove = skip.onclick = () => finish(true);
       return {};
     });

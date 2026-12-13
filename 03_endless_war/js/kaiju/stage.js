@@ -46,7 +46,7 @@ export class KaijuBattle {
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.k.slug !== 'dijiang' && !this.form) {
-      this.moveFilms = { p: { big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
+      this.moveFilms = { p: { wait: prepareMoveFilm('wait'), big: prepareMoveFilm('big'), small: prepareMoveFilm('small') } };
       if (['xiangliu', 'zhuyan'].includes(this.k.slug)) {
         this.moveFilms.c = { big: prepareMoveFilm('big', this.k.slug), small: prepareMoveFilm('small', this.k.slug) };
       }
@@ -519,6 +519,29 @@ export class KaijuBattle {
   }
 
   // ---------- 出招與防禦 ----------
+  async presentMove(a, caster) {
+    let played = false;
+    const film = this.moveFilms?.[a.who]?.[a.kind];
+    if (film && !this.m.divine) {
+      this.ui = 'move-film';
+      this.moveFilmAbort = new AbortController();
+      try {
+        played = await playMoveFilm(film, this.v.el, {
+          actor: caster, kind: a.kind, guardFrames: a.kind === 'wait', signal: this.moveFilmAbort.signal, label: t('story.skip'), pauseGate: this.v.el,
+          muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
+          bindSound: this.audio?.bindFilmSound?.bind(this.audio),
+        });
+      } finally {
+        this.moveFilmAbort = null;
+        this.ui = 'attack';
+        this.last = performance.now();
+      }
+    }
+    if (!this.alive) return;
+    if (!played) await playMoveArt(this,a,caster);
+    return played;
+  }
+
   async attackPhase() {
     const { v, m } = this; let kind;
     this.syncFinaleMusic();
@@ -538,17 +561,19 @@ export class KaijuBattle {
     this.cue('');
     const a = chooseAction(m, kind);
     this.refresh(); this.ui = 'attack';
+    const caster = moveActor(this.k.slug,this.form,a.who);
     if (a.kind === 'wait') {
+      await this.presentMove(a, caster);
+      if (!this.alive) return;
       const actor = a.who === 'p' ? v.fp : v.fc;
       actor.classList.add('charging');
       v.say(t(a.who === 'p' ? 'dev.kaiju.wait' : this.form==='mirror' ? 'mirror.tell_wait' : 'dev.kaiju.tell_wait'), m[a.who].energy + ' / ' + m.sh.energy.max);
       resolveAttack(m, 'none');
-      await this.wait(800);
+      await this.wait(520);
       actor.classList.remove('charging');
       v.say('');
       return;
     }
-    const caster = moveActor(this.k.slug,this.form,a.who);
     let outcome;
     if (a.who === 'c') {
       v.tell.textContent = t('duel.move.' + caster + '.' + a.kind) + '・' + t(a.kind === 'big' ? 'dev.kaiju.big' : 'dev.kaiju.small');
@@ -559,25 +584,7 @@ export class KaijuBattle {
     this.syncFinaleMusic();
     const signature = this.k.slug === 'zhuyan' && SIGNATURE_MOVES[a.who]?.[a.kind];
     const [att, def] = a.who === 'p' ? [v.fp, v.fc] : [v.fc, v.fp];
-    let played = false;
-    const film = this.moveFilms?.[a.who]?.[a.kind];
-    if (film && !m.divine) {
-      this.ui = 'move-film';
-      this.moveFilmAbort = new AbortController();
-      try {
-        played = await playMoveFilm(film, v.el, {
-          actor: caster, kind: a.kind, signal: this.moveFilmAbort.signal, label: t('story.skip'), pauseGate: v.el,
-          muted: !!this.audio?.muted, volume: this.audio?.settings?.sfxVolume ?? 0.9,
-          bindSound: this.audio?.bindFilmSound?.bind(this.audio),
-        });
-      } finally {
-        this.moveFilmAbort = null;
-        this.ui = 'attack';
-        this.last = performance.now();
-      }
-    }
-    if (!this.alive) return;
-    if (!played) await playMoveArt(this,a,caster);
+    const played = await this.presentMove(a, caster);
     if (!this.alive) return;
     const actor = a.who === 'p' ? this.bifangModel : this.model;
     if (signature) {

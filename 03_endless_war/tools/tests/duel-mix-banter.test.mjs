@@ -29,7 +29,7 @@ test('orb hit shares the normal maze contact sounds and film sounds have dedicat
  const hit=catalog.mazeSfx.find(e=>e.id==='sfx_brave_hit');
  assert.equal(hit.runtimeVariants.length,3);
  for(const file of hit.runtimeVariants) assert(readFileSync(new URL('../../'+file,import.meta.url)).length>1000);
- for(const key of ['sfx_duel_first_encounter','sfx_duel_bifang_big','sfx_duel_bifang_small','sfx_duel_zhuyan_big','sfx_duel_zhuyan_small']){
+ for(const key of ['sfx_duel_first_encounter','sfx_duel_bifang_big','sfx_duel_bifang_small','sfx_duel_bifang_wait','sfx_duel_zhuyan_big','sfx_duel_zhuyan_small']){
   const e=catalog.duelSfx.find(x=>x.id===key);
   assert(e?.duelOnly);assert(readFileSync(new URL('../../'+e.runtime,import.meta.url)).length>1000);
  }

@@ -188,7 +188,7 @@ test('原始碼裡 play(...) 用到的音效 ID 都在 catalog；catalog 的 ref
   try {
     globalThis.document = { createElement: () => ({ dataset: {}, style: {} }) };
     globalThis.EW = { VERSION: 'test' };
-    for (const actor of ['bifang', 'zhuyan', 'xiangliu']) for (const kind of ['small', 'big']) {
+    for (const actor of ['bifang', 'zhuyan', 'xiangliu']) for (const kind of actor === 'bifang' ? ['small','big','wait'] : ['small','big']) {
       const id = prepareMoveFilm(kind, actor).dataset.sound;
       assert.ok(ids.has(id), id);
       used.add(id);

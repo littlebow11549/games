@@ -176,7 +176,6 @@ const CSS = `
 #kj .arrow.on{display:flex}#kj .arrow.gold{border-color:#ffd23c;color:#ffd23c;text-shadow:0 0 14px #fc0}
 #kj .tell{position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:6px 18px;border:4px solid #7ad;border-radius:10px;font-size:20px;font-weight:800;background:#0008;display:none}
 #kj .tell.big{border-color:#e55}#kj .tell.on{display:block}
-#kj [data-move-film] .ew-film-skip{right:calc(env(safe-area-inset-right,0px) + 66px)}
 #kj .k-clash-bolts{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 #kj.clashing .k-clash-bolts{opacity:1}
 #kj .k-clash-bolts path{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -208,7 +207,6 @@ const CSS = `
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
 .kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden]{display:none}
 #kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 64px)}
-.kj-pause-toggle{position:absolute;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;width:44px;height:44px;pointer-events:auto}
 .kj-pause-panel{position:absolute;inset:0;display:grid;place-items:center;background:#030a14da;pointer-events:auto;touch-action:manipulation}
 .kj-pause-panel>div{width:min(260px,80vw);padding:22px 20px;display:grid;gap:14px;background:#0e1a2a;border:1px solid #efc56f;text-align:center}
 .kj-pause-panel h2{margin:0;font-size:clamp(21px,6vmin,32px)}
@@ -257,7 +255,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   }
   root.appendChild(el);
   const pauseUI = document.createElement('div'); pauseUI.className = 'kj-pause-ui';
-  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle ew-secondary ew-tool" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button></div></section>`;
+  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden><div><h2 id="kj-pause-title"></h2><button type="button"></button></div></section>`;
   root.appendChild(pauseUI);
   const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
   const resumeBtn = pausePanel.querySelector('button');

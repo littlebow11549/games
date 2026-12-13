@@ -116,10 +116,9 @@
   45% { opacity:1; }
   to { opacity:0; transform:scale(.14); }
 }
-/* Keep the skip target clear of the enemy health bar during the handoff. */
-#kj [data-move-film].ew-encounter-film .ew-film-skip { right:calc(env(safe-area-inset-right,0px) + 10px); }
-#kj [data-move-film][data-buffering]:not(.ew-encounter-film) .ew-film-skip {
-  right:calc(env(safe-area-inset-right,0px) + 10px); top:calc(env(safe-area-inset-top,0px) + 58px);
+/* Leave space for both controls without moving skip when the first frame arrives. */
+#kj:has([data-move-film][data-buffering]) .hud {
+  padding-right:calc(env(safe-area-inset-right,0px) + 104px);
 }
 
 /* The frame spans the landscape safe area. Only the illustration is cropped. */
@@ -154,6 +153,17 @@
 #kj [data-move-actor][data-power=small] .ult-mark { width:min(44vw,86vh); bottom:12%; }
 #kj [data-move-actor]:not(.duel-splash) .ult-mark { bottom:7%; }
 #kj [data-move-actor][data-buffering] .ult-mark { display:none; }
+#kj [data-move-actor] .charge-mark {
+  width:auto; font-size:min(9vw,17vh); letter-spacing:.04em;
+  transform:rotate(-5deg) skewX(-13deg); color:#110b20;
+  -webkit-text-stroke:.105em #100c20; text-shadow:.025em .08em .02em #070616;
+}
+#kj .charge-mark::after {
+  content:attr(data-label); position:absolute; inset:0;
+  background:linear-gradient(178deg,var(--white-hot) 7%,var(--hero) 22%,var(--shade) 43%,var(--hero) 49%,var(--glint) 66%,var(--white-hot) 84%);
+  background-clip:text; -webkit-background-clip:text; color:transparent;
+  -webkit-text-stroke:.013em var(--white-hot); text-shadow:none;
+}
 #kj .duel-splash::after {
   content:""; position:absolute; inset:-10%; pointer-events:none; z-index:2; mix-blend-mode:screen;
   background:repeating-conic-gradient(from 17deg, transparent 0 1.7deg, var(--white-hot) 1.8deg 1.95deg,
