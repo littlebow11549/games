@@ -304,6 +304,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #menu { background: var(--ink); isolation: isolate; touch-action: pan-y; }
 #menu .ka-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 #menu .ka { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+/* 窄屏保留門邊兩罐飲料和衛焰，避免故事線索被裁去。 */
+#story .st-img[src*="/cg09_drinks."] { object-position: 78% center; }
 /* 沈霆在 CG16 才歸隊。選關與喚回前的過場取上半幅燭龍特寫。 */
 #menu .ka[data-stage="5-2"], #story.dialog-review .st-img[src*="/keyart_5-2."] {
   height: 192%; object-position: 48% top; transform-origin: center top;

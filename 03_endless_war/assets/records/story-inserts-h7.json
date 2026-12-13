@@ -1,0 +1,64 @@
+[
+  {
+    "name": "cg09_drinks",
+    "refs": [
+      "cg09",
+      "portrait_weiyan_neutral"
+    ],
+    "prompt": "Draw one new full-bleed high quality 9:16 portrait anime JRPG cinematic event illustration for the supplied original game. Use these art references to keep identical character designs and painterly animation style but change the composition and action as follows. Continue the same rainy scene one minute later, a new intimate cutaway focusing exclusively on WEIYAN, the dark-haired boy with orange headphones from the second reference who was in the far background of the first. No other figures in frame. The viewpoint is INSIDE the narrow metal corridor, looking at the open rainy blue-violet balcony. A beautiful close waist-up view of him leaning his back against the doorframe, face in three-quarter profile looking down toward the right, one eye glistening but he holds back a sad little smile. Exactly three small identical hot drink cans. Two cans standing neatly side by side on the wet wide low ledge next to the open door at right, well above subtitle area, the remaining third can held to his chest with one black orange gloved hand, other hand unseen. Strong light and shadow. Steam and droplets, tiny amber indicator lamps, defocused floating islands and lightning beyond the railing. Central triangular composition including face and all three cans. Lonely and tender. Exquisite fine linework, detailed expressive anime faces, correct anatomy. Keep main action and faces within central 74% width and upper 75% height, lower 25% should be naturally darker for game subtitles. No actual text, no lettering, no UI, no logos, no speech bubbles or frames.",
+    "generator": "OpenAI ImageGen",
+    "version": "20261213h7",
+    "original": "exec-a5158f0e-043b-4ec9-9103-04aff1beb7e0.png",
+    "status": "in game, pending art review",
+    "dimensions": "941x1672",
+    "source": "assets/source/pic/cinematics/endless_war_cg09_drinks.png",
+    "sourceSHA256": "5cf0e3ec32f387dbb1fe57c5080227f72d3ddad8facab0a41f5c321c1329cad9",
+    "runtime": "assets/runtime/cg/cg09_drinks.webp",
+    "runtimeSHA256": "c8d7007acd5f6f4b618f8e87390a7ef26c5cb763da85bd8ca515f2698e64fbb9",
+    "usage": "data/story/city-review.zh-Hant.json",
+    "locale": "all",
+    "format": "full portrait, no crop"
+  },
+  {
+    "name": "cg13_bridge",
+    "refs": [
+      "cg13",
+      "portrait_weiyan_neutral",
+      "portrait_baizhi_neutral"
+    ],
+    "prompt": "Draw one new full-bleed high quality 9:16 portrait anime JRPG cinematic event illustration for the supplied original game. Use these art references to keep identical character designs and painterly animation style but change the composition and action as follows. New action shot same mining canyon, only three figures. A broken industrial bridge at sunset, soaring steel structures and miners' lamps, dust and sparks drifting in shafts of light. At center Weiyan, dark hair and orange headphones, sunk down on one knee on the stable metal platform, has just caught one small rescued child wearing a yellow miner helmet with both his arms. Natural hug, child's face buried against his shoulder. He is relieved and exhausted looking up over the child's shoulder at his friend. To the side just behind them Baizhi, the teal fox-eared girl with tiny fox mask in hair, white and jade technical costume, resolute tender expression. Her flowing, turquoise bioluminescent fox fire forms stepping stones across the dangerous gap behind the boy, leading to the broken bridge on far side. Medium close, breathtaking height, amber vs cyan contrast. Strong clear silhouettes. No other people, no armored man. A heartfelt scene of friends working together. Exquisite fine linework, detailed expressive anime faces, correct anatomy. Keep main action and faces within central 74% width and upper 75% height, lower 25% should be naturally darker for game subtitles. No actual text, no lettering, no UI, no logos, no speech bubbles or frames.",
+    "generator": "OpenAI ImageGen",
+    "version": "20261213h7",
+    "original": "exec-103885b0-9b89-4833-9772-e8b93daa3c98.png",
+    "status": "in game, pending art review",
+    "dimensions": "941x1672",
+    "source": "assets/source/pic/cinematics/endless_war_cg13_bridge.png",
+    "sourceSHA256": "6c83a4592fcf6de7578c06710e0de89ee31fc03d053c245c345b8c0189975097",
+    "runtime": "assets/runtime/cg/cg13_bridge.webp",
+    "runtimeSHA256": "a9da12c49e6e0a22ea9f3eab65e82f3eeee28ff52d7d97a3c0da424e44427236",
+    "usage": "data/story/city-review.zh-Hant.json",
+    "locale": "all",
+    "format": "full portrait, no crop"
+  },
+  {
+    "name": "cg15_threshold",
+    "refs": [
+      "cg15",
+      "keyart_5-1",
+      "portrait_baizhi_neutral"
+    ],
+    "prompt": "Draw one new full-bleed high quality 9:16 portrait anime JRPG cinematic event illustration for the supplied original game. Use these art references to keep identical character designs and painterly animation style but change the composition and action as follows. New scene just BEFORE the father and daughter encounter. Baizhi, the teal fox-eared girl from the references, ALONE at the enormous white jade and gold double doors to the Kunlun laboratory on a floating mountain at twilight. Intentional solitary shot, no man, no monster, no one else. Vertical, dramatic close medium shot of her waist up in 3/4 side profile facing right, seen slightly from behind, both fox ears, the tiny white decorative fox mask above her visible ear, very long silky wavy teal hair blown to the left. She has paused to steady herself, face lit, luminous teal eyes, a restrained tear and resolute lips. A narrow dazzling shaft of warm gold light leaks from the tall doors opened just a crack. A single wisp of jade foxfire floating at her shoulder. Gilded geometric celestial rings etched into the white panel, fragments of the vast orbital structure and clouds beyond. Luminous teal and deep blue shadows, amber bounce light. The quiet before the confrontation. Exquisite fine linework, detailed expressive anime faces, correct anatomy. Keep main action and faces within central 74% width and upper 75% height, lower 25% should be naturally darker for game subtitles. No actual text, no lettering, no UI, no logos, no speech bubbles or frames.",
+    "generator": "OpenAI ImageGen",
+    "version": "20261213h7",
+    "original": "exec-ab82e7db-c1df-430c-9822-8c039ebbafe3.png",
+    "status": "in game, pending art review",
+    "dimensions": "941x1672",
+    "source": "assets/source/pic/cinematics/endless_war_cg15_threshold.png",
+    "sourceSHA256": "afd0ba81ec529f92d23afa25bba415c0e71c69c86b0750a873d74a27d0c9e30b",
+    "runtime": "assets/runtime/cg/cg15_threshold.webp",
+    "runtimeSHA256": "326d860df9055a60b4de25e42689f20fe4be10a0afdf7898011c59028bc2a281",
+    "usage": "data/story/city-review.zh-Hant.json",
+    "locale": "all",
+    "format": "full portrait, no crop"
+  }
+]

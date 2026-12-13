@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[全篇劇情與三章插圖 h7](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h7)。
+
 《無盡之戰》[相柳戰後三章主線、巨靈戰與片尾 h6](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h6)。
 
 《無盡之戰》[鏡淵真身、天光授力與巨靈招式字稿 h5](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h5)。

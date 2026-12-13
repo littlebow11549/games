@@ -1,5 +1,5 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
-// 開機載入 1–19 幕，擴充對話和鏡淵分別於劇情入口載入。
+// 開機載入 1–19 幕及擴充對話，鏡淵在隱藏章入口載入。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
@@ -29,10 +29,12 @@ export const STORY_CHAPTER_REVIEW = {
   '5-1': STORY_BEATS['5-1'].stage_mid, '5-2': Object.values(STORY_BEATS['5-2']).flat(),
   'ending': ['cg18', 'cg19'],
 };
-// Director review only. Line-specific inserts are loaded with the review script.
+// 正式關卡和劇情連播共用相同的場景編排。
+export const OPENING_SCENES = { '1-1':['cg01','fallout','cg02','rollCall'], '2-1':['landfall','cg07'] };
+export const PORT_BEATS = { market:['beacon'], lighthouse:['lifeline'] };
 export const CITY_BEATS = {
   valve1:['pipe'], valve2:['reply'], card:['badge'], boss_intro:['cg03','knock'],
-  boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home'],
+  boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home','fare'],
 };
 export const CITY_BEFORE = ['valve1','valve2','card','boss_intro','boss_mid','boss_awaken'];
 const seaBeats = { boss_intro:['net'], after_duel:['cg08','harbour'] };
@@ -60,7 +62,8 @@ export function playBeat(g, timings, after = () => {}) {
   const films = [];
   for (const tm of [].concat(timings)) {
     const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
-      ? ((g.flags?.director || g.flags?.seaStory) ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      ? (g.flags?.director ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      : g.flags?.director && id === '2-1' ? PORT_BEATS[tm]
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     const shot = typeof document !== 'undefined' && g.stage.tides && (id === '2-1'
       ? {market:'beacon',lighthouse:'rescue'} : {boss_intro:'net',boss_awaken:'rise',after_duel:'coat'})[tm];
@@ -98,6 +101,11 @@ export async function loadExtraChapter(fetchJson) {
   const payload = await fetchJson('data/story/review.zh-Hant.json');
   scripts.cgs.push(...payload.cgs);
   addDict(payload.text);
+  if (payload.restoration) {
+    inserts.set('restoration', payload.restoration);
+    for (const line of payload.restoration) reviewImages.add(line.img);
+    WAIST_UP_CGS.add('restoration');
+  }
   for (const scene of payload.cgs) {
     const id = 'cg' + scene.cg;
     reviewImages.add(id);

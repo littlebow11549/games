@@ -358,6 +358,7 @@ export class Stage {
     this.tides?.hide(); this.tides?.stopHazards();
     this.g.hud.bossBar(null);
     if (this.id === '1-2') this.beat(this.g.flags?.director ? CITY_BEFORE : ['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
+    else if (this.tides && this.id === '2-1') this.beat(['market','lighthouse'], () => this.resolveClear(true));
     else if (this.tides && this.id === '2-2') this.beat(['boss_intro','boss_awaken'], () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;

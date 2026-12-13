@@ -11,6 +11,14 @@
    "lines": [
     {
      "speaker": "narration",
+     "key": "story.cg20.glass"
+    },
+    {
+     "speaker": "baizhi",
+     "key": "story.cg20.steam"
+    },
+    {
+     "speaker": "narration",
      "key": "story.cg20.l1"
     },
     {
@@ -36,6 +44,14 @@
      "speaker": "weiyan",
      "key": "story.cg20.ext3",
      "portrait": "portrait_weiyan_angry"
+    },
+    {
+     "speaker": "hailan",
+     "key": "story.cg20.rope"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg20.door"
     }
    ]
   },
@@ -47,6 +63,18 @@
    "stage": "hidden",
    "timing": "hidden_boss_intro",
    "lines": [
+    {
+     "speaker": "narration",
+     "key": "story.cg21.cards"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg21.pages"
+    },
+    {
+     "speaker": "narration",
+     "key": "story.cg21.voice"
+    },
     {
      "speaker": "sijing",
      "key": "story.cg21.l1"
@@ -301,6 +329,14 @@
    "timing": "hidden_ending",
    "lines": [
     {
+     "speaker": "hailan",
+     "key": "story.cg24.count"
+    },
+    {
+     "speaker": "shipo",
+     "key": "story.cg24.home"
+    },
+    {
      "speaker": "narration",
      "key": "story.cg24.l1"
     },
@@ -313,6 +349,10 @@
      "speaker": "weiyan",
      "key": "story.cg24.l3",
      "portrait": "portrait_weiyan_smile"
+    },
+    {
+     "speaker": "yueli",
+     "key": "story.cg24.first"
     },
     {
      "speaker": "narration",
@@ -446,6 +486,60 @@
   "story.cg22.hold": "第三下了。你的心跳還在。",
   "story.cg22.gift": "衛焰，我們把這一瞬借給你。鐘聲一落，我們就得收回神力。",
   "story.cg22.vow": "一瞬就夠了。白芷，沈霆，這回你們抓緊我。",
-  "story.cg22.lift": "他把顫抖的右拳舉過頭頂。五道神光穿過指縫，沿著手臂的舊傷，一路燒到胸口。"
- }
+  "story.cg22.lift": "他把顫抖的右拳舉過頭頂。五道神光穿過指縫，沿著手臂的舊傷，一路燒到胸口。",
+  "story.cg20.glass": "十枚碎片在桌上拼成一面小鏡子。鏡裡的六個人也在吃麵，只有一件事不一樣。",
+  "story.cg20.steam": "衛焰，鏡子裡的熱氣……怎麼都回到碗裡去了？",
+  "story.cg20.rope": "你們進去。我跟石破守在這頭，拉住繩子。你們有幾個人進去，我就接幾個人回來。",
+  "story.cg20.door": "鏡後是一座倒懸的城。遠處，一扇熟悉的窗亮著燈。是院長的書房。",
+  "story.cg21.cards": "逆鏡裡，院長書房的送行卡一張接一張翻過。不同的年份，同一天，同一句「平安回來」。",
+  "story.cg21.pages": "這一頁畫的是我們……我懂了。《山海經》記下的，是一次又一次被抹去的世界。",
+  "story.cg21.voice": "鐘聲止息。一個人抬手扶了扶眼鏡。衛焰認得這個動作。",
+  "story.cg24.first": "那頂黃帽子的小主人叫什麼，我記起來了。我要親口叫他一次。",
+  "story.cg24.count": "繩子動了！一、二、三、四……石破，快搭把手！",
+  "story.cg24.home": "都回來了。這次，一個也沒少。",
+  "story.restore.0": "神焰擊穿逆鏡。四翼崩裂，帝江在光中一點一點消散。",
+  "story.restore.1": "下回下雪……記得把手套戴上。",
+  "story.restore.2": "……知道了，院長。",
+  "story.restore.3": "借給你們的力量，該還了。",
+  "story.restore.4": "我們鑿開的裂縫，這次，由我們親手補上。",
+  "story.restore.5": "五道神光離開衛焰，托起破碎的崑崙核心。最後一片晶石歸位。",
+  "story.restore.6": "兩短，一長。齒輪咬合。世界又往前走了一秒。"
+ },
+ "restoration": [
+  {
+   "speaker": "narration",
+   "img": "cg23",
+   "key": "story.restore.0"
+  },
+  {
+   "speaker": "sijing",
+   "img": "mirror_crack",
+   "key": "story.restore.1"
+  },
+  {
+   "speaker": "weiyan",
+   "img": "mirror_light",
+   "key": "story.restore.2"
+  },
+  {
+   "speaker": "shu",
+   "img": "cg22",
+   "key": "story.restore.3"
+  },
+  {
+   "speaker": "hu",
+   "img": "cg22",
+   "key": "story.restore.4"
+  },
+  {
+   "speaker": "narration",
+   "img": "mirror_light",
+   "key": "story.restore.5"
+  },
+  {
+   "speaker": "narration",
+   "img": "cg24",
+   "key": "story.restore.6"
+  }
+ ]
 }

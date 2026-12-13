@@ -130,10 +130,10 @@ async function playFilm(game, preview, path, title, fixedLang) {
       });
       video.addEventListener('playing', () => clearTimeout(timer));
       play.onclick = start;
-      skip.onclick = () => finish(false);
+      skip.onclick = () => finish('skip');
       key = ev => {
         if (ev.key !== 'Escape') return;
-        ev.preventDefault(); ev.stopImmediatePropagation(); finish(false);
+        ev.preventDefault(); ev.stopImmediatePropagation(); finish('skip');
       };
       visibility = () => {
         if (document.hidden) { clearTimeout(timer); video.pause(); }

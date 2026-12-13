@@ -17,7 +17,7 @@ import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
-import { playStory, showLoading, loadStory, loadCityScript, STORY_FLOW } from './ui/story.js';
+import { playStory, showLoading, loadStory, loadCityScript, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -73,7 +73,7 @@ async function boot() {
     }),
   ]);
   progress(68);
-  flags.director = (quickPass || dev) && await loadCityScript(fetchJson);
+  flags.director = await loadCityScript(fetchJson);
   applyDom(document);
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   const musicToggle = $('#enable-music');
@@ -117,7 +117,6 @@ async function boot() {
   // 選單進關：劇情卡（有的話）→ 載入畫面 → 開始。評測模式一樣會播，可跳過。
   const loadMaze = async id => {
     if (id === '6-1') levels[id] ??= await fetchJson('levels/' + id + '.dungeon.json');
-    if (id === '2-2' && !flags.seaStory) flags.seaStory = flags.director || await loadCityScript(fetchJson);
   };
   const enterStage = async (id) => {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
@@ -125,12 +124,19 @@ async function boot() {
     if (id === '6-1' || !levels[id]) return game.review?.run(id);
     return loadStage(id);
   };
+  const stageIntro = async id => {
+    flags.director ||= await loadCityScript(fetchJson);
+    if (!STORY_FLOW[id]) return;
+    const dock = id === '2-1' && await harbourFilm(game,'dock');
+    await playStory(root, flags.director && OPENING_SCENES[id] || STORY_FLOW[id], {
+      reduce: game.reduceMotion, save: game.save, shownFilms:dock ? ['dock'] : [],
+    });
+  };
   const loadStage = async id => {
     entering = true;
     input.reset();
     try {
-      if (id === '2-1') await harbourFilm(game,'dock');
-      if (STORY_FLOW[id]) await playStory(root, STORY_FLOW[id], { reduce: game.reduceMotion, save: game.save });
+      await stageIntro(id);
       await showLoading(root, async () => {
         await loadMaze(id);
         await prepareStageArt(id);
@@ -419,14 +425,12 @@ async function boot() {
       sheet.rel = 'stylesheet'; sheet.href = `css/${name}.css?v=${V}`;
       document.head.append(sheet);
     }
-    const script = loadCityScript(fetchJson);
     mountPass();
-    flags.director = await script;
+    flags.director ||= await loadCityScript(fetchJson);
   }
   const removeHold = mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
   const chapterPreview = flags.dev && q.has('storyChapter');
-  if (directStage && flags.autostart === '2-2') await loadMaze(flags.autostart);
   if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
   if (standardEntry) {
@@ -447,8 +451,7 @@ async function boot() {
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
   if (directStage && flags.autostart === '2-1' && !flags.dev) {
-    await harbourFilm(game,'dock');
-    await playStory(root,STORY_FLOW['2-1'],{ reduce:game.reduceMotion,save:game.save });
+    await stageIntro('2-1');
   }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);

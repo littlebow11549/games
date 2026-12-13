@@ -1,17 +1,19 @@
 // 主線與評測共用過場。未製作的地城不建立 Stage，評測不寫正式進度。
 import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
-import { playStory, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
+import { playStory, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, OPENING_SCENES, PORT_BEATS, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
 const chapters = {
+  '1-1': [OPENING_SCENES['1-1'], []],
+  '2-1': [OPENING_SCENES['2-1'], []],
   '2-2': [['net'], ['cg08','harbour']],
   '3-1': [['flight','cg09','promise'], []],
   '3-2': [['sleeve'], ['shield','cg10','cg11','cg12','empty']],
   '4-1': [['signal','cg13','evacuation'], []],
   '4-2': [['ledger'], ['cg14','names']],
-  '5-1': [['ascent','cg15'], []],
-  '5-2': [['seat','cg16'], ['cg17','lantern','cg18','dawn','cg19']],
+  '5-1': [['ascent','cg15','origin'], []],
+  '5-2': [['seat','cg16'], ['cg17','together','lantern','cg18','returns','dawn','cg19','supper']],
 };
 export function chapter(id, director = false) {
   if (director === true && id === '1-2') return {
@@ -62,7 +64,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     game.storyOn = true;
     try {
       if (start !== '6-1') {
-        extended ||= game.flags.seaStory || await loadCityScript(fetchJson);
+        extended ||= await loadCityScript(fetchJson);
         if (!extended) throw new Error('Chapter script unavailable');
       }
       const mirror = async () => {
@@ -108,13 +110,16 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           break;
         }
         const { scenes, fight, ending } = chapter(id, extended);
-        if (id === '2-1') await harbourFilm(game,'dock');
-        const netShown = id === '2-2' && await harbourFilm(game,'net');
-        await story(scenes, undefined, netShown ? ['net'] : []);
+        const film = { '2-1':'dock', '2-2':'net' }[id];
+        const shown = film && await harbourFilm(game,film);
+        await story(scenes, undefined, shown ? [film] : []);
         if (back) break;
         if (id === '2-1') {
-          await harbourFilm(game,'beacon');
-          await harbourFilm(game,'rescue');
+          for (const [beat, clip] of [['market','beacon'],['lighthouse','rescue']]) {
+            const played = await harbourFilm(game,clip);
+            await story(PORT_BEATS[beat], undefined, played ? [clip] : []);
+            if (back) break;
+          }
         }
         if (id === '2-2' && !await harbourFilm(game,'rise') && extended) await story(['tideRise']);
         if (back) break;

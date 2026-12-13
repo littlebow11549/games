@@ -35,7 +35,7 @@ test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 C
   assert.equal(city.fight,1);
   assert.equal(storyLines(city.scenes).length,29);
   assert.ok(!city.scenes.includes('cg06'));
-  assert.equal(storyLines(city.ending).length,7);
+  assert.equal(storyLines(city.ending).length,13);
   assert.equal(t(storyLines(city.ending)[0].key),'……救我……');
   assert.deepEqual(chapter('1-2').scenes, ['cg03','cg04','cg05','cg06']);
   await loadExtraChapter(json);
@@ -145,7 +145,7 @@ test('相柳戰後六節劇情依序播放 CG09–19，戰中插段各一次，�
   assert.deepEqual(scenes, [
     'flight','cg09','promise','sleeve','duel3','shield','cg10','cg11','cg12','empty',
     'signal','cg13','evacuation','ledger','duel4','cg14','names',
-    'ascent','cg15','seat','cg16','duel5','cg17','lantern','cg18','dawn','cg19',
+    'ascent','cg15','origin','seat','cg16','duel5','cg17','together','lantern','cg18','returns','dawn','cg19','supper',
   ]);
   for (const line of storyLines(scenes)) {
     assert.notEqual(t(line.key),line.key);
@@ -181,4 +181,34 @@ test('相柳舊檔可續玩，未解鎖不能越關，重播不重複獲得碎�
   assert.deepEqual(review.data.cleared,[]);
   assert.deepEqual(review.data.shards,[]);
   assert.deepEqual(new Save(false,storage).data,save.data);
+});
+
+test('全篇含港口同伴、失憶代價、三幅新插圖、雙結局，港口影片播過不重述', async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  await loadExtraChapter(json);
+  const { PORT_BEATS } = await import('../../js/ui/story.js');
+  const main = readJson('data/combat/progression.json').stageOrder.flatMap(id => {
+    const {scenes, ending, fight} = chapter(id,true);
+    const middle = id === '2-1' ? Object.values(PORT_BEATS).flat() : fight && fight < 6 ? ['duel'+fight] : [];
+    return [...scenes, ...middle, ...ending];
+  });
+  assert.deepEqual(main.filter(id=>/^cg\d+$/.test(id)),Array.from({length:24},(_,i)=>'cg'+String(i+1).padStart(2,'0')));
+  const lines = storyLines(main);
+  for (const img of ['cg09_drinks','cg13_bridge','cg15_threshold']) {
+    const frame = lines.filter(line=>line.img===img);
+    assert.equal(frame.length,1);
+    assert.equal(frame[0].speaker,'narration');
+  }
+  const spoken = storyLines(main,['dock','beacon','rescue','boat','net']);
+  assert.equal(lines.length - spoken.length,5);
+  for (const id of ['fare','lifeline','origin','together','supper','restoration']) {
+    assert.ok(storyLines([id]).length >= 4);
+  }
+  for (const line of [...lines,...storyLines(['restoration'])]) {
+    assert.notEqual(t(line.key),line.key);
+    const folder = /^(mirror_|cg2[0-4])/.test(line.img) ? 'review/chapters' : line.img.startsWith('keyart_') ? 'runtime/bg' : 'runtime/cg';
+    assert.ok(existsSync(new URL('../../assets/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
+  }
 });

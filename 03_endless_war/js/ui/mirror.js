@@ -169,7 +169,9 @@ export function shouldPlayRestoration(outcome, evaluating) {
 
 export async function finishMirror(game, story, left, preview = false) {
   const { showRestoration, showEnding } = await import('./ending.js');
-  await showRestoration(game, preview);
+  const played = await showRestoration(game, preview);
+  // Only a media failure needs the illustrated sequence. Respect an explicit skip.
+  if (played === false && !left()) await story(['restoration']);
   if (left()) return;
   game.menuTrack = 'bgm_win';
   game.audio?.music(game.menuTrack);
