@@ -139,6 +139,7 @@ async function boot() {
   };
   const loadStage = async id => {
     entering = true;
+    game.pres.warmBifang();
     input.reset();
     try {
       await stageIntro(id);

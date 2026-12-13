@@ -339,7 +339,8 @@ export class KaijuBattle {
         b.append(icon, key);
       }
       const nameKey = `dev.kaiju.sup_${kind}`;
-      b.append(t(nameKey));
+      b.disabled = kind === 'energy' && m.p.energy >= m.sh.energy.max;
+      b.append(b.disabled ? t('dev.kaiju.sup_energy_full') : t(nameKey));
       b.addEventListener('click', () => this.support(kind)); v.sup.appendChild(b);
     }
     v.supBtn.disabled = m.supportUsed || !this.supports.length; v.sc.textContent = '';
@@ -502,7 +503,9 @@ export class KaijuBattle {
     clash.targets.map((x) => ({ ...x })).sort((x, y) => Number(x.fake) - Number(y.fake) || x.spawnMs - y.spawnMs).forEach((tg) => {
       const d = Math.min(tg.px * k * tg.scale, cap), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
-      for (const lm of [1, 0.8, 0.65]) for (let delay = 0; s0 + delay + life0 * lm <= dur + (tg.fake ? 0 : 500) && !ok; delay += 50) {
+      // Keep the entire real-orb window inside the round. Only decoys may be shortened.
+      const scales = tg.fake ? [1, 0.8, 0.65] : [1];
+      for (const lm of scales) for (let delay = 0; s0 + delay + life0 * lm <= dur && !ok; delay += 50) {
         const s1 = s0 + delay, e1 = s1 + Math.round(life0 * lm);
         for (let i = 0; i < 70; i++) {
           const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
@@ -538,7 +541,12 @@ export class KaijuBattle {
       v.el.classList.toggle('cpu-surge', !!surge && e >= surge.start && e < surge.end);
       for (const en of ents) {
         const { tg } = en; if (en.done) continue;
-        if (!en.shown && e >= tg.spawnMs) { en.shown = true; en.el.classList.add('on'); }
+        if (!en.shown && e >= tg.spawnMs) {
+          en.shown = true;
+          // Start the minimum reaction window on the frame that shows the orb.
+          en.cpuAt = Math.max(en.cpuAt, e + m.sh.cpu.pressure.minReactionMs);
+          en.el.classList.add('on');
+        }
         if (en.shown && e >= en.cpuAt && e <= tg.endMs) { this.claimCpuOrb(en); continue; }
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }

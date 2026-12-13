@@ -768,3 +768,11 @@ b61da18e54a4b1c6d876ae95e663d39c3fe615c1f5aad03cec9033e57f488c42  assets/source/
 - 本地 329 項通過。巡檢涵蓋標題到巨靈戰，Chromium、WebKit 手機 320、375、390、393、430 寬及桌機 Chromium H5 兩種寬度檢查三語按鈕與命中範圍。模擬展開連播及回地圖再開啟，測試第一戰真玉命中後 Web Audio 回報播放成功。未在實體手機試聽。
 - 未修改蓄勢影片、立繪、模型或決戰演出。畢方原片 bifang-wait.mp4 1280 × 720，Git 物件 0fba779ed752040f5c5e3644455fdc2259d98160。相柳戰六片素材核對線上 j7 相符。舊版 play() 載入失敗或逾時會進入模型備援，沒有當事裝置紀錄，觸發原因未確認。未更動該流程。
 - 本紀錄隨 j8 提交，發布以 GitHub Pages 實際版本及檔案核對為準。
+
+<a id="20261213j9"></a>
+## 20261213j9
+
+- 月璃支援從擋傷改為鬥氣＋1，上限 5。滿格停用月璃，保留支援機會。修改 03_endless_war/data/combat/kaiju.json、js/kaiju/rules.js、js/kaiju/stage.js、i18n/{zh-Hant,en,ja}.json 與 KAIJU_BATTLE.md。對拼由 5 秒改為 6 秒，真珠各尺寸基礎壽命增加 300 毫秒，排位不縮時。CPU 最早在顯示後 400 毫秒搶珠。難度曲線、反攻、紅玉規則不變。六戰各跑 500 組種子比較普通難度 CPU 時間分布，模擬不代表實際勝率。
+- 鏡淵迷宮個人技「畢方焚天」沿用 assets/runtime/ui/ult-gallery/ 內 weiyan_bg.webp、weiyan.png、weiyan_fx.png 各 1600 × 900 與 title_weiyan_zh-Hant.png 2172 × 724。js/main.js 提前預載，js/ui/presentation.js 分開處理圖層載入，避免解碼失敗阻斷人物，出招中可補上高清圖。css/game.css 移除放大舊截圖的樣式。舊 weiyan-bifang-fentian.png（270 × 442）原檔保留供追溯，已停用。無素材改動。巨靈蓄勢繼續使用 j8 的影片與判定邏輯。
+- 本地 332 項測試全部通過，包含 tools/tests/kaiju.test.mjs 與 tools/tests/resonance-review.test.mjs。相柳戰實點月璃確認鬥氣由 0 變 1、無護盾及對拼 6000 毫秒。用 dev=all&handheld=1&stage=6-1 跳過劇情，填滿共鳴後施放衛焰個人技。在 Chromium、WebKit 各測普通載入、出招後才放行人物圖、首次人物圖斷線並模擬火羽 decode 拒絕，均確認三層與繁中字稿以原生尺寸載入，沒有請求舊截圖。尚未在實體 iPhone 驗證。
+- 本紀錄隨 js/version.js 的 j9 提交，部署狀態須以 GitHub Pages 回傳版本與檔案比對為準。

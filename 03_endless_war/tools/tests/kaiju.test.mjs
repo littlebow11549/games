@@ -105,9 +105,14 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
   assert.equal(m2.p.widen, true); const lt = planClash(m2).targets; assert.ok(lt.every((t) => t.endMs - t.spawnMs >= 840));
 });
 
-test('支援：回血 20、打斷 CPU −3、護盾擋下 100%、鐵壁 −50%、延時 +1 秒；每場一次', () => {
+test('支援：回血 20、打斷 CPU −3、月璃補 1 格鬥氣、鐵壁 −50%、延時 +1 秒；每場一次', () => {
   let m = mk(); m.p.hp = 50; assert.equal(useSupport(m, 'heal'), true); assert.equal(m.p.hp, 70); assert.equal(useSupport(m, 'heal'), false);
-  m = mk(); useSupport(m, 'shield'); clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big'); const r = resolveAttack(m, 'none'); assert.equal(r.damage, 0); assert.equal(m.p.hp, 100);
+  m = mk({kaijuIndex:1}); assert.equal(useSupport(m, 'energy'), true);
+  assert.equal(m.p.energy, 1); assert.equal(m.c.energy, 0);
+  assert.equal(m.log.at(-1).cutscene,'kcut_support_yueli');
+  assert.equal(useSupport(m, 'energy'), false);
+  clash(m, 'miss', 'hit'); m.c.energy = 3; chooseAction(m, 'big');
+  assert.equal(resolveAttack(m, 'none').damage, 28);
   m = mk(); useSupport(m, 'ironwall'); clash(m, 'miss', 'hit'); m.c.energy = 3; m.p.energy = 1; chooseAction(m, 'big'); assert.equal(resolveAttack(m, 'none').damage, 14);
   m = mk(); useSupport(m, 'delay'); assert.equal(planClash(m).durationMs, DATA.shared.clash.durationMs + 1000);
   m = mk(); useSupport(m, 'interrupt'); planClash(m); const rr = resolveClash(m, hits(m, 'miss'), { cHits: cH(m, 'hit') }); assert.ok(rr.c.score >= 0);
@@ -443,5 +448,33 @@ test('決戰同一人再次接話時，保留第一句並播放回答', async ()
     m.round = round;
     const lines = exchangeLines(battleExchange(m,'true',new Set()));
     assert.deepEqual(lines.map(({textKey}) => text[textKey]), expected);
+  }
+});
+
+test('月璃支援最多補到五格，滿格保留隊友支援機會', () => {
+  const m = mk({kaijuIndex:1});
+  m.p.energy = m.sh.energy.max;
+  assert.equal(useSupport(m, 'energy'), false);
+  assert.equal(m.supportUsed, false);
+  assert.equal(m.log.length, 0);
+  m.p.energy--;
+  assert.equal(useSupport(m, 'energy'), true);
+  assert.equal(m.p.energy, m.sh.energy.max);
+  assert.equal(m.p.shield, false);
+});
+
+test('六戰真珠至少停留 1.4 秒，殘血與 CPU 突發搶珠也保留反應時間', () => {
+  for (const kaijuIndex of DATA.kaiju.keys()) for (const difficulty of Object.keys(DATA.shared.difficultyHitBonus)) {
+    for (let seed = 1; seed <= 20; seed++) {
+      const m = mk({kaijuIndex,difficulty,seed});
+      if (seed % 2) m.c.hp = 1;
+      const c = planClash(m);
+      assert.equal(c.durationMs, 6000);
+      for (const j of cpuClash(m)) {
+        const t = c.targets[j.i];
+        assert.ok(t.endMs - t.spawnMs >= 1400 && t.endMs <= c.durationMs);
+        assert.ok(j.atMs >= t.spawnMs + 400 && j.atMs <= t.endMs);
+      }
+    }
   }
 });

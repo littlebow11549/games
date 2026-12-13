@@ -671,22 +671,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #hud #banner.on { z-index:4; }
 #hud:has(#banner.on) .ew-minimap:not([data-expanded]) { visibility:hidden; }
 
-/* Approved Wei Yan panel, displayed as a crop of the exact reviewed image.
- * Crop rectangle in the 270 × 442 reference: x=35..219, y=162..290.
- * The jagged silhouette masks the phone frame and unrelated gameplay. */
-#cutin[data-art="weiyan-bifang"] .cut-art,
-#cutin[data-art="weiyan-bifang"] .cut-ports,
-#cutin[data-art="weiyan-bifang"] .cut-name { display:none; }
-.cut-approved { display:none; }
-#cutin[data-art="weiyan-bifang"] .cut-approved {
-  display:block; position:relative; width:var(--ult-frame); aspect-ratio:184/128;
-  pointer-events:none; overflow:hidden; clip-path:polygon(
-    0 36%, 7% 34%, 19% 27%, 30% 25%, 50% 18%, 60% 16%, 68% 10%,
-    79% 4%, 89% 1%, 100% 1%, 100% 91%, 94% 92%, 85% 94%,
-    76% 94%, 62% 95%, 45% 96%, 25% 97%, 10% 97%, 0 98%);
-}
-.cut-approved img { display:block; position:absolute; left:-19.0217%; top:-126.5625%; width:146.7391%; height:auto; max-width:none; }
-
 .cut-composition { display:none; }
 #cutin[data-art="composition"]:not([data-ult]) .cut-composition.selected {
   display:block; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
@@ -743,7 +727,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 /* 鎖定直式短邊，轉橫時不重算取景。兩種大招都使用同一畫幅。 */
 #cutin { --ult-frame:min(94vmin, 530px); --ult-frame:min(94vw, 94dvh, 530px); }
 @media (orientation:landscape) {
-  #cutin[data-ult] :is(.ult-window, .cut-approved) {
+  #cutin[data-ult] .ult-window {
     /* 直式邊界收進光軌，人物和字稿不做橫向拉伸。 */
     -webkit-mask-image:linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
     mask-image:linear-gradient(90deg, transparent, #000 4%, #000 94%, transparent);
@@ -762,7 +746,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 }
 #cutin[data-ult]::after { transform:rotate(180deg); opacity:.7; z-index:-1; }
 #cutin[data-ult]::before { z-index:-1; }
-#cutin[data-ult].ult-motion.on :is(.ult-stage,.cut-approved) {
+#cutin[data-ult].ult-motion.on .ult-stage {
   animation:ult-hit .24s linear both;
 }
 .ult-motion.on .ult-mark :is(svg, img.selected) { animation:ult-type .28s cubic-bezier(.11,.8,.18,1) both; }

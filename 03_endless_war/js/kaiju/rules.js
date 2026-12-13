@@ -55,7 +55,7 @@ export function planClash(m) {
   const pickSize = () => { let r = rng() * wsum; for (const k of kinds) { r -= c.sizes[k].weight ?? 1; if (r < 0) return k; } return kinds[kinds.length - 1]; };
   const make = (i, fake) => {
     const size = pickSize(), sz = c.sizes[size], life = fake ? rng.int(950, 1350) : Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
-    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps : ((dur - 1300) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
+    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps : ((dur - c.sizes.M.lifeMin) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
     const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
     return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
   };
@@ -91,7 +91,7 @@ export function cpuClash(m, targets = m.clash.targets) {
   const { rng, sh, clash } = m;
   const rate = cpuRate(m), pressure = sh.cpu.pressure;
   const base = pressure.reaction[m.kaijuIndex] - (sh.difficultyPaceBonus[m.difficulty] ?? 0);
-  // Use the visible window after layout, including delayed and shortened orbs.
+  // Allow time for the orb to appear before the CPU can take it, including during surges.
   return targets.filter(t => !t.fake).map(t => {
     const fast = clash.surge && t.spawnMs >= clash.surge.start && t.spawnMs < clash.surge.end;
     const fraction = (base + rng() * .20) * (fast ? .44 : 1);
@@ -284,13 +284,14 @@ export function endRound(m) {
   return m.log.slice(before);
 }
 
-/** 每場一次的支援（回合開始、phase=clash 時）。kind: heal|interrupt|shield|delay|ironwall */
+/** 每場一次的支援（回合開始、phase=clash 時）。kind: heal|interrupt|energy|delay|ironwall */
 export function useSupport(m, kind) {
   need(m, 'clash'); if (m.supportUsed || m.clash || !Object.hasOwn(m.sh.support, kind)) return false;
+  if (kind === 'energy' && m.p.energy >= m.sh.energy.max) return false;
   const sp = m.sh.support; m.supportUsed = true;
   if (kind === 'heal') m.p.hp = Math.min(m.p.maxHp, m.p.hp + sp.heal.amount);
   else if (kind === 'interrupt') m.mods.cpuScorePenalty = sp.interrupt.cpuScore;
-  else if (kind === 'shield') m.p.shield = true;
+  else if (kind === 'energy') addEnergy(m, m.p, sp.energy.amount);
   else if (kind === 'delay') m.mods.extraMs = sp.delay.extraMs;
   else if (kind === 'ironwall') m.p.ironwall = true;
   else { m.supportUsed = false; return false; }

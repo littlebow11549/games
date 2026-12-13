@@ -118,6 +118,35 @@ test('衛焰原生人物、火羽、背景與透明藝術字保留原尺寸', ()
   assert.deepEqual([1+(dimensions&16383),1+((dimensions>>>14)&16383)],[1600,900]);
 });
 
+test('畢方焚天等待原圖時不鎖住舊截圖，圖到後同一次出招就能呈現', async () => {
+  const { Presentation } = await import('../../js/ui/presentation.js');
+  const key = 'weiyan-bifang', c = { artKey: key, name: '畢方焚天', sec: 1 };
+  const portrait = { complete: false, naturalWidth: 0, classList: { toggle() {} } };
+  const title = { complete: false };
+  const root = { dataset: { art: '' }, style: { setProperty() {} }, classList: { toggle() {} },
+    querySelector: () => null, querySelectorAll: () => [] };
+  const pres = Object.assign(Object.create(Presentation.prototype), {
+    cutEl: root, reduce: () => false, compositionArt: new Map([[key, portrait]]),
+    titleArt: new Map([[key, title]]), approvedArt: { complete: true, naturalWidth: 270 },
+  });
+  assert.equal(pres.revealUltimate(c), false);
+  assert.equal(root.dataset.art, '');
+  Object.assign(portrait, { complete: true, naturalWidth: 1600 });
+  assert.equal(pres.revealUltimate(c), false);
+  title.complete = true;
+  const previous = globalThis.document;
+  try {
+    globalThis.document = { documentElement: { lang: 'en' } };
+    assert.equal(pres.revealUltimate(c), true);
+    assert.equal(root.dataset.art, 'composition');
+    assert.equal(root.dataset.ult, key);
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+  assert.doesNotMatch(readFileSync(new URL('../../js/ui/presentation.js', import.meta.url), 'utf8'), /weiyan-bifang-fentian[.]png/);
+});
+
 test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async () => {
   const { mirrorShots } = await import('../../js/ui/mirror.js');
   const { MIRROR_TRACKS } = await import('../../js/core/audio.js');

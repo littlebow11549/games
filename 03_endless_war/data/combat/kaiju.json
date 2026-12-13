@@ -20,7 +20,7 @@
    "damage": 28
   },
   "clash": {
-   "durationMs": 5000,
+   "durationMs": 6000,
    "orbWaves": [
     { "hpRatio": 0.15, "extraReal": 6, "trapMultiplier": 3, "extraTraps": 4 },
     { "hpRatio": 0.30, "extraReal": 3, "trapMultiplier": 2, "extraTraps": 2 }
@@ -31,20 +31,20 @@
     "L": {
      "px": 170,
      "weight": 5,
-     "lifeMin": 1500,
-     "lifeMax": 2000
+     "lifeMin": 1800,
+     "lifeMax": 2300
     },
     "M": {
      "px": 135,
      "weight": 3,
-     "lifeMin": 1300,
-     "lifeMax": 1700
+     "lifeMin": 1600,
+     "lifeMax": 2000
     },
     "S": {
      "px": 110,
      "weight": 2,
-     "lifeMin": 1100,
-     "lifeMax": 1500
+     "lifeMin": 1400,
+     "lifeMax": 1800
     }
    },
    "basePxWidth": 844,
@@ -89,7 +89,7 @@
     "reaction": [0.36, 0.33, 0.30, 0.27, 0.24, 0.21],
     "surgeChance": [0.35, 0.43, 0.51, 0.59, 0.67, 0.75],
     "surgeMs": [1900, 2000, 2100, 2200, 2300, 2400],
-    "minReactionMs": 230
+    "minReactionMs": 400
    },
    "defendSmall": 0.45,
    "defendBig": 0.3,
@@ -118,9 +118,9 @@
     "id": "shenting",
     "cpuScore": -3
    },
-   "shield": {
+   "energy": {
     "id": "yueli",
-    "block": 1
+    "amount": 1
    },
    "delay": {
     "id": "hailan",

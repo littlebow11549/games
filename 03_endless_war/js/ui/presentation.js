@@ -6,7 +6,6 @@ import { letterArt, placeLetter } from './impact-letter.js';
 import { createStrike } from './strike.js';
 import { FlashLimiter, OnoQueue, CutInQueue } from './limiter.js';
 
-const approvedCutIn = () => `assets/runtime/ui/ult-gallery/weiyan-bifang-fentian.png?v=${globalThis.EW?.VERSION ?? '0'}`;
 const HERO_ART = new Set(["shenting","baizhi","yueli","hailan","shipo","divine"]);
 export const heroUltArtKey = id => id === 'weiyan' ? 'weiyan-bifang' : HERO_ART.has(id) ? id : null;
 const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
@@ -29,7 +28,6 @@ export class Presentation {
     this.stats = { flashes: 0, flashSkipped: 0, onoShown: 0, cutIns: 0, sparks: 0, sparkSkipped: 0 };
     this.hitstop = 0;
     this.cutEl = root.querySelector('#cutin');
-    this.approvedArt = null;
     this.compositionArt = new Map();
     this.spiritArt = new Map();
     this.titleArt = new Map();
@@ -118,7 +116,7 @@ export class Presentation {
   }
 
   /** 戰鬥開始時預載隊員立繪（喊招用），首屏不載。 */
-  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmApprovedArt(); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
+  warm(heroIds) { if (typeof Image === 'undefined') return; if (heroIds.includes('weiyan')) this.warmBifang(); for (const h of heroIds) { this.warmComposition(h); const u = portraitUrl(h, 'angry'); if (u && !this.seen.has(u)) { this.seen.add(u); new Image().src = u; } } }
 
   /** 擬聲字：sx、sy 是 0～1 的螢幕座標；放不下（太靠近 HUD）就不顯示。 */
   onomatopoeia(id, sx, sy, priority = 'normal', art = null) {
@@ -150,28 +148,33 @@ export class Presentation {
     return true;
   }
 
-  warmApprovedArt() {
-    if (this.approvedArt || !this.cutEl || typeof Image === 'undefined') return;
-    const frame = document.createElement('div'); frame.className = 'cut-approved';
-    const img = new Image(); img.alt = ''; img.decoding = 'sync'; img.draggable = false;
-    frame.append(img); this.cutEl.append(frame);
-    this.approvedArt = img; img.src = approvedCutIn();
-    // Original phone reference remains the fallback while the native layers decode.
+  warmBifang() {
+    if (!this.cutEl || typeof Image === 'undefined') return;
+    const key = 'weiyan-bifang';
     this.ultWindow ??= mountUltimate(this.cutEl);
-    const key = 'weiyan-bifang', title = warmTitle(this.cutEl,key);
-    if (title) this.titleArt.set(key,title);
+    const title = warmTitle(this.cutEl, key);
+    if (title) this.titleArt.set(key, title);
     else this.ultFont ??= document.fonts?.load('900 80px EWUltimate').catch(() => {});
-    const layers = ['_bg','','_fx'].map(suffix => {
-      const layer = new Image();
-      layer.className = 'cut-composition wy-layer';
-      layer.alt = ''; layer.draggable = false;
-      layer.src = 'assets/runtime/ui/ult-gallery/weiyan'+suffix+(suffix === '_bg' ? '.webp' : '.png')+'?v='+globalThis.EW.VERSION;
-      this.ultWindow.append(layer);
-      return layer;
-    });
-    this.wyReady = Promise.all(layers.map(layer=>layer.decode())).then(() => {
-      this.compositionArt.set(key,layers[1]);
-    }).catch(() => {});
+    if (!this.wyLayers) {
+      this.wyLayers = ['weiyan_bg.webp', 'weiyan.png', 'weiyan_fx.png'].map(file => {
+        const layer = new Image();
+        layer.className = 'cut-composition wy-layer';
+        layer.alt = ''; layer.draggable = false;
+        layer.fetchPriority = 'high';
+        layer.onerror = () => { layer.style.visibility = 'hidden'; };
+        layer.onload = () => { layer.style.visibility = ''; };
+        layer.src = 'assets/runtime/ui/ult-gallery/' + file + '?v=' + globalThis.EW.VERSION;
+        this.ultWindow.append(layer);
+        return layer;
+      });
+      this.compositionArt.set(key, this.wyLayers[1]);
+    }
+    // A failed decoration must not permanently suppress the portrait. Retry
+    // failed downloads on the next warm-up, without restarting pending ones.
+    const images = title ? [...this.wyLayers, title] : this.wyLayers;
+    const failed = images.filter(img => img.complete && !img.naturalWidth);
+    for (const img of failed) img.src = img.src;
+    if (!this.wyReady || failed.length) this.wyReady = Promise.allSettled(images.map(img => img.decode()));
   }
 
   warmComposition(id) {
@@ -189,9 +192,9 @@ export class Presentation {
   }
 
   async prepareUltArt(key) {
-    if (key === 'weiyan-bifang') this.warmApprovedArt();
+    if (key === 'weiyan-bifang') this.warmBifang();
     else this.warmComposition(key);
-    const img = key === 'weiyan-bifang' ? this.approvedArt : this.compositionArt.get(key);
+    const img = this.compositionArt.get(key);
     await Promise.allSettled([key === 'weiyan-bifang' && this.wyReady, img?.decode(), this.titleArt.get(key)?.decode(), this.ultFont]);
   }
   warmSpirits(ids, bonds = []) {
@@ -242,7 +245,7 @@ export class Presentation {
       sec = 1.6;
     }
     this.stats.cutIns++; this.audio?.play('sfx_pres_cutin_in');
-    if (artKey === 'weiyan-bifang') this.warmApprovedArt();
+    if (artKey === 'weiyan-bifang') this.warmBifang();
     else this.warmComposition(artKey);
     this.cut.push({ heroId, name, color, impactSound, resonance, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
   }
@@ -255,11 +258,13 @@ export class Presentation {
     if (!c.artKey) return false;
     const root = this.cutEl;
     const art = this.compositionArt.get(c.artKey);
-    const composition = art?.complete && art.naturalWidth > 0;
-    const fallback = c.artKey === 'weiyan-bifang' && this.approvedArt?.complete && this.approvedArt.naturalWidth > 0;
-    if (!composition && !fallback) return false;
-    root.dataset.art = composition ? 'composition' : c.artKey;
-    for (const [id, img] of this.compositionArt) img.classList.toggle('selected', composition && id === c.artKey);
+    if (!art?.complete || !art.naturalWidth) return false;
+    if (c.artKey === 'weiyan-bifang') {
+      const title = this.titleArt.get(c.artKey);
+      if (title && !title.complete) return false;
+    }
+    root.dataset.art = 'composition';
+    for (const [id, img] of this.compositionArt) img.classList.toggle('selected', id === c.artKey);
     presentUltimate(root, c.artKey, c.name, this.reduce(), c.sec);
     return true;
   }
