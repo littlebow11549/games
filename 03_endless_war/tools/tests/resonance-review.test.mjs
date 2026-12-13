@@ -131,3 +131,54 @@ test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async
   assert.equal(new Set(Object.values(MIRROR_TRACKS)).size,5);
   assert.ok((readJson('data/audio-catalog.json')).music.some(track => track.id === MIRROR_TRACKS.rescue));
 });
+
+test('相柳戰後六節劇情依序播放 CG09–19，戰中插段各一次，圖與台詞齊備', async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  assert.ok(await loadCityScript(json));
+  const ids = readJson('data/combat/progression.json').stageOrder.slice(4,10);
+  const scenes = ids.flatMap(id => {
+    const {scenes, fight, ending} = chapter(id, true);
+    assert.equal(fight, id.endsWith('-2') ? Number(id[0]) : null);
+    return [...scenes, ...(fight ? ['duel'+fight] : []), ...ending];
+  });
+  assert.deepEqual(scenes, [
+    'flight','cg09','promise','sleeve','duel3','shield','cg10','cg11','cg12','empty',
+    'signal','cg13','evacuation','ledger','duel4','cg14','names',
+    'ascent','cg15','seat','cg16','duel5','cg17','lantern','cg18','dawn','cg19',
+  ]);
+  for (const line of storyLines(scenes)) {
+    assert.notEqual(t(line.key),line.key);
+    const folder = line.img.startsWith('keyart_') ? 'bg' : 'cg';
+    assert.ok(existsSync(new URL('../../assets/runtime/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
+    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)),line.portrait);
+  }
+});
+
+test('相柳舊檔可續玩，未解鎖不能越關，重播不重複獲得碎片，評測不動正式進度', async () => {
+  const { Save } = await import('../../js/core/save.js');
+  const progression = readJson('data/combat/progression.json');
+  const data = new Map();
+  const storage = { getItem:k=>data.get(k), setItem:(k,v)=>data.set(k,v) };
+  const prev = new Save(false, storage);
+  for (const id of ['1-1','1-2','2-1','2-2']) prev.markClear(id);
+  const save = new Save(false, storage);
+  assert.ok(save.canEnter('3-1',progression));
+  save.completeStory('3-2',progression);
+  assert.deepEqual(save.data.cleared,prev.data.cleared);
+  for (const id of progression.stageOrder.slice(4,10)) {
+    assert.ok(save.canEnter(id,progression));
+    save.completeStory(id,progression);
+    save.completeStory(id,progression);
+  }
+  assert.deepEqual(save.data.shards,['shard05','shard06','shard07','shard08','shard09','shard10']);
+  assert.equal(save.canEnter('6-1',progression),false);
+  for (const shard of ['shard01','shard02','shard03','shard04']) save.addShard(shard);
+  assert.ok(new Save(false,storage).canEnter('6-1',progression));
+  const review = new Save(true,storage);
+  assert.ok(review.canEnter('6-1',progression));
+  review.completeStory('3-1',progression);
+  assert.deepEqual(review.data.cleared,[]);
+  assert.deepEqual(review.data.shards,[]);
+  assert.deepEqual(new Save(false,storage).data,save.data);
+});

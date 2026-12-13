@@ -16,6 +16,21 @@ export class Save {
   }
   get settings() { return this.data.settings; }
   isUnlocked(stage, order) { return this.dev || stage === order[0] || this.data.cleared.includes(order[order.indexOf(stage) - 1]); }
+  canEnter(id, progression) {
+    if (!progression.stageOrder.includes(id)) return false;
+    if (this.dev) return true;
+    if (!this.isUnlocked(id, progression.stageOrder)) return false;
+    const gate = progression.unlocks.find(u => u.id === 'u_hidden' && u.target === id);
+    return !gate || (this.data.cleared.includes(gate.requires.stageClear) &&
+      new Set(this.data.shards).size >= gate.requires.fragments);
+  }
+  // 未實裝迷宮的章節在故事結束時交付該關的碎片。與日後密室拾取共用同一個 ID。
+  completeStory(id, progression) {
+    if (this.dev || !this.canEnter(id, progression)) return;
+    const fragment = progression.stages.find(s => s.id === id)?.fragment;
+    if (fragment) this.addShard(fragment.replace(/^frag/, 'shard'));
+    this.markClear(id);
+  }
   bondUnlocked(id) { return this.dev || this.data.bonds.unlocked.includes(id); }
   unlockSummon(id) { if (!this.data.summons.unlocked.includes(id)) this.data.summons.unlocked.push(id); this.flush(); }
   markClear(stage) { if (!this.data.cleared.includes(stage)) this.data.cleared.push(stage); this.flush(); }

@@ -626,7 +626,7 @@ export class KaijuBattle {
     const { v, m } = this; this.ui = 'end'; v.pauseUI.hidden = true; v.end.classList.add('on');
     if (m.over === 'win') this.model?.setDefeated();
     else this.bifangModel?.setDefeated();
-    v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t('dev.kaiju.exit')}</button></div>`;
+    v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t(!this.evaluating && m.over === 'win' && (this.form || this.interlude) ? 'story.continue' : 'dev.kaiju.exit')}</button></div>`;
     if (this.evaluating) renderScore(v.end,this,this.foe);
     v.end.querySelector(this.evaluating && m.over === 'lose' ? '[data-a=retry]' : '[data-a=exit]').focus({ preventScroll: true });
     v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });

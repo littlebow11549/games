@@ -93,7 +93,7 @@ async function boot() {
   audio.tryAutoplay();
   let evaluating = dev || quickPass;
   document.body.classList.toggle('ew-polish',evaluating);
-  let order = evaluating ? combat.progression.stageOrder : STAGES;
+  const order = combat.progression.stageOrder;
   game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
 
@@ -144,10 +144,10 @@ async function boot() {
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
   let picked = STAGES[0], chipZone = '';
   const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-1': ['weiyan', 'shenting', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
-    '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'shenting'] };
+    '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'yueli'] };
   const zoneOf = id => Number(id.split('-')[0]);
   const zoneStages = zone => order.filter(id => zoneOf(id) === zone);
-  const unlocked = id => order.includes(id) && save.isUnlocked(id, order);
+  const unlocked = id => save.canEnter(id, combat.progression);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
   const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
@@ -164,7 +164,7 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : 'quick.story');
+    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue');
     paintParty();
   };
   const paintParty = () => {
@@ -212,7 +212,9 @@ async function boot() {
     onZone: zone => {
       const available = zoneStages(zone).filter(unlocked);
       if (!available.length) return;
-      if (!available.includes(picked)) picked = available[0];
+      if (!available.includes(picked)) {
+        picked = (!evaluating && available.find(id => !save.data.cleared.includes(id))) || available[0];
+      }
       map.hide();
       $('#menu').hidden = false;
       buildMenu();
@@ -236,7 +238,7 @@ async function boot() {
       buildMenu();
     },
   });
-  if (evaluating) game.review = createReview();
+  game.review = createReview();
   const opening = $('#opening'), video = opening.querySelector('video'), playButton = $('#op-play');
   const playOpening = () => {
     if (opening.hidden || document.hidden || gate.sync()) return;
@@ -408,7 +410,6 @@ async function boot() {
     Object.assign(temp.settings, save.settings);
     save = game.save = temp;
     audio.settings = save.settings;
-    order = game.stageIds = combat.progression.stageOrder;
     root.classList.add('ew-polish');
     removeHold();
     game.review = createReview();

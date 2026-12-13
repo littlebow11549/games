@@ -148,7 +148,8 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   await story(['cg21']);
   if (left()) return;
   music(MIRROR_TRACKS.first);
-  await battle('mirror');
+  const first = await battle('mirror');
+  if (first !== 'rewind' && !(game.evaluating && first === 'skip')) return;
   await collapse(game, frames, music);
   await story(['cg22','cg23'], scene => {
     if (scene === 'cg23') music(MIRROR_TRACKS.transformed);
@@ -157,7 +158,9 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   // Skipping the cutscene can bypass the transformation frame.
   if (game.menuTrack !== MIRROR_TRACKS.transformed) music(MIRROR_TRACKS.transformed);
   const outcome = await battle('true');
-  if (shouldPlayRestoration(outcome, game.evaluating) && !left()) await finishMirror(game, story, left);
+  if (!shouldPlayRestoration(outcome, game.evaluating) || left()) return;
+  await finishMirror(game, story, left);
+  if (!game.evaluating && !left()) game.save.markClear('6-1');
 }
 
 export function shouldPlayRestoration(outcome, evaluating) {

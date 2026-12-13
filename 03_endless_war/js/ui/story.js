@@ -1,5 +1,5 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
-// 公開版只載入 1–19 幕的發行資料；製作中的台詞不進公開遊戲包。
+// 開機載入 1–19 幕，擴充對話和鏡淵分別於劇情入口載入。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';

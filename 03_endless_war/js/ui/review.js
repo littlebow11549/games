@@ -1,13 +1,16 @@
-// 評測用劇情路徑。未完成的地城不建立 Stage，也不登記勝利或獎勵。
+// 主線與評測共用過場。未製作的地城不建立 Stage，評測不寫正式進度。
 import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
-import { playStory, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
+import { playStory, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
-const duels = {
+const chapters = {
   '2-2': [['net'], ['cg08','harbour']],
+  '3-1': [['flight','cg09','promise'], []],
   '3-2': [['sleeve'], ['shield','cg10','cg11','cg12','empty']],
+  '4-1': [['signal','cg13','evacuation'], []],
   '4-2': [['ledger'], ['cg14','names']],
+  '5-1': [['ascent','cg15'], []],
   '5-2': [['seat','cg16'], ['cg17','lantern','cg18','dawn','cg19']],
 };
 export function chapter(id, director = false) {
@@ -15,9 +18,9 @@ export function chapter(id, director = false) {
     scenes: CITY_BEFORE.flatMap(key => CITY_BEATS[key]),
     fight: 1, ending: CITY_BEATS.after_duel,
   };
-  if (director === true && duels[id]) {
-    const [scenes, ending] = duels[id];
-    return { scenes, ending, fight:Number(id[0]) };
+  if (director === true && chapters[id]) {
+    const [scenes, ending] = chapters[id];
+    return { scenes, ending, fight:id.endsWith('-2') ? Number(id[0]) : null };
   }
   const extra = id === '6-1';
   return {
@@ -29,6 +32,9 @@ export function chapter(id, director = false) {
 
 export function mountReview({ game, order, fetchJson, showMap, loadStage, select }) {
   const root = game.root;
+  const campaign = !game.evaluating;
+  const canEnter = id => !campaign || game.save.canEnter(id, game.data.progression);
+  let extended = game.flags.director;
   let busy = false, back = false;
   const toMap = () => {
     if (game.phase !== 'menu') game.toMenu();
@@ -41,12 +47,13 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     return new Promise((resolve, reject) => {
       startKaiju(game, n, {
         intro, difficulty: game.save.settings.difficulty, onExit: resolve,
-        skippable: true, form,
+        skippable: !campaign, form, extended,
       }).catch(reject);
     });
   };
   async function run(start, fightOnly = false, one = false, mazeCleared = false) {
-    if (busy || game.storyOn || game.kaijuOn || !order.includes(start)) return;
+    if (busy || game.storyOn || game.kaijuOn || !order.includes(start) || !canEnter(start)) return;
+    if (campaign && fightOnly && !(start === '6-1' && mazeCleared && !one)) return;
     busy = true; back = false;
     if (game.phase !== 'menu') game.toMenu();
     game.input.reset();
@@ -54,6 +61,10 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     root.classList.add('ew-reviewing');
     game.storyOn = true;
     try {
+      if (start !== '6-1') {
+        extended ||= game.flags.seaStory || await loadCityScript(fetchJson);
+        if (!extended) throw new Error('Chapter script unavailable');
+      }
       const mirror = async () => {
         await loadExtraChapter(fetchJson);
         const { runMirror } = await import('./mirror.js');
@@ -88,6 +99,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         return;
       }
       for (const id of order.slice(order.indexOf(start))) {
+        if (!canEnter(id) || (campaign && id !== '6-1' && game.levels[id])) break;
         select(id);
         if (id === '6-1') {
           await loadExtraChapter(fetchJson);
@@ -95,7 +107,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           if (!back) await loadStage(id);
           break;
         }
-        const { scenes, fight, ending } = chapter(id, game.flags.director);
+        const { scenes, fight, ending } = chapter(id, extended);
         if (id === '2-1') await harbourFilm(game,'dock');
         const netShown = id === '2-2' && await harbourFilm(game,'net');
         await story(scenes, undefined, netShown ? ['net'] : []);
@@ -104,20 +116,32 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           await harbourFilm(game,'beacon');
           await harbourFilm(game,'rescue');
         }
-        if (id === '2-2' && !await harbourFilm(game,'rise') && game.flags.director) await story(['tideRise']);
+        if (id === '2-2' && !await harbourFilm(game,'rise') && extended) await story(['tideRise']);
         if (back) break;
-        if (fight && !['win', 'skip'].includes(await launch(fight))) break;
-        if (ending.length) await story(ending);
+        if (fight) {
+          const outcome = await launch(fight);
+          if (outcome !== 'win' && (campaign || outcome !== 'skip')) break;
+        }
+        if (ending.length) {
+          const track = {3:'bgm_s-humanity', 4:'bgm_s-bond', 5:'bgm_s-sacrifice'}[fight];
+          if (track) {
+            game.menuTrack = track;
+            game.audio?.music(track);
+          }
+          await story(ending);
+        }
         if (id === '2-2' && !back) await harbourFilm(game,'coat');
         if (id === '5-2' && !back) {
           const { showLanternEnding } = await import('./ending.js');
           await showLanternEnding(game);
         }
-        if (back || one) break;
+        if (back) break;
+        if (campaign) game.save.completeStory(id, game.data.progression);
+        if (one || (campaign && id === '5-2')) break;
       }
     } catch (err) {
       console.error(err);
-      game.hud.overlay(t('quick.mode'), t('quick.loadFailed'), [[t('map.title'), () => {}]]);
+      game.hud.overlay(t(campaign ? 'story.continue' : 'quick.mode'), t('quick.loadFailed'), [[t('map.title'), () => {}]]);
     } finally {
       busy = false; game.storyOn = false;
       root.classList.remove('ew-reviewing');
@@ -145,10 +169,12 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       busy = false;
     }
   }
+  const route = { run, toMap, finishMaze: () => run('6-1', true, false, true) };
+  if (campaign) return route;
   const play = document.createElement('button');
   play.type = 'button'; play.className = 'ew-play-story ew-quick-trigger';
   play.textContent = t('quick.story');
   play.addEventListener('click', () => run(order[0]));
   root.querySelector('.wm-foot').prepend(play);
-  return { run, toMap, showcase, finishMaze: () => run('6-1', true, false, true) };
+  return { ...route, showcase };
 }

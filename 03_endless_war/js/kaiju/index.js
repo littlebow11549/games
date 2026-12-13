@@ -25,7 +25,7 @@ async function launchKaiju(game, n, opts) {
   if (!response.ok) throw new Error('Kaiju data unavailable');
   const data = await response.json();
   data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
-  const form = n === 6 && game.evaluating ? opts.form : null;
+  const form = n === 6 ? opts.form : null;
   if (form === 'mirror') {
     Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, cpuHit:0.45 });
   } else if (form === 'true') {
@@ -60,7 +60,7 @@ async function launchKaiju(game, n, opts) {
       opts.onExit?.(outcome);
     } });
     b.form = form;
-    if ((game.evaluating && game.flags?.director && n <= 5) || (n === 2 && game.flags?.seaStory)) {
+    if (((opts.extended || (game.evaluating && game.flags?.director)) && n <= 5) || (n === 2 && game.flags?.seaStory)) {
       let boat;
       if (n === 2) {
         b.interludeAbort = new AbortController();
