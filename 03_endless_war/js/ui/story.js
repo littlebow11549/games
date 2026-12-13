@@ -64,7 +64,7 @@ export const MIRROR_BEATS = {
   frag1:['crossings'], frag2:['seaEcho'], frag3:['reverseTrain'], frag4:['pitEcho'],
   frag5:['eyeEcho'], study:['studyLens'], belltower:['beforeBell'],
 };
-const seaBeats = { boss_intro:['net'], after_duel:['cg08','harbour'] };
+export const SEA_BEATS = { boss_intro:['net'], boss_awaken:['tideWings'], after_duel:['cg08','harbour'] };
 const inserts = new Map();
 export async function loadCityScript(fetchJson) {
   try {
@@ -89,7 +89,7 @@ export function playBeat(g, timings, after = () => {}) {
   const films = [];
   for (const tm of [].concat(timings)) {
     const key = `${id}:${tm}`, list = id === '6-1' ? MIRROR_BEATS[tm] : id === '2-2' && g.stage.tides
-      ? (g.flags?.director ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      ? (g.flags?.director ? SEA_BEATS[tm] : tm === 'after_duel' ? ['cg08'] : null)
       : g.flags?.director && id === '2-1' ? PORT_BEATS[tm]
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     const shot = typeof document !== 'undefined' && g.stage.tides && (id === '2-1'
@@ -119,15 +119,25 @@ export function playBeat(g, timings, after = () => {}) {
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }
-// 繪好的群戲與動作鏡頭保留原構圖，避免同一角色再以半身像遮住動作。
+// 群戲與動作鏡頭用靠近字幕的半身像，保留畫面上方的敘事。
 const FULL_SHOTS = new Set([
   'cg01_sos','cg01_rain','cg05_lesson','cg06_hat','cg12_names','mirror_hat',
   'cg02_brief','cg03_brief','cg07_brief','cg08_brief','cg09_brief','cg10_brief',
   'cg13_brief','cg14_brief','cg15_brief','cg16_brief','mirror_brief',
-  'cg09_echo','cg09_rail','cg10_bo','cg13_cell','cg14_bashe','cg14_order',
+  'cg08_order','cg08_core','cg08_wings','cg09_echo','cg09_rail','cg10_bo','cg13_cell','cg14_bashe','cg14_order',
   'cg15_archive','cg15_guard','cg16_ring','cg16_bridge','cg17',
 ]);
-const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
+const CAST = new Set(['weiyan','shenting','baizhi','yueli','hailan','shipo','yanlie','baichong','zhuyan','queen','shu','hu','dragon','xingtian']);
+export function portraitSource(line) {
+  if (!line || line.speaker === 'narration') return null;
+  if (line.portrait) return line.portrait;
+  if (line.speaker === 'sijing') {
+    if (line.img === 'cg21') return 'portrait_sijing_mask';
+    if (line.img === 'mirror_crack') return 'portrait_sijing_mirror';
+    return 'portrait_sijing_dean';
+  }
+  return CAST.has(line.speaker) ? 'portrait_' + line.speaker + '_neutral' : null;
+}
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
 const url = (id) => id.startsWith('keyart_') ? `assets/runtime/bg/${id}.webp?v=${V()}` : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
@@ -175,7 +185,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     const lines = storyLines(ids, shownFilms), total = lines.length;
     if (!total) { resolve(false); return; }
     const el = document.createElement('div'); el.id = 'story'; if (reduce) el.classList.add('still');
-    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><img alt="" draggable="false"><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
+    el.innerHTML = '<img class="st-img" alt="" draggable="false"><div class="st-cap"><div class="st-who" hidden><b></b></div><p></p><div class="st-foot"><span class="st-prog"></span><small></small></div></div><div class="st-actions"><button type="button" class="st-mode ew-cinematic-action"><span aria-hidden="true"></span></button><button type="button" class="st-skip"></button></div>';
     const review = !compact && (ids.every((id) => WAIST_UP_CGS.has(id)) || new URLSearchParams(location.search).get('storyUI') === 'review');
     el.classList.toggle('kj-story', compact);
     el.classList.toggle('dialog-review', review);
@@ -191,13 +201,8 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     p.id = 'story-current-line';
     p.setAttribute('aria-live', 'polite');
     p.setAttribute('aria-atomic', 'true');
-    const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
+    const who = el.querySelector('.st-who'), whoName = who.querySelector('b');
     const portraitCache = new Map();
-    const portraitSource = line => {
-      if (!line || FULL_SHOTS.has(line.img) || line.img.startsWith('mirror_') || (line.img === 'cg21' && line.speaker === 'sijing')) return null;
-      return line.portrait || (line.speaker === 'sijing' ? 'portrait_sijing_dean'
-        : AVATARS.has(line.speaker) ? `portrait_${line.speaker}_neutral` : null);
-    };
     const portraitFor = (source) => {
       if (!portraitCache.has(source)) {
         const node = new Image();
@@ -222,7 +227,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       return sceneCache.get(id);
     };
     skip.textContent = t('story.skip'); let i = 0, done = false, cur = null, loading = false;
-    let waitTimer, cancelSceneWait, autoTimer;
+    let waitTimer, portraitTimer, cancelSceneWait, autoTimer;
     let auto = save?.settings.storyAuto === true;
     const gate = document.getElementById('rotate');
     const blocked = () => document.hidden || (compact ? innerWidth < innerHeight : gate?.classList.contains('on'));
@@ -244,26 +249,18 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       p.textContent = t(l.key); prog.textContent = `${i + 1}/${total}`;
       const named = l.speaker !== 'narration' && hasKey(`story.name.${l.speaker}`);
       who.hidden = !named; who.dataset.speaker = l.speaker;
-      if (named) {
-        whoName.textContent = t(`story.name.${l.speaker}`);
-        whoImg.hidden = review || !AVATARS.has(l.speaker);
-        if (!whoImg.hidden) whoImg.src = `assets/runtime/portraits/avatar_${l.speaker}.webp?v=${V()}`;
-      }
-      if (review) {
-        const source = portraitSource(l);
-        if (source !== visibleSource) {
-          bust?.remove(); bust = null; visibleSource = null;
-          // 立繪未解碼時先留原 CG，避免套上失焦背景卻沒有正確角色。
-          el.classList.remove('st-speaking');
-          const lineIndex = i;
-          if (source) portraitFor(source).then((node) => {
-            if (!node || done || i !== lineIndex) return;
-            img.after(node); bust = node; visibleSource = source;
-            el.classList.add('st-speaking');
-          });
-        }
-        const upcoming = portraitSource(lines[i + 1]);
-        if (upcoming) portraitFor(upcoming);
+      if (named) whoName.textContent = t(`story.name.${l.speaker}`);
+      const source = portraitSource(l);
+      el.classList.toggle('st-inset', !compact && (FULL_SHOTS.has(l.img) || l.img.startsWith('mirror_') || l.img === 'cg21'));
+      if (source !== visibleSource) {
+        bust?.remove(); bust = null; visibleSource = null;
+        el.classList.remove('st-speaking');
+        const lineIndex = i;
+        if (source) portraitFor(source).then(node => {
+          if (!node || done || i !== lineIndex) return;
+          img.after(node); bust = node; visibleSource = source;
+          el.classList.add('st-speaking');
+        });
       }
       hint.textContent = t(i + 1 < total || ids.some(id => inserts.has(id) || reviewImages.has(id)) ? 'story.next' : 'story.go');
     };
@@ -272,7 +269,11 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       const candidate = compact || l.img === cur ? null : sceneFor(l.img);
       const nextScene = lines.find((line, index) => index > i && line.img !== l.img);
       if (!compact && nextScene) sceneFor(nextScene.img);
-      if (candidate) {
+      const source = portraitSource(l);
+      const portrait = source && source !== visibleSource ? portraitFor(source) : null;
+      const upcoming = portraitSource(lines[i + 1]);
+      if (upcoming) portraitFor(upcoming);
+      if (candidate || portrait) {
         // 解碼之前不換字幕；快取落空時先留上一個完整畫面。
         loading = true; el.setAttribute('aria-busy', 'true');
         hint.textContent = t('boot.loading');
@@ -280,16 +281,22 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
           cancelSceneWait = () => resolve(null);
           waitTimer = setTimeout(cancelSceneWait, reviewImages.has(l.img) || FULL_SHOTS.has(l.img) ? 15000 : 4500);
         });
-        const node = await Promise.race([candidate, deadline]);
-        clearTimeout(waitTimer); cancelSceneWait = null;
+        // Keep the previous shot intact until speaker and backdrop are both ready.
+        const ready = Promise.all([candidate, portrait && Promise.race([
+          portrait, new Promise(resolve => { portraitTimer = setTimeout(resolve, 2200); }),
+        ])]).then(([scene]) => scene);
+        const node = await Promise.race([ready, deadline]);
+        clearTimeout(waitTimer); clearTimeout(portraitTimer); cancelSceneWait = null;
         if (done) return;
-        loading = false; el.removeAttribute('aria-busy'); cur = l.img;
-        onScene?.(cur);
-        if (!reviewImages.has(cur)) el.classList.remove('in');
-        else el.classList.add('in');
-        if (node) { img.replaceWith(node); img = node; img.hidden = false; }
-        else { img.hidden = true; } // 缺圖或逾時時只保留新字幕，不拿舊 CG 冒充。
-        requestAnimationFrame(() => { if (!done) el.classList.add('in'); });
+        loading = false; el.removeAttribute('aria-busy');
+        if (candidate) {
+          cur = l.img;
+          onScene?.(cur);
+          el.classList.toggle('in', reviewImages.has(cur));
+          if (node) { img.replaceWith(node); img = node; img.hidden = false; }
+          else img.hidden = true;
+          requestAnimationFrame(() => { if (!done) el.classList.add('in'); });
+        }
       }
       paintLine(l);
       queueAuto();

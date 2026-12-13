@@ -70,6 +70,7 @@ export const mirrorShots = [
   ['light','loss5',4100],
 ];
 
+const lossCast = { unmask:'weiyan_sad', loss0:'baizhi_sad', loss1:'weiyan_angry', loss2:'weiyan_sad', loss3:'sijing_true' };
 function prepareShots() {
   const plates = new Map();
   for (const [shot] of mirrorShots) {
@@ -78,6 +79,12 @@ function prepareShots() {
     const path = shot.startsWith('loss') ? 'mirror/' + shot + '.png' : 'chapters/mirror_' + shot + '.webp';
     img.src = 'assets/review/' + path + '?v=' + globalThis.EW.VERSION;
     plates.set(shot,img.decode().then(() => img, () => null));
+  }
+  for (const actor of new Set(Object.values(lossCast))) {
+    const img = new Image();
+    img.className = 'loss-bust'; img.alt = '';
+    img.src = 'assets/runtime/portraits/portrait_' + actor + '.webp?v=' + globalThis.EW.VERSION;
+    plates.set(actor,img.decode().then(() => img, () => null));
   }
   return plates;
 }
@@ -99,8 +106,8 @@ async function collapse(game, frames, music) {
   try {
     for (const [shot,line,duration] of mirrorShots) {
       let timeout;
-      const frame = await Promise.race([frames.get(shot),new Promise(resolve => {
-        timeout = setTimeout(() => resolve(null),8000);
+      const [frame,actor] = await Promise.race([Promise.all([frames.get(shot), frames.get(lossCast[line])]),new Promise(resolve => {
+        timeout = setTimeout(() => resolve([]),8000);
       })]);
       clearTimeout(timeout);
       while (!visible()) await new Promise(requestAnimationFrame);
@@ -109,6 +116,8 @@ async function collapse(game, frames, music) {
         if (frame) layer.prepend(frame);
         current = frame;
       }
+      layer.querySelector('.loss-bust')?.remove();
+      if (actor) layer.append(actor);
       layer.dataset.shot = shot;
       caption.textContent = t('mirror.' + line);
       if (shot === 'fracture') game.audio?.play('sfx_nestcore_break',{ vol:.65 });

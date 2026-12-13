@@ -231,6 +231,11 @@ export class KaijuBattle {
       const p = document.createElement('p'), name = document.createElement('strong');
       name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
     }
+    // The enemy is already on the right of the arena. Give the hero a matching reply portrait.
+    const hero = new Image();
+    hero.alt = ''; hero.draggable = false;
+    hero.src = 'assets/runtime/portraits/portrait_weiyan_angry.webp?v=' + globalThis.EW.VERSION;
+    box.append(hero);
     this.v.el.append(box); this.battleTalk = box;
   }
   syncFinaleMusic() {

@@ -126,3 +126,37 @@ test('港區影片播過才省略對應旁白，保留海瀾的回憶與無影�
     assert.deepEqual(storyLines([id],['dock']),original);
   }
 });
+
+test('全章、回合插敘與真結局逐句對應發言者，旁白留原畫', async () => {
+  const {loadStory, loadCityScript, loadExtraChapter, storyLines, portraitSource} = await import('../../js/ui/story.js');
+  const read = async path => JSON.parse(fs.readFileSync(new URL(path,root)));
+  await loadStory(read);
+  await loadCityScript(read);
+  await loadExtraChapter(read);
+  const stages = Object.keys(await read('data/story/city-review.zh-Hant.json'));
+  const extra = await read('data/story/review.zh-Hant.json');
+  const ids = [...stages,...Object.keys(extra).filter(k=>Array.isArray(extra[k])&&k!=='cgs'),
+    ...scripts.cgs.map(c=>'cg'+String(c.cg).padStart(2,'0'))];
+  for (const line of storyLines(ids)) {
+    const file = portraitSource(line);
+    if (line.speaker==='narration') assert.equal(file,null);
+    else {
+      assert.ok(file && fs.existsSync(new URL('assets/runtime/portraits/'+file+'.webp',root)),line.key);
+      if (line.speaker === 'sijing' && line.img === 'cg21') assert.equal(file,'portrait_sijing_mask');
+    }
+  }
+});
+
+test('神殿先共鳴再播相柳，戰後通訊與護核各有劇照', async () => {
+  const {loadCityScript, storyLines, SEA_BEATS} = await import('../../js/ui/story.js');
+  const {chapter} = await import('../../js/ui/review.js');
+  await loadCityScript(async path=>JSON.parse(fs.readFileSync(new URL(path,root))));
+  const {scenes,ending} = chapter('2-2',true);
+  assert.deepEqual(scenes.slice(-2), [...SEA_BEATS.boss_intro,...SEA_BEATS.boss_awaken]);
+  const before = storyLines(scenes,['net']);
+  assert.equal(before.at(-1).img,'cg08_wings');
+  assert.equal(before.at(-1).speaker,'narration');
+  const after = storyLines(ending);
+  assert.ok(after.some(l=>l.img==='cg08_order' && l.speaker==='yanlie'));
+  assert.ok(after.some(l=>l.img==='cg08_core' && l.speaker==='yueli'));
+});

@@ -1156,3 +1156,24 @@ body:has(#kj) #cutin.on { z-index:9010; }
 @media (orientation:landscape) {
   body:has(#bossbar:not([hidden])) .ew-quick-bar:not(:has([open])) { left:31%; }
 }
+
+/* Keep the action readable behind a dialogue portrait. */
+#story.dialog-review .st-bust { mask-image:linear-gradient(black 80%,transparent 99%); }
+#story.dialog-review.st-speaking.st-inset .st-img { filter:none;transform:none; }
+#story.dialog-review.st-inset .st-bust {
+  width:min(42%,27vh);height:min(55%,40vh);left:0;right:auto;
+  bottom:calc(18px + var(--safe-b));object-position:center bottom;z-index:2;
+  filter:drop-shadow(2px 0 8px #06111dbb);
+}
+#story.dialog-review.st-inset.st-speaking .st-cap {padding-left:min(43%,26vh);padding-right:14px;}
+#story.dialog-review.st-inset.st-speaking .st-cap p {font-size:clamp(15px,4.25vw,19px);line-height:1.46;}
+#story.dialog-review.st-inset.st-speaking .st-foot {margin-left:0;}
+#kj .kj-banter > img {
+  position:absolute;right:99%;bottom:-4px;width:min(15vw,27vh);height:min(23vw,40vh);
+  object-fit:contain;object-position:bottom;mask-image:linear-gradient(black 75%,transparent);pointer-events:none;
+}
+#story.mirror-loss .loss-bust {
+  z-index:1;left:0;bottom:calc(25px + var(--safe-b));object-fit:contain;object-position:center bottom;
+  width:32%;height:32%;mask-image:linear-gradient(black 78%,transparent);
+}
+#story.mirror-loss:has(.loss-bust) p {padding-inline:34% 5%;text-align:left;}

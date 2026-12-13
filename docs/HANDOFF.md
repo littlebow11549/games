@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[海底神殿、角色半身與通訊劇照 i3](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i3)。
+
 《無盡之戰》[巨靈支援速度線 i2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i2)。
 
 《無盡之戰》[畢方蓄勢影片、各形態蓄勢與等大演出按鈕 i1](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213i1)。

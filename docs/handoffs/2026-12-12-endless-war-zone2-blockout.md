@@ -363,3 +363,29 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 ## 20261213i2
 
 - 五人支援橫幅沿用本人與巨靈圖，以各人主色分層收束，中央留給招式和角色。暫停同步凍結，減少動態呈靜態。303 項測試通過，Chromium 橫向檢查五人、暫停、收場與減少動態。
+
+## 20261213i3
+
+- 以 i2 為基底。i2 線上 59 個檔案位元核對完成。i3 的正式關卡、評測與劇情連播共用 SEA_BEATS，在九井喚醒後插入 tideWings，尾格銜接 harbour-rise；無影片以 tideRise 承接。戰後嚴烈以紅色通訊下令，金環收緊時海瀾母親失聲，三人拒絕收核，敲三下由白芷拉回。獨立劇照 cg08_wings、cg08_order、cg08_core 對應同名 endless_war_*.png，前者只用已補回手臂版。
+- OpenAI ImageGen 新繪。依專案角色設定集 sheet06/08/09、cast02/09–13、cg21、cg08、三位既有角色立繪與港區影片取景。保留透明母圖，逐格轉 WebP，檔案依下列雜湊。dialogue_harbour 2×2，每格 627px 方形，依序石破、白崇、嚴烈、朱厭人身。dialogue_divine 3×2，每格 512px 方形，依序儵、忽、西王母、刑天、燭龍、司鏡面具。劇情、群戲、鏡淵、戰中對話與支援使用發言人立繪，旁白不疊。整張設定圖不進首屏。
+- 305 項測試。Chromium 390×844 連播含略過戰鬥至真結局，橫式 844×390 戰鬥準備、戰中半身與直式 390×825 對話取景。圖層調整後已抽查戰前與神殿、授力。實體 iOS 待驗。第三至五章為劇情與巨靈戰，無可走迷宮。提交後由既有 Pages 分支部署。
+
+- `assets/source/pic/cinematics/endless_war_dialogue_divine.png` 1536x1024 3103561 B SHA256 3fdac4726e96026119eefe2678975cbf34d1b379ea3eb5230a1c2c780d11a1ad
+- `assets/source/pic/cinematics/endless_war_dialogue_harbour.png` 1254x1254 2242181 B SHA256 41e77cb54fa9db5c0b17cab984486999781324ac0f3462e43aa21df49fcd1ebf
+- `assets/source/pic/cinematics/endless_war_cg08_brief.png` 941x1672 3218008 B SHA256 0fafc5c4fa12c499753f3dab26b13ccc103e9983cbde48a8ba831d94b7ac19dd
+- `assets/source/pic/cinematics/endless_war_cg08_core.png` 941x1672 2675846 B SHA256 276b26caef093c79c645a47f04b7dc94ede36238a09b6a25989d14481026132b
+- `assets/source/pic/cinematics/endless_war_cg08_order.png` 941x1672 2560661 B SHA256 3799d7062821ca235773f7d89751a05b5c1caf7da01e4e596b26a41c28819494
+- `assets/source/pic/cinematics/endless_war_cg08_wings.png` 941x1672 2796108 B SHA256 c7c4fb8ec9e1e295c66e304df722b8f92bdcd8f16798b2ed6fb0f1621df04090
+- `assets/runtime/cg/cg08_wings.webp` 941x1672 512760 B SHA256 d45de246aaa59d76178a5714eb809069961d32225138d6e5e804532ade83bd6c
+- `assets/runtime/cg/cg08_order.webp` 941x1672 454786 B SHA256 33ad6b61630889a0394e0445ff5be77be6f6e172e079167d19712d1bd0ae1ef3
+- `assets/runtime/cg/cg08_core.webp` 941x1672 466740 B SHA256 c449ec8086232607f1bddd79128c08e7a2c43e28501e96719cf336b8a1bbf2ff
+- `assets/runtime/portraits/portrait_baichong_neutral.webp` 627x627 122346 B SHA256 557b266a8e5cf3de42feb498db6cf67372fb1dc541f68b29c3dc5ea92b8f22b1
+- `assets/runtime/portraits/portrait_dragon_neutral.webp` 512x512 144802 B SHA256 9a9c9c96c9cf0a0c3fc6b7fd29d8d56fc8b3d773177a845959c1b4c542fb87a2
+- `assets/runtime/portraits/portrait_hu_neutral.webp` 512x512 120608 B SHA256 802b7ce274eace26aecd6c4411c50f506763c5e709a20ac8c801159c21001939
+- `assets/runtime/portraits/portrait_queen_neutral.webp` 512x512 138972 B SHA256 6bff7e10d128929d28cd4fbb6b7f26d2e8c87f91937b4ba19bb6641ff3383741
+- `assets/runtime/portraits/portrait_shipo_neutral.webp` 627x627 141278 B SHA256 4e91c5363ba00a05f626b6a28e16578a0c6d4f2d26fe4650c222cc139c6285d7
+- `assets/runtime/portraits/portrait_shu_neutral.webp` 512x512 109288 B SHA256 ae36064f25c78f2303dd7f410a5bae4851e4ded1365c2a573be3340eb3852753
+- `assets/runtime/portraits/portrait_sijing_mask.webp` 512x512 98776 B SHA256 57baa4a61a010d2f505f1ebe924b92e1e431f04a78e910939e622b87aded07fc
+- `assets/runtime/portraits/portrait_xingtian_neutral.webp` 512x512 108500 B SHA256 d1effbcf5d4cbd6ca4d2108cc58dbb4d52b88de5ab0843ba407237da9edcd1d2
+- `assets/runtime/portraits/portrait_yanlie_neutral.webp` 627x627 116844 B SHA256 7957ea008b1466d51feaf8e6b0ba19c39ee2b47e49532f9dc3f6cf853299c4cc
+- `assets/runtime/portraits/portrait_zhuyan_neutral.webp` 627x627 116084 B SHA256 6e4bdb81e2f20426aa85f8f8ea067bca4a89373351f041f819c55d86ad1d09a6
