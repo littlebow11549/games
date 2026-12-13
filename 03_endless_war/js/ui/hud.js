@@ -45,7 +45,10 @@ export class Hud {
     this.skillNames = new Map();
     for (const h of g.data.heroes.heroes) for (const k of [h.attack, h.ult, h.dodge, ...(h.skills ?? [])]) if (k?.id && k.nameZh) this.skillNames.set(k.id, k.nameZh);
     this.bossFoe = null; this.toastT = 0; this.toastDelay = 0; this.bannerT = 0; this.hold = false;
-    g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
+    this.refreshParty();
+  }
+  refreshParty() {
+    this.g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
 
   toast(text) {
@@ -77,7 +80,13 @@ export class Hud {
     else this.el.boss.classList.remove('arriving');
   }
   /** 喚醒提示：靠近倒地的首領時顯示長按互動的進度。 */
-  holdPrompt(show, frac) { this.hold = show; this.el.hold.hidden = !show; this.el.interact.hidden = !show; this.el.holdFill.style.width = `${Math.min(1, frac) * 100}%`; }
+  holdPrompt(show, frac, label = null) {
+    if (show && label !== this.holdLabel) {
+      this.holdLabel = label;
+      this.el.hold.querySelector('span').textContent = t(label ? label + '.hold' : 'awaken.prompt');
+      this.el.interact.querySelector('b').textContent = t(label || 'act.interact');
+    }
+    this.hold = show; this.el.hold.hidden = !show; this.el.interact.hidden = !show; this.el.holdFill.style.width = `${Math.min(1, frac) * 100}%`; }
 
   update(dt) {
     const g = this.g, P = g.party, od = g.overdrive;

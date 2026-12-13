@@ -64,7 +64,7 @@ test('1-1 廣場貼牆及貼鎖清場後，角色能立刻退回房內', () => {
   }
 });
 
-for (const id of ['1-1', '1-2']) {
+for (const id of ['1-1', '1-2', '2-1', '2-2']) {
   test(`${id} 逐段走完所有通道，鎖門須解鎖、單向門禁止反走`, () => {
     const { party, stage } = setup(id);
     const h = party.active;

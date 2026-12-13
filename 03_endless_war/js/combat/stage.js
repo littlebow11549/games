@@ -1,4 +1,5 @@
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
+import { Tides } from '../world/tides.js';
 import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-depths.js';
 import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
@@ -22,7 +23,7 @@ export class Stage {
     this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
     // 共用隊伍最大移動半徑，避免貼橋邊換人後站進牆內。
-    if (id === '1-1' || id === '1-2' || id === '6-1') {
+    if (d.tides || id === '1-1' || id === '1-2' || id === '6-1') {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
     this.map = buildMap(d); this.checkpoint = this.map.start;
@@ -39,6 +40,7 @@ export class Stage {
     const s = this.map.byId[this.map.start];
     this.startPos = { x: s.cx, z: s.cz + 1 };
     this.activeLocks = this.map.links.filter((l) => l.lock);
+    if (d.tides && g.evaluating) this.tides = new Tides(this, d.tides);
     if (id === '6-1') this.scenery = installDepths(this);
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
@@ -50,7 +52,7 @@ export class Stage {
     if (this.core && !this.core.dead && !this.core.mesh.userData.coreArt) mountCore(this.core, bundle.prop_nestcore);
   }
 
-  get objective() { return OBJECTIVES[this.id](this.keys, this); }
+  get objective() { return this.tides?.objective() ?? OBJECTIVES[this.id](this.keys, this); }
   get activeRoom() { return this.sealed ? this.map.byId[this.sealed] : this.current; }
 
   addPickup(room, kind, color, tag) {
@@ -129,11 +131,13 @@ export class Stage {
     // 出生預警 -> 實體
     this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
     for (const rm of this.map.rooms) { const st = this.rooms[rm.id]; if (st.active) this.updateFight(rm, st, dt); }
+    if (!this.done && !g.paused) this.tides?.update(dt);
     if (this.awakenFoe) this.updateAwaken(dt, h);
   }
 
   // ---------- 喚醒（首領倒地後按住互動鍵） ----------
   onBossDown(b) {
+    this.tides?.stopHazards();
     this.awakenFoe = b; this.hold = 0; this.g.hud.bossBar(null);
     const prompt = () => this.g.hud.banner(t('awaken.down'), t('awaken.downSub', { name: b.def.nameZh }));
     // 雷神塔：倒地時交代墜落；若傷害跳過末階段，依序補播護人與墜落。
@@ -158,7 +162,7 @@ export class Stage {
     const beats = this.id === '3-2' ? ['boss_fight', 'boss_end', 'after_boss']
       : this.id === '5-2' ? ['boss_mid', 'boss_final', 'boss_awaken'] : ['boss_mid', 'boss_awaken'];
     this.beat(beats, () => {
-      if (g.flags?.director && this.id === '1-2') {
+      if (this.tides || (g.flags?.director && this.id === '1-2')) {
         this.pendingSummon = sm;
         g.awakening = false;
         this.complete();
@@ -185,6 +189,7 @@ export class Stage {
 
   enterRoom(r) {
     const g = this.g, st = this.rooms[r.id];
+    this.tides?.enter(r);
     g.hud.setRoom(r.name || r.label);
     g.camRig.setBoss(r.type === 'boss');
     g.party.bf.roomEnter();
@@ -207,7 +212,7 @@ export class Stage {
       });
     } else {
       g.hud.banner(t('banner.encounter'), r.name || r.label);
-      this.nextWave(r, st);
+      if (!this.tides || r.id !== 'tidehall') this.nextWave(r, st);
     }
   }
 
@@ -220,8 +225,9 @@ export class Stage {
     const alive = live + q.length;
     for (let room = cap - live; q.length && room > 0; room--) this.spawnTelegraphed(q.shift(), r);
     const waves = r.fight.waves;
-    if (st.wave < waves.length - 1 && (alive <= st.waveSize * 0.35 || st.t > 12)) this.nextWave(r, st);
-    else if (st.wave >= waves.length - 1 && alive === 0) this.clearRoom(r, st);
+    const trigger = this.tides?.waveReady(r, st) ?? (alive <= st.waveSize * .35 || st.t > 12);
+    if (st.wave < waves.length - 1 && trigger) this.nextWave(r, st);
+    else if (st.wave >= waves.length - 1 && alive === 0 && !this.tides?.blocked(r)) this.clearRoom(r, st);
   }
 
   nextWave(r, st) {
@@ -243,7 +249,7 @@ export class Stage {
   }
 
   spawnTelegraphed(id, r) {
-    const p = this.spawnPoint(r);
+    const p = this.tides?.spawn(r,id) ?? this.spawnPoint(r);
     const tel = this.g.fx.groundArt?.show('spawn', p, 0.9, 0.45) ?? this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
     this.pending.push({ t: 0.45, room: r.id, fn: () => { tel.remove(); if (this.sealed === r.id || this.rooms[r.id].active) { const f = this.spawnNow(id, p.x, p.z); f.room = r.id; } } });
   }
@@ -253,6 +259,7 @@ export class Stage {
     if (id === 'beast06' && this.id === '6-1') mirrorSentinel(def);
     const f = new Foe(this.g, def, x, z);
     this.scenery?.attachGuard?.(f);
+    this.tides?.art?.actor(f);
     if (id === 'prop_nestcore') mountCore(f, this.art?.prop_nestcore);
     this.g.foes.push(f);
     return f;
@@ -289,6 +296,7 @@ export class Stage {
       return;
     }
     if (r.grants) this.grant(r.grants);
+    if (this.tides && r.id === 'lighthouse') { this.complete(); return; }
     const offer = () => {
       if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
     };
@@ -346,8 +354,10 @@ export class Stage {
   clearForQuickPass() {
     if (!(this.g.flags.quickPass || this.g.flags.dev) || this.done) return false;
     this.done = true; this.pending = [];
+    this.tides?.hide(); this.tides?.stopHazards();
     this.g.hud.bossBar(null);
     if (this.id === '1-2') this.beat(this.g.flags?.director ? CITY_BEFORE : ['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
+    else if (this.tides && this.id === '2-2') this.beat('boss_intro', () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
   }
@@ -371,6 +381,8 @@ export class Stage {
       queueMicrotask(() => {
         if (g.stage === this) void g.review.finishMaze();
       });
+    } else if (this.tides && this.id === '2-2') {
+      void g.cityShowdown(this, result);
     } else if (this.id === '1-2' && (preview || this.awakenedBossId === 'beast01')) {
       void g.cityShowdown(this, result);
     } else if (this.id === '5-2' && !preview) {
@@ -385,6 +397,9 @@ export class Stage {
 
   /** 全滅後重來：把隊伍送回指定房間（房間重置），隊員補滿。祝福與已通過的房間保留。 */
   respawnAt(roomId) {
+    if (this.tides?.escortFailed) roomId = 'lighthouse';
+    if (this.awakenFoe) this.g.hud.holdPrompt(false,0);
+    this.tides?.retry();
     const g = this.g, r = this.map.byId[roomId];
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
     g.foes.length = 0; g.projectiles.clear(); g.fx.clear(); this.pending = []; this.sealed = null; this.queues = {};
@@ -397,6 +412,8 @@ export class Stage {
   }
 
   dispose() {
+    if (this.awakenFoe) this.g.hud.holdPrompt(false,0);
+    this.tides?.dispose();
     this.scenery?.dispose();
     removeRoom(this);
     this.g.scene.remove(this.box.group); this.box.dispose();
@@ -413,8 +430,9 @@ export class Stage {
   /** 開發用：直接把隊伍送到首領房（並解開所有鑰匙）。 */
   jumpToBoss() {
     const g = this.g;
-    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '6-1': ['lens', 'bell'] }[this.id];
+    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '6-1': ['lens', 'bell'] }[this.id];
     for (const k of keys) this.grant(k);
+    this.tides?.retry();
     const r = this.map.byId[this.map.goal];
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
     g.foes.length = 0; this.sealed = null;

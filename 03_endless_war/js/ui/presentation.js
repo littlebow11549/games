@@ -247,6 +247,7 @@ export class Presentation {
     this.cut.push({ heroId, name, color, impactSound, resonance, sec: this.reduce() ? sec / 2 : sec, portrait, artKey });
   }
   skipCutIn() { this.cut.skip(); this.cutEl?.classList.remove('on'); }
+  resetCutIns() { this.cut.queue.length = 0; this.skipCutIn(); }
 
   // The stage normally preloads this art. Recheck during the same cut-in if
   // decoding is slower on first use; never restart the cut-in or replay its audio.

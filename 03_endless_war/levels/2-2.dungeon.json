@@ -3,6 +3,17 @@
  "format": "dungeon-v1",
  "title": "深海神殿",
  "zone": 2,
+ "tides": {
+  "team": ["weiyan","yueli","hailan"],
+  "water": [[32,19,48,24],[30,50,50,62],[29,96,49,105],[61,93,77,109]],
+  "deep": [], "slow":0.78,
+  "controls": {
+   "tidehall":{"x":40,"z":56,"action":"bell","sec":3,"steps":3},
+   "drain":{"x":69,"z":96,"action":"drain","sec":1.2,"steps":1}
+  },
+  "defense":{"sec":40,"interval":6,"warning":1.6,"radius":5,"pull":3.2},
+  "wells":{"radius":9,"interval":5.5,"warning":1.8,"pool":3.25,"damage":12}
+ },
  "order": 4,
  "difficulty": 3,
  "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",

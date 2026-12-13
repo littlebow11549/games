@@ -163,7 +163,7 @@
    "nameKey": "combat.hero.yueli.name", "nameZh": "月璃", "age": 15,
    "lineage": {"beastKey": "combat.beast.zhulong.name", "beastZh": "燭龍（晝夜）", "element": "light"},
    "role": "guard_support", "roleZh": "防護、支援",
-   "model": "model04", "idColor": null,
+   "model": "model04", "idColor": "#cf98ff",
    "stats": {"hp": 105, "speed": 6.2, "radius": 0.38, "height": 1.6, "dmgTakenMul": 1.0},
    "attack": {
     "id": "yueli_atk", "nameKey": "combat.atk.yueli_atk.name", "nameZh": "晝光弧", "kind": "melee_arc", "comboReset": 0.6,
@@ -207,7 +207,7 @@
    "nameKey": "combat.hero.hailan.name", "nameZh": "海瀾", "age": 15,
    "lineage": {"beastKey": "combat.beast.wenyao.name", "beastZh": "文鰩魚", "element": "water"},
    "role": "mobile_ranged", "roleZh": "機動遠攻",
-   "model": "model05", "idColor": null,
+   "model": "model05", "idColor": "#12baff",
    "stats": {"hp": 100, "speed": 6.4, "radius": 0.38, "height": 1.66, "dmgTakenMul": 1.0},
    "attack": {
     "id": "hailan_atk", "nameKey": "combat.atk.hailan_atk.name", "nameZh": "水刃", "kind": "projectile", "comboReset": 0.6,

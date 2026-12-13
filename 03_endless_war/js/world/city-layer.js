@@ -382,7 +382,7 @@ function fragments(map,lamps) {
 }
 
 // Re-skin the existing shutter mesh; lock IDs, bounds and unlock event stay with Stage.
-function shutter(mesh,vertical) {
+export function shutter(mesh,vertical) {
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
   const ctx=canvas.getContext('2d');
   const line=(color,width,...points)=>{

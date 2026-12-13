@@ -83,6 +83,7 @@ export class Game {
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup();
     if (this.cityReview) this.audio?.preload((this.audio.catalog.movement ?? []).map(s => s.id));
+    if (this.party.selectTeam(id)) this.hud.refreshParty();
     this.foeOverlays?.warm(); this.fx.warm();
     const members = this.party.heroes.map(h => h.id);
     this.pres.warm(members);
@@ -96,13 +97,13 @@ export class Game {
     this.party.reset(s.x, s.z); this.camRig.setBoss(false); this.camRig.snap(s.x, s.z);
     const liveStage = this.stage;
     for (const hero of this.party.heroes) enableHero(hero, null);
-    if (id === '1-1' || id === '1-2' || id === '6-1') {
+    if (liveStage.tides || id === '1-1' || id === '1-2' || id === '6-1') {
       for (const hero of this.party.heroes) {
         heroArt(hero.def.model).then(model => {
           if (this.stage === liveStage) enableHero(hero, model, this.cityReview);
         });
       }
-      if (id !== '6-1') levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });
+      if (!liveStage.tides && id !== '6-1') levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });
     }
     this.closeOpening?.();
     this.root.querySelector('#title').hidden = true;
@@ -120,6 +121,7 @@ export class Game {
 
   // 1-2 的喚醒劇情直接進決戰。失敗可在決戰內再戰，離開不當作獲勝。
   async cityShowdown(stage, result) {
+    this.pres?.resetCutIns?.();
     const current = () => this.stage === stage;
     const skippable = this.flags.dev || this.flags.quickPass;
     this.paused = true;
@@ -130,14 +132,15 @@ export class Game {
       this.storyOn = false;
       this.input.reset();
       if (outcome === 'win' || (outcome === 'skip' && skippable)) {
-        if (this.flags.director) stage.beat('after_duel', result);
+        if (this.flags.director || stage.id === '2-2') stage.beat('after_duel', result);
         else result();
       } else this.toMenu();
     };
     try {
       const { startKaiju } = await import('../kaiju/index.js');
-      if (current()) await startKaiju(this, 1, {
-        intro: true, skippable, difficulty: this.save.settings.difficulty,
+      const duel = stage.id === '2-2' ? 2 : 1;
+      if (current()) await startKaiju(this, duel, {
+        intro: duel === 1, skippable, difficulty: this.save.settings.difficulty,
         canStart: current, onExit: exit,
       });
     } catch (error) {
@@ -158,6 +161,7 @@ export class Game {
   }
 
   cleanup() {
+    this.pres?.resetCutIns?.();
     this.footfalls?.reset();
     this.foeOverlays?.clear();
     if (this.flags.bossBanner) this.hud.bossBar(null);

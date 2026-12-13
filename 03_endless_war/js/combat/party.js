@@ -18,22 +18,37 @@ export class Party {
     this.contact = new Contact();
     const H = g.data.heroes;
     this.common = H.common;
-    this.heroes = HERO_ORDER.map((id) => {
+    this.pool = new Map();
+    this.createHero = id => {
       const d = H.heroes.find((h) => h.id === id);
       const mesh = modelRoot(d.model);
       mesh.visible = false;
       g.scene.add(mesh);
       return { def: d, id, name: d.nameZh, color: hex(d.idColor), css: d.idColor, hp: d.stats.hp, maxHp: d.stats.hp, alive: true, radius: d.stats.radius, height: d.stats.height, mesh, x: 0, z: 0, vx: 0, vz: 0, face: { x: 0, z: 1 }, cds: {}, combo: 0, comboT: 0 };
-    });
+    };
+    this.selectTeam();
     this.idx = 0;
     this.zones = []; this.bf = new BlessFx(g); this.lastSwitch = null;
     this.targetLock = new TargetLock(g);
     this.reset();
   }
 
+  selectTeam(stage) {
+    const ids = this.g.levels?.[stage]?.tides?.team ?? HERO_ORDER;
+    if (this.heroes?.every((h,i) => h.id === ids[i])) return false;
+    for (const h of this.heroes ?? []) h.mesh.visible = false;
+    this.heroes = ids.map(id => {
+      if (!this.pool.has(id)) this.pool.set(id, this.createHero(id));
+      return this.pool.get(id);
+    });
+    this.idx = 0;
+    return true;
+  }
+
   get active() { return this.heroes[this.idx]; }
 
   reset(x = 0, z = 0) {
+    this.barrier = this.dome = null;
     this.targetLock?.reset();
     this.contact.reset();
     for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.artCue = null; h.artSpeed = 0; h.artFacing = null; h.mesh.visible = false; }
@@ -51,6 +66,18 @@ export class Party {
     const g = this.g, h = this.active, C = this.common;
     const startX = h.x, startZ = h.z;
     for (const k in h.cds) h.cds[k] = Math.max(0, h.cds[k] - dt);
+    if (this.barrier && (this.barrier.sec -= dt) <= 0) this.barrier = null;
+    if (this.dome) {
+      const z = this.dome;
+      z.next -= dt;
+      for (const f of g.foes) {
+        if (f.dead || Math.hypot(z.x-f.x,z.z-f.z) > z.r + f.radius) continue;
+        f.wet = .12; f.wetSlow = z.slow;
+        if (z.next <= 0) this.dealDamage(f,z.pulseDmg,{skill:true});
+      }
+      if (z.next <= 0) { z.next += z.sec/z.pulses; g.fx.ring(z.x,z.z,z.r,0xffeea9); }
+      if ((z.left -= dt) <= 0) this.dome = null;
+    }
     this.atkLock -= dt; this.dodgeCd = Math.max(0, this.dodgeCd - dt); this.iframe -= dt; this.switchCd = Math.max(0, this.switchCd - dt); this.dodgeWin -= dt; this.hurtFlash -= dt; this.castLock -= dt;
     h.comboT -= dt; this.bf.update(dt);
     if (h.comboT <= 0) h.combo = 0;
@@ -68,7 +95,7 @@ export class Party {
     const ml = Math.hypot(mv.x, mv.z);
     const locked = this.cast || this.dash;
     if (!locked && !this.dodge) {
-      let sp = h.def.stats.speed * this.mods().speedMul * this.bf.speedMul(h) * od.moveMul * (this.atkLock > 0 ? C.attackMoveScale : 1);
+      let sp = h.def.stats.speed * (g.stage?.tides?.speed(h) ?? 1) * this.mods().speedMul * this.bf.speedMul(h) * od.moveMul * (this.atkLock > 0 ? C.attackMoveScale : 1);
       if (ml > 0.05) {
         const d = { x: mv.x / Math.max(1, ml), z: mv.z / Math.max(1, ml) };
         h.vx = d.x * sp; h.vz = d.z * sp;
@@ -142,6 +169,8 @@ export class Party {
     const crit = Math.random() < C.critChance;
     const bm = this.bf.dealMod(foe, o);
     dmg = (dmg * bm.mul + bm.add) * this.mods().dmgMul * g.overdrive.mods(this.active).dmgMul * (crit ? C.critMul : 1);
+    const z = this.dome;
+    if (z && Math.hypot(foe.x-z.x,foe.z-z.z) <= z.r + foe.radius) dmg *= z.enemyDmgTakenMul;
     const was = foe.hp;
     foe.hurt(dmg, { ...o, crit, contact: g.cityReview });
     if (g.cityReview && !(was > foe.hp)) return 0;
@@ -180,6 +209,12 @@ export class Party {
 
   applyHurt(dmg, o) {
     const g = this.g, h = this.active;
+    if (this.barrier) {
+      const absorbed = Math.min(this.barrier.hp,dmg);
+      this.barrier.hp -= absorbed; dmg -= absorbed;
+      if (this.barrier.hp <= 0) this.barrier = null;
+      if (dmg <= 0) { this.g.fx.ring(h.x,h.z,1.5,0xffefaf); return; }
+    }
     h.hp -= dmg; this.hurtFlash = 0.1;
     if (o) h.artCue = { name: 'hurt', sec: .24 };
     if (o) { this.iframe = Math.max(this.iframe, this.common.hurtIframe); g.addMeter(g.data.resonance.meter.gain.hurt); g.lastHit = o.name ? t('death.moveOf', { who: o.from?.name ?? t('death.enemy'), move: o.name }) : (o.from?.name ?? t('death.enemy')); g.shake(0.35); }
@@ -280,6 +315,31 @@ export class Party {
       if (!wave && !decal) g.fx.disc(h.x, h.z, r, h.color, 0.25);
     };
     switch (s.kind) {
+      case 'party_barrier':
+        this.barrier = {hp:h.maxHp*p.absorbPctMaxHp,sec:p.sec};
+        g.fx.ring(h.x,h.z,2,h.color,.55); break;
+      case 'debuff_dome':
+        this.dome = {...p,x:h.x,z:h.z,left:p.sec,next:0};
+        g.fx.disc(h.x,h.z,p.r,h.color,p.sec); break;
+      case 'blind_burst':
+        circle(p.r,p.dmg,{stun:p.stun}); g.overdrive.purify(p.overdrivePurify);
+        g.stage?.tides?.purify(h,p.r); break;
+      case 'push_wave': circle(p.r,p.dmg,{knock:p.knock}); break;
+      case 'dash_wave': case 'glide_volley': {
+        const target = this.nearest(h,8);
+        if (target) h.face = normalize(target.x-h.x,target.z-h.z);
+        const glide = s.kind === 'glide_volley', time = p.iframe ?? .24;
+        const trail = {dashDmg:p.dashDmg ?? p.bladeDmg, width:1.65, burstR:2.6,
+          burstDmg:p.waveDmg ?? p.bladeDmg,knock:p.waveKnock ?? 2};
+        this.dash = {t:time,dir:h.face,speed:(p.dist ?? p.glideDist)/time,p:trail,hit:new Set(),h};
+        this.iframe = Math.max(this.iframe,time);
+        if (glide) for (let i=0;i<p.blades;i++) {
+          const a = Math.atan2(h.face.x,h.face.z)+(i-(p.blades-1)/2)*.19;
+          g.projectiles.spawn({team:'hero',x:h.x,z:h.z,dir:{x:Math.sin(a),z:Math.cos(a)},
+            speed:15,range:9,r:.28,dmg:p.bladeDmg,color:h.color,hero:h,meta:o});
+        }
+        break;
+      }
       case 'dash_burst': { const t = this.nearest(h, 8); if (t) h.face = normalize(t.x - h.x, t.z - h.z); this.dash = { t: p.time, dir: { ...h.face }, speed: p.dist / p.time, p, hit: new Set(), h }; this.iframe = Math.max(this.iframe, p.iframe); break; }
       case 'spin_aoe': circle(p.r, p.dmg, { burn: p.burnDps ? { dps: p.burnDps, sec: p.burnSec } : null, knock: 4 }); break;
       case 'stomp': circle(p.r, p.dmg, { stun: p.stun, knock: 3 }, 'quake'); g.shake(0.4); break;
@@ -382,6 +442,19 @@ export class Party {
     g.audio?.playRef(bond ? 'sfx_hero_atk_heavy' : ult.id);
     const circle = (r, dmg, o) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { skill: true, ult: true, dir: normalize(f.x - h.x, f.z - h.z), ...o }); if (!animated) g.fx.disc(h.x, h.z, r, h.color, 0.4); };
     if (bond) this.finishBond(ult, h, circle, animated);
+    else if (ult.kind === 'miracle') {
+      for (const ally of this.heroes) {
+        if (ally.alive) this.heal(ally,ally.maxHp*p.healPct);
+        else { ally.alive=true; ally.hp=ally.maxHp*p.reviveAllPct; }
+        ally.dot=null;
+      }
+      this.iframe=Math.max(this.iframe,p.invulnSec);
+      g.fx.healMagic(h,6,1.28,'storm'); g.stage?.tides?.purify(h,6);
+    } else if (ult.kind === 'tidal_wave') {
+      for (const f of g.foes) if (!f.dead && hitShape({shape:'rect',len:p.len,w:p.w},h,h.face,f,f.radius))
+        this.dealDamage(f,p.dmg,{skill:true,ult:true,knock:p.knock,dir:h.face,heavy:true});
+      for (let i=1;i<=p.len;i+=2) g.fx.disc(h.x+i*h.face.x,h.z+i*h.face.z,p.w/2,h.color,.4);
+    }
     else if (ult.kind === 'leap_slam') circle(p.r, p.dmg, { burn: { dps: p.burnDps, sec: p.burnSec }, knock: 8, heavy: true });
     else if (ult.kind === 'multi_bolt') {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);

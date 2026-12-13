@@ -34,6 +34,7 @@ export const CITY_BEATS = {
   boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home'],
 };
 export const CITY_BEFORE = ['valve1','valve2','card','boss_intro','boss_mid','boss_awaken'];
+const seaBeats = { boss_intro:['net'], after_duel:['cg08','harbour'] };
 const inserts = new Map();
 export async function loadCityScript(fetchJson) {
   try {
@@ -56,7 +57,9 @@ const WAIST_UP_CGS = new Set(Object.values(STORY_CHAPTER_REVIEW).flat());
 export function playBeat(g, timings, after = () => {}) {
   const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
   for (const tm of [].concat(timings)) {
-    const key = `${id}:${tm}`, list = g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
+    const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
+      ? (g.flags?.director ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     if (list?.length && !seen.has(key)) { seen.add(key); ids.push(...list); }
   }
   if (!ids.length) { after(); return Promise.resolve(false); }

@@ -3,6 +3,17 @@
  "format": "dungeon-v1",
  "title": "沉沒港區",
  "zone": 2,
+ "tides": {
+  "team": ["weiyan","baizhi","yueli"],
+  "water": [[50,130,66,136],[20,97,29,113],[15,70,33,74],[46,63,59,68]],
+  "deep": [[54,131,59,134],[22,101,26,108]],
+  "slow": 0.66,
+  "controls": {
+   "sluice":{"x":24,"z":71,"action":"gate","sec":1.2,"steps":1},
+   "market":{"x":56,"z":61,"action":"bridge","sec":1.5,"steps":1}
+  },
+  "escort":{"x":56,"z":7,"hp":100,"interval":6,"warning":2.4,"damage":20}
+ },
  "order": 3,
  "difficulty": 2.5,
  "unit": "公尺（1 單位 = 1 m，與 scene.json 相同）；x 向東、y 向南（朝鏡頭）；房間 x、y 是西北角",
