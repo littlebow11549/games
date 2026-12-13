@@ -37,11 +37,10 @@ export class VoiceLimiter {
 }
 
 /** 依關卡與狀態決定 BGM ID（純函式）。 */
-export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, briefing = false, result = null, awakening = false } = {}) {
+export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, result = null, awakening = false } = {}) {
   if (phase !== 'combat') return menuTrack ?? (returned ? 'bgm_base' : 'bgm_title');
   if (result) return result === 'win' ? 'bgm_win' : 'bgm_lose';
   if (stageId === '6-1') return bellPuzzle ? MIRROR_TRACKS.bell : MIRROR_TRACKS.maze;
-  if (briefing) return 'bgm_briefing';
   if (awakening) return 'bgm_s-humanity';
   const z = String(stageId)[0];
   if (roomType === 'boss' && fighting) {

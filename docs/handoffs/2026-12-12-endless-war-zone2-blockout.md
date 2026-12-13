@@ -279,3 +279,69 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 
 - `assets/review/chapters/mirror_anchor.webp` 941x1672 676630 B SHA256 ae984131562fa486d5df354e30a3f39e522485f3b2118cbcc7444b63d817af19
 - `assets/source/pic/cinematics/endless_war_mirror_anchor.png` 941x1672 3311808 B SHA256 7c344eec85ab6d17a5e5c0f2bd907296fdd913804521e5fb6f5b30b5615516c2
+
+## 20261213h9
+
+- 十一關戰前商議各用一幅專圖。05〈作戰前夜〉在簡報圖載入後開始，第一關先求救、裂變、最後鐵路，再到司鏡投影桌。連播用行動圖接區域曲，實玩由 startStage 接手，鏡淵迷宮沿用 33，古鐘 31。保留獨立首領與劇情曲。
+- 新增首次巨靈化訓練回憶、月璃遺忘與逆鏡歸還、黃帽子小滿、六人分工。3-1 至 5-2 用圖文呈現迷宮，仍無可走迷宮，三場巨靈實戰。6-1 七房觸發，快速通關補未播段落。避免舊 build-public-story 覆寫擴充台本。
+- 共 29 張新 CG，含十一張戰前商議。PNG 原畫、同尺寸 WebP 96 與圖像提示詞見 assets/records/story-inserts-h9.json。附來源與輸出校驗。待使用者驗收。
+- 301 項測試通過。Chromium 手機尺寸測得五個迷宮從作戰前夜切換並播放該關曲、連播十一處戰前起樂。正式存檔測試用已解鎖進度，模擬七房清場、敲鐘、加速雙戰獲勝至真結局及回圖。未測實體 iPhone。
+
+- `assets/source/pic/cinematics/endless_war_cg09_rail.png` 941x1672 3685804 B SHA256 6460507d0f5ad5374edfd9320201ccf93567149af25b7f54dc8ee53f39f6cfc6
+- `assets/runtime/cg/cg09_rail.webp` 941x1672 913552 B SHA256 0992ab3dc31f74469e7d46ef77fecbe834801ed1f0fb35e99f15eef81d97b022
+- `assets/source/pic/cinematics/endless_war_cg10_bo.png` 941x1672 3302009 B SHA256 4146cc64c6e6a091e6ad637488d710af8e363c468bba4785a1b86b325651260a
+- `assets/runtime/cg/cg10_bo.webp` 941x1672 794648 B SHA256 533d56a709aaf08e78fb063d857cc13838466c6036df9caf05f61a1b07d7a6da
+- `assets/source/pic/cinematics/endless_war_cg13_cell.png` 941x1672 3019775 B SHA256 b88874bad93fe5df1113f9f3645862694f74cf880f124fdd7f152dd6564c1277
+- `assets/runtime/cg/cg13_cell.webp` 941x1672 677404 B SHA256 75ab79114aaa92590a0ce465e1f5bca1a736cc42652f3a7c31db09dab030b74b
+- `assets/source/pic/cinematics/endless_war_cg14_bashe.png` 941x1672 3333676 B SHA256 0d9bedcc10475a5354418ea7c76081b3742bebe356f7cffa9b1ffdcc0f65e647
+- `assets/runtime/cg/cg14_bashe.webp` 941x1672 811432 B SHA256 f8225cc95141b2b9a22381bce83bdca38b52f5f069d5e925aae77f40ebe571e0
+- `assets/source/pic/cinematics/endless_war_cg15_archive.png` 941x1672 3034588 B SHA256 14a9a20be9f02bbda8c84df361421d6410bda0981baa135fc0c5b434c4a5fc77
+- `assets/runtime/cg/cg15_archive.webp` 941x1672 685588 B SHA256 786af4a0b643d72ede64a2d4bb62d3291b2277d5ac3cb4f751330d7e4d021949
+- `assets/source/pic/cinematics/endless_war_cg16_bridge.png` 941x1672 2950984 B SHA256 f1823293753d103023e51ec2ad2c91cf43037b6e57f3916fd33ad76c36d4658e
+- `assets/runtime/cg/cg16_bridge.webp` 941x1672 667292 B SHA256 3ea88ca64f4d64f7b3f552f847af353b548b90da8bc0e8121ba8abe526d2967d
+- `assets/source/pic/cinematics/endless_war_mirror_unity.png` 941x1672 3333367 B SHA256 b89c2b025e6a618526cd35d6fbe806e36d9ecafb7117f168d16b343733fb9ded
+- `assets/review/chapters/mirror_unity.webp` 941x1672 783108 B SHA256 42d45c3eeedbde1b786b027d840f037f1592c1c32c6790c8482c6d2c0e6f29cf
+- `assets/source/pic/cinematics/endless_war_cg09_echo.png` 941x1672 3357897 B SHA256 1f5d4f2dc6bc653e6d4d189e3fc8e88848399892e983b73399b05f965eb299bb
+- `assets/runtime/cg/cg09_echo.webp` 941x1672 799728 B SHA256 2d294cf6a5dc57b09adf0368f5522156f449f92e2450e69c3392fe61cc00a6c8
+- `assets/source/pic/cinematics/endless_war_cg14_order.png` 941x1672 2599981 B SHA256 0bb8412cd54f1ea99fb9da8057d81c12d38e228c1c8cb20e5a7283d660fcf7c0
+- `assets/runtime/cg/cg14_order.webp` 941x1672 561178 B SHA256 fe87f7924a545b1bef2396407515eeead0d75bef663cc16465f3d404c139c66b
+- `assets/source/pic/cinematics/endless_war_cg15_guard.png` 941x1672 3466056 B SHA256 576fb944c55c0e0cf66cab6e1482c697e550706a68fadfcea0aa13c621216a70
+- `assets/runtime/cg/cg15_guard.webp` 941x1672 861220 B SHA256 ac84e9f4deac8f3624aa85878778d3a69854ab5560c8aa442729256b8c1adda8
+- `assets/source/pic/cinematics/endless_war_cg16_ring.png` 941x1672 3805404 B SHA256 788328de5eb79f09b4b9b7f71b48e26207a211965e51a0eca75155161515bb33
+- `assets/runtime/cg/cg16_ring.webp` 941x1672 948506 B SHA256 f817da711a7ff910ebb696a3f946c095a0c283926d8383a960a838d41f18ceb5
+- `assets/source/pic/cinematics/endless_war_mirror_desk.png` 941x1672 3039272 B SHA256 97c834a39a4dff51bad5c53af1989d6df78e46f90cf9ab24ca9fdc4d0c2f4ab2
+- `assets/review/chapters/mirror_desk.webp` 941x1672 690518 B SHA256 d2ac0dc5893e095fe5a67ad1c6714612dbf3431d2019803c7daf3fcdfcb02800
+- `assets/source/pic/cinematics/endless_war_cg05_lesson.png` 941x1672 2002146 B SHA256 0f85d3a8ab2bdffae54631bf7f5b2ad1ca31edf117d6ab4876cc985548027998
+- `assets/runtime/cg/cg05_lesson.webp` 941x1672 291838 B SHA256 2cd24da128e3413af2329141602c2b2efa90fb4b559f88ec6f0a26b60f9c279d
+- `assets/source/pic/cinematics/endless_war_cg06_hat.png` 941x1672 2367218 B SHA256 d64a4811e7f42d8f0ea89e08145052683b5c1f0b16f6bb2e88c245474554a661
+- `assets/runtime/cg/cg06_hat.webp` 941x1672 412694 B SHA256 46bb3b4b3f75b5e0b10a1c0bce6ebf43cc49123d3b97273a4330ceab23f81380
+- `assets/source/pic/cinematics/endless_war_cg12_names.png` 941x1672 2386106 B SHA256 94aeec3b9b5495266b2382388f46a221b9303753052cbaede67de4a976697410
+- `assets/runtime/cg/cg12_names.webp` 941x1672 415358 B SHA256 2f1c0dd31e7864974ab80d0696202a878e976aadf6a36a4ba8968b7e810d2737
+- `assets/source/pic/cinematics/endless_war_mirror_hat.png` 941x1672 2261159 B SHA256 0d823cfa3936142b2039ddd18192f33d24beda81ac0ed222e39fac80241b509a
+- `assets/review/chapters/mirror_hat.webp` 941x1672 373850 B SHA256 a1ae6cd1058ff635cb9e48ca23115176e98f82e567b19c368d16a042944b4962
+- `assets/source/pic/cinematics/endless_war_cg01_rain.png` 940x1673 2693932 B SHA256 0e6068c15024a7a20035f3e106f75341f1d6366147a8e5d3e195ca72c35aff98
+- `assets/runtime/cg/cg01_rain.webp` 940x1673 588372 B SHA256 1849fbc85abd494757a6c8d613b76d3c5745d1f497c2b98f2b60e1b325c66f4d
+- `assets/source/pic/cinematics/endless_war_cg01_sos.png` 941x1672 2167725 B SHA256 9d4e968539bb6227937689c9c59802b0f9dd5076caa961ea6602376f22ea0a44
+- `assets/runtime/cg/cg01_sos.webp` 941x1672 374578 B SHA256 06f8ce90240c16e874c3b94d580be1eb23793d6c1d8f4c19d38c23349bb4d21a
+- `assets/source/pic/cinematics/endless_war_cg02_brief.png` 941x1672 2468393 B SHA256 1e0c850a2993a804724eaf35856046a7c50d63f0156f78a48be84912ef2349e8
+- `assets/runtime/cg/cg02_brief.webp` 941x1672 483140 B SHA256 1f808c3785e8ef97d7ee4ca65ccb35cf3db1d43a48f2b2da578aefd306fb1440
+- `assets/source/pic/cinematics/endless_war_cg03_brief.png` 941x1672 2742752 B SHA256 3b3148aee5be95c350a7ecb162e9bf6751ac0ebc050d5b032afc578316a2000b
+- `assets/runtime/cg/cg03_brief.webp` 941x1672 579864 B SHA256 74a86e98041a7a73c13051ef9e912d42092c69f7071883289801148f80c8b035
+- `assets/source/pic/cinematics/endless_war_cg07_brief.png` 941x1672 2887294 B SHA256 a803648809e84d3ac33277edc3a7fa8fbc7b92ea1d2a5670dcee3054364c01b8
+- `assets/runtime/cg/cg07_brief.webp` 941x1672 633194 B SHA256 b19140e99d43b0ae16c689dd46d0420d2a917ae555b352f2389a61d7c5b01234
+- `assets/source/pic/cinematics/endless_war_cg08_brief.png` 941x1672 3218008 B SHA256 0fafc5c4fa12c499753f3dab26b13ccc103e9983cbde48a8ba831d94b7ac19dd
+- `assets/runtime/cg/cg08_brief.webp` 941x1672 775392 B SHA256 cf8c750365bedc6b939a4778c3606894ecac5d47bad8c48f589919d8e668b8b0
+- `assets/source/pic/cinematics/endless_war_cg09_brief.png` 941x1672 2947954 B SHA256 f1fdb308868274e9a3266a57731bde9899ef2afb9dba72fffe5d3c3cecb6c3b9
+- `assets/runtime/cg/cg09_brief.webp` 941x1672 660142 B SHA256 2b360daddc3c75af3cff4856ecc980edbbac9c3b90f47726bb26a35c50e4ca0b
+- `assets/source/pic/cinematics/endless_war_cg10_brief.png` 941x1672 2823411 B SHA256 1cb144a5549729031012545278b7edd96a8163f514e5e963977b8829bec30214
+- `assets/runtime/cg/cg10_brief.webp` 941x1672 623438 B SHA256 f01a67eae68e667cc81d8f9a68fd7865161962cc3aa47f5ba38848d1d65f8a96
+- `assets/source/pic/cinematics/endless_war_cg13_brief.png` 941x1672 3108053 B SHA256 1a60c549e0e5fb2762155d37dee069d9cf1d28cc65672e80dc813ed4cf6ddb76
+- `assets/runtime/cg/cg13_brief.webp` 941x1672 698638 B SHA256 278c0dd64250c2924c8350d7dcb21cc994f19a166aac662e08d7db4dba70b1d0
+- `assets/source/pic/cinematics/endless_war_cg14_brief.png` 941x1672 3091829 B SHA256 ae629b8537d541324b1eaa5fa8f28be64daa714f8d4a86301523196d3bcf3a4a
+- `assets/runtime/cg/cg14_brief.webp` 941x1672 743408 B SHA256 7a4625eb57d5c67d4dac04e1d03c03406ec2d03edf9900d420776b72e63abd61
+- `assets/source/pic/cinematics/endless_war_cg15_brief.png` 941x1672 2865794 B SHA256 2426ef7ab718f21eccf68bf2b68964bcd840b5bf5b2b6bd94426f08a925aabd4
+- `assets/runtime/cg/cg15_brief.webp` 941x1672 592246 B SHA256 da9137a59fdfaebd005b5974fda742465b40aff9a571b1670ec1e433f220c75e
+- `assets/source/pic/cinematics/endless_war_cg16_brief.png` 941x1672 3138337 B SHA256 2cfc108d00ec83d06d25b894f8c06c591db065db2cbdd8786422f58dcabb134c
+- `assets/runtime/cg/cg16_brief.webp` 941x1672 748326 B SHA256 ed15f6dd4bf310b0590da7a3a4a95457161fa1616ea6af66e2ef95c5646e5770
+- `assets/source/pic/cinematics/endless_war_mirror_brief.png` 941x1672 3412700 B SHA256 54005403ea6d2d6a612fdf3c7777e6c53505ed05d34efc16d837135ee882d317
+- `assets/review/chapters/mirror_brief.webp` 941x1672 847982 B SHA256 0f1fd9e85180d1da3597460de21242136a23cdf6d9e07b59a9b894aa37d25019

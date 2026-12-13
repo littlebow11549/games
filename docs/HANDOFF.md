@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[逐關作戰前夜、迷宮劇情與六人歸一 h9](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h9)。
+
 《無盡之戰》[六人決戰與鏡外救援 h8](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h8)。
 
 《無盡之戰》[全篇劇情與三章插圖 h7](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261213h7)。

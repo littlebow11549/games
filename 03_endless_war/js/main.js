@@ -7,7 +7,7 @@ import { prepareStageArt } from './world/stage11-art.js';
 import { installDev } from './core/dev.js';
 import { OrientationGate, isHandheld } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
-import { GameAudio, MIRROR_TRACKS } from './core/audio.js';
+import { GameAudio } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { mountReview } from './ui/review.js';
 import { mountQuickPass } from './ui/quick-pass.js';
@@ -17,7 +17,7 @@ import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
-import { playStory, showLoading, loadStory, loadCityScript, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
+import { playStory, operationScore, showLoading, loadStory, loadCityScript, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -126,10 +126,14 @@ async function boot() {
   };
   const stageIntro = async id => {
     flags.director ||= await loadCityScript(fetchJson);
-    if (!STORY_FLOW[id]) return;
-    const dock = id === '2-1' && await harbourFilm(game,'dock');
-    await playStory(root, flags.director && OPENING_SCENES[id] || STORY_FLOW[id], {
-      reduce: game.reduceMotion, save: game.save, shownFilms:dock ? ['dock'] : [],
+    const intro = flags.director && OPENING_SCENES[id] || STORY_FLOW[id];
+    if (!intro) return;
+    const options = { reduce: game.reduceMotion, save: game.save, onScene: operationScore(game,id) };
+    const dock = id === '2-1';
+    if (dock && flags.director) await playStory(root, intro.slice(0,1), options);
+    const shown = dock && await harbourFilm(game,'dock');
+    await playStory(root, dock && flags.director ? intro.slice(1) : intro, {
+      ...options, shownFilms:shown ? ['dock'] : [],
     });
   };
   const loadStage = async id => {
@@ -155,15 +159,12 @@ async function boot() {
   const zoneStages = zone => order.filter(id => zoneOf(id) === zone);
   const unlocked = id => save.canEnter(id, combat.progression);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
-  // 選單換關時換 BGM：第 1 關是區域探索曲（1-1 用主題曲），第 2 關是該區首領曲。
-  const BOSS_BGM = { 1: 'b1-zhuyan', 2: 'b2-xiangliu', 3: 'b3-kui', 4: 'b4-paoxiao', 5: 'b5-zhulong', 6: 'b6-dijiang' };
-  const menuBgm = (id) => {
-    if (id === '6-1') return MIRROR_TRACKS.bell;
-    const [z, n] = id.split('-');
-    return n === '1' ? (z === '1' ? 'bgm_title' : `bgm_z${z}-explore`) : `bgm_${BOSS_BGM[z]}`;
-  };
   const paintBrief = (dir = 0) => {
-    keyart.show(picked, dir); game.menuTrack = menuBgm(picked); if (game.phase === 'menu') audio.music(game.menuTrack);
+    keyart.show(picked, dir);
+    if (game.phase === 'menu' && !game.storyOn) {
+      game.menuTrack = 'bgm_map';
+      audio.music(game.menuTrack);
+    }
     const [c, n] = picked.split('-');
     $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
     $('#menu-area').textContent = areaOf(picked);
@@ -450,8 +451,8 @@ async function boot() {
   splash.remove();
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
-  if (directStage && flags.autostart === '2-1' && !flags.dev) {
-    await stageIntro('2-1');
+  if (directStage && levels[flags.autostart] && !flags.dev) {
+    await stageIntro(flags.autostart);
   }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
   else if (directStage) void game.review.run(flags.autostart);

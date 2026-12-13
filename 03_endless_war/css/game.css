@@ -321,6 +321,12 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 /* AR-040 review: full-bleed speaker portraits and an unframed subtitle area. */
 #story.dialog-review { overflow: hidden; isolation: isolate; }
+/* 直式合照保留左右兩端，讓插圖下緣淡入字幕。 */
+#story.dialog-review .st-img.st-ensemble {
+  object-fit: contain;
+  object-position: center 12%;
+  mask-image: linear-gradient(to bottom, black 68%, transparent 88%);
+}
 #story.dialog-review.st-speaking .st-img {
   filter: blur(2.5px) brightness(.54) saturate(.84);
   transform: scale(1.03);

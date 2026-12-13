@@ -1,4 +1,5 @@
 // Loaded only from the hidden chapter. No campaign unlocks or rewards.
+import { MIRROR_BEATS, operationScore } from './story.js';
 import { MIRROR_TRACKS } from '../core/audio.js';
 import { isHandheld } from '../core/orientation.js';
 import { t } from '../core/i18n.js';
@@ -138,11 +139,12 @@ async function collapse(game, frames, music) {
 export async function runMirror(game, story, left, battle, mazeCleared = false) {
   const music = id => { game.menuTrack = id; game.audio?.music(id); };
   // The direct fight shortcut still includes the story setup and bell puzzle.
-  music(MIRROR_TRACKS.bell);
   if (!mazeCleared) {
-    await story(['cg20']);
-    if (left() || !await echoes(game)) return;
+    await story(['cg20',...Object.values(MIRROR_BEATS).flat()], operationScore(game,'6-1',true));
+    if (left()) return;
   }
+  music(MIRROR_TRACKS.bell);
+  if (!mazeCleared && !await echoes(game)) return;
   const frames = prepareShots();
   game.audio?.preload?.(['sfx_nestcore_break','sfx_pres_cutin_in','sfx_pres_impact_invert']);
   await story(['cg21']);

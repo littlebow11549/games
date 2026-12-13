@@ -120,6 +120,7 @@ export class Game {
     this.audio?.play('sfx_ui_confirm'); this.audio?.preloadStage();
     if (this.cityReview) this.audio?.preload(this.audio.catalog.mazeSfx.map(s => s.id));
     this.hasPlayed = true;
+    this.updateMusic();
     if (briefing) this.briefing(true);
     this.start();
   }
@@ -270,7 +271,7 @@ export class Game {
   updateMusic() {
     const a = this.audio, s = this.stage; if (!a || this.kaijuOn) return;
     const r = s?.activeRoom;
-    a.stageMusic(musicFor({ phase: this.phase, menuTrack: this.menuTrack ?? null, returned: !!this.hasPlayed, stageId: s?.id, bellPuzzle: s?.bellPuzzle, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, briefing: this.briefingOn, awakening: this.awakening, result: s?.done ? this.result : null }), this.phase === 'combat' && !s?.done ? s ?? null : null);
+    a.stageMusic(musicFor({ phase: this.phase, menuTrack: this.menuTrack ?? null, returned: !!this.hasPlayed, stageId: s?.id, bellPuzzle: s?.bellPuzzle, roomType: r?.type, fighting: !!s?.sealed, bossId: s?.boss?.def.id, awakening: this.awakening, result: s?.done ? this.result : null }), this.phase === 'combat' && !s?.done ? s ?? null : null);
   }
 
   step(dt) {

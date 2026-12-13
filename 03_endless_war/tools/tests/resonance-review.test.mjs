@@ -33,9 +33,9 @@ test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 C
   assert.ok(await loadCityScript(json));
   const city = chapter('1-2', true);
   assert.equal(city.fight,1);
-  assert.equal(storyLines(city.scenes).length,29);
+  assert.equal(storyLines(city.scenes).length,52);
   assert.ok(!city.scenes.includes('cg06'));
-  assert.equal(storyLines(city.ending).length,13);
+  assert.equal(storyLines(city.ending).length,24);
   assert.equal(t(storyLines(city.ending)[0].key),'……救我……');
   assert.deepEqual(chapter('1-2').scenes, ['cg03','cg04','cg05','cg06']);
   await loadExtraChapter(json);
@@ -143,9 +143,9 @@ test('相柳戰後六節劇情依序播放 CG09–19，戰中插段各一次，�
     return [...scenes, ...(fight ? ['duel'+fight] : []), ...ending];
   });
   assert.deepEqual(scenes, [
-    'flight','cg09','promise','sleeve','duel3','shield','cg10','cg11','cg12','empty',
-    'signal','cg13','evacuation','ledger','duel4','cg14','names',
-    'ascent','cg15','origin','seat','cg16','duel5','cg17','together','lantern','cg18','returns','dawn','cg19','supper',
+    'plan31','flight','lastTrain','switchyard','carriage','cg09','promise','platform','plan32','thunderHall','ambush','summit','sleeve','duel3','shield','cg10','cg11','cg12','empty',
+    'signal','plan41','stockade','prison','cg13','witness','evacuation','plan42','pumps','courier','order','ledger','duel4','cg14','names',
+    'receipt','plan51','ascent','shadowway','archive','porcupine','doorway','cg15','origin','plan52','rings','resonator','seat','cg16','thunderBridge','duel5','cg17','together','lantern','cg18','returns','dawn','cg19','supper',
   ]);
   for (const line of storyLines(scenes)) {
     assert.notEqual(t(line.key),line.key);
@@ -232,4 +232,82 @@ test('海瀾、石破、月璃在燭龍戰、授力、帝江真身第一回合�
   assert.ok(anchor > 0 && anchor < power.findIndex(l=>l.img==='mirror_grasp'));
   assert.ok(power.findIndex(l=>l.img==='mirror_grasp') < power.findIndex(l=>l.img==='mirror_awaken'));
   assert.ok(storyLines(['cg21']).some(l=>l.speaker==='yueli' && t(l.key).includes('不跟你換')));
+});
+
+test('十關出發理由、迷宮遭遇、六人歸一與鏡淵呼應都有演出', async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  await loadExtraChapter(json);
+  const script = ids => storyLines(ids).map(l => t(l.key)).join('\n');
+  const objectives = {
+    '1-1':['備用電源','疏散列車'], '1-2':['蒸汽','洩壓閥','打撈船'],
+    '2-1':['名冊','燈塔','海底神殿'], '2-2':['海底神殿','相柳','氣象塔'],
+    '3-1':['氣象塔','讙','轉轍器','避難所'], '3-2':['雷鼓','駮','回收艇'],
+    '4-1':['通訊器','拘束環','裂岩','地心熔爐'], '4-2':['泵站','冷卻池','巴蛇','崑崙'],
+    '5-1':['研究室','瞳鏡','孟槐','共鳴台'], '5-2':['外環','共鳴台','雷橋','六聲'],
+  };
+  const seen = new Set();
+  for (const [stage, words] of Object.entries(objectives)) {
+    const {scenes,ending} = chapter(stage,true);
+    const ids = [...scenes,...(stage==='2-1'?['beacon','lifeline']:[]),...ending];
+    for (const word of words) assert.ok(script(ids).includes(word),stage+' '+word);
+    for (const line of storyLines(ids)) seen.add(line.img);
+  }
+  const {MIRROR_BEATS} = await import('../../js/ui/story.js');
+  const rooms = readJson('levels/6-1.dungeon.json').rooms;
+  for (const [room, ids] of Object.entries(MIRROR_BEATS)) {
+    assert.ok(rooms.find(r=>r.id===room)?.fight);
+    for (const l of storyLines(ids)) {
+      seen.add(l.img);
+      assert.notEqual(t(l.key),l.key);
+      const folder = /^(mirror_|cg2[0-4]$)/.test(l.img) ? 'review/chapters' : 'runtime/cg';
+      assert.ok(existsSync(new URL('../../assets/'+folder+'/'+l.img+'.webp',import.meta.url)));
+    }
+  }
+  for (const [ids,frame] of [[['cg17','together'],'cg17'],[['cg22'],'mirror_unity']]) {
+    const shot = storyLines(ids).filter(l=>l.img===frame);
+    seen.add(frame);
+    for (const hero of ['weiyan','baizhi','shenting','yueli','hailan','shipo']) {
+      assert.ok(shot.some(l=>l.speaker===hero), frame+' '+hero);
+    }
+    assert.ok(!shot.some(l=>t(l.key).includes('三個人')));
+  }
+  for (const l of storyLines(['cg20','cg24'])) seen.add(l.img);
+  for (const {name} of readJson('assets/records/story-inserts-h9.json')) assert.ok(seen.has(name),name);
+});
+
+test('十一場作戰前夜只在商議圖起播，連播與進迷宮都切回所在區域', async () => {
+  const json = async path => readJson(path);
+  await loadStory(json);
+  await loadCityScript(json);
+  await loadExtraChapter(json);
+  const { operationScore } = await import('../../js/ui/story.js');
+  const { musicFor, MIRROR_TRACKS } = await import('../../js/core/audio.js');
+  const paintings = new Set();
+  for (const stageId of readJson('data/combat/progression.json').stageOrder) {
+    const ids = stageId === '6-1' ? ['cg20'] : chapter(stageId,true).scenes;
+    const shots = storyLines(ids).map(l => l.img).filter((img,i,a) => img !== a[i-1]);
+    const meetings = shots.filter(img => img.endsWith('_brief'));
+    assert.equal(meetings.length,1,stageId);
+    paintings.add(meetings[0]);
+    const maze = stageId === '6-1' ? MIRROR_TRACKS.maze : 'bgm_z'+stageId[0]+'-explore';
+    assert.equal(musicFor({phase:'combat',stageId,briefing:true}),maze);
+    for (const replay of [false,true]) {
+      const changes = [];
+      const score = operationScore({audio:{music:id=>changes.push(id)}},stageId,replay);
+      for (const img of shots) {
+        if (img === meetings[0]) assert.deepEqual(changes,[]);
+        score(img);
+        if (img === meetings[0]) assert.deepEqual(changes,['bgm_briefing']);
+      }
+      assert.deepEqual(changes,replay ? ['bgm_briefing',maze] : ['bgm_briefing'],stageId);
+    }
+  }
+  assert.equal(paintings.size,11);
+  assert.ok(paintings.has('cg02_brief'));
+  const prose = (...ids) => storyLines(ids).map(l=>t(l.key)).join('');
+  assert.match(prose(...chapter('1-1',true).scenes),/疏散列車.*山海雨.*最後一條路.*封鎖.*第一次出勤/);
+  assert.match(prose(...chapter('1-2',true).scenes),/畢方.*巨靈化.*衛焰.*開門了/);
+  assert.match(prose('fare','empty','cg21','cg24'),/燭龍.*掌心.*半路放了一面鏡子.*小滿/);
 });

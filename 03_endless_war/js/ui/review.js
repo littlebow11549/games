@@ -1,23 +1,23 @@
 // 主線與評測共用過場。未製作的地城不建立 Stage，評測不寫正式進度。
 import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
-import { playStory, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, OPENING_SCENES, PORT_BEATS, CITY_BEATS, CITY_BEFORE } from './story.js';
+import { playStory, operationScore, loadCityScript, loadExtraChapter, STORY_CHAPTER_REVIEW, OPENING_SCENES, PORT_BEATS, CITY_BEATS, CITY_BEFORE } from './story.js';
 import { heroUltArtKey, highlight } from './presentation.js';
 
 const chapters = {
   '1-1': [OPENING_SCENES['1-1'], []],
   '2-1': [OPENING_SCENES['2-1'], []],
-  '2-2': [['net'], ['cg08','harbour']],
-  '3-1': [['flight','cg09','promise'], []],
-  '3-2': [['sleeve'], ['shield','cg10','cg11','cg12','empty']],
-  '4-1': [['signal','cg13','evacuation'], []],
-  '4-2': [['ledger'], ['cg14','names']],
-  '5-1': [['ascent','cg15','origin'], []],
-  '5-2': [['seat','cg16'], ['cg17','together','lantern','cg18','returns','dawn','cg19','supper']],
+  '2-2': [[...OPENING_SCENES['2-2'],'net'], ['cg08','harbour']],
+  '3-1': [['plan31','flight','lastTrain','switchyard','carriage','cg09','promise','platform'], []],
+  '3-2': [['plan32','thunderHall','ambush','summit','sleeve'], ['shield','cg10','cg11','cg12','empty']],
+  '4-1': [['signal','plan41','stockade','prison','cg13','witness','evacuation'], []],
+  '4-2': [['plan42','pumps','courier','order','ledger'], ['cg14','names']],
+  '5-1': [['receipt','plan51','ascent','shadowway','archive','porcupine','doorway','cg15','origin'], []],
+  '5-2': [['plan52','rings','resonator','seat','cg16','thunderBridge'], ['cg17','together','lantern','cg18','returns','dawn','cg19','supper']],
 };
 export function chapter(id, director = false) {
   if (director === true && id === '1-2') return {
-    scenes: CITY_BEFORE.flatMap(key => CITY_BEATS[key]),
+    scenes: [...OPENING_SCENES['1-2'], ...CITY_BEFORE.flatMap(key => CITY_BEATS[key])],
     fight: 1, ending: CITY_BEATS.after_duel,
   };
   if (director === true && chapters[id]) {
@@ -105,14 +105,20 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         select(id);
         if (id === '6-1') {
           await loadExtraChapter(fetchJson);
-          await story(['cg20']);
+          await story(['cg20'], operationScore(game,id));
           if (!back) await loadStage(id);
           break;
         }
         const { scenes, fight, ending } = chapter(id, extended);
         const film = { '2-1':'dock', '2-2':'net' }[id];
+        const score = operationScore(game, id, true);
+        // 進港、下潛的理由先於影片。影片結束後保留未演出的對話。
+        const intro = !extended ? [] : id === '2-1' ? ['plan21'] : id === '2-2' ? OPENING_SCENES[id] : [];
+        if (intro.length) await story(intro, score);
+        if (back) break;
+        if (film) score(film);
         const shown = film && await harbourFilm(game,film);
-        await story(scenes, undefined, shown ? [film] : []);
+        await story(scenes.slice(intro.length), score, shown ? [film] : []);
         if (back) break;
         if (id === '2-1') {
           for (const [beat, clip] of [['market','beacon'],['lighthouse','rescue']]) {

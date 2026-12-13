@@ -164,7 +164,7 @@ test('BGM 對照：選單、探索、戰鬥、首領、休息、勝敗', () => {
   assert.equal(musicFor({ phase: 'combat', stageId: '1-1', fighting: true, roomType: 'boss', bossId: 'miniboss01' }), 'bgm_b0-miniboss');
   assert.equal(musicFor({ phase: 'combat', stageId: '1-2', fighting: true, roomType: 'boss', bossId: 'beast01' }), 'bgm_b1-zhuyan');
   assert.equal(musicFor({ phase: 'combat', roomType: 'rest' }), 'bgm_rest');
-  assert.equal(musicFor({ phase: 'combat', briefing: true }), 'bgm_briefing');
+  assert.equal(musicFor({ phase: 'combat', briefing: true }), 'bgm_z1-explore');
   assert.equal(musicFor({ phase: 'combat', result: 'win' }), 'bgm_win'); assert.equal(musicFor({ phase: 'combat', result: 'lose' }), 'bgm_lose');
   assert.equal(musicFor({ phase: 'combat', awakening: true }), 'bgm_s-humanity');
   const ids = new Set(catalog.music.map((m) => m.id));

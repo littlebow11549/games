@@ -10,7 +10,7 @@ import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
-import { playBeat, CITY_BEFORE } from '../ui/story.js';
+import { playBeat, CITY_BEFORE, MIRROR_BEATS } from '../ui/story.js';
 
 const OBJECTIVES = {
   '6-1': mirrorObjective,
@@ -290,7 +290,7 @@ export class Stage {
     g.hud.toast(t('toast.cleared', { room: r.label.replace(/\u3014.*\u3015/, '') }));
     g.party.bf.roomClear();
     if (this.id === '6-1' && r.grants === 'bell') {
-      void this.ringBell();
+      this.beat(r.id, () => void this.ringBell());
       return;
     }
     if (r.grants) this.grant(r.grants);
@@ -299,7 +299,8 @@ export class Stage {
       if (r.bless && this.blessings.length < this.map.blessingCap) this.offerBlessing(r);
     };
     // 研究室的戰鬥結束才揭露父女對話，先播過場，再呈現祝福。
-    if (this.id === '2-1' && r.id === 'market') this.beat('market', offer);
+    if (this.id === '6-1' && MIRROR_BEATS[r.id]) this.beat(r.id, offer);
+    else if (this.id === '2-1' && r.id === 'market') this.beat('market', offer);
     else if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
     else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
     else offer();
@@ -360,6 +361,7 @@ export class Stage {
     if (this.id === '1-2') this.beat(this.g.flags?.director ? CITY_BEFORE : ['boss_intro', 'boss_mid', 'boss_awaken'], () => this.resolveClear(true));
     else if (this.tides && this.id === '2-1') this.beat(['market','lighthouse'], () => this.resolveClear(true));
     else if (this.tides && this.id === '2-2') this.beat(['boss_intro','boss_awaken'], () => this.resolveClear(true));
+    else if (this.id === '6-1') this.beat(Object.keys(MIRROR_BEATS), () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
   }

@@ -1,6 +1,7 @@
 // 劇情卡播放器：全畫面 CG＋下方字幕框（說話者名牌、小頭像、進度 n/total）；點擊或 Space／Enter 換下一句，右上「跳過」，結束後 resolve。
 // 開機載入 1–19 幕及擴充對話，鏡淵在隱藏章入口載入。
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
+import { musicFor } from '../core/audio.js';
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
@@ -30,13 +31,39 @@ export const STORY_CHAPTER_REVIEW = {
   'ending': ['cg18', 'cg19'],
 };
 // 正式關卡和劇情連播共用相同的場景編排。
-export const OPENING_SCENES = { '1-1':['cg01','fallout','cg02','rollCall'], '2-1':['landfall','cg07'] };
+export const OPENING_SCENES = {
+  '1-1':['lastCall','kunlun','cg01','fallout','lifelineRail','briefing','cg02','rollCall'],
+  '1-2':['plan12','factory'], '2-1':['plan21','landfall','cg07'], '2-2':['plan22','temple'],
+};
+// 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
+export function operationScore(game, id, replay = false) {
+  let briefing = false;
+  return image => {
+    let track;
+    if (image.endsWith('_brief')) {
+      briefing = true;
+      track = 'bgm_briefing';
+    } else if (replay && briefing && (id !== '1-1' || image === 'keyart_1-1')) {
+      briefing = false;
+      track = musicFor({ phase:'combat', stageId:id });
+    }
+    if (track && track !== game.menuTrack) {
+      game.menuTrack = track;
+      game.audio?.music(track);
+    }
+  };
+}
 export const PORT_BEATS = { market:['beacon'], lighthouse:['lifeline'] };
 export const CITY_BEATS = {
   valve1:['pipe'], valve2:['reply'], card:['badge'], boss_intro:['cg03','knock'],
-  boss_mid:['cg04','price'], boss_awaken:['cg05','sync'], after_duel:['cg06','home','fare'],
+  boss_mid:['cg04','price'], boss_awaken:['cg05','lesson','sync'], after_duel:['cg06','home','fare'],
 };
 export const CITY_BEFORE = ['valve1','valve2','card','boss_intro','boss_mid','boss_awaken'];
+// 僅於鏡淵載入的劇情。每段在對應房間清場後、祝福或敲鐘前播放。
+export const MIRROR_BEATS = {
+  frag1:['crossings'], frag2:['seaEcho'], frag3:['reverseTrain'], frag4:['pitEcho'],
+  frag5:['eyeEcho'], study:['studyLens'], belltower:['beforeBell'],
+};
 const seaBeats = { boss_intro:['net'], after_duel:['cg08','harbour'] };
 const inserts = new Map();
 export async function loadCityScript(fetchJson) {
@@ -61,7 +88,7 @@ export function playBeat(g, timings, after = () => {}) {
   const id = g.stage?.id, seen = (g.storySeen ??= new Set()), ids = [];
   const films = [];
   for (const tm of [].concat(timings)) {
-    const key = `${id}:${tm}`, list = id === '2-2' && g.stage.tides
+    const key = `${id}:${tm}`, list = id === '6-1' ? MIRROR_BEATS[tm] : id === '2-2' && g.stage.tides
       ? (g.flags?.director ? seaBeats[tm] : tm === 'after_duel' ? ['cg08'] : null)
       : g.flags?.director && id === '2-1' ? PORT_BEATS[tm]
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
@@ -92,6 +119,14 @@ export function playBeat(g, timings, after = () => {}) {
     g.paused = was; g.storyOn = false; g.input?.reset(); g.last = 0; after(); return skipped;
   });
 }
+// 繪好的群戲與動作鏡頭保留原構圖，避免同一角色再以半身像遮住動作。
+const FULL_SHOTS = new Set([
+  'cg01_sos','cg01_rain','cg05_lesson','cg06_hat','cg12_names','mirror_hat',
+  'cg02_brief','cg03_brief','cg07_brief','cg08_brief','cg09_brief','cg10_brief',
+  'cg13_brief','cg14_brief','cg15_brief','cg16_brief','mirror_brief',
+  'cg09_echo','cg09_rail','cg10_bo','cg13_cell','cg14_bashe','cg14_order',
+  'cg15_archive','cg15_guard','cg16_ring','cg16_bridge','cg17',
+]);
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']);
 const V = () => globalThis.EW?.VERSION ?? '0';
 const reviewImages = new Set();
@@ -101,10 +136,11 @@ export async function loadExtraChapter(fetchJson) {
   const payload = await fetchJson('data/story/review.zh-Hant.json');
   scripts.cgs.push(...payload.cgs);
   addDict(payload.text);
-  for (const id of ['restoration','duel6']) {
+  for (const id of ['restoration','duel6',...Object.values(MIRROR_BEATS).flat()]) {
     if (!payload[id]) continue;
     inserts.set(id, payload[id]);
-    for (const line of payload[id]) reviewImages.add(line.img);
+    // 舊場景的倒影沿用主線圖，不能改寫它們日後重播時的來源。
+    for (const line of payload[id]) if (/^(mirror_|cg2[0-4]$)/.test(line.img)) reviewImages.add(line.img);
     WAIST_UP_CGS.add(id);
   }
   for (const scene of payload.cgs) {
@@ -158,7 +194,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
     const who = el.querySelector('.st-who'), whoImg = who.querySelector('img'), whoName = who.querySelector('b');
     const portraitCache = new Map();
     const portraitSource = line => {
-      if (!line || line.img.startsWith('mirror_') || (line.img === 'cg21' && line.speaker === 'sijing')) return null;
+      if (!line || FULL_SHOTS.has(line.img) || line.img.startsWith('mirror_') || (line.img === 'cg21' && line.speaker === 'sijing')) return null;
       return line.portrait || (line.speaker === 'sijing' ? 'portrait_sijing_dean'
         : AVATARS.has(line.speaker) ? `portrait_${line.speaker}_neutral` : null);
     };
@@ -179,6 +215,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
       if (!sceneCache.has(id)) {
         const node = new Image();
         node.className = 'st-img'; node.alt = ''; node.draggable = false;
+        if (FULL_SHOTS.has(id) || id === 'mirror_unity' || id === 'mirror_desk') node.classList.add('st-ensemble');
         node.src = url(id);
         sceneCache.set(id, node.decode().then(() => node, () => null));
       }
@@ -241,7 +278,7 @@ export function playStory(root, ids, { reduce = false, onMap = null, signal = nu
         hint.textContent = t('boot.loading');
         const deadline = new Promise(resolve => {
           cancelSceneWait = () => resolve(null);
-          waitTimer = setTimeout(cancelSceneWait, reviewImages.has(l.img) ? 15000 : 4500);
+          waitTimer = setTimeout(cancelSceneWait, reviewImages.has(l.img) || FULL_SHOTS.has(l.img) ? 15000 : 4500);
         });
         const node = await Promise.race([candidate, deadline]);
         clearTimeout(waitTimer); cancelSceneWait = null;
