@@ -2,6 +2,34 @@
 import { t } from '../core/i18n.js';
 import { energyTrail } from './arena-art.js';
 
+// Draw the burst once per battle. The four compound paths keep the number
+// of composited layers low even on a high-density phone.
+function supportRays() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox','-500 -250 1000 500');
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('aria-hidden','true');
+  svg.classList.add('support-rays');
+  const paths = ['', '', '', ''];
+  // A stable distribution independent of the game's combat randomness.
+  for (let i = 0; i < 212; i++) {
+    const a = i * 2.399963, x = Math.cos(a), y = Math.sin(a);
+    const edge = 1 / Math.max(Math.abs(x)/500, Math.abs(y)/250);
+    const tip = edge * (.31 + .48 * ((i*47 % 101)/101));
+    const base = edge * (i%5 ? 1.32 : .92);
+    const w = i%7 ? 1.2 + (i%5)*.53 : 6.4;
+    const point = (r, d) => Math.round(r*x - d*y) + ' ' + Math.round(r*y + d*x);
+    paths[i%4] += 'M'+point(base,w)+'L'+point(tip,0)+'L'+point(base,-w)+'Z';
+  }
+  for (const d of paths) {
+    const path = document.createElementNS(ns,'path');
+    path.setAttribute('d',d);
+    svg.append(path);
+  }
+  return svg;
+}
+
 const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
@@ -185,7 +213,27 @@ const CSS = `
 #kj .k-clash-bolts .core{stroke:#fff4db;stroke-width:1.4}
 #kj .k-clash-bolts .branch{stroke-width:1.2;opacity:.72}
 #kj .orb-fx.cpu-orb,#kj .cpu-orb{filter:hue-rotate(335deg) saturate(1.55)}
-#kj .k-support-wide{--support-accent:#7cffe3;position:absolute;inset:25% 2% 22%;z-index:20;overflow:hidden;isolation:isolate;
+#kj .k-support-surge{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse,#0a122200 25%,#060e22a8 100%);will-change:transform,opacity}
+#kj .support-rays{position:absolute;inset:0;width:100%;height:100%;fill:var(--support-accent);
+  mix-blend-mode:screen;overflow:visible}
+#kj .support-rays path{transform-origin:center;opacity:.58}
+#kj .support-rays path:nth-child(2n){fill:#fff;opacity:.36}
+#kj .support-rays path:nth-child(3){opacity:.88}
+#kj .k-support-wide::after{content:"";position:absolute;inset:-12% -24%;z-index:1;mix-blend-mode:screen;
+  mask-image:linear-gradient(#000 9%,transparent 32% 72%,#000 92%);
+  background:repeating-linear-gradient(-4deg,transparent 0 5px,#fff9 6px,transparent 7px 19px,var(--support-accent) 20px,transparent 23px 36px)}
+@keyframes kj-speed-in{0%{transform:scale(1.24);opacity:.16}28%{opacity:.86}100%{transform:scale(.88);opacity:.12}}
+@keyframes kj-speed-sweep{from{transform:translateX(-15%)}to{transform:translateX(15%)}}
+@media(prefers-reduced-motion:no-preference){
+  #kj:not(.still) .support-rays path{animation:kj-speed-in .39s linear infinite}
+  #kj:not(.still) .support-rays path:nth-child(2){animation-delay:-.18s;animation-duration:.49s}
+  #kj:not(.still) .support-rays path:nth-child(3){animation-delay:-.29s}
+  #kj:not(.still) .support-rays path:nth-child(4){animation-delay:-.07s;animation-duration:.55s}
+  #kj:not(.still) .k-support-wide::after{animation:kj-speed-sweep .32s linear infinite}
+}
+#kj.is-user-paused .support-rays path,#kj.is-user-paused .k-support-wide::after{animation-play-state:paused!important}
+#kj .k-support-wide{position:absolute;inset:25% 2% 22%;z-index:20;overflow:hidden;isolation:isolate;
   background:linear-gradient(115deg,#08131c, #18323a 55%,#090e1c);clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
   border-block:2px solid var(--support-accent);box-shadow:inset 0 0 38px #000;pointer-events:none;
   will-change:transform,opacity}
@@ -320,10 +368,13 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     supportArt.set(hero, pair);
     return pair.ready;
   };
+  let rays;
   v.supportBanner = (hero, name) => {
+    const surge = document.createElement('div');
+    surge.className='k-support-surge';
     const panel = document.createElement('div'), label = document.createElement('div');
     panel.className='k-support-wide'; panel.setAttribute('aria-live','polite');
-    panel.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
+    surge.style.setProperty('--support-accent',supportColors[hero]??'#ffd080');
     label.className='support-label';
     const pair = supportArt.get(hero);
     // On a stalled connection the roster icon may be the only art available.
@@ -337,8 +388,11 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     if (!pair.hero || !pair.spirit) supportArt.delete(hero); // retry next round
     const head=document.createElement('b'), text=document.createElement('small');
     head.textContent=t('dev.kaiju.support'); text.textContent=name;
-    label.append(head,text); panel.append(label); el.append(panel);
-    return panel;
+    label.append(head,text); panel.append(label);
+    rays ??= supportRays();
+    surge.append(rays,panel);
+    el.append(surge);
+    return surge;
   };
   // First-battle live cues bridge the unfinished authored clips, without hiding the ruined city or either fighter.
   v.impact = (who, kind, reduce) => {

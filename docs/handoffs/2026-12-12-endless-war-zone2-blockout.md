@@ -359,3 +359,7 @@ AR-056 兩張母圖、八張無損切片。車站列車、反應爐、漁舟與�
 - `assets/source/video/endless_war_bifang_wait_7847.mp4`  14483074 B SHA256 4b264f4e72bf91e7a9b96bf9049b78ee7797c281f8b4b2cb5943363aa6f3cb00
 - `assets/runtime/video/kaiju/bifang-wait.mp4`  5353416 B SHA256 1cb4bb3c99c073d2a8bba97ba4199a9a82fdaf26da484107c79f1adac59e928e
 - `assets/runtime/audio/sfx/bifang-wait.m4a`  99752 B SHA256 5595c67fb5e6250cb28ef31e0aa0e5ab2c4e4437182eb294bc5ec7f282c5c9ea
+
+## 20261213i2
+
+- 五人支援橫幅沿用本人與巨靈圖，以各人主色分層收束，中央留給招式和角色。暫停同步凍結，減少動態呈靜態。303 項測試通過，Chromium 橫向檢查五人、暫停、收場與減少動態。
