@@ -129,7 +129,7 @@ export class Game {
       if (!current()) return;
       this.storyOn = false;
       this.input.reset();
-      if (outcome === 'win' || (!outcome && skippable)) {
+      if (outcome === 'win' || (outcome === 'skip' && skippable)) {
         if (this.flags.director) stage.beat('after_duel', result);
         else result();
       } else this.toMenu();

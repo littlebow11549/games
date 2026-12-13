@@ -87,7 +87,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         const { scenes, fight, ending } = chapter(id, game.flags.director);
         await story(scenes);
         if (back) break;
-        if (fight && await launch(fight) === 'lose') break;
+        if (fight && !['win', 'skip'].includes(await launch(fight))) break;
         if (ending.length) await story(ending);
         if (id === '5-2' && !back) {
           const { showLanternEnding } = await import('./ending.js');

@@ -45,13 +45,18 @@ async function launchKaiju(game, n, opts) {
     if (opts.skippable) {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'kj-skip'; btn.textContent = t('quick.skipFight');
-      btn.addEventListener('click', () => battle.stop());
+      btn.addEventListener('click', () => battle.stop({ skipped: true }));
       battle.v.el.append(btn);
     }
     opts.onStart?.(battle);
   };
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: () => { game.kaijuOn = false; if (!form && game.audio?.wantMusic) game.audio.wantMusic = null; current = null; opts.onExit?.(b.m?.over ?? null); } });
+    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: outcome => {
+      game.kaijuOn = false;
+      if (!form && game.audio?.wantMusic) game.audio.wantMusic = null;
+      current = null;
+      opts.onExit?.(outcome);
+    } });
     b.form = form;
     if (game.evaluating && game.flags?.director && n <= 5) {
       b.interlude = signal => playStory(b.v.el,['duel'+n],{reduce:b.reduce,signal,save:game.save,compact:true});

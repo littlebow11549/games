@@ -67,7 +67,13 @@ export class KaijuBattle {
     this.city = this.model = this.bifangModel = null;
     this.v?.el.remove(); this.v?.pauseUI?.remove(); this.timers.length = 0; this.tickers.clear();
   }
-  stop() { if (!this.alive) return; this.teardown(); this.onExit(); }
+  stop({ skipped = false } = {}) {
+    if (!this.alive) return;
+    // Only the review button requests a skip. Never turn a teardown into a victory.
+    const outcome = this.m?.over ?? (skipped && this.evaluating ? 'skip' : null);
+    this.teardown();
+    this.onExit(outcome);
+  }
   loop(now) {
     if (!this.alive) return;
     const dt = Math.min(100, now - this.last); this.last = now;

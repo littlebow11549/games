@@ -61,3 +61,31 @@ test('鏡淵完成後只移交一次，離開關卡後不會被拉回決戰', as
     assert.equal(count,leave ? 0 : 1);
   }
 });
+
+const { KaijuBattle } = await import('../../js/kaiju/stage.js');
+const { shouldPlayRestoration } = await import('../../js/ui/mirror.js');
+
+test('略過決戰只在評測時接真結局，未結算就離開不算略過', () => {
+  for (const [evaluating, skipped, result, expected, play] of [
+    [true, true, null, 'skip', true],
+    [true, false, null, null, false],
+    [false, true, null, null, false],
+    [true, false, 'win', 'win', true],
+    [false, false, 'win', 'win', true],
+    [true, true, 'lose', 'lose', false],
+    [true, false, 'rewind', 'rewind', false],
+  ]) {
+    const exits = [];
+    const battle = Object.assign(Object.create(KaijuBattle.prototype), {
+      alive: true, evaluating, m: {over:result},
+      teardown() { this.alive = false; },
+      onExit(outcome) { exits.push(outcome); },
+    });
+    battle.stop({skipped});
+    battle.stop({skipped:true});
+    assert.deepEqual(exits, [expected]);
+    assert.equal(battle.m.over, result);
+    assert.equal(shouldPlayRestoration(exits[0], evaluating), play);
+  }
+  assert.equal(shouldPlayRestoration('skip', false), false);
+});

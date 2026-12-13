@@ -114,7 +114,11 @@ export async function runMirror(game, story, left, battle, mazeCleared = false) 
   await story(['cg22','cg23']);
   if (left()) return;
   const outcome = await battle('true');
-  if (outcome === 'win' && !left()) await finishMirror(game, story, left);
+  if (shouldPlayRestoration(outcome, game.evaluating) && !left()) await finishMirror(game, story, left);
+}
+
+export function shouldPlayRestoration(outcome, evaluating) {
+  return outcome === 'win' || (outcome === 'skip' && evaluating === true);
 }
 
 export async function finishMirror(game, story, left, preview = false) {
