@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》女性剪影紋章 Logo、心盒修稿與故事體系](handoffs/2026-12-14-game04-kickoff.md#star-story-system) · [三部主線寫作本](../04_idle_party/STORY_SYSTEM.md)。
+
 [《星之旅途》看板娘圖示、繁中字標與遊戲中心入口](handoffs/2026-12-14-game04-kickoff.md#star-journey-brand)已接入第四張精選預覽與收藏卡。另見[第二批可上陣的原設定隊員](handoffs/2026-12-14-game04-kickoff.md#star-journey-recruits)。
 
 [第四款《星之旅途》本輪交接](handoffs/2026-12-14-game04-kickoff.md#star-journey-five)涵蓋五張副本、八節主線、模擬星石儲值與單抽／十連、設定集典藏。[試玩確認單](../04_idle_party/KICKOFF.md) · [本體規格](../04_idle_party/PLAN.md)

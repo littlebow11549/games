@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-icon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-icon-180.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-locket-icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-locket-icon-180.png">
 <title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css"><link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="css/archive.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./"><img class="journey-wordmark" src="assets/runtime/pic/branding/star-journey-logo-640.webp" alt="星之旅途"></a><div class="wallet"><span title="金幣"><i>◈</i> <strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><i>✧</i> <strong id="stones">0</strong> 星石</button><button data-open="draw"><i>▱</i> <strong id="tickets">0</strong> 里程券</button></div></header>
+<header class="top"><a class="brand" href="./"><span>星之旅途</span></a><div class="wallet"><span title="金幣"><i>◈</i> <strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><i>✧</i> <strong id="stones">0</strong> 星石</button><button data-open="draw"><i>▱</i> <strong id="tickets">0</strong> 里程券</button></div></header>
 <main><section class="atlas" aria-labelledby="trail-title">
 <div class="trail-header"><div><small id="map-count">副本 1 / 5</small><h1 id="trail-title">霧嶺古道</h1></div><button class="quiet" data-open="maps">遠征地圖 ↗</button></div>
 <div class="battlefield">
@@ -15,7 +15,7 @@
 <div class="map-top"><span id="phase">整備中</span><span id="range">第 1 路段</span></div>
 <div id="enemy" hidden><div><b id="enemy-name"></b><span id="enemy-tell"></span></div><progress id="enemy-hp" max="1" value="1"></progress></div>
 <div class="map-base"><div><small>行進里程</small><strong><span id="distance">0</span> <em>m</em></strong></div><button id="pause" class="dark-control" aria-pressed="false">Ⅱ 暫停</button></div>
-<div class="cover" id="cover"><div><b aria-hidden="true">✥</b><h2 id="cover-title">霧嶺出發點</h2><p id="cover-text">驛站少了一顆引路星，三輛補給車也沒有回來。跟著岑向野的風燈，去霧裡找人。</p><button class="gold" id="start">開始遠征　→</button></div></div>
+<div class="cover" id="cover"><div><img class="journey-crest" src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途"><h2 id="cover-title">霧嶺出發點</h2><p id="cover-text">驛站少了一顆引路星，三輛補給車也沒有回來。跟著岑向野的風燈，去霧裡找人。</p><button class="gold" id="start">開始遠征　→</button></div></div>
 </div>
 <div class="mile"><span>下一座路碑 <b id="next">100 m</b></span><progress id="path-progress" value="0" max="100"></progress><span>首通獎勵 <b>里程券 ×1</b></span></div>
 <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線 ↗</button></section>

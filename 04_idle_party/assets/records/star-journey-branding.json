@@ -39,5 +39,33 @@
     "display_variants": [
       "star-journey-logo-640.webp"
     ]
+  },
+  {
+    "use": "遊戲開場・女性剪影魔法陣字標",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-crest.png",
+    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp",
+    "pixels": [
+      1860,
+      846
+    ],
+    "runtime_pixels": [
+      768,
+      349
+    ],
+    "source_sha256": "ab49576b418288e9f9b583b27b30125ffe61c069151d5030b75c27d76d300529",
+    "runtime_sha256": "8df6fcd689a275478b5bac60951e18dd1b7f7a240dfb9b99ee8c1c5b52adae8b"
+  },
+  {
+    "use": "遊戲頁面圖示修稿・單手與閉合心櫻鎖心盒",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-locket-icon.png",
+    "source_sha256": "0ca2c83230eb6698f17ad481616762c727dfdd90f475f67487fd9eca6b56ee94",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "display_variants": [
+      "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-48.png",
+      "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-180.png"
+    ]
   }
 ]
