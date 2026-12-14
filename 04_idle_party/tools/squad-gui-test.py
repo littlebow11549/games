@@ -27,6 +27,37 @@ def check_layout(page):
     }"""), "Horizontal overflow in the page or open panel"
 
 
+def check_current(page, destination):
+    dock = page.locator(".panel-dock") if page.locator("#panel:modal").count() else page.locator("#game-dock")
+    current = page.locator("#game-dock button[aria-current], .panel-dock button[aria-current]")
+    expect(current).to_have_count(1)
+    expect(current).to_have_attribute("aria-current", "page")
+    expect(current).to_have_attribute("data-destination", destination)
+    return dock
+
+
+def check_dock(page):
+    dock = check_current(page, "march")
+    for destination in ["story", "shop", "draw", "march", "roster"]:
+        dock.locator(f'[data-destination="{destination}"]').tap()
+        dock = check_current(page, destination)
+        buttons = dock.get_by_role("button")
+        expect(buttons).to_have_count(5)
+        assert buttons.evaluate_all("""async buttons => {
+            for (const button of buttons) {
+                const image = button.querySelector('img.dock-emblem');
+                if (!image) return false;
+                await image.decode();
+                const rect = button.getBoundingClientRect();
+                const center = document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2);
+                if (!image.naturalWidth || !image.src.endsWith('/nav-' + button.dataset.destination + '.webp')
+                    || rect.width < 44 || rect.height < 44 || rect.left < 0 || rect.right > innerWidth + 1
+                    || rect.top < 0 || rect.bottom > innerHeight + 1 || !button.contains(center)) return false;
+            }
+            return true;
+        }"""), f"Unusable dock icon or tap target in {destination}"
+
+
 def check_roster(page):
     cards = page.locator(".atlas-card")
     expect(cards).to_have_count(11)
@@ -76,6 +107,7 @@ def check_roster(page):
     assert saved(page)["party"][0]["id"] == "runner"
     page.locator('[data-inspect="pot"]').click()
     page.locator('#panel-body [data-open="training"]').click()
+    check_current(page, "roster")
     expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
     expect(page.locator("[data-train-request]")).to_be_disabled()
     check_layout(page)
@@ -84,6 +116,11 @@ def check_roster(page):
 def shop_and_summon(page):
     dock = page.locator(".panel-dock")
     dock.locator('[data-destination="shop"]').click()
+    check_current(page, "shop")
+    rows = page.locator(".shop-packs [data-pack]")
+    expect(rows).to_have_count(3)
+    boxes = [row.bounding_box() for row in rows.all()]
+    assert all(a["y"] + a["height"] <= b["y"] + 1 for a, b in zip(boxes, boxes[1:]))
     chest = page.locator('[data-pack="chest"]')
     chest.click()
     page.locator("[data-cancel-pack]").click()
@@ -95,6 +132,7 @@ def shop_and_summon(page):
     check_layout(page)
     dock.locator('[data-destination="draw"]').click()
     page.locator('.atlas-tabs [data-open="featured"]').click()
+    check_current(page, "draw")
     page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()
     reveal = page.get_by_role("dialog", name="星圖相會")
     expect(reveal).to_be_visible()
@@ -104,6 +142,7 @@ def shop_and_summon(page):
     assert draws["stones"] == 1600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
     for kind in ["weapon", "limited"]:
         page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
+        check_current(page, "draw")
         page.locator(f'[data-banner-kind="{kind}"][data-banner-count="1"]').click()
         expect(page.locator(".ars-history li")).to_have_count(1)
         check_layout(page)
@@ -111,6 +150,7 @@ def shop_and_summon(page):
     assert sum(saved(page)["weaponCounts"].values()) == 2
     dock.locator('[data-destination="roster"]').click()
     page.locator('#panel-body [data-open="armory"]').click()
+    check_current(page, "roster")
     row = page.locator("[data-armory-row]").first
     row.locator("[data-equip-hero]").select_option("runner")
     copy = row.locator("[data-equip-weapon]").get_attribute("data-equip-weapon")
@@ -124,6 +164,7 @@ def train_bench(page):
     page.locator('.panel-dock [data-destination="roster"]').click()
     page.locator('[data-inspect="pot"]').click()
     page.locator('#panel-body [data-open="training"]').click()
+    check_current(page, "roster")
     expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
     balance = saved(page)["coins"]
     # Ten recruits necessarily contain duplicates with the starter roster.
@@ -163,7 +204,7 @@ def check(browser, base, width, height):
                 if response.status >= 400 else None)
         page.get_by_role("button", name="跳過引導，直接出發").click()
         page.locator("#pause").click()
-        page.locator('#game-dock [data-destination="roster"]').click()
+        check_dock(page)
         check_roster(page)
         equipped = shop_and_summon(page)
         train_bench(page)

@@ -22,7 +22,7 @@ export function renderShop(view, selectedId, receipt = '') {
       pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +
       number(pack.stones) + ' <span>星石</span></strong></span>' +
-      '<span class="pack-price"><small>模擬售價</small><b>NT$' + pack.twd + '</b></span></button>').join('') +
+      '<span class="pack-price"><b>NT$' + pack.twd + '</b><span class="pack-pick">選購　›</span></span></button>').join('') +
     '</div><button class="gold wide" data-open="return-pool">前往星圖招募</button>';
 }
 

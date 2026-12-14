@@ -7,7 +7,7 @@ import {recommendFormation} from './formation.js?v=atlas-1';
 import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=atlas-1';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=atlas-nav-2';
 import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
 import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js?v=atlas-1';

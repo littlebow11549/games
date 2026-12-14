@@ -31,10 +31,6 @@ body .station-trigger{color:white}
 .wallet span,.wallet button{color:#fff;background:#151532;border-radius:9px 2px 9px 2px;padding:4px 7px;border:0}
 .wallet strong{color:white}
 .wallet button{margin-block:2px;min-height:40px}
-#game-dock,.panel-dock{background:#305bdf;border-top:3px solid #7f9dfc;padding-inline:5px}
-#game-dock button,.panel-dock button{color:#e5ecff;font-weight:800;border-radius:11px 11px 0 0}
-#game-dock [aria-current],.panel-dock [aria-current]{background:#20213e;border-color:#20213e;color:#fff}
-#game-dock canvas,.panel-dock canvas{opacity:1}
 #entry-screen .entry-stage{
   background-color:#52318f;
   background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
@@ -118,17 +114,6 @@ body .station-trigger{color:white}
 .stone-wallet{height:clamp(125px,20dvh,173px);position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;margin:0 -12px 10px;padding:16px 18px;color:#fff;border:0;background:#6d43aa url('../assets/runtime/pic/atlas/kuroha-key.webp') center 39%/cover;border-radius:0 0 32% 0}
 .stone-wallet span,.stone-wallet strong{border-radius:8px 2px;padding:3px 8px;background:#282042e6;color:white;font-family:inherit}
 #panel-body .rates,.shop-confirm p,.copy,.rates{color:#44465e}
-.shop-packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 1px}
-#panel-body .stone-pack{position:relative;min-width:0;grid-template-columns:1fr;grid-template-rows:64px auto auto;align-items:center;justify-items:center;gap:4px;text-align:center;padding:15px 3px 5px;border:2px solid #384474;border-radius:17px 8px 14px 7px;background:linear-gradient(150deg,#fff 18%,#d4edff 68%,#ece8fc);box-shadow:0 4px #9298bb50}
-.stone-pack:before{content:"";position:absolute;top:-10px;left:calc(50% - 4px);width:8px;height:18px;background:linear-gradient(90deg,#726aa2,#f1f1ff,#848ab6);border:1px solid #887fa3;border-radius:4px}
-.stone-pack:nth-child(2){filter:hue-rotate(10deg)}
-.stone-pack .shop-crystals{transform:scale(1.4);filter:drop-shadow(0 4px #7686b126)}
-.stone-pack .pack-contents,.stone-pack .pack-price{width:100%;justify-items:center}
-.stone-pack .pack-contents{background:#393b6e;color:#fff;border-radius:7px 2px;padding:6px 0}
-.stone-pack .pack-contents small,.stone-pack .pack-contents strong,.stone-pack .pack-contents strong span{color:#fff}
-.stone-pack .pack-contents strong{font:850 clamp(14px,4.4vw,21px) system-ui}
-.stone-pack .pack-contents strong span{font:700 10px system-ui}
-.stone-pack .pack-price small,.pack-price b{color:#333755}
 .shop-confirm,.shop-receipt,.formation-preview,.story-strip,.log,.journal,.pity,.choice{background:#eeedf7;color:#2e3052;border:1px solid #c8c8e4;border-radius:13px 4px}
 #panel-body .copy p,#panel-body .journal p,#panel-body .map-state,#panel-body .story-goal,.story-strip p,.log p,#panel-body .pool-odds{color:#4c4d69}
 #panel-body .journal small,.story-strip small,.archive-grid small,.pity span,.story-heading small,.archive-library{color:#4b4e76}
@@ -163,9 +148,63 @@ body .station-trigger{color:white}
 #panel:is([data-screen=roster],[data-screen=training]) .dialog-head button{color:white;background:transparent;position:relative;font-size:0;min-width:35px}
 #panel:is([data-screen=roster],[data-screen=training]) .dialog-head button:before{content:"‹";display:block;color:white;background:#39276b;border-radius:9px 0 0 3px;font:900 24px/22px system-ui}
 #panel-body .atlas-lead{height:clamp(212px,32dvh,288px)}
-#panel-body .stone-pack{grid-template-rows:auto auto auto;padding:10px 3px 8px}
-.stone-pack .pack-art{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:12px 5px 8px 3px}
-.stone-pack:nth-child(2){filter:none}
 #panel-body .pity{padding:9px 10px}#panel-body .pity progress{display:block;margin-top:6px}
 #panel-body .archive-details,#panel-body .archive-library{color:#302c51}
 .atlas-card strong{white-space:normal;overflow:visible;min-height:2.45em;line-height:1.23;overflow-wrap:anywhere}
+/* Illustrated cut-corner tabs carry a raised yellow plate into every destination. */
+:root{--dock-height:calc(72px + var(--safe-bottom))}
+#game-dock,.panel-dock{
+ position:relative;z-index:3;isolation:isolate;align-items:end;gap:4px;
+ padding:6px 6px calc(4px + var(--safe-bottom));border:0;
+ background:linear-gradient(174deg,#bbb0ed 0 6%,#6e5baf 6.5% 10%,#282344 11% 100%);
+ box-shadow:0 -2px 9px #33264b33;
+}
+#game-dock button,.panel-dock button{
+ --tab-surface:linear-gradient(133deg,#42385f 0 65%,#302b51 65% 100%);
+ position:relative;isolation:isolate;min-width:0;min-height:58px;display:grid;align-content:center;
+ justify-items:center;gap:0;padding:3px 0;color:#f6f2ff;background:none;border:0;
+ border-radius:0;filter:drop-shadow(0 2px 0 #171329);
+}
+#game-dock button:before,.panel-dock button:before{
+ content:"";position:absolute;inset:1px 0 0;z-index:-1;
+ clip-path:polygon(8% 8%,100% 0,97% 92%,89% 100%,0 98%,2% 21%);
+ background:radial-gradient(#b8b3f323 1px,transparent 1.25px) 0 0/5px 5px,var(--tab-surface);
+}
+#game-dock .dock-emblem,.panel-dock .dock-emblem{
+ display:block;width:38px;height:35px;object-fit:contain;
+ filter:drop-shadow(0 .7px 0 #eee9ff) drop-shadow(0 1.4px 0 #130d29);transform:rotate(-4deg);user-select:none;
+}
+.dock-caption{position:relative;color:inherit;font:900 12px/1.25 system-ui,sans-serif;letter-spacing:.03em}
+#game-dock [aria-current],.panel-dock [aria-current]{
+ --tab-surface:linear-gradient(118deg,#fff6a5 0 13%,#ffe070 13.5% 66%,#ffcb3d 66.5%);
+ min-height:64px;color:#221a38;background:transparent;border:0;
+}
+#game-dock [aria-current]:before,.panel-dock [aria-current]:before{inset:-1px 0 0}
+#game-dock [aria-current] .dock-emblem,.panel-dock [aria-current] .dock-emblem{width:43px;height:40px;transform:rotate(-7deg);filter:drop-shadow(0 1px 0 #69508a)}
+#game-dock button:focus-visible,.panel-dock button:focus-visible{outline:2px solid #57e9e4;outline-offset:1px}
+#game-dock button:active,.panel-dock button:active{transform:translateY(2px)}
+@media (max-height:630px){
+ :root{--dock-height:calc(54px + var(--safe-bottom))}
+ #game-dock,.panel-dock{padding-top:3px}
+ #game-dock button,.panel-dock button{min-height:46px}
+ #game-dock [aria-current],.panel-dock [aria-current]{min-height:50px}
+ #game-dock .dock-emblem,.panel-dock .dock-emblem{width:29px;height:26px}
+ #game-dock [aria-current] .dock-emblem,.panel-dock [aria-current] .dock-emblem{width:33px;height:30px}
+}
+.shop-packs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 0 14px}
+#panel-body .stone-pack{
+ display:grid;grid-template-columns:clamp(66px,20vw,94px) minmax(0,1fr) auto;
+ grid-template-rows:auto;align-items:center;gap:10px;position:relative;isolation:isolate;
+ min-width:0;min-height:94px;padding:6px 9px 6px 6px;text-align:left;
+ border:2px solid #3f335f;border-radius:14px 4px 14px 4px;box-shadow:0 3px 0 #c4bdd4;
+ background:linear-gradient(104deg,#eee6fa 0 22%,#fffefa 22.3% 76%,#f2eafa 76.3%);
+}
+.stone-pack .pack-art{display:block;width:100%;height:79px;object-fit:contain;background:#f2e7fb;border-radius:9px 2px}
+.stone-pack .pack-contents{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.stone-pack .pack-contents small{font:800 12px/1.3 system-ui;color:#685681}
+.stone-pack .pack-contents strong{display:block;font:900 italic clamp(20px,5.3vw,30px)/1.22 system-ui;color:#28203f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stone-pack .pack-contents strong span{font:800 11px/1.3 system-ui;color:#4e3b6a}
+.stone-pack .pack-price{justify-items:center;gap:7px;color:#221935}
+.stone-pack .pack-price b{font:900 italic 15px/1 system-ui;color:#33223e}
+.pack-pick{padding:7px 11px;color:#332044;background:#ffdb70;border:1px solid #e4b93f;
+ border-radius:8px 2px;font-weight:900;line-height:1.1;white-space:nowrap}

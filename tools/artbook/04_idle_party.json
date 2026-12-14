@@ -28,6 +28,9 @@
     },
     "assets/source/pic/atlas/stone-packs.png": {
       "note": "星石袋、匣、箱三款商城商品插畫。"
+    },
+    "assets/source/pic/atlas/nav-emblems.png": {
+      "note": "手機導覽：羅盤、隊伍疊卡、手記、星券、商店。選中的星黃切角標籤抬高，五個功能名稱常駐。"
     }
   }
 }
