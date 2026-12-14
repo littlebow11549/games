@@ -10,3 +10,8 @@ footer{display:flex;justify-content:space-between;padding:10px 34px 26px;color:#
 @media(max-width:820px){main{grid-template-columns:minmax(0,1.2fr) minmax(285px,.95fr);padding:16px;gap:12px}.top,footer{padding-left:16px;padding-right:16px}.party,.log{padding:13px}.unit{grid-template-columns:45px 1fr auto;gap:6px}.face{width:44px;height:53px}.mile{flex-wrap:wrap;justify-content:space-between;gap:6px}.mile progress{order:1}}
 @media(max-width:640px){.top{min-height:56px}.brand{font-size:17px;gap:5px}.brand b{font-size:29px}.wallet{gap:9px;font-size:11px}.wallet i{font-size:16px}main{display:block;padding:10px}.trail-header{padding:10px 13px}.trail-header h1{font-size:26px}.battlefield{height:clamp(245px,38dvh,415px)}.atlas{border-radius:7px}.mile{padding:8px 11px}aside{margin-top:10px;gap:9px}.party{padding:12px}.hint{margin:4px 0 7px}.section-title h2{font-size:20px}.unit{grid-template-columns:41px 1fr auto;padding:7px 0}.face{width:40px;height:45px}.unit .actions{display:flex;align-items:center;gap:4px}.unit button{min-height:34px}.map-base strong{font-size:25px}.top .wallet span,.wallet button{white-space:nowrap}.cover h2{font-size:26px}.cover b{font-size:25px}.log,.recruit{padding:12px}footer{padding-top:5px}.quiet{min-height:34px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+@media(pointer:coarse),(max-width:640px){
+  .unit .hold,.unit .skill,.quiet,.dark-control,.drawer-controls button,.choice button,.dialog-head button,.wallet button,#dev-tray button{min-height:44px;min-width:44px}
+  .unit .hold{padding-inline:4px}.drawer-controls{gap:6px}
+}

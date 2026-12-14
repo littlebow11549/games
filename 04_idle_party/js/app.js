@@ -9,6 +9,9 @@ const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
+const hintKey = dev ? 'idle_party.hint.dev.v1' : 'idle_party.hint.v1';
+let eliteTipSeen = false;
+try { eliteTipSeen = localStorage.getItem(hintKey) === 'yes'; } catch {}
 let noticeTimer, lastFrame = 0, lastHud = 0, prevOffline = null, dialogSignature = '';
 
 function notice(text) {
@@ -33,6 +36,17 @@ function paint(view) {
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
   el('phase').textContent = view.readOnly ? '另一分頁行軍中' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  if (!eliteTipSeen && playing && view.enemy?.elite && view.enemy.windup > 0) {
+    const tip = '精英抬臂了。點放預留的「撐住」，可保護兩名前排。';
+    el('party-hint').textContent = tip;
+    eliteTipSeen = true;
+    try { localStorage.setItem(hintKey, 'yes'); } catch {}
+  } else if (!view.enemy?.elite) {
+    const hint = view.stage === 2 && !eliteTipSeen
+      ? '下一座精英路碑前，先將陶阿圓切到「留招」。'
+      : '切到「留招」可保留技能，遇敵時點招式施放。';
+    if (el('party-hint').textContent !== hint) el('party-hint').textContent = hint;
+  }
   el('range').textContent = '第 ' + view.stage + ' 路段';
   el('distance').textContent = money(view.distance);
   el('next').textContent = money(view.nextMilestone) + ' m';
