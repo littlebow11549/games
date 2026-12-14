@@ -80,12 +80,12 @@
       {
        "hero": "weiyan",
        "skill": "weiyan_atk",
-       "descZh": "火拳第三擊的蹄波附燃燒"
+       "descZh": "第三擊的蹄波附加燃燒"
       },
       {
        "hero": "shipo",
        "skill": "shipo_atk",
-       "descZh": "岩拳重擊的蹄波範圍 +1 m"
+       "descZh": "重擊的蹄波範圍 +1 m"
       }
      ]
     },
@@ -152,7 +152,7 @@
      "nameKey": "combat.bless.bless02_a.name",
      "nameZh": "引潮",
      "descKey": "combat.bless.bless02_a.desc",
-     "descZh": "技能鍵技能落地後立起 6 m 水脊 4 秒，擋下敵方投射物；水脊長度 +{v}%",
+     "descZh": "技能落地後形成 6 m 水脊，阻擋敵方投射物 4 秒。水脊長度 +{v}%",
      "values": {
       "common": 0,
       "rare": 25,
@@ -164,7 +164,7 @@
       {
        "hero": "hailan",
        "skill": "hailan_tidedash",
-       "descZh": "潮汐突進的水脊沿整條衝刺路線，長度 ×1.5"
+       "descZh": "沿衝刺路線形成水脊，長度 ×1.5"
       }
      ]
     },
@@ -186,12 +186,12 @@
       {
        "hero": "shenting",
        "skill": "shenting_chain",
-       "descZh": "連鎖閃電打濕潤的敵人傷害 +35%，跳躍次數 +1"
+       "descZh": "對濕潤敵人傷害 +35%，跳躍次數 +1"
       },
       {
        "hero": "shenting",
        "skill": "shenting_atk",
-       "descZh": "雷槍打濕潤的敵人暈眩 +0.2 s"
+       "descZh": "對濕潤敵人暈眩時間 +0.2 s"
       }
      ]
     },
@@ -334,7 +334,7 @@
       {
        "hero": "hailan",
        "skill": "hailan_glide",
-       "descZh": "飛魚躍滑翔距離 +2 m"
+       "descZh": "滑翔距離 +2 m"
       }
      ]
     },
@@ -488,7 +488,7 @@
      "nameKey": "combat.bless.bless06_c.name",
      "nameZh": "獠牙翻土",
      "descKey": "combat.bless.bless06_c.desc",
-     "descZh": "技能鍵技能另外翻起 2.5 m 地面，造成 {v} 點傷害並擊飛 0.5 s",
+     "descZh": "施放技能時掀起 2.5 m 地面，造成 {v} 點傷害並擊飛 0.5 s",
      "values": {
       "common": 20,
       "rare": 30,
@@ -500,7 +500,7 @@
       {
        "hero": "shipo",
        "skill": "shipo_shell",
-       "descZh": "玄甲盾結束的震擊範圍 +1 m"
+       "descZh": "結束時的震擊範圍 +1 m"
       }
      ]
     },
@@ -522,12 +522,12 @@
       {
        "hero": "baizhi",
        "skill": "baizhi_healzone",
-       "descZh": "治療區半徑 +0.6 m"
+       "descZh": "治療半徑 +0.6 m"
       },
       {
        "hero": "yueli",
        "skill": "yueli_dayshield",
-       "descZh": "晝之盾吸收量吃這個加成"
+       "descZh": "護盾吸收量也享有此加成"
       }
      ]
     }
@@ -591,7 +591,7 @@
       {
        "hero": "baizhi",
        "skill": "baizhi_atk",
-       "descZh": "狐火穿透的第二個目標也中毒"
+       "descZh": "穿透後的第二個目標也會中毒"
       }
      ]
     }
@@ -640,7 +640,7 @@
       {
        "hero": "yueli",
        "skill": "yueli_ult",
-       "descZh": "聖女的奇蹟改成返還 25 共鳴值"
+       "descZh": "改為返還 25 共鳴值"
       }
      ]
     },

@@ -131,19 +131,32 @@
   clip-path:polygon(0 22%,24% 13%,18% 14%,68% 3%,51% 9%,100% 0,100% 78%,62% 91%,78% 88%,0 100%);
 }
 #kj .duel-splash .ult-window img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 29%; }
-#kj .duel-splash[data-move-actor=zhuyan] img,#kj .duel-splash[data-move-actor=xiangliu] img { object-position:50% 19%; }
-#kj .duel-splash[data-move-actor=zhulong] img { object-position:50% 8%; }
+#kj .duel-splash[data-power=wait][data-move-actor=zhuyan] img,#kj .duel-splash[data-power=wait][data-move-actor=xiangliu] img { object-position:50% 19%; }
+#kj .duel-splash[data-power=wait][data-move-actor=zhulong] img { object-position:50% 8%; }
 /* The city painting faces right. Flip only its drawing, never the caption or film. */
-#kj .duel-splash[data-move-actor=zhuyan] .ult-window img { transform:scaleX(-1); }
-#kj .duel-splash[data-move-actor=paoxiao] img { object-position:50% 13%; }
-#kj .duel-splash[data-move-actor=bifang] img { object-position:50% 21%; }
+#kj .duel-splash[data-power=wait][data-move-actor=zhuyan] .ult-window img { transform:scaleX(-1); }
+#kj .duel-splash[data-power=wait][data-move-actor=paoxiao] img { object-position:50% 13%; }
+#kj .duel-splash[data-power=wait][data-move-actor=bifang] img { object-position:50% 21%; }
+/* Authored action strips face their target. Legacy framing is for charge only. */
+#kj .duel-splash[data-power] .ult-window img.duel-strike { transform:none; object-position:center; }
 #kj .duel-splash .ult-window.unavailable { background:transparent; }
 #kj .duel-splash .ult-window::after {
   clip-path:polygon(0 21%,72% 2%,4% 24%,31% 17%,0 28%,0 95%,64% 87%,21% 96%,100% 76%,100% 82%,0 100%);
   mix-blend-mode:screen;
 }
 #kj .duel-splash[data-power=small] { --life:.88s; }
-#kj .duel-splash[data-power=small] .ult-window { height:min(63%,42vw); }
+/* Leave room for the point of contact and the top of the beast's head. */
+#kj .duel-splash:is([data-power=big],[data-power=small]) .ult-window {
+  height:min(92%,49vw);
+  clip-path:polygon(0 15%,24% 9%,18% 10%,68% 2%,51% 6%,100% 0,100% 85%,62% 94%,78% 91%,0 100%);
+}
+#kj .duel-splash[data-power=small] .ult-window { height:min(77%,44vw); }
+#kj .duel-splash:is([data-power=big],[data-power=small]) .ult-window::after {
+  clip-path:polygon(0 14%,72% 1%,4% 17%,31% 11%,0 20%,0 96%,64% 90%,21% 97%,100% 83%,100% 88%,0 100%);
+}
+#kj .duel-splash[data-power=small][data-move-actor=kui] img.duel-strike { object-position:50% 100%; }
+#kj .duel-splash[data-power=small]:is([data-move-actor=paoxiao],[data-move-actor=zhulong],[data-move-actor=sijing],[data-move-actor=bifang],[data-move-actor=xiangliu]) img.duel-strike { object-position:50% 14%; }
+#kj .duel-splash[data-power=big]:is([data-move-actor=kui],[data-move-actor=paoxiao],[data-move-actor=zhulong],[data-move-actor=zhuyan],[data-move-actor=divine],[data-move-actor=xiangliu],[data-move-actor=sijing]) img.duel-strike { object-position:50% 0%; }
 #kj [data-move-actor] .ult-mark {
   z-index:3; left:max(4%,env(safe-area-inset-left)); top:auto; bottom:9%;
   font:900 min(10vw,19vh)/1.1 EWUltimate,serif; color:var(--glint); text-align:center;
@@ -151,6 +164,10 @@
 }
 #kj [data-side=ally] .ult-mark { left:auto; right:max(4%,env(safe-area-inset-right)); }
 #kj [data-move-actor][data-power=small] .ult-mark { width:min(44vw,86vh); bottom:12%; }
+#kj .duel-splash[data-power=big] .ult-mark { width:min(45%,94vh); bottom:6%; }
+#kj .duel-splash[data-power=small] .ult-mark { width:min(38%,80vh); bottom:9%; }
+#kj .duel-splash[data-power=big][data-move-actor=zhuyan] .ult-mark { width:min(34%,76vh); bottom:3%; }
+#kj .duel-splash:not([data-power=wait]) .ult-window::before { opacity:.35; }
 #kj [data-move-actor]:not(.duel-splash) .ult-mark { bottom:7%; }
 #kj [data-move-actor][data-buffering] .ult-mark { display:none; }
 #kj [data-move-actor][data-power=wait] .ult-mark { width:min(26vw,51vh); font-size:min(8vw,16vh); }
@@ -170,10 +187,14 @@
 @media (prefers-reduced-motion:no-preference) {
   #kj:not(.still) [data-move-actor] .ult-mark :is(svg,img) { animation:ult-type .3s both; }
   #kj:not(.still) .duel-splash .ult-window { animation:ult-hit .29s linear both; }
+  #kj:not(.still) .duel-splash:not([data-power=wait]) .ult-window { animation-name:ult-edge-hit; }
   #kj:not(.still) .duel-splash::after { animation:duel-rush .38s ease-out 2 both; }
   #kj:not(.still) .duel-splash::before { animation:duel-lines .24s linear 3 both; }
   #kj:not(.still) .duel-splash[data-side=ally]::before { animation-direction:reverse; }
-  #kj:not(.still) .duel-splash[data-power=big] { animation:duel-quake .31s .09s linear; }
+  #kj:not(.still) .duel-splash[data-power=big] .ult-window {
+    width:calc(100% + 24px);
+    animation:ult-edge-hit .29s linear both, duel-quake .31s .09s linear;
+  }
   #kj .world.duel-hit-big { animation:duel-quake .34s linear; }
   #kj .world.duel-hit-small { animation:duel-quake .18s linear; --kick:.45; }
 }

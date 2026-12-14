@@ -243,16 +243,38 @@ export class Party {
   attack() {
     const g = this.g, h = this.active, A = h.def.attack;
     const hit = A.hits[h.combo % A.hits.length];
-    const t = this.nearest(h, 6);
-    if (t) h.face = normalize(t.x - h.x, t.z - h.z);
+    const beam = A.kind === 'seal_beam';
+    const t = this.nearest(h, beam ? hit.hitbox.len + .5 : 6);
+    if (t && Math.hypot(t.x-h.x,t.z-h.z)>.0001) h.face = normalize(t.x - h.x, t.z - h.z);
+    if (beam && !Math.hypot(h.face.x,h.face.z)) h.face = {x:0,z:1};
     this.atkLock = hit.t; h.comboT = A.comboReset + hit.t; this.skillHits = 0;
     const last = h.combo % A.hits.length === A.hits.length - 1;
     h.artCue = { name: 'attack', sec: hit.t, heavy: !!hit.heavy, step: h.combo % A.hits.length };
     const o = { knock: hit.knock, stop: hit.stop, stun: hit.stun, heavy: hit.heavy, impactFrame: hit.impactFrame, onomatopoeia: hit.onomatopoeia, lastHit: last, attackId: A.id };
     this.bf.feather('atk');
-    if (g.cityReview && !hit.projectile) g.audio?.play('sfx_brave_swing', { vol:.65 });
+    if (beam) g.audio?.playRef(A.id);
+    else if (g.cityReview && !hit.projectile) g.audio?.play('sfx_brave_swing', { vol:.65 });
     else if (hit.heavy) g.audio?.play('sfx_hero_atk_heavy'); else g.audio?.playRef(A.id);
-    if (hit.projectile) {
+    if (beam) {
+      // Hitscan. The same length feeds collision and the tip of the light ray.
+      const shape = { ...hit.hitbox };
+      for (let d=.1; d<=shape.len; d+=.1) {
+        if (!g.canWalk(h.x+h.face.x*d,h.z+h.face.z*d,.04)) {
+          shape.len = Math.max(0,d-.1);
+          break;
+        }
+      }
+      for (const f of g.foes) {
+        if (f.dead || !hitShape(shape,h,h.face,f,f.radius)) continue;
+        const along=(f.x-h.x)*h.face.x+(f.z-h.z)*h.face.z;
+        if (along<0 || (shape.len<hit.hitbox.len && along>shape.len)) continue;
+        if (this.dealDamage(f,hit.dmg,{...o,dir:h.face})>0) f.bindLight(A.bindSec,A.bindGap);
+      }
+      const fx=g.fx.ultimates?.signature ?? g.fx.team?.signature;
+      if (fx) fx.daylight(h,hit,shape.len);
+      else g.fx.bolt(h,{x:h.x+h.face.x*shape.len,z:h.z+h.face.z*shape.len},0xffe6a0);
+      this.bf.attackWave(h,hit,last);
+    } else if (hit.projectile) {
       const p = hit.projectile;
       g.projectiles.spawn({ team: 'hero', x: h.x + h.face.x * 0.6, z: h.z + h.face.z * 0.6, dir: h.face, speed: p.speed, range: p.range, r: p.r, dmg: hit.dmg, knock: hit.knock, homing: p.homing, pierce: (p.pierce ?? 0) + (g.bless.has('bless07_c') && h.id === 'baizhi' ? 1 : 0), color: h.color, hero: h, meta: g.cityReview ? o : { attackId: A.id } });
     } else {
@@ -267,8 +289,7 @@ export class Party {
         }
       }
       const hb = hit.hitbox, r = hb.r ?? hb.len;
-      if (h.id==='yueli' && g.fx.team?.signature && !g.reduceMotion) g.fx.team.signature.daylight(h,hit);
-      else if (g.flags?.cityReview !== '0' && g.fx.sweep) g.fx.sweep(h, hit);
+      if (g.flags?.cityReview !== '0' && g.fx.sweep) g.fx.sweep(h, hit);
       else g.fx.disc(h.x + h.face.x * r * 0.5, h.z + h.face.z * r * 0.5, Math.min(1.6, r * 0.55), h.color, 0.12);
       this.bf.attackWave(h, hit, last);
     }
@@ -450,7 +471,6 @@ export class Party {
         ally.dot=null;
       }
       this.iframe=Math.max(this.iframe,p.invulnSec);
-      if (!g.fx.ultimates?.signature) g.fx.healMagic(h,6,1.28,'storm');
       g.stage?.tides?.purify(h,6);
     } else if (ult.kind === 'tidal_wave') {
       for (const f of g.foes) if (!f.dead && hitShape({shape:'rect',len:p.len,w:p.w},h,h.face,f,f.radius))
@@ -489,6 +509,8 @@ export class Party {
     if (i === this.idx || !this.heroes[i].alive) return;
     if (!forced && this.switchCd > 0) return;
     const g = this.g, from = this.active, to = this.heroes[i];
+    const seals = g.fx.ultimates?.signature ?? g.fx.team?.signature;
+    if (from.id==='yueli' && seals) seals.beam = null;
     from.mesh.visible = false;
     to.x = from.x; to.z = from.z; to.face = from.face; to.vx = to.vz = 0;
     from.artCue = null; to.artCue = null; to.artSpeed = 0; to.artFacing = null;

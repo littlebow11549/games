@@ -6,6 +6,7 @@ import path from 'node:path';
 import { ROOT, readJson } from './helpers.mjs';
 import { loadAll, localizeRecords, localizeLevel } from '../../js/core/data.js';
 import { loadLang, t, hasKey } from '../../js/core/i18n.js';
+import { objectivePhrases } from '../../js/ui/hud.js';
 import { loadStory, loadCityScript, loadExtraChapter, storyLines } from '../../js/ui/story.js';
 
 const ui = readJson('i18n/zh-Hant.json');
@@ -87,6 +88,40 @@ test('story language changes keep the same shots and speakers, and defer the hid
       assert.ok(hasKey(line.key), line.key);
       assert.equal(t(line.key), expected[line.key]);
       if (line.speaker !== 'narration') assert.ok(hasKey('story.name.' + line.speaker), line.speaker);
+    }
+  }
+});
+
+test('mobile goals break by intent without altering the original stage text', () => {
+  const zh = readJson('i18n/zh-Hant.json'), en = readJson('i18n/en.json'), ja = readJson('i18n/ja.json');
+  assert.deepEqual(objectivePhrases(zh['obj.11.tower'], 'zh-Hant'), ['前往交通管制塔，', '恢復車站電源']);
+  assert.deepEqual(objectivePhrases(en['obj.11.tower'], 'en'), ['Restore power', ' at Control Tower']);
+  assert.deepEqual(objectivePhrases(ja['obj.11.tower'], 'ja'), ['交通管制塔で', '駅の電源を復旧せよ']);
+  for (const [lang, ui] of [['zh-Hant', zh], ['en', en], ['ja', ja]]) {
+    const mirror = lang === 'zh-Hant' ? extra.text : readJson('i18n/review.' + lang + '.json');
+    for (const [key, text] of Object.entries({...ui, ...mirror})) {
+      if (!/^(obj|sea)\./.test(key)) continue;
+      const parts = objectivePhrases(text, lang);
+      assert.equal(parts.join(''), text, key);
+      if (lang === 'zh-Hant' && text.includes('，')) assert.ok(parts[0].endsWith('，'), key);
+      if (lang === 'ja' && parts.length > 1) assert.ok(parts[1].length > 1, key);
+      for (const name of ['Control Tower','Tank Room','Cooling Tower','Reactor Court','Station Hall','Tidal Hall','Drainage Well','Nine Heads Well','Mirror City','Bronze Bell Tower']) {
+        if (text.includes(name)) assert.ok(parts.some(p => p.includes(name)), name);
+      }
+    }
+  }
+});
+
+test('localized blessing effects do not repeat the displayed skill name', async () => {
+  for (const lang of ['zh-Hant', 'en', 'ja']) {
+    const { combat } = await loadAll(readJson);
+    if (lang !== 'zh-Hant') localizeRecords(combat, readJson('i18n/fields.' + lang + '.json'));
+    const skills = combat.heroes.heroes.flatMap(h => [h.attack, h.ult, ...h.skills]);
+    const effects = combat.blessings.spirits.flatMap(s => s.blessings.flatMap(b => b.interactions ?? []));
+    assert.ok(effects.length >= 12);
+    for (const effect of effects) {
+      const {nameZh} = skills.find(s => s.id === effect.skill);
+      assert.ok(effect.descZh.trim() && !effect.descZh.includes(nameZh), lang + ' ' + effect.skill);
     }
   }
 });

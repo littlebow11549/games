@@ -112,6 +112,16 @@
     }
    ]
   },
+  "10": {
+   "name": "介面與多語",
+   "owner": "game-ui",
+   "checks": [
+    {
+     "id": "hud-localization",
+     "cmd": "node --test 03_endless_war/tools/tests/localization.test.mjs 03_endless_war/tools/tests/minimap.test.mjs"
+    }
+   ]
+  },
   "11": {
    "name": "音訊",
    "owner": "game-audio",

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const THREE = await import('three');
 const { finishScenery } = await import('../../js/world/maze-surfaces.js');
 
-for (const id of ['1-1','1-2','2-1','2-2']) test(id+' 預覽貼圖保留原模型與貼圖，隱藏批次共用材質', () => {
+for (const id of ['1-1','1-2','2-1','2-2']) test(id+' 正式貼圖保留原模型與貼圖，隱藏批次共用材質', () => {
   const root = new THREE.Group();
   const source = new THREE.MeshStandardMaterial();
   const geometry = new THREE.BoxGeometry();
@@ -18,14 +18,13 @@ for (const id of ['1-1','1-2','2-1','2-2']) test(id+' 預覽貼圖保留原模�
   const owned = [];
   const keep = o => { owned.push(o); return o; };
   const stage = {id,g:{flags:{}}};
-  finishScenery(stage,root,keep);
+  finishScenery({ ...stage,id:"other" },root,keep);
   assert.equal(wall.material,source);
   assert.equal(owned.length,0);
   const context = new Proxy({}, {get:()=>()=>{}});
   const old = globalThis.document;
   try {
     globalThis.document = {createElement:()=>({getContext:()=>context})};
-    stage.g.flags.artReview = true;
     finishScenery(stage,root,keep);
   } finally {
     if (old) globalThis.document=old;

@@ -47,12 +47,22 @@ function titleImage(actor,kind) {
   return img;
 }
 
+export function moveSource(actor, kind) {
+  const path = kind === 'wait' ? 'runtime/' + movePath(actor) : 'review/strikes/' + actor + '-' + kind;
+  return 'assets/' + path + '.webp';
+}
+
 export function prepareMoveArt(actor) {
-  for (const kind of ['small','big','wait']) titleImage(actor,kind).decode().catch(() => {});
-  const img = new Image();
-  img.alt = ''; img.draggable = false;
-  img.src = 'assets/runtime/' + movePath(actor) + '.webp?v=' + globalThis.EW.VERSION;
-  return img.decode().then(() => img, () => null);
+  const shots = {};
+  for (const kind of ['small','big','wait']) {
+    titleImage(actor,kind).decode().catch(() => {});
+    const img = new Image();
+    img.alt = ''; img.draggable = false;
+    if (kind !== 'wait') img.className = 'duel-strike';
+    img.src = moveSource(actor,kind) + '?v=' + globalThis.EW.VERSION;
+    shots[kind] = img.decode().then(() => img, () => null);
+  }
+  return shots;
 }
 
 export function markMove(layer, actor, kind) {
@@ -76,11 +86,11 @@ export function markMove(layer, actor, kind) {
 }
 
 // Advance on the combat clock. Pausing, rotating and tab switching preserve the shot.
-export async function playMoveArt(battle, action, actor) {
+export async function playMoveArt(battle, action, actor, beforeFilm = false) {
   const { v, moveArt } = battle;
-  const img = await Promise.race([moveArt[action.who],battle.wait(3500)]);
-  // Keep the live arena visible if neither the movie nor the big-move art loaded.
-  if (!battle.alive || (!img && action.kind === 'wait')) return;
+  const img = await Promise.race([moveArt[action.who][action.kind],battle.wait(beforeFilm ? 150 : 3500)]);
+  // On a slow connection go straight to the film. Never substitute another move.
+  if (!battle.alive || (!img && (beforeFilm || action.kind === 'wait'))) return;
   const big = action.kind === 'big';
   const layer = document.createElement('div'), frame = document.createElement('div');
   layer.className = 'duel-splash';
@@ -95,10 +105,12 @@ export async function playMoveArt(battle, action, actor) {
   v.el.append(layer);
   battle.audio?.play('sfx_wing_pass',{ vol:big ? 1 : .72, pitch:big ? 0 : 3 });
   try {
-    await battle.waitInput(big ? 1550 : action.kind === 'wait' ? 1200 : 880, finish => {
+    const duration = beforeFilm ? (big ? 950 : 750) : big ? 1550 : action.kind === 'wait' ? 1200 : 880;
+    const skipped = await battle.waitInput(duration, finish => {
       battle.dismissMove = skip.onclick = () => finish(true);
       return {};
     });
+    return skipped ? 'skipped' : 'shown';
   } finally {
     battle.dismissMove = null;
     layer.remove();

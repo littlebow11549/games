@@ -135,9 +135,9 @@ class Threads {
 export class TeamMotion {
   constructor(g) {
     this.g=g;
-    this.lines=new Threads(g.scene,g.camera,g.flags?.artReview);
-    this.palette=g.flags?.artReview ? {...color,...spiritInk} : color;
-    if(g.flags?.artReview)this.signature=new SpiritEffects(this.lines);
+    this.lines=new Threads(g.scene,g.camera,true);
+    this.palette={...color,...spiritInk};
+    this.signature=new SpiritEffects(this.lines);
     this.path=[];
     this.arcs=[];
     this.links=[];
@@ -180,7 +180,7 @@ export class TeamMotion {
   begin(cast) {
     this.stopCast();
     this.miracle?.clear();
-    if(this.signature && !cast.bond && cast.ult.kind==='miracle'){
+    if(!cast.bond && cast.ult.kind==='miracle'){
       this.miracle ??= new MiracleCircle(this.g.scene);
       this.miracle.begin(cast);
     }
@@ -218,7 +218,14 @@ export class TeamMotion {
   update(h,dt,ultimatesOnly=false) {
     this.lines.phase.value=(this.lines.phase.value+dt*13)% (TAU*5);
     this.miracle?.update(dt,this.g.party.cast,this.g.reduceMotion);
-    if(this.g.reduceMotion){ this.clearRibbons();return; }
+    if(this.g.reduceMotion){
+      const beam=this.signature?.beam;
+      this.clearRibbons();
+      this.signature.beam=beam;
+      this.signature.seals(dt,this.g.foes,true);
+      this.lines.commit();
+      return;
+    }
     const party=this.g.party;
     if(this.cast && this.cast!==party.cast)this.stopCast();
     this.lines.reset();
@@ -256,6 +263,7 @@ export class TeamMotion {
       this.trajectories(dt);
       this.skills(dt);
     }
+    this.signature?.seals(dt,this.g.foes);
     this.signature?.update(h,party,dt);
     this.lines.commit();
   }
@@ -413,7 +421,7 @@ export class TeamMotion {
   charge(h) {
     const ids=this.cast.ult.heroes??[h.id], t=1-this.cast.t/this.duration;
     const pull=out(t), alpha=sat(t*5);
-    if(this.signature && ids.length===1 && this.signature.focus(h,t))return;
+    if(ids.length===1 && this.signature.focus(h,t))return;
     ids.forEach((id,i)=>{
       if(!this.palette[id])return;
       for(let j=0;j<3;j++)this.lines.line(this.palette[id],j ? .105 : .33,alpha,32,s=>{
@@ -424,7 +432,7 @@ export class TeamMotion {
     });
   }
   discharge(b) {
-    if(this.signature?.burst(b))return;
+    if(this.signature.burst(b))return;
     const {x,z,fx,fz,params:p,ids}=b, t=sat(b.time/b.life);
     const fade=1-t*t, wave=out(t*1.42);
     const line=(id,w,n,path)=>this.lines.line(this.palette[id],w,fade,n,path);

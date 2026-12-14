@@ -1,6 +1,6 @@
 import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
-import { serviceTier } from './city-props.js';
+import { serviceTier, dressFoundations, shoreRelief } from './city-props.js';
 import { terrainMap } from './terrain-maps.js';
 import { makeCurrent, water } from './tide-surface.js';
 import { contactShadows } from './contact-shadows.js';
@@ -156,6 +156,17 @@ function daylight(mesh, reactor, clock, tex, map,art) {
         vec4 b=uBounds[i];
         vec2 p=(deck-b.xy)*b.zw;
         if(all(greaterThanEqual(p,vec2(0.)))&&all(lessThanEqual(p,vec2(1.)))) {
+          ${reactor ? `
+          // Preserve the turbine's circular outline and its four brass lugs.
+          // Repeat just the unmarked plate between hub and vent down a long bay.
+          vec2 local=(p-.5)*max(b.z,b.w)/b.zw;
+          vec2 edge=(.5-abs(p-.5))*max(b.z,b.w)/b.zw;
+          vec2 band=.27+.14-abs(mod(abs(local)-.27,.28)-.14);
+          vec2 limit=min(abs(local),vec2(.27));
+          vec2 extended=mix(limit,band,step(vec2(.27),abs(local)));
+          extended=mix(.5-edge,extended,smoothstep(.07,.19,edge));
+          p=.5+sign(local)*extended;
+          ` : ''}
           uvDeck=vec2(p.x,1.-p.y);
           if(mod(float(i),2.)>.5)uvDeck=1.-uvDeck;
         }
@@ -244,6 +255,20 @@ function brasswork(map) {
         strip(.74,.61,.9,.067,gilt);strip(1.42,.61,.23,.067,bronze);
       }
       quad(x-sx*.44,z-sz*.44,.54,.088,-sx*sz*Math.PI/4,gilt);
+    }
+    // Twin insulated return lines run to the turbine, not through its centre.
+    if (map.stage==='1-2' && r.h>1.5*r.w) {
+      const hub=.26*r.w, length=r.h*.5-hub-.5;
+      for(const end of [-1,1]) for(const side of [-1,1]){
+        const x=r.cx+side*.26, z=r.cz+end*(hub+length*.5);
+        quad(x,z,.26,length,0,dark,.025);
+        quad(x,z,.15,length,0,bronze,.03);
+        quad(x,z,.069,length,0,frost,.034);
+        for(let t=.1;t<length;t+=1.42) {
+          quad(x,r.cz+end*(hub+t),.38,.16,0,dark,.036);
+          quad(x,r.cz+end*(hub+t),.32,.08,0,gilt,.04);
+        }
+      }
     }
     // Pair of recessed transit rails; broken sections keep the floor legible.
     const across=['shop','market','underpass','westplant','valve2','canal','cooling'].includes(r.id);
@@ -427,7 +452,9 @@ export function installCity(stage) {
   stage.g.camRig.city=stage;
   const art=terrainMap(reactor?'12_reactor':'11_station');
   owned.push(art,shadows,tex,daylight(floor,reactor,clock,tex,map,art));
-  serviceTier(group,map,reactor,owned);
+  serviceTier(group,map,reactor,owned,scene);
+  dressFoundations(scene,o=>{owned.push(o);return o;});
+  shoreRelief(group,map,o=>{owned.push(o);return o;});
   const updateDistrict=district(group,stage,o=>{owned.push(o);return o;},clock);
   group.name='CityDepth';
   for(const item of [canal(reactor,clock,owned),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){

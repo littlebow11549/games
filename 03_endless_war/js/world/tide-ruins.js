@@ -121,13 +121,25 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
       fragmentShader:'varying float fade;void main(){gl_FragColor=vec4(1.,.81,.43,.3*fade*fade);}'}));
     beacon=mesh(beam,beamMat,x,4.81,z);
   }
-  const rear=station&&keep(new THREE.MeshBasicMaterial({map:station,transparent:true,depthWrite:false}));
-  const upright=keep(new THREE.PlaneGeometry());
+  // The boss court lies directly behind the rest stop in plan. The old wide
+  // painted backdrop cut through the party there. Recess the image inside
+  // its room's width and feather it into the water before the approach.
+  const backdrops=[];
+  const upright=keep(new THREE.PlaneGeometry(1,1,12,6));
+  const tintEdge=[];
+  for(let i=0;i<upright.attributes.uv.count;i++){
+    const uv=upright.attributes.uv,u=uv.getX(i),v=uv.getY(i);
+    tintEdge.push(1,1,1,Math.min(1,5*u,5*(1-u),6*v,5*(1-v)));
+  }
+  upright.setAttribute('color',new THREE.Float32BufferAttribute(tintEdge,4));
   for (const r of map.rooms) {
     if (temple && (r.id==='start'||r.id==='boss'||r.id==='eliteroom'||r.id==='coral')) {
-      const length=Math.max(r.w*1.2,21), span=length/3;
+      const length=r.w-.6, span=length/3;
+      const rear=keep(new THREE.MeshBasicMaterial({map:station,transparent:true,vertexColors:true,depthWrite:false}));
       const wall=mesh(upright,rear,r.cx,span*.27-.17,r.z0-span*.45-.7,length,span,1);
       wall.rotation.x=-.79;wall.renderOrder=-6;
+      wall.name='CourtBackdrop_'+r.id;
+      backdrops.push({wall,r});
     }
     for(const side of [-1,1]) {
       const x=side<0?r.x0-1:r.x1+1;
@@ -137,7 +149,8 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
       }
     }
     if(!temple) continue;
-    for(let x=r.x0+1.5;x<r.x1-.9;x+=5.1) {
+    // The two reef fans take the place of the north pylons at the altar.
+    if(r.id!=='rest') for(let x=r.x0+1.5;x<r.x1-.9;x+=5.1) {
       if(!walk(x,r.z0-1.05,.96))pier(x,r.z0-1.05,.42+rand()*.55,.9);
     }
     for(let i=0;i<Math.floor(r.w*1.5);i++) {
@@ -150,7 +163,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
     }
   }
   // A few low, distinct silhouettes outside the playable hull. Keep the gold floor
-  // language and the existing water shaders; no new textures, materials or colliders.
+  // language and water shaders. No colliders on the outboard furnishings.
   const landmarks=[];
   root.userData.landmarks=landmarks;
   function roomProp(id, kind, placements, radius, depth) {
@@ -168,7 +181,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   }
   const timber=0x75523d, wetWood=0x443830, iron=0x243844, canvas=0xa78157;
   const block=(col,x,y,z,w,h,d,yaw=0,lean=0)=>add(box,stone,col,x,y,z,w,h,d,yaw,lean);
-  function rack(x,z,i,boathouse=false){
+  function rack(x,z,i){
     block(wetWood,x,-.42,z,2.96,.63,1.94);
     for(const sign of [-1,1]){
       block(timber,x+sign*1.08,1.04,z,.18,2.71,.18);
@@ -176,7 +189,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
       for(const dx of [-.27,.27])block(canvas,x+sign*.7+dx,-.09,z+.61,.079,.76,.058);
     }
     block(timber,x,2.34,z,2.48,.19,.17);
-    const hues=boathouse?[0x3f6165,0x517977,0x607c72]:[0x896851,0xae865a,0xb0916c];
+    const hues=[0x3f6165,0x517977,0x607c72];
     for(let j=0;j<7;j++){
       const dz=-.9+j*.195, height=2.47+(3-Math.abs(3-j))*.075;
       block(hues[(j+i)%3],x,height,z+dz,2.58,.104,.205,0,i?.045:-.045);
@@ -185,6 +198,132 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
     block(0x7f6545,x,2.35,z+.28,2.6,.23,.28);
     add(crystal,light,0xffc16d,x+1.05,2.14,z+.1,.12,.19,.12);
   }
+  // Woven flax on the gathered net, or the longitudinal ridges and pale
+  // polyps of a sea fan. Each level owns one small, tileable colour map.
+  function detailMaterial(net) {
+    const n=128, data=new Uint8Array(n*n*4);
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
+      const k=4*(x+y*n), a=(x+y)%32, b=(x-y+n)%32;
+      const knot=a<6&&b<6;
+      const c=net ? (knot?255:Math.min(a,b)<3?229:148)
+        : (knot?255:181+26*Math.sin(x*Math.PI/8)+17*Math.cos(y*Math.PI/16));
+      data[k]=data[k+1]=data[k+2]=c;
+      data[k+3]=net&&Math.min(a,b)>5?0:255;
+    }
+    const tex=keep(new THREE.DataTexture(data,n,n));
+    tex.colorSpace=THREE.SRGBColorSpace;
+    tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+    tex.repeat.set(net?3:1,1);
+    tex.generateMipmaps=true; tex.minFilter=THREE.LinearMipmapLinearFilter;
+    tex.magFilter=THREE.LinearFilter; tex.anisotropy=4; tex.needsUpdate=true;
+    return keep(new THREE.MeshStandardMaterial({map:tex, roughness:.74,
+      side:net?THREE.DoubleSide:THREE.FrontSide,alphaTest:net ? .3 : 0}));
+  }
+
+  // One raised auction stall between the two northern bridge approaches.
+  // The long arm leans toward the suspended pan, opposite the sliding weight.
+  let cedar;
+  function auction(x,z){
+    cedar=keep(new THREE.MeshStandardMaterial());
+    const plank=(dx,y,dz,w,h,d,tint=0xffdda0,tilt=0)=>add(box,cedar,tint,x+dx,y,z+dz,w,h,d,0,tilt);
+    plank(0,-.19,0,3.76,.74,1.98);
+    for(const side of [-1,1]){
+      plank(1.72*side,.77,-.49,.19,3.15,.21);
+      plank(side*1.44,1.88,-.5,.12,.85,.16,0xf1bd82,side*-.8);
+      add(band,gild,metal,x+1.72*side,2.27,z-.49,.17,.62,.17);
+    }
+    plank(0,2.33,-.49,3.75,.16,.2);
+    for(let i=-5;i<=5;i++) {
+      const dx=i*.34,tint=i%2?0x249497:0xffcc76;
+      add(box,gild,tint,x+dx,2.49,z-.6,.342,.1,.76);
+      add(box,gild,tint,x+dx,2.34,z-.22,.338,.26,.08);
+    }
+    const net=lathe([[.08,0],[.36,.13],[.49,.4],[.38,.73],[.16,1.06],[.09,1.28],[.21,1.42]],16);
+    add(box,gild,metal,x-1.12,2.235,z-.075,.093,.083,.33);
+    add(net,detailMaterial(true),0x96eee1,x-1.12,.83,z+.01,1,1,1);
+    for(const [y,r] of [[1.04,.4],[1.9,.19],[2.15,.17]])
+      add(band,gild,metal,x-1.12,y,z+.01,r,.32,r);
+    for(let j=-2;j<=2;j++)
+      add(crystal,light,j%2?0xff722d:0xffdd91,x-1.12+.39*Math.sin(j*.68),1.08,z+.39*Math.cos(j*.68),.075,.088,.075);
+
+    // Bronze steelyard with notches, two hanging cables and a turned dish.
+    const brass=(dx,y,w,h,angle=0)=>add(box,gild,0xffda80,x+dx,y,z+.39,w,h,.074,0,angle);
+    plank(.49,1.59,.39,.13,2.78,.13);
+    brass(.45,2.04,2.44,.115,.18);
+    for(let j=0;j<6;j++)add(box,gild,iron,x-.56+.13*j,1.86+.024*j,z+.39,.026,.13,.09,0,.18);
+    add(base,gild,antique,x-.48,1.4,z+.39,.22,.68,.22);
+    brass(-.48,1.8,.06,.36);
+    for(const sign of [-1,1])brass(1.16+.23*sign,1.65,.039,1.12,sign*.42);
+    const pan=lathe([[0,0],[.24,.01],[.46,.105],[.52,.19],[.55,.22],[.54,.27],[.47,.24],[.36,.13],[0,.075]]);
+    add(pan,gild,0xffca65,x+1.16,.89,z+.39,1,1,1);
+    add(band,gild,metal,x+.49,2.89,z+.39,.17,.48,.17);
+    for(const dx of [-1.15,-.11]) {
+      plank(dx,.25,.54,.98,.14,.78);
+      for(const side of [-1,1]) {
+        plank(dx,.47,.54+side*.36,.98,.44,.07);
+        plank(dx+side*.46,.47,.54,.07,.44,.73);
+        add(box,gild,metal,x+dx+side*.39,.48,z+.94,.06,.47,.045);
+      }
+      for(let j=-1;j<=1;j++) {
+        const dz=.54+j*.195;
+        add(leaf,light,j?0x93d0db:0xff8b67,x+dx+.08,.66,z+dz,.31,.12,.1,.09);
+        add(leaf,light,0xb4f7ed,x+dx-.24,.67,z+dz,.093,.045,.107,.09);
+      }
+    }
+  }
+
+  // A tapered, branching fan on either side of the entrance. Growth runs
+  // parallel to the rail so even the tips stay entirely outside the deck.
+  let sprays;
+  function altar(){
+    const twig=keep(new THREE.CylinderGeometry(.62,1,1,7)), enamel=detailMaterial(false);
+    const sources=[];
+    function fan(x,z,i){
+      sources.push([x,z]);
+      add(base,stone,slate,x,-.52,z,1.31,1.05,.47);
+      const rng=randomStream(121+i*390);
+      function branch(dx,y,a,len,w,depth){
+        const vx=-Math.sin(a)*len,vy=Math.cos(a)*len;
+        const tint=[0xffc680,0xff8756,0xf54939,0xbf3443][depth];
+        add(twig,enamel,tint,x+dx+vx*.5,y+vy*.5,z+depth*.028,w,len+w*.5,w,0,a);
+        if(depth){
+          for(const d of [-1,1])branch(dx+vx,y+vy,.75*a+d*(.25+.16*rng()),len*.73,w*.68,depth-1);
+        }else{
+          add(crystal,light,0xffb378,x+dx+vx,y+vy,z,.046,.064,.046);
+        }
+      }
+      for(let k=-2;k<=2;k++)branch(k*.082,.04,k*.55+.12*rng(),.83-.087*Math.abs(k),.128,3);
+    }
+    roomProp('rest',fan,[['N',.19],['N',.81]],1.56,.46);
+    if(!sources.length)return;
+    const pearl=keep(new THREE.ShaderMaterial({
+      ...SCREEN,uniforms:{sea:{value:waves}},
+      vertexShader:`varying vec3 v;
+        void main(){v=normalize(normalMatrix*mat3(instanceMatrix)*normal);
+          gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+      fragmentShader:`varying vec3 v;uniform sampler2D sea;
+        void main(){vec3 n=normalize(v);float edge=pow(1.-max(n.z,0.),1.5);
+          float glint=pow(max(0.,dot(n,normalize(vec3(-.44,.62,.69)))),17.);
+          vec3 tint=vec3(.34,.85,1.)+texture2D(sea,.5+.34*n.xy).rgb*.23;
+          gl_FragColor=vec4(tint*(edge*.98+.08)+glint,1.);}`
+    }));
+    const beads=keep(new THREE.InstancedMesh(keep(new THREE.SphereGeometry(1,10,8)),pearl,12*sources.length));
+    beads.name='AltarBubbles';beads.frustumCulled=false;beads.renderOrder=2;root.add(beads);
+    const mat=new THREE.Matrix4();
+    sprays=()=>{
+      const hero=sys.s.g.party.active;
+      beads.visible=Math.abs(hero.z-sources[0][1])<25&&Math.abs(hero.x-sources[0][0])<22;
+      if(!beads.visible)return;
+      for(let j=0;j<beads.count;j++){
+        const [x,z]=sources[j%sources.length],t=(j*.38197+clock.value*(.21+.037*(j%4)))%1;
+        const size=(.064+.026*(j%5))*Math.max(.01,Math.min(1,6*t,6*(1-t)));
+        const dx=Math.sin(j*17)*.98+.15*Math.cos(8*t+j);
+        beads.setMatrixAt(j,mat.makeScale(size,size,size).setPosition(x+dx,.32+3.25*t,z+.24));
+      }
+      beads.instanceMatrix.needsUpdate=true;
+    };
+  }
+
   function signFrame(x,z,i){
     block(iron,x,-.43,z,3.7,.63,1.8);
     for(const j of [-1,1])block(iron,x+j*1.26,.7,z,.21,2.1,.26);
@@ -213,13 +352,14 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
     }
   }
   if(temple){
+    altar();
     roomProp('coral',coral,[['W',.42],['N',.69],['S',.35],['E',.37]],1.46,1.46);
     roomProp('village',rubble,[['N',.22],['E',.61],['W',.59],['S',.29]],2.0,1.23);
   }else{
     roomProp('billboard',signFrame,[['E',.43],['N',.29],['W',.74]],1.9,.96);
     roomProp('collapse',rubble,[['S',.28],['N',.31],['E',.63],['W',.73]],2.01,1.21);
-    roomProp('boathouse',(x,z,i)=>rack(x,z,i,true),[['S',.15],['S',.85],['N',.14],['W',.42],['E',.49]],1.52,1.00);
-    roomProp('market',rack,[['S',.21],['S',.79],['N',.21],['N',.79],['W',.31],['W',.72],['E',.32],['E',.72]],1.52,1.00);
+    roomProp('boathouse',rack,[['S',.15],['S',.85],['N',.14],['W',.42],['E',.49]],1.52,1.00);
+    roomProp('market',auction,[['N',.5]],1.9,1);
   }
 
   // One offshore visual landmark, never a collider or a route.
@@ -295,7 +435,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   const visible=[];
   for (const {geo,mat,items} of groups.values()) {
     const batch=keep(new THREE.InstancedMesh(geo,mat,items.length));
-    if(sys.s.g.flags?.artReview && mat!==light) batch.userData.finish = mat===gild ? 'bronze' : 'stone';
+    if(mat!==light) batch.userData.finish = mat===cedar ? 'timber' : mat===gild ? 'bronze' : 'stone';
     batch.frustumCulled=false;
     root.add(batch);
     visible.push({batch,items});
@@ -303,9 +443,15 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   let lastX,lastZ;
   const tint=new THREE.Color();
   function update() {
+    sprays?.();
     if(beacon)beacon.rotation.y=.6*Math.sin(clock.value*.86)-.39;
     for(const [m,p] of signals)m.visible=sys.hazard?.well===p;
     const h=sys.s.g.party.active;
+    for(const {wall,r} of backdrops) {
+      const inside=Math.min(h.z-r.z0,r.z1-h.z,h.x-r.x0,r.x1-h.x);
+      wall.material.opacity=THREE.MathUtils.smoothstep(inside,0,2.4);
+      wall.visible=wall.material.opacity>0;
+    }
     locator.position.set(h.x,.094,h.z);
     fill.position.set(h.x-.72,2.4,h.z+.45);
     if(Math.abs(h.x-lastX)<3 && Math.abs(h.z-lastZ)<3)return;

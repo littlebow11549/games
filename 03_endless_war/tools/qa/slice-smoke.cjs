@@ -28,7 +28,7 @@ function serve() {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] });
   const problems = []; const report = { stages: {} };
   for (const stage of ['1-1', '1-2']) {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     let bytes = 0; const errs = [];
     page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push(m.text()); });
     page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
@@ -79,7 +79,7 @@ function serve() {
   }
   // ---------- 第二輪系統：同一頁 1-2 評測模式依序驗證 ----------
   {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = []; const audioReq = [];
+    const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }); const errs = []; const audioReq = [];
     page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push(m.text()); });
     page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
     page.on('response', (r) => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`); });
@@ -288,7 +288,7 @@ function serve() {
 
   // 正式入口（非評測）：選單、1-2 鎖定、簡報後出擊
   {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } }); const errs = [];
+    const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }); const errs = [];
     page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push(m.text()); });
     page.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
     await page.goto(`${base}/index.html`);

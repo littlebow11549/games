@@ -98,8 +98,8 @@ function gesture(id,p,action,t) {
       body[3]+=.094*thrust;
       gaze[1]+=.18*sign*thrust;
       both(i=>[i*.248,.147,.17,i*.60,.53,.57],draw);
-      if(finish)both(i=>[i*.27,.294,.279,i*.68,.59,.42],thrust);
-      else hand(sign,[-sign*.043,.264,.367,-sign*.72,.18,.66],thrust);
+      if(finish)both(i=>[i*.083,.30,.465,i*.2,.88,.32],thrust);
+      else hand(sign,[sign*.08,.32,.49,sign*.06,.91,.34],thrust);
     }
   }else {
     const sign=action==='second'?1:-1;

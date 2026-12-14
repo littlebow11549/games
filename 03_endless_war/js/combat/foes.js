@@ -76,7 +76,16 @@ export class Foe {
     }
   }
 
+  // A seal blocks travel, never attacks, telegraphs or phase transitions.
+  bindLight(seconds, cooldown) {
+    if (this.dead || this.down || this.def.isProp || this.bindCooldown>0) return;
+    this.bound = seconds * (this.def.isBoss ? .35 : this.def.tier==='elite' ? .65 : 1);
+    this.bindCooldown = cooldown;
+    this.kv.x = this.kv.z = 0;
+  }
+
   moveBy(dx, dz) {
+    if (this.bound>0) return false;
     const g = this.g, r = Math.min(this.radius, 0.9);
     let moved = false;
     if (g.canWalk(this.x + dx, this.z, r, this)) { this.x += dx; moved = true; } else if (dx !== 0) moved = moved || false;
@@ -87,6 +96,8 @@ export class Foe {
   update(dt) {
     if (this.dead) return;
     const g = this.g, h = this.hero;
+    if (this.bound>0) this.bound=Math.max(0,this.bound-dt);
+    if (this.bindCooldown>0) this.bindCooldown=Math.max(0,this.bindCooldown-dt);
     for (const k in this.cds) this.cds[k] -= dt;
     this.gap -= dt; this.stun -= dt; this.vuln.t -= dt; this.flash -= dt; this.wet -= dt; this.marked -= dt;
     if (this.poison && (this.poison.t -= dt) > 0) { this.poison.acc += dt; if (this.poison.acc >= 0.5) { this.poison.acc = 0; this.hurt(this.poison.dps * this.poison.stacks * 0.5, { quiet: true }); } } else this.poison = null;
@@ -127,6 +138,7 @@ export class Foe {
         break;
       }
       case 'dash': {
+        if (this.bound>0) break; // No false wall impact while held.
         const step = this.atk.speed * dt;
         const ok = this.moveBy(this.face.x * step, this.face.z * step);
         this.traveled += step;

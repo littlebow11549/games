@@ -1,6 +1,22 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
 import { t } from '../core/i18n.js';
 import { Minimap } from './minimap.js';
+// Keep the original localized string for briefings and wide layouts. On narrow
+// screens group the location and action instead of leaving an orphaned word.
+export function objectivePhrases(text, lang) {
+  let split;
+  if (lang === 'en') {
+    split = text.match(/ · | (?:at|to) (?:the )?(?=[A-Z])/);
+  } else if (lang === 'ja') {
+    split = text.match(/[\u3067\u3001](?=.{3,}$)/u);
+  } else {
+    split = text.match(/\uFF0C/u);
+  }
+  if (!split) return [text];
+  const index = lang === 'en' && !split[0].includes('·') ? split.index : split.index + split[0].length;
+  return [text.slice(0, index), text.slice(index)];
+}
+
 const AVATARS = new Set(['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan']); // 石破沒有立繪：保留文字徽章
 const $ = (r, s) => r.querySelector(s);
 // Original 8 × 5 sheet, row-major. The nine revised slots use their separate assets.
@@ -68,28 +84,9 @@ export class Hud {
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), bond: $(root, '.btn.bond'), dev: $(root, '#devbar'),
       interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
-    const decoded = new Map();
-    if (g.flags?.artReview) {
-      const rim = new URL('assets/runtime/icons/skill_rim_v6.svg',document.baseURI);
-      root.style.setProperty('--skill-rim',`url("${rim.href}?v=${globalThis.EW.VERSION}")`);
-    }
-    // Keep the original icon visible until the desired sheet has decoded.
-    // A slow response never overwrites a newer character or dodge skill.
-    this.icon = (slot,id) => {
-      const tile=g.flags?.artReview && painted.get(id);
-      if (!tile) return setHudIcon(slot,id);
-      const path=tilePath(tile);
-      if (!decoded.has(path)) {
-        const image=new Image();
-        image.src=path;
-        decoded.set(path,image.decode().then(()=>true,()=>false));
-      }
-      if (slot.dataset.assetId===id) return;
-      setHudIcon(slot,id);
-      decoded.get(path).then(ok=>{
-        if(ok && slot.dataset.assetId===id) setHudIcon(slot,id,true);
-      });
-    };
+    const rim = new URL('assets/runtime/icons/skill_rim_v6.svg',document.baseURI);
+    root.style.setProperty('--skill-rim',`url("${rim.href}?v=${globalThis.EW.VERSION}")`);
+    this.icon = (slot,id) => setHudIcon(slot,id,true);
     this.icon(this.ico.dodge, 'icon_skill_dodge'); this.icon(this.ico.swap, 'icon_skill_switch');
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
@@ -169,13 +166,22 @@ export class Hud {
     }
     this.icon(this.ico.ult, `icon_skill_${P.active.id}_ult`);
     const a = P.active;
-    const followUp = g.flags?.artReview && (P.dodge || P.dodgeWin > 0);
+    const followUp = P.dodge || P.dodgeWin > 0;
     const s = (followUp && P.skillOf('dodge')) || P.skillOf('tap');
     const cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
     this.icon(this.ico.atk, `icon_skill_${a.id}_atk`); this.icon(this.ico.skill, `icon_skill_${s.id}`);
     $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
-    this.el.obj.textContent = g.stage?.objective ?? '';
+    const objective = g.stage?.objective ?? '';
+    if (objective !== this.lastObjective) {
+      this.lastObjective = objective;
+      const doc = this.el.obj.ownerDocument;
+      this.el.obj.replaceChildren(...objectivePhrases(objective, doc.documentElement.lang).map(phrase => {
+        const span = doc.createElement('span');
+        span.textContent = phrase;
+        return span;
+      }));
+    }
     if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);
     if (this.toastDelay > 0) {
       this.toastDelay -= dt;
@@ -218,7 +224,10 @@ export class Hud {
         const art = sids[0] ? `<img class="bc-ill" alt="" draggable="false" src="${blessArt(sids[0], 'card')}">` : '';
         const icons = sids.map((s) => `<img class="bc-ico" alt="" draggable="false" src="${blessArt(s, 'icon')}">`).join('');
         const lines = [`<span class="bc-head">${icons}<small>${c.duo ? t('bless.duo') : `${c.spirit} / ${c.ability}`} ${t(`rarity.${c.rarity}`)}${c.level > 1 ? ` ${t('bless.level', { n: c.level })}` : ''}</small></span>`, `<b>${c.name}</b>`, `<span>${c.desc}</span>`];
-        for (const x of c.interactions) { const nm = this.skillNames.get(x.skill); lines.push(`<em>${nm ? `${nm}: ` : ''}${x.desc}</em>`); }
+        for (const x of c.interactions) {
+          const name = this.skillNames.get(x.skill);
+          lines.push(`<em>${name ? `${name} · ` : ''}${x.desc}</em>`);
+        }
         if (c.replaces) lines.push(`<em class="warn">${t('bless.replaces', { name: c.replaces.name })}</em>`);
         b.innerHTML = `<span class="bc-art">${art}</span><span class="bc-txt">${lines.join('')}</span>`;
         b.addEventListener('click', () => (c.replaces ? confirmReplace(c) : choose(c)));

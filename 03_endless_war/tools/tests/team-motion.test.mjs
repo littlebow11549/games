@@ -46,7 +46,8 @@ for(const move of pairs) test(move.nameZh+' uses one bounded draw batch, clears 
     if(i<12){
       assert(lines.n>0 && lines.n<4096);
       assert(lines.data.array.slice(0,9*lines.n).every(Number.isFinite));
-      assert.equal(lines.mesh.geometry.drawRange.count,3*lines.n-6);
+      assert.equal(lines.stride,3); // tapered left, luminous centre, tapered right
+      assert.equal(lines.mesh.geometry.drawRange.count,(lines.n/3-1)*12);
     }
   }
   assert.equal(team.burst,null);
@@ -125,11 +126,11 @@ test('Screen ribbons follow both projectile teams and real dash samples, then di
     for(const o of [enemy,fox,hero,foe]){o.x=.2*i;o.z=.02*i*i;}
     team.update(hero,1/30);
   }
-  assert.equal(team.lines.n,6*5*2);
+  assert.equal(team.lines.n,6*5*3);
   const data=team.lines.data.array;
   assert(data[3]>data[4]);
-  assert(data[10*9+3]<data[10*9+4]);
-  assert(Math.abs((data[2*9+2]+data[3*9+2])/2-.32)<1e-5);
+  assert(data[15*9+3]<data[15*9+4]);
+  assert(Math.abs((data[3*9+2]+data[5*9+2])/2-.32)<1e-5);
   game.projectiles.list=[];game.party.dash=null;foe.state='recover';
   team.update(hero,1/30);
   assert.equal(team.lines.n,0);

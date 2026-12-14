@@ -623,9 +623,13 @@ export class KaijuBattle {
 
   // ---------- 出招與防禦 ----------
   async presentMove(a, caster) {
-    let played = false;
+    let played = false, opening;
     const film = this.moveFilms?.[a.who]?.[a.kind];
     if (film && !this.m.divine) {
+      if (a.kind !== 'wait') {
+        opening = await playMoveArt(this,a,caster,true);
+        if (!this.alive || opening === 'skipped') return true;
+      }
       this.ui = 'move-film';
       this.moveFilmAbort = new AbortController();
       try {
@@ -641,7 +645,7 @@ export class KaijuBattle {
       }
     }
     if (!this.alive) return;
-    if (!played) await playMoveArt(this,a,caster);
+    if (!played && !opening) await playMoveArt(this,a,caster);
     return played;
   }
 

@@ -4,7 +4,8 @@ import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-
 import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
 import { mountRoom, removeRoom, mountCore } from '../world/stage11-art.js';
-import { buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
+import { installRims } from '../world/maze-surfaces.js';
+import { outsideRim, buildMap, inRect, roomAt, isWalkable, hitsWall } from '../world/dungeon.js';
 import { buildGates } from '../world/greybox.js';
 import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
@@ -42,6 +43,7 @@ export class Stage {
     this.activeLocks = this.map.links.filter((l) => l.lock);
     if (d.tides) this.tides = new Tides(this, d.tides);
     if (id === '6-1') this.scenery = installDepths(this);
+    this.removeRims = installRims(this);
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
 
@@ -59,6 +61,7 @@ export class Stage {
     const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4 }));
     m.position.set(room.cx, 0.9, room.cz);
     m.userData.assetId = kind === 'shard' ? 'shard' : 'key_item';
+    this.finishPickup?.(m);
     this.g.scene.add(m);
     this.pickups.push({ m, kind, tag, x: room.cx, z: room.cz, got: false });
   }
@@ -69,7 +72,7 @@ export class Stage {
     if (this.sealed) {
       const inside = inRect(this.map.byId[this.sealed], x, z, player ? r : r * 0.5);
       // 清場只解除房間邊界，玩家在戰鬥中仍須遵守實牆與鎖門碰撞。
-      if (!inside || !player) return inside;
+      if (!inside || !player) return inside && !outsideRim(this.map.byId[this.sealed],x,z,r);
     }
     for (const l of this.activeLocks) {
       if (this.openLocks.has(l.i)) continue;
@@ -241,13 +244,14 @@ export class Stage {
     const h = this.g.party.active;
     for (let i = 0; i < 20; i++) {
       const x = r.x0 + 2 + Math.random() * (r.w - 4), z = r.z0 + 2 + Math.random() * (r.h - 4);
-      if (Math.hypot(x - h.x, z - h.z) >= 6) return { x, z };
+      if (!outsideRim(r,x,z,1) && Math.hypot(x - h.x, z - h.z) >= 6) return { x, z };
     }
     return { x: r.cx, z: r.z0 + 2 };
   }
 
   spawnTelegraphed(id, r) {
-    const p = this.tides?.spawn(r,id) ?? this.spawnPoint(r);
+    const site = this.tides?.spawn(r,id);
+    const p = site && !outsideRim(r,site.x,site.z,1) ? site : this.spawnPoint(r);
     const tel = this.g.fx.groundArt?.show('spawn', p, 0.9, 0.45) ?? this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
     this.pending.push({ t: 0.45, room: r.id, fn: () => { tel.remove(); if (this.sealed === r.id || this.rooms[r.id].active) { const f = this.spawnNow(id, p.x, p.z); f.room = r.id; } } });
   }
@@ -269,7 +273,7 @@ export class Stage {
       const a = Math.random() * Math.PI * 2, d = 1.5 + Math.random() * spread;
       const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
       const r = this.sealed ? this.map.byId[this.sealed] : null;
-      const ok = r ? inRect(r, px, pz, 1) : true;
+      const ok = r ? inRect(r, px, pz, 1) && !outsideRim(r,px,pz,1) : this.canWalk(px,pz,1);
       const f = this.spawnNow(id, ok ? px : x, ok ? pz : z); f.room = this.sealed;
     }
   }
@@ -415,6 +419,7 @@ export class Stage {
 
   dispose() {
     if (this.awakenFoe) this.g.hud.holdPrompt(false,0);
+    this.removeRims?.();
     this.tides?.dispose();
     this.scenery?.dispose();
     removeRoom(this);

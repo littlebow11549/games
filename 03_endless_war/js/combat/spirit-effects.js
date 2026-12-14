@@ -9,6 +9,76 @@ const rise = t => 1-(1-clamp(t))**3;
 const gold = 0xffbc46, pearl = 0xffedab, night = 0x9660ff, water = 0x009dff, foam = 0x21ecff;
 export const spiritInk = { weiyan:0xff6910, shenting:0x7950ff, baizhi:0x11c69b, yueli:0xcf98ff, hailan:water, shipo:0xe7a637 };
 
+// A small repeating loom pattern over each rig's own painted 2K UVs. Linear
+// channels encode thread relief, motif and satin response; mipmaps average
+// the threads out on distant characters. One cache for the hero and escort.
+const swatches = new Map();
+function weave(ink) {
+  if(swatches.has(ink))return swatches.get(ink);
+  const n=256, pixels=new Uint8Array(n*n*4);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++) {
+    const x=tau*i/n,y=tau*j/n,k=4*(j*n+i);
+    const reed=cos(32*x+sin(24*y)), warp=sin(32*y+.7*cos(16*x));
+    const u=x*2,v=y*2;
+    let stitch;
+    switch(ink){
+      case spiritInk.weiyan: stitch=sin(v*2+1.45*sin(u+v));break; // fire tongues
+      case spiritInk.shenting: stitch=cos(2*u+3*Math.abs(sin(v)));break;
+      case spiritInk.baizhi: stitch=cos(u+.8*sin(2*v))*sin(v+.7*cos(2*u));break;
+      case spiritInk.yueli: stitch=cos(u)*cos(v)+.34*cos(2*u)*cos(2*v);break;
+      case spiritInk.hailan: stitch=sin(3*v+2*Math.abs(cos(u)));break;
+      default: stitch=cos(2*u)*cos(2*v);
+    }
+    const edge=clamp(1-Math.abs(stitch-.28)*8);
+    pixels[k]=128+53*reed+52*warp;
+    pixels[k+1]=edge*255;
+    pixels[k+2]=128+67*stitch+23*warp;
+    pixels[k+3]=255;
+  }
+  const tex=new THREE.DataTexture(pixels,n,n);
+  tex.name='Brocade-'+ink.toString(16);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  tex.generateMipmaps=true;
+  tex.minFilter=THREE.LinearMipmapLinearFilter;
+  tex.magFilter=THREE.LinearFilter;
+  tex.anisotropy=2;
+  tex.needsUpdate=true;
+  swatches.set(ink,tex);
+  return tex;
+}
+
+// The two new rigs ship without normals. Derive a subtle tangent-space
+// thread normal from the same periodic height field, wrapping at the seams.
+const reliefs=new WeakMap();
+function relief(tex) {
+  if(reliefs.has(tex)) return reliefs.get(tex);
+  const {data,width:n}=tex.image;
+  const pixels=new Uint8Array(data.length);
+  function height(x,y) {
+    const k=4*(((y+n)%n)*n+(x+n)%n);
+    return data[k]*.32+data[k+1]*.21;
+  }
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const k=4*(y*n+x);
+    const dx=(height(x-1,y)-height(x+1,y))/128;
+    const dy=(height(x,y-1)-height(x,y+1))/128;
+    const z=127/Math.hypot(dx,dy,1);
+    pixels[k]=128+dx*z;pixels[k+1]=128+dy*z;
+    pixels[k+2]=128+z;pixels[k+3]=255;
+  }
+  const normal=new THREE.DataTexture(pixels,n,n);
+  normal.name=tex.name+'-normal';
+  normal.repeat.setScalar(8);
+  normal.wrapS=normal.wrapT=THREE.RepeatWrapping;
+  normal.generateMipmaps=true;
+  normal.minFilter=THREE.LinearMipmapLinearFilter;
+  normal.magFilter=THREE.LinearFilter;
+  normal.anisotropy=2;
+  normal.needsUpdate=true;
+  reliefs.set(tex,normal);
+  return normal;
+}
+
 // One uniform per rig. Don't mutate materials shared by the GLTF cache.
 export function lightHero(rig, ink) {
   if (rig.edge || !ink) return;
@@ -19,13 +89,46 @@ export function lightHero(rig, ink) {
     if (!source.isMeshStandardMaterial) return source;
     if (materials.has(source)) return materials.get(source);
     const mat = source.clone();
+    if(mat.normalMap) mat.normalScale.multiplyScalar(.94);
+    else if(mat.map) {
+      mat.normalMap=relief(weave(ink));
+      mat.normalScale.set(.42,.42);
+    }
+    mat.roughness=Math.max(.63,mat.roughness);
     mat.onBeforeCompile = shader => {
+      shader.uniforms.heroWeave = {value:weave(ink)};
       shader.uniforms.heroEdge = edge;
       shader.uniforms.heroTint = tint;
-      shader.fragmentShader = 'uniform float heroEdge; uniform vec3 heroTint;\n' +
-        shader.fragmentShader.replace('#include <opaque_fragment>', `
+      shader.fragmentShader = 'uniform sampler2D heroWeave; uniform float heroEdge; uniform vec3 heroTint;\n' +
+        shader.fragmentShader.replace('#include <map_fragment>', `
+          #ifdef USE_MAP
+            vec4 base=texture2D(map,vMapUv,-.46);
+            vec3 soft=texture2D(map,vMapUv,1.20).rgb;
+            // Protect warm flesh and facial highlights. The swatch follows
+            // the skinned UVs, never camera space or the rest pose.
+            float skin=smoothstep(.015,.13,base.r-base.g)*smoothstep(.0,.10,base.g-base.b);
+            float cloth=(1.-skin)*smoothstep(.045,.25,max(base.r,max(base.g,base.b)));
+            vec3 jacquard=texture2D(heroWeave,vMapUv*8.).rgb;
+            base.rgb=max(vec3(0.),base.rgb+clamp((base.rgb-soft)*.37,-.046,.046));
+            base.rgb*=1.+cloth*((jacquard.r-.5)*.28+(jacquard.b-.5)*.19);
+            base.rgb+=cloth*(jacquard.g-.12)*.13*heroTint;
+            diffuseColor*=vec4(max(base.rgb,vec3(0.)),base.a);
+          #endif
+        `).replace('#include <roughnessmap_fragment>', `
+          #include <roughnessmap_fragment>
+          #ifdef USE_MAP
+            roughnessFactor=clamp(roughnessFactor-cloth*(.10+jacquard.g*.23),.38,1.);
+          #endif
+        `).replace('#include <opaque_fragment>', `
           float contour = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
-          outgoingLight += diffuseColor.rgb * .28 + heroTint * heroEdge * smoothstep(.24, .90, contour);
+          // Preserve hue above the shoulder of the curve. The dock lights
+          // otherwise clip the silver hair and the saint's ivory sleeves.
+          vec3 dyed = outgoingLight + diffuseColor.rgb * .34;
+          float peak = max(dyed.r,max(dyed.g,dyed.b));
+          float excess = max(0.,peak-.54);
+          float shoulder = .54 + .46*excess/(.46+excess);
+          outgoingLight = dyed * min(1.,shoulder/max(.001,peak));
+          outgoingLight += heroTint * heroEdge * .60 * smoothstep(.34,.95,contour);
           #include <opaque_fragment>`);
     };
     materials.set(source,mat);
@@ -42,17 +145,56 @@ export class SpiritEffects {
     this.events=[];
     this.time=0;
   }
-  clear() { this.events.length=0; this.time=0; }
+  clear() { this.beam=null; this.events.length=0; this.time=0; }
   trigger(h, skill) {
     const {kind,params}=skill;
     if(kind==='debuff_dome') return; // The veil itself follows party.dome.
     if (this.events.length===3) this.events.shift();
     this.events.push({kind,x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,r:params.r??2.2,age:0});
   }
-  daylight(h,hit) {
-    if(this.events.length===3)this.events.shift();
-    this.events.push({kind:'daylight',x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,
-      r:hit.hitbox.r,age:0,lifetime:hit.t,sign:h.combo%2?-1:1,heavy:hit.heavy});
+  daylight(h,hit,length) {
+    const rig=h.mesh?.userData.artHero;
+    const hand=h.combo%3===0 ? rig?.left : rig?.right;
+    this.beam={x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,hand,other:hit.heavy?rig?.left:null,
+      length,age:0,life:hit.heavy?.36:.25,heavy:hit.heavy};
+  }
+  seals(dt,foes,quiet=false) {
+    const ray=this.beam;
+    if (ray && (ray.age+=dt)>=ray.life) this.beam=null;
+    if (this.beam) {
+      const {hand,other,fx,fz,heavy,length}=ray;
+      const t=ray.age/ray.life, fade=1-t*t;
+      const point=this.palm??=new THREE.Vector3();
+      if (hand) {
+        hand.getWorldPosition(point);
+        if (other) point.lerp(other.getWorldPosition(this.pair??=new THREE.Vector3()),.5);
+      } else point.set(ray.x+.5*fx,1.26,ray.z+.5*fz);
+      const x=point.x+.12*fx,z=point.z+.12*fz,y=point.y;
+      const radius=(heavy?.71:.53)*(quiet?1:rise(t*6));
+      const petal=(a,d)=>[x-fz*d*cos(a),y+d*sin(a),z+fx*d*cos(a)];
+      const line=(ink,w,n,path)=>this.lines.line(ink,w,fade,n,path);
+      // Two opposed pointed arches and a gilded, scalloped rose window.
+      for (const k of [1,.79]) line(k===1?gold:night,.066,48,s=>petal(s*tau,k*radius));
+      if (!quiet) for(const side of [-1,1])line(pearl,.044,64,s=>{
+        const a=tau*s;
+        return petal(a+side*t*.65,radius*(.58+side*.28*cos(5*a)));
+      });
+      const endX=ray.x+fx*length,endZ=ray.z+fz*length;
+      const reach=quiet?1:rise(t*7);
+      for (const side of quiet?[0]:[-1,1,0]) {
+        line(side===0?0xfffbe7:side===1?gold:night,(heavy?.22:.14)*(side===0?1:1.4),26,s=>{
+          const d=s*reach, a=d*9-7*t,off=side*sin(PI*d)*.108;
+          return [x+(endX-x)*d-fz*cos(a)*off,y+(1-y)*d+off*sin(a),z+(endZ-z)*d+fx*cos(a)*off];
+        });
+      }
+    }
+    for(const f of foes??[]) if(f.bound>0 && !f.dead) {
+      const d=Math.min(1.8,f.radius+.18), a=Math.min(1,f.bound*7);
+      for (const k of [-1,1]) this.lines.line(k>0?gold:night,.09,a,28,s=>{
+        const u=tau*s;
+        return [f.x+d*cos(u),.22+k*.14*sin(3*u),f.z+d*sin(u)];
+      });
+    }
   }
   update(h,party,dt) {
     this.time+=dt;
@@ -126,18 +268,6 @@ export class SpiritEffects {
     const line=(color,w,n,path)=>this.lines.line(color,w,a,n,path);
     const jade=0x00dba6, fire=0xff4711;
     switch(kind) {
-      case 'daylight': {
-        const angle=Math.atan2(fz,fx), arc=heavy?tau:PI*.65;
-        const tip=angle+sign*arc*(rise(t*1.89)-.5);
-        for(let j=0;j<3;j++)line(j===1?night:gold,j?.115:.35,40,s=>{
-          const u=tip-sign*arc*s;
-          return polar(u,r*(.96-j*.12),.61+.66*(1-s)+.2*j);
-        });
-        const [px,py,pz]=polar(tip-sign*.12,r*.91,1.24);
-        line(pearl,.26,6,s=>[px,py+1.59*(s-.5),pz]);
-        line(pearl,.16,6,s=>[px+s-.5,py,pz]);
-        break;
-      }
       case 'dash_burst': // Twin tongues of fire tear away from the launch point.
         for(const side of [-1,1])for(let j=0;j<3;j++)line(j?fire:gold,.22,20,s=>
           local(side*(.23+.96*sin(s*PI)+.24*j),open*(3.2*s-1.1),.21+(1-s)**2*(2.5-j*.57)*a));

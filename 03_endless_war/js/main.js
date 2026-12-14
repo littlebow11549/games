@@ -42,7 +42,7 @@ const $ = (s) => document.querySelector(s);
 
 async function boot() {
   if (mountDesktopH5()) return;
-  if (flags.artReview && q.get('palette')!=='original') installSkillPalette(document);
+  if (q.get('palette')!=='original') installSkillPalette(document);
   if (navigator.maxTouchPoints > 0) lockTouchZoom(document);
   const version = globalThis.EW.VERSION;
   for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;

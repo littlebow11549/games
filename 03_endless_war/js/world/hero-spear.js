@@ -24,11 +24,28 @@ function blade(pts, mat, thickness, parent) {
   g.translate(0,0,-thickness/2);
   parent.add(new THREE.Mesh(g,mat));
 }
+// Longitudinal fluting and fine silver collars. Do not paint over the
+// violet energy tint. UVs stay in the local coordinates of the assembled prop.
+let fluting;
+function fittings() {
+  if (fluting) return fluting;
+  const data=new Uint8Array(64*256*4);
+  for(let y=0;y<256;y++)for(let x=0;x<64;x++){
+    const i=(64*y+x)*4,v=(y%64<3)?255:194+25*Math.cos(x*Math.PI/8)+19*Math.sin((x+y)*Math.PI/16);
+    data.set([v,v,v,255],i);
+  }
+  fluting=new THREE.DataTexture(data,64,256);
+  fluting.wrapT=fluting.wrapS=THREE.RepeatWrapping;
+  fluting.generateMipmaps=true;
+  fluting.minFilter=THREE.LinearMipmapLinearFilter;
+  fluting.needsUpdate=true;
+  return fluting;
+}
 function buildSpear() {
   const g = new THREE.Group();
   g.name = 'Shenting_ThunderSpear';
   const mats = PAL.map(([color,emissive,emissiveIntensity]) =>
-    new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity,roughness:.53,metalness:.22}));
+    new THREE.MeshStandardMaterial({map:fittings(),color,emissive,emissiveIntensity,roughness:.53,metalness:.22}));
   for (const [a,b,r0,r1,m] of ranges) {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,b-a,6,1),mats[m]);
     o.position.y = (a+b)/2; g.add(o);
@@ -61,6 +78,9 @@ function buildSpear() {
     const geom=new THREE.BufferGeometry();
     geom.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     geom.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+    const uv=[];
+    for(let i=0;i<positions.length;i+=3) uv.push(positions[i]*8+.5,positions[i+1]*2);
+    geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     const o = new THREE.Mesh(geom,mat); o.castShadow=true; group.add(o);
   }
   return group;

@@ -86,7 +86,9 @@ export class Minimap {
     for (const room of map.rooms) {
       if (!this.visited.has(room.id)) continue;
       const [x, y] = point(room.x0, room.z0), state = stage.rooms?.[room.id];
-      fragment.append(svg(d, 'rect', { x, y, width: room.w * scale, height: room.h * scale, rx: 1,
+      const outline=room.outline?.map(([a,b])=>point(a,b).join(',')).join(' ');
+      fragment.append(svg(d, outline?'polygon':'rect', {
+        ...(outline?{points:outline}:{x, y, width: room.w * scale, height: room.h * scale, rx: 1}),
         class: 'ew-mm-room' + (room.id === current ? ' ew-mm-current' : '') +
           (room.id === stage.sealed ? ' ew-mm-sealed' : '') + (state?.cleared ? ' ew-mm-cleared' : ''),
       }));

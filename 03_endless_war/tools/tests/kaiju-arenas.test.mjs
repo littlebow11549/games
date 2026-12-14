@@ -81,3 +81,23 @@ test('第二場仍用一般畢方，第三場才有覺醒立繪及招式',async(
   assert.equal(moveActor('dijiang','inverse','c'),'dijiang');
   assert.equal(moveActor('dijiang','true','p'),'divine');
 });
+
+test('十種出招者各有獨立的小招與大招動作圖，蓄勢維持原圖',async()=>{
+  const {moveActor,movePath,moveSource} = await import('../../js/kaiju/move-art.js');
+  const {createHash} = await import('node:crypto');
+  const actors = new Set(), hashes = new Set();
+  for (const {slug} of bosses) for (const form of [null,'mirror','inverse','true']) {
+    for (const who of ['p','c']) actors.add(moveActor(slug,form,who));
+  }
+  for (const actor of actors) {
+    assert.equal(moveSource(actor,'wait'),'assets/runtime/'+movePath(actor)+'.webp');
+    for (const kind of ['small','big']) {
+      const src = moveSource(actor,kind);
+      assert.ok(src.endsWith('/'+actor+'-'+kind+'.webp'));
+      const art = readFileSync(new URL('../../'+src,import.meta.url));
+      assert.equal(art.toString('ascii',8,12),'WEBP');
+      hashes.add(createHash('sha256').update(art).digest('hex'));
+    }
+  }
+  assert.equal(hashes.size,20);
+});

@@ -135,6 +135,7 @@ export function buildMap(d) {
     }
   }
 
+  shapeRooms(rooms,doors,d.stage);
   const walk = [...rooms.map((r) => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1, room: r.id })), ...links.flatMap((l) => l.segs.map((s) => ({ ...s, link: l.i })))];
   const bounds = walk.reduce((b, s) => ({ x0: Math.min(b.x0, s.x0), z0: Math.min(b.z0, s.z0), x1: Math.max(b.x1, s.x1), z1: Math.max(b.z1, s.z1) }), { x0: 1e9, z0: 1e9, x1: -1e9, z1: -1e9 });
   return { stage: d.stage, title: d.title, start: d.start, goal: d.goal, blessingCap: d.blessingCap ?? 2, rooms, byId, links, doors, walls, walk, bounds };
@@ -142,6 +143,8 @@ export function buildMap(d) {
 
 /** 圓形（半徑 r）是否完全站在可走區內：以四個方向的取樣點判斷 */
 export function isWalkable(map, x, z, r = 0.4) {
+  const room=roomAt(map,x,z);
+  if(room && outsideRim(room,x,z,r)) return false;
   const pts = [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]];
   return pts.every(([dx, dz]) => map.walk.some((s) => inRect(s, x + dx, z + dz)));
 }
@@ -177,4 +180,54 @@ export function reachability(map) {
     }
   }
   return { reached: [...seen], keys: [...keys], all: seen.size === map.rooms.length };
+}
+
+// Counter-clockwise corner cuts in local coordinates. Keep door landing
+// strips open for the whole party, including a diagonal approach.
+function shapeRooms(rooms,doors,stage) {
+  const widths = WORLD.doorW/2 + 1.15;
+  for(const r of rooms) {
+    const seed=[...stage+r.id].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,17);
+    const openings=doors.filter(d=>d.room===r.id);
+    r.rim=[];r.outline=[];
+    for(let i=0;i<4;i++){
+      const sx=[1,-1,-1,1][i],sz=i<2?1:-1;
+      const x=sx===1?r.x0:r.x1, z=sz===1?r.z0:r.z1;
+      const code=(seed>>>(i*5))&31;
+      let u=r.w*(.17+.035*(code%7)),v=r.h*(.16+.04*((code+3*i)%6));
+      for (const p of openings) {
+        if (p.z===z) u=Math.min(u,Math.abs(p.x-x)-widths);
+        if (p.x===x) v=Math.min(v,Math.abs(p.z-z)-widths);
+      }
+      if(Math.min(u,v)<.45) { r.outline.push([x,z]); continue; }
+      const curve=stage==='2-2'||(stage==='1-1' && code%2===0);
+      const steps=curve?6:stage==='6-1'?3:2;
+      const points=[];
+      for(let j=0;j<=steps;j++) {
+        const t=j/steps;
+        const cut=curve ? 0 : j===0||j===steps ? 0 : stage==='6-1' ? (j===1?.15:-.055) : ((code%3)-1)*.105;
+        const a=curve?1-Math.sin(t*Math.PI/2):1-t+cut;
+        const b=curve?1-Math.cos(t*Math.PI/2):t+cut;
+        points.push([x+sx*u*a,z+sz*v*b]);
+      }
+      r.rim.push({x,z,sx,sz,u,v,points});
+      r.outline.push(...(i%2?points:[...points].reverse()));
+    }
+  }
+}
+
+// Distance to each finite edge also keeps a large foe out of a notched corner.
+export function outsideRim(room,x,z,r=0) {
+  for(const c of room.rim??[]) {
+    const dx=(x-c.x)*c.sx, dz=(z-c.z)*c.sz;
+    if(dx>c.u+r || dz>c.v+r || dx < -r || dz < -r) continue;
+    for(let i=1;i<c.points.length;i++) {
+      const [ax,az]=c.points[i-1], [bx,bz]=c.points[i];
+      const vx=bx-ax,vz=bz-az;
+      const t=Math.max(0,Math.min(1,((x-ax)*vx+(z-az)*vz)/(vx*vx+vz*vz)));
+      if ((x-ax-t*vx)**2+(z-az-t*vz)**2 < r*r) return true;
+      if ((x-ax)*c.sx<=0 && (x-bx)*c.sx>=0 && (z-az-vz*(x-ax)/vx)*c.sz<0) return true;
+    }
+  }
+  return false;
 }

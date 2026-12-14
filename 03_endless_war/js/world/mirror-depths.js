@@ -1,3 +1,7 @@
+import { installFragments } from './mirror-fragments.js';
+import { bellCasting } from './mirror-bell.js';
+import { shoreRelief } from './city-props.js';
+import { finishScenery } from './maze-surfaces.js';
 import { contactShadows } from './contact-shadows.js';
 // 鏡淵的橋面、金邊與鏡門取自同一張可走區，裝飾不參與碰撞。
 import * as THREE from 'three';
@@ -99,6 +103,51 @@ function enamel(dial) {
   return tex;
 }
 
+// Even in the deep parallax layer the towers behind the bell should read as
+// fragments of the city. One shared night facade keeps the distant lights dim.
+function reflectedTower() {
+  const canvas=document.createElement('canvas');
+  canvas.width=256; canvas.height=512;
+  const ctx=canvas.getContext('2d');
+  const metal=ctx.createLinearGradient(0,0,256,0);
+  for(const [x,c] of [[0,'#1c4462'],[.22,'#132a46'],[.8,'#0b1527'],[1,'#325675']]) metal.addColorStop(x,c);
+  ctx.fillStyle=metal; ctx.fillRect(0,0,256,512);
+  for(let row=0;row<14;row++) {
+    const y=16+row*35;
+    for(let col=0;col<6;col++) {
+      const x=24+col*36, light=(row*13+col*7+row*col*3)%17;
+      ctx.fillStyle='#050e1d'; ctx.fillRect(x,y,26,26);
+      ctx.fillStyle=light<2?'#76cddd':light===5?'#de9e55':'#1c3850';
+      ctx.fillRect(x+3,y+3,20,20);
+    }
+    if(row%4===0) {
+      ctx.fillStyle='#53778a'; ctx.fillRect(0,y-7,256,4);
+      ctx.fillStyle='#091427'; ctx.fillRect(0,y-3,256,3);
+    }
+  }
+  for(const x of [5,244]) {
+    ctx.fillStyle='#9b7645'; ctx.fillRect(x,0,7,512);
+    ctx.fillStyle='#e3b977'; ctx.fillRect(x,0,2,512);
+  }
+  const tex=new THREE.CanvasTexture(canvas);
+  tex.name='MirrorRuins_Facade'; tex.colorSpace=THREE.SRGBColorSpace;
+  return tex;
+}
+
+// Decode the two large images before entering the maze, even on a cold cache.
+// Hand the decoded images to the next scene; its own disposer owns the textures.
+const prepared=new Map();
+const imageUrl=path=>'assets/'+path+'?v='+globalThis.EW.VERSION;
+export async function prepareMirrorArt() {
+  if(typeof Image==='undefined') return;
+  await Promise.all(['review/mirror/bell-taotie.png','review/mirror/abyss.png'].map(async path=>{
+    const image=new Image();
+    image.src=imageUrl(path);
+    await image.decode();
+    prepared.set(path,image);
+  }));
+}
+
 export function installDepths(stage) {
   const {map, g} = stage, group = new THREE.Group();
   map.byId.boss.name = t('mirror.depths');
@@ -107,6 +156,7 @@ export function installDepths(stage) {
   const resources = new Set();
   const keep = obj => { resources.add(obj); return obj; };
   const shadows=keep(contactShadows(stage,group));
+  shoreRelief(group,map,keep);
   const metal = color => keep(new THREE.MeshStandardMaterial({color, metalness:.32, roughness:.36}));
   const light = color => keep(new THREE.MeshBasicMaterial({color}));
   const bronze = metal(0xb87733), rim = metal(0xffca78), body = metal(0x145968);
@@ -127,7 +177,9 @@ export function installDepths(stage) {
   }
   const loader = new THREE.TextureLoader();
   const picture = path => {
-    const tex = keep(loader.load('assets/' + path + '?v=' + globalThis.EW.VERSION));
+    const image=prepared.get(path);
+    const tex=keep(image ? new THREE.Texture(image) : loader.load(imageUrl(path)));
+    if(image) { prepared.delete(path); tex.needsUpdate=true; }
     tex.colorSpace=THREE.SRGBColorSpace;
     return tex;
   };
@@ -146,7 +198,27 @@ export function installDepths(stage) {
   for(const s of map.walk) {
     const w=s.x1-s.x0, d=s.z1-s.z0, x=s.x0+w/2,z=s.z0+d/2;
     if(s.room) {
-      add(box,floor,x,-.47,z,w,.94,d);
+      // Keep the compass square in world units. The end platforms reuse the
+      // bridge enamel and the same metal batches as the outer railings.
+      const span=Math.min(w,d), apron=(Math.max(w,d)-span)*.5;
+      add(box,floor,x,-.47,z,span,.94,span);
+      if(apron>0) for(const side of [-1,1]){
+        const panel=(mat,along,across,width,length,y,h)=>{
+          const u=side*(span*.5+along);
+          add(box,mat,x+(w>d?u:across),y,z+(w>d?across:u),w>d?length:width,h,w>d?width:length);
+        };
+        const cols=Math.ceil(span/3),rows=Math.ceil(apron/3);
+        for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+          panel(bridge,apron*(j+.5)/rows,span*((i+.5)/cols-.5),span/cols,apron/rows,-.47,.94);
+        }
+        if(apron<2)continue;
+        for(let a=.42;a<apron;a+=.85)panel(obsidian,a,0,3.04,.25,.01,.02);
+        for(const railX of [-1.1,1.1]){
+          panel(bronze,apron*.5,railX,.22,apron,.027,.032);
+          panel(rim,apron*.5,railX,.106,apron,.05,.016);
+          panel(bright,apron*.5,railX,.036,apron,.062,.01);
+        }
+      }
       add(box,bronze,x,-.73,z,w+.12,.08,d+.12);
       add(box,obsidian,x,-1.9,z,w-.28,2.4,d-.28);
       for(const dx of [-1,1]) for(const dz of [-1,1]) {
@@ -187,6 +259,7 @@ export function installDepths(stage) {
     if(index) m.rotation.z=Math.PI;
   }
   map.rooms.forEach(reflect);
+  const updateFragments=installFragments(stage,group,keep);
   const archGeo=keep(new THREE.TorusGeometry(1,.065,8,40,Math.PI));
   const portals=[];
   for(const l of map.links) {
@@ -249,9 +322,10 @@ export function installDepths(stage) {
     }
   }
   // Suspended reflected ruins give parallax below the open edges of each bridge.
+  const facade=keep(new THREE.MeshBasicMaterial({map:keep(reflectedTower()),color:0x6c8097,fog:false}));
   for(let i=0;i<280;i++){
     const x=Math.sin(i*317)*68+58,z=Math.cos(i*73)*93+85, h=3+i%9;
-    add(box,obsidian,x,-10-h/2,z,2,h,2,.37*i);
+    add(box,facade,x,-10-h/2,z,2,h,2,.37*i);
     add(box,body,x,-10,z,2.16,.5,2.16,.37*i);
     add(box,i%3?bright:amber,x,-9.74,z,1.9,.08,.1,.37*i);
     add(gem,i%4?body:rim,x,-5-i%7,z,.65,1.5+i%3,.35,i);
@@ -268,19 +342,17 @@ export function installDepths(stage) {
     const batch=keep(new THREE.InstancedMesh(geo,mat,list.length));
     list.forEach((m,i)=>batch.setMatrixAt(i,m)); batch.receiveShadow=true; group.add(batch);
   }
-  const bellShell=keep(new THREE.LatheGeometry([[1.42,.3],[1.46,.43],[1.32,.56],[1.05,1.04],[.91,2.26],[.8,2.49],[.44,2.6],[0,2.64]].map(p=>new THREE.Vector2(...p)),32));
+  const casting=bellCasting(keep,picture('review/mirror/bell-taotie.png'));
   function makeBell(parent) {
     const bell=new THREE.Group(); parent.add(bell);
-    mesh(bell,bellShell,body,0,0,0);
-    for (const [y,r,m] of [[.32,1.455,rim],[.46,1.46,bronze],[.62,1.31,amber],[1.07,1.07,rim],[1.22,1.05,bronze],[2.14,.95,rim],[2.27,.93,bright],[2.46,.84,rim]]) {
+    bell.name='MirrorBell';
+    mesh(bell,casting.shell,casting.face,0,0,0).name='MirrorBell_Relief';
+    mesh(bell,casting.crown,casting.face,0,0,0);
+    for (const [y,r,m] of [[.32,1.44,casting.gilt],[.43,1.46,casting.gilt],[.935,1.185,casting.gilt],
+      [2.06,.962,casting.gilt],[2.38,.897,bright],[2.44,.846,casting.gilt],[2.66,.4,casting.gilt]]) {
       mesh(bell,hoop,m,0,y,0,r).rotation.x=Math.PI/2;
     }
-    for(let i=0;i<12;i++){
-      const a=TAU*i/12;
-      const scale=mesh(bell,gem,rim,Math.cos(a),1.7,Math.sin(a));
-      scale.scale.set(.28,.82,.28);
-    }
-    mesh(bell,hoop,rim,0,2.9,0,.4);
+    mesh(bell,casting.bail,casting.gilt,0,2.93,0);
     mesh(bell,gem,amber,0,.22,0,.62);
     return bell;
   }
@@ -310,8 +382,17 @@ export function installDepths(stage) {
       }
       root.scale.setScalar(heavy?1.25:1);
     }
+    root.traverse(finish);
     guards.set(f,root);
     f.mesh.addEventListener('removed',()=>{ root.removeFromParent(); guards.delete(f); });
+  }
+  const finish=finishScenery(stage,group,keep);
+  for(const portal of portals){
+    portal.closed=portal.seal.material;
+    portal.seal.material=bright;
+    finish(portal.seal);
+    portal.opened=portal.seal.material;
+    portal.seal.material=portal.closed;
   }
   return {
     attachGuard,
@@ -319,11 +400,12 @@ export function installDepths(stage) {
       returnThroughMirror(stage, g.party.active);
       shadows.update();
       const time=g.reduceMotion?0:stage.time;
+      updateFragments(time);
       const lens=stage.keys.has('lens');
-      for(const {l,veil,lightRing,seal} of portals){
+      for(const {l,veil,lightRing,seal,opened,closed} of portals){
         const open=l.lock?stage.openLocks.has(l.i):lens;
         veil.visible=!open; lightRing.visible=open;
-        seal.material=open?bright:amber;
+        seal.material=open?opened:closed;
       }
       for(const {l,marks} of trails){
         marks.visible=!stage.sealed && (lens ? ['belltower','rest'].includes(l.a) || l.b==='belltower'

@@ -26,7 +26,7 @@ function request(key) {
 export async function warmTerrain(id) {
   const keys={
     '1-1':['_sea','11_station'], '1-2':['_sea','12_reactor'],
-    '2-1':['_sea','21_port'], '2-2':['_sea','22_station','22_tidal_court','22_xiangliu']
+    '2-1':['_sea','21_port'], '2-2':['_sea','22_station','22_tidal_court']
   }[id]??[];
   const zone=['1-1','1-2','2-1','2-2'].indexOf(id);
   if(zone>=0)keys.push('_district_'+zone,'_walk_'+zone);

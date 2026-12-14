@@ -1,9 +1,11 @@
+import { lightHero, spiritInk } from '../combat/spirit-effects.js';
 import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
 import { ASSETS } from '../core/assets.js';
+import { prepareMirrorArt } from './mirror-depths.js';
 import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 
@@ -19,7 +21,16 @@ const urlOf = (name) => {
   return url.href;
 };
 function load(key) {
-  if (!loading.has(key)) loading.set(key, loader.loadAsync(urlOf(key)).catch(e => {
+  if (!loading.has(key)) loading.set(key, loader.loadAsync(urlOf(key)).then(data=>{
+    if (/^model0[1-5]$/.test(key)) data.scene.traverse(o=>{
+      if (!o.isMesh) return;
+      for (const mat of [o.material].flat()) {
+        if(mat.map) mat.map.anisotropy=4;
+        if(mat.normalMap) mat.normalMap.anisotropy=2;
+      }
+    });
+    return data;
+  }).catch(e => {
     loading.delete(key);
     console.warn('Level art fallback: ' + key, e);
     return null;
@@ -132,15 +143,16 @@ function fitMazeBody(model, meters) {
   model.updateMatrixWorld(true);
   return true;
 }
-export function mountHailanEscort(data, root, meters, motion=false) {
+export function mountHailanEscort(data, root, meters) {
   if (data?.mazeStyle!=='sea') return null;
   const model=clone(data.scene);
   if (!fitMazeBody(model,meters)) return null;
   model.name='HailanEscortModel';
+  lightHero({model},spiritInk.hailan);
   setMeshFlags(model,()=>true);
   root.add(model);
   const mixer=new THREE.AnimationMixer(model);
-  const idle=motion && castClips(data.scene,model,'hailan',limbSolver).find(c=>c.name==='idle');
+  const idle=castClips(data.scene,model,'hailan',limbSolver).find(c=>c.name==='idle');
   mixer.clipAction(idle||data.animations.find(c=>c.name==='idle')).play();
   mixer.update(0);
   return {model,mixer,dispose(){
@@ -159,23 +171,27 @@ export async function levelArt(id) {
 // Warm only the models used in this dungeon. Reuse the parsed GLBs when
 // spawning waves, including on retries. Failed reads must surface in Loading.
 const warmedEnemies = new Map();
+export const xiangliuArt = () => load('beast02');
 export async function prepareStageArt(id) {
   const actors = ['model01','model02','model03','enemy01','enemy02','enemy03','enemy04'];
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
-  // Optional 3D must not block stage entry if the mesh or animation is unavailable.
-  if (id==='2-1' || id==='2-2') { void moonMazeArt(); void hailanMazeArt(); }
-  if (id==='2-2') void hailanPlayerArt();
+  // Never enter a fight with an invisible actor. Use the loading screen's retry.
+  const bodies=[];
+  if (id==='2-1' || id==='2-2') {
+    bodies.push(moonMazeArt(),id==='2-2' ? hailanPlayerArt() : hailanMazeArt());
+    if (id==='2-2') actors.push('beast02');
+  }
   if (stageAsset[id]) actors.push(stageAsset[id]);
-  const surfaces = warmTerrain(id);
-  await Promise.all(actors.map(async key => {
+  const surfaces = Promise.all([warmTerrain(id), id==='6-1' && prepareMirrorArt()]);
+  await Promise.all([surfaces, ...actors.map(async key => {
     const data = await load(key);
     if (!data) throw new Error('Could not load ' + key);
     if (key.startsWith('enemy')) warmedEnemies.set(key,data);
-  }));
-  await surfaces;
+  })]);
+  if ((await Promise.all(bodies)).some(model=>!model)) throw new Error('Could not load chapter two party');
 }
 
 let zhuyanMaze;
@@ -295,77 +311,6 @@ function limbSolver(model, rootQ) {
     pointBone(hand,handY,wristTip ?? wrist.clone().sub(newElbow));
   }
   return { pos, solve };
-}
-// Sample the authored pose once. Bake a looping weight transfer with both
-// feet planted, so runtime playback uses the same mixer as every other clip.
-function relaxedIdle(model, source, id) {
-  if (!source) return source;
-  const bones = new Map();
-  model.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o); });
-  const sides = ['Left','Right'];
-  const legs = sides.map(side => ['UpLeg','Leg','Foot'].map(part => bones.get(side + part)));
-  const arms = sides.map(side => ['Shoulder','Arm','ForeArm'].map(part => bones.get(side + part)));
-  const [hips,spine,chest,head] = ['Hips','Spine1','Spine2','Head'].map(k => bones.get(k));
-  const driven = [hips,spine,chest,head,...legs.flat(),...arms.flat()];
-  if (driven.some(b => !b)) return source;
-  const mixer = new THREE.AnimationMixer(model);
-  mixer.clipAction(source).play();
-  mixer.update(0);
-  model.updateWorldMatrix(true,true);
-  const root = model.getWorldQuaternion(new THREE.Quaternion());
-  const { pos, solve } = limbSolver(model,root);
-  const V = THREE.Vector3, Q = THREE.Quaternion;
-  const rest = driven.map(b => b.quaternion.clone()), origin = pos(hips);
-  const fox = id === 'baizhi', spear = id === 'shenting', lead = spear ? -1 : 1;
-  const feet = legs.map(([, ,foot],i) => {
-    const side = i ? -1 : 1;
-    return { target:pos(foot).add(new V(side*(fox ? .058 : .093),0,side*lead*.082)),
-      orientation:foot.getWorldQuaternion(new Q()) };
-  });
-  const turn = (b,x,y,z) => {
-    const basis = b.parent.getWorldQuaternion(new Q()).invert().multiply(root);
-    const rotation = new Q().setFromEuler(new THREE.Euler(x,y,z));
-    b.quaternion.premultiply(basis.clone().multiply(rotation).multiply(basis.invert()));
-    b.updateWorldMatrix(false,false);
-  };
-  const times = [], positions = [], rotations = driven.map(()=>[]);
-  const duration = fox ? 7.4 : spear ? 9.2 : 8.2;
-  for (let k=0;k<=48;k++) {
-    const phase = k/48 * Math.PI*2;
-    const weight = lead * (.32 + .68*Math.cos(phase));
-    const breath = Math.sin(phase*2), glance = Math.sin(phase-.7)**5;
-    times.push(k/48 * duration);
-    driven.forEach((b,i) => b.quaternion.copy(rest[i]));
-    const shift = new V(weight*.066, -.047 + .007*breath, .013);
-    hips.position.copy(hips.parent.worldToLocal(model.localToWorld(shift.add(origin))));
-    turn(hips,0,lead*.10,weight*.055);
-    turn(spine,.055-.025*breath,-lead*.08,-weight*.095);
-    turn(chest,-.025-.012*breath,-.06*weight,.028*weight);
-    turn(head,-.025+.025*breath,(fox ? .32 : .21)*glance,.044*glance);
-    for (let i=0;i<2;i++) {
-      const side = i ? -1 : 1;
-      const [shoulder,upper,forearm] = arms[i];
-      turn(shoulder,0,0,-side*(.105-.035*breath));
-      turn(upper,-.05+side*.045*weight,0,side*(.12+.022*breath));
-      turn(forearm,-(fox ? .35 : .16)-side*.095*weight,0,-side*.065);
-      const foot=legs[i][2];
-      solve(legs[i],feet[i].target,new V(side*.23,0,1));
-      foot.quaternion.copy(foot.parent.getWorldQuaternion(new Q()).invert().multiply(feet[i].orientation));
-    }
-    positions.push(...hips.position.toArray());
-    driven.forEach((b,i) => rotations[i].push(...b.quaternion.toArray()));
-  }
-  mixer.stopAllAction();
-  mixer.uncacheRoot(model);
-  model.updateWorldMatrix(true,true);
-  const tracks = driven.map((b,i) => new THREE.QuaternionKeyframeTrack(b.name+'.quaternion',times,rotations[i]));
-  tracks.push(new THREE.VectorKeyframeTrack(hips.name+'.position',times,positions));
-  const names = new Set(tracks.map(t=>t.name));
-  for (const t of source.tracks) if (!names.has(t.name)) {
-    // Retain the original hand curl and joint lengths without a second loop clock.
-    tracks.push(new t.constructor(t.name,[0],t.values.slice(0,t.getValueSize())));
-  }
-  return new THREE.AnimationClip('idle',duration,tracks);
 }
 // Bake actor-local IK once per rig. The simulation root and hitboxes stay put.
 function makeBasicAttackClips(hero, model, review) {
@@ -521,7 +466,7 @@ const heroCue = (hero, cue) => {
 function mazeCue(style,cue) {
   if (!cue) return null;
   let clip;
-  if(cue.name==='attack') clip=style==='moon' ? 'chop' : 'shoot';
+  if(cue.name==='attack') clip=style==='moon' ? castCue(cue) : 'shoot';
   if(cue.name==='hurt') clip='hit_to_body_01';
   if(cue.name==='dodge') clip='football_save';
   if(cue.name==='skill' || cue.name==='tag') {
@@ -573,18 +518,20 @@ export function enableHero(hero, data, review = false, motion = false) {
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
-    const authored=motion ? castClips(data.scene,model,hero.id,limbSolver) : [];
-    for(const clip of authored) clips.set(clip.name,clip);
-    const animatedMaze=!!data.mazeStyle && clips.has('invoke');
-    if (!authored.length && clips.has('idle') && !data.mazeStyle) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
+    // Each rig owns its idle in normal play too. Retain the released maze
+    // tracks when present, filling gaps from the same actor's skeleton.
+    const authored=castClips(data.scene,model,hero.id,limbSolver);
+    for(const clip of authored) {
+      if(clip.name==='idle' || motion || !clips.has(clip.name)) clips.set(clip.name,clip);
+    }
+    const animatedMaze=!!data.mazeStyle && (motion || !data.mazeActions) && clips.has('invoke');
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
-    if (data.mazeStyle && clips.has('idle')) { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
-    m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32, restFor:0,
+    m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
@@ -595,8 +542,14 @@ export function enableHero(hero, data, review = false, motion = false) {
   const a = m.userData.artHero;
   if (a) {
     a.on = !!data;
-    a.model.visible = a.on && (a.mazeStyle!=='moon' || a.animatedMaze || a.mazeActions);
-    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; a.restFor = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
+    a.model.visible = a.on;
+    // Briefings and countdowns render before the first simulation tick.
+    if (a.on && !a.current && a.clips.has('idle')) {
+      a.current=a.mixer.clipAction(a.clips.get('idle')).reset().play();
+      a.mode=m.userData.artMotion=m.userData.artClip='idle';
+      a.mixer.update(0);
+    }
+    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
   }
 }
 export function tickHero(hero, party, dt) {
@@ -621,25 +574,16 @@ export function tickHero(hero, party, dt) {
     else if (phase.t<=0) a.activeFor=Math.max(0,.16-a.tidalRecovery);
     else {a.tidalCue=a.tidalCast=null;a.activeFor=0;} // Interrupted before release.
   }
-  // If the Moon sidecar is unavailable, retain the stand-only mesh. Hold
-  // a short wait before revealing it again to avoid flicker.
-  if (a.mazeStyle==='moon' && !a.mazeActions && !a.animatedMaze) {
-    const moving=(Number.isFinite(hero.artSpeed)?hero.artSpeed:Math.hypot(hero.vx,hero.vz))>.25;
-    const seal = party.g.flags?.artReview && !moving && cue?.miracle && a.activeFor>0;
-    a.restFor=seal ? .18 : moving||a.activeFor>0 ? 0 : a.restFor+dt;
-    a.model.visible=a.restFor>=.18;
-    a.activeFor=Math.max(0,a.activeFor-dt);
-    return;
+  let spec=null;
+  if(a.activeFor>0) {
+    if(a.tidalCue && a.tidalCue===cue) spec=['tidal_cry',0,Infinity,.08];
+    else if(a.mazeStyle && !a.animatedMaze) spec=mazeCue(a.mazeStyle,cue);
+    if(!spec || !a.clips.has(spec[0])) {
+      const action=a.mazeStyle && castCue(cue);
+      spec=action ? [action,0,1,.06] : heroCue(hero,cue);
+    }
   }
-  const tidal=a.tidalCue && a.tidalCue===cue;
-  const spec = a.activeFor>0 ? (tidal ? ['tidal_cry',0,Infinity,.08] :
-    a.mazeStyle && !a.animatedMaze ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
-  const hasCue = !!spec && (!a.mazeStyle || (a.animatedMaze || a.mazeActions) && a.clips.has(spec[0]));
-  if (a.mazeStyle) {
-    const seal = a.mazeStyle==='moon' && party.g.flags?.artReview && cue?.miracle;
-    a.model.visible=a.activeFor<=0 || hasCue || seal;
-    if (!a.model.visible) { a.activeFor=Math.max(0,a.activeFor-dt); return; }
-  }
+  const hasCue = !!spec && (!a.mazeStyle || a.clips.has(spec[0]));
   const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
   a.speed += (move - a.speed) * (1 - Math.exp(-18 * dt));
   const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');

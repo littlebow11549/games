@@ -96,3 +96,18 @@ test('chapter two actions keep the native skin, play different tracks and return
   assert.notEqual(escort.mixer.getRoot(),data.get(defs[4]).scene);
   escort.dispose();
 });
+
+
+test('normal entry poses every party member immediately and keeps the body during unrecognised cues',async()=>{
+  for(const def of defs){
+    const h=await make(def,false), rig=h.mesh.userData.artHero;
+    assert.ok(rig.personalIdle && rig.current.isRunning() && rig.model.visible,def.id);
+    assert.equal(rig.current.getClip(),(await make(def,true)).mesh.userData.artHero.clips.get('idle'));
+    h.artCue={name:'other',sec:.25};
+    tickHero(h,{g:{reduceMotion:false}},.05);
+    assert.ok(rig.model.visible);
+    enableHero(h,null);
+    enableHero(h,data.get(def));
+    assert.ok(rig.model.visible && rig.current.isRunning());
+  }
+});

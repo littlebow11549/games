@@ -110,3 +110,51 @@ test('橫直向擬聲字避開血條和邊界，沒有餘位時略過',()=>{
     assert.equal(letterSpot(w,h,.5,.52,[{...right,left:0}]),null);
   }
 });
+
+const THREE=await import('three');
+const {shoreRelief,dressFoundations}=await import('../../js/world/city-props.js');
+
+test('五區外緣各有獨立輪廓，收在可走表面和門外，保留導航資料',()=>{
+  const profiles=new Set();
+  for(const id of ['1-1','1-2','2-1','2-2','6-1']){
+    const root=new THREE.Group(),map=buildMap(readJson('levels/'+id+'.dungeon.json'));
+    const original=JSON.stringify(map),owned=new Set();
+    shoreRelief(root,map,x=>{owned.add(x);return x;});
+    assert.equal(root.children.length,2,id);
+    profiles.add(root.children[0].geometry.attributes.position.array.join(','));
+    const m=new THREE.Matrix4(), bounds=new THREE.Box3();
+    for(const b of root.children){
+      assert.ok(b.count>map.rooms.length);
+      assert.ok(owned.has(b.geometry)&&owned.has(b.material)&&owned.has(b));
+      b.geometry.computeBoundingBox();
+      for(let i=0;i<b.count;i++){
+        b.getMatrixAt(i,m);
+        bounds.copy(b.geometry.boundingBox).applyMatrix4(m);
+        assert.ok(bounds.max.y<0);
+        for(const s of map.walk){
+          assert.ok(bounds.min.x>=s.x1 || bounds.max.x<=s.x0 ||
+            bounds.min.z>=s.z1 || bounds.max.z<=s.z0,id+' '+i);
+        }
+      }
+    }
+    assert.equal(JSON.stringify(map),original);
+    for(const x of owned)x.dispose();
+  }
+  assert.equal(profiles.size,5);
+});
+
+test('斷橋兩側各有橋墩，中央留水路，複用原模型時不會污染幾何',()=>{
+  const g=new THREE.Group(), box=new THREE.BoxGeometry(4,.4,3);
+  const nodes=['Water_surface','WaterCurrent_05','Water_reservoir_bar','Exterior_Substrate_canal_broken_bank_0','Exterior_Substrate_canal_broken_bank_1'];
+  for(const name of nodes){const mesh=new THREE.Mesh(box);mesh.name=name;g.add(mesh);}
+  const owned=[];
+  dressFoundations(g,x=>{owned.push(x);return x;});
+  assert.ok(g.children.slice(0,3).every(m=>!m.visible));
+  const [left,right]=g.children.slice(3).map(m=>new THREE.Box3().setFromObject(m));
+  assert.ok(left.max.x<right.min.x);
+  assert.ok(left.min.y<-5 && right.min.y<-5);
+  assert.equal(box.attributes.position.count,24);
+  for(const x of owned)x.dispose();
+  box.dispose();
+  for(const mesh of g.children)mesh.material.dispose();
+});

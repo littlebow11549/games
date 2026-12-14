@@ -153,5 +153,33 @@ test('preview palette covers each roster member with distinct pigments',async()=
   g.flags.artReview=false;
   const normal=new TeamMotion(g);
   normal.begin({hero,ult:roster.find(h=>h.id==='yueli').ult,t:1});
-  assert.ok(!normal.miracle && !fx.miracle);
+  assert.ok(normal.miracle && !fx.miracle);
+});
+
+
+test('normal play and preview both reserve the stained-glass seal for Moon and the healing storm for Fox',async()=>{
+  const {Party}=await import('../../js/combat/party.js');
+  for(const review of [false,true]) for(const still of [false,true]){
+    const {g,hero}=fixture();
+    g.flags.artReview=review;
+    g.reduceMotion=still;
+    const effects=new TeamMotion(g), storms=[];
+    Object.assign(g,{shake(){},bless:new Set(),foes:[],overdrive:{purify(){}},
+      fx:{ultimates:effects,healMagic:(h,r,t,kind)=>storms.push([h.id,kind])}});
+    const party=Object.assign(g.party,{g,iframe:0,heal(){}});
+    for(const id of ['yueli','baizhi']){
+      hero.id=id;
+      const ult=roster.find(d=>d.id===id).ult;
+      const cast=party.cast={hero,ult,bond:false,t:1};
+      effects.begin(cast);
+      cast.t=.56;
+      effects.update(hero,.44,!review);
+      assert.equal(effects.miracle.mesh.visible,id==='yueli');
+      party.cast=null;
+      Party.prototype.finishUlt.call(party,cast);
+      effects.update(hero,.08,!review);
+      assert.equal(effects.miracle.mesh.visible,id==='yueli');
+    }
+    assert.deepEqual(storms,[['baizhi','storm']]);
+  }
 });

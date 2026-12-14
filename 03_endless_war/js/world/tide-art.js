@@ -1,12 +1,11 @@
-import { GLTFLoader as XiangliuLoader } from '../../vendor/three/loaders/GLTFLoader.js';
+import { shoreRelief } from './city-props.js';
+import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
 // Sunken district. The hulls, seams, shallow water and pressure plates use dungeon coordinates.
-// Portrait tokens represent missing models until the four new rigs arrive.
 import * as THREE from 'three';
-import { t } from '../core/i18n.js';
-import { hailanMazeArt, mountHailanEscort } from './stage11-art.js';
+import { hailanMazeArt, mountHailanEscort, xiangliuArt } from './stage11-art.js';
 import { createXiangliuMotion } from './xiangliu-motion.js';
 import { contactShadows } from './contact-shadows.js';
 import { shutter } from './city-layer.js';
@@ -19,11 +18,8 @@ import { courtMaterial, makeCurrent, floorMaterial, medallion, water } from './t
 export function installTideArt(sys) {
   const stage=sys.s, {map,g}=stage, temple=!!sys.data.wells;
   if (temple) g.camRig.temple=stage;
-  const root=new THREE.Group(), clock={value:0}, owned=new Set(), tokens=[];
+  const root=new THREE.Group(), clock={value:0}, owned=new Set();
   const keep=o=>{owned.add(o);return o;};
-  const label=document.createElement('div');
-  label.className='sea-preview'; label.textContent=t('sea.preview');
-  g.root.querySelector('#party').append(label);
   const plane=keep(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2));
   const cube=keep(new THREE.BoxGeometry());
   const ring=keep(new THREE.RingGeometry(.93,1,64).rotateX(-Math.PI/2));
@@ -36,8 +32,8 @@ export function installTideArt(sys) {
   root.name='TidalDistrict'; g.scene.add(root);
   function mesh(geo,mat,x,y,z,w=1,h=1,d=1) {
     const o=new THREE.Mesh(geo,mat); o.scale.set(w,h,d); o.position.set(x,y,z);
-    if (g.flags?.artReview && (geo===cube || geo.type==='CylinderGeometry') && mat===bronze) o.userData.finish='bronze';
-    if (g.flags?.artReview && geo.type==='CylinderGeometry' && (mat===stone || mat===ink)) o.userData.finish='stone';
+    if ((geo===cube || geo.type==='CylinderGeometry') && mat===bronze) o.userData.finish='bronze';
+    if (geo.type==='CylinderGeometry' && (mat===stone || mat===ink)) o.userData.finish='stone';
     root.add(o); return o;
   }
   const current=keep(makeCurrent());
@@ -46,7 +42,6 @@ export function installTideArt(sys) {
   const shallow=keep(water(clock,current,waves,0x098489,.43)), deep=keep(water(clock,current,waves,0x031427,.94));
   mesh(plane,ocean,55,-.8,80,220,1,280);
   const court=keep(terrainMap(temple?'22_tidal_court':'21_port'));
-  const hydra=temple&&keep(terrainMap('22_xiangliu'));
   const station=temple&&keep(terrainMap('22_station'));
   const slabs=[];
   const painted=new Set(temple?['start','tidehall','boss','eliteroom','drain']:['start','harbor','market','boathouse','lighthouse','vault']);
@@ -161,7 +156,7 @@ export function installTideArt(sys) {
   }
   for(const [mat,arr] of batches) {
     const instance=keep(new THREE.InstancedMesh(cube,mat,arr.length));
-    if (g.flags?.artReview) instance.userData.finish = mat===bronze ? 'bronze' : temple ? 'stone' : 'shell';
+    instance.userData.finish = mat===bronze ? 'bronze' : temple ? 'stone' : 'shell';
     arr.forEach((m,i)=>instance.setMatrixAt(i,m));root.add(instance);
   }
   const drum=keep(new THREE.CylinderGeometry(.58,.73,.36,12));
@@ -182,9 +177,19 @@ export function installTideArt(sys) {
     controls.push({id,c,halo,cap});
   }
   const updateDistrict=district(root,stage,keep,clock);
+  shoreRelief(root,map,keep);
   const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:temple&&court,station,waves});
   const finish=finishScenery(stage,root,keep);
-  for(const control of controls) control.inactive=control.cap.material;
+  // Keep both finished variants. Returning to the raw jade/amber sources
+  // every frame used to drop all surface detail on a completed seal.
+  for(const c of controls) {
+    c.inactive=c.cap.material; c.idleRing=c.halo.material;
+    c.cap.material=c.halo.material=jade;
+    c.cap.userData.finish='lens';
+    finish(c.cap); finish(c.halo);
+    c.active=c.cap.material; c.liveRing=c.halo.material;
+    c.cap.material=c.inactive; c.halo.material=c.idleRing;
+  }
   let mech;
   // Light hunter mech. Merge the shell, brass joints and lights once for
   // the whole district. Reuse their geometry across waves, within 3 draws.
@@ -214,77 +219,23 @@ export function installTideArt(sys) {
     return mech.clone();
   }
   let bossArt, xiangLoad, xiangDisposed=false;
-  function xiangMotion(model) {
-    const bind=name=>{
-      const bone=model.getObjectByName(name);
-      return bone?.isBone ? [bone,bone.quaternion.clone()] : null;
-    };
-    const body=bind('body'), coil=bind('tail_coil');
-    const heads=Array.from({length:9},(_,i)=>{
-      const n=String(i+1).padStart(2,'0');
-      return [bind('neck_'+n+'_02'),bind('neck_'+n+'_03'),bind('head_'+n)];
-    });
-    if(!body || !coil || heads.some(chain=>chain.some(b=>!b))) return null;
-    const q=new THREE.Quaternion(), e=new THREE.Euler();
-    const rotate=([b,rest],x,y,z)=>b.quaternion.copy(rest).multiply(q.setFromEuler(e.set(x,y,z)));
-    const clamp=THREE.MathUtils.clamp, rad=THREE.MathUtils.degToRad;
-    const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
-    // The simulation supplies attack clocks. These angles just pose the verified rig.
-    const apply=(f,clock,speed,reduced)=>{
-      const attack=f.state==='chase'?null:f.atk?.id;
-      const progress=f.state==='windup'?clamp(1-f.t/Math.max(.01,f.w),0,1):0;
-      const recover=f.state==='recover'?1-clamp(f.t/(f.atk?.recover??.5),0,1):0;
-      let drive=0,biteIndex=-1;
-      const moving=attack?0:clamp(speed/2,0,1);
-      const base=clock;
-      if(attack==='xiangliu_headstrike' || attack==='xiangliu_wail' || attack==='xiangliu_bites'){
-        if(f.state==='windup') drive=-.65*smooth(progress/.92);
-        if(f.state==='recover') drive=(1-smooth(recover))*(attack==='xiangliu_wail'?.82:1);
-        if(f.state==='multi'){
-          const t=Math.max(0,-f.t), count=f.targets?.length??1;
-          const elapsed=Math.max(1,count-(f.pending?.length??count));
-          const impact=f.targets?.[elapsed-1]?.at??0;
-          drive=(1-smooth((t-impact)/.22))*.9;
-          if(attack==='xiangliu_bites') biteIndex=elapsed-1;
-        }
-      }
-      const amplitude=reduced?.55:1;
-      const wave=reduced?0:Math.sin(base);
-      rotate(body,rad((.9+moving*1.3)*wave-2.1*drive)*amplitude,0,rad(moving*2.5*wave)*amplitude);
-      rotate(coil,0,0,moving*.055*wave*amplitude);
-      heads.forEach((chain,i)=>{
-        const side=i===0?0:i<5?-1:1;
-        const ripple=reduced?0:Math.sin(base-i*.54);
-        let power=drive;
-        if(attack==='xiangliu_headstrike') power*=i===0?1:i===1||i===5?.5:.2;
-        if(attack==='xiangliu_bites' && biteIndex>=0){
-          const active=[0,1,5,2,6][biteIndex%5];
-          power*=i===active?1:i===0?.45:.17;
-        }
-        power*=amplitude;
-        rotate(chain[0],rad(4.5*power+1.2*ripple),0,rad(side*(moving*1.1*ripple+2*power)));
-        rotate(chain[1],rad(7*power+1.5*ripple),0,rad(side*(1.6*power)));
-        rotate(chain[2],rad(10*power+1.8*ripple),rad(side*2.5*power),0);
-      });
-    };
-    return {apply};
-  }
   function loadXiangliu() {
-    const url=new URL('../../assets/runtime/models/beast02.glb',import.meta.url);
-    url.search=new URL(import.meta.url).search;
-    return new XiangliuLoader().loadAsync(url.href).then(({scene:model})=>{
+    return xiangliuArt().then(data=>{
+      if (!data || xiangDisposed) return null;
+      // Share geometry and textures with the warm cache, never bones or tint.
+      const model=clone(data.scene);
       const bounds=new THREE.Box3(), vertex=new THREE.Vector3();
-      const materials=new Set(), textures=new Set(), geometries=new Set(), skeletons=new Set();
+      const materials=new Map(), skeletons=new Set();
       let skinned=false;
       // Rest-pose bounds must use updated bind/bone world transforms, not raw geometry bounds.
       model.updateMatrixWorld(true);
       model.traverse(o=>{
         if(!o.isMesh) return;
-        geometries.add(o.geometry);
-        for(const m of [o.material].flat()){
-          materials.add(m);
-          for(const item of Object.values(m)) if(item?.isTexture) textures.add(item);
-        }
+        const own=m=>{
+          if(!materials.has(m)) materials.set(m,m.clone());
+          return materials.get(m);
+        };
+        o.material=Array.isArray(o.material)?o.material.map(own):own(o.material);
         if(o.isSkinnedMesh) {
           skinned=true;
           o.skeleton.update();
@@ -300,7 +251,7 @@ export function installTideArt(sys) {
       const scale=4.35/size.y;
       const dispose=()=>{
         model.removeFromParent();
-        for(const obj of [...materials,...textures,...geometries,...skeletons]) obj.dispose();
+        for(const obj of [...materials.values(),...skeletons]) obj.dispose();
       };
       if(xiangDisposed || !skinned || !Number.isFinite(scale) || !Number.isFinite(size.x) || size.y<.01){
         dispose();
@@ -310,71 +261,31 @@ export function installTideArt(sys) {
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);
       model.visible=false;
-      const motion=g.flags?.artReview ? createXiangliuMotion(model) : xiangMotion(model);
+      const motion=createXiangliuMotion(model);
       if(!motion){dispose();return null;}
-      return {model,motion,dispose,tints:[...materials].filter(m=>m.color).map(m=>[m,m.color.clone()])};
-    }).catch(()=>null); // Optional visual: the original sprite remains on an unavailable GLB.
+      return {model,motion,dispose,tints:[...materials.values()].filter(m=>m.color).map(m=>[m,m.color.clone()])};
+    });
   }
-  const sprites=new Map();
-  function token(obj,file,size,height) {
-    if(!sprites.has(file)){
-      const tex=keep(new THREE.TextureLoader().load('assets/runtime/'+file+'?v='+globalThis.EW.VERSION));
-      tex.colorSpace=THREE.SRGBColorSpace;
-      sprites.set(file,keep(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false})));
-    }
-    const spr=new THREE.Sprite(sprites.get(file));
-    spr.scale.set(size,size,1);spr.position.y=height;
-    obj.add(spr);tokens.push(spr);
-    return spr;
-  }
-  const placeholders=[];
-  for (const h of g.party.heroes) if (['yueli','hailan'].includes(h.id)) {
-    // Preserve the 2:3 silhouette if the skeletal model hasn't arrived.
-    const portrait=g.flags?.artReview
-      ? token(h.mesh,'portraits/portrait_'+h.id+'_neutral.webp',2.88,1.39)
-      : token(h.mesh,'portraits/avatar_'+h.id+'.webp',1.85,1.18);
-    if (g.flags?.artReview) {
-      portrait.scale.x*=2/3;
-      // Fade the open lower edge into a small projected light at the feet.
-      portrait.material.onBeforeCompile=shader=>{
-        shader.uniforms.sigil={value:new THREE.Color(h.id==='yueli'?0xffdd87:0x54eeff)};
-        shader.fragmentShader='uniform vec3 sigil;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-          #include <map_fragment>
-          float d = length((vMapUv - vec2(.5,.096))*vec2(1.,5.6));
-          float halo = (1.-smoothstep(.0,.052,abs(d-.41))) + .26*(1.-smoothstep(.2,.49,d));
-          diffuseColor.a *= smoothstep(.025,.21,vMapUv.y);
-          diffuseColor.rgb = mix(diffuseColor.rgb,sigil,clamp(halo+.5*(1.-smoothstep(.09,.20,vMapUv.y)),0.,1.));
-          diffuseColor.a=max(diffuseColor.a,halo);
-        `);
-      };
-    }
-    placeholders.push({hero:h,portrait});
-  }
+  if(temple) xiangLoad=loadXiangliu();
   const escort=sys.data.escort;
   let escortArt=null, disposed=false;
   if (escort) {
     const post=mesh(ring,jade,escort.x,.08,escort.z,2.6,1,2.6);
     const center=new THREE.Group();center.position.set(escort.x,0,escort.z);root.add(center);
     center.name='HailanEscortPoint';
-    const escortIcon=token(center,'portraits/avatar_hailan.webp',1.65,1.1);
     const meters=g.data.heroes.heroes.find(h=>h.id==='hailan')?.stats.height;
     void hailanMazeArt().then(data=>{
       if (disposed || g.stage!==stage) return;
-      escortArt=mountHailanEscort(data,center,meters,g.flags?.artReview);
-      escortIcon.visible=!escortArt;
+      escortArt=mountHailanEscort(data,center,meters);
     });
+    finish(post);
     post.name='EscortZone';
   }
   return {
     actor(f){
       if (f.id==='beast02') {
-        const image=new THREE.Sprite(keep(new THREE.SpriteMaterial({map:hydra,transparent:true,depthWrite:false,alphaTest:.02})));
-        image.center.set(.5,.18);
-        image.scale.setScalar(6.5);
-        image.position.y=1.33;
-        f.mesh.add(image); tokens.push(image);
         f.bar.visible=false; // The dedicated HUD already tracks the boss.
-        const art=bossArt={f,image,display:null,quiet:0,flashed:false,lastX:f.x,lastZ:f.z,motionTime:0,velocity:0};
+        const art=bossArt={f,display:null,flashed:false,lastX:f.x,lastZ:f.z};
         if(stage.id==='2-2'){
           xiangLoad??=loadXiangliu();
           void xiangLoad.then(display=>{
@@ -384,10 +295,7 @@ export function installTideArt(sys) {
           });
         }
       } else if(f.id==='enemy08'){
-        if(finish){f.mesh.add(hunter());return;}
-        const head=new THREE.Mesh(cube,stone); head.scale.set(1.2,1.35,.93);head.position.y=1;
-        const eye=new THREE.Mesh(cube,amber);eye.scale.set(.75,.2,.2);eye.position.set(0,1.32,.49);
-        f.mesh.add(head,eye);
+        f.mesh.add(hunter());
       }
     },
     update(dt){
@@ -396,39 +304,20 @@ export function installTideArt(sys) {
         for(const slab of slabs)slab.visible=true;
         slabs.length=0;
       }
-      // Never draw a portrait on top of a loaded character, including on retry.
-      for(const {hero,portrait} of placeholders) portrait.visible=!hero.mesh.userData.artHero?.model.visible;
-      escortArt?.mixer.update(g.flags?.artReview && g.reduceMotion ? dt*.45 : dt);
+      escortArt?.mixer.update(g.reduceMotion ? dt*.45 : dt);
       shadows.update();
       updateRuins();
       updateDistrict();
       if(bossArt){
-        const {f,image}=bossArt, h=g.party.active;
+        const {f}=bossArt, h=g.party.active;
         const behind=Math.abs(f.x-h.x)<3.4 && h.z<f.z+.65 && h.z>f.z-7;
         const {display}=bossArt;
         if(display){
           const motion=Math.hypot(f.x-bossArt.lastX,f.z-bossArt.lastZ)/Math.max(.001,dt);
           bossArt.lastX=f.x;
           bossArt.lastZ=f.z;
-          if(g.flags?.artReview){
-            display.motion(f,dt,motion>.09+.002/Math.max(dt,.001),behind,g.reduceMotion);
-            display.model.visible=!f.dead;
-          }else{
-            bossArt.velocity=THREE.MathUtils.lerp(bossArt.velocity,Math.min(3,motion),1-Math.exp(-11*dt));
-            // The nine-crown rig does not represent the earlier appearance, or obstructed/unknown states.
-            // Tail still uses the original illustration: its live cone does not follow the authored rear-facing flag.
-            const supported=['xiangliu_headstrike','xiangliu_bites','xiangliu_wail'].includes(f.atk?.id);
-            const fighting=['windup','multi','recover'].includes(f.state)&&supported;
-            const safe=f.phase===2 && (f.state==='chase'||fighting) && !f.down && !f.dead && !behind;
-            bossArt.quiet=safe?bossArt.quiet+dt:0;
-            display.model.visible=bossArt.quiet>=.24;
-            if(display.model.visible){
-              const cadence=f.state==='chase'?THREE.MathUtils.clamp(bossArt.velocity/2,0,1):0;
-              bossArt.motionTime=(bossArt.motionTime+dt*(2.05+3.25*cadence))%(Math.PI*2);
-              display.motion.apply(f,bossArt.motionTime,bossArt.velocity,g.reduceMotion);
-            }
-          }
-          image.visible=!display.model.visible;
+          display.motion(f,dt,motion>.09+.002/Math.max(dt,.001),behind,g.reduceMotion);
+          display.model.visible=!f.dead;
           const flashed=f.flash>0;
           if(bossArt.flashed!==flashed){
             bossArt.flashed=flashed;
@@ -438,10 +327,6 @@ export function installTideArt(sys) {
             }
           }
         }
-        image.material.opacity=behind?.38:1;
-        image.material.color.setHex(f.flash>0?0xffc19f:0xffffff);
-        image.material.rotation=f.down?-.24:0;
-        image.scale.setScalar(f.down?4.2:6.5);
       }
       pools.forEach((p,i)=>{
         p.visible=sys.wet(i);
@@ -452,11 +337,11 @@ export function installTideArt(sys) {
         group.visible=sys.wet(0);
         group.position.y=.037*Math.sin(clock.value*3.42);
       }
-      for(const {id,c,halo,cap,inactive} of controls) {
+      for(const {id,c,halo,cap,inactive,active,liveRing,idleRing} of controls) {
         if(!c) continue;
         const done=sys.steps[id]>=c.steps || stage.rooms[id].cleared;
-        halo.material=done?jade:amber;
-        cap.material=done?jade:inactive;
+        halo.material=done?liveRing:idleRing;
+        cap.material=done?active:inactive;
         const r=done?1.1:1.76+.12*Math.cos(clock.value*3);
         halo.scale.set(r,1,r);
       }
@@ -467,8 +352,6 @@ export function installTideArt(sys) {
       xiangDisposed=true;
       if(xiangLoad) void xiangLoad.then(display=>display?.dispose());
       if (g.camRig.temple===stage) g.camRig.temple=null;
-      label.remove();
-      for(const spr of tokens) spr.removeFromParent();
       root.removeFromParent();
       for(const obj of owned)obj.dispose();
     },
