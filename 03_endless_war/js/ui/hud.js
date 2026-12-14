@@ -180,7 +180,7 @@ export class Hud {
     this.tag.append(...this.tagArt, this.tagName, this.tagTeam);
     this.pad.dataset.hero = this.g.party.active.id;
     this.tagStage = this.g.stage;
-    this.g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
+    this.g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.dataset.heroId = h.id; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
 
   updateHero() {

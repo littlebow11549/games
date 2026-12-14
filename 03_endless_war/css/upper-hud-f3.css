@@ -240,3 +240,19 @@
 @media(forced-colors:active) {
   #hud #party .pm-name,#hud #bossbar .bb-name {color:CanvasText;-webkit-text-stroke:0;text-shadow:none;background:Canvas;}
 }
+
+/* Wei Yan's outlined brand mark is for Chinese; its DOM label remains accessible. */
+@media (forced-colors:none) {
+  #hud #party .pm[data-hero-id="weiyan"] .pm-name:lang(zh) {
+    color:transparent;-webkit-text-stroke:0;text-shadow:none;transform:none;
+  }
+  #hud #party .pm[data-hero-id="weiyan"] .pm-name:lang(zh)::before {
+    box-shadow:inset 0 -1px #df6550;
+    background:linear-gradient(105deg,#241422,#151322 78%,#38212d);
+  }
+  #hud #party .pm[data-hero-id="weiyan"] .pm-name:lang(zh)::after {
+    content:"";position:absolute;inset:-1px auto -1px -1px;
+    width:min(55px,100%);background:url("./hero-weiyan-wordmark.svg") left center/contain no-repeat;
+    pointer-events:none;
+  }
+}

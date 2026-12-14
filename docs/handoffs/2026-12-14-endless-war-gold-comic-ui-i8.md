@@ -6,3 +6,7 @@
 - 驗收：Chromium 使用 393 及 320 CSS px 寬的實際遊戲流程，測關卡入口和返回、朱厭戰場隊友與首領名牌。未測實體手機。
 - 程式僅改 `css/expedition.css`、`css/upper-hud-f3.css`，新增 `css/mission-capsule-badge.svg`，並更新版本標籤。故事、音樂、存檔、招式、尺寸基礎配置均不動。
 - 上線前，請確認兩組風格通過審查，以正常入口查證 I8，再同步原畫集相關頁。
+
+## 衛焰專屬字標
+- 主視覺母檔：`03_endless_war/assets/source/ui/hero-weiyan-display.svg`。深墨切角外框、斜切筆鋒、火橘金漸層。
+- 迷宮 HUD 小版：`03_endless_war/css/hero-weiyan-wordmark.svg`。只套到衛焰繁中名牌，保留原本的可存取文字、英文/日文與高對比模式。其他名牌、血條與遊戲操作不變。
