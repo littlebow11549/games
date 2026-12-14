@@ -2,7 +2,7 @@ import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
 import {openSession} from './session.js?v=atlas-1';
-import {createEntry} from './entry.js?v=pink-ink-type-1';
+import {createEntry} from './entry.js?v=entry-fold-1';
 import {recommendFormation} from './formation.js?v=atlas-1';
 import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';

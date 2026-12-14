@@ -45,7 +45,11 @@ export function createEntry({dev, start}) {
   dialog.showModal();
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
-    if (mode === 'guide' && !view?.readOnly) enter();
+    const expanded = content.querySelector('details[open]');
+    if (expanded) {
+      expanded.open = false;
+      expanded.querySelector('summary').focus();
+    } else if (mode === 'guide' && !view?.readOnly) enter();
   });
 
   function enter() {
@@ -83,9 +87,18 @@ export function createEntry({dev, start}) {
     return section;
   }
 
+  function fold(label) {
+    const details = element('details', undefined, 'entry-fold');
+    const summary = element('summary', label);
+    const body = element('div', undefined, 'entry-detail-body');
+    details.append(summary, body);
+    return {details, body};
+  }
+
   function showGuide() {
-    const section = card('guide','第一章 · 霧嶺古道','找回失聯的車隊');
-    section.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。沿古道走到第一座路碑，看看車隊留下了什麼。'));
+    const section = card('guide','第一章 · 霧嶺古道 · ' + number(view.distance) + ' m','找回失聯的車隊');
+    section.append(element('p','前往 100 m 路碑，尋找斷橋邊的車轍。','entry-summary'));
+    const {details, body} = fold('隊員與教學');
     const troop = element('div', undefined, 'entry-troop');
     for (const hero of view.party) {
       const figure = element('figure');
@@ -97,8 +110,8 @@ export function createEntry({dev, start}) {
       figure.append(img,caption);
       troop.append(figure);
     }
-    section.append(troop,element('p','四人會自動行軍、遇敵出招。想親自抓時機，可把某位隊員切到「留招」，等敵人蓄力時點技能。'),
-      button('帶隊出發',enter,'entry-primary'));
+    body.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。'),troop,element('p','四人會自動行軍、遇敵出招。將隊員切到「留招」，等敵人蓄力時點技能，就能親自掌握出手時機。'));
+    section.append(details,button('帶隊出發',enter,'entry-primary entry-ink-action'));
   }
 
   function showReturn(data) {
@@ -107,17 +120,21 @@ export function createEntry({dev, start}) {
       document.body.classList.add('entry-active');
       dialog.showModal();
     }
-    const section = card('return','離線養成','遠征小隊歸隊');
-    const minutes = Math.floor(data.seconds/60);
-    const duration = minutes < 1 ? '不到 1 分鐘' : minutes < 60 ? minutes+' 分鐘' :
-      Math.floor(minutes/60)+' 小時 '+minutes%60+' 分鐘';
-    section.append(element('p','在已通過的路段訓練了'+ duration +'。以下收益已入帳。'));
-    const rewards = element('dl', undefined, 'entry-rewards');
-    for (const [label,value] of [['全隊金幣',data.coins],[data.uniformXp===false?'全隊經驗':'每位隊員經驗',data.uniformXp===false?data.heroes.reduce((sum,h)=>sum+h.xpGained,0):data.xpPerHero]]) {
+    const section = card('return', getDungeon(view.stage).name + ' · ' + number(view.distance) + ' m','遠征小隊歸隊');
+    const minutes = Math.floor(data.seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const duration = minutes < 1 ? '不到 1 分鐘' : !hours ? minutes + ' 分鐘'
+      : hours + ' 小時' + (minutes % 60 ? ' ' + minutes % 60 + ' 分鐘' : '');
+    const total = data.uniformXp === false;
+    const xp = total ? data.heroes.reduce((sum, hero) => sum + hero.xpGained, 0) : data.xpPerHero;
+    section.append(element('p',duration + ' · 熟路訓練已入帳','entry-summary'));
+    const rewards = element('dl',undefined,'entry-rewards');
+    for (const [label,value] of [['金幣',data.coins],[total ? '全隊經驗' : '每人經驗',xp]]) {
       const item = element('div');
-      item.append(element('dt',label),element('dd','+'+number(value)));
+      item.append(element('dt',label),element('dd','+' + number(value)));
       rewards.append(item);
     }
+    const {details, body} = fold('隊員收益');
     const party = element('ul', undefined, 'entry-return-party');
     for (const member of data.heroes) {
       const line = element('li');
@@ -127,7 +144,8 @@ export function createEntry({dev, start}) {
     }
     const resume = button(undefined,enter,'entry-primary expedition-pass');
     setExpeditionLabel(resume, '繼續遠征');
-    section.append(rewards,party,resume);
+    body.append(party);
+    section.append(rewards,details,resume);
   }
 
   function isReturning(state) {
@@ -169,10 +187,19 @@ export function createEntry({dev, start}) {
         setExpeditionLabel(proceed, state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
-        byId('entry-location').textContent = returning ? getDungeon(state.stage).name+'　·　'+number(state.distance)+' m' : '';
+        byId('entry-location').textContent = getDungeon(state.stage).name+' · '+number(state.distance)+' m';
       } else if (!entered || mode === 'return') {
         const primary = content.querySelector('.entry-primary');
-        if (primary) primary.disabled = state.readOnly;
+        if (primary) {
+          primary.disabled = state.readOnly;
+          if (state.readOnly) {
+            primary.textContent = '另一分頁正在遠征';
+          } else if (mode === 'return') {
+            setExpeditionLabel(primary,'繼續遠征');
+          } else if (mode === 'guide') {
+            primary.textContent = '帶隊出發';
+          }
+        }
       }
     },
     fail(message) {

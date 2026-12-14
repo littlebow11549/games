@@ -1,0 +1,165 @@
+/* Expedition ink, shared with the two hand-lettered title actions. */
+:root {
+  --control-ink:#27172e;
+  --control-pink:#ff9ad2;
+  --control-plum:#764575;
+  --control-paper:#fffafa;
+  --control-cut:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+
+/* Corner cuts live on the paint layer so the whole control still takes taps and focus. */
+#panel-body :is(.atlas-commands button,.atlas-swap,.train-buy,.train-confirm button,
+    .formation-preview button,.drawer-controls button,.ars-actions button,.ars-equip button,
+    .ticket-draw,.gold.wide,.atlas-tabs button,.story-volumes button,.story-pagination button,
+    .archive-pager button,.archive-details button,button.quiet,button[data-visit]),
+#station-menu button,.wish-reveal button,main :is(#start,#pause,.trail-header button) {
+  position:relative; isolation:isolate;
+  min-height:44px; min-width:44px; padding-inline:12px;
+  border:0; border-radius:0; background:transparent; box-shadow:none;
+  color:var(--label,#452c54); font-family:inherit; font-weight:850; line-height:1.25;
+}
+#panel-body :is(.atlas-commands button,.atlas-swap,.train-buy,.train-confirm button,
+    .formation-preview button,.drawer-controls button,.ars-actions button,.ars-equip button,
+    .ticket-draw,.gold.wide,.atlas-tabs button,.story-volumes button,.story-pagination button,
+    .archive-pager button,.archive-details button,button.quiet,button[data-visit])::before,
+#station-menu button::before,.wish-reveal button::before,main :is(#start,#pause,.trail-header button)::before {
+  content:""; position:absolute; z-index:-1; inset:1px 0 2px; pointer-events:none;
+  clip-path:var(--control-cut);
+  border-block:1px solid var(--rim,#ac9bbb); border-bottom-width:2px;
+  background:var(--plate,linear-gradient(116deg,#ded3ee 0 7px,#f3edf7 7.5px));
+}
+#panel-body :is(.atlas-tabs,.story-volumes) button {padding-inline:6px}
+#panel-body .drawer-controls button:not(:disabled):first-child {background:transparent;color:var(--label,#452c54)}
+#panel-body :is([data-confirm-pack],[data-train-approve],.train-buy,[data-auto-apply],
+    [data-auto-preview],.ars-equip button,.gold.wide,[data-stone-draw="10"],[data-banner-count="10"]),
+.wish-reveal .wish-next,main #start,.pack-pick {
+  --label:var(--control-pink);
+  --rim:#b6588f;
+  --plate:linear-gradient(115deg,#7e406e 0 5px,var(--control-ink) 5.5px 84%,#41223f 84.3%);
+  font-weight:950; font-style:italic;
+}
+#panel-body :is(.atlas-tabs,.story-volumes,.archive-frame-nav) button[aria-pressed="true"] {
+  --label:#311a37; --rim:#ae5289;
+  --plate:linear-gradient(115deg,#ffe0f1 0 9px,#ffb0dc 9.5px 81%,#f495c8 81.5%);
+  color:var(--label); background:transparent; transform:translateY(-2px);
+}
+#panel-body .story-volumes button[aria-pressed="true"] small {color:#573851}
+#panel-body .ars-actions button:first-child {background:transparent}
+#panel-body .ars-actions button b {font-size:1.05rem}
+#panel-body :is(.drawer-controls,.ars-actions,.atlas-tabs,.story-volumes,.train-confirm,.formation-preview,
+    .ars-equip,.atlas-commands,.archive-pager,.story-pagination) button:disabled,
+#panel-body :is(.ticket-draw,.train-buy,.atlas-swap):disabled {
+  --plate:repeating-linear-gradient(130deg,#e8e3eb 0 4px,#e3dfe7 4px 5px);
+  --label:#625c69; --rim:#c8bfcd;
+  color:var(--label); background:transparent; opacity:1;
+}
+#panel-body :is(select,input[type="search"]) {
+  background-color:var(--control-paper); color:#37293d;
+  border-color:#bba7c3; border-radius:7px 2px; font-weight:700;
+}
+#panel-body .source-link {color:#713668;text-decoration:underline;text-underline-offset:.18em}
+#panel-body .summon-source {background:#28182ee8;color:#ffd7ef}
+#panel-body .pack-pick {
+  display:inline-block; border:0; border-radius:0; clip-path:var(--control-cut);
+  padding:8px 12px; background:var(--plate);color:var(--label);
+}
+#panel-body .atlas-card[aria-pressed="true"] {
+  border-color:#ae387a;box-shadow:0 0 0 1px #752956,0 3px 0 #edafd5;
+}
+#panel-body .atlas-seats button[aria-pressed="true"] {
+  border-color:#ffd1eb;box-shadow:0 0 0 2px #b04289,0 3px 5px #36203fa1;
+}
+.atlas-caption>span {background:#51344f}
+#panel-body .journal cite {color:#6b3d64;font-weight:700}
+.top .station-trigger {color:#ffeafa;font-weight:850}
+.top .wallet button {
+  min-height:44px;padding-inline:8px;color:#fbeaf7;
+  background:#231b32;border-radius:8px 2px;
+  border-inline-start:2px solid #b975a2;
+}
+.top .wallet strong {font-variant-numeric:tabular-nums}
+
+#game-dock [aria-current],.panel-dock [aria-current] {
+  --tab-surface:linear-gradient(118deg,#ffdbed 0 13%,#ffbadd 13.5% 66%,#f493ca 66.5%);
+  color:#35213b;
+}
+
+/* Keep headroom over the trail: only the two corner instruments paint a surface. */
+@media (min-height:501px) {
+  main {grid-template-rows:minmax(0,1fr) auto auto}
+  .battlefield,.trail-header {grid-column:1;grid-row:1}
+  .trail-header {
+    align-self:start;position:relative;z-index:1;pointer-events:none;
+    padding:5px 10px;min-height:54px;border:0;background:none;
+  }
+  .trail-header>div {
+    padding:3px 18px 5px 9px;
+    color:white;background:linear-gradient(108deg,#24182fee 0 65%,#35243ac9);
+    clip-path:var(--control-cut);
+  }
+  .trail-header h1 {font-family:inherit;font-weight:900;font-style:italic;font-size:20px;line-height:1.1}
+  .trail-header button {pointer-events:auto}
+  .map-top {top:61px;left:10px;right:10px}
+  #enemy {top:87px}
+  #level-up {top:clamp(118px,30%,180px)}
+}
+main :is(.trail-header button,#pause),.wish-reveal .wish-skip {
+  --label:#ffe9f6; --rim:#a47c9d;
+  --plate:linear-gradient(115deg,#92578d 0 4px,#2a1e38ef 4.5px);
+}
+.map-base,#pause {font-variant-numeric:tabular-nums}
+.cover.paused {background:none;align-items:end;justify-items:center}
+.cover.paused>div {
+  display:grid;grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:2px 10px;margin:0 10px 9px;padding:8px 12px;
+  width:calc(100% - 20px);max-width:360px;text-align:left;
+  color:white;background:#2c1e34f2;clip-path:var(--control-cut);
+}
+.cover.paused h2 {grid-column:1;grid-row:1;margin:0;font:850 16px/1.2 system-ui}
+.cover.paused p {grid-column:1;grid-row:2;margin:0;color:#eed8e8;font-size:11px;line-height:1.4}
+.cover.paused #start {grid-column:2;grid-row:1/3;margin:0}
+.battlefield:has(.cover.paused:not([hidden])) .map-base {visibility:hidden}
+.unit .hold[aria-pressed="true"] {color:#ffcedf;box-shadow:inset 0 -3px #ff9dcc}
+.unit .skill:not(:disabled) {
+  color:var(--control-pink);background:linear-gradient(115deg,#82436a 0 5px,var(--control-ink) 5.5px);
+  border-top:2px solid #ef9bc6;font-weight:900;
+}
+#panel .dialog-head {border-bottom:1px solid #986782}
+#panel .dialog-head #dismiss {
+  width:44px;min-width:44px;min-height:44px;padding:0;
+  color:#fce9f6;background:linear-gradient(118deg,transparent 15%,#2b1935 15.5% 82%,transparent 82.5%);
+  border:0;border-radius:0;
+}
+#panel:is([data-screen="training"],[data-screen="roster"]) .dialog-head {border:0}
+#panel:is([data-screen="training"],[data-screen="roster"]) .dialog-head #dismiss::before {
+  color:#ffc0df;background:transparent;
+}
+#panel .summon-banner>div {
+  padding:0;background:transparent;text-shadow:0 1px 3px #241332,0 0 9px #241332;
+}
+#panel .summon-banner {isolation:isolate}
+#panel .summon-banner::before {
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
+  background:linear-gradient(68deg,#30132ef2 0,transparent 54%);
+}
+#panel .summon-banner img {z-index:-1}
+#panel .stone-wallet {background-position:center 32%}
+.wish-reveal {border-color:#c18aa9;background:radial-gradient(ellipse at 50% 40%,#5b365e,#2d1d3c 62%,#21152c)}
+.wish-reveal :is(.wish-foot,.wish-top) {background:#2a1a31}
+:where(#panel,#station-menu,.wish-reveal,main,.top) :is(button,select,summary,a,input):focus-visible {
+  outline:3px solid #d43082;outline-offset:-3px;
+}
+@media (hover:hover) {
+  #panel-body :is(.ars-actions,.drawer-controls,.atlas-tabs,.atlas-commands) button:enabled:hover,
+  #station-menu button:hover,main :is(#pause,#start):enabled:hover {filter:brightness(1.1)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #panel-body :is(.ars-actions,.atlas-commands,.drawer-controls) button:enabled:active,
+  #station-menu button:active,main :is(#start,#pause):enabled:active {transform:translateY(2px)}
+}
+@media (forced-colors:active) {
+  #panel button,#station-menu button,.wish-reveal button,main button {outline-offset:-3px}
+  #panel button:focus-visible,#station-menu button:focus-visible,.wish-reveal button:focus-visible,main button:focus-visible {outline:3px solid Highlight}
+  #panel button::before,#station-menu button::before,.wish-reveal button::before,main button::before {clip-path:none}
+  #panel button[aria-pressed="true"] {outline:2px solid Highlight}
+}
