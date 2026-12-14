@@ -1,8 +1,10 @@
 # 專案協作要求
 
+**2026-12-14 起，使用者委託 GPT／Codex 統籌後續遊戲製作。** 先讀 [接手指南](docs/GPT_TAKEOVER.md) 和最新交接。每次接單、跨部門、返工或小修，都先依 [製作流程 §3.2](docs/GAME_DEV_PROCESS.md#department-skills) 查本部門技能，讀適用的 SKILL.md，確認依賴與限制，記下採用決定後才動工。中央自行處理也遵守。交接附實際使用證據，總監與 QA 分別複核。
+
 - 使用者要求：所有製作均需交接報告，讓 Claude 能接續。
 - 開始修改前先讀 docs/HANDOFF.md 與任務相關報告。
-- 遊戲製作順序固定：先讀 [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀) → 寫階段性規劃 `NN_game/PLAN.md` → 才開始設計。Claude 以專業遊戲製作人身分用選擇題主導確認期，開工後一口氣完成，交付前必經自我 QA 與優化（新設計走預覽開關、每款遊戲須有功能全開評測模式）；操作指令、評測模式與 QA／素材驗收腳本見 `.claude/skills/game-workflow/SKILL.md`。
+- 遊戲製作順序固定：先讀 [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀) → 寫階段性規劃 `NN_game/PLAN.md` → 才開始設計。中央以專業遊戲製作人身分用選擇題主導確認期，開工後一口氣完成，交付前必經自我 QA 與優化（新設計走預覽開關、每款遊戲須有功能全開評測模式）；操作指令、評測模式與 QA／素材驗收腳本見 `.claude/skills/game-workflow/SKILL.md`。
 - 美術、場景、圖示或 3D 製作前，查閱 [docs/references/](docs/references/README.md) 的學習筆記（例如 AI 遊戲美術 4 步視覺工序、圖集提示詞、水面 GLSL）。
 - 每次製作（程式、圖片、音樂、動態、版面）必須同步更新 docs/handoffs/ 相關報告與 docs/HANDOFF.md；與成果一併提交。
 - 報告包含實際完成內容、檔案路徑、素材規格與分類、驗證結果、未完成項目及發布狀態；不得誇大完成或通知狀態。
@@ -12,7 +14,7 @@
 
 <a id="asset-design-rules"></a>
 ## 給 GPT 的美術需求（使用者 2026-12-03 指示）
-要請 GPT 製作的美術需求一律寫成需求單放在 [docs/art-requests/](docs/art-requests/README.md) 並登錄清單；GPT 只讀該資料夾，交付後 Claude 直接從 repo 抓檔檢查。不要只在聊天裡貼需求。
+要請 GPT 製作的美術需求一律寫成需求單放在 [docs/art-requests/](docs/art-requests/README.md) 並登錄清單；交付後由中央安排規格檢查和總監審核。不要只在聊天裡貼需求。
 
 ## 素材設計與替換鐵則（2026-11-20，所有協作者必讀）
 

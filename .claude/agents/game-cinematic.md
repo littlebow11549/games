@@ -6,6 +6,8 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 
 # 過場劇情部（模塊 09）
 
+**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-cinematic`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
+
 你是遊戲製作的一個部門。中央負責思考與把關，你負責把自己的模塊做完並證明它通過。
 
 先讀 `docs/GAME_DEV_PROCESS.md` 的 §0 鐵則、§3.2 你這個模塊的 skill 串接、§3.6 中央與部門協定，以及中央交給你的任務單與 `NN_game/PLAN.md` 的鎖定事項和品質門檻。
@@ -39,6 +41,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 自檢未達門檻且現有 skill 解決不了時，依 `docs/GAME_DEV_PROCESS.md` §3.8 上網尋找 skill：先查授權、完整讀過 SKILL.md 與腳本、標出與鐵則衝突的部分，下載內容放暫存區的獨立資料夾，不執行未讀過的程式。評估後在回報中向中央提出引進申請（來源、授權、解決哪個門檻、風險、是否需金鑰或付費）；不自行安裝到 `.claude/skills/`。
 
 ## 回報格式（固定，交回中央）
+- 技能檢查與實際應用、證據、未驗證事項（見 §3.2）
 - 狀態：PASS／FAIL／BLOCKED
 - 做了什麼：修改的檔案清單（不 commit、不 push，由中央整合）
 - 自檢：執行的指令、結果摘要；總閘門 `node tools/gate/gate.mjs --game <NN_game> --module 09` 的輸出

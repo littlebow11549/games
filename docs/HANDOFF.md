@@ -2,6 +2,8 @@
 
 **GPT 接手先讀**：[模塊式製作、遊戲總監與製作方式](GPT_TAKEOVER.md)。
 
+[GPT／Codex 統籌製作，每次進入部門先查技能再開工](handoffs/2026-12-14-department-skills.md) · [部門技能表](GAME_DEV_PROCESS.md#department-skills)
+
 [遊戲開發技能新增四項，含特效、尋路、骨骼動畫與體素地形](handoffs/2026-12-02-game-dev-skills.md#game-tools-4)。
 
 《無盡之戰》[繁中、英文、日文與巨靈戰後流程 a2](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a2)。

@@ -1,10 +1,12 @@
 # Claude 接手入口
 
+**2026-12-14 起，使用者委託 GPT／Codex 統籌後續遊戲製作。** 先讀 [接手指南](docs/GPT_TAKEOVER.md) 和最新交接。每次接單、跨部門、返工或小修，都先依 [製作流程 §3.2](docs/GAME_DEV_PROCESS.md#department-skills) 查本部門技能，讀適用的 SKILL.md，確認依賴與限制，記下採用決定後才動工。中央自行處理也遵守。交接附實際使用證據，總監與 QA 分別複核。
+
 開始任何整理、製作或程式修改前，依序閱讀：
 
 1. [AGENTS.md：素材設計與替換鐵則](AGENTS.md#asset-design-rules)——全專案唯一的設計準則主文，Claude、Codex及人工接手均適用。
 2. [docs/HANDOFF.md](docs/HANDOFF.md)——最新實作、驗證、待辦及發布狀態。
-3. [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)——**每次進入製作先讀鐵則，再寫階段性規劃 `NN_game/PLAN.md`，才開始設計。** Claude 以專業遊戲製作人（高級顧問 AI）身分，用標準化選擇題主導確認期（唯一需要來回）；接著是製作期（Claude 程式運算＋GPT 美術並行，一口氣完成）、自我 QA 與優化期（自己檢視、提出優化並執行，含效能，過門檻才交付）、交付與總驗收；操作與範本見 `.claude/skills/game-workflow`。製作期由中央**分階段**分派 `.claude/agents/` 的部門代理執行（先美術，同時最多 3 個），並以 `tools/gate/gate.mjs` 總閘門把關。每個新設計送使用者驗收前，先由**遊戲總監** `game-director` 審核是否符合 `NN_game/VISUAL_DIRECTION.md` 的視覺方向。以上依使用者 2026-12-10 指示，見生產線鐵則第 20 條與 §3.6。
+3. [docs/GAME_DEV_PROCESS.md §0 遊戲製作鐵則](docs/GAME_DEV_PROCESS.md#0-遊戲製作鐵則每次進入製作必讀)——**每次進入製作先讀鐵則，再寫階段性規劃 `NN_game/PLAN.md`，才開始設計。** 中央以專業遊戲製作人（高級顧問 AI）身分，用標準化選擇題主導確認期（唯一需要來回）；接著是製作期（程式與美術並行，一口氣完成）、自我 QA 與優化期（自己檢視、提出優化並執行，含效能，過門檻才交付）、交付與總驗收；操作與範本見 `.claude/skills/game-workflow`。製作期由中央**分階段**分派 `.claude/agents/` 的部門代理執行（先美術，同時最多 3 個），並以 `tools/gate/gate.mjs` 總閘門把關。每個新設計送使用者驗收前，先由**遊戲總監** `game-director` 審核是否符合 `NN_game/VISUAL_DIRECTION.md` 的視覺方向。以上依使用者 2026-12-10 指示，見生產線鐵則第 20 條與 §3.6。
 4. [docs/references/](docs/references/README.md)——外部文章與經驗分享的學習筆記，美術、場景、3D 製作前查閱。
 5. 目標專案的 `assets/records/*_asset-index.md`、`*_asset-inventory.json`、`*_asset-renames.json`，以及相關製作報告。
 
@@ -15,7 +17,7 @@
 每次製作必須更新 `docs/handoffs/` 報告及 `docs/HANDOFF.md`，與成果共同提交。明確區分需求、規格、已實作、已驗證及未完成；不得把仍待重繪的圖集說成已接入。
 
 ## 給 GPT 的美術需求（使用者 2026-12-03 指示）
-要請 GPT 製作的美術需求一律寫成需求單放在 [docs/art-requests/](docs/art-requests/README.md) 並登錄清單；GPT 只讀該資料夾，交付後 Claude 直接從 repo 抓檔檢查。不要只在聊天裡貼需求。
+要請 GPT 製作的美術需求一律寫成需求單放在 [docs/art-requests/](docs/art-requests/README.md) 並登錄清單；交付後由中央安排規格檢查和總監審核。不要只在聊天裡貼需求。
 
 ## 全repo專案地圖與最新系列規格
 

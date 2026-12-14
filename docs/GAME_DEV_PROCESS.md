@@ -4,24 +4,26 @@
 
 ## 0. 遊戲製作鐵則（每次進入製作必讀）
 
+2026-12-14 起由 GPT／Codex 擔任中央，統籌各部門。每次進入部門先做 [§3.2 技能檢查](#department-skills)，包括小修與返工。
+
 **啟動順序固定為三步：① 讀完本節鐵則 → ② 寫階段性規劃 → ③ 才開始設計。** 不論是新遊戲、新關卡、新角色還是大改版，未完成前一步就不做下一步。每次開工回報的第一段要寫明「已讀鐵則」，以及規劃文件的路徑。
 
 1. **只有確認期可以來回。** 遊戲走向、核心玩法、平台與直橫式、呈現方式（2D／2.5D／3D）、美術風格、參考遊戲畫面、範圍，都在確認期定案。使用者說「開工」後這些內容就凍結，製作期不再推翻。勇氣超人的場景方向轉了約 6 次，是最大的成本。
 2. **先寫階段性規劃，再設計。** 開工後的第一個產出是 `NN_game/PLAN.md`（格式見 §1）。各階段、雙軌工作、需求單清單、閘門和完成標準都寫在裡面。沒有規劃就不開需求單、不寫正式程式。
 3. **先用參考畫面和灰模鎖定方向，再精繪。** 每個畫面類型都附參考遊戲截圖；場景先用實際遊戲鏡頭套灰模，鎖定透視、尺度、落腳點和遮擋。灰模沒過就不開始畫。
-4. **美術與程式同時開工。** Claude 第一天就定好固定用途 ID、檔名、尺寸和佔位圖，GPT 依需求單平行製作。美術交付時直接換檔，程式不等美術，美術也不等程式。
-5. **分工固定。** 複雜運算由 Claude 負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術與所有 Tripo 相關工作（生成帶貼圖模型、減面、綁骨、套動作、點數紀錄）由美術部門 GPT 依 `docs/art-requests/` 的需求單執行（使用者 2026-12-10 指示），使用者負責定案和驗收。Claude 不自己畫正式美術來代替 GPT 交付。音效、音樂和配音由使用者在自己的電腦用 ComfyUI 生成（使用者 2026-12-10 告知）：音訊部寫好可以直接填進 ComfyUI 的需求單，收檔後由 Claude 量測、轉檔和接入。
+4. **美術與程式同時開工。** 工程部第一天就定好固定用途 ID、檔名、尺寸和佔位圖，GPT 依需求單平行製作。美術交付時直接換檔，程式不等美術，美術也不等程式。
+5. **分工固定。** 複雜運算由工程部負責：程式、碰撞、導航、拼接比對、數值、效能、自動測試和接入。2D 美術與所有 Tripo 相關工作（生成帶貼圖模型、減面、綁骨、套動作、點數紀錄）由美術部門 GPT 依 `docs/art-requests/` 的需求單執行（使用者 2026-12-10 指示），使用者負責定案和驗收。工程部不得用佔位圖代替美術交付。音效、音樂和配音由使用者在自己的電腦用 ComfyUI 生成（使用者 2026-12-10 告知）：音訊部寫好可以直接填進 ComfyUI 的需求單，收檔後由音訊部量測、轉檔和接入。
 6. **需求單一次開完。** 進入製作時，把整個遊戲的美術需求單一次開齊並登錄，每張附參考畫面、實機截圖、尺寸、檔名和禁止事項。不要做一張開一張。
-7. **製作期一口氣做到底。** 只有 §3.5 列出的七種阻擋情況才停下來問；其他由 Claude 依規劃和 skill 決定，並寫進交接。
+7. **製作期一口氣做到底。** 只有 §3.5 列出的七種阻擋情況才停下來問；其他由中央依規劃和 skill 決定，並寫進交接。
 8. **骨架第一天就做對。** 從原型開始就分模組，不讓單一檔案超過約 800 行；`?v=` 只有單一來源；首屏與每關都設載入預算測試；`?dev=all` 評測模式從第一版就要有。勇氣超人的 `main.js` 長到 3,771 行、曾有 36 種版本字串，開打前要下載 63–69 MB。
 9. **大量參考既有 skill。** 每個模塊先照 §3.2 的 skill 串接順序讀 skill 並照著做，不重新摸索。
 10. **音樂、玩法大改先試做小樣。** 音樂先給 30 秒試聽，玩法先給可玩灰模，確認後才完整製作。勇氣超人的音樂改了三次風格。
-11. **一次總驗收。** 自我 QA 通過後集中一次預覽，使用者只開一張退回清單，Claude 一輪修完。未經使用者認可的新設計不得成為正式預設。
+11. **一次總驗收。** 自我 QA 通過後集中一次預覽，使用者只開一張退回清單，中央一輪修完。未經使用者認可的新設計不得成為正式預設。
 12. **證據要分級。** 測試、截圖、console 只能證明能跑。真機、真人試玩、實際聽過的證據缺哪一項，就照實寫「未驗證」，不得給分數或宣稱完成。
 13. **一個功能一份交接。** 持續更新同一份文件，不為小修另開新檔；`docs/HANDOFF.md` 只列現況和連結。
-14. **Claude 以專業遊戲製作人（高級顧問 AI）身分主導確認期。** 需求方提出構想後，Claude 先把能推斷的部分填成「提案」，再把缺口轉成簡單的選擇題請需求方確認，依[製作人提問標準](../.claude/skills/game-workflow/templates/producer-questions.md)：每題一句話、2～4 個選項，第一個是建議並附理由；一輪最多 8 題，兩輪內定案；需求方可以回「全部照建議」。不把專業判斷丟回給需求方做開放式填空。
+14. **中央以專業遊戲製作人（高級顧問 AI）身分主導確認期。** 需求方提出構想後，中央先把能推斷的部分填成「提案」，再把缺口轉成簡單的選擇題請需求方確認，依[製作人提問標準](../.claude/skills/game-workflow/templates/producer-questions.md)：每題一句話、2～4 個選項，第一個是建議並附理由；一輪最多 8 題，兩輪內定案；需求方可以回「全部照建議」。不把專業判斷丟回給需求方做開放式填空。
 15. **開工前訂好品質門檻。** 確認期要確認品質等級，對應的[品質門檻](../.claude/skills/game-workflow/templates/self-qa.md)寫進 `PLAN.md`。門檻是交付的最低標準，包含效能、載入、穩定、上手、美術、介面、音訊和無障礙。
-16. **交付前一定要經過自我 QA 與優化期。** 製作後期，Claude 主動從玩家、美術總監、技術總監三個角度重新檢視整個遊戲，逐項附證據評分，自己提出優化建議並執行，重測到過門檻（§4）。不改設計的優化直接做；改外觀或手感的走預覽開關；會改變鎖定事項的轉成選擇題。
+16. **交付前一定要經過自我 QA 與優化期。** 製作後期，中央主動從玩家、美術總監、技術總監三個角度重新檢視整個遊戲，逐項附證據評分，自己提出優化建議並執行，重測到過門檻（§4）。不改設計的優化直接做；改外觀或手感的走預覽開關；會改變鎖定事項的轉成選擇題。
 17. **交付就是最佳化完成的成品。** 交給需求方時，所有環節都已通過門檻，包括效能，並附自我 QA 報告（優化前後數字、截圖、優化清單）。需要真機、真人或實聽才能驗證的項目照實列為「未驗證」，不用模擬數字冒充。
 
 18. **適合 3D 的遊戲，預設採用「視覺母圖 → Tripo 帶貼圖模型 → 完整可玩場景」。** 這是全專案的預設流程，不是《勇氣超人》專用。只有遊戲類型或核心玩法本身不適合時才例外（例如定案為純 2D 像素遊戲）；在確認期說明理由與替代做法，寫進 `PLAN.md`。不能因為趕工、工具卡住或點數不足，就自行改用平面背景、程序佔位或零散模型冒充整關。
@@ -75,7 +77,7 @@
 |---|---|
 | 鎖定事項 | 從確認單照抄：走向、玩法、平台、呈現方式、風格、參考畫面、範圍、不做什麼；依 §0 第 18 條列明場景流程，依第 19 條列明副本規模與深度門檻；不適用時記錄事由和替代做法 |
 | 階段表 | 骨架 → 垂直切片 → 量產 → 整合 → 自我 QA 與優化 → 交付總驗收，每階段寫輸出和完成標準 |
-| 雙軌工作 | 程式軌（Claude）與美術軌（GPT，含 Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
+| 雙軌工作 | 程式軌（工程部）與美術軌（GPT，含 Tripo）逐項列出，標明依賴、用途 ID 和佔位方式 |
 | 副本規劃 | 全作關卡的結構與目標分配表（避免相鄰重複）；每關的 `levels/<關卡>.dungeon.json`（設計說明、節奏、房間圖）、檢查結果與 SVG 平面圖；中央審過才開母圖需求單 |
 | 需求單清單 | 預計的 AR 編號、內容、尺寸、交付資料夾、可平行製作的分組 |
 | skill 串接 | 每個模塊採用的 skill 與順序（依 §3.2，引擎分支已定） |
@@ -87,57 +89,68 @@
 
 ## 2. A 確認期：唯一需要來回的階段
 
-Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩輪選擇題內定案，需求方不必寫規格。
+中央以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩輪選擇題內定案，需求方不必寫規格。
 
-1. **收到構想，第一輪提問（方向）。** 依[製作人提問標準](../.claude/skills/game-workflow/templates/producer-questions.md)第一輪，最多 8 題。題目前先附一段「我對這個構想的理解」，3～5 行，讓需求方確認 Claude 沒有聽錯。
+1. **收到構想，第一輪提問（方向）。** 依[製作人提問標準](../.claude/skills/game-workflow/templates/producer-questions.md)第一輪，最多 8 題。題目前先附一段「我對這個構想的理解」，3～5 行，讓需求方確認 中央沒有聽錯。
 2. **依回答做出四樣東西：**
-   - **開工確認單**：依[範本](../.claude/skills/game-workflow/templates/kickoff-brief.md)填寫，需求方給的標「設定」，Claude 推想的標「提案」。
+   - **開工確認單**：依[範本](../.claude/skills/game-workflow/templates/kickoff-brief.md)填寫，需求方給的標「設定」，中央推想的標「提案」。
    - **參考畫面板**：3～6 款參考遊戲的實際畫面，每張註明學什麼、不學什麼，存到 `NN_game/assets/source/pic/reference/`。
    - **灰模可玩原型**：用程式拼出的佔位畫面，完整走一遍核心迴圈，需求方可以實際操作。
    - **3 張風格示意圖**：由 GPT 依參考畫面製作，例如主選單、戰鬥、首領，只用來鎖定方向。
 3. **第二輪提問（確認）。** 針對四樣成果，加上手感、難度、音樂、品質等級、不做什麼，最多 8 題，最後一題是「可以開工了嗎？」。
-4. **需求方回「開工」，確認期就結束。** 之後要調整方向，需求方得明確說「改方向」；Claude 會先說明重做的範圍，經同意才動手。
+4. **需求方回「開工」，確認期就結束。** 之後要調整方向，需求方得明確說「改方向」；中央會先說明重做的範圍，經同意才動手。
 
 ## 3. B 製作期：一口氣完成
 
 ### 3.1 雙軌並行
 
-| 順序 | 程式軌（Claude） | 美術軌（GPT，含 Tripo） |
+| 順序 | 程式軌（工程部） | 美術軌（GPT，含 Tripo） |
 |---|---|---|
 | 1 | 寫 `PLAN.md`；骨架：模組切分、單一版本來源、`?dev=all`、`window.__dev`、載入預算測試、QA 腳本 | 等需求單 |
 | 2 | 一次開完所有需求單並登錄，附參考畫面與實機截圖；全部用途 ID 先放佔位圖 | 依需求單平行製作，可任意順序交付 |
-| 3 | 系統、關卡、數值、碰撞與導航運算、特效程式 | 繼續交付；Claude 收檔後自動檢查尺寸、透明、命名、接縫 |
-| 4 | 垂直切片：先把一關做到最終品質，Claude 自檢後列入總驗收 | 切片用圖優先交付 |
+| 3 | 系統、關卡、數值、碰撞與導航運算、特效程式 | 繼續交付；中央收檔後自動檢查尺寸、透明、命名、接縫 |
+| 4 | 垂直切片：先把一關做到最終品質，中央自檢後列入總驗收 | 切片用圖優先交付 |
 | 5 | 素材到一批接一批，套回實機截圖，對照參考畫面 | 不合規格就開 `_v2`，原因寫進需求單 |
 | 6 | 全關回歸：測試、自動進關截圖、載入量、console | — |
 
-切片在製作期內由 Claude 依參考畫面自檢；使用者在總驗收時一起看。
+切片在製作期內由中央依參考畫面自檢；使用者在總驗收時一起看。
 
+<a id="department-skills"></a>
 ### 3.2 製作模塊與 skill 串接
 
-製作依序分成 14 個模塊。每個模塊照「使用順序」讀 skill，產出「交接物」給下一個模塊。預設引擎是 Three.js（鐵則第 18 條的 3D 流程）；確認期定案為 2D 時，改用「Phaser 分支」欄。skill 都在 `.claude/skills/`；`character-motion-rabbit` 在 cms_system repo。
+每張任務單在開工前先按部門檢查。跨部門逐一查，返工、中央直做、總監與 QA 複核也要查。唯讀角色在回報中記錄，由中央寫進交接。
+
+1. 從 repo 根目錄執行 `node tools/gate/department-skills.mjs game-combat`（換成下表部門名或兩位模塊編號）。依任務和引擎看候選清單。無 Node 時直接讀本表與技能原文。缺檔先確認稀疏工作區是否已取回對應路徑。
+2. 先讀候選技能的名稱、用途與條件，逐份讀完適用的 `.claude/skills/<目錄>/SKILL.md`。核對引擎版本、裝置、所需工具／服務、授權、費用與鎖定事項。讀得到指引不保證執行庫、帳號或金鑰可用。Phaser 以完整目錄定位。外部技能另查可用性。
+3. **先記錄再製作**。在任務單或工作紀錄列出「部門／任務與引擎｜已讀技能和擬採用步驟｜僅參考、略過或不可用的原因與替代方式」。同類不適用項目可合併。缺工具按 §3.5、§3.8 處理，繼續不受影響的工作。
+4. **交件核對**。回報實際用了什麼、改到哪裡、測試或畫面證據、未驗證項目。中央收到缺少前查或使用證據的回報，退回補查及複驗。不得把列出檔案、讀過指引或自檢通過當成實際使用或真人驗收。
+
+例：相柳戰跳過鍵偏移，先查介面部與過場部。採用介面技能的安全區規則，沿用過場既有影片。若無物理或音訊變更，略過相關技能。交件附橫直式畫面與三語按鍵邊界檢查結果。
+
+製作依序分成 14 個模塊。每個模塊照「使用順序」讀 skill，產出「交接物」給下一個模塊。預設引擎是 Three.js（鐵則第 18 條的 3D 流程）；確認期定案為 2D 時，改用「Phaser 分支」欄。專案技能位於 `.claude/skills/`。`character-motion-rabbit` 位於 cms_system，`design:*` 為外部技能，另行確認。
 
 ⑤ 的 Godot 專案分支僅在已採用 Godot 且需要體素地形時，接續 `level-design` 讀取 `godot-voxel`，驗證挖掘、碰撞、串流與存檔。既有 Three.js 和 Phaser 項目沿用各自引擎。
 
-| # | 模塊 | 使用順序（Three.js 預設） | Phaser 分支 | 交接物 → 下一模塊 |
-|---|---|---|---|---|
-| ① | 企劃確認 | `game-workflow`（提問與確認單範本）→ `threejs-game-director`（範圍與 skill 路由）→ `web-games`（選引擎與執行環境）→ `level-design`（關卡數與節奏草案） | 同左 | 確認單、`PLAN.md` → ② |
-| ② | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
-| ③ | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets` | 可執行骨架、QA 腳本 → ⑤～⑫ |
-| ④ | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具 | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
-| ⑤ | 場景（鐵則第 18、19 條） | `level-design`（設計說明、節奏、副本房間圖、鑰匙與門、回環、防卡死）→ `tools/gate/dungeon-check.mjs`（深度檢查與平面圖，通過才開母圖需求單）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數）→ 跨區導航用 `recast-navigation` | `phaser-tilemaps` → `phaser-cameras` | 每關 `dungeon.json` 與平面圖、母圖、模型、`scene.json`、可走地圖 → ④⑦ |
-| ⑥ | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（參考 Tripo 規格寫建模、綁骨、動作需求單，由 GPT 執行）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ 有取樣或混合瓶頸時用 `ozz-animation` 評估→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
-| ⑦ | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ 需跨障礙追擊時用 `recast-navigation` → `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers` | 可玩戰鬥與進度 → ⑧⑨ |
-| ⑧ | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ 需 WebGL 粒子編輯器時用 `effekseer`→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
-| ⑨ | 過場與劇情 | `game-art`（分鏡風格）→ `create-game-assets`（分鏡圖需求）→ `camera-systems`（鏡頭運動）→ `threejs-game-ui-designer`（對話框與字卡） | `phaser-cameras` → `phaser-tweens` → `phaser-text-and-bitmaptext` | 過場與對話 → ⑩ |
-| ⑩ | 介面、HUD 與多語 | `threejs-game-ui-designer`（HUD、選單、觸控、文字適配、安全區）→ `game-art`（介面美術）→ `design:ux-copy`（按鈕與提示文案）→ `design:accessibility-review`（觸控區、對比、鍵盤） | `phaser-text-and-bitmaptext` → `phaser-scale-and-responsive` → `phaser-input-keyboard-mouse-touch` | 完整介面 → ⑪⑫ |
-| ⑪ | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單、轉檔與 Web Audio 接入；生成改由使用者的 ComfyUI 執行）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
-| ⑫ | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
-| ⑬ | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
-| ⑭ | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
+| # | 部門 | 模塊 | 使用順序（Three.js 預設） | Phaser 分支 | 交接物 → 下一模塊 |
+|---|---|---|---|---|---|
+| ① | central-plan | 企劃確認 | `game-workflow`（提問與確認單範本）→ `threejs-game-director`（範圍與 skill 路由）→ `web-games`（選引擎與執行環境）→ `level-design`（關卡數與節奏草案） | 同左 | 確認單、`PLAN.md` → ② |
+| ② | game-style | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度）、`threejs-image-generator`（風格圖規格） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
+| ③ | game-engineering | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets`、`phaser-actions-and-utilities`、`phaser-game-object-components`、`phaser-groups-and-containers`（物件架構），升級才查 `phaser-v3-to-v4-migration`、`phaser-v4-new-features` | 可執行骨架、QA 腳本 → ⑤～⑫ |
+| ④ | game-art-intake | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具、`threejs-image-generator`（圖像規格） | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
+| ⑤ | game-scene | 場景（鐵則第 18、19 條） | `level-design`（設計說明、節奏、副本房間圖、鑰匙與門、回環、防卡死）→ `tools/gate/dungeon-check.mjs`（深度檢查與平面圖，通過才開母圖需求單）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數）→ 跨區導航用 `recast-navigation` （Godot 體素地形另查 `godot-voxel`） | `phaser-tilemaps` → `phaser-cameras`、`phaser-curves-and-paths`（路徑） | 每關 `dungeon.json` 與平面圖、母圖、模型、`scene.json`、可走地圖 → ④⑦ |
+| ⑥ | game-character | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（參考 Tripo 規格寫建模、綁骨、動作需求單，由 GPT 執行）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ 有取樣或混合瓶頸時用 `ozz-animation` 評估→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
+| ⑦ | game-combat | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ 需跨障礙追擊時用 `recast-navigation` → `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers`、`phaser-geometry-and-math`（碰撞計算） | 可玩戰鬥與進度 → ⑧⑨ |
+| ⑧ | game-vfx | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ 需 WebGL 粒子編輯器時用 `effekseer`→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
+| ⑨ | game-cinematic | 過場與劇情 | `game-art`（分鏡風格）→ `create-game-assets`（分鏡圖需求）→ `camera-systems`（鏡頭運動）→ `threejs-game-ui-designer`（對話框與字卡） 動態衝擊查 `game-feel`，音畫同步查 `threejs-audio-generator`。 | `phaser-cameras` → `phaser-tweens` → `phaser-text-and-bitmaptext` | 過場與對話 → ⑩ |
+| ⑩ | game-ui | 介面、HUD 與多語 | `threejs-game-ui-designer`（HUD、選單、觸控、文字適配、安全區）→ `game-art`（介面美術）→ `design:ux-copy`（按鈕與提示文案）→ `design:accessibility-review`（觸控區、對比、鍵盤） | `phaser-text-and-bitmaptext` → `phaser-scale-and-responsive` → `phaser-input-keyboard-mouse-touch`、`phaser-graphics-and-shapes`（介面圖形） | 完整介面 → ⑪⑫ |
+| ⑪ | game-audio | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單、轉檔與 Web Audio 接入；生成改由使用者的 ComfyUI 執行）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
+| ⑫ | game-performance | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
+| ⑬ | game-qa | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） 關卡驗收查 `level-design`，效能查 `performance-optimization`。 | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
+| ⑭ | central-release | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
+| 審 | game-director | 總監逐張審查 | `game-art`、`create-game-assets`、`camera-systems`，3D 加 `threejs-game-director`、`threejs-aaa-graphics-builder`、`threejs-game-ui-designer` | `phaser-scale-and-responsive`、`phaser-text-and-bitmaptext` | 判定、具體理由與修正方向 |
 
 使用限制：
-- `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。Tripo 一律交給美術部門 GPT 執行，Claude 的部門不直接呼叫 Tripo API；其他生成服務目前沒有 Gemini、ElevenLabs、fal 金鑰。Claude 的部門只借用這些 skill 的規格、prompt 結構、驗收與接入方法。Tripo 點數不足時由 GPT 回報，依 §3.7 經中央請使用者同意儲值。
+- `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。Tripo 一律交給美術部門 GPT 執行，非美術部門不直接呼叫 Tripo API；其他生成服務目前沒有 Gemini、ElevenLabs、fal 金鑰。非美術部門只借用這些 skill 的規格、prompt 結構、驗收與接入方法。Tripo 點數不足時由 GPT 回報，依 §3.7 經中央請使用者同意儲值。
 - 其他 Phaser skill（`phaser-actions-and-utilities`、`phaser-curves-and-paths`、`phaser-geometry-and-math`、`phaser-graphics-and-shapes`、`phaser-groups-and-containers`、`phaser-game-object-components`）在 Phaser 分支依需要取用；`phaser-v3-to-v4-migration`、`phaser-v4-new-features` 只在升級版本時使用。
 - skill 與 AGENTS.md 衝突時以 AGENTS.md 為準，例如 `sprite-forge` 的影片轉圖集不得採用。
 
@@ -145,7 +158,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 - 每張需求單都要附參考畫面，並寫明「學什麼、不學什麼」。
 - 場景與構圖需求附實機截圖或灰模截圖，讓 GPT 直接在上面疊畫（[疊畫流程](references/2026-12-08-ai-3d-scene-pipelines.md)）。
-- Claude 接入後，用與參考畫面相同的鏡頭和尺寸拍一張對照圖，用來自檢。
+- 中央接入後，用與參考畫面相同的鏡頭和尺寸拍一張對照圖，用來自檢。
 
 ### 3.4 借鏡的製作做法
 
@@ -167,7 +180,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 6. GPT 交付的圖與需求單不符，而且 `_v2` 重做仍然不符。
 7. 預算達不到（例如載入量超過上限 30% 以上），需要取捨內容。
 
-其他事項都由 Claude 依規劃決定，把決定和理由寫進交接，繼續做下去。
+其他事項都由中央依規劃決定，把決定和理由寫進交接，繼續做下去。
 
 ### 3.6 中央與部門代理
 
@@ -177,7 +190,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 | 角色 | 由誰擔任 | 負責 |
 |---|---|---|
-| 中央（思考核心） | 主對話的 Claude | ① 企劃確認（唯一對使用者提問）、拆工作與分派、整合與 commit、執行總閘門、⑬ 優化決策、⑭ 交付發布與交接 |
+| 中央（思考核心） | GPT／Codex 主對話 | ① 企劃確認（唯一對使用者提問）、拆工作與分派、整合與 commit、執行總閘門、⑬ 優化決策、⑭ 交付發布與交接 |
 | 製作部門 | `.claude/agents/` 的 11 個代理：`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫ | 依 §3.2 的 skill 串接製作自己的模塊，自檢後以固定格式回報 |
 | 品質複核部 | `game-qa`（唯讀） | 獨立複核各部門的證據與實際畫面，回報阻擋項與優化建議 |
 | 遊戲總監 | `game-director`（唯讀，使用者 2026-12-10 設立） | 審核每個新設計是否符合 `VISUAL_DIRECTION.md` 的視覺方向；送使用者驗收前必經（鐵則第 20 條） |
@@ -192,7 +205,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
    4. **量產**：其餘關卡。依關卡分批，每批過閘門才接下一批。
    5. **自我 QA 與優化**：⑫ ⑬，接著交付。
    同時改動檔案的部門用 worktree 隔離，回報後由中央合併。中央盡量不親自做部門的工作。
-3. **收件**：部門回報 PASS 後，中央檢查修改是否只在該部門的負責路徑內，再整合進分支。
+3. **收件**：部門回報 PASS 後，中央先核對 §3.2 的技能決定與實際使用證據，確認修改限於部門負責路徑後才整合進分支。
 4. **四層把關**（新設計加上總監審核）：
    - 遊戲總監：新設計先經 `game-director` 審核視覺方向（鐵則第 20 條）。
    - 部門自檢：各部門依自己的自檢清單檢查，並執行 `node tools/gate/gate.mjs --game <NN_game> --module <編號>`。
@@ -236,7 +249,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 | ⑬ 品質複核 | 真人試玩、真機、實聽：經中央請使用者 | 任務回報 | QA 報告寫進交接 |
 
 **付費與儲值**
-- Tripo 點數由美術部門 GPT 管理；不足時由 GPT 在交付紀錄寫明，Claude 的部門轉交中央。
+- Tripo 點數由美術部門 GPT 管理；不足時由 GPT 在交付紀錄寫明，並直接交回中央。
 - 部門需要付費額度時（fal、ElevenLabs 等），向中央申請，寫明用途、數量、單價、估算總額，以及不付費的替代做法。
 - 中央彙整後請使用者同意；使用者同意前，任何部門都不得使用付費額度。
 - 同意後依核准金額執行，實際花費與剩餘額度寫進 `records/` 的生成紀錄；超出核准金額要重新申請。
@@ -258,7 +271,7 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 5. **中央審核**：中央重讀內容確認無誤。
    - 免費且不需金鑰的：中央可以核准，安裝到 `.claude/skills/<名稱>/`，名稱撞到時加上來源前綴。
    - 需要付費或金鑰的：依 §3.7 請使用者同意。
-6. **安裝後**：把新 skill 加進 §3.2 該模塊的串接，並在交接文件記錄來源、授權、用途和安裝日期。同一個 session 裡如果系統還沒載入，部門直接讀 `.claude/skills/<名稱>/SKILL.md` 使用。交付報告要列出這次新引進的 skill。
+6. **安裝後**：把新 skill 加進 §3.2 對應部門的表格，執行 `node tools/gate/department-skills.mjs --check` 檢查缺檔、漏配和部門入口，並在交接文件記錄來源、授權、用途和安裝日期。同一個 session 裡如果系統還沒載入，部門直接讀 `.claude/skills/<名稱>/SKILL.md` 使用。交付報告要列出這次新引進的 skill。
 
 既有引進紀錄：[2026-12-02 遊戲開發 skill（43 個）](handoffs/2026-12-02-game-dev-skills.md)；2026-12-09 另裝 8 個（`a845c4d`）。
 
@@ -280,9 +293,9 @@ Claude 以專業遊戲製作人（高級顧問 AI）身分主導。目標是兩�
 
 ## 5. D 交付與總驗收
 
-1. Claude 把全部成果集中成一份總預覽：每關、每個角色、每張美術各一張實機截圖，標明用途、語系、寬度和「待驗收」。在對話中逐張展示，不建候選網頁。
+1. 中央把全部成果集中成一份總預覽：每關、每個角色、每張美術各一張實機截圖，標明用途、語系、寬度和「待驗收」。在對話中逐張展示，不建候選網頁。
 2. 附上自我 QA 報告：門檻對照、優化前後數字、優化清單、視覺評分、未驗證項目（真機、真人、實聽），以及 C 類待決定的選擇題。
-3. 使用者開一張退回清單；Claude 一輪修完，再交一次對照圖（修改前｜修改後）。
+3. 使用者開一張退回清單；中央一輪修完，再交一次對照圖（修改前｜修改後）。
 4. 使用者認可後轉為正式預設，推上預設分支並確認 Pages 部署 success。
 5. 收尾：寫收尾總結，把新教訓補進 §0 鐵則、測試或腳本，不只寫「以後注意」。
 

@@ -19,6 +19,8 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 
 ## 1. 開工檢查（每次）
 
+每次進入部門（含中央直做、小修、返工、複核）先查 [製作流程 §3.2](../../../docs/GAME_DEV_PROCESS.md#department-skills)。中央規劃用 `node tools/gate/department-skills.mjs 01`，交付用 `node tools/gate/department-skills.mjs 14`，各部門換成自己的名稱。先讀適用技能、確認依賴和限制、記下採用決定，再開始工作。交件核對實際使用證據。
+
 1. 回報第一段寫明「已讀鐵則」和規劃文件路徑；沒有規劃就不設計。
 2. `git status`、目前分支、`git fetch origin <預設分支>`；預設分支即 Pages 發布來源（目前 `claude/fervent-ride-4h0vjm`，以 `gh api repos/littlebow11549/games --jq .default_branch` 確認）。
 3. 判斷本次工作在哪一階段；未過前一道閘門（確認期、灰模、切片）就不做下一階段。

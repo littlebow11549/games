@@ -1,0 +1,66 @@
+// Read-only. The production table is the single source of department assignments.
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
+const list = dir => readdirSync(resolve(root, dir));
+const external = new Set(['character-motion-rabbit', 'design:accessibility-review', 'design:design-critique', 'design:ux-copy']);
+const skillPath = id => '.claude/skills/' + id + '/SKILL.md';
+function routes() {
+  const table = read('docs/GAME_DEV_PROCESS.md').split('<a id="department-skills"></a>')[1]?.split('\n### 3.3')[0];
+  if (!table) throw Error('缺少製作流程 §3.2');
+  const rows = [];
+  for (const line of table.split('\n').filter(l => /^\| [①-⑭審] \|/.test(l))) {
+    const [, number, role, title, main, phaser] = line.split('|').map(s => s.trim());
+    const id = number === '審' ? 'director' : String(number.charCodeAt(0) - 0x245f).padStart(2,'0');
+    if (!/^(game-[a-z-]+|central-plan|central-release)$/.test(role) ||
+        rows.some(r => r.id === id || r.role === role)) throw Error('部門重複或格式錯誤 ' + role);
+    const names = [...(main + ' ' + phaser).matchAll(/`([a-z][a-z0-9:-]*)`/g)].map(m => m[1]);
+    const skills = [...new Set(names.filter(n => !external.has(n)))];
+    if (!skills.length) throw Error('未配置技能 ' + role);
+    rows.push({id, role, title, main, phaser, skills});
+  }
+  return rows;
+}
+
+function check(row) {
+  const central = row.role.startsWith('central-');
+  const entry = central ? skillPath('game-workflow') : '.claude/agents/' + row.role + '.md';
+  if (!read(entry).includes('department-skills.mjs ' + (central ? row.id : row.role) + '`'))
+    throw Error(entry + ' 缺少對應的開工前檢查');
+  for (const key of row.skills) {
+    const doc = read(skillPath(key));
+    const [, header, body] = doc.split(/^---[ \t]*$/m);
+    if (!body?.trim() || !/^name: +\S/m.test(header) || !/^description: +\S/m.test(header))
+      throw Error(skillPath(key) + ' 缺少技能名稱、用途或內文');
+  }
+}
+
+try {
+  const rows = routes();
+  const arg = process.argv[2];
+  if (arg === '--check') {
+    if (rows.length !== 15 || !rows.some(r => r.id === 'director' && r.role === 'game-director') ||
+        !rows.some(r => r.id === '01' && r.role === 'central-plan') ||
+        !rows.some(r => r.id === '14' && r.role === 'central-release')) throw Error('請核對 14 個模塊與總監');
+    rows.forEach(check);
+    const used = new Set(rows.flatMap(r => r.skills));
+    for (const file of list('.claude/agents').filter(f => /^game-.*\.md$/.test(f)))
+      if (!rows.some(r => r.role + '.md' === file)) throw Error('未分配部門 ' + file);
+    for (const dir of list('.claude/skills').filter(d => !d.startsWith('.')))
+      if (!used.has(dir)) throw Error('未分配技能 ' + dir);
+    console.log('14 個模塊與遊戲總監，' + used.size + ' 個技能。已檢查對應、入口及文件結構。');
+  } else {
+    const row = rows.find(r => r.role === arg || r.id === arg);
+    if (!row) throw Error('請指定 01–14、部門名（如 game-combat）、game-director 或 --check');
+    console.log(row.role, row.title, '\n主流程', row.main, '\nPhaser', row.phaser);
+    check(row);
+    console.log('候選文件（外部技能另查）\n' + row.skills.map(skillPath).join('\n'));
+    console.log('開工前逐份閱讀適用文件。記錄引擎、工具可用性、擬用步驟和略過原因。交件附實際證據。');
+  }
+} catch (err) {
+  console.error(err.message);
+  process.exitCode = 1;
+}
