@@ -1,6 +1,6 @@
 # 專案交接入口
 
-全 repo 共用[模塊式開發方式](../MODULAR_WORKFLOW.md)（2026-12-14 起適用 games、cms_system、dream-makers-studio、populove）。
+**2026-12-14｜部門技能前查**　先讀[共同工單與技能檢查](../MODULAR_WORKFLOW.md#skill-check)，再按第 7 節選用本案指引。中央統籌、文件維護與品質複核依序處理。此次只整理開工入口和分工文件，依現有規格核對差異、連結、技能對應及工單欄位，未變更程式、素材或發布設定，未做產品實機驗收。下一張工單從技能前查開始。基準 `claude/fervent-ride-4h0vjm@88272e927a`，本次文件提交見本檔 Git 紀錄。
 
 **GPT 接手先讀**：[模塊式製作、遊戲總監與製作方式](GPT_TAKEOVER.md)。
 

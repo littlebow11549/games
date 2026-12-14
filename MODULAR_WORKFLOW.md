@@ -1,8 +1,10 @@
 # 模塊式開發方式（全 repo 共用）
 
-使用者 2026-12-14 指示：使用者在 GitHub 上的所有 repo（`littlebow11549/games`、`mootech-asia/cms_system`、`littlebow11549/dream-makers-studio`、`littlebow11549/populove`）開發任何案件，都依這套分工方式進行。Claude、GPT、Codex 與人工接手一律適用。
+新對話先讀本 repo 的 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md)、本文件與第 7 節指定的交接。開工前確認最新分支、工作區差異與工單範圍。開發、設計、修正、文件、小修與返工都依此流程進行。
 
-本文件在四個 repo 內容相同，只有最後「本 repo 對照」一節不同。原始版本與最完整的範例是 games repo 的 [`docs/GAME_DEV_PROCESS.md`](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/GAME_DEV_PROCESS.md) 和 [`docs/GPT_TAKEOVER.md`](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/GPT_TAKEOVER.md)。各 repo 自己的 `CLAUDE.md`／`AGENTS.md` 有更嚴格或更具體的規則時，以該 repo 的規則為準；與使用者最新的明確指示衝突時，以使用者為準。
+第 1 至 6 節是共用規則，第 7 節是本案分工、技能與驗收依據。遵循使用者最新明確指示及本專案的權限、定案、部署和素材限制。只在負責範圍內工作，不沿用別案的授權、預算或發布分支。新 repo 第一次接案時，沿用共用規則，依實際專案編寫第 7 節，從兩份根目錄指引連入並建立交接。
+
+完整實例可參考遊戲專案的[製作流程](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/GAME_DEV_PROCESS.md)與[接手指南](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/docs/GPT_TAKEOVER.md)。其他專案依本地第 7 節選擇檢查方式。
 
 ## 1. 組織：中央＋模塊部門＋總監＋品質複核
 
@@ -12,13 +14,13 @@
 | **模塊部門** | 各自負責一個模塊，依工單製作、自檢，以固定格式回報 | 不改其他部門負責的檔案；要改先回中央改工單 |
 | **總監** | 唯讀。每個新設計送使用者之前，審「這看起來是不是這個案子」：是否符合該案的視覺方向文件 | 不改檔、不直接問使用者、不重畫 |
 | **品質複核** | 唯讀，獨立於製作部門重跑證據、重拍畫面，找阻擋項 | 不採信部門自稱的 PASS |
-| **GPT（美術）** | 依需求單產出 2D 美術與 3D 模型，交付到需求單指定的資料夾 | 不改程式；程式只在使用者明確指示時接手 |
+| **美術工單承接者** | 依需求單產出 2D 美術與 3D 模型，交付到需求單指定的資料夾 | 單純美術工單不改程式或共用規格 |
 | **使用者** | 定方向、定案、驗收 | — |
 
-部門的數量和名稱依案子而定（見最後一節）。
+中央依使用者對該案的委託分工，角色依工單決定。同一對話負責多個角色時，先結束製作，再換角色複核。
 
 **部門是工作角色，不一定是另開的代理**：
-- **派代理鐵則：分階段派，不一次派出全部，避免一次大量消耗 token。** 中央可以把部門分派給代理，但：
+- **派代理鐵則：分階段派，不一次派出全部，避免一次大量消耗 token。** 只有本 repo、使用者授權與執行環境都允許時，中央才可分派代理。
   1. 只派目前階段需要的部門；這一階段過了閘門，才派下一階段（新案子從美術定調開始）。
   2. 同時執行的代理不超過 3 個。
   3. 每個代理領一整張工單；不為小修另開代理，小於一張工單的修改由中央直接做。
@@ -39,6 +41,16 @@
 
 ## 3. 工單與回報
 
+<a id="skill-check"></a>
+### 每次進入部門，先查技能再開工
+
+1. 中央列出涉及的部門、修改範圍、依賴及驗收條件。每次進入部門、換手或返工都重新核對。中央直做、總監及品質複核也適用。
+2. 依第 7 節查本案技能、專案技能目錄與目前環境可用的工具。先看用途，讀完適用的 `SKILL.md` 和必要參考，再確認技術版本、授權、費用、工具與設備是否可用。只處理本案所需項目。
+3. **動手前**在工單記下選用技能與要採用的步驟。沒有對應技能、只能讀規格或工具不可用時，寫明原因與替代方式，依本案規格繼續可做部分。不得為補齊清單而安裝依賴、動用額度或改動其他專案。
+4. **交件時**列出技能實際用在哪裡、測試或畫面證據與未驗證項目。品質複核重驗結果。中央查缺漏並退回補驗，僅列出技能名稱不足以證明已使用。
+
+小修可合併成一行工單。格式為「模組及主責｜輸入與可改範圍｜已讀技能、可用性與選擇｜預期結果｜實際改動與複驗證據｜未驗證與下一步」。
+
 **工單**（每個模組一張，寫在回報、交接文件或 `docs/modules/<工作名>/`）：
 
 | 欄位 | 內容 |
@@ -46,7 +58,8 @@
 | 模組 | 名稱與範圍 |
 | 負責部門 | 主責＋協作 |
 | 輸入 | 依據的使用者原話、既有檔案、素材、鎖定事項 |
-| 產出 | 檔案、畫面 |
+| 技能前查 | 已讀技能、可用性、採用步驟或替代方式 |
+| 產出 | 檔案、畫面、實際使用證據 |
 | 驗收條件 | 尺寸、語系、互動點、效能數字、要跑的檢查指令 |
 | 狀態 | 待辦／製作中／待總監審／待驗收／通過／退回 |
 
@@ -92,15 +105,19 @@
 
 - **證據分級**：測試、截圖、console 只證明「能跑」。真機、真人、實聽沒做，就寫「未驗證」。沒驗證過的事不用「全部、都、完成」。
 - **預覽開關**：未經使用者認可的新設計不得成為正式預設。
-- **素材**：不覆蓋舊檔，重做用 `_v2`；原稿與交付檔分開；不使用商業作品素材；不照抄參考圖。
+- **素材**：依本案命名與版本規則保留定案，重做要可追溯。原稿與交付檔分開；不使用商業作品素材；不照抄參考圖。
 - **給 GPT 的需求**：寫成需求單，放在該 repo 的需求單資料夾並登錄清單，不只在聊天裡貼。
 - **付費**：付費與金鑰一律先經使用者同意；不在聊天中索取或貼出密碼、金鑰。
 - **交接隨時更新**：每次工作結束更新該 repo 的交接文件，寫清楚需求、改了什麼（附 commit）、驗證了什麼、未驗證、發布狀態、下一步。
 
 ## 7. 本 repo 對照：littlebow11549/games（遊戲）
 
+**開工前**　中央依[製作流程 §3.2](docs/GAME_DEV_PROCESS.md#department-skills)分派 14 個模塊。進入部門先執行 `node tools/gate/department-skills.mjs <部門名或兩位編號>`，包含總監 `game-director` 和複核 `game-qa`。無 Node 時讀同一張表。依引擎選用技能，再核實執行條件。GPT／Codex 已受委託統籌遊戲，包含程式與整合。
+
+[讀取本案最新交接](docs/HANDOFF.md)
+
 - **完整規則**：[docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)（21 條鐵則、14 個模塊與 skill 串接、§3.6 中央與部門）；GPT 先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)；操作指令見 `.claude/skills/game-workflow/`。
-- **部門**：`.claude/agents/` 的 11 個製作部門（`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫），加上品質複核 `game-qa`、總監 `game-director`。可以分派代理，同時最多 3 個，分階段派工（先美術）。
+- **部門**：`.claude/agents/` 的 11 個製作部門（`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫），加上品質複核 `game-qa`、總監 `game-director`。獲授權分派代理時，同時最多 3 個，分階段派工（先美術）。
 - **視覺方向文件**：各遊戲的 `NN_game/VISUAL_DIRECTION.md`。
 - **閘門**：`node tools/gate/gate.mjs --game <NN_game>`（每個模塊都要 PASS，NO-CHECK 不算過）、`node tools/gate/dungeon-check.mjs <NN_game>/levels`、各遊戲 `tools/tests` 與 `tools/qa`；畫面審核用 `tools/qa/screen-tour.cjs`。
 - **需求單**：`docs/art-requests/`。**交接**：`docs/handoffs/` 與 `docs/HANDOFF.md`。
