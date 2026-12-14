@@ -1,6 +1,6 @@
 import {renderRouteAtlas} from './travel-atlas.js?v=route-folio-1';
 import {paintRosterMarch} from './roster-march.js?v=preview-c25';
-import {mountMusic} from './music.js?v=music-c28';
+import {mountMusic} from './music.js?v=review-c31-piano-a';
 import {mountTraining, renderRoster} from './party-ui.js?v=preview-c25';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=review-c31';

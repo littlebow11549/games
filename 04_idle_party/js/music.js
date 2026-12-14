@@ -4,7 +4,7 @@ const tracks = {
   march: 'star-journey-march.mp3',
   battle: 'star-journey-battle.mp3',
   boss: 'star-journey-boss.mp3',
-  summon: 'star-journey-summon-piano.mp3',
+  summon: 'star-journey-summon-piano.mp3?v=piano-a',
 };
 const key = 'idle_party.music.v1';
 export function mountMusic() {
