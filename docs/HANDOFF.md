@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》I5 重播入口、金字動態與出擊按鈕](handoffs/2026-12-14-endless-war-entry-animation-i5.md)
+
 [《無盡之戰》I3 深底金字](handoffs/2026-12-14-endless-war-gold-wordmarks-i3.md)
 
 [《無盡之戰》I2 手機直握滿寬](handoffs/2026-12-14-endless-war-phone-width-i2.md)

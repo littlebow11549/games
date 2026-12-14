@@ -452,11 +452,10 @@ export class Hud {
       const name = document.createElement('b'); name.textContent = title;
       r.append(vs, label, name); box.append(r);
     }
-    const note = document.createElement('div');
-    note.className = 'br-orientation';
-    note.textContent = t('briefing.portrait');
-    box.appendChild(note);
     this.overlay(`${st.id} ${st.map.title}`, t('briefing.objective', { text: st.objective }), [[t('btn.sortie'), () => {}], [t('btn.back'), () => g.toMenu()]], box);
+    const [sortie, back] = $(this.el.overlay, '.ov-actions').children;
+    sortie.dataset.briefAction = 'sortie';
+    back.dataset.briefAction = 'back';
   }
 
   /** 結算：stats＝{ time, kills, shards, bless, cause }。過關有下一關且已解鎖才給「下一關」；死因沒有資料就不顯示。 */

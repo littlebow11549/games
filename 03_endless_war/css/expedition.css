@@ -129,3 +129,81 @@ html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {co
       url("./clash-plate.svg") center / 100% 100% no-repeat;
   }
 }
+
+
+/* Scope the matching plate to the actual stage-action button and briefing pair. */
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) {
+  position:relative;justify-content:center;text-align:center;
+  background:url("./start-arrow-gold.svg") right 11% center / clamp(19px,6.5vw,28px) auto no-repeat,
+    url("./start-plate.svg") center / 88% 100% no-repeat;
+  background-origin:border-box;background-clip:border-box;
+  color:#ffdb73;border:0;clip-path:none;border-image:none;box-shadow:none;text-shadow:none;
+  font-style:normal;line-height:1;
+}
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon)::after,
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > i {display:none;content:none;animation:none;}
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon)::before {
+  content:"START MISSION";content:"START MISSION" / "";
+  position:absolute;display:block;z-index:0;inset:8% auto auto max(24%,calc(50% - 91px));width:auto;height:auto;
+  transform:none;box-shadow:none;background:none;animation:none;text-shadow:none;pointer-events:none;
+  font:italic 800 clamp(7px,2.1vw,9px)/1 Arial,sans-serif;letter-spacing:.06em;color:#ffebb3;
+}
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > span {
+  position:absolute;left:calc(50% - 6px);top:55%;line-height:1;
+  transform:translate(-50%,-50%) skewX(-11deg);white-space:nowrap;
+  font-size:clamp(17px,6.3vw,28px);font-weight:850;letter-spacing:.045em;color:#ffdb73;
+}
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > span:lang(en) {text-transform:uppercase;}
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > span:lang(ja),
+html body #overlay .ov-actions > button[data-brief-action]:lang(ja) {font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;}
+@media (forced-colors:none) {
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > span:lang(zh) {
+    width:min(53%,181px);height:auto;aspect-ratio:4.46;top:56%;
+    background:url("./start-mission-zh.svg") center / 100% 100% no-repeat;
+    color:transparent;font-size:0;transform:translate(-50%,-50%);
+  }
+}
+html body #overlay .ov-actions > button[data-brief-action]:enabled {
+  position:relative;justify-content:center;text-align:center;
+  background:url("./start-plate.svg") center / 100% 100% no-repeat border-box;
+  color:#ffdb73;border:0;clip-path:none;box-shadow:none;text-shadow:none;
+  font-weight:900;font-style:italic;font-size:clamp(14px,5.4vw,23px);
+  padding-inline:clamp(21px,7vw,28px);letter-spacing:.035em;
+}
+html body #overlay .ov-actions > button[data-brief-action]:enabled::before {display:none;content:none;animation:none;}
+html body #overlay .ov-actions > button[data-brief-action]:enabled::after {
+  content:"";position:absolute;top:50%;right:10%;width:clamp(10px,4vw,17px);height:55%;
+  transform:translateY(-50%);background:url("./start-arrow-gold.svg") center / contain no-repeat;
+  pointer-events:none;
+}
+html body #overlay .ov-actions > button[data-brief-action="back"]:enabled::after {right:auto;left:10%;transform:translateY(-50%) scaleX(-1);}
+html body :is(#menu #menu-start[data-start-entry]:not(.soon),#overlay .ov-actions > button[data-brief-action]):enabled:active {filter:brightness(1.13);}
+html body :is(#menu #menu-start[data-start-entry]:not(.soon),#overlay .ov-actions > button[data-brief-action]):enabled:focus-visible {outline:2px solid #fff6d6;outline-offset:-4px;}
+
+@media (prefers-reduced-motion:no-preference) {
+  #title:not(.still) #title-start[data-caption]:enabled > span {animation:ew-title-word-pulse 3s ease-in-out infinite;}
+}
+@keyframes ew-title-word-pulse { 0%,100% {scale:1;} 50% {scale:1.045;} }
+.ew-title-launch {
+  position:fixed;z-index:92;pointer-events:none;isolation:isolate;
+  transform:translate(-50%,-50%);
+  animation:ew-title-word-out .46s cubic-bezier(.17,.55,.22,1) both;
+}
+.ew-title-launch::before {
+  content:"";position:absolute;z-index:-1;inset:-83% -21%;transform:scale(.82);
+  background:repeating-conic-gradient(from 9deg,#ffd38a55 0deg 1.4deg,transparent 2deg 24deg);
+  mask-image:radial-gradient(ellipse,transparent 19%,#000 35%,transparent 72%);
+  animation:ew-title-ray-out .46s ease-out both;
+}
+.ew-title-launch > span {
+  display:grid;width:100%;height:100%;place-items:center;line-height:1;white-space:nowrap;
+  transform:skewX(-11deg);
+}
+.ew-title-launch > span.vector {transform:none;}
+@keyframes ew-title-word-out {
+  0% {opacity:1;scale:1;}
+  37% {opacity:1;scale:1.23;}
+  100% {opacity:0;scale:1.57;}
+}
+@keyframes ew-title-ray-out {0% {opacity:0;transform:scale(.72);} 20% {opacity:.82;} 100% {opacity:0;transform:scale(1.31);}}
+@media (prefers-reduced-motion:reduce) {.ew-title-launch {display:none;animation:none;}}

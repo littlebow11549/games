@@ -244,7 +244,10 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue');
+    const start = $('#menu-start');
+    const mazeEntry = Boolean(levels[picked] || picked === '6-1');
+    start.toggleAttribute('data-start-entry', mazeEntry);
+    start.querySelector('span').textContent = t(mazeEntry ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue');
     paintParty();
   };
   const paintParty = () => {
@@ -343,14 +346,13 @@ async function boot() {
   };
   const replayButton = $('#title-replay');
   const openingId = 'opening-verse1';
-  replayButton.hidden = !save.data.seen.cutscenes.includes(openingId);
+  replayButton.hidden = false;
   let replayOpening = false;
   const finishOpening = event => {
     if (opening.hidden) return;
-    if (event.type === 'ended' && replayButton.hidden) {
+    if (event.type === 'ended' && !replayOpening && !save.data.seen.cutscenes.includes(openingId)) {
       save.data.seen.cutscenes.push(openingId);
       save.flush();
-      replayButton.hidden = false;
     }
     closeOpening();
     if (replayOpening) showTitle(replayButton);
@@ -376,8 +378,35 @@ async function boot() {
     playOpening();
     $('#op-skip').focus({ preventScroll: true });
   };
-  $('#title-start').addEventListener('click', () => {
+  const titleStart = $('#title-start');
+  const launchStartWord = () => {
+    if (game.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const label = titleStart.querySelector('span');
+    if (!label || !label.offsetWidth || !label.offsetHeight) return;
+    const rect = label.getBoundingClientRect(), style = getComputedStyle(label);
+    const burst = document.createElement('div');
+    burst.className = 'ew-title-launch';
+    burst.setAttribute('aria-hidden', 'true');
+    Object.assign(burst.style, { left: rect.left + rect.width / 2 + 'px',
+      top: rect.top + rect.height / 2 + 'px',
+      width: label.offsetWidth + 'px', height: label.offsetHeight + 'px' });
+    const word = document.createElement('span');
+    word.textContent = label.textContent;
+    word.classList.toggle('vector', style.backgroundImage !== 'none');
+    for (const key of ['fontFamily', 'fontWeight', 'fontSize', 'fontStyle', 'letterSpacing',
+      'textTransform', 'color', 'backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat']) {
+      word.style[key] = style[key];
+    }
+    burst.append(word);
+    document.body.append(burst);
+    burst.addEventListener('animationend', () => burst.remove(), { once: true });
+    setTimeout(() => burst.remove(), 560);
+  };
+  titleStart.addEventListener('click', () => {
+    if (title.hidden) return;
     void audio.playStart();
+    launchStartWord();
+    // Start media inside the same gesture. The visual exits above the first frame.
     startOpening(false);
   });
   replayButton.addEventListener('click', () => startOpening(true));
