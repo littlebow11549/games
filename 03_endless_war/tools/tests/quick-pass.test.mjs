@@ -26,7 +26,7 @@ class FakeNode extends EventTarget {
   append(...items) { this.children.push(...items); }
   setAttribute(k, v) { this.attributes.set(k, v); }
 }
-function fixture(enabled, onEnter, review) {
+function fixture(enabled, onEnter, review, onBoss) {
   setDict(readJson('i18n/zh-Hant.json'));
   const doc = Object.assign(new EventTarget(), {
     defaultView:new EventTarget(),
@@ -41,7 +41,7 @@ function fixture(enabled, onEnter, review) {
   const game = { phase: 'combat', review, pres: { cutActive: false },
     stage: { id:'1-1', clearForQuickPass() { this.done = true; } }, storyOn: false, storySeen: new Set(['old']),
     startStage(id, options) { launches.push([id, options]); this.stage.id = id; } };
-  mountQuickPass({ root, title, enabled, onEnter, game, levels, order, stageLabel: id => id });
+  mountQuickPass({ root, title, enabled, onEnter, onBoss, game, levels, order, stageLabel: id => id });
   return { doc, title, root, game, launches };
 }
 test('normal mode exposes no visible testing controls or writes', () => {
@@ -100,6 +100,59 @@ test('地圖及戰鬥評測只留關卡選單，劇情與巨獸戰使用所選�
   assert.deepEqual(runs, [['1-2', false], ['1-2', true]]);
 });
 
+test('評測地圖以最後選取為準，延後的 toggle 不能覆寫關卡或開放未製作的首領', () => {
+  const visits = [];
+  const { root, game, doc } = fixture(true, null, {}, id => visits.push(id));
+  game.phase = 'menu';
+  const details = root.children[0].children[0], body = details.children[1];
+  const select = body.children.find(n => n.tagName === 'select');
+  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.at(-1);
+  const pick = id => {
+    details.open = true;
+    select.value = id;
+    select.dispatchEvent(new Event('change'));
+    details.dispatchEvent(new Event('toggle'));
+    assert.equal(select.value, id);
+  };
+  const click = () => boss.dispatchEvent(new Event('click'));
+  pick('2-1');
+  assert.equal(boss.textContent, '跳到菁英');
+  click();
+  assert.equal(details.open, false);
+  pick('2-2'); // This fixture lists it for story playback only.
+  assert.equal(boss.hidden, true);
+  click();
+  pick('1-2');
+  assert.equal(boss.textContent, '跳到首領');
+  doc.loading.hidden = false;
+  click();
+  doc.loading.hidden = true;
+  game.storyOn = true;
+  click();
+  game.storyOn = false;
+  click();
+  assert.deepEqual(visits, ['2-1', '1-2']);
+});
+
+test('迷宮中評測直達採當關，首領已擊敗或進入喚醒時不再提供', () => {
+  const visits = [];
+  const { root, game } = fixture(true, null, {}, id => visits.push(id));
+  const details = root.children[0].children[0], body = details.children[1];
+  const select = body.children.find(n => n.tagName === 'select');
+  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.at(-1);
+  for (const flag of [null, 'bossDead', 'awakenFoe']) {
+    game.stage.bossDead = flag === 'bossDead';
+    game.stage.awakenFoe = flag === 'awakenFoe';
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    select.value = '2-1';
+    select.dispatchEvent(new Event('change'));
+    assert.equal(boss.hidden, !!flag);
+    boss.dispatchEvent(new Event('click'));
+  }
+  assert.deepEqual(visits, ['1-1']);
+});
+
 test('main wires quick mode to memory-only Save, without changing storage in normal mode', async () => {
   const main = await readFile(new URL('../../js/main.js', import.meta.url), 'utf8');
   assert.match(main, /const quickPass = q.get\('quickpass'\) === '1';/);
@@ -140,4 +193,21 @@ test('title hold requires five seconds and positive confirmation, movement cance
     modal.dispatchEvent(new Event('close'));
   }
   assert.match(url,/quickpass=1$/);
+});
+
+test('評測抬頭從遊戲目錄取圖，切換關卡後同步更新提示', () => {
+  const { root } = fixture(true, null, {}, () => {});
+  const details = root.children[0].children[0], panel = details.children[1];
+  const select = panel.children.find(x => x.tagName === 'select');
+  const hint = panel.children.find(x => x.className === 'ew-quick-info');
+  const style = new Map();
+  panel.style = { setProperty: (key, value) => style.set(key, value) };
+  details.open = true;
+  details.dispatchEvent(new Event('toggle'));
+  assert.ok(style.get('--stage-art').startsWith('url("https://example.test/03_endless_war/assets/runtime/bg/keyart_1-1.webp'));
+  assert.match(hint.textContent, /迷宮/);
+  select.value = '2-2';
+  select.dispatchEvent(new Event('change'));
+  assert.match(style.get('--stage-art'), /keyart_2-2\.webp/);
+  assert.match(hint.textContent, /劇情/);
 });

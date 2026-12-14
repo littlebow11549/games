@@ -18,7 +18,7 @@ import { startEmbers } from './ui/embers.js';
 import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
-import { playStory, operationScore, showLoading, loadStory, loadCityScript, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
+import { playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -42,8 +42,28 @@ const $ = (s) => document.querySelector(s);
 
 async function boot() {
   if (mountDesktopH5()) return;
+  // Suppress selection and artwork dragging inside this game document only.
+  // Keep native controls, keyboard events and all held pointer gestures intact.
+  const blockSelection = e => {
+    const node = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+    if (!node || node.isContentEditable || node.closest('input,textarea,select,option')) return;
+    if (e.type !== 'contextmenu' || e.pointerType === 'touch') e.preventDefault();
+  };
+  for (const event of ['selectstart', 'dragstart', 'contextmenu']) {
+    document.body.addEventListener(event, blockSelection, true);
+  }
   if (q.get('palette')!=='original') installSkillPalette(document);
   if (navigator.maxTouchPoints > 0) lockTouchZoom(document);
+  // The unversioned splash art can already have failed before this module runs.
+  // Keep valid layers visible and restore a failed layer when it loads again.
+  for (const image of document.querySelectorAll('#boot img, #loading img')) {
+    const sync = () => {
+      image.hidden = image.hasAttribute('src') && image.complete && image.naturalWidth === 0;
+    };
+    image.addEventListener('error', sync);
+    image.addEventListener('load', sync);
+    sync();
+  }
   const version = globalThis.EW.VERSION;
   for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;
   const fetchJson = browserFetchJson(version);
@@ -56,7 +76,13 @@ async function boot() {
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
   document.documentElement.lang = lang;
   const splash = $('#boot');
-  const progress = value => splash.style.setProperty('--progress', value + '%');
+  const percent = document.createElement('b');
+  percent.className = 'boot-pct';
+  splash.querySelector('.boot-status').append(percent);
+  const progress = value => {
+    splash.style.setProperty('--progress', value + '%');
+    percent.textContent = value + '%';
+  };
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
   const started = performance.now();
   const still = flags.reduce || save.settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,13 +91,24 @@ async function boot() {
   const logo = $('.boot-logo');
   logo.src = `assets/runtime/ui/ui_logo_title${suffix}.webp?v=${version}`;
   const poster = new Image();
-  poster.src = `assets/runtime/bg/title_trio_v5.webp?v=${version}`;
+  poster.alt = '';
+  poster.className = 'title-trio';
+  poster.draggable = false;
+  poster.addEventListener('error', () => {
+    poster.src = `assets/runtime/bg/title_trio_v6.webp?v=${version}`;
+  }, {once:true});
+  poster.src = `assets/runtime/bg/title_trio_v6.avif?v=${version}`;
   const art = Promise.allSettled([logo.decode(), poster.decode(), $('.boot-scene').decode()]);
   progress(20);
   const [{ combat, levels, audio: catalog }, fields] = await Promise.all([
     loadAll(fetchJson),
     lang === 'zh-Hant' ? null : fetchJson('i18n/fields.' + lang + '.json'),
     loadLang(fetchJson, lang).then(() => {
+      // A data request can fail before this locale has finished loading.
+      if (splash.classList.contains('load-error')) {
+        paintBootError(splash);
+        return;
+      }
       $('.boot-status span').textContent = t('boot.loading');
       progress(42);
       return loadStory(fetchJson, lang);
@@ -104,16 +141,24 @@ async function boot() {
   game.stageIds = order;
   globalThis.__game = flags.dev ? game : undefined;
 
-  // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有戰鬥進行中可橫式。
+  // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有巨靈決戰可橫式。
   const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
-  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, phase: (game.kaijuOn || (!show() && game.phase === 'combat' && (!game.paused || game.blessingOpen))) ? 'combat' : 'menu', helpOpen: false }));
-  input.canPlay = () => game.phase === 'combat' && !game.paused && !game.storyOn && !game.kaijuOn
+  game.portraitMaze = isHandheld;
+  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, kaijuOn: game.kaijuOn, maze: game.phase === 'combat' }));
+  input.canPlay = () => !gate.blocked && game.phase === 'combat' && !game.paused && !game.storyOn && !game.kaijuOn
     && !game.openingActive && !game.stage?.done && !show() && !$('.ew-quick-pass[open]');
   const syncGate = () => {
     const blocked = gate.sync();
     if (blocked && input.enabled) input.reset();
+    const frozen = blocked && game.phase === 'combat';
+    if (game.orientationBlocked !== frozen) {
+      game.orientationBlocked = frozen;
+      document.body.toggleAttribute('data-maze-wide', frozen);
+      if (frozen && game.stage) game.renderer.render(game.scene, game.camera);
+    }
     input.enabled = !blocked;
   };
+  syncGate();
   setInterval(syncGate, 250);
   addEventListener('resize', syncGate);
 
@@ -218,7 +263,7 @@ async function boot() {
   });
   const title = $('#title');
   $('#title .title-logo img').src = $('#menu .logo').src;
-  title.style.setProperty('--title-art', `url("${poster.src}")`);
+  title.querySelector('.title-poster').prepend(poster);
   const syncTitleFire = mountTitleFire(title, () => game.reduceMotion);
   const map = mountWorldMap($('#worldmap'), {
     version: V,
@@ -330,7 +375,7 @@ async function boot() {
   $('#menu-back').addEventListener('click', showMap);
   $('#wm-back').addEventListener('click', () => showTitle($('#title-start')));
   const openSettings = () => {
-    const actions = evaluating ? [[t('pause.helpBtn'), () => guide(game, openSettings)]] : [];
+    const actions = [[t('pause.helpBtn'), () => guide(game, openSettings)]];
     game.hud.overlay(t('menu.settings'), '', actions, buildSettings(game), { close: true });
   };
   $('#menu-gear').addEventListener('click', openSettings);
@@ -352,10 +397,8 @@ async function boot() {
     const acts = $('#overlay .ov-actions'), body = $('#ov-body');
     const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.addEventListener('click', fn); return b; };
     const home = () => {
-      const help = mk(t('pause.helpBtn'), '', () => {
-        if (evaluating) return guide(game, () => $('#btn-help').click());
-        const on = !body.textContent; body.textContent = on ? t('pause.help') : ''; help.setAttribute('aria-expanded', String(on)); });
-      if (!evaluating) help.setAttribute('aria-expanded', 'false');
+      const help = mk(t('pause.helpBtn'), '', () => guide(game, () => $('#btn-help').click()));
+      help.setAttribute('aria-haspopup', 'dialog');
       const menu = mk(t('btn.menu'), '', () => {
         body.textContent = t('pause.confirmMenu');
         acts.replaceChildren(mk(t('btn.cancel'), '', () => { body.textContent = ''; home(); }), mk(t('btn.menu'), 'danger', () => game.toMenu()));
@@ -410,7 +453,28 @@ async function boot() {
     if (inMap) { node.focus(); node.scrollIntoView({ block: 'center' }); }
     else { node.click(); $('#menu-start').focus({ preventScroll: true }); }
   });
-  const mountPass = () => mountQuickPass({ root, title: title.querySelector('.title-poster'), game, levels, order, enabled: evaluating, picked: () => picked,
+  // Review only. Keep the current party when warping inside a live maze.
+  async function reviewEncounter(id) {
+    if (!evaluating || entering || !unlocked(id) || game.storyOn || game.kaijuOn || !$('#loading').hidden) return;
+    if (game.phase === 'combat' && game.stage?.id === id) {
+      game.stage.jumpToBoss({ review: true });
+      return;
+    }
+    entering = true;
+    try {
+      await showLoading(root, async () => {
+        await loadMaze(id);
+        if (id === '6-1') await loadExtraChapter(fetchJson);
+        await prepareStageArt(id);
+        picked = id;
+        game.storySeen = null;
+        game.startStage(id, { briefing: false });
+        game.stage.jumpToBoss({ review: true });
+      }, { area: areaOf(id) });
+    } finally { entering = false; }
+  }
+
+  const mountPass = () => mountQuickPass({ onBoss: reviewEncounter, root, title: title.querySelector('.title-poster'), game, levels, order, enabled: evaluating, picked: () => picked,
     stageLabel: id => hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id]?.title.split('・').pop(),
     onEnter: enterReview });
   async function enterReview(href) {
@@ -431,7 +495,8 @@ async function boot() {
     for (const name of ['typography', 'duel']) {
       const sheet = document.createElement('link');
       sheet.rel = 'stylesheet'; sheet.href = `css/${name}.css?v=${V}`;
-      document.head.append(sheet);
+      const cinematic = document.head.querySelector('link[href*="/css/cinematic-ui.css"]');
+      document.head.insertBefore(sheet, cinematic);
     }
     mountPass();
     flags.director ||= await loadCityScript(fetchJson);
@@ -478,7 +543,10 @@ async function boot() {
   else if (quickPass && q.get('show') === 'awakening') void game.review.run('6-1', true, 'awakening');
   else if (quickPass && q.get('show') === 'restoration') void game.review.run('6-1', true, 'restoration');
   else if (quickPass && q.get('show') === 'ending') void game.review.run('6-1', true, true);
-  else if (quickPass) showMap();
+  else if (quickPass) {
+    showMap();
+    if (q.get('show') === 'panel') $('.ew-quick-pass').open = true;
+  }
   else $('#title-start').focus({ preventScroll: true });
   if (quickPass && q.get('show') === 'spirits' && game.phase === 'combat') {
     void game.review.showcase(true);
@@ -535,13 +603,25 @@ async function boot() {
   document.documentElement.dataset.ready = '1';
 }
 
+function paintBootError(splash) {
+  const panel = splash.querySelector('.boot-status');
+  const version = panel.querySelector('.load-version');
+  version.textContent = 'v' + globalThis.EW.VERSION;
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = hasKey('load.reload') ? t('load.reload') : '↻';
+  retry.onclick = () => location.reload();
+  const message = document.createElement('span');
+  message.textContent = hasKey('load.failed') ? t('load.failed') : '⚠';
+  panel.replaceChildren(message, version, retry);
+  retry.focus();
+}
+
 boot().catch(e => {
   console.error(e);
   const b = $('#boot');
   if (!b) return;
-  const retry = document.createElement('button');
-  retry.textContent = hasKey('load.reload') ? t('load.reload') : '↻';
-  retry.onclick = () => location.reload();
   b.classList.remove('leaving');
-  b.querySelector('.boot-status').replaceChildren(hasKey('load.failed') ? t('load.failed') : e.message, retry);
+  b.classList.add('load-error');
+  paintBootError(b);
 });

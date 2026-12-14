@@ -1,9 +1,6 @@
-// 直式為主：開場說明、操作說明、全滅與結算畫面在手持裝置橫拿時擋下；戰鬥中直式、橫式都能玩。
-// 做法參考勇氣超人 02_brave_guy/js/orientation-gate.js（不依賴系統的方向鎖定 API）。
-export const COMBAT_PHASES = new Set(['start', 'toCombat', 'combat', 'clear', 'toBoss', 'boss', 'awaken', 'awakening', 'ambush']);
-
-export function needsPortrait({ handheld, landscape, phase, helpOpen }) {
-  return Boolean(handheld && landscape && (helpOpen || !COMBAT_PHASES.has(phase)));
+// 手機迷宮（含首領戰）只用直式。巨靈決戰交由自己的橫式提示控制。
+export function needsPortrait({ handheld, landscape, kaijuOn }) {
+  return Boolean(handheld && landscape && !kaijuOn);
 }
 
 /** 手機與平板（含 iPadOS 回報成 Mac 的情況）；?handheld=1／0 可強制指定，方便桌機測試 */
@@ -30,11 +27,15 @@ export class OrientationGate {
   }
 
   sync() {
-    const b = needsPortrait(this.getState());
-    if (b !== this.blocked) {
-      this.blocked = b;
-      this.el.classList.toggle('on', b);
-      this.el.setAttribute('aria-hidden', String(!b));
+    const state = this.getState();
+    const b = needsPortrait(state);
+    // A blocked maze keeps its last frame. The full-page hint belongs to menus only.
+    const prompt = b && !state.maze;
+    this.blocked = b;
+    if (this.prompt !== prompt) {
+      this.prompt = prompt;
+      this.el.classList.toggle('on', prompt);
+      this.el.setAttribute('aria-hidden', String(!prompt));
     }
     return b;
   }

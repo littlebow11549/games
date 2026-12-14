@@ -13,8 +13,8 @@
   "icon_skill_weiyan_featherkick"
  ],
  "totals": {
-  "bytesSource": 170514116,
-  "bytesRuntime": 11853437
+  "bytesSource": 175946426,
+  "bytesRuntime": 12571910
  },
  "items": [
   {
@@ -1076,11 +1076,11 @@
    "runtime": "assets/runtime/ui/ui_logo_title.webp",
    "source": "assets/source/pic/branding/endless_war_logo06_primary.png",
    "px": [
-    640,
-    487
+    960,
+    731
    ],
    "bytesSource": 1843566,
-   "bytesRuntime": 100160,
+   "bytesRuntime": 219380,
    "status": "現役"
   },
   {
@@ -1089,11 +1089,11 @@
    "runtime": "assets/runtime/ui/ui_logo_title_en.webp",
    "source": "assets/source/pic/branding/endless_war_logo06_en.png",
    "px": [
-    640,
-    497
+    960,
+    746
    ],
    "bytesSource": 1860646,
-   "bytesRuntime": 100854,
+   "bytesRuntime": 218300,
    "status": "現役"
   },
   {
@@ -1102,11 +1102,11 @@
    "runtime": "assets/runtime/ui/ui_logo_title_ja.webp",
    "source": "assets/source/pic/branding/endless_war_logo06_ja.png",
    "px": [
-    640,
-    470
+    960,
+    705
    ],
    "bytesSource": 1896042,
-   "bytesRuntime": 96892,
+   "bytesRuntime": 210534,
    "status": "現役"
   },
   {
@@ -1123,16 +1123,42 @@
    "status": "現役"
   },
   {
-   "id": "title_trio_v5",
+   "id": "title_sky",
    "kind": "bg",
-   "runtime": "assets/runtime/bg/title_trio_v5.webp",
-   "source": "assets/source/pic/style/endless_war_style01_main-menu_v5.png",
+   "runtime": "assets/runtime/bg/title_sky.webp",
+   "source": "assets/source/pic/style/endless_war_style01_title_sky.png",
    "px": [
-    780,
-    1690
+    1254,
+    1254
    ],
-   "bytesSource": 2895188,
-   "bytesRuntime": 249872,
+   "bytesSource": 1412106,
+   "bytesRuntime": 57104,
+   "status": "現役"
+  },
+  {
+   "id": "title_trio_v6",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/title_trio_v6.avif",
+   "source": "assets/source/pic/style/endless_war_style01_main-menu_v6.png",
+   "px": [
+    1122,
+    1402
+   ],
+   "bytesSource": 3457696,
+   "bytesRuntime": 276867,
+   "status": "現役"
+  },
+  {
+   "id": "title_trio_compat",
+   "kind": "bg",
+   "runtime": "assets/runtime/bg/title_trio_v6.webp",
+   "source": "assets/source/pic/style/endless_war_style01_main-menu_v6.png",
+   "px": [
+    930,
+    1162
+   ],
+   "bytesSource": 3457696,
+   "bytesRuntime": 284066,
    "status": "現役"
   },
   {

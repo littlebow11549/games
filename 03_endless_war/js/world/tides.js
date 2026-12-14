@@ -74,7 +74,10 @@ export class Tides {
     if (c && this.blocked(s.activeRoom)) {
       if (this.drainLeft>0) return t('sea.guard',{n:Math.ceil(this.drainLeft)});
       const text=this.prompt ? t('sea.hold') : bearing(h,c);
-      return t('sea.'+c.action+'.obj',{n:this.steps[id]??0,text});
+      // All five exits are sealed while the hall is active. Remind the player
+      // to return to the central bell only until its three charges are complete.
+      const atExit=id==='tidehall' && s.sealed===id && distance(h,c)>=9;
+      return t(atExit?'sea.bell.back':'sea.'+c.action+'.obj',{n:this.steps[id]??0,text});
     }
     if (id==='lighthouse') return t('sea.protect',{n:this.escortHp});
     if (id==='boss') return t(s.awakenFoe ? 'sea.awaken' : this.purified>=3 ? 'sea.finish':'sea.purify',{n:this.purified});

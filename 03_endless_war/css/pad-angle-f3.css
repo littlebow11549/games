@@ -1,0 +1,3 @@
+/* Labels and cooldowns must not intercept the untransformed control hit areas. */
+#hud #pad .btn > :is(b,.cd,kbd), #hud #pad .cd > .remaining-time {pointer-events:none;}
+#hud #pad .interact {clip-path:circle(50%);}

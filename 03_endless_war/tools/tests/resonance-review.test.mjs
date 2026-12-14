@@ -395,7 +395,7 @@ test('鏡淵覺醒由睜眼接畢方顯形，只在顯形一刻使用最強震�
   for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/review/chapters/'+img+'.webp',import.meta.url)));
 });
 
-test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後才由決戰切至戰神頌', async () => {
+test('諸神降臨到破鏡延續天光，單獨預覽時才起播，決戰切至戰神頌', async () => {
   const { showAwakening } = await import('../../js/ui/mirror.js');
   const { MIRROR_TRACKS: tracks } = await import('../../js/core/audio.js');
   const played = [];
@@ -403,15 +403,20 @@ test('逆神和諸神降臨分曲，睜眼才切到神炎破曉，破鏡後才�
   assert.equal(tracks.inverse, 'bgm_b6-dijiang');
   assert.equal(tracks.rescue, 'bgm_sky');
   const scenes = readJson('data/story/review.zh-Hant.json').cgs;
-  await showAwakening(game, (ids, show) => {
-    assert.deepEqual(ids,['cg23']);
-    for (const {img} of scenes.find(c=>c.cg===23).lines) {
-      show(img);
-      if (img==='mirror_ascend') assert.deepEqual(played,[tracks.rescue]);
-      if (img==='mirror_ignition') assert.equal(game.menuTrack,tracks.transformed);
-    }
-  },true);
-  assert.deepEqual(played,[tracks.rescue,tracks.transformed]);
+  for (const preview of [false, true]) {
+    played.length = 0;
+    game.menuTrack = preview ? 'bgm_map' : tracks.rescue;
+    await showAwakening(game, (ids, show) => {
+      assert.deepEqual(ids, preview ? ['cg23'] : ['cg22','cg23']);
+      for (const id of ids) {
+        for (const {img} of scenes.find(c=>'cg'+c.cg===id).lines) {
+          show?.(img);
+          assert.equal(game.menuTrack, tracks.rescue);
+        }
+      }
+    }, preview);
+    assert.deepEqual(played, preview ? [tracks.rescue] : []);
+  }
   const music = readJson('data/audio-catalog.json').music;
   const film = music.find(x=>x.id===tracks.transformed);
   const battle = music.find(x=>x.id===tracks.finale);

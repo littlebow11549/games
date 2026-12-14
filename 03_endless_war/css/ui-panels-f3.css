@@ -1,0 +1,195 @@
+/* Shared dialogs match the settings and pause header without changing their layout. */
+#overlay:not(:has(.settings)), #review-confirm {
+  --display:system-ui,-apple-system,"Noto Sans TC","Noto Sans JP",sans-serif;
+  --ice:#85f5e3; --fire:#ffb64a; --panel:#121626; --pad:clamp(12px,4vw,16px);
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:rgba(6,8,19,.73); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+}
+#overlay:not(:has(.settings)) .ov-card, #review-confirm form {
+  display:flex; flex-direction:column; width:min(418px,100%); max-height:100%; min-height:0; min-width:0;
+  padding:0; border:none; box-shadow:0 22px 60px #000a; text-align:left;
+  color:#f7f8ff; font-family:system-ui,sans-serif;
+  background:linear-gradient(115deg,#22243a00 62%,#33384b33 62%,#27294411 85%),
+             linear-gradient(145deg,#22283b,var(--panel) 60%,#171826);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
+}
+#overlay:not(:has(.settings)) .ov-card::before { display:none; }
+#overlay:not(:has(.settings)) #ov-title, #review-confirm h2 {
+  display:flex; align-items:center; isolation:isolate; position:relative;
+  margin:0; padding:6px 28% 12px var(--pad); flex:none; text-wrap:balance; overflow-wrap:anywhere; max-width:none; width:100%;
+  min-height:clamp(82px,13dvh,122px); border:0;
+  background:
+    url(../assets/review/items/loot.webp) 96% 46% / min(34%,150px) auto no-repeat,
+    linear-gradient(105deg,#080e20 4%,#091327e0 40%,transparent 69%),
+    radial-gradient(ellipse at 74% 55%,#fff2a4 2%,#ffb03ec7 15%,transparent 42%),
+    linear-gradient(151deg,transparent 41%,#ffac3844 45%,#ffe797 45.5%,transparent 46% 68%,#f5c264 69%,transparent 70%),
+    repeating-linear-gradient(151deg,transparent 0 8px,#ffd77525 9px,transparent 10px 22px,#76cdff33 29px,transparent 36px),
+    linear-gradient(136deg,#0a1630 30%,#274875 52%,#100d22 82%);
+  color:white; font:italic 1000 clamp(21px,6.5vw,29px)/1.1 system-ui,sans-serif;
+  letter-spacing:.03em; text-shadow:0 3px #111629,2px 1px #111629;
+  clip-path:polygon(0 0,100% 0,100% 90%,0 100%);
+}
+#overlay[data-kind=guide] #ov-title {
+  padding-right:39%; background-position:right 34px center,0 0,0 0,0 0,0 0,0 0;
+}
+#overlay:not(:has(.settings)) #ov-title:lang(en), #review-confirm h2:lang(en) { font-size:clamp(20px,6vw,27px); letter-spacing:-.045em; }
+#overlay:not(:has(.settings)) #ov-title::before, #review-confirm h2::before {
+  content:''; position:absolute; z-index:-1; left:0; right:48%; top:calc(50% + .31em); height:.24em;
+  background:linear-gradient(90deg,#ff5629,#ffd45a 62%,transparent); transform:skewY(-3deg);
+}
+#overlay:not(:has(.settings)) #ov-title::after, #review-confirm h2::after {
+  content:''; position:absolute; left:0; bottom:0; width:100%; height:10%;
+  background:linear-gradient(95deg,var(--fire),#ff5a28 40%,transparent 89%); clip-path:polygon(0 70%,100% 0,100% 100%,0 100%);
+}
+#overlay:not(:has(.settings)) .ov-close {
+  top:0; right:0; width:48px; height:46px; background:#090c19dd;
+  clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); color:white;
+}
+#overlay:not(:has(.settings)) .ov-close::before,#overlay:not(:has(.settings)) .ov-close::after {
+  position:absolute; content:''; top:22px; left:15px; width:21px; height:2px;
+  transform:rotate(45deg); background:currentColor;
+}
+#overlay:not(:has(.settings)) .ov-close::after { transform:rotate(-45deg); }
+#overlay:not(:has(.settings)) #ov-extra { margin:0; align-items:stretch; padding:12px var(--pad) 14px; overflow-y:auto; min-height:0; touch-action:pan-y; }
+#overlay:not(:has(.settings)) #ov-body { margin:0; padding:14px var(--pad); color:var(--ice); font-weight:700; overflow:auto; flex:0 1 auto; }
+#overlay:not(:has(.settings)) #ov-extra:empty { display:none; }
+#overlay:not(:has(.settings)) #ov-body:not(:empty) + #ov-extra { padding-top:0; }
+#overlay:not(:has(.settings)) .ov-actions { flex:none; padding:0 var(--pad) 18px; margin:0; gap:8px; }
+#overlay:not(:has(.settings)) .ov-actions button, #overlay .card.choice, #review-confirm button {
+  border:none; padding:7px 10px; min-height:46px; letter-spacing:0;
+  font:900 clamp(14px,4vw,17px)/1.2 system-ui,sans-serif;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+#overlay:not(:has(.settings)) .ov-actions button + button:enabled, #overlay .card.choice, #review-confirm button[value=cancel] { background:#393d55; color:white; }
+#overlay .card.choice[data-confirm=yes], #review-confirm button[value=enter] { color:#1a1207; background:linear-gradient(90deg,#f4d486,#e8a84a); }
+#overlay:not(:has(.settings)) .ov-actions button.danger:enabled { color:white; background:#ae3237; }
+#overlay:not(:has(.settings)) button:focus-visible { outline:2px solid white; outline-offset:-3px; }
+#review-confirm { width:min(418px,92vw); padding:0; border:none; background:transparent; clip-path:none; }
+#review-confirm p { margin:0; padding:18px var(--pad); color:#e0eaff; font-weight:600; }
+#review-confirm form div { padding:0 var(--pad) 18px; gap:8px; }
+
+/* The cool team plate meets the warm opponent plate at a rising diagonal. */
+#overlay:has(.brief-ex):not(:has(.br-boss img)) #ov-title:not(:lang(en)) {font-size:clamp(16px,5.15vw,22px);letter-spacing:0;}
+#overlay:has(.brief-ex) #ov-extra {padding-inline:0;}
+#overlay:has(.brief-ex) #ov-body {text-align:left;font-size:clamp(14px,4vw,17px);line-height:1.35;padding-block:11px;}
+#overlay .brief-ex {gap:0;isolation:isolate;overflow:clip;flex:none;}
+#overlay .br-party {
+  position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;isolation:isolate;
+  padding:0 8px 18px;background:linear-gradient(125deg,#0d2552,#1168ad 52%,#172845 95%);
+}
+#overlay .br-party::before,#overlay .br-boss::after {
+  position:absolute;inset:0;content:"";pointer-events:none;
+  background:radial-gradient(circle,#ccfaff75 1px,transparent 1.4px) 0 0/5px 5px;
+  mask-image:linear-gradient(135deg,#000,transparent 55%,#000);
+}
+#overlay .br-hero {
+  position:relative;isolation:isolate;display:block;border:none;padding:0;
+  height:clamp(126px,21dvh,188px);background:none;border-radius:0;
+}
+#overlay .br-hero::before {
+  position:absolute;inset:0 -4% 0 -8%;content:"";z-index:-1;
+  clip-path:polygon(18% 0,100% 0,79% 100%,0 100%);
+  background:linear-gradient(112deg,#183c6980,#77e9ff88 55%,#0d4d90ba 56%);
+}
+#overlay .br-hero img {
+  position:absolute;inset:0 -10%;width:120%;height:100%;object-fit:cover;object-position:50% 0;
+  border:0;border-radius:0;background:none;filter:drop-shadow(2px 0 1px #082153);
+}
+#overlay .br-hero b {
+  position:absolute;bottom:4px;left:0;width:100%;padding:4px 1px 5px;
+  text-align:center;transform:skewY(-4deg);color:white;white-space:nowrap;
+  font:italic 950 clamp(14px,4vw,17px)/1.1 system-ui,sans-serif;background:#090f25f2;
+  border-bottom:3px solid var(--c);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);
+}
+#overlay .br-hero b:lang(en) {font-size:clamp(12px,3.45vw,15px);}
+#overlay .br-boss {
+  position:relative;isolation:isolate;align-items:end;justify-content:end;
+  margin-top:-16px;height:clamp(118px,20dvh,195px);padding:0 12px 10px;
+  border:0;border-radius:0;background:none;gap:5px;
+}
+#overlay .br-boss::before {
+  content:"";position:absolute;inset:0;z-index:-3;
+  background:linear-gradient(145deg,#ffed9c,#ff531d 34%,#60172a 76%);
+  clip-path:polygon(0 17px,100% 0,100% 100%,0 100%);
+}
+#overlay .br-boss:not(:has(img))::before {
+  background:
+    radial-gradient(circle at 68% 46%,#ffcd79 0 4%,#ff6319 5%,transparent 18%,#ff901f94 19%,#2e1428a8 21% 28%,#ff842c 29%,#191325db 30% 43%,transparent),
+    repeating-conic-gradient(from 10deg at 68% 46%,#5c283e 0 7deg,#3a1b2e 8deg 13deg),
+    #47172b;
+}
+#overlay .br-boss img {
+  position:absolute;inset:3px 0 0;width:100%;height:calc(100% - 3px);object-fit:cover;
+  clip-path:polygon(0 17px,100% 0,100% 100%,0 100%);z-index:-2;
+}
+#overlay .br-boss::after {
+  inset:3px 0 0;clip-path:polygon(0 17px,100% 0,100% 100%,0 100%);
+  background:linear-gradient(0deg,#160b18ed,transparent 38%),linear-gradient(105deg,#ff6514bd,transparent 40% 77%,#e654198c),
+      radial-gradient(circle,#ffdc9270 1px,transparent 1.5px) 0 0/5px 5px;
+  mask-image:linear-gradient(70deg,#000,transparent 47%,#000);z-index:-1;
+}
+#overlay .br-vs {
+  position:absolute;top:5%;left:3%;font:italic 1000 clamp(38px,11vw,54px)/1 system-ui,sans-serif;
+  transform:rotate(-9deg) skewX(-7deg);letter-spacing:-.1em;color:#ffe896;
+  text-shadow:0 3px #fe5712,-3px 6px #140d23,2px 4px #140d23;
+}
+#overlay .br-boss :is(span,b) {transform:skewY(-4deg);background:#150f20f2;font-weight:950;font-style:italic;}
+#overlay .br-boss span {padding:3px 8px;color:#241325;background:#ffb94f;letter-spacing:0;}
+#overlay .br-boss b:lang(en) {font-size:clamp(14px,4.2vw,18px);}
+#overlay .br-boss b {font-size:clamp(16px,4.8vw,22px);padding:3px 11px;border-bottom:3px solid #ff7126;}
+#overlay .brief-ex .br-orientation {padding:12px 6px 0;}
+#overlay .brief-ex:not(:has(.br-boss)) .br-party {padding-bottom:8px;}
+@media(max-height:610px) {
+  #overlay:has(.brief-ex) #ov-body {padding-block:8px;}
+  #overlay .brief-ex .br-hero {height:116px;}
+  #overlay .brief-ex .br-boss {height:134px;}
+  #overlay .brief-ex .br-orientation {padding-top:7px;}
+}
+
+/* Results and instructions retain the original data order. */
+#overlay .end-stats {
+  padding:10px 14px; gap:0; border-radius:0; background:#0d1121aa;
+  border:0; border-left:3px solid var(--ice); font-weight:750; font-variant-numeric:tabular-nums;
+}
+#overlay[data-kind=lose] .end-stats { border-color:#fc876d; }
+#overlay .end-stats :is(dt,dd) { padding:7px 0; border-bottom:1px solid #cee4ff24; }
+#overlay .end-stats :is(dt,dd):last-of-type { border:0; }
+#overlay .end-stats dd { font:900 17px/1.25 system-ui,sans-serif; color:#ffda84; }
+#overlay .end-ex .rule { color:#d3ddf0; opacity:1; line-height:1.55; }
+#overlay .ew-guide nav { gap:5px; border:0; grid-template-columns:1fr 1.25fr 1fr; }
+#overlay .ew-guide nav button {
+  min-height:44px; color:#e2ebff; background:#373d57; font:800 clamp(13px,3.6vw,16px)/1.15 system-ui,sans-serif;
+  clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%); padding:6px; overflow-wrap:anywhere;
+}
+#overlay .ew-guide nav button[aria-selected=true] {
+  background:linear-gradient(90deg,#ffc04f,#ffe19c); color:#191729; box-shadow:inset 0 -3px #ef913a;
+}
+#overlay .ew-guide article { color:#eff4ff; border-color:#8799c54f; }
+#overlay .ew-guide article img { border-radius:0; clip-path:polygon(0 0,100% 0,100% 85%,85% 100%,0 100%); }
+#overlay .ew-guide article kbd { color:var(--ice); line-height:1.5; overflow-wrap:anywhere; }
+
+/* Blessings keep the illustrated cards, tinted by their actual rarity. */
+#overlay .card.bless {
+  --tier:var(--ice); grid-template-columns:clamp(54px,17vw,78px) minmax(0,1fr); gap:10px;
+  background:linear-gradient(120deg,#343e5a,#232941 64%,#202138); border:0; border-left:3px solid var(--tier);
+  border-radius:0; padding:9px; color:#f4f7ff; box-shadow:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+  touch-action:pan-y;
+}
+#overlay .card.r-rare { --tier:#a9cbff; }
+#overlay .card.r-legendary { --tier:#ffcf70; }
+#overlay .bc-art { width:100%; clip-path:polygon(0 0,100% 0,100% 90%,85% 100%,0 100%); }
+#overlay .bc-art .bc-ill { inset:0; width:100%; height:100%; }
+#overlay .bc-art::after { background:none; box-shadow:inset 0 0 0 1px var(--tier); }
+#overlay .bc-head small { color:var(--tier); font-weight:750; opacity:1; }
+#overlay .bc-txt b { font-weight:900; }
+#overlay .bc-txt em { color:#b2deff; opacity:1; }
+#overlay .bc-txt em.warn { color:#ffcb7c; }
+#overlay .card:active, #review-confirm button:active { filter:brightness(1.15); }
+@media (max-height:560px) {
+  #overlay:not(:has(.settings)) #ov-title, #review-confirm h2 { min-height:64px; font-size:20px; }
+  #overlay:not(:has(.settings)) #ov-extra { padding-block:8px; }
+  #overlay:not(:has(.settings)) #ov-body { padding-block:8px; }
+  #overlay:not(:has(.settings)) .ov-actions { padding-bottom:10px; }
+  #overlay .card.bless { grid-template-columns:48px minmax(0,1fr); gap:6px; }
+}

@@ -77,3 +77,17 @@ test('預警貼圖幾何：圓／環／扇／長條的遮罩範圍等於碰撞�
   const f = bounds(teleGeometry({ shape: 'cone', r: 4, arc: 180 })); assert.ok(f.max.z <= 4 * 665 / 646 + 1e-6 && f.min.z < 0.5 && f.max.x > 3.9);
   const r = bounds(teleGeometry({ shape: 'ring', rIn: 2, rOut: 5 })); assert.ok(r.max.x >= 5 && r.max.x < 5.6);
 });
+
+test('title uses independent sky and full-width AVIF plus WebP fallback', () => {
+  const item = id => cat.items.find(row => row.id === id);
+  const css = fs.readFileSync(path.join(ROOT, 'css/game.css'), 'utf8');
+  const poster = css.slice(css.indexOf('.title-poster {'), css.indexOf('.title-logo img'));
+  assert.ok(poster.includes(item('title_sky').runtime));
+  assert.doesNotMatch(poster, /bg_loading|title_trio_v5/);
+  const main = fs.readFileSync(path.join(ROOT, 'js/main.js'), 'utf8');
+  for (const id of ['title_trio_v6','title_trio_compat']) {
+    assert.ok(main.includes(item(id).runtime));
+    assert.ok(item(id).px[0] >= 900);
+  }
+  for (const suffix of ['', '_en', '_ja']) assert.ok(item('ui_logo_title' + suffix).px[0] >= 900);
+});

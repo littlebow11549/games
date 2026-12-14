@@ -1,3 +1,4 @@
+import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
 import { serviceTier, dressFoundations, shoreRelief } from './city-props.js';
@@ -400,44 +401,77 @@ function fragments(map,lamps) {
   return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true}));
 }
 
-// Re-skin the existing shutter mesh; lock IDs, bounds and unlock event stay with Stage.
-export function shutter(mesh,vertical) {
-  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
-  const ctx=canvas.getContext('2d');
-  const line=(color,width,...points)=>{
-    ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;
-    for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1]);
-    ctx.stroke();
-  };
-  ctx.fillStyle='#112639';ctx.fillRect(0,0,512,512);
-  for(let x=0;x<512;x+=64) {
-    line('#365467',58,x+30,0,x+30,512);
-    line('#a4a48c',4,x+4,0,x+4,512);
-    line('#142731',6,x+52,0,x+52,512);
+// The gameplay lock and its original collision volume belong to Stage.
+// Gate leaves and jambs share geometry and the district's existing finishes.
+export function installShutters(stage,root,keep) {
+  const hall=stage.map.byId.tidehall, temple=stage.id==='2-2';
+  const hull=temple?'stone':stage.id==='2-1'?'timber':'iron';
+  const lens=stage.id==='1-2'?0xff9050:temple?0x75ffe7:0x96eaff;
+  const metal=keep(new THREE.MeshStandardMaterial());
+  const enamel=keep(new THREE.MeshBasicMaterial({color:lens}));
+  const core=keep(new THREE.MeshBasicMaterial({color:0xffde78}));
+  const parts={};
+  // Build one indexed batch per moving part and finish, then instance by doorway.
+  const add=(role,geo,x,y,z)=>{(parts[role]??=[]).push(geo.translate(x,y,z));};
+  const beam=(role,x,y,z,w,h,d)=>add(role,new THREE.BoxGeometry(w,h,d),x,y,z);
+  const disk=(role,x,y,z,r,h,n=12)=>add(role,new THREE.CylinderGeometry(r,r*1.04,h,n),x,y,z);
+  function batch(node,key,role,material=metal) {
+    const pieces=parts[key], geo=keep(mergeGeometries(pieces));
+    for(const p of pieces)p.dispose();
+    const m=new THREE.Mesh(geo,material);
+    m.userData.finish=role;
+    node.add(m);
   }
-  for (let i=0;i<4;i++) {
-    line('#111b22',47,0,26,512,26);
-    line('#a1753e',20,0,26,512,26);
-    line('#f9cf84',5,0,19,512,19);
-    line('#f4b541',9,58,159,58,62,159,62);
-    for(let x=90;x<416;x+=44)line('#efb354',16,x,39,x+16,12);
-    line('#0b1c24',35,0,256,100,256,177,181);
-    line('#f4bb52',10,0,256,100,256,177,181);
-    ctx.translate(512,0);ctx.rotate(Math.PI/2);
+  // Bronze collars, caps and a narrow luminous groove remain after opening.
+  const jambs=new THREE.Group(), leaf=new THREE.Group();
+  for(const sign of [-1,1]) {
+    const x=sign*1.59;
+    disk('post',x,.85,0,.27,1.85,8);
+    for(const y of [.17,1.22,1.64])disk('bands',x,y,0,.34,.14,8);
+    disk('inlay',x,1.79,0,.17,.07,8);
+    for(const side of [-1,1])beam('inlay',x,.73,.265*side,.067,.78,.05);
+    for(const y of [.19,.98,1.28])beam('trim',0,y,sign*.20,2.98,.095,.095);
+    for(let j=0;j<3;j++) {
+      const u=sign*(.245+j*.46);
+      beam('slats',u,.62,0,.408,1.18,.33);
+      beam('trim',u,1.23,0,.40,.11,.37);
+    }
+    // Raised braces and the luminous seams run in world units, not stretched UVs.
+    for(const side of [-1,1])add('trim',new THREE.BoxGeometry(1.18,.09,.09).rotateZ(sign*.45),sign*.74,.57,side*.22);
+    beam('line',sign*.94,1.30,0,.77,.038,.06);
   }
-  for(const [r,c] of [[139,'#0b131e'],[126,'#ffcf79'],[114,'#865731'],[103,'#152332']]) {
-    ctx.fillStyle=c;ctx.beginPath();ctx.arc(256,256,r,0,2*Math.PI);ctx.fill();
+  disk('trim',0,1.23,0,.56,.23);
+  disk('slats',0,1.365,0,.48,.08);
+  add('line',new THREE.TorusGeometry(.371,.032,5,24).rotateX(Math.PI/2),0,1.417,0);
+  for(let i=0;i<4;i++) {
+    const a=i*Math.PI/2;
+    add('line',new THREE.BoxGeometry(.116,.056,.115).rotateY(Math.PI/4),.252*Math.sin(a),1.42,.252*Math.cos(a));
   }
-  ctx.strokeStyle='#ffdf8a';ctx.lineWidth=16;ctx.beginPath();ctx.arc(256,240,35,Math.PI,2*Math.PI);ctx.stroke();
-  ctx.fillStyle='#ffce65';ctx.fillRect(204,234,104,81);ctx.fillStyle='#382d1e';ctx.fillRect(248,251,16,42);
-  const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
-  // Use only the ribbed part on the narrow sides. A single keyhole faces up.
-  const {normal,uv}=mesh.geometry.attributes;
-  for(let i=0;i<uv.count;i++) if(normal.getY(i)<.9) uv.setY(i,uv.getY(i)*.18);
-  mesh.scale.set(vertical ? .98 : .54,.72,vertical ? .54 : .98);
-  mesh.position.y=.65;
-  mesh.material.dispose();mesh.material=new THREE.MeshBasicMaterial({map:tex});
-  return tex;
+  add('line',new THREE.CylinderGeometry(.036,.198,.21,4),0,1.525,0);
+  batch(jambs,'post',hull);batch(jambs,'bands','bronze');batch(jambs,'inlay','lens',enamel);
+  batch(leaf,'slats',hull);batch(leaf,'trim','bronze');batch(leaf,'line','lens',core);
+  const doors=[];
+  for(const l of stage.map.links) {
+    const back=temple && l.b===hall.id;
+    if(!l.lock && !(temple && (back || l.a===hall.id)))continue;
+    const anchor=back?l.pb:l.pa, side=back?l.sideB:l.sideA;
+    const angle={N:Math.PI,E:Math.PI/2,W:-Math.PI/2,S:0}[side];
+    const lock=stage.box.locks.get(l.i);
+    if(lock) lock.material.visible=false;
+    const frame=jambs.clone(), panel=leaf.clone();
+    frame.name='GateFrame_'+l.i; panel.name='GateSeal_'+l.i;
+    // Place against the near edge of the lock. Unkeyed exits are sealed only in combat.
+    const depth=l.lock?.at ? .22 : .29;
+    frame.position.set(anchor.x+Math.sin(angle)*depth,0,anchor.z+Math.cos(angle)*depth);
+    frame.rotation.y=angle;
+    frame.add(panel);root.add(frame);
+    doors.push({lock,panel});
+  }
+  function update(){
+    for(const {lock,panel} of doors)panel.visible=lock?lock.visible:stage.sealed===hall.id;
+  }
+  update();
+  return update;
 }
 
 export function installCity(stage) {
@@ -460,9 +494,7 @@ export function installCity(stage) {
   for(const item of [canal(reactor,clock,owned),brasswork(map),beacons(map,clock,lamps),fragments(map,lamps)]){
     group.add(item);owned.push(item.geometry,item.material);
   }
-  for (const l of map.links) {
-    if(l.lock) owned.push(shutter(stage.box.locks.get(l.i),['N','S'].includes(l.sideA)));
-  }
+  const updateShutters=installShutters(stage,group,o=>{owned.push(o);return o;});
   // The original slabs underneath the frame would float over open water.
   for(const node of scene.children) if(/Broken_retaining_strata|Basalt_structural_rock|Sooted_blue_stone/.test(node.name)) node.visible=false;
   const sources=new Map();
@@ -502,7 +534,7 @@ export function installCity(stage) {
   scene.add(group);
   finishScenery(stage,scene,o=>{owned.push(o);return o;});
   return {
-    update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();updateDistrict();if(!stage.g.reduceMotion)clock.value+=dt;},
+    update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();updateDistrict();updateShutters();if(!stage.g.reduceMotion)clock.value+=dt;},
     dispose(){if(stage.g.camRig.city===stage)stage.g.camRig.city=null;group.removeFromParent();for(const item of owned)item.dispose();},
   };
 }

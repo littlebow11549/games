@@ -1,0 +1,278 @@
+/* The mission HUD, cinematics and duels share the settings palette. Keep
+   portrait/action artwork, cooldown masks, button geometry and safe areas. */
+:root {
+  --f3-face:system-ui,-apple-system,"Noto Sans TC","Noto Sans JP",sans-serif;
+  --f3-ice:#85f5e3;
+  --f3-fire:#ffc963;
+  --f3-gold:linear-gradient(108deg,#ffdd8e,#ffb64a 78%,#ffcb69);
+  --f3-pane:linear-gradient(115deg,transparent 60%,#889cd413 60% 81%,transparent 81%),linear-gradient(135deg,#242a40fa,#111426f7 70%);
+  --f3-action:linear-gradient(119deg,#414963,#282f49);
+  --f3-cut:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  --f3-header:url(../assets/review/items/loot.webp) 73% 46% / auto 185% no-repeat,
+              linear-gradient(130deg,transparent 41%,#ffb04299 41.5%,transparent 42%),
+              linear-gradient(136deg,#0a1630 30%,#274875 52%,#100d22 82%);
+}
+:is(#title,#opening,#worldmap,#menu,#loading,#rotate,#hud,#story,#kj,.kj-pause-ui) {
+  --display:var(--f3-face);
+  font-family:var(--f3-face);
+  font-variant-numeric:tabular-nums;
+}
+body :is(#title-start,#menu-start:not(.soon),#opening #op-play,#story.lantern-ending .ed-play,
+ #story .ed-start,#story.mirror-bell footer button,#ld-reload,#kj .end.on:not([data-result=lose]) button:last-child,#kj .end.on[data-result=lose] button:first-child,
+ #kj .kj-skip,.kj-pause-actions button:not(.kj-return)):enabled {
+  font-family:var(--f3-face);font-weight:900; color:#151221;
+  background:var(--f3-gold); border-image:none; border-color:transparent;
+  border-radius:0; clip-path:var(--f3-cut); text-shadow:none;
+}
+/* The silhouette sits inside the original 44px hit box. */
+body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
+ #story .st-map,#story .st-actions button,#story .st-skip,#cutin .cut-skip,
+ [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle) {
+  color:#fff; text-shadow:none; font-family:var(--f3-face);font-weight:850;
+}
+body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
+ #story .st-map,#story .st-actions button,#story .st-skip,#cutin .cut-skip,
+ [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle)::before {
+  background:var(--f3-pane);border:1px solid #8996b193;box-shadow:inset 0 -2px #ffb64a;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);
+}
+body #title #title-replay::after {content:none;}
+body #story .st-actions .st-speed:has(+.st-mode[data-playing=true])::before,
+body #title #enable-music[aria-pressed=true]::before {box-shadow:inset 0 -2px var(--f3-ice);}
+body :is(#title,#worldmap,#menu,#story,#opening,#loading,#hud,#kj,.kj-pause-ui,#cutin,[data-move-film]) button:focus-visible {
+  outline:2px solid var(--f3-ice);outline-offset:-3px;
+}
+body :is(.ew-tool,.st-actions button,.st-map,.st-skip,.ew-film-skip,.cut-skip,#op-skip,.kj-pause-toggle):active::before {background:var(--f3-action);}
+
+/* Area selection. */
+#worldmap .wm-head { background:linear-gradient(#101528f7 12%,#141a32d4 58%,transparent); }
+body #worldmap .wm-head h2,#menu #menu-area {
+  color:#fff;font-family:var(--f3-face);font-style:italic;font-weight:1000; text-shadow:0 3px #111629,2px 1px #111629;
+}
+#worldmap .wm-head h2 {padding-inline-end:4px;}
+#worldmap .wm-node .wm-label {
+  background:var(--f3-pane);border:1px solid #8791a569;border-radius:0;clip-path:var(--f3-cut);
+}
+#worldmap .wm-node.open .wm-label {border-left:3px solid var(--f3-fire);}
+#worldmap .wm-node.open .wm-label b {color:#fff;}
+#worldmap .wm-node .wm-label small {color:#d5dae6;}
+#worldmap .wm-foot {background:linear-gradient(transparent,#111526ec 50%);color:#d2d6e6;}
+#worldmap .wm-count,#menu #menu-code,#menu #stage-list b,.ld-panel #ld-pct {
+  font-family:var(--f3-face); font-weight:900;font-variant-numeric:tabular-nums;
+}
+#worldmap .wm-count,#menu #menu-code,.ld-panel #ld-pct {color:var(--f3-fire);}
+#worldmap .wm-hint {background:var(--f3-pane);clip-path:var(--f3-cut);}
+#menu .brief {background:linear-gradient(transparent,#14182dc9 35%,#101425f7 76%);}
+#menu #stage-list button {border-radius:0;clip-path:var(--f3-cut);background:var(--f3-action);border-color:transparent;font-weight:750;}
+#menu #stage-list button.on {background:var(--f3-gold);color:#141321;font-weight:900;}
+#menu #stage-list button.on b {color:inherit;}
+#menu #stage-list button:disabled {background:#21273a;color:#aeb6ce;}
+#menu #stage-list button:disabled b {color:#aeb6ce;}
+#menu #menu-start.soon {background:#2c3246;color:#b2b8cd;clip-path:var(--f3-cut);}
+/* Startup and every stage entry use the same Weiyan plate and progress rail. */
+#boot .boot-stage,#loading {background:linear-gradient(158deg,#213859,#101328 68%);}
+#boot .boot-stage {width:100%;}
+#boot .boot-stage::after {content:none;}
+#boot .boot-scene,#loading img:first-child {object-position:53% 50%;}
+#boot .boot-logo,#loading .ld-logo {top:max(var(--safe-t),3.4%);width:min(43%,24dvh);}
+#boot .boot-status,#loading .ld-panel {
+  inset:auto 0 0;display:grid;isolation:isolate;align-items:center;text-align:left;
+  grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:10px;
+  font:850 14px/1.25 var(--f3-face);font-variant-numeric:tabular-nums;color:#fff;
+  padding:clamp(38px,6dvh,60px) 6.5% max(calc(var(--safe-b) + 12px),4dvh);
+  background:linear-gradient(177deg,transparent 5%,#11152af0 34%,#101326 72%);
+  text-shadow:0 2px 4px #060914aa;
+}
+#boot .boot-status::before,#loading .ld-panel::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(120deg,transparent 38%,#566e9a2b 38% 50%,transparent 50% 51%,#536a9021 51% 77%,transparent 77%),linear-gradient(108deg,#161c36,#12162b);
+  clip-path:polygon(0 24%,100% 6%,100% 100%,0 100%);
+}
+#boot .boot-status::after,#loading .ld-panel::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#e35426,#ffc55e 28%,#ffeba8 45%,#ffb0341a 80%,transparent);
+  clip-path:polygon(0 24%,100% 6%,100% 7%,0 calc(24% + 3px));
+}
+#loading .ld-row {display:contents;}
+#boot .boot-status span,#loading #ld-title {
+  grid-column:1;grid-row:1;font:950 italic clamp(22px,6.7vw,30px)/1.14 var(--f3-face);
+  letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere;color:#fff;
+}
+#loading #ld-title:lang(en) {font-size:clamp(18px,5.1vw,24px);}
+#boot .boot-pct,#loading #ld-pct {
+  grid-area:1/2;justify-self:end;text-align:right;font:950 italic clamp(20px,6vw,28px)/1 var(--f3-face);
+  font-variant-numeric:tabular-nums;color:var(--f3-fire);
+}
+#boot .boot-track,#loading .ld-bar {
+  position:relative;grid-row:2;grid-column:1/-1;height:10px;margin:0 3px;overflow:hidden;
+  background:#505975;transform:skewX(-26deg);box-shadow:0 1px 0 #a7bbdc42;
+}
+#boot .boot-track::before,#boot .boot-track i::after {content:none;}
+#boot .boot-track::after,#loading .ld-bar::after {
+  content:"";position:absolute;inset:0;width:auto;height:auto;box-shadow:none;transform:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#12162ba6 calc(5% - 2px) 5%);
+}
+#boot .boot-track i,#loading .ld-bar i {
+  transition:none;background:linear-gradient(90deg,#f5822e,#ffc253 45%,#ffdf84 92%,#fff9c9);
+  box-shadow:inset -3px 0 #fff8dc;
+}
+#loading #ld-status {grid-area:3/1;font:750 clamp(13px,3.5vw,16px)/1.3 var(--f3-face);letter-spacing:.02em;color:#e4e9f6;}
+#boot .load-version,#loading .load-version {
+  grid-area:3/2;color:#c5cce4;font:750 12px/1.25 var(--f3-face);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;
+}
+#boot.load-error .boot-status,#loading:has(#ld-reload:not([hidden])) .ld-panel {
+  padding-top:calc(clamp(38px,6dvh,60px) + 8px);
+}
+#boot.load-error .boot-status span,#loading:has(#ld-reload:not([hidden])) #ld-status {
+  grid-area:1/1/2/-1;font:950 italic clamp(19px,5.5vw,26px)/1.14 var(--f3-face);
+  letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere;color:#fff;
+}
+#boot.load-error .load-version {grid-row:2;}
+#loading:has(#ld-reload:not([hidden])) :is(.ld-row,.ld-bar) {display:none;}
+#loading:has(#ld-reload:not([hidden])) .load-version {grid-row:2;}
+#boot .boot-status button,#loading #ld-reload {
+  grid-area:3/1/4/-1;min-height:48px;margin:0;padding:8px 15px;
+  border:0;border-radius:0;clip-path:var(--f3-cut);color:#171423;
+  font:900 17px/1.25 var(--f3-face);background:var(--f3-gold);
+}
+#boot .boot-status button:focus-visible,#loading #ld-reload:focus-visible {outline:2px solid #36213b;outline-offset:-4px;}
+#boot .boot-status button:active,#loading #ld-reload:active {filter:brightness(1.14);}
+body #rotate,#kj .rot:has(.ew-rotate-prompt) {background:radial-gradient(ellipse at 50% 30%,#263558f5,#101426fc 75%);}
+.ew-rotate-prompt {color:white;font-weight:850;}
+
+/* Dungeon. The HP colour and active edge are still driven by the hero. */
+#hud #party .pm,#hud #objective,#hud #btn-help,#hud .ew-minimap,
+#hud #hold,#hud #ew-target-toggle,#hud #bossbar {
+  border-image:none;border-radius:0;clip-path:var(--f3-cut);
+  background:var(--f3-pane);border-color:#91a0c15c;
+}
+#hud #party .pm {box-shadow:inset 3px 0 var(--c,#8390ac);}
+#hud #party .pm.active {border-color:var(--c,#ffbe66);opacity:1;}
+#hud .pm-name,#hud #objective .tag {font-family:var(--f3-face);font-weight:850;}
+#hud .pm-hp {background:#070a17;border-image:none;border:0;transform:skewX(-13deg);overflow:hidden;}
+#hud .pm-hp i {inset:0;mask:none;-webkit-mask:none;}
+#hud #objective .tag,#hud #btn-help {color:var(--f3-fire);}
+#hud #btn-help::before,#hud #btn-help::after {background:var(--f3-fire);}
+#hud #objective,#hud #btn-help {box-shadow:inset 0 -2px #ffb64acc;}
+#hud #room-name:not(:empty),#hud #toast,#hud #banner {
+  background:var(--f3-pane);border-color:var(--f3-fire);border-image:none;clip-path:var(--f3-cut);
+}
+#hud #banner b,#hud #bossbar .bb-name {font-family:var(--f3-face);font-weight:950;color:white;text-shadow:0 2px #121629;}
+#hud .ew-minimap {--mm-gold:var(--f3-fire);box-shadow:inset 0 2px #84e9e089;}
+#hud .ew-mm-title {font-weight:850;color:#f9fbff;}
+#hud .ew-mm-zoom {color:var(--f3-ice);border-radius:0;}
+#hud #ew-target-toggle {color:#eef2ff;}
+#hud #ew-target-toggle[aria-pressed=true] {background:var(--f3-action);color:var(--f3-ice);border-color:currentColor;}
+#hud #ew-target-toggle[data-has-targets=no] {color:#b5bece;border-color:#788098;}
+
+/* Caption styles belong to the speakers. Only change the typeface and
+   replace old ornamental frames. Preserve the approved painted lettering. */
+body #story .st-who b,#story.mirror-loss .loss-caption b:not(:empty),
+#story.mirror-ending :is(p,strong),#story.mirror-bell h2 {
+  font-family:var(--f3-face);font-weight:850;
+}
+#story.dialog-review:not(.kj-story) .st-who::before {transform:skewX(-18deg);height:4px;}
+#story:not(.kj-story):not(.dialog-review) .st-cap {border-image:none;border-radius:0;background:var(--f3-pane);border-color:#5d6680;}
+#story:not(.kj-story):not(.dialog-review) .st-who {border-image:none;border-radius:0;background:var(--f3-gold);color:#131521;clip-path:var(--f3-cut);}
+#story.mirror-bell>div {background:var(--f3-pane);clip-path:var(--f3-cut);border:none;}
+#story.mirror-bell h2 {
+  --bell-core:clamp(56px,17vw,74px);
+  background:var(--f3-header);
+  background-position:right 8px center,center,center;
+  background-size:var(--bell-core) auto,auto,auto;
+  margin:-24px -18px 12px; padding:18px calc(var(--bell-core) + 16px) 18px 16px;
+  font-size:clamp(17px,4.6vw,21px);text-wrap:balance;
+  font-style:italic;color:white;text-align:left;letter-spacing:.01em;text-shadow:0 2px 3px #080921;
+}
+#story.mirror-bell strong {color:var(--f3-ice);}
+#story.mirror-ending small {color:var(--f3-fire);}
+#story.mirror-ending p {font-weight:700;}
+#story.lantern-ending .ed-play,#story .ed-start,#opening #op-play {font-family:var(--f3-face);}
+
+/* Kaiju states. The duel stylesheet is injected dynamically. Keep this layer
+   scoped to controls and text, outside the arena and dedicated move effects. */
+body #kj :is(.nm strong,.mid-hud .rd,.cdn,.banner b,.tell,.rot,.move-title,.move-note,.duel-rank,.end,.end button,.acts button,.ctl button,.sup button) {
+  font-family:var(--f3-face);font-weight:850;
+}
+body #kj>.hud .nm strong {color:#fff;}
+body #kj.kj-review .side:not(.r) .nm strong {background:linear-gradient(100deg,#484460,#201f35 75%,#d99739);}
+body #kj :is(.acts,.ctl,.sup) button {border-radius:0;clip-path:var(--f3-cut);}
+body #kj .acts button:enabled:not(.big),body #kj .ctl button:enabled,
+body #kj.kj-review .sup button:not(:disabled) {color:#fff;background:var(--f3-action);}
+body #kj .acts button.big:enabled {background:var(--f3-gold);color:#171428;border-color:#ffdb90;}
+body #kj.kj-review .acts button.wait:enabled,
+body #kj.kj-review:has(.sup.on) .ctl button:enabled {color:var(--f3-ice);border-color:currentColor;background:var(--f3-pane);}
+body #kj.kj-review .sup.on {background:var(--f3-pane);clip-path:var(--f3-cut);}
+body #kj.kj-review .end.on[data-result=lose] button:last-child:enabled,
+body #kj.kj-review .end.on:not([data-result=lose]) button:first-child:not(:only-child):enabled {
+  background:var(--f3-action);color:white;border:0;
+}
+body #kj > #story.kj-story,body #kj .kj-banter p {background:var(--f3-pane);clip-path:var(--f3-cut);}
+body #kj > #story.kj-story .st-foot {color:#dde2f5;}
+body #kj > #story.kj-story .st-who b {font-family:var(--f3-face);}
+body .kj-pause-ui .kj-pause-panel {--gold:var(--f3-fire);--cut:var(--f3-cut);background:#060813be;}
+body .kj-pause-ui .kj-pause-frame {padding:0;background:none;box-shadow:0 18px 50px #0009;}
+body .kj-pause-ui .kj-pause-body {background:var(--f3-pane);}
+body .kj-pause-ui .kj-pause-panel header {
+  background:var(--f3-header);border-bottom:2px solid #ffb449;
+}
+body .kj-pause-ui .kj-pause-panel header::after {background:none;}
+body .kj-pause-ui .kj-pause-panel h2,
+body .kj-pause-ui .kj-pause-name {font-family:var(--f3-face);font-weight:950;color:white;}
+body .kj-pause-ui .kj-pause-panel h2 {font-style:italic;letter-spacing:.01em;text-shadow:0 2px #101325;}
+body .kj-pause-ui .kj-pause-round {color:white;text-shadow:0 1px 4px #000,0 1px 2px #08112e;}
+body .kj-pause-ui .kj-pause-actions .kj-return {clip-path:var(--f3-cut);background:var(--f3-action);color:#fff;border:0;}
+
+/* Inside the fixed HUD lane, an 8-character clause used to wrap ahead of
+   the second clause. Keep room for up to three lines above the room label. */
+@media (max-width:385px) {
+  #hud #objective {padding:4px 7px;min-height:42px;align-items:center;line-height:14px;}
+  #hud #objective #obj-text {display:block;overflow:visible;text-wrap:balance;}
+  #hud #objective #obj-text > span {display:inline;}
+}
+
+/* No landscape controls or full-screen turn prompt in a maze. */
+body[data-maze-wide] {background:#090f20;touch-action:none;}
+body[data-maze-wide] #view {object-fit:contain;}
+body[data-maze-wide] :is(#hud,.ew-quick-bar,#overlay,#cutin) {visibility:hidden;}
+body[data-maze-wide] * {pointer-events:none!important;}
+#overlay .br-orientation {
+  display:flex;align-items:center;justify-content:center;gap:7px;color:#c9d5ed;
+  font:700 12px/1.25 var(--f3-face,system-ui);
+}
+#overlay .br-orientation::before {
+  content:'';width:8px;height:13px;border:1.5px solid #f5c674;border-radius:2px;
+  background:linear-gradient(#f5c674,#f5c674) center bottom 1px/4px 1px no-repeat;
+}
+
+/* English Blessing has a two-line heading. Keep the gold accent below line two. */
+#overlay[data-kind=bless]:lang(en) #ov-title::before {
+  top:calc(50% + .98em);
+}
+
+/* The shared cinematic button supplies gold through its own navigation tokens.
+   In the scored duel keep gold only on Continue (win) or Retry (loss). */
+#kj.kj-review .end.on[data-result=win] button[data-a=retry]:not(:only-child),
+#kj.kj-review .end.on[data-result=lose] button[data-a=exit]:not(:only-child) {
+  --ew-nav-gold:var(--f3-action);
+  --ew-nav-ink:white;
+}
+#overlay:has(.br-party) #ov-title:lang(en)::before {
+  top:calc(50% + .98em);
+}
+/* Leave space for complete CJK spirit names on compact deployment cards. */
+@media (max-width:375px) {
+  #menu-party:is(:lang(zh),:lang(ja)) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+  #menu-party:is(:lang(zh),:lang(ja)) .mp {
+    grid-template-columns:10vw minmax(0,1fr); column-gap:4px; padding-right:2px;
+  }
+  #menu-party:is(:lang(zh),:lang(ja)) .mp img { width:10vw; height:10vw; }
+  #menu-party:is(:lang(zh),:lang(ja)) .mp small { white-space:normal; line-height:1.22; }
+}
+/* The regular result view has no score block but uses the same two actions. */
+#kj:not(.kj-review) .end.on[data-result=win] button[data-a=retry]:not(:only-child),
+#kj:not(.kj-review) .end.on[data-result=lose] button[data-a=exit]:not(:only-child) {
+  --ew-nav-gold:var(--f3-action);
+  --ew-nav-ink:white;
+}

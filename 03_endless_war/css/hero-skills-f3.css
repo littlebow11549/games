@@ -1,0 +1,283 @@
+/* The guide and the combat controls use the same painted attack, skill and resonance cells. */
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=weiyan]   { --tint:#ffac42; --edge:#ff5722; }
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=shenting] { --tint:#bbb6ff; --edge:#7351ff; }
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=baizhi]   { --tint:#78ffdb; --edge:#00bd94; }
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=yueli]    { --tint:#ffcef7; --edge:#c272ff; }
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=hailan]   { --tint:#8eeaff; --edge:#009dff; }
+:is(#pad,.hero-guide,.hero-tag,.hero-roster button)[data-hero=shipo]    { --tint:#ffdb8f; --edge:#c28a4c; }
+
+#overlay .ew-guide nav { grid-template-columns:1fr 1.2fr 1fr 1fr; }
+#overlay .ew-guide nav:lang(en) { grid-template-columns:1fr 1.56fr 1fr 1fr; }
+#overlay .ew-guide nav button { padding:5px 3px; font-size:clamp(12px,3.55vw,15px); }
+#overlay .ew-guide .guide-keys { color:var(--ice); }
+.guide-keys summary { padding:12px 4px; min-height:44px; cursor:pointer; font-weight:800; }
+.guide-keys p { margin:0 0 8px; font-size:14px; line-height:1.55; color:#eff4ff; }
+.guide-action { position:relative; display:block; flex:none; width:clamp(42px,13vw,56px); aspect-ratio:1; }
+.guide-action .ico { position:absolute; inset:9%; border-radius:50%; background-size:400% 200%; }
+.ew-guide article .guide-action::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background:var(--skill-rim) center / contain no-repeat;
+}
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_weiyan_] { filter:url("#ew-paint-weiyan"); }
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_shenting_] { filter:url("#ew-paint-shenting"); }
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_baizhi_] { filter:url("#ew-paint-baizhi"); }
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_yueli_] { filter:url("#ew-paint-yueli"); }
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_hailan_] { filter:url("#ew-paint-hailan"); }
+body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_shipo_] { filter:url("#ew-paint-shipo"); }
+
+/* The bevel is entirely on the face, keeping key labels, hit areas and cooldowns intact. */
+#pad .btn:is(.atk,.skill).painted, .hero-entry .guide-action {
+  --bevel:polygon(16% 0,100% 0,100% 84%,84% 100%,0 100%,0 16%);
+  border-radius:20%; background:none; overflow:visible;
+  box-shadow:none; filter:drop-shadow(0 3px 3px #050711c7) drop-shadow(0 0 3px var(--edge));
+}
+#pad .btn:is(.atk,.skill).painted::before, .hero-entry .guide-action::before {
+  content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+  border-radius:15%; clip-path:var(--bevel);
+  background:linear-gradient(141deg,#fff 5%,var(--tint) 22%,var(--edge) 37%,#242137 43% 55%,var(--edge) 72%,var(--tint) 90%,white);
+}
+#pad .btn:is(.atk,.skill) .ico[data-painted], .hero-entry .ico {
+  inset:5%; width:90%; height:90%; border-radius:12%; clip-path:var(--bevel);
+  box-shadow:inset 0 0 0 2px #090e20, inset 0 0 6px 4px #071326ba;
+}
+#pad .btn:is(.atk,.skill) .ico::before, .hero-entry .ico::before {
+  content:''; position:absolute; inset:0; background:linear-gradient(145deg,#fff4 0%,transparent 31% 74%,#08122266 75%,#120a22b0);
+}
+#pad .btn.skill.painted .cd { inset:5%; border-radius:12%; clip-path:var(--bevel); }
+#pad .btn.cooling { filter:drop-shadow(0 2px 2px #02050c); }
+#pad .btn:is(.atk,.skill):is(:active,.on) .ico { filter:var(--hero-grade,brightness(1)) brightness(1.34); }
+#pad .btn:is(.atk,.skill):focus-visible { outline:2px solid #fff; outline-offset:3px; }
+
+/* The roster stays in place when another hero is selected. */
+#guide-content[aria-labelledby=guide-skills] {
+  display:grid; grid-template-columns:clamp(92px,34%,132px) minmax(0,1fr);
+  gap:clamp(6px,2.4vw,11px); margin-top:14px; align-items:start;
+}
+.hero-guide {
+  position:relative; isolation:isolate; min-width:0;
+  background:linear-gradient(115deg,#111932 20%,#292c47 20.5%,#171b2b 46%,#0e1427 46.5%);
+}
+.hero-guide::before, .hero-tag::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(118deg,transparent 9%,var(--tint) 10%,var(--edge) 11% 27%,transparent 28% 31%,var(--tint) 31.5%,transparent 32%),
+             radial-gradient(ellipse at 10% 70%,var(--edge),transparent 60%);
+  opacity:.73;
+}
+.hero-portrait { position:relative; height:clamp(120px,22dvh,196px); }
+.hero-portrait img {
+  position:absolute; bottom:0; left:0; width:100%; height:calc(100% + 8px);
+  object-fit:contain; object-position:center bottom; filter:drop-shadow(2px 0 1px var(--tint));
+}
+.hero-portrait b, .hero-tag b {
+  display:block; position:absolute; left:0; bottom:0; width:102%; text-align:center;
+  background:linear-gradient(100deg,#060814fa 80%,#101325d9); border-bottom:3px solid var(--tint);
+  clip-path:polygon(0 0,100% 0,90% 100%,0 100%); color:white;
+  padding:6px 10px 6px 3px; font:italic 950 clamp(16px,4.8vw,22px)/1.2 system-ui,sans-serif;
+}
+.hero-guide .hero-portrait b {
+  width:auto; min-width:54%; max-width:100%; left:auto; right:0; padding:4px 9px 4px 18px;
+  clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);
+}
+.hero-actions { position:relative; display:grid; gap:7px; padding:9px 7px; background:#0b1023e8; }
+.hero-entry { display:flex; gap:8px; align-items:center; min-width:0; }
+.hero-entry .guide-action { width:clamp(38px,12vw,52px); }
+.hero-entry div { min-width:0; overflow-wrap:anywhere; }
+.hero-entry small { display:block; color:var(--tint); font-size:12px; font-weight:850; }
+.hero-entry b { display:block; line-height:1.16; color:white; font-size:clamp(14px,3.85vw,17px); }
+#overlay .hero-entry kbd { color:#c5cee9; font-size:11px; line-height:1.4; }
+.hero-follow {
+  display:grid; grid-template-columns:auto 1fr; align-items:center; margin:0;
+  padding:8px; gap:5px; background:#080e20; border-top:1px solid var(--tint);
+  font-size:clamp(12px,3.45vw,14px); line-height:1.3; overflow-wrap:anywhere;
+}
+.hero-follow:lang(en) { grid-template-columns:42% 1fr; }
+.hero-follow dt { color:var(--tint); font-weight:700; }
+.hero-follow dd { text-align:right; margin:0; color:white; font-weight:800; }
+.hero-roster {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 4px;
+  align-self:start; position:sticky; top:0; padding-block:4px;
+}
+.hero-roster button {
+  position:relative; padding:2px; border:0; min-height:44px; cursor:pointer;
+  display:grid; grid-template-rows:auto 1fr; min-width:0; color:#e9edff;
+  background:linear-gradient(145deg,#7c87aa,#2a304a 30%,#15172c 68%,var(--edge));
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.hero-roster img { display:block; width:100%; aspect-ratio:1; object-fit:cover; background:linear-gradient(145deg,#171d33,var(--edge)); }
+.hero-roster span {
+  display:grid; place-items:center; padding:4px 0; background:#0b1124;
+  font:800 clamp(12px,3.5vw,14px)/1.15 system-ui,sans-serif;
+}
+.hero-roster span:lang(en) { font-size:12px; overflow-wrap:anywhere; }
+.hero-roster button[aria-pressed=true] { background:linear-gradient(145deg,#ffbd44,#fff1ae 50%,#ec9730); color:#171831; }
+.hero-roster button[aria-pressed=true] span { background:transparent; }
+.hero-roster button[aria-pressed=false] img { filter:saturate(.7) brightness(.83); }
+.hero-roster button:is(:focus-visible,:active) { background:white; filter:brightness(1.23); }
+@media (hover:hover) {
+  .hero-roster button:hover img { filter:brightness(1.15); }
+}
+
+/* The portrait slides behind the joystick. No new controls or center-screen masks. */
+.hero-tag {
+  position:absolute; bottom:calc(var(--safe-b) + 194px); left:0;
+  width:min(36vw,150px); height:min(22dvh,200px); pointer-events:none; isolation:isolate;
+}
+.hero-tag::before { inset:10% -10% -4% 0; transform:skewY(-7deg); }
+.hero-tag > img {
+  position:absolute; left:0; bottom:13%; height:100%; width:100%; object-position:left bottom; object-fit:contain;
+  filter:drop-shadow(1px 0 1px var(--tint)) drop-shadow(0 2px 4px #020519b3);
+}
+.hero-tag b { bottom:17%; font-size:clamp(15px,4.2vw,20px); transform:skewY(-5deg); }
+.hero-tag > div { position:absolute; bottom:-6%; left:6%; display:flex; gap:4px; }
+.hero-tag > div img { width:min(9vw,4.4dvh,38px); background:#0e1328; border-bottom:2px solid #9198a9; }
+.hero-tag > div .current { border-color:var(--tint); background:var(--edge); box-shadow:0 0 5px var(--tint); }
+#pad[data-pulse=a] .btn:is(.atk,.skill).painted::before { animation:hero-ignite .82s ease-out; }
+#pad[data-pulse=b] .btn:is(.atk,.skill).painted::before { animation:hero-relight .82s ease-out; }
+.hero-tag[data-pulse=a] { animation:hero-left .94s ease-out both; }
+.hero-tag[data-pulse=b] { animation:hero-enter .94s ease-out both; }
+@keyframes hero-left { from { transform:translateX(-60%); opacity:0; } 17%,76% { transform:translateX(0); opacity:1; } to { transform:translateX(-12%); opacity:0; } }
+@keyframes hero-enter { from { transform:translateX(-60%); opacity:0; } 17%,76% { transform:translateX(0); opacity:1; } to { transform:translateX(-12%); opacity:0; } }
+@keyframes hero-ignite { from { filter:brightness(2); transform:scale(1.08); } to { filter:none; transform:none; } }
+@keyframes hero-relight { from { filter:brightness(2); transform:scale(1.08); } to { filter:none; transform:none; } }
+@media (max-width:359px) {
+  .hero-roster { row-gap:6px; }
+  .hero-entry { gap:5px; }
+  #overlay .ew-guide nav:lang(en) { grid-template-columns:1fr 1.73fr 1fr 1fr; }
+}
+@media (max-height:560px) and (orientation:landscape) {
+  .hero-tag { left:min(156px,27vw); bottom:calc(var(--safe-b) + 22px); width:min(16vw,130px); height:min(36dvh,158px); }
+  .hero-tag b { bottom:20%; }
+  .hero-tag > div { bottom:-3%; }
+  .hero-tag > div img { width:clamp(20px,7dvh,32px); }
+}
+.hero-tag[data-pulse=still], #pad[data-pulse=still] .btn:is(.atk,.skill).painted::before, body.reduce #pad[data-pulse] .btn:is(.atk,.skill).painted::before { animation:none; }
+@media (prefers-reduced-motion:reduce) {
+  .hero-tag[data-pulse], #pad[data-pulse] .btn:is(.atk,.skill).painted::before { animation:none; }
+}
+@media (max-height:620px) {
+  #guide-content[aria-labelledby=guide-skills] { margin-top:8px; }
+  .hero-portrait { height:98px; }
+  .hero-entry div { display:grid; width:100%; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .hero-entry b { grid-column:1/-1; grid-row:2; }
+  .hero-entry kbd { grid-column:2; grid-row:1; }
+  .hero-entry .guide-action { width:38px; }
+  .hero-actions { gap:4px; padding-block:5px; }
+  .hero-follow { padding-block:4px; row-gap:1px; }
+  .hero-roster { padding-block:0; }
+}
+
+/* Right-align the three utility keys above the four action keys. */
+#hud #pad {
+  --d:clamp(44px,11.5vw,60px);
+  --aux:var(--d);
+  --gap:clamp(5px,2vw,10px);
+  --step:calc(var(--d) + var(--gap));
+  --face:none;
+  --gold:linear-gradient(130deg,#a66329,#ffdf89 28%,#fff5b1 37%,#945418 48%,#ffd35c 67%,#fff3c1);
+  width:calc(3 * var(--step) + var(--d)); height:calc(var(--step) + var(--d));
+  right:max(clamp(10px,23vw - 63px,40px),env(safe-area-inset-right));
+  bottom:max(clamp(61px,9vh,88px),calc(21px + var(--safe-b)));
+  transform:none;
+}
+@media (max-width:385px) {
+  #hud #pad { --d:46px; --gap:clamp(5px,5vw - 11px,8px); }
+}
+#hud #pad :is(.atk,.skill,.ult,.dodge,.swap,.bond,:where(#ew-target-toggle)) {
+  --bevel:var(--face);
+  --rail:linear-gradient(130deg,#d6eeff,#7089ab 25%,#28394f 44%,#b8c9e4 67%,#ffdfa2);
+  width:var(--d); height:var(--d); min-width:0; min-height:0;
+  margin:0; padding:0; border:0; box-shadow:none; filter:none;
+  background:var(--rail); clip-path:var(--face); border-radius:3px; isolation:isolate; overflow:hidden;
+  left:calc(var(--col,0) * var(--step) + var(--row,0) * var(--step));right:auto;
+  bottom:calc(var(--row,0) * var(--step));
+}
+#hud #pad :is(.dodge,.swap,#ew-target-toggle) { --row:1; }
+#hud #pad :is(.swap,.skill) { --col:1; }
+#hud #pad :is(#ew-target-toggle,.ult) { --col:2; }
+#hud #pad .bond { --col:3; }
+/* Universal dodge. Do not inherit a hero's grade or ability frame. */
+#hud #pad .btn.dodge {
+  --rail:linear-gradient(138deg,#d5f7ff,#56d7ff 22%,#365476 48%,#82eaff 80%,#fff);
+}
+#hud #pad .btn.dodge .ico {filter:none;}
+#hud #pad .btn.dodge.on .ico {filter:brightness(1.32);}
+#hud #pad .btn.dodge:is(.on,:focus-visible) {--rail:white;}
+#hud #pad .btn.ult {
+  --rail:#392c23;opacity:1;
+}
+#hud #pad .btn.ult::before {background:#40231d;}
+#hud #pad .btn.ult::after {content:none;}
+#hud #pad .btn.ult > b {display:none;}
+#hud #pad .btn.ult .ico[data-painted] {inset:9%;width:82%;height:82%;}
+#hud #pad .btn.ult:not(.ready) .ico {filter:saturate(.42) brightness(.64);}
+/* The gold perimeter follows the live meter. Its halo sits outside the clipped button. */
+#ult-meter {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#ult-meter .charge {
+  stroke:#ffc14d;stroke-width:8;filter:drop-shadow(0 0 3px #ff8600);
+}
+#hud #pad .btn.ult.ready {--rail:var(--gold);}
+#hud #pad .ult.ready #ult-meter .charge {
+  stroke:#fff6b5;stroke-width:9;stroke-dasharray:none;filter:drop-shadow(0 0 5px #ffb100);
+}
+#hud #pad:has(.ult.ready)::before {
+  content:"";position:absolute;pointer-events:none;
+  left:calc(2 * var(--step));bottom:0;width:var(--d);height:var(--d);
+  background:#ffb21b;border-radius:3px;filter:blur(6px);opacity:.9;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.reduce) #hud #pad:not([data-still]):has(.ult.ready)::before {
+    animation:ult-glow 1.15s ease-in-out infinite alternate;
+  }
+}
+@keyframes ult-glow {from {opacity:.55;}to {opacity:1;}}
+#hud #pad .btn.ult.ready:is(.on,:active) .ico {filter:brightness(1.4);}
+#hud #pad .btn:is(.atk,.skill) {
+  --rail:linear-gradient(139deg,#fff,var(--tint) 23%,var(--edge) 40%,#293452 50%,var(--edge) 65%,var(--tint) 85%,white);
+}
+#hud #pad :is(.atk,.skill,.ult,.dodge,.swap,#ew-target-toggle)::before {
+  content:''; position:absolute; inset:2px; clip-path:var(--face); border-radius:2px;
+  background:linear-gradient(140deg,#263859,#070d1c 65%,#1d2940); z-index:-1;
+}
+#hud #pad :is(.atk,.skill,.ult,.swap,.dodge) .ico[data-painted] {
+  inset:6%;width:88%;height:88%;clip-path:var(--face);border-radius:2px;box-shadow:none;
+}
+#hud #pad .swap .ico[data-painted] {
+  left:6%;width:88%;clip-path:none;mask-image:radial-gradient(#000 50%,transparent 72%);
+}
+#hud #pad #ew-target-toggle { color:#a4f1ed;grid-template-columns:1fr;justify-items:center; }
+#hud #pad #ew-target-toggle svg { width:51%; height:64%; color:currentColor; }
+#hud #pad #ew-target-toggle[aria-pressed=true] { --rail:var(--gold);color:#ffdd85; }
+#hud #pad #ew-target-toggle[data-has-targets=no] { color:#a6afc6;--rail:linear-gradient(135deg,#6f7890,#394865,#92a3bb); }
+#hud #pad #ew-target-toggle span {display:none;}
+#hud #pad .skill.painted .cd {inset:0;border-radius:0;clip-path:none;}
+#hud #pad :is(.atk,.skill,.ult,.dodge,.swap,#ew-target-toggle):is(.on,:focus-visible) { --rail:white;filter:brightness(1.35); }
+#hud #pad .interact {
+  width:clamp(44px,var(--d),56px);height:clamp(44px,var(--d),56px);
+  bottom:calc(100% + 8px);right:0;min-width:0;min-height:0;padding:0;
+}
+#hud #pad .interact b {
+  position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:grid;place-items:center;
+  font:800 11px/1.1 system-ui,sans-serif;color:#fff5ca;
+}
+@media (hover:hover) and (pointer:fine) {
+  #hud #pad :is(.btn,#ew-target-toggle) .key {
+    z-index:3;top:auto;left:50%;right:auto;bottom:5%;transform:translateX(-50%);
+    min-width:0;font:800 11px/13px system-ui,sans-serif;padding:0 3px;
+  }
+  #hud #pad .interact .key {left:50%;}
+  #hud #pad #ew-target-toggle svg {margin-bottom:10%;}
+}
+
+/* Preserve the existing 46px travel radius and center defined by the input controller. */
+#hud #joy-base {
+  border-radius:50%;border:2px solid #b6d7f3aa;
+  background:radial-gradient(circle,#1a274552 0 47%,#13203790 48% 66%,#0a1324c4 67%);
+  box-shadow:inset 0 0 0 2px #0810206b,0 2px 6px #070d1e7a;
+}
+#hud #joy-knob {
+  border-radius:50%;border:2px solid #ffe5ad;
+  background:radial-gradient(circle at 40% 30%,#516682,#243651 58%,#101728);
+  box-shadow:0 2px 5px #040a18b0,inset 0 0 0 2px #131c33;
+}

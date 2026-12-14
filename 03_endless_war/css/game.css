@@ -1,6 +1,19 @@
 :root { --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); --ink: #14161a; --paper: #ecebe6; --warn: #e0302a; --ally: #7fc8ff; --hero: #E88826; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: var(--ink); color: var(--paper); font: 14px/1.4 system-ui, "Noto Sans TC", sans-serif; overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; }
+/* WebKit can select the UI beneath a held touch, even in the H5 frame. */
+body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+body :is(input,textarea,select,option,[contenteditable]:not([contenteditable="false"])),
+body [contenteditable]:not([contenteditable="false"]) * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+body :is(img,video,canvas,svg,a) { -webkit-user-drag: none; }
 button, a, summary { touch-action: manipulation; }
 canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 body.invert canvas#view { filter: invert(1); }
@@ -42,9 +55,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #objective .tag { flex: none; color: #E88826; font-weight: 700; }
 #obj-text { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 #room-name { position: absolute; top: calc(64px + var(--safe-t)); left: 134px; right: 60px; font-size: 13px; line-height: 18px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
-#meter { position: absolute; top: calc(88px + var(--safe-t)); left: 134px; width: 150px; height: 18px; background: #0008; border-radius: 9px; overflow: hidden; border: 1px solid #555; }
-#meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #E88826, #ffd25a); }
-#meter b { position: relative; font-size: 13px; padding-left: 12px; line-height: 26px; }
 #bossbar { position: absolute; top: calc(124px + var(--safe-t)); left: 134px; right: 12px; max-width: 320px; text-align: left; }
 #bossbar .bb-name { display: block; font-size: 14px; line-height: 20px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bb-name { font-weight: 700; letter-spacing: 2px; text-shadow: 0 1px 2px #000; }
@@ -160,9 +170,6 @@ body:has(#cutin.on) :is(#btn-help,#impact,#manga-panel,#ono-layer) { visibility:
 .btn b, .btn.atk b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; top: auto; } /* 名稱只留給讀屏；圖示已表達用途 */
 .pm-hp { height: 8px; }
 .pm-hp i { width: 100%; background: var(--ui-hp-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 100%)) 0 0); }
-#meter { width: 184px; height: 26px; border: 0; border-radius: 0; background: var(--ui-meter-frame) center / 100% 100% no-repeat; overflow: visible; }
-#meter i { inset: 5px 7px; width: auto; background: var(--ui-meter-fill) left / 100% 100% no-repeat; clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); }
-#meter b { text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .opt input[type=checkbox] { appearance: none; -webkit-appearance: none; margin: 0; width: 70px; height: 36px; background: var(--ui-toggle-off) center / 100% 100% no-repeat; }
 .opt input[type=checkbox]:checked { background-image: var(--ui-toggle-on); }
 .opt input[type=checkbox] { flex: 0 0 70px; }
@@ -228,7 +235,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 .ld-bar i { display: block; height: 100%; width: 0; background: #F4D486; }
 .ld-panel small { font-size: 14px; color: #c9d2dc; letter-spacing: 2px; }
 #ld-reload { display: block; min-height: 44px; margin-top: 10px; padding: 0 16px; border: 1px solid #f4d486; color: #f4d486; background: #0d141c; font: inherit; }
-#menu-gear { z-index: 2; }
+#menu > #menu-gear { z-index: 2; }
 
 /* 設定：條列式（左欄標籤、右欄控制項） */
 .settings { display: grid; grid-template-columns: 90px minmax(0,1fr); column-gap: 10px; row-gap: 14px; align-items: center; justify-items: start; width: 100%; max-width: 340px; margin: 10px auto 0; text-align: left; }
@@ -470,9 +477,29 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 /* Approved title poster and controls, independent of the stage briefing. */
 #title { position: fixed; inset: 0; z-index: 21; background: #0a1016; }
-.title-poster { position: relative; margin: auto; width: min(100vw, max(390px, 56.25dvh)); height: 100dvh; overflow: hidden;
-  background: linear-gradient(#0a101640, #0a101600 32%, #0a101600 72%, #0a101665 89%, #0a1016cd), var(--title-art) 50% 40% / cover; }
-.title-logo { position: absolute; top: calc(env(safe-area-inset-top) + 7dvh); left: 50%; width: min(300px,74%,46dvh); transform: translateX(-50%); isolation: isolate; pointer-events: none }
+.title-poster {
+  --art-y:clamp(30dvh,calc(72dvh - 79vw),35dvh);
+  position:relative; margin:auto; overflow:hidden; height:100dvh;
+  width:min(100vw,60dvh); background:#070e1e;
+}
+.title-poster::before {
+  content:''; position:absolute; inset:0 0 auto; height:calc(var(--art-y) + 7dvh);
+  background:linear-gradient(#081b4955,#0b1d4833),url(../assets/runtime/bg/title_sky.webp) center bottom / cover;
+}
+.title-trio {
+  position:absolute; top:var(--art-y); width:100%; height:auto; left:0; pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 10% 91%,transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 10% 91%,transparent);
+}
+.title-logo {
+  position:absolute; bottom:calc(100% - var(--art-y) - 1dvh);
+  left:50%; width:min(300px,75%,calc(34dvh - var(--safe-t))); transform:translateX(-50%); isolation:isolate; pointer-events:none;
+}
+@media (max-height:480px) {
+  .title-poster { width:min(100vw,72dvh); --art-y:24dvh; }
+  .title-logo { width:28dvh; }
+  .title-poster .title-action-halo { bottom:max(8px,var(--safe-b)); }
+}
 .title-logo img { height: auto; position: relative; display: block; width: 100%; filter: drop-shadow(0 3px 6px #000a) }
 #title .title-flames { position: absolute; left: -18.75%; top: -24.64%; width: 137.5%; height: 149.28%; mix-blend-mode: screen; pointer-events: none }
 /* Menu tools and secondary actions share the primary action’s cut corner. */

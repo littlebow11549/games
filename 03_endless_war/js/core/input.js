@@ -39,6 +39,7 @@ export class Input {
     this.down = new Set(); this.edge = new Map(); this.dirs = new Set(); this.joy = { x: 0, y: 0 }; this.enabled = true;
     this.keys = new Set(); this.mouseAttack = false;
     this.canPlay = () => true;
+    const bondButton = root.querySelector?.('[data-act="bond"]');
     window.addEventListener('keydown', (e) => {
       // Control by itself can be the first half of a Mac secondary click while moving.
       if (e.key === 'Control' && !e.metaKey && !e.altKey) return;
@@ -56,6 +57,7 @@ export class Input {
       if (DIRS[code]) this.dirs.add(code);
       else {
         const action = KEYS[code];
+        if (action === 'bond' && bondButton?.disabled) return;
         if (!this.held(action)) this.edge.set(action, performance.now());
         this.keys.add(code);
       }
@@ -82,10 +84,10 @@ export class Input {
       const act = b.dataset.act;
       const fingers = new Set();
       b.addEventListener('click', e => {
-        if (this.enabled && e.detail === 0 && this.canPlay()) this.edge.set(act, performance.now());
+        if (!b.disabled && this.enabled && e.detail === 0 && this.canPlay()) this.edge.set(act, performance.now());
       });
       b.addEventListener('pointerdown', e => {
-        if (!this.enabled || !this.canPlay() || e.button > 0) return;
+        if (b.disabled || !this.enabled || !this.canPlay() || e.button > 0) return;
         e.preventDefault();
         if (!this.down.has(act)) fingers.clear();
         fingers.add(e.pointerId);

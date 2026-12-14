@@ -62,6 +62,8 @@ export class Game {
   get reduceMotion() { return this.flags.reduce || this.save.data.settings.reduceMotion || matchMedia?.('(prefers-reduced-motion: reduce)').matches; }
 
   resize() {
+    // Keep the portrait drawing buffer when a phone rotates mid-maze.
+    if (this.phase === 'combat' && !this.kaijuOn && innerWidth > innerHeight && this.portraitMaze?.()) return;
     const w = innerWidth, h = innerHeight;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camRig.configure(w / h);
@@ -258,9 +260,14 @@ export class Game {
   frame(now) {
     requestAnimationFrame((t) => this.frame(t));
     const real = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0; this.last = now;
-    if (this.footfalls && (this.paused || this.phase !== 'combat' || this.kaijuOn || this.storyOn ||
+    if (this.footfalls && (this.orientationBlocked || this.paused || this.phase !== 'combat' || this.kaijuOn || this.storyOn ||
         this.pres.cutActive || this.stage?.done || !this.audio?.canSound)) this.footfalls.interrupt();
-    if (this.kaijuOn) { this.input.endFrame(true); return; }
+    // Advance only the wall clock while rotated. Leave manual pause, cut-ins,
+    // cooldowns, and the two-second combo window exactly where they were.
+    if (this.kaijuOn || (this.orientationBlocked && this.phase === 'combat')) {
+      this.input.endFrame(true);
+      return;
+    }
     this.pres.update(real);
     if (!this.openingActive && !this.encounterOn) this.updateMusic();
     // 大招定格期間保留最後一幀，避免重畫靜止的 3D 場景擠掉動畫影格。

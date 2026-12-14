@@ -99,7 +99,8 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           if (back) return;
         }
         const { showLanternEnding } = await import('./ending.js');
-        await showLanternEnding(game, true);
+        // Try playback immediately. The film offers a control if the browser blocks autoplay.
+        await showLanternEnding(game);
         if (one === 'supper' && !back) await mirrorOpening();
         return;
       }

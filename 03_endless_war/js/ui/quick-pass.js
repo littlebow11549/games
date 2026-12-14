@@ -1,3 +1,4 @@
+import { KEYART } from './stage-keyart.js';
 import { t } from '../core/i18n.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
 export function quickPassHref(href, active) {
@@ -53,7 +54,7 @@ export function bindReviewHold(title, request) {
   return () => { cancel(); listeners.abort(); };
 }
 
-export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked, onEnter }) {
+export function mountQuickPass({ root, title, enabled, game, levels, order, stageLabel, picked, onEnter, onBoss }) {
   const doc = root.ownerDocument;
   const href = doc.location.href;
   if (!enabled) {
@@ -72,7 +73,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   const panel = element(doc, 'details', '', 'ew-quick-pass');
   const control = element(doc, 'summary', t('quick.mode'), 'ew-quick-trigger');
   const body = element(doc, 'div', '', 'ew-quick-panel');
-  const explain = element(doc, 'p', t('quick.explain'));
+  const explain = element(doc, 'p', t('quick.explain'), 'ew-quick-info');
   const select = element(doc, 'select');
   select.setAttribute('aria-label', t('quick.stages'));
   for (const id of stages) {
@@ -102,11 +103,34 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     if (game.enterStage) void game.enterStage(id);
     else game.startStage(id, { briefing: false });
   }
+  const encounter = element(doc, 'button', '', 'ew-quick-boss');
+  const targetStage = () => game.phase === 'combat' ? game.stage?.id : select.value;
+  function syncEncounter() {
+    const id = targetStage();
+    // Stage 6 is loaded on demand. Other story-only chapters have no maze.
+    encounter.hidden = !(id === '6-1' || levels[id]) ||
+      (game.phase === 'combat' && !!(game.stage?.awakenFoe || game.stage?.bossDead));
+    encounter.textContent = t(id === '2-1' ? 'quick.elite' : 'dev.jumpBoss');
+  }
+  // A native change event can precede the deferred details toggle.
+  let userPicked = false;
+  control.addEventListener('click', () => { userPicked = false; });
+  select.addEventListener('change', () => { userPicked = true; });
+  function renderStage() {
+    const id = select.value;
+    // Only request art while the tray is open. Story-only stages have no maze.
+    if (!panel.open || !stages.includes(id)) return;
+    if (KEYART[id]) body.style?.setProperty('--stage-art', `url("${new URL("assets/runtime/" + KEYART[id], href).href}?v=${globalThis.EW?.VERSION || ''}")`);
+    explain.textContent = t(id === '6-1' || levels[id] ? 'quick.explain' : 'quick.storyOnly');
+  }
+  select.addEventListener('change', renderStage);
   function refresh() {
     if (!panel.open) return;
     game.input?.reset();
     const current = game.stage?.id ?? picked?.();
-    if (stages.includes(current)) select.value = current;
+    if (!userPicked && stages.includes(current)) select.value = current;
+    if (onBoss) syncEncounter();
+    renderStage();
     feedback.textContent = '';
   }
   panel.addEventListener('toggle', refresh);
@@ -136,9 +160,24 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
       void game.review.run(select.value, btn === fight);
     });
     actions.append(watch, fight);
-    const home = element(doc, 'button', t('map.title'), 'ew-quick-trigger');
+    if (onBoss) {
+      encounter.type = 'button';
+      select.addEventListener('change', syncEncounter);
+      encounter.addEventListener('click', () => {
+        if (encounter.hidden || !canStartReview()) return;
+        const id = targetStage();
+        panel.open = false;
+        void onBoss(id);
+      });
+      actions.append(encounter);
+    }
+    const home = element(doc, 'button', t('map.title'), 'ew-quick-home');
     home.addEventListener('click', () => { panel.open = false; game.review.toMap(); });
-    body.append(home);
+    const heading = element(doc, 'h2', t('quick.mode'), 'ew-quick-heading');
+    const label = element(doc, 'label', t('quick.stages'), 'ew-quick-label');
+    select.id = 'ew-quick-stage';
+    label.setAttribute('for', select.id);
+    body.append(heading, home, label);
   }
   body.append(explain, select, actions, clear, exit, feedback);
   panel.append(control, body);

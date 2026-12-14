@@ -3,7 +3,7 @@
 GPT 重畫後把新檔以同名放進 source，重跑本腳本即可同名換檔（用途 ID 不變）。
 用法：python3 03_endless_war/tools/art/build-runtime.py
 尺寸＝實際顯示尺寸×2；保留透明；PNG 無損最佳化，立繪用 WebP（含 alpha）。"""
-import json, os, sys
+import json, os, sys, subprocess
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -36,11 +36,15 @@ for n in 'common_back common_close dialog_skip common_slider_knob common_slider_
 
 # 標題、劇情卡、載入、決戰背景、頭像（尺寸＝顯示寬×2；WebP）。opts：q＝品質、box＝裁切（頭像：中心 x,y 與邊長）
 AVATAR_BOX = {'weiyan': (450, 330, 540), 'shenting': (450, 370, 540), 'baizhi': (497, 400, 620), 'yueli': (440, 370, 600), 'hailan': (540, 500, 560)}
-items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 640, {'q': 88}))
+items.append(('ui_logo_title', 'logo', 'branding/endless_war_logo06_primary.png', 'ui/ui_logo_title.webp', 960, {'q': 93}))
 for lang in ('en', 'ja'):
-    items.append((f'ui_logo_title_{lang}', 'logo', f'branding/endless_war_logo06_{lang}.png', f'ui/ui_logo_title_{lang}.webp', 640, {'q': 88}))
+    items.append((f'ui_logo_title_{lang}', 'logo', f'branding/endless_war_logo06_{lang}.png', f'ui/ui_logo_title_{lang}.webp', 960, {'q': 93}))
 items.append(('bg_title', 'bg', 'style/endless_war_style01_main-menu_v2.png', 'bg/bg_title.webp', 780, {'q': 70}))
-items.append(('title_trio_v5', 'bg', 'style/endless_war_style01_main-menu_v5.png', 'bg/title_trio_v5.webp', 780, {'q': 80}))
+# One high-density master. AVIF retains full chroma on fine ink lines.
+items.append(('title_sky', 'bg', 'style/endless_war_style01_title_sky.png', 'bg/title_sky.webp', 1254, {'q': 91}))
+title_src = 'style/endless_war_style01_main-menu_v6.png'
+items.append(('title_trio_v6', 'bg', title_src, 'bg/title_trio_v6.avif', 1122))
+items.append(('title_trio_compat', 'bg', title_src, 'bg/title_trio_v6.webp', 930, {'q': 76}))
 for st in '1-2 2-1 2-2 3-1 3-2 4-1 4-2 5-1 5-2'.split():  # AR-050 選關主視覺（1-1 沿用 bg_title）
     items.append((f'keyart_{st}', 'bg', f'keyart/endless_war_keyart_{st}.png', f'bg/keyart_{st}.webp', 780, {'q': 70}))
 items.append(('cg_cg01', 'bg', 'cinematics/endless_war_cg01_prologue-city.png', 'cg/cg01.webp', 780, {'q': 74}))
@@ -118,7 +122,12 @@ for (iid, kind, src, dst, size, *rest) in items:
         if kind == 'portrait': w, h = round(im.width * size / im.height), size
         else: w = h = size
         im = im.resize((w, h), Image.LANCZOS)
-    if dst.endswith('.webp'): im.save(dp, 'WEBP', quality=o.get('q', 86), method=6, alpha_quality=100)
+    if iid == 'title_sky':
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', sp, '-quality', str(o['q']), '-compression_level', '6', dp], check=True)
+    elif dst.endswith('.avif'):
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', sp, '-pix_fmt', 'yuv444p',
+                        '-c:v', 'libaom-av1', '-crf', '32', '-cpu-used', '5', '-still-picture', '1', dp], check=True)
+    elif dst.endswith('.webp'): im.save(dp, 'WEBP', quality=o.get('q', 86), method=6, alpha_quality=100)
     elif is_mask(iid): Image.merge('LA', (Image.new('L', im.size, 255), im.getchannel('A'))).save(dp, optimize=True)
     elif kind == 'icon': im.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(dp, optimize=True)  # 128px 圖示：256 色調色盤（含 alpha），肉眼無差
     else: im.save(dp, optimize=True)

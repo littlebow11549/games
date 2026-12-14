@@ -98,7 +98,7 @@ export function letterSpot(w,h,sx,sy,avoid) {
 }
 
 export function placeLetter(root,sx,sy,avoid) {
-  const hud='#party,#objective,#room-name,#meter,#bossbar,#btn-help,.ew-minimap,#pad button,#dmg-layer .dmg,#ono-layer .ono,#quick-pass';
+  const hud='#party,#objective,#room-name,#bossbar,#btn-help,.ew-minimap,#pad button,#dmg-layer .dmg,#ono-layer .ono,#quick-pass';
   const boxes=[...root.querySelectorAll(hud)].map(el=>el.getBoundingClientRect()).filter(r=>r.width && r.height);
   return letterSpot(innerWidth,innerHeight,sx,sy,boxes.concat(avoid));
 }

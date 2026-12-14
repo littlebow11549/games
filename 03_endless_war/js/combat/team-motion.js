@@ -145,6 +145,129 @@ export class TeamMotion {
     this.clock=0;
     this.history=new WeakMap();
   }
+  // The active model changes immediately. The outgoing colours fold into
+  // the footprint, then the incoming element opens behind the new actor.
+  handoff(from, to, tag) {
+    this.relay = { from:this.palette[from.id], id:to.id, x:to.x, z:to.z,
+      radius:tag?.params.r ?? 1.9, age:0, quiet:this.g.reduceMotion };
+  }
+  drawHandoff(dt) {
+    const relay=this.relay;
+    if (!relay) return;
+    const {x,z,id,radius,from}=relay;
+    relay.age+=dt;
+    const age=relay.age;
+    if (this.g.reduceMotion) relay.quiet=true;
+    const quiet=relay.quiet, life=quiet ? .28 : .60;
+    if (age>=life) { this.relay=null; return; }
+    const t=age/life, fade=1-sat((t-.42)/.58)**2, open=out((age-.04)/.26);
+    const ink=this.palette[id], gold=0xffb13b;
+    const tip=id==='yueli'||id==='weiyan' ? gold : id==='shenting' ? 0xd5b5ff : 0x68f7ff;
+    const stroke=(hue,width,opacity,n,path)=>this.lines.line(hue,width,opacity,n,path);
+    // Broken arcs mark the actual landing radius. Reduced motion only fades
+    // these two low marks; no flying particles, spirals or sudden white disc.
+    for (let side=-1;side<=1;side+=2) {
+      const edge=radius*(quiet ? 1 : .78+.22*out(age/.18));
+      stroke(ink,.11,fade*.75,20,s=>{
+        const a=2.44*(s-.5);
+        return [x+side*edge*Math.cos(a),.105,z+edge*Math.sin(a)];
+      });
+      if (quiet) continue;
+      if (age<.17) {
+        const tuck=out(age/.17);
+        stroke(from,.19,.87*(1-tuck*tuck),22,s=>{
+          const a=1.66*s-1.1+.38*tuck, r=.58+(1-tuck)*(1.65-.7*s);
+          return [x+side*r*Math.cos(a),.13+(1-tuck)*(1-s),z+side*r*Math.sin(a)];
+        });
+      }
+      // Broken brush rings fold across the landing point, leaving a clear
+      // channel through the actor. Each nib travels along a tangent.
+      const heat=fade*open, bright=id==='weiyan'?0xffca52:tip;
+      for(let j=0;j<3;j++){
+        const rad=radius*(.44+j*.21)*(.77+.23*open);
+        const phase=side*.16+age*2.8+j*2.32;
+        const brush=s=>{
+          const a=phase+2.38*s;
+          const r=rad*(.86+.21*s+.037*Math.sin(a*9+j*2)*s);
+          return [x+side*r*Math.cos(a),.105+.075*s,z+side*r*Math.sin(a)];
+        };
+        stroke(ink,j===2 ? .26 : .18,heat*.96,30,brush);
+        stroke(bright,.055,heat*.9,30,brush);
+        stroke(ink,.128,heat,14,s=>{
+          const a=phase+1.15+.85*s;
+          const r=rad*(.97+.39*s);
+          return [x+side*r*Math.cos(a),.16+.34*s*s,z+side*r*Math.sin(a)];
+        });
+      }
+      // Crossed hot flecks continue the tangent of the outer crest.
+      for(let j=0;j<3;j++){
+        const k=out((age-j*.026)/.39), b=side*(j-1);
+        const px=x+side*(.95+.88*k),py=.18+k*(1.63-.49*j),pz=z+b*.87;
+        for(const axis of [-1,1]) stroke(j===1?bright:ink,axis===1 ? .092 : .059,
+          fade*Math.sin(Math.PI*k*.83),4,s=>[px+side*(s-.5)*.42,
+          py+(s-.5)*axis*(axis===1 ? .57 : .21),pz+(s-.5)*.12]);
+      }
+      if (!open) continue;
+      const a=fade*open;
+      if (id==='weiyan') {
+        // Paired flame-feathers. Offset the split gold tips along the spine.
+        for(let j=0;j<3;j++){
+          const spread=(2.24-.31*j)*open;
+          stroke(ink,.28-j*.035,a,22,s=>[x+side*(.45+spread*s),
+            .13+open*(1.4-.34*j)*s*s,z-.12-.85*Math.sin(Math.PI*s)+.37*j*s]);
+          stroke(gold,.095,a*.89,14,s=>[x+side*(.58+spread*s),
+            .18+open*(1.49-.34*j)*s*s,z-.18-.64*Math.sin(Math.PI*s)+.37*j*s]);
+        }
+      } else if(id==='shenting') {
+        // Forked lightning trapped in a narrow pair of vitreous rails.
+        const rail=s=>{
+          const fracture=.12*(Math.sin(51*s+side)+.44*Math.cos(85*s))*Math.sin(s*Math.PI);
+          return [x+side*(.71+open*(1.23*s+fracture)),.13+s*open*2.5,
+            z-.35-s*.58+.105*Math.sin(29*s)];
+        };
+        stroke(ink,.34,a,36,rail);
+        stroke(0xefebff,.096,a,36,rail);
+        for(const j of [-1,1]) stroke(j<0?ink:tip,.097,a*.91,32,s=>{
+          const [px,py,pz]=rail(s);
+          return [px+j*.31*Math.sin(15*s)*Math.sin(Math.PI*s),py,pz+j*.1];
+        });
+        for(const f of [.31,.67]){
+          const [px,py,pz]=rail(f);
+          stroke(tip,.105,a,10,s=>[px+side*s*.65,py+s*.68+.113*Math.sin(17*s),pz]);
+        }
+      } else if(id==='baizhi') {
+        // Three foxfire locks lean outward instead of winding around the face.
+        for(let j=0;j<3;j++) stroke(j===1?tip:ink,.163,a,26,s=>{
+          const u=s*4.2+.5*j;
+          return [x+side*(.68+open*(.45*j+.44*Math.sin(u)+s*.49)),
+            .16+s*open*(2.06-.46*j),z+.2*j-.61*s-.46*Math.sin(s*Math.PI)];
+        });
+      } else if(id==='yueli') {
+        // Pointed stained-glass petals at floor level, edged in dawn gold.
+        for(let j=-1;j<=1;j++) for(let rim=-1;rim<=1;rim+=2)
+          stroke(rim<0?ink:gold,.132,a,20,s=>{
+            const angle=.91*j+rim*.27*Math.sin(s*Math.PI)*(1.24-s);
+            const r=.57+(radius-.57)*s*open;
+            return [x+side*r*Math.cos(angle),.12+.29*s*s,z+r*Math.sin(angle)];
+          });
+      } else if(id==='hailan') {
+        // Crest and foam peel apart into two curling wave tips.
+        for(let j=0;j<3;j++) stroke(j===1?tip:ink,j===0?.29:.116,a,30,s=>{
+          const theta=s*3.82+open*.43;
+          return [x+side*(.6+open*((1.76-.1*j)*s+Math.sin(theta)*.61)),
+            .15+open*(1-Math.cos(theta))*(.68-.11*j),z+.77-1.69*s+.24*j];
+        });
+      }
+      // Tapered flecks linger outside the actor silhouette.
+      for(let j=0;j<5;j++){
+        const u=sat((age-.06-j*.018)/.43), k=out(u);
+        stroke(j%2?ink:tip,.074,Math.sin(u*Math.PI)*fade,4,s=>{
+          const r=.92+k*(.97+.4*Math.sin(j*8))+.14*s;
+          return [x+side*r,.16+(1.79-.34*j)*k+.21*s,z-.85+.39*j];
+        });
+      }
+    }
+  }
   releasePartner() {
     const p=this.partner;
     if (!p) return;
@@ -162,6 +285,7 @@ export class TeamMotion {
     this.partner=null;
   }
   clear() {
+    this.relay=null;
     this.miracle?.clear();
     this.clearRibbons();
   }
@@ -178,6 +302,7 @@ export class TeamMotion {
     this.cast=this.burst=this.cue=null;
   }
   begin(cast) {
+    this.relay=null;
     this.stopCast();
     this.miracle?.clear();
     if(!cast.bond && cast.ult.kind==='miracle'){
@@ -223,6 +348,7 @@ export class TeamMotion {
       this.clearRibbons();
       this.signature.beam=beam;
       this.signature.seals(dt,this.g.foes,true);
+      this.drawHandoff(dt);
       this.lines.commit();
       return;
     }
@@ -265,6 +391,7 @@ export class TeamMotion {
     }
     this.signature?.seals(dt,this.g.foes);
     this.signature?.update(h,party,dt);
+    this.drawHandoff(dt);
     this.lines.commit();
   }
   // Sample positions after movement/collision, never extend a path past a wall.

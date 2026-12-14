@@ -6,9 +6,7 @@
 .ew-polish .wm-label b { font-size:14px; letter-spacing:.04em; color:#fff1ca; }
 .ew-polish .wm-label small { color:#e7dbc7; }
 .ew-polish .wm-node.locked .wm-label b { color:#acb4ba; }
-.ew-polish .ew-quick-panel { border-radius:0; background:linear-gradient(125deg,#142e34,#071724 78%); border-color:#bf935a; }
-.ew-polish .ew-quick-panel :is(button,select),.ew-polish .ew-quick-trigger { border-radius:0; clip-path:var(--cut); }
-.ew-polish .ew-quick-panel button:enabled:active,.ew-polish .ew-guide nav button[aria-selected=true] { color:#ffdf93; background-color:#284044; }
+.ew-polish .ew-guide nav button[aria-selected=true] { color:#ffdf93; background-color:#284044; }
 .ew-polish .ew-guide article kbd { letter-spacing:.05em; color:var(--jade); font-variant-numeric:tabular-nums; }
 .ew-polish .ew-guide nav button { font-size:clamp(13px,3.7vw,16px); }
 .ew-polish :is(#objective,.pm-name,.st-prog,.btn .cd,.key,.ov-card) { font-variant-numeric:tabular-nums; }

@@ -1,5 +1,6 @@
 // 巨獸決戰畫面：橫式側視、城市層、巨獸和 HUD。只負責 DOM 與樣式，不含規則。字串走 i18n（dev.kaiju.*）。
 import { t } from '../core/i18n.js';
+import { clashPainter } from './clash-art.js';
 import { energyTrail } from './arena-art.js';
 
 // Draw the burst once per battle. The four compound paths keep the number
@@ -179,7 +180,7 @@ const CSS = `
 #kj .tg.on{display:block;animation:kjpop .18s cubic-bezier(.2,1.6,.4,1) both}
 #kj .tg.fake{background:radial-gradient(circle,#2a0a08,#7A2E1F);border-color:#b86a4a;box-shadow:0 0 12px #7A2E1F}#kj .tg.fake:before{width:46%;height:46%;background:#140403;box-shadow:none}
 #kj .tg.gone{display:block;pointer-events:none;filter:grayscale(1) brightness(.55);animation:kjfade .25s ease-out both}
-@keyframes kjpop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes kjpop{0%,100%{transform:scale(1)}55%{transform:scale(1.10)}}
 @keyframes kjfade{0%{opacity:.8}100%{opacity:0}}
 #kj.clashing .bgimg:after{background:linear-gradient(#000c,#000d 60%,#000e)}
 #kj .aura{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -223,14 +224,8 @@ const CSS = `
 #kj .sup.on{display:flex}#kj .sup button{min-height:34px;font-size:12px;background:#35705a;color:#fff;border:2px solid #8fd;border-radius:8px;padding:0 10px}
 #kj .tell{position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:6px 18px;border:4px solid #7ad;border-radius:10px;font-size:20px;font-weight:800;background:#0008;display:none}
 #kj .tell.big{border-color:#e55}#kj .tell.on{display:block}
-#kj .k-clash-bolts{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-#kj.clashing .k-clash-bolts{opacity:1}
-#kj .k-clash-bolts path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#kj .k-clash-bolts .l{--bolt:#ffb347}#kj .k-clash-bolts .r{--bolt:#f55367}
-#kj .k-clash-bolts .rim,#kj .k-clash-bolts .branch{stroke:var(--bolt)}
-#kj .k-clash-bolts .rim{stroke-width:6;opacity:.7}
-#kj .k-clash-bolts .core{stroke:#fff4db;stroke-width:1.4}
-#kj .k-clash-bolts .branch{stroke-width:1.2;opacity:.72}
+#kj .k-clash-bolts{position:absolute;left:0;top:15.3846%;width:100%;height:61.5385%;display:none;mix-blend-mode:screen;pointer-events:none}
+#kj.clashing .k-clash-bolts{display:block}
 #kj .orb-fx.cpu-orb,#kj .cpu-orb{filter:hue-rotate(335deg) saturate(1.55)}
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
@@ -316,7 +311,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
   el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><svg class="k-clash-bolts" aria-hidden="true" viewBox="0 0 844 390" preserveAspectRatio="none"><defs><radialGradient id="kjBoltBurst"><stop stop-color="#fffacb"/><stop offset=".23" stop-color="#ffe5a1" stop-opacity=".84"/><stop offset="1" stop-color="#ffaf5c" stop-opacity="0"/></radialGradient></defs><g class="l"><path class="rim"/><path class="core"/><path class="branch"/></g><g class="r"><path class="rim"/><path class="core"/><path class="branch"/></g><circle r="31" fill="url(#kjBoltBurst)"/><path class="kj-bolt-sparks" stroke="#ffe7b1" stroke-width="1.5"/></svg><div class="marks"></div><div class="field"><div class="targets"></div></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><canvas class="k-clash-bolts" aria-hidden="true" width="1266" height="360"></canvas><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
@@ -363,30 +358,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
-  const bolt = q('.k-clash-bolts'), boltGroups = [...bolt.querySelectorAll('g')];
-  let boltStep = -1, boltBalance = -1;
-  v.clashLightning = (balance, ms, still) => {
-    const step = still ? 0 : Math.floor(ms / 130);
-    if (step === boltStep && balance === boltBalance) return;
-    boltStep = step; boltBalance = balance;
-    const x = 422 + (balance - .5) * 288, y = 180 + (still ? 0 : 6*Math.sin(step*.82));
-    const make = (a, b, amp, seed) => Array.from({length:10},(_,i)=>{
-      const f=i/9, j=i>0 && i<9 ? (Math.sin(i*8.93+step*1.77+seed)+.28*Math.sin(i*2.4-step))*amp : 0;
-      return [(a[0]+(b[0]-a[0])*f).toFixed(1),(a[1]+(b[1]-a[1])*f+j).toFixed(1)];
-    });
-    boltGroups.forEach((group,i) => {
-      const path = make(i ? [700,192] : [192,185],[x,y],11,i*4);
-      const d = 'M'+path.map(n=>n.join(' ')).join('L');
-      group.querySelector('.rim').setAttribute('d',d); group.querySelector('.core').setAttribute('d',d);
-      const sign = i ? 1 : -1;
-      group.querySelector('.branch').setAttribute('d',[3,5,7].map((n,k)=>{
-        const [bx,by] = path[n].map(Number), tail = k%2 ? 1 : -1;
-        return 'M'+[bx,by]+'l'+[sign*12,tail*9]+' '+[sign*16,-tail*3]+' '+[sign*14,tail*11];
-      }).join(' '));
-    });
-    const center=bolt.querySelector('circle'); center.setAttribute('cx',x); center.setAttribute('cy',y);
-    bolt.querySelector('.kj-bolt-sparks').setAttribute('d',`M${x-22} ${y-13}l-12-9m${36} 1l7-13m20 27l15-8m-40 34l-7 11m42-26l11 9`);
-  };
+  v.clashLightning = clashPainter(q('.k-clash-bolts'));
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
   // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in
   // time can incur another fetch/decode even after a preload on mobile.

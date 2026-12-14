@@ -743,6 +743,7 @@ export class KaijuBattle {
 
   async endScreen() {
     const { v, m } = this; this.ui = 'end'; v.pauseUI.hidden = true; v.end.classList.add('on');
+    v.end.dataset.result = m.over;
     if (m.over === 'win') this.model?.setDefeated();
     else this.bifangModel?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t(!this.evaluating && m.over === 'win' && (this.form || this.interlude) ? 'story.continue' : 'dev.kaiju.exit')}</button></div>`;

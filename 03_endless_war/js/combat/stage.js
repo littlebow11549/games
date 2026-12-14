@@ -250,7 +250,10 @@ export class Stage {
   }
 
   spawnTelegraphed(id, r) {
-    const site = this.tides?.spawn(r,id);
+    // Use the normal wave, warning and timing for the lighthouse encounter.
+    const site = id === r.elite && this.reviewEliteRoom === r
+      ? { x:r.cx, z:r.z0 + 8 } : this.tides?.spawn(r,id);
+    if (id === r.elite) this.reviewEliteRoom = null;
     const p = site && !outsideRim(r,site.x,site.z,1) ? site : this.spawnPoint(r);
     const tel = this.g.fx.groundArt?.show('spawn', p, 0.9, 0.45) ?? this.g.fx.telegraph({ shape: 'circle', r: 0.9 }, () => p, () => ({ x: 0, z: 1 }), 0.45, COLORS.spawn);
     this.pending.push({ t: 0.45, room: r.id, fn: () => { tel.remove(); if (this.sealed === r.id || this.rooms[r.id].active) { const f = this.spawnNow(id, p.x, p.z); f.room = r.id; } } });
@@ -435,17 +438,32 @@ export class Stage {
   }
 
   /** 開發用：直接把隊伍送到首領房（並解開所有鑰匙）。 */
-  jumpToBoss() {
+  jumpToBoss({ review = false } = {}) {
     const g = this.g;
+    const preview = review && g.evaluating;
+    const r = this.map.byId[this.map.goal];
+    if (preview) {
+      if (this.done || this.awakenFoe || this.bossDead) return;
+      g.input.reset();
+      // Do not respawn a damaged opponent or duplicate the lighthouse wave.
+      if (this.sealed === r.id) return;
+      (g.storySeen ??= new Set()).add(this.id + ':boss_intro');
+      this.pending.length = 0;
+      if (r.elite) this.reviewEliteRoom = r;
+    }
     const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '6-1': ['lens', 'bell'] }[this.id];
     for (const k of keys) this.grant(k);
     this.tides?.retry();
-    const r = this.map.byId[this.map.goal];
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
     g.foes.length = 0; this.sealed = null;
     for (const rm of this.map.rooms) if (this.rooms[rm.id].active) { this.rooms[rm.id].active = false; }
-    g.party.place(r.cx, r.z1 - 3);
-    g.camRig.snap(r.cx, r.z1 - 3);
+    const z = preview ? r.z0 + (r.elite ? 14 : 17) : r.z1 - 3;
+    g.party.place(r.cx, z);
     this.current = null;
+    if (preview) {
+      this.current = r;
+      this.enterRoom(r);
+    }
+    g.camRig.snap(r.cx, preview && this.boss ? z - (g.camRig.portrait ? 8 : 6) : z);
   }
 }

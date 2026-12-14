@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { hailanMazeArt, mountHailanEscort, xiangliuArt } from './stage11-art.js';
 import { createXiangliuMotion } from './xiangliu-motion.js';
 import { contactShadows } from './contact-shadows.js';
-import { shutter } from './city-layer.js';
+import { installShutters } from './city-layer.js';
 import { SCREEN } from '../combat/screen-light.js';
 
 import { ruins } from './tide-ruins.js';
@@ -27,7 +27,7 @@ export function installTideArt(sys) {
   const glow=hex=>keep(new THREE.MeshBasicMaterial({color:hex,...SCREEN}));
   const bronze=solid(0xd39e56), stone=solid(temple?0x184847:0x283b50), ink=solid(0x0f2532);
   const jade=glow(0x6ffff0), amber=glow(0xffb94f);
-  for (const l of stage.activeLocks) keep(shutter(stage.box.locks.get(l.i),['N','S'].includes(l.sideA)));
+  const updateShutters=installShutters(stage,root,keep);
   const shadows=keep(contactShadows(stage,root));
   root.name='TidalDistrict'; g.scene.add(root);
   function mesh(geo,mat,x,y,z,w=1,h=1,d=1) {
@@ -299,6 +299,7 @@ export function installTideArt(sys) {
       }
     },
     update(dt){
+      updateShutters();
       if(!g.reduceMotion) {clock.value+=dt; footsteps();}
       if(court?.image && slabs.length) {
         for(const slab of slabs)slab.visible=true;

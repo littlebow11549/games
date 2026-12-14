@@ -1,0 +1,28 @@
+/* The black stroke follows the same square perimeter as the six control hit regions. */
+#hud #pad .btn.bond {
+  --rail:linear-gradient(135deg,#8d91b0,#26304a 40%,#121b37 64%,#c3b4e2);
+  color:#e0e6fa;opacity:1;
+}
+#hud #pad .btn.bond:is(:disabled,:enabled)::before,#hud #pad .btn.bond::after {content:none;}
+#hud #pad .btn.bond:disabled {cursor:default;opacity:1;}
+#hud #pad .btn.bond .ico {inset:9%;width:82%;height:82%;border-radius:2px;clip-path:var(--face);}
+#hud #pad .bond:disabled .ico {filter:grayscale(.85) brightness(.45);}
+#hud #pad .bond[data-phase=locked] .ico {visibility:hidden;}
+#hud #pad .bond[data-phase=locked] .rail {stroke:#838eab;}
+#hud #pad .bond[data-phase=swap] .rail {stroke:#ffcd67;}
+#hud #pad .bond[data-phase=swap] .ico {filter:saturate(.62) brightness(.62);}
+#hud #pad .bond:enabled {--rail:var(--gold);color:#fff;}
+#hud #pad .bond:enabled .rail {stroke:#fff3ac;stroke-width:9.5;}
+#hud #pad .bond:enabled .ink {stroke-dasharray:none;}
+#hud #pad .bond:enabled .link {display:none;}
+#hud #pad .bond:enabled:is(.on,:focus-visible) {filter:brightness(1.45);}
+#bond-meter {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#hud #pad .bond:enabled b {
+  position:absolute;inset:52% auto auto 50%;transform:translateX(-50%);width:auto;height:auto;
+  clip-path:none;background:#0c1026e6;color:#fff7c9;pointer-events:none;
+  font:900 clamp(10px,calc(.17 * var(--d)),13px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+#party .pm.pair-ready .pm-badge {border-color:#ffe6a8;box-shadow:0 0 6px #ffaf4a;}
+@media (hover:hover) and (pointer:fine) {
+  #hud #pad #bond-meter + kbd.key {top:7%;bottom:auto;left:50%;right:auto;transform:translateX(-50%);font-size:11px;line-height:12px;padding-inline:2px;}
+}

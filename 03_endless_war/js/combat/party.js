@@ -327,13 +327,14 @@ export class Party {
 
   runSkill(s, h, extra) {
     const g = this.g, p = s.params, o = { skill: true, skillId: s.id, ...extra };
+    const handoff = extra.tagIn && g.fx.team?.handoff;
     h.artCue = { name: extra.tagIn ? 'tag' : 'skill', sec: p.time ?? .40, skill: s.kind };
     g.audio?.playRef(s.id);
     const circle = (r, dmg, extraO = {}, groundKind) => {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
       const wave = (s.kind === 'stomp' || s.kind === 'spin_aoe') && g.fx.team?.shock(h, r, s.kind);
       const decal = groundKind && g.fx.groundArt?.show(groundKind, h, r, 0.25);
-      if (!wave && !decal) g.fx.disc(h.x, h.z, r, h.color, 0.25);
+      if (!wave && !decal && !handoff) g.fx.disc(h.x, h.z, r, h.color, 0.25);
     };
     switch (s.kind) {
       case 'party_barrier':
@@ -392,10 +393,10 @@ export class Party {
       }
       case 'landing_aoe': circle(p.r, p.dmg, { knock: p.knock, tagIn: true }); break;
       case 'strike_nearest': { const t = this.nearest(h, p.range); if (t) { g.fx.bolt({ x: t.x, z: t.z - 4 }, t, 0xffffff); this.dealDamage(t, p.dmg, { ...o, stun: p.stun, tagIn: true }); } break; }
-      case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; g.fx.healMagic(h, 1.8, .82, 'mend'); break;
+      case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; if (!handoff) g.fx.healMagic(h, 1.8, .82, 'mend'); break;
       default:
     }
-    if (!g.reduceMotion) g.fx.team?.signature?.trigger(h,s);
+    if (!g.reduceMotion && !handoff) g.fx.team?.signature?.trigger(h,s);
   }
 
   updateDash(dt) {
@@ -522,7 +523,8 @@ export class Party {
     this.bf.onSwitch(from, to);
     const tag = to.def.skills.find((s) => s.slot === 'tagIn');
     if (tag) this.runSkill(tag, to, { tagIn: true });
-    g.fx.disc(to.x, to.z, 1.2, to.color, 0.25);
+    if (g.fx.team?.handoff) g.fx.team.handoff(from, to, tag);
+    else g.fx.disc(to.x, to.z, 1.2, to.color, 0.25);
     setTimeout(() => { this.tagT = 0; }, this.common.tagIn.iframe * 1000);
   }
 }

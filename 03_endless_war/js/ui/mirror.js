@@ -180,11 +180,12 @@ async function collapse(game, frames, music, shots) {
 }
 
 export function showAwakening(game, story, preview = false) {
-  const score = id => { game.menuTrack = id; game.audio?.music(id); };
-  if (preview) score(MIRROR_TRACKS.rescue);
-  return story(preview ? ['cg23'] : ['cg22','cg23'], image => {
-    if (image === 'mirror_ignition' && game.menuTrack !== MIRROR_TRACKS.transformed) score(MIRROR_TRACKS.transformed);
-  });
+  // In the campaign, the light shot already started the score. Keep its cursor.
+  if (preview) {
+    game.menuTrack = MIRROR_TRACKS.rescue;
+    game.audio?.music(game.menuTrack);
+  }
+  return story(preview ? ['cg23'] : ['cg22','cg23']);
 }
 
 export async function runMirror(game, story, left, battle, mazeCleared = false, previewCrossing = false) {

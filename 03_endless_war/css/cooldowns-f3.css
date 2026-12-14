@@ -1,0 +1,22 @@
+/* The parent clips the dial to its diamond and owns the entire hit area.
+   The clock follows simulation time, including pause and hit stop. */
+#hud #pad .btn .cd { display:none; pointer-events:none; }
+#hud #pad .btn.cooling .cd {
+  display:grid; place-items:center; position:absolute; inset:0; z-index:2;
+  transform:none; clip-path:none; border-radius:0; padding:0;
+  color:#fffaf0; font:900 calc(.245 * var(--d)) / 1 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:0;
+  text-shadow:0 1px 2px #000,0 0 4px #03061c;
+  background:radial-gradient(ellipse at center,#060c20be 12%,transparent 48%),
+             conic-gradient(#060d23c9 var(--remaining),#10182c2b 0);
+}
+#hud #pad .swap.cooling .cd { font-size:calc(.29 * var(--aux)); }
+/* Keep the desktop shortcut beneath the digits inside the same key. */
+@media (hover:hover) and (pointer:fine) {
+  #hud #pad .btn.cooling .cd {padding-bottom:18%;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #hud #pad .btn.cooling .cd {background:#080e25c9;}
+}
+body.reduce #hud #pad .btn.cooling .cd,
+#hud #pad[data-still] .btn.cooling .cd {background:#080e25c9;}

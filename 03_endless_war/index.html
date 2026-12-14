@@ -102,7 +102,6 @@
   </div>
   <div id="objective"><span class="tag" data-i18n="hud.objective"></span><span id="obj-text"></span></div>
   <div id="room-name"></div>
-  <div id="meter"><i></i><b></b></div>
   <div id="bossbar" hidden><div class="bb-head"><span data-i18n="banner.boss"></span><div class="bb-name"></div></div><div class="bb-bar"><i></i></div></div>
   <button id="btn-help" class="corner" data-i18n-aria="hud.pause"></button>
   <div id="banner"><b></b><span></span></div>
@@ -125,8 +124,23 @@
     <button class="btn dodge" data-act="dodge" aria-keyshortcuts="Shift Space"><span class="ico" aria-hidden="true"></span><kbd class="key">Space</kbd><b data-i18n="act.dodge"></b></button>
     <button class="btn skill" data-act="skill" aria-keyshortcuts="K R"><span class="ico" aria-hidden="true"></span><kbd class="key">K</kbd><span class="cd"></span><b id="skill-name"></b></button>
     <button class="btn swap" data-act="switch" aria-keyshortcuts="U Tab"><span class="ico" aria-hidden="true"></span><kbd class="key">U</kbd><b data-i18n="act.switch"></b></button>
-    <button class="btn ult" data-act="ult" aria-keyshortcuts="F L O"><span class="ico" aria-hidden="true"></span><kbd class="key">L</kbd><b data-i18n="act.resonance"></b></button>
-    <button class="btn bond" hidden data-act="bond" aria-keyshortcuts="G"><span class="ico" aria-hidden="true"></span><kbd class="key">G</kbd><b data-i18n="act.ult"></b></button>
+    <button class="btn ult" data-act="ult" aria-keyshortcuts="F L O">
+      <span class="ico" aria-hidden="true"></span>
+      <svg id="ult-meter" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 5 H90 Q95 5 95 10 V90 Q95 95 90 95 H10 Q5 95 5 90 V10 Q5 5 10 5 Z" stroke="#654823" stroke-width="9"/>
+        <path class="charge" d="M50 5 H90 Q95 5 95 10 V90 Q95 95 90 95 H10 Q5 95 5 90 V10 Q5 5 10 5 Z" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+      </svg>
+      <kbd class="key">L</kbd><b data-i18n="act.resonance"></b>
+    </button>
+    <button class="btn bond" disabled data-act="bond" aria-keyshortcuts="G" data-i18n-aria="hud.bond">
+      <span class="ico" aria-hidden="true"></span>
+      <svg id="bond-meter" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path class="link" transform="translate(0 1)" d="M41 29 61 49 41 69 21 49Z M59 29 79 49 59 69 39 49Z" stroke="currentColor" stroke-width="5"/>
+        <path class="rail" d="M50 5 H90 Q95 5 95 10 V90 Q95 95 90 95 H10 Q5 95 5 90 V10 Q5 5 10 5 Z" stroke="#f6db9c" stroke-width="8"/>
+        <path class="ink" d="M50 5 H90 Q95 5 95 10 V90 Q95 95 90 95 H10 Q5 95 5 90 V10 Q5 5 10 5 Z" stroke="#050508" stroke-width="5" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+      </svg>
+      <kbd class="key">G</kbd><b aria-hidden="true"></b>
+    </button>
     <button class="btn interact" data-act="interact" hidden><kbd class="key">E</kbd><b data-i18n="act.interact"></b></button>
   </div>
   <div id="hold" hidden><span data-i18n="awaken.prompt"></span><div class="bar"><i></i></div></div>
