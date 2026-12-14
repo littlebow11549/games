@@ -2,10 +2,9 @@
 :root {
   --expedition-plate:url("./expedition-frame.svg") center/100% 100% no-repeat;
   --expedition-next:url("./expedition-arrow.svg");
-  --expedition-gold:#ffd15c;
+  --action-ink:#171522;
 }
-/* Use the original controls, keeping their rectangular hit areas under the new art.
-   Exclude inactive, destructive and secondary actions. */
+/* Keep the existing hit areas and allow composite controls to retain their icons. */
 html body :is(
   #title #title-start, #menu #menu-start:not(.soon),
   #opening #op-play, #story .ed-play, #story .ed-start, #story.mirror-bell footer button,
@@ -19,7 +18,7 @@ html body :is(
   #menu #stage-list button.on, .hero-roster button[aria-pressed=true]
 ):enabled {
   --chevron:var(--expedition-next);
-  color:var(--expedition-gold); font-style:italic; font-weight:700;
+  color:var(--action-ink); font-style:italic; font-weight:700;
   text-shadow:none; border-color:transparent; border-radius:0;
   border-image:none; box-shadow:none; clip-path:none;
   background:var(--action-face,var(--chevron) right 7% center / var(--arrow-width,13px) auto no-repeat, var(--expedition-plate));
@@ -28,7 +27,7 @@ html body :is(
   &:active {filter:brightness(1.23); text-shadow:none;}
   &:focus-visible:not(.initial-focus) {outline:2px solid #ffefbf;outline-offset:-5px;}
 }
-/* The large faces use a lifted ink layer, a condensed caption and two arrowheads. */
+/* Large labels have a short caption above the main line. */
 body #title .title-action-halo {filter:none;}
 html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled {
   --edge-start:9%; --edge-end:16%; --arrow-width:clamp(21px,7vw,30px);
@@ -39,7 +38,7 @@ html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span {
   display:inline-block; pointer-events:none; white-space:nowrap;
   font:700 clamp(24px,7.9vw,32px)/1.14 "PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
   letter-spacing:.25em; transform-origin:left center; transform:skewX(-8deg);
-  text-shadow:none; color:#ffda72;
+  text-shadow:none; color:var(--action-ink);
 }
 html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span:lang(en) {
   text-transform:uppercase; font-size:clamp(15px,5vw,22px); letter-spacing:.045em; transform:skewX(-10deg);
@@ -61,7 +60,7 @@ html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled::before 
   display:block; position:absolute; z-index:0; inset:10% auto auto 10%;
   width:auto; height:auto; padding:0; transform:none; background:none; animation:none;
   font:italic 800 clamp(8px,2.45vw,10px)/1 Arial,sans-serif; letter-spacing:.095em;
-  text-shadow:none; color:#ffebb3; pointer-events:none;
+  text-shadow:none; color:var(--action-ink); pointer-events:none;
 }
 html body #menu #menu-start:not(.soon):enabled:lang(en) > span {font-size:clamp(14px,4.9vw,21px);transform:skewX(-9deg);}
 /* Keep icons, timers, labels and small tab hit areas clear. */
@@ -72,8 +71,8 @@ html body :is(#menu #stage-list button.on,.settings .set-row.diff button.on,
 }
 html body .hero-roster button[aria-pressed=true]:enabled {--edge-start:3px;--edge-end:3px;}
 html body .settings .set-row.diff button.on:enabled::after {content:none;}
-html body #kj .acts button.big:enabled :is(.move-title,.move-note) {color:#ffdb75;}
-html body #kj .acts button.big:enabled .move-note {color:#ffebae;text-shadow:none;}
+html body #kj .acts button.big:enabled :is(.move-title,.move-note) {color:var(--action-ink);}
+html body #kj .acts button.big:enabled .move-note {color:var(--action-ink);text-shadow:none;}
 html body #overlay .ov-actions > button:first-child:not(.danger):enabled {
   justify-content:center; text-align:center; --arrow-width:11px; --edge-start:10px; --edge-end:22px;
 }
@@ -116,7 +115,7 @@ html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.dange
   content:var(--kicker); content:var(--kicker) / "";
   display:block; position:absolute; inset:11% auto auto 10%; width:auto; height:auto;
   max-width:80%; overflow:hidden; white-space:nowrap; pointer-events:none; animation:none;
-  font:italic 800 7px/1 Arial,sans-serif;letter-spacing:.07em; color:#ffebb2;
+  font:italic 800 7px/1 Arial,sans-serif;letter-spacing:.07em; color:var(--action-ink);
   text-shadow:none; background:none; transform:none;
 }
 /* Keyboard order follows grid rows where supported. Keep native handlers and
@@ -155,16 +154,16 @@ html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.dange
 #hud .ew-mm-sealed {fill:#672942;stroke:#ff9ba7;}
 #hud .ew-minimap[data-expanded] .ew-mm-location {margin:4px 12px 12px;text-align:center;}
 
-/* Center the type on the plate, independently of the arrow on the right. */
+/* Offset the type slightly to balance the large arrow on the right. */
 html body #title #title-start[data-caption]:enabled {
   padding-inline:0;justify-content:center;text-align:center;
 }
 html body #title #title-start[data-caption]:enabled::before {
-  inset:8% 0 auto;width:100%;text-align:center;
+  inset:8% auto auto -6px;width:100%;text-align:center;
   font-size:clamp(8px,2.15vw,9px);letter-spacing:.19em;
 }
 html body #title #title-start[data-caption]:enabled > span:is(:lang(zh),:lang(ja),:lang(en)) {
-  position:absolute;left:50%;top:52%;line-height:1;
+  position:absolute;left:calc(50% - 6px);top:52%;line-height:1;
   transform-origin:center;transform:translate(-50%,-50%) skewX(-11deg);
 }
 html body #title #title-start[data-caption]:enabled > span:lang(zh) {
@@ -179,7 +178,7 @@ html body #title #title-start[data-caption]:enabled > span:lang(zh) {
     padding:0;color:transparent;font-size:0;
   }
   html body #title #title-start[data-caption]:enabled:lang(zh)::before {
-    inset:8% auto auto max(25%,calc(50% - 80px));width:auto;
+    inset:8% auto auto max(calc(25% - 6px),calc(50% - 86px));width:auto;
     font-size:clamp(8px,2.24vw,9px);letter-spacing:.045em;
   }
 }
@@ -191,3 +190,72 @@ html body #title #title-start[data-caption]:enabled {
 }
 html body #title #title-start[data-caption]:enabled::before {color:#28202a;}
 html body #title #title-start[data-caption]:enabled > span:not(:lang(zh)) {color:#15131b;}
+
+@font-face {
+  font-family:"EW Sprint JP";
+  src:url("../assets/runtime/fonts/ew-sprint-jp.woff") format("woff");
+  font-weight:900;
+  font-display:swap;
+}
+/* Apply the same plate to navigation, secondary actions and in-game text controls.
+   Map pins, portraits, blessing artwork and the seven combat cells own their graphics. */
+html body :is(
+  #worldmap .ew-tool,#title .ew-tool,#title-replay,#menu .ew-tool,
+  #menu #stage-list button,#opening #op-skip,#story button,
+  #overlay .ov-actions button,#overlay .settings button,#overlay nav button,
+  #overlay .ov-close,#overlay .card.choice,#overlay #ov-extra button:not(.boon),#review-confirm button,
+  #cutin button,.ew-film-skip,.ew-cinematic-action, .st-actions button,
+  #devbar button,#kj .sup button,#kj .acts button,#kj .ctl button,#kj .end button,#kj .card button,
+  .kj-pause-actions button,.kj-pause-toggle,.hero-roster button,
+  #hud #btn-help,#hud #pad .interact,.ew-quick-bar button,
+  .ew-quick-bar .ew-quick-exit, .ew-quick-bar summary,
+  .end-ex button
+) {
+  background:var(--expedition-plate);
+  background-origin:border-box; border-color:transparent; border-image:none; border-radius:0;
+  color:var(--action-ink); text-shadow:none; box-shadow:none;clip-path:none;
+  font-weight:800;font-style:italic;
+  &:disabled {filter:grayscale(1); opacity:.6;}
+  &:active {filter:brightness(.88);}
+  &:focus-visible {outline:2px solid #fff;outline-offset:-3px;}
+}
+/* Highlight the current selection with an ink tab without altering hit testing. */
+html body :is(#overlay .settings button.on, #menu #stage-list button.on,
+ #overlay .ew-guide nav button[aria-selected=true],.hero-roster button[aria-pressed=true]):enabled {
+  background:linear-gradient(116deg,transparent 8%,#17131f 8% 12%,transparent 12%) left 6% center / 42% 78% no-repeat,var(--expedition-plate);
+  background-origin:border-box;
+}
+html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {
+  background:var(--expedition-plate);color:#871723;
+}
+html body #overlay:has(.settings) .ov-card .ov-actions button + button:enabled:not(.danger) {
+  background:var(--expedition-plate);color:var(--action-ink);
+}
+html body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
+ #story .st-map,#story .st-actions button,#cutin .cut-skip,[data-move-film] .ew-film-skip,
+ #kj .card .skip,.kj-pause-toggle):enabled::before {background:none;box-shadow:none;}
+html body #hud #btn-help:enabled::before {display:none;}
+html body #hud #btn-help:enabled::after {
+  background:var(--action-ink);box-shadow:9px 0 var(--action-ink);
+}
+html body #overlay .ov-card .ov-close::before,html body #overlay .ov-card .ov-close::after {background:var(--action-ink);}
+html body #kj.kj-review .acts button:enabled :is(.move-title,.move-note),
+html body #menu #stage-list button:enabled :is(b,small,span),
+html body #kj .end.on button:enabled :is(b,span) {color:var(--action-ink);text-shadow:none;}
+html body #worldmap .wm-node.open .wm-label {
+  background:var(--expedition-plate);border:0;color:var(--action-ink);font-style:italic;
+}
+html body #worldmap .wm-node.open .wm-label :is(b,small) {color:inherit;text-shadow:none;}
+html body :is(button,summary,.ew-quick-exit):lang(ja):not(.boon,.pm,.wm-node,.btn,.ew-mm-toggle),
+html body #title #title-start[data-caption]:enabled > span:lang(ja),
+html body #menu #menu-start:enabled > span:lang(ja),
+html body #worldmap .wm-node.open .wm-label:lang(ja) {
+  font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif !important;
+  font-weight:900 !important;
+}
+/* The review trigger keeps a 44px touch target around the compact plate. */
+html body .ew-quick-bar summary.ew-quick-trigger {background-size:100% 77%;}
+html body .ew-quick-bar summary.ew-quick-trigger::after {content:none;}
+html body .ew-quick-bar summary.ew-quick-trigger::before {background:currentColor;}
+html body .ew-quick-bar button.ew-quick-home {padding-inline:12px;}
+html body #overlay .hero-roster button span {color:inherit;background:none;text-shadow:none;}

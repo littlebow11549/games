@@ -30,9 +30,16 @@ fs.mkdirSync(out,{recursive:true});
       await f.locator(title+' span').waitFor();
       assert.ok(old.width>0 && old.height>=44);
       const label=await f.locator(title+' span').boundingBox();
-      assert.ok(Math.abs((label.x+label.width/2)-(old.x+old.width/2))<1);
+      assert.ok(Math.abs((label.x+label.width/2)+6-(old.x+old.width/2))<1);
       assert.ok(label.x>=old.x && label.x+label.width<=old.x+old.width*.88);
       assert.match(await f.locator(title).evaluate(b=>getComputedStyle(b).backgroundImage),/start-plate/);
+      if(lang==='ja') {
+        const font=await f.locator(title+' span').evaluate(async el=>{
+          await document.fonts.ready;
+          return [getComputedStyle(el).fontWeight,document.fonts.check('900 20px "EW Sprint JP"',el.textContent)];
+        });
+        assert.deepEqual(font,['900',true]);
+      }
       await shot('title');
       await f.locator(title).tap();
       await f.locator('#opening').waitFor();
@@ -46,6 +53,12 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(Object.values(keys).every(k=>k.hit));
       assert.ok(keys.ult.y<keys.switch.y && keys.switch.y<keys.attack.y && keys.attack.y<keys.skill.y && keys.skill.y<keys.dodge.y);
       assert.ok(keys.skill.x<keys.attack.x && keys.bond.x>keys.attack.x && keys.switch.x<keys.cycleTarget.x);
+      const controls=await f.evaluate(()=>['#btn-help','summary.ew-quick-trigger'].map(sel=>{
+        const el=document.querySelector(sel);
+        return [getComputedStyle(el).backgroundImage,getComputedStyle(el,'::after').content];
+      }));
+      for(const [bg] of controls) assert.match(bg,/expedition-frame/);
+      assert.equal(controls[1][1],'none');
       await shot('combat');
       const map=f.locator('.ew-mm-toggle');
       await map.tap();

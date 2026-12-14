@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》H8 全介面金黃按鈕](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h8) · [設定集重編](handoffs/2026-12-14-endless-war-book-sync.md#gold-h8)
+
 [《無盡之戰》H7 金黃短底板與繁中主字](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h7)
 
 [《星之旅途》C16 正式發布](handoffs/2026-12-14-game04-kickoff.md#c16-live) · [正式遊玩](https://littlebow11549.github.io/games/04_idle_party/) · [遊戲參考原圖](../04_idle_party/assets/source/pic/reference/README.md)

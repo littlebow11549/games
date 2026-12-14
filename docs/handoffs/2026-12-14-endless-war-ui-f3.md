@@ -142,3 +142,11 @@ Chromium 觸控模式測 390、320 繁中、375 日文、360 英文，核對按�
 
 依最後的「時尚躍動」字樣及底圖過大回饋，開始遊戲改用專屬金黃短底板、黑色四字、英文小標與斜紋。覆蓋 H6 首頁設計，原觸控範圍、其他按鈕和畫幅保留。css/start-plate.svg 272 × 60，css/start-zh.svg 446 × 100，css/expedition.css 的 --action-face 只在首頁設定。版本 20261214h7，無試稿參數。
 Chromium 320、390、375、360 寬三語檢查標題置中、無重疊和點擊開場。正式圖冊改採 H7 金底黑字。重驗從 [首頁](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h7&lang=zh-Hant) 進入。
+
+## GOLD H8
+
+[遊戲正式入口](https://littlebow11549.github.io/games/03_endless_war/?lang=zh-Hant&v=20261214h8) 使用金黃切角底板、黑色粗斜字與下沿速度紋。大按鈕保留英文小標與箭頭，小按鈕避免擠入第二行。標題主字中心左移 6 CSS px，未改觸控區與畫幅。日文按鈕使用 EW Sprint JP 900 子集，來源及授權在 assets/runtime/fonts。改日文詞庫後用 tools/art/ew-action-jp.py 重建。更新 css/expedition.css、expedition-frame.svg、expedition-arrow.svg 和 js/version.js。
+
+一般文字鍵、工具鍵、地圖地名、評測面板、劇情、出擊、暫停、操作說明、巨獸操作、結算和重試共用樣式。保留青色戰鬥蜂巢、搖桿、地圖、角色頭像和祝福卡插畫。停用灰階，選取有深色記號，離開確認為深紅字。鍵位、數值與存檔不變。
+
+以系統 Chromium 測三語四尺寸首頁與點擊，繁中另測從開場到戰鬥、暫停、地圖、評測換排。重測用 tools/qa/expedition.cjs 及 tools/qa/ui-flow.cjs。仍需實機 Safari 覆核。
