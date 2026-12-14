@@ -6,6 +6,8 @@ import { ASSETS } from '../core/assets.js';
 import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
 
+import { retargetZhuyan, fitZhuyan, groundZhuyan } from './zhuyan-maze-art.js';
+
 const loader = new GLTFLoader();
 const home = new URL('../../assets/runtime/models/', import.meta.url);
 const loading = new Map();
@@ -122,6 +124,22 @@ export async function prepareStageArt(id) {
     if (key.startsWith('enemy')) warmedEnemies.set(key,data);
   }));
   await surfaces;
+}
+
+let zhuyanMaze;
+function loadZhuyanMaze() {
+  if (!zhuyanMaze) zhuyanMaze=Promise.all([load('beast01'),load('beast01-maze')])
+    .then(([legacy, native])=>{
+      if (!legacy || !native) { zhuyanMaze=undefined; return legacy; }
+      try {
+        return {...native, animations:retargetZhuyan(legacy,native), mazeZhuyan:true, legacy};
+      } catch(e) {
+        zhuyanMaze=undefined;
+        console.warn('Zhu Yan maze motion fallback',e);
+        return legacy;
+      }
+    });
+  return zhuyanMaze;
 }
 
 export async function mountSummon(root) {
@@ -610,7 +628,15 @@ export function enableEnemy(foe) {
     if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;
     const model = clone(data.scene);
     model.name = 'Enemy3D_' + key;
-    model.scale.setScalar(foe.def.height / spec[3]);
+    const scale=foe.def.height / spec[3];
+    if (data.mazeZhuyan) {
+      try { fitZhuyan(model,data.legacy.scene,scale); }
+      catch(e) {
+        model.traverse(o=>{ if(o.isSkinnedMesh) o.skeleton.dispose(); });
+        console.warn('Zhu Yan maze scale fallback',e);
+        return attach(data.legacy);
+      }
+    } else model.scale.setScalar(scale);
     const fly = key === 'enemy05';
     if (fly) { model.position.y = .55; bar.position.y += .55; }
     const mats = [];
@@ -624,15 +650,17 @@ export function enableEnemy(foe) {
     mesh.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(c => [c.name,c]));
-    const f = {mixer,clips,spec,mats,action:null,name:null,x:foe.x,z:foe.z,flash:false};
+    const f = {mixer,clips,spec,mats,mazeModel:data.mazeZhuyan?model:null,mazeZhuyan:!!data.mazeZhuyan,action:null,name:null,x:foe.x,z:foe.z,flash:false};
     mesh.userData.enemyArt3D = f;
     mesh.addEventListener('removed', () => {
       mixer.stopAllAction();
       mixer.uncacheRoot(model);
       for (const {n} of mats) n.dispose();
+      if(data.mazeZhuyan) model.traverse(o=>{ if(o.isSkinnedMesh) o.skeleton.dispose(); });
     });
     tickEnemy(foe,0);
   };
+  if (stage.id==='1-2' && key==='beast01' && foe.id==='beast01') return loadZhuyanMaze().then(attach);
   if (warmedEnemies.has(key)) return attach(warmedEnemies.get(key));
   return load(key).then(attach);
 }
@@ -671,4 +699,5 @@ export function tickEnemy(foe, dt) {
     art.flash=flash;
   }
   art.mixer.update(dt);
+  if(art.mazeModel && art.action) groundZhuyan(art.mazeModel,art.name,art.action.getClip().duration,art.action.time,dt);
 }
