@@ -1,5 +1,7 @@
 # 專案交接入口
 
+**2026-12-14｜派工鐵則**　先讀[固定派工順序與工單](../MODULAR_WORKFLOW.md)。總監依第 7 節分派，新增工作歸既有部門，逐項回報百分比與證據。僅更新流程文件，未改產品程式或素材。　[Tripo 分段驗收](references/tripo-workflow.md) 適用角色、場景和道具。
+
 [設定集同步部](handoffs/2026-12-14-endless-war-book-sync.md)　過場或視覺一有更新就同步派工，遊戲上線與畫冊驗收分開追蹤。
 
 《無盡之戰》[f1 鏡淵兩支變身影片](handoffs/2026-12-14-endless-war-films.md)　帝江與神炎畢方。

@@ -4,6 +4,7 @@
 
 | 日期 | 主題 | 適用時機 | 筆記 |
 |---|---|---|---|
+| 2026-12-14 | Tripo 多視圖製作與接入 | 從三視圖、底模、貼圖到接入、發布的逐項查驗 | [分段驗收流程](tripo-workflow.md) |
 | 2026-12-09 | Hollowcore（Kevin Ngo）：一則短指令、GPT Image 透過 API 的 JSON 工作規格、概念畫自動附進每項貼圖、Blender 程式建模賽璐璐角色、程式產生地圖、Gemini 聽覺檢查 | 新遊戲確認期選風格與製作方式、評估美術改走 API | [2026-12-09-hollowcore-fal-anime-shooter.md](2026-12-09-hollowcore-fal-anime-shooter.md) |
 | 2026-12-09 | Claude → Fal → Tripo 一小時 3D roguelike（Ossuary）：一段話需求、生成清單＋批次腳本、程式產生樓層、減面、根骨位移修正、三個評審 agent 打分（character-factory-skills） | 新遊戲確認期選擇呈現方式、3D 批次生成、自我 QA 設計 | [2026-12-09-claude-fal-tripo-pipeline.md](2026-12-09-claude-fal-tripo-pipeline.md) |
 | 2026-12-04 | 勇氣超人全圖規劃、分區密度、高清無縫與環境動畫 | 全圖審稿、分塊重繪、過縫實測 | [1-1 製作經驗](2026-12-04-brave-guy-seamless-stage-maps.md) |
