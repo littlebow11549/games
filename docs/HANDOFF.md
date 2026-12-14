@@ -1,5 +1,7 @@
 # 專案交接入口
 
+全 repo 共用[模塊式開發方式](../MODULAR_WORKFLOW.md)（2026-12-14 起適用 games、cms_system、dream-makers-studio、populove）。
+
 **GPT 接手先讀**：[模塊式製作、遊戲總監與製作方式](GPT_TAKEOVER.md)。
 
 ## 2026-12-14｜跨 repo 模組分工開工規則
