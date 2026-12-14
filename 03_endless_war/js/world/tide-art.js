@@ -211,6 +211,61 @@ export function installTideArt(sys) {
     return mech.clone();
   }
   let bossArt, xiangLoad, xiangDisposed=false;
+  function xiangMotion(model) {
+    const bind=name=>{
+      const bone=model.getObjectByName(name);
+      return bone?.isBone ? [bone,bone.quaternion.clone()] : null;
+    };
+    const body=bind('body'), coil=bind('tail_coil');
+    const heads=Array.from({length:9},(_,i)=>{
+      const n=String(i+1).padStart(2,'0');
+      return [bind('neck_'+n+'_02'),bind('neck_'+n+'_03'),bind('head_'+n)];
+    });
+    if(!body || !coil || heads.some(chain=>chain.some(b=>!b))) return null;
+    const q=new THREE.Quaternion(), e=new THREE.Euler();
+    const rotate=([b,rest],x,y,z)=>b.quaternion.copy(rest).multiply(q.setFromEuler(e.set(x,y,z)));
+    const clamp=THREE.MathUtils.clamp, rad=THREE.MathUtils.degToRad;
+    const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+    // The simulation supplies attack clocks. These angles just pose the verified rig.
+    const apply=(f,clock,speed,reduced)=>{
+      const attack=f.state==='chase'?null:f.atk?.id;
+      const progress=f.state==='windup'?clamp(1-f.t/Math.max(.01,f.w),0,1):0;
+      const recover=f.state==='recover'?1-clamp(f.t/(f.atk?.recover??.5),0,1):0;
+      let drive=0,biteIndex=-1;
+      const moving=attack?0:clamp(speed/2,0,1);
+      const base=clock;
+      if(attack==='xiangliu_headstrike' || attack==='xiangliu_wail' || attack==='xiangliu_bites'){
+        if(f.state==='windup') drive=-.65*smooth(progress/.92);
+        if(f.state==='recover') drive=(1-smooth(recover))*(attack==='xiangliu_wail'?.82:1);
+        if(f.state==='multi'){
+          const t=Math.max(0,-f.t), count=f.targets?.length??1;
+          const elapsed=Math.max(1,count-(f.pending?.length??count));
+          const impact=f.targets?.[elapsed-1]?.at??0;
+          drive=(1-smooth((t-impact)/.22))*.9;
+          if(attack==='xiangliu_bites') biteIndex=elapsed-1;
+        }
+      }
+      const amplitude=reduced?.55:1;
+      const wave=reduced?0:Math.sin(base);
+      rotate(body,rad((.9+moving*1.3)*wave-2.1*drive)*amplitude,0,rad(moving*2.5*wave)*amplitude);
+      rotate(coil,0,0,moving*.055*wave*amplitude);
+      heads.forEach((chain,i)=>{
+        const side=i===0?0:i<5?-1:1;
+        const ripple=reduced?0:Math.sin(base-i*.54);
+        let power=drive;
+        if(attack==='xiangliu_headstrike') power*=i===0?1:i===1||i===5?.5:.2;
+        if(attack==='xiangliu_bites' && biteIndex>=0){
+          const active=[0,1,5,2,6][biteIndex%5];
+          power*=i===active?1:i===0?.45:.17;
+        }
+        power*=amplitude;
+        rotate(chain[0],rad(4.5*power+1.2*ripple),0,rad(side*(moving*1.1*ripple+2*power)));
+        rotate(chain[1],rad(7*power+1.5*ripple),0,rad(side*(1.6*power)));
+        rotate(chain[2],rad(10*power+1.8*ripple),rad(side*2.5*power),0);
+      });
+    };
+    return {apply};
+  }
   function loadXiangliu() {
     const url=new URL('../../assets/runtime/models/beast02.glb',import.meta.url);
     url.search=new URL(import.meta.url).search;
@@ -252,7 +307,9 @@ export function installTideArt(sys) {
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);
       model.visible=false;
-      return {model,dispose,tints:[...materials].filter(m=>m.color).map(m=>[m,m.color.clone()])};
+      const motion=xiangMotion(model);
+      if(!motion){dispose();return null;}
+      return {model,motion,dispose,tints:[...materials].filter(m=>m.color).map(m=>[m,m.color.clone()])};
     }).catch(()=>null); // Optional visual: the original sprite remains on an unavailable GLB.
   }
   const sprites=new Map();
@@ -314,7 +371,7 @@ export function installTideArt(sys) {
         image.position.y=1.33;
         f.mesh.add(image); tokens.push(image);
         f.bar.visible=false; // The dedicated HUD already tracks the boss.
-        const art=bossArt={f,image,display:null,quiet:0,flashed:false,lastX:f.x,lastZ:f.z};
+        const art=bossArt={f,image,display:null,quiet:0,flashed:false,lastX:f.x,lastZ:f.z,motionTime:0,velocity:0};
         if(stage.id==='2-2'){
           xiangLoad??=loadXiangliu();
           void xiangLoad.then(display=>{
@@ -347,14 +404,22 @@ export function installTideArt(sys) {
         const behind=Math.abs(f.x-h.x)<3.4 && h.z<f.z+.65 && h.z>f.z-7;
         const {display}=bossArt;
         if(display){
-          // Nine-head rest art only. Attacks/earlier phases retain the validated sprite.
-          const stationary=Math.hypot(f.x-bossArt.lastX,f.z-bossArt.lastZ)<=.002+.09*dt;
+          const motion=Math.hypot(f.x-bossArt.lastX,f.z-bossArt.lastZ)/Math.max(.001,dt);
           bossArt.lastX=f.x;
           bossArt.lastZ=f.z;
-          const rest=f.state==='chase' || (f.state==='recover' && Math.abs(f.mesh.scale.y-1)<.01);
-          const quiet=f.phase===2 && rest && stationary && !f.down && !f.dead && !behind;
-          bossArt.quiet=quiet?bossArt.quiet+dt:0;
+          bossArt.velocity=THREE.MathUtils.lerp(bossArt.velocity,Math.min(3,motion),1-Math.exp(-11*dt));
+          // The nine-crown rig does not represent the earlier appearance, or obstructed/unknown states.
+          // Tail still uses the original illustration: its live cone does not follow the authored rear-facing flag.
+          const supported=['xiangliu_headstrike','xiangliu_bites','xiangliu_wail'].includes(f.atk?.id);
+          const fighting=['windup','multi','recover'].includes(f.state)&&supported;
+          const safe=f.phase===2 && (f.state==='chase'||fighting) && !f.down && !f.dead && !behind;
+          bossArt.quiet=safe?bossArt.quiet+dt:0;
           display.model.visible=bossArt.quiet>=.24;
+          if(display.model.visible){
+            const cadence=f.state==='chase'?THREE.MathUtils.clamp(bossArt.velocity/2,0,1):0;
+            bossArt.motionTime=(bossArt.motionTime+dt*(2.05+3.25*cadence))%(Math.PI*2);
+            display.motion.apply(f,bossArt.motionTime,bossArt.velocity,g.reduceMotion);
+          }
           image.visible=!display.model.visible;
           const flashed=f.flash>0;
           if(bossArt.flashed!==flashed){
