@@ -36,10 +36,10 @@ const mazeActions = {
     names: ['shoot','tide_cast','tide_glide','hit_to_body_01','football_save'],
   },
 };
-async function rotationClips(model, key, suffix, names) {
+async function rotationClips(model, key, suffix, names, signal) {
   const motion = new URL(key+'-'+suffix+'.json', home);
   motion.search = new URL(import.meta.url).search;
-  const r=await fetch(motion);
+  const r=await fetch(motion,{signal});
   if (!r.ok) throw new Error('Maze motion HTTP ' + r.status);
   const spec=await r.json();
   const bones=new Map();
@@ -103,6 +103,21 @@ async function attachMazeActions(model,key,mazeStyle,original) {
     return null;
   });
   return {...model,animations:actions ? [...original,...actions] : original,mazeStyle,mazeActions:!!actions};
+}
+// Only the non-preview Hailan player requests this optional solo cast.
+// Attach it after the normal mesh and actions; even a hanging request
+// cannot hold the 3D actor, the old combat art, or 2-1 escort initialization.
+let tidalLoading;
+function loadTidalClip(data) {
+  if(!tidalLoading) {
+    const controller=new AbortController();
+    const deadline=setTimeout(()=>controller.abort(),3500);
+    tidalLoading=rotationClips(data,'model05','tidal-cry',['tidal_cry'],controller.signal).catch(e=>{
+      console.warn('Hailan tidal motion fallback',e);
+      return [];
+    }).finally(()=>clearTimeout(deadline));
+  }
+  return tidalLoading;
 }
 function fitMazeBody(model, meters) {
   // Skinned precise bounds need a fresh bind inverse, before and after fit.
@@ -571,6 +586,11 @@ export function enableHero(hero, data, review = false, motion = false) {
     if (data.mazeStyle && clips.has('idle')) { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
     m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32, restFor:0,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
+    if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
+      void loadTidalClip(data).then(result=>{
+        for(const clip of result) clips.set(clip.name,clip);
+      });
+    }
   }
   const a = m.userData.artHero;
   if (a) {
@@ -586,7 +606,20 @@ export function tickHero(hero, party, dt) {
   if (newCue) {
     a.cue = cue;
     a.activeFor = cue ? Math.max(.12, cue.sec || .28) : 0;
+    // Team links also emit an "ult" art cue. Only the exact solo tidal
+    // cast can use this clip, and only if the self-contained clip loaded.
+    const cast=party.cast;
+    a.tidalCue=cue?.name==='ult' && a.mazeStyle==='sea' && a.clips.has('tidal_cry')
+      && cast?.hero===hero && !cast.bond && cast.ult.id==='hailan_ult' ? cue : null;
+    a.tidalCast=a.tidalCue ? cast : null;
+    a.tidalRecovery=0;
     if (!cue) a.speed = 0;
+  }
+  if (a.tidalCast && a.tidalCue===cue) {
+    const phase=a.tidalCast;
+    if (party.cast===phase) a.activeFor=Math.max(0,phase.t)+.16;
+    else if (phase.t<=0) a.activeFor=Math.max(0,.16-a.tidalRecovery);
+    else {a.tidalCue=a.tidalCast=null;a.activeFor=0;} // Interrupted before release.
   }
   // If the Moon sidecar is unavailable, retain the stand-only mesh. Hold
   // a short wait before revealing it again to avoid flicker.
@@ -598,7 +631,9 @@ export function tickHero(hero, party, dt) {
     a.activeFor=Math.max(0,a.activeFor-dt);
     return;
   }
-  const spec = a.activeFor>0 ? (a.mazeStyle && !a.animatedMaze ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
+  const tidal=a.tidalCue && a.tidalCue===cue;
+  const spec = a.activeFor>0 ? (tidal ? ['tidal_cry',0,Infinity,.08] :
+    a.mazeStyle && !a.animatedMaze ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
   const hasCue = !!spec && (!a.mazeStyle || (a.animatedMaze || a.mazeActions) && a.clips.has(spec[0]));
   if (a.mazeStyle) {
     const seal = a.mazeStyle==='moon' && party.g.flags?.artReview && cue?.miracle;
@@ -648,7 +683,15 @@ export function tickHero(hero, party, dt) {
   if (mode==='idle' && a.personalIdle && a.current) a.current.setEffectiveTimeScale(party.g.reduceMotion ? .45 : 1);
   if (mode === 'run' && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / 4.5,.66,1.65));
   // Don't advance past the curated section if the frame crosses its end.
-  a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
+  if (hasCue && a.tidalCast && a.current?.getClip().name==='tidal_cry') {
+    // The game finishes the cast before ticking hero art. Follow its
+    // authoritative countdown, then finish only the rendered hand pose.
+    const phase=a.tidalCast, casting=party.cast===phase;
+    a.current.time=casting ? THREE.MathUtils.clamp(.70-phase.t,0,.70) : .70+a.tidalRecovery;
+    a.current.setEffectiveTimeScale(0);
+    a.mixer.update(dt);
+    if(!casting) a.tidalRecovery=Math.min(.16,a.tidalRecovery+dt);
+  } else a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
   if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);
