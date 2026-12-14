@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》I1 鬥氣交鋒字標增補（審核分支）](handoffs/2026-12-14-endless-war-clash-wordmark.md)
+
 [《無盡之戰》I1 正式版交接與驗收](handoffs/2026-12-14-endless-war-i1.md) · [介面變更紀錄](handoffs/2026-12-14-endless-war-ui-f3.md#gold-i1)
 
 [《無盡之戰》H8 全介面金黃按鈕](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h8) · [設定集重編](handoffs/2026-12-14-endless-war-book-sync.md#gold-h8)

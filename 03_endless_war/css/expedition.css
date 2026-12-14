@@ -106,3 +106,23 @@ html body #title #title-start[data-caption]:enabled > span:lang(ja) {
 html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::before,
 html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::after {content:none;animation:none;}
 html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {color:#841727;}
+
+/* Only the normal giant-duel announcement borrows the Start lettering.
+   No button plate, arrows, new animations, or timing changes. */
+@media (forced-colors:none) {
+  #kj .rush span.rush-wordmark {
+    color:#15131b;font-weight:900;letter-spacing:.05em;
+    transform:skewX(-11deg);text-shadow:0 2px 5px #000;
+    -webkit-text-stroke:.07em #fff0c4;paint-order:stroke fill;
+  }
+  #kj .rush span.rush-wordmark:lang(ja) {
+    font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;
+  }
+  #kj .rush span.rush-wordmark:lang(zh) {
+    width:clamp(136px,43vmin,219px);height:auto;aspect-ratio:4.46;
+    padding:0;transform:none;color:transparent;text-shadow:none;font-size:0;
+    -webkit-text-stroke:0;
+    background:url("./clash-zh.svg") center / contain no-repeat;
+    filter:drop-shadow(0 2px 3px #000c);
+  }
+}
