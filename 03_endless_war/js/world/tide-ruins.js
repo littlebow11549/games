@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { SCREEN } from '../combat/screen-light.js';
 import { randomStream } from './tide-surface.js';
+import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 
 export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   const {map}=sys.s, temple=!!art, rand=randomStream(226);
@@ -219,6 +220,31 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
     roomProp('collapse',rubble,[['S',.28],['N',.31],['E',.63],['W',.73]],2.01,1.21);
     roomProp('boathouse',(x,z,i)=>rack(x,z,i,true),[['S',.15],['S',.85],['N',.14],['W',.42],['E',.49]],1.52,1.00);
     roomProp('market',rack,[['S',.21],['S',.79],['N',.21],['N',.79],['W',.31],['W',.72],['E',.32],['E',.72]],1.52,1.00);
+  }
+
+  // One offshore visual landmark, never a collider or a route.
+  if (sys.s.id==='2-1') {
+    const x=63.92, y=-.63, z=31.40, yaw=-Math.PI/2;
+    const ext={x0:x-1.28,z0:z-3.57,x1:x+2.37,z1:z+3.69}; // Measured GLB bounds after yaw.
+    const clear=map.walk.every(q=>ext.x1<q.x0-.52||ext.x0>q.x1+.52||ext.z1<q.z0-.52||ext.z0>q.z1+.52);
+    if (clear) {
+      const url=new URL('../../assets/runtime/models/half-sunken-fishing-boat.glb',import.meta.url);
+      url.search=new URL(import.meta.url).search;
+      new GLTFLoader().loadAsync(url.href).then(({scene})=>{
+        if (!root.parent || sys.s.g.stage!==sys.s) {
+          scene.traverse(o=>{ if(o.isMesh){o.geometry.dispose();o.material.dispose();} });
+          return;
+        }
+        scene.name='BoathouseFishingBoat';
+        scene.position.set(x,y,z);
+        scene.rotation.y=yaw;
+        scene.traverse(o=>{ if(o.isMesh) {
+          o.receiveShadow=true; o.castShadow=false;
+          keep(o.geometry); keep(o.material);
+        } });
+        root.add(scene);
+      }).catch(e=>console.warn('Optional boathouse boat art:',e));
+    }
   }
 
   // Nine recessed shafts, riveted collars and a moving optical vortex below the lip.

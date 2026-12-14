@@ -145,6 +145,8 @@ export function installTideArt(sys) {
   // Port cargo and temple buttresses are outside the playable hull and door gaps.
   for (const r of map.rooms) {
     for (const side of [-1,1]) {
+      // The eastern boathouse frontage uses the new offshore hull, not repeated cargo.
+      if(!temple && r.id==="boathouse" && side>0) continue;
       const x=side<0?r.x0-2:r.x1+2;
       for (let z=r.z0+1.5;z<r.z1-1;z+=5) {
         if (map.walk.some(q=>x>=q.x0-1.6 && x<=q.x1+1.6 && z>=q.z0-2.3 && z<=q.z1+2.3)) continue;
