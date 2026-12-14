@@ -393,8 +393,8 @@ export class TeamMotion {
     if(cue!==this.cue) {this.cue=cue;this.path.length=0;}
     if(!a?.on || !['attack','skill','tag','dodge'].includes(a.mode))return;
     const spear=a.weapon?.weapon;
-    const hand=a.mode==='dodge' ? a.model :
-      spear ?? (cue.step===1 || h.id==='baizhi' && cue.step!==1 ? a.left : a.right);
+    const left=h.id==='yueli' ? cue.step===0 : cue.step===1 || h.id==='baizhi';
+    const hand=a.mode==='dodge' ? a.model : spear ?? (left ? a.left : a.right);
     if(!hand)return;
     hand.localToWorld(v.set(0,a.mode==='dodge' ? .78 : spear ? 1.02 : .095,0));
     const path=this.path;

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[b1 五人站姿、月璃海瀾出招與相柳五招預覽](handoffs/2026-12-14-endless-war-art-review.md)　使用 `artReview=1`。
+
 [20261214a8xiang: 2-2 Xiangliu maze motion](handoffs/2026-12-14-endless-war-xiangliu-motion.md)
 
 《無盡之戰》[a5 六人 24 招配色與月璃地面法陣](handoffs/2026-12-14-endless-war-art-review.md)　沿用 a4 三模型，技能試看帶 `artReview=1`。

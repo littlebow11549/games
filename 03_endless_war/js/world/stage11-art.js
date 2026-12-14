@@ -1,3 +1,4 @@
+import { castClips,castCue } from './cast-motion.js';
 // Optional 1-1 visual layer. The dungeon, collision, input and combat still own gameplay.
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -116,7 +117,7 @@ function fitMazeBody(model, meters) {
   model.updateMatrixWorld(true);
   return true;
 }
-export function mountHailanEscort(data, root, meters) {
+export function mountHailanEscort(data, root, meters, motion=false) {
   if (data?.mazeStyle!=='sea') return null;
   const model=clone(data.scene);
   if (!fitMazeBody(model,meters)) return null;
@@ -124,7 +125,8 @@ export function mountHailanEscort(data, root, meters) {
   setMeshFlags(model,()=>true);
   root.add(model);
   const mixer=new THREE.AnimationMixer(model);
-  mixer.clipAction(data.animations.find(c=>c.name==='idle')).play();
+  const idle=motion && castClips(data.scene,model,'hailan',limbSolver).find(c=>c.name==='idle');
+  mixer.clipAction(idle||data.animations.find(c=>c.name==='idle')).play();
   mixer.update(0);
   return {model,mixer,dispose(){
     mixer.stopAllAction(); mixer.uncacheRoot(model); model.removeFromParent();
@@ -472,6 +474,10 @@ function makeBasicAttackClips(hero, model, review) {
 const heroCue = (hero, cue) => {
   const caster = hero.id === 'baizhi';
   const rig=hero.mesh.userData.artHero;
+  if (rig?.animatedMaze) {
+    const action=castCue(cue);
+    return action ? [action,0,1,action==='invoke'?.085:.042] : null;
+  }
   const enhanced=rig?.review && rig.clips.has('link_cast');
   if (enhanced) {
     if (cue?.name==='ult') return ['link_cast',0,1,.068];
@@ -535,7 +541,7 @@ function settleMazeActor(a, dt) {
   }
   a.model.position.y=THREE.MathUtils.damp(a.model.position.y,a.restY-offset,34,dt);
 }
-export function enableHero(hero, data, review = false) {
+export function enableHero(hero, data, review = false, motion = false) {
   const m = hero.mesh;
   const cached = m.userData.artHero;
   if (data && cached && cached.review !== review) {
@@ -552,7 +558,10 @@ export function enableHero(hero, data, review = false) {
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
-    if (clips.has('idle') && !data.mazeStyle) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
+    const authored=motion ? castClips(data.scene,model,hero.id,limbSolver) : [];
+    for(const clip of authored) clips.set(clip.name,clip);
+    const animatedMaze=!!data.mazeStyle && clips.has('invoke');
+    if (!authored.length && clips.has('idle') && !data.mazeStyle) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {
@@ -560,13 +569,13 @@ export function enableHero(hero, data, review = false) {
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
     if (data.mazeStyle && clips.has('idle')) { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
-    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32, restFor:0,
+    m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32, restFor:0,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
   const a = m.userData.artHero;
   if (a) {
     a.on = !!data;
-    a.model.visible = a.on && (a.mazeStyle!=='moon' || a.mazeActions);
+    a.model.visible = a.on && (a.mazeStyle!=='moon' || a.animatedMaze || a.mazeActions);
     if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; a.restFor = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
   }
 }
@@ -581,7 +590,7 @@ export function tickHero(hero, party, dt) {
   }
   // If the Moon sidecar is unavailable, retain the stand-only mesh. Hold
   // a short wait before revealing it again to avoid flicker.
-  if (a.mazeStyle==='moon' && !a.mazeActions) {
+  if (a.mazeStyle==='moon' && !a.mazeActions && !a.animatedMaze) {
     const moving=(Number.isFinite(hero.artSpeed)?hero.artSpeed:Math.hypot(hero.vx,hero.vz))>.25;
     const seal = party.g.flags?.artReview && !moving && cue?.miracle && a.activeFor>0;
     a.restFor=seal ? .18 : moving||a.activeFor>0 ? 0 : a.restFor+dt;
@@ -589,8 +598,8 @@ export function tickHero(hero, party, dt) {
     a.activeFor=Math.max(0,a.activeFor-dt);
     return;
   }
-  const spec = a.activeFor>0 ? (a.mazeStyle ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
-  const hasCue = !!spec && (!a.mazeStyle || a.mazeActions && a.clips.has(spec[0]));
+  const spec = a.activeFor>0 ? (a.mazeStyle && !a.animatedMaze ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
+  const hasCue = !!spec && (!a.mazeStyle || (a.animatedMaze || a.mazeActions) && a.clips.has(spec[0]));
   if (a.mazeStyle) {
     const seal = a.mazeStyle==='moon' && party.g.flags?.artReview && cue?.miracle;
     a.model.visible=a.activeFor<=0 || hasCue || seal;
@@ -636,10 +645,11 @@ export function tickHero(hero, party, dt) {
     hero.mesh.userData.artClip = raw;
     hero.mesh.userData.artMotion = mode;
   }
+  if (mode==='idle' && a.personalIdle && a.current) a.current.setEffectiveTimeScale(party.g.reduceMotion ? .45 : 1);
   if (mode === 'run' && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / 4.5,.66,1.65));
   // Don't advance past the curated section if the frame crosses its end.
   a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
-  if (a.mazeActions) settleMazeActor(a,dt);
+  if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);
 

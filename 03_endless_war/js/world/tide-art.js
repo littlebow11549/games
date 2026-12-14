@@ -7,6 +7,7 @@ import { district } from './district.js';
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
 import { hailanMazeArt, mountHailanEscort } from './stage11-art.js';
+import { createXiangliuMotion } from './xiangliu-motion.js';
 import { contactShadows } from './contact-shadows.js';
 import { shutter } from './city-layer.js';
 import { SCREEN } from '../combat/screen-light.js';
@@ -307,7 +308,7 @@ export function installTideArt(sys) {
       model.scale.setScalar(scale);
       model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);
       model.visible=false;
-      const motion=xiangMotion(model);
+      const motion=g.flags?.artReview ? createXiangliuMotion(model) : xiangMotion(model);
       if(!motion){dispose();return null;}
       return {model,motion,dispose,tints:[...materials].filter(m=>m.color).map(m=>[m,m.color.clone()])};
     }).catch(()=>null); // Optional visual: the original sprite remains on an unavailable GLB.
@@ -357,7 +358,7 @@ export function installTideArt(sys) {
     const meters=g.data.heroes.heroes.find(h=>h.id==='hailan')?.stats.height;
     void hailanMazeArt().then(data=>{
       if (disposed || g.stage!==stage) return;
-      escortArt=mountHailanEscort(data,center,meters);
+      escortArt=mountHailanEscort(data,center,meters,g.flags?.artReview);
       escortIcon.visible=!escortArt;
     });
     post.name='EscortZone';
@@ -395,7 +396,7 @@ export function installTideArt(sys) {
       }
       // Never draw a portrait on top of a loaded character, including on retry.
       for(const {hero,portrait} of placeholders) portrait.visible=!hero.mesh.userData.artHero?.model.visible;
-      escortArt?.mixer.update(dt);
+      escortArt?.mixer.update(g.flags?.artReview && g.reduceMotion ? dt*.45 : dt);
       shadows.update();
       updateRuins();
       updateDistrict();
@@ -407,18 +408,23 @@ export function installTideArt(sys) {
           const motion=Math.hypot(f.x-bossArt.lastX,f.z-bossArt.lastZ)/Math.max(.001,dt);
           bossArt.lastX=f.x;
           bossArt.lastZ=f.z;
-          bossArt.velocity=THREE.MathUtils.lerp(bossArt.velocity,Math.min(3,motion),1-Math.exp(-11*dt));
-          // The nine-crown rig does not represent the earlier appearance, or obstructed/unknown states.
-          // Tail still uses the original illustration: its live cone does not follow the authored rear-facing flag.
-          const supported=['xiangliu_headstrike','xiangliu_bites','xiangliu_wail'].includes(f.atk?.id);
-          const fighting=['windup','multi','recover'].includes(f.state)&&supported;
-          const safe=f.phase===2 && (f.state==='chase'||fighting) && !f.down && !f.dead && !behind;
-          bossArt.quiet=safe?bossArt.quiet+dt:0;
-          display.model.visible=bossArt.quiet>=.24;
-          if(display.model.visible){
-            const cadence=f.state==='chase'?THREE.MathUtils.clamp(bossArt.velocity/2,0,1):0;
-            bossArt.motionTime=(bossArt.motionTime+dt*(2.05+3.25*cadence))%(Math.PI*2);
-            display.motion.apply(f,bossArt.motionTime,bossArt.velocity,g.reduceMotion);
+          if(g.flags?.artReview){
+            display.motion(f,dt,motion>.09+.002/Math.max(dt,.001),behind,g.reduceMotion);
+            display.model.visible=!f.dead;
+          }else{
+            bossArt.velocity=THREE.MathUtils.lerp(bossArt.velocity,Math.min(3,motion),1-Math.exp(-11*dt));
+            // The nine-crown rig does not represent the earlier appearance, or obstructed/unknown states.
+            // Tail still uses the original illustration: its live cone does not follow the authored rear-facing flag.
+            const supported=['xiangliu_headstrike','xiangliu_bites','xiangliu_wail'].includes(f.atk?.id);
+            const fighting=['windup','multi','recover'].includes(f.state)&&supported;
+            const safe=f.phase===2 && (f.state==='chase'||fighting) && !f.down && !f.dead && !behind;
+            bossArt.quiet=safe?bossArt.quiet+dt:0;
+            display.model.visible=bossArt.quiet>=.24;
+            if(display.model.visible){
+              const cadence=f.state==='chase'?THREE.MathUtils.clamp(bossArt.velocity/2,0,1):0;
+              bossArt.motionTime=(bossArt.motionTime+dt*(2.05+3.25*cadence))%(Math.PI*2);
+              display.motion.apply(f,bossArt.motionTime,bossArt.velocity,g.reduceMotion);
+            }
           }
           image.visible=!display.model.visible;
           const flashed=f.flash>0;

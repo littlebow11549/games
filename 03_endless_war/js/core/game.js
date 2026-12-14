@@ -103,7 +103,7 @@ export class Game {
       for (const hero of this.party.heroes) {
         heroArt(hero.def.model,id).then(model => {
           if (this.stage !== liveStage) return;
-          enableHero(hero, model, this.cityReview || this.flags.artReview);
+          enableHero(hero, model, this.cityReview || this.flags.artReview, this.flags.artReview);
           const art = hero.mesh.userData.artHero;
           if (art && model) {
             if (this.flags.artReview) lightHero(art,this.fx.ultimates.palette[hero.id]);
