@@ -45,9 +45,11 @@
 body #title .title-action-halo {filter:none;}
 html body #title #title-start[data-caption]:enabled {
   position:relative;justify-content:center;text-align:center;
-  background:url("./start-plate.svg") center / min(80%,272px) 100% no-repeat border-box;
+  background:url("./expedition-arrow.svg") right 11% center / clamp(19px,6.5vw,28px) auto no-repeat,
+    url("./start-plate.svg") center / 88% 100% no-repeat;
+  background-origin:border-box;background-clip:border-box;
   padding:13px 0 3px;border:0;box-shadow:none;clip-path:none;line-height:1;
-  color:#15131b;font-style:normal;text-shadow:none;
+  color:#ffdb73;font-style:normal;text-shadow:none;
 }
 html body #title #title-start[data-caption]:enabled::after {content:none;}
 html body #title #title-start[data-caption]:enabled::before {
@@ -55,7 +57,7 @@ html body #title #title-start[data-caption]:enabled::before {
   position:absolute;z-index:0;inset:8% auto auto -6px;width:100%;height:auto;
   display:block;text-align:center;background:none;transform:none;animation:none;
   font:italic 800 clamp(8px,2.15vw,9px)/1 Arial,sans-serif;letter-spacing:.19em;
-  color:#28202a;pointer-events:none;text-shadow:none;
+  color:#ffebb3;pointer-events:none;text-shadow:none;
 }
 html body #title #title-start[data-caption]:enabled > span {
   display:inline-block;pointer-events:none;white-space:nowrap;
@@ -106,3 +108,24 @@ html body #title #title-start[data-caption]:enabled > span:lang(ja) {
 html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::before,
 html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::after {content:none;animation:none;}
 html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {color:#841727;}
+
+/* Duel phase wordmark, not an interactive button: compact plate, no arrow. */
+@media (forced-colors:none) {
+  #kj .rush span.rush-wordmark {
+    box-sizing:border-box;width:clamp(172px,56vmin,250px);
+    height:clamp(38px,13vmin,56px);max-width:72vw;padding:0 12px;
+    background:url("./clash-plate.svg") center / 100% 100% no-repeat;
+    color:#ffdb73;font-weight:900;font-size:clamp(18px,5.2vmin,27px);
+    letter-spacing:.04em;text-shadow:0 1px 2px #000;transform:none;
+    filter:drop-shadow(0 2px 4px #0009);
+  }
+  #kj .rush span.rush-wordmark:is(:lang(ja),:lang(en)) { font-style:italic; }
+  #kj .rush span.rush-wordmark:lang(ja) {
+    font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;
+  }
+  #kj .rush span.rush-wordmark:lang(zh) {
+    color:transparent;font-size:0;text-shadow:none;
+    background:url("./clash-zh.svg") center / 76% auto no-repeat,
+      url("./clash-plate.svg") center / 100% 100% no-repeat;
+  }
+}
