@@ -127,6 +127,18 @@ async function boot() {
     label.textContent = start.textContent;
     start.replaceChildren(label);
     start.dataset.caption = lang === 'en' ? 'ENDLESS WAR' : 'START GAME';
+    // Only the bottom action row is rebuilt when a dialog changes.
+    const actions = $('#overlay .ov-actions');
+    const captions = new Map([
+      ['pause.helpBtn','GUIDE'], ['btn.cancel','CANCEL'], ['btn.sortie','DEPLOY'],
+      ['btn.retry','RETRY'], ['btn.menu','MENU'], ['btn.next','NEXT STAGE'],
+      ['btn.back','BACK'], ['map.title','WORLD MAP'], ['btn.resume','RESUME'],
+      ['quick.preview','PREVIEW'],
+    ].map(([key,en]) => [t(key),en]));
+    new MutationObserver(() => {
+      const first = actions.firstElementChild;
+      if (first) first.dataset.caption = captions.get(first.textContent.trim()) || 'ACTION';
+    }).observe(actions,{childList:true});
   }
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   const musicToggle = $('#enable-music');

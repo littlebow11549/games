@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1030" viewBox="0 0 800 1030" font-family="'PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',system-ui,sans-serif">
+<title>無盡之戰 · 開始遊戲、戰鬥地圖、蜂巢按鍵與評測面板排列示意</title>
+<defs>
+  <linearGradient id="back" x1="0" x2=".5" y2="1"><stop stop-color="#22233f"/><stop offset=".62" stop-color="#0b1222"/><stop offset="1" stop-color="#181829"/></linearGradient>
+  <linearGradient id="letter" x2="0" y2="1"><stop stop-color="#ffc0e0"/><stop offset=".48" stop-color="#ff90c8"/><stop offset="1" stop-color="#fc52a5"/></linearGradient>
+  <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" stroke="#2ddacf" stroke-opacity=".18" fill="none"/></pattern>
+</defs>
+<rect width="800" height="1030" fill="url(#back)"/>
+<path d="M0 0H366L0 305ZM800 0V558L525 558Z" fill="#b388ff" opacity=".035"/>
+<g fill="#c7cbeb" font-weight="700" font-size="20" letter-spacing="3"><text x="62" y="58">無盡之戰</text><text x="738" y="58" text-anchor="end" font-family="Arial,sans-serif" font-style="italic" font-size="17" fill="#ffaad6">H4  /  UI DESIGN</text></g>
+<g transform="translate(52 84)">
+  <g transform="scale(1.58 1.34)">
+  <defs>
+    <linearGradient id="ink" x2=".7" y2="1">
+      <stop stop-color="#33172f"/><stop offset=".36" stop-color="#1d1120"/><stop offset=".74" stop-color="#21121f"/><stop offset="1" stop-color="#38152c"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#fb499f"/><stop offset=".25" stop-color="#ffc7e7"/><stop offset=".47" stop-color="#a83272"/><stop offset="1" stop-color="#fa63b0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#5e1a42" d="M4 4H423L440 0 421 84 405 98H9L0 100 6 81 5 80 17 22Z"/>
+  <path fill="url(#ink)" d="M5 4H423L439 1 420 83 403 94H10L1 98 8 79 5 80 17 21Z"/>
+  <path fill="url(#edge)" d="M7 6H421L437 2 427 13 426 8H29L19 12ZM1 96 9 92H218L224 89H405L420 82 405 91H225L219 94H9Z"/>
+  <path fill="#f884bf" d="M4 6 16 20 15 23ZM14 88H126L117 90H13Z"/>
+  <path fill="#ffcae9" d="M207 11H347L333 12Z"/>
+  <path fill="#e53f9c" d="M6 77 13 75 6 79ZM436 5 423 55 427 33Z"/>
+</g>
+  <text x="69" y="28" font-family="Arial,sans-serif" font-size="17" letter-spacing="2" font-style="italic" font-weight="800" fill="#ffd5ea">START GAME</text>
+  <g transform="translate(58 101) skewX(-10) scale(1.45 1)" font-weight="1000" font-size="72" letter-spacing="11" stroke-width="1.9">
+    <text x="-1" y="5" fill="#8e2b58" stroke="#8e2b58">開始遊戲</text>
+    <text fill="url(#letter)" stroke="url(#letter)">開始遊戲</text>
+  </g>
+  <g transform="translate(595 41) scale(1.04)">
+  <path fill="#a73372" d="M1 5H7L19 23 3 41H0L12 23Z"/>
+  <path fill="#ff83c4" d="M9 2H21L39 22 17 44H6L27 22Z"/>
+</g>
+</g>
+<g transform="translate(64 294)">
+  <path d="M1 13 13 1H57L63 5H116L122 1H167L179 13V99L167 111H122L116 107H63L57 111H13L1 99Z" transform="scale(1.7)" fill="#00322f"/>
+  <rect x="6" y="6" width="292" height="179" fill="url(#grid)"/>
+  <g transform="scale(1.7)">
+  <path stroke="#13c8be" vector-effect="non-scaling-stroke" d="M1 13 13 1H57L63 5H116L122 1H167L179 13V99L167 111H122L116 107H63L57 111H13L1 99Z"/>
+  <path stroke="#167f7c" vector-effect="non-scaling-stroke" d="M5 37V15L15 5H48M132 5H165L175 15V37M175 74V97L165 107H134M46 107H15L5 97V74"/>
+  <path fill="#26ffed" d="M0 38 4 44V68L0 74ZM180 38 176 44V68L180 74ZM65 4H114L111 7H68ZM65 108H114L111 105H68Z"/>
+  <path fill="#58e3d3" d="M18 101H22L25 105H21ZM25 101H29L32 105H28ZM32 101H36L39 105H35Z"/>
+</g>
+  <text x="22" y="38" fill="#a4f9ef" font-size="20">北</text>
+  <path stroke="#b0fff2" stroke-width="4" d="M258 32h22m-11-11v22M81 69H153V137H218" fill="none"/>
+  <g stroke="#75e6dc" stroke-width="2" fill="#0b534f"><rect x="62" y="53" width="38" height="32" rx="7"/><rect x="134" y="120" width="38" height="32" rx="7"/><rect x="202" y="121" width="30" height="30" rx="7"/></g>
+  <rect x="120" y="40" width="66" height="58" rx="12" stroke="#cbfff6" stroke-width="2.5" fill="#16b9a6"/>
+  <circle cx="153" cy="70" r="18" fill="#061e24" stroke="#ffe39e" stroke-width="1.5"/><path d="M160 57 158 83 151 75 140 74Z" fill="#ffdb81"/>
+</g>
+<g transform="translate(430 246) scale(1.06)">
+<g transform="translate(86 0)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#125b65" stroke="#85fff7" stroke-width="2.2"/><path d="M2 6L16 15L24 24L23 16L31 9L38 12L30 15L27 24L35 16L46 6L42 19L30 25L42 23L37 29L29 30L35 33L30 36L24 45L18 36L13 33L19 30L11 29L6 23L18 25L6 19Z" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g><g transform="translate(0 50.5)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#08232f" stroke="#3b8e98" stroke-width="2.2"/><path d="M4 25Q10 8 29 11L30 5L42 18L26 22L28 17Q14 14 4 25M44 23Q38 40 19 37L18 43L6 30L22 26L20 31Q34 34 44 23" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g><g transform="translate(172 50.5)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#08232f" stroke="#3b8e98" stroke-width="2.2"/><path d="M20 4H28V11H20ZM20 37H28V44H20ZM4 20H11V28H4ZM37 20H44V28H37ZM8 17Q10 10 17 8V12Q14 14 12 17ZM31 8Q38 10 40 17H36L31 12ZM8 31H12L17 36V40Q10 38 8 31M31 40V36L36 31H40Q38 38 31 40M15 24L24 15L33 24L24 33Z" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g>
+<g transform="translate(86 101)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#125b65" stroke="#85fff7" stroke-width="2.2"/><path d="M7 16Q7 12 11 12T15 16V25H7ZM17 11Q17 7 21 7T25 11V25H17ZM27 12Q27 8 31 8T35 12V21L32 25H27ZM37 16Q37 12 40 13T43 17V26L37 29L35 25ZM7 27H22L20 32H10ZM12 34H23L26 27H33L31 32H28V36H35L40 31V35L32 42H16Z" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g><g transform="translate(0 151.5)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#08232f" stroke="#3b8e98" stroke-width="2.2"/><path d="M23 4H39L28 19H42L12 46L21 28H7Z" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g><g transform="translate(172 151.5)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#08232f" stroke="#3b8e98" stroke-width="2.2"/><path d="M20 14L16 10L2 24L16 38L32 22M28 34L32 38L46 24L32 10L16 26" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="none" stroke="#8ab0b7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(86 202)"><path d="M35 4H65Q75 4 80 13L97 42Q101 50 97 58L80 87Q75 96 65 96H35Q25 96 20 87L3 58Q-1 50 3 42L20 13Q25 4 35 4Z" fill="#08232f" stroke="#3b8e98" stroke-width="2.2"/><path d="M4 30L28 12L20 13L43 5L32 25L33 16L12 34L20 23ZM5 39L29 28L18 37ZM7 19L22 8L15 18Z" transform="translate(22 22) scale(1.17)" fill-rule="evenodd" fill="#d3fffe"/></g>
+</g>
+<g font-size="21" fill="#d5eeee"><text x="69" y="535">左下　角色技能</text><text x="69" y="570">右下　合體技</text><text x="502" y="606">上　大招　 下　閃避</text></g>
+<path stroke="#484961" d="M60 647H740"/>
+<text x="62" y="711" font-size="36" font-weight="900" font-style="italic" fill="white">評測模式</text>
+<path fill="#ff70bb" d="M61 724H276L215 728H59Z"/>
+<g transform="translate(60 753)"><path d="M14 1H330L316 85H0Z" fill="#35415d"/><path transform="translate(78 27) scale(1.25)" d="M12 20 4 13 2 4 9 9 12 6 15 9 22 4 20 13ZM8 12 10 14M16 12 14 14" stroke="#f1f3ff" fill="none" stroke-linejoin="round" stroke-width="2.2"/><text x="120" y="54" font-weight="900" font-size="28" fill="#f1f3ff">巨獸戰</text></g><g transform="translate(405 753)"><path d="M14 1H330L316 85H0Z" fill="#8ff8e6"/><path transform="translate(78 27) scale(1.25)" d="M3 4 13 12 3 20ZM16 4V20M21 4V20" stroke="#191d30" fill="none" stroke-linejoin="round" stroke-width="2.2"/><text x="120" y="54" font-weight="900" font-size="28" fill="#191d30">跳到首領</text></g>
+<g transform="translate(60 847)"><g transform="scale(.75 .86)">
+  <defs>
+    <linearGradient id="inkQ" x2=".7" y2="1">
+      <stop stop-color="#33172f"/><stop offset=".36" stop-color="#1d1120"/><stop offset=".74" stop-color="#21121f"/><stop offset="1" stop-color="#38152c"/>
+    </linearGradient>
+    <linearGradient id="edgeQ">
+      <stop stop-color="#fb499f"/><stop offset=".25" stop-color="#ffc7e7"/><stop offset=".47" stop-color="#a83272"/><stop offset="1" stop-color="#fa63b0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#5e1a42" d="M4 4H423L440 0 421 84 405 98H9L0 100 6 81 5 80 17 22Z"/>
+  <path fill="url(#inkQ)" d="M5 4H423L439 1 420 83 403 94H10L1 98 8 79 5 80 17 21Z"/>
+  <path fill="url(#edgeQ)" d="M7 6H421L437 2 427 13 426 8H29L19 12ZM1 96 9 92H218L224 89H405L420 82 405 91H225L219 94H9Z"/>
+  <path fill="#f884bf" d="M4 6 16 20 15 23ZM14 88H126L117 90H13Z"/>
+  <path fill="#ffcae9" d="M207 11H347L333 12Z"/>
+  <path fill="#e53f9c" d="M6 77 13 75 6 79ZM436 5 423 55 427 33Z"/>
+</g><text x="36" y="21" fill="#ffdaed" font-family="Arial,sans-serif" font-weight="800" font-size="12" font-style="italic" letter-spacing="1.4">ENTER STAGE</text><path transform="translate(78 33) scale(1.25)" d="M7 4 20 12 7 20Z" stroke="#ff97d0" fill="none" stroke-linejoin="round" stroke-width="2.2"/><text x="120" y="60" font-weight="900" font-size="28" font-style="italic" fill="#ff97d0">進入關卡</text></g><g transform="translate(405 847)"><path d="M14 1H330L316 85H0Z" fill="#35415d"/><path transform="translate(78 27) scale(1.25)" d="M3 5Q8 4 12 7Q16 4 21 5V19Q16 18 12 21Q8 18 3 19ZM12 7V21" stroke="#f1f3ff" fill="none" stroke-linejoin="round" stroke-width="2.2"/><text x="120" y="54" font-weight="900" font-size="28" fill="#f1f3ff">劇情連播</text></g>
+<text x="64" y="985" fill="#a6adc8" font-size="18">介面配置示意　／　非遊戲截圖</text>
+</svg>

@@ -5,6 +5,7 @@ export function quickPassHref(href, active) {
   const url = new URL(href);
   const settings = new URLSearchParams();
   for (const key of ['lang', 'reduce']) if (url.searchParams.has(key)) settings.set(key, url.searchParams.get(key));
+  if (url.searchParams.get('buttons') === 'pink') settings.set('buttons', 'pink');
   if (active) settings.set('quickpass', '1');
   url.search = settings;
   url.hash = '';

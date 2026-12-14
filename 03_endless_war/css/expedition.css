@@ -62,7 +62,6 @@ html body #menu #menu-start:not(.soon):enabled > span:lang(ja) {
 html body #title #title-start:enabled::after,
 html body #menu #menu-start:not(.soon):enabled::after,
 html body #menu #menu-start:not(.soon):enabled i,
-html body #overlay .ov-actions > button:first-child:enabled:not(.danger)::after,
 html body #overlay .ov-actions > button:first-child:enabled:not(.danger)::before,
 html body .end-ex > button.ew-menu-action:enabled::after {display:none;content:none;animation:none;}
 html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled::before {
@@ -87,6 +86,47 @@ html body #overlay .ov-actions > button:first-child:not(.danger):enabled {
   justify-content:center; text-align:center; --arrow-width:11px; --edge-start:10px; --edge-end:22px;
 }
 html body .ew-quick-panel .ew-quick-actions button:first-child:enabled {--edge-start:10px; --edge-end:10px;}
+/* Smaller actions get a short caption in the same corner. Preserve the
+   original absolute positioning of overlays and the kaiju move's two lines. */
+body #boot .boot-status button, body #loading #ld-reload,
+body #review-confirm button[value=enter],body #overlay #ov-extra button[data-confirm=yes],
+body #story.mirror-bell footer button, body #kj .end button,
+body .kj-pause-actions button:not(.kj-return),body .ew-quick-actions button:first-child {
+  position:relative;
+}
+#boot .boot-status button, #loading #ld-reload {--kicker:"RELOAD";}
+#review-confirm button[value=enter] {--kicker:"REVIEW MODE";}
+#overlay #ov-extra button[data-confirm=yes] {--kicker:"CONFIRM";}
+#opening #op-play {--kicker:"OPENING";}
+#story .ed-play, #story .ed-start {--kicker:"PLAY";}
+#story.mirror-bell footer button:first-child {--kicker:"SHORT";}
+#story.mirror-bell footer button:last-child {--kicker:"LONG";}
+#kj .kj-skip {--kicker:"SKIP";}
+#kj .end button[data-a=retry] {--kicker:"REMATCH";}
+#kj .end button[data-a=exit] {--kicker:"VICTORY";}
+.kj-pause-actions button:not(.kj-return) {--kicker:"RESUME";}
+.ew-quick-actions button:first-child {--kicker:"ENTER STAGE";}
+#overlay .ov-actions button[data-caption] {--kicker:attr(data-caption);}
+html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.danger),
+ #boot .boot-status button, #loading #ld-reload, #review-confirm button[value=enter],
+ #overlay #ov-extra button[data-confirm=yes], #opening #op-play, #story .ed-play, #story .ed-start,
+ #story.mirror-bell footer button, #kj .kj-skip, #kj .end.on[data-result=lose] button:first-child,
+ #kj .end.on:not([data-result=lose]) button:last-child, .kj-pause-actions button:not(.kj-return),
+ .ew-quick-actions button:first-child):enabled {
+  padding-block:13px 4px;
+}
+html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.danger),
+ #boot .boot-status button, #loading #ld-reload, #review-confirm button[value=enter],
+ #overlay #ov-extra button[data-confirm=yes], #opening #op-play, #story .ed-play, #story .ed-start,
+ #story.mirror-bell footer button, #kj .kj-skip, #kj .end.on[data-result=lose] button:first-child,
+ #kj .end.on:not([data-result=lose]) button:last-child, .kj-pause-actions button:not(.kj-return),
+ .ew-quick-actions button:first-child):enabled::after {
+  content:var(--kicker); content:var(--kicker) / "";
+  display:block; position:absolute; inset:11% auto auto 10%; width:auto; height:auto;
+  max-width:80%; overflow:hidden; white-space:nowrap; pointer-events:none; animation:none;
+  font:italic 800 7px/1 Arial,sans-serif;letter-spacing:.07em; color:#ffd1ea;
+  text-shadow:none; background:none; transform:none;
+}
 /* Keyboard order follows grid rows where supported. Keep native handlers and
    icon identities stable. Hide the empty boss slot in story-only chapters. */
 .ew-quick-actions {reading-flow:grid-rows;}
