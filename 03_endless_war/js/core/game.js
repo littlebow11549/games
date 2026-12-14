@@ -101,14 +101,16 @@ export class Game {
     for (const hero of this.party.heroes) enableHero(hero, null);
     if (liveStage.tides || id === '1-1' || id === '1-2' || id === '6-1') {
       for (const hero of this.party.heroes) {
-        heroArt(hero.def.model).then(model => {
+        heroArt(hero.def.model,id).then(model => {
           if (this.stage !== liveStage) return;
           enableHero(hero, model, this.cityReview || this.flags.artReview);
           const art = hero.mesh.userData.artHero;
           if (art && model) {
             if (this.flags.artReview) lightHero(art,this.fx.ultimates.palette[hero.id]);
-            art.nativeScale ??= art.model.scale.clone();
-            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? (this.flags.artReview ? 1.48 : 1.32) : 1.16);
+            if (!art.mazeStyle) {
+              art.nativeScale ??= art.model.scale.clone();
+              art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? (this.flags.artReview ? 1.48 : 1.32) : 1.16);
+            }
           }
         });
       }

@@ -5,6 +5,7 @@ import { district } from './district.js';
 // Portrait tokens represent missing models until the four new rigs arrive.
 import * as THREE from 'three';
 import { t } from '../core/i18n.js';
+import { hailanMazeArt, mountHailanEscort } from './stage11-art.js';
 import { contactShadows } from './contact-shadows.js';
 import { shutter } from './city-layer.js';
 import { SCREEN } from '../combat/screen-light.js';
@@ -245,10 +246,18 @@ export function installTideArt(sys) {
     placeholders.push({hero:h,portrait});
   }
   const escort=sys.data.escort;
+  let escortArt=null, disposed=false;
   if (escort) {
     const post=mesh(ring,jade,escort.x,.08,escort.z,2.6,1,2.6);
     const center=new THREE.Group();center.position.set(escort.x,0,escort.z);root.add(center);
-    token(center,'portraits/avatar_hailan.webp',1.65,1.1);
+    center.name='HailanEscortPoint';
+    const escortIcon=token(center,'portraits/avatar_hailan.webp',1.65,1.1);
+    const meters=g.data.heroes.heroes.find(h=>h.id==='hailan')?.stats.height;
+    void hailanMazeArt().then(data=>{
+      if (disposed || g.stage!==stage) return;
+      escortArt=mountHailanEscort(data,center,meters);
+      escortIcon.visible=!escortArt;
+    });
     post.name='EscortZone';
   }
   return {
@@ -275,7 +284,8 @@ export function installTideArt(sys) {
         slabs.length=0;
       }
       // Never draw a portrait on top of a loaded character, including on retry.
-      for(const {hero,portrait} of placeholders) portrait.visible=!hero.mesh.userData.artHero?.on;
+      for(const {hero,portrait} of placeholders) portrait.visible=!hero.mesh.userData.artHero?.model.visible;
+      escortArt?.mixer.update(dt);
       shadows.update();
       updateRuins();
       updateDistrict();
@@ -306,6 +316,8 @@ export function installTideArt(sys) {
       }
     },
     dispose(){
+      disposed=true;
+      escortArt?.dispose();
       if (g.camRig.temple===stage) g.camRig.temple=null;
       label.remove();
       for(const spr of tokens) spr.removeFromParent();

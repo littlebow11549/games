@@ -18,7 +18,10 @@ for (const item of Object.values(reg)) {
   if (item.kind === 'model' && !['enemy08', 'enemy10', 'miniboss01', 'shard', 'key_item'].includes(item.id)) item.status = 'ready';
 }
 // Mark a rig ready here only when the matching GLB and its clips have been checked.
-add('model04', 'assets/runtime/models/model04.glb', 'model', {status:'placeholder'});
+// These two meshes have Chapter 2-only model/animation contracts; the
+// maze loader enforces scope rather than enabling them on every stage.
+add('model04', 'assets/runtime/models/model04.glb', 'model', { status:'ready', scope:'chapter2-maze' });
+add('model05', 'assets/runtime/models/model05.glb', 'model', { status:'ready', scope:'chapter2-maze' });
 export const ASSETS = reg;
 export const assetPath = (id) => reg[id]?.path ?? null;
 

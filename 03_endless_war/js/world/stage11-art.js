@@ -23,8 +23,77 @@ function load(key) {
   }));
   return loading.get(key);
 }
-export function heroArt(key) {
+export function heroArt(key, id) {
+  if (key === 'model04') return id === '2-1' || id === '2-2' ? moonMazeArt() : Promise.resolve(null);
+  if (key === 'model05') return id === '2-2' ? hailanMazeArt() : Promise.resolve(null);
   return /^model0[1-6]$/.test(key) && ASSETS[key]?.status==='ready' ? load(key) : Promise.resolve(null);
+}
+async function moonMazeArt() {
+  const model=await load('model04');
+  let bones=0;
+  model?.scene.traverse(o=>{if(o.isBone)bones++;});
+  // The approved Moon asset is the original skinned body, without clips.
+  return bones===65 ? {...model,animations:[],mazeStyle:'moon'} : null;
+}
+let hailanLoading;
+export function hailanMazeArt() {
+  if (!hailanLoading) {
+    const motion = new URL('model05-locomotion.json', home);
+    motion.search = new URL(import.meta.url).search;
+    hailanLoading = Promise.all([load('model05'), fetch(motion).then(r => {
+      if (!r.ok) throw new Error('Hailan motion HTTP ' + r.status);
+      return r.json();
+    })]).then(([model, spec]) => {
+      if (!model || spec.schema !== 1 || spec.translationChannels !== 0
+        || spec.targetSha256 !== '03f47289da12932a7ee5644f35c41f415af338931317f82626f93be43efafb1f'
+        || spec.clips?.length !== 2) throw new Error('Invalid Hailan maze inputs');
+      const bones = new Map();
+      model.scene.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o.name); });
+      if (bones.size !== 65) throw new Error('Expected native Hailan skeleton');
+      const clips = spec.clips.map(c => {
+        if (!['idle','run'].includes(c.name) || c.times.length < 2 || c.tracks.length !== 22
+          || !c.times.every((t,i)=>Number.isFinite(t)&&(i===0||t>c.times[i-1]))) throw new Error('Invalid Hailan clip');
+        const seen=new Set(), tracks=c.tracks.map(t => {
+          if (!bones.has(t.joint) || seen.has(t.joint) || t.values.length !== c.times.length * 4
+            || !t.values.every(Number.isFinite)) throw new Error('Invalid Hailan joint track');
+          seen.add(t.joint);
+          return new THREE.QuaternionKeyframeTrack(bones.get(t.joint)+'.quaternion', c.times, t.values);
+        });
+        return new THREE.AnimationClip(c.name,c.times.at(-1),tracks);
+      });
+      if (new Set(clips.map(c=>c.name)).size !== 2) throw new Error('Hailan idle or run missing');
+      return {...model,animations:clips,mazeStyle:'sea'};
+    }).catch(e => { hailanLoading=undefined; console.warn('Hailan maze art fallback',e); return null; });
+  }
+  return hailanLoading;
+}
+function fitMazeBody(model, meters) {
+  // Skinned precise bounds need a fresh bind inverse, before and after fit.
+  // Use the existing maze cast's 1.32 scene units per configured meter.
+  model.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(model,true), height=box.max.y-box.min.y;
+  if (!(height>.01 && Number.isFinite(height) && Number.isFinite(meters) && meters>0)) return false;
+  model.scale.multiplyScalar((meters*1.32)/height);
+  model.updateMatrixWorld(true);
+  box.setFromObject(model,true);
+  model.position.y-=box.min.y;
+  model.updateMatrixWorld(true);
+  return true;
+}
+export function mountHailanEscort(data, root, meters) {
+  if (data?.mazeStyle!=='sea') return null;
+  const model=clone(data.scene);
+  if (!fitMazeBody(model,meters)) return null;
+  model.name='HailanEscortModel';
+  setMeshFlags(model,()=>true);
+  root.add(model);
+  const mixer=new THREE.AnimationMixer(model);
+  mixer.clipAction(data.animations.find(c=>c.name==='idle')).play();
+  mixer.update(0);
+  return {model,mixer,dispose(){
+    mixer.stopAllAction(); mixer.uncacheRoot(model); model.removeFromParent();
+    model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();});
+  }};
 }
 export async function levelArt(id) {
   if (!stageAsset[id]) return {};
@@ -43,7 +112,8 @@ export async function prepareStageArt(id) {
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
-  if ((id==='2-1' || id==='2-2') && ASSETS.model04.status==='ready') actors.push('model04');
+  // Optional 3D must not block stage entry if the mesh or animation is unavailable.
+  if (id==='2-1' || id==='2-2') { void moonMazeArt(); void hailanMazeArt(); }
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = warmTerrain(id);
   await Promise.all(actors.map(async key => {
@@ -384,26 +454,28 @@ export function enableHero(hero, data, review = false) {
   }
   if (!m.userData.artHero && data) {
     const model = clone(data.scene);
+    if (data.mazeStyle && !fitMazeBody(model,hero.def.stats.height)) return;
     setMeshFlags(model, () => true);
     model.name = 'Stage11Hero_' + hero.id;
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
     const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
-    if (clips.has('idle')) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
+    if (clips.has('idle') && !data.mazeStyle) clips.set('idle', relaxedIdle(model, clips.get('idle'), hero.id));
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
-    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null,
+    if (data.mazeStyle==='sea') { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
+    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, restFor:0,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
   const a = m.userData.artHero;
   if (a) {
     a.on = !!data;
-    a.model.visible = a.on;
-    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; }
+    a.model.visible = a.on && a.mazeStyle!=='moon';
+    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; a.restFor = 0; }
   }
 }
 export function tickHero(hero, party, dt) {
@@ -414,6 +486,20 @@ export function tickHero(hero, party, dt) {
     a.cue = cue;
     a.activeFor = cue ? Math.max(.12, cue.sec || .28) : 0;
     if (!cue) a.speed = 0;
+  }
+  // Moon has no approved clips. Hold a short stable wait before showing the
+  // 3D rest pose again, rather than flickering when movement/attacks stop.
+  if (a.mazeStyle==='moon') {
+    const moving=(Number.isFinite(hero.artSpeed)?hero.artSpeed:Math.hypot(hero.vx,hero.vz))>.25;
+    a.restFor=moving||a.activeFor>0?0:a.restFor+dt;
+    a.model.visible=a.restFor>=.18;
+    a.activeFor=Math.max(0,a.activeFor-dt);
+    return;
+  }
+  // Sea locomotion is valid; combat motions still use the existing presentation.
+  if (a.mazeStyle==='sea') {
+    a.model.visible=a.activeFor<=0;
+    if (!a.model.visible) { a.activeFor=Math.max(0,a.activeFor-dt); return; }
   }
   const hasCue = a.activeFor > 0 && !!heroCue(hero,cue);
   const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
@@ -428,6 +514,7 @@ export function tickHero(hero, party, dt) {
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
     const blend = spec?.[3] ?? (mode === 'run' ? .13 : .16);
+    if(a.mazeStyle==='sea' && !a.current) a.mixer.stopAllAction();
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
     if (spec) {
       const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
