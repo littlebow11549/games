@@ -217,3 +217,23 @@ body.entry-active {overflow:hidden}
 #entry-screen[data-layout="compact"][data-mode="return"] .entry-card .entry-primary {margin-top:0}
 #entry-screen[data-layout="compact"][data-mode="return"] .entry-fold summary {font-size:12px}
 #entry-screen[data-layout="compact"][data-mode="return"] .entry-detail-body {max-height:min(21dvh,145px)}
+
+/* Match the initial expedition action width, including the compact receipt. */
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] .entry-actions {
+ display:block;width:min(82%,320px);padding:0 0 min(1.5vh,12px);border:0;background:none;text-align:center;
+}
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] #entry-location {
+ display:table;max-width:100%;margin:0 auto 5px;padding:3px 9px;background:#241934ec;border-radius:5px 2px;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card {
+ --entry-action-width:0px;
+ position:relative;padding-bottom:4px;row-gap:0;grid-template-columns:minmax(0,1fr);
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card .entry-primary {
+ grid-column:1/-1;grid-row:6;justify-self:center;aspect-ratio:auto;
+ width:min(calc(var(--entry-content-width, 100vw) * .82 - 32.8px),320px);
+ margin:1px 0 2px;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-fold summary {min-height:44px}
+#entry-screen[data-layout="compact"][data-mode="return"] #entry-content {container-type:inline-size}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card .entry-primary {width:min(82cqw,320px)}

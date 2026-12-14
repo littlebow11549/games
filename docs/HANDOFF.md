@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》C22–C30：遠征入口、編隊、道具、巡遊大招、商城與配樂審稿](handoffs/2026-12-14-game04-field-review.md)
+
 [《星之旅途》C22 入口讀取與歸隊面板](handoffs/2026-12-14-game04-kickoff.md#c22-entry)
 
 [《星之旅途》C20 標題鋼琴與 BGM 接入](handoffs/2026-12-14-game04-music.md)

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280"><defs>
+  <linearGradient id="shell" x2=".78" y2="1"><stop stop-color="#934d9a"/><stop offset=".38" stop-color="#562568"/><stop offset="1" stop-color="#271644"/></linearGradient>
+  <linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#fff7bd"/><stop offset=".3" stop-color="#ffd878"/><stop offset=".65" stop-color="#c87845"/><stop offset=".85" stop-color="#f6bd67"/><stop offset="1" stop-color="#92543c"/></linearGradient>
+  <radialGradient id="mist"><stop stop-color="#c13af4" stop-opacity=".62"/><stop offset="1" stop-color="#ad49f0" stop-opacity="0"/></radialGradient>
+  <g id="gem"><path d="M0-49 13-16 48-14 23 9 32 44 0 25-31 44-24 9-47-14-12-16Z" fill="#cc50b8" stroke="#fbc2eb" stroke-width="2.1" stroke-linejoin="round"/>
+   <path d="M0-48 1-1-12-16ZM48-14 1-1 13-16ZM32 44 1-1 23 9ZM-31 44 1-1 0 25ZM-47-14 1-1-24 9Z" fill="#f594e8"/>
+   <path d="M0-48 1-1 13-16ZM48-14 1-1 23 9ZM32 44 1-1 0 25ZM-31 44 1-1-24 9ZM-47-14 1-1-12-16Z" fill="#8d2e9d"/>
+   <path d="M0-46-11-15-45-14 0-1 30 42 24 10M0-1 47-14" fill="none" stroke="#ffdef3" stroke-width="1.1" opacity=".85"/></g>
+  <path id="glint" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z" fill="#fff1be"/>
+ </defs><ellipse cx="143" cy="147" rx="140" ry="134" fill="url(#mist)"/><ellipse cx="149" cy="247" rx="108" ry="22" fill="#2d132b" opacity=".36"/><path d="M55 146 101 114 236 126 251 155 225 173Z" fill="#5c255f" stroke="url(#gold)" stroke-width="6"/>
+  <path d="M55 146 225 171 251 155 236 222 218 242 66 217Z" fill="url(#shell)" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M225 171 218 242 236 222 251 155Z" fill="#381847" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M68 154 78 216m126-48-4 65M60 176l165 25m-160-7 157 24" stroke="url(#gold)" stroke-width="4" fill="none"/>
+  <path d="M107 180 166 189 155 216 116 210Z" fill="#6f3c73" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M131 189l5 5 7 2-7 2-1 7-4-6-7-2 6-2Z" fill="#ffe4a5"/><use href="#gem" transform="translate(98 141) rotate(-17) scale(0.62)"/><use href="#gem" transform="translate(137 122) rotate(-8) scale(0.89)"/><use href="#gem" transform="translate(178 129) rotate(19) scale(0.74)"/><use href="#gem" transform="translate(202 150) rotate(16) scale(0.59)"/><use href="#gem" transform="translate(149 148) rotate(6) scale(0.62)"/><use href="#gem" transform="translate(55 192) rotate(-17) scale(0.35)"/><use href="#gem" transform="translate(242 203) rotate(12) scale(0.33)"/><use href="#glint" transform="translate(67 97) scale(0.82)"/><use href="#glint" transform="translate(207 90) scale(0.66)"/><use href="#glint" transform="translate(161 73) scale(0.52)"/><use href="#glint" transform="translate(111 103) scale(0.32)"/></svg>

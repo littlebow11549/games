@@ -1,25 +1,31 @@
-import {mountMusic} from './music.js?v=music-b2';
-import {mountTraining, renderRoster} from './party-ui.js';
+import {paintRosterMarch} from './roster-march.js?v=preview-c25';
+import {mountMusic} from './music.js?v=music-c28';
+import {mountTraining, renderRoster} from './party-ui.js?v=preview-c25';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
-import {openSession} from './session.js?v=atlas-1';
+import {openSession} from './session.js?v=preview-c25';
 import {createEntry} from './entry.js?v=entry-c22';
 import {recommendFormation} from './formation.js?v=atlas-1';
-import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
+import {ROSTER, DRAW_RATES} from './model.js?v=preview-c25';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-live-1';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-pack-2';
 import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
 import {mountArchive} from './archive-ui.js';
-import {createScene} from './scene.js?v=atlas-1';
+import {createScene} from './scene.js?v=preview-c25';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
+const rosterMarch=search.get('party')==='march';
+const randomEncounters=search.get('preview')==='1'&&search.get('encounters')==='1';
+const castEncore=search.get('fx')==='cast';
+const lessMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let marchFrame=-Infinity;
 const dev = search.get('dev') === 'all';
 const music = mountMusic();
-const entry = createEntry({dev, music, compact: search.get('entry') === 'compact', start: () => el('start').click()});
+const entry = createEntry({dev:dev||randomEncounters, music, compact: search.get('entry') === 'compact', start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
@@ -55,7 +61,7 @@ function setCover(title, text, action, paused) {
 }
 
 function paint(view) {
-  music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
+  music.field((Object.hasOwn(pools,dialogMode) || dialogMode === 'history') ? 'summon' : playing && !view.readOnly ? (view.phase === 'battle' ? ((view.stage % 3 === 0 && view.enemy?.elite || view.enemy?.ultimate) ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
   const dungeon = getDungeon(view.stage);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
@@ -96,7 +102,7 @@ function paint(view) {
   el('enemy').hidden = !view.enemy || !started;
   if (view.enemy) {
     el('enemy-name').textContent = view.enemy.name;
-    el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.elite ? '精英' : '巡獸';
+    el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.rankLabel || (view.enemy.elite ? '精英' : '巡獸');
     el('enemy-hp').max = view.enemy.maxHp;
     el('enemy-hp').value = view.enemy.hp;
   }
@@ -146,7 +152,8 @@ function paint(view) {
       else trainer.update(view);
       return;
     }
-    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
+    if (dialogMode==='roster' && drag?.ghost && !view.readOnly && view.phase !== 'battle') return;
+    const inventory = ['armory','roster'].includes(dialogMode)?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
     const pool = getBannerInfo(dialogMode);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
@@ -274,7 +281,7 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
-    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId);return;
+    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,rosterMarch);return;
   }
   const queen = ROSTER.find(h=>h.rarity==='RAINBOW');
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
@@ -290,10 +297,11 @@ function drawDialog(v) {
 }
 
 function openPanel(type,source=null){
+  cancelRosterDrag();
   if(type==='return-pool')type=chosenPool;
   if(Object.hasOwn(pools,type))chosenPool=type;
   trainer=null;
-  const titles={training:'隊員養成',armory:'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
+  const titles={training:'隊員養成',armory:'道具欄',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
@@ -334,6 +342,23 @@ document.addEventListener('click',event=>{
     el('panel-body').querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
   }
   else if(btn.dataset.bannerKind)act('bannerDraw',{kind:btn.dataset.bannerKind,count:Number(btn.dataset.bannerCount),bannerId:btn.dataset.bannerId});
+  else if(btn.hasAttribute('data-manual-formation')){
+    const seat=el('panel-body').querySelector('.atlas-seats [aria-pressed="true"]');
+    seat?.scrollIntoView({block:'nearest'});
+    seat?.focus({preventScroll:true});
+  }
+  else if(btn.dataset.dragCandidate){
+    if (btn === lastDraggedGrip) return;
+    inspectId=btn.dataset.dragCandidate;
+    paint(session.snapshot());
+    const swap=el('panel-body').querySelector('[data-swap="'+inspectId+'"]');
+    if(swap){swap.scrollIntoView({block:'nearest'});swap.focus({preventScroll:true});}
+    else notice('先選上方同列的席位，再點換入。');
+  }
+  else if(btn.hasAttribute('data-member-equip') || btn.dataset.memberRemove){
+    const kit=btn.closest('[data-member-kit]');
+    act('equipWeapon',{weaponId:btn.dataset.memberRemove || kit.querySelector('select').value,heroId:btn.dataset.memberRemove?'':kit.dataset.memberKit});
+  }
   else if(btn.dataset.equipWeapon)act('equipWeapon',{weaponId:btn.dataset.equipWeapon,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});
   else if(btn.dataset.source)openPanel('archive',Number(btn.dataset.source));
   else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
@@ -374,6 +399,65 @@ document.addEventListener('click',event=>{
     started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
+// A dedicated grip keeps normal touch scrolling and card selection intact.
+let drag=null, lastDraggedGrip=null;
+const rosterBody=el('panel-body');
+function cancelRosterDrag(){
+  if(!drag)return;
+  cancelAnimationFrame(drag.frame);
+  drag.ghost?.remove();
+  rosterBody.querySelector('.atlas-drop-hover')?.classList.remove('atlas-drop-hover');
+  drag=null;
+}
+function dragTarget(x,y){return document.elementFromPoint(x,y)?.closest('[data-slot-select]');}
+function drawRosterDrag(){
+  if(!drag?.ghost)return;
+  const {x,y,ghost}=drag;
+  const bounds=rosterBody.getBoundingClientRect();
+  if(y<bounds.top+52)rosterBody.scrollTop-=10;
+  else if(y>bounds.bottom-52)rosterBody.scrollTop+=10;
+  ghost.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-120%)';
+  const to=dragTarget(x,y);
+  rosterBody.querySelector('.atlas-drop-hover:not(:hover)')?.classList.remove('atlas-drop-hover');
+  for(const seat of rosterBody.querySelectorAll('[data-slot-select]')){
+    seat.classList.toggle('atlas-drop-hover',seat===to);
+  }
+  drag.frame=requestAnimationFrame(drawRosterDrag);
+}
+rosterBody.addEventListener('pointerdown', e=>{
+  const grip=e.target.closest('[data-drag-candidate]');
+  if(!grip||drag||e.button!==0)return;
+  grip.setPointerCapture(e.pointerId);
+  drag={grip, active:e.pointerId, id:grip.dataset.dragCandidate, startX:e.clientX, startY:e.clientY,x:e.clientX,y:e.clientY};
+});
+rosterBody.addEventListener('pointermove', e=>{
+  if(drag?.active!==e.pointerId)return;
+  drag.x=e.clientX; drag.y=e.clientY;
+  if(!drag.ghost && Math.hypot(drag.x-drag.startX,drag.y-drag.startY)>7){
+    drag.ghost=document.createElement('span');
+    drag.ghost.className='atlas-drag-ghost';
+    drag.ghost.textContent=ROSTER.find(h=>h.id===drag.id).name;
+    el('panel').appendChild(drag.ghost);
+    drawRosterDrag();
+  }
+});
+rosterBody.addEventListener('pointerup', e=>{
+  if(drag?.active!==e.pointerId)return;
+  const {ghost,grip,id}=drag;
+  const to=ghost&&dragTarget(e.clientX,e.clientY);
+  cancelRosterDrag();
+  if(!ghost)return;
+  lastDraggedGrip=grip;
+  setTimeout(()=>{if(lastDraggedGrip===grip)lastDraggedGrip=null;},250);
+  if(!to)return;
+  const dest=Number(to.dataset.slotSelect), view=session.snapshot();
+  if(view.readOnly||view.phase==='battle'){notice('交戰或唯讀期間不能換人。');return;}
+  if(view.party[dest]?.row!==ROSTER.find(h=>h.id===id)?.row){notice('只能換入相同前後排的席位。');return;}
+  slot=dest; inspectId=id; act('swap',{slot,id});
+  rosterBody.querySelector('[data-slot-select="'+dest+'"]')?.focus({preventScroll:true});
+});
+rosterBody.addEventListener('pointercancel', cancelRosterDrag);
+rosterBody.addEventListener('lostpointercapture', cancelRosterDrag);
 el('panel-body').addEventListener('change', event => {
   if(event.target.matches('[data-party-sort]')){sort=event.target.value;paint(session.snapshot());return;}
   if (!event.target.matches('[data-story-select]')) return;
@@ -381,27 +465,31 @@ el('panel-body').addEventListener('change', event => {
   paint(session.snapshot());
   el('panel-body').querySelector('[data-story-select]').focus({preventScroll:true});
 });
-el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;});
+el('panel').addEventListener('close',()=>{cancelRosterDrag();dialogMode='';trainer=null;formationPreview=null;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function boot(){
   el('squad').innerHTML=[0,1,2,3].map(squadHtml).join('');
   el('dev-tray').hidden=!dev;
-  session=await openSession({dev});
-  scene=createScene(el('trail'));
+  session=await openSession({dev:dev||randomEncounters,randomEncounters});
+  scene=createScene(el('trail'),{castEncore});
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
-    if(playing && !reviewingFormation && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
+    if(playing && !reviewingFormation && !drag?.ghost && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
+    if(rosterMarch && !document.hidden && dialogMode==='roster' && el('panel').open && now-marchFrame>41){
+      marchFrame=now;paintRosterMarch(el('panel-body').querySelector('.march-preview canvas'),v.party,slot,now/1000,lessMotion.matches);
+    }
     if (!document.hidden) entry.update(v);
     requestAnimationFrame(frame);
   }
   paint(session.snapshot());
   entry.update(session.snapshot());
+  if(randomEncounters){el('entry-mode').hidden=false;el('entry-mode').textContent='隨機遭遇評測';}
   const firstScreen=search.get('screen');
   if (['roster','shop','draw'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);

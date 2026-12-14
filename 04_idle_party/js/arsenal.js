@@ -53,11 +53,18 @@ function addWeapon(state, weapon) {
   return weapon;
 }
 
+// Integer weights are per 1,000 victories, not conditional on a drop.
+export const EXPEDITION_WEAPON_DROPS = {
+  ordinary: [['trail-knife',160],['bell-hammer',30],['copper-lance',9],['astral-bow',1]],
+  boss: [['bell-hammer',650],['copper-lance',330],['astral-bow',20]]
+};
 export function grantWeaponDrop(state, elite, random = Math.random) {
-  if (!elite && random() >= 0.2) return null;
-  const pick = random();
-  const id = elite ? (pick < 0.7 ? 'bell-hammer' : 'copper-lance') : (pick < 0.8 ? 'trail-knife' : 'bell-hammer');
-  return addWeapon(state, weaponById.get(id));
+  let roll = Math.floor(random() * 1000);
+  for (const [id, weight] of EXPEDITION_WEAPON_DROPS[elite ? 'boss' : 'ordinary']) {
+    if (roll < weight) return addWeapon(state, weaponById.get(id));
+    roll -= weight;
+  }
+  return null;
 }
 
 // Stacks keep an integer count in the save. Only equipped copies need a slot key.

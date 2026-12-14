@@ -25,11 +25,16 @@ assert.ok(renderArmory(old).includes('尚未取得'));
 assert.ok(!renderBannerPanel(old, 'featured', first).includes('kuroha.webp'));
 const drops = createState();
 assert.equal(grantWeaponDrop(drops, false, () => 0.2), null);
-assert.equal(grantWeaponDrop(drops, false, () => 0.19).rarity, 'N');
-const rolls = [0.19,0.8];
-assert.equal(grantWeaponDrop(drops, false, () => rolls.shift()).rarity, 'R');
-assert.equal(grantWeaponDrop(drops, true, () => 0.699).rarity, 'R');
-assert.equal(grantWeaponDrop(drops, true, () => 0.7).rarity, 'SR');
+assert.equal(grantWeaponDrop(drops, false, () => 0.159).rarity, 'N');
+assert.equal(grantWeaponDrop(drops, false, () => 0.189).rarity, 'R');
+assert.equal(grantWeaponDrop(drops, true, () => 0.649).rarity, 'R');
+assert.equal(grantWeaponDrop(drops, true, () => 0.65).rarity, 'SR');
+const histogram = elite => Array.from({length:1000}, (_,i) => i).reduce((out,i) => {
+  const rarity=grantWeaponDrop(createState(),elite,()=>i/1000)?.rarity||'none';
+  out[rarity]=(out[rarity]||0)+1;return out;
+},{});
+assert.deepEqual(histogram(false), {N:160,R:30,SR:9,SSR:1,none:800});
+assert.deepEqual(histogram(true), {R:650,SR:330,SSR:20});
 
 const funded = createState();
 funded.stones = 20000;

@@ -1,3 +1,4 @@
+import {castShake,paintCastEncore} from './cast-encore.js?v=preview-c25';
 import { getDungeon } from './dungeons.js';
 import { drawDistrict, districtFoe } from './dungeon-art.js';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -304,7 +305,11 @@ function plantTuft(c,s){
 function sceneEvents(){
   return {seq:null,effects:[]};
 }
-export function createScene(canvas){
+export function drawMarchMember(context, member, slot, time, walking) {
+  figure(context, identity(member, slot), time, walking, 0);
+}
+
+export function createScene(canvas,{castEncore=false}={}){
   const c=canvas.getContext('2d',{alpha:false});
   const backdrop=document.createElement('canvas');
   const landscape=document.createElement('canvas');
@@ -384,7 +389,6 @@ export function createScene(canvas){
       objects.length=0;
       }
     }
-    c.drawImage(landscape,0,0,w,h);
     const party=Array.isArray(state.party)?state.party:[], pos=[];
     const history=Array.isArray(state.events)&&state.events.length?state.events:state.lastEvent?[state.lastEvent]:[];
     const newest=history[history.length-1]?.seq;
@@ -396,18 +400,27 @@ export function createScene(canvas){
       for(const evt of history){
         if(evt.seq<=events.seq)continue;
         events.seq=evt.seq;
-        if(fighting&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
-          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot});
+        if(fighting&&['attack','enemyAttack','cast','heavy','bossUltimate'].includes(evt.type)||castEncore&&evt.type==='cast')
+          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,targetSlots:evt.targetSlots});
       }
     }
-    events.effects=events.effects.filter(e=>now-e.t<.52&&now>=e.t);
+    events.effects=events.effects.filter(e=>now-e.t<(e.type==='bossUltimate'?.78:castEncore&&e.type==='cast'?.74:.52)&&now>=e.t);
+    if(!lowMotion) {
+      const lastCast=events.effects.findLast(e=>e.type==='bossUltimate'||castEncore&&e.type==='cast');
+      if(lastCast && now-lastCast.t<.27) {
+        const [dx,dy]=castShake(now-lastCast.t,party[lastCast.slot]?.id,Math.min(w,h)*(lastCast.type==='bossUltimate'?.026:.018));
+        const k=(1-(now-lastCast.t)/.27)**2*.032;
+        c.translate(w*.5+dx,h*.5+dy);c.scale(1+k,1+k);c.translate(-w*.5,-h*.5);
+      }
+    }
+    c.drawImage(landscape,0,0,w,h);
     party.forEach((member,i)=>{
       const slot=Number.isInteger(member.slot)?member.slot:i, front=slot<2;
       const z=travel+(front?3.7:1.0), x=(slot%2===0?-1:1)*(front?1.14:.93);
       const p=project(pathX(z)+x,terrainHeight(x,z),z);
       pos[slot]=p;
       objects.push({z,draw:()=>{
-        if(state.enemy?.windup>0&&member.row===state.enemy.targetRow){
+        if(state.enemy?.windup>0&&(member.row===state.enemy.targetRow||state.enemy.targetRow==='all')){
           ring(c,p[0],p[1],p[2]*.57,p[2]*.19,'#e9a36e',1.6);
         }
         const fx=events.effects.find(e=>e.slot===slot&&now-e.t<.5&&['attack','cast'].includes(e.type));
@@ -450,7 +463,28 @@ export function createScene(canvas){
     }
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
     for(const e of events.effects){
+      if(e.type==='bossUltimate'){
+        const t=(now-e.t)/.78, pulse=Math.sin(Math.PI*t);
+        c.save();c.globalAlpha=.9*pulse;
+        for(const index of e.targetSlots||[]){
+          const target=pos[index]; if(!target)continue;
+          const [x,y,z]=target;
+          ring(c,x,y,z*(.27+.72*t),z*(.09+.22*t),'#e8a8ff',2.2);
+          if(t<.48){
+            c.beginPath();c.moveTo(ep[0],ep[1]-ep[2]*.48);
+            c.quadraticCurveTo((ep[0]+x)*.5,Math.min(ep[1],y)-15,x,y);
+            c.strokeStyle='#9c67e7';c.lineWidth=3;c.stroke();
+          }
+        }
+        c.restore();continue;
+      }
       let p=pos[e.slot];if(!p)continue;
+      if(castEncore&&e.type==='cast') {
+        const id=party[e.slot]?.id;
+        const q=(id==='medic'||id==='kuroha')?(pos[e.targetSlot]||p):ep;
+        paintCastEncore(c,id,p,q,now-e.t,!!lowMotion);
+        continue;
+      }
       let t=(now-e.t)/.52, ease=Math.sin(t*Math.PI);
       const isEnemy=e.type==='heavy'||e.type==='enemyAttack', from=isEnemy?ep:p,to=isEnemy?p:ep;
       const source=[from[0],from[1]-from[2]*1.12], target=[to[0],to[1]-to[2]*1.05];

@@ -1,4 +1,4 @@
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining} from './model.js?v=atlas-1';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining} from './model.js?v=preview-c25';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -58,8 +58,9 @@ async function leaseCoordinator() {
   };
 }
 
-export async function openSession({dev = false} = {}) {
-  const key = dev ? 'idle_party.save.dev.v1' : 'idle_party.save.v1';
+export async function openSession({dev = false, randomEncounters = false} = {}) {
+  randomEncounters = dev && randomEncounters;
+  const key = randomEncounters ? 'idle_party.save.dev.encounters.v1' : dev ? 'idle_party.save.dev.v1' : 'idle_party.save.v1';
   const lockKey = key + '.writer';
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
@@ -77,7 +78,9 @@ export async function openSession({dev = false} = {}) {
       }
       throw new Error('遠征存檔版本無法讀取');
     }
-    return createState(dev);
+    const initial = createState(dev);
+    if (randomEncounters) initial.expeditionSeed = Math.floor(Math.random() * 4294967296);
+    return initial;
   };
   const writable = () => writer && !closed && (!lease || lease.valid());
   function save() {
