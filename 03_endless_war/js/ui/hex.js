@@ -13,12 +13,14 @@ const icons={
   moon:'M24 4Q11 33 43 29A20 20 0 1 1 24 4M34 3L36 11L43 13L36 15L34 22L32 15L25 13L32 11Z',
   shell:'M24 3L41 11V24Q40 36 24 45Q8 36 7 24V11ZM24 10L14 15V24Q15 31 24 37Q33 31 34 24V15Z'
 };
+// Keep the guide's skill example and the HUD's mounted paths on the same vocabulary.
+export const SKILL_SIGIL=Object.freeze({weiyan:'skill',shenting:'thunder',baizhi:'flower',yueli:'moon',shipo:'shell',hailan:'wave'});
 export function mountHex(doc){
   const pad=doc.querySelector('#pad');
   pad.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="reef" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8ffff8" stop-opacity=".16"/><stop offset=".68" stop-color="#46dacc" stop-opacity=".03"/><stop offset="1" stop-color="#001119" stop-opacity=".8"/></linearGradient></defs></svg>');
   for(const b of pad.querySelectorAll('button:not(.interact)')){
     const key=b.dataset.act;
-    const mark=key==='skill'?['skill','thunder','flower','moon','shell','wave']:[key];
+    const mark=key==='skill'?Object.values(SKILL_SIGIL):[key];
     b.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="cell" viewBox="0 0 100 100"><path class="plate" d="'+face+'"/><path d="'+face+'" fill="url(#reef)"/></svg>'+
       '<svg aria-hidden="true" class="sigil" viewBox="0 0 48 48">'+mark.map(k=>'<path class="s-'+k+'" d="'+icons[k]+'" fill="currentColor" fill-rule="evenodd"/>').join('')+'</svg>');
   }

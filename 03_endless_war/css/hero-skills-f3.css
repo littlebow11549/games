@@ -289,3 +289,18 @@ body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_shipo_] { fi
   font:900 22px/1 var(--display,system-ui);
 }
 .ew-guide .guide-symbol svg {width:63%;height:63%;overflow:visible;}
+
+/* The guide clones the real pad SVGs; only their display sizing is guide-only. */
+.ew-guide .guide-hex {
+  --glass:#082531ea;--line:#54949c;--icon:#d0fcff;--stroke:2;
+}
+#overlay .ew-guide article .guide-hex::before {display:none;}
+.ew-guide .guide-hex svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.ew-guide .guide-hex .cell .plate {fill:var(--glass);stroke:var(--line);stroke-width:var(--stroke);}
+.ew-guide .guide-hex .sigil {inset:22%;width:56%;height:56%;color:var(--icon);}
+.ew-guide .guide-hex[data-control=attack] {--glass:#17626a;--line:#9dffff;--icon:#fff;--stroke:3;}
+.ew-guide .guide-hex[data-control=attack] .sigil {inset:17.5%;width:65%;height:65%;}
+.ew-guide .guide-hex[data-control=skill] {--glass:#10414b;--line:#86e7e4;}
+.ew-guide .guide-hex[data-control=ult],.ew-guide .guide-hex[data-control=bond] {--glass:#14646b;--line:#b1fffa;--icon:#fff;}
+.ew-guide .guide-hex[data-control=ult] {--stroke:3.5;}
+.ew-guide .guide-hex .s-bond {fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;}

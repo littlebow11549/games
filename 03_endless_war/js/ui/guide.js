@@ -1,19 +1,20 @@
 import { t } from '../core/i18n.js';
-import { setHudIcon } from './hud.js';
+import { SKILL_SIGIL } from './hex.js';
 
 // Reuse HUD icons so the illustrated instructions match the in-game actions.
 const pages = {
   basics: [
     ['move', 'portraits/avatar_weiyan.webp', 'WASD / ↑ ↓ ← →'],
-    ['strike', '@attack', 'J   ·   K / R'],
-    ['dodge', 'icon_skill_dodge', 'Space / Shift'],
-    ['lock', '@target', 'H / T / Y'],
+    ['strike', '@attack', 'J'],
+    ['skillKey', '@skill', 'K / R'],
+    ['dodge', '@dodge', 'Space / Shift'],
+    ['lock', '@cycleTarget', 'H / T / Y'],
     ['use', '@interact', 'E   ·   Esc / P'],
   ],
   resonance: [
-    ['cast', '@ultimate', 'L / F / O'],
-    ['swap', 'icon_skill_switch', 'U / Tab / 1–3'],
-    ['bond', 'icon_skill_bond_weiyan_shenting', 'U / Tab / 1–3  →  G'],
+    ['cast', '@ult', 'L / F / O'],
+    ['swap', '@switch', 'U / Tab / 1–3'],
+    ['bond', '@bond', 'U / Tab / 1–3  →  G'],
   ],
   giant: [
     ['help', 'portraits/avatar_baizhi.webp', 'Space  →  1–5'],
@@ -30,12 +31,22 @@ function node(tag, cls, text) {
   return el;
 }
 
-function actionIcon(id) {
-  const frame = node('span', 'guide-action');
+function guideHex(key, heroId) {
+  const frame = node('span', 'guide-action guide-hex');
+  frame.dataset.control = key;
   frame.setAttribute('aria-hidden', 'true');
-  const icon = node('i', 'ico');
-  frame.append(icon);
-  setHudIcon(icon, id, true);
+  const live = document.querySelector('#pad [data-act="' + key + '"]');
+  for (const cls of ['cell', 'sigil']) {
+    const art = live?.querySelector('svg.' + cls)?.cloneNode(true);
+    if (!art) continue;
+    if (cls === 'sigil' && key === 'skill') {
+      const chosen = 's-' + (SKILL_SIGIL[heroId] ?? SKILL_SIGIL.weiyan);
+      for (const path of art.querySelectorAll('path')) {
+        if (!path.classList.contains(chosen)) path.remove();
+      }
+    }
+    frame.append(art);
+  }
   return frame;
 }
 
@@ -58,22 +69,15 @@ export function guide(game, back) {
     if (scroll) scroll.scrollTop = 0;
     for (const [id, source, keys] of pages[key]) {
       const row = node('article');
-      const current = game.party.active.def;
-      const file = source === '@attack' ? 'icon_skill_' + current.attack.id
-        : source === '@ultimate' ? 'icon_skill_' + current.ult.id : source;
       let img;
-      if (file === '@target') {
-        img = node('span', 'guide-action guide-symbol');
-        img.setAttribute('aria-hidden', 'true');
-        const glyph = document.querySelector('#ew-target-toggle svg.sigil, #ew-target-toggle svg');
-        if (glyph) { const icon = glyph.cloneNode(true); icon.removeAttribute('class'); img.append(icon); }
-      } else if (file === '@interact') {
+      if (source === '@interact') {
         img = node('span', 'guide-action guide-symbol', 'E');
         img.setAttribute('aria-hidden', 'true');
-      } else if (file.startsWith('icon_skill_')) img = actionIcon(file);
-      else {
+      } else if (source.startsWith('@')) {
+        img = guideHex(source.slice(1), game.party.active.id);
+      } else {
         img = new Image(); img.alt = '';
-        img.src = 'assets/runtime/' + file + '?v=' + globalThis.EW.VERSION;
+        img.src = 'assets/runtime/' + source + '?v=' + globalThis.EW.VERSION;
       }
       const text = document.createElement('div'), kbd = document.createElement('kbd');
       const { meterCost: meter, windowAfterTagInSec: sec } = game.data.resonance.bonds.trigger;
