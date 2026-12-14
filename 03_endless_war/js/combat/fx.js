@@ -45,13 +45,13 @@ function flareTexture(){
 }
 
 export class Fx {
-  constructor(scene, layer, camera, reviewEnemyArt = false) {
+  constructor(scene, layer, camera, reviewEnemyArt = false, screenSkills = false) {
     this.scene = scene; this.layer = layer; this.camera = camera;
     // Keep one light in the scene, avoiding shader recompilation on every strike.
     this.bounce = new THREE.PointLight(0xff6d19,0,4.5,1.6);
     scene.add(this.bounce);
     this.items = []; this.tels = []; this.heals = new Set(); this.art = null;
-    this.groundArt = new GroundArt(scene, () => this.reduce());
+    this.groundArt = new GroundArt(scene, () => this.reduce(), screenSkills);
     this.enemyArt = reviewEnemyArt ? new EnemyArt(scene, () => this.reduce()) : null;
     // 減少動態：預警不脈動，只保留接近發動時的不透明度爬升。由 game 指定；未指定時看系統偏好與 ?reduce=1。
     this.reduce = () => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) || (typeof location !== 'undefined' && /[?&]reduce=1\b/.test(location.search));
@@ -191,19 +191,6 @@ export class Fx {
     this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .34 : .27,yaw,turn:thrust?0:sign*.76});
   }
 
-  // Moon priestess, low motion. A stationary eight-point solar seal fades
-  // in place. No spinning, expanding ring or fox healing decal.
-  sunSeal({x,z}) {
-    const points=[];
-    for(let j=0;j<16;j++){
-      const u=j*Math.PI/8, r=j%2 ? 1.74 : j%4 ? 2.54 : 3.38;
-      points.push(new THREE.Vector3(x+r*Math.cos(u),.14,z+r*Math.sin(u)));
-    }
-    const m=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),
-      new THREE.LineBasicMaterial({color:0xffd580,...SCREEN}));
-    this.scene.add(m);
-    this.items.push({m,age:0,life:.82,kind:'seal'});
-  }
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }

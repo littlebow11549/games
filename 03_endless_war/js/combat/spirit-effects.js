@@ -7,7 +7,7 @@ const tau = 2*PI;
 const clamp = t => Math.min(1,Math.max(0,t));
 const rise = t => 1-(1-clamp(t))**3;
 const gold = 0xffbc46, pearl = 0xffedab, night = 0x9660ff, water = 0x009dff, foam = 0x21ecff;
-export const spiritInk = { yueli:gold, hailan:water, shipo:0xf59322 };
+export const spiritInk = { weiyan:0xff6910, shenting:0x7950ff, baizhi:0x11c69b, yueli:0xcf98ff, hailan:water, shipo:0xe7a637 };
 
 // One uniform per rig. Don't mutate materials shared by the GLTF cache.
 export function lightHero(rig, ink) {
@@ -68,15 +68,12 @@ export class SpiritEffects {
   focus({id,x,z},t) {
     const a=clamp(t*5);
     if(id==='yueli'){
-      // The halo descends, then seals into eight rays at the release.
-      for(let j=0;j<8;j++){
-        const u=tau*j/8;
-        this.lines.line(j%2?pearl:gold,.16,a,15,s=>{
-          const d=1.85-.76*t;
-          return [x+d*cos(u+.82*s),3.93-1.13*t,z+d*sin(u+.82*s)];
-        });
-        this.lines.line(night,.14,a,6,s=>[x+1.73*cos(u),.12+s*(2.32*t),z+1.73*sin(u)]);
-      }
+      // Eight glints trace the outer edge of the seal on the ground.
+      const r=3.95*(1-.56*(1-t)**3);
+      for(let j=0;j<8;j++)this.lines.line(j%2?pearl:gold,.085,a,10,s=>{
+        const u=tau*j/8+.52*(1-t)**2+.26*s;
+        return [x+r*cos(u),.145,z+r*sin(u)];
+      });
       return true;
     }
     if(id==='baizhi'){
@@ -243,18 +240,12 @@ export class SpiritEffects {
       return true;
     }
     if(ids[0]==='yueli') {
-      // A stained-glass rose opens on the ground. Light falls through each
-      // lancet rather than borrowing the phoenix's wings or the fox's tails.
       for(let j=0;j<8;j++){
-        const yaw=j*tau/8;
-        for(const side of [-1,1])line(j%2?night:gold,.185,22,s=>{
-          const u=yaw+side*.35*sin(PI*s), d=.88+3.53*spread*s;
-          return [x+d*cos(u),.18+.34*sin(PI*s),z+d*sin(u)];
+        const yaw=j*tau/8-time*.14;
+        line(j%2?pearl:gold,.12,10,s=>{
+          const r=3.20+spread*.72+.43*s;
+          return [x+r*cos(yaw),.15,z+r*sin(yaw)];
         });
-        const dx=3.22*cos(yaw), dz=3.22*sin(yaw);
-        line(pearl,j%2?.18:.36,12,s=>[x+dx,.18+5.4*(1-s*spread),z+dz]);
-        // Diamond panes, staggered by alternating height.
-        for(const side of [-1,1])line(gold,.13,8,s=>[x+dx+side*.31*(1-Math.abs(2*s-1)),.61+t*1.4+(j%2)*.61+1.29*s,z+dz]);
       }
       return true;
     }

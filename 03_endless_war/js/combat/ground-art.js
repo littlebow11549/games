@@ -10,7 +10,8 @@ const DECALS = {
 };
 
 export class GroundArt {
-  constructor(scene, reduce) {
+  constructor(scene, reduce, screenSkills=false) {
+    this.screenSkills=screenSkills;
     this.scene = scene;
     this.reduce = reduce;
     this.textures = new Map();
@@ -39,8 +40,9 @@ export class GroundArt {
   show(kind, center, radius, life, opts = {}) {
     const tx = this.textures.get(kind);
     if (!tx || this.active.size >= 64) return null;
+    const luminous = this.screenSkills && kind!=='spawn';
     const layer = (map, color, opacity, order) => {
-      const mat = new THREE.MeshBasicMaterial({map, color, opacity, ...(order===1 ? SCREEN : {transparent:true, depthWrite:false}), toneMapped:false});
+      const mat = new THREE.MeshBasicMaterial({map, color, opacity, ...(order===1 || luminous ? SCREEN : {transparent:true, depthWrite:false}), toneMapped:false});
       const mesh = new THREE.Mesh(this.plane, mat);
       mesh.renderOrder = order;
       return mesh;

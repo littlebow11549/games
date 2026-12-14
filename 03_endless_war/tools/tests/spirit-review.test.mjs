@@ -108,3 +108,50 @@ test('rim shader leaves cached skin materials untouched and does not clone on re
   assert.equal(shader.uniforms.heroEdge,rig.edge);
   assert.match(shader.fragmentShader,/outgoingLight/);
 });
+
+test('miracle stays at the cast site, has a still version and clears on retry',()=>{
+  const {g,hero,fx}=fixture();
+  const ult=roster.find(h=>h.id==='yueli').ult;
+  for(const still of [false,true]){
+    g.reduceMotion=still;
+    const cast=g.party.cast={hero,ult,bond:false,t:1};
+    fx.begin(cast);
+    cast.t=.6;
+    fx.update(hero,.4);
+    const m=fx.miracle.mesh;
+    assert.ok(m.visible && !m.material.depthWrite && m.material.depthTest);
+    assert.ok(m.material.premultipliedAlpha);
+    assert.equal(m.material.blending,THREE.CustomBlending);
+    assert.equal(m.material.blendSrc,THREE.OneFactor);
+    assert.equal(m.material.blendDst,THREE.OneMinusSrcColorFactor);
+    assert.equal(m.position.x,hero.x);
+    if(still){assert.equal(m.rotation.y,0);assert.equal(m.scale.x,1);}
+    g.party.cast=null;
+    fx.release(cast);
+    const x=hero.x;
+    hero.x+=2;
+    fx.update(hero,.1);
+    assert.equal(m.position.x,x);
+    assert.equal(m.visible,true);
+    fx.update(hero,1.6);
+    assert.equal(m.visible,false);
+    fx.begin(g.party.cast={...cast});
+    fx.update(hero,.1);
+    g.party.cast=null;
+    fx.update(hero,.1);
+    assert.equal(m.visible,false);
+    fx.clear();
+    assert.equal(g.scene.children.filter(o=>o.name==='yueli-miracle').length,1);
+  }
+});
+
+test('preview palette covers each roster member with distinct pigments',async()=>{
+  const {pigments}=await import('../../js/ui/skill-palette.js');
+  assert.equal(new Set(roster.map(h=>pigments[h.id])).size,6);
+  for(const h of roster)assert.match(pigments[h.id],/^[0-9a-f]{6}( [0-9a-f]{6}){8}$/);
+  const {g,hero,fx}=fixture();
+  g.flags.artReview=false;
+  const normal=new TeamMotion(g);
+  normal.begin({hero,ult:roster.find(h=>h.id==='yueli').ult,t:1});
+  assert.ok(!normal.miracle && !fx.miracle);
+});

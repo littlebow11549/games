@@ -1,3 +1,4 @@
+import { installSkillPalette } from './ui/skill-palette.js';
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, localizeRecords, localizeLevel, browserFetchJson, STAGES } from './core/data.js';
 import { Input, keyCodeOf, systemKey, lockTouchZoom } from './core/input.js';
@@ -41,6 +42,7 @@ const $ = (s) => document.querySelector(s);
 
 async function boot() {
   if (mountDesktopH5()) return;
+  if (flags.artReview && q.get('palette')!=='original') installSkillPalette(document);
   if (navigator.maxTouchPoints > 0) lockTouchZoom(document);
   const version = globalThis.EW.VERSION;
   for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;

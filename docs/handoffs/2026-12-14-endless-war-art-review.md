@@ -1,3 +1,14 @@
+# 《無盡之戰》20261214a5　技能配色與聖女法陣預覽
+
+基準 c1402cb，沿用 a4 月璃、海瀾和相柳迷宮模型。共同分支 claude/fervent-ride-4h0vjm。隨本次提交送 Pages 預覽，提交可用 git log -1 --grep="Endless War a5" 查閱。未轉為正式預設，待玩家審看。
+
+- [沉沒港區試看](https://littlebow11549.github.io/games/03_endless_war/?dev=all&artReview=1&stage=2-1) 選月璃按共鳴。網址加 `&palette=original` 只還原圖示色階。未帶 artReview 的入口保留既有呈現，未調整戰鬥數值、音樂和巨靈戰。
+- 工單 08／06／04 先查技能。中央採 threejs-aaa-vfx-builder、threejs-materials-lighting、performance-optimization，依深度測試及預警排序共用一張 1024 法陣貼圖及一個平面。減少動態時只淡入淡出。法陣、治療區、震地與召喚共用 SCREEN 濾色，保留敵方預警原色，新招按 VISUAL_DIRECTION.md 檢核。介面部用 threejs-game-ui-designer、game-art 核對原 HUD，六人 24 招使用 js/ui/skill-palette.js，保留銅框、合力雙色和冷卻狀態。角色部用 threejs-gltf-loading、game-feel 驗模型、骨架、顯示切換。未新增外部依賴。
+- 月璃「聖女的奇蹟」站定時保留原 3D 模型，無新施法骨架動畫。移動和其他未驗動作沿用 a4 回退，海瀾可待機、跑步，第三階段相柳僅站定時顯示模型。石破有圖示，未增迷宮編成。
+- 稀疏工作樹沿用下方 a3 測試樹方法，全套 355 項通過。Chromium 390 × 844 模擬測 2-1 同鏡位白芷／月璃、低動態、退場，另驗第二章三模型。Chromium、WebKit 檢查 24 枚圖示與金框。模型代理在獨立本機測試中有三首配樂及一支過場影片未落地，已核 Git 存在。未驗實體手機、全路線與玩家接受度。
+
+---
+
 # 《無盡之戰》20261214a3　角色、技能與前兩章迷宮
 
 基準 e0053e8。共同分支 claude/fervent-ride-4h0vjm，隨本次提交送 Pages 預覽。讀回線上版本及玩家驗收分開確認。現役圖稿保留。遊戲入口附加 `?dev=all&artReview=1&stage=2-1` 進同一張圖切換白芷、月璃，其他可試 1-1、1-2、2-2。移除 artReview 即回原版。未更動音樂、影片、傷害、冷卻、碰撞與存檔。

@@ -491,7 +491,8 @@ export function tickHero(hero, party, dt) {
   // 3D rest pose again, rather than flickering when movement/attacks stop.
   if (a.mazeStyle==='moon') {
     const moving=(Number.isFinite(hero.artSpeed)?hero.artSpeed:Math.hypot(hero.vx,hero.vz))>.25;
-    a.restFor=moving||a.activeFor>0?0:a.restFor+dt;
+    const seal = party.g.flags?.artReview && !moving && cue?.miracle && a.activeFor>0;
+    a.restFor=seal ? .18 : moving||a.activeFor>0 ? 0 : a.restFor+dt;
     a.model.visible=a.restFor>=.18;
     a.activeFor=Math.max(0,a.activeFor-dt);
     return;

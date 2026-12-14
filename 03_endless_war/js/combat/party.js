@@ -424,7 +424,7 @@ export class Party {
     this.skillHits = 0; this.bf.feather('ult');
     if (!bond && !g.evaluating) g.overdrive.gain(h.id, g.data.resonance.overdrive.gain.ultCast);
     const sec = bond ? 0.8 : u.params.castSec;
-    h.artCue = { name: 'ult', sec };
+    h.artCue = { name: 'ult', sec, miracle: !bond && u.kind === 'miracle' };
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     g.fx?.ultimates?.begin(this.cast);
@@ -451,7 +451,6 @@ export class Party {
       }
       this.iframe=Math.max(this.iframe,p.invulnSec);
       if (!g.fx.ultimates?.signature) g.fx.healMagic(h,6,1.28,'storm');
-      else if (!animated) g.fx.sunSeal(h);
       g.stage?.tides?.purify(h,6);
     } else if (ult.kind === 'tidal_wave') {
       for (const f of g.foes) if (!f.dead && hitShape({shape:'rect',len:p.len,w:p.w},h,h.face,f,f.radius))

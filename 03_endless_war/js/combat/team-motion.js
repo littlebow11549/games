@@ -1,3 +1,4 @@
+import { MiracleCircle } from './miracle-circle.js';
 import { SpiritEffects, spiritInk } from './spirit-effects.js';
 import { SCREEN } from './screen-light.js';
 // One pooled, depth-tested ribbon batch for the entire team. World-space
@@ -161,6 +162,10 @@ export class TeamMotion {
     this.partner=null;
   }
   clear() {
+    this.miracle?.clear();
+    this.clearRibbons();
+  }
+  clearRibbons() {
     this.signature?.clear();
     this.arcs.length=this.links.length=this.waves.length=0;
     this.history=new WeakMap();
@@ -174,6 +179,11 @@ export class TeamMotion {
   }
   begin(cast) {
     this.stopCast();
+    this.miracle?.clear();
+    if(this.signature && !cast.bond && cast.ult.kind==='miracle'){
+      this.miracle ??= new MiracleCircle(this.g.scene);
+      this.miracle.begin(cast);
+    }
     if(this.g.reduceMotion)return;
     this.cast=cast;
     this.duration=cast.t;
@@ -192,6 +202,7 @@ export class TeamMotion {
     p.artCue={name:'ult',sec:cast.t*.89};
   }
   release(cast) {
+    this.miracle?.release(cast);
     if(this.cast!==cast || this.g.reduceMotion)return false;
     const {hero:h,ult:u}=cast;
     this.burst={x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,ids:u.heroes??[h.id],
@@ -206,7 +217,8 @@ export class TeamMotion {
   }
   update(h,dt,ultimatesOnly=false) {
     this.lines.phase.value=(this.lines.phase.value+dt*13)% (TAU*5);
-    if(this.g.reduceMotion){ this.clear();return; }
+    this.miracle?.update(dt,this.g.party.cast,this.g.reduceMotion);
+    if(this.g.reduceMotion){ this.clearRibbons();return; }
     const party=this.g.party;
     if(this.cast && this.cast!==party.cast)this.stopCast();
     this.lines.reset();

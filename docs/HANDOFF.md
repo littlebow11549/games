@@ -1,5 +1,7 @@
 # 專案交接入口
 
+《無盡之戰》[a5 六人 24 招配色與月璃地面法陣](handoffs/2026-12-14-endless-war-art-review.md)　沿用 a4 三模型，技能試看帶 `artReview=1`。
+
 《無盡之戰》[a4 第二章月璃、海瀾、相柳迷宮模型](handoffs/2026-12-12-endless-war-zone2-blockout.md#20261214a4)。僅迷宮，未驗招式維持既有呈現。
 
 《無盡之戰》[a3 角色技能、AR-058 圖示與前兩章材質預覽](handoffs/2026-12-14-endless-war-art-review.md)　需帶 `artReview=1`。

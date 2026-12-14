@@ -33,3 +33,15 @@ test('減少動態時著色遮罩維持穩定，治療圈到期即退場', () =>
   art.update(4.7); assert.equal(e.light.material.opacity,opacity); assert.equal(art.active.size,1);
   art.update(.11); assert.equal(art.active.size,0);
 });
+
+test('preview uses Screen on both allied layers but preserves hostile spawn contrast',()=>{
+  const scene=new THREE.Scene();
+  const art=new GroundArt(scene,()=>false,true);
+  for(const kind of ['heal','summon','quake','spawn']){
+    art.textures.set(kind,{paint:new THREE.Texture(),mask:new THREE.Texture()});
+    art.show(kind,{x:0,z:0},2,1);
+    const [paint,light]=scene.children.at(-1).children;
+    assert.equal(paint.material.blending,kind==='spawn'?THREE.NormalBlending:THREE.CustomBlending);
+    assert.equal(light.material.blendDst,THREE.OneMinusSrcColorFactor);
+  }
+});
