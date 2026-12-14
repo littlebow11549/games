@@ -51,6 +51,8 @@ export function deviceLandscape(win = window) {
 export function h5Bounds(width, height, duel, handheld = false) {
   // On phones let the native portrait media query pause the duel and show
   // its rotate cue until the device is actually held sideways.
+  // Mobile duels used the whole safe viewport before H5 framing.
+  if (handheld && duel && width > height) return {width, height, scale:1};
   const wide = duel && (!handheld || width > height);
   const x = wide ? 16 : 9, y = wide ? 9 : 16;
   const fit = wide && !handheld

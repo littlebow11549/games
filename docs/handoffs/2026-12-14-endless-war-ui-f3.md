@@ -95,3 +95,8 @@
 - 395 項單元測試通過。Chromium 驗證繁中和英文手機模擬、日文桌面、和鳴雙圖、等級、替換返回與確認。英文窄屏和鳴初測需捲動 10 像素，調整間距後 320 × 568 三張均完整顯示。另驗觸控、Tab、遊戲減少動態與評測直達。未驗實體手機、瀏覽器全組合及每一種隨機組合。
 - 重現方式為啟動本機伺服器，執行 node tools/qa/blessing-ui.cjs http://127.0.0.1:8000/index.html zh-Hant /tmp/zh。語言可改 en。測試以現有遊戲資料造出固定三選一、等級提升、和鳴及欄位互斥案例。
 - 正式候選另跑 395 項單元及無 blessUI 的 1-1 評測入口，確認 Tab、觸控選取與減少動態。提交後由 GitHub Pages 部署，需核對公開版本及無開關的實際體驗。
+
+## EW WIDE
+
+- 依使用者要求復原手機巨獸戰全寬。以 45b62589 中的 F5 為基準，版本 20261214f7。js/core/orientation.js 的 h5Bounds 只在手持裝置、巨獸戰且橫握時回傳整個可用安全區及原比例。保留直握提示、一般 9:16、劇情、桌機與觸控行為。未合入 F6 操作特效或片尾字稿，沒有改素材。js/version.js 同步更新快取版本。
+- 由 b4_director 指派 game-engineering，中央依 game-workflow、threejs-game-ui-designer 進行尺寸適配和實測，總監及 game_qa 複核。單元 395 項通過，含 tools/tests/portrait-maze.test.mjs 的手機全寬、離戰和桌機檢查。Chromium 觸控模擬從 390 × 844 直握進 2-2 相柳，橫握 844 × 390、1189 × 479 及暫停均滿可用區，返回後 390 × 693.33。未測實機 Safari。可從 [評測入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f7&lang=zh-Hant&quickpass=1&chapter=2-2&show=arena) 重測。
