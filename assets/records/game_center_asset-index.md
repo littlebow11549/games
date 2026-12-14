@@ -2,6 +2,10 @@
 
 原始圖像、音訊與影片內容未修改。角色採用使用者指定的 `charactor` 拼法；同角色共用編號，視角、表情、版本以用途後綴區別。
 
+## 《星之旅途》精選預覽
+
+[梨栖・玄羽入口橫幅原圖](../source/pic/banner/star-journey-banner.png)與[無損執行檔](../runtime/pic/star-journey-banner.webp)為第四張輪播專用。收藏卡和繁中標題取用第四款的共用圖示與透明字標。請依[交付記錄](../../04_idle_party/assets/records/star-journey-branding.json)回查圖像尺寸、用途與輸出。
+
 ## 分類位置
 
 - `source/pic/sheet/`：角色設定集；`unified/` 為遊戲現役裁切圖集。

@@ -19,5 +19,7 @@
  root.addEventListener('touchstart',e=>{start=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
  root.addEventListener('touchend',e=>{if(start){const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));}start=null},{passive:true});
  root.addEventListener('touchcancel',()=>{start=null},{passive:true});
- show(0);requestAnimationFrame(tick);
+ const requested = new URLSearchParams(location.search).get('game');
+ show(Math.max(0,slides.findIndex(slide => slide.dataset.game === requested)));
+ requestAnimationFrame(tick);
 })();

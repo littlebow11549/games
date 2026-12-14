@@ -1,0 +1,43 @@
+[
+  {
+    "use": "icon",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-icon.png",
+    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-icon.webp",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "source_sha256": "f1fe75fa924ccdc55a0a435eb58964ef7712d1f29aec5c20c84c8d974571cc02",
+    "runtime_sha256": "5164b8a57b7d135e86a293f487f303979616c5b264935920d2b3026a24e6b750",
+    "display_variants": [
+      "star-journey-icon-420.webp",
+      "star-journey-icon-180.png",
+      "star-journey-icon-48.png"
+    ]
+  },
+  {
+    "use": "banner",
+    "source": "assets/source/pic/banner/star-journey-banner.png",
+    "runtime": "assets/runtime/pic/star-journey-banner.webp",
+    "pixels": [
+      1983,
+      793
+    ],
+    "source_sha256": "f1098095cd0cb9a0ff13e5d6f34293ca7bf4778158f0e826b1fa9ab6b80cac8f",
+    "runtime_sha256": "a6dc6530745a675396137386da052a9f83ca450b36a684b40fc773070edf1b05"
+  },
+  {
+    "use": "logo",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-logo.png",
+    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-logo.webp",
+    "pixels": [
+      2206,
+      713
+    ],
+    "source_sha256": "955bb079b9a2fbf20046a12f43d34739b7f28a55c50b87cad75bcece6a3e4e7e",
+    "runtime_sha256": "6f7124f762bbefb1ae972771875b231d5c901495d0cbe2e9169a090ccd419777",
+    "display_variants": [
+      "star-journey-logo-640.webp"
+    ]
+  }
+]

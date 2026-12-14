@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》看板娘圖示、繁中字標與遊戲中心入口](handoffs/2026-12-14-game04-kickoff.md#star-journey-brand)已接入第四張精選預覽與收藏卡。
+
 [第四款《星之旅途》本輪交接](handoffs/2026-12-14-game04-kickoff.md#star-journey-five)涵蓋五張副本、八節主線、模擬星石儲值與單抽／十連、設定集典藏。[試玩確認單](../04_idle_party/KICKOFF.md) · [本體規格](../04_idle_party/PLAN.md)
 
 [無盡之戰 20261214f2](handoffs/2026-12-14-endless-war-f2.md)　核准的迷宮、角色、招式和三語介面整合。保留 f1 影片。正式設定集獨立驗收，AR-061 暫停。
