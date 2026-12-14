@@ -1,4 +1,4 @@
-import {mountMusic} from './music.js?v=music-b1';
+import {mountMusic} from './music.js?v=music-b2';
 import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js';

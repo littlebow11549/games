@@ -1,6 +1,9 @@
 // Start one loop at a time; allow blocked autoplay to retry on an actual gesture.
 const tracks = {
   title: 'star-journey-title-piano.mp3',
+  march: 'star-journey-march.mp3',
+  battle: 'star-journey-battle.mp3',
+  boss: 'star-journey-boss.mp3',
 };
 const key = 'idle_party.music.v1';
 export function mountMusic() {
@@ -9,13 +12,15 @@ export function mountMusic() {
   const audio = new Audio();
   audio.loop = true;
   audio.preload = 'none';
+  const positions = new Map();
+  let resume = null, blocked = false;
   let allowed = true, desired = null, field = null, loaded = null, pending = false, failed = false, revision = 0;
   try { allowed = localStorage.getItem(key) !== 'off'; } catch {}
   function labels() {
     for (const control of controls) {
       control.setAttribute('aria-pressed', String(allowed));
       control.textContent = !allowed ? '♪ 音樂關' : failed ? '♪ 重試音樂' :
-        audio.paused ? '♪ 播放音樂' : '♪ 音樂開';
+        blocked ? '♪ 播放音樂' : '♪ 音樂開';
     }
   }
   function sync(force=false) {
@@ -27,11 +32,16 @@ export function mountMusic() {
     const attempt = ++revision;
     if (!target) { pending = false; audio.pause(); labels(); return; }
     if (loaded !== target || failed) {
+      if (loaded && audio.readyState >= 1 && Number.isFinite(audio.currentTime)) {
+        positions.set(loaded, audio.currentTime);
+      }
       loaded = target;
       failed = false;
+      resume = positions.get(target) ?? null;
       audio.pause();
       audio.src = new URL('../assets/runtime/audio/'+tracks[target], import.meta.url).href;
     }
+    blocked = false;
     pending = true;
     audio.play().then(() => {
       if (attempt !== revision) return;
@@ -40,13 +50,14 @@ export function mountMusic() {
     }).catch(error => {
       if (attempt !== revision) return;
       pending = false;
+      blocked = error.name === 'NotAllowedError';
       failed = error.name !== 'NotAllowedError' && error.name !== 'AbortError';
       labels();
     });
     labels();
   }
   for (const control of controls) control.addEventListener('click', () => {
-    allowed = !allowed || audio.paused || failed;
+    allowed = !allowed || blocked || failed;
     try { localStorage.setItem(key, allowed ? 'on' : 'off'); } catch {}
     sync(true);
   });
@@ -59,6 +70,12 @@ export function mountMusic() {
   document.addEventListener('visibilitychange', () => sync());
   window.addEventListener('pagehide', () => { ++revision; desired = null; pending = false; audio.pause(); labels(); });
   window.addEventListener('pageshow', () => sync());
+  audio.addEventListener('loadedmetadata', () => {
+    if (resume !== null && loaded && audio.currentSrc.endsWith('/' + tracks[loaded])) {
+      audio.currentTime = Math.min(resume, Math.max(0, audio.duration - 0.1));
+      resume = null;
+    }
+  });
   audio.addEventListener('playing', labels);
   audio.addEventListener('pause', labels);
   labels();
