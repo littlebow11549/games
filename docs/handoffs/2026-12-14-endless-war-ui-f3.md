@@ -100,3 +100,10 @@
 
 - 依使用者要求復原手機巨獸戰全寬。以 45b62589 中的 F5 為基準，版本 20261214f7。js/core/orientation.js 的 h5Bounds 只在手持裝置、巨獸戰且橫握時回傳整個可用安全區及原比例。保留直握提示、一般 9:16、劇情、桌機與觸控行為。未合入 F6 操作特效或片尾字稿，沒有改素材。js/version.js 同步更新快取版本。
 - 由 b4_director 指派 game-engineering，中央依 game-workflow、threejs-game-ui-designer 進行尺寸適配和實測，總監及 game_qa 複核。單元 395 項通過，含 tools/tests/portrait-maze.test.mjs 的手機全寬、離戰和桌機檢查。Chromium 觸控模擬從 390 × 844 直握進 2-2 相柳，橫握 844 × 390、1189 × 479 及暫停均滿可用區，返回後 390 × 693.33。未測實機 Safari。可從 [評測入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f7&lang=zh-Hant&quickpass=1&chapter=2-2&show=arena) 重測。
+
+## SKILL H2
+
+使用者已要求蜂巢技能介面正式上線。以 7218dd86（F7）為基準，僅將 3570e193 已試玩之七鍵、角色技能圖示和斜紋共鳴條設為預設。版本 20261214h2。一般網址無須預覽參數，原有劇情、橫式決戰、搖桿、音效、技能規則、片尾不變。未合入另案 F6 及片尾字樣。
+
+- 總監 b4_director 指派 game-ui 蜂巢介面、game-engineering 部署由中央代辦，原 game_qa 獨立複核。先讀交接及流程，採 game-workflow 的評測與版本檢查、threejs-game-ui-designer 的小螢幕及按鍵檢查。js/main.js 預設啟用 js/ui/hex.js，js/version.js 載入 css/hex.css。移除 skills=hex 開關，僅 quickpass=1 且 show=skills 可直達指定關卡略過開場。
+- 395 項單元全通過。於 03_endless_war 執行 node tools/qa/hex-quick.cjs <index.html網址> <證據目錄> 320 核實進場七鍵、充能、換人與合體時窗。hex.cjs 同參數可驗開發模式 76% 和冷卻。Chromium 手機模擬，未驗實機 iOS。工作區 EW-Wide/H2 記錄測試與部署回讀。另見 [正式評測入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h2&lang=zh-Hant&quickpass=1&show=skills&stage=1-1)。

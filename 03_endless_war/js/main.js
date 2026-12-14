@@ -1,3 +1,4 @@
+import { mountHex } from './ui/hex.js';
 import { installSkillPalette } from './ui/skill-palette.js';
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
 import { loadAll, localizeRecords, localizeLevel, browserFetchJson, STAGES } from './core/data.js';
@@ -132,6 +133,7 @@ async function boot() {
     save.flush();
   });
   audio.music(quickPass ? 'bgm_map' : 'bgm_title');
+  mountHex(document);
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
   const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
   audio.tryAutoplay();
@@ -535,7 +537,7 @@ async function boot() {
   splash.remove();
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
-  if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview) {
+  if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && q.get('show') === 'skills')) {
     await stageIntro(flags.autostart);
   }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });

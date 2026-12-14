@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》蜂巢技能介面正式發布](handoffs/2026-12-14-endless-war-ui-f3.md#skill-h2)　七鍵與共鳴條設為預設，保留 F7 橫式。
+
 [《無盡之戰》手機巨獸戰全寬復原](handoffs/2026-12-14-endless-war-ui-f3.md#ew-wide)　僅解除橫握決戰的 16:9 限制。
 
 [《星之旅途》遠征入口藝術字與兩版 Suno 標題曲](handoffs/2026-12-14-game04-kickoff.md#entry-ink)

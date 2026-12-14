@@ -3,9 +3,9 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261214f7';
+  const VERSION = '20261214h2';
   const MODULES = [
-    'main.js',
+    'main.js', 'ui/hex.js',
     'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/mirror-film.js', 'ui/ending.js', 'ui/ultimate.js',
     'core/config.js', 'core/assets.js', 'core/data.js', 'core/save.js', 'core/i18n.js', 'core/audio.js', 'core/footfalls.js', 'core/orientation.js', 'core/camera.js', 'core/input.js', 'core/dev.js', 'core/game.js',
     'world/maze-surfaces.js', 'world/mirror-depths.js', 'world/mirror-fragments.js', 'world/mirror-bell.js', 'world/tides.js', 'world/tide-art.js', 'world/tide-surface.js', 'world/terrain-maps.js', 'world/district.js', 'world/tide-ruins.js', 'world/dungeon.js', 'world/city-layer.js', 'world/city-props.js', 'world/contact-shadows.js', 'world/greybox.js', 'world/stage11-art.js', 'world/cast-motion.js', 'world/xiangliu-motion.js', 'world/zhuyan-maze-art.js', 'world/hero-spear.js',
@@ -49,6 +49,7 @@
   document.write(`<link rel="stylesheet" href="${new URL('css/upper-hud-f3.css', root).href}?v=${VERSION}">`);
   document.write(`<link rel="stylesheet" href="${new URL('css/pad-angle-f3.css', root).href}?v=${VERSION}">`);
   document.write(`<link rel="stylesheet" href="${new URL('css/blessings.css', root).href}?v=${VERSION}">`);
+  document.write('<link rel="stylesheet" href="'+new URL('css/hex.css',root).href+'?v='+VERSION+'">');
   document.write(`<link rel="modulepreload" href="${imports[new URL('main.js', jsBase).href]}">`);
   document.write(`<script type="module">import(${JSON.stringify(new URL('main.js', jsBase).href)});<\/script>`);
 })(globalThis);
