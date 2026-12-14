@@ -346,40 +346,79 @@ export class Hud {
   }
   closeOverlay() { this.el.overlay.hidden = true; this.el.overlay.querySelectorAll('.ov-close').forEach((e) => e.remove()); $(this.el.overlay, '#ov-extra').innerHTML = ''; this.g.paused = false; this.g.briefingOn = false; this.g.blessingOpen = false; }
 
+  // AR-040. The same illustration and effect text appear in the replacement preview.
+  blessingTile(c, confirm = false) {
+    const tile = document.createElement(confirm ? 'div' : 'button');
+    tile.className = 'boon r-' + c.rarity;
+    const ids = c.duo ? this.g.data.blessings.duos.find(d => d.id === c.id).requires : [c.spiritId];
+    const part = (parent, tag, cls, text) => {
+      const el = document.createElement(tag);
+      el.className = cls;
+      if (text) el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    const art = part(tile, 'span', 'boon-art');
+    for (const id of ids) {
+      const img = part(art, 'img', '');
+      img.src = blessArt(id, 'card');
+      img.draggable = false;
+      img.alt = '';
+    }
+    const body = part(tile, 'span', 'boon-body');
+    const meta = part(body, 'span', 'boon-meta');
+    part(meta, 'span', 'boon-source', c.duo ? t('bless.duo') : c.spirit + ' · ' + c.ability);
+    part(meta, 'span', 'boon-tier', t('rarity.' + c.rarity));
+    const title = part(body, 'strong', 'boon-name', c.name);
+    if (c.level > 1) part(title, 'small', 'boon-level', t('bless.level', { n:c.level }));
+    const effect = (parent, text) => {
+      for (const word of text.split(/([+−-]?\d+(?:\.\d+)?[%\uFF05]?)/g)) {
+        if (/\d/.test(word)) part(parent, 'b', 'boon-value', word);
+        else parent.append(word);
+      }
+    };
+    effect(part(body, 'span', 'boon-effect'), c.desc);
+    for (const x of c.interactions) {
+      const line = part(body, 'span', 'boon-link');
+      const name = this.skillNames.get(x.skill);
+      if (name) part(line, 'strong', '', name + ' · ');
+      effect(line, x.desc);
+    }
+    if (!confirm && c.replaces) part(body, 'span', 'boon-warning', t('bless.replaces', { name:c.replaces.name }));
+    return tile;
+  }
+
   /** 祝福三選一。欄位互斥的卡會先問要不要取代舊的。 */
   showBlessing(cards, pick) {
     this.g.input.reset();
     const o = this.el.overlay; o.hidden = false; o.dataset.kind = 'bless'; this.g.paused = true; this.g.blessingOpen = true;
+    o.classList.toggle('still', this.g.reduceMotion);
     $(o, '#ov-title').textContent = t('bless.title'); $(o, '#ov-body').textContent = '';
     $(o, '.ov-actions').innerHTML = '';
     const box = $(o, '#ov-extra');
     const choose = (c) => { this.closeOverlay(); pick(c); this.toast(t('bless.got', { name: c.name })); };
-    const render = () => {
-      box.innerHTML = '';
+    const render = (index = 0) => {
+      box.replaceChildren();
       for (const c of cards) {
-        const b = document.createElement('button'); b.className = `card bless r-${c.rarity}`; b.dataset.blessing = c.id; b.dataset.rarity = c.rarity;
-        // 卡面：AR-040 插圖在下、稀有度卡框在上；文字由程式疊在右欄，圖示 44 px 接在精靈名前。和鳴卡用兩位精靈的圖示。
-        const sids = c.duo ? (this.g.data.blessings.duos.find((d) => d.id === c.id)?.requires ?? []) : [c.spiritId];
-        const art = sids[0] ? `<img class="bc-ill" alt="" draggable="false" src="${blessArt(sids[0], 'card')}">` : '';
-        const icons = sids.map((s) => `<img class="bc-ico" alt="" draggable="false" src="${blessArt(s, 'icon')}">`).join('');
-        const lines = [`<span class="bc-head">${icons}<small>${c.duo ? t('bless.duo') : `${c.spirit} / ${c.ability}`} ${t(`rarity.${c.rarity}`)}${c.level > 1 ? ` ${t('bless.level', { n: c.level })}` : ''}</small></span>`, `<b>${c.name}</b>`, `<span>${c.desc}</span>`];
-        for (const x of c.interactions) {
-          const name = this.skillNames.get(x.skill);
-          lines.push(`<em>${name ? `${name} · ` : ''}${x.desc}</em>`);
-        }
-        if (c.replaces) lines.push(`<em class="warn">${t('bless.replaces', { name: c.replaces.name })}</em>`);
-        b.innerHTML = `<span class="bc-art">${art}</span><span class="bc-txt">${lines.join('')}</span>`;
+        const b = this.blessingTile(c);
+        b.dataset.blessing = c.id;
+        b.dataset.rarity = c.rarity;
         b.addEventListener('click', () => (c.replaces ? confirmReplace(c) : choose(c)));
         box.appendChild(b);
       }
-      box.querySelector('button')?.focus({ preventScroll: true });
+      const focus = box.children[index];
+      focus?.focus({ preventScroll: true });
+      if (index) focus?.scrollIntoView({block:'nearest'});
     };
     const confirmReplace = (c) => {
-      box.innerHTML = '';
+      box.replaceChildren();
+      box.append(this.blessingTile(c, true));
       const p = document.createElement('p'); p.textContent = t('bless.confirm', { old: c.replaces.name, name: c.name }); box.appendChild(p);
       const yes = document.createElement('button'); yes.className = 'card choice'; yes.dataset.confirm = 'yes'; yes.textContent = t('bless.replace'); yes.addEventListener('click', () => choose(c));
-      const no = document.createElement('button'); no.className = 'card choice'; no.dataset.confirm = 'no'; no.textContent = t('bless.back'); no.addEventListener('click', render);
+      const no = document.createElement('button'); no.className = 'card choice'; no.dataset.confirm = 'no'; no.textContent = t('bless.back'); no.addEventListener('click', () => render(cards.indexOf(c)));
       box.append(yes, no);
+      no.focus({ preventScroll: true });
+      box.scrollTop = 0;
     };
     render();
   }

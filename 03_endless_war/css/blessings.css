@@ -1,0 +1,137 @@
+/* Blessing preview. The title and safe area belong to the shared F3 dialog. */
+#overlay[data-kind=bless] .ov-card {
+  width:min(100%,470px);
+  background:linear-gradient(140deg,#182942,#080f21 40%,#111931);
+}
+#overlay[data-kind=bless] #ov-title {
+  min-height:clamp(68px,11.6dvh,89px);
+  background-size:25% auto,auto,auto,auto,auto,auto;
+  background-position:98% 50%,0 0,0 0,0 0,0 0,0 0;
+}
+#overlay[data-kind=bless] #ov-extra {
+  display:flex; flex-direction:column; gap:10px;
+  padding:12px 10px 16px; scrollbar-width:thin;
+  scrollbar-color:#7287a6 transparent; overscroll-behavior:contain;
+}
+#overlay[data-kind=bless] .boon {
+  --tone:#73f7e3; --ink:#13494f; --mid:#162a40; --shade:#101b32;
+  --cut:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%);
+  display:grid; align-items:center; grid-template-columns:32% minmax(0,1fr);
+  position:relative; isolation:isolate; clip-path:var(--cut); flex:none;
+  padding:0; margin:0; border:none; border-radius:0; width:100%;
+  min-height:clamp(124px,20dvh,158px); text-align:left;
+  color:#fff; font:500 14px/1.4 system-ui,sans-serif; touch-action:pan-y;
+  background:linear-gradient(118deg,var(--tone),#4c718b55 30%,#5a729744 78%,var(--tone));
+  transition:filter .16s,transform .16s;
+}
+#overlay[data-kind=bless] .boon.r-rare {
+  --tone:#a5c8ff; --ink:#304d9e; --mid:#223561; --shade:#141938;
+}
+#overlay[data-kind=bless] .boon.r-legendary {
+  --tone:#ffda73; --ink:#944017; --mid:#4a2a27; --shade:#1a192b;
+  background:linear-gradient(112deg,#fff8c3,#ffa53b 37%,#995525 55%,#ffdb6d 90%,#fff);
+}
+.boon::before {
+  content:""; position:absolute; z-index:-2; inset:1px; clip-path:var(--cut);
+  background:
+    linear-gradient(116deg,transparent 82%,#ffffff06 82% 89%,transparent 89% 92%,#ffffff06 92%),
+    radial-gradient(ellipse at 100% 0%,var(--ink),transparent 52%),
+    linear-gradient(109deg,var(--ink) 6%,var(--mid) 29%,var(--shade) 68%);
+}
+.boon::after {
+  content:""; position:absolute; bottom:0; right:0; height:13px; width:56px;
+  background:linear-gradient(120deg,transparent 33%,var(--tone) 34% 40%,transparent 41% 46%,var(--tone) 47% 57%,transparent 58% 63%,var(--tone) 64%);
+  clip-path:polygon(0 100%,100% 0,100% 100%); opacity:.82;
+}
+.boon-art {
+  position:absolute; inset:1px auto 1px 1px; width:36%; overflow:hidden;
+  background:radial-gradient(ellipse at center,var(--tone),var(--ink) 44%,transparent 77%);
+  clip-path:polygon(0 0,100% 0,78% 100%,0 100%);
+}
+.boon-art img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% 42%; pointer-events:none;
+}
+.boon-art img:first-child:not(:only-child) {height:61%;object-position:center 33%;}
+.boon-art img + img {top:41%; height:59%; object-position:50% 2%; clip-path:polygon(0 20%,100% 0,100% 100%,0 100%);}
+.boon-art::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to right,transparent 76%,#10132477);
+  clip-path:polygon(98% 0,100% 0,78% 100%,76% 100%);
+  background-color:var(--tone);
+}
+.boon-body {grid-column:2; display:block; min-width:0; padding:12px 13px 13px 12px; overflow-wrap:anywhere;}
+.boon-meta {display:flex;align-items:flex-start;gap:4px;justify-content:space-between;margin:0 -13px 4px 4px;}
+.boon-source {color:var(--tone);font-weight:750;font-size:12px;line-height:1.45;letter-spacing:.02em;}
+.boon-tier {
+  flex:none;display:inline-flex; align-items:center; gap:4px; padding:2px 10px 2px 14px;
+  clip-path:polygon(9px 0,100% 0,100% 100%,0 100%);
+  background:var(--tone);color:#071823;font:bold 12px/1.4 system-ui,sans-serif;
+}
+.boon-tier::before {content:"◆";font-size:9px;letter-spacing:-1px;}
+.r-rare .boon-tier::before {content:"◆◆";}
+.r-legendary .boon-tier::before {content:"◆◆◆";}
+.r-legendary .boon-tier {background:linear-gradient(100deg,#ff9d2e,#fff2ae 55%,#ffc146);color:#401803;}
+.boon-name {display:block;font:italic 1000 clamp(20px,5.7vw,26px)/1.14 system-ui,sans-serif;text-shadow:0 2px 2px #070c1a;letter-spacing:.02em;}
+.boon-name:lang(en) {font-size:19px;letter-spacing:-.02em;}
+.boon-level {margin-left:7px;color:var(--tone);font-size:14px;}
+.boon-effect {display:block;margin:7px 0 0 -4px;text-wrap:balance;color:#eef5ff;}
+.boon-value {color:var(--tone);font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.boon-link,.boon-warning {display:block;color:#c1d3eb;font-size:12px;line-height:1.46;margin:2px 0 0 -8px;}
+.boon-effect + .boon-link {margin-top:6px;padding-top:5px;border-top:1px solid #adcced36;}
+.boon-link strong {color:#e2edff;}
+.boon-warning {color:#ffc771;font-weight:750;margin-top:6px;}
+#overlay[data-kind=bless] #ov-extra button.boon:focus-visible {
+  outline:none; background:linear-gradient(115deg,#fff 2%,var(--tone) 24% 73%,#fff 99%);
+}
+.boon:focus-visible .boon-art {border-left:3px solid white;}
+.boon:focus-visible .boon-art::before {
+  content:"";z-index:1;position:absolute;left:0;top:calc(50% - 12px);
+  border-block:12px solid transparent;border-left:9px solid white;filter:drop-shadow(1px 0 3px #061328);
+}
+#overlay[data-kind=bless] button.boon:active {filter:brightness(1.3);transform:scale(.98);}
+@media (hover:hover) {
+  #overlay[data-kind=bless] button.boon:hover {filter:brightness(1.15);}
+}
+#overlay[data-kind=bless] #ov-extra:has([data-confirm]) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:18px;
+}
+#overlay[data-kind=bless] #ov-extra:has([data-confirm]) > :not(button) {grid-column:1/-1;}
+#overlay[data-kind=bless] #ov-extra p {margin:4px;line-height:1.55;font-size:15px;}
+#overlay[data-kind=bless] #ov-extra [data-confirm] {
+  display:grid;place-items:center; min-height:50px; padding:9px; border:none; border-radius:0;
+  background:#303c58;color:white; font:italic 900 17px/1.2 system-ui,sans-serif;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+#overlay[data-kind=bless] #ov-extra [data-confirm=yes] {background:linear-gradient(110deg,#ffed9f,#ffae38);color:#141321;}
+#overlay[data-kind=bless] #ov-extra [data-confirm]:focus-visible {outline:3px solid #75fff4;outline-offset:-4px;}
+@media (max-height:660px) {
+  #overlay[data-kind=bless] #ov-extra {gap:8px;padding-block:9px 12px;}
+  .boon-body {padding-block:9px 10px;}
+}
+.boon-art img:only-child { object-position:50% 23%; }
+.r-legendary .boon-art {background-color:#602c20;}
+.r-legendary .boon-meta::before {
+  content:"";position:absolute;top:0;right:0;width:62%;height:38%;
+  pointer-events:none;
+  background:linear-gradient(153deg,transparent 54%,#ffb52b22 60%,#ffe5ac61 61%,transparent 62% 65%,#ffb02826 66%,transparent 73%);
+  z-index:-1;
+}
+#overlay[data-kind=bless] button.boon:focus-visible .boon-name {
+  text-shadow:0 2px 2px #070c1a,0 0 14px color-mix(in srgb,var(--tone) 47%,transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .r-legendary .boon-tier::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(110deg,transparent 30%,#fff9 49%,transparent 66%);
+    transform:translateX(-110%); animation:bless-glint 3.6s ease-out 2;
+  }
+  @keyframes bless-glint { 30%,100% { transform:translateX(110%); } }
+  .boon-tier { position:relative; }
+}
+#overlay[data-kind=bless].still .boon-tier::after {animation:none;}
+#overlay[data-kind=bless].still button.boon {transition:none;transform:none;}
+@media (prefers-reduced-motion:reduce) {
+  #overlay[data-kind=bless] .boon {transition:none;}
+  #overlay[data-kind=bless] button.boon:active {transform:none;}
+}

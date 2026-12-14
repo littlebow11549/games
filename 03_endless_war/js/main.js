@@ -514,6 +514,7 @@ async function boot() {
   }
   const removeHold = mountPass();
   const directStage = flags.autostart && unlocked(flags.autostart);
+  const blessingPreview = quickPass && q.get('show') === 'bless';
   const chapterPreview = flags.dev && q.has('storyChapter');
   if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
@@ -534,7 +535,7 @@ async function boot() {
   splash.remove();
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
-  if (directStage && levels[flags.autostart] && !flags.dev) {
+  if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview) {
     await stageIntro(flags.autostart);
   }
   if (directStage && levels[flags.autostart]) game.startStage(flags.autostart, { briefing: !flags.dev && !flags.quickPass });
@@ -559,7 +560,10 @@ async function boot() {
     if (q.get('show') === 'panel') $('.ew-quick-pass').open = true;
   }
   else $('#title-start').focus({ preventScroll: true });
-  if (quickPass && q.get('show') === 'spirits' && game.phase === 'combat') {
+  if (blessingPreview && game.phase === 'combat') {
+    const room = game.stage.map.rooms.find(r => r.bless);
+    if (room) game.stage.offerBlessing(room);
+  } else if (quickPass && q.get('show') === 'spirits' && game.phase === 'combat') {
     void game.review.showcase(true);
   } else if (quickPass && q.get('show') === 'ult' && game.phase === 'combat') {
     game.hud.overlay(t('quick.showcase'), '', [

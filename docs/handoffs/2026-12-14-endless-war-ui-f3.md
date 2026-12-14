@@ -85,3 +85,13 @@
 - F3 的 mountDesktopH5 略過手持裝置。03_endless_war/js/core/orientation.js、js/main.js、css/game.css、css/ui-surfaces-f3.css 改為全裝置共用安全區及等比例框。開機、主選單、地圖、劇情、進關、一般迷宮及迷宮首領固定 9:16。僅在 body 直屬 #kj 存在時容許 16:9，手持直握時等待轉向。迷宮橫置凍結，轉回直握不會解除手動暫停。沿用原圖與音樂，未新增媒體。
 - 中央實作，b4_director 審核，game_qa 獨立驗收。候選單元測試 395 項全通過，含 tools/tests/portrait-maze.test.mjs。以 tools/qa/ui-flow.cjs 依次檢查開機至迷宮暫停共十站，390×664 模擬視窗均為 378×672 邏輯畫幅。實際顯示等比縮放。另驗一般迷宮直橫轉向、手動暫停，以及評測 2-2 相柳的暫停、恢復、回選單與略過。手機模擬 390×844 顯示 390×693.33，轉為 844×390 的決戰顯示 693.33×390。桌機 1440×900 決戰顯示 864×486。未測實體 iPhone Safari、自然勝敗及逐隻巨獸重試。
 - 入口 [主選單](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f4&lang=zh-Hant) 和 [評測面板](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f4&lang=zh-Hant&quickpass=1&show=panel)。復測時選 2-2，再按巨獸戰。
+
+## BLESS F5
+
+2026 年 12 月 14 日以 3c201b70 為基準，依使用者要求重做精靈祝福。中央實作，b4_director 審查，game_qa 獨立複核。使用者已核准正式發布 20261214f5。以 c8aafe2e 為驗收基準，移除舊卡分支，正式與評測共用新版介面。
+
+- [正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f5&lang=zh-Hant) 的迷宮預設使用新版。[評測直達](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f5&lang=zh-Hant&quickpass=1&stage=1-1&show=bless) 省略關卡開場。快速預覽使用關卡第一個祝福房實際抽選，不寫正式進度。
+- js/main.js、js/version.js 控制入口與新樣式。js/ui/hud.js 配合 css/blessings.css 顯示單幅原畫、和鳴雙畫、稀有度與能力數值。取代前顯示新技能，返回原選擇會恢復焦點。沿用 AR-040 的 assets/runtime/bless/card_01.webp 至 card_08.webp，各 400 × 560，依精靈編號映射，文字由本地化資料提供。未改素材、稀有度權重、效果或存檔。設定集第 53 頁備有預覽替換頁。
+- 395 項單元測試通過。Chromium 驗證繁中和英文手機模擬、日文桌面、和鳴雙圖、等級、替換返回與確認。英文窄屏和鳴初測需捲動 10 像素，調整間距後 320 × 568 三張均完整顯示。另驗觸控、Tab、遊戲減少動態與評測直達。未驗實體手機、瀏覽器全組合及每一種隨機組合。
+- 重現方式為啟動本機伺服器，執行 node tools/qa/blessing-ui.cjs http://127.0.0.1:8000/index.html zh-Hant /tmp/zh。語言可改 en。測試以現有遊戲資料造出固定三選一、等級提升、和鳴及欄位互斥案例。
+- 正式候選另跑 395 項單元及無 blessUI 的 1-1 評測入口，確認 Tab、觸控選取與減少動態。提交後由 GitHub Pages 部署，需核對公開版本及無開關的實際體驗。
