@@ -2,7 +2,7 @@
 
 [《無盡之戰》H7 金黃短底板與繁中主字](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h7)
 
-[《星之旅途》首章露圖、粉墨按鈕與行軍介面](handoffs/2026-12-14-game04-kickoff.md#entry-fold) · [遊戲參考原圖](../04_idle_party/assets/source/pic/reference/README.md)
+[《星之旅途》C16 正式發布](handoffs/2026-12-14-game04-kickoff.md#c16-live) · [正式遊玩](https://littlebow11549.github.io/games/04_idle_party/) · [遊戲參考原圖](../04_idle_party/assets/source/pic/reference/README.md)
 
 [《無盡之戰》H6 開始遊戲字標](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h6) · [設定集同步](handoffs/2026-12-14-endless-war-book-sync.md#gold-h6)
 

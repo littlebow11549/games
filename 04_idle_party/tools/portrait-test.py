@@ -21,6 +21,8 @@ def check(browser, base, width, height):
         page = context.new_page()
         page.goto(base)
         card = page.locator('[data-game-id="star-journey"] h3 a')
+        expect(card).to_have_attribute("href", "04_idle_party/")
+        expect(page.locator(".star-feature .brave-banner-play")).to_have_attribute("href", "04_idle_party/")
         with page.expect_popup() as popup:
             card.click()
         game = popup.value
@@ -30,6 +32,7 @@ def check(browser, base, width, height):
         assert title["width"] < title["height"]
         assert abs(2 * title["x"] + title["width"] - width) < 2
         game.get_by_role("button", name="跳過引導，直接出發").click()
+        assert game.url.split("#")[0].endswith("/04_idle_party/")
         game.locator("#pause").click()
         dock = game.locator("#game-dock")
         expect(dock).to_be_visible()

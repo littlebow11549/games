@@ -2,12 +2,12 @@ import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
 import {openSession} from './session.js?v=atlas-1';
-import {createEntry} from './entry.js?v=entry-fold-1';
+import {createEntry} from './entry.js?v=star-live-1';
 import {recommendFormation} from './formation.js?v=atlas-1';
 import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=atlas-nav-2';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-live-1';
 import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
 import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js?v=atlas-1';
@@ -367,12 +367,6 @@ document.addEventListener('click',event=>{
   else if(btn.dataset.swap){formationPreview=null;inspectId=btn.dataset.swap;act('swap',{slot,id:btn.dataset.swap});}
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
   else if(btn.id==='start'){
-    if(!dev && !search.has('preview')){
-      const url = new URL(location.href);
-      url.searchParams.set('preview', '1');
-      history.replaceState(null, '', url);
-      search.set('preview','1');
-    }
     if(session.snapshot().phase==='defeat')act('retry');
     started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}

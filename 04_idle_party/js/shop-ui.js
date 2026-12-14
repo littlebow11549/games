@@ -17,7 +17,7 @@ export function renderShop(view, selectedId, receipt = '') {
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
       (view.readOnly ? ' disabled' : '') + '>確認模擬儲值</button></div>';
   }
-  return wallet + status + '<p class="rates">模擬商店供試玩體驗，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
+  return wallet + status + '<p class="rates">本商城採模擬儲值，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
       pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +

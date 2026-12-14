@@ -38,7 +38,6 @@ export function createEntry({dev, start}) {
   let view, receipt, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;
-  byId('entry-home').href = '../?preview=1&game=star-journey';
   dialog.dataset.mode = 'title';
   // The open markup covers the game while modules load. Native modality traps focus.
   dialog.close();
