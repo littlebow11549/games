@@ -2,9 +2,9 @@
   "source_folder": "人物設定",
   "purpose": "使用者提供的角色設定參考",
   "approval_status": "已收件；上場素材與正式採用待確認",
-  "runtime_usage": "未接入遊戲",
+  "runtime_usage": "279 件依固定編號收進設定集典藏。圖片展示原生尺寸局部，短片展示第 2、5、8 秒的局部畫格。詳見 js/archive.js 及 tools/build-archive.py。",
   "source_storage": "Dropbox",
-  "repository_contents": "角色設計文件、收件索引與驗證資料；原圖保存在 Dropbox「人物設定」。",
+  "repository_contents": "角色設計文件、收件索引、驗證資料與遊戲局部裁切。原件保存在 Dropbox「人物設定」。",
   "intake_batches": [
     {
       "batch": 1,

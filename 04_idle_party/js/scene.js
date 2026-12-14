@@ -1,3 +1,5 @@
+import { getDungeon } from './dungeons.js';
+import { drawDistrict, districtFoe } from './dungeon-art.js';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
@@ -282,14 +284,17 @@ export function createScene(canvas){
     if(destroyed||!c)return;
     const w=canvas.clientWidth||canvas.width||360, h=canvas.clientHeight||canvas.height||300;
     const dpr=Math.min(window.devicePixelRatio||1,2);
+    const dungeon=getDungeon(state.stage);
+    const districtChanged=view.district!==dungeon.id;
     const resized=w!==view.w||h!==view.h||view.dpr!==dpr;
-    if(!resized&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:1/30)-.001)return;
+    if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:1/30)-.001)return;
     previousPhase=state.phase;previousSeq=state.lastEvent?.seq;previousFrame=now;
     if(resized){
       Object.assign(view,{w,h,dpr});canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       backdrop.width=canvas.width;backdrop.height=canvas.height;landscape.width=canvas.width;landscape.height=canvas.height;landscapeTravel=NaN;
       const bg=backdrop.getContext('2d');bg.scale(dpr,dpr);sky(bg,w,h);
     }
+    if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;}
     c.setTransform(dpr,0,0,dpr,0,0);
     const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
     const walking=state.phase==='march', fighting=state.phase==='battle';
@@ -300,6 +305,9 @@ export function createScene(canvas){
     if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045){
       landscapeTravel=travel;
       terrain.setTransform(dpr,0,0,dpr,0,0);
+      if(dungeon.index){
+        drawDistrict(terrain,w,h,dungeon.id,travel,(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z));
+      }else{
       terrain.drawImage(backdrop,0,0,w,h);
       paintTrack(terrain,w,h,project,travel);
     let furthest=Math.floor((travel+68)/3.6),nearest=Math.floor((travel-6)/3.6);
@@ -323,6 +331,7 @@ export function createScene(canvas){
     }
       objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
       objects.length=0;
+      }
     }
     c.drawImage(landscape,0,0,w,h);
     const party=Array.isArray(state.party)?state.party:[], pos=[];
@@ -347,6 +356,9 @@ export function createScene(canvas){
       const p=project(pathX(z)+x,terrainHeight(x,z),z);
       pos[slot]=p;
       objects.push({z,draw:()=>{
+        if(state.enemy?.windup>0&&member.row===state.enemy.targetRow){
+          ring(c,p[0],p[1],p[2]*.57,p[2]*.19,'#e9a36e',1.6);
+        }
         const fx=events.effects.find(e=>e.slot===slot&&now-e.t<.5&&['attack','cast'].includes(e.type));
         const beat=fx?Math.sin(Math.max(0,now-fx.t)*Math.PI/.5):0;
         const s=Math.min(p[2]*.061,h*.004);
@@ -370,7 +382,16 @@ export function createScene(canvas){
         const s=ep[2]*(elite?.086:.066);
         c.save();c.translate(ep[0],ep[1]);c.scale(s,s);
         if(wind){ring(c,0,-1,20+Math.sin(now*8)*2,5.2,'#f4a364',1.5);polygon(c,[[-2,-49],[2,-49],[0,-45]],'#ffd391');}
-        beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));c.restore();
+        if(dungeon.index)districtFoe(c,dungeon.id,elite,foe?.name??dungeon.mobs[dungeon.stageInDungeon-1],lowMotion?0:now,wind);
+        else beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));
+        c.restore();
+        if(wind&&foe.tell){
+          const label=foe.tell,ly=Math.max(14,ep[1]-s*48);
+          c.save();c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';
+          const tw=c.measureText(label).width+12;
+          c.fillStyle='#263235ed';c.fillRect(ep[0]-tw/2,ly-7,tw,14);
+          c.fillStyle=foe.targetRow==='self'?'#decff3':'#ffd69e';c.fillText(label,ep[0],ly);c.restore();
+        }
       }});
     }
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());

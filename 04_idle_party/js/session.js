@@ -69,7 +69,11 @@ export async function openSession({dev = false} = {}) {
     const raw = localStorage.getItem(key);
     if (raw) {
       const saved = JSON.parse(raw);
-      if (saved.version === 1 && saved.dev === dev) return saved;
+      if (saved.version === 1 && saved.dev === dev) {
+        // The original version-one saves predate the simulated star-stone wallet.
+        saved.stones ??= 0;
+        return saved;
+      }
       throw new Error('遠征存檔版本無法讀取');
     }
     return createState(dev);

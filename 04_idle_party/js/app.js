@@ -1,5 +1,9 @@
 import {openSession} from './session.js';
 import {ROSTER, DRAW_RATES} from './model.js';
+import {DUNGEONS, getDungeon} from './dungeons.js';
+import {getChapters} from './story.js';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js';
+import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js';
 
 const el = id => document.getElementById(id);
@@ -9,6 +13,7 @@ const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
+let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const hintKey = dev ? 'idle_party.hint.dev.v1' : 'idle_party.hint.v1';
 let eliteTipSeen = false;
 try { eliteTipSeen = localStorage.getItem(hintKey) === 'yes'; } catch {}
@@ -33,14 +38,31 @@ function setCover(title, text, action, paused) {
 }
 
 function paint(view) {
+  const dungeon = getDungeon(view.stage);
+  el('trail-title').textContent = dungeon.name;
+  el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
+  if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
+  if (lastDistance !== view.bestDistance) {
+    const entries = getChapters(view.bestDistance);
+    const chapter = entries[entries.length - 1];
+    el('story-current').textContent = chapter.title;
+    el('story-excerpt').textContent = chapter.body;
+    if (lastChapter && lastChapter !== chapter.id) notice('主線手記已更新 · ' + chapter.title);
+    lastChapter = chapter.id;
+    lastDistance = view.bestDistance;
+  }
+  if (!started && view.bestDistance > 0) setCover(dungeon.name, '上次已通過 ' + money(view.bestDistance) + ' m。小隊正等你繼續行軍。', '繼續遠征　→', false);
+  el('stones').textContent = money(view.stones);
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
   el('phase').textContent = view.readOnly ? '另一分頁行軍中' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
-  if (!eliteTipSeen && playing && view.enemy?.elite && view.enemy.windup > 0) {
+  if (!eliteTipSeen && dungeon.index === 0 && playing && view.enemy?.elite && view.enemy.windup > 0) {
     const tip = '精英抬臂了。點放預留的「撐住」，可保護兩名前排。';
     el('party-hint').textContent = tip;
     eliteTipSeen = true;
     try { localStorage.setItem(hintKey, 'yes'); } catch {}
+  } else if (view.enemy?.elite && dungeon.index > 0) {
+    el('party-hint').textContent = dungeon.hint;
   } else if (!view.enemy?.elite) {
     const hint = view.stage === 2 && !eliteTipSeen
       ? '下一座精英路碑前，先將陶阿圓切到「留招」。'
@@ -54,7 +76,7 @@ function paint(view) {
   el('enemy').hidden = !view.enemy || !started;
   if (view.enemy) {
     el('enemy-name').textContent = view.enemy.name;
-    el('enemy-tell').textContent = view.enemy.windup > 0 ? '重擊蓄力 ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.elite ? '精英' : '巡獸';
+    el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.elite ? '精英' : '巡獸';
     el('enemy-hp').max = view.enemy.maxHp;
     el('enemy-hp').value = view.enemy.hp;
   }
@@ -84,7 +106,7 @@ function paint(view) {
   else if (started) el('cover').hidden = true;
   el('start').disabled = view.readOnly;
   if (dialogMode && el('panel').open) {
-    const signature=[dialogMode,slot,view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message].join('|');
+    const signature=[dialogMode,slot,view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if(signature!==dialogSignature){dialogSignature=signature;drawDialog(view);}
   }
 }
@@ -92,6 +114,32 @@ function paint(view) {
 const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
 function drawDialog(v) {
   const b = el('panel-body');
+  if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
+  delete b.dataset.content;
+  if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
+  if (dialogMode === 'history') {
+    const history = v.drawHistory || [];
+    b.innerHTML = '<p class="copy">保存在此裝置的最近 50 抽，由新到舊排列。</p>' +
+      (history.length ? '<ol class="wish-history">' + history.map(entry => {
+        const hero = ROSTER.find(h=>h.id===entry.id);
+        return '<li><b>' + hero.rarity + '　' + hero.name + '</b><small>' + (entry.currency==='ticket'?'里程券':'星石') +
+          ' · ' + (entry.duplicate?'重複，已換 20 金幣':'首次招募') + '</small></li>';
+      }).join('') + '</ol>' : '<p class="copy">尚無已記錄的招募。</p>') +
+      '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
+  }
+  if (dialogMode === 'story') {
+    const chapters = getChapters(v.bestDistance);
+    b.innerHTML = '<p class="copy">' + (v.bestDistance >= 1500 ? '第一部完。小隊可以繼續下一輪遠征。' : '首次通過路碑後，新的見聞會記進手記。') + '</p>' + chapters.slice().reverse().map(c =>
+      '<article class="journal"><small>' + c.at + ' m</small><h3>' + c.title + '</h3><p>' + c.body + '</p><blockquote>「' + c.line + '」<cite>' + c.speaker + '</cite></blockquote></article>'
+    ).join(''); return;
+  }
+  if (dialogMode === 'maps') {
+    const current = getDungeon(v.stage);
+    b.innerHTML = '<p class="copy">每張地圖有三座路碑。擊敗首領後，小隊會沿路進入下一張。</p>' + DUNGEONS.map((d,i) =>
+      '<article class="journal"><small>副本 ' + (i+1) + '　·　首輪 ' + i*300 + '–' + (i+1)*300 + ' m</small><h3>' + d.name + '</h3><p><strong>' + d.bossName + '</strong>　' + d.hint + '</p><div class="map-state">' +
+      (current.index === i ? '目前所在 · 第 ' + current.cycle + ' 輪' : v.bestDistance >= (i+1)*300 ? '已通過' : v.bestDistance >= i*300 ? '已開放' : '沿主線解鎖') +
+      (dev ? '<button data-visit="'+i+'" '+(v.readOnly?'disabled':'')+'>試打首領</button>' : '') + '</div></article>').join(''); return;
+  }
   if(dialogMode==='help'){b.innerHTML=help;return;}
   if(dialogMode==='camp'){
     const o=v.offline;
@@ -102,17 +150,27 @@ function drawDialog(v) {
     const active = v.party[slot];
     b.innerHTML='<p class="copy">選擇席位，再換入同排隊員。交戰時編隊鎖定。</p><div class="drawer-controls">'+v.party.map((h,i)=>'<button data-slot-select="'+i+'" class="'+(i===slot?'selected':'')+'">'+(i<2?'前':'後')+(i%2+1)+' '+h.name+'</button>').join('')+'</div>'+
     ROSTER.filter(h=>h.row===active.row && v.owned.includes(h.id)).map(h=>{const on=v.party.some(m=>m.id===h.id);
-    return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'</small></div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
+    return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'</small>' + (h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">原設定 ↗</button>' : '') + '</div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
   }
-  const queen=ROSTER.find(h=>h.rarity==='RAINBOW');
-  b.innerHTML=(result?.hero?'<div class="draw-summary"><img src="'+art(result.hero.id)+'" alt="'+result.hero.name+'原畫節選"><div><small>'+result.hero.rarity+' · '+result.hero.role+'</small><h3>'+result.hero.name+'</h3><p>'+result.message+'</p></div></div>':'')+
-  '<div class="copy"><p>里程券 <strong>'+v.tickets+'</strong> 張　·　再 <strong>'+(v.pityMax-v.pity)+'</strong> 抽必得 SSR 或 UR</p></div><p class="rates">'+Object.entries(DRAW_RATES).map(([k,n])=>k+' '+n+'%').join('　')+'<br>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重計，重複角色換 20 金幣。</p><button class="gold wide" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>招募一次 · 1 里程券</button><div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 首版典藏展示</small></div></div>';
+  const queen = ROSTER.find(h=>h.rarity==='RAINBOW');
+  const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
+    const candidates = ROSTER.filter(h=>h.rarity===rarity);
+    return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
+      candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
+  }).join('');
+  b.innerHTML = (result ? renderDrawResults(result) : '<div class="summon-banner"><img src="'+art('neon')+'" alt="霓嵐・赫絲"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　霓嵐・赫絲</p></div></div>') +
+    '<section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
+    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
+    '<button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>招募機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details>' +
+    '<div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 首版典藏展示</small></div><button class="quiet" data-source="'+queen.sourceId+'">看設定 ↗</button></div>';
 }
 
-function openPanel(type){
-  const titles={roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明'};
+function openPanel(type,source=null){
+  const titles={roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
-  dialogMode=type; dialogSignature='';
+  archiveSource=source;
+  delete el('panel-body').dataset.content;
+  dialogMode=type; dialogSignature=''; selectedPack=null; receipt='';
   el('panel-title').textContent=titles[type];
   if(!el('panel').open)el('panel').showModal();
   paint(session.snapshot());
@@ -120,13 +178,21 @@ function openPanel(type){
 function act(type,payload={}){
   if(!session)return;
   const r=session.command(type,payload);
-  if(type==='draw'&&r.ok) result=r;
+  if ((type==='draw' || type==='stoneDraw') && r.ok) result=r;
+  if (type==='topUp') { selectedPack=null; receipt=r.message; }
+  if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;}
   notice(r.message);paint(session.snapshot());
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
   if(btn.dataset.open)openPanel(btn.dataset.open);
+  else if(btn.dataset.source)openPanel('archive',Number(btn.dataset.source));
+  else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
+  else if (btn.dataset.pack) { selectedPack=btn.dataset.pack; receipt=''; paint(session.snapshot()); }
+  else if (btn.hasAttribute('data-cancel-pack')) { selectedPack=null; paint(session.snapshot()); }
+  else if (btn.dataset.confirmPack && selectedPack===btn.dataset.confirmPack) act('topUp',{id:selectedPack});
+  else if (btn.dataset.stoneDraw) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
   else if(btn.id==='dismiss')el('panel').close();
   else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);paint(session.snapshot());}
   else if(btn.dataset.swap)act('swap',{slot,id:btn.dataset.swap});
@@ -150,7 +216,7 @@ async function boot(){
   el('dev-tray').hidden=!dev;
   session=await openSession({dev});
   scene=createScene(el('trail'));
-  if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite')};
+  if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     if(playing&&!document.hidden)session.tick(dt);

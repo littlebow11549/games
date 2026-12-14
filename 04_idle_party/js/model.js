@@ -1,4 +1,7 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
+import {DUNGEONS, getDungeon} from './dungeons.js';
+import {STONES_PER_DRAW, topUp} from './shop.js';
+
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
   ['bear', '鋼爐・貝恩霍夫', 'SSR', 'front', '重錘前衛', '重錘猛擊', 8, 126, 8, 13],
@@ -29,7 +32,7 @@ function makeMember(state, id, slot) {
 
 export function createState(dev = false) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
-    training:{}, enemy:null, coins:0, tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
+    training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
     owned:dev ? ROSTER.filter(h => h.rarity !== 'RAINBOW').map(h => h.id) : [...starters, 'runner'],
     stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
@@ -86,9 +89,12 @@ export function settleOffline(state, now) {
 function encounter(state, forceElite = false) {
   const elite = forceElite || state.stage % 3 === 0;
   const maxHp = Math.round((elite ? 210 : 95) * (1 + (state.stage - 1) * 0.38));
+  const dungeon = getDungeon(state.stage);
   state.phase = 'battle';
-  state.enemy = {name:elite ? '銅角遺衛' : ['苔牙獾', '霧林巡獸'][state.stage % 2],
-    elite, maxHp, hp:maxHp, windup:0, heavyTimer:elite ? 2.8 : 0, attackTimer:1.4};
+  state.enemy = {name:elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
+    mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
+    heavyTimer:elite ? 2.8 : 0, attackTimer:1.4, completedCasts:0};
+  telegraph(state.enemy);
   emit(state, 'encounter', '遭遇' + state.enemy.name);
 }
 
@@ -110,6 +116,7 @@ function win(state) {
   state.phase = 'march';
   state.stage++;
   state.victories++;
+  delete state.practiceStage;
   emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗');
 }
 
@@ -140,6 +147,35 @@ function hit(state, hero, amount) {
   hero.hp = Math.max(0, hero.hp - Math.round(amount * (shield ? 0.65 : 1)));
 }
 
+function telegraph(enemy) {
+  const back = enemy.mechanic === 'tide' || (enemy.mechanic === 'alternate' && enemy.completedCasts % 2 === 1);
+  enemy.targetRow = enemy.mechanic === 'mend' ? 'self' : back ? 'back' : 'front';
+  switch (enemy.mechanic) {
+    case 'charge': enemy.tell = '前排撞擊'; break;
+    case 'tide': enemy.tell = '後排潮擊'; break;
+    case 'armor': enemy.tell = '甲螯砸向前排'; break;
+    case 'mend': enemy.tell = '繭母共鳴回血'; break;
+    case 'alternate': enemy.tell = back ? '星軌掃向後排' : '星軌掃向前排'; break;
+    default: enemy.tell = '普攻';
+  }
+}
+
+function releaseBossSkill(state, living) {
+  const enemy = state.enemy;
+  if (enemy.targetRow === 'self') {
+    enemy.hp = Math.min(enemy.maxHp, enemy.hp + Math.ceil(enemy.maxHp * 0.14));
+    emit(state, 'heavy', enemy.name + ' 回響治癒');
+  } else {
+    const row = living.filter(hero => hero.row === enemy.targetRow);
+    const targets = row.length ? row : living;
+    for (const hero of targets) hit(state, hero, 30 + 8 * state.stage);
+    emit(state, 'heavy', enemy.name + '・' + enemy.tell, targets[0].slot);
+  }
+  enemy.completedCasts++;
+  enemy.heavyTimer = 7;
+  telegraph(enemy);
+}
+
 function simulate(state, dt) {
   if (state.phase === 'defeat') return;
   for (const hero of state.party) hero.cd = Math.max(0, hero.cd - dt);
@@ -151,12 +187,21 @@ function simulate(state, dt) {
   state.shield = Math.max(0, state.shield - dt);
   state.mark = Math.max(0, state.mark - dt);
   const enemy = state.enemy;
+  // Saved battles from the first prototype acquire their stage's current identity.
+  if (!enemy.mechanic) {
+    const dungeon = getDungeon(state.stage);
+    enemy.mechanic = enemy.elite ? dungeon.mechanic : 'basic';
+    enemy.name = enemy.elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1];
+    enemy.completedCasts = 0;
+    telegraph(enemy);
+  }
   for (const hero of state.party.filter(h => h.hp > 0)) {
     const canHeal = hero.id !== 'medic' || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.9);
     if (!hero.hold && canHeal && hero.cd <= 0) cast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
-      enemy.hp -= Math.round((hero.attack + hero.level) * (state.mark > 0 ? 1.25 : 1));
+      const armor = enemy.mechanic === 'armor' ? 0.5 : 1;
+      enemy.hp -= Math.round((hero.attack + hero.level) * (state.mark > 0 ? 1.25 : 1) * armor);
       hero.attackTimer = hero.id.startsWith('runner') ? 0.85 : 1.55;
       emit(state, 'attack', hero.name + ' 普攻', hero.slot);
     }
@@ -168,16 +213,14 @@ function simulate(state, dt) {
   if (enemy.windup > 0) {
     enemy.windup = Math.max(0, enemy.windup - dt);
     if (enemy.windup === 0) {
-      for (const hero of targets) hit(state, hero, 30 + 8 * state.stage);
-      emit(state, 'heavy', '銅角遺衛撞擊隊列', targets[0].slot);
-      enemy.heavyTimer = 7;
+      releaseBossSkill(state, living);
     }
   } else {
     if (enemy.elite) {
       enemy.heavyTimer -= dt;
       if (enemy.heavyTimer <= 0) {
         enemy.windup = 2.4;
-        emit(state, 'warning', '銅角遺衛準備重擊');
+        emit(state, 'warning', enemy.name + ' 準備' + enemy.tell);
       }
     }
     enemy.attackTimer -= dt;
@@ -207,6 +250,31 @@ export function advance(state, seconds) {
 const fail = message => ({ok:false,message});
 const success = message => ({ok:true,message});
 
+function recruitOnce(state, random, currency) {
+  const roll = random() * 100;
+  let rarity = 'UR';
+  if (state.pity === PITY_MAX - 1) rarity = roll < 80 ? 'SSR' : 'UR';
+  else {
+    let boundary = 0;
+    for (const [tier, rate] of Object.entries(DRAW_RATES)) {
+      boundary += rate;
+      if (roll < boundary) { rarity = tier; break; }
+    }
+  }
+  const pool = ROSTER.filter(h => h.rarity === rarity);
+  const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+  state.pity = ['UR','SSR'].includes(rarity) ? 0 : state.pity + 1;
+  const duplicate = state.owned.includes(recruit.id);
+  if (duplicate) state.coins += 20;
+  else state.owned.push(recruit.id);
+  state.drawHistory ??= [];
+  state.drawHistory.unshift({id:recruit.id, duplicate, currency});
+  if (state.drawHistory.length > 50) state.drawHistory.length = 50;
+  const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊');
+  emit(state, 'draw', message);
+  return {hero:recruit, duplicate, message};
+}
+
 export function act(state, type, payload = {}, random = Math.random) {
   const hero = state.party[payload.slot];
   switch (type) {
@@ -229,39 +297,52 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'retry':
       if (state.phase !== 'defeat') return fail('隊伍仍在遠征');
-      state.distance = state.bestDistance;
-      state.stage = state.bestDistance / SEGMENT + 1;
+      state.stage = state.practiceStage || state.bestDistance / SEGMENT + 1;
+      state.distance = (state.stage - 1) * SEGMENT;
       state.phase = 'march';
       state.enemy = null;
       state.shield = state.mark = 0;
       for (const h of state.party) { h.hp = h.maxHp; h.cd = 0; }
       emit(state, 'march', '重整後再度出發');
       return success('重新出發');
-    case 'draw': {
+    case 'topUp':
+      return topUp(state, payload.id);
+    case 'draw':
       if (!state.tickets) return fail('需要一張里程券');
-      const roll = random() * 100;
-      let rarity = 'UR';
-      if (state.pity === PITY_MAX - 1) rarity = roll < 80 ? 'SSR' : 'UR';
-      else {
-        let boundary = 0;
-        for (const [tier, rate] of Object.entries(DRAW_RATES)) {
-          boundary += rate;
-          if (roll < boundary) { rarity = tier; break; }
-        }
-      }
-      const pool = ROSTER.filter(h => h.rarity === rarity);
-      const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
       state.tickets--;
-      state.pity = ['UR','SSR'].includes(rarity) ? 0 : state.pity + 1;
-      const duplicate = state.owned.includes(recruit.id);
-      if (duplicate) state.coins += 20;
-      else state.owned.push(recruit.id);
-      const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊');
-      emit(state, 'draw', message);
-      return {...success(message), hero:recruit, duplicate};
+      return {ok:true, ...recruitOnce(state, random, 'ticket')};
+    case 'stoneDraw': {
+      const {count} = payload;
+      if (count !== 1 && count !== 10) return fail('請選擇單抽或十連招募。');
+      const cost = count * STONES_PER_DRAW;
+      if ((state.stones ?? 0) < cost) return fail('星石不足。');
+      state.stones -= cost;
+      const results = Array.from({length:count}, () => recruitOnce(state, random, 'stone'));
+      if (count === 1) return {ok:true, ...results[0], results};
+      return {ok:true, results, message:'十連招募完成，結果已記入名冊。'};
+    }
+    case 'visitDungeon': {
+      if (!state.dev) return fail('評測模式專用');
+      if (!Number.isInteger(payload.index) || !DUNGEONS[payload.index]) return fail('副本不存在');
+      const cycle = getDungeon(state.stage).cycle;
+      state.stage = (cycle - 1) * 15 + (payload.index + 1) * 3;
+      state.practiceStage = state.stage;
+      state.distance = SEGMENT * state.stage;
+      // Scale a review party to the chosen boss in the isolated review save.
+      const reviewLevel = [1, 8, 17, 18, 21][payload.index] + (cycle - 1) * 23;
+      for (const h of state.party) {
+        while (h.level < reviewLevel) giveExperience(state, h, h.xpNext - h.xp);
+        h.hp = h.maxHp;
+        h.cd = 0;
+        h.attackTimer = 0.4 + h.slot * 0.2;
+      }
+      state.shield = state.mark = 0;
+      encounter(state, true);
+      return success('演練：' + state.enemy.name);
     }
     case 'skipElite':
       if (!state.dev) return fail('評測模式專用');
+      delete state.practiceStage;
       state.party.forEach(h => { h.hp = h.maxHp; h.cd = 0; });
       state.stage = Math.max(3, Math.ceil(state.stage / 3) * 3);
       state.distance = SEGMENT * state.stage;
