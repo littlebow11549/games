@@ -180,6 +180,9 @@ body.entry-active {overflow:hidden}
 @keyframes entry-spark {50% {opacity:.5;transform:scale(.82)}}
 @media (prefers-reduced-motion:reduce) {.entry-loading-spark {animation:none}}
 
+/* Returning expedition title: center only the wordmark, not the actions or story art. */
+#entry-screen[data-mode="title"][data-returning="true"] .entry-mark {align-self:center}
+
 /* Compact return: approved artwork and expedition lettering, a smaller info footprint. */
 #entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] .entry-mark {
  width:min(70%,280px);margin:0;

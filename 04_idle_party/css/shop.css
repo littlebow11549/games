@@ -136,3 +136,13 @@
 @keyframes wish-orbit {from {opacity:.25;transform:rotate(-45deg) scale(.8,.64)}}
 @keyframes wish-arrive {from {transform:perspective(500px) rotateY(-15deg) translateY(4px);opacity:.35}}
 @media(prefers-reduced-motion:reduce) {.wish-orbit,.wish-face {animation:none}}
+
+/* Six fixed positions make the next milestone legible even before the first pull. */
+.hero-breakthrough {display:flex;flex-direction:column;gap:.15rem;line-height:1.25;font-weight:700}
+.hero-breakthrough-stars {color:#ffe29a;letter-spacing:.10em;font-size:1rem;white-space:nowrap}
+.hero-breakthrough-count {color:inherit;font-size:.72rem;white-space:normal}
+.atlas-breakthrough {display:grid;gap:.36rem;padding:10px 12px;margin:0 0 8px;border-radius:10px;background:#ede5f7;color:#28183c;border:1px solid #cabae0}
+.atlas-breakthrough .hero-breakthrough {flex-direction:row;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.atlas-breakthrough .hero-breakthrough-stars {color:#77470a}
+.atlas-breakthrough small {color:#47365d}
+.wish-breakthrough,.summon-caption .hero-breakthrough {margin-top:.25rem}

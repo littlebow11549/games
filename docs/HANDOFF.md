@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》C32：角色六星突破（審稿）](handoffs/2026-12-15-game04-breakthrough.md)
+
 [《星之旅途》C22–C30：遠征入口、編隊、道具、巡遊大招、商城與配樂審稿](handoffs/2026-12-14-game04-field-review.md)
 
 [《星之旅途》C22 入口讀取與歸隊面板](handoffs/2026-12-14-game04-kickoff.md#c22-entry)

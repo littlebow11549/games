@@ -1,17 +1,17 @@
 import {renderRouteAtlas} from './travel-atlas.js?v=route-folio-1';
 import {paintRosterMarch} from './roster-march.js?v=preview-c25';
 import {mountMusic} from './music.js?v=review-c31-piano-a';
-import {mountTraining, renderRoster} from './party-ui.js?v=preview-c25';
+import {mountTraining, renderRoster} from './party-ui.js?v=review-c32';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=review-c31';
-import {openSession} from './session.js?v=review-c31';
+import {openSession} from './session.js?v=review-c32';
 import {createEntry} from './entry.js?v=review-c31';
 import {recommendFormation} from './formation.js?v=atlas-1';
-import {ROSTER, DRAW_RATES} from './model.js?v=review-c31';
+import {ROSTER, DRAW_RATES} from './model.js?v=review-c32';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=review-c31';
-import {showSummonReveal} from './summon-reveal.js?v=review-c31';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=review-c32';
+import {showSummonReveal} from './summon-reveal.js?v=review-c32';
 import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js?v=preview-c25';
 

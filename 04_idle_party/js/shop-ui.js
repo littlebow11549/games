@@ -1,3 +1,4 @@
+import {renderHeroStars} from './hero-stars.js';
 import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=star-pack-2';
 
 const number = value => value.toLocaleString('zh-TW');
@@ -42,7 +43,7 @@ export function renderDrawResults(result) {
   const multiple = items.length > 1;
   const title = multiple ? '十連招募結果' : '招募結果';
   return '<section class="summon-results"><h3>' + title + '</h3><ol class="summon-grid' +
-    (multiple ? '' : ' single-recruit') + '">' + items.map(({hero,duplicate}, index) => {
+    (multiple ? '' : ' single-recruit') + '">' + items.map(({hero,duplicate,breakthrough}, index) => {
       const sourceLink = hero.sourceId ? '<button class="summon-source" data-source="' +
         escape(hero.sourceId) + '" aria-label="查看' + escape(hero.name) + '原設定">原設</button>' : '';
       return '<li class="summon-card" data-rarity="' + escape(hero.rarity) +
@@ -50,6 +51,6 @@ export function renderDrawResults(result) {
         encodeURIComponent(hero.id) + '.webp" alt=""><span class="summon-rarity">' +
         escape(hero.rarity) + '</span><div class="summon-caption"><strong>' + escape(hero.name) +
         '</strong><small>' + (duplicate ? '重複 · +20 金幣' : '新加入') +
-        '</small></div>' + sourceLink + '</li>';
+        '</small>' + (breakthrough ? renderHeroStars(breakthrough.copies) : '') + '</div>' + sourceLink + '</li>';
     }).join('') + '</ol></section>';
 }

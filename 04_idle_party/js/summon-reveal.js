@@ -1,3 +1,4 @@
+import {renderHeroStars} from './hero-stars.js';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 
@@ -17,7 +18,7 @@ export function showSummonReveal(result, parent) {
       <div class="wish-back" aria-hidden="true"><span>✧</span></div>
       <article class="wish-face" hidden>
         <img alt="">
-        <div class="wish-caption"><b></b><h3></h3><small></small></div>
+        <div class="wish-caption"><b></b><h3></h3><small></small><div class="wish-breakthrough"></div></div>
       </article>
     </div>
     <footer class="wish-foot"><span class="wish-count"></span><button class="wish-next" type="button">揭曉星圖</button></footer>
@@ -37,7 +38,7 @@ export function showSummonReveal(result, parent) {
     clearTimeout(timer);
     if (index + 1 === cards.length) { exit(); return; }
     index++;
-    const { hero, duplicate } = cards[index];
+    const { hero, duplicate, breakthrough, starUp } = cards[index];
     dialog.dataset.rarity = hero.rarity;
     select('.wish-back').hidden = true;
     front.hidden = false;
@@ -45,9 +46,10 @@ export function showSummonReveal(result, parent) {
     front.querySelector('b').textContent = hero.rarity;
     front.querySelector('h3').textContent = hero.name;
     front.querySelector('small').textContent = duplicate ? '重複招募　+20 金幣' : '新夥伴加入';
+    select('.wish-breakthrough').innerHTML = breakthrough ? renderHeroStars(breakthrough.copies) : '';
     count.textContent = (index + 1) + ' / ' + cards.length;
     next.textContent = index + 1 < cards.length ? '揭曉下一張' : '查看招募結果';
-    announce.textContent = '第 ' + (index + 1) + ' 張，' + hero.rarity + '，' + hero.name;
+    announce.textContent = '第 ' + (index + 1) + ' 張，' + hero.rarity + '，' + hero.name + (starUp ? '，突破 '+breakthrough.stars+' 星' : '');
   }
   dialog.addEventListener('close', () => {
     clearTimeout(timer);

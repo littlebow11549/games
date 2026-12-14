@@ -1,3 +1,4 @@
+import {heroBreakthrough} from './hero-stars.js';
 import {expeditionRank} from './expedition-encounters.js';
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {recommendFormation} from './formation.js?v=atlas-1';
@@ -29,12 +30,29 @@ const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
 
 // Existing v1 saves store the old linear threshold inside active party members.
 export function normalizeTraining(state) {
+  // Legacy saves contain only the latest 50 actual character draws. Recover
+  // verifiable copies, never infer pulls from owned, starters or QA grants.
+  normalizeHeroCopies(state);
   for (const hero of state.party) hero.xpNext = xpNeeded(hero.level);
   if (state.xpRemainder > 0) {
     for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
     state.xpRemainder = 0;
   }
   return state;
+}
+
+export function normalizeHeroCopies(state) {
+  const existing = state.heroCopies;
+  if (existing && typeof existing === 'object' && !Array.isArray(existing)) {
+    state.heroCopies = Object.fromEntries(ROSTER.filter(h => h.rarity !== 'RAINBOW' && heroBreakthrough(existing[h.id]).copies)
+      .map(h => [h.id, heroBreakthrough(existing[h.id]).copies]));
+    return;
+  }
+  state.heroCopies = {};
+  for (const {id, currency} of state.drawHistory ?? []) {
+    if (!['ticket', 'stone', 'featured'].includes(currency) || !Object.hasOwn(byId, id) || byId[id].rarity === 'RAINBOW') continue;
+    state.heroCopies[id] = heroBreakthrough((state.heroCopies[id] ?? 0)+1).copies;
+  }
 }
 
 function makeMember(state, id, slot) {
@@ -52,7 +70,7 @@ export function reviewOwned(existing = []) {
 
 export function createState(dev = false) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
-    training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
+    training:{}, heroCopies:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
     owned:dev ? reviewOwned() : [...starters, 'runner'],
     stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
@@ -372,12 +390,18 @@ function grantRecruit(state, recruit, currency) {
   const duplicate = state.owned.includes(recruit.id);
   if (duplicate) state.coins += 20;
   else state.owned.push(recruit.id);
+  if (!state.heroCopies) normalizeHeroCopies(state);
+  const before = heroBreakthrough(state.heroCopies[recruit.id]);
+  const breakthrough = heroBreakthrough(before.copies + 1);
+  state.heroCopies[recruit.id] = breakthrough.copies;
   state.drawHistory ??= [];
   state.drawHistory.unshift({id:recruit.id, duplicate, currency});
   if (state.drawHistory.length > 50) state.drawHistory.length = 50;
   const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊');
-  emit(state, 'draw', message);
-  return {hero:recruit, duplicate, message};
+  const starUp = breakthrough.stars > before.stars;
+  const notice = message + (starUp ? '・突破 '+breakthrough.stars+' 星' : '');
+  emit(state, 'draw', notice);
+  return {hero:recruit, duplicate, message:notice, breakthrough, starUp};
 }
 
 export function act(state, type, payload = {}, random = Math.random) {

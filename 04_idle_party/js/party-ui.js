@@ -1,3 +1,4 @@
+import {renderHeroStars} from './hero-stars.js';
 import {renderEquipment} from './arsenal-ui.js';
 import {getTrainingQuote, ROSTER} from './model.js?v=atlas-1';
 
@@ -38,7 +39,7 @@ export function renderRoster(v, slot, recommendation, sort, selectedId, marching
       '<canvas aria-hidden="true"></canvas><div class="march-active">'+v.party.map((h,i)=>'<span data-march-hero="'+h.id+'" data-march-slot="'+i+'"'+(slot===i?' class="active"':'')+'><small>'+(i<2?'前排':'後排')+(i%2+1)+'</small><strong>'+h.name+'</strong></span>').join('')+'</div></section>'
     : portraitHeader(lead,getTrainingQuote(v,lead.id),v);
   return '<div class="atlas roster-atlas">'+head+'<div class="atlas-commands roster-actions"><button class="quiet" data-manual-formation>調整編隊</button>'+recommendation+'</div>'+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+
-    '<section class="atlas-sheet">'+(q.ok?renderEquipment(v,hero):'')+'<div class="atlas-title"><h3>✦　隊員卡冊</h3><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-grid">'+cards+'</div>'+
+    '<section class="atlas-sheet">'+(q.ok?'<section class="atlas-breakthrough" aria-label="角色突破"><b>角色突破</b>'+renderHeroStars(v.heroCopies?.[hero.id])+'<small>只累計同角色招募，10 次點滿六星</small></section>'+renderEquipment(v,hero):'')+'<div class="atlas-title"><h3>✦　隊員卡冊</h3><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-grid">'+cards+'</div>'+
     '<div class="atlas-commands"><button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">道具欄</button></div>'+
     '<div class="atlas-skill"><div><b>'+hero.skill+'</b><small>'+(hero.rarity==='RAINBOW'?'典藏':'冷卻 '+hero.cd+' 秒')+'</small></div><p>'+(skillNotes[hero.id] || hero.role)+'</p>'+
     (hero.sourceId?'<button class="source-link" data-source="'+hero.sourceId+'">查看原設定 ↗</button>':'')+'</div>'+
