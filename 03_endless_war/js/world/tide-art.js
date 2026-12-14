@@ -214,7 +214,7 @@ export function installTideArt(sys) {
   function loadXiangliu() {
     const url=new URL('../../assets/runtime/models/beast02.glb',import.meta.url);
     url.search=new URL(import.meta.url).search;
-    return new XiangliuLoader().loadAsync(url).then(({scene:model})=>{
+    return new XiangliuLoader().loadAsync(url.href).then(({scene:model})=>{
       const bounds=new THREE.Box3(), vertex=new THREE.Vector3();
       const materials=new Set(), textures=new Set(), geometries=new Set(), skeletons=new Set();
       let skinned=false;
@@ -314,7 +314,7 @@ export function installTideArt(sys) {
         image.position.y=1.33;
         f.mesh.add(image); tokens.push(image);
         f.bar.visible=false; // The dedicated HUD already tracks the boss.
-        const art=bossArt={f,image,display:null,quiet:0,flashed:false};
+        const art=bossArt={f,image,display:null,quiet:0,flashed:false,lastX:f.x,lastZ:f.z};
         if(stage.id==='2-2'){
           xiangLoad??=loadXiangliu();
           void xiangLoad.then(display=>{
@@ -348,7 +348,11 @@ export function installTideArt(sys) {
         const {display}=bossArt;
         if(display){
           // Nine-head rest art only. Attacks/earlier phases retain the validated sprite.
-          const quiet=f.phase===2 && f.state==='chase' && !f.down && !f.dead && !behind;
+          const stationary=Math.hypot(f.x-bossArt.lastX,f.z-bossArt.lastZ)<=.002+.09*dt;
+          bossArt.lastX=f.x;
+          bossArt.lastZ=f.z;
+          const rest=f.state==='chase' || (f.state==='recover' && Math.abs(f.mesh.scale.y-1)<.01);
+          const quiet=f.phase===2 && rest && stationary && !f.down && !f.dead && !behind;
           bossArt.quiet=quiet?bossArt.quiet+dt:0;
           display.model.visible=bossArt.quiet>=.24;
           image.visible=!display.model.visible;
