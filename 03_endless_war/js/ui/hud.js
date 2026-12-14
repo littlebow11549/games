@@ -17,8 +17,36 @@ glyphRows.forEach((row, y) => row.forEach((name, x) => {
 }));
 const GLYPHS = new Set(['weiyan_featherkick', 'shenting_chain', 'baizhi_atk', 'shipo_quake', 'divine_bifang', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
 const blessArt = (sid, kind) => `assets/runtime/bless/${kind}_${sid.slice(-2)}.${kind === 'card' ? 'webp' : 'png'}?v=${globalThis.EW?.VERSION ?? '0'}`; // bless01～08 → card_01.webp／icon_01.png
-export function setHudIcon(el, id) {
-  if (!el || el.dataset.assetId === id) return;
+// AR-058. Each row follows attack, tap, dodge follow-up and ultimate.
+// Both atlases have square cells; the gold button clips the corners.
+const painted = new Map();
+const rows = [
+  ['weiyan_atk','weiyan_flamedash','weiyan_featherkick','weiyan_ult'],
+  ['shenting_atk','shenting_chain','shenting_stomp','shenting_ult'],
+  ['baizhi_atk','baizhi_healzone','baizhi_foxorbs','baizhi_ult'],
+  ['yueli_atk','yueli_dayshield','yueli_nightveil','yueli_ult'],
+  ['hailan_atk','hailan_tidedash','hailan_glide','hailan_ult'],
+  ['shipo_atk','shipo_shell','shipo_quake','shipo_ult'],
+  ['bond_weiyan_shenting','bond_shenting_baizhi','bond_weiyan_baizhi','bond_yueli_weiyan'],
+  ['bond_hailan_shipo','divine_bifang','dodge','switch'],
+];
+rows.forEach((row,y)=>row.forEach((key,x)=>painted.set('icon_skill_'+key,{
+  sheet: y<4 ? 'heroes' : 'bonds', half: Math.floor(y%4/2), position:`${x*100/3}% ${y%2*100}%`,
+})));
+const tilePath = tile => `assets/runtime/icons/endless_war_${tile.sheet}_v6-${tile.half}.webp?v=${globalThis.EW.VERSION}`;
+export function setHudIcon(el, id, review=false) {
+  const tile=review && painted.get(id);
+  if (!el || (el.dataset.assetId === id && !!el.dataset.painted===!!tile)) return;
+  el.parentElement?.classList.toggle('painted',!!tile);
+  if(tile) {
+    el.dataset.assetId=id;
+    el.dataset.painted=tile.sheet;
+    el.classList.toggle('atlas',false);
+    el.style.backgroundImage=`url("${tilePath(tile)}")`;
+    el.style.backgroundPosition=tile.position;
+    return;
+  }
+  delete el.dataset.painted;
   el.dataset.assetId = id;
   const position = glyphPositions.get(id);
   el.classList.toggle('atlas', position !== undefined);
@@ -40,7 +68,29 @@ export class Hud {
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), bond: $(root, '.btn.bond'), dev: $(root, '#devbar'),
       interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
-    setHudIcon(this.ico.dodge, 'icon_skill_dodge'); setHudIcon(this.ico.swap, 'icon_skill_switch');
+    const decoded = new Map();
+    if (g.flags?.artReview) {
+      const rim = new URL('assets/runtime/icons/skill_rim_v6.svg',document.baseURI);
+      root.style.setProperty('--skill-rim',`url("${rim.href}?v=${globalThis.EW.VERSION}")`);
+    }
+    // Keep the original icon visible until the desired sheet has decoded.
+    // A slow response never overwrites a newer character or dodge skill.
+    this.icon = (slot,id) => {
+      const tile=g.flags?.artReview && painted.get(id);
+      if (!tile) return setHudIcon(slot,id);
+      const path=tilePath(tile);
+      if (!decoded.has(path)) {
+        const image=new Image();
+        image.src=path;
+        decoded.set(path,image.decode().then(()=>true,()=>false));
+      }
+      if (slot.dataset.assetId===id) return;
+      setHudIcon(slot,id);
+      decoded.get(path).then(ok=>{
+        if(ok && slot.dataset.assetId===id) setHudIcon(slot,id,true);
+      });
+    };
+    this.icon(this.ico.dodge, 'icon_skill_dodge'); this.icon(this.ico.swap, 'icon_skill_switch');
     // 招式／大招 ID → 中文名（祝福卡的「搭配招式」要顯示名稱，不顯示原始 ID）。
     this.skillNames = new Map();
     for (const h of g.data.heroes.heroes) for (const k of [h.attack, h.ult, h.dodge, ...(h.skills ?? [])]) if (k?.id && k.nameZh) this.skillNames.set(k.id, k.nameZh);
@@ -110,17 +160,20 @@ export class Hud {
     this.el.bond.hidden = !bond || !!P.cast || m < g.data.resonance.bonds.trigger.meterCost;
     if (!this.el.bond.hidden) {
       this.el.bond.dataset.label = t('act.ult');
-      setHudIcon(this.ico.bond, 'icon_skill_' + bond.id);
+      this.icon(this.ico.bond, 'icon_skill_' + bond.id);
     }
     const label = t('act.resonance');
     if (this.el.ult.dataset.label !== label) {
       this.el.ult.dataset.label = label;
       this.el.ult.setAttribute('aria-label', label);
     }
-    setHudIcon(this.ico.ult, `icon_skill_${P.active.id}_ult`);
-    const a = P.active, s = a.def.skills.find((k) => k.slot === 'tap'), cd = Math.max(0, a.cds[s.id] ?? 0);
+    this.icon(this.ico.ult, `icon_skill_${P.active.id}_ult`);
+    const a = P.active;
+    const followUp = g.flags?.artReview && (P.dodge || P.dodgeWin > 0);
+    const s = (followUp && P.skillOf('dodge')) || P.skillOf('tap');
+    const cd = Math.max(0, a.cds[s.id] ?? 0);
     this.el.cd.style.transform = `scaleY(${cd / s.cd})`; this.el.cd.parentElement.classList.toggle('cooling', cd > 0);
-    setHudIcon(this.ico.atk, `icon_skill_${a.id}_atk`); setHudIcon(this.ico.skill, `icon_skill_${s.id}`);
+    this.icon(this.ico.atk, `icon_skill_${a.id}_atk`); this.icon(this.ico.skill, `icon_skill_${s.id}`);
     $(this.root, '#skill-name').textContent = s.nameZh; $(this.root, '#atk-name').textContent = a.def.attack.nameZh;
     this.el.obj.textContent = g.stage?.objective ?? '';
     if (this.bossFoe) this.el.bossFill.style.setProperty('--p', `${Math.max(0, this.bossFoe.hpFrac) * 100}%`);

@@ -30,6 +30,27 @@ function supportRays() {
   return svg;
 }
 
+// Negative space in the left half of a support cut-in, under the portrait.
+// Open contours for water and foxfire, straight joints for the turtle shell.
+const marks = {
+  yueli:'M15 80 Q32 7 94 18 Q159 28 145 99 A66 66 0 0 1 15 80Z M80 1L97 57 157 80 97 102 80 159 61 102 2 80 61 57Z M80 20L87 71 138 80 87 89 80 140 73 89 22 80 73 71Z',
+  baizhi:'M74 139C-13 127 28 51 5 37Q47 49 40 81Q65 43 36 6Q96 28 83 85Q92 59 131 17Q123 57 147 68Q170 119 86 142Q126 114 118 82Q97 113 80 109Q46 85 50 71Q33 103 74 139Z',
+  shenting:'M-8 149L44 94 23 90 76 37 67 66 156 0 104 71 137 55 75 125 79 98Z M5 25L41 48 33 51 54 70 M102 113L143 86 131 115 157 107',
+  hailan:'M-5 111Q40 115 63 65C101-3 166 38 142 80Q137 46 111 57Q152 80 89 108Q112 55 74 103Q34 144-5 111Z M5 132Q39 151 90 120Q144 90 163 107 M14 96C43 76 48 41 81 23Q48 26 40 43',
+  shipo:'M80 4L144 42 144 117 80 156 16 117 16 42Z M80 42L113 61 113 99 80 118 47 99 47 61Z M80 4V42M16 42L47 61M16 117L47 99M80 156V118M144 117L113 99M144 42L113 61 M80 14L136 47 136 112 80 146 24 112 24 47Z',
+};
+function supportSeal(hero) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 160 160');
+  svg.setAttribute('aria-hidden','true');
+  svg.classList.add('support-seal');
+  path.setAttribute('d',marks[hero]);
+  path.setAttribute('pathLength','1');
+  svg.append(path);
+  return svg;
+}
+
 const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
@@ -407,6 +428,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     const band = document.createElement('div');
     band.className = 'support-band';
     panel.append(band);
+    if (document.documentElement.dataset.artReview && marks[hero]) panel.append(supportSeal(hero));
     const portrait = pair.hero || (avatar?.naturalWidth && avatar.cloneNode(false));
     if (portrait) {
       portrait.className = 'hero-art';

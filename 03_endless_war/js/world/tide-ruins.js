@@ -195,6 +195,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
   const visible=[];
   for (const {geo,mat,items} of groups.values()) {
     const batch=keep(new THREE.InstancedMesh(geo,mat,items.length));
+    if(sys.s.g.flags?.artReview && mat!==light) batch.userData.finish = mat===gild ? 'bronze' : 'stone';
     batch.frustumCulled=false;
     root.add(batch);
     visible.push({batch,items});

@@ -267,7 +267,8 @@ export class Party {
         }
       }
       const hb = hit.hitbox, r = hb.r ?? hb.len;
-      if (g.flags?.cityReview !== '0' && g.fx.sweep) g.fx.sweep(h, hit);
+      if (h.id==='yueli' && g.fx.team?.signature && !g.reduceMotion) g.fx.team.signature.daylight(h,hit);
+      else if (g.flags?.cityReview !== '0' && g.fx.sweep) g.fx.sweep(h, hit);
       else g.fx.disc(h.x + h.face.x * r * 0.5, h.z + h.face.z * r * 0.5, Math.min(1.6, r * 0.55), h.color, 0.12);
       this.bf.attackWave(h, hit, last);
     }
@@ -373,6 +374,7 @@ export class Party {
       case 'self_heal': this.heal(h, h.maxHp * p.healPct); h.dot = null; g.fx.healMagic(h, 1.8, .82, 'mend'); break;
       default:
     }
+    if (!g.reduceMotion) g.fx.team?.signature?.trigger(h,s);
   }
 
   updateDash(dt) {
@@ -448,11 +450,13 @@ export class Party {
         ally.dot=null;
       }
       this.iframe=Math.max(this.iframe,p.invulnSec);
-      g.fx.healMagic(h,6,1.28,'storm'); g.stage?.tides?.purify(h,6);
+      if (!g.fx.ultimates?.signature) g.fx.healMagic(h,6,1.28,'storm');
+      else if (!animated) g.fx.sunSeal(h);
+      g.stage?.tides?.purify(h,6);
     } else if (ult.kind === 'tidal_wave') {
       for (const f of g.foes) if (!f.dead && hitShape({shape:'rect',len:p.len,w:p.w},h,h.face,f,f.radius))
         this.dealDamage(f,p.dmg,{skill:true,ult:true,knock:p.knock,dir:h.face,heavy:true});
-      for (let i=1;i<=p.len;i+=2) g.fx.disc(h.x+i*h.face.x,h.z+i*h.face.z,p.w/2,h.color,.4);
+      if (!animated || !g.fx.ultimates?.signature) for (let i=1;i<=p.len;i+=2) g.fx.disc(h.x+i*h.face.x,h.z+i*h.face.z,p.w/2,h.color,.4);
     }
     else if (ult.kind === 'leap_slam') circle(p.r, p.dmg, { burn: { dps: p.burnDps, sec: p.burnSec }, knock: 8, heavy: true });
     else if (ult.kind === 'multi_bolt') {

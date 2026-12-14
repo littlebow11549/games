@@ -1,3 +1,4 @@
+import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
 import { serviceTier } from './city-props.js';
 import { terrainMap } from './terrain-maps.js';
@@ -472,6 +473,7 @@ export function installCity(stage) {
     fit(reactor?'western_condensers':'canal_broken_bank',r.x1+2.4,r.cz,6.5,8,-.8,Math.PI/2);
   }
   scene.add(group);
+  finishScenery(stage,scene,o=>{owned.push(o);return o;});
   return {
     update(dt){const hero=stage.g.party.active;rim.position.set(hero.x-.81,2.5,hero.z+.44);shadows.update();updateDistrict();if(!stage.g.reduceMotion)clock.value+=dt;},
     dispose(){if(stage.g.camRig.city===stage)stage.g.camRig.city=null;group.removeFromParent();for(const item of owned)item.dispose();},

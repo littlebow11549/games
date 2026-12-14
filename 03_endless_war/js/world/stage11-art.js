@@ -419,6 +419,7 @@ export function tickHero(hero, party, dt) {
   const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
   a.speed += (move - a.speed) * (1 - Math.exp(-18 * dt));
   const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');
+  if (a.edge) a.edge.value=party.g.reduceMotion ? .24 : mode==='ult' ? .91 : hasCue ? .54 : .24;
   const spec = hasCue ? heroCue(hero,cue) : null;
   if (mode !== a.mode || (hasCue && newCue)) {
     const requested = spec?.[0] ?? mode;

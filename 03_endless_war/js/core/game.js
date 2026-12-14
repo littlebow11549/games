@@ -1,3 +1,4 @@
+import { lightHero } from '../combat/spirit-effects.js';
 // 遊戲主體：渲染器、主迴圈、時間縮放（命中停頓、字卡暫停、極限閃避慢動作）與各系統的串接。
 import * as THREE from 'three';
 import { levelArt, heroArt, enableHero } from '../world/stage11-art.js';
@@ -80,6 +81,7 @@ export class Game {
     delete this.root.dataset.clearedDuel;
     this.prepareTeamMotion();
     this.fx.ultimates ??= new TeamMotion(this);
+    if (this.flags.artReview) this.fx.team = this.fx.ultimates;
     if (briefing) this.storySeen = null; // 從選單重新進關才重播關卡中的劇情卡；全滅重來不重播
     this.cleanup();
     this.footfalls?.preload();
@@ -101,11 +103,12 @@ export class Game {
       for (const hero of this.party.heroes) {
         heroArt(hero.def.model).then(model => {
           if (this.stage !== liveStage) return;
-          enableHero(hero, model, this.cityReview);
+          enableHero(hero, model, this.cityReview || this.flags.artReview);
           const art = hero.mesh.userData.artHero;
           if (art && model) {
+            if (this.flags.artReview) lightHero(art,this.fx.ultimates.palette[hero.id]);
             art.nativeScale ??= art.model.scale.clone();
-            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? 1.32 : 1.16);
+            art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? (this.flags.artReview ? 1.48 : 1.32) : 1.16);
           }
         });
       }
@@ -274,7 +277,7 @@ export class Game {
       this.camRig.update(real, h, { x: h.vx, z: h.vz }, this.trauma, this.time, this.fx.ultimates?.pushIn);
       this.sun.position.set(h.x - 8, 16, h.z + 6); this.sun.target.position.set(h.x, 0, h.z);
       this.hud.update(real);
-      this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target);
+      this.foeOverlays?.draw(this.foes, this.camera, this.party.targetLock.target, this.flags.artReview ? h : null);
       this.renderer.render(this.scene, this.camera);
       this.stats.frames++; this.stats.drawCalls = this.renderer.info.render.calls; this.stats.maxDrawCalls = Math.max(this.stats.maxDrawCalls, this.stats.drawCalls);
     }
@@ -297,7 +300,7 @@ export class Game {
     this.separate();
     this.projectiles.update(dt);
     if (this.cityReview) this.party.contact.flush(this);
-    this.fx.ultimates?.update(this.party.active,dt,!this.cityReview);
+    this.fx.ultimates?.update(this.party.active,dt,!this.cityReview && !this.flags.artReview);
     this.fx.update(dt, this.party.active);
     this.stage.update(dt);
     this.foes = this.foes.filter((f) => !f.dead);

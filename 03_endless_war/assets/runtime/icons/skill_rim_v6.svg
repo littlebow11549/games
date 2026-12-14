@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bronze" x1=".23" y1="0" x2=".68" y2="1">
+      <stop stop-color="#fff9bf"/><stop offset=".17" stop-color="#edbc70"/>
+      <stop offset=".34" stop-color="#9b5a26"/><stop offset=".53" stop-color="#ffd689"/>
+      <stop offset=".79" stop-color="#794319"/><stop offset="1" stop-color="#ffce77"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".23" y1="1" x2=".7" y2="0">
+      <stop stop-color="#ffe3a4"/><stop offset=".44" stop-color="#a86531"/><stop offset="1" stop-color="#ffecaa"/>
+    </linearGradient>
+    <g id="inlay">
+      <path fill="#142c30" stroke="#eed08b" stroke-width="1.6" d="M46 5.6 56 5 64 1l8 4 10 .6-10 3L64 16l-8-7.4Z"/>
+      <path fill="#f9c56a" d="M64 3 69.5 7.2 64 12l-5.5-4.8Z"/>
+      <path fill="#fff8dc" d="M64 3v5l-5.5-.8Z"/>
+    </g>
+  </defs>
+  <circle cx="64" cy="64" r="57" stroke="#071417" stroke-width="12"/>
+  <circle cx="64" cy="64" r="59" stroke="url(#bronze)" stroke-width="5.6"/>
+  <circle cx="64" cy="64" r="55" stroke="#1a393b" stroke-width="4"/>
+  <circle cx="64" cy="64" r="52.5" stroke="url(#light)" stroke-width="2.8"/>
+  <path stroke="#fff1bc" stroke-width="1.6" d="M9 40A60 60 0 0 1 41 8m46 0a60 60 0 0 1 32 32"/>
+  <use href="#inlay"/><use href="#inlay" transform="rotate(180 64 64)"/>
+  <path fill="url(#light)" stroke="#322317" d="M0 64 6 54l8 10-8 10Zm128 0-6-10-8 10 8 10Z"/>
+</svg>

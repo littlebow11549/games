@@ -191,6 +191,19 @@ export class Fx {
     this.items.push({m,kind:'sweep',age:0,life:hit.heavy ? .34 : .27,yaw,turn:thrust?0:sign*.76});
   }
 
+  // Moon priestess, low motion. A stationary eight-point solar seal fades
+  // in place. No spinning, expanding ring or fox healing decal.
+  sunSeal({x,z}) {
+    const points=[];
+    for(let j=0;j<16;j++){
+      const u=j*Math.PI/8, r=j%2 ? 1.74 : j%4 ? 2.54 : 3.38;
+      points.push(new THREE.Vector3(x+r*Math.cos(u),.14,z+r*Math.sin(u)));
+    }
+    const m=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineBasicMaterial({color:0xffd580,...SCREEN}));
+    this.scene.add(m);
+    this.items.push({m,age:0,life:.82,kind:'seal'});
+  }
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }

@@ -1,3 +1,5 @@
+import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
+import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
 // Sunken district. The hulls, seams, shallow water and pressure plates use dungeon coordinates.
 // Portrait tokens represent missing models until the four new rigs arrive.
@@ -31,6 +33,8 @@ export function installTideArt(sys) {
   root.name='TidalDistrict'; g.scene.add(root);
   function mesh(geo,mat,x,y,z,w=1,h=1,d=1) {
     const o=new THREE.Mesh(geo,mat); o.scale.set(w,h,d); o.position.set(x,y,z);
+    if (g.flags?.artReview && (geo===cube || geo.type==='CylinderGeometry') && mat===bronze) o.userData.finish='bronze';
+    if (g.flags?.artReview && geo.type==='CylinderGeometry' && (mat===stone || mat===ink)) o.userData.finish='stone';
     root.add(o); return o;
   }
   const current=keep(makeCurrent());
@@ -152,6 +156,7 @@ export function installTideArt(sys) {
   }
   for(const [mat,arr] of batches) {
     const instance=keep(new THREE.InstancedMesh(cube,mat,arr.length));
+    if (g.flags?.artReview) instance.userData.finish = mat===bronze ? 'bronze' : temple ? 'stone' : 'shell';
     arr.forEach((m,i)=>instance.setMatrixAt(i,m));root.add(instance);
   }
   const drum=keep(new THREE.CylinderGeometry(.58,.73,.36,12));
@@ -173,6 +178,36 @@ export function installTideArt(sys) {
   }
   const updateDistrict=district(root,stage,keep,clock);
   const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:temple&&court,station,waves});
+  const finish=finishScenery(stage,root,keep);
+  for(const control of controls) control.inactive=control.cap.material;
+  let mech;
+  // Light hunter mech. Merge the shell, brass joints and lights once for
+  // the whole district. Reuse their geometry across waves, within 3 draws.
+  function hunter() {
+    if(mech)return mech.clone();
+    mech=new THREE.Group();
+    const shell=[], joints=[], lamps=[];
+    const plate=(list,x,y,z,w,h,d,tilt=0)=>list.push(cube.clone().scale(w,h,d).rotateZ(tilt).translate(x,y,z));
+    plate(shell,0,1.06,0,1.04,.77,.78);
+    plate(shell,0,1.57,.09,.73,.48,.68);
+    plate(joints,0,1.74,.39,.8,.09,.25);
+    plate(lamps,0,1.58,.443,.59,.13,.09);
+    for(const sign of [-1,1]){
+      plate(shell,.68*sign,1.27,0,.45,.44,.86,-sign*.27);
+      plate(joints,.7*sign,.96,0,.26,.39,.38);
+      plate(shell,.72*sign,.72,.12,.37,.44,.62,sign*.09);
+      plate(joints,.31*sign,.52,0,.32,.54,.41,-sign*.14);
+      plate(shell,.37*sign,.24,.07,.46,.4,.66);
+      plate(lamps,.68*sign,1.34,.44,.27,.07,.06,-sign*.27);
+    }
+    for(const [plates,material,finishRole] of [[shell,stone,'shell'],[joints,bronze,'bronze'],[lamps,amber,'lens']]){
+      const item=new THREE.Mesh(keep(mergeGeometries(plates)),material);
+      item.userData.finish=finishRole;
+      finish(item);
+      mech.add(item);
+    }
+    return mech.clone();
+  }
   let bossArt;
   const sprites=new Map();
   function token(obj,file,size,height) {
@@ -188,7 +223,25 @@ export function installTideArt(sys) {
   }
   const placeholders=[];
   for (const h of g.party.heroes) if (['yueli','hailan'].includes(h.id)) {
-    const portrait=token(h.mesh,'portraits/avatar_'+h.id+'.webp',1.85,1.18);
+    // Preserve the 2:3 silhouette if the skeletal model hasn't arrived.
+    const portrait=g.flags?.artReview
+      ? token(h.mesh,'portraits/portrait_'+h.id+'_neutral.webp',2.88,1.39)
+      : token(h.mesh,'portraits/avatar_'+h.id+'.webp',1.85,1.18);
+    if (g.flags?.artReview) {
+      portrait.scale.x*=2/3;
+      // Fade the open lower edge into a small projected light at the feet.
+      portrait.material.onBeforeCompile=shader=>{
+        shader.uniforms.sigil={value:new THREE.Color(h.id==='yueli'?0xffdd87:0x54eeff)};
+        shader.fragmentShader='uniform vec3 sigil;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+          #include <map_fragment>
+          float d = length((vMapUv - vec2(.5,.096))*vec2(1.,5.6));
+          float halo = (1.-smoothstep(.0,.052,abs(d-.41))) + .26*(1.-smoothstep(.2,.49,d));
+          diffuseColor.a *= smoothstep(.025,.21,vMapUv.y);
+          diffuseColor.rgb = mix(diffuseColor.rgb,sigil,clamp(halo+.5*(1.-smoothstep(.09,.20,vMapUv.y)),0.,1.));
+          diffuseColor.a=max(diffuseColor.a,halo);
+        `);
+      };
+    }
     placeholders.push({hero:h,portrait});
   }
   const escort=sys.data.escort;
@@ -209,6 +262,7 @@ export function installTideArt(sys) {
         f.bar.visible=false; // The dedicated HUD already tracks the boss.
         bossArt={f,image};
       } else if(f.id==='enemy08'){
+        if(finish){f.mesh.add(hunter());return;}
         const head=new THREE.Mesh(cube,stone); head.scale.set(1.2,1.35,.93);head.position.y=1;
         const eye=new THREE.Mesh(cube,amber);eye.scale.set(.75,.2,.2);eye.position.set(0,1.32,.49);
         f.mesh.add(head,eye);
@@ -242,11 +296,11 @@ export function installTideArt(sys) {
         group.visible=sys.wet(0);
         group.position.y=.037*Math.sin(clock.value*3.42);
       }
-      for(const {id,c,halo,cap} of controls) {
+      for(const {id,c,halo,cap,inactive} of controls) {
         if(!c) continue;
         const done=sys.steps[id]>=c.steps || stage.rooms[id].cleared;
         halo.material=done?jade:amber;
-        cap.material=done?jade:ink;
+        cap.material=done?jade:inactive;
         const r=done?1.1:1.76+.12*Math.cos(clock.value*3);
         halo.scale.set(r,1,r);
       }

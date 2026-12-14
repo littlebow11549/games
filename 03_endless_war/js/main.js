@@ -24,10 +24,11 @@ const quickPass = q.get('quickpass') === '1';
 const dev = !quickPass && q.get('dev') === 'all';
 const requestedStage = q.get('stage');
 const flags = {
-  dev, quickPass, cityReview: q.get('maze'), reduce: q.get('reduce') === '1',
+  dev, quickPass, artReview: q.get('artReview') === '1', cityReview: q.get('maze'), reduce: q.get('reduce') === '1',
   autostart: requestedStage,
   enemyArt: true, groundArt: true, bossBanner: true, foeOverlays: true, numberArt: true, rotateArt: true,
 };
+if (flags.artReview) document.documentElement.dataset.artReview='1';
 // Only explicit review URLs trigger scripted demonstrations.
 const combatReview = dev ? q.get('combatUi') : null;
 const review = {

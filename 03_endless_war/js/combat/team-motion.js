@@ -1,3 +1,4 @@
+import { SpiritEffects, spiritInk } from './spirit-effects.js';
 import { SCREEN } from './screen-light.js';
 // One pooled, depth-tested ribbon batch for the entire team. World-space
 // centrelines use camera-facing edges so a slash stays legible at both FOVs.
@@ -13,19 +14,28 @@ const hostile = 0xff198e;
 const capacity = 4096;
 
 class Threads {
-  constructor(scene, camera) {
+  constructor(scene, camera, review) {
     this.camera=camera;
-    this.data=new THREE.InterleavedBuffer(new Float32Array(capacity*9),9).setUsage(THREE.DynamicDrawUsage);
+    // A centre vertex pins the hot core to the spline even on tight turns.
+    this.stride=review ? 3 : 2;
+    this.limit=capacity/2*this.stride;
+    this.data=new THREE.InterleavedBuffer(new Float32Array(this.limit*9),9).setUsage(THREE.DynamicDrawUsage);
     const geometry=new THREE.BufferGeometry();
     for (const [key,size,offset] of [['position',3,0],['ink',3,3],['edge',3,6]])
       geometry.setAttribute(key,new THREE.InterleavedBufferAttribute(this.data,size,offset));
     const index=[];
-    for(let i=0;i<capacity-2;i+=2) index.push(i,i+1,i+2,i+1,i+3,i+2);
+    for(let i=0;i<this.limit-this.stride;i+=this.stride){
+      for(let j=i;j<i+this.stride-1;j++){
+        const next=j+this.stride;
+        index.push(j,j+1,next,j+1,next+1,next);
+      }
+    }
     geometry.setIndex(index);
     this.phase={value:0};
     this.center=new THREE.Vector3();
     this.ally=new THREE.Vector3();
     const mat=new THREE.ShaderMaterial({
+      defines:review ? { BRUSH:1 } : {},
       uniforms:{phase:this.phase,center:{value:this.center},ally:{value:this.ally}},
       side:THREE.DoubleSide,...SCREEN,forceSinglePass:true,
       vertexShader:`
@@ -43,6 +53,22 @@ class Threads {
         varying vec3 pigment,coord;
         void main() {
           float s=coord.y, v=coord.x*1.72;
+          #ifdef BRUSH
+          // A smooth core, softer penumbra and offset colour lip. Filter
+          // the thin edges in screen pixels, even on a low-DPR canvas.
+          float w = clamp(fwidth(v),.022,.41);
+          float q = v + .023*sin(6.28*s-phase*.42);
+          float d = abs(q);
+          float core = 1.-smoothstep(.015,.135+w,d);
+          float body = 1.-smoothstep(.12,.56+w,d);
+          float lip = 1.-smoothstep(.026,.077+w,abs(q+.54-.12*sin(4.*s)));
+          float glow = exp(-3.3*d*d);
+          float tail = smoothstep(.0,.14,min(s,1.-s));
+          vec3 c = mix(pigment,pow(pigment,vec3(.44)),body*.74);
+          c = mix(c,vec3(1.),.57*core*core);
+          float a = coord.z*tail*min(1.,.66*body+.32*glow+.34*lip+.23*core);
+          gl_FragColor=vec4(c*a,a);
+          #else
           float fire=step(.9,pigment.r), fox=step(.8,pigment.g);
           float flow=sin(17.*s-phase)+.4*sin(29.*s+phase*1.2);
           float d=abs(v+.12*flow*fire);
@@ -60,6 +86,7 @@ class Threads {
           float alpha=max(body,thread*.82)+fire*feather*.7+.84*glow;
           float a=clamp(coord.z*alpha,0.,1.);
           gl_FragColor=vec4(c*a,a);
+          #endif
         }`
     });
     this.mesh=new THREE.Mesh(geometry,mat);
@@ -75,7 +102,7 @@ class Threads {
     this.mesh.geometry.setDrawRange(0,0);
   }
   line(ink, width, alpha, steps, path) {
-    if (alpha<=0 || this.n+2*(steps+1)>capacity) return;
+    if (alpha<=0 || this.n+this.stride*(steps+1)>this.limit) return;
     const a=this.data.array, eye=this.camera.position;
     const r=(ink>>16)/255,g=((ink>>8)&255)/255,b=(ink&255)/255;
     // Taper both endpoints to zero, including the degenerate seam between strips.
@@ -86,7 +113,7 @@ class Threads {
       const ex=eye.x-x,ey=eye.y-y,ez=eye.z-z;
       const nx=dy*ez-dz*ey, ny=dz*ex-dx*ez, nz=dx*ey-dy*ex;
       const w=i===0||i===steps ? 0 : 1.72*width*Math.sqrt(Math.sin(t*Math.PI))/Math.max(.00001,Math.hypot(nx,ny,nz));
-      for(let side=-1;side<=1;side+=2){
+      for(let side=-1;side<=1;side+=this.stride===3?1:2){
         let k=9*this.n++;
         a[k++]=x+side*nx*w;a[k++]=y+side*ny*w;a[k++]=z+side*nz*w;
         a[k++]=r;a[k++]=g;a[k++]=b;a[k++]=side;a[k++]=t;a[k]=w?alpha:0;
@@ -99,7 +126,7 @@ class Threads {
     this.data.clearUpdateRanges();
     this.data.addUpdateRange(0,this.n*9);
     this.data.needsUpdate=true;
-    this.mesh.geometry.setDrawRange(0,(this.n/2-1)*6);
+    this.mesh.geometry.setDrawRange(0,(this.n/this.stride-1)*(this.stride-1)*6);
     this.mesh.visible=true;
   }
 }
@@ -107,7 +134,9 @@ class Threads {
 export class TeamMotion {
   constructor(g) {
     this.g=g;
-    this.lines=new Threads(g.scene,g.camera);
+    this.lines=new Threads(g.scene,g.camera,g.flags?.artReview);
+    this.palette=g.flags?.artReview ? {...color,...spiritInk} : color;
+    if(g.flags?.artReview)this.signature=new SpiritEffects(this.lines);
     this.path=[];
     this.arcs=[];
     this.links=[];
@@ -132,6 +161,7 @@ export class TeamMotion {
     this.partner=null;
   }
   clear() {
+    this.signature?.clear();
     this.arcs.length=this.links.length=this.waves.length=0;
     this.history=new WeakMap();
     this.stopCast();
@@ -165,7 +195,7 @@ export class TeamMotion {
     if(this.cast!==cast || this.g.reduceMotion)return false;
     const {hero:h,ult:u}=cast;
     this.burst={x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,ids:u.heroes??[h.id],
-      params:u.params,time:0,life:cast.bond ? .72 : .5};
+      params:u.params,time:0,life:cast.bond ? .72 : this.signature ? .78 : .5};
     this.cast=null;
     return true;
   }
@@ -214,6 +244,7 @@ export class TeamMotion {
       this.trajectories(dt);
       this.skills(dt);
     }
+    this.signature?.update(h,party,dt);
     this.lines.commit();
   }
   // Sample positions after movement/collision, never extend a path past a wall.
@@ -233,15 +264,15 @@ export class TeamMotion {
   trajectories(dt) {
     this.clock+=dt;
     for(const p of this.g.projectiles?.list??[]){
-      const ink=p.team==='foe' ? hostile : color[p.hero?.id]??0x40ceff;
+      const ink=p.team==='foe' ? hostile : this.palette[p.hero?.id]??0x40ceff;
       this.trace(p,p,ink,Math.max(.18,p.r*1.28),1);
     }
     const dash=this.g.party.dash;
     if(dash){
-      this.trace(dash,dash.h,color[dash.h.id],.54,.73);
+      this.trace(dash,dash.h,this.palette[dash.h.id],.54,.73);
       const samples=this.history.get(dash);
       if(samples.length>=3)for(const side of [-1,1]){
-        this.lines.line(color.weiyan,.35,.96,samples.length-1,s=>{
+        this.lines.line(this.signature ? this.palette[dash.h.id] : color.weiyan,.35,.96,samples.length-1,s=>{
           const [x,y,z]=samples[Math.round(s*(samples.length-1))];
           const wing=side*(.33+.74*s);
           return [x-dash.dir.z*wing,y+.85*s*s,z+dash.dir.x*wing];
@@ -285,7 +316,7 @@ export class TeamMotion {
   shock(h,r,kind) {
     if(this.g.reduceMotion)return false;
     if(this.waves.length>=3)this.waves.shift();
-    this.waves.push({x:h.x,z:h.z,yaw:Math.atan2(h.face.z,h.face.x),kind,r,age:0});
+    this.waves.push({id:h.id,x:h.x,z:h.z,yaw:Math.atan2(h.face.z,h.face.x),kind,r,age:0});
     return true;
   }
   skills(dt) {
@@ -321,6 +352,10 @@ export class TeamMotion {
       const t=(w.age+=dt)/.44;
       if(t>=1){this.waves.splice(i,1);continue;}
       const spin=kind==='spin_aoe', thunder=kind==='stomp';
+      if(this.signature && w.id==='hailan') {
+        this.signature.breaker(w,t);
+        continue;
+      }
       const ink=thunder ? color.shenting : color.weiyan;
       const fade=1-t*t, reach=r*out(t*1.75);
       const polar=(a,d,y)=>[x+d*Math.cos(a),y,z+d*Math.sin(a)];
@@ -353,7 +388,7 @@ export class TeamMotion {
     const path=this.path;
     path.unshift([v.x,v.y,v.z]);
     if(path.length>7)path.pop();
-    const hue=color[h.id];
+    const hue=this.palette[h.id];
     if(!hue)return;
     if(path.length>2) this.lines.line(hue, cue.heavy ? .29 : .17,.91,path.length-1,t=>path[Math.round(t*(path.length-1))]);
     if(a.mode==='dodge')return;
@@ -366,9 +401,10 @@ export class TeamMotion {
   charge(h) {
     const ids=this.cast.ult.heroes??[h.id], t=1-this.cast.t/this.duration;
     const pull=out(t), alpha=sat(t*5);
+    if(this.signature && ids.length===1 && this.signature.focus(h,t))return;
     ids.forEach((id,i)=>{
-      if(!color[id])return;
-      for(let j=0;j<3;j++)this.lines.line(color[id],j ? .105 : .33,alpha,32,s=>{
+      if(!this.palette[id])return;
+      for(let j=0;j<3;j++)this.lines.line(this.palette[id],j ? .105 : .33,alpha,32,s=>{
         const a=Math.PI*i+TAU*(t*.88+s*.52)+j*.31;
         const r=(3.4-2.85*pull)*(1-.34*s)+.22*j;
         return [h.x+Math.sin(a)*r,.14+s*(.72+t*.54)+.18*j,h.z+Math.cos(a)*r];
@@ -376,12 +412,13 @@ export class TeamMotion {
     });
   }
   discharge(b) {
+    if(this.signature?.burst(b))return;
     const {x,z,fx,fz,params:p,ids}=b, t=sat(b.time/b.life);
     const fade=1-t*t, wave=out(t*1.42);
-    const line=(id,w,n,path)=>this.lines.line(color[id],w,fade,n,path);
+    const line=(id,w,n,path)=>this.lines.line(this.palette[id],w,fade,n,path);
     const polar=(a,r,y)=>[x+r*Math.cos(a),y,z+r*Math.sin(a)];
     for (const [i,id] of ids.entries()) {
-      if(!color[id])continue;
+      if(!this.palette[id])continue;
       const side=i===0?1:-1;
       if(p.len) {
         // 焰狐並肩 — two interwoven currents with a fading edge on both rails.
@@ -423,7 +460,7 @@ export class TeamMotion {
     }
     for(let j=0;j<38;j++){
       const id=ids[j%ids.length];
-      if(!color[id])continue;
+      if(!this.palette[id])continue;
       const a=j*2.4, r=wave*(1.25+j*31%7*.42);
       line(id,.092,4,s=>{
         const q=r*(1-.16*s), y=.34+Math.sin(t*Math.PI)*(.45+j%5*.5)-.31*s;

@@ -78,7 +78,7 @@ export class FoeOverlays {
     return view;
   }
 
-  draw(foes, camera, locked) {
+  draw(foes, camera, locked, hero) {
     if (this.loading) return;
     for (const [foe, view] of this.views) {
       if (foe.dead || !foe.mesh.parent) {
@@ -88,6 +88,17 @@ export class FoeOverlays {
     }
     camera.updateMatrixWorld();
     const width = this.layer.clientWidth, height = this.layer.clientHeight;
+    // Project the active character instead of assuming the camera is centred
+    // (it moves in boss rooms). Keep nearby health bars above their head.
+    let px, top, bottom;
+    if(hero) {
+      this.point.set(hero.x,0,hero.z).project(camera);
+      px=(this.point.x+1)*width/2;
+      bottom=(1-this.point.y)*height/2+4;
+      this.point.set(hero.x,2.95,hero.z).project(camera);
+      top=(1-this.point.y)*height/2-10;
+    }
+    let stacked=0;
     for (const foe of foes) {
       if (foe.dead || foe.def.isProp) continue;
       foe.bar.getWorldPosition(this.point).project(camera);
@@ -101,7 +112,9 @@ export class FoeOverlays {
       view ??= this.makeView(foe);
       view.root.hidden = false;
       view.root.classList.toggle('is-locked', foe === locked);
-      view.root.style.transform = `translate(${Math.round(x)-32}px,${Math.round(y)-4}px)`;
+      const avoid=hero && Math.abs(x-px)<55 && y>=top && y<=bottom;
+      const barY=avoid ? Math.max(8,top-10*stacked++) : y;
+      view.root.style.transform = `translate(${Math.round(x)-32}px,${Math.round(barY)-4}px)`;
       if (view.gauge) {
         // 128px 原稿中可消耗區介於 x=17 與 120.5；左側端飾恆定。
         const cutoff = 17 + Math.min(1, foe.hpFrac) * 103.5;
