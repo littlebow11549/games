@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》標題「繼續遠征」改櫻粉](handoffs/2026-12-14-game04-kickoff.md#entry-pink)
+
 [《星之旅途》紫色手機卡冊、養成與招募](handoffs/2026-12-14-game04-kickoff.md#star-card-atlas) · [直接看卡冊](https://littlebow11549.github.io/games/04_idle_party/?preview=1&screen=roster)。內含原版 UI 比對、18 張角色商品圖、5 枚插畫導覽鍵、模擬購石與當期規則、公開頁驗證方式。戰鬥改稿依玩家指示暫緩。
 
 [《無盡之戰》20261214f5 精靈祝福正式版](handoffs/2026-12-14-endless-war-ui-f3.md#bless-f5)　三選一、雙精靈和鳴、替換確認。已採用新版，無須預覽參數。

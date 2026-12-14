@@ -40,6 +40,7 @@ body .station-trigger{color:white}
 #entry-screen[data-mode=title] .entry-mark{width:min(79%,335px);margin-top:auto;align-self:flex-start;margin-bottom:6px}
 #entry-screen[data-mode=title] #entry-content{justify-content:flex-end}
 .entry-primary{border:2px solid #b6c9ff;border-radius:13px 4px 13px 4px;box-shadow:0 4px #242357}
+#entry-go{background:linear-gradient(115deg,#cf397b,#b52a69);border-color:#ffd1e3}
 .entry-top a,.entry-top span{background:#252047dc;color:white;border:0}
 .entry-dismiss{color:white}
 .entry-card{background:#fcfaf5f4;color:#292747;border:2px solid #a6a3d9}
