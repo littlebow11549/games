@@ -530,10 +530,9 @@ export class KaijuBattle {
     const jobs = cpuClash(m, ents.map(en => en.tg));
     const byId = new Map(ents.map(en => [en.tg.i, en]));
     for (const job of jobs) if (job.judge === 'hit') byId.get(job.i).cpuAt = job.atMs;
-    v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('dev.kaiju.clashcard'); v.cd.textContent = t('dev.kaiju.lastsec');
+    v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('duel.strike'); v.rushTxt.classList.toggle('rush-wordmark', !clash.comeback); v.cd.textContent = t('dev.kaiju.lastsec');
     this.cue(clash.comeback ? 'counterClash' : 'clash','F / J');
     if (clash.comeback) v.rd.textContent = v.rushTxt.textContent = t('duel.bossComeback');
-    else if (this.evaluating) v.rushTxt.textContent = t('duel.strike');
     v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };

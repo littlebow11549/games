@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》深底金字修正版（審核）](handoffs/2026-12-14-endless-war-gold-wordmarks-v2.md)
+
 [《無盡之戰》I2 手機直握滿寬](handoffs/2026-12-14-endless-war-phone-width-i2.md)
 
 [《無盡之戰》I1 正式版交接與驗收](handoffs/2026-12-14-endless-war-i1.md) · [介面變更紀錄](handoffs/2026-12-14-endless-war-ui-f3.md#gold-i1)
