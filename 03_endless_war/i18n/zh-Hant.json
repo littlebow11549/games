@@ -401,6 +401,8 @@
  "quick.showcase": "大招連播",
  "quick.story": "劇情連播",
  "quick.battle": "巨獸戰",
+ "quick.panelStory": "劇情聯播",
+ "quick.panelBattle": "巨靈戰鬥",
  "quick.skipFight": "略過決戰",
  "quick.loadFailed": "載入失敗，請回地圖重試。",
  "menu.stage.6-1": "鏡淵",

@@ -1,9 +1,5 @@
-/* Keyboard order follows grid rows where supported. Keep native handlers and
-   icon identities stable. Hide the empty boss slot in story-only chapters. */
+/* DOM order matches the review grid for keyboard and touch. */
 .ew-quick-actions {reading-flow:grid-rows;}
-.ew-quick-actions > button:nth-child(n+3) {order:-1;}
-.ew-quick-actions:has(button:nth-child(3)):not(:has(.ew-quick-boss:not([hidden]))) button:first-child {grid-column:auto;}
-.ew-quick-actions:not(:has(.ew-quick-boss:not([hidden]))) button:nth-child(3) {grid-column:1/-1;}
 
 /* Move the four complete buttons, including their press and countdown layers. */
 #hud #pad .btn.ult {--x:1;--y:0}

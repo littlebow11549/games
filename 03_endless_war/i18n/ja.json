@@ -401,6 +401,8 @@
  "quick.showcase": "奥義を連続再生",
  "quick.story": "物語を連続再生",
  "quick.battle": "巨獣戦",
+ "quick.panelStory": "ストーリー連続再生",
+ "quick.panelBattle": "巨霊戦",
  "quick.skipFight": "決戦をスキップ",
  "quick.loadFailed": "読み込めませんでした。マップから再度お試しください。",
  "menu.stage.6-1": "鏡淵",

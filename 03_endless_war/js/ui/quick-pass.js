@@ -83,6 +83,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   }
   const actions = element(doc, 'div', '', 'ew-quick-actions');
   const go = element(doc, 'button', t('quick.go'));
+  go.dataset.quickAction = 'enter';
   const clear = element(doc, 'button', t('quick.clear'), 'ew-quick-trigger ew-quick-clear');
   go.type = clear.type = 'button';
   const exit = element(doc, 'a', t('quick.exit'), 'ew-quick-exit');
@@ -104,6 +105,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     else game.startStage(id, { briefing: false });
   }
   const encounter = element(doc, 'button', '', 'ew-quick-boss');
+  encounter.dataset.quickAction = 'boss';
   const targetStage = () => game.phase === 'combat' ? game.stage?.id : select.value;
   function syncEncounter() {
     const id = targetStage();
@@ -152,14 +154,17 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     && doc.getElementById('loading').hidden && !doc.getElementById('story'));
   actions.append(go);
   if (game.review) {
-    const watch = element(doc, 'button', t('quick.story'));
-    const fight = element(doc, 'button', t('quick.battle'));
+    const watch = element(doc, 'button', t('quick.panelStory'));
+    const fight = element(doc, 'button', t('quick.panelBattle'));
+    watch.dataset.quickAction = 'story';
+    fight.dataset.quickAction = 'duel';
+    watch.type = fight.type = 'button';
     for (const btn of [watch, fight]) btn.addEventListener('click', () => {
       if (!canStartReview()) return;
       panel.open = false;
       void game.review.run(select.value, btn === fight);
     });
-    actions.append(watch, fight);
+    actions.append(watch, go);
     if (onBoss) {
       encounter.type = 'button';
       select.addEventListener('change', syncEncounter);
@@ -171,6 +176,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
       });
       actions.append(encounter);
     }
+    actions.append(fight);
     const home = element(doc, 'button', t('map.title'), 'ew-quick-home');
     home.addEventListener('click', () => { panel.open = false; game.review.toMap(); });
     const heading = element(doc, 'h2', t('quick.mode'), 'ew-quick-heading');

@@ -401,6 +401,8 @@
  "quick.showcase": "Ultimate reel",
  "quick.story": "Story run",
  "quick.battle": "Giant battle",
+ "quick.panelStory": "Story playback",
+ "quick.panelBattle": "Spirit duel",
  "quick.skipFight": "Skip battle",
  "quick.loadFailed": "Could not load. Return to the map to try again.",
  "menu.stage.6-1": "Mirror Abyss",
