@@ -1,0 +1,17 @@
+{
+  "base": "7c8f1ab9140cc460d83bc95bf63c8f033eaee7d4",
+  "edition": "第五版 224 頁（追蹤起點不代表第五版已收錄此前全部改動）",
+  "slots": {
+    "assets/review/mirror/dijiang-v2.mp4": {
+      "sha256": "0b5eefaba5874f72ea558616a5be1944dcb7fadedbd0ba4d1e0ead90a08bc0b3",
+      "plates": [[194, "dijiang-tear", 42], [194, "dijiang-wings", 138], [194, "dijiang-core", 240]]
+    },
+    "assets/review/mirror/bifang-v2.mp4": {
+      "sha256": "5596ba01ab736f8eec8f9b1620187dcc62cee09dfc277c6d12ccbbcc15c79a5c",
+      "plates": [[202, "bifang-unity", 41], [202, "bifang-eyes", 118], [203, "bifang-awakening", 250]]
+    },
+    "assets/review/mirror/bell-taotie.png": {
+      "note": "試玩版。等核准後重拍鏡淵場景，對照第 187 頁。"
+    }
+  }
+}

@@ -19,6 +19,7 @@ test('production table covers the repository and each entry point resolves', () 
     assert.equal(run(byId.stdout.split(' ')[0]).stdout, byId.stdout);
   }
   assert.equal(run('game-director').status, 0);
+  assert.match(run('game-artbook').stdout, /create-game-assets/);
   assert.notEqual(run('unknown').status, 0);
 });
 

@@ -119,6 +119,7 @@
 - **完整規則**：[docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)（21 條鐵則、14 個模塊與 skill 串接、§3.6 中央與部門）；GPT 先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)；操作指令見 `.claude/skills/game-workflow/`。
 - **部門**：`.claude/agents/` 的 11 個製作部門（`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫），加上品質複核 `game-qa`、總監 `game-director`。獲授權分派代理時，同時最多 3 個，分階段派工（先美術）。
 - **《無盡之戰》本案覆則**：以 [PLAN 的省用量規則](03_endless_war/PLAN.md#分階段派工使用者-2026-12-10-改策略) 優先。獲授權時一次只派一個部門代理、使用 Sonnet；GPT 或使用者沒有新交付時，不派下一張。共用上限不取代本案規則。
+- **設定集同步**　任何過場或視覺更新都同步交給 [game-artbook](.claude/agents/game-artbook.md)，跨模塊追蹤新舊檔、實畫、頁碼、出書與驗證。新提議須先列原因、逐項附圖交使用者看過，不能為配合畫冊自行修改遊戲。
 - **視覺方向文件**：各遊戲的 `NN_game/VISUAL_DIRECTION.md`。
 - **閘門**：`node tools/gate/gate.mjs --game <NN_game>`（每個模塊都要 PASS，NO-CHECK 不算過）、`node tools/gate/dungeon-check.mjs <NN_game>/levels`、各遊戲 `tools/tests` 與 `tools/qa`；畫面審核用 `tools/qa/screen-tour.cjs`。
 - **需求單**：`docs/art-requests/`。**交接**：`docs/handoffs/` 與 `docs/HANDOFF.md`。

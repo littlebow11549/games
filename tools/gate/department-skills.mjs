@@ -12,9 +12,9 @@ function routes() {
   const table = read('docs/GAME_DEV_PROCESS.md').split('<a id="department-skills"></a>')[1]?.split('\n### 3.3')[0];
   if (!table) throw Error('缺少製作流程 §3.2');
   const rows = [];
-  for (const line of table.split('\n').filter(l => /^\| [①-⑭審] \|/.test(l))) {
+  for (const line of table.split('\n').filter(l => /^\| [①-⑭審冊] \|/.test(l))) {
     const [, number, role, title, main, phaser] = line.split('|').map(s => s.trim());
-    const id = number === '審' ? 'director' : String(number.charCodeAt(0) - 0x245f).padStart(2,'0');
+    const id = number === '審' ? 'director' : number === '冊' ? 'artbook' : String(number.charCodeAt(0) - 0x245f).padStart(2,'0');
     if (!/^(game-[a-z-]+|central-plan|central-release)$/.test(role) ||
         rows.some(r => r.id === id || r.role === role)) throw Error('部門重複或格式錯誤 ' + role);
     const names = [...(main + ' ' + phaser).matchAll(/`([a-z][a-z0-9:-]*)`/g)].map(m => m[1]);
@@ -42,16 +42,16 @@ try {
   const rows = routes();
   const arg = process.argv[2];
   if (arg === '--check') {
-    if (rows.length !== 15 || !rows.some(r => r.id === 'director' && r.role === 'game-director') ||
+    if (rows.length !== 16 || !rows.some(r => r.id === 'artbook' && r.role === 'game-artbook') || !rows.some(r => r.id === 'director' && r.role === 'game-director') ||
         !rows.some(r => r.id === '01' && r.role === 'central-plan') ||
-        !rows.some(r => r.id === '14' && r.role === 'central-release')) throw Error('請核對 14 個模塊與總監');
+        !rows.some(r => r.id === '14' && r.role === 'central-release')) throw Error('請核對 14 個模塊、設定集同步部與總監');
     rows.forEach(check);
     const used = new Set(rows.flatMap(r => r.skills));
     for (const file of list('.claude/agents').filter(f => /^game-.*\.md$/.test(f)))
       if (!rows.some(r => r.role + '.md' === file)) throw Error('未分配部門 ' + file);
     for (const dir of list('.claude/skills').filter(d => !d.startsWith('.')))
       if (!used.has(dir)) throw Error('未分配技能 ' + dir);
-    console.log('14 個模塊與遊戲總監，' + used.size + ' 個技能。已檢查對應、入口及文件結構。');
+    console.log('14 個模塊、設定集同步部與遊戲總監，' + used.size + ' 個技能。已檢查對應、入口及文件結構。');
   } else {
     const row = rows.find(r => r.role === arg || r.id === arg);
     if (!row) throw Error('請指定 01–14、部門名（如 game-combat）、game-director 或 --check');

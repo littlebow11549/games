@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {copyFileSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+const digest = content => createHash('sha256').update(content).digest('hex');
+
+test('差異涵蓋已提交、暫存、未追蹤與刪除。依核准雜湊匯入，舊版封存，不動遊戲', t => {
+  const cwd = mkdtempSync(join(tmpdir(),'book-sync-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const write = (file,content)=>writeFileSync(join(cwd,file),content);
+  const get = file=>readFileSync(join(cwd,file),'utf8');
+  const git = (...args)=>execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
+  const run = (...args)=>spawnSync('python3',['sync.py','--game','01_demo',...args],{cwd,encoding:'utf8'});
+  copyFileSync(new URL('sync.py',import.meta.url),join(cwd,'sync.py'));
+  for (const dir of ['01_demo','01_demo/artbook','draft']) mkdirSync(join(cwd,dir));
+  git('init','-q');
+  write('01_demo/old.png','backup');
+  write('01_demo/場 景.png','one');
+  git('add','01_demo');
+  const commit=()=>git('-c','user.name=test','-c','user.email=test@example.org','commit','-qm','sync test');
+  commit();
+  const base=git('rev-parse','HEAD');
+  const slot = input => write('01_demo.json',JSON.stringify({base,slots:{'場 景.png':{
+    plates:[[2,'scene',null]],sha256:digest(input)
+  }}}));
+  slot('two');
+  assert.equal(run('--check').status,0);
+  write('01_demo/場 景.png','two');
+  git('add','01_demo');
+  commit();
+  git('rm','-q','01_demo/old.png');
+  write('01_demo/theme.css','changed');
+  write('01_demo/artbook/back.png','excluded');
+  write('draft/scene.png','one');
+  const result=run('--prepare','draft','--check');
+  assert.equal(result.status,1,result.stderr);
+  const {pending}=JSON.parse(get('draft/pending.json'));
+  assert.deepEqual(pending.map(i=>[i.change,i.source]),[['D','old.png'],['A','theme.css'],['M','場 景.png']]);
+  assert.equal(get('draft/scene.png'),'two');
+  assert.equal(get('01_demo/場 景.png'),'two');
+  assert.equal(get('draft/Archive/'+digest('one')+'-scene.png'),'one');
+  assert.equal(run('--prepare','draft').status,0);
+  assert.equal(readdirSync(join(cwd,'draft/Archive')).length,1);
+  write('01_demo/場 景.png','three');
+  assert.match(run('--prepare','draft').stdout,/來源已變/);
+  assert.equal(get('draft/scene.png'),'two');
+  assert.notEqual(run('--prepare','01_demo/artbook').status,0);
+});

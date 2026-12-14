@@ -147,6 +147,7 @@
 | ⑫ | game-performance | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
 | ⑬ | game-qa | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） 關卡驗收查 `level-design`，效能查 `performance-optimization`。 | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
 | ⑭ | central-release | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
+| 冊 | game-artbook | 設定集同步（跨模塊） | `game-workflow`（差異與分支）→ `create-game-assets`（來源、編排及封存）→ `game-art`（實畫與色彩一致性） | 同左 | 頁碼對照、設定集、待補清單及舊版索引 |
 | 審 | game-director | 總監逐張審查 | `game-art`、`create-game-assets`、`camera-systems`，3D 加 `threejs-game-director`、`threejs-aaa-graphics-builder`、`threejs-game-ui-designer` | `phaser-scale-and-responsive`、`phaser-text-and-bitmaptext` | 判定、具體理由與修正方向 |
 
 使用限制：
@@ -192,6 +193,7 @@
 |---|---|---|
 | 中央（思考核心） | GPT／Codex 主對話 | ① 企劃確認（唯一對使用者提問）、拆工作與分派、整合與 commit、執行總閘門、⑬ 優化決策、⑭ 交付發布與交接 |
 | 製作部門 | `.claude/agents/` 的 11 個代理：`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫ | 依 §3.2 的 skill 串接製作自己的模塊，自檢後以固定格式回報 |
+| 設定集同步部 | [`game-artbook`](../.claude/agents/game-artbook.md) | 各模塊只要更動過場或視覺，中央即同步派單。依[操作流程](../tools/artbook/README.md)重製全冊、分冊及索引，追蹤至驗收。遊戲發布與畫冊完稿分別回報。 |
 | 品質複核部 | `game-qa`（唯讀） | 獨立複核各部門的證據與實際畫面，回報阻擋項與優化建議 |
 | 遊戲總監 | `game-director`（唯讀，使用者 2026-12-10 設立） | 審核每個新設計是否符合 `VISUAL_DIRECTION.md` 的視覺方向；送使用者驗收前必經（鐵則第 20 條） |
 

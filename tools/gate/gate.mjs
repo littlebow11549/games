@@ -40,6 +40,15 @@ for (const m of results) {
   for (const r of m.rows.filter(r => !r.ok)) console.log(`         x ${r.id} (exit ${r.exit})${r.detail.length ? ': ' + r.detail.join(' | ').slice(0, 220) : ''}`);
   if (m.manual.length) console.log(`         manual: ${m.manual.length} item(s) need evidence outside this script`);
 }
+// Artbook delivery may trail a gameplay hotfix. Surface the pending list on
+// every full gate, independently of the existing module pass/fail status.
+if (!only && fs.existsSync(path.join(root, 'tools', 'artbook', game + '.json'))) {
+  const report = spawnSync('python3', ['tools/artbook/sync.py', '--game', game], {
+    cwd:root, encoding:'utf8', timeout:30000
+  });
+  if (report.status === 0) console.log('[game-artbook]\n' + report.stdout.trim());
+  else console.warn('[game-artbook] 無法核對設定集，交接須列待確認', report.error?.message ?? report.stderr?.trim());
+}
 const all = results.every(m => m.status === 'PASS');
 console.log(all ? 'GATE PASS: every module passed its automated checks.' : 'GATE NOT PASSED: ' + results.filter(m => m.status !== 'PASS').map(m => m.id + ' ' + m.status).join(', '));
 const json = opt('--json');

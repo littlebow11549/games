@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[設定集同步部](handoffs/2026-12-14-endless-war-book-sync.md)　過場或視覺一有更新就同步派工，遊戲上線與畫冊驗收分開追蹤。
+
 《無盡之戰》[f1 鏡淵兩支變身影片](handoffs/2026-12-14-endless-war-films.md)　帝江與神炎畢方。
 
 《無盡之戰》[b1 五人站姿、月璃海瀾出招與相柳五招預覽](handoffs/2026-12-14-endless-war-art-review.md)　使用 `artReview=1`。
