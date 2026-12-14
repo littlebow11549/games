@@ -4,7 +4,7 @@
 
 **主美術參考**是《伊甸之魂》的異種卡冊（08、10）。**動作字標**以「時尚躍動」「機械師」「HATHOR」三組局部（24–26）為重點。
 
-[圖文版 PDF](../../../../../docs/references/game-images/star-journey-reference-guide.pdf) · [所有遊戲的參考圖庫](../../../../../docs/references/game-images/README.md) · [檔案尺寸及 SHA-256](../../../records/idle_party_game-references.json)
+[打包下載 26 張原圖與 PDF](../../../../../docs/references/game-images/star-journey-reference-screenshots-2026-12-14.zip?raw=true) · [圖文版 PDF](../../../../../docs/references/game-images/star-journey-reference-guide.pdf) · [所有遊戲的參考圖庫](../../../../../docs/references/game-images/README.md) · [檔案尺寸及 SHA-256](../../../records/idle_party_game-references.json)
 
 ## 角色卡冊與編隊
 

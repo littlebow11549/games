@@ -79,7 +79,7 @@
 
 ## 06　星之旅途・玩家參考圖與方向稿
 
-[開啟 26 張玩家原圖與分類索引](../../../04_idle_party/assets/source/pic/reference/README.md) · [圖文版 PDF](star-journey-reference-guide.pdf)
+[開啟 26 張玩家原圖與分類索引](../../../04_idle_party/assets/source/pic/reference/README.md) · [打包下載 ZIP](star-journey-reference-screenshots-2026-12-14.zip?raw=true) · [圖文版 PDF](star-journey-reference-guide.pdf)
 
 27 次貼圖含 1 次相同卡冊重貼。完整海報、指定字體局部、商城、手機導覽與本作修改截圖分開收錄。下圖為本作另存的早期方向稿。
 
