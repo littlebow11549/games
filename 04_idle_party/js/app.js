@@ -18,6 +18,8 @@ const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
+const recruitPreview = search.get('preview') === '1' && search.get('recruit') === '2';
+if (recruitPreview) document.body.classList.add('recruit-frontstage');
 const atlasPreview = search.get('preview') === '1' && search.get('atlas') === '1';
 if (atlasPreview) document.body.classList.add('atlas-folio-preview');
 const entry = createEntry({dev, start: () => el('start').click()});
@@ -33,9 +35,18 @@ function poolTabs(active, view){
   return '<nav class="atlas-tabs pool-rail" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>
     '<button type="button" data-open="'+k+'" aria-pressed="'+(active===k)+'"><img alt="" src="assets/runtime/pic/atlas/'+art[k]+'.webp"><span>'+label+'</span></button>').join('')+'</nav>';
 }
+const poolOrnament = `<svg class="pool-ornament" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><pattern id="pool-dot-field" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="currentColor"/></pattern></defs>
+  <path d="M0 0h130L0 170ZM273 240h87v-87z" fill="url(#pool-dot-field)" opacity=".45"/>
+  <g fill="none" stroke="currentColor"><path d="M18 13h322l13 13v189M7 30v182l15 15h292M0 194l142-150M0 207 152 45" opacity=".49"/>
+  <circle cx="233" cy="112" r="83" opacity=".37"/><circle cx="233" cy="112" r="73" opacity=".35" stroke-dasharray="1 6"/>
+  <ellipse cx="233" cy="112" rx="118" ry="37" transform="rotate(-24 233 112)" opacity=".58"/>
+  <path d="m308 33 4 11 11 4-11 4-4 11-4-11-11-4 11-4ZM149 158l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="currentColor" stroke="none"/>
+  </g></svg>`;
 function poolStage(view, kind, poster) {
   el('pool-stones').textContent=money(view.stones || 0);
-  return '<section class="pool-stage">'+poster+poolTabs(kind,view)+'</section>';
+  if (recruitPreview) poster = poster.replace(/^(<[^>]+>)/, '$1'+poolOrnament);
+  return '<section class="pool-stage" data-pool="'+kind+'">'+poster+poolTabs(kind,view)+'</section>';
 }
 let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
@@ -315,7 +326,7 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolStage(v,'draw','<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b>UR</b>　梨栖・玄羽</p></div></div>') +
+  b.innerHTML = poolStage(v,'draw','<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small>'+(recruitPreview?'<h3>梨栖・玄羽</h3><p><b>UR</b> · 卡池代表</p>':'<h3>星圖相會</h3><p><b>UR</b>　梨栖・玄羽</p>')+'</div></div>') +
     '<div class="pool-sheet"><section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>里程券單抽 <span>持有 '+v.tickets+' 張</span></button>' +
     '<div class="pool-extra"><button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details></div>' +
