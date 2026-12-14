@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》全平台直式 H5 與自動編隊](handoffs/2026-12-14-game04-kickoff.md#star-portrait-formation)已取代原桌機雙欄規格。
+
 [《星之旅途》手機進場、戰鬥指揮與三部十八節主線](handoffs/2026-12-14-game04-kickoff.md#star-mobile-expedition) · [一般遊戲中心](https://littlebow11549.github.io/games/#games) · [遊戲入口](https://littlebow11549.github.io/games/04_idle_party/)。
 
 [《星之旅途》含 Logo 的梨栖圖示](handoffs/2026-12-14-game04-kickoff.md#journey-crest-icon)已列入一般首頁第四張試玩卡、遊戲分頁與手機主畫面。

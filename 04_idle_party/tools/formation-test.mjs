@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import {createState, act, ROSTER} from '../js/model.js';
+import {recommendFormation} from '../js/formation.js';
+
+const preview = state => recommendFormation(state, ROSTER);
+const state = createState(true);
+state.stage = 8;
+state.party[1].hold = true;
+state.party[1].hp = 7;
+state.party[1].cd = 6;
+state.party[1].attackTimer = 0.12;
+const before = structuredClone(state);
+const proposal = preview(state);
+assert.deepEqual(preview(state),proposal);
+assert.deepEqual(state,before);
+assert.equal(new Set(proposal.ids).size,4);
+assert.deepEqual(proposal.slots.map(h=>h.row),['front','front','back','back']);
+assert.ok(proposal.ids.includes('yaocen'));
+assert.ok(proposal.ids.includes('bear'));
+assert.ok(proposal.slots.every(h=>h.reason.length>0 && state.owned.includes(h.id)));
+for (const override of [{readOnly:true},{phase:'battle'},{stage:9},{phase:'defeat'}]) {
+  const changed = {...structuredClone(before),...override};
+  const frozen = structuredClone(changed);
+  assert.equal(act(changed,'autoFormation',proposal).ok,false);
+  assert.deepEqual(changed,frozen);
+}
+assert.equal(act(state,'autoFormation',{...proposal,ids:['queen',...proposal.ids.slice(1)]}).ok,false);
+assert.ok(act(state,'autoFormation',proposal).ok);
+assert.deepEqual(state.party[1],before.party[1]);
+assert.deepEqual(state.party.map(h=>h.id),proposal.ids);
+assert.equal(preview(JSON.parse(JSON.stringify(state))).same,true);
+const after = structuredClone(state);
+assert.equal(act(state,'autoFormation',proposal).ok,false);
+assert.deepEqual(state,after);
+const echo = createState(true);
+echo.stage = 12;
+assert.ok(preview(echo).ids.includes('nilo'));
+echo.training.runner={level:60,xp:2};
+assert.ok(preview(echo).ids.includes('runner'));
+const starter = createState();
+delete starter.training;
+const starterPlan=preview(starter);
+assert.ok(starterPlan.slots.every(h=>starter.owned.includes(h.id)));
+starter.owned=['pot','pot','queen','medic','flag','unknown'];
+assert.equal(preview(starter).ok,false);
+assert.equal(act(starter,'autoFormation',starterPlan).ok,false);
+console.log('PASS: recommendations, matchups, level weighting, ownership, rows, stale/identical/invalid requests, incumbent status, save replay');

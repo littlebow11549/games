@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
-<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=star-mobile-1"><link rel="stylesheet" href="css/shop.css?v=star-mobile-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/mobile-shell.css"><link rel="stylesheet" href="css/entry.css">
+<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=portrait-1"><link rel="stylesheet" href="css/shop.css?v=portrait-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=portrait-1"><link rel="stylesheet" href="css/mobile-shell.css?v=portrait-1">
 </head>
 <body class="entry-active">
 <dialog id="entry-screen" open aria-label="星之旅途進場">
@@ -18,9 +18,12 @@
   </div>
 </div>
 </dialog>
-<header class="top"><a class="brand" href="./"><span>星之旅途</span></a><div class="wallet"><span title="金幣"><i>◈</i> <strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><i>✧</i> <strong id="stones">0</strong> 星石</button><button data-open="draw"><i>▱</i> <strong id="tickets">0</strong> 里程券</button></div></header>
-<main><section class="atlas" aria-labelledby="trail-title">
-<div class="trail-header"><div><small id="map-count">副本 1 / 5</small><h1 id="trail-title">霧嶺古道</h1></div><button class="quiet" data-open="maps">遠征地圖 ↗</button></div>
+<header class="top">
+<button type="button" class="station-trigger" data-open="station"><img src="assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="">驛站</button>
+<div class="wallet"><span title="金幣"><strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><strong id="stones">0</strong> 星石</button><button data-open="draw"><strong id="tickets">0</strong> 里程券</button></div>
+</header>
+<main aria-labelledby="trail-title">
+<header class="trail-header"><div><small id="map-count">副本 1 / 5</small><h1 id="trail-title">霧嶺古道</h1></div><button class="quiet" data-open="maps">遠征地圖</button></header>
 <div class="battlefield">
 <canvas id="trail" aria-label="四人小隊沿著斜俯視山路行軍，遇敵時停下作戰"></canvas>
 <div class="map-top"><span id="phase">整備中</span><span id="range">第 1 路段</span></div>
@@ -29,19 +32,22 @@
 <div class="cover" id="cover"><div><img class="journey-crest" src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途"><h2 id="cover-title">霧嶺出發點</h2><p id="cover-text">驛站少了一顆引路星，三輛補給車也沒有回來。跟著岑向野的風燈，去霧裡找人。</p><button class="gold" id="start">開始遠征　→</button></div></div>
 </div>
 <div class="mile"><span>下一座路碑 <b id="next">100 m</b></span><progress id="path-progress" value="0" max="100"></progress><span>首通獎勵 <b>里程券 ×1</b></span></div>
-<section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線 ↗</button></section>
+<section class="party" aria-label="遠征小隊">
+<p class="hint" id="party-hint" aria-live="polite">點頭像留招，遇敵時點技能施放。</p><div id="squad"></div>
 </section>
-<aside aria-label="小隊指揮">
-<section class="party"><div class="section-title"><div><small lang="en">EXPEDITION PARTY</small><h2>遠征小隊</h2></div><button class="quiet" data-open="roster">調整編隊 ↗</button></div>
-<p class="hint" id="party-hint" aria-live="polite">切到「留招」可保留技能，遇敵時點招式施放。</p><div id="squad"></div></section>
-<section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成 ↗</button></div><p id="dispatch">在驛站等待出發。</p></section>
-<button class="recruit" data-open="draw"><span><small lang="en">RECRUITMENT</small><strong>星圖招募</strong></span><b>開啟常駐池　→</b></button>
-<nav class="station" aria-label="驛站服務"><button data-open="shop">星石商城</button><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
-<div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
-</aside></main>
+</main>
 <nav id="game-dock" aria-label="遊戲主選單" hidden></nav>
-<footer><span>星之旅途</span><a href="https://littlebow11549.github.io/games/">返回遊戲中心 ↗</a></footer>
-<dialog id="panel" aria-labelledby="panel-title"><div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div><div id="panel-body"></div></dialog>
+<dialog id="panel" aria-labelledby="panel-title">
+<div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div>
+<div id="panel-body"></div>
+<section id="station-menu" hidden>
+  <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
+  <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
+  <nav class="station" aria-label="驛站服務"><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
+  <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
+  <a class="hub-return" href="../#games">返回遊戲中心 ↗</a>
+</section>
+</dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js?v=star-mobile-1"></script><script type="module" src="js/mobile-shell.js"></script>
+<script type="module" src="js/app.js?v=portrait-1"></script><script type="module" src="js/mobile-shell.js"></script>
 </body></html>

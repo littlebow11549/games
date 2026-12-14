@@ -1,6 +1,7 @@
-import {openSession} from './session.js';
+import {openSession} from './session.js?v=portrait-1';
 import {createEntry} from './entry.js';
-import {ROSTER, DRAW_RATES} from './model.js';
+import {recommendFormation} from './formation.js';
+import {ROSTER, DRAW_RATES} from './model.js?v=portrait-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
 import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js';
@@ -16,6 +17,7 @@ const dev = search.get('dev') === 'all';
 const entry = createEntry({dev, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
+let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
 let storyProgress, readingPart = '', readingChapter = '';
@@ -201,6 +203,7 @@ function drawStory(container) {
 
 function drawDialog(v) {
   const b = el('panel-body');
+  if (dialogMode === 'station') return;
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
@@ -230,7 +233,17 @@ function drawDialog(v) {
   }
   if(dialogMode==='roster'){
     const active = v.party[slot];
-    b.innerHTML='<p class="copy">選擇席位，再換入同排隊員。交戰時編隊鎖定。</p><div class="drawer-controls">'+v.party.map((h,i)=>'<button data-slot-select="'+i+'" class="'+(i===slot?'selected':'')+'">'+(i<2?'前':'後')+(i%2+1)+' '+h.name+'</button>').join('')+'</div>'+
+    const locked = v.readOnly || v.phase === 'battle';
+    let recommendation = '<button class="quiet" data-auto-preview '+(locked?'disabled':'')+'>自動編隊</button>';
+    if (formationPreview?.ok) {
+      const plan = formationPreview;
+      const obsolete = locked || plan.stage !== v.stage || plan.phase !== v.phase;
+      recommendation = '<section class="formation-preview"><h3 tabindex="-1">迎戰'+plan.dungeon.bossName+'</h3><p>預覽期間小隊暫停行軍。</p><p>'+plan.dungeon.hint+'</p><ol>'+
+        plan.slots.map((h,i)=>'<li><img src="'+art(h.id)+'" alt=""><small>'+(i<2?'前排':'後排')+(i%2+1)+' · '+h.rarity+' · Lv.'+h.level+'</small><strong>'+h.name+'</strong><span>'+h.reason+'</span></li>').join('')+
+        '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
+        '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
+    }
+    b.innerHTML=recommendation+'<p class="copy">選擇席位，再換入同排隊員。交戰時編隊鎖定。</p><div class="drawer-controls">'+v.party.map((h,i)=>'<button data-slot-select="'+i+'" class="'+(i===slot?'selected':'')+'">'+(i<2?'前':'後')+(i%2+1)+' '+h.name+'</button>').join('')+'</div>'+
     ROSTER.filter(h=>h.row===active.row && v.owned.includes(h.id)).map(h=>{const on=v.party.some(m=>m.id===h.id);
     return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'（'+h.cd+' 秒）</small>' + (recruitSkills[h.id] ? '<small>'+recruitSkills[h.id]+'</small>' : '') + (h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">原設定 ↗</button>' : '') + '</div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
   }
@@ -248,12 +261,15 @@ function drawDialog(v) {
 }
 
 function openPanel(type,source=null){
-  const titles={roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
+  const titles={station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
+  formationPreview=null;
   archiveSource=source;
   delete el('panel-body').dataset.content;
   dialogMode=type; dialogSignature=''; selectedPack=null; receipt='';
+  el('panel-body').hidden = type === 'station';
+  el('station-menu').hidden = type !== 'station';
   el('panel').dataset.screen = type;
   el('panel-title').textContent=titles[type];
   if(!el('panel').open)el('panel').showModal();
@@ -266,7 +282,7 @@ function act(type,payload={}){
   if (drawn) result = r;
   if (type==='topUp') { selectedPack=null; receipt=r.message; }
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
-  if(type==='skipElite'&&r.ok){started=true;playing=true;}
+  if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
   notice(r.message);paint(session.snapshot());
   if (drawn) showSummonReveal(r, el('panel'));
 }
@@ -286,7 +302,31 @@ document.addEventListener('click',event=>{
   else if (btn.dataset.stoneDraw) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
   else if(btn.id==='dismiss')el('panel').close();
   else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);paint(session.snapshot());}
-  else if(btn.dataset.swap)act('swap',{slot,id:btn.dataset.swap});
+  else if(btn.hasAttribute('data-auto-preview')){
+    const view=session.snapshot();
+    if(view.readOnly || view.phase==='battle')return;
+    formationPreview=recommendFormation(view,ROSTER);
+    if(!formationPreview.ok)notice(formationPreview.message);
+    drawDialog(session.snapshot());
+    const previewHeading = el('panel-body').querySelector('.formation-preview h3');
+    if (previewHeading) {
+      el('panel-body').scrollTop = 0;
+      previewHeading.focus({preventScroll:true});
+    }
+  }
+  else if(btn.hasAttribute('data-auto-apply') && formationPreview){
+    const {stage,phase,ids}=formationPreview;
+    formationPreview=null;
+    act('autoFormation',{stage,phase,ids});
+    drawDialog(session.snapshot());
+    el('panel-body').querySelector('[data-auto-preview]')?.focus();
+  }
+  else if(btn.hasAttribute('data-auto-cancel')){
+    formationPreview=null;
+    drawDialog(session.snapshot());
+    el('panel-body').querySelector('[data-auto-preview]')?.focus();
+  }
+  else if(btn.dataset.swap){formationPreview=null;act('swap',{slot,id:btn.dataset.swap});}
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
   else if(btn.id==='start'){
     if(!dev && !search.has('preview')){
@@ -305,7 +345,7 @@ el('panel-body').addEventListener('change', event => {
   paint(session.snapshot());
   el('panel-body').querySelector('[data-story-select]').focus({preventScroll:true});
 });
-el('panel').addEventListener('close',()=>{dialogMode='';});
+el('panel').addEventListener('close',()=>{dialogMode='';formationPreview=null;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function boot(){
@@ -316,7 +356,8 @@ async function boot(){
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
-    if(playing&&!entry.open&&!document.hidden)session.tick(dt);
+    const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
+    if(playing && !reviewingFormation && !entry.open && !document.hidden)session.tick(dt);
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}

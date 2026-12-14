@@ -1,0 +1,68 @@
+import {getDungeon} from './dungeons.js';
+
+// Bonuses express what each skill actually does against the upcoming boss.
+// Levels can outweigh a matchup bonus for a substantially better-trained hero.
+const counters = {
+  pot: {charge:28, alternate:20, armor:10},
+  yaocen: {armor:38},
+  nilo: {mend:44, tide:17, alternate:16},
+  kuroha: {tide:26, alternate:23},
+  medic: {tide:20, alternate:16},
+  neon: {armor:18},
+  bear: {armor:10}
+};
+const tactics = {
+  pot:'撐住保護兩名前排', bear:'重錘猛擊造成直接傷害',
+  runner:'快速普攻持續輸出', 'runner-sr':'快速普攻配合突擊',
+  yaocen:'裂道衝刺補足前排爆發', nilo:'斷流可中斷首領蓄力',
+  flag:'指路旗標記目標，強化全隊普攻', medic:'急件每 10 秒可救援一名隊員',
+  kuroha:'心櫻療癒能救援瀕危隊員', neon:'霓光連擊補足後排傷害'
+};
+const healer = id => id === 'kuroha' || id === 'medic';
+
+function bestPair(candidates, scorePair) {
+  let best = null;
+  let bestScore = -Infinity;
+  for (let i = 0; i < candidates.length; i++) {
+    for (let j = i + 1; j < candidates.length; j++) {
+      const a = candidates[i], b = candidates[j];
+      const score = a.score + b.score + scorePair(a, b);
+      if (score > bestScore) { bestScore = score; best = [a,b]; }
+    }
+  }
+  return best;
+}
+
+export function recommendFormation(state, roster) {
+  const dungeon = getDungeon(state.stage);
+  const owned = new Set(state.owned);
+  const candidates = roster.filter(h => owned.has(h.id) && h.rarity !== 'RAINBOW').map(h => {
+    const current = state.party.find(member => member.id === h.id);
+    const level = current?.level || state.training?.[h.id]?.level || 1;
+    const fit = counters[h.id]?.[dungeon.mechanic] || 0;
+    const score = level * 2 + h.attack + h.baseHp / 30 + fit + (current ? 0.1 : 0);
+    let reason = tactics[h.id] || h.skill;
+    if (dungeon.mechanic === 'armor' && h.id === 'yaocen') reason = '裂道衝刺對鉚甲額外增傷';
+    if (dungeon.mechanic === 'armor' && h.id === 'neon') reason = '霓光連擊穿過普攻減傷';
+    if (dungeon.mechanic === 'mend' && h.id === 'nilo') reason = '斷流可打斷繭母回血';
+    return {id:h.id, row:h.row, name:h.name, rarity:h.rarity, level, score, reason};
+  });
+  const fronts = bestPair(candidates.filter(h => h.row === 'front'), () => 0);
+  const fastAttacks = fronts?.some(h => h.id.startsWith('runner'));
+  const backs = bestPair(candidates.filter(h => h.row === 'back'), (a,b) => {
+    const heals = Number(healer(a.id)) + Number(healer(b.id));
+    const support = heals === 1 ? 22 : 0;
+    return support + (fastAttacks && (a.id === 'flag' || b.id === 'flag') ? 12 : 0);
+  });
+  if (!fronts || !backs) return {ok:false, message:'持有隊員不足，需有兩名前排及兩名後排。'};
+
+  // Keep returning heroes in their former seats, including ties in combat value.
+  const selected = [...fronts,...backs];
+  const slots = [0,1,2,3].map(i => selected.find(h => h.id === state.party[i]?.id && h.row === (i < 2 ? 'front' : 'back')));
+  const remaining = selected.filter(h => !slots.includes(h));
+  for (let i = 0; i < slots.length; i++) {
+    if (!slots[i]) slots[i] = remaining.splice(remaining.findIndex(h => h.row === (i < 2 ? 'front' : 'back')),1)[0];
+  }
+  return {ok:true, stage:state.stage, phase:state.phase, dungeon, slots, ids:slots.map(h=>h.id),
+    same:slots.every((h,i)=>state.party[i]?.id === h.id)};
+}

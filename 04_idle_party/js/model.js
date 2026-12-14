@@ -1,4 +1,5 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
+import {recommendFormation} from './formation.js';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {STONES_PER_DRAW, topUp} from './shop.js';
 
@@ -26,7 +27,7 @@ const xpNeeded = level => 10 + level * 5;
 
 function makeMember(state, id, slot) {
   const hero = byId[id];
-  const record = state.training[id] || {level: 1, xp: 0};
+  const record = state.training?.[id] || {level: 1, xp: 0};
   const maxHp = hero.baseHp + (record.level - 1) * 7;
   return {...hero, ...record, slot, maxHp, hp: maxHp, xpNext: xpNeeded(record.level),
     cd: 0, cdMax: hero.cd, hold: false, attackTimer: 0.4 + slot * 0.2};
@@ -305,6 +306,20 @@ export function act(state, type, payload = {}, random = Math.random) {
       if (!hero || state.phase !== 'battle' || !cast(state, hero)) return fail('目前無法施放');
       if (state.enemy.hp <= 0) win(state);
       return success('已施放' + hero.skill);
+    case 'autoFormation': {
+      if (state.readOnly || state.phase === 'battle') return fail('目前不能變更編隊');
+      const plan = recommendFormation(state, ROSTER);
+      if (!plan.ok) return fail(plan.message);
+      if (payload.stage !== state.stage || payload.phase !== state.phase || !Array.isArray(payload.ids)
+          || payload.ids.length !== 4 || plan.ids.some((id,i) => payload.ids[i] !== id))
+        return fail('戰況或推薦已改變，請重新預覽。');
+      if (plan.same) return fail('目前已是推薦陣容。');
+      state.party = plan.ids.map((id, slot) => {
+        const member = state.party.find(h => h.id === id);
+        return member ? {...member, slot} : makeMember(state, id, slot);
+      });
+      return success('已套用推薦陣容');
+    }
     case 'swap': {
       const candidate = byId[payload.id];
       if (state.phase === 'battle') return fail('交戰中，請在行軍或敗退時換人');

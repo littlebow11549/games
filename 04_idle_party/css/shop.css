@@ -30,7 +30,6 @@
 .shop-receipt,.shop-confirm {background:#263e34;border-left:2px solid var(--gold);padding:.8rem;margin:.7rem 0}
 .shop-confirm p {font-size:.87rem;line-height:1.6;margin:.45rem 0}
 .shop-confirm h3,.summon-results h3 {font-family:"Noto Serif TC","PMingLiU",serif;margin:.1rem 0 .65rem}
-#panel:has(.summon-grid:not(.single-recruit)) {width:min(94vw,720px)}
 .summon-results {margin-bottom:1.25rem;container-type:inline-size}
 .summon-grid {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;

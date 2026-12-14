@@ -36,3 +36,12 @@ footer{display:flex;justify-content:space-between;padding:10px 34px 26px;color:#
 .story-pagination{margin:12px 0}
 .story-pagination button{flex:1}
 .story-goal{line-height:1.65;margin:10px 0 2px}
+
+.formation-preview {padding:14px;border:1px solid #597b6f;border-radius:8px;}
+.formation-preview h3,.formation-preview p {margin:0 0 10px;}
+.formation-preview ol {list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.formation-preview li {display:flex;min-width:0;flex-direction:column;gap:3px;padding:7px;border:1px solid #48675e;border-radius:6px;overflow-wrap:anywhere;}
+.formation-preview li img {width:42px;height:42px;border-radius:5px;object-fit:cover;object-position:center 30%;}
+.formation-preview li small {font-size:.73em;}
+.formation-preview li span {font-size:.84em;line-height:1.45;}
+.formation-preview button {min-height:44px;}

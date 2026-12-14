@@ -1,4 +1,4 @@
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates} from './model.js';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates} from './model.js?v=portrait-1';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
