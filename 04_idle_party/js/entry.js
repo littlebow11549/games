@@ -12,6 +12,24 @@ function element(tag, text, className) {
   return node;
 }
 
+// Each half of the transparent sheet contains one optically spaced Traditional Chinese inscription.
+function setExpeditionLabel(button, label) {
+  if (button.textContent === label) return;
+  const text = element('span', label, 'pass-label');
+  button.replaceChildren(text);
+  const row = {'繼續遠征':'continue', '開始旅途':'start'}[label];
+  if (!row) return;
+  const sticker = element('span', undefined, 'pass-sticker');
+  sticker.dataset.inscription = row;
+  sticker.setAttribute('aria-hidden', 'true');
+  const print = new Image();
+  print.alt = '';
+  print.addEventListener('load', () => sticker.classList.add('ink-ready'), {once:true});
+  print.src = new URL('../assets/runtime/pic/atlas/expedition-lettering.webp', import.meta.url).href;
+  sticker.append(print);
+  button.prepend(sticker);
+}
+
 export function createEntry({dev, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
@@ -107,7 +125,9 @@ export function createEntry({dev, start}) {
         'Lv.'+member.to : 'Lv.'+member.from+' → '+member.to));
       party.append(line);
     }
-    section.append(rewards,party,button('繼續遠征',enter,'entry-primary'));
+    const resume = button(undefined,enter,'entry-primary expedition-pass');
+    setExpeditionLabel(resume, '繼續遠征');
+    section.append(rewards,party,resume);
   }
 
   function isReturning(state) {
@@ -146,7 +166,7 @@ export function createEntry({dev, start}) {
       if (mode === 'title') {
         proceed.disabled = state.readOnly;
         const returning = isReturning(state);
-        proceed.textContent = state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途';
+        setExpeditionLabel(proceed, state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
         byId('entry-location').textContent = returning ? getDungeon(state.stage).name+'　·　'+number(state.distance)+' m' : '';

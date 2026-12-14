@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[《星之旅途》標題「繼續遠征」改櫻粉](handoffs/2026-12-14-game04-kickoff.md#entry-pink)
+[《星之旅途》遠征入口藝術字與兩版 Suno 標題曲](handoffs/2026-12-14-game04-kickoff.md#entry-ink)
 
 [《星之旅途》紫色手機卡冊、養成與招募](handoffs/2026-12-14-game04-kickoff.md#star-card-atlas) · [直接看卡冊](https://littlebow11549.github.io/games/04_idle_party/?preview=1&screen=roster)。內含原版 UI 比對、18 張角色商品圖、5 枚插畫導覽鍵、模擬購石與當期規則、公開頁驗證方式。戰鬥改稿依玩家指示暫緩。
 

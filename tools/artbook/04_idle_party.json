@@ -31,6 +31,9 @@
     },
     "assets/source/pic/atlas/nav-emblems.png": {
       "note": "手機導覽：羅盤、隊伍疊卡、手記、星券、商店。選中的星黃切角標籤抬高，五個功能名稱常駐。"
+    },
+    "assets/source/pic/atlas/expedition-lettering.svg": {
+      "note": "標題及歸隊的繁中粉墨字標。上格繼續遠征，下格開始旅途，含英文次標、左低右高的筆形及切角墨版。"
     }
   }
 }

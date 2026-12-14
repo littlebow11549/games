@@ -1,5 +1,6 @@
 """Verify the published card crops against their approved-size image masters."""
 from pathlib import Path
+from xml.etree import ElementTree
 from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1] / "assets"
@@ -41,4 +42,14 @@ for name, xy in [("march", (16, 143)), ("roster", (427, 166)), ("story", (841, 1
         sheet.alpha_composite(art, xy)
 # Isolating the five connected shapes discards only stray, nearly transparent pixels.
 assert ImageChops.difference(sheet.getchannel("A"), emblems.getchannel("A")).getextrema()[1] <= 13
-print("PASS 18 card and shop assets plus five transparent navigation emblems verified against six masters.")
+# The two action labels share one texture. Check both print rows and the transparent gutter.
+master = ElementTree.parse(SOURCE / "expedition-lettering.svg").getroot()
+assert [master.get("width"), master.get("height")] == ["610", "324"]
+assert all(master.find(f".//*[@id='{name}-type']") is not None for name in ("start", "continue"))
+with Image.open(RUNTIME / "expedition-lettering.webp") as labels:
+    assert labels.format == "WEBP" and labels.size == (1830, 972)
+    alpha = labels.getchannel("A")
+    for top in (0, 486):
+        bounds = alpha.crop((0, top, labels.width, top + 486)).getbbox()
+        assert bounds and 0 < bounds[1] < bounds[3] < 486
+print("PASS 18 card and shop assets, five navigation emblems and both expedition labels.")
