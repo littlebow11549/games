@@ -1,7 +1,8 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
-import {recommendFormation} from './formation.js';
+import {recommendFormation} from './formation.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {STONES_PER_DRAW, topUp} from './shop.js';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -23,7 +24,17 @@ const starters = ['pot', 'bear', 'flag', 'medic'];
 export const PITY_MAX = 10;
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
 const SEGMENT = 100;
-const xpNeeded = level => 10 + level * 5;
+const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
+
+// Existing v1 saves store the old linear threshold inside active party members.
+export function normalizeTraining(state) {
+  for (const hero of state.party) hero.xpNext = xpNeeded(hero.level);
+  if (state.xpRemainder > 0) {
+    for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
+    state.xpRemainder = 0;
+  }
+  return state;
+}
 
 function makeMember(state, id, slot) {
   const hero = byId[id];
@@ -65,34 +76,58 @@ function giveExperience(state, hero, amount) {
     hero.maxHp += 7;
     if (hero.hp > 0) hero.hp += 7;
   }
+  state.training ??= {};
   state.training[hero.id] = {level:hero.level, xp:hero.xp};
+}
+
+function normalAttack(state, hero) {
+  return hero.attack + hero.level + weaponBonus(state, hero.id);
+}
+
+export function getTrainingQuote(state, id) {
+  const profile = byId[id];
+  if (!profile || profile.rarity === 'RAINBOW' || !state.owned.includes(id))
+    return {ok:false, message:'請選擇已招募的隊員'};
+  const member = state.party.find(h => h.id === id);
+  const hero = member || makeMember(state, id, -1);
+  const cost = hero.xpNext - hero.xp;
+  let message = '';
+  if (state.readOnly) message = '另一個分頁正在遠征';
+  else if (state.phase === 'battle') message = '交戰中，請於整備時訓練';
+  else if (state.coins < cost) message = '金幣不足，還差 ' + (cost - state.coins) + ' 枚';
+  const attack = normalAttack(state, hero);
+  return {ok:true, id, name:hero.name, active:Boolean(member), level:hero.level, xp:hero.xp,
+    xpNext:hero.xpNext, cost, attack, maxHp:hero.maxHp, nextAttack:attack+1,
+    nextMaxHp:hero.maxHp+7, canTrain:!message, message};
 }
 
 export function offlineRates(state) {
   const cleared = Math.floor(state.bestDistance / SEGMENT);
-  return {xpPerHour:20 * cleared, coinsPerHour:cleared ? 40 + 20 * cleared : 0};
+  const xpPerHour = cleared <= 45 ? 20 * cleared : 900 + Math.floor(900 * (cleared - 45) / cleared);
+  return {xpPerHour, coinsPerHour:cleared ? 40 + xpPerHour : 0};
 }
 
 export function settleOffline(state, now) {
+  normalizeTraining(state);
   const seconds = state.savedAt ? Math.max(0, Math.min(43200, (now - state.savedAt) / 1000)) : 0;
   state.savedAt = Math.max(state.savedAt, now);
   state.offline = null;
   if (!seconds || !state.bestDistance) return;
   const rates = offlineRates(state);
-  const exp = rates.xpPerHour * seconds / 3600 + state.xpRemainder;
+  const exp = rates.xpPerHour * seconds / 3600;
   const gold = rates.coinsPerHour * seconds / 3600 + state.coinRemainder;
-  const xpPerHero = Math.floor(exp);
   const coins = Math.floor(gold);
-  state.xpRemainder = exp - xpPerHero;
   state.coinRemainder = gold - coins;
-  if (!xpPerHero && !coins) return;
   state.coins += coins;
   const heroes = state.party.map(h => {
     const from = h.level;
-    giveExperience(state, h, xpPerHero);
-    return {id:h.id, name:h.name, from, to:h.level, xp:h.xp, xpNext:h.xpNext};
+    const xpGained = creditTrailExperience(state, h, exp);
+    return {id:h.id, name:h.name, from, to:h.level, xp:h.xp, xpNext:h.xpNext, xpGained};
   });
-  state.offline = {seconds, xpPerHero, coins, heroes};
+  const xpPerHero = Math.min(...heroes.map(h => h.xpGained));
+  if (coins || heroes.some(h => h.xpGained)) {
+    state.offline = {seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+  }
 }
 
 function encounter(state, forceElite = false) {
@@ -115,10 +150,14 @@ function win(state) {
   }
   const xp = 14 + state.stage * 2;
   state.coins += 7 + state.stage;
+  const levelUps = [];
   for (const hero of state.party) {
+    const from = hero.level;
     giveExperience(state, hero, xp);
+    if (hero.level > from) levelUps.push({id:hero.id, name:hero.name, from, to:hero.level});
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
+  const drop = grantWeaponDrop(state, state.enemy.elite);
   state.enemy = null;
   state.shield = 0;
   state.mark = 0;
@@ -126,7 +165,13 @@ function win(state) {
   state.stage++;
   state.victories++;
   delete state.practiceStage;
-  emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗');
+  const promoted = levelUps.map(hero => hero.name + ' Lv.' + hero.to).join('、');
+  emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗' + (promoted ? '。升級：' + promoted : ''));
+  state.lastEvent.levelUps = levelUps;
+  if (drop) {
+    state.lastEvent.weaponDrop = {id:drop.id, name:drop.name, rarity:drop.rarity};
+    state.lastEvent.text += '。取得武器：' + drop.name;
+  }
 }
 
 function cast(state, hero) {
@@ -221,7 +266,7 @@ function simulate(state, dt) {
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
       const armor = enemy.mechanic === 'armor' ? 0.5 : 1;
-      enemy.hp -= Math.round((hero.attack + hero.level) * (state.mark > 0 ? 1.25 : 1) * armor);
+      enemy.hp -= Math.round(normalAttack(state, hero) * (state.mark > 0 ? 1.25 : 1) * armor);
       hero.attackTimer = hero.id.startsWith('runner') ? 0.85 : 1.55;
       emit(state, 'attack', hero.name + ' 普攻', hero.slot);
     }
@@ -257,11 +302,28 @@ function simulate(state, dt) {
   }
 }
 
+// Preserve fractional time separately for each hero when a bench member swaps in.
+function trainOnTrail(state, seconds) {
+  if (state.bestDistance < SEGMENT) return;
+  const gain = offlineRates(state).xpPerHour * seconds / 3600;
+  for (const hero of state.party) creditTrailExperience(state,hero,gain);
+}
+
+function creditTrailExperience(state,hero,gain) {
+  state.trailXpRemainders ??= {};
+  const accumulated = (state.trailXpRemainders[hero.id] || 0) + gain;
+  const whole = Math.floor(accumulated + 1e-10);
+  state.trailXpRemainders[hero.id] = Math.max(0, accumulated - whole);
+  if (whole) giveExperience(state, hero, whole);
+  return whole;
+}
+
 export function advance(state, seconds) {
-  if (!Number.isFinite(seconds) || seconds <= 0) return;
+  if (state.readOnly || !Number.isFinite(seconds) || seconds <= 0) return;
   let remaining = Math.min(2, seconds);
   while (remaining > 0.000001) {
     const step = Math.min(remaining, 0.05);
+    trainOnTrail(state, step);
     simulate(state, step);
     remaining -= step;
   }
@@ -284,6 +346,10 @@ function recruitOnce(state, random, currency) {
   const pool = ROSTER.filter(h => h.rarity === rarity);
   const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
   state.pity = ['UR','SSR'].includes(rarity) ? 0 : state.pity + 1;
+  return grantRecruit(state, recruit, currency);
+}
+
+function grantRecruit(state, recruit, currency) {
   const duplicate = state.owned.includes(recruit.id);
   if (duplicate) state.coins += 20;
   else state.owned.push(recruit.id);
@@ -306,6 +372,16 @@ export function act(state, type, payload = {}, random = Math.random) {
       if (!hero || state.phase !== 'battle' || !cast(state, hero)) return fail('目前無法施放');
       if (state.enemy.hp <= 0) win(state);
       return success('已施放' + hero.skill);
+    case 'train': {
+      const quote = getTrainingQuote(state, payload.id);
+      if (!quote.ok || !quote.canTrain) return fail(quote.message);
+      if (payload.level !== quote.level || payload.xp !== quote.xp)
+        return fail('角色經驗已改變，請重新確認訓練');
+      const trainee = state.party.find(h => h.id === quote.id) || makeMember(state, quote.id, -1);
+      giveExperience(state, trainee, quote.cost);
+      state.coins -= quote.cost;
+      return success(trainee.name + ' 已升至 Lv.' + trainee.level);
+    }
     case 'autoFormation': {
       if (state.readOnly || state.phase === 'battle') return fail('目前不能變更編隊');
       const plan = recommendFormation(state, ROSTER);
@@ -339,6 +415,10 @@ export function act(state, type, payload = {}, random = Math.random) {
       for (const h of state.party) { h.hp = h.maxHp; h.cd = 0; }
       emit(state, 'march', '重整後再度出發');
       return success('重新出發');
+    case 'bannerDraw':
+      return drawBanner(state, payload, random, ROSTER, grantRecruit);
+    case 'equipWeapon':
+      return equipWeapon(state, payload.weaponId, payload.heroId);
     case 'topUp':
       return topUp(state, payload.id);
     case 'draw':

@@ -1,0 +1,104 @@
+.ars-panel,.ars-armory {
+  --ars-ink:#241c48;
+  --ars-blue:#2c38b5;
+  --ars-cream:#fff9ee;
+  color:var(--ars-ink);
+  min-width:0;
+  text-align:start;
+  line-height:1.45;
+}
+.ars-panel,.ars-item,.ars-instructions {
+  border:1px solid #c5b5de;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--ars-cream);
+}
+.ars-poster {
+  position:relative;
+  min-height:152px;
+  display:grid;
+  isolation:isolate;
+  align-items:end;
+  overflow:hidden;
+  background:radial-gradient(ellipse closest-side at center,#ffe2fe 25%,transparent 28%) 0 0/9px 9px,
+    linear-gradient(135deg,#ddd1ff,#bca8fa 50%,#8e79e4);
+}
+.ars-poster::before {
+  content:"";
+  position:absolute;
+  inset:0 42% 0 0;
+  background:#2f3bbb;
+  clip-path:polygon(0 0,84% 0,100% 100%,0 100%);
+}
+.ars-poster[data-poster="limited"] {background-color:#deabf9}
+.ars-hero-art,.ars-poster>.ars-weapon-image {
+  position:absolute;
+  right:0;
+  height:100%;
+  width:56%;
+}
+.ars-poster>.ars-weapon-image {object-fit:contain;background:#6735d5}
+.ars-item header>.ars-weapon-image {display:block;width:52px;height:52px;flex:none;border-radius:11px}
+.ars-hero-art {object-fit:cover;object-position:center 25%;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.ars-caption {position:relative;max-width:55%;padding:18px 8px 17px 14px;color:white;text-shadow:0 1px 2px #27216c}
+.ars-caption small,.ars-item header small {font-weight:750;letter-spacing:.06em}
+.ars-caption h3,.ars-item h3,.ars-instructions h3 {margin:3px 0;color:inherit;font-weight:900;line-height:1.14}
+.ars-caption h3 {font-size:clamp(1.45rem,7vw,2.05rem);overflow-wrap:anywhere}
+.ars-caption p,.ars-dates {margin:5px 0 0;font-size:.78rem}
+.ars-sheet,.ars-instructions,.ars-item {padding:13px}
+.ars-dates {color:#4d4065;font-variant-numeric:tabular-nums}
+.ars-ledger,.ars-actions,.ars-equip {display:flex;gap:8px}
+.ars-ledger {justify-content:space-between;flex-wrap:wrap;margin:9px 0}
+.ars-ledger span,.ars-equip small {font-size:.78rem}
+.ars-ledger b {color:var(--ars-blue);font-size:.95rem}
+.ars-actions>button,.ars-equip button {
+  box-sizing:border-box;
+  color:white;
+  background:#3343c2;
+  border:0;
+  border-radius:14px 4px 14px 4px;
+  min-height:44px;
+  padding:7px 12px;
+  line-height:1.25;
+  cursor:pointer;
+}
+.ars-actions>button {flex:1;display:grid;gap:2px;place-items:center}
+.ars-actions>button:first-child {background:#49436e}
+.ars-actions span {font-size:.72rem;font-weight:550}
+.ars-actions button:disabled,.ars-equip button:disabled {background:#e3dfe7;color:#625b69;cursor:default}
+.ars-panel :focus-visible,.ars-armory :focus-visible {outline:3px solid #ce5473;outline-offset:-3px}
+.ars-rates {margin-top:10px;border-top:1px solid #d8cde0;font-size:.8rem}
+.ars-rates summary {display:list-item;cursor:pointer;line-height:1.3;padding:13px 2px;min-height:44px;box-sizing:border-box;color:#303b9a;font-weight:bold}
+.ars-rates ul,.ars-history ul {list-style:none;margin:0;padding:0}
+.ars-rates li {display:grid;grid-template-columns:2.3em 1fr 2.8em;gap:5px;padding:5px 0;border-bottom:1px solid #e6ddea}
+.ars-rates li strong {text-align:end}
+.ars-rates p,.ars-instructions p,.ars-guarantee,.ars-lock,.ars-empty {margin:6px 0;font-size:.84rem;line-height:1.55}
+.ars-guarantee,.ars-lock,.ars-empty {padding:8px 10px;border-radius:6px;background:#eee8ff;color:var(--ars-ink)}
+.ars-history h4 {color:var(--ars-ink);margin:9px 0 4px}
+.ars-history ul {display:flex;flex-wrap:wrap;gap:4px}
+.ars-history li {padding:3px 7px;background:#ede7fa;border-radius:3px;font-size:.76rem}
+.ars-armory {display:grid;gap:9px}
+.ars-item header {display:flex;gap:12px;align-items:center}
+.ars-item header small,.ars-item header span {font-size:.78rem;color:#554273}
+.ars-item header>.ars-weapon {display:block;position:relative;width:52px;height:52px;flex:none;border-radius:11px;background:#e3d5ff}
+.ars-item h3 {font-size:1.15rem}
+.ars-equip {align-items:end;margin-top:9px;border-top:1px solid #dfd6e4;padding-top:8px}
+.ars-equip label {flex:1;min-width:0}
+.ars-equip small {display:block;color:#4a415b}
+.ars-equip select {
+  width:100%;min-height:44px;padding:0 6px;color:#2a2150;background:#fff;
+  border:1px solid #b2a1c8;border-radius:7px;font:inherit;font-size:.82rem;
+}
+.ars-weapon {--ars-metal:#fff5bb;--ars-edge:#533686;--ars-gem:#399af0;isolation:isolate}
+.ars-weapon i,.ars-weapon b {
+  position:absolute;display:block;left:45%;top:9%;width:17%;height:80%;
+  background:linear-gradient(90deg,var(--ars-edge),var(--ars-metal) 39%,#fff 49%,var(--ars-gem) 57%,var(--ars-edge));
+  transform:rotate(35deg);
+}
+.ars-weapon i {clip-path:polygon(45% 0,94% 13%,70% 54%,98% 60%,90% 65%,56% 63%,62% 100%,37% 100%,37% 63%,0 67%,4% 60%,34% 54%,24% 17%)}
+.ars-weapon b {z-index:-1;background:#ffe683;width:7%;height:16%;top:35%;left:59%;clip-path:polygon(50% 0,68% 35%,100% 50%,67% 64%,50% 100%,33% 65%,0 50%,34% 36%)}
+.ars-weapon[data-weapon-art="bell-hammer"] i {width:36%;left:32%;clip-path:polygon(2% 9%,15% 0,81% 2%,98% 10%,95% 31%,80% 38%,54% 35%,54% 100%,39% 100%,39% 33%,1% 31%)}
+.ars-weapon[data-weapon-art="copper-lance"] i {--ars-gem:#c88f59;clip-path:polygon(50% 0,100% 28%,60% 46%,57% 100%,38% 100%,38% 46%,0 30%)}
+.ars-caption p {display:flex;flex-wrap:wrap;gap:2px 6px}
+.ars-caption p span {white-space:nowrap}
+.ars-caption p span+span {border-inline-start:1px solid #aaaee4;padding-inline-start:6px}

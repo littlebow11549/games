@@ -35,7 +35,7 @@ function fillDock(dock) {
     const ctx = icon.getContext('2d');
     if (ctx) {
       ctx.scale(2, 2);
-      ctx.strokeStyle = '#efd099';
+      ctx.strokeStyle = '#e7efff';
       ctx.lineWidth = 1.65;
       ctx.lineCap = ctx.lineJoin = 'round';
       ctx.stroke(new Path2D(path));
@@ -50,7 +50,8 @@ fieldDock.hidden = false;
 fieldDock.firstElementChild.setAttribute('aria-current', 'page');
 
 function updatePanelDock() {
-  const current = panel.dataset.screen === 'history' ? 'draw' : panel.dataset.screen;
+  const screen = panel.dataset.screen;
+  const current = ['history','weapon','featured','limited'].includes(screen) ? 'draw' : ['armory','training'].includes(screen) ? 'roster' : screen;
   for (const button of panelDock.children) {
     if (button.dataset.destination === current) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');

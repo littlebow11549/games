@@ -1,22 +1,30 @@
-import {openSession} from './session.js?v=portrait-1';
-import {createEntry} from './entry.js';
-import {recommendFormation} from './formation.js';
-import {ROSTER, DRAW_RATES} from './model.js?v=portrait-1';
+import {mountTraining, renderRoster} from './party-ui.js';
+import {getBannerInfo} from './arsenal.js';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
+import {openSession} from './session.js?v=atlas-1';
+import {createEntry} from './entry.js?v=atlas-1';
+import {recommendFormation} from './formation.js?v=atlas-1';
+import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js';
-import {showSummonReveal} from './summon-reveal.js';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=atlas-1';
+import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
 import {mountArchive} from './archive-ui.js';
-import {createScene} from './scene.js';
+import {createScene} from './scene.js?v=atlas-1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-const art = id => 'assets/runtime/pic/' + id + '.webp';
+import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const entry = createEntry({dev, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
+let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
+const pools={draw:'常駐角色',featured:'精選角色',weapon:'常駐武器',limited:'限定武器'};
+function poolTabs(active){
+  return '<nav class="atlas-tabs" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>'<button data-open="'+k+'" aria-pressed="'+(active===k)+'">'+label+'</button>').join('')+'</nav>';
+}
 let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
@@ -107,6 +115,21 @@ function paint(view) {
     skill.textContent = h.cd > 0 ? h.skill + ' ' + Math.ceil(h.cd) + 's' : h.skill;
     skill.disabled = view.readOnly || !playing || view.phase!=='battle' || h.hp<=0 || h.cd>0;
   });
+  if(lastEventSeq!==null && started && !view.readOnly){
+    for (const e of view.events || []) {
+      if(e.seq<=lastEventSeq || e.type!=='victory')continue;
+      const ups=e.levelUps || [];
+      const drop=e.weaponDrop;
+      if(!ups.length&&!drop)continue;
+      const levelText=ups.length===4 && ups.every(h=>h.to===ups[0].to) ? '全隊升至 Lv.'+ups[0].to :
+        ups.length===1 ? ups[0].name+' 升至 Lv.'+ups[0].to : ups.length ? ups.length+' 位隊員升級' : '';
+      el('level-up').textContent=[levelText,drop?'取得 '+drop.name:''].filter(Boolean).join('　·　');
+      el('level-up').hidden=false;
+      clearTimeout(rewardTimer);
+      rewardTimer=setTimeout(()=>el('level-up').hidden=true,3000);
+    }
+  }
+  lastEventSeq=view.seq;
   el('dispatch').textContent = view.lastEvent?.text || '驛站整備中。';
   el('pause').disabled = !started || !playing || view.readOnly || view.phase==='defeat';
   el('pause').setAttribute('aria-pressed',String(started&&!playing));
@@ -115,9 +138,16 @@ function paint(view) {
   else if (started) el('cover').hidden = true;
   el('start').disabled = view.readOnly;
   if (dialogMode && el('panel').open) {
+    if(dialogMode==='training'){
+      if(!trainer)trainer=mountTraining(el('panel-body'),view,trainee,session);
+      else trainer.update(view);
+      return;
+    }
+    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
+    const pool = getBannerInfo(dialogMode);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -126,10 +156,6 @@ function paint(view) {
 }
 
 const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
-const recruitSkills = {
-  yaocen: '突刺對裝甲敵人多造成 50% 技能傷害。',
-  kuroha: '治療生命比例最低的存活隊員。生命剩 35% 以下時，回復量從最大生命的 35% 提高至 45%。'
-};
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
@@ -206,13 +232,15 @@ function drawDialog(v) {
   if (dialogMode === 'station') return;
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
+  if (dialogMode === 'armory') { b.innerHTML = renderArmory(v); return; }
+  if (['weapon','limited','featured'].includes(dialogMode)) { b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode);return; }
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
     b.innerHTML = '<p class="copy">保存在此裝置的最近 50 抽，由新到舊排列。</p>' +
       (history.length ? '<ol class="wish-history">' + history.map(entry => {
         const hero = ROSTER.find(h=>h.id===entry.id);
-        return '<li><b>' + hero.rarity + '　' + hero.name + '</b><small>' + (entry.currency==='ticket'?'里程券':'星石') +
+        return '<li><b>' + hero.rarity + '　' + hero.name + '</b><small>' + (entry.currency==='ticket'?'里程券':entry.currency==='featured'?'角色精選 · 星石':'星石') +
           ' · ' + (entry.duplicate?'重複，已換 20 金幣':'首次招募') + '</small></li>';
       }).join('') + '</ol>' : '<p class="copy">尚無已記錄的招募。</p>') +
       '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
@@ -229,10 +257,10 @@ function drawDialog(v) {
   if(dialogMode==='camp'){
     const o=v.offline;
     b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每小時每人累積 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
-    (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。每人 +'+o.xpPerHero+' 經驗，全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 '+h.xp+'/'+h.xpNext+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
+    (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
   }
   if(dialogMode==='roster'){
-    const active = v.party[slot];
+
     const locked = v.readOnly || v.phase === 'battle';
     let recommendation = '<button class="quiet" data-auto-preview '+(locked?'disabled':'')+'>自動編隊</button>';
     if (formationPreview?.ok) {
@@ -243,9 +271,7 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
-    b.innerHTML=recommendation+'<p class="copy">選擇席位，再換入同排隊員。交戰時編隊鎖定。</p><div class="drawer-controls">'+v.party.map((h,i)=>'<button data-slot-select="'+i+'" class="'+(i===slot?'selected':'')+'">'+(i<2?'前':'後')+(i%2+1)+' '+h.name+'</button>').join('')+'</div>'+
-    ROSTER.filter(h=>h.row===active.row && v.owned.includes(h.id)).map(h=>{const on=v.party.some(m=>m.id===h.id);
-    return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'（'+h.cd+' 秒）</small>' + (recruitSkills[h.id] ? '<small>'+recruitSkills[h.id]+'</small>' : '') + (h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">原設定 ↗</button>' : '') + '</div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
+    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId);return;
   }
   const queen = ROSTER.find(h=>h.rarity==='RAINBOW');
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
@@ -253,7 +279,7 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = (result ? renderDrawResults(result) : '<div class="summon-banner"><img src="'+art('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div></div>') +
+  b.innerHTML = poolTabs('draw')+(result ? renderDrawResults(result) : '<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div></div>') +
     '<section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>招募機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details>' +
@@ -261,7 +287,10 @@ function drawDialog(v) {
 }
 
 function openPanel(type,source=null){
-  const titles={station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
+  if(type==='return-pool')type=chosenPool;
+  if(Object.hasOwn(pools,type))chosenPool=type;
+  trainer=null;
+  const titles={training:'隊員養成',armory:'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
@@ -281,10 +310,11 @@ function act(type,payload={}){
   const drawn = (type === 'draw' || type === 'stoneDraw') && r.ok;
   if (drawn) result = r;
   if (type==='topUp') { selectedPack=null; receipt=r.message; }
+  if(type==='bannerDraw'||type==='equipWeapon')dialogSignature='';
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
   notice(r.message);paint(session.snapshot());
-  if (drawn) showSummonReveal(r, el('panel'));
+  if (drawn || (type==='bannerDraw' && r.ok && r.kind==='featured')) showSummonReveal(r, el('panel'));
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
@@ -293,7 +323,15 @@ document.addEventListener('click',event=>{
     else readingChapter = btn.dataset.storyChapter;
     paint(session.snapshot());
     el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
-  } else if(btn.dataset.open)openPanel(btn.dataset.open);
+  } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
+  else if(btn.dataset.inspect){
+    inspectId=btn.dataset.inspect;
+    paint(session.snapshot());
+    el('panel-body').scrollTop=0;
+    el('panel-body').querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
+  }
+  else if(btn.dataset.bannerKind)act('bannerDraw',{kind:btn.dataset.bannerKind,count:Number(btn.dataset.bannerCount),bannerId:btn.dataset.bannerId});
+  else if(btn.dataset.equipWeapon)act('equipWeapon',{weaponId:btn.dataset.equipWeapon,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});
   else if(btn.dataset.source)openPanel('archive',Number(btn.dataset.source));
   else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
   else if (btn.dataset.pack) { selectedPack=btn.dataset.pack; receipt=''; paint(session.snapshot()); }
@@ -301,7 +339,7 @@ document.addEventListener('click',event=>{
   else if (btn.dataset.confirmPack && selectedPack===btn.dataset.confirmPack) act('topUp',{id:selectedPack});
   else if (btn.dataset.stoneDraw) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
   else if(btn.id==='dismiss')el('panel').close();
-  else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);paint(session.snapshot());}
+  else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
   else if(btn.hasAttribute('data-auto-preview')){
     const view=session.snapshot();
     if(view.readOnly || view.phase==='battle')return;
@@ -326,7 +364,7 @@ document.addEventListener('click',event=>{
     drawDialog(session.snapshot());
     el('panel-body').querySelector('[data-auto-preview]')?.focus();
   }
-  else if(btn.dataset.swap){formationPreview=null;act('swap',{slot,id:btn.dataset.swap});}
+  else if(btn.dataset.swap){formationPreview=null;inspectId=btn.dataset.swap;act('swap',{slot,id:btn.dataset.swap});}
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
   else if(btn.id==='start'){
     if(!dev && !search.has('preview')){
@@ -340,12 +378,13 @@ document.addEventListener('click',event=>{
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
 el('panel-body').addEventListener('change', event => {
+  if(event.target.matches('[data-party-sort]')){sort=event.target.value;paint(session.snapshot());return;}
   if (!event.target.matches('[data-story-select]')) return;
   readingChapter = event.target.value;
   paint(session.snapshot());
   el('panel-body').querySelector('[data-story-select]').focus({preventScroll:true});
 });
-el('panel').addEventListener('close',()=>{dialogMode='';formationPreview=null;});
+el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function boot(){
@@ -357,7 +396,7 @@ async function boot(){
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
-    if(playing && !reviewingFormation && !entry.open && !document.hidden)session.tick(dt);
+    if(playing && !reviewingFormation && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
@@ -366,6 +405,8 @@ async function boot(){
   }
   paint(session.snapshot());
   entry.update(session.snapshot());
+  const firstScreen=search.get('screen');
+  if (['roster','shop','draw'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);
 }
 boot().catch(error=>{

@@ -19,13 +19,26 @@
         {
           "id": "shop-test",
           "cmd": "node 04_idle_party/tools/shop-test.mjs"
+        },
+        {
+          "id": "trail-training-test",
+          "cmd": "node 04_idle_party/tools/trail-training-test.mjs"
+        },
+        {
+          "id": "training-test",
+          "cmd": "node 04_idle_party/tools/training-test.mjs"
         }
       ]
     },
     "04": {
       "name": "美術需求與收檔",
       "owner": "game-art-intake",
-      "checks": []
+      "checks": [
+        {
+          "id": "atlas-art-test",
+          "cmd": "python3 04_idle_party/tools/atlas-art-test.py"
+        }
+      ]
     },
     "05": {
       "name": "副本與路段",
@@ -44,6 +57,10 @@
         {
           "id": "recruits-test",
           "cmd": "node 04_idle_party/tools/recruits-test.mjs"
+        },
+        {
+          "id": "arsenal-test",
+          "cmd": "node 04_idle_party/tools/arsenal-test.mjs"
         }
       ]
     },
@@ -83,6 +100,10 @@
         {
           "id": "portrait-test",
           "cmd": "python3 04_idle_party/tools/portrait-test.py"
+        },
+        {
+          "id": "squad-gui-test",
+          "cmd": "python3 04_idle_party/tools/squad-gui-test.py"
         }
       ]
     },

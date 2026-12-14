@@ -1,0 +1,171 @@
+/* Star Journey card atlas — shared screen surfaces, illustrated paper and ink. */
+:root {
+  --iris:#7041bd; --violet:#452777; --inkblue:#201f43; --blue:#315bdf; --mint:#59e6db;
+  --paper:#fbf9f3; --dim:#555778; --gold:#ffe393; --line:#c6cbe8;
+  background:radial-gradient(ellipse at 50% 35%,#393160,#18182c 70%);
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+body,#panel[open]{background:#f6f5f2;color:var(--inkblue)}
+body{box-shadow:0 18px 70px #11102c90}
+:where(button,select):focus-visible{outline:3px solid #2871ff;outline-offset:2px}
+#panel .dialog-head,.top{
+  color:white;background:#30214f;border:0;min-height:44px;
+  background-image:linear-gradient(118deg,#59419b 0 27%,#392666 27.2% 54%,#312452 54.3%);
+}
+#panel .dialog-head h2,.trail-header h1,.atlas h3,.shop-confirm h3,.journal h3,.section-title h2{
+  font-family:inherit;font-weight:900;letter-spacing:.025em
+}
+#panel .dialog-head h2{font-size:18px;color:white;font-style:italic}
+#panel .dialog-head button{border:0;color:white;background:#252044;font-size:24px}
+#panel-body{background:#f7f7f5;color:var(--inkblue);color-scheme:light}
+#panel-body :where(button,select),#station-menu button,.entry-card button{
+  color:#292a51;background:#fff;border-color:#bfc6e4;font-weight:750
+}
+#panel-body button:hover:not(:disabled){border-color:#516ee5}
+#panel-body button:disabled{opacity:.58}
+#panel-body .source-link,#panel-body .quiet,.hub-return{color:#3b49a5}
+#panel-body :where(.gold,.selected),.entry-primary,.train-buy,#panel-body .drawer-controls button:not(:disabled):first-child {
+  background:linear-gradient(115deg,#5453ed,#176eef);color:white;border-color:#3765e0
+}
+body .station-trigger{color:white}
+.wallet span,.wallet button{color:#fff;background:#151532;border-radius:9px 2px 9px 2px;padding:4px 7px;border:0}
+.wallet strong{color:white}
+.wallet button{margin-block:2px;min-height:40px}
+#game-dock,.panel-dock{background:#305bdf;border-top:3px solid #7f9dfc;padding-inline:5px}
+#game-dock button,.panel-dock button{color:#e5ecff;font-weight:800;border-radius:11px 11px 0 0}
+#game-dock [aria-current],.panel-dock [aria-current]{background:#20213e;border-color:#20213e;color:#fff}
+#game-dock canvas,.panel-dock canvas{opacity:1}
+#entry-screen .entry-stage{
+  background-color:#52318f;
+  background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+  background-position:center,63% 45%;background-size:cover;isolation:isolate;
+}
+#entry-screen[data-mode=title] .entry-stage{background-position:center,65% 40%}
+#entry-screen[data-mode=title] .entry-mark{width:min(79%,335px);margin-top:auto;align-self:flex-start;margin-bottom:6px}
+#entry-screen[data-mode=title] #entry-content{justify-content:flex-end}
+.entry-primary{border:2px solid #b6c9ff;border-radius:13px 4px 13px 4px;box-shadow:0 4px #242357}
+.entry-top a,.entry-top span{background:#252047dc;color:white;border:0}
+.entry-dismiss{color:white}
+.entry-card{background:#fcfaf5f4;color:#292747;border:2px solid #a6a3d9}
+.entry-card p,.entry-card small,.entry-card figcaption span,.entry-card li,.entry-card dd{color:#464568}
+.entry-card .entry-primary{color:white;background:var(--blue)}
+.entry-troop figure,.entry-rewards div{background:#edeafa;border-color:#c8c3e4}
+.trail-header{background:linear-gradient(102deg,#66379b,#7547bb 63%,#4a3282);color:white;border-bottom:3px solid #2d2856}
+#map-count{color:#e2d9ff}.trail-header .quiet,.dark-control,.map-top span{background:#252143e6;color:white;border-color:#a7a2df}
+.map-base{color:white}.map-base small{color:#f1ebff}.map-top #phase{color:#8cf6ec}
+.mile{background:#302947;color:white;border:0}.mile b{color:#d9e2ff}
+.party{background:#f4f2f8;border:0}.party #party-hint{color:#343452}
+.unit{color:#292848;background:#fff;border:2px solid #c2bfd9;border-radius:12px 5px 10px 5px}
+.unit .position{color:#55566d}.unit .hold{color:white}.unit .skill:disabled{color:#495374;background:#e0e7f3}
+.unit .skill:not(:disabled){color:#fff;background:#5154ca}.unit progress{accent-color:#289d94}
+#level-up{position:absolute;z-index:2;inset:21% auto auto 50%;transform:translateX(-50%) skew(-5deg);width:max-content;max-width:95%;padding:7px 12px;background:#382553;color:white;border:2px solid #f5d893;border-radius:11px 3px;font-weight:850;pointer-events:none}
+#panel[data-screen=roster] #panel-body,#panel[data-screen=training] #panel-body{padding:0}
+.atlas{border:0;border-radius:0;overflow:visible;background:#f8f8f5;color:#282746;min-height:100%;padding-bottom:9px}
+.atlas-lead{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(#ae88e5 1px,transparent 1.8px) 0 0/9px 9px,linear-gradient(120deg,#8051bf 5%,#b283e1 65%,#7959bb);height:clamp(185px,29dvh,266px);width:100%;border-bottom-right-radius:42% 16%}
+.atlas-lead:before{content:"";position:absolute;inset:5% 60% 32% -13%;border:2px solid #d5a6f344;transform:rotate(-28deg);border-radius:50%}
+.atlas-hero-art{position:absolute;inset:0 0 0 22%}
+.atlas-hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.atlas-lead[data-hero=kuroha] .atlas-hero-art{inset:0}
+.atlas-lead[data-hero=kuroha] .atlas-hero-art img{mask-image:none;object-position:55% 43%}
+.atlas-lead:after{content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:32%;background:linear-gradient(transparent,#40215e50)}
+.atlas-caption{position:absolute;z-index:1;top:24%;left:4%;color:white;max-width:52%;text-shadow:0 2px 2px #301447}
+.atlas-caption small{font:850 12px/1.5 system-ui;letter-spacing:.09em;color:#fff}
+.atlas-caption h3{font-size:clamp(24px,6.6vw,33px);line-height:1.1;margin:7px 0;font-style:italic;text-wrap:balance}
+.atlas-caption b,.atlas-caption>span{display:table;background:#29204ce8;color:#fff;padding:3px 9px;margin-top:5px;border-radius:6px 1px;font-size:12px}
+.atlas-caption>span{background:#385ac4}
+.atlas-funds{position:absolute;z-index:2;top:8px;right:9px;display:flex;gap:5px}
+.atlas-funds span{display:block;background:#18132f;color:#fff;padding:3px 14px;transform:skew(-7deg);border-radius:7px 2px;font:850 13px system-ui}
+.atlas-funds span:first-letter{color:#dc96ff}.atlas-funds span+span:first-letter{color:#ffdb61}
+.atlas-seats{position:relative;z-index:2;display:flex;gap:4px;justify-content:center;margin:-31px 0 0;padding:0 14px 10px}
+#panel-body .atlas-seats button{position:relative;overflow:hidden;transform:skew(-7deg);width:17%;height:clamp(51px,7.6dvh,69px);padding:0;border:3px solid #deddf6;border-radius:13px 4px;box-shadow:0 3px 4px #30254d40;background:#aca6e5}
+.atlas-seats img{width:100%;height:100%;object-fit:cover;object-position:center 27%;filter:saturate(.65);opacity:.72}
+#panel-body .atlas-seats [aria-pressed=true]{border-color:#9ee9ff;box-shadow:0 0 0 2px #607bfa,0 3px 6px #36499472}
+.atlas-seats [aria-pressed=true] img{filter:none;opacity:1}
+.atlas-seats span{position:absolute;inset:auto 0 0;color:white;background:#272041cb;font:850 10px system-ui}
+.atlas-sheet{padding:6px 12px 15px}
+.atlas-title{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:3px 0 11px;background:linear-gradient(105deg,#e2e7fa,#e9ecfb);padding:2px 5px 2px 9px;border-radius:8px 2px}
+.atlas-title h3{margin:0;font-size:15px}.atlas-sort select,.train-select select{max-width:100%;height:44px;border:1px solid #c5cae2;border-radius:11px 3px;padding:2px 8px}
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 6px}
+#panel-body .atlas-card{--edge:#a3dcd6;display:block;min-width:0;position:relative;padding:3px 3px 5px;border:2px solid var(--edge);border-radius:18px 7px 14px 6px;overflow:hidden;background:linear-gradient(132deg,#fff,#f4f3ff);box-shadow:0 3px 0 #a6a4b957;color:#232747;text-align:left}
+#panel-body [data-rank=R]{--edge:#9abdf5}#panel-body [data-rank=SR]{--edge:#caabe9}#panel-body [data-rank=SSR]{--edge:#f1cb87}#panel-body [data-rank=UR]{--edge:#efabda}#panel-body [data-rank=RAINBOW]{--edge:#bbbcf5}
+#panel-body .atlas-card[aria-pressed=true]{border-color:#536fea;box-shadow:0 0 0 1px #647de8,0 3px 0 #93b6ee}
+.atlas-face{position:relative;aspect-ratio:1/1.16;overflow:hidden;border-radius:13px 4px 8px 3px}
+.atlas-face img{height:100%;width:100%;object-fit:cover;object-position:50% 31%}
+.atlas-card[data-owned=false] .atlas-face img{opacity:.68;filter:saturate(.72)}
+.atlas-rarity,.atlas-role{position:absolute;top:0;font:900 italic 12px/1.3 system-ui}
+.atlas-rarity{left:0;background:#fff7dc;color:#353258;border-radius:0 0 11px 0;padding:1px 5px}
+.atlas-role{right:2px;bottom:3px;top:auto;border:1px solid #fff8;line-height:1.4;background:#363157;color:white;border-radius:50%;font-size:10px;padding-inline:3px}
+.atlas-card strong,.atlas-card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:3px 2px 0}
+.atlas-card strong{font-size:11px}.atlas-card small{color:#51566e;font-size:10px;margin-top:0}
+.atlas-commands,.atlas-swap-list,.atlas-tabs{display:flex;gap:6px;margin:12px 0}
+.atlas-commands button,.atlas-tabs button{flex:1;min-width:0;min-height:44px;padding:4px;font-size:12px}
+.atlas-skill,.train-info{padding:12px;background:#ebeaf6;border-radius:12px 4px;margin:10px 0;font-size:13px}
+.atlas-skill>div,.train-progress,.train-wallet,.train-select{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.atlas-skill p{margin-top:5px;line-height:1.6}
+.atlas-swap{min-height:44px}
+#panel-body .atlas-tabs{margin:0 0 10px}
+#panel-body .atlas-tabs button[aria-pressed=true]{color:white;background:#415bd8;border-color:#243caa}
+.train-select{font-weight:800;margin:7px 0 13px}.train-select select{min-width:0;width:67%}
+.training-detail progress{width:100%;height:9px;accent-color:#5f73e6}
+.train-progress,.train-wallet,.train-reason{font-size:12px;color:#515674}
+.train-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.train-stats div{display:grid;gap:5px;padding:10px;border-left:4px solid #83b1e9;background:#efeff9;border-radius:4px}
+.train-stats b{font-size:19px}.train-wallet{margin:10px 0}
+#panel-body .train-buy,.train-confirm button:first-of-type{background:#3c60df;color:white;width:100%;min-height:45px;border-radius:11px 4px}
+.train-confirm button{margin:5px 3px 2px 0;min-height:44px}.train-receipt{font-weight:800;color:#285e6a}
+/* Reuse the card-stock, indigo buttons, and pale-violet shadows beyond the party book. */
+#panel[data-screen=shop] #panel-body{padding:0 12px 14px}
+.stone-wallet{height:clamp(125px,20dvh,173px);position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;margin:0 -12px 10px;padding:16px 18px;color:#fff;border:0;background:#6d43aa url('../assets/runtime/pic/atlas/kuroha-key.webp') center 39%/cover;border-radius:0 0 32% 0}
+.stone-wallet span,.stone-wallet strong{border-radius:8px 2px;padding:3px 8px;background:#282042e6;color:white;font-family:inherit}
+#panel-body .rates,.shop-confirm p,.copy,.rates{color:#44465e}
+.shop-packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 1px}
+#panel-body .stone-pack{position:relative;min-width:0;grid-template-columns:1fr;grid-template-rows:64px auto auto;align-items:center;justify-items:center;gap:4px;text-align:center;padding:15px 3px 5px;border:2px solid #384474;border-radius:17px 8px 14px 7px;background:linear-gradient(150deg,#fff 18%,#d4edff 68%,#ece8fc);box-shadow:0 4px #9298bb50}
+.stone-pack:before{content:"";position:absolute;top:-10px;left:calc(50% - 4px);width:8px;height:18px;background:linear-gradient(90deg,#726aa2,#f1f1ff,#848ab6);border:1px solid #887fa3;border-radius:4px}
+.stone-pack:nth-child(2){filter:hue-rotate(10deg)}
+.stone-pack .shop-crystals{transform:scale(1.4);filter:drop-shadow(0 4px #7686b126)}
+.stone-pack .pack-contents,.stone-pack .pack-price{width:100%;justify-items:center}
+.stone-pack .pack-contents{background:#393b6e;color:#fff;border-radius:7px 2px;padding:6px 0}
+.stone-pack .pack-contents small,.stone-pack .pack-contents strong,.stone-pack .pack-contents strong span{color:#fff}
+.stone-pack .pack-contents strong{font:850 clamp(14px,4.4vw,21px) system-ui}
+.stone-pack .pack-contents strong span{font:700 10px system-ui}
+.stone-pack .pack-price small,.pack-price b{color:#333755}
+.shop-confirm,.shop-receipt,.formation-preview,.story-strip,.log,.journal,.pity,.choice{background:#eeedf7;color:#2e3052;border:1px solid #c8c8e4;border-radius:13px 4px}
+#panel-body .copy p,#panel-body .journal p,#panel-body .map-state,#panel-body .story-goal,.story-strip p,.log p,#panel-body .pool-odds{color:#4c4d69}
+#panel-body .journal small,.story-strip small,.archive-grid small,.pity span,.story-heading small,.archive-library{color:#4b4e76}
+#panel-body .summon-banner{min-height:166px;border:0;border-radius:16px 4px;background:#6536a1;color:white}
+.summon-banner img{width:100%;object-position:center 39%;mask-image:none}
+.summon-banner>div{padding:7px;background:#392168bd;border-radius:10px 4px}
+.summon-banner h3{font:900 italic 27px/1.15 system-ui}.summon-banner small{color:#fff0b0}
+#panel-body .choice strong,#panel-body .choice small,.archive-library .archive-details p,#station-menu .section-title,.entry-card .entry-return-party span{color:#444663}
+#panel-body .archive-toolbar input,.archive-grid button{background:#fff;color:#343455}
+.story-volumes [aria-pressed=true],#panel-body .story-volumes [aria-pressed=true]{background:#424fb2;color:white}
+#panel-body .story-volumes [aria-pressed=true] small{color:#e8ecff}
+.journal blockquote,.story-entry blockquote{color:#504879;background:#e4e5f5}
+#station-menu{color:#302b4f;background:#f5f5f2}
+#station-menu .station{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#station-menu .hub-return{color:#40499f}
+#toast{background:#271d47;color:#fff}.pity progress,.training-detail progress{accent-color:var(--blue)}
+#panel-body .formation-preview h3,#panel-body .formation-preview p,#panel-body .formation-preview li,#panel-body .formation-preview strong,#panel-body .formation-preview span,#panel-body .formation-preview small{color:#323351}
+#panel-body .formation-preview li{background:#fff}
+#panel-body .wish-history li{color:#393858}
+.entry-troop strong,.entry-troop span,.entry-rewards dt{color:#404265}
+#panel-body .atlas-card[data-owned=false][aria-pressed=true] img{opacity:1;filter:none}
+#entry-screen[data-mode=title] .entry-stage{
+ background-image:linear-gradient(0deg,#271844 1%,#362466b8 22%,transparent 48%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+ background-position:center,66% 37%;background-size:cover;
+}
+#panel[data-screen=roster][open],#panel[data-screen=training][open]{grid-template-rows:minmax(0,1fr) auto}
+#panel:is([data-screen=roster],[data-screen=training]) .dialog-head{
+ position:absolute;z-index:5;inset:var(--safe-top) auto auto 4px;display:flex;flex-direction:row-reverse;
+ min-height:40px;background:transparent;gap:0;padding:2px;color:#fff;
+}
+#panel:is([data-screen=roster],[data-screen=training]) .dialog-head h2{font-size:13px;padding:2px 8px 2px 0;background:#39276b;font-style:normal;color:#fff;border-radius:0 3px 8px 0}
+#panel:is([data-screen=roster],[data-screen=training]) .dialog-head button{color:white;background:transparent;position:relative;font-size:0;min-width:35px}
+#panel:is([data-screen=roster],[data-screen=training]) .dialog-head button:before{content:"‹";display:block;color:white;background:#39276b;border-radius:9px 0 0 3px;font:900 24px/22px system-ui}
+#panel-body .atlas-lead{height:clamp(212px,32dvh,288px)}
+#panel-body .stone-pack{grid-template-rows:auto auto auto;padding:10px 3px 8px}
+.stone-pack .pack-art{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:12px 5px 8px 3px}
+.stone-pack:nth-child(2){filter:none}
+#panel-body .pity{padding:9px 10px}#panel-body .pity progress{display:block;margin-top:6px}
+#panel-body .archive-details,#panel-body .archive-library{color:#302c51}
+.atlas-card strong{white-space:normal;overflow:visible;min-height:2.45em;line-height:1.23;overflow-wrap:anywhere}

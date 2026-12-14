@@ -2,7 +2,8 @@ import {getDungeon} from './dungeons.js';
 
 const byId = id => document.getElementById(id);
 const number = value => Math.floor(value).toLocaleString('zh-TW');
-const portrait = hero => 'assets/runtime/pic/' + encodeURIComponent(hero.id) + '.webp';
+import {cardPortrait} from './card-art.js';
+const portrait = hero => cardPortrait(hero.id);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -94,7 +95,7 @@ export function createEntry({dev, start}) {
       Math.floor(minutes/60)+' 小時 '+minutes%60+' 分鐘';
     section.append(element('p','在已通過的路段訓練了'+ duration +'。以下收益已入帳。'));
     const rewards = element('dl', undefined, 'entry-rewards');
-    for (const [label,value] of [['全隊金幣',data.coins],['每位隊員經驗',data.xpPerHero]]) {
+    for (const [label,value] of [['全隊金幣',data.coins],[data.uniformXp===false?'全隊經驗':'每位隊員經驗',data.uniformXp===false?data.heroes.reduce((sum,h)=>sum+h.xpGained,0):data.xpPerHero]]) {
       const item = element('div');
       item.append(element('dt',label),element('dd','+'+number(value)));
       rewards.append(item);
@@ -102,7 +103,7 @@ export function createEntry({dev, start}) {
     const party = element('ul', undefined, 'entry-return-party');
     for (const member of data.heroes) {
       const line = element('li');
-      line.append(element('span',member.name),element('span',member.from===member.to ?
+      line.append(element('span',member.name+'　+'+(member.xpGained??data.xpPerHero)+' 經驗'),element('span',member.from===member.to ?
         'Lv.'+member.to : 'Lv.'+member.from+' → '+member.to));
       party.append(line);
     }
@@ -124,12 +125,21 @@ export function createEntry({dev, start}) {
 
   return {
     get open() { return dialog.open; },
+    previewPanel() {
+      if (mode !== 'title') return false;
+      entered=true;
+      mode='game';
+      dialog.close();
+      document.body.classList.remove('entry-active');
+      document.body.classList.add('entry-admitted');
+      return true;
+    },
     update(state) {
       const previous = view;
       view = state;
       if (!state.readOnly && state.offline && state.offline !== receipt && !document.hidden) {
         receipt = state.offline;
-        if (receipt.coins > 0 || receipt.xpPerHero > 0) showReturn(receipt);
+        if (receipt.coins > 0 || receipt.xpPerHero > 0 || receipt.heroes.some(h=>h.xpGained>0)) showReturn(receipt);
       }
       if (previous && previous.readOnly === state.readOnly && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;

@@ -4,10 +4,6 @@ const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 
-function crystals(count) {
-  return '<span class="shop-crystals" aria-hidden="true">' + '<i></i>'.repeat(count) + '</span>';
-}
-
 export function renderShop(view, selectedId, receipt = '') {
   const balance = view.stones ?? 0;
   const wallet = '<div class="stone-wallet"><span>持有星石</span><strong>' + number(balance) + '</strong></div>';
@@ -21,13 +17,13 @@ export function renderShop(view, selectedId, receipt = '') {
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
       (view.readOnly ? ' disabled' : '') + '>確認模擬儲值</button></div>';
   }
-  return wallet + status + '<p class="rates">模擬商店供試玩體驗，所有方案實際扣款皆為 NT$0。星石可用於常駐池招募。</p>' +
-    '<div class="shop-packs">' + STONE_PACKS.map((pack,index) => '<button class="stone-pack" data-pack="' +
-      pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + crystals(index + 1) +
+  return wallet + status + '<p class="rates">模擬商店供試玩體驗，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
+    '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
+      pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +
       number(pack.stones) + ' <span>星石</span></strong></span>' +
       '<span class="pack-price"><small>模擬售價</small><b>NT$' + pack.twd + '</b></span></button>').join('') +
-    '</div><button class="gold wide" data-open="draw">前往星圖招募</button>';
+    '</div><button class="gold wide" data-open="return-pool">前往星圖招募</button>';
 }
 
 export function renderStoneDraw(view) {
@@ -51,7 +47,7 @@ export function renderDrawResults(result) {
       const sourceLink = hero.sourceId ? '<button class="summon-source" data-source="' +
         escape(hero.sourceId) + '" aria-label="查看' + escape(hero.name) + '原設定">原設</button>' : '';
       return '<li class="summon-card" data-rarity="' + escape(hero.rarity) +
-        '" style="--sequence:' + index + '"><img class="summon-art" src="assets/runtime/pic/' +
+        '" style="--sequence:' + index + '"><img class="summon-art" src="assets/runtime/pic/atlas/' +
         encodeURIComponent(hero.id) + '.webp" alt=""><span class="summon-rarity">' +
         escape(hero.rarity) + '</span><div class="summon-caption"><strong>' + escape(hero.name) +
         '</strong><small>' + (duplicate ? '重複 · +20 金幣' : '新加入') +

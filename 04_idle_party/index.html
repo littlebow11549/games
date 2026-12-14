@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
-<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=portrait-1"><link rel="stylesheet" href="css/shop.css?v=portrait-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=portrait-1"><link rel="stylesheet" href="css/mobile-shell.css?v=portrait-1">
+<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=atlas-1"><link rel="stylesheet" href="css/shop.css?v=atlas-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=atlas-1"><link rel="stylesheet" href="css/mobile-shell.css?v=atlas-1">
+<link rel="stylesheet" href="css/arsenal.css"><link rel="stylesheet" href="css/atlas.css?v=atlas-1">
 </head>
 <body class="entry-active">
 <dialog id="entry-screen" open aria-label="星之旅途進場">
@@ -28,6 +29,7 @@
 <canvas id="trail" aria-label="四人小隊沿著斜俯視山路行軍，遇敵時停下作戰"></canvas>
 <div class="map-top"><span id="phase">整備中</span><span id="range">第 1 路段</span></div>
 <div id="enemy" hidden><div><b id="enemy-name"></b><span id="enemy-tell"></span></div><progress id="enemy-hp" max="1" value="1"></progress></div>
+<div id="level-up" role="status" hidden></div>
 <div class="map-base"><div><small>行進里程</small><strong><span id="distance">0</span> <em>m</em></strong></div><button id="pause" class="dark-control" aria-pressed="false">Ⅱ 暫停</button></div>
 <div class="cover" id="cover"><div><img class="journey-crest" src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途"><h2 id="cover-title">霧嶺出發點</h2><p id="cover-text">驛站少了一顆引路星，三輛補給車也沒有回來。跟著岑向野的風燈，去霧裡找人。</p><button class="gold" id="start">開始遠征　→</button></div></div>
 </div>
@@ -43,11 +45,11 @@
 <section id="station-menu" hidden>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
-  <nav class="station" aria-label="驛站服務"><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
+  <nav class="station" aria-label="驛站服務"><button data-open="training">隊員養成</button><button data-open="armory">武器庫</button><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
   <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
   <a class="hub-return" href="../#games">返回遊戲中心 ↗</a>
 </section>
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js?v=portrait-1"></script><script type="module" src="js/mobile-shell.js"></script>
+<script type="module" src="js/app.js?v=atlas-1"></script><script type="module" src="js/mobile-shell.js?v=atlas-1"></script>
 </body></html>

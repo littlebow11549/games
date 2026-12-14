@@ -1,0 +1,200 @@
+"""Exercise the normal roster, shop and summon flows at two mobile sizes."""
+import functools
+import os
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from threading import Thread
+from urllib.parse import urlparse
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def saved(page):
+    return page.evaluate('JSON.parse(localStorage.getItem("idle_party.save.v1"))')
+
+
+def check_layout(page):
+    assert page.evaluate("""() => {
+        const root = document.documentElement;
+        const panel = document.querySelector('#panel-body');
+        return root.scrollWidth <= innerWidth + 1 && panel.scrollWidth <= panel.clientWidth + 1;
+    }"""), "Horizontal overflow in the page or open panel"
+
+
+def check_roster(page):
+    cards = page.locator(".atlas-card")
+    expect(cards).to_have_count(11)
+    expect(page.locator(".atlas-lead .atlas-hero-art img")).to_have_attribute(
+        "src", "assets/runtime/pic/atlas/kuroha-key.webp")
+    seats = page.locator(".atlas-seats button")
+    expect(seats).to_have_count(4)
+    top = page.locator(".atlas-lead").bounding_box()
+    upper_edge = top["y"] + top["height"]
+    for index, member in enumerate(saved(page)["party"]):
+        seat = seats.nth(index)
+        rect = seat.bounding_box()
+        assert rect["y"] < upper_edge < rect["y"] + rect["height"]
+        assert min(rect["width"], rect["height"]) >= 44
+        seat.tap()
+        expect(seat).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".atlas-lead")).to_have_attribute("data-hero", member["id"])
+    images = cards.locator("img").evaluate_all("""async images => {
+        await Promise.all(images.map(image => image.decode()));
+        return images.map(image => [image.getAttribute('src'), image.naturalWidth]);
+    }""")
+    assert cards.locator("strong").evaluate_all("""names => names.every(name => {
+        const text = document.createRange();
+        text.selectNodeContents(name);
+        const content = text.getBoundingClientRect();
+        const bounds = name.getBoundingClientRect();
+        return content.left >= bounds.left - 1 && content.right <= bounds.right + 1
+            && content.bottom <= name.nextElementSibling.getBoundingClientRect().top + 1;
+    })"""), "Card name is truncated"
+    assert len({src for src, width in images if width > 0}) == 11
+    assert all(src.startswith("assets/runtime/pic/atlas/") for src, _ in images)
+    before = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
+    for hero_id in before:
+        card = page.locator(f'[data-inspect="{hero_id}"]')
+        full_name = card.locator("strong").inner_text()
+        card.tap()
+        expect(page.locator(".atlas-caption h3")).to_have_text(full_name)
+        expect(page.locator(".atlas-lead")).to_have_attribute("data-hero", hero_id)
+    page.get_by_role("combobox", name="隊員排序").select_option("level")
+    expect(page.locator(".atlas-card").first).to_have_attribute("data-inspect", "pot")
+    after = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
+    assert before != after and set(before) == set(after)
+    page.locator('[data-inspect="runner-sr"]').click()
+    expect(page.locator(".atlas-caption")).to_contain_text("尚未招募")
+    page.locator('[data-slot-select="0"]').click()
+    page.locator('[data-swap="runner"]').click()
+    assert saved(page)["party"][0]["id"] == "runner"
+    page.locator('[data-inspect="pot"]').click()
+    page.locator('#panel-body [data-open="training"]').click()
+    expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
+    expect(page.locator("[data-train-request]")).to_be_disabled()
+    check_layout(page)
+
+
+def shop_and_summon(page):
+    dock = page.locator(".panel-dock")
+    dock.locator('[data-destination="shop"]').click()
+    chest = page.locator('[data-pack="chest"]')
+    chest.click()
+    page.locator("[data-cancel-pack]").click()
+    assert saved(page)["stones"] == 0
+    for _ in range(2):
+        chest.click()
+        page.locator('[data-confirm-pack="chest"]').click()
+    assert saved(page)["stones"] == 3200
+    check_layout(page)
+    dock.locator('[data-destination="draw"]').click()
+    page.locator('.atlas-tabs [data-open="featured"]').click()
+    page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()
+    reveal = page.get_by_role("dialog", name="星圖相會")
+    expect(reveal).to_be_visible()
+    reveal.locator(".wish-skip").click()
+    expect(page.locator(".ars-history li")).to_have_count(10)
+    draws = saved(page)
+    assert draws["stones"] == 1600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
+    for kind in ["weapon", "limited"]:
+        page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
+        page.locator(f'[data-banner-kind="{kind}"][data-banner-count="1"]').click()
+        expect(page.locator(".ars-history li")).to_have_count(1)
+        check_layout(page)
+    assert saved(page)["stones"] == 1280
+    assert sum(saved(page)["weaponCounts"].values()) == 2
+    dock.locator('[data-destination="roster"]').click()
+    page.locator('#panel-body [data-open="armory"]').click()
+    row = page.locator("[data-armory-row]").first
+    row.locator("[data-equip-hero]").select_option("runner")
+    copy = row.locator("[data-equip-weapon]").get_attribute("data-equip-weapon")
+    row.locator("[data-equip-weapon]").click()
+    assert saved(page)["equippedWeapons"]["runner"] == copy
+    check_layout(page)
+    return copy
+
+
+def train_bench(page):
+    page.locator('.panel-dock [data-destination="roster"]').click()
+    page.locator('[data-inspect="pot"]').click()
+    page.locator('#panel-body [data-open="training"]').click()
+    expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
+    balance = saved(page)["coins"]
+    # Ten recruits necessarily contain duplicates with the starter roster.
+    page.locator("[data-train-request]").click()
+    page.locator("[data-train-cancel]").click()
+    assert saved(page)["coins"] == balance
+    page.locator("[data-train-request]").click()
+    page.locator("[data-train-approve]").click()
+    expect(page.locator(".train-receipt")).to_contain_text("Lv.2")
+    state = saved(page)
+    assert state["coins"] == balance - 15 and state["training"]["pot"]["level"] == 2
+    check_layout(page)
+
+
+def check(browser, base, width, height):
+    context = browser.new_context(viewport={"width": width, "height": height},
+                                  has_touch=True, is_mobile=True, locale="zh-TW",
+                                  reduced_motion="reduce")
+    problems = []
+
+    def local_only(route):
+        if urlparse(route.request.url).netloc == urlparse(base).netloc:
+            route.continue_()
+        else:
+            problems.append("External request: " + route.request.url)
+            route.abort()
+
+    context.route("**/*", local_only)
+    try:
+        hub = context.new_page()
+        hub.goto(base + "/#games")
+        with hub.expect_popup() as popup:
+            hub.locator('[data-game-id="star-journey"] h3 a').click()
+        page = popup.value
+        page.on("pageerror", lambda error: problems.append(str(error)))
+        page.on("response", lambda response: problems.append(str(response.status) + " " + response.url)
+                if response.status >= 400 else None)
+        page.get_by_role("button", name="跳過引導，直接出發").click()
+        page.locator("#pause").click()
+        page.locator('#game-dock [data-destination="roster"]').click()
+        check_roster(page)
+        equipped = shop_and_summon(page)
+        train_bench(page)
+        page.reload()
+        expect(page.locator("#entry-go")).to_be_enabled()
+        state = saved(page)
+        assert state["party"][0]["id"] == "runner" and state["equippedWeapons"]["runner"] == equipped
+        assert state["training"]["pot"]["level"] == 2 and state["stones"] == 1280
+        assert not state["dev"] and state["bestDistance"] == 0
+        assert not problems, problems
+        print(f"PASS {width}×{height} roster, training, shop, summons, equipment and reload")
+    finally:
+        context.close()
+
+
+def main():
+    root = Path(__file__).resolve().parents[2]
+    handler = functools.partial(QuietHandler, directory=str(root))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or which("chromium"))
+                try:
+                    for width, height in [(320, 568), (390, 844)]:
+                        check(browser, f"http://127.0.0.1:{server.server_port}", width, height)
+                finally:
+                    browser.close()
+        finally:
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

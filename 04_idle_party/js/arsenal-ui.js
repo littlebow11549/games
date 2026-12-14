@@ -1,0 +1,85 @@
+import {getBannerInfo, getArmory} from './arsenal.js';
+import {ROSTER} from './model.js';
+import {cardPortrait} from './card-art.js';
+
+const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
+const day = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'});
+
+function safe(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
+}
+
+const illustratedWeapons = new Set(['astral-bow','tide-glaive','well-scepter']);
+
+function weaponArt(id) {
+  if (illustratedWeapons.has(id)) {
+    return '<img class="ars-weapon-image" src="assets/runtime/pic/atlas/' + id + '.webp" alt="">';
+  }
+  return '<span class="ars-weapon" data-weapon-art="' + safe(id) + '" aria-hidden="true"><i></i><b></b></span>';
+}
+
+function rateRows(info) {
+  const heroPool = info.kind === 'featured';
+  return info.rates.map(tier => {
+    let label = tier.weaponName;
+    if (heroPool && tier.rarity === info.featured.rarity) {
+      label = info.featured.name + '、' + byId.get(info.featured.alternate).name + ' 各佔高稀有結果的 50%';
+    } else if (heroPool) {
+      const names = ROSTER.filter(hero => hero.rarity === tier.rarity).map(hero => hero.name);
+      label = names.join('、') + (names.length > 1 ? '（每名 ' + tier.rate / names.length + '%）' : '');
+    }
+    return '<li><b>' + tier.rarity + '</b><span>' + safe(label) + '</span><strong>' + tier.rate + '%</strong></li>';
+  }).join('');
+}
+
+export function renderBannerPanel(view, kind, now = Date.now()) {
+  const info = getBannerInfo(kind, now);
+  if (!info) return '';
+  const target = info.featured;
+  const heroPool = kind === 'featured';
+  const perma = kind === 'weapon';
+  const wallet = view.stones || 0;
+  const remaining = info.pityMax - (view.bannerPity?.[kind] || 0);
+  const dates = perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
+  const art = heroPool ? '<img class="ars-hero-art" src="' + safe(cardPortrait(target.id)) + '" alt="">'
+    : weaponArt(target.id);
+  const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
+    : [target.rarity, '普通攻擊 +' + target.attack];
+  const rules = heroPool ? '精選角色也可從常駐角色池取得。本池當期高稀有結果有 50% 為精選，若抽到另一名，下次高稀有必為屆時精選。計數與保證隨角色精選池跨期承接。'
+    : (perma ? '每次取得 SSR 後，本池保底重新計數。' : '當期 SSR 武器僅於本期限定武器池供應。保底計數隨限定武器池跨期承接。');
+  const history = view.bannerHistory?.[kind];
+  const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
+    '" data-banner-id="' + safe(info.id) + '"' + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
+    (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
+  return '<section class="ars-panel"><header class="ars-poster" data-poster="' + kind + '">' + art +
+    '<div class="ars-caption"><small>' + info.name + '</small><h3>' + safe(target.name) + '</h3><p>' +
+    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div></header><div class="ars-sheet"><p class="ars-dates">' + dates +
+    '</p><div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span><span>距 ' + target.rarity +
+    ' 保底 <b>' + remaining + ' 抽</b></span></div>' + (heroPool && view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得當期精選角色</p>' : '') +
+    '<div class="ars-actions">' + buttons + '</div><details class="ars-rates"><summary>抽取機率與保底說明</summary><ul>' +
+    rateRows(info) + '</ul><p>基礎機率如上。連續 ' + (info.pityMax - 1) + ' 抽未取得高稀有，第 ' + info.pityMax + ' 抽必出 ' +
+    target.rarity + '。每池獨立計數。' + rules + '</p></details>' +
+    (history ? '<div class="ars-history" aria-live="polite"><h4>本池上次結果</h4><ul>' + history.names.map(name => '<li>' + safe(name) + '</li>').join('') + '</ul></div>' : '') +
+    '</div></section>';
+}
+
+function armoryRow(view, item, weaponId, heroId) {
+  const disabled = (view.readOnly || view.phase === 'battle') ? ' disabled' : '';
+  const options = view.owned.map(id => byId.get(id)).filter(hero => hero && hero.rarity !== 'RAINBOW').map(hero =>
+    '<option value="' + safe(hero.id) + '"' + (hero.id === heroId ? ' selected' : '') + '>' + hero.rarity + ' · ' + safe(hero.name) + '</option>').join('');
+  return '<div class="ars-equip" data-armory-row><label><small>' + (heroId ? '已裝備 · ' + safe(byId.get(heroId)?.name ?? '') : '可分配 × ' + item.freeCount) +
+    '</small><select data-equip-hero aria-label="' + safe(item.name) + '裝備對象"' + disabled + '>' + (heroId ? '<option value="">卸下武器</option>' : '') +
+    options + '</select></label><button type="button" data-equip-weapon="' + safe(weaponId) + '"' + disabled + '>套用</button></div>';
+}
+
+export function renderArmory(view) {
+  const items = getArmory(view);
+  const rows = items.map(item => '<article class="ars-item"><header>' + weaponArt(item.id) + '<div><small>' + item.rarity + ' · 持有 ' + item.count +
+    '</small><h3>' + safe(item.name) + '</h3><span>普通攻擊 +' + item.attack + '</span></div></header>' +
+    item.equipped.map(copy => armoryRow(view, item, copy.weaponId, copy.heroId)).join('') +
+    (item.freeWeaponId ? armoryRow(view, item, item.freeWeaponId, null) : '') + '</article>').join('');
+  return '<section class="ars-armory"><div class="ars-instructions"><h3>遠征武器庫</h3><p>每位隊員可裝備一件武器。武器提高普通攻擊，技能沿用角色自身數值。行軍或敗退時可轉交、替換與卸下。</p>' +
+    '<details class="ars-rates"><summary>遠征掉落機率</summary><p>普通敵每勝有 20% 掉落一件（N 16%、R 4%）。首領每勝必掉一件（R 70%、SR 30%）。</p></details></div>' +
+    (view.phase === 'battle' ? '<p class="ars-lock">交戰中，戰鬥結束後可調整裝備。</p>' : '') +
+    (rows || '<p class="ars-empty">尚未取得武器。擊敗敵人或從武器池抽取後，可在這裡裝備。</p>') + '</section>';
+}

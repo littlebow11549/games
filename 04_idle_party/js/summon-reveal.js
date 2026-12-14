@@ -41,7 +41,7 @@ export function showSummonReveal(result, parent) {
     dialog.dataset.rarity = hero.rarity;
     select('.wish-back').hidden = true;
     front.hidden = false;
-    front.querySelector('img').src = 'assets/runtime/pic/' + encodeURIComponent(hero.id) + '.webp';
+    front.querySelector('img').src = 'assets/runtime/pic/atlas/' + encodeURIComponent(hero.id) + '.webp';
     front.querySelector('b').textContent = hero.rarity;
     front.querySelector('h3').textContent = hero.name;
     front.querySelector('small').textContent = duplicate ? '重複招募　+20 金幣' : '新夥伴加入';

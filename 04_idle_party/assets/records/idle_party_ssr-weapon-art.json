@@ -1,0 +1,77 @@
+{
+  "order": "G04-ATLAS-W / AR-062",
+  "tool": "ImageGen",
+  "generatedFile": "exec-1a00e4dc-3306-4c51-85be-51d1bdea9014.png",
+  "source": "source/pic/atlas/ssr-weapons.png",
+  "size": [
+    2172,
+    724
+  ],
+  "sha256": "b11b1523f141062d74d1853a0419c366e79786658a0a5413e7744ea2c8f5a799",
+  "references": [
+    "source/pic/atlas/active-party.png",
+    "source/pic/atlas/kuroha-key.png"
+  ],
+  "direction": "Three equally sized original anime collectible weapon cards. Large, self-contained silhouettes diagonally across each square, dark violet ink, two-tone shadow shapes, narrow gold highlights, saturated violet-blue graphic grounds. Astral bow with star dial and string, tide glaive with aquamarine crescent, echo scepter with a pink crystal inside a golden ring.",
+  "cropCoordinates": "[left,top,right,bottom), unscaled lossless WebP",
+  "uses": [
+    "weapon and limited banner posters",
+    "owned weapon inventory rows"
+  ],
+  "items": [
+    {
+      "id": "astral-bow",
+      "name": "星盤長弓",
+      "crop": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/astral-bow.webp",
+      "size": [
+        724,
+        724
+      ],
+      "bytes": 436566,
+      "sha256": "867f4b58b37bf01a04b66a1c942c7dfed6e7fce3fa9c1e2f67d3bb67949eee7b",
+      "pixelVerified": true
+    },
+    {
+      "id": "tide-glaive",
+      "name": "潮汐星刃",
+      "crop": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/tide-glaive.webp",
+      "size": [
+        724,
+        724
+      ],
+      "bytes": 412004,
+      "sha256": "b7dbb3b259c26d9eb36a21eccd0063270265503dafef1354965b8b8343a28296",
+      "pixelVerified": true
+    },
+    {
+      "id": "well-scepter",
+      "name": "回聲星杖",
+      "crop": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/well-scepter.webp",
+      "size": [
+        724,
+        724
+      ],
+      "bytes": 481936,
+      "sha256": "7971afb963c9e69475f1aeee084b988eed46fd23e375ddfef7f0a11391049c7d",
+      "pixelVerified": true
+    }
+  ]
+}

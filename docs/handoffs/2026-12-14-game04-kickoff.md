@@ -169,3 +169,32 @@ G04-NQ 已逐項複核八節原文與解鎖門檻、五首領、兩名新隊員�
 - **檢查結果**：七項自動檢查通過；以模組計為 6/14 PASS、8/14 NO-CHECK，總閘門尚未通過。缺少登錄檢查的模組是企劃、風格、美術收檔、特效、音訊、效能、整體 QA 及交付。獨立 QA 另做過實玩、存檔及布局複核。iOS／Android 實體裝置與使用者最終驗收尚待進行。
 - **角色與設定冊**：上線資源沿用既有角色頭像。[設定集同步登錄](../../tools/artbook/04_idle_party.json)從改版前 `e55679b0` 追蹤直式 HUD 與編隊圖版候選，待核准實畫。遊戲已有 279 件典藏，尚無第四款正式書稿或 PDF 頁碼。同步部與總監已核對適用範圍。
 - **製作紀錄**：直式布局由 game-ui、中央承作及 hub_ui 核對；戰術編隊由 game-engineering 的 engineering 承作；總監 game_director 審核，獨立 qa 重跑，中央從已發布入口實測。這次 UI 沿用既有圖。玩家已定案手機直式，獨立的功能全開測試仍以 `?preview=1&dev=all` 進入。
+
+<a id="star-card-atlas"></a>
+## 紫色手機卡冊與養成招募
+
+玩家指定最後一張紫色卡冊作全遊戲美術參考，戰鬥改版暫緩。中央將 GUI、養成和招募接入已公開的第四款試玩入口。新網址可直接進入[隊伍](https://littlebow11549.github.io/games/04_idle_party/?preview=1&screen=roster)、[招募](https://littlebow11549.github.io/games/04_idle_party/?preview=1&screen=draw)或[商城](https://littlebow11549.github.io/games/04_idle_party/?preview=1&screen=shop)。遊戲中心第四款精選輪播同步採用動畫玄羽與既有金色紋章。一般入口可從標題啟程，角色原稿在典藏中可回看。
+
+### 視覺證據與採用
+
+從附件上「SOUL OF EDEN」、「異種」「共和國」追到雷亞[日文官方卡冊](https://soulofeden.com/ja/gallery/)。官方卡圖透明方檔中可見的卡體約 219×292。研究承辦曾以公開原廠卡圖嘗試反向服務，沒有取得可核驗的全網命中。中央在[遊戲 UI 圖集的 89 張截圖](https://gameui.matme.info/blog/archives/71031)逐張目視比對，找到[同一張 648×1152 異種卡冊畫面](https://gameui.matme.info/blog/wp-content/uploads/2020/09/Screenshot_20200914-011919.jpg)。核對青色容器、第二枚亮起的頭像、右上雙錢包及第一排數字 3／8／4／5。並找到[共和國畫面](https://gameui.matme.info/blog/wp-content/uploads/2020/09/Screenshot_20200914-011651.jpg)與[商店畫面](https://gameui.matme.info/blog/wp-content/uploads/2020/09/Screenshot_20200914-012000.jpg)。
+
+本作使用自有角色和設定。上半幅立繪、跨界的四色席位、深色貨幣欄、暖白四欄卡面、已持有與未招募的明度差，以及底部藍色導覽，是落實到可操作 GUI 的共同規格。最初的顆粒厚塗四人稿已退回，第二稿與另外六人同以玄羽動畫稿約束描線與陰影。商城有三款各自繪製的實物包裝，三柄高稀有武器在池與武器庫共用插畫。五張母檔位於 `04_idle_party/assets/source/pic/atlas/`，18 張執行圖位於 `assets/runtime/pic/atlas/`。`atlas-art-test.py` 逐一比較原生裁切與無損 WebP 解碼像素。詳細圖單見 [AR-062](../art-requests/2026-12-14-idle-party-keyframes.md)。
+
+### 分工與研究回收
+
+| 工單 | 承辦、審查與交件 |
+|---|---|
+| 競品與原畫出處 | game-style／archive 查官方遊戲機制、日文原廠資產與公開影像檢索。中央找到主參考對應實機截圖，再與手機卡冊並排覆核。 |
+| 卡冊及商品 | 中央整合 H5 直式介面、主視覺與四人卡面，game-art-intake／intake 重繪另六名角色，game-ui／hub_ui 負責武器插畫、卡池與武器庫。game_director 目視 390×844 實圖，核對四席、十一卡及持有狀態，建議調整排序標籤與選定席位，已納入。 |
+| 養成 | game-engineering／engineering 完成戰鬥與離線共用等級、在線熟路經驗與金幣訓練。QA 發現線上/離線分數經驗歸屬及換人問題，修正為逐人餘數，回站列每人實得。 |
+| QA | game-qa／qa 從遊戲中心走模擬購石、精選角色十連、武器池及裝備、候補升級、重開存檔。320×568、390×844 兩種 Chromium 手機視窗獨立覆核。卡名過長已調整成兩行。 |
+
+- [AFK Journey 商店介紹](https://apps.apple.com/us/app/afk-journey/id1628970855)說明離線持續收取資源、站位及大招時機。本作保留四位上陣成員各自的成長。過 100 m 開放在線與離線熟路經驗，離線最多 12 小時。
+- [《星穹鐵道》官方光錐活動躍遷說明](https://support.hoyoverse.com/hc/en-us/articles/50913708153625-How-does-the-guarantee-system-work-for-the-Light-Cone-Event-Warp-and-does-my-pity-carry-over)說明分池及同類池跨期繼承。本作自訂每抽 160 星石，常駐武器、限定武器、精選角色各自十抽保高稀有。精選角色高稀有結果初次 50% 為主角；抽中其他人，下次高稀有保當期，保證與計數均跨期保留。兩檔按台北時間每 14 天輪替。既有常駐角色仍可使用里程券。
+- [《勝利女神：妮姬》發行商版本紀錄](https://apps.apple.com/us/app/goddess-of-victory-nikke/id1585915174)同一期列出角色、劇情及登入活動。漫畫式限時角色頁連回角色設定，版本研究建議的後續活動留待內容排程。
+- 兩種武器取得途徑共用背包。普通敵獲勝 20% 掉落，首領每勝一件。武器可分配、轉交、卸下，增加普通攻擊。長期角色成本與純熟路經驗試算見 [PLAN](../../04_idle_party/PLAN.md)。商城只模擬交易，保底、隊員裝備與養成延用裝置存檔。
+
+實體手機與玩家最終畫風驗收待回覆。新版戰鬥特效、角色技能與場景實驗保留工作稿；這批公開驗收聚焦 GUI。重驗指令為 `node tools/gate/gate.mjs --game 04_idle_party`。
+
+中央已用待發布索引匯出的版本執行共用閘門。12 個已登錄的檢查全數通過，涵蓋 7/14 個模組。01、02、08、11、12、13、14 七個模組尚無自動檢查，整款遊戲仍待全面驗收。六種視窗的 H5 回歸及兩種手機視窗的完整養成招募流程均通過。
