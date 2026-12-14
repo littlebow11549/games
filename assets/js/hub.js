@@ -2,15 +2,15 @@
 'use strict';
 const COPY = {
  'zh-Hant': {
-  'star-journey':'星之旅途',idle:'放置冒險',starDescription:'循著熄滅的星燈，帶領四人小隊穿過五座副本，尋回失聯的車隊。',
+  'star-journey':'星之旅途',idle:'放置冒險',tryDemo:'立即試玩',demo:'試玩版',starDescription:'循著熄滅的星燈，帶領四人小隊穿過五座副本，尋回失聯的車隊。',
   brand:'遊戲中心',skip:'跳至主要內容',home:'遊戲中心首頁',nav:'主要導覽',collection:'遊戲收藏',play:'立即遊玩',featured:'本期精選',headline1:'記住光芒。',headline2:'突破極限。',intro:'跟隨寶石的閃耀，重現光的順序。用一場小挑戰，喚醒你的專注力。',start:'開始挑戰',explore:'探索遊戲',noDownload:'免下載，打開就能玩',bannerCaption:'記憶 × 專注 × 挑戰',devices:'手機・電腦皆適用',collectionIntro:'找到你的下一場小挑戰。',filterLabel:'依遊戲類型篩選',favorites:'最愛',all:'全部',puzzle:'益智',memory:'記憶',action:'動作',casual:'休閒',footer:'為每一個想玩一下的時刻。',description:'記住寶石的發光順序，重現你的完美記憶。',description2:'在夢裡闖進內心的黑暗迷宮，化身勇氣超人，打倒心魔。','memory-crash':'記憶水晶','brave-guy':'勇氣超人','endless-war':'無盡之戰',endlessDescription:'跟著破曉小隊衝進中央車站，喚醒山海獸魂，迎戰失控的巨獸。',addFavorite:'加入最愛',removeFavorite:'移除最愛',emptyFavorites:'還沒有收藏。點選遊戲卡片上的愛心，將喜歡的遊戲加入最愛。',emptyCategory:'這個類型的新遊戲準備中，敬請期待。',favoriteAdded:'已加入最愛：',favoriteRemoved:'已移除最愛：',title:'遊戲中心',meta:'免下載的小遊戲收藏。挑戰 Memory Crash，探索你的記憶極限。',storageUnavailable:'瀏覽器無法儲存設定，本次選擇仍然有效。'
  },
  en: {
-  'star-journey':'Star Journey',idle:'Idle adventure',starDescription:'Follow the fading starlamps through five dungeons with your party of four to find the missing caravan.',
+  'star-journey':'Star Journey',idle:'Idle adventure',tryDemo:'Play demo',demo:'Demo',starDescription:'Follow the fading starlamps through five dungeons with your party of four to find the missing caravan.',
   brand:'Game Center',skip:'Skip to content',home:'Game Center home',nav:'Main navigation',collection:'Game collection',play:'Play now',featured:'FEATURED GAME',headline1:'Follow the light.',headline2:'Beat your limits.',intro:'Watch the gems glow. Repeat the sequence. Give your focus a little challenge and make your next move count.',start:'Start playing',explore:'Explore games',noDownload:'No downloads. Just play.',bannerCaption:'MEMORY × FOCUS × CHALLENGE',devices:'MOBILE & DESKTOP',collectionIntro:'Find your next little challenge.',filterLabel:'Filter games by category',favorites:'Favorites',all:'All games',puzzle:'Puzzle',memory:'Memory',action:'Action',casual:'Casual',footer:'For every “just one more game” moment.',description:'Remember the glowing gems. Repeat the sequence and test your memory.',description2:'Enter the dark maze inside your own heart, become Brave Guy and beat your inner demons.','memory-crash':'Memory Crash','brave-guy':'Brave Guy','endless-war':'Endless War',endlessDescription:'Rush into Central Station with the Dawn Squad. Awaken mythical beast spirits and face the rampaging giants.',addFavorite:'Add to favorites',removeFavorite:'Remove from favorites',emptyFavorites:'No favorites yet. Tap the heart on a game card to save it here.',emptyCategory:'New games in this category are on the way. Stay tuned.',favoriteAdded:'Added to favorites: ',favoriteRemoved:'Removed from favorites: ',title:'Game Center',meta:'A little collection of no-download games. Play Memory Crash and challenge your memory.',storageUnavailable:'Your browser cannot save settings. Your choices still work for this visit.'
  },
  ja: {
-  'star-journey':'星の旅路',idle:'放置冒険',starDescription:'消えた星灯りを追い、四人の仲間と五つのダンジョンを巡って行方不明の隊商を捜そう。',
+  'star-journey':'星の旅路',idle:'放置冒険',tryDemo:'体験版を遊ぶ',demo:'体験版',starDescription:'消えた星灯りを追い、四人の仲間と五つのダンジョンを巡って行方不明の隊商を捜そう。',
   brand:'ゲームセンター',skip:'本文へスキップ',home:'ゲームセンター ホーム',nav:'メインナビゲーション',collection:'ゲーム一覧',play:'今すぐプレイ',featured:'注目のゲーム',headline1:'光を覚えて。',headline2:'限界を超えよう。',intro:'宝石が光る順番を覚えて、同じ順番でタップ。小さな挑戦で、あなたの集中力を目覚めさせよう。',start:'挑戦する',explore:'ゲームを探す',noDownload:'ダウンロード不要ですぐ遊べる',bannerCaption:'記憶 × 集中 × 挑戦',devices:'スマートフォン・PC 対応',collectionIntro:'次の小さな挑戦を見つけよう。',filterLabel:'ゲームのジャンルで絞り込む',favorites:'お気に入り',all:'すべて',puzzle:'パズル',memory:'記憶',action:'アクション',casual:'カジュアル',footer:'「ちょっと遊びたい」すべての瞬間に。',description:'光る宝石の順番を覚えて再現。あなたの記憶力に挑戦しよう。',description2:'夢の中で心の闇の迷宮へ。勇気超人に変身して、心の魔物を倒そう。','memory-crash':'メモリークラッシュ','brave-guy':'ブレイブガイ','endless-war':'終わりなき戦い',endlessDescription:'破暁小隊と中央駅へ。山海の獣魂を呼び覚まし、暴走する巨獣に挑もう。',addFavorite:'お気に入りに追加',removeFavorite:'お気に入りから削除',emptyFavorites:'お気に入りはまだありません。ゲームのハートを押して追加しましょう。',emptyCategory:'このジャンルの新しいゲームを準備中です。お楽しみに。',favoriteAdded:'お気に入りに追加しました：',favoriteRemoved:'お気に入りから削除しました：',title:'ゲームセンター',meta:'ダウンロード不要のミニゲーム。Memory Crash で記憶力に挑戦しよう。',storageUnavailable:'ブラウザに設定を保存できません。この画面では引き続き利用できます。'
  },
 };
@@ -18,24 +18,8 @@ const LANGUAGE_KEY='gamehub_language';
 const FAVORITES_KEY='gamehub_favorites';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
- {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-icon-420.webp',categories:['idle'],status:'preview'}];
-const preview = new URLSearchParams(location.search).get('preview') === '1';
-const listedGames = GAMES.filter(game => game.status === 'ready' || (game.status === 'preview' && preview));
-if (preview) {
- const template = document.getElementById('star-feature-template');
- template.replaceWith(template.content.cloneNode(true));
- const next = document.querySelector('[data-carousel="next"]');
- const dot = document.createElement('button');
- dot.type = 'button';
- dot.dataset.slide = String(listedGames.length - 1);
- dot.setAttribute('aria-pressed','false');
- dot.append(document.createElement('i'));
- next.before(dot);
- const filter = document.querySelector('[data-filter="casual"]').cloneNode(false);
- filter.dataset.filter = 'idle';
- filter.dataset.i18n = 'idle';
- document.querySelector('.filters').append(filter);
-}
+ {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'preview'}];
+const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 const grid=document.getElementById('grid');
 const status=document.getElementById('result-status');
 const select=document.getElementById('language');
@@ -132,7 +116,8 @@ function renderGames(message=''){
   });
   const body=document.createElement('div');body.className='game-body';
   const tags=document.createElement('div');tags.className='tags';
-  game.categories.forEach(category=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=text(category);tags.append(tag);});
+  const cardLabels = game.status === 'preview' ? [...game.categories, 'demo'] : game.categories;
+  cardLabels.forEach(category=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=text(category);tags.append(tag);});
   const heading=document.createElement('div');heading.className='game-title';
   const title=document.createElement('h3');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=name;link.setAttribute('aria-label',`${text('play')} — ${name}`);title.append(link);
   heading.append(title);

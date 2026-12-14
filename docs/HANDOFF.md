@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》含 Logo 的梨栖圖示](handoffs/2026-12-14-game04-kickoff.md#journey-crest-icon)已列入一般首頁第四張試玩卡、遊戲分頁與手機主畫面。
+
 [《星之旅途》女性剪影紋章 Logo、心盒修稿與故事體系](handoffs/2026-12-14-game04-kickoff.md#star-story-system) · [三部主線寫作本](../04_idle_party/STORY_SYSTEM.md)。
 
 [《星之旅途》看板娘圖示、繁中字標與遊戲中心入口](handoffs/2026-12-14-game04-kickoff.md#star-journey-brand)已接入第四張精選預覽與收藏卡。另見[第二批可上陣的原設定隊員](handoffs/2026-12-14-game04-kickoff.md#star-journey-recruits)。

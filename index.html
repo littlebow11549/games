@@ -8,7 +8,7 @@
 <title>遊戲中心</title>
 <link rel="icon" href="01_memory_crash/assets/source/pic/branding/memory_crash_branding03_icon_01.svg">
 <link rel="stylesheet" href="assets/css/hub.css?v=20261214star1">
-<script src="assets/js/hub.js?v=20261214star1" defer></script>
+<script src="assets/js/hub.js?v=20261214cresticon" defer></script>
 <script src="assets/js/carousel.js?v=20261214star1" defer></script>
 </head>
 <body>
@@ -50,21 +50,20 @@
 <a class="brave-banner-play" href="03_endless_war/" target="_blank" rel="noopener noreferrer"><span data-i18n="play">立即遊玩</span></a>
 </div>
 </section>
-<template id="star-feature-template">
 <section class="brave-banner star-feature" data-game="star-journey" aria-labelledby="star-title" hidden>
 <div class="brave-banner-content">
 <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span><span data-i18n="idle">放置冒險</span></div>
 <h2 id="star-title"><img class="star-wordmark" alt="星之旅途" src="04_idle_party/assets/runtime/pic/branding/star-journey-logo-640.webp"><span data-i18n="star-journey">星之旅途</span></h2>
 <p data-i18n="starDescription">循著熄滅的星燈，帶領四人小隊穿過五座副本，尋回失聯的車隊。</p>
-<a class="brave-banner-play" href="04_idle_party/?preview=1" target="_blank" rel="noopener noreferrer" data-i18n="play">立即遊玩</a>
+<a class="brave-banner-play" href="04_idle_party/?preview=1" target="_blank" rel="noopener noreferrer" data-i18n="tryDemo">立即試玩</a>
 </div>
 </section>
-</template>
 <div class="carousel-controls">
 <button type="button" data-carousel="prev" aria-label="Previous game">‹</button>
 <button type="button" data-slide="0" aria-label="記憶水晶 Memory Crash" aria-pressed="true"><i></i></button>
 <button type="button" data-slide="1" aria-label="Brave Guy" aria-pressed="false"><i></i></button>
 <button type="button" data-slide="2" aria-label="無盡之戰 Endless War" aria-pressed="false"><i></i></button>
+<button type="button" data-slide="3" aria-label="星之旅途" aria-pressed="false"><i></i></button>
 <button type="button" data-carousel="next" aria-label="Next game">›</button>
 </div>
 </div>
@@ -78,6 +77,7 @@
 <button class="filter" type="button" data-filter="memory" aria-pressed="false" data-i18n="memory">記憶</button>
 <button class="filter" type="button" data-filter="action" aria-pressed="false" data-i18n="action">動作</button>
 <button class="filter" type="button" data-filter="casual" aria-pressed="false" data-i18n="casual">休閒</button>
+<button class="filter" type="button" data-filter="idle" aria-pressed="false" data-i18n="idle">放置冒險</button>
 </div>
 <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
 <div class="grid" id="grid"></div>

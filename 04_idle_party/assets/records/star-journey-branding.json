@@ -67,5 +67,19 @@
       "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-48.png",
       "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-180.png"
     ]
+  },
+  {
+    "use": "看板娘與女性剪影紋章合版圖示",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-crest-icon.png",
+    "source_sha256": "08393da8cf00ad85296b9d7acc085978e65842cc92d42659a92c824f91bad4f3",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "display_variants": [
+      "04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp",
+      "04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-180.png",
+      "04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-48.png"
+    ]
   }
 ]
