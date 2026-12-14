@@ -1,0 +1,270 @@
+{
+  "game": "星之旅途",
+  "received_images": 27,
+  "unique_files": 26,
+  "images": [
+    {
+      "number": 8,
+      "category": "ui",
+      "name": "異種卡冊｜主美術參考",
+      "description": "紫色角色立繪穿過暖白弧面，四枚陣營頭像橫跨交界。卡面集中留給人物與剪影。",
+      "file": "08-eden-alien.png",
+      "width": 648,
+      "height": 1152,
+      "sha256": "ad8a8a141bba271fd4cfde8f2e129a816f6ed38e5c392951f73ee9a518cc9ee1",
+      "also_submitted_as": [
+        9
+      ]
+    },
+    {
+      "number": 10,
+      "category": "ui",
+      "name": "異種卡冊｜放大裁圖",
+      "description": "同一畫面的另一張附件。觀察第二枚頭像的藍光、鎖頭、卡框斜角和底部導覽的高度。",
+      "file": "10-eden-alien-detail.png",
+      "width": 1134,
+      "height": 1994,
+      "sha256": "6b693a394f4f04811643fd964612d56a10f3a8ee8694f1cfb0e392b65b1027cd"
+    },
+    {
+      "number": 4,
+      "category": "ui",
+      "name": "共和國卡冊",
+      "description": "對照同套介面換成藍色機甲後，錢包、頭像列與卡片格仍維持相同位置。",
+      "file": "04-eden-republic.png",
+      "width": 648,
+      "height": 1152,
+      "sha256": "7dd046323f79ff8d661644bfcbff45d7a3a3ce5d3cba8f0b64543078437f5b25"
+    },
+    {
+      "number": 5,
+      "category": "ui",
+      "name": "共和國編隊",
+      "description": "左側卡庫、右側已選卡與數量並列。參考選取、鎖定及儲存編隊的層級。",
+      "file": "05-eden-deck.png",
+      "width": 648,
+      "height": 1152,
+      "sha256": "ce1c3c34ed1f8805685620e606a9c184bc69fd36705eb3ca2ff86aeb65d2d73a"
+    },
+    {
+      "number": 7,
+      "category": "ui",
+      "name": "陰陽道牌組",
+      "description": "左邊是可選牌，右邊是現有牌組。暗底上用亮邊標出費用、屬性和已選狀態。",
+      "file": "07-onmyodo-deck.png",
+      "width": 648,
+      "height": 1152,
+      "sha256": "0900585217a5b49ac292a9db04b8ef58f8db88683a3533918f26f3250e063336"
+    },
+    {
+      "number": 3,
+      "category": "ui",
+      "name": "急凍鳥團戰資訊圖",
+      "description": "The Silph League／Miko Graphics。角色、屬性、招式和剋制陣容分區讀取，供角色資訊層級參考。",
+      "file": "03-articuno.png",
+      "width": 1200,
+      "height": 1200,
+      "sha256": "4a4a8b71ea6cd229e8d3de4256d2ab08c8e24766215177ee645ec311c876dcc3"
+    },
+    {
+      "number": 6,
+      "category": "shop",
+      "name": "《伊甸之魂》金幣商店",
+      "description": "每格只放一件商品。由上往下可讀品項、數量和價格，更新倒數留在店頭。",
+      "file": "06-eden-shop.png",
+      "width": 736,
+      "height": 1308,
+      "sha256": "5c200e71caac5b1ef3bc96820b44c42aeebe4b6a2dc622755d87d96ef240a745"
+    },
+    {
+      "number": 15,
+      "category": "shop",
+      "name": "Z ストーン購買清單",
+      "description": "橫列分開圖示、石頭數量、特典與價格。對照模擬購石頁中玩家下單前要核對的資訊。",
+      "file": "15-z-stone.png",
+      "width": 648,
+      "height": 1152,
+      "sha256": "c7cdcefb54cda18c8da4bc4f7f5ddd12eb35e593ab0427d4d05ceb0091c44e7a"
+    },
+    {
+      "number": 12,
+      "category": "nav",
+      "name": "黑黃圓形導覽",
+      "description": "以剪影代表功能，選中的圓鈕改為亮黃，只在選中項顯示名稱。",
+      "file": "12-yellow-circle.png",
+      "width": 1138,
+      "height": 400,
+      "sha256": "bb3d7940c8938b4e44b4823db28415d81e72aa76a9e1b51e2f796d7da74de041"
+    },
+    {
+      "number": 13,
+      "category": "nav",
+      "name": "寶藏／角色／戰鬥導覽",
+      "description": "插畫搭配短名稱，當前頁以斜切面抬高。「戰鬥」的造型越過頁籤上緣。",
+      "file": "13-comic-wedge.png",
+      "width": 1154,
+      "height": 408,
+      "sha256": "e34ec84be5d85f5b4f3453b75a755858c4ebc955d7beb6cc311a6d156e4ab948"
+    },
+    {
+      "number": 14,
+      "category": "nav",
+      "name": "Fantasia 彩色導覽",
+      "description": "深色網點底承托實色插圖，選中頁用亮底。比對彩色圖示縮成手指大小後的辨識度。",
+      "file": "14-fantasia.png",
+      "width": 1154,
+      "height": 372,
+      "sha256": "68710acccb7e76c20ca0294b752be35a02297b86e32ff3473bf08ba22e36a088"
+    },
+    {
+      "number": 18,
+      "category": "type",
+      "name": "「ゴールを宣言」",
+      "description": "黑字前傾、緊字距與斜切亮底形成方向感，兩端的網點讓開字腔保持乾淨。",
+      "file": "18-goal.png",
+      "width": 566,
+      "height": 154,
+      "sha256": "6cf494336fa217e2541a7ee3d94daa78266f9348868e99115413a4ad29b75eba"
+    },
+    {
+      "number": 19,
+      "category": "type",
+      "name": "日文原聲帶招牌",
+      "description": "錯位疊排搭配黑白外框，紅色折面順著字行輪廓展開。",
+      "file": "19-soundtrack.png",
+      "width": 362,
+      "height": 248,
+      "sha256": "87b1b9d1f63a2b83bedcdfef5cf9e072c7801a1a0789b24e6bebc57de9921d67"
+    },
+    {
+      "number": 20,
+      "category": "type",
+      "name": "時裝海報｜阿特洛波斯",
+      "description": "主標壓過上緣，英文和活動名各有字級。看整張的字、人物、彩色速度線如何分配面積。",
+      "file": "20-atropos.png",
+      "width": 736,
+      "height": 920,
+      "sha256": "6d1c9c57e22e7a304991d962cf876aaf22088ee6f7d8859e083703959ae3c5f2"
+    },
+    {
+      "number": 24,
+      "category": "type",
+      "name": "局部｜時尚躍動",
+      "description": "對照 20。英文小標、粗斜主標、底部速度線的三層關係，是小型動作鈕的排字參考。",
+      "file": "24-fashion-leap.png",
+      "width": 452,
+      "height": 216,
+      "sha256": "4248b83c2cfaeb1b18e07a4146f7070b4381943b4b0557d9868c7eb12679eaec"
+    },
+    {
+      "number": 21,
+      "category": "type",
+      "name": "角色海報｜機械師",
+      "description": "螢光黃背景上，粉字黑牌保有清晰輪廓。看字牌如何避開人物動作。",
+      "file": "21-mechanic.png",
+      "width": 736,
+      "height": 414,
+      "sha256": "b4c3b2ff21fdcabdd4a7e3b1ebc4ac5169e39565a75636c6b8cb7b8553bef090"
+    },
+    {
+      "number": 25,
+      "category": "type",
+      "name": "局部｜機械師",
+      "description": "對照 21。指定參考筆畫末端、字腔、粉黑對比與收緊的字距。",
+      "file": "25-mechanic-detail.png",
+      "width": 812,
+      "height": 390,
+      "sha256": "0c8dd6ea3b0ca3c29a776e2bbae4f87aeeafbd39392105aac88a5744654b4d31"
+    },
+    {
+      "number": 22,
+      "category": "type",
+      "name": "角色海報｜HATHOR",
+      "description": "青綠角色畫與底部橫條構成兩個閱讀區。字牌整體延伸到畫面之外。",
+      "file": "22-hathor.png",
+      "width": 736,
+      "height": 1308,
+      "sha256": "e22467c0a2486c475ce32fd26b49bd938e39cca6d4b7e06f028b43f803ed59e8"
+    },
+    {
+      "number": 26,
+      "category": "type",
+      "name": "局部｜HATHOR",
+      "description": "對照 22。圓形識別記號、厚重拉丁字、極小次標共同建立橫向動勢。",
+      "file": "26-hathor-detail.png",
+      "width": 1038,
+      "height": 278,
+      "sha256": "0efb4f55fc89ae3cd77a48ce45cdb7fa1b5062699430503c6d4b3f9751ac2df4"
+    },
+    {
+      "number": 23,
+      "category": "type",
+      "name": "角色海報｜鴨鴨搖滾",
+      "description": "黃、青的大色面包住角色輪廓，主標與小字以底板和角度區分，保留人物表演空間。",
+      "file": "23-duck-rock.png",
+      "width": 1152,
+      "height": 2048,
+      "sha256": "bbd48d4b9e8ababc13021bcb85ca39afcd684e7293dfce0542908e7be8839d6c"
+    },
+    {
+      "number": 1,
+      "category": "review",
+      "name": "看板娘心盒特寫",
+      "description": "入口美術回饋。檢查手部、開合心盒及寶石結構，並與梨栖・玄羽設定比對。",
+      "file": "01-locket.png",
+      "width": 434,
+      "height": 380,
+      "sha256": "d0334466fe541acccefa2e741f3f6b75d42a84c8ac6d2c89130a2df09a01593f"
+    },
+    {
+      "number": 2,
+      "category": "review",
+      "name": "舊雙欄遠征畫面",
+      "description": "用來標記原版桌面資訊密度，對照玩家指定的單手直式 H5。",
+      "file": "02-desktop-h5.png",
+      "width": 1696,
+      "height": 1468,
+      "sha256": "da33fe57f39d8f1e92a9cdedca39bfd3b3aa7ee236000d29fdcd0dbec7927dc5"
+    },
+    {
+      "number": 11,
+      "category": "review",
+      "name": "舊藍色五鍵導覽",
+      "description": "使用者圈出的細線圖示與矩形選中態。搭配三張導覽參考看尺寸與選中差異。",
+      "file": "11-thin-nav.png",
+      "width": 898,
+      "height": 164,
+      "sha256": "8b4a463bc84c21a7c15f884303e14ce7518c0ae97afb3f0fb9b4f06a6f391eb9"
+    },
+    {
+      "number": 16,
+      "category": "review",
+      "name": "舊藍色續玩鈕",
+      "description": "保存「改粉紅色」所指的舊膠囊、金邊及改色前的視覺基準。",
+      "file": "16-blue-continue.png",
+      "width": 868,
+      "height": 260,
+      "sha256": "7d1e5cb6fb636d18f2a2d52f0ba84287d8d373c1221639282725a6d45facc37d"
+    },
+    {
+      "number": 17,
+      "category": "review",
+      "name": "粉底白字「繼續遠征」",
+      "description": "保存要求重新設計字形時的局部，與三張指定字標特寫一起看。",
+      "file": "17-pink-type.png",
+      "width": 376,
+      "height": 144,
+      "sha256": "837ed1d74f598663cd0288f95e02d823378f272566a48df73959e59e9b8781a6"
+    },
+    {
+      "number": 27,
+      "category": "review",
+      "name": "首章白卡遮住角色背景",
+      "description": "引導卡擋住心盒，淺底上的隊員姓名難讀。用於核對新介面的露圖面積和文字對比。",
+      "file": "27-intro-overlay.png",
+      "width": 930,
+      "height": 1856,
+      "sha256": "0ef701d28458ecfafdf18f85e01c0cb4a973593f3fc22f218c5bdc366d76fcd4"
+    }
+  ]
+}

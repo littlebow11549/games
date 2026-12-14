@@ -77,11 +77,15 @@
 <a href="https://github.com/littlebow11549/games/blob/fdaecdd6917a67f9e524d341cc2b36e0bd69d68f/02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp"><img width="176" alt="角色表版式" title="角色表版式" src="https://github.com/littlebow11549/games/blob/fdaecdd6917a67f9e524d341cc2b36e0bd69d68f/02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp?raw=true"></a>
 
 
-## 06　星之旅途　1 張
+## 06　星之旅途・玩家參考圖與方向稿
+
+[開啟 26 張玩家原圖與分類索引](../../../04_idle_party/assets/source/pic/reference/README.md) · [圖文版 PDF](star-journey-reference-guide.pdf)
+
+27 次貼圖含 1 次相同卡冊重貼。完整海報、指定字體局部、商城、手機導覽與本作修改截圖分開收錄。下圖為本作另存的早期方向稿。
 
 <a href="https://github.com/littlebow11549/games/blob/fdaecdd6917a67f9e524d341cc2b36e0bd69d68f/04_idle_party/assets/source/pic/reference/idle_party_direction01_triptych.png"><img width="176" alt="視覺方向" title="視覺方向" src="https://github.com/littlebow11549/games/blob/fdaecdd6917a67f9e524d341cc2b36e0bd69d68f/04_idle_party/assets/source/pic/reference/idle_party_direction01_triptych.png?raw=true"></a>
 
-## 對話參考索引　2026.12.14
+## 無盡之戰・對話參考索引　2026.12.14
 
 以下是使用者本輪提供的圖片主題。交接時未取得這批聊天附件的原始檔，以下保留用途，避免將示意圖誤當原始附件。
 
