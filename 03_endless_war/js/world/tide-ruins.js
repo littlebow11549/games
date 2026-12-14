@@ -224,11 +224,11 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
 
   // One offshore visual landmark, never a collider or a route.
   if (sys.s.id==='2-1') {
-    const x=63.92, y=-.63, z=31.40, yaw=-Math.PI/2;
-    const ext={x0:x-1.28,z0:z-3.57,x1:x+2.37,z1:z+3.69}; // Measured GLB bounds after yaw.
+    const x=64.04, y=-1.80, z=31.40, yaw=0, scale=7;
+    const ext={x0:x-1.40,z0:z-3.50,x1:x+1.40,z1:z+3.50}; // Exact native Tripo XZ bounds scaled to 7 m.
     const clear=map.walk.every(q=>ext.x1<q.x0-.52||ext.x0>q.x1+.52||ext.z1<q.z0-.52||ext.z0>q.z1+.52);
     if (clear) {
-      const url=new URL('../../assets/runtime/models/half-sunken-fishing-boat.glb',import.meta.url);
+      const url=new URL('../../assets/runtime/models/boathouse-fishing-boat-tripo-v2.glb',import.meta.url);
       url.search=new URL(import.meta.url).search;
       new GLTFLoader().loadAsync(url.href).then(({scene})=>{
         if (!root.parent || sys.s.g.stage!==sys.s) {
@@ -238,6 +238,7 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
         scene.name='BoathouseFishingBoat';
         scene.position.set(x,y,z);
         scene.rotation.y=yaw;
+        scene.scale.setScalar(scale);
         scene.traverse(o=>{ if(o.isMesh) {
           o.receiveShadow=true; o.castShadow=false;
           keep(o.geometry); keep(o.material);
