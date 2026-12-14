@@ -1,0 +1,75 @@
+/* Optional editorial pages. Both inherit Game 04's indigo, blush and warm paper system. */
+.atlas-folio-preview #panel:is([data-screen=maps],[data-screen=story]) #panel-body {
+  --paper:#fcf6ef;--ink:#2e2441;--muted-ink:#58476c;--folio-line:#d9cadc;
+  color:var(--ink);background:var(--paper);padding:10px 12px 14px;
+}
+.atlas-folio-preview .route-board,.atlas-folio-preview .story-heading {
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #6e4e91;border-radius:14px 4px 25% 5px;
+  background:radial-gradient(ellipse at 92% 24%,#74519f 0,transparent 55%),linear-gradient(125deg,#201832,#49306e 82%);
+  color:#fff6f9;box-shadow:0 3px 0 #cbb3dd;
+}
+.atlas-folio-preview .route-board {padding:14px 14px 11px}
+.route-backdrop {position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+.folio-label {display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.15em;color:#f7bfdc;font-weight:800}
+.folio-label span {margin-inline-start:auto;border:1px solid #d4b9ee;padding:3px 6px;background:#34244e;color:#f7e8ff;border-radius:6px 2px;letter-spacing:.05em}
+#panel-body .route-board h3,.atlas-folio-preview #panel-body .story-heading h3 {
+  color:#fff4f9;margin:5px 0;font:900 clamp(21px,6vw,30px)/1.26 "Noto Sans CJK TC",system-ui,sans-serif;
+  letter-spacing:.045em;text-shadow:0 2px 5px #20172bcc;
+}
+.route-board p {font-size:12px;color:#f3deff;margin:4px 0 13px}
+.route-stops {position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.route-stops::before {content:"";position:absolute;top:17px;inset-inline:5%;border-top:1px dashed #e9c4ff;z-index:-1}
+#panel-body .route-stops button {display:grid;justify-items:center;align-content:center;gap:1px;min-width:0;min-height:52px;padding:2px 0;line-height:1.1;color:#f4dafa;background:#302044;border:1px solid #ad95cc;border-radius:10px 3px 10px 3px;font:750 11px system-ui}
+#panel-body .route-stops button svg {width:27px;height:24px}
+#panel-body .route-stops button[data-route-status="未抵達"] {color:#dac8ec;background:#342747}
+#panel-body .route-stops button[data-route-status="目前所在"] {border-color:#ffe2a4}
+#panel-body .route-stops button[aria-pressed=true] {color:#3e2850;background:#f6dcec;border-color:#fff0f7;box-shadow:0 0 0 2px #c195e4}
+.route-dossier {margin-top:14px;padding:11px 12px 12px;border:1px solid var(--folio-line);border-radius:11px 3px;background:#fffaf7;box-shadow:0 3px 0 #eadde8}
+.route-dossier header {display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:7px}
+.route-dossier header>div {display:grid;place-items:center;width:36px;height:38px;border-radius:9px 3px;background:#442b63;color:#ffe0ef}
+.route-dossier svg {width:28px;height:28px}
+.route-dossier header p {margin:0;line-height:1.25}
+.route-dossier header small,.route-boss small {display:block;font-size:10px;color:var(--muted-ink);letter-spacing:.09em}
+.route-dossier header strong {font-size:18px;color:var(--ink)}
+.route-stamp {white-space:nowrap;font-size:11px;color:#583264;border:1px solid #dbc3db;padding:4px;background:#f7e9f1;border-radius:4px}
+.route-tracks {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;padding:0}
+.route-tracks li {border-top:2px solid #cdb8cf;background:#f3ebf3;padding:5px 4px;text-align:center;color:#473859;font-size:11px;border-radius:0 0 5px 5px}
+.route-tracks li[data-node=here] {background:#f9e0ed;border-color:#a54c83;color:#592648}
+.route-tracks li[data-node=done] {background:#eee9f9;border-color:#7454a3}
+.route-tracks b {display:block;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.route-boss {padding:8px 10px;border-inline-start:3px solid #b071ba;background:#f0e8f6;border-radius:0 6px 6px 0}
+.route-boss h4 {margin:2px 0;color:var(--ink);font-size:15px}
+.route-boss p {margin:3px 0 0;color:var(--muted-ink);font-size:13px;line-height:1.55}
+.route-dev {margin-top:8px}
+
+.atlas-folio-preview #panel-body .story-heading {padding:14px 52px 14px 14px;margin:0 0 7px;min-height:74px;box-sizing:border-box}
+.atlas-folio-preview #panel-body .story-heading small {color:#f6bddd;letter-spacing:.14em;font-weight:700}
+.atlas-folio-preview #panel-body .story-heading h3 {margin-bottom:0}
+.atlas-folio-preview .folio-star {position:absolute;top:-7px;right:5px;color:#f8c5ef75;font-size:64px;line-height:1;text-shadow:0 0 15px #eac9f363}
+.atlas-folio-preview #panel-body .story-volumes {gap:6px;position:relative;margin:0 1px 10px}
+.atlas-folio-preview #panel-body .story-volumes button {line-height:1.2;border:1px solid #ceb7d6;background:#f1e7f4;color:#4c335e;border-radius:8px 3px;min-width:0}
+.atlas-folio-preview #panel-body .story-volumes button[aria-pressed=true] {background:#503572;color:#fff4ff;border-color:#78539b}
+.atlas-folio-preview #panel-body .story-volumes button[aria-pressed=true] small {color:#f4d7ff}
+.atlas-folio-preview #panel-body .story-volumes button:disabled {background:#ece6ec;color:#50445c;opacity:1}
+.atlas-folio-preview .story-switcher select {background:#fffaf7;color:#39264e;border-color:#c8b2d1}
+.atlas-folio-preview #panel-body .story-entry {margin:9px 0 0;padding:12px 13px;background:#fffaf7;color:#312541;border:1px solid var(--folio-line);border-radius:11px 3px;box-shadow:0 3px 0 #eadde8}
+.atlas-folio-preview #panel-body .story-entry .story-art {object-position:50% 48%;aspect-ratio:2.15;max-height:185px}
+.atlas-folio-preview #panel-body .story-entry>small {color:#6c4380;font-weight:800}
+.atlas-folio-preview #panel-body .story-entry h3 {margin:4px 0 6px;font:800 clamp(19px,5.4vw,25px)/1.4 "Noto Serif CJK TC",serif;color:#32243e}
+.atlas-folio-preview #panel-body .story-entry p {margin:0;color:#3f3350;font-size:14px;line-height:1.75}
+.atlas-folio-preview #panel-body .story-entry blockquote {background:#eee5f5;color:#453158;border-color:#a474b1;padding:6px 8px 6px 10px}
+.atlas-folio-preview .story-entry cite {color:#604673;font-weight:700}
+.atlas-folio-preview #panel-body .story-pagination {margin:9px 0 6px;gap:6px}
+.atlas-folio-preview #panel-body .story-pagination button {background:#493163;color:#fff2ff;border-color:#493163}
+.atlas-folio-preview #panel-body .story-pagination button:disabled {background:#ebe1ed;color:#554761;opacity:1}
+.atlas-folio-preview #panel-body .story-goal {background:#eee4f2;color:#564064;padding:5px 8px;border-radius:5px}
+.atlas-folio-preview #panel-body :is(.route-stops button,.story-volumes button,.story-switcher select,.story-pagination button):focus-visible {
+  outline:2px solid #8d3c76;outline-offset:2px;
+}
+.atlas-folio-preview #panel-body :is(.story-volumes,.story-pagination) button::before {content:none}
+.atlas-folio-preview #panel-body .story-volumes button[aria-pressed=true] {transform:none}
+.atlas-folio-preview #panel-body .route-stops button svg {width:29px;height:25px}
+.atlas-folio-preview .route-intro {
+  margin:0 0 11px;color:#f7e9fe;line-height:1.45;
+}

@@ -45,3 +45,7 @@ footer{display:flex;justify-content:space-between;padding:10px 34px 26px;color:#
 .formation-preview li small {font-size:.73em;}
 .formation-preview li span {font-size:.84em;line-height:1.45;}
 .formation-preview button {min-height:44px;}
+
+/* Both name and timing must remain readable on the dark combat strip. */
+#enemy #enemy-name{color:#fff1da;line-height:1.3;min-width:0}
+#enemy #enemy-tell{color:#ffd49c;text-align:right;line-height:1.3;flex:none;max-width:66%}

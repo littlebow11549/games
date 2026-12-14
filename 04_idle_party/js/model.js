@@ -1,7 +1,8 @@
+import {expeditionRank} from './expedition-encounters.js';
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {recommendFormation} from './formation.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
-import {STONES_PER_DRAW, topUp} from './shop.js';
+import {STONES_PER_DRAW, topUp} from './shop.js?v=star-pack-2';
 import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js';
 
 const profiles = [
@@ -111,7 +112,6 @@ export function settleOffline(state, now) {
   normalizeTraining(state);
   const seconds = state.savedAt ? Math.max(0, Math.min(43200, (now - state.savedAt) / 1000)) : 0;
   state.savedAt = Math.max(state.savedAt, now);
-  state.offline = null;
   if (!seconds || !state.bestDistance) return;
   const rates = offlineRates(state);
   const exp = rates.xpPerHour * seconds / 3600;
@@ -126,18 +126,28 @@ export function settleOffline(state, now) {
   });
   const xpPerHero = Math.min(...heroes.map(h => h.xpGained));
   if (coins || heroes.some(h => h.xpGained)) {
-    state.offline = {seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    state.offline = {id:state.savedAt, seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    return state.offline;
   }
 }
 
 function encounter(state, forceElite = false) {
-  const elite = forceElite || state.stage % 3 === 0;
-  const maxHp = Math.round((elite ? 210 : 95) * (1 + (state.stage - 1) * 0.38));
+  const scheduled = forceElite || state.stage % 3 === 0;
+  const variant = state.dev && Number.isInteger(state.expeditionSeed)
+    ? expeditionRank(state.expeditionSeed, state.stage, scheduled) : null;
+  const elite = scheduled || !!variant?.heavy;
+  const maxHp = Math.round((scheduled ? 210 : 95) * (1 + (state.stage - 1) * 0.38) * (variant?.hp ?? 1));
   const dungeon = getDungeon(state.stage);
   state.phase = 'battle';
-  state.enemy = {name:elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
+  state.enemy = {name:scheduled ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
     heavyTimer:elite ? 2.8 : 0, attackTimer:1.4, completedCasts:0};
+  if (variant) {
+    state.enemy.rankLabel = variant.rank;
+    state.enemy.rewardElite = scheduled;
+    if (variant.cameo) state.enemy.ultimate = 'starquake';
+    if (!scheduled) state.enemy.name = variant.rank + '・' + state.enemy.name;
+  }
   telegraph(state.enemy);
   emit(state, 'encounter', '遭遇' + state.enemy.name);
 }
@@ -157,7 +167,7 @@ function win(state) {
     if (hero.level > from) levelUps.push({id:hero.id, name:hero.name, from, to:hero.level});
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
-  const drop = grantWeaponDrop(state, state.enemy.elite);
+  const drop = grantWeaponDrop(state, state.enemy.rewardElite ?? state.enemy.elite);
   state.enemy = null;
   state.shield = 0;
   state.mark = 0;
@@ -212,6 +222,11 @@ function hit(state, hero, amount) {
 }
 
 function telegraph(enemy) {
+  if (enemy.ultimate === 'starquake') {
+    enemy.targetRow = 'all';
+    enemy.tell = '裂星震波・全隊';
+    return;
+  }
   const back = enemy.mechanic === 'tide' || (enemy.mechanic === 'alternate' && enemy.completedCasts % 2 === 1);
   enemy.targetRow = enemy.mechanic === 'mend' ? 'self' : back ? 'back' : 'front';
   switch (enemy.mechanic) {
@@ -226,7 +241,11 @@ function telegraph(enemy) {
 
 function releaseBossSkill(state, living) {
   const enemy = state.enemy;
-  if (enemy.targetRow === 'self') {
+  if (enemy.ultimate === 'starquake') {
+    for (const hero of living) hit(state, hero, (hero.row === 'front' ? 22 : 16) + 4 * state.stage);
+    emit(state, 'bossUltimate', enemy.name + '・裂星震波');
+    state.lastEvent.targetSlots = living.map(hero => hero.slot);
+  } else if (enemy.targetRow === 'self') {
     enemy.hp = Math.min(enemy.maxHp, enemy.hp + Math.ceil(enemy.maxHp * 0.14));
     emit(state, 'heavy', enemy.name + ' 回響治癒');
   } else {
@@ -284,7 +303,7 @@ function simulate(state, dt) {
     if (enemy.elite) {
       enemy.heavyTimer -= dt;
       if (enemy.heavyTimer <= 0) {
-        enemy.windup = 2.4;
+        enemy.windup = enemy.ultimate ? 2.9 : 2.4;
         emit(state, 'warning', enemy.name + ' 準備' + enemy.tell);
       }
     }

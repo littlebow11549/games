@@ -4,18 +4,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
-<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=atlas-1"><link rel="stylesheet" href="css/shop.css?v=atlas-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=music-b1"><link rel="stylesheet" href="css/mobile-shell.css?v=atlas-1">
+<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=atlas-1"><link rel="stylesheet" href="css/shop.css?v=atlas-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=preview-c25"><link rel="stylesheet" href="css/mobile-shell.css?v=atlas-1">
 <link rel="stylesheet" href="css/arsenal.css"><link rel="stylesheet" href="css/atlas.css?v=pink-ink-type-1">
 <link rel="stylesheet" href="css/control-system.css?v=ink-controls-1">
+<link rel="stylesheet" href="css/roster-march.css?v=preview-c25">
+<link rel="stylesheet" href="css/recruit.css?v=frontstage-v2a">
+<link rel="stylesheet" href="css/travel-atlas.css?v=route-folio-1">
 </head>
 <body class="entry-active">
-<dialog id="entry-screen" open aria-label="星之旅途進場">
+<dialog id="entry-screen" data-mode="loading" open aria-label="星之旅途進場">
 <div class="entry-stage">
   <header class="entry-top"><a id="entry-home" href="../?game=star-journey">‹ 返回遊戲中心</a><span id="entry-mode" hidden>評測存檔</span><button id="entry-music" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 播放音樂</button></header>
   <div id="entry-content">
+    <section id="entry-loading" class="entry-loading">
+      <p role="status"><span class="entry-loading-spark" aria-hidden="true">✦</span> 讀取遠征存檔</p>
+      <noscript><small>請啟用 JavaScript，再重新整理。</small></noscript>
+    </section>
     <h1 class="entry-mark"><img src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途" width="768" height="349"></h1>
     <section class="entry-actions" aria-label="遠征入口">
-      <p id="entry-location"></p><button type="button" class="entry-primary expedition-pass" id="entry-go" disabled>開啟遠征存檔</button>
+      <p id="entry-location"></p><button type="button" class="entry-primary expedition-pass" id="entry-go" disabled>開始旅途</button>
     </section>
   </div>
 </div>
@@ -41,17 +48,17 @@
 </main>
 <nav id="game-dock" aria-label="遊戲主選單" hidden></nav>
 <dialog id="panel" aria-labelledby="panel-title">
-<div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div>
+<div class="dialog-head"><h2 id="panel-title"></h2><div id="pool-wallet" class="pool-wallet" hidden><span>✦ 星石 <b id="pool-stones">0</b></span><button type="button" data-open="shop" aria-label="前往模擬星石商城">＋</button></div><button id="dismiss" aria-label="關閉">×</button></div>
 <div id="panel-body"></div>
 <section id="station-menu" hidden>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
-  <nav class="station" aria-label="驛站服務"><button data-open="training">隊員養成</button><button data-open="armory">武器庫</button><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
+  <nav class="station" aria-label="驛站服務"><button data-open="training">隊員養成</button><button data-open="armory">道具欄</button><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
   <button class="quiet" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 音樂開</button>
   <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
   <a class="hub-return" href="../#games">返回遊戲中心 ↗</a>
 </section>
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js?v=music-b2"></script><script type="module" src="js/mobile-shell.js?v=atlas-nav-2"></script>
+<script type="module" src="js/app.js?v=review-c31"></script><script type="module" src="js/mobile-shell.js?v=atlas-nav-2"></script>
 </body></html>

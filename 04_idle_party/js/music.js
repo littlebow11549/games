@@ -4,6 +4,7 @@ const tracks = {
   march: 'star-journey-march.mp3',
   battle: 'star-journey-battle.mp3',
   boss: 'star-journey-boss.mp3',
+  summon: 'star-journey-summon-piano.mp3',
 };
 const key = 'idle_party.music.v1';
 export function mountMusic() {
@@ -41,6 +42,7 @@ export function mountMusic() {
       audio.pause();
       audio.src = new URL('../assets/runtime/audio/'+tracks[target], import.meta.url).href;
     }
+    audio.volume = target === 'summon' ? .72 : 1;
     blocked = false;
     pending = true;
     audio.play().then(() => {

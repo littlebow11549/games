@@ -102,3 +102,16 @@
 .ars-caption p {display:flex;flex-wrap:wrap;gap:2px 6px}
 .ars-caption p span {white-space:nowrap}
 .ars-caption p span+span {border-inline-start:1px solid #aaaee4;padding-inline-start:6px}
+
+.member-kit {display:grid;gap:8px;margin-block:12px 5px;padding:10px;background:#f5effa;color:#30234e;border:1px solid #d3bbdf;border-radius:12px 3px;min-width:0}
+.member-kit>header,.member-weapon,.member-equip-actions {display:flex;align-items:center;gap:8px}
+.member-kit>header {justify-content:space-between}
+.member-kit h4 {margin:0;font-size:1rem;color:#39276b}
+.member-kit button {padding:5px 10px;min-height:44px;background:#39276b;color:white;border:1px solid #725798;border-radius:8px 3px;font-size:12px;white-space:nowrap}
+.member-kit button:disabled {background:#ddd3e8;color:#554669}
+.member-weapon {border-top:1px solid #e0d2e9;padding-top:8px}
+.member-weapon>div {display:grid;gap:2px}
+.member-weapon>img,.member-weapon>.ars-weapon,.member-empty-icon {width:48px;height:48px;display:grid;position:relative;place-items:center;object-fit:contain;flex:none;background:#e9daf4;border-radius:8px}
+.member-weapon small,.member-kit-help {font-size:11px;color:#564368}
+.member-equip-actions select {min-width:0;flex:1;min-height:44px;color:#39276b;background:white;border:1px solid #ab92c5;border-radius:6px;padding:4px}
+.member-remove {justify-self:start}

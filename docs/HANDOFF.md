@@ -1,5 +1,9 @@
 # 專案交接入口
 
+[《星之旅途》C22–C30：遠征入口、編隊、道具、巡遊大招、商城與配樂審稿](handoffs/2026-12-14-game04-field-review.md)
+
+[《星之旅途》C22 入口讀取與歸隊面板](handoffs/2026-12-14-game04-kickoff.md#c22-entry)
+
 [《星之旅途》C20 標題鋼琴與 BGM 接入](handoffs/2026-12-14-game04-music.md)
 
 [《無盡之戰》I7 朱厭簡報取景](handoffs/2026-12-14-endless-war-zhuyan-brief-i7.md)
@@ -7,6 +11,12 @@
 [《無盡之戰》I6 評測次序與鎖定箭頭](handoffs/2026-12-14-endless-war-review-grid-lock-i6.md)
 
 [《無盡之戰》I5 重播入口、金字動態與出擊按鈕](handoffs/2026-12-14-endless-war-entry-animation-i5.md)
+
+[《星之旅途》C21 四池抽卡介面改版預覽](handoffs/2026-12-14-game04-recruit-v2.md)
+
+[《星之旅途》C19 遠征地圖與主線手記（審稿）](handoffs/2026-12-14-game04-kickoff.md#c19-route-folio)
+
+[《星之旅途》C17 歸隊戰報／C18 四池抽卡審稿](handoffs/2026-12-14-game04-kickoff.md#c17-c18-review)　未部署；先看手機實跑再定案。
 
 [《無盡之戰》I3 深底金字](handoffs/2026-12-14-endless-war-gold-wordmarks-i3.md)
 

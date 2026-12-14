@@ -3,7 +3,9 @@ export const STONES_PER_DRAW = 160;
 export const STONE_PACKS = [
   {id:'pouch', name:'一袋星石', stones:160, twd:30},
   {id:'box', name:'一匣星石', stones:800, twd:150},
-  {id:'chest', name:'一箱星石', stones:1600, twd:300}
+  {id:'chest', name:'一箱星石', stones:1600, twd:300},
+  {id:'crate', name:'星礦貨櫃', stones:3200, twd:600, art:'stone-crate.svg'},
+  {id:'vault', name:'星晶寶庫', stones:10000, twd:1875, art:'stone-vault.svg'}
 ];
 
 export function topUp(state, id) {

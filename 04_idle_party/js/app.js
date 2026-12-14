@@ -1,35 +1,66 @@
-import {mountMusic} from './music.js?v=music-b2';
-import {mountTraining, renderRoster} from './party-ui.js';
+import {renderRouteAtlas} from './travel-atlas.js?v=route-folio-1';
+import {paintRosterMarch} from './roster-march.js?v=preview-c25';
+import {mountMusic} from './music.js?v=music-c28';
+import {mountTraining, renderRoster} from './party-ui.js?v=preview-c25';
 import {getBannerInfo} from './arsenal.js';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
-import {openSession} from './session.js?v=atlas-1';
-import {createEntry} from './entry.js?v=music-b1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=review-c31';
+import {openSession} from './session.js?v=review-c31';
+import {createEntry} from './entry.js?v=review-c31';
 import {recommendFormation} from './formation.js?v=atlas-1';
-import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
+import {ROSTER, DRAW_RATES} from './model.js?v=review-c31';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-live-1';
-import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=review-c31';
+import {showSummonReveal} from './summon-reveal.js?v=review-c31';
 import {mountArchive} from './archive-ui.js';
-import {createScene} from './scene.js?v=atlas-1';
+import {createScene} from './scene.js?v=preview-c25';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
-const dev = search.get('dev') === 'all';
+const integrated=search.get('preview')==='1'&&search.get('integration')==='1';
+const rosterMarch=integrated||search.get('party')==='march';
+const randomEncounters=integrated||(search.get('preview')==='1'&&search.get('encounters')==='1');
+const castEncore=integrated||search.get('fx')==='cast';
+const lessMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let marchFrame=-Infinity;
+const dev = integrated || search.get('dev') === 'all';
+const recruitPreview = integrated || (search.get('preview') === '1' && search.get('recruit') === '2');
+if (recruitPreview) document.body.classList.add('recruit-frontstage');
+const atlasPreview = integrated || (search.get('preview') === '1' && search.get('atlas') === '1');
+if (atlasPreview) document.body.classList.add('atlas-folio-preview');
 const music = mountMusic();
-const entry = createEntry({dev, music, start: () => el('start').click()});
+const entry = createEntry({dev:dev||randomEncounters, music, compact: integrated || search.get('entry') === 'compact', start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 const pools={draw:'常駐角色',featured:'精選角色',weapon:'常駐武器',limited:'限定武器'};
-function poolTabs(active){
-  return '<nav class="atlas-tabs" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>'<button data-open="'+k+'" aria-pressed="'+(active===k)+'">'+label+'</button>').join('')+'</nav>';
+const poolArt = {draw:'kuroha', featured:'yaocen', weapon:'astral-bow', limited:'tide-glaive'};
+function poolTabs(active, view){
+  const rotation = getBannerInfo('featured');
+  const art = {...poolArt, featured:rotation?.featured.id ?? poolArt.featured,
+    limited:getBannerInfo('limited')?.featured.id ?? poolArt.limited};
+  return '<nav class="atlas-tabs pool-rail" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>
+    '<button type="button" data-open="'+k+'" aria-pressed="'+(active===k)+'"><img alt="" src="assets/runtime/pic/atlas/'+art[k]+'.webp"><span>'+label+'</span></button>').join('')+'</nav>';
+}
+const poolOrnament = `<svg class="pool-ornament" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><pattern id="pool-dot-field" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.65" fill="currentColor"/></pattern></defs>
+  <path d="M0 0h130L0 170ZM273 240h87v-87z" fill="url(#pool-dot-field)" opacity=".45"/>
+  <g fill="none" stroke="currentColor"><path d="M18 13h322l13 13v189M7 30v182l15 15h292M0 194l142-150M0 207 152 45" opacity=".49"/>
+  <circle cx="233" cy="112" r="83" opacity=".37"/><circle cx="233" cy="112" r="73" opacity=".35" stroke-dasharray="1 6"/>
+  <ellipse cx="233" cy="112" rx="118" ry="37" transform="rotate(-24 233 112)" opacity=".58"/>
+  <path d="m308 33 4 11 11 4-11 4-4 11-4-11-11-4 11-4ZM149 158l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="currentColor" stroke="none"/>
+  </g></svg>`;
+function poolStage(view, kind, poster) {
+  el('pool-stones').textContent=money(view.stones || 0);
+  if (recruitPreview) poster = poster.replace(/^(<[^>]+>)/, '$1'+poolOrnament);
+  return '<section class="pool-stage" data-pool="'+kind+'">'+poster+poolTabs(kind,view)+'</section>';
 }
 let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
+let selectedMap = -1;
 let storyProgress, readingPart = '', readingChapter = '';
 const hintKey = dev ? 'idle_party.hint.dev.v1' : 'idle_party.hint.v1';
 let eliteTipSeen = false;
@@ -55,7 +86,7 @@ function setCover(title, text, action, paused) {
 }
 
 function paint(view) {
-  music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
+  music.field((Object.hasOwn(pools,dialogMode) || dialogMode === 'history') ? 'summon' : playing && !view.readOnly ? (view.phase === 'battle' ? ((view.stage % 3 === 0 && view.enemy?.elite || view.enemy?.ultimate) ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
   const dungeon = getDungeon(view.stage);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
@@ -96,7 +127,7 @@ function paint(view) {
   el('enemy').hidden = !view.enemy || !started;
   if (view.enemy) {
     el('enemy-name').textContent = view.enemy.name;
-    el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.elite ? '精英' : '巡獸';
+    el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.rankLabel || (view.enemy.elite ? '精英' : '巡獸');
     el('enemy-hp').max = view.enemy.maxHp;
     el('enemy-hp').value = view.enemy.hp;
   }
@@ -146,11 +177,12 @@ function paint(view) {
       else trainer.update(view);
       return;
     }
-    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
+    if (dialogMode==='roster' && drag?.ghost && !view.readOnly && view.phase !== 'battle') return;
+    const inventory = ['armory','roster'].includes(dialogMode)?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
     const pool = getBannerInfo(dialogMode);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.bannerPity?.[dialogMode],view.featuredGuaranteed,view.readOnly,view.rates.xpPerHour,dialogMode==='camp'?(view.offline?.id ?? JSON.stringify(view.offline)):'',result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -159,18 +191,19 @@ function paint(view) {
 }
 
 const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const node = (tag, content, className) => {
+    const element = document.createElement(tag);
+    if (content) element.textContent = content;
+    if (className) element.className = className;
+    return element;
+  };
+
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
   const chapter = part.chapters.find(entry => entry.id === readingChapter) || part.chapters.at(-1);
   readingPart = part.id;
   readingChapter = chapter.id;
-  const node = (tag, content, className) => {
-    const element = document.createElement(tag);
-    if (content) element.textContent = content;
-    if (className) element.className = className;
-    return element;
-  };
   const volumes = node('nav', '', 'story-volumes');
   volumes.setAttribute('aria-label', '選擇部別');
   for (const volume of progress.parts) {
@@ -183,7 +216,8 @@ function drawStory(container) {
     volumes.append(button);
   }
   const header = node('header', '', 'story-heading');
-  header.append(node('small', storyVolumes[part.id]), node('h3', part.title));
+  header.append(node('small', atlasPreview ? '遠征手記 · '+storyVolumes[part.id] : storyVolumes[part.id]), node('h3', part.title));
+  if (atlasPreview) header.append(node('span', '✦', 'folio-star'));
   const chapterNumber = part.chapters.indexOf(chapter) + 1;
   const switcher = node('div', '', 'story-switcher');
   const select = node('select');
@@ -207,7 +241,8 @@ function drawStory(container) {
   }
   const quote = node('blockquote', '「' + chapter.line + '」');
   quote.append(node('cite', chapter.speaker));
-  article.append(node('small', money(chapter.at) + ' m'), node('h3', chapter.title), node('p', chapter.body), quote);
+  const chapterLabel = (atlasPreview ? '第 '+chapterNumber+' 節 · ' : '')+money(chapter.at)+' m';
+  article.append(node('small', chapterLabel), node('h3', chapter.title), node('p', chapter.body), quote);
   const pagination = node('nav', '', 'story-pagination');
   pagination.setAttribute('aria-label', '翻閱已解鎖的章節');
   for (const [label, index] of [['上一節', chapterNumber - 2], ['下一節', chapterNumber]]) {
@@ -227,7 +262,8 @@ function drawStory(container) {
     goal = (next.partId === progress.currentPartId ? '下一節' : storyVolumes[next.partId] + '開篇') +
       ' · ' + money(next.at) + ' m　' + destination + '後解鎖。';
   }
-  container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
+  if (atlasPreview) container.replaceChildren(header, volumes, switcher, article, pagination, node('p', goal, 'story-goal'));
+  else container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
 }
 
 function drawDialog(v) {
@@ -236,7 +272,7 @@ function drawDialog(v) {
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v); return; }
-  if (['weapon','limited','featured'].includes(dialogMode)) { b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode);return; }
+  if (['weapon','limited','featured'].includes(dialogMode)) { const page=renderBannerPanel(v,dialogMode,undefined,true); if(page) b.innerHTML=poolStage(v,dialogMode,page.poster)+page.body; return; }
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
@@ -250,6 +286,7 @@ function drawDialog(v) {
   }
   if (dialogMode === 'story') { drawStory(b); return; }
   if (dialogMode === 'maps') {
+    if (atlasPreview) { b.innerHTML = renderRouteAtlas(v, selectedMap, dev); return; }
     const current = getDungeon(v.stage);
     b.innerHTML = '<p class="copy">每張地圖有三座路碑。擊敗首領後，小隊會沿路進入下一張。</p>' + DUNGEONS.map((d,i) =>
       '<article class="journal"><small>副本 ' + (i+1) + '　·　首輪 ' + i*300 + '–' + (i+1)*300 + ' m</small><h3>' + d.name + '</h3><p><strong>' + d.bossName + '</strong>　' + d.hint + '</p><div class="map-state">' +
@@ -258,9 +295,27 @@ function drawDialog(v) {
   }
   if(dialogMode==='help'){b.innerHTML=help;return;}
   if(dialogMode==='camp'){
-    const o=v.offline;
-    b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每小時每人累積 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
-    (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
+    const o = v.offline;
+    const caps = node('p', '已通過 '+money(v.bestDistance)+' m。每小時每人累積 '+money(v.rates.xpPerHour)+' 經驗，隊伍累積 '+money(v.rates.coinsPerHour)+' 金幣。最多存滿 12 小時。', 'copy');
+    if (!o) {
+      b.replaceChildren(caps, node('p', v.bestDistance ? '離線收益入帳後，可在這裡查看戰報。' : '通過第一座路碑後解鎖離線養成。', 'copy'));
+      return;
+    }
+    const receipt = node('article', null, 'journal');
+    const minutes = Math.floor(o.seconds / 60);
+    const duration = minutes < 1 ? '不到 1 分鐘' : minutes < 60 ? minutes+' 分鐘' : Math.floor(minutes / 60)+' 小時'+(minutes % 60 ? ' '+minutes % 60+' 分鐘' : '');
+    const heroes = o.heroes ?? [];
+    const xp = heroes.reduce((sum, h) => sum + (h.xpGained ?? o.xpPerHero ?? 0), 0);
+    const detail = node('details');
+    detail.append(node('summary', '隊員收益'));
+    for (const h of heroes) {
+      detail.append(node('p', h.name+' · Lv. '+h.from+(h.to !== h.from ? ' → '+h.to : '')+' · 經驗 +'+money(h.xpGained ?? o.xpPerHero ?? 0)));
+    }
+    receipt.append(node('small', '已入帳 · 離線 '+duration), node('h3', '上次歸隊'),
+      node('p', '全隊金幣 +'+money(o.coins)+' · 合計經驗 +'+money(xp)));
+    if (heroes.length) receipt.append(detail);
+    b.replaceChildren(receipt, caps);
+    return;
   }
   if(dialogMode==='roster'){
 
@@ -274,7 +329,7 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
-    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId);return;
+    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,rosterMarch);return;
   }
   const queen = ROSTER.find(h=>h.rarity==='RAINBOW');
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
@@ -282,19 +337,22 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? renderDrawResults(result) : '<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div></div>') +
-    '<section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
-    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
-    '<button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>招募機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details>' +
-    '<div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 首版典藏展示</small></div><button class="quiet" data-source="'+queen.sourceId+'">看設定 ↗</button></div>';
+  b.innerHTML = poolStage(v,'draw','<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small>'+(recruitPreview?'<h3>梨栖・玄羽</h3><p><b>UR</b> · 卡池代表</p>':'<h3>星圖相會</h3><p><b>UR</b>　梨栖・玄羽</p>')+'</div></div>') +
+    '<div class="pool-sheet"><section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
+    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>里程券單抽 <span>持有 '+v.tickets+' 張</span></button>' +
+    '<div class="pool-extra"><button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details></div>' +
+    (result ? '<details class="pool-last"><summary>查看上次招募結果</summary>'+renderDrawResults(result)+'</details>' : '') +
+    '<div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 典藏限定，不進招募池</small></div><button class="quiet" data-source="'+queen.sourceId+'">看設定 ↗</button></div></div>';
 }
 
 function openPanel(type,source=null){
+  cancelRosterDrag();
   if(type==='return-pool')type=chosenPool;
   if(Object.hasOwn(pools,type))chosenPool=type;
   trainer=null;
-  const titles={training:'隊員養成',armory:'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
+  const titles={training:'隊員養成',armory:'道具欄',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
+  if (type === 'maps') selectedMap = -1;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
   archiveSource=source;
@@ -303,6 +361,7 @@ function openPanel(type,source=null){
   el('panel-body').hidden = type === 'station';
   el('station-menu').hidden = type !== 'station';
   el('panel').dataset.screen = type;
+  el('pool-wallet').hidden = !Object.hasOwn(pools,type);
   el('panel-title').textContent=titles[type];
   if(!el('panel').open)el('panel').showModal();
   paint(session.snapshot());
@@ -321,12 +380,16 @@ function act(type,payload={}){
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
-  if (btn.dataset.storyPart || btn.dataset.storyChapter) {
+  if (btn.dataset.atlasMap !== undefined) {
+    selectedMap = Number(btn.dataset.atlasMap);
+    drawDialog(session.snapshot());
+    el('panel-body').querySelector('[data-atlas-map][aria-pressed=true]')?.focus({preventScroll:true});
+  } else if (btn.dataset.storyPart || btn.dataset.storyChapter) {
     if (btn.dataset.storyPart) { readingPart = btn.dataset.storyPart; readingChapter = ''; }
     else readingChapter = btn.dataset.storyChapter;
     paint(session.snapshot());
     el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
-  } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
+  } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;const wasPool=btn.closest('.pool-rail');openPanel(btn.dataset.open);if(wasPool)el('panel-body').querySelector('.pool-rail [aria-pressed=true]')?.focus({preventScroll:true});}
   else if(btn.dataset.inspect){
     inspectId=btn.dataset.inspect;
     paint(session.snapshot());
@@ -334,6 +397,23 @@ document.addEventListener('click',event=>{
     el('panel-body').querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
   }
   else if(btn.dataset.bannerKind)act('bannerDraw',{kind:btn.dataset.bannerKind,count:Number(btn.dataset.bannerCount),bannerId:btn.dataset.bannerId});
+  else if(btn.hasAttribute('data-manual-formation')){
+    const seat=el('panel-body').querySelector('.atlas-seats [aria-pressed="true"]');
+    seat?.scrollIntoView({block:'nearest'});
+    seat?.focus({preventScroll:true});
+  }
+  else if(btn.dataset.dragCandidate){
+    if (btn === lastDraggedGrip) return;
+    inspectId=btn.dataset.dragCandidate;
+    paint(session.snapshot());
+    const swap=el('panel-body').querySelector('[data-swap="'+inspectId+'"]');
+    if(swap){swap.scrollIntoView({block:'nearest'});swap.focus({preventScroll:true});}
+    else notice('先選上方同列的席位，再點換入。');
+  }
+  else if(btn.hasAttribute('data-member-equip') || btn.dataset.memberRemove){
+    const kit=btn.closest('[data-member-kit]');
+    act('equipWeapon',{weaponId:btn.dataset.memberRemove || kit.querySelector('select').value,heroId:btn.dataset.memberRemove?'':kit.dataset.memberKit});
+  }
   else if(btn.dataset.equipWeapon)act('equipWeapon',{weaponId:btn.dataset.equipWeapon,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});
   else if(btn.dataset.source)openPanel('archive',Number(btn.dataset.source));
   else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
@@ -374,6 +454,65 @@ document.addEventListener('click',event=>{
     started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
+// A dedicated grip keeps normal touch scrolling and card selection intact.
+let drag=null, lastDraggedGrip=null;
+const rosterBody=el('panel-body');
+function cancelRosterDrag(){
+  if(!drag)return;
+  cancelAnimationFrame(drag.frame);
+  drag.ghost?.remove();
+  rosterBody.querySelector('.atlas-drop-hover')?.classList.remove('atlas-drop-hover');
+  drag=null;
+}
+function dragTarget(x,y){return document.elementFromPoint(x,y)?.closest('[data-slot-select]');}
+function drawRosterDrag(){
+  if(!drag?.ghost)return;
+  const {x,y,ghost}=drag;
+  const bounds=rosterBody.getBoundingClientRect();
+  if(y<bounds.top+52)rosterBody.scrollTop-=10;
+  else if(y>bounds.bottom-52)rosterBody.scrollTop+=10;
+  ghost.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-120%)';
+  const to=dragTarget(x,y);
+  rosterBody.querySelector('.atlas-drop-hover:not(:hover)')?.classList.remove('atlas-drop-hover');
+  for(const seat of rosterBody.querySelectorAll('[data-slot-select]')){
+    seat.classList.toggle('atlas-drop-hover',seat===to);
+  }
+  drag.frame=requestAnimationFrame(drawRosterDrag);
+}
+rosterBody.addEventListener('pointerdown', e=>{
+  const grip=e.target.closest('[data-drag-candidate]');
+  if(!grip||drag||e.button!==0)return;
+  grip.setPointerCapture(e.pointerId);
+  drag={grip, active:e.pointerId, id:grip.dataset.dragCandidate, startX:e.clientX, startY:e.clientY,x:e.clientX,y:e.clientY};
+});
+rosterBody.addEventListener('pointermove', e=>{
+  if(drag?.active!==e.pointerId)return;
+  drag.x=e.clientX; drag.y=e.clientY;
+  if(!drag.ghost && Math.hypot(drag.x-drag.startX,drag.y-drag.startY)>7){
+    drag.ghost=document.createElement('span');
+    drag.ghost.className='atlas-drag-ghost';
+    drag.ghost.textContent=ROSTER.find(h=>h.id===drag.id).name;
+    el('panel').appendChild(drag.ghost);
+    drawRosterDrag();
+  }
+});
+rosterBody.addEventListener('pointerup', e=>{
+  if(drag?.active!==e.pointerId)return;
+  const {ghost,grip,id}=drag;
+  const to=ghost&&dragTarget(e.clientX,e.clientY);
+  cancelRosterDrag();
+  if(!ghost)return;
+  lastDraggedGrip=grip;
+  setTimeout(()=>{if(lastDraggedGrip===grip)lastDraggedGrip=null;},250);
+  if(!to)return;
+  const dest=Number(to.dataset.slotSelect), view=session.snapshot();
+  if(view.readOnly||view.phase==='battle'){notice('交戰或唯讀期間不能換人。');return;}
+  if(view.party[dest]?.row!==ROSTER.find(h=>h.id===id)?.row){notice('只能換入相同前後排的席位。');return;}
+  slot=dest; inspectId=id; act('swap',{slot,id});
+  rosterBody.querySelector('[data-slot-select="'+dest+'"]')?.focus({preventScroll:true});
+});
+rosterBody.addEventListener('pointercancel', cancelRosterDrag);
+rosterBody.addEventListener('lostpointercapture', cancelRosterDrag);
 el('panel-body').addEventListener('change', event => {
   if(event.target.matches('[data-party-sort]')){sort=event.target.value;paint(session.snapshot());return;}
   if (!event.target.matches('[data-story-select]')) return;
@@ -381,27 +520,31 @@ el('panel-body').addEventListener('change', event => {
   paint(session.snapshot());
   el('panel-body').querySelector('[data-story-select]').focus({preventScroll:true});
 });
-el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;});
+el('panel').addEventListener('close',()=>{cancelRosterDrag();dialogMode='';trainer=null;formationPreview=null;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function boot(){
   el('squad').innerHTML=[0,1,2,3].map(squadHtml).join('');
   el('dev-tray').hidden=!dev;
-  session=await openSession({dev});
-  scene=createScene(el('trail'));
+  session=await openSession({dev:dev||randomEncounters,randomEncounters});
+  scene=createScene(el('trail'),{castEncore});
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
-    if(playing && !reviewingFormation && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
+    if(playing && !reviewingFormation && !drag?.ghost && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
+    if(rosterMarch && !document.hidden && dialogMode==='roster' && el('panel').open && now-marchFrame>41){
+      marchFrame=now;paintRosterMarch(el('panel-body').querySelector('.march-preview canvas'),v.party,slot,now/1000,lessMotion.matches);
+    }
     if (!document.hidden) entry.update(v);
     requestAnimationFrame(frame);
   }
   paint(session.snapshot());
   entry.update(session.snapshot());
+  if(randomEncounters){el('entry-mode').hidden=false;el('entry-mode').textContent='隨機遭遇評測';}
   const firstScreen=search.get('screen');
   if (['roster','shop','draw'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);

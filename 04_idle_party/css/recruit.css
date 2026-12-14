@@ -1,0 +1,154 @@
+/* Game 04 recruit: purple card album silhouette, light paper, slanted pool tabs. */
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body {
+  padding-top:8px;
+  background:#f8f2ec;
+}
+#panel .pool-stage {position:relative;isolation:isolate;margin:0 -3px 10px}
+#panel .pool-stage :is(.summon-banner,.ars-poster) {
+  position:relative;min-height:clamp(164px,28dvh,252px);margin:0;overflow:hidden;
+  border-radius:16px 16px 38% 8%;border:0;background-color:#57348d;
+}
+#panel .pool-stage .summon-banner img {object-position:center 37%}
+#panel .pool-stage .summon-banner::before {background:linear-gradient(20deg,#27173eeb 0%,#37185466 31%,transparent 59%)}
+#panel .pool-stage :is(.summon-banner>div,.ars-caption) {padding-bottom:31px}
+#panel .pool-stage .ars-caption h3 {font-size:clamp(19px,5.4vw,26px)}
+#panel .pool-stage .summon-banner h3 {font-size:clamp(22px,6vw,29px);letter-spacing:.04em}
+#panel .pool-stage .summon-banner p b {color:#ffd5ed}
+#panel .pool-wallet {
+  display:flex;align-items:center;gap:1px;margin-inline:auto 6px;
+  background:#201232;box-shadow:0 1px 8px #140c28af;color:#ffe7fd;border:1px solid #e8b3ee81;
+  padding:0 0 0 8px;border-radius:10px 3px;font-size:12px;
+}
+#panel .pool-wallet[hidden] {display:none}
+#panel .pool-wallet span {white-space:nowrap}
+#panel .pool-wallet button {min-width:44px;min-height:44px;background:none;border:0;color:#f8b5df;font-size:18px;padding:0}
+#panel #panel-body .pool-rail {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;margin:-27px 7px 0;
+}
+#panel #panel-body .pool-rail button {
+  overflow:hidden;min-width:0;position:relative;min-height:58px;padding:0;
+  border:2px solid #fff3ff;border-radius:12px 4px 12px 4px;
+  color:white;background:#33366a;box-shadow:0 2px 5px #17123254;
+  transition:transform .16s ease-out,border-color .16s ease-out;
+}
+#panel #panel-body .pool-rail button:nth-child(2) {background:#6a416f}
+#panel #panel-body .pool-rail button:nth-child(3) {background:#20596c}
+#panel #panel-body .pool-rail button:nth-child(4) {background:#654357}
+#panel #panel-body .pool-rail button::before {content:none}
+#panel #panel-body .pool-rail button[aria-pressed="true"] {
+  transform:translateY(-4px);border-color:#ffd3eb;box-shadow:0 0 0 2px #674296,0 4px 12px #49218d78;
+}
+#panel .pool-rail img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:.68}
+#panel .pool-rail button:nth-child(n+3) img {object-fit:contain;object-position:center 5%}
+#panel .pool-rail span {
+  display:block;position:absolute;inset:auto 0 0;line-height:1.1;white-space:nowrap;
+  font-size:clamp(10px,3.4vw,13px);font-weight:800;letter-spacing:-.025em;padding:5px 0 4px;
+  background:#211530;color:#fff2ff;
+}
+#panel .pool-rail [aria-pressed="true"] span {background:#ffe0f3;color:#361b4c}
+#panel .pool-sheet {color:#292145}
+#panel .pool-sheet .pity {padding:8px 10px;margin:0 0 9px;background:#ece2f4;border-color:#d1bfdf}
+#panel .pool-sheet .pity span {color:#5c3283}
+#panel .pool-sheet .pity progress {width:100%;height:6px;accent-color:#7745a1;display:block;margin-top:7px}
+#panel .pool-sheet.ars-panel {border:0;background:none}
+#panel .pool-sheet .ars-sheet {padding:0 2px;background:none}
+#panel .pool-sheet .ars-dates {margin:0 0 5px}
+#panel .pool-sheet .ars-ledger {margin:0 0 9px}
+#panel .pool-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel .pool-actions button {
+  position:relative;isolation:isolate;min-width:0;min-height:57px;padding:5px 7px;
+  border:1px solid #51336c;border-radius:9px 3px;background:#3e2856;color:#fff1ff;cursor:pointer;
+}
+#panel .pool-actions button::before {content:none}
+#panel .pool-actions button:is([data-stone-draw="10"],[data-banner-count="10"]) {background:#45204b;color:#ffd0ed}
+#panel .pool-actions button:disabled {background:#e6dfec;color:#51445d;border-color:#cbc0d1;cursor:default}
+#panel .pool-actions button b,#panel .pool-actions button span {display:block;line-height:1.25}
+#panel .pool-actions button b {font-size:18px;font-weight:900;letter-spacing:.08em}
+#panel .pool-actions button span {font-size:11px;white-space:nowrap;color:inherit}
+#panel .pool-note {margin:6px 0 8px;line-height:1.35;font-size:11px;color:#5e4c6d}
+#panel .pool-sheet .ticket-draw {display:flex;gap:5px;align-items:center;justify-content:space-between;padding-inline:10px;min-height:44px}
+#panel .pool-extra {display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+#panel .pool-extra:has(details[open]) {display:block}
+#panel .pool-extra .source-link {flex:none;color:#4f3272}
+#panel .pool-extra .pool-odds {margin:0 0 0 auto;padding:0;border:0}
+#panel .pool-last {padding:8px 10px;background:#eee5f2;margin-bottom:8px;border-radius:8px}
+#panel :is(.pool-last,.journal) summary {cursor:pointer;min-height:44px;align-content:center}
+@media(prefers-reduced-motion:reduce) {#panel #panel-body .pool-rail button {transition:none}}
+
+/* Preview only: fourth-game recruit frontstage */
+body.recruit-frontstage #panel .pool-stage {--glow:#b566f9;--edge:#432769;--metal:#ffedaa;margin:0 -3px 7px}
+body.recruit-frontstage #panel .pool-stage[data-pool="featured"] {--glow:#e760a4;--edge:#482047;--metal:#ffd0e5}
+body.recruit-frontstage #panel .pool-stage[data-pool="weapon"] {--glow:#45a5c9;--edge:#183b58;--metal:#c9fbff}
+body.recruit-frontstage #panel .pool-stage[data-pool="limited"] {--glow:#ffab6b;--edge:#49243d;--metal:#ffe8a1}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) {
+  min-height:clamp(150px,29dvh,232px);background:
+    radial-gradient(ellipse at 73% 46%,var(--glow),transparent 65%),
+    linear-gradient(130deg,var(--edge),#1c1235);border-radius:14px 14px 0 0;
+}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster)::after {
+  content:"";pointer-events:none;position:absolute;inset:auto -4% -15px;height:29px;z-index:1;
+  border-radius:50% 52% 0 0 / 42% 52% 0 0;background:#f8f2ec;
+}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner>div,.ars-caption) {
+  max-width:54%;padding:7px 7px 23px;left:6px;bottom:0;z-index:2;
+  background:linear-gradient(90deg,#221635ed,#22163590 76%,transparent);border:0;
+}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) :is(h3,small,p) {margin:2px 0}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) small {color:var(--metal);font-weight:800}
+body.recruit-frontstage #panel .pool-stage .summon-banner h3 {font-size:clamp(18px,5.8vw,27px)}
+body.recruit-frontstage #panel #panel-body .pool-rail {margin:-12px 8px 0;z-index:3;gap:5px}
+body.recruit-frontstage #panel #panel-body .pool-rail button {min-height:46px}
+body.recruit-frontstage #panel #panel-body .pool-rail button[aria-pressed=true] {border-color:var(--metal);box-shadow:0 0 0 2px var(--edge)}
+body.recruit-frontstage #panel .pool-actions button:not(:disabled) {background:#ffdfa1;color:#3a223b;border-color:#bd915f}
+body.recruit-frontstage #panel .pool-actions button:is([data-stone-draw="10"],[data-banner-count="10"]):not(:disabled) {
+  color:#fff3ff;border-color:#ffc5ee;background:linear-gradient(145deg,#953a84,#50225f 72%);box-shadow:0 1px 0 #49205d;
+}
+body.recruit-frontstage #panel .pool-actions button {min-height:49px}
+body.recruit-frontstage #panel .pool-sheet .ars-ledger,body.recruit-frontstage #panel .pool-sheet .pity {margin-bottom:6px}
+body.recruit-frontstage #panel .pool-sheet .ars-dates {font-size:11px;margin:0 0 3px}
+body.recruit-frontstage #panel .pool-sheet .ars-guarantee {padding:3px 6px;margin:0 0 5px}
+body.recruit-frontstage #panel .pool-stage .ars-poster[data-poster="featured"] .ars-hero-art {object-position:68% 24%}
+
+/* Director pass: a different illustrated invitation in each of the four pools. */
+.recruit-frontstage #panel .pool-ornament {position:absolute;inset:0;width:100%;height:100%;color:var(--metal);pointer-events:none}
+body.recruit-frontstage #panel .pool-stage .summon-banner {isolation:isolate}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner img,.ars-hero-art,.ars-poster>.ars-weapon-image) {
+  inset:0 0 0 auto;width:72%;height:100%;z-index:0;background:transparent;
+  mask-image:linear-gradient(90deg,transparent,#000 19%);
+}
+body.recruit-frontstage #panel .pool-stage .summon-banner img {object-position:57% 27%}
+body.recruit-frontstage #panel .pool-stage .ars-hero-art {object-position:66% 26%}
+body.recruit-frontstage #panel .pool-stage .ars-poster>.ars-weapon-image {padding:9px 0 17px;box-sizing:border-box;filter:drop-shadow(2px 5px 6px #150c31b0)}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster)::before {inset:0;clip-path:none;z-index:1;background:linear-gradient(90deg,#1e133be8 0%,#24164888 29%,transparent 61%),linear-gradient(0deg,#20132ac9 0%,transparent 38%)}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner>div,.ars-caption) {max-width:58%;padding:5px 3px 28px 10px;background:none;color:#fff4fc;text-shadow:0 1px 5px #1b0d30}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) h3 {font:900 clamp(18px,5.7vw,27px)/1.1 "Noto Sans CJK TC",system-ui,sans-serif;letter-spacing:-.035em;color:#fff6fc}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) small {display:inline-block;color:#24172d;text-shadow:none;background:var(--metal);border-radius:5px 2px;padding:3px 5px;font:850 10.5px/1.15 system-ui}
+body.recruit-frontstage #panel .pool-stage :is(.summon-banner,.ars-poster) p {color:#ffebfd;font:700 clamp(10px,2.85vw,12px)/1.25 system-ui;margin-top:5px}
+body.recruit-frontstage #panel .ars-caption p span {display:inline-block;margin-inline-end:5px}
+body.recruit-frontstage #panel #panel-body .pool-rail button {min-height:50px}
+body.recruit-frontstage #panel #panel-body .pool-rail [aria-pressed=true] span {background:var(--metal);color:#261737}
+body.recruit-frontstage #panel #panel-body .pool-rail button:not([aria-pressed=true]) img {opacity:.54}
+body.recruit-frontstage #panel .pool-actions {gap:7px}
+body.recruit-frontstage #panel .pool-actions button:not(:disabled) {background:linear-gradient(145deg,#fff5c6,#f5cc83);box-shadow:inset 0 1px 0 #fff9e4,0 2px 0 #a87554}
+body.recruit-frontstage #panel .pool-actions button:is([data-stone-draw="10"],[data-banner-count="10"]):not(:disabled) {background:linear-gradient(147deg,#983978 0%,#692966 45%,#3d225f);box-shadow:inset 0 1px 0 #ffc2dc,0 2px 0 #552552}
+body.recruit-frontstage #panel .pool-actions button:focus-visible,body.recruit-frontstage #panel .pool-rail button:focus-visible {outline:2px solid #862e68;outline-offset:2px}
+/* Reveal inherits the same invitation's palette; artwork keeps the local rarity ink. */
+.recruit-frontstage .wish-reveal {border:1px solid #b68dd1;border-radius:16px 5px;background:radial-gradient(ellipse at 52% 42%,#664080,#2a1d4a 49%,#170e2c 88%);box-shadow:0 0 28px #92609a74,0 20px 48px #120a22b0}
+.recruit-frontstage .wish-reveal::backdrop {background:#170e2ad6}
+.recruit-frontstage .wish-reveal :is(.wish-top,.wish-foot) {background:#241433ea;border-block:1px solid #563875;color:#fff1fa}
+.recruit-frontstage .wish-stage {background-image:radial-gradient(1px 1px at 9% 27%,#ffd6ee,transparent),radial-gradient(1.5px 1.5px at 80% 54%,#f9df90,transparent);background-size:61px 71px,93px 105px}
+.recruit-frontstage .wish-orbit {border-color:#ffe29b;box-shadow:0 0 0 6px #52366e70,0 0 0 7px #ffe29b72,0 0 28px #dc92cf88}
+.recruit-frontstage .wish-back {border-color:#fee0a0;background:radial-gradient(circle at 52% 45%,#89599e 0,#432655 55%,#231634 90%);outline-color:#ffe2a19c}
+.recruit-frontstage .wish-back span {text-shadow:0 0 20px #f8c9ff,0 3px 1px #7b4466}
+.recruit-frontstage .wish-face {box-shadow:0 0 25px color-mix(in srgb,var(--wish-color) 55%,transparent),0 10px 22px #190f27}
+.recruit-frontstage .wish-caption {background:linear-gradient(transparent,#221337f5 52%)}
+.recruit-frontstage .wish-foot .wish-next {color:#3e2145;background:#ffdbaf}
+.recruit-frontstage .wish-foot .wish-next::before {content:none}
+
+/* All four pools use the same action treatment; override the shared arsenal paint layer. */
+body.recruit-frontstage #panel #panel-body .pool-actions button::before {content:none}
+body.recruit-frontstage #panel #panel-body .pool-actions button {font-style:normal}
+body.recruit-frontstage #panel #panel-body .pool-actions button b {font-size:18px;font-weight:900}
+body.recruit-frontstage #panel #panel-body .pool-actions button:disabled {
+  border:1px solid #cbc0d1;border-radius:9px 3px;background:#e6dfec;color:#51445d;
+}

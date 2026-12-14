@@ -1,4 +1,4 @@
-import {STONE_PACKS, STONES_PER_DRAW} from './shop.js';
+import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=star-pack-2';
 
 const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
@@ -10,16 +10,16 @@ export function renderShop(view, selectedId, receipt = '') {
   const status = receipt ? '<p class="shop-receipt" role="status">' + escape(receipt) + '</p>' : '';
   const selected = STONE_PACKS.find(pack => pack.id === selectedId);
   if (selected) {
-    return wallet + '<div class="shop-confirm"><h3>確認模擬儲值</h3><p>' + selected.name +
+    return wallet + '<div class="shop-confirm"><h3>購買星石</h3><p>' + selected.name +
       '含 <strong>' + number(selected.stones) + ' 星石</strong>，模擬售價 NT$' + selected.twd +
       '。此次實際扣款為 NT$0。</p><p>儲值後餘額 <strong>' + number(balance + selected.stones) +
       ' 星石</strong></p></div><div class="drawer-controls"><button data-cancel-pack>返回選購</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
-      (view.readOnly ? ' disabled' : '') + '>確認模擬儲值</button></div>';
+      (view.readOnly ? ' disabled' : '') + '>購買</button></div>';
   }
   return wallet + status + '<p class="rates">本商城採模擬儲值，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
-      pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
+      pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/'+(pack.art || 'stone-'+pack.id+'.webp')+'" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +
       number(pack.stones) + ' <span>星石</span></strong></span>' +
       '<span class="pack-price"><b>NT$' + pack.twd + '</b><span class="pack-pick">選購　›</span></span></button>').join('') +
@@ -28,12 +28,11 @@ export function renderShop(view, selectedId, receipt = '') {
 
 export function renderStoneDraw(view) {
   const balance = view.stones ?? 0;
-  return '<div class="copy"><p>星石餘額 <strong>' + number(balance) + '</strong>。星石與里程券共用保底進度。</p></div>' +
-    '<div class="drawer-controls">' + [1,10].map(count => {
+  return '<div class="pool-actions">' + [1,10].map(count => {
       const cost = count * STONES_PER_DRAW;
       return '<button data-stone-draw="' + count + '"' + (balance < cost || view.readOnly ? ' disabled' : '') +
-        '>' + (count === 1 ? '單抽' : '十連') + ' · ' + number(cost) + ' 星石</button>';
-    }).join('') + '<button data-open="shop">模擬儲值</button></div>';
+        '><b>' + (count === 1 ? '單抽' : '十連') + '</b><span>✦ ' + number(cost) + ' 星石</span></button>';
+    }).join('') + '</div><p class="pool-note">' + (!view.readOnly && balance < STONES_PER_DRAW ? '星石不足，單抽還差 '+number(STONES_PER_DRAW-balance)+'。' : '星石與里程券共用常駐保底。') + '</p>';
 }
 
 export function renderDrawResults(result) {
