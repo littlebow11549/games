@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》C22 入口讀取與歸隊面板](handoffs/2026-12-14-game04-kickoff.md#c22-entry)
+
 [《星之旅途》C20 標題鋼琴與 BGM 接入](handoffs/2026-12-14-game04-music.md)
 
 [《無盡之戰》I7 朱厭簡報取景](handoffs/2026-12-14-endless-war-zhuyan-brief-i7.md)

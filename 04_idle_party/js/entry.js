@@ -30,15 +30,16 @@ function setExpeditionLabel(button, label) {
   button.prepend(sticker);
 }
 
-export function createEntry({dev, music, start}) {
+export function createEntry({dev, music, compact=false, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
   const proceed = byId('entry-go');
   const guideKey = dev ? 'idle_party.guide.dev.v1' : 'idle_party.guide.v1';
-  let view, receipt, entered = false, guideSeen = false, mode = 'title';
+  let view, receipt, entered = false, guideSeen = false, mode = 'loading';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;
-  dialog.dataset.mode = 'title';
+  dialog.dataset.mode = mode;
+  if (compact) dialog.dataset.layout = 'compact';
   // The open markup covers the game while modules load. Native modality traps focus.
   dialog.close();
   dialog.showModal();
@@ -130,14 +131,14 @@ export function createEntry({dev, music, start}) {
       : hours + ' 小時' + (minutes % 60 ? ' ' + minutes % 60 + ' 分鐘' : '');
     const total = data.uniformXp === false;
     const xp = total ? data.heroes.reduce((sum, hero) => sum + hero.xpGained, 0) : data.xpPerHero;
-    section.append(element('p',duration + ' · 熟路訓練已入帳','entry-summary'));
+    section.append(element('p',compact ? '離線 ' + duration + '，訓練收益已入帳' : duration + ' · 熟路訓練已入帳','entry-summary'));
     const rewards = element('dl',undefined,'entry-rewards');
     for (const [label,value] of [['金幣',data.coins],[total ? '全隊經驗' : '每人經驗',xp]]) {
       const item = element('div');
       item.append(element('dt',label),element('dd','+' + number(value)));
       rewards.append(item);
     }
-    const {details, body} = fold('隊員收益');
+    const {details, body} = fold(compact ? '隊員明細' : '隊員收益');
     const party = element('ul', undefined, 'entry-return-party');
     for (const member of data.heroes) {
       const line = element('li');
@@ -184,11 +185,17 @@ export function createEntry({dev, music, start}) {
         receipt = state.offline;
         if (receipt.coins > 0 || receipt.xpPerHero > 0 || receipt.heroes.some(h=>h.xpGained>0)) showReturn(receipt);
       }
+      if (mode === 'loading') {
+        mode = 'title';
+        dialog.dataset.mode = mode;
+        music.sync();
+      }
       if (previous && previous.readOnly === state.readOnly && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;
       if (mode === 'title') {
         proceed.disabled = state.readOnly;
         const returning = isReturning(state);
+        dialog.dataset.returning = String(returning && !state.readOnly);
         setExpeditionLabel(proceed, state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});

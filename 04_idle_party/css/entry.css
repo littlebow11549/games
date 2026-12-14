@@ -161,3 +161,59 @@ body.entry-active {overflow:hidden}
 #entry-screen[data-mode=title] #entry-music {display:block;margin-inline-start:auto;flex:none;min-height:44px;padding:0 10px;background:#211934ea;color:#ffe2f4;border:1px solid #b994c0;border-radius:8px 3px;font:700 12px/1.2 system-ui}
 #entry-screen[data-mode=title] #entry-music[aria-pressed=false] {background:#332942;color:#e2d3ea}
 #entry-music:focus-visible {outline:2px solid #ffdc7e;outline-offset:2px}
+
+/* Real session readiness, not an artificial countdown. Keep the original title art. */
+#entry-loading {display:none}
+#entry-screen[data-mode="loading"] .entry-stage {
+ background-image:linear-gradient(0deg,#201735 0%,#211430a6 19%,transparent 48%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+ background-position:center,66% 37%;background-size:cover;
+}
+#entry-screen[data-mode="loading"] #entry-content {justify-content:flex-end;gap:9px}
+#entry-screen[data-mode="loading"] .entry-mark {order:-1;align-self:flex-start;width:min(74%,308px);margin:0}
+#entry-screen[data-mode="loading"] #entry-loading {
+ display:block;width:min(100%,314px);text-align:center;padding:11px 12px;margin:0 auto 8px;
+ border:1px solid #8b6298;border-radius:13px 4px;background:#231931ee;color:#fff4fb;
+}
+#entry-screen[data-mode="loading"] .entry-actions {display:none}
+.entry-loading p {margin:0;font:750 13px/1.5 system-ui;letter-spacing:.07em}
+.entry-loading-spark {display:inline-block;margin-inline-end:5px;color:#ffd191;animation:entry-spark 1.4s ease-in-out infinite}
+@keyframes entry-spark {50% {opacity:.5;transform:scale(.82)}}
+@media (prefers-reduced-motion:reduce) {.entry-loading-spark {animation:none}}
+
+/* Compact return: approved artwork and expedition lettering, a smaller info footprint. */
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] .entry-mark {
+ width:min(70%,280px);margin:0;
+}
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] #entry-content {gap:5px}
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] .entry-actions {
+ width:min(100%,324px);display:grid;grid-template-columns:minmax(0,1fr) 132px;
+ gap:8px;align-items:center;text-align:left;margin:0 auto 4px;padding:6px 8px 6px 12px;
+ border:1px solid #9c74a6;border-radius:13px 4px;background:#241934ed;box-sizing:border-box;
+}
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] #entry-location {
+ margin:0;font-size:12px;line-height:1.45;letter-spacing:0;color:#fff0f6;
+}
+#entry-screen[data-layout="compact"][data-mode="title"][data-returning="true"] #entry-go {min-height:44px}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-stage {
+ background-image:linear-gradient(0deg,#231331cf 0%,transparent 29%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card {
+ width:min(100%,344px);margin:0 auto 4px;padding:10px 12px 8px;gap:1px 9px;
+ background:#231733ef;border:1px solid #97699e;border-radius:13px 4px;box-shadow:0 4px 14px #170d2ba0;
+ --entry-action-width:132px;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card>small {
+ font-size:11px;letter-spacing:.025em;color:#e4c7ed;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card h2 {
+ font-size:19px;line-height:1.28;letter-spacing:.04em;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-summary {font-size:12px;margin:1px 0 3px}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-rewards {
+ gap:2px 14px;margin:0;padding:4px 0;border-block-start:1px solid #744c82;
+}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-rewards dd {font-size:14px;color:#ffe2a7}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-fold,
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-card .entry-primary {margin-top:0}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-fold summary {font-size:12px}
+#entry-screen[data-layout="compact"][data-mode="return"] .entry-detail-body {max-height:min(21dvh,145px)}
