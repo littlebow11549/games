@@ -81,5 +81,27 @@
       "04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-180.png",
       "04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-48.png"
     ]
+  },
+  {
+    "use": "手遊開場主視覺・梨栖與古道星燈",
+    "source": "04_idle_party/assets/source/pic/branding/star-journey-title-keyart.png",
+    "reference": [
+      "設定稿 #018",
+      "star-journey-locket-icon.png",
+      "idle_party_direction01_triptych.png"
+    ],
+    "tool": "ImageGen",
+    "source_sha256": "3e44ef6d6325920e1354fb3d1ac3b0abfc3b7d78b47085b40bfb122a4daa120c",
+    "pixels": [
+      1024,
+      1536
+    ],
+    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-title-keyart.webp",
+    "runtime_pixels": [
+      640,
+      960
+    ],
+    "runtime_bytes": 821092,
+    "runtime_sha256": "07e6f65bfa8bdbea837da128ae9d8ad458b6979029087c1e1c17c46ddb80e1f6"
   }
 ]

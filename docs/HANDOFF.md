@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》手機進場、戰鬥指揮與三部十八節主線](handoffs/2026-12-14-game04-kickoff.md#star-mobile-expedition) · [一般遊戲中心](https://littlebow11549.github.io/games/#games) · [遊戲入口](https://littlebow11549.github.io/games/04_idle_party/)。
+
 [《星之旅途》含 Logo 的梨栖圖示](handoffs/2026-12-14-game04-kickoff.md#journey-crest-icon)已列入一般首頁第四張試玩卡、遊戲分頁與手機主畫面。
 
 [《星之旅途》女性剪影紋章 Logo、心盒修稿與故事體系](handoffs/2026-12-14-game04-kickoff.md#star-story-system) · [三部主線寫作本](../04_idle_party/STORY_SYSTEM.md)。

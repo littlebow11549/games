@@ -1,0 +1,38 @@
+[
+  {
+    "part": 2,
+    "source": "source/pic/story/part-2.png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "sourceSha256": "c350d153a98a95001cb53db6867ded453ed19a0463a3fd92413445ef30b731ad",
+    "runtime": "runtime/pic/story/part-2.webp",
+    "runtimeSize": [
+      900,
+      600
+    ],
+    "runtimeBytes": 820864,
+    "runtimeSha256": "ea1f261953075876ca306d5218cb2fb4d117f602192296c12fd1aa364fa8867b",
+    "tool": "ImageGen",
+    "reference": "source/pic/reference/idle_party_direction01_triptych.png"
+  },
+  {
+    "part": 3,
+    "source": "source/pic/story/part-3.png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "sourceSha256": "9ddcf563a89051aef1e937bd7f3737134b15d9311ed298e674085f1e7721c196",
+    "runtime": "runtime/pic/story/part-3.webp",
+    "runtimeSize": [
+      900,
+      600
+    ],
+    "runtimeBytes": 1048794,
+    "runtimeSha256": "de331ece9af5dbb073512123fade51ecf2765a411c997bf9523d4d13f2c89e7c",
+    "tool": "ImageGen",
+    "reference": "source/pic/reference/idle_party_direction01_triptych.png"
+  }
+]

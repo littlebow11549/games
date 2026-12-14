@@ -1,8 +1,10 @@
 import {openSession} from './session.js';
+import {createEntry} from './entry.js';
 import {ROSTER, DRAW_RATES} from './model.js';
 import {DUNGEONS, getDungeon} from './dungeons.js';
-import {getChapters} from './story.js';
+import {getStoryProgress} from './story.js?v=star-mobile-1';
 import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js';
+import {showSummonReveal} from './summon-reveal.js';
 import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js';
 
@@ -11,13 +13,16 @@ const money = n => Math.floor(n).toLocaleString('zh-TW');
 const art = id => 'assets/runtime/pic/' + id + '.webp';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
+const entry = createEntry({dev, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
+const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
+let storyProgress, readingPart = '', readingChapter = '';
 const hintKey = dev ? 'idle_party.hint.dev.v1' : 'idle_party.hint.v1';
 let eliteTipSeen = false;
 try { eliteTipSeen = localStorage.getItem(hintKey) === 'yes'; } catch {}
-let noticeTimer, lastFrame = 0, lastHud = 0, prevOffline = null, dialogSignature = '';
+let noticeTimer, lastFrame = 0, lastHud = 0, dialogSignature = '';
 
 function notice(text) {
   clearTimeout(noticeTimer);
@@ -43,8 +48,10 @@ function paint(view) {
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
   if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
   if (lastDistance !== view.bestDistance) {
-    const entries = getChapters(view.bestDistance);
-    const chapter = entries[entries.length - 1];
+    storyProgress = getStoryProgress(view.bestDistance);
+    const part = storyProgress.parts.find(item => item.id === storyProgress.currentPartId);
+    const chapter = part.chapters.at(-1);
+    el('story-current').previousElementSibling.textContent = '主線手記 · ' + storyVolumes[part.id];
     el('story-current').textContent = chapter.title;
     el('story-excerpt').textContent = chapter.body;
     if (lastChapter && lastChapter !== chapter.id) notice('主線手記已更新 · ' + chapter.title);
@@ -106,8 +113,13 @@ function paint(view) {
   else if (started) el('cover').hidden = true;
   el('start').disabled = view.readOnly;
   if (dialogMode && el('panel').open) {
-    const signature=[dialogMode,slot,view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
-    if(signature!==dialogSignature){dialogSignature=signature;drawDialog(view);}
+    const signature = dialogMode === 'story'
+      ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
+      : [dialogMode,slot,view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+    if (signature !== dialogSignature) {
+      drawDialog(view);
+      dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
+    }
   }
 }
 
@@ -116,6 +128,77 @@ const recruitSkills = {
   yaocen: '突刺對裝甲敵人多造成 50% 技能傷害。',
   kuroha: '治療生命比例最低的存活隊員。生命剩 35% 以下時，回復量從最大生命的 35% 提高至 45%。'
 };
+function drawStory(container) {
+  const progress = storyProgress;
+  const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
+  const chapter = part.chapters.find(entry => entry.id === readingChapter) || part.chapters.at(-1);
+  readingPart = part.id;
+  readingChapter = chapter.id;
+  const node = (tag, content, className) => {
+    const element = document.createElement(tag);
+    if (content) element.textContent = content;
+    if (className) element.className = className;
+    return element;
+  };
+  const volumes = node('nav', '', 'story-volumes');
+  volumes.setAttribute('aria-label', '選擇部別');
+  for (const volume of progress.parts) {
+    const button = node('button', storyVolumes[volume.id]);
+    button.type = 'button';
+    button.dataset.storyPart = volume.id;
+    button.disabled = !volume.unlocked;
+    button.setAttribute('aria-pressed', String(volume.id === part.id));
+    button.append(node('small', volume.unlocked ? volume.unlocked + '／' + volume.total + ' 節' : '未解鎖'));
+    volumes.append(button);
+  }
+  const header = node('header', '', 'story-heading');
+  header.append(node('small', storyVolumes[part.id]), node('h3', part.title));
+  const chapterNumber = part.chapters.indexOf(chapter) + 1;
+  const switcher = node('div', '', 'story-switcher');
+  const select = node('select');
+  select.setAttribute('aria-label', '選擇已解鎖的章節');
+  select.dataset.storySelect = '';
+  part.chapters.forEach((entry, index) => {
+    select.add(new Option('第 ' + (index + 1) + ' 節 · ' + entry.title, entry.id));
+  });
+  select.value = chapter.id;
+  switcher.append(select);
+  const article = node('article', '', 'journal story-entry');
+  // The third illustration depicts the ending. Only its final entry may request it.
+  const picture = part.id === 'part-2' || (part.id === 'part-3' && chapter.at === 4500);
+  if (picture) {
+    const image = node('img', '', 'story-art');
+    image.loading = 'lazy';
+    image.alt = part.id === 'part-2' ? '夜裡的空渡口，對岸還亮著微光。' : '拂曉時藥船留在碼頭，兩岸以星鏡互相傳訊。';
+    image.addEventListener('error', () => image.remove(), {once:true});
+    image.src = 'assets/runtime/pic/story/' + part.id + '.webp';
+    article.append(image);
+  }
+  const quote = node('blockquote', '「' + chapter.line + '」');
+  quote.append(node('cite', chapter.speaker));
+  article.append(node('small', money(chapter.at) + ' m'), node('h3', chapter.title), node('p', chapter.body), quote);
+  const pagination = node('nav', '', 'story-pagination');
+  pagination.setAttribute('aria-label', '翻閱已解鎖的章節');
+  for (const [label, index] of [['上一節', chapterNumber - 2], ['下一節', chapterNumber]]) {
+    const button = node('button', label);
+    button.type = 'button';
+    const adjacent = part.chapters[index];
+    button.disabled = !adjacent;
+    if (adjacent) button.dataset.storyChapter = adjacent.id;
+    pagination.append(button);
+  }
+  let goal = '三部主線已全數收錄，可隨時回讀。';
+  if (!progress.complete && progress.next) {
+    const next = progress.next;
+    const destination = next.at % 300 === 0
+      ? '擊敗' + getDungeon(next.at / 100).bossName
+      : '通過路碑';
+    goal = (next.partId === progress.currentPartId ? '下一節' : storyVolumes[next.partId] + '開篇') +
+      ' · ' + money(next.at) + ' m　' + destination + '後解鎖。';
+  }
+  container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
+}
+
 function drawDialog(v) {
   const b = el('panel-body');
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
@@ -131,12 +214,7 @@ function drawDialog(v) {
       }).join('') + '</ol>' : '<p class="copy">尚無已記錄的招募。</p>') +
       '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
   }
-  if (dialogMode === 'story') {
-    const chapters = getChapters(v.bestDistance);
-    b.innerHTML = '<p class="copy">' + (v.bestDistance >= 1500 ? '第一部完。小隊可以繼續下一輪遠征。' : '首次通過路碑後，新的見聞會記進手記。') + '</p>' + chapters.slice().reverse().map(c =>
-      '<article class="journal"><small>' + c.at + ' m</small><h3>' + c.title + '</h3><p>' + c.body + '</p><blockquote>「' + c.line + '」<cite>' + c.speaker + '</cite></blockquote></article>'
-    ).join(''); return;
-  }
+  if (dialogMode === 'story') { drawStory(b); return; }
   if (dialogMode === 'maps') {
     const current = getDungeon(v.stage);
     b.innerHTML = '<p class="copy">每張地圖有三座路碑。擊敗首領後，小隊會沿路進入下一張。</p>' + DUNGEONS.map((d,i) =>
@@ -172,9 +250,11 @@ function drawDialog(v) {
 function openPanel(type,source=null){
   const titles={roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
+  if (type === 'story') { readingPart = ''; readingChapter = ''; }
   archiveSource=source;
   delete el('panel-body').dataset.content;
   dialogMode=type; dialogSignature=''; selectedPack=null; receipt='';
+  el('panel').dataset.screen = type;
   el('panel-title').textContent=titles[type];
   if(!el('panel').open)el('panel').showModal();
   paint(session.snapshot());
@@ -182,15 +262,22 @@ function openPanel(type,source=null){
 function act(type,payload={}){
   if(!session)return;
   const r=session.command(type,payload);
-  if ((type==='draw' || type==='stoneDraw') && r.ok) result=r;
+  const drawn = (type === 'draw' || type === 'stoneDraw') && r.ok;
+  if (drawn) result = r;
   if (type==='topUp') { selectedPack=null; receipt=r.message; }
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;}
   notice(r.message);paint(session.snapshot());
+  if (drawn) showSummonReveal(r, el('panel'));
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
-  if(btn.dataset.open)openPanel(btn.dataset.open);
+  if (btn.dataset.storyPart || btn.dataset.storyChapter) {
+    if (btn.dataset.storyPart) { readingPart = btn.dataset.storyPart; readingChapter = ''; }
+    else readingChapter = btn.dataset.storyChapter;
+    paint(session.snapshot());
+    el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
+  } else if(btn.dataset.open)openPanel(btn.dataset.open);
   else if(btn.dataset.source)openPanel('archive',Number(btn.dataset.source));
   else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
   else if (btn.dataset.pack) { selectedPack=btn.dataset.pack; receipt=''; paint(session.snapshot()); }
@@ -212,6 +299,12 @@ document.addEventListener('click',event=>{
     started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
+el('panel-body').addEventListener('change', event => {
+  if (!event.target.matches('[data-story-select]')) return;
+  readingChapter = event.target.value;
+  paint(session.snapshot());
+  el('panel-body').querySelector('[data-story-select]').focus({preventScroll:true});
+});
 el('panel').addEventListener('close',()=>{dialogMode='';});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
@@ -223,18 +316,19 @@ async function boot(){
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
-    if(playing&&!document.hidden)session.tick(dt);
+    if(playing&&!entry.open&&!document.hidden)session.tick(dt);
     const v=session.snapshot();
-    if(!document.hidden)scene.render(v,now/1000);
+    if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
-    if(v.offline&&v.offline!==prevOffline&&!document.hidden){
-      prevOffline=v.offline;openPanel('camp');
-    }
+    if (!document.hidden) entry.update(v);
     requestAnimationFrame(frame);
   }
-  paint(session.snapshot());requestAnimationFrame(frame);
+  paint(session.snapshot());
+  entry.update(session.snapshot());
+  requestAnimationFrame(frame);
 }
 boot().catch(error=>{
+  entry.fail(error.message);
   setCover('遠征暫時無法啟動',error.message+'。請允許網站儲存資料後重新整理。','無法出發',true);
   el('start').disabled=true;console.error(error);
 });

@@ -4,9 +4,20 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
-<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css"><link rel="stylesheet" href="css/shop.css"><link rel="stylesheet" href="css/archive.css">
+<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=star-mobile-1"><link rel="stylesheet" href="css/shop.css?v=star-mobile-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/mobile-shell.css"><link rel="stylesheet" href="css/entry.css">
 </head>
-<body>
+<body class="entry-active">
+<dialog id="entry-screen" open aria-label="星之旅途進場">
+<div class="entry-stage">
+  <header class="entry-top"><a id="entry-home" href="../">‹ 遊戲中心</a><span id="entry-mode" hidden>評測存檔</span></header>
+  <div id="entry-content">
+    <h1 class="entry-mark"><img src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途" width="768" height="349"></h1>
+    <section class="entry-actions" aria-label="遠征入口">
+      <p id="entry-location"></p><button type="button" class="entry-primary" id="entry-go" disabled>開啟遠征存檔</button>
+    </section>
+  </div>
+</div>
+</dialog>
 <header class="top"><a class="brand" href="./"><span>星之旅途</span></a><div class="wallet"><span title="金幣"><i>◈</i> <strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><i>✧</i> <strong id="stones">0</strong> 星石</button><button data-open="draw"><i>▱</i> <strong id="tickets">0</strong> 里程券</button></div></header>
 <main><section class="atlas" aria-labelledby="trail-title">
 <div class="trail-header"><div><small id="map-count">副本 1 / 5</small><h1 id="trail-title">霧嶺古道</h1></div><button class="quiet" data-open="maps">遠征地圖 ↗</button></div>
@@ -28,8 +39,9 @@
 <nav class="station" aria-label="驛站服務"><button data-open="shop">星石商城</button><button data-open="archive">設定集典藏</button><button data-open="help">操作說明</button></nav>
 <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
 </aside></main>
-<footer><span>星之旅途 · 確認期試玩</span><a href="https://littlebow11549.github.io/games/">返回遊戲中心 ↗</a></footer>
-<dialog id="panel"><div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div><div id="panel-body"></div></dialog>
+<nav id="game-dock" aria-label="遊戲主選單" hidden></nav>
+<footer><span>星之旅途</span><a href="https://littlebow11549.github.io/games/">返回遊戲中心 ↗</a></footer>
+<dialog id="panel" aria-labelledby="panel-title"><div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div><div id="panel-body"></div></dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=star-mobile-1"></script><script type="module" src="js/mobile-shell.js"></script>
 </body></html>

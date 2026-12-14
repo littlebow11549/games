@@ -1,0 +1,153 @@
+import {getDungeon} from './dungeons.js';
+
+const byId = id => document.getElementById(id);
+const number = value => Math.floor(value).toLocaleString('zh-TW');
+const portrait = hero => 'assets/runtime/pic/' + encodeURIComponent(hero.id) + '.webp';
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+export function createEntry({dev, start}) {
+  const dialog = byId('entry-screen');
+  const content = byId('entry-content');
+  const proceed = byId('entry-go');
+  const guideKey = dev ? 'idle_party.guide.dev.v1' : 'idle_party.guide.v1';
+  let view, receipt, entered = false, guideSeen = false, mode = 'title';
+  try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
+  byId('entry-mode').hidden = !dev;
+  byId('entry-home').href = '../?preview=1&game=star-journey';
+  dialog.dataset.mode = 'title';
+  // The open markup covers the game while modules load. Native modality traps focus.
+  dialog.close();
+  dialog.showModal();
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    if (mode === 'guide' && !view?.readOnly) enter();
+  });
+
+  function enter() {
+    if (!view || view.readOnly) return;
+    if (!guideSeen) {
+      guideSeen = true;
+      try { localStorage.setItem(guideKey, 'yes'); } catch {}
+    }
+    entered = true;
+    mode = 'game';
+    dialog.close();
+    document.body.classList.remove('entry-active');
+    document.body.classList.add('entry-admitted');
+    start();
+    const focus = byId('pause');
+    if (focus && !focus.disabled) focus.focus({preventScroll:true});
+  }
+
+  function button(label, action, className) {
+    const node = element('button', label, className);
+    node.type = 'button';
+    node.addEventListener('click', action);
+    return node;
+  }
+
+  function card(kind, category, title) {
+    mode = kind;
+    dialog.dataset.mode = kind;
+    const section = element('section', undefined, 'entry-card');
+    const heading = element('h2', title);
+    heading.tabIndex = -1;
+    section.append(element('small', category), heading);
+    content.replaceChildren(section);
+    heading.focus({preventScroll:true});
+    return section;
+  }
+
+  function showGuide() {
+    const section = card('guide','第一章 · 霧嶺古道','找回失聯的車隊');
+    section.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。沿古道走到第一座路碑，看看車隊留下了什麼。'));
+    const troop = element('div', undefined, 'entry-troop');
+    for (const hero of view.party) {
+      const figure = element('figure');
+      const img = element('img');
+      img.src = portrait(hero);
+      img.alt = '';
+      const caption = element('figcaption');
+      caption.append(element('strong',hero.name),element('span',hero.row === 'front' ? '前排' : '後排'));
+      figure.append(img,caption);
+      troop.append(figure);
+    }
+    section.append(troop,element('p','四人會自動行軍、遇敵出招。想親自抓時機，可把某位隊員切到「留招」，等敵人蓄力時點技能。'),
+      button('帶隊出發',enter,'entry-primary'));
+  }
+
+  function showReturn(data) {
+    if (!dialog.open) {
+      if (byId('panel').open) byId('panel').close();
+      document.body.classList.add('entry-active');
+      dialog.showModal();
+    }
+    const section = card('return','離線養成','遠征小隊歸隊');
+    const minutes = Math.floor(data.seconds/60);
+    const duration = minutes < 1 ? '不到 1 分鐘' : minutes < 60 ? minutes+' 分鐘' :
+      Math.floor(minutes/60)+' 小時 '+minutes%60+' 分鐘';
+    section.append(element('p','在已通過的路段訓練了'+ duration +'。以下收益已入帳。'));
+    const rewards = element('dl', undefined, 'entry-rewards');
+    for (const [label,value] of [['全隊金幣',data.coins],['每位隊員經驗',data.xpPerHero]]) {
+      const item = element('div');
+      item.append(element('dt',label),element('dd','+'+number(value)));
+      rewards.append(item);
+    }
+    const party = element('ul', undefined, 'entry-return-party');
+    for (const member of data.heroes) {
+      const line = element('li');
+      line.append(element('span',member.name),element('span',member.from===member.to ?
+        'Lv.'+member.to : 'Lv.'+member.from+' → '+member.to));
+      party.append(line);
+    }
+    section.append(rewards,party,button('繼續遠征',enter,'entry-primary'));
+  }
+
+  function isReturning(state) {
+    return dev || guideSeen || state.distance > 0 || state.bestDistance > 0 || state.phase !== 'march' ||
+      state.seq > 1 || state.tickets > 0 || state.stones > 0 || state.coins > 0 || state.party.some(hero => hero.hold);
+  }
+  proceed.addEventListener('click', () => {
+    if (!view || view.readOnly) return;
+    if (isReturning(view)) enter();
+    else showGuide();
+  });
+  const skip = button('跳過引導，直接出發',enter,'entry-dismiss');
+  skip.hidden = true;
+  proceed.after(skip);
+
+  return {
+    get open() { return dialog.open; },
+    update(state) {
+      const previous = view;
+      view = state;
+      if (!state.readOnly && state.offline && state.offline !== receipt && !document.hidden) {
+        receipt = state.offline;
+        if (receipt.coins > 0 || receipt.xpPerHero > 0) showReturn(receipt);
+      }
+      if (previous && previous.readOnly === state.readOnly && previous.stage === state.stage &&
+          previous.distance === state.distance && previous.phase === state.phase) return;
+      if (mode === 'title') {
+        proceed.disabled = state.readOnly;
+        const returning = isReturning(state);
+        proceed.textContent = state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途';
+        skip.hidden = returning || state.readOnly;
+        if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
+        byId('entry-location').textContent = returning ? getDungeon(state.stage).name+'　·　'+number(state.distance)+' m' : '';
+      } else if (!entered || mode === 'return') {
+        const primary = content.querySelector('.entry-primary');
+        if (primary) primary.disabled = state.readOnly;
+      }
+    },
+    fail(message) {
+      const section = card('error','遠征存檔','暫時無法出發');
+      section.append(element('p',message),button('重試',()=>location.reload(),'entry-primary'));
+    }
+  };
+}
