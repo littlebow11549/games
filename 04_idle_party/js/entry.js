@@ -30,7 +30,7 @@ function setExpeditionLabel(button, label) {
   button.prepend(sticker);
 }
 
-export function createEntry({dev, start}) {
+export function createEntry({dev, music, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
   const proceed = byId('entry-go');
@@ -42,6 +42,7 @@ export function createEntry({dev, start}) {
   // The open markup covers the game while modules load. Native modality traps focus.
   dialog.close();
   dialog.showModal();
+  music.sync();
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     const expanded = content.querySelector('details[open]');
@@ -59,7 +60,9 @@ export function createEntry({dev, start}) {
     }
     entered = true;
     mode = 'game';
+    dialog.dataset.mode = mode;
     dialog.close();
+    music.sync();
     document.body.classList.remove('entry-active');
     document.body.classList.add('entry-admitted');
     start();
@@ -77,6 +80,7 @@ export function createEntry({dev, start}) {
   function card(kind, category, title) {
     mode = kind;
     dialog.dataset.mode = kind;
+    music.sync();
     const section = element('section', undefined, 'entry-card');
     const heading = element('h2', title);
     heading.tabIndex = -1;
@@ -166,7 +170,9 @@ export function createEntry({dev, start}) {
       if (mode !== 'title') return false;
       entered=true;
       mode='game';
+      dialog.dataset.mode = mode;
       dialog.close();
+      music.sync();
       document.body.classList.remove('entry-active');
       document.body.classList.add('entry-admitted');
       return true;

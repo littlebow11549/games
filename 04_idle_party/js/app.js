@@ -1,8 +1,9 @@
+import {mountMusic} from './music.js?v=music-b1';
 import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
 import {openSession} from './session.js?v=atlas-1';
-import {createEntry} from './entry.js?v=star-live-1';
+import {createEntry} from './entry.js?v=music-b1';
 import {recommendFormation} from './formation.js?v=atlas-1';
 import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
@@ -17,7 +18,8 @@ const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
-const entry = createEntry({dev, start: () => el('start').click()});
+const music = mountMusic();
+const entry = createEntry({dev, music, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
@@ -53,6 +55,7 @@ function setCover(title, text, action, paused) {
 }
 
 function paint(view) {
+  music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
   const dungeon = getDungeon(view.stage);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
