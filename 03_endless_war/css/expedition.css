@@ -45,7 +45,7 @@
 body #title .title-action-halo {filter:none;}
 html body #title #title-start[data-caption]:enabled {
   position:relative;justify-content:center;text-align:center;
-  background:url("./expedition-arrow.svg") right 11% center / clamp(19px,6.5vw,28px) auto no-repeat,
+  background:url("./start-arrow-gold.svg") right 11% center / clamp(19px,6.5vw,28px) auto no-repeat,
     url("./start-plate.svg") center / 88% 100% no-repeat;
   background-origin:border-box;background-clip:border-box;
   padding:13px 0 3px;border:0;box-shadow:none;clip-path:none;line-height:1;
