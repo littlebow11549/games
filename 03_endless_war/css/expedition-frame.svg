@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 100" preserveAspectRatio="none">
   <defs>
     <linearGradient id="ink" x2=".7" y2="1">
-      <stop stop-color="#33172f"/><stop offset=".36" stop-color="#1d1120"/><stop offset=".74" stop-color="#21121f"/><stop offset="1" stop-color="#38152c"/>
+      <stop stop-color="#29233a"/><stop offset=".36" stop-color="#121524"/><stop offset=".74" stop-color="#191928"/><stop offset="1" stop-color="#342332"/>
     </linearGradient>
     <linearGradient id="edge">
-      <stop stop-color="#fb499f"/><stop offset=".25" stop-color="#ffc7e7"/><stop offset=".47" stop-color="#a83272"/><stop offset="1" stop-color="#fa63b0"/>
+      <stop stop-color="#ffb83c"/><stop offset=".25" stop-color="#fff1a5"/><stop offset=".47" stop-color="#b66815"/><stop offset="1" stop-color="#ffc348"/>
     </linearGradient>
   </defs>
-  <path fill="#5e1a42" d="M4 4H423L440 0 421 84 405 98H9L0 100 6 81 5 80 17 22Z"/>
+  <path fill="#7d4216" d="M4 4H423L440 0 421 84 405 98H9L0 100 6 81 5 80 17 22Z"/>
   <path fill="url(#ink)" d="M5 4H423L439 1 420 83 403 94H10L1 98 8 79 5 80 17 21Z"/>
   <path fill="url(#edge)" d="M7 6H421L437 2 427 13 426 8H29L19 12ZM1 96 9 92H218L224 89H405L420 82 405 91H225L219 94H9Z"/>
-  <path fill="#f884bf" d="M4 6 16 20 15 23ZM14 88H126L117 90H13Z"/>
-  <path fill="#ffcae9" d="M207 11H347L333 12Z"/>
-  <path fill="#e53f9c" d="M6 77 13 75 6 79ZM436 5 423 55 427 33Z"/>
+  <path fill="#ffd166" d="M4 6 16 20 15 23ZM14 88H126L117 90H13Z"/>
+  <path fill="#fff6c5" d="M207 11H347L333 12Z"/>
+  <path fill="#f5981e" d="M6 77 13 75 6 79ZM436 5 423 55 427 33Z"/>
 </svg>

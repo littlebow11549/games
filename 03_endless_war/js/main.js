@@ -120,8 +120,7 @@ async function boot() {
   progress(68);
   flags.director = await loadCityScript(fetchJson);
   applyDom(document);
-  const expedition = q.get('buttons') === 'pink';
-  if (expedition) {
+  {
     const start = $('#title-start');
     const label = document.createElement('span');
     label.textContent = start.textContent;
@@ -259,7 +258,7 @@ async function boot() {
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
     const actionKey = levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue';
     $('#menu-start span').textContent = t(actionKey);
-    if (expedition) $('#menu-start').dataset.caption = lang === 'en' ? 'MISSION' : ({
+    $('#menu-start').dataset.caption = lang === 'en' ? 'MISSION' : ({
       'menu.start':'START MISSION', 'quick.story':'STORY RUN',
       'story.duel':'STORY & DUEL', 'story.continue':'CONTINUE STORY',
     })[actionKey];

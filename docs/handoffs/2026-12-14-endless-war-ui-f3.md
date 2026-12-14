@@ -116,10 +116,18 @@
 
 ## PINK H4
 
-[按鈕造型與操作位置示意](ew-pink-h4.svg) 使用此次向量素材和原技能圖案繪製，並非瀏覽器實拍。
+[H5 金黃修正版示意](ew-gold-h5.svg) 使用此次向量素材和原技能圖案繪製，並非瀏覽器實拍。
 
 以 fdaecdd6 為基準，review/ew-pink-h4 獨立試稿。依使用者圈選大招與閃避對調，角色技能與合體對調。另依使用者圈選將評測第一排和第二排對調。總監 b4_director 指派 game-ui 及工程中央承辦，game_qa 唯讀複核。採 game-workflow 的獨立預覽、三語與評測，threejs-game-ui-designer 的觸控、焦點、版面與對比。雲端執行器未能啟動，改用 GitHub 和靜態核驗，未經瀏覽器實測或使用者核准，不替換預設。
 
 - 從此分支啟動 HTTP，遊戲首頁加 ?lang=zh-Hant&buttons=pink，測首關加 ?lang=zh-Hant&buttons=pink&quickpass=1&show=skills&stage=1-1。移除 buttons=pink 恢復原樣。js/version.js 僅當開關啟用載入 css/expedition.css。js/main.js 保留按鈕本身及原語系，英文小標跟隨選關動作和浮層主鍵，窄分頁與含技能說明的雙行按鍵採精簡版。js/ui/quick-pass.js 切換評測時保留 buttons=pink。
 - css/expedition-frame.svg、expedition-arrow.svg、radar-frame.svg 為本版自繪向量，用於粉黑主按鈕、雙箭頭和青綠小地圖。戰鬥小地圖沿用既有 SVG 座標、玩家標記及展開操作。保留紅色危險、次要與禁用動作。評測 CSS 將第三、四顆調到上排，無首領時巨獸戰跨欄；不改事件與 nth-child 圖示。支援 reading-flow 的瀏覽器依格線走焦點，舊版仍依原 DOM 順序。
 - 已靜態核驗開關、語系鍵、位置、引用與 JS 語法。瀏覽器恢復後，在 03_endless_war 執行 node tools/qa/expedition.cjs http://localhost:8080/index.html /tmp/h4 驗 320、390、375、360 寬截圖與按鍵命中，另驗首領及故事關、窄螢幕長字和鍵盤順序。未動橫式、搖桿、戰鬥規則和存檔。
+
+## GOLD H5
+
+2026 年 12 月 14 日使用者要求正式發布，且維持金黃色。20261214h5 以 H3 為線上基準，取 H4 斜切板、雙箭頭、位置與小地圖。H4 粉黑版為歷史試稿。js/version.js 預設載入 css/expedition.css，js/main.js 不需 buttons 參數。繁中首頁為 700 字重、純金黃字、無描邊及陰影。地圖展開時地名置中，去除壓字的裝飾線。未調整方向、畫幅、技能數值、劇情及音樂。
+
+- 總監 b4_director、獨立 game_qa、中央承辦。依 game-workflow、threejs-game-ui-designer 與 threejs-qa-release 核對觸控、字樣與預設入口。按鍵上大招、下閃避、左下角色技能、右下合體。評測首排巨獸與首領，次排進關與劇情。
+- 在 03_endless_war 啟動 HTTP 後跑 node tools/qa/expedition.cjs http://127.0.0.1:8047/index.html /tmp/H5 。395 單元測試通過。Chromium 320 與 390 實點七鍵、展開、評測換排與無首領跨欄，390 複驗首頁及地名。未測實機。稀疏檢出無齊備美術歷史原檔，完整閘門的交付檢查及預設 Playwright 執行檔檢查未通過。介面測試另用系統 Chromium。
+- [正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h5&lang=zh-Hant) · [參考圖庫](../references/game-images/README.md)。設定集依 H5 截圖獨立交付，技能合併成兩頁，不變更舊版追蹤基準。

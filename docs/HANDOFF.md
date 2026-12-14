@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[《無盡之戰》粉黑按鈕、蜂巢鍵、評測換排與戰鬥地圖](handoffs/2026-12-14-endless-war-ui-f3.md#pink-h4)　獨立試稿，正式站 H3 不變。
+[《無盡之戰》H5 金黃主按鈕、戰鬥地圖與操作換排](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h5) · [遊戲參考圖庫](references/game-images/README.md)
 
 [《無盡之戰》開始遊戲按鈕去框](handoffs/2026-12-14-endless-war-ui-f3.md#title-h3)　僅抑制首頁自動聚焦框，保留鍵盤指示。
 
