@@ -1,0 +1,110 @@
+{
+  "game": "04_idle_party",
+  "note": "各項只代表已登錄的自動檢查。空項明列 NO-CHECK；人工、真機與使用者驗收見交接。",
+  "modules": {
+    "01": {
+      "name": "企劃確認",
+      "owner": "central-plan",
+      "checks": []
+    },
+    "02": {
+      "name": "參考與風格方向",
+      "owner": "game-style",
+      "checks": []
+    },
+    "03": {
+      "name": "程式骨架與本機存檔",
+      "owner": "game-engineering",
+      "checks": [
+        {
+          "id": "shop-test",
+          "cmd": "node 04_idle_party/tools/shop-test.mjs"
+        }
+      ]
+    },
+    "04": {
+      "name": "美術需求與收檔",
+      "owner": "game-art-intake",
+      "checks": []
+    },
+    "05": {
+      "name": "副本與路段",
+      "owner": "game-scene",
+      "checks": [
+        {
+          "id": "dungeons-test",
+          "cmd": "node 04_idle_party/tools/dungeons-test.mjs"
+        }
+      ]
+    },
+    "06": {
+      "name": "角色與招募",
+      "owner": "game-character",
+      "checks": [
+        {
+          "id": "recruits-test",
+          "cmd": "node 04_idle_party/tools/recruits-test.mjs"
+        }
+      ]
+    },
+    "07": {
+      "name": "戰鬥與編隊",
+      "owner": "game-combat",
+      "checks": [
+        {
+          "id": "model-test",
+          "cmd": "node 04_idle_party/tools/model-test.mjs"
+        },
+        {
+          "id": "formation-test",
+          "cmd": "node 04_idle_party/tools/formation-test.mjs"
+        }
+      ]
+    },
+    "08": {
+      "name": "特效與演出",
+      "owner": "game-vfx",
+      "checks": []
+    },
+    "09": {
+      "name": "過場與劇情",
+      "owner": "game-cinematic",
+      "checks": [
+        {
+          "id": "story-test",
+          "cmd": "node 04_idle_party/tools/story-test.mjs"
+        }
+      ]
+    },
+    "10": {
+      "name": "介面與操作",
+      "owner": "game-ui",
+      "checks": [
+        {
+          "id": "portrait-test",
+          "cmd": "python3 04_idle_party/tools/portrait-test.py"
+        }
+      ]
+    },
+    "11": {
+      "name": "音訊",
+      "owner": "game-audio",
+      "checks": []
+    },
+    "12": {
+      "name": "效能與載入",
+      "owner": "game-performance",
+      "checks": []
+    },
+    "13": {
+      "name": "整體品質複核",
+      "owner": "game-qa",
+      "checks": []
+    },
+    "14": {
+      "name": "發行與交接",
+      "owner": "central-release",
+      "checks": []
+    }
+  }
+}

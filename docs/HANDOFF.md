@@ -2,7 +2,7 @@
 
 [《無盡之戰》20261214f3 正式發布](handoffs/2026-12-14-endless-war-ui-f3.md)　三人近景主選單、評測關卡場景、遊戲中心橫幅、雙段讀取、隊列血量與鬥氣碰撞。
 
-[《星之旅途》全平台直式 H5 與自動編隊](handoffs/2026-12-14-game04-kickoff.md#star-portrait-formation)已取代原桌機雙欄規格。
+[《星之旅途》全平台直式 H5 與自動編隊](handoffs/2026-12-14-game04-kickoff.md#star-portrait-formation)已取代原桌機雙欄規格。公開站已驗證，總閘門目前 6/14 模組通過，另八個模組待補檢查。
 
 [《星之旅途》手機進場、戰鬥指揮與三部十八節主線](handoffs/2026-12-14-game04-kickoff.md#star-mobile-expedition) · [一般遊戲中心](https://littlebow11549.github.io/games/#games) · [遊戲入口](https://littlebow11549.github.io/games/04_idle_party/)。
 
