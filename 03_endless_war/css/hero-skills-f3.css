@@ -281,3 +281,11 @@ body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_shipo_] { fi
   background:radial-gradient(circle at 40% 30%,#516682,#243651 58%,#101728);
   box-shadow:0 2px 5px #040a18b0,inset 0 0 0 2px #131c33;
 }
+
+/* Guide-only symbols for the existing lock and interact controls. */
+.ew-guide .guide-symbol {
+  display:grid;place-items:center;color:#a8e5e4;
+  background:#15343e;border:1px solid #6da7ad;border-radius:5px;
+  font:900 22px/1 var(--display,system-ui);
+}
+.ew-guide .guide-symbol svg {width:63%;height:63%;overflow:visible;}

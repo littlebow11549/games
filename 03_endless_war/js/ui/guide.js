@@ -5,14 +5,15 @@ import { heroImage, setHudIcon } from './hud.js';
 const pages = {
   basics: [
     ['move', 'portraits/avatar_weiyan.webp', 'WASD / ↑ ↓ ← →'],
-    ['strike', 'icon_skill_weiyan_atk', 'J   ·   K / R'],
+    ['strike', '@attack', 'J   ·   K / R'],
     ['dodge', 'icon_skill_dodge', 'Space / Shift'],
-    ['use', 'icon_skill_switch', 'E   ·   H / T / Y   ·   Esc / P'],
+    ['lock', '@target', 'H / T / Y'],
+    ['use', '@interact', 'E   ·   Esc / P'],
   ],
   resonance: [
-    ['cast', 'icon_skill_weiyan_ult', 'L / F / O'],
+    ['cast', '@ultimate', 'L / F / O'],
     ['swap', 'icon_skill_switch', 'U / Tab / 1–3'],
-    ['bond', 'icon_skill_bond_weiyan_shenting', 'U  →  G'],
+    ['bond', 'icon_skill_bond_weiyan_shenting', 'U / Tab / 1–3  →  G'],
   ],
   giant: [
     ['help', 'portraits/avatar_baizhi.webp', 'Space  →  1–5'],
@@ -56,15 +57,18 @@ function showSkills(game, panel) {
     const list = node('div','hero-actions');
     const skill = slot => hero.skills.find(s => s.slot === slot);
     for (const [label, move, keys] of [
-      ['guide.attack',hero.attack,'J'], ['guide.tap',skill('tap'),'K / R'], ['act.resonance',hero.ult,'L / F / O'],
+      ['guide.attack',hero.attack,'J'], ['guide.tap',skill('tap'),'K / R'],
+      ['guide.afterDodge',skill('dodge'),'Space / Shift → K / R'], ['guide.ultimate',hero.ult,'L / F / O'],
     ]) {
+      if (!move) continue;
       const entry = node('div','hero-entry'), text = node('div');
+      entry.dataset.move = move.id;
       text.append(node('small', '', t(label)), node('b','',move.nameZh), node('kbd','',keys));
       entry.append(actionIcon('icon_skill_'+move.id), text);
       list.append(entry);
     }
     const extra = node('dl','hero-follow');
-    for (const [label, move] of [['act.dodge',hero.dodge], ['guide.afterDodge',skill('dodge')], ['guide.tag',skill('tagIn')]]) {
+    for (const [label, move] of [['act.dodge',hero.dodge], ['guide.tag',skill('tagIn')]]) {
       if (move?.nameZh) extra.append(node('dt','',t(label)),node('dd','',move.nameZh));
     }
     card.replaceChildren(art, list, extra);
@@ -101,13 +105,28 @@ export function guide(game, back) {
     const scroll = box.closest('#ov-extra');
     if (scroll) scroll.scrollTop = 0;
     if (key === 'skills') return showSkills(game, panel);
-    for (const [id, file, keys] of pages[key]) {
+    for (const [id, source, keys] of pages[key]) {
       const row = node('article');
-      const icon = file.startsWith('icon_skill_');
-      const img = icon ? actionIcon(file) : new Image();
-      if (!icon) { img.alt = ''; img.src = 'assets/runtime/' + file + '?v=' + globalThis.EW.VERSION; }
+      const current = game.party.active.def;
+      const file = source === '@attack' ? 'icon_skill_' + current.attack.id
+        : source === '@ultimate' ? 'icon_skill_' + current.ult.id : source;
+      let img;
+      if (file === '@target') {
+        img = node('span', 'guide-action guide-symbol');
+        img.setAttribute('aria-hidden', 'true');
+        const glyph = document.querySelector('#ew-target-toggle svg.sigil, #ew-target-toggle svg');
+        if (glyph) { const icon = glyph.cloneNode(true); icon.removeAttribute('class'); img.append(icon); }
+      } else if (file === '@interact') {
+        img = node('span', 'guide-action guide-symbol', 'E');
+        img.setAttribute('aria-hidden', 'true');
+      } else if (file.startsWith('icon_skill_')) img = actionIcon(file);
+      else {
+        img = new Image(); img.alt = '';
+        img.src = 'assets/runtime/' + file + '?v=' + globalThis.EW.VERSION;
+      }
       const text = document.createElement('div'), kbd = document.createElement('kbd');
-      text.textContent = t('guide.' + id);
+      const { meterCost: meter, windowAfterTagInSec: sec } = game.data.resonance.bonds.trigger;
+      text.textContent = t('guide.' + id, { meter, sec });
       kbd.textContent = keys;
       text.append(kbd); row.append(img, text); panel.append(row);
     }

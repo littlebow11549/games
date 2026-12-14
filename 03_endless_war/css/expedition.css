@@ -203,3 +203,26 @@ html body :is(#menu #menu-start[data-start-entry]:not(.soon),#overlay .ov-action
 }
 @keyframes ew-title-ray-out {0% {opacity:0;transform:scale(.72);} 20% {opacity:.82;} 100% {opacity:0;transform:scale(1.31);}}
 @media (prefers-reduced-motion:reduce) {.ew-title-launch {display:none;animation:none;}}
+
+/* Stage action only: a slightly larger black-and-gold plate without touching the home CTA. */
+html body #menu #menu-start[data-start-entry]:enabled:not(.soon) {
+  min-height:68px;
+  background-size:clamp(20px,6.8vw,30px) auto,94% 100%;
+  background-position:right 8% center,center;
+}
+@media (forced-colors:none) {
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon) > span:lang(zh) {width:min(56%,196px);}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html body:not(.reduce) #menu:not(.still) #menu-start[data-start-entry]:enabled:not(.soon) {
+    animation:ew-mission-breathe 2.4s ease-in-out infinite;
+    transform-origin:center;
+  }
+  html body:not(.reduce) #menu:not(.still) #menu-start[data-start-entry]:enabled:not(.soon):active {
+    animation:none;scale:.985;
+  }
+}
+@keyframes ew-mission-breathe {
+  0%,100% {scale:1;}
+  50% {scale:1.03;}
+}
