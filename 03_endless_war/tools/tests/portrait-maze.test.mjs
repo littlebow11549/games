@@ -49,14 +49,14 @@ test('手持裝置迷宮橫放停用輸入，移除轉向圖示，不影響選�
   assert.equal(visible,false);
 });
 
-test('非決戰固定9:16，手機決戰橫握使用全寬，桌機決戰16:9，離戰即還原',async()=>{
+test('手機直握與橫握巨靈決戰全寬，迷宮橫握和桌機保留原畫幅',async()=>{
   const { h5Bounds, deviceLandscape } = await import('../../js/core/orientation.js');
-  for (const [w,h] of [[390,844],[320,568],[393,664],[844,390],[1189,479],[932,430],[1280,720],[1024,1366],[1920,1080]]) {
+  for (const [w,h] of [[390,844],[320,568],[393,664],[390,520],[430,820],[1024,1024],[844,390],[1189,479],[932,430],[1280,720],[1024,1366],[1920,1080]]) {
     for(const handheld of [true,false]) {
       for(const duel of [false,true,false]) {
         const wide=duel&&(!handheld||w>h);
         const b=h5Bounds(w,h,duel,handheld);
-        if(handheld && wide) assert.deepEqual(b,{width:w,height:h,scale:1});
+        if(handheld && (w<=h||duel)) assert.deepEqual(b,{width:w,height:h,scale:1});
         else assert.equal(b.width*(wide?9:16),b.height*(wide?16:9));
         assert.ok(b.width*b.scale<=w+.01 && b.height*b.scale<=h+.01);
         if(handheld)assert.ok(Math.abs(w-b.width*b.scale)<.01||Math.abs(h-b.height*b.scale)<.01);

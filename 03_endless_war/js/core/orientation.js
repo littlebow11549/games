@@ -51,8 +51,9 @@ export function deviceLandscape(win = window) {
 export function h5Bounds(width, height, duel, handheld = false) {
   // On phones let the native portrait media query pause the duel and show
   // its rotate cue until the device is actually held sideways.
-  // Mobile duels used the whole safe viewport before H5 framing.
-  if (handheld && duel && width > height) return {width, height, scale:1};
+  // Restore the pre-F4 responsive width on phones in portrait. Landscape
+  // still uses the whole safe viewport only for a live giant duel.
+  if (handheld && (width <= height || duel)) return {width, height, scale:1};
   const wide = duel && (!handheld || width > height);
   const x = wide ? 16 : 9, y = wide ? 9 : 16;
   const fit = wide && !handheld
@@ -66,6 +67,7 @@ export function mountH5() {
   if (window.frameElement?.id === 'ew-h5') {
     const frame = window.frameElement;
     document.documentElement.classList.add('game-h5');
+    if (isHandheld(window.parent, window.parent.navigator)) document.documentElement.classList.add('game-h5-handheld');
     // Only the live battle root owns landscape, including its pause overlay.
     // A synchronous teardown/retry is observed as a single change.
     const sync = () => frame.toggleAttribute('data-duel', !!document.querySelector('body > #kj'));

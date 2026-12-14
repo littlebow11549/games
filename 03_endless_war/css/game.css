@@ -1316,6 +1316,15 @@ body:has(#kj) #cutin.on { z-index:9010; }
   mask-image:linear-gradient(black 75%,transparent 100%);
 }
 
+/* Handheld portrait already fits the outer safe area. Remove inner desktop
+   width clamps, but keep intrinsic aspect ratios on the art and videos. */
+@media (orientation:portrait) {
+  html.game-h5-handheld :is(.boot-stage,.op-stage) { width:100%; }
+  html.game-h5-handheld :is(#menu,#loading,#story,#worldmap) {
+    left:0; right:0; width:auto; transform:none; box-shadow:none;
+  }
+}
+
 /* Desktop H5 keeps the same portrait layout even on ultrawide monitors. */
 body:has(> #ew-safe-area) { background:#06090d; }
 #ew-safe-area { position:fixed; inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
