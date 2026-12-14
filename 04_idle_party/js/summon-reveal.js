@@ -53,11 +53,13 @@ export function showSummonReveal(result, parent) {
     clearTimeout(timer);
     cleanup.abort();
     dialog.remove();
-    const heading = parent.open && parent.querySelector('.summon-results h3');
+    const heading = parent.open && parent.dataset.screen === 'draw' && parent.querySelector('.summon-results h3');
     if (heading) {
+      const details = heading.closest('details');
+      if (details) details.open = true;
       heading.tabIndex = -1;
       heading.focus();
-    }
+    } else if (parent.open) parent.querySelector('.pool-rail [aria-pressed=true]')?.focus({preventScroll:true});
   }, { once: true });
   select('.wish-skip').addEventListener('click', exit, options);
   next.addEventListener('click', advance, options);

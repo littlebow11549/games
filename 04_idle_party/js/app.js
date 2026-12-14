@@ -1,14 +1,14 @@
 import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js';
-import {openSession} from './session.js?v=atlas-1';
-import {createEntry} from './entry.js?v=star-live-1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=star-draw-1';
+import {openSession} from './session.js?v=star-return-1';
+import {createEntry} from './entry.js?v=star-return-1';
 import {recommendFormation} from './formation.js?v=atlas-1';
-import {ROSTER, DRAW_RATES} from './model.js?v=atlas-1';
+import {ROSTER, DRAW_RATES} from './model.js?v=star-return-1';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {getStoryProgress} from './story.js?v=star-mobile-1';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-live-1';
-import {showSummonReveal} from './summon-reveal.js?v=atlas-1';
+import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=star-draw-1';
+import {showSummonReveal} from './summon-reveal.js?v=star-draw-1';
 import {mountArchive} from './archive-ui.js';
 import {createScene} from './scene.js?v=atlas-1';
 
@@ -22,8 +22,17 @@ const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 const pools={draw:'常駐角色',featured:'精選角色',weapon:'常駐武器',limited:'限定武器'};
-function poolTabs(active){
-  return '<nav class="atlas-tabs" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>'<button data-open="'+k+'" aria-pressed="'+(active===k)+'">'+label+'</button>').join('')+'</nav>';
+const poolArt = {draw:'kuroha', featured:'yaocen', weapon:'astral-bow', limited:'tide-glaive'};
+function poolTabs(active, view){
+  const rotation = getBannerInfo('featured');
+  const art = {...poolArt, featured:rotation?.featured.id ?? poolArt.featured,
+    limited:getBannerInfo('limited')?.featured.id ?? poolArt.limited};
+  return '<nav class="atlas-tabs pool-rail" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>
+    '<button type="button" data-open="'+k+'" aria-pressed="'+(active===k)+'"><img alt="" src="assets/runtime/pic/atlas/'+art[k]+'.webp"><span>'+label+'</span></button>').join('')+'</nav>';
+}
+function poolStage(view, kind, poster) {
+  el('pool-stones').textContent=money(view.stones || 0);
+  return '<section class="pool-stage">'+poster+poolTabs(kind,view)+'</section>';
 }
 let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
@@ -147,7 +156,7 @@ function paint(view) {
     const pool = getBannerInfo(dialogMode);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.bannerPity?.[dialogMode],view.featuredGuaranteed,view.readOnly,view.rates.xpPerHour,dialogMode==='camp'?(view.offline?.id ?? JSON.stringify(view.offline)):'',result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -156,18 +165,19 @@ function paint(view) {
 }
 
 const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const node = (tag, content, className) => {
+    const element = document.createElement(tag);
+    if (content) element.textContent = content;
+    if (className) element.className = className;
+    return element;
+  };
+
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
   const chapter = part.chapters.find(entry => entry.id === readingChapter) || part.chapters.at(-1);
   readingPart = part.id;
   readingChapter = chapter.id;
-  const node = (tag, content, className) => {
-    const element = document.createElement(tag);
-    if (content) element.textContent = content;
-    if (className) element.className = className;
-    return element;
-  };
   const volumes = node('nav', '', 'story-volumes');
   volumes.setAttribute('aria-label', '選擇部別');
   for (const volume of progress.parts) {
@@ -233,7 +243,7 @@ function drawDialog(v) {
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v); return; }
-  if (['weapon','limited','featured'].includes(dialogMode)) { b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode);return; }
+  if (['weapon','limited','featured'].includes(dialogMode)) { const page=renderBannerPanel(v,dialogMode,undefined,true); if(page) b.innerHTML=poolStage(v,dialogMode,page.poster)+page.body; return; }
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
@@ -255,9 +265,27 @@ function drawDialog(v) {
   }
   if(dialogMode==='help'){b.innerHTML=help;return;}
   if(dialogMode==='camp'){
-    const o=v.offline;
-    b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每小時每人累積 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
-    (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
+    const o = v.offline;
+    const caps = node('p', '已通過 '+money(v.bestDistance)+' m。每小時每人累積 '+money(v.rates.xpPerHour)+' 經驗，隊伍累積 '+money(v.rates.coinsPerHour)+' 金幣。最多存滿 12 小時。', 'copy');
+    if (!o) {
+      b.replaceChildren(caps, node('p', v.bestDistance ? '離線收益入帳後，可在這裡查看戰報。' : '通過第一座路碑後解鎖離線養成。', 'copy'));
+      return;
+    }
+    const receipt = node('article', null, 'journal');
+    const minutes = Math.floor(o.seconds / 60);
+    const duration = minutes < 1 ? '不到 1 分鐘' : minutes < 60 ? minutes+' 分鐘' : Math.floor(minutes / 60)+' 小時'+(minutes % 60 ? ' '+minutes % 60+' 分鐘' : '');
+    const heroes = o.heroes ?? [];
+    const xp = heroes.reduce((sum, h) => sum + (h.xpGained ?? o.xpPerHero ?? 0), 0);
+    const detail = node('details');
+    detail.append(node('summary', '隊員收益'));
+    for (const h of heroes) {
+      detail.append(node('p', h.name+' · Lv. '+h.from+(h.to !== h.from ? ' → '+h.to : '')+' · 經驗 +'+money(h.xpGained ?? o.xpPerHero ?? 0)));
+    }
+    receipt.append(node('small', '已入帳 · 離線 '+duration), node('h3', '上次歸隊'),
+      node('p', '全隊金幣 +'+money(o.coins)+' · 合計經驗 +'+money(xp)));
+    if (heroes.length) receipt.append(detail);
+    b.replaceChildren(receipt, caps);
+    return;
   }
   if(dialogMode==='roster'){
 
@@ -279,11 +307,12 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? renderDrawResults(result) : '<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div></div>') +
-    '<section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
-    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
-    '<button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>招募機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details>' +
-    '<div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 首版典藏展示</small></div><button class="quiet" data-source="'+queen.sourceId+'">看設定 ↗</button></div>';
+  b.innerHTML = poolStage(v,'draw','<div class="summon-banner"><img src="assets/runtime/pic/atlas/kuroha-key.webp" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b>UR</b>　梨栖・玄羽</p></div></div>') +
+    '<div class="pool-sheet"><section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
+    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>里程券單抽 <span>持有 '+v.tickets+' 張</span></button>' +
+    '<div class="pool-extra"><button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details></div>' +
+    (result ? '<details class="pool-last"><summary>查看上次招募結果</summary>'+renderDrawResults(result)+'</details>' : '') +
+    '<div class="choice"><img class="face" src="'+art(queen.id)+'" alt=""><div><strong>'+queen.name+'</strong><small>RAINBOW · 典藏限定，不進招募池</small></div><button class="quiet" data-source="'+queen.sourceId+'">看設定 ↗</button></div></div>';
 }
 
 function openPanel(type,source=null){
@@ -300,6 +329,7 @@ function openPanel(type,source=null){
   el('panel-body').hidden = type === 'station';
   el('station-menu').hidden = type !== 'station';
   el('panel').dataset.screen = type;
+  el('pool-wallet').hidden = !Object.hasOwn(pools,type);
   el('panel-title').textContent=titles[type];
   if(!el('panel').open)el('panel').showModal();
   paint(session.snapshot());
@@ -323,7 +353,7 @@ document.addEventListener('click',event=>{
     else readingChapter = btn.dataset.storyChapter;
     paint(session.snapshot());
     el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
-  } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
+  } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;const wasPool=btn.closest('.pool-rail');openPanel(btn.dataset.open);if(wasPool)el('panel-body').querySelector('.pool-rail [aria-pressed=true]')?.focus({preventScroll:true});}
   else if(btn.dataset.inspect){
     inspectId=btn.dataset.inspect;
     paint(session.snapshot());

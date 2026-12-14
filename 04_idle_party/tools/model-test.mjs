@@ -58,3 +58,22 @@ for (const [hours, xp, coins] of [[8,480,800],[15,720,1200]]) {
   assert.equal(data.coins, coins);
 }
 console.log('PASS: formation, reserve, cooldown, win, promotion, recruit pity, elite shield, defeat/retry, offline caps and clock rollback');
+
+const beforeReturn = createState();
+beforeReturn.bestDistance = 300;
+beforeReturn.savedAt = 1_000_000;
+const firstAt = beforeReturn.savedAt + 8 * 3600000;
+const firstReceipt = settleOffline(beforeReturn, firstAt);
+assert.equal(firstReceipt.id, firstAt);
+assert.equal(firstReceipt.coins, 800);
+assert.deepEqual(firstReceipt.heroes.map(h => h.xpGained), [480,480,480,480]);
+const quickReload = JSON.parse(JSON.stringify(beforeReturn));
+assert.equal(settleOffline(quickReload, firstAt + 1000), undefined);
+assert.deepEqual(quickReload.offline, firstReceipt);
+assert.equal(quickReload.coins, 800);
+const legacy = JSON.parse(JSON.stringify(quickReload));
+delete legacy.offline.id;
+assert.equal(settleOffline(legacy, firstAt + 2000), undefined);
+assert.equal(legacy.offline.coins, 800);
+assert.ok(settleOffline(quickReload, firstAt + 3600000).id > firstReceipt.id);
+console.log('PASS: persisted last offline receipt, legacy compatibility and distinct new grant');

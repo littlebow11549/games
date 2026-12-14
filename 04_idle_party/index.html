@@ -7,6 +7,7 @@
 <title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=atlas-1"><link rel="stylesheet" href="css/shop.css?v=atlas-1"><link rel="stylesheet" href="css/archive.css"><link rel="stylesheet" href="css/entry.css?v=entry-fold-1"><link rel="stylesheet" href="css/mobile-shell.css?v=atlas-1">
 <link rel="stylesheet" href="css/arsenal.css"><link rel="stylesheet" href="css/atlas.css?v=pink-ink-type-1">
 <link rel="stylesheet" href="css/control-system.css?v=ink-controls-1">
+<link rel="stylesheet" href="css/recruit.css?v=star-draw-1">
 </head>
 <body class="entry-active">
 <dialog id="entry-screen" open aria-label="星之旅途進場">
@@ -41,7 +42,7 @@
 </main>
 <nav id="game-dock" aria-label="遊戲主選單" hidden></nav>
 <dialog id="panel" aria-labelledby="panel-title">
-<div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div>
+<div class="dialog-head"><h2 id="panel-title"></h2><div id="pool-wallet" class="pool-wallet" hidden><span>✦ 星石 <b id="pool-stones">0</b></span><button type="button" data-open="shop" aria-label="前往模擬星石商城">＋</button></div><button id="dismiss" aria-label="關閉">×</button></div>
 <div id="panel-body"></div>
 <section id="station-menu" hidden>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
@@ -52,5 +53,5 @@
 </section>
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js?v=star-live-1"></script><script type="module" src="js/mobile-shell.js?v=atlas-nav-2"></script>
+<script type="module" src="js/app.js?v=star-draw-1"></script><script type="module" src="js/mobile-shell.js?v=atlas-nav-2"></script>
 </body></html>

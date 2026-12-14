@@ -32,7 +32,7 @@ function rateRows(info) {
   }).join('');
 }
 
-export function renderBannerPanel(view, kind, now = Date.now()) {
+export function renderBannerPanel(view, kind, now = Date.now(), split = false) {
   const info = getBannerInfo(kind, now);
   if (!info) return '';
   const target = info.featured;
@@ -51,16 +51,17 @@ export function renderBannerPanel(view, kind, now = Date.now()) {
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
-  return '<section class="ars-panel"><header class="ars-poster" data-poster="' + kind + '">' + art +
+  const page = {poster:'<header class="ars-poster" data-poster="' + kind + '">' + art +
     '<div class="ars-caption"><small>' + info.name + '</small><h3>' + safe(target.name) + '</h3><p>' +
-    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div></header><div class="ars-sheet"><p class="ars-dates">' + dates +
-    '</p><div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span><span>距 ' + target.rarity +
+    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div></header>',body:'<section class="ars-panel pool-sheet"><div class="ars-sheet"><p class="ars-dates">' + dates +
+    '</p><div class="ars-ledger"><span>本池保底</span><span>距 ' + target.rarity +
     ' 保底 <b>' + remaining + ' 抽</b></span></div>' + (heroPool && view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得當期精選角色</p>' : '') +
-    '<div class="ars-actions">' + buttons + '</div><details class="ars-rates"><summary>抽取機率與保底說明</summary><ul>' +
+    '<div class="ars-actions pool-actions">' + buttons + '</div>' + (!view.readOnly && wallet < info.price ? '<p class="pool-note">星石不足，單抽還差 '+(info.price-wallet).toLocaleString('zh-TW')+'。</p>' : '') + '<details class="ars-rates"><summary>抽取機率與保底說明</summary><ul>' +
     rateRows(info) + '</ul><p>基礎機率如上。連續 ' + (info.pityMax - 1) + ' 抽未取得高稀有，第 ' + info.pityMax + ' 抽必出 ' +
     target.rarity + '。每池獨立計數。' + rules + '</p></details>' +
     (history ? '<div class="ars-history" aria-live="polite"><h4>本池上次結果</h4><ul>' + history.names.map(name => '<li>' + safe(name) + '</li>').join('') + '</ul></div>' : '') +
-    '</div></section>';
+    '</div></section>'};
+  return split ? page : page.poster + page.body;
 }
 
 function armoryRow(view, item, weaponId, heroId) {

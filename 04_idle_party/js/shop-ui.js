@@ -28,12 +28,11 @@ export function renderShop(view, selectedId, receipt = '') {
 
 export function renderStoneDraw(view) {
   const balance = view.stones ?? 0;
-  return '<div class="copy"><p>星石餘額 <strong>' + number(balance) + '</strong>。星石與里程券共用保底進度。</p></div>' +
-    '<div class="drawer-controls">' + [1,10].map(count => {
+  return '<div class="pool-actions">' + [1,10].map(count => {
       const cost = count * STONES_PER_DRAW;
       return '<button data-stone-draw="' + count + '"' + (balance < cost || view.readOnly ? ' disabled' : '') +
-        '>' + (count === 1 ? '單抽' : '十連') + ' · ' + number(cost) + ' 星石</button>';
-    }).join('') + '<button data-open="shop">模擬儲值</button></div>';
+        '><b>' + (count === 1 ? '單抽' : '十連') + '</b><span>✦ ' + number(cost) + ' 星石</span></button>';
+    }).join('') + '</div><p class="pool-note">' + (!view.readOnly && balance < STONES_PER_DRAW ? '星石不足，單抽還差 '+number(STONES_PER_DRAW-balance)+'。' : '星石與里程券共用常駐保底。') + '</p>';
 }
 
 export function renderDrawResults(result) {

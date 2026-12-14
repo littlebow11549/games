@@ -1,4 +1,4 @@
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining} from './model.js?v=atlas-1';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining} from './model.js?v=star-return-1';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -64,7 +64,7 @@ export async function openSession({dev = false} = {}) {
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
   let state, closed = false, writer = false, lockRelease, aborter, lockTask;
-  let persistTimer = 0;
+  let persistTimer = 0, freshOfflineId = null;
   const read = () => {
     const raw = localStorage.getItem(key);
     if (raw) {
@@ -81,14 +81,16 @@ export async function openSession({dev = false} = {}) {
   };
   const writable = () => writer && !closed && (!lease || lease.valid());
   function save() {
-    if (!writable()) return;
+    if (!writable()) return false;
     state.savedAt = Math.max(state.savedAt, Date.now());
     localStorage.setItem(key, JSON.stringify(state));
     persistTimer = 0;
+    return true;
   }
   function demote() {
     if (writer) save();
     writer = false;
+    freshOfflineId = null;
     aborter?.abort();
     lockRelease?.();
     lockRelease = null;
@@ -102,9 +104,9 @@ export async function openSession({dev = false} = {}) {
     async function useLock() {
       if (controller.signal.aborted || closed || document.hidden) return false;
       state = read();
-      settleOffline(state, Date.now());
+      const grant = settleOffline(state, Date.now());
       writer = true;
-      save();
+      freshOfflineId = save() ? grant?.id ?? null : null;
       resolveFirst();
       await new Promise(resolve => { lockRelease = resolve; });
       return true;
@@ -140,7 +142,7 @@ export async function openSession({dev = false} = {}) {
 
   return {
     snapshot() {
-      return {...state, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, readOnly:!writable(), freshOfflineId:writable() ? freshOfflineId : null, rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
     tick(seconds) {
       if (!writable() || document.hidden || !Number.isFinite(seconds) || seconds <= 0) return;

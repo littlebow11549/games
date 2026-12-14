@@ -111,7 +111,6 @@ export function settleOffline(state, now) {
   normalizeTraining(state);
   const seconds = state.savedAt ? Math.max(0, Math.min(43200, (now - state.savedAt) / 1000)) : 0;
   state.savedAt = Math.max(state.savedAt, now);
-  state.offline = null;
   if (!seconds || !state.bestDistance) return;
   const rates = offlineRates(state);
   const exp = rates.xpPerHour * seconds / 3600;
@@ -126,7 +125,8 @@ export function settleOffline(state, now) {
   });
   const xpPerHero = Math.min(...heroes.map(h => h.xpGained));
   if (coins || heroes.some(h => h.xpGained)) {
-    state.offline = {seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    state.offline = {id:state.savedAt, seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    return state.offline;
   }
 }
 

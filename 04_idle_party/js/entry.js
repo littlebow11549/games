@@ -35,7 +35,7 @@ export function createEntry({dev, start}) {
   const content = byId('entry-content');
   const proceed = byId('entry-go');
   const guideKey = dev ? 'idle_party.guide.dev.v1' : 'idle_party.guide.v1';
-  let view, receipt, entered = false, guideSeen = false, mode = 'title';
+  let view, shownReceiptId, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;
   dialog.dataset.mode = 'title';
@@ -174,9 +174,10 @@ export function createEntry({dev, start}) {
     update(state) {
       const previous = view;
       view = state;
-      if (!state.readOnly && state.offline && state.offline !== receipt && !document.hidden) {
-        receipt = state.offline;
-        if (receipt.coins > 0 || receipt.xpPerHero > 0 || receipt.heroes.some(h=>h.xpGained>0)) showReturn(receipt);
+      const id = state.freshOfflineId;
+      if (!state.readOnly && id != null && id !== shownReceiptId && state.offline?.id === id && !document.hidden) {
+        shownReceiptId = id;
+        showReturn(state.offline);
       }
       if (previous && previous.readOnly === state.readOnly && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;

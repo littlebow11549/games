@@ -1,0 +1,76 @@
+/* Game 04 recruit: purple card album silhouette, light paper, slanted pool tabs. */
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body {
+  padding-top:8px;
+  background:#f8f2ec;
+}
+#panel .pool-stage {position:relative;isolation:isolate;margin:0 -3px 10px}
+#panel .pool-stage :is(.summon-banner,.ars-poster) {
+  position:relative;min-height:clamp(164px,28dvh,252px);margin:0;overflow:hidden;
+  border-radius:16px 16px 38% 8%;border:0;background-color:#57348d;
+}
+#panel .pool-stage .summon-banner img {object-position:center 37%}
+#panel .pool-stage .summon-banner::before {background:linear-gradient(20deg,#27173eeb 0%,#37185466 31%,transparent 59%)}
+#panel .pool-stage :is(.summon-banner>div,.ars-caption) {padding-bottom:31px}
+#panel .pool-stage .ars-caption h3 {font-size:clamp(19px,5.4vw,26px)}
+#panel .pool-stage .summon-banner h3 {font-size:clamp(22px,6vw,29px);letter-spacing:.04em}
+#panel .pool-stage .summon-banner p b {color:#ffd5ed}
+#panel .pool-wallet {
+  display:flex;align-items:center;gap:1px;margin-inline:auto 6px;
+  background:#201232;box-shadow:0 1px 8px #140c28af;color:#ffe7fd;border:1px solid #e8b3ee81;
+  padding:0 0 0 8px;border-radius:10px 3px;font-size:12px;
+}
+#panel .pool-wallet[hidden] {display:none}
+#panel .pool-wallet span {white-space:nowrap}
+#panel .pool-wallet button {min-width:44px;min-height:44px;background:none;border:0;color:#f8b5df;font-size:18px;padding:0}
+#panel #panel-body .pool-rail {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;margin:-27px 7px 0;
+}
+#panel #panel-body .pool-rail button {
+  overflow:hidden;min-width:0;position:relative;min-height:58px;padding:0;
+  border:2px solid #fff3ff;border-radius:12px 4px 12px 4px;
+  color:white;background:#33366a;box-shadow:0 2px 5px #17123254;
+  transition:transform .16s ease-out,border-color .16s ease-out;
+}
+#panel #panel-body .pool-rail button:nth-child(2) {background:#6a416f}
+#panel #panel-body .pool-rail button:nth-child(3) {background:#20596c}
+#panel #panel-body .pool-rail button:nth-child(4) {background:#654357}
+#panel #panel-body .pool-rail button::before {content:none}
+#panel #panel-body .pool-rail button[aria-pressed="true"] {
+  transform:translateY(-4px);border-color:#ffd3eb;box-shadow:0 0 0 2px #674296,0 4px 12px #49218d78;
+}
+#panel .pool-rail img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:.68}
+#panel .pool-rail button:nth-child(n+3) img {object-fit:contain;object-position:center 5%}
+#panel .pool-rail span {
+  display:block;position:absolute;inset:auto 0 0;line-height:1.1;white-space:nowrap;
+  font-size:clamp(10px,3.4vw,13px);font-weight:800;letter-spacing:-.025em;padding:5px 0 4px;
+  background:#211530;color:#fff2ff;
+}
+#panel .pool-rail [aria-pressed="true"] span {background:#ffe0f3;color:#361b4c}
+#panel .pool-sheet {color:#292145}
+#panel .pool-sheet .pity {padding:8px 10px;margin:0 0 9px;background:#ece2f4;border-color:#d1bfdf}
+#panel .pool-sheet .pity span {color:#5c3283}
+#panel .pool-sheet .pity progress {width:100%;height:6px;accent-color:#7745a1;display:block;margin-top:7px}
+#panel .pool-sheet.ars-panel {border:0;background:none}
+#panel .pool-sheet .ars-sheet {padding:0 2px;background:none}
+#panel .pool-sheet .ars-dates {margin:0 0 5px}
+#panel .pool-sheet .ars-ledger {margin:0 0 9px}
+#panel .pool-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel .pool-actions button {
+  position:relative;isolation:isolate;min-width:0;min-height:57px;padding:5px 7px;
+  border:1px solid #51336c;border-radius:9px 3px;background:#3e2856;color:#fff1ff;cursor:pointer;
+}
+#panel .pool-actions button::before {content:none}
+#panel .pool-actions button:is([data-stone-draw="10"],[data-banner-count="10"]) {background:#45204b;color:#ffd0ed}
+#panel .pool-actions button:disabled {background:#e6dfec;color:#51445d;border-color:#cbc0d1;cursor:default}
+#panel .pool-actions button b,#panel .pool-actions button span {display:block;line-height:1.25}
+#panel .pool-actions button b {font-size:18px;font-weight:900;letter-spacing:.08em}
+#panel .pool-actions button span {font-size:11px;white-space:nowrap;color:inherit}
+#panel .pool-note {margin:6px 0 8px;line-height:1.35;font-size:11px;color:#5e4c6d}
+#panel .pool-sheet .ticket-draw {display:flex;gap:5px;align-items:center;justify-content:space-between;padding-inline:10px;min-height:44px}
+#panel .pool-extra {display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+#panel .pool-extra:has(details[open]) {display:block}
+#panel .pool-extra .source-link {flex:none;color:#4f3272}
+#panel .pool-extra .pool-odds {margin:0 0 0 auto;padding:0;border:0}
+#panel .pool-last {padding:8px 10px;background:#eee5f2;margin-bottom:8px;border-radius:8px}
+#panel :is(.pool-last,.journal) summary {cursor:pointer;min-height:44px;align-content:center}
+@media(prefers-reduced-motion:reduce) {#panel #panel-body .pool-rail button {transition:none}}
