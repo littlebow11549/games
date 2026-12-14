@@ -25,49 +25,83 @@ function load(key) {
   }));
   return loading.get(key);
 }
+const mazeActions = {
+  model04: {
+    hash: '80c97db25ee6fecf3ed6609a1698d720437142031a781c39b7d4555d5ef0c8b3',
+    names: ['idle','run','chop','day_shield','night_veil','revive_prayer','hit_to_body_01','football_save'],
+  },
+  model05: {
+    hash: '03f47289da12932a7ee5644f35c41f415af338931317f82626f93be43efafb1f',
+    names: ['shoot','tide_cast','tide_glide','hit_to_body_01','football_save'],
+  },
+};
+async function rotationClips(model, key, suffix, names) {
+  const motion = new URL(key+'-'+suffix+'.json', home);
+  motion.search = new URL(import.meta.url).search;
+  const r=await fetch(motion);
+  if (!r.ok) throw new Error('Maze motion HTTP ' + r.status);
+  const spec=await r.json();
+  const bones=new Map();
+  model.scene.traverse(o=>{if(o.isBone) bones.set(o.name.replace(/^mixamorig:?/i,''),o.name);});
+  if (bones.size!==65 || spec.schema!==1 || spec.translationChannels!==0
+    || spec.targetSha256!==mazeActions[key].hash || !Array.isArray(spec.clips)
+    || spec.clips.length!==names.length) throw new Error('Invalid maze motion inputs for '+key);
+  const seenClips=new Set();
+  return spec.clips.map(c=>{
+    if (!names.includes(c.name) || seenClips.has(c.name) || !Array.isArray(c.times)
+      || c.times.length<2 || c.times[0]!==0 || !Array.isArray(c.tracks) || c.tracks.length!==22
+      || !c.times.every((t,i)=>Number.isFinite(t)&&(i===0||t>c.times[i-1]))) throw new Error('Invalid maze clip');
+    seenClips.add(c.name);
+    const seen=new Set(), tracks=c.tracks.map(t=>{
+      if (!bones.has(t.joint) || seen.has(t.joint) || !Array.isArray(t.values) || t.values.length!==c.times.length*4)
+        throw new Error('Invalid maze joint track');
+      for(let i=0;i<t.values.length;i+=4) {
+        if(Math.abs(Math.hypot(...t.values.slice(i,i+4))-1)>.002 || !t.values.slice(i,i+4).every(Number.isFinite))
+          throw new Error('Invalid maze rotation');
+      }
+      seen.add(t.joint);
+      return new THREE.QuaternionKeyframeTrack(bones.get(t.joint)+'.quaternion',c.times,t.values);
+    });
+    return new THREE.AnimationClip(c.name,c.times.at(-1),tracks);
+  });
+}
 export function heroArt(key, id) {
   if (key === 'model04') return id === '2-1' || id === '2-2' ? moonMazeArt() : Promise.resolve(null);
-  if (key === 'model05') return id === '2-2' ? hailanMazeArt() : Promise.resolve(null);
+  if (key === 'model05') return id === '2-2' ? hailanPlayerArt() : Promise.resolve(null);
   return /^model0[1-6]$/.test(key) && ASSETS[key]?.status==='ready' ? load(key) : Promise.resolve(null);
 }
-async function moonMazeArt() {
-  const model=await load('model04');
-  let bones=0;
-  model?.scene.traverse(o=>{if(o.isBone)bones++;});
-  // The approved Moon asset is the original skinned body, without clips.
-  return bones===65 ? {...model,animations:[],mazeStyle:'moon'} : null;
+let moonLoading;
+function moonMazeArt() {
+  if(!moonLoading) moonLoading=load('model04').then(async model=>{
+    let bones=0;
+    model?.scene.traverse(o=>{if(o.isBone) bones++;});
+    if(bones!==65) {moonLoading=undefined;return null;}
+    return attachMazeActions(model,'model04','moon',[]);
+  });
+  return moonLoading;
 }
-let hailanLoading;
+let hailanLoading, hailanPlayerLoading;
 export function hailanMazeArt() {
-  if (!hailanLoading) {
-    const motion = new URL('model05-locomotion.json', home);
-    motion.search = new URL(import.meta.url).search;
-    hailanLoading = Promise.all([load('model05'), fetch(motion).then(r => {
-      if (!r.ok) throw new Error('Hailan motion HTTP ' + r.status);
-      return r.json();
-    })]).then(([model, spec]) => {
-      if (!model || spec.schema !== 1 || spec.translationChannels !== 0
-        || spec.targetSha256 !== '03f47289da12932a7ee5644f35c41f415af338931317f82626f93be43efafb1f'
-        || spec.clips?.length !== 2) throw new Error('Invalid Hailan maze inputs');
-      const bones = new Map();
-      model.scene.traverse(o => { if (o.isBone) bones.set(o.name.replace(/^mixamorig:?/i, ''), o.name); });
-      if (bones.size !== 65) throw new Error('Expected native Hailan skeleton');
-      const clips = spec.clips.map(c => {
-        if (!['idle','run'].includes(c.name) || c.times.length < 2 || c.tracks.length !== 22
-          || !c.times.every((t,i)=>Number.isFinite(t)&&(i===0||t>c.times[i-1]))) throw new Error('Invalid Hailan clip');
-        const seen=new Set(), tracks=c.tracks.map(t => {
-          if (!bones.has(t.joint) || seen.has(t.joint) || t.values.length !== c.times.length * 4
-            || !t.values.every(Number.isFinite)) throw new Error('Invalid Hailan joint track');
-          seen.add(t.joint);
-          return new THREE.QuaternionKeyframeTrack(bones.get(t.joint)+'.quaternion', c.times, t.values);
-        });
-        return new THREE.AnimationClip(c.name,c.times.at(-1),tracks);
-      });
-      if (new Set(clips.map(c=>c.name)).size !== 2) throw new Error('Hailan idle or run missing');
-      return {...model,animations:clips,mazeStyle:'sea'};
-    }).catch(e => { hailanLoading=undefined; console.warn('Hailan maze art fallback',e); return null; });
-  }
+  if (!hailanLoading) hailanLoading=load('model05').then(async model=>{
+    if(!model) {hailanLoading=undefined;return null;}
+    const animations=await rotationClips(model,'model05','locomotion',['idle','run']);
+    return {...model,animations,mazeStyle:'sea'};
+  }).catch(e=>{hailanLoading=undefined;console.warn('Hailan maze art fallback',e);return null;});
   return hailanLoading;
+}
+function hailanPlayerArt() {
+  if(!hailanPlayerLoading) hailanPlayerLoading=hailanMazeArt().then(model=>{
+    if(!model) {hailanPlayerLoading=undefined;return null;}
+    return attachMazeActions(model,'model05','sea',model.animations);
+  });
+  return hailanPlayerLoading;
+}
+async function attachMazeActions(model,key,mazeStyle,original) {
+  const actions=await rotationClips(model,key,'maze-actions',mazeActions[key].names).catch(e=>{
+    console.warn('Maze motion fallback: '+key,e);
+    return null;
+  });
+  return {...model,animations:actions ? [...original,...actions] : original,mazeStyle,mazeActions:!!actions};
 }
 function fitMazeBody(model, meters) {
   // Skinned precise bounds need a fresh bind inverse, before and after fit.
@@ -116,6 +150,7 @@ export async function prepareStageArt(id) {
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   // Optional 3D must not block stage entry if the mesh or animation is unavailable.
   if (id==='2-1' || id==='2-2') { void moonMazeArt(); void hailanMazeArt(); }
+  if (id==='2-2') void hailanPlayerArt();
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = warmTerrain(id);
   await Promise.all(actors.map(async key => {
@@ -461,6 +496,45 @@ const heroCue = (hero, cue) => {
     default: return null;
   }
 };
+// Map actual game art cues to available rotation sidecars; game logic stays authoritative.
+function mazeCue(style,cue) {
+  if (!cue) return null;
+  let clip;
+  if(cue.name==='attack') clip=style==='moon' ? 'chop' : 'shoot';
+  if(cue.name==='hurt') clip='hit_to_body_01';
+  if(cue.name==='dodge') clip='football_save';
+  if(cue.name==='skill' || cue.name==='tag') {
+    clip=style==='moon' ? ({party_barrier:'day_shield',debuff_dome:'night_veil'})[cue.skill]
+      : ({dash_wave:'tide_cast',glide_volley:'tide_glide'})[cue.skill];
+  }
+  if(cue.name==='ult' && style==='moon' && cue.miracle) clip='revive_prayer';
+  return clip ? [clip,0,Infinity,.07] : null;
+}
+// Precise skinned render bounds at 12 evenly spaced samples; normalized
+// to the approved body height. Correct foot float on the visual pivot only.
+const footGuide = {
+  moon: {
+    run:[.08087,.05929,.06685,.06582,.05935,.10001,.07599,.05374,.07058,.06560,.06243,.09182,.08087],
+    hit_to_body_01:[.04872,.04476,.03726,.02722,.02007,.01884,.02347,.02682,.02683,.02556,.02471,.02539,.02539],
+    football_save:[.04574,.03623,.04556,.07242,.08457,.08864,.09191,.09929,.10804,.11706,.10422,.10626,.10626],
+  },
+  sea: {
+    run:[.07715,.06344,.04241,.05370,.07266,.09600,.06972,.05754,.04616,.05157,.07246,.09895,.07715],
+    hit_to_body_01:[.04908,.04542,.03876,.02986,.02323,.02312,.03009,.03369,.03314,.03020,.02796,.02766,.02766],
+    football_save:[.06303,.05064,.06656,.09325,.11852,.14410,.14312,.14673,.15489,.15879,.15434,.16198,.16198],
+  },
+};
+function settleMazeActor(a, dt) {
+  const clip=a.current?.getClip();
+  const samples=clip && footGuide[a.mazeStyle]?.[clip.name];
+  let offset=0;
+  if(samples) {
+    const i=THREE.MathUtils.clamp(a.current.time/clip.duration,0,1)*(samples.length-1), lo=Math.floor(i);
+    offset=THREE.MathUtils.lerp(samples[lo],samples[Math.min(lo+1,samples.length-1)],i-lo)*a.bodyHeight;
+    offset*=THREE.MathUtils.clamp(a.current.getEffectiveWeight(),0,1);
+  }
+  a.model.position.y=THREE.MathUtils.damp(a.model.position.y,a.restY-offset,34,dt);
+}
 export function enableHero(hero, data, review = false) {
   const m = hero.mesh;
   const cached = m.userData.artHero;
@@ -485,15 +559,15 @@ export function enableHero(hero, data, review = false) {
       if (node.isBone && /LeftHand$/i.test(node.name)) left=node;
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
-    if (data.mazeStyle==='sea') { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
-    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, restFor:0,
+    if (data.mazeStyle && clips.has('idle')) { mixer.clipAction(clips.get('idle')).play(); mixer.update(0); }
+    m.userData.artHero = { model, mixer, clips, review, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32, restFor:0,
       activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
   }
   const a = m.userData.artHero;
   if (a) {
     a.on = !!data;
-    a.model.visible = a.on && a.mazeStyle!=='moon';
-    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; a.restFor = 0; }
+    a.model.visible = a.on && (a.mazeStyle!=='moon' || a.mazeActions);
+    if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; a.restFor = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
   }
 }
 export function tickHero(hero, party, dt) {
@@ -505,9 +579,9 @@ export function tickHero(hero, party, dt) {
     a.activeFor = cue ? Math.max(.12, cue.sec || .28) : 0;
     if (!cue) a.speed = 0;
   }
-  // Moon has no approved clips. Hold a short stable wait before showing the
-  // 3D rest pose again, rather than flickering when movement/attacks stop.
-  if (a.mazeStyle==='moon') {
+  // If the Moon sidecar is unavailable, retain the stand-only mesh. Hold
+  // a short wait before revealing it again to avoid flicker.
+  if (a.mazeStyle==='moon' && !a.mazeActions) {
     const moving=(Number.isFinite(hero.artSpeed)?hero.artSpeed:Math.hypot(hero.vx,hero.vz))>.25;
     const seal = party.g.flags?.artReview && !moving && cue?.miracle && a.activeFor>0;
     a.restFor=seal ? .18 : moving||a.activeFor>0 ? 0 : a.restFor+dt;
@@ -515,27 +589,27 @@ export function tickHero(hero, party, dt) {
     a.activeFor=Math.max(0,a.activeFor-dt);
     return;
   }
-  // Sea locomotion is valid; combat motions still use the existing presentation.
-  if (a.mazeStyle==='sea') {
-    a.model.visible=a.activeFor<=0;
+  const spec = a.activeFor>0 ? (a.mazeStyle ? mazeCue(a.mazeStyle,cue) : heroCue(hero,cue)) : null;
+  const hasCue = !!spec && (!a.mazeStyle || a.mazeActions && a.clips.has(spec[0]));
+  if (a.mazeStyle) {
+    const seal = a.mazeStyle==='moon' && party.g.flags?.artReview && cue?.miracle;
+    a.model.visible=a.activeFor<=0 || hasCue || seal;
     if (!a.model.visible) { a.activeFor=Math.max(0,a.activeFor-dt); return; }
   }
-  const hasCue = a.activeFor > 0 && !!heroCue(hero,cue);
   const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
   a.speed += (move - a.speed) * (1 - Math.exp(-18 * dt));
   const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');
   if (a.edge) a.edge.value=party.g.reduceMotion ? .24 : mode==='ult' ? .91 : hasCue ? .54 : .24;
-  const spec = hasCue ? heroCue(hero,cue) : null;
   if (mode !== a.mode || (hasCue && newCue)) {
-    const requested = spec?.[0] ?? mode;
+    const requested = hasCue ? spec[0] : mode;
     const raw = a.clips.has(requested) ? requested : (hasCue && cue.name === 'attack' && a.clips.has('chop') ? 'chop' : 'idle');
     const clip = a.clips.get(raw);
     if (!clip) return;
     const next = a.mixer.clipAction(clip);
-    const blend = spec?.[3] ?? (mode === 'run' ? .13 : .16);
-    if(a.mazeStyle==='sea' && !a.current) a.mixer.stopAllAction();
+    const blend = (hasCue ? spec[3] : null) ?? (mode === 'run' ? .13 : .16);
+    if(a.mazeStyle && !a.current) a.mixer.stopAllAction();
     next.reset().setEffectiveWeight(1).setEffectiveTimeScale(1);
-    if (spec) {
+    if (hasCue) {
       const [_, first, last] = raw !== requested && raw === 'chop' ? ['chop',1.91,2.82] : spec;
       const from = Math.min(first, clip.duration * .93), until = Math.min(last,clip.duration);
       next.setLoop(THREE.LoopOnce, 1);
@@ -565,6 +639,7 @@ export function tickHero(hero, party, dt) {
   if (mode === 'run' && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / 4.5,.66,1.65));
   // Don't advance past the curated section if the frame crosses its end.
   a.mixer.update(hasCue ? Math.min(dt,a.activeFor) : dt);
+  if (a.mazeActions) settleMazeActor(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);
 
