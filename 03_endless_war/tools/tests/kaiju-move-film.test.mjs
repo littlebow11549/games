@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {prepareBattleFilms, prepareMoveFilm, playMoveFilm, disposeMoveFilm} from '../../js/kaiju/move-film.js';
 class Element extends EventTarget {
   constructor(tag){super();this.tag=tag;this.dataset={};this.style={};this.children=[];this.paused=true;this.currentTime=0;this.isConnected=true;}
+  get parentElement(){return this.parent;}
   setAttribute(){}
   append(...x){this.children.push(...x); for(const e of x)e.parent=this;}
   remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this);}
@@ -168,4 +169,46 @@ test('逆神只有普通畢方大招播 K01，鏡身和神炎不播放舊影片'
   assert.equal(films.p.big.dataset.moveId,'k01');
   for (const form of ['mirror','true',null]) assert.equal(prepareBattleFilms('dijiang',form),undefined);
   assert.equal(prepareBattleFilms('xiangliu').c.small.dataset.moveId,'xiangliu-small');
+});
+
+test('鏡淵兩次變身依影片時間換字幕與觸發效果，跳過繼續、故障回退', async () => {
+  const { mirrorCues, playMirrorFilm } = await import('../../js/ui/mirror-film.js');
+  const { mirrorShots } = await import('../../js/ui/mirror.js');
+  const { readJson } = await import('./helpers.mjs');
+  const script = readJson('data/story/review.zh-Hant.json');
+  const awakening = script.cgs.find(c=>c.cg===23).lines;
+  assert.deepEqual(mirrorCues.dijiang.map(c=>c[1]),mirrorShots.slice(0,3).map(c=>'mirror.'+c[1]));
+  assert.deepEqual(mirrorCues.bifang.map(c=>c[1]),awakening.slice(3,6).map(c=>c.key));
+  assert.equal(awakening[6].key,'story.cg23.l3');
+  for (const dict of [script.text,readJson('i18n/review.en.json'),readJson('i18n/review.ja.json')]) {
+    for (const [,key] of Object.values(mirrorCues).flat()) assert.ok(dict[key],key);
+  }
+  globalThis.matchMedia=()=>({matches:false});
+  document.getElementById=()=>null;
+  for (const id of ['bifang','dijiang']) {
+    const root = new Element('main'), effects=[];
+    const opts = { onCue:key=>effects.push(key) };
+    assert.equal(await playMirrorFilm(root,id,{ ...opts, reduce:true }),false);
+    assert.equal(root.children.length,0);
+    const done = playMirrorFilm(root,id,opts);
+    const [v,skip,caption] = root.children[0].children;
+    assert.equal(v.src,'assets/review/mirror/'+id+'-v2.mp4?v=test');
+    assert.equal(v.muted,true);
+    v.readyState=3;
+    for (const [start,key,impact] of mirrorCues[id]) {
+      const at = frame=>{ v.currentTime=frame/24; v.dispatchEvent(new Event('timeupdate')); };
+      at(start);
+      assert.equal(caption.textContent,key);
+      if (impact>start) assert.ok(!effects.includes(key));
+      at(impact); at(impact);
+      assert.equal(effects.filter(k=>k===key).length,1);
+    }
+    skip.onclick();
+    assert.equal(await done,true);
+    assert.equal(root.children.length,0);
+    const broken = playMirrorFilm(root,id,opts);
+    root.children[0].children[0].dispatchEvent(new Event('error'));
+    assert.equal(await broken,false);
+    assert.equal(root.children.length,0);
+  }
 });

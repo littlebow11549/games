@@ -85,3 +85,18 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 }
 body:has(#kj[data-kaiju="xiangliu"] > [data-move-film="port-boat"]) .kj-pause-ui { display:none; }
 .kj-pause-ui:lang(en) .kj-pause-stats { flex-wrap:wrap; row-gap:1px; }
+
+/* Keep 6-1 films inside the portrait story pane, with captions clear of the action. */
+#story [data-move-film^="mirror-"] video {
+  position:absolute; inset:0 0 auto; width:100%; height:auto; max-height:100%; object-fit:contain;
+  mask-image:linear-gradient(black 88%, transparent);
+}
+#story:has([data-move-film^="mirror-"]) > :is(.st-actions,.st-map) { visibility:hidden; }
+#story [data-move-film^="mirror-"][data-buffering] .mirror-subtitle { visibility:hidden; }
+#story .mirror-subtitle {
+  position:absolute; inset:auto 0 0; box-sizing:border-box; pointer-events:none;
+  padding:5vh 5.5% calc(max(22px,3.5vh) + var(--safe-b));
+  background:linear-gradient(transparent,#030813dc 42%,#02060e);
+  color:white; text-shadow:0 2px 4px black; text-align:left; writing-mode:horizontal-tb;
+  font:700 clamp(16px,4.35vw,21px)/1.55 system-ui; overflow-wrap:break-word; line-break:strict;
+}

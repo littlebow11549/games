@@ -3,6 +3,7 @@
 // 圖片在進入劇情卡時才載入（不佔首屏）；減少動態偏好下不做轉場。
 import { musicFor, MIRROR_TRACKS } from '../core/audio.js';
 import { storyTimer } from './story-speed.js';
+import { mirrorCues, playMirrorFilm } from './mirror-film.js';
 import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
@@ -367,8 +368,39 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       }
       hint.textContent = t(i + 1 < total || ids.some(id => inserts.has(id) || reviewImages.has(id)) ? 'story.next' : 'story.go');
     };
+    let film;
     const show = async () => {
       const l = lines[i];
+      if (!compact && l.key === mirrorCues.bifang[0][1] &&
+          mirrorCues.bifang.every(([,key],n) => lines[i+n]?.key === key)) {
+        loading = true;
+        let ignited = false;
+        film = new AbortController();
+        const after = lines[i+mirrorCues.bifang.length];
+        if (after) {
+          sceneFor(after.img);
+          if (face(after)) portraitFor(face(after));
+        }
+        const played = await playMirrorFilm(el, 'bifang', {
+          reduce, signal:film.signal,
+          onCue(key) {
+            if (key === 'story.cg23.l2') { ignited = true; onScene?.('mirror_ignition'); }
+            stopCue();
+            playCue(key);
+          },
+        });
+        film = null;
+        if (done) return;
+        loading = false;
+        stopCue();
+        if (played) {
+          if (!ignited) onScene?.('mirror_ignition'); // Skipped before the eyes opened.
+          i += mirrorCues.bifang.length;
+          if (i >= total) finish(false);
+          else await show();
+          return;
+        }
+      }
       audio?.preload?.(lines.slice(i,i+3).map(line=>cues[line.key]?.sound).filter(Boolean));
       const candidate = compact || l.img === cur ? null : sceneFor(l.img);
       const nextScene = lines.find((line, index) => index > i && line.img !== l.img);
@@ -407,7 +439,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
     };
     const finish = (skipped) => {
       if (done) return;
-      done = true; stopCue(); autoTimer.clear(); gateObserver?.disconnect();
+      done = true; film?.abort(); stopCue(); autoTimer.clear(); gateObserver?.disconnect();
       document.removeEventListener('visibilitychange', queueAuto);
       if (compact) removeEventListener('resize', queueAuto);
       signal?.removeEventListener('abort',abort); cancelSceneWait?.(); removeEventListener('keydown', onKey, true); el.remove();
@@ -434,6 +466,14 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
     const onKey = (e) => {
       if (systemKey(e)) return;
       const code = keyCodeOf(e);
+      if (film) {
+        if (code === 'Escape' || code === 'Tab') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (code === 'Escape' && !e.repeat) film.abort();
+        }
+        return;
+      }
       if (code === 'Tab') {
         e.preventDefault();
         e.stopImmediatePropagation();

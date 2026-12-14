@@ -1,5 +1,6 @@
 // Loaded only from the hidden chapter. No campaign unlocks or rewards.
 import { MIRROR_BEATS, operationScore } from './story.js';
+import { mirrorCues, playMirrorFilm } from './mirror-film.js';
 import { MIRROR_TRACKS } from '../core/audio.js';
 import { isHandheld } from '../core/orientation.js';
 import { t } from '../core/i18n.js';
@@ -113,6 +114,20 @@ async function collapse(game, frames, music, shots) {
   let current, elapsed = 0, unduck;
   const visible = () => !document.hidden && !(innerWidth > innerHeight && isHandheld()) && !document.querySelector('#rotate.on');
   try {
+    if (shots[0][0] === 'fracture') {
+      const played = await playMirrorFilm(layer, 'dijiang', {
+        reduce:game.reduceMotion,
+        onCue(key) {
+          if (key === 'mirror.unmask') game.audio?.play('sfx_fracture',{ vol:.65 });
+          if (key === 'mirror.wings') game.audio?.play('sfx_wings');
+          if (key === 'mirror.rupture') game.audio?.play('sfx_descent');
+        },
+      });
+      if (played) {
+        elapsed = shots.slice(0,mirrorCues.dijiang.length).reduce((sum,shot) => sum + shot[2],0);
+        shots = shots.slice(mirrorCues.dijiang.length);
+      }
+    }
     for (const [shot,line,duration] of shots) {
       let timeout;
       const [frame,actor] = await Promise.race([Promise.all([frames.get(shot), frames.get(lossCast[line])]),new Promise(resolve => {
@@ -168,7 +183,7 @@ export function showAwakening(game, story, preview = false) {
   const score = id => { game.menuTrack = id; game.audio?.music(id); };
   if (preview) score(MIRROR_TRACKS.rescue);
   return story(preview ? ['cg23'] : ['cg22','cg23'], image => {
-    if (image === 'mirror_ignition') score(MIRROR_TRACKS.transformed);
+    if (image === 'mirror_ignition' && game.menuTrack !== MIRROR_TRACKS.transformed) score(MIRROR_TRACKS.transformed);
   });
 }
 
