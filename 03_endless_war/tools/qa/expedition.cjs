@@ -30,6 +30,7 @@ fs.mkdirSync(out,{recursive:true});
       await f.locator(title+' span').waitFor();
       assert.ok(old.width>0 && old.height>=44);
       const label=await f.locator(title+' span').boundingBox();
+      assert.ok(Math.abs((label.x+label.width/2)-(old.x+old.width/2))<1);
       assert.ok(label.x>=old.x && label.x+label.width<=old.x+old.width*.88);
       assert.match(await f.locator(title).evaluate(b=>getComputedStyle(b).backgroundImage),/expedition-frame/);
       await shot('title');

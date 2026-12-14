@@ -131,3 +131,9 @@
 - 總監 b4_director、獨立 game_qa、中央承辦。依 game-workflow、threejs-game-ui-designer 與 threejs-qa-release 核對觸控、字樣與預設入口。按鍵上大招、下閃避、左下角色技能、右下合體。評測首排巨獸與首領，次排進關與劇情。
 - 在 03_endless_war 啟動 HTTP 後跑 node tools/qa/expedition.cjs http://127.0.0.1:8047/index.html /tmp/H5 。395 單元測試通過。Chromium 320 與 390 實點七鍵、展開、評測換排與無首領跨欄，390 複驗首頁及地名。未測實機。稀疏檢出無齊備美術歷史原檔，完整閘門的交付檢查及預設 Playwright 執行檔檢查未通過。介面測試另用系統 Chromium。
 - [正式入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h5&lang=zh-Hant) · [參考圖庫](../references/game-images/README.md)。設定集依 H5 截圖獨立交付，技能合併成兩頁，不變更舊版追蹤基準。
+
+## GOLD H6
+
+H5 由 Pages 成功發布後，依使用者要求把開始遊戲置中放大，沿用金黃色。依最後兩張運動字參考，繁中四字以手繪幾何線條重製，前傾、斜切筆端，小標跟齊字標左側。css/start-zh.svg 為 446 × 100 向量，css/expedition.css 限定首頁，DOM 標籤仍保留，強制色彩模式用文字。H5 的裝置畫幅、地圖、技能位置與評測換排不動。H5 示意圖僅供歷史對照。
+
+Chromium 觸控模式測 390、320 繁中、375 日文、360 英文，核對按鈕與字標中心偏差小於 1 CSS px、右箭頭沒有遮字、點擊能啟動片頭。H5 的四種尺寸評測測試全部通過。未測實機。以 [正式站](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h6&lang=zh-Hant) 為準。後續不要誤用 H4 試稿。

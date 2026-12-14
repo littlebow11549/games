@@ -154,3 +154,32 @@ html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.dange
 #hud .ew-mm-current {fill:#12cfc0;stroke:#defffe;}
 #hud .ew-mm-sealed {fill:#672942;stroke:#ff9ba7;}
 #hud .ew-minimap[data-expanded] .ew-mm-location {margin:4px 12px 12px;text-align:center;}
+
+/* Center the type on the plate, independently of the arrow on the right. */
+html body #title #title-start[data-caption]:enabled {
+  padding-inline:0;justify-content:center;text-align:center;
+}
+html body #title #title-start[data-caption]:enabled::before {
+  inset:8% 0 auto;width:100%;text-align:center;
+  font-size:clamp(8px,2.15vw,9px);letter-spacing:.19em;
+}
+html body #title #title-start[data-caption]:enabled > span:is(:lang(zh),:lang(ja),:lang(en)) {
+  position:absolute;left:50%;top:52%;line-height:1;
+  transform-origin:center;transform:translate(-50%,-50%) skewX(-11deg);
+}
+html body #title #title-start[data-caption]:enabled > span:lang(zh) {
+  font-size:clamp(29px,9.4vw,37px);letter-spacing:.18em;padding-left:.18em;
+  transform:translate(-50%,-50%) skewX(-11deg) scaleX(1.16);
+}
+@media (forced-colors:none) {
+  html body #title #title-start[data-caption]:enabled > span:lang(zh) {
+    width:min(55%,184px);height:auto;aspect-ratio:4.76;
+    top:55%;transform:translate(-50%,-50%);
+    background:url("./start-zh.svg") center / 100% 100% no-repeat;
+    padding:0;color:transparent;font-size:0;
+  }
+  html body #title #title-start[data-caption]:enabled:lang(zh)::before {
+    inset:8% auto auto max(25%,calc(50% - 80px));width:auto;
+    font-size:clamp(7px,2vw,8px);letter-spacing:.09em;
+  }
+}
