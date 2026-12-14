@@ -148,6 +148,79 @@ export function ruins(sys,{keep,mesh,root,clock,plane,art,station,waves}) {
       }
     }
   }
+  // A few low, distinct silhouettes outside the playable hull. Keep the gold floor
+  // language and the existing water shaders; no new textures, materials or colliders.
+  const landmarks=[];
+  root.userData.landmarks=landmarks;
+  function roomProp(id, kind, placements, radius, depth) {
+    const r=map.byId[id]; if(!r)return;
+    let count=0;
+    for(const [side,t] of placements){
+      const edge=side==='N'||side==='S';
+      const x=edge?r.x0+r.w*t:side==='W'?r.x0-radius-.72:r.x1+radius+.72;
+      const z=edge?(side==='N'?r.z0-depth-.72:r.z1+depth+.72):r.z0+r.h*t;
+      if(map.walk.some(q=>x+radius>q.x0-.52&&x-radius<q.x1+.52&&z+depth>q.z0-.52&&z-depth<q.z1+.52))continue;
+      landmarks.push({id,side,x,z,radius,depth});
+      kind(x,z,count++);
+      if(count===2)break;
+    }
+  }
+  const timber=0x75523d, wetWood=0x443830, iron=0x243844, canvas=0xa78157;
+  const block=(col,x,y,z,w,h,d,yaw=0,lean=0)=>add(box,stone,col,x,y,z,w,h,d,yaw,lean);
+  function rack(x,z,i,boathouse=false){
+    block(wetWood,x,-.42,z,2.96,.63,1.94);
+    for(const sign of [-1,1]){
+      block(timber,x+sign*1.08,1.04,z,.18,2.71,.18);
+      block(wetWood,x+sign*.7,-.16,z+.18,.76,.76,.8);
+      for(const dx of [-.27,.27])block(canvas,x+sign*.7+dx,-.09,z+.61,.079,.76,.058);
+    }
+    block(timber,x,2.34,z,2.48,.19,.17);
+    const hues=boathouse?[0x3f6165,0x517977,0x607c72]:[0x896851,0xae865a,0xb0916c];
+    for(let j=0;j<7;j++){
+      const dz=-.9+j*.195, height=2.47+(3-Math.abs(3-j))*.075;
+      block(hues[(j+i)%3],x,height,z+dz,2.58,.104,.205,0,i?.045:-.045);
+      if(j%2===0)for(const e of [-1,1])block(0x927451,x+e*1.18,height+.085,z+dz,.073,.045,.182);
+    }
+    block(0x7f6545,x,2.35,z+.28,2.6,.23,.28);
+    add(crystal,light,0xffc16d,x+1.05,2.14,z+.1,.12,.19,.12);
+  }
+  function signFrame(x,z,i){
+    block(iron,x,-.43,z,3.7,.63,1.8);
+    for(const j of [-1,1])block(iron,x+j*1.26,.7,z,.21,2.1,.26);
+    block(iron,x,1.87,z,3.14,.86,.2,0,i?.12:-.12);
+    block(wetWood,x-.94,1.83,z+.12,.96,.5,.07,0,i?.12:-.12);
+    add(box,light,0x71bbc8,x+.45,1.7,z+.13,1.23,.04,.05,0,i?.12:-.12);
+    add(box,light,0xd88957,x+.86,2.06,z+.13,.88,.055,.05,0,i?.12:-.12);
+  }
+  function rubble(x,z,i){
+    const col=temple?0x4c6665:0x52606b;
+    block(col,x,-.48,z,3.95,.68,2.3);
+    block(col,x-1.17,.49,z-.35,.51,1.81,.51,0,-.18);
+    block(col,x+1.04,.23,z-.6,.55,1.38,.58,0,.24);
+    block(temple?0x595948:iron,x+.1,.51,z-.52,2.29,.29,.38,0,i?.54:-.51);
+    for(let j=0;j<4;j++)block(j%2?iron:col,x-1.24+j*.8,-.01,z+.57,.46,.41+j*.06,.57,j*.51,(j-1)*.1);
+    if(temple){plant(x-.78,.06,z+.56,1.06);plant(x+1,.07,z-.57,.81);}
+  }
+  function coral(x,z,i){
+    add(base,stone,0x446363,x,-.54,z,1.4,.83,1.4);
+    const tips=[[-.62,.31,-.22,-.56],[-.29,.30,.34,.22],[.03,.52,.05,-.1],[.45,.46,-.32,.51],[.71,.21,.25,.55]];
+    for(const [dx,y,dz,angle] of tips){
+      const s=1.16+Math.abs(dx)*.32;
+      add(cap,gild,i?0x69baa0:0xc57b64,x+dx,y-.37,z+dz,.43,s*1.28,.44,dx*2,angle);
+      add(cap,gild,i?0x4f9b8a:0xe68e70,x+dx-.18,y+.04,z+dz,.32,s*.85,.38,dx*2,-angle-.46);
+      add(crystal,light,i?0x6dcfc0:0xea9a78,x+dx+.21,y+.6,z+dz,.12,.16,.12);
+    }
+  }
+  if(temple){
+    roomProp('coral',coral,[['W',.42],['N',.69],['S',.35],['E',.37]],1.46,1.46);
+    roomProp('village',rubble,[['N',.22],['E',.61],['W',.59],['S',.29]],2.0,1.23);
+  }else{
+    roomProp('billboard',signFrame,[['E',.43],['N',.29],['W',.74]],1.9,.96);
+    roomProp('collapse',rubble,[['S',.28],['N',.31],['E',.63],['W',.73]],2.01,1.21);
+    roomProp('boathouse',(x,z,i)=>rack(x,z,i,true),[['S',.15],['S',.85],['N',.14],['W',.42],['E',.49]],1.52,1.00);
+    roomProp('market',rack,[['S',.21],['S',.79],['N',.21],['N',.79],['W',.31],['W',.72],['E',.32],['E',.72]],1.52,1.00);
+  }
+
   // Nine recessed shafts, riveted collars and a moving optical vortex below the lip.
   const wellFace=keep(new THREE.CircleGeometry(.92,40).rotateX(-Math.PI/2));
   const well=keep(new THREE.ShaderMaterial({
