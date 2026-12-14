@@ -1317,15 +1317,17 @@ body:has(#kj) #cutin.on { z-index:9010; }
 }
 
 /* Desktop H5 keeps the same portrait layout even on ultrawide monitors. */
-body:has(> #ew-h5) { background:#06090d; }
-#ew-h5 { position:fixed; left:50%; top:50%; border:0; display:block; transform-origin:center; }
-html.desktop-h5 video { object-fit:contain !important; }
+body:has(> #ew-safe-area) { background:#06090d; }
+#ew-safe-area { position:fixed; inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+html.game-h5 { --safe-t:0px; --safe-b:0px; }
+#ew-h5 { position:absolute; left:50%; top:50%; border:0; display:block; transform-origin:center; }
+html.game-h5 video { object-fit:contain !important; }
 /* Size portrait artwork against the actual story pane, never the outer desktop.
    A tall plate extends under the subtitle fade. Group shots keep both sides. */
 #story.dialog-review:not(.kj-story) .st-img.st-ensemble,
-html.desktop-h5 #story.dialog-review:not(.kj-story) .st-img:not([src*="/cg15_dark."]):not([src*="/cg15_fusion."]),
-html.desktop-h5 #story.mirror-loss > img:not(.loss-bust),
-html.desktop-h5 .mirror-ending figure img {
+html.game-h5 #story.dialog-review:not(.kj-story) .st-img:not([src*="/cg15_dark."]):not([src*="/cg15_fusion."]),
+html.game-h5 #story.mirror-loss > img:not(.loss-bust),
+html.game-h5 .mirror-ending figure img {
   inset:0 0 auto; width:100%; height:auto; min-height:100%;
   object-fit:contain; object-position:center top;
 }

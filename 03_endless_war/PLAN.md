@@ -1,5 +1,8 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
 
+### 2026-12-14　H5-F4 畫幅回歸
+- 依 game-workflow 與 threejs-game-ui-designer 驗收主選單、劇情、地圖、迷宮、巨獸戰及離場。所有裝置採共用 9:16，僅巨獸決戰 16:9。中央實作，b4_director 審核，game_qa 獨立試驗。
+
 ### 2026-12-14　TITLE-F3 主選單畫質
 - 核對主選單三人海報和首頁原畫。中央依 game-art、threejs-game-ui-designer、game-workflow 的取景、壓縮及多尺寸檢查重製，總監 b4_director 審圖，game_qa 獨立驗收，同步設定集第 46 頁。評測面板依關卡載入場景，地圖和迷宮共享操作樣式，收錄在第 52A 頁。
 

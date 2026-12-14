@@ -77,3 +77,11 @@
 - 主選單驗收入口 `index.html?lang=zh-Hant`。第 46 頁同步三語。選關頁 320 寬英日版齒輪曾被摘要區攔點，提高層次後，三語兩尺寸皆可開關設定與返回地圖。
 - 評測入口 `index.html?lang=zh-Hant&quickpass=1&show=panel`。變更 `js/ui/quick-pass.js`、`css/quick-pass.css`、`css/typography.css` 及三語提示。實際場景依所選關卡套用，圖源從遊戲頁路徑計算。迷宮使用當前首領，地圖使用選中關卡。測試涵蓋子路徑與選項切換。第 52A 頁同步實拍。一般入口不會自動啟用評測。
 - 正式站入口 [主選單](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f3) 與 [評測面板](https://littlebow11549.github.io/games/03_endless_war/?lang=zh-Hant&quickpass=1&show=panel&v=20261214f3)。上線前完成 18 組驗收及 132 次關卡切換。尚未實測實體手機。
+
+## H5 F4
+
+2026 年 12 月 14 日接續 F3 上線要求，發布修正版本 20261214f4。本提交供 GitHub Pages 部署，部署完成需以公開 js/version.js 及實際入口複核。
+
+- F3 的 mountDesktopH5 略過手持裝置。03_endless_war/js/core/orientation.js、js/main.js、css/game.css、css/ui-surfaces-f3.css 改為全裝置共用安全區及等比例框。開機、主選單、地圖、劇情、進關、一般迷宮及迷宮首領固定 9:16。僅在 body 直屬 #kj 存在時容許 16:9，手持直握時等待轉向。迷宮橫置凍結，轉回直握不會解除手動暫停。沿用原圖與音樂，未新增媒體。
+- 中央實作，b4_director 審核，game_qa 獨立驗收。候選單元測試 395 項全通過，含 tools/tests/portrait-maze.test.mjs。以 tools/qa/ui-flow.cjs 依次檢查開機至迷宮暫停共十站，390×664 模擬視窗均為 378×672 邏輯畫幅。實際顯示等比縮放。另驗一般迷宮直橫轉向、手動暫停，以及評測 2-2 相柳的暫停、恢復、回選單與略過。手機模擬 390×844 顯示 390×693.33，轉為 844×390 的決戰顯示 693.33×390。桌機 1440×900 決戰顯示 864×486。未測實體 iPhone Safari、自然勝敗及逐隻巨獸重試。
+- 入口 [主選單](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f4&lang=zh-Hant) 和 [評測面板](https://littlebow11549.github.io/games/03_endless_war/?v=20261214f4&lang=zh-Hant&quickpass=1&show=panel)。復測時選 2-2，再按巨獸戰。

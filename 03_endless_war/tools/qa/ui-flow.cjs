@@ -8,20 +8,25 @@ const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:1.5
 const errs=[],meta=[];
 p.setDefaultTimeout(35000);
 p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>{if(r.status()>=400)errs.push([r.status(),r.url()])});
-const visible=s=>p.locator(s).first().waitFor({state:'visible'});
-const tap=s=>p.locator(s).first().tap();
+let game;
+const visible=s=>game.locator(s).first().waitFor({state:'visible'});
+const tap=s=>game.locator(s).first().tap();
 const shot=async(label,s,delay=125)=>{
  await visible(s);if(delay)await p.waitForTimeout(delay);
- const st=await p.evaluate(s=>{const el=document.querySelector(s);return {v:window.EW?.VERSION,text:el?.innerText.slice(0,150),visible:el?.getBoundingClientRect().width>0,css:[...document.styleSheets].map(x=>x.href).filter(Boolean)}},s);
+ const st=await game.evaluate(s=>{const el=document.querySelector(s);return {width:innerWidth,height:innerHeight,v:window.EW?.VERSION,text:el?.innerText.slice(0,150),visible:el?.getBoundingClientRect().width>0,css:[...document.styleSheets].map(x=>x.href).filter(Boolean)}},s);
  console.log(label,st.v,st.text?.slice(0,55),st.visible);
  assert.equal(st.v,version);
+ assert.equal(st.width*16,st.height*9,label+' portrait H5');
  await p.screenshot({type:'jpeg',quality:93,path:dir+'/'+label+'.jpg',timeout:10000});meta.push({label,...st});
 };
 try{
  let release;const pause=new Promise(ok=>release=ok);
  await p.route('**/data/combat/heroes.json*',async r=>{await Promise.race([pause,new Promise(ok=>setTimeout(ok,13000))]);await r.continue()});
+ await p.route('**/assets/runtime/models/model01.glb*',async r=>{await new Promise(ok=>setTimeout(ok,2300));await r.continue()});
  await p.goto(url,{waitUntil:'commit'});
- await p.waitForFunction(()=>document.querySelector('#boot')?.style.getPropertyValue('--progress')==='42%'&&document.querySelector('.boot-logo').naturalWidth>0&&document.querySelector('.boot-scene').naturalWidth>0);
+ const frame = await p.waitForSelector('#ew-h5');
+ game = await frame.contentFrame();
+ await game.waitForFunction(()=>document.querySelector('#boot')?.style.getPropertyValue('--progress')==='42%'&&document.querySelector('.boot-logo').naturalWidth>0&&document.querySelector('.boot-scene').naturalWidth>0);
  await shot('01-boot','#boot',100);release();
 
  await shot('02-title','#title-start',375);await tap('#title-start');
@@ -33,7 +38,7 @@ try{
  await shot('08-brief','.br-party',650);await tap('#overlay .ov-actions button');
  await shot('09-hud','#btn-help',490);await tap('#btn-help');
  await shot('10-pause','#overlay .settings',230);
- const state=await p.evaluate(()=>({v:EW.VERSION,team:[...document.querySelectorAll('#party .pm')].map(e=>e.offsetTop),keys:[...document.querySelectorAll('#pad button')].filter(e=>e.offsetWidth).map(e=>e.dataset.act),legacy:getComputedStyle(document.querySelector('.ov-card')).borderImageSource}));
+ const state=await game.evaluate(()=>({v:EW.VERSION,team:[...document.querySelectorAll('#party .pm')].map(e=>e.offsetTop),keys:[...document.querySelectorAll('#pad button')].filter(e=>e.offsetWidth).map(e=>e.dataset.act),legacy:getComputedStyle(document.querySelector('.ov-card')).borderImageSource}));
  console.log(state);
  if(!version.endsWith('f2')){assert.equal(new Set(state.team).size,1);assert.equal(state.legacy,'none')}
  console.log('errors',errs);assert.equal(errs.length,0)

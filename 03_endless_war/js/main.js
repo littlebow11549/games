@@ -6,7 +6,7 @@ import { Save } from './core/save.js';
 import { Game } from './core/game.js';
 import { prepareStageArt } from './world/stage11-art.js';
 import { installDev } from './core/dev.js';
-import { OrientationGate, isHandheld, mountDesktopH5 } from './core/orientation.js';
+import { OrientationGate, isHandheld, deviceLandscape, mountH5 } from './core/orientation.js';
 import { loadLang, applyDom, t, hasKey } from './core/i18n.js';
 import { GameAudio, stageSelectMusic } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
@@ -41,7 +41,7 @@ const review = {
 const $ = (s) => document.querySelector(s);
 
 async function boot() {
-  if (mountDesktopH5()) return;
+  if (mountH5()) return;
   // Suppress selection and artwork dragging inside this game document only.
   // Keep native controls, keyboard events and all held pointer gestures intact.
   const blockSelection = e => {
@@ -144,7 +144,7 @@ async function boot() {
   // 演出（劇情卡、載入、暫停中的字卡與結算）一律直式；只有巨靈決戰可橫式。
   const show = () => !!document.getElementById('story') || !document.getElementById('loading').hidden;
   game.portraitMaze = isHandheld;
-  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: innerWidth > innerHeight, kaijuOn: game.kaijuOn, maze: game.phase === 'combat' }));
+  const gate = new OrientationGate($('#rotate'), () => ({ handheld: isHandheld(), landscape: deviceLandscape(), kaijuOn: !!document.getElementById('kj'), maze: game.phase === 'combat' }));
   input.canPlay = () => !gate.blocked && game.phase === 'combat' && !game.paused && !game.storyOn && !game.kaijuOn
     && !game.openingActive && !game.stage?.done && !show() && !$('.ew-quick-pass[open]');
   const syncGate = () => {
@@ -161,6 +161,17 @@ async function boot() {
   syncGate();
   setInterval(syncGate, 250);
   addEventListener('resize', syncGate);
+  // Host rotation can leave the logical viewport unchanged.
+  if (window.frameElement?.id === 'ew-h5') {
+    const host = window.parent;
+    host.addEventListener('resize', syncGate);
+    const observer = new MutationObserver(syncGate);
+    observer.observe(window.frameElement, {attributes:true, attributeFilter:['data-duel']});
+    addEventListener('pagehide', () => {
+      observer.disconnect();
+      host.removeEventListener('resize', syncGate);
+    }, {once:true});
+  }
 
   const root = document.body, V = encodeURIComponent(version);
   const keyart = mountKeyart($('#menu'), { version: V, reduce: () => game.reduceMotion });
