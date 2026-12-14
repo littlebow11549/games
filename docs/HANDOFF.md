@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》C19 遠征地圖與主線手記（審稿）](handoffs/2026-12-14-game04-kickoff.md#c19-route-folio)
+
 [《星之旅途》C17 歸隊戰報／C18 四池抽卡審稿](handoffs/2026-12-14-game04-kickoff.md#c17-c18-review)　未部署；先看手機實跑再定案。
 
 [《無盡之戰》I3 深底金字](handoffs/2026-12-14-endless-war-gold-wordmarks-i3.md)

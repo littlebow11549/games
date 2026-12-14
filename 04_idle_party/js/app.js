@@ -1,3 +1,4 @@
+import {renderRouteAtlas} from './travel-atlas.js?v=route-folio-1';
 import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=star-draw-1';
@@ -17,6 +18,8 @@ const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
+const atlasPreview = search.get('preview') === '1' && search.get('atlas') === '1';
+if (atlasPreview) document.body.classList.add('atlas-folio-preview');
 const entry = createEntry({dev, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
@@ -37,6 +40,7 @@ function poolStage(view, kind, poster) {
 let formationPreview = null;
 let archiveSource = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
+let selectedMap = -1;
 let storyProgress, readingPart = '', readingChapter = '';
 const hintKey = dev ? 'idle_party.hint.dev.v1' : 'idle_party.hint.v1';
 let eliteTipSeen = false;
@@ -190,7 +194,8 @@ function drawStory(container) {
     volumes.append(button);
   }
   const header = node('header', '', 'story-heading');
-  header.append(node('small', storyVolumes[part.id]), node('h3', part.title));
+  header.append(node('small', atlasPreview ? '遠征手記 · '+storyVolumes[part.id] : storyVolumes[part.id]), node('h3', part.title));
+  if (atlasPreview) header.append(node('span', '✦', 'folio-star'));
   const chapterNumber = part.chapters.indexOf(chapter) + 1;
   const switcher = node('div', '', 'story-switcher');
   const select = node('select');
@@ -214,7 +219,8 @@ function drawStory(container) {
   }
   const quote = node('blockquote', '「' + chapter.line + '」');
   quote.append(node('cite', chapter.speaker));
-  article.append(node('small', money(chapter.at) + ' m'), node('h3', chapter.title), node('p', chapter.body), quote);
+  const chapterLabel = (atlasPreview ? '第 '+chapterNumber+' 節 · ' : '')+money(chapter.at)+' m';
+  article.append(node('small', chapterLabel), node('h3', chapter.title), node('p', chapter.body), quote);
   const pagination = node('nav', '', 'story-pagination');
   pagination.setAttribute('aria-label', '翻閱已解鎖的章節');
   for (const [label, index] of [['上一節', chapterNumber - 2], ['下一節', chapterNumber]]) {
@@ -234,7 +240,8 @@ function drawStory(container) {
     goal = (next.partId === progress.currentPartId ? '下一節' : storyVolumes[next.partId] + '開篇') +
       ' · ' + money(next.at) + ' m　' + destination + '後解鎖。';
   }
-  container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
+  if (atlasPreview) container.replaceChildren(header, volumes, switcher, article, pagination, node('p', goal, 'story-goal'));
+  else container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
 }
 
 function drawDialog(v) {
@@ -257,6 +264,7 @@ function drawDialog(v) {
   }
   if (dialogMode === 'story') { drawStory(b); return; }
   if (dialogMode === 'maps') {
+    if (atlasPreview) { b.innerHTML = renderRouteAtlas(v, selectedMap, dev); return; }
     const current = getDungeon(v.stage);
     b.innerHTML = '<p class="copy">每張地圖有三座路碑。擊敗首領後，小隊會沿路進入下一張。</p>' + DUNGEONS.map((d,i) =>
       '<article class="journal"><small>副本 ' + (i+1) + '　·　首輪 ' + i*300 + '–' + (i+1)*300 + ' m</small><h3>' + d.name + '</h3><p><strong>' + d.bossName + '</strong>　' + d.hint + '</p><div class="map-state">' +
@@ -321,6 +329,7 @@ function openPanel(type,source=null){
   trainer=null;
   const titles={training:'隊員養成',armory:'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
+  if (type === 'maps') selectedMap = -1;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
   archiveSource=source;
@@ -348,7 +357,11 @@ function act(type,payload={}){
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
-  if (btn.dataset.storyPart || btn.dataset.storyChapter) {
+  if (btn.dataset.atlasMap !== undefined) {
+    selectedMap = Number(btn.dataset.atlasMap);
+    drawDialog(session.snapshot());
+    el('panel-body').querySelector('[data-atlas-map][aria-pressed=true]')?.focus({preventScroll:true});
+  } else if (btn.dataset.storyPart || btn.dataset.storyChapter) {
     if (btn.dataset.storyPart) { readingPart = btn.dataset.storyPart; readingChapter = ''; }
     else readingChapter = btn.dataset.storyChapter;
     paint(session.snapshot());
