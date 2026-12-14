@@ -1,0 +1,123 @@
+/* PINK-H4. This sheet is loaded only for the opt-in UI review. */
+:root {
+  --expedition-plate:url("./expedition-frame.svg") center/100% 100% no-repeat;
+  --expedition-next:url("./expedition-arrow.svg");
+  --expedition-pink:#ff88c6;
+  --expedition-depth:0 1px #b03c7a, -1px 2px #7c2855;
+}
+/* Use the original controls, keeping their rectangular hit areas under the new art.
+   Exclude inactive, destructive and secondary actions. */
+html body :is(
+  #title #title-start, #menu #menu-start:not(.soon),
+  #opening #op-play, #story .ed-play, #story .ed-start, #story.mirror-bell footer button,
+  .ew-cinematic-action:not(.st-mode,.ew-secondary), #boot .boot-status button, #loading #ld-reload,
+  #overlay .ov-actions > button:first-child:not(.danger), .end-ex > button.ew-menu-action,
+  #overlay .card.choice[data-confirm=yes], #overlay #ov-extra button[data-confirm=yes], #review-confirm button[value=enter],
+  #kj .kj-skip, #kj .end.on:not([data-result=lose]) button:last-child,
+  #kj .end.on[data-result=lose] button:first-child, .kj-pause-actions button:not(.kj-return),
+  #kj .acts button.big:not(.wait), .ew-quick-panel .ew-quick-actions button:first-child,
+  .settings .set-row.diff button.on, #overlay .ew-guide nav button[aria-selected=true],
+  #menu #stage-list button.on, .hero-roster button[aria-pressed=true]
+):enabled {
+  --chevron:var(--expedition-next);
+  color:var(--expedition-pink); font-style:italic; font-weight:950;
+  text-shadow:var(--expedition-depth); border-color:transparent; border-radius:0;
+  border-image:none; box-shadow:none; clip-path:none;
+  background:var(--chevron) right 7% center / var(--arrow-width,13px) auto no-repeat, var(--expedition-plate);
+  background-origin:border-box; background-clip:border-box;
+  padding-inline:var(--edge-start,14px) var(--edge-end,26px);
+  &:active {filter:brightness(1.23); text-shadow:0 1px #862452;}
+  &:focus-visible:not(.initial-focus) {outline:2px solid #ffedfb;outline-offset:-5px;}
+}
+/* The large faces use a lifted ink layer, a condensed caption and two arrowheads. */
+body #title .title-action-halo {filter:drop-shadow(0 3px 3px #100b1cb0);}
+html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled {
+  --edge-start:9%; --edge-end:16%; --arrow-width:clamp(21px,7vw,30px);
+  position:relative; justify-content:flex-start; text-align:left; line-height:1; padding-block:13px 3px;
+  letter-spacing:.08em; font-style:normal;
+}
+html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span {
+  display:inline-block; pointer-events:none; white-space:nowrap;
+  font:1000 clamp(25px,8.35vw,34px)/1.14 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  letter-spacing:.13em; transform-origin:left center; transform:skewX(-10deg) scaleX(1.50);
+  text-shadow:none; -webkit-text-stroke:.025em currentColor;
+  color:#ff7ebd; filter:drop-shadow(0 1px 0 #b02e70) drop-shadow(-1px 2px 0 #76254f);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span {
+    background:linear-gradient(#ffc0e0 4%,#ff97ce 39%,#ff7abd 54%,#f951a3 96%);
+    background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+}
+html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span:lang(en) {
+  text-transform:uppercase; font-size:clamp(15px,5vw,22px); letter-spacing:.045em; transform:skewX(-10deg);
+}
+html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span:lang(ja),
+html body #menu #menu-start:not(.soon):enabled > span {
+  letter-spacing:.05em; transform:skewX(-10deg) scaleX(1.1);
+}
+html body #menu #menu-start:not(.soon):enabled > span:lang(ja) {
+  font-size:clamp(17px,5.65vw,24px);transform:skewX(-10deg);
+}
+html body #title #title-start:enabled::after,
+html body #menu #menu-start:not(.soon):enabled::after,
+html body #menu #menu-start:not(.soon):enabled i,
+html body #overlay .ov-actions > button:first-child:enabled:not(.danger)::after,
+html body #overlay .ov-actions > button:first-child:enabled:not(.danger)::before,
+html body .end-ex > button.ew-menu-action:enabled::after {display:none;content:none;animation:none;}
+html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled::before {
+  content:attr(data-caption); content:attr(data-caption) / "";
+  display:block; position:absolute; z-index:0; inset:10% auto auto 10%;
+  width:auto; height:auto; padding:0; transform:none; background:none; animation:none;
+  font:italic 800 clamp(8px,2.45vw,10px)/1 Arial,sans-serif; letter-spacing:.095em;
+  text-shadow:none; color:#ffd4ec; pointer-events:none;
+}
+html body #menu #menu-start:not(.soon):enabled:lang(en) > span {font-size:clamp(14px,4.9vw,21px);transform:skewX(-9deg);}
+/* Keep icons, timers, labels and small tab hit areas clear. */
+html body :is(#menu #stage-list button.on,.settings .set-row.diff button.on,
+  #overlay .ew-guide nav button[aria-selected=true],.hero-roster button[aria-pressed=true],
+  #kj .acts button.big:not(.wait),.ew-quick-panel .ew-quick-actions button:first-child):enabled {
+  --chevron:none; --edge-start:8px; --edge-end:8px;
+}
+html body .hero-roster button[aria-pressed=true]:enabled {--edge-start:3px;--edge-end:3px;}
+html body .settings .set-row.diff button.on:enabled::after {content:none;}
+html body #kj .acts button.big:enabled :is(.move-title,.move-note) {color:#ffabcf;}
+html body #kj .acts button.big:enabled .move-note {color:#ffdcf0;text-shadow:none;}
+html body #overlay .ov-actions > button:first-child:not(.danger):enabled {
+  justify-content:center; text-align:center; --arrow-width:11px; --edge-start:10px; --edge-end:22px;
+}
+html body .ew-quick-panel .ew-quick-actions button:first-child:enabled {--edge-start:10px; --edge-end:10px;}
+/* Keyboard order follows grid rows where supported. Keep native handlers and
+   icon identities stable. Hide the empty boss slot in story-only chapters. */
+.ew-quick-actions {reading-flow:grid-rows;}
+.ew-quick-actions > button:nth-child(n+3) {order:-1;}
+.ew-quick-actions:has(button:nth-child(3)):not(:has(.ew-quick-boss:not([hidden]))) button:first-child {grid-column:auto;}
+.ew-quick-actions:not(:has(.ew-quick-boss:not([hidden]))) button:nth-child(3) {grid-column:1/-1;}
+
+/* Move the four complete buttons, including their press and countdown layers. */
+#hud #pad .btn.ult {--x:1;--y:0}
+#hud #pad .btn.dodge {--x:1;--y:2}
+#hud #pad .btn.skill {--x:0;--y:1.5}
+#hud #pad .btn.bond {--x:2;--y:1.5}
+
+/* Compact and expanded maps retain the live SVG geometry and toggle. */
+#hud .ew-minimap {
+  border:1px solid transparent; border-radius:0;
+  background:linear-gradient(#55fff510 1px,transparent 1px) center/10px 10px,
+    linear-gradient(90deg,#55fff510 1px,transparent 1px) center/10px 10px,#002e2ee8;
+  background-clip:border-box;
+  clip-path:polygon(0 11%,7% 0,32% 0,35% 3%,64% 3%,68% 0,93% 0,100% 11%,100% 89%,93% 100%,68% 100%,64% 97%,35% 97%,32% 100%,7% 100%,0 89%);
+}
+#hud .ew-minimap::after {
+  content:"";position:absolute;inset:-1px;z-index:2;
+  background:url("./radar-frame.svg") center/100% 100% no-repeat;pointer-events:none;
+}
+#hud .ew-mm-face {background:none;}
+#hud .ew-mm-zoom {color:#78fff0;background:#043937e0;}
+#hud .ew-mm-north,#hud .ew-mm-north::before,#hud .ew-mm-title {color:#9ffff3;}
+#hud .ew-mm-location {color:#d2fffa;}
+#hud .ew-mm-link {stroke:#91fff6;}
+#hud .ew-mm-room {fill:#084442;stroke:#6ae5d8;}
+#hud .ew-mm-cleared {fill:#22746c;stroke:#58ab9f;}
+#hud .ew-mm-current {fill:#12cfc0;stroke:#defffe;}
+#hud .ew-mm-sealed {fill:#672942;stroke:#ff9ba7;}

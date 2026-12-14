@@ -1,4 +1,7 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
+### 2026-12-14　PINK-H4 操作介面試稿
+- 依參考圖調整黃底按鈕的造型和字樣，保留動作、主次、尺寸和一般流程。大招移到上方，閃避移到下方，技能移到左下，合體移到右下。戰鬥小地圖和展開圖共用青色切角外框，保留座標及解析。評測面板上下兩排交換。工作分支 review/ew-pink-h4。
+- 總監 b4_director，game-ui 與 game-engineering 由中央承辦，game_qa 獨立查核。採 game-workflow 的預覽隔離和多語檢查、threejs-game-ui-designer 的焦點、觸控與對比檢查。雲端執行器啟動失敗，由 GitHub 讀寫隔離分支，瀏覽器實測待恢復。
 ### 2026-12-14　TITLE-H3 首頁按鈕去框
 - 總監 b4_director 指派 game-ui 開始按鈕、game-engineering 版本及實測由中央承辦，game_qa 獨立複核。沿用 game-workflow、threejs-game-ui-designer 驗焦點及按鍵幾何。僅抑制初始程式聚焦的框線，保留 Tab 導覽、Enter、箭頭與觸控行為。
 ### 2026-12-14　SKILL-H2 蜂巢技能介面正式發布

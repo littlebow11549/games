@@ -113,3 +113,11 @@
 依使用者截圖移除首頁「開始遊戲」初次載入的青色框線。以 a664b7bb 為準，js/main.js 保留自動聚焦及 Enter，由首度失焦事件移除 initial-focus。css/ui-surfaces-f3.css 只針對該按鈕初次程式聚焦隱藏 outline，其他焦點樣式不受影響。js/version.js 版本 20261214h3。未改橫式尺寸、按鈕尺寸、金色切角、箭頭、技能介面、片尾或遊戲規則。
 
 總監 b4_director 指派 game-ui 首頁焦點、game-engineering 整合實測由中央代辦，game_qa 獨立複核。依 game-workflow 驗版本與原版比較，依 threejs-game-ui-designer 核對焦點狀態和觸控區。395 項單元通過。Chromium 模擬 390×844，繁中首頁首次進入直接比較 outline 及 getBoundingClientRect，2px 淡青實線變為無框，兩者均為 352×60，Shift+Tab 再 Tab 恢復提示，點按能進片頭。工作區 EW-Wide/H3 記錄前後圖及驗證日誌，未驗實體手機。
+
+## PINK H4
+
+以 fdaecdd6 為基準，review/ew-pink-h4 獨立試稿。依使用者圈選大招與閃避對調，角色技能與合體對調。另依使用者圈選將評測第一排和第二排對調。總監 b4_director 指派 game-ui 及工程中央承辦，game_qa 唯讀複核。採 game-workflow 的獨立預覽、三語與評測，threejs-game-ui-designer 的觸控、焦點、版面與對比。雲端執行器未能啟動，改用 GitHub 和靜態核驗，未經瀏覽器實測或使用者核准，不替換預設。
+
+- 從此分支啟動 HTTP，遊戲首頁加 ?lang=zh-Hant&buttons=pink，測首關加 ?lang=zh-Hant&buttons=pink&quickpass=1&show=skills&stage=1-1。移除 buttons=pink 恢復原樣。js/version.js 僅當開關啟用載入 css/expedition.css。js/main.js 保留按鈕本身及原語系，英文小標跟隨選關動作。
+- css/expedition-frame.svg、expedition-arrow.svg、radar-frame.svg 為本版自繪向量，用於粉黑主按鈕、雙箭頭和青綠小地圖。戰鬥小地圖沿用既有 SVG 座標、玩家標記及展開操作。保留紅色危險、次要與禁用動作。評測 CSS 將第三、四顆調到上排，無首領時巨獸戰跨欄；不改事件與 nth-child 圖示。支援 reading-flow 的瀏覽器依格線走焦點，舊版仍依原 DOM 順序。
+- 已靜態核驗開關、語系鍵、位置、引用與 JS 語法。瀏覽器恢復後，在 03_endless_war 執行 node tools/qa/expedition.cjs http://localhost:8080/index.html /tmp/h4 驗 320、390、375、360 寬截圖與按鍵命中，另驗首領及故事關、窄螢幕長字和鍵盤順序。未動橫式、搖桿、戰鬥規則和存檔。

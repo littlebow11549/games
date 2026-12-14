@@ -120,6 +120,14 @@ async function boot() {
   progress(68);
   flags.director = await loadCityScript(fetchJson);
   applyDom(document);
+  const expedition = q.get('buttons') === 'pink';
+  if (expedition) {
+    const start = $('#title-start');
+    const label = document.createElement('span');
+    label.textContent = start.textContent;
+    start.replaceChildren(label);
+    start.dataset.caption = lang === 'en' ? 'ENDLESS WAR' : 'START GAME';
+  }
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   const musicToggle = $('#enable-music');
   // An opt-out click should not also retry the blocked track in the global capture handler.
@@ -237,7 +245,12 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue');
+    const actionKey = levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue';
+    $('#menu-start span').textContent = t(actionKey);
+    if (expedition) $('#menu-start').dataset.caption = lang === 'en' ? 'MISSION' : ({
+      'menu.start':'START MISSION', 'quick.story':'STORY RUN',
+      'story.duel':'STORY & DUEL', 'story.continue':'CONTINUE STORY',
+    })[actionKey];
     paintParty();
   };
   const paintParty = () => {
