@@ -126,18 +126,6 @@ async function boot() {
     label.textContent = start.textContent;
     start.replaceChildren(label);
     start.dataset.caption = lang === 'en' ? 'ENDLESS WAR' : 'START GAME';
-    // Only the bottom action row is rebuilt when a dialog changes.
-    const actions = $('#overlay .ov-actions');
-    const captions = new Map([
-      ['pause.helpBtn','GUIDE'], ['btn.cancel','CANCEL'], ['btn.sortie','DEPLOY'],
-      ['btn.retry','RETRY'], ['btn.menu','MENU'], ['btn.next','NEXT STAGE'],
-      ['btn.back','BACK'], ['map.title','WORLD MAP'], ['btn.resume','RESUME'],
-      ['quick.preview','PREVIEW'],
-    ].map(([key,en]) => [t(key),en]));
-    new MutationObserver(() => {
-      const first = actions.firstElementChild;
-      if (first) first.dataset.caption = captions.get(first.textContent.trim()) || 'ACTION';
-    }).observe(actions,{childList:true});
   }
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   const musicToggle = $('#enable-music');
@@ -256,12 +244,7 @@ async function boot() {
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
     for (const b of $('#stage-list').children) b.classList.toggle('on', b.dataset.stage === picked);
-    const actionKey = levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue';
-    $('#menu-start span').textContent = t(actionKey);
-    $('#menu-start').dataset.caption = lang === 'en' ? 'MISSION' : ({
-      'menu.start':'START MISSION', 'quick.story':'STORY RUN',
-      'story.duel':'STORY & DUEL', 'story.continue':'CONTINUE STORY',
-    })[actionKey];
+    $('#menu-start span').textContent = t(levels[picked] || picked === '6-1' ? 'menu.start' : evaluating ? 'quick.story' : picked.endsWith('-2') ? 'story.duel' : 'story.continue');
     paintParty();
   };
   const paintParty = () => {

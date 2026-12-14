@@ -1,123 +1,3 @@
-/* Main actions, honeycomb controls and tactical map. */
-:root {
-  --expedition-plate:url("./expedition-frame.svg") center/100% 100% no-repeat;
-  --expedition-next:url("./expedition-arrow.svg");
-  --action-ink:#171522;
-}
-/* Keep the existing hit areas and allow composite controls to retain their icons. */
-html body :is(
-  #title #title-start, #menu #menu-start:not(.soon),
-  #opening #op-play, #story .ed-play, #story .ed-start, #story.mirror-bell footer button,
-  .ew-cinematic-action:not(.st-mode,.ew-secondary), #boot .boot-status button, #loading #ld-reload,
-  #overlay .ov-actions > button:first-child:not(.danger), .end-ex > button.ew-menu-action,
-  #overlay .card.choice[data-confirm=yes], #overlay #ov-extra button[data-confirm=yes], #review-confirm button[value=enter],
-  #kj .kj-skip, #kj .end.on:not([data-result=lose]) button:last-child,
-  #kj .end.on[data-result=lose] button:first-child, .kj-pause-actions button:not(.kj-return),
-  #kj .acts button.big:not(.wait), .ew-quick-panel .ew-quick-actions button:first-child,
-  .settings .set-row.diff button.on, #overlay .ew-guide nav button[aria-selected=true],
-  #menu #stage-list button.on, .hero-roster button[aria-pressed=true]
-):enabled {
-  --chevron:var(--expedition-next);
-  color:var(--action-ink); font-style:italic; font-weight:700;
-  text-shadow:none; border-color:transparent; border-radius:0;
-  border-image:none; box-shadow:none; clip-path:none;
-  background:var(--action-face,var(--chevron) right 7% center / var(--arrow-width,13px) auto no-repeat, var(--expedition-plate));
-  background-origin:border-box; background-clip:border-box;
-  padding-inline:var(--edge-start,14px) var(--edge-end,26px);
-  &:active {filter:brightness(1.23); text-shadow:none;}
-  &:focus-visible:not(.initial-focus) {outline:2px solid #ffefbf;outline-offset:-5px;}
-}
-/* Large labels have a short caption above the main line. */
-body #title .title-action-halo {filter:none;}
-html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled {
-  --edge-start:9%; --edge-end:16%; --arrow-width:clamp(21px,7vw,30px);
-  position:relative; justify-content:flex-start; text-align:left; line-height:1; padding-block:13px 3px;
-  letter-spacing:.08em; font-style:normal;
-}
-html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span {
-  display:inline-block; pointer-events:none; white-space:nowrap;
-  font:700 clamp(24px,7.9vw,32px)/1.14 "PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
-  letter-spacing:.25em; transform-origin:left center; transform:skewX(-8deg);
-  text-shadow:none; color:var(--action-ink);
-}
-html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span:lang(en) {
-  text-transform:uppercase; font-size:clamp(15px,5vw,22px); letter-spacing:.045em; transform:skewX(-10deg);
-}
-html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled > span:lang(ja),
-html body #menu #menu-start:not(.soon):enabled > span {
-  letter-spacing:.05em; transform:skewX(-10deg) scaleX(1.1);
-}
-html body #menu #menu-start:not(.soon):enabled > span:lang(ja) {
-  font-size:clamp(17px,5.65vw,24px);transform:skewX(-10deg);
-}
-html body #title #title-start:enabled::after,
-html body #menu #menu-start:not(.soon):enabled::after,
-html body #menu #menu-start:not(.soon):enabled i,
-html body #overlay .ov-actions > button:first-child:enabled:not(.danger)::before,
-html body .end-ex > button.ew-menu-action:enabled::after {display:none;content:none;animation:none;}
-html body :is(#title #title-start,#menu #menu-start:not(.soon)):enabled::before {
-  content:attr(data-caption); content:attr(data-caption) / "";
-  display:block; position:absolute; z-index:0; inset:10% auto auto 10%;
-  width:auto; height:auto; padding:0; transform:none; background:none; animation:none;
-  font:italic 800 clamp(8px,2.45vw,10px)/1 Arial,sans-serif; letter-spacing:.095em;
-  text-shadow:none; color:var(--action-ink); pointer-events:none;
-}
-html body #menu #menu-start:not(.soon):enabled:lang(en) > span {font-size:clamp(14px,4.9vw,21px);transform:skewX(-9deg);}
-/* Keep icons, timers, labels and small tab hit areas clear. */
-html body :is(#menu #stage-list button.on,.settings .set-row.diff button.on,
-  #overlay .ew-guide nav button[aria-selected=true],.hero-roster button[aria-pressed=true],
-  #kj .acts button.big:not(.wait),.ew-quick-panel .ew-quick-actions button:first-child):enabled {
-  --chevron:none; --edge-start:8px; --edge-end:8px;
-}
-html body .hero-roster button[aria-pressed=true]:enabled {--edge-start:3px;--edge-end:3px;}
-html body .settings .set-row.diff button.on:enabled::after {content:none;}
-html body #kj .acts button.big:enabled :is(.move-title,.move-note) {color:var(--action-ink);}
-html body #kj .acts button.big:enabled .move-note {color:var(--action-ink);text-shadow:none;}
-html body #overlay .ov-actions > button:first-child:not(.danger):enabled {
-  justify-content:center; text-align:center; --arrow-width:11px; --edge-start:10px; --edge-end:22px;
-}
-html body .ew-quick-panel .ew-quick-actions button:first-child:enabled {--edge-start:10px; --edge-end:10px;}
-/* Smaller actions get a short caption in the same corner. Preserve the
-   original absolute positioning of overlays and the kaiju move's two lines. */
-body #boot .boot-status button, body #loading #ld-reload,
-body #review-confirm button[value=enter],body #overlay #ov-extra button[data-confirm=yes],
-body #story.mirror-bell footer button, body #kj .end button,
-body .kj-pause-actions button:not(.kj-return),body .ew-quick-actions button:first-child {
-  position:relative;
-}
-#boot .boot-status button, #loading #ld-reload {--kicker:"RELOAD";}
-#review-confirm button[value=enter] {--kicker:"REVIEW MODE";}
-#overlay #ov-extra button[data-confirm=yes] {--kicker:"CONFIRM";}
-#opening #op-play {--kicker:"OPENING";}
-#story .ed-play, #story .ed-start {--kicker:"PLAY";}
-#story.mirror-bell footer button:first-child {--kicker:"SHORT";}
-#story.mirror-bell footer button:last-child {--kicker:"LONG";}
-#kj .kj-skip {--kicker:"SKIP";}
-#kj .end button[data-a=retry] {--kicker:"REMATCH";}
-#kj .end button[data-a=exit] {--kicker:"VICTORY";}
-.kj-pause-actions button:not(.kj-return) {--kicker:"RESUME";}
-.ew-quick-actions button:first-child {--kicker:"ENTER STAGE";}
-#overlay .ov-actions button[data-caption] {--kicker:attr(data-caption);}
-html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.danger),
- #boot .boot-status button, #loading #ld-reload, #review-confirm button[value=enter],
- #overlay #ov-extra button[data-confirm=yes], #opening #op-play, #story .ed-play, #story .ed-start,
- #story.mirror-bell footer button, #kj .kj-skip, #kj .end.on[data-result=lose] button:first-child,
- #kj .end.on:not([data-result=lose]) button:last-child, .kj-pause-actions button:not(.kj-return),
- .ew-quick-actions button:first-child):enabled {
-  padding-block:13px 4px;
-}
-html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.danger),
- #boot .boot-status button, #loading #ld-reload, #review-confirm button[value=enter],
- #overlay #ov-extra button[data-confirm=yes], #opening #op-play, #story .ed-play, #story .ed-start,
- #story.mirror-bell footer button, #kj .kj-skip, #kj .end.on[data-result=lose] button:first-child,
- #kj .end.on:not([data-result=lose]) button:last-child, .kj-pause-actions button:not(.kj-return),
- .ew-quick-actions button:first-child):enabled::after {
-  content:var(--kicker); content:var(--kicker) / "";
-  display:block; position:absolute; inset:11% auto auto 10%; width:auto; height:auto;
-  max-width:80%; overflow:hidden; white-space:nowrap; pointer-events:none; animation:none;
-  font:italic 800 7px/1 Arial,sans-serif;letter-spacing:.07em; color:var(--action-ink);
-  text-shadow:none; background:none; transform:none;
-}
 /* Keyboard order follows grid rows where supported. Keep native handlers and
    icon identities stable. Hide the empty boss slot in story-only chapters. */
 .ew-quick-actions {reading-flow:grid-rows;}
@@ -154,13 +34,36 @@ html body :is(#overlay .ov-actions > button:first-child[data-caption]:not(.dange
 #hud .ew-mm-sealed {fill:#672942;stroke:#ff9ba7;}
 #hud .ew-minimap[data-expanded] .ew-mm-location {margin:4px 12px 12px;text-align:center;}
 
-/* Offset the type slightly to balance the large arrow on the right. */
-html body #title #title-start[data-caption]:enabled {
-  padding-inline:0;justify-content:center;text-align:center;
+@font-face {
+  font-family:"EW Sprint JP";
+  src:url("../assets/runtime/fonts/ew-sprint-jp.woff") format("woff");
+  font-weight:900;
+  font-display:swap;
 }
+/* The gold treatment is limited to the title and explicit confirmation pairs.
+   Keep the title's native hit box and offset the type to balance the arrow. */
+body #title .title-action-halo {filter:none;}
+html body #title #title-start[data-caption]:enabled {
+  position:relative;justify-content:center;text-align:center;
+  background:url("./start-plate.svg") center / min(80%,272px) 100% no-repeat border-box;
+  padding:13px 0 3px;border:0;box-shadow:none;clip-path:none;line-height:1;
+  color:#15131b;font-style:normal;text-shadow:none;
+}
+html body #title #title-start[data-caption]:enabled::after {content:none;}
 html body #title #title-start[data-caption]:enabled::before {
-  inset:8% auto auto -6px;width:100%;text-align:center;
-  font-size:clamp(8px,2.15vw,9px);letter-spacing:.19em;
+  content:attr(data-caption);content:attr(data-caption) / "";
+  position:absolute;z-index:0;inset:8% auto auto -6px;width:100%;height:auto;
+  display:block;text-align:center;background:none;transform:none;animation:none;
+  font:italic 800 clamp(8px,2.15vw,9px)/1 Arial,sans-serif;letter-spacing:.19em;
+  color:#28202a;pointer-events:none;text-shadow:none;
+}
+html body #title #title-start[data-caption]:enabled > span {
+  display:inline-block;pointer-events:none;white-space:nowrap;
+  font:700 clamp(24px,7.9vw,32px)/1 "PingFang TC","Noto Sans CJK TC",sans-serif;
+  letter-spacing:.05em;text-shadow:none;color:#15131b;
+}
+html body #title #title-start[data-caption]:enabled > span:lang(en) {
+  font-size:clamp(15px,5vw,22px);letter-spacing:.045em;text-transform:uppercase;
 }
 html body #title #title-start[data-caption]:enabled > span:is(:lang(zh),:lang(ja),:lang(en)) {
   position:absolute;left:calc(50% - 6px);top:52%;line-height:1;
@@ -183,79 +86,23 @@ html body #title #title-start[data-caption]:enabled > span:lang(zh) {
   }
 }
 
-/* Compact title art. The full-width native button remains the touch target. */
-html body #title #title-start[data-caption]:enabled {
-  --action-face:url("./start-plate.svg") center / min(80%,272px) 100% no-repeat;
-  background-origin:border-box;border:0;
-}
-html body #title #title-start[data-caption]:enabled::before {color:#28202a;}
-html body #title #title-start[data-caption]:enabled > span:not(:lang(zh)) {color:#15131b;}
-
-@font-face {
-  font-family:"EW Sprint JP";
-  src:url("../assets/runtime/fonts/ew-sprint-jp.woff") format("woff");
-  font-weight:900;
-  font-display:swap;
-}
-/* Apply the same plate to navigation, secondary actions and in-game text controls.
-   Map pins, portraits, blessing artwork and the seven combat cells own their graphics. */
+/* Review entry, blessing replacement and the pause menu exit confirmation. */
 html body :is(
-  #worldmap .ew-tool,#title .ew-tool,#title-replay,#menu .ew-tool,
-  #menu #stage-list button,#opening #op-skip,#story button,
-  #overlay .ov-actions button,#overlay .settings button,#overlay nav button,
-  #overlay .ov-close,#overlay .card.choice,#overlay #ov-extra button:not(.boon),#review-confirm button,
-  #cutin button,.ew-film-skip,.ew-cinematic-action, .st-actions button,
-  #devbar button,#kj .sup button,#kj .acts button,#kj .ctl button,#kj .end button,#kj .card button,
-  .kj-pause-actions button,.kj-pause-toggle,.hero-roster button,
-  #hud #btn-help,#hud #pad .interact,.ew-quick-bar button,
-  .ew-quick-bar .ew-quick-exit, .ew-quick-bar summary,
-  .end-ex button
-) {
-  background:var(--expedition-plate);
-  background-origin:border-box; border-color:transparent; border-image:none; border-radius:0;
-  color:var(--action-ink); text-shadow:none; box-shadow:none;clip-path:none;
-  font-weight:800;font-style:italic;
-  &:disabled {filter:grayscale(1); opacity:.6;}
+  #review-confirm button:is([value=enter],[value=cancel]),
+  #overlay[data-kind=bless] #ov-extra button[data-confirm],
+  #overlay .ov-actions:has(> button.danger) > button
+):enabled {
+  background:url("./expedition-frame.svg") center/100% 100% no-repeat border-box;
+  border:0;border-radius:0;box-shadow:none;clip-path:none;
+  justify-content:center;text-align:center;padding-inline:10px;
+  color:#171522;font-weight:900;font-style:italic;text-shadow:none;
+  &:lang(ja) {font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;}
+  &:focus-visible {outline:2px solid white;outline-offset:-4px;}
   &:active {filter:brightness(.88);}
-  &:focus-visible {outline:2px solid #fff;outline-offset:-3px;}
 }
-/* Highlight the current selection with an ink tab without altering hit testing. */
-html body :is(#overlay .settings button.on, #menu #stage-list button.on,
- #overlay .ew-guide nav button[aria-selected=true],.hero-roster button[aria-pressed=true]):enabled {
-  background:linear-gradient(116deg,transparent 8%,#17131f 8% 12%,transparent 12%) left 6% center / 42% 78% no-repeat,var(--expedition-plate);
-  background-origin:border-box;
+html body #title #title-start[data-caption]:enabled > span:lang(ja) {
+  font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;
 }
-html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {
-  background:var(--expedition-plate);color:#871723;
-}
-html body #overlay:has(.settings) .ov-card .ov-actions button + button:enabled:not(.danger) {
-  background:var(--expedition-plate);color:var(--action-ink);
-}
-html body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
- #story .st-map,#story .st-actions button,#cutin .cut-skip,[data-move-film] .ew-film-skip,
- #kj .card .skip,.kj-pause-toggle):enabled::before {background:none;box-shadow:none;}
-html body #hud #btn-help:enabled::before {display:none;}
-html body #hud #btn-help:enabled::after {
-  background:var(--action-ink);box-shadow:9px 0 var(--action-ink);
-}
-html body #overlay .ov-card .ov-close::before,html body #overlay .ov-card .ov-close::after {background:var(--action-ink);}
-html body #kj.kj-review .acts button:enabled :is(.move-title,.move-note),
-html body #menu #stage-list button:enabled :is(b,small,span),
-html body #kj .end.on button:enabled :is(b,span) {color:var(--action-ink);text-shadow:none;}
-html body #worldmap .wm-node.open .wm-label {
-  background:var(--expedition-plate);border:0;color:var(--action-ink);font-style:italic;
-}
-html body #worldmap .wm-node.open .wm-label :is(b,small) {color:inherit;text-shadow:none;}
-html body :is(button,summary,.ew-quick-exit):lang(ja):not(.boon,.pm,.wm-node,.btn,.ew-mm-toggle),
-html body #title #title-start[data-caption]:enabled > span:lang(ja),
-html body #menu #menu-start:enabled > span:lang(ja),
-html body #worldmap .wm-node.open .wm-label:lang(ja) {
-  font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif !important;
-  font-weight:900 !important;
-}
-/* The review trigger keeps a 44px touch target around the compact plate. */
-html body .ew-quick-bar summary.ew-quick-trigger {background-size:100% 77%;}
-html body .ew-quick-bar summary.ew-quick-trigger::after {content:none;}
-html body .ew-quick-bar summary.ew-quick-trigger::before {background:currentColor;}
-html body .ew-quick-bar button.ew-quick-home {padding-inline:12px;}
-html body #overlay .hero-roster button span {color:inherit;background:none;text-shadow:none;}
+html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::before,
+html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::after {content:none;animation:none;}
+html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {color:#841727;}

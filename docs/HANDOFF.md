@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《無盡之戰》I1 只更新開始、確認與取消](handoffs/2026-12-14-endless-war-ui-f3.md#gold-i1)
+
 [《無盡之戰》H8 全介面金黃按鈕](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h8) · [設定集重編](handoffs/2026-12-14-endless-war-book-sync.md#gold-h8)
 
 [《無盡之戰》H7 金黃短底板與繁中主字](handoffs/2026-12-14-endless-war-ui-f3.md#gold-h7)

@@ -40,7 +40,16 @@ fs.mkdirSync(out,{recursive:true});
         });
         assert.deepEqual(font,['900',true]);
       }
+      for(const tool of ['#enable-music','#title-settings']) {
+        assert.doesNotMatch(await f.locator(tool).evaluate(el=>getComputedStyle(el).backgroundImage),/expedition-frame/);
+      }
       await shot('title');
+      await f.locator('#review-confirm').evaluate(d=>d.showModal());
+      for(const btn of await f.locator('#review-confirm button').all()){
+        assert.match(await btn.evaluate(el=>getComputedStyle(el).backgroundImage),/expedition-frame/);
+      }
+      await shot('confirm');
+      await f.locator('#review-confirm [value=cancel]').tap();
       await f.locator(title).tap();
       await f.locator('#opening').waitFor();
       f=await load({quickpass:'1',show:'skills',stage:'1-1'});
@@ -53,12 +62,9 @@ fs.mkdirSync(out,{recursive:true});
       assert.ok(Object.values(keys).every(k=>k.hit));
       assert.ok(keys.ult.y<keys.switch.y && keys.switch.y<keys.attack.y && keys.attack.y<keys.skill.y && keys.skill.y<keys.dodge.y);
       assert.ok(keys.skill.x<keys.attack.x && keys.bond.x>keys.attack.x && keys.switch.x<keys.cycleTarget.x);
-      const controls=await f.evaluate(()=>['#btn-help','summary.ew-quick-trigger'].map(sel=>{
-        const el=document.querySelector(sel);
-        return [getComputedStyle(el).backgroundImage,getComputedStyle(el,'::after').content];
-      }));
-      for(const [bg] of controls) assert.match(bg,/expedition-frame/);
-      assert.equal(controls[1][1],'none');
+      for(const sel of ['#btn-help','summary.ew-quick-trigger']) {
+        assert.doesNotMatch(await f.locator(sel).evaluate(el=>getComputedStyle(el).backgroundImage),/expedition-frame/);
+      }
       await shot('combat');
       const map=f.locator('.ew-mm-toggle');
       await map.tap();
