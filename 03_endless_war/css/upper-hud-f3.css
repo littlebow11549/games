@@ -193,3 +193,19 @@
 @media(max-width:385px) {
   #hud #room-name:not(:empty) {top:var(--hud-room);}
 }
+
+/* Active maze portrait only: a luminous 360° ring, never a second HP meter. */
+#hud #party .pm.active:not(.down) .pm-badge {
+  box-shadow:0 0 0 1.5px #141327,0 0 8px 4px #92ccff7a,0 0 13px 5px #e880ca38;
+}
+#hud #party .pm.active:not(.down) .pm-badge::after {
+  inset:-5px;
+  background:conic-gradient(from -32deg,#ff88bd 0deg,#ffb274 51deg,#ffea8c 104deg,
+    #a5f3a0 159deg,#6cf3db 207deg,#79caff 251deg,#b1a5ff 301deg,#ff88bd 360deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4.6px),
+    #000 calc(100% - 2px),#0008 calc(100% - 1px),transparent 100%);
+  filter:none;
+}
+@media (forced-colors:active) {
+  #hud #party .pm.active:not(.down) .pm-badge {outline:2px solid Highlight;outline-offset:2px;}
+}
