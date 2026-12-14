@@ -1,4 +1,4 @@
-import {createState, advance, act, settleOffline, offlineRates} from './model.js';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates} from './model.js';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -72,6 +72,7 @@ export async function openSession({dev = false} = {}) {
       if (saved.version === 1 && saved.dev === dev) {
         // The original version-one saves predate the simulated star-stone wallet.
         saved.stones ??= 0;
+        if (dev) saved.owned = reviewOwned(saved.owned);
         return saved;
       }
       throw new Error('遠征存檔版本無法讀取');

@@ -158,5 +158,37 @@
     ],
     "path": "runtime/pic/waystation.webp",
     "sha256": "de81d0d3ea865f756044e33ee5754adff8273ed57e9f0c4816d4c654e9466c27"
+  },
+  {
+    "id": "yaocen",
+    "source": "Dropbox 素材 9",
+    "crop": [
+      243,
+      10,
+      550,
+      409
+    ],
+    "size": [
+      307,
+      399
+    ],
+    "path": "runtime/pic/yaocen.webp",
+    "sha256": "a0612de080863454ec0eacec0fc5529b43082b3fb802f0810a24458c8c535db9"
+  },
+  {
+    "id": "kuroha",
+    "source": "Dropbox 素材 18",
+    "crop": [
+      89,
+      47,
+      478,
+      547
+    ],
+    "size": [
+      389,
+      500
+    ],
+    "path": "runtime/pic/kuroha.webp",
+    "sha256": "75e2e372481934f93cc9e200e81fa48040e42780828ee0c50eb8d8bef7e8dc70"
   }
 ]

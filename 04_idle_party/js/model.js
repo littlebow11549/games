@@ -11,6 +11,8 @@ const profiles = [
   ['nilo', '妮洛・賽恩', 'R', 'back', '游擊手', '斷流', 10, 84, 7, 53],
   ['runner-sr', '林澈', 'SR', 'front', '疾走先鋒', '追風突擊', 7, 102, 9, 188],
   ['neon', '霓嵐・赫絲', 'UR', 'back', '霓光突襲', '霓光連擊', 8, 92, 12, 1],
+  ['yaocen', '曜岑・裂航', 'SSR', 'front', '破甲突擊', '裂道衝刺', 8, 106, 10, 9],
+  ['kuroha', '梨栖・玄羽', 'UR', 'back', '心靈療癒師', '心櫻療癒', 13, 90, 5, 18],
   ['queen', '瑟菲菈・創星女王', 'RAINBOW', 'back', '星圖典藏', '創星', 0, 0, 0, 5]
 ];
 export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId]) =>
@@ -30,10 +32,15 @@ function makeMember(state, id, slot) {
     cd: 0, cdMax: hero.cd, hold: false, attackTimer: 0.4 + slot * 0.2};
 }
 
+export function reviewOwned(existing = []) {
+  const recruitable = ROSTER.filter(hero => hero.rarity !== 'RAINBOW').map(hero => hero.id);
+  return [...new Set([...existing, ...recruitable])];
+}
+
 export function createState(dev = false) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
     training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
-    owned:dev ? ROSTER.filter(h => h.rarity !== 'RAINBOW').map(h => h.id) : [...starters, 'runner'],
+    owned:dev ? reviewOwned() : [...starters, 'runner'],
     stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
   state.party = starters.map((id, slot) => makeMember(state, id, slot));
@@ -41,8 +48,9 @@ export function createState(dev = false) {
   return state;
 }
 
-function emit(state, type, text, slot) {
+function emit(state, type, text, slot, targetSlot) {
   state.lastEvent = {seq: ++state.seq, type, text, slot};
+  if (targetSlot !== undefined) state.lastEvent.targetSlot = targetSlot;
   state.events.push(state.lastEvent);
   if (state.events.length > 24) state.events.shift();
 }
@@ -123,12 +131,22 @@ function win(state) {
 function cast(state, hero) {
   if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
   const enemy = state.enemy;
+  let targetSlot;
   switch (hero.id) {
     case 'pot': state.shield = 3; break;
     case 'flag': state.mark = 4; break;
-    case 'medic': {
+    case 'yaocen': {
+      const power = hero.attack * 2 + hero.level * 3;
+      enemy.hp -= Math.round(power * (enemy.mechanic === 'armor' ? 1.5 : 1));
+      break;
+    }
+    case 'medic':
+    case 'kuroha': {
       const ally = state.party.filter(h => h.hp > 0).sort((a,b) => a.hp/a.maxHp - b.hp/b.maxHp)[0];
-      ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * 0.2));
+      let fraction = 0.2;
+      if (hero.id === 'kuroha') fraction = ally.hp / ally.maxHp <= 0.35 ? 0.45 : 0.35;
+      ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * fraction));
+      targetSlot = ally.slot;
       break;
     }
     case 'nilo':
@@ -138,7 +156,7 @@ function cast(state, hero) {
     default: enemy.hp -= hero.attack * 2 + hero.level * 3;
   }
   hero.cd = hero.cdMax;
-  emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot);
+  emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot, targetSlot);
   return true;
 }
 
@@ -196,7 +214,8 @@ function simulate(state, dt) {
     telegraph(enemy);
   }
   for (const hero of state.party.filter(h => h.hp > 0)) {
-    const canHeal = hero.id !== 'medic' || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.9);
+    const healThreshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : 0;
+    const canHeal = !healThreshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * healThreshold);
     if (!hero.hold && canHeal && hero.cd <= 0) cast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {

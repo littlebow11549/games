@@ -112,6 +112,10 @@ function paint(view) {
 }
 
 const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const recruitSkills = {
+  yaocen: '突刺對裝甲敵人多造成 50% 技能傷害。',
+  kuroha: '治療生命比例最低的存活隊員。生命剩 35% 以下時，回復量從最大生命的 35% 提高至 45%。'
+};
 function drawDialog(v) {
   const b = el('panel-body');
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
@@ -150,7 +154,7 @@ function drawDialog(v) {
     const active = v.party[slot];
     b.innerHTML='<p class="copy">選擇席位，再換入同排隊員。交戰時編隊鎖定。</p><div class="drawer-controls">'+v.party.map((h,i)=>'<button data-slot-select="'+i+'" class="'+(i===slot?'selected':'')+'">'+(i<2?'前':'後')+(i%2+1)+' '+h.name+'</button>').join('')+'</div>'+
     ROSTER.filter(h=>h.row===active.row && v.owned.includes(h.id)).map(h=>{const on=v.party.some(m=>m.id===h.id);
-    return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'</small>' + (h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">原設定 ↗</button>' : '') + '</div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
+    return '<div class="choice"><img class="face" src="'+art(h.id)+'" alt=""><div><strong>'+h.name+'</strong><small>'+h.rarity+' · '+h.role+' · '+h.skill+'（'+h.cd+' 秒）</small>' + (recruitSkills[h.id] ? '<small>'+recruitSkills[h.id]+'</small>' : '') + (h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">原設定 ↗</button>' : '') + '</div><button data-swap="'+h.id+'" '+(on||v.phase==='battle'||v.readOnly?'disabled':'')+'>'+(on?'上陣中':'換入')+'</button></div>';}).join('');return;
   }
   const queen = ROSTER.find(h=>h.rarity==='RAINBOW');
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
@@ -158,7 +162,7 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => h.sourceId ? '<button class="source-link" data-source="'+h.sourceId+'">'+h.name+' ↗</button>' : h.name).join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = (result ? renderDrawResults(result) : '<div class="summon-banner"><img src="'+art('neon')+'" alt="霓嵐・赫絲"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　霓嵐・赫絲</p></div></div>') +
+  b.innerHTML = (result ? renderDrawResults(result) : '<div class="summon-banner"><img src="'+art('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div></div>') +
     '<section class="pity"><div><b>常駐保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐保底累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button><details class="pool-odds"><summary>招募機率與角色名單</summary><ul>'+odds+'</ul><p>保底抽為 SSR 80%、UR 20%。抽到 SSR 或 UR 時重新計數，重複角色換 20 金幣。</p></details>' +

@@ -103,3 +103,12 @@ G04-A3｜中央 → 遊戲總監 game_director → game-qa／確認單與派工�
 | G04-H3 | 總監審閱人物、文字與安全區。game-qa／獨立入口驗收及中央依 H5 game production 實玩，核對繁中、英、日介面、390px 與桌面入口、圖像解碼和返回遊戲。 |
 
 使用[直達第四張的遊戲中心預覽](https://littlebow11549.github.io/games/?preview=1&game=star-journey)，可從輪播或收藏卡進入遠征。平常首頁沿用三款，等玩家驗收才提升第四款入口為預設。遊戲內文採繁中。
+
+320、390 像素寬度的初次驗收發現心形鎖盒受字標遮擋。將手機標題與 CTA 調整為貼底操作列後，總監和獨立 QA 再驗兩寬與三語，人物雙眼、花飾、鎖盒與 CTA 均可辨；1280px 桌面另驗。遊戲收藏卡、直接連結、鍵盤輪播、最愛、三語切換、遊戲頁首與書籤圖示均經 Chromium 操作。
+
+<a id="star-journey-recruits"></a>
+## 原設定第二批隊員
+
+總監指派 G04-R1 給 game-engineering／engineering，負責 #009 曜岑・裂航（SSR）和 #018 梨栖・玄羽（UR）的招募、編隊、技能與存檔相容；game-scene／scene 負責磁槍突刺、櫻瓣回復與命中目標。中央以原稿裁出獨立卡面並逐像素校驗，更新編隊招式說明與招募入口。來源座標、像素尺寸、SHA-256 見 04_idle_party/assets/records/idle_party_preview-art.json。
+
+兩人加入後常駐池共十位。一般抽SSR的4%與UR的1%各由兩名同級均分；保底達成時SSR與UR仍分別為80%、20%。舊版普通存檔從原有陣容繼續，新舊評測存檔可直接調用全角色。獨立 game-qa／qa_recruits 從入口檢查兩人招募和換隊、原設定跳轉、留招與舊檔相容。可重跑 04_idle_party/tools/recruits-test.mjs 與原來三項模型測試：新測試涵蓋裝甲增傷、補血門檻、治療目標及冷卻。
