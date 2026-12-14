@@ -22,7 +22,7 @@ html body :is(
   color:var(--expedition-gold); font-style:italic; font-weight:700;
   text-shadow:none; border-color:transparent; border-radius:0;
   border-image:none; box-shadow:none; clip-path:none;
-  background:var(--chevron) right 7% center / var(--arrow-width,13px) auto no-repeat, var(--expedition-plate);
+  background:var(--action-face,var(--chevron) right 7% center / var(--arrow-width,13px) auto no-repeat, var(--expedition-plate));
   background-origin:border-box; background-clip:border-box;
   padding-inline:var(--edge-start,14px) var(--edge-end,26px);
   &:active {filter:brightness(1.23); text-shadow:none;}
@@ -173,13 +173,21 @@ html body #title #title-start[data-caption]:enabled > span:lang(zh) {
 }
 @media (forced-colors:none) {
   html body #title #title-start[data-caption]:enabled > span:lang(zh) {
-    width:min(55%,184px);height:auto;aspect-ratio:4.76;
-    top:55%;transform:translate(-50%,-50%);
+    width:min(53%,181px);height:auto;aspect-ratio:4.65;
+    top:56%;transform:translate(-50%,-50%);
     background:url("./start-zh.svg") center / 100% 100% no-repeat;
     padding:0;color:transparent;font-size:0;
   }
   html body #title #title-start[data-caption]:enabled:lang(zh)::before {
     inset:8% auto auto max(25%,calc(50% - 80px));width:auto;
-    font-size:clamp(7px,2vw,8px);letter-spacing:.09em;
+    font-size:clamp(8px,2.24vw,9px);letter-spacing:.045em;
   }
 }
+
+/* Compact title art. The full-width native button remains the touch target. */
+html body #title #title-start[data-caption]:enabled {
+  --action-face:url("./start-plate.svg") center / min(80%,272px) 100% no-repeat;
+  background-origin:border-box;border:0;
+}
+html body #title #title-start[data-caption]:enabled::before {color:#28202a;}
+html body #title #title-start[data-caption]:enabled > span:not(:lang(zh)) {color:#15131b;}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 60" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="gold" x2="1" y2=".15">
+   <stop stop-color="#ffbe38"/><stop offset=".4" stop-color="#ffdc79"/><stop offset="1" stop-color="#ffc144"/>
+  </linearGradient>
+  <pattern id="slash" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-37)">
+   <path fill="#a35a04" opacity=".39" d="M0 0H7V8H0Z"/>
+  </pattern>
+ </defs>
+ <path fill="#100f1c" d="M14 4 272 0 258 54 239 60H0Z"/>
+ <path fill="url(#gold)" d="M15 1H271L255 53 232 57H1Z"/>
+ <path fill="#ffeb99" d="M15 1H183L20 4 11 17Z"/>
+ <path fill="url(#slash)" d="M136 48H256L253 55 131 56Z"/>
+ <path fill="#19151f" d="M228 19H235L243 31 229 44H221L235 31ZM240 19H249L256 31 242 44H232L246 31Z"/>
+ <path fill="#ffcc48" d="M0 40 9 9H12L5 34Z"/>
+</svg>

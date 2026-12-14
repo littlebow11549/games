@@ -137,3 +137,8 @@
 H5 由 Pages 成功發布後，依使用者要求把開始遊戲置中放大，沿用金黃色。依最後兩張運動字參考，繁中四字以手繪幾何線條重製，前傾、斜切筆端，小標跟齊字標左側。css/start-zh.svg 為 446 × 100 向量，css/expedition.css 限定首頁，DOM 標籤仍保留，強制色彩模式用文字。H5 的裝置畫幅、地圖、技能位置與評測換排不動。H5 示意圖僅供歷史對照。
 
 Chromium 觸控模式測 390、320 繁中、375 日文、360 英文，核對按鈕與字標中心偏差小於 1 CSS px、右箭頭沒有遮字、點擊能啟動片頭。H5 的四種尺寸評測測試全部通過。未測實機。以 [正式站](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h6&lang=zh-Hant) 為準。後續不要誤用 H4 試稿。
+
+## GOLD H7
+
+依最後的「時尚躍動」字樣及底圖過大回饋，開始遊戲改用專屬金黃短底板、黑色四字、英文小標與斜紋。覆蓋 H6 首頁設計，原觸控範圍、其他按鈕和畫幅保留。css/start-plate.svg 272 × 60，css/start-zh.svg 446 × 100，css/expedition.css 的 --action-face 只在首頁設定。版本 20261214h7，無試稿參數。
+Chromium 320、390、375、360 寬三語檢查標題置中、無重疊和點擊開場。正式圖冊改採 H7 金底黑字。重驗從 [首頁](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h7&lang=zh-Hant) 進入。
