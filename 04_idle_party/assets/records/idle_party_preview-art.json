@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bear",
+    "source": "Dropbox 素材 13",
+    "crop": [
+      103,
+      113,
+      441,
+      525
+    ],
+    "size": [
+      338,
+      412
+    ],
+    "path": "runtime/pic/bear.webp",
+    "sha256": "c4f3edb8d426e9009040bc80ae5386b9c400d817c73b0a3155a18a476cd651cb"
+  },
+  {
+    "id": "runner",
+    "source": "Dropbox 素材 10",
+    "crop": [
+      226,
+      72,
+      478,
+      380
+    ],
+    "size": [
+      252,
+      308
+    ],
+    "path": "runtime/pic/runner.webp",
+    "sha256": "14a08fa11de9be1adf0f98017675a7bc937165fe7fc3a5cc4af41a3bb29305f2"
+  },
+  {
+    "id": "nilo",
+    "source": "Dropbox 素材 53",
+    "crop": [
+      385,
+      87,
+      601,
+      354
+    ],
+    "size": [
+      216,
+      267
+    ],
+    "path": "runtime/pic/nilo.webp",
+    "sha256": "d23f70d8b4f7611c1a45fdeb4662fa58ebcd5d1c57d6ba48acc2a5f0b3378bdb"
+  },
+  {
+    "id": "runner-sr",
+    "source": "Dropbox 素材 188",
+    "crop": [
+      231,
+      41,
+      473,
+      339
+    ],
+    "size": [
+      242,
+      298
+    ],
+    "path": "runtime/pic/runner-sr.webp",
+    "sha256": "45ba5c2c92cf1fc2ed755f3eb562edbf29dd1f028f5ae8be69af1de41e92a377"
+  },
+  {
+    "id": "neon",
+    "source": "Dropbox 素材 1",
+    "crop": [
+      239,
+      30,
+      469,
+      314
+    ],
+    "size": [
+      230,
+      284
+    ],
+    "path": "runtime/pic/neon.webp",
+    "sha256": "d8462c3f48a1b9cf884c109b7a4b5e5051d326928f8f558b249570083fc11ceb"
+  },
+  {
+    "id": "queen",
+    "source": "Dropbox 素材 5",
+    "crop": [
+      221,
+      118,
+      467,
+      421
+    ],
+    "size": [
+      246,
+      303
+    ],
+    "path": "runtime/pic/queen.webp",
+    "sha256": "def9e134a02e064311eb560d62ff2591ee8cd92c90d25736b3a85a152329a727"
+  },
+  {
+    "id": "pot",
+    "source": "source/pic/sheet/idle_party_charactor01_pot.png",
+    "crop": [
+      215,
+      46,
+      808,
+      814
+    ],
+    "size": [
+      593,
+      768
+    ],
+    "path": "runtime/pic/pot.webp",
+    "sha256": "b46a96f391e59ad96ddc9b4c9691e2e15d1868fc8e27621a0e1ee3b95dade443"
+  },
+  {
+    "id": "flag",
+    "source": "source/pic/sheet/idle_party_charactor02_flag.png",
+    "crop": [
+      215,
+      46,
+      808,
+      814
+    ],
+    "size": [
+      593,
+      768
+    ],
+    "path": "runtime/pic/flag.webp",
+    "sha256": "25f38fa78fd084a6bcaf66d2ab3facdd631e3a88c93914df695a004a5cfa89ed"
+  },
+  {
+    "id": "medic",
+    "source": "source/pic/sheet/idle_party_charactor03_medic.png",
+    "crop": [
+      215,
+      46,
+      808,
+      814
+    ],
+    "size": [
+      593,
+      768
+    ],
+    "path": "runtime/pic/medic.webp",
+    "sha256": "51a975cbd6c55952ee0f3720963a3be6271f582a8af8d58f714334a092f77615"
+  },
+  {
+    "id": "waystation",
+    "source": "source/pic/reference/idle_party_direction01_triptych.png",
+    "crop": [
+      0,
+      0,
+      512,
+      1024
+    ],
+    "size": [
+      512,
+      1024
+    ],
+    "path": "runtime/pic/waystation.webp",
+    "sha256": "de81d0d3ea865f756044e33ee5754adff8273ed57e9f0c4816d4c654e9466c27"
+  }
+]

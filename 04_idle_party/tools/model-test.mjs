@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {createState, advance, act, settleOffline, ROSTER} from '../js/model.js';
+
+const state = createState();
+function until(state, check, limit = 60) {
+  for (let i = 0; i < limit * 20 && !check(); i++) advance(state, 0.05);
+  assert.ok(check(), 'simulation did not reach expected state');
+}
+assert.deepEqual(state.party.map(h => h.row), ['front','front','back','back']);
+assert.equal(act(state,'swap',{slot:2,id:'runner'}).ok, false);
+assert.ok(act(state,'swap',{slot:1,id:'runner'}).ok);
+assert.ok(act(state,'swap',{slot:1,id:'bear'}).ok);
+assert.ok(act(state,'hold',{slot:0}).ok);
+until(state, () => state.phase === 'battle');
+assert.equal(state.party[0].cd, 0);
+assert.ok(act(state,'cast',{slot:0}).ok);
+assert.equal(act(state,'cast',{slot:0}).ok, false);
+until(state, () => state.victories === 1);
+assert.equal(state.tickets, 1);
+assert.equal(state.bestDistance, 100);
+assert.equal(state.party[0].level, 2);
+state.pity = 9;
+assert.equal(act(state,'draw',{},() => 0).hero.rarity, 'SSR');
+assert.equal(state.pity, 0);
+assert.equal(state.tickets, 0);
+assert.equal(act(state,'draw').ok, false);
+assert.equal(state.owned.some(id => ROSTER.find(h => h.id === id).rarity === 'RAINBOW'), false);
+const elite = createState(true);
+act(elite, 'skipElite');
+act(elite, 'hold', {slot:0});
+until(elite, () => elite.enemy.windup > 0);
+const unshielded = structuredClone(elite);
+act(elite,'cast',{slot:0});
+until(elite, () => elite.events.some(e => e.type === 'heavy'));
+until(unshielded, () => unshielded.events.some(e => e.type === 'heavy'));
+assert.ok(elite.party[0].hp > unshielded.party[0].hp);
+for (const hero of elite.party) hero.hp = 1;
+elite.enemy.hp = 10000;
+until(elite, () => elite.phase === 'defeat');
+const bank = elite.coins;
+assert.ok(act(elite,'retry').ok);
+assert.equal(elite.coins, bank);
+assert.equal(elite.distance, elite.bestDistance);
+assert.ok(elite.party.every(h => h.hp === h.maxHp));
+for (const [hours, xp, coins] of [[8,480,800],[15,720,1200]]) {
+  const data = createState();
+  const start = Date.UTC(2026,11,14);
+  data.savedAt = start;
+  data.bestDistance = 300;
+  settleOffline(data, start + hours * 3600000);
+  assert.equal(data.offline.xpPerHero, xp);
+  assert.equal(data.coins, coins);
+  assert.equal(data.bestDistance, 300);
+  assert.equal(data.tickets, 0);
+  assert.deepEqual(Object.keys(data.training), data.party.map(h => h.id));
+  settleOffline(data, start - 1);
+  settleOffline(data, start + hours * 3600000);
+  assert.equal(data.coins, coins);
+}
+console.log('PASS: formation, reserve, cooldown, win, promotion, recruit pity, elite shield, defeat/retry, offline caps and clock rollback');
