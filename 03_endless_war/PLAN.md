@@ -1,4 +1,6 @@
 # 《無盡之戰》階段性規劃（PLAN.md）
+### 2026-12-14　TITLE-H3 首頁按鈕去框
+- 總監 b4_director 指派 game-ui 開始按鈕、game-engineering 版本及實測由中央承辦，game_qa 獨立複核。沿用 game-workflow、threejs-game-ui-designer 驗焦點及按鍵幾何。僅抑制初始程式聚焦的框線，保留 Tab 導覽、Enter、箭頭與觸控行為。
 ### 2026-12-14　SKILL-H2 蜂巢技能介面正式發布
 - 依使用者「趕快上傳正式」指示，總監 b4_director 指派 game-ui 蜂巢技能預設和 game-engineering 正式站發布由中央承辦，game_qa 獨立複核。採 game-workflow 的版本及評測檢查，threejs-game-ui-designer 的按鍵與冷卻辨識檢查。僅移入核可七鍵及共鳴條，保持 F7 橫式、搖桿、劇情、片尾。驗收單元、無預覽參數進場、換人、正式檔案。
 ### 2026-12-14　EW-WIDE 手機巨獸戰全寬復原

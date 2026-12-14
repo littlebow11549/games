@@ -561,7 +561,13 @@ async function boot() {
     showMap();
     if (q.get('show') === 'panel') $('.ew-quick-pass').open = true;
   }
-  else $('#title-start').focus({ preventScroll: true });
+  else {
+    // Keep Enter available without painting a keyboard ring on first load.
+    const start = $('#title-start');
+    start.classList.add('initial-focus');
+    start.addEventListener('blur', () => start.classList.remove('initial-focus'), { once: true });
+    start.focus({ preventScroll: true });
+  }
   if (blessingPreview && game.phase === 'combat') {
     const room = game.stage.map.rooms.find(r => r.bless);
     if (room) game.stage.offerBlessing(room);

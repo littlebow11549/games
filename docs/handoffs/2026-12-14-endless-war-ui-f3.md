@@ -107,3 +107,9 @@
 
 - 總監 b4_director 指派 game-ui 蜂巢介面、game-engineering 部署由中央代辦，原 game_qa 獨立複核。先讀交接及流程，採 game-workflow 的評測與版本檢查、threejs-game-ui-designer 的小螢幕及按鍵檢查。js/main.js 預設啟用 js/ui/hex.js，js/version.js 載入 css/hex.css。移除 skills=hex 開關，僅 quickpass=1 且 show=skills 可直達指定關卡略過開場。
 - 395 項單元全通過。於 03_endless_war 執行 node tools/qa/hex-quick.cjs <index.html網址> <證據目錄> 320 核實進場七鍵、充能、換人與合體時窗。hex.cjs 同參數可驗開發模式 76% 和冷卻。Chromium 手機模擬，未驗實機 iOS。工作區 EW-Wide/H2 記錄測試與部署回讀。另見 [正式評測入口](https://littlebow11549.github.io/games/03_endless_war/?v=20261214h2&lang=zh-Hant&quickpass=1&show=skills&stage=1-1)。
+
+## TITLE H3
+
+依使用者截圖移除首頁「開始遊戲」初次載入的青色框線。以 a664b7bb 為準，js/main.js 保留自動聚焦及 Enter，由首度失焦事件移除 initial-focus。css/ui-surfaces-f3.css 只針對該按鈕初次程式聚焦隱藏 outline，其他焦點樣式不受影響。js/version.js 版本 20261214h3。未改橫式尺寸、按鈕尺寸、金色切角、箭頭、技能介面、片尾或遊戲規則。
+
+總監 b4_director 指派 game-ui 首頁焦點、game-engineering 整合實測由中央代辦，game_qa 獨立複核。依 game-workflow 驗版本與原版比較，依 threejs-game-ui-designer 核對焦點狀態和觸控區。395 項單元通過。Chromium 模擬 390×844，繁中首頁首次進入直接比較 outline 及 getBoundingClientRect，2px 淡青實線變為無框，兩者均為 352×60，Shift+Tab 再 Tab 恢復提示，點按能進片頭。工作區 EW-Wide/H3 記錄前後圖及驗證日誌，未驗實體手機。

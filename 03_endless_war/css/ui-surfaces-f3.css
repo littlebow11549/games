@@ -42,6 +42,7 @@ body #title #enable-music[aria-pressed=true]::before {box-shadow:inset 0 -2px va
 body :is(#title,#worldmap,#menu,#story,#opening,#loading,#hud,#kj,.kj-pause-ui,#cutin,[data-move-film]) button:focus-visible {
   outline:2px solid var(--f3-ice);outline-offset:-3px;
 }
+body #title #title-start.initial-focus:focus-visible {outline:none;}
 body :is(.ew-tool,.st-actions button,.st-map,.st-skip,.ew-film-skip,.cut-skip,#op-skip,.kj-pause-toggle):active::before {background:var(--f3-action);}
 
 /* Area selection. */
