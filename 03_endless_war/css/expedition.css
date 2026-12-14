@@ -192,3 +192,11 @@ html body #overlay .ov-actions > button[data-brief-action]:enabled:focus-visible
 #kj .rush u,
 #kj.clashing .aura,
 #kj.clashing canvas.k-clash-bolts {display:none;}
+
+/* Keep a keyboard focus cue without the cyan rectangular border on this CTA. */
+@media (forced-colors:none) {
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon):focus-visible {outline:none;}
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon):focus-visible > span {
+    text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:2px;
+  }
+}

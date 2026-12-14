@@ -1,5 +1,5 @@
 import { t } from '../core/i18n.js';
-import { heroImage, setHudIcon } from './hud.js';
+import { setHudIcon } from './hud.js';
 
 // Reuse HUD icons so the illustrated instructions match the in-game actions.
 const pages = {
@@ -21,7 +21,6 @@ const pages = {
     ['act', 'bg/kaiju01/intro-4.webp', '1 / 2 / 3'],
     ['block', 'bg/kaiju01/intro-5.webp', 'WASD / ↑ ↓ ← →'],
   ],
-  skills: [],
 };
 
 function node(tag, cls, text) {
@@ -38,53 +37,6 @@ function actionIcon(id) {
   frame.append(icon);
   setHudIcon(icon, id, true);
   return frame;
-}
-
-// Browsing the field guide never changes the player's active party.
-function showSkills(game, panel) {
-  const card = node('section','hero-guide'), roster = node('div','hero-roster');
-  roster.setAttribute('role','group');
-  roster.setAttribute('aria-label', t('guide.skills'));
-  card.setAttribute('aria-live','polite');
-  card.setAttribute('aria-atomic','true');
-  const party = game.party.heroes.map(h => h.def);
-  const heroes = [...party, ...game.data.heroes.heroes.filter(h => !party.some(p => p.id === h.id))];
-  const draw = hero => {
-    card.dataset.hero = hero.id;
-    const image = heroImage(hero.id, true);
-    const art = node('div','hero-portrait');
-    art.append(image, node('b', '', hero.nameZh));
-    const list = node('div','hero-actions');
-    const skill = slot => hero.skills.find(s => s.slot === slot);
-    for (const [label, move, keys] of [
-      ['guide.attack',hero.attack,'J'], ['guide.tap',skill('tap'),'K / R'],
-      ['guide.afterDodge',skill('dodge'),'Space / Shift → K / R'], ['guide.ultimate',hero.ult,'L / F / O'],
-    ]) {
-      if (!move) continue;
-      const entry = node('div','hero-entry'), text = node('div');
-      entry.dataset.move = move.id;
-      text.append(node('small', '', t(label)), node('b','',move.nameZh), node('kbd','',keys));
-      entry.append(actionIcon('icon_skill_'+move.id), text);
-      list.append(entry);
-    }
-    const extra = node('dl','hero-follow');
-    for (const [label, move] of [['act.dodge',hero.dodge], ['guide.tag',skill('tagIn')]]) {
-      if (move?.nameZh) extra.append(node('dt','',t(label)),node('dd','',move.nameZh));
-    }
-    card.replaceChildren(art, list, extra);
-    for (const btn of roster.children) btn.setAttribute('aria-pressed', String(btn.dataset.hero === hero.id));
-  };
-  for (const hero of heroes) {
-    const btn = node('button');
-    btn.type = 'button';
-    btn.dataset.hero = hero.id;
-    btn.setAttribute('aria-label', hero.nameZh);
-    btn.append(heroImage(hero.id), node('span','',hero.nameZh));
-    btn.addEventListener('click', () => draw(hero));
-    roster.append(btn);
-  }
-  panel.append(roster, card);
-  draw(game.party.active.def);
 }
 
 export function guide(game, back) {
@@ -104,7 +56,6 @@ export function guide(game, back) {
     panel.replaceChildren();
     const scroll = box.closest('#ov-extra');
     if (scroll) scroll.scrollTop = 0;
-    if (key === 'skills') return showSkills(game, panel);
     for (const [id, source, keys] of pages[key]) {
       const row = node('article');
       const current = game.party.active.def;
