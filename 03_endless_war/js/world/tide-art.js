@@ -1,3 +1,4 @@
+import { GLTFLoader as XiangliuLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { finishScenery } from './maze-surfaces.js';
 import { district } from './district.js';
@@ -209,7 +210,51 @@ export function installTideArt(sys) {
     }
     return mech.clone();
   }
-  let bossArt;
+  let bossArt, xiangLoad, xiangDisposed=false;
+  function loadXiangliu() {
+    const url=new URL('../../assets/runtime/models/beast02.glb',import.meta.url);
+    url.search=new URL(import.meta.url).search;
+    return new XiangliuLoader().loadAsync(url).then(({scene:model})=>{
+      const bounds=new THREE.Box3(), vertex=new THREE.Vector3();
+      const materials=new Set(), textures=new Set(), geometries=new Set(), skeletons=new Set();
+      let skinned=false;
+      // Rest-pose bounds must use updated bind/bone world transforms, not raw geometry bounds.
+      model.updateMatrixWorld(true);
+      model.traverse(o=>{
+        if(!o.isMesh) return;
+        geometries.add(o.geometry);
+        for(const m of [o.material].flat()){
+          materials.add(m);
+          for(const item of Object.values(m)) if(item?.isTexture) textures.add(item);
+        }
+        if(o.isSkinnedMesh) {
+          skinned=true;
+          o.skeleton.update();
+          skeletons.add(o.skeleton);
+          o.frustumCulled=false;
+        }
+        for(let i=0;i<o.geometry.attributes.position.count;i++){
+          bounds.expandByPoint(o.getVertexPosition(i,vertex).applyMatrix4(o.matrixWorld));
+        }
+      });
+      const size=bounds.getSize(new THREE.Vector3());
+      const center=bounds.getCenter(new THREE.Vector3());
+      const scale=4.35/size.y;
+      const dispose=()=>{
+        model.removeFromParent();
+        for(const obj of [...materials,...textures,...geometries,...skeletons]) obj.dispose();
+      };
+      if(xiangDisposed || !skinned || !Number.isFinite(scale) || !Number.isFinite(size.x) || size.y<.01){
+        dispose();
+        return null;
+      }
+      model.name='MazeXiangliu3D';
+      model.scale.setScalar(scale);
+      model.position.set(-center.x*scale,.04-bounds.min.y*scale,-center.z*scale);
+      model.visible=false;
+      return {model,dispose,tints:[...materials].filter(m=>m.color).map(m=>[m,m.color.clone()])};
+    }).catch(()=>null); // Optional visual: the original sprite remains on an unavailable GLB.
+  }
   const sprites=new Map();
   function token(obj,file,size,height) {
     if(!sprites.has(file)){
@@ -269,7 +314,15 @@ export function installTideArt(sys) {
         image.position.y=1.33;
         f.mesh.add(image); tokens.push(image);
         f.bar.visible=false; // The dedicated HUD already tracks the boss.
-        bossArt={f,image};
+        const art=bossArt={f,image,display:null,quiet:0,flashed:false};
+        if(stage.id==='2-2'){
+          xiangLoad??=loadXiangliu();
+          void xiangLoad.then(display=>{
+            if(!display || xiangDisposed || bossArt!==art || f.dead || !f.mesh.parent) return;
+            f.mesh.add(display.model);
+            art.display=display;
+          });
+        }
       } else if(f.id==='enemy08'){
         if(finish){f.mesh.add(hunter());return;}
         const head=new THREE.Mesh(cube,stone); head.scale.set(1.2,1.35,.93);head.position.y=1;
@@ -292,6 +345,22 @@ export function installTideArt(sys) {
       if(bossArt){
         const {f,image}=bossArt, h=g.party.active;
         const behind=Math.abs(f.x-h.x)<3.4 && h.z<f.z+.65 && h.z>f.z-7;
+        const {display}=bossArt;
+        if(display){
+          // Nine-head rest art only. Attacks/earlier phases retain the validated sprite.
+          const quiet=f.phase===2 && f.state==='chase' && !f.down && !f.dead && !behind;
+          bossArt.quiet=quiet?bossArt.quiet+dt:0;
+          display.model.visible=bossArt.quiet>=.24;
+          image.visible=!display.model.visible;
+          const flashed=f.flash>0;
+          if(bossArt.flashed!==flashed){
+            bossArt.flashed=flashed;
+            for(const [m,base] of display.tints) {
+              m.color.copy(base);
+              if(flashed) m.color.lerp(new THREE.Color(0xffc19f),.45);
+            }
+          }
+        }
         image.material.opacity=behind?.38:1;
         image.material.color.setHex(f.flash>0?0xffc19f:0xffffff);
         image.material.rotation=f.down?-.24:0;
@@ -318,6 +387,8 @@ export function installTideArt(sys) {
     dispose(){
       disposed=true;
       escortArt?.dispose();
+      xiangDisposed=true;
+      if(xiangLoad) void xiangLoad.then(display=>display?.dispose());
       if (g.camRig.temple===stage) g.camRig.temple=null;
       label.remove();
       for(const spr of tokens) spr.removeFromParent();
