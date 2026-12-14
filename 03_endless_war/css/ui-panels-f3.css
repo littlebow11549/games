@@ -122,6 +122,8 @@
   position:absolute;inset:3px 0 0;width:100%;height:calc(100% - 3px);object-fit:cover;
   clip-path:polygon(0 17px,100% 0,100% 100%,0 100%);z-index:-2;
 }
+/* Zhu Yan's face sits at the top of the source illustration. */
+#overlay .br-boss[data-boss-art="zhuyan"] img {object-position:center 8%;}
 #overlay .br-boss::after {
   inset:3px 0 0;clip-path:polygon(0 17px,100% 0,100% 100%,0 100%);
   background:linear-gradient(0deg,#160b18ed,transparent 38%),linear-gradient(105deg,#ff6514bd,transparent 40% 77%,#e654198c),

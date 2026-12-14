@@ -442,6 +442,7 @@ export class Hud {
       const r = document.createElement('div'); r.className = 'br-boss';
       const art = {beast01:'zhuyan',beast02:'xiangliu',beast03:'kui',beast04:'paoxiao',beast05:'zhulong'}[boss.id];
       if (art) {
+        r.dataset.bossArt = art;
         const foe = new Image(); foe.alt = ''; foe.draggable = false;
         foe.addEventListener('error', () => foe.remove(), {once:true});
         foe.src = `assets/review/strikes/${art}-big.webp?v=${V}`;
