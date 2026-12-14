@@ -226,3 +226,14 @@ html body #menu #menu-start[data-start-entry]:enabled:not(.soon) {
   0%,100% {scale:1;}
   50% {scale:1.03;}
 }
+
+/* Match the outline to the stage CTA artwork when focus is moved programmatically
+   or by keyboard; system high-contrast mode keeps its native focus rectangle. */
+@media (forced-colors:none) {
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon):focus-visible {outline:none;}
+  html body #menu #menu-start[data-start-entry]:enabled:not(.soon):focus-visible::after {
+    display:block;content:"";position:absolute;inset:0 3%;width:auto;height:auto;
+    transform:none;animation:none;pointer-events:none;
+    background:url("./start-plate-focus.svg") center / 100% 100% no-repeat;
+  }
+}
