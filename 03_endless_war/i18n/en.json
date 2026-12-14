@@ -85,7 +85,7 @@
  "guide.strike": "Hold Attack in the center of the hex pad or hold left-click for a combo. Skill is at lower right; wait for its cooldown.",
  "guide.dodge": "Dodge at the top of the hex pad, then tap Skill at lower right for a follow-up. Right-click also dodges (two-finger or Control-click on Mac).",
  "guide.use": "Approach an object and hold Interact when it appears. Pause at the top right of the screen.",
- "guide.cast": "Ultimate is at the bottom of the hex pad. Press it when Resonance is full and the frame lights up.",
+ "guide.cast": "The colored ring around the active portrait shows Resonance. Ultimate is at the bottom of the hex pad. Press it when Resonance is full and the frame lights up.",
  "guide.swap": "Tap a teammate portrait to select them, or use the upper-left hex button to cycle. The party shares Resonance.",
  "guide.bond": "At {meter} Resonance, switch to a gold-framed ally. When Combo at lower left lights up, use it within {sec} seconds.",
  "hud.bond": "Combo",

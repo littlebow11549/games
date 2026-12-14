@@ -276,6 +276,11 @@ export class Hud {
     const m = Math.min(100, Math.max(0, Math.floor(g.meter)));
     if (this.ultCharge !== m) {
       this.ultCharge = m;
+      const portraitRail = this.el.party[0]?.parentElement;
+      if (portraitRail) {
+        portraitRail.style.setProperty('--active-resonance', m + '%');
+        portraitRail.toggleAttribute('data-resonance-full', m === 100);
+      }
       this.el.charge.setAttribute('stroke-dashoffset', String(100 - m));
       this.el.ult.classList.toggle('ready', m === 100);
     }

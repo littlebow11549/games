@@ -554,9 +554,7 @@ export class KaijuBattle {
       }
       const pS = orbScore(m, ents.filter(x => x.hit).length, this.cur.fakeHits), cS = ents.filter(x => x.cpu).length;
       v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.cdn.textContent = Math.max(0, Math.ceil((clash.durationMs - e) / 1000)); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
-      const frac = pS + cS ? pS / (pS + cS) : 0.5; v.aura.firstChild.style.setProperty('--o', (0.25 + frac * 0.75).toFixed(2)); v.aura.lastChild.style.setProperty('--o', (0.25 + (1 - frac) * 0.75).toFixed(2));
       if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
-      v.clashLightning(frac, e, this.reduce || v.el.classList.contains('still'));
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);

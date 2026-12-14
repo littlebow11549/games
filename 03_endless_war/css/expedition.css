@@ -237,3 +237,8 @@ html body #menu #menu-start[data-start-entry]:enabled:not(.soon) {
     background:url("./start-plate-focus.svg") center / 100% 100% no-repeat;
   }
 }
+
+/* User-requested light-off treatment: leave the clash title, indicators and playable orbs. */
+#kj .rush u,
+#kj.clashing .aura,
+#kj.clashing canvas.k-clash-bolts {display:none;}
