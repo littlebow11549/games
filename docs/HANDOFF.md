@@ -2,6 +2,11 @@
 
 **GPT 接手先讀**：[模塊式製作、遊戲總監與製作方式](GPT_TAKEOVER.md)。
 
+## 2026-12-14｜跨 repo 模組分工開工規則
+
+- 下一個接手對話先讀 [AGENTS.md 的跨 repo 鐵則](../AGENTS.md#跨-repo-開發鐵則中央模組分工與交接2026-12-14)與 [GPT 接手指南](GPT_TAKEOVER.md)。中央拆單並認領路徑；代表樣先驗，新設計先在原對話預覽，再量產、獨立複核和交接。
+- 規則提交：`91451e314098`。已從預設分支回讀確認同版規則；只更新開工與交接文件，不改程式、玩法、素材或發布設定。下一件工作先寫模組工單。
+
 [GPT／Codex 統籌製作，每次進入部門先查技能再開工](handoffs/2026-12-14-department-skills.md) · [部門技能表](GAME_DEV_PROCESS.md#department-skills)
 
 [遊戲開發技能新增四項，含特效、尋路、骨骼動畫與體素地形](handoffs/2026-12-02-game-dev-skills.md#game-tools-4)。
