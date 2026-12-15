@@ -42,7 +42,7 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261215-art09-party1', here));
+      await import(new URL('app.js?v=20261215-ds031', here));
       await import(new URL('mobile-shell.js?v=20261215-review19e', here));
       await import(new URL('review-entry.js?v=20261215-review19e', here));
     });
@@ -58,10 +58,10 @@
     document.body.className = 'sj-treasury sj-gate';
     document.documentElement.className = 'sj-treasury';
     document.title = '營運入口 · 星之旅途';
-    for (const file of ['css/ui-guide-tokens.css','css/ui-guide-commerce.css']) {
+    for (const file of ['css/ui-guide-tokens.css','css/ui-guide-commerce.css','admin/design-system.css']) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = new URL('../'+file+'?v=20261215-GM36',here);
+      link.href = new URL('../'+file+(file==='admin/design-system.css'?'?v=20261215-ds031':'?v=20261215-GM36'),here);
       document.head.append(link);
     }
     const gate = document.createElement('main');

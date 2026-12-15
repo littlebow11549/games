@@ -1,0 +1,85 @@
+/* Star Journey V0.3.1: admin only. The normal game and its entry are not in scope. */
+html.sj-treasury {
+  --gm-ds-base: #171223;
+  --gm-ds-panel: #2d2340;
+  --gm-ds-line: #77618e;
+  --gm-ds-ink: #fff0e5;
+  --gm-ds-primary: radial-gradient(ellipse at 47% 0%,#eaffde 1%,#8cf9d9 42%,#53e6c0);
+  --gm-ds-light: linear-gradient(155deg,#f6edff,#d7c8ef);
+  --gm-ds-quiet: #37304e;
+  --gm-ds-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C13.1 8.1 15.9 10.9 22 12C15.9 13.1 13.1 15.9 12 22C10.9 15.9 8.1 13.1 2 12C8.1 10.9 10.9 8.1 12 2Z'/%3E%3C/svg%3E");
+}
+html.sj-treasury body.sj-treasury {
+  background:radial-gradient(ellipse at 50% 0%,#302043,var(--gm-ds-base) 54rem);
+  color:var(--gm-ds-ink);
+}
+html.sj-treasury body.sj-treasury :is(.gm-gate-card,.panel,dialog,.mast,.submit-tray) {
+  background:var(--gm-ds-panel);
+  border-color:var(--gm-ds-line);
+}
+html.sj-treasury body.sj-treasury :is(.gm-gate-card h1,.banner h1) {
+  width:fit-content; max-width:100%;
+  color:#ffe3a0; background:#21152e;
+  border-block:2px solid #a081b4;
+  border-inline-start:4px solid #80edcb;
+  border-radius:9px 4px 11px 4px;
+  font:950 clamp(1.55rem,5vw,2.3rem)/1.24 var(--sj-font,system-ui);
+  text-shadow:1px 2px #130d23;
+  padding:.15em .36em .2em;
+  overflow-wrap:anywhere;
+}
+html.sj-treasury body.sj-treasury :is(.gm-gate-kicker,.eyebrow,.gm-device-registry > summary) {
+  color:#9eeed8; font-weight:850; letter-spacing:.04em;
+}
+html.sj-treasury body.sj-treasury :is(button:is(.primary,.secondary,.tiny,.gm-logout),a:is(.primary,.secondary,.gm-gate-back,.return-link,.github-link)) {
+  --gm-btn-fill:var(--gm-ds-quiet);
+  --gm-btn-type:#f6eafa;
+  --gm-btn-rim:#9483aa;
+  position:relative;
+  box-sizing:border-box;
+  min-width:44px;min-height:44px;
+  padding:8px 13px;
+  border:1px solid #14101d;border-radius:999px;
+  background:var(--gm-btn-fill);color:var(--gm-btn-type);
+  box-shadow:0 2px 0 #100d19,inset 0 0 0 2px var(--gm-btn-rim),inset 0 0 0 4px #241c33;
+  font-weight:900;font-style:oblique 7deg;line-height:1.25;text-decoration:none;
+  overflow-wrap:anywhere;
+}
+html.sj-treasury body.sj-treasury a:is(.primary,.secondary,.gm-gate-back,.return-link,.github-link) {
+  display:inline-grid;place-items:center;
+}
+html.sj-treasury body.sj-treasury :is(button.primary,a.primary) {
+  --gm-btn-fill:var(--gm-ds-primary);--gm-btn-type:#132a2a;--gm-btn-rim:#adc9c3;
+  padding-inline:35px;
+}
+html.sj-treasury body.sj-treasury :is(button.primary,a.primary)::before {
+  content:"";position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;border-radius:50%;border:1px solid currentColor;box-sizing:border-box;
+  pointer-events:none;
+}
+/* Separate ring and glyph layers so both align at the same center. */
+html.sj-treasury body.sj-treasury :is(button.primary,a.primary)::after {
+  content:""; position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  width:12px;height:12px;background:currentColor;mask:var(--gm-ds-star) center/contain no-repeat;pointer-events:none;
+}
+html.sj-treasury body.sj-treasury :is(button.secondary,a.secondary) {
+  --gm-btn-fill:var(--gm-ds-light);--gm-btn-type:#281e40;--gm-btn-rim:#b4a6c5;
+}
+html.sj-treasury body.sj-treasury :is(button.primary,button.secondary,button.tiny,button.gm-logout):disabled {
+  --gm-btn-fill:#3a3148;--gm-btn-type:#e0d3e3;--gm-btn-rim:#91809d;
+  cursor:not-allowed;opacity:.72;
+}
+html.sj-treasury body.sj-treasury :is(button.primary,button.secondary,button.tiny,button.gm-logout,a.gm-gate-back,a.return-link,a.github-link):focus-visible {
+  outline:2px solid #a6f2ea;outline-offset:2px;
+}
+html.sj-treasury body.sj-treasury .gm-device-registry > summary {
+  min-height:44px;line-height:1.5;padding:10px 0;box-sizing:border-box;
+}
+html.sj-treasury body.sj-treasury .gm-device-registry :is(input[type=search],.gm-device-detail) {
+  background:#211930;border-color:var(--gm-ds-line);color:var(--gm-ds-ink);
+}
+html.sj-treasury body.sj-treasury .gm-device-registry button.tiny {font-style:normal}
+html.sj-treasury body.sj-treasury :is(button,a)[hidden] {display:none}
+@media (forced-colors:active) {
+  html.sj-treasury body.sj-treasury :is(button.primary,button.secondary,button.tiny,button.gm-logout,a.gm-gate-back,a.return-link,a.github-link) {border:2px solid ButtonText;box-shadow:none}
+}
