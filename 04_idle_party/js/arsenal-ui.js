@@ -1,10 +1,10 @@
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.5';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.5';
-import {ROSTER} from './model.js?v=20261215-art09-party1';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261215-R3.5';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-next1';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-next1';
+import {ROSTER} from './model.js?v=20261216-next1';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-next1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
@@ -25,7 +25,9 @@ function weaponArt(id) {
 
 function rateRows(info) {
   return info.rates.map(tier => {
-    let label = tier.weaponName;
+    let label = tier.gearNames?.length
+      ? tier.weaponName + ' ' + (tier.rate/2) + '%；' + tier.gearNames.join('、') + '（各 ' + (tier.rate/2/tier.gearNames.length) + '%）'
+      : tier.weaponName;
     if (info.kind === 'featured') {
       const limited = info.targets.filter(hero=>hero.rarity===tier.rarity);
       const heroes = limited.length ? limited : ROSTER.filter(hero => !hero.limitedOnly && hero.rarity === tier.rarity);
@@ -83,7 +85,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
     : [target.rarity, '普通攻擊 +' + target.attack];
   const rules = heroPool ? '高稀有結果由兩名限定角色各占 50%。抽中另一名後，下次高稀有必得屆時所選目標。第 200 抽優先，直接取得所選角色。'
-    : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 SSR 武器僅於本期限定武器池供應。本池沒有保底，每抽都依上列機率。');
+    : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 UR 武器僅於本期限定武器池供應。本池沒有保底，每抽都依上列機率。');
   const history = view.bannerHistory?.[kind];
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +

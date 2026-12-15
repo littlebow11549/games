@@ -17,6 +17,14 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
   const stage = dialog.querySelector('[data-art-stage]');
   const zoom = dialog.querySelector('[data-art-zoom]');
   const status = dialog.querySelector('[role="status"]');
+  function alignFooter() {
+    if (!dialog.open || !image.naturalWidth || !image.naturalHeight) return;
+    const visibleWidth = dialog.dataset.zoomed === 'true'
+      ? Math.min(stage.clientWidth,image.naturalWidth)
+      : Math.min(stage.clientWidth,stage.clientHeight * image.naturalWidth / image.naturalHeight);
+    if (visibleWidth > 0) dialog.style.setProperty('--art-visible-width',visibleWidth+'px');
+  }
+  const stageSize = new ResizeObserver(alignFooter);
   image.alt = hero.name + '完整角色原畫';
   image.style.visibility = 'hidden';
   zoom.disabled = true;
@@ -25,6 +33,7 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
     image.style.removeProperty('visibility');
     zoom.disabled = false;
     status.textContent = image.naturalWidth + ' × ' + image.naturalHeight + ' px';
+    alignFooter();
   }, () => {
     status.textContent = '無法載入原畫';
   });
@@ -34,6 +43,7 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
     zoom.setAttribute('aria-pressed', String(enlarge));
     zoom.textContent = enlarge ? '適合視窗' : '原始尺寸';
     stage.scrollTo(enlarge ? (stage.scrollWidth - stage.clientWidth) / 2 : 0, 0);
+    alignFooter();
   });
   let drag;
   stage.addEventListener('pointerdown', event => {
@@ -59,6 +69,7 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) close(); }, options);
   dialog.addEventListener('close', () => {
     cleanup.abort();
+    stageSize.disconnect();
     dialog.remove();
     if (!document.hidden && (!owner || owner.open)) {
       const target = trigger.isConnected ? trigger : owner?.querySelector('[data-view-art="' + CSS.escape(hero.id) + '"]');
@@ -68,4 +79,6 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
   }, {once:true});
   document.body.append(dialog);
   dialog.showModal();
+  stageSize.observe(stage);
+  alignFooter();
 }

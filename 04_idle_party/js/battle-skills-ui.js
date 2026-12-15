@@ -174,7 +174,7 @@ export function mountBattleSkills(squad, dispatch) {
       row.pick.disabled = false;
     });
     const tip = !unlocked ? '點招式手動施放，首通 200 m 解鎖自動。' :
-      view.enemy?.windup > 0 ? '敵方正在蓄力，可施放預留招式。' : '技能就緒時點頭像直接施放；自動與留招在「招式」內切換。';
+      view.enemy?.windup > 0 ? '敵方正在蓄力，可施放預留招式。' : '技能解鎖後就緒會自動施放；要保留招式時，在「招式」內切換留招。';
     setText(hint,tip);
     if (slot === null) return;
     const hero = view.party[slot];

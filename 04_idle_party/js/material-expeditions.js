@@ -1,6 +1,6 @@
-import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261215-art09-party1';
-import {grantDungeonGear} from './equipment.js?v=20261215-R3.5';
-import {addWeapon} from './arsenal.js?v=20261215-R3.5';
+import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261216-next1';
+import {grantDungeonGear} from './equipment.js?v=20261216-next1';
+import {addWeapon} from './arsenal.js?v=20261216-next1';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261215-main100-dungeon5a';
 
@@ -90,15 +90,31 @@ export function materialCommand(state,type,payload={},now=Date.now()) {
   const id=payload.stageId;
   const stage=Object.hasOwn(MATERIAL_STAGES,id)?MATERIAL_STAGES[id]:null;
 
-  if (type==='materialStart' || type==='materialSweep') {
+  const batch=type==='materialSweepAll';
+  const sweep=type==='materialSweep' || batch;
+  if (type==='materialStart' || sweep) {
     const difficulty=payload.difficulty??'normal';
     if (!DIFFICULTIES.some(option=>option.id===difficulty)) return fail('請選擇有效的副本難度。');
     if (!stage || run) return fail('請先結束目前的素材遠征。');
     if (payload.day!==status.today || status.clockBlocked) return fail('日期已變動，請確認台北日期與今日次數。');
     if (!status.byStage[id].remaining) return fail('此關今天的 5 次機會已用完。');
-    if (type==='materialSweep' && (!status.roadReady || !record.manualClears[id]))
+    if (sweep && (!status.roadReady || !record.manualClears[id]))
       return fail('掃蕩需首通赤銅礦廊（900 m），並手動通關這一關。');
-    if (type==='materialSweep') {
+    if (batch) {
+      const count=status.byStage[id].remaining;
+      if (payload.count!==count) return fail('今日剩餘次數已變動，請重新確認。');
+      const nextRecord=structuredClone(record);
+      const draft={materialLedger:nextRecord,dungeonDaily:structuredClone(state.dungeonDaily)};
+      for (let i=0;i<count;i++) {
+        if (!spendDungeonAttempt(draft,'material',id,now)) return fail('無法使用掃蕩次數，未扣次數。');
+        reward(nextRecord,id,'sweep');
+      }
+      nextRecord.lastReward.amount=count;
+      state.dungeonDaily=draft.dungeonDaily;
+      state.materialLedger=nextRecord;
+      return success('一鍵掃蕩完成，使用 '+count+' 次，已取得'+stage.material+' ×'+count+'。');
+    }
+    if (sweep) {
       if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關今天的 5 次機會已用完。');
       state.materialLedger=record;
       reward(record,id,'sweep');

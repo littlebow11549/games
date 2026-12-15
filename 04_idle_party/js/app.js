@@ -1,35 +1,36 @@
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-art09-party1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-next1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-art09-party1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-next1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261215-art09-party1';
-import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
-import {mountMusic, expeditionTrack} from './music.js?v=20261215-expedition-bgm1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-ds031';
-import {mountPartyDrag} from './party-drag.js?v=20261215-art09-party1';
+import {showExpeditions} from './side-expedition-ui.js?v=20261216-next1';
+import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-next1';
+import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-next1';
+import {mountPartyDrag} from './party-drag.js?v=20261216-next1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-art09-party1';
-import {openSession} from './session.js?v=20261215-art09-party1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-art09-party1';
+import {getBannerInfo} from './arsenal.js?v=20261216-next1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-next1';
+import {openSession} from './session.js?v=20261216-next1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-next1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-art09-party1';
+import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261216-next1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-shop19d';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-input20';
-import {mountHeroGuide} from './archive-ui.js?v=20261215-art09-party1';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-next1';
+import {mountHeroGuide} from './archive-ui.js?v=20261216-next1';
 import {createScene} from './scene.js?v=20261215-art09-party1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-import {openCardViewer} from './card-viewer.js?v=20261215-R3.3';
+import {openCardViewer} from './card-viewer.js?v=20261216-next1';
 import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3.3';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
@@ -89,7 +90,7 @@ function notice(text) {
 }
 
 function squadHtml(index) {
-  return '<article class="unit"><img class="face" alt=""><div><small class="position"></small><h3></h3><progress aria-label="生命"></progress><small class="vital"></small></div><div class="actions"><button class="hold" data-action="hold" data-slot="'+index+'"></button><button class="skill" data-action="cast" data-slot="'+index+'"></button></div></article>';
+  return '<article class="unit"><img class="face" alt=""><div><small class="position"><span class="unit-row"></span><span class="unit-rarity"></span></small><small class="unit-level"></small><h3></h3><progress aria-label="生命"></progress><small class="vital"></small></div><div class="actions"><button class="hold" data-action="hold" data-slot="'+index+'"></button><button class="skill" data-action="cast" data-slot="'+index+'"></button></div></article>';
 }
 
 function setCover(title, text, action, paused) {
@@ -100,6 +101,7 @@ function setCover(title, text, action, paused) {
   el('start').textContent = action;
 }
 
+let petWarning = false;
 function paint(view) {
   music.field(expeditionTrack(view, playing));
   const dungeon = getWorldDungeon(view);
@@ -149,6 +151,12 @@ function paint(view) {
   el('milestone-reward').textContent = routeNode && !routeNode.legacyCheckpoint ? '里程碑才給里程券' : '里程券 ×1';
   el('path-progress').value = Math.max(0,Math.min(100,100*(view.distance-start)/Math.max(1,goal-start)));
   el('enemy').hidden = !view.enemy || !started;
+  const warning = Boolean(started && playing && !view.stationShelter && !view.sideRun &&
+    view.phase === 'battle' && view.enemy?.windup > 0);
+  if (warning !== petWarning) {
+    petWarning = warning;
+    document.dispatchEvent(new CustomEvent('sj:pet-windup',{detail:warning}));
+  }
   if (view.enemy) {
     el('enemy').dataset.kind = view.enemy.elite ? 'elite' : 'patrol';
     el('enemy').classList.toggle('is-charging', view.enemy.windup > 0);
@@ -165,7 +173,9 @@ function paint(view) {
       showCardPortrait(row.querySelector('img'), h.id);
       row.querySelector('h3').textContent = h.name;
     }
-    row.querySelector('.position').textContent = (i<2 ? '前排' : '後排') + ' · ' + h.rarity + ' · Lv.' + h.level;
+    row.querySelector('.unit-row').textContent = i<2 ? '前排' : '後排';
+    row.querySelector('.unit-rarity').textContent = h.rarity;
+    row.querySelector('.unit-level').textContent = 'Lv.' + h.level;
     const hp = row.querySelector('progress'); hp.max=h.maxHp; hp.value=h.hp;
     row.querySelector('.vital').textContent = Math.ceil(h.hp) + ' / ' + h.maxHp + ' HP';
     if(battleSkills)return;
@@ -406,7 +416,7 @@ function drawDialog(v) {
         const hero = ROSTER.find(h=>h.id===entry.id);
         if (!hero) return '';
         return '<li><b>' + hero.rarity + '　' + hero.name + '</b><small>' + (entry.currency==='ticket'?'里程券':entry.currency==='featured'?'限定角色 · 星石':'星石') +
-          ' · ' + (entry.duplicate?'重複，已換 20 金幣':'首次招募') + '</small><button type="button" aria-haspopup="dialog" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖">看大圖</button></li>';
+          ' · ' + (entry.duplicate?duplicateGoldLabel(entry):'首次招募') + '</small><button type="button" aria-haspopup="dialog" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖">看大圖</button></li>';
       }).join('') + '</ol>' : '<p class="copy">尚無已記錄的招募。</p>') +
       '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
   }
@@ -445,7 +455,7 @@ function drawDialog(v) {
   b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　梨栖・玄羽</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="kuroha" aria-label="看梨栖・玄羽大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
-    '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
+    '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
   if (result?.context.pool==='draw') mountSummonResults(b,result.cards,result.context);
@@ -670,7 +680,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-art09-party1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261216-next1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -728,6 +738,17 @@ async function boot(){
   });
   battleSkills=mountBattleSkills(el('squad'),act);
   scene=createScene(el('trail'));
+  const field=document.querySelector('.battlefield'),header=document.querySelector('.trail-header'),statusRow=field.querySelector('.map-top');
+  const placeFieldHud=()=>{
+    const fieldTop=field.getBoundingClientRect().top;
+    const statusTop=Math.max(7,Math.ceil(header.getBoundingClientRect().bottom-fieldTop)+7);
+    const enemyTop=statusTop+Math.ceil(statusRow.getBoundingClientRect().height)+11;
+    field.style.setProperty('--sj-status-row-top',statusTop+'px');
+    field.style.setProperty('--sj-target-row-top',enemyTop+'px');
+  };
+  const hudSize=new ResizeObserver(placeFieldHud);
+  for(const item of [header,statusRow,field])hudSize.observe(item);
+  placeFieldHud();
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;

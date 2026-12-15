@@ -1,4 +1,4 @@
-import {createRevealCues} from './reveal-cues.js?v=20261215-12a-score1';
+import {createRevealCues} from './reveal-cues.js?v=20261216-next1';
 // Start one loop at a time; allow blocked autoplay to retry on an actual gesture.
 const tracks = {
   title: 'star-journey-title-piano.mp3',
@@ -7,6 +7,7 @@ const tracks = {
   boss: 'star-journey-boss.mp3',
   station: 'star-gate-score/lantern-station-v2.mp3',
   codex: 'star-gate-score/star-gate-codex-v2.mp3',
+  summon: 'star-gate-score/starchart-summon-loop-a.mp3',
 };
 const key = 'idle_party.music.v1';
 // Main-route skirmishes are only a few seconds apart. Keep the route loop
@@ -44,6 +45,7 @@ export function mountMusic() {
   function sync(force=false) {
     const next = document.hidden || !allowed || document.documentElement.hasAttribute('data-portrait-locked') ? null :
       codex?.open ? 'codex' : screen.open ? (screen.dataset.mode === 'title' ? 'title' : null) :
+      panel?.open && ['draw','weapon','limited','featured'].includes(panel.dataset.screen) ? 'summon' :
       panel?.open && panel.dataset.screen==='station' ? 'station' : field;
     const target = tracks[next] ? next : null;
     if (desired === target && !force) return;
@@ -59,6 +61,7 @@ export function mountMusic() {
       resume = positions.get(target) ?? null;
       audio.pause();
       audio.src = new URL('../assets/runtime/audio/'+tracks[target], import.meta.url).href;
+      audio.volume = target === 'summon' ? 0.68 : 1;
     }
     blocked = false;
     pending = true;

@@ -1,13 +1,13 @@
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261215-R3.5';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261215-R3.5';
+import {WEAPON_LIST} from './arsenal.js?v=20261216-next1';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-next1';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
 export const SELL_TIERS = ['N','R','SR'];
 // Each item keeps this many spare copies so auto-equip can still dress a full party.
 export const KEEP_SPARE = 4;
-const tierRank = {N:0, R:1, SR:2, SSR:3};
+const tierRank = {N:0, R:1, SR:2, SSR:3, UR:4, RAINBOW:5};
 
 // Every kind of item with where its owner map lives in the save.
 function families(state) {
@@ -45,7 +45,7 @@ export function sellSurplus(state, maxTier, reason = 'manual') {
   let sold = 0, coins = 0;
   const lines = [];
   for (const family of families(state)) for (const item of family.items) {
-    if (tierRank[item.rarity] > limit) continue;
+    if (tierRank[item.rarity] === undefined || tierRank[item.rarity] > limit) continue;
     const count = family.counts[item.id] || 0;
     const worn = equippedCopies(family.owners, item.id);
     const spare = Math.min(KEEP_SPARE, count - worn.length);

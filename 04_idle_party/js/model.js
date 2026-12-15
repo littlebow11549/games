@@ -2,15 +2,16 @@
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
-import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
+import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
+import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3.5';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3.5';
-import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261215-R3.5';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-next1';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-next1';
+import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-next1';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -453,7 +454,11 @@ export function simulate(state, dt) {
     const node = currentMainNode(state);
     if (node) state.mainNodeIndex = node.index;
     const goal = node?.distance ?? state.stage * SEGMENT;
-    state.distance = Math.min(goal, state.distance + dt * 20);
+    // Short route nodes still represent the same distance and rewards. Give the
+    // team a readable stretch of walking between consecutive ordinary fights.
+    const normalLeg = node && !node.legacyCheckpoint && !node.boss;
+    const stride = normalLeg ? Math.min(20,Math.max(1,node.distance-mainNodeStart(state,node))/2.2) : 20;
+    state.distance = Math.min(goal, state.distance + dt * stride);
     if (state.distance >= goal) encounter(state);
     return;
   }
@@ -469,7 +474,7 @@ export function simulate(state, dt) {
     telegraph(enemy);
   }
   for (const hero of state.party.filter(h => h.hp > 0)) {
-    if (!enemy.skirmish) autoCast(state, hero);
+    autoCast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
       const pierces = hero.id === 'yaocen';
@@ -567,16 +572,19 @@ function recruitOnce(state, random, currency) {
 
 function grantRecruit(state, recruit, currency) {
   const duplicate = state.owned.includes(recruit.id);
-  if (duplicate) state.coins += 20;
+  migrateRecruitCopies(state, ROSTER);
+  const converted = duplicate && !getBreakthrough(state,recruit).nextCopies;
+  const gold = duplicate ? (converted ? MAX_DUPLICATE_GOLD[recruit.rarity] : 20) : 0;
+  if (duplicate) state.coins += gold;
   else state.owned.push(recruit.id);
-  const breakthrough = recordRecruit(state, recruit, ROSTER);
+  const breakthrough = converted ? null : recordRecruit(state, recruit, ROSTER);
   state.drawHistory ??= [];
-  state.drawHistory.unshift({id:recruit.id, duplicate, currency});
+  state.drawHistory.unshift({id:recruit.id, duplicate, currency, ...(duplicate ? {gold,converted} : {})});
   if (state.drawHistory.length > 50) state.drawHistory.length = 50;
-  const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊') +
+  const message = recruit.name + (duplicate ? '・'+(converted?'已滿突，直接折算':'重複招募，另得')+' '+gold+' 金幣' : ' 已加入名冊') +
     (breakthrough ? ' · ' + drawStarLabel(breakthrough) : '');
   emit(state, 'draw', message);
-  return {hero:recruit, duplicate, message, ...(breakthrough ? {breakthrough} : {})};
+  return {hero:recruit, duplicate, message, ...(duplicate ? {gold,converted} : {}), ...(breakthrough ? {breakthrough} : {})};
 }
 
 // Why a member cannot take a seat, or '' when the move is allowed.
@@ -727,15 +735,20 @@ export function act(state, type, payload = {}, random = Math.random) {
       return equipWeapon(state, payload.weaponId, payload.heroId);
     case 'topUp':
       return topUp(state, payload.id);
-    case 'draw':
+    case 'draw': {
       if (state.readOnly || !state.tickets) return fail('需要一張里程券');
+      const blocked = capacityBlock(state.owned,ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity)),1);
+      if (blocked) return fail(blocked);
       state.tickets--;
       return {ok:true, ...recruitOnce(state, random, 'ticket')};
+    }
     case 'stoneDraw': {
       const {count} = payload;
       if (count !== 1 && count !== 10) return fail('請選擇單抽或十連招募。');
       const cost = count * STONES_PER_DRAW;
       if (state.readOnly || (state.stones ?? 0) < cost) return fail('星石不足。');
+      const blocked = capacityBlock(state.owned,ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity)),count);
+      if (blocked) return fail(blocked);
       state.stones -= cost;
       const results = Array.from({length:count}, () => recruitOnce(state, random, 'stone'));
       if (count === 1) return {ok:true, ...results[0], results};

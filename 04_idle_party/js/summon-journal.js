@@ -1,11 +1,13 @@
+import {GEAR_SLOTS} from './equipment.js?v=20261216-next1';
+import {duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
-import {openCardViewer} from './card-viewer.js?v=20261215-R3.3';
+import {openCardViewer} from './card-viewer.js?v=20261216-next1';
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 
 const sheets = 'assets/runtime/pic/journal/';
 const weaponIcons = new Set(['trail-knife','bell-hammer','copper-lance']);
 const quantity = value => String(value).padStart(2,'0');
-const subject = card => card.hero || card.weapon;
+const subject = card => card.hero || card.weapon || card.gear;
 const rare = card => ['SSR','UR','RAINBOW'].includes(subject(card).rarity);
 
 const cueFor = card => {
@@ -40,6 +42,13 @@ function seal(card) {
 
 function artwork(card, fullCard = false) {
   const item = subject(card);
+  if (card.gear) {
+    const frame = element('span','journal-art journal-gear');
+    const sprite = element('span','journal-gear-sprite');
+    sprite.style.backgroundPosition = (item.art % 5 * 25) + '% ' + (item.art >= 5 ? 100 : 0) + '%';
+    frame.append(sprite);
+    return frame;
+  }
   if (card.weapon && weaponIcons.has(item.id)) return svgIcon(item.id,'journal-art journal-weapon');
   const image = element('img','journal-art');
   image.alt = '';
@@ -48,9 +57,12 @@ function artwork(card, fullCard = false) {
   return image;
 }
 
+const gearSlot = gear => GEAR_SLOTS.find(slot => slot.id === gear.slot)?.label || '裝備';
+
 function rewardText(card) {
+  if (card.gear) return ['取得' + gearSlot(card.gear), card.gear.attack && '普攻 +' + card.gear.attack, card.gear.guard && '減傷 +' + card.gear.guard].filter(Boolean).join(' · ');
   if (card.weapon) return '取得武器 · 普攻 +' + card.weapon.attack;
-  return [card.milestone && '第 '+card.milestone+' 抽保底', card.duplicate ? '重複招募 · +20 金幣' : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
+  return [card.milestone && '第 '+card.milestone+' 抽保底', card.duplicate ? duplicateGoldLabel(card) : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
 }
 
 function artButton(card, at, className, label) {
@@ -74,7 +86,7 @@ function revealTile(tile, at, card, landing = false, single = false) {
   tile.replaceChildren(picture,element('span','journal-number',quantity(at+1)));
   const label = element('span','journal-mini');
   label.append(element('b','journal-mini-tier recruit-rank',item.rarity),element('strong','journal-mini-name',item.name),
-    element('small','journal-mini-status',(card.milestone ? card.milestone+'抽保底 · ' : '')+(card.weapon ? '普攻 +'+item.attack : card.duplicate ? '重複 +20' : '新加入')));
+    element('small','journal-mini-status',(card.milestone ? card.milestone+'抽保底 · ' : '')+(card.weapon ? '普攻 +'+item.attack : card.gear ? gearSlot(card.gear) : card.duplicate ? duplicateGoldLabel(card, '重複') : '新加入')));
   tile.append(label);
   if (card.hero) {
     const art = artButton(card,at,'journal-tile-art','⤢');
@@ -184,7 +196,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const skip = element('button','journal-skip','看全部');
   skip.type = 'button';
   const brand = element('div','journal-heading');
-  brand.append(title,element('p','journal-pool',context?.title??(cards[0].weapon?'武器招募':'角色招募')));
+  brand.append(title,element('p','journal-pool',context?.title??((cards[0].weapon || cards[0].gear)?'武器招募':'角色招募')));
   header.append(brand,skip);
   const stage = element('div','journal-stage');
   const foot = element('footer','journal-foot');
@@ -231,7 +243,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     imageFrame.append(artwork(card, true),seal(card));
     if (card.hero) imageFrame.append(artButton(card,at,'journal-art-open','看大圖'));
     const caption = element('div','journal-caption');
-    const tier = element('span','journal-tier recruit-rank',(item.rarity === 'RAINBOW' ? 'RAINBOW · 虹彩' : item.rarity) + '　' + (card.hero ? card.hero.role : '遠征武器'));
+    const tier = element('span','journal-tier recruit-rank',(item.rarity === 'RAINBOW' ? 'RAINBOW · 虹彩' : item.rarity) + '　' + (card.hero ? card.hero.role : card.gear ? gearSlot(card.gear) : '遠征武器'));
     caption.append(tier,element('h3','journal-name',item.name),element('p','journal-reward',rewardText(card)));
     if (card.hero) {
       const guide=element('button','journal-guide','角色圖鑑');
@@ -306,7 +318,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   dialog.addEventListener('close',()=>{
     stopCue(); stopTimer(); cleanup.abort(); dialog.remove();
     if (!parent.open || document.querySelector('.summon-journal[open]')) return;
-    const heading = cards[0].weapon || cards[0].rewardType === 'hero'
+    const heading = cards[0].weapon || cards[0].gear || cards[0].rewardType === 'hero'
       ? parent.querySelector('.ars-history h4') : parent.querySelector('.summon-results h3');
     if (heading) { heading.tabIndex=-1; heading.focus({preventScroll:true}); }
     else if (trigger?.isConnected) trigger.focus({preventScroll:true});

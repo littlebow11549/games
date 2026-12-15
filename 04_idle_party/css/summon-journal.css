@@ -151,3 +151,6 @@ body #panel[open]:has(.pool-order:not([hidden])) {grid-template-rows:auto minmax
   #panel:has(.result-landing)>.dialog-head #dismiss {min-width:39px;min-height:39px;padding:0 5px}
   #panel .result-heading {min-height:40px;padding:3px 49px 0 8px}
 }
+
+.journal-art.journal-gear {display:grid;place-items:center}
+.journal-gear-sprite {display:block;width:min(80%,12rem);aspect-ratio:1;background:url('../assets/runtime/pic/atlas/travel-equipment.webp') no-repeat;background-size:500% 200%}

@@ -1,4 +1,4 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-R3.5';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261216-next1';
 
 export const GEAR_SLOTS = [
   {id:'head', label:'頭飾'}, {id:'cloak', label:'披肩'}, {id:'hands', label:'手套'},
@@ -19,6 +19,11 @@ function addGear(state,item) {
   state.gearCounts ??= {};
   state.gearCounts[item.id] = (state.gearCounts[item.id] || 0) + 1;
   return item;
+}
+
+export function grantGear(state,id) {
+  const item = byId.get(id);
+  return !state.readOnly && item ? addGear(state,item) : null;
 }
 
 export function grantDungeonGear(state, dungeonIndex, clearNumber = 1) {

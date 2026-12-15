@@ -1,4 +1,4 @@
-import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261215-art09-party1';
+import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-next1';
 import {createScene} from './scene.js?v=20261215-art09-party1';
 import {cardPortrait} from './card-art.js?v=20261215-R3.3';
 
@@ -12,21 +12,22 @@ function selection(view,status,difficulty) {
   const record=view.materialLedger;
   const rows=Object.entries(MATERIAL_STAGES).map(([id,stage])=>{
     const remaining=status.byStage[id].remaining;
-    const noEntry=view.readOnly || remaining===0;
+    const noEntry=view.readOnly || status.clockBlocked || remaining===0;
     const cleared=Boolean(record?.manualClears[id]);
     const sweep=status.roadReady && cleared;
     const requirements=[!status.roadReady?'主線赤銅礦廊首通（900 m）':'',!cleared?'本關手動首勝':''].filter(Boolean);
     return '<article class="mat-route"><div class="mat-poster"><img src="'+stageArt(id)+'" alt=""><div><small>通關獎勵</small><h3>'+stage.name+'</h3><b>'+stage.material+' ×1</b></div></div>'+
       '<div class="mat-order"><p><strong>今日剩餘 '+remaining+' / '+MATERIAL_LIMIT+' 次</strong> · '+ (sweep?'已開放掃蕩': '開放掃蕩還需'+requirements.join('、'))+'</p><div>'+
       '<button type="button" data-mat="materialStart" data-mat-stage="'+id+'"'+disabled(noEntry)+'>手動出戰 · 1 次</button>'+
-      '<button type="button" data-mat="materialSweep" data-mat-stage="'+id+'"'+disabled(noEntry || !sweep)+'>掃蕩一次 · 1 次</button></div></div></article>';
+      '<button type="button" data-mat="materialSweep" data-mat-stage="'+id+'"'+disabled(noEntry || !sweep)+'>掃蕩一次 · 1 次</button>'+
+      '<button type="button" data-mat="materialSweepAll" data-mat-stage="'+id+'" data-mat-count="'+remaining+'"'+disabled(noEntry || !sweep)+'>一鍵掃蕩 · '+remaining+' 次</button></div></div></article>';
   }).join('');
   const stock=Object.entries(MATERIAL_STAGES).map(([id,stage])=>{
     const count=record?.stock[id]??0;
     return '<li><div><b>'+stage.material+' ×'+count+'</b><small>'+stage.use+'</small></div><button type="button" data-mat="materialExchange" data-mat-stage="'+id+'"'+
       disabled(view.readOnly || count<1)+'>換'+stage.exchange+'<small>消耗 1 份</small></button></li>';
   }).join('');
-  return '<p class="mat-intro">各關額度獨立、不分難度。手動與掃蕩各用 1 次；撤退、戰敗不退還。</p>'+dungeonDifficultyPicker(difficulty)+
+  return '<p class="mat-intro">各關額度獨立、不分難度。手動與單次掃蕩各用 1 次；一鍵掃蕩使用本關今日剩餘次數。撤退、戰敗不退還。</p>'+dungeonDifficultyPicker(difficulty)+
     '<div class="mat-routes">'+rows+'</div><section class="mat-stock"><h3>素材兌換</h3><ul>'+stock+'</ul></section>'+
     '<nav class="mat-links"><button type="button" data-open="training">隊員養成</button><button type="button" data-open="armory">隊員裝備</button><button type="button" data-open="expeditions">其他副本</button></nav>';
 }
@@ -57,12 +58,13 @@ export function showMaterialExpeditions(body,view,perform) {
       const button=event.target.closest('[data-mat]');
       if (!button || button.disabled || event.detail>1) return;
       const type=button.dataset.mat;
-      if (type==='materialStart' || type==='materialSweep' || type==='materialExchange') {
+      if (type==='materialStart' || type==='materialSweep' || type==='materialSweepAll' || type==='materialExchange') {
         if (performance.now()-mount.lastSpend<400) return;
         mount.lastSpend=performance.now();
       }
       const payload={revision:Number(host.dataset.revision),day:Number(host.dataset.day),difficulty:mount.difficulty};
       if (button.dataset.matStage) payload.stageId=button.dataset.matStage;
+      if (type==='materialSweepAll') payload.count=Number(button.dataset.matCount);
       if (host.dataset.runId) payload.runId=Number(host.dataset.runId);
       if (button.dataset.matSlot!==undefined) {payload.slot=Number(button.dataset.matSlot);payload.skillId='primary';}
       const response=mount.perform(type,payload);
@@ -72,10 +74,10 @@ export function showMaterialExpeditions(body,view,perform) {
   const mount=mounts.get(host),status=materialStatus(view),run=view.materialRun;
   mount.perform=perform;
   host.dataset.revision=status.revision;host.dataset.day=status.today;host.dataset.runId=run?.id??'';
-  const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,run?.id,run?.status]);
+  const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,run?.id,run?.status,Object.values(status.byStage).map(stage=>stage.remaining)]);
   if (key!==mount.key) {
     const receipt=view.materialLedger?.lastReward;
-    const receiptText=receipt?'最近入庫 · '+MATERIAL_STAGES[receipt.stageId].name+' · '+(receipt.kind==='sweep'?'掃蕩':'手動')+'取得 '+MATERIAL_STAGES[receipt.stageId].material+' ×1。':'';
+    const receiptText=receipt?'最近入庫 · '+MATERIAL_STAGES[receipt.stageId].name+' · '+(receipt.kind==='sweep'?'掃蕩':'手動')+'取得 '+MATERIAL_STAGES[receipt.stageId].material+' ×'+(receipt.amount??1)+'。':'';
     host.innerHTML='<header class="mat-head"><div><small>與野外分開作戰</small><h2>素材遠征</h2></div><div><b>每關每日 '+MATERIAL_LIMIT+' 次</b><small>台北時間 00:00 更新</small></div></header>'+
       (status.carried?'<p class="mat-intro">舊版今日的共用次數暫自各關扣抵，台北零時後恢復每關 '+MATERIAL_LIMIT+' 次。</p>':'')+
       (view.readOnly?'<p class="mat-intro">此分頁為唯讀，請回到主分頁下令。</p>':'')+(status.clockBlocked?'<p class="mat-intro">裝置時間早於已使用紀錄，請校準日期。</p>':'')+

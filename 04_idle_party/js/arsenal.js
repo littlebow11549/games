@@ -1,3 +1,5 @@
+import {GEAR, grantGear} from './equipment.js?v=20261216-next1';
+import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
 import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3.3';
@@ -7,8 +9,8 @@ const weapons = [
   {id:'bell-hammer', name:'渡鐘短鎚', rarity:'R', attack:3},
   {id:'copper-lance', name:'銅脈長槍', rarity:'SR', attack:6},
   {id:'astral-bow', name:'星盤長弓', rarity:'SSR', attack:10},
-  {id:'tide-glaive', name:'潮汐星刃', rarity:'SSR', attack:12},
-  {id:'well-scepter', name:'回聲星杖', rarity:'SSR', attack:12}
+  {id:'tide-glaive', name:'潮汐星刃', rarity:'UR', attack:12},
+  {id:'well-scepter', name:'回聲星杖', rarity:'UR', attack:12}
 ];
 const weaponById = new Map(weapons.map(item => [item.id, item]));
 const PERIOD = 14 * 24 * 60 * 60 * 1000;
@@ -46,12 +48,13 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
   const rotation = ((period % 2) + 2) % 2;
   const permanent = kind === 'weapon';
   const featured = weaponById.get(permanent ? 'astral-bow' : ['tide-glaive','well-scepter'][rotation]);
-  const rates = [{rarity:'N',rate:50},{rarity:'R',rate:35},{rarity:'SR',rate:10},{rarity:'SSR',rate:5}];
+  const rates = [{rarity:'N',rate:50},{rarity:'R',rate:35},{rarity:'SR',rate:10},{rarity:featured.rarity,rate:5}];
   return {
     id:permanent ? 'weapon' : kind + ':' + period, kind, name:permanent ? '常駐武器池' : '限定武器池',
     start:permanent ? null : EPOCH + period*PERIOD, end:permanent ? null : EPOCH + (period+1)*PERIOD,
     price, featured:{...featured}, rates:rates.map(tier => ({
-      ...tier, weaponName:tier.rarity === featured.rarity ? featured.name : weapons.find(item => item.rarity === tier.rarity).name
+      ...tier, weaponName:tier.rarity === featured.rarity ? featured.name : weapons.find(item => item.rarity === tier.rarity).name,
+      gearNames:GEAR.filter(item => item.rarity === tier.rarity).map(item => item.name)
     }))
   };
 }
@@ -138,6 +141,14 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   if (!info || (count !== 1 && count !== 10)) return {ok:false,message:'請選擇有效卡池與抽數。'};
   if (bannerId !== undefined && bannerId !== info.id) return {ok:false,message:'卡池已輪替，請確認新卡池後再抽。'};
   if (state.readOnly || (state.stones ?? 0) < info.price * count) return {ok:false,message:'無法扣款，請確認星石與分頁狀態。'};
+  if (kind === 'featured') {
+    const highs = new Set(info.targets.map(hero=>hero.rarity));
+    const ordinary = new Set(info.rates.filter(t=>!highs.has(t.rarity)).map(t=>t.rarity));
+    const targets = new Set(info.targets.map(hero=>hero.id));
+    const pool = roster.filter(hero=>targets.has(hero.id) || (!hero.limitedOnly && ordinary.has(hero.rarity)));
+    const blocked = capacityBlock(state.owned,pool,count);
+    if (blocked) return {ok:false,message:blocked};
+  }
   state.stones -= info.price * count;
   const results = [];
   for (let index=0; index<count; index++) {
@@ -160,13 +171,22 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
       results.push(result);
     } else {
       const weapon = high ? info.featured : weapons.find(item => item.rarity === rarity);
-      addWeapon(state, weapon.id);
-      results.push({rewardType:'weapon',weapon});
+      const gearPool = !high && (rarity === 'N' || rarity === 'R') ? GEAR.filter(item => item.rarity === rarity) : [];
+      // Keep the pool predominantly weapons: half of each N/R tier is routed to existing gear.
+      const gearRoll = gearPool.length ? random() : 0;
+      if (gearPool.length && gearRoll >= 0.5) {
+        const pos = Math.min(gearPool.length - 1, Math.floor((gearRoll - 0.5) * 2 * gearPool.length));
+        const gear = grantGear(state, gearPool[pos].id);
+        results.push({rewardType:'gear',gear});
+      } else {
+        addWeapon(state, weapon.id);
+        results.push({rewardType:'weapon',weapon});
+      }
     }
   }
   state.bannerHistory ??= {};
-  state.bannerHistory[kind] = {bannerId:info.id, ids:results.map(item => (item.hero || item.weapon).id), names:results.map(item => (
-    item.hero ? item.hero.name + (item.duplicate ? '（重複 +20 金幣）' : '') : item.weapon.name
+  state.bannerHistory[kind] = {bannerId:info.id, ids:results.map(item => (item.hero || item.weapon || item.gear).id), names:results.map(item => (
+    item.hero ? item.hero.name + (item.duplicate ? '（'+duplicateGoldLabel(item)+'）' : '') : (item.weapon || item.gear).name
   ))};
   return {ok:true,kind,bannerId:info.id,results,message:info.name + '完成 ' + count + ' 抽。'};
 }

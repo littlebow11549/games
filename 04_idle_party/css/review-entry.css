@@ -23,3 +23,17 @@ html[data-review-hero] #entry-screen[open] .entry-stage {
 }
 html[data-review-hero] #entry-screen .entry-stage::before,
 html[data-review-hero] #entry-screen .entry-stage::after {content:none!important}
+
+/* Same geometry for both review-confirm actions; color retains their roles. */
+#review-confirm .drawer-controls {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;
+}
+#review-confirm .drawer-controls > button {
+  appearance:none;box-sizing:border-box;display:grid;place-items:center;width:100%;
+  height:48px;min-width:44px;min-height:44px;margin:0;padding:6px 8px;
+  border-width:1px;border-style:solid;border-radius:7px;
+  font:750 14px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:none;
+}
+#review-confirm .drawer-controls > button:focus-visible {
+  outline:2px solid #ffd3ef;outline-offset:-4px;box-shadow:none;
+}
