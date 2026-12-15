@@ -1,0 +1,89 @@
+// Side battles live in the same atomic save as their payout, separately from the road.
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=atlas-1';
+import {grantDungeonGear} from './equipment.js';
+
+export const expeditions = {
+  boss:{name:'銅角試煉', type:'首領挑戰', note:'擋下銅角遺衛的前排重擊。', coins:25, stage:3},
+  supply:{name:'赤銅運礦線', type:'資源副本', note:'護送兩段礦車，將補給金運回驛站。', coins:40, stage:1},
+  explore:{name:'回聲雙徑', type:'探索副本', note:'先打通井口，再選擇星泉或寶庫。', coins:20, stage:1}
+};
+const result = (ok,message) => ({ok,message});
+
+function startFight(run,stage,elite) {
+  const f=run.fight;
+  f.stage=stage;
+  f.sideSceneStage=run.type==='supply'?6+stage:run.type==='explore'?9+stage:stage;
+  f.shield=0;
+  f.mark=0;
+  encounter(f,elite);
+  run.status='battle';
+}
+
+function finishRoom(state) {
+  const run=state.sideRun;
+  const f=run.fight;
+  if(f.phase==='defeat') { run.status='defeat'; return; }
+  if(f.phase!=='sideWon') return;
+  if(run.type==='explore' && run.room===1) { run.status='choice'; return; }
+  if(run.type==='supply' && run.room===1) {
+    run.room=2;
+    startFight(run,2,false);
+    return;
+  }
+  state.sideClears??={};
+  const cleared=(state.sideClears[run.type] || 0)+1;
+  state.sideClears[run.type]=cleared;
+  const coins=expeditions[run.type].coins+(run.route==='vault'?20:0);
+  const gear=grantDungeonGear(state,(cleared-1)%5,Math.floor((cleared-1)/5)+1);
+  state.coins+=coins;
+  run.status='won';
+  run.receipt={coins,item:gear?.name || '',clear:cleared};
+}
+
+export function tickSide(state,seconds) {
+  const run=state.sideRun;
+  if(!run || run.status!=='battle' || !Number.isFinite(seconds))return;
+  let left=Math.min(seconds,2);
+  while(left>0.000001 && run.status==='battle') {
+    const step=Math.min(left,.05);
+    simulate(run.fight,step);
+    finishRoom(state);
+    left-=step;
+  }
+}
+
+export function sideCommand(state,type,payload={}) {
+  if(!(state.preview || state.dev) || state.readOnly) return result(false,'此分頁無法操作副本');
+  const run=state.sideRun;
+  if(type==='sideStart') {
+    const spec=Object.hasOwn(expeditions,payload.type) && expeditions[payload.type];
+    if(!spec || run)return result(false,'請先結束目前的副本');
+    // Snapshot the entire combat loadout, including future equipment/hero fields.
+    const fight=structuredClone(state);
+    delete fight.sideRun;
+    for(const key of ['offline','drawHistory','bannerHistory','sideClears'])delete fight[key];
+    fight.sideBattle=true;
+    fight.events=[];
+    fight.seq=0;
+    for(const h of fight.party) {refreshCombatMember(h);h.attackTimer=.4+h.slot*.2;}
+    state.sideRun={type:payload.type,room:1,status:'battle',fight};
+    startFight(state.sideRun,spec.stage,payload.type==='boss');
+    return result(true,'已進入'+spec.name);
+  }
+  if(!run)return result(false,'請先選擇副本');
+  if(type==='sideLeave') {delete state.sideRun;return result(true,'已返回原本的野外路段');}
+  if(type==='sideRoute') {
+    if(run.status!=='choice'||!['spring','vault'].includes(payload.route))return result(false,'目前無法選擇路線');
+    run.route=payload.route;run.room=2;
+    if(run.route==='spring')for(const h of run.fight.party)h.hp=Math.min(h.maxHp,h.hp+Math.ceil(h.maxHp*.5));
+    startFight(run,run.route==='spring'?2:3,run.route==='vault');
+    return result(true,run.route==='spring'?'在星泉補給，繼續前行':'推開寶庫，挑戰守衛');
+  }
+  if(type==='sideCast' || type==='sideHold') {
+    if(run.status!=='battle')return result(false,'目前沒有交戰');
+    const action=act(run.fight,type==='sideCast'?'cast':'hold',payload);
+    if(action.ok)finishRoom(state);
+    return action;
+  }
+  return result(false,'未知的副本動作');
+}

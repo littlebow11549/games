@@ -44,3 +44,7 @@
 | [Backpack Battles](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2427700/9f13e6549c1b38635a03cf3b7941843424ed96cd/ss_9f13e6549c1b38635a03cf3b7941843424ed96cd.1920x1080.jpg) | 自動戰鬥讓戰前配置有可見後果。本案以位置、普攻標記與是否留招來改變同一場遭遇。 |
 
 實際存檔、里程、戰鬥、畫面與素材驗證見[製作交接](../docs/handoffs/2026-12-14-game04-kickoff.md)。
+
+## 驛站遠征整合試玩 20261215-R1
+
+開啟 [本版試玩](index.html?preview=1)。在驛站進「每日補給」「獨立副本」「隊員裝備」；隊伍可查技能、升星和一鍵養成。使用獨立試玩存檔。[版本明細與驗證](../docs/handoffs/2026-12-15-star-journey-expeditions.md)

@@ -47,7 +47,9 @@ export function weaponBonus(state, heroId) {
   return Number(copy) > 0 && Number(copy) <= (state.weaponCounts?.[id] || 0) ? weaponById.get(id)?.attack || 0 : 0;
 }
 
-function addWeapon(state, weapon) {
+export function addWeapon(state, id) {
+  const weapon = weaponById.get(id);
+  if (!weapon) return null;
   state.weaponCounts ??= {};
   state.weaponCounts[weapon.id] = (state.weaponCounts[weapon.id] || 0) + 1;
   return weapon;
@@ -57,40 +59,51 @@ export function grantWeaponDrop(state, elite, random = Math.random) {
   if (!elite && random() >= 0.2) return null;
   const pick = random();
   const id = elite ? (pick < 0.7 ? 'bell-hammer' : 'copper-lance') : (pick < 0.8 ? 'trail-knife' : 'bell-hammer');
-  return addWeapon(state, weaponById.get(id));
+  return addWeapon(state, id);
 }
 
 // Stacks keep an integer count in the save. Only equipped copies need a slot key.
 export function getArmory(state) {
+  return getStockRows(weapons, state.weaponCounts, state.equippedWeapons).map(({freeId, equipped, ...row}) => ({
+    ...row, freeWeaponId:freeId, equipped:equipped.map(copy => ({heroId:copy.heroId, weaponId:copy.copyId}))
+  }));
+}
+
+export function getStockRows(items, counts = {}, owners = {}) {
   const rows = [];
-  for (const item of weapons) {
-    const count = state.weaponCounts?.[item.id] || 0;
+  for (const item of items) {
+    const count = counts?.[item.id] || 0;
     if (!count) continue;
-    const equipped = Object.entries(state.equippedWeapons || {}).filter(([,key]) => key.startsWith(item.id + ':'));
-    const used = new Set(equipped.map(([,key]) => key));
+    const equipped = Object.entries(owners || {}).filter(([,key]) => typeof key === 'string' && key.startsWith(item.id + ':'))
+      .map(([heroId,copyId]) => ({heroId,copyId}));
+    const used = new Set(equipped.map(copy => copy.copyId));
     let free = 1;
     while (used.has(item.id + ':' + free)) free++;
-    rows.push({...item, count, equipped:equipped.map(([heroId,weaponId]) => ({heroId,weaponId})),
-      freeCount:count-equipped.length, freeWeaponId:free <= count ? item.id + ':' + free : null});
+    rows.push({...item, count, equipped, freeCount:count-used.size, freeId:free <= count ? item.id + ':' + free : null});
   }
   return rows;
 }
 
-export function equipWeapon(state, weaponId, heroId) {
-  if (state.readOnly || state.phase === 'battle') return {ok:false,message:'請在可操作的整備或行軍畫面變更武器。'};
-  if (typeof weaponId !== 'string') return {ok:false,message:'請選擇一件持有的武器。'};
-  const [id, raw] = weaponId.split(':');
-  const copy = Number(raw), weapon = weaponById.get(id);
-  if (!weapon || !Number.isSafeInteger(copy) || copy < 1 || weaponId !== id + ':' + copy || copy > (state.weaponCounts?.[id] || 0))
-    return {ok:false,message:'未持有這件武器。'};
-  if (heroId !== '' && !state.owned.includes(heroId)) return {ok:false,message:'隊員尚未加入。'};
-  const equipped = state.equippedWeapons || {};
-  const previous = Object.keys(equipped).find(owner => equipped[owner] === weaponId);
+export function assignOwnedCopy(state, itemsById, counts, owners, copyId, heroId) {
+  if (state.readOnly || state.phase === 'battle') return {ok:false,message:'請在整備或行軍時變更裝備。'};
+  if (typeof copyId !== 'string') return {ok:false,message:'請選擇已持有的裝備。'};
+  const [id, raw] = copyId.split(':');
+  const copy = Number(raw), item = itemsById.get(id);
+  if (!item || !Number.isSafeInteger(copy) || copy < 1 || copyId !== id + ':' + copy || copy > (counts?.[id] || 0))
+    return {ok:false,message:'未持有這件裝備。'};
+  if (heroId !== '' && (!state.owned.includes(heroId) || heroId === 'queen')) return {ok:false,message:'請選擇已招募的隊員。'};
+  const previous = Object.keys(owners).find(owner => owners[owner] === copyId);
   if (previous === heroId || (!previous && !heroId)) return {ok:false,message:'裝備沒有變動。'};
-  if (previous) delete equipped[previous];
-  if (heroId) equipped[heroId] = weaponId;
-  state.equippedWeapons = equipped;
-  return {ok:true,message:weapon.name + (heroId ? ' 已裝備。' : ' 已卸下。')};
+  if (previous) delete owners[previous];
+  if (heroId) owners[heroId] = copyId;
+  return {ok:true,message:item.name + (heroId ? ' 已裝備。' : ' 已卸下。')};
+}
+
+export function equipWeapon(state, weaponId, heroId) {
+  const owners = state.equippedWeapons || {};
+  const result = assignOwnedCopy(state, weaponById, state.weaponCounts, owners, weaponId, heroId);
+  if (result.ok) state.equippedWeapons = owners;
+  return result;
 }
 
 function sampleTier(info, pity, random) {
@@ -131,7 +144,7 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
       results.push({rewardType:'hero',...grantHero(state, hero, 'featured')});
     } else {
       const weapon = high ? info.featured : weapons.find(item => item.rarity === rarity);
-      addWeapon(state, weapon);
+      addWeapon(state, weapon.id);
       results.push({rewardType:'weapon',weapon});
     }
   }

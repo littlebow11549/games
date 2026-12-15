@@ -1,4 +1,6 @@
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining} from './model.js?v=atlas-1';
+import {tickSide, sideCommand} from './side-expeditions.js';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=atlas-1';
+import {prepareDailyClaim} from './daily-rewards.js';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -58,13 +60,13 @@ async function leaseCoordinator() {
   };
 }
 
-export async function openSession({dev = false} = {}) {
-  const key = dev ? 'idle_party.save.dev.v1' : 'idle_party.save.v1';
+export async function openSession({dev = false, preview = false} = {}) {
+  const key = dev ? 'idle_party.save.dev.v1' : preview ? 'idle_party.save.preview.v1' : 'idle_party.save.v1';
   const lockKey = key + '.writer';
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
   let state, closed = false, writer = false, lockRelease, aborter, lockTask;
-  let persistTimer = 0;
+  let persistTimer = 0, storageFailure = false;
   const read = () => {
     const raw = localStorage.getItem(key);
     if (raw) {
@@ -73,21 +75,26 @@ export async function openSession({dev = false} = {}) {
         // The original version-one saves predate the simulated star-stone wallet.
         saved.stones ??= 0;
         if (dev) saved.owned = reviewOwned(saved.owned);
+        if (preview || dev) saved.preview = true;
+        else delete saved.preview;
         return normalizeTraining(saved);
       }
       throw new Error('遠征存檔版本無法讀取');
     }
-    return createState(dev);
+    const initial = createState(dev);
+    if (preview || dev) initial.preview = true;
+    return initial;
   };
   const writable = () => writer && !closed && (!lease || lease.valid());
-  function save() {
-    if (!writable()) return;
-    state.savedAt = Math.max(state.savedAt, Date.now());
-    localStorage.setItem(key, JSON.stringify(state));
+  function save(candidate = state) {
+    if (!writable()) return false;
+    candidate.savedAt = Math.max(candidate.savedAt, Date.now());
+    localStorage.setItem(key, JSON.stringify(candidate));
     persistTimer = 0;
+    return true;
   }
   function demote() {
-    if (writer) save();
+    try { if (writer && !storageFailure) save(); } catch { storageFailure=true; }
     writer = false;
     aborter?.abort();
     lockRelease?.();
@@ -140,17 +147,50 @@ export async function openSession({dev = false} = {}) {
 
   return {
     snapshot() {
-      return {...state, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, storageFailure, previewFeatures:preview || dev, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
     tick(seconds) {
       if (!writable() || document.hidden || !Number.isFinite(seconds) || seconds <= 0) return;
+      if (storageFailure) return;
       const previousWins = state.victories;
-      advance(state, seconds);
+      const previousStatus=state.sideRun?.status;
+      if (state.sideRun) tickSide(state,seconds);
+      else advance(state, seconds);
       persistTimer += Math.min(seconds, 2);
-      if (persistTimer >= 1 || state.victories !== previousWins) save();
+      if (persistTimer >= 1 || state.victories !== previousWins || state.sideRun?.status !== previousStatus) {
+        try { save(); }
+        catch {
+          state=read();
+          storageFailure=true;
+        }
+      }
     },
     command(type, payload = {}) {
       if (!writable()) return {ok:false, message:'另一個分頁正在遠征'};
+      if (type === 'claimDaily' || type === 'trainMax') {
+        if (!dev && !preview) return {ok:false, message:'此功能尚在試玩中'};
+        const action = type === 'claimDaily' ? prepareDailyClaim(state) : prepareMaxTraining(state, payload);
+        if (!action.ok) return action;
+        // Publish all balance, progression and receipt changes together after a successful write.
+        try {
+          if (!save(action.next)) return {ok:false, message:'另一個分頁正在遠征'};
+        } catch {
+          return {ok:false, message:'存檔失敗，請稍後再試。'};
+        }
+        storageFailure=false;
+        state = action.next;
+        return {ok:true, message:action.message};
+      }
+      if (preview || dev || type.startsWith('side')) {
+        const next=structuredClone(state);
+        const action=type.startsWith('side')?sideCommand(next,type,payload):act(next,type,payload);
+        if (!action.ok) return action;
+        try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }
+        catch { return {ok:false,message:'存檔失敗，請再試一次'}; }
+        storageFailure=false;
+        state=next;
+        return action;
+      }
       const result = act(state, type, payload);
       if (result.ok) save();
       return result;

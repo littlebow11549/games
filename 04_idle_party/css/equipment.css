@@ -1,0 +1,29 @@
+.kit-armory {--kit-ink:#30264a;--kit-gold:#a47b45;--kit-line:#dfcdb7;color:var(--kit-ink);padding:2px}
+.kit-header {display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:12px;padding:9px;background:#f6eddd;border:1px solid var(--kit-line);border-radius:13px}
+.kit-header img {width:66px;height:75px;object-fit:cover;object-position:50% 18%;border-radius:7px}
+.kit-header label {display:grid;font-size:.78rem;gap:2px;font-weight:700}
+.kit-header select {width:100%;min-height:44px;border:0;background:#fffaf1;color:var(--kit-ink);font:inherit;font-size:.94rem;font-weight:750}
+.kit-header p,.kit-claim p,.kit-armory h3 {margin:0}
+.kit-header p,.kit-claim p {font-size:.78rem}
+.kit-slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kit-slot {display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;padding:6px 3px;background:#fff7e6;border:1px solid var(--kit-line);border-radius:11px}
+.kit-slot small,.kit-inventory-item small {color:#674e39;font-weight:700;font-size:.73rem}
+.kit-slot strong {font-size:.8rem;line-height:1.25;overflow-wrap:anywhere}
+.kit-picture {width:48px;aspect-ratio:1;overflow:hidden;background:#fff7e7;border-radius:8px}
+.kit-picture .kit-icon,.kit-picture>.ars-weapon,.kit-picture>.ars-weapon-image {display:block;width:100%;height:100%;position:relative}
+.kit-icon {background-image:url('../assets/runtime/pic/atlas/travel-equipment.webp');background-size:500% 200%;background-repeat:no-repeat}
+.kit-picture>.ars-weapon {background:radial-gradient(circle,#f2d9c6,#dccceb)}
+.kit-empty {border-style:dashed;background:transparent}
+.kit-empty .kit-picture {filter:grayscale(1);opacity:.44}
+.kit-armory button {min-height:44px;background:#30294a;color:#ffedf2;border:1px solid #43375c;border-radius:9px;font:inherit;font-size:.8rem;font-weight:750;padding:4px 12px;cursor:pointer;overflow-wrap:anywhere}
+.kit-slot button {min-width:58px;background:transparent;color:#574362;border-color:#cebaaa}
+.kit-armory button:disabled {color:#635f69;background:#e1dce1;border-color:#d4ccd7;cursor:default}
+.kit-claim {display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#f3e5cf;padding:9px;border-radius:9px}
+.kit-armory h3 {margin-top:8px;color:var(--kit-ink);font-size:1.05rem}
+.kit-inventory {margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.kit-inventory-item {display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:7px;padding:7px;background:#fff9ee;border:1px solid var(--kit-line);border-radius:10px}
+.kit-inventory-item>.kit-picture {width:46px}
+.kit-inventory-item strong,.kit-inventory-item span:not([data-armory-row]) {display:block}
+.kit-inventory-item strong {font-size:.9rem}
+.kit-inventory-item span:not([data-armory-row]) {font-size:.76rem}
+.kit-item-actions {display:grid;gap:3px;max-width:96px;text-align:center}

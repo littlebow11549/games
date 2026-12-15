@@ -306,6 +306,9 @@ function sceneEvents(){
 }
 export function createScene(canvas){
   const c=canvas.getContext('2d',{alpha:false});
+  const query=new URLSearchParams(window.location.search);
+  const companion=(query.get('preview')==='1'||query.get('dev')==='all') ? new Image() : null;
+  if(companion) companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
   const backdrop=document.createElement('canvas');
   const landscape=document.createElement('canvas');
   const terrain=landscape.getContext('2d',{alpha:false});
@@ -335,7 +338,7 @@ export function createScene(canvas){
     if(destroyed||!c)return;
     const w=canvas.clientWidth||canvas.width||360, h=canvas.clientHeight||canvas.height||300;
     const dpr=Math.min(window.devicePixelRatio||1,2);
-    const dungeon=getDungeon(state.stage);
+    const dungeon=getDungeon(state.sideSceneStage || state.stage);
     const districtChanged=view.district!==dungeon.id;
     const resized=w!==view.w||h!==view.h||view.dpr!==dpr;
     if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:1/30)-.001)return;
@@ -449,6 +452,18 @@ export function createScene(canvas){
       }});
     }
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
+    // A trailing companion occupies the gap below the rear row during marches.
+    // Very short playfields leave this area to the distance and pause controls.
+    if(walking && h>=200 && companion?.naturalWidth && pos[2] && pos[3]){
+      const size=Math.min(35,Math.max(24,h*.095));
+      const x=Math.max(w*.37,Math.min(w*.63,(pos[2][0]+pos[3][0])*.5));
+      const behindShadow=p=>p[1]+Math.min(p[2]*.061,h*.004)*3.4;
+      const top=Math.max(behindShadow(pos[2]),behindShadow(pos[3]))+6;
+      if(top+size+3<=h){
+        const pose=lowMotion ? 0 : Math.floor(travel*1.6)%2;
+        c.drawImage(companion,pose*256,0,256,256,x-size/2,top,size,size);
+      }
+    }
     for(const e of events.effects){
       let p=pos[e.slot];if(!p)continue;
       let t=(now-e.t)/.52, ease=Math.sin(t*Math.PI);

@@ -1,0 +1,76 @@
+{
+  "source": "assets/source/pic/idle_party_expedition-services.png",
+  "source_sha256": "cf29fb5fdc5263fa020cbf715311b5efdc5c55fcfa586718149f2ae2e1161409",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "creation": "本版原創四格插畫，截取原生象限並無損編碼；排字來自遊戲介面。",
+  "status": "試玩候選，待玩家驗收",
+  "items": [
+    {
+      "id": "daily",
+      "usage": "每日補給",
+      "path": "assets/runtime/pic/services/daily.webp",
+      "crop": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "size": [
+        627,
+        627
+      ],
+      "sha256": "02e130966df10be1df5da76c905d22ed2ad0eb5c37d2252c3ff92d4d04d6137c"
+    },
+    {
+      "id": "boss",
+      "usage": "銅角試煉",
+      "path": "assets/runtime/pic/services/boss.webp",
+      "crop": [
+        627,
+        0,
+        627,
+        627
+      ],
+      "size": [
+        627,
+        627
+      ],
+      "sha256": "ef8f913a7a1fafa206a7f3f8c80a9b5ba8d84698b353f4f431bcf7470d5d4929"
+    },
+    {
+      "id": "supply",
+      "usage": "赤銅運礦線",
+      "path": "assets/runtime/pic/services/supply.webp",
+      "crop": [
+        0,
+        627,
+        627,
+        627
+      ],
+      "size": [
+        627,
+        627
+      ],
+      "sha256": "b24f54ad2879f04082f343e76556c9e8ca8ab6b062844c5c4de3bd21c0d3304a"
+    },
+    {
+      "id": "explore",
+      "usage": "回聲雙徑",
+      "path": "assets/runtime/pic/services/explore.webp",
+      "crop": [
+        627,
+        627,
+        627,
+        627
+      ],
+      "size": [
+        627,
+        627
+      ],
+      "sha256": "c9f2f8aef916aee7aec710334002a940daac91585f82250ef66209c98587571a"
+    }
+  ]
+}

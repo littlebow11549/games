@@ -1,7 +1,10 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {recommendFormation} from './formation.js?v=atlas-1';
+import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js';
+import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js';
 import {DUNGEONS, getDungeon} from './dungeons.js';
 import {STONES_PER_DRAW, topUp} from './shop.js';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js';
 import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js';
 
 const profiles = [
@@ -28,6 +31,7 @@ const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
 
 // Existing v1 saves store the old linear threshold inside active party members.
 export function normalizeTraining(state) {
+  migrateRecruitCopies(state, ROSTER);
   for (const hero of state.party) hero.xpNext = xpNeeded(hero.level);
   if (state.xpRemainder > 0) {
     for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
@@ -81,7 +85,7 @@ function giveExperience(state, hero, amount) {
 }
 
 function normalAttack(state, hero) {
-  return hero.attack + hero.level + weaponBonus(state, hero.id);
+  return hero.attack + hero.level + weaponBonus(state, hero.id) + starPassives(state, hero.id).attack + gearBonus(state, hero.id, 'attack');
 }
 
 export function getTrainingQuote(state, id) {
@@ -101,10 +105,42 @@ export function getTrainingQuote(state, id) {
     nextMaxHp:hero.maxHp+7, canTrain:!message, message};
 }
 
+export function getMaxTrainingQuote(state, id) {
+  const quote = getTrainingQuote(state, id);
+  if (!quote.ok) return quote;
+  let targetLevel = quote.level;
+  let cost = 0;
+  let nextCost = quote.cost;
+  while (quote.canTrain && Number.isSafeInteger(state.coins) && nextCost > 0 && nextCost <= state.coins - cost) {
+    cost += nextCost;
+    targetLevel++;
+    nextCost = xpNeeded(targetLevel);
+  }
+  const levels = targetLevel - quote.level;
+  return {...quote, cost, levels, targetLevel, balance:state.coins,
+    targetAttack:quote.attack + levels, targetMaxHp:quote.maxHp + levels * 7};
+}
+
+// The session persists this candidate before exposing any level or balance changes.
+export function prepareMaxTraining(state, payload) {
+  const quote = getMaxTrainingQuote(state, payload.id);
+  if (!quote.ok || !quote.canTrain || !quote.levels) return fail(quote.message || '沒有足夠的訓練金幣');
+  if (payload.level !== quote.level || payload.xp !== quote.xp || payload.balance !== quote.balance ||
+      payload.targetLevel !== quote.targetLevel || payload.cost !== quote.cost) {
+    return fail('角色或金幣已變動，請重新預覽升級。');
+  }
+  const next = {...state, party:state.party.map(h => h.id === quote.id ? {...h} : h),
+    training:{...state.training}, coins:state.coins - quote.cost};
+  const trainee = next.party.find(h => h.id === quote.id) || makeMember(next, quote.id, -1);
+  giveExperience(next, trainee, quote.cost);
+  return {ok:true, next, message:trainee.name + ' 升至 Lv.' + trainee.level + '，花費 ' + quote.cost + ' 金幣。'};
+}
+
 export function offlineRates(state) {
   const cleared = Math.floor(state.bestDistance / SEGMENT);
   const xpPerHour = cleared <= 45 ? 20 * cleared : 900 + Math.floor(900 * (cleared - 45) / cleared);
-  return {xpPerHour, coinsPerHour:cleared ? 40 + xpPerHour : 0};
+  const goldBonus = state.party.reduce((sum, hero) => sum + starPassives(state, hero.id).idleGold, 0);
+  return {xpPerHour, coinsPerHour:cleared ? (40 + xpPerHour) * (1 + goldBonus) : 0};
 }
 
 export function settleOffline(state, now) {
@@ -121,7 +157,7 @@ export function settleOffline(state, now) {
   state.coins += coins;
   const heroes = state.party.map(h => {
     const from = h.level;
-    const xpGained = creditTrailExperience(state, h, exp);
+    const xpGained = creditTrailExperience(state, h, exp * (1 + starPassives(state, h.id).idleXp));
     return {id:h.id, name:h.name, from, to:h.level, xp:h.xp, xpNext:h.xpNext, xpGained};
   });
   const xpPerHero = Math.min(...heroes.map(h => h.xpGained));
@@ -130,10 +166,10 @@ export function settleOffline(state, now) {
   }
 }
 
-function encounter(state, forceElite = false) {
+export function encounter(state, forceElite = false) {
   const elite = forceElite || state.stage % 3 === 0;
   const maxHp = Math.round((elite ? 210 : 95) * (1 + (state.stage - 1) * 0.38));
-  const dungeon = getDungeon(state.stage);
+  const dungeon = getDungeon(state.sideSceneStage || state.stage);
   state.phase = 'battle';
   state.enemy = {name:elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
@@ -143,6 +179,11 @@ function encounter(state, forceElite = false) {
 }
 
 function win(state) {
+  if (state.sideBattle) {
+    state.phase='sideWon';
+    emit(state,'sideVictory','守衛已倒下');
+    return;
+  }
   const distance = state.stage * SEGMENT;
   if (distance > state.bestDistance) {
     state.bestDistance = distance;
@@ -158,6 +199,8 @@ function win(state) {
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
   const drop = grantWeaponDrop(state, state.enemy.elite);
+  const dungeon = getDungeon(state.stage);
+  const gear = dungeon.stageInDungeon === 3 && state.enemy.elite && grantDungeonGear(state, dungeon.index, dungeon.cycle);
   state.enemy = null;
   state.shield = 0;
   state.mark = 0;
@@ -168,13 +211,72 @@ function win(state) {
   const promoted = levelUps.map(hero => hero.name + ' Lv.' + hero.to).join('、');
   emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗' + (promoted ? '。升級：' + promoted : ''));
   state.lastEvent.levelUps = levelUps;
+  if (gear) {
+    state.lastEvent.gearDrop = {id:gear.id,name:gear.name};
+    state.lastEvent.text += '。取得行裝：' + gear.name;
+  }
   if (drop) {
     state.lastEvent.weaponDrop = {id:drop.id, name:drop.name, rarity:drop.rarity};
     state.lastEvent.text += '。取得武器：' + drop.name;
   }
 }
 
-function cast(state, hero) {
+function heal(ally, fraction, casterId) {
+  let amount = Math.round(ally.maxHp * fraction);
+  if (casterId === 'medic') amount += 2;
+  if (casterId === 'kuroha' && ally.hp < ally.maxHp * 0.5) amount = Math.round(amount * 1.15);
+  ally.hp = Math.min(ally.maxHp, ally.hp + amount);
+}
+
+function weakestAlly(state) {
+  return state.party.filter(h => h.hp > 0).reduce((weakest, h) =>
+    !weakest || h.hp / h.maxHp < weakest.hp / weakest.maxHp ? h : weakest, null);
+}
+
+export function refreshCombatMember(hero) {
+  hero.hp = hero.maxHp;
+  hero.cd = 0;
+  delete hero.skillTimers;
+  delete hero.ward;
+  delete hero.rescue;
+}
+
+function castExtra(state, hero, skill) {
+  if (!skill || !state.preview || hero.rarity === 'RAINBOW' || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
+  const enemy = state.enemy;
+  const power = normalAttack(state, hero);
+  let ally;
+  switch (skill.effect) {
+    case 'hit': enemy.hp -= power * 2; break;
+    case 'burst': enemy.hp -= power * 4; break;
+    case 'pierce': enemy.hp -= power * (enemy.mechanic === 'armor' ? 5 : 3); break;
+    case 'interrupt':
+    case 'break':
+      if (enemy.windup > 0) { enemy.windup = 0; enemy.heavyTimer = 8; }
+      enemy.hp -= power * (skill.effect === 'break' ? 3 : 1);
+      break;
+    case 'mark': state.mark = Math.max(state.mark, 5); break;
+    case 'patch': ally = weakestAlly(state); heal(ally, 0.15, hero.id); break;
+    case 'ward': ally = weakestAlly(state); ally.ward = 4; break;
+    case 'rescue': ally = weakestAlly(state); ally.rescue = 5; break;
+    case 'rally':
+      for (const h of state.party) if (h.hp > 0) h.attackTimer = 0;
+      break;
+    case 'partyHeal':
+      for (const h of state.party) if (h.hp > 0) heal(h, 0.22, hero.id);
+      break;
+    default: return false;
+  }
+  hero.skillTimers ??= {};
+  hero.skillTimers[skill.id] = Math.max(1, skill.cooldown + starPassives(state, hero.id).cooldown);
+  emit(state, 'cast', hero.name + '・' + skill.name, hero.slot, ally?.slot);
+  state.lastEvent.skillId = skill.id;
+  return true;
+}
+
+function cast(state, hero, id = 'primary') {
+  if (id !== 'primary') return castExtra(state, hero, getExtraSkill(hero, id));
+  if (hero.rarity === 'RAINBOW') return false;
   if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
   const enemy = state.enemy;
   let targetSlot;
@@ -188,10 +290,10 @@ function cast(state, hero) {
     }
     case 'medic':
     case 'kuroha': {
-      const ally = state.party.filter(h => h.hp > 0).sort((a,b) => a.hp/a.maxHp - b.hp/b.maxHp)[0];
+      const ally = weakestAlly(state);
       let fraction = 0.2;
       if (hero.id === 'kuroha') fraction = ally.hp / ally.maxHp <= 0.35 ? 0.45 : 0.35;
-      ally.hp = Math.min(ally.maxHp, ally.hp + Math.round(ally.maxHp * fraction));
+      heal(ally, fraction, state.preview ? hero.id : null);
       targetSlot = ally.slot;
       break;
     }
@@ -201,14 +303,23 @@ function cast(state, hero) {
       break;
     default: enemy.hp -= hero.attack * 2 + hero.level * 3;
   }
-  hero.cd = hero.cdMax;
+  hero.cd = Math.max(1, hero.cdMax + starPassives(state, hero.id).cooldown);
   emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot, targetSlot);
+  if (state.preview) state.lastEvent.skillId = 'primary';
   return true;
 }
 
 function hit(state, hero, amount) {
   const shield = hero.row === 'front' && state.shield > 0;
-  hero.hp = Math.max(0, hero.hp - Math.round(amount * (shield ? 0.65 : 1)));
+  const ward = state.preview && hero.ward > 0;
+  const guard = gearBonus(state, hero.id, 'guard') + (state.preview && hero.id === 'pot' ? 2 : 0);
+  const damage = Math.max(1, Math.round(amount * (ward ? 0.5 : shield ? 0.65 : 1) * starPassives(state, hero.id).incoming) - guard);
+  hero.hp = Math.max(0, hero.hp - damage);
+  if (ward) hero.ward = 0;
+  if (state.preview && hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
+    heal(hero, 0.25, 'medic');
+    hero.rescue = 0;
+  }
 }
 
 function telegraph(enemy) {
@@ -240,9 +351,45 @@ function releaseBossSkill(state, living) {
   telegraph(enemy);
 }
 
-function simulate(state, dt) {
+function autoCast(state, hero) {
+  if (hero.hold || (state.preview && !isSkillAutoUnlocked(state))) return;
+  const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : 0;
+  if (hero.cd <= 0 && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
+    if (cast(state, hero)) return;
+  }
+  if (!state.preview) return;
+  const wounded = state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.85);
+  for (const id of ['secondary', 'ultimate']) {
+    const skill = getExtraSkill(hero, id);
+    if (!skill || skillCooldown(hero, id) > 0) continue;
+    if (['patch', 'rescue', 'partyHeal'].includes(skill.effect) && !wounded) continue;
+    if (['interrupt', 'break'].includes(skill.effect) && state.enemy.elite && !state.enemy.windup) continue;
+    if (skill.effect === 'ward' && state.enemy.elite && !state.enemy.windup) continue;
+    if (skill.effect === 'mark' && state.mark > 0) continue;
+    if (castExtra(state, hero, skill)) return;
+  }
+}
+
+function innateAttackBonus(state, hero) {
+  const enemy = state.enemy;
+  if (hero.id === 'bear' && hero.hp < hero.maxHp / 2) return 3;
+  if (hero.id === 'flag' && state.mark > 0) return 2;
+  if (hero.id === 'nilo' && enemy.windup > 0) return 3;
+  if (hero.id === 'neon' && enemy.hp < enemy.maxHp / 2) return 4;
+  return 0;
+}
+
+export function simulate(state, dt) {
   if (state.phase === 'defeat') return;
-  for (const hero of state.party) hero.cd = Math.max(0, hero.cd - dt);
+  for (const hero of state.party) {
+    hero.cd = Math.max(0, hero.cd - dt);
+    if (!state.preview) continue;
+    if (hero.ward > 0) hero.ward = Math.max(0, hero.ward - dt);
+    if (hero.rescue > 0) hero.rescue = Math.max(0, hero.rescue - dt);
+    if (hero.skillTimers) {
+      for (const id of Object.keys(hero.skillTimers)) hero.skillTimers[id] = Math.max(0, hero.skillTimers[id] - dt);
+    }
+  }
   if (state.phase === 'march') {
     state.distance = Math.min(state.stage * SEGMENT, state.distance + dt * 20);
     if (state.distance >= state.stage * SEGMENT) encounter(state);
@@ -260,14 +407,17 @@ function simulate(state, dt) {
     telegraph(enemy);
   }
   for (const hero of state.party.filter(h => h.hp > 0)) {
-    const healThreshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : 0;
-    const canHeal = !healThreshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * healThreshold);
-    if (!hero.hold && canHeal && hero.cd <= 0) cast(state, hero);
+    autoCast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
-      const armor = enemy.mechanic === 'armor' ? 0.5 : 1;
-      enemy.hp -= Math.round(normalAttack(state, hero) * (state.mark > 0 ? 1.25 : 1) * armor);
-      hero.attackTimer = hero.id.startsWith('runner') ? 0.85 : 1.55;
+      const pierces = state.preview && hero.id === 'yaocen';
+      const armor = enemy.mechanic === 'armor' && !pierces ? 0.5 : 1;
+      const attack = normalAttack(state, hero) + (state.preview ? innateAttackBonus(state, hero) : 0);
+      enemy.hp -= Math.round(attack * (state.mark > 0 ? 1.25 : 1) * armor);
+      let interval = hero.id.startsWith('runner') ? 0.85 : 1.55;
+      if (state.preview && hero.id === 'runner') interval = 0.78;
+      if (state.preview && hero.id === 'runner-sr') interval = 0.72;
+      hero.attackTimer = interval * starPassives(state, hero.id).attackInterval;
       emit(state, 'attack', hero.name + ' 普攻', hero.slot);
     }
     if (enemy.hp <= 0) { win(state); return; }
@@ -306,7 +456,7 @@ function simulate(state, dt) {
 function trainOnTrail(state, seconds) {
   if (state.bestDistance < SEGMENT) return;
   const gain = offlineRates(state).xpPerHour * seconds / 3600;
-  for (const hero of state.party) creditTrailExperience(state,hero,gain);
+  for (const hero of state.party) creditTrailExperience(state,hero,gain * (1 + starPassives(state, hero.id).idleXp));
 }
 
 function creditTrailExperience(state,hero,gain) {
@@ -353,12 +503,14 @@ function grantRecruit(state, recruit, currency) {
   const duplicate = state.owned.includes(recruit.id);
   if (duplicate) state.coins += 20;
   else state.owned.push(recruit.id);
+  const breakthrough = recordRecruit(state, recruit, ROSTER);
   state.drawHistory ??= [];
   state.drawHistory.unshift({id:recruit.id, duplicate, currency});
   if (state.drawHistory.length > 50) state.drawHistory.length = 50;
-  const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊');
+  const message = recruit.name + (duplicate ? '・重複轉為 20 金幣' : ' 已加入名冊') +
+    (breakthrough ? ' · ' + drawStarLabel(breakthrough) : '');
   emit(state, 'draw', message);
-  return {hero:recruit, duplicate, message};
+  return {hero:recruit, duplicate, message, ...(breakthrough ? {breakthrough} : {})};
 }
 
 export function act(state, type, payload = {}, random = Math.random) {
@@ -366,12 +518,16 @@ export function act(state, type, payload = {}, random = Math.random) {
   switch (type) {
     case 'hold':
       if (!hero) return fail('未選擇隊員');
+      if (state.preview && !isSkillAutoUnlocked(state)) return fail('首通 200 m 後可切換自動與留招');
       hero.hold = !hero.hold;
       return success(hero.hold ? '關鍵招式已預留' : '恢復自動施放');
-    case 'cast':
-      if (!hero || state.phase !== 'battle' || !cast(state, hero)) return fail('目前無法施放');
+    case 'cast': {
+      const id = payload.skillId ?? 'primary';
+      if (!hero || state.phase !== 'battle' || !cast(state, hero, id)) return fail('目前無法施放');
+      const name = id === 'primary' ? hero.skill : getExtraSkill(hero, id).name;
       if (state.enemy.hp <= 0) win(state);
-      return success('已施放' + hero.skill);
+      return success('已施放' + name);
+    }
     case 'train': {
       const quote = getTrainingQuote(state, payload.id);
       if (!quote.ok || !quote.canTrain) return fail(quote.message);
@@ -399,7 +555,7 @@ export function act(state, type, payload = {}, random = Math.random) {
     case 'swap': {
       const candidate = byId[payload.id];
       if (state.phase === 'battle') return fail('交戰中，請在行軍或敗退時換人');
-      if (!hero || !candidate || !state.owned.includes(candidate.id) || candidate.row !== hero.row)
+      if (!hero || !candidate || candidate.rarity === 'RAINBOW' || !state.owned.includes(candidate.id) || candidate.row !== hero.row)
         return fail('請選擇已持有且同排的隊員');
       if (state.party.some(h => h.id === candidate.id)) return fail('這名隊員已上陣');
       state.party[hero.slot] = makeMember(state, candidate.id, hero.slot);
@@ -412,11 +568,15 @@ export function act(state, type, payload = {}, random = Math.random) {
       state.phase = 'march';
       state.enemy = null;
       state.shield = state.mark = 0;
-      for (const h of state.party) { h.hp = h.maxHp; h.cd = 0; }
+      state.party.forEach(refreshCombatMember);
       emit(state, 'march', '重整後再度出發');
       return success('重新出發');
     case 'bannerDraw':
       return drawBanner(state, payload, random, ROSTER, grantRecruit);
+    case 'equipGear':
+      return equipGear(state, payload.gearId, payload.heroId);
+    case 'claimGearKit':
+      return claimGearKit(state);
     case 'equipWeapon':
       return equipWeapon(state, payload.weaponId, payload.heroId);
     case 'topUp':
@@ -446,8 +606,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       const reviewLevel = [1, 8, 17, 18, 21][payload.index] + (cycle - 1) * 23;
       for (const h of state.party) {
         while (h.level < reviewLevel) giveExperience(state, h, h.xpNext - h.xp);
-        h.hp = h.maxHp;
-        h.cd = 0;
+        refreshCombatMember(h);
         h.attackTimer = 0.4 + h.slot * 0.2;
       }
       state.shield = state.mark = 0;
@@ -457,7 +616,7 @@ export function act(state, type, payload = {}, random = Math.random) {
     case 'skipElite':
       if (!state.dev) return fail('評測模式專用');
       delete state.practiceStage;
-      state.party.forEach(h => { h.hp = h.maxHp; h.cd = 0; });
+      state.party.forEach(refreshCombatMember);
       state.stage = Math.max(3, Math.ceil(state.stage / 3) * 3);
       state.distance = SEGMENT * state.stage;
       encounter(state, true);

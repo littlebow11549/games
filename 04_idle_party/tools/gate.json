@@ -27,6 +27,10 @@
         {
           "id": "training-test",
           "cmd": "node 04_idle_party/tools/training-test.mjs"
+        },
+        {
+          "id": "daily-rewards-test",
+          "cmd": "node 04_idle_party/tools/daily-rewards-test.mjs"
         }
       ]
     },
@@ -47,6 +51,10 @@
         {
           "id": "dungeons-test",
           "cmd": "node 04_idle_party/tools/dungeons-test.mjs"
+        },
+        {
+          "id": "side-expeditions-test",
+          "cmd": "node 04_idle_party/tools/side-expeditions-test.mjs"
         }
       ]
     },
@@ -61,6 +69,10 @@
         {
           "id": "arsenal-test",
           "cmd": "node 04_idle_party/tools/arsenal-test.mjs"
+        },
+        {
+          "id": "breakthrough-test",
+          "cmd": "node 04_idle_party/tools/breakthrough-test.mjs"
         }
       ]
     },
@@ -75,13 +87,22 @@
         {
           "id": "formation-test",
           "cmd": "node 04_idle_party/tools/formation-test.mjs"
+        },
+        {
+          "id": "hero-skills-test",
+          "cmd": "node 04_idle_party/tools/hero-skills-test.mjs"
         }
       ]
     },
     "08": {
       "name": "特效與演出",
       "owner": "game-vfx",
-      "checks": []
+      "checks": [
+        {
+          "id": "summon-journal-test",
+          "cmd": "python3 04_idle_party/tools/summon-journal-test.py"
+        }
+      ]
     },
     "09": {
       "name": "過場與劇情",
@@ -120,7 +141,16 @@
     "13": {
       "name": "整體品質複核",
       "owner": "game-qa",
-      "checks": []
+      "checks": [
+        {
+          "id": "equipment-test",
+          "cmd": "node 04_idle_party/tools/equipment-test.mjs"
+        },
+        {
+          "id": "equipment-gui-test",
+          "cmd": "python3 04_idle_party/tools/equipment-gui-test.py"
+        }
+      ]
     },
     "14": {
       "name": "發行與交接",

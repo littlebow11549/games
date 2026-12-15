@@ -1,0 +1,30 @@
+.battle-skills-frame { position:relative; min-width:0 }
+#battle-skills {
+  position:absolute; inset:0; z-index:2; overflow-y:auto; overscroll-behavior:contain;
+  display:flex; flex-direction:column; gap:4px; padding:3px 6px;
+  color:#25213b; background:#f1edf7; border:1px solid #817899; border-radius:5px;
+}
+#battle-skills[hidden] { display:none }
+#battle-skills header, .hero-skill-book dt { display:flex; align-items:center; gap:7px }
+#battle-skills header { justify-content:space-between; min-height:44px }
+#battle-skills header img { width:34px; height:36px; object-fit:cover; object-position:50% 28%; border-radius:4px }
+#battle-skills header>div { flex:1; min-width:0 }
+#battle-skills header strong { margin-right:8px; font-size:14px }
+#battle-skills header span, #battle-skills button small { font-size:10px }
+#battle-skills button { min-width:44px; min-height:44px; padding:3px 5px; border-radius:5px }
+#battle-skills .back-to-squad { background:#fff; border:1px solid #7e7396; color:#4a3f62; font-size:12px }
+.battle-skill-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+#battle-skills .battle-skill-choices button {
+  display:grid; align-content:center; gap:1px; line-height:1.15; border:1px solid #534071;
+  background:#50386f; color:white; font-size:13px;
+}
+#battle-skills .battle-skill-choices [data-cast-skill=ultimate]:enabled { background:#7b4135; border-color:#673525 }
+#battle-skills .battle-skill-choices button:disabled { color:#4d455c; background:#e3dfeb; border-color:#aaa1b8; opacity:1 }
+#battle-skills .battle-skill-choices span { font-size:10px; font-variant-numeric:tabular-nums }
+#battle-skills .battle-passive { margin:0; color:#534962; font-size:11px; line-height:1.3 }
+.hero-skill-book { margin:5px 0 }
+.hero-skill-book>div { padding:7px 0; border-bottom:1px solid #c5bdd3 }
+.hero-skill-book dt { line-height:1.3 }
+.hero-skill-book dt small { color:#66426b; white-space:nowrap }
+.hero-skill-book dt span { margin-left:auto; font-size:11px; white-space:nowrap }
+.hero-skill-book dd { margin:3px 0 0; font-size:12px; line-height:1.5 }

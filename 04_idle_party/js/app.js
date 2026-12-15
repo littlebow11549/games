@@ -1,3 +1,6 @@
+import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js';
+import {showExpeditions} from './side-expedition-ui.js';
+import {mountBattleSkills} from './battle-skills-ui.js';
 import {mountMusic} from './music.js?v=music-b2';
 import {mountTraining, renderRoster} from './party-ui.js';
 import {getBannerInfo} from './arsenal.js';
@@ -18,8 +21,10 @@ const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {cardPortrait as art} from './card-art.js';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
+const preview=search.get('preview')==='1';
+let battleSkills,armoryHero='';
 const music = mountMusic();
-const entry = createEntry({dev, music, start: () => el('start').click()});
+const entry = createEntry({dev, preview, music, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
@@ -58,7 +63,7 @@ function paint(view) {
   music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
   const dungeon = getDungeon(view.stage);
   el('trail-title').textContent = dungeon.name;
-  el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 副本 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
+  el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ ' + ((preview||dev)?'野外 ':'副本 ') + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
   if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
   if (lastDistance !== view.bestDistance) {
     storyProgress = getStoryProgress(view.bestDistance);
@@ -76,6 +81,7 @@ function paint(view) {
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
   el('phase').textContent = view.readOnly ? '另一分頁行軍中' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  if (!battleSkills) {
   if (!eliteTipSeen && dungeon.index === 0 && playing && view.enemy?.elite && view.enemy.windup > 0) {
     const tip = '精英抬臂了。點放預留的「撐住」，可保護兩名前排。';
     el('party-hint').textContent = tip;
@@ -88,6 +94,7 @@ function paint(view) {
       ? '下一座精英路碑前，先將陶阿圓切到「留招」。'
       : '切到「留招」可保留技能，遇敵時點招式施放。';
     if (el('party-hint').textContent !== hint) el('party-hint').textContent = hint;
+  }
   }
   el('range').textContent = '第 ' + view.stage + ' 路段';
   el('distance').textContent = money(view.distance);
@@ -110,6 +117,7 @@ function paint(view) {
     row.querySelector('.position').textContent = (i<2 ? '前排' : '後排') + ' · ' + h.rarity + ' · Lv.' + h.level;
     const hp = row.querySelector('progress'); hp.max=h.maxHp; hp.value=h.hp;
     row.querySelector('.vital').textContent = Math.ceil(h.hp) + ' / ' + h.maxHp + ' HP';
+    if(battleSkills)return;
     const hold = row.querySelector('.hold'), skill = row.querySelector('.skill');
     hold.textContent = h.hold ? '已留招' : '自動';
     hold.setAttribute('aria-pressed',String(h.hold));
@@ -118,6 +126,7 @@ function paint(view) {
     skill.textContent = h.cd > 0 ? h.skill + ' ' + Math.ceil(h.cd) + 's' : h.skill;
     skill.disabled = view.readOnly || !playing || view.phase!=='battle' || h.hp<=0 || h.cd>0;
   });
+  battleSkills?.update(view,playing && !view.sideRun);
   if(lastEventSeq!==null && started && !view.readOnly){
     for (const e of view.events || []) {
       if(e.seq<=lastEventSeq || e.type!=='victory')continue;
@@ -134,23 +143,26 @@ function paint(view) {
   }
   lastEventSeq=view.seq;
   el('dispatch').textContent = view.lastEvent?.text || '驛站整備中。';
-  el('pause').disabled = !started || !playing || view.readOnly || view.phase==='defeat';
+  el('pause').disabled = !started || !playing || view.readOnly || Boolean(view.sideRun) || view.phase==='defeat';
   el('pause').setAttribute('aria-pressed',String(started&&!playing));
   if (view.phase==='defeat') setCover('小隊退回路碑','已通過 '+money(view.bestDistance)+' m。可以調整編隊，再挑戰這段山路。','重整出發　→',true);
   else if (started&&!playing) setCover('遠征暫停','小隊在目前位置待命。','繼續行軍　→',true);
   else if (started) el('cover').hidden = true;
+  if (view.sideRun) setCover('副本進行中','野外小隊在這裡等候。可回到副本，或在副本內選擇撤離。','回到副本　→',true);
+  if (view.storageFailure) setCover('儲存空間暫時無法使用','請確認瀏覽器可儲存資料，再重新整理。','重新整理',true);
   el('start').disabled = view.readOnly;
   if (dialogMode && el('panel').open) {
+    if(dialogMode==='expeditions'){showExpeditions(el('panel-body'),view);return;}
     if(dialogMode==='training'){
       if(!trainer)trainer=mountTraining(el('panel-body'),view,trainee,session);
       else trainer.update(view);
       return;
     }
-    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons]):'';
+    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero]):'';
     const pool = getBannerInfo(dialogMode);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,inventory,pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',pool?.id,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -232,10 +244,11 @@ function drawStory(container) {
 
 function drawDialog(v) {
   const b = el('panel-body');
+  if(dialogMode==='daily'){b.innerHTML=renderDailyRewards(v);return;}
   if (dialogMode === 'station') return;
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountArchive(b,archiveSource); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
-  if (dialogMode === 'armory') { b.innerHTML = renderArmory(v); return; }
+  if (dialogMode === 'armory') { b.innerHTML = renderArmory(v,armoryHero); return; }
   if (['weapon','limited','featured'].includes(dialogMode)) { b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode);return; }
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
@@ -256,10 +269,10 @@ function drawDialog(v) {
       (current.index === i ? '目前所在 · 第 ' + current.cycle + ' 輪' : v.bestDistance >= (i+1)*300 ? '已通過' : v.bestDistance >= i*300 ? '已開放' : '沿主線解鎖') +
       (dev ? '<button data-visit="'+i+'" '+(v.readOnly?'disabled':'')+'>試打首領</button>' : '') + '</div></article>').join(''); return;
   }
-  if(dialogMode==='help'){b.innerHTML=help;return;}
+  if(dialogMode==='help'){b.innerHTML=v.previewFeatures?help.replace('點隊員的「自動」切換為留招。技能亮起時，點招式名立即施放。','四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也可以點隊員頭像留招。'):help;return;}
   if(dialogMode==='camp'){
     const o=v.offline;
-    b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每小時每人累積 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
+    b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每人每小時基礎 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
     (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
   }
   if(dialogMode==='roster'){
@@ -293,7 +306,7 @@ function openPanel(type,source=null){
   if(type==='return-pool')type=chosenPool;
   if(Object.hasOwn(pools,type))chosenPool=type;
   trainer=null;
-  const titles={training:'隊員養成',armory:'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
+  const titles={daily:'每日補給',expeditions:'獨立副本',training:'隊員養成',armory:(preview||dev)?'隊員裝備':'武器庫',weapon:'武器招募',limited:'限定武器',featured:'角色精選',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'設定集典藏'};
   if(!session)return;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
@@ -309,6 +322,7 @@ function openPanel(type,source=null){
 }
 function act(type,payload={}){
   if(!session)return;
+  if(session.snapshot().sideRun && ['hold','cast','skipElite','visitDungeon','retry'].includes(type)) {notice('請先返回副本或撤離');return;}
   const r=session.command(type,payload);
   const drawn = (type === 'draw' || type === 'stoneDraw') && r.ok;
   if (drawn) result = r;
@@ -317,11 +331,18 @@ function act(type,payload={}){
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
   notice(r.message);paint(session.snapshot());
-  if (drawn || (type==='bannerDraw' && r.ok && r.kind==='featured')) showSummonReveal(r, el('panel'));
+  if (drawn || (type==='bannerDraw' && r.ok)) showSummonReveal(r, el('panel'), {preview:preview||dev});
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
-  if (btn.dataset.storyPart || btn.dataset.storyChapter) {
+  if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart});
+  else if(btn.dataset.sideCast) act('sideCast',{slot:Number(btn.dataset.sideSlot),skillId:btn.dataset.sideCast});
+  else if(btn.dataset.sideRoute) act('sideRoute',{route:btn.dataset.sideRoute});
+  else if(btn.hasAttribute('data-side-leave')) {act('sideLeave');if(!session.snapshot().sideRun)el('panel').close();}
+  else if(btn.hasAttribute('data-claim-daily')) act('claimDaily');
+  else if(btn.hasAttribute('data-gear-kit')) act('claimGearKit');
+  else if(btn.dataset.equipGear) act('equipGear',{gearId:btn.dataset.equipGear,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});
+  else if (btn.dataset.storyPart || btn.dataset.storyChapter) {
     if (btn.dataset.storyPart) { readingPart = btn.dataset.storyPart; readingChapter = ''; }
     else readingChapter = btn.dataset.storyChapter;
     paint(session.snapshot());
@@ -370,11 +391,14 @@ document.addEventListener('click',event=>{
   else if(btn.dataset.swap){formationPreview=null;inspectId=btn.dataset.swap;act('swap',{slot,id:btn.dataset.swap});}
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
   else if(btn.id==='start'){
+    if(session.snapshot().storageFailure){location.reload();return;}
+    if(session.snapshot().sideRun){openPanel('expeditions');return;}
     if(session.snapshot().phase==='defeat')act('retry');
     started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
 el('panel-body').addEventListener('change', event => {
+  if(event.target.matches('[data-armory-hero]')){armoryHero=event.target.value;drawDialog(session.snapshot());return;}
   if(event.target.matches('[data-party-sort]')){sort=event.target.value;paint(session.snapshot());return;}
   if (!event.target.matches('[data-story-select]')) return;
   readingChapter = event.target.value;
@@ -387,13 +411,19 @@ el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('p
 async function boot(){
   el('squad').innerHTML=[0,1,2,3].map(squadHtml).join('');
   el('dev-tray').hidden=!dev;
-  session=await openSession({dev});
+  session=await openSession({dev,preview});
+  if(preview||dev){
+    for(const button of document.querySelectorAll('[data-review-feature]'))button.hidden=false;
+    el('station-menu').querySelector('[data-open="armory"]').textContent='隊員裝備';
+    battleSkills=mountBattleSkills(el('squad'),act);
+  }
   scene=createScene(el('trail'));
   if(dev)window.__dev={snapshot:()=>session.snapshot(),skipElite:()=>act('skipElite'),visitDungeon:index=>act('visitDungeon',{index})};
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
-    if(playing && !reviewingFormation && !trainer?.confirming && !entry.open && !document.hidden)session.tick(dt);
+    const progress=session.snapshot().sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions';
+    if(progress && !entry.open && !document.hidden)session.tick(dt);
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
@@ -403,7 +433,7 @@ async function boot(){
   paint(session.snapshot());
   entry.update(session.snapshot());
   const firstScreen=search.get('screen');
-  if (['roster','shop','draw'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
+  if ((['roster','shop','draw'].includes(firstScreen) || ((preview||dev) && ['daily','expeditions','armory','training'].includes(firstScreen))) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);
 }
 boot().catch(error=>{

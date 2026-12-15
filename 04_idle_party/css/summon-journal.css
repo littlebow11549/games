@@ -1,0 +1,67 @@
+/* The expedition ledger uses the same artwork at mobile and desktop widths. */
+dialog.summon-journal {
+  --gold:#efcf91; --night:#211d32; --paper:#fff6dc;
+  box-sizing:border-box; width:min(412px,calc(100vw - 16px));
+  max-height:calc(100dvh - 16px); padding:0; margin:auto;
+  overflow:auto; overscroll-behavior:contain; border:1px solid #a88670; border-radius:15px;
+  background:#241e32; color:var(--paper); box-shadow:0 18px 65px #0b061aa1;
+  font-family:inherit; color-scheme:dark;
+}
+.summon-journal::backdrop {background:#100c1cd9}
+.summon-journal [hidden] {display:none}
+.summon-journal button {font:inherit;cursor:pointer}
+.summon-journal button:focus-visible {outline:3px solid #ffd66e;outline-offset:-4px}
+.journal-mast,.journal-foot {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px}
+.journal-mast {border-bottom:1px solid #836c65;background:#252134}
+.journal-title {font-size:1.06rem;font-family:serif;color:#ffe6ac;letter-spacing:.1em;margin:0}
+.journal-skip,.journal-action {min-height:44px;border-radius:7px;border:1px solid #ba9c77;padding:6px 14px}
+.summon-journal .journal-skip {color:#f7e6cf;background:#32293e;font-size:.82rem}
+.journal-foot {border-top:1px solid #81685f;background:#241f32}
+.journal-count {font:700 .82rem ui-monospace,monospace;color:#ebd6ad}
+.summon-journal .journal-action {font-size:.88rem;background:#f5d095;color:#2c2134;font-weight:800}
+.journal-stage {min-height:230px;background:radial-gradient(ellipse at 55% 36%,#594760,#2e273d 68%,#211c31);position:relative;isolation:isolate}
+.journal-cover {height:min(55dvh,362px);min-height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
+.journal-book {height:85%;max-width:78%;object-fit:contain;filter:drop-shadow(5px 14px 8px #120e21c9);animation:journal-open .75s cubic-bezier(.16,.87,.34,1) both}
+.journal-cover>.journal-seal {position:absolute;right:16%;bottom:12%;width:21%;filter:drop-shadow(0 0 9px #ecc9869e);animation:journal-mark .86s ease both}
+.journal-cover[data-omen="UR"]>.journal-seal {filter:drop-shadow(0 0 12px #ff92d4)}
+.journal-detail {padding:12px;position:relative;--glow:#c6bca9}
+.journal-detail[data-rarity="SSR"] {--glow:#f4cf7d;background:radial-gradient(ellipse at 50% 8%,#846446,#32273d 70%)}
+.journal-detail[data-rarity="UR"] {--glow:#ffb3de;background:radial-gradient(ellipse at 24% 0,#7e466c,#472e5b 47%,#27273d 84%)}
+.journal-frame {max-height:40dvh;aspect-ratio:1;position:relative;isolation:isolate;margin:0 auto;overflow:hidden;
+  border:2px solid var(--glow);border-radius:12px 3px;box-shadow:0 4px 14px #1712219c;background:#3d3851}
+.journal-detail .journal-art {display:block;width:100%;height:100%;object-fit:contain}
+.journal-detail .journal-weapon {padding:10%;box-sizing:border-box;background:radial-gradient(ellipse,#7b6684,#40394f)}
+.journal-frame>.journal-seal {width:21%;position:absolute;bottom:1%;right:1%;filter:drop-shadow(0 1px 3px #170f28)}
+.journal-frame::after {content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 4px #2a223333}
+.journal-special .journal-frame::before {content:'';position:absolute;inset:-35%;pointer-events:none;
+  background:linear-gradient(118deg,transparent 35%,#ffefbc99 47%,transparent 56%);animation:journal-flare .95s ease-out forwards;z-index:1}
+.journal-special .journal-seal {animation:journal-mark .55s ease-out both}
+.journal-caption {padding:10px 5px 0}
+.journal-tier {display:block;font-size:.79rem;letter-spacing:.1em;color:var(--glow);font-weight:750}
+.journal-name {margin:3px 0 4px;font:800 clamp(1.25rem,5vw,1.6rem)/1.14 serif;color:#fff6db}
+.journal-reward {color:#eee0d1;font-size:.82rem;line-height:1.45;margin:0}
+.journal-art {object-fit:cover}
+.journal-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px}
+.summon-journal .journal-tile {position:relative;display:grid;grid-template-columns:minmax(35px,35%) minmax(0,1fr);align-items:center;
+  min-width:0;min-height:57px;text-align:left;color:#ffedcf;background:#332c42;border:1px solid #75647a;border-radius:7px;padding:2px;overflow:hidden}
+.journal-tile:disabled {opacity:.7}
+.journal-tile:disabled .journal-seal {width:36%;margin:auto;grid-column:1/-1}
+.journal-tile.is-revealed {animation:journal-mark .25s ease-out both}
+.summon-journal .journal-tile[data-rarity="SSR"] {border:2px double #deb56c;background:#513c36}
+.summon-journal .journal-tile[data-rarity="UR"] {border:2px solid #e6a5cf;background:#503654}
+.journal-tile .journal-art {width:100%;aspect-ratio:1;max-height:57px;border-radius:3px}
+.journal-number {position:absolute;top:3px;left:3px;border-radius:2px;background:#221d30e6;color:#fff1cc;font:700 .63rem/1.3 monospace;padding:0 3px}
+.journal-mini {display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:1px 4px;min-width:0}
+.journal-mini-tier {font-size:.68rem;line-height:1.1;color:#f4d7a1}
+.journal-mini-name {font-size:clamp(.68rem,2.8vw,.82rem);line-height:1.2;overflow-wrap:anywhere;color:#fff2d8}
+.journal-mini-status {font-size:.64rem;color:#ddcddd}
+.journal-speech {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes journal-open {from{opacity:.3;transform:perspective(750px) rotateY(-36deg) rotate(-9deg) scale(.88)}to{opacity:1;transform:perspective(750px) rotateY(-6deg) rotate(-3deg)}}
+@keyframes journal-mark {from{opacity:.25;transform:translateY(5px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes journal-flare {0%{transform:translateX(-85%)}100%{transform:translateX(100%)}}
+@media(max-height:450px) {.journal-mast,.journal-foot{padding:3px 10px}.journal-stage{min-height:0}.journal-cover{min-height:0;height:43dvh}.journal-frame{max-height:32dvh}.journal-detail{padding:5px}.journal-caption{padding:3px 6px 0}}
+@media(prefers-reduced-motion:reduce) {.summon-journal *,.summon-journal *::before {animation:none!important}.journal-special .journal-frame::before{display:none}}
+.journal-token {position:absolute;width:min(14%,51px);left:50%;top:50%;transform:translate(-43%,-50%) rotate(-4deg);filter:drop-shadow(0 2px 5px #170d2c);animation:journal-token .65s ease both}
+.journal-detail[data-rarity="UR"] .journal-art {animation:journal-silhouette .65s ease-out both}
+@keyframes journal-silhouette {from{filter:brightness(.21) sepia(.9) hue-rotate(256deg);transform:scale(1.03)}to{filter:none;transform:none}}
+@keyframes journal-token {from{opacity:0}40%{opacity:0}to{opacity:1}}

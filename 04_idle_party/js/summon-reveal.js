@@ -1,10 +1,19 @@
+import {showSummonJournal} from './summon-journal.js';
+import {drawStarLabel} from './breakthrough.js';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 
-export function showSummonReveal(result, parent) {
+export function showSummonReveal(result, parent, {preview = false} = {}) {
   if (!result?.ok || !parent?.open || shown.has(result)) return;
   const cards = result.results ?? (result.hero ? [result] : []);
-  if (!cards.length || cards.some(card => !card.hero?.id)) return;
+  if (!cards.length) return;
+  if (preview) {
+    if (cards.some(card => !(card.hero?.id || card.weapon?.id))) return;
+    shown.add(result);
+    showSummonJournal(cards, parent);
+    return;
+  }
+  if (cards.some(card => !card.hero?.id)) return;
   shown.add(result);
 
   const dialog = document.createElement('dialog');
@@ -37,14 +46,15 @@ export function showSummonReveal(result, parent) {
     clearTimeout(timer);
     if (index + 1 === cards.length) { exit(); return; }
     index++;
-    const { hero, duplicate } = cards[index];
+    const { hero, duplicate, breakthrough } = cards[index];
     dialog.dataset.rarity = hero.rarity;
     select('.wish-back').hidden = true;
     front.hidden = false;
     front.querySelector('img').src = 'assets/runtime/pic/atlas/' + encodeURIComponent(hero.id) + '.webp';
     front.querySelector('b').textContent = hero.rarity;
     front.querySelector('h3').textContent = hero.name;
-    front.querySelector('small').textContent = duplicate ? '重複招募　+20 金幣' : '新夥伴加入';
+    front.querySelector('small').textContent = (duplicate ? '重複招募　+20 金幣' : '新夥伴加入') +
+      (breakthrough ? ' · ' + drawStarLabel(breakthrough) : '');
     count.textContent = (index + 1) + ' / ' + cards.length;
     next.textContent = index + 1 < cards.length ? '揭曉下一張' : '查看招募結果';
     announce.textContent = '第 ' + (index + 1) + ' 張，' + hero.rarity + '，' + hero.name;

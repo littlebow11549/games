@@ -241,3 +241,14 @@ body .station-trigger{color:white}
 .stone-pack .pack-price b{font:900 italic 15px/1 system-ui;color:#33223e}
 .pack-pick{padding:7px 11px;color:#332044;background:#ffdb70;border:1px solid #e4b93f;
  border-radius:8px 2px;font-weight:900;line-height:1.1;white-space:nowrap}
+
+.star-growth { margin:12px 0; padding:14px; border:1px solid #b9a7cd; border-radius:12px; background:#fffaf0; color:#312047 }
+.star-growth header, .star-growth li { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.star-growth header h3, .star-growth p { margin:0 }
+.star-growth small { display:block; color:#554367 }
+.star-growth p { margin-top:6px }
+.star-growth ul { list-style:none; padding:0; margin:10px 0 0 }
+.star-growth li { padding:5px 0; border-top:1px solid #ddcfde; font-size:0.88rem }
+.star-track { display:flex; align-items:center; gap:5px; width:fit-content; padding:9px 0 }
+.star-node { width:19px; height:23px; display:block; background:#b6aebc; clip-path:polygon(50% 0,59% 30%,84% 16%,68% 42%,100% 50%,67% 58%,84% 84%,59% 70%,50% 100%,41% 70%,16% 84%,32% 58%,0 50%,32% 42%,16% 16%,41% 30%) }
+.star-node.lit { background:linear-gradient(125deg,#84601b 8%,#f5c653 38%,#8d5a13 59%,#d59a24 76%) }

@@ -47,7 +47,7 @@ function updatePanelDock() {
   const parentScreen = {
     history:'draw', weapon:'draw', featured:'draw', limited:'draw',
     armory:'roster', training:'roster', archive:'roster',
-    camp:'march', maps:'march', help:'march', station:'march'
+    expeditions:'march', daily:'march', camp:'march', maps:'march', help:'march', station:'march'
   };
   const current = panel.open ? (parentScreen[screen] || screen) : null;
   const march = fieldDock.firstElementChild;

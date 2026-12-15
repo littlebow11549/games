@@ -30,7 +30,7 @@ function setExpeditionLabel(button, label) {
   button.prepend(sticker);
 }
 
-export function createEntry({dev, music, start}) {
+export function createEntry({dev, preview=false, music, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
   const proceed = byId('entry-go');
@@ -113,7 +113,7 @@ export function createEntry({dev, music, start}) {
       figure.append(img,caption);
       troop.append(figure);
     }
-    body.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。'),troop,element('p','四人會自動行軍、遇敵出招。將隊員切到「留招」，等敵人蓄力時點技能，就能親自掌握出手時機。'));
+    body.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。'),troop,element('p',(preview||dev)?'小隊會自動普攻。點「招式」選小招或大招，首通 200 m 後開放自動施放，也可以點頭像留招。':'四人會自動行軍、遇敵出招。將隊員切到「留招」，等敵人蓄力時點技能，就能親自掌握出手時機。'));
     section.append(details,button('帶隊出發',enter,'entry-primary entry-ink-action'));
   }
 
