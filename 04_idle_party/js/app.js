@@ -29,7 +29,7 @@ import {createScene} from './scene.js?v=20261215-art09-party1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-import {openCardViewer} from './card-viewer.js?v=20261215-R3.3';
+import {openCardViewer} from './card-viewer.js?v=20261216-artwidth1';
 import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3.3';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
