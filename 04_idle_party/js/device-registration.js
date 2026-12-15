@@ -144,3 +144,14 @@ export async function syncPublicRegistry(identity) {
     return {synced:true};
   } finally { clearTimeout(timeout); }
 }
+
+// Records admission only; the device key stays in this HTTPS Authorization header.
+export async function logPlayArrival(identity,event) {
+  if(location.origin!=='https://littlebow11549.github.io' || !identity?.deviceKey || !/^[a-f0-9]{32}$/.test(event))return false;
+  const url=new URL('/player/v1/me/visits',publicRegistryEndpoint);
+  const result=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+    referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6500),
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+identity.deviceKey},
+    body:JSON.stringify({event})});
+  return result.ok && (await result.json()).recorded===true;
+}

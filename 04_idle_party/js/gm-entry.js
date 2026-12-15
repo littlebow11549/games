@@ -34,7 +34,7 @@
       document.documentElement.style.visibility = 'hidden';
       const destination = new URL('../admin/',here);
       try {
-        const auth = await import(new URL('../admin/gm-gate.js?v=20261215-GM36',here));
+        const auth = await import(new URL('../admin/gm-gate.js?v=20261215-device-registry1',here));
         await auth.handoffFromGame(code,destination);
       } finally {
         code='';
@@ -42,7 +42,7 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261215-resume-intro1', here));
+      await import(new URL('app.js?v=20261215-device-registry1', here));
       await import(new URL('mobile-shell.js?v=20261215-review19e', here));
       await import(new URL('review-entry.js?v=20261215-review19e', here));
     });
@@ -71,7 +71,7 @@
     document.body.append(gate);
     document.documentElement.style.visibility = '';
     try {
-      const auth = await import(new URL('../admin/gm-gate.js?v=20261215-GM36',here));
+      const auth = await import(new URL('../admin/gm-gate.js?v=20261215-device-registry1',here));
       if (exited) return;
       const task = auth.startEntry(gate,code,new URL('../admin/',here));
       code = '';

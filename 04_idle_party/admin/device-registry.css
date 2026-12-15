@@ -1,0 +1,9 @@
+.gm-device-registry{margin:0 0 1rem;padding:1rem;color:var(--sj-text,#fff7f5)}
+.gm-device-registry > summary{cursor:pointer;color:var(--sj-title,#ffdea0);font-size:1.1rem;font-weight:800}
+.gm-device-registry form{display:flex;gap:.55rem;flex-wrap:wrap;align-items:end;margin:.8rem 0}
+.gm-device-registry form label{display:grid;gap:.3rem;flex:1 1 13rem}
+.gm-device-registry :is(input,button){min-height:44px}
+.gm-device-rows{list-style:none;padding:0;margin:.5rem 0}
+.gm-device-rows li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.38rem 0;border-bottom:1px solid var(--sj-line,#70617a)}
+.gm-device-rows button{font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.gm-device-detail:not(:empty){margin-top:1rem;padding:.75rem;border:1px solid var(--sj-line,#70617a);border-radius:8px}

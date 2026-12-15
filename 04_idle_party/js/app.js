@@ -2,7 +2,7 @@ import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-main100-dungeon5a';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-main100-dungeon5a';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-device-registry1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-main100-dungeon5a';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
@@ -39,7 +39,14 @@ let showUnowned=false;
 try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
 let battleSkills,armoryHero='';
 const music = mountMusic();
-const entry = createEntry({dev, preview, music, start: () => el('start').click()});
+let pendingPlayArrival=null;
+const entry = createEntry({dev, preview, music, start: () => {
+  if(!dev&&!preview&&!pendingPlayArrival){
+    pendingPlayArrival=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+    void syncDevice();
+  }
+  el('start').click();
+}});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let bagFullNoticed = false;
 // First thing after admission: report items auto-sold since the player last looked.
@@ -651,6 +658,11 @@ async function syncDevice() {
       import('./device-service.js?v=20261215-main100-dungeon5a').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
+    if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
+      const event=pendingPlayArrival;
+      void logPlayArrival(deviceIdentity,event)
+        .then(ok=>{if(ok&&event===pendingPlayArrival)pendingPlayArrival=null;}).catch(()=>{});
+    }
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';
     const wallet = result[1];
     const credits=session.snapshot().deviceCredits;
