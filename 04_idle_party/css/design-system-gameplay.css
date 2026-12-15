@@ -117,3 +117,32 @@ body.entry-admitted main #pause[aria-pressed="true"],
  border:1px solid #16121e;border-radius:50%;color:var(--ds-text-quiet);background:var(--ds-plate-quiet);
  box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;font:850 18px/1 system-ui}
 #panel .dialog-head #dismiss::before{content:none}
+
+/* Only the route artwork keeps the diagonal shape. Give the live action a safe
+   inset measured from the narrowest side of the skewed card. */
+#panel #panel-body .side-route-row {
+  grid-template-columns:minmax(0,1fr) min(22%,76px);
+  column-gap:3px;
+  padding-inline-end:calc(var(--slope) + var(--rim) + 6px);
+}
+#panel #panel-body .side-route-row .side-enter {
+  clip-path:none;
+  align-self:center;
+  width:100%;min-width:44px;height:44px;min-height:44px;
+  margin:0;padding:3px 5px;
+}
+#panel #panel-body .side-route-row .side-enter:focus-visible {
+  outline:2px solid var(--sj-focus,#a6f2ea);outline-offset:2px;
+}
+
+/* Equal foreground color for the two official shop shortcuts; hierarchy uses
+   plate color, not different label colors. Keep the existing stacked layout. */
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button:is([data-open="station"],[data-open="return-pool"]) {
+  color:#24192e;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="station"] {
+  background:#ebdfff;border-color:#c4aedb;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="station"]:hover {
+  background:#f4eaff;
+}
