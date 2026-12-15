@@ -6,7 +6,7 @@ import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registra
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-retreat-portrait1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
-import {mountMusic} from './music.js?v=20261215-retreat-portrait1';
+import {mountMusic, expeditionTrack} from './music.js?v=20261215-expedition-bgm1';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261215-roster-trim1';
 import {mountPartyDrag} from './party-drag.js?v=20261215-retreat-portrait1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
@@ -101,7 +101,7 @@ function setCover(title, text, action, paused) {
 }
 
 function paint(view) {
-  music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
+  music.field(expeditionTrack(view, playing));
   const dungeon = getWorldDungeon(view);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 野外 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;

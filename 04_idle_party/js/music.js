@@ -9,6 +9,18 @@ const tracks = {
   codex: 'star-gate-score/star-gate-codex-v2.mp3',
 };
 const key = 'idle_party.music.v1';
+// Main-route skirmishes are only a few seconds apart. Keep the route loop
+// playing across them; the district boss is the only musical transition.
+export function expeditionTrack(view, playing) {
+  if (!playing || view.readOnly) return null;
+  if (view.phase === 'march') return 'march';
+  if (view.phase !== 'battle') return null;
+  if (view.sideRun || view.sideBattle || view.sideSceneStage) {
+    return view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle';
+  }
+  return view.enemy?.elite ? 'boss' : 'march';
+}
+
 export function mountMusic() {
   const screen = document.getElementById('entry-screen');
   const codex = document.getElementById('gate-codex');
