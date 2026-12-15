@@ -5,6 +5,7 @@ exclude:
   - 02_brave_guy/assets/source/pic/scene
   - 02_brave_guy/assets/source/pic/cinematics
   - 03_endless_war/assets/source
+  - 04_idle_party/assets/source
   - 03_endless_war/artbook
   - _archive
   - 02_brave_guy/assets/_alternate/stage-map-review

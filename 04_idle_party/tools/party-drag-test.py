@@ -26,6 +26,15 @@ def center(locator):
 def drag(page, source, dest, touch=False, cancel=False):
     button = page.locator(source)
     button.scroll_into_view_if_needed()
+    # A box can intersect the viewport while its center is covered by the panel header.
+    # Raw CDP touch events must begin on the same visible member a player would pick up.
+    hits_source = '''el => {
+        const r=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(Math.round(r.x+r.width/2), Math.round(r.y+r.height/2)));
+    }'''
+    if not button.evaluate(hits_source):
+        button.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+    assert button.evaluate(hits_source), f'Drag start is covered: {source}'
     x, y = center(button)
     if touch:
         cdp = page.context.new_cdp_session(page)
