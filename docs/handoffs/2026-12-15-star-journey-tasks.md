@@ -110,3 +110,5 @@ R2 已發布的基準為 `3d901cf`，當時保留一般玩家的 `idle_party.sav
 ## 先發記錄
 
 遊戲中心熱修：只替換《星之旅途》精選橫幅為現有 1983×793 原版橫幅，立即遊玩與左側標誌中心對齊；桌機、手機直橫共五種視窗驗收。發布提交 `ea48922`，[Pages 49484996560](https://github.com/littlebow11549/games/actions/runs/49484996560) 建置、部署均通過；台北時間 15:12 一般入口已實載 `hub.css?v=star-banner-hd-21`，正式 CSS blob `3752635`；不含 ART-09、22d 或其他遊戲內變更。
+
+- 按鈕版位複修：上一版雖與本卡標誌置中，但未與其他精選共用。`4e47bc1` 保留高清圖，移除《星之旅途》專用按鈕排版，使用精選共用 `feature-logo`／`brave-banner-play`。Chromium 1440×900 四張均為相對左 158.5、上 271、145×46 px；390×844 同記憶水晶及勇氣超人（左 35.67、上 195、130×44 px），無盡之戰手機原有獨立右下未改。[Pages 49486258852](https://github.com/littlebow11549/games/actions/runs/49486258852) 待正式入口回讀 `star-banner-cta-grid`。
