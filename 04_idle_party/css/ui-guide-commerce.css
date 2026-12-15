@@ -189,3 +189,50 @@ body.sj-gate {
              linear-gradient(110deg,#d3affa,#a2dbe4,#ebd5b0,#d8b3ce) border-box;
 }
 .gm-sovereign-role {font-size:.88rem;color:var(--sj-muted)}
+
+/* Standard shop: only the two links underneath the starstone availability card. */
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+  box-sizing:border-box;
+  width:100%;
+  margin:12px 0 0;
+  padding:0;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button {
+  box-sizing:border-box;
+  min-width:0;
+  min-height:48px;
+  margin:0;
+  padding:8px 6px;
+  border:1px solid #c8a97b;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  color:#fff1d0;
+  background:#352942;
+  font-weight:750;
+  font-size:clamp(.8rem,3.65vw,.96rem);
+  line-height:1.28;
+  text-align:center;
+  transform:none;
+  box-shadow:none;
+  text-shadow:none;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="return-pool"] {
+  color:#24192e;
+  background:#f7d987;
+  border-color:#f7d987;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="station"]:hover {
+  background:#463452;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="return-pool"]:hover {
+  background:#ffe4a3;
+}
+#panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button:focus-visible {
+  outline:2px solid #c3f5ed;
+  outline-offset:2px;
+}
