@@ -24,8 +24,9 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261215-shop19d', here));
-      await import(new URL('mobile-shell.js?v=20261215-R3.5.1', here));
+      await import(new URL('app.js?v=20261215-review19e', here));
+      await import(new URL('mobile-shell.js?v=20261215-review19e', here));
+      await import(new URL('review-entry.js?v=20261215-review19e', here));
     });
     return;
   }

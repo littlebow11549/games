@@ -1,0 +1,11 @@
+#review-confirm {
+  box-sizing:border-box;width:min(calc(100% - 36px),350px);max-height:calc(100dvh - 36px);
+  margin:auto;padding:18px;color:#fff3f8;background:#2b1e36;border:1px solid #ad87ac;
+  border-radius:14px 4px;box-shadow:0 14px 65px #140c25cc;
+}
+#review-confirm::backdrop {background:#17101cc4}
+#review-confirm h2 {margin:0;color:#ffe0a0;font-size:22px}
+#review-confirm p {margin:8px 0 14px;line-height:1.5}
+#review-confirm .drawer-controls {display:flex;gap:8px}
+#review-confirm button {flex:1;min-height:44px;padding:6px;font-weight:750}
+#review-confirm button:focus-visible {outline:2px solid #ffd3ef;outline-offset:2px}

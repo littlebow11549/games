@@ -27,7 +27,7 @@ function fillDock(dock) {
     }
     const icon = document.createElement('img');
     icon.className = 'dock-emblem';
-    icon.src = 'assets/runtime/pic/atlas/nav-' + screen + '.webp';
+    icon.src = 'assets/runtime/pic/atlas/nav-' + (screen === 'expeditions' ? 'story' : screen) + '.webp';
     icon.alt = '';
     icon.draggable = false;
     const caption = document.createElement('span');
