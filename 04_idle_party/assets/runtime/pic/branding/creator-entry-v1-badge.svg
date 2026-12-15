@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">厄羅多釋尼・雙弧創世徽記</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#513468"/><stop offset=".51" stop-color="#2d1d48"/><stop offset="1" stop-color="#171124"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".13" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffedbd"/><stop offset=".45" stop-color="#f6ce81"/><stop offset="1" stop-color="#ad6f49"/>
+    </linearGradient>
+    <linearGradient id="hair" x1=".12" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f9f1fb"/><stop offset=".4" stop-color="#d9c3ef"/><stop offset="1" stop-color="#7f639c"/>
+    </linearGradient>
+    <linearGradient id="mantle" x1=".16" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#875aa3"/><stop offset="1" stop-color="#3b255b"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff2c0"/><stop offset=".38" stop-color="#f9cde4"/><stop offset=".68" stop-color="#be8dea"/><stop offset="1" stop-color="#b9e7ef"/>
+    </linearGradient>
+    <path id="leftMoon" d="M82 94C59 103 43 86 46 67c1-10 5-18 13-26-6 21 1 38 24 40l12-4-5 14z"/>
+    <path id="quad" d="M0-12 3.5-3.5 12 0 3.5 3.5 0 12-3.5 3.5-12 0-3.5-3.5Z"/>
+  </defs>
+  <rect x="2" y="2" width="252" height="252" rx="43" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="46" fill="none" stroke="#6e557e" stroke-width="0"/>
+  
+  <g transform="rotate(-24 130 139)" fill="none" stroke-linecap="round">
+    <path d="M37 138a94 38 0 0 1 184 0" stroke="#a574ae" stroke-width="5"/>
+    <path d="M38 137a93 36 0 0 1 184 0" stroke="#ebc98d" stroke-width="2"/>
+  </g>
+  
+  <!-- Hair and neck: one closed silhouette so the curls hold at favicon size. -->
+  <path d="M92 93Q80 106 82 123c4 28-14 44-29 65 17 6 29 4 38-2-3 11-16 26-29 32l115 1c2-8 0-12-3-19 15 8 33 7 45-1-25-16-35-37-37-59-1-27-12-51-29-59-13-10-40-11-61 12Z" fill="#2c1a3f" stroke="#21132f" stroke-width="7"/>
+  <path d="M93 94Q82 111 87 131c5 24-13 43-25 55 19 4 29-6 38-19 7-10 8-18 15-27L158 117c5 22 0 46 14 62 10 10 23 17 37 19-26-24-30-41-31-54-3-28-8-44-21-55Z" fill="url(#hair)"/>
+  <path d="M95 146c-2 21-16 39-30 48 17 0 36-15 45-34l-9 28-24 23 31-8 22-32 27-12 19 26 26 15c-20-20-28-42-27-56l-12-35Z" fill="#8e6aa7"/>
+  <!-- Open shoulders and the folded ivory astral mantle. -->
+  <path d="M129 142l-21 9c-14 10-38 12-53 29l-20 39 24 14h141l25-18-16-31c-14-16-37-22-49-35Z" fill="url(#mantle)" stroke="#241637" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M126 164l-29-15-11 14 24 38 20 24 27-31 27-29-16-12-25 18Z" fill="#f4ded9" stroke="#593959" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M87 161 68 176 76 205 98 188 122 222 109 186Z" fill="#e7c8c5"/>
+  <path d="m169 157 19 12-14 29-19-9-24 36 16-44Z" fill="#ceafd3"/>
+  
+  
+  <path d="M118 139l-2 25 12 12 14 1 9-15-6-34Z" fill="#d9a6b8" stroke="#4d2c52" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Graphic face, inked along the lunar braid instead of tiny realistic pores. -->
+  <path d="M99 91c10-12 40-17 56-9 15 8 17 25 12 41l-6 22-24 15-16-5-14-15-7-17c-3-7-7-22-1-32Z" fill="#fae2df" stroke="#4e2d53" stroke-width="4.2"/>
+  <path d="M156 91c10 12 8 26 2 38l-10 13-12 13 2 5 23-15 8-22 1-17-7-17Z" fill="#e1b3c6"/>
+  <path d="m110 114 13 2m17-1 15-5" stroke="#4e2a64" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g stroke="#473052" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M107 120q7 0 18 3l-4 4-9-1Zm34 2 17-6-4 7-9 2Z" fill="#fff5fa" stroke-width="1.65"/>
+    <path d="M120 123.4l-.4 2.7m32.5-6.3-.5 3" fill="none" stroke="#78528f" stroke-width="3"/>
+  </g>
+  
+  <!-- Twin gold crescents and the high pale topknot in the approved model. -->
+  <g fill="url(#metal)" stroke="#512e47" stroke-width="3.2" stroke-linejoin="round">
+    <use href="#leftMoon"/><use href="#leftMoon" transform="translate(256) scale(-1 1)"/>
+  </g>
+  <path d="M99 67Q97 46 115 39c14-7 30-1 34 9 4 9 0 20-13 27l-26-1Z" fill="url(#hair)" stroke="#4d305c" stroke-width="4.2"/>
+  <path d="M102 61q9-16 23-18m-13 26q11-19 29-20" fill="none" stroke="#f6e4fa" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M91 95q8-20 33-23c13-7 31-2 44 8 14 13 7 35 4 51-4-10-6-19-7-28-6 8-16 15-22 17l8-16-12 8 2-16c-9 13-22 17-35 27l6-15c-6 8-12 11-23 13 4-12-2-18 3-31Z" fill="url(#hair)" stroke="#593c6b" stroke-width="4.1" stroke-linejoin="round"/>
+  <path d="M94 100c10-11 21-13 28-16-7 8-11 16-26 26m56-24c8 2 13 6 16 11-6 4-10 8-14 9" fill="none" stroke="#fff1f9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M129 71l6-9 8 6 2 10-12 4-7-5Z" fill="#e5aef1" stroke="url(#metal)" stroke-width="3.4"/>
+  
+  <!-- Low, unobstructed foreground segment of the Creator's orbit relic. -->
+  <path d="M42 194C62 220 177 212 215 157" fill="none" stroke="#21172c" stroke-width="11" stroke-linecap="round"/>
+  <path d="M42 193C62 219 176 211 215 156" fill="none" stroke="#e5bd85" stroke-width="9" stroke-linecap="round"/>
+  <path d="M42 192C62 218 176 210 215 155" fill="none" stroke="#fff0b8" stroke-width="2" stroke-linecap="round"/>
+  <use href="#quad" fill="url(#star)" transform="translate(133 210) scale(1.36)" stroke="#412850" stroke-width="1.5"/>
+  
+</svg>

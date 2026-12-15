@@ -1,0 +1,16 @@
+/* 35-01: add only a corner badge to Star Journey's collection entry.
+   Keep the original cover, card size, carousel, play links and favorites. */
+.game-card[data-game-id="star-journey"] .game-cover { position:relative; }
+.game-card[data-game-id="star-journey"] .game-cover::before {
+  content:"";
+  position:absolute;
+  display:block;
+  z-index:2;
+  border-radius:4px;
+  inset-block-start:9px;
+  inset-inline-start:9px;
+  inline-size:24px;
+  block-size:24px;
+  background:url("../../04_idle_party/assets/runtime/pic/branding/creator-entry-v1-badge.svg") center/contain no-repeat;
+  pointer-events:none;
+}
