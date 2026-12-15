@@ -6,7 +6,7 @@
 
 第四張精選與收藏、最愛採用同一張[月夜皇座原畫](../../04_idle_party/assets/source/pic/gate-codex/moon-throne-35c.png)。精選右側呈現厄羅多釋尼與薩樂克，收藏格以方形取景並疊上原版透明 Logo。原圖規格與雜湊見[星門素材索引](../../04_idle_party/assets/records/idle_party_gate-codex.json)。[舊精選梨栖・玄羽](../source/pic/banner/star-journey-banner.png)保留作歷史比對。
 
-[手機精選實拍](star-journey-moon-hub/banner-390.png) · [桌面精選實拍](star-journey-moon-hub/banner-1440.png) · [手機收藏實拍](star-journey-moon-hub/card-390.png)
+[手機精選實拍](star-journey-moon-hub/banner-390.png) · [桌面精選實拍](star-journey-moon-hub/banner-1440.png) · [手機收藏實拍](star-journey-moon-hub/card-390.png) · [平板收藏實拍](star-journey-moon-hub/card-768.png)
 
 ## 分類位置
 
