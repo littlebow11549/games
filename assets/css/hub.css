@@ -339,45 +339,23 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 }
 
 .featured-carousel .star-feature {
- --throne-art:url('../../04_idle_party/assets/runtime/pic/gate-codex/moon-throne-35c.webp');
- background:
-  radial-gradient(circle at 13% 19%,#e8d5b7 0 1px,transparent 2px),
-  radial-gradient(circle at 29% 32%,#dbceeb 0 1px,transparent 2px),
-  radial-gradient(circle at 6% 62%,#c9b5dc 0 1px,transparent 2px),
-  radial-gradient(ellipse 51% 165% at 9% 112%,transparent 55%,#ab8caa4d 55.3%,transparent 55.6%,transparent 60%,#a695be33 60.3%,transparent 60.6%),
-  radial-gradient(ellipse at 35% 90%,#574165,transparent 64%),#20192f;
- border-color:#a990bc;
-}
-.featured-carousel .star-feature::before {
- content:"";position:absolute;inset:0 0 0 34%;pointer-events:none;
- background:var(--throne-art) center 10%/cover no-repeat;
- mask-image:linear-gradient(90deg,transparent,#000 22%);
+ background:#35234b url('../runtime/pic/star-journey-banner.webp?v=hires-v1') 64% 30%/cover no-repeat;
+ border-color:#a897dd;
 }
 .featured-carousel .star-feature .brave-banner-content {
- background:linear-gradient(90deg,#20172d82,transparent);
+ background:linear-gradient(90deg,#221338eb,#382456c9 68%,transparent);
 }
 .featured-carousel .star-feature #star-title {
  font:600 clamp(1.3rem,3.5vw,3.2rem)/1.12 Georgia,"Noto Serif TC","Songti TC",serif;
  letter-spacing:.04em;color:#fff0c9;text-align:center;text-shadow:0 2px 12px #0c242a;
 }
-.game-card[data-game-id="star-journey"] .game-cover {
- width:100%;min-width:0;max-width:100%;box-sizing:border-box;
- background:radial-gradient(ellipse at 50% 46%,#77618d,#302840 75%);
-}
-.game-card[data-game-id="star-journey"] .game-icon {
- box-sizing:border-box;padding:0 3% 2px;object-fit:contain;object-position:center bottom;border-color:#c198bf;
- background:linear-gradient(0deg,#22132d 0%,#32203ca1 22%,transparent 49%),
-   #27203a url('../../04_idle_party/assets/runtime/pic/gate-codex/moon-throne-35c.webp') center 20%/cover no-repeat;
-}
-@media (min-width:761px) and (max-width:1100px) {
- .game-card[data-game-id="star-journey"] .favorite-button {left:8px;right:auto}
-}
+.game-card[data-game-id="star-journey"] .game-cover {background:radial-gradient(ellipse at 50% 46%,#9162bf,#35284e 75%)}
 .featured-carousel .star-feature .star-wordmark {display:none}
 :lang(zh-Hant) .featured-carousel .star-feature #star-title span {display:none}
 :lang(zh-Hant) .featured-carousel .star-feature .star-wordmark {display:block;object-fit:contain;object-position:center}
 @media(max-width:760px) {
- .featured-carousel .star-feature::before {
-  left:40%;background-position:center 20%;
-  mask-image:linear-gradient(90deg,transparent,#000 22%);
+ .featured-carousel .star-feature {background-position:65% 40%}
+ .featured-carousel .star-feature .brave-banner-content {
+  background:linear-gradient(90deg,#221338e8,#382456bb 60%,transparent);
  }
 }
