@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》本次總監交接、可轉派工單與候選分支](handoffs/2026-12-15-star-journey-transfer.md)
+
 [《無盡之戰》J3 評測確認框與素材預下載](handoffs/2026-12-15-endless-war-preload-j3.md)
 
 [《星之旅途》R3.4.2 直式、購買與分批發布、工單 15–37 與下一版累積清單](handoffs/2026-12-15-star-journey-tasks.md) · [星石出納、裝置登記與 GM 收件](handoffs/2026-12-15-star-journey-grants.md)

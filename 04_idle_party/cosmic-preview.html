@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#231b2e">
+  <link rel="icon" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
+  <link rel="stylesheet" href="css/ui-guide-tokens.css">
+  <link rel="stylesheet" href="css/cosmic-preview.css">
+  <title>宇宙星圖｜星之旅途開發預覽</title>
+  <script type="module" src="js/cosmic-preview.js"></script>
+</head>
+<body>
+  <main class="cosmos">
+    <header class="mast"><div class="identity"><img src="assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="" width="30" height="30"><span>星之旅途</span></div><span class="preview-tag">開發預覽</span></header>
+    <nav class="pages" aria-label="玩法"><button type="button" data-tab="voyage" aria-pressed="true">星域遠征</button><button type="button" data-tab="creation" aria-pressed="false">創世工坊</button></nav>
+    <div id="content-scroll" class="page-content">
+      <section id="voyage" aria-labelledby="region-title">
+        <div class="hero"><img id="region-image" alt=""><div class="hero-caption"><p id="region-stage"></p><h1 id="region-title">宇宙星圖</h1><p id="region-terrain"></p></div></div>
+        <div id="sector-list" class="sector-list" role="group" aria-label="選擇星域"></div>
+        <section class="surface"><div id="challenge"></div><div id="elements" class="elements" role="group" aria-label="選擇自然屬性"></div></section>
+      </section>
+      <section id="creation" aria-labelledby="creation-title" hidden>
+        <div class="hero creation-hero"><img src="assets/runtime/pic/expedition-battle/spring.webp" alt=""><div class="hero-caption"><p>星門工坊</p><h1 id="creation-title">創世工坊</h1><p>以星域遠征取得的資源，選擇世界藍圖。</p></div></div>
+        <div id="blueprints" class="blueprints" role="group" aria-label="選擇創世藍圖"></div>
+        <div id="creation-result"></div>
+      </section>
+    </div>
+    <footer class="controls"><p id="notice" role="status" aria-live="polite"></p>
+      <div class="wallet" aria-label="預覽資源"><span>星塵 <strong id="dust">0</strong></span><span>界核 <strong id="cores">0</strong></span></div>
+      <div class="actions"><button id="cosmic-leave" type="button" hidden>結束本次遠征</button><button id="cosmic-action" class="primary" type="button" disabled>載入預覽進度</button><button id="create-world" class="primary" type="button" hidden>檢視創世決定</button></div>
+    </footer>
+  </main>
+  <dialog id="confirm-world" aria-labelledby="confirm-title"><h2 id="confirm-title">確認創世</h2><p id="confirm-summary"></p><div><button type="button" id="cancel-create" autofocus>返回選擇</button><button type="button" id="confirm-create" class="primary">確認創世</button></div></dialog>
+  <noscript>請啟用 JavaScript 以遊玩宇宙星圖開發預覽。</noscript>
+</body>
+</html>
