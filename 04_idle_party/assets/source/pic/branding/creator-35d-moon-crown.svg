@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>厄羅多釋尼・雙弧月冠</title>
+  <rect width="32" height="32" rx="7" fill="#392441"/>
+  <path fill="#e2b765" d="M8 4C1 8 1 18 8 21l6 2-2-4C5 17 4 11 8 4Zm16 0c7 4 7 14 0 17l-6 2 2-4c7-2 8-8 4-15Z"/>
+  <path fill="#f8eecc" d="M6 9c-2 5 0 9 3 11-4-1-6-6-3-11Zm20 0c2 5 0 9-3 11 4-1 6-6 3-11Z"/>
+  <path fill="#d6c9eb" d="m16 4 1.6 4.2L21 10l-3.4 1.8L16 16l-1.6-4.2L11 10l3.4-1.8Z"/>
+  <path fill="#f9f1ff" d="m16 16 3.5 4-3.5 9-3.5-9Z"/>
+  <path fill="#af90d0" d="m16 16 3.5 4-3.5 9Z"/>
+</svg>

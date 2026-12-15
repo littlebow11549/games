@@ -1,0 +1,49 @@
+{
+  "角色": "厄羅多釋尼",
+  "工單": "35d / 35-01",
+  "原稿": "assets/source/pic/gate-codex/creator.png",
+  "原名": "厄羅多釋尼-創世神設定圖.png",
+  "來源SHA256": "7bfdcdf2a111c49a51587d2fc074f7b5a57b1e8ce4f0cde4ffd0a63101bc3382",
+  "肖像裁切": [
+    393,
+    357,
+    665,
+    629
+  ],
+  "裁切座標": "原稿左上為 (0,0)，像素範圍 [left,top,right,bottom)，取左側皇座創世神。",
+  "影像處理": "272×272 原生選區，Lanczos 縮放至各平台要求尺寸。420 與 512 版為同一選區放大。PNG 與無損 WebP 保存各尺寸像素。",
+  "啟用": "?icons=35d",
+  "圖示": {
+    "16": "assets/source/pic/branding/creator-35d-moon-crown.svg",
+    "32": "assets/source/pic/branding/creator-35d-face-seal.svg",
+    "180": "Apple 主畫面",
+    "192,512": "Android 主畫面",
+    "420": "遊戲中心與最愛格位"
+  },
+  "輸出": [
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/collection-420.webp",
+      "SHA256": "6b9901eaaa3bb51d1036c60c877194c22bc529087d0e2fafad8f514e420b0251"
+    },
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/favicon-16.png",
+      "SHA256": "a2a4d87d2a4611d541fba2fae07f748a99adc4dd49aae2274d240afb44e5d951"
+    },
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/favicon-32.png",
+      "SHA256": "4ef6b52bf5370a6add85500a6732494233f5d6118ee7c8044f0dc583a52bdcc6"
+    },
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/portrait-180.png",
+      "SHA256": "490ede5d80f00be00ff28aeee75294a2ad916818541498366db7878388a7931e"
+    },
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/portrait-192.png",
+      "SHA256": "9e0949506beacd2ccf8d29e14c6069f6eee745c51a197988b98bd81b605b9f99"
+    },
+    {
+      "檔案": "assets/runtime/pic/branding/creator-35d/portrait-512.png",
+      "SHA256": "66469197f2cf0b0d2056f1b33b07569496caf83731dc3ee7aba0218a66286e8b"
+    }
+  ]
+}

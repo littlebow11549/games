@@ -19,6 +19,15 @@ const FAVORITES_KEY='gamehub_favorites';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
  {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'ready'}];
+const creatorIcons = new URLSearchParams(location.search).get('icons') === '35d';
+const starJourney = GAMES.find(game => game.id === 'star-journey');
+if (creatorIcons) {
+ starJourney.icon = starJourney.folder + '/assets/runtime/pic/branding/creator-35d/collection-420.webp';
+ const bannerLink = document.querySelector('.star-feature .brave-banner-play');
+ const destination = new URL(bannerLink.href);
+ destination.searchParams.set('icons', '35d');
+ bannerLink.href = destination.href;
+}
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 const grid=document.getElementById('grid');
 const status=document.getElementById('result-status');
@@ -96,7 +105,10 @@ function renderGames(message=''){
  if(storageFailed)status.textContent+=' '+text('storageUnavailable');
  visible.forEach(game=>{
   const name=text(game.id);
-  const url=game.folder+'/' + (game.status==='preview' ? '?preview=1' : '');
+  const params = new URLSearchParams();
+  if (game.status === 'preview') params.set('preview','1');
+  if (creatorIcons && game === starJourney) params.set('icons','35d');
+  const url = game.folder + '/' + (params.size ? '?' + params.toString() : '');
   const card=document.createElement('article');card.className='game-card';card.dataset.gameId=game.id;
   const cover=document.createElement('a');cover.className='game-cover';cover.href=url;cover.target='_blank';cover.rel='noopener noreferrer';cover.tabIndex=-1;cover.setAttribute('aria-hidden','true');
   cover.append(collectionIcon(game));

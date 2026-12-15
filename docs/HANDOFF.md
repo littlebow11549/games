@@ -1,5 +1,9 @@
 # 專案交接入口
 
+[給 LilinS：玩家定案基準、美術指南、原版實拍與下一張交稿](handoffs/LILINS-STAR-JOURNEY-UI.md)
+
+[《星之旅途》35d 創世神入口原寸實拍、底部導覽保留原版](handoffs/2026-12-15-star-journey-icons-35d.md)
+
 [《星之旅途》12a 星門樂譜・驛站、人物誌及招募試聽](handoffs/2026-12-15-star-journey-music.md)
 
 [《無盡之戰》J3 評測確認框與素材預下載](handoffs/2026-12-15-endless-war-preload-j3.md)

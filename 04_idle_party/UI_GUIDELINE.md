@@ -1,8 +1,37 @@
 # 星之旅途 · 遊戲 UI 設計指南
 
-修訂 1，工單 32，適用第四款遊戲、GM 入口與星石出納。新功能在開始製作時選定畫面所屬元件，提交時附同狀態的手機實拍。設計基準來自十連結果頁：標題先說明玩家剛做了什麼，底部列出持有資源，玩家在同一畫面決定下一步。
+修訂 2，工單 32，適用第四款遊戲、GM 入口與星石出納。新功能在開始製作時選定畫面所屬元件，提交時附同狀態的手機實拍。十連結果頁提供交易與結算的操作基準。美術以玩家調整後的正式 H5 畫面及下列指定參考為準。
 
 [查看元件與實機對照](../docs/art-requests/star-journey-ui-guideline.webp)
+
+## 已定案的視覺基準
+
+以正式版 R3.4.2 普通入口的截圖建立對照。前三張分別是皇座入口、編隊、商城，同為 390 × 844 CSS px。底欄另附五種選中狀態的原尺寸圖。
+
+[<img src="assets/records/ui-baseline/entry.webp" width="180" alt="正式皇座入口">](assets/records/ui-baseline/entry.webp)　[<img src="assets/records/ui-baseline/party.webp" width="180" alt="正式隊伍卡冊">](assets/records/ui-baseline/party.webp)　[<img src="assets/records/ui-baseline/shop.webp" width="180" alt="正式商城">](assets/records/ui-baseline/shop.webp)
+
+| 玩家指定的參考 | LilinS 要比對的畫面關係 |
+|---|---|
+| [《伊甸之魂》異種卡冊全圖](assets/source/pic/reference/08-eden-alien.png)與[玩家圈出的放大圖](assets/source/pic/reference/10-eden-alien-detail.png) | 第一眼看見角色臉與代表道具，四個席位跨過看板下緣，視線再落到四欄卡冊。參考圖的紫色立繪、白色下區讓上下區很好區分。本作正式卡冊是墨底，改稿先用人物大小、明暗分區與留白改善辨識；淺紙色卡冊屬待比較的提案。 |
+| [黑底黃選中](assets/source/pic/reference/12-yellow-circle.png)、[漫畫切角](assets/source/pic/reference/13-comic-wedge.png)、[彩色功能圖示](assets/source/pic/reference/14-fantasia.png) | 正式五鍵依序是羅盤、雙卡、手記、星券、棚店。每顆有自己的實色輪廓、深外框與常駐中文。亮色選中牌抬高之後，其他四顆仍能辨識。 |
+| [商城商品卡](assets/source/pic/reference/06-eden-shop.png)、[購石列](assets/source/pic/reference/15-z-stone.png) | 商品圖先讓玩家認出買什麼，數量、價格和確認動作相鄰。保留星石購買與招募扣費的不同情境。 |
+| [粉墨字標參考](assets/source/pic/reference/24-fashion-leap.png)與[前傾標語](assets/source/pic/reference/18-goal.png) | 入口行動用有方向感的粗字、完整字腔和切角底。內文、數量及倒數維持清楚的黑體。 |
+
+### 原版手機尺寸
+
+| 元件 | 320 × 568 | 390 × 844 |
+|---|---:|---:|
+| 一般底鍵／選中底鍵 | 約 58 × 47／58 × 51 px | 約 72 × 58／72 × 64 px |
+| 一般圖／選中圖 | 29 × 26／33 × 30 px | 38 × 35／43 × 40 px |
+| 編隊卡冊 | 在小手機檢查標籤及操作區 | 角色看板約 270 px 高，四欄卡片約 87 × 149 px |
+
+尺寸為當版量測，設計驗收使用 CSS 像素及 1× 截圖。卡面稀有度框表達卡種，2px 青框表達玩家挑選，席位另有「前1、後1、選定」文字。正式元件內的中文與功能含義相符，再比較色彩和裝飾。[320 原版底列](assets/records/ui-baseline/field-320.webp) · [390 原版底列](assets/records/ui-baseline/field-390.webp) · [五態對照](assets/records/ui-baseline/dock-original.png)
+
+### 改稿與簽核
+
+先選一個可重現的玩家狀態。用同尺寸、同角色、同一選中鍵把正式畫面和候選畫面並列，旁放對應的玩家參考原圖。總監需指出縮到手機後，哪個物件先被看到、功能靠哪個輪廓辨識，以及改稿改善了什麼。技術驗收另核對點擊、選中、返回與文字可讀性。第一輪由 LilinS 交付 390 寬隊伍卡冊與 320 寬底列給玩家審圖。
+
+35-02 全金紫細線徽章已由玩家退回。35-01 創世神入口圖示為獨立候選，月冠與金線只屬該入口的角色造型。正式遊戲採用上述五枚原圖。[LilinS 接手清單](../docs/handoffs/LILINS-STAR-JOURNEY-UI.md)
 
 ## 直式遊戲框
 
@@ -25,7 +54,7 @@
 
 | 元件 | 生產規則 | 遊戲中的例子 |
 |---|---|---|
-| 主要動作 | 同一個決策區只突出一個下一步。金底、深字，動詞在上、消耗緊鄰；點擊面至少 44 × 44 CSS px。 | 再抽十次、確認購買、確認登記 |
+| 主要動作 | 同一個決策區只突出一個下一步。交易確認採金底深字；開始／繼續遠征使用定案的粉墨字標。動詞與消耗相鄰，點擊面至少 44 × 44 CSS px。 | 再抽十次、確認購買、確認登記 |
 | 次要動作 | 有實底或描邊，背景安靜，與主動作並列時保持文字對比。 | 再抽一次、返回卡池、取消 |
 | 頁籤 | 選中時同時改變邊線、底面及選取語意。關閉與返回保留中文或可讀名稱。 | 四個卡池、裝備分類、底部導覽 |
 | 不可用／忙碌 | 明示原因或剩餘時間。扣款、掃蕩、派發等交易每次只送一次。鍵盤焦點在畫面更新後保留。 | 餘額不足、冷卻、已達每日上限 |
