@@ -232,3 +232,29 @@ body.entry-admitted main .cover.paused p {color:var(--sj-muted)}
 #panel .kit-bag.kit-bag-full {background:#45242c;border-color:#e0786b}
 #panel .kit-bag-warn {color:#ffc2b8}
 #panel .kit-bag-tier select {background:var(--sj-raised);color:var(--sj-text);border-color:var(--sj-line)}
+
+/* Card-only inspector. The five main tabs and all card/drag hit areas are unchanged. */
+#panel .hero-detail {display:grid;gap:10px;margin:12px 0 16px;padding:10px;scroll-margin-top:52px;color:var(--sj-text,#fff6e4);background:#251b30;border:1px solid var(--sj-line,#a98baa);border-radius:12px}
+#panel .hero-detail-head {display:grid;grid-template-columns:54px minmax(0,1fr) 44px;align-items:center;gap:9px}
+#panel .hero-detail-head img {width:54px;height:62px;object-fit:cover;border:1px solid var(--sj-line);border-radius:8px}
+#panel .hero-detail-head h3 {font-size:clamp(16px,4.3vw,23px);line-height:1.2;margin:3px 0;color:var(--sj-title,#ffdfa1);text-wrap:balance;scroll-margin-top:55px}
+#panel .hero-detail-head p {display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;margin:0}
+#panel .hero-detail small {color:#d8cbdc}
+#panel .hero-detail-head button {width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #17121f;background:var(--ds-plate-standard,#e8ddf7);color:var(--ds-text-standard,#2d1942);font-size:20px;font-weight:900}
+#panel .hero-detail :is(.hero-detail-stars,.hero-detail-gear,.hero-detail-locked) {padding:9px;background:#352840;border:1px solid #6e5878;border-radius:9px;margin:0}
+#panel .hero-detail :is(.hero-detail-stars,.hero-detail-gear)>header {display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+#panel .hero-detail h4 {font-size:14px;margin:0;color:#fff6e4}
+#panel .hero-detail-stars strong {font-size:16px;color:var(--sj-title,#ffdfa1)}
+#panel .hero-detail .star-track {gap:6px;padding-block:5px}
+#panel .hero-detail-gear ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;margin:6px 0 0;padding:0}
+#panel .hero-detail-gear li {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:5px;min-height:48px;padding:4px;border:1px solid #806989;border-radius:5px;color:#fff6e4;background:#261e31}
+#panel .hero-detail-gear li[data-equipped="false"] {background:#352c40;border-color:#6e5b78}
+#panel .hero-detail-gear li div+div {display:grid;gap:1px;min-width:0}
+#panel .hero-detail-gear li small,#panel .hero-detail-gear li div+div span {font-size:10px;line-height:1.2}
+#panel .hero-detail-gear li strong {font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+#panel .hero-detail-gear-art {display:grid;place-items:center;width:28px;height:28px;border:1px solid #8a7196;border-radius:4px}
+#panel .hero-detail-gear-art>* {width:25px;height:25px;display:grid;place-items:center;object-fit:contain;position:relative}
+#panel .hero-detail-extra {padding:0 8px;border:1px solid #6e5878;border-radius:8px;background:#2f243b}
+#panel .hero-detail-extra summary {min-height:44px;align-content:center;font-size:13px;font-weight:850;color:#fff6e4;cursor:pointer}
+#panel .hero-detail-extra .atlas-skill,#panel .hero-detail-extra .star-growth {margin:0 0 8px}
+#panel .hero-detail .hero-detail-guide {width:max-content;min-height:44px;white-space:nowrap;color:#2d1942;background:#efe4ff;border:1px solid #ac98bd;border-radius:7px;padding:5px 10px}

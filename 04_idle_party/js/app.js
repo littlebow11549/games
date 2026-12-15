@@ -8,12 +8,12 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261216-dungeon-reset10';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-skill-mode1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-dungeon-reset10';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-hero-detail1';
 import {mountPartyDrag} from './party-drag.js?v=20261216-dungeon-reset10';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-rainbow-pool1';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-dungeon-reset10';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-hero-detail1';
 import {openSession} from './session.js?v=20261216-dungeon-reset10';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-dungeon-reset10';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
@@ -62,7 +62,7 @@ function maybeShowSellReport(view) {
   dialog.showModal();
 }
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
-let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
+let trainer, trainee, inspectId, detailOpen=false, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 const targetKey=seasonKeys({dev,preview}).target;
 let featuredTarget=getBannerInfo('featured').featured.id;
 try {
@@ -252,9 +252,10 @@ function paint(view) {
       return;
     }
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
+    const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId]]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,detailOpen,detailState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -441,7 +442,9 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
-    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned);return;
+    const expanded=b.querySelector('.hero-detail')?.dataset.inspected===inspectId?
+      [...b.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
+    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);return;
   }
   const regular = ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity));
   const top = regular.filter(h=>h.rarity==='UR');
@@ -474,6 +477,7 @@ function resumeMarch() {
 }
 function openPanel(type,heroId=null){
   result=null;
+  detailOpen=false;
   el('pool-order').hidden=true;
   el('pool-order').replaceChildren();
   if(type==='station')void syncDevice();
@@ -568,10 +572,18 @@ document.addEventListener('click',event=>{
     el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
   } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
   else if(btn.dataset.inspect){
-    inspectId=btn.dataset.inspect;
+    inspectId=btn.dataset.inspect;detailOpen=true;
     paint(session.snapshot());
-    el('panel-body').scrollTop=0;
-    el('panel-body').querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
+    const detail=el('panel-body').querySelector('#hero-detail-title');
+    detail?.focus({preventScroll:true});
+    detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
+  }
+  else if(btn.hasAttribute('data-close-hero-detail')){
+    detailOpen=false;
+    paint(session.snapshot());
+    const card=el('panel-body').querySelector('[data-inspect="'+inspectId+'"]');
+    card?.focus({preventScroll:true});
+    card?.scrollIntoView({block:'nearest'});
   }
   else if(btn.dataset.featuredTarget){
     if (!getBannerInfo('featured',Date.now(),btn.dataset.featuredTarget)) return;
@@ -614,7 +626,7 @@ document.addEventListener('click',event=>{
   else if (btn.dataset.ticketDraw && dialogMode==='draw' && drawCurrency==='ticket') act('draw',{count:Number(btn.dataset.ticketDraw)});
   else if (btn.dataset.stoneDraw && (dialogMode!=='draw' || drawCurrency==='stone')) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
   else if(btn.id==='dismiss')el('panel').close();
-  else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
+  else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);detailOpen=false;inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
   else if(btn.hasAttribute('data-auto-preview')){
     const view=session.snapshot();
     if(view.readOnly || view.phase==='battle')return;
@@ -669,13 +681,13 @@ function setRosterFilter(show) {
   showUnowned=show;
   if(!session)return;
   const v=session.snapshot();
-  if(!show && !v.owned.includes(inspectId)) inspectId=v.party[slot].id;
+  if(!show && !v.owned.includes(inspectId)) {inspectId=v.party[slot].id;detailOpen=false;}
   if(dialogMode==='roster') paint(v);
 }
 window.addEventListener('storage', event=>{
   if(event.key===rosterFilterKey || event.key===null) setRosterFilter(event.newValue==='yes');
 });
-el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;});
+el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;detailOpen=false;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function syncDevice() {
@@ -737,6 +749,7 @@ async function boot(){
   }
   mountPartyDrag(el('panel'),()=>session.snapshot(),payload=>{
     slot=payload.slot;
+    detailOpen=false;
     inspectId=payload.id;
     formationPreview=null;
     act('swap',payload);

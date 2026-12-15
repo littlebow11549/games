@@ -1,6 +1,7 @@
+import {renderEquippedSummary} from './arsenal-ui.js?v=20261216-hero-detail1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261216-next1';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261216-skill-mode1';
-import {renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
+import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
 import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261216-dungeon-reset10';
 
 import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3.3';
@@ -18,7 +19,28 @@ function portraitHeader(hero, q, view) {
     '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button></article>';
 }
 function orderBadgeFor(v,id){const i=v.party.findIndex(h=>h.id===id);return i<0?'':orderBadge(i);}
-export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned) {
+function renderHeroDetail(v,hero,q,expanded) {
+  const owned=q.ok;
+  const {stars,nextCopies,copies}=getBreakthrough(v,hero);
+  const starsArt=Array.from({length:7},(_,i)=>'<i class="star-node'+(i<stars?' lit':'')+'"></i>').join('');
+  const collection=q.active?'上陣':'候補';
+  const rankLabel=hero.rarity;
+  const open=name=>expanded.includes(name)?' open':'';
+  return '<section class="hero-detail" id="hero-detail" data-inspected="'+hero.id+'" aria-labelledby="hero-detail-title">'+
+    '<header class="hero-detail-head"><img src="'+portrait(hero.id)+'" alt="" width="54" height="62">'+
+    '<div><p><b class="recruit-rank" data-rarity="'+rankLabel+'">'+rankLabel+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+hero.role+'</span></p>'+
+    '<h3 id="hero-detail-title" tabindex="-1">'+hero.name+'</h3><small>'+(owned?'Lv.'+q.level+' · '+collection:'尚未招募')+'</small></div>'+
+    '<button type="button" data-close-hero-detail aria-label="關閉角色詳情">×</button></header>'+
+    (owned?'<section class="hero-detail-stars" aria-label="突破 '+stars+' 星"><header><h4>目前突破</h4><strong>'+stars+
+      ' 星'+(stars===7?' · 滿突':'')+'</strong></header><div class="star-track" aria-hidden="true">'+starsArt+'</div><small>'+
+      (nextCopies?'距 '+(stars+1)+' 星還差 '+Math.max(0,nextCopies-copies)+' 張':'同角色累計招募 '+copies+' 張')+'</small></section>'+
+      renderEquippedSummary(v,hero):'<p class="hero-detail-locked">尚未招募，沒有突破進度或穿戴裝備。</p>')+
+    '<details class="hero-detail-extra" data-detail-fold="skills"'+open('skills')+'><summary>角色招式</summary><div class="atlas-skill">'+
+    renderSkillBook(hero,starPassives(v,hero.id).cooldown)+'</div></details>'+
+    (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果</summary>'+renderBreakthrough(v,hero)+'</details>':'')+
+    '<button class="source-link hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></section>';
+}
+export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned, detailOpen=false, expanded=[]) {
   const seat=v.party[slot];
   const capacity=rosterCapacity(v.owned);
   const candidates=ROSTER.map(h=>({hero:h,quote:getTrainingQuote(v,h.id)}))
@@ -28,14 +50,12 @@ export function renderRoster(v, slot, recommendation, sort, selectedId, showUnow
   const q=getTrainingQuote(v,hero.id);
   const locked=v.readOnly||v.sideRun?.status==='battle';
   const seats=v.party.map((h,i)=>'<button data-slot-select="'+i+'" data-member="'+h.id+'" aria-label="選擇'+h.name+'的席位" aria-pressed="'+(slot===i)+'"><img src="'+portrait(h.id)+'" alt="">'+orderBadge(i)+'<span class="ds-seat-caption">'+(i<2?'前':'後')+(i%2+1)+(slot===i?' · 選定':'')+'</span></button>').join('');
-  const cards=candidates.map(({hero:h,quote:t})=>'<button class="atlas-card recruit-framed" data-rarity="'+h.rarity+'" data-member="'+h.id+'" data-inspect="'+h.id+'" data-owned="'+t.ok+'" data-rank="'+h.rarity+'" aria-pressed="'+(hero.id===h.id)+'" aria-label="查看'+h.name+'，'+h.rarity+'"><div class="atlas-face"><img src="'+portrait(h.id)+'" alt="">'+idPlate(h)+orderBadgeFor(v,h.id)+'</div><strong>'+h.name+'</strong><small>'+(t.ok?'Lv.'+t.level+' · '+(t.active?'上陣':'候補'):h.limitedOnly?'限定 · 未招募':'未招募')+'</small></button>').join('');
+  const cards=candidates.map(({hero:h,quote:t})=>'<button class="atlas-card recruit-framed" data-rarity="'+h.rarity+'" data-member="'+h.id+'" data-inspect="'+h.id+'" aria-controls="hero-detail" aria-expanded="'+(detailOpen&&hero.id===h.id)+'" data-owned="'+t.ok+'" data-rank="'+h.rarity+'" aria-pressed="'+(hero.id===h.id)+'" aria-label="查看'+h.name+'，'+h.rarity+'"><div class="atlas-face"><img src="'+portrait(h.id)+'" alt="">'+idPlate(h)+orderBadgeFor(v,h.id)+'</div><strong>'+h.name+'</strong><small>'+(t.ok?'Lv.'+t.level+' · '+(t.active?'上陣':'候補'):h.limitedOnly?'限定 · 未招募':'未招募')+'</small></button>').join('');
   return '<div class="atlas sj-roster">'+portraitHeader(hero,q,v)+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+
     '<section class="atlas-sheet">'+
     '<div class="atlas-commands">'+recommendation+'<button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">隊員裝備</button></div>'+
     '<div class="ds-roster-tools"><label class="roster-filter"><input type="checkbox" data-party-unowned '+(showUnowned?'checked':'')+'><span class="ds-filter-mark" aria-hidden="true"></span><span>顯示未招募隊員</span></label><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-title"><h3>✦　隊員卡冊</h3><small>持有 '+capacity.used+'／'+capacity.limit+' 人</small></div><p class="party-drag-help">'+(locked?'目前無法換人':'手機長按已招募的隊員卡，或用滑鼠拖曳，放到上方同排席位。')+'</p><div class="atlas-grid">'+cards+'</div>'+
-    '<div class="atlas-skill">'+renderSkillBook(hero,starPassives(v,hero.id).cooldown)+
-    '<button class="source-link" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></div>'+
-    renderBreakthrough(v,hero) + '</section></div>';
+    (detailOpen?renderHeroDetail(v,hero,q,expanded):'<div id="hero-detail" hidden></div>')+'</section></div>';
 }
 
 export function mountTraining(root, view, preferredId, session) {

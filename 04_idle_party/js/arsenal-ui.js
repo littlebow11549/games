@@ -122,6 +122,30 @@ function effect(item) {
   return [item.attack && '普攻 +' + item.attack,item.guard && '減傷 +' + item.guard].filter(Boolean).join(' · ');
 }
 
+// Read-only exact loadout for the card inspector. Do not include spare gear.
+export function renderEquippedSummary(view,hero) {
+  const weapons=getArmory(view);
+  const gear=getGearStock(view);
+  const rows=kitSlots.map(slot=>{
+    const weapon=slot.id==='weapon';
+    const copy=weapon?view.equippedWeapons?.[hero.id]:view.equippedGear?.[slot.id]?.[hero.id];
+    const items=weapon?weapons:gear.filter(item=>item.slot===slot.id);
+    const item=items.find(item=>{
+      const prefix=item.id+':';
+      if(typeof copy!=='string'||!copy.startsWith(prefix))return false;
+      const n=Number(copy.slice(prefix.length));
+      return Number.isSafeInteger(n)&&n>0&&n<=item.count&&copy===prefix+n;
+    });
+    return {slot,item};
+  });
+  const count=rows.filter(row=>row.item).length;
+  return '<section class="hero-detail-gear" aria-label="目前裝備"><header><h4>目前裝備</h4><span>'+count+'／6 件</span></header><ul>'+
+    rows.map(({slot,item})=>'<li data-detail-slot="'+slot.id+'" data-equipped="'+Boolean(item)+'">'+
+      '<div class="hero-detail-gear-art">'+(item?gearArt({...item,slot:slot.id}):'<span aria-hidden="true">–</span>')+'</div>'+
+      '<div><small>'+slot.label+(item?' · '+safe(item.rarity):'')+'</small><strong>'+(item?safe(item.name):'未裝備')+'</strong>'+
+      (item&&effect(item)?'<span>'+safe(effect(item))+'</span>':'')+'</div></li>').join('')+'</ul></section>';
+}
+
 function gearAction(item, copyId, target, label, locked) {
   return '<span data-armory-row><input type="hidden" data-equip-hero value="' + safe(target) + '"><button type="button" data-equip-' +
     (item.slot === 'weapon' ? 'weapon' : 'gear') + '="' + safe(copyId) + '"' + (locked ? ' disabled' : '') +
