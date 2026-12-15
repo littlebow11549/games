@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import {createState, advance, offlineRates} from '../js/model.js';
+import {materialStatus} from '../js/material-expeditions.js';
+import {openSession} from '../js/session.js';
+
+globalThis.document=Object.assign(new EventTarget(),{hidden:false});
+globalThis.window=new EventTarget();
+const key='idle_party.save.season-r3.v1';
+const storage=new Map();
+let refuseSave=false;
+Object.defineProperty(globalThis,'localStorage',{value:{
+  getItem:k=>storage.get(k)??null,
+  setItem(k,v){if(refuseSave)throw Error('full');storage.set(k,v);}
+}});
+let wall=Date.UTC(2026,11,15,1), mono=0;
+Date.now=()=>wall;
+Object.defineProperty(globalThis,'performance',{value:{now:()=>mono}});
+const saved=createState();
+Object.assign(saved,{stage:10,bestDistance:900,distance:900,savedAt:wall});
+storage.set(key,JSON.stringify(saved));
+const primary=await openSession(), reader=await openSession();
+assert.equal(reader.snapshot().readOnly,true);
+const current=primary.snapshot();
+const expected=structuredClone(current);
+const {today,revision}=materialStatus(current);
+assert.equal(primary.command('materialStart',{stageId:'treasury',day:today,revision}).ok,true);
+const order=()=>{
+  const state=primary.snapshot();
+  return primary.command('materialTurn',{runId:state.materialRun.id,revision:state.materialLedger.revision});
+};
+assert.equal(order().ok,true);
+function frame(seconds) {
+  wall+=seconds*1000;mono+=seconds*1000;
+  primary.tick(seconds);
+  reader.tick(seconds);
+  advance(expected,seconds);
+}
+for(let n=0;n<7;n++)frame(1);
+assert.ok(primary.snapshot().distance>900 && primary.snapshot().enemy);
+assert.deepEqual(primary.snapshot().party,expected.party);
+assert.deepEqual(primary.snapshot().trailXpRemainders,expected.trailXpRemainders);
+assert.equal(primary.snapshot().coins,expected.coins);
+assert.equal(primary.snapshot().materialRun.remaining,0);
+assert.equal(primary.snapshot().materialLedger.spent,1);
+assert.equal(order().ok,true);
+const beforePause=structuredClone(primary.snapshot());
+wall+=750;mono+=750;
+primary.tick(.75,{field:false});
+assert.equal(primary.snapshot().distance,beforePause.distance);
+assert.deepEqual(primary.snapshot().party,beforePause.party);
+assert.ok(primary.snapshot().materialRun.remaining<beforePause.materialRun.remaining);
+const preOffline=structuredClone(primary.snapshot());
+await reader.close();
+await primary.close();
+const baseline=JSON.parse(storage.get(key));
+wall+=15*3600000;mono+=15*3600000;
+refuseSave=true;
+const denied=await openSession();
+assert.equal(denied.snapshot().storageFailure,true);
+assert.equal(denied.snapshot().readOnly,true);
+assert.equal(denied.snapshot().coins,baseline.coins);
+assert.equal(JSON.parse(storage.get(key)).savedAt,baseline.savedAt);
+await denied.close();
+refuseSave=false;
+const resumed=await openSession();
+const report=resumed.snapshot().offline;
+assert.equal(report.awaySeconds,15*3600);
+assert.equal(report.seconds,12*3600);
+assert.equal(report.capped,true);
+assert.equal(report.coins,offlineRates(preOffline).coinsPerHour*12);
+assert.equal(report.heroes.length,4);
+assert.ok(report.heroes.every(h=>h.xpGained===offlineRates(preOffline).xpPerHour*12));
+assert.equal(resumed.snapshot().coins,baseline.coins+report.coins);
+assert.deepEqual(resumed.snapshot().materialRun,baseline.materialRun);
+assert.deepEqual(resumed.snapshot().materialLedger,baseline.materialLedger);
+assert.equal(resumed.snapshot().stage,preOffline.stage);
+const after=structuredClone(resumed.snapshot());
+resumed.tick(1); // An animation timestamp from before the offline settlement.
+assert.deepEqual(resumed.snapshot().party,after.party);
+assert.deepEqual(resumed.snapshot().materialRun,after.materialRun);
+const follower=await openSession();
+assert.equal(follower.snapshot().readOnly,true);
+assert.equal(follower.command('materialLeave',{}).ok,false);
+await resumed.close();
+for(let n=0;follower.snapshot().readOnly && n<150;n++)await new Promise(r=>setTimeout(r,3));
+assert.equal(follower.snapshot().readOnly,false);
+assert.equal(follower.snapshot().offline,null);
+assert.equal(follower.snapshot().lastOffline.settledAt,report.settledAt);
+assert.deepEqual(follower.snapshot().party,after.party);
+assert.equal(follower.snapshot().coins,after.coins);
+await follower.close();
+const repeated=await openSession();
+assert.equal(repeated.snapshot().coins,after.coins);
+assert.equal(repeated.snapshot().offline,null);
+await repeated.close();
+console.log('PASS field and manual material share one foreground interval; paused field freezes; hidden time yields only capped trail settlement; failed save, two tabs, handoff, immediate refresh and stale frames never duplicate payouts');

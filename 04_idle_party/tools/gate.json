@@ -39,6 +39,10 @@
         {
           "id": "device-registration-test",
           "cmd": "python3 04_idle_party/tools/device-registration-test.py"
+        },
+        {
+          "id": "offline-session-test",
+          "cmd": "node 04_idle_party/tools/offline-session-test.mjs"
         }
       ]
     },
@@ -63,6 +67,18 @@
         {
           "id": "side-expeditions-test",
           "cmd": "node 04_idle_party/tools/side-expeditions-test.mjs"
+        },
+        {
+          "id": "material-expedition-test",
+          "cmd": "node 04_idle_party/tools/material-expedition-test.mjs"
+        },
+        {
+          "id": "material-expedition-gui-test",
+          "cmd": "python3 04_idle_party/tools/material-expedition-gui-test.py"
+        },
+        {
+          "id": "world-route-gui-test",
+          "cmd": "python3 04_idle_party/tools/world-route-gui-test.py"
         }
       ]
     },
@@ -113,6 +129,10 @@
         {
           "id": "summon-journal-test",
           "cmd": "python3 04_idle_party/tools/summon-journal-test.py"
+        },
+        {
+          "id": "draw-layout-test",
+          "cmd": "python3 04_idle_party/tools/draw-layout-test.py"
         }
       ]
     },
@@ -141,6 +161,10 @@
         {
           "id": "party-drag-test",
           "cmd": "python3 04_idle_party/tools/party-drag-test.py"
+        },
+        {
+          "id": "offline-return-test",
+          "cmd": "python3 04_idle_party/tools/offline-return-test.py"
         }
       ]
     },

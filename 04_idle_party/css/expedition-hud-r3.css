@@ -1,0 +1,140 @@
+/* Brass, vellum and enamel instruments from the waystation. */
+.top {
+  --hud-brass:#d4ac67;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; min-height:48px; padding:var(--safe-top) 10px 0;
+  color:#fff2d0;
+  border-block:1px solid #b99a61; border-top-color:#667771;
+  background:radial-gradient(ellipse at 6% 0,#51716c65,transparent 45%),
+    repeating-linear-gradient(112deg,transparent 0 22px,#8bb4a406 23px 24px,transparent 25px 40px),
+    linear-gradient(105deg,#203335,#172b32 55%,#283a3a);
+  box-shadow:inset 0 -2px #182626,inset 0 -3px #8a79565c;
+}
+.top .station-trigger {
+  min-height:44px; flex:none; padding:0 5px 0 0; gap:4px;
+  color:#f9eacc; border:0; background:transparent;
+  font-size:12px; letter-spacing:.03em; line-height:1;
+}
+.top .station-trigger img {
+  width:30px; height:30px; object-fit:cover; border:1px solid #ddba79;
+  border-radius:50%; box-shadow:0 0 0 2px #233d3c,0 0 0 3px #958356;
+}
+.top .wallet {
+  display:flex; align-items:center; justify-content:flex-end; min-width:0;
+  gap:clamp(4px,1.5vw,9px); margin:0; padding:0;
+}
+/* Keep the visible currency name in reading order after its balance. */
+.top .wallet > :is(span,button) {
+  --hud-item-size:28px; position:relative; display:grid; flex:0 1 auto;
+  grid-template-columns:minmax(12px,var(--hud-item-size)) max-content; grid-auto-flow:row;
+  grid-template-rows:max-content max-content; align-content:center; align-items:center;
+  justify-items:start; min-height:44px; min-width:44px; column-gap:4px;
+  padding:2px 4px; margin:0; border:0; border-radius:4px;
+  background:none; box-shadow:none; color:#cbdcd7;
+  font:650 10px/1.1 system-ui,sans-serif; white-space:nowrap; text-align:start;
+}
+.top .wallet > :is(span,button)::before {
+  content:""; grid-row:1/3; grid-column:1; width:100%; max-width:var(--hud-item-size); aspect-ratio:1;
+  background:var(--hud-item) center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px #091d20);
+}
+.top .wallet > :first-child {--hud-item:url('../assets/runtime/pic/expedition-hud/coin.webp')}
+.top .wallet > [data-open="shop"] {--hud-item:url('../assets/runtime/pic/expedition-hud/starstone.webp')}
+.top .wallet > [data-open="draw"] {--hud-item:url('../assets/runtime/pic/expedition-hud/ticket.webp')}
+.top .wallet strong {
+  grid-column:2; grid-row:1; color:#fff8e9; font:750 15px/1.15 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:-.035em; text-shadow:0 1px 2px #11242b;
+}
+.top .wallet button:hover,.top .station-trigger:hover {background-color:#c4d8c414}
+.top .wallet button:active,.top .station-trigger:active {background-color:#c4d8c428}
+main .trail-header {border:0; gap:4px}
+main .trail-header > div {
+  position:relative; padding:5px 22px 6px 11px;
+  color:#f9f4e3; clip-path:polygon(0 0,100% 0,calc(100% - 8px) 48%,100% 100%,0 100%);
+  border-inline-start:2px solid #d0ad6f;
+  background:linear-gradient(90deg,#1b3137f2,#254245df 72%,#243a3aca);
+}
+main #map-count {font:650 10px/1.15 system-ui,sans-serif; color:#d4cfad}
+main .trail-header h1 {
+  color:#fff8e4; font:750 20px/1.12 "Noto Serif TC","Songti TC",serif;
+  letter-spacing:.05em; margin:1px 0 0; text-shadow:0 1px 2px #0a181d;
+}
+main .trail-header #field-map, main #pause, main .cover.paused #start {
+  position:relative; isolation:isolate; display:inline-flex; flex:none; gap:4px;
+  align-items:center; justify-content:center; min-height:44px; min-width:44px;
+  border:0; background:none; box-shadow:none; border-radius:9px;
+  font:750 12px/1.15 system-ui,sans-serif; letter-spacing:.015em; font-style:normal;
+}
+main .trail-header #field-map {
+  padding:0 12px 0 5px; color:#3a3432; text-shadow:0 1px #fff1c5;
+}
+main .trail-header #field-map::before, main #pause::before, main .cover.paused #start::before {
+  content:""; position:absolute; z-index:-1; inset:6px 0; pointer-events:none;
+  clip-path:none; border-radius:9px 15px 15px 9px;
+  border:1px solid #c09b5b; box-shadow:inset 0 0 0 2px #e4cc9d,0 2px 4px #14202270;
+  background:linear-gradient(165deg,#fff2ce,#e2c38b);
+}
+main .trail-header #field-map::after, main #pause::after, main .cover.paused #start::after {
+  order:-1; content:""; position:relative; width:36px; height:36px; flex:none;
+  background:url('../assets/runtime/pic/expedition-hud/route-map.webp') center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px #493b3460);
+}
+main .map-top {align-items:flex-start}
+main .map-top #phase,main .map-top #range {
+  display:inline-flex; align-items:center; gap:5px; min-height:22px;
+  color:#eff4dd; padding:2px 7px; border:0; border-radius:0 7px 7px 0;
+  background:linear-gradient(97deg,#182f30f5,#193b3bcf);
+  font:700 11px/1.2 system-ui,sans-serif; letter-spacing:.02em;
+}
+main .map-top #phase::before {
+  content:""; width:5px; aspect-ratio:1; transform:rotate(45deg);
+  background:#8ae0c4; box-shadow:0 0 0 1px #3d7268;
+}
+main .map-top #range {
+  position:relative; min-height:25px; margin:0 3px 0 0; padding:2px 8px 2px 26px;
+  border:1px solid #bb9b65; border-radius:4px 9px 9px 4px;
+  background:linear-gradient(120deg,#2a4142,#26383a); color:#ffe5ad;
+}
+main .map-top #range::before {
+  content:""; position:absolute; left:-5px; top:50%; width:30px; height:30px; transform:translateY(-50%);
+  background:url('../assets/runtime/pic/expedition-hud/milestone.webp') center/contain no-repeat;
+}
+main #pause, main .cover.paused #start {
+  padding:0 11px 0 2px; color:#ffebbb; text-shadow:0 1px 2px #14252b;
+}
+main #pause::before, main .cover.paused #start::before {
+  inset:7px 0 7px 13px; border-radius:3px 15px 15px 3px;
+  border-color:#b09b6e; background:linear-gradient(160deg,#334e50,#20343b);
+  box-shadow:inset 0 0 0 2px #314341,0 1px 4px #14202266;
+}
+main #pause::after {background-image:url('../assets/runtime/pic/expedition-hud/pause-seal.webp');width:32px;height:32px}
+main .cover.paused #start::after {background-image:url('../assets/runtime/pic/expedition-hud/resume-seal.webp');width:32px;height:32px}
+main #pause:disabled {opacity:.68}
+main .cover.paused > div {
+  border:1px solid #a58b61; border-radius:3px 12px 4px 12px; clip-path:none;
+  background:linear-gradient(112deg,#1c3438f5,#223738f5 75%,#324e47f5);
+}
+main .cover.paused h2 {color:#f6e7c3}
+main .cover.paused p {color:#d9e9dc}
+.top button:focus-visible,main :is(#pause,.trail-header button,.cover.paused #start):focus-visible {
+  outline:2px solid #fff0a6; outline-offset:-2px; background-color:#37615a;
+}
+@media(min-height:501px) {
+  main .trail-header {min-height:54px; padding:5px 9px; background:none}
+  main .map-top {top:59px;left:10px;right:9px}
+}
+@media(max-width:355px) {
+  .top {padding-inline:7px; gap:3px}
+  .top .station-trigger {padding:0 2px; letter-spacing:0}
+  .top .wallet {gap:1px}
+  .top .wallet > :is(span,button) {--hud-item-size:23px; column-gap:2px; padding-inline:3px}
+  .top .wallet strong {font-size:12.5px}
+}
+@media(max-height:500px) {
+  .top {min-height:44px}
+  main .trail-header {padding-block:0;background:#213a3d}
+  main .trail-header > div {padding-block:2px}
+  main .trail-header h1 {font-size:16px}
+  main .map-top #phase,main .map-top #range {min-height:18px;font-size:10px}
+  main .map-top #range::before {width:22px;height:22px;left:0}
+}

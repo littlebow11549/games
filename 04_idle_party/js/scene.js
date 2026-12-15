@@ -1,5 +1,5 @@
-import { getDungeon } from './dungeons.js?v=20261215-R3';
-import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3';
+import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
+import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
@@ -393,7 +393,8 @@ export function createScene(canvas, {stageArt = null} = {}){
     if(destroyed||!c)return;
     const w=canvas.clientWidth||canvas.width||360, h=canvas.clientHeight||canvas.height||300;
     const dpr=Math.min(window.devicePixelRatio||1,2);
-    const dungeon=getDungeon(state.sideSceneStage || state.stage);
+    const dungeon=getWorldDungeon(state);
+    if (!stageArt) canvas.toggleAttribute('data-world-field',!state.sideRun && !state.materialRun);
     const districtChanged=view.district!==dungeon.id;
     const resized=w!==view.w||h!==view.h||view.dpr!==dpr;
     if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:1/30)-.001)return;
@@ -513,6 +514,12 @@ export function createScene(canvas, {stageArt = null} = {}){
     const ep=stageArt
       ? [w*.72,h*.66,Math.min(h*.080,w*.067)]
       : project(pathX(foeZ)+.1,terrainHeight(.1,foeZ),foeZ);
+    // New-region bosses occupy the clear outer lane. Approach it gradually so
+    // the patrol remains on the same track when the encounter begins.
+    if (!stageArt && dungeon.index >= 5) {
+      const approach = walking ? Math.max(0, 1 - untilEncounter / 75) : 1;
+      ep[0] += (w * .72 - ep[0]) * approach;
+    }
     if(fighting&&foe||walking){
       objects.push({z:foeZ,draw:()=>{
         const elite=foe?!!foe.elite:state.stage%3===0, wind=Number(foe?.windup)>0;
@@ -522,7 +529,7 @@ export function createScene(canvas, {stageArt = null} = {}){
         if(dungeon.index)districtFoe(c,dungeon.id,elite,foe?.name??dungeon.mobs[dungeon.stageInDungeon-1],lowMotion?0:now,wind);
         else beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));
         c.restore();
-        if(wind&&foe.tell){
+        if(wind&&foe.tell&&(stageArt||!document.getElementById('enemy-tell'))){
           const label=foe.tell,ly=Math.max(stageArt?42:14,ep[1]-s*48);
           c.save();c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';
           const tw=c.measureText(label).width+12;

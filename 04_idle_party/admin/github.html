@@ -1,39 +1,24 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="sj-treasury" data-gm-view="dispatch">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#211b2c"><meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#231b2e">
+  <script>if (location.hash) history.replaceState(null,'',location.pathname+location.search);</script>
   <title>GitHub 正式派發 · 星之旅途</title>
   <link rel="icon" href="../assets/runtime/pic/branding/star-journey-crest-icon-48.png">
-  <link rel="stylesheet" href="admin.css?v=20261215-R3"><link rel="stylesheet" href="github-grants.css?v=20261215-R3">
-  <script type="module" src="github-grants.js?v=20261215-R3"></script>
+  <link rel="stylesheet" href="admin.css?v=20261215-R3.3">
+  <link rel="stylesheet" href="github-grants.css?v=20261215-R3.3">
+  <link rel="stylesheet" href="../css/ui-guide-tokens.css?v=20261215-R3.3">
+  <link rel="stylesheet" href="../css/ui-guide-commerce.css?v=20261215-R3.3">
 </head>
-<body>
-  <header class="mast"><div class="mast-inner"><div class="brand"><img src="../assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="" width="38" height="38"><span>星之旅途</span><i></i><small>驛站管理</small></div><a class="return-link" href="./">返回星石出納</a></div></header>
-  <main class="shell">
-    <header class="banner"><div><h1>GitHub 正式派發</h1><p>核對 R3 玩家代碼，由具寫入權限的管理員登入 GitHub 完成派發。</p></div></header>
-    <div class="gm-grid">
-      <form id="grants" class="panel form-panel" novalidate>
-        <h2>準備派發名單</h2>
-        <div><label for="uids">公開遊玩編號</label><textarea id="uids" rows="4" spellcheck="false" autocomplete="off" placeholder="SJ- 加上 16 位大寫英數代碼，一行一位" aria-describedby="uid-help form-error"></textarea><small id="uid-help" class="hint">由玩家從遊戲複製。可用逗號或換行分隔，重複編號合併計算。</small><button id="lookup" class="tiny" type="button">查詢遊玩編號</button><p id="lookup-state" class="gm-note" role="status" hidden></p><details id="lookup-details" class="recipient-review" hidden><summary>逐號核對結果</summary><ul id="lookup-list" tabindex="0" aria-label="逐號核對結果"></ul></details></div>
-        <div><label for="stone-amount">每人星石</label><input id="stone-amount" type="text" inputmode="numeric" placeholder="1 至 10,000" aria-describedby="form-error"></div>
-        <div><label for="batch">派發批號</label><input id="batch" type="text" autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="batch-help form-error"><small class="hint" id="batch-help">保留這組批號。重試同批時沿用原批號、名單與金額。</small></div>
-        <p id="form-error" class="error" role="alert" hidden></p>
-        <button class="primary" type="submit">核對名單與派發資料</button>
-      </form>
-      <section class="panel gm-result" aria-labelledby="result-title"><h2 id="result-title">正式派發資料</h2>
-        <p id="step-note" class="gm-note" role="status">核對後可取得收件派發碼、每人金額與批號。每批最多 200 人及 100,000 星石。</p>
-        <div id="ready" hidden>
-          <p id="total" class="modal-sum"></p><p id="registry-state" class="gm-note" role="status"></p>
-          <details class="recipient-review"><summary>查看玩家登記狀態</summary><ul id="status-list" tabindex="0" aria-label="玩家登記狀態"></ul></details>
-          <label for="dispatch-codes">收件派發碼 · uids</label><textarea id="dispatch-codes" rows="3" readonly spellcheck="false"></textarea><button type="button" class="tiny" data-copy="dispatch-codes">複製派發碼</button>
-          <div class="gm-values"><div><label for="dispatch-amount">每人金額 · amount</label><input id="dispatch-amount" readonly><button type="button" class="tiny" data-copy="dispatch-amount">複製金額</button></div><div><label for="dispatch-batch">批號 · batch</label><input id="dispatch-batch" readonly><button type="button" class="tiny" data-copy="dispatch-batch">複製批號</button></div></div>
-          <p class="gm-note">登入 GitHub 後選「Run workflow」，貼入上方三欄並送出。工作顯示成功後，玩家再次開啟遊戲即可同步。</p>
-          <a id="workflow" class="primary workflow-link" href="https://github.com/littlebow11549/games/actions/workflows/star-journey-grants.yml" target="_blank" rel="noopener noreferrer">前往 GitHub 正式派發 ↗</a>
-          <p id="copy-status" class="dialog-status" role="status"></p>
-        </div>
-      </section>
-    </div>
+<body class="sj-treasury sj-gate">
+  <main id="gm-gate" class="gm-gate-card" aria-live="polite">
+    <p class="gm-gate-kicker">星之旅途 · 驛站管理</p>
+    <h1>營運登入</h1><p>請從遊戲的完整管理網址登入。</p>
+    <a class="gm-gate-back" href="../">返回遊戲</a>
   </main>
-</body></html>
+  <script type="module">import {mountPanel} from './gm-gate.js?v=20261215-R3.3'; mountPanel();</script>
+</body>
+</html>

@@ -1,30 +1,33 @@
-import {seasonKeys} from './season.js?v=20261215-R3';
-import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3';
-import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3';
-import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3';
-import {mountMusic} from './music.js?v=20261215-R3';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3';
-import {mountPartyDrag} from './party-drag.js?v=20261215-R3';
-import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3';
-import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3';
-import {getBannerInfo} from './arsenal.js?v=20261215-R3';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3';
-import {openSession} from './session.js?v=20261215-R3';
-import {createEntry} from './entry.js?v=20261215-R3';
-import {recommendFormation} from './formation.js?v=20261215-R3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3';
-import {DUNGEONS, getDungeon} from './dungeons.js?v=20261215-R3';
-import {getStoryProgress} from './story.js?v=20261215-R3';
-import {renderShop, renderStoneDraw, renderDrawResults} from './shop-ui.js?v=20261215-R3';
-import {showSummonReveal} from './summon-reveal.js?v=20261215-R3';
-import {mountHeroGuide} from './archive-ui.js?v=20261215-R3';
-import {createScene} from './scene.js?v=20261215-R3';
+import {seasonKeys} from './season.js?v=20261215-R3.3';
+import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.3';
+import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
+import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
+import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
+import {mountMusic} from './music.js?v=20261215-R3.3';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.3';
+import {mountPartyDrag} from './party-drag.js?v=20261215-R3.3';
+import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
+import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
+import {openSession} from './session.js?v=20261215-R3.3';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
+import {createEntry, timeAway} from './entry.js?v=20261215-R3.3';
+import {recommendFormation} from './formation.js?v=20261215-R3.3';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.3';
+import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
+import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
+import {getStoryProgress} from './story.js?v=20261215-R3.3';
+import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-R3.3';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-R3.3';
+import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
+import {createScene} from './scene.js?v=20261215-R3.3';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-import {openCardViewer} from './card-viewer.js?v=20261215-R3';
-import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3';
+import {openCardViewer} from './card-viewer.js?v=20261215-R3.3';
+import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3.3';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
@@ -77,7 +80,7 @@ function setCover(title, text, action, paused) {
 
 function paint(view) {
   music.field(playing && !view.readOnly ? (view.phase === 'battle' ? (view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle') : view.phase === 'march' ? 'march' : null) : null);
-  const dungeon = getDungeon(view.stage);
+  const dungeon = getWorldDungeon(view);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 野外 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
   if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
@@ -118,10 +121,13 @@ function paint(view) {
   el('path-progress').value = Math.max(0, Math.min(100, 100 + view.distance - view.nextMilestone));
   el('enemy').hidden = !view.enemy || !started;
   if (view.enemy) {
+    el('enemy').dataset.kind = view.enemy.elite ? 'elite' : 'patrol';
+    el('enemy').classList.toggle('is-charging', view.enemy.windup > 0);
     el('enemy-name').textContent = view.enemy.name;
     el('enemy-tell').textContent = view.enemy.windup > 0 ? (view.enemy.tell || '重擊蓄力') + ' ' + view.enemy.windup.toFixed(1) + ' 秒' : view.enemy.elite ? '精英' : '巡獸';
     el('enemy-hp').max = view.enemy.maxHp;
     el('enemy-hp').value = view.enemy.hp;
+    el('enemy-health-percent').textContent = Math.ceil(100 * Math.max(0,view.enemy.hp) / view.enemy.maxHp) + '%';
   }
   view.party.forEach((h,i) => {
     const row = el('squad').children[i];
@@ -169,16 +175,27 @@ function paint(view) {
   el('start').disabled = view.readOnly;
   if (dialogMode && el('panel').open && !el('card-viewer')?.open) {
     if(dialogMode==='expeditions'){showExpeditions(el('panel-body'),view);return;}
+    if(dialogMode==='material'){showMaterialExpeditions(el('panel-body'),view,act);return;}
     if(dialogMode==='training'){
       if(!trainer)trainer=mountTraining(el('panel-body'),view,trainee,session);
       else trainer.update(view);
       return;
     }
+    if (Object.hasOwn(pools,dialogMode)) {
+      const info=getBannerInfo(dialogMode,Date.now(),featuredTarget);
+      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,view.readOnly,view.stones,view.tickets,
+        view.pity,view.bannerPity?.[dialogMode],view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
+      if (signature!==dialogSignature) {
+        drawDialog(view);
+        dialogSignature=signature;
+        document.dispatchEvent(new Event('recruit-wallet-change'));
+      }
+      return;
+    }
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero]):'';
-    const pool = getBannerInfo(dialogMode,Date.now(),featuredTarget);
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',pool?.id,featuredTarget,view.recruitMileage?.permanent,view.recruitMileage?.featured,dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,result?.message,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -253,7 +270,7 @@ function drawStory(container) {
   if (!progress.complete && progress.next) {
     const next = progress.next;
     const destination = next.at % 300 === 0
-      ? '擊敗' + getDungeon(next.at / 100).bossName
+      ? '擊敗' + getWorldDungeon({...session.snapshot(), stage:next.at / 100}).bossName
       : '通過路碑';
     goal = (next.partId === progress.currentPartId ? '下一節' : storyVolumes[next.partId] + '開篇') +
       ' · ' + money(next.at) + ' m　' + destination + '後解鎖。';
@@ -261,14 +278,57 @@ function drawStory(container) {
   container.replaceChildren(volumes, header, switcher, article, pagination, node('p', goal, 'story-goal'));
 }
 
+function dockPoolControls(body,view) {
+  const order=el('pool-order');
+  const pool=dialogMode;
+  const info=getBannerInfo(pool,Date.now(),featuredTarget);
+  const controls=body.querySelector(pool==='draw'?'.drawer-controls':'.ars-actions');
+  const context=document.createElement('p');
+  context.className='pool-order-context';
+  context.textContent=pools[pool]+(info?' · '+info.featured.name:'')+'　持有 '+money(view.stones??0)+' 星石';
+  const actions=document.createElement('div');
+  actions.className='pool-order-buttons';
+  const starButtons=[...controls.querySelectorAll('[data-stone-draw],[data-banner-kind]')];
+  for (const [index,button] of starButtons.entries()) {
+    const count=index===0?1:10;
+    const label=document.createElement('strong');
+    label.textContent=count===1?'單抽':'十連';
+    const cost=document.createElement('small');
+    cost.textContent=money(count*(info?.price??STONES_PER_DRAW))+' 星石';
+    button.replaceChildren(label,cost);
+    actions.append(button);
+  }
+  if (!controls.childElementCount) controls.remove();
+  if (pool==='draw') {
+    const ticket=body.querySelector('[data-action="draw"]');
+    const label=document.createElement('strong');
+    label.textContent='券單抽';
+    const cost=document.createElement('small');
+    cost.textContent='1 券 · 持有 '+view.tickets;
+    ticket.replaceChildren(label,cost);
+    actions.append(ticket);
+  }
+  order.replaceChildren(context,actions);
+  order.hidden=false;
+}
+
 function drawDialog(v) {
   const b = el('panel-body');
+  el('pool-order').hidden=true;
+  el('pool-order').replaceChildren();
   if(dialogMode==='daily'){b.innerHTML=renderDailyRewards(v);return;}
   if (dialogMode === 'station') return;
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountHeroGuide(b,guideHeroId); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v,armoryHero); return; }
-  if (['weapon','limited','featured'].includes(dialogMode)) { b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget);return; }
+  if (['weapon','limited','featured'].includes(dialogMode)) {
+    b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget);
+    if (result?.context.pool===dialogMode) {
+      b.querySelector('.ars-history')?.remove();
+      mountSummonResults(b,result.cards,result.context);
+    } else dockPoolControls(b,v);
+    return;
+  }
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
@@ -282,18 +342,12 @@ function drawDialog(v) {
       '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
   }
   if (dialogMode === 'story') { drawStory(b); return; }
-  if (dialogMode === 'maps') {
-    const current = getDungeon(v.stage);
-    b.innerHTML = '<p class="copy">每張地圖有三座路碑。擊敗首領後，小隊會沿路進入下一張。</p>' + DUNGEONS.map((d,i) =>
-      '<article class="journal"><small>副本 ' + (i+1) + '　·　首輪 ' + i*300 + '–' + (i+1)*300 + ' m</small><h3>' + d.name + '</h3><p><strong>' + d.bossName + '</strong>　' + d.hint + '</p><div class="map-state">' +
-      (current.index === i ? '目前所在 · 第 ' + current.cycle + ' 輪' : v.bestDistance >= (i+1)*300 ? '已通過' : v.bestDistance >= i*300 ? '已開放' : '沿主線解鎖') +
-      (dev ? '<button data-visit="'+i+'" '+(v.readOnly?'disabled':'')+'>試打首領</button>' : '') + '</div></article>').join(''); return;
-  }
+  if (dialogMode === 'maps') { showWorldRoute(b,v,dev); return; }
   if(dialogMode==='help'){b.innerHTML=help;return;}
   if(dialogMode==='camp'){
-    const o=v.offline;
+    const o=v.offline ?? v.lastOffline;
     b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每人每小時基礎 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
-    (o?'<p>本次離線 '+Math.floor(o.seconds/60)+' 分鐘。全隊 +'+o.coins+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
+    (o?'<p>上次離線 '+timeAway(o.awaySeconds ?? o.seconds)+'，計入 '+timeAway(o.seconds)+(o.capped ? '（已達 12 小時上限）' : '')+'。全隊 +'+money(o.coins)+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
   }
   if(dialogMode==='roster'){
 
@@ -319,27 +373,33 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? renderDrawResults(result) : '<div class="summon-banner"><img src="'+cardArt('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p>UR　梨栖・玄羽</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="kuroha" aria-label="看梨栖・玄羽大圖"><span>看大圖</span></button></div>') +
+  b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　梨栖・玄羽</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="kuroha" aria-label="看梨栖・玄羽大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
     '<section class="pity"><div><b>10 抽高稀有保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐高稀有累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>10 抽高稀有保底為 SSR 80%、UR 20%；抽到其中之一會重算 10 抽。第 100 抽優先，必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
     renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
+  if (result?.context.pool==='draw') mountSummonResults(b,result.cards,result.context);
+  else dockPoolControls(b,v);
 }
 
 function openPanel(type,heroId=null){
+  result=null;
+  el('pool-order').hidden=true;
+  el('pool-order').replaceChildren();
   if(type==='station')void syncDevice();
   if(type==='return-pool')type=chosenPool;
   if(Object.hasOwn(pools,type))chosenPool=type;
   trainer=null;
-  const titles={daily:'每日補給',expeditions:'獨立副本',training:'隊員養成',armory:'隊員裝備',weapon:'武器招募',limited:'限定武器',featured:'限定角色',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'角色圖鑑'};
+  const titles={daily:'每日補給',expeditions:'獨立副本',material:'素材副本',training:'隊員養成',armory:'隊員裝備',weapon:'武器招募',limited:'限定武器',featured:'限定角色',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'角色圖鑑'};
   if(!session)return;
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
   guideHeroId=heroId;
   delete el('panel-body').dataset.content;
   dialogMode=type; dialogSignature=''; selectedPack=null; receipt='';
+  el('panel-body').scrollTop=0;
   el('panel-body').hidden = type === 'station';
   el('station-menu').hidden = type !== 'station';
   el('panel').dataset.screen = type;
@@ -347,18 +407,49 @@ function openPanel(type,heroId=null){
   if(!el('panel').open)el('panel').showModal();
   paint(session.snapshot());
 }
+let nextRepeatAt=0;
+function recruitContext(type,payload) {
+  const pool=type==='bannerDraw'?payload.kind:'draw';
+  const now=Date.now();
+  const info=getBannerInfo(pool,now,payload.targetId);
+  const ticketSingle=type==='draw';
+  const context={
+    pool,
+    title:pools[pool]+(info?' · '+info.featured.name:''),
+    quote(){
+      const view=session.snapshot();
+      return {balance:view.stones??0,tickets:view.tickets??0,ticketSingle,price:info?.price??STONES_PER_DRAW,
+        readOnly:view.readOnly,expired:!!info && getBannerInfo(pool,Date.now(),payload.targetId)?.id!==info.id};
+    },
+    repeat(count){
+      if ((count!==1 && count!==10) || result?.context!==context || dialogMode!==pool || !el('panel').open) return;
+      if (performance.now()<nextRepeatAt) return;
+      nextRepeatAt=performance.now()+500;
+      if (pool==='draw') return ticketSingle && count===1 ? act('draw') : act('stoneDraw',{count});
+      return act('bannerDraw',{...payload,count});
+    }
+  };
+  return context;
+}
 function act(type,payload={}){
   if(!session)return;
   if(session.snapshot().sideRun && ['hold','cast','skipElite','visitDungeon','retry'].includes(type)) {notice('請先返回副本或撤離');return;}
   const r=session.command(type,payload);
-  const drawn = (type === 'draw' || type === 'stoneDraw') && r.ok;
-  if (drawn) result = r;
+  const drawn=r.ok && ['draw','stoneDraw','bannerDraw'].includes(type);
+  if (drawn) {
+    result={cards:r.results??[r],context:recruitContext(type,payload)};
+    dialogSignature='';
+  }
   if (type==='topUp') { selectedPack=null; receipt=r.message; }
   if(type==='bannerDraw'||type==='equipWeapon')dialogSignature='';
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
   notice(r.message);paint(session.snapshot());
-  if (drawn || (type==='bannerDraw' && r.ok)) showSummonReveal(r, el('panel'));
+  if (drawn) {
+    el('panel-body').scrollTop=0;
+    showSummonReveal(r,el('panel'),result.context);
+  }
+  return r;
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
@@ -384,6 +475,7 @@ document.addEventListener('click',event=>{
   }
   else if(btn.dataset.featuredTarget){
     if (!getBannerInfo('featured',Date.now(),btn.dataset.featuredTarget)) return;
+    result=null;
     featuredTarget=btn.dataset.featuredTarget;
     try { localStorage.setItem(targetKey,featuredTarget); } catch {}
     paint(session.snapshot());
@@ -478,7 +570,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-R3').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-R3.3').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';
@@ -533,8 +625,9 @@ async function boot(){
   function frame(now){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
-    const progress=session.snapshot().sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions';
-    if(progress && !entry.open && !document.hidden)session.tick(dt);
+    const current=session.snapshot();
+    const field=current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions';
+    if ((field || current.materialRun?.status === 'battle') && !entry.open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
@@ -544,7 +637,7 @@ async function boot(){
   paint(session.snapshot());
   entry.update(session.snapshot());
   const firstScreen=search.get('screen');
-  if (['roster','shop','draw','daily','expeditions','armory','training','archive'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
+  if (['roster','shop','draw','daily','expeditions','material','armory','training','archive','camp'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);
 }
 boot().catch(error=>{

@@ -1,8 +1,8 @@
-import {createScene} from './scene.js?v=20261215-R3';
-import {expeditions} from './side-expeditions.js?v=20261215-R3';
-import {GEAR} from './equipment.js?v=20261215-R3';
-import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-R3';
-import {renderSkillIcon} from './battle-skills-ui.js?v=20261215-R3';
+import {createScene} from './scene.js?v=20261215-R3.3';
+import {expeditions} from './side-expeditions.js?v=20261215-R3.3';
+import {GEAR} from './equipment.js?v=20261215-R3.3';
+import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-R3.3';
+import {renderSkillIcon} from './battle-skills-ui.js?v=20261215-R3.3';
 const scenes=new WeakMap();
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
 const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;
@@ -61,7 +61,7 @@ function renderSelection(view) {
     '<p class="side-objective"></p></div></div><div class="side-facts"><p><span>通關報酬</span> <b class="side-coins"></b> <b class="side-drop"></b></p>'+
     '<p><span>進入條件</span> 已開放 · 免費進入 <small class="side-progress"></small></p></div></header>'+
     '<div class="side-route-board"><div class="side-route-label"><h3>選擇副本</h3></div>'+
-    '<ul class="side-routes">'+rows+'</ul></div></section>';
+    '<ul class="side-routes">'+rows+'</ul></div><button type="button" data-open="material" class="material-entry">素材遠征 <span>每日共 3 次　›</span></button></section>';
 }
 
 export function showExpeditions(body,view) {

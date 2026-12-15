@@ -39,16 +39,42 @@ def check(browser, base, width, height):
         dock = game.locator("#game-dock")
         expect(dock).to_be_visible()
         field = game.locator("body").bounding_box()
-        assert all(abs(field[key] - title[key]) < 1 for key in field)
+        short_landscape = width >= 500 and height <= 500 and width > height
+        if short_landscape:
+            # The live field expands into two columns. Dialogs keep their portrait frame.
+            arena = game.locator(".battlefield").bounding_box()
+            party = game.locator(".party").bounding_box()
+            assert field["width"] == min(width, 960)
+            assert abs(2 * field["x"] + field["width"] - width) <= 1
+            assert arena["x"] + arena["width"] <= party["x"] + 1
+        else:
+            assert all(abs(field[key] - title[key]) < 1 for key in field)
+        assert dock.bounding_box()["y"] + dock.bounding_box()["height"] <= height + 1
         assert game.evaluate("document.documentElement.scrollHeight <= innerHeight + 1")
         assert game.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         skills = game.locator("#squad .skill")
         expect(skills).to_have_count(4)
         for skill in skills.all():
+            if short_landscape:
+                skill.scroll_into_view_if_needed()
             rect = skill.bounding_box()
             assert rect["height"] >= 44 and rect["width"] >= 44
             assert rect["y"] + rect["height"] <= dock.bounding_box()["y"] + 1
+            if short_landscape:
+                assert rect["y"] >= party["y"] - 1
+                skill.click()
+                expect(game.locator("#battle-skills")).to_be_visible()
+                game.locator("#battle-skills .back-to-squad").click()
+        expect(dock.get_by_role("button")).to_have_count(5)
+        for item in dock.get_by_role("button").all():
+            box = item.bounding_box()
+            assert box["width"] >= 44 and box["height"] >= 44
+            assert item.evaluate("""e => {const r = e.getBoundingClientRect();
+                return e.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));}""")
         dock.locator("[data-open=roster]").click()
+        if short_landscape:
+            panel = game.locator("#panel").bounding_box()
+            assert all(abs(panel[key] - title[key]) < 1 for key in panel)
         game.locator("[data-swap=runner]").click()
         game.locator("[data-auto-preview]").click()
         expect(game.locator(".formation-preview li img")).to_have_count(4)
@@ -57,7 +83,7 @@ def check(browser, base, width, height):
         game.locator(".panel-dock [data-destination=march]").click()
         expect(game.locator("#squad .unit").first).to_contain_text("陶阿圓")
         expect(game.locator("#cover")).to_be_visible()
-        print(f"PASS {width}x{height}: portrait field, four skills, squad preview and apply")
+        print(f"PASS {width}x{height}: game frame, four reachable skills, five dock buttons, squad preview and apply")
     finally:
         context.close()
 

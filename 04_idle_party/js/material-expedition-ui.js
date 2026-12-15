@@ -1,0 +1,95 @@
+import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261215-R3.3';
+import {createScene} from './scene.js?v=20261215-R3.3';
+import {cardPortrait} from './card-art.js?v=20261215-R3.3';
+
+const mounts=new WeakMap();
+const stageArt=id=>'assets/runtime/pic/expedition-battle/'+MATERIAL_STAGES[id].art+'.webp';
+const disabled=lock=>lock?' disabled':'';
+
+function selection(view,status) {
+  const record=view.materialLedger;
+  const noEntry=view.readOnly || status.remaining===0;
+  const rows=Object.entries(MATERIAL_STAGES).map(([id,stage])=>{
+    const cleared=Boolean(record?.manualClears[id]);
+    const sweep=status.roadReady && cleared;
+    const requirements=[!status.roadReady?'主線赤銅礦廊首通（900 m）':'',!cleared?'本關手動首勝':''].filter(Boolean);
+    return '<article class="mat-route"><div class="mat-poster"><img src="'+stageArt(id)+'" alt=""><div><small>通關獎勵</small><h3>'+stage.name+'</h3><b>'+stage.material+' ×1</b></div></div>'+
+      '<div class="mat-order"><p>'+ (sweep?'已開放掃蕩': '開放掃蕩還需'+requirements.join('、'))+'</p><div>'+
+      '<button type="button" data-mat="materialStart" data-mat-stage="'+id+'"'+disabled(noEntry)+'>手動出戰 · 1 次</button>'+
+      '<button type="button" data-mat="materialSweep" data-mat-stage="'+id+'"'+disabled(noEntry || !sweep)+'>掃蕩一次 · 1 次</button></div></div></article>';
+  }).join('');
+  const stock=Object.entries(MATERIAL_STAGES).map(([id,stage])=>{
+    const count=record?.stock[id]??0;
+    return '<li><div><b>'+stage.material+' ×'+count+'</b><small>'+stage.use+'</small></div><button type="button" data-mat="materialExchange" data-mat-stage="'+id+'"'+
+      disabled(view.readOnly || count<1)+'>換'+stage.exchange+'<small>消耗 1 份</small></button></li>';
+  }).join('');
+  return '<p class="mat-intro">三關共用機會，出戰時扣除。撤退或戰敗會用掉這一次，素材於勝利時入庫。</p>'+
+    '<div class="mat-routes">'+rows+'</div><section class="mat-stock"><h3>素材兌換</h3><ul>'+stock+'</ul></section>'+
+    '<nav class="mat-links"><button type="button" data-open="training">隊員養成</button><button type="button" data-open="armory">隊員裝備</button><button type="button" data-open="expeditions">其他副本</button></nav>';
+}
+
+function fightPanel(view) {
+  const run=view.materialRun, stage=MATERIAL_STAGES[run.stageId];
+  const lock=view.readOnly;
+  if (run.status!=='battle') return '<div class="mat-terminal"><img src="'+stageArt(run.stageId)+'" alt=""><h3>'+stage.name+' · '+
+    (run.status==='won'?'手動通關':'戰敗')+'</h3><p>'+(run.status==='won'?stage.material+' ×1 已入素材庫。':'本次機會已使用，可返回選關重新出戰。')+
+    '</p><button type="button" data-mat="materialLeave"'+disabled(lock)+'>返回素材選關</button></div>';
+  const members=run.fight.party.map((hero,slot)=>'<button type="button" data-mat="materialTurn" data-mat-slot="'+slot+'"><img src="'+cardPortrait(hero.id)+
+    '" alt=""><span><b>'+hero.skill+'</b><small>'+hero.name+'</small><small data-mat-hero-status></small></span></button>').join('');
+  return '<section class="mat-fight"><div class="mat-field"><canvas aria-label="'+stage.name+'的四人戰鬥"></canvas><h3>'+stage.name+'</h3></div>'+
+    '<div class="mat-foe"><b>'+run.fight.enemy.name+'</b><span data-mat-hp></span><progress max="'+run.fight.enemy.maxHp+'" aria-label="守衛生命"></progress></div>'+
+    '<p data-mat-round></p><div class="mat-members">'+members+'</div><div class="mat-battle-orders">'+
+    '<button type="button" data-mat="materialTurn" data-mat-basic>全隊普攻一回合</button><button type="button" data-mat="materialLeave"'+disabled(lock)+'>撤退 · 次數不退還</button></div></section>';
+}
+
+export function showMaterialExpeditions(body,view,perform) {
+  let host=body.querySelector(':scope > .material-expeditions');
+  if (!host) {
+    host=document.createElement('section');host.className='material-expeditions';
+    body.replaceChildren(host);
+    const mount={key:'',perform,lastSpend:-Infinity};
+    mounts.set(host,mount);
+    host.addEventListener('click',event=>{
+      const button=event.target.closest('[data-mat]');
+      if (!button || button.disabled || event.detail>1) return;
+      const type=button.dataset.mat;
+      if (type==='materialStart' || type==='materialSweep' || type==='materialExchange') {
+        if (performance.now()-mount.lastSpend<400) return;
+        mount.lastSpend=performance.now();
+      }
+      const payload={revision:Number(host.dataset.revision),day:Number(host.dataset.day)};
+      if (button.dataset.matStage) payload.stageId=button.dataset.matStage;
+      if (host.dataset.runId) payload.runId=Number(host.dataset.runId);
+      if (button.dataset.matSlot!==undefined) {payload.slot=Number(button.dataset.matSlot);payload.skillId='primary';}
+      const response=mount.perform(type,payload);
+      if (response?.message) host.querySelector('.mat-feedback').textContent=response.message;
+    });
+  }
+  const mount=mounts.get(host),status=materialStatus(view),run=view.materialRun;
+  mount.perform=perform;
+  host.dataset.revision=status.revision;host.dataset.day=status.today;host.dataset.runId=run?.id??'';
+  const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,run?.id,run?.status]);
+  if (key!==mount.key) {
+    const receipt=view.materialLedger?.lastReward;
+    const receiptText=receipt?'最近入庫 · '+MATERIAL_STAGES[receipt.stageId].name+' · '+(receipt.kind==='sweep'?'掃蕩':'手動')+'取得 '+MATERIAL_STAGES[receipt.stageId].material+' ×1。':'';
+    host.innerHTML='<header class="mat-head"><div><small>與野外分開作戰</small><h2>素材遠征</h2></div><div><b>剩餘 '+status.remaining+' / '+MATERIAL_LIMIT+' 次</b><small>台北時間 00:00 更新</small></div></header>'+
+      (view.readOnly?'<p class="mat-intro">此分頁為唯讀，請回到主分頁下令。</p>':'')+(status.clockBlocked?'<p class="mat-intro">裝置時間早於已使用紀錄，請校準日期。</p>':'')+
+      (run?fightPanel(view):selection(view,status))+'<p class="mat-feedback" role="status">'+receiptText+'</p>';
+    mount.key=key;
+    mount.scene=null;
+  }
+  if (run?.status!=='battle') return;
+  const fight=run.fight, waiting=run.remaining<=0,locked=view.readOnly || !waiting;
+  const canvas=host.querySelector('canvas');
+  if (!mount.scene) mount.scene=createScene(canvas,{stageArt:stageArt(run.stageId)});
+  mount.scene.render(fight,performance.now()/1000);
+  host.querySelector('[data-mat-hp]').textContent=Math.max(0,Math.ceil(fight.enemy.hp))+' / '+fight.enemy.maxHp;
+  host.querySelector('progress').value=Math.max(0,fight.enemy.hp);
+  host.querySelector('[data-mat-round]').textContent=waiting?'第 '+(run.turn+1)+' 回合 · 選擇一名隊員施技，或指揮全隊普攻。':'第 '+run.turn+' 回合交戰中 · '+run.remaining.toFixed(1)+' 秒';
+  host.querySelector('[data-mat-basic]').disabled=locked;
+  host.querySelectorAll('[data-mat-slot]').forEach((b,slot)=>{
+    const hero=fight.party[slot];
+    b.disabled=locked || hero.hp<=0 || hero.cd>0;
+    b.querySelector('[data-mat-hero-status]').textContent=hero.hp<=0?'倒下':Math.ceil(hero.hp)+' HP'+(hero.cd>0?' · '+Math.ceil(hero.cd)+' 秒':'');
+  });
+}

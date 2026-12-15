@@ -1,0 +1,74 @@
+/* The plate keeps the name legible over water, open sky and dark tunnels. */
+#enemy:not([hidden]) {
+  --target-gold:#eabd91;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) 33px;
+  grid-template-rows:auto 10px;
+  align-items:center;
+  gap:2px 8px;
+  width:min(83%,356px);
+  padding:5px 11px 6px 7px;
+  border:1px solid #a78b76;
+  border-left:3px solid var(--target-gold);
+  border-radius:2px 12px 2px 9px;
+  color:#fff9eb;
+  background:linear-gradient(108deg,#30202d 0%,#201e32 66%,#332638 100%);
+  box-shadow:inset 0 1px 0 #e9b79a38,0 2px 6px #11131f80;
+  pointer-events:none;
+}
+#enemy[data-kind="elite"] {--target-gold:#ffe194;border-color:#d7a859}
+#enemy.is-charging {--target-gold:#fff1b0;border-color:#ffc070;background:#492332}
+#enemy .enemy-insignia {grid-row:1/3;width:34px;height:34px;color:var(--target-gold)}
+#enemy .enemy-seal {fill:#42303b;stroke:var(--target-gold);stroke-width:1.4}
+#enemy .enemy-elite,#enemy .enemy-alert {display:none}
+#enemy[data-kind="elite"] .enemy-tracks,#enemy.is-charging .enemy-tracks,
+#enemy.is-charging .enemy-elite {display:none}
+#enemy[data-kind="elite"]:not(.is-charging) .enemy-elite,#enemy.is-charging .enemy-alert {display:block}
+#enemy .enemy-heading {
+  grid-column:2/4;display:flex;align-items:center;justify-content:space-between;
+  gap:6px;min-width:0;line-height:1.12;
+}
+#enemy #enemy-name {
+  color:#fff9eb;font:800 clamp(12px,2.8vw,15px)/1.2 system-ui,sans-serif;
+  text-shadow:0 1px 2px #110c18;overflow-wrap:anywhere;
+}
+#enemy #enemy-tell {
+  color:#ffeac4;padding:2px 5px;background:#49343e;border:1px solid #97745e;
+  border-radius:2px 5px 2px 2px;font:700 clamp(10px,2.4vw,12px)/1.15 system-ui,sans-serif;
+  text-align:right;font-variant-numeric:tabular-nums;
+}
+#enemy.is-charging #enemy-tell {color:#271426;background:#ffd189;border-color:#ffeabb}
+#enemy #enemy-hp {
+  grid-column:2;grid-row:2;display:block;width:100%;height:6px;appearance:none;
+  overflow:hidden;border:0;border-radius:3px;background:#0c121c;
+  outline:1px solid #88767b;outline-offset:0;
+}
+#enemy #enemy-hp::-webkit-progress-bar {background:#0c121c;border-radius:0}
+#enemy #enemy-hp::-webkit-progress-value {background:linear-gradient(90deg,#d25f58,#ffc083);border-radius:0}
+#enemy #enemy-hp::-moz-progress-bar {background:linear-gradient(90deg,#d25f58,#ffc083);border-radius:0}
+#enemy #enemy-health-percent {
+  grid-column:3;grid-row:2;color:#fff0d5;text-align:right;
+  font:700 10px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+@media(max-height:500px) {
+  #enemy:not([hidden]) {top:28px;width:min(74%,380px);grid-template-columns:25px minmax(0,1fr) 30px;padding:2px 8px;gap:0 6px}
+  #enemy .enemy-insignia {width:25px;height:25px}
+}
+/* Put the encounter and road marker on the same instrument row on short phones. */
+@media (max-width:480px) and (min-height:501px) and (max-height:700px) {
+  .battlefield:has(#enemy:not([hidden])) .map-top #phase {visibility:hidden}
+  #enemy:not([hidden]) {
+    left:9px;top:57px;transform:none;width:min(55%,170px);
+    grid-template-columns:24px minmax(0,1fr) 28px;
+    grid-template-rows:auto 8px;gap:2px 4px;padding:3px 6px 3px 3px;
+  }
+  #enemy .enemy-insignia {width:24px;height:24px}
+  #enemy .enemy-heading {gap:3px}
+  #enemy #enemy-name {font-size:12px}
+  #enemy #enemy-tell {padding:1px 3px;font-size:10px}
+}
+
+@media (min-width:900px) and (min-height:501px) {
+  #enemy:not([hidden]) {top:84px;grid-template-columns:26px minmax(0,1fr) 32px;padding-block:3px}
+  #enemy .enemy-insignia {width:26px;height:26px}
+}

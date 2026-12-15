@@ -1,7 +1,9 @@
-import {seasonKeys} from './season.js?v=20261215-R3';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3';
-import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3';
+import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
+import {seasonKeys} from './season.js?v=20261215-R3.3';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-R3.3';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3.3';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3.3';
+import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -67,7 +69,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
   let state, closed = false, writer = false, lockRelease, aborter, lockTask;
-  let persistTimer = 0, storageFailure = false;
+  let persistTimer = 0, storageFailure = false, acquiredAt = null;
   const read = () => {
     const raw = localStorage.getItem(key);
     if (raw) {
@@ -77,7 +79,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
         saved.stones ??= 0;
         if (dev) saved.owned = reviewOwned(saved.owned);
         delete saved.preview;
-        return normalizeTraining(saved);
+        return normalizeTraining(restoreWorldRoute(saved));
       }
       throw new Error('遠征存檔版本無法讀取');
     }
@@ -107,10 +109,22 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     const first = new Promise((resolve, reject) => { resolveFirst = resolve; rejectFirst = reject; });
     async function useLock() {
       if (controller.signal.aborted || closed || document.hidden) return false;
-      state = read();
-      settleOffline(state, Date.now());
+      const previous = read();
+      const candidate = structuredClone(previous);
+      settleOffline(candidate, Date.now());
       writer = true;
-      save();
+      try {
+        if (!save(candidate)) throw new Error('離線收益尚未存入');
+        state = candidate;
+        storageFailure = false;
+        acquiredAt = performance.now();
+      } catch {
+        state = previous;
+        writer = false;
+        storageFailure = true;
+        resolveFirst();
+        return true;
+      }
       resolveFirst();
       await new Promise(resolve => { lockRelease = resolve; });
       return true;
@@ -148,15 +162,25 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     snapshot() {
       return {...state, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
-    tick(seconds) {
+    tick(seconds, {field = true} = {}) {
       if (!writable() || document.hidden || !Number.isFinite(seconds) || seconds <= 0) return;
       if (storageFailure) return;
+      // The first animation interval can straddle a lock transfer or a return from background.
+      if (acquiredAt !== null) {
+        seconds = Math.min(seconds, Math.max(0, (performance.now() - acquiredAt) / 1000));
+        acquiredAt = null;
+      }
       const previousWins = state.victories;
-      const previousStatus=state.sideRun?.status;
-      if (state.sideRun) tickSide(state,seconds);
-      else advance(state, seconds);
+      const previousStatus = state.sideRun?.status;
+      const previousMaterial = state.materialRun?.status;
+      if (field) {
+        if (state.sideRun) tickSide(state,seconds);
+        else advance(state,seconds);
+      }
+      if (previousMaterial === 'battle') tickMaterial(state,seconds);
       persistTimer += Math.min(seconds, 2);
-      if (persistTimer >= 1 || state.victories !== previousWins || state.sideRun?.status !== previousStatus) {
+      if (persistTimer >= 1 || state.victories !== previousWins || state.sideRun?.status !== previousStatus ||
+          state.materialRun?.status !== previousMaterial) {
         try { save(); }
         catch {
           state=read();
@@ -180,7 +204,8 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
         return {ok:true, message:action.message};
       }
       const next=structuredClone(state);
-      const action=type.startsWith('side')?sideCommand(next,type,payload):act(next,type,payload);
+      const dispatch = type.startsWith('material') ? materialCommand : type.startsWith('side') ? sideCommand : act;
+      const action = dispatch(next,type,payload);
       if (!action.ok) return action;
       try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }
       catch { return {ok:false,message:'存檔失敗，請再試一次'}; }

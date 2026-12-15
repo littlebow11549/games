@@ -1,5 +1,5 @@
-import {demoLedger} from './demo-ledger.js?v=20261215-R3';
-import {createServiceClient} from './service-client.js?v=20261215-R3';
+import {demoLedger} from './demo-ledger.js?v=20261215-R3.3';
+import {createServiceClient} from './service-client.js?v=20261215-R3.3';
 
 const $ = id => document.getElementById(id);
 const reasons = {activity:'活動獎勵',maintenance:'維護補給',compensation:'服務補償',other:'其他'};

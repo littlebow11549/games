@@ -1,6 +1,6 @@
-import {STONES_PER_DRAW} from './shop.js?v=20261215-R3';
+import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
-import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3';
+import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3.3';
 
 const weapons = [
   {id:'trail-knife', name:'驛路短刀', rarity:'N', attack:1},

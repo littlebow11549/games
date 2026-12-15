@@ -1,13 +1,13 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
-import {applyDeviceCredits} from './device-credits.js?v=20261215-R3';
-import {recommendFormation} from './formation.js?v=20261215-R3';
-import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3';
-import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3';
-import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3';
-import {DUNGEONS, getDungeon} from './dungeons.js?v=20261215-R3';
-import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3';
+import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.3';
+import {recommendFormation} from './formation.js?v=20261215-R3.3';
+import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
+import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
+import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
+import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.3';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3.3';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3.3';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -61,7 +61,7 @@ export function createState(dev = false) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
     training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
     owned:dev ? reviewOwned() : [...starters, 'runner'],
-    stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
+    worldRoute:{stageOffset:0, cleared:[]}, stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
   state.party = starters.map((id, slot) => makeMember(state, id, slot));
   emit(state, 'march', '遠征小隊出發');
@@ -147,10 +147,15 @@ export function offlineRates(state) {
   return {xpPerHour, coinsPerHour:cleared ? (40 + xpPerHour) * (1 + goldBonus) : 0};
 }
 
+export const OFFLINE_CAP_SECONDS = 12 * 60 * 60;
+
 export function settleOffline(state, now) {
   normalizeTraining(state);
-  const seconds = state.savedAt ? Math.max(0, Math.min(43200, (now - state.savedAt) / 1000)) : 0;
-  state.savedAt = Math.max(state.savedAt, now);
+  const from = state.savedAt || 0;
+  const awaySeconds = from ? Math.max(0, (now - from) / 1000) : 0;
+  const seconds = Math.min(OFFLINE_CAP_SECONDS, awaySeconds);
+  state.savedAt = Math.max(from, now);
+  if (state.offline && !state.lastOffline) state.lastOffline = state.offline;
   state.offline = null;
   if (!seconds || !state.bestDistance) return;
   const rates = offlineRates(state);
@@ -166,14 +171,16 @@ export function settleOffline(state, now) {
   });
   const xpPerHero = Math.min(...heroes.map(h => h.xpGained));
   if (coins || heroes.some(h => h.xpGained)) {
-    state.offline = {seconds, xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    state.offline = {from, settledAt:now, awaySeconds, seconds, capped:awaySeconds >= OFFLINE_CAP_SECONDS,
+      xpPerHero, coins, heroes, uniformXp:heroes.every(h => h.xpGained === xpPerHero)};
+    state.lastOffline = state.offline;
   }
 }
 
 export function encounter(state, forceElite = false) {
   const elite = forceElite || state.stage % 3 === 0;
   const maxHp = Math.round((elite ? 210 : 95) * (1 + (state.stage - 1) * 0.38));
-  const dungeon = getDungeon(state.sideSceneStage || state.stage);
+  const dungeon = getWorldDungeon(state);
   state.phase = 'battle';
   state.enemy = {name:elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
@@ -188,6 +195,7 @@ function win(state) {
     emit(state,'sideVictory','守衛已倒下');
     return;
   }
+  const route = restoreWorldRoute(state).worldRoute;
   const distance = state.stage * SEGMENT;
   if (distance > state.bestDistance) {
     state.bestDistance = distance;
@@ -203,8 +211,10 @@ function win(state) {
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
   const drop = grantWeaponDrop(state, state.enemy.elite);
-  const dungeon = getDungeon(state.stage);
+  const dungeon = getWorldDungeon(state);
   const gear = dungeon.stageInDungeon === 3 && state.enemy.elite && grantDungeonGear(state, dungeon.index, dungeon.cycle);
+  const firstRegionClear = gear && !route.cleared.includes(dungeon.id);
+  if (firstRegionClear) route.cleared.push(dungeon.id);
   state.enemy = null;
   state.shield = 0;
   state.mark = 0;
@@ -215,6 +225,10 @@ function win(state) {
   const promoted = levelUps.map(hero => hero.name + ' Lv.' + hero.to).join('、');
   emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗' + (promoted ? '。升級：' + promoted : ''));
   state.lastEvent.levelUps = levelUps;
+  if (firstRegionClear) {
+    state.lastEvent.regionClear = dungeon.id;
+    state.lastEvent.text += '。地區首通：' + dungeon.name;
+  }
   if (gear) {
     state.lastEvent.gearDrop = {id:gear.id,name:gear.name};
     state.lastEvent.text += '。取得行裝：' + gear.name;
@@ -332,6 +346,7 @@ function hit(state, hero, amount) {
 
 function telegraph(enemy) {
   const back = enemy.mechanic === 'tide' || (enemy.mechanic === 'alternate' && enemy.completedCasts % 2 === 1);
+  const count = enemy.completedCasts || 0;
   enemy.targetRow = enemy.mechanic === 'mend' ? 'self' : back ? 'back' : 'front';
   switch (enemy.mechanic) {
     case 'charge': enemy.tell = '前排撞擊'; break;
@@ -339,6 +354,17 @@ function telegraph(enemy) {
     case 'armor': enemy.tell = '甲螯砸向前排'; break;
     case 'mend': enemy.tell = '繭母共鳴回血'; break;
     case 'alternate': enemy.tell = back ? '星軌掃向後排' : '星軌掃向前排'; break;
+    case 'undertow': enemy.targetRow='back'; enemy.tell='低掠拖向後排'; break;
+    case 'kiln': enemy.tell='窯心散熱・前排重砸'; break;
+    case 'gust':
+      enemy.targetRow = count % 2 ? 'front' : 'back';
+      enemy.tell = count % 2 ? '折返撲向前排' : '順風掠過後排'; break;
+    case 'chime':
+      enemy.targetRow = count % 2 ? 'back' : 'self';
+      enemy.tell = count % 2 ? '暮鐘震向後排' : '月鐘迴響回血'; break;
+    case 'dawn':
+      enemy.targetRow = ['front','back','self'][count % 3];
+      enemy.tell = ['長戟突刺前排','曙光橫掃後排','舉戟迎曦回血'][count % 3]; break;
     default: enemy.tell = '普攻';
   }
 }
@@ -351,11 +377,14 @@ function releaseBossSkill(state, living) {
   } else {
     const row = living.filter(hero => hero.row === enemy.targetRow);
     const targets = row.length ? row : living;
-    for (const hero of targets) hit(state, hero, 30 + 8 * state.stage);
+    for (const hero of targets) {
+      hit(state, hero, 30 + 8 * state.stage);
+      if (enemy.mechanic === 'undertow') hero.attackTimer += 1.2;
+    }
     emit(state, 'heavy', enemy.name + '・' + enemy.tell, targets[0].slot);
   }
   enemy.completedCasts++;
-  enemy.heavyTimer = 7;
+  enemy.heavyTimer = enemy.mechanic === 'gust' && enemy.completedCasts % 2 ? 3 : 7;
   telegraph(enemy);
 }
 
@@ -407,7 +436,7 @@ export function simulate(state, dt) {
   const enemy = state.enemy;
   // Saved battles from the first prototype acquire their stage's current identity.
   if (!enemy.mechanic) {
-    const dungeon = getDungeon(state.stage);
+    const dungeon = getWorldDungeon(state);
     enemy.mechanic = enemy.elite ? dungeon.mechanic : 'basic';
     enemy.name = enemy.elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1];
     enemy.completedCasts = 0;
@@ -418,7 +447,8 @@ export function simulate(state, dt) {
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
       const pierces = hero.id === 'yaocen';
-      const armor = enemy.mechanic === 'armor' && !pierces ? 0.5 : 1;
+      const armored = enemy.mechanic === 'armor' || (enemy.mechanic === 'kiln' && !enemy.windup);
+      const armor = armored && !pierces ? 0.5 : 1;
       const attack = normalAttack(state, hero) + innateAttackBonus(state, hero);
       enemy.hp -= Math.round(attack * (state.mark > 0 ? 1.25 : 1) * armor);
       let interval = hero.id.startsWith('runner') ? 0.85 : 1.55;
@@ -626,12 +656,12 @@ export function act(state, type, payload = {}, random = Math.random) {
     case 'visitDungeon': {
       if (!state.dev) return fail('評測模式專用');
       if (!Number.isInteger(payload.index) || !DUNGEONS[payload.index]) return fail('副本不存在');
-      const cycle = getDungeon(state.stage).cycle;
-      state.stage = (cycle - 1) * 15 + (payload.index + 1) * 3;
+      const cycle = getWorldDungeon(state).cycle;
+      state.stage = (cycle - 1) * STAGES_PER_CIRCUIT + (payload.index + 1) * 3 - state.worldRoute.stageOffset;
       state.practiceStage = state.stage;
       state.distance = SEGMENT * state.stage;
       // Scale a review party to the chosen boss in the isolated review save.
-      const reviewLevel = [1, 8, 17, 18, 21][payload.index] + (cycle - 1) * 23;
+      const reviewLevel = [1, 8, 17, 18, 21, 29, 48, 44, 46, 53][payload.index] + (cycle - 1) * 45;
       for (const h of state.party) {
         while (h.level < reviewLevel) giveExperience(state, h, h.xpNext - h.xp);
         refreshCombatMember(h);

@@ -1,0 +1,65 @@
+// This synchronous head script removes an entry fragment before any game module runs.
+(() => {
+  const here = new URL(document.currentScript.src);
+  const ready = () => document.readyState === 'loading'
+    ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}))
+    : Promise.resolve();
+  function takeCode() {
+    const code = new URLSearchParams(location.hash.slice(1)).get('gm') || '';
+    history.replaceState(null, '', location.pathname + location.search);
+    return code;
+  }
+  if (!location.hash.startsWith('#gm=')) {
+    window.addEventListener('hashchange', async () => {
+      if (!location.hash.startsWith('#gm=')) return;
+      let code = takeCode();
+      document.documentElement.style.visibility = 'hidden';
+      const destination = new URL('../admin/',here);
+      try {
+        const auth = await import(new URL('../admin/gm-gate.js?v=20261215-R3.3',here));
+        await auth.handoffFromGame(code,destination);
+      } finally {
+        code='';
+        location.replace(destination);
+      }
+    });
+    ready().then(async () => {
+      await import(new URL('app.js?v=20261215-R3.3', here));
+      await import(new URL('mobile-shell.js?v=20261215-R3.3', here));
+    });
+    return;
+  }
+  let code = takeCode();
+  document.documentElement.style.visibility = 'hidden';
+  let exited = false;
+  window.addEventListener('pagehide', () => {exited=true; code='';}, {once:true});
+  ready().then(async () => {
+    if (exited) return;
+    document.body.replaceChildren();
+    document.body.className = 'sj-treasury sj-gate';
+    document.documentElement.className = 'sj-treasury';
+    document.title = '營運入口 · 星之旅途';
+    for (const file of ['css/ui-guide-tokens.css','css/ui-guide-commerce.css']) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = new URL('../'+file+'?v=20261215-R3.3',here);
+      document.head.append(link);
+    }
+    const gate = document.createElement('main');
+    gate.id = 'gm-gate';
+    gate.className = 'gm-gate-card';
+    gate.textContent = '正在驗證管理入口…';
+    document.body.append(gate);
+    document.documentElement.style.visibility = '';
+    try {
+      const auth = await import(new URL('../admin/gm-gate.js?v=20261215-R3.3',here));
+      if (exited) return;
+      const task = auth.startEntry(gate,code,new URL('../admin/',here));
+      code = '';
+      await task;
+    } catch {
+      code='';
+      gate.textContent = '管理入口暫時無法載入，請重新開啟完整管理網址。';
+    }
+  });
+})();

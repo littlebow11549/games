@@ -1,4 +1,4 @@
-import {cardArt} from './card-art.js?v=20261215-R3';
+import {cardArt} from './card-art.js?v=20261215-R3.3';
 
 export function openCardViewer(hero, trigger, {onClose} = {}) {
   if (!hero?.id || document.getElementById('card-viewer')) return;

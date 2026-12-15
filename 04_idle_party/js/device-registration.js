@@ -1,5 +1,5 @@
-import {createState} from './model.js?v=20261215-R3';
-import {seasonKeys} from './season.js?v=20261215-R3';
+import {createState} from './model.js?v=20261215-R3.3';
+import {seasonKeys} from './season.js?v=20261215-R3.3';
 
 async function proofFor(deviceKey) {
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:device:v1:' + deviceKey));

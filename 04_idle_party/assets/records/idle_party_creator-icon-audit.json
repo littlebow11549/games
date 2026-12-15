@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "工單": "35",
+  "基準": "2026-12-15 R3.3 候選工作樹；相對路徑從 04_idle_party/ 起算。",
+  "整體狀態": "待人物審核",
+  "玩家審核關卡": "待玩家明確核准無性別厄羅多釋尼的人物設計後，才開始替換遊戲 UI。本單是盤點與待辦文件。",
+  "角色審核說明": "中性清秀、墨紫星袍、雙手一抬一托。作者交件中或僅有引用之圖，不列為遊戲已接入。",
+  "批次": "各列編號為工單 35 內的稽核分組，既有正式工單號與子項另由中央維護。",
+  "驗收方法": [
+    "320 或 375、390 直式與 667 橫式實際操作；24/32/44px 小圖能辨別神與用途。",
+    "角色頭像、龍、武器和各階稀有度保留辨認能力，銀虹創世階另驗。",
+    "冷啟 Chromium 攔正式新圖，記錄 img/::before/::after/background-image/border-image/mask/SVG use 與 Canvas，再放行；舊小圖不先出現。",
+    "正式發布由中央排程，管理頁需合法測試憑證，公開登記不送實際星石。"
+  ],
+  "生產引用": [
+    {
+      "id": "35-01",
+      "用途": "瀏覽器、Apple 桌面、後台與遊戲中心入口",
+      "主責": "中央",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML link[rel=icon]",
+        "HTML link[rel=apple-touch-icon]",
+        "HTML img"
+      ],
+      "定位": [
+        "index.html",
+        "admin/index.html",
+        "admin/github.html",
+        "../index.html",
+        "js/entry.js#drawLettering"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/atlas/expedition-lettering.webp",
+        "assets/runtime/pic/branding/star-journey-crest-768.webp",
+        "assets/runtime/pic/branding/star-journey-crest-icon-180.png",
+        "assets/runtime/pic/branding/star-journey-crest-icon-48.png"
+      ],
+      "處理": "人物核准後另交三種實際大小，遊戲標題字樣及入口說明保持可辨。各 HTML 頁直接引用核定路徑。",
+      "本輪網路命中數": 4
+    },
+    {
+      "id": "35-02",
+      "用途": "驛站、野外與面板底部遠征／隊伍／手記／招募／商城",
+      "主責": "中央",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML img",
+        "JS 動態 src",
+        "主畫面與 dialog 分別建 nav"
+      ],
+      "定位": [
+        "js/mobile-shell.js#fillDock",
+        "index.html#.station-trigger",
+        "css/atlas.css",
+        ".panel-dock,#game-dock"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/atlas/nav-draw.webp",
+        "assets/runtime/pic/atlas/nav-march.webp",
+        "assets/runtime/pic/atlas/nav-roster.webp",
+        "assets/runtime/pic/atlas/nav-shop.webp",
+        "assets/runtime/pic/atlas/nav-story.webp",
+        "assets/runtime/pic/branding/star-journey-crest-icon-48.png"
+      ],
+      "處理": "五種用途各自保留輪廓和標籤；所有選中與未選中狀態共用同一主圖。",
+      "格位或分支": [
+        "march",
+        "roster",
+        "story",
+        "draw",
+        "shop"
+      ],
+      "本輪網路命中數": 6
+    },
+    {
+      "id": "35-03",
+      "用途": "資源金幣、星石、里程券",
+      "主責": "engineering",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "CSS ::before background-image",
+        "HTML 實際餘額",
+        "純文字 ✦/◆ 資源符號"
+      ],
+      "定位": [
+        "css/expedition-hud-r3.css",
+        ".top .wallet",
+        "js/party-ui.js#renderRoster",
+        "js/shop-ui.js#renderShop"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/expedition-hud/coin.webp",
+        "assets/runtime/pic/expedition-hud/starstone.webp",
+        "assets/runtime/pic/expedition-hud/ticket.webp"
+      ],
+      "處理": "按母圖與三種用途分辨資源，保留數量名稱、長數字及資源顏色；核對隊伍錢包等文字圖示使用處。",
+      "本輪網路命中數": 3
+    },
+    {
+      "id": "35-04",
+      "用途": "野外地圖、方向路碑、暫停及繼續",
+      "主責": "engineering",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "CSS ::before/::after background-image"
+      ],
+      "定位": [
+        "css/expedition-hud-r3.css",
+        "#field-map,#range,#pause,#start"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/expedition-hud/milestone.webp",
+        "assets/runtime/pic/expedition-hud/pause-seal.webp",
+        "assets/runtime/pic/expedition-hud/resume-seal.webp",
+        "assets/runtime/pic/expedition-hud/route-map.webp"
+      ],
+      "處理": "保留地圖、路標、雙豎線與播放三角用途形狀，分開驗證 320 直式與橫式。",
+      "本輪網路命中數": 4
+    },
+    {
+      "id": "35-05",
+      "用途": "敵方巡獸、精英及蓄力徽記",
+      "主責": "engineering",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "index.html inline SVG",
+        "CSS 依 data-kind 與 is-charging 切換三組 path"
+      ],
+      "定位": [
+        "index.html#enemy",
+        "css/enemy-target.css"
+      ],
+      "現行資產": [],
+      "處理": "敵方目標面板使用核定神紋系統與三種狀態，場上的敵人、警戒圈及地形維持原設定。",
+      "格位或分支": [
+        "enemy-tracks",
+        "enemy-elite",
+        "enemy-alert"
+      ],
+      "本輪網路命中數": 0
+    },
+    {
+      "id": "35-06",
+      "用途": "主線十地圖進度與展開狀態",
+      "主責": "director08_10",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "DOM summary 文字區號",
+        "CSS ::after 方向角"
+      ],
+      "定位": [
+        "js/world-route-ui.js#buildRoute",
+        "css/world-route.css"
+      ],
+      "現行資產": [],
+      "處理": "現有十個地區只顯示 01–10 與狀態文字。核准後加入地圖用途神紋，保留數字、地區名與展開箭頭。",
+      "格位或分支": [
+        "mist-pass",
+        "broken-ferry",
+        "copper-mine",
+        "echo-well",
+        "star-observatory",
+        "glass-marsh",
+        "ember-kiln",
+        "wind-viaduct",
+        "moon-belfry",
+        "dawn-gate"
+      ],
+      "本輪網路命中數": 0
+    },
+    {
+      "id": "35-07",
+      "用途": "獨立副本首領、護車、探索入場",
+      "主責": "director08_10",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "按鈕內 img 目前兼作封面",
+        "上方獨立 img 大圖"
+      ],
+      "定位": [
+        "js/side-expedition-ui.js#renderSelection",
+        "js/side-expedition-ui.js#previewStage",
+        "css/side-expeditions.css"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/services/boss.webp",
+        "assets/runtime/pic/services/explore.webp",
+        "assets/runtime/pic/services/supply.webp"
+      ],
+      "處理": "三個選關控制改用神紋與首領／礦車／分岔圖樣。上方仍展示所選關卡的大幅場景。",
+      "本輪網路命中數": 3
+    },
+    {
+      "id": "35-08",
+      "用途": "探索選路與結算",
+      "主責": "director08_10",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "button img 與世界插圖",
+        "HTML 結算狀態"
+      ],
+      "定位": [
+        "js/side-expedition-ui.js#showExpeditions",
+        ".side-route-choices,.side-result-caption"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/expedition-battle/return.webp",
+        "assets/runtime/pic/expedition-battle/spring.webp",
+        "assets/runtime/pic/expedition-battle/vault.webp"
+      ],
+      "處理": "星泉／寶庫分別用水滴／寶箱功能圖，保留地點畫作。通關與撤離清楚區分。",
+      "本輪網路命中數": 1
+    },
+    {
+      "id": "35-09",
+      "用途": "素材三關及訓練金印、鳴鐵胚、赤銅機芯",
+      "主責": "director08_10",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "目前以文字報酬、素材存量和按鈕表示",
+        "戰鬥指令 img 隊員肖像"
+      ],
+      "定位": [
+        "js/material-expedition-ui.js#selection",
+        "js/material-expedition-ui.js#fightPanel",
+        "css/material-expeditions.css"
+      ],
+      "現行資產": [],
+      "處理": "核准後為三項素材各設用途圖，庫存、兌換及回合操作沿用對應名稱。隊員肖像按鈕保留本人，再加神紋。",
+      "格位或分支": [
+        "treasury",
+        "foundry",
+        "workshop"
+      ],
+      "本輪網路命中數": 0
+    },
+    {
+      "id": "35-10",
+      "用途": "商城八種星石組合與付款確認",
+      "主責": "character",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML img；列表與確認共用同 ID"
+      ],
+      "定位": [
+        "js/shop-ui.js#renderShop",
+        "css/shop.css"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/atlas/stone-bowl.webp",
+        "assets/runtime/pic/atlas/stone-box.webp",
+        "assets/runtime/pic/atlas/stone-cart.webp",
+        "assets/runtime/pic/atlas/stone-chest.webp",
+        "assets/runtime/pic/atlas/stone-petal.webp",
+        "assets/runtime/pic/atlas/stone-pouch.webp",
+        "assets/runtime/pic/atlas/stone-vault.webp",
+        "assets/runtime/pic/atlas/stone-vial.webp"
+      ],
+      "處理": "核准後製作八款神紋用途圖，保留袋、瓶、匣、車等商品及各自數量。",
+      "本輪網路命中數": 8
+    },
+    {
+      "id": "35-11",
+      "用途": "十件裝備／六個裝備欄位",
+      "主責": "skill_icons",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "CSS background-image 5×2 圖集",
+        "inline background-position"
+      ],
+      "定位": [
+        "js/arsenal-ui.js#gearArt",
+        "js/equipment.js#GEAR",
+        "css/equipment.css",
+        ".kit-icon"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/atlas/travel-equipment.webp"
+      ],
+      "處理": "十格分開保留頭飾、披肩、手、鞋、護符及兩級強度的形制。",
+      "格位或分支": [
+        "courier-cap",
+        "wayfarer-cape",
+        "brass-glove",
+        "trail-boots",
+        "trail-compass",
+        "plume-beret",
+        "red-scarf",
+        "duelist-glove",
+        "silver-greaves",
+        "crystal-ward"
+      ],
+      "本輪網路命中數": 1
+    },
+    {
+      "id": "35-12",
+      "用途": "六種武器與空武器格",
+      "主責": "skill_icons",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "SVG <use> 外部 fragment（基本武器）",
+        "img WebP（三把 SSR）",
+        "CSS elements i/b 武器幾何備用"
+      ],
+      "定位": [
+        "js/arsenal-ui.js#weaponArt",
+        "js/arsenal-ui.js#gearArt",
+        "js/summon-journal.js#artwork",
+        "css/arsenal.css"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/journal/star-seals.svg",
+        "assets/runtime/pic/atlas/astral-bow.webp",
+        "assets/runtime/pic/atlas/tide-glaive.webp",
+        "assets/runtime/pic/atlas/well-scepter.webp"
+      ],
+      "處理": "武器主題與形制留存；功能型小圖和欄位採核定的武器神紋。",
+      "格位或分支": [
+        "trail-knife",
+        "bell-hammer",
+        "copper-lance",
+        "astral-bow",
+        "well-scepter",
+        "tide-glaive"
+      ],
+      "本輪網路命中數": 3
+    },
+    {
+      "id": "35-13",
+      "用途": "十二人、四十八招的技能圖與冷卻控件",
+      "主責": "skill_icons",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML img；英雄 ID 與四個技能槽動態 src",
+        "CSS 狀態符號"
+      ],
+      "定位": [
+        "js/battle-skills-ui.js#renderSkillIcon",
+        "js/party-ui.js",
+        "js/side-expedition-ui.js#renderMember",
+        "css/field-skills-r3.css"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/skill-icons/bear-passive.webp",
+        "assets/runtime/pic/skill-icons/bear-primary.webp",
+        "assets/runtime/pic/skill-icons/bear-secondary.webp",
+        "assets/runtime/pic/skill-icons/bear-ultimate.webp",
+        "assets/runtime/pic/skill-icons/flag-passive.webp",
+        "assets/runtime/pic/skill-icons/flag-primary.webp",
+        "assets/runtime/pic/skill-icons/flag-secondary.webp",
+        "assets/runtime/pic/skill-icons/flag-ultimate.webp",
+        "assets/runtime/pic/skill-icons/kuroha-passive.webp",
+        "assets/runtime/pic/skill-icons/kuroha-primary.webp",
+        "assets/runtime/pic/skill-icons/kuroha-secondary.webp",
+        "assets/runtime/pic/skill-icons/kuroha-ultimate.webp",
+        "assets/runtime/pic/skill-icons/medic-passive.webp",
+        "assets/runtime/pic/skill-icons/medic-primary.webp",
+        "assets/runtime/pic/skill-icons/medic-secondary.webp",
+        "assets/runtime/pic/skill-icons/medic-ultimate.webp",
+        "assets/runtime/pic/skill-icons/neon-passive.webp",
+        "assets/runtime/pic/skill-icons/neon-primary.webp",
+        "assets/runtime/pic/skill-icons/neon-secondary.webp",
+        "assets/runtime/pic/skill-icons/neon-ultimate.webp",
+        "assets/runtime/pic/skill-icons/nilo-passive.webp",
+        "assets/runtime/pic/skill-icons/nilo-primary.webp",
+        "assets/runtime/pic/skill-icons/nilo-secondary.webp",
+        "assets/runtime/pic/skill-icons/nilo-ultimate.webp",
+        "assets/runtime/pic/skill-icons/pot-passive.webp",
+        "assets/runtime/pic/skill-icons/pot-primary.webp",
+        "assets/runtime/pic/skill-icons/pot-secondary.webp",
+        "assets/runtime/pic/skill-icons/pot-ultimate.webp",
+        "assets/runtime/pic/skill-icons/queen-passive.webp",
+        "assets/runtime/pic/skill-icons/queen-primary.webp",
+        "assets/runtime/pic/skill-icons/queen-secondary.webp",
+        "assets/runtime/pic/skill-icons/queen-ultimate.webp",
+        "assets/runtime/pic/skill-icons/runner-passive.webp",
+        "assets/runtime/pic/skill-icons/runner-primary.webp",
+        "assets/runtime/pic/skill-icons/runner-secondary.webp",
+        "assets/runtime/pic/skill-icons/runner-sr-passive.webp",
+        "assets/runtime/pic/skill-icons/runner-sr-primary.webp",
+        "assets/runtime/pic/skill-icons/runner-sr-secondary.webp",
+        "assets/runtime/pic/skill-icons/runner-sr-ultimate.webp",
+        "assets/runtime/pic/skill-icons/runner-ultimate.webp",
+        "assets/runtime/pic/skill-icons/selevna-passive.webp",
+        "assets/runtime/pic/skill-icons/selevna-primary.webp",
+        "assets/runtime/pic/skill-icons/selevna-secondary.webp",
+        "assets/runtime/pic/skill-icons/selevna-ultimate.webp",
+        "assets/runtime/pic/skill-icons/yaocen-passive.webp",
+        "assets/runtime/pic/skill-icons/yaocen-primary.webp",
+        "assets/runtime/pic/skill-icons/yaocen-secondary.webp",
+        "assets/runtime/pic/skill-icons/yaocen-ultimate.webp"
+      ],
+      "處理": "各隊員主動一／主動二／大招／被動保留技能效果與冷卻，圖中動作和用色須能分辨 48 個用途。",
+      "本輪網路命中數": 16
+    },
+    {
+      "id": "35-14",
+      "用途": "隊伍、編隊、招募、圖鑑等角色肖像按鈕",
+      "主責": "skill_icons",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML img，cardPortrait/cardArt 依 ID 決定 face/card；拖動複製 img"
+      ],
+      "定位": [
+        "js/card-art.js",
+        "js/party-ui.js",
+        "js/party-drag.js",
+        "js/archive-ui.js",
+        "js/card-viewer.js",
+        "js/summon-journal.js",
+        "js/material-expedition-ui.js#fightPanel"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/heroes-r2/bear-card.webp",
+        "assets/runtime/pic/heroes-r2/bear-face.webp",
+        "assets/runtime/pic/heroes-r2/flag-card.webp",
+        "assets/runtime/pic/heroes-r2/flag-face.webp",
+        "assets/runtime/pic/heroes-r2/kuroha-card.webp",
+        "assets/runtime/pic/heroes-r2/kuroha-face.webp",
+        "assets/runtime/pic/heroes-r2/medic-card.webp",
+        "assets/runtime/pic/heroes-r2/medic-face.webp",
+        "assets/runtime/pic/heroes-r2/neon-card.webp",
+        "assets/runtime/pic/heroes-r2/neon-face.webp",
+        "assets/runtime/pic/heroes-r2/nilo-card.webp",
+        "assets/runtime/pic/heroes-r2/nilo-face.webp",
+        "assets/runtime/pic/heroes-r2/pot-card.webp",
+        "assets/runtime/pic/heroes-r2/pot-face.webp",
+        "assets/runtime/pic/heroes-r2/queen-card.webp",
+        "assets/runtime/pic/heroes-r2/queen-face.webp",
+        "assets/runtime/pic/heroes-r2/runner-card.webp",
+        "assets/runtime/pic/heroes-r2/runner-face.webp",
+        "assets/runtime/pic/heroes-r2/runner-sr-card.webp",
+        "assets/runtime/pic/heroes-r2/runner-sr-face.webp",
+        "assets/runtime/pic/heroes-r2/selevna-card.webp",
+        "assets/runtime/pic/heroes-r2/selevna-face.webp",
+        "assets/runtime/pic/heroes-r2/yaocen-card.webp",
+        "assets/runtime/pic/heroes-r2/yaocen-face.webp"
+      ],
+      "處理": "全 12 位角色維持本人。作為可操作頭像時套用核定神紋框；純大立繪與劇情插畫維持原作。",
+      "本輪網路命中數": 16
+    },
+    {
+      "id": "35-15",
+      "用途": "六階稀有度框與徽（名冊、招募橫幅、十連、詳情）",
+      "主責": "character",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "CSS ::before / ::after、border-image、background-image"
+      ],
+      "定位": [
+        "css/recruit-card-frames.css",
+        ".recruit-framed[data-rarity],.recruit-rank"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/journal/crest-n.svg",
+        "assets/runtime/pic/journal/crest-r.svg",
+        "assets/runtime/pic/journal/crest-rainbow.svg",
+        "assets/runtime/pic/journal/crest-sr.svg",
+        "assets/runtime/pic/journal/crest-ssr.svg",
+        "assets/runtime/pic/journal/crest-ur.svg",
+        "assets/runtime/pic/journal/frame-n.svg",
+        "assets/runtime/pic/journal/frame-r.svg",
+        "assets/runtime/pic/journal/frame-rainbow.svg",
+        "assets/runtime/pic/journal/frame-sr.svg",
+        "assets/runtime/pic/journal/frame-ssr.svg",
+        "assets/runtime/pic/journal/frame-ur.svg"
+      ],
+      "處理": "六階形狀和等級文字保留辨識，核定後處理神紋。厄羅多釋尼專屬銀本細虹「彩虹銀光」另外定義；普通 RAINBOW 保留獨立語意。",
+      "本輪網路命中數": 12
+    },
+    {
+      "id": "35-16",
+      "用途": "旅冊封印與抽卡揭示",
+      "主責": "character",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "img SVG 旅冊",
+        "SVG <use> 連外部符號 sheet；JS 依物品和等級動態選封章"
+      ],
+      "定位": [
+        "js/summon-journal.js#svgIcon",
+        "js/summon-journal.js#raritySeal",
+        "js/summon-reveal.js",
+        "css/summon-journal.css"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/journal/recruit-journal.svg",
+        "assets/runtime/pic/journal/star-seals.svg"
+      ],
+      "處理": "旅冊封印與卡序符號核准後一起換；區分實物旅冊與可操作標記。",
+      "格位或分支": [
+        "waymark",
+        "double-ring",
+        "astral-crown",
+        "prism-regalia",
+        "heart-gem",
+        "camp-pan",
+        "trail-knife",
+        "bell-hammer",
+        "copper-lance"
+      ],
+      "本輪網路命中數": 1
+    },
+    {
+      "id": "35-17",
+      "用途": "GM 登入、星門、管理者肖像、退出與派發",
+      "主責": "character",
+      "優先": "P0",
+      "狀態": "待人物審核",
+      "渲染": [
+        "HTML 頁籤 favicon",
+        "神與龍在本候選以文字呈現",
+        "CSS 背景驛站帳房與狀態點",
+        "按鈕文字"
+      ],
+      "定位": [
+        "admin/gm-gate.js",
+        "admin/index.html",
+        "admin/github.html",
+        "admin/admin.css",
+        "js/gm-entry.js"
+      ],
+      "現行資產": [
+        "admin/assets/star-treasury.webp",
+        "assets/runtime/pic/branding/star-journey-crest-icon-48.png"
+      ],
+      "處理": "人物與守門龍畫稿另審，本候選的星門採文字呈現。日後經明確同意才可設定圖示與肖像的載入路徑。帳房背景與實際入帳狀態獨立。",
+      "本輪網路命中數": 1
+    },
+    {
+      "id": "35-18",
+      "用途": "商店／編隊／全用戶快捷操作、開合、資訊與引導",
+      "主責": "中央",
+      "優先": "P1",
+      "狀態": "待人物審核",
+      "渲染": [
+        "CSS borders／transform 畫箭頭",
+        "Unicode ‹ › × ＋ − ◆ ✦、按鈕強調",
+        "控制用 ::before/::after",
+        "原生 details 及 focus-visible"
+      ],
+      "定位": [
+        "css/control-system.css",
+        "css/entry.css",
+        "css/field-skills-r3.css",
+        "css/world-route.css",
+        "js/entry.js",
+        "js/party-ui.js",
+        "js/app.js"
+      ],
+      "現行資產": [],
+      "處理": "有用途的可點標記納入新版，保留關閉、返回、開合等語意與鍵盤焦點；邊線和狀態點保持為輔助。",
+      "本輪網路命中數": 0
+    },
+    {
+      "id": "35-19",
+      "用途": "每日補給、歸隊、章節、英雄及三類戰場的主插圖",
+      "主責": "director08_10",
+      "優先": "P1",
+      "狀態": "保留世界與角色原作",
+      "渲染": [
+        "CSS background-image、HTML img、Canvas drawImage",
+        "首頁 preload 角色立繪"
+      ],
+      "定位": [
+        "css/entry.css",
+        "css/atlas.css",
+        "js/daily-rewards.js",
+        "js/scene.js",
+        "js/story.js",
+        "js/side-expedition-ui.js",
+        "js/material-expedition-ui.js"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/expedition-battle/boss.webp",
+        "assets/runtime/pic/expedition-battle/explore.webp",
+        "assets/runtime/pic/expedition-battle/return.webp",
+        "assets/runtime/pic/expedition-battle/spring.webp",
+        "assets/runtime/pic/expedition-battle/supply.webp",
+        "assets/runtime/pic/expedition-battle/vault.webp",
+        "assets/runtime/pic/heroes-r2/kuroha-card.webp",
+        "assets/runtime/pic/services/boss.webp",
+        "assets/runtime/pic/services/daily.webp",
+        "assets/runtime/pic/services/explore.webp",
+        "assets/runtime/pic/services/supply.webp",
+        "assets/runtime/pic/story/bell-answer.webp",
+        "assets/runtime/pic/story/keys-wave.webp",
+        "assets/runtime/pic/story/mist-departure.webp",
+        "assets/runtime/pic/story/part-2.webp",
+        "assets/runtime/pic/story/part-3.webp"
+      ],
+      "處理": "世界插圖與標題字不是操作圖示。可點縮圖在各功能另列，不能因替換控件而更換劇情、地貌或敵人。",
+      "本輪網路命中數": 8
+    },
+    {
+      "id": "35-20",
+      "用途": "戰場角色、寵物、敵獸、環境與危險定位",
+      "主責": "director08_10",
+      "優先": "P1",
+      "狀態": "保留世界與角色原作",
+      "渲染": [
+        "Canvas 畫地形與敵獸",
+        "WebP sprite drawImage（12 角色 ×2、寵物）",
+        "Canvas fillText/ring/triangle（副本警示）"
+      ],
+      "定位": [
+        "js/scene.js#createScene",
+        "js/dungeon-art.js",
+        "js/scene.js#drawMemberSheet"
+      ],
+      "現行資產": [
+        "assets/runtime/pic/combat-r3/bear.webp",
+        "assets/runtime/pic/combat-r3/flag.webp",
+        "assets/runtime/pic/combat-r3/kuroha.webp",
+        "assets/runtime/pic/combat-r3/medic.webp",
+        "assets/runtime/pic/combat-r3/neon.webp",
+        "assets/runtime/pic/combat-r3/nilo.webp",
+        "assets/runtime/pic/combat-r3/pot.webp",
+        "assets/runtime/pic/combat-r3/queen.webp",
+        "assets/runtime/pic/combat-r3/runner-sr.webp",
+        "assets/runtime/pic/combat-r3/runner.webp",
+        "assets/runtime/pic/combat-r3/selevna.webp",
+        "assets/runtime/pic/combat-r3/yaocen.webp",
+        "assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp"
+      ],
+      "處理": "戰鬥世界維持原角色、龍、敵獸與動作。危險圈、傷害特效、地形標記維持位置與可讀性；HUD 的控制徽記已獨立列入 35-05。",
+      "本輪網路命中數": 5
+    },
+    {
+      "id": "35-21",
+      "用途": "停用設定集與歷史品牌素材",
+      "主責": "director08_10",
+      "優先": "P1",
+      "狀態": "不屬現行操作圖",
+      "渲染": [
+        "檔案留存；正常角色圖鑑由 js/archive-ui.js 渲染"
+      ],
+      "定位": [
+        "js/archive-ui.js",
+        "js/archive-data.js",
+        "assets/records/idle_party_source-inventory.json"
+      ],
+      "現行資產": [],
+      "處理": "舊設定集只供參考，非現行角色圖鑑操作圖示，不因這批更新重新掛入介面。",
+      "歷史檔案組": {
+        "assets/runtime/pic/archive/": 313,
+        "assets/runtime/pic/branding/": 12
+      },
+      "本輪網路命中數": 0
+    }
+  ],
+  "基準實際載入": {
+    "瀏覽器": "Chromium desktop headless，390 × 844，獨立本機驗收存檔。一般資源可含視窗底下的野外，需配合 DOM、CSS 與 SVG 定位判讀。",
+    "狀態": [
+      "title",
+      "field",
+      "fieldSkills",
+      "worldRoute",
+      "roster",
+      "training",
+      "archive",
+      "armory",
+      "armoryKit",
+      "shop",
+      "shopConfirmation",
+      "draw",
+      "pool-featured",
+      "pool-weapon",
+      "pool-limited",
+      "pool-draw",
+      "summonSingle",
+      "daily",
+      "camp",
+      "material",
+      "materialBattle",
+      "expeditions",
+      "preview-supply",
+      "preview-explore",
+      "sideBattle",
+      "adminPublicEntry",
+      "adminGitHubPublicEntry"
+    ],
+    "下載到的圖檔": [
+      "assets/runtime/pic/atlas/astral-bow.webp",
+      "assets/runtime/pic/atlas/expedition-lettering.webp",
+      "assets/runtime/pic/atlas/nav-draw.webp",
+      "assets/runtime/pic/atlas/nav-march.webp",
+      "assets/runtime/pic/atlas/nav-roster.webp",
+      "assets/runtime/pic/atlas/nav-shop.webp",
+      "assets/runtime/pic/atlas/nav-story.webp",
+      "assets/runtime/pic/atlas/stone-bowl.webp",
+      "assets/runtime/pic/atlas/stone-box.webp",
+      "assets/runtime/pic/atlas/stone-cart.webp",
+      "assets/runtime/pic/atlas/stone-chest.webp",
+      "assets/runtime/pic/atlas/stone-petal.webp",
+      "assets/runtime/pic/atlas/stone-pouch.webp",
+      "assets/runtime/pic/atlas/stone-vault.webp",
+      "assets/runtime/pic/atlas/stone-vial.webp",
+      "assets/runtime/pic/atlas/tide-glaive.webp",
+      "assets/runtime/pic/atlas/travel-equipment.webp",
+      "assets/runtime/pic/branding/star-journey-crest-768.webp",
+      "assets/runtime/pic/branding/star-journey-crest-icon-180.png",
+      "assets/runtime/pic/branding/star-journey-crest-icon-48.png",
+      "assets/runtime/pic/combat-r3/bear.webp",
+      "assets/runtime/pic/combat-r3/flag.webp",
+      "assets/runtime/pic/combat-r3/medic.webp",
+      "assets/runtime/pic/combat-r3/pot.webp",
+      "assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp",
+      "assets/runtime/pic/expedition-battle/boss.webp",
+      "assets/runtime/pic/expedition-battle/supply.webp",
+      "assets/runtime/pic/expedition-battle/vault.webp",
+      "assets/runtime/pic/expedition-hud/coin.webp",
+      "assets/runtime/pic/expedition-hud/milestone.webp",
+      "assets/runtime/pic/expedition-hud/pause-seal.webp",
+      "assets/runtime/pic/expedition-hud/resume-seal.webp",
+      "assets/runtime/pic/expedition-hud/route-map.webp",
+      "assets/runtime/pic/expedition-hud/starstone.webp",
+      "assets/runtime/pic/expedition-hud/ticket.webp",
+      "assets/runtime/pic/heroes-r2/bear-face.webp",
+      "assets/runtime/pic/heroes-r2/flag-face.webp",
+      "assets/runtime/pic/heroes-r2/kuroha-card.webp",
+      "assets/runtime/pic/heroes-r2/kuroha-face.webp",
+      "assets/runtime/pic/heroes-r2/medic-face.webp",
+      "assets/runtime/pic/heroes-r2/neon-face.webp",
+      "assets/runtime/pic/heroes-r2/nilo-face.webp",
+      "assets/runtime/pic/heroes-r2/pot-card.webp",
+      "assets/runtime/pic/heroes-r2/pot-face.webp",
+      "assets/runtime/pic/heroes-r2/queen-card.webp",
+      "assets/runtime/pic/heroes-r2/queen-face.webp",
+      "assets/runtime/pic/heroes-r2/runner-card.webp",
+      "assets/runtime/pic/heroes-r2/runner-face.webp",
+      "assets/runtime/pic/heroes-r2/runner-sr-face.webp",
+      "assets/runtime/pic/heroes-r2/selevna-face.webp",
+      "assets/runtime/pic/heroes-r2/yaocen-face.webp",
+      "assets/runtime/pic/journal/crest-n.svg",
+      "assets/runtime/pic/journal/crest-r.svg",
+      "assets/runtime/pic/journal/crest-rainbow.svg",
+      "assets/runtime/pic/journal/crest-sr.svg",
+      "assets/runtime/pic/journal/crest-ssr.svg",
+      "assets/runtime/pic/journal/crest-ur.svg",
+      "assets/runtime/pic/journal/frame-n.svg",
+      "assets/runtime/pic/journal/frame-r.svg",
+      "assets/runtime/pic/journal/frame-rainbow.svg",
+      "assets/runtime/pic/journal/frame-sr.svg",
+      "assets/runtime/pic/journal/frame-ssr.svg",
+      "assets/runtime/pic/journal/frame-ur.svg",
+      "assets/runtime/pic/journal/star-seals.svg",
+      "assets/runtime/pic/services/boss.webp",
+      "assets/runtime/pic/services/daily.webp",
+      "assets/runtime/pic/services/explore.webp",
+      "assets/runtime/pic/services/supply.webp",
+      "assets/runtime/pic/skill-icons/bear-passive.webp",
+      "assets/runtime/pic/skill-icons/bear-primary.webp",
+      "assets/runtime/pic/skill-icons/bear-secondary.webp",
+      "assets/runtime/pic/skill-icons/bear-ultimate.webp",
+      "assets/runtime/pic/skill-icons/flag-passive.webp",
+      "assets/runtime/pic/skill-icons/flag-primary.webp",
+      "assets/runtime/pic/skill-icons/flag-secondary.webp",
+      "assets/runtime/pic/skill-icons/flag-ultimate.webp",
+      "assets/runtime/pic/skill-icons/medic-passive.webp",
+      "assets/runtime/pic/skill-icons/medic-primary.webp",
+      "assets/runtime/pic/skill-icons/medic-secondary.webp",
+      "assets/runtime/pic/skill-icons/medic-ultimate.webp",
+      "assets/runtime/pic/skill-icons/pot-passive.webp",
+      "assets/runtime/pic/skill-icons/pot-primary.webp",
+      "assets/runtime/pic/skill-icons/pot-secondary.webp",
+      "assets/runtime/pic/skill-icons/pot-ultimate.webp"
+    ],
+    "比對範圍": "公開 GM 僅驗進登入畫面。未登錄後台與未抽到的圖不推定已載入。另依各資料表擴展全部可用圖檔。"
+  }
+}

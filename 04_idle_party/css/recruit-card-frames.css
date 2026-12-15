@@ -1,0 +1,79 @@
+/* Nine-slice each 72px plate at 24px. The center stays transparent at every card size. */
+.recruit-framed[data-rarity] {
+  position: relative;
+  --frame-cap: 16px;
+  --rank-icon: 13px;
+}
+.recruit-framed[data-rarity="N"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-n.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-n.svg");
+  --rank-ink: #f1f7ed; --rank-field: #293933; --rank-line: #bbd1bf; --rank-corner: 1px;
+}
+.recruit-framed[data-rarity="R"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-r.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-r.svg");
+  --rank-ink: #e6f8ff; --rank-field: #203851; --rank-line: #92ddff; --rank-corner: 5px;
+}
+.recruit-framed[data-rarity="SR"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-sr.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-sr.svg");
+  --rank-ink: #faf0ff; --rank-field: #412d51; --rank-line: #dcafff; --rank-corner: 7px 3px;
+}
+.recruit-framed[data-rarity="SSR"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-ssr.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-ssr.svg");
+  --rank-ink: #fff3d8; --rank-field: #493016; --rank-line: #f2c670; --rank-corner: 5px;
+}
+.recruit-framed[data-rarity="UR"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-ur.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-ur.svg");
+  --rank-ink: #fff0ff; --rank-field: #46204e; --rank-line: #dd9df4; --rank-corner: 7px 3px;
+}
+.recruit-framed[data-rarity="RAINBOW"] {
+  --frame-art: url("../assets/runtime/pic/journal/frame-rainbow.svg");
+  --rank-art: url("../assets/runtime/pic/journal/crest-rainbow.svg");
+  --rank-ink: #fff5d0; --rank-field: #352741; --rank-line: #f9dba0; --rank-corner: 6px;
+}
+.recruit-framed[data-rarity]::after {
+  content: ""; position: absolute; inset: 0; width: auto; height: auto;
+  box-sizing: border-box; pointer-events: none; z-index: 1;
+  border: var(--frame-cap) solid transparent;
+  border-image: var(--frame-art) 24 / var(--frame-cap) / 0 stretch;
+}
+/* A name, counter or portrait control keeps its own layer above the frame. */
+.recruit-framed .recruit-rank {
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 2px;
+  vertical-align: middle; padding: 1px 4px 1px 2px; max-width: 100%; border-radius: 3px;
+  background: var(--rank-field); color: var(--rank-ink); border: 1px solid var(--rank-line);
+  font: 800 11px/1.1 system-ui,sans-serif; letter-spacing: 0; text-shadow: none;
+}
+.recruit-framed .recruit-rank::before {
+  content: ""; display: inline-block; width: var(--rank-icon); height: var(--rank-icon);
+  flex: 0 0 var(--rank-icon); background: var(--rank-art) center / contain no-repeat;
+}
+#panel-body .atlas-card.recruit-framed,
+.journal-tile.recruit-framed[data-rarity] {
+  border-radius: var(--rank-corner);
+}
+/* The main panel uses light controls, while these cards carry the journal's light text. */
+#panel .result-landing .journal-tile.recruit-framed {
+  background: #312a3d;
+  color: #fff4db;
+}
+#panel .result-landing .journal-tile.recruit-framed .journal-mini-name {color: #fff4db}
+#panel .result-landing .journal-tile.recruit-framed .journal-mini-status {color: #eedfef}
+.atlas-lead.recruit-framed, .journal-detail.recruit-framed {
+  --frame-cap: 26px; --rank-icon: 16px;
+}
+.atlas-lead.recruit-framed::after {
+  background: linear-gradient(transparent 68%,#40215e50);
+}
+.journal-detail.recruit-framed .recruit-rank {font-size: .79rem; padding: 2px 6px 2px 4px}
+.journal-detail.recruit-framed .journal-caption {position: relative; z-index: 2}
+@media (max-width: 359px) {
+  .journal-tile.recruit-framed {--rank-icon: 11px; --frame-cap: 14px}
+  .journal-tile.recruit-framed .recruit-rank {font-size: 10px; gap: 1px; padding: 1px 2px}
+}
+@media (forced-colors: active) {
+  .recruit-framed .recruit-rank {color: ButtonText; background: ButtonFace; border-color: ButtonText}
+}

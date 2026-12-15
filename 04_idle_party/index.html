@@ -1,18 +1,30 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta name="application-version" content="20261215-R3">
+<meta name="application-version" content="20261215-R3.3">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
+<script src="js/gm-entry.js?v=20261215-R3.3"></script>
 <link rel="preload" as="image" href="assets/runtime/pic/heroes-r2/kuroha-card.webp" fetchpriority="high">
-<script src="js/viewport-lock.js?v=20261215-R3"></script>
+<script src="js/viewport-lock.js?v=20261215-R3.3"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
-<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=20261215-R3"><link rel="stylesheet" href="css/shop.css?v=20261215-R3"><link rel="stylesheet" href="css/archive.css?v=20261215-R3"><link rel="stylesheet" href="css/entry.css?v=20261215-R3"><link rel="stylesheet" href="css/mobile-shell.css?v=20261215-R3">
-<link rel="stylesheet" href="css/arsenal.css?v=20261215-R3"><link rel="stylesheet" href="css/atlas.css?v=20261215-R3">
-<link rel="stylesheet" href="css/control-system.css?v=20261215-R3">
-<link rel="stylesheet" href="css/side-expeditions.css?v=20261215-R3"><link rel="stylesheet" href="css/equipment.css?v=20261215-R3"><link rel="stylesheet" href="css/battle-skills.css?v=20261215-R3"><link rel="stylesheet" href="css/summon-journal.css?v=20261215-R3">
-<link rel="stylesheet" href="css/card-viewer.css?v=20261215-R3">
-  <link rel="stylesheet" href="css/device-registration.css?v=20261215-R3">
+<title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=20261215-R3.3"><link rel="stylesheet" href="css/shop.css?v=20261215-R3.3"><link rel="stylesheet" href="css/archive.css?v=20261215-R3.3"><link rel="stylesheet" href="css/entry.css?v=20261215-R3.3"><link rel="stylesheet" href="css/mobile-shell.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/arsenal.css?v=20261215-R3.3"><link rel="stylesheet" href="css/atlas.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/control-system.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/side-expeditions.css?v=20261215-R3.3"><link rel="stylesheet" href="css/equipment.css?v=20261215-R3.3"><link rel="stylesheet" href="css/battle-skills.css?v=20261215-R3.3"><link rel="stylesheet" href="css/summon-journal.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/card-viewer.css?v=20261215-R3.3">
+  <link rel="stylesheet" href="css/device-registration.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/enemy-target.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/field-skills-r3.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/material-expeditions.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/world-route.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/ui-guide-tokens.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/ui-guide-party.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-R3.3">
 </head>
 <body class="entry-active">
 <dialog id="entry-screen" data-mode="title" open aria-label="星之旅途進場">
@@ -34,16 +46,30 @@
 </dialog>
 <header class="top">
 <button type="button" class="station-trigger" data-open="station"><img src="assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="">驛站</button>
-<div class="wallet"><span title="金幣"><strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城"><strong id="stones">0</strong> 星石</button><button data-open="draw"><strong id="tickets">0</strong> 里程券</button></div>
+<div class="wallet"><span title="金幣"><strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城" aria-describedby="stones"><strong id="stones">0</strong> 星石</button><button data-open="draw" aria-label="前往招募，使用里程券" aria-describedby="tickets"><strong id="tickets">0</strong> 里程券</button></div>
 </header>
 <main aria-labelledby="trail-title">
-<header class="trail-header"><div><small id="map-count">副本 1 / 5</small><h1 id="trail-title">霧嶺古道</h1></div><button class="quiet" data-open="maps">遠征地圖</button></header>
+<header class="trail-header"><div><small id="map-count">野外 1 / 10</small><h1 id="trail-title">霧嶺古道</h1></div><button id="field-map" class="quiet" data-open="maps">遠征地圖</button></header>
 <div class="battlefield">
 <canvas id="trail" aria-label="四人小隊沿著斜俯視山路行軍，遇敵時停下作戰"></canvas>
 <div class="map-top"><span id="phase">整備中</span><span id="range">第 1 路段</span></div>
-<div id="enemy" hidden><div><b id="enemy-name"></b><span id="enemy-tell"></span></div><progress id="enemy-hp" max="1" value="1"></progress></div>
+<section id="enemy" aria-label="敵方目標" hidden>
+  <svg class="enemy-insignia" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+    <path class="enemy-seal" d="M20 1 36 8l2 15-8 10-10 6-10-6-8-10L4 8Z"/>
+    <g class="enemy-tracks" fill="currentColor">
+      <path d="m8 22 10-13-4 12-6 7 2-6Zm7 3 9-16-3 14-7 8 1-6ZM23 26l8-13-3 12-6 5Z"/>
+    </g>
+    <g class="enemy-elite" fill="currentColor">
+      <path d="m6 12 8 4 6-8 6 8 8-4-5 13-9 7-9-7ZM12 19l3 5 3-2Zm16 0-6 3 3 2Z" fill-rule="evenodd"/>
+    </g>
+    <path class="enemy-alert" fill="currentColor" d="m23 6-14 17h9l-2 11 15-20h-10Z"/>
+  </svg>
+  <div class="enemy-heading"><b id="enemy-name"></b><span id="enemy-tell"></span></div>
+  <progress id="enemy-hp" aria-label="敵方剩餘生命" max="1" value="1"></progress>
+  <span id="enemy-health-percent" aria-hidden="true"></span>
+</section>
 <div id="level-up" role="status" hidden></div>
-<div class="map-base"><div><small>行進里程</small><strong><span id="distance">0</span> <em>m</em></strong></div><button id="pause" class="dark-control" aria-pressed="false">Ⅱ 暫停</button></div>
+<div class="map-base"><div><small>行進里程</small><strong><span id="distance">0</span> <em>m</em></strong></div><button id="pause" class="dark-control" aria-pressed="false">暫停</button></div>
 <div class="cover" id="cover"><div><img class="journey-crest" src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途"><h2 id="cover-title">霧嶺出發點</h2><p id="cover-text">驛站少了一顆引路星，三輛補給車也沒有回來。跟著岑向野的風燈，去霧裡找人。</p><button class="gold" id="start">開始遠征　→</button></div></div>
 </div>
 <div class="mile"><span>下一座路碑 <b id="next">100 m</b></span><progress id="path-progress" value="0" max="100"></progress><span>首通獎勵 <b>里程券 ×1</b></span></div>
@@ -55,16 +81,17 @@
 <dialog id="panel" aria-labelledby="panel-title">
 <div class="dialog-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="關閉">×</button></div>
 <div id="panel-body"></div>
+<section id="pool-order" class="pool-order" aria-label="招募操作" hidden></section>
 <section id="station-menu" hidden>
   <section class="station-device" aria-label="裝置遊玩編號"><label for="station-public-uid">遊玩編號</label><div><input id="station-public-uid" type="text" readonly><button type="button" id="copy-public-uid">複製編號</button></div><small id="device-sync-status" role="status"></small><div id="device-receipts"><small id="device-credit-total"></small><button type="button" id="refresh-device-credits">更新入帳</button></div></section>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
-  <nav class="station" aria-label="驛站服務"><button data-open="expeditions">獨立副本</button><button data-open="daily">每日補給</button><button data-open="training">隊員養成</button><button data-open="armory">隊員裝備</button><button data-open="archive">角色圖鑑</button><button data-open="help">操作說明</button></nav>
+  <nav class="station" aria-label="驛站服務"><button data-open="expeditions">獨立副本</button><button data-open="material">素材副本</button><button data-open="daily">每日補給</button><button data-open="training">隊員養成</button><button data-open="armory">隊員裝備</button><button data-open="archive">角色圖鑑</button><button data-open="help">操作說明</button></nav>
   <button class="quiet" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 音樂開</button>
   <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
   <a class="hub-return" href="../#games">返回遊戲中心 ↗</a>
 </section>
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
-<script type="module" src="js/app.js?v=20261215-R3"></script><script type="module" src="js/mobile-shell.js?v=20261215-R3"></script>
+
 </body></html>

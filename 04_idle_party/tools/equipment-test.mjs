@@ -32,13 +32,18 @@ for (const id of ['bad', 'courier-cap:0','courier-cap:01','courier-cap:2','couri
 }
 for (const hero of ['queen','selevna','missing',undefined]) assert.equal(equip(view,'courier-cap:1',hero).ok,false);
 assert.equal(equip(view,'courier-cap:1','pot').ok,false);
-for (const index of [-1,5,1.2]) assert.equal(grantDungeonGear(view,index,1),null);
+for (const index of [-1,10,1.2]) assert.equal(grantDungeonGear(view,index,1),null);
 assert.equal(grantDungeonGear(view,0,0),null);
 assert.deepEqual(view,snapshot);
 
 for (let i=0;i<GEAR_SLOTS.length;i++) {
   assert.equal(grantDungeonGear(view,i,2),GEAR[i+5]);
   assert.equal(grantDungeonGear(view,i,3),GEAR[i]);
+}
+const outerDrops = createState();
+for(let i=5;i<10;i++) {
+  assert.equal(grantDungeonGear(outerDrops,i,1),GEAR[i]);
+  assert.equal(grantDungeonGear(outerDrops,i,2),GEAR[i-5]);
 }
 assert.ok(equip(view,'plume-beret:1','pot').ok);
 assert.equal(stock(view,'courier-cap').freeCount,2);

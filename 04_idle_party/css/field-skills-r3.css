@@ -1,0 +1,136 @@
+/* Field squad and skill controls share the bronze edges of the expedition insignia. */
+.party:has(.battle-skills-frame) {
+  --field-ink:#192534; --field-mid:#304251; --field-gold:#edc982;
+  --field-ivory:#fff5df; --field-paper:#f5eddb; --field-muted:#514e40;
+  padding:4px 7px 6px;
+  background:linear-gradient(105deg,#ddd1b8,#f4eedf 46%,#e4d9c2);
+  color:var(--field-ink); border-top:1px solid #aa987b;
+}
+.party #party-hint {margin:0 2px 4px;color:#464538;font-size:11px;line-height:1.25}
+.battle-skills-frame {isolation:isolate}
+.battle-skills-frame #squad {gap:5px}
+.battle-skills-frame .unit {
+  border:1px solid #8c8068;border-radius:8px 3px 6px 3px;background:var(--field-paper);
+  color:var(--field-ink);box-shadow:0 1px 2px #28201931;
+}
+.battle-skills-frame .unit .face {object-position:50% 28%}
+.battle-skills-frame .unit>div:not(.actions) {padding:4px 5px;background:linear-gradient(105deg,#f6eedc,#fffaf0)}
+.battle-skills-frame .unit h3 {color:var(--field-ink);line-height:1.28}
+.battle-skills-frame .unit .position {color:#535144;line-height:1.15;font-size:10px}
+.battle-skills-frame .unit progress {height:4px;margin:4px 0 0;background:#c5bcaa}
+.battle-skills-frame .unit progress::-webkit-progress-bar {background:#c5bcaa}
+.battle-skills-frame .unit progress::-webkit-progress-value {background:#397d70}
+.battle-skills-frame .unit .hold {
+  inset:0 0 auto;min-height:44px;padding:3px;align-items:flex-end;justify-content:flex-end;
+  background:linear-gradient(transparent 68%,#18203266);border:0;box-shadow:none;opacity:1;
+  color:#fff8e6;text-shadow:none;
+}
+.battle-skills-frame .unit .hold span,.field-mode-toggle span {
+  display:inline-flex;align-items:center;gap:4px;border-radius:10px;
+  padding:2px 6px;border:1px solid #aaa093;background:#25313e;color:#fff5e0;font:700 10px/1.2 system-ui;
+}
+.battle-skills-frame .hold span::before,.field-mode-toggle span::before {
+  content:"";width:5px;height:5px;border:1px solid currentColor;transform:rotate(45deg);
+}
+.battle-skills-frame [data-mode="自動"] span {background:#20473e;color:#d9ffdd;border-color:#98cbae}
+.battle-skills-frame [data-mode="自動"] span::before {background:#a2efb3}
+.battle-skills-frame [data-mode="留招"] span {background:#553c26;color:#ffe7a8;border-color:#dab978}
+.battle-skills-frame [data-mode="留招"] span::before {transform:none;border-width:0 2px;width:3px;height:7px}
+.battle-skills-frame .unit .skill:not(:disabled) {
+  position:relative;display:flex;gap:4px;align-items:center;justify-content:center;
+  min-width:0;min-height:44px;padding:3px 2px;border:0;border-top:1px solid #ccb994;
+  background:linear-gradient(110deg,#efe1c4,#fff4dc 68%,#e7d4ae);
+  color:#302b25;font-weight:800;line-height:1.2;box-shadow:inset 0 1px #fff8e6;
+}
+.battle-skills-frame .unit .skill .hero-skill-icon {
+  width:29px;height:29px;border:1px solid #9a753c;border-radius:6px 2px;box-shadow:0 1px 2px #3c291b44;
+}
+.battle-skills-frame .unit .skill span {font-size:12px;white-space:nowrap}
+.battle-skills-frame .unit .skill::after {
+  content:"";width:4px;height:4px;border:solid #685334;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)
+}
+.battle-skills-frame.field-skills-open #squad {display:none}
+#battle-skills:not([hidden]) {
+  position:relative;inset:auto;overflow:visible;display:grid;gap:5px;padding:5px;
+  border:1px solid #887658;border-radius:9px 3px;background:#1c2b38;color:var(--field-ivory);
+  box-shadow:inset 0 1px #b19c7561;
+}
+#battle-skills .field-skills-head {
+  display:grid;grid-template-columns:43px minmax(0,1fr) auto auto;gap:7px;min-height:44px;
+  padding:0 3px;background:linear-gradient(100deg,#2e4050,#1c2b38 75%);border-radius:5px;
+}
+#battle-skills .field-portrait {
+  width:43px;height:44px;display:block;border-radius:7px 2px;object-fit:cover;object-position:50% 27%;
+  border:1px solid #bba070;
+}
+#battle-skills .field-selected {display:grid;gap:1px}
+#battle-skills .field-selected strong {margin:0;color:#fff7ea;font-size:clamp(12px,3.55vw,16px);line-height:1.25}
+#battle-skills .field-selected small {color:#d6c8ad;font:600 10px/1.2 system-ui}
+#battle-skills .field-mode-toggle {padding:0;border:0;border-radius:0;background:transparent;opacity:1}
+#battle-skills .back-to-squad,#battle-skills .field-notes-toggle,#battle-skills .field-notes-close {
+  min-height:44px;color:#f8e7c4;font:750 11px/1.25 system-ui;
+  background:transparent;border:0;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;
+  gap:5px;padding:3px 5px;
+}
+#battle-skills .back-to-squad::before,#battle-skills .field-notes-close::before,
+#battle-skills .field-notes-toggle::after {
+  content:"";width:6px;height:6px;border:solid #dfb96f;border-width:0 0 2px 2px;transform:rotate(45deg);flex:none
+}
+#battle-skills .field-notes-toggle::after {transform:rotate(225deg)}
+#battle-skills .back-to-squad {border-left:1px solid #586168;border-radius:0}
+#battle-skills .battle-skill-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#battle-skills .battle-skill-choices button:is(:enabled,:disabled) {
+  position:relative;display:grid;grid-template-columns:clamp(34px,10.5vw,47px) minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;grid-template-areas:"art kind" "art name" "status status";
+  gap:2px 5px;align-content:center;align-items:center;justify-items:start;
+  min-width:0;min-height:76px;padding:5px 5px 0;overflow:hidden;border-radius:6px 2px;
+  border:1px solid #b7a47f;color:#202e37;background:linear-gradient(112deg,#fff5df,#e8ddc4);
+  text-align:left;line-height:1.2;opacity:1;
+}
+#battle-skills .battle-skill-choices button[data-cast-skill="ultimate"] {
+  border-color:#e8ba70;background:linear-gradient(115deg,#624732,#3a2a28);color:#fff0d4
+}
+#battle-skills .battle-skill-choices .hero-skill-icon {
+  grid-area:art;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #b08c55;border-radius:4px 1px;
+  align-self:center;
+}
+#battle-skills .battle-skill-choices small {
+  grid-area:kind;margin:0;color:#635740;font-size:10px;font-weight:700;line-height:1.1
+}
+#battle-skills .battle-skill-choices b {grid-area:name;align-self:start;font-size:13px;font-weight:800;line-height:1.25}
+#battle-skills [data-cast-skill="ultimate"] small {color:#f3ce8c}
+#battle-skills .battle-skill-choices span {
+  grid-area:status;justify-self:stretch;align-self:stretch;margin:2px -5px 0;padding:3px 5px;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  background:#ddd3c0;color:#414745;border-top:1px solid #b5a991;
+  font:700 10px/1.2 system-ui;font-variant-numeric:tabular-nums;
+}
+#battle-skills [data-state="ready"] span {background:#284d41;color:#edffe0;border-color:#71958a}
+#battle-skills [data-state="ready"] span::before {content:"";height:5px;width:5px;background:#a8e9a9;transform:rotate(45deg)}
+#battle-skills [data-state="cooldown"] span {background:#344756;color:#e2f1ff;border-color:#778898}
+#battle-skills [data-state="down"] span {background:#512d2e;color:#ffe7dd;border-color:#986d65}
+#battle-skills .field-passive-line {display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 2px}
+#battle-skills .battle-passive {min-width:0;display:flex;align-items:center;gap:6px;color:#eee8d8}
+#battle-skills .battle-passive .hero-skill-icon {width:28px;height:28px;border:1px solid #bfa879;border-radius:50%}
+#battle-skills .battle-passive small {color:#f0cf91;font-weight:700;font-size:10px;margin-right:5px}
+#battle-skills .battle-passive b {font-size:12px;color:#fcf5e8}
+#battle-skills .battle-passive p {margin:2px 0 0;color:#dce0de;font-size:11px;line-height:1.3}
+#battle-skills .field-notes-toggle {flex:none;white-space:nowrap}
+#battle-skills #field-skill-notes {min-height:0}
+#field-skill-notes dl {margin:0;padding:0 5px;max-height:min(35dvh,225px);overflow-y:auto;overscroll-behavior:contain}
+#field-skill-notes dl>div {padding:5px 2px;border-top:1px solid #57616a}
+#field-skill-notes dt {color:#fff2db;font-size:13px;font-weight:750}
+#field-skill-notes dt small {color:#f0cf91;font-size:10px;margin-right:6px}
+#field-skill-notes dd {margin:2px 0 0;color:#e3e8eb;font-size:12px;line-height:1.4}
+#battle-skills .field-notes-close {width:100%;border-top:1px solid #5c615e;border-radius:0}
+.field-notes-open #battle-skills .battle-skill-choices,.field-notes-open #battle-skills .field-passive-line {display:none}
+body:has(.field-skills-open):not(:has(#panel[open])) #toast {top:24%;bottom:auto;pointer-events:none}
+.battle-skills-frame button:focus-visible {outline:2px solid #e8bb70;outline-offset:-3px}
+@media(max-width:359px), (max-height:550px) {
+  #battle-skills .field-skills-head {gap:4px}
+  #battle-skills .battle-skill-choices button:is(:enabled,:disabled) {grid-template-columns:clamp(29px,9.5vw,34px) minmax(0,1fr);column-gap:3px}
+  #battle-skills .battle-skill-choices .hero-skill-icon {width:100%;height:auto}
+  #battle-skills .battle-skill-choices b {font-size:12px}
+  .battle-skills-frame .unit .skill {gap:3px}
+  .battle-skills-frame .unit .skill .hero-skill-icon {width:23px;height:25px}
+}

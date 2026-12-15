@@ -207,15 +207,24 @@ def shop_and_summon(page):
     expect(reveal).to_be_visible()
     expect(reveal.locator(".journal-tile")).to_have_count(10)
     reveal.get_by_role("button", name="完成").click()
-    expect(page.locator(".ars-history li")).to_have_count(10)
+    result_cards = page.locator("#panel .result-landing [data-journal-index]")
+    expect(result_cards).to_have_count(10)
     draws = saved(page)
-    assert draws["stones"] == 21600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
+    history = draws["bannerHistory"]["featured"]
+    assert draws["stones"] == 21600
+    assert result_cards.locator(".journal-mini-name").all_text_contents() == [
+        name.removesuffix("（重複 +20 金幣）") for name in history["names"]
+    ]
+    art_ids = page.locator("#panel .result-landing [data-view-art]").evaluate_all(
+        "buttons => buttons.map(button => button.dataset.viewArt)")
+    assert art_ids == history["ids"]
     for kind in ["weapon", "limited"]:
         page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
         check_current(page, "draw")
         page.locator(f'[data-banner-kind="{kind}"][data-banner-count="1"]').click()
         reveal.get_by_role("button", name="完成").click()
-        expect(page.locator(".ars-history li")).to_have_count(1)
+        expect(result_cards).to_have_count(1)
+        expect(result_cards.locator(".journal-mini-name")).to_have_text(saved(page)["bannerHistory"][kind]["names"][0])
         check_layout(page)
     assert saved(page)["stones"] == 21280
     assert sum(saved(page)["weaponCounts"].values()) == 2

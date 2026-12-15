@@ -169,3 +169,5 @@
 - **閘門**：`node tools/gate/gate.mjs --game <NN_game>`（每個模塊都要 PASS，NO-CHECK 不算過）、`node tools/gate/dungeon-check.mjs <NN_game>/levels`、各遊戲 `tools/tests` 與 `tools/qa`；畫面審核用 `tools/qa/screen-tour.cjs`。
 - **需求單**：`docs/art-requests/`。**交接**：`docs/handoffs/` 與 `docs/HANDOFF.md`。
 - **發布分支**：`claude/fervent-ride-4h0vjm`（GitHub Pages）。
+
+所有新人物與角色重設都先使用 [幻想角色提示詞工坊｜Fantasy Character Prompt Studio](plugin://gpt-f25a32f1a5260c08841916c8bacd73c7@openai-curated-remote?remotePluginId=plugin_807a161e93a88191ac1ce292aeba0b7f) 的角色設計流程。預設交付工坊 A 型人物設定圖：同角色正、側、背三視，表情與服裝／配件等設計細節。非人形或能變換形態者須對照解剖、形態與共用標記。海報、遊戲小圖與雙人合圖另列交付。審稿檔與遊戲資產分開；玩家核准後才將對應形象接入正式遊戲。

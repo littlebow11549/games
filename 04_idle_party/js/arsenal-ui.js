@@ -1,10 +1,10 @@
-import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3';
-import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3';
-import {getHeroSkills} from './hero-skills.js?v=20261215-R3';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3';
-import {ROSTER} from './model.js?v=20261215-R3';
-import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3';
+import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
+import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.3';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.3';
+import {ROSTER} from './model.js?v=20261215-R3.3';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
 const day = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'});
@@ -38,8 +38,8 @@ function targetSelector(info) {
   return '<fieldset class="ars-targets"><legend>本次保底目標</legend>'+info.targets.map(candidate=>{
     const active=candidate.id===info.featured.id;
     const role=byId.get(candidate.id).role;
-    return '<button type="button" data-featured-target="'+safe(candidate.id)+'" aria-pressed="'+active+
-      '"><img src="'+safe(cardPortrait(candidate.id))+'" alt=""><span><small>'+safe(candidate.rarity)+' · '+safe(role)+
+    return '<button type="button" class="recruit-framed" data-rarity="'+safe(candidate.rarity)+'" data-featured-target="'+safe(candidate.id)+'" aria-pressed="'+active+
+      '"><img src="'+safe(cardPortrait(candidate.id))+'" alt=""><span><small><b class="recruit-rank">'+safe(candidate.rarity)+'</b> · '+safe(role)+
       '</small><strong>'+safe(candidate.name)+'</strong></span></button>';
   }).join('')+'</fieldset>';
 }
@@ -88,9 +88,9 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
-  return '<section class="ars-panel"><header class="ars-poster" data-poster="' + kind + '">' + art +
+  return '<section class="ars-panel"><header class="ars-poster recruit-framed" data-rarity="'+safe(target.rarity)+'" data-poster="' + kind + '">' + art +
     '<div class="ars-caption"><small>' + info.name + '</small><h3>' + safe(target.name) + '</h3><p>' +
-    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div>' + viewArt + '</header><div class="ars-sheet"><p class="ars-dates">' + dates +
+    captionDetails.map((detail,i) => (i===0?'<span class="recruit-rank">':'<span>') + safe(detail) + '</span>').join('') + '</p></div>' + viewArt + '</header><div class="ars-sheet"><p class="ars-dates">' + dates +
     '</p>' + (heroPool ? targetSelector(info) + '<p class="recruit-rates-lead"><b>'+safe(byId.get(target.id).skill)+'</b>　'+safe(getHeroSkills(byId.get(target.id))[0].description)+'</p>' + recruitMilestone(view,'featured','所選的'+safe(target.name)) : '') +
     '<div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span><span>高稀有保底 <b>'+
     (info.pityMax-remaining)+' / '+info.pityMax+' · 再 '+remaining+' 抽</b></span></div>' +

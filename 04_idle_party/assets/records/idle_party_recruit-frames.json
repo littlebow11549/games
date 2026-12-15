@@ -1,0 +1,36 @@
+{
+  "master": "source/pic/atlas/star-journey-recruit-frames.svg",
+  "units": "frame 72 × 72，九宮分割 24；角徽 24 × 24。中央透明。",
+  "ranks": {
+    "N": {
+      "shape": "直角旅程刻度與方形路標",
+      "frame": "runtime/pic/journal/frame-n.svg",
+      "crest": "runtime/pic/journal/crest-n.svg"
+    },
+    "R": {
+      "shape": "切角與四芒藍菱",
+      "frame": "runtime/pic/journal/frame-r.svg",
+      "crest": "runtime/pic/journal/crest-r.svg"
+    },
+    "SR": {
+      "shape": "銀紫雙翼與羽切邊",
+      "frame": "runtime/pic/journal/frame-sr.svg",
+      "crest": "runtime/pic/journal/crest-sr.svg"
+    },
+    "SSR": {
+      "shape": "雙層鎏金框、斜切星角與雙環星",
+      "frame": "runtime/pic/journal/frame-ssr.svg",
+      "crest": "runtime/pic/journal/crest-ssr.svg"
+    },
+    "UR": {
+      "shape": "紫晶尖角、梯形晶托與三尖寶冠",
+      "frame": "runtime/pic/journal/frame-ur.svg",
+      "crest": "runtime/pic/journal/crest-ur.svg"
+    },
+    "RAINBOW": {
+      "shape": "虹彩稜邊、分光角片與創星冠",
+      "frame": "runtime/pic/journal/frame-rainbow.svg",
+      "crest": "runtime/pic/journal/crest-rainbow.svg"
+    }
+  }
+}

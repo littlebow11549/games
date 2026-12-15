@@ -1,0 +1,43 @@
+/* Shared page chrome. Screen-specific art stays in its own component. */
+body {font-family:var(--sj-font)}
+body :is(button,a,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--sj-focus);outline-offset:1px;box-shadow:0 0 0 4px var(--sj-bg);
+}
+#panel .dialog-head,.station-title {
+  color:var(--sj-text);background-color:var(--sj-bg);
+  background-image:linear-gradient(110deg,var(--sj-raised) 0%,var(--sj-surface) 45%,var(--sj-bg) 100%);
+  border-bottom:1px solid var(--sj-line);
+}
+#panel .dialog-head h2 {color:var(--sj-title);font-family:var(--sj-display);font-style:normal;font-weight:800}
+#panel .dialog-head #dismiss {
+  color:var(--sj-text);background:var(--sj-surface);border:1px solid var(--sj-line);
+  min-width:var(--sj-hit);min-height:var(--sj-hit);border-radius:var(--sj-radius-small);
+}
+#panel-body,#station-menu {background:var(--sj-paper);color:var(--sj-ink)}
+#panel-body .copy,#station-menu .story-strip {color:var(--sj-ink)}
+#station-menu .story-strip {background:#fff9ef;border-color:#b7a393}
+#station-menu .story-strip h3,#station-menu .story-strip small {color:var(--sj-paper-muted)}
+#station-menu .station button {--plate:var(--sj-surface);--rim:var(--sj-line);--label:var(--sj-text);color:var(--sj-text)}
+#station-menu .station-device {background:var(--sj-surface);color:var(--sj-text);border-color:var(--sj-line)}
+#station-menu .station-device :is(label,small) {color:var(--sj-muted)}
+#station-menu .station-device input {color:var(--sj-ink);background:var(--sj-paper)}
+#station-menu .station-device button {--label:var(--sj-text);--rim:var(--sj-line);--plate:var(--sj-raised);color:var(--sj-text)}
+#game-dock,.panel-dock {background:var(--sj-bg);border-top-color:var(--sj-line)}
+#game-dock button,.panel-dock button {color:var(--sj-muted)}
+#game-dock [aria-current],.panel-dock [aria-current] {
+  --tab-surface:linear-gradient(118deg,#fff1cd,var(--sj-primary) 67%,#e0b772);
+  color:var(--sj-on-primary);
+}
+#entry-screen .device-enrollment {background:var(--sj-surface);border-color:var(--sj-line);color:var(--sj-text)}
+#entry-screen .device-enrollment h1,#entry-screen .device-enrollment h2 {font-family:var(--sj-display);color:var(--sj-title)}
+#entry-screen .device-enrollment :is(p,small) {color:var(--sj-muted)}
+#entry-screen #device-register {color:var(--sj-on-primary);background:var(--sj-primary);min-height:var(--sj-hit)}
+#entry-screen .entry-card {color:var(--sj-text);border-color:var(--sj-line)}
+#entry-screen .entry-card h2 {color:var(--sj-title)}
+#entry-screen .entry-card p {color:var(--sj-text)}
+#entry-screen .entry-card :is(small,summary,figcaption) {color:var(--sj-muted)}
+#entry-screen :is(#entry-home,#entry-music,.entry-dismiss) {color:var(--sj-text)}
+#toast {color:var(--sj-text);background:var(--sj-surface);border:1px solid var(--sj-line)}
+@media(prefers-reduced-motion:reduce) {
+  #panel .dialog-head,#game-dock button,.panel-dock button {transition:none}
+}

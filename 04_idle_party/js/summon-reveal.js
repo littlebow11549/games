@@ -1,11 +1,13 @@
-import {showSummonJournal} from './summon-journal.js?v=20261215-R3';
+import {showSummonJournal} from './summon-journal.js?v=20261215-R3.3';
+export {mountSummonResults} from './summon-journal.js?v=20261215-R3.3';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 
-export function showSummonReveal(result, parent) {
+export function showSummonReveal(result, parent, context) {
   if (!result?.ok || !parent?.open || shown.has(result)) return;
   const cards = result.results ?? (result.hero ? [result] : []);
   if (!cards.length || cards.some(card => !(card.hero?.id || card.weapon?.id))) return;
   shown.add(result);
-  showSummonJournal(cards, parent);
+  document.querySelector('dialog.summon-journal[open]')?.close();
+  showSummonJournal(cards,parent,context);
 }

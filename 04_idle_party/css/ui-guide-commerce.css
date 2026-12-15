@@ -1,0 +1,181 @@
+/* Recruitment surfaces preserve the existing card artwork and rarity-specific frames. */
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="history"],[data-screen="shop"]) {
+  background:var(--sj-bg); color:var(--sj-text); border-color:var(--sj-line);
+}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="history"],[data-screen="shop"]) #panel-body {
+  background:var(--sj-bg); color:var(--sj-text);
+}
+#panel #panel-body .atlas-tabs button, #panel .pool-order-buttons button,
+#panel .result-pool-link, #panel .result-guide, #panel .pack-confirm .quiet,
+#panel .ars-targets button, #panel .pool-odds button, #panel .ars-result-hero button,
+:is(dialog.summon-journal,#panel .result-landing) button.journal-buy {
+  color:var(--sj-text); background:var(--sj-raised); border:1px solid var(--sj-line); box-shadow:none;
+}
+#panel #panel-body .atlas-tabs button[aria-pressed="true"], #panel .ars-targets button[aria-pressed="true"] {
+  color:var(--sj-title); background:var(--sj-surface); border:1px solid var(--sj-title); box-shadow:inset 0 -2px var(--sj-title);
+}
+#panel #pool-order {background:var(--sj-surface); border-color:var(--sj-line)}
+#panel .pool-order-context, #panel .result-pool, .summon-journal .journal-pool {color:var(--sj-muted)}
+#panel .pool-order-buttons button:nth-child(2), #panel button[data-confirm-pack],
+:is(dialog.summon-journal,#panel .result-landing) button.journal-buy:last-child {
+  background:var(--sj-primary); color:var(--sj-on-primary); border-color:var(--sj-primary); box-shadow:none;
+}
+#panel .pool-order-buttons button:disabled, #panel button[data-confirm-pack]:disabled,
+:is(dialog.summon-journal,#panel .result-landing) button.journal-buy:disabled {
+  color:var(--sj-muted); background:var(--sj-surface); border-color:var(--sj-line); opacity:.72;
+}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="shop"]) :focus-visible,
+dialog.summon-journal :focus-visible, .sj-treasury :focus-visible {
+  outline:3px solid var(--sj-focus); outline-offset:-3px;
+}
+#panel .ars-panel {--ars-ink:var(--sj-text); --ars-cream:var(--sj-surface); --ars-blue:var(--sj-title); border-color:var(--sj-line)}
+#panel .ars-poster {background:radial-gradient(ellipse at 80% 30%,#75506c,var(--sj-raised) 58%,var(--sj-surface))}
+#panel .ars-poster::before {background:var(--sj-surface)}
+#panel .ars-caption, #panel .ars-caption h3, #panel .summon-banner h3 {color:var(--sj-text)}
+#panel .ars-caption :is(small,p), #panel .ars-dates {color:var(--sj-muted)}
+#panel .ars-sheet, #panel-body .pity, #panel .recruit-mileage,
+#panel #panel-body .result-landing, #panel .pool-odds, #panel .ars-guarantee {
+  background:var(--sj-surface); color:var(--sj-text); border-color:var(--sj-line);
+}
+#panel .ars-ledger, #panel .ars-target-rates, #panel .ars-rates,
+#panel .recruit-rates-lead, #panel-body .pity span, #panel-body .pool-odds {
+  color:var(--sj-muted); border-color:var(--sj-line);
+}
+#panel .ars-rates summary, #panel .pool-odds summary, #panel .ars-guarantee b,
+#panel .result-landing .result-title, #panel .pity b, #panel .ars-ledger strong,
+#panel .ars-target-rates strong, #panel .source-link, #panel .recruit-rates-lead b {color:var(--sj-title)}
+#panel .ars-targets button :is(small,strong), #panel .journal-buy :is(strong,small), .summon-journal .journal-buy :is(strong,small) {color:inherit}
+#panel .ars-history li {color:var(--sj-text); background:var(--sj-raised)}
+#panel .result-landing .journal-repeat, .summon-journal .journal-repeat,
+.summon-journal .journal-mast, .summon-journal .journal-foot {
+  color:var(--sj-text); background:var(--sj-surface); border-color:var(--sj-line);
+}
+#panel .result-landing .journal-wallet, .summon-journal .journal-wallet {color:var(--sj-text);font-variant-numeric:tabular-nums}
+dialog.summon-journal, dialog.summon-journal .journal-stage {background-color:var(--sj-bg);color:var(--sj-text)}
+#panel .result-landing .journal-tile, .summon-journal .journal-tile {background-color:var(--sj-raised)}
+#panel .result-landing .journal-mini-name, .summon-journal .journal-mini-name {color:var(--sj-text)}
+#panel .result-landing .journal-mini-status, .summon-journal .journal-mini-status {color:var(--sj-muted)}
+
+/* The amount being purchased, the simulated charge and the received balance keep distinct labels. */
+#panel[data-screen="shop"] #panel-body .stone-pack, #panel[data-screen="shop"] #panel-body .pack-confirm,
+#panel[data-screen="shop"] .shop-receipt, #panel[data-screen="shop"] .copy {
+  background:var(--sj-surface); color:var(--sj-text); border-color:var(--sj-line);
+}
+#panel[data-screen="shop"] #panel-body .stone-pack:hover, #panel .pack-confirm-hero {background:var(--sj-raised);border-color:var(--sj-line)}
+#panel[data-screen="shop"] .pack-art {background:var(--sj-raised)}
+#panel .stone-pack .pack-contents strong, #panel .pack-confirm-hero h3, #panel .pack-confirm-hero strong,
+#panel .stone-pack .pack-price b, #panel .pack-confirm-totals dd {color:var(--sj-title)}
+#panel .stone-pack .pack-contents small, #panel .stone-pack .pack-contents strong span,
+#panel .stone-pack .pack-price small, #panel .pack-confirm-hero small, #panel .pack-confirm-totals>div,
+#panel[data-screen="shop"] #panel-body .copy p, #panel .pack-confirm p {color:var(--sj-muted)}
+#panel .stone-pack .pack-pick {background:var(--sj-raised); color:var(--sj-text); border-color:var(--sj-line)}
+#panel .pack-confirm-totals .pack-confirm-charge, #panel .pack-confirm-totals .pack-confirm-charge dd,
+#panel .shop-receipt strong {color:var(--sj-focus)}
+#panel[data-screen="shop"] .shop-receipt {border-left-color:var(--sj-focus)}
+#panel .pack-confirm-hero>div {color:var(--sj-text)}
+
+/* Both protected administration views share their existing responsive grid and sticky controls. */
+html.sj-treasury {
+  color-scheme:dark; --paper:var(--sj-bg); --card:var(--sj-surface); --line:var(--sj-line);
+  --ink:var(--sj-text); --muted:var(--sj-muted); --plum:var(--sj-title); --purple:var(--sj-title);
+  color:var(--sj-text); background:var(--sj-bg);
+}
+.sj-treasury body {background:var(--sj-bg);color:var(--sj-text)}
+.sj-treasury .mast,.sj-treasury .panel,.sj-treasury dialog,.sj-treasury .modal-top,.sj-treasury .submit-tray {
+  color:var(--sj-text); background-color:var(--sj-surface); border-color:var(--sj-line);
+}
+.sj-treasury :is(.modal-top,.pick-all,.segmented,.history-tools .tiny,.dialog-status:not(:empty)) {background:var(--sj-raised);border-color:var(--sj-line);color:var(--sj-text)}
+.sj-treasury :is(.panel h2,.modal-top h2,.panel h3,.total div,.modal-sum,.gem,.views button[aria-current="page"],.views .github-link,.recipient-review,.mobile-total strong,.return-link) {color:var(--sj-title)}
+.sj-treasury :is(.modal-context,.stats dt,.hint,.gm-note,.demo-note,.audit small,.brand small,.banner p,.views button span,.record-meta, .modal-content .service-note) {color:var(--sj-muted)}
+.sj-treasury .views button[aria-current="page"]::after {background:var(--sj-title)}
+.sj-treasury :is(input[type=text],input[type=password],input[type=search],textarea,select,.gm-result input,.gm-result textarea) {
+  background:var(--sj-bg); color:var(--sj-text); border:1px solid var(--sj-line); border-radius:5px;
+}
+.sj-treasury :is(input,textarea)::placeholder {color:var(--sj-muted);opacity:.78}
+.sj-treasury .segmented span {color:var(--sj-muted)}
+.sj-treasury .segmented input:checked+span {color:var(--sj-title);background:var(--sj-bg);border-color:var(--sj-title)}
+.sj-treasury .segmented input:focus-visible+span {outline-color:var(--sj-focus)}
+.sj-treasury :is(.secondary,.tiny,.close,.gm-logout,.gm-gate-back) {
+  color:var(--sj-text);border:1px solid var(--sj-line);background:var(--sj-raised);border-radius:5px;
+}
+.sj-treasury .gm-logout {padding:7px 12px;min-height:44px;cursor:pointer;font:inherit;font-size:.875rem}
+.sj-treasury .primary, .sj-treasury .primary:hover {
+  background:var(--sj-primary); color:var(--sj-on-primary); border:1px solid var(--sj-primary);
+}
+.sj-treasury :is(.record,.player-option,.total,.views,.recipient-review ul,.modal-top,.deliveries li,.audit li,.summary-top) {border-color:var(--sj-line)}
+.sj-treasury .record, .sj-treasury .record:hover {background:var(--sj-surface);color:var(--sj-text)}
+.sj-treasury :is(.record-tag,.status-label) {color:var(--sj-text);background:var(--sj-raised)}
+.sj-treasury :is(.record-tag,.status-label)[data-status="complete"], .sj-treasury .notice {
+  color:#b6f2d6;background:#253e35;border-color:#7ab194;
+}
+.sj-treasury .record-tag[data-status="partial"] {color:#ffdea2;background:#443624}
+.sj-treasury .error, .sj-treasury .notice[data-kind="error"] {color:#ffd3cc;background:#542c36;border-color:#eaa09f}
+.sj-treasury [aria-invalid="true"] {border-color:#eaa09f!important}
+.sj-treasury .modal-content .modal-action {background:var(--sj-surface)}
+/* The access gate also runs at the game's original URL before any game module. */
+body.sj-gate {
+  display:grid;place-items:center;min-height:100svh;height:auto;margin:0;padding:clamp(14px,5vw,48px);box-sizing:border-box;
+  background:radial-gradient(ellipse at 85% 5%,var(--sj-raised),var(--sj-bg) 57%);color:var(--sj-text);
+}
+.sj-gate .gm-gate-card {
+  position:static;display:grid;grid-template:unset;align-content:start;gap:16px;width:min(100%,420px);
+  max-width:none;min-width:0;min-height:0;height:auto;overflow:visible;box-sizing:border-box;
+  padding:clamp(20px,5vw,36px);border:1px solid var(--sj-line);border-top:3px solid var(--sj-title);
+  border-radius:12px;background:var(--sj-surface);color:var(--sj-text);
+}
+.gm-gate-card h1,.gm-gate-card p {margin:0}
+.gm-gate-card h1 {color:var(--sj-title);font:700 2rem/1.2 Georgia,"PMingLiU",serif}
+.gm-gate-kicker,.gm-gate-card p {color:var(--sj-muted)}
+.gm-gate-card .gm-gate-kicker {font-size:.78rem;letter-spacing:.09em}
+.gm-gate-card form,.gm-gate-card label {display:grid;gap:8px}
+.gm-gate-card input,.gm-gate-card button,.gm-gate-back {min-height:44px;font:inherit}
+.gm-gate-card input {width:100%;box-sizing:border-box;border-radius:5px;padding:8px 10px}
+.gm-gate-card .primary,.gm-gate-back {display:grid;place-items:center;text-align:center;border-radius:5px;font-weight:700;text-decoration:none}
+.gm-gate-status:empty {display:none}
+/* Legacy controls paint their own opaque ::before plate. These pages use the actual button surface. */
+#panel #panel-body .atlas-tabs button::before,
+#panel[data-screen="shop"] #panel-body .drawer-controls button::before {content:none}
+#panel[data-screen="shop"] #panel-body .drawer-controls button[data-confirm-pack] {
+  background:var(--sj-primary);color:var(--sj-on-primary);border:1px solid var(--sj-primary);border-radius:var(--sj-radius-small);
+}
+#panel[data-screen="shop"] #panel-body .drawer-controls button[data-cancel-pack] {
+  background:var(--sj-raised);color:var(--sj-text);border:1px solid var(--sj-line);border-radius:var(--sj-radius-small);
+}
+#panel #panel-body .recruit-mileage small, #panel .ars-targets legend,
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="shop"]) #panel-body .rates {
+  color:var(--sj-muted);
+}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body .source-link {
+  color:var(--sj-text);background:var(--sj-raised);border:1px solid var(--sj-line);
+}
+.sj-treasury .notice,.sj-treasury :is(.record-tag,.status-label)[data-status="complete"] {color:var(--sj-success)}
+.sj-treasury .record-tag[data-status="partial"] {color:var(--sj-warning)}
+.sj-treasury .error,.sj-treasury .notice[data-kind="error"] {color:var(--sj-danger)}
+@media(max-width: 530px) {
+  .sj-treasury .mast-inner {min-height:61px;height:auto;flex-wrap:wrap;gap:5px 10px;padding-block:6px}
+  .sj-treasury .mast-inner .brand {margin-right:auto;white-space:nowrap}
+  .sj-treasury .mast-inner .env-tools {flex-wrap:wrap;margin-inline-start:auto}
+  .sj-treasury .mast-inner :is(.preview-tag,.gm-logout,.return-link) {white-space:nowrap}
+}
+.sj-treasury .gm-account-dialog {width:min(420px,calc(100vw - 24px));max-height:90dvh;padding:clamp(17px,4vw,26px);border-radius:9px}
+.gm-account-dialog h2 {color:var(--sj-title);margin:0 0 12px}
+.gm-account-dialog form,.gm-account-dialog label {display:grid;gap:8px}
+.gm-account-dialog form {gap:14px}
+.gm-account-dialog input {width:100%;padding:8px;min-height:44px;font:inherit}
+.gm-account-dialog .gm-account-actions {display:flex;justify-content:flex-end;gap:8px}
+.gm-account-status {color:var(--sj-danger);margin:0}
+.gm-account-status:empty {display:none}
+.gm-gate-card .gm-spirit,.gm-sovereign .gm-spirit {color:var(--sj-muted);line-height:1.65}
+.gm-gate-card .gm-spirit {margin-top:6px;border-top:1px solid var(--sj-line);padding-top:12px;font-size:.9rem}
+.gm-creator-choices {display:grid;gap:9px}
+.gm-sovereign {display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 15px;color:var(--sj-text);background:var(--sj-surface);border:1px solid var(--sj-line);border-radius:var(--sj-radius)}
+.gm-sovereign :is(small,p) {color:var(--sj-muted)}
+.gm-sovereign h2,.gm-sovereign p {margin:2px 0}
+.gm-sovereign h2 {color:var(--sj-title);font:700 1.18rem/1.4 var(--sj-display)}
+.gm-sovereign-rank {
+  display:inline-block;margin:.35rem .5rem .1rem 0;padding:.15rem .55rem;
+  border:1px solid transparent;border-radius:3px;color:#282536;font-size:.8rem;font-weight:700;
+  background:linear-gradient(112deg,#e6e7ee,#f7f8fb 45%,#c8c9d4) padding-box,
+             linear-gradient(110deg,#d3affa,#a2dbe4,#ebd5b0,#d8b3ce) border-box;
+}
+.gm-sovereign-role {font-size:.88rem;color:var(--sj-muted)}

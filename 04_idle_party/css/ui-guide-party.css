@@ -1,0 +1,207 @@
+/* The expedition, roster and expedition log use the same ink, parchment and brass.
+   Keep recruitment rarity plates and the original illustrations in their own layers. */
+#panel:is([data-screen="roster"],[data-screen="training"],[data-screen="archive"],[data-screen="armory"],[data-screen="expeditions"]) #panel-body {
+  background:var(--sj-bg); color:var(--sj-text);
+}
+#panel:is([data-screen="roster"],[data-screen="training"]) .dialog-head h2,
+#panel:is([data-screen="roster"],[data-screen="training"]) .dialog-head #dismiss::before {
+  background:var(--sj-surface); color:var(--sj-text);
+}
+#panel:is([data-screen="roster"],[data-screen="training"]) .dialog-head #dismiss {min-width:44px;min-height:44px}
+#panel:is([data-screen="roster"],[data-screen="training"]) .atlas {background:var(--sj-bg);color:var(--sj-text)}
+#panel .atlas-lead {
+  background:radial-gradient(ellipse at 8% 65%,var(--sj-raised),var(--sj-bg) 80%);
+  border-bottom:1px solid var(--sj-line);
+}
+#panel .atlas-lead::before {border-color:#f2ce9229}
+#panel .atlas-caption {
+  background:linear-gradient(90deg,#251a2df0,#251a2dd9 84%,transparent);
+  padding:5px 16px 5px 7px;left:2%;border-inline-start:2px solid var(--sj-title);
+}
+#panel .atlas-caption h3 {color:var(--sj-title);text-shadow:0 1px 1px #201521}
+#panel .atlas-caption>small {color:var(--sj-text)}
+#panel .atlas-caption>b,#panel .atlas-caption>span {background:var(--sj-surface);color:var(--sj-text)}
+#panel .atlas-funds span {background:var(--sj-bg);color:var(--sj-text);border:1px solid var(--sj-line)}
+#panel .atlas-title {
+  padding:4px 7px 4px 9px;background:var(--sj-surface);color:var(--sj-title);
+  border-inline-start:3px solid var(--sj-primary);border-radius:3px 7px 7px 3px;
+}
+#panel .atlas-title h3,#panel .atlas-title>b {color:var(--sj-title)}
+#panel :is(.atlas-sort,.train-select,.kit-header) select {
+  min-height:44px;background:var(--sj-raised);color:var(--sj-text);border:1px solid var(--sj-line);color-scheme:dark;
+}
+#panel .roster-filter {color:var(--sj-text)}
+#panel .roster-filter input {accent-color:var(--sj-primary)}
+#panel .party-drag-help {color:var(--sj-muted)}
+#panel #panel-body .atlas-seats button {border-color:var(--sj-line);background:var(--sj-surface)}
+#panel #panel-body .atlas-seats [aria-pressed="true"] {border-color:var(--sj-title);box-shadow:0 0 0 2px var(--sj-bg),0 0 0 4px var(--sj-focus)}
+#panel .atlas-seats span {background:#251b2eee;color:var(--sj-text)}
+#panel #panel-body .atlas-card {
+  background:var(--sj-surface);color:var(--sj-text);box-shadow:none
+}
+#panel #panel-body .atlas-card[aria-pressed="true"] {outline:2px solid var(--sj-focus);outline-offset:1px}
+#panel .atlas-card strong {color:var(--sj-text);line-height:1.33}
+#panel .atlas-card small,#panel .train-progress,#panel .train-reason,#panel .train-wallet {color:var(--sj-muted)}
+#panel #panel-body .atlas-seats [data-drop-ready] {border:3px dashed var(--sj-focus)}
+#panel #panel-body .atlas-seats [data-drop-over] {border:3px solid var(--sj-title);box-shadow:0 0 0 3px var(--sj-focus)}
+#panel .atlas-commands,#panel .atlas-swap-list {flex-wrap:wrap}
+#panel .atlas-swap {flex:1 1 42%;min-width:44px}
+#panel #panel-body :is(.atlas-commands button,.atlas-swap,.train-buy,.train-confirm button,.formation-preview button) {
+  --label:var(--sj-text);--plate:var(--sj-surface);--rim:var(--sj-line);
+  min-height:44px;color:var(--label);background:transparent;font-style:normal;
+}
+#panel #panel-body :is([data-auto-preview],[data-auto-apply],[data-train-max],[data-train-approve]):not(:disabled) {
+  --label:var(--sj-on-primary);--plate:var(--sj-primary);--rim:var(--sj-title);color:var(--label)
+}
+#panel #panel-body :is(.atlas-commands button,.train-buy,.train-confirm button,.formation-preview button):disabled {
+  --plate:repeating-linear-gradient(125deg,#453849 0 5px,#493d4d 5px 6px);--rim:#87798b;--label:#ded3dc;
+}
+#panel[data-screen="roster"][open]:has(.formation-preview) {background:var(--sj-bg)}
+#panel #panel-body .formation-preview {background:var(--sj-bg);border:1px solid var(--sj-line);padding:10px}
+#panel #panel-body .formation-preview h3 {color:var(--sj-title)}
+#panel #panel-body .formation-preview :is(p,span,small) {color:var(--sj-muted)}
+#panel #panel-body .formation-preview li {background:var(--sj-surface);color:var(--sj-text);border-color:var(--sj-line)}
+#panel #panel-body .formation-preview strong {color:var(--sj-text)}
+#panel #panel-body .formation-preview li img {border-radius:4px;border:1px solid var(--sj-line)}
+#panel .atlas-skill,#panel .star-growth {background:var(--sj-surface);color:var(--sj-text);border:1px solid var(--sj-line)}
+#panel .star-growth :is(h3,header strong) {color:var(--sj-title)}
+#panel .star-growth :is(small,p,li span) {color:var(--sj-muted)}
+#panel .star-growth li {border-top-color:var(--sj-line)}
+#panel .star-node:not(.lit) {background:#8e7e93}
+#panel .atlas-skill .source-link {
+  display:inline-flex;align-items:center;min-height:44px;color:var(--sj-title);background:transparent;
+  padding:4px 8px;border:1px solid var(--sj-line);border-radius:4px;text-decoration:underline;
+}
+#panel .atlas-skill .hero-skill-book,#panel .archive-details .hero-skill-book {color:var(--sj-text)}
+#panel .hero-skill-book>div {padding:8px 2px;border-bottom:1px solid var(--sj-line)}
+#panel .hero-skill-book dt {gap:6px;flex-wrap:wrap}
+#panel .hero-skill-book dt small {display:inline-block;margin:0;color:var(--sj-title);font-size:11px}
+#panel .hero-skill-book dt b {color:var(--sj-text)}
+#panel .hero-skill-book dt span,#panel .hero-skill-book dd {color:var(--sj-muted)}
+#panel .hero-skill-book .hero-skill-icon {width:33px;height:33px;border-radius:4px;border:1px solid var(--sj-line)}
+#panel .hero-skill-book>div:nth-child(3) .hero-skill-icon {border-color:var(--sj-title)}
+#panel .hero-skill-book>div:last-child .hero-skill-icon {border-radius:50%}
+
+/* Growth actions and confirmation are separate from the stat ledger. */
+#panel .train-select {color:var(--sj-title)}
+#panel .train-stats div {background:var(--sj-surface);color:var(--sj-text);border-inline-start-color:var(--sj-focus)}
+#panel .train-stats small,#panel .train-stats b {color:var(--sj-text)}
+#panel .train-stats b,#panel .train-wallet b {font-variant-numeric:tabular-nums}
+#panel .train-wallet b {color:var(--sj-title)}
+#panel .train-info {background:var(--sj-surface);color:var(--sj-muted);border:1px solid var(--sj-line)}
+#panel .train-confirm {padding:9px;border:1px solid var(--sj-title);border-radius:7px;background:var(--sj-surface);color:var(--sj-text)}
+#panel .train-receipt:not(:empty) {color:var(--sj-success,#b9efbf);font-weight:750}
+#panel .training-detail progress {accent-color:var(--sj-focus);background:var(--sj-raised);border-radius:4px}
+#panel .training-detail progress::-webkit-progress-bar {background:var(--sj-raised)}
+#panel .training-detail progress::-webkit-progress-value {background:var(--sj-focus)}
+
+/* A consistent label below each portrait leaves the face and rarity visible. */
+#panel[data-screen="archive"] #panel-body :is(.archive-library,.archive-details) {color:var(--sj-text)}
+#panel .archive-grid button {border:1px solid var(--sj-line);border-radius:9px 3px; background:var(--sj-surface);color:var(--sj-text);gap:3px}
+#panel .archive-grid small,#panel .archive-details>small {color:var(--sj-muted)}
+#panel .archive-grid strong,#panel .archive-details h3 {color:var(--sj-title)}
+#panel .archive-details>button:first-child {--plate:var(--sj-surface);--rim:var(--sj-line);--label:var(--sj-text)}
+#panel .archive-details .archive-detail-image {border-color:var(--sj-line)}
+#panel .archive-details .hero-skill-book {padding:3px 10px;border-radius:7px;background:var(--sj-surface)}
+#panel .archive-details .archive-art-trigger {padding:0;background:transparent}
+
+/* Filled slots have a solid rim and equipment art; free slots keep dashed outlines and the word 空位. */
+#panel .kit-armory {--kit-ink:var(--sj-text);--kit-line:var(--sj-line);color:var(--sj-text)}
+#panel .kit-header,#panel .kit-slot,#panel .kit-inventory-item {background:var(--sj-surface);border-color:var(--sj-line)}
+#panel .kit-header label,#panel .kit-armory h3,#panel .kit-claim b {color:var(--sj-title)}
+#panel .kit-header p,#panel .kit-slot small,#panel .kit-inventory-item small,#panel .kit-inventory-item span:not([data-armory-row]) {color:var(--sj-muted)}
+#panel .kit-slot strong,#panel .kit-inventory-item strong {color:var(--sj-text)}
+#panel .kit-slot.kit-empty {background:var(--sj-bg);border-style:dashed}
+#panel .kit-slot.kit-empty strong {color:var(--sj-muted)}
+#panel .kit-empty .kit-picture {opacity:.67}
+#panel .kit-picture {background:#e9dcc2}
+#panel .kit-claim {background:var(--sj-raised);color:var(--sj-text);border-inline-start:3px solid var(--sj-primary)}
+#panel .kit-armory button:is([data-gear-kit],[data-equip-weapon],[data-equip-gear]) {
+  min-width:44px;min-height:44px;border:1px solid var(--sj-line);background:var(--sj-surface);color:var(--sj-text)
+}
+#panel .kit-armory button[data-gear-kit],#panel .kit-inventory-item button:not(:disabled) {background:var(--sj-primary);color:var(--sj-on-primary);border-color:var(--sj-title)}
+#panel .kit-armory button:disabled {background:var(--sj-raised);color:var(--sj-muted);border-style:dashed}
+#panel .kit-armory .ars-rates {background:var(--sj-surface);color:var(--sj-text);border:1px solid var(--sj-line);border-radius:6px;padding:4px 9px}
+#panel .kit-armory .ars-rates p {color:var(--sj-muted)}
+#panel .kit-armory .ars-rates summary {min-height:44px;align-content:center;color:var(--sj-title)}
+#panel .kit-armory .ars-lock {background:var(--sj-raised);color:var(--sj-text);border-inline-start:3px solid var(--sj-danger,#ffb4aa)}
+
+/* The route painting is the visual landmark. Do not put pale gradients behind reading text. */
+#panel[data-screen="expeditions"] #panel-body:has(.side-selection) {background:var(--sj-bg)}
+#panel .side-selection,#panel .side-expeditions {color:var(--sj-text)}
+#panel .side-region-type,#panel .side-showcase h3,#panel .side-result-caption h3 {color:var(--sj-title)}
+#panel .side-facts {background:var(--sj-surface);border-bottom:1px solid var(--sj-line);box-shadow:inset 0 2px var(--sj-primary)}
+#panel .side-facts p,#panel .side-facts b {color:var(--sj-text)}
+#panel .side-facts p>span,#panel .side-facts .side-progress {color:var(--sj-muted)}
+#panel .side-route-board {background:var(--sj-bg)}
+#panel .side-route-label h3,#panel .side-choice-heading h3 {color:var(--sj-title)}
+#panel .side-route-row {--edge:var(--sj-line)}
+#panel .side-route-row.side-chosen {--edge:var(--sj-focus)}
+#panel .side-route-words small {color:var(--sj-text)}
+#panel #panel-body .side-enter {background:var(--sj-surface);color:var(--sj-text)}
+#panel #panel-body .side-chosen .side-enter {background:var(--sj-primary);color:var(--sj-on-primary)}
+#panel .side-enemy,#panel .side-member {background:var(--sj-surface);color:var(--sj-text);border:1px solid var(--sj-line)}
+#panel .side-enemy strong,#panel .side-member>b {color:var(--sj-title)}
+#panel .side-warning,#panel .side-member>small,#panel .side-passive {color:var(--sj-muted)}
+#panel .side-enemy.side-telling {background:#512d32;box-shadow:inset 4px 0 var(--sj-danger,#ffb4aa)}
+#panel .side-enemy.side-telling .side-warning {color:#ffe2b5}
+#panel .side-member button {border:1px solid var(--sj-line);background:var(--sj-raised);color:var(--sj-text)}
+#panel .side-member [data-side-cast="ultimate"]:enabled {background:var(--sj-primary);color:var(--sj-on-primary);border-color:var(--sj-title)}
+#panel .side-member button:disabled {background:var(--sj-bg);color:var(--sj-muted);border-style:dashed;opacity:1}
+#panel .side-passive img {border:1px solid var(--sj-line);border-radius:50%}
+#panel .side-back {min-height:44px;padding:5px 12px;background:var(--sj-surface);color:var(--sj-text);border:1px solid var(--sj-line)}
+#panel .side-choice-heading p,#panel .side-retreat {color:var(--sj-muted)}
+#panel .side-payout {background:var(--sj-surface);color:var(--sj-text);border-color:var(--sj-title)}
+#panel .side-payout strong {color:var(--sj-title)}
+#panel .side-payout small {color:var(--sj-success,#b9efbf);font-weight:700}
+
+/* Use the same materials on the battlefield without placing a sheet over the scene. */
+.party:has(.battle-skills-frame) {
+  --field-ink:var(--sj-on-primary);--field-ivory:var(--sj-text);--field-gold:var(--sj-title);
+  --field-paper:var(--sj-paper,#f5ecdb);background:var(--sj-bg);border-top-color:var(--sj-line)
+}
+.party:has(.battle-skills-frame) #party-hint {color:var(--sj-muted)}
+#battle-skills:not([hidden]) {background:var(--sj-surface);color:var(--sj-text);border-color:var(--sj-line)}
+#battle-skills .field-skills-head {background:var(--sj-bg)}
+#battle-skills .field-selected strong {color:var(--sj-title)}
+#battle-skills .field-selected small,#battle-skills .battle-passive p {color:var(--sj-muted)}
+#battle-skills .battle-passive b {color:var(--sj-text)}
+#battle-skills .battle-passive small,#field-skill-notes dt small {color:var(--sj-title)}
+#battle-skills .battle-skill-choices button[data-cast-skill="ultimate"] {background:var(--sj-raised);border-color:var(--sj-title);color:var(--sj-text)}
+#battle-skills .battle-skill-choices [data-cast-skill="ultimate"] small {color:var(--sj-title)}
+#battle-skills .battle-skill-choices [data-cast-skill="ultimate"][data-state="ready"] span {background:var(--sj-primary);color:var(--sj-on-primary)}
+#battle-skills .battle-skill-choices [data-cast-skill="ultimate"][data-state="ready"] span::before {background:var(--sj-on-primary)}
+#battle-skills [data-state="cooldown"] span {background:var(--sj-bg);color:var(--sj-muted)}
+#battle-skills #field-skill-notes dt {color:var(--sj-text)}
+#battle-skills #field-skill-notes dd {color:var(--sj-muted)}
+#battle-skills :is(.back-to-squad,.field-notes-close,.field-notes-toggle) {color:var(--sj-text)}
+#enemy[data-kind="elite"] {--target-gold:var(--sj-title)}
+#enemy.is-charging {--target-gold:var(--sj-danger,#ffb4aa)}
+#panel:is([data-screen="roster"],[data-screen="training"],[data-screen="archive"],[data-screen="armory"],[data-screen="expeditions"]) :is(button,select,input,summary):focus-visible,
+.battle-skills-frame button:focus-visible {outline:2px solid var(--sj-focus);outline-offset:-3px}
+
+body.entry-admitted .top {
+  --hud-brass:var(--sj-title);
+  background:linear-gradient(108deg,var(--sj-raised),var(--sj-surface) 45%,var(--sj-bg));
+  border-block-color:var(--sj-line);box-shadow:inset 0 -2px #221927,inset 0 -3px #9e829254;
+}
+body.entry-admitted .top .station-trigger,body.entry-admitted .top .wallet strong {color:var(--sj-text)}
+body.entry-admitted .top .wallet>:is(button,span) {color:var(--sj-muted)}
+body.entry-admitted main .trail-header>div {
+  background:linear-gradient(95deg,#271d31f5,#38283aeb 80%,#38283ad9);
+  border-inline-start-color:var(--sj-title)
+}
+body.entry-admitted main #map-count {color:var(--sj-muted)}
+body.entry-admitted main .trail-header h1 {color:var(--sj-title)}
+body.entry-admitted main .map-top :is(#phase,#range) {background:var(--sj-surface);color:var(--sj-text)}
+body.entry-admitted main .map-top #range {color:var(--sj-title);border-color:var(--sj-line)}
+body.entry-admitted main .map-top #phase::before {background:var(--sj-success)}
+body.entry-admitted main #pause::before,body.entry-admitted main .cover.paused #start::before {
+  background:var(--sj-surface);border-color:var(--sj-line);box-shadow:inset 0 0 0 2px var(--sj-raised)
+}
+body.entry-admitted main .cover.paused>div {background:#2f2238f5;border-color:var(--sj-line)}
+body.entry-admitted main .cover.paused h2 {color:var(--sj-title)}
+body.entry-admitted main .cover.paused p {color:var(--sj-muted)}
+@media(max-height:500px) {
+  body.entry-admitted main .trail-header {background:var(--sj-bg)}
+}

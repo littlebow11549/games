@@ -1,0 +1,60 @@
+#panel .world-route {color:var(--sj-text);background:var(--sj-bg);border-radius:var(--sj-radius);padding:clamp(9px,2.6vw,20px);font-family:var(--sj-font)}
+.world-route-heading {padding:4px 3px 14px}
+#panel .world-route-heading h3,#panel .world-route-detail h4 {margin:4px 0;color:var(--sj-title);font-family:var(--sj-display)}
+#panel .world-route-heading h3 {font-size:1.45rem}
+#panel .world-route-heading p,#panel .world-route-detail p {color:var(--sj-text);margin:4px 0;line-height:1.6;font-size:.88rem}
+#panel .world-route small {color:var(--sj-muted);font-size:.78rem;line-height:1.5}
+.world-route-list {display:grid;gap:5px;list-style:none;margin:0;padding:0}
+#panel .world-route-list li {background:var(--sj-surface);border:1px solid #75607c;border-radius:6px;overflow:hidden}
+#panel .world-route-list [aria-current=location] {border-color:var(--sj-title)}
+.world-route-list summary {display:grid;grid-template-columns:2.2em minmax(0,1fr) auto 10px;align-items:center;gap:8px;min-height:46px;padding:4px 9px;box-sizing:border-box;cursor:pointer}
+.world-route-list summary::-webkit-details-marker {display:none}
+.world-route-list summary::after {content:'';width:6px;height:6px;border-right:1.7px solid var(--sj-muted);border-bottom:1.7px solid var(--sj-muted);transform:rotate(45deg)}
+.world-route-list details[open]>summary::after {transform:rotate(225deg)}
+.world-route-list summary:focus-visible {outline:2px solid var(--sj-focus);outline-offset:-3px}
+.world-route-list strong {font-size:1rem;line-height:1.35;color:var(--sj-text);font-family:var(--sj-display)}
+.world-route-number {color:var(--sj-title);font:650 .9rem var(--sj-font);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.world-route-state {color:var(--sj-muted);font-size:.76rem;white-space:nowrap}
+[aria-current=location] .world-route-state {color:var(--sj-title)}
+.world-route-detail {padding:8px 12px 12px;border-top:1px solid #725b73}
+#panel .world-route-detail button {margin-top:5px;border:1px solid var(--sj-line);color:var(--sj-text);background:var(--sj-raised);min-height:44px}
+
+/* Only a live outdoor field uses the short-landscape two-column layout.
+   Opening any dialog restores its own viewport and navigation immediately. */
+@media (orientation:landscape) and (max-height:500px) and (min-width:500px) {
+  body.entry-admitted:has(#trail[data-world-field]):not(:has(dialog[open])) {
+    width:min(100vw,960px);
+    & main {
+      grid-template-columns:minmax(0,1.65fr) minmax(165px,1fr);
+      grid-template-rows:44px minmax(0,1fr) auto;
+      grid-template-areas:"heading party" "field party" "mileage party";
+    }
+    & .trail-header {grid-area:heading;min-height:44px;background:var(--sj-bg)}
+    & .battlefield {grid-area:field;height:100%;min-height:0}
+    & .mile {grid-area:mileage;padding-block:4px}
+    & .party {
+      grid-area:party;min-height:0;min-width:0;overflow-y:auto;
+      overscroll-behavior:contain;scrollbar-width:thin;border-left:1px solid var(--sj-line);
+    }
+    & #squad {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .battle-skill-choices {grid-template-columns:1fr}
+    & #battle-skills .battle-skill-choices button {
+      min-height:55px;grid-template-columns:38px minmax(0,1fr) auto;
+      grid-template-areas:"art kind status" "art name status";padding-right:4px;
+    }
+    & #battle-skills .field-skills-head {grid-template-columns:35px minmax(0,1fr) auto;gap:3px}
+    & #battle-skills .back-to-squad {grid-column:1/-1}
+    & .map-top {top:2px;left:5px;right:5px}
+    & #enemy:not([hidden]) {
+      left:5px;top:26px;transform:none;width:52%;max-width:232px;
+      grid-template-columns:21px minmax(0,1fr) 26px;padding:2px 5px;gap:1px 3px;
+    }
+    & #enemy .enemy-insignia {width:21px;height:21px}
+    & #enemy #enemy-name {font-size:11px}
+    & #enemy #enemy-tell {font-size:10px;padding:1px 2px}
+    & .map-base {bottom:2px;left:7px;right:7px}
+    & .map-base strong {font-size:20px}
+    & .map-base small {font-size:9px}
+    & #game-dock {width:100%}
+  }
+}

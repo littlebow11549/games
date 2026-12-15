@@ -1,0 +1,12 @@
+/* Shared by the player client and authenticated GM interface. */
+:root {
+  --sj-bg:#231b2e; --sj-surface:#362a40; --sj-raised:#49394f;
+  --sj-text:#fff6e4; --sj-muted:#dfcfd5; --sj-title:#ffe0a1;
+  --sj-line:#a98baa; --sj-primary:#ffdfa1; --sj-on-primary:#302136;
+  --sj-paper:#f8f2e9; --sj-ink:#302637; --sj-paper-muted:#5e4d5d;
+  --sj-focus:#a6f2ea; --sj-success:#b9ebc8; --sj-warning:#ffd18f; --sj-danger:#ffb4ae;
+  --sj-radius:9px; --sj-radius-small:5px; --sj-hit:44px;
+  --sj-font:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --sj-display:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --sj-shadow:0 6px 20px #1e162c38;
+}

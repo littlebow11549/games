@@ -1,10 +1,17 @@
-import {seasonKeys} from './season.js?v=20261215-R3';
-import {getDungeon} from './dungeons.js?v=20261215-R3';
+import {seasonKeys} from './season.js?v=20261215-R3.3';
+import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const byId = id => document.getElementById(id);
 const number = value => Math.floor(value).toLocaleString('zh-TW');
-import {cardPortrait} from './card-art.js?v=20261215-R3';
+import {cardPortrait} from './card-art.js?v=20261215-R3.3';
 const portrait = hero => cardPortrait(hero.id);
+
+export function timeAway(seconds) {
+  if (seconds < 60) return '不到 1 分鐘';
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  return hours ? hours+' 小時'+(minutes % 60 ? ' '+minutes % 60+' 分鐘' : '') : minutes+' 分鐘';
+}
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -124,30 +131,34 @@ export function createEntry({dev, preview, music, start}) {
       document.body.classList.add('entry-active');
       dialog.showModal();
     }
-    const section = card('return', getDungeon(view.stage).name + ' · ' + number(view.distance) + ' m','遠征小隊歸隊');
-    const minutes = Math.floor(data.seconds / 60);
-    const hours = Math.floor(minutes / 60);
-    const duration = minutes < 1 ? '不到 1 分鐘' : !hours ? minutes + ' 分鐘'
-      : hours + ' 小時' + (minutes % 60 ? ' ' + minutes % 60 + ' 分鐘' : '');
+    const section = card('return', getWorldDungeon(view).name + ' · ' + number(view.distance) + ' m','遠征小隊歸隊');
+    section.append(element('p','離線 '+timeAway(data.awaySeconds ?? data.seconds)+' · 熟路訓練已入帳','entry-summary'));
+    const capped = data.capped ?? data.seconds >= 43200;
+    const cap = element('p',(capped ? '已達 12 小時上限' : '單次上限 12 小時')+' · 本次計入 '+timeAway(data.seconds),'return-cap');
+    section.append(cap);
     const total = data.uniformXp === false;
-    const xp = total ? data.heroes.reduce((sum, hero) => sum + hero.xpGained, 0) : data.xpPerHero;
-    section.append(element('p',duration + ' · 熟路訓練已入帳','entry-summary'));
+    const xp = total ? data.heroes.reduce((sum, hero) => sum + (hero.xpGained ?? data.xpPerHero), 0) : data.xpPerHero;
     const rewards = element('dl',undefined,'entry-rewards');
     for (const [label,value] of [['金幣',data.coins],[total ? '全隊經驗' : '每人經驗',xp]]) {
       const item = element('div');
       item.append(element('dt',label),element('dd','+' + number(value)));
       rewards.append(item);
     }
-    const {details, body} = fold('隊員收益');
+    const {details, body} = fold('查看 '+data.heroes.length+' 位隊員收益');
     const party = element('ul', undefined, 'entry-return-party');
     for (const member of data.heroes) {
       const line = element('li');
-      line.append(element('span',member.name+'　+'+(member.xpGained??data.xpPerHero)+' 經驗'),element('span',member.from===member.to ?
-        'Lv.'+member.to : 'Lv.'+member.from+' → '+member.to));
+      const face = element('img');
+      face.alt = '';
+      face.src = portrait(member);
+      face.width = 28;
+      face.height = 28;
+      line.append(face);
+      line.append(element('span',member.name+'　+'+number(member.xpGained ?? data.xpPerHero)+' 經驗'),element('span',member.from===member.to ?
+        'Lv.'+member.to : 'Lv.'+member.from+' → Lv.'+member.to));
       party.append(line);
     }
-    const resume = button(undefined,enter,'entry-primary expedition-pass');
-    setExpeditionLabel(resume, '繼續遠征');
+    const resume = button('繼續遠征',enter,'entry-primary return-continue');
     body.append(party);
     section.append(rewards,details,resume);
   }
@@ -181,19 +192,24 @@ export function createEntry({dev, preview, music, start}) {
     update(state) {
       const previous = view;
       view = state;
-      if (!state.readOnly && state.offline && state.offline !== receipt && !document.hidden) {
-        receipt = state.offline;
-        if (receipt.coins > 0 || receipt.xpPerHero > 0 || receipt.heroes.some(h=>h.xpGained>0)) showReturn(receipt);
+      const current = state.offline;
+      if (current && !state.readOnly && !state.storageFailure && !document.hidden) {
+        // Commands clone the saved state. A receipt keeps its identity across those clones.
+        const key = current.settledAt ?? JSON.stringify(current);
+        if (key !== receipt) {
+          receipt = key;
+          if (current.coins || current.heroes.some(h => (h.xpGained ?? current.xpPerHero) > 0)) showReturn(current);
+        }
       }
-      if (previous && previous.readOnly === state.readOnly && previous.stage === state.stage &&
+      if (previous && previous.readOnly === state.readOnly && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;
       if (mode === 'title') {
-        proceed.disabled = state.readOnly;
+        proceed.disabled = state.readOnly || state.storageFailure;
         const returning = isReturning(state);
-        setExpeditionLabel(proceed, state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
+        setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
-        byId('entry-location').textContent = getDungeon(state.stage).name+' · '+number(state.distance)+' m';
+        byId('entry-location').textContent = getWorldDungeon(state).name+' · '+number(state.distance)+' m';
       } else if (!entered || mode === 'return') {
         const primary = content.querySelector('.entry-primary');
         if (primary) {
@@ -201,7 +217,7 @@ export function createEntry({dev, preview, music, start}) {
           if (state.readOnly) {
             primary.textContent = '另一分頁正在遠征';
           } else if (mode === 'return') {
-            setExpeditionLabel(primary,'繼續遠征');
+            primary.textContent='繼續遠征';
           } else if (mode === 'guide') {
             primary.textContent = '帶隊出發';
           }

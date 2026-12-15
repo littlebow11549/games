@@ -1,19 +1,19 @@
-import {renderSkillBook} from './battle-skills-ui.js?v=20261215-R3';
-import {renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3';
-import {getTrainingQuote, getMaxTrainingQuote, canPlaceMember, ROSTER} from './model.js?v=20261215-R3';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261215-R3.3';
+import {renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
+import {getTrainingQuote, getMaxTrainingQuote, canPlaceMember, ROSTER} from './model.js?v=20261215-R3.3';
 
-import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3';
+import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3.3';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
 const roleGlyph = {pot:'盾',bear:'衛',flag:'援',medic:'救',runner:'攻',nilo:'斷','runner-sr':'攻',neon:'連',yaocen:'破',kuroha:'療',queen:'星',selevna:'癒'};
 function idPlate(hero, extra='') {
-  return '<span class="atlas-rarity">'+hero.rarity+'</span><span class="atlas-role">'+roleGlyph[hero.id]+'</span>'+extra;
+  return '<span class="atlas-rarity recruit-rank">'+hero.rarity+'</span><span class="atlas-role">'+roleGlyph[hero.id]+'</span>'+extra;
 }
 function portraitHeader(hero, q, view) {
   const unlocked=q.ok;
-  return '<article class="atlas-lead" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+cardArt(hero.id)+'" alt="'+hero.name+'"></div>'+
+  return '<article class="atlas-lead recruit-framed" data-rarity="'+hero.rarity+'" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+cardArt(hero.id)+'" alt="'+hero.name+'"></div>'+
     '<div class="atlas-funds"><span aria-label="星石">✦　'+num(view.stones)+'</span><span aria-label="金幣">◆　'+num(view.coins)+'</span></div>'+
-    '<div class="atlas-caption"><small>'+hero.rarity+'　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button></article>';
+    '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button></article>';
 }
 export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned) {
   const seat=v.party[slot];
@@ -24,7 +24,7 @@ export function renderRoster(v, slot, recommendation, sort, selectedId, showUnow
   const q=getTrainingQuote(v,hero.id);
   const locked=v.readOnly||v.phase==='battle'||v.sideRun?.status==='battle';
   const seats=v.party.map((h,i)=>'<button data-slot-select="'+i+'" data-member="'+h.id+'" aria-label="選擇'+h.name+'的席位" aria-pressed="'+(slot===i)+'"><img src="'+portrait(h.id)+'" alt=""><span>'+(i<2?'前':'後')+(i%2+1)+(slot===i?' · 選定':'')+'</span></button>').join('');
-  const cards=candidates.map(({hero:h,quote:t})=>'<button class="atlas-card" data-member="'+h.id+'" data-inspect="'+h.id+'" data-owned="'+t.ok+'" data-rank="'+h.rarity+'" aria-pressed="'+(hero.id===h.id)+'" aria-label="查看'+h.name+'，'+h.rarity+'"><div class="atlas-face"><img src="'+portrait(h.id)+'" alt="">'+idPlate(h)+'</div><strong>'+h.name+'</strong><small>'+(t.ok?'Lv.'+t.level+' · '+(t.active?'上陣':'候補'):h.limitedOnly?'限定 · 未招募':'未招募')+'</small></button>').join('');
+  const cards=candidates.map(({hero:h,quote:t})=>'<button class="atlas-card recruit-framed" data-rarity="'+h.rarity+'" data-member="'+h.id+'" data-inspect="'+h.id+'" data-owned="'+t.ok+'" data-rank="'+h.rarity+'" aria-pressed="'+(hero.id===h.id)+'" aria-label="查看'+h.name+'，'+h.rarity+'"><div class="atlas-face"><img src="'+portrait(h.id)+'" alt="">'+idPlate(h)+'</div><strong>'+h.name+'</strong><small>'+(t.ok?'Lv.'+t.level+' · '+(t.active?'上陣':'候補'):h.limitedOnly?'限定 · 未招募':'未招募')+'</small></button>').join('');
   const choices=candidates.filter(item=>canPlaceMember(v,item.hero.id,slot))
     .map(({hero:h,quote:t})=>'<button class="atlas-swap" data-swap="'+h.id+'">'+ (t.active?'對調':'換入')+h.name+'</button>').join('');
   return '<div class="atlas">'+portraitHeader(hero,q,v)+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+

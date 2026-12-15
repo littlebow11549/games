@@ -1,6 +1,6 @@
-import {drawStarLabel} from './breakthrough.js?v=20261215-R3';
-import {cardArt} from './card-art.js?v=20261215-R3';
-import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3';
+import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
+import {cardArt} from './card-art.js?v=20261215-R3.3';
+import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
 const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>

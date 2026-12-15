@@ -1,4 +1,4 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-R3';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-R3.3';
 
 export const GEAR_SLOTS = [
   {id:'head', label:'頭飾'}, {id:'cloak', label:'披肩'}, {id:'hands', label:'手套'},
@@ -22,9 +22,9 @@ function addGear(state,item) {
 }
 
 export function grantDungeonGear(state, dungeonIndex, clearNumber = 1) {
-  if (state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= 5
+  if (state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= GEAR.length
       || !Number.isSafeInteger(clearNumber) || clearNumber < 1) return null;
-  return addGear(state,GEAR[dungeonIndex + (clearNumber % 2 === 0 ? 5 : 0)]);
+  return addGear(state,GEAR[(dungeonIndex + (clearNumber % 2 === 0 ? 5 : 0)) % GEAR.length]);
 }
 
 export function claimGearKit(state) {

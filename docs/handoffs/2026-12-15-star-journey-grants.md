@@ -205,3 +205,7 @@ python3 04_idle_party/server/grant_service.py --db "$grant_dir/wallet.sqlite" se
 **執行驗證。** 原本的 5 組服務案例另加 2 組裝置／CORS 測試。真 HTTP 驗證 5 個並行登記僅建立 1 個錢包、冒用 UID 或傳入不同秘密遭拒、GM 派發 2 筆共 250 石、游標續讀、撤銷後禁止讀取及重註冊，CORS 只套用准許的玩家來源。執行 `python3 04_idle_party/server/device_wallet_gui.py` 可在臨時資料庫進行 Chromium 端到端測試。測試使用真本機 GM 交易與隔離的 Pages 索引樣本，公開測試資料及私密憑證均不會發往正式環境。[裝置服務](../../04_idle_party/js/device-service.js) · [同一存檔入帳及去重](../../04_idle_party/js/device-credits.js) · [裝置 API](../../04_idle_party/server/grant_service.py) · [瀏覽器測試](../../04_idle_party/server/device_wallet_gui.py)
 
 中央於本次交接確認獨立公網裝置登記冊已啟用，實測新登記回 201、同裝置重送回 200、公開查號回 `exists: true`，以及跨域預檢回 204。GM 派發索引亦已獨立公開。遊戲 R3 的整體發布狀態及正式玩家收件驗證另見[任務總表](2026-12-15-star-journey-tasks.md)。
+
+### 正式服派發驗收
+
+2026 年 12 月 15 日透過正式 GitHub Actions 向一個隔離測試裝置派 1 星石。該裝置在驛站收到 1 筆，再按更新及整頁重開後仍為 1 星石。另一個已登記的隔離裝置維持 0 星石、0 筆。同場驗證 R2 舊測試進度於第一次登記時重置、同季重開保留新進度。[GM 執行紀錄](https://github.com/littlebow11549/games/actions/runs/49468484385) · [正式派發](https://littlebow11549.github.io/games/04_idle_party/admin/github.html)

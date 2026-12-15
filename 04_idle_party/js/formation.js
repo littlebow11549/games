@@ -1,4 +1,4 @@
-import {getDungeon} from './dungeons.js?v=20261215-R3';
+import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 // Bonuses express what each skill actually does against the upcoming boss.
 // Levels can outweigh a matchup bonus for a substantially better-trained hero.
@@ -37,12 +37,13 @@ function bestPair(candidates, scorePair) {
 }
 
 export function recommendFormation(state, roster) {
-  const dungeon = getDungeon(state.stage);
+  const dungeon = getWorldDungeon(state);
   const owned = new Set(state.owned);
   const candidates = roster.filter(h => owned.has(h.id)).map(h => {
     const current = state.party.find(member => member.id === h.id);
     const level = current?.level || state.training?.[h.id]?.level || 1;
-    const fit = counters[h.id]?.[dungeon.mechanic] || 0;
+    const matchup = {undertow:'tide', kiln:'armor', gust:'alternate', chime:'mend', dawn:'alternate'}[dungeon.mechanic] || dungeon.mechanic;
+    const fit = counters[h.id]?.[matchup] || 0;
     const score = level * 2 + h.attack + h.baseHp / 30 + fit + (current ? 0.1 : 0);
     let reason = tactics[h.id] || h.skill;
     if (dungeon.mechanic === 'armor' && h.id === 'yaocen') reason = '裂道衝刺對鉚甲額外增傷';
