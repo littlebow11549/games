@@ -46,7 +46,7 @@ const owns = (table,key) => typeof key==='string' && Object.hasOwn(table,key);
 export function cosmicStatus(state) {
   const ledger = structuredClone(state.cosmicLedger ?? freshLedger());
   const run = ledger.run;
-  const node = run?.status==='active' ? COSMIC_REGIONS[run.regionId].nodes[run.step] : null;
+  const node = run?.status==='active' ? structuredClone(COSMIC_REGIONS[run.regionId]?.nodes[run.step] ?? null) : null;
   return {...ledger,node};
 }
 
