@@ -59,6 +59,8 @@ export function mountBattleSkills(squad, dispatch) {
     const pick = row.querySelector('.skill');
     const hold = row.querySelector('.hold');
     delete pick.dataset.action;
+    delete hold.dataset.action;
+    hold.classList.add('portrait-cast');
     pick.setAttribute('aria-controls',tray.id);
     pick.setAttribute('aria-expanded','false');
     hold.innerHTML = '<span></span>';
@@ -72,6 +74,9 @@ export function mountBattleSkills(squad, dispatch) {
   const notesToggle = tray.querySelector('.field-notes-toggle');
   const notesClose = notes.querySelector('button');
   const hint = document.getElementById('party-hint');
+  const quickSkill = new Map();
+  const canCast = (view, hero, id) => !!hero && hero.hp > 0 && !view.readOnly &&
+    running && view.phase === 'battle' && skillCooldown(hero,id) <= 0;
   let slot = null, showingId = null, latest = null, running = false;
 
   function toggleNotes(open, focus) {
@@ -93,7 +98,12 @@ export function mountBattleSkills(squad, dispatch) {
     if (focus) rows[previous].pick.focus({preventScroll:true});
   }
 
-  rows.forEach(({pick}, index) => {
+  rows.forEach(({pick,hold}, index) => {
+    hold.addEventListener('click', () => {
+      const hero=latest?.party[index];
+      const id=quickSkill.get(hero?.id) ?? 'primary';
+      if (latest && canCast(latest,hero,id)) dispatch('cast',{slot:index,skillId:id});
+    });
     pick.addEventListener('click', () => {
       if (!latest) return;
       slot = index;
@@ -131,7 +141,11 @@ export function mountBattleSkills(squad, dispatch) {
   });
   tray.addEventListener('click',event=>{
     const button = event.target.closest('[data-cast-skill]');
-    if (button && !button.disabled && slot !== null) dispatch('cast',{slot,skillId:button.dataset.castSkill});
+    if (button && !button.disabled && slot !== null) {
+      const id=button.dataset.castSkill;
+      quickSkill.set(latest.party[slot].id,id);
+      dispatch('cast',{slot,skillId:id});
+    }
   });
 
   function update(view, playing) {
@@ -140,7 +154,18 @@ export function mountBattleSkills(squad, dispatch) {
     const unlocked = isSkillAutoUnlocked(view);
     view.party.forEach((hero,index) => {
       const row = rows[index];
-      updateMode(row.hold,hero,unlocked,view.readOnly);
+      const id=quickSkill.get(hero.id) ?? 'primary';
+      const skill=getHeroSkills(hero).find(s=>s.id===id);
+      const ready=canCast(view,hero,id);
+      const cooldown=skillCooldown(hero,id);
+      const status=hero.hp<=0?'倒下':view.readOnly?'唯讀':!playing||view.phase!=='battle'?'待命':ready?'可施放':Math.ceil(cooldown)+' 秒';
+      row.hold.disabled=!ready;
+      row.hold.dataset.ready=String(ready);
+      row.hold.style.setProperty('--portrait-charge',Math.round(100*Math.max(0,Math.min(1,1-cooldown/Math.max(1,skill.cooldown))))+'%');
+      const label=hero.name+' · '+skill.name+' · '+status;
+      row.hold.setAttribute('aria-label',label);
+      row.hold.title=label;
+      setText(row.hold.querySelector('span'),status);
       if (row.heroId !== hero.id) {
         row.heroId = hero.id;
         row.pick.innerHTML = renderSkillIcon(hero.id,'ultimate')+'<span>招式</span>';
@@ -149,7 +174,7 @@ export function mountBattleSkills(squad, dispatch) {
       row.pick.disabled = false;
     });
     const tip = !unlocked ? '點招式手動施放，首通 200 m 解鎖自動。' :
-      view.enemy?.windup > 0 ? '敵方正在蓄力，可施放預留招式。' : '點頭像切換自動與留招，點招式手動施放。';
+      view.enemy?.windup > 0 ? '敵方正在蓄力，可施放預留招式。' : '技能就緒時點頭像直接施放；自動與留招在「招式」內切換。';
     setText(hint,tip);
     if (slot === null) return;
     const hero = view.party[slot];

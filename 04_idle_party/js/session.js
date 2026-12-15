@@ -273,7 +273,20 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       }
       const next=structuredClone(state);
       const dispatch = type.startsWith('material') ? materialCommand : type.startsWith('side') ? sideCommand : act;
-      const action = dispatch(next,type,payload);
+      let action;
+      if (type === 'draw' && payload.count !== undefined) {
+        const count=payload.count;
+        if (count !== 1 && count !== 10) return {ok:false,message:'請選擇里程券單抽或十連。'};
+        if ((next.tickets ?? 0)<count) return {ok:false,message:'里程券不足。'};
+        const results=[];
+        for (let i=0;i<count;i++) {
+          const result=dispatch(next,type,{});
+          if (!result.ok) return result;
+          results.push(result);
+        }
+        action=count===1 ? {...results[0],results} :
+          {ok:true,results,message:'里程券十連招募完成，結果已記入名冊。'};
+      } else action=dispatch(next,type,payload);
       if (!action.ok) return action;
       enforceBag(next);
       try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }

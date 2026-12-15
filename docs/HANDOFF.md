@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》22e 里程券十連、頭像施放及 C16-2](handoffs/2026-12-15-star-journey-tasks.md#22e戰鬥快放c16-2操作調整)
+
 [《星之旅途》19e 評測入口、手記圖示與編隊介面](handoffs/2026-12-15-star-journey-tasks.md#19e15-補件評測入口底欄圖示與編隊)
 
 [《星之旅途》19d 正式商城關閉免費自領](handoffs/2026-12-15-star-journey-tasks.md#19d正式版關閉星石自領)

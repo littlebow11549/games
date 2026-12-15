@@ -3,7 +3,7 @@ import {seasonKeys} from './season.js?v=20261215-R3.4';
 import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.4';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
-import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
+import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
 import {mountMusic} from './music.js?v=20261215-12a-score1';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261215-review19e';
 import {mountPartyDrag} from './party-drag.js?v=20261215-R3.5';
@@ -11,7 +11,7 @@ import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.5';
-import {openSession} from './session.js?v=20261215-shop19d';
+import {openSession} from './session.js?v=20261215-input20';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
 import {createEntry, timeAway} from './entry.js?v=20261215-c16-resume';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
@@ -21,7 +21,7 @@ import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-shop19d';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-12a-score1';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-input20';
 import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
 import {createScene} from './scene.js?v=20261215-c16-resume-art09fx';
 
@@ -64,6 +64,7 @@ function poolTabs(active){
 }
 let formationPreview = null;
 let deviceIdentity, syncingDevice=false;
+let drawCurrency = 'ticket';
 let guideHeroId = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
 let storyProgress, readingPart = '', readingChapter = '';
@@ -206,7 +207,7 @@ function paint(view) {
     }
     if (Object.hasOwn(pools,dialogMode)) {
       const info=getBannerInfo(dialogMode,Date.now(),featuredTarget);
-      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,view.readOnly,view.stones,view.tickets,
+      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,view.readOnly,view.stones,view.tickets,drawCurrency,
         view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
       if (signature!==dialogSignature) {
         drawDialog(view);
@@ -312,6 +313,36 @@ function dockPoolControls(body,view) {
   const actions=document.createElement('div');
   actions.className='pool-order-buttons';
   const starButtons=[...controls.querySelectorAll('[data-stone-draw],[data-banner-kind]')];
+  if (pool==='draw') {
+    const tabs=document.createElement('div');
+    tabs.className='pool-currency';
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','選擇常駐招募資源');
+    for (const [id,label,amount] of [['ticket','里程券',view.tickets??0],['stone','星石',view.stones??0]]) {
+      const tab=document.createElement('button');
+      tab.type='button';
+      tab.dataset.poolCurrency=id;
+      tab.setAttribute('aria-pressed',String(drawCurrency===id));
+      tab.textContent=label+' · '+money(amount);
+      tabs.append(tab);
+    }
+    context.textContent='常駐招募 · 不會自動改扣其他資源';
+    if (drawCurrency==='ticket') {
+      for (const count of [1,10]) {
+        const button=document.createElement('button');
+        button.type='button';
+        button.dataset.ticketDraw=String(count);
+        button.disabled=view.readOnly || (view.tickets??0)<count;
+        button.innerHTML='<strong>'+(count===1?'單抽':'十連')+'</strong><small>'+count+' 張里程券</small>';
+        actions.append(button);
+      }
+      controls.remove();
+      order.replaceChildren(context,tabs,actions);
+      order.hidden=false;
+      return;
+    }
+    order.replaceChildren(context,tabs,actions);
+  }
   for (const [index,button] of starButtons.entries()) {
     const count=index===0?1:10;
     const label=document.createElement('strong');
@@ -322,16 +353,7 @@ function dockPoolControls(body,view) {
     actions.append(button);
   }
   if (!controls.childElementCount) controls.remove();
-  if (pool==='draw') {
-    const ticket=body.querySelector('[data-action="draw"]');
-    const label=document.createElement('strong');
-    label.textContent='券單抽';
-    const cost=document.createElement('small');
-    cost.textContent='1 券 · 持有 '+view.tickets;
-    ticket.replaceChildren(label,cost);
-    actions.append(ticket);
-  }
-  order.replaceChildren(context,actions);
+  if (pool!=='draw') order.replaceChildren(context,actions);
   order.hidden=false;
 }
 
@@ -400,7 +422,7 @@ function drawDialog(v) {
     recruitMilestone(v,'permanent','常駐 UR 角色') +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
-    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
+    renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
   if (result?.context.pool==='draw') mountSummonResults(b,result.cards,result.context);
   else dockPoolControls(b,v);
@@ -416,6 +438,7 @@ function openPanel(type,heroId=null){
   trainer=null;
   const titles={daily:'每日補給',expeditions:'獨立副本',material:'素材副本',training:'隊員養成',armory:'隊員裝備',weapon:'武器招募',limited:'限定武器',featured:'限定角色',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'角色圖鑑'};
   if(!session)return;
+  if (type === 'draw') drawCurrency = (session.snapshot().tickets ?? 0) > 0 ? 'ticket' : 'stone';
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
   formationPreview=null;
   guideHeroId=heroId;
@@ -434,20 +457,20 @@ function recruitContext(type,payload) {
   const pool=type==='bannerDraw'?payload.kind:'draw';
   const now=Date.now();
   const info=getBannerInfo(pool,now,payload.targetId);
-  const ticketSingle=type==='draw';
+  const ticketDraw=type==='draw';
   const context={
     pool, cues:music.cues,
     title:pools[pool]+(info?' · '+info.featured.name:''),
     quote(){
       const view=session.snapshot();
-      return {balance:view.stones??0,tickets:view.tickets??0,ticketSingle,price:info?.price??STONES_PER_DRAW,
+      return {balance:view.stones??0,tickets:view.tickets??0,ticketDraw,price:info?.price??STONES_PER_DRAW,
         readOnly:view.readOnly,expired:!!info && getBannerInfo(pool,Date.now(),payload.targetId)?.id!==info.id};
     },
     repeat(count){
       if ((count!==1 && count!==10) || result?.context!==context || dialogMode!==pool || !el('panel').open) return;
       if (performance.now()<nextRepeatAt) return;
       nextRepeatAt=performance.now()+500;
-      if (pool==='draw') return ticketSingle && count===1 ? act('draw') : act('stoneDraw',{count});
+      if (pool==='draw') return ticketDraw ? act('draw',{count}) : act('stoneDraw',{count});
       return act('bannerDraw',{...payload,count});
     }
   };
@@ -532,7 +555,15 @@ document.addEventListener('click',event=>{
     el('panel-body').scrollTop=0;
     el('panel-body').querySelector('.shop-receipt')?.focus({preventScroll:true});
   }
-  else if (btn.dataset.stoneDraw) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
+  else if (btn.dataset.poolCurrency && dialogMode==='draw') {
+    const currency=btn.dataset.poolCurrency;
+    if (currency!=='ticket' && currency!=='stone') return;
+    drawCurrency=currency;
+    paint(session.snapshot());
+    el('pool-order').querySelector('[data-pool-currency="'+currency+'"]')?.focus({preventScroll:true});
+  }
+  else if (btn.dataset.ticketDraw && dialogMode==='draw' && drawCurrency==='ticket') act('draw',{count:Number(btn.dataset.ticketDraw)});
+  else if (btn.dataset.stoneDraw && (dialogMode!=='draw' || drawCurrency==='stone')) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
   else if(btn.id==='dismiss')el('panel').close();
   else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
   else if(btn.hasAttribute('data-auto-preview')){

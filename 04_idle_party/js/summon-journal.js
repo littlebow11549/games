@@ -130,12 +130,12 @@ function repeatBar(context, signal) {
     buttons.append(button);
   }
   function refresh() {
-    const {balance,tickets,ticketSingle,price,readOnly,expired}=context.quote();
-    wallet.textContent='持有 '+balance.toLocaleString('zh-TW')+' 星石'+(ticketSingle ? ' · '+tickets+' 張里程券' : '');
+    const {balance,tickets,ticketDraw,price,readOnly,expired}=context.quote();
+    wallet.textContent='持有 '+balance.toLocaleString('zh-TW')+' 星石'+(ticketDraw ? ' · '+tickets+' 張里程券' : '');
     for (const button of buttons.children) {
       const count=Number(button.dataset.repeatCount);
-      const ticket=ticketSingle && count===1;
-      const cost=ticket?1:price*count;
+      const ticket=ticketDraw;
+      const cost=ticket?count:price*count;
       const missing=(ticket?tickets:balance)<cost;
       const unit=ticket?' 里程券':' 星石';
       button.disabled=readOnly || expired || missing;
