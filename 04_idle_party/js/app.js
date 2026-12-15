@@ -6,7 +6,7 @@ import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registra
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-art09-party1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
-import {mountMusic, expeditionTrack} from './music.js?v=20261215-expedition-bgm1';
+import {mountMusic, expeditionTrack} from './music.js?v=20261216-summon-audio1';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261215-ds031';
 import {mountPartyDrag} from './party-drag.js?v=20261215-art09-party1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';

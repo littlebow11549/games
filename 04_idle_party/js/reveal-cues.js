@@ -4,10 +4,13 @@ const stems = {
   paper:'paper-star', silver:'silver-seal', palace:'star-palace',
   crown:'prism-crown', steel:'tempered-steel'
 };
+// Allow a cold fetch and a gesture-resume to settle while the reveal is active.
+// The owner/epoch still prevents a delayed cue from leaking into the next view.
+const REVEAL_AUDIO_GRACE_MS = 1000;
 export function createRevealCues(canPlay) {
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const cached=new Map();
-  let ctx=null, active=null, epoch=0, wanted=null;
+  let ctx=null, resumeOnGesture=null, active=null, epoch=0, wanted=null;
   const enabled=()=>canPlay()&&!document.hidden&&!motion.matches;
   function unlock(event) {
     if(!event.isTrusted||!enabled())return;
@@ -15,7 +18,7 @@ export function createRevealCues(canPlay) {
     if(!AudioContextCtor)return;
     try {
       ctx??=new AudioContextCtor();
-      if(ctx.state!=='running')ctx.resume().catch(()=>{});
+      if(ctx.state!=='running')resumeOnGesture=ctx.resume().then(()=>true,()=>false);
     } catch {}
   }
   document.addEventListener('click',unlock,{capture:true});
@@ -51,8 +54,13 @@ export function createRevealCues(canPlay) {
     stop(undefined,true);
     wanted=owner;
     const request=++epoch, at=performance.now();
-    prepare(name)?.then(buffer=>{
-      if(!buffer||request!==epoch||!enabled()||ctx.state!=='running'||performance.now()-at>220)return;
+    const audio = prepare(name);
+    if(!audio)return;
+    // resume() must have been requested inside a trusted click, not inside
+    // this asynchronous reveal. Waiting never blocks showing the result.
+    const ready = ctx.state==='running' || resumeOnGesture || false;
+    Promise.all([audio,ready]).then(([buffer,resumed])=>{
+      if(!buffer||!resumed||request!==epoch||!enabled()||ctx.state!=='running'||performance.now()-at>REVEAL_AUDIO_GRACE_MS)return;
       const source=ctx.createBufferSource(),gain=ctx.createGain();
       source.buffer=buffer;
       gain.gain.value=.59;

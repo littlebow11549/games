@@ -1,4 +1,4 @@
-import {createRevealCues} from './reveal-cues.js?v=20261215-12a-score1';
+import {createRevealCues} from './reveal-cues.js?v=20261216-summon-audio1';
 // Start one loop at a time; allow blocked autoplay to retry on an actual gesture.
 const tracks = {
   title: 'star-journey-title-piano.mp3',
