@@ -18,3 +18,7 @@
 [aria-current=location] .world-route-state {color:var(--sj-title)}
 .world-route-detail {padding:8px 12px 12px;border-top:1px solid #725b73}
 #panel .world-route-detail button {margin-top:5px;border:1px solid var(--sj-line);color:var(--sj-text);background:var(--sj-raised);min-height:44px}
+
+#panel .main-route-difficulty {display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--sj-title,#f9df9f);font-weight:700}
+#panel .main-route-difficulty select {min-height:44px;min-width:104px;padding:4px 10px;border:1px solid var(--sj-focus,#e8b2d2);border-radius:7px;background:var(--sj-surface,#302238);color:var(--sj-text,#fff3f9);font:inherit}
+#panel .main-route-difficulty-help {margin:5px 0 0;font-size:12px}

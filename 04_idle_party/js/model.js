@@ -4,6 +4,8 @@ import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
 import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3.5';
@@ -178,13 +180,19 @@ export function settleOffline(state, now) {
 }
 
 export function encounter(state, forceElite = false) {
-  const elite = forceElite || state.stage % 3 === 0;
-  const maxHp = Math.round((elite ? 210 : 95) * (1 + (state.stage - 1) * 0.38));
   const dungeon = getWorldDungeon(state);
+  const node = currentMainNode(state);
+  if (node) state.mainNodeIndex = node.index;
+  const elite = forceElite || (node ? node.boss : state.stage % 3 === 0);
+  const skirmish = node && !elite && !node.legacyCheckpoint;
+  const difficulty = difficultyFor(node ? state.mainDifficulty : state.difficulty);
+  const baseHp = Math.round((elite ? 210 : skirmish ? 10 : 95) * (1 + (state.stage - 1) * 0.38));
+  const maxHp = Math.max(6,Math.round(baseHp * difficulty.hp));
   state.phase = 'battle';
-  state.enemy = {name:elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon - 1],
+  state.enemy = {name:elite ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1],
+    ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage,
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
-    heavyTimer:elite ? 2.8 : 0, attackTimer:1.4, completedCasts:0};
+    heavyTimer:elite ? 2.8 : 0, attackTimer:skirmish ? 2.2 : 1.4, completedCasts:0};
   telegraph(state.enemy);
   emit(state, 'encounter', '遭遇' + state.enemy.name);
 }
@@ -196,6 +204,18 @@ function win(state) {
     return;
   }
   const route = restoreWorldRoute(state).worldRoute;
+  const node = currentMainNode(state);
+  // New light encounters advance only the main map. Legacy checkpoints still own all rewards.
+  if (state.enemy.skirmish && node && !node.legacyCheckpoint) {
+    state.distance = node.distance;
+    state.mainNodeIndex = node.index + 1;
+    state.enemy = null;
+    state.shield = 0;
+    state.mark = 0;
+    state.phase = 'march';
+    emit(state,'sublevelClear','小關 ' + node.code + ' 已通過');
+    return;
+  }
   const distance = state.stage * SEGMENT;
   if (distance > state.bestDistance) {
     state.bestDistance = distance;
@@ -220,6 +240,7 @@ function win(state) {
   state.mark = 0;
   state.phase = 'march';
   state.stage++;
+  if (node) state.mainNodeIndex = node.index + 1;
   state.victories++;
   delete state.practiceStage;
   const promoted = levelUps.map(hero => hero.name + ' Lv.' + hero.to).join('、');
@@ -335,7 +356,7 @@ function hit(state, hero, amount) {
   const shield = hero.row === 'front' && state.shield > 0;
   const ward = hero.ward > 0;
   const guard = gearBonus(state, hero.id, 'guard') + (hero.id === 'pot' ? 2 : 0);
-  const damage = Math.max(1, Math.round(amount * (ward ? 0.5 : shield ? 0.65 : 1) * starPassives(state, hero.id).incoming) - guard);
+  const damage = Math.max(1, Math.round(enemyHitPower(amount,state.enemy) * (ward ? 0.5 : shield ? 0.65 : 1) * starPassives(state, hero.id).incoming) - guard);
   hero.hp = Math.max(0, hero.hp - damage);
   if (ward) hero.ward = 0;
   if (hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
@@ -427,8 +448,11 @@ export function simulate(state, dt) {
     }
   }
   if (state.phase === 'march') {
-    state.distance = Math.min(state.stage * SEGMENT, state.distance + dt * 20);
-    if (state.distance >= state.stage * SEGMENT) encounter(state);
+    const node = currentMainNode(state);
+    if (node) state.mainNodeIndex = node.index;
+    const goal = node?.distance ?? state.stage * SEGMENT;
+    state.distance = Math.min(goal, state.distance + dt * 20);
+    if (state.distance >= goal) encounter(state);
     return;
   }
   state.shield = Math.max(0, state.shield - dt);
@@ -443,7 +467,7 @@ export function simulate(state, dt) {
     telegraph(enemy);
   }
   for (const hero of state.party.filter(h => h.hp > 0)) {
-    autoCast(state, hero);
+    if (!enemy.skirmish) autoCast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
       const pierces = hero.id === 'yaocen';
@@ -478,7 +502,7 @@ export function simulate(state, dt) {
     enemy.attackTimer -= dt;
     if (enemy.attackTimer <= 0) {
       const target = targets[(state.seq + state.stage) % targets.length];
-      hit(state, target, 6 + state.stage * 3);
+      hit(state, target, enemy.skirmish ? Math.max(1,Math.floor((6 + state.stage * 3) * 0.12)) : 6 + state.stage * 3);
       enemy.attackTimer = 1.65;
       emit(state, 'enemyAttack', enemy.name + ' 擊中' + target.name, target.slot);
     }
@@ -590,6 +614,12 @@ function substitute(state, outgoing, id, slot) {
 export function act(state, type, payload = {}, random = Math.random) {
   const hero = state.party[payload.slot];
   switch (type) {
+    case 'mainDifficulty': {
+      if (state.readOnly || state.sideBattle) return fail('目前無法調整主線難度');
+      if (!DIFFICULTIES.some(item=>item.id===payload.difficulty)) return fail('請選擇普通、困難或地獄');
+      state.mainDifficulty = payload.difficulty;
+      return success('主線難度：' + difficultyFor(state.mainDifficulty).label + ' · 下一場新戰鬥生效');
+    }
     case 'applyDeviceCredits': return applyDeviceCredits(state,payload);
     case 'hold':
       if (!hero) return fail('未選擇隊員');
@@ -645,8 +675,9 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'retry':
       if (state.phase !== 'defeat') return fail('隊伍仍在遠征');
-      state.stage = state.practiceStage || state.bestDistance / SEGMENT + 1;
-      state.distance = (state.stage - 1) * SEGMENT;
+      const node = currentMainNode(state);
+      state.distance = node ? mainNodeStart(state,node) : (state.stage - 1) * SEGMENT;
+      if (node) state.mainNodeIndex = node.index;
       state.phase = 'march';
       state.enemy = null;
       state.shield = state.mark = 0;
@@ -695,6 +726,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       state.stage = (cycle - 1) * STAGES_PER_CIRCUIT + (payload.index + 1) * 3 - state.worldRoute.stageOffset;
       state.practiceStage = state.stage;
       state.distance = SEGMENT * state.stage;
+      state.mainNodeIndex = legacyCheckpointIndex(state.stage + (state.worldRoute?.stageOffset || 0));
       // Scale a review party to the chosen boss in the isolated review save.
       const reviewLevel = [1, 8, 17, 18, 21, 29, 48, 44, 46, 53][payload.index] + (cycle - 1) * 45;
       for (const h of state.party) {
@@ -712,6 +744,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       state.party.forEach(refreshCombatMember);
       state.stage = Math.max(3, Math.ceil(state.stage / 3) * 3);
       state.distance = SEGMENT * state.stage;
+      state.mainNodeIndex = legacyCheckpointIndex(state.stage + (state.worldRoute?.stageOffset || 0));
       encounter(state, true);
       return success('精英演練');
     default: return fail('未知操作');

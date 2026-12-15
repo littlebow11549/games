@@ -1,4 +1,4 @@
-import {createState} from './model.js?v=20261215-R3.5';
+import {createState} from './model.js?v=20261215-main100-dungeon5a';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
 
 async function proofFor(deviceKey) {

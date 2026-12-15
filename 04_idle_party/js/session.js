@@ -1,9 +1,9 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {seasonKeys,removeRetiredMemories} from './season.js?v=20261215-R3.4';
-import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-R3.3';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3.3';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-main100-dungeon5a';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-main100-dungeon5a';
 import {enforceBag} from './bag.js?v=20261215-R3.5';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3.5';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-main100-dungeon5a';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -234,6 +234,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
         acquiredAt = null;
       }
       const previousWins = state.victories;
+      const previousNode = state.mainNodeIndex;
       const previousStatus = state.sideRun?.status;
       const previousMaterial = state.materialRun?.status;
       // A full bag (300 free copies, auto-sell off or nothing sellable) halts the march.
@@ -246,7 +247,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       enforceBag(state);
       if (wasFull !== Boolean(state.bagFull)) persistTimer = 1;
       persistTimer += Math.min(seconds, 2);
-      if (persistTimer >= 1 || state.victories !== previousWins || state.sideRun?.status !== previousStatus ||
+      if (persistTimer >= 1 || (previousNode != null && state.mainNodeIndex !== previousNode) || state.victories !== previousWins || state.sideRun?.status !== previousStatus ||
           state.materialRun?.status !== previousMaterial) {
         try { save(); }
         catch {

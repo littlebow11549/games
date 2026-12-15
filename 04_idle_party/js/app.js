@@ -1,29 +1,31 @@
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-R3.4.2';
+import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
+import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-main100-dungeon5a';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.4';
+import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-main100-dungeon5a';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
+import {showExpeditions} from './side-expedition-ui.js?v=20261215-main100-dungeon5a';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
 import {mountMusic} from './music.js?v=20261215-12a-score2';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-review19e';
-import {mountPartyDrag} from './party-drag.js?v=20261215-R3.5';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-main100-dungeon5a';
+import {mountPartyDrag} from './party-drag.js?v=20261215-main100-dungeon5a';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.5';
-import {openSession} from './session.js?v=20261215-input20';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-main100-dungeon5a';
+import {openSession} from './session.js?v=20261215-main100-dungeon5a';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-main100-dungeon5a';
 import {createEntry, timeAway} from './entry.js?v=20261215-c16-resume';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.5';
-import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-main100-dungeon5a';
+import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-shop19d';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-input20';
-import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
-import {createScene} from './scene.js?v=20261215-c16-resume-art09fx';
+import {mountHeroGuide} from './archive-ui.js?v=20261215-main100-dungeon5a';
+import {createScene} from './scene.js?v=20261215-main100-dungeon5a';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -131,10 +133,14 @@ function paint(view) {
     if (el('party-hint').textContent !== hint) el('party-hint').textContent = hint;
   }
   }
-  el('range').textContent = '第 ' + view.stage + ' 路段';
+  const routeNode = currentMainNode(view);
+  const goal = routeNode?.distance ?? view.nextMilestone;
+  const start = routeNode ? mainNodeStart(view,routeNode) : goal - 100;
+  el('range').textContent = routeNode ? '小關 ' + routeNode.code + ' · ' + difficultyFor(view.enemy?.difficulty || (view.enemy ? 'normal' : view.mainDifficulty)).label : '第 ' + view.stage + ' 路段';
   el('distance').textContent = money(view.distance);
-  el('next').textContent = money(view.nextMilestone) + ' m';
-  el('path-progress').value = Math.max(0, Math.min(100, 100 + view.distance - view.nextMilestone));
+  el('next').textContent = money(goal) + ' m';
+  el('milestone-reward').textContent = routeNode && !routeNode.legacyCheckpoint ? '里程碑才給里程券' : '里程券 ×1';
+  el('path-progress').value = Math.max(0,Math.min(100,100*(view.distance-start)/Math.max(1,goal-start)));
   el('enemy').hidden = !view.enemy || !started;
   if (view.enemy) {
     el('enemy').dataset.kind = view.enemy.elite ? 'elite' : 'patrol';
@@ -219,7 +225,7 @@ function paint(view) {
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -227,7 +233,7 @@ function paint(view) {
   }
 }
 
-const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 路段，可得 1 張里程券。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也可以點隊員頭像留招。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也可以點隊員頭像留招。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
@@ -505,7 +511,7 @@ document.addEventListener('click',event=>{
     return;
   }
   if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
-  else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart});
+  else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart,difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
   else if(btn.dataset.sideCast) act('sideCast',{slot:Number(btn.dataset.sideSlot),skillId:btn.dataset.sideCast});
   else if(btn.dataset.sideRoute) act('sideRoute',{route:btn.dataset.sideRoute});
   else if(btn.hasAttribute('data-side-leave')) {act('sideLeave');if(!session.snapshot().sideRun)el('panel').close();}
@@ -605,6 +611,7 @@ document.addEventListener('click',event=>{
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
 el('panel-body').addEventListener('change', event => {
+  if(event.target.matches('[data-main-difficulty]')){act('mainDifficulty',{difficulty:event.target.value});return;}
   if(event.target.matches('[data-auto-sell]')){act('bagSettings',{autoSell:event.target.checked});return;}
   if(event.target.matches('[data-sell-tier]')){act('bagSettings',{maxTier:event.target.value});return;}
   if(event.target.matches('[data-armory-hero]')){armoryHero=event.target.value;drawDialog(session.snapshot());return;}
@@ -641,7 +648,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-R3.4.2').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-main100-dungeon5a').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';

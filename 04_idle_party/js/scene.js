@@ -1,5 +1,6 @@
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-c16-resume-art09fx';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-c16-resume-art09fx';
+import { currentMainNode } from './main-route.js?v=20261215-main100-dungeon5a';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -554,7 +555,8 @@ export function createScene(canvas, {stageArt = null} = {}){
         }
       }});
     });
-    const foe=state.enemy, untilEncounter=Math.max(0,(Number(state.stage)||1)*100-(Number(state.distance)||0));
+    const node=currentMainNode(state);
+    const foe=state.enemy, untilEncounter=Math.max(0,(node?.distance??(Number(state.stage)||1)*100)-(Number(state.distance)||0));
     const foeZ=travel+11.9+(walking?Math.min(32,untilEncounter*.28):0);
     const ep=stageArt
       ? [w*.72,h*.66,Math.min(h*.080,w*.067)]
@@ -567,11 +569,11 @@ export function createScene(canvas, {stageArt = null} = {}){
     }
     if(fighting&&foe||walking){
       objects.push({z:foeZ,draw:()=>{
-        const elite=foe?!!foe.elite:state.stage%3===0, wind=Number(foe?.windup)>0;
+        const elite=foe?!!foe.elite:(node?.boss??state.stage%3===0), wind=Number(foe?.windup)>0;
         const s=ep[2]*(elite?.086:.066);
         c.save();c.translate(ep[0],ep[1]);c.scale(s,s);
         if(wind){ring(c,0,-1,20+Math.sin(now*8)*2,5.2,'#f4a364',1.5);polygon(c,[[-2,-49],[2,-49],[0,-45]],'#ffd391');}
-        if(dungeon.index)districtFoe(c,dungeon.id,elite,foe?.name??dungeon.mobs[dungeon.stageInDungeon-1],lowMotion?0:now,wind);
+        if(dungeon.index)districtFoe(c,dungeon.id,elite,foe?.name??node?.name??dungeon.mobs[dungeon.stageInDungeon-1],lowMotion?0:now,wind);
         else beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));
         c.restore();
         if(wind&&foe.tell&&(stageArt||!document.getElementById('enemy-tell'))){

@@ -116,3 +116,9 @@
 .side-member [data-side-cooldown] {display:block;font-variant-numeric:tabular-nums}
 .side-member .side-passive {grid-column:1/-1;display:flex;align-items:center;gap:4px;font-size:.72rem}
 .side-member .side-passive .hero-skill-icon {width:22px;height:22px}
+
+/* Both dungeon families use one keyboard-accessible control for each entry. */
+#panel-body .dungeon-difficulty{display:inline-flex;align-items:center;gap:6px;color:var(--sj-text,#fff1df);font:750 12px/1.3 system-ui}
+#panel-body .dungeon-difficulty select{min-height:44px;max-width:100%;padding:5px 9px;border:1px solid var(--sj-line,#b39a97);border-radius:6px;background:var(--sj-surface,#422c4d);color:var(--sj-text,#fff1df);font:inherit}
+#panel-body .material-expeditions>.dungeon-difficulty{margin:0 12px 9px}
+#panel-body .side-route-label{align-items:center;flex-wrap:wrap}

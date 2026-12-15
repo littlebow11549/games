@@ -1,9 +1,10 @@
-import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261215-R3.5';
+import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261215-main100-dungeon5a';
 import {grantDungeonGear} from './equipment.js?v=20261215-R3.5';
 import {addWeapon} from './arsenal.js?v=20261215-R3.5';
-import {dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
+import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
+import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261215-main100-dungeon5a';
 
-export const MATERIAL_LIMIT=3;
+export const MATERIAL_LIMIT=DUNGEON_DAILY_LIMIT;
 export const MATERIAL_SWEEP_DISTANCE=900;
 export const MATERIAL_STAGES=Object.freeze({
   treasury:{name:'霧嶺軍需庫', material:'訓練金印', exchange:'60 金幣', use:'交給養成教官，提升隊員等級。', stage:1, scene:1, art:'vault'},
@@ -16,22 +17,15 @@ const fail=message=>({ok:false,message});
 const success=message=>({ok:true,message});
 
 export function materialStatus(state, now=Date.now()) {
-  const today=dailyRewardDay(now);
   const record=state.materialLedger;
-  const clockBlocked=!!record && today<record.day;
-  return {today, revision:record?.revision??0,
-    remaining:clockBlocked?0:MATERIAL_LIMIT-(record?.day===today?record.spent:0),
-    clockBlocked, roadReady:(state.bestDistance??0)>=MATERIAL_SWEEP_DISTANCE};
+  const byStage=Object.fromEntries(Object.keys(MATERIAL_STAGES).map(id=>[id,dungeonDayStatus(state,'material',id,now)]));
+  const {today,clockBlocked,carried}=byStage.treasury;
+  return {today,revision:record?.revision??0,byStage,clockBlocked,carried,
+    roadReady:(state.bestDistance??0)>=MATERIAL_SWEEP_DISTANCE};
 }
 
 function freshRecord(day) {
   return {day,spent:0,revision:0,manualClears:{},stock:{},lastReward:null};
-}
-
-function reserve(state,record,today) {
-  if (today!==record.day) {record.day=today;record.spent=0;}
-  record.spent++;
-  state.materialLedger=record;
 }
 
 function reward(record,id,kind) {
@@ -41,12 +35,12 @@ function reward(record,id,kind) {
   record.lastReward={stageId:id,kind,amount:1,serial:record.revision};
 }
 
-function startFight(state,stage) {
+function startFight(state,stage,difficulty) {
   const fight=structuredClone({
     party:state.party,owned:state.owned,recruitCopies:state.recruitCopies,
     weaponCounts:state.weaponCounts,equippedWeapons:state.equippedWeapons,
     gearCounts:state.gearCounts,equippedGear:state.equippedGear,
-    stage:stage.stage,sideSceneStage:stage.scene,sideBattle:true,seq:0,events:[],
+    difficulty,stage:stage.stage,sideSceneStage:stage.scene,sideBattle:true,seq:0,events:[],
     shield:0,mark:0,bestDistance:state.bestDistance
   });
   for (const hero of fight.party) {
@@ -97,20 +91,24 @@ export function materialCommand(state,type,payload={},now=Date.now()) {
   const stage=Object.hasOwn(MATERIAL_STAGES,id)?MATERIAL_STAGES[id]:null;
 
   if (type==='materialStart' || type==='materialSweep') {
+    const difficulty=payload.difficulty??'normal';
+    if (!DIFFICULTIES.some(option=>option.id===difficulty)) return fail('請選擇有效的副本難度。');
     if (!stage || run) return fail('請先結束目前的素材遠征。');
     if (payload.day!==status.today || status.clockBlocked) return fail('日期已變動，請確認台北日期與今日次數。');
-    if (status.remaining<1) return fail('今日素材遠征三次已用完。');
+    if (!status.byStage[id].remaining) return fail('此關今天的 5 次機會已用完。');
     if (type==='materialSweep' && (!status.roadReady || !record.manualClears[id]))
       return fail('掃蕩需首通赤銅礦廊（900 m），並手動通關這一關。');
     if (type==='materialSweep') {
-      reserve(state,record,status.today);
+      if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關今天的 5 次機會已用完。');
+      state.materialLedger=record;
       reward(record,id,'sweep');
       return success('掃蕩成功，已取得'+stage.material+' ×1。');
     }
-    const fight=startFight(state,stage);
-    reserve(state,record,status.today);
+    const fight=startFight(state,stage,difficulty);
+    if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關今天的 5 次機會已用完。');
+    state.materialLedger=record;
     record.revision++;
-    state.materialRun={id:record.revision,stageId:id,status:'battle',remaining:0,turn:0,fight};
+    state.materialRun={id:record.revision,stageId:id,difficulty,status:'battle',remaining:0,turn:0,fight};
     return success('已使用 1 次進入'+stage.name+'。');
   }
   if (type==='materialExchange') {
