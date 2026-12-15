@@ -1,5 +1,5 @@
 import {createScene} from './scene.js?v=20261215-art09-party1';
-import {expeditions} from './side-expeditions.js?v=20261216-skill-mode1';
+import {expeditions} from './side-expeditions.js?v=20261216-cadence16';
 import {GEAR} from './equipment.js?v=20261216-rainbow-pool1';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261216-skill-mode1';

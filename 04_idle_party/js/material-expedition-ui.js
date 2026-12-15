@@ -1,4 +1,4 @@
-import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-skill-mode1';
+import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-cadence16';
 import {createScene} from './scene.js?v=20261215-art09-party1';
 import {cardPortrait} from './card-art.js?v=20261215-R3.3';
 
