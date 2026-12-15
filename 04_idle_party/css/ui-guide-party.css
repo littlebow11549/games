@@ -205,3 +205,10 @@ body.entry-admitted main .cover.paused p {color:var(--sj-muted)}
 @media(max-height:500px) {
   body.entry-admitted main .trail-header {background:var(--sj-bg)}
 }
+/* R3.5 placement bar: tap a card, then place it from right under the seats. */
+#panel .party-place {margin:0 14px 12px;padding:9px 10px;border:1px solid var(--sj-line);border-radius:13px 4px;background:var(--sj-surface)}
+#panel .party-place-note {margin:0;font-size:12.5px;line-height:1.5;color:var(--sj-muted)}
+#panel .party-place-note b {color:var(--sj-title)}
+#panel .party-place-actions {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#panel #panel-body .party-place-actions button {flex:1 1 42%;min-height:44px;padding:6px 8px;border:1px solid var(--sj-title);border-radius:10px 3px;
+  background:var(--sj-primary);color:var(--sj-on-primary);font-weight:800;font-size:13px;line-height:1.3}

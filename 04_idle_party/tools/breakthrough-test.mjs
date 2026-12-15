@@ -15,12 +15,6 @@ for (let index = 1; index <= 11; index++) {
     const featured=act(state,'bannerDraw',{kind:'featured',count:1},alwaysFirst);
     draws.push(featured.results[0]);
   } else {
-    // The permanent pool's tenth pull has its own SSR guarantee.
-    if (index === 11) {
-      const guarantee = act(state,'draw',{},alwaysFirst);
-      assert.equal(guarantee.hero.rarity,'SSR');
-      assert.equal(guarantee.breakthrough.copies,1);
-    }
     draws.push(act(state,'draw',{},alwaysFirst));
   }
 }
@@ -28,7 +22,7 @@ assert.deepEqual(draws.map(d=>d.breakthrough.stars),[1,2,3,4,4,5,5,6,6,7,7]);
 assert.deepEqual(draws.map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9,10,11]);
 assert.equal(draws[9].breakthrough.unlocked,'引路星');
 assert.equal(draws[10].breakthrough.unlocked,null);
-assert.equal(state.coins,12*20);
+assert.equal(state.coins,11*20);
 for (const id of ['queen','selevna']) {
   const limited = ROSTER.find(profile => profile.id === id);
   const trial = createState();
@@ -43,9 +37,11 @@ assert.equal(drawStarLabel(draws[10].breakthrough),'7 星滿突');
 const ten=createState();
 ten.stones=1600;
 const batch=act(ten,'stoneDraw',{count:10},alwaysFirst);
-assert.deepEqual(batch.results.slice(0,9).map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9]);
-assert.equal(batch.results.at(-1).hero.rarity,'SSR');
+// No 10-draw pity: the tenth low roll is another copy of the same N hero.
+assert.deepEqual(batch.results.map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9,10]);
+assert.equal(batch.results.at(-1).hero.rarity,'N');
 assert.match(renderDrawResults(batch),/突破 6 星 · 調息/);
+assert.match(renderDrawResults(batch),/突破 7 星 · 引路星/);
 const old=createState();
 old.drawHistory=[{id:'pot',currency:'ticket'}, {id:'pot',currency:'featured'}, {id:'queen',currency:'featured'}, {id:'selevna',currency:'featured'}, {id:'unknown'}];
 old.bannerHistory={featured:{names:['陶阿圓']}};

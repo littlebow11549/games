@@ -34,7 +34,7 @@ export function renderShop(view, selectedId, receipt = '') {
 
 export function renderStoneDraw(view) {
   const balance = view.stones ?? 0;
-  return '<div class="copy"><p>星石餘額 <strong>' + number(balance) + '</strong>。星石與里程券共用保底進度。</p></div>' +
+  return '<div class="copy"><p>星石餘額 <strong>' + number(balance) + '</strong>。星石與里程券共用 100 抽保底進度。</p></div>' +
     '<div class="drawer-controls">' + [1,10].map(count => {
       const cost = count * STONES_PER_DRAW;
       return '<button data-stone-draw="' + count + '"' + (balance < cost || view.readOnly ? ' disabled' : '') +

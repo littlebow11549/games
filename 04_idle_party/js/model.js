@@ -1,7 +1,7 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
+import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
 import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
@@ -27,7 +27,6 @@ export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,att
   ({id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly}));
 const byId = Object.fromEntries(ROSTER.map(hero => [hero.id, hero]));
 const starters = ['pot', 'bear', 'flag', 'medic'];
-export const PITY_MAX = 10;
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
 const SEGMENT = 100;
 const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
@@ -59,7 +58,7 @@ export function reviewOwned(existing = []) {
 
 export function createState(dev = false) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
-    training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0, pity:0, pityMax:PITY_MAX,
+    training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0,
     owned:dev ? reviewOwned() : [...starters, 'runner'],
     worldRoute:{stageOffset:0, cleared:[]}, stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
@@ -522,9 +521,9 @@ const success = message => ({ok:true,message});
 function recruitOnce(state, random, currency) {
   const guaranteed = countRecruitRoll(state, 'permanent');
   const roll = random() * 100;
+  // No short pity: every roll uses the published rates; only the 100th roll is fixed.
   let rarity = 'UR';
   if (guaranteed) rarity = 'UR';
-  else if (state.pity === PITY_MAX - 1) rarity = roll < 80 ? 'SSR' : 'UR';
   else {
     let boundary = 0;
     for (const [tier, rate] of Object.entries(DRAW_RATES)) {
@@ -534,7 +533,6 @@ function recruitOnce(state, random, currency) {
   }
   const pool = ROSTER.filter(h => h.rarity === rarity && !h.limitedOnly);
   const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
-  state.pity = ['UR','SSR'].includes(rarity) ? 0 : state.pity + 1;
   const result = grantRecruit(state, recruit, currency);
   if (guaranteed) result.milestone = 100;
   return result;
@@ -554,12 +552,38 @@ function grantRecruit(state, recruit, currency) {
   return {hero:recruit, duplicate, message, ...(breakthrough ? {breakthrough} : {})};
 }
 
-export function canPlaceMember(state, id, slot) {
+// Why a member cannot take a seat, or '' when the move is allowed.
+// Main-trail battles allow substitutions: the newcomer inherits the seat's
+// health ratio and starts with skills on cooldown, so swapping never heals.
+export function placeMemberBlock(state, id, slot) {
   const dest = Number.isInteger(slot) && state.party[slot];
   const candidate = byId[id];
-  return Boolean(!state.readOnly && state.phase !== 'battle' && state.sideRun?.status !== 'battle' &&
-    dest && candidate && dest.id !== id &&
-    candidate.row === dest.row && state.owned.includes(id));
+  if (state.readOnly) return '唯讀分頁無法換人';
+  if (state.sideRun?.status === 'battle') return '獨立副本交戰中，結束後再換人';
+  if (!dest || !candidate) return '請選擇有效的席位與隊員';
+  if (dest.id === id) return candidate.name + ' 已在此席位';
+  if (!state.owned.includes(id)) return candidate.name + ' 尚未招募';
+  if (candidate.row !== dest.row) return candidate.name + (candidate.row === 'front' ? ' 是前排，只能放在前1或前2' : ' 是後排，只能放在後1或後2');
+  if (state.phase === 'battle') {
+    const origin = state.party.findIndex(member => member.id === id);
+    if (origin < 0 && dest.hp <= 0) return dest.name + ' 已倒下，戰鬥結束後才能換下';
+  }
+  return '';
+}
+
+export function canPlaceMember(state, id, slot) {
+  return !placeMemberBlock(state, id, slot);
+}
+
+function substitute(state, outgoing, id, slot) {
+  const member = makeMember(state, id, slot);
+  if (state.phase !== 'battle') return member;
+  const ratio = outgoing.maxHp > 0 ? Math.max(0, outgoing.hp) / outgoing.maxHp : 1;
+  member.hp = Math.max(1, Math.round(member.maxHp * ratio));
+  member.cd = member.cdMax;
+  member.skillTimers = Object.fromEntries(getHeroSkills(member).filter(skill => skill && skill.id !== 'primary' && skill.cooldown > 0)
+    .map(skill => [skill.id, Math.max(1, skill.cooldown + starPassives(state, id).cooldown)]));
+  return member;
 }
 
 export function act(state, type, payload = {}, random = Math.random) {
@@ -604,9 +628,8 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'swap': {
       const candidate = byId[payload.id];
-      if (state.phase === 'battle' || state.sideRun?.status === 'battle') return fail('交戰中，請在行軍或敗退時換人');
-      if (!canPlaceMember(state, payload.id, payload.slot))
-        return fail('請選擇已持有且同排的隊員');
+      const blocked = placeMemberBlock(state, payload.id, payload.slot);
+      if (blocked) return fail(blocked);
       if (payload.partyIds && !state.party.every((member,i)=>member.id === payload.partyIds[i]))
         return fail('隊伍已變更，請重新選擇席位');
       const origin = state.party.findIndex(member => member.id === candidate.id);
@@ -616,8 +639,8 @@ export function act(state, type, payload = {}, random = Math.random) {
         state.party[payload.slot] = {...moving, slot:payload.slot};
         return success(candidate.name + ' 與' + hero.name + ' 對調席位');
       }
-      state.party[hero.slot] = makeMember(state, candidate.id, hero.slot);
-      return success(candidate.name + ' 加入隊伍');
+      state.party[payload.slot] = substitute(state, hero, candidate.id, payload.slot);
+      return success(candidate.name + ' 換下' + hero.name + (state.phase === 'battle' ? '・承接目前血量' : ''));
     }
     case 'retry':
       if (state.phase !== 'defeat') return fail('隊伍仍在遠征');

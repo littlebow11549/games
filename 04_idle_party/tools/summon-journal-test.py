@@ -100,7 +100,8 @@ def verify(browser, url):
     tiles = journal.locator(".journal-tile")
     expect(tiles).to_have_count(10)
     assert tiles.locator(".journal-number").all_text_contents() == [f"{i:02d}" for i in range(1, 11)]
-    expect(tiles.last).to_contain_text("SSR")
+    # No 10-draw pity: ten low rolls stay N.
+    expect(tiles.last).to_contain_text("N")
     inspect_art(page,journal.locator(".journal-tile-art").first)
     tiles.first.click()
     for button in [journal.locator(".journal-next"), journal.locator(".journal-action")]:

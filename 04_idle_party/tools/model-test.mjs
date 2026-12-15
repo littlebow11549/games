@@ -26,13 +26,29 @@ for (const [changes, payload] of [
   [{}, {slot:2, id:'runner'}], [{}, {slot:2, id:'nilo'}],
   [{}, {slot:2, id:'queen'}], [{}, {slot:2, id:'selevna'}],
   [{readOnly:true}, {slot:0, id:'runner'}],
-  [{phase:'battle'}, {slot:0, id:'runner'}],
   [{sideRun:{status:'battle'}}, {slot:0, id:'runner'}]
 ]) {
   const lockedFormation = {...structuredClone(formation), ...changes};
   const before = structuredClone(lockedFormation);
   assert.equal(act(lockedFormation, 'swap', payload).ok, false);
   assert.deepEqual(lockedFormation, before);
+}
+// Battle substitutions inherit the seat's health ratio and start on cooldown.
+{
+  const fight = createState();
+  fight.phase = 'battle';
+  fight.party[0].hp = Math.round(fight.party[0].maxHp / 2);
+  assert.ok(act(fight, 'swap', {slot:0, id:'runner'}).ok);
+  const sub = fight.party[0];
+  assert.equal(sub.id, 'runner');
+  assert.equal(sub.hp, Math.round(sub.maxHp / 2));
+  assert.equal(sub.cd, sub.cdMax);
+  fight.party[1].hp = 0;
+  const before = structuredClone(fight);
+  assert.equal(act(fight, 'swap', {slot:1, id:'pot'}).ok, false, 'fallen seats wait until the battle ends');
+  assert.deepEqual(fight, before);
+  assert.ok(act(fight, 'swap', {slot:1, id:'runner'}).ok, 'party members may still trade seats');
+  assert.equal(fight.party[1].id, 'runner');
 }
 assert.equal(act(state,'hold',{slot:0}).ok, false);
 until(state, () => state.phase === 'battle');
@@ -43,9 +59,9 @@ until(state, () => state.victories === 1);
 assert.equal(state.tickets, 1);
 assert.equal(state.bestDistance, 100);
 assert.equal(state.party[0].level, 2);
+// No 10-draw pity: a low roll stays N even after nine misses.
 state.pity = 9;
-assert.equal(act(state,'draw',{},() => 0).hero.rarity, 'SSR');
-assert.equal(state.pity, 0);
+assert.equal(act(state,'draw',{},() => 0).hero.rarity, 'N');
 assert.equal(state.tickets, 0);
 assert.equal(act(state,'draw').ok, false);
 assert.equal(state.owned.some(id => ROSTER.find(h => h.id === id).rarity === 'RAINBOW'), false);

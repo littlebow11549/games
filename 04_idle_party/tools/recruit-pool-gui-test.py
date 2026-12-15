@@ -75,7 +75,8 @@ def check(browser, url, goal, width):
     expect(img).to_have_attribute("src","assets/runtime/pic/heroes-r2/"+goal+"-card.webp")
     capture(page,goal+"-full-art")
     page.locator("#card-viewer [data-art-close]").click()
-    expect(panel.locator(".ars-ledger")).to_contain_text("9 / 10")
+    # The 10-draw pity was removed on 2026-12-15; only the 200th roll is fixed.
+    expect(panel.locator(".ars-ledger")).not_to_contain_text("保底")
     panel.locator('[data-banner-kind="featured"][data-banner-count="1"]').click()
     expect(journal.locator(".journal-detail")).to_have_attribute("data-hero",goal)
     expect(journal.locator(".journal-reward")).to_contain_text("第 200 抽保底")

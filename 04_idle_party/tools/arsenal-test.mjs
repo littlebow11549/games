@@ -37,27 +37,31 @@ const originalPity = funded.pity;
 assert.equal(scheduled(funded,'weapon',1,()=>0).results[0].weapon.id, 'trail-knife');
 assert.equal(scheduled(funded,'limited',1,()=>0).results[0].weapon.id, 'trail-knife');
 const weaponDraw = scheduled(funded,'weapon',10,()=>0);
-assert.equal(weaponDraw.results[8].weapon.id, 'astral-bow');
+// No 10-draw pity: ten low rolls give no SSR.
+assert.ok(weaponDraw.results.every(item=>item.weapon.id==='trail-knife'));
 assert.ok(weaponDraw.results.every(item=>item.rewardType==='weapon' && !item.hero));
-assert.deepEqual(funded.bannerPity,{weapon:1,limited:1});
+assert.equal(funded.bannerPity, undefined);
 assert.equal(funded.pity, originalPity);
 const stale = structuredClone(funded);
 assert.equal(scheduled(funded,'limited',1,()=>0,next,getBannerInfo('limited',first).id).ok,false);
 assert.deepEqual(funded, stale);
-funded.bannerPity.limited=9;
-assert.equal(scheduled(funded,'limited',1,()=>0,next).results[0].weapon.id,'well-scepter');
+assert.equal(scheduled(funded,'limited',1,()=>0.9999,next).results[0].weapon.id,'well-scepter');
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
-const featuredLow = scheduled(funded,'featured',10,()=>0.7);
-assert.equal(featuredLow.results[9].hero.id,'selevna');
+// 0.92 lands in the limited band (90–100) and loses the 50/50 coin toss.
+const featuredLow = scheduled(funded,'featured',1,()=>0.92);
+assert.equal(featuredLow.results[0].hero.id,'selevna');
 assert.equal(funded.featuredGuaranteed,true);
-assert.equal(funded.bannerPity.featured,0);
+assert.ok(scheduled(funded,'featured',10,()=>0.7).results.every(item=>item.hero.rarity==='R'), 'no 10-draw pity');
+assert.equal(funded.featuredGuaranteed,true);
 const carried = JSON.parse(JSON.stringify(funded));
-const guaranteed = scheduled(carried,'featured',10,()=>0.7,next);
-assert.equal(guaranteed.results[9].hero.id,'queen');
+const guaranteed = scheduled(carried,'featured',10,i=>0.7,next);
+assert.ok(guaranteed.results.every(item=>item.hero.rarity==='R'));
+const won = scheduled(carried,'featured',1,()=>0.92,next);
+assert.equal(won.results[0].hero.id,'queen');
 assert.equal(carried.featuredGuaranteed,false);
 assert.ok(guaranteed.results.every(item=>item.rewardType==='hero' && !item.weapon));
-assert.equal(carried.bannerHistory.featured.names.length,10);
-assert.deepEqual(carried.bannerHistory.featured.ids,guaranteed.results.map(item => item.hero.id));
+assert.equal(carried.bannerHistory.featured.names.length,1);
+assert.deepEqual(carried.bannerHistory.featured.ids,['queen']);
 const twins=['runner','runner-sr'];
 for(const id of twins) {
   const snippet=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）'],ids:[id]}}},'featured',first);
@@ -67,8 +71,7 @@ for(const id of twins) {
 const legacy=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）','梨栖・玄羽']}}},'featured',first);
 assert.ok(legacy.includes('<li>林澈（重複 +20 金幣）</li>'));
 assert.ok(legacy.includes('data-view-art="kuroha"'));
-assert.equal(carried.bannerPity.weapon,1);
-assert.equal(carried.stones,20000 - 34*160);
+assert.equal(carried.stones,20000 - 36*160);
 assert.equal(carried.pity,originalPity);
 const pools = ['featured','weapon','limited'];
 for (const kind of pools) {

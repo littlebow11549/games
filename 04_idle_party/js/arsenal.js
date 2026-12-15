@@ -11,7 +11,6 @@ const weapons = [
   {id:'well-scepter', name:'回聲星杖', rarity:'SSR', attack:12}
 ];
 const weaponById = new Map(weapons.map(item => [item.id, item]));
-const PITY_MAX = 10;
 const PERIOD = 14 * 24 * 60 * 60 * 1000;
 const EPOCH = Date.parse('2026-12-14T00:00:00+08:00');
 // Content releases explicitly select the next edition. Owned heroes stay in the roster.
@@ -37,7 +36,7 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
       if (row) row.rate += 10 / targets.length;
       else rates.push({rarity:hero.rarity,rate:10 / targets.length});
     }
-    return {id:'featured:'+edition.id, kind, name:'限定角色池', start:null, end:null, price, pityMax:PITY_MAX,
+    return {id:'featured:'+edition.id, kind, name:'限定角色池', start:null, end:null, price,
       highRate:10, targets, featured:{...featured,alternate:other?.id || featured.id}, rates};
   }
   const period = Math.floor((Number(now) - EPOCH) / PERIOD);
@@ -49,7 +48,7 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
   return {
     id:permanent ? 'weapon' : kind + ':' + period, kind, name:permanent ? '常駐武器池' : '限定武器池',
     start:permanent ? null : EPOCH + period*PERIOD, end:permanent ? null : EPOCH + (period+1)*PERIOD,
-    price, pityMax:PITY_MAX, featured:{...featured}, rates:rates.map(tier => ({
+    price, featured:{...featured}, rates:rates.map(tier => ({
       ...tier, weaponName:tier.rarity === featured.rarity ? featured.name : weapons.find(item => item.rarity === tier.rarity).name
     }))
   };
@@ -121,8 +120,8 @@ export function equipWeapon(state, weaponId, heroId) {
   return result;
 }
 
-function sampleTier(info, pity, random) {
-  if (pity + 1 >= info.pityMax) return info.featured.rarity;
+// No short pity: each roll follows the listed rates.
+function sampleTier(info, random) {
   let value = random() * 100;
   for (const {rarity,rate} of info.rates) {
     if (value < rate) return rarity;
@@ -138,14 +137,11 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   if (bannerId !== undefined && bannerId !== info.id) return {ok:false,message:'卡池已輪替，請確認新卡池後再抽。'};
   if (state.readOnly || (state.stones ?? 0) < info.price * count) return {ok:false,message:'無法扣款，請確認星石與分頁狀態。'};
   state.stones -= info.price * count;
-  state.bannerPity ??= {};
-  let pity = state.bannerPity[kind] || 0;
   const results = [];
   for (let index=0; index<count; index++) {
     const milestone = kind === 'featured' && countRecruitRoll(state, 'featured');
-    const rarity = milestone ? info.featured.rarity : sampleTier(info, pity, random);
+    const rarity = milestone ? info.featured.rarity : sampleTier(info, random);
     const high = kind === 'featured' ? info.targets.some(target => target.rarity === rarity) : rarity === info.featured.rarity;
-    pity = high ? 0 : pity + 1;
     if (kind === 'featured') {
       let hero;
       if (high) {
@@ -166,7 +162,6 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
       results.push({rewardType:'weapon',weapon});
     }
   }
-  state.bannerPity[kind] = pity;
   state.bannerHistory ??= {};
   state.bannerHistory[kind] = {bannerId:info.id, ids:results.map(item => (item.hero || item.weapon).id), names:results.map(item => (
     item.hero ? item.hero.name + (item.duplicate ? '（重複 +20 金幣）' : '') : item.weapon.name

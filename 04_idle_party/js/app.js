@@ -5,17 +5,17 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
 import {mountMusic} from './music.js?v=20261215-R3.3';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.3';
-import {mountPartyDrag} from './party-drag.js?v=20261215-R3.4.1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.5';
+import {mountPartyDrag} from './party-drag.js?v=20261215-R3.5';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
-import {openSession} from './session.js?v=20261215-R3.4.2-shop-copy1';
+import {openSession} from './session.js?v=20261215-R3.5';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
 import {createEntry, timeAway} from './entry.js?v=20261215-R3.4.2';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.4.2-shop-copy1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.5';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
@@ -193,7 +193,7 @@ function paint(view) {
     if (Object.hasOwn(pools,dialogMode)) {
       const info=getBannerInfo(dialogMode,Date.now(),featuredTarget);
       const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,view.readOnly,view.stones,view.tickets,
-        view.pity,view.bannerPity?.[dialogMode],view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
+        view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
       if (signature!==dialogSignature) {
         drawDialog(view);
         dialogSignature=signature;
@@ -204,7 +204,7 @@ function paint(view) {
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.pity,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -376,7 +376,7 @@ function drawDialog(v) {
   const top = regular.filter(h=>h.rarity==='UR');
   const baseRate = DRAW_RATES.UR / top.length;
   const guaranteed = getRecruitMileage(v,'permanent').remaining===1;
-  const current = guaranteed ? 100 / top.length : (v.pityMax-v.pity===1 ? 20 / top.length : baseRate);
+  const current = guaranteed ? 100 / top.length : baseRate;
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
     const candidates = regular.filter(h=>h.rarity===rarity);
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
@@ -384,9 +384,8 @@ function drawDialog(v) {
   }).join('');
   b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　梨栖・玄羽</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="kuroha" aria-label="看梨栖・玄羽大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
-    '<section class="pity"><div><b>10 抽高稀有保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐高稀有累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
-    '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>10 抽高稀有保底為 SSR 80%、UR 20%；抽到其中之一會重算 10 抽。第 100 抽優先，必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
+    '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
     renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
   if (result?.context.pool==='draw') mountSummonResults(b,result.cards,result.context);
@@ -535,7 +534,12 @@ document.addEventListener('click',event=>{
     drawDialog(session.snapshot());
     el('panel-body').querySelector('[data-auto-preview]')?.focus();
   }
-  else if(btn.dataset.swap){formationPreview=null;inspectId=btn.dataset.swap;act('swap',{slot,id:btn.dataset.swap});}
+  else if(btn.dataset.swap){
+    formationPreview=null;inspectId=btn.dataset.swap;
+    if(btn.dataset.swapSlot!==undefined)slot=Number(btn.dataset.swapSlot);
+    act('swap',{slot,id:btn.dataset.swap});
+    el('panel-body').querySelector('[data-slot-select="'+slot+'"]')?.focus({preventScroll:true});
+  }
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
   else if(btn.id==='start'){
     if(session.snapshot().storageFailure){location.reload();return;}
