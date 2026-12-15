@@ -1,0 +1,811 @@
+{
+  "artist": "ImageGen",
+  "frameSize": [
+    256,
+    256
+  ],
+  "frameOrder": [
+    "march",
+    "cast"
+  ],
+  "anchor": [
+    128,
+    240
+  ],
+  "facing": "由後往右上方前進，從後方斜俯視。",
+  "processing": "保留透明原稿；用共同倍率縮小兩姿，以每姿腳底接觸點對正錨點。輸出無損 WebP。",
+  "heroes": {
+    "pot": {
+      "file": "runtime/pic/combat-r3/pot.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "e1117a0cc62907398e8dffb010edd6aa8947fc703c0fd149614760dd9dca9d3c",
+      "master": "source/pic/atlas/star-journey-combat-r3-pot.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "2d7e2450fe642769c0b46470b30ff1bb60a611ed532cc3b371e8bbd5a2f5f500",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            109,
+            0,
+            776,
+            880
+          ],
+          "sourceGround": [
+            357,
+            880
+          ],
+          "runtimeBox": [
+            64,
+            15,
+            235,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            984,
+            8,
+            1678,
+            875
+          ],
+          "sourceGround": [
+            1275,
+            875
+          ],
+          "runtimeBox": [
+            310,
+            18,
+            487,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "bear": {
+      "file": "runtime/pic/combat-r3/bear.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "552490fd7098ecb86ef0b1427e44f07c02a3b41e3e549dd33396cc917d0a555d",
+      "master": "source/pic/atlas/star-journey-combat-r3-bear.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "f57fcaecda7496a1d486b39e32b01a2e38e815c744555045b7f68100210e28f0",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            111,
+            68,
+            764,
+            864
+          ],
+          "sourceGround": [
+            325,
+            864
+          ],
+          "runtimeBox": [
+            72,
+            30,
+            244,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            979,
+            10,
+            1636,
+            862
+          ],
+          "sourceGround": [
+            1273,
+            862
+          ],
+          "runtimeBox": [
+            306,
+            15,
+            480,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "flag": {
+      "file": "runtime/pic/combat-r3/flag.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "4f58c3e8feefc982628a7461b8b1f3068f94c1d9e968d90a4eaa8d3aaab94413",
+      "master": "source/pic/atlas/star-journey-combat-r3-flag.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "1f386772483aad2c201b5061f07b12e7a9c9f81dd8c4fdab0895fa3311812177",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            174,
+            108,
+            670,
+            872
+          ],
+          "sourceGround": [
+            386,
+            872
+          ],
+          "runtimeBox": [
+            73,
+            41,
+            202,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1081,
+            8,
+            1669,
+            872
+          ],
+          "sourceGround": [
+            1273,
+            872
+          ],
+          "runtimeBox": [
+            334,
+            15,
+            487,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "medic": {
+      "file": "runtime/pic/combat-r3/medic.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "1552afb860c072355cdb75f6a7b8cd144733da56dbe34e0eee2fca805fb0b1ec",
+      "master": "source/pic/atlas/star-journey-combat-r3-medic.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "90e2f5255b7b74433afd5c4f27b98c2c39d2f67a719c54e5b7c2cbc25911b285",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            259,
+            14,
+            672,
+            874
+          ],
+          "sourceGround": [
+            466,
+            874
+          ],
+          "runtimeBox": [
+            74,
+            15,
+            182,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1048,
+            134,
+            1643,
+            874
+          ],
+          "sourceGround": [
+            1248,
+            874
+          ],
+          "runtimeBox": [
+            332,
+            46,
+            488,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "queen": {
+      "file": "runtime/pic/combat-r3/queen.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "7958ff7a737beab3bdc1d73bb6426dae49a54e379bda232c2d356c4e3f52f794",
+      "master": "source/pic/atlas/star-journey-combat-r3-queen.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "e82f531cdc4e7c60ef06cf2d3ed58efcd96f6c86f99bf418407be62a997fd7be",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            91,
+            49,
+            700,
+            865
+          ],
+          "sourceGround": [
+            380,
+            865
+          ],
+          "runtimeBox": [
+            52,
+            25,
+            213,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            973,
+            12,
+            1676,
+            865
+          ],
+          "sourceGround": [
+            1290,
+            865
+          ],
+          "runtimeBox": [
+            301,
+            15,
+            486,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "selevna": {
+      "file": "runtime/pic/combat-r3/selevna.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "5c3aced1bcad00b2c352a15b76715d6eb4404d17b261d0d293dd952e25ca55be",
+      "master": "source/pic/atlas/star-journey-combat-r3-selevna.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "4b7346545cccfb6d557b8c5af3c86850a383bfd7a3cb2eac2c60576e4bfacfda",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            156,
+            104,
+            747,
+            871
+          ],
+          "sourceGround": [
+            397,
+            871
+          ],
+          "runtimeBox": [
+            65,
+            39,
+            220,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            943,
+            11,
+            1680,
+            871
+          ],
+          "sourceGround": [
+            1236,
+            871
+          ],
+          "runtimeBox": [
+            307,
+            15,
+            500,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "runner": {
+      "file": "runtime/pic/combat-r3/runner.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "7d1e4f40e4789e7e81c8ddf26ac6a54ff9c2591cae6085ef74c95eb8ad6d5355",
+      "master": "source/pic/atlas/star-journey-combat-r3-runner.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "c52d405ac68835b3e5f46ebd8cddb8be85f3994696061ccabad993a4890198dc",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            230,
+            86,
+            616,
+            871
+          ],
+          "sourceGround": [
+            408,
+            871
+          ],
+          "runtimeBox": [
+            77,
+            15,
+            188,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1098,
+            106,
+            1546,
+            862
+          ],
+          "sourceGround": [
+            1272,
+            862
+          ],
+          "runtimeBox": [
+            334,
+            23,
+            462,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "runner-sr": {
+      "file": "runtime/pic/combat-r3/runner-sr.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "9537110c42e6317909350d758e99f2cd8aa9f5382ef18f72bcb5ed247c967831",
+      "master": "source/pic/atlas/star-journey-combat-r3-runner-sr.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "ef1de4115ab278e75f630a3e8f6a7e81105a780c8b997d93945c5fcccbfd724c",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            163,
+            94,
+            557,
+            863
+          ],
+          "sourceGround": [
+            419,
+            863
+          ],
+          "runtimeBox": [
+            53,
+            15,
+            168,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1006,
+            134,
+            1647,
+            829
+          ],
+          "sourceGround": [
+            1325,
+            829
+          ],
+          "runtimeBox": [
+            290,
+            37,
+            478,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "nilo": {
+      "file": "runtime/pic/combat-r3/nilo.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "d25fcf1de89265d50824dc545dfaf92c13572fb13d75e46d4dcc86828c90147d",
+      "master": "source/pic/atlas/star-journey-combat-r3-nilo.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "562d1fe65be32a46292a36ca2e7652fd4f6aadc39783d68ae4957744df500cf4",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            236,
+            101,
+            615,
+            868
+          ],
+          "sourceGround": [
+            392,
+            868
+          ],
+          "runtimeBox": [
+            83,
+            17,
+            193,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1000,
+            142,
+            1662,
+            867
+          ],
+          "sourceGround": [
+            1235,
+            867
+          ],
+          "runtimeBox": [
+            316,
+            29,
+            508,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "neon": {
+      "file": "runtime/pic/combat-r3/neon.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "224597c62ffd291cea7438383cddc418dc4b2923572aedabb9c48b3f57d6d7ca",
+      "master": "source/pic/atlas/star-journey-combat-r3-neon.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "8540476e2b2fd0583a833c10cb26b5aa376a3246b6f55409a62ef1beb059910e",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            240,
+            114,
+            636,
+            858
+          ],
+          "sourceGround": [
+            399,
+            858
+          ],
+          "runtimeBox": [
+            81,
+            20,
+            198,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            933,
+            98,
+            1701,
+            859
+          ],
+          "sourceGround": [
+            1290,
+            859
+          ],
+          "runtimeBox": [
+            278,
+            15,
+            505,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "yaocen": {
+      "file": "runtime/pic/combat-r3/yaocen.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "2e195cd17fc5ae55d4ef491af839dc2be80e993e4d57c805741826a8cc2fa6d3",
+      "master": "source/pic/atlas/star-journey-combat-r3-yaocen.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "ae639681e63dd8204b094c2aed5facba0b205c7abba734396e8b1502781a1f51",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            180,
+            96,
+            740,
+            872
+          ],
+          "sourceGround": [
+            415,
+            872
+          ],
+          "runtimeBox": [
+            70,
+            49,
+            208,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            994,
+            25,
+            1752,
+            872
+          ],
+          "sourceGround": [
+            1249,
+            872
+          ],
+          "runtimeBox": [
+            321,
+            31,
+            508,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    },
+    "kuroha": {
+      "file": "runtime/pic/combat-r3/kuroha.webp",
+      "nativeSize": [
+        512,
+        256
+      ],
+      "sha256": "43389b60a3fb807a673a280559b44f881ebeeb6ce3d9ea1b6fd12addfaabc172",
+      "master": "source/pic/atlas/star-journey-combat-r3-kuroha.png",
+      "masterSize": [
+        1774,
+        887
+      ],
+      "masterSha256": "4afd1546a2baf5ae3d96e0a3d5eabeb5a15877e60b7fa2539b815894a6cc7b74",
+      "frames": [
+        {
+          "pose": "march",
+          "sourceCrop": [
+            169,
+            101,
+            661,
+            848
+          ],
+          "sourceGround": [
+            408,
+            848
+          ],
+          "runtimeBox": [
+            56,
+            15,
+            204,
+            240
+          ],
+          "frame": [
+            0,
+            0,
+            256,
+            256
+          ]
+        },
+        {
+          "pose": "cast",
+          "sourceCrop": [
+            1023,
+            109,
+            1582,
+            852
+          ],
+          "sourceGround": [
+            1272,
+            852
+          ],
+          "runtimeBox": [
+            309,
+            16,
+            477,
+            240
+          ],
+          "frame": [
+            256,
+            0,
+            512,
+            256
+          ]
+        }
+      ]
+    }
+  }
+}

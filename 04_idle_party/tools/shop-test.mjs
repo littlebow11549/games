@@ -4,6 +4,10 @@ import {STONE_PACKS, STONES_PER_DRAW} from '../js/shop.js';
 import {renderShop, renderStoneDraw, renderDrawResults} from '../js/shop-ui.js';
 
 const state = createState();
+assert.deepEqual(STONE_PACKS.map(p => [p.id,p.stones,p.twd]), [
+  ['petal',80,15], ['pouch',160,30], ['vial',480,90], ['box',800,150],
+  ['chest',1600,300], ['bowl',3200,600], ['cart',8000,1500], ['vault',20000,3750]
+]);
 delete state.drawHistory;
 delete state.stones; // Existing saves do not have a star-stone wallet.
 const prior = structuredClone(state);
@@ -12,16 +16,25 @@ for (const count of [0, 1, 2, 10, -1, '1', 1.5, null]) {
 }
 assert.equal(act(state, 'topUp', {id:'bogus', stones:999}).ok, false);
 assert.deepEqual(state, prior);
-assert.match(renderShop(state), /實際扣款皆為 NT\$0/);
+const catalogue = renderShop(state);
+assert.match(catalogue, /實際扣款皆為 NT\$0/);
 for (const pack of STONE_PACKS) {
   const balance = state.stones ?? 0;
   const confirm = renderShop(state, pack.id);
+  assert.ok(catalogue.includes('stone-' + pack.id + '.webp'));
+  assert.ok(confirm.includes('stone-' + pack.id + '.webp'));
+  assert.ok(confirm.includes('確認購買</button>'));
+  assert.ok(confirm.includes('實際扣款</dt><dd>NT$0'));
+  assert.ok(confirm.includes('儲值後餘額</dt><dd>' + (balance + pack.stones).toLocaleString('zh-TW') + ' 星石'));
   assert.ok(confirm.includes('data-confirm-pack="' + pack.id + '"'));
   assert.ok(confirm.includes('data-cancel-pack'));
   assert.ok(act(state, 'topUp', {id:pack.id}).ok);
   assert.equal(state.stones, balance + pack.stones);
 }
-assert.match(renderShop({...state,readOnly:true}, STONE_PACKS[0].id), /data-confirm-pack="pouch" disabled/);
+assert.match(renderShop({...state,readOnly:true}, 'pouch'), /data-confirm-pack="pouch" disabled/);
+const full = {...state, stones:Number.MAX_SAFE_INTEGER - 100};
+assert.equal(act(full, 'topUp', {id:'vault'}).ok, false);
+assert.equal(full.stones, Number.MAX_SAFE_INTEGER - 100);
 
 const other = createState(true);
 assert.equal(other.stones, 0);
@@ -59,6 +72,7 @@ const historyTest = structuredClone(resumed);
 historyTest.tickets = 55;
 for (let i = 0; i < 55; i++) act(historyTest, 'draw', {}, draws);
 assert.equal(historyTest.drawHistory.length, 50);
+resumed.stones = 10 * STONES_PER_DRAW - 1;
 const old = structuredClone(resumed);
 assert.equal(act(resumed,'stoneDraw',{count:10}).ok, false);
 assert.deepEqual(resumed, old);

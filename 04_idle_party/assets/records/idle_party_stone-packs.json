@@ -1,0 +1,165 @@
+{
+  "creation": "五款新增 ImageGen 原創商品插圖取材自既有三款商品的紫金包裝、粉晶星形與櫻花紋章，每款各有獨立剪影。商城與確認畫面共用相同商品圖。",
+  "encoding": "各輸出均為原生尺寸、無損 WebP。裁切座標依序為左、上、右、下，右與下不含端點。",
+  "masters": {
+    "source/pic/atlas/stone-packs-small-r2.png": {
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "1919f96d20d659752fa14908b5c496d286c0a7ec51d33ceb6e47f701e7a81094"
+    },
+    "source/pic/atlas/stone-packs.png": {
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "0c9c7f235a8a6086afceabaf74fe93f31db351a532cf7ffe136f77dbb4d207f0"
+    },
+    "source/pic/atlas/stone-packs-large-r2.png": {
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "8451884e4c71f458ca287989a842a81d1aa44af03c2f1eebbfb20cdd986c55ab"
+    }
+  },
+  "packs": {
+    "petal": {
+      "name": "花箋星石",
+      "stones": 80,
+      "source": "source/pic/atlas/stone-packs-small-r2.png",
+      "crop": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "runtime": "runtime/pic/atlas/stone-petal.webp",
+      "size": [
+        887,
+        887
+      ],
+      "sha256": "ead19826300231cc5de0a73084caa66bb6627e7a04863d958c24c2d3be4a43fa"
+    },
+    "pouch": {
+      "name": "一袋星石",
+      "stones": 160,
+      "source": "source/pic/atlas/stone-packs.png",
+      "crop": [
+        0,
+        165,
+        512,
+        811
+      ],
+      "runtime": "runtime/pic/atlas/stone-pouch.webp",
+      "size": [
+        512,
+        646
+      ],
+      "sha256": "fd9944c4336585666cae0e313d5dbc024146b7421282f9bdb74bde66cff12714"
+    },
+    "vial": {
+      "name": "一瓶星石",
+      "stones": 480,
+      "source": "source/pic/atlas/stone-packs-small-r2.png",
+      "crop": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "runtime": "runtime/pic/atlas/stone-vial.webp",
+      "size": [
+        887,
+        887
+      ],
+      "sha256": "82d38ad4e3b71df008701ccfc894e472e032685ebb78043753ee560b8fd1047c"
+    },
+    "box": {
+      "name": "一匣星石",
+      "stones": 800,
+      "source": "source/pic/atlas/stone-packs.png",
+      "crop": [
+        512,
+        165,
+        1024,
+        811
+      ],
+      "runtime": "runtime/pic/atlas/stone-box.webp",
+      "size": [
+        512,
+        646
+      ],
+      "sha256": "76303ca5a50735f0e5dde889d42ef634a1455eeeb6731ad2cb63c78a4ee79bb9"
+    },
+    "chest": {
+      "name": "一箱星石",
+      "stones": 1600,
+      "source": "source/pic/atlas/stone-packs.png",
+      "crop": [
+        1024,
+        165,
+        1536,
+        811
+      ],
+      "runtime": "runtime/pic/atlas/stone-chest.webp",
+      "size": [
+        512,
+        646
+      ],
+      "sha256": "7ec7f01d0414782c9e489cd83e26491d580e17427430aa7d9c6dc43b846d9f89"
+    },
+    "bowl": {
+      "name": "星石獻禮",
+      "stones": 3200,
+      "source": "source/pic/atlas/stone-packs-large-r2.png",
+      "crop": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/stone-bowl.webp",
+      "size": [
+        724,
+        724
+      ],
+      "sha256": "5cd08cba08a849d080c4a754a778e91206c8e8f697cd2a19ce81ef08343781cf"
+    },
+    "cart": {
+      "name": "星石礦車",
+      "stones": 8000,
+      "source": "source/pic/atlas/stone-packs-large-r2.png",
+      "crop": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/stone-cart.webp",
+      "size": [
+        724,
+        724
+      ],
+      "sha256": "b7e37b9fb17cbed72dd78af7339d727afedd50df30204554bc42b317a43507db"
+    },
+    "vault": {
+      "name": "星軌寶庫",
+      "stones": 20000,
+      "source": "source/pic/atlas/stone-packs-large-r2.png",
+      "crop": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "runtime": "runtime/pic/atlas/stone-vault.webp",
+      "size": [
+        724,
+        724
+      ],
+      "sha256": "29673babf819daf53f2d66ca991548d944ca632f38dfd7b162e53aba21c629b8"
+    }
+  }
+}

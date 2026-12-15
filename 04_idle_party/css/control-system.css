@@ -12,7 +12,7 @@
     .formation-preview button,.drawer-controls button,.ars-actions button,.ars-equip button,
     .ticket-draw,.gold.wide,.atlas-tabs button,.story-volumes button,.story-pagination button,
     .archive-pager button,.archive-details button,button.quiet,button[data-visit]),
-#station-menu button,.wish-reveal button,main :is(#start,#pause,.trail-header button) {
+#station-menu button,main :is(#start,#pause,.trail-header button) {
   position:relative; isolation:isolate;
   min-height:44px; min-width:44px; padding-inline:12px;
   border:0; border-radius:0; background:transparent; box-shadow:none;
@@ -22,7 +22,7 @@
     .formation-preview button,.drawer-controls button,.ars-actions button,.ars-equip button,
     .ticket-draw,.gold.wide,.atlas-tabs button,.story-volumes button,.story-pagination button,
     .archive-pager button,.archive-details button,button.quiet,button[data-visit])::before,
-#station-menu button::before,.wish-reveal button::before,main :is(#start,#pause,.trail-header button)::before {
+#station-menu button::before,main :is(#start,#pause,.trail-header button)::before {
   content:""; position:absolute; z-index:-1; inset:1px 0 2px; pointer-events:none;
   clip-path:var(--control-cut);
   border-block:1px solid var(--rim,#ac9bbb); border-bottom-width:2px;
@@ -32,7 +32,7 @@
 #panel-body .drawer-controls button:not(:disabled):first-child {background:transparent;color:var(--label,#452c54)}
 #panel-body :is([data-confirm-pack],[data-train-approve],.train-buy,[data-auto-apply],
     [data-auto-preview],.ars-equip button,.gold.wide,[data-stone-draw="10"],[data-banner-count="10"]),
-.wish-reveal .wish-next,main #start,.pack-pick {
+main #start,.pack-pick {
   --label:var(--control-pink);
   --rim:#b6588f;
   --plate:linear-gradient(115deg,#7e406e 0 5px,var(--control-ink) 5.5px 84%,#41223f 84.3%);
@@ -103,7 +103,7 @@
   #enemy {top:87px}
   #level-up {top:clamp(118px,30%,180px)}
 }
-main :is(.trail-header button,#pause),.wish-reveal .wish-skip {
+main :is(.trail-header button,#pause) {
   --label:#ffe9f6; --rim:#a47c9d;
   --plate:linear-gradient(115deg,#92578d 0 4px,#2a1e38ef 4.5px);
 }
@@ -146,6 +146,27 @@ main :is(.trail-header button,#pause),.wish-reveal .wish-skip {
 #panel .stone-wallet {background-position:center 32%}
 .wish-reveal {border-color:#c18aa9;background:radial-gradient(ellipse at 50% 40%,#5b365e,#2d1d3c 62%,#21152c)}
 .wish-reveal :is(.wish-foot,.wish-top) {background:#2a1a31}
+/* Draw the label and its opaque surface on the same button, including the older reveal dialog. */
+dialog:is(.summon-journal,.wish-reveal) :is(.journal-action,.journal-next,.journal-skip,.wish-next,.wish-skip) {
+  --journal-surface:#3c294b; --journal-ink:#fff5de; --journal-hover:#56385f;
+  min-width:44px;min-height:44px;padding:6px 10px;
+  border:1px solid #c0a0bb;border-radius:7px 3px;
+  background:var(--journal-surface);color:var(--journal-ink);
+  font:800 .875rem/1.25 system-ui,sans-serif;opacity:1;
+}
+dialog:is(.summon-journal,.wish-reveal) :is(.journal-action,.wish-next) {
+  --journal-surface:#ffe1a6; --journal-ink:#2c1937; --journal-hover:#fff1cf;
+  border-color:#efc885;
+}
+dialog:is(.summon-journal,.wish-reveal) :is(.journal-action,.journal-next,.journal-skip,.wish-next,.wish-skip):enabled:hover {
+  background:var(--journal-hover);
+}
+dialog:is(.summon-journal,.wish-reveal) :is(.journal-action,.journal-next,.journal-skip,.wish-next,.wish-skip):focus-visible {
+  outline:2px solid #8bf3ff;outline-offset:2px;
+}
+dialog:is(.summon-journal,.wish-reveal) :is(.journal-action,.journal-next,.journal-skip,.wish-next,.wish-skip):disabled {
+  background:#494150;color:#eee8ef;border:1px dashed #b8acbd;opacity:1;cursor:default;
+}
 :where(#panel,#station-menu,.wish-reveal,main,.top) :is(button,select,summary,a,input):focus-visible {
   outline:3px solid #d43082;outline-offset:-3px;
 }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211b2c">
+  <title>星石出納 · 星之旅途</title>
+  <link rel="icon" href="../assets/runtime/pic/branding/star-journey-crest-icon-48.png">
+  <link rel="stylesheet" href="admin.css?v=20261215-R3">
+  <script type="module" src="admin.js?v=20261215-R3"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><img src="../assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="" width="38" height="38"><span>星之旅途</span><i></i><small>驛站管理</small></div>
+    <div class="env-tools"><span class="preview-tag" id="mode-tag">設計預覽</span><button type="button" id="service-switch">營運登入</button></div>
+  </div></header>
+  <main class="shell">
+    <header class="banner"><div><h1>星石出納</h1><p>建立派送批次，核對每一筆星石入帳。</p></div></header>
+    <nav class="views" aria-label="出納功能">
+      <button type="button" data-view="compose" aria-current="page"><span aria-hidden="true">＋</span>建立派送</button>
+      <button type="button" data-view="history"><span aria-hidden="true">▤</span>派送紀錄</button>
+      <a class="github-link" href="github.html">GitHub 正式派發 <span aria-hidden="true">↗</span></a>
+    </nav>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="compose" aria-label="建立派送">
+      <form id="dispatch-form" class="compose-grid" novalidate>
+        <div class="panel form-panel">
+          <h2>派送內容</h2>
+          <fieldset class="mode"><legend>派送方式</legend><div class="segmented">
+            <label><input type="radio" name="mode" value="single" checked><span>單一玩家</span></label>
+            <label><input type="radio" name="mode" value="multiple"><span>多位玩家</span></label>
+          </div></fieldset>
+          <div id="live-picker" hidden><label for="public-uids">收件玩家代碼</label><textarea id="public-uids" rows="2" placeholder="輸入玩家的公開代碼 SJ-…" aria-describedby="live-id-hint recipient-error"></textarea><small id="live-id-hint" class="hint">核對時會向營運服務查詢玩家。</small></div>
+          <div id="single-picker"><label for="single-player">收件玩家</label><select id="single-player" aria-describedby="recipient-error"><option value="">選擇虛構玩家</option></select></div>
+          <div id="multi-picker" hidden>
+            <label for="player-query">收件玩家</label><input id="player-query" type="search" placeholder="輸入名稱或玩家編號" autocomplete="off" aria-describedby="recipient-error">
+            <div class="picker"><div class="pick-all"><label><input type="checkbox" id="select-all">全選搜尋結果</label><small id="picked-count"></small></div><div id="player-list"></div></div>
+          </div>
+          <p class="error" id="recipient-error" hidden></p>
+          <div><label for="amount">每人星石</label><div class="unit-input"><input id="amount" type="text" inputmode="numeric" maxlength="10" placeholder="輸入數量" aria-describedby="amount-hint amount-error"><span>星石</span></div><small id="amount-hint" class="hint">每人可派送 1 至 10,000 星石；每批最多 200 人，合計最多 100,000 星石。</small><p class="error" id="amount-error" hidden></p></div>
+          <div class="message-fields"><label>營運原因<select id="reason-code"><option value="activity">活動獎勵</option><option value="maintenance">維護補給</option><option value="compensation">服務補償</option><option value="other">其他</option></select></label><div><label for="reason">信件標題</label><input id="reason" type="text" maxlength="80" placeholder="例如：冬季驛站活動獎勵" aria-describedby="reason-error"><p class="error" id="reason-error" hidden></p></div></div><div><label for="message">信件內容 <small>選填</small></label><textarea id="message" rows="2" maxlength="240" placeholder="玩家在收件匣開信時會看到這段內容。"></textarea></div>
+        </div>
+        <aside class="panel summary" aria-labelledby="summary-title">
+          <div class="summary-top"><span class="gem" aria-hidden="true">✦</span><h2 id="summary-title">本批摘要</h2></div>
+          <div class="total"><small>派送總額</small><div><strong id="summary-total">0</strong><span>星石</span></div></div>
+          <dl class="stats"><div><dt>收件人數</dt><dd id="summary-players">0 人</dd></div><div><dt>每人星石</dt><dd id="summary-amount">—</dd></div></dl>
+          <div class="submit-tray"><div class="mobile-total"><small>本批合計</small><strong id="mobile-total">0 星石</strong></div><button type="submit" class="primary">核對派送<span aria-hidden="true"> →</span></button></div>
+          <p class="demo-note" id="scope-note">此為設計預覽。派送僅寫入這個瀏覽器的虛構帳戶。</p>
+        </aside>
+      </form>
+    </section>
+    <section id="history" class="panel history" aria-labelledby="history-title" hidden>
+      <div class="section-head"><h2 id="history-title">派送紀錄</h2><div class="history-tools"><span id="history-count" class="hint"></span><button id="refresh-history" class="tiny" type="button">更新</button></div></div>
+      <div class="history-filters"><label>搜尋批次<input id="history-query" type="search" placeholder="事由、批號、玩家名稱或編號"></label>
+        <label>入帳進度<select id="history-status"><option value="all">全部進度</option><option value="pending">待入帳</option><option value="complete">全數入帳</option></select></label>
+      </div>
+      <div id="history-list" class="records"></div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><div><small class="modal-context">星之旅途 · 星石出納</small><h2 id="modal-title"></h2></div><button id="dismiss" type="button" class="close" aria-label="關閉視窗">×</button></div><div id="modal-content" class="modal-content"></div></dialog>
+  <noscript><p>開啟 JavaScript 即可操作星石出納設計預覽。</p></noscript>
+</body></html>

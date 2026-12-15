@@ -9,7 +9,7 @@ const mockRecruit = (_state, hero) => ({hero, duplicate:false});
 function scheduled(state, kind, count, random, now=first, bannerId=getBannerInfo(kind, now).id) {
   return drawBanner(state, {kind,count,bannerId}, random, ROSTER, mockRecruit, now);
 }
-const expected = {weapon:['astral-bow','astral-bow'],limited:['tide-glaive','well-scepter'],featured:['yaocen','kuroha']};
+const expected = {weapon:['astral-bow','astral-bow'],limited:['tide-glaive','well-scepter'],featured:['queen','queen']};
 for (const [kind,ids] of Object.entries(expected)) {
   const current = getBannerInfo(kind, first);
   assert.equal(current.featured.id, ids[0]);
@@ -48,15 +48,25 @@ funded.bannerPity.limited=9;
 assert.equal(scheduled(funded,'limited',1,()=>0,next).results[0].weapon.id,'well-scepter');
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
 const featuredLow = scheduled(funded,'featured',10,()=>0.7);
-assert.equal(featuredLow.results[9].hero.id,'bear');
+assert.equal(featuredLow.results[9].hero.id,'selevna');
 assert.equal(funded.featuredGuaranteed,true);
 assert.equal(funded.bannerPity.featured,0);
 const carried = JSON.parse(JSON.stringify(funded));
 const guaranteed = scheduled(carried,'featured',10,()=>0.7,next);
-assert.equal(guaranteed.results[9].hero.id,'kuroha');
+assert.equal(guaranteed.results[9].hero.id,'queen');
 assert.equal(carried.featuredGuaranteed,false);
 assert.ok(guaranteed.results.every(item=>item.rewardType==='hero' && !item.weapon));
 assert.equal(carried.bannerHistory.featured.names.length,10);
+assert.deepEqual(carried.bannerHistory.featured.ids,guaranteed.results.map(item => item.hero.id));
+const twins=['runner','runner-sr'];
+for(const id of twins) {
+  const snippet=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）'],ids:[id]}}},'featured',first);
+  assert.ok(snippet.includes('data-view-art="'+id+'"'));
+  assert.ok(!snippet.includes('data-view-art="'+twins.find(other => other !== id)+'"'));
+}
+const legacy=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）','梨栖・玄羽']}}},'featured',first);
+assert.ok(legacy.includes('<li>林澈（重複 +20 金幣）</li>'));
+assert.ok(legacy.includes('data-view-art="kuroha"'));
 assert.equal(carried.bannerPity.weapon,1);
 assert.equal(carried.stones,20000 - 34*160);
 assert.equal(carried.pity,originalPity);
@@ -139,4 +149,4 @@ assert.ok(act(elite,'cast',{slot:1}).ok);
 assert.equal(elite.phase,'march');
 assert.ok(elite.lastEvent.weaponDrop);
 assert.equal(getArmory(elite)[0].count,1);
-console.log('PASS: Taipei rotation, separate hard guarantees and cross-period featured guarantee, rate disclosures, duplicate heroes, eligible drops, stack ownership, equip/transfer/reload, displayed and simulated attack, unchanged skill damage.');
+console.log('PASS: Taipei weapon rotation, manually scheduled dual featured heroes, separate hard guarantees and cross-period featured guarantee, rate disclosures, duplicate heroes, eligible drops, stack ownership, equip/transfer/reload, displayed and simulated attack, unchanged skill damage.');

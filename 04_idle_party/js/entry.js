@@ -1,8 +1,9 @@
-import {getDungeon} from './dungeons.js?v=20261215-r2';
+import {seasonKeys} from './season.js?v=20261215-R3';
+import {getDungeon} from './dungeons.js?v=20261215-R3';
 
 const byId = id => document.getElementById(id);
 const number = value => Math.floor(value).toLocaleString('zh-TW');
-import {cardPortrait} from './card-art.js?v=20261215-r2';
+import {cardPortrait} from './card-art.js?v=20261215-R3';
 const portrait = hero => cardPortrait(hero.id);
 
 function element(tag, text, className) {
@@ -30,11 +31,11 @@ function setExpeditionLabel(button, label) {
   button.prepend(sticker);
 }
 
-export function createEntry({dev, music, start}) {
+export function createEntry({dev, preview, music, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
   const proceed = byId('entry-go');
-  const guideKey = dev ? 'idle_party.guide.dev.v1' : 'idle_party.guide.v1';
+  const guideKey = seasonKeys({dev,preview}).guide;
   let view, receipt, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;

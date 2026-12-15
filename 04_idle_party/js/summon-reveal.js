@@ -1,4 +1,4 @@
-import {showSummonJournal} from './summon-journal.js?v=20261215-r2';
+import {showSummonJournal} from './summon-journal.js?v=20261215-R3';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 

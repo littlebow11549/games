@@ -13,7 +13,8 @@
       412
     ],
     "path": "runtime/pic/bear.webp",
-    "sha256": "c4f3edb8d426e9009040bc80ae5386b9c400d817c73b0a3155a18a476cd651cb"
+    "sha256": "c4f3edb8d426e9009040bc80ae5386b9c400d817c73b0a3155a18a476cd651cb",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "runner",
@@ -29,7 +30,8 @@
       308
     ],
     "path": "runtime/pic/runner.webp",
-    "sha256": "14a08fa11de9be1adf0f98017675a7bc937165fe7fc3a5cc4af41a3bb29305f2"
+    "sha256": "14a08fa11de9be1adf0f98017675a7bc937165fe7fc3a5cc4af41a3bb29305f2",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "nilo",
@@ -45,7 +47,8 @@
       267
     ],
     "path": "runtime/pic/nilo.webp",
-    "sha256": "d23f70d8b4f7611c1a45fdeb4662fa58ebcd5d1c57d6ba48acc2a5f0b3378bdb"
+    "sha256": "d23f70d8b4f7611c1a45fdeb4662fa58ebcd5d1c57d6ba48acc2a5f0b3378bdb",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "runner-sr",
@@ -61,7 +64,8 @@
       298
     ],
     "path": "runtime/pic/runner-sr.webp",
-    "sha256": "45ba5c2c92cf1fc2ed755f3eb562edbf29dd1f028f5ae8be69af1de41e92a377"
+    "sha256": "45ba5c2c92cf1fc2ed755f3eb562edbf29dd1f028f5ae8be69af1de41e92a377",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "neon",
@@ -77,7 +81,8 @@
       284
     ],
     "path": "runtime/pic/neon.webp",
-    "sha256": "d8462c3f48a1b9cf884c109b7a4b5e5051d326928f8f558b249570083fc11ceb"
+    "sha256": "d8462c3f48a1b9cf884c109b7a4b5e5051d326928f8f558b249570083fc11ceb",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "queen",
@@ -93,7 +98,8 @@
       303
     ],
     "path": "runtime/pic/queen.webp",
-    "sha256": "def9e134a02e064311eb560d62ff2591ee8cd92c90d25736b3a85a152329a727"
+    "sha256": "def9e134a02e064311eb560d62ff2591ee8cd92c90d25736b3a85a152329a727",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "pot",
@@ -109,7 +115,8 @@
       768
     ],
     "path": "runtime/pic/pot.webp",
-    "sha256": "b46a96f391e59ad96ddc9b4c9691e2e15d1868fc8e27621a0e1ee3b95dade443"
+    "sha256": "b46a96f391e59ad96ddc9b4c9691e2e15d1868fc8e27621a0e1ee3b95dade443",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "flag",
@@ -125,7 +132,8 @@
       768
     ],
     "path": "runtime/pic/flag.webp",
-    "sha256": "25f38fa78fd084a6bcaf66d2ab3facdd631e3a88c93914df695a004a5cfa89ed"
+    "sha256": "25f38fa78fd084a6bcaf66d2ab3facdd631e3a88c93914df695a004a5cfa89ed",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "medic",
@@ -141,7 +149,8 @@
       768
     ],
     "path": "runtime/pic/medic.webp",
-    "sha256": "51a975cbd6c55952ee0f3720963a3be6271f582a8af8d58f714334a092f77615"
+    "sha256": "51a975cbd6c55952ee0f3720963a3be6271f582a8af8d58f714334a092f77615",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "waystation",
@@ -157,7 +166,8 @@
       1024
     ],
     "path": "runtime/pic/waystation.webp",
-    "sha256": "de81d0d3ea865f756044e33ee5754adff8273ed57e9f0c4816d4c654e9466c27"
+    "sha256": "de81d0d3ea865f756044e33ee5754adff8273ed57e9f0c4816d4c654e9466c27",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "yaocen",
@@ -173,7 +183,8 @@
       399
     ],
     "path": "runtime/pic/yaocen.webp",
-    "sha256": "a0612de080863454ec0eacec0fc5529b43082b3fb802f0810a24458c8c535db9"
+    "sha256": "a0612de080863454ec0eacec0fc5529b43082b3fb802f0810a24458c8c535db9",
+    "retiredIn": "20261215-R2.1"
   },
   {
     "id": "kuroha",
@@ -189,6 +200,7 @@
       500
     ],
     "path": "runtime/pic/kuroha.webp",
-    "sha256": "75e2e372481934f93cc9e200e81fa48040e42780828ee0c50eb8d8bef7e8dc70"
+    "sha256": "75e2e372481934f93cc9e200e81fa48040e42780828ee0c50eb8d8bef7e8dc70",
+    "retiredIn": "20261215-R2.1"
   }
 ]

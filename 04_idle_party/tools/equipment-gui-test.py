@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
+from registration_fixture import register_for_test
 from playwright.sync_api import sync_playwright, expect
 
 
@@ -19,15 +20,16 @@ def verify(browser, base, width):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
-    page.wait_for_function("localStorage.getItem('idle_party.save.v1')")
+    register_for_test(page)
+    page.wait_for_function("localStorage.getItem('idle_party.save.season-r3.v1')")
     # Edit the legacy save between sessions so the outgoing writer cannot overwrite the fixture.
     page.goto(base + "js/card-art.js")
     page.evaluate("""() => {
-        const saved = JSON.parse(localStorage.getItem('idle_party.save.v1'));
+        const saved = JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1'));
         saved.weaponCounts={'copper-lance':1};
         saved.equippedWeapons={pot:'copper-lance:1'};
         delete saved.recruitCopies;
-        localStorage.setItem('idle_party.save.v1',JSON.stringify(saved));
+        localStorage.setItem('idle_party.save.season-r3.v1',JSON.stringify(saved));
     }""")
     page.goto(base)
     page.locator("#entry-go").click()
@@ -55,7 +57,7 @@ def verify(browser, base, width):
     expect(page.locator('[data-gear-kit]')).to_have_count(0)
     expect(page.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
     assert page.locator("#panel-body").evaluate("(p)=>p.scrollWidth<=p.clientWidth+1")
-    assert page.evaluate("localStorage.getItem('idle_party.save.preview.v1')") is None
+    assert page.evaluate("localStorage.getItem('idle_party.save.preview.season-r3.v1')") is None
     assert page.evaluate("typeof window.__dev") == "undefined"
     page.locator('[data-kit-slot="head"] button').click()
     expect(page.locator(".kit-header p")).to_have_text("裝備 5 / 6 件")

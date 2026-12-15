@@ -10,6 +10,30 @@ assert.deepEqual(state.party.map(h => h.row), ['front','front','back','back']);
 assert.equal(act(state,'swap',{slot:2,id:'runner'}).ok, false);
 assert.ok(act(state,'swap',{slot:1,id:'runner'}).ok);
 assert.ok(act(state,'swap',{slot:1,id:'bear'}).ok);
+const formation = createState();
+formation.party[0].hp = 37;
+formation.party[0].cd = 7;
+formation.party[0].hold = true;
+const originalParty = structuredClone(formation.party);
+const firstIds = originalParty.map(member => member.id);
+assert.ok(act(formation, 'swap', {slot:1, id:'pot', partyIds:firstIds}).ok);
+assert.deepEqual(formation.party, [
+  {...originalParty[1], slot:0}, {...originalParty[0], slot:1},
+  originalParty[2], originalParty[3]
+]);
+for (const [changes, payload] of [
+  [{}, {slot:1, id:'runner', partyIds:firstIds}],
+  [{}, {slot:2, id:'runner'}], [{}, {slot:2, id:'nilo'}],
+  [{}, {slot:2, id:'queen'}], [{}, {slot:2, id:'selevna'}],
+  [{readOnly:true}, {slot:0, id:'runner'}],
+  [{phase:'battle'}, {slot:0, id:'runner'}],
+  [{sideRun:{status:'battle'}}, {slot:0, id:'runner'}]
+]) {
+  const lockedFormation = {...structuredClone(formation), ...changes};
+  const before = structuredClone(lockedFormation);
+  assert.equal(act(lockedFormation, 'swap', payload).ok, false);
+  assert.deepEqual(lockedFormation, before);
+}
 assert.equal(act(state,'hold',{slot:0}).ok, false);
 until(state, () => state.phase === 'battle');
 assert.equal(state.party[0].cd, 0);

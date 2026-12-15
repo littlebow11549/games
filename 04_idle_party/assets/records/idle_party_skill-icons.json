@@ -1,0 +1,778 @@
+{
+  "artist": "ImageGen",
+  "slots": [
+    "primary",
+    "secondary",
+    "ultimate",
+    "passive"
+  ],
+  "processing": "依格位裁切、Lanczos 縮至 128×128 後無損 WebP；原稿四欄三列。",
+  "masters": [
+    {
+      "file": "source/pic/atlas/star-journey-skill-icons-wayfarers.png",
+      "nativeSize": [
+        1448,
+        1086
+      ],
+      "sha256": "0dcc0da52cadee35e88357af58371257ab853dcb145e451bad74551ba8212ab1"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-skill-icons-celestial.png",
+      "nativeSize": [
+        1448,
+        1086
+      ],
+      "sha256": "4f047ebbd7710eeec6e358d5e693ffe8c52fa5e7dabf76bf3b1bb45593fb9959"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-skill-icons-runners.png",
+      "nativeSize": [
+        1448,
+        1086
+      ],
+      "sha256": "d7ad18ca3dd99be51fffa172ed24a1e066404cd92ae0299196119db008fd7920"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-skill-icons-specialists.png",
+      "nativeSize": [
+        1448,
+        1086
+      ],
+      "sha256": "0acf1a740763c5366ff41e4d525ff173202e447dc7f57238ebd510fa3715f7a4"
+    }
+  ],
+  "heroes": {
+    "pot": {
+      "master": "source/pic/atlas/star-journey-skill-icons-wayfarers.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/pot-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "b26886b2713431d15f2d2c3beba602e6d3d679ff93a11f0a304e8f7688d5ba97",
+          "crop": [
+            2,
+            2,
+            360,
+            360
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/pot-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "c5cbd69bc2326fcb6119cd13cee8f477d3b0ad5374dfbec456192034df4a441c",
+          "crop": [
+            364,
+            2,
+            722,
+            360
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/pot-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "6f801a8f40f63357c8006bd8e0fb44443277f05d3a38396585764812e757382f",
+          "crop": [
+            726,
+            2,
+            1084,
+            360
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/pot-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "97151c5ff92cc476d4801c915b80be66ef1d37f55cb2b63c3faf7cf70f45bc5d",
+          "crop": [
+            1088,
+            2,
+            1446,
+            360
+          ]
+        }
+      }
+    },
+    "bear": {
+      "master": "source/pic/atlas/star-journey-skill-icons-wayfarers.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/bear-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "6bb812df84d628080f76128df5e5c210872f7b6ac5e18319311a69fb9f78e624",
+          "crop": [
+            2,
+            364,
+            360,
+            722
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/bear-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "18a678bdcaa94616a419a231058b35f12a9b97458b7511a23a68702e3ed865fc",
+          "crop": [
+            364,
+            364,
+            722,
+            722
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/bear-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "4427513d80f666b708740cb8c1b70f577dffb10368825632557046e5c276461a",
+          "crop": [
+            726,
+            364,
+            1084,
+            722
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/bear-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "a86f4fe91a765a17edf0abd86f4d455a5d542996463f7561ab24cdcf3db5101f",
+          "crop": [
+            1088,
+            364,
+            1446,
+            722
+          ]
+        }
+      }
+    },
+    "flag": {
+      "master": "source/pic/atlas/star-journey-skill-icons-wayfarers.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/flag-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "5d71038bc54d065c8b49a8d4f60bacdb0e4b78e22e3f6ae41bfb57b50c6b1750",
+          "crop": [
+            2,
+            726,
+            360,
+            1084
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/flag-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "cc9118cb03395b4b0b0bbe8d9e61c83c7d3f525c5a6b7554504b29f6d819f7d3",
+          "crop": [
+            364,
+            726,
+            722,
+            1084
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/flag-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "02098fb7bf2fe56ffbf7dbaf59ebbcedae09b6f5c520d95a45547ba5b09878f9",
+          "crop": [
+            726,
+            726,
+            1084,
+            1084
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/flag-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "08915a8efabcda1d6a6828434f32c8ac67f32bb8d80c053a6224e69cbfbcaf5a",
+          "crop": [
+            1088,
+            726,
+            1446,
+            1084
+          ]
+        }
+      }
+    },
+    "medic": {
+      "master": "source/pic/atlas/star-journey-skill-icons-celestial.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/medic-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "2acab5d82e5d86e96c72af66cb55e397f284892c7d9587fa09a94074d0c9ddf5",
+          "crop": [
+            2,
+            2,
+            360,
+            360
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/medic-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "f2bcd90f15ecbb452490dea042a183103251441966b6fd14e553fb6478414600",
+          "crop": [
+            364,
+            2,
+            722,
+            360
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/medic-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "acac0a3a3eb780d7830a5adacafb2eb364a63f13cf6cb1913fed8b567a1b6999",
+          "crop": [
+            726,
+            2,
+            1084,
+            360
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/medic-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "c9a9a66972c15b060acb3fea066e1561503e090a8c9fe64b80eabd238fb9e43e",
+          "crop": [
+            1088,
+            2,
+            1446,
+            360
+          ]
+        }
+      }
+    },
+    "queen": {
+      "master": "source/pic/atlas/star-journey-skill-icons-celestial.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/queen-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "343412f60d27e356f33da8abfbdb48f5e5a612b37c5028908aa457a0c80c1927",
+          "crop": [
+            2,
+            364,
+            360,
+            722
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/queen-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "df1098ba010fa1a1600faa39edc46bfbfe4815acc729a8bfef660114726be431",
+          "crop": [
+            364,
+            364,
+            722,
+            722
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/queen-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "5696620deb9dc48d1448edd7dde71270a23dfab28c7b0f917c7d11df4bf31314",
+          "crop": [
+            726,
+            364,
+            1084,
+            722
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/queen-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "e5ce2e619536db03e385cd9e9754c237a34fa7d4f2d174ab5c0add8a832d2b07",
+          "crop": [
+            1088,
+            364,
+            1446,
+            722
+          ]
+        }
+      }
+    },
+    "selevna": {
+      "master": "source/pic/atlas/star-journey-skill-icons-celestial.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/selevna-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "5e3aec6217f7af50039e8ea5cfb428ad578ed00d869c5ac3858f6d74f7f68527",
+          "crop": [
+            2,
+            726,
+            360,
+            1084
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/selevna-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "8fbefe3927e628a3ce2511b9481a5ab6e3c79b4c606db5b8ad0beb3aa33064fb",
+          "crop": [
+            364,
+            726,
+            722,
+            1084
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/selevna-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "74ebfc3f5092206756e0be4f6aae0fa5fa56cf24f92af77f40c5a2dc60b5bd9b",
+          "crop": [
+            726,
+            726,
+            1084,
+            1084
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/selevna-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "5f61b98e1ad8919a9d5ef44baec62475a91e44fbba002106b8801593d3e87859",
+          "crop": [
+            1088,
+            726,
+            1446,
+            1084
+          ]
+        }
+      }
+    },
+    "runner": {
+      "master": "source/pic/atlas/star-journey-skill-icons-runners.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/runner-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "1e2c35fdf5562b78ffb0898449f5a787708fb7610ac29abccb6337be5cad07d5",
+          "crop": [
+            2,
+            2,
+            360,
+            360
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/runner-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "a9bee9c37d94a3f37242fc3e146e67fadac8576db6a06280c7a2fb89df488cd4",
+          "crop": [
+            364,
+            2,
+            722,
+            360
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/runner-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "1a8a69ae114cde562aafa4b4db6d148348606472c07446b082c175f3cb229b85",
+          "crop": [
+            726,
+            2,
+            1084,
+            360
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/runner-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "c2fbdab593bf8f543d24badee769d2c9b64e51f79770c2a7d5eba25978540b98",
+          "crop": [
+            1088,
+            2,
+            1446,
+            360
+          ]
+        }
+      }
+    },
+    "nilo": {
+      "master": "source/pic/atlas/star-journey-skill-icons-runners.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/nilo-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "5476fe7af4fcc1e1d537e06cdf362a5483782c65e88441a9a9b418893893f642",
+          "crop": [
+            2,
+            364,
+            360,
+            722
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/nilo-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "1831eb1df48eeb029db79302ce6f396cb8ce61c4880b4d673a9845977dc8f708",
+          "crop": [
+            364,
+            364,
+            722,
+            722
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/nilo-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "43fbca4506d8fa42cb104d6019e7946acfe15699bd6454038aad945a9e5b04ca",
+          "crop": [
+            726,
+            364,
+            1084,
+            722
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/nilo-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "ae6fee9651bf4d9b4b4481ff0058dcea2418c10f81a0bd84df813211a5d2243a",
+          "crop": [
+            1088,
+            364,
+            1446,
+            722
+          ]
+        }
+      }
+    },
+    "runner-sr": {
+      "master": "source/pic/atlas/star-journey-skill-icons-runners.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/runner-sr-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "938198bb2013528aec817975448c70efc54e1c8932093c57923c07a509c503f2",
+          "crop": [
+            2,
+            726,
+            360,
+            1084
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/runner-sr-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "68ddc2687a25ccbaa0905f18853a63d27d0adc67eeb9b39b34e8bc424687a8b7",
+          "crop": [
+            364,
+            726,
+            722,
+            1084
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/runner-sr-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "8c1d3ebab8d7fa52dab5ea8b12c9b75ac45b2f030e5a1eb745f41bf1f3295531",
+          "crop": [
+            726,
+            726,
+            1084,
+            1084
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/runner-sr-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "1fdcab6467e2dea780544da2e32c3ea1e69269dc5b3e688331eb81645f82f4c4",
+          "crop": [
+            1088,
+            726,
+            1446,
+            1084
+          ]
+        }
+      }
+    },
+    "neon": {
+      "master": "source/pic/atlas/star-journey-skill-icons-specialists.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/neon-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "7ab4e16af0a88a70f7e4a19bd557c7c62dc95a4cd471815f3596fece96c0ad79",
+          "crop": [
+            2,
+            2,
+            360,
+            360
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/neon-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "8dc9c41cae729812b235aece34758b4473d9bff14bdcc9910cff2861ffedbe63",
+          "crop": [
+            364,
+            2,
+            722,
+            360
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/neon-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "6236e70b3443867d45f9d31e14d8e471a8520d00be6e597c14aff3b54f6c405b",
+          "crop": [
+            726,
+            2,
+            1084,
+            360
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/neon-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "ac50a26f18b5686203fa325aecb8fda15654c3ebee0ab6f83139babd516e7a83",
+          "crop": [
+            1088,
+            2,
+            1446,
+            360
+          ]
+        }
+      }
+    },
+    "yaocen": {
+      "master": "source/pic/atlas/star-journey-skill-icons-specialists.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/yaocen-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "231391e469a39e54ad8ffdc2924dbd8004adaeb40a8bc609841a36a345055e6f",
+          "crop": [
+            2,
+            364,
+            360,
+            722
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/yaocen-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "4ea7d7c5eec641e931d4e997f6b6c1bead95f1ebe2ac4cb5dc44f40dd3f8a708",
+          "crop": [
+            364,
+            364,
+            722,
+            722
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/yaocen-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "e970f209329aaceddcd598723b93813ebd2d8e556fec49f3dee11807bcb45b72",
+          "crop": [
+            726,
+            364,
+            1084,
+            722
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/yaocen-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "b6febb6a7b262f8fdf22ef7c5bb5811e841c5bcc93f1030daf6a01a30195203f",
+          "crop": [
+            1088,
+            364,
+            1446,
+            722
+          ]
+        }
+      }
+    },
+    "kuroha": {
+      "master": "source/pic/atlas/star-journey-skill-icons-specialists.png",
+      "skills": {
+        "primary": {
+          "file": "runtime/pic/skill-icons/kuroha-primary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "cf57081fcb25b36988a5f3a140695bfcabba766e4bfd01baf26d7d285f931829",
+          "crop": [
+            2,
+            726,
+            360,
+            1084
+          ]
+        },
+        "secondary": {
+          "file": "runtime/pic/skill-icons/kuroha-secondary.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "bbcb0edd84c468e489da5846ce4ae15d4a62b0a305a553017f1b25301b50165d",
+          "crop": [
+            364,
+            726,
+            722,
+            1084
+          ]
+        },
+        "ultimate": {
+          "file": "runtime/pic/skill-icons/kuroha-ultimate.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "187d4dcbc22b95936993804dd4401f610658ba373eb371920127cdccd579897e",
+          "crop": [
+            726,
+            726,
+            1084,
+            1084
+          ]
+        },
+        "passive": {
+          "file": "runtime/pic/skill-icons/kuroha-passive.webp",
+          "nativeSize": [
+            128,
+            128
+          ],
+          "sha256": "a458794130e6a4c29d195b786887b8b1310fd7532a8ee62d59149025dc888c06",
+          "crop": [
+            1088,
+            726,
+            1446,
+            1084
+          ]
+        }
+      }
+    }
+  }
+}

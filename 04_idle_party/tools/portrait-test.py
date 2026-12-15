@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import which
 from threading import Thread
 
+from registration_fixture import register_for_test
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -26,6 +27,7 @@ def check(browser, base, width, height):
         with page.expect_popup() as popup:
             card.click()
         game = popup.value
+        register_for_test(game)
         start = game.locator("#entry-go")
         expect(start).to_be_enabled()
         title = game.locator("#entry-screen").bounding_box()

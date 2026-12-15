@@ -31,6 +31,14 @@
         {
           "id": "daily-rewards-test",
           "cmd": "node 04_idle_party/tools/daily-rewards-test.mjs"
+        },
+        {
+          "id": "grants-service-test",
+          "cmd": "python3 04_idle_party/server/test_grant_service.py"
+        },
+        {
+          "id": "device-registration-test",
+          "cmd": "python3 04_idle_party/tools/device-registration-test.py"
         }
       ]
     },
@@ -73,6 +81,10 @@
         {
           "id": "breakthrough-test",
           "cmd": "node 04_idle_party/tools/breakthrough-test.mjs"
+        },
+        {
+          "id": "recruit-mileage-test",
+          "cmd": "node 04_idle_party/tools/recruit-mileage-test.mjs"
         }
       ]
     },
@@ -125,6 +137,10 @@
         {
           "id": "squad-gui-test",
           "cmd": "python3 04_idle_party/tools/squad-gui-test.py"
+        },
+        {
+          "id": "party-drag-test",
+          "cmd": "python3 04_idle_party/tools/party-drag-test.py"
         }
       ]
     },

@@ -1,10 +1,6 @@
 .side-expeditions{display:grid;gap:10px}.side-expeditions p,.side-expeditions h3{margin:2px 0}
-.side-mast{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;border:1px solid #54436b;text-align:left;color:#fff;background:#302448;min-height:102px;padding:0}
-.side-mast img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.side-mast:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#171124f5,#21192bbd 45%,#24163312 90%)}
-.side-mast>div{display:grid;gap:2px;padding:12px 16px}.side-mast h3{font-size:1.3rem;color:#fff}.side-mast small{color:#ffe4a4;font-weight:bold}.side-mast{min-height:116px;display:grid;align-items:end}.side-enemy,.side-member{display:grid;gap:4px;padding:8px;background:#ece8f5;border-radius:8px}.side-enemy progress{width:100%;accent-color:#894360}.side-warning{min-height:1.3em;color:#62334e}.side-team{display:grid;gap:6px}.side-member{grid-template-columns:1fr auto}.side-member>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.side-member button,.side-expeditions>button{min-height:44px}.side-member button{padding:4px 2px;font-size:.78rem}.side-back{justify-self:start}
 
-.side-field{display:block;width:100%;height:clamp(100px,19dvh,175px);border-radius:8px}.side-expeditions:has(.side-field) .side-mast{min-height:56px}.side-expeditions:has(.side-field) .side-mast>div{padding:6px 12px}
+.side-enemy,.side-member{display:grid;gap:4px;padding:8px;background:#ece8f5;border-radius:8px}.side-enemy progress{width:100%;accent-color:#894360}.side-warning{min-height:1.3em;color:#62334e}.side-team{display:grid;gap:6px}.side-member{grid-template-columns:1fr auto}.side-member>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.side-member button,.side-expeditions>button{min-height:44px}.side-member button{padding:4px 2px;font-size:.78rem}.side-back{justify-self:start}
 
 /* Region art, reward details and the three separately actionable dispatches. */
 #panel-body:has(.side-selection) {
@@ -114,3 +110,9 @@
 .side-retreat {padding:8px 4px}
 @media(max-height:480px) { .side-arena canvas.side-field {height:146px} }
 .side-arena+.side-enemy {position:sticky;top:0;z-index:2}
+.side-member button {display:flex;align-items:center;justify-content:center;gap:3px;line-height:1.2}
+.side-member button .hero-skill-icon {width:clamp(24px,6.5vw,32px);height:auto}
+.side-member button span {min-width:0;overflow-wrap:anywhere}
+.side-member [data-side-cooldown] {display:block;font-variant-numeric:tabular-nums}
+.side-member .side-passive {grid-column:1/-1;display:flex;align-items:center;gap:4px;font-size:.72rem}
+.side-member .side-passive .hero-skill-icon {width:22px;height:22px}

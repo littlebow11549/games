@@ -28,3 +28,11 @@
 .hero-skill-book dt small { color:#66426b; white-space:nowrap }
 .hero-skill-book dt span { margin-left:auto; font-size:11px; white-space:nowrap }
 .hero-skill-book dd { margin:3px 0 0; font-size:12px; line-height:1.5 }
+.hero-skill-icon { display:block; flex:none; width:32px; height:32px; object-fit:contain }
+#battle-skills .battle-skill-choices button:has(.hero-skill-icon) {
+  grid-template-columns:clamp(24px,6.5vw,32px) minmax(0,1fr); align-items:center; column-gap:3px;
+}
+#battle-skills .battle-skill-choices .hero-skill-icon { grid-row:1 / span 3; width:100%; height:auto }
+#battle-skills .battle-skill-choices button b { overflow-wrap:anywhere }
+#battle-skills .battle-passive { display:flex; gap:5px; align-items:center }
+#battle-skills .battle-passive .hero-skill-icon { width:24px; height:24px }

@@ -1,0 +1,38 @@
+{
+  "title": "星之旅途・驛站帳房",
+  "origin": {
+    "provider": "OpenAI ImageGen",
+    "type": "original-generation",
+    "generated_file": "exec-4494a1f6-23a8-41a1-859e-f2fad908daf1.png",
+    "source_copy_sha256_verified": true
+  },
+  "art_direction": "無字的橫幅插畫。左側保留深墨紫桌面陰影，中、右側為紫晶石、黃銅雙盤校秤、小星形砝碼、收據與帳冊。",
+  "source": {
+    "path": "assets/source/pic/admin/star-treasury.png",
+    "format": "PNG",
+    "bytes": 2324772,
+    "sha256": "5d3a144f3558e62b0de3d8cb73c6fa0c5f448eb9407f77cdcff97cf9ca1928e3"
+  },
+  "runtime": {
+    "path": "admin/assets/star-treasury.webp",
+    "format": "WebP lossless",
+    "bytes": 1734030,
+    "sha256": "621e6ed651b4e19dc4c298ab11359272f16d1c864223b3e2b8eae125e70a960c"
+  },
+  "conversion": {
+    "width": 2172,
+    "height": 724,
+    "crop": null,
+    "resized": false,
+    "encoder": "Pillow, libwebp 1.6.0",
+    "lossless": true
+  },
+  "verification": {
+    "decoded_format": "RGBA",
+    "pixels_compared": 1572528,
+    "channel_values_compared": 6290112,
+    "different_pixels": 0,
+    "rgba_sha256": "f7b0eb7ab0bb371b9e175955e08f2371158a87fb01498221ed897b667c4eaf7a",
+    "visual_review": "確認左側低對比留白，中央兩盤可見，前景有紫晶石及星形砝碼，右側是帳冊、收據和桌燈。無人物、文字或商標。"
+  }
+}

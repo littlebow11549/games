@@ -1,7 +1,10 @@
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-r2';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-r2';
-import {ROSTER} from './model.js?v=20261215-r2';
-import {cardArt, cardPortrait} from './card-art.js?v=20261215-r2';
+import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3';
+import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3';
+import {getHeroSkills} from './hero-skills.js?v=20261215-R3';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3';
+import {ROSTER} from './model.js?v=20261215-R3';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
 const day = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'});
@@ -20,47 +23,84 @@ function weaponArt(id) {
 }
 
 function rateRows(info) {
-  const heroPool = info.kind === 'featured';
   return info.rates.map(tier => {
     let label = tier.weaponName;
-    if (heroPool && tier.rarity === info.featured.rarity) {
-      label = info.featured.name + '、' + byId.get(info.featured.alternate).name + ' 各佔高稀有結果的 50%';
-    } else if (heroPool) {
-      const names = ROSTER.filter(hero => hero.rarity === tier.rarity).map(hero => hero.name);
-      label = names.join('、') + (names.length > 1 ? '（每名 ' + tier.rate / names.length + '%）' : '');
+    if (info.kind === 'featured') {
+      const limited = info.targets.filter(hero=>hero.rarity===tier.rarity);
+      const heroes = limited.length ? limited : ROSTER.filter(hero => !hero.limitedOnly && hero.rarity === tier.rarity);
+      label = heroes.map(hero=>hero.name).join('、') + (heroes.length > 1 ? '（每位 ' + tier.rate / heroes.length + '%）' : '');
     }
     return '<li><b>' + tier.rarity + '</b><span>' + safe(label) + '</span><strong>' + tier.rate + '%</strong></li>';
   }).join('');
 }
 
-export function renderBannerPanel(view, kind, now = Date.now()) {
-  const info = getBannerInfo(kind, now);
+function targetSelector(info) {
+  return '<fieldset class="ars-targets"><legend>本次保底目標</legend>'+info.targets.map(candidate=>{
+    const active=candidate.id===info.featured.id;
+    const role=byId.get(candidate.id).role;
+    return '<button type="button" data-featured-target="'+safe(candidate.id)+'" aria-pressed="'+active+
+      '"><img src="'+safe(cardPortrait(candidate.id))+'" alt=""><span><small>'+safe(candidate.rarity)+' · '+safe(role)+
+      '</small><strong>'+safe(candidate.name)+'</strong></span></button>';
+  }).join('')+'</fieldset>';
+}
+
+function limitedRates(view,info,shortRemaining) {
+  const target=info.featured;
+  const longDue=getRecruitMileage(view,'featured').remaining===1;
+  const highRate=shortRemaining===1 || longDue ? 100 : info.highRate;
+  const rows=info.targets.map(hero=>{
+    const base=info.highRate/info.targets.length;
+    const share=view.featuredGuaranteed || longDue ? (hero.id===target.id ? 1 : 0) : base/info.highRate;
+    return '<li><strong>'+safe(hero.name)+'</strong><span>一般 '+base+'% · 下一抽 '+(highRate*share)+'%</span></li>';
+  }).join('');
+  return '<ul class="ars-target-rates" aria-label="限定角色個別機率">'+rows+'</ul>';
+}
+
+function lastResult(name, heroPool, id) {
+  if (!heroPool) return '<li>' + safe(name) + '</li>';
+  // Older records only stored names; two rarities of 林澈 share a name.
+  const matches = id ? [byId.get(id)] : ROSTER.filter(hero => hero.name === name.replace(/（重複 \+20 金幣）$/, ''));
+  const hero = matches.length === 1 && matches[0];
+  if (!hero) return '<li>' + safe(name) + '</li>';
+  return '<li class="ars-result-hero"><button type="button" data-view-art="' + safe(hero.id) +
+    '" aria-haspopup="dialog" aria-label="查看' + safe(hero.name) + '大圖"><img src="' + safe(cardPortrait(hero.id)) +
+    '" alt=""><span>' + safe(hero.rarity) + ' · ' + safe(name) + '</span><small>看大圖</small></button></li>';
+}
+
+export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'queen') {
+  const info = getBannerInfo(kind, now, targetId) || getBannerInfo(kind, now);
   if (!info) return '';
   const target = info.featured;
   const heroPool = kind === 'featured';
   const perma = kind === 'weapon';
   const wallet = view.stones || 0;
   const remaining = info.pityMax - (view.bannerPity?.[kind] || 0);
-  const dates = perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
+  const dates = heroPool ? '本期限時角色 · 雙角色同步開放' : perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
   const art = heroPool ? '<img class="ars-hero-art" src="' + safe(cardArt(target.id)) + '" alt="">'
     : weaponArt(target.id);
+  const viewArt = heroPool ? '<button type="button" class="ars-view-hero" data-view-art="' + safe(target.id) +
+    '" aria-haspopup="dialog" aria-label="查看' + safe(target.name) + '大圖"><span>看大圖</span></button>' : '';
   const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
     : [target.rarity, '普通攻擊 +' + target.attack];
-  const rules = heroPool ? '精選角色也可從常駐角色池取得。本池當期高稀有結果有 50% 為精選，若抽到另一名，下次高稀有必為屆時精選。計數與保證隨角色精選池跨期承接。'
+  const rules = heroPool ? '高稀有結果由兩名限定角色各占 50%。抽中另一名後，下次高稀有必得屆時所選目標。第 200 抽優先，直接取得所選角色。'
     : (perma ? '每次取得 SSR 後，本池保底重新計數。' : '當期 SSR 武器僅於本期限定武器池供應。保底計數隨限定武器池跨期承接。');
   const history = view.bannerHistory?.[kind];
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
-    '" data-banner-id="' + safe(info.id) + '"' + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
+    '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
   return '<section class="ars-panel"><header class="ars-poster" data-poster="' + kind + '">' + art +
     '<div class="ars-caption"><small>' + info.name + '</small><h3>' + safe(target.name) + '</h3><p>' +
-    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div></header><div class="ars-sheet"><p class="ars-dates">' + dates +
-    '</p><div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span><span>距 ' + target.rarity +
-    ' 保底 <b>' + remaining + ' 抽</b></span></div>' + (heroPool && view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得當期精選角色</p>' : '') +
-    '<div class="ars-actions">' + buttons + '</div><details class="ars-rates"><summary>抽取機率與保底說明</summary><ul>' +
-    rateRows(info) + '</ul><p>基礎機率如上。連續 ' + (info.pityMax - 1) + ' 抽未取得高稀有，第 ' + info.pityMax + ' 抽必出 ' +
-    target.rarity + '。每池獨立計數。' + rules + '</p></details>' +
-    (history ? '<div class="ars-history" aria-live="polite"><h4>本池上次結果</h4><ul>' + history.names.map(name => '<li>' + safe(name) + '</li>').join('') + '</ul></div>' : '') +
+    captionDetails.map(detail => '<span>' + safe(detail) + '</span>').join('') + '</p></div>' + viewArt + '</header><div class="ars-sheet"><p class="ars-dates">' + dates +
+    '</p>' + (heroPool ? targetSelector(info) + '<p class="recruit-rates-lead"><b>'+safe(byId.get(target.id).skill)+'</b>　'+safe(getHeroSkills(byId.get(target.id))[0].description)+'</p>' + recruitMilestone(view,'featured','所選的'+safe(target.name)) : '') +
+    '<div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span><span>高稀有保底 <b>'+
+    (info.pityMax-remaining)+' / '+info.pityMax+' · 再 '+remaining+' 抽</b></span></div>' +
+    (heroPool ? limitedRates(view,info,remaining) + (view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得所選目標：'+safe(target.name)+'</p>' : '') :
+      '<p class="recruit-rates-lead">'+safe(target.rarity)+' '+safe(target.name)+' · 一般抽 '+info.rates.find(t=>t.rarity===target.rarity).rate+
+      '%，下一抽 '+(remaining===1 ? 100 : info.rates.find(t=>t.rarity===target.rarity).rate)+'%。</p>') +
+    '<details class="ars-rates"><summary>全部名單、抽取機率與保底說明</summary><ul>' +
+    rateRows(info) + '</ul><p>連續 ' + (info.pityMax - 1) + ' 抽未取得高稀有，第 ' + info.pityMax + ' 抽必出'+
+    (heroPool ? '兩名限定角色之一' : target.rarity)+'。每池獨立計數。'+rules+'</p></details><div class="ars-actions">'+buttons+'</div>' +
+    (history ? '<div class="ars-history" aria-live="polite"><h4>本池上次結果</h4><ul>' + history.names.map((name,i) => lastResult(name,heroPool,history.ids?.[i])).join('') + '</ul></div>' : '') +
     '</div></section>';
 }
 
@@ -89,7 +129,7 @@ function gearAction(item, copyId, target, label, locked) {
 }
 
 export function renderArmory(view, selectedHero) {
-  const heroes = view.owned.map(id => byId.get(id)).filter(hero => hero && hero.rarity !== 'RAINBOW');
+  const heroes = view.owned.map(id => byId.get(id)).filter(Boolean);
   const hero = heroes.find(hero => hero.id === selectedHero) || heroes.find(hero => hero.id === view.party[0]?.id) || heroes[0];
   if (!hero) return '<p>尚無可配裝的隊員。</p>';
   const options = heroes.map(h => '<option value="' + h.id + '"' + (h.id === hero.id ? ' selected' : '') + '>' +
@@ -117,8 +157,9 @@ export function renderArmory(view, selectedHero) {
       '</strong><span>' + effect(item) + '</span><span>持有 ' + item.count + ' · 可用 ' + item.freeCount +
       '</span></div><div class="kit-item-actions">' + buttons + '</div></li>';
   }).join('');
-  return '<section class="ars-armory kit-armory"><div class="kit-header"><img src="' + safe(cardPortrait(hero.id)) +
-    '" alt=""><div><label>配裝隊員<select data-armory-hero>' + options + '</select></label><p>裝備 ' + current.size +
+  return '<section class="ars-armory kit-armory"><div class="kit-header"><button type="button" aria-haspopup="dialog" class="art-trigger kit-art-trigger" data-view-art="' + safe(hero.id) +
+    '" aria-label="看' + safe(hero.name) + '大圖"><img src="' + safe(cardPortrait(hero.id)) +
+    '" alt=""><span>看大圖</span></button><div><label>配裝隊員<select data-armory-hero>' + options + '</select></label><p>裝備 ' + current.size +
     ' / 6 件</p></div></div><div class="kit-slots">' + slots + '</div>' +
     (!view.gearKitClaimed ? '<div class="kit-claim"><div><b>旅團行裝</b><p>首次領取一柄短刀與五件配備。</p></div><button type="button" data-gear-kit' +
       (view.readOnly ? ' disabled' : '') + '>領取行裝</button></div>' : '') +

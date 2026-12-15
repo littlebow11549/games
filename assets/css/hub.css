@@ -339,7 +339,7 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 }
 
 .featured-carousel .star-feature {
- background:#563294 url('../../04_idle_party/assets/runtime/pic/atlas/kuroha-key.webp') center 36%/cover no-repeat;
+ background:#563294 url('../../04_idle_party/assets/runtime/pic/heroes-r2/kuroha-card.webp') center 30%/cover no-repeat;
  border-color:#a897dd;
 }
 .featured-carousel .star-feature .brave-banner-content {
@@ -360,7 +360,7 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  margin:0;object-fit:contain;object-position:left center;
 }
 @media(max-width:760px) {
- .featured-carousel .star-feature {background-position:66% center}
+ .featured-carousel .star-feature {background-position:50% 31%}
  .featured-carousel .star-feature .brave-banner-content {
   position:absolute;inset:auto 0 0;width:100%;max-width:none;height:auto;
   display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;

@@ -1,11 +1,12 @@
-import {cardArt, cardPortrait} from './card-art.js?v=20261215-r2';
-import {drawStarLabel} from './breakthrough.js?v=20261215-r2';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3';
+import {openCardViewer} from './card-viewer.js?v=20261215-R3';
+import {drawStarLabel} from './breakthrough.js?v=20261215-R3';
 
 const sheets = 'assets/runtime/pic/journal/';
 const weaponIcons = new Set(['trail-knife','bell-hammer','copper-lance']);
 const quantity = value => String(value).padStart(2,'0');
 const subject = card => card.hero || card.weapon;
-const rare = card => ['SSR','UR'].includes(subject(card).rarity);
+const rare = card => ['SSR','UR','RAINBOW'].includes(subject(card).rarity);
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,7 +29,7 @@ function svgIcon(id, className) {
 
 function seal(card) {
   const rarity = subject(card).rarity;
-  return svgIcon(rarity === 'UR' ? 'astral-crown' : rarity === 'SSR' ? 'double-ring' : 'waymark','journal-seal');
+  return svgIcon(rarity === 'RAINBOW' ? 'prism-regalia' : rarity === 'UR' ? 'astral-crown' : rarity === 'SSR' ? 'double-ring' : 'waymark','journal-seal');
 }
 
 function artwork(card, fullCard = false) {
@@ -43,7 +44,7 @@ function artwork(card, fullCard = false) {
 
 function rewardText(card) {
   if (card.weapon) return '取得武器 · 普攻 +' + card.weapon.attack;
-  return [card.duplicate ? '重複招募 · +20 金幣' : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
+  return [card.milestone && '第 '+card.milestone+' 抽保底', card.duplicate ? '重複招募 · +20 金幣' : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
 }
 
 export function showSummonJournal(cards, parent) {
@@ -60,7 +61,10 @@ export function showSummonJournal(cards, parent) {
   const counter = element('span','journal-count');
   const action = element('button','journal-action','揭曉');
   action.type = 'button';
-  foot.append(counter,action);
+  const next = element('button','journal-next','下一張');
+  next.type = 'button';
+  next.hidden = true;
+  foot.append(counter,next,action);
   const announcer = element('span','journal-speech');
   announcer.setAttribute('role','status');
   dialog.append(header,stage,foot,announcer);
@@ -71,8 +75,24 @@ export function showSummonJournal(cards, parent) {
   const options = {signal:cleanup.signal};
   let mode = 'cover', index = -1, timer, seenRare = false;
   let tiles = [];
+  let pending, due, viewing = false;
 
-  function stopTimer() { clearTimeout(timer); }
+  function stopTimer() { clearTimeout(timer); pending = null; }
+  function after(delay, fn) {
+    stopTimer();
+    pending = fn;
+    due = performance.now() + delay;
+    timer = setTimeout(() => { pending = null; fn(); },delay);
+  }
+  function artButton(card, at, className, label) {
+    const button = element('button',className);
+    button.type = 'button';
+    button.dataset.journalArt = at;
+    button.setAttribute('aria-label','查看' + card.hero.name + '大圖');
+    button.setAttribute('aria-haspopup','dialog');
+    button.append(element('span','journal-art-label',label));
+    return button;
+  }
   function announce(text) { announcer.textContent = text; }
   function detail(at, inspecting = false) {
     const card = cards[at], item = subject(card);
@@ -82,12 +102,14 @@ export function showSummonJournal(cards, parent) {
     if (rare(card)) hero.classList.add('journal-special');
     const imageFrame = element('div','journal-frame');
     imageFrame.append(artwork(card, true),seal(card));
+    if (card.hero) imageFrame.append(artButton(card,at,'journal-art-open','看大圖'));
     const caption = element('div','journal-caption');
-    const tier = element('span','journal-tier',item.rarity + '　' + (card.hero ? card.hero.role : '遠征武器'));
+    const tier = element('span','journal-tier',(item.rarity === 'RAINBOW' ? 'RAINBOW · 虹彩' : item.rarity) + '　' + (card.hero ? card.hero.role : '遠征武器'));
     caption.append(tier,element('h3','journal-name',item.name),element('p','journal-reward',rewardText(card)));
     hero.append(imageFrame,caption);
     stage.replaceChildren(hero);
     mode = inspecting ? 'detail' : 'reveal';
+    next.hidden = !multi || at === cards.length-1;
     counter.textContent = quantity(at + 1) + ' / ' + quantity(cards.length);
     action.textContent = multi ? '返回招募總覽' : '完成';
     announce(item.rarity + '，' + item.name + '，' + rewardText(card));
@@ -102,8 +124,9 @@ export function showSummonJournal(cards, parent) {
     tile.replaceChildren(artwork(card),element('span','journal-number',quantity(at+1)));
     const label = element('span','journal-mini');
     label.append(element('b','journal-mini-tier',item.rarity),element('strong','journal-mini-name',item.name),
-      element('small','journal-mini-status',card.weapon ? '取得武器' : card.duplicate ? '重複 +20' : '新加入'));
+      element('small','journal-mini-status',(card.milestone ? card.milestone+'抽保底 · ' : '')+(card.weapon ? '取得武器' : card.duplicate ? '重複 +20' : '新加入')));
     tile.append(label);
+    if (card.hero) tile.parentElement.append(artButton(card,at,'journal-tile-art','⤢'));
   }
 
   function grid(count) {
@@ -112,12 +135,14 @@ export function showSummonJournal(cards, parent) {
       const tile = element('button','journal-tile');
       tile.type = 'button';
       tile.dataset.journalIndex = at;
+      const slot = element('div','journal-slot');
+      slot.append(tile);
       if (at < count) revealTile(tile,at);
       else {
         tile.disabled = true;
         tile.append(element('span','journal-number',quantity(at+1)),svgIcon('waymark','journal-seal'));
       }
-      container.append(tile);
+      container.append(slot);
       return tile;
     });
     stage.replaceChildren(container);
@@ -126,6 +151,7 @@ export function showSummonJournal(cards, parent) {
   function summary(focusAt = -1) {
     stopTimer();
     skip.hidden = true;
+    next.hidden = true;
     if (!multi) { detail(0); action.focus({preventScroll:true}); return; }
     mode = 'summary';
     grid(cards.length);
@@ -144,12 +170,13 @@ export function showSummonJournal(cards, parent) {
     if (!seenRare && rare(cards[index])) {
       seenRare = true;
       detail(index);
-      timer = setTimeout(()=>{
+      after(cards[index].hero?.rarity==='RAINBOW' ? 1800 : cards[index].hero?.rarity==='UR' ? 1550 : 1100,()=>{
         mode='sequence'; grid(index+1);
+        next.hidden=true;
         action.textContent='看全部';
         nextTile();
-      },cards[index].hero?.rarity==='UR' ? 1550 : 1100);
-    } else timer = setTimeout(nextTile,160);
+      });
+    } else after(160,nextTile);
   }
 
   function openBook() {
@@ -174,6 +201,12 @@ export function showSummonJournal(cards, parent) {
     else if (trigger?.isConnected) trigger.focus({preventScroll:true});
   },{once:true});
   skip.addEventListener('click',()=>summary(),options);
+  next.addEventListener('click',()=>{
+    if (index >= cards.length-1) return;
+    stopTimer(); skip.hidden = true;
+    detail(++index,true);
+    (next.hidden ? action : next).focus({preventScroll:true});
+  },options);
   action.addEventListener('click',()=>{
     if (mode === 'cover') openBook();
     else if (mode === 'sequence' || (mode==='reveal' && multi)) summary();
@@ -181,6 +214,22 @@ export function showSummonJournal(cards, parent) {
     else close();
   },options);
   stage.addEventListener('click',event=>{
+    const art = event.target.closest('[data-journal-art]');
+    if (art) {
+      event.stopPropagation();
+      if (viewing) return;
+      const resume = pending;
+      const remaining = due - performance.now();
+      stopTimer();
+      viewing = true;
+      openCardViewer(cards[Number(art.dataset.journalArt)].hero,art,{onClose() {
+        viewing = false;
+        if (!dialog.open || !parent.open || document.hidden) return;
+        if (motion.matches && mode === 'sequence') summary(Number(art.dataset.journalArt));
+        else if (resume && !motion.matches) after(Math.max(remaining,450),resume);
+      }});
+      return;
+    }
     const tile = event.target.closest('[data-journal-index]');
     if (!tile || tile.disabled) return;
     stopTimer(); skip.hidden=true;
@@ -190,7 +239,7 @@ export function showSummonJournal(cards, parent) {
   parent.addEventListener('close',close,options);
   document.addEventListener('visibilitychange',()=>{if(document.hidden) close();},options);
   window.addEventListener('pagehide',close,options);
-  motion.addEventListener('change',event=>{if(event.matches)summary();},options);
+  motion.addEventListener('change',event=>{if(event.matches && !viewing)summary();},options);
 
   document.body.append(dialog);
   dialog.showModal();
@@ -200,7 +249,7 @@ export function showSummonJournal(cards, parent) {
   const book = element('img','journal-book');
   book.alt = ''; book.src = sheets+'recruit-journal.svg';
   cover.append(book);
-  const omen = cards.find(card => subject(card).rarity === 'UR') || cards.find(rare);
+  const omen = cards.find(card => subject(card).rarity === 'RAINBOW') || cards.find(card => subject(card).rarity === 'UR') || cards.find(rare);
   if (omen) {
     cover.dataset.omen = subject(omen).rarity;
     cover.append(seal(omen));
@@ -209,5 +258,5 @@ export function showSummonJournal(cards, parent) {
   if (token) cover.append(svgIcon(token,'journal-token'));
   stage.append(cover);
   skip.focus({preventScroll:true});
-  timer = setTimeout(openBook,multi ? 760 : omen ? 1170 : 880);
+  after(multi ? 760 : omen ? 1170 : 880,openBook);
 }

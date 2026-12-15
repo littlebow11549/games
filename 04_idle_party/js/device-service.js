@@ -1,0 +1,125 @@
+// Credentials may only travel to the verified player service. The public mailbox request carries no identity.
+const mailboxUrl='https://raw.githubusercontent.com/littlebow11549/games/refs/heads/star-journey-gm/04_idle_party/ops/grants-v1.json';
+const active=new WeakMap();
+const registered=new Set();
+const unavailableUntil=new Map();
+const uidPattern=/^SJ-[A-F0-9]{16}$/;
+const pagesHost=host=>host==='github.io' || host.endsWith('.github.io');
+
+// A managed HTTPS player API can be enabled here in a reviewed release.
+const trustedPlayerOrigin='';
+
+function apiOrigin(serviceBase=trustedPlayerOrigin) {
+  const here=globalThis.location;
+  if (serviceBase) {
+    const requested=new URL(serviceBase,here.origin);
+    if (requested.origin!==here.origin && (!trustedPlayerOrigin || requested.origin!==trustedPlayerOrigin))
+      throw new Error('尚未設定此星石服務。');
+    if (requested.origin!==here.origin) return requested.origin;
+  }
+  if (pagesHost(here.hostname)) return null;
+  if (here.protocol!=='https:' && !['localhost','127.0.0.1','[::1]'].includes(here.hostname)) return null;
+  return here.origin;
+}
+
+function request(url,options={}) {
+  return fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',
+    signal:AbortSignal.timeout(9000),...options});
+}
+
+export async function registerDevice({publicUid,deviceKey},{serviceBase}={}) {
+  const origin=apiOrigin(serviceBase);
+  if (!origin) return {available:false};
+  if (!uidPattern.test(publicUid) || !/^[A-Za-z0-9_-]{43}$/.test(deviceKey)) throw new Error('裝置憑證無效。');
+  if ((unavailableUntil.get(origin)||0)>Date.now()) return {available:false};
+  const status=await request(origin+'/player/v1/status');
+  if ([404,405].includes(status.status) || status.headers.get('Content-Type')?.includes('text/html')) {
+    unavailableUntil.set(origin,Date.now()+60_000);
+    return {available:false};
+  }
+  if (!status.ok) throw new Error('玩家服務暫時無法連線。');
+  const capabilities=await status.json();
+  if (capabilities.service!=='star-journey-player' || capabilities.version!==1) return {available:false};
+  const response=await request(origin+'/player/v1/device/register',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({public_uid:publicUid,device_key:deviceKey})});
+  if (!response.ok) throw new Error('玩家服務無法完成裝置登記。');
+  const wallet=await response.json();
+  if (wallet.public_uid!==publicUid) throw new Error('玩家服務回傳的遊玩編號不符。');
+  registered.add(origin+'/'+publicUid);
+  return {...wallet,available:true};
+}
+
+async function publicMail(publicUid) {
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:recipient:v1:'+publicUid));
+  const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const url=new URL(mailboxUrl);
+  url.searchParams.set('rev',String(Math.floor(Date.now()/60000)));
+  const response=await request(url.href);
+  if (response.status===404) return {available:false};
+  if (!response.ok) throw new Error('暫時無法讀取 GM 派發。');
+  const data=await response.json();
+  if (data.schema!==1 || data.season!=='r3' || !data.recipients || typeof data.recipients!=='object' || Array.isArray(data.recipients))
+    throw new Error('公開派發索引版本不符。');
+  const rows=data.recipients[key]??[];
+  if (!Array.isArray(rows)) throw new Error('派發名單格式有誤。');
+  return {available:true, rows};
+}
+
+async function syncService(session,identity,options) {
+  const {publicUid,deviceKey}=identity, origin=apiOrigin(options.serviceBase);
+  if (!origin) return {available:false};
+  const registrationKey=origin+'/'+publicUid;
+  if (!registered.has(registrationKey) && !(await registerDevice(identity,options)).available) return {available:false};
+  let appliedCount=0,appliedStones=0;
+  for (;;) {
+    const before=session.snapshot().deviceCredits?.serviceVersion || 0;
+    const res=await request(origin+'/player/v1/me/credits?after_version='+before,{headers:{Authorization:'Bearer '+deviceKey}});
+    if (res.status===401) registered.delete(registrationKey);
+    if (!res.ok) throw new Error('暫時無法讀取星石明細。');
+    const page=await res.json();
+    if (page.public_uid!==publicUid || !Array.isArray(page.credits) || typeof page.has_more!=='boolean' ||
+        page.credits.length>100 || (page.has_more && !page.credits.length)) throw new Error('星石收件明細不符。');
+    if (page.credits.length) {
+      const receipt=session.command('applyDeviceCredits',{publicUid,credits:page.credits});
+      if (!receipt.ok) throw new Error(receipt.message);
+      appliedCount+=receipt.appliedCount;
+      appliedStones+=receipt.appliedStones;
+    }
+    if (!page.has_more) break;
+    if ((session.snapshot().deviceCredits?.serviceVersion || 0)<=before) throw new Error('星石明細未能持續同步。');
+  }
+  return {available:true,appliedCount,appliedStones};
+}
+
+async function syncAll(session,identity,options) {
+  const state=session.snapshot(), publicUid=identity?.publicUid;
+  if (state.readOnly || state.dev || !uidPattern.test(publicUid) || state.deviceUid!==publicUid)
+    return {available:false,appliedCount:0,appliedStones:0};
+  const results=await Promise.allSettled([
+    syncService(session,identity,options),
+    publicMail(publicUid).then(mail=>{
+      if (!mail.available || !mail.rows.length) return {available:mail.available,appliedCount:0,appliedStones:0};
+      const receipt=session.command('applyDeviceCredits',{publicUid,github:mail.rows});
+      if (!receipt.ok) throw new Error(receipt.message);
+      return {...receipt,available:true};
+    })
+  ]);
+  const summary={available:false,appliedCount:0,appliedStones:0,errors:[]};
+  for (const item of results) {
+    if (item.status==='rejected') summary.errors.push(item.reason?.message||'同步暫停。');
+    else if (item.value.available) {
+      summary.available=true;
+      summary.appliedCount+=item.value.appliedCount||0;
+      summary.appliedStones+=item.value.appliedStones||0;
+    }
+  }
+  if (!summary.available && summary.errors.length) throw new Error(summary.errors.join(' '));
+  return summary;
+}
+
+export function syncDeviceCredits(session,identity,options={}) {
+  if (!active.has(session)) {
+    active.set(session,syncAll(session,identity,options).finally(()=>active.delete(session)));
+  }
+  return active.get(session);
+}

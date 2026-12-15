@@ -1,0 +1,16 @@
+#entry-screen #device-enrollment[hidden],#entry-screen #entry-content[hidden]{display:none!important}
+#entry-screen .device-enrollment{position:relative;z-index:1;align-self:end;margin:auto 12px 12px;padding:18px clamp(14px,4vw,27px);border:1px solid #d6b9c4;border-radius:12px 4px;background:#241b32f2;color:#fff3e3;max-width:530px;max-height:calc(100dvh - 70px);overflow:auto}
+.device-enrollment small{color:#f1c68f;letter-spacing:.09em}
+#entry-screen .device-enrollment h1{margin:5px 0 8px;color:#fff4df;font:700 clamp(21px,5.5vw,31px)/1.25 serif}
+.device-enrollment p{margin:7px 0;line-height:1.55;font-size:.86rem}
+#entry-screen #device-register{min-height:44px;padding:7px 20px;border:1px solid #d8b481;border-radius:5px;background:#eed09a;color:#281a29;font-weight:bold}
+.device-enrollment [role=status]:empty,.station-device [role=status]:empty{display:none}
+.station-device{margin-block:8px 12px;padding:9px 12px;border:1px solid #c9a2b9;border-radius:8px;background:#f6edf4;color:#35263e}
+.station-device label{display:block;font-weight:750;margin-bottom:4px}
+.station-device div{display:flex;gap:6px;align-items:center}
+.station-device input{flex:1;min-width:0;height:42px;padding:0 6px;border:1px solid #b394a8;border-radius:4px;background:white;color:#302439;font:600 clamp(11px,3.4vw,15px)/1.2 monospace}
+.station-device button{min-height:44px;white-space:nowrap}
+.station-device small{display:block;margin-top:4px}
+#entry-public-uid{display:block;font:600 .75rem/1.4 monospace;color:#fff5e6;text-shadow:0 1px 4px #191124}
+.station-device #device-receipts{justify-content:space-between;margin-top:5px}
+.station-device #device-receipts[hidden]{display:none}

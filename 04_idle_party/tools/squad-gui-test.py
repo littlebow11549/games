@@ -7,6 +7,7 @@ from shutil import which
 from threading import Thread
 from urllib.parse import urlparse
 
+from registration_fixture import register_for_test
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -16,7 +17,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def saved(page):
-    return page.evaluate('JSON.parse(localStorage.getItem("idle_party.save.v1"))')
+    return page.evaluate('JSON.parse(localStorage.getItem("idle_party.save.season-r3.v1"))')
 
 
 def check_layout(page):
@@ -58,11 +59,37 @@ def check_dock(page):
         }"""), f"Unusable dock icon or tap target in {destination}"
 
 
+def check_card_viewer(page, trigger, hero_id, use_escape=False):
+    trigger.click()
+    dialog = page.locator("#card-viewer:modal")
+    expect(dialog).to_be_visible()
+    image = dialog.locator("[data-art-image]")
+    expect(image).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+    expect(image).to_be_visible()
+    expect(image).to_have_css("object-fit", "contain")
+    expect(dialog.locator("[data-art-close]")).to_be_focused()
+    zoom = dialog.locator("[data-art-zoom]")
+    zoom.click()
+    assert image.evaluate("img => img.clientWidth === img.naturalWidth && img.clientHeight === img.naturalHeight")
+    stage = dialog.locator("[data-art-stage]")
+    assert stage.evaluate("el => {el.scrollTop = el.scrollHeight; return el.scrollTop > 0}")
+    zoom.click()
+    expect(zoom).to_have_attribute("aria-pressed", "false")
+    if use_escape:
+        page.keyboard.press("Escape")
+    else:
+        dialog.locator("[data-art-close]").click()
+    expect(dialog).to_have_count(0)
+    expect(trigger).to_be_focused()
+
+
 def check_roster(page):
     cards = page.locator(".atlas-card")
-    expect(cards).to_have_count(11)
+    expect(cards).to_have_count(5)
     expect(page.locator(".atlas-lead .atlas-hero-art img")).to_have_attribute(
-        "src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+        "src", "assets/runtime/pic/heroes-r2/pot-card.webp")
+    page.get_by_role("checkbox", name="顯示未招募隊員").check()
+    expect(cards).to_have_count(12)
     seats = page.locator(".atlas-seats button")
     expect(seats).to_have_count(4)
     top = page.locator(".atlas-lead").bounding_box()
@@ -87,7 +114,7 @@ def check_roster(page):
         return content.left >= bounds.left - 1 && content.right <= bounds.right + 1
             && content.bottom <= name.nextElementSibling.getBoundingClientRect().top + 1;
     })"""), "Card name is truncated"
-    assert len({src for src, width in images if width > 0}) == 11
+    assert len({src for src, width in images if width > 0}) == 12
     assert all(src.startswith("assets/runtime/pic/heroes-r2/") and src.endswith("-face.webp") for src, _ in images)
     before = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
     for hero_id in before:
@@ -99,15 +126,17 @@ def check_roster(page):
         art = page.locator(".atlas-hero-art img")
         expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
         assert art.evaluate("async image => { await image.decode(); return image.naturalHeight > image.naturalWidth; }")
+    check_card_viewer(page, page.locator(".atlas-lead [data-view-art]"), before[-1])
     page.locator("#panel-body [data-hero-guide]").click()
     page.get_by_role("button", name="返回角色列表").click()
     guide = page.locator(".archive-grid")
-    expect(guide.locator("button")).to_have_count(11)
+    expect(guide.locator("button")).to_have_count(12)
     for hero_id in before:
         guide.locator(f'[data-guide-id="{hero_id}"]').click()
-        art = page.locator(".archive-details img")
+        art = page.locator(".archive-details .archive-detail-image")
         expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
         expect(page.locator(".archive-details .hero-skill-book dt")).to_have_count(4)
+        check_card_viewer(page, page.locator(".archive-details [data-view-art]"), hero_id, use_escape=True)
         page.get_by_role("button", name="返回角色列表").click()
     assert page.evaluate("""() => performance.getEntriesByType('resource').every(item =>
         !item.name.includes('/pic/archive/') && !item.name.includes('/archive-data.js') && !item.name.includes('/js/archive.js'))""")
@@ -127,6 +156,7 @@ def check_roster(page):
     check_current(page, "roster")
     expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
     expect(page.locator(".train-hero img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/pot-card.webp")
+    check_card_viewer(page, page.locator(".train-hero [data-view-art]"), "pot")
     expect(page.locator("[data-train-request]")).to_be_disabled()
     check_layout(page)
 
@@ -136,17 +166,37 @@ def shop_and_summon(page):
     dock.locator('[data-destination="shop"]').click()
     check_current(page, "shop")
     rows = page.locator(".shop-packs [data-pack]")
-    expect(rows).to_have_count(3)
+    expect(rows).to_have_count(8)
     boxes = [row.bounding_box() for row in rows.all()]
     assert all(a["y"] + a["height"] <= b["y"] + 1 for a, b in zip(boxes, boxes[1:]))
-    chest = page.locator('[data-pack="chest"]')
-    chest.click()
-    page.locator("[data-cancel-pack]").click()
+    for row in rows.all():
+        pack_art = row.locator(".pack-art")
+        pack_art.evaluate("img => img.decode()")
+        assert row.bounding_box()["height"] >= 44
+        assert row.evaluate("""el => {
+            const count = el.querySelector('.pack-contents strong').getBoundingClientRect();
+            return count.right < el.querySelector('.pack-price').getBoundingClientRect().left;
+        }""")
+        source = pack_art.get_attribute("src")
+        row.click()
+        expect(page.locator(".pack-confirm-art")).to_have_attribute("src", source)
+        expect(page.locator(".pack-confirm h3")).to_be_focused()
+        page.locator("[data-cancel-pack]").click()
+        expect(row).to_be_focused()
     assert saved(page)["stones"] == 0
+    page.locator('[data-pack="vault"]').click()
+    expect(page.locator(".pack-confirm-totals")).to_contain_text("20,000 星石")
+    check_layout(page)
+    # A repeated event for this same confirmation cannot credit a second purchase.
+    page.get_by_role("button", name="確認購買").evaluate("""button => {button.click(); button.click()}""")
+    expect(page.locator(".shop-receipt")).to_be_focused()
+    expect(page.locator(".stone-wallet")).to_contain_text("20,000")
+    assert saved(page)["stones"] == 20000
+    chest = page.locator('[data-pack="chest"]')
     for _ in range(2):
         chest.click()
         page.locator('[data-confirm-pack="chest"]').click()
-    assert saved(page)["stones"] == 3200
+    assert saved(page)["stones"] == 23200
     check_layout(page)
     dock.locator('[data-destination="draw"]').click()
     expect(page.locator(".summon-banner img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
@@ -159,7 +209,7 @@ def shop_and_summon(page):
     reveal.get_by_role("button", name="完成").click()
     expect(page.locator(".ars-history li")).to_have_count(10)
     draws = saved(page)
-    assert draws["stones"] == 1600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
+    assert draws["stones"] == 21600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
     for kind in ["weapon", "limited"]:
         page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
         check_current(page, "draw")
@@ -167,7 +217,7 @@ def shop_and_summon(page):
         reveal.get_by_role("button", name="完成").click()
         expect(page.locator(".ars-history li")).to_have_count(1)
         check_layout(page)
-    assert saved(page)["stones"] == 1280
+    assert saved(page)["stones"] == 21280
     assert sum(saved(page)["weaponCounts"].values()) == 2
     dock.locator('[data-destination="roster"]').click()
     page.locator('#panel-body [data-open="armory"]').click()
@@ -220,6 +270,7 @@ def check(browser, base, width, height):
         with hub.expect_popup() as popup:
             hub.locator('[data-game-id="star-journey"] h3 a').click()
         page = popup.value
+        register_for_test(page)
         page.on("pageerror", lambda error: problems.append(str(error)))
         page.on("response", lambda response: problems.append(str(response.status) + " " + response.url)
                 if response.status >= 400 else None)
@@ -233,7 +284,7 @@ def check(browser, base, width, height):
         expect(page.locator("#entry-go")).to_be_enabled()
         state = saved(page)
         assert state["party"][0]["id"] == "runner" and state["equippedWeapons"]["runner"] == equipped
-        assert state["training"]["pot"]["level"] == 2 and state["stones"] == 1280
+        assert state["training"]["pot"]["level"] == 2 and state["stones"] == 21280
         assert not state["dev"] and state["bestDistance"] == 0
         assert not problems, problems
         print(f"PASS {width}×{height} roster, training, shop, summons, equipment and reload")

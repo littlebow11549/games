@@ -29,7 +29,13 @@ assert.deepEqual(draws.map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9,10,11]);
 assert.equal(draws[9].breakthrough.unlocked,'引路星');
 assert.equal(draws[10].breakthrough.unlocked,null);
 assert.equal(state.coins,12*20);
-assert.equal(getBreakthrough(state,ROSTER.at(-1)),null);
+for (const id of ['queen','selevna']) {
+  const limited = ROSTER.find(profile => profile.id === id);
+  const trial = createState();
+  assert.equal(getBreakthrough(trial,limited).stars,0);
+  trial.owned.push(id);
+  assert.equal(getBreakthrough(trial,limited).stars,1);
+}
 assert.equal(getBreakthrough(state,hero).passives.length,6);
 assert.match(renderBreakthrough(state,hero),/7 星 · 滿突/);
 assert.match(renderDrawResults({ok:true,results:[draws[9]]}),/突破 7 星 · 引路星/);
@@ -41,11 +47,11 @@ assert.deepEqual(batch.results.slice(0,9).map(d=>d.breakthrough.copies),[1,2,3,4
 assert.equal(batch.results.at(-1).hero.rarity,'SSR');
 assert.match(renderDrawResults(batch),/突破 6 星 · 調息/);
 const old=createState();
-old.drawHistory=[{id:'pot',currency:'ticket'}, {id:'pot',currency:'featured'}, {id:'queen'}, {id:'unknown'}];
+old.drawHistory=[{id:'pot',currency:'ticket'}, {id:'pot',currency:'featured'}, {id:'queen',currency:'featured'}, {id:'selevna',currency:'featured'}, {id:'unknown'}];
 old.bannerHistory={featured:{names:['陶阿圓']}};
 normalizeTraining(old);
-assert.deepEqual(old.recruitCopies,{pot:2});
-assert.deepEqual(normalizeTraining(JSON.parse(JSON.stringify(old))).recruitCopies,{pot:2});
+assert.deepEqual(old.recruitCopies,{pot:2,queen:1,selevna:1});
+assert.deepEqual(normalizeTraining(JSON.parse(JSON.stringify(old))).recruitCopies,{pot:2,queen:1,selevna:1});
 const live=createState();
 live.tickets=1;
 assert.deepEqual(act(live,'draw',{},alwaysFirst).breakthrough,{stars:1,copies:1,unlocked:null});

@@ -1,3 +1,4 @@
+html, body, dialog {touch-action:pan-x pan-y; -webkit-touch-callout:none}
 /* The game and all native top-layer dialogs share one portrait viewport. */
 :root {
   --frame-width: min(100vw, 460px, max(288px, 61dvh));

@@ -30,7 +30,7 @@ const snapshot = structuredClone(view);
 for (const id of ['bad', 'courier-cap:0','courier-cap:01','courier-cap:2','courier-cap:1:2',null]) {
   assert.equal(equip(view,id,'pot').ok,false);
 }
-for (const hero of ['queen','missing',undefined]) assert.equal(equip(view,'courier-cap:1',hero).ok,false);
+for (const hero of ['queen','selevna','missing',undefined]) assert.equal(equip(view,'courier-cap:1',hero).ok,false);
 assert.equal(equip(view,'courier-cap:1','pot').ok,false);
 for (const index of [-1,5,1.2]) assert.equal(grantDungeonGear(view,index,1),null);
 assert.equal(grantDungeonGear(view,0,0),null);

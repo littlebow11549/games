@@ -1,4 +1,4 @@
-import {getDungeon} from './dungeons.js?v=20261215-r2';
+import {getDungeon} from './dungeons.js?v=20261215-R3';
 
 // Bonuses express what each skill actually does against the upcoming boss.
 // Levels can outweigh a matchup bonus for a substantially better-trained hero.
@@ -7,6 +7,8 @@ const counters = {
   yaocen: {armor:38},
   nilo: {mend:44, tide:17, alternate:16},
   kuroha: {tide:26, alternate:23},
+  selevna: {tide:31, alternate:24},
+  queen: {armor:19, mend:13},
   medic: {tide:20, alternate:16},
   neon: {armor:18},
   bear: {armor:10}
@@ -16,9 +18,10 @@ const tactics = {
   runner:'快速普攻持續輸出', 'runner-sr':'快速普攻配合突擊',
   yaocen:'裂道衝刺補足前排爆發', nilo:'斷流可中斷首領蓄力',
   flag:'指路旗標記目標，強化全隊普攻', medic:'急件每 10 秒可救援一名隊員',
+  queen:'創星王冠能造成六倍普攻技能傷害', selevna:'星泉祝禱可快速治療重傷隊員',
   kuroha:'心櫻療癒能救援瀕危隊員', neon:'霓光連擊補足後排傷害'
 };
-const healer = id => id === 'kuroha' || id === 'medic';
+const healer = id => ['kuroha','medic','selevna'].includes(id);
 
 function bestPair(candidates, scorePair) {
   let best = null;
@@ -36,7 +39,7 @@ function bestPair(candidates, scorePair) {
 export function recommendFormation(state, roster) {
   const dungeon = getDungeon(state.stage);
   const owned = new Set(state.owned);
-  const candidates = roster.filter(h => owned.has(h.id) && h.rarity !== 'RAINBOW').map(h => {
+  const candidates = roster.filter(h => owned.has(h.id)).map(h => {
     const current = state.party.find(member => member.id === h.id);
     const level = current?.level || state.training?.[h.id]?.level || 1;
     const fit = counters[h.id]?.[dungeon.mechanic] || 0;

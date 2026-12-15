@@ -34,7 +34,7 @@ old.phase='defeat'; old.party[0].hp=0;
 assert.ok(act(old,'train',getTrainingQuote(old,'pot')).ok);
 assert.equal(old.party[0].hp,0);
 for(const [id,extra] of [['pot',{phase:'battle'}],['pot',{readOnly:true}],['pot',{coins:0}],
-  ['queen',{}],['kuroha',{}],['missing',{}]]) {
+  ['queen',{}],['selevna',{}],['kuroha',{}],['missing',{}]]) {
   const trial=Object.assign(createState(),{coins:100},extra);
   const original=structuredClone(trial);
   assert.equal(act(trial,'train',{id,level:1,xp:0}).ok,false);

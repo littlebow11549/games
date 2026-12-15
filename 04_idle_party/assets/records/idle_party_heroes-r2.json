@@ -34,6 +34,14 @@
         1024
       ],
       "sha256": "649e9bf96e7100dad5eb3b70a93058964dd91cdcc3231f5c6372fb4606168e4c"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-heroes-r2-selevna.png",
+      "nativeSize": [
+        1024,
+        1536
+      ],
+      "sha256": "63f7225902285e6044074207cd1401641481d0ee8d3cd2d6f7904941322d05e8"
     }
   ],
   "heroes": {
@@ -375,6 +383,37 @@
           79,
           1375,
           507
+        ]
+      }
+    },
+    "selevna": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-selevna.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/selevna-card.webp",
+        "nativeSize": [
+          1024,
+          1536
+        ],
+        "sha256": "df5ea065f5eef9d13ccb30dea2e36e2e50d669e13caeb5a360713e54f417a5d6",
+        "crop": [
+          0,
+          0,
+          1024,
+          1536
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/selevna-face.webp",
+        "nativeSize": [
+          384,
+          384
+        ],
+        "sha256": "b14ae0b1998538766fe574c5a6d8d8bdcebf4a66ec9c4f9cb1e09b224ca7a656",
+        "crop": [
+          356,
+          67,
+          740,
+          451
         ]
       }
     }

@@ -1,10 +1,21 @@
-import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-r2';
+import {showCardPortrait} from './card-art.js?v=20261215-R3';
+import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3';
 
 const labels = {primary:'小招一', secondary:'小招二', ultimate:'大招', passive:'天生被動'};
+// Only request heroes with all four approved emblems in the runtime asset pack.
+const illustratedHeroes = new Set([
+  'pot','bear','flag','medic','runner','nilo','runner-sr','neon','yaocen','kuroha','queen','selevna'
+]);
+
+export function renderSkillIcon(heroId, skillId) {
+  if (!illustratedHeroes.has(heroId)) return '';
+  return '<img class="hero-skill-icon" src="assets/runtime/pic/skill-icons/' +
+    heroId + '-' + skillId + '.webp" alt="" width="32" height="32">';
+}
 
 export function renderSkillBook(hero, cooldownAdjustment = 0) {
   return '<dl class="hero-skill-book">' + getHeroSkills(hero).map(skill =>
-    '<div><dt><small>' + labels[skill.id] + '</small><b>' + skill.name + '</b>' +
+    '<div><dt>' + renderSkillIcon(hero.id,skill.id) + '<small>' + labels[skill.id] + '</small><b>' + skill.name + '</b>' +
     (skill.cooldown > 0 ? '<span>' + Math.max(1,skill.cooldown + cooldownAdjustment) + ' 秒</span>' : '') +
     '</dt><dd>' + skill.description + '</dd></div>').join('') + '</dl>';
 }
@@ -23,7 +34,7 @@ export function mountBattleSkills(squad, dispatch) {
   tray.hidden = true;
   tray.innerHTML = '<header><img alt=""><div><strong></strong><span></span></div><button type="button" class="back-to-squad">返回隊伍</button></header>' +
     '<div class="battle-skill-choices">' + ['primary','secondary','ultimate'].map(id =>
-    '<button type="button" data-cast-skill="'+id+'"><small>'+labels[id]+'</small><b></b><span></span></button>').join('') +
+    '<button type="button" data-cast-skill="'+id+'"></button>').join('') +
     '</div><p class="battle-passive"></p>';
   frame.append(squad, tray);
   const rows = [...squad.children].map(row => ({
@@ -53,6 +64,11 @@ export function mountBattleSkills(squad, dispatch) {
       if (!latest) return;
       slot = index;
       showingId = latest.party[index].id;
+      for (const button of activeButtons) {
+        const id = button.dataset.castSkill;
+        button.innerHTML = renderSkillIcon(showingId,id) + '<small>' + labels[id] + '</small><b></b><span></span>';
+      }
+      tray.querySelector('.battle-passive').innerHTML = renderSkillIcon(showingId,'passive') + '<span></span>';
       tray.hidden = false;
       squad.inert = true;
       pick.setAttribute('aria-expanded','true');
@@ -92,8 +108,7 @@ export function mountBattleSkills(squad, dispatch) {
     if (!hero || hero.id !== showingId) { close(false); return; }
     const skills = getHeroSkills(hero);
     const portrait = tray.querySelector('header img');
-    const source = squad.children[slot].querySelector('.face').src;
-    if (portrait.src !== source) portrait.src = source;
+    showCardPortrait(portrait,hero.id);
     setText(tray.querySelector('header strong'),hero.name);
     setText(tray.querySelector('header span'),!unlocked ? '手動施放' : hero.hold ? '已留招' : '自動施放中');
     for (const button of activeButtons) {
@@ -104,9 +119,11 @@ export function mountBattleSkills(squad, dispatch) {
       setText(button.querySelector('span'),status);
       button.setAttribute('aria-label',labels[data.id]+'，'+data.name+'，'+status+'。'+data.description);
       button.title = data.description;
-      button.disabled = view.readOnly || !playing || view.phase !== 'battle' || hero.hp <= 0 || cd > 0;
+      const unavailable = view.readOnly || !playing || view.phase !== 'battle' || hero.hp <= 0 || cd > 0;
+      if (unavailable && document.activeElement === button) back.focus({preventScroll:true});
+      button.disabled = unavailable;
     }
-    setText(tray.querySelector('.battle-passive'),'天生被動 · '+skills[3].name+'　'+skills[3].description);
+    setText(tray.querySelector('.battle-passive span'),'天生被動 · '+skills[3].name+'　'+skills[3].description);
   }
   return {update};
 }

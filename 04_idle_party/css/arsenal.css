@@ -102,3 +102,30 @@
 .ars-caption p {display:flex;flex-wrap:wrap;gap:2px 6px}
 .ars-caption p span {white-space:nowrap}
 .ars-caption p span+span {border-inline-start:1px solid #aaaee4;padding-inline-start:6px}
+
+#panel .ars-view-hero {position:absolute;inset:0 0 0 auto;width:56%;padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
+.ars-view-hero span {right:7px;bottom:7px}
+.ars-history li.ars-result-hero {padding:0}
+#panel .ars-result-hero button {display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 6px 3px 3px;text-align:start;font:inherit;color:#352446;border:1px solid #cebcd8;border-radius:4px;background:#f3ecf7;cursor:zoom-in}
+.ars-result-hero img {width:34px;height:34px;border-radius:3px}
+.ars-result-hero small {color:#5d416e;white-space:nowrap}
+
+#panel .recruit-mileage {margin:10px 0;padding:11px 13px;border:1px solid #c5b4d5;border-radius:9px;background:#f4edf8;color:#372747}
+.recruit-mileage>div {display:flex;justify-content:space-between;align-items:baseline;gap:9px}
+.recruit-mileage h4,.recruit-mileage p {margin:0}
+.recruit-mileage progress {display:block;width:100%;height:7px;margin:6px 0;accent-color:#795389}
+.recruit-mileage p,.recruit-rates-lead,.ars-target-rates {font-size:.83rem;line-height:1.5}
+.recruit-mileage small {font-size:.73rem;color:#614c70}
+#panel .recruit-rates-lead {margin:8px 0;color:#423350}
+.ars-targets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0;padding:0;border:0}
+.ars-targets legend {font-size:.85rem;font-weight:800;color:#463057;margin-bottom:4px}
+#panel .ars-targets button {display:flex;gap:5px;align-items:center;min-width:0;padding:5px;background:#faf5fc;color:#4b365b;border:1px solid #c9b7d4;border-radius:6px;text-align:left}
+#panel .ars-targets button[aria-pressed=true] {color:#fff4df;background:#413257;border:2px solid #b5843f;padding:4px}
+.ars-targets button img {width:clamp(30px,8vw,42px);height:auto;border-radius:4px}
+.ars-targets button span,.ars-targets button small,.ars-targets button strong {display:block;overflow-wrap:anywhere}
+.ars-targets button small {font-size:.62rem}
+.ars-targets button strong {font-size:.78rem;line-height:1.25}
+.ars-target-rates {list-style:none;padding:0;margin:8px 0;color:#453251}
+.ars-target-rates li {display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.ars-target-rates span {font-variant-numeric:tabular-nums}
+.ars-rates li:has(b:first-child) {grid-template-columns:minmax(4.2em,auto) 1fr 2.8em}

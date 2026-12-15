@@ -1,5 +1,6 @@
 body.entry-active {overflow:hidden}
 #entry-screen {
+ --entry-button-width:min(82%,320px);
  position:fixed;inset:0;z-index:15;margin:0;border:0;border-radius:0;
  width:100%;max-width:none;height:100%;height:100dvh;max-height:none;padding:0;
  background:#0c1b22;overflow:auto;color:#fff3d9;
@@ -8,8 +9,7 @@ body.entry-active {overflow:hidden}
 .entry-stage {
  position:relative;isolation:isolate;min-height:100%;box-sizing:border-box;display:flex;
  flex-direction:column;align-items:stretch;
- background:linear-gradient(180deg,#09181f60,transparent 30% 58%,#081719de),
- url('../assets/runtime/pic/waystation.webp') center 52% / cover no-repeat;
+ background:#241a37;
  padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(23px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
 }
 .entry-top {display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;color:#eae5d6}
@@ -45,12 +45,12 @@ body.entry-active {overflow:hidden}
  #entry-content {gap:8px}
 }
 #entry-screen[data-mode=title] .entry-stage {
- background-image:linear-gradient(0deg,#101727ed,rgba(21,20,40,.38) 24%,transparent 43%),url('../assets/runtime/pic/heroes-r2/kuroha-card.webp'),url('../assets/runtime/pic/waystation.webp');
- background-position:center,center 34%,center 52%;
+ background-image:linear-gradient(0deg,#101727ed,rgba(21,20,40,.38) 24%,transparent 43%),url('../assets/runtime/pic/heroes-r2/kuroha-card.webp');
+ background-position:center,center 34%;background-size:cover;
 }
 #entry-screen[data-mode=title] #entry-content {justify-content:flex-end;gap:clamp(3px,1.6vh,18px)}
 #entry-screen[data-mode=title] .entry-mark {width:min(80%,29vh,330px);margin:0}
-#entry-screen[data-mode=title] .entry-actions {width:min(82%,320px);padding-bottom:min(1.5vh,12px)}
+#entry-screen[data-mode=title] .entry-actions {width:var(--entry-button-width);padding-bottom:min(1.5vh,12px)}
 #entry-screen[data-mode=title] .entry-primary {border-radius:30px}
 #entry-screen[data-mode=title] .entry-dismiss {text-shadow:0 1px 4px #000;margin-top:1px}
 .entry-troop figcaption strong,.entry-troop figcaption span {display:block}
@@ -164,3 +164,19 @@ body.entry-active {overflow:hidden}
 #entry-screen[data-mode=title] #entry-music {display:block;margin-inline-start:auto;flex:none;min-height:44px;padding:0 10px;background:#211934ea;color:#ffe2f4;border:1px solid #b994c0;border-radius:8px 3px;font:700 12px/1.2 system-ui}
 #entry-screen[data-mode=title] #entry-music[aria-pressed=false] {background:#332942;color:#e2d3ea}
 #entry-music:focus-visible {outline:2px solid #ffdc7e;outline-offset:2px}
+
+/* Returning players read their receipt at the right and continue using the title-size control. */
+#entry-screen[data-mode="return"] #entry-home {display:none}
+#entry-screen[data-mode="return"] .entry-card {
+  display:flex;flex-direction:column;align-items:flex-end;text-align:end;gap:3px;
+}
+#entry-screen[data-mode="return"] .entry-rewards {justify-content:flex-end}
+#entry-screen[data-mode="return"] .entry-fold {width:100%;margin:0}
+#entry-screen[data-mode="return"] .entry-fold summary {
+  justify-content:flex-end;width:max-content;max-width:100%;margin-inline-start:auto;
+}
+#entry-screen[data-mode="return"] .entry-detail-body {text-align:start}
+#entry-screen[data-mode="return"] .entry-card>.entry-primary.expedition-pass {
+  flex:none;width:var(--entry-button-width);max-width:320px;min-height:52px;
+  align-self:flex-end;margin:3px 0 0;aspect-ratio:610/162;
+}

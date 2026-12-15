@@ -1,4 +1,6 @@
-import {STONES_PER_DRAW} from './shop.js?v=20261215-r2';
+import {STONES_PER_DRAW} from './shop.js?v=20261215-R3';
+
+import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3';
 
 const weapons = [
   {id:'trail-knife', name:'驛路短刀', rarity:'N', attack:1},
@@ -12,30 +14,43 @@ const weaponById = new Map(weapons.map(item => [item.id, item]));
 const PITY_MAX = 10;
 const PERIOD = 14 * 24 * 60 * 60 * 1000;
 const EPOCH = Date.parse('2026-12-14T00:00:00+08:00');
-const featuredHeroes = [
-  {id:'yaocen', name:'曜岑・裂航', rarity:'SSR', alternate:'bear'},
-  {id:'kuroha', name:'梨栖・玄羽', rarity:'UR', alternate:'neon'}
-];
+// Content releases explicitly select the next edition. Owned heroes stay in the roster.
+const heroEdition = {
+  id:'star-court-01',
+  targets:[
+    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'},
+    {id:'selevna', name:'星宮・賽蕾芙娜', rarity:'UR'}
+  ]
+};
 
-export function getBannerInfo(kind, now = Date.now()) {
+export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEdition) {
   if (!['weapon','limited','featured'].includes(kind)) return null;
+  const price = STONES_PER_DRAW;
+  if (kind === 'featured') {
+    const targets = edition.targets;
+    const featured = targetId === undefined ? targets[0] : targets.find(hero => hero.id === targetId);
+    if (!featured) return null;
+    const other = targets.find(hero => hero.id !== featured.id);
+    const rates = [{rarity:'N',rate:60},{rarity:'R',rate:25},{rarity:'SR',rate:5}];
+    for (const hero of targets) {
+      const row = rates.find(tier => tier.rarity === hero.rarity);
+      if (row) row.rate += 10 / targets.length;
+      else rates.push({rarity:hero.rarity,rate:10 / targets.length});
+    }
+    return {id:'featured:'+edition.id, kind, name:'限定角色池', start:null, end:null, price, pityMax:PITY_MAX,
+      highRate:10, targets, featured:{...featured,alternate:other?.id || featured.id}, rates};
+  }
   const period = Math.floor((Number(now) - EPOCH) / PERIOD);
   if (!Number.isFinite(period)) return null;
   const rotation = ((period % 2) + 2) % 2;
   const permanent = kind === 'weapon';
-  const heroPool = kind === 'featured';
-  const featured = heroPool ? featuredHeroes[rotation]
-    : weaponById.get(permanent ? 'astral-bow' : ['tide-glaive','well-scepter'][rotation]);
-  const mainRates = heroPool
-    ? [{rarity:'N',rate:60},{rarity:'R',rate:25},{rarity:'SR',rate:5}]
-    : [{rarity:'N',rate:50},{rarity:'R',rate:35},{rarity:'SR',rate:10}];
+  const featured = weaponById.get(permanent ? 'astral-bow' : ['tide-glaive','well-scepter'][rotation]);
+  const rates = [{rarity:'N',rate:50},{rarity:'R',rate:35},{rarity:'SR',rate:10},{rarity:'SSR',rate:5}];
   return {
-    id:permanent ? 'weapon' : kind + ':' + period, kind,
-    name:permanent ? '常駐武器池' : heroPool ? '限時角色精選' : '限定武器池',
+    id:permanent ? 'weapon' : kind + ':' + period, kind, name:permanent ? '常駐武器池' : '限定武器池',
     start:permanent ? null : EPOCH + period*PERIOD, end:permanent ? null : EPOCH + (period+1)*PERIOD,
-    price:STONES_PER_DRAW, pityMax:PITY_MAX, featured:{...featured},
-    rates:[...mainRates,{rarity:featured.rarity,rate:heroPool ? 10 : 5}].map(tier => ({
-      ...tier, weaponName:heroPool ? null : (tier.rarity === featured.rarity ? featured.name : weapons.find(item => item.rarity === tier.rarity).name)
+    price, pityMax:PITY_MAX, featured:{...featured}, rates:rates.map(tier => ({
+      ...tier, weaponName:tier.rarity === featured.rarity ? featured.name : weapons.find(item => item.rarity === tier.rarity).name
     }))
   };
 }
@@ -91,7 +106,7 @@ export function assignOwnedCopy(state, itemsById, counts, owners, copyId, heroId
   const copy = Number(raw), item = itemsById.get(id);
   if (!item || !Number.isSafeInteger(copy) || copy < 1 || copyId !== id + ':' + copy || copy > (counts?.[id] || 0))
     return {ok:false,message:'未持有這件裝備。'};
-  if (heroId !== '' && (!state.owned.includes(heroId) || heroId === 'queen')) return {ok:false,message:'請選擇已招募的隊員。'};
+  if (heroId !== '' && !state.owned.includes(heroId)) return {ok:false,message:'請選擇已招募的隊員。'};
   const previous = Object.keys(owners).find(owner => owners[owner] === copyId);
   if (previous === heroId || (!previous && !heroId)) return {ok:false,message:'裝備沒有變動。'};
   if (previous) delete owners[previous];
@@ -116,9 +131,9 @@ function sampleTier(info, pity, random) {
   return info.featured.rarity;
 }
 
-export function drawBanner(state, payload, random, roster, grantHero, now = Date.now()) {
+export function drawBanner(state, payload, random, roster, grantHero, now = Date.now(), edition = heroEdition) {
   const {kind, count, bannerId} = payload;
-  const info = getBannerInfo(kind, now);
+  const info = getBannerInfo(kind, now, payload.targetId, edition);
   if (!info || (count !== 1 && count !== 10)) return {ok:false,message:'請選擇有效卡池與抽數。'};
   if (bannerId !== undefined && bannerId !== info.id) return {ok:false,message:'卡池已輪替，請確認新卡池後再抽。'};
   if (state.readOnly || (state.stones ?? 0) < info.price * count) return {ok:false,message:'無法扣款，請確認星石與分頁狀態。'};
@@ -127,21 +142,24 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   let pity = state.bannerPity[kind] || 0;
   const results = [];
   for (let index=0; index<count; index++) {
-    const rarity = sampleTier(info, pity, random);
-    const high = rarity === info.featured.rarity;
+    const milestone = kind === 'featured' && countRecruitRoll(state, 'featured');
+    const rarity = milestone ? info.featured.rarity : sampleTier(info, pity, random);
+    const high = kind === 'featured' ? info.targets.some(target => target.rarity === rarity) : rarity === info.featured.rarity;
     pity = high ? 0 : pity + 1;
     if (kind === 'featured') {
       let hero;
       if (high) {
-        const featured = state.featuredGuaranteed === true || random() < 0.5;
-        const id = featured ? info.featured.id : info.featured.alternate;
+        const selected = milestone || state.featuredGuaranteed === true || random() < 0.5;
+        const id = selected ? info.featured.id : info.featured.alternate;
         hero = roster.find(item => item.id === id);
-        state.featuredGuaranteed = !featured;
+        state.featuredGuaranteed = hero.id !== info.featured.id;
       } else {
-        const tier = roster.filter(item => item.rarity === rarity);
-        hero = tier[Math.floor(random() * tier.length)];
+        const tier = roster.filter(item => !item.limitedOnly && item.rarity === rarity);
+        hero = tier[Math.min(tier.length - 1,Math.floor(random() * tier.length))];
       }
-      results.push({rewardType:'hero',...grantHero(state, hero, 'featured')});
+      const result = {rewardType:'hero', ...grantHero(state, hero, 'featured')};
+      if (milestone) result.milestone = 200;
+      results.push(result);
     } else {
       const weapon = high ? info.featured : weapons.find(item => item.rarity === rarity);
       addWeapon(state, weapon.id);
@@ -150,7 +168,7 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   }
   state.bannerPity[kind] = pity;
   state.bannerHistory ??= {};
-  state.bannerHistory[kind] = {bannerId:info.id, names:results.map(item => (
+  state.bannerHistory[kind] = {bannerId:info.id, ids:results.map(item => (item.hero || item.weapon).id), names:results.map(item => (
     item.hero ? item.hero.name + (item.duplicate ? '（重複 +20 金幣）' : '') : item.weapon.name
   ))};
   return {ok:true,kind,bannerId:info.id,results,message:info.name + '完成 ' + count + ' 抽。'};

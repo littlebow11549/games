@@ -1,6 +1,7 @@
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-r2';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-r2';
-import {prepareDailyClaim} from './daily-rewards.js?v=20261215-r2';
+import {seasonKeys} from './season.js?v=20261215-R3';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3';
+import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -60,8 +61,8 @@ async function leaseCoordinator() {
   };
 }
 
-export async function openSession({dev = false, preview = false} = {}) {
-  const key = dev ? 'idle_party.save.dev.v1' : preview ? 'idle_party.save.preview.v1' : 'idle_party.save.v1';
+export async function openSession({dev = false, preview = false, deviceUid} = {}) {
+  const key = seasonKeys({dev,preview}).save;
   const lockKey = key + '.writer';
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
@@ -71,7 +72,7 @@ export async function openSession({dev = false, preview = false} = {}) {
     const raw = localStorage.getItem(key);
     if (raw) {
       const saved = JSON.parse(raw);
-      if (saved.version === 1 && saved.dev === dev) {
+      if (saved.version === 1 && saved.dev === dev && (!deviceUid || deviceUid === saved.deviceUid)) {
         // The original version-one saves predate the simulated star-stone wallet.
         saved.stones ??= 0;
         if (dev) saved.owned = reviewOwned(saved.owned);
@@ -80,6 +81,7 @@ export async function openSession({dev = false, preview = false} = {}) {
       }
       throw new Error('遠征存檔版本無法讀取');
     }
+    if (deviceUid) throw new Error('找不到此裝置的本季存檔');
     return createState(dev);
   };
   const writable = () => writer && !closed && (!lease || lease.valid());

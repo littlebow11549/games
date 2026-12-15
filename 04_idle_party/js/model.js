@@ -1,11 +1,13 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
-import {recommendFormation} from './formation.js?v=20261215-r2';
-import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-r2';
-import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-r2';
-import {DUNGEONS, getDungeon} from './dungeons.js?v=20261215-r2';
-import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-r2';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-r2';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-r2';
+import {applyDeviceCredits} from './device-credits.js?v=20261215-R3';
+import {recommendFormation} from './formation.js?v=20261215-R3';
+import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3';
+import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3';
+import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3';
+import {DUNGEONS, getDungeon} from './dungeons.js?v=20261215-R3';
+import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -18,10 +20,11 @@ const profiles = [
   ['neon', '霓嵐・赫絲', 'UR', 'back', '霓光突襲', '霓光連擊', 8, 92, 12, 1],
   ['yaocen', '曜岑・裂航', 'SSR', 'front', '破甲突擊', '裂道衝刺', 8, 106, 10, 9],
   ['kuroha', '梨栖・玄羽', 'UR', 'back', '心靈療癒師', '心櫻療癒', 13, 90, 5, 18],
-  ['queen', '瑟菲菈・創星女王', 'RAINBOW', 'back', '星圖典藏', '創星', 0, 0, 0, 5]
+  ['queen', '瑟菲菈・創星女王', 'RAINBOW', 'back', '創星攻擊手', '創星之矢', 8, 99, 18, 5, true],
+  ['selevna', '星宮・賽蕾芙娜', 'UR', 'back', '星術治療師', '星泉祝禱', 9, 112, 6, 2, true]
 ];
-export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId]) =>
-  ({id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId}));
+export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly = false]) =>
+  ({id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly}));
 const byId = Object.fromEntries(ROSTER.map(hero => [hero.id, hero]));
 const starters = ['pot', 'bear', 'flag', 'medic'];
 export const PITY_MAX = 10;
@@ -32,6 +35,7 @@ const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
 // Existing v1 saves store the old linear threshold inside active party members.
 export function normalizeTraining(state) {
   migrateRecruitCopies(state, ROSTER);
+  ensureRecruitMileage(state);
   for (const hero of state.party) hero.xpNext = xpNeeded(hero.level);
   if (state.xpRemainder > 0) {
     for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
@@ -49,7 +53,7 @@ function makeMember(state, id, slot) {
 }
 
 export function reviewOwned(existing = []) {
-  const recruitable = ROSTER.filter(hero => hero.rarity !== 'RAINBOW').map(hero => hero.id);
+  const recruitable = ROSTER.map(hero => hero.id);
   return [...new Set([...existing, ...recruitable])];
 }
 
@@ -90,7 +94,7 @@ function normalAttack(state, hero) {
 
 export function getTrainingQuote(state, id) {
   const profile = byId[id];
-  if (!profile || profile.rarity === 'RAINBOW' || !state.owned.includes(id))
+  if (!profile || !state.owned.includes(id))
     return {ok:false, message:'請選擇已招募的隊員'};
   const member = state.party.find(h => h.id === id);
   const hero = member || makeMember(state, id, -1);
@@ -224,6 +228,7 @@ function win(state) {
 function heal(ally, fraction, casterId) {
   let amount = Math.round(ally.maxHp * fraction);
   if (casterId === 'medic') amount += 2;
+  if (casterId === 'selevna') amount += 4;
   if (casterId === 'kuroha' && ally.hp < ally.maxHp * 0.5) amount = Math.round(amount * 1.15);
   ally.hp = Math.min(ally.maxHp, ally.hp + amount);
 }
@@ -242,13 +247,14 @@ export function refreshCombatMember(hero) {
 }
 
 function castExtra(state, hero, skill) {
-  if (!skill || hero.rarity === 'RAINBOW' || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
+  if (!skill || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
   const enemy = state.enemy;
   const power = normalAttack(state, hero);
   let ally;
   switch (skill.effect) {
     case 'hit': enemy.hp -= power * 2; break;
     case 'burst': enemy.hp -= power * 4; break;
+    case 'starfall': enemy.hp -= power * 6; break;
     case 'pierce': enemy.hp -= power * (enemy.mechanic === 'armor' ? 5 : 3); break;
     case 'interrupt':
     case 'break':
@@ -276,7 +282,6 @@ function castExtra(state, hero, skill) {
 
 function cast(state, hero, id = 'primary') {
   if (id !== 'primary') return castExtra(state, hero, getExtraSkill(hero, id));
-  if (hero.rarity === 'RAINBOW') return false;
   if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
   const enemy = state.enemy;
   let targetSlot;
@@ -288,10 +293,13 @@ function cast(state, hero, id = 'primary') {
       enemy.hp -= Math.round(power * (enemy.mechanic === 'armor' ? 1.5 : 1));
       break;
     }
+    case 'queen': enemy.hp -= hero.attack * 3 + hero.level * 4; break;
     case 'medic':
+    case 'selevna':
     case 'kuroha': {
       const ally = weakestAlly(state);
       let fraction = 0.2;
+      if (hero.id === 'selevna') fraction = 0.4;
       if (hero.id === 'kuroha') fraction = ally.hp / ally.maxHp <= 0.35 ? 0.45 : 0.35;
       heal(ally, fraction, hero.id);
       targetSlot = ally.slot;
@@ -353,7 +361,7 @@ function releaseBossSkill(state, living) {
 
 function autoCast(state, hero) {
   if (hero.hold || !isSkillAutoUnlocked(state)) return;
-  const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : 0;
+  const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : hero.id === 'selevna' ? 0.8 : 0;
   if (hero.cd <= 0 && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
     if (cast(state, hero)) return;
   }
@@ -372,6 +380,7 @@ function autoCast(state, hero) {
 function innateAttackBonus(state, hero) {
   const enemy = state.enemy;
   if (hero.id === 'bear' && hero.hp < hero.maxHp / 2) return 3;
+  if (hero.id === 'queen' && state.mark > 0) return 6;
   if (hero.id === 'flag' && state.mark > 0) return 2;
   if (hero.id === 'nilo' && enemy.windup > 0) return 3;
   if (hero.id === 'neon' && enemy.hp < enemy.maxHp / 2) return 4;
@@ -481,9 +490,11 @@ const fail = message => ({ok:false,message});
 const success = message => ({ok:true,message});
 
 function recruitOnce(state, random, currency) {
+  const guaranteed = countRecruitRoll(state, 'permanent');
   const roll = random() * 100;
   let rarity = 'UR';
-  if (state.pity === PITY_MAX - 1) rarity = roll < 80 ? 'SSR' : 'UR';
+  if (guaranteed) rarity = 'UR';
+  else if (state.pity === PITY_MAX - 1) rarity = roll < 80 ? 'SSR' : 'UR';
   else {
     let boundary = 0;
     for (const [tier, rate] of Object.entries(DRAW_RATES)) {
@@ -491,10 +502,12 @@ function recruitOnce(state, random, currency) {
       if (roll < boundary) { rarity = tier; break; }
     }
   }
-  const pool = ROSTER.filter(h => h.rarity === rarity);
+  const pool = ROSTER.filter(h => h.rarity === rarity && !h.limitedOnly);
   const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
   state.pity = ['UR','SSR'].includes(rarity) ? 0 : state.pity + 1;
-  return grantRecruit(state, recruit, currency);
+  const result = grantRecruit(state, recruit, currency);
+  if (guaranteed) result.milestone = 100;
+  return result;
 }
 
 function grantRecruit(state, recruit, currency) {
@@ -511,9 +524,18 @@ function grantRecruit(state, recruit, currency) {
   return {hero:recruit, duplicate, message, ...(breakthrough ? {breakthrough} : {})};
 }
 
+export function canPlaceMember(state, id, slot) {
+  const dest = Number.isInteger(slot) && state.party[slot];
+  const candidate = byId[id];
+  return Boolean(!state.readOnly && state.phase !== 'battle' && state.sideRun?.status !== 'battle' &&
+    dest && candidate && dest.id !== id &&
+    candidate.row === dest.row && state.owned.includes(id));
+}
+
 export function act(state, type, payload = {}, random = Math.random) {
   const hero = state.party[payload.slot];
   switch (type) {
+    case 'applyDeviceCredits': return applyDeviceCredits(state,payload);
     case 'hold':
       if (!hero) return fail('未選擇隊員');
       if (!isSkillAutoUnlocked(state)) return fail('首通 200 m 後可切換自動與留招');
@@ -552,10 +574,18 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'swap': {
       const candidate = byId[payload.id];
-      if (state.phase === 'battle') return fail('交戰中，請在行軍或敗退時換人');
-      if (!hero || !candidate || candidate.rarity === 'RAINBOW' || !state.owned.includes(candidate.id) || candidate.row !== hero.row)
+      if (state.phase === 'battle' || state.sideRun?.status === 'battle') return fail('交戰中，請在行軍或敗退時換人');
+      if (!canPlaceMember(state, payload.id, payload.slot))
         return fail('請選擇已持有且同排的隊員');
-      if (state.party.some(h => h.id === candidate.id)) return fail('這名隊員已上陣');
+      if (payload.partyIds && !state.party.every((member,i)=>member.id === payload.partyIds[i]))
+        return fail('隊伍已變更，請重新選擇席位');
+      const origin = state.party.findIndex(member => member.id === candidate.id);
+      if (origin >= 0) {
+        const moving = state.party[origin];
+        state.party[origin] = {...hero, slot:origin};
+        state.party[payload.slot] = {...moving, slot:payload.slot};
+        return success(candidate.name + ' 與' + hero.name + ' 對調席位');
+      }
       state.party[hero.slot] = makeMember(state, candidate.id, hero.slot);
       return success(candidate.name + ' 加入隊伍');
     }
@@ -580,14 +610,14 @@ export function act(state, type, payload = {}, random = Math.random) {
     case 'topUp':
       return topUp(state, payload.id);
     case 'draw':
-      if (!state.tickets) return fail('需要一張里程券');
+      if (state.readOnly || !state.tickets) return fail('需要一張里程券');
       state.tickets--;
       return {ok:true, ...recruitOnce(state, random, 'ticket')};
     case 'stoneDraw': {
       const {count} = payload;
       if (count !== 1 && count !== 10) return fail('請選擇單抽或十連招募。');
       const cost = count * STONES_PER_DRAW;
-      if ((state.stones ?? 0) < cost) return fail('星石不足。');
+      if (state.readOnly || (state.stones ?? 0) < cost) return fail('星石不足。');
       state.stones -= cost;
       const results = Array.from({length:count}, () => recruitOnce(state, random, 'stone'));
       if (count === 1) return {ok:true, ...results[0], results};

@@ -4,7 +4,7 @@ import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from '../js/hero-skil
 
 function battle(id) {
   const state = createState();
-  state.owned = ROSTER.filter(h => h.rarity !== 'RAINBOW').map(h => h.id);
+  state.owned = ROSTER.map(h => h.id);
   const profile = ROSTER.find(h => h.id === id);
   let slot = state.party.findIndex(h => h.id === id);
   if (slot < 0) {
@@ -23,7 +23,6 @@ for (const profile of ROSTER) {
   assert.deepEqual(skills.map(s => s.id), ids);
   assert.equal(new Set(skills.map(s => s.name)).size, 4);
   assert.ok(skills.every(s => s.description.length > 0));
-  if (profile.rarity === 'RAINBOW') continue;
   const {state,slot,hero} = battle(profile.id);
   state.recruitCopies = {[hero.id]:8};
   assert.equal(isSkillAutoUnlocked(state), false);
@@ -67,9 +66,9 @@ for (const bestDistance of [0, 100, 199, 200, 300]) {
   assert.ok(act(legacy,'cast',{slot,skillId:'secondary'}).ok);
   simulate(state,0.05);
   assert.ok(!state.events.some(e=>e.type === 'cast'));
-  state.owned.push('queen');
   state.phase='march';
-  assert.equal(act(state,'swap',{slot:2,id:'queen'}).ok,false);
+  assert.ok(act(state,'swap',{slot:2,id:'queen'}).ok);
+  assert.ok(act(state,'swap',{slot:2,id:'selevna'}).ok);
 }
 {
   const {state,slot,hero}=battle('pot');
@@ -122,4 +121,4 @@ for (const bestDistance of [0, 100, 199, 200, 300]) {
   simulate(state,.05);
   assert.equal(hero.attackTimer,.72*.92);
 }
-console.log('PASS: 11 formal skill sets, 30 casts, cooldowns, star stacking, innate passives, legacy saves, collection-only RAINBOW, manual/auto/hold at 200 m');
+console.log('PASS: 12 hero skill sets, 36 casts, cooldowns, star stacking, innate passives, legacy saves, both playable limited heroes, manual/auto/hold at 200 m');

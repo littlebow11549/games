@@ -1,8 +1,26 @@
-import { getDungeon } from './dungeons.js?v=20261215-r2';
-import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-r2';
+import { getDungeon } from './dungeons.js?v=20261215-R3';
+import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
+const paintedMembers = new Set([
+  'pot','bear','flag','medic','runner','runner-sr','nilo','neon','yaocen','kuroha','queen','selevna'
+]);
+const memberSheets = new Map();
+
+function drawMemberSheet(c, id, walking, acting, time) {
+  let sheet=memberSheets.get(id);
+  if(!sheet) {
+    sheet=new Image();
+    memberSheets.set(id,sheet);
+    sheet.src=new URL('../assets/runtime/pic/combat-r3/'+id+'.webp',import.meta.url).href;
+  }
+  if(!sheet.complete || sheet.naturalWidth!==512 || sheet.naturalHeight!==256)return;
+  const scale=.21, stride=walking?Math.sin(time*8):0;
+  ellipse(c,0,.4,9,2.7,'#26332e75');
+  c.translate(stride*.7,-Math.abs(stride)*1.3);
+  c.drawImage(sheet,acting?256:0,0,256,256,-128*scale,-240*scale,256*scale,256*scale);
+}
 const lanes = [-22,-13,-8,-5.4,-4.15,-3.8,-2.2,0,2.2,3.8,4.15,5.4,8,13,22];
 const turf = ['#405c4e','#425f51','#415d50','#496353','#4f6757'];
 const gravel = ['#a18e6a','#a4916c','#a79470','#a18c68','#aa9572'];
@@ -145,7 +163,38 @@ function drawRecruit(c,kind,time,marching,action){
   }
   c.restore();
 }
+function drawStarCaster(c,kind,time,marching,flash){
+  const queen=kind==='queen', hair=queen?'#f1e6ef':'#292b64', gold='#f6d080';
+  const sway=Math.sin(time*(marching?8:2.5));
+  c.save();
+  ellipse(c,0,0,11,2.6,'#26392c70');
+  c.translate(0,-1-Math.abs(sway)*(marching?1.2:.45));
+  if(queen){
+    c.save();c.translate(0,-25);c.rotate(-.36);
+    ring(c,0,0,16,7,'#e1c281',1.1);ring(c,0,0,13,9,'#b4d8f4',.65);c.restore();
+    polygon(c,[[-5,-33],[4,-35],[8,-30],[8,-23],[15+sway,-9],[9,-10],[12,-3],[1,-15],[-9,-5],[-6,-14],[-14,-8],[-9,-22]],hair,'#8c799d',.8);
+  }else{
+    for(const side of [-1,1]){
+      polygon(c,[[side*4,-33],[side*9,-35],[side*12,-30],[side*(13+sway),-18],[side*16,-12],[side*10,-15],[side*8,-22],[side*6,-29]],hair,'#221f49',.9);
+      ellipse(c,side*7,-32,1.5,1.6,gold);
+    }
+    stroke(c,[[6,-4],[12,-34]],gold,1.8);ellipse(c,12,-36,3.3,3.2,'#a6dcff');ring(c,12,-36,5.3,2.2,gold,.85);
+  }
+  polygon(c,[[-5,-26],[4,-26],[6,-19],[6,-14],[11,-4],[6,-5],[1,-2],[-3,-5],[-10,-3],[-6,-14],[-7,-22]],queen?'#c9b9fb':'#dce7ff','#534873',.9);
+  polygon(c,[[-3,-22],[3,-22],[4,-16],[1,-13],[-4,-16]],queen?'#efe2f3':'#424579',gold,.75);
+  for(const side of [-1,1]){
+    polygon(c,[[side*5,-15],[side*9,-7],[side*11,-4],[side*5,-6],[side*2,-9]],queen?(side<0?'#c5e4f5':'#f5c4df'):'#6d84bb',gold,.5);
+    stroke(c,[[side*4,-7],[side*(4+sway*.35),-.5]],'#f6e0d2',1.8);
+  }
+  ellipse(c,0,-28.5,4.9,5.5,'#f9d5c9');
+  polygon(c,[[-5,-26],[-6,-32],[-3,-35],[3,-35],[6,-32],[5,-27],[3,-31],[1,-29],[-1,-30],[-3,-27]],hair,'#665674',.6);
+  stroke(c,[[1,-28],[3,-28.5]],queen?'#935989':'#535b9c',.75);
+  if(queen) polygon(c,[[-5,-33],[-6,-37],[-2,-35],[0,-39],[2,-35],[6,-37],[5,-33]],gold,'#765c55',.55);
+  if(flash>0) ring(c,queen?-7:12,-30,4+flash*4,3+flash*2,queen?'#ffcadf':'#b8f4f6',1.2);
+  c.restore();
+}
 function figure(c,kind,time,marching,flash){
+  if(kind==='queen'||kind==='selevna'){drawStarCaster(c,kind,time,marching,flash);return;}
   if(kind==='yaocen'||kind==='kuroha'){drawRecruit(c,kind,time,marching,flash);return;}
   const medic=kind==='medic', banner=kind==='banner', bear=kind==='bear', pot=kind==='pot';
   const cloak=medic?'#8db5a5':banner?'#758daa':bear?'#795a3d':pot?'#a65640':kind==='runner'?'#659ba8':kind==='runner-sr'?'#527ca9':kind==='neon'?'#54436d':'#71805c';
@@ -220,6 +269,7 @@ function beast(c,elite,t,wind,badger){
   }
 }
 function identity(member,slot){
+  if(member.id==='queen'||member.id==='selevna') return member.id;
   const key=(member.name||'')+' '+(member.id||'')+' '+(member.skill||'');
   if(member.id==='yaocen'||member.id==='kuroha'||member.id==='nilo'||member.id==='neon'||member.id?.startsWith('runner'))return member.id;
   if(/陶|鍋|pot|tao/i.test(key))return 'pot';
@@ -306,15 +356,16 @@ function sceneEvents(){
 }
 export function createScene(canvas, {stageArt = null} = {}){
   const c=canvas.getContext('2d',{alpha:false});
-  const companion=new Image();
-  companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
-  const backdrop=document.createElement('canvas');
+  const companion=stageArt ? null : new Image();
+  if(companion)companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
+  const backdrop=stageArt ? null : document.createElement('canvas');
   const landscape=document.createElement('canvas');
   const terrain=landscape.getContext('2d',{alpha:false});
   let landscapeTravel=NaN;
   const stageImage=stageArt ? new Image() : null;
+  let stageReady=false;
   if(stageImage) {
-    stageImage.onload=()=>{landscapeTravel=NaN;};
+    stageImage.onload=()=>{stageReady=true;landscapeTravel=NaN;previousFrame=-Infinity;};
     stageImage.src=stageArt;
   }
   const props=new Map();
@@ -349,8 +400,18 @@ export function createScene(canvas, {stageArt = null} = {}){
     previousPhase=state.phase;previousSeq=state.lastEvent?.seq;previousFrame=now;
     if(resized){
       Object.assign(view,{w,h,dpr});canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-      backdrop.width=canvas.width;backdrop.height=canvas.height;landscape.width=canvas.width;landscape.height=canvas.height;landscapeTravel=NaN;
-      const bg=backdrop.getContext('2d');bg.scale(dpr,dpr);sky(bg,w,h);
+      landscape.width=canvas.width;landscape.height=canvas.height;landscapeTravel=NaN;
+      if(backdrop){
+        backdrop.width=canvas.width;backdrop.height=canvas.height;
+        const bg=backdrop.getContext('2d');bg.scale(dpr,dpr);sky(bg,w,h);
+      }
+    }
+    if(stageImage && !stageReady){
+      // The finished battle painting is the only backdrop for this expedition.
+      c.setTransform(dpr,0,0,dpr,0,0);
+      c.fillStyle='#282139';
+      c.fillRect(0,0,w,h);
+      return;
     }
     if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;}
     c.setTransform(dpr,0,0,dpr,0,0);
@@ -363,7 +424,7 @@ export function createScene(canvas, {stageArt = null} = {}){
     if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045){
       landscapeTravel=travel;
       terrain.setTransform(dpr,0,0,dpr,0,0);
-      if(stageImage?.naturalWidth){
+      if(stageImage){
         // Cover the actual battle canvas while preserving the painted aspect ratio.
         const fit=Math.max(w/stageImage.naturalWidth,h/stageImage.naturalHeight);
         const width=stageImage.naturalWidth*fit, height=stageImage.naturalHeight*fit;
@@ -433,7 +494,12 @@ export function createScene(canvas, {stageArt = null} = {}){
           c.translate((ep[0]-p[0])*beat*.18/s,(ep[1]-p[1])*beat*.18/s);
         }
         if(member.hp<=0){c.globalAlpha=.48;c.rotate(-.51);}
-        figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));c.restore();
+        if(paintedMembers.has(member.id)) {
+          drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73);
+        } else {
+          figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
+        }
+        c.restore();
         if(fighting&&member.maxHp>0){
           const bw=Math.max(13,s*16), y=p[1]+s*2.2;
           c.fillStyle='#273d36';c.fillRect(p[0]-bw*.5,y,bw,2.6);
@@ -468,7 +534,7 @@ export function createScene(canvas, {stageArt = null} = {}){
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
     // A trailing companion occupies the gap below the rear row during marches.
     // Very short playfields leave this area to the distance and pause controls.
-    if(walking && h>=200 && companion.naturalWidth && pos[2] && pos[3]){
+    if(walking && h>=200 && companion?.complete && companion.naturalWidth && pos[2] && pos[3]){
       const size=Math.min(35,Math.max(24,h*.095));
       const x=Math.max(w*.37,Math.min(w*.63,(pos[2][0]+pos[3][0])*.5));
       const behindShadow=p=>p[1]+Math.min(p[2]*.061,h*.004)*3.4;
@@ -486,6 +552,27 @@ export function createScene(canvas, {stageArt = null} = {}){
       c.save();c.globalAlpha=ease;
       if(e.type==='cast'){
         const kind=identity(party.find(m=>m.slot===e.slot)||{},e.slot), self=kind==='medic'||kind==='pot';
+        if(kind==='selevna'){
+          const targets=Number.isInteger(e.targetSlot) ? [pos[e.targetSlot]] : pos;
+          for(const ally of targets){
+            if(!ally)continue;
+            const x=ally[0],y=ally[1]-ally[2]*(.8+t*.35),r=3+t*8;
+            ring(c,x,y,r,r*.42,'#a5e3fd',1.5);
+            stroke(c,[[x,y-r*.65],[x,y+r*.65]],'#ecfff6',1.5);
+            stroke(c,[[x-r*.45,y],[x+r*.45,y]],'#ecfff6',1.5);
+          }
+          c.restore();continue;
+        }
+        if(kind==='queen'){
+          const x=target[0],y=target[1],r=3+t*11;
+          stroke(c,[source,[(source[0]+x)*.5,(source[1]+y)*.5-6],[x,y]],'#f5c9f4',1.7);
+          ring(c,x,y,r,r*.64,'#efd68d',1.2);
+          for(let j=0;j<4;j++){
+            const a=j*TAU/4+t*.75;
+            stroke(c,[[x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6],[x+Math.cos(a)*(r+4),y+Math.sin(a)*(r+4)]],j%2?'#a8e8fb':'#f8bbed',1.45);
+          }
+          c.restore();continue;
+        }
         if(kind==='kuroha'){
           // Older snapshots may lack a target. Only draw the locket's glow in that case.
           const ally=pos[e.targetSlot];
@@ -525,5 +612,5 @@ export function createScene(canvas, {stageArt = null} = {}){
     }
 
   }
-  return {render,destroy(){destroyed=true;props.clear();events.effects.length=0;backdrop.width=1;landscape.width=1;}};
+  return {render,destroy(){destroyed=true;props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
 }

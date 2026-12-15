@@ -1,4 +1,4 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-r2';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-R3';
 
 export const GEAR_SLOTS = [
   {id:'head', label:'頭飾'}, {id:'cloak', label:'披肩'}, {id:'hands', label:'手套'},

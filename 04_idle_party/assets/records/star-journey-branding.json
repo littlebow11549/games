@@ -102,6 +102,7 @@
       960
     ],
     "runtime_bytes": 821092,
-    "runtime_sha256": "07e6f65bfa8bdbea837da128ae9d8ad458b6979029087c1e1c17c46ddb80e1f6"
+    "runtime_sha256": "07e6f65bfa8bdbea837da128ae9d8ad458b6979029087c1e1c17c46ddb80e1f6",
+    "retiredIn": "20261215-R2.1"
   }
 ]

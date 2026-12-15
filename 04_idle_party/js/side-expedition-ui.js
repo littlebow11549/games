@@ -1,7 +1,8 @@
-import {createScene} from './scene.js?v=20261215-r2';
-import {expeditions} from './side-expeditions.js?v=20261215-r2';
-import {GEAR} from './equipment.js?v=20261215-r2';
-import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-r2';
+import {createScene} from './scene.js?v=20261215-R3';
+import {expeditions} from './side-expeditions.js?v=20261215-R3';
+import {GEAR} from './equipment.js?v=20261215-R3';
+import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-R3';
+import {renderSkillIcon} from './battle-skills-ui.js?v=20261215-R3';
 const scenes=new WeakMap();
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
 const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;
@@ -10,6 +11,19 @@ const zoneOf=run=>run.type==='explore' && run.route ? run.route : run.type;
 
 function clearCount(view, id) {
   return view.sideClears?.[id] || 0;
+}
+
+function renderMember(hero, slot, lock) {
+  const skills = getHeroSkills(hero);
+  const passive = skills.find(skill=>skill.id==='passive');
+  const casts = skills.filter(skill=>skill.id!=='passive').map(skill=>
+    '<button type="button" data-side-cast="'+skill.id+'" data-side-slot="'+slot+'"'+lock+'>'+
+    renderSkillIcon(hero.id,skill.id)+'<span>'+skill.name+'<small data-side-cooldown></small></span></button>'
+  ).join('');
+  const trait = passive ? '<p class="side-passive" title="'+passive.description+'">'+
+    renderSkillIcon(hero.id,passive.id)+'<span>天生被動 · '+passive.name+'</span></p>' : '';
+  return '<div class="side-member"><b>'+hero.name+'</b><small data-side-health></small><div>'+casts+'</div>'+
+    trait+'</div>';
 }
 
 function previewStage(section, view, id) {
@@ -66,8 +80,7 @@ export function showExpeditions(body,view) {
       if(run.status==='battle') {
         content='<div class="side-arena"><canvas class="side-field" data-art-zone="'+zone+'" aria-label="'+zoneNames[zone]+'，四人小隊與守衛的交戰及招式預警"></canvas>'+heading+'</div>'+
           '<div class="side-enemy"><strong>'+f.enemy.name+'</strong><progress aria-label="守衛生命" max="'+f.enemy.maxHp+'"></progress><span class="side-warning"></span></div>'+
-          '<div class="side-team">'+f.party.map((h,i)=>'<div class="side-member"><b>'+h.name+'</b><small data-side-health></small><div>'+
-          getHeroSkills(h).filter(s=>s.id!=='passive').map(s=>'<button data-side-cast="'+s.id+'" data-side-slot="'+i+'"'+lock+'>'+s.name+'</button>').join('')+'</div></div>').join('')+'</div>';
+          '<div class="side-team">'+f.party.map((hero,slot)=>renderMember(hero,slot,lock)).join('')+'</div>';
       } else if(run.status==='choice') {
         content='<div class="side-location"><img src="'+battleArt('explore')+'" alt="">'+heading+'</div>'+
           '<div class="side-choice-heading"><h3>井底出現兩條路</h3><p>選一道門，繼續探索。</p></div><div class="side-route-choices">'+
@@ -115,9 +128,10 @@ export function showExpeditions(body,view) {
     const h=f.party[i];
     row.querySelector('[data-side-health]').textContent=Math.ceil(h.hp)+' / '+h.maxHp+' HP';
     row.querySelectorAll('[data-side-cast]').forEach(button=>{
-      const skill=getHeroSkills(h).find(s=>s.id===button.dataset.sideCast);
-      const cd=Math.ceil(skillCooldown(h,skill.id));
-      button.textContent=skill.name+(cd>0?' '+cd+'s':'');
+      const cd=Math.ceil(skillCooldown(h,button.dataset.sideCast));
+      const counter = button.querySelector('[data-side-cooldown]');
+      const status = cd > 0 ? ' '+cd+' 秒' : '';
+      if (counter.textContent !== status) counter.textContent = status;
       button.disabled=view.readOnly||h.hp<=0||cd>0;
     });
   });
