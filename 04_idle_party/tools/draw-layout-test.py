@@ -81,6 +81,20 @@ def measurable(locator, label, card=False):
     return box
 
 
+def check_portrait_frame(surface, label):
+    geom = surface.evaluate("""el => {
+      const r = el.getBoundingClientRect(), f = document.body.getBoundingClientRect();
+      return {left:r.left, right:r.right, top:r.top, bottom:r.bottom,
+              frameLeft:f.left, frameRight:f.right, frameTop:f.top, frameBottom:f.bottom,
+              frameWidth:f.width, frameHeight:f.height, viewportWidth:innerWidth, viewportHeight:innerHeight};
+    }""")
+    assert geom['frameWidth'] <= geom['frameHeight'] + 1, (label, geom)
+    assert abs(geom['frameLeft'] + geom['frameRight'] - geom['viewportWidth']) <= 2, (label, geom)
+    assert geom['frameTop'] >= -1 and geom['frameBottom'] <= geom['viewportHeight'] + 1, (label, geom)
+    assert geom['left'] >= geom['frameLeft'] - 1 and geom['right'] <= geom['frameRight'] + 1, (label, geom)
+    assert geom['top'] >= geom['frameTop'] - 1 and geom['bottom'] <= geom['frameBottom'] + 1, (label, geom)
+
+
 def check_repeat(surface, label):
     measurements = []
     for count in (1, 10):
@@ -120,7 +134,8 @@ def check_ten(surface, label):
             assert detail.get('text') and detail['inside'] and detail['hit'] and detail['readable'] >= 8, (
                 label, number, detail)
         positions.append(box)
-    assert len({(round(p['x']), round(p['y'])) for p in positions}) == 10
+    assert len({round(p['x']) for p in positions}) == 2, (label, 'portrait columns')
+    assert len({round(p['y']) for p in positions}) == 5, (label, 'portrait rows')
     return positions
 
 
@@ -182,6 +197,7 @@ def run_case(page, size):
         tab = panel.locator(f'.atlas-tabs [data-open="{pool}"]').first
         tab.click()
         first, ten = pool_button(panel, pool, 1), pool_button(panel, pool, 10)
+        check_portrait_frame(panel, f'{size} {pool} purchase')
         initial = [measurable(first, f'{size} {pool} initial one'),
                    measurable(ten, f'{size} {pool} initial ten')]
         if pool == 'featured':
@@ -194,7 +210,24 @@ def run_case(page, size):
         ten.click()
         journal = opened_journal(page, 10)
         assert wallet(page) == before - 1600, (size, pool, 'ten wallet')
+        check_portrait_frame(journal, f'{size} {pool} journal')
         positions = check_ten(journal, f'{size} {pool} journal')
+        if pool == 'draw':
+            original = journal.locator('.journal-tile-art').first
+            original.click()
+            viewer = page.locator('#card-viewer:modal')
+            expect(viewer).to_be_visible()
+            check_portrait_frame(viewer, f'{size} original card art')
+            viewer.locator('[data-art-zoom]').click()
+            check_portrait_frame(viewer, f'{size} enlarged original card art')
+            if size == (390, 844):
+                for rotated_width, rotated_height in ((844,390),(390,844)):
+                    page.set_viewport_size({'width':rotated_width,'height':rotated_height})
+                    page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+                    check_portrait_frame(viewer, f'{rotated_width}x{rotated_height} rotated card art')
+                    expect(viewer).to_have_attribute('data-zoomed','true')
+            page.keyboard.press('Escape')
+            expect(original).to_be_focused()
         check_rarity_art(journal, width, seen_rarities)
         actions = check_repeat(journal, f'{size} {pool} journal')
         assert min(a['y'] for a in actions) >= max(p['bottom'] for p in positions) - 1, (size,pool,'actions cover cards')
@@ -204,6 +237,7 @@ def run_case(page, size):
         finish(page)
         result = panel.locator('.result-landing')
         expect(result).to_be_visible()
+        check_portrait_frame(panel, f'{size} {pool} settled result')
         check_ten(result, f'{size} {pool} finished')
         final_actions = check_repeat(result, f'{size} {pool} finished')
         if pool == 'draw':
@@ -214,6 +248,7 @@ def run_case(page, size):
         page.wait_for_timeout(550)
         result.locator('[data-repeat-count="1"]').click()
         single = opened_journal(page, 1)
+        check_portrait_frame(single, f'{size} {pool} single')
         check_repeat(single, f'{size} {pool} single')
         assert wallet(page) == before - 1760, (size,pool,'single wallet')
         if pool == 'featured' and width == 390:

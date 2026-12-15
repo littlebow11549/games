@@ -1,8 +1,8 @@
 /* The expedition ledger uses the same artwork at mobile and desktop widths. */
 dialog.summon-journal {
   --gold:#efcf91; --night:#211d32; --paper:#fff6dc;
-  box-sizing:border-box; width:min(412px,calc(100vw - 16px));
-  max-height:calc(100dvh - 16px); padding:0; margin:auto;
+  box-sizing:border-box; width:calc(var(--frame-width) - 12px); max-width:none;
+  max-height:calc(var(--frame-height) - 10px); padding:0; margin:auto;
   overflow:auto; overscroll-behavior:contain; border:1px solid #a88670; border-radius:15px;
   background:#241e32; color:var(--paper); box-shadow:0 18px 65px #0b061aa1;
   font-family:inherit; color-scheme:dark;
@@ -17,14 +17,14 @@ dialog.summon-journal {
 .journal-foot {border-top:1px solid #81685f;background:#241f32}
 .journal-count {font:700 .82rem ui-monospace,monospace;color:#ebd6ad}
 .journal-stage {min-height:230px;background:radial-gradient(ellipse at 55% 36%,#594760,#2e273d 68%,#211c31);position:relative;isolation:isolate}
-.journal-cover {height:min(55dvh,362px);min-height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
+.journal-cover {height:min(calc(var(--frame-height) * .55),362px);min-height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
 .journal-book {height:85%;max-width:78%;object-fit:contain;filter:drop-shadow(5px 14px 8px #120e21c9);animation:journal-open .75s cubic-bezier(.16,.87,.34,1) both}
 .journal-cover>.journal-seal {position:absolute;right:16%;bottom:12%;width:21%;filter:drop-shadow(0 0 9px #ecc9869e);animation:journal-mark .86s ease both}
 .journal-cover[data-omen="UR"]>.journal-seal {filter:drop-shadow(0 0 12px #ff92d4)}
 .journal-detail {padding:12px;position:relative;--glow:#c6bca9}
 .journal-detail[data-rarity="SSR"] {--glow:#f4cf7d;background:radial-gradient(ellipse at 50% 8%,#846446,#32273d 70%)}
 .journal-detail[data-rarity="UR"] {--glow:#ffb3de;background:radial-gradient(ellipse at 24% 0,#7e466c,#472e5b 47%,#27273d 84%)}
-.journal-frame {max-height:40dvh;aspect-ratio:1;position:relative;isolation:isolate;margin:0 auto;overflow:hidden;
+.journal-frame {max-height:calc(var(--frame-height) * .4);aspect-ratio:1;position:relative;isolation:isolate;margin:0 auto;overflow:hidden;
   border:2px solid var(--glow);border-radius:12px 3px;box-shadow:0 4px 14px #1712219c;background:#3d3851}
 .journal-detail .journal-art {display:block;width:100%;height:100%;object-fit:contain}
 .journal-detail .journal-weapon {padding:10%;box-sizing:border-box;background:radial-gradient(ellipse,#7b6684,#40394f)}
@@ -35,7 +35,7 @@ dialog.summon-journal {
 .journal-special .journal-seal {animation:journal-mark .55s ease-out both}
 .journal-caption {padding:10px 5px 0}
 .journal-tier {display:block;font-size:.79rem;letter-spacing:.1em;color:var(--glow);font-weight:750}
-.journal-name {margin:3px 0 4px;font:800 clamp(1.25rem,5vw,1.6rem)/1.14 serif;color:#fff6db}
+.journal-name {margin:3px 0 4px;font:800 clamp(1.25rem,calc(var(--frame-width) * .05),1.6rem)/1.14 serif;color:#fff6db}
 .journal-reward {color:#eee0d1;font-size:.82rem;line-height:1.45;margin:0}
 .journal-art {object-fit:cover}
 .journal-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px}
@@ -50,13 +50,12 @@ dialog.summon-journal {
 .journal-number {position:absolute;top:3px;left:3px;border-radius:2px;background:#221d30e6;color:#fff1cc;font:700 .63rem/1.3 monospace;padding:0 3px}
 .journal-mini {display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:1px 4px;min-width:0}
 .journal-mini-tier {font-size:.68rem;line-height:1.1;color:#f4d7a1}
-.journal-mini-name {font-size:clamp(.68rem,2.8vw,.82rem);line-height:1.2;overflow-wrap:anywhere;color:#fff2d8}
+.journal-mini-name {font-size:clamp(.68rem,calc(var(--frame-width) * .028),.82rem);line-height:1.2;overflow-wrap:anywhere;color:#fff2d8}
 .journal-mini-status {font-size:.64rem;color:#ddcddd}
 .journal-speech {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes journal-open {from{opacity:.3;transform:perspective(750px) rotateY(-36deg) rotate(-9deg) scale(.88)}to{opacity:1;transform:perspective(750px) rotateY(-6deg) rotate(-3deg)}}
 @keyframes journal-mark {from{opacity:.25;transform:translateY(5px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes journal-flare {0%{transform:translateX(-85%)}100%{transform:translateX(100%)}}
-@media(max-height:450px) {.journal-mast,.journal-foot{padding:3px 10px}.journal-stage{min-height:0}.journal-cover{min-height:0;height:43dvh}.journal-frame{max-height:32dvh}.journal-detail{padding:5px}.journal-caption{padding:3px 6px 0}}
 @media(prefers-reduced-motion:reduce) {.summon-journal *,.summon-journal *::before {animation:none!important}.journal-special .journal-frame::before{display:none}}
 .journal-token {position:absolute;width:min(14%,51px);left:50%;top:50%;transform:translate(-43%,-50%) rotate(-4deg);filter:drop-shadow(0 2px 5px #170d2c);animation:journal-token .65s ease both}
 .journal-detail[data-rarity="UR"] .journal-art {animation:journal-silhouette .65s ease-out both}
@@ -80,7 +79,6 @@ dialog.summon-journal {
 .summon-card[data-rarity=RAINBOW] {--rarity:#ffde9b;border-color:#c8c3ff;border-bottom-color:#9bf1df}
 
 /* Both the journal and the settled pool result use the paid cards in draw order. */
-dialog.summon-journal {width:min(736px,calc(100vw - 12px));max-height:calc(100dvh - 10px)}
 .journal-heading {min-width:0}
 .journal-pool,.result-pool {margin:2px 0 0;color:#e7cda2;font:650 .77rem/1.3 system-ui}
 .journal-stage:has(.journal-grid){min-height:0}
@@ -122,63 +120,15 @@ dialog.summon-journal {width:min(736px,calc(100vw - 12px));max-height:calc(100dv
 #panel .result-landing .journal-tile-art .journal-art-label {inset:auto 1px 3px auto;min-height:0;padding:1px 3px}
 #panel .result-landing .journal-tile img.journal-art {position:static;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 #panel .result-landing .journal-slot .ars-result-hero {display:contents}
-@media (max-width:519px) {
-  .journal-purchases .journal-buy {flex-direction:column;gap:1px}
-  .journal-grid {gap:4px;padding:6px}
-  .journal-mast,.journal-foot {padding:5px 10px}
-}
-@media (min-width:520px) {
-  body #panel[open]:has(.result-landing) {width:min(752px,100vw)}
-  .journal-grid:not(.journal-single) {grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px}
-  :is(.summon-journal,#panel .result-landing) .journal-grid:not(.journal-single) .journal-tile {
-    grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:3px;gap:2px;align-content:start
-  }
-  .journal-grid:not(.journal-single) .journal-tile .journal-art,
-  #panel .result-landing .journal-grid:not(.journal-single) .journal-tile img.journal-art {
-    width:100%;height:clamp(45px,12dvh,104px);max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 35%
-  }
-  :is(.summon-journal,#panel .result-landing) .journal-grid:not(.journal-single) .journal-tile-art {
-    inset:0 0 auto;width:100%;min-height:0;height:clamp(45px,12dvh,104px)
-  }
-  .journal-mini-name {font-size:.83rem}
-  .journal-mini {gap:2px}
-}
-@media (max-height:630px) and (max-width:519px) {
+.journal-purchases .journal-buy {flex-direction:column;gap:1px}
+.journal-grid {gap:4px;padding:6px}
+.journal-mast,.journal-foot {padding:5px 10px}
+@media (max-height:630px) {
   #panel:has(.result-landing) #panel-body {padding:5px}
   :is(dialog.summon-journal,#panel .result-landing) .journal-grid:not(.journal-single) .journal-tile {min-height:48px}
   .journal-grid:not(.journal-single) .journal-tile .journal-art {max-height:45px}
   .journal-mini {gap:0}
 }
-@media (orientation:landscape) and (max-height:460px) {
-  /* A short display needs two horizontal rows. Keep names and commands beside the pictures. */
-  body #panel[open]:has(.result-landing) {width:min(752px,100vw);--dock-height:44px}
-  #panel:has(.result-landing) .dialog-head {padding-block:0}
-  #panel:has(.result-landing) #panel-body {padding:3px 7px}
-  #panel:has(.result-landing) .panel-dock button {min-height:38px}
-  .journal-mast,.journal-foot {padding:2px 9px}
-  .journal-heading {display:flex;align-items:baseline;gap:7px}
-  .journal-repeat {padding:3px 8px;gap:2px}
-  .journal-purchases {gap:5px}
-  .journal-grid:not(.journal-single) {grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px}
-  :is(.summon-journal,#panel .result-landing) .journal-grid:not(.journal-single) .journal-tile {
-    grid-template-columns:clamp(21px,5.3vw,38px) minmax(0,1fr);grid-template-rows:1fr;gap:1px;min-height:47px;padding:1px
-  }
-  .journal-grid:not(.journal-single) .journal-tile .journal-art,
-  #panel .result-landing .journal-grid:not(.journal-single) .journal-tile img.journal-art {
-    width:100%;height:44px;max-height:44px;align-self:center;object-fit:cover
-  }
-  :is(.summon-journal,#panel .result-landing) .journal-grid:not(.journal-single) .journal-tile-art {
-    inset:0 auto 0 0;width:clamp(21px,5.3vw,38px);height:100%
-  }
-  .journal-grid:not(.journal-single) .journal-mini {padding:0 1px;gap:0}
-  .journal-mini-name {font-size:.70rem}
-  .journal-mini-tier,.journal-mini-status {font-size:.60rem}
-  .journal-detail {display:grid;grid-template-columns:clamp(80px,20vw,145px) 1fr;align-items:center;gap:12px}
-  .journal-detail .journal-frame {width:100%;max-height:29dvh}
-  .journal-caption {padding:0}
-  #panel .result-heading {padding-top:3px}
-}
-
 /* Keep a pool's original purchase controls in reach while the odds and roster scroll. */
 body #panel[open]:has(.pool-order:not([hidden])) {grid-template-rows:auto minmax(0,1fr) auto auto}
 #panel .pool-order:not([hidden]) {display:grid;gap:4px;padding:5px 10px 7px;border-top:1px solid #876d88;background:#35293e}
@@ -189,10 +139,6 @@ body #panel[open]:has(.pool-order:not([hidden])) {grid-template-rows:auto minmax
 #panel .pool-order-buttons button:disabled {color:#e1d9dc;background:#49434e;border-color:#817481}
 .pool-order-buttons strong,.pool-order-buttons small {display:block}
 .pool-order-buttons small {font-size:.70rem}
-@media(orientation:landscape) and (max-height:460px) {
-  body #panel[open]:has(.pool-order:not([hidden])) {width:min(752px,100vw)}
-  #panel .pool-order:not([hidden]) {padding:3px 8px;gap:2px}
-}
 #panel .result-identity {min-width:0}
 #panel .result-identity .result-pool {padding:2px 0 0}
 @media (max-height:630px) {
@@ -204,24 +150,4 @@ body #panel[open]:has(.pool-order:not([hidden])) {grid-template-rows:auto minmax
   #panel:has(.result-landing)>.dialog-head h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #panel:has(.result-landing)>.dialog-head #dismiss {min-width:39px;min-height:39px;padding:0 5px}
   #panel .result-heading {min-height:40px;padding:3px 49px 0 8px}
-}
-@media (orientation:landscape) and (max-height:350px) {
-  .journal-repeat {grid-template-columns:minmax(68px,auto) minmax(0,1fr);align-items:center;gap:5px}
-  .journal-wallet {max-width:107px;text-align:start;line-height:1.2}
-  .journal-repeat-message:not(:empty) {grid-column:1/-1}
-  .journal-mini-name {line-height:1.1}
-  .journal-grid:not(.journal-single) .journal-mini-status {font-size:.58rem}
-  .journal-foot {padding-block:1px}
-}
-@media (orientation:landscape) and (max-height:350px) {
-  #panel:has(.result-landing) .panel-dock {min-height:44px;padding:0 4px var(--safe-bottom)}
-  #panel:has(.result-landing) .panel-dock button {min-height:44px;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2px;padding:0}
-  #panel:has(.result-landing) .panel-dock .dock-emblem {height:21px;width:22px}
-  #panel .result-heading {min-height:36px;padding-top:1px}
-}
-
-@media (orientation:landscape) and (max-width:600px) and (max-height:350px) {
-  .journal-grid .journal-tile.recruit-framed .journal-mini-tier.recruit-rank {
-    --rank-icon:8px;font-size:9px;line-height:1.1;gap:1px;padding:1px
-  }
 }

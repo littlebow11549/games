@@ -1,7 +1,7 @@
 #card-viewer {
   box-sizing:border-box;
-  width:min(1000px, calc(100% - 16px));
-  height:min(1040px, calc(100dvh - 16px));
+  width:calc(var(--frame-width) - 16px);
+  height:calc(var(--frame-height) - 16px);
   max-width:none; max-height:none; margin:auto; padding:0;
   border:1px solid #c19fb4; border-radius:13px;
   background:#181421; color:#fff7eb; color-scheme:dark;
