@@ -1,6 +1,6 @@
 import {renderSkillBook} from './battle-skills-ui.js?v=20261215-R3.3';
 import {renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, canPlaceMember, ROSTER} from './model.js?v=20261215-R3.3';
+import {getTrainingQuote, getMaxTrainingQuote, canPlaceMember, ROSTER} from './model.js?v=20261215-R3.4';
 
 import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3.3';
 const num = value => value.toLocaleString('zh-TW');

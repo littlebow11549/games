@@ -6,10 +6,11 @@ const txId = /^tx_[a-f0-9]{32}$/;
 export function applyDeviceCredits(state,{publicUid,github=[],credits=[]}) {
   if (state.dev || !/^SJ-[A-F0-9]{16}$/.test(publicUid) || state.deviceUid !== publicUid)
     return {ok:false,message:'派發編號與目前遊玩裝置不符。'};
-  const previous=state.deviceCredits ?? {publicUid,serviceVersion:0,serviceStones:0,serviceCount:0,githubStones:0,githubIds:[],recent:[]};
+  const previous=state.deviceCredits ?? {publicUid,serviceVersion:state.creditFloor?.serviceVersion || 0,serviceStones:0,serviceCount:0,githubStones:0,githubIds:[],recent:[]};
   if (previous.publicUid!==publicUid || !Array.isArray(github) || !Array.isArray(credits))
     return {ok:false,message:'派發收件資料不符。'};
   const creditedIds=new Set(previous.githubIds);
+  const retiredIds=new Set(state.creditFloor?.githubIds || []);
   const recent=[];
   let version=previous.serviceVersion, service=0, issued=0, serviceCount=0;
   for (const row of credits) {
@@ -26,7 +27,7 @@ export function applyDeviceCredits(state,{publicUid,github=[],credits=[]}) {
   for (const row of github) {
     if (!row || !hashId.test(row.id) || !amountOK(row.amount))
       return {ok:false,message:'公開派發明細無法驗證。'};
-    if (creditedIds.has(row.id)) continue;
+    if (creditedIds.has(row.id) || retiredIds.has(row.id)) continue;
     creditedIds.add(row.id);
     issued+=row.amount;
     recent.push({source:'github',id:row.id,amount:row.amount});

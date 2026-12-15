@@ -1,5 +1,5 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
-import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261215-R3.3';
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261215-R3.4';
 import {grantDungeonGear} from './equipment.js?v=20261215-R3.3';
 
 export const expeditions = {

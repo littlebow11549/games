@@ -1,5 +1,6 @@
-import {seasonKeys} from './season.js?v=20261215-R3.3';
-import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.3';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-R3.4';
+import {seasonKeys} from './season.js?v=20261215-R3.4';
+import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.4';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
@@ -10,11 +11,11 @@ import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
-import {openSession} from './session.js?v=20261215-R3.3';
+import {openSession} from './session.js?v=20261215-R3.4';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
-import {createEntry, timeAway} from './entry.js?v=20261215-R3.3';
+import {createEntry, timeAway} from './entry.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.3';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.4';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
@@ -31,7 +32,7 @@ import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
-const rosterFilterKey='idle_party.ui.showUnowned.'+(dev?'dev':preview?'preview':'normal');
+const rosterFilterKey=seasonKeys({dev,preview}).roster;
 let showUnowned=false;
 try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
 let battleSkills,armoryHero='';
@@ -40,7 +41,7 @@ const entry = createEntry({dev, preview, music, start: () => el('start').click()
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
-const targetKey=rosterFilterKey.replace('showUnowned','featuredTarget');
+const targetKey=seasonKeys({dev,preview}).target;
 let featuredTarget=getBannerInfo('featured').featured.id;
 try {
   const savedTarget=localStorage.getItem(targetKey);
@@ -570,7 +571,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-R3.3').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-R3.4').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';
@@ -607,6 +608,7 @@ async function boot(){
   el('device-receipts').hidden=dev || preview;
   el('device-credit-total').textContent='正在核對 GM 入帳…';
   if (!dev && !preview) {
+    mountMemoryReset(session,deviceIdentity);
     void syncDevice();
     window.addEventListener('online',syncDevice);
     document.addEventListener('visibilitychange',syncDevice);
@@ -626,8 +628,8 @@ async function boot(){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
     const current=session.snapshot();
-    const field=current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions';
-    if ((field || current.materialRun?.status === 'battle') && !entry.open && !document.hidden) session.tick(dt,{field});
+    const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
+    if ((field || current.materialRun?.status === 'battle') && !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
@@ -637,7 +639,7 @@ async function boot(){
   paint(session.snapshot());
   entry.update(session.snapshot());
   const firstScreen=search.get('screen');
-  if (['roster','shop','draw','daily','expeditions','material','armory','training','archive','camp'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
+  if (!el('memory-reset-dialog').open && ['roster','shop','draw','daily','expeditions','material','armory','training','archive','camp'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);
 }
 boot().catch(error=>{

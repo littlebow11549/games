@@ -43,6 +43,14 @@
         {
           "id": "offline-session-test",
           "cmd": "node 04_idle_party/tools/offline-session-test.mjs"
+        },
+        {
+          "id": "memory-reset",
+          "cmd": "python3 04_idle_party/tools/memory-reset-test.py"
+        },
+        {
+          "id": "memory-archive-server",
+          "cmd": "python3 -m unittest discover -s 04_idle_party/server -p test_memory_archives.py"
         }
       ]
     },

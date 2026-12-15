@@ -3,7 +3,7 @@ import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
 import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.3';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.3';
-import {ROSTER} from './model.js?v=20261215-R3.3';
+import {ROSTER} from './model.js?v=20261215-R3.4';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));

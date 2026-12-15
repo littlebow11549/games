@@ -1,5 +1,6 @@
 import {demoLedger} from './demo-ledger.js?v=20261215-R3.3';
-import {createServiceClient} from './service-client.js?v=20261215-R3.3';
+import {createServiceClient} from './service-client.js?v=20261215-GM36';
+import {mountMemoryArchives} from './memory-archives.js?v=20261215-GM36';
 
 const $ = id => document.getElementById(id);
 const reasons = {activity:'活動獎勵',maintenance:'維護補給',compensation:'服務補償',other:'其他'};
@@ -9,6 +10,10 @@ const date = value => value && Number.isFinite(Date.parse(value)) ? clock.format
 const modal = $('modal'), form = $('dispatch-form');
 let ledger, service = null, serviceRole = '', stage = 'compose', reviewed = null, busy = false;
 let revision = 0, detailVersion = 0;
+export function addMemoryArchiveLookup(readHosted, signal) {
+  mountMemoryArchives(document.querySelector('.gm-sovereign'), (uid,offset,requestSignal) =>
+    service ? service.memoryArchives(uid,offset,requestSignal) : readHosted(uid,offset,requestSignal),signal);
+}
 const selected = new Set(), knownPlayers = new Map(), pending = new Map();
 const el = (tag,text,cls) => {
   const element=document.createElement(tag);

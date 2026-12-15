@@ -1,0 +1,88 @@
+{
+  "character_id": "saleke",
+  "character": "守門龍・薩樂克",
+  "approval_reference": {
+    "file": "薩樂克-星門守龍設定圖.png",
+    "sha256": "5b693a38da341181839207a251ff62d32d88397fcce4d152706b16bfdc7a38df"
+  },
+  "encoder": "Pillow LANCZOS then lossless WebP 1.6.0",
+  "assets": [
+    {
+      "source": "assets/source/pic/gm-sanctum/saleke-golden-forms.png",
+      "approved_source": "薩樂克-金龍雙形態十二輪本體.png",
+      "source_sha256": "5eedba3c162eb853de9742c5775eb500a24b07c5b6ac2cc36584e33d37e7704b",
+      "source_size": [
+        1536,
+        1024
+      ],
+      "runtime": "assets/runtime/pic/gm-sanctum/saleke-face.webp",
+      "crop_ltrb": [
+        15,
+        77,
+        460,
+        522
+      ],
+      "output_size": [
+        224,
+        224
+      ],
+      "runtime_sha256": "1b643e3b6b0accb27123b3a3dc53cbbc4f76e15cbbd325ae2613e70cab216ed3",
+      "decoded_rgb_sha256": "5ba642b2d13e137780b5f5ab0a94f7cfcb001bb002e6f8e7a8aee63ac7b4dcd6",
+      "byte_count": 80176,
+      "pixel_mismatches": 0,
+      "usage": "守門龍講話的小肖像，Q 型金龍角冠、圓眼、鬚與舌。"
+    },
+    {
+      "source": "assets/source/pic/gm-sanctum/golden-throne-panorama.png",
+      "approved_source": "宇宙皇座-金龍與創世神-原生圖.png",
+      "source_sha256": "2b8d17f0ba190743d8e9d4e0493921714e2ac5e89b49e0ec1b4d83ebe95d6c97",
+      "source_size": [
+        1672,
+        941
+      ],
+      "runtime": "assets/runtime/pic/gm-sanctum/golden-throne-panorama.webp",
+      "crop_ltrb": null,
+      "output_size": [
+        960,
+        540
+      ],
+      "runtime_sha256": "1f84c1beba73f86412dbc4eb381f6924f23838d35c98cc2bfe6bda025c024b5f",
+      "decoded_rgb_sha256": "07c5f5766e32df9682d206a4be3d7dc243510859531c223082a4ac3f60eee5bd",
+      "byte_count": 1010574,
+      "pixel_mismatches": 0,
+      "usage": "第三道核准後創造者問答。左側厄羅多釋尼，右側金龍薩樂克，無裁切全景。"
+    }
+  ],
+  "integration": {
+    "entry": "admin/gm-gate.js startEntry / askCreator",
+    "character_id": "saleke",
+    "before": "上一候選版是文字星門。西方龍小肖像已由美術存為舊稿，遊戲與後台沒有青龍或舊皇座引用。",
+    "after": "神印通過才在對話載入金龍小像；三道伺服器驗證通過後才在創造者問答載入金龍皇座。",
+    "verification": {
+      "viewports": [
+        [
+          320,
+          568
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          1280,
+          900
+        ]
+      ],
+      "avatar_box_css_pixels": [
+        58,
+        58
+      ],
+      "panorama_fit": "contain",
+      "checked": [
+        "金龍原稿與皇座原稿逐位元複製。兩件 WebP 解碼與指定裁切或縮圖逐像素相符。",
+        "手機畫面中銀河皇座、創世神與金龍完整，問句和兩個按鈕可見。",
+        "隔離雙瀏覽器模擬驗證三道鎖、答是、鍵盤答否撤銷、錯第三碼保留原管理者以及新登入接手。"
+      ]
+    }
+  }
+}

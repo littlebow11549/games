@@ -49,6 +49,41 @@ export async function registerDevice({publicUid,deviceKey},{serviceBase}={}) {
   return {...wallet,available:true};
 }
 
+export async function archiveDeviceMemory(identity,record) {
+  if (record.snapshot?.deviceUid!==identity.publicUid) throw Error('封存進度與遊玩編號不符。');
+  // Only the game save belongs in the archive. Fail closed on a malformed legacy save.
+  const secrets=new Set(['devicekey','authorization','credential','accesstoken','refreshtoken','password','proof']);
+  const body=JSON.stringify(record,(key,value)=>{
+    if (secrets.has(key.toLowerCase().replace(/[_-]/g,'')) || (typeof value==='string' && value.includes(identity.deviceKey)))
+      throw Error('這份存檔含裝置憑證，無法封存。');
+    return value;
+  });
+  let origin;
+  if (pagesHost(location.hostname)) {
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261215-R3.4');
+    const registry = await syncPublicRegistry(identity);
+    if (!registry?.synced) throw Error('此遊玩編號尚未完成登記冊同步。');
+    origin = 'https://star-journey-device-registry.inwarddrive32.chatgpt.site';
+  } else {
+    origin = apiOrigin();
+    if (!origin || !(await registerDevice(identity)).available) throw Error('記憶封存服務尚未連線。');
+  }
+  const response=await request(origin+'/player/v1/me/memory-archives',{method:'POST',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+identity.deviceKey},body});
+  if (response.status===409 || response.status===410) {
+    const error=Error(response.status===410 ? '這筆封存請求已逾期。' : '這筆封存與原先送出的內容不符。');
+    error.archiveFinal=true;
+    throw error;
+  }
+  if (response.status!==200 && response.status!==201) throw Error('記憶封存尚未成功。');
+  const receipt=await response.json();
+  if (receipt.public_uid!==identity.publicUid || receipt.request_id!==record.request_id ||
+      receipt.duplicate!==(response.status===200) || !Number.isFinite(Date.parse(receipt.archived_at)) ||
+      !(Date.parse(receipt.expires_at)>Date.parse(receipt.archived_at)))
+    throw Error('封存回執與此裝置或這次請求不符。');
+  return receipt;
+}
+
 async function publicMail(publicUid) {
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:recipient:v1:'+publicUid));
   const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
@@ -72,7 +107,8 @@ async function syncService(session,identity,options) {
   if (!registered.has(registrationKey) && !(await registerDevice(identity,options)).available) return {available:false};
   let appliedCount=0,appliedStones=0;
   for (;;) {
-    const before=session.snapshot().deviceCredits?.serviceVersion || 0;
+    const state=session.snapshot();
+    const before=state.deviceCredits?.serviceVersion ?? state.creditFloor?.serviceVersion ?? 0;
     const res=await request(origin+'/player/v1/me/credits?after_version='+before,{headers:{Authorization:'Bearer '+deviceKey}});
     if (res.status===401) registered.delete(registrationKey);
     if (!res.ok) throw new Error('暫時無法讀取星石明細。');

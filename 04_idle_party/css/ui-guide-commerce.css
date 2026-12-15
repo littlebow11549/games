@@ -167,6 +167,16 @@ body.sj-gate {
 .gm-account-status:empty {display:none}
 .gm-gate-card .gm-spirit,.gm-sovereign .gm-spirit {color:var(--sj-muted);line-height:1.65}
 .gm-gate-card .gm-spirit {margin-top:6px;border-top:1px solid var(--sj-line);padding-top:12px;font-size:.9rem}
+.gm-gate-card .gm-dragon-line {
+  display:flex;align-items:center;gap:12px;border-top:1px solid var(--sj-line);margin-top:6px;padding-top:12px;
+}
+.gm-dragon-line .gm-dragon-face {
+  display:block;flex:none;width:58px;height:58px;border:1px solid var(--sj-title);border-radius:11px;object-fit:contain;
+}
+.gm-gate-card .gm-dragon-line .gm-spirit {margin:0;border:0;padding:0}
+.gm-gate-card .gm-throne-panorama {
+  display:block;width:100%;height:auto;max-height:29svh;object-fit:contain;border-radius:5px;
+}
 .gm-creator-choices {display:grid;gap:9px}
 .gm-sovereign {display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 15px;color:var(--sj-text);background:var(--sj-surface);border:1px solid var(--sj-line);border-radius:var(--sj-radius)}
 .gm-sovereign :is(small,p) {color:var(--sj-muted)}

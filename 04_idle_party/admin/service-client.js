@@ -60,7 +60,7 @@ export function createServiceClient(token) {
     try {
       response = await fetch(apiRoot + path, {
         method:options.method || 'GET', mode:'same-origin', credentials:'same-origin', redirect:'error', cache:'no-store',
-        headers:{Accept:'application/json', Authorization:authorization, ...options.headers}, body:options.body
+        headers:{Accept:'application/json', Authorization:authorization, ...options.headers}, body:options.body, signal:options.signal
       });
       try { data = await response.json(); } catch {}
     } catch {
@@ -77,6 +77,9 @@ export function createServiceClient(token) {
       if (session.mode !== 'service' || !['issuer','viewer'].includes(session.role))
         throw serviceError(502, '無法確認星石服務回傳的管理角色。');
       return session;
+    },
+    async memoryArchives(uid, offset, signal) {
+      return request('/memory-archives?' + new URLSearchParams({public_uid:uid,offset}),{signal});
     },
     async lookup(id) {
       const {players} = await request('/players?' + new URLSearchParams({public_uid:id}));

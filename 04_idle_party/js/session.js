@@ -1,8 +1,8 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
-import {seasonKeys} from './season.js?v=20261215-R3.3';
+import {seasonKeys,removeRetiredMemories} from './season.js?v=20261215-R3.4';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-R3.3';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3.3';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3.3';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3.4';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -64,7 +64,9 @@ async function leaseCoordinator() {
 }
 
 export async function openSession({dev = false, preview = false, deviceUid} = {}) {
-  const key = seasonKeys({dev,preview}).save;
+  const options = {dev,preview};
+  const keys = seasonKeys(options);
+  const key = keys.save;
   const lockKey = key + '.writer';
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
@@ -86,9 +88,13 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     if (deviceUid) throw new Error('找不到此裝置的本季存檔');
     return createState(dev);
   };
-  const writable = () => writer && !closed && (!lease || lease.valid());
+  const currentGeneration = () => (localStorage.getItem(keys.pointer) || '') === keys.generation;
+  const hasLock = () => writer && !closed && (!lease || lease.valid());
+  const ownsSession = () => hasLock() && currentGeneration();
+  let pending = localStorage.getItem(keys.pending) !== null;
+  const writable = () => hasLock() && !pending;
   function save(candidate = state) {
-    if (!writable()) return false;
+    if (!writable() || !currentGeneration()) return false;
     candidate.savedAt = Math.max(candidate.savedAt, Date.now());
     localStorage.setItem(key, JSON.stringify(candidate));
     persistTimer = 0;
@@ -108,16 +114,19 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     let resolveFirst, rejectFirst;
     const first = new Promise((resolve, reject) => { resolveFirst = resolve; rejectFirst = reject; });
     async function useLock() {
-      if (controller.signal.aborted || closed || document.hidden) return false;
+      if (controller.signal.aborted || closed || document.hidden || !currentGeneration()) return false;
+      pending = localStorage.getItem(keys.pending) !== null;
       const previous = read();
+      if (keys.generation) removeRetiredMemories(options,keys);
       const candidate = structuredClone(previous);
-      settleOffline(candidate, Date.now());
+      if (!pending) settleOffline(candidate, Date.now());
       writer = true;
       try {
-        if (!save(candidate)) throw new Error('離線收益尚未存入');
+        if (!pending && !save(candidate)) throw new Error('離線收益尚未存入');
         state = candidate;
         storageFailure = false;
         acquiredAt = performance.now();
+        if (pending) window.dispatchEvent(new Event('journey-memory-recovery'));
       } catch {
         state = previous;
         writer = false;
@@ -148,9 +157,18 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     else if (!writer && (!aborter || aborter.signal.aborted)) void activate();
   }
   function handleStorage(event) {
-    if (!writer && event.key === key && event.newValue) state = read();
+    if (event.key === keys.pointer && !currentGeneration()) {
+      demote();
+      location.reload();
+      return;
+    }
+    if (event.key === keys.pending) pending = localStorage.getItem(keys.pending) !== null;
+    if (!writer && currentGeneration() && event.key === key && event.newValue) state = read();
   }
-  function resume() { if (!document.hidden && !writer && (!aborter || aborter.signal.aborted)) void activate(); }
+  function resume() {
+    if (!currentGeneration()) { demote(); location.reload(); return; }
+    if (!document.hidden && !writer && (!aborter || aborter.signal.aborted)) void activate();
+  }
   state = read();
   await activate();
   document.addEventListener('visibilitychange', visibility);
@@ -161,6 +179,49 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
   return {
     snapshot() {
       return {...state, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+    },
+    memoryStatus() { return {pending, owner:ownsSession()}; },
+    prepareMemoryArchive() {
+      if (!ownsSession() || storageFailure || dev || preview || !deviceUid)
+        throw Error('請在可寫入的正式遊戲分頁操作。');
+      if (pending) return JSON.parse(localStorage.getItem(keys.pending));
+      if (!save()) throw Error('無法儲存目前進度。');
+      const record = {request_id:crypto.randomUUID(),snapshot:JSON.parse(localStorage.getItem(key))};
+      localStorage.setItem(keys.pending,JSON.stringify(record));
+      pending = true;
+      return record;
+    },
+    cancelMemoryArchive() {
+      if (!ownsSession()) throw Error('請回到目前可寫入的分頁。');
+      let staged;
+      try { staged = JSON.parse(localStorage.getItem(keys.pending))?.request_id; } catch {}
+      if (typeof staged==='string' && /^[0-9a-f-]{36}$/.test(staged) && staged!==keys.generation)
+        localStorage.removeItem(seasonKeys(options,staged).save);
+      localStorage.removeItem(keys.pending);
+      pending = false;
+    },
+    finishMemoryArchive(requestId) {
+      const record = JSON.parse(localStorage.getItem(keys.pending));
+      if (!ownsSession() || !record || requestId !== record.request_id || record.snapshot.deviceUid !== deviceUid)
+        throw Error('請回到目前可寫入的分頁，再次核對封存回執。');
+      const fresh = createState(false);
+      fresh.deviceUid = deviceUid;
+      fresh.savedAt = Date.now();
+      // The old paid grants must not be credited again to the new playthrough.
+      const {deviceCredits,creditFloor} = record.snapshot;
+      if (deviceCredits || creditFloor) {
+        fresh.creditFloor = {
+          serviceVersion:Math.max(creditFloor?.serviceVersion || 0,deviceCredits?.serviceVersion || 0),
+          githubIds:[...new Set([...(creditFloor?.githubIds || []),...(deviceCredits?.githubIds || [])])]
+        };
+      }
+      const next = seasonKeys(options,requestId);
+      localStorage.setItem(next.save,JSON.stringify(fresh));
+      // The pointer is the commit. Before it changes the entire old save is intact.
+      localStorage.setItem(keys.pointer,requestId);
+      state = fresh;
+      demote();
+      try { removeRetiredMemories(options,next); } catch { /* The new owner retries cleanup on boot. */ }
     },
     tick(seconds, {field = true} = {}) {
       if (!writable() || document.hidden || !Number.isFinite(seconds) || seconds <= 0) return;

@@ -12,6 +12,15 @@ function node(tag, text, className) {
   return element;
 }
 
+function gateArt(filename, description, className, width, height) {
+  const image = node('img', '', className);
+  image.src = new URL('../assets/runtime/pic/gm-sanctum/' + filename, import.meta.url);
+  image.alt = description;
+  image.width = width;
+  image.height = height;
+  return image;
+}
+
 function readToken() {
   try { return sessionStorage.getItem(key); } catch { return null; }
 }
@@ -84,7 +93,9 @@ export async function startEntry(root, code, destination, challenge = '') {
   const status = node('p','','gm-gate-status');
   const dialogue = node('p','守門龍・薩樂克：認得這枚神印。您怎麼會迷路呢？是宇宙還沒搬到您指的方向。','gm-spirit');
   status.setAttribute('role','status');
-  form.append(label,submit,status,dialogue);
+  const speaker = node('div', '', 'gm-dragon-line');
+  speaker.append(gateArt('saleke-face.webp','薩樂克，戴著日月角冠的金龍','gm-dragon-face',224,224),dialogue);
+  form.append(label,submit,status,speaker);
   root.replaceChildren(node('p','星之旅途 · 驛站管理','gm-gate-kicker'),node('h1','營運登入'),form);
   field.focus();
   form.addEventListener('submit', async event => {
@@ -145,7 +156,8 @@ function askCreator(root, token, destination) {
   accept.type=reject.type='button';
   choices.append(accept,reject);
   const speaker=node('p','守門龍・薩樂克 · 創世神的坐騎','gm-gate-kicker');
-  root.replaceChildren(speaker,prompt,choices);
+  const throne = gateArt('golden-throne-panorama.webp','星空皇座全景。厄羅多釋尼坐在左側，金龍薩樂克守在右側。','gm-throne-panorama',960,540);
+  root.replaceChildren(speaker,throne,prompt,choices);
   prompt.focus();
   let decided=false;
   function revokeOnLeave() {
@@ -344,7 +356,21 @@ export async function mountPanel() {
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)void verify();},{signal:cancel.signal});
     window.addEventListener('focus',()=>{if(!document.hidden)void verify();},{signal:cancel.signal});
     timer=setInterval(()=>{if(!document.hidden)void verify();},8000);
-    await import(view==='dashboard' ? './admin.js?v='+styles : './github-grants.js?v='+styles);
+    if (view==='dashboard') {
+      const {addMemoryArchiveLookup} = await import('./admin.js?v=20261215-GM36');
+      if (hidden) return;
+      addMemoryArchiveLookup(async (uid,offset,signal) => {
+        try {
+          const path = 'memory-archives?' + new URLSearchParams({public_uid:uid,offset});
+          return await (await call(path,{token,signal})).json();
+        } catch (error) {
+          if (!hidden && error.status===401) signedOut('管理工作階段已結束，請重新登入。');
+          throw error;
+        }
+      },cancel.signal);
+    } else {
+      await import('./github-grants.js?v='+styles);
+    }
   } catch (error) {
     if (hidden) return;
     if ([401,403].includes(error.status)) clearToken();

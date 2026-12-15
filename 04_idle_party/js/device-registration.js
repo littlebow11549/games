@@ -1,5 +1,5 @@
-import {createState} from './model.js?v=20261215-R3.3';
-import {seasonKeys} from './season.js?v=20261215-R3.3';
+import {createState} from './model.js?v=20261215-R3.4';
+import {seasonKeys} from './season.js?v=20261215-R3.4';
 
 async function proofFor(deviceKey) {
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:device:v1:' + deviceKey));
@@ -69,7 +69,7 @@ export async function requireDevice(options) {
   const status = box.querySelector('[role="status"]');
   if (keys.mode !== 'normal') box.querySelector('.device-explainer').textContent = '此為獨立評測裝置。登記後可進入評測存檔。';
   async function finish() {
-    return deviceRecord(keys.mode, record => prepareSeason(record,keys,Boolean(options.dev)));
+    return deviceRecord(keys.mode, record => prepareSeason(record,seasonKeys(options),Boolean(options.dev)));
   }
   function allow(identity) {
     box.hidden = true;

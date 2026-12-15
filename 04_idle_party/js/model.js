@@ -1,5 +1,5 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
-import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.3';
+import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
 import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';

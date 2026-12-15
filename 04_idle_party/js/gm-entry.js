@@ -16,7 +16,7 @@
       document.documentElement.style.visibility = 'hidden';
       const destination = new URL('../admin/',here);
       try {
-        const auth = await import(new URL('../admin/gm-gate.js?v=20261215-R3.3',here));
+        const auth = await import(new URL('../admin/gm-gate.js?v=20261215-GM36',here));
         await auth.handoffFromGame(code,destination);
       } finally {
         code='';
@@ -24,7 +24,7 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261215-R3.3', here));
+      await import(new URL('app.js?v=20261215-R3.4', here));
       await import(new URL('mobile-shell.js?v=20261215-R3.3', here));
     });
     return;
@@ -42,7 +42,7 @@
     for (const file of ['css/ui-guide-tokens.css','css/ui-guide-commerce.css']) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = new URL('../'+file+'?v=20261215-R3.3',here);
+      link.href = new URL('../'+file+'?v=20261215-GM36',here);
       document.head.append(link);
     }
     const gate = document.createElement('main');
@@ -52,7 +52,7 @@
     document.body.append(gate);
     document.documentElement.style.visibility = '';
     try {
-      const auth = await import(new URL('../admin/gm-gate.js?v=20261215-R3.3',here));
+      const auth = await import(new URL('../admin/gm-gate.js?v=20261215-GM36',here));
       if (exited) return;
       const task = auth.startEntry(gate,code,new URL('../admin/',here));
       code = '';

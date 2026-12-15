@@ -134,10 +134,10 @@ def authenticate(db, header):
     if method.lower() != "bearer" or not re.fullmatch(r"[A-Za-z0-9_-]{43}", token):
         raise ApiError(401, "authentication_required")
     digest = hashlib.sha256(token.encode()).hexdigest()
-    user = db.execute("SELECT actor,role,public_uid FROM credentials WHERE digest=? AND expires_at>?",
+    user = db.execute("SELECT actor,role,public_uid,'credential' AS source FROM credentials WHERE digest=? AND expires_at>?",
                       (digest, int(time()))).fetchone()
     if not user:
-        user = db.execute("SELECT 'player/'||public_uid AS actor,'player' AS role,public_uid FROM devices WHERE digest=? AND revoked=0",
+        user = db.execute("SELECT 'player/'||public_uid AS actor,'player' AS role,public_uid,'device' AS source FROM devices WHERE digest=? AND revoked=0",
                           (digest,)).fetchone()
     if not user:
         raise ApiError(401, "invalid_or_expired_credential")

@@ -224,3 +224,36 @@ dialog::backdrop{background:#21162b94}
 
 .views .github-link{margin-left:auto;min-height:44px;display:inline-flex;gap:5px;align-items:center;color:#523d61;font-size:14px;font-weight:650;text-underline-offset:3px}
 @media(max-width:480px){.views{gap:12px;flex-wrap:wrap}.views button,.views .github-link{font-size:13px}.views button{gap:4px}.views .github-link{gap:2px}}
+
+.sj-treasury .gm-sovereign {flex-wrap:wrap}
+.gm-sovereign .gm-archive-open {margin-inline-start:auto;min-height:44px}
+.sj-treasury .gm-archive-dialog {
+  width:min(680px,calc(100vw - 24px)); max-height:88dvh; padding:clamp(16px,3vw,26px);
+  color:var(--sj-text); background:var(--sj-surface); border:1px solid var(--sj-line);
+  overscroll-behavior:contain;
+}
+.gm-archive-dialog header {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gm-archive-dialog h2 {margin:0;color:var(--sj-title);font:700 1.45rem/1.4 var(--sj-display)}
+.gm-archive-dialog p {color:var(--sj-muted);line-height:1.6}
+.gm-archive-dialog form {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}
+.gm-archive-dialog label {grid-column:1/-1}
+.gm-archive-dialog button {min-height:44px}
+.gm-archive-dialog input {min-width:0;font:inherit}
+.gm-archive-dialog input[aria-invalid=true] {outline:2px solid var(--sj-danger);outline-offset:1px}
+.gm-archive-dialog .gm-archive-status {margin:13px 0;overflow-wrap:anywhere}
+.gm-archive-status:empty,.gm-archive-list:empty {display:none}
+.gm-archive-list {list-style:none;padding:0;margin:12px 0;display:grid;gap:9px}
+.gm-archive-list li {padding:12px;border:1px solid var(--sj-line);border-radius:6px;overflow-wrap:anywhere}
+.gm-archive-list strong {font:600 .96rem/1.4 ui-monospace,monospace;color:var(--sj-title)}
+.gm-archive-list dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.8fr);gap:8px;margin:8px 0 0}
+.gm-archive-list dt {font-size:.8rem;color:var(--sj-muted)}
+.gm-archive-list dd {margin:2px 0 0;font-variant-numeric:tabular-nums}
+@media(max-width:540px) {
+  .gm-archive-list dl {grid-template-columns:minmax(0,1fr)}
+  .gm-archive-list dl div {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .gm-archive-list dd {text-align:end}
+}
+@media(max-width:360px) {
+  .gm-sovereign .gm-archive-open {margin-inline-start:0}
+  .gm-archive-dialog form {grid-template-columns:minmax(0,1fr)}
+}

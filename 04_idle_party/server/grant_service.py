@@ -7,11 +7,13 @@ import os
 import re
 import sqlite3
 import sys
+from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 import ledger
+import memory_archives
 
 GAME = Path(__file__).resolve().parents[1]
 READ_ROLES = ("issuer", "viewer")
@@ -143,20 +145,37 @@ class Handler(BaseHTTPRequestHandler):
             with ledger.connect(self.server.database) as db:
                 registration = self.command == "POST" and parsed.path == "/player/v1/device/register"
                 user = None if registration else ledger.authenticate(db, self.headers.get("Authorization"))
+                archive_upload = self.command == "POST" and parsed.path == memory_archives.ROUTE
+                if archive_upload and user["source"] != "device":
+                    raise ledger.ApiError(403, "registered_device_required")
                 payload = None
                 if self.command == "POST":
                     if self.headers.get_content_type() != "application/json":
                         raise ledger.ApiError(415, "json_required")
                     length = self.headers.get("Content-Length", "")
-                    if not re.fullmatch(r"[0-9]{1,7}", length) or not 0 < int(length) <= 32_768:
+                    limit = memory_archives.MAX_BODY if archive_upload else 32_768
+                    if not re.fullmatch(r"[0-9]{1,7}", length) or not 0 < int(length) <= limit:
                         raise ledger.ApiError(413, "invalid_body_length")
                     try:
-                        payload = json.loads(self.rfile.read(int(length)))
+                        raw = self.rfile.read(int(length))
+                        if len(raw) != int(length):
+                            raise ledger.ApiError(422, "incomplete_json")
+                        payload = json.loads(raw)
                     except (ValueError, UnicodeError, RecursionError):
                         raise ledger.ApiError(422, "invalid_json") from None
                 if registration:
                     body = ledger.register_device(db, payload)
                     status = 200 if body["duplicate"] else 201
+                elif archive_upload:
+                    body = memory_archives.store(self.server.archives, user["public_uid"], payload,
+                                                 self.headers["Authorization"].partition(" ")[2])
+                    status = 200 if body["duplicate"] else 201
+                elif self.command == "GET" and parsed.path == "/ops/v1/memory-archives":
+                    authorize(user, READ_ROLES)
+                    query = parse_qs(parsed.query)
+                    body = memory_archives.summaries(self.server.archives, query.get("public_uid", [""])[0],
+                                                     offset_value(query))
+                    status = 200
                 else:
                     status, body = dispatch(db, user, self.command, parsed.path, parse_qs(parsed.query),
                                             self.headers.get("Idempotency-Key"), payload)
@@ -173,13 +192,30 @@ class Handler(BaseHTTPRequestHandler):
     do_GET = do_POST = do_PUT = do_OPTIONS = process
 
 
+class ArchiveServer(ThreadingHTTPServer):
+    # Called by serve_forever even when no client connects. A failed sweep is retried.
+    def service_actions(self):
+        if monotonic() >= self.next_sweep:
+            self.next_sweep = monotonic() + 1
+            try:
+                memory_archives.purge(self.archives)
+            except sqlite3.Error:
+                print("Private archive cleanup deferred after a storage error.", file=sys.stderr)
+            else:
+                self.next_sweep = monotonic() + self.sweep_interval
+
+
 def server(database, port, player_origins=()):
     for origin in player_origins:
         parsed = urlsplit(origin)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or origin != "https://"+parsed.netloc or "*" in origin:
             raise ValueError("player origin must be an exact HTTPS origin without a path")
     ledger.initialize(database)
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    archives = memory_archives.initialize(database)
+    srv = ArchiveServer(("127.0.0.1", port), Handler)
+    srv.archives = archives
+    srv.sweep_interval = 30
+    srv.next_sweep = monotonic() + srv.sweep_interval
     srv.database = database
     srv.player_origins = frozenset(player_origins)
     return srv

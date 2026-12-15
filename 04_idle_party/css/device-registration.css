@@ -14,3 +14,16 @@
 #entry-public-uid{display:block;font:600 .75rem/1.4 monospace;color:#fff5e6;text-shadow:0 1px 4px #191124}
 .station-device #device-receipts{justify-content:space-between;margin-top:5px}
 .station-device #device-receipts[hidden]{display:none}
+
+#open-memory-reset{min-height:44px}
+#memory-reset-dialog{box-sizing:border-box;width:min(93vw,26rem);height:auto;max-height:90dvh;margin:auto;padding:20px;border:1px solid #cfab78;border-radius:10px;background:#302438;color:#fff4e3;overflow-y:auto}
+#memory-reset-dialog::backdrop{background:#160f20bc}
+#memory-reset-dialog h2{margin:0 0 10px;font-size:1.3rem;color:#ffe1a7}
+#memory-reset-dialog p{margin:10px 0;line-height:1.55}
+.memory-reset-uid strong{display:block;color:#fff2ca;font:600 .95rem monospace}
+#memory-reset-status:empty{display:none}
+.memory-reset-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+#memory-reset-dialog button{background:#44364c;color:#fff5e4;border:1px solid #beabb7;border-radius:5px;min-height:44px;padding:8px 13px}
+#memory-reset-dialog #memory-reset-confirm,#memory-reset-dialog #memory-reset-next{background:#ffdfa1;color:#302136}
+#memory-reset-dialog [hidden],#open-memory-reset[hidden]{display:none}
+#memory-reset-dialog :focus-visible{outline:3px solid #a6f2ea;outline-offset:2px}
