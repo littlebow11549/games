@@ -37,8 +37,8 @@ function mountChoices() {
     icon.loading = 'lazy';
     icon.onerror = () => {icon.hidden = true;};
     icon.src = cardPortrait(hero.id);
-    const label = node('span',hero.name);
-    label.append(node('small',hero.rarity));
+    const label = node('span','','codex-option-copy');
+    label.append(node('span',hero.name,'codex-option-name'),node('small',hero.rarity,'codex-option-rank'));
     button.append(icon,label);
     button.addEventListener('click',() => showCharacter(hero.id,true));
     choices.set(hero.id,button);
