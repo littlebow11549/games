@@ -31,7 +31,8 @@ def check(browser, base, width, height):
         start = game.locator("#entry-go")
         expect(start).to_be_enabled()
         title = game.locator("#entry-screen").bounding_box()
-        assert title["width"] < title["height"]
+        assert abs(title["width"] - min(width, 1440)) < 1
+        assert abs(title["height"] - height) < 1
         assert abs(2 * title["x"] + title["width"] - width) < 2
         game.get_by_role("button", name="跳過引導，直接出發").click()
         assert game.url.split("#")[0].endswith("/04_idle_party/")
@@ -40,6 +41,9 @@ def check(browser, base, width, height):
         expect(dock).to_be_visible()
         field = game.locator("body").bounding_box()
         short_landscape = width >= 500 and height <= 500 and width > height
+        portrait_mobile = width <= 600 and height >= width
+        frame_width = width if portrait_mobile else min(width, 460, max(288, height * 0.61))
+        frame_height = height if portrait_mobile else min(height, 920)
         if short_landscape:
             # The live field expands into two columns. Dialogs keep their portrait frame.
             arena = game.locator(".battlefield").bounding_box()
@@ -48,7 +52,10 @@ def check(browser, base, width, height):
             assert abs(2 * field["x"] + field["width"] - width) <= 1
             assert arena["x"] + arena["width"] <= party["x"] + 1
         else:
-            assert all(abs(field[key] - title[key]) < 1 for key in field)
+            assert abs(field["width"] - frame_width) < 1
+            assert abs(field["height"] - frame_height) < 1
+            assert abs(2 * field["x"] + field["width"] - width) < 2
+            assert abs(2 * field["y"] + field["height"] - height) < 2
         assert dock.bounding_box()["y"] + dock.bounding_box()["height"] <= height + 1
         assert game.evaluate("document.documentElement.scrollHeight <= innerHeight + 1")
         assert game.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
@@ -74,7 +81,9 @@ def check(browser, base, width, height):
         dock.locator("[data-open=roster]").click()
         if short_landscape:
             panel = game.locator("#panel").bounding_box()
-            assert all(abs(panel[key] - title[key]) < 1 for key in panel)
+            assert abs(panel["width"] - frame_width) < 1
+            assert abs(panel["height"] - frame_height) < 1
+            assert abs(2 * panel["x"] + panel["width"] - width) < 2
         game.locator("[data-swap=runner]").click()
         game.locator("[data-auto-preview]").click()
         expect(game.locator(".formation-preview li img")).to_have_count(4)
