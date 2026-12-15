@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》跨分支未結工單盤點](handoffs/2026-12-15-star-journey-open-ledger.md) · [35c 月夜皇座首頁、粉黑字圖與手機驗收](handoffs/2026-12-15-star-journey-35c-moon.md)
+
 [《星之旅途》遊戲中心月夜皇座精選及收藏圖](../assets/records/game_center_asset-index.md#星之旅途精選預覽)
 
 [《星之旅途》12a 星門樂譜・驛站、人物誌及招募試聽](handoffs/2026-12-15-star-journey-music.md)

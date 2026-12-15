@@ -35,14 +35,18 @@ def check(browser, base, width, height):
         assert title["width"] < title["height"] <= height + 1, title
         assert abs(2 * title["x"] + title["width"] - width) < 2
         assert abs(2 * title["y"] + title["height"] - height) < 2
-        game.locator("#entry-screen [data-codex-open]").click()
+        for selector in ("#entry-home", "#entry-music", ".entry-top [data-codex-open]"):
+            expect(game.locator(selector)).to_be_hidden()
+        game.get_by_role("button", name="跳過引導，直接出發").click()
+        assert game.url.split("#")[0].endswith("/04_idle_party/")
+        game.locator("#pause").click()
+        game.locator(".station-trigger").click()
+        game.locator("#station-menu [data-codex-open]").click()
         codex = game.locator("#gate-codex")
         box = codex.bounding_box()
         assert title["x"] <= box["x"] and box["x"] + box["width"] <= title["x"] + title["width"] + 1
         codex.locator("[data-codex-close]").click()
-        game.get_by_role("button", name="跳過引導，直接出發").click()
-        assert game.url.split("#")[0].endswith("/04_idle_party/")
-        game.locator("#pause").click()
+        game.locator("#panel #dismiss").click()
         dock = game.locator("#game-dock")
         expect(dock).to_be_visible()
         field = game.locator("body").bounding_box()
