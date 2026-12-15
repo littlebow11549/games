@@ -1,4 +1,4 @@
-import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261216-rainbow-pool1';
+import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261216-skill-mode1';
 import {grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
 import {addWeapon} from './arsenal.js?v=20261216-rainbow-pool1';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';

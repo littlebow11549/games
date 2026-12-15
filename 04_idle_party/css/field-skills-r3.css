@@ -56,7 +56,7 @@
   box-shadow:inset 0 1px #b19c7561;
 }
 #battle-skills .field-skills-head {
-  display:grid;grid-template-columns:43px minmax(0,1fr) auto auto;gap:7px;min-height:44px;
+  display:grid;grid-template-columns:43px minmax(0,1fr) auto;gap:7px;min-height:44px;
   padding:0 3px;background:linear-gradient(100deg,#2e4050,#1c2b38 75%);border-radius:5px;
 }
 #battle-skills .field-portrait {
@@ -134,3 +134,14 @@ body:has(.field-skills-open):not(:has(#panel[open])) #toast {top:24%;bottom:auto
   .battle-skills-frame .unit .skill {gap:3px}
   .battle-skills-frame .unit .skill .hero-skill-icon {width:23px;height:25px}
 }
+
+/* One explicit, accessible choice at a time, separate from skill triggers. */
+#battle-skills .field-modes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#battle-skills .field-modes button {min-height:44px;min-width:44px;white-space:nowrap;
+ color:var(--ds-text-standard,#2d1942);background:var(--ds-plate-standard,#e8ddf7);border:1px solid #17121f;border-radius:999px;
+ font:850 13px/1.1 system-ui;box-shadow:inset 0 0 0 2px var(--ds-rim-standard,#aa9eb8),inset 0 0 0 4px #272132}
+#battle-skills .field-modes button[aria-pressed="true"] {background:var(--ds-plate-primary,#a4edcf);font-weight:950}
+#battle-skills .field-modes button[aria-pressed="true"]::before {content:"✓";margin-right:4px}
+#battle-skills .field-modes button:disabled {background:#e7e0ed;opacity:.72}
+#battle-skills .field-modes button:focus-visible {outline:2px solid var(--sj-focus,#a6f2ea);outline-offset:-5px}
+#battle-skills .field-mode-help {display:block;color:#f7e8cf;font:650 11px/1.35 system-ui;padding:1px 4px}

@@ -1,7 +1,7 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-R3.3';
+import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -413,7 +413,7 @@ function releaseBossSkill(state, living) {
 }
 
 function autoCast(state, hero) {
-  if (hero.hold || !isSkillAutoUnlocked(state)) return;
+  if (skillModeFor(hero,state)!=='auto') return;
   const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : hero.id === 'selevna' ? 0.8 : 0;
   if (hero.cd <= 0 && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
     if (cast(state, hero)) return;
@@ -650,13 +650,19 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'applyDeviceCredits': return applyDeviceCredits(state,payload);
     case 'hold':
-      if (!hero) return fail('未選擇隊員');
-      if (!isSkillAutoUnlocked(state)) return fail('首通 200 m 後可切換自動與留招');
-      hero.hold = !hero.hold;
-      return success(hero.hold ? '關鍵招式已預留' : '恢復自動施放');
+    case 'skillMode': {
+      if (!hero || state.readOnly) return fail('目前無法調整隊員招式');
+      const mode = type==='hold' ? (skillModeFor(hero,state)==='auto' ? 'manual' : 'auto') : payload.mode;
+      if (!Object.hasOwn(SKILL_MODES,mode)) return fail('請選擇有效的施放模式');
+      if (mode==='auto' && !isSkillAutoUnlocked(state)) return fail('首通 200 m 後解鎖自動施放');
+      hero.skillMode = mode;
+      hero.hold = mode!=='auto';
+      return success(hero.name+'：'+SKILL_MODES[mode]);
+    }
     case 'cast': {
       const id = payload.skillId ?? 'primary';
-      if (!hero || state.phase !== 'battle' || !cast(state, hero, id)) return fail('目前無法施放');
+      if (hero && !state.sideBattle && skillModeFor(hero,state)==='hold') return fail('留招中，請切換手動後施放');
+      if (state.readOnly || !hero || state.phase !== 'battle' || !cast(state, hero, id)) return fail('目前無法施放');
       const name = id === 'primary' ? hero.skill : getExtraSkill(hero, id).name;
       if (state.enemy.hp <= 0) win(state);
       return success('已施放' + name);

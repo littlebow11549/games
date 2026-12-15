@@ -78,3 +78,10 @@ export function skillCooldown(hero, id) {
 export function isSkillAutoUnlocked(state) {
   return state.bestDistance >= 200;
 }
+
+export const SKILL_MODES = Object.freeze({auto:'自動',hold:'留招',manual:'手動'});
+export function skillModeFor(hero,state) {
+  if (hero?.skillMode === 'hold') return 'hold';
+  if (hero?.skillMode === 'manual' || (!hero?.skillMode && hero?.hold)) return 'manual';
+  return isSkillAutoUnlocked(state) ? 'auto' : 'manual';
+}

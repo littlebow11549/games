@@ -1,31 +1,31 @@
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-rainbow-pool1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-skill-mode1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-rainbow-pool1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-skill-mode1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261216-rainbow-pool1';
-import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-next1';
+import {showExpeditions} from './side-expedition-ui.js?v=20261216-skill-mode1';
+import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-skill-mode1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-rainbow-pool1';
-import {mountPartyDrag} from './party-drag.js?v=20261216-rainbow-pool1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-skill-mode1';
+import {mountPartyDrag} from './party-drag.js?v=20261216-skill-mode1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-rainbow-pool1';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-rainbow-pool1';
-import {openSession} from './session.js?v=20261216-rainbow-pool1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-rainbow-pool1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-skill-mode1';
+import {openSession} from './session.js?v=20261216-skill-mode1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-skill-mode1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261216-rainbow-pool1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261216-skill-mode1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-rainbow-pool1';
-import {mountHeroGuide} from './archive-ui.js?v=20261216-rainbow-pool1';
+import {mountHeroGuide} from './archive-ui.js?v=20261216-skill-mode1';
 import {createScene} from './scene.js?v=20261215-art09-party1';
 
 const el = id => document.getElementById(id);
@@ -137,8 +137,8 @@ function paint(view) {
     el('party-hint').textContent = dungeon.hint;
   } else if (!view.enemy?.elite) {
     const hint = view.stage === 2 && !eliteTipSeen
-      ? '下一座精英路碑前，先將陶阿圓切到「留招」。'
-      : '切到「留招」可保留技能，遇敵時點招式施放。';
+      ? '下一座精英路碑前，可將陶阿圓切到「手動」，等蓄力時出招。'
+      : '「留招」先鎖住技能；切到「手動」後再點招式施放。';
     if (el('party-hint').textContent !== hint) el('party-hint').textContent = hint;
   }
   }
@@ -261,7 +261,7 @@ function paint(view) {
   }
 }
 
-const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也可以點隊員頭像留招。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也能在各隊員的招式頁切換自動、留招、手動。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
@@ -521,7 +521,7 @@ function recruitContext(type,payload) {
 }
 function act(type,payload={}){
   if(!session)return;
-  if(session.snapshot().sideRun && ['hold','cast','skipElite','visitDungeon','retry'].includes(type)) {notice('請先返回副本或撤離');return;}
+  if(session.snapshot().sideRun && ['hold','skillMode','cast','skipElite','visitDungeon','retry'].includes(type)) {notice('請先返回副本或撤離');return;}
   const r=session.command(type,payload);
   const drawn=r.ok && ['draw','stoneDraw','bannerDraw'].includes(type);
   if (drawn) {
@@ -680,7 +680,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261216-rainbow-pool1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261216-skill-mode1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
