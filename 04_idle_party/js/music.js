@@ -1,13 +1,18 @@
+import {createRevealCues} from './reveal-cues.js?v=20261215-12a-score1';
 // Start one loop at a time; allow blocked autoplay to retry on an actual gesture.
 const tracks = {
   title: 'star-journey-title-piano.mp3',
   march: 'star-journey-march.mp3',
   battle: 'star-journey-battle.mp3',
   boss: 'star-journey-boss.mp3',
+  station: 'star-gate-score/lantern-station.mp3',
+  codex: 'star-gate-score/star-gate-codex.mp3',
 };
 const key = 'idle_party.music.v1';
 export function mountMusic() {
   const screen = document.getElementById('entry-screen');
+  const codex = document.getElementById('gate-codex');
+  const panel = document.getElementById('panel');
   const controls = [...document.querySelectorAll('[data-music-toggle]')];
   const audio = new Audio();
   audio.loop = true;
@@ -16,6 +21,7 @@ export function mountMusic() {
   let resume = null, blocked = false;
   let allowed = true, desired = null, field = null, loaded = null, pending = false, failed = false, revision = 0;
   try { allowed = localStorage.getItem(key) !== 'off'; } catch {}
+  const cues = createRevealCues(()=>allowed);
   function labels() {
     for (const control of controls) {
       control.setAttribute('aria-pressed', String(allowed));
@@ -25,7 +31,8 @@ export function mountMusic() {
   }
   function sync(force=false) {
     const next = document.hidden || !allowed ? null :
-      screen.open ? (screen.dataset.mode === 'title' ? 'title' : null) : field;
+      codex?.open ? 'codex' : screen.open ? (screen.dataset.mode === 'title' ? 'title' : null) :
+      panel?.open && panel.dataset.screen==='station' ? 'station' : field;
     const target = tracks[next] ? next : null;
     if (desired === target && !force) return;
     desired = target;
@@ -58,6 +65,7 @@ export function mountMusic() {
   }
   for (const control of controls) control.addEventListener('click', () => {
     allowed = !allowed || blocked || failed;
+    if (!allowed) cues.stop(undefined,true);
     try { localStorage.setItem(key, allowed ? 'on' : 'off'); } catch {}
     sync(true);
   });
@@ -67,8 +75,13 @@ export function mountMusic() {
     if (!event.target.closest?.('[data-music-toggle]') && desired && allowed && audio.paused && !pending && !failed) sync(true);
   });
   screen.addEventListener('close', () => sync());
-  document.addEventListener('visibilitychange', () => sync());
-  window.addEventListener('pagehide', () => { ++revision; desired = null; pending = false; audio.pause(); labels(); });
+  const viewChanges=new MutationObserver(()=>sync());
+  for(const el of [codex,panel]) if(el) viewChanges.observe(el,{attributes:true,attributeFilter:['open','data-screen']});
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden)cues.stop(undefined,true);
+    sync();
+  });
+  window.addEventListener('pagehide', () => { cues.stop(undefined,true); ++revision; desired = null; pending = false; audio.pause(); labels(); });
   window.addEventListener('pageshow', () => sync());
   audio.addEventListener('loadedmetadata', () => {
     if (resume !== null && loaded && audio.currentSrc.endsWith('/' + tracks[loaded])) {
@@ -80,7 +93,7 @@ export function mountMusic() {
   audio.addEventListener('pause', labels);
   labels();
   return {
-    sync,
+    sync, cues,
     field(next) { field = next; sync(); },
   };
 }

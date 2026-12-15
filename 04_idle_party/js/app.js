@@ -4,7 +4,7 @@ import {requireDevice, syncPublicRegistry} from './device-registration.js?v=2026
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
-import {mountMusic} from './music.js?v=20261215-R3.3';
+import {mountMusic} from './music.js?v=20261215-12a-score1';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.5';
 import {mountPartyDrag} from './party-drag.js?v=20261215-R3.5';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
@@ -21,7 +21,7 @@ import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-R3.4.2-shop-copy1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-R3.3';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-12a-score1';
 import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
 import {createScene} from './scene.js?v=20261215-c16-resume-art09fx';
 
@@ -436,7 +436,7 @@ function recruitContext(type,payload) {
   const info=getBannerInfo(pool,now,payload.targetId);
   const ticketSingle=type==='draw';
   const context={
-    pool,
+    pool, cues:music.cues,
     title:pools[pool]+(info?' · '+info.featured.name:''),
     quote(){
       const view=session.snapshot();

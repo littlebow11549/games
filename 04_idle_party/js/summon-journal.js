@@ -8,6 +8,12 @@ const quantity = value => String(value).padStart(2,'0');
 const subject = card => card.hero || card.weapon;
 const rare = card => ['SSR','UR','RAINBOW'].includes(subject(card).rarity);
 
+const cueFor = card => {
+  const rank = subject(card).rarity;
+  if(card.weapon) return rare(card)?'steel':'paper';
+  return {SSR:'silver',UR:'palace',RAINBOW:'crown'}[rank]??'paper';
+};
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   node.className = className;
@@ -197,6 +203,10 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   dialog.append(header,stage,repeats,foot,announcer);
 
   const multi = cards.length > 1;
+  const cues = Number.isInteger(inspectIndex) ? null : context?.cues;
+  const cueOwner = {};
+  const stopCue = (immediate=false) => cues?.stop(cueOwner,immediate);
+  function playCue(card) { if(!motion.matches)cues?.play(cueFor(card),cueOwner); }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const options = {signal:cleanup.signal};
   let mode = 'cover', index = -1, timer, seenRare = false;
@@ -247,6 +257,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   }
 
   function summary(focusAt = -1) {
+    stopCue();
     stopTimer();
     skip.hidden = true;
     next.hidden = true;
@@ -269,6 +280,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     if (!seenRare && rare(cards[index])) {
       seenRare = true;
       detail(index);
+      playCue(cards[index]);
       after(cards[index].hero?.rarity==='RAINBOW' ? 1800 : cards[index].hero?.rarity==='UR' ? 1550 : 1100,()=>{
         mode='sequence'; grid(index+1);
         next.hidden=true;
@@ -281,7 +293,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   function openBook() {
     stopTimer();
     if (!multi) {
-      skip.hidden = true; detail(0); action.focus({preventScroll:true}); return;
+      skip.hidden = true; detail(0); playCue(cards[0]); action.focus({preventScroll:true}); return;
     }
     mode='sequence'; index=-1;
     grid(0);
@@ -292,7 +304,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const close = () => { if (dialog.open) dialog.close(); };
   const trigger = document.activeElement;
   dialog.addEventListener('close',()=>{
-    stopTimer(); cleanup.abort(); dialog.remove();
+    stopCue(); stopTimer(); cleanup.abort(); dialog.remove();
     if (!parent.open || document.querySelector('.summon-journal[open]')) return;
     const heading = cards[0].weapon || cards[0].rewardType === 'hero'
       ? parent.querySelector('.ars-history h4') : parent.querySelector('.summon-results h3');
@@ -302,7 +314,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   skip.addEventListener('click',()=>summary(),options);
   next.addEventListener('click',()=>{
     if (index >= cards.length-1) return;
-    stopTimer(); skip.hidden = true;
+    stopCue(); stopTimer(); skip.hidden = true;
     detail(++index,true);
     (next.hidden ? action : next).focus({preventScroll:true});
   },options);
@@ -319,7 +331,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
       if (viewing) return;
       const resume = pending;
       const remaining = due - performance.now();
-      stopTimer();
+      stopCue(); stopTimer();
       viewing = true;
       openCardViewer(cards[Number(art.dataset.journalArt)].hero,art,{onClose() {
         viewing = false;
@@ -331,7 +343,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     }
     const tile = event.target.closest('[data-journal-index]');
     if (!tile || tile.disabled) return;
-    stopTimer(); skip.hidden=true;
+    stopCue(); stopTimer(); skip.hidden=true;
     index=Number(tile.dataset.journalIndex);
     detail(index,true); action.focus({preventScroll:true});
   },options);
@@ -350,6 +362,8 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     return;
   }
   if (motion.matches) { summary(); return; }
+  const firstSound = multi ? cards.find(rare) : cards[0];
+  if(firstSound)cues?.prepare(cueFor(firstSound));
   counter.textContent = multi ? '十連招募' : '單次招募';
   const cover = element('div','journal-cover');
   const book = element('img','journal-book');
