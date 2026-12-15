@@ -58,7 +58,7 @@ body.entry-active {overflow:hidden}
 .entry-card h2:focus {outline:none}
 
 #entry-screen[data-mode="guide"] {--entry-scene:url('../assets/runtime/pic/story/mist-departure.webp')}
-#entry-screen[data-mode="return"] {--entry-scene:url('../assets/runtime/pic/atlas/kuroha-key.webp')}
+#entry-screen[data-mode="return"] {--entry-scene:url('../assets/runtime/pic/gate-codex/throne.webp')}
 
 /* Anchor the expedition summary below the character. Its disclosure scrolls
    independently on short screens, leaving both actions within thumb reach. */
@@ -68,7 +68,6 @@ body.entry-active {overflow:hidden}
   background-image:linear-gradient(0deg,#231331 0%,#2b193dbd 18%,transparent 46%),var(--entry-scene);
   background-position:center,center 38%;background-size:cover;
 }
-#entry-screen[open][data-mode="return"] .entry-stage {background-position:center,66% 37%}
 #entry-screen:is([data-mode="guide"],[data-mode="return"]) #entry-content {
   justify-content:flex-end;align-items:stretch;min-height:0;
 }

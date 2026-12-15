@@ -1,15 +1,15 @@
 /* Show the complete pair on narrower screens; the receipt stays below the painting. */
-#entry-screen[open][data-mode=title] .entry-stage {
+#entry-screen[open]:is([data-mode=title],[data-mode=return]) .entry-stage {
   height:100%;min-height:0;overflow:auto;
   background:#20182a radial-gradient(ellipse at 48% 25%,#534057,#261d34 60%,#1c1426);
 }
-#entry-screen[data-mode=title] .entry-stage::before {
+#entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::before {
   content:"";position:absolute;z-index:-1;inset:auto 0;top:38%;pointer-events:none;
   aspect-ratio:1672/941;transform:translateY(-50%);
   background:url('../assets/runtime/pic/gate-codex/throne.webp') center/contain no-repeat;
   border-block:1px solid #ad8c5e8c;box-shadow:0 7px 40px #100b1d7a;
 }
-#entry-screen[data-mode=title] .entry-stage::after {
+#entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::after {
   content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;
   background:linear-gradient(155deg,#211829df,#261e35ef 58%,#1e1529ed),url('../assets/runtime/pic/gate-codex/throne.webp') center/cover;
 }

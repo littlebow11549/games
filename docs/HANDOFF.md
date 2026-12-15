@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[《星之旅途》恢復原版看板娘、歸隊背景與上一版按鈕](handoffs/2026-12-15-star-journey-hub-restore.md)
+[《星之旅途》恢復原版看板娘與上一版歸隊版型](handoffs/2026-12-15-star-journey-hub-restore.md)
 
 [《星之旅途》遊戲中心月夜皇座精選及收藏圖](../assets/records/game_center_asset-index.md#星之旅途精選預覽)
 
