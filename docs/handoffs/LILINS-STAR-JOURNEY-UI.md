@@ -6,6 +6,8 @@
 |---|---|
 | [<img src="../../04_idle_party/assets/records/ui-baseline/party.webp" width="230" alt="星之旅途隊伍卡冊">](../../04_idle_party/assets/records/ui-baseline/party.webp) | [<img src="../../04_idle_party/assets/source/pic/reference/08-eden-alien.png" width="230" alt="伊甸之魂異種卡冊">](../../04_idle_party/assets/source/pic/reference/08-eden-alien.png) |
 
+[下載交接 ZIP，含指南、實拍、主要參考與五鍵原圖](https://raw.githubusercontent.com/littlebow11549/games/design/lilins-star-journey-ui-handoff/04_idle_party/assets/source/lilins-ui-handoff.zip)
+
 ## 玩家已做的決定
 
 - 沿用羅盤／雙卡／手記／星券／棚店的五種物件、中文名稱和亮色選中牌。全金紫細線、加月冠星點的五枚替換圖已被退回。玩家調過的原圖及五個狀態請直接取自[原版五態實拍](../../04_idle_party/assets/records/ui-baseline/dock-original.png)。
@@ -30,4 +32,4 @@
 | 查底欄與原圖 | [五鍵行為](../../04_idle_party/js/mobile-shell.js) · [原版插畫所在目錄](../../04_idle_party/assets/runtime/pic/atlas/) |
 | 查看實機基準 | [入口](../../04_idle_party/assets/records/ui-baseline/entry.webp) · [隊伍](../../04_idle_party/assets/records/ui-baseline/party.webp) · [商城](../../04_idle_party/assets/records/ui-baseline/shop.webp) · [320 寬底欄](../../04_idle_party/assets/records/ui-baseline/field-320.webp) |
 
-交接分支為 `design/lilins-star-journey-ui-handoff`，內含原版實拍、指南及獨立入口候選。LilinS 的新卡冊尚待設計。交接資料可直接轉交，本次未代為傳訊給 LilinS。
+交接分支為 `design/lilins-star-journey-ui-handoff`，內含原版實拍、指南及獨立入口候選。獨立 QA 在三種視窗比較普通與入口候選的五鍵，15 組底欄截圖逐像素相同。LilinS 的新卡冊尚待設計。交接資料可直接轉交，本次未代為傳訊給 LilinS。
