@@ -47,12 +47,17 @@ assert.deepEqual(funded, stale);
 funded.bannerPity.limited=9;
 assert.equal(scheduled(funded,'limited',1,()=>0,next).results[0].weapon.id,'well-scepter');
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
+funded.bannerPity.featured=9;
 const featuredLow = scheduled(funded,'featured',10,()=>0.7);
-assert.equal(featuredLow.results[9].hero.id,'selevna');
+assert.ok(featuredLow.results.every(row=>!row.hero.limitedOnly));
+assert.equal(funded.bannerPity.featured,undefined);
+assert.equal(funded.recruitMileage.featured,19); // The old nine count once on migration.
+const offTarget = scheduled(funded,'featured',1,()=>0.9999);
+assert.equal(offTarget.results[0].hero.id,'selevna');
 assert.equal(funded.featuredGuaranteed,true);
-assert.equal(funded.bannerPity.featured,0);
 const carried = JSON.parse(JSON.stringify(funded));
-const guaranteed = scheduled(carried,'featured',10,()=>0.7,next);
+const naturalRolls = [...Array(18).fill(0.7),0.99]; // Nine ordinary draws, then a natural limited.
+const guaranteed = scheduled(carried,'featured',10,()=>naturalRolls.shift(),next);
 assert.equal(guaranteed.results[9].hero.id,'queen');
 assert.equal(carried.featuredGuaranteed,false);
 assert.ok(guaranteed.results.every(item=>item.rewardType==='hero' && !item.weapon));
@@ -68,7 +73,7 @@ const legacy=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複
 assert.ok(legacy.includes('<li>林澈（重複 +20 金幣）</li>'));
 assert.ok(legacy.includes('data-view-art="kuroha"'));
 assert.equal(carried.bannerPity.weapon,1);
-assert.equal(carried.stones,20000 - 34*160);
+assert.equal(carried.stones,20000 - 35*160);
 assert.equal(carried.pity,originalPity);
 const pools = ['featured','weapon','limited'];
 for (const kind of pools) {

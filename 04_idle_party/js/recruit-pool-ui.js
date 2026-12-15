@@ -1,4 +1,4 @@
-import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {getRecruitMileage} from './recruit-mileage.js?v=20261215-22d';
 
 export function recruitMilestone(view, pool, prize) {
   const {total,progress,threshold,remaining} = getRecruitMileage(view,pool);

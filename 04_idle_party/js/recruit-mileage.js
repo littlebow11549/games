@@ -17,9 +17,18 @@ function legacyTotals(state) {
   return result;
 }
 
+function hasTotal(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
 export function ensureRecruitMileage(state) {
-  if (!Number.isSafeInteger(state.recruitMileage?.permanent) || !Number.isSafeInteger(state.recruitMileage?.featured)) {
-    state.recruitMileage = legacyTotals(state);
+  const counts = state.recruitMileage;
+  if (!hasTotal(counts?.permanent) || !hasTotal(counts?.featured)) {
+    const legacy = legacyTotals(state);
+    state.recruitMileage = {
+      permanent:hasTotal(counts?.permanent) ? counts.permanent : legacy.permanent,
+      featured:hasTotal(counts?.featured) ? counts.featured : legacy.featured
+    };
   }
   return state.recruitMileage;
 }
@@ -27,7 +36,8 @@ export function ensureRecruitMileage(state) {
 export function getRecruitMileage(state, pool) {
   const threshold = limits[pool];
   if (!threshold) return null;
-  const total = positive(state.recruitMileage?.[pool] ?? legacyTotals(state)[pool]);
+  const saved = state.recruitMileage?.[pool];
+  const total = hasTotal(saved) ? saved : legacyTotals(state)[pool];
   const progress = total % threshold;
   return {total, progress, threshold, remaining:threshold - progress};
 }

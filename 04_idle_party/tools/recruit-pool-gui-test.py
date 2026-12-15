@@ -33,7 +33,7 @@ def check(browser, url, goal, width):
     page.add_init_script("""(() => {
       const k='idle_party.save.season-r3.v1',s=JSON.parse(localStorage.getItem(k));
       if (!sessionStorage.getItem('boundary-scenario')) {
-        Object.assign(s,{stones:400,tickets:1,pity:9,recruitMileage:{permanent:99,featured:199},bannerPity:{featured:9}});
+        Object.assign(s,{stones:2000,tickets:1,pity:9,recruitMileage:{permanent:99,featured:199},bannerPity:{featured:9}});
         localStorage.setItem(k,JSON.stringify(s));sessionStorage.setItem('boundary-scenario','1');
       }
       Math.random=()=>0;
@@ -75,7 +75,9 @@ def check(browser, url, goal, width):
     expect(img).to_have_attribute("src","assets/runtime/pic/heroes-r2/"+goal+"-card.webp")
     capture(page,goal+"-full-art")
     page.locator("#card-viewer [data-art-close]").click()
-    expect(panel.locator(".ars-ledger")).to_contain_text("9 / 10")
+    expect(panel.locator(".ars-ledger")).to_contain_text("限定角色一般機率 1%")
+    expect(panel.locator(".ars-ledger")).not_to_contain_text("9 / 10")
+    expect(panel.locator(".ars-rates")).not_to_contain_text("第 10 抽")
     panel.locator('[data-banner-kind="featured"][data-banner-count="1"]').click()
     expect(journal.locator(".journal-detail")).to_have_attribute("data-hero",goal)
     expect(journal.locator(".journal-reward")).to_contain_text("第 200 抽保底")
@@ -87,8 +89,19 @@ def check(browser, url, goal, width):
     expect(limited).to_contain_text("0 / 200")
     expect(panel.locator(".ars-history")).to_contain_text(target.locator("strong").text_content())
     save=page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1'))")
-    assert save['recruitMileage']=={'permanent':100,'featured':200} and save['stones']==240 and goal in save['owned']
+    assert save['recruitMileage']=={'permanent':100,'featured':200} and save['stones']==1840 and goal in save['owned']
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('#panel-body').scrollWidth<=document.querySelector('#panel-body').clientWidth+1")
+    panel.locator('.result-pool-link').click()
+    for rate in panel.locator(".ars-target-rates li").all():
+        expect(rate).to_contain_text("一般 0.5% · 下一抽 0.5%")
+    panel.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()
+    expect(journal.locator('.journal-tile.is-revealed')).to_have_count(10)
+    save=page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1'))")
+    assert save['recruitMileage']=={'permanent':100,'featured':210} and save['stones']==240
+    assert all(hero not in ('queen','selevna') for hero in save['bannerHistory']['featured']['ids'])
+    if goal=='queen':
+        capture(page,"limited-ten-without-limited")
+    journal.get_by_role("button",name="完成").click()
     thumb=page.locator(".panel-dock [data-destination=roster]")
     thumb.click()
     expect(panel.locator('[data-inspect="'+goal+'"]')).to_be_visible()

@@ -10,7 +10,7 @@ assert.deepEqual(info.targets.map(h => h.id), ['queen','selevna']);
 assert.equal(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
 assert.equal(getBannerInfo('featured', 0, 'selevna').featured.alternate, 'queen');
 assert.equal(getBannerInfo('featured', 0, 'unknown'), null);
-assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:5,RAINBOW:5,UR:5});
+assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:66,R:27.5,SR:5.5,RAINBOW:0.5,UR:0.5});
 assert.deepEqual(ROSTER.filter(h => h.limitedOnly).map(h => h.id), ['queen','selevna']);
 
 function funded() {
@@ -19,6 +19,40 @@ function funded() {
 function featured(state, targetId, count, random = () => 0) {
   return act(state, 'bannerDraw', {kind:'featured', count, bannerId:info.id, targetId}, random);
 }
+assert.equal(info.highRate,1);
+assert.equal(info.pityMax,undefined);
+for (const targetId of ['queen','selevna']) {
+  const otherId=targetId==='queen'?'selevna':'queen';
+  for (const [tierRoll,memberRoll,wanted] of [[0.98999999,0.8,'SR'],[0.99,0.49999999,targetId],[0.99,0.5,otherId]]) {
+    const random=[tierRoll,memberRoll];
+    const draw=featured(funded(),targetId,1,()=>random.shift()).results[0];
+    assert.ok(wanted==='SR' ? draw.hero.rarity==='SR' && !draw.hero.limitedOnly : draw.hero.id===wanted);
+  }
+  const own=funded();
+  own.bannerPity={featured:9,weapon:7};
+  own.recruitMileage={permanent:67,featured:9};
+  own.featuredGuaranteed=true;
+  const ten=featured(own,targetId,10,()=>0);
+  assert.ok(ten.results.every(r=>!r.hero.limitedOnly && !r.milestone));
+  assert.deepEqual(own.recruitMileage,{permanent:67,featured:19});
+  assert.deepEqual(own.bannerPity,{weapon:7});
+  assert.equal(own.featuredGuaranteed,true);
+  const reloaded=JSON.parse(JSON.stringify(own));
+  assert.equal(featured(reloaded,otherId,1,()=>0.99).results[0].hero.id,otherId);
+  assert.equal(reloaded.featuredGuaranteed,false);
+  reloaded.recruitMileage.featured=195;
+  const cross=featured(reloaded,targetId,10,()=>0);
+  assert.deepEqual(cross.results.flatMap((r,i)=>r.hero.limitedOnly ? [[i,r.hero.id,r.milestone]]:[]),[[4,targetId,200]]);
+  assert.equal(reloaded.recruitMileage.featured,205);
+}
+const partial=funded();
+partial.recruitMileage={permanent:198};
+partial.bannerPity={featured:9};
+featured(partial,'queen',1,()=>0);
+assert.deepEqual(partial.recruitMileage,{permanent:198,featured:10});
+const onlyFeatured=funded();
+onlyFeatured.recruitMileage={featured:199};
+assert.equal(featured(onlyFeatured,'selevna',1,()=>0).results[0].milestone,200);
 const regular = funded();
 regular.recruitMileage = {permanent:95, featured:197};
 const credit = regular.stones;
