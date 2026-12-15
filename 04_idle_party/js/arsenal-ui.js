@@ -1,9 +1,10 @@
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.3';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.3';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.5';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.5';
 import {ROSTER} from './model.js?v=20261215-R3.5';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261215-R3.5';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
@@ -125,6 +126,19 @@ function gearAction(item, copyId, target, label, locked) {
     ' aria-label="' + safe(label + ' ' + item.name) + '">' + safe(label) + '</button></span>';
 }
 
+function bagPanel(view) {
+  const used = bagCount(view), settings = getBagSettings(view), full = used >= BAG_MAX;
+  const tiers = SELL_TIERS.map(tier => '<option value="' + tier + '"' + (tier === settings.maxTier ? ' selected' : '') + '>' +
+    (tier === 'N' ? '只賣 N' : 'N～' + tier) + '（' + SELL_TIERS.slice(0, SELL_TIERS.indexOf(tier) + 1).map(t => t + ' ' + SELL_PRICE[t]).join('、') + ' 金幣）</option>').join('');
+  return '<section class="kit-bag' + (full ? ' kit-bag-full' : '') + '" aria-label="背包與自動販賣"><div class="kit-bag-head"><b>背包</b><strong>' + used + ' / ' + BAG_MAX + '</strong></div>' +
+    '<progress max="' + BAG_MAX + '" value="' + Math.min(used, BAG_MAX) + '" aria-label="背包容量"></progress>' +
+    (full ? '<p class="kit-bag-warn">背包已滿，行軍已暫停。請販賣裝備或開啟自動販賣。</p>' : '') +
+    '<label class="kit-bag-toggle"><input type="checkbox" data-auto-sell' + (settings.autoSell ? ' checked' : '') + (view.readOnly ? ' disabled' : '') + '>背包滿 ' + BAG_MAX + ' 件時自動販賣</label>' +
+    '<label class="kit-bag-tier">販賣範圍<select data-sell-tier' + (view.readOnly ? ' disabled' : '') + '>' + tiers + '</select></label>' +
+    '<button type="button" data-sell-now' + (view.readOnly ? ' disabled' : '') + '>立即販賣閒置裝備</button>' +
+    '<small>只賣背包裡未裝備的；每種保留 4 件備用，SSR 永不販賣。</small></section>';
+}
+
 export function renderArmory(view, selectedHero) {
   const heroes = view.owned.map(id => byId.get(id)).filter(Boolean);
   const hero = heroes.find(hero => hero.id === selectedHero) || heroes.find(hero => hero.id === view.party[0]?.id) || heroes[0];
@@ -157,11 +171,14 @@ export function renderArmory(view, selectedHero) {
   return '<section class="ars-armory kit-armory"><div class="kit-header"><button type="button" aria-haspopup="dialog" class="art-trigger kit-art-trigger" data-view-art="' + safe(hero.id) +
     '" aria-label="看' + safe(hero.name) + '大圖"><img src="' + safe(cardPortrait(hero.id)) +
     '" alt=""><span>看大圖</span></button><div><label>配裝隊員<select data-armory-hero>' + options + '</select></label><p>裝備 ' + current.size +
-    ' / 6 件</p></div></div><div class="kit-slots">' + slots + '</div>' +
+    ' / 6 件 · 職業：' + CLASS_LABEL[heroClass(hero.id)] + '</p></div></div><div class="kit-slots">' + slots + '</div>' +
+    '<div class="kit-auto"><button type="button" data-auto-equip="' + safe(hero.id) + '"' + (locked ? ' disabled' : '') + '>自動裝備此隊員</button>' +
+    '<button type="button" data-auto-equip="party"' + (locked ? ' disabled' : '') + '>全隊自動裝備</button>' +
+    '<small>依職業挑最合適的：守護重減傷、輸出重攻擊、治療與輔助兼顧生存。不會拿走其他隊員身上的裝備。</small></div>' +
     (!view.gearKitClaimed ? '<div class="kit-claim"><div><b>旅團行裝</b><p>首次領取一柄短刀與五件配備。</p></div><button type="button" data-gear-kit' +
       (view.readOnly ? ' disabled' : '') + '>領取行裝</button></div>' : '') +
     (locked ? '<p class="ars-lock">' + (view.readOnly ? '另一個分頁正在遠征。' : '交戰中，請於行軍或敗退時換裝。') + '</p>' : '') +
-    '<h3>共用背包</h3>' + (inventory ? '<ul class="kit-inventory">' + inventory + '</ul>' : '<p>背包尚無裝備。</p>') +
+    bagPanel(view) + '<h3>共用背包</h3>' + (inventory ? '<ul class="kit-inventory">' + inventory + '</ul>' : '<p>背包尚無裝備。</p>') +
     '<details class="ars-rates"><summary>能力與取得方式</summary><p>普攻加成影響普通攻擊。減傷在護盾結算後扣除，每次受擊至少扣 1 點生命。' +
     '同部位替換後，原裝備回到背包。</p><p>旅團行裝可領一次。五張主線地圖的首領依序掉落頭飾、披肩、手套、鞋靴與護符。' +
     '奇數輪取得驛路款，偶數輪取得星紋款。驛站副本每次通關也會依序發放裝備。武器可從武器池或行軍敵人取得，普通敵掉落率 20%，首領必掉。</p></details></section>';

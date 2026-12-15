@@ -30,14 +30,16 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
     const featured = targetId === undefined ? targets[0] : targets.find(hero => hero.id === targetId);
     if (!featured) return null;
     const other = targets.find(hero => hero.id !== featured.id);
-    const rates = [{rarity:'N',rate:60},{rarity:'R',rate:25},{rarity:'SR',rate:5}];
+    // 22d: limited heroes share 1% (0.5% each); the rest mirrors the permanent pool.
+    const LIMITED_RATE = 1;
+    const rates = [{rarity:'N',rate:60},{rarity:'R',rate:25},{rarity:'SR',rate:10},{rarity:'SSR',rate:4}];
     for (const hero of targets) {
       const row = rates.find(tier => tier.rarity === hero.rarity);
-      if (row) row.rate += 10 / targets.length;
-      else rates.push({rarity:hero.rarity,rate:10 / targets.length});
+      if (row) row.rate += LIMITED_RATE / targets.length;
+      else rates.push({rarity:hero.rarity,rate:LIMITED_RATE / targets.length});
     }
     return {id:'featured:'+edition.id, kind, name:'限定角色池', start:null, end:null, price,
-      highRate:10, targets, featured:{...featured,alternate:other?.id || featured.id}, rates};
+      highRate:LIMITED_RATE, targets, featured:{...featured,alternate:other?.id || featured.id}, rates};
   }
   const period = Math.floor((Number(now) - EPOCH) / PERIOD);
   if (!Number.isFinite(period)) return null;
@@ -168,3 +170,5 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   ))};
   return {ok:true,kind,bannerId:info.id,results,message:info.name + '完成 ' + count + ' 抽。'};
 }
+
+export const WEAPON_LIST = weapons;

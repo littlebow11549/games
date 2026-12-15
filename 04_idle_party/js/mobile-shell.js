@@ -1,7 +1,7 @@
 // Both docks use the same actions as the expedition buttons. A modal owns its
 // own dock because browsers make everything outside an open dialog inert.
 const destinations = [
-  ['march','遠征'], ['roster','隊伍'], ['story','手記'], ['draw','招募'], ['shop','商城']
+  ['march','遠征'], ['roster','隊伍'], ['expeditions','副本'], ['draw','招募'], ['shop','商城']
 ];
 
 const panel = document.getElementById('panel');
@@ -47,7 +47,7 @@ function updatePanelDock() {
   const parentScreen = {
     history:'draw', weapon:'draw', featured:'draw', limited:'draw',
     armory:'roster', training:'roster', archive:'roster',
-    expeditions:'march', daily:'march', camp:'march', maps:'march', help:'march', station:'march'
+    material:'expeditions', daily:'march', camp:'march', maps:'march', help:'march', station:'march'
   };
   const current = panel.open ? (parentScreen[screen] || screen) : null;
   const march = fieldDock.firstElementChild;

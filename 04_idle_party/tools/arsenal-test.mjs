@@ -47,8 +47,8 @@ assert.equal(scheduled(funded,'limited',1,()=>0,next,getBannerInfo('limited',fir
 assert.deepEqual(funded, stale);
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,next).results[0].weapon.id,'well-scepter');
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
-// 0.92 lands in the limited band (90–100) and loses the 50/50 coin toss.
-const featuredLow = scheduled(funded,'featured',1,()=>0.92);
+// 0.995 lands in the limited band (99–100) and loses the 50/50 coin toss.
+const featuredLow = scheduled(funded,'featured',1,()=>0.995);
 assert.equal(featuredLow.results[0].hero.id,'selevna');
 assert.equal(funded.featuredGuaranteed,true);
 assert.ok(scheduled(funded,'featured',10,()=>0.7).results.every(item=>item.hero.rarity==='R'), 'no 10-draw pity');
@@ -56,7 +56,7 @@ assert.equal(funded.featuredGuaranteed,true);
 const carried = JSON.parse(JSON.stringify(funded));
 const guaranteed = scheduled(carried,'featured',10,i=>0.7,next);
 assert.ok(guaranteed.results.every(item=>item.hero.rarity==='R'));
-const won = scheduled(carried,'featured',1,()=>0.92,next);
+const won = scheduled(carried,'featured',1,()=>0.99,next);
 assert.equal(won.results[0].hero.id,'queen');
 assert.equal(carried.featuredGuaranteed,false);
 assert.ok(guaranteed.results.every(item=>item.rewardType==='hero' && !item.weapon));

@@ -9,8 +9,8 @@ import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.5';
 import {mountPartyDrag} from './party-drag.js?v=20261215-R3.5';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
+import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.5';
 import {openSession} from './session.js?v=20261215-R3.5';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
 import {createEntry, timeAway} from './entry.js?v=20261215-R3.4.2';
@@ -39,6 +39,17 @@ let battleSkills,armoryHero='';
 const music = mountMusic();
 const entry = createEntry({dev, preview, music, start: () => el('start').click()});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
+let bagFullNoticed = false;
+// First thing after admission: report items auto-sold since the player last looked.
+function maybeShowSellReport(view) {
+  const dialog = el('sell-report');
+  const report = view.sellReport;
+  if (!report || view.readOnly || dialog.open || entry.open || document.querySelector('dialog[open]')) return;
+  const lines = Object.values(report.items || {}).sort((a,b) => b.coins - a.coins);
+  el('sell-report-summary').textContent = '背包達 300 件時自動販賣了 ' + money(report.count) + ' 件裝備，共獲得 ' + money(report.coins) + ' 金幣。';
+  el('sell-report-list').innerHTML = lines.map(line => '<li><b>' + line.rarity + '</b> ' + line.name + ' ×' + money(line.count) + '<span>+' + money(line.coins) + '</span></li>').join('');
+  dialog.showModal();
+}
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let trainer, trainee, inspectId, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 const targetKey=seasonKeys({dev,preview}).target;
@@ -100,7 +111,10 @@ function paint(view) {
   el('stones').textContent = money(view.stones);
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
-  el('phase').textContent = view.readOnly ? '另一分頁行軍中' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  el('phase').textContent = view.readOnly ? '另一分頁行軍中' : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  if (view.bagFull && !bagFullNoticed) notice('背包已滿 300 件，行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
+  bagFullNoticed = Boolean(view.bagFull);
+  maybeShowSellReport(view);
   if (!battleSkills) {
   if (!eliteTipSeen && dungeon.index === 0 && playing && view.enemy?.elite && view.enemy.windup > 0) {
     const tip = '精英抬臂了。點放預留的「撐住」，可保護兩名前排。';
@@ -201,7 +215,7 @@ function paint(view) {
       }
       return;
     }
-    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero]):'';
+    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
       : [dialogMode,slot,inspectId,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.bestDistance].join('|');
@@ -461,6 +475,12 @@ function act(type,payload={}){
 }
 document.addEventListener('click',event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
+  if(btn.hasAttribute('data-sell-report-ok')||btn.hasAttribute('data-sell-report-armory')){
+    el('sell-report').close();
+    act('dismissSellReport');
+    if(btn.hasAttribute('data-sell-report-armory'))openPanel('armory');
+    return;
+  }
   if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
   else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart});
   else if(btn.dataset.sideCast) act('sideCast',{slot:Number(btn.dataset.sideSlot),skillId:btn.dataset.sideCast});
@@ -491,6 +511,11 @@ document.addEventListener('click',event=>{
   }
   else if(btn.dataset.bannerKind)act('bannerDraw',{kind:btn.dataset.bannerKind,count:Number(btn.dataset.bannerCount),bannerId:btn.dataset.bannerId,
     ...(btn.dataset.bannerKind==='featured' ? {targetId:btn.dataset.targetId} : {})});
+  else if(btn.dataset.autoEquip){
+    const ids = btn.dataset.autoEquip === 'party' ? session.snapshot().party.map(h => h.id) : [btn.dataset.autoEquip];
+    act('autoEquip',{heroIds:ids});
+  }
+  else if(btn.hasAttribute('data-sell-now')) act('sellSurplus',{maxTier:el('panel-body').querySelector('[data-sell-tier]')?.value});
   else if(btn.dataset.equipWeapon)act('equipWeapon',{weaponId:btn.dataset.equipWeapon,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});
   else if(btn.dataset.heroGuide)openPanel('archive',btn.dataset.heroGuide);
   else if (btn.dataset.visit !== undefined) act('visitDungeon', {index:Number(btn.dataset.visit)});
@@ -549,6 +574,8 @@ document.addEventListener('click',event=>{
   } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
 el('panel-body').addEventListener('change', event => {
+  if(event.target.matches('[data-auto-sell]')){act('bagSettings',{autoSell:event.target.checked});return;}
+  if(event.target.matches('[data-sell-tier]')){act('bagSettings',{maxTier:event.target.value});return;}
   if(event.target.matches('[data-armory-hero]')){armoryHero=event.target.value;drawDialog(session.snapshot());return;}
   if(event.target.matches('[data-party-unowned]')) {
     setRosterFilter(event.target.checked);
@@ -599,6 +626,7 @@ async function syncDevice() {
   } finally { syncingDevice = false; el('refresh-device-credits').disabled=false; }
 }
 el('refresh-device-credits').addEventListener('click',syncDevice);
+el('sell-report').addEventListener('cancel',()=>{ if(session?.snapshot().sellReport) act('dismissSellReport'); });
 el('copy-public-uid').addEventListener('click', async () => {
   const field=el('station-public-uid');
   try {

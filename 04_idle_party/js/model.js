@@ -6,8 +6,9 @@ import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from '
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3.3';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3.3';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-R3.5';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-R3.5';
+import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261215-R3.5';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -658,6 +659,17 @@ export function act(state, type, payload = {}, random = Math.random) {
       return equipGear(state, payload.gearId, payload.heroId);
     case 'claimGearKit':
       return claimGearKit(state);
+    case 'autoEquip':
+      return autoEquip(state, Array.isArray(payload.heroIds) ? payload.heroIds : []);
+    case 'sellSurplus': {
+      const result = sellSurplus(state, payload.maxTier || getBagSettings(state).maxTier);
+      if (result.ok) delete state.bagFull;
+      return result;
+    }
+    case 'bagSettings':
+      return setBagSettings(state, payload);
+    case 'dismissSellReport':
+      return dismissSellReport(state);
     case 'equipWeapon':
       return equipWeapon(state, payload.weaponId, payload.heroId);
     case 'topUp':

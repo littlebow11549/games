@@ -10,7 +10,7 @@ assert.deepEqual(info.targets.map(h => h.id), ['queen','selevna']);
 assert.equal(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
 assert.equal(getBannerInfo('featured', 0, 'selevna').featured.alternate, 'queen');
 assert.equal(getBannerInfo('featured', 0, 'unknown'), null);
-assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:5,RAINBOW:5,UR:5});
+assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:10,SSR:4,RAINBOW:0.5,UR:0.5}); // 22d: limited 1% total
 assert.deepEqual(ROSTER.filter(h => h.limitedOnly).map(h => h.id), ['queen','selevna']);
 
 function funded() {

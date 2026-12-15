@@ -1,6 +1,6 @@
 import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261215-R3.5';
-import {grantDungeonGear} from './equipment.js?v=20261215-R3.3';
-import {addWeapon} from './arsenal.js?v=20261215-R3.3';
+import {grantDungeonGear} from './equipment.js?v=20261215-R3.5';
+import {addWeapon} from './arsenal.js?v=20261215-R3.5';
 import {dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 
 export const MATERIAL_LIMIT=3;

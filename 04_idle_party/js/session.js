@@ -2,6 +2,7 @@ import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {seasonKeys,removeRetiredMemories} from './season.js?v=20261215-R3.4';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-R3.3';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-R3.3';
+import {enforceBag} from './bag.js?v=20261215-R3.5';
 import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-R3.5';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
@@ -234,11 +235,15 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       const previousWins = state.victories;
       const previousStatus = state.sideRun?.status;
       const previousMaterial = state.materialRun?.status;
-      if (field) {
+      // A full bag (300 free copies, auto-sell off or nothing sellable) halts the march.
+      if (field && !state.bagFull) {
         if (state.sideRun) tickSide(state,seconds);
         else advance(state,seconds);
       }
       if (previousMaterial === 'battle') tickMaterial(state,seconds);
+      const wasFull = Boolean(state.bagFull);
+      enforceBag(state);
+      if (wasFull !== Boolean(state.bagFull)) persistTimer = 1;
       persistTimer += Math.min(seconds, 2);
       if (persistTimer >= 1 || state.victories !== previousWins || state.sideRun?.status !== previousStatus ||
           state.materialRun?.status !== previousMaterial) {
@@ -268,6 +273,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       const dispatch = type.startsWith('material') ? materialCommand : type.startsWith('side') ? sideCommand : act;
       const action = dispatch(next,type,payload);
       if (!action.ok) return action;
+      enforceBag(next);
       try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }
       catch { return {ok:false,message:'存檔失敗，請再試一次'}; }
       storageFailure=false;

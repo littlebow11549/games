@@ -1,6 +1,6 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
 import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261215-R3.5';
-import {grantDungeonGear} from './equipment.js?v=20261215-R3.3';
+import {grantDungeonGear} from './equipment.js?v=20261215-R3.5';
 
 export const expeditions = {
   boss:{name:'銅角試煉', type:'首領挑戰', note:'擋下銅角遺衛的前排重擊。', coins:25, stage:3},

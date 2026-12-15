@@ -262,7 +262,7 @@ def run_case(page, size):
             'finished_button_bottoms': [round(button['bottom']) for button in final_actions],
         })
     assert seen_rarities == {'N','R','SR','SSR','UR','RAINBOW'}, (size, seen_rarities)
-    panel.locator('.panel-dock [data-destination=story]').click()
+    panel.locator('.panel-dock [data-destination=expeditions]').click()
     expect(panel.locator('.story-entry')).to_be_visible()
     panel.locator('.panel-dock [data-destination=draw]').click()
     expect(panel.locator('.atlas-tabs')).to_be_visible()

@@ -27,3 +27,16 @@
 .kit-inventory-item strong {font-size:.9rem}
 .kit-inventory-item span:not([data-armory-row]) {font-size:.76rem}
 .kit-item-actions {display:grid;gap:3px;max-width:96px;text-align:center}
+/* R3.5 auto-equip and bag */
+.kit-auto {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.kit-auto small {grid-column:1/-1;font-size:.74rem;line-height:1.45;color:#5b4a62}
+.kit-bag {display:grid;gap:6px;margin:10px 0 4px;padding:9px;background:#f6eddd;border:1px solid var(--kit-line);border-radius:11px}
+.kit-bag-full {border-color:#b5473f;background:#fbe3dd}
+.kit-bag-head {display:flex;justify-content:space-between;align-items:baseline}
+.kit-bag progress {width:100%;accent-color:#7a5cc4}
+.kit-bag-warn {margin:0;font-size:.8rem;font-weight:750;color:#8a2a22}
+.kit-bag-toggle {display:flex;align-items:center;gap:8px;min-height:44px;font-size:.84rem;font-weight:700}
+.kit-bag-toggle input {width:22px;height:22px}
+.kit-bag-tier {display:grid;gap:2px;font-size:.78rem;font-weight:700}
+.kit-bag-tier select {min-height:44px;border:1px solid var(--kit-line);border-radius:8px;background:#fffaf1;color:var(--kit-ink);font:inherit;font-size:.86rem}
+.kit-bag small {font-size:.74rem;color:#5b4a62}

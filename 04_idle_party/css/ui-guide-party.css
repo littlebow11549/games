@@ -212,3 +212,23 @@ body.entry-admitted main .cover.paused p {color:var(--sj-muted)}
 #panel .party-place-actions {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #panel #panel-body .party-place-actions button {flex:1 1 42%;min-height:44px;padding:6px 8px;border:1px solid var(--sj-title);border-radius:10px 3px;
   background:var(--sj-primary);color:var(--sj-on-primary);font-weight:800;font-size:13px;line-height:1.3}
+/* R3.5 login auto-sell report */
+#sell-report {max-width:min(92vw,400px);padding:18px;border:1px solid var(--sj-line);border-radius:16px 5px;background:var(--sj-bg);color:var(--sj-text)}
+#sell-report::backdrop {background:#120c1acc}
+#sell-report h2 {margin:0 0 8px;color:var(--sj-title);font-size:1.15rem}
+#sell-report p {margin:0 0 10px;line-height:1.55;font-size:.92rem}
+#sell-report ul {margin:0 0 12px;padding:0;list-style:none;max-height:40vh;overflow:auto;display:grid;gap:4px}
+#sell-report li {display:flex;gap:6px;align-items:baseline;padding:6px 8px;background:var(--sj-surface);border-radius:8px;font-size:.86rem}
+#sell-report li b {color:var(--sj-title);min-width:2.4em}
+#sell-report li span {margin-left:auto;color:var(--sj-title)}
+.sell-report-actions {display:flex;gap:8px}
+.sell-report-actions button {flex:1;min-height:44px;border-radius:10px 3px;border:1px solid var(--sj-line);background:var(--sj-surface);color:var(--sj-text);font:inherit;font-weight:800}
+.sell-report-actions [data-sell-report-ok] {background:var(--sj-primary);color:var(--sj-on-primary);border-color:var(--sj-title)}
+/* R3.5 bag panel follows the dark Star Journey theme */
+#panel .kit-bag {background:var(--sj-surface);border-color:var(--sj-line);color:var(--sj-text)}
+#panel .kit-bag :is(b,strong,label) {color:var(--sj-text)}
+#panel .kit-bag-head strong {color:var(--sj-title)}
+#panel .kit-bag small,#panel .kit-auto small {color:var(--sj-muted)}
+#panel .kit-bag.kit-bag-full {background:#45242c;border-color:#e0786b}
+#panel .kit-bag-warn {color:#ffc2b8}
+#panel .kit-bag-tier select {background:var(--sj-raised);color:var(--sj-text);border-color:var(--sj-line)}
