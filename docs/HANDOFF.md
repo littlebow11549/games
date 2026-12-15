@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》C16-3 登記頁沿用梨栖](handoffs/2026-12-15-star-journey-tasks.md#c16-3裝置登記底圖)
+
 [《星之旅途》22e 里程券十連、頭像施放及 C16-2](handoffs/2026-12-15-star-journey-tasks.md#22e戰鬥快放c16-2操作調整)
 
 [《星之旅途》19e 評測入口、手記圖示與編隊介面](handoffs/2026-12-15-star-journey-tasks.md#19e15-補件評測入口底欄圖示與編隊)

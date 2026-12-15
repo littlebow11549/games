@@ -27,3 +27,12 @@
 #memory-reset-dialog #memory-reset-confirm,#memory-reset-dialog #memory-reset-next{background:#ffdfa1;color:#302136}
 #memory-reset-dialog [hidden],#open-memory-reset[hidden]{display:none}
 #memory-reset-dialog :focus-visible{outline:3px solid #a6f2ea;outline-offset:2px}
+
+/* The device-enrollment view reuses the approved C16 Kuroha key art. */
+#entry-screen[open][data-mode="title"]:has(#device-enrollment:not([hidden])) .entry-stage {
+  background-color:#231331;
+  background-image:linear-gradient(0deg,#231331 0%,#2b193dd9 21%,transparent 51%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+  background-position:center,66% 36%;background-size:cover;
+}
+#entry-screen[data-mode="title"]:has(#device-enrollment:not([hidden])) .entry-stage::before,
+#entry-screen[data-mode="title"]:has(#device-enrollment:not([hidden])) .entry-stage::after {content:none}
