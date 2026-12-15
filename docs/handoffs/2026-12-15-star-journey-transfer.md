@@ -40,3 +40,7 @@
 ## 接手入口
 
 先看 `docs/HANDOFF.md` 與完整工單。接手分支為 `codex/star-journey-side-dungeon`，機率分支獨立。正式站查驗遊戲、後台候選、機率與新玩法要分開回報。公開交接不含 GM 私密入口、密碼或裝置憑證。
+
+## 貼到新對話
+
+> 請接手 GitHub 的 littlebow11549/games，擔任《星之旅途》總監。遊戲目錄是 04_idle_party/，接手分支是 codex/star-journey-side-dungeon。先讀[交接文件](https://github.com/littlebow11549/games/blob/codex/star-journey-side-dungeon/docs/handoffs/2026-12-15-star-journey-transfer.md)和[編號工單](https://github.com/littlebow11549/games/blob/codex/star-journey-side-dungeon/docs/handoffs/2026-12-15-star-journey-tasks.md)，比對正式站與候選分支，先核對 21c 歸隊按鈕的發布狀態，再按原編號回報已上線、候選完成及待辦。交接表記錄下一批 4／10 項，請依最新工單更新；累積十項排下一版，只有我明確要求才插隊。
