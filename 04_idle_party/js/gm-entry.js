@@ -24,8 +24,8 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261215-R3.5', here));
-      await import(new URL('mobile-shell.js?v=20261215-R3.5', here));
+      await import(new URL('app.js?v=20261215-R3.5.1', here));
+      await import(new URL('mobile-shell.js?v=20261215-R3.5.1', here));
     });
     return;
   }
