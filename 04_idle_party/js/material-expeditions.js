@@ -2,7 +2,7 @@ import {act, encounter, refreshCombatMember, simulate} from './model.js?v=202612
 import {grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
 import {addWeapon} from './arsenal.js?v=20261216-rainbow-pool1';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
-import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261215-main100-dungeon5a';
+import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261216-side-sweep1';
 
 export const MATERIAL_LIMIT=DUNGEON_DAILY_LIMIT;
 export const MATERIAL_SWEEP_DISTANCE=900;
