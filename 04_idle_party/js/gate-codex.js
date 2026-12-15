@@ -1,56 +1,127 @@
+import {ROSTER} from './model.js?v=20261215-art09-party1';
+import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
+import {cardArt,cardPortrait} from './card-art.js?v=20261215-R3.3';
+
 const root = document.querySelector('#gate-codex');
 const sheet = root.querySelector('#codex-sheet');
 const frame = root.querySelector('.codex-image');
+const body = root.querySelector('.codex-body');
 const caption = root.querySelector('#codex-caption');
 const status = root.querySelector('.codex-status');
 const zoom = root.querySelector('[data-codex-zoom]');
-const choices = [...root.querySelectorAll('[data-codex-character]')];
-const characters = {
-  creator:['厄羅多釋尼','宇宙創世神。皇座主視覺、服裝與角色三視。'],
-  saleke:['薩樂克','守門金龍。巨大型與 Q 型共用十二輪紋。'],
-  lilins:['LilinS','鏡側創造者。神聖真身三視、捧光的可愛型與 DJ 舞臺。']
-};
-let selected = 'creator';
-let opener;
+const select = root.querySelector('#codex-roster-select');
+const index = root.querySelector('.codex-choices');
+const byId = new Map(ROSTER.map(hero => [hero.id,hero]));
+const skillLabels = {primary:'主招式',secondary:'次招式',ultimate:'大招',passive:'被動'};
+const choices = new Map();
+let selected = ROSTER[0]?.id;
+let opener, request = 0;
 
+function node(tag, text = '', className = '') {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.textContent = text;
+  return el;
+}
+function heroLabel(hero) {return hero.name+' · '+hero.rarity;}
+function mountChoices() {
+  for (const hero of ROSTER) {
+    select.add(new Option(heroLabel(hero),hero.id));
+    const button = node('button');
+    button.type = 'button';
+    button.dataset.codexCharacter = hero.id;
+    button.setAttribute('aria-label',heroLabel(hero));
+    const icon = node('img');
+    icon.alt = '';
+    icon.decoding = 'async';
+    icon.loading = 'lazy';
+    icon.onerror = () => {icon.hidden = true;};
+    icon.src = cardPortrait(hero.id);
+    const label = node('span',hero.name);
+    label.append(node('small',hero.rarity));
+    button.append(icon,label);
+    button.addEventListener('click',() => showCharacter(hero.id,true));
+    choices.set(hero.id,button);
+    index.append(button);
+  }
+}
+root.querySelector('#codex-roster-count').textContent = '共 '+ROSTER.length+' 筆';
 function setZoom(on) {
   root.dataset.zoom = String(on);
   zoom.setAttribute('aria-pressed',String(on));
-  zoom.textContent = on ? '顯示全圖' : '檢視原尺寸';
+  zoom.textContent = on ? '顯示全圖' : '放大立繪';
   frame.scrollTo(0,0);
 }
-
-function showCharacter(id) {
-  const [name,description] = characters[id];
+function loadArt(hero, marker, sources) {
+  if (marker !== request) return;
+  if (!sources.length) {
+    status.textContent = '立繪暫時無法載入，仍可閱讀完整介紹與招式。';
+    return;
+  }
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    if (marker !== request) return;
+    sheet.src = img.src;
+    sheet.alt = hero.name + '角色立繪';
+    sheet.hidden = false;
+    zoom.disabled = false;
+    status.textContent = '';
+  };
+  img.onerror = () => loadArt(hero,marker,sources.slice(1));
+  img.src = sources[0];
+}
+function showCharacter(id, revealChoice = false) {
+  const hero = byId.get(id);
+  if (!hero) return;
+  if (selected !== id) body.scrollTo(0,0);
   selected = id;
-  for (const button of choices) button.setAttribute('aria-pressed',String(button.dataset.codexCharacter === id));
+  select.value = id;
+  for (const [key,button] of choices) button.setAttribute('aria-pressed',String(key===id));
+  if (revealChoice) choices.get(id)?.scrollIntoView({block:'nearest',inline:'nearest'});
   setZoom(false);
   sheet.hidden = true;
+  sheet.removeAttribute('src');
   zoom.disabled = true;
-  status.textContent = '正在載入'+name+'的設定圖…';
-  caption.textContent = description;
-  sheet.alt = name+'人物設定圖。'+description;
-  sheet.src = new URL('../assets/runtime/pic/gate-codex/'+id+'.webp',import.meta.url).href;
+  status.textContent = '正在載入'+hero.name+'的立繪…';
+
+  const rank = root.querySelector('#codex-rank');
+  rank.textContent = hero.rarity;
+  rank.dataset.rarity = hero.rarity;
+  root.querySelector('#codex-role').textContent = (hero.row==='front'?'前排':'後排')+' · '+hero.role+(hero.limitedOnly?' · 限定角色':'');
+  root.querySelector('#codex-name').textContent = hero.name;
+  const skills = getHeroSkills(hero);
+  caption.textContent = '主招式「'+hero.skill+'」'+(skills[0]?.description ? '：'+skills[0].description : '');
+  const details = root.querySelector('#codex-skills');
+  details.replaceChildren(...skills.map(skill => {
+    const pair = node('div');
+    const title = node('dt');
+    title.append(node('span',skillLabels[skill.id]),node('b',skill.name));
+    pair.append(title,node('dd',skill.description));
+    return pair;
+  }));
+  loadArt(hero,++request,[cardArt(hero.id),cardPortrait(hero.id)]);
 }
-sheet.addEventListener('load',() => {
-  sheet.hidden = false;
-  zoom.disabled = false;
-  status.textContent = '';
+select.addEventListener('change',() => showCharacter(select.value,true));
+index.addEventListener('keydown',event=>{
+  const current = event.target.closest('[data-codex-character]');
+  if (!current || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  const at=ROSTER.findIndex(hero=>hero.id===current.dataset.codexCharacter);
+  const last=ROSTER.length-1;
+  const next=event.key==='Home'?0:event.key==='End'?last:Math.max(0,Math.min(last,at+(event.key==='ArrowLeft'?-1:1)));
+  event.preventDefault();
+  showCharacter(ROSTER[next].id,true);
+  choices.get(ROSTER[next].id)?.focus({preventScroll:true});
 });
-sheet.addEventListener('error',() => {
-  sheet.hidden = true;
-  zoom.disabled = true;
-  status.textContent = '圖片未能載入，請再選一次這位人物。';
-});
-for (const button of choices) button.addEventListener('click',() => showCharacter(button.dataset.codexCharacter));
 for (const button of document.querySelectorAll('[data-codex-open]')) button.addEventListener('click',() => {
   opener = button;
+  if (!choices.size) mountChoices();
   root.showModal();
-  showCharacter(selected);
-  choices.find(item => item.dataset.codexCharacter === selected).focus({preventScroll:true});
+  showCharacter(selected,true);
+  select.focus({preventScroll:true});
 });
 root.querySelector('[data-codex-close]').addEventListener('click',() => root.close());
-root.addEventListener('close',() => {setZoom(false); if (opener?.isConnected) opener.focus({preventScroll:true});});
+root.addEventListener('close',() => {++request;setZoom(false);if(opener?.isConnected) opener.focus({preventScroll:true});});
 zoom.addEventListener('click',() => {
   const enlarged = root.dataset.zoom !== 'true';
   setZoom(enlarged);

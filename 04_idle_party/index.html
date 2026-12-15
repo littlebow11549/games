@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="css/ui-guide-shell.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261215-R3.5">
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
-<link rel="stylesheet" href="css/gate-codex.css?v=20261215-c16-title">
-<script type="module" src="js/gate-codex.js?v=20261215-V1"></script>
+<link rel="stylesheet" href="css/gate-codex.css?v=20261216-codex-roster">
+<script type="module" src="js/gate-codex.js?v=20261216-codex-roster"></script>
 <link rel="stylesheet" href="css/review-entry.css?v=20261215-review-gods">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
@@ -69,14 +69,25 @@
 </dialog>
 <dialog id="gate-codex" aria-labelledby="codex-title">
   <div class="codex-head"><h2 id="codex-title">星門人物誌</h2><button data-codex-close type="button">關閉</button></div>
-  <div class="codex-choices" role="group" aria-label="選擇人物">
-    <button data-codex-character="creator" type="button" aria-pressed="true">厄羅多釋尼</button>
-    <button data-codex-character="saleke" type="button" aria-pressed="false">薩樂克</button>
-    <button data-codex-character="lilins" type="button" aria-pressed="false">LilinS</button>
+  <div class="codex-roster-bar">
+    <label for="codex-roster-select">現役角色 <span id="codex-roster-count"></span></label>
+    <select id="codex-roster-select" aria-label="選擇現役角色"></select>
   </div>
-  <p class="codex-status" role="status"></p>
-  <div class="codex-image" tabindex="0" aria-label="人物設定圖，可放大後捲動檢視"><img id="codex-sheet" alt="" hidden></div>
-  <div class="codex-foot"><p id="codex-caption"></p><button type="button" data-codex-zoom aria-pressed="false">檢視原尺寸</button></div>
+  <div class="codex-choices" role="group" aria-label="角色索引，左右滑動可查看全部"></div>
+  <div class="codex-body">
+    <div class="codex-image" tabindex="0" aria-label="角色立繪，放大後可捲動檢視">
+      <p class="codex-status" role="status"></p>
+      <img id="codex-sheet" alt="" hidden>
+    </div>
+    <article class="codex-dossier" aria-labelledby="codex-name">
+      <div class="codex-profile"><span id="codex-rank" class="codex-rank"></span><span id="codex-role"></span></div>
+      <h3 id="codex-name" aria-live="polite"></h3>
+      <p id="codex-caption"></p>
+      <h4>招式與天生被動</h4>
+      <dl id="codex-skills"></dl>
+    </article>
+  </div>
+  <div class="codex-foot"><p>人物誌收錄遊戲角色，不代表已取得。</p><button type="button" data-codex-zoom aria-pressed="false" disabled>放大立繪</button></div>
 </dialog>
 <header class="top">
 <button type="button" class="station-trigger" data-open="station"><img src="assets/runtime/pic/branding/star-journey-crest-icon-48.png" alt="">驛站</button>
