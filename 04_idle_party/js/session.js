@@ -1,3 +1,4 @@
+import {purchaseCommand} from './purchase-ledger.js?v=orders1';
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {seasonKeys,removeRetiredMemories} from './season.js?v=20261215-R3.4';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261215-R3.3';
@@ -208,6 +209,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       fresh.deviceUid = deviceUid;
       fresh.savedAt = Date.now();
       // The old paid grants must not be credited again to the new playthrough.
+      if (record.snapshot.purchaseLedger) fresh.purchaseLedger = structuredClone(record.snapshot.purchaseLedger);
       const {deviceCredits,creditFloor} = record.snapshot;
       if (deviceCredits || creditFloor) {
         fresh.creditFloor = {
@@ -264,8 +266,10 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
         state = action.next;
         return {ok:true, message:action.message};
       }
+      if (type==='topUp' && !dev && !preview) return {ok:false,message:'正式購石須由管理員核准。'};
+      if (type.startsWith('purchase') && (dev || preview)) return {ok:false,message:'此存檔只提供模擬儲值。'};
       const next=structuredClone(state);
-      const dispatch = type.startsWith('material') ? materialCommand : type.startsWith('side') ? sideCommand : act;
+      const dispatch = type.startsWith('purchase') ? purchaseCommand : type.startsWith('material') ? materialCommand : type.startsWith('side') ? sideCommand : act;
       const action = dispatch(next,type,payload);
       if (!action.ok) return action;
       try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }

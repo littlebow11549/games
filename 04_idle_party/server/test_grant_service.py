@@ -14,7 +14,7 @@ import ledger
 import grant_service
 
 
-class GrantServiceTest(unittest.TestCase):
+class LocalHttpTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
@@ -31,17 +31,6 @@ class GrantServiceTest(unittest.TestCase):
         cls.server.server_close()
         cls.temp.cleanup()
 
-    def setUp(self):
-        with ledger.connect(self.path) as db:
-            self.issuer, _ = ledger.issue(db, "issuer", "operator")
-            self.viewer, _ = ledger.issue(db, "viewer", "observer")
-            self.player, self.uid = ledger.issue(db, "player")
-            self.other, self.uid2 = ledger.issue(db, "player")
-            self.expired, _ = ledger.issue(db, "viewer", "expired", ttl=-1)
-        self.payload = dict(public_uids=[self.uid, self.uid2, self.uid], amount=160,
-                            reason_code="maintenance", title="遠征補給", body="維護後補給")
-        self.key = ledger.ident("test_")
-
     def fetch(self, method, path, token=None, data=None, key=None, extra=None):
         headers = {"Content-Type": "application/json", **(extra or {})}
         if token:
@@ -56,6 +45,19 @@ class GrantServiceTest(unittest.TestCase):
             res = err
         with res:
             return res.status, json.load(res)
+
+
+class GrantServiceTest(LocalHttpTest):
+    def setUp(self):
+        with ledger.connect(self.path) as db:
+            self.issuer, _ = ledger.issue(db, "issuer", "operator")
+            self.viewer, _ = ledger.issue(db, "viewer", "observer")
+            self.player, self.uid = ledger.issue(db, "player")
+            self.other, self.uid2 = ledger.issue(db, "player")
+            self.expired, _ = ledger.issue(db, "viewer", "expired", ttl=-1)
+        self.payload = dict(public_uids=[self.uid, self.uid2, self.uid], amount=160,
+                            reason_code="maintenance", title="遠征補給", body="維護後補給")
+        self.key = ledger.ident("test_")
 
     def send(self, payload=None, key=None):
         return self.fetch("POST", "/ops/v1/grants", self.issuer,

@@ -168,3 +168,62 @@ export function syncDeviceCredits(session,identity,options={}) {
   }
   return active.get(session);
 }
+
+const purchaseSyncs = new WeakMap();
+
+async function purchaseOrigin(identity) {
+  if (pagesHost(location.hostname)) {
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261215-R3.4');
+    if (!(await syncPublicRegistry(identity)).synced) throw Error('遊玩編號尚未完成登記，稍後會自動重試。');
+    return 'https://star-journey-device-registry.inwarddrive32.chatgpt.site';
+  }
+  const origin = apiOrigin();
+  if (!origin) throw Error('購石服務尚未連線。');
+  if (!registered.has(origin+'/'+identity.publicUid) && !(await registerDevice(identity)).available)
+    throw Error('購石服務尚未連線。');
+  return origin;
+}
+
+async function reconcilePurchases(session,identity) {
+  const {publicUid:uid,deviceKey} = identity;
+  const writable = () => !session.snapshot().readOnly && session.snapshot().deviceUid === uid;
+  const write = (type,payload) => {
+    const result = session.command(type,{uid,...payload});
+    if (!result.ok) throw Error(result.message);
+  };
+  if (!writable() || !navigator.onLine) return;
+  const origin = await purchaseOrigin(identity);
+  const headers = {Authorization:'Bearer '+deviceKey};
+  const order = session.snapshot().purchaseLedger?.outbox;
+  let sendError;
+  if (writable() && order) {
+    try {
+      const response = await request(origin+'/player/v1/me/purchases',{method:'POST',
+        headers:{...headers,'Content-Type':'application/json'},
+        body:JSON.stringify({pack_id:order.pack,request_id:order.requestId})});
+      if (!response.ok) throw Error('購買申請等待重新連線。');
+      const {purchase} = await response.json();
+      write('purchaseSent',{requestId:order.requestId,purchase});
+    } catch (error) { sendError = error; }
+  }
+  while (writable()) {
+    const after = session.snapshot().purchaseLedger?.after ?? 0;
+    const response = await request(origin+'/player/v1/me/purchases/approved?after='+after,{headers});
+    if (!response.ok) throw Error('購石核准紀錄尚未同步。');
+    const page = await response.json();
+    if (!Array.isArray(page.purchases) || typeof page.has_more !== 'boolean') throw Error('購石紀錄格式有誤。');
+    if (page.purchases.length) write('purchaseApply',{rows:page.purchases});
+    if (!page.has_more) break;
+    if ((session.snapshot().purchaseLedger?.after ?? 0) <= after) throw Error('核准序號未向前推進。');
+  }
+  if (sendError) throw sendError;
+}
+
+// Share the current request between foreground polling and checkout.
+export function syncPurchases(session,identity) {
+  if (!purchaseSyncs.has(session)) {
+    const work = reconcilePurchases(session,identity).finally(()=>purchaseSyncs.delete(session));
+    purchaseSyncs.set(session,work);
+  }
+  return purchaseSyncs.get(session);
+}

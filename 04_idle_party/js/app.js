@@ -11,7 +11,8 @@ import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
-import {openSession} from './session.js?v=20261215-R3.4';
+import {syncPurchases} from './device-service.js?v=orders1';
+import {openSession} from './session.js?v=orders1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
 import {createEntry, timeAway} from './entry.js?v=20261215-R3.4.2';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
@@ -19,8 +20,8 @@ import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.4';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-R3.3';
+import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=orders1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-R3.3';
 import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
 import {createScene} from './scene.js?v=20261215-R3.3';
@@ -183,7 +184,7 @@ function paint(view) {
       return;
     }
     if (dialogMode==='shop') {
-      const signature=JSON.stringify([dialogMode,view.readOnly,view.stones,selectedPack,receipt]);
+      const signature=JSON.stringify([dialogMode,view.readOnly,view.stones,selectedPack,receipt,view.purchaseLedger?.outbox,view.purchaseLedger?.submitted]);
       if (signature!==dialogSignature) {
         drawDialog(view);
         dialogSignature=signature;
@@ -338,7 +339,7 @@ function drawDialog(v) {
     } else dockPoolControls(b,v);
     return;
   }
-  if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
+  if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt, !dev && !preview); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
     b.innerHTML = '<p class="copy">保存在此裝置的最近 50 抽，由新到舊排列。</p>' +
@@ -387,7 +388,7 @@ function drawDialog(v) {
     '<section class="pity"><div><b>10 抽高稀有保底</b><span>再 '+(v.pityMax-v.pity)+' 抽必得 SSR 或 UR</span></div><progress aria-label="常駐高稀有累積抽數" max="'+v.pityMax+'" value="'+v.pity+'"></progress></section>' +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>10 抽高稀有保底為 SSR 80%、UR 20%；抽到其中之一會重算 10 抽。第 100 抽優先，必得上述常駐 UR 之一。重複角色另得 20 金幣。</p></details>' +
-    renderStoneDraw(v) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
+    renderStoneDraw(v,!dev && !preview) + '<button class="wide ticket-draw" data-action="draw" '+(!v.tickets||v.readOnly?'disabled':'')+'>使用里程券單抽 · 持有 '+v.tickets+' 張</button>' +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
   if (result?.context.pool==='draw') mountSummonResults(b,result.cards,result.context);
   else dockPoolControls(b,v);
@@ -504,7 +505,15 @@ document.addEventListener('click',event=>{
     selectedPack=null; paint(session.snapshot());
     el('panel-body').querySelector('[data-pack="'+previous+'"]')?.focus();
   } else if (btn.dataset.confirmPack && selectedPack===btn.dataset.confirmPack) {
-    act('topUp',{id:selectedPack});
+    if (dev || preview) act('topUp',{id:selectedPack});
+    else {
+      const requestId=crypto.randomUUID();
+      const staged=session.command('purchaseStage',{uid:deviceIdentity.publicUid,pack:selectedPack,requestId});
+      selectedPack=null;
+      receipt=staged.message;
+      paint(session.snapshot());
+      if (staged.ok) void refreshPurchases(requestId);
+    }
     el('panel-body').scrollTop=0;
     el('panel-body').querySelector('.shop-receipt')?.focus({preventScroll:true});
   }
@@ -571,6 +580,43 @@ window.addEventListener('storage', event=>{
 el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
+let displayedPurchase = 0, nextPurchasePoll = 0;
+async function refreshPurchases(newRequestId) {
+  if (!session || dev || preview || session.snapshot().readOnly || document.hidden || !navigator.onLine) return;
+  try {
+    await syncPurchases(session,deviceIdentity);
+    if (newRequestId && session.snapshot().purchaseLedger?.outbox?.requestId === newRequestId)
+      await syncPurchases(session,deviceIdentity);
+    if (newRequestId && !session.snapshot().purchaseLedger?.outbox) receipt='購買申請已送出。';
+  } catch {
+    if (newRequestId) receipt=session.snapshot().purchaseLedger?.outbox
+      ? '連線未完成。已儲存申請，稍後會自動重試。' : '購買申請已送出，核准狀態待連線同步。';
+  }
+}
+function showPurchaseNotice(view) {
+  const dialog=el('purchase-success');
+  const item=view.purchaseLedger?.notices?.[0];
+  if (view.readOnly || !item) {
+    if (dialog.open) dialog.close();
+    displayedPurchase=0;
+    return;
+  }
+  if (dialog.open && displayedPurchase===item.sequence) return;
+  if (document.hidden || el('memory-reset-dialog').open) return;
+  displayedPurchase=item.sequence;
+  const pack=STONE_PACKS.find(pack=>pack.id===item.pack);
+  el('purchase-details').textContent=(pack ? pack.name+'（NT$'+money(pack.twd)+'）' : '星石方案')+'已核准，'+money(item.amount)+' 星石已加入錢包。';
+  el('purchase-ack-status').textContent='';
+  if (!dialog.open) dialog.showModal();
+}
+function acknowledgePurchase() {
+  const res=session.command('purchaseAcknowledge',{uid:deviceIdentity.publicUid,sequence:displayedPurchase});
+  if (!res.ok) el('purchase-ack-status').textContent=res.message;
+  else { el('purchase-success').close(); displayedPurchase=0; }
+}
+el('purchase-ack').addEventListener('click',acknowledgePurchase);
+el('purchase-success').addEventListener('cancel',event=>{event.preventDefault();acknowledgePurchase();});
+
 async function syncDevice() {
   if (!session || !deviceIdentity || dev || preview || syncingDevice || document.hidden) return;
   syncingDevice = true;
@@ -579,7 +625,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-R3.4.2').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=orders1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';
@@ -617,6 +663,9 @@ async function boot(){
   el('device-credit-total').textContent='正在核對 GM 入帳…';
   if (!dev && !preview) {
     mountMemoryReset(session,deviceIdentity);
+    const resumePurchases=()=>{nextPurchasePoll=0;};
+    window.addEventListener('online',resumePurchases);
+    document.addEventListener('visibilitychange',resumePurchases);
     void syncDevice();
     window.addEventListener('online',syncDevice);
     document.addEventListener('visibilitychange',syncDevice);
@@ -637,11 +686,20 @@ async function boot(){
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
     const current=session.snapshot();
     const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
-    if ((field || current.materialRun?.status === 'battle') && !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
+    if ((field || current.materialRun?.status === 'battle') && !el('memory-reset-dialog').open && !entry.open && !el('purchase-success').open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
     if (!document.hidden && !entry.open) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
-    if (!document.hidden) entry.update(v);
+    if (!document.hidden) {
+      entry.update(v);
+      if (!dev && !preview) {
+        if (!v.readOnly && now>=nextPurchasePoll) {
+          nextPurchasePoll=now+60000;
+          void refreshPurchases();
+        }
+        showPurchaseNotice(v);
+      }
+    }
     requestAnimationFrame(frame);
   }
   paint(session.snapshot());
