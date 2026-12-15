@@ -216,6 +216,8 @@ export function createEntry({dev, preview, music, start}) {
       if (mode === 'title') {
         proceed.disabled = state.readOnly || state.storageFailure;
         const returning = isReturning(state);
+        // Presentation only: keep title admission, music and the existing save gate.
+        dialog.toggleAttribute('data-resume', returning);
         setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});

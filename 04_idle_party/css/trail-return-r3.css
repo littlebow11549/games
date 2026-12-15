@@ -24,3 +24,45 @@
 @media (forced-colors:none) {
   #entry-screen[open][data-mode="return"] #entry-home {color:#3a1631;text-shadow:none}
 }
+
+/* C16 companion state for a loaded save without a fresh offline receipt. */
+.entry-resume-title {display:none}
+#entry-screen[open][data-mode=title][data-resume] .entry-stage {
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+  background-color:#231331;
+  background-image:linear-gradient(0deg,#231331 0%,#2b193dbd 18%,transparent 46%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+  background-position:center,66% 37%;background-size:cover;
+}
+#entry-screen[data-mode=title][data-resume] .entry-stage::before,
+#entry-screen[data-mode=title][data-resume] .entry-stage::after {content:none}
+#entry-screen[data-mode=title][data-resume] .entry-mark,
+#entry-screen[data-mode=title][data-resume] .entry-dismiss {display:none}
+#entry-screen[data-mode=title][data-resume] .entry-actions {
+  --resume-action:clamp(122px,39vw,162px);
+  width:100%;max-width:440px;padding:0;display:grid;
+  gap:2px 8px;align-items:center;grid-template-columns:minmax(0,1fr) var(--resume-action);
+  text-align:start;text-shadow:0 1px 4px #23142b;
+}
+#entry-screen[data-mode=title][data-resume] .entry-resume-title {
+  display:block;grid-column:1/-1;grid-row:2;margin:0;
+  font-size:clamp(23px,6.3vw,29px);line-height:1.18;color:#fff9fa;
+}
+#entry-screen[data-mode=title][data-resume] #entry-location {
+  grid-column:1/-1;grid-row:1;margin:0;color:#ffdfec;font-weight:750;font-size:12px;
+}
+#entry-screen[data-mode=title][data-resume] #entry-memory-reset-status {grid-column:1/-1;margin:0}
+#entry-screen[data-mode=title][data-resume] #entry-public-uid {
+  grid-column:1;align-self:center;color:#ffdfec;font-size:11px;overflow-wrap:anywhere;
+}
+#entry-screen[data-mode=title][data-resume] #entry-go {
+  grid-column:2;width:100%;min-height:44px;margin:4px 0 0;aspect-ratio:610/162;
+}
+@media (forced-colors:active) {
+  #entry-screen[data-mode=title][data-resume] :is(.entry-resume-title,#entry-location,#entry-public-uid) {
+    color:CanvasText;background:Canvas;text-shadow:none;
+  }
+}
+
+@media (forced-colors:none) {
+  #entry-screen[open][data-mode=title][data-resume] #entry-home {color:#3a1631;text-shadow:none}
+}
