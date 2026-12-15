@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/card-viewer.css?v=20261215-R3.4.1">
   <link rel="stylesheet" href="css/device-registration.css?v=20261215-c16-enroll">
 <link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
-<link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-station-retreat1">
+<link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-station-buttons1">
 <link rel="stylesheet" href="css/enemy-target.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/field-skills-r3.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/material-expeditions.css?v=20261215-R3.3">
@@ -120,7 +120,7 @@
   <section id="station-prep" class="station-prep" hidden aria-labelledby="station-prep-title">
     <h3 id="station-prep-title">驛站整備</h3>
     <p id="station-prep-copy">遠征已暫停，戰況保留。</p>
-    <div><button type="button" class="quiet" data-open="roster">調整隊伍</button><button type="button" id="station-resume" class="gold">繼續遠征</button></div>
+    <div class="station-prep-actions"><button type="button" data-open="roster">調整隊伍</button><button type="button" id="station-resume">繼續遠征</button></div>
   </section>
   <section class="station-device" aria-label="裝置遊玩編號"><label for="station-public-uid">遊玩編號</label><div><input id="station-public-uid" type="text" readonly><button type="button" id="copy-public-uid">複製編號</button></div><small id="device-sync-status" role="status"></small><div id="device-receipts"><small id="device-credit-total"></small><button type="button" id="refresh-device-credits">更新入帳</button></div></section>
   <button type="button" id="open-memory-reset" class="quiet" hidden>洗掉記憶</button>

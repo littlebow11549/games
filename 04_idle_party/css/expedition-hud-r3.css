@@ -146,6 +146,12 @@ main .trail-header #retreat-station:disabled {opacity:.5}
 #station-prep {margin:0 0 12px;padding:12px;background:var(--sj-surface,#302339);color:var(--sj-text,#fff2e0);border:1px solid var(--sj-line,#6c5e70);border-radius:8px 4px}
 #station-prep h3 {color:var(--sj-title,#ffe4a4);margin:0 0 4px}
 #station-prep p {margin:4px 0 8px}
-#station-prep > div {display:flex;flex-wrap:wrap;gap:8px}
-#station-prep button {min-height:44px;padding:4px 12px}
+#station-prep .station-prep-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;
+}
+#station-menu #station-prep .station-prep-actions button {
+  display:grid;place-items:center;box-sizing:border-box;width:100%;min-width:0;min-height:48px;
+  margin:0;padding:6px 8px;font:850 14px/1.25 var(--sj-font,system-ui,sans-serif);text-align:center;
+}
+#station-menu #station-prep .station-prep-actions button:disabled {opacity:.56}
 @media(max-width:360px) {main .trail-header #field-map::after {width:28px;height:28px}}
