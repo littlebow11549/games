@@ -1,6 +1,6 @@
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {cardArt} from './card-art.js?v=20261215-R3.3';
-import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
+import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 
 const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
@@ -14,22 +14,21 @@ export function renderShop(view, selectedId, receipt = '') {
   if (selected) {
     return '<section class="shop-confirm pack-confirm"><header class="pack-confirm-hero">' +
       '<img class="pack-confirm-art" src="assets/runtime/pic/atlas/stone-' + selected.id + '.webp" alt="">' +
-      '<div><small>確認購買</small><h3 tabindex="-1">' + selected.name + '</h3><strong>' + number(selected.stones) +
+      '<div><small>確認領取</small><h3 tabindex="-1">' + selected.name + '</h3><strong>' + number(selected.stones) +
       ' <span>星石</span></strong></div></header><dl class="pack-confirm-totals">' +
-      '<div><dt>模擬售價</dt><dd>NT$' + number(selected.twd) + '</dd></div>' +
       '<div><dt>持有星石</dt><dd>' + number(balance) + ' 星石</dd></div>' +
-      '<div><dt>儲值後餘額</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
-      '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0</dd></div></dl></section>' +
-      '<div class="drawer-controls"><button data-cancel-pack>返回選購</button>' +
+      '<div><dt>領取後餘額</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
+      '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0（不需付款）</dd></div></dl></section>' +
+      '<div class="drawer-controls"><button data-cancel-pack>返回方案</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
-      (view.readOnly ? ' disabled' : '') + '>確認購買</button></div>';
+      (view.readOnly ? ' disabled' : '') + '>確認領取</button></div>';
   }
-  return wallet + status + '<p class="rates">本商城採模擬儲值，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
+  return wallet + status + '<p class="rates">所有方案皆免費，不會扣款。星石可用於角色與武器招募。</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
       pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +
       number(pack.stones) + ' <span>星石</span></strong></span>' +
-      '<span class="pack-price"><small>模擬售價</small><b>NT$' + number(pack.twd) + '</b><span class="pack-pick">選購　›</span></span></button>').join('') +
+      '<span class="pack-price"><small>免費領取</small><b>NT$0</b><span class="pack-pick">查看方案　›</span></span></button>').join('') +
     '</div><button class="gold wide" data-open="return-pool">前往星圖招募</button>';
 }
 
@@ -40,7 +39,7 @@ export function renderStoneDraw(view) {
       const cost = count * STONES_PER_DRAW;
       return '<button data-stone-draw="' + count + '"' + (balance < cost || view.readOnly ? ' disabled' : '') +
         '>' + (count === 1 ? '單抽' : '十連') + ' · ' + number(cost) + ' 星石</button>';
-    }).join('') + '<button data-open="shop">模擬儲值</button></div>';
+    }).join('') + '<button data-open="shop">前往星石商城</button></div>';
 }
 
 export function renderDrawResults(result) {

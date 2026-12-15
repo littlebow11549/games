@@ -17,5 +17,5 @@ export function topUp(state, id) {
   const balance = (state.stones ?? 0) + pack.stones;
   if (!Number.isSafeInteger(balance)) return {ok:false, message:'星石數量已達上限。'};
   state.stones = balance;
-  return {ok:true, message:'模擬儲值完成，' + pack.stones.toLocaleString('zh-TW') + ' 星石已入帳。'};
+  return {ok:true, message:'領取完成，' + pack.stones.toLocaleString('zh-TW') + ' 星石已入帳。實際扣款 NT$0。'};
 }
