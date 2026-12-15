@@ -49,6 +49,23 @@
       ],
       "source_sha256": "bba81b628ded35464cb12bf36b1ae2a5a7f15c1514d6780b8ae574490ed82c35",
       "runtime_sha256": "7aba74b22033d6c64a8d105fdb03c9e105680fd0dc244b96d637f1559f9c92e6"
+    },
+    {
+      "id": "moon-throne-35c",
+      "usage": "月夜皇座近景。遊戲中心第四張精選、收藏與最愛；另作 35c 直式首頁候選。",
+      "reference_ids": [
+        "creator",
+        "saleke",
+        "throne"
+      ],
+      "source": "assets/source/pic/gate-codex/moon-throne-35c.png",
+      "runtime": "assets/runtime/pic/gate-codex/moon-throne-35c.webp",
+      "size": [
+        941,
+        1672
+      ],
+      "source_sha256": "9c3b2e8ffe9d297a518fd24f70b10e0f9b07c1bec9459f309f825c075d3a11da",
+      "runtime_sha256": "32772f7d81a73dbe3d40460a3962e422f65eedb3da460a8292c579f051275426"
     }
   ]
 }
