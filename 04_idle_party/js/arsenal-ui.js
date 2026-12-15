@@ -1,10 +1,10 @@
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-next1';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-next1';
-import {ROSTER} from './model.js?v=20261216-next1';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-next1';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-rainbow-pool1';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-rainbow-pool1';
+import {ROSTER} from './model.js?v=20261216-rainbow-pool1';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-rainbow-pool1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
@@ -77,15 +77,15 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const heroPool = kind === 'featured';
   const perma = kind === 'weapon';
   const wallet = view.stones || 0;
-  const dates = heroPool ? '本期限時角色 · 雙角色同步開放' : perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
+  const dates = heroPool ? '限定高稀有度：RAINBOW' : perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
   const art = heroPool ? '<img class="ars-hero-art" src="' + safe(cardArt(target.id)) + '" alt="">'
     : weaponArt(target.id);
   const viewArt = heroPool ? '<button type="button" class="ars-view-hero" data-view-art="' + safe(target.id) +
     '" aria-haspopup="dialog" aria-label="查看' + safe(target.name) + '大圖"><span>看大圖</span></button>' : '';
   const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
     : [target.rarity, '普通攻擊 +' + target.attack];
-  const rules = heroPool ? '高稀有結果由兩名限定角色各占 50%。抽中另一名後，下次高稀有必得屆時所選目標。第 200 抽優先，直接取得所選角色。'
-    : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 UR 武器僅於本期限定武器池供應。本池沒有保底，每抽都依上列機率。');
+  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '高稀有結果由限定角色平分。抽中其他角色後，下次高稀有必得屆時所選目標。第 200 抽優先，直接取得所選角色。')
+    : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 SSR 武器只在本期限定武器池出現。頭飾、披肩、手套、鞋靴與護符皆可抽到，各部位合計 8.5%（N 裝 5%＋R 裝 3.5%）。本池沒有保底。');
   const history = view.bannerHistory?.[kind];
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
@@ -95,7 +95,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
     captionDetails.map((detail,i) => (i===0?'<span class="recruit-rank">':'<span>') + safe(detail) + '</span>').join('') + '</p></div>' + viewArt + '</header><div class="ars-sheet"><p class="ars-dates">' + dates +
     '</p>' + (heroPool ? targetSelector(info) + '<p class="recruit-rates-lead"><b>'+safe(byId.get(target.id).skill)+'</b>　'+safe(getHeroSkills(byId.get(target.id))[0].description)+'</p>' + recruitMilestone(view,'featured','所選的'+safe(target.name)) : '') +
     '<div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span></div>' +
-    (heroPool ? limitedRates(view,info) + (view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得所選目標：'+safe(target.name)+'</p>' : '') :
+    (heroPool ? limitedRates(view,info) + (info.targets.length>1 && view.featuredGuaranteed ? '<p class="ars-guarantee">下次高稀有必得所選目標：'+safe(target.name)+'</p>' : '') :
       '<p class="recruit-rates-lead">'+safe(target.rarity)+' '+safe(target.name)+' · 一般抽 '+info.rates.find(t=>t.rarity===target.rarity).rate+
       '%，每抽相同。</p>') +
     '<details class="ars-rates"><summary>全部名單、抽取機率與保底說明</summary><ul>' +

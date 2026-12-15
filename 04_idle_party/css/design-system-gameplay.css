@@ -8,7 +8,7 @@
 /* Large geometry solely for textual actions. Explicit scoping excludes both docks. */
 :is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
  #panel #panel-body .side-back,#panel #panel-body .material-entry,
- #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],
  #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
  #panel #panel-body [data-mat-basic],
  #panel #panel-body .formation-preview button,#panel #panel-body [data-star-break],
@@ -24,7 +24,7 @@
 }
 :is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
  #panel #panel-body .side-back,#panel #panel-body .material-entry,
- #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],
  #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button,#panel #panel-body [data-star-break],
  #battle-skills #field-skill-notes .field-notes-close,#battle-skills .field-notes-toggle,#battle-skills .back-to-squad)::before{
@@ -32,7 +32,7 @@
 }
 :is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
  #panel #panel-body .side-back,#panel #panel-body .material-entry,
- #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],
  #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button,
  #battle-skills #field-skill-notes .field-notes-close,#battle-skills .field-notes-toggle,#battle-skills .back-to-squad){
@@ -40,7 +40,7 @@
 }
 :is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
  #panel #panel-body .side-back,#panel #panel-body .material-entry,
- #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],
  #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button)::after{
  content:"";position:static;order:-1;flex:0 0 18px;height:18px;width:18px;
@@ -50,7 +50,7 @@
 #battle-skills .field-notes-toggle::after{content:none}
 body.entry-admitted main #pause{font-size:12px;padding-inline:8px}
 body.entry-admitted main #pause[aria-pressed="true"],
-:is(#panel #panel-body .material-entry,#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialExchange"],
+:is(#panel #panel-body .material-entry,#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],#panel #panel-body [data-mat="materialExchange"],
  #panel #pool-order .pool-order-buttons button:first-child) {
  --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-stage-mark:var(--ds-chevron)
 }
@@ -146,3 +146,36 @@ body.entry-admitted main #pause[aria-pressed="true"],
 #panel[data-screen="shop"] #panel-body > .copy + .drawer-controls > button[data-open="station"]:hover {
   background:#f4eaff;
 }
+
+/* Material-route actions share foreground even while locked. The plate and
+   lock glyph mark disabled actions without sacrificing label contrast. */
+#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]) {
+  --ds-ink:var(--ds-text-standard);color:var(--ds-text-standard);
+  white-space:nowrap;
+}
+#panel #panel-body .material-expeditions .mat-order button[data-mat="materialSweepAll"] {grid-column:1/-1}
+#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"])::after {
+  background:none;
+  border-color:currentColor;
+  background-color:currentColor;
+  border-width:0;
+  box-shadow:none;
+  mask:var(--ds-stage-mark,var(--ds-chevron)) center/11px 11px no-repeat, radial-gradient(transparent 7px,#000 7px 8px,transparent 8px);
+}
+#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]):disabled {
+  --ds-plate:#e7e0ed;--ds-rim:#ada2b7;background:var(--ds-plate);
+  --ds-stage-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 1 1 8 0v4'/%3E%3C/svg%3E");
+  cursor:not-allowed;
+}
+@media(max-width:350px) {
+  #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]) {padding-inline:6px;gap:4px}
+}
+
+/* Use the upper portrait crop after moving Selevna into the permanent pool. */
+#panel[data-screen="draw"] #panel-body .summon-banner:has([data-view-art="selevna"]) > img {
+  object-position:50% 7%;
+}
+#panel[data-screen="draw"] #panel-body .summon-banner:has([data-view-art="selevna"]) > div p {
+  white-space:nowrap;
+}
+#panel[data-screen="featured"] #panel-body .ars-targets:has(>button:only-child) {grid-template-columns:1fr}

@@ -1,4 +1,4 @@
-import {GEAR, grantGear} from './equipment.js?v=20261216-next1';
+import {GEAR, grantGear} from './equipment.js?v=20261216-rainbow-pool1';
 import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
@@ -9,18 +9,17 @@ const weapons = [
   {id:'bell-hammer', name:'渡鐘短鎚', rarity:'R', attack:3},
   {id:'copper-lance', name:'銅脈長槍', rarity:'SR', attack:6},
   {id:'astral-bow', name:'星盤長弓', rarity:'SSR', attack:10},
-  {id:'tide-glaive', name:'潮汐星刃', rarity:'UR', attack:12},
-  {id:'well-scepter', name:'回聲星杖', rarity:'UR', attack:12}
+  {id:'tide-glaive', name:'潮汐星刃', rarity:'SSR', attack:12},
+  {id:'well-scepter', name:'回聲星杖', rarity:'SSR', attack:12}
 ];
 const weaponById = new Map(weapons.map(item => [item.id, item]));
 const PERIOD = 14 * 24 * 60 * 60 * 1000;
 const EPOCH = Date.parse('2026-12-14T00:00:00+08:00');
 // Content releases explicitly select the next edition. Owned heroes stay in the roster.
 const heroEdition = {
-  id:'star-court-01',
+  id:'star-court-02-rainbow',
   targets:[
-    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'},
-    {id:'selevna', name:'星宮・賽蕾芙娜', rarity:'UR'}
+    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'}
   ]
 };
 
@@ -32,7 +31,7 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
     const featured = targetId === undefined ? targets[0] : targets.find(hero => hero.id === targetId);
     if (!featured) return null;
     const other = targets.find(hero => hero.id !== featured.id);
-    // 22d: limited heroes share 1% (0.5% each); the rest mirrors the permanent pool.
+    // RAINBOW shares the limited 1% band; N–SSR retain their existing rates.
     const LIMITED_RATE = 1;
     const rates = [{rarity:'N',rate:60},{rarity:'R',rate:25},{rarity:'SR',rate:10},{rarity:'SSR',rate:4}];
     for (const hero of targets) {

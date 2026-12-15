@@ -47,5 +47,3 @@
 }
 
 .mat-order>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-#panel .mat-order button[data-mat="materialSweepAll"] {grid-column:1/-1;min-height:44px;border:1px solid #17121f;border-radius:999px;background:#e7d9fa;color:#2d1942;font-weight:850;box-shadow:inset 0 0 0 2px #a89bb8,inset 0 0 0 4px #272132}
-#panel .mat-order button[data-mat="materialSweepAll"]:disabled{background:#493e54;color:#ebe1ef}

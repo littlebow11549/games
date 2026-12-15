@@ -9,9 +9,9 @@ import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js
 import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-next1';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-next1';
-import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-next1';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-rainbow-pool1';
+import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-rainbow-pool1';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -25,7 +25,7 @@ const profiles = [
   ['yaocen', '曜岑・裂航', 'SSR', 'front', '破甲突擊', '裂道衝刺', 8, 106, 10, 9],
   ['kuroha', '梨栖・玄羽', 'UR', 'back', '心靈療癒師', '心櫻療癒', 13, 90, 5, 18],
   ['queen', '瑟菲菈・創星女王', 'RAINBOW', 'back', '創星攻擊手', '創星之矢', 8, 99, 18, 5, true],
-  ['selevna', '星宮・賽蕾芙娜', 'UR', 'back', '星術治療師', '星泉祝禱', 9, 112, 6, 2, true]
+  ['selevna', '星宮・賽蕾芙娜', 'UR', 'back', '星術治療師', '星泉祝禱', 9, 112, 6, 2]
 ];
 export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly = false]) =>
   ({id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly}));

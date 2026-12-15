@@ -1,6 +1,6 @@
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261216-next1';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-next1';
+import {WEAPON_LIST} from './arsenal.js?v=20261216-rainbow-pool1';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-rainbow-pool1';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};

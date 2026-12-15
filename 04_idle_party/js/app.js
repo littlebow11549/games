@@ -1,31 +1,31 @@
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-next1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-rainbow-pool1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-next1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-rainbow-pool1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261216-next1';
+import {showExpeditions} from './side-expedition-ui.js?v=20261216-rainbow-pool1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-next1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-next1';
-import {mountPartyDrag} from './party-drag.js?v=20261216-next1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-rainbow-pool1';
+import {mountPartyDrag} from './party-drag.js?v=20261216-rainbow-pool1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261216-next1';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-next1';
-import {openSession} from './session.js?v=20261216-next1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-next1';
+import {getBannerInfo} from './arsenal.js?v=20261216-rainbow-pool1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-rainbow-pool1';
+import {openSession} from './session.js?v=20261216-rainbow-pool1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-rainbow-pool1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261216-next1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261216-rainbow-pool1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-next1';
-import {mountHeroGuide} from './archive-ui.js?v=20261216-next1';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-rainbow-pool1';
+import {mountHeroGuide} from './archive-ui.js?v=20261216-rainbow-pool1';
 import {createScene} from './scene.js?v=20261215-art09-party1';
 
 const el = id => document.getElementById(id);
@@ -452,9 +452,9 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('kuroha')+'" alt="梨栖・玄羽"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　梨栖・玄羽</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="kuroha" aria-label="看梨栖・玄羽大圖"><span>看大圖</span></button></div>') +
+  b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('selevna')+'" alt="星宮・賽蕾芙娜"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　星宮・賽蕾芙娜</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="selevna" aria-label="看星宮・賽蕾芙娜大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
-    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate+'%；目前下一抽每位 '+current+'%。</p>' +
+    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
@@ -680,7 +680,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261216-next1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261216-rainbow-pool1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
