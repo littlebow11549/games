@@ -1,0 +1,54 @@
+{
+  "使用位置": "玩家標題、遠征歸隊及星門人物誌",
+  "格式": "原稿 PNG；公開圖為原尺寸、逐像素相同的無損 WebP。",
+  "assets": [
+    {
+      "id": "throne",
+      "approved_original": "宇宙皇座-金龍與創世神-原生圖.png",
+      "source": "assets/source/pic/gate-codex/throne.png",
+      "runtime": "assets/runtime/pic/gate-codex/throne.webp",
+      "size": [
+        1672,
+        941
+      ],
+      "source_sha256": "2b8d17f0ba190743d8e9d4e0493921714e2ac5e89b49e0ec1b4d83ebe95d6c97",
+      "runtime_sha256": "27772cbc11d667927f55b810c965cb18657cc7afd0fc28507d2f754a2edf1fae"
+    },
+    {
+      "id": "creator",
+      "approved_original": "厄羅多釋尼-創世神設定圖.png",
+      "source": "assets/source/pic/gate-codex/creator.png",
+      "runtime": "assets/runtime/pic/gate-codex/creator.webp",
+      "size": [
+        3000,
+        2000
+      ],
+      "source_sha256": "7bfdcdf2a111c49a51587d2fc074f7b5a57b1e8ce4f0cde4ffd0a63101bc3382",
+      "runtime_sha256": "f50187a9f7d7fd264d15ca9fa4a017b291bddd0ba4927e9713226e0801c3c290"
+    },
+    {
+      "id": "saleke",
+      "approved_original": "薩樂克-星門守龍設定圖.png",
+      "source": "assets/source/pic/gate-codex/saleke.png",
+      "runtime": "assets/runtime/pic/gate-codex/saleke.webp",
+      "size": [
+        3000,
+        2000
+      ],
+      "source_sha256": "5b693a38da341181839207a251ff62d32d88397fcce4d152706b16bfdc7a38df",
+      "runtime_sha256": "4fd7c7c6a0ba09b5bb5425193c9aa81ad3c72b37648e9eb82f99dfa39baa3186"
+    },
+    {
+      "id": "lilins",
+      "approved_original": "LilinS-鏡側創造者設定圖-神聖三視與雙景.png",
+      "source": "assets/source/pic/gate-codex/lilins.png",
+      "runtime": "assets/runtime/pic/gate-codex/lilins.webp",
+      "size": [
+        3000,
+        2000
+      ],
+      "source_sha256": "bba81b628ded35464cb12bf36b1ae2a5a7f15c1514d6780b8ae574490ed82c35",
+      "runtime_sha256": "7aba74b22033d6c64a8d105fdb03c9e105680fd0dc244b96d637f1559f9c92e6"
+    }
+  ]
+}
