@@ -132,10 +132,9 @@ export function createEntry({dev, preview, music, start}) {
       dialog.showModal();
     }
     const section = card('return', getWorldDungeon(view).name + ' · ' + number(view.distance) + ' m','遠征小隊歸隊');
-    section.append(element('p','離線 '+timeAway(data.awaySeconds ?? data.seconds)+' · 熟路訓練已入帳','entry-summary'));
+    section.append(element('p',timeAway(data.awaySeconds ?? data.seconds)+' · 熟路訓練已入帳','entry-summary'));
     const capped = data.capped ?? data.seconds >= 43200;
     const cap = element('p',(capped ? '已達 12 小時上限' : '單次上限 12 小時')+' · 本次計入 '+timeAway(data.seconds),'return-cap');
-    section.append(cap);
     const total = data.uniformXp === false;
     const xp = total ? data.heroes.reduce((sum, hero) => sum + (hero.xpGained ?? data.xpPerHero), 0) : data.xpPerHero;
     const rewards = element('dl',undefined,'entry-rewards');
@@ -144,7 +143,7 @@ export function createEntry({dev, preview, music, start}) {
       item.append(element('dt',label),element('dd','+' + number(value)));
       rewards.append(item);
     }
-    const {details, body} = fold('查看 '+data.heroes.length+' 位隊員收益');
+    const {details, body} = fold('隊員收益');
     const party = element('ul', undefined, 'entry-return-party');
     for (const member of data.heroes) {
       const line = element('li');
@@ -158,8 +157,10 @@ export function createEntry({dev, preview, music, start}) {
         'Lv.'+member.to : 'Lv.'+member.from+' → Lv.'+member.to));
       party.append(line);
     }
-    const resume = button('繼續遠征',enter,'entry-primary return-continue');
-    body.append(party);
+    const resume = button(undefined,enter,'entry-primary expedition-pass');
+    resume.setAttribute('aria-label','繼續遠征');
+    setExpeditionLabel(resume,'繼續遠征');
+    body.append(cap,party);
     section.append(rewards,details,resume);
   }
 
@@ -225,8 +226,10 @@ export function createEntry({dev, preview, music, start}) {
           primary.disabled = state.readOnly;
           if (state.readOnly) {
             primary.textContent = '另一分頁正在遠征';
+            if (mode === 'return') primary.setAttribute('aria-label','另一分頁正在遠征');
           } else if (mode === 'return') {
-            primary.textContent='繼續遠征';
+            primary.setAttribute('aria-label','繼續遠征');
+            setExpeditionLabel(primary,'繼續遠征');
           } else if (mode === 'guide') {
             primary.textContent = '帶隊出發';
           }
