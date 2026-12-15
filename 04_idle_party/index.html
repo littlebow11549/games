@@ -3,8 +3,8 @@
 <head>
 <meta name="application-version" content="20261215-R3.5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261215-device-registry1"></script>
-<script src="js/viewport-lock.js?v=20261215-R3.3"></script>
+<script src="js/gm-entry.js?v=20261215-retreat-portrait1"></script>
+<script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
 <title>星之旅途｜霧嶺古道</title><link rel="stylesheet" href="css/expedition.css?v=20261215-R3.3"><link rel="stylesheet" href="css/shop.css?v=20261215-R3.3"><link rel="stylesheet" href="css/archive.css?v=20261215-R3.3"><link rel="stylesheet" href="css/entry.css?v=20261215-c16-title"><link rel="stylesheet" href="css/mobile-shell.css?v=20261215-R3.4.1">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/card-viewer.css?v=20261215-R3.4.1">
   <link rel="stylesheet" href="css/device-registration.css?v=20261215-c16-enroll">
 <link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
-<link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-station-retreat1">
 <link rel="stylesheet" href="css/enemy-target.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/field-skills-r3.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/material-expeditions.css?v=20261215-R3.3">
@@ -28,8 +28,16 @@
 <script type="module" src="js/gate-codex.js?v=20261215-V1"></script>
 <link rel="stylesheet" href="css/review-entry.css?v=20261215-review-gods">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
+<link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
 </head>
 <body class="entry-active">
+<dialog id="portrait-lock" aria-labelledby="portrait-lock-title" aria-describedby="portrait-lock-copy">
+  <div class="portrait-lock-card">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="9" width="18" height="30" rx="3"/><path d="M23 34h4M10 30a16 16 0 0 1 3-13m-6 3 6-4 1 7"/></svg>
+    <h2 id="portrait-lock-title" tabindex="-1" autofocus>請轉回直式遊玩</h2>
+    <p id="portrait-lock-copy">遠征已暫停。將手機或平板轉直，即可繼續。</p>
+  </div>
+</dialog>
 <dialog id="entry-screen" data-mode="title" open aria-label="星之旅途進場">
 <div class="entry-stage">
   <header class="entry-top"><a id="entry-home" href="../?game=star-journey">‹ 返回遊戲中心</a><span id="entry-mode" hidden>評測存檔</span><button class="entry-codex" type="button" data-codex-open aria-haspopup="dialog">星門人物誌</button><button id="entry-music" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 播放音樂</button></header>
@@ -75,7 +83,7 @@
 <div class="wallet"><span title="金幣"><strong id="coins">0</strong> 金幣</span><button data-open="shop" aria-label="星石商城" aria-describedby="stones"><strong id="stones">0</strong> 星石</button><button data-open="draw" aria-label="前往招募，使用里程券" aria-describedby="tickets"><strong id="tickets">0</strong> 里程券</button></div>
 </header>
 <main aria-labelledby="trail-title">
-<header class="trail-header"><div><small id="map-count">野外 1 / 10</small><h1 id="trail-title">霧嶺古道</h1></div><button id="field-map" class="quiet" data-open="maps">遠征地圖</button></header>
+<header class="trail-header"><div><small id="map-count">野外 1 / 10</small><h1 id="trail-title">霧嶺古道</h1></div><div class="trail-header-actions"><button id="field-map" class="quiet" data-open="maps">遠征地圖</button><button type="button" id="retreat-station">退回驛站</button></div></header>
 <div class="battlefield">
 <canvas id="trail" aria-label="四人小隊沿著斜俯視山路行軍，遇敵時停下作戰"></canvas>
 <div class="map-top"><span id="phase">整備中</span><span id="range">第 1 路段</span></div>
@@ -109,6 +117,11 @@
 <div id="panel-body"></div>
 <section id="pool-order" class="pool-order" aria-label="招募操作" hidden></section>
 <section id="station-menu" hidden>
+  <section id="station-prep" class="station-prep" hidden aria-labelledby="station-prep-title">
+    <h3 id="station-prep-title">驛站整備</h3>
+    <p id="station-prep-copy">遠征已暫停，戰況保留。</p>
+    <div><button type="button" class="quiet" data-open="roster">調整隊伍</button><button type="button" id="station-resume" class="gold">繼續遠征</button></div>
+  </section>
   <section class="station-device" aria-label="裝置遊玩編號"><label for="station-public-uid">遊玩編號</label><div><input id="station-public-uid" type="text" readonly><button type="button" id="copy-public-uid">複製編號</button></div><small id="device-sync-status" role="status"></small><div id="device-receipts"><small id="device-credit-total"></small><button type="button" id="refresh-device-credits">更新入帳</button></div></section>
   <button type="button" id="open-memory-reset" class="quiet" hidden>洗掉記憶</button>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>

@@ -1,0 +1,17 @@
+/* Disable native long-press image preview without intercepting touch drags or scroll. */
+html { -webkit-text-size-adjust:100%; }
+body :is(img,canvas) { -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none; }
+html[data-portrait-locked], html[data-portrait-locked] body { overflow:hidden; }
+#portrait-lock:not([open]) {display:none}
+#portrait-lock[open] {
+  position:fixed;inset:0; box-sizing:border-box; width:100%;max-width:none;
+  height:100%;height:100dvh;max-height:none; margin:0;border:0;border-radius:0;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+    max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  display:grid;place-items:center; background:#1b1329;color:#fff4ec;text-align:center;
+}
+#portrait-lock::backdrop {background:#1b1329}
+.portrait-lock-card {max-width:26rem}
+.portrait-lock-card svg {color:#ffd492}
+#portrait-lock-title {color:#fff0ca;font:800 clamp(20px,4vw,29px)/1.25 system-ui;margin:10px 0 5px}
+#portrait-lock-copy {font:500 16px/1.5 system-ui;margin:0}

@@ -1,30 +1,30 @@
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-main100-dungeon5a';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-retreat-portrait1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-device-registry1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-retreat-portrait1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261215-main100-dungeon5a';
+import {showExpeditions} from './side-expedition-ui.js?v=20261215-retreat-portrait1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
-import {mountMusic} from './music.js?v=20261215-12a-score2';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-main100-dungeon5a';
-import {mountPartyDrag} from './party-drag.js?v=20261215-main100-dungeon5a';
+import {mountMusic} from './music.js?v=20261215-retreat-portrait1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-retreat-portrait1';
+import {mountPartyDrag} from './party-drag.js?v=20261215-retreat-portrait1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-main100-dungeon5a';
-import {openSession} from './session.js?v=20261215-main100-dungeon5a';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-main100-dungeon5a';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-retreat-portrait1';
+import {openSession} from './session.js?v=20261215-retreat-portrait1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-retreat-portrait1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-main100-dungeon5a';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-retreat-portrait1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-shop19d';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-input20';
-import {mountHeroGuide} from './archive-ui.js?v=20261215-main100-dungeon5a';
+import {mountHeroGuide} from './archive-ui.js?v=20261215-retreat-portrait1';
 import {createScene} from './scene.js?v=20261215-main100-dungeon5a';
 
 const el = id => document.getElementById(id);
@@ -196,7 +196,18 @@ function paint(view) {
   el('dispatch').textContent = view.lastEvent?.text || '驛站整備中。';
   el('pause').disabled = !started || !playing || view.readOnly || Boolean(view.sideRun) || view.phase==='defeat';
   el('pause').setAttribute('aria-pressed',String(started&&!playing));
-  if (view.phase==='defeat') setCover('小隊退回路碑','已通過 '+money(view.bestDistance)+' m。可以調整編隊，再挑戰這段山路。','重整出發　→',true);
+  const inDungeon=Boolean(view.sideRun) || ['battle','turn'].includes(view.materialRun?.status);
+  el('retreat-station').disabled=view.readOnly || inDungeon || view.storageFailure;
+  el('station-prep').hidden=!view.stationShelter;
+  el('station-resume').disabled=view.readOnly || inDungeon;
+  el('station-prep-copy').textContent=view.stationShelter==='battle'
+    ? '本小關暫停，里程和敵我血量保留。可以養成、換裝和調整隊伍。'
+    : view.stationShelter==='defeat' ? '先整備，準備好了再重挑目前小關。' : '遠征暫停，里程與小隊狀態保留。';
+  if (view.stationShelter) {
+    el('phase').textContent='驛站整備';
+    setCover('驛站整備',el('station-prep-copy').textContent,'繼續遠征　→',true);
+  }
+  else if (view.phase==='defeat') setCover('小隊退回路碑','已通過 '+money(view.bestDistance)+' m。可以調整編隊，再挑戰這段山路。','重整出發　→',true);
   else if (started&&!playing) setCover('遠征暫停','小隊在目前位置待命。','繼續行軍　→',true);
   else if (started) el('cover').hidden = true;
   if (view.sideRun) setCover('副本進行中','野外小隊在這裡等候。可回到副本，或在副本內選擇撤離。','回到副本　→',true);
@@ -441,6 +452,15 @@ function drawDialog(v) {
   else dockPoolControls(b,v);
 }
 
+function resumeMarch() {
+  const view=session.snapshot();
+  if(view.storageFailure){location.reload();return;}
+  if(view.sideRun){openPanel('expeditions');return;}
+  if(view.stationShelter && !act('resumeStation')?.ok)return;
+  if(session.snapshot().phase==='defeat' && !act('retry')?.ok)return;
+  if(dialogMode==='station')el('panel').close();
+  started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
+}
 function openPanel(type,heroId=null){
   result=null;
   el('pool-order').hidden=true;
@@ -609,13 +629,14 @@ document.addEventListener('click',event=>{
     act('swap',{slot,id:btn.dataset.swap});
     el('panel-body').querySelector('[data-slot-select="'+slot+'"]')?.focus({preventScroll:true});
   }
+  else if(btn.id==='retreat-station'){
+    if(!act('retreatStation')?.ok)return;
+    playing=false;
+    openPanel('station');
+  }
   else if(btn.dataset.action)act(btn.dataset.action,{slot:Number(btn.dataset.slot)});
-  else if(btn.id==='start'){
-    if(session.snapshot().storageFailure){location.reload();return;}
-    if(session.snapshot().sideRun){openPanel('expeditions');return;}
-    if(session.snapshot().phase==='defeat')act('retry');
-    started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
-  } else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
+  else if(btn.id==='start'||btn.id==='station-resume')resumeMarch();
+  else if(btn.id==='pause'){playing=false;paint(session.snapshot());}
 });
 el('panel-body').addEventListener('change', event => {
   if(event.target.matches('[data-main-difficulty]')){act('mainDifficulty',{difficulty:event.target.value});return;}
@@ -655,7 +676,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-main100-dungeon5a').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-retreat-portrait1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -718,10 +739,12 @@ async function boot(){
     const dt=lastFrame?Math.min(.2,(now-lastFrame)/1000):0;lastFrame=now;
     const reviewingFormation = formationPreview?.ok && dialogMode === 'roster' && el('panel').open;
     const current=session.snapshot();
-    const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
-    if ((field || current.materialRun?.status === 'battle') && !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
+    const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !current.stationShelter && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
+    if (!document.documentElement.hasAttribute('data-portrait-locked') &&
+        (field || current.materialRun?.status === 'battle') &&
+        !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
-    if (!document.hidden && !entry.open) scene.render(v,now/1000);
+    if (!document.hidden && !entry.open && !v.stationShelter) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}
     if (!document.hidden) entry.update(v);
     requestAnimationFrame(frame);

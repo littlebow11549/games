@@ -30,7 +30,7 @@ export function mountMusic() {
     }
   }
   function sync(force=false) {
-    const next = document.hidden || !allowed ? null :
+    const next = document.hidden || !allowed || document.documentElement.hasAttribute('data-portrait-locked') ? null :
       codex?.open ? 'codex' : screen.open ? (screen.dataset.mode === 'title' ? 'title' : null) :
       panel?.open && panel.dataset.screen==='station' ? 'station' : field;
     const target = tracks[next] ? next : null;
@@ -77,6 +77,10 @@ export function mountMusic() {
   screen.addEventListener('close', () => sync());
   const viewChanges=new MutationObserver(()=>sync());
   for(const el of [codex,panel]) if(el) viewChanges.observe(el,{attributes:true,attributeFilter:['open','data-screen']});
+  document.addEventListener('portraitlockchange',()=>{
+    if(document.documentElement.hasAttribute('data-portrait-locked'))cues.stop(undefined,true);
+    sync();
+  });
   document.addEventListener('visibilitychange', () => {
     if(document.hidden)cues.stop(undefined,true);
     sync();

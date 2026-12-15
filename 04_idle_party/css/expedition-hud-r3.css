@@ -138,3 +138,14 @@ main .cover.paused p {color:#d9e9dc}
   main .map-top #phase,main .map-top #range {min-height:18px;font-size:10px}
   main .map-top #range::before {width:22px;height:22px;left:0}
 }
+
+.trail-header-actions {display:flex;flex:0 0 auto;align-items:center;gap:5px}
+main .trail-header #retreat-station {min-height:44px;white-space:nowrap;padding:0 9px;border-radius:8px 4px;
+ border:1px solid #caa468;color:#ffe6ae;background:#243b42;font:750 12px/1.2 system-ui}
+main .trail-header #retreat-station:disabled {opacity:.5}
+#station-prep {margin:0 0 12px;padding:12px;background:var(--sj-surface,#302339);color:var(--sj-text,#fff2e0);border:1px solid var(--sj-line,#6c5e70);border-radius:8px 4px}
+#station-prep h3 {color:var(--sj-title,#ffe4a4);margin:0 0 4px}
+#station-prep p {margin:4px 0 8px}
+#station-prep > div {display:flex;flex-wrap:wrap;gap:8px}
+#station-prep button {min-height:44px;padding:4px 12px}
+@media(max-width:360px) {main .trail-header #field-map::after {width:28px;height:28px}}

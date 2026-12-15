@@ -530,7 +530,7 @@ function creditTrailExperience(state,hero,gain) {
 }
 
 export function advance(state, seconds) {
-  if (state.readOnly || !Number.isFinite(seconds) || seconds <= 0) return;
+  if (state.readOnly || state.stationShelter || !Number.isFinite(seconds) || seconds <= 0) return;
   let remaining = Math.min(2, seconds);
   while (remaining > 0.000001) {
     const step = Math.min(remaining, 0.05);
@@ -580,6 +580,7 @@ function grantRecruit(state, recruit, currency) {
 // Why a member cannot take a seat, or '' when the move is allowed.
 // Main-trail battles allow substitutions: the newcomer inherits the seat's
 // health ratio and starts with skills on cooldown, so swapping never heals.
+const holdsCombat = state => state.phase === 'battle' || state.stationShelter === 'battle';
 export function placeMemberBlock(state, id, slot) {
   const dest = Number.isInteger(slot) && state.party[slot];
   const candidate = byId[id];
@@ -589,7 +590,7 @@ export function placeMemberBlock(state, id, slot) {
   if (dest.id === id) return candidate.name + ' 已在此席位';
   if (!state.owned.includes(id)) return candidate.name + ' 尚未招募';
   if (candidate.row !== dest.row) return candidate.name + (candidate.row === 'front' ? ' 是前排，只能放在前1或前2' : ' 是後排，只能放在後1或後2');
-  if (state.phase === 'battle') {
+  if (holdsCombat(state)) {
     const origin = state.party.findIndex(member => member.id === id);
     if (origin < 0 && dest.hp <= 0) return dest.name + ' 已倒下，戰鬥結束後才能換下';
   }
@@ -602,7 +603,7 @@ export function canPlaceMember(state, id, slot) {
 
 function substitute(state, outgoing, id, slot) {
   const member = makeMember(state, id, slot);
-  if (state.phase !== 'battle') return member;
+  if (!holdsCombat(state)) return member;
   const ratio = outgoing.maxHp > 0 ? Math.max(0, outgoing.hp) / outgoing.maxHp : 1;
   member.hp = Math.max(1, Math.round(member.maxHp * ratio));
   member.cd = member.cdMax;
@@ -614,6 +615,23 @@ function substitute(state, outgoing, id, slot) {
 export function act(state, type, payload = {}, random = Math.random) {
   const hero = state.party[payload.slot];
   switch (type) {
+    case 'retreatStation': {
+      if (state.readOnly || state.sideBattle || state.sideRun || ['battle','turn'].includes(state.materialRun?.status))
+        return fail('請先完成或退出目前副本。');
+      if (state.stationShelter) return success('小隊已在驛站整備。');
+      if (!['march','battle','defeat'].includes(state.phase)) return fail('目前無法返回驛站。');
+      state.stationShelter = state.phase;
+      // Preserve the encounter itself, but open the established out-of-combat preparation tools.
+      if (state.phase === 'battle') state.phase = 'march';
+      return success('已退回驛站，遠征暫停。');
+    }
+    case 'resumeStation': {
+      if (state.readOnly || state.sideBattle || state.sideRun || ['battle','turn'].includes(state.materialRun?.status))
+        return fail('請先完成或退出目前副本。');
+      if (state.stationShelter === 'battle' && state.enemy) state.phase = 'battle';
+      delete state.stationShelter;
+      return success('繼續原本的遠征。');
+    }
     case 'mainDifficulty': {
       if (state.readOnly || state.sideBattle) return fail('目前無法調整主線難度');
       if (!DIFFICULTIES.some(item=>item.id===payload.difficulty)) return fail('請選擇普通、困難或地獄');
@@ -651,9 +669,11 @@ export function act(state, type, payload = {}, random = Math.random) {
           || payload.ids.length !== 4 || plan.ids.some((id,i) => payload.ids[i] !== id))
         return fail('戰況或推薦已改變，請重新預覽。');
       if (plan.same) return fail('目前已是推薦陣容。');
+      if (holdsCombat(state) && plan.ids.some((id,slot)=>placeMemberBlock(state,id,slot) && state.party[slot].id!==id))
+        return fail('目前編隊會換下已倒下的隊員，請改用手動調整。');
       state.party = plan.ids.map((id, slot) => {
         const member = state.party.find(h => h.id === id);
-        return member ? {...member, slot} : makeMember(state, id, slot);
+        return member ? {...member, slot} : substitute(state,state.party[slot],id,slot);
       });
       return success('已套用推薦陣容');
     }
@@ -671,7 +691,7 @@ export function act(state, type, payload = {}, random = Math.random) {
         return success(candidate.name + ' 與' + hero.name + ' 對調席位');
       }
       state.party[payload.slot] = substitute(state, hero, candidate.id, payload.slot);
-      return success(candidate.name + ' 換下' + hero.name + (state.phase === 'battle' ? '・承接目前血量' : ''));
+      return success(candidate.name + ' 換下' + hero.name + (holdsCombat(state) ? '・承接目前血量' : ''));
     }
     case 'retry':
       if (state.phase !== 'defeat') return fail('隊伍仍在遠征');
