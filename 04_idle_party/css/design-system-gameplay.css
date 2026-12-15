@@ -113,10 +113,10 @@ body.entry-admitted main #pause[aria-pressed="true"],
  border:1px solid #241a31;background:var(--ds-plate-quiet);color:var(--ds-text-quiet);
  box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;font-weight:800
 }
-#panel .dialog-head #dismiss{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+#panel :is(.dialog-head #dismiss,.hero-detail [data-close-hero-detail]){display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
  border:1px solid #16121e;border-radius:50%;color:var(--ds-text-quiet);background:var(--ds-plate-quiet);
  box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;font:850 18px/1 system-ui}
-#panel .dialog-head #dismiss::before{content:none}
+#panel :is(.dialog-head #dismiss,.hero-detail [data-close-hero-detail])::before{content:none}
 
 /* Only the route artwork keeps the diagonal shape. Give the live action a safe
    inset measured from the narrowest side of the skewed card. */
@@ -179,3 +179,14 @@ body.entry-admitted main #pause[aria-pressed="true"],
   white-space:nowrap;
 }
 #panel[data-screen="featured"] #panel-body .ars-targets:has(>button:only-child) {grid-template-columns:1fr}
+
+/* Disclosure uses the page's real closed and selected control tokens. */
+#panel .hero-detail-extra > summary{display:flex;align-items:center;gap:6px;min-height:var(--sj-hit);
+ padding:4px 12px;border-radius:999px;border:1px solid var(--ds-rim-quiet);
+ color:var(--ds-text-quiet);background:var(--ds-plate-quiet);font-weight:850;white-space:nowrap;cursor:pointer;list-style:none;}
+#panel .hero-detail-extra > summary::-webkit-details-marker{display:none}
+#panel .hero-detail-extra > summary::before{content:"";display:block;width:18px;height:18px;border-radius:50%;
+ border:1px solid currentColor;background:var(--ds-chevron-light) center/10px no-repeat}
+#panel .hero-detail-extra[open] > summary{color:var(--ds-select-ink);background:var(--ds-select-plate);border-color:var(--ds-select-rim)}
+#panel .hero-detail-extra[open] > summary::before{transform:rotate(90deg)}
+#panel .hero-detail :is(button,summary):focus-visible{outline:2px solid var(--sj-focus);outline-offset:2px}

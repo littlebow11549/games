@@ -27,8 +27,8 @@ function renderHeroDetail(v,hero,q,expanded) {
   const rankLabel=hero.rarity;
   const open=name=>expanded.includes(name)?' open':'';
   return '<section class="hero-detail" id="hero-detail" data-inspected="'+hero.id+'" aria-labelledby="hero-detail-title">'+
-    '<header class="hero-detail-head"><img src="'+portrait(hero.id)+'" alt="" width="54" height="62">'+
-    '<div><p><b class="recruit-rank" data-rarity="'+rankLabel+'">'+rankLabel+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+hero.role+'</span></p>'+
+    '<header class="hero-detail-head recruit-framed" data-rarity="'+rankLabel+'"><img src="'+portrait(hero.id)+'" alt="" width="54" height="62">'+
+    '<div><p><b class="recruit-rank">'+rankLabel+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+hero.role+'</span></p>'+
     '<h3 id="hero-detail-title" tabindex="-1">'+hero.name+'</h3><small>'+(owned?'Lv.'+q.level+' · '+collection:'尚未招募')+'</small></div>'+
     '<button type="button" data-close-hero-detail aria-label="關閉角色詳情">×</button></header>'+
     (owned?'<section class="hero-detail-stars" aria-label="突破 '+stars+' 星"><header><h4>目前突破</h4><strong>'+stars+
@@ -38,7 +38,7 @@ function renderHeroDetail(v,hero,q,expanded) {
     '<details class="hero-detail-extra" data-detail-fold="skills"'+open('skills')+'><summary>角色招式</summary><div class="atlas-skill">'+
     renderSkillBook(hero,starPassives(v,hero.id).cooldown)+'</div></details>'+
     (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果</summary>'+renderBreakthrough(v,hero)+'</details>':'')+
-    '<button class="source-link hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></section>';
+    '<button type="button" class="hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></section>';
 }
 export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned, detailOpen=false, expanded=[]) {
   const seat=v.party[slot];

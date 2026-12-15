@@ -10,7 +10,7 @@
 }
 :is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
- #panel #panel-body .train-buy,#panel #panel-body .train-confirm button) {
+ #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button) {
  --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-mark:var(--ds-chevron);
  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
  gap:6px;padding:5px 12px;border:1px solid #17121f;border-radius:999px;
@@ -19,12 +19,12 @@
 }
 :is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
- #panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::before {
+ #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::before {
  content:none;clip-path:none;
 }
 :is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
- #panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::after {
+ #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::after {
  order:-1;content:"";position:static;flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;
  border:1px solid currentColor;border-radius:50%;background:var(--ds-ink);pointer-events:none;filter:none;
  background:var(--ds-mark) center / 11px 11px no-repeat;
@@ -48,7 +48,7 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 }
 :is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
- #panel #panel-body .train-buy,#panel #panel-body .train-confirm button):disabled{
+ #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button):disabled{
  --ds-plate:#3d3248;--ds-ink:#ddcfe5;--ds-rim:#87748c;opacity:1;
 }
 #station-menu #station-prep .station-prep-actions,#panel[data-screen="shop"] #panel-body .drawer-controls {display:flex;gap:7px;align-items:stretch}
@@ -86,3 +86,7 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel .sj-roster .atlas-card[data-owned=false] .atlas-face img{opacity:.67}
 #panel .sj-roster :is(.atlas-card,.atlas-seats button,.ds-roster-tools select):focus-visible{outline:2px solid #4837b5;outline-offset:1px}
 @media(max-width:350px){#panel .sj-roster .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Same secondary capsule as roster actions; preserve the single external arrow in the visible label. */
+#panel #panel-body .hero-detail .hero-detail-guide {width:max-content;max-width:100%;white-space:nowrap}
+#panel #panel-body .hero-detail .hero-detail-guide::after {content:none}
