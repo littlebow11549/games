@@ -187,6 +187,10 @@ body:has(#cutin.on) :is(#btn-help,#impact,#manga-panel,#ono-layer) { visibility:
 body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 
 #story { position: fixed; inset: 0; z-index: 40; background: #000; cursor: pointer; touch-action: manipulation; }
+/* Keep a complete image while the first shot is decoding on a slow connection. */
+#story[aria-busy=true]:not(.in,.kj-story) {
+  background:#080e15 url(../assets/runtime/bg/bg_loading.webp) 53% 50% / cover;
+}
 #story .st-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
 #story .st-img[src*="cg03_reply"], #story .st-img[src*="cg03_listen"] { object-position:50% top; }
 #story.in .st-img, #story.still .st-img { opacity: 1; }

@@ -1,0 +1,135 @@
+// Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
+let paths = [], priority = [], active = false, suffix = '', controlled = false;
+const queued = new Set(), done = new Set(), retry = new Set();
+const retained = new Map();
+const plain = path => /^(css\/.*\.svg|assets\/review\/items\/|assets\/runtime\/(audio|fonts)\/)/.test(path);
+
+export function decodeAhead(sources) {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  return Promise.allSettled(sources.map(src => {
+    if (!retained.has(src)) {
+      const img = new Image();
+      img.src = src;
+      retained.set(src, img);
+      if (retained.size > 24) retained.delete(retained.keys().next().value);
+    }
+    return retained.get(src).decode();
+  }));
+}
+
+export function prioritize(sources) {
+  const first = new Set(sources.map(s => s.split('?')[0]).filter(p => !done.has(p)));
+  priority = [...first, ...priority.filter(p => !first.has(p))];
+  pump();
+}
+
+// Match the selected district before the rest of the catalogue, including review shortcuts.
+export function stagePriority(id, path) {
+  const zone = id[0];
+  if (path.includes('/keyart_' + id)) return 0;
+  if (path.includes('/bgm_z' + zone) || path.includes('terrain' + id.replace('-', '')) ||
+      path.includes('/stage' + id.replace('-', '')) || path.includes('/bgm_b' + zone)) return 1;
+  if (zone === '6' && /mirror|\/cg2[0-4]|\/review\.|6-1\.dungeon/.test(path)) return 2;
+  if (zone === '2' && /harbour-|terrain_sea|model0[45]|beast02|xiangliu/.test(path)) return 2;
+  if (zone === '1' && /\/cg0[1-4]|zhuyan|beast01/.test(path)) return 2;
+  if (/\/models\/(model0[123]|enemy|prop_)|\/portraits\/avatar_|\/ui\/(ui_|foe)|\/icons\/|\/fx\/|terrain_(district|walk)/.test(path)) return 3;
+  if (id.endsWith('-2') && /\/duel|\/kaiju|\/strikes\/|bifang/.test(path)) return 4;
+  if (/\/audio\/sfx\/|\/bless\/|\/portraits\/|\/ult-gallery\//.test(path)) return 5;
+  return 6;
+}
+let stage;
+export function preloadStage(id) {
+  if (!id || stage === id) return;
+  stage = id;
+  rankStage();
+}
+function rankStage() {
+  const ranked = paths.map(path => [path, stagePriority(stage, path)]).filter(([, rank]) => rank < 6);
+  prioritize(ranked.sort((a,b) => a[1] - b[1]).map(([path]) => path));
+}
+
+async function warm(path) {
+  try {
+    const response = await fetch(path + (plain(path) ? '' : suffix), {
+      priority:'low', headers:controlled ? {'X-EW-Preload':'1'} : {},
+    });
+    // Without a controller the browser's normal HTTP cache is the fallback.
+    if (response.status === 507) {
+      // Disk quota exhausted. Subsequent requests can still use the HTTP cache.
+      controlled = false;
+      return;
+    }
+    if (!response.ok) throw new Error(String(response.status));
+    if (response.status !== 204) await response.blob();
+    done.add(path);
+  } catch {
+    if (!retry.has(path)) {
+      retry.add(path);
+      setTimeout(() => prioritize([path]), 10000);
+    }
+  } finally {
+    queued.delete(path);
+    pump();
+  }
+}
+function pump() {
+  if (!active || document.hidden || navigator.onLine === false) return;
+  while (queued.size < 3) {
+    const path = priority.shift() || background.shift();
+    if (!path) break;
+    if (done.has(path) || queued.has(path) || !Object.hasOwn(globalThis.EW_ASSETS, path)) continue;
+    queued.add(path);
+    void warm(path);
+  }
+}
+const background = [];
+async function install() {
+  const sw = navigator.serviceWorker;
+  if (!sw) return;
+  const worker = new URL('asset-worker.js' + suffix, document.baseURI).href;
+  const matches = () => sw.controller?.scriptURL === worker;
+  await sw.register(worker, {updateViaCache:'none'});
+  if (!matches()) await new Promise(resolve => {
+    const check = () => {
+      if (!matches()) return;
+      sw.removeEventListener('controllerchange', check);
+      resolve();
+    };
+    sw.addEventListener('controllerchange', check);
+    check();
+  });
+  controlled = true;
+}
+export function initPreload(version) {
+  suffix = '?v=' + encodeURIComponent(version);
+  const ready = Promise.all([
+    import(new URL('data/asset-list.js' + suffix, document.baseURI).href),
+    Promise.race([install().catch(() => {}), new Promise(resolve => setTimeout(resolve, 4000))]),
+  ]).catch(() => {});
+  return async (id, lang) => {
+    // Resolve the three lazy module graphs with the same import map used at play time.
+    void Promise.allSettled([import('../kaiju/index.js'), import('../ui/mirror.js'), import('../ui/ending.js')]);
+    await ready;
+    if (!globalThis.EW_ASSETS) return;
+    paths = Object.keys(globalThis.EW_ASSETS);
+    if (controlled) {
+      try {
+        const base = new URL('./', document.baseURI).href;
+        const cache = await caches.open('ew-assets:' + base);
+        const keys = new Set((await cache.keys()).map(r => r.url));
+        for (const p of paths) if (keys.has(base + p + '?sha=' + globalThis.EW_ASSETS[p])) done.add(p);
+      } catch { /* Storage may be disabled. */ }
+    }
+    stage ||= id;
+    const requested = priority;
+    rankStage();
+    prioritize(paths.filter(p => /worldmap\/|bgm_map|sfx_ui|\/keyart_|\/fonts\/|\/items\/|^css\//.test(p)));
+    prioritize(['assets/runtime/video/opening-lyrics.' + lang + '.vtt','assets/runtime/video/opening-verse1.mp4']);
+    prioritize(requested);
+    background.push(...paths);
+    document.addEventListener('visibilitychange', pump);
+    window.addEventListener('online', pump);
+    active = true;
+    pump();
+  };
+}

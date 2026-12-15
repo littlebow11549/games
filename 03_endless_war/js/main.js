@@ -1,3 +1,4 @@
+import { decodeAhead, initPreload, preloadStage } from './core/preload.js';
 import { mountHex } from './ui/hex.js';
 import { installSkillPalette } from './ui/skill-palette.js';
 // 入口：讀旗標與資料，建立遊戲、選單、方向閘門與評測模式。版本字串只來自 js/version.js。
@@ -13,13 +14,13 @@ import { GameAudio, stageSelectMusic } from './core/audio.js';
 import { buildSettings } from './ui/settings.js';
 import { mountReview } from './ui/review.js';
 import { mountQuickPass } from './ui/quick-pass.js';
-import { mountWorldMap } from './ui/worldmap.js';
+import { mountWorldMap, ZONES } from './ui/worldmap.js';
 import { mountTitleFire } from './ui/title-fire.js';
 import { startEmbers } from './ui/embers.js';
-import { mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
+import { KEYART, mountKeyart, onHorizontalSwipe } from './ui/stage-keyart.js';
 import { guide } from './ui/guide.js';
 import { harbourFilm } from './ui/harbour.js';
-import { playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
+import { primeStory, playStory, operationScore, showLoading, loadStory, loadCityScript, loadExtraChapter, OPENING_SCENES, STORY_FLOW } from './ui/story.js';
 
 const q = new URLSearchParams(location.search);
 const quickPass = q.get('quickpass') === '1';
@@ -66,6 +67,7 @@ async function boot() {
     sync();
   }
   const version = globalThis.EW.VERSION;
+  const startDownloads = initPreload(version);
   for (const label of document.querySelectorAll('.load-version')) label.textContent = 'v' + version;
   const fetchJson = browserFetchJson(version);
   // Quick Pass borrows preferences only. Its progress and settings never reach campaign storage.
@@ -99,7 +101,12 @@ async function boot() {
     poster.src = `assets/runtime/bg/title_trio_v6.webp?v=${version}`;
   }, {once:true});
   poster.src = `assets/runtime/bg/title_trio_v6.avif?v=${version}`;
-  const art = Promise.allSettled([logo.decode(), poster.decode(), $('.boot-scene').decode()]);
+  const entryArt = decodeAhead([
+    'assets/runtime/bg/title_sky.webp', 'css/start-plate.svg','css/start-arrow-gold.svg','css/start-zh.svg',
+    'css/expedition-frame.svg','css/expedition-focus.svg','assets/review/items/loot.webp',
+    ...ZONES.map(z => 'assets/runtime/ui/worldmap/node_' + z.node + '.png?v=' + version),
+  ]);
+  const art = Promise.allSettled([entryArt, logo.decode(), poster.decode(), $('.boot-scene').decode()]);
   progress(20);
   const [{ combat, levels, audio: catalog }, fields] = await Promise.all([
     loadAll(fetchJson),
@@ -210,13 +217,19 @@ async function boot() {
   };
   const loadStage = async id => {
     entering = true;
+    preloadStage(id);
     game.pres.warmBifang();
+    game.foeOverlays?.warm();
+    game.fx.warm();
+    audio.preloadStage();
+    // Start the actual model/terrain preparation while the intro plays. Report
+    // failures through the existing loading screen even if they happen early.
+    const prepared = Promise.allSettled([loadMaze(id), prepareStageArt(id)]);
     input.reset();
     try {
       await stageIntro(id);
       await showLoading(root, async () => {
-        await loadMaze(id);
-        await prepareStageArt(id);
+        for (const result of await prepared) if (result.status === 'rejected') throw result.reason;
         game.startStage(id);
         const portraits = root.querySelectorAll('#overlay .br-party img');
         await Promise.all(Array.from(portraits, (portrait) => portrait.decode()));
@@ -233,6 +246,8 @@ async function boot() {
   const unlocked = id => save.canEnter(id, combat.progression);
   const areaOf = (id) => t(`menu.area.${id.split('-')[0]}`);
   const paintBrief = (dir = 0) => {
+    preloadStage(picked);
+    primeStory((flags.director && OPENING_SCENES[picked]) || STORY_FLOW[picked]);
     keyart.show(picked, dir);
     if (!$('#menu').hidden && game.phase === 'menu' && !game.storyOn) {
       game.menuTrack = stageSelectMusic(picked);
@@ -303,6 +318,13 @@ async function boot() {
       $('#menu-start').focus({ preventScroll: true });
     },
   });
+  const prepareMap = () => {
+    const mirror = zoneStages(6).some(unlocked);
+    const first = order.find(id => unlocked(id) && !save.data.cleared.includes(id)) || picked;
+    const next = KEYART[first] || KEYART['1-1'];
+    return decodeAhead(['assets/runtime/ui/worldmap/worldmap_' + (mirror ? 'unlocked' : 'locked') + '.webp?v=' + V,
+      'assets/runtime/' + next + '?v=' + V]);
+  };
   const showMap = () => {
     title.hidden = true;
     $('#menu').hidden = true;
@@ -556,9 +578,10 @@ async function boot() {
   const chapterPreview = flags.dev && q.has('storyChapter');
   if (directStage && levels[flags.autostart]) await prepareStageArt(flags.autostart);
   const standardEntry = !directStage && !chapterPreview && !quickPass && !dev;
+  const mapArt = prepareMap();
   if (standardEntry) {
     progress(86);
-    await Promise.all([delay(Math.max(0, 1050 - (performance.now() - started))), Promise.race([art, delay(3000)])]);
+    await Promise.all([delay(Math.max(0, 1050 - (performance.now() - started))), Promise.race([Promise.all([art, mapArt]), delay(8000)])]);
     progress(100);
     await delay(still ? 60 : 180);
   }
@@ -571,6 +594,11 @@ async function boot() {
     title.inert = false;
   }
   splash.remove();
+  const firstStage = flags.autostart || q.get('chapter') || order.find(id => unlocked(id) && !save.data.cleared.includes(id)) || picked;
+  void startDownloads(firstStage, lang);
+  video.poster = poster.src;
+  // If the first movie is still downloading, keep the title art behind its poster.
+  video.style.background = 'url("assets/runtime/bg/title_sky.webp") center bottom / cover';
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
   if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && q.get('show') === 'skills')) {

@@ -1,3 +1,4 @@
+import { preloadStage } from '../core/preload.js';
 // 主線與評測共用過場。未製作的地城不建立 Stage，評測不寫正式進度。
 import { harbourFilm } from './harbour.js';
 import { t } from '../core/i18n.js';
@@ -56,6 +57,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
   async function run(start, fightOnly = false, one = false, mazeCleared = false) {
     if (busy || game.storyOn || game.kaijuOn || !order.includes(start) || !canEnter(start)) return;
     if (campaign && fightOnly && !(start === '6-1' && mazeCleared && !one)) return;
+    preloadStage(start);
     busy = true; back = false;
     if (game.phase !== 'menu') game.toMenu();
     game.input.reset();
@@ -125,6 +127,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       }
       for (const id of order.slice(order.indexOf(start))) {
         if (!canEnter(id) || (campaign && id !== '6-1' && game.levels[id])) break;
+        preloadStage(id);
         select(id);
         if (id === '6-1') {
           await mirrorOpening();

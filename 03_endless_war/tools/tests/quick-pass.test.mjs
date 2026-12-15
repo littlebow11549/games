@@ -20,10 +20,10 @@ test('next or explicit stage is constrained to the playable level order', () => 
 });
 class FakeNode extends EventTarget {
   constructor(tag, doc) {
-    super(); this.tagName = tag; this.ownerDocument = doc; this.children = [];
+    super(); this.dataset = {}; this.tagName = tag; this.ownerDocument = doc; this.children = [];
     this.attributes = new Map(); this.open = false; this.hidden = true;
   }
-  append(...items) { this.children.push(...items); }
+  append(...items) { for (const child of items) { this.children = this.children.filter(n => n !== child); this.children.push(child); } }
   setAttribute(k, v) { this.attributes.set(k, v); }
 }
 function fixture(enabled, onEnter, review, onBoss) {
@@ -90,8 +90,8 @@ test('地圖及戰鬥評測只留關卡選單，劇情與巨獸戰使用所選�
   const selects = nodes.filter(n => n.tagName === 'select');
   assert.equal(selects.length, 1);
   assert.deepEqual(nodes.filter(n => n.tagName === 'button').map(n => n.textContent),
-    ['世界地圖', '進入關卡', '劇情連播', '巨獸戰', '一鍵過關']);
-  const [, story, battle] = panel.children.find(n => n.className === 'ew-quick-actions').children;
+    ['世界地圖', '劇情聯播', '進入關卡', '巨靈戰鬥', '一鍵過關']);
+  const [story, , battle] = panel.children.find(n => n.className === 'ew-quick-actions').children;
   selects[0].value = '1-2';
   game.phase = 'menu';
   story.dispatchEvent(new Event('click'));
@@ -106,7 +106,7 @@ test('評測地圖以最後選取為準，延後的 toggle 不能覆寫關卡或
   game.phase = 'menu';
   const details = root.children[0].children[0], body = details.children[1];
   const select = body.children.find(n => n.tagName === 'select');
-  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.at(-1);
+  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.find(n => n.dataset.quickAction === 'boss');
   const pick = id => {
     details.open = true;
     select.value = id;
@@ -139,7 +139,7 @@ test('迷宮中評測直達採當關，首領已擊敗或進入喚醒時不再�
   const { root, game } = fixture(true, null, {}, id => visits.push(id));
   const details = root.children[0].children[0], body = details.children[1];
   const select = body.children.find(n => n.tagName === 'select');
-  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.at(-1);
+  const boss = body.children.find(n => n.className === 'ew-quick-actions').children.find(n => n.dataset.quickAction === 'boss');
   for (const flag of [null, 'bossDead', 'awakenFoe']) {
     game.stage.bossDead = flag === 'bossDead';
     game.stage.awakenFoe = flag === 'awakenFoe';

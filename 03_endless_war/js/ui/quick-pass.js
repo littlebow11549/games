@@ -1,3 +1,4 @@
+import { preloadStage } from '../core/preload.js';
 import { KEYART } from './stage-keyart.js';
 import { t } from '../core/i18n.js';
 // Quick Pass is opt-in and intentionally does not use the campaign save.
@@ -65,6 +66,10 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
       dialog.addEventListener('close', () => {
         if (dialog.returnValue === 'enter') onEnter(quickPassHref(href, true));
       }, { once:true });
+      // A touch hold can trigger :focus-visible on the native autofocus target.
+      const cancel = dialog.querySelector?.('button[autofocus]');
+      cancel?.classList.add('hold-focus');
+      cancel?.addEventListener('blur', () => cancel.classList.remove('hold-focus'), { once: true });
       dialog.showModal();
     });
   }
@@ -120,8 +125,8 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
   select.addEventListener('change', () => { userPicked = true; });
   function renderStage() {
     const id = select.value;
-    // Only request art while the tray is open. Story-only stages have no maze.
     if (!panel.open || !stages.includes(id)) return;
+    preloadStage(id);
     if (KEYART[id]) body.style?.setProperty('--stage-art', `url("${new URL("assets/runtime/" + KEYART[id], href).href}?v=${globalThis.EW?.VERSION || ''}")`);
     explain.textContent = t(id === '6-1' || levels[id] ? 'quick.explain' : 'quick.storyOnly');
   }

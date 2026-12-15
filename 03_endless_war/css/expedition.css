@@ -95,7 +95,12 @@ html body :is(
   justify-content:center;text-align:center;padding-inline:10px;
   color:#171522;font-weight:900;font-style:italic;text-shadow:none;
   &:lang(ja) {font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;}
-  &:focus-visible {outline:2px solid white;outline-offset:-4px;}
+  @media (forced-colors:none) {
+    &:focus-visible {outline:none;}
+    &:focus-visible:not(.hold-focus) {
+      background-image:url("./expedition-focus.svg"),url("./expedition-frame.svg");
+    }
+  }
   &:active {filter:brightness(.88);}
 }
 html body #title #title-start[data-caption]:enabled > span:lang(ja) {
