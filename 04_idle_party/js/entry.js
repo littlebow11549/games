@@ -5,6 +5,7 @@ const byId = id => document.getElementById(id);
 const number = value => Math.floor(value).toLocaleString('zh-TW');
 import {cardPortrait} from './card-art.js?v=20261215-R3.3';
 const portrait = hero => cardPortrait(hero.id);
+const RETURN_REPORT_MIN_SECONDS = 60;
 
 export function timeAway(seconds) {
   if (seconds < 60) return '不到 1 分鐘';
@@ -43,7 +44,7 @@ export function createEntry({dev, preview, music, start}) {
   const content = byId('entry-content');
   const proceed = byId('entry-go');
   const guideKey = seasonKeys({dev,preview}).guide;
-  let view, receipt, entered = false, guideSeen = false, mode = 'title';
+  let view, receipt, pendingReturn, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;
   dialog.dataset.mode = 'title';
@@ -127,7 +128,6 @@ export function createEntry({dev, preview, music, start}) {
 
   function showReturn(data) {
     if (!dialog.open) {
-      if (byId('panel').open) byId('panel').close();
       document.body.classList.add('entry-active');
       dialog.showModal();
     }
@@ -193,13 +193,22 @@ export function createEntry({dev, preview, music, start}) {
       const previous = view;
       view = state;
       const current = state.offline;
-      if (current && !state.readOnly && !state.storageFailure && !document.hidden) {
-        // Commands clone the saved state. A receipt keeps its identity across those clones.
+      const canReport = !state.readOnly && !state.storageFailure && !document.hidden;
+      if (current && canReport) {
+        // Commands clone this receipt. Only a newly settled absence can open a report.
         const key = current.settledAt ?? JSON.stringify(current);
         if (key !== receipt) {
           receipt = key;
-          if (current.coins || current.heroes.some(h => (h.xpGained ?? current.xpPerHero) > 0)) showReturn(current);
+          if ((current.awaySeconds ?? current.seconds) >= RETURN_REPORT_MIN_SECONDS &&
+              (current.coins || current.heroes.some(h => (h.xpGained ?? current.xpPerHero) > 0))) {
+            pendingReturn = current;
+          }
         }
+      }
+      // Wallet settlement is already durable. Let the player finish the open screen first.
+      if (pendingReturn && canReport && !document.querySelector('dialog[open]:not(#entry-screen)')) {
+        showReturn(pendingReturn);
+        pendingReturn = null;
       }
       if (previous && previous.readOnly === state.readOnly && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;

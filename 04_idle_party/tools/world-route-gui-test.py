@@ -95,10 +95,10 @@ def run(browser, base, dimensions):
                 placement = page.evaluate('''() => {
                   const r=s=>document.querySelector(s).getBoundingClientRect(),
                     field=r('#trail'),party=r('.party'),enemy=r('#enemy'),map=r('.map-base');
-                  return {side: field.right<=party.left+1, h:field.height,
+                  return {stacked: field.bottom<=party.top+1, h:field.height / Number(getComputedStyle(document.documentElement).zoom),
                     separated: enemy.bottom<map.top, canScroll: document.querySelector('.party').scrollHeight>=party.height};
                 }''')
-                assert placement['side'] and placement['h']>=160 and placement['separated'] and placement['canScroll'],placement
+                assert placement['stacked'] and placement['h']>=160 and placement['separated'] and placement['canScroll'],placement
                 expect(page.locator('#squad .unit')).to_have_count(4)
             capture(page,f'{width}-{index+1}-{slug}-warning')
             panel,active=open_map(page)

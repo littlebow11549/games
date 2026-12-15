@@ -2,7 +2,7 @@
 
 [《無盡之戰》J3 評測確認框與素材預下載](handoffs/2026-12-15-endless-war-preload-j3.md)
 
-[《星之旅途》R3.4 分批發布、工單 15–36 與下一版累積清單](handoffs/2026-12-15-star-journey-tasks.md) · [星石出納、裝置登記與 GM 收件](handoffs/2026-12-15-star-journey-grants.md)
+[《星之旅途》R3.4.2 直式、購買與分批發布、工單 15–36 與下一版累積清單](handoffs/2026-12-15-star-journey-tasks.md) · [星石出納、裝置登記與 GM 收件](handoffs/2026-12-15-star-journey-grants.md)
 
 [《星之旅途》驛站遠征 R2 發布紀錄、追加編隊與全畫面美術複審](handoffs/2026-12-15-star-journey-art-audit.md) · [工單 05、08、10–14 與驗證紀錄](handoffs/2026-12-15-star-journey-expeditions.md)
 

@@ -16,7 +16,7 @@
 .station-device #device-receipts[hidden]{display:none}
 
 #open-memory-reset{min-height:44px}
-#memory-reset-dialog{box-sizing:border-box;width:min(93vw,26rem);height:auto;max-height:90dvh;margin:auto;padding:20px;border:1px solid #cfab78;border-radius:10px;background:#302438;color:#fff4e3;overflow-y:auto}
+#memory-reset-dialog{box-sizing:border-box;width:min(calc(var(--frame-width) - 20px),26rem);height:auto;max-height:calc(var(--frame-height) - 20px);margin:auto;padding:20px;border:1px solid #cfab78;border-radius:10px;background:#302438;color:#fff4e3;overflow-y:auto}
 #memory-reset-dialog::backdrop{background:#160f20bc}
 #memory-reset-dialog h2{margin:0 0 10px;font-size:1.3rem;color:#ffe1a7}
 #memory-reset-dialog p{margin:10px 0;line-height:1.55}

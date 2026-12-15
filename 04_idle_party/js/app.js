@@ -1,4 +1,4 @@
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-R3.4';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-R3.4.2';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
 import {requireDevice, syncPublicRegistry} from './device-registration.js?v=20261215-R3.4';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
@@ -6,14 +6,14 @@ import {showExpeditions} from './side-expedition-ui.js?v=20261215-R3.3';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-R3.3';
 import {mountMusic} from './music.js?v=20261215-R3.3';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261215-R3.3';
-import {mountPartyDrag} from './party-drag.js?v=20261215-R3.3';
+import {mountPartyDrag} from './party-drag.js?v=20261215-R3.4.1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.3';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-R3.3';
 import {openSession} from './session.js?v=20261215-R3.4';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-R3.3';
-import {createEntry, timeAway} from './entry.js?v=20261215-R3.4';
+import {createEntry, timeAway} from './entry.js?v=20261215-R3.4.2';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
 import {ROSTER, DRAW_RATES} from './model.js?v=20261215-R3.4';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-R3.3';
@@ -180,6 +180,14 @@ function paint(view) {
     if(dialogMode==='training'){
       if(!trainer)trainer=mountTraining(el('panel-body'),view,trainee,session);
       else trainer.update(view);
+      return;
+    }
+    if (dialogMode==='shop') {
+      const signature=JSON.stringify([dialogMode,view.readOnly,view.stones,selectedPack,receipt]);
+      if (signature!==dialogSignature) {
+        drawDialog(view);
+        dialogSignature=signature;
+      }
       return;
     }
     if (Object.hasOwn(pools,dialogMode)) {
@@ -571,7 +579,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-R3.4').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-R3.4.2').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     line.textContent = registry?.synced ? '遊玩編號已同步至登記冊。' : '遊玩編號已存於本機，登記冊等待同步。';

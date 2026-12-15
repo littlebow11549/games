@@ -1,21 +1,20 @@
 /* Show the complete pair on narrower screens; the receipt stays below the painting. */
-#entry-screen:is([data-mode=title],[data-mode=return]) {
-  width:min(100vw,1440px);height:100dvh;max-height:100dvh;
-}
 #entry-screen[open]:is([data-mode=title],[data-mode=return]) .entry-stage {
   height:100%;min-height:0;overflow:auto;
   background:#20182a radial-gradient(ellipse at 48% 25%,#534057,#261d34 60%,#1c1426);
 }
 #entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::before {
-  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:url('../assets/runtime/pic/gate-codex/throne.webp') center center/contain no-repeat;
+  content:"";position:absolute;z-index:-1;inset:auto 0;top:38%;pointer-events:none;
+  aspect-ratio:1672/941;transform:translateY(-50%);
+  background:url('../assets/runtime/pic/gate-codex/throne.webp') center/contain no-repeat;
+  border-block:1px solid #ad8c5e8c;box-shadow:0 7px 40px #100b1d7a;
 }
 #entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::after {
-  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:linear-gradient(0deg,#180f24e8,transparent 40%,transparent 88%,#1e152b70);
+  content:"";position:absolute;z-index:-2;inset:0;pointer-events:none;
+  background:linear-gradient(155deg,#211829df,#261e35ef 58%,#1e1529ed),url('../assets/runtime/pic/gate-codex/throne.webp') center/cover;
 }
-#entry-screen[data-mode=title] .entry-mark {align-self:center;width:min(65%,26vh,280px);margin:0}
-#entry-screen[data-mode=return] #entry-content {margin-inline:auto;width:min(100%,960px)}
+#entry-screen[data-mode=title] .entry-mark {align-self:center;width:min(70%,29vh,288px);margin:0}
+#entry-screen[data-mode=return] #entry-content {margin-inline:auto;width:100%}
 #entry-screen .entry-codex {
   color:#ffe4a9;background:#251b32ec;border:1px solid #bf9f67;border-radius:4px 10px;
   padding:6px 11px;min-height:44px;font:700 13px/1.2 system-ui,sans-serif;text-shadow:none;
@@ -24,28 +23,9 @@
 #entry-screen .entry-top #entry-music {margin-inline-start:0}
 #entry-screen[data-mode=return] .entry-top {justify-content:flex-end}
 #entry-screen .entry-codex:focus-visible,#gate-codex :focus-visible {outline:3px solid #a6f2ea;outline-offset:2px}
-@media (max-aspect-ratio:1/1) {
-  #entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::before {
-    inset:auto 0;top:38%;aspect-ratio:1672/941;transform:translateY(-50%);
-    border-block:1px solid #ad8c5e8c;
-    box-shadow:0 7px 40px #100b1d7a;
-  }
-  #entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::after {
-    background:linear-gradient(0deg,#191222 0%,transparent 32%,transparent 88%,#1e152b55);
-  }
-  #entry-screen[data-mode=title] .entry-mark {width:min(70%,29vh,288px)}
-}
-@media (max-height:450px) and (orientation:landscape) {
-  #entry-screen[data-mode=title] .entry-mark {width:min(24vw,135px)}
-  #entry-screen[data-mode=title] #entry-content {align-items:flex-end}
-  #entry-screen[data-mode=title] .entry-mark {align-self:flex-end;margin-inline-end:38px}
-  #entry-screen[data-mode=title] .entry-actions {width:min(50%,240px)}
-  #entry-screen[data-mode=title] #entry-location {margin:1px}
-  #entry-screen .device-enrollment {max-width:min(55%,425px)}
-}
 #gate-codex {
-  box-sizing:border-box;position:fixed;inset:0;width:min(1160px,calc(100vw - 24px));max-width:none;
-  height:min(94dvh,920px);max-height:none;margin:auto;padding:clamp(12px,2vw,22px);
+  box-sizing:border-box;position:fixed;inset:0;width:calc(var(--frame-width) - 12px);max-width:none;
+  height:calc(var(--frame-height) - 12px);max-height:none;margin:auto;padding:12px;
   color:#fff4dc;background:#251c2f;border:1px solid #9a7b53;border-radius:10px;
   box-shadow:0 15px 80px #110c1baa;overflow:hidden;
 }
@@ -65,19 +45,8 @@
 #gate-codex .codex-status:empty {display:none}
 #gate-codex .codex-foot p {margin:0;font:500 14px/1.45 system-ui,sans-serif;color:#e1d3d8}
 #gate-codex .codex-foot button {flex:none}
-@media(max-width:500px) {
-  #gate-codex {height:min(96dvh,calc(100dvh - 12px));width:calc(100vw - 12px);padding:12px}
-  #gate-codex .codex-choices button {flex:1;padding-inline:5px}
-  #gate-codex .codex-foot {align-items:flex-start}
-  #gate-codex .codex-foot p {font-size:13px}
-}
-@media (max-width:600px) and (orientation:portrait) {
-  #gate-codex:not([data-zoom=true]) {height:fit-content;max-height:96dvh;grid-template-rows:auto auto auto auto}
-  #gate-codex:not([data-zoom=true]) .codex-image {aspect-ratio:3/2}
-}
-@media (max-aspect-ratio:1/1) {
-  #entry-screen:is([data-mode=title],[data-mode=return]) .entry-stage::after {
-    z-index:-2;
-    background:linear-gradient(155deg,#211829df,#261e35ef 58%,#1e1529ed),url('../assets/runtime/pic/gate-codex/throne.webp') center/cover;
-  }
-}
+#gate-codex .codex-choices button {flex:1;padding-inline:5px}
+#gate-codex .codex-foot {align-items:flex-start}
+#gate-codex .codex-foot p {font-size:13px}
+#gate-codex:not([data-zoom=true]) {height:fit-content;max-height:calc(var(--frame-height) - 12px);grid-template-rows:auto auto auto auto}
+#gate-codex:not([data-zoom=true]) .codex-image {aspect-ratio:3/2}

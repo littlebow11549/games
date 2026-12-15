@@ -25,8 +25,9 @@ export function mountPartyDrag(panel, snapshot, place) {
   }
   function move(x,y) {
     if (!drag?.ghost) return;
-    drag.ghost.style.left=x+'px';
-    drag.ghost.style.top=y+'px';
+    const scale = panel.getBoundingClientRect().width / panel.offsetWidth;
+    drag.ghost.style.left = x / scale + 'px';
+    drag.ghost.style.top = y / scale + 'px';
     const current=document.elementFromPoint(x,y)?.closest('[data-drop-ready]');
     for (const seat of panel.querySelectorAll('[data-drop-over]')) delete seat.dataset.dropOver;
     if (current && panel.contains(current)) current.dataset.dropOver='';

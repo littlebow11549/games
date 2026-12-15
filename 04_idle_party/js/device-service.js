@@ -61,7 +61,16 @@ export async function archiveDeviceMemory(identity,record) {
   let origin;
   if (pagesHost(location.hostname)) {
     const {syncPublicRegistry} = await import('./device-registration.js?v=20261215-R3.4');
-    const registry = await syncPublicRegistry(identity);
+    // An enrollment already started by this or another tab owns the retry window.
+    // Await its stored acknowledgement without bypassing the registration backoff.
+    const deadline = performance.now() + 7000;
+    let registry = await syncPublicRegistry(identity);
+    let delay = 100;
+    while (!registry?.synced && navigator.onLine && performance.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve,Math.min(delay,deadline-performance.now())));
+      registry = await syncPublicRegistry(identity);
+      delay = Math.min(delay * 2,1000);
+    }
     if (!registry?.synced) throw Error('此遊玩編號尚未完成登記冊同步。');
     origin = 'https://star-journey-device-registry.inwarddrive32.chatgpt.site';
   } else {

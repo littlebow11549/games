@@ -11,7 +11,15 @@ html, body, dialog {touch-action:pan-x pan-y; -webkit-touch-callout:none}
   overflow: hidden;
 }
 @media (orientation:portrait) and (max-width:600px) {
-  :root { --frame-width:100vw; --frame-height:100dvh }
+  :root { --frame-width:min(100vw,80dvh); --frame-height:100dvh }
+}
+/* A sideways handset displays the same 360 × 640 portrait stage at a smaller scale. */
+@media (orientation:landscape) and (max-height:639px) {
+  :root:not(.sj-treasury) {
+    --frame-width:360px;
+    --frame-height:640px;
+    zoom:tan(atan2(100dvh,640px));
+  }
 }
 body, #entry-screen, #panel[open] {
   position:fixed; inset:0; margin:auto; width:var(--frame-width); height:var(--frame-height);
