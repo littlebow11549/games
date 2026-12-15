@@ -3,7 +3,7 @@
 <head>
 <meta name="application-version" content="20261215-R3.5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261215-main100-dungeon5a"></script>
+<script src="js/gm-entry.js?v=20261215-resume-intro1"></script>
 <script src="js/viewport-lock.js?v=20261215-R3.3"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="css/field-skills-r3.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/material-expeditions.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/world-route.css?v=20261215-main100a">
-<link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-c16-resume">
+<link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-resume-intro1">
 <link rel="stylesheet" href="css/ui-guide-tokens.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/ui-guide-shell.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261215-R3.5">
@@ -42,7 +42,11 @@
   <div id="entry-content" hidden>
     <h1 class="entry-mark"><img src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途" width="768" height="349"></h1>
     <section class="entry-actions" aria-label="遠征入口">
-      <h2 class="entry-resume-title">遠征小隊待命</h2>
+      <div id="entry-return-profile" class="entry-return-profile">
+        <div data-poster="kuroha"><strong>梨栖・玄羽</strong><span>以心櫻療癒為隊友療傷的魔法少女。</span></div>
+        <div data-poster="creator"><strong>厄羅多釋尼</strong><span>端坐星界皇座的宇宙創世神。</span></div>
+        <div data-poster="saleke"><strong>薩樂克</strong><span>守護星門的金龍。</span></div>
+      </div>
       <p id="entry-memory-reset-status" role="status" hidden></p><p id="entry-location"></p><small id="entry-public-uid"></small><button type="button" class="entry-primary expedition-pass" id="entry-go" disabled>開啟遠征存檔</button>
     </section>
   </div>

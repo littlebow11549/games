@@ -26,7 +26,7 @@
 }
 
 /* C16 companion state for a loaded save without a fresh offline receipt. */
-.entry-resume-title {display:none}
+.entry-return-profile {display:none}
 #entry-screen[open][data-mode=title][data-resume] .entry-stage {
   padding-bottom:max(10px,env(safe-area-inset-bottom));
   background-color:#231331;
@@ -43,10 +43,24 @@
   gap:2px 8px;align-items:center;grid-template-columns:minmax(0,1fr) var(--resume-action);
   text-align:start;text-shadow:0 1px 4px #23142b;
 }
-#entry-screen[data-mode=title][data-resume] .entry-resume-title {
+#entry-screen[data-mode=title][data-resume] .entry-return-profile {
   display:block;grid-column:1/-1;grid-row:2;margin:0;
-  font-size:clamp(23px,6.3vw,29px);line-height:1.18;color:#fff9fa;
 }
+#entry-screen[data-mode=return] .entry-return-heading {grid-column:1/-1; min-width:0}
+#entry-screen[data-mode=return] .entry-return-profile {display:block;margin-top:3px}
+.entry-return-profile [data-poster] {display:none}
+html:not([data-review-hero]) .entry-return-profile [data-poster="kuroha"],
+html[data-review-hero="creator"] .entry-return-profile [data-poster="creator"],
+html[data-review-hero="saleke"] .entry-return-profile [data-poster="saleke"] {display:block}
+.entry-return-profile strong,
+.entry-return-profile span {display:block;text-shadow:0 1px 4px #160b20,0 0 7px #160b20}
+.entry-return-profile strong {
+  color:#fff9fa;font:850 clamp(21px,6.1vw,28px)/1.19 system-ui,sans-serif;letter-spacing:.035em;
+}
+.entry-return-profile span {
+  margin-top:2px;color:#ffe5f0;font:550 13px/1.35 system-ui,sans-serif;
+}
+#entry-screen[data-mode=return] .entry-return-profile strong {font-size:18px}
 #entry-screen[data-mode=title][data-resume] #entry-location {
   grid-column:1/-1;grid-row:1;margin:0;color:#ffdfec;font-weight:750;font-size:12px;
 }
@@ -58,7 +72,8 @@
   grid-column:2;width:100%;min-height:44px;margin:4px 0 0;aspect-ratio:610/162;
 }
 @media (forced-colors:active) {
-  #entry-screen[data-mode=title][data-resume] :is(.entry-resume-title,#entry-location,#entry-public-uid) {
+  .entry-return-profile :is(strong,span) {color:CanvasText;background:Canvas;text-shadow:none}
+  #entry-screen[data-mode=title][data-resume] :is(#entry-location,#entry-public-uid) {
     color:CanvasText;background:Canvas;text-shadow:none;
   }
 }

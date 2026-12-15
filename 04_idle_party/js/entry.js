@@ -43,6 +43,7 @@ export function createEntry({dev, preview, music, start}) {
   const dialog = byId('entry-screen');
   const content = byId('entry-content');
   const proceed = byId('entry-go');
+  const returnProfile = byId('entry-return-profile');
   const guideKey = seasonKeys({dev,preview}).guide;
   let view, receipt, pendingReturn, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
@@ -132,6 +133,13 @@ export function createEntry({dev, preview, music, start}) {
       dialog.showModal();
     }
     const section = card('return', getWorldDungeon(view).name + ' · ' + number(view.distance) + ' m','遠征小隊歸隊');
+    const profile = returnProfile.cloneNode(true);
+    profile.removeAttribute('id');
+    // Insert after the main title and before the receipt. Fold and CTA keep their shared row.
+    const heading = section.querySelector('h2');
+    const banner = element('div',undefined,'entry-return-heading');
+    heading.replaceWith(banner);
+    banner.append(heading,profile);
     section.append(element('p',timeAway(data.awaySeconds ?? data.seconds)+' · 熟路訓練已入帳','entry-summary'));
     const capped = data.capped ?? data.seconds >= 43200;
     const cap = element('p',(capped ? '已達 12 小時上限' : '單次上限 12 小時')+' · 本次計入 '+timeAway(data.seconds),'return-cap');
