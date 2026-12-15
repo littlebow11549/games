@@ -1,3 +1,5 @@
+import { createAftercastFX } from './aftercast-fx.js?v=20261215-c16-resume-art09fx';
+import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-c16-resume-art09fx';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -370,9 +372,10 @@ export function createScene(canvas, {stageArt = null} = {}){
   }
   const props=new Map();
   const view={w:0,h:0,dpr:0};
-  const events=sceneEvents();
+  const events=sceneEvents(), art09Active=new Map(), aftercast=createAftercastFX();
   let destroyed=false;
   let reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const art09Warmup=createArt09Warmup(canvas,reducedMotion);
   let previousFrame=-Infinity, previousPhase, previousSeq;
   function prop(type,variant){
     const key=type+variant;
@@ -391,6 +394,7 @@ export function createScene(canvas, {stageArt = null} = {}){
   }
   function render(state={},now=performance.now()/1000){
     if(destroyed||!c)return;
+    art09Warmup.update(!stageImage||stageReady ? state : null);
     const w=canvas.clientWidth||canvas.width||360, h=canvas.clientHeight||canvas.height||300;
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const dungeon=getWorldDungeon(state);
@@ -414,7 +418,7 @@ export function createScene(canvas, {stageArt = null} = {}){
       c.fillRect(0,0,w,h);
       return;
     }
-    if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;}
+    if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();}
     c.setTransform(dpr,0,0,dpr,0,0);
     const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
     const walking=state.phase==='march', fighting=state.phase==='battle';
@@ -462,6 +466,20 @@ export function createScene(canvas, {stageArt = null} = {}){
     const party=Array.isArray(state.party)?state.party:[], pos=[];
     const history=Array.isArray(state.events)&&state.events.length?state.events:state.lastEvent?[state.lastEvent]:[];
     const newest=history[history.length-1]?.seq;
+    // One render may observe a lethal cast, victory, legal roster swap, and
+    // new encounter in a single history batch. Never bind those old casts
+    // to the newer fight's enemy or to whoever now occupies the source slot.
+    let art09Boundary=-Infinity;
+    for(let i=history.length-1;i>=0;i--){
+      const e=history[i];
+      if(e.type==='encounter'||e.type==='victory'||e.type==='sideVictory'||e.type==='defeat'||e.type==='march'){
+        art09Boundary=e.seq;break;
+      }
+    }
+    if(!fighting||lowMotion||newest<events.seq||art09Boundary>events.seq) {
+      art09Active.clear(); aftercast.clear();
+    }
+    if(fighting&&!lowMotion) aftercast.load(party);
     // A restored session may already contain earlier battles. Once initialized,
     // consume every new event so simultaneous casts all reach the renderer.
     if(events.seq===null||newest<events.seq){
@@ -470,8 +488,22 @@ export function createScene(canvas, {stageArt = null} = {}){
       for(const evt of history){
         if(evt.seq<=events.seq)continue;
         events.seq=evt.seq;
+        if(fighting&&evt.type==='cast'&&evt.seq>art09Boundary&&Number.isInteger(evt.slot)){
+          art09Active.delete(evt.slot);
+          const actor=party.find(member=>member.slot===evt.slot);
+          const spec=actor?.hp>0&&!lowMotion ? art09Ability(actor.id,evt) : null;
+          const ally=spec?.ally ? party.find(member=>member.slot===evt.targetSlot) : null;
+          if(spec&&(!spec.ally||ally)){
+            // An initial cold cast keeps its original pose instead of snapping to
+            // a new frame midway through an asynchronous image download.
+            const image=readyArt09(actor.id);
+            if(image) art09Active.set(evt.slot,{actorId:actor.id,spec,image,t:now,allyId:ally?.id,targetSlot:ally?.slot});
+          }
+        }
+        const bespoke=fighting&&!lowMotion&&evt.seq>art09Boundary&&evt.type==='cast'
+          &&aftercast.accept(party.find(m=>m.slot===evt.slot),evt,party,now,art09Active.has(evt.slot));
         if(fighting&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
-          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot});
+          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,bespoke});
       }
     }
     events.effects=events.effects.filter(e=>now-e.t<.52&&now>=e.t);
@@ -488,14 +520,27 @@ export function createScene(canvas, {stageArt = null} = {}){
           ring(c,p[0],p[1],p[2] * (stageArt ? .68 : .57),p[2] * (stageArt ? .22 : .19),stageArt ? '#ffcf70' : '#e9a36e',stageArt ? 2.7 : 1.6);
         }
         const fx=events.effects.find(e=>e.slot===slot&&now-e.t<.5&&['attack','cast'].includes(e.type));
-        const beat=fx?Math.sin(Math.max(0,now-fx.t)*Math.PI/.5):0;
+        const art=art09Active.get(slot);
+        const artTarget=art?.spec.ally ? party.find(target=>target.slot===art.targetSlot&&target.id===art.allyId) : null;
+        // Session commands make immutable snapshots. Encounter history, not
+        // enemy object identity, separates fights.
+        const frame=art&&art.actorId===member.id&&member.hp>0&&state.enemy&&(!art.spec.ally||artTarget?.hp>0)
+          ? art09Frame(art.spec.ms,now-art.t) : -1;
+        if(art&&frame<0) art09Active.delete(slot);
+        const beat=frame<0&&fx ? Math.sin(Math.max(0,now-fx.t)*Math.PI/.5) : 0;
         const s=Math.min(p[2]*.061,h * (stageArt ? .0059 : .004));
         c.save(); c.translate(p[0],p[1]-beat*s*3);c.scale(s,s);
-        if(member.id==='yaocen'&&fx?.type==='cast'&&!lowMotion){
+        if(frame<0&&member.id==='yaocen'&&fx?.type==='cast'&&!lowMotion){
           c.translate((ep[0]-p[0])*beat*.18/s,(ep[1]-p[1])*beat*.18/s);
         }
         if(member.hp<=0){c.globalAlpha=.48;c.rotate(-.51);}
-        if(paintedMembers.has(member.id)) {
+        if(frame>=0){
+          const target=art.spec.ally ? pos[art.targetSlot] : ep;
+          art.direction ??= art09Direction(p,target);
+          ellipse(c,0,.4,9,2.7,'#26332e75');
+          const scale=.21;
+          c.drawImage(art.image,frame*256,art.direction*256,256,256,-128*scale,-240*scale,256*scale,256*scale);
+        } else if(paintedMembers.has(member.id)) {
           drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73);
         } else {
           figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
@@ -538,7 +583,12 @@ export function createScene(canvas, {stageArt = null} = {}){
         }
       }});
     }
+    if(fighting&&!lowMotion) {
+      aftercast.advance(state,now);
+      aftercast.draw(c,state,now,pos,ep,w,h,'ground');
+    }
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
+    if(fighting&&!lowMotion) aftercast.draw(c,state,now,pos,ep,w,h,'upper');
     // A trailing companion occupies the gap below the rear row during marches.
     // Very short playfields leave this area to the distance and pause controls.
     if(walking && h>=200 && companion?.complete && companion.naturalWidth && pos[2] && pos[3]){
@@ -552,6 +602,7 @@ export function createScene(canvas, {stageArt = null} = {}){
       }
     }
     for(const e of events.effects){
+      if(e.bespoke)continue;
       let p=pos[e.slot];if(!p)continue;
       let t=(now-e.t)/.52, ease=Math.sin(t*Math.PI);
       const isEnemy=e.type==='heavy'||e.type==='enemyAttack', from=isEnemy?ep:p,to=isEnemy?p:ep;
@@ -619,5 +670,5 @@ export function createScene(canvas, {stageArt = null} = {}){
     }
 
   }
-  return {render,destroy(){destroyed=true;props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
+  return {render,destroy(){destroyed=true;art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
 }

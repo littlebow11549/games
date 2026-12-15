@@ -23,7 +23,7 @@ import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-R3.4.2-shop-copy1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-R3.3';
 import {mountHeroGuide} from './archive-ui.js?v=20261215-R3.3';
-import {createScene} from './scene.js?v=20261215-R3.3';
+import {createScene} from './scene.js?v=20261215-c16-resume-art09fx';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
