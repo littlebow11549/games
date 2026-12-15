@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       amount:
-        description: "每位玩家星石數，1 至 10000，整批最多 100000"
+        description: "每位玩家星石數，1 至 50,000，整批最多 50,000"
         required: true
         type: string
       batch:

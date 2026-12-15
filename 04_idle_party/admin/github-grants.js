@@ -1,6 +1,7 @@
 const registry='https://star-journey-device-registry.inwarddrive32.chatgpt.site/v1/devices/';
 const $=id=>document.getElementById(id);
 const format=new Intl.NumberFormat('zh-TW');
+const perRecipientLimit=50000, batchLimit=50000;
 let generation=0, controller, cached=null;
 const hex=bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
 
@@ -15,8 +16,8 @@ function parseForm() {
   const ids=parseRecipients();
   const input=$('stone-amount').value.trim();
   const n=Number(input);
-  if(!/^\d+$/.test(input)||!Number.isSafeInteger(n)||n<1||n>10000)throw {field:'stone-amount',text:'每人星石須為 1 至 10,000 的整數。'};
-  if(n*ids.length>100000)throw {field:'stone-amount',text:'整批星石超過 100,000，請調整人數或金額。'};
+  if(!/^\d+$/.test(input)||!Number.isSafeInteger(n)||n<1||n>perRecipientLimit)throw {field:'stone-amount',text:'每人星石須為 1 至 '+format.format(perRecipientLimit)+' 的整數。'};
+  if(n*ids.length>batchLimit)throw {field:'stone-amount',text:'整批星石超過 '+format.format(batchLimit)+'，請調整人數或金額。'};
   const batch=$('batch').value.trim();
   if(!/^[A-Za-z0-9_-]{1,80}$/.test(batch)||/SJ-[0-9A-F]{16}/.test(batch))throw {field:'batch',text:'請使用 1 至 80 個英文字母、數字、橫線或底線作批號，並保留玩家編號在收件欄。'};
   return {ids,n,batch};
@@ -24,7 +25,7 @@ function parseForm() {
 function clearResult() {
   generation++;controller?.abort();
   $('ready').hidden=true;$('copy-status').textContent='';$('form-error').hidden=true;
-  $('step-note').textContent='核對後可取得收件派發碼、每人金額與批號。每批最多 200 人及 100,000 星石。';
+  $('step-note').textContent='核對後可取得收件派發碼、每人金額與批號。每批最多 200 人及 '+format.format(batchLimit)+' 星石。';
   for(const input of $('grants').querySelectorAll('[aria-invalid=true]'))input.removeAttribute('aria-invalid');
 }
 async function fetchStatuses(ids,version,stop) {
@@ -105,5 +106,7 @@ for(const button of document.querySelectorAll('[data-copy]')){
     catch{field.focus();field.select();$('copy-status').textContent='已選取欄位。請使用裝置的複製功能。';}
   });
 }
+$('stone-amount').placeholder='1 至 '+format.format(perRecipientLimit);
+clearResult();
 const now=new Date().toISOString().slice(0,10).replaceAll('-','');
 $('batch').value='GM-'+now+'-'+hex(crypto.getRandomValues(new Uint8Array(5))).toUpperCase();

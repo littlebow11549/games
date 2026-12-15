@@ -7,7 +7,7 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261215-retreat-portrait1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
 import {mountMusic} from './music.js?v=20261215-retreat-portrait1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-retreat-portrait1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-roster-trim1';
 import {mountPartyDrag} from './party-drag.js?v=20261215-retreat-portrait1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -622,12 +622,6 @@ document.addEventListener('click',event=>{
     formationPreview=null;
     drawDialog(session.snapshot());
     el('panel-body').querySelector('[data-auto-preview]')?.focus();
-  }
-  else if(btn.dataset.swap){
-    formationPreview=null;inspectId=btn.dataset.swap;
-    if(btn.dataset.swapSlot!==undefined)slot=Number(btn.dataset.swapSlot);
-    act('swap',{slot,id:btn.dataset.swap});
-    el('panel-body').querySelector('[data-slot-select="'+slot+'"]')?.focus({preventScroll:true});
   }
   else if(btn.id==='retreat-station'){
     if(!act('retreatStation')?.ok)return;

@@ -340,6 +340,8 @@ export async function mountPanel() {
     if (hidden) return;
     if (view==='dashboard') {
       parsed.querySelector('#mode-tag')?.remove();
+      const amountHint=parsed.querySelector('#amount-hint');
+      if(amountHint)amountHint.textContent='這一頁不會派石；星石額度以「GitHub 正式派發」頁面為準。';
       const select=parsed.querySelector('#single-player');
       if(select){
         const empty=parsed.createElement('option');empty.value='';empty.textContent='目前沒有玩家可選';
@@ -388,7 +390,7 @@ export async function mountPanel() {
         }
       },cancel.signal);
     } else {
-      await import('./github-grants.js?v='+styles);
+      await import('./github-grants.js?v=20261215-grant50k1');
     }
   } catch (error) {
     if (hidden) return;

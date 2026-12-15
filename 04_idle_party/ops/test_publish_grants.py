@@ -80,11 +80,21 @@ class GrantTests(unittest.TestCase):
 
     def test_limits(self):
         ids = [f'SJ-{i:016X}' for i in range(200)]
-        self.assertEqual(len(order(recipients=ids, amount=500)[1]), 200)
-        for recipients, value in [(ids, 501), (ids + ['SJ-FFFFFFFFFFFFFFFF'], 1),
-                                  ([FIRST], 10001), ([FIRST], 0), ([FIRST], True), (['SJ-invalid'], 1)]:
+        exact = grants.BATCH_LIMIT // len(ids)
+        self.assertEqual(len(order(recipients=ids, amount=exact)[1]), 200)
+        for recipients, value in [(ids, exact+1), (ids + ['SJ-FFFFFFFFFFFFFFFF'], 1),
+                                  ([FIRST], 50001), ([FIRST], 0), ([FIRST], True), (['SJ-invalid'], 1)]:
             with self.subTest(value=value, count=len(recipients)), self.assertRaises(grants.GrantError):
                 order(recipients=recipients, amount=value)
+
+    def test_new_cap_and_historical_grants_remain_readable(self):
+        box = Mailbox()
+        self.publish(box,order('old-grant',[FIRST],10000))
+        self.assertEqual(self.publish(box,order('new-grant',[FIRST],50000))['total_amount'],50000)
+        self.assertTrue(self.publish(box,order('new-grant',[FIRST],50000))['duplicate'])
+        self.publish(box,order('following',[SECOND],1))
+        first = grants.digest('star-journey:recipient:v1:' + FIRST)
+        self.assertEqual([value['amount'] for value in box.index['recipients'][first]],[10000,50000])
 
     def test_manual_event_only(self):
         with tempfile.TemporaryDirectory() as tmp:

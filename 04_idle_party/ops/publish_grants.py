@@ -15,6 +15,10 @@ import urllib.error
 import urllib.request
 from http.client import HTTPException
 
+PER_RECIPIENT_LIMIT = 50000
+BATCH_LIMIT = 50000
+# Do not lower historical validation if an issuance limit is subsequently lowered.
+MAX_INDEX_ENTRY_AMOUNT = 50000
 REPOSITORY = 'littlebow11549/games'
 BRANCH = 'star-journey-gm'
 FILE = '04_idle_party/ops/grants-v1.json'
@@ -45,7 +49,7 @@ def prepare(request):
     if (not isinstance(batch, str) or not 1 <= len(batch) <= 120 or not batch.strip() or
             any(unicodedata.category(ch) in ('Cc','Cf','Cs','Zl','Zp') for ch in batch)):
         raise GrantError('invalid_batch')
-    if type(amount) is not int or not 1 <= amount <= 10000:
+    if type(amount) is not int or not 1 <= amount <= PER_RECIPIENT_LIMIT:
         raise GrantError('invalid_amount')
     if not isinstance(uids, list):
         raise GrantError('invalid_uids')
@@ -59,7 +63,7 @@ def prepare(request):
             raise GrantError('invalid_uids')
     if not 1 <= len(recipients) <= 200:
         raise GrantError('invalid_recipient_count')
-    if len(recipients) * amount > 100000:
+    if len(recipients) * amount > BATCH_LIMIT:
         raise GrantError('batch_total_exceeded')
     try:
         grant_id = 'gh_' + digest(batch)
@@ -89,7 +93,7 @@ def merge(index, grant_id, recipients, amount):
                 raise GrantError('invalid_index')
             identifier, value = entry['id'], entry['amount']
             if (not isinstance(identifier, str) or not GRANT.fullmatch(identifier) or identifier in seen or
-                    type(value) is not int or not 1 <= value <= 10000):
+                    type(value) is not int or not 1 <= value <= MAX_INDEX_ENTRY_AMOUNT):
                 raise GrantError('invalid_index')
             seen.add(identifier)
             if identifier == grant_id:
