@@ -1,4 +1,3 @@
-import {demoLedger} from './demo-ledger.js?v=20261215-R3.3';
 import {createServiceClient} from './service-client.js?v=20261215-GM36';
 import {mountMemoryArchives} from './memory-archives.js?v=20261215-GM36';
 
@@ -14,6 +13,7 @@ export function addMemoryArchiveLookup(readHosted, signal) {
   mountMemoryArchives(document.querySelector('.gm-sovereign'), (uid,offset,requestSignal) =>
     service ? service.memoryArchives(uid,offset,requestSignal) : readHosted(uid,offset,requestSignal),signal);
 }
+const emptyLedger=()=>({players:[],batches:[],deliveries:[],audit:[]});
 const selected = new Set(), knownPlayers = new Map(), pending = new Map();
 const el = (tag,text,cls) => {
   const element=document.createElement(tag);
@@ -74,15 +74,16 @@ function renderPicker() {
     box.addEventListener('change',()=>{if(box.checked) selected.add(p.id);else selected.delete(p.id);updateDisplay();});
     item.append(box,el('span',p.name),el('small',p.id));list.append(item);
   }
-  if(!names.length) list.append(el('p','找不到符合的玩家。','picker-empty'));
+  if(!names.length) list.append(el('p',ledger?.players?.length ? '找不到符合的玩家。' : '目前沒有玩家可選。','picker-empty'));
   updateDisplay();
 }
-function loadDemo() {
-  ledger=demoLedger.snapshot();knownPlayers.clear();
-  if(ledger.error) status(ledger.error,'error');
-  const select=$('single-player'),old=select.value;select.replaceChildren(new Option('選擇虛構玩家',''));
-  for(const p of ledger.players){knownPlayers.set(p.id,p);select.add(new Option(p.name+' · '+p.id,p.id));}
-  select.value=old;renderPicker();
+function resetPicker() {
+  ledger=emptyLedger();
+  const select=$('single-player');
+  select.replaceChildren(new Option('目前沒有玩家可選',''));
+  select.disabled=true;
+  $('select-all').disabled=true;
+  renderPicker();
 }
 function cleanErrors() {
   for(const id of ['recipient','amount','reason']) {const slot=$(id+'-error');slot.hidden=true;slot.textContent='';}
@@ -110,7 +111,7 @@ function facts(pairs) {
 async function keyFor(p) {
   const content=JSON.stringify(p);
   const digest=crypto.subtle?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(content))),x=>x.toString(16).padStart(2,'0')).join(''):null;
-  const slot='star-journey.admin.pending.'+(service?'service.':'demo.')+(digest||content);
+  const slot='star-journey.admin.pending.'+'service.'+(digest||content);
   let id=pending.get(slot);
   try {if(digest) id ||= sessionStorage.getItem(slot);} catch {}
   if(!id) {id='GR-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');pending.set(slot,id);try{if(digest)sessionStorage.setItem(slot,id);}catch{}}
@@ -129,11 +130,12 @@ async function verifyPlayers(ids,client) {
 }
 async function review(event) {
   event.preventDefault();if(busy)return;
+  if(!service){status('尚未連線營運服務，目前沒有玩家可選。','error');return;}
   const p=payload();if(!validate(p))return;
   status('');const startRevision=revision, client=service, go=form.querySelector('[type=submit]');
   busy=true;go.disabled=true;
   try {
-    if(client) await verifyPlayers(p.playerIds,client);
+    await verifyPlayers(p.playerIds,client);
     const key=await keyFor(p);
     if(startRevision!==revision || client!==service)return;
     reviewed={...key,data:p,client};
@@ -152,25 +154,25 @@ async function review(event) {
       disclosure.append(el('summary','查看 '+number(addresses.length)+' 位收件玩家'),fullList);
       names.push(disclosure);
     }
-    const note=el('p',client?'確認後會立即入帳至以上玩家的營運錢包。':'確認後會立即入帳至以上虛構帳戶。開信只會更新已讀時間。','demo-note');
+    const note=el('p','確認後會立即入帳至以上玩家的營運錢包。','demo-note');
     const alert=el('p','','dialog-status');alert.setAttribute('role','status');
     const actions=el('div',undefined,'modal-action');
-    actions.append(button('返回修改','secondary',()=>modal.close()),button(client?'確認正式派送':'確認示範派送','primary',e=>sendBatch(e.currentTarget,alert)));
+    actions.append(button('返回修改','secondary',()=>modal.close()),button('確認正式派送','primary',e=>sendBatch(e.currentTarget,alert)));
     showModal('核對派送',intro,list,...names,note,alert,actions);
     actions.firstElementChild.focus();
   } catch(error){flag('recipient',activePicker(),message(error));activePicker().focus();}
   finally{go.disabled=false;busy=false;}
 }
 async function sendBatch(go,alert) {
-  if(busy||!reviewed)return;
+  if(busy||!service||!reviewed||reviewed.client!==service)return;
   const receipt=reviewed;busy=true;go.disabled=true;go.previousElementSibling.disabled=true;alert.textContent='正在送出…';
   try {
-    const response=await (receipt.client||demoLedger).send({batchId:receipt.id,...receipt.data});
+    const response=await receipt.client.send({batchId:receipt.id,...receipt.data});
     if(!response.ok) throw Error(response.message||'派送未完成。');
     const id=response.batchId||receipt.id;
     clearKey(receipt.slot);reviewed=null;modal.close();
     form.reset();selected.clear();cleanErrors();
-    if(!service) loadDemo();else updateDisplay();
+    updateDisplay();
     await setView('history');status((response.duplicate?'本批已處理，原入帳紀錄已保留。':'本批已入帳。')+' 批號 '+id);
   } catch(error){alert.textContent=message(error);go.disabled=false;go.previousElementSibling.disabled=false;}
   finally{busy=false;}
@@ -204,14 +206,15 @@ async function setView(view) {
   const client=service, check=revision;
   try {
     if(client){$('history-count').textContent='讀取中…';$('history-list').replaceChildren();const data=await client.batches();if(check!==revision||client!==service)return;ledger=data;}
-    else loadDemo();
+    else ledger=emptyLedger();
     renderHistory();
   } catch(error){if(check===revision){$('history-count').textContent='';$('history-list').replaceChildren();status(message(error),'error');}}
 }
 async function openDetail(id,feedback='') {
   const version=++detailVersion, client=service;
+  if(!client)return;
   try {
-    const state=client?await client.detail(id):demoLedger.snapshot();
+    const state=await client.detail(id);
     if(version!==detailVersion||client!==service)return;
     const b=state.batches.find(v=>v.id===id);if(!b)throw Error('找不到這個批次。');
     const rows=entries(b,state), n=b.recipientCount??b.playerIds?.length??rows.length;
@@ -223,13 +226,6 @@ async function openDetail(id,feedback='') {
       const tag=el('span',d.readAt?'已讀 '+date(d.readAt):'未讀','status-label');if(d.readAt)tag.dataset.status='complete';line.append(name,tag);li.append(line);
       if(credited&&Number.isFinite(d.balanceAfter))li.append(el('small','入帳後餘額 '+number(d.balanceAfter)+' 星石','hint'));
       if(d.entryId){const proof=el('details',undefined,'receipt-proof');proof.append(el('summary','對帳編號'),el('code',d.entryId));li.append(proof);}
-      if(!client&&!d.readAt) {
-        const actions=el('div',undefined,'sim-actions');actions.append(button('模擬玩家開信','tiny',async e=>{
-          e.currentTarget.disabled=true;
-          try {const result=await demoLedger.read({deliveryId:d.id});if(!result.ok)throw Error(result.message);loadDemo();renderHistory();await openDetail(id,'已記錄首次開信時間，錢包餘額維持原值。');}
-          catch(error){status(message(error),'error');modal.close();}
-        }));li.append(actions);
-      }
       list.append(li);
     }
     for(const record of (state.audit||[]).filter(r=>r.batchId===id)){
@@ -244,11 +240,11 @@ async function openDetail(id,feedback='') {
 function resetLocation() {
   revision++;detailVersion++;reviewed=null;knownPlayers.clear();selected.clear();form.reset();cleanErrors();
   $('history-query').value='';$('history-query').placeholder=service?'事由或批號':'事由、批號、玩家名稱或編號';$('history-status').value='all';
-  $('mode-tag').textContent=service?'營運服務':'設計預覽';
+  $('mode-tag')?.remove();
   $('service-switch').textContent=service?'離開服務':'營運登入';
-  $('scope-note').textContent=service?'營運服務已連線。核對後確認派送會寫入玩家錢包。':'此為設計預覽。派送僅寫入這個瀏覽器的虛構帳戶。';
-  if(service){ledger={players:[],batches:[],deliveries:[],audit:[]};renderPicker();}
-  else loadDemo();
+  $('scope-note').textContent=service?'營運服務已連線。核對後確認派送會寫入玩家錢包。':'尚未連線營運服務。目前沒有玩家可選，不會派送星石。';
+  resetPicker();
+  form.querySelector('[type=submit]').disabled=!service||serviceRole==='viewer';
   const composeTab=document.querySelector('[data-view=compose]');
   composeTab.disabled=serviceRole==='viewer';
   composeTab.title=composeTab.disabled?'此帳號僅可查詢派送紀錄。':'';
@@ -256,7 +252,7 @@ function resetLocation() {
 }
 async function login() {
   if(busy)return;
-  if(service){service=null;serviceRole='';resetLocation();status('已離開營運服務，現在顯示虛構帳戶。');return;}
+  if(service){service=null;serviceRole='';resetLocation();status('已離開營運服務。目前沒有玩家可選。');return;}
   const waiting=el('p','正在查詢本站的營運服務…','service-note');
   showModal('營運服務登入',waiting);
   try {
@@ -265,8 +261,8 @@ async function login() {
     if(probe.status!==401 || identification?.error_code!=='authentication_required')throw Error();
   } catch {
     if(!modal.open || !waiting.isConnected)return;
-    waiting.textContent='這個網址僅提供設計預覽。請至管理人員提供的營運服務網址登入。';
-    $('modal-content').append(button('返回設計預覽','secondary',()=>modal.close()));
+    waiting.textContent='這個網址未連線營運服務。請使用管理人員提供的網址登入。';
+    $('modal-content').append(button('返回','secondary',()=>modal.close()));
     return;
   }
   if(!modal.open || !waiting.isConnected)return;
@@ -286,7 +282,7 @@ async function login() {
       const client=createServiceClient(token),session=await client.connect();
       if(!modal.open || !field.isConnected)return;
       field.value='';service=client;serviceRole=session.role;modal.close();resetLocation();status(session.role==='viewer'?'營運服務已連線，可查詢派送與收件紀錄。':'營運服務已連線，可建立星石派送。');
-    } catch(error){result.textContent=error?.status===404?'此網址尚未提供營運服務。可關閉視窗使用設計預覽。':message(error);go.disabled=false;field.select();}
+    } catch(error){result.textContent=error?.status===404?'此網址尚未提供營運服務。請關閉視窗。':message(error);go.disabled=false;field.select();}
   });
 }
 $('dismiss').addEventListener('click',()=>{if(!busy)modal.close();});
@@ -303,8 +299,4 @@ form.addEventListener('change',updateDisplay);
 form.addEventListener('submit',review);
 $('refresh-history').addEventListener('click',()=>setView('history'));
 $('history-query').addEventListener('input',renderHistory);$('history-status').addEventListener('change',renderHistory);
-window.addEventListener('storage',event=>{
-  if(service||event.key!=='star-journey.admin.demo-ledger.v1')return;
-  loadDemo();if(stage==='history')renderHistory();
-});
 resetLocation();

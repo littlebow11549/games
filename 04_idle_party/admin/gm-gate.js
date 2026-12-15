@@ -338,6 +338,17 @@ export async function mountPanel() {
     if (!parsed.querySelector(view==='dashboard' ? '#dispatch-form' : '#grants')) throw new Error();
     for (const element of parsed.querySelectorAll('script,base,iframe,object,embed')) element.remove();
     if (hidden) return;
+    if (view==='dashboard') {
+      parsed.querySelector('#mode-tag')?.remove();
+      const select=parsed.querySelector('#single-player');
+      if(select){
+        const empty=parsed.createElement('option');empty.value='';empty.textContent='目前沒有玩家可選';
+        select.replaceChildren(empty);select.disabled=true;
+      }
+      parsed.querySelector('#player-list')?.replaceChildren();
+      const submit=parsed.querySelector('#dispatch-form [type=submit]');
+      if(submit)submit.disabled=true;
+    }
     document.body.className='sj-treasury';
     document.body.replaceChildren(...parsed.body.childNodes);
     showCreatorIdentity();
@@ -357,7 +368,7 @@ export async function mountPanel() {
     window.addEventListener('focus',()=>{if(!document.hidden)void verify();},{signal:cancel.signal});
     timer=setInterval(()=>{if(!document.hidden)void verify();},8000);
     if (view==='dashboard') {
-      const {addMemoryArchiveLookup} = await import('./admin.js?v=20261215-GM36');
+      const {addMemoryArchiveLookup} = await import('./admin.js?v=20261215-GM36-empty-players1');
       if (hidden) return;
       addMemoryArchiveLookup(async (uid,offset,signal) => {
         try {
