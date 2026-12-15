@@ -6,7 +6,7 @@
 
 《星之旅途》每位新人物及角色重設，一律實際使用[幻想角色提示詞工坊（Fantasy Character Prompt Studio）](plugin://gpt-f25a32f1a5260c08841916c8bacd73c7@openai-curated-remote?remotePluginId=plugin_807a161e93a88191ac1ce292aeba0b7f) 建立人設與繪圖提示詞，將該角色的工坊產出留在原工單。舊設定集僅供核對外觀、服裝與道具。遊戲全身立繪和方形頭像各自構圖、獨立繪製。
 
-每人一張 3000 × 2000 橫式角色典藏內頁，依玩家指定的[《無盡之戰》衛焰角色設定集原頁](../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png)分欄。書頁外側另列角色名、小傳和頁碼。
+每人一張 3000 × 2000 橫式角色典藏內頁，依玩家指定的[《無盡之戰》衛焰角色設定集原頁](../03_endless_war/assets/source/pic/sheet/endless_war_sheet01_weiyan_v3_archive.png)分欄。書頁外側另列角色名、小傳和頁碼。範本僅供分欄、字級與閱讀順序參考。正式檔名、冊名、角色稱號、技能、靈體與裝備皆採《星之旅途》自有命名。
 
 | 位置 | 內容 |
 |---|---|
