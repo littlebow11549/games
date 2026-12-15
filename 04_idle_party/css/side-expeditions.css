@@ -122,3 +122,12 @@
 #panel-body .dungeon-difficulty select{min-height:44px;max-width:100%;padding:5px 9px;border:1px solid var(--sj-line,#b39a97);border-radius:6px;background:var(--sj-surface,#422c4d);color:var(--sj-text,#fff1df);font:inherit}
 #panel-body .material-expeditions>.dungeon-difficulty{margin:0 12px 9px}
 #panel-body .side-route-label{align-items:center;flex-wrap:wrap}
+
+#panel #panel-body .side-sweep-actions {display:grid;gap:5px;padding:8px 12px;background:var(--sj-surface,#362a40)}
+#panel #panel-body button.side-sweep {min-height:44px;min-width:44px;border-radius:999px;border:1px solid #17121f;
+ color:var(--ds-text-standard,#2d1942);background:var(--ds-plate-standard,#e8ddf7);white-space:nowrap;font-weight:850;
+ box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim-standard,#aa9eb8),inset 0 0 0 4px #272132}
+#panel #panel-body button.side-sweep:disabled {background:#e7e0ed;cursor:not-allowed;opacity:1}
+#panel #panel-body button.side-sweep:disabled::before {content:"鎖定 · "}
+#panel #panel-body :is(.side-sweep-help,.side-sweep-receipt) {margin:0;color:var(--sj-text,#fff6e4);font-size:12px}
+#panel #panel-body .side-sweep-receipt {padding:0 12px 8px;background:var(--sj-surface,#362a40)}

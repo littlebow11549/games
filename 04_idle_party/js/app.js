@@ -4,7 +4,7 @@ import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-skill-mode1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
 import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-skill-mode1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261216-skill-mode1';
+import {showExpeditions} from './side-expedition-ui.js?v=20261216-side-sweep1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-skill-mode1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
 import {mountTraining, renderRoster} from './party-ui.js?v=20261216-skill-mode1';
@@ -13,7 +13,7 @@ import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-rainbow-pool1';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-skill-mode1';
-import {openSession} from './session.js?v=20261216-skill-mode1';
+import {openSession} from './session.js?v=20261216-side-sweep1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-skill-mode1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
@@ -548,6 +548,7 @@ document.addEventListener('click',event=>{
     return;
   }
   if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
+  else if(btn.dataset.sideSweep) act('sideSweep',{type:btn.dataset.sideSweep,count:Number(btn.dataset.count),difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
   else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart,difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
   else if(btn.dataset.sideCast) act('sideCast',{slot:Number(btn.dataset.sideSlot),skillId:btn.dataset.sideCast});
   else if(btn.dataset.sideRoute) act('sideRoute',{route:btn.dataset.sideRoute});

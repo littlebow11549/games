@@ -33,14 +33,29 @@ function finishRoom(state) {
     startFight(run,2,false);
     return;
   }
-  state.sideClears??={};
-  const cleared=(state.sideClears[run.type] || 0)+1;
-  state.sideClears[run.type]=cleared;
-  const coins=expeditions[run.type].coins+(run.route==='vault'?20:0);
-  const gear=grantDungeonGear(state,(cleared-1)%5,Math.floor((cleared-1)/5)+1);
-  state.coins+=coins;
+  if(!state.sideManualClears) {
+    state.sideManualClears={};
+    for(const id of Object.keys(expeditions)) if((state.sideClears?.[id]||0)>0)state.sideManualClears[id+'/normal']=true;
+  }
+  state.sideManualClears[run.type+'/'+(run.difficulty??'normal')]=true;
+  run.receipt=awardClear(state,run.type,run.route==='vault'?20:0);
   run.status='won';
-  run.receipt={coins,item:gear?.name || '',clear:cleared};
+}
+
+function awardClear(state,id,bonus=0) {
+  state.sideClears??={};
+  const clear=(state.sideClears[id]||0)+1;
+  state.sideClears[id]=clear;
+  const coins=expeditions[id].coins+bonus;
+  const gear=grantDungeonGear(state,(clear-1)%5,Math.floor((clear-1)/5)+1);
+  state.coins+=coins;
+  return {coins,item:gear?.name||'',clear};
+}
+
+export function sideSweepUnlocked(state,id,difficulty) {
+  // Only legacy Normal clears get transitional credit: old saves do not track difficulty.
+  return state.sideManualClears?.[id+'/'+difficulty]===true
+    || (!state.sideManualClears && difficulty==='normal' && (state.sideClears?.[id]||0)>0);
 }
 
 export function tickSide(state,seconds) {
@@ -58,6 +73,30 @@ export function tickSide(state,seconds) {
 export function sideCommand(state,type,payload={},now=Date.now()) {
   if(state.readOnly) return result(false,'此分頁無法操作副本');
   const run=state.sideRun;
+  if(type==='sideSweep') {
+    const id=payload.type, difficulty=payload.difficulty??'normal';
+    if(run || !Object.hasOwn(expeditions,id) || ['battle','turn'].includes(state.materialRun?.status))
+      return result(false,'請先結束目前的副本。');
+    if(!DIFFICULTIES.some(option=>option.id===difficulty))return result(false,'請選擇有效的副本難度。');
+    const quota=dungeonDayStatus(state,'side',id,now);
+    if(quota.clockBlocked || payload.day!==quota.today)return result(false,'日期已變動，請確認台北日期與今日次數。');
+    if(!quota.remaining)return result(false,'此副本今天的 5 次機會已用完。');
+    if(payload.count!==quota.remaining)return result(false,'剩餘次數已變動，請重新確認。');
+    if(!sideSweepUnlocked(state,id,difficulty))return result(false,'先手動通關這個難度，再使用一鍵掃蕩。');
+    const draft={dungeonDaily:structuredClone(state.dungeonDaily),sideClears:structuredClone(state.sideClears),
+      gearCounts:structuredClone(state.gearCounts),coins:state.coins};
+    let paid=0;
+    const items=Object.create(null);
+    for(let i=0;i<quota.remaining;i++){
+      if(!spendDungeonAttempt(draft,'side',id,now))return result(false,'次數不足，未扣除次數。');
+      const receipt=awardClear(draft,id);
+      paid+=receipt.coins;
+      if(receipt.item) items[receipt.item]=(items[receipt.item]||0)+1;
+    }
+    Object.assign(state,draft);
+    state.sideSweepReceipt={id,difficulty,count:quota.remaining,coins:paid,items:{...items}};
+    return result(true,'一鍵掃蕩 '+quota.remaining+' 次：獲得 '+paid+' 金幣，裝備已入庫。');
+  }
   if(type==='sideStart') {
     const spec=Object.hasOwn(expeditions,payload.type) && expeditions[payload.type];
     if(!spec || run)return result(false,'請先結束目前的副本');

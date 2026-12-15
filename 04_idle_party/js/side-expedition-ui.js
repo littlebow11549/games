@@ -1,5 +1,5 @@
 import {createScene} from './scene.js?v=20261215-art09-party1';
-import {expeditions} from './side-expeditions.js?v=20261216-skill-mode1';
+import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261216-side-sweep1';
 import {GEAR} from './equipment.js?v=20261216-rainbow-pool1';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261216-skill-mode1';
@@ -42,6 +42,15 @@ function previewStage(section, view, id, quota) {
   section.querySelector('.side-coins').textContent=stage.coins+' 金幣'+(id==='explore'?'（寶庫另加 20）':'');
   // Each area's clear counter advances independently through both rows of the equipment sheet.
   section.querySelector('.side-drop').textContent=GEAR[clears % GEAR.length].name;
+  const difficulty=section.querySelector('[data-dungeon-difficulty]').value;
+  const sweep=section.querySelector('[data-side-sweep]');
+  const unlocked=sideSweepUnlocked(view,id,difficulty);
+  sweep.dataset.sideSweep=id;
+  sweep.dataset.count=quota[id].remaining;
+  sweep.disabled=view.readOnly || !quota[id].remaining || !unlocked;
+  sweep.textContent='一鍵掃蕩 · '+quota[id].remaining+' 次';
+  section.querySelector('.side-sweep-help').textContent=!quota[id].remaining?'今日額度已用完，台北時間 00:00 恢復。':
+    !unlocked?'先手動通關此難度，才能掃蕩。':'一次使用本關所有剩餘次數。'+(id==='explore'?'不含寶庫額外報酬。':'');
   for(const choice of section.querySelectorAll('[data-side-preview]')) {
     const active=choice.dataset.sidePreview===id;
     choice.setAttribute('aria-pressed',String(active));
@@ -59,10 +68,13 @@ function renderSelection(view,quota,selectedDifficulty) {
       '</small><strong>'+stage.name+'</strong></span></button><button type="button" class="side-enter" data-side-start="'+id+
       '" aria-label="進入'+stage.name+'"'+lock+'>進入<span aria-hidden="true">›</span></button></li>';
   }).join('');
+  const receipt=view.sideSweepReceipt;
+  const loot=receipt ? '<p class="side-sweep-receipt" role="status">最近掃蕩：'+expeditions[receipt.id].name+' · '+receipt.count+' 次 · '+receipt.coins+' 金幣'+
+    (Object.keys(receipt.items||{}).length?' · '+GEAR.filter(g=>Object.hasOwn(receipt.items,g.name)).map(g=>g.name+' ×'+receipt.items[g.name]).join('、'):'')+'</p>':'';
   return '<section class="side-selection"><header id="side-region-detail" aria-live="polite"><div class="side-showcase">'+
     '<img class="side-key-art" alt=""><div class="side-overlay"><small class="side-region-type"></small><h3 class="side-region-title"></h3>'+
     '<p class="side-objective"></p></div></div><div class="side-facts"><p><span>通關報酬</span> <b class="side-coins"></b> <b class="side-drop"></b></p>'+
-    '<p><span>進入條件</span> 已開放 · 免費進入 <small class="side-progress"></small></p></div></header>'+
+    '<p><span>進入條件</span> 已開放 · 免費進入 <small class="side-progress"></small></p></div><div class="side-sweep-actions"><button type="button" class="side-sweep" data-side-sweep disabled></button><p class="side-sweep-help"></p></div>'+loot+'</header>'+
     '<div class="side-route-board"><div class="side-route-label"><h3>選擇副本</h3>'+dungeonDifficultyPicker(selectedDifficulty)+'</div>'+
     '<ul class="side-routes">'+rows+'</ul></div><button type="button" data-open="material" class="material-entry">素材遠征 <span>每關每日 5 次　›</span></button></section>';
 }
@@ -73,7 +85,7 @@ export function showExpeditions(body,view) {
   const selectedDifficulty=body.dataset.sideDifficulty || 'normal';
   const quota=Object.fromEntries(Object.keys(expeditions).map(id=>[id,dungeonDayStatus(view,'side',id,now)]));
   body.dataset.sideDay=quota.boss.today;
-  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.sideClears,...Object.values(quota)]);
+  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.sideClears,view.sideManualClears,view.sideSweepReceipt,...Object.values(quota)]);
   if(body.dataset.sideScreen!==key || !body.querySelector('.side-expeditions')) {
     body.dataset.sideScreen=key;
     const lock=view.readOnly?' disabled':'';
@@ -113,7 +125,7 @@ export function showExpeditions(body,view) {
       const section=body.querySelector('.side-selection');
       const selected=body.dataset.sideSelection;
       previewStage(section,view,Object.hasOwn(expeditions,selected)?selected:'boss',quota);
-      section.querySelector('[data-dungeon-difficulty]').addEventListener('change',event=>{body.dataset.sideDifficulty=event.target.value;});
+      section.querySelector('[data-dungeon-difficulty]').addEventListener('change',event=>{body.dataset.sideDifficulty=event.target.value;const stage=body.dataset.sideSelection;previewStage(section,view,Object.hasOwn(expeditions,stage)?stage:'boss',quota);});
       section.addEventListener('click',event=>{
         const choice=event.target.closest('[data-side-preview]');
         if(!choice)return;
