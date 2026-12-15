@@ -5,8 +5,8 @@ const tracks = {
   march: 'star-journey-march.mp3',
   battle: 'star-journey-battle.mp3',
   boss: 'star-journey-boss.mp3',
-  station: 'star-gate-score/lantern-station.mp3',
-  codex: 'star-gate-score/star-gate-codex.mp3',
+  station: 'star-gate-score/lantern-station-v2.mp3',
+  codex: 'star-gate-score/star-gate-codex-v2.mp3',
 };
 const key = 'idle_party.music.v1';
 export function mountMusic() {
