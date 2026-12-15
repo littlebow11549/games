@@ -10,6 +10,12 @@ export function renderShop(view, selectedId, receipt = '') {
   const balance = view.stones ?? 0;
   const wallet = '<div class="stone-wallet"><span>持有星石</span><strong>' + number(balance) + '</strong></div>';
   const status = receipt ? '<p class="shop-receipt" role="status" tabindex="-1">' + escape(receipt) + '</p>' : '';
+  if (view.shopSandbox !== true) {
+    return wallet + '<div class="copy"><h3>星石取得</h3>' +
+      '<p>目前不開放自行領取或購買星石。已持有的星石仍可用於角色與武器招募；GM 派發的星石可到驛站查看。</p></div>' +
+      '<div class="drawer-controls"><button data-open="station">查看驛站入帳</button>' +
+      '<button class="gold" data-open="return-pool">前往星圖招募</button></div>';
+  }
   const selected = STONE_PACKS.find(pack => pack.id === selectedId);
   if (selected) {
     return '<section class="shop-confirm pack-confirm"><header class="pack-confirm-hero">' +
@@ -23,7 +29,7 @@ export function renderShop(view, selectedId, receipt = '') {
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
       (view.readOnly ? ' disabled' : '') + '>確認領取</button></div>';
   }
-  return wallet + status + '<p class="rates">所有方案皆免費，不會扣款。星石可用於角色與武器招募。</p>' +
+  return wallet + status + '<p class="rates">評測專用：免費領取只會增加評測存檔的星石，不會扣款，也不會轉入正式版。</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
       pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +

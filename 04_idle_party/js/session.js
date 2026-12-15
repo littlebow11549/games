@@ -66,6 +66,7 @@ async function leaseCoordinator() {
 
 export async function openSession({dev = false, preview = false, deviceUid} = {}) {
   const options = {dev,preview};
+  const shopSandbox = dev || preview;
   const keys = seasonKeys(options);
   const key = keys.save;
   const lockKey = key + '.writer';
@@ -179,7 +180,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
 
   return {
     snapshot() {
-      return {...state, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, shopSandbox, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
     memoryStatus() { return {pending, owner:ownsSession()}; },
     prepareMemoryArchive() {
@@ -256,6 +257,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     },
     command(type, payload = {}) {
       if (!writable()) return {ok:false, message:'另一個分頁正在遠征'};
+      if (type === 'topUp' && !shopSandbox) return {ok:false, message:'正式版目前不開放自行領取星石。'};
       if (type === 'claimDaily' || type === 'trainMax') {
         const action = type === 'claimDaily' ? prepareDailyClaim(state) : prepareMaxTraining(state, payload);
         if (!action.ok) return action;

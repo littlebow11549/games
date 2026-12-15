@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》19d 正式商城關閉免費自領](handoffs/2026-12-15-star-journey-tasks.md#19d正式版關閉星石自領)
+
 [《星之旅途》R3.5 編隊修復、取消 10 抽保底與 22d 機率、自動裝備與自動販賣、副本入口](handoffs/2026-12-15-star-journey-r35.md)
 
 [《星之旅途》恢復原版看板娘、C16 粉墨歸隊與 C16-1 一般回訪](handoffs/2026-12-15-star-journey-hub-restore.md)

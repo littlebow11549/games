@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {openSession} from '../js/session.js';
+import {seasonKeys} from '../js/season.js';
 import {act, createState} from '../js/model.js';
 import {STONE_PACKS, STONES_PER_DRAW} from '../js/shop.js';
 import {renderShop, renderStoneDraw, renderDrawResults} from '../js/shop-ui.js';
@@ -16,22 +18,24 @@ for (const count of [0, 1, 2, 10, -1, '1', 1.5, null]) {
 }
 assert.equal(act(state, 'topUp', {id:'bogus', stones:999}).ok, false);
 assert.deepEqual(state, prior);
-const catalogue = renderShop(state);
-assert.match(catalogue, /實際扣款皆為 NT\$0/);
+const catalogue = renderShop({...state,shopSandbox:true});
+assert.match(catalogue, /評測專用/);
+assert.doesNotMatch(renderShop(state, 'vault'), /data-pack=|data-confirm-pack=|NT\$0/);
+assert.match(renderShop(state), /查看驛站入帳/);
 for (const pack of STONE_PACKS) {
   const balance = state.stones ?? 0;
-  const confirm = renderShop(state, pack.id);
+  const confirm = renderShop({...state,shopSandbox:true}, pack.id);
   assert.ok(catalogue.includes('stone-' + pack.id + '.webp'));
   assert.ok(confirm.includes('stone-' + pack.id + '.webp'));
-  assert.ok(confirm.includes('確認購買</button>'));
+  assert.ok(confirm.includes('確認領取</button>'));
   assert.ok(confirm.includes('實際扣款</dt><dd>NT$0'));
-  assert.ok(confirm.includes('儲值後餘額</dt><dd>' + (balance + pack.stones).toLocaleString('zh-TW') + ' 星石'));
+  assert.ok(confirm.includes('領取後餘額</dt><dd>' + (balance + pack.stones).toLocaleString('zh-TW') + ' 星石'));
   assert.ok(confirm.includes('data-confirm-pack="' + pack.id + '"'));
   assert.ok(confirm.includes('data-cancel-pack'));
   assert.ok(act(state, 'topUp', {id:pack.id}).ok);
   assert.equal(state.stones, balance + pack.stones);
 }
-assert.match(renderShop({...state,readOnly:true}, 'pouch'), /data-confirm-pack="pouch" disabled/);
+assert.match(renderShop({...state,readOnly:true,shopSandbox:true}, 'pouch'), /data-confirm-pack="pouch" disabled/);
 const full = {...state, stones:Number.MAX_SAFE_INTEGER - 100};
 assert.equal(act(full, 'topUp', {id:'vault'}).ok, false);
 assert.equal(full.stones, Number.MAX_SAFE_INTEGER - 100);
@@ -75,3 +79,43 @@ assert.deepEqual(resumed, old);
 assert.match(renderStoneDraw(resumed), /data-stone-draw="10" disabled/);
 assert.match(renderStoneDraw({...resumed, readOnly:true}), /data-stone-draw="1" disabled/);
 console.log('PASS: simulated packs, confirmation, balances, single/ten draws, shared pity, duplicates, insufficient funds and save compatibility');
+
+const storage = new Map();
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+  getItem:key=>storage.get(key) ?? null,
+  setItem:(key,value)=>storage.set(key,String(value)),
+  removeItem:key=>storage.delete(key),
+}});
+Object.defineProperty(globalThis,'navigator',{configurable:true,value:{
+  locks:{request:async (_key,_options,callback)=>callback({})},
+}});
+globalThis.document = new EventTarget();
+globalThis.window = new EventTarget();
+const publicUid='SJ-0123456789ABCDEF';
+const existing={...createState(false),deviceUid:publicUid,stones:451};
+const normalKey=seasonKeys().save;
+storage.set(normalKey,JSON.stringify(existing));
+const live = await openSession({deviceUid:publicUid});
+assert.equal(live.snapshot().shopSandbox,false);
+const record = storage.get(normalKey);
+assert.equal(live.command('topUp',{id:'vault',preview:true,shopSandbox:true}).ok,false);
+assert.equal(live.snapshot().stones,451);
+assert.equal(storage.get(normalKey),record);
+const gm={publicUid,credits:[{entry_id:'tx_'+'a'.repeat(32),grant_id:'gr_'+'b'.repeat(32),wallet_version:1,credited_stones:39}]};
+assert.equal(live.command('applyDeviceCredits',gm).appliedStones,39);
+assert.equal(live.command('applyDeviceCredits',gm).appliedStones,0);
+assert.equal(live.snapshot().stones,490);
+await live.close();
+for (const mode of [{preview:true},{dev:true}]) {
+  const sandbox = await openSession(mode);
+  assert.equal(sandbox.snapshot().shopSandbox,true);
+  assert.equal(sandbox.command('topUp',{id:'pouch'}).ok,true);
+  assert.equal(sandbox.snapshot().stones,160);
+  await sandbox.close();
+}
+assert.equal(JSON.parse(storage.get(normalKey)).stones,490);
+const reloaded = await openSession({deviceUid:publicUid});
+assert.equal(reloaded.snapshot().stones,490);
+assert.equal(reloaded.command('topUp',{id:'pouch'}).ok,false);
+await reloaded.close();
+console.log('PASS: production self-claim blocked, existing balance and GM dedupe preserved, preview and dev isolated, reload verified');
