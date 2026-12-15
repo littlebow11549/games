@@ -319,7 +319,7 @@ function cast(state, hero, id = 'primary') {
   if (id !== 'primary') return castExtra(state, hero, getExtraSkill(hero, id));
   if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
   const enemy = state.enemy;
-  let targetSlot;
+  let targetSlot, niloInterrupted;
   switch (hero.id) {
     case 'pot': state.shield = 3; break;
     case 'flag': state.mark = 4; break;
@@ -341,7 +341,8 @@ function cast(state, hero, id = 'primary') {
       break;
     }
     case 'nilo':
-      if (enemy.windup > 0) { enemy.windup = 0; enemy.heavyTimer = 8; }
+      niloInterrupted = enemy.windup > 0;
+      if (niloInterrupted) { enemy.windup = 0; enemy.heavyTimer = 8; }
       enemy.hp -= 10 + hero.level * 2;
       break;
     default: enemy.hp -= hero.attack * 2 + hero.level * 3;
@@ -349,6 +350,7 @@ function cast(state, hero, id = 'primary') {
   hero.cd = Math.max(1, hero.cdMax + starPassives(state, hero.id).cooldown);
   emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot, targetSlot);
   state.lastEvent.skillId = 'primary';
+  if (niloInterrupted !== undefined) state.lastEvent.niloInterrupted = niloInterrupted;
   return true;
 }
 

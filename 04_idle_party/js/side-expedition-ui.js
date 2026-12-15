@@ -1,5 +1,5 @@
-import {createScene} from './scene.js?v=20261215-main100-dungeon5a';
-import {expeditions} from './side-expeditions.js?v=20261215-retreat-portrait1';
+import {createScene} from './scene.js?v=20261215-art09-party1';
+import {expeditions} from './side-expeditions.js?v=20261215-art09-party1';
 import {GEAR} from './equipment.js?v=20261215-R3.5';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-R3.3';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261215-R3.3';

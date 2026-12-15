@@ -1,4 +1,5 @@
 const ACT = {
+  nilo: {id:"primary", w:256, h:256, x:128, y:128, ms:[75,85,105,125], width:91},
   bear: {id:'primary', w:256, h:160, x:128, y:104, ms:[50,65,85,110,145], width:100},
   pot: {id:'primary', w:256, h:160, x:128, y:107, ms:[65,95,105], held:3, width:60},
   flag: {id:'primary', w:96, h:96, x:34, y:78, ms:[65,75,85,80], held:4, width:38},
@@ -20,13 +21,13 @@ export function createAftercastFX() {
        img.naturalWidth!==s.w*(s.held===undefined?s.ms.length:5)||img.naturalHeight!==s.h)return false;
     const ally=id==='medic'?party.find(m=>m.slot===event.targetSlot&&m.hp>0):null;
     if(id==='medic'&&!ally)return false;
-    live.set(id,{t:now+(id==='bear'&&bodyReady ? .35:0), allyId:ally?.id, target:ally?.slot});
+    live.set(id,{t:now+(id==='bear'&&bodyReady ? .35:0), allyId:ally?.id, target:ally?.slot, interrupted:id==='nilo'&&event.niloInterrupted===true});
     return true;
   }
   function advance(state,now) {
     for(const [id,e] of live) {
       const age=now-e.t;
-      const end=id==='pot'?3:id==='flag'?4:ACT[id].ms.reduce((a,b)=>a+b,0)/1000;
+      const end=id==='pot'?3:id==='flag'?4:id==='nilo'&&!e.interrupted ? .17:ACT[id].ms.reduce((a,b)=>a+b,0)/1000;
       if(age>=end||(id==='pot'&&!(state.shield>0))||(id==='flag'&&!(state.mark>0)))
         live.delete(id);
     }
@@ -39,6 +40,7 @@ export function createAftercastFX() {
       let age=Math.max(0,(now-e.t)*1000), frame=0;
       for(const dur of s.ms){if(age<dur)break;age-=dur;frame++;}
       if(frame===s.ms.length){if(s.held===undefined)return;frame=s.held;}
+      if(id==='nilo'&&!e.interrupted)frame=now-e.t<.082?1:3;
       const left=Math.max(0,Math.min(w-width,x-s.x*scale));
       const height=s.h*scale;
       const top=Math.max(0,Math.min(h-height,y-s.y*scale));
@@ -54,6 +56,9 @@ export function createAftercastFX() {
       }else if(pass==='upper'&&id==='flag'&&state.enemy?.hp>0){
         const scale=ep[2]*(state.enemy.elite?.086:.066);
         stamp(id,e,ep[0]+Math.max(19,scale*13),ep[1]-Math.max(16,scale*24),spec.width);
+      }else if(pass==='upper'&&id==='nilo'&&state.enemy?.hp>0){
+        const x=ep[0], y=ep[1]-ep[2]*(state.enemy.elite?1.31:1.02);
+        stamp(id,e,x,y,e.interrupted?spec.width:42);
       }else if(pass==='upper'&&id==='medic'){
         const ally=living.find(m=>m.id===e.allyId&&m.slot===e.target), p=ally&&pos[e.target];
         if(p)stamp(id,e,p[0],p[1]-Math.max(9,p[2]*.68),spec.width);

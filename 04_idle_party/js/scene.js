@@ -1,5 +1,5 @@
-import { createAftercastFX } from './aftercast-fx.js?v=20261215-c16-resume-art09fx';
-import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-c16-resume-art09fx';
+import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
+import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
 import { currentMainNode } from './main-route.js?v=20261215-main100-dungeon5a';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';

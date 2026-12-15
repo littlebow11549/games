@@ -1,31 +1,31 @@
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-retreat-portrait1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261215-art09-party1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-retreat-portrait1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261215-art09-party1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261215-retreat-portrait1';
+import {showExpeditions} from './side-expedition-ui.js?v=20261215-art09-party1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261215-input20';
 import {mountMusic, expeditionTrack} from './music.js?v=20261215-expedition-bgm1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261215-roster-trim1';
-import {mountPartyDrag} from './party-drag.js?v=20261215-retreat-portrait1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261215-art09-party1';
+import {mountPartyDrag} from './party-drag.js?v=20261215-art09-party1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261215-R3.5';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-retreat-portrait1';
-import {openSession} from './session.js?v=20261215-retreat-portrait1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-retreat-portrait1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261215-art09-party1';
+import {openSession} from './session.js?v=20261215-art09-party1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261215-art09-party1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261215-retreat-portrait1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261215-art09-party1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261215-shop19d';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261215-input20';
-import {mountHeroGuide} from './archive-ui.js?v=20261215-retreat-portrait1';
-import {createScene} from './scene.js?v=20261215-main100-dungeon5a';
+import {mountHeroGuide} from './archive-ui.js?v=20261215-art09-party1';
+import {createScene} from './scene.js?v=20261215-art09-party1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -670,7 +670,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261215-retreat-portrait1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261215-art09-party1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){

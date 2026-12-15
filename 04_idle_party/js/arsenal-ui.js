@@ -3,7 +3,7 @@ import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261215-R3.3';
 import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-R3.5';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-R3.5';
-import {ROSTER} from './model.js?v=20261215-retreat-portrait1';
+import {ROSTER} from './model.js?v=20261215-art09-party1';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261215-R3.5';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 

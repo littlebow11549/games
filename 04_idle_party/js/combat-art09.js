@@ -1,6 +1,16 @@
 // ART-09 candidate: approved ability pairs only; visuals never enter game state.
 const abilities = {
   'bear': {skill:'primary', ally:false, ms:[105, 100, 145, 65, 125, 90, 105, 125] },
+  'flag': {skill:'primary', ally:false, ms:[100, 85, 95, 150, 125, 100, 100, 120] },
+  'pot': {skill:'primary', ally:false, ms:[120, 95, 105, 90, 145, 85, 120, 130] },
+  'medic': {skill:'secondary', ally:true, ms:[100, 110, 100, 80, 140, 90, 90, 120] },
+  'runner': {skill:'primary', ally:false, ms:[100, 75, 70, 65, 105, 95, 110, 100] },
+  'runner-sr': {skill:'primary', ally:false, ms:[100, 90, 75, 65, 110, 95, 105, 105] },
+  'kuroha': {skill:'primary', ally:true, ms:[100, 120, 140, 80, 150, 110, 100, 120] },
+  'neon': {skill:'primary', ally:false, ms:[120, 90, 85, 75, 100, 85, 95, 115] },
+  'yaocen': {skill:'primary', ally:false, ms:[110, 105, 75, 55, 95, 95, 115, 150] },
+  'queen': {skill:'primary', ally:false, ms:[115, 90, 85, 145, 70, 75, 110, 115] },
+  'selevna': {skill:'primary', ally:true, ms:[110, 115, 120, 100, 160, 130, 110, 115] },
 };
 const sheets = new Map();
 const WARM_START_MS = 300, WARM_GAP_MS = 300, WARM_RENDER_FRESH_MS = 1000;

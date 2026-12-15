@@ -1,4 +1,4 @@
-import {ROSTER} from './model.js?v=20261215-retreat-portrait1';
+import {ROSTER} from './model.js?v=20261215-art09-party1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261215-R3.3';
 
