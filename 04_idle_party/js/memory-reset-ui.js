@@ -1,4 +1,4 @@
-import {archiveDeviceMemory} from './device-service.js?v=20261216-skill-mode1';
+import {archiveDeviceMemory} from './device-service.js?v=20261216-dungeon-reset10';
 
 export function mountMemoryReset(session,identity) {
   const byId = id => document.getElementById(id);

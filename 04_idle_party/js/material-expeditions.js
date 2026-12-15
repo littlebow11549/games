@@ -1,8 +1,8 @@
-import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261216-skill-mode1';
+import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261216-dungeon-reset10';
 import {grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
 import {addWeapon} from './arsenal.js?v=20261216-rainbow-pool1';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
-import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261216-side-sweep1';
+import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt,payDungeonReset} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 
 export const MATERIAL_LIMIT=DUNGEON_DAILY_LIMIT;
 export const MATERIAL_SWEEP_DISTANCE=900;
@@ -90,6 +90,11 @@ export function materialCommand(state,type,payload={},now=Date.now()) {
   const id=payload.stageId;
   const stage=Object.hasOwn(MATERIAL_STAGES,id)?MATERIAL_STAGES[id]:null;
 
+  if(type==='materialReset') {
+    if(!stage || run || state.sideRun)return fail('請先結束目前的副本。');
+    return payDungeonReset(state,'material',id,payload,now);
+  }
+
   const batch=type==='materialSweepAll';
   const sweep=type==='materialSweep' || batch;
   if (type==='materialStart' || sweep) {
@@ -97,7 +102,7 @@ export function materialCommand(state,type,payload={},now=Date.now()) {
     if (!DIFFICULTIES.some(option=>option.id===difficulty)) return fail('請選擇有效的副本難度。');
     if (!stage || run) return fail('請先結束目前的素材遠征。');
     if (payload.day!==status.today || status.clockBlocked) return fail('日期已變動，請確認台北日期與今日次數。');
-    if (!status.byStage[id].remaining) return fail('此關今天的 5 次機會已用完。');
+    if (!status.byStage[id].remaining) return fail('此關目前沒有剩餘次數。');
     if (sweep && (!status.roadReady || !record.manualClears[id]))
       return fail('掃蕩需首通赤銅礦廊（900 m），並手動通關這一關。');
     if (batch) {
@@ -115,13 +120,13 @@ export function materialCommand(state,type,payload={},now=Date.now()) {
       return success('一鍵掃蕩完成，使用 '+count+' 次，已取得'+stage.material+' ×'+count+'。');
     }
     if (sweep) {
-      if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關今天的 5 次機會已用完。');
+      if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關目前沒有剩餘次數。');
       state.materialLedger=record;
       reward(record,id,'sweep');
       return success('掃蕩成功，已取得'+stage.material+' ×1。');
     }
     const fight=startFight(state,stage,difficulty);
-    if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關今天的 5 次機會已用完。');
+    if (!spendDungeonAttempt(state,'material',id,now)) return fail('此關目前沒有剩餘次數。');
     state.materialLedger=record;
     record.revision++;
     state.materialRun={id:record.revision,stageId:id,difficulty,status:'battle',remaining:0,turn:0,fight};

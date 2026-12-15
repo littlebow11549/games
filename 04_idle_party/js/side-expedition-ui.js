@@ -1,9 +1,9 @@
 import {createScene} from './scene.js?v=20261215-art09-party1';
-import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261216-side-sweep1';
+import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261216-dungeon-reset10';
 import {GEAR} from './equipment.js?v=20261216-rainbow-pool1';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261216-skill-mode1';
-import {DUNGEON_DAILY_LIMIT,dungeonDayStatus} from './dungeon-daily.js?v=20261216-side-sweep1';
+import {DUNGEON_DAILY_LIMIT,DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE,dungeonDayStatus} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261215-main100-dungeon5a';
 const scenes=new WeakMap();
@@ -38,6 +38,7 @@ function previewStage(section, view, id, quota) {
   section.querySelector('.side-region-type').textContent=stage.type;
   section.querySelector('.side-region-title').textContent=stage.name;
   section.querySelector('.side-objective').textContent=stage.note;
+  section.querySelector('.side-enter-status').textContent=quota[id].remaining?'已開放 · 免費進入':'本輪次數已用完';
   section.querySelector('.side-progress').textContent=(clears ? '已通關 '+clears+' 次' : '尚未通關')+' · 今日剩餘 '+quota[id].remaining+' / '+DUNGEON_DAILY_LIMIT+' 次';
   section.querySelector('.side-coins').textContent=stage.coins+' 金幣'+(id==='explore'?'（寶庫另加 20）':'');
   // Each area's clear counter advances independently through both rows of the equipment sheet.
@@ -49,7 +50,15 @@ function previewStage(section, view, id, quota) {
   sweep.dataset.count=quota[id].remaining;
   sweep.disabled=view.readOnly || !quota[id].remaining || !unlocked;
   sweep.textContent='一鍵掃蕩 · '+quota[id].remaining+' 次';
-  section.querySelector('.side-sweep-help').textContent=!quota[id].remaining?'今日額度已用完，台北時間 00:00 恢復。':
+  const reset=section.querySelector('[data-side-reset]');
+  reset.dataset.sideReset=id;
+  reset.dataset.resets=quota[id].resetsUsed;
+  reset.hidden=quota[id].remaining>0;
+  reset.disabled=view.readOnly || !quota[id].resetsRemaining || (view.stones??0)<DUNGEON_RESET_PRICE;
+  reset.textContent='重置 5 次 · '+DUNGEON_RESET_PRICE+' 星石';
+  section.querySelector('.side-reset-status').textContent='今日剩餘重置 '+quota[id].resetsRemaining+'／'+DUNGEON_RESET_LIMIT+' 次'+
+    (!quota[id].remaining && quota[id].resetsRemaining && (view.stones??0)<DUNGEON_RESET_PRICE?' · 星石不足':'');
+  section.querySelector('.side-sweep-help').textContent=!quota[id].remaining?(quota[id].resetsRemaining?'本輪次數用完，可重置補回 5 次。':'今日額度用完，台北時間 00:00 恢復。'):
     !unlocked?'先手動通關此難度，才能掃蕩。':'一次使用本關所有剩餘次數。'+(id==='explore'?'不含寶庫額外報酬。':'');
   for(const choice of section.querySelectorAll('[data-side-preview]')) {
     const active=choice.dataset.sidePreview===id;
@@ -74,9 +83,9 @@ function renderSelection(view,quota,selectedDifficulty) {
   return '<section class="side-selection"><header id="side-region-detail" aria-live="polite"><div class="side-showcase">'+
     '<img class="side-key-art" alt=""><div class="side-overlay"><small class="side-region-type"></small><h3 class="side-region-title"></h3>'+
     '<p class="side-objective"></p></div></div><div class="side-facts"><p><span>通關報酬</span> <b class="side-coins"></b> <b class="side-drop"></b></p>'+
-    '<p><span>進入條件</span> 已開放 · 免費進入 <small class="side-progress"></small></p></div><div class="side-sweep-actions"><button type="button" class="side-sweep" data-side-sweep disabled></button><p class="side-sweep-help"></p></div>'+loot+'</header>'+
+    '<p><span>進入條件</span> <b class="side-enter-status"></b> <small class="side-progress"></small></p></div><div class="side-sweep-actions"><button type="button" class="side-sweep" data-side-sweep disabled></button><p class="side-sweep-help"></p><button type="button" class="side-sweep" data-side-reset hidden></button><p class="side-reset-status"></p></div>'+loot+'</header>'+
     '<div class="side-route-board"><div class="side-route-label"><h3>選擇副本</h3>'+dungeonDifficultyPicker(selectedDifficulty)+'</div>'+
-    '<ul class="side-routes">'+rows+'</ul></div><button type="button" data-open="material" class="material-entry">素材遠征 <span>每關每日 5 次　›</span></button></section>';
+    '<ul class="side-routes">'+rows+'</ul></div><button type="button" data-open="material" class="material-entry">素材遠征 <span>每關免費 5 次　›</span></button></section>';
 }
 
 export function showExpeditions(body,view) {
@@ -85,7 +94,7 @@ export function showExpeditions(body,view) {
   const selectedDifficulty=body.dataset.sideDifficulty || 'normal';
   const quota=Object.fromEntries(Object.keys(expeditions).map(id=>[id,dungeonDayStatus(view,'side',id,now)]));
   body.dataset.sideDay=quota.boss.today;
-  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.sideClears,view.sideManualClears,view.sideSweepReceipt,...Object.values(quota)]);
+  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.stones,view.sideClears,view.sideManualClears,view.sideSweepReceipt,...Object.values(quota)]);
   if(body.dataset.sideScreen!==key || !body.querySelector('.side-expeditions')) {
     body.dataset.sideScreen=key;
     const lock=view.readOnly?' disabled':'';

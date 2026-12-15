@@ -1,7 +1,7 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
-import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261216-skill-mode1';
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261216-dungeon-reset10';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
-import {dungeonDayStatus,spendDungeonAttempt} from './dungeon-daily.js?v=20261216-side-sweep1';
+import {dungeonDayStatus,spendDungeonAttempt,payDungeonReset} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
 
 export const expeditions = {
@@ -73,6 +73,11 @@ export function tickSide(state,seconds) {
 export function sideCommand(state,type,payload={},now=Date.now()) {
   if(state.readOnly) return result(false,'此分頁無法操作副本');
   const run=state.sideRun;
+  if(type==='sideReset') {
+    if(run || !Object.hasOwn(expeditions,payload.type) || ['battle','turn'].includes(state.materialRun?.status))
+      return result(false,'請先結束目前的副本。');
+    return payDungeonReset(state,'side',payload.type,payload,now);
+  }
   if(type==='sideSweep') {
     const id=payload.type, difficulty=payload.difficulty??'normal';
     if(run || !Object.hasOwn(expeditions,id) || ['battle','turn'].includes(state.materialRun?.status))
@@ -80,7 +85,7 @@ export function sideCommand(state,type,payload={},now=Date.now()) {
     if(!DIFFICULTIES.some(option=>option.id===difficulty))return result(false,'請選擇有效的副本難度。');
     const quota=dungeonDayStatus(state,'side',id,now);
     if(quota.clockBlocked || payload.day!==quota.today)return result(false,'日期已變動，請確認台北日期與今日次數。');
-    if(!quota.remaining)return result(false,'此副本今天的 5 次機會已用完。');
+    if(!quota.remaining)return result(false,'此副本目前沒有剩餘次數。');
     if(payload.count!==quota.remaining)return result(false,'剩餘次數已變動，請重新確認。');
     if(!sideSweepUnlocked(state,id,difficulty))return result(false,'先手動通關這個難度，再使用一鍵掃蕩。');
     const draft={dungeonDaily:structuredClone(state.dungeonDaily),sideClears:structuredClone(state.sideClears),
@@ -104,7 +109,7 @@ export function sideCommand(state,type,payload={},now=Date.now()) {
     if (!DIFFICULTIES.some(option=>option.id===difficulty)) return result(false,'請選擇有效的副本難度。');
     const quota=dungeonDayStatus(state,'side',payload.type,now);
     if (quota.clockBlocked || (payload.day!==undefined && payload.day!==quota.today)) return result(false,'日期已變動，請確認台北日期與今日次數。');
-    if (!quota.remaining) return result(false,'此副本今天的 5 次機會已用完。');
+    if (!quota.remaining) return result(false,'此副本目前沒有剩餘次數。');
     // Snapshot the entire combat loadout, including future equipment/hero fields.
     const fight=structuredClone(state);
     delete fight.sideRun;
@@ -115,7 +120,7 @@ export function sideCommand(state,type,payload={},now=Date.now()) {
     for(const h of fight.party) {refreshCombatMember(h);h.attackTimer=.4+h.slot*.2;}
     const nextRun={type:payload.type,difficulty,room:1,status:'battle',fight};
     startFight(nextRun,spec.stage,payload.type==='boss');
-    if (!spendDungeonAttempt(state,'side',payload.type,now)) return result(false,'此副本今天的 5 次機會已用完。');
+    if (!spendDungeonAttempt(state,'side',payload.type,now)) return result(false,'此副本目前沒有剩餘次數。');
     state.sideRun=nextRun;
     return result(true,'已進入'+spec.name);
   }

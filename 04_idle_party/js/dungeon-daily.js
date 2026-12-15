@@ -2,6 +2,7 @@ import {dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 
 export const DUNGEON_DAILY_LIMIT=5;
 export const DUNGEON_RESET_LIMIT=5;
+export const DUNGEON_RESET_PRICE=10;
 const integerDay=Number.isSafeInteger;
 const validSpent=value=>Number.isSafeInteger(value) && value>=0;
 
@@ -46,4 +47,16 @@ export function grantDungeonReset(state,kind,stageId,expectedDay,expectedResets,
   const key=kind+'/'+stageId;
   state.dungeonDaily={...current,resets:{...current.resets,[key]:status.resetsUsed+1}};
   return true;
+}
+
+export function payDungeonReset(state,kind,stageId,quote,now=Date.now()) {
+  const status=dungeonDayStatus(state,kind,stageId,now);
+  if(state.readOnly || status.clockBlocked || status.invalid || quote.day!==status.today ||
+    quote.resets!==status.resetsUsed)return {ok:false,message:'副本紀錄已變動，請重新確認。'};
+  if(status.remaining!==0)return {ok:false,message:'請先用完本關目前的次數。'};
+  if(!status.resetsRemaining)return {ok:false,message:'今日重置已用完，台北時間 00:00 恢復。'};
+  if(!Number.isSafeInteger(state.stones) || state.stones<DUNGEON_RESET_PRICE)return {ok:false,message:'星石不足，需要 10 顆。'};
+  if(!grantDungeonReset(state,kind,stageId,quote.day,quote.resets,now))return {ok:false,message:'無法重置，未扣星石。'};
+  state.stones-=DUNGEON_RESET_PRICE;
+  return {ok:true,message:'已使用 '+DUNGEON_RESET_PRICE+' 星石，補回本關 '+DUNGEON_DAILY_LIMIT+' 次。'};
 }
