@@ -343,44 +343,19 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  border-color:#a897dd;
 }
 .featured-carousel .star-feature .brave-banner-content {
- width:42%;max-width:29rem;align-items:center;justify-content:center;gap:.75rem;
- padding:1.8rem clamp(16px,3vw,42px);background:linear-gradient(90deg,#221338eb,#382456c9 68%,transparent);
+ background:linear-gradient(90deg,#221338eb,#382456c9 68%,transparent);
 }
-.featured-carousel .star-feature h2 {
- font:600 clamp(2.2rem,4.5vw,4.6rem)/1.12 Georgia,"Noto Serif TC","Songti TC",serif;
- letter-spacing:.055em;color:#fff0c9;margin:.2rem 0;text-shadow:0 2px 12px #0c242a;
+.featured-carousel .star-feature #star-title {
+ font:600 clamp(1.3rem,3.5vw,3.2rem)/1.12 Georgia,"Noto Serif TC","Songti TC",serif;
+ letter-spacing:.04em;color:#fff0c9;text-align:center;text-shadow:0 2px 12px #0c242a;
 }
-.featured-carousel .star-feature .brave-banner-play {margin-top:.25rem;align-self:center}
-.featured-carousel .star-feature .brave-banner-content>p {max-width:320px;text-align:center;margin:0 0 .35rem}
 .game-card[data-game-id="star-journey"] .game-cover {background:radial-gradient(ellipse at 50% 46%,#9162bf,#35284e 75%)}
 .featured-carousel .star-feature .star-wordmark {display:none}
 :lang(zh-Hant) .featured-carousel .star-feature #star-title span {display:none}
-:lang(zh-Hant) .featured-carousel .star-feature #star-title {width:100%;margin:0}
-:lang(zh-Hant) .featured-carousel .star-feature .star-wordmark {
- display:block;width:min(100%,320px);height:auto;max-height:142px;
- margin-inline:auto;object-fit:contain;object-position:center;
-}
+:lang(zh-Hant) .featured-carousel .star-feature .star-wordmark {display:block;object-fit:contain;object-position:center}
 @media(max-width:760px) {
  .featured-carousel .star-feature {background-position:65% 40%}
  .featured-carousel .star-feature .brave-banner-content {
-  position:absolute;inset:auto auto 0 0;width:53%;max-width:none;height:auto;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  gap:.5rem;padding:1.1rem .6rem .8rem;
-  isolation:isolate;background:none;
- }
- .featured-carousel .star-feature .brave-banner-content::before {
-  content:'';position:absolute;z-index:-1;inset:-22px -16px 0 0;pointer-events:none;
-  background:linear-gradient(0deg,#191128f6,#221535e0 58%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,#000 56%,transparent);
-  mask-image:linear-gradient(90deg,#000 56%,transparent);
- }
- .featured-carousel .star-feature .eyebrow {display:none}
- .featured-carousel .star-feature h2,
- :lang(zh-Hant) .featured-carousel .star-feature #star-title {
-  width:100%;min-width:0;margin:0;align-self:center;text-align:center;font-size:clamp(1.2rem,5.0vw,2.25rem);
- }
- :lang(zh-Hant) .featured-carousel .star-feature .star-wordmark {width:min(42vw,175px);max-height:55px}
- .featured-carousel .star-feature .brave-banner-play {
-  flex-shrink:0;min-width:0;min-height:44px;margin:0;padding:.55rem .8rem;
+  background:linear-gradient(90deg,#221338e8,#382456bb 60%,transparent);
  }
 }
