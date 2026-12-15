@@ -1,4 +1,4 @@
-import {getDungeon} from './dungeons.js';
+import {getDungeon} from './dungeons.js?v=20261215-r2';
 
 // Bonuses express what each skill actually does against the upcoming boss.
 // Levels can outweigh a matchup bonus for a substantially better-trained hero.

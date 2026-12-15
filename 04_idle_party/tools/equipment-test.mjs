@@ -8,13 +8,11 @@ const equip = (state,gearId,heroId) => act(state,'equipGear',{gearId,heroId});
 const stock = (state,id) => getGearStock(state).find(row => row.id === id);
 const old = createState();
 const saved = structuredClone(old);
-assert.equal(act(old,'claimGearKit').ok,false);
-assert.equal(grantDungeonGear(old,0),null);
 assert.equal(equip(old,'courier-cap:1','pot').ok,false);
 assert.deepEqual(old,saved);
-assert.doesNotMatch(renderArmory(old),/data-armory-hero/);
+assert.match(renderArmory(old),/data-armory-hero/);
 
-const view = {...old, preview:true, weaponCounts:{'trail-knife':1}, equippedWeapons:{pot:'trail-knife:1'}};
+const view = {...old, weaponCounts:{'trail-knife':1}, equippedWeapons:{pot:'trail-knife:1'}};
 assert.ok(act(view,'claimGearKit').ok);
 assert.equal(act(view,'claimGearKit').ok,false);
 assert.equal(getArmory(view)[0].freeCount,1);
@@ -74,7 +72,7 @@ function battle(state) {
   return {hp:state.party[0].hp,enemy:state.enemy.hp};
 }
 for (let stage=3;stage<=30;stage+=3) {
-  const road={...createState(),preview:true,stage,distance:stage*100};
+  const road={...createState(),stage,distance:stage*100};
   advance(road,.05);
   road.enemy.hp=1;
   road.party[0].attackTimer=0;
@@ -84,7 +82,7 @@ for (let stage=3;stage<=30;stage+=3) {
   assert.equal(road.gearCounts[expected.id],1);
 }
 
-const a=battle(structuredClone(snapshot)), b=battle({...createState(),preview:true});
+const a=battle(structuredClone(snapshot)), b=battle(createState());
 assert.equal(a.hp-b.hp,4);
 assert.equal(b.enemy-a.enemy,5);
-console.log('PASS: six equipped slots, preview isolation, legacy weapon ownership, one-time kit, ten dungeon drops, copy transfers/replacements, save round-trip, action locks and battle damage.');
+console.log('PASS: six equipped slots, live save integration, legacy weapon ownership, one-time kit, ten dungeon drops, copy transfers/replacements, save round-trip, action locks and battle damage.');

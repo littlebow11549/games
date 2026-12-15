@@ -31,8 +31,7 @@ function battle(index) {
   assert.equal(act(state,'swap',{slot:0,id:'kuroha'}).ok, false);
   assert.ok(act(state,'swap',{slot:0,id:'yaocen'}).ok);
   assert.ok(act(state,'swap',{slot:3,id:'kuroha'}).ok);
-  for (const hero of state.party) act(state,'hold',{slot:hero.slot});
-  act(state,'visitDungeon',{index});
+  assert.ok(act(state,'visitDungeon',{index}).ok);
   return state;
 }
 for (const index of [0, 2]) {
@@ -48,21 +47,24 @@ for (const index of [0, 2]) {
   assert.equal(act(state,'cast',{slot:0}).ok,false);
 }
 
-for (const [remaining, percent] of [[34,45],[35,45],[36,35],[95,35]]) {
+for (const [remaining, restored] of [[34,52],[35,52],[36,40],[49,40],[50,35],[95,35]]) {
   const state = battle(0);
   const target = state.party[1];
   target.hp = remaining;
   target.maxHp = 100;
   state.party[0].hp = 0;
   assert.ok(act(state,'cast',{slot:3}).ok);
-  assert.equal(target.hp,Math.min(100,remaining+percent));
+  assert.equal(target.hp,Math.min(100,remaining+restored));
   assert.equal(state.party[0].hp,0);
   assert.equal(state.lastEvent.targetSlot,1);
   assert.equal(state.party[3].cd,13);
   assert.equal(act(state,'cast',{slot:3}).ok,false);
 }
 const smart = battle(0);
-act(smart,'hold',{slot:3}); // resume automatic healing
+smart.bestDistance = 200;
+for (const hero of smart.party.slice(0,3)) assert.ok(act(smart,'hold',{slot:hero.slot}).ok);
+// Isolate the primary skill's auto-heal threshold from the independent party heal.
+smart.party[3].skillTimers = {secondary:9,ultimate:27};
 smart.party[1].maxHp = 100;
 smart.party[1].hp = 65;
 advance(smart,0.05);

@@ -1,5 +1,5 @@
-import { getDungeon } from './dungeons.js';
-import { drawDistrict, districtFoe } from './dungeon-art.js';
+import { getDungeon } from './dungeons.js?v=20261215-r2';
+import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-r2';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
@@ -304,15 +304,19 @@ function plantTuft(c,s){
 function sceneEvents(){
   return {seq:null,effects:[]};
 }
-export function createScene(canvas){
+export function createScene(canvas, {stageArt = null} = {}){
   const c=canvas.getContext('2d',{alpha:false});
-  const query=new URLSearchParams(window.location.search);
-  const companion=(query.get('preview')==='1'||query.get('dev')==='all') ? new Image() : null;
-  if(companion) companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
+  const companion=new Image();
+  companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
   const backdrop=document.createElement('canvas');
   const landscape=document.createElement('canvas');
   const terrain=landscape.getContext('2d',{alpha:false});
   let landscapeTravel=NaN;
+  const stageImage=stageArt ? new Image() : null;
+  if(stageImage) {
+    stageImage.onload=()=>{landscapeTravel=NaN;};
+    stageImage.src=stageArt;
+  }
   const props=new Map();
   const view={w:0,h:0,dpr:0};
   const events=sceneEvents();
@@ -359,7 +363,12 @@ export function createScene(canvas){
     if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045){
       landscapeTravel=travel;
       terrain.setTransform(dpr,0,0,dpr,0,0);
-      if(dungeon.index){
+      if(stageImage?.naturalWidth){
+        // Cover the actual battle canvas while preserving the painted aspect ratio.
+        const fit=Math.max(w/stageImage.naturalWidth,h/stageImage.naturalHeight);
+        const width=stageImage.naturalWidth*fit, height=stageImage.naturalHeight*fit;
+        terrain.drawImage(stageImage,(w-width)*.5,(h-height)*.55,width,height);
+      }else if(dungeon.index){
         drawDistrict(terrain,w,h,dungeon.id,travel,(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z));
       }else{
       terrain.drawImage(backdrop,0,0,w,h);
@@ -407,15 +416,18 @@ export function createScene(canvas){
     party.forEach((member,i)=>{
       const slot=Number.isInteger(member.slot)?member.slot:i, front=slot<2;
       const z=travel+(front?3.7:1.0), x=(slot%2===0?-1:1)*(front?1.14:.93);
-      const p=project(pathX(z)+x,terrainHeight(x,z),z);
+      const p=stageArt
+        ? [w * ((front ? .34 : .23) + (slot % 2) * .23), h * (front ? .73 : .93), Math.min(h*.095,w*.075)]
+        : project(pathX(z)+x,terrainHeight(x,z),z);
       pos[slot]=p;
       objects.push({z,draw:()=>{
         if(state.enemy?.windup>0&&member.row===state.enemy.targetRow){
-          ring(c,p[0],p[1],p[2]*.57,p[2]*.19,'#e9a36e',1.6);
+          if(stageArt) ring(c,p[0],p[1],p[2]*.68,p[2]*.22,'#3b1d23',5);
+          ring(c,p[0],p[1],p[2] * (stageArt ? .68 : .57),p[2] * (stageArt ? .22 : .19),stageArt ? '#ffcf70' : '#e9a36e',stageArt ? 2.7 : 1.6);
         }
         const fx=events.effects.find(e=>e.slot===slot&&now-e.t<.5&&['attack','cast'].includes(e.type));
         const beat=fx?Math.sin(Math.max(0,now-fx.t)*Math.PI/.5):0;
-        const s=Math.min(p[2]*.061,h*.004);
+        const s=Math.min(p[2]*.061,h * (stageArt ? .0059 : .004));
         c.save(); c.translate(p[0],p[1]-beat*s*3);c.scale(s,s);
         if(member.id==='yaocen'&&fx?.type==='cast'&&!lowMotion){
           c.translate((ep[0]-p[0])*beat*.18/s,(ep[1]-p[1])*beat*.18/s);
@@ -432,7 +444,9 @@ export function createScene(canvas){
     });
     const foe=state.enemy, untilEncounter=Math.max(0,(Number(state.stage)||1)*100-(Number(state.distance)||0));
     const foeZ=travel+11.9+(walking?Math.min(32,untilEncounter*.28):0);
-    const ep=project(pathX(foeZ)+.1,terrainHeight(.1,foeZ),foeZ);
+    const ep=stageArt
+      ? [w*.72,h*.66,Math.min(h*.080,w*.067)]
+      : project(pathX(foeZ)+.1,terrainHeight(.1,foeZ),foeZ);
     if(fighting&&foe||walking){
       objects.push({z:foeZ,draw:()=>{
         const elite=foe?!!foe.elite:state.stage%3===0, wind=Number(foe?.windup)>0;
@@ -443,7 +457,7 @@ export function createScene(canvas){
         else beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));
         c.restore();
         if(wind&&foe.tell){
-          const label=foe.tell,ly=Math.max(14,ep[1]-s*48);
+          const label=foe.tell,ly=Math.max(stageArt?42:14,ep[1]-s*48);
           c.save();c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';
           const tw=c.measureText(label).width+12;
           c.fillStyle='#263235ed';c.fillRect(ep[0]-tw/2,ly-7,tw,14);
@@ -454,7 +468,7 @@ export function createScene(canvas){
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
     // A trailing companion occupies the gap below the rear row during marches.
     // Very short playfields leave this area to the distance and pause controls.
-    if(walking && h>=200 && companion?.naturalWidth && pos[2] && pos[3]){
+    if(walking && h>=200 && companion.naturalWidth && pos[2] && pos[3]){
       const size=Math.min(35,Math.max(24,h*.095));
       const x=Math.max(w*.37,Math.min(w*.63,(pos[2][0]+pos[3][0])*.5));
       const behindShadow=p=>p[1]+Math.min(p[2]*.061,h*.004)*3.4;

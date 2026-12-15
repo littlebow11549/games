@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createState,advance} from '../js/model.js';
 import {sideCommand,tickSide} from '../js/side-expeditions.js';
 for(const [type,route,coins] of [['boss',null,25],['supply',null,40],['explore','spring',20],['explore','vault',40]]) {
-  const state=createState();state.preview=true;
+  const state=createState();
   state.distance=41;
   const field=JSON.stringify([state.party,state.phase,state.distance,state.bestDistance,state.tickets,state.victories,state.stage]);
   assert.ok(sideCommand(state,'sideStart',{type}).ok);
@@ -29,9 +29,8 @@ for(const [type,route,coins] of [['boss',null,25],['supply',null,40],['explore',
   assert.ok(reloaded.distance>41);
 }
 const regular=createState();
-assert.equal(sideCommand(regular,'sideStart',{type:'boss'}).ok,false);
-regular.preview=true;
-sideCommand(regular,'sideStart',{type:'boss'});
+assert.equal(sideCommand({...regular,readOnly:true},'sideStart',{type:'boss'}).ok,false);
+assert.ok(sideCommand(regular,'sideStart',{type:'boss'}).ok);
 assert.equal(sideCommand(regular,'sideRoute',{route:'vault'}).ok,false);
 assert.ok(sideCommand(regular,'sideLeave').ok);
 assert.equal(regular.coins,0);

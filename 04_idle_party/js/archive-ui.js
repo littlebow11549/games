@@ -1,105 +1,63 @@
-import { ARCHIVE, archivePage, relatedEntries, previewPath } from './archive.js';
+import {ROSTER} from './model.js?v=20261215-r2';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-r2';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261215-r2';
 
-export function mountArchive(container, initialSourceId) {
+export function mountHeroGuide(container, selectedId) {
   const section = document.createElement('section');
   section.className = 'archive-library';
-  container.replaceChildren(section);
-  const toolbar = document.createElement('div');
-  toolbar.className = 'archive-toolbar';
-  const query = document.createElement('input');
-  query.type = 'search';
-  query.placeholder = '搜尋名稱、招式或圖號';
-  query.setAttribute('aria-label', query.placeholder);
-  const filter = document.createElement('select');
-  filter.setAttribute('aria-label', '篩選典藏類別');
-  for (const label of ['全部', '角色設定', '招式與分鏡', '原畫', '短片', '設計資料', 'RAINBOW', 'UR', 'SSR', 'SR', 'R', 'N']) {
-    filter.add(new Option(label, label));
-  }
-  toolbar.append(query, filter);
-  const results = document.createElement('div');
+  const grid = document.createElement('div');
+  grid.className = 'archive-grid';
+  grid.setAttribute('aria-label', '角色列表');
   const details = document.createElement('article');
   details.className = 'archive-details';
-  section.append(toolbar, results, details);
-  let page = 0;
+  section.append(grid, details);
+  container.replaceChildren(section);
+  const buttons = new Map();
 
-  function element(tag, content, cls) {
-    const node = document.createElement(tag);
-    node.textContent = content;
-    if (cls) node.className = cls;
-    return node;
-  }
-  function button(label, fn) {
-    const node = element('button', label);
-    node.type = 'button';
-    node.addEventListener('click', fn);
-    return node;
-  }
-  function showEntry(entry) {
-    toolbar.hidden = results.hidden = true;
+  function showHero(hero) {
+    grid.hidden = true;
     details.hidden = false;
-    const back = button('‹ 返回列表', () => { draw(); results.querySelector('[data-id="' + entry.id + '"]')?.focus(); });
-    const heading = element('h3', entry.title);
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = '‹ 返回角色列表';
+    back.onclick = () => {
+      details.hidden = true;
+      grid.hidden = false;
+      buttons.get(hero.id).focus();
+    };
+    const heading = document.createElement('h3');
+    heading.textContent = hero.name;
     heading.tabIndex = -1;
-    details.replaceChildren(back, element('small', '#' + entry.code + '　' + entry.kind), heading);
-    const img = document.createElement('img');
-    img.src = previewPath(entry);
-    img.alt = entry.title + '的局部畫面';
-    img.className = 'archive-detail-image';
-    details.append(img);
-    if (entry.kind === '短片') {
-      const frames = document.createElement('div');
-      frames.className = 'archive-frame-nav';
-      const controls = [2, 5, 8].map((seconds, i) => button(seconds + ' 秒', () => {
-        img.src = previewPath(entry, i);
-        controls.forEach((node, j) => node.setAttribute('aria-pressed', String(j === i)));
-      }));
-      controls.forEach((node, i) => node.setAttribute('aria-pressed', String(i === 0)));
-      frames.append(...controls);
-      details.append(frames);
-    }
-    if (entry.note) details.append(element('p', entry.note));
-    if (entry.rarity) details.append(element('p', '原稿稀有度　' + entry.rarity));
-    if (entry.rarity === 'RAINBOW') details.append(element('p', '首版典藏展示'));
-    const related = relatedEntries(entry);
-    if (related.length) {
-      details.append(element('h4', '同名相關稿件'));
-      for (const other of related) details.append(button('#' + other.code + '　' + other.title, () => showEntry(other)));
-    }
+    const role = document.createElement('small');
+    role.textContent = hero.rarity + '　' + hero.role + '　' +
+      (hero.rarity === 'RAINBOW' ? '圖鑑限定' : hero.row === 'front' ? '前排' : '後排');
+    const image = document.createElement('img');
+    image.className = 'archive-detail-image';
+    image.alt = hero.name + '角色卡面';
+    image.src = cardArt(hero.id);
+    const skills = document.createElement('div');
+    skills.innerHTML = renderSkillBook(hero);
+    details.replaceChildren(back, heading, role, image, skills);
     heading.focus();
   }
-  function draw() {
-    details.hidden = true;
-    toolbar.hidden = results.hidden = false;
-    const { items, count, pages } = archivePage(query.value, filter.value, page);
-    const status = element('p', '共 ' + count + ' 件' + (count ? '　·　第 ' + (page + 1) + ' / ' + pages + ' 頁' : ''));
-    status.setAttribute('role', 'status');
-    results.replaceChildren(status);
-    if (!items.length) { results.append(element('p', '找不到相符的設定稿。')); return; }
-    const grid = document.createElement('div');
-    grid.className = 'archive-grid';
-    for (const entry of items) {
-      const card = button('', () => showEntry(entry));
-      card.dataset.id = entry.id;
-      const image = document.createElement('img');
-      image.src = previewPath(entry);
-      image.loading = 'lazy';
-      image.alt = '';
-      card.append(image, element('small', '#' + entry.code + '　' + (entry.rarity || entry.kind)), element('strong', entry.title));
-      grid.append(card);
-    }
-    const pager = document.createElement('div');
-    pager.className = 'archive-pager';
-    const prev = button('上一頁', () => { page--; draw(); query.focus(); });
-    const next = button('下一頁', () => { page++; draw(); query.focus(); });
-    prev.disabled = page === 0;
-    next.disabled = page + 1 >= pages;
-    pager.append(prev, next);
-    results.append(grid, pager);
+
+  for (const hero of ROSTER) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.guideId = hero.id;
+    const image = document.createElement('img');
+    image.alt = '';
+    image.src = cardPortrait(hero.id);
+    const role = document.createElement('small');
+    role.textContent = hero.rarity + '　' + hero.role;
+    const name = document.createElement('strong');
+    name.textContent = hero.name;
+    button.append(image, role, name);
+    button.onclick = () => showHero(hero);
+    buttons.set(hero.id, button);
+    grid.append(button);
   }
-  const reset = () => { page = 0; draw(); };
-  query.addEventListener('input', reset);
-  filter.addEventListener('change', reset);
-  draw();
-  const selected = ARCHIVE.find(entry => entry.id === Number(initialSourceId));
-  if (selected) showEntry(selected);
+  details.hidden = true;
+  const initial = ROSTER.find(hero => hero.id === selectedId);
+  if (initial) showHero(initial);
 }

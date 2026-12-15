@@ -81,3 +81,36 @@
   #panel-body .side-chosen .side-preview {border:3px solid Highlight}
   #panel-body .side-route-row button:focus-visible {outline:3px solid Highlight;outline-offset:-5px}
 }
+
+/* The arena, checkpoint cards and receipts use the art of the actual route. */
+.side-arena,.side-location,.side-result-scene,.side-route-choices button {position:relative;isolation:isolate;overflow:hidden;border-radius:10px;background:#282139}
+.side-arena canvas.side-field {display:block;width:100%;height:clamp(182px,29dvh,266px);border-radius:0}
+.side-run-heading,.side-result-caption {position:absolute;left:0;right:0;color:white;text-shadow:0 1px 3px #000b;pointer-events:none}
+.side-run-heading {top:0;padding:6px 11px 14px;background:linear-gradient(180deg,#18142fe0,transparent);line-height:1.2}
+.side-run-heading small,.side-result-caption small {color:#ffe1a5;font-weight:700;font-size:11px}
+.side-run-heading h3 {font-size:clamp(15px,4.4vw,19px)}
+.side-enemy.side-telling {background:#fff1d4;box-shadow:inset 3px 0 #a45719}
+.side-enemy.side-telling .side-warning {font-weight:750;color:#763514}
+.side-location img,.side-result-scene img {display:block;width:100%;object-fit:cover}
+.side-location img {height:clamp(142px,24dvh,214px)}
+.side-choice-heading h3 {font-size:1.12rem}
+.side-choice-heading p,.side-retreat {color:#484460;font-size:.9rem}
+.side-route-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel-body .side-route-choices button {width:100%;min-width:0;min-height:126px;aspect-ratio:1.15;display:grid;align-items:end;text-align:left;color:#fff;border:2px solid #5b506e;padding:0}
+.side-route-choices img {grid-area:1 / 1;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-1}
+.side-route-choices span {display:grid;gap:2px;padding:22px 8px 8px;background:linear-gradient(transparent,#19162eea 48%);text-shadow:0 1px 3px #000}
+.side-route-choices strong {font-size:1.13rem}
+.side-route-choices small {color:#f8edcf;font-size:.73rem;line-height:1.45}
+.side-result {display:grid;gap:12px}
+.side-result-scene img {height:clamp(195px,34dvh,301px)}
+.side-result-caption {bottom:0;padding:35px 15px 13px;background:linear-gradient(transparent,#15132dee)}
+.side-result-caption h3 {font-size:1.85rem;line-height:1.15}
+.side-result[data-result=defeat] .side-result-scene img {filter:grayscale(.55) brightness(.72)}
+.side-result[data-result=defeat] .side-result-caption small {color:#ded9ec}
+.side-payout {display:grid;grid-template-columns:34% 1fr;border:1px solid #c2ad7a;border-radius:9px;overflow:hidden;background:#fcf6e6;color:#3e2d21}
+.side-payout>img {width:100%;height:100%;min-height:108px;object-fit:cover}
+.side-payout>div {display:grid;align-content:center;padding:9px 12px;gap:1px}
+.side-payout strong {font-size:1.25rem}.side-payout span,.side-payout p {font-size:.82rem}
+.side-retreat {padding:8px 4px}
+@media(max-height:480px) { .side-arena canvas.side-field {height:146px} }
+.side-arena+.side-enemy {position:sticky;top:0;z-index:2}

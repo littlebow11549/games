@@ -1,6 +1,6 @@
-import {tickSide, sideCommand} from './side-expeditions.js';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=atlas-1';
-import {prepareDailyClaim} from './daily-rewards.js';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261215-r2';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261215-r2';
+import {prepareDailyClaim} from './daily-rewards.js?v=20261215-r2';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
 function requestWebLock(key, waiting, signal, execute) {
@@ -75,15 +75,12 @@ export async function openSession({dev = false, preview = false} = {}) {
         // The original version-one saves predate the simulated star-stone wallet.
         saved.stones ??= 0;
         if (dev) saved.owned = reviewOwned(saved.owned);
-        if (preview || dev) saved.preview = true;
-        else delete saved.preview;
+        delete saved.preview;
         return normalizeTraining(saved);
       }
       throw new Error('遠征存檔版本無法讀取');
     }
-    const initial = createState(dev);
-    if (preview || dev) initial.preview = true;
-    return initial;
+    return createState(dev);
   };
   const writable = () => writer && !closed && (!lease || lease.valid());
   function save(candidate = state) {
@@ -147,7 +144,7 @@ export async function openSession({dev = false, preview = false} = {}) {
 
   return {
     snapshot() {
-      return {...state, storageFailure, previewFeatures:preview || dev, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
     tick(seconds) {
       if (!writable() || document.hidden || !Number.isFinite(seconds) || seconds <= 0) return;
@@ -168,7 +165,6 @@ export async function openSession({dev = false, preview = false} = {}) {
     command(type, payload = {}) {
       if (!writable()) return {ok:false, message:'另一個分頁正在遠征'};
       if (type === 'claimDaily' || type === 'trainMax') {
-        if (!dev && !preview) return {ok:false, message:'此功能尚在試玩中'};
         const action = type === 'claimDaily' ? prepareDailyClaim(state) : prepareMaxTraining(state, payload);
         if (!action.ok) return action;
         // Publish all balance, progression and receipt changes together after a successful write.
@@ -181,19 +177,14 @@ export async function openSession({dev = false, preview = false} = {}) {
         state = action.next;
         return {ok:true, message:action.message};
       }
-      if (preview || dev || type.startsWith('side')) {
-        const next=structuredClone(state);
-        const action=type.startsWith('side')?sideCommand(next,type,payload):act(next,type,payload);
-        if (!action.ok) return action;
-        try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }
-        catch { return {ok:false,message:'存檔失敗，請再試一次'}; }
-        storageFailure=false;
-        state=next;
-        return action;
-      }
-      const result = act(state, type, payload);
-      if (result.ok) save();
-      return result;
+      const next=structuredClone(state);
+      const action=type.startsWith('side')?sideCommand(next,type,payload):act(next,type,payload);
+      if (!action.ok) return action;
+      try { if (!save(next)) return {ok:false,message:'目前無法寫入存檔'}; }
+      catch { return {ok:false,message:'存檔失敗，請再試一次'}; }
+      storageFailure=false;
+      state=next;
+      return action;
     },
     async close() {
       if (closed) return;

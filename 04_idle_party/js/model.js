@@ -1,11 +1,11 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
-import {recommendFormation} from './formation.js?v=atlas-1';
-import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js';
-import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js';
-import {DUNGEONS, getDungeon} from './dungeons.js';
-import {STONES_PER_DRAW, topUp} from './shop.js';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js';
+import {recommendFormation} from './formation.js?v=20261215-r2';
+import {getExtraSkill, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-r2';
+import {migrateRecruitCopies, recordRecruit, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-r2';
+import {DUNGEONS, getDungeon} from './dungeons.js?v=20261215-r2';
+import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-r2';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261215-r2';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261215-r2';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -242,7 +242,7 @@ export function refreshCombatMember(hero) {
 }
 
 function castExtra(state, hero, skill) {
-  if (!skill || !state.preview || hero.rarity === 'RAINBOW' || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
+  if (!skill || hero.rarity === 'RAINBOW' || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
   const enemy = state.enemy;
   const power = normalAttack(state, hero);
   let ally;
@@ -293,7 +293,7 @@ function cast(state, hero, id = 'primary') {
       const ally = weakestAlly(state);
       let fraction = 0.2;
       if (hero.id === 'kuroha') fraction = ally.hp / ally.maxHp <= 0.35 ? 0.45 : 0.35;
-      heal(ally, fraction, state.preview ? hero.id : null);
+      heal(ally, fraction, hero.id);
       targetSlot = ally.slot;
       break;
     }
@@ -305,18 +305,18 @@ function cast(state, hero, id = 'primary') {
   }
   hero.cd = Math.max(1, hero.cdMax + starPassives(state, hero.id).cooldown);
   emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot, targetSlot);
-  if (state.preview) state.lastEvent.skillId = 'primary';
+  state.lastEvent.skillId = 'primary';
   return true;
 }
 
 function hit(state, hero, amount) {
   const shield = hero.row === 'front' && state.shield > 0;
-  const ward = state.preview && hero.ward > 0;
-  const guard = gearBonus(state, hero.id, 'guard') + (state.preview && hero.id === 'pot' ? 2 : 0);
+  const ward = hero.ward > 0;
+  const guard = gearBonus(state, hero.id, 'guard') + (hero.id === 'pot' ? 2 : 0);
   const damage = Math.max(1, Math.round(amount * (ward ? 0.5 : shield ? 0.65 : 1) * starPassives(state, hero.id).incoming) - guard);
   hero.hp = Math.max(0, hero.hp - damage);
   if (ward) hero.ward = 0;
-  if (state.preview && hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
+  if (hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
     heal(hero, 0.25, 'medic');
     hero.rescue = 0;
   }
@@ -352,12 +352,11 @@ function releaseBossSkill(state, living) {
 }
 
 function autoCast(state, hero) {
-  if (hero.hold || (state.preview && !isSkillAutoUnlocked(state))) return;
+  if (hero.hold || !isSkillAutoUnlocked(state)) return;
   const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : 0;
   if (hero.cd <= 0 && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
     if (cast(state, hero)) return;
   }
-  if (!state.preview) return;
   const wounded = state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.85);
   for (const id of ['secondary', 'ultimate']) {
     const skill = getExtraSkill(hero, id);
@@ -383,7 +382,6 @@ export function simulate(state, dt) {
   if (state.phase === 'defeat') return;
   for (const hero of state.party) {
     hero.cd = Math.max(0, hero.cd - dt);
-    if (!state.preview) continue;
     if (hero.ward > 0) hero.ward = Math.max(0, hero.ward - dt);
     if (hero.rescue > 0) hero.rescue = Math.max(0, hero.rescue - dt);
     if (hero.skillTimers) {
@@ -410,13 +408,13 @@ export function simulate(state, dt) {
     autoCast(state, hero);
     hero.attackTimer -= dt;
     if (hero.attackTimer <= 0 && enemy.hp > 0) {
-      const pierces = state.preview && hero.id === 'yaocen';
+      const pierces = hero.id === 'yaocen';
       const armor = enemy.mechanic === 'armor' && !pierces ? 0.5 : 1;
-      const attack = normalAttack(state, hero) + (state.preview ? innateAttackBonus(state, hero) : 0);
+      const attack = normalAttack(state, hero) + innateAttackBonus(state, hero);
       enemy.hp -= Math.round(attack * (state.mark > 0 ? 1.25 : 1) * armor);
       let interval = hero.id.startsWith('runner') ? 0.85 : 1.55;
-      if (state.preview && hero.id === 'runner') interval = 0.78;
-      if (state.preview && hero.id === 'runner-sr') interval = 0.72;
+      if (hero.id === 'runner') interval = 0.78;
+      if (hero.id === 'runner-sr') interval = 0.72;
       hero.attackTimer = interval * starPassives(state, hero.id).attackInterval;
       emit(state, 'attack', hero.name + ' 普攻', hero.slot);
     }
@@ -518,7 +516,7 @@ export function act(state, type, payload = {}, random = Math.random) {
   switch (type) {
     case 'hold':
       if (!hero) return fail('未選擇隊員');
-      if (state.preview && !isSkillAutoUnlocked(state)) return fail('首通 200 m 後可切換自動與留招');
+      if (!isSkillAutoUnlocked(state)) return fail('首通 200 m 後可切換自動與留招');
       hero.hold = !hero.hold;
       return success(hero.hold ? '關鍵招式已預留' : '恢復自動施放');
     case 'cast': {

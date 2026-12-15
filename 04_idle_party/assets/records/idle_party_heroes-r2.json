@@ -1,0 +1,382 @@
+{
+  "artist": "ImageGen",
+  "edition": "20261215-R2",
+  "coordinates": "原生像素，左上為原點，依左、上、右、下記錄，不含右與下邊界。",
+  "masters": [
+    {
+      "file": "source/pic/atlas/star-journey-heroes-r2-wayfarers.png",
+      "nativeSize": [
+        1774,
+        887
+      ],
+      "sha256": "b5164c47dcc3aae925f40bc15cc13bd34f2d9a0aeb05bbd024a2e371119299e6"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-heroes-r2-trail.png",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "sha256": "e8a16ccc807b1f6198f0d16be8a1d9e2480bdacb3d22c9d2cb5febd8215e9415"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-heroes-r2-specialists.png",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "sha256": "5d4a076c0050f0fdef1127963610952b7936eaf3f4be5ce7e61f279d0d3a6dd8"
+    },
+    {
+      "file": "source/pic/atlas/star-journey-heroes-r2-celestial.png",
+      "nativeSize": [
+        1536,
+        1024
+      ],
+      "sha256": "649e9bf96e7100dad5eb3b70a93058964dd91cdcc3231f5c6372fb4606168e4c"
+    }
+  ],
+  "heroes": {
+    "pot": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-wayfarers.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/pot-card.webp",
+        "nativeSize": [
+          591,
+          887
+        ],
+        "sha256": "1c67795a5f66e8ad9095cd9b21429141b618e932b9feb8eeedde4dd4515849da",
+        "crop": [
+          0,
+          0,
+          591,
+          887
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/pot-face.webp",
+        "nativeSize": [
+          338,
+          338
+        ],
+        "sha256": "8431734dbf8900f719a8ff12a7fb777e4bf0ec23df6afd6f84fbc0e119bb8112",
+        "crop": [
+          76,
+          38,
+          414,
+          376
+        ]
+      }
+    },
+    "bear": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-trail.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/bear-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "ccf0adb25c2f6e103475719363265fe21ab23050012397806a0e9bb4f459aa90",
+        "crop": [
+          0,
+          0,
+          512,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/bear-face.webp",
+        "nativeSize": [
+          360,
+          360
+        ],
+        "sha256": "36e027d304bd6313e356597e631df46c3cfd05210aa82f8f9a07a6527337731c",
+        "crop": [
+          117,
+          82,
+          477,
+          442
+        ]
+      }
+    },
+    "flag": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-wayfarers.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/flag-card.webp",
+        "nativeSize": [
+          590,
+          887
+        ],
+        "sha256": "b13334e31fff8ad5f6dea5d6a73b2d04748eccb7fb6f9ba547eb1df83f580360",
+        "crop": [
+          592,
+          0,
+          1182,
+          887
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/flag-face.webp",
+        "nativeSize": [
+          318,
+          318
+        ],
+        "sha256": "9c5f135e1559e72570c272a99000f0bee652501bba2c49c4e57bfc839e26adde",
+        "crop": [
+          621,
+          22,
+          939,
+          340
+        ]
+      }
+    },
+    "medic": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-wayfarers.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/medic-card.webp",
+        "nativeSize": [
+          590,
+          887
+        ],
+        "sha256": "acf5ecc8b3cef28c49825ac9213874297a6b4081b2800e609371e728251e46f7",
+        "crop": [
+          1184,
+          0,
+          1774,
+          887
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/medic-face.webp",
+        "nativeSize": [
+          338,
+          338
+        ],
+        "sha256": "8b89151abf2d4fa4c4c6fa7ce9de615effeb76fc4a6bab08846080d91eb3eef6",
+        "crop": [
+          1370,
+          39,
+          1708,
+          377
+        ]
+      }
+    },
+    "runner": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-trail.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/runner-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "2bc340f4a432854765531e5474c07432cbc7a8be1a2d6035449ad9be7e1383cb",
+        "crop": [
+          512,
+          0,
+          1024,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/runner-face.webp",
+        "nativeSize": [
+          370,
+          370
+        ],
+        "sha256": "f3a748e84a0bd72cff3f2931a1bec2378a583d5078c6eeeca9140190d6f07e7c",
+        "crop": [
+          602,
+          100,
+          972,
+          470
+        ]
+      }
+    },
+    "nilo": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-specialists.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/nilo-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "b9dbf309bf88147d08a6d8fd964b03540e9693da2edae401072112e54d8f1ff3",
+        "crop": [
+          0,
+          0,
+          512,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/nilo-face.webp",
+        "nativeSize": [
+          352,
+          352
+        ],
+        "sha256": "e8c6262280720a262996d1b15961d424e043278b114df838db9946decfde87f0",
+        "crop": [
+          72,
+          72,
+          424,
+          424
+        ]
+      }
+    },
+    "runner-sr": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-trail.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/runner-sr-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "1f9a80d0fac1f282e6b4da87e6d728b18179c71f764e24ac9ec259b1d3f2d74f",
+        "crop": [
+          1024,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/runner-sr-face.webp",
+        "nativeSize": [
+          390,
+          390
+        ],
+        "sha256": "6b2c5aa6cdaac063882897fa3172b483b4c4ae86287ee2e79af7f3b0f818a3e4",
+        "crop": [
+          1100,
+          76,
+          1490,
+          466
+        ]
+      }
+    },
+    "neon": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-specialists.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/neon-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "0f92f543b86f0aeef873fa188d22cd38c7728c0f32ccb6517dfcfd190060fee5",
+        "crop": [
+          512,
+          0,
+          1024,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/neon-face.webp",
+        "nativeSize": [
+          352,
+          352
+        ],
+        "sha256": "102e3541ade3d43e3502b0de545e6b4574b8f5407fe0ba3a3b571aa418f2a777",
+        "crop": [
+          600,
+          43,
+          952,
+          395
+        ]
+      }
+    },
+    "yaocen": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-specialists.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/yaocen-card.webp",
+        "nativeSize": [
+          512,
+          1024
+        ],
+        "sha256": "96ffda957529a1361b0cbfc4ed4f32b26a7b7bd7524c0d4fb6496830e4a98946",
+        "crop": [
+          1024,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/yaocen-face.webp",
+        "nativeSize": [
+          352,
+          352
+        ],
+        "sha256": "8a7b90a47b4d4f53505ab0d68de6c8f54c8439ca337a84332d4505be85a57b1e",
+        "crop": [
+          1156,
+          76,
+          1508,
+          428
+        ]
+      }
+    },
+    "kuroha": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-celestial.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/kuroha-card.webp",
+        "nativeSize": [
+          768,
+          1024
+        ],
+        "sha256": "42ff644f11a90b2316aab932f61820ffc374715828fe8653218711dba9d44e71",
+        "crop": [
+          0,
+          0,
+          768,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/kuroha-face.webp",
+        "nativeSize": [
+          406,
+          406
+        ],
+        "sha256": "fde379e4b0bd4fff3ffa3b8ac1e88b9255d3e21f9b62a22021652e9279680d65",
+        "crop": [
+          181,
+          99,
+          587,
+          505
+        ]
+      }
+    },
+    "queen": {
+      "master": "source/pic/atlas/star-journey-heroes-r2-celestial.png",
+      "card": {
+        "file": "runtime/pic/heroes-r2/queen-card.webp",
+        "nativeSize": [
+          768,
+          1024
+        ],
+        "sha256": "9a3ac9f8acfe525f5909e0bdfe8a0004ce830d8001fb5410db6402843c6e95d5",
+        "crop": [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      },
+      "face": {
+        "file": "runtime/pic/heroes-r2/queen-face.webp",
+        "nativeSize": [
+          428,
+          428
+        ],
+        "sha256": "f4628abb86a117c4fd5dd08dce83843b7b53234e733e46d833d8243b10665443",
+        "crop": [
+          947,
+          79,
+          1375,
+          507
+        ]
+      }
+    }
+  }
+}

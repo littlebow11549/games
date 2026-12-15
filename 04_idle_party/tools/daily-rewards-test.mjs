@@ -21,7 +21,7 @@ old.coins = 42;
 old.bestDistance = 300;
 old.stage = 4;
 old.tickets = 3;
-storage.set('idle_party.save.preview.v1', JSON.stringify(old));
+storage.set('idle_party.save.v1', JSON.stringify(old));
 let now = Date.parse('2026-12-14T15:59:59.999Z');
 const realNow = Date.now;
 Date.now = () => now;
@@ -32,21 +32,21 @@ async function open(options) {
   return session;
 }
 try {
-  const live = await open();
-  assert.equal(live.command('claimDaily').ok, false);
-  assert.equal(live.command('trainMax', {id:'pot'}).ok, false);
   const preview = await open({preview:true});
-  const second = await open({preview:true});
+  const live = await open();
+  assert.equal(live.command('skipElite').ok, false);
+  assert.equal(live.command('visitDungeon',{index:0}).ok, false);
+  const second = await open();
   assert.equal(second.snapshot().readOnly, true);
   assert.equal(second.command('claimDaily').ok, false);
   assert.match(renderDailyRewards(second.snapshot()), /data-claim-daily disabled/);
-  assert.equal(preview.command('claimDaily').ok, true);
-  assert.equal(preview.command('claimDaily').ok, false);
-  assert.equal(preview.snapshot().coins, 62);
-  assert.equal(preview.snapshot().stage, 4);
-  assert.equal(preview.snapshot().tickets, 3);
+  assert.equal(live.command('claimDaily').ok, true);
+  assert.equal(live.command('claimDaily').ok, false);
+  assert.equal(live.snapshot().coins, 62);
+  assert.equal(live.snapshot().stage, 4);
+  assert.equal(live.snapshot().tickets, 3);
 
-  await preview.close();
+  await live.close();
   for (let i = 0; i < 100 && second.snapshot().readOnly; i++)
     await new Promise(resolve => setTimeout(resolve, 5));
   assert.equal(second.snapshot().readOnly, false);
@@ -58,7 +58,7 @@ try {
   rejectWrites = true;
   assert.equal(second.command('claimDaily').ok, false);
   assert.equal(second.snapshot().coins, 62);
-  assert.equal(JSON.parse(storage.get('idle_party.save.preview.v1')).dailyRewards.count, 1);
+  assert.equal(JSON.parse(storage.get('idle_party.save.v1')).dailyRewards.count, 1);
   rejectWrites = false;
   assert.equal(second.command('claimDaily').ok, true);
   now -= 86400000;
@@ -69,23 +69,23 @@ try {
   assert.equal(second.snapshot().coins, 102);
   const quote = getMaxTrainingQuote(second.snapshot(), 'pot');
   assert.deepEqual([quote.levels, quote.cost, quote.targetLevel], [4,90,5]);
-  const stored = storage.get('idle_party.save.preview.v1');
+  const stored = storage.get('idle_party.save.v1');
   rejectWrites = true;
   assert.equal(second.command('trainMax', quote).ok, false);
   assert.equal(second.snapshot().coins, 102);
   assert.equal(second.snapshot().party[0].level, 1);
-  assert.equal(storage.get('idle_party.save.preview.v1'), stored);
+  assert.equal(storage.get('idle_party.save.v1'), stored);
   rejectWrites = false;
   assert.equal(second.command('trainMax', quote).ok, true);
   assert.equal(second.command('trainMax', quote).ok, false);
   assert.equal(second.snapshot().party[0].level, 5);
   assert.equal(second.snapshot().coins, 12);
-  assert.equal(JSON.parse(storage.get('idle_party.save.preview.v1')).party[0].level, 5);
+  assert.equal(JSON.parse(storage.get('idle_party.save.v1')).party[0].level, 5);
   const dev = await open({dev:true,preview:true});
   assert.equal(dev.command('claimDaily').ok, true);
   assert.equal(dev.snapshot().dailyRewards.count, 1);
-  assert.equal(live.snapshot().coins, 0);
-  assert.equal(live.snapshot().dailyRewards, undefined);
+  assert.equal(preview.snapshot().coins, 0);
+  assert.equal(preview.snapshot().dailyRewards, undefined);
 } finally {
   rejectWrites = false;
   for (const session of sessions.reverse()) await session.close();

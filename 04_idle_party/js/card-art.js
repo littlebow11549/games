@@ -1,4 +1,9 @@
-// Playable card illustrations and source archive crops have separate uses.
+const artDirectory = 'assets/runtime/pic/heroes-r2/';
+
 export function cardPortrait(id) {
-  return 'assets/runtime/pic/atlas/'+id+'.webp';
+  return artDirectory + id + '-face.webp';
+}
+
+export function cardArt(id) {
+  return artDirectory + id + '-card.webp';
 }

@@ -1,4 +1,4 @@
-"""Check preview summon ordering, wallet settlement, rare cards and keyboard return."""
+"""Check summon ordering, full character art, wallet settlement and keyboard return."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from os import getenv
@@ -32,9 +32,15 @@ def verify(browser, url):
     page.evaluate("Math.random = () => 0.999")
     panel.locator('[data-action="draw"]').click()
     expect(journal.locator('.journal-detail[data-rarity="UR"] .journal-name')).to_have_text("梨栖・玄羽")
+    expect(journal.locator(".journal-detail img.journal-art")).to_have_attribute(
+        "src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
     expect(journal.locator(".journal-reward")).to_contain_text("1 星")
     journal.get_by_role("button", name="完成").click()
     expect(panel.locator(".summon-results h3")).to_be_focused()
+    expect(panel.locator(".summon-art")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+    panel.locator('[data-hero-guide="kuroha"]').first.click()
+    expect(panel.locator(".archive-details img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+    panel.locator('.panel-dock [data-destination="draw"]').click()
 
     fund_ten(page)
     page.evaluate("Math.random = () => 0")

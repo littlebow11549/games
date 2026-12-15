@@ -1,4 +1,4 @@
-import { RECORDS } from './archive-data.js';
+import { RECORDS } from './archive-data.js?v=20261215-r2';
 
 export const ARCHIVE = RECORDS.map(([id, title, kind, rarity, note, key]) => ({
   id, code: String(id).padStart(3, '0'), title, kind, rarity, note, key

@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[《星之旅途》驛站遠征 20261215-R1｜版本、試玩路徑與檢驗](handoffs/2026-12-15-star-journey-expeditions.md)
+[《星之旅途》驛站遠征 R2 正式版與全畫面美術複審](handoffs/2026-12-15-star-journey-art-audit.md) · [工單 05、08、10–14 與驗證紀錄](handoffs/2026-12-15-star-journey-expeditions.md)
 
 [《星之旅途》C20 標題鋼琴與 BGM 接入](handoffs/2026-12-14-game04-music.md)
 

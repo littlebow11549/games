@@ -34,5 +34,94 @@
     "runtimeSha256": "de331ece9af5dbb073512123fade51ecf2765a411c997bf9523d4d13f2c89e7c",
     "tool": "ImageGen",
     "reference": "source/pic/reference/idle_party_direction01_triptych.png"
+  },
+  {
+    "part": 1,
+    "chapter": "mist-departure",
+    "tool": "ImageGen",
+    "generatedFile": "exec-bc646de7-0351-4ae4-aeb2-650f9cfa95be.png",
+    "source": "source/pic/story/mist-departure.png",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "sourceSha256": "744f3a824c6735820f3f6098493c34d2f8e8496692c4590244871a116d756dbc",
+    "runtime": "runtime/pic/story/mist-departure.webp",
+    "runtimeSize": [
+      1774,
+      887
+    ],
+    "runtimeBytes": 2337762,
+    "runtimeSha256": "01a7d1d57422ed6b072c3030a6ef5ff1e99296265ca0ddc8b41d51673bf6899e",
+    "crop": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "encoding": "Full native frame, lossless WebP, RGB verified",
+    "references": [
+      "runtime/pic/heroes-r2/flag-card.webp"
+    ]
+  },
+  {
+    "part": 2,
+    "chapter": "bell-answer",
+    "tool": "ImageGen",
+    "generatedFile": "exec-a826df06-21a0-41f8-b27c-ffd4d2304f5c.png",
+    "source": "source/pic/story/bell-answer.png",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "sourceSha256": "352f75087eb0f3828608dfd56ca89d90d5fb22a4998df5dbaa1decedf4db45dc",
+    "runtime": "runtime/pic/story/bell-answer.webp",
+    "runtimeSize": [
+      1774,
+      887
+    ],
+    "runtimeBytes": 2116702,
+    "runtimeSha256": "ec46d79cf4ef472c5d84e88461dedea8ce54afa1ce7da99264e4ddfb64b2bc19",
+    "crop": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "encoding": "Full native frame, lossless WebP, RGB verified",
+    "references": [
+      "runtime/pic/heroes-r2/pot-card.webp",
+      "runtime/pic/heroes-r2/flag-card.webp"
+    ]
+  },
+  {
+    "part": 3,
+    "chapter": "keys-wave",
+    "tool": "ImageGen",
+    "generatedFile": "exec-010c6dd1-094e-4286-9daf-c7aed350b48a.png",
+    "source": "source/pic/story/keys-wave.png",
+    "sourceSize": [
+      1774,
+      887
+    ],
+    "sourceSha256": "36496cdfaf50600810dca1d54ceee0b437691b7ecc24e63c41b99e3652482231",
+    "runtime": "runtime/pic/story/keys-wave.webp",
+    "runtimeSize": [
+      1774,
+      887
+    ],
+    "runtimeBytes": 2411850,
+    "runtimeSha256": "e77390f3931e715c8272c0dbf606a14d949dda6a910f224f5ed4b64d3ef87804",
+    "crop": [
+      0,
+      0,
+      1774,
+      887
+    ],
+    "encoding": "Full native frame, lossless WebP, RGB verified",
+    "references": [
+      "runtime/pic/heroes-r2/medic-card.webp",
+      "runtime/pic/heroes-r2/bear-card.webp"
+    ]
   }
 ]

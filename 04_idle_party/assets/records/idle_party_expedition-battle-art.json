@@ -1,0 +1,128 @@
+{
+  "title": "星之旅途 委託副本六場景",
+  "tool": "OpenAI ImageGen",
+  "generated_at": "2026-12-15T12:19:13+08:00",
+  "origin_file": "exec-eccdf591-da53-412a-aa3b-3e6302bb1461.png",
+  "source": "source/pic/idle_party_expedition_battle01_scenes.png",
+  "sha256": "69eca898be1f06fe22e34c743c5e6e89453db878b90ef59e8897737c00e0ed5d",
+  "bytes": 3378037,
+  "dimensions_px": [
+    1024,
+    1536
+  ],
+  "mode": "RGB",
+  "brief": "原創委託副本場景；2 欄 × 3 列。由左上逐列閱讀，紫銅角痕洞窟、赤銅礦車、雙徑井口、星泉、紫金寶庫、暖光驛站。單格平視略俯角，地標在遠處及兩側，下半中間保留可實際放置敵我的開放地面。",
+  "source_history": "依專案六個場景需求，以文字提示單次重新生成，未輸入或裁用既有遊戲插畫。",
+  "crop": "以原圖左上為 (0,0)，右與下邊界不含，沒有補邊、縮放與重繪。實際分界 x=512、y=512/1024 已核對。",
+  "tiles": [
+    {
+      "id": "boss",
+      "name": "銅角試煉",
+      "file": "runtime/pic/expedition-battle/boss.webp",
+      "crop_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "825a3ef15a7eb671de82af78d5abfb57521b29bdd9ec19ea0e4c48a75052a512",
+      "bytes": 407284,
+      "exact_rgba_match": true
+    },
+    {
+      "id": "supply",
+      "name": "赤銅運礦線",
+      "file": "runtime/pic/expedition-battle/supply.webp",
+      "crop_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "7ac9ce1ccec6241a86fc8c810a1b26cd3893de71dbc7a91f04c305d8cab49800",
+      "bytes": 402608,
+      "exact_rgba_match": true
+    },
+    {
+      "id": "explore",
+      "name": "回聲雙徑",
+      "file": "runtime/pic/expedition-battle/explore.webp",
+      "crop_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "dc3a7c26c37ca056a3fea99b42c20cc2bed8340100f6ff37dab38820e5ebdcd9",
+      "bytes": 423908,
+      "exact_rgba_match": true
+    },
+    {
+      "id": "spring",
+      "name": "星泉庭院",
+      "file": "runtime/pic/expedition-battle/spring.webp",
+      "crop_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "c29e7e0c0f909c9104763a8100bc89e1ac3d563461010d5b968ecfd053235f99",
+      "bytes": 432886,
+      "exact_rgba_match": true
+    },
+    {
+      "id": "vault",
+      "name": "拱門寶庫",
+      "file": "runtime/pic/expedition-battle/vault.webp",
+      "crop_xyxy": [
+        0,
+        1024,
+        512,
+        1536
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "e3ede594e8d6480c5859eca40cef765927456d0c10afd468d60f3f4237ded6ce",
+      "bytes": 418366,
+      "exact_rgba_match": true
+    },
+    {
+      "id": "return",
+      "name": "驛站交件",
+      "file": "runtime/pic/expedition-battle/return.webp",
+      "crop_xyxy": [
+        512,
+        1024,
+        1024,
+        1536
+      ],
+      "size_px": [
+        512,
+        512
+      ],
+      "sha256": "4332089d8b1f6b3c7eabb16512666033b4655c7e05c742872740938013f594bd",
+      "bytes": 382354,
+      "exact_rgba_match": true
+    }
+  ],
+  "review": "角色部核對六個場景順序、地標、中央留白、分界及無文字，並逐張重讀 WebP 全圖 RGBA。實機疊圖與玩家視覺驗收由整合與 QA 追蹤。"
+}

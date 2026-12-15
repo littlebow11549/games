@@ -1,5 +1,5 @@
-import {cardPortrait} from './card-art.js';
-import {drawStarLabel} from './breakthrough.js';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-r2';
+import {drawStarLabel} from './breakthrough.js?v=20261215-r2';
 
 const sheets = 'assets/runtime/pic/journal/';
 const weaponIcons = new Set(['trail-knife','bell-hammer','copper-lance']);
@@ -31,12 +31,13 @@ function seal(card) {
   return svgIcon(rarity === 'UR' ? 'astral-crown' : rarity === 'SSR' ? 'double-ring' : 'waymark','journal-seal');
 }
 
-function artwork(card) {
+function artwork(card, fullCard = false) {
   const item = subject(card);
   if (card.weapon && weaponIcons.has(item.id)) return svgIcon(item.id,'journal-art journal-weapon');
   const image = element('img','journal-art');
   image.alt = '';
-  image.src = cardPortrait(item.id);
+  image.src = card.weapon ? 'assets/runtime/pic/atlas/' + item.id + '.webp'
+    : fullCard ? cardArt(item.id) : cardPortrait(item.id);
   return image;
 }
 
@@ -80,7 +81,7 @@ export function showSummonJournal(cards, parent) {
     if (card.hero) hero.dataset.hero = item.id;
     if (rare(card)) hero.classList.add('journal-special');
     const imageFrame = element('div','journal-frame');
-    imageFrame.append(artwork(card),seal(card));
+    imageFrame.append(artwork(card, true),seal(card));
     const caption = element('div','journal-caption');
     const tier = element('span','journal-tier',item.rarity + '　' + (card.hero ? card.hero.role : '遠征武器'));
     caption.append(tier,element('h3','journal-name',item.name),element('p','journal-reward',rewardText(card)));

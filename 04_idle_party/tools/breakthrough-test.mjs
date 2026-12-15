@@ -5,8 +5,7 @@ import {renderDrawResults} from '../js/shop-ui.js';
 
 const hero = ROSTER.find(h => h.id === 'pot');
 const alwaysFirst = () => 0;
-const preview = () => Object.assign(createState(), {preview:true});
-const state = preview();
+const state = createState();
 state.tickets = 11;
 state.stones = 160;
 assert.deepEqual([getBreakthrough(state,hero).stars,getBreakthrough(state,hero).copies],[1,0]);
@@ -35,13 +34,13 @@ assert.equal(getBreakthrough(state,hero).passives.length,6);
 assert.match(renderBreakthrough(state,hero),/7 星 · 滿突/);
 assert.match(renderDrawResults({ok:true,results:[draws[9]]}),/突破 7 星 · 引路星/);
 assert.equal(drawStarLabel(draws[10].breakthrough),'7 星滿突');
-const ten=preview();
+const ten=createState();
 ten.stones=1600;
 const batch=act(ten,'stoneDraw',{count:10},alwaysFirst);
 assert.deepEqual(batch.results.slice(0,9).map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9]);
 assert.equal(batch.results.at(-1).hero.rarity,'SSR');
 assert.match(renderDrawResults(batch),/突破 6 星 · 調息/);
-const old=preview();
+const old=createState();
 old.drawHistory=[{id:'pot',currency:'ticket'}, {id:'pot',currency:'featured'}, {id:'queen'}, {id:'unknown'}];
 old.bannerHistory={featured:{names:['陶阿圓']}};
 normalizeTraining(old);
@@ -49,9 +48,9 @@ assert.deepEqual(old.recruitCopies,{pot:2});
 assert.deepEqual(normalizeTraining(JSON.parse(JSON.stringify(old))).recruitCopies,{pot:2});
 const live=createState();
 live.tickets=1;
-assert.equal(act(live,'draw',{},alwaysFirst).breakthrough,undefined);
-assert.equal(live.recruitCopies,undefined);
-assert.equal(renderBreakthrough(live,hero),'');
+assert.deepEqual(act(live,'draw',{},alwaysFirst).breakthrough,{stars:1,copies:1,unlocked:null});
+assert.equal(live.recruitCopies.pot,1);
+assert.match(renderBreakthrough(live,hero),/1 星/);
 assert.equal(getTrainingQuote(state,hero.id).attack,getTrainingQuote(live,hero.id).attack+2);
 
 function fight(copies) {
@@ -72,8 +71,8 @@ for (const s of [first,max]) {
   advance(s,0.05);
   act(s,'cast',{slot:0});
 }
-assert.equal(first.party[0].hp,hero.baseHp-54);
-assert.equal(max.party[0].hp,hero.baseHp-50);
+assert.equal(first.party[0].hp,hero.baseHp-52);
+assert.equal(max.party[0].hp,hero.baseHp-48);
 assert.equal(first.party[0].cd-max.party[0].cd,1);
 for (const s of [first,max]) {
   s.bestDistance=100; s.savedAt=1000; s.coins=0;
@@ -82,12 +81,12 @@ for (const s of [first,max]) {
 assert.deepEqual([first.offline.heroes[0].xpGained, first.coins], [20,60]);
 assert.deepEqual([max.offline.heroes[0].xpGained,max.coins], [23,66]);
 assert.equal(max.offline.heroes[1].xpGained,20);
-const idle=preview();
+const idle=createState();
 idle.bestDistance=100; idle.phase='defeat'; idle.recruitCopies={pot:3};
 for (let i=0;i<1800;i++) advance(idle,2);
 assert.equal(idle.party[0].xp,8);
 assert.equal(idle.party[1].xp,5);
-const veteran=preview();
+const veteran=createState();
 veteran.training.runner={level:250,xp:0};
 const quote=getTrainingQuote(veteran,'runner');
 veteran.coins=quote.cost;

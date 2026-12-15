@@ -136,3 +136,19 @@
 @keyframes wish-orbit {from {opacity:.25;transform:rotate(-45deg) scale(.8,.64)}}
 @keyframes wish-arrive {from {transform:perspective(500px) rotateY(-15deg) translateY(4px);opacity:.35}}
 @media(prefers-reduced-motion:reduce) {.wish-orbit,.wish-face {animation:none}}
+
+#panel-body .pack-confirm {padding:0;overflow:hidden;margin:0 0 12px;background:#fffaf6}
+.pack-confirm-hero {display:grid;grid-template-columns:minmax(82px,42%) minmax(0,1fr);align-items:center;
+  background:linear-gradient(112deg,#eee2fb 0 44%,#f6edfc 44.2% 67%,#fffbf4 91%);
+  border-bottom:1px solid #cebfd8}
+.pack-confirm-art {width:100%;height:clamp(140px,23dvh,200px);object-fit:contain;display:block}
+.pack-confirm-hero>div {padding:10px;min-width:0;color:#332445}
+.pack-confirm-hero small {color:#604a75;font-weight:750;font-size:.76rem}
+#panel .pack-confirm-hero h3 {font-size:clamp(1.08rem,4.7vw,1.35rem);margin:5px 0;color:#30233e}
+.pack-confirm-hero strong {font:900 italic clamp(1.45rem,6.8vw,2.05rem)/1.15 system-ui;color:#4b2d68;font-variant-numeric:tabular-nums}
+.pack-confirm-hero strong span {font:750 .76rem/1 system-ui}
+.pack-confirm-totals {margin:0;padding:8px 13px}
+.pack-confirm-totals>div {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;
+  padding:6px 0;color:#4b3c58;font-size:.84rem}
+.pack-confirm-totals dd {margin:0;text-align:right;font-weight:750;overflow-wrap:anywhere}
+.pack-confirm-totals .pack-confirm-charge {border-top:1px solid #dacbdf;margin-top:4px;color:#39204f;font-weight:bold}

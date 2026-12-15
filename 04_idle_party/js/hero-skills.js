@@ -52,7 +52,7 @@ const kits = {
   queen: ['星環凝聚為創世核心。典藏招式。',
     secondary('虹冕星環', 0, 'archive', '以虹彩星環環護隊伍。典藏招式。'),
     ultimate('創星王冠', 0, 'archive', '令群星在王冠上重新排列。典藏招式。'),
-    passive('群星拱冕', '星圖圍繞創星女王運轉。典藏設定。')]
+    passive('群星拱冕', '星圖圍繞創星女王運轉。圖鑑限定。')]
 };
 
 export function getHeroSkills(hero) {

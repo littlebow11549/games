@@ -1,7 +1,7 @@
-import {getBannerInfo, getArmory} from './arsenal.js';
-import {GEAR_SLOTS, gearEnabled, getGearStock} from './equipment.js';
-import {ROSTER} from './model.js';
-import {cardPortrait} from './card-art.js';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261215-r2';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261215-r2';
+import {ROSTER} from './model.js?v=20261215-r2';
+import {cardArt, cardPortrait} from './card-art.js?v=20261215-r2';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
 const day = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'});
@@ -42,7 +42,7 @@ export function renderBannerPanel(view, kind, now = Date.now()) {
   const wallet = view.stones || 0;
   const remaining = info.pityMax - (view.bannerPity?.[kind] || 0);
   const dates = perma ? '常設招募' : day.format(info.start) + ' – ' + day.format(info.end - 1) + '（台北時間）';
-  const art = heroPool ? '<img class="ars-hero-art" src="' + safe(cardPortrait(target.id)) + '" alt="">'
+  const art = heroPool ? '<img class="ars-hero-art" src="' + safe(cardArt(target.id)) + '" alt="">'
     : weaponArt(target.id);
   const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
     : [target.rarity, '普通攻擊 +' + target.attack];
@@ -64,32 +64,16 @@ export function renderBannerPanel(view, kind, now = Date.now()) {
     '</div></section>';
 }
 
-function armoryRow(view, item, weaponId, heroId) {
-  const disabled = (view.readOnly || view.phase === 'battle') ? ' disabled' : '';
-  const options = view.owned.map(id => byId.get(id)).filter(hero => hero && hero.rarity !== 'RAINBOW').map(hero =>
-    '<option value="' + safe(hero.id) + '"' + (hero.id === heroId ? ' selected' : '') + '>' + hero.rarity + ' · ' + safe(hero.name) + '</option>').join('');
-  return '<div class="ars-equip" data-armory-row><label><small>' + (heroId ? '已裝備 · ' + safe(byId.get(heroId)?.name ?? '') : '可分配 × ' + item.freeCount) +
-    '</small><select data-equip-hero aria-label="' + safe(item.name) + '裝備對象"' + disabled + '>' + (heroId ? '<option value="">卸下武器</option>' : '') +
-    options + '</select></label><button type="button" data-equip-weapon="' + safe(weaponId) + '"' + disabled + '>套用</button></div>';
-}
-
-export function renderArmory(view, selectedHero) {
-  if (gearEnabled(view)) return renderEquipment(view, selectedHero);
-  const items = getArmory(view);
-  const rows = items.map(item => '<article class="ars-item"><header>' + weaponArt(item.id) + '<div><small>' + item.rarity + ' · 持有 ' + item.count +
-    '</small><h3>' + safe(item.name) + '</h3><span>普通攻擊 +' + item.attack + '</span></div></header>' +
-    item.equipped.map(copy => armoryRow(view, item, copy.weaponId, copy.heroId)).join('') +
-    (item.freeWeaponId ? armoryRow(view, item, item.freeWeaponId, null) : '') + '</article>').join('');
-  return '<section class="ars-armory"><div class="ars-instructions"><h3>遠征武器庫</h3><p>每位隊員可裝備一件武器。武器提高普通攻擊，技能沿用角色自身數值。行軍或敗退時可轉交、替換與卸下。</p>' +
-    '<details class="ars-rates"><summary>遠征掉落機率</summary><p>普通敵每勝有 20% 掉落一件（N 16%、R 4%）。首領每勝必掉一件（R 70%、SR 30%）。</p></details></div>' +
-    (view.phase === 'battle' ? '<p class="ars-lock">交戰中，戰鬥結束後可調整裝備。</p>' : '') +
-    (rows || '<p class="ars-empty">尚未取得武器。擊敗敵人或從武器池抽取後，可在這裡裝備。</p>') + '</section>';
-}
-
 const kitSlots = [{id:'weapon',label:'武器'},...GEAR_SLOTS];
 
+const fieldWeapons = new Set(['trail-knife','bell-hammer','copper-lance']);
+
 function gearArt(item) {
-  if (item.slot === 'weapon') return weaponArt(item.id);
+  if (item.slot === 'weapon') {
+    if (!fieldWeapons.has(item.id)) return weaponArt(item.id);
+    return '<svg class="kit-weapon" viewBox="0 0 64 64" aria-hidden="true"><use href="assets/runtime/pic/journal/star-seals.svg#' +
+      item.id + '"></use></svg>';
+  }
   return '<span class="kit-icon" aria-hidden="true" style="background-position:' +
     (item.art % 5 * 25) + '% ' + (item.art >= 5 ? 100 : 0) + '%"></span>';
 }
@@ -104,7 +88,7 @@ function gearAction(item, copyId, target, label, locked) {
     ' aria-label="' + safe(label + ' ' + item.name) + '">' + safe(label) + '</button></span>';
 }
 
-function renderEquipment(view, selectedHero) {
+export function renderArmory(view, selectedHero) {
   const heroes = view.owned.map(id => byId.get(id)).filter(hero => hero && hero.rarity !== 'RAINBOW');
   const hero = heroes.find(hero => hero.id === selectedHero) || heroes.find(hero => hero.id === view.party[0]?.id) || heroes[0];
   if (!hero) return '<p>尚無可配裝的隊員。</p>';
@@ -116,7 +100,7 @@ function renderEquipment(view, selectedHero) {
   const current = new Map(items.filter(item => item.equipped.some(copy => copy.heroId === hero.id)).map(item => [item.slot,item]));
   const slots = kitSlots.map(slot => {
     const item = current.get(slot.id);
-    const emptyIcon = slot.id === 'weapon' ? weaponArt('trail-knife') : gearArt({slot:slot.id,art:GEAR_SLOTS.findIndex(s => s.id === slot.id)});
+    const emptyIcon = slot.id === 'weapon' ? gearArt({slot:'weapon',id:'trail-knife'}) : gearArt({slot:slot.id,art:GEAR_SLOTS.findIndex(s => s.id === slot.id)});
     const copy = item?.equipped.find(c => c.heroId === hero.id);
     return '<div class="kit-slot' + (!item ? ' kit-empty' : '') + '" data-kit-slot="' + slot.id + '"><small>' + slot.label + '</small>' +
       '<div class="kit-picture">' + (item ? gearArt(item) : emptyIcon) + '</div><strong>' + (item ? safe(item.name) : '空位') +

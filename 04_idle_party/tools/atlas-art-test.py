@@ -1,4 +1,5 @@
 """Verify the published card crops against their approved-size image masters."""
+import json
 from pathlib import Path
 from xml.etree import ElementTree
 from PIL import Image, ImageChops
@@ -14,15 +15,24 @@ def check(source, name, box=None):
         assert not ImageChops.difference(expected.convert("RGB"), output.convert("RGB")).getbbox(), name
 
 check("kuroha-key.png", "kuroha-key")
-check("kuroha-key.png", "kuroha", (512, 0, 1536, 1024))
-for source, size, cols, names in [
-    ("active-party.png", 627, 2, ["pot", "bear", "flag", "medic"]),
-    ("recruit-portraits.png", 512, 3, ["runner", "runner-sr", "nilo", "neon", "yaocen", "queen"]),
-    ("ssr-weapons.png", 724, 3, ["astral-bow", "tide-glaive", "well-scepter"]),
-]:
-    for index, name in enumerate(names):
-        x, y = index % cols * size, index // cols * size
-        check(source, name, (x, y, x + size, y + size))
+release = json.loads((ROOT / "records/idle_party_heroes-r2.json").read_text())
+heroes = release["heroes"]
+assert len(heroes) == 11
+assert set(heroes) == {"pot", "bear", "flag", "medic", "runner", "nilo", "runner-sr", "neon", "yaocen", "kuroha", "queen"}
+for hero_id, hero in heroes.items():
+    with Image.open(ROOT / hero["master"]) as master:
+        for kind in ("face", "card"):
+            record = hero[kind]
+            target = f"runtime/pic/heroes-r2/{hero_id}-{kind}.webp"
+            assert record["file"] == target, target
+            with Image.open(ROOT / target) as runtime:
+                crop = master.crop(record["crop"])
+                assert runtime.format == "WEBP" and crop.size == runtime.size, target
+                assert (runtime.width == runtime.height if kind == "face" else runtime.width < runtime.height), target
+                assert not ImageChops.difference(crop.convert("RGB"), runtime.convert("RGB")).getbbox(), target
+for index, name in enumerate(["astral-bow", "tide-glaive", "well-scepter"]):
+    x = index * 724
+    check("ssr-weapons.png", name, (x, 0, x + 724, 724))
 for index, name in enumerate(["pouch", "box", "chest"]):
     x = index * 512
     check("stone-packs.png", "stone-" + name, (x, 165, x + 512, 811))
@@ -52,4 +62,4 @@ with Image.open(RUNTIME / "expedition-lettering.webp") as labels:
     for top in (0, 486):
         bounds = alpha.crop((0, top, labels.width, top + 486)).getbbox()
         assert bounds and 0 < bounds[1] < bounds[3] < 486
-print("PASS 18 card and shop assets, five navigation emblems and both expedition labels.")
+print("PASS 11 full cards and 11 portraits, key art, three weapons, three shop packs, five emblems and expedition labels.")

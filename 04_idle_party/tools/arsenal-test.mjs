@@ -21,7 +21,7 @@ for (const [kind,ids] of Object.entries(expected)) {
 assert.equal(getBannerInfo('missing'), null);
 const old = createState();
 assert.deepEqual(getArmory(old), []);
-assert.ok(renderArmory(old).includes('尚未取得'));
+assert.ok(renderArmory(old).includes('背包尚無裝備'));
 assert.ok(!renderBannerPanel(old, 'featured', first).includes('kuroha.webp'));
 const drops = createState();
 assert.equal(grantWeaponDrop(drops, false, () => 0.2), null);

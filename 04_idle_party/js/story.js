@@ -163,13 +163,24 @@ const storyParts = [
   }
 ];
 
+const illustratedChapters = new Map([
+  ['mist-departure', '岑向野從空了引路星的銅圖旁舉起風燈，照向拐入霧嶺的車轍。'],
+  ['bell-answer', '陶阿圓用鍋沿遮著井邊小鏡，岑向野捲起橘旗，隔水望見候潮棚的一大一小。'],
+  ['keys-wave', '浪把斷木推向船邊，溫小扣俯身把纜繩扣回樁上，鋼爐在對岸拉鈴。']
+]);
+
 export function getStoryProgress(bestDistance = 0) {
   const distance = Number.isFinite(bestDistance) ? Math.max(0, bestDistance) : 0;
   let next = null;
   let currentPartId = storyParts[0].id;
   const parts = storyParts.map(({id, title, chapters}) => {
     const unlocked = chapters.filter(chapter => chapter.at <= distance)
-      .map(chapter => ({...chapter, partId: id}));
+      .map(chapter => {
+        const entry = {...chapter, partId:id};
+        const alt = illustratedChapters.get(chapter.id);
+        if (alt) entry.art = {src:'assets/runtime/pic/story/' + chapter.id + '.webp', alt};
+        return entry;
+      });
     if (unlocked.length) currentPartId = id;
     if (!next && unlocked.length < chapters.length) {
       next = {at: chapters[unlocked.length].at, partId: id, partTitle: title};

@@ -1,27 +1,19 @@
-import {renderSkillBook} from './battle-skills-ui.js';
-import {renderBreakthrough, starPassives} from './breakthrough.js';
-import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=atlas-1';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261215-r2';
+import {renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-r2';
+import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261215-r2';
 
-import {cardPortrait as portrait} from './card-art.js';
+import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-r2';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
-export const skillNotes = {
-  bear:'重錘猛擊敵人，傷害隨鋼爐的攻擊與等級成長。',
-  yaocen:'突刺對裝甲敵人額外造成 50% 技能傷害。',
-  neon:'將霓光集中在單一目標，造成技能傷害。',
-  kuroha:'治療生命比例最低的隊友，恢復最大生命 35%。目標剩餘生命在 35% 以下時提高至 45%。',
-  medic:'為生命比例最低的存活隊員回復其最大生命的 20%。'
-};
 const roleGlyph = {pot:'盾',bear:'衛',flag:'援',medic:'救',runner:'攻',nilo:'斷','runner-sr':'攻',neon:'連',yaocen:'破',kuroha:'療',queen:'星'};
 function idPlate(hero, extra='') {
   return '<span class="atlas-rarity">'+hero.rarity+'</span><span class="atlas-role">'+roleGlyph[hero.id]+'</span>'+extra;
 }
 function portraitHeader(hero, q, view) {
   const unlocked=q.ok;
-  const art=hero.id==='kuroha'?'assets/runtime/pic/atlas/kuroha-key.webp':portrait(hero.id);
-  return '<article class="atlas-lead" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+art+'" alt="'+hero.name+'"></div>'+
+  return '<article class="atlas-lead" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+cardArt(hero.id)+'" alt="'+hero.name+'"></div>'+
     '<div class="atlas-funds"><span aria-label="星石">✦　'+num(view.stones)+'</span><span aria-label="金幣">◆　'+num(view.coins)+'</span></div>'+
-    '<div class="atlas-caption"><small>'+hero.rarity+'　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.rarity==='RAINBOW'?'設定典藏':'尚未招募')+'</span></div></article>';
+    '<div class="atlas-caption"><small>'+hero.rarity+'　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.rarity==='RAINBOW'?'圖鑑限定':'尚未招募')+'</span></div></article>';
 }
 export function renderRoster(v, slot, recommendation, sort, selectedId) {
   const seat=v.party[slot], hero=ROSTER.find(h=>h.id===selectedId) || ROSTER.find(h=>h.id==='kuroha');
@@ -35,9 +27,9 @@ export function renderRoster(v, slot, recommendation, sort, selectedId) {
     .map(({hero:h})=>'<button class="atlas-swap" data-swap="'+h.id+'" '+(locked?'disabled':'')+'>換入'+h.name+'</button>').join('');
   return '<div class="atlas">'+portraitHeader(hero,q,v)+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+
     '<section class="atlas-sheet"><div class="atlas-title"><h3>✦　隊員卡冊</h3><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-grid">'+cards+'</div>'+
-    '<div class="atlas-commands">'+recommendation+'<button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">武器庫</button></div>'+
-    '<div class="atlas-skill">'+(v.previewFeatures ? renderSkillBook(hero,starPassives(v,hero.id).cooldown) : '<div><b>'+hero.skill+'</b><small>'+(hero.rarity==='RAINBOW'?'典藏':'冷卻 '+Math.max(1,hero.cd + starPassives(v,hero.id).cooldown)+' 秒')+'</small></div><p>'+(skillNotes[hero.id] || hero.role)+'</p>')+
-    (hero.sourceId?'<button class="source-link" data-source="'+hero.sourceId+'">查看原設定 ↗</button>':'')+'</div>'+
+    '<div class="atlas-commands">'+recommendation+'<button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">隊員裝備</button></div>'+
+    '<div class="atlas-skill">'+renderSkillBook(hero,starPassives(v,hero.id).cooldown)+
+    '<button class="source-link" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></div>'+
     renderBreakthrough(v,hero) + '<div class="atlas-swap-list">'+(locked?'<small>交戰或唯讀期間無法換人</small>':'')+choices+'</div></section></div>';
 }
 
@@ -72,8 +64,8 @@ export function mountTraining(root, view, preferredId, session) {
       ? '連升 ' + num(pending.levels) + ' 級至 Lv.' + num(target) + '，花費 ' + num(pending.cost) +
         ' 金幣（餘額 ' + num(pending.balance - pending.cost) + '）。'
       : pending ? '花費 ' + num(pending.cost) + ' 金幣，讓' + hero.name + '升到 Lv.' + target + '？' : '';
-    const bulkButton = v.previewFeatures ? '<button class="train-buy" data-train-max ' +
-      (q.canTrain ? '' : 'disabled') + '>一鍵升級</button>' : '';
+    const bulkButton = '<button class="train-buy" data-train-max ' +
+      (q.canTrain ? '' : 'disabled') + '>一鍵升級</button>';
     detail.innerHTML='<div class="atlas-title"><h3>升級進度</h3><b>Lv. '+num(q.level)+' → '+num(target)+'</b></div>'+
       '<progress aria-label="角色升級經驗" max="'+q.xpNext+'" value="'+q.xp+'"></progress><div class="train-progress"><span>'+num(q.xp)+' / '+num(q.xpNext)+' 經驗</span><span>里程目標 Lv.'+num(goal)+'</span></div>'+
       '<div class="train-stats"><div><small>普攻</small><b>'+num(q.attack)+' → '+num(pending?.targetAttack ?? q.nextAttack)+'</b></div><div><small>最大生命</small><b>'+num(q.maxHp)+' → '+num(pending?.targetMaxHp ?? q.nextMaxHp)+'</b></div></div>'+

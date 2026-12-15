@@ -2,9 +2,8 @@ import assert from 'node:assert/strict';
 import {ROSTER, act, createState, encounter, simulate, refreshCombatMember} from '../js/model.js';
 import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from '../js/hero-skills.js';
 
-function battle(id, preview = true) {
+function battle(id) {
   const state = createState();
-  state.preview = preview;
   state.owned = ROSTER.filter(h => h.rarity !== 'RAINBOW').map(h => h.id);
   const profile = ROSTER.find(h => h.id === id);
   let slot = state.party.findIndex(h => h.id === id);
@@ -60,10 +59,14 @@ for (const bestDistance of [0, 100, 199, 200, 300]) {
   }
 }
 {
-  const {state,slot} = battle('pot',false);
-  assert.equal(act(state,'cast',{slot,skillId:'secondary'}).ok,false);
+  const {state,slot} = battle('pot');
+  // A version-one party member saved before the additional skills has no timers.
+  const legacy = JSON.parse(JSON.stringify(state));
+  delete legacy.party[slot].skillTimers;
+  assert.equal(skillCooldown(legacy.party[slot],'secondary'),0);
+  assert.ok(act(legacy,'cast',{slot,skillId:'secondary'}).ok);
   simulate(state,0.05);
-  assert.ok(state.events.some(e=>e.type === 'cast'));
+  assert.ok(!state.events.some(e=>e.type === 'cast'));
   state.owned.push('queen');
   state.phase='march';
   assert.equal(act(state,'swap',{slot:2,id:'queen'}).ok,false);
@@ -119,4 +122,4 @@ for (const bestDistance of [0, 100, 199, 200, 300]) {
   simulate(state,.05);
   assert.equal(hero.attackTimer,.72*.92);
 }
-console.log('PASS: four skills for all 11 heroes, 30 casts, skill cooldowns and star stacking, passive effects, save/retry, collection-only RAINBOW, manual/auto/hold at the 200 m milestone and legacy isolation');
+console.log('PASS: 11 formal skill sets, 30 casts, cooldowns, star stacking, innate passives, legacy saves, collection-only RAINBOW, manual/auto/hold at 200 m');

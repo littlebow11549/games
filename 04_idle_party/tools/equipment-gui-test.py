@@ -20,15 +20,16 @@ def verify(browser, base, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base)
     page.wait_for_function("localStorage.getItem('idle_party.save.v1')")
-    # Mirror a legitimate old weapon-only v1 save in the separate preview namespace.
+    # Edit the legacy save between sessions so the outgoing writer cannot overwrite the fixture.
+    page.goto(base + "js/card-art.js")
     page.evaluate("""() => {
         const saved = JSON.parse(localStorage.getItem('idle_party.save.v1'));
         saved.weaponCounts={'copper-lance':1};
         saved.equippedWeapons={pot:'copper-lance:1'};
-        localStorage.setItem('idle_party.save.preview.v1',JSON.stringify(saved));
+        delete saved.recruitCopies;
+        localStorage.setItem('idle_party.save.v1',JSON.stringify(saved));
     }""")
-    page.goto(base+"?preview=1")
-    official = page.evaluate("localStorage.getItem('idle_party.save.v1')")
+    page.goto(base)
     page.locator("#entry-go").click()
     page.get_by_role("button",name="帶隊出發").click()
     page.locator("#pause").click()
@@ -54,7 +55,8 @@ def verify(browser, base, width):
     expect(page.locator('[data-gear-kit]')).to_have_count(0)
     expect(page.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
     assert page.locator("#panel-body").evaluate("(p)=>p.scrollWidth<=p.clientWidth+1")
-    assert page.evaluate("localStorage.getItem('idle_party.save.v1')")==official
+    assert page.evaluate("localStorage.getItem('idle_party.save.preview.v1')") is None
+    assert page.evaluate("typeof window.__dev") == "undefined"
     page.locator('[data-kit-slot="head"] button').click()
     expect(page.locator(".kit-header p")).to_have_text("裝備 5 / 6 件")
     page.locator('.kit-inventory [data-equip-gear="courier-cap:1"]').click()
@@ -81,4 +83,4 @@ if __name__ == "__main__":
     finally:
         server.shutdown()
         server.server_close()
-    print("PASS: 320/390px title-to-armory flow, preserved weapon-only save, six slots, transfer, unequip, reload and official save isolation.")
+    print("PASS: 320/390px title-to-armory flow, preserved weapon-only save, six slots, transfer, unequip, reload and preview save isolation.")

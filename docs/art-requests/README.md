@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[星之旅途・十一種卡面與遊戲專用美術](2026-12-15-star-journey-r2-illustrations.md)
+
 [星之旅途・驛站補給與副本選圖](2026-12-15-star-journey-expeditions.md)
 
 [AR-062 第四款星之旅途・確認期方向稿、看板娘圖示、入口橫幅與字標](2026-12-14-idle-party-keyframes.md)

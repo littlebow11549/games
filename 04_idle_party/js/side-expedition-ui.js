@@ -1,9 +1,12 @@
-import {createScene} from './scene.js?v=atlas-1';
-import {expeditions} from './side-expeditions.js';
-import {GEAR} from './equipment.js';
-import {getHeroSkills,skillCooldown} from './hero-skills.js';
+import {createScene} from './scene.js?v=20261215-r2';
+import {expeditions} from './side-expeditions.js?v=20261215-r2';
+import {GEAR} from './equipment.js?v=20261215-r2';
+import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261215-r2';
 const scenes=new WeakMap();
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
+const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;
+const zoneNames={boss:'銅角洞窟',supply:'護送礦車',explore:'雙徑井口',spring:'回聲星泉',vault:'守護寶庫'};
+const zoneOf=run=>run.type==='explore' && run.route ? run.route : run.type;
 
 function clearCount(view, id) {
   return view.sideClears?.[id] || 0;
@@ -58,17 +61,31 @@ export function showExpeditions(body,view) {
       content=renderSelection(view);
     } else {
       const d=expeditions[run.type],f=run.fight;
-      content='<div class="side-mast"><img src="'+art(run.type)+'" alt=""><div><small>'+d.type+' · 第 '+run.room+' 室</small><h3>'+d.name+'</h3></div></div>';
+      const zone=zoneOf(run);
+      const heading='<header class="side-run-heading"><small>'+d.type+' · 第 '+run.room+' 室</small><h3>'+d.name+'</h3></header>';
       if(run.status==='battle') {
-        content+='<canvas class="side-field" aria-label="副本中四人小隊與守衛的位置及招式預警"></canvas><div class="side-enemy"><strong>'+f.enemy.name+'</strong><progress aria-label="守衛生命" max="'+f.enemy.maxHp+'"></progress><span class="side-warning"></span></div>'+
+        content='<div class="side-arena"><canvas class="side-field" data-art-zone="'+zone+'" aria-label="'+zoneNames[zone]+'，四人小隊與守衛的交戰及招式預警"></canvas>'+heading+'</div>'+
+          '<div class="side-enemy"><strong>'+f.enemy.name+'</strong><progress aria-label="守衛生命" max="'+f.enemy.maxHp+'"></progress><span class="side-warning"></span></div>'+
           '<div class="side-team">'+f.party.map((h,i)=>'<div class="side-member"><b>'+h.name+'</b><small data-side-health></small><div>'+
           getHeroSkills(h).filter(s=>s.id!=='passive').map(s=>'<button data-side-cast="'+s.id+'" data-side-slot="'+i+'"'+lock+'>'+s.name+'</button>').join('')+'</div></div>').join('')+'</div>';
       } else if(run.status==='choice') {
-        content+='<h3>井底出現兩條路</h3><p>星泉能修整隊伍。寶庫的守衛較強，通過可額外帶回 20 金幣。</p><button data-side-route="spring"'+lock+'>星泉 · 回復半數生命</button> <button data-side-route="vault"'+lock+'>寶庫 · 迎戰守衛</button>';
-      } else if(run.status==='won') {
-        const r=run.receipt;
-        content+='<h3>委託完成</h3><p>已入帳 '+r.coins+' 金幣'+(r.item?'、'+r.item:'')+'。本副本已完成 '+r.clear+' 次。</p>';
-      } else {content+='<h3>小隊撤退</h3><p>帶回這次的經驗，回驛站重新整備。</p>';}
+        content='<div class="side-location"><img src="'+battleArt('explore')+'" alt="">'+heading+'</div>'+
+          '<div class="side-choice-heading"><h3>井底出現兩條路</h3><p>選一道門，繼續探索。</p></div><div class="side-route-choices">'+
+          '<button data-side-route="spring"'+lock+'><img src="'+battleArt('spring')+'" alt=""><span><strong>星泉</strong><small>回復半數生命</small></span></button>'+
+          '<button data-side-route="vault"'+lock+'><img src="'+battleArt('vault')+'" alt=""><span><strong>寶庫</strong><small>挑戰守衛 · 額外 20 金幣</small></span></button></div>';
+      } else {
+        const won=run.status==='won';
+        content='<div class="side-result" data-result="'+(won?'won':'defeat')+'"><div class="side-result-scene"><img src="'+battleArt(zone)+'" alt="">'+
+          '<div class="side-result-caption"><small>'+zoneNames[zone]+' · 第 '+run.room+' 室</small><h3>'+(won?'委託完成':'小隊撤退')+'</h3></div></div>';
+        if(won) {
+          const r=run.receipt;
+          content+='<div class="side-payout"><img src="'+battleArt('return')+'" alt="驛站交件桌"><div><small>已入帳</small><strong>'+r.coins+' 金幣</strong>'+
+            (r.item?'<span>'+r.item+'</span>':'')+'<p>本副本已完成 '+r.clear+' 次。</p></div></div>';
+        } else {
+          content+='<p class="side-retreat">回到驛站調整隊伍，再挑戰'+d.name+'。</p>';
+        }
+        content+='</div>';
+      }
       content+='<button class="side-back" data-side-leave'+lock+'>'+(run.status==='won'||run.status==='defeat'?'返回野外':'撤離副本，返回野外')+'</button>';
     }
     body.innerHTML='<section class="side-expeditions">'+content+'</section>';
@@ -89,9 +106,10 @@ export function showExpeditions(body,view) {
   if(run?.status!=='battle')return;
   const f=run.fight;
   const canvas=body.querySelector('.side-field');
-  if(!scenes.has(canvas))scenes.set(canvas,createScene(canvas));
+  if(!scenes.has(canvas))scenes.set(canvas,createScene(canvas,{stageArt:battleArt(canvas.dataset.artZone)}));
   scenes.get(canvas).render(f,performance.now()/1000);
   body.querySelector('.side-enemy progress').value=Math.max(0,f.enemy.hp);
+  body.querySelector('.side-enemy').classList.toggle('side-telling',f.enemy.windup>0);
   body.querySelector('.side-warning').textContent=f.enemy.windup>0?f.enemy.tell+' · '+f.enemy.windup.toFixed(1)+' 秒':(f.lastEvent?.text||'交戰中');
   body.querySelectorAll('.side-member').forEach((row,i)=>{
     const h=f.party[i];

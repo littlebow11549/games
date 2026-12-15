@@ -62,7 +62,7 @@ def check_roster(page):
     cards = page.locator(".atlas-card")
     expect(cards).to_have_count(11)
     expect(page.locator(".atlas-lead .atlas-hero-art img")).to_have_attribute(
-        "src", "assets/runtime/pic/atlas/kuroha-key.webp")
+        "src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
     seats = page.locator(".atlas-seats button")
     expect(seats).to_have_count(4)
     top = page.locator(".atlas-lead").bounding_box()
@@ -88,7 +88,7 @@ def check_roster(page):
             && content.bottom <= name.nextElementSibling.getBoundingClientRect().top + 1;
     })"""), "Card name is truncated"
     assert len({src for src, width in images if width > 0}) == 11
-    assert all(src.startswith("assets/runtime/pic/atlas/") for src, _ in images)
+    assert all(src.startswith("assets/runtime/pic/heroes-r2/") and src.endswith("-face.webp") for src, _ in images)
     before = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
     for hero_id in before:
         card = page.locator(f'[data-inspect="{hero_id}"]')
@@ -96,6 +96,23 @@ def check_roster(page):
         card.tap()
         expect(page.locator(".atlas-caption h3")).to_have_text(full_name)
         expect(page.locator(".atlas-lead")).to_have_attribute("data-hero", hero_id)
+        art = page.locator(".atlas-hero-art img")
+        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+        assert art.evaluate("async image => { await image.decode(); return image.naturalHeight > image.naturalWidth; }")
+    page.locator("#panel-body [data-hero-guide]").click()
+    page.get_by_role("button", name="返回角色列表").click()
+    guide = page.locator(".archive-grid")
+    expect(guide.locator("button")).to_have_count(11)
+    for hero_id in before:
+        guide.locator(f'[data-guide-id="{hero_id}"]').click()
+        art = page.locator(".archive-details img")
+        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+        expect(page.locator(".archive-details .hero-skill-book dt")).to_have_count(4)
+        page.get_by_role("button", name="返回角色列表").click()
+    assert page.evaluate("""() => performance.getEntriesByType('resource').every(item =>
+        !item.name.includes('/pic/archive/') && !item.name.includes('/archive-data.js') && !item.name.includes('/js/archive.js'))""")
+    check_layout(page)
+    page.locator('.panel-dock [data-destination="roster"]').click()
     page.get_by_role("combobox", name="隊員排序").select_option("level")
     expect(page.locator(".atlas-card").first).to_have_attribute("data-inspect", "pot")
     after = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
@@ -109,6 +126,7 @@ def check_roster(page):
     page.locator('#panel-body [data-open="training"]').click()
     check_current(page, "roster")
     expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
+    expect(page.locator(".train-hero img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/pot-card.webp")
     expect(page.locator("[data-train-request]")).to_be_disabled()
     check_layout(page)
 
@@ -131,12 +149,14 @@ def shop_and_summon(page):
     assert saved(page)["stones"] == 3200
     check_layout(page)
     dock.locator('[data-destination="draw"]').click()
+    expect(page.locator(".summon-banner img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
     page.locator('.atlas-tabs [data-open="featured"]').click()
     check_current(page, "draw")
     page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()
-    reveal = page.get_by_role("dialog", name="星圖相會")
+    reveal = page.get_by_role("dialog", name="星圖旅冊")
     expect(reveal).to_be_visible()
-    reveal.locator(".wish-skip").click()
+    expect(reveal.locator(".journal-tile")).to_have_count(10)
+    reveal.get_by_role("button", name="完成").click()
     expect(page.locator(".ars-history li")).to_have_count(10)
     draws = saved(page)
     assert draws["stones"] == 1600 and len(draws["bannerHistory"]["featured"]["names"]) == 10
@@ -144,6 +164,7 @@ def shop_and_summon(page):
         page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
         check_current(page, "draw")
         page.locator(f'[data-banner-kind="{kind}"][data-banner-count="1"]').click()
+        reveal.get_by_role("button", name="完成").click()
         expect(page.locator(".ars-history li")).to_have_count(1)
         check_layout(page)
     assert saved(page)["stones"] == 1280
@@ -151,8 +172,8 @@ def shop_and_summon(page):
     dock.locator('[data-destination="roster"]').click()
     page.locator('#panel-body [data-open="armory"]').click()
     check_current(page, "roster")
-    row = page.locator("[data-armory-row]").first
-    row.locator("[data-equip-hero]").select_option("runner")
+    page.locator("[data-armory-hero]").select_option("runner")
+    row = page.locator(".kit-inventory [data-armory-row]").first
     copy = row.locator("[data-equip-weapon]").get_attribute("data-equip-weapon")
     row.locator("[data-equip-weapon]").click()
     assert saved(page)["equippedWeapons"]["runner"] == copy

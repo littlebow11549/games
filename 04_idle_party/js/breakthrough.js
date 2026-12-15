@@ -24,7 +24,7 @@ function starsAt(count) {
 }
 
 export function migrateRecruitCopies(state, roster) {
-  if (!(state.preview || state.dev) || state.recruitCopies) return;
+  if (state.recruitCopies) return;
   const allowed = new Set(roster.filter(hero => hero.rarity !== 'RAINBOW').map(hero => hero.id));
   const counts = {};
   // Older saves keep only their last 50 results. Other receipts overlap these
@@ -36,12 +36,11 @@ export function migrateRecruitCopies(state, roster) {
 }
 
 export function starPassives(state, id) {
-  if (!(state.preview || state.dev)) return base;
   return tiers[starsAt(state.recruitCopies?.[id] || 0)];
 }
 
 export function getBreakthrough(state, hero) {
-  if (!(state.preview || state.dev) || hero.rarity === 'RAINBOW') return null;
+  if (hero.rarity === 'RAINBOW') return null;
   const copies = state.recruitCopies?.[hero.id] || 0;
   const stars = state.owned.includes(hero.id) ? starsAt(copies) : 0;
   const next = steps[stars];
@@ -50,7 +49,7 @@ export function getBreakthrough(state, hero) {
 }
 
 export function recordRecruit(state, hero, roster) {
-  if (!(state.preview || state.dev) || hero.rarity === 'RAINBOW') return null;
+  if (hero.rarity === 'RAINBOW') return null;
   migrateRecruitCopies(state, roster);
   const previousCopies = state.recruitCopies[hero.id] || 0;
   state.recruitCopies[hero.id] = previousCopies + 1;

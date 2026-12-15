@@ -33,7 +33,7 @@ body .station-trigger{color:white}
 .wallet button{margin-block:2px;min-height:40px}
 #entry-screen .entry-stage{
   background-color:#52318f;
-  background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+  background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/heroes-r2/kuroha-card.webp');
   background-position:center,63% 45%;background-size:cover;isolation:isolate;
 }
 #entry-screen[data-mode=title] .entry-stage{background-position:center,65% 40%}
@@ -93,9 +93,7 @@ body .station-trigger{color:white}
 .atlas-lead{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(#ae88e5 1px,transparent 1.8px) 0 0/9px 9px,linear-gradient(120deg,#8051bf 5%,#b283e1 65%,#7959bb);height:clamp(185px,29dvh,266px);width:100%;border-bottom-right-radius:42% 16%}
 .atlas-lead:before{content:"";position:absolute;inset:5% 60% 32% -13%;border:2px solid #d5a6f344;transform:rotate(-28deg);border-radius:50%}
 .atlas-hero-art{position:absolute;inset:0 0 0 22%}
-.atlas-hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-.atlas-lead[data-hero=kuroha] .atlas-hero-art{inset:0}
-.atlas-lead[data-hero=kuroha] .atlas-hero-art img{mask-image:none;object-position:55% 43%}
+.atlas-hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 13%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
 .atlas-lead:after{content:"";position:absolute;pointer-events:none;inset:auto 0 0;height:32%;background:linear-gradient(transparent,#40215e50)}
 .atlas-caption{position:absolute;z-index:1;top:24%;left:4%;color:white;max-width:52%;text-shadow:0 2px 2px #301447}
 .atlas-caption small{font:850 12px/1.5 system-ui;letter-spacing:.09em;color:#fff}
@@ -144,14 +142,14 @@ body .station-trigger{color:white}
 .train-confirm button{margin:5px 3px 2px 0;min-height:44px}.train-receipt{font-weight:800;color:#285e6a}
 /* Reuse the card-stock, indigo buttons, and pale-violet shadows beyond the party book. */
 #panel[data-screen=shop] #panel-body{padding:0 12px 14px}
-.stone-wallet{height:clamp(125px,20dvh,173px);position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;margin:0 -12px 10px;padding:16px 18px;color:#fff;border:0;background:#6d43aa url('../assets/runtime/pic/atlas/kuroha-key.webp') center 39%/cover;border-radius:0 0 32% 0}
+.stone-wallet{height:clamp(125px,20dvh,173px);position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;margin:0 -12px 10px;padding:16px 18px;color:#fff;border:0;background:#6d43aa url('../assets/runtime/pic/services/daily.webp') center 48%/cover;border-radius:0 0 32% 0}
 .stone-wallet span,.stone-wallet strong{border-radius:8px 2px;padding:3px 8px;background:#282042e6;color:white;font-family:inherit}
 #panel-body .rates,.shop-confirm p,.copy,.rates{color:#44465e}
 .shop-confirm,.shop-receipt,.formation-preview,.story-strip,.log,.journal,.pity,.choice{background:#eeedf7;color:#2e3052;border:1px solid #c8c8e4;border-radius:13px 4px}
 #panel-body .copy p,#panel-body .journal p,#panel-body .map-state,#panel-body .story-goal,.story-strip p,.log p,#panel-body .pool-odds{color:#4c4d69}
 #panel-body .journal small,.story-strip small,.archive-grid small,.pity span,.story-heading small,.archive-library{color:#4b4e76}
 #panel-body .summon-banner{min-height:166px;border:0;border-radius:16px 4px;background:#6536a1;color:white}
-.summon-banner img{width:100%;object-position:center 39%;mask-image:none}
+.summon-banner img{width:84%;object-position:center 23%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
 .summon-banner>div{padding:7px;background:#392168bd;border-radius:10px 4px}
 .summon-banner h3{font:900 italic 27px/1.15 system-ui}.summon-banner small{color:#fff0b0}
 #panel-body .choice strong,#panel-body .choice small,.archive-library .archive-details p,#station-menu .section-title,.entry-card .entry-return-party span{color:#444663}
@@ -169,8 +167,8 @@ body .station-trigger{color:white}
 .entry-troop strong,.entry-troop span,.entry-rewards dt{color:#404265}
 #panel-body .atlas-card[data-owned=false][aria-pressed=true] img{opacity:1;filter:none}
 #entry-screen[data-mode=title] .entry-stage{
- background-image:linear-gradient(0deg,#271844 1%,#362466b8 22%,transparent 48%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
- background-position:center,66% 37%;background-size:cover;
+ background-image:linear-gradient(0deg,#271844 1%,#362466b8 22%,transparent 48%),url('../assets/runtime/pic/heroes-r2/kuroha-card.webp');
+ background-position:center,50% 31%;background-size:cover;
 }
 #panel[data-screen=roster][open],#panel[data-screen=training][open]{grid-template-rows:minmax(0,1fr) auto}
 #panel:is([data-screen=roster],[data-screen=training]) .dialog-head{
@@ -252,3 +250,9 @@ body .station-trigger{color:white}
 .star-track { display:flex; align-items:center; gap:5px; width:fit-content; padding:9px 0 }
 .star-node { width:19px; height:23px; display:block; background:#b6aebc; clip-path:polygon(50% 0,59% 30%,84% 16%,68% 42%,100% 50%,67% 58%,84% 84%,59% 70%,50% 100%,41% 70%,16% 84%,32% 58%,0 50%,32% 42%,16% 16%,41% 30%) }
 .star-node.lit { background:linear-gradient(125deg,#84601b 8%,#f5c653 38%,#8d5a13 59%,#d59a24 76%) }
+
+/* Recommendations have no portrait header beneath the floating back control. */
+#panel[data-screen=roster][open]:has(.formation-preview) {grid-template-rows:auto minmax(0,1fr) auto}
+#panel[data-screen=roster]:has(.formation-preview) .dialog-head {
+  position:static;justify-self:start;padding:calc(2px + var(--safe-top)) 6px 2px;
+}

@@ -1,4 +1,4 @@
-import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js';
+import {getHeroSkills, isSkillAutoUnlocked, skillCooldown} from './hero-skills.js?v=20261215-r2';
 
 const labels = {primary:'小招一', secondary:'小招二', ultimate:'大招', passive:'天生被動'};
 

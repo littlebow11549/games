@@ -1,5 +1,6 @@
-import {drawStarLabel} from './breakthrough.js';
-import {STONE_PACKS, STONES_PER_DRAW} from './shop.js';
+import {drawStarLabel} from './breakthrough.js?v=20261215-r2';
+import {cardArt} from './card-art.js?v=20261215-r2';
+import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-r2';
 
 const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
@@ -11,10 +12,15 @@ export function renderShop(view, selectedId, receipt = '') {
   const status = receipt ? '<p class="shop-receipt" role="status">' + escape(receipt) + '</p>' : '';
   const selected = STONE_PACKS.find(pack => pack.id === selectedId);
   if (selected) {
-    return wallet + '<div class="shop-confirm"><h3>確認模擬儲值</h3><p>' + selected.name +
-      '含 <strong>' + number(selected.stones) + ' 星石</strong>，模擬售價 NT$' + selected.twd +
-      '。此次實際扣款為 NT$0。</p><p>儲值後餘額 <strong>' + number(balance + selected.stones) +
-      ' 星石</strong></p></div><div class="drawer-controls"><button data-cancel-pack>返回選購</button>' +
+    return '<section class="shop-confirm pack-confirm"><header class="pack-confirm-hero">' +
+      '<img class="pack-confirm-art" src="assets/runtime/pic/atlas/stone-' + selected.id + '.webp" alt="" width="512" height="646">' +
+      '<div><small>確認模擬儲值</small><h3>' + selected.name + '</h3><strong>' + number(selected.stones) +
+      ' <span>星石</span></strong></div></header><dl class="pack-confirm-totals">' +
+      '<div><dt>模擬售價</dt><dd>NT$' + number(selected.twd) + '</dd></div>' +
+      '<div><dt>持有星石</dt><dd>' + number(balance) + ' 星石</dd></div>' +
+      '<div><dt>儲值後餘額</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
+      '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0</dd></div></dl></section>' +
+      '<div class="drawer-controls"><button data-cancel-pack>返回選購</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
       (view.readOnly ? ' disabled' : '') + '>確認模擬儲值</button></div>';
   }
@@ -45,13 +51,13 @@ export function renderDrawResults(result) {
   const title = multiple ? '十連招募結果' : '招募結果';
   return '<section class="summon-results"><h3>' + title + '</h3><ol class="summon-grid' +
     (multiple ? '' : ' single-recruit') + '">' + items.map(({hero,duplicate,breakthrough}, index) => {
-      const sourceLink = hero.sourceId ? '<button class="summon-source" data-source="' +
-        escape(hero.sourceId) + '" aria-label="查看' + escape(hero.name) + '原設定">原設</button>' : '';
+      const guideLink = '<button class="summon-source" data-hero-guide="' +
+        escape(hero.id) + '" aria-label="查看' + escape(hero.name) + '的角色圖鑑">圖鑑</button>';
       return '<li class="summon-card" data-rarity="' + escape(hero.rarity) +
-        '" style="--sequence:' + index + '"><img class="summon-art" src="assets/runtime/pic/atlas/' +
-        encodeURIComponent(hero.id) + '.webp" alt=""><span class="summon-rarity">' +
+        '" style="--sequence:' + index + '"><img class="summon-art" src="' +
+        escape(cardArt(hero.id)) + '" alt=""><span class="summon-rarity">' +
         escape(hero.rarity) + '</span><div class="summon-caption"><strong>' + escape(hero.name) +
         '</strong><small>' + (duplicate ? '重複 · +20 金幣' : '新加入') +
-        (breakthrough ? ' · ' + drawStarLabel(breakthrough) : '') + '</small></div>' + sourceLink + '</li>';
+        (breakthrough ? ' · ' + drawStarLabel(breakthrough) : '') + '</small></div>' + guideLink + '</li>';
     }).join('') + '</ol></section>';
 }

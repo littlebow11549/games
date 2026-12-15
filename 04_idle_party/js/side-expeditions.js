@@ -1,6 +1,6 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
-import {act, encounter, simulate, refreshCombatMember} from './model.js?v=atlas-1';
-import {grantDungeonGear} from './equipment.js';
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261215-r2';
+import {grantDungeonGear} from './equipment.js?v=20261215-r2';
 
 export const expeditions = {
   boss:{name:'銅角試煉', type:'首領挑戰', note:'擋下銅角遺衛的前排重擊。', coins:25, stage:3},
@@ -53,7 +53,7 @@ export function tickSide(state,seconds) {
 }
 
 export function sideCommand(state,type,payload={}) {
-  if(!(state.preview || state.dev) || state.readOnly) return result(false,'此分頁無法操作副本');
+  if(state.readOnly) return result(false,'此分頁無法操作副本');
   const run=state.sideRun;
   if(type==='sideStart') {
     const spec=Object.hasOwn(expeditions,payload.type) && expeditions[payload.type];

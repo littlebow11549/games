@@ -1,4 +1,4 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261215-r2';
 
 export const GEAR_SLOTS = [
   {id:'head', label:'頭飾'}, {id:'cloak', label:'披肩'}, {id:'hands', label:'手套'},
@@ -14,7 +14,6 @@ export const GEAR = designs.map(([id,name,attack,guard], index) => ({
   id, name, attack, guard, slot:GEAR_SLOTS[index % 5].id, rarity:index < 5 ? 'N' : 'R', art:index
 }));
 const byId = new Map(GEAR.map(item => [item.id,item]));
-export const gearEnabled = state => state.preview === true || state.dev === true;
 
 function addGear(state,item) {
   state.gearCounts ??= {};
@@ -23,13 +22,13 @@ function addGear(state,item) {
 }
 
 export function grantDungeonGear(state, dungeonIndex, clearNumber = 1) {
-  if (!gearEnabled(state) || state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= 5
+  if (state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= 5
       || !Number.isSafeInteger(clearNumber) || clearNumber < 1) return null;
   return addGear(state,GEAR[dungeonIndex + (clearNumber % 2 === 0 ? 5 : 0)]);
 }
 
 export function claimGearKit(state) {
-  if (!gearEnabled(state) || state.readOnly || state.gearKitClaimed) return {ok:false,message:'目前無法領取行裝。'};
+  if (state.readOnly || state.gearKitClaimed) return {ok:false,message:'目前無法領取行裝。'};
   addWeapon(state,'trail-knife');
   for (const item of GEAR.slice(0,5)) addGear(state,item);
   state.gearKitClaimed = true;
@@ -42,7 +41,6 @@ export function getGearStock(state) {
 }
 
 export function equipGear(state, copyId, heroId) {
-  if (!gearEnabled(state)) return {ok:false,message:'行裝尚在試玩中。'};
   const item = typeof copyId === 'string' && byId.get(copyId.split(':')[0]);
   if (!item) return {ok:false,message:'找不到這件裝備。'};
   const owners = state.equippedGear?.[item.slot] || {};
@@ -55,7 +53,7 @@ export function equipGear(state, copyId, heroId) {
 }
 
 export function gearBonus(state, heroId, stat) {
-  if (!gearEnabled(state) || !state.equippedGear) return 0;
+  if (!state.equippedGear) return 0;
   let total = 0;
   for (const {id:slot} of GEAR_SLOTS) {
     const key = state.equippedGear[slot]?.[heroId];

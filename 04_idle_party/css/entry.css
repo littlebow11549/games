@@ -45,7 +45,7 @@ body.entry-active {overflow:hidden}
  #entry-content {gap:8px}
 }
 #entry-screen[data-mode=title] .entry-stage {
- background-image:linear-gradient(0deg,#101727ed,rgba(21,20,40,.38) 24%,transparent 43%),url('../assets/runtime/pic/branding/star-journey-title-keyart.webp'),url('../assets/runtime/pic/waystation.webp');
+ background-image:linear-gradient(0deg,#101727ed,rgba(21,20,40,.38) 24%,transparent 43%),url('../assets/runtime/pic/heroes-r2/kuroha-card.webp'),url('../assets/runtime/pic/waystation.webp');
  background-position:center,center 34%,center 52%;
 }
 #entry-screen[data-mode=title] #entry-content {justify-content:flex-end;gap:clamp(3px,1.6vh,18px)}
@@ -57,13 +57,16 @@ body.entry-active {overflow:hidden}
 .entry-troop figcaption strong {color:#f1ebd6;overflow-wrap:anywhere}
 .entry-card h2:focus {outline:none}
 
+#entry-screen[data-mode="guide"] {--entry-scene:url('../assets/runtime/pic/story/mist-departure.webp')}
+#entry-screen[data-mode="return"] {--entry-scene:url('../assets/runtime/pic/expedition-battle/return.webp')}
+
 /* Anchor the expedition summary below the character. Its disclosure scrolls
    independently on short screens, leaving both actions within thumb reach. */
-#entry-screen:is([data-mode="guide"],[data-mode="return"]) .entry-stage {
+#entry-screen[open]:is([data-mode="guide"],[data-mode="return"]) .entry-stage {
   height:100%;min-height:0;
   padding-bottom:max(10px,env(safe-area-inset-bottom));
-  background-image:linear-gradient(0deg,#231331 0%,#2b193dbd 18%,transparent 46%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
-  background-position:center,66% 37%;background-size:cover;
+  background-image:linear-gradient(0deg,#231331 0%,#2b193dbd 18%,transparent 46%),var(--entry-scene);
+  background-position:center,center 38%;background-size:cover;
 }
 #entry-screen:is([data-mode="guide"],[data-mode="return"]) #entry-content {
   justify-content:flex-end;align-items:stretch;min-height:0;
@@ -136,7 +139,7 @@ body.entry-active {overflow:hidden}
   #entry-screen :is(#entry-home,.entry-ink-action,.entry-fold summary):focus-visible {outline-color:Highlight}
 }
 #entry-screen:is([data-mode="guide"],[data-mode="return"]) .entry-stage:has(.entry-fold[open]) {
-  background-image:linear-gradient(0deg,#231331 0%,#271836f5 22%,#271836ac 43%,transparent 64%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
+  background-image:linear-gradient(0deg,#231331 0%,#271836f5 22%,#271836ac 43%,transparent 64%),var(--entry-scene);
 }
 #entry-screen .entry-detail-body>p:first-child {margin:0 0 8px}
 #entry-screen .entry-ink-action {

@@ -1,4 +1,4 @@
-import {STONES_PER_DRAW} from './shop.js';
+import {STONES_PER_DRAW} from './shop.js?v=20261215-r2';
 
 const weapons = [
   {id:'trail-knife', name:'驛路短刀', rarity:'N', attack:1},
