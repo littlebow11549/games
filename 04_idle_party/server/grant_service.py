@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 import ledger
 import memory_archives
+import purchases
 
 GAME = Path(__file__).resolve().parents[1]
 READ_ROLES = ("issuer", "viewer")
@@ -33,6 +34,13 @@ def offset_value(query):
 
 
 def dispatch(db, actor, method, path, query, key, payload):
+    if path.startswith("/v1/gm/"):
+        authorize(actor, READ_ROLES)
+        if path == "/v1/gm/purchases" and method == "GET":
+            return 200, purchases.recent(db, query)
+        if path == "/v1/gm/purchases/approve" and method == "POST":
+            authorize(actor, ("issuer",))
+            return 200, purchases.approve(db, actor["actor"], payload)
     if path.startswith("/ops/"):
         authorize(actor, READ_ROLES)
         if path == "/ops/v1/session" and method == "GET":
@@ -65,6 +73,13 @@ def dispatch(db, actor, method, path, query, key, payload):
     if path.startswith("/player/"):
         authorize(actor, ("player",))
         uid = actor["public_uid"]
+        if path in ("/player/v1/me/purchases", "/player/v1/me/purchases/approved"):
+            if actor["source"] != "device":
+                raise ledger.ApiError(403, "registered_device_required")
+            if path == "/player/v1/me/purchases" and method == "POST":
+                return purchases.request(db, uid, payload)
+            if path == "/player/v1/me/purchases/approved" and method == "GET":
+                return 200, purchases.approved(db, uid, query)
         if method == "GET" and path in ("/player/v1/me", "/player/v1/me/wallet"):
             return 200, ledger.wallet(db, uid)
         if path == "/player/v1/me/inbox" and method == "GET":
@@ -140,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.finish_response(204, b"")
             if self.command == "GET" and parsed.path == "/player/v1/status":
                 return self.finish_response(200, {"service":"star-journey-player", "version":1})
-            if not parsed.path.startswith(("/ops/", "/player/")) and self.command == "GET":
+            if not parsed.path.startswith(("/ops/", "/player/", "/v1/gm/")) and self.command == "GET":
                 return self.serve_static(parsed.path)
             with ledger.connect(self.server.database) as db:
                 registration = self.command == "POST" and parsed.path == "/player/v1/device/register"
@@ -211,6 +226,8 @@ def server(database, port, player_origins=()):
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or origin != "https://"+parsed.netloc or "*" in origin:
             raise ValueError("player origin must be an exact HTTPS origin without a path")
     ledger.initialize(database)
+    with ledger.connect(database) as db:
+        db.executescript(purchases.SCHEMA)
     archives = memory_archives.initialize(database)
     srv = ArchiveServer(("127.0.0.1", port), Handler)
     srv.archives = archives

@@ -81,3 +81,8 @@
 .summon-view-art span,.ars-view-hero span {position:absolute;padding:4px 7px;border-radius:5px;background:#291d35ec;color:#fff4e5;font:700 .72rem/1.25 system-ui}
 .summon-view-art span {top:2rem;left:.28rem}
 .summon-caption,.summon-rarity {pointer-events:none}
+
+#purchase-success {width:min(90vw,400px);padding:1.5rem;background:#172e30;color:#f8e5c2;border:1px solid #b29363;border-radius:10px}
+#purchase-success h2 {margin:0 0 .65rem}
+#purchase-success p {line-height:1.6}
+#purchase-ack {min-height:44px;width:100%}

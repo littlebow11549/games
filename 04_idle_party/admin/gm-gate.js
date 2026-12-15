@@ -356,6 +356,17 @@ export async function mountPanel() {
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)void verify();},{signal:cancel.signal});
     window.addEventListener('focus',()=>{if(!document.hidden)void verify();},{signal:cancel.signal});
     timer=setInterval(()=>{if(!document.hidden)void verify();},8000);
+    const {mountPurchaseQueue} = await import('./purchase-queue.js?v=20261215-purchases-1');
+    if (hidden) return;
+    mountPurchaseQueue(document.querySelector('.gm-sovereign'),async (path, options = {}) => {
+      try {
+        const response = await call(path,{...options,token,signal:AbortSignal.any([cancel.signal,AbortSignal.timeout(15000)])});
+        return await response.json();
+      } catch (error) {
+        if (!hidden && error.status === 401) signedOut('管理工作階段已結束，請重新登入。');
+        throw error;
+      }
+    },cancel.signal);
     if (view==='dashboard') {
       const {addMemoryArchiveLookup} = await import('./admin.js?v=20261215-GM36');
       if (hidden) return;

@@ -6,7 +6,9 @@ const number = value => value.toLocaleString('zh-TW');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
 
-export function renderShop(view, selectedId, receipt = '') {
+export function renderShop(view, selectedId, receipt = '', formal = false) {
+  const label = formal ? '方案價格' : '模擬售價';
+  const busy = formal && !!view.purchaseLedger?.outbox;
   const balance = view.stones ?? 0;
   const wallet = '<div class="stone-wallet"><span>持有星石</span><strong>' + number(balance) + '</strong></div>';
   const status = receipt ? '<p class="shop-receipt" role="status" tabindex="-1">' + escape(receipt) + '</p>' : '';
@@ -16,31 +18,34 @@ export function renderShop(view, selectedId, receipt = '') {
       '<img class="pack-confirm-art" src="assets/runtime/pic/atlas/stone-' + selected.id + '.webp" alt="">' +
       '<div><small>確認購買</small><h3 tabindex="-1">' + selected.name + '</h3><strong>' + number(selected.stones) +
       ' <span>星石</span></strong></div></header><dl class="pack-confirm-totals">' +
-      '<div><dt>模擬售價</dt><dd>NT$' + number(selected.twd) + '</dd></div>' +
+      '<div><dt>'+label+'</dt><dd>NT$' + number(selected.twd) + '</dd></div>' +
       '<div><dt>持有星石</dt><dd>' + number(balance) + ' 星石</dd></div>' +
-      '<div><dt>儲值後餘額</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
-      '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0</dd></div></dl></section>' +
+      '<div><dt>'+(formal ? '核准後預計餘額' : '儲值後餘額')+'</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
+      (formal ? '<div><dt>交付方式</dt><dd>管理員核准後入帳</dd></div>' : '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0</dd></div>')+'</dl></section>' +
       '<div class="drawer-controls"><button data-cancel-pack>返回選購</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
-      (view.readOnly ? ' disabled' : '') + '>確認購買</button></div>';
+      (view.readOnly || busy ? ' disabled' : '') + '>'+(formal?'送出購買申請':'確認購買')+'</button></div>';
   }
-  return wallet + status + '<p class="rates">本商城採模擬儲值，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。</p>' +
+  const submitted = view.purchaseLedger?.submitted ?? [];
+  const tracking = formal ? (busy ? '<p class="rates">申請已暫存，連線後會自動傳送。</p>' :
+    submitted.length ? '<p class="rates">已送出 '+submitted.length+' 筆申請，核准後會通知您。</p>' : '') : '';
+  return wallet + status + tracking + '<p class="rates">'+(formal ? '選擇方案送交管理員審核。核准後星石自動入帳，申請本身不會扣款。' : '本商城採模擬儲值，所有方案實際扣款皆為 NT$0。星石可用於角色與武器招募。')+'</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +
-      pack.id + '"' + (view.readOnly ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
+      pack.id + '"' + (view.readOnly || busy ? ' disabled' : '') + '>' + '<img class="pack-art" src="assets/runtime/pic/atlas/stone-'+pack.id+'.webp" alt="">' +
       '<span class="pack-contents"><small>' + pack.name + '</small><strong>' +
       number(pack.stones) + ' <span>星石</span></strong></span>' +
-      '<span class="pack-price"><small>模擬售價</small><b>NT$' + number(pack.twd) + '</b><span class="pack-pick">選購　›</span></span></button>').join('') +
+      '<span class="pack-price"><small>'+label+'</small><b>NT$' + number(pack.twd) + '</b><span class="pack-pick">選購　›</span></span></button>').join('') +
     '</div><button class="gold wide" data-open="return-pool">前往星圖招募</button>';
 }
 
-export function renderStoneDraw(view) {
+export function renderStoneDraw(view, formal = false) {
   const balance = view.stones ?? 0;
   return '<div class="copy"><p>星石餘額 <strong>' + number(balance) + '</strong>。星石與里程券共用保底進度。</p></div>' +
     '<div class="drawer-controls">' + [1,10].map(count => {
       const cost = count * STONES_PER_DRAW;
       return '<button data-stone-draw="' + count + '"' + (balance < cost || view.readOnly ? ' disabled' : '') +
         '>' + (count === 1 ? '單抽' : '十連') + ' · ' + number(cost) + ' 星石</button>';
-    }).join('') + '<button data-open="shop">模擬儲值</button></div>';
+    }).join('') + '<button data-open="shop">'+(formal?'申請購買星石':'模擬儲值')+'</button></div>';
 }
 
 export function renderDrawResults(result) {

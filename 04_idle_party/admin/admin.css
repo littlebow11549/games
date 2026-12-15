@@ -257,3 +257,16 @@ dialog::backdrop{background:#21162b94}
   .gm-sovereign .gm-archive-open {margin-inline-start:0}
   .gm-archive-dialog form {grid-template-columns:minmax(0,1fr)}
 }
+
+.gm-sovereign .gm-purchases-open {min-height:44px}
+.gm-purchases-dialog .purchase-toolbar,.gm-purchases-dialog .purchase-summary {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.gm-purchases-dialog .purchase-toolbar {margin-top:12px;color:var(--sj-muted)}
+.gm-purchases-dialog .purchase-list dl {grid-template-columns:auto minmax(0,1fr); gap:4px 12px}
+.gm-purchases-dialog .purchase-list dd {margin:0;overflow-wrap:anywhere;text-align:start}
+.gm-purchases-dialog .purchase-list strong {font:700 1rem/1.45 var(--sj-display)}
+.gm-purchases-dialog .purchase-state {color:var(--sj-muted);font-size:.85rem}
+.gm-purchases-dialog [data-purchase-receipt]:not(:empty) {
+  color:var(--sj-title);border-inline-start:3px solid currentColor;padding-inline-start:10px;
+}
