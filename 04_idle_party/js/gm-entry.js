@@ -10,6 +10,24 @@
     return code;
   }
   if (!location.hash.startsWith('#gm=')) {
+    const preview = new URLSearchParams(location.search).get('preview') === '1';
+    let artwork = 'atlas/kuroha-key.webp';
+    if (preview) {
+      const key = 'idle_party.review-hero.v1';
+      let character = 'creator';
+      try {
+        character = sessionStorage.getItem(key) === 'creator' ? 'saleke' : 'creator';
+        sessionStorage.setItem(key,character);
+      } catch {}
+      document.documentElement.dataset.reviewHero = character;
+      artwork = 'gate-codex/review-'+character+'-v1.webp';
+    }
+    const preload = document.createElement('link');
+    preload.rel='preload';
+    preload.as='image';
+    preload.fetchPriority='high';
+    preload.href=new URL('../assets/runtime/pic/'+artwork,here).href;
+    document.head.append(preload);
     window.addEventListener('hashchange', async () => {
       if (!location.hash.startsWith('#gm=')) return;
       let code = takeCode();

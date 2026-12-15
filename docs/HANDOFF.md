@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》評測全版原畫與入口按鈕清理](handoffs/2026-12-15-star-journey-tasks.md#19f評測滿版原畫與入口按鈕)
+
 [《星之旅途》C16-4 一般開場沿用梨栖](handoffs/2026-12-15-star-journey-tasks.md#c16-4一般開場改回梨栖)
 
 [《星之旅途》C16-3 登記頁沿用梨栖](handoffs/2026-12-15-star-journey-tasks.md#c16-3裝置登記底圖)

@@ -1,0 +1,24 @@
+{
+  "revision": "20261215-review-gods",
+  "usage": "Independent preview=1 entry screens, single portrait per opening. Public normal entry stays Kuroha.",
+  "dimensions": [
+    941,
+    1672
+  ],
+  "codec": "WebP lossless, RGB pixels verified identical to approved PNG masters",
+  "approval": "2026-12-15 18:57 Asia/Taipei",
+  "art": [
+    {
+      "id": "creator",
+      "name": "厄羅多釋尼",
+      "runtime": "assets/runtime/pic/gate-codex/review-creator-v1.webp",
+      "sha256": "4f7264ee677fa19323c936e672671f929595635f7c961804a1757fa86f832061"
+    },
+    {
+      "id": "saleke",
+      "name": "薩樂克",
+      "runtime": "assets/runtime/pic/gate-codex/review-saleke-v1.webp",
+      "sha256": "12a58a6f304cf417b95417dc8e095f466492d4f2dc7a121bb34f944a24965b0e"
+    }
+  ]
+}
