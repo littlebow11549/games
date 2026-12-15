@@ -1,0 +1,119 @@
+/* DS-01 extension: gameplay text controls only. Image cards, skill pictograms,
+   entry, main dock, special encounter controls and all game logic stay intact. */
+:root{
+ --ds-chevron-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 6 6 6-6 6' fill='none' stroke='%23f6eafa' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ --ds-select-plate:linear-gradient(145deg,#474cac,#236b93);--ds-select-ink:#fff;--ds-select-rim:#9ebaff;
+ --ds-danger-plate:#592c45;--ds-danger-ink:#ffe4ef;--ds-danger-rim:#a7788e;
+}
+/* Large geometry solely for textual actions. Explicit scoping excludes both docks. */
+:is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
+ #panel #panel-body .side-back,#panel #panel-body .material-entry,
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
+ #panel #panel-body [data-mat-basic],
+ #panel #panel-body .formation-preview button,#panel #panel-body [data-star-break],
+ #panel #panel-body .ars-history>button,#panel #panel-body .wish-history button,
+ #panel #panel-body .pack-confirm+div button,#panel #panel-body .gold.wide[data-open="return-pool"],
+ #panel #pool-order .pool-order-buttons button,
+ #battle-skills #field-skill-notes .field-notes-close,#battle-skills .field-notes-toggle,#battle-skills .back-to-squad) {
+ --ds-plate:var(--ds-plate-quiet);--ds-ink:var(--ds-text-quiet);--ds-rim:var(--ds-rim-quiet);
+ min-width:44px;min-height:44px;border:1px solid #17121f;border-radius:999px;
+ color:var(--ds-ink);background:var(--ds-plate);text-shadow:none;
+ box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim),inset 0 0 0 4px #272132;
+ font-weight:900;font-style:italic;line-height:1.2;padding:5px 11px;
+}
+:is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
+ #panel #panel-body .side-back,#panel #panel-body .material-entry,
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
+ #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button,#panel #panel-body [data-star-break],
+ #battle-skills #field-skill-notes .field-notes-close,#battle-skills .field-notes-toggle,#battle-skills .back-to-squad)::before{
+ content:none;clip-path:none;
+}
+:is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
+ #panel #panel-body .side-back,#panel #panel-body .material-entry,
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
+ #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button,
+ #battle-skills #field-skill-notes .field-notes-close,#battle-skills .field-notes-toggle,#battle-skills .back-to-squad){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+:is(body.entry-admitted main #pause,body.entry-admitted main .cover #start,
+ #panel #panel-body .side-back,#panel #panel-body .material-entry,
+ #panel #panel-body [data-mat="materialStart"],#panel #panel-body [data-mat="materialSweep"],
+ #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
+ #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button)::after{
+ content:"";position:static;order:-1;flex:0 0 18px;height:18px;width:18px;
+ box-sizing:border-box;border:1px solid currentColor;border-radius:50%;pointer-events:none;
+ filter:none;transform:none;background:var(--ds-stage-mark,var(--ds-chevron-light)) center/11px 11px no-repeat;
+}
+#battle-skills .field-notes-toggle::after{content:none}
+body.entry-admitted main #pause{font-size:12px;padding-inline:8px}
+body.entry-admitted main #pause[aria-pressed="true"],
+:is(#panel #panel-body .material-entry,#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialExchange"],
+ #panel #pool-order .pool-order-buttons button:first-child) {
+ --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-stage-mark:var(--ds-chevron)
+}
+:is(body.entry-admitted main .cover #start,#panel #panel-body [data-mat="materialStart"],
+ #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview [data-auto-apply],#panel #panel-body [data-star-break],
+ #panel #panel-body .gold.wide[data-open="return-pool"],#panel #pool-order .pool-order-buttons button:nth-child(2)) {
+ --ds-plate:var(--ds-plate-primary);--ds-ink:var(--ds-text-primary);--ds-rim:var(--ds-rim-primary);--ds-stage-mark:var(--ds-star)
+}
+#panel #panel-body .mat-fight [data-mat="materialLeave"],#panel #panel-body .side-expeditions:has(.side-arena) .side-back {
+ --ds-plate:var(--ds-danger-plate);--ds-ink:var(--ds-danger-ink);--ds-rim:var(--ds-danger-rim)
+}
+:is(#panel #panel-body [data-mat],#panel #panel-body .side-back,#panel #panel-body .formation-preview button,
+ #panel #pool-order .pool-order-buttons button,#panel #panel-body .wish-history button,#battle-skills .back-to-squad):disabled {
+ --ds-plate:#45394d;--ds-ink:#e3d7e7;--ds-rim:#8d7994;opacity:1
+}
+/* Navigation inside a screen uses the blue state; this doesn't target the five dock buttons. */
+:is(#panel #panel-body .atlas-tabs button,#panel #pool-order [data-pool-currency]){
+ min-height:44px;min-width:44px;border:1px solid #7b71a3;border-radius:13px 5px 13px 5px;
+ background:#33294c;color:#f8edff;box-shadow:inset 0 -2px #1d172f;
+}
+:is(#panel #panel-body .atlas-tabs button,#panel #pool-order [data-pool-currency])[aria-pressed="true"],
+#panel #panel-body .atlas-tabs :is(.selected,[aria-current="page"]){
+ background:var(--ds-select-plate);color:var(--ds-select-ink);border-color:var(--ds-select-rim);
+ box-shadow:0 0 6px #6ab3ed65,inset 0 -2px #a3e8ec;
+}
+#panel #panel-body .dungeon-difficulty select {
+ min-height:44px;border:1px solid #8c7bae;border-radius:12px 4px 12px 4px;background:#302853;color:#fff;
+ padding:3px 8px;color-scheme:dark;font-weight:800
+}
+#panel #panel-body .side-preview[aria-pressed="true"]{box-shadow:inset 3px 0 #95ece5}
+#panel #panel-body .side-region-title {display:table;max-width:100%;padding:3px 13px 5px 7px;
+ background:#22142f;border-block:1px solid #a4baf5;color:#bdd0ff;transform:skew(-6deg,-2deg);font-weight:950}
+#panel #panel-body .summon-banner h3{display:table;max-width:100%;padding:3px 12px 5px 7px;
+ background:#22142f;border-block:1px solid #e889c7;color:#ffc0e5;transform:skew(-6deg,-2deg);font-weight:950}
+#panel #pool-order .pool-order-buttons button {min-width:0;flex:1 1 0;text-align:center}
+#panel #pool-order .pool-order-buttons small {color:inherit;font-style:normal}
+#battle-skills .battle-skill-choices button:is(:enabled,:disabled),#panel .side-team button[data-side-cast] {
+ border-color:#9785b3;box-shadow:inset 0 -2px #65577e;border-radius:12px 5px 12px 5px;
+}
+#battle-skills .battle-skill-choices [data-state="ready"] span{background:#21453f;color:#d2fff1;border-color:#72cfb6}
+#battle-skills .battle-skill-choices [data-state="cooldown"] span{background:#362d49;color:#f0e7fa;border-color:#857596}
+#battle-skills .battle-skill-choices [data-state="down"] span{background:#512d3e;color:#ffe7e9;border-color:#b77a9a}
+@media(max-width:350px){
+ #battle-skills :is(.field-notes-toggle,.back-to-squad){padding-inline:7px;font-size:11px}
+}
+/* Compact CTA and shared close affordance: no badge if it would wrap two labels. */
+#panel #panel-body .side-route-row .side-enter{margin-left:-4px;padding:3px 5px;gap:2px;white-space:nowrap;font-size:.78rem}
+#panel #panel-body .side-route-row .side-enter::after{content:none}
+#panel #panel-body .side-route-row .side-enter span{font-size:1rem}
+#panel #panel-body .side-route-row.side-chosen .side-enter:enabled{
+ --ds-plate:var(--ds-plate-primary);--ds-ink:var(--ds-text-primary);--ds-rim:var(--ds-rim-primary);
+ background:var(--ds-plate);color:var(--ds-ink);
+ box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim),inset 0 0 0 4px #272132
+}
+#panel #panel-body .side-route-row .side-enter:disabled{background:#45394d;color:#e3d7e7}
+#panel #panel-body .material-expeditions .dungeon-difficulty{color:#372744}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"],[data-screen="history"]) #panel-body .copy {color:var(--sj-muted)}
+#panel #panel-body .material-expeditions .mat-links button {
+ min-height:44px;min-width:44px;border-radius:999px;padding:5px 12px;
+ border:1px solid #241a31;background:var(--ds-plate-quiet);color:var(--ds-text-quiet);
+ box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;font-weight:800
+}
+#panel .dialog-head #dismiss{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+ border:1px solid #16121e;border-radius:50%;color:var(--ds-text-quiet);background:var(--ds-plate-quiet);
+ box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;font:850 18px/1 system-ui}
+#panel .dialog-head #dismiss::before{content:none}

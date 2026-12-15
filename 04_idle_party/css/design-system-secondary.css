@@ -1,0 +1,189 @@
+/* DS-01 supplemental controls. Loaded after the base design system. No title, dock, or skill-art selectors. */
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory :is([data-auto-equip],[data-equip-weapon],[data-equip-gear]),
+ #panel[data-screen="daily"] #panel-body [data-open="training"],
+ #card-viewer [data-art-zoom],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom]),
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok],
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now],
+ #panel #panel-body .story-volumes button
+):not([hidden]) {
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ gap:5px;min-height:44px;min-width:44px;padding:5px 11px;border:1px solid #17121f;border-radius:999px;
+ background:var(--ds-secondary-plate,var(--ds-plate-standard));color:var(--ds-secondary-ink,var(--ds-text-standard));
+ box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),inset 0 0 0 4px #272132;
+ text-align:center;text-shadow:none;font-weight:900;font-style:italic;line-height:1.25;
+ overflow-wrap:anywhere;
+}
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory :is([data-auto-equip],[data-equip-weapon],[data-equip-gear]),
+ #panel[data-screen="daily"] #panel-body [data-open="training"],
+ #card-viewer [data-art-zoom],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom]),
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok],
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now],
+ #panel #panel-body .story-volumes button
+)::before {content:none;clip-path:none}
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory :is([data-auto-equip],[data-equip-weapon],[data-equip-gear]),
+ #panel[data-screen="daily"] #panel-body [data-open="training"],
+ #card-viewer [data-art-zoom],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom]),
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok],
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now],
+ #panel #panel-body .story-volumes button
+):not([hidden]):disabled {
+ --ds-secondary-plate:#3d3248;--ds-secondary-ink:#ddcfe5;--ds-secondary-rim:#87748c;
+ opacity:1;cursor:not-allowed;
+}
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory :is([data-auto-equip],[data-equip-weapon],[data-equip-gear]),
+ #panel[data-screen="daily"] #panel-body [data-open="training"],
+ #card-viewer [data-art-zoom],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom]),
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok],
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now],
+ #panel #panel-body .story-volumes button
+):focus-visible{outline:2px solid #a6f2ea;outline-offset:2px}
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #panel #panel-body .story-volumes button[aria-pressed="false"]
+){--ds-secondary-plate:var(--ds-plate-quiet);--ds-secondary-ink:var(--ds-text-quiet);--ds-secondary-rim:var(--ds-rim-quiet)}
+:is(
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok]
+){--ds-secondary-plate:var(--ds-plate-primary);--ds-secondary-ink:var(--ds-text-primary);--ds-secondary-rim:var(--ds-rim-primary)}
+:is(
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now]
+){--ds-secondary-plate:#672c46;--ds-secondary-ink:#fff0f4;--ds-secondary-rim:#c18598}
+:is(
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #sell-report [data-sell-report-ok]
+)::after {
+ content:"";order:-1;box-sizing:border-box;width:19px;height:19px;flex:0 0 19px;border:1px solid currentColor;
+ border-radius:50%;background:var(--ds-chevron) center/11px 11px no-repeat;pointer-events:none;
+}
+:is(
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #sell-report [data-sell-report-ok]
+)::after {background-image:var(--ds-star)}
+#panel #panel-body :is(.world-route-list summary,.kit-armory .ars-rates summary) {
+ min-height:44px;cursor:pointer;border-radius:14px 5px 14px 5px;
+}
+#panel #panel-body :is(.main-route-difficulty select,.kit-armory select,.story-switcher select) {
+ min-height:44px;max-width:100%;border:1px solid #655c91;border-radius:13px 4px 13px 4px;
+ background:#302853;color:#fff;font:inherit;font-weight:800;padding-block:4px;
+}
+@media (max-width:350px) {
+ #station-menu .station:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #station-menu :is(#copy-public-uid,#refresh-device-credits) {padding-inline:8px}
+}
+@media (forced-colors: active) {
+:is(
+ #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
+ #panel #panel-body .archive-details > button:first-child,
+ #panel #panel-body .story-pagination button,
+ #card-viewer [data-art-close],
+ body.entry-admitted #gate-codex [data-codex-close],
+ #memory-reset-dialog #memory-reset-cancel,
+ #sell-report [data-sell-report-armory],
+ #station-menu #refresh-device-credits,
+ #panel #panel-body .world-route-detail button[data-visit],
+ #panel #panel-body .kit-armory :is([data-auto-equip],[data-equip-weapon],[data-equip-gear]),
+ #panel[data-screen="daily"] #panel-body [data-open="training"],
+ #card-viewer [data-art-zoom],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom]),
+ #panel[data-screen="daily"] #panel-body [data-claim-daily],
+ #panel #panel-body .kit-armory [data-gear-kit],
+ #panel #panel-body .story-volumes button[aria-pressed="true"],
+ body.entry-admitted #gate-codex :is([data-codex-character],[data-codex-zoom])[aria-pressed="true"],
+ #card-viewer [data-art-zoom][aria-pressed="true"],
+ #sell-report [data-sell-report-ok],
+ #station-menu #open-memory-reset,
+ #memory-reset-dialog :is(#memory-reset-next,#memory-reset-confirm),
+ #panel #panel-body .kit-armory [data-sell-now],
+ #panel #panel-body .story-volumes button
+):not([hidden]) {
+  border:1px solid ButtonText;color:ButtonText;background:ButtonFace;box-shadow:none;forced-color-adjust:auto;
+ }
+}
