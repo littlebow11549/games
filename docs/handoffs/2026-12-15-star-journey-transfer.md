@@ -9,7 +9,7 @@
 | 第一批，新視覺 #35 | 已上線。`dd07e95` 交付金龍皇座、厄羅多釋尼／薩樂克／LilinS 三張人物誌及原尺寸閱讀。核准圖與來源在 `04_idle_party/assets/{source,runtime}/pic/gate-codex/`。全套入口與導覽圖示另見待辦 35d。 |
 | 第二批，遊戲及 GM | R3.4 已上線。工單 25–27 涵蓋十區主線地圖、可同時進行的每日三次素材副本與條件掃蕩、離線收益。素材副本及三部劇情使用不同計數。後台服務 V5，工單 33／34a-b／36 包含三道鎖、單人在線與接手、改第二道密碼、按遊玩編號派星石、封存摘要。封存保留一個台北曆月；到期禁止查閱，每小時清理到期資料。私人入口由專案擁有者另存。 |
 | R3.4.2 回歸修正 | 正式發布分支為 `claude/fervent-ride-4h0vjm`，提交 `a0762e7`。修回全遊戲置中直式框，橫拿仍直式；短暫切換仍給離線收益，購買後留商城；新裝置立刻封存會等待登記回執。已驗六種視窗的直式框、五種尺寸四池共 20 組、購買後返回同一商城及入帳去重。31 個已登錄自動檢查通過，另有 5 個模組沒有登錄自動檢查。[部署流程](https://github.com/littlebow11549/games/actions/runs/49481684959) |
-| 本次正式站最後核對 | 14:47 實際開啟正式頁仍回 R3.4，R3.4.2 的 Pages 工作在建置。接手先查上列部署與正式首頁的 application-version，應為 20261215-R3.4.2。純測試裝置驗「洗掉記憶」單次送出得到 201、保留編號；勿使用玩家裝置或踢出在線 GM。 |
+| 本次正式站最後核對 | 14:49 實際開啟正式頁仍回 R3.4，R3.4.2 的 Pages 工作在建置。接手先查上列部署與正式首頁的 application-version，應為 20261215-R3.4.2。純測試裝置驗「洗掉記憶」單次送出得到 201、保留編號；勿使用玩家裝置或踢出在線 GM。 |
 
 ## 下一版本清單｜4／10
 
@@ -30,7 +30,7 @@
 
 | 承辦 | 接手查核 |
 |---|---|
-| 玩法工程 | 玩法已寫入 `04_idle_party/js/cosmic-mechanics.js`，通過語法檢查。介面為 `cosmicStatus(state)`、`cosmicCommand(state,type,payload)`，四種指令 cosmicStart、cosmicChoose、cosmicBuild、cosmicLeave。核對 revision、runId、重複結算、失敗扣款、讀檔還原及構築效果。 |
+| 玩法工程 | 玩法已寫入 `04_idle_party/js/cosmic-mechanics.js`，已執行 `node --test 04_idle_party/tools/cosmic-mechanics-test.mjs`。三區六相、三種付費構築、兩種失敗、撤退、重送防重、JSON 讀檔及既有遊戲隔離均通過。介面為 `cosmicStatus(state)`、`cosmicCommand(state,type,payload)`，四種指令 cosmicStart、cosmicChoose、cosmicBuild、cosmicLeave。核對 revision、runId、重複結算、失敗扣款、讀檔還原及構築效果。 |
 | 介面 | 預定 `04_idle_party/cosmic-preview.html`、`js/cosmic-preview.js`、`css/cosmic-preview.css`。以獨立預覽存檔呈現挑戰、資源、選擇及結果。檢查直式框、跨分頁寫入與世界狀態。玩家世界創造權與正式 GM 管理權獨立。 |
 
 ## 其他可平行派工
