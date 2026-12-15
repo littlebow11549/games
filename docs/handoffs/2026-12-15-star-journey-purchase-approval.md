@@ -37,3 +37,11 @@ python3 04_idle_party/tools/purchase-approval-test.py
 python3 04_idle_party/tools/gm-purchases-gui-test.py
 python3 04_idle_party/tools/shop-return-test.py
 ```
+
+## 獨立收單服務的託管驗收
+
+已依玩家授權建立 [購石收單服務](https://star-journey-purchase-orders.creamycloth16.chatgpt.site/health)。此版限擁有者存取。部署 `appgdep_6b20f823d3688191b8839c30b8b208fc` 成功，來源提交 `6347a2334cdbcea946f77960f92bdaf55b11d9cd`。託管 D1 綁定 DB，資料表 star_purchases 已核對。
+
+隔離身分在託管網址申請 1,600 星石，重送取得同一筆訂單；待核准時收件為空。管理員查看申請、核准兩次後仍只有序號 1。玩家查到一筆 1,600 星石的核准紀錄，使用序號 1 續讀為空。這次以短效、限定用途的驗收票據執行，測試簽署程序已關閉。玩家登入彈窗另有本機端到端驗收。
+
+原有的裝置登記與三鎖登入位於不同的 Sites 租戶，無既有跨服務購石授權可用。現行公開商城尚未切換。下一步可選原服務簽發購石專用短效票據，或由使用者同意首次配對後建立獨立購石身分。管理員登入資訊及原裝置私鑰始終留在既有信任範圍。
