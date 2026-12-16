@@ -1,4 +1,4 @@
-/* UI-DS05: use one painted surface on all explicit commerce controls, gated for review. */
+/* 招募外觀沿用現行版本；商城捷徑只校正尺寸，不另畫外觀。 */
 html[data-commerce-unified] #panel {
   --cc-ink:#21162e;
   --cc-rim:#382547;
@@ -9,17 +9,12 @@ html[data-commerce-unified] #panel {
   --cc-h:48px;
   --cc-feature-h:clamp(164px,43vw,184px);
 }
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions],
 html[data-commerce-unified] #panel #pool-order :is(.pool-order-buttons,.pool-currency) {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:6px;
-}
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > [data-commerce-actions] {
-  padding:0; box-sizing:border-box; margin:10px 0 0; width:100%;
 }
 html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:5px;
 }
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions] > button,
 html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button,
 html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs > button,
 html[data-commerce-unified] #panel[data-screen="draw"] #panel-body > button[data-open="history"] {
@@ -32,11 +27,9 @@ html[data-commerce-unified] #panel[data-screen="draw"] #panel-body > button[data
   text-align:center; text-shadow:none; opacity:1;
   white-space:normal;
 }
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions] > button:is([data-open="station"],[data-cancel-pack]),
 html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button:first-child {
   background:var(--cc-soft); color:#291c3c; box-shadow:inset 0 -2px #695887,0 2px #191021;
 }
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions] > button:is([data-open="return-pool"],[data-confirm-pack]),
 html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button:nth-child(2) {
   background:var(--cc-mint); color:#172829; box-shadow:inset 0 -2px #296b65,0 2px #191021;
 }
@@ -45,18 +38,17 @@ html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="feature
   color:#fff7fc; background:var(--cc-choice-active); border-color:var(--cc-ink);
   box-shadow:inset 0 2px #ffc4e6,inset 0 -2px #542745,0 2px #191021; transform:none;
 }
-html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions] > button:disabled,
 html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button:disabled {
   background:#473954; color:#f0e2f0; border-color:#251a34;
   box-shadow:inset 0 -2px #332742,0 2px #191021; opacity:1;
 }
-html[data-commerce-unified] #panel #panel-body :is([data-commerce-actions],.atlas-tabs) > button::before,
-html[data-commerce-unified] #panel #panel-body :is([data-commerce-actions],.atlas-tabs) > button::after,
+html[data-commerce-unified] #panel #panel-body .atlas-tabs > button::before,
+html[data-commerce-unified] #panel #panel-body .atlas-tabs > button::after,
 html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button::before,
 html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button::after {
   content:none; display:none;
 }
-html[data-commerce-unified] #panel :is([data-commerce-actions],.atlas-tabs,.pool-order-buttons,.pool-currency) > button:focus-visible,
+html[data-commerce-unified] #panel :is(.atlas-tabs,.pool-order-buttons,.pool-currency) > button:focus-visible,
 html[data-commerce-unified] #panel #panel-body button[data-open="history"]:focus-visible {
   outline:2px solid var(--sj-focus,#a6f2ea); outline-offset:1px;
 }
@@ -79,4 +71,13 @@ html[data-commerce-unified] #panel #panel-body :is(.summon-banner > .art-trigger
   border-radius:5px; background:#2d203c; color:#fff5ec;
   position:absolute; inset:auto 6px 6px auto; white-space:nowrap;
   text-shadow:none; font:850 11px/1.2 var(--sj-font);
+}
+
+/* Player-approved official shortcuts: keep the existing DS pill paint, both
+   glyphs, colors and typography. Only the standard shortcut pair is resized. */
+html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions]:has(> button[data-open="station"] + button[data-open="return-pool"]) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
+}
+html[data-commerce-unified] #panel[data-screen="shop"] #panel-body > .drawer-controls[data-commerce-actions] > button:is([data-open="station"],[data-open="return-pool"]) {
+  box-sizing:border-box;min-inline-size:0;inline-size:100%;block-size:44px;min-block-size:44px;align-self:stretch;margin-block:0;transform:none;
 }
