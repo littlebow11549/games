@@ -1,6 +1,6 @@
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-dungeon-reset10';
-import {createScene} from './scene.js?v=20261215-art09-party1';
+import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-frostbear1';
+import {createScene} from './scene.js?v=20261216-frostbear1';
 import {cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';

@@ -1,4 +1,4 @@
-import {GEAR, grantGear} from './equipment.js?v=20261216-rainbow-pool1';
+import {GEAR, grantGear} from './equipment.js?v=20261216-frostbear1';
 import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
@@ -17,9 +17,10 @@ const PERIOD = 14 * 24 * 60 * 60 * 1000;
 const EPOCH = Date.parse('2026-12-14T00:00:00+08:00');
 // Content releases explicitly select the next edition. Owned heroes stay in the roster.
 const heroEdition = {
-  id:'star-court-02-rainbow',
+  id:'star-court-03-frostbear',
   targets:[
-    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'}
+    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'},
+    {id:'frostbear', name:'霜垣・奧洛', rarity:'RAINBOW'}
   ]
 };
 

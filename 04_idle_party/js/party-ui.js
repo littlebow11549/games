@@ -1,14 +1,14 @@
-import {renderEquippedSummary} from './arsenal-ui.js?v=20261216-hero-detail1';
+import {renderEquippedSummary} from './arsenal-ui.js?v=20261216-frostbear1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261216-next1';
-import {renderSkillBook} from './battle-skills-ui.js?v=20261216-skill-mode1';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261216-dungeon-reset10';
+import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261216-frostbear1';
 
 import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3.3';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
 const orderBadge=i=>'<span class="ds-seat-order" aria-hidden="true"><b>'+(i+1)+'</b></span>';
-const roleGlyph = {pot:'盾',bear:'衛',flag:'援',medic:'救',runner:'攻',nilo:'斷','runner-sr':'攻',neon:'連',yaocen:'破',kuroha:'療',queen:'星',selevna:'癒'};
+const roleGlyph = {pot:'盾',bear:'衛',frostbear:'壁',flag:'援',medic:'救',runner:'攻',nilo:'斷','runner-sr':'攻',neon:'連',yaocen:'破',kuroha:'療',queen:'星',selevna:'癒'};
 function idPlate(hero, extra='') {
   return '<span class="atlas-rarity recruit-rank">'+hero.rarity+'</span><span class="atlas-role">'+roleGlyph[hero.id]+'</span>'+extra;
 }

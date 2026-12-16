@@ -42,12 +42,13 @@ def check(browser, url, goal, width):
     permanent=panel.locator("[data-mileage=permanent]")
     expect(permanent).to_contain_text("99 / 100")
     capture(page,goal+"-permanent-99")
-    expect(panel.locator(".recruit-rates-lead")).to_contain_text("下一抽每位 50%")
+    expect(panel.locator(".recruit-rates-lead")).to_contain_text("下一抽每位 33.333%")
     details=panel.locator(".pool-odds")
     details.locator("summary").click()
-    assert '瑟菲菈' not in details.text_content() and '賽蕾芙娜' not in details.text_content()
+    assert '瑟菲菈' not in details.text_content() and '霜垣' not in details.text_content() and '賽蕾芙娜' in details.text_content()
     details.locator("summary").click()
-    panel.locator('[data-action="draw"]').click()
+    panel.locator('[data-pool-currency="ticket"]').click()
+    panel.locator('[data-ticket-draw="1"]').click()
     journal=page.locator(".summon-journal")
     expect(journal.locator(".journal-detail")).to_have_attribute("data-rarity","UR")
     journal.get_by_role("button",name="完成").click()
@@ -58,7 +59,7 @@ def check(browser, url, goal, width):
     expect(target).to_have_attribute("aria-pressed","true")
     limited=panel.locator("[data-mileage=featured]")
     expect(limited).to_contain_text("199 / 200")
-    for subject in ['queen','selevna']:
+    for subject in ['queen','frostbear']:
         trigger=panel.locator('[data-featured-target="'+subject+'"]')
         trigger.click()
         expect(limited).to_contain_text("199 / 200")
@@ -81,9 +82,8 @@ def check(browser, url, goal, width):
     expect(journal.locator(".journal-detail")).to_have_attribute("data-hero",goal)
     expect(journal.locator(".journal-reward")).to_contain_text("第 200 抽保底")
     capture(page,goal+"-limited-200-result")
-    if goal=='queen':
-        expect(journal.locator(".journal-tier")).to_contain_text("RAINBOW · 虹彩")
-        assert journal.locator(".journal-seal use").get_attribute("href").endswith("#prism-regalia")
+    expect(journal.locator(".journal-tier")).to_contain_text("RAINBOW · 虹彩")
+    assert journal.locator(".journal-seal use").get_attribute("href").endswith("#prism-regalia")
     journal.get_by_role("button",name="完成").click()
     expect(limited).to_contain_text("0 / 200")
     expect(panel.locator(".ars-history")).to_contain_text(target.locator("strong").text_content())
@@ -105,7 +105,7 @@ if __name__=='__main__':
             with sync_playwright() as playwright:
                 browser=playwright.chromium.launch(executable_path=getenv("CHROMIUM_PATH") or which("chromium"))
                 try:
-                    for target,width in [('queen',320),('selevna',390)]:
+                    for target,width in [('queen',320),('frostbear',390)]:
                         check(browser,f'http://127.0.0.1:{server.server_port}/04_idle_party/?screen=draw',target,width)
                 finally:
                     browser.close()

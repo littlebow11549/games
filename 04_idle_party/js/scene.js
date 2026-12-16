@@ -7,7 +7,7 @@ import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
 const paintedMembers = new Set([
-  'pot','bear','flag','medic','runner','runner-sr','nilo','neon','yaocen','kuroha','queen','selevna'
+  'pot','bear','frostbear','flag','medic','runner','runner-sr','nilo','neon','yaocen','kuroha','queen','selevna'
 ]);
 const memberSheets = new Map();
 
@@ -18,11 +18,12 @@ function drawMemberSheet(c, id, walking, acting, time) {
     memberSheets.set(id,sheet);
     sheet.src=new URL('../assets/runtime/pic/combat-r3/'+id+'.webp',import.meta.url).href;
   }
-  if(!sheet.complete || sheet.naturalWidth!==512 || sheet.naturalHeight!==256)return;
+  if(!sheet.complete || sheet.naturalWidth!==512 || sheet.naturalHeight!==256)return false;
   const scale=.21, stride=walking?Math.sin(time*8):0;
   ellipse(c,0,.4,9,2.7,'#26332e75');
   c.translate(stride*.7,-Math.abs(stride)*1.3);
   c.drawImage(sheet,acting?256:0,0,256,256,-128*scale,-240*scale,256*scale,256*scale);
+  return true;
 }
 const lanes = [-22,-13,-8,-5.4,-4.15,-3.8,-2.2,0,2.2,3.8,4.15,5.4,8,13,22];
 const turf = ['#405c4e','#425f51','#415d50','#496353','#4f6757'];
@@ -196,7 +197,68 @@ function drawStarCaster(c,kind,time,marching,flash){
   if(flash>0) ring(c,queen?-7:12,-30,4+flash*4,3+flash*2,queen?'#ffcadf':'#b8f4f6',1.2);
   c.restore();
 }
+// A compact ice crest is shared by the draw-time stand-in and all three skills.
+function iceCrest(c,x,y,r) {
+  const points=[];
+  for(let i=0;i<10;i++){
+    const a=i*Math.PI/5-Math.PI/2, n=i%2?r*.51:r;
+    points.push([x+Math.cos(a)*n,y+Math.sin(a)*n]);
+  }
+  polygon(c,points,'#75d8dccc','#d7fff7',.9);
+  for(let i=0;i<10;i+=2)
+    polygon(c,[[x,y],points[i],points[i+1]],i%4?'#bdacf3':'#92ffdf');
+}
+
+function drawFrostbear(c,time,walking) {
+  const step=walking?Math.sin(time*8)*1.4:0;
+  c.save();
+  ellipse(c,0,0,12,3,'#24333875');
+  ellipse(c,-6,-2+step,4.5,2.6,'#24374b');ellipse(c,6,-2-step,4.5,2.6,'#24374b');
+  c.translate(0,-Math.abs(step)*.6);
+  polygon(c,[[-9,-32],[8,-32],[14,-24],[13,-19],[8,-18],[10,-5],[3,-5],[0,-9],[-3,-5],[-11,-5],[-8,-20],[-13,-17],[-15,-22]],'#233d58','#152b3c',1);
+  stroke(c,[[-6,-24],[-4,-17],[-6,-7]],'#607b92',1.5);
+  for(const side of [-1,1]){
+    ellipse(c,side*7,-40,3.4,3.7,'#d6e3e4');
+    ellipse(c,side*7,-40,1.7,1.8,'#80959b');
+  }
+  ellipse(c,0,-34.5,9.3,8.7,'#e7eeeb');
+  ellipse(c,3,-32.5,5,3.4,'#f8f8e9');
+  ellipse(c,5,-33.5,1.9,1.35,'#273744');ellipse(c,1.7,-36.3,1.15,.9,'#263947');
+  polygon(c,[[-9,-31],[-3,-28],[5,-28],[9,-30],[9,-26],[2,-24],[-4,-24],[-6,-16],[-11,-17],[-8,-25]],'#ef853b','#af562c',.75);
+  iceCrest(c,11,-18,11);
+  c.restore();
+}
+
+function frostbearCast(c,event,party,pos,from,foe,t,reduced) {
+  const impact=[foe[0],foe[1]-foe[2]*.95];
+  const shine=reduced?1:Math.sin(Math.PI*t);
+  if(event.skillId==='secondary'){
+    const source=[from[0],from[1]-from[2]*.9];
+    const k=reduced?1:Math.min(1,t*2.1);
+    const x=source[0]+(impact[0]-source[0])*k,y=source[1]+(impact[1]-source[1])*k;
+    if(!reduced)stroke(c,[source,[x,y]],'#c2f8f3',1.4);
+    iceCrest(c,x,y,6+shine*4);
+    return;
+  }
+  const rear=event.skillId==='ultimate';
+  for(const ally of party){
+    const p=pos[ally.slot];
+    if(!p||ally.hp<=0||(rear&&ally.row!=='back'))continue;
+    const radius=Math.max(6,p[2]*(rear?.24:.4));
+    const x=p[0],y=p[1]-p[2]*(rear?1.42:.92);
+    if(!rear){
+      ring(c,x,y,radius*1.15,radius*1.42,'#92ecd9',1.6);
+      ring(c,x,y,radius*1.33,radius*.96,'#c4b3f4',1);
+    }
+    iceCrest(c,x,y,radius*(rear?.8:.61));
+  }
+  if(!rear&&event.interrupted){
+    const [x,y]=impact;stroke(c,[[x-7,y-9],[x+1,y-2],[x-3,y+1],[x+7,y+8]],'#e0fff8',2.3);
+  }
+}
+
 function figure(c,kind,time,marching,flash){
+  if(kind==='frostbear'){drawFrostbear(c,time,marching);return;}
   if(kind==='queen'||kind==='selevna'){drawStarCaster(c,kind,time,marching,flash);return;}
   if(kind==='yaocen'||kind==='kuroha'){drawRecruit(c,kind,time,marching,flash);return;}
   const medic=kind==='medic', banner=kind==='banner', bear=kind==='bear', pot=kind==='pot';
@@ -272,7 +334,7 @@ function beast(c,elite,t,wind,badger){
   }
 }
 function identity(member,slot){
-  if(member.id==='queen'||member.id==='selevna') return member.id;
+  if(member.id==='frostbear'||member.id==='queen'||member.id==='selevna') return member.id;
   const key=(member.name||'')+' '+(member.id||'')+' '+(member.skill||'');
   if(member.id==='yaocen'||member.id==='kuroha'||member.id==='nilo'||member.id==='neon'||member.id?.startsWith('runner'))return member.id;
   if(/陶|鍋|pot|tao/i.test(key))return 'pot';
@@ -477,6 +539,7 @@ export function createScene(canvas, {stageArt = null} = {}){
         art09Boundary=e.seq;break;
       }
     }
+    if(!fighting||newest<events.seq||art09Boundary>events.seq) events.effects.length=0;
     if(!fighting||lowMotion||newest<events.seq||art09Boundary>events.seq) {
       art09Active.clear(); aftercast.clear();
     }
@@ -503,8 +566,8 @@ export function createScene(canvas, {stageArt = null} = {}){
         }
         const bespoke=fighting&&!lowMotion&&evt.seq>art09Boundary&&evt.type==='cast'
           &&aftercast.accept(party.find(m=>m.slot===evt.slot),evt,party,now,art09Active.has(evt.slot));
-        if(fighting&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
-          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,bespoke});
+        if(fighting&&evt.seq>art09Boundary&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
+          events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,skillId:evt.skillId,interrupted:evt.interrupted,bespoke});
       }
     }
     events.effects=events.effects.filter(e=>now-e.t<.52&&now>=e.t);
@@ -541,12 +604,13 @@ export function createScene(canvas, {stageArt = null} = {}){
           ellipse(c,0,.4,9,2.7,'#26332e75');
           const scale=.21;
           c.drawImage(art.image,frame*256,art.direction*256,256,256,-128*scale,-240*scale,256*scale,256*scale);
-        } else if(paintedMembers.has(member.id)) {
-          drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73);
-        } else {
+        } else if(!paintedMembers.has(member.id) ||
+            !drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73)) {
           figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
         }
         c.restore();
+        if(fighting&&state.auroraBarrier>0&&member.hp>0)
+          ring(c,p[0],p[1],p[2]*.54,p[2]*.17,'#74d9d7',1.5);
         if(fighting&&member.maxHp>0){
           const bw=Math.max(13,s*16), y=p[1]+s*2.2;
           c.fillStyle='#273d36';c.fillRect(p[0]-bw*.5,y,bw,2.6);
@@ -612,6 +676,11 @@ export function createScene(canvas, {stageArt = null} = {}){
       c.save();c.globalAlpha=ease;
       if(e.type==='cast'){
         const kind=identity(party.find(m=>m.slot===e.slot)||{},e.slot), self=kind==='medic'||kind==='pot';
+        if(kind==='frostbear'){
+          if(lowMotion)c.globalAlpha=1;
+          frostbearCast(c,e,party,pos,p,ep,t,lowMotion);
+          c.restore();continue;
+        }
         if(kind==='selevna'){
           const targets=Number.isInteger(e.targetSlot) ? [pos[e.targetSlot]] : pos;
           for(const ally of targets){

@@ -77,7 +77,7 @@ def test(browser, base, touch):
         initial=party(page)
         state=page.evaluate("localStorage.getItem('idle_party.save.season-r3.v1')")
         box.check()
-        expect(cards).to_have_count(12)
+        expect(cards).to_have_count(13)
         page.locator('[data-inspect=queen]').click()
         expect(page.locator('.atlas-lead')).to_have_attribute('data-hero','queen')
         box.uncheck()
@@ -87,7 +87,7 @@ def test(browser, base, touch):
         box.check()
         page.reload()
         expect(box).to_be_checked()
-        expect(cards).to_have_count(12)
+        expect(cards).to_have_count(13)
         box.uncheck()
         drag(page,'[data-inspect=runner]','[data-slot-select="2"]',touch)
         assert party(page)==initial
@@ -135,7 +135,7 @@ def test(browser, base, touch):
         expect(other_box).not_to_be_checked()
         other_box.check()
         expect(box).to_be_checked()
-        expect(cards).to_have_count(12)
+        expect(cards).to_have_count(13)
         assert party(page)==initial
         other.close()
         page.goto(base+'?preview=1&screen=roster')
@@ -148,7 +148,7 @@ def test(browser, base, touch):
         page.reload()
         expect(box).not_to_be_checked()
         box.check()
-        expect(cards).to_have_count(12)
+        expect(cards).to_have_count(13)
         print('PASS:', 'touch' if touch else 'mouse', 'owned filter, persistence, tabs, keyboard, cancel, same-row swaps and one save per drop')
     finally:
         context.close()

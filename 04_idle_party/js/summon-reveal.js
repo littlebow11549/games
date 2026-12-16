@@ -1,5 +1,5 @@
-import {showSummonJournal} from './summon-journal.js?v=20261216-rainbow-pool1';
-export {mountSummonResults} from './summon-journal.js?v=20261216-rainbow-pool1';
+import {showSummonJournal} from './summon-journal.js?v=20261216-frostbear1';
+export {mountSummonResults} from './summon-journal.js?v=20261216-frostbear1';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 

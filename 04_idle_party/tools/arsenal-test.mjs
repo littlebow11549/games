@@ -49,7 +49,7 @@ assert.equal(scheduled(funded,'limited',1,()=>0.9999,next).results[0].weapon.id,
 assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
 // 0.995 lands in the limited band (99–100) and loses the 50/50 coin toss.
 const featuredLow = scheduled(funded,'featured',1,()=>0.995);
-assert.equal(featuredLow.results[0].hero.id,'selevna');
+assert.equal(featuredLow.results[0].hero.id,'frostbear');
 assert.equal(funded.featuredGuaranteed,true);
 assert.ok(scheduled(funded,'featured',10,()=>0.7).results.every(item=>item.hero.rarity==='R'), 'no 10-draw pity');
 assert.equal(funded.featuredGuaranteed,true);
