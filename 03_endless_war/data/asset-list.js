@@ -909,7 +909,7 @@ globalThis.EW_ASSETS = {
  "assets/runtime/video/opening-lyrics.en.vtt": "a49ebdfe9b19bf79ff07a7ba",
  "assets/runtime/video/opening-lyrics.ja.vtt": "c4093d01e50361ad6361c9fd",
  "assets/runtime/video/opening-lyrics.zh-Hant.vtt": "36e360c93cf4d874c8917e7e",
- "assets/runtime/video/opening-verse1.mp4": "cf8baeb66c60ca57d1166add",
+ "assets/runtime/video/opening-verse1.mp4": "0d4320fe8fd23ba0f1ada9b55",
  "css/clash-plate.svg": "a53ca1eb42ebb06158a12925",
  "css/clash-zh.svg": "55cb4167ce1cf994e94c3e3c",
  "css/duel.css": "ac362584dde657b3e0c2bcef",
