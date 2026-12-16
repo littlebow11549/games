@@ -84,31 +84,40 @@ html body #title #title-start[data-caption]:enabled > span:lang(zh) {
   }
 }
 
-/* Review entry, blessing replacement and the pause menu exit confirmation. */
+/* The illustrated modal has one gold action recipe, including equal button pairs. */
 html body :is(
-  #review-confirm button:is([value=enter],[value=cancel]),
+  #review-confirm form > div > button,
   #overlay[data-kind=bless] #ov-extra button[data-confirm],
-  #overlay .ov-actions:has(> button.danger) > button
+  #overlay .ov-card .ov-actions > button,
+  :is(#kj .end .ew-modal-card,.kj-pause-panel) .ew-modal-actions > button
 ):enabled {
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:.42em;
+  min-width:0; min-height:44px; align-self:stretch; text-align:center; padding:6px 11%;
   background:url("./expedition-frame.svg") center/100% 100% no-repeat border-box;
-  border:0;border-radius:0;box-shadow:none;clip-path:none;
-  justify-content:center;text-align:center;padding-inline:10px;
-  color:#171522;font-weight:900;font-style:italic;text-shadow:none;
+  border:0;border-image:none;border-radius:0;box-shadow:none;clip-path:none;
+  color:#171522; font:italic 900 clamp(14px,4.8vmin,19px)/1.18 system-ui,sans-serif;
+  text-shadow:none; letter-spacing:normal; white-space:normal; overflow-wrap:anywhere;
   &:lang(ja) {font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;}
   @media (forced-colors:none) {
-    &:focus-visible {outline:none;}
-    &:focus-visible:not(.hold-focus) {
-      background-image:url("./expedition-focus.svg"),url("./expedition-frame.svg");
-    }
+    &:focus-visible {outline:none;background-image:url("./expedition-focus.svg"),url("./expedition-frame.svg");}
+    &:focus-visible.hold-focus {background-image:url("./expedition-frame.svg");}
   }
   &:active {filter:brightness(.88);}
 }
+html body :is(
+  #review-confirm form > div,
+  #overlay .ov-card .ov-actions,
+  :is(#kj .end .ew-modal-card,.kj-pause-panel) .ew-modal-actions
+) > button:is(:enabled)::before,
+html body :is(
+  #review-confirm form > div,
+  #overlay .ov-card .ov-actions,
+  :is(#kj .end .ew-modal-card,.kj-pause-panel) .ew-modal-actions
+) > button:is(:enabled)::after {content:none;animation:none;}
+html body #overlay .ov-card .ov-actions > button.danger:enabled {color:#841727;}
 html body #title #title-start[data-caption]:enabled > span:lang(ja) {
   font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;
 }
-html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::before,
-html body #overlay .ov-actions:has(> button.danger) > button:is(:enabled)::after {content:none;animation:none;}
-html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {color:#841727;}
 
 /* Duel phase wordmark, not an interactive button: compact plate, no arrow. */
 @media (forced-colors:none) {
@@ -131,25 +140,6 @@ html body #overlay:has(.settings) .ov-card .ov-actions button.danger:enabled {co
   }
 }
 
-
-/* Keep the approved briefing pair separate from the original stage action. */
-html body #overlay .ov-actions > button[data-brief-action]:lang(ja) {font-family:"EW Sprint JP","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;}
-html body #overlay .ov-actions > button[data-brief-action]:enabled {
-  position:relative;justify-content:center;text-align:center;
-  background:url("./start-plate.svg") center / 100% 100% no-repeat border-box;
-  color:#ffdb73;border:0;clip-path:none;box-shadow:none;text-shadow:none;
-  font-weight:900;font-style:italic;font-size:clamp(14px,5.4vw,23px);
-  padding-inline:clamp(21px,7vw,28px);letter-spacing:.035em;
-}
-html body #overlay .ov-actions > button[data-brief-action]:enabled::before {display:none;content:none;animation:none;}
-html body #overlay .ov-actions > button[data-brief-action]:enabled::after {
-  content:"";position:absolute;top:50%;right:10%;width:clamp(10px,4vw,17px);height:55%;
-  transform:translateY(-50%);background:url("./start-arrow-gold.svg") center / contain no-repeat;
-  pointer-events:none;
-}
-html body #overlay .ov-actions > button[data-brief-action="back"]:enabled::after {right:auto;left:10%;transform:translateY(-50%) scaleX(-1);}
-html body #overlay .ov-actions > button[data-brief-action]:enabled:active {filter:brightness(1.13);}
-html body #overlay .ov-actions > button[data-brief-action]:enabled:focus-visible {outline:2px solid #fff6d6;outline-offset:-4px;}
 
 @media (prefers-reduced-motion:no-preference) {
   #title:not(.still) #title-start[data-caption]:enabled > span {animation:ew-title-word-pulse 3s ease-in-out infinite;}

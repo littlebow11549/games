@@ -1,11 +1,11 @@
 /* Shared dialogs match the settings and pause header without changing their layout. */
-#overlay:not(:has(.settings)), #review-confirm {
+#overlay:not(:has(.settings)), #review-confirm, .ew-modal-card {
   --display:system-ui,-apple-system,"Noto Sans TC","Noto Sans JP",sans-serif;
   --ice:#85f5e3; --fire:#ffb64a; --panel:#121626; --pad:clamp(12px,4vw,16px);
   padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
   background:rgba(6,8,19,.73); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
 }
-#overlay:not(:has(.settings)) .ov-card, #review-confirm form {
+#overlay:not(:has(.settings)) .ov-card, #review-confirm form, .ew-modal-card {
   display:flex; flex-direction:column; width:min(418px,100%); max-height:100%; min-height:0; min-width:0;
   padding:0; border:none; box-shadow:0 22px 60px #000a; text-align:left;
   color:#f7f8ff; font-family:system-ui,sans-serif;
@@ -14,7 +14,7 @@
   clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);
 }
 #overlay:not(:has(.settings)) .ov-card::before { display:none; }
-#overlay:not(:has(.settings)) #ov-title, #review-confirm h2 {
+#overlay:not(:has(.settings)) #ov-title, #review-confirm h2, .ew-modal-card .ew-modal-head {
   display:flex; align-items:center; isolation:isolate; position:relative;
   margin:0; padding:6px 28% 12px var(--pad); flex:none; text-wrap:balance; overflow-wrap:anywhere; max-width:none; width:100%;
   min-height:clamp(82px,13dvh,122px); border:0;
@@ -32,12 +32,12 @@
 #overlay[data-kind=guide] #ov-title {
   padding-right:39%; background-position:right 34px center,0 0,0 0,0 0,0 0,0 0;
 }
-#overlay:not(:has(.settings)) #ov-title:lang(en), #review-confirm h2:lang(en) { font-size:clamp(20px,6vw,27px); letter-spacing:-.045em; }
-#overlay:not(:has(.settings)) #ov-title::before, #review-confirm h2::before {
+#overlay:not(:has(.settings)) #ov-title:lang(en), #review-confirm h2:lang(en), .ew-modal-card .ew-modal-head:lang(en) { font-size:clamp(20px,6vw,27px); letter-spacing:-.045em; }
+#overlay:not(:has(.settings)) #ov-title::before, #review-confirm h2::before, .ew-modal-card .ew-modal-head::before {
   content:''; position:absolute; z-index:-1; left:0; right:48%; top:calc(50% + .31em); height:.24em;
   background:linear-gradient(90deg,#ff5629,#ffd45a 62%,transparent); transform:skewY(-3deg);
 }
-#overlay:not(:has(.settings)) #ov-title::after, #review-confirm h2::after {
+#overlay:not(:has(.settings)) #ov-title::after, #review-confirm h2::after, .ew-modal-card .ew-modal-head::after {
   content:''; position:absolute; left:0; bottom:0; width:100%; height:10%;
   background:linear-gradient(95deg,var(--fire),#ff5a28 40%,transparent 89%); clip-path:polygon(0 70%,100% 0,100% 100%,0 100%);
 }
@@ -189,9 +189,49 @@
 #overlay .bc-txt em.warn { color:#ffcb7c; }
 #overlay .card:active, #review-confirm button:active { filter:brightness(1.15); }
 @media (max-height:560px) {
-  #overlay:not(:has(.settings)) #ov-title, #review-confirm h2 { min-height:64px; font-size:20px; }
+  #overlay:not(:has(.settings)) #ov-title, #review-confirm h2, .ew-modal-card .ew-modal-head { min-height:64px; font-size:20px; }
   #overlay:not(:has(.settings)) #ov-extra { padding-block:8px; }
   #overlay:not(:has(.settings)) #ov-body { padding-block:8px; }
   #overlay:not(:has(.settings)) .ov-actions { padding-bottom:10px; }
   #overlay .card.bless { grid-template-columns:48px minmax(0,1fr); gap:6px; }
+}
+
+
+/* Giant encounter dialogs use the same illustrated modal shell as review/settings. */
+.kj-pause-ui .kj-pause-panel, #kj .end.on:is([data-result]) {
+  display:grid; place-items:center;
+  padding:max(8px,var(--kj-safe-top,0px)) max(12px,var(--kj-safe-right,0px)) max(8px,var(--kj-safe-bottom,0px)) max(12px,var(--kj-safe-left,0px));
+  background:#060813ba; backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+}
+#kj .end.on[data-result] { z-index:10; }
+body .kj-pause-panel .ew-modal-card, body #kj .end .ew-modal-card {
+  box-sizing:border-box; width:min(500px,calc(100vw - max(12px,var(--kj-safe-right,0px)) - max(12px,var(--kj-safe-left,0px)))); max-height:100%;
+  overflow:auto; overscroll-behavior:contain; touch-action:pan-y; min-width:0;
+  padding:0; border:0; border-radius:0;
+  font:700 clamp(13px,3.6dvh,16px)/1.35 system-ui,sans-serif;
+  letter-spacing:normal;
+}
+body #kj .end .ew-modal-head { min-height:clamp(62px,21dvh,96px); }
+body #kj .end .ew-modal-head:lang(en) { font-size:clamp(17px,5.8dvh,26px); }
+.kj-pause-panel .ew-modal-head { gap:12px; min-height:clamp(58px,19dvh,92px); }
+.kj-pause-panel .ew-modal-head h2 { margin:0; font:inherit; }
+.kj-pause-panel .kj-pause-duel { flex:none; }
+.kj-pause-panel .kj-pause-side { height:clamp(90px,36dvh,182px); }
+body #kj .end .ew-modal-copy, #kj.kj-review .end .kj-result-card .stage-name {
+  margin:0; padding:10px var(--pad) 0; color:#dce8fb; font:inherit;
+}
+#kj.kj-review .kj-result-card .duel-score {
+  width:auto; margin:8px var(--pad) 0; padding:5px 0; min-width:0;
+  display:flex; align-items:center; gap:12px; font:inherit;
+}
+#kj.kj-review .kj-result-card .duel-rank { width:min(62px,17dvh); font-size:clamp(19px,8dvh,34px); }
+#kj.kj-review .kj-result-card .duel-score dd { color:#ffe2a3; }
+body :is(#kj .end .ew-modal-card,.kj-pause-panel) .ew-modal-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr;
+  gap:8px; padding:10px var(--pad) 14px; width:100%;
+  flex:none; align-items:stretch;
+}
+@media (max-height:290px) {
+  .kj-pause-panel .kj-pause-side { height:88px; padding-bottom:6px; }
+  body :is(#kj .end .ew-modal-card,.kj-pause-panel) .ew-modal-actions { padding-block:6px; }
 }

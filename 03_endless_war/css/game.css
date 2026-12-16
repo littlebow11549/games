@@ -485,14 +485,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
   position:relative; margin:auto; overflow:hidden; height:100dvh;
   width:min(100vw,60dvh); background:#070e1e;
 }
-.title-poster::before {
-  content:''; position:absolute; inset:0 0 auto; height:calc(var(--art-y) + 7dvh);
-  background:linear-gradient(#081b4955,#0b1d4833),url(../assets/runtime/bg/title_sky.webp) center bottom / cover;
-}
-.title-trio {
-  position:absolute; top:var(--art-y); width:100%; height:auto; left:0; pointer-events:none;
-  mask-image:linear-gradient(transparent,#000 10% 91%,transparent);
-  -webkit-mask-image:linear-gradient(transparent,#000 10% 91%,transparent);
+.title-entry-bg {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:56% 55%; pointer-events:none;
 }
 .title-logo {
   position:absolute; bottom:calc(100% - var(--art-y) - 1dvh);
@@ -650,7 +644,7 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 html:lang(ja) .wm-node[data-zone="3"] .wm-label { max-width: none; white-space: nowrap; }
 .wm-hint { top: calc(var(--safe-t) + 66px); bottom: auto; }
 
-#opening { position: fixed; inset: 0; z-index: 22; background: #080e15; }
+#opening { position: fixed; inset: 0; z-index: 22; background: #080e15 url(../assets/runtime/bg/bg_loading.webp) 56% 55% / cover no-repeat; }
 .op-stage { position: relative; margin: auto; width: min(100vw, 56.25dvh); height: 100dvh; }
 .op-stage video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .op-stage button { position: absolute; min-height: 44px; padding: 0 18px; border: 1px solid #d6af6f; color: #ffe4a5; background: #101924e6; font-weight: 700; }

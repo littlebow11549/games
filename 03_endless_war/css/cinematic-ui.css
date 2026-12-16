@@ -104,27 +104,3 @@ body:has(#kj[data-kaiju="xiangliu"] > [data-move-film="port-boat"]) .kj-pause-ui
   font:700 clamp(16px,4.35vw,21px)/1.55 system-ui; overflow-wrap:break-word; line-break:strict;
 }
 
-#kj .end[data-result=error] {
-  display:grid;place-items:center;box-sizing:border-box;padding:14px;
-  background:#050a16b8;text-align:left;color:#f7f4e9;letter-spacing:normal;
-}
-#kj .kj-load-error {
-  box-sizing:border-box;width:min(100%,500px);min-width:0;
-  padding:clamp(14px,4vh,24px);border:1px solid #8192b2;border-top:2px solid #ffbd5b;
-  clip-path:var(--f3-cut,polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%));
-  background:var(--f3-pane,#162039);font:500 clamp(13px,3.6vh,16px)/1.4 system-ui,sans-serif;
-}
-#kj .kj-load-error h2 {
-  display:block;margin:0;color:#fff0c9;font:850 clamp(19px,6vh,30px)/1.2 var(--f3-face,system-ui);
-  text-shadow:none;filter:none;transform:none;letter-spacing:.02em;
-}
-#kj .kj-load-error p {margin:8px 0 14px;color:#e0eafa;text-shadow:none;}
-#kj .kj-load-error > div {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-body #kj .end[data-result=error] .kj-load-error button {
-  box-sizing:border-box;min-width:0;min-height:44px;padding:6px 8px;
-  white-space:normal;overflow-wrap:anywhere;color:#fff2d8;background:#22314a;
-  border:1px solid #8192b2;font:850 clamp(12px,4vh,16px)/1.25 var(--f3-face,system-ui);
-}
-body #kj .end[data-result=error] .kj-load-error button:first-child {
-  background:var(--f3-gold,#ffd47e);color:#121624;border-color:transparent;
-}

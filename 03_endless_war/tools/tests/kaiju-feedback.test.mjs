@@ -40,11 +40,12 @@ test('Confirmed hits burst individually. Misses, decoys, expired and duplicate t
   assert.equal(b.cur.fakeHits,1);
   b.hitTarget(ents[3]);b.hitTarget(ents[3]);b.hitTarget(ents[4]);
   assert.deepEqual(counts(),[2,1,1,1]);
-  assert.ok(field.children.every(n=>n.children.length===10));
+  assert.ok(field.children.every(n=>n.children.length===11 && n.children[0].className.includes('kj-orb-afterimage')));
   ms=80;b.hitTarget(ents[5]);assert.deepEqual(counts(),[3,1,1,2]);
   ms=150;b.hitTarget(ents[6]);assert.deepEqual(counts(),[4,2,1,2]);
   ms=250;b.hitTarget(ents[7]);assert.deepEqual(counts(),[5,2,2,3]);
   ms=600;b.reduce=true;b.hitTarget(ents[8]);assert.deepEqual(counts(),[6,2,2,4]);
+  assert.equal(field.children.at(-1).children.length,10);
 });
 
 test('Support closes on selection, calls the matching spirit once and stays used next round',async()=>{

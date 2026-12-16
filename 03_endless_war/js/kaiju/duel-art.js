@@ -61,7 +61,7 @@ export function renderScore(end, battle, foe) {
     ['reflected', playerReflections(m.log)]
   ]) detail.append(label('dt',t('duel.'+name),'metric'),label('dd',number,'value'));
   score.append(detail);
-  end.prepend(label('small',foe+'  /  '+t('dev.kaiju.round',{n:m.round}),'stage-name'));
+  end.querySelector('.ew-modal-head').after(label('small',foe+'  /  '+t('dev.kaiju.round',{n:m.round}),'stage-name'));
   end.querySelector('div').before(score);
   if (won) end.querySelector('[data-a=exit]').textContent = t('duel.follow');
 }

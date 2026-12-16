@@ -93,16 +93,12 @@ async function boot() {
   const suffix = lang === 'zh-Hant' ? '' : '_' + lang;
   const logo = $('.boot-logo');
   logo.src = `assets/runtime/ui/ui_logo_title${suffix}.webp?v=${version}`;
-  const poster = new Image();
-  poster.alt = '';
-  poster.className = 'title-trio';
+  // Reuse the already requested boot art on the title and behind the OP.
+  const poster = $('.boot-scene').cloneNode(false);
+  poster.className = 'title-entry-bg';
   poster.draggable = false;
-  poster.addEventListener('error', () => {
-    poster.src = `assets/runtime/bg/title_trio_v6.webp?v=${version}`;
-  }, {once:true});
-  poster.src = `assets/runtime/bg/title_trio_v6.avif?v=${version}`;
   const entryArt = decodeAhead([
-    'assets/runtime/bg/title_sky.webp', 'css/start-plate.svg','css/start-arrow-gold.svg','css/start-zh.svg',
+    'css/start-plate.svg','css/start-arrow-gold.svg','css/start-zh.svg',
     'css/expedition-frame.svg','css/expedition-focus.svg','assets/review/items/loot.webp',
     ...ZONES.map(z => 'assets/runtime/ui/worldmap/node_' + z.node + '.png?v=' + version),
   ]);
@@ -602,8 +598,7 @@ async function boot() {
   const firstStage = flags.autostart || q.get('chapter') || order.find(id => unlocked(id) && !save.data.cleared.includes(id)) || picked;
   void startDownloads(firstStage, lang);
   video.poster = poster.src;
-  // If the first movie is still downloading, keep the title art behind its poster.
-  video.style.background = 'url("assets/runtime/bg/title_sky.webp") center bottom / cover';
+
   if (flags.dev) { document.body.classList.add('dev-all'); installDev(game); $('#devbar').hidden = false; document.body.append($('#devbar')); $('#dev-toggle').addEventListener('click', () => { const p = $('#dev-panel'); p.hidden = !p.hidden; $('#dev-toggle').setAttribute('aria-expanded', String(!p.hidden)); }); $('#jump-boss').addEventListener('click', () => globalThis.__dev.jumpToBoss()); $('#kaiju-btn').addEventListener('click', () => globalThis.__dev.kaiju(1)); }
   if (directStage) picked = flags.autostart;
   if (directStage && levels[flags.autostart] && !flags.dev && !blessingPreview && !(quickPass && q.get('show') === 'skills')) {

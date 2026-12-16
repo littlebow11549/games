@@ -143,7 +143,6 @@ const CSS = `
 #kj .kj-clash-media{display:contents;pointer-events:none}
 #kj .kj-clash-media video{position:absolute;display:none;mix-blend-mode:screen;pointer-events:none;max-width:none}
 #kj :is(.kj-fx-speed,.k-signature){mix-blend-mode:screen}
-#kj .kj-shards.jade-glint::after{mix-blend-mode:screen}
 #kj .kj-clash-media.clash-intro .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-floor,.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
 #kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
 #kj .kj-fx-bolt{top:5%;left:58%;height:77%;width:36%;object-fit:contain;opacity:.54;transform:translateX(-40%) scaleX(var(--side,1))}
@@ -152,7 +151,9 @@ const CSS = `
  #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
 #kj .kj-fx-thunder{top:5%;width:42%;height:78%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.77}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
-#kj .kj-shards.jade-glint::after{content:"";position:absolute;inset:-22%;pointer-events:none;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
+#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-22%;z-index:2;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
+#kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
+@keyframes kj-orb-afterimage{0%{opacity:.9}100%{opacity:0}}
 @keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:112.5%}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
 #kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
@@ -280,7 +281,7 @@ const CSS = `
 #kj .banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:28px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 #kj .banner small{display:block;font-size:14px;font-weight:600;opacity:.85}
 #kj .field{position:absolute;left:calc(var(--kj-safe-left,env(safe-area-inset-left,0px)) + 8px);right:calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 8px);top:78px;bottom:calc(var(--kj-safe-bottom,env(safe-area-inset-bottom,0px)) + 30px);overflow:hidden;pointer-events:none}
-#kj .field .targets{position:absolute;inset:0;pointer-events:none}
+#kj .field .targets{position:absolute;inset:0;z-index:0;pointer-events:none}
 #kj .tg{position:absolute;border-radius:50%;border:3px solid #f0cf80;box-shadow:0 0 0 2px #3a2410,0 0 16px 2px rgba(70,230,255,.55),inset 0 0 10px #000a;display:none;pointer-events:auto;touch-action:none}
 #kj .tg:before{content:"";position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#eaffff 0,#5ff0ff 45%,#168a9c 100%);box-shadow:0 0 12px #4ff}
 #kj .tg.L{background:radial-gradient(circle,#0b2c36 0 30%,#d9a84e 32% 42%,#0b2c36 44% 60%,#c28a38 62% 100%)}
@@ -359,16 +360,7 @@ const CSS = `
   background:radial-gradient(ellipse,#040b15a8,#020712e8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   --gold:#ffdb8f;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
 }
-.kj-pause-frame{
-  width:min(600px,85vw,160dvh);padding:1px;clip-path:var(--cut);
-  background:linear-gradient(120deg,#fff3cd,#8c6f3e 33%,#ffe3a7 65%,#a27435);
-}
-.kj-pause-body{clip-path:var(--cut);background:linear-gradient(110deg,#172941,#071323 65%,#101d2d)}
-.kj-pause-panel header,.kj-pause-actions{display:flex;align-items:center;gap:12px;padding:clamp(10px,3.8dvh,21px) 5%}
-.kj-pause-panel h2{display:flex;align-items:center;gap:12px;margin:0;color:#fff1d4;letter-spacing:.06em;font:900 clamp(18px,5.8dvh,30px)/1.2 serif}
-.kj-pause-panel h2:before{content:"";height:.74em;width:.56em;background:linear-gradient(90deg,var(--gold) 34%,transparent 34% 66%,var(--gold) 66%)}
-.kj-pause-panel header:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f3c8758c,#f3c87526)}
-.kj-pause-round{order:1;color:var(--gold);font-size:clamp(12px,3.4dvh,16px);letter-spacing:.06em}
+.kj-pause-round{color:#ffdb8f;font-size:clamp(12px,3.4dvh,16px);letter-spacing:.06em}
 .kj-pause-duel{display:flex;position:relative;isolation:isolate;border-block:1px solid #c39b5859;overflow:hidden;background:#081528}
 .kj-pause-side{
   --accent:#ffbe55;position:relative;width:50%;height:clamp(114px,40dvh,210px);
@@ -388,17 +380,7 @@ const CSS = `
 .kj-pause-side:last-child i{margin-left:auto}
 .kj-pause-stats{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 clamp(11px,3.3dvh,15px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .kj-pause-stats span:last-child{color:var(--accent)}
-.kj-pause-actions button{
-  flex:1;min-height:44px;padding:clamp(9px,3dvh,16px) 5px;font:inherit;font-size:clamp(14px,4dvh,19px);
-  display:flex;align-items:center;justify-content:center;gap:.7em;cursor:pointer;
-  color:#201603;background:linear-gradient(115deg,#ffe299,#e9aa47);border:1px solid #ffe5a3;clip-path:var(--cut);
-}
-.kj-pause-actions .kj-return{background:#101e2e;color:#ffe2ad;border-color:#af8e55;clip-path:none}
-.kj-pause-actions button svg{height:1em;width:1em;fill:currentColor}
-.kj-pause-actions button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
-.kj-pause-actions button:active{filter:brightness(.8)}
-@media (hover:hover){.kj-pause-actions button:hover{filter:brightness(1.15)}}
-@media (max-height:270px){.kj-pause-side{height:38dvh}.kj-pause-panel header,.kj-pause-actions{padding-block:6px}}
+.kj-pause-actions button svg{height:1em;width:1em;fill:currentColor;flex:none}
 
 #kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
 body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
@@ -448,18 +430,18 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
     <button type="button" class="kj-music-toggle ew-secondary ew-tool" data-music-toggle aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#music-glyph"/><path class="title-music-slash" d="M3 3 21 21" stroke-linecap="round" fill="none"/></svg></button>
     <section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden>
-    <div class="kj-pause-frame"><div class="kj-pause-body">
-      <header><h2 id="kj-pause-title"></h2><span class="kj-pause-round"></span></header>
+    <div class="kj-pause-frame ew-modal-card">
+      <header class="ew-modal-head"><h2 id="kj-pause-title"></h2><span class="kj-pause-round"></span></header>
       <div class="kj-pause-duel">${`<div class="kj-pause-side">
         <div class="kj-plate" aria-hidden="true"><canvas></canvas></div>
         <strong class="kj-pause-name"></strong><div class="kj-pause-health"><i></i></div>
         <div class="kj-pause-stats"><span></span><span></span></div>
       </div>`.repeat(2)}</div>
-      <div class="kj-pause-actions">
+      <div class="kj-pause-actions ew-modal-actions">
         <button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg></button>
         <button type="button" class="kj-return"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1h10v18H8v-2h8V3H8zM1 10l6-6v5h6v2H7v5z"/></svg></button>
       </div>
-    </div></div></section>`;
+    </div></section>`;
   root.appendChild(pauseUI);
   const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
   const musicBtn = pauseUI.querySelector('.kj-music-toggle');
@@ -699,6 +681,11 @@ export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }
   const burst = document.createElement('div');
   burst.className = 'kj-shards';
   if (playerBreak && !still) {
+    // The real orb leaves the hit list immediately. A short visual-only copy
+    // keeps the flash visibly on the same orb, under the Screen sprite.
+    const ghost = document.createElement('div');
+    ghost.className = 'tg kj-orb-afterimage ' + (['L','M','S'].find(size => target.classList.contains(size)) || 'M');
+    burst.append(ghost);
     burst.classList.add('jade-glint');
     burst.style.setProperty('--jade-glint', 'url("assets/runtime/video/clash/jade-glint.webp?v=' + (globalThis.EW?.VERSION ?? '') + '")');
   }
