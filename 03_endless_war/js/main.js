@@ -331,7 +331,8 @@ async function boot() {
     map.show();
     game.menuTrack = 'bgm_map';
     audio.music(game.menuTrack);
-    $('.wm-node.open')?.focus({ preventScroll: true });
+    // Focus the map heading, not a location the player has not selected.
+    $('#wm-title').focus({ preventScroll: true });
   };
   const createReview = () => mountReview({ game, order, fetchJson, showMap, loadStage,
     select(id) {
@@ -518,7 +519,10 @@ async function boot() {
     if (!inMap && $('#menu').hidden) return;
     const nodes = Array.from(document.querySelectorAll(inMap ? '.wm-node.open' : '#stage-list button:enabled'));
     const index = nodes.indexOf(inMap ? document.activeElement : $('#stage-list .on'));
-    const node = nodes[(Math.max(0, index) + direction + nodes.length) % nodes.length];
+    const nextIndex = inMap && index < 0
+      ? (direction > 0 ? 0 : nodes.length - 1)
+      : (Math.max(0, index) + direction + nodes.length) % nodes.length;
+    const node = nodes[nextIndex];
     if (!node) return;
     e.preventDefault();
     if (inMap) { node.focus(); node.scrollIntoView({ block: 'center' }); }

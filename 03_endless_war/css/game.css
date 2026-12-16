@@ -614,6 +614,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #worldmap .wm-stage { --w: max(100cqw, calc(100cqh * 9 / 16)); position: relative; width: var(--w); aspect-ratio: 9 / 16; margin-left: calc((100cqw - var(--w)) / 2); }
 #worldmap .wm-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 #worldmap .wm-nodes { position: absolute; inset: 0; }
+/* Entry focus announces the heading without drawing an actionable outline. */
+#wm-title:focus { outline:none; }
 .wm-node { position: absolute; display: flex; flex-direction: column; align-items: center; min-width: 44px; padding: 0; border: 0; background: none; transform: translate(-50%, -44px); color: #F3EAD2; }
 .wm-pin { position: relative; width: 44px; height: 44px; display: block; }
 .wm-pin img { width: 44px; height: 44px; display: block; filter: drop-shadow(0 3px 4px #000c); }
@@ -1335,6 +1337,12 @@ body:has(> #ew-safe-area) { background:#06090d; }
 html.game-h5 { --safe-t:0px; --safe-b:0px; }
 #ew-h5 { position:absolute; left:50%; top:50%; border:0; display:block; transform-origin:center; }
 html.game-h5 video { object-fit:contain !important; }
+/* Fill phone portrait only for the opening. Keep native aspect ratio and
+   leave other videos and the desktop frame unchanged. */
+@media (orientation:portrait) and (max-width:600px) {
+  html.game-h5-handheld #opening .op-stage { width:100%; height:100%; }
+  html.game-h5-handheld #opening .op-stage video { object-fit:cover !important; object-position:center; }
+}
 /* Size portrait artwork against the actual story pane, never the outer desktop.
    A tall plate extends under the subtitle fade. Group shots keep both sides. */
 #story.dialog-review:not(.kj-story) .st-img.st-ensemble,
