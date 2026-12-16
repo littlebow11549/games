@@ -15,7 +15,7 @@ import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-role-r07a';
+import {renderBannerPanel, renderArmory, renderCharacterPoolHero} from './arsenal-ui.js?v=20261216-pool-type1';
 import {openSession} from './session.js?v=20261216-frostbear1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
@@ -419,7 +419,7 @@ function drawDialog(v) {
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v,armoryHero); return; }
   if (['weapon','limited','featured'].includes(dialogMode)) {
-    b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget);
+    b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget,result?.context.pool!==dialogMode);
     if (result?.context.pool===dialogMode) {
       b.querySelector('.ars-history')?.remove();
       mountSummonResults(b,result.cards,result.context);
@@ -486,7 +486,7 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('selevna')+'" alt="星宮・賽蕾芙娜"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　星宮・賽蕾芙娜</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="selevna" aria-label="看星宮・賽蕾芙娜大圖"><span>看大圖</span></button></div>') +
+  b.innerHTML = poolTabs('draw')+(result ? '' : renderCharacterPoolHero({id:'selevna',name:'星宮・賽蕾芙娜',title:'星圖相會',eyebrow:'常駐角色招募',rarity:'UR'})) +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map((h,i)=>'<span class="recruit-rate-name">'+h.name+(i===top.length-1?'':'、')+'</span>').join('')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +

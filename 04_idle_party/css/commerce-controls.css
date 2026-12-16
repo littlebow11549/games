@@ -10,14 +10,12 @@ html[data-commerce-unified] #panel {
 }
 
 #panel:is([data-screen="draw"],[data-screen="featured"]) { --recruit-hero-height:clamp(164px,43vw,184px); }
-#panel[data-screen="draw"] #panel-body > .summon-banner,
-#panel[data-screen="featured"] #panel-body .ars-poster[data-poster="featured"] {
+#panel:is([data-screen="draw"],[data-screen="featured"]) #panel-body > .summon-banner {
   box-sizing:border-box; block-size:var(--recruit-hero-height); min-block-size:0;
 }
-/* The limited content keeps its card, without a second border shrinking its poster. */
-#panel[data-screen="featured"] #panel-body .ars-panel:has(> .ars-poster[data-poster="featured"]) {
-  border-width:0; box-shadow:inset 0 0 0 1px var(--sj-line);
-}
+#panel[data-screen="featured"] #panel-body > .summon-banner > img { object-position:50% 12%; }
+#panel[data-screen="featured"] #panel-body > .summon-banner > div p { white-space:nowrap; }
+#panel[data-screen="featured"] .ars-target-rates { color:var(--sj-text); }
 #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) > .dialog-head > #dismiss {
   display:none;
 }
@@ -64,4 +62,16 @@ html[data-commerce-unified] #panel #panel-body .drawer-controls[data-commerce-ac
 }
 html[data-commerce-unified] #panel .drawer-controls[data-commerce-actions]:has(> button[data-cancel-pack] + button[data-confirm-pack]) > button:focus-visible {
   outline:2px solid var(--sj-focus,#a6f2ea); outline-offset:1px;
+}
+
+/* Only the two character-pool poster titles get the display lettering. */
+#panel #panel-body .summon-banner h3 > .sj-pool-display-title {
+  display:inline-block;
+  font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-weight:900;
+  font-style:normal;
+  white-space:nowrap;
+  letter-spacing:.045em;
+  -webkit-text-stroke:.038em currentColor;
+  transform:skewX(-7deg);
 }
