@@ -10,12 +10,12 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-outcomes1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-colors1';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-role-r07a';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
-import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-banner-fit1';
+import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-role-r07a';
 import {openSession} from './session.js?v=20261216-frostbear1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
@@ -39,6 +39,7 @@ const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
 const partyV2=!(preview||dev) || search.get('partyV2')!=='0';
+const role07=partyV2 && (preview||dev) && search.get('heroLayout')==='r07';
 document.documentElement.toggleAttribute('data-party-v2',partyV2);
 if(partyV2) el('party-control-states').media='all';
 let rosterScroll=0;
@@ -509,6 +510,34 @@ function closePartyOverlay(restore=false){
     body.querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
   }
 }
+function renderRole07State(modal,state={},restoreScroll=false){
+  const page=modal.querySelector('.role07');
+  if(!page)return;
+  const tabs=[...page.querySelectorAll('[data-role-tab]')];
+  const tab=tabs.find(b=>b.dataset.roleTab===state.tab)?.dataset.roleTab ?? 'info';
+  for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.roleTab===tab));
+  for(const p of page.querySelectorAll('[data-role-tab-panel]'))p.hidden=p.dataset.roleTabPanel!==tab;
+  const skills=[...page.querySelectorAll('[data-role-skill]')];
+  const chosen=skills.find(b=>b.dataset.roleSkill===state.skill);
+  for(const b of skills)b.setAttribute('aria-pressed',String(b===chosen));
+  page.querySelector('[data-role-skill-name-readout]').textContent=chosen?.dataset.roleSkillName ?? '';
+  const slotControls=[...page.querySelectorAll('[data-role-gear-pick]')];
+  const selected=slotControls.find(b=>b.dataset.roleGearPick===state.slot)||slotControls.find(b=>b.getAttribute('aria-pressed')==='true');
+  for(const b of slotControls){
+    b.setAttribute('aria-pressed',String(b===selected));
+    b.closest('li').classList.toggle('is-selected',b===selected);
+  }
+  const rail=page.querySelector('[data-role-gear-row]');
+  if(rail&&restoreScroll&&Number.isFinite(state.scroll))rail.scrollLeft=state.scroll;
+}
+function captureRole07(modal) {
+  return {
+    tab:modal.querySelector('[data-role-tab][aria-pressed="true"]')?.dataset.roleTab,
+    skill:modal.querySelector('[data-role-skill][aria-pressed="true"]')?.dataset.roleSkill,
+    slot:modal.querySelector('[data-role-gear-pick][aria-pressed="true"]')?.dataset.roleGearPick,
+    scroll:modal.querySelector('[data-role-gear-row]')?.scrollLeft
+  };
+}
 function renderPartyOverlay(body,v){
   let modal=el('hero-detail-modal');
   if(!modal){
@@ -519,19 +548,33 @@ function renderPartyOverlay(body,v){
       event.preventDefault();
       closePartyOverlay(true);
     });
+    modal.addEventListener('click',event=>{
+      const b=event.target.closest('[data-role-tab],[data-role-skill],[data-role-gear-pick]');
+      if(!b)return;
+      const state=captureRole07(modal);
+      renderRole07State(modal,{...state,tab:b.dataset.roleTab??state.tab,skill:b.dataset.roleSkill??state.skill,slot:b.dataset.roleGearPick??state.slot});
+    });
+    modal.addEventListener('scroll',event=>{
+      const rail=event.target;
+      if(!rail.hasAttribute?.('data-role-gear-row'))return;
+      const hint=modal.querySelector('[data-role-gear-hint]');
+      if(hint)hint.textContent=rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2?'‹　右滑返回':'左滑看更多　›';
+    },true);
     body.append(modal);
   }
   if(!detailOpen){if(modal.open)modal.close();return;}
   const expanded=modal.querySelector('.hero-detail')?.dataset.inspected===inspectId?
     [...modal.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
-  const next=renderHeroOverlay(v,inspectId,expanded);
+  const next=renderHeroOverlay(v,inspectId,expanded,role07);
   const dirty=modal._rendered!==next || modal._receipt!==rosterQuickReceipt;
   if(dirty){
     const focused=modal.contains(document.activeElement)?document.activeElement:null;
     const focusKey=focused?.closest('[data-detail-fold]')?.dataset.detailFold;
     const action=['data-close-hero-detail','data-quick-train','data-quick-gear'].find(key=>focused?.hasAttribute(key));
     const scroll=modal.scrollTop;
+    const r07State=modal.open&&modal.querySelector('.role07')?.dataset.inspected===inspectId?captureRole07(modal):{};
     modal.innerHTML=next;
+    if(role07)renderRole07State(modal,r07State,true);
     modal._rendered=next;
     modal._receipt=rosterQuickReceipt;
     if(rosterQuickReceipt?.id===inspectId)modal.querySelector('[data-quick-receipt]').textContent=rosterQuickReceipt.message;
@@ -634,7 +677,13 @@ document.addEventListener('click',async event=>{
     if(btn.hasAttribute('data-sell-report-armory'))openPanel('armory');
     return;
   }
-  if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
+  if(btn.dataset.viewArt) {
+    openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
+    if(btn.classList.contains('role07-art')){
+      const x=el('card-viewer')?.querySelector('[data-art-close]');
+      if(x){x.textContent='×';x.setAttribute('aria-label','關閉大圖');x.classList.add('role07-viewer-x');}
+    }
+  }
   else if(btn.dataset.sideReset) {
     const quote={type:btn.dataset.sideReset,resets:Number(btn.dataset.resets),day:Number(el('panel-body').dataset.sideDay)};
     if (event.detail>1) return;

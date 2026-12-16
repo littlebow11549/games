@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》19e／15f 新版角色詳情 R0.7（候選）](handoffs/2026-12-16-star-journey-role-detail-r07.md)
+
 [《星之旅途》限定角色主圖等高](handoffs/2026-12-16-star-journey-featured-banner-fit.md)
 
 [《星之旅途》UI-DS03／04、19e 戰力與介面正式發布交接](handoffs/2026-12-16-star-journey-ds-live.md)

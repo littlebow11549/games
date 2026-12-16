@@ -103,3 +103,140 @@
 #panel .hero-detail-healing li { background: #101f2d75; border-radius: 6px; padding: 6px; }
 #panel .hero-detail-healing b { font-size: .82rem; }
 #panel .hero-detail-healing p { color: #daf5ec; font-size: .76rem; margin: 4px 0 0; }
+
+/* 19e/15f R0.7: scope this approved presentation to the candidate flag. */
+#panel #panel-body #hero-detail-modal .hero-detail.role07 {
+  --role-ink:#21162e;
+  --role-paper:#fff4fc;
+  --role-edge:#624669;
+  --role-pink:#ffb5df;
+  color:var(--role-paper);
+  padding:0 0 max(12px,env(safe-area-inset-bottom));
+  gap:0;
+  background:radial-gradient(circle,#ae7eb444 15%,transparent 22%) 0 0/9px 9px,linear-gradient(150deg,#70436f,#402951 72%,#252039);
+}
+.role07 [hidden]{display:none!important}
+.role07 :is(button,[tabindex]):focus-visible,.role07-viewer-x:focus-visible{outline:2px solid #ffe1ef;outline-offset:2px}
+.role07-stage {
+  display:grid;
+  grid-template-columns:57% minmax(0,1fr);
+  column-gap:0; position:relative;
+  min-height:clamp(445px,58svh,520px);
+  isolation:isolate;
+}
+#panel #panel-body .role07 .role07-art {
+  position:absolute; inset:0 43% 0 0;
+  padding:0; border:0; border-radius:0; background:transparent; box-shadow:none;
+  overflow:hidden;
+}
+.role07-art img {
+  display:block; width:100%; height:100%; object-fit:cover; object-position:64% 23%;
+  mask-image:linear-gradient(to right,transparent,#000 7%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 88%,transparent);
+  mask-composite:intersect;
+}
+.role07-caption {
+  position:absolute; top:max(9px,env(safe-area-inset-top)); left:8px;
+  padding:2px 6px; border-radius:4px; background:#261732d9;
+  pointer-events:none; z-index:1; color:#fee7f3; font-size:11px; letter-spacing:.09em;
+}
+#panel #panel-body .role07 .role07-x {
+  position:absolute; top:max(4px,env(safe-area-inset-top)); right:max(5px,env(safe-area-inset-right));
+  z-index:3; display:grid; place-items:center; width:44px; height:44px;
+  padding:0; border:2px solid #aa92b1; border-radius:50%;
+  background:#38274c; box-shadow:0 2px #170e23;
+  color:#fff4fb; font:850 22px/1 system-ui;
+}
+.role07-side {
+  grid-column:2; align-self:stretch; display:flex; flex-direction:column; min-width:0;
+  gap:7px; padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 7px 0;
+  font-variant-numeric:tabular-nums;
+}
+.role07-id {display:grid; gap:4px}
+.role07-id > div:first-child {display:flex; align-items:center; gap:4px; min-height:35px; padding-right:46px; font-size:11px; color:#ffe6f7; line-height:1.2;}
+.role07-id > div:first-child span {min-width:0;overflow-wrap:anywhere}
+#panel #panel-body .role07 .role07-id h3 {
+  margin:0; padding:4px 6px; border-left:3px solid #ff9ad2;
+  background:#271b3a; color:#fff5fb;
+  text-align:center; font-size:clamp(16px,5.3vw,21px); font-weight:900; line-height:1.16; word-break:normal; overflow-wrap:anywhere;
+}
+.role07-level {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1px 3px;font-size:14px}
+.role07-level span {font-size:10px;color:#ffe1a1;letter-spacing:.04em;white-space:nowrap}
+.role07-board {border:2px solid #4d365b;background:#261a35ed;border-radius:5px;overflow:hidden}
+.role07-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#2f203e}
+#panel #panel-body .role07 .role07-tabs button{
+  min-width:0;min-height:44px;padding:0 3px;border:0;border-radius:0;box-shadow:none;background:#30203d;
+  color:#fff4fd;font-size:13px;font-style:italic;font-weight:950;
+  text-shadow:-1px -1px #1d1027,1px 1px #1d1027,0 2px #1d1027;
+}
+#panel #panel-body .role07 .role07-tabs button[aria-pressed=true]{background:linear-gradient(172deg,#a64785,#813463);box-shadow:inset 0 2px #ffc4e6}
+.role07-stats{display:grid;gap:0;margin:0;padding:2px 6px 1px}
+.role07-stats div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;border-bottom:1px solid #65476b;padding:2px 0;font-size:12px;line-height:1.33}
+.role07-stats div:first-child dd{color:#ffe0a3}
+.role07-stats dd{margin:0;font-weight:850}
+.role07-skills{padding:3px 5px 5px}
+.role07-skills h4,.role07-loadout h4 {margin:0 0 4px;font-size:12px;color:#ffd7f0}
+.role07-skill-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#panel #panel-body .role07 .role07-skill-row button{
+  display:grid;place-items:center;min-width:0;min-height:44px;
+  padding:0;border:2px solid #8964af;border-radius:4px;
+  background:#34224a;color:#fff2fb;
+  box-shadow:0 2px #21112f;
+}
+#panel #panel-body .role07 .role07-skill-row button[aria-pressed=true]{border-color:#ffc0e5;box-shadow:0 0 4px #e285b9}
+.role07-skill-row img{display:block;max-width:100%;height:100%;width:100%;object-fit:contain;border:0;background:transparent}
+.role07-skills [data-role-skill-name-readout]{min-height:22px;margin:4px 0 0;padding:2px 0;color:#ffdfa4;font-size:12px;font-weight:850;overflow-wrap:anywhere}
+.role07-pet{margin:0;padding:8px;color:#ffe1f2;font-size:12px}
+.role07-actions{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#panel #panel-body .role07 .role07-actions button{
+  min-height:44px;min-width:0;padding:0 2px;border:2px solid #21172d;border-radius:4px;
+  background:linear-gradient(165deg,#b8ffee,#67d4c4 69%,#3a9c90 70%);
+  color:#172829;white-space:nowrap;font-size:11px;font-weight:900;
+}
+#panel #panel-body .role07 .role07-actions button:nth-child(2){background:linear-gradient(165deg,#faeaff,#c1aadd 72%,#9877b7 73%);color:#2d2042}
+#panel #panel-body .role07 .role07-actions button:disabled{background:#42364f;color:#efe4f4}
+.role07-loadout{background:#231932;border-block:2px solid #654569;padding:5px 6px 6px 11%;}
+.role07-loadout header{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:0 3px;color:#ffe0ef}
+.role07-loadout header span{font-size:10px;white-space:nowrap}
+.role07-gear {
+  display:flex; gap:5px; padding:4px; margin:0; list-style:none;
+  overflow-x:auto; overflow-y:hidden; scrollbar-width:thin;
+  scroll-padding-inline-start:4px;
+  scroll-snap-type:x proximity;
+  overscroll-behavior-inline:contain;
+}
+.role07-gear>li {
+  display:flex; flex-direction:column; flex:0 0 calc((100% - 36px)/4); min-width:44px; min-height:119px;
+  padding:2px; border:2px solid #9476a2; border-radius:6px;
+  background:#181124; color:#feeffb; scroll-snap-align:start;
+}
+.role07-gear>li.is-selected {border-color:#ffc2e6;box-shadow:0 0 5px #f181c3}
+#panel #panel-body .role07 .role07-gear-pick{
+  display:grid; gap:1px; align-content:start;
+  min-height:82px; width:100%; padding:0; border:0; border-radius:0;
+  background:none; box-shadow:none;
+  color:#fff0fb; text-align:center; font-size:11px; line-height:1.26;
+}
+.role07-gear-art{
+  position:relative; display:grid;place-items:center; min-height:50px; border:1px solid #9a75a7;
+  border-radius:4px; background:radial-gradient(circle at 45% 33%,#765091,#322044 77%);
+}
+.role07-gear-art em{position:absolute;left:2px;top:2px;padding:1px 2px;background:#3c5455;color:#fff;font-size:8px;font-style:normal;border-radius:2px}
+.role07-gear li[data-equipped=false] .role07-gear-art{background:#2d223c}
+.role07-gear li[data-equipped=false] .role07-gear-art em{background:#4d3b63}
+.role07-gear-art i{color:#c9a7ca;font-size:24px;font-style:normal}
+.role07-gear-art :is(.kit-weapon,.ars-weapon-image,.kit-icon,.ars-weapon){width:30px;height:29px;object-fit:contain}
+.role07-gear small{font-size:9px;line-height:1.2;color:#ead6ed;overflow-wrap:anywhere}
+.role07-gear li:not(.is-selected)>[data-armory-row]{display:none}
+.role07-gear li>[data-armory-row]{display:block;margin-top:auto}
+#panel #panel-body .role07 .role07-gear li>[data-armory-row] button{
+  display:block;min-width:0; min-height:44px; width:100%; padding:0 2px;
+  background:linear-gradient(165deg,#a3538d,#713057 75%,#552445 76%);
+  border:2px solid #1c1326;border-radius:4px;color:#fff6fc;
+  font-size:11px;font-style:italic;font-weight:900;
+}
+#panel #panel-body .role07 .role07-gear li>[data-armory-row] button:disabled{background:#493a50;color:#ddcfe5}
+.role07-empty{margin:auto auto 3px}
+#panel #panel-body .role07 .role07-receipt{padding:2px 9px;margin:0;font-size:11px;color:#f2daef}
+#panel #panel-body .role07 :is(.hero-detail-extra,.hero-detail-healing){margin:3px 9px}
+#card-viewer .role07-viewer-x{min-width:44px;min-height:44px;border-radius:50%;font-size:21px;line-height:1;font-weight:850}
+@media(max-width:345px){.role07-gear>li{flex-basis:calc((100% - 31px)/3)}}
