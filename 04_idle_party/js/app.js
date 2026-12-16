@@ -1,3 +1,4 @@
+import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
@@ -16,7 +17,7 @@ import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-frostbear1';
 import {openSession} from './session.js?v=20261216-frostbear1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-frostbear1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-audit-v1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
@@ -480,7 +481,7 @@ function drawDialog(v) {
   }).join('');
   b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('selevna')+'" alt="星宮・賽蕾芙娜"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　星宮・賽蕾芙娜</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="selevna" aria-label="看星宮・賽蕾芙娜大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
-    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
+    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map((h,i)=>'<span class="recruit-rate-name">'+h.name+(i===top.length-1?'':'、')+'</span>').join('')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
@@ -616,7 +617,7 @@ function act(type,payload={}){
   }
   return r;
 }
-document.addEventListener('click',event=>{
+document.addEventListener('click',async event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
   if(btn.hasAttribute('data-sell-report-ok')||btn.hasAttribute('data-sell-report-armory')){
     el('sell-report').close();
@@ -627,7 +628,15 @@ document.addEventListener('click',event=>{
   if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
   else if(btn.dataset.sideReset) {
     const quote={type:btn.dataset.sideReset,resets:Number(btn.dataset.resets),day:Number(el('panel-body').dataset.sideDay)};
-    if(event.detail<=1 && window.confirm('使用 '+DUNGEON_RESET_PRICE+' 星石，補回本關 5 次？'))act('sideReset',quote);
+    if (event.detail>1) return;
+    const subject=btn.closest('#side-region-detail')?.querySelector('.side-region-title')?.textContent || '目前副本';
+    const balance=session.snapshot().stones;
+    const accepted=await confirmSpend({title:'重置副本次數？',subject,outcome:'補回本關 5 次挑戰。',
+      cost:DUNGEON_RESET_PRICE,balance,currency:'星石',action:'確認重置',trigger:btn});
+    if(accepted && dialogMode==='expeditions' && el('panel').open) {
+      if(session.snapshot().stones!==balance){notice('星石餘額已變動，請重新確認。');return;}
+      act('sideReset',quote);
+    }
   }
   else if(btn.dataset.sideSweep) act('sideSweep',{type:btn.dataset.sideSweep,count:Number(btn.dataset.count),difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
   else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart,difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
@@ -662,8 +671,12 @@ document.addEventListener('click',event=>{
     if (btn.dataset.quickTrain) {
       const quote=getMaxTrainingQuote(view,id);
       if (!quote.ok || !quote.canTrain || !quote.levels) return;
-      if (!window.confirm('讓'+quote.name+'升至 Lv. '+money(quote.targetLevel)+'？將使用 '+money(quote.cost)+
-          ' 金幣，剩餘 '+money(quote.balance-quote.cost)+'。')) return;
+      const accepted=await confirmSpend({title:'確認一鍵養成？',subject:quote.name,
+        outcome:'升至 Lv. '+money(quote.targetLevel),cost:quote.cost,balance:quote.balance,
+        currency:'金幣',action:'確認養成',trigger:btn});
+      if(!accepted || dialogMode!=='roster' || !el('panel').open || !detailOpen || inspectId!==id)return;
+      const updated=session.snapshot();
+      if(updated.sideRun?.status==='battle' || updated.materialRun?.status==='battle')return;
       result=session.command('trainMax',quote);
     } else {
       result=session.command('autoEquip',{heroIds:[id]});
@@ -872,7 +885,7 @@ async function boot(){
     const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !current.stationShelter && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
     if (!document.documentElement.hasAttribute('data-portrait-locked') &&
         (field || current.materialRun?.status === 'battle') &&
-        !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
+        !el('memory-reset-dialog').open && !el('transaction-confirm').open && !entry.open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
     if (!document.hidden && !entry.open && !v.stationShelter) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}

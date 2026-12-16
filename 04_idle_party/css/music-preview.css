@@ -1,0 +1,47 @@
+/* Read-only companion route. Reuse the game's tokens without loading game scripts. */
+.sj-music-preview { margin:0; color:var(--sj-text); background:var(--sj-bg); font:1rem/1.55 var(--sj-font); color-scheme:dark; }
+.sj-music-preview *, .sj-music-preview *::before, .sj-music-preview *::after { box-sizing:border-box; }
+.sj-music-preview main { max-inline-size:46rem; min-block-size:100dvh; margin:auto; background:var(--sj-surface); }
+.sj-music-preview header {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:18px;
+  min-block-size:14rem; padding:1.05rem clamp(1rem,5vw,2.8rem) 1.5rem;
+  color:var(--sj-title);
+  background:linear-gradient(85deg,#19132ef0 4%,#1c153eb8 56%,#120b2838),url('../assets/runtime/pic/gm-sanctum/golden-throne-panorama.webp') center 44%/cover;
+  border-bottom:1px solid var(--sj-line);
+}
+.sj-music-preview header a {
+  display:inline-flex; align-items:center; min-block-size:44px; padding:6px 14px;
+  color:var(--ds-text-quiet); background:var(--ds-plate-quiet);
+  border:1px solid #17121f; border-radius:999px;
+  box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;
+  font-size:.85rem; font-weight:850; text-decoration:none;
+}
+.sj-music-preview header small { letter-spacing:.14em; font-weight:850; }
+.sj-music-preview h1 { font-size:clamp(2.4rem,9vw,4.2rem); letter-spacing:.055em; line-height:1.03; margin:.36rem 0; font-weight:950; transform:skew(-5deg); }
+.sj-music-preview :is(section,.transport) { margin-inline:clamp(1rem,5vw,2.8rem); }
+.sj-music-preview .transport { margin-block-start:1rem; padding:12px; background:var(--sj-bg); border:1px solid var(--sj-line); border-radius:var(--sj-radius,10px); }
+.sj-music-preview .transport label { display:block; font-size:.9rem; color:var(--sj-title); font-weight:850; margin-block-end:.65rem; }
+.sj-music-preview audio { display:block; inline-size:100%; block-size:44px; }
+.sj-music-preview section { padding:1.2rem 0 .4rem; }
+.sj-music-preview section:last-child { padding-block-end:2rem; }
+.sj-music-preview h2 { font-size:1rem; letter-spacing:.06em; font-weight:900; margin:0 0 .5rem; color:var(--sj-title); }
+.sj-music-preview .track {
+  display:grid; grid-template-columns:2.1rem minmax(0,1fr) auto; gap:.5rem; align-items:center;
+  margin-block:4px; min-block-size:56px; padding:.5rem;
+  color:var(--sj-text); background:var(--sj-bg); border:1px solid var(--sj-line);
+  border-radius:var(--sj-radius-small,7px); text-decoration:none;
+}
+.sj-music-preview .track[aria-current=true] { background:var(--ds-plate-quiet); border-color:var(--sj-focus); }
+.sj-music-preview .disc {
+  display:grid; place-items:center; inline-size:1.9rem; block-size:1.9rem;
+  border:1px solid var(--ds-rim-quiet); border-radius:50%;
+  color:var(--ds-text-quiet); background:var(--ds-plate-quiet); font-size:.67rem;
+}
+.sj-music-preview .track[aria-current=true] .disc { color:var(--ds-text-primary); background:var(--ds-plate-primary); border-color:var(--ds-rim-primary); }
+.sj-music-preview strong { display:block; font-weight:820; }
+.sj-music-preview :is(.use,.duration) { color:var(--sj-muted); font-size:.79rem; }
+.sj-music-preview .use { display:block; }
+.sj-music-preview .duration { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.sj-music-preview .external { grid-template-columns:minmax(0,1fr) auto; }
+.sj-music-preview .external > span:last-child { color:var(--sj-title); font-size:.83rem; white-space:nowrap; }
+.sj-music-preview :focus-visible { outline:2px solid var(--sj-focus); outline-offset:2px; }

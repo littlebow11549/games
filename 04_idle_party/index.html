@@ -3,7 +3,7 @@
 <head>
 <meta name="application-version" content="20261215-R3.5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261216-ds-dialog1"></script>
+<script src="js/gm-entry.js?v=20261216-audit-v1"></script>
 <script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="css/world-route.css?v=20261215-main100a">
 <link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-resume-intro1">
 <link rel="stylesheet" href="css/ui-guide-tokens.css?v=20261215-R3.3">
-<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-ds-dialog1">
+<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-audit-v1">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261216-hero-ds2">
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
 <link rel="stylesheet" href="css/gate-codex.css?v=20261216-codex-names1">
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="css/review-entry.css?v=20261216-ds-dialog1">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
-<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-dialog1"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script></head>
+<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-dialog1"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script><link rel="stylesheet" href="css/design-system-audit-fixes.css?v=20261216-audit-v1"></head>
 <body class="entry-active">
 <dialog id="portrait-lock" aria-labelledby="portrait-lock-title" aria-describedby="portrait-lock-copy">
   <div class="portrait-lock-card">
@@ -67,6 +67,22 @@
     <header class="dialog-head"><h2 id="review-confirm-title" tabindex="-1" autofocus>進入評測模式？</h2></header>
     <div class="ds-confirm-body"><p id="review-confirm-summary">評測版使用獨立存檔，不影響正式進度與星石。</p>
     <div class="drawer-controls"><button value="cancel" class="ds-action ds-action--quiet">取消</button><button value="enter" class="ds-action ds-action--primary">進入評測</button></div></div>
+  </form>
+</dialog>
+<dialog id="transaction-confirm" class="ds-confirm" aria-labelledby="transaction-title" aria-describedby="transaction-outcome">
+  <form method="dialog">
+    <header class="dialog-head"><h2 id="transaction-title" data-confirm-title tabindex="-1" autofocus></h2></header>
+    <div class="ds-confirm-body">
+      <p id="transaction-outcome"><strong data-confirm-subject></strong><br><span data-confirm-outcome></span></p>
+      <dl class="ds-confirm-quote">
+        <div><dt>本次使用</dt><dd data-confirm-cost></dd></div>
+        <div><dt>確認後剩餘</dt><dd data-confirm-balance></dd></div>
+      </dl>
+      <div class="ds-confirm-actions">
+        <button type="submit" value="cancel" class="ds-action ds-action--quiet">取消</button>
+        <button type="submit" value="approve" class="ds-action ds-action--primary" data-confirm-action></button>
+      </div>
+    </div>
   </form>
 </dialog>
 <dialog id="gate-codex" aria-labelledby="codex-title">

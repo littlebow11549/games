@@ -1,3 +1,4 @@
+import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-frostbear1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
@@ -59,7 +60,7 @@ export function showMaterialExpeditions(body,view,perform) {
     const mount={key:'',perform,lastSpend:-Infinity,difficulty:'normal'};
     mounts.set(host,mount);
     host.addEventListener('change',event=>{if(event.target.matches('[data-dungeon-difficulty]')) mount.difficulty=event.target.value;});
-    host.addEventListener('click',event=>{
+    host.addEventListener('click',async event=>{
       const button=event.target.closest('[data-mat]');
       if (!button || button.disabled || event.detail>1) return;
       const type=button.dataset.mat;
@@ -74,14 +75,19 @@ export function showMaterialExpeditions(body,view,perform) {
       if (button.dataset.matSlot!==undefined) {payload.slot=Number(button.dataset.matSlot);payload.skillId='primary';}
       if(type==='materialReset'){
         payload.resets=Number(button.dataset.matResets);
-        if(!window.confirm('使用 '+DUNGEON_RESET_PRICE+' 星石，補回本關 5 次？'))return;
+        const balance=mount.balance;
+        const accepted=await confirmSpend({title:'重置副本次數？',subject:MATERIAL_STAGES[payload.stageId]?.name || '目前素材副本',
+          outcome:'補回本關 5 次挑戰。',cost:DUNGEON_RESET_PRICE,balance,
+          currency:'星石',action:'確認重置',trigger:button});
+        if(!accepted || !host.isConnected || !host.closest('dialog')?.open)return;
+        if(mount.balance!==balance){host.querySelector('.mat-feedback').textContent='星石餘額已變動，請重新確認。';return;}
       }
       const response=mount.perform(type,payload);
       if (response?.message) host.querySelector('.mat-feedback').textContent=response.message;
     });
   }
   const mount=mounts.get(host),status=materialStatus(view),run=view.materialRun;
-  mount.perform=perform;
+  mount.perform=perform;mount.balance=view.stones;
   host.dataset.revision=status.revision;host.dataset.day=status.today;host.dataset.runId=run?.id??'';
   const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,view.stones,run?.id,run?.status,Object.values(status.byStage).map(stage=>[stage.remaining,stage.resetsUsed])]);
   if (key!==mount.key) {

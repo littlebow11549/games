@@ -55,3 +55,12 @@ dialog.ds-confirm::backdrop {background:#17101cc4}
 .ds-confirm .dialog-head h2[tabindex="-1"]:focus {outline:none}
 .ds-confirm .ds-confirm-body {padding:14px 16px 16px;}
 .ds-confirm .ds-confirm-body > p {margin:0 0 14px;color:var(--sj-text);line-height:1.55;}
+
+.ds-confirm-actions,.ds-confirm-quote {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.ds-confirm-actions > .ds-action {width:100%;min-height:48px;padding-inline:5px;white-space:nowrap}
+.ds-confirm-quote {margin:0 0 14px}
+.ds-confirm-quote > div {padding:8px;border:1px solid var(--sj-line);border-radius:var(--sj-radius-small);background:var(--sj-bg)}
+.ds-confirm-quote dt {color:var(--sj-muted);font-size:.76rem}
+.ds-confirm-quote dd {margin:4px 0 0;color:var(--sj-title);font-variant-numeric:tabular-nums;font-weight:800;overflow-wrap:anywhere}
