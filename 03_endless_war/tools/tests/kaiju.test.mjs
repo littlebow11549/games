@@ -3,7 +3,7 @@ import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-import { pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
+import { tally, pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
 const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; return d; };
@@ -47,20 +47,20 @@ test('狀態機：順序固定、亂序丟錯', () => {
   endRound(m); assert.equal(m.phase, 'clash'); assert.equal(m.round, 1);
 });
 
-test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<45% 補 0', () => {
+test('計分與充能：綠玉一分，玩家充能最高補 3 不和先攻疊加', () => {
   const m = mk(); const r = clash(m, 'hit', 'miss');
   assert.equal(r.p.score, m.clash.n); assert.equal(r.winner, 'p');
   assert.equal(m.p.energy, 2 + 1); assert.equal(m.c.energy, 0);
-  const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * DATA.shared.charge.partialRatio) - 1;
+  const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * 0.50) - 1;
   const r2 = resolveClash(m2, hits(m2, (x) => (x.i < k ? 'hit' : 'miss')), { cHits: cH(m2, 'miss') }); assert.equal(r2.p.charge, 0);
-  const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * DATA.shared.charge.partialRatio);
+  const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * 0.50);
   assert.equal(resolveClash(m3, hits(m3, (x) => (x.i < k3 ? 'hit' : 'miss')), { cHits: cH(m3, 'miss') }).p.charge, 1);
 });
 
 test('同分：鬥氣相撞，雙方不出手、不加贏家點', () => {
   const m = mk(); const r = clash(m, 'hit', 'hit');
   assert.equal(r.winner, null); assert.equal(m.phase, 'resolve');
-  const base = DATA.shared.energy.start + 2; // 全中補 2
+  const base = DATA.shared.energy.start + 3; // 玩家全中補 3
   assert.equal(m.p.energy, base);
   endRound(m); assert.equal(m.p.hp, 100); assert.equal(m.phase, 'clash');
 });
@@ -510,4 +510,25 @@ test('交疊精算有效點擊面積，再比中心距離；出現順序不影�
     assert.equal(pickOrbAt(order,75,50,20),'red');
   }
   assert.equal(pickOrbAt([green,red],1,1,20),null);
+});
+
+
+test('玩家 50/75/85% 精準進級，80% 完美標籤，且不受反攻、紅玉、暴走影響', () => {
+  for (const counter of [true,false]) for (const berserk of [true,false]) {
+    for (const [n,expected,perfect] of [[49,0,false],[50,1,false],[74,1,false],[75,2,false],
+        [79,2,false],[80,2,true],[84,2,true],[85,3,true],[100,3,true]]) {
+      const m=mk({counterRng:()=>counter?0:1});
+      m.p.berserk=berserk;
+      planClash(m);m.clash.n=100;
+      const pHits=Array.from({length:n},(_,i)=>({i,judge:'hit'}));
+      assert.equal(tally(m,pHits,'p',2).charge,expected);
+      const r=resolveClash(m,pHits,{cHits:[],fakeHits:2});
+      assert.equal(r.p.full,perfect);
+      assert.equal(r.p.creditedCharge,expected);
+      assert.equal(m.p.energy,expected || (counter?0:1));
+    }
+  }
+  const m=mk();m.p.energy=4;
+  const r=clash(m,'hit','miss');
+  assert.equal(r.p.charge,3);assert.equal(r.p.creditedCharge,1);assert.equal(m.p.energy,5);
 });

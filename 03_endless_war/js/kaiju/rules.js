@@ -161,10 +161,14 @@ export function tally(m, hits, who, fakeHits = 0) {
   let score = orbScore(m, ok, fakeHits);
   if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
   score = Math.max(0, score);
-  const ratio = n ? ok / n : 0, full = ratio >= sh.charge.fullRatio - 1e-9;
-  const berserk = (who === 'p' ? m.p : m.c).berserk;
-  const charge = full ? (berserk ? sh.berserk.fullBonus : sh.charge.fullBonus) : ratio >= sh.charge.partialRatio ? sh.charge.partialBonus : 0;
+  const ratio = n ? ok / n : 0;
+  const full = ratio + 1e-9 >= (who === 'p' ? sh.charge.perfectRatio : sh.charge.fullRatio);
+  const charge = who === 'p'
+    ? (sh.charge.playerTiers.find(([threshold]) => ratio + 1e-9 >= threshold)?.[1] ?? 0)
+    : full ? (m.c.berserk ? sh.berserk.fullBonus : sh.charge.fullBonus)
+      : ratio + 1e-9 >= sh.charge.partialRatio ? sh.charge.partialBonus : 0;
   return { score, ratio, full, charge, ok };
+
 }
 
 const addEnergy = (m, s, n) => { s.energy = Math.min(m.sh.energy.max, s.energy + n); };
@@ -185,14 +189,19 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   const ch = cHits ?? cpuClash(m);
   const p = tally(m, pHits, 'p', fakeHits), c = tally(m, ch, 'c');
   if (m.sh.cpu.adapt) m.pRate = m.pRate * (1 - m.sh.cpu.adapt.weight) + p.ratio * m.sh.cpu.adapt.weight;
+  const before = m.p.energy;
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
+  p.creditedCharge = m.p.energy - before;
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.score >= 3;
   const { comeback } = m.clash;
   m.lastCounter = comeback;
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
-  if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
+  // Keep the initiative's starter qi when no accuracy tier was met;
+  // do not stack it on the player's 1/2/3 qi reward.
+  if (winner === 'c') addEnergy(m, m.c, m.sh.charge.winnerBonus);
+  if (winner === 'p' && !p.charge) addEnergy(m, m.p, m.sh.charge.winnerBonus);
   // Three net points promise an immediately usable burst, even from an empty gauge.
   if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
   // A bite primes the tidal wave on Xiangliu's next initiative. No extra turn or free attack.

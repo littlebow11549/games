@@ -1,6 +1,6 @@
 {
  "format": "endless-war-kaiju-v1",
- "version": "2026-12-16.1",
+ "version": "2026-12-16.2",
  "owner": "07 戰鬥數值部／03 程式",
  "status": "巨靈戰可勝平衡：增加綠玉與反應時間、限制 CPU 搶玉；約三成對拼為預告反攻。",
  "shared": {
@@ -55,7 +55,9 @@
   },
   "charge": {
    "fullBonus": 2,
-   "partialRatio": 0.45,
+   "partialRatio": 0.70,
+   "perfectRatio": 0.80,
+   "playerTiers": [[0.85, 3], [0.75, 2], [0.50, 1]],
    "partialBonus": 1,
    "winnerBonus": 1,
    "waitBonus": 1,
