@@ -1020,6 +1020,13 @@ body:has(#kj) #cutin.on { z-index:9010; }
 .mirror-ending span,.mirror-ending em { font:500 clamp(13px,3.6vw,16px)/1.85 system-ui; white-space:pre-line; }
 .mirror-ending em { color:#ffdfab; }
 .mirror-ending[data-shot="6"] p { bottom:auto; top:31%; color:#fff4d4; font-size:clamp(17px,5.2vw,24px); letter-spacing:.1em; }
+#story.mirror-ending[data-shot="6"] p.ed-thanks-illustrated {
+  transform:translateY(-50%); display:flex; justify-content:center; line-height:0;
+}
+#story.mirror-ending .ed-thanks-art {
+  display:block; width:86%; height:auto;
+  filter:drop-shadow(0 2px 3px #041039) drop-shadow(0 0 6px #cfe2ff22);
+}
 .mirror-ending[data-shot="6"] .st-skip { visibility:hidden; }
 .mirror-ending .ed-start { position:absolute; top:72%; left:10%; width:80%; min-height:55px; font:bold 18px system-ui; background:linear-gradient(115deg,#ffe2a1,#efa642); border:0; color:#102234; clip-path:polygon(0 0,100% 0,100% 75%,95% 100%,0 100%); }
 @media(prefers-reduced-motion:no-preference) {

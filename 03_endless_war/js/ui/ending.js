@@ -16,6 +16,14 @@ export async function showEnding(game, preview = false) {
     image.alt = '';
     return image;
   });
+  // The approved two-line lettering is Traditional Chinese only.
+  const thanksArt = /^zh-Hant(?:-|$)/i.test(document.documentElement.lang) ? new Image() : null;
+  if (thanksArt) {
+    thanksArt.className = 'ed-thanks-art';
+    thanksArt.alt = t('ed.thanks');
+    thanksArt.width = 940; thanksArt.height = 310;
+    thanksArt.src = 'assets/review/mirror/ed-thanks-zh-Hant.svg?v=' + globalThis.EW.VERSION;
+  }
   box.querySelector('span').textContent = t('ed.staff');
   box.querySelector('em').textContent = t('ed.music');
   skip.textContent = t('story.skip');
@@ -45,7 +53,12 @@ export async function showEnding(game, preview = false) {
           shot++;
           if (images[shot]) figure.replaceChildren(images[shot]);
           box.dataset.shot = shot;
-          caption.textContent = shot === 5 ? '' : t(shot === 6 ? 'ed.thanks' : 'ed.line'+shot);
+          if (shot === 6 && thanksArt?.complete && thanksArt.naturalWidth > 0) {
+            caption.classList.add('ed-thanks-illustrated');
+            caption.replaceChildren(thanksArt);
+          } else {
+            caption.textContent = shot === 5 ? '' : t(shot === 6 ? 'ed.thanks' : 'ed.line'+shot);
+          }
         }
         box.style.opacity = Math.min(1,(28.8-elapsed)/.7);
         raf = requestAnimationFrame(tick);
