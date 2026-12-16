@@ -1,6 +1,5 @@
 // 巨獸決戰畫面：橫式側視、城市層、巨獸和 HUD。只負責 DOM 與樣式，不含規則。字串走 i18n（dev.kaiju.*）。
 import { t } from '../core/i18n.js';
-import { clashPainter } from './clash-art.js';
 import { energyTrail } from './arena-art.js';
 
 // Draw the burst once per battle. The four compound paths keep the number
@@ -52,12 +51,114 @@ function supportSeal(hero) {
   return svg;
 }
 
+// Purely cosmetic: the effects sit behind both actors and outside the target layer.
+function clashMedia(world, player) {
+  const layer = document.createElement('div');
+  layer.className = 'kj-clash-media';
+  layer.setAttribute('aria-hidden','true');
+  const make = (name, loop) => {
+    const v = document.createElement('video');
+    v.className = 'kj-fx-' + name; v.muted = v.defaultMuted = true; v.playsInline = true;
+    v.loop = loop; v.preload = 'metadata'; v.disablePictureInPicture = true;
+    v.src = 'assets/runtime/video/clash/' + name + '.mp4?v=' + (globalThis.EW?.VERSION ?? '');
+    layer.append(v);
+    return v;
+  };
+  const floor = make('floor',true), bolt = make('bolt',true), core = make('collision',true), flare = make('flare',false), surge = make('surge',false), thunder = make('thunder',false), charge = make('charge',true);
+  floor.preload = 'auto';
+  floor.poster = 'assets/runtime/video/clash/floor-poster.jpg?v=' + (globalThis.EW?.VERSION ?? '');
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 1200 600'); svg.setAttribute('preserveAspectRatio','none');
+  svg.classList.add('kj-fx-speed');
+  for (let i=0;i<52;i++) {
+    const a=(i+.13*(i%4))*Math.PI/26, dx=Math.cos(a),dy=Math.sin(a);
+    const rim=1/Math.max(Math.abs(dx)/690,Math.abs(dy)/365);
+    const len=rim*(.22+(i*19%23)/63);
+    const x=600+dx*rim,y=300+dy*rim, b=i%7===1?4.2:1.75;
+    const path = document.createElementNS(ns,'path');
+    path.setAttribute('d',`M ${x-dy*b} ${y+dx*b} L ${x+dy*b} ${y-dx*b} L ${x-dx*len} ${y-dy*len} Z`);
+    path.setAttribute('fill',i%4===0?'#f39d55':'#dfd5bc');
+    path.setAttribute('opacity',String(.29+(i*7%13)/27));
+    svg.append(path);
+  }
+  layer.append(svg);
+  world.insertBefore(layer,player);
+  let intro = false, clash = false, burst = false, charging = false, striking = false, hold = true, lastBolt = 0, lastStrike = 0, side = 1, facing = 1;
+  const set = (v, active) => {
+    if (active && !hold) { if (v.paused) v.play().catch(()=>{}); }
+    else if (!v.paused) v.pause();
+  };
+  const sync = () => {
+    set(floor,intro || clash); set(core,clash); set(bolt,clash && !striking); set(flare,clash && !flare.ended); set(surge,burst); set(thunder,clash && striking && !thunder.ended); set(charge,charging);
+  };
+  const safeSeek = (v,t) => { try { v.currentTime = t; } catch {} };
+  const relocate = () => {
+    const r=player.getBoundingClientRect(), b=world.getBoundingClientRect();
+    if (b.width && b.height && r.width && r.height) {
+      surge.style.left=((r.left+r.width*.5-b.left)/b.width*100)+'%';
+      surge.style.top=((r.bottom-b.top-r.height*.14)/b.height*100)+'%';
+      surge.style.width=Math.min(64,Math.max(23,r.width/b.width*112))+'%';
+      charge.style.left=surge.style.left; charge.style.top=((r.top+r.height*.66-b.top)/b.height*100)+'%'; charge.style.width=Math.min(36,Math.max(19,r.width/b.width*78))+'%';
+    }
+  };
+  surge.addEventListener('ended',()=>{ burst=false; layer.classList.remove('surging'); });
+  thunder.addEventListener('ended',()=>{striking=false;layer.classList.remove('striking');sync();});
+  return {
+    prepare() {
+      intro=true; layer.classList.add('clash-intro'); safeSeek(floor,0); sync();
+    },
+    start() {
+      if (!intro) safeSeek(floor,0);
+      intro=false; layer.classList.remove('clash-intro'); clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=1150;
+      safeSeek(core,0); safeSeek(bolt,0); safeSeek(flare,0); sync();
+    },
+    lightning(ms) {
+      if (!clash || hold) return;
+      if (ms>=lastStrike) {
+        lastStrike=ms+4050; lastBolt=Math.max(lastBolt,ms+900);
+        side=-side; thunder.style.left=(side<0?'25%':'75%'); thunder.style.setProperty('--side',side);
+        striking=true; layer.classList.add('striking'); safeSeek(thunder,0); sync();
+      }
+      if (striking || ms<lastBolt) return;
+      lastBolt=ms+1350+Math.random()*950;
+      facing=-facing;
+      bolt.style.left=(facing===1?10+Math.random()*12:72+Math.random()*12)+'%';
+      bolt.style.setProperty('--side',facing);
+      if (bolt.readyState>0 && Number.isFinite(bolt.duration)) safeSeek(bolt,Math.random()*Math.max(0,bolt.duration-1.4));
+    },
+    end() { intro=clash=striking=false; layer.classList.remove('clash-intro','dueling','striking'); sync(); },
+    surge() { relocate(); burst=true; layer.classList.add('surging'); safeSeek(surge,0); sync(); },
+    charge(on) { charging=on; if(on){relocate();safeSeek(charge,0);} layer.classList.toggle('charging',on);sync(); },
+    hold(value) { if (hold === value) return; hold=value; sync(); },
+    close() { intro=clash=burst=charging=striking=false; sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
+  };
+}
+
 const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
 #kj .world{position:absolute;inset:0;transition:transform .05s}
 #kj .bgimg{position:absolute;inset:0;background:#12141a var(--kj-bg) center 60%/cover no-repeat}
 #kj .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#000a 60%,#000c)}
+#kj .kj-clash-media{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#kj .kj-clash-media video{position:absolute;display:none;mix-blend-mode:screen;pointer-events:none;max-width:none}
+#kj .kj-clash-media.clash-intro .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-floor,.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
+#kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
+#kj .kj-fx-bolt{top:5%;left:58%;height:77%;width:36%;object-fit:contain;opacity:.41;transform:translateX(-40%) scaleX(var(--side,1))}
+#kj .kj-fx-collision{left:50%;top:48%;width:38%;height:55%;object-fit:contain;transform:translate(-50%,-50%);opacity:.90}
+#kj .kj-fx-flare{left:50%;top:49%;width:48%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.92}
+ #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
+#kj .kj-fx-thunder{top:5%;width:42%;height:78%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.77}
+#kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
+#kj .kj-shards.jade-glint::after{content:"";position:absolute;inset:-22%;pointer-events:none;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
+@keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:112.5%}}
+#kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
+#kj .kj-fx-speed{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;opacity:.49}
+#kj .kj-clash-media.dueling .kj-fx-speed{display:block;animation:kj-speed .62s linear infinite}
+@keyframes kj-speed{from{transform:scale(1.15);opacity:.50}48%{opacity:.76}to{transform:scale(.98);opacity:.50}}
+#kj.rm .kj-clash-media video,#kj.still .kj-clash-media video{display:none!important}
+#kj.rm .kj-clash-media .kj-fx-speed,#kj.still .kj-clash-media .kj-fx-speed{animation:none;opacity:.22}
+@media(prefers-reduced-motion:reduce){#kj .kj-clash-media video{display:none!important}#kj .kj-clash-media .kj-fx-speed{animation:none;opacity:.22}}
 #kj .sky,#kj .mid,#kj .ground{display:none}
 #kj .sky{position:absolute;inset:0 0 38% 0;background:linear-gradient(#2a2238,#5a3a3a 70%,#7a4a3a)}
 #kj .mid{position:absolute;left:0;right:0;bottom:30%;height:30%;background:repeating-linear-gradient(90deg,#2b2630 0 8%,#34303a 8% 13%,#262229 13% 21%)}
@@ -149,7 +250,7 @@ const CSS = `
 #kj .side.r .bar i{background:linear-gradient(#A8472F,#7A2E1F 55%,#4F1B12);margin-left:auto;border-right:0;border-left:2px solid #D98A5E}
 #kj .bar i.low{background:repeating-linear-gradient(115deg,#E88826 0 8px,#8a4a12 8px 14px)}
 #kj .side.r .bar i.low{background:repeating-linear-gradient(115deg,#7A2E1F 0 8px,#3a120b 8px 14px)}
-#kj .pips{display:flex;gap:4px;margin-top:3px;align-items:center}#kj .side.r .pips{justify-content:flex-end;flex-direction:row-reverse}
+#kj .pips{display:flex;gap:4px;margin-top:3px;align-items:center}#kj .side.r .pips{justify-content:flex-start;flex-direction:row-reverse}
 #kj .pips b{width:22px;height:14px;border-radius:3px;background:#fff2;border:1px solid #fff6}
 #kj .pips b.on{background:linear-gradient(#ffe38a,#ffb020);border-color:#fff3c0;box-shadow:0 0 6px #ffd23c}
 #kj .pips span{font-size:14px;font-weight:800;line-height:14px;margin:0 4px;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
@@ -237,7 +338,12 @@ const CSS = `
 /* Keep pause above the film and external ultimate layers, not in the combat HUD. */
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
 .kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden],.kj-pause-ui button[hidden]{display:none}
-#kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 108px)}
+/* Reserve the pause/music width symmetrically, including device safe-area insets. */
+#kj .hud{--hud-gutter:max(calc(env(safe-area-inset-left,0px) + 108px),calc(env(safe-area-inset-right,0px) + 108px));padding-inline:var(--hud-gutter)}
+#kj .mid-hud{width:min(29vw,250px)}
+#kj .tug{width:100%}
+@media(max-width:680px){#kj .hud{--hud-gutter:max(calc(env(safe-area-inset-left,0px) + 98px),calc(env(safe-area-inset-right,0px) + 98px))}}
+
 .kj-pause-panel{
   position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;
   background:radial-gradient(ellipse,#040b15a8,#020712e8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
@@ -311,7 +417,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
   const el = document.createElement('div'); el.id = 'kj';
   el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
-  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="aura"><i class="al"></i><i class="ar"></i></div><canvas class="k-clash-bolts" aria-hidden="true" width="1266" height="360"></canvas><div class="marks"></div><div class="field"><div class="targets"></div></div>
+  <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
   <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
@@ -358,12 +464,12 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   menuBtn.append(t('btn.menu'));
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
-  const v = { el, pauseUI, pauseBtn, musicBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, pauseUI, pauseBtn, musicBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
-  v.clashLightning = clashPainter(q('.k-clash-bolts'));
+  v.clashMedia = clashMedia(v.world, v.fp);
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
   // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in
   // time can incur another fetch/decode even after a preload on mobile.
@@ -572,9 +678,13 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
 }
 
 // Separate, non-interactive pieces so a tap can never score twice.
-export function shatterOrb(v, target, { still, kick, buzz }) {
+export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }) {
   const burst = document.createElement('div');
   burst.className = 'kj-shards';
+  if (playerBreak && !still) {
+    burst.classList.add('jade-glint');
+    burst.style.setProperty('--jade-glint', 'url("assets/runtime/video/clash/jade-glint.webp?v=' + (globalThis.EW?.VERSION ?? '') + '")');
+  }
   burst.setAttribute('aria-hidden','true');
   // Sample the animated location, including entrance travel and enemy interference.
   const rect = target.getBoundingClientRect(), field = v.field.getBoundingClientRect();

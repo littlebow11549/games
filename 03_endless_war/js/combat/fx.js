@@ -82,9 +82,28 @@ export class Fx {
     base.renderOrder = 2; fill.renderOrder = 3;
     fill.position.y = 0.01;
     grp.add(base, fill);
+    // Use the actual danger silhouette as a dark underlay, never the larger art
+    // quad. A warm edge survives on bright cyan water even on the first frame.
+    const hostile = color === COLORS.warn;
+    let contrast = null, rim = null;
+    if (hostile) {
+      const contour = shapeGeometry(shape);
+      contrast = new THREE.Mesh(contour, new THREE.MeshBasicMaterial({
+        color: 0x230910, transparent: true, opacity: .46, depthWrite: false,
+        side: THREE.DoubleSide, toneMapped: false,
+      }));
+      rim = new THREE.LineSegments(new THREE.EdgesGeometry(contour), new THREE.LineBasicMaterial({
+        color: 0xff7455, transparent: true, opacity: .85, depthWrite: false, toneMapped: false,
+      }));
+      contrast.position.y = -.003;
+      contrast.renderOrder = 1;
+      rim.position.y = .016;
+      rim.renderOrder = 4;
+      grp.add(contrast, rim);
+    }
     grp.userData.assetId = `fx_telegraph_${TELE_KIND[shape.shape] ?? shape.shape}`;
     this.scene.add(grp);
-    const t = { grp, base, fill, shape, origin, dir, dur, age: 0, dead: false, fo, art: !!tx };
+    const t = { grp, base, fill, shape, origin, dir, dur, age: 0, dead: false, fo, art: !!tx, contrast, rim };
     this.tels.push(t);
     this._place(t);
     return { remove: () => { t.dead = true; } };
@@ -103,6 +122,10 @@ export class Fx {
     const pulse = k > 0 && !this.reduce() ? 0.5 - 0.5 * Math.cos(t.age * Math.PI * 2 * TELE_PULSE.hz) : 0;
     const boost = 1 + k * TELE_PULSE.ramp + pulse * k * TELE_PULSE.amp;
     t.fill.material.opacity = Math.min(0.95, (t.shape.shape === 'ring' ? (0.15 + 0.4 * p) * (t.fo / 0.5) : t.fo) * boost);
+    if (t.contrast) {
+      t.contrast.material.opacity = .46 + .14 * smooth(p);
+      t.rim.material.opacity = .82 + .12 * smooth(p);
+    }
     if (t.art) t.base.material.opacity = Math.min(1, TELE.artOpacity + k * (1 - TELE.artOpacity));
     t.k = k; t.pulse = pulse;
   }
@@ -194,6 +217,89 @@ export class Fx {
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }
+  warmShentingResonance() {
+    if (this.reduce() || this.shentingAtlas || typeof Image === 'undefined') return;
+    this.shentingAtlas = new THREE.TextureLoader().loadAsync(
+      'assets/runtime/fx/maze_shenting_resonance.webp?v=' + (globalThis.EW?.VERSION ?? '0'),
+    ).then(map=>{
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+      this.shentingMap = map;
+    }).catch(()=>{ this.shentingAtlas=null; });
+  }
+
+  /** Personal 雷霆萬鈞; default procedural strike also runs if an atlas fails. */
+  shentingResonance(x, z) {
+    if (!this.shentingMap || this.reduce() || this.items.length>58) return;
+    const map=this.shentingMap.clone();
+    map.repeat.set(.25,.25); map.offset.set(0,.75);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(7.8,4.3875),new THREE.MeshBasicMaterial({
+      map,color:0xffffff,...SCREEN,opacity:.83,toneMapped:false,
+    }));
+    m.position.set(x,1.47,z);
+    if (this.camera?.quaternion) m.quaternion.copy(this.camera.quaternion);
+    this.scene.add(m);
+    this.items.push({m,kind:'shenting-resonance',map,age:0,life:.60});
+  }
+
+  /** Ring at the saved fragment's exact pickup coordinate, not on approach. */
+  fragmentPickup(x, z) {
+    if (this.items.length > 57) return;
+    const reduce = this.reduce();
+    const life = reduce ? .22 : .5;
+    for (const [size, ink] of [[.58,0x9edcff],[1.16,0x386bd8]]) {
+      this._flash(new THREE.RingGeometry(.945,1,36).rotateX(-Math.PI / 2), x,.085,z,size,ink,life);
+      const ring=this.items.at(-1);
+      ring.fixed = reduce;
+      if (size>1) ring.m.material.blending = THREE.NormalBlending;
+      ring.m.scale.setScalar(size * (reduce ? 1 : .4));
+    }
+  }
+
+  /** Warm star glints, redrawn as geometry. Only follows a recipient who gained HP. */
+  healedSpark(h) {
+    if (this.reduce() || this.items.length > 57) return;
+    this.healSparkTimes ??= new WeakMap();
+    const ms = performance.now();
+    if (ms < (this.healSparkTimes.get(h) ?? 0)) return;
+    this.healSparkTimes.set(h, ms+680);
+    for (const [x,y,r] of [[-.39,.64,.15],[.42,1.08,.18],[.06,1.62,.22]]) {
+      const shape=new THREE.Shape();
+      for(let k=0;k<8;k++) {
+        const a=k*Math.PI/4, size=r*(k%2? .23 : 1);
+        const px=Math.cos(a)*size, py=Math.sin(a)*size;
+        if(k===0)shape.moveTo(px,py);else shape.lineTo(px,py);
+      }
+      shape.closePath();
+      const m=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshBasicMaterial({
+        color:x<0?0xffdc78:0xffedb0,transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,
+      }));
+      this.scene.add(m);
+      this.items.push({m,kind:'baizhi-healed',h,x,y,age:0,life:.56});
+    }
+  }
+  /** Gold tail stars only. No coin tint, sprite, currency or loot logic. */
+  rewardClaim(x, z) {
+    if (this.items.length > 54) return;
+    const reduced = this.reduce();
+    for (const [dx,dz,scale] of [[-.38,.12,.21],[.07,.07,.28],[.41,-.13,.16]]) {
+      const shape = new THREE.Shape();
+      for (let k=0;k<8;k++) {
+        const a=Math.PI*k/4, r=(k%2 ? .23 : 1)*scale;
+        const u=Math.cos(a)*r, v=Math.sin(a)*r;
+        if (k===0) shape.moveTo(u,v); else shape.lineTo(u,v);
+      }
+      shape.closePath();
+      const m=new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({
+        color: 0xffd579, side: THREE.DoubleSide, transparent:true, depthWrite:false, opacity:.82, toneMapped:false,
+      }));
+      m.position.set(x+dx,1.3+dx*.3,z+dz);
+      if (this.camera?.quaternion) m.quaternion.copy(this.camera.quaternion);
+      this.scene.add(m);
+      this.items.push({m,kind:'reward-star', age:0,life:reduced?.22:.46, y:m.position.y, fixed:reduced});
+    }
+  }
+
   disc(x, z, r, color = COLORS.ally, life = 0.3) {
     this._flash(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), x, 0.07, z, r, color, life, flareTexture());
   }
@@ -347,6 +453,7 @@ export class Fx {
     this.tels = this.tels.filter((t) => {
       if (!t.dead) return true;
       this.scene.remove(t.grp); t.base.geometry.dispose(); t.base.material.dispose(); t.fill.material.dispose();
+      for (const layer of [t.contrast,t.rim]) if (layer) { layer.geometry.dispose(); layer.material.dispose(); }
       return false;
     });
     this.advanceTrails(dt);
@@ -359,13 +466,37 @@ export class Fx {
       if (stopped && i.kind !== 'sweep') return true;
       i.age += dt;
       const p = i.age / i.life;
-      if (i.kind === 'flash') { i.m.scale.setScalar(i.r * (0.4 + 0.6 * Math.min(1, p))); i.m.material.opacity = 0.8 * (1 - p); }
+      if (i.kind === 'flash') { i.m.scale.setScalar(i.r * (i.fixed ? 1 : 0.4 + 0.6 * Math.min(1, p))); i.m.material.opacity = 0.8 * (1 - p); }
+      else if (i.kind === 'shenting-resonance') {
+        const frame = Math.min(14, Math.floor(i.age * 25));
+        i.map.offset.set((frame%4)*.25,.75-Math.floor(frame/4)*.25);
+        i.m.material.opacity = this.reduce() ? 0 : .83 * (1-smooth((p-.72)/.28));
+      }
+      else if (i.kind === 'baizhi-healed') {
+        const q=this.camera?.quaternion;
+        const local=new THREE.Vector3(i.x,i.y+.3*p,0);
+        if(q) {
+          const lateral=new THREE.Vector3(i.x,0,0).applyQuaternion(q);
+          local.set(lateral.x,i.y+.3*p,lateral.z);
+          i.m.quaternion.copy(q);
+        }
+        i.m.position.set(i.h.x+local.x,local.y,i.h.z+local.z);
+        i.m.scale.setScalar(.55+.58*Math.sin(Math.PI*Math.min(1,p)));
+        i.m.material.opacity=this.reduce()?0:.82*Math.sin(Math.PI*Math.min(1,p));
+      }
+      else if (i.kind === 'reward-star') {
+        i.m.material.opacity = .82 * (1 - p);
+        if (!i.fixed) {
+          i.m.position.y = i.y + .42*p;
+          i.m.scale.setScalar(.74 + .45*Math.sin(Math.PI*p));
+        }
+      }
       else if (i.kind === 'sweep') {
         i.m.rotation.y = i.yaw + i.turn * (p - .32);
         i.m.scale.setScalar(.86 + .16 * smooth(p * 2));
         i.m.material.uniforms.age.value=p;
       } else i.m.material.opacity = 1 - p;
-      if (p >= 1) { this.scene.remove(i.m); i.m.geometry.dispose(); i.m.material.dispose(); return false; }
+      if (p >= 1) { this.scene.remove(i.m); i.m.geometry.dispose(); i.m.material.dispose(); i.map?.dispose(); return false; }
       return true;
     });
   }

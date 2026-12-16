@@ -235,6 +235,11 @@ export class Party {
     h.hp = Math.min(h.maxHp, before + (raw ? amount : amount * this.g.diff.healMul * this.g.bless.healMul()));
     if (h === this.active) this.g.fx?.numberArt?.recordHealing(h, before, h.hp);
   }
+  healBaizhi(h, amount) {
+    const before=h.hp;
+    this.heal(h,amount);
+    if (h === this.active && h.hp > before) this.g.fx?.healedSpark?.(h);
+  }
   nextAlive(from = this.idx) { for (let i = 1; i <= 3; i++) { const k = (from + i) % 3; if (this.heroes[k].alive && k !== this.idx) return k; } return -1; }
 
   // ---------- 普攻 ----------
@@ -419,7 +424,7 @@ export class Party {
         if (!h.alive) continue;
         const onField = h === this.active;
         if (onField && Math.hypot(h.x - z.x, h.z - z.z) > z.r) continue;
-        this.heal(h, h.maxHp * z.p.healPctPerSec * dt * (onField ? 1 : z.p.offFieldRatio));
+        this.healBaizhi(h, h.maxHp * z.p.healPctPerSec * dt * (onField ? 1 : z.p.offFieldRatio));
         if (onField && z.p.cleanse) h.dot = null;
       }
       if (z.t <= 0) { z.mesh.remove(); return false; }
@@ -450,6 +455,7 @@ export class Party {
     this.cast = { t: sec, ult: u, hero: h, bond: !!bond }; this.castLock = sec + 0.1;
     this.iframe = Math.max(this.iframe, (bond ? sec : (u.params.invulnSec ?? sec)) + 0.1);
     g.fx?.ultimates?.begin(this.cast);
+    if (!bond && h.id === 'shenting' && u.id === 'shenting_ult') g.fx?.warmShentingResonance?.();
     g.pres.cutIn({ heroId: h.id, name: u.nameKey && hasKey(u.nameKey) ? t(u.nameKey) : u.nameZh,
       resonance: bond ? { heroes: bond.heroes, key: bond.id } : null,
       color: h.css, sec: u.cutIn.sec, impactSound: true, portrait: u.cutIn.portrait, artKey: bond ? null : heroUltArtKey(h.id) });
@@ -463,6 +469,7 @@ export class Party {
     const animated = g.fx.ultimates?.release(cast);
     g.shake(0.6);
     g.audio?.playRef(bond ? 'sfx_hero_atk_heavy' : ult.id);
+    if (!bond && h.id === 'shenting' && ult.id === 'shenting_ult') g.fx?.shentingResonance?.(h.x, h.z);
     const circle = (r, dmg, o) => { for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { skill: true, ult: true, dir: normalize(f.x - h.x, f.z - h.z), ...o }); if (!animated) g.fx.disc(h.x, h.z, r, h.color, 0.4); };
     if (bond) this.finishBond(ult, h, circle, animated);
     else if (ult.kind === 'miracle') {
@@ -483,7 +490,7 @@ export class Party {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);
       for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
-      for (const o of this.heroes) this.heal(o, o.maxHp * p.healPct);
+      for (const o of this.heroes) this.healBaizhi(o, o.maxHp * p.healPct);
       h.dot = null; g.overdrive.purify(p.overdriveMinus); g.fx.healMagic(h, 6, 1.28, 'storm');
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= 10);
       for (let i = 0; i < p.orbs && pool.length; i++) { const t = pool[i % pool.length]; if (!t.dead) this.dealDamage(t, p.orbDmg, { skill: true, ult: true }); }

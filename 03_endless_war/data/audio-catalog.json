@@ -1912,6 +1912,25 @@
  ],
  "duelSfx": [
   {
+    "id": "sfx_duel_green_orb",
+    "category": "戰鬥",
+    "event": "鬥氣比拼：玩家點中綠寶玉",
+    "hook": "kaiju/stage confirmed green orb tap",
+    "priority": 3,
+    "maxVoices": 4,
+    "tier": "normal",
+    "lufs": -18,
+    "truePeakMaxDb": -1,
+    "durSec": 0.3,
+    "loop": false,
+    "variants": 1,
+    "batch": "duel",
+    "source": "assets/source/sfx/endless_war_sfx_foe_hit_v08.wav",
+    "runtime": "assets/runtime/audio/sfx/sfx_foe_hit_v08.mp3",
+    "status": "已交付",
+    "duelOnly": true
+  },
+  {
     "id": "sfx_duel_bifang_big",
     "category": "戰鬥",
     "event": "獨立巨獸招式影片原音",

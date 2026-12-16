@@ -74,23 +74,81 @@ export function paintFire(canvas, elapsed) {
   ctx.restore();
 }
 
-export function mountTitleFire(host, reduce) {
+// Both source variants are pre-keyed. Render one family, never both.
+// The low layer is below controls and cannot capture input.
+const titleSparks = Object.freeze({
+  embers: { frames: 33, step: 44, opacity: .54 },
+  drift: { frames: 28, step: 140, opacity: .36 }
+});
+
+function mountLowerSparks(host, poster, variant, sync) {
+  const config = titleSparks[variant] || titleSparks.embers;
+  const asset = titleSparks[variant] ? variant : 'embers';
+  const surface = document.createElement('canvas');
+  surface.className = 'title-sparks';
+  surface.dataset.sparkVariant = asset;
+  surface.setAttribute('aria-hidden', 'true');
+  surface.style.cssText = 'position:absolute;inset:auto 0 3%;width:100%;height:36%;pointer-events:none;mix-blend-mode:screen';
+  poster.insertBefore(surface, poster.querySelector('.title-logo'));
+  const ctx = surface.getContext('2d');
+  return { surface, paint(elapsed, active) {
+    surface.hidden = !active;
+    if (!active || !ctx) return;
+    if (!this.sheet) {
+      const sheet = this.sheet = new Image();
+      sheet.decoding = 'async';
+      sheet.onload = sync;
+      sheet.src = 'assets/runtime/ui/title-fx/' + asset + '.webp?v=' + (globalThis.EW?.VERSION || '');
+    }
+    const sheet = this.sheet;
+    if (!sheet.complete || !sheet.naturalWidth) return;
+    const bounds = surface.getBoundingClientRect();
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const w = Math.round(bounds.width*dpr), h = Math.round(bounds.height*dpr);
+    if (!w || !h) return;
+    const tick = Math.floor(elapsed / config.step);
+    if (surface.width === w && surface.height === h && this.tick === tick) return;
+    if (surface.width !== w || surface.height !== h) {
+      surface.width = w; surface.height = h;
+    }
+    this.tick = tick;
+    ctx.clearRect(0,0,w,h);
+    const frame = (offset) => (tick + offset) % config.frames;
+    const draw = (i, x, y, size) => ctx.drawImage(sheet, i%6*160, Math.floor(i/6)*160, 160,160, x,y,size,size);
+    const size = Math.min(w*.59, h*1.23);
+    ctx.save();
+    ctx.globalAlpha = config.opacity;
+    draw(frame(0), -w*.13, h-size*.91, size);
+    ctx.translate(w,0); ctx.scale(-1,1);
+    ctx.globalAlpha = config.opacity*.85;
+    draw(frame(13), -w*.11, h-size*.78, size);
+    ctx.restore();
+  } };
+}
+
+export function mountTitleFire(host, reduce, { sparks = 'embers' } = {}) {
   const canvas = host.querySelector('.title-flames');
+  if (!canvas) return () => {};
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const poster = host.querySelector('.title-poster');
+  const lower = poster ? mountLowerSparks(host, poster, sparks, sync) : null;
   let frame;
   function draw(time) {
-    if (host.hidden || document.hidden) return;
-    const still = reduce();
+    const visible = !host.hidden && !document.hidden;
+    const still = reduce() || motion.matches;
+    lower?.paint(time, visible && !still);
+    if (!visible) return;
     paintFire(canvas, still ? 800 : time % cycle);
     if (!still) frame = requestAnimationFrame(draw);
   }
   function sync() {
-    host.classList.toggle('still', reduce());
+    host.classList.toggle('still', reduce() || motion.matches);
     cancelAnimationFrame(frame);
     draw(performance.now());
   }
   new ResizeObserver(sync).observe(canvas);
   new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ['hidden'] });
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', sync);
+  motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   return sync;
 }

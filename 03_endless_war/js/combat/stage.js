@@ -345,13 +345,18 @@ export class Stage {
   offerBlessing(r) {
     const g = this.g;
     const cards = g.bless.offer(r.bless.pool, { intensity: r.fight?.tier ?? 3, minRarity: r.type === 'vault' ? g.data.blessings.rarity.vaultMinRarity : 'common' });
-    g.hud.showBlessing(cards, (c) => { this.blessings.push(c.id); g.applyBlessing(c); });
+    g.hud.showBlessing(cards, (c) => {
+      this.blessings.push(c.id); g.applyBlessing(c);
+      const h = g.party.active;
+      if (h) g.fx?.rewardClaim?.(h.x, h.z);
+    });
   }
 
   collect(p) {
     const g = this.g;
+    if (p.got) return;
     p.got = true; g.scene.remove(p.m);
-    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
+    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.fx?.fragmentPickup?.(p.x, p.z); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
     else if (p.kind === 'supply') { g.party.bf.supplyPicked(); g.audio?.play('sfx_pickup_shard'); }
     else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast(t('toast.supply')); g.audio?.play('sfx_pickup_key'); }
   }

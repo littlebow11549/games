@@ -94,7 +94,7 @@ export class KaijuBattle {
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
-    this.audio?.preload?.(['sfx_foe_hit', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_duel_green_orb', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -115,6 +115,7 @@ export class KaijuBattle {
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
     this.city = this.model = this.bifangModel = null;
+    this.v?.clashMedia?.close();
     this.v?.el.remove(); this.v?.pauseUI?.remove(); this.timers.length = 0; this.tickers.clear();
   }
   stop({ skipped = false, menu = false } = {}) {
@@ -131,7 +132,9 @@ export class KaijuBattle {
     this.raf = requestAnimationFrame(n => this.loop(n));
     const dt = Math.min(100, now - this.last); this.last = now;
     if (this.v.pauseUI) this.v.pauseUI.hidden = this.ui === 'interlude' || this.ui === 'end';
-    if (this.userPaused || innerWidth < innerHeight || document.hidden || ['interlude','move-film','end'].includes(this.ui)) return;
+    const suspended = this.userPaused || innerWidth < innerHeight || document.hidden || ['interlude','move-film','end'].includes(this.ui);
+    this.v.clashMedia?.hold(suspended || this.reduce || this.v.el.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (suspended) return;
     if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt;
     for (const name of ['city','model','bifangModel']) {
       try { this[name]?.tick(dt); }
@@ -148,6 +151,8 @@ export class KaijuBattle {
     console.error(error);
     this.ui = 'end';
     this.tickers.clear(); this.timers.length = 0;
+    this.v.clashMedia?.end();
+    this.v.clashMedia?.hold(true);
     this.v.el.classList.remove('clashing','painting');
     this.v.targets.replaceChildren();
     this.v.pauseUI.hidden = true;
@@ -447,6 +452,7 @@ export class KaijuBattle {
     }
     const evs = endRound(m); this.refresh();
     const rewind = evs.find(e => e.type === 'rewindHeal');
+    if (evs.some(e => e.type === 'berserk' && e.who === 'p')) v.clashMedia?.surge();
     if (rewind) {
       this.ui = 'rewind';
       v.el.classList.add('rewind');
@@ -574,12 +580,13 @@ export class KaijuBattle {
     v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('duel.strike'); v.rushTxt.classList.toggle('rush-wordmark', !clash.comeback); v.cd.textContent = t('dev.kaiju.lastsec');
     this.cue(clash.comeback ? 'counterClash' : 'clash','F / J');
     if (clash.comeback) v.rd.textContent = v.rushTxt.textContent = t('duel.bossComeback');
-    v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
+    v.clashMedia?.prepare(); v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing'); v.clashMedia?.start();
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0, appearOrder = 0;
     const tick = (c) => {
       const e = c - start;
+      v.clashMedia?.lightning(e);
       const surge = clash.surge;
       v.el.classList.toggle('cpu-surge', !!surge && e >= surge.start && e < surge.end);
       for (const en of ents) {
@@ -601,6 +608,7 @@ export class KaijuBattle {
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
+    v.clashMedia?.end();
     v.el.classList.remove('clashing', 'last', 'cpu-surge'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     const claimed = ents.filter(x => !x.tg.fake).map(x => ({ i:x.tg.i, atMs:x.cpu ? Math.round(x.cpuAt) : x.tg.spawnMs, judge:x.cpu ? 'hit' : 'miss' }));
@@ -655,12 +663,12 @@ export class KaijuBattle {
     const buzz = !still && now >= (this.nextBuzz ?? 0);
     if (kick) this.nextKick = now + 150;
     if (buzz) this.nextBuzz = now + 250;
-    const pieces = shatterOrb(this.v, en.el, { still, kick, buzz });
+    const pieces = shatterOrb(this.v, en.el, { still, kick, buzz, playerBreak:true });
     en.el.remove();
     this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
-      this.audio?.play('sfx_foe_hit', { vol: .55 });
+      this.audio?.play('sfx_duel_green_orb', { vol: .55 });
     }
   }
   /** F／J：點左／右半邊畫面裡最早出現、還沒點的點擊區 */
@@ -723,6 +731,7 @@ export class KaijuBattle {
       if (!this.alive) return;
       const actor = a.who === 'p' ? v.fp : v.fc;
       actor.classList.add('charging');
+      if (a.who === 'p') v.clashMedia?.charge(true);
       const { healed } = resolveAttack(m, 'none');
       if (healed) this.refresh();
       const charge = m[a.who].energy + ' / ' + m.sh.energy.max;
@@ -730,6 +739,7 @@ export class KaijuBattle {
         healed ? 'HP +' + healed + '  ·  ' + charge : charge);
       await this.wait(healed ? 1050 : 520);
       actor.classList.remove('charging');
+      if (a.who === 'p') v.clashMedia?.charge(false);
       v.say('');
       return;
     }

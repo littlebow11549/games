@@ -56,7 +56,7 @@ const foxTrail = new THREE.BufferGeometry();
   foxTrail.setIndex(indices);
 }
 
-function createFoxOrb(r, dir) {
+function createFoxOrb(r, dir, reduced) {
   const group = new THREE.Group();
   group.userData.foxOrb = true;
   group.rotation.y = Math.atan2(dir.x, dir.z);
@@ -80,16 +80,18 @@ function createFoxOrb(r, dir) {
     void main() {
       float t = vUv.x;
       float f = abs(dot(normalize(vN), normalize(vEye)));
-      float pulse = .75 + .25 * sin(t * 17. - uTime * 26.);
-      vec3 col = mix(vec3(.60, 1., .95), vec3(.03, .58, .94), t);
-      float a = (1. - t) * pulse * (.37 + .51 * f);
+      float pulse = .70 + .30 * sin(t * 15. - uTime * 20.);
+      float edge = pow(f, .62);
+      vec3 col = mix(vec3(.86, 1., .99), vec3(.03, .78, .66), smoothstep(.04,.79,t));
+      float a = pow(1.-t, 1.6) * pulse * (.24+.63*edge);
       gl_FragColor = vec4(col * a, a);
     }
   `));
   const size = Math.max(.26, r * 1.45);
   core.scale.setScalar(size);
   aura.scale.setScalar(size * 2.35);
-  tail.scale.set(size * 1.10, size, size * 1.52);
+  tail.scale.set(size * .74, size * .65, size * 1.40);
+  tail.visible = !reduced;
   group.add(core, aura, tail);
   return group;
 }
@@ -106,7 +108,7 @@ export class Projectiles {
     const art = this.g.fx.enemyArt, kind = FLIGHT_ART[attackId];
     const painted = kind && art?.mesh(kind, kind === 'spit' ? 1.8 : 2.2, dir);
     const fox = team === 'hero' && hero?.id === 'baizhi' && (meta.attackId === 'baizhi_atk' || meta.skill === true);
-    const m = fox ? createFoxOrb(r, dir) : painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN }));
+    const m = fox ? createFoxOrb(r, dir, this.g.reduceMotion) : painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN }));
     if (!painted && !fox) m.scale.setScalar(r);
     if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     m.position.set(x, 1.0, z);
@@ -135,7 +137,8 @@ export class Projectiles {
       } else if (p.m.userData.foxOrb) {
         p.age += dt;
         p.m.rotation.y = Math.atan2(p.vx, p.vz);
-        for (const layer of p.m.children) layer.material.uniforms.uTime.value = p.age;
+        p.m.children[2].visible = !g.reduceMotion;
+        for (const layer of p.m.children) layer.material.uniforms.uTime.value = g.reduceMotion ? 0 : p.age;
       }
       if (p.left <= 0 || !g.canWalk(p.x, p.z, 0.05)) {
         dead = true;
