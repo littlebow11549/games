@@ -8,7 +8,7 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-quick1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-quick2';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -434,7 +434,7 @@ function drawDialog(v) {
   if(dialogMode==='roster'){
 
     const locked = v.readOnly || v.phase === 'battle';
-    let recommendation = '<button class="quiet" data-auto-preview '+(locked?'disabled':'')+'>自動編隊</button>';
+    let recommendation = '<button class="quiet" data-auto-preview '+(locked?'disabled':'')+'><span class="roster-auto-label">自動編隊</span></button>';
     if (formationPreview?.ok) {
       const plan = formationPreview;
       const obsolete = locked || plan.stage !== v.stage || plan.phase !== v.phase;

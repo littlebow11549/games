@@ -36,6 +36,17 @@ def verify(browser, url, width, height):
         auto=panel.get_by_role('button',name='自動編隊',exact=True)
         expect(name).to_have_text('鋼爐・貝恩霍夫')
         assert auto.bounding_box()['x'] >= name.bounding_box()['x']+name.bounding_box()['width']
+        expect(auto.locator('.roster-auto-label')).to_have_text('自動編隊')
+        expect(panel.get_by_role('button',name='隊員養成',exact=True)).to_have_count(0)
+        expect(panel.get_by_role('button',name='隊員裝備',exact=True)).to_have_count(0)
+        assert auto.evaluate("""b => {
+          const label=b.querySelector('.roster-auto-label'), outer=b.getBoundingClientRect();
+          const text=label.getBoundingClientRect(), style=getComputedStyle(b);
+          const icon=getComputedStyle(b,'::after');
+          return outer.right-text.right>=10 && text.left-outer.left>=10+parseFloat(icon.width)+5 &&
+            Math.abs((text.top+text.bottom)-(outer.top+outer.bottom))<=2 &&
+            style.fontStyle==='normal' && style.whiteSpace==='nowrap' && outer.height>=44;
+        }"""), 'auto formation label and icon must fit inside the double rim'
         out=os.environ.get('QUICK_SCREENSHOTS')
         if out and width==390:
             page.wait_for_function("document.querySelector('.atlas-lead img').naturalWidth > 0")

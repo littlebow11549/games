@@ -62,8 +62,8 @@ def verify(browser, url, width, height):
             }"""), f'{width}px: clipped, wrapped or overlapping name {label}'
             expect(panel.locator('.atlas-lead img')).to_have_attribute('alt',label)
         assert len(ids)>10
-        panel.locator('[data-slot-select="1"]').evaluate('button=>button.click()')
-        panel.locator('.atlas-commands [data-open="training"]').tap()
+        page.goto(url+'?screen=training')
+        panel.get_by_role('combobox',name='選擇培養隊員').select_option('bear')
         expect(panel.locator('.atlas-lead .atlas-caption h3')).to_have_text('鋼爐・貝恩霍夫')
         expect(panel.locator('.atlas-lead [data-view-art]')).to_be_visible()
         assert not errors, errors
