@@ -785,8 +785,18 @@ export class KaijuBattle {
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
     if (!played) this.audio?.play('sfx_mirror_shards',{ vol:a.kind==='big' ? .84 : .6 });
     const res = resolveAttack(m, outcome);
+    const impactStar = (target) => {
+      if (this.reduce || v.el.classList.contains('still')) return;
+      const remove = v.giantHitStar?.(target);
+      if (remove) this.timers.push({ at:this.clock + 360, res:remove });
+    };
+    if (res.damage > 0 && !res.blockedByShield && outcome !== 'block') impactStar(a.target);
     this.refresh();
-    if (res.reflected) { v.say(t('dev.kaiju.reflect')); await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? ''); }
+    if (res.reflected) {
+      v.say(t('dev.kaiju.reflect'));
+      await this.cut(m.log.find((e) => e.type === 'reflect')?.cutscene ?? '');
+      if (this.alive) impactStar(a.who);
+    }
     else if ((this.evaluating || this.k.slug === 'zhuyan' || this.form) && (res.blockedByShield || outcome === 'block')) {
       this.fx(def, 'guard', 360); this.liveImpact(a.who === 'p' ? 'c' : 'p', 'block');
     } else this.fx(def, 'hit', 300);
