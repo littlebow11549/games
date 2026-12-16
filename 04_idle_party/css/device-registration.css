@@ -3,7 +3,7 @@
 .device-enrollment small{color:#f1c68f;letter-spacing:.09em}
 #entry-screen .device-enrollment h1{margin:5px 0 8px;color:#fff4df;font:700 clamp(21px,5.5vw,31px)/1.25 serif}
 .device-enrollment p{margin:7px 0;line-height:1.55;font-size:.86rem}
-#entry-screen #device-register{min-height:44px;padding:7px 20px;border:1px solid #d8b481;border-radius:5px;background:#eed09a;color:#281a29;font-weight:bold}
+#entry-screen #device-register.ds-action{min-height:var(--sj-hit);padding-inline:14px;white-space:nowrap}
 .device-enrollment [role=status]:empty,.station-device [role=status]:empty{display:none}
 .station-device{margin-block:8px 12px;padding:9px 12px;border:1px solid #c9a2b9;border-radius:8px;background:#f6edf4;color:#35263e}
 .station-device label{display:block;font-weight:750;margin-bottom:4px}
@@ -36,3 +36,5 @@
 }
 #entry-screen[data-mode="title"]:has(#device-enrollment:not([hidden])) .entry-stage::before,
 #entry-screen[data-mode="title"]:has(#device-enrollment:not([hidden])) .entry-stage::after {content:none}
+
+#entry-screen #device-title[tabindex="-1"]:focus{outline:none}
