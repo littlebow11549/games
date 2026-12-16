@@ -87,11 +87,12 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，兩位各 0.5%。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。')
     : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 SSR 武器只在本期限定武器池出現。頭飾、披肩、手套、鞋靴與護符皆可抽到，各部位合計 8.5%（N 裝 5%＋R 裝 3.5%）。本池沒有保底。');
   const history = view.bannerHistory?.[kind];
+  const title = heroPool ? target.name.split('・').map(safe).join('・<wbr>') : safe(target.name);
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
-  return '<section class="ars-panel"><header class="ars-poster recruit-framed" data-rarity="'+safe(target.rarity)+'" data-poster="' + kind + '">' + art +
-    '<div class="ars-caption"><small>' + info.name + '</small><h3>' + safe(target.name) + '</h3><p>' +
+  return '<section class="ars-panel"><header class="ars-poster recruit-framed" data-rarity="'+safe(target.rarity)+'" data-poster="' + kind + '"' + (heroPool ? ' data-featured-art="' + safe(target.id) + '"' : '') + '>' + art +
+    '<div class="ars-caption"><small>' + info.name + '</small><h3>' + title + '</h3><p>' +
     captionDetails.map((detail,i) => (i===0?'<span class="recruit-rank">':'<span>') + safe(detail) + '</span>').join('') + '</p></div>' + viewArt + '</header><div class="ars-sheet"><p class="ars-dates">' + dates +
     '</p>' + (heroPool ? targetSelector(info) + '<p class="recruit-rates-lead"><b>'+safe(byId.get(target.id).skill)+'</b>　'+safe(getHeroSkills(byId.get(target.id))[0].description)+'</p>' + recruitMilestone(view,'featured','所選的'+safe(target.name)) : '') +
     '<div class="ars-ledger"><span>持有星石 <b>' + wallet.toLocaleString('zh-TW') + '</b></span></div>' +

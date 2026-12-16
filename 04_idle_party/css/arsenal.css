@@ -129,3 +129,27 @@
 .ars-target-rates li {display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap}
 .ars-target-rates span {font-variant-numeric:tabular-nums}
 .ars-rates li:has(b:first-child) {grid-template-columns:minmax(4.2em,auto) 1fr 2.8em}
+
+/* The two selectable RAINBOW targets occupy the same feature banner. */
+.ars-poster[data-poster="featured"] {
+  block-size:clamp(164px,43vw,184px);
+  min-block-size:0;
+  grid-template-rows:minmax(0,1fr);
+  align-items:center;
+}
+.ars-poster[data-poster="featured"] .ars-caption {
+  min-inline-size:0;
+  padding-block:10px;
+}
+.ars-poster[data-poster="featured"] .ars-caption h3 {
+  min-block-size:2.24em;
+  font-size:clamp(20px,6.4vw,28px);
+  line-height:1.12;
+  overflow-wrap:normal;
+  word-break:keep-all;
+}
+.ars-poster[data-poster="featured"] .ars-hero-art {
+  inset-block-start:0;
+  object-position:center var(--featured-crop,25%);
+}
+.ars-poster[data-featured-art="frostbear"] {--featured-crop:16%}

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》限定角色主圖等高](handoffs/2026-12-16-star-journey-featured-banner-fit.md)
+
 [《星之旅途》UI-DS03／04、19e 戰力與介面正式發布交接](handoffs/2026-12-16-star-journey-ds-live.md)
 
 [《星之旅途》UI-DS04 第二批共用彈窗與狀態（候選）](handoffs/2026-12-16-star-journey-ds-surfaces.md)
