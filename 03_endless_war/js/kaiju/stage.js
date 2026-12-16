@@ -153,7 +153,7 @@ export class KaijuBattle {
     this.tickers.clear(); this.timers.length = 0;
     this.v.clashMedia?.end();
     this.v.clashMedia?.hold(true);
-    this.v.el.classList.remove('clashing','painting');
+    this.v.el.classList.remove('clashing','clash-layout','painting');
     this.v.targets.replaceChildren();
     this.v.pauseUI.hidden = true;
     const end = this.v.end;
@@ -385,10 +385,8 @@ export class KaijuBattle {
     v.pauseRound.textContent = t('dev.kaiju.round', { n: m.round + 1 });
     v.el.classList.add('round-opening');
     v.say(t('dev.kaiju.round', { n: m.round + 1 }), t('dev.kaiju.ready')); v.sup.innerHTML = '';
-    if (this.evaluating) {
-      v.rd.textContent = m.divine ? t('mirror.spark',{ n:0 }) : t('dev.kaiju.round', { n: m.round + 1 });
-      m.supportUsed = false;
-    }
+    v.rd.textContent = m.divine ? t('mirror.spark',{ n:0 }) : t('dev.kaiju.round', { n: m.round + 1 });
+    if (this.evaluating) m.supportUsed = false;
     for (const [i, kind] of this.supports.entries()) {
       const b = document.createElement('button');
       {
@@ -541,6 +539,8 @@ export class KaijuBattle {
   // ---------- 對拼 ----------
   async clashPhase(clash) {
     const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
+    // Apply the central layout before sampling the pause button exclusion zone.
+    v.el.classList.add('clash-layout');
     const ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -611,7 +611,7 @@ export class KaijuBattle {
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
     v.clashMedia?.end();
-    v.el.classList.remove('clashing', 'last', 'cpu-surge'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
+    v.el.classList.remove('clashing', 'clash-layout', 'last', 'cpu-surge'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     const claimed = ents.filter(x => !x.tg.fake).map(x => ({ i:x.tg.i, atMs:x.cpu ? Math.round(x.cpuAt) : x.tg.spawnMs, judge:x.cpu ? 'hit' : 'miss' }));
     return resolveClash(m, pHits, { cHits:claimed, fakeHits });
