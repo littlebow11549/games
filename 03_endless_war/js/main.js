@@ -194,8 +194,9 @@ async function boot() {
   const loadMaze = async id => {
     if (id === '6-1') levels[id] ??= localizeLevel(await fetchJson('levels/' + id + '.dungeon.json'), fields);
   };
-  const enterStage = async (id) => {
+  const enterStage = async (id, { startCue = false } = {}) => {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
+    if (startCue) void audio.playStart();
     picked = id;
     if (id === '6-1' || !levels[id]) return game.review?.run(id);
     return loadStage(id);
@@ -287,7 +288,9 @@ async function boot() {
       box.appendChild(b);
     }
   };
-  $('#menu-start').addEventListener('click', () => { if (unlocked(picked)) enterStage(picked); });
+  $('#menu-start').addEventListener('click', event => {
+    enterStage(picked, { startCue: event.currentTarget.hasAttribute('data-start-entry') });
+  });
   onHorizontalSwipe($('#menu'), (dir) => {
     const open = zoneStages(zoneOf(picked)).filter(unlocked);
     const i = open.indexOf(picked) + dir;
@@ -452,7 +455,7 @@ async function boot() {
   $('#overlay').addEventListener('change', (event) => {
     if (!title.hidden && event.target.matches('[data-set="reduceMotion"]')) syncTitleFire();
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('#title button:not(#title-start), #worldmap button, #menu button, #overlay button')) audio.play('sfx_ui_tap'); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#title button:not(#title-start), #worldmap button, #menu button:not(#menu-start[data-start-entry]), #overlay button')) audio.play('sfx_ui_tap'); });
   document.body.addEventListener('menu', () => { if (game.pendingLangReload) { location.reload(); return; } buildMenu(); });
   const cutSkip = $('#cutin .cut-skip');
   cutSkip.addEventListener('click', () => game.pres.skipCutIn());

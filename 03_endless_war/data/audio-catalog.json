@@ -60,39 +60,29 @@
    "id": "sfx_ui_start",
    "ar": "AR-048",
    "category": "介面",
-   "event": "開始遊戲",
-   "hook": "title-start click",
+   "event": "開始遊戲／開始行動",
+   "hook": "title-start click; menu-start accepted maze entry",
    "refs": [],
    "priority": 2,
    "maxVoices": 1,
    "tier": "reward",
-   "lufs": -15,
+   "lufs": -19,
    "truePeakMaxDb": -1,
-   "durSec": 0.78,
+   "durSec": 1.901333,
    "loop": false,
    "variants": 1,
-   "batch": "A",
-   "prompt": "single bronze snap and flame ignition, resonant G and D shimmer into the opening, no percussion",
-   "negativeExtra": "long reverb, melody, drums",
-   "source": "assets/source/sfx/suno-cinema/wings.mp3",
-   "runtime": "assets/runtime/audio/sfx/cinema/sfx_ui_start.mp3",
+   "batch": "user",
+   "runtime": "assets/runtime/audio/sfx/cinema/sfx_start_action_user.mp3",
    "status": "已交付",
    "runtimeVariants": [
-    "assets/runtime/audio/sfx/cinema/sfx_ui_start.mp3"
+    "assets/runtime/audio/sfx/cinema/sfx_start_action_user.mp3"
    ],
    "measured": {
-    "lufs": -14.1,
-    "truePeakDb": -6.02,
-    "onsetMs": 0,
+    "lufs": -19.0,
+    "truePeakDb": -4.2,
     "variantsDelivered": 1,
     "variantsRejected": 0
-   },
-   "sunoLayers": [
-    "76c581a8-1492-49e5-9cac-79f91e827b95",
-    "9e1a3d01-3962-4ac6-a4c2-1dbf7b0a834d",
-    "bc35a074-0c65-4429-8d56-c7f95eecc19b",
-    "bca71358-c7a6-43e4-b214-d31aa1fd0f41"
-   ]
+   }
   },
   {
    "id": "sfx_ui_tap",
