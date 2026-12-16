@@ -28,7 +28,7 @@ def verify(browser, url, width, height):
         panel.locator('[data-slot-select="1"]').tap()
         expect(name).to_have_text('鋼爐・貝恩霍夫')
         expect(panel.locator('.atlas-lead .atlas-caption')).to_have_count(0)
-        expect(panel.locator('.atlas-lead button')).to_have_count(0)
+        expect(panel.locator('.atlas-lead button:not([data-auto-preview])')).to_have_count(0)
         expect(panel.locator('.atlas-funds')).to_be_visible()
         # Both edges are covered by the same decoded artwork with no fading mask.
         assert panel.locator('.atlas-lead').evaluate("""frame => {
@@ -55,15 +55,17 @@ def verify(browser, url, width, height):
               const rects=r.getClientRects(), bounds=el.getBoundingClientRect();
               const art=document.querySelector('.sj-roster .atlas-lead').getBoundingClientRect();
               const seats=document.querySelector('.sj-roster .atlas-seats').getBoundingClientRect();
-              const room=rects[0];
+              const room=rects[0], strip=el.closest('.roster-identity').getBoundingClientRect();
+              const auto=document.querySelector('.roster-auto button').getBoundingClientRect();
               return rects.length===1 && room.left>=bounds.left && room.right<=bounds.right &&
-                el.scrollWidth<=el.clientWidth+1 && bounds.top>=art.bottom &&
-                bounds.top>=seats.bottom-1;
+                el.scrollWidth<=el.clientWidth+1 && strip.top>=art.top+art.height*.45 &&
+                strip.bottom<seats.top && auto.left>=bounds.right;
+
             }"""), f'{width}px: clipped, wrapped or overlapping name {label}'
             expect(panel.locator('.atlas-lead img')).to_have_attribute('alt',label)
         assert len(ids)>10
-        panel.locator('[data-slot-select="1"]').evaluate('button=>button.click()')
-        panel.locator('.atlas-commands [data-open="training"]').tap()
+        page.goto(url+'?screen=training')
+        panel.get_by_role('combobox',name='選擇培養隊員').select_option('bear')
         expect(panel.locator('.atlas-lead .atlas-caption h3')).to_have_text('鋼爐・貝恩霍夫')
         expect(panel.locator('.atlas-lead [data-view-art]')).to_be_visible()
         assert not errors, errors

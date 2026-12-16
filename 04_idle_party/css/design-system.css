@@ -115,3 +115,35 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel .sj-roster .roster-meta span {white-space:nowrap}
 #panel .sj-roster .roster-meta span:last-child {font-variant-numeric:tabular-nums}
 #panel .sj-roster .roster-meta::after {content:none}
+
+/* 15c: pinned to the name row, separate from single-hero actions. */
+#panel #panel-body .sj-roster .atlas-lead>.roster-identity {
+  position:absolute;z-index:2;inset:auto 12px 31px;margin:0;padding:4px 0 2px;
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;border:0;
+}
+#panel .sj-roster .atlas-lead>.roster-identity::before {
+  content:"";position:absolute;z-index:-1;inset:-6px -12px -4px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(27,18,39,.34) 34%,rgba(27,18,39,.80) 100%);
+}
+#panel .sj-roster .atlas-lead .roster-meta {color:#fff6eb;text-shadow:0 1px 2px #211529}
+#panel .sj-roster .atlas-lead .roster-meta .recruit-rank {text-shadow:none}
+#panel .sj-roster .roster-name {grid-column:1;grid-row:1}
+#panel .sj-roster .roster-meta {grid-column:1/-1;grid-row:2}
+#panel #panel-body .sj-roster .roster-identity>.roster-auto {
+  display:flex;grid-column:2;grid-row:1;margin:0;justify-self:end
+}
+#panel #panel-body .sj-roster .roster-identity .roster-auto > [data-auto-preview] {
+  box-sizing:border-box;min-inline-size:104px;min-height:44px;margin:0;
+  padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;font:850 12px/1.2 system-ui,sans-serif;letter-spacing:.02em
+}
+#panel #panel-body .sj-roster .roster-auto-label {flex:none}
+#panel #panel-body .sj-roster .roster-auto > [data-auto-preview]::after {
+  flex:0 0 18px;width:18px;height:18px
+}
+#panel #panel-body .sj-roster .hero-detail>.hero-detail-quick {grid-template-columns:1fr 1fr}
+#panel #panel-body .sj-roster .hero-detail>.hero-detail-quick {gap:7px;margin:8px 0 4px}
+#panel #panel-body .hero-detail-quick button {margin:0}
+#panel #panel-body .hero-detail-quick-note {min-height:1.2em;margin:3px 0 8px;font-size:12px;color:#d5c9e2}
+
+#panel #panel-body .hero-detail-quick-note:empty {display:none}
