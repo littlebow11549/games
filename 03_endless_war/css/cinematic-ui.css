@@ -38,6 +38,13 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 #kj [data-move-film] .ew-film-skip, #kj .card .skip {
   right:calc(max(6px, env(safe-area-inset-right)) + 88px);
 }
+/* A giant move leaves the skip control on the outside; restore pause as soon as the move layer exits. */
+#kj > [data-move-film][data-move-actor] > .ew-film-skip {
+  right:max(14px, calc(var(--kj-safe-right, env(safe-area-inset-right, 0px)) + 8px));
+}
+body:has(> #kj > [data-move-film][data-move-actor]) > .kj-pause-ui > .kj-pause-toggle {
+  display:none!important;
+}
 #story .st-actions { display:flex; }
 #story .st-actions button { position:relative; }
 #story .st-mode span {

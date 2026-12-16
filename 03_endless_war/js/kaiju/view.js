@@ -56,6 +56,36 @@ function clashMedia(world, player) {
   const layer = document.createElement('div');
   layer.className = 'kj-clash-media';
   layer.setAttribute('aria-hidden','true');
+  // Pin 5879123091: this copy is a round backdrop in the world layer, behind the separate orb field.
+  const backdropSheet = 'url("assets/runtime/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '') + '")';
+  const flashes = Array.from({length:4}, () => {
+    const star = document.createElement('div');
+    star.className = 'kj-jade-backdrop';
+    star.style.setProperty('--jade-backdrop',backdropSheet);
+    star.addEventListener('animationend',() => star.classList.remove('is-flashing'));
+    layer.append(star);
+    return star;
+  });
+  // Cosmetic randomness stays separate from the battle RNG.
+  let fxSeed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const randomFx = (min,max) => {
+    fxSeed = (Math.imul(fxSeed,1664525) + 1013904223) >>> 0;
+    return min+(max-min)*(fxSeed / 4294967296);
+  };
+  const zones = [[23,41],[43,70],[72,38],[75,66],[47,45],[26,65]];
+  let nextFlash = 0, prevZone = -1;
+  const flashBehindJades = () => {
+    const star = flashes.find(node => !node.classList.contains('is-flashing'));
+    if (!star) return;
+    const zone = (prevZone + 1 + Math.floor(randomFx(0,zones.length-1))) % zones.length;
+    prevZone = zone;
+    const [x,y] = zones[zone];
+    const size = zone === 4 ? randomFx(68,90) : zone % 2 ? randomFx(43,67) : randomFx(24,42);
+    const angle = (zone % 2 ? -1 : 1)*randomFx(11,66);
+    for (const [name,value] of Object.entries({x:(x+randomFx(-7,7))+'%',y:(y+randomFx(-5,5))+'%',size:size+'vmin',angle:angle+'deg',flip:zone%2?-1:1,span:randomFx(340,470)+'ms',alpha:randomFx(.85,1)}))
+      star.style.setProperty('--'+name,String(value));
+    star.classList.add('is-flashing');
+  };
   const make = (name, loop) => {
     const v = document.createElement('video');
     v.className = 'kj-fx-' + name; v.muted = v.defaultMuted = true; v.playsInline = true;
@@ -98,12 +128,32 @@ function clashMedia(world, player) {
   const spine='M174 9 151 43 169 68 122 101 146 118 90 158 128 181 92 209 108 237 64 271 81 294 46 337';
   const offshoots='M122 101 93 89 78 67 M90 158 63 148 35 169 13 170 M92 209 123 210 151 230 176 217 M64 271 48 257 23 272';
   const stroke = (d,stroke,width,cls) => line(crack,d,{class:cls,fill:'none',stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1});
-  stroke(spine,'#ff9b36',10,'kj-crack-glow');
-  stroke(spine,'#ffc362',5,'kj-crack-trace');
-  stroke(spine,'#fff4c9',2.6,'kj-crack-trace');
-  stroke(offshoots,'#ffc768',1.65,'kj-crack-branch');
+  stroke(spine,'#e85d20',12,'kj-crack-rim');
+  stroke(spine,'#ffd278',7,'kj-crack-trace');
+  stroke(spine,'#fffefa',4.1,'kj-crack-trace');
+  stroke(offshoots,'#ffdc8c',3.5,'kj-crack-branch');
+  stroke(offshoots,'#fffdf0',1.65,'kj-crack-branch');
+  // Hard-edged wedges radiate out of the collision, without a blurred light overlay.
+  const sparks = graphic('kj-fx-center-sparks','0 0 320 210');
+  sparks.setAttribute('preserveAspectRatio','xMidYMid meet');
+  for (const [i,[dx,dy,len,w]] of [[1,-.22,57,4],[.8,.42,46,4],[.44,-.86,39,3],[-1,.08,62,4],[-.82,-.43,51,4],[-.4,.83,34,3],[.8,-.62,31,2.8],[-.74,.63,27,2.5],[.23,.96,24,2.5]].entries()) {
+    const x=160+dx*(29+(i%3)*11),y=105+dy*(29+(i%3)*11);
+    const tipX=x+dx*len,tipY=y+dy*len;
+    line(sparks,`M ${x-dy*w} ${y+dx*w} L ${tipX} ${tipY} L ${x+dy*w} ${y-dx*w} Z`,{
+      fill:i%3===0?'#fff2cb':i%3===1?'#ffac43':'#ff6933',opacity:i%3===0?1:.9
+    });
+  }
+  // Pinterest 655484920813138396: isolated blue-white arc, no original checkerboard.
+  const arc = document.createElement('div');
+  arc.className = 'kj-fx-center-arc';
+  const arcSheet = 'assets/runtime/fx/kaiju_center_arc.webp?v=' + (globalThis.EW?.VERSION ?? '');
+  arc.style.setProperty('--center-arc', 'url("' + arcSheet + '")');
+  const arcPreload = new Image(); arcPreload.src = arcSheet;
+  arc.addEventListener('animationend', () => arc.classList.remove('is-arc'));
+  layer.append(arc);
   world.insertBefore(layer,player);
   layer.classList.add('fx-held');
+  let nextArc = 0, arcSign = 1;
   let alive = true, clash = false, burst = false, charging = false, striking = false, hold = true, floorHold = true, lastBolt = 0, lastStrike = 0, side = 1, facing = 1;
   const set = (v, active, suspended = hold) => {
     if (active && !suspended) { if (v.paused) v.play().catch(()=>{}); }
@@ -127,11 +177,23 @@ function clashMedia(world, player) {
   thunder.addEventListener('ended',()=>{striking=false;layer.classList.remove('striking');sync();});
   return {
     start() {
-      clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=720;
+      clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=720; nextFlash=0; prevZone=-1; nextArc=1150;
       safeSeek(core,0); safeSeek(bolt,0); safeSeek(flare,0); sync();
     },
     lightning(ms) {
       if (!clash || hold) return;
+      if (ms>=nextFlash) {
+        flashBehindJades();
+        if (randomFx(0,1) < .26) flashBehindJades();
+        nextFlash=ms+randomFx(280,740);
+      }
+      if (ms>=nextArc) {
+        arcSign=-arcSign;
+        nextArc=ms+randomFx(1420,2070);
+        arc.style.setProperty('--arc-angle', (arcSign*randomFx(9,25))+'deg');
+        arc.style.setProperty('--arc-size', randomFx(34,51)+'%');
+        arc.classList.add('is-arc');
+      }
       if (ms>=lastStrike) {
         lastStrike=ms+2700; lastBolt=Math.max(lastBolt,ms+580);
         side=-side; thunder.style.left=(side<0?'22%':'78%'); thunder.style.setProperty('--side',side);
@@ -144,7 +206,7 @@ function clashMedia(world, player) {
       bolt.style.setProperty('--side',facing);
       if (bolt.readyState>0 && Number.isFinite(bolt.duration)) safeSeek(bolt,Math.random()*Math.max(0,bolt.duration-1.4));
     },
-    end() { clash=striking=false; layer.classList.remove('dueling','striking'); sync(); },
+    end() { clash=striking=false; layer.classList.remove('dueling','striking'); arc.classList.remove('is-arc'); for(const star of flashes) star.classList.remove('is-flashing'); sync(); },
     surge() { relocate(); burst=true; layer.classList.add('surging'); safeSeek(surge,0); sync(); },
     charge(on) { charging=on; if(on){relocate();safeSeek(charge,0);} layer.classList.toggle('charging',on);sync(); },
     hold(value, floorValue = value) { if (hold === value && floorHold === floorValue) return; hold=value; floorHold=floorValue; sync(); },
@@ -164,15 +226,25 @@ const CSS = `
 #kj .kj-clash-media .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
 #kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
 #kj .kj-fx-bolt{top:11%;left:79%;height:84%;width:47%;object-fit:contain;opacity:.74;transform:translateX(-50%) scaleX(var(--side,1));mask-image:linear-gradient(transparent,#000 13%,#000 93%,transparent)}
-#kj .kj-fx-collision{z-index:2;left:50%;top:48%;width:38%;height:55%;object-fit:contain;transform:translate(-50%,-50%);opacity:.90}
+#kj .kj-fx-collision{z-index:2;left:50%;top:48%;width:49%;height:67%;object-fit:contain;transform:translate(-50%,-50%);filter:brightness(1.24) saturate(1.10);opacity:1}
 #kj .kj-fx-flare{z-index:2;left:50%;top:49%;width:48%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.92}
  #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
 #kj .kj-fx-thunder{top:11%;width:52%;height:87%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.90;mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
-#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-22%;z-index:2;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
+#kj .kj-jade-backdrop{display:none;position:absolute;left:var(--x);top:var(--y);width:min(var(--size),660px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--angle)) scaleX(var(--flip));z-index:1;pointer-events:none;mix-blend-mode:screen;background:var(--jade-backdrop) 0 0/900% 100% no-repeat;-webkit-mask-image:radial-gradient(circle closest-side,#000 66%,#0009 83%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 66%,#0009 83%,transparent 100%)}
+#kj .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:block;animation:kj-jade-backdrop var(--span) linear both}
+#kj .kj-clash-media.dueling.fx-held .kj-jade-backdrop.is-flashing{animation-play-state:paused}
+#kj:is(.rm,.still) .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:none}
+@media(prefers-reduced-motion:reduce){#kj .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:none}}
+@keyframes kj-jade-backdrop{
+  0%{opacity:var(--alpha);background-position-x:0;animation-timing-function:steps(8,end)}
+  88%{opacity:var(--alpha);background-position-x:100%}
+  100%{opacity:0;background-position-x:100%}
+}
+#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-24%;z-index:2;border:0;border-radius:0;box-shadow:none;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .40s steps(8,end) both}
 #kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
 @keyframes kj-orb-afterimage{0%{opacity:.9}100%{opacity:0}}
-@keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:112.5%}}
+@keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:100%}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
 #kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
   pointer-events:none;z-index:1;transform:scaleX(-1);background:var(--fx43) 0 0/700% 100% no-repeat;
@@ -182,20 +254,37 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){#kj .sijing-slash{display:none}}
 #kj :is(.kj-fx-speed,.kj-fx-center-crack){position:absolute;z-index:2;display:none;pointer-events:none;overflow:visible;opacity:0}
 #kj .kj-fx-speed{inset:0;width:100%;height:100%;transform-origin:50% 50%;clip-path:inset(13% 0 9% 0)}
-#kj .kj-fx-center-crack{left:50%;top:49%;width:23%;height:56%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px #ff9b3699)}
-#kj .kj-crack-glow{opacity:.34}
-#kj .kj-crack-branch{opacity:.75}
+#kj .kj-fx-center-crack{left:50%;top:49%;width:27%;height:62%;transform:translate(-50%,-50%)}
+#kj .kj-fx-center-sparks{display:none;position:absolute;left:50%;top:48%;z-index:3;width:min(43%,530px);height:51%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;opacity:0}
+#kj .kj-clash-media.dueling .kj-fx-center-sparks{display:block;animation:kj-center-sparks 2.3s 85ms ease-out infinite both}
+#kj .kj-clash-media.dueling.fx-held .kj-fx-center-sparks{animation-play-state:paused}
+@keyframes kj-center-sparks{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.52)}
+  6%{opacity:.95}
+  15%{opacity:.55}
+  24%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.17)}
+}
+#kj .kj-fx-center-arc{display:none;position:absolute;left:50%;top:48%;z-index:3;width:min(var(--arc-size,44%),640px);aspect-ratio:384/290;transform:translate(-50%,-50%) rotate(var(--arc-angle,0deg));pointer-events:none;mix-blend-mode:screen;background:var(--center-arc) 0 0/900% 100% no-repeat;opacity:0}
+#kj .kj-clash-media.dueling .kj-fx-center-arc.is-arc{display:block;animation:kj-center-arc .38s linear both}
+#kj .kj-clash-media.dueling.fx-held .kj-fx-center-arc.is-arc{animation-play-state:paused}
+@keyframes kj-center-arc{
+  0%{opacity:1;background-position-x:0;animation-timing-function:steps(8,end)}
+  86%{opacity:1;background-position-x:100%}
+  100%{opacity:0;background-position-x:100%}
+}
+#kj .kj-crack-rim{opacity:.76;stroke-dasharray:1;animation:kj-crack-draw .19s 115ms ease-out both}
+#kj .kj-crack-branch{opacity:.93}
 #kj .kj-clash-media.dueling .kj-fx-speed{display:block;animation:kj-edge-sweep 1.18s cubic-bezier(.23,.6,.35,1) both}
-#kj .kj-clash-media.dueling .kj-fx-center-crack{display:block;animation:kj-center-crack .43s 115ms linear both}
+#kj .kj-clash-media.dueling .kj-fx-center-crack{display:block;animation:kj-center-crack .53s 100ms linear both}
 #kj .kj-clash-media.dueling .kj-crack-trace{stroke-dasharray:1;animation:kj-crack-draw .19s 115ms ease-out both}
 #kj .kj-clash-media.dueling .kj-crack-branch{animation:kj-crack-branch .24s 195ms ease-out both}
-#kj .kj-clash-media.fx-held :is(.kj-fx-speed,.kj-fx-center-crack,.kj-crack-trace,.kj-crack-branch){animation-play-state:paused}
+#kj .kj-clash-media.fx-held :is(.kj-fx-speed,.kj-fx-center-crack,.kj-crack-rim,.kj-crack-trace,.kj-crack-branch){animation-play-state:paused}
 @keyframes kj-edge-sweep{0%{transform:scale(.89);opacity:0}15%{opacity:.59}48%{opacity:.37}100%{transform:scale(1.12);opacity:0}}
-@keyframes kj-center-crack{0%{opacity:0}23%{opacity:.97}43%{opacity:.85}100%{opacity:0}}
+@keyframes kj-center-crack{0%{opacity:0}15%,51%{opacity:1}72%{opacity:.82}100%{opacity:0}}
 @keyframes kj-crack-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes kj-crack-branch{0%{opacity:0}34%{opacity:.88}100%{opacity:0}}
-#kj.rm .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-speed),#kj.still .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-speed){display:none!important}
-@media(prefers-reduced-motion:reduce){#kj .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-speed){display:none!important}}
+#kj.rm .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-center-sparks,.kj-fx-center-arc,.kj-fx-speed),#kj.still .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-center-sparks,.kj-fx-center-arc,.kj-fx-speed){display:none!important}
+@media(prefers-reduced-motion:reduce){#kj .kj-clash-media :is(video,.kj-fx-center-crack,.kj-fx-center-sparks,.kj-fx-center-arc,.kj-fx-speed){display:none!important}}
 #kj .sky,#kj .mid,#kj .ground{display:none}
 #kj .sky{position:absolute;inset:0 0 38% 0;background:linear-gradient(#2a2238,#5a3a3a 70%,#7a4a3a)}
 #kj .mid{position:absolute;left:0;right:0;bottom:30%;height:30%;background:repeating-linear-gradient(90deg,#2b2630 0 8%,#34303a 8% 13%,#262229 13% 21%)}
