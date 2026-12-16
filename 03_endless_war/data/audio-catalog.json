@@ -3244,6 +3244,17 @@
  ],
  "storySfx": [
   {
+   "id": "story_bifang_awakening",
+   "status": "已交付",
+   "runtime": "assets/runtime/audio/sfx/cinema/bifang-awaken-eagle.wav",
+   "priority": 6,
+   "maxVoices": 1,
+   "durSec": 2.033,
+   "lufs": -10.0,
+   "truePeakDb": -0.7,
+   "bytes": 44866
+  },
+  {
    "id": "story_breath_f",
    "status": "已交付",
    "runtime": "assets/runtime/audio/sfx/cinema/breath_f.mp3",
@@ -3457,7 +3468,10 @@
    "impact": "ignition"
   },
   "story.cg23.break": {
-   "impact": "awakening"
+   "impact": "awakening",
+   "sound": "story_bifang_awakening",
+   "delayMs": 0,
+   "volume": 0.56
   }
  }
 }

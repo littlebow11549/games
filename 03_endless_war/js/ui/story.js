@@ -333,7 +333,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       delete el.dataset.impact;
     };
     const playCue = key => {
-      const { sound, impact } = cues[key] ?? {};
+      const { sound, impact, delayMs = 110, volume = 1 } = cues[key] ?? {};
       if (impact && !compact && !reduce && !blocked()) {
         void streaks.offsetWidth;
         el.dataset.impact = impact;
@@ -346,9 +346,9 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       timer = setTimeout(async () => {
         const decoded = await audio.ensure(audio.sfx.get(sound));
         if (decoded && !done && epoch === cueEpoch && !blocked() && audio.canSound) {
-          if (audio.play(sound)) activeVoice = sound;
+          if (audio.play(sound, {vol:volume})) activeVoice = sound;
         }
-      }, 110);
+      }, delayMs);
     };
     const paintMode = () => {
       mode.dataset.playing = String(auto);
@@ -390,6 +390,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
       if (!compact && l.key === mirrorCues.bifang[0][1] &&
           mirrorCues.bifang.every(([,key],n) => lines[i+n]?.key === key)) {
         loading = true;
+        audio?.preload?.(mirrorCues.bifang.map(([,key]) => cues[key]?.sound).filter(Boolean));
         let ignited = false;
         film = new AbortController();
         const after = lines[i+mirrorCues.bifang.length];
