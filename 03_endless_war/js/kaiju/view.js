@@ -51,7 +51,7 @@ function supportSeal(hero) {
   return svg;
 }
 
-// Purely cosmetic: the effects sit behind both actors and outside the target layer.
+// Floor, ambient bolts and aura stay behind the actors; sparks and speed lines screen over them.
 function clashMedia(world, player) {
   const layer = document.createElement('div');
   layer.className = 'kj-clash-media';
@@ -137,16 +137,18 @@ function clashMedia(world, player) {
 const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
-#kj .world{position:absolute;inset:0;transition:transform .05s}
+#kj .world{position:absolute;inset:0;isolation:isolate;transition:transform .05s}
 #kj .bgimg{position:absolute;inset:0;background:#12141a var(--kj-bg) center 60%/cover no-repeat}
 #kj .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#000a 60%,#000c)}
-#kj .kj-clash-media{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#kj .kj-clash-media{display:contents;pointer-events:none}
 #kj .kj-clash-media video{position:absolute;display:none;mix-blend-mode:screen;pointer-events:none;max-width:none}
+#kj :is(.kj-fx-speed,.k-signature){mix-blend-mode:screen}
+#kj .kj-shards.jade-glint::after{mix-blend-mode:screen}
 #kj .kj-clash-media.clash-intro .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-floor,.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
 #kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
-#kj .kj-fx-bolt{top:5%;left:58%;height:77%;width:36%;object-fit:contain;opacity:.41;transform:translateX(-40%) scaleX(var(--side,1))}
-#kj .kj-fx-collision{left:50%;top:48%;width:38%;height:55%;object-fit:contain;transform:translate(-50%,-50%);opacity:.90}
-#kj .kj-fx-flare{left:50%;top:49%;width:48%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.92}
+#kj .kj-fx-bolt{top:5%;left:58%;height:77%;width:36%;object-fit:contain;opacity:.54;transform:translateX(-40%) scaleX(var(--side,1))}
+#kj .kj-fx-collision{z-index:2;left:50%;top:48%;width:38%;height:55%;object-fit:contain;transform:translate(-50%,-50%);opacity:.90}
+#kj .kj-fx-flare{z-index:2;left:50%;top:49%;width:48%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.92}
  #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
 #kj .kj-fx-thunder{top:5%;width:42%;height:78%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.77}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
@@ -159,7 +161,7 @@ const CSS = `
 @keyframes kj-sijing-slash{from{background-position-x:0}to{background-position-x:116.6667%}}
 #kj.rm .sijing-slash,#kj.still .sijing-slash{display:none}
 @media(prefers-reduced-motion:reduce){#kj .sijing-slash{display:none}}
-#kj .kj-fx-speed{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;opacity:.49}
+#kj .kj-fx-speed{position:absolute;z-index:2;inset:0;width:100%;height:100%;display:none;pointer-events:none;opacity:.54}
 #kj .kj-clash-media.dueling .kj-fx-speed{display:block;animation:kj-speed .62s linear infinite}
 @keyframes kj-speed{from{transform:scale(1.15);opacity:.50}48%{opacity:.76}to{transform:scale(.98);opacity:.50}}
 #kj.rm .kj-clash-media video,#kj.still .kj-clash-media video{display:none!important}
@@ -182,7 +184,7 @@ const CSS = `
 }
 
 /* Use the complete illustration until the stage and both actors can replace it together. */
-#kj[data-kaiju=zhuyan]:not(.painted):not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg),
+#kj[data-kaiju=zhuyan]:not(.painted):not(:has(.bifang.has-model):has(.kaiju.has-model)) .world>:not(.bgimg,.kj-clash-media),
 #kj[data-kaiju=zhuyan]:not(.painted):not(.city-ready,.city-webgl) .fighter{visibility:hidden}
 #kj[data-kaiju=zhuyan]:not(.painted):not(:has(.bifang.has-model):has(.kaiju.has-model)) .bgimg{visibility:visible}
 #kj.illustrated .bgimg{background:var(--kj-scene) center 23%/cover;filter:blur(15px) brightness(.47);transform:scale(1.12)}
@@ -248,7 +250,7 @@ const CSS = `
 @keyframes kSigDust{0%{opacity:0;transform:scale(.09,.2)}28%{opacity:.9}100%{opacity:0;transform:scale(1.45,1.55) translate(-20px,-12px)}}
 @keyframes kSigRock{0%{opacity:1;transform:translate(0,0)}50%{transform:translate(-178px,-61px)}88%{opacity:1}100%{opacity:0;transform:translate(-540px,50px)}}
 
-#kj .hud{z-index:3;position:absolute;left:0;right:0;top:0;padding:4px calc(env(safe-area-inset-right,0px) + 10px) 0 calc(env(safe-area-inset-left,0px) + 10px);display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+#kj .hud{z-index:3;position:absolute;left:0;right:0;top:0;padding:calc(4px + var(--kj-safe-top,env(safe-area-inset-top,0px))) calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 10px) 0 calc(var(--kj-safe-left,env(safe-area-inset-left,0px)) + 10px);display:flex;gap:10px;align-items:flex-start;pointer-events:none}
 #kj .side{flex:1;min-width:0}#kj .side.r{text-align:right}
 #kj .nm{font-size:14px;line-height:18px;text-shadow:0 1px 3px #000}
 #kj .bar{height:14px;background:#000a;border:1px solid #f3d9a8;border-radius:7px;overflow:hidden}
@@ -260,7 +262,7 @@ const CSS = `
 #kj .pips b{width:22px;height:14px;border-radius:3px;background:#fff2;border:1px solid #fff6}
 #kj .pips b.on{background:linear-gradient(#ffe38a,#ffb020);border-color:#fff3c0;box-shadow:0 0 6px #ffd23c}
 #kj .pips span{font-size:14px;font-weight:800;line-height:14px;margin:0 4px;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
-#kj .mid-hud{width:250px;text-align:center;flex:none}
+#kj .mid-hud{width:min(250px,42vw);text-align:center;flex:none}
 #kj .mid-hud .rd{font-size:13px;line-height:15px;opacity:.9}
 #kj .cdn{font-size:30px;line-height:30px;font-weight:900;color:#ffe9b8;text-shadow:0 2px 6px #000,0 0 10px #E88826;min-height:30px;font-variant-numeric:tabular-nums}
 #kj.last .cdn{color:#7ff3ff;text-shadow:0 0 12px #3ae,0 2px 6px #000;animation:kjcdn .5s ease-in-out infinite}
@@ -277,7 +279,7 @@ const CSS = `
 #kj .fighter.cpuhit{filter:sepia(1) saturate(7) hue-rotate(-35deg) brightness(1.3)}
 #kj .banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:28px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 #kj .banner small{display:block;font-size:14px;font-weight:600;opacity:.85}
-#kj .field{position:absolute;left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);top:78px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);overflow:hidden;pointer-events:none}
+#kj .field{position:absolute;left:calc(var(--kj-safe-left,env(safe-area-inset-left,0px)) + 8px);right:calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 8px);top:78px;bottom:calc(var(--kj-safe-bottom,env(safe-area-inset-bottom,0px)) + 30px);overflow:hidden;pointer-events:none}
 #kj .field .targets{position:absolute;inset:0;pointer-events:none}
 #kj .tg{position:absolute;border-radius:50%;border:3px solid #f0cf80;box-shadow:0 0 0 2px #3a2410,0 0 16px 2px rgba(70,230,255,.55),inset 0 0 10px #000a;display:none;pointer-events:auto;touch-action:none}
 #kj .tg:before{content:"";position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#eaffff 0,#5ff0ff 45%,#168a9c 100%);box-shadow:0 0 12px #4ff}
@@ -343,12 +345,14 @@ const CSS = `
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
 /* Keep pause above the film and external ultimate layers, not in the combat HUD. */
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
+.kj-pause-ui .kj-pause-toggle,.kj-pause-ui .kj-music-toggle{top:calc(6px + var(--kj-safe-top,var(--safe-t)));right:max(6px,var(--kj-safe-right,env(safe-area-inset-right,0px)))}
+.kj-pause-ui > .kj-music-toggle{right:calc(max(6px,var(--kj-safe-right,env(safe-area-inset-right,0px))) + 44px)}
 .kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden],.kj-pause-ui button[hidden]{display:none}
-/* Reserve the pause/music width symmetrically, including device safe-area insets. */
-#kj .hud{--hud-gutter:max(calc(env(safe-area-inset-left,0px) + 108px),calc(env(safe-area-inset-right,0px) + 108px));padding-inline:var(--hud-gutter)}
-#kj .mid-hud{width:min(29vw,250px)}
-#kj .tug{width:100%}
-@media(max-width:680px){#kj .hud{--hud-gutter:max(calc(env(safe-area-inset-left,0px) + 98px),calc(env(safe-area-inset-right,0px) + 98px))}}
+/* Restore the original HUD spacing. Only mirror the energy row. */
+#kj .hud{padding-right:calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 108px)}
+#kj .side.l .pips{justify-content:flex-start}
+#kj .side.r .pips{justify-content:flex-start;flex-direction:row-reverse}
+@media(max-width:680px){#kj .hud{padding-right:calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 98px)}}
 
 .kj-pause-panel{
   position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;
@@ -399,8 +403,8 @@ const CSS = `
 #kj.is-user-paused *,#kj.is-user-paused *::before,#kj.is-user-paused *::after,
 body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:has(#kj.is-user-paused) #cutin::before,body:has(#kj.is-user-paused) #cutin::after{animation-play-state:paused!important}
 /* Story interludes use the same controls but leave the actual fight visible. */
-#kj > #story.kj-story{position:absolute;inset:auto max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(8px,env(safe-area-inset-left,0px));
-  margin-inline:auto;width:min(660px,78%);transform:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+#kj > #story.kj-story{position:absolute;--story-gutter:max(8px,var(--kj-safe-left,env(safe-area-inset-left,0px)),var(--kj-safe-right,env(safe-area-inset-right,0px)));inset:auto var(--story-gutter) calc(var(--kj-safe-bottom,env(safe-area-inset-bottom,0px)) + 12px) var(--story-gutter);
+  margin-inline:auto;width:min(660px,78%,calc(100% - 2 * var(--story-gutter)));transform:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
   padding:7px 9px;background:#0a1520f7;border-block-start:1px solid #deb572;box-shadow:0 6px 21px #0008;z-index:40;cursor:pointer}
 #kj > #story.kj-story .st-img{display:none}
 #kj > #story.kj-story.st-speaking{--face:clamp(38px,14vh,60px);padding-left:calc(var(--face) + 20px);min-height:calc(var(--face) + 12px)}

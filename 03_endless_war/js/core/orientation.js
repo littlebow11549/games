@@ -86,9 +86,18 @@ export function mountH5() {
   url.searchParams.set('h5', url.searchParams.get('h5') === '1' ? 'frame' : '1');
   frame.src = url.href;
   const fit = () => {
+    const duel = frame.hasAttribute('data-duel');
+    const bleed = handheld && duel && window.innerWidth > window.innerHeight;
+    slot.toggleAttribute('data-duel-bleed', bleed);
+    // Keep artwork edge to edge; pass physical insets to the controls only.
+    const style = getComputedStyle(slot);
+    const inner = frame.contentDocument?.documentElement;
+    for (const edge of ['top','right','bottom','left']) {
+      inner?.style.setProperty('--kj-safe-' + edge, bleed ? style.getPropertyValue('padding-' + edge) : '0px');
+    }
     const w = slot.clientWidth, h = slot.clientHeight;
     if (!w || !h) return;
-    const size = h5Bounds(w, h, frame.hasAttribute('data-duel'), handheld);
+    const size = h5Bounds(w, h, duel, handheld);
     frame.style.width = size.width + 'px';
     frame.style.height = size.height + 'px';
     frame.style.transform = 'translate(-50%, -50%) scale(' + size.scale + ')';
@@ -96,6 +105,7 @@ export function mountH5() {
   frame.addEventListener('load', () => {
     frame.title = document.title = frame.contentDocument.title;
     document.documentElement.lang = frame.contentDocument.documentElement.lang;
+    fit();
     frame.contentWindow.focus();
   });
   document.addEventListener('contextmenu', e => e.preventDefault());

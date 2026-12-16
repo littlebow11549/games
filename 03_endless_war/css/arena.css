@@ -71,7 +71,7 @@
 #kj.painted.still .arena-lights { display:none; }
 #kj.painted.still .world .fighter { transform:none; }
 #kj.painted .k-impact { mix-blend-mode:screen; }
-#kj.painted.clashing .world { filter:brightness(.66); }
+#kj.painted.clashing .bgimg::after { background:linear-gradient(#05132bbb,#040d2355 33%,#0c0c1e55 69%,#030718cb); }
 @keyframes arena-lift {
   0% {opacity:0;transform:translate(0,0)} 16% {opacity:.88} 100% {opacity:0;transform:translate(4vw,-55vh)}
 }
