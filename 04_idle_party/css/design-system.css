@@ -115,3 +115,19 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel .sj-roster .roster-meta span {white-space:nowrap}
 #panel .sj-roster .roster-meta span:last-child {font-variant-numeric:tabular-nums}
 #panel .sj-roster .roster-meta::after {content:none}
+
+/* 15c: pinned to the name row, separate from single-hero actions. */
+#panel #panel-body .sj-roster .roster-identity {grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#panel .sj-roster .roster-name {grid-column:1;grid-row:1}
+#panel .sj-roster .roster-meta {grid-column:1/-1;grid-row:2}
+#panel #panel-body .sj-roster .roster-identity>.roster-auto {
+  display:flex;grid-column:2;grid-row:1;margin:0;justify-self:end
+}
+#panel #panel-body .sj-roster .roster-auto button {margin:0;padding-inline:10px;white-space:nowrap}
+#panel #panel-body .sj-roster .atlas-sheet>.atlas-commands,
+#panel #panel-body .sj-roster .hero-detail>.hero-detail-quick {grid-template-columns:1fr 1fr}
+#panel #panel-body .sj-roster .hero-detail>.hero-detail-quick {gap:7px;margin:8px 0 4px}
+#panel #panel-body .hero-detail-quick button {margin:0}
+#panel #panel-body .hero-detail-quick-note {min-height:1.2em;margin:3px 0 8px;font-size:12px;color:#d5c9e2}
+
+#panel #panel-body .hero-detail-quick-note:empty {display:none}

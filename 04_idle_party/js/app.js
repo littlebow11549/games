@@ -8,7 +8,7 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-name1';
+import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-quick1';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -19,7 +19,7 @@ import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-fr
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261216-frostbear1';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261216-frostbear1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
@@ -62,6 +62,7 @@ function maybeShowSellReport(view) {
   dialog.showModal();
 }
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
+let rosterQuickReceipt=null;
 let trainer, trainee, inspectId, detailOpen=false, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 const targetKey=seasonKeys({dev,preview}).target;
 let featuredTarget=getBannerInfo('featured').featured.id;
@@ -252,7 +253,7 @@ function paint(view) {
       return;
     }
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
-    const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId]]):'';
+    const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId],view.coins,view.sideRun?.status,view.materialRun?.status,rosterQuickReceipt]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
       : [dialogMode,slot,inspectId,detailOpen,detailState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
@@ -444,7 +445,10 @@ function drawDialog(v) {
     }
     const expanded=b.querySelector('.hero-detail')?.dataset.inspected===inspectId?
       [...b.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
-    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);return;
+    b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);
+    const quickNote=b.querySelector('[data-quick-receipt]');
+    if(quickNote && rosterQuickReceipt?.id===inspectId) quickNote.textContent=rosterQuickReceipt.message;
+    return;
   }
   const regular = ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity));
   const top = regular.filter(h=>h.rarity==='UR');
@@ -477,6 +481,7 @@ function resumeMarch() {
 }
 function openPanel(type,heroId=null){
   result=null;
+  rosterQuickReceipt=null;
   detailOpen=false;
   el('pool-order').hidden=true;
   el('pool-order').replaceChildren();
@@ -572,11 +577,32 @@ document.addEventListener('click',event=>{
     el('panel-body').querySelector(btn.dataset.storyPart ? '[aria-pressed="true"]' : '[data-story-select]').focus({preventScroll:true});
   } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
   else if(btn.dataset.inspect){
+    rosterQuickReceipt=null;
     inspectId=btn.dataset.inspect;detailOpen=true;
     paint(session.snapshot());
     const detail=el('panel-body').querySelector('#hero-detail-title');
     detail?.focus({preventScroll:true});
     detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
+  }
+  else if (btn.dataset.quickTrain || btn.dataset.quickGear) {
+    const id=btn.dataset.quickTrain || btn.dataset.quickGear;
+    const view=session.snapshot();
+    if (dialogMode!=='roster' || !detailOpen || id!==inspectId || !view.owned.includes(id) ||
+        view.readOnly || view.phase==='battle' || view.sideRun?.status==='battle' || view.materialRun?.status==='battle') return;
+    let result;
+    if (btn.dataset.quickTrain) {
+      const quote=getMaxTrainingQuote(view,id);
+      if (!quote.ok || !quote.canTrain || !quote.levels) return;
+      if (!window.confirm('讓'+quote.name+'升至 Lv. '+money(quote.targetLevel)+'？將使用 '+money(quote.cost)+
+          ' 金幣，剩餘 '+money(quote.balance-quote.cost)+'。')) return;
+      result=session.command('trainMax',quote);
+    } else {
+      result=session.command('autoEquip',{heroIds:[id]});
+    }
+    rosterQuickReceipt={id,message:result.message};
+    paint(session.snapshot());
+    const fresh=el('panel-body').querySelector(btn.dataset.quickTrain?'[data-quick-train]':'[data-quick-gear]');
+    (fresh&&!fresh.disabled?fresh:el('hero-detail-title'))?.focus({preventScroll:true});
   }
   else if(btn.hasAttribute('data-close-hero-detail')){
     detailOpen=false;

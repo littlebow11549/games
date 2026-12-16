@@ -18,15 +18,18 @@ function portraitHeader(hero, q, view, roster = false) {
     '<div class="atlas-funds"><span aria-label="星石">✦　'+num(view.stones)+'</span><span aria-label="金幣">◆　'+num(view.coins)+'</span></div>'+
     (roster ? '' : '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button>')+'</article>';
 }
-function rosterIdentity(hero, q) {
+function rosterIdentity(hero, q, recommendation) {
   const status=q.ok?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募';
   return '<header class="roster-identity"><h3 class="roster-name">'+hero.name+'</h3>'+
     '<p class="roster-meta recruit-framed" data-rarity="'+hero.rarity+'"><b class="recruit-rank">'+hero.rarity+'</b><span>'+(hero.row==='front'?'前排':'後排')+
-    '</span><span>'+hero.role+'</span><span>'+status+'</span></p></header>';
+    '</span><span>'+hero.role+'</span><span>'+status+'</span></p>'+
+    '<div class="atlas-commands roster-auto">'+recommendation+'</div></header>';
 }
 function orderBadgeFor(v,id){const i=v.party.findIndex(h=>h.id===id);return i<0?'':orderBadge(i);}
 function renderHeroDetail(v,hero,q,expanded) {
   const owned=q.ok;
+  const blocked=v.readOnly || v.phase==='battle' || v.sideRun?.status==='battle' || v.materialRun?.status==='battle';
+  const quickReason=blocked?(v.readOnly?'目前為唯讀，無法變更。':'戰鬥中，請於整備時調整。'):q.message;
   const {stars,nextCopies,copies}=getBreakthrough(v,hero);
   const starsArt=Array.from({length:7},(_,i)=>'<i class="star-node'+(i<stars?' lit':'')+'"></i>').join('');
   const collection=q.active?'上陣':'候補';
@@ -37,6 +40,10 @@ function renderHeroDetail(v,hero,q,expanded) {
     '<div><p><b class="recruit-rank">'+rankLabel+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+hero.role+'</span></p>'+
     '<h3 id="hero-detail-title" tabindex="-1">'+hero.name+'</h3><small>'+(owned?'Lv.'+q.level+' · '+collection:'尚未招募')+'</small></div>'+
     '<button type="button" data-close-hero-detail aria-label="關閉角色詳情">×</button></header>'+
+    (owned?'<div class="hero-detail-quick atlas-commands" aria-label="角色快捷操作">'+
+      '<button type="button" data-quick-train="'+hero.id+'"'+(blocked||!q.canTrain?' disabled':'')+'>一鍵養成</button>'+
+      '<button type="button" data-quick-gear="'+hero.id+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>'+
+      '<p class="hero-detail-quick-note" data-quick-receipt role="status">'+quickReason+'</p>':'')+
     (owned?'<section class="hero-detail-stars" aria-label="突破 '+stars+' 星"><header><h4>目前突破</h4><strong>'+stars+
       ' 星'+(stars===7?' · 滿突':'')+'</strong></header><div class="star-track" aria-hidden="true">'+starsArt+'</div><small>'+
       (nextCopies?'距 '+(stars+1)+' 星還差 '+Math.max(0,nextCopies-copies)+' 張':'同角色累計招募 '+copies+' 張')+'</small></section>'+
@@ -58,8 +65,8 @@ export function renderRoster(v, slot, recommendation, sort, selectedId, showUnow
   const seats=v.party.map((h,i)=>'<button data-slot-select="'+i+'" data-member="'+h.id+'" aria-label="選擇'+h.name+'的席位" aria-pressed="'+(slot===i)+'"><img src="'+portrait(h.id)+'" alt="">'+orderBadge(i)+'<span class="ds-seat-caption">'+(i<2?'前':'後')+(i%2+1)+(slot===i?' · 選定':'')+'</span></button>').join('');
   const cards=candidates.map(({hero:h,quote:t})=>'<button class="atlas-card recruit-framed" data-rarity="'+h.rarity+'" data-member="'+h.id+'" data-inspect="'+h.id+'" aria-controls="hero-detail" aria-expanded="'+(detailOpen&&hero.id===h.id)+'" data-owned="'+t.ok+'" data-rank="'+h.rarity+'" aria-pressed="'+(hero.id===h.id)+'" aria-label="查看'+h.name+'，'+h.rarity+'"><div class="atlas-face"><img src="'+portrait(h.id)+'" alt="">'+idPlate(h)+orderBadgeFor(v,h.id)+'</div><strong>'+h.name+'</strong><small>'+(t.ok?'Lv.'+t.level+' · '+(t.active?'上陣':'候補'):h.limitedOnly?'限定 · 未招募':'未招募')+'</small></button>').join('');
   return '<div class="atlas sj-roster">'+portraitHeader(hero,q,v,true)+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+
-    '<section class="atlas-sheet">'+rosterIdentity(hero,q)+
-    '<div class="atlas-commands">'+recommendation+'<button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">隊員裝備</button></div>'+
+    '<section class="atlas-sheet">'+rosterIdentity(hero,q,recommendation)+
+    '<div class="atlas-commands"><button data-open="training" data-trainee="'+(q.ok?hero.id:seat.id)+'">隊員養成</button><button data-open="armory">隊員裝備</button></div>'+
     '<div class="ds-roster-tools"><label class="roster-filter"><input type="checkbox" data-party-unowned '+(showUnowned?'checked':'')+'><span class="ds-filter-mark" aria-hidden="true"></span><span>顯示未招募隊員</span></label><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-title"><h3>✦　隊員卡冊</h3><small>持有 '+capacity.used+'／'+capacity.limit+' 人</small></div><p class="party-drag-help">'+(locked?'目前無法換人':'手機長按已招募的隊員卡，或用滑鼠拖曳，放到上方同排席位。')+'</p><div class="atlas-grid">'+cards+'</div>'+
     (detailOpen?renderHeroDetail(v,hero,q,expanded):'<div id="hero-detail" hidden></div>')+'</section></div>';
 }
