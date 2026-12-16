@@ -116,3 +116,50 @@ html[data-commerce-unified] #panel #panel-body .drawer-controls[data-commerce-ac
 html[data-commerce-unified] #panel .drawer-controls[data-commerce-actions]:has(> button[data-cancel-pack] + button[data-confirm-pack]) > button:focus-visible {
   outline:2px solid var(--sj-focus,#a6f2ea); outline-offset:1px;
 }
+
+/* 圖 1：沿用驛站圓角雙框。只套招募四個池別與單抽／十連，
+   不碰商城、資源分頁、主圖按鈕或操作接線。 */
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) :is(
+  #panel-body > .atlas-tabs > button,
+  #pool-order .pool-order-buttons > button
+) {
+  --ds-secondary-plate:var(--ds-plate-quiet);
+  --ds-secondary-ink:var(--ds-text-quiet);
+  --ds-secondary-rim:var(--ds-rim-quiet);
+  border:1px solid var(--ds-station-control-border);
+  border-radius:var(--ds-station-control-radius);
+  background:var(--ds-secondary-plate);
+  color:var(--ds-secondary-ink);
+  box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
+  font-weight:900;font-style:italic;
+}
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs > button[aria-pressed="true"] {
+  --ds-secondary-rim:var(--sj-focus,#a6f2ea);
+  background:var(--ds-secondary-plate);color:var(--ds-secondary-ink);box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
+}
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #pool-order .pool-order-buttons > button:first-child {
+  background:var(--ds-secondary-plate);color:var(--ds-secondary-ink);box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
+}
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #pool-order .pool-order-buttons > button:nth-child(2) {
+  --ds-secondary-plate:var(--ds-plate-primary);
+  --ds-secondary-ink:var(--ds-text-primary);
+  --ds-secondary-rim:var(--ds-rim-primary);
+  background:var(--ds-secondary-plate);color:var(--ds-secondary-ink);box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
+}
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) :is(
+  #panel-body > .atlas-tabs > button,
+  #pool-order .pool-order-buttons > button
+):disabled {
+  --ds-secondary-plate:#3d3248;
+  --ds-secondary-ink:#ddcfe5;
+  --ds-secondary-rim:#87748c;
+  background:var(--ds-secondary-plate);color:var(--ds-secondary-ink);box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
+}
+html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #pool-order .pool-order-buttons > button strong {
+  font-style:inherit;
+}
+
+/* The recruitment dock is the navigation; keep other dialogs' close buttons. */
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) > .dialog-head > #dismiss {
+  display:none;
+}

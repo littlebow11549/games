@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》招募採驛站按鈕（候選）](handoffs/2026-12-16-star-journey-recruit-station-controls.md)
+
 [《星之旅途》星石商城捷徑尺寸修正](handoffs/2026-12-16-star-journey-shop-size-only.md)
 
 [《星之旅途》UI-DS05 商城／招募共用控制](handoffs/2026-12-16-star-journey-commerce-controls.md)

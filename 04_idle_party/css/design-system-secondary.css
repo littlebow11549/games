@@ -1,4 +1,10 @@
 /* DS-01 supplemental controls. Loaded after the base design system. No title, dock, or skill-art selectors. */
+:root {
+ --ds-station-control-radius:999px;
+ --ds-station-control-border:#17121f;
+ --ds-station-control-drop:0 2px #110d1b;
+ --ds-station-control-inner:inset 0 0 0 4px #272132;
+}
 :is(
  #station-menu :is(#copy-public-uid,.story-strip > [data-open="story"],.log [data-open="camp"],.station > [data-open],.station > [data-codex-open]),
  #panel #panel-body .archive-details > button:first-child,
@@ -23,9 +29,9 @@
  #panel #panel-body .story-volumes button
 ):not([hidden]) {
  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
- gap:5px;min-height:44px;min-width:44px;padding:5px 11px;border:1px solid #17121f;border-radius:999px;
+ gap:5px;min-height:44px;min-width:44px;padding:5px 11px;border:1px solid var(--ds-station-control-border);border-radius:var(--ds-station-control-radius);
  background:var(--ds-secondary-plate,var(--ds-plate-standard));color:var(--ds-secondary-ink,var(--ds-text-standard));
- box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),inset 0 0 0 4px #272132;
+ box-shadow:var(--ds-station-control-drop),inset 0 0 0 2px var(--ds-secondary-rim,var(--ds-rim-standard)),var(--ds-station-control-inner);
  text-align:center;text-shadow:none;font-weight:900;font-style:italic;line-height:1.25;
  overflow-wrap:anywhere;
 }
