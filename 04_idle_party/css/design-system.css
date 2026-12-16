@@ -59,7 +59,8 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 }
 #panel #panel-body .sj-roster {--roster-paper:#ecebf5;--roster-ink:#211934;background:var(--roster-paper);color:var(--roster-ink)}
 #panel #panel-body .sj-roster .atlas-lead{height:clamp(208px,36dvh,290px);border-bottom:6px solid #8e94ed;border-bottom-left-radius:45% 17%;border-bottom-right-radius:0}
-#panel .sj-roster .atlas-hero-art{inset:0 0 0 13%}
+#panel .sj-roster .atlas-hero-art{inset:0}
+#panel .sj-roster .atlas-hero-art img{mask-image:none}
 #panel #panel-body .sj-roster .atlas-seats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-28px;padding-inline:12px}
 #panel #panel-body .sj-roster .atlas-seats button{width:100%;min-height:66px;height:auto;aspect-ratio:1.05;transform:skewX(-5deg);border-radius:18px 7px 14px 7px;border:2px solid #cbc6e1;background:#f9f7ff}
 #panel #panel-body .sj-roster .atlas-seats img {opacity:1;filter:none;object-position:center 31%;height:calc(100% - 14px);width:calc(100% - 4px);margin:2px;border-radius:13px 5px 7px 4px}
@@ -94,7 +95,7 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel #panel-body .hero-detail .hero-detail-guide {width:max-content;max-width:100%;white-space:nowrap}
 #panel #panel-body .hero-detail .hero-detail-guide::after {content:none}
 
-/* 15b-1: the portrait and the four overlapping seats keep their original crop and position. */
+/* 15b-1: the portrait fills the frame; the four overlapping seats keep their position. */
 #panel .sj-roster .roster-identity {
   display:grid;justify-items:start;gap:5px;margin:0 0 10px;padding:0 0 8px;
   border-bottom:1px solid #cbc4de;

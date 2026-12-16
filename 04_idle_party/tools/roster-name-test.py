@@ -30,6 +30,13 @@ def verify(browser, url, width, height):
         expect(panel.locator('.atlas-lead .atlas-caption')).to_have_count(0)
         expect(panel.locator('.atlas-lead button')).to_have_count(0)
         expect(panel.locator('.atlas-funds')).to_be_visible()
+        # Both edges are covered by the same decoded artwork with no fading mask.
+        assert panel.locator('.atlas-lead').evaluate("""frame => {
+          const img=frame.querySelector('.atlas-hero-art img');
+          const a=frame.getBoundingClientRect(), b=img.getBoundingClientRect();
+          return Math.abs(a.left-b.left)<=1 && Math.abs(a.right-b.right)<=1 &&
+            getComputedStyle(img).maskImage==='none' && getComputedStyle(img).objectFit==='cover';
+        }""")
         expect(panel.locator('.roster-meta')).to_contain_text('重錘前衛')
         page.wait_for_function("document.querySelector('.atlas-lead img').naturalWidth > 0")
         out=os.environ.get('ROSTER_SCREENSHOTS')
