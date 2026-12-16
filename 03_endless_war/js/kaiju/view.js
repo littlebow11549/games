@@ -522,6 +522,9 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 @media (orientation:portrait){#kj:has(> #story.kj-story) .rot,#kj .rot{display:flex;z-index:41}#kj .kj-banter,.kj-pause-ui{display:none}}
 `;
 
+// Request the short sprite during arena setup, not on the first tap.
+const jadeGlintURL = () => 'assets/runtime/video/clash/jade-glint.webp?v=' + (globalThis.EW?.VERSION ?? '');
+
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();
   if (!document.getElementById('kj-css')) { const s = document.createElement('style'); s.id = 'kj-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -656,6 +659,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   // Pin 5879123091: the same keyed star on the damaged side in every giant duel.
   const starSheet = 'assets/runtime/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '');
   const starPreload = new Image(); starPreload.src = starSheet;
+  v.jadeGlintAsset = new Image(); v.jadeGlintAsset.src = jadeGlintURL();
   v.giantHitStar = (target) => {
     const star = document.createElement('div');
     star.className = 'giant-hit-star';
@@ -818,7 +822,7 @@ export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }
     ghost.className = 'tg kj-orb-afterimage ' + (['L','M','S'].find(size => target.classList.contains(size)) || 'M');
     burst.append(ghost);
     burst.classList.add('jade-glint');
-    burst.style.setProperty('--jade-glint', 'url("assets/runtime/video/clash/jade-glint.webp?v=' + (globalThis.EW?.VERSION ?? '') + '")');
+    burst.style.setProperty('--jade-glint', 'url("' + jadeGlintURL() + '")');
   }
   burst.setAttribute('aria-hidden','true');
   // Sample the animated location, including entrance travel and enemy interference.
