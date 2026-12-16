@@ -153,6 +153,12 @@ const CSS = `
 #kj .kj-shards.jade-glint::after{content:"";position:absolute;inset:-22%;pointer-events:none;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
 @keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:112.5%}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
+#kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
+  pointer-events:none;z-index:1;transform:scaleX(-1);background:var(--fx43) 0 0/700% 100% no-repeat;
+  animation:kj-sijing-slash .42s steps(7,end) both;mix-blend-mode:screen}
+@keyframes kj-sijing-slash{from{background-position-x:0}to{background-position-x:116.6667%}}
+#kj.rm .sijing-slash,#kj.still .sijing-slash{display:none}
+@media(prefers-reduced-motion:reduce){#kj .sijing-slash{display:none}}
 #kj .kj-fx-speed{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;opacity:.49}
 #kj .kj-clash-media.dueling .kj-fx-speed{display:block;animation:kj-speed .62s linear infinite}
 @keyframes kj-speed{from{transform:scale(1.15);opacity:.50}48%{opacity:.76}to{transform:scale(.98);opacity:.50}}
@@ -469,6 +475,13 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
+  v.sijingSlash = () => {
+    const mark=document.createElement('i');
+    mark.className='sijing-slash'; mark.setAttribute('aria-hidden','true');
+    mark.style.setProperty('--fx43','url(assets/runtime/video/clash/sijing-slash.webp?v='+(globalThis.EW?.VERSION??'')+')');
+    v.world.append(mark);
+    return () => mark.remove();
+  };
   v.clashMedia = clashMedia(v.world, v.fp);
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
   // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in

@@ -771,6 +771,10 @@ export class KaijuBattle {
       else this.liveImpact(a.who,a.kind);
     } else {
       this.fx(att, `lunge-${a.who}`, 500);
+      if (caster === 'sijing' && a.who === 'c' && a.kind === 'big' && !this.reduce && !v.el.classList.contains('still')) {
+        const remove = v.sijingSlash?.();
+        if (remove) this.timers.push({at:this.clock+440,res:remove});
+      }
       this.liveImpact(a.who, a.kind);
     }
     if (!this.alive) return;
