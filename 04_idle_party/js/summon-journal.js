@@ -1,7 +1,7 @@
 import {GEAR_SLOTS} from './equipment.js?v=20261216-frostbear1';
 import {duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
-import {openCardViewer} from './card-viewer.js?v=20261216-next1';
+import {openCardViewer} from './card-viewer.js?v=20261216-artfill1';
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 
 const sheets = 'assets/runtime/pic/journal/';

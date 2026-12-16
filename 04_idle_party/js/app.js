@@ -25,13 +25,13 @@ import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-frostbear1';
-import {mountHeroGuide} from './archive-ui.js?v=20261216-frostbear2';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-artfill1';
+import {mountHeroGuide} from './archive-ui.js?v=20261216-artfill1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-import {openCardViewer} from './card-viewer.js?v=20261216-frostbear2';
+import {openCardViewer} from './card-viewer.js?v=20261216-artfill1';
 import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3.3';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
