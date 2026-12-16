@@ -1,4 +1,4 @@
-/* 招募外觀沿用現行版本；商城捷徑只校正尺寸，不另畫外觀。 */
+/* UI-DS05: keep the original recruitment component paint; align only the character hero frames. */
 html[data-commerce-unified] #panel {
   --cc-ink:#21162e;
   --cc-rim:#382547;
@@ -7,70 +7,19 @@ html[data-commerce-unified] #panel {
   --cc-mint:linear-gradient(165deg,#b8ffee,#67d4c4 69%,#3a9c90 70%);
   --cc-soft:linear-gradient(165deg,#faeaff,#c1aadd 72%,#9877b7 73%);
   --cc-h:48px;
-  --cc-feature-h:clamp(164px,43vw,184px);
 }
-html[data-commerce-unified] #panel #pool-order :is(.pool-order-buttons,.pool-currency) {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:6px;
+
+#panel:is([data-screen="draw"],[data-screen="featured"]) { --recruit-hero-height:clamp(164px,43vw,184px); }
+#panel[data-screen="draw"] #panel-body > .summon-banner,
+#panel[data-screen="featured"] #panel-body .ars-poster[data-poster="featured"] {
+  box-sizing:border-box; block-size:var(--recruit-hero-height); min-block-size:0;
 }
-html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:5px;
+/* The limited content keeps its card, without a second border shrinking its poster. */
+#panel[data-screen="featured"] #panel-body .ars-panel:has(> .ars-poster[data-poster="featured"]) {
+  border-width:0; box-shadow:inset 0 0 0 1px var(--sj-line);
 }
-html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button,
-html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs > button,
-html[data-commerce-unified] #panel[data-screen="draw"] #panel-body > button[data-open="history"] {
-  box-sizing:border-box; display:grid; align-content:center; justify-items:center; gap:1px;
-  inline-size:100%; min-inline-size:0; min-block-size:var(--cc-h);
-  block-size:auto; align-self:stretch; padding:4px 6px; margin:0;
-  appearance:none; transform:none; border:2px solid var(--cc-ink); border-radius:5px;
-  background:var(--cc-choice); box-shadow:inset 0 -2px #1e1529,0 2px #191021;
-  color:#fff4fc; font:850 clamp(11px,3.15vw,14px)/1.22 var(--sj-font);
-  text-align:center; text-shadow:none; opacity:1;
-  white-space:normal;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button:first-child {
-  background:var(--cc-soft); color:#291c3c; box-shadow:inset 0 -2px #695887,0 2px #191021;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button:nth-child(2) {
-  background:var(--cc-mint); color:#172829; box-shadow:inset 0 -2px #296b65,0 2px #191021;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-currency > button[aria-pressed="true"],
-html[data-commerce-unified] #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body > .atlas-tabs > button[aria-pressed="true"] {
-  color:#fff7fc; background:var(--cc-choice-active); border-color:var(--cc-ink);
-  box-shadow:inset 0 2px #ffc4e6,inset 0 -2px #542745,0 2px #191021; transform:none;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button:disabled {
-  background:#473954; color:#f0e2f0; border-color:#251a34;
-  box-shadow:inset 0 -2px #332742,0 2px #191021; opacity:1;
-}
-html[data-commerce-unified] #panel #panel-body .atlas-tabs > button::before,
-html[data-commerce-unified] #panel #panel-body .atlas-tabs > button::after,
-html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button::before,
-html[data-commerce-unified] #panel[data-screen] #pool-order :is(.pool-order-buttons,.pool-currency) > button::after {
-  content:none; display:none;
-}
-html[data-commerce-unified] #panel :is(.atlas-tabs,.pool-order-buttons,.pool-currency) > button:focus-visible,
-html[data-commerce-unified] #panel #panel-body button[data-open="history"]:focus-visible {
-  outline:2px solid var(--sj-focus,#a6f2ea); outline-offset:1px;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button :is(strong,small) {
-  color:inherit; text-shadow:none; line-height:1.1; font-style:normal;
-}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button strong{font-size:14px}
-html[data-commerce-unified] #panel[data-screen] #pool-order .pool-order-buttons > button small{font-size:11px}
-html[data-commerce-unified] #panel[data-screen="draw"] #panel-body > button[data-open="history"] {
-  inline-size:max-content; padding-inline:10px; margin-block:5px 8px;
-}
-/* Equal outer character-banner height, without modifying character art or rarity frames. */
-html[data-commerce-unified] #panel[data-screen="draw"] #panel-body > .summon-banner,
-html[data-commerce-unified] #panel[data-screen="featured"] #panel-body .ars-poster[data-poster="featured"]{
-  block-size:var(--cc-feature-h); min-block-size:0; box-sizing:border-box;
-}
-html[data-commerce-unified] #panel #panel-body :is(.summon-banner > .art-trigger > span,.ars-view-hero > span) {
-  inline-size:62px; min-inline-size:62px; min-block-size:44px; block-size:44px; padding:2px 6px; box-sizing:border-box;
-  display:grid; place-items:center; border:1px solid #8d6a93;
-  border-radius:5px; background:#2d203c; color:#fff5ec;
-  position:absolute; inset:auto 6px 6px auto; white-space:nowrap;
-  text-shadow:none; font:850 11px/1.2 var(--sj-font);
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) > .dialog-head > #dismiss {
+  display:none;
 }
 
 /* Player-approved official shortcuts: keep the existing DS pill paint, both

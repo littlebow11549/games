@@ -21,12 +21,14 @@
 #card-viewer [data-art-error] {margin:0;padding:24px 12px;text-align:center}
 #card-viewer :focus-visible,#panel .art-trigger:focus-visible {outline:3px solid #ffca75;outline-offset:-3px}
 #panel .art-trigger {padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
-#panel .art-trigger span {
+#panel .art-trigger span,
+#panel[data-screen="featured"] .ars-poster[data-poster="featured"] > .ars-view-hero > span {
   display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid #d2b8d0;
   border-radius:5px;background:#2b1c33ed;color:#fff2e1;font:700 .77rem/1 system-ui;
 }
 #panel .atlas-lead>.art-trigger,#panel .summon-banner>.art-trigger {position:absolute;z-index:3;inset:0;width:100%;height:100%}
-#panel .atlas-lead>.art-trigger span,#panel .summon-banner>.art-trigger span {position:absolute;right:8px;bottom:8px}
+#panel .atlas-lead>.art-trigger span,#panel .summon-banner>.art-trigger span,
+#panel[data-screen="featured"] .ars-poster[data-poster="featured"] > .ars-view-hero > span {position:absolute;right:8px;bottom:8px}
 #panel .atlas-lead>.art-trigger span {bottom:42px}
 #panel .archive-art-trigger {position:relative;display:block;width:min(100%,380px);margin:auto}
 #panel .archive-art-trigger span {position:absolute;bottom:8px;right:8px}
