@@ -131,8 +131,6 @@ function applyLanguage(){
  const labels=HUB_UI[language];
  select.setAttribute('aria-label',labels.language);
  document.querySelector('.featured-carousel').setAttribute('aria-label',labels.slides);
- document.querySelector('[data-carousel="prev"]').setAttribute('aria-label',labels.previous);
- document.querySelector('[data-carousel="next"]').setAttribute('aria-label',labels.next);
  listedGames.forEach((game,i)=>{
   const image=document.querySelector(`[data-game-logo="${game.id}"]`);
   if (image) setLogo(image,game);

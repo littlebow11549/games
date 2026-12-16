@@ -5,19 +5,17 @@
  const controls=root.querySelector('.carousel-controls');
  const pager=controls.querySelector('.carousel-pager'), live=controls.querySelector('[role=status]');
  const labels={
-  'zh-Hant':['選擇遊戲','上一款遊戲','下一款遊戲',['記憶水晶','勇氣超人','無盡之戰','星之旅途']],
-  en:['Choose game','Previous game','Next game',['Memory Crash','Brave Guy','Endless War','Star Journey']],
-  ja:['ゲームを選択','前のゲーム','次のゲーム',['メモリークラッシュ','ブレイブガイ','終わりなき戦い','星の旅路']],
+  'zh-Hant':['選擇遊戲',['記憶水晶','勇氣超人','無盡之戰','星之旅途']],
+  en:['Choose game',['Memory Crash','Brave Guy','Endless War','Star Journey']],
+  ja:['ゲームを選択',['メモリークラッシュ','ブレイブガイ','終わりなき戦い','星の旅路']],
  };
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const stepTime=6000, fmt=n=>String(n).padStart(2,'0');
  let index=0,elapsed=0,last=performance.now(),touch=null,manual=false;
  const playing=()=>!manual&&!reduce.matches;
  function translateControls(){
-  const [select,prev,next,titles]=labels[document.documentElement.lang]??labels['zh-Hant'];
+  const [select,titles]=labels[document.documentElement.lang]??labels['zh-Hant'];
   pager.setAttribute('aria-label',select);
-  root.querySelector('[data-carousel=prev]').setAttribute('aria-label',prev);
-  root.querySelector('[data-carousel=next]').setAttribute('aria-label',next);
   dots.forEach((button,i)=>{button.setAttribute('aria-label',titles[i]);});
  }
  function show(n,announce=false){
@@ -35,8 +33,6 @@
   }
   if(!manual)requestAnimationFrame(tick);
  }
- root.querySelector('[data-carousel=prev]').onclick=()=>show(index-1,true);
- root.querySelector('[data-carousel=next]').onclick=()=>show(index+1,true);
  dots.forEach((el,i)=>el.onclick=()=>show(i,true));
  root.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
