@@ -132,8 +132,12 @@ export class KaijuBattle {
     this.raf = requestAnimationFrame(n => this.loop(n));
     const dt = Math.min(100, now - this.last); this.last = now;
     if (this.v.pauseUI) this.v.pauseUI.hidden = this.ui === 'interlude' || this.ui === 'end';
-    const suspended = this.userPaused || innerWidth < innerHeight || document.hidden || ['interlude','move-film','end'].includes(this.ui);
-    this.v.clashMedia?.hold(suspended || this.reduce || this.v.el.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const backgroundPause = this.userPaused || innerWidth < innerHeight || document.hidden;
+    const suspended = backgroundPause || ['interlude','move-film','end'].includes(this.ui);
+    const reduced = this.reduce || this.v.el.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Ambient floor follows the scene rather than the phase clock. Move films,
+    // interludes and round results do not reset or interrupt it.
+    this.v.clashMedia?.hold(suspended || reduced, backgroundPause || reduced);
     if (suspended) return;
     if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt;
     for (const name of ['city','model','bifangModel']) {
@@ -580,7 +584,7 @@ export class KaijuBattle {
     v.el.classList.toggle('rm', !!this.reduce); v.el.classList.remove('last'); v.rushTxt.textContent = t('duel.strike'); v.rushTxt.classList.toggle('rush-wordmark', !clash.comeback); v.cd.textContent = t('dev.kaiju.lastsec');
     this.cue(clash.comeback ? 'counterClash' : 'clash','F / J');
     if (clash.comeback) v.rd.textContent = v.rushTxt.textContent = t('duel.bossComeback');
-    v.clashMedia?.prepare(); v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing'); v.clashMedia?.start();
+    v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing'); v.clashMedia?.start();
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 });
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0, appearOrder = 0;

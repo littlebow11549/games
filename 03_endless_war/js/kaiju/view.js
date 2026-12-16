@@ -83,13 +83,13 @@ function clashMedia(world, player) {
   }
   layer.append(svg);
   world.insertBefore(layer,player);
-  let intro = false, clash = false, burst = false, charging = false, striking = false, hold = true, lastBolt = 0, lastStrike = 0, side = 1, facing = 1;
-  const set = (v, active) => {
-    if (active && !hold) { if (v.paused) v.play().catch(()=>{}); }
+  let alive = true, clash = false, burst = false, charging = false, striking = false, hold = true, floorHold = true, lastBolt = 0, lastStrike = 0, side = 1, facing = 1;
+  const set = (v, active, suspended = hold) => {
+    if (active && !suspended) { if (v.paused) v.play().catch(()=>{}); }
     else if (!v.paused) v.pause();
   };
   const sync = () => {
-    set(floor,intro || clash); set(core,clash); set(bolt,clash && !striking); set(flare,clash && !flare.ended); set(surge,burst); set(thunder,clash && striking && !thunder.ended); set(charge,charging);
+    set(floor,alive,floorHold); set(core,clash); set(bolt,clash && !striking); set(flare,clash && !flare.ended); set(surge,burst); set(thunder,clash && striking && !thunder.ended); set(charge,charging);
   };
   const safeSeek = (v,t) => { try { v.currentTime = t; } catch {} };
   const relocate = () => {
@@ -104,33 +104,29 @@ function clashMedia(world, player) {
   surge.addEventListener('ended',()=>{ burst=false; layer.classList.remove('surging'); });
   thunder.addEventListener('ended',()=>{striking=false;layer.classList.remove('striking');sync();});
   return {
-    prepare() {
-      intro=true; layer.classList.add('clash-intro'); safeSeek(floor,0); sync();
-    },
     start() {
-      if (!intro) safeSeek(floor,0);
-      intro=false; layer.classList.remove('clash-intro'); clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=1150;
+      clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=720;
       safeSeek(core,0); safeSeek(bolt,0); safeSeek(flare,0); sync();
     },
     lightning(ms) {
       if (!clash || hold) return;
       if (ms>=lastStrike) {
-        lastStrike=ms+4050; lastBolt=Math.max(lastBolt,ms+900);
-        side=-side; thunder.style.left=(side<0?'25%':'75%'); thunder.style.setProperty('--side',side);
+        lastStrike=ms+2700; lastBolt=Math.max(lastBolt,ms+580);
+        side=-side; thunder.style.left=(side<0?'22%':'78%'); thunder.style.setProperty('--side',side);
         striking=true; layer.classList.add('striking'); safeSeek(thunder,0); sync();
       }
       if (striking || ms<lastBolt) return;
-      lastBolt=ms+1350+Math.random()*950;
+      lastBolt=ms+780+Math.random()*650;
       facing=-facing;
-      bolt.style.left=(facing===1?10+Math.random()*12:72+Math.random()*12)+'%';
+      bolt.style.left=(facing===1?9+Math.random()*12:77+Math.random()*12)+'%';
       bolt.style.setProperty('--side',facing);
       if (bolt.readyState>0 && Number.isFinite(bolt.duration)) safeSeek(bolt,Math.random()*Math.max(0,bolt.duration-1.4));
     },
-    end() { intro=clash=striking=false; layer.classList.remove('clash-intro','dueling','striking'); sync(); },
+    end() { clash=striking=false; layer.classList.remove('dueling','striking'); sync(); },
     surge() { relocate(); burst=true; layer.classList.add('surging'); safeSeek(surge,0); sync(); },
     charge(on) { charging=on; if(on){relocate();safeSeek(charge,0);} layer.classList.toggle('charging',on);sync(); },
-    hold(value) { if (hold === value) return; hold=value; sync(); },
-    close() { intro=clash=burst=charging=striking=false; sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
+    hold(value, floorValue = value) { if (hold === value && floorHold === floorValue) return; hold=value; floorHold=floorValue; sync(); },
+    close() { alive=clash=burst=charging=striking=false; sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
   };
 }
 
@@ -143,13 +139,13 @@ const CSS = `
 #kj .kj-clash-media{display:contents;pointer-events:none}
 #kj .kj-clash-media video{position:absolute;display:none;mix-blend-mode:screen;pointer-events:none;max-width:none}
 #kj :is(.kj-fx-speed,.k-signature){mix-blend-mode:screen}
-#kj .kj-clash-media.clash-intro .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-floor,.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
+#kj .kj-clash-media .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
 #kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
-#kj .kj-fx-bolt{top:5%;left:58%;height:77%;width:36%;object-fit:contain;opacity:.54;transform:translateX(-40%) scaleX(var(--side,1))}
+#kj .kj-fx-bolt{top:11%;left:79%;height:84%;width:47%;object-fit:contain;opacity:.74;transform:translateX(-50%) scaleX(var(--side,1));mask-image:linear-gradient(transparent,#000 13%,#000 93%,transparent)}
 #kj .kj-fx-collision{z-index:2;left:50%;top:48%;width:38%;height:55%;object-fit:contain;transform:translate(-50%,-50%);opacity:.90}
 #kj .kj-fx-flare{z-index:2;left:50%;top:49%;width:48%;height:78%;object-fit:contain;transform:translate(-50%,-50%);opacity:.92}
  #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
-#kj .kj-fx-thunder{top:5%;width:42%;height:78%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.77}
+#kj .kj-fx-thunder{top:11%;width:52%;height:87%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.90;mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
 #kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-22%;z-index:2;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .36s steps(9,end) both}
 #kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
