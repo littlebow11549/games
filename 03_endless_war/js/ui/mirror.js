@@ -59,7 +59,7 @@ export function echoes(game) {
 }
 
 // Each shot starts only after that plate has decoded and the portrait stage is visible.
-// The defeat is mandatory, including when review skips the playable mirror duel.
+// The story setback is separate from the result of the fights.
 export const mirrorShots = [
   ['fracture','unmask',3200],
   ['wings','wings',4100],
@@ -206,14 +206,14 @@ export async function runMirror(game, story, left, battle, mazeCleared = false, 
     if (left()) return;
     music(MIRROR_TRACKS.first);
     const first = await battle('mirror');
-    if (first !== 'rewind' && !(game.evaluating && first === 'skip')) return;
+    if (!shouldAdvanceFinalFight(first, game.evaluating) || left()) return;
   } else music(MIRROR_TRACKS.first);
   const loss = mirrorShots.findIndex(([shot]) => shot === 'loss0');
   await collapse(game, frames, music, mirrorShots.slice(0,loss));
   if (left()) return;
   music(MIRROR_TRACKS.inverse);
   const second = await battle('inverse');
-  if (second !== 'despair' && !(game.evaluating && second === 'skip')) return;
+  if (!shouldAdvanceFinalFight(second, game.evaluating) || left()) return;
   await collapse(game, frames, music, mirrorShots.slice(loss));
   if (left()) return;
   await showAwakening(game, story);
@@ -225,9 +225,11 @@ export async function runMirror(game, story, left, battle, mazeCleared = false, 
   if (!game.evaluating && !left()) game.save.markClear('6-1');
 }
 
-export function shouldPlayRestoration(outcome, evaluating) {
+export function shouldAdvanceFinalFight(outcome, evaluating) {
   return outcome === 'win' || (outcome === 'skip' && evaluating === true);
 }
+
+export const shouldPlayRestoration = shouldAdvanceFinalFight;
 
 export async function finishMirror(game, story, left, preview = false) {
   const { showRestoration, showEnding } = await import('./ending.js');

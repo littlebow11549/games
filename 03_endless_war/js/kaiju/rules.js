@@ -21,17 +21,22 @@ export function makeRng(seed = 1) {
 export const PHASES = ['clash', 'choose', 'defend', 'resolve', 'over'];
 const FLOW = { clash: ['choose', 'resolve'], choose: ['defend'], defend: ['resolve'], resolve: ['clash', 'over'], over: [] };
 
-export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng } = {}) {
+export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng, counterRng } = {}) {
   const sh = data.shared, k = data.kaiju[kaijuIndex];
   if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
   const side = (hp) => ({ hp, maxHp: hp, energy: sh.energy.start, winStreak: 0, loseStreak: 0, comboReady: false, widen: false, berserk: false, berserkUsed: false, shield: false, ironwall: false });
   const m = {
-    data, sh, k, kaijuIndex, playerAttacks: 0, difficulty, rng: rng ?? makeRng(seed), round: 0, phase: 'clash', over: null, tick: 0,
+    data, sh, k, kaijuIndex, difficulty, rng: rng ?? makeRng(seed), counterRng: counterRng ?? makeRng(seed ^ 0x5f27426d), lastCounter: false, round: 0, phase: 'clash', over: null, tick: 0,
     p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
   };
   m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
   m.pRate = sh.cpu.adapt?.start ?? 0.8;
   return m;
+}
+
+// Story, retry and simulation use the same per-form tuning.
+export function finalForm(data, form) {
+  return { ...data.kaiju[5], ...data.finalForms[form] };
 }
 
 const go = (m, to) => { if (!FLOW[m.phase].includes(to)) throw new Error(`illegal ${m.phase} -> ${to}`); m.phase = to; };
@@ -46,8 +51,8 @@ export function planClash(m) {
   m.round += 1;
   const c = m.sh.clash, rng = m.rng, berserk = m.p.berserk;
   const wave = c.orbWaves.find(w => m.c.hp <= m.c.maxHp * w.hpRatio);
-  const traps = (m.k.fakeTargets ?? 0) * (wave?.trapMultiplier ?? 1) + (wave?.extraTraps ?? 0);
-  const n = (wave?.extraReal ?? 0) + rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
+  const traps = Math.max(1, m.k.fakeTargets ?? 0) * (wave?.trapMultiplier ?? 1) + (wave?.extraTraps ?? 0);
+  const n = (m.k.extraReal ?? 0) + (wave?.extraReal ?? 0) + rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
   const dur = c.durationMs + m.mods.extraMs, lifeMul = m.p.widen ? m.sh.combo.widenLifeMul : 1;
   const kinds = Object.keys(c.sizes);
   const spot = () => { for (;;) { const x = rng(), y = rng(); if (!(x < c.avoid.x && y > c.avoid.y)) return [+x.toFixed(3), +y.toFixed(3)]; } };
@@ -55,7 +60,11 @@ export function planClash(m) {
   const pickSize = () => { let r = rng() * wsum; for (const k of kinds) { r -= c.sizes[k].weight ?? 1; if (r < 0) return k; } return kinds[kinds.length - 1]; };
   const make = (i, fake) => {
     const size = pickSize(), sz = c.sizes[size], life = fake ? rng.int(950, 1350) : Math.round(rng.int(sz.lifeMin, sz.lifeMax) * lifeMul);
-    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps : ((dur - c.sizes.M.lifeMin) * i) / Math.max(1, n - 1) + (i ? rng.int(-80, 80) : 0));
+    // Open with a spread of targets instead of making the player chase one
+    // spot at a time. Then replenish across the full field until the timer.
+    const opening = 5;
+    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps :
+      i < opening ? i * 65 : 320 + (dur - c.sizes.M.lifeMin - 320) * (i - opening + 1) / (n - opening) + rng.int(-55, 55));
     const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
     return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
   };
@@ -72,9 +81,10 @@ export function planClash(m) {
     const start = rng.int(500, dur - span - 1100);
     surge = { start, end: start + span };
   }
-  // Decide before the first orb so the HUD can announce a counterattack.
-  const comeback = m.playerAttacks >= m.sh.bossComebackAfter;
-  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback };
+  // Pick the counter before any input. The HUD announces enemy initiative;
+  // the orb score stays truthful, and players still gain qi and can defend.
+  const comeback = m.counterRng() < (m.sh.cpu.counterChance ?? 0);
+  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp };
   ev(m, 'clash', { n });
   return m.clash;
 }
@@ -90,15 +100,55 @@ export function cpuRate(m) {
 export function cpuClash(m, targets = m.clash.targets) {
   const { rng, sh, clash } = m;
   const rate = cpuRate(m), pressure = sh.cpu.pressure;
-  const base = pressure.reaction[m.kaijuIndex] - (sh.difficultyPaceBonus[m.difficulty] ?? 0);
-  // Allow time for the orb to appear before the CPU can take it, including during surges.
-  return targets.filter(t => !t.fake).map(t => {
+  const pace = sh.difficultyPaceBonus[m.difficulty] ?? 0;
+  const base = pressure.reaction[m.kaijuIndex] - pace;
+  const real = targets.filter(t => !t.fake);
+  const leftForPlayer = pressure.minUnclaimed + (m.k.extraReal ?? 0);
+  const cap = Math.min(Math.max(0, real.length - leftForPlayer), Math.floor(real.length *
+    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace) + (clash.comeback ? .08 : 0))));
+  const jobs = real.map(t => {
     const fast = clash.surge && t.spawnMs >= clash.surge.start && t.spawnMs < clash.surge.end;
-    const fraction = (base + rng() * .20) * (fast ? .44 : 1);
+    const fraction = (base + rng() * .20) * (fast ? .78 : 1);
     const delay = Math.max(pressure.minReactionMs, Math.round((t.endMs - t.spawnMs) * fraction));
-    const hit = rng() < (fast ? Math.min(.99, rate + .36) : rate);
+    const hit = t.spawnMs + delay < t.endMs && rng() < (fast ? Math.min(.99, rate + .22) : rate);
     return { i: t.i, atMs: t.spawnMs + delay, judge: hit ? 'hit' : 'miss' };
   });
+  // Spread the CPU's budget across the round. Unpicked orbs stay available
+  // for their full lifetime, even against the fastest boss on Nightmare.
+  const planned = jobs.filter(j => j.judge === 'hit');
+  for (let i = planned.length - 1; i >= cap; i--) {
+    const at = rng.int(0, i);
+    planned[at].judge = 'miss';
+    planned[at] = planned[i];
+  }
+  return jobs;
+}
+
+// Exact intersection of the tap disk and the visible circular target.
+// Layering is visual only. Equal area falls back to the closest center;
+// a genuinely indistinguishable tap is ignored instead of guessing red.
+function circleOverlap(r, t, d) {
+  if (d >= r + t) return 0;
+  if (d <= Math.abs(r - t)) return Math.PI * Math.min(r,t)**2;
+  const acos = n => Math.acos(Math.max(-1, Math.min(1, n)));
+  return r*r*acos((d*d+r*r-t*t)/(2*d*r)) + t*t*acos((d*d+t*t-r*r)/(2*d*t)) -
+    .5*Math.sqrt(Math.max(0, (r+t+d)*(r+t-d)*(d+r-t)*(d+t-r)));
+}
+
+export function pickOrbAt(orbs, x, y, radius) {
+  let best = null, bestArea = -1, bestDistance = Infinity, tied = false;
+  for (const orb of orbs) {
+    const { left, top, width, height } = orb.rect;
+    const r = Math.min(width,height)/2;
+    if (r <= 0) continue;
+    const dist = Math.hypot(x-left-width/2, y-top-height/2);
+    if (dist > r) continue;
+    const area = circleOverlap(r, radius, dist);
+    if (area > bestArea+.01 || (Math.abs(area-bestArea)<=.01 && dist<bestDistance-.01)) {
+      best=orb; bestArea=area; bestDistance=dist; tied=false;
+    } else if (Math.abs(area-bestArea)<=.01 && Math.abs(dist-bestDistance)<=.01) tied=true;
+  }
+  return tied ? null : best?.target ?? null;
 }
 
 export function orbScore(m, hits, mistakes) {
@@ -139,6 +189,7 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.score >= 3;
   const { comeback } = m.clash;
+  m.lastCounter = comeback;
   if (comeback) m.awakened = false;
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   if (winner) addEnergy(m, winner === 'p' ? m.p : m.c, m.sh.charge.winnerBonus);
@@ -183,8 +234,6 @@ export function chooseAction(m, kind) {
     m.action = { who, kind: 'wait' }; ev(m, 'wait', { who });
     go(m, 'defend'); return m.action;
   }
-  // A draw or a charge is not an attack. Blocks and reflects still count.
-  m.playerAttacks = who === 'p' ? m.playerAttacks + 1 : 0;
   const def = sh[kind]; s.energy -= def.cost;
   let dmg = def.damage;
   if (m.awakened && who === 'p' && kind === 'big') dmg *= 3;
@@ -240,7 +289,7 @@ export function resolveAttack(m, outcome) {
   need(m, 'defend'); const a = m.action;
   const res = { outcome, damage: 0, reflected: 0, blockedByShield: false, energyLost: 0, damageMultiplier: 1 };
   if (a.kind === 'wait' && a.who === 'c') {
-    res.healed = Math.min(m.c.maxHp - m.c.hp, Math.round(m.c.maxHp * m.sh.charge.bossWaitHealRatio));
+    res.healed = Math.min(m.c.maxHp - m.c.hp, Math.round(m.c.maxHp * (m.k.waitHealRatio ?? m.sh.charge.bossWaitHealRatio)));
     m.c.hp += res.healed;
     if (res.healed) ev(m, 'heal', { who: 'c', amount: res.healed });
   } else if (a.kind !== 'wait') {
@@ -264,14 +313,16 @@ export function resolveAttack(m, outcome) {
 /** 回合結束：暴走自損、暴走判定、勝負、進下一回合。回傳 events。 */
 export function endRound(m) {
   need(m, 'resolve'); const before = m.log.length;
-  // The broken clock restores health, even after a lethal hit. Keep earned energy.
-  if (m.k.rewindRounds) {
-    ev(m, 'rewind', { winner:m.clash.result.winner, playerHp:m.p.hp, enemyHp:m.c.hp });
-    m.p.hp = m.p.maxHp; m.c.hp = m.c.maxHp;
-    m.action = m.attacker = m.clash = null;
-    if (m.round >= m.k.rewindRounds) { m.over = 'despair'; go(m, 'over'); }
-    else go(m, 'clash');
-    return m.log.slice(before);
+  // Only crossing the threshold can trigger a rewind. Staying below it
+  // does not heal every turn, and a knockout is never reversed.
+  const rewind = m.k.rewind;
+  if (rewind && m.c.hp > 0 && m.p.hp > 0) {
+    const threshold = m.c.maxHp * rewind.threshold;
+    if (m.clash.bossHpBefore > threshold && m.c.hp <= threshold) {
+      const amount = Math.min(m.c.maxHp - m.c.hp, Math.round(m.c.maxHp * rewind.healRatio));
+      m.c.hp += amount;
+      ev(m, 'rewindHeal', { who:'c', amount });
+    }
   }
   for (const [who, s] of [['p', m.p], ['c', m.c]]) if (s.berserk && s.hp > 1) {
     const damage = Math.min(s.hp - 1, m.finale ? 1 : m.sh.berserk.selfDamage);

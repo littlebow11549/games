@@ -1,15 +1,14 @@
 {
  "format": "endless-war-kaiju-v1",
- "version": "2026-12-11.1",
+ "version": "2026-12-16.1",
  "owner": "07 戰鬥數值部／03 程式",
- "status": "灰模起始值；對拼 v2（使用者 2026-12-11 試玩意見）：無收縮圈與毫秒判定，點擊區大中小三種，命中 1 分。",
+ "status": "巨靈戰可勝平衡：增加綠玉與反應時間、限制 CPU 搶玉；約三成對拼為預告反攻。",
  "shared": {
   "energy": {
    "max": 5,
    "start": 0
   },
   "playerMaxHp": 100,
-  "bossComebackAfter": 3,
   "damageEnergy": { "loss": 1, "emptyMultiplier": 2 },
   "small": {
    "cost": 1,
@@ -20,31 +19,31 @@
    "damage": 28
   },
   "clash": {
-   "durationMs": 6000,
+   "durationMs": 8200,
    "orbWaves": [
-    { "hpRatio": 0.15, "extraReal": 6, "trapMultiplier": 3, "extraTraps": 4 },
-    { "hpRatio": 0.30, "extraReal": 3, "trapMultiplier": 2, "extraTraps": 2 }
+    { "hpRatio": 0.15, "extraReal": 6, "trapMultiplier": 1, "extraTraps": 3 },
+    { "hpRatio": 0.30, "extraReal": 3, "trapMultiplier": 1, "extraTraps": 1 }
    ],
-   "targetsMin": 22,
-   "targetsMax": 26,
+   "targetsMin": 28,
+   "targetsMax": 32,
    "sizes": {
     "L": {
      "px": 170,
      "weight": 5,
-     "lifeMin": 1800,
-     "lifeMax": 2300
+     "lifeMin": 2150,
+     "lifeMax": 2650
     },
     "M": {
      "px": 135,
      "weight": 3,
-     "lifeMin": 1600,
-     "lifeMax": 2000
+     "lifeMin": 1950,
+     "lifeMax": 2400
     },
     "S": {
      "px": 110,
      "weight": 2,
-     "lifeMin": 1400,
-     "lifeMax": 1800
+     "lifeMin": 1700,
+     "lifeMax": 2150
     }
    },
    "basePxWidth": 844,
@@ -56,7 +55,7 @@
   },
   "charge": {
    "fullBonus": 2,
-   "partialRatio": 0.7,
+   "partialRatio": 0.45,
    "partialBonus": 1,
    "winnerBonus": 1,
    "waitBonus": 1,
@@ -65,9 +64,9 @@
   },
   "choiceTimeoutMs": 3000,
   "defense": {
-   "smallWindowMs": 600,
-   "bigWindowMs": 450,
-   "reflectWindowMs": 300,
+   "smallWindowMs": 850,
+   "bigWindowMs": 700,
+   "reflectWindowMs": 525,
    "reflectEvery": 3,
    "blockMul": 0.5
   },
@@ -84,12 +83,15 @@
    "widenLifeMul": 1.2
   },
   "cpu": {
+   "counterChance": 0.30,
    "noise": 0,
    "pressure": {
-    "reaction": [0.36, 0.33, 0.30, 0.27, 0.24, 0.21],
+    "reaction": [0.64, 0.61, 0.58, 0.55, 0.52, 0.49],
+    "maxClaimRatio": [0.36, 0.38, 0.40, 0.42, 0.44, 0.46],
     "surgeChance": [0.35, 0.43, 0.51, 0.59, 0.67, 0.75],
     "surgeMs": [1900, 2000, 2100, 2200, 2300, 2400],
-    "minReactionMs": 400
+    "minReactionMs": 750,
+    "minUnclaimed": 16
    },
    "defendSmall": 0.45,
    "defendBig": 0.3,
@@ -142,7 +144,7 @@
   {
    "id": "zhuyan",
    "slug": "zhuyan",
-   "fakeTargets": 0,
+   "fakeTargets": 1,
    "nameZh": "朱厭",
    "hp": 90,
    "cpuHit": 0.45,
@@ -156,7 +158,7 @@
   {
    "id": "xiangliu",
    "slug": "xiangliu",
-   "fakeTargets": 1,
+   "fakeTargets": 2,
    "nameZh": "相柳",
    "hp": 100,
    "cpuHit": 0.5,
@@ -170,7 +172,7 @@
   {
    "id": "kui",
    "slug": "kui",
-   "fakeTargets": 2,
+   "fakeTargets": 3,
    "nameZh": "夔",
    "hp": 110,
    "cpuHit": 0.55,
@@ -184,7 +186,7 @@
   {
    "id": "paoxiao",
    "slug": "paoxiao",
-   "fakeTargets": 3,
+   "fakeTargets": 4,
    "nameZh": "狍鴞",
    "hp": 120,
    "cpuHit": 0.6,
@@ -198,7 +200,7 @@
   {
    "id": "zhulong",
    "slug": "zhulong",
-   "fakeTargets": 4,
+   "fakeTargets": 5,
    "nameZh": "燭龍",
    "hp": 130,
    "cpuHit": 0.65,
@@ -224,6 +226,11 @@
    "pace": 1.09
   }
  ],
+ "finalForms": {
+  "mirror": { "hp": 48, "fakeTargets": 2, "extraReal": 2, "finale": { "buildUpSec": 40, "playerDamageMul": 1, "bossDamageMul": 0.8 } },
+  "inverse": { "hp": 80, "fakeTargets": 4, "extraReal": 3, "waitHealRatio": 0, "rewind": { "threshold": 0.3333333333333333, "healRatio": 0.10 }, "finale": { "buildUpSec": 26, "playerDamageMul": 1, "bossDamageMul": 0.8 } },
+  "true": { "fakeTargets": 7, "extraReal": 4, "finale": { "halfSec": 110.0015, "playerDamageMul": 0.60, "bossDamageMul": 0.8 } }
+ },
  "interferenceParams": {
   "quake": {
    "perRound": 2,

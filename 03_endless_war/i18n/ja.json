@@ -413,6 +413,7 @@
  "duel.qiLost": "闘気 −{n}",
  "duel.emptyQiHit": "闘気切れ・ダメージ ×{n}",
  "duel.counterClash": "敵の先攻！宝珠で力をためて防御",
+ "duel.rewindHeal": "帝江が時を戻し、HPを回復",
  "duel.bossComeback": "巨霊の反撃",
  "duel.banter.zhuyan.0.c": "この街を支えきれると思うか？",
  "duel.banter.zhuyan.0.p": "やってみなきゃ分からない。",

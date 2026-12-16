@@ -413,6 +413,7 @@
  "duel.qiLost": "Fighting Spirit −{n}",
  "duel.emptyQiHit": "Fighting Spirit depleted · Damage ×{n}",
  "duel.counterClash": "Enemy attacks next. Charge up and defend!",
+ "duel.rewindHeal": "Dijiang rewinds and restores HP",
  "duel.bossComeback": "The Boss Strikes Back",
  "duel.banter.zhuyan.0.c": "Think you can hold this city together?",
  "duel.banter.zhuyan.0.p": "Only one way to find out.",

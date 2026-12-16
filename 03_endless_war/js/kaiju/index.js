@@ -4,7 +4,7 @@ import { harbourFilm, prepareBoat } from '../ui/harbour.js';
 import { playStory } from '../ui/story.js';
 import { cityIntro, firstEncounterIntro } from './intro.js';
 import { highlight } from '../ui/presentation.js';
-import { encounterSupports } from './rules.js';
+import { encounterSupports, finalForm } from './rules.js';
 import { MIRROR_TRACKS } from '../core/audio.js';
 import { KaijuBattle } from './stage.js';
 
@@ -26,12 +26,10 @@ async function launchKaiju(game, n, opts) {
   const data = await response.json();
   data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
   const form = n === 6 ? opts.form : null;
-  if (form === 'mirror') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form1'), bgm:MIRROR_TRACKS.first, hp:40, finale:{ buildUpSec:40, playerDamageMul:1, bossDamageMul:1 } });
-  } else if (form === 'inverse') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.inverse'), bgm:MIRROR_TRACKS.inverse, rewindRounds:5, fakeTargets:6 });
-  } else if (form === 'true') {
-    Object.assign(data.kaiju[5], { nameZh:t('mirror.form2'), bgm:MIRROR_TRACKS.finale, fakeTargets:7 });
+  if (form) {
+    const names = { mirror:'mirror.form1', inverse:'mirror.inverse', true:'mirror.form2' };
+    const tracks = { mirror:MIRROR_TRACKS.first, inverse:MIRROR_TRACKS.inverse, true:MIRROR_TRACKS.finale };
+    data.kaiju[5] = { ...finalForm(data, form), nameZh:t(names[form]), bgm:tracks[form] };
   }
   if (opts.canStart && !opts.canStart()) return null;
   game.input?.reset();

@@ -1,7 +1,7 @@
 // 巨獸決戰：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
-import { createMatch, planClash, orbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
+import { createMatch, planClash, pickOrbAt, orbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
 import { attachKaijuModel, SIGNATURE_MOVES } from './model.js';
@@ -39,7 +39,7 @@ export function battleExchange(m, form, seen) {
       ['critical', m.c.hp <= m.c.maxHp * .3],
       ['wounded', m.p.hp <= m.p.maxHp * .3],
       ['heal', healed],
-      ['counter', m.playerAttacks >= m.sh.bossComebackAfter],
+      ['counter', m.lastCounter],
     ].find(([id, active]) => active && !seen.has(id));
     if (cue) {
       scene = cue[0];
@@ -94,7 +94,7 @@ export class KaijuBattle {
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
-    this.audio?.preload?.(['sfx_foe_hit', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewindRounds ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_foe_hit', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -237,7 +237,7 @@ export class KaijuBattle {
     const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
     const m = this.m;
     m.divine = this.form === 'true';
-    if (!this.k.rewindRounds && this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
+    if (this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
     this.seenCues = new Set();
     this.refresh();
     v.supBtn.disabled = true;
@@ -384,29 +384,6 @@ export class KaijuBattle {
     await this.wait(1100); v.say(''); v.banner.classList.remove('perfect');
     if (m.phase === 'choose') await this.attackPhase();
     if (!this.alive) return;
-    if (this.k.rewindRounds) {
-      this.ui = 'rewind';
-      v.el.classList.add('rewind');
-      const [event] = endRound(m);
-      v.say(t('mirror.turn',{n:event.round,total:this.k.rewindRounds}),t('mirror.undo.'+(event.winner || 'tie')));
-      this.audio?.play('sfx_clock_reverse',{vol:.52});
-      this.refresh();
-      await this.wait(m.over ? 2250 : 1700);
-      if (!this.alive) return;
-      v.el.classList.remove('rewind'); v.say('');
-      if (m.over) this.stop();
-      return;
-    }
-    if (this.form === 'mirror' && (m.c.hp <= 0 || m.p.hp <= 0 || m.round >= 2)) {
-      this.ui = 'rewind';
-      v.say(t('mirror.rewind'));
-      v.el.classList.add('rewind');
-      m.c.hp = m.c.maxHp; this.refresh();
-      await this.wait(2200);
-      m.over = 'rewind';
-      this.stop();
-      return;
-    }
     if (this.interlude && m.round === 1 && m.p.hp > 0) {
       this.ui = 'interlude';
       this.interludeAbort ??= new AbortController();
@@ -416,6 +393,17 @@ export class KaijuBattle {
       this.last = performance.now();
     }
     const evs = endRound(m); this.refresh();
+    const rewind = evs.find(e => e.type === 'rewindHeal');
+    if (rewind) {
+      this.ui = 'rewind';
+      v.el.classList.add('rewind');
+      this.audio?.play('sfx_clock_reverse',{vol:.52});
+      v.say(t('duel.rewindHeal'), '+' + rewind.amount);
+      await this.wait(1100);
+      if (!this.alive) return;
+      v.el.classList.remove('rewind');
+      v.say('');
+    }
     for (const e of evs) if (e.cutscene && (e.type === 'berserk' || e.type === 'win' || e.type === 'lose')) { if (e.type === 'berserk') v.say(t('dev.kaiju.berserk')); await this.cut(e.cutscene); v.say(''); }
   }
   support(kind) {
@@ -501,8 +489,8 @@ export class KaijuBattle {
     const hitEx = (cx, cy, r) => excluded.some(ex =>
       Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r);
     const GAP = 6, dur = clash.durationMs;
-    // 青玉先排。殘血時縮小兩色的直徑上限，讓玩家靠顏色判斷，不靠大小。
-    const cap = clash.wave ? Math.sqrt(fr.width * fr.height / (22 + clash.traps * .8)) : fr.height * (clash.traps ? .42 : .6);
+    // Bold on a wide screen, bounded in a short landscape field. Green goes first.
+    const cap = Math.min(fr.height * .57, Math.sqrt(fr.width * fr.height / (clash.traps >= 8 ? 13.5 : 10)));
     clash.targets.map((x) => ({ ...x })).sort((x, y) => Number(x.fake) - Number(y.fake) || x.spawnMs - y.spawnMs).forEach((tg) => {
       const d = Math.min(tg.px * k * tg.scale, cap), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
@@ -513,7 +501,7 @@ export class KaijuBattle {
         for (let i = 0; i < 70; i++) {
           const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
           for (const o of placed) if (o.s < e1 && s1 < o.e) md = Math.min(md, Math.hypot(o.x - c.x, o.y - c.y) - (o.r + r));
-          if (md > bd) { bd = md; best = { ...c, s1, e1 }; if (md >= GAP - r * 0.3) ok = true; } // 原尺寸（使用者要大目標）下容許約 30% 半徑的輕微重疊
+          if (md > bd) { bd = md; best = { ...c, s1, e1 }; if (md >= GAP - r * 0.65) ok = true; } // Allow layering without stacking whole targets.
         }
       }
       best ??= { x: Math.max(r, fr.width - r), y: r, s1: s0, e1: s0 + life0 };
@@ -521,12 +509,12 @@ export class KaijuBattle {
       placed.push({ x: best.x, y: best.y, r, s: tg.spawnMs, e: tg.endMs }); this.placedSep = Math.min(this.placedSep ?? 9999, bd);
       el.style.width = el.style.height = `${d}px`; el.style.left = `${best.x - r}px`; el.style.top = `${best.y - r}px`;
       if (!clash.wave && !tg.fake && tg.spawnMs < 500) { el.classList.add('out'); el.style.setProperty('--ox', `${fr.width / 2 - best.x}px`); el.style.setProperty('--oy', `${fr.height / 2 - best.y}px`); }
-      if (tg.fake) v.targets.prepend(el);
-      else v.targets.appendChild(el);
+      v.targets.appendChild(el);
       const en = { tg, el, hit: false, cpu: false, cpuAt: Infinity, done: false, shown: false };
-      el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button === 0) this.hitTarget(en); });
+      el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button === 0) this.tapOrbAt(e); });
       ents.push(en);
     });
+    ents.sort((a,b) => a.tg.spawnMs - b.tg.spawnMs || a.tg.i - b.tg.i);
     const jobs = cpuClash(m, ents.map(en => en.tg));
     const byId = new Map(ents.map(en => [en.tg.i, en]));
     for (const job of jobs) if (job.judge === 'hit') byId.get(job.i).cpuAt = job.atMs;
@@ -536,7 +524,7 @@ export class KaijuBattle {
     v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing');
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
-    let quakeIdx = 0;
+    let quakeIdx = 0, appearOrder = 0;
     const tick = (c) => {
       const e = c - start;
       const surge = clash.surge;
@@ -545,6 +533,8 @@ export class KaijuBattle {
         const { tg } = en; if (en.done) continue;
         if (!en.shown && e >= tg.spawnMs) {
           en.shown = true;
+          en.order = ++appearOrder;
+          en.el.style.zIndex = en.order;
           // Start the minimum reaction window on the frame that shows the orb.
           en.cpuAt = Math.max(en.cpuAt, e + m.sh.cpu.pressure.minReactionMs);
           en.el.classList.add('on');
@@ -583,6 +573,15 @@ export class KaijuBattle {
     this.v.world.style.transform = `translate(${(Math.random() * 2 - 1) * 8}px,${(Math.random() * 2 - 1) * 8}px)`;
     this.timers.push({ at: this.clock + 250, res: () => { this.v.world.style.transform = ''; } });
     for (const en of ents) if (en.shown && !en.done) { en.el.style.translate = `${(Math.random() * 2 - 1) * px}px ${(Math.random() * 2 - 1) * px}px`; this.timers.push({ at: this.clock + 400, res: () => { en.el.style.translate = ''; } }); }
+  }
+  tapOrbAt(event) {
+    if (this.userPaused || !this.cur) return;
+    const elapsed = this.clock - this.cur.start;
+    const eligible = this.cur.ents.filter(en => en.shown && !en.done && elapsed <= en.tg.endMs && elapsed < en.cpuAt);
+    const sampleRadius = event.pointerType === 'touch' ? 20 : 10;
+    const target = pickOrbAt(eligible.map(en => ({rect:en.el.getBoundingClientRect(),target:en})),
+      event.clientX, event.clientY, sampleRadius);
+    if (target) this.hitTarget(target);
   }
   hitTarget(en) {
     if (this.userPaused || !this.cur || en.done || !en.shown || !this.cur.ents.includes(en)) return;
@@ -745,7 +744,7 @@ export class KaijuBattle {
     else this.bifangModel?.setDefeated();
     v.end.innerHTML = `<span>${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</span><div><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t(!this.evaluating && m.over === 'win' && (this.form || this.interlude) ? 'story.continue' : 'dev.kaiju.exit')}</button></div>`;
     if (this.evaluating) renderScore(v.end,this,this.foe);
-    v.end.querySelector(this.evaluating && m.over === 'lose' ? '[data-a=retry]' : '[data-a=exit]').focus({ preventScroll: true });
+    v.end.querySelector(m.over === 'lose' ? '[data-a=retry]' : '[data-a=exit]').focus({ preventScroll: true });
     v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });
     v.end.querySelector('[data-a=exit]').addEventListener('click', () => this.stop());
   }

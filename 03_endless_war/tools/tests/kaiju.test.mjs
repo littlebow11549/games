@@ -3,11 +3,11 @@ import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-import { createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
+import { pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
 const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; return d; };
-const mk = (o = {}) => createMatch({ data: quiet(), seed: 7, ...o });
+const mk = (o = {}) => createMatch({ data: quiet(), seed: 7, counterRng: () => 1, ...o });
 const hits = (m, j) => m.clash.targets.filter((x) => !x.fake).map((x) => ({ i: x.i, atMs: x.spawnMs, judge: typeof j === 'function' ? j(x) : j }));
 const cH = (m, j) => hits(m, j);
 const clash = (m, pj, cj) => { planClash(m); return resolveClash(m, hits(m, pj), { cHits: cH(m, cj) }); };
@@ -25,7 +25,7 @@ test('點擊區：大中小三種、命中即 1 分、無毫秒判定、散布�
     const m = mk({ seed }); const c = planClash(m);
     assert.ok(c.n >= DATA.shared.clash.targetsMin && c.n <= DATA.shared.clash.targetsMax + 3);
     for (const t of c.targets) {
-      sizes.add(`${t.size}${t.px}`); { const sz = DATA.shared.clash.sizes[t.size], L = t.endMs - t.spawnMs; assert.ok(L >= Math.floor(sz.lifeMin * 0.99) && L <= Math.ceil(sz.lifeMax * 1.21) && t.endMs <= DATA.shared.clash.durationMs + 2000); } assert.equal('hitMs' in t, false);
+      sizes.add(`${t.size}${t.px}`); { const sz = t.fake ? {lifeMin:950,lifeMax:1350} : DATA.shared.clash.sizes[t.size], L = t.endMs - t.spawnMs; assert.ok(L >= Math.floor(sz.lifeMin * 0.99) && L <= Math.ceil(sz.lifeMax * 1.21) && t.endMs <= DATA.shared.clash.durationMs + 2000); } assert.equal('hitMs' in t, false);
       assert.ok(!(t.x < 0.14 && t.y > 0.8)); minX = Math.min(minX, t.x); maxX = Math.max(maxX, t.x); minY = Math.min(minY, t.y); maxY = Math.max(maxY, t.y);
     }
   }
@@ -47,13 +47,13 @@ test('狀態機：順序固定、亂序丟錯', () => {
   endRound(m); assert.equal(m.phase, 'clash'); assert.equal(m.round, 1);
 });
 
-test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<70% 補 0', () => {
+test('計分與充能：命中 1 分、全中補 2；贏家 +1；全中補 2；<45% 補 0', () => {
   const m = mk(); const r = clash(m, 'hit', 'miss');
   assert.equal(r.p.score, m.clash.n); assert.equal(r.winner, 'p');
   assert.equal(m.p.energy, 2 + 1); assert.equal(m.c.energy, 0);
-  const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * 0.7) - 1;
+  const m2 = mk(); planClash(m2); const n = m2.clash.n; const k = Math.ceil(n * DATA.shared.charge.partialRatio) - 1;
   const r2 = resolveClash(m2, hits(m2, (x) => (x.i < k ? 'hit' : 'miss')), { cHits: cH(m2, 'miss') }); assert.equal(r2.p.charge, 0);
-  const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * 0.7);
+  const m3 = mk(); planClash(m3); const k3 = Math.ceil(m3.clash.n * DATA.shared.charge.partialRatio);
   assert.equal(resolveClash(m3, hits(m3, (x) => (x.i < k3 ? 'hit' : 'miss')), { cHits: cH(m3, 'miss') }).p.charge, 1);
 });
 
@@ -98,7 +98,6 @@ test('連擊：連贏 2 次下一招 +30%；連輸 2 次點擊區停留 +20%', (
   const m = mk();
   for (let i = 0; i < 2; i++) { clash(m, 'hit', 'miss'); chooseAction(m, 'wait'); resolveAttack(m, 'none'); endRound(m); }
   assert.equal(m.p.comboReady, true); assert.equal(m.c.widen, true);
-  assert.equal(m.playerAttacks, 0);
   clash(m, 'hit', 'miss'); m.p.energy = 5; m.c.energy = 1; const a = chooseAction(m, 'small'); assert.equal(a.damage, Math.round(12 * 1.3)); assert.equal(a.combo, true);
   resolveAttack(m, 'none'); endRound(m);
   const m2 = mk(); for (let i = 0; i < 2; i++) { clash(m2, 'miss', 'hit'); chooseAction(m2, 'wait'); resolveAttack(m2, 'none'); endRound(m2); }
@@ -131,7 +130,7 @@ test('整場自動跑：結束時有勝負、回合數合理、同種子結果�
 });
 
 test('狍鴞混入紅玉，朱厭震地兩次', () => {
-  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 3);
+  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 4);
   const z = mk(); planClash(z); assert.equal(z.clash.quakes.length, 2);
 });
 
@@ -148,8 +147,9 @@ test('五名支援、畢方重擊與最終形態採用正確演出，敵方不�
   }
 });
 
-test('巨靈反攻：連攻三招後只拿一回合，神焰、同分和實際點擊紀錄不衝突', () => {
-  const m = mk({kaijuIndex: 5}); m.divine = true;
+test('巨靈反攻：預先擲骰，實際點擊紀錄不灌分，仍有下一輪正常對拼', () => {
+  const rolls = [0.9,0.9,0.9,0.15,0.9];
+  const m = mk({kaijuIndex: 5,counterRng:() => rolls.shift()}); m.divine = true;
   for (const [winner, comeback] of [['p', false], ['p', false], ['p', false], ['c', true], ['p', false]]) {
     const r = clash(m, 'hit', 'miss');
     assert.equal(r.winner, winner); assert.equal(r.comeback, comeback);
@@ -250,7 +250,7 @@ test('正式與快速評測入口第一次更新 HUD 都是 0/0，不預充', as
 
 test('帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻與普通場不補能量', () => {
   for (const [divine,count,streak,expected] of [[true,3,0,true],[true,2,0,false],[true,3,3,false],[false,3,0,false]]) {
-    const m=mk({kaijuIndex:5}); m.divine=divine; m.playerAttacks=streak;
+    const m=mk({kaijuIndex:5,counterRng:() => streak ? 0 : 1}); m.divine=divine;
     let left=count;
     const r=clash(m,()=>left-- > 0 ? 'hit':'miss','miss');
     assert.equal(r.p.ok,count);
@@ -268,51 +268,52 @@ test('帝江真身首回合剛好三顆真寶珠即可按神焰爆發，反攻�
   }
 });
 
-test('逆神只在第五回合接絕望，連勝、全敗、平手和致死傷害都回溯', () => {
-  for (const winner of ['p','c',null]) {
-    const data=quiet();
-    data.kaiju[5].rewindRounds = 5;
+test('鏡身與逆神必須打到真正擊倒；五回合平手不推進，玩家致死也不回溯', () => {
+  for (const form of ['mirror','inverse']) for (const winner of ['p','c',null]) {
+    const data=quiet(); data.kaiju[5]=finalForm(data,form);
     const m=mk({data,kaijuIndex:5});
-    for(let i=1;i<=5;i++) {
-      const r=clash(m,winner==='p'?'hit':'miss',winner==='c'?'hit':'miss');
-      const expected = winner === 'p' && i === 4 ? 'c' : winner;
-      assert.equal(r.winner,expected);
-      if(expected) {
-        const defender = expected==='p'?m.c:m.p;
-        defender.hp=1;
+    for (let i=1;i<=6;i++) {
+      const side=i===6 ? winner:null;
+      assert.equal(clash(m,side==='p'?'hit':'miss',side==='c'?'hit':'miss').winner,side);
+      if (side) {
+        (side==='p'?m.c:m.p).hp=1;
         chooseAction(m,'small'); resolveAttack(m,'none');
-        assert.equal(defender.hp,0);
       }
-      const [event]=endRound(m);
-      assert.equal(event.type,'rewind');assert.equal(event.round,i);
-      assert.equal(m.p.hp,m.p.maxHp);assert.equal(m.c.hp,m.c.maxHp);
-      assert.equal(m.phase,i<5?'clash':'over');assert.equal(m.over,i<5?null:'despair');
+      endRound(m);
+      assert.equal(m.over,i<6||!side?null:side==='p'?'win':'lose');
     }
   }
 });
 
-test('每四招至少一擊來自敵方，平手及雙方蓄勢不會洗掉反攻', () => {
+test('逆神：從高於 1/3 跨線才回 10% 最大生命；低於門檻、玩家倒下或擊倒首領都不回溯', () => {
+  const data=quiet(); data.kaiju[5]={...finalForm(data,'inverse'),hp:100};
+  const m=mk({data,kaijuIndex:5});
+  function hit(hp, amount, winner='p') {
+    m.c.hp=hp;
+    clash(m,winner==='p'?'hit':'miss',winner==='c'?'hit':'miss');
+    chooseAction(m,'small');
+    m.action.damage=amount; m.c.energy=1; m.p.energy=1;
+    resolveAttack(m,'none');
+    return endRound(m).filter(x=>x.type==='rewindHeal');
+  }
+  assert.deepEqual(hit(46,12),[]);
+  assert.deepEqual(hit(34,4).map(x=>x.amount),[10]);assert.equal(m.c.hp,40);
+  assert.deepEqual(hit(40,12).map(x=>x.amount),[10]);assert.equal(m.c.hp,38);
+  assert.deepEqual(hit(39,26).map(x=>x.amount),[10]);
+  assert.deepEqual(hit(23,4),[]);
+  assert.deepEqual(hit(24,1,'c'),[]);
+  assert.deepEqual(hit(34,34),[]);
+  assert.equal(m.over,'win');
+});
+
+test('六戰反攻種子約 30%，普通回合與連續贏家無關', () => {
   for (const kaijuIndex of DATA.kaiju.keys()) {
-    const m = mk({kaijuIndex});
-    const act = (side, kind) => {
-      const r = clash(m, side==='p'?'hit':'miss', side==='c'?'hit':'miss');
-      if (r.winner) {
-        chooseAction(m, kind ?? cpuChoose(m));
-        resolveAttack(m, 'block');
-      }
-      endRound(m);
-      return r;
-    };
-    for (let cycle=0; cycle<2; cycle++) {
-      act('p','small'); act('p','wait'); act('c','wait'); act('p','small');
-      act(null); act('p','small');
-      assert.equal(m.playerAttacks,3);
-      m.c.energy = 0;
-      const result = act('p');
-      assert.equal(result.comeback,true);
-      assert.equal(m.playerAttacks,0);
+    let n=0;
+    for (let seed=0;seed<1000;seed++) {
+      const m=createMatch({data:DATA,kaijuIndex,seed});
+      if(planClash(m).comeback)n++;
     }
-    assert.equal(m.log.filter(e=>e.type==='attack').map(e=>e.who).join(''),'pppcpppc');
+    assert.ok(n>255 && n<345,n);
   }
 });
 
@@ -367,7 +368,7 @@ test('前四戰與鏡身保留配樂鋪陳，靜音時依戰鬥時鐘解除限�
 test('紅玉隨章節與 Boss 殘血量增加，青玉同步加量，CPU 只搶青玉', () => {
   for (let i = 0; i < 6; i++) {
     let initial;
-    for (const [hp,extra,traps] of [[1,0,i],[.3,3,i*2+2],[.15,6,i*3+4]]) {
+    for (const [hp,extra,traps] of [[1,0,DATA.kaiju[i].fakeTargets],[.3,3,DATA.kaiju[i].fakeTargets+1],[.15,6,DATA.kaiju[i].fakeTargets+3]]) {
       const m = mk({kaijuIndex:i});
       m.c.hp = m.c.maxHp * hp;
       const c = planClash(m);
@@ -403,7 +404,7 @@ test('蓄勢只讓敵方恢復 8% 最大生命，滿血封頂，玩家只集氣'
   }
 });
 
-test('決戰接話從鏡身兩輪到倒轉五輪，六人同場，戰況插話不吃掉下一輪',async()=>{
+test('決戰保留鏡身兩句、逆神五組開場對話，戰況插話不吃掉下一輪',async()=>{
   const {battleExchange} = await import('../../js/kaiju/stage.js');
   const {text} = readJson('data/story/review.zh-Hant.json');
   const m = mk({kaijuIndex:5});
@@ -431,7 +432,7 @@ test('決戰接話從鏡身兩輪到倒轉五輪，六人同場，戰況插話�
   m.log.push({type:'heal',round:m.round});
   assert.equal(cue(),'mirror.heal.0');
   m.round++;
-  m.playerAttacks=3;
+  m.lastCounter=true;
   assert.equal(cue(),'mirror.counter.0');
   m.round++;
   assert.equal(cue(),'mirror.banter.3');
@@ -469,12 +470,44 @@ test('六戰真珠至少停留 1.4 秒，殘血與 CPU 突發搶珠也保留反�
       const m = mk({kaijuIndex,difficulty,seed});
       if (seed % 2) m.c.hp = 1;
       const c = planClash(m);
-      assert.equal(c.durationMs, 6000);
+      assert.equal(c.durationMs, 8200);
       for (const j of cpuClash(m)) {
         const t = c.targets[j.i];
         assert.ok(t.endMs - t.spawnMs >= 1400 && t.endMs <= c.durationMs);
-        assert.ok(j.atMs >= t.spawnMs + 400 && j.atMs <= t.endMs);
+        if (j.judge === 'hit') assert.ok(j.atMs >= t.spawnMs + 750 && j.atMs < t.endMs);
       }
     }
   }
+});
+
+
+test('所有章節與最終三形態在殘血及最難設定仍提供可點真玉，CPU 不可搶光', () => {
+  for (const form of [null,'mirror','inverse','true']) for (const forced of [false,true]) {
+    const data=quiet(); if(form)data.kaiju[5]=finalForm(data,form);
+    for (const kaijuIndex of form?[5]:DATA.kaiju.keys()) for(let seed=0;seed<36;seed++){
+      const m=mk({data,kaijuIndex,seed,difficulty:'nightmare',counterRng:()=>forced?0:1});
+      if(seed%2)m.c.hp=1;
+      const c=planClash(m), targets=c.targets.filter(t=>!t.fake);
+      const cpu=cpuClash(m).filter(j=>j.judge==='hit');
+      assert.ok(targets.length >= 28 + (m.k.extraReal ?? 0));
+      assert.ok(c.traps > 0);
+      assert.ok(targets.length-cpu.length >= 16 + (m.k.extraReal ?? 0));
+      assert.ok(targets.length-cpu.length>=Math.ceil(targets.length*.46));
+      assert.ok(cpu.every(j=>j.atMs>=targets[j.i].spawnMs+750));
+    }
+  }
+});
+
+
+test('交疊精算有效點擊面積，再比中心距離；出現順序不影響判定', () => {
+  const orb=(left,top,width,order,target)=>({rect:{left,top,width,height:width},order,target});
+  const green=orb(0,0,100,1,'green'), red=orb(40,0,100,2,'red');
+  assert.equal(pickOrbAt([red,green],45,50,20),'green');
+  assert.equal(pickOrbAt([green,red],95,50,20),'red');
+  for(const order of [[red,green],[green,red]]) {
+    assert.equal(pickOrbAt(order,70,50,20),null);
+    assert.equal(pickOrbAt(order,65,50,20),'green');
+    assert.equal(pickOrbAt(order,75,50,20),'red');
+  }
+  assert.equal(pickOrbAt([green,red],1,1,20),null);
 });
