@@ -118,7 +118,7 @@ for (const button of document.querySelectorAll('[data-codex-open]')) button.addE
   if (!choices.size) mountChoices();
   root.showModal();
   showCharacter(selected,true);
-  select.focus({preventScroll:true});
+  root.querySelector('#codex-title').focus({preventScroll:true});
 });
 root.querySelector('[data-codex-close]').addEventListener('click',() => root.close());
 root.addEventListener('close',() => {++request;setZoom(false);if(opener?.isConnected) opener.focus({preventScroll:true});});

@@ -1,0 +1,82 @@
+/* DS audit: textual recruit controls and one equivalent station action.
+   Transaction rules, original art, banner tabs and five illustrated dock items stay intact. */
+#panel[data-screen="draw"] #panel-body .copy p {
+  color: var(--sj-muted,#d9c8e3);
+}
+#panel[data-screen="draw"] #panel-body .pool-odds ul small {
+  color: var(--sj-muted,#d9c8e3);
+}
+#panel[data-screen="draw"] #panel-body .pool-odds > summary {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  align-content: center;
+  padding-block: 7px;
+}
+#panel[data-screen="draw"] #panel-body .source-link,
+#panel[data-screen="history"] #panel-body button[data-open="draw"],
+#panel[data-screen="history"] #panel-body .wish-history [data-view-art],
+#panel #panel-body .result-landing :is(.result-guide,.result-pool-link),
+dialog.summon-journal .journal-guide {
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--ds-rim-quiet,#9584a8);
+  border-radius: 7px;
+  background: var(--ds-plate-quiet,#37304e);
+  color: var(--ds-text-quiet,#f6eafa);
+  text-shadow: none;
+  line-height: 1.2;
+  text-decoration: none;
+}
+#panel[data-screen="draw"] #panel-body .source-link {
+  margin: 2px 0;
+}
+#panel[data-screen="draw"] #panel-body .pool-odds [data-hero-guide] {
+  white-space: nowrap;
+}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body .atlas-tabs {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 5px;
+}
+#panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body .atlas-tabs button {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: clamp(.75rem,3.65vw,.86rem);
+  white-space: nowrap;
+}
+#panel #panel-body .recruit-rates-lead {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#panel #panel-body .recruit-rate-name {
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: nowrap;
+}
+#station-menu .station > button[data-pet-open] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 5px 11px;
+  color: var(--ds-text-quiet,#f6eafa);
+  background: var(--ds-plate-quiet,#37304e);
+  border: 1px solid #17121f;
+  border-radius: 999px;
+  box-shadow: 0 2px #110d1b,inset 0 0 0 2px var(--ds-rim-quiet,#9584a8),inset 0 0 0 4px #272132;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: none;
+}
+#station-menu .station > button[data-pet-open]::before { content: none; clip-path: none; }
+#station-menu .station > button[data-pet-open]:focus-visible {
+  outline: 2px solid var(--sj-focus,#a6f2ea);
+  outline-offset: 2px;
+}

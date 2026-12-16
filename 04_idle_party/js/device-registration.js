@@ -88,7 +88,7 @@ export async function requireDevice(options) {
     status.textContent = '無法讀取本機資料，請確認瀏覽器允許網站儲存後重試。';
   }
   box.hidden = false;
-  button.focus({preventScroll:true});
+  box.querySelector("#device-title").focus({preventScroll:true});
   return new Promise(resolve => {
     button.onclick = async () => {
       button.disabled = true;

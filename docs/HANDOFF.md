@@ -1,5 +1,15 @@
 # 專案交接入口
 
+[《星之旅途》UI-DS03／04、19e 戰力與介面正式發布交接](handoffs/2026-12-16-star-journey-ds-live.md)
+
+[《星之旅途》UI-DS04 第二批共用彈窗與狀態（候選）](handoffs/2026-12-16-star-journey-ds-surfaces.md)
+
+[《星之旅途》UI-DS03 介面盤點第一批套用與金幣／星石確認（候選）](handoffs/2026-12-16-star-journey-ui-audit-fixes.md) · [全遊戲視覺總規格](../04_idle_party/VISUAL_SYSTEM.md)
+
+[《星之旅途》遠征戰力（候選）](handoffs/2026-12-16-star-journey-field-power.md) · [角色按鈕與圖鑑入口（候選）](handoffs/2026-12-16-star-journey-control-states.md)
+
+[《星之旅途》19e／15d、15e 戰力與全畫面角色詳情（候選）](handoffs/2026-12-16-star-journey-party-power-overlay.md)
+
 [《星之旅途》19e／15c 角色快捷與自動編隊位置（下一版候選）](handoffs/2026-12-16-star-journey-roster-quick-actions.md)
 
 [《星之旅途》19e／15b、15b-1 編隊控制與角色名牌（下一版候選）](handoffs/2026-12-16-star-journey-roster-controls.md)

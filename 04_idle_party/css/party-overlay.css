@@ -1,0 +1,105 @@
+/* 19e／15d–e: isolated character-preview overlay within the game's frame. */
+#panel #panel-body #hero-detail-modal[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: var(--frame-width);
+  height: var(--frame-height);
+  max-width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--sj-title);
+  background: var(--sj-bg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#hero-detail-modal::backdrop { background: #120d1de6; }
+#panel #panel-body #hero-detail-modal .hero-detail {
+  margin: 0;
+  padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  border: 0;
+  background: transparent;
+  gap: 10px;
+}
+#panel #hero-detail-modal .hero-detail-head {
+  position: sticky;
+  top: max(6px,env(safe-area-inset-top));
+  z-index: 3;
+  grid-template-columns: 62px minmax(0,1fr) 44px;
+  min-height: 86px;
+  gap: 8px;
+  box-shadow: 0 5px 14px #1712248c;
+}
+#panel #hero-detail-modal .hero-detail-head > img { width: 62px; height: 68px; }
+#panel #hero-detail-modal .hero-detail-kicker {
+  display: block;
+  color: var(--control-pink,#ff9ad2);
+  font-size: 10px;
+  letter-spacing: .06em;
+  margin-bottom: 3px;
+}
+#panel #hero-detail-modal .hero-detail-quick {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+  margin: 2px 0 0;
+}
+#panel #hero-detail-modal .hero-detail-quick button { white-space: nowrap; }
+#panel #hero-detail-modal .hero-detail-power {
+  color: var(--sj-title);
+  background: linear-gradient(130deg,#3c274d,#211932 78%);
+  border: 1px solid #7d5f91;
+  border-radius: 12px 4px 12px 4px;
+  padding: 10px;
+}
+#panel .hero-detail-power header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+#panel .hero-detail-power [data-character-power] {
+  color: #ffb1dd;
+  font-size: clamp(21px,6vw,28px);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+#panel .hero-detail-power dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 8px 0; gap: 5px; }
+#panel .hero-detail-power dl > div { background: #180f286e; border-radius: 6px; padding: 4px 6px; }
+#panel .hero-detail-power dt { color: var(--sj-muted); font-size: 11px; }
+#panel .hero-detail-power dd { margin: 1px 0 0; font-size: .88rem; font-variant-numeric: tabular-nums; }
+#panel .squad-power {
+  min-height: 32px;
+  display: flex;
+  align-items: baseline;
+  gap: .42rem;
+  margin: 0 0 7px;
+  padding: 4px 9px;
+  color: #302048;
+  background: #f5eef9;
+  border-left: 3px solid #ad488d;
+  border-radius: 2px 7px 7px 2px;
+  font-size: 12px;
+  font-weight: 750;
+}
+#panel .squad-power strong { color: #7e2667; font-size: 1.04rem; font-variant-numeric: tabular-nums; }
+#panel .squad-power small { margin-left: auto; white-space: nowrap; color: #524565; }
+#panel #hero-detail-modal .hero-detail-healing {
+  padding: 10px;
+  border: 1px solid #427e78;
+  border-radius: 12px 4px 12px 4px;
+  background: linear-gradient(125deg,#244d48,#192e39);
+}
+#panel .hero-detail-healing header,
+#panel .hero-detail-healing li > b { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+#panel .hero-detail-healing header span,
+#panel .hero-detail-healing li > b span { color: #c3f0e4; font-size: 11px; white-space: nowrap; }
+#panel .hero-detail-healing ul { display: grid; gap: 5px; list-style: none; margin: 7px 0 5px; padding: 0; }
+#panel .hero-detail-healing li { background: #101f2d75; border-radius: 6px; padding: 6px; }
+#panel .hero-detail-healing b { font-size: .82rem; }
+#panel .hero-detail-healing p { color: #daf5ec; font-size: .76rem; margin: 4px 0 0; }

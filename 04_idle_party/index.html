@@ -3,7 +3,7 @@
 <head>
 <meta name="application-version" content="20261215-R3.5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261216-roster-quick3"></script>
+<script src="js/gm-entry.js?v=20261216-ds-live1"></script>
 <script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -12,24 +12,26 @@
 <link rel="stylesheet" href="css/control-system.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/side-expeditions.css?v=20261216-dungeon-reset10"><link rel="stylesheet" href="css/equipment.css?v=20261215-R3.5"><link rel="stylesheet" href="css/battle-skills.css?v=20261215-R3.3"><link rel="stylesheet" href="css/summon-journal.css?v=20261216-next1">
 <link rel="stylesheet" href="css/card-viewer.css?v=20261216-artfill1">
-  <link rel="stylesheet" href="css/device-registration.css?v=20261215-c16-enroll">
+<link rel="stylesheet" href="css/party-overlay.css?v=20261216-party-v2a">
+  <link rel="stylesheet" href="css/device-registration.css?v=20261216-ds-dialog1">
 <link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-hud-button-pair1">
 <link rel="stylesheet" href="css/enemy-target.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/field-power.css?v=20261216-fieldpower1">
 <link rel="stylesheet" href="css/field-skills-r3.css?v=20261216-skill-mode1">
 <link rel="stylesheet" href="css/material-expeditions.css?v=20261216-dungeon-reset10">
 <link rel="stylesheet" href="css/world-route.css?v=20261215-main100a">
 <link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-resume-intro1">
 <link rel="stylesheet" href="css/ui-guide-tokens.css?v=20261215-R3.3">
-<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261215-R3.3">
+<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-surfaces2">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261216-hero-ds2">
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
-<link rel="stylesheet" href="css/gate-codex.css?v=20261216-codex-names1">
-<script type="module" src="js/gate-codex.js?v=20261216-frostbear1"></script>
-<link rel="stylesheet" href="css/review-entry.css?v=20261216-review-equal1">
+<link rel="stylesheet" href="css/gate-codex.css?v=20261216-surfaces2">
+<script type="module" src="js/gate-codex.js?v=20261216-surfaces2"></script>
+<link rel="stylesheet" href="css/review-entry.css?v=20261216-ds-dialog1">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
-<link rel="stylesheet" href="css/design-system.css?v=20261216-roster-quick3"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script></head>
+<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-dialog1"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-surfaces2"><script defer src="js/pet-panel.js?v=20261216-surfaces2"></script><link rel="stylesheet" href="css/design-system-audit-fixes.css?v=20261216-audit-v1"><link rel="stylesheet" href="css/design-system-outcomes.css?v=20261216-outcomes1"></head>
 <body class="entry-active">
 <dialog id="portrait-lock" aria-labelledby="portrait-lock-title" aria-describedby="portrait-lock-copy">
   <div class="portrait-lock-card">
@@ -42,10 +44,10 @@
 <div class="entry-stage">
   <header class="entry-top"><a id="entry-home" href="../?game=star-journey">‹ 返回遊戲中心</a><span id="entry-mode" hidden>評測存檔</span><button class="entry-codex" type="button" data-codex-open aria-haspopup="dialog">星門人物誌</button><button id="entry-music" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 播放音樂</button></header>
   <section id="device-enrollment" class="device-enrollment" aria-labelledby="device-title" hidden>
-    <small>星之旅途 · 新賽季</small><h1 id="device-title">登記遊玩編號</h1>
+    <small>星之旅途 · 新賽季</small><h1 id="device-title" tabindex="-1">登記遊玩編號</h1>
     <p class="device-explainer">本季從霧嶺古道重新出發。登記後，這個瀏覽器會保存專屬遊玩編號，供 GM 派發星石。成功進入遠征的時間會留在裝置紀錄 90 天，不公開。</p>
     <p>請保留此網站的瀏覽器資料。換瀏覽器或清除資料，遊玩編號也會改變。</p>
-    <button type="button" id="device-register">登記此裝置</button><p role="status" aria-live="polite"></p>
+    <button type="button" id="device-register" class="ds-action ds-action--enrollment">登記此裝置</button><p role="status" aria-live="polite"></p>
   </section>
   <div id="entry-content" hidden>
     <h1 class="entry-mark"><img src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途" width="768" height="349"></h1>
@@ -60,15 +62,31 @@
   </div>
 </div>
 </dialog>
-<dialog id="review-confirm" aria-labelledby="review-confirm-title" aria-describedby="review-confirm-summary">
+<dialog id="review-confirm" class="ds-confirm" aria-labelledby="review-confirm-title" aria-describedby="review-confirm-summary">
   <form method="dialog">
-    <h2 id="review-confirm-title">進入評測模式？</h2>
-    <p id="review-confirm-summary">評測版使用獨立存檔，不影響正式進度與星石。</p>
-    <div class="drawer-controls"><button value="cancel" autofocus>取消</button><button value="enter" class="gold">進入評測</button></div>
+    <header class="dialog-head"><h2 id="review-confirm-title" tabindex="-1" autofocus>進入評測模式？</h2></header>
+    <div class="ds-confirm-body"><p id="review-confirm-summary">評測版使用獨立存檔，不影響正式進度與星石。</p>
+    <div class="drawer-controls"><button value="cancel" class="ds-action ds-action--quiet">取消</button><button value="enter" class="ds-action ds-action--primary">進入評測</button></div></div>
   </form>
 </dialog>
-<dialog id="gate-codex" aria-labelledby="codex-title">
-  <div class="codex-head"><h2 id="codex-title">星門人物誌</h2><button data-codex-close type="button">關閉</button></div>
+<dialog id="transaction-confirm" class="ds-confirm" aria-labelledby="transaction-title" aria-describedby="transaction-outcome">
+  <form method="dialog">
+    <header class="dialog-head"><h2 id="transaction-title" data-confirm-title tabindex="-1" autofocus></h2></header>
+    <div class="ds-confirm-body">
+      <p id="transaction-outcome"><strong data-confirm-subject></strong><br><span data-confirm-outcome></span></p>
+      <dl class="ds-confirm-quote">
+        <div><dt>本次使用</dt><dd data-confirm-cost></dd></div>
+        <div><dt>確認後剩餘</dt><dd data-confirm-balance></dd></div>
+      </dl>
+      <div class="ds-confirm-actions">
+        <button type="submit" value="cancel" class="ds-action ds-action--quiet">取消</button>
+        <button type="submit" value="approve" class="ds-action ds-action--primary" data-confirm-action></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+<dialog id="gate-codex" class="ds-surface-modal" aria-labelledby="codex-title">
+  <div class="codex-head dialog-head"><h2 id="codex-title" tabindex="-1">星門人物誌</h2><button class="ds-action ds-action--quiet" data-codex-close type="button">關閉</button></div>
   <div class="codex-roster-bar">
     <label for="codex-roster-select">現役角色 <span id="codex-roster-count"></span></label>
     <select id="codex-roster-select" aria-label="選擇現役角色"></select>
@@ -112,6 +130,7 @@
   <div class="enemy-heading"><b id="enemy-name"></b><span id="enemy-tell"></span></div>
   <progress id="enemy-hp" aria-label="敵方剩餘生命" max="1" value="1"></progress>
   <span id="enemy-health-percent" aria-hidden="true"></span>
+  <span id="enemy-power" role="group" aria-label="敵方戰力" hidden>戰力 <b></b></span>
   <p id="pet-combat-alert" role="status" hidden>霧翼示警：敵人正在蓄力</p>
 </section>
 <div id="level-up" role="status" hidden></div>
@@ -139,7 +158,7 @@
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
   <nav class="station" aria-label="驛站服務"><button data-open="expeditions">獨立副本</button><button data-open="material">素材副本</button><button data-open="daily">每日補給</button><button data-open="training">隊員養成</button><button data-open="armory">隊員裝備</button><button class="pet-open" type="button" data-pet-open aria-haspopup="dialog" aria-controls="pet-dialog">寵物</button><button data-open="archive">角色圖鑑</button><button type="button" data-codex-open aria-haspopup="dialog">星門人物誌</button><button data-open="help">操作說明</button></nav>
-  <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
+  <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button class="ds-action ds-action--primary" data-action="skipElite">挑戰精英</button></div>
 </section>
 </dialog>
 <dialog id="memory-reset-dialog" aria-labelledby="memory-reset-title" aria-describedby="memory-reset-description">
@@ -161,19 +180,19 @@
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
 
-<dialog id="pet-dialog" aria-labelledby="pet-title">
-  <header class="pet-header"><h2 id="pet-title">寵物</h2><button type="button" data-pet-close>關閉</button></header>
+<dialog id="pet-dialog" class="ds-surface-modal" aria-labelledby="pet-title">
+  <header class="pet-header dialog-head"><h2 id="pet-title" tabindex="-1">寵物</h2><button class="ds-action ds-action--quiet" type="button" data-pet-close>關閉</button></header>
   <div class="pet-body">
-    <div class="pet-hero"><span class="pet-art" aria-hidden="true"></span><div><h3>遠征夥伴</h3><p>野外同行</p></div></div>
+    <div class="pet-hero ds-surface-region"><span class="pet-art" aria-hidden="true"></span><div><h3>遠征夥伴</h3><p>野外同行</p></div></div>
     <div class="pet-tabs" role="tablist" aria-label="寵物資訊">
       <button type="button" id="pet-skill-tab" role="tab" aria-selected="true" aria-controls="pet-skill">技能</button>
       <button type="button" id="pet-gear-tab" role="tab" aria-selected="false" aria-controls="pet-gear" tabindex="-1">裝備</button>
     </div>
-    <section id="pet-skill" role="tabpanel" aria-labelledby="pet-skill-tab" tabindex="0">
+    <section id="pet-skill" class="ds-surface-region" role="tabpanel" aria-labelledby="pet-skill-tab" tabindex="0">
       <h3>霧翼示警</h3><p>野外敵人開始蓄力時，自動提醒小隊。不改變傷害、蓄力時間或戰鬥數值。</p>
       <button type="button" id="pet-alert-toggle" aria-pressed="true">自動示警：開</button>
     </section>
-    <section id="pet-gear" role="tabpanel" aria-labelledby="pet-gear-tab" tabindex="0" hidden>
+    <section id="pet-gear" class="ds-surface-region" role="tabpanel" aria-labelledby="pet-gear-tab" tabindex="0" hidden>
       <h3>寵物裝備槽</h3><p class="pet-gear-empty">目前沒有可裝備的寵物裝備。</p><p>隊員裝備不會列在這裡。</p>
     </section>
   </div>

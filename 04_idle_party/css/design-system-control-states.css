@@ -1,0 +1,95 @@
+/* DS-01 action-state pass. Keep image cards, docks, rarity, selections,
+   reveal placeholders and cooldown/status controls outside this contract. */
+:root {
+  --ds-locked: #40334e;
+  --ds-locked-ink: #ede0f4;
+  --ds-locked-rim: #af96bd;
+  --ds-locked-inset: #2b2037;
+  --ds-locked-primary: #274943;
+  --ds-locked-primary-ink: #cef9e9;
+  --ds-locked-primary-rim: #81b7ab;
+  --ds-locked-primary-inset: #1b322f;
+  --ds-locked-primary-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23cef9e9' d='M12 2C13.1 8.1 15.9 10.9 22 12C15.9 13.1 13.1 15.9 12 22C10.9 15.9 8.1 13.1 2 12C8.1 10.9 10.9 8.1 12 2Z'/%3E%3C/svg%3E");
+}
+
+/* Same CTA treatment on the two quick actions and their single-target equivalent. */
+#panel #panel-body .hero-detail-quick :is([data-quick-train],[data-quick-gear]):enabled,
+#panel #panel-body .kit-armory [data-auto-equip]:not([data-auto-equip="party"]):enabled {
+  --ds-plate: var(--ds-plate-primary);
+  --ds-ink: var(--ds-text-primary);
+  --ds-rim: var(--ds-rim-primary);
+  --ds-mark: var(--ds-star);
+  --ds-secondary-plate: var(--ds-plate-primary);
+  --ds-secondary-ink: var(--ds-text-primary);
+  --ds-secondary-rim: var(--ds-rim-primary);
+}
+
+/* Disabled utility and transaction buttons share a readable dark plum skin. */
+:is(
+  #panel #panel-body :is([data-train-request],[data-train-cancel],[data-auto-cancel],[data-equip-weapon],[data-equip-gear],[data-sell-now],[data-confirm-pack],[data-banner-kind],[data-stone-draw],.ticket-draw,.journal-buy,.wish-history button,.archive-pager button,[data-side-sweep],[data-side-reset],[data-mat="materialReset"],[data-mat="materialSweep"],[data-mat="materialSweepAll"],[data-mat="materialExchange"]),
+  #panel #pool-order .pool-order-buttons button,
+  #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialSweep"],[data-mat="materialSweepAll"],[data-mat="materialReset"]),
+  #station-menu #refresh-device-credits,
+  dialog.summon-journal :is(.journal-buy,.journal-action,.journal-next,.journal-skip),
+  dialog.wish-reveal :is(.wish-next,.wish-skip)
+):disabled {
+  --ds-plate: var(--ds-locked);
+  --ds-ink: var(--ds-locked-ink);
+  --ds-rim: var(--ds-locked-rim);
+  --ds-stage-mark: var(--ds-chevron-light);
+  --ds-mark: var(--ds-chevron-light);
+  --ds-secondary-plate: var(--ds-locked);
+  --ds-secondary-ink: var(--ds-locked-ink);
+  --ds-secondary-rim: var(--ds-locked-rim);
+  --plate: var(--ds-locked);
+  --label: var(--ds-locked-ink);
+  --rim: var(--ds-locked-rim);
+  background: var(--ds-locked);
+  color: var(--ds-locked-ink);
+  border: 1px dashed var(--ds-locked-rim);
+  box-shadow: inset 0 0 0 2px var(--ds-locked-inset);
+  opacity: 1;
+  cursor: not-allowed;
+  text-shadow: none;
+}
+
+/* Muted teal keeps the unavailable action related to the mint active CTA.
+   Dashed border and lack of raised shadow differentiate it independently of hue. */
+:is(
+  #panel #panel-body .hero-detail-quick :is([data-quick-train],[data-quick-gear]),
+  #panel #panel-body :is([data-train-max],[data-train-approve],[data-auto-preview],[data-auto-apply],[data-auto-equip],[data-gear-kit],[data-claim-daily],[data-star-break]),
+  #panel #panel-body .side-route-row .side-enter,
+  #panel #panel-body .material-expeditions .mat-order [data-mat="materialStart"],
+  #panel #panel-body .material-expeditions [data-mat-basic]
+):disabled {
+  --ds-plate: var(--ds-locked-primary);
+  --ds-ink: var(--ds-locked-primary-ink);
+  --ds-rim: var(--ds-locked-primary-rim);
+  --ds-mark: var(--ds-locked-primary-mark);
+  --ds-stage-mark: var(--ds-locked-primary-mark);
+  --ds-secondary-plate: var(--ds-locked-primary);
+  --ds-secondary-ink: var(--ds-locked-primary-ink);
+  --ds-secondary-rim: var(--ds-locked-primary-rim);
+  --plate: var(--ds-locked-primary);
+  --label: var(--ds-locked-primary-ink);
+  --rim: var(--ds-locked-primary-rim);
+  background: var(--ds-locked-primary);
+  color: var(--ds-locked-primary-ink);
+  border: 1px dashed var(--ds-locked-primary-rim);
+  box-shadow: inset 0 0 0 2px var(--ds-locked-primary-inset);
+  opacity: 1;
+  cursor: not-allowed;
+  text-shadow: none;
+}
+
+/* Training retains the same two solid rims when funds disable it. */
+#panel #panel-body #hero-detail-modal .hero-detail-quick [data-quick-train]:disabled {
+  border:1px solid #17121f;
+  box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim),inset 0 0 0 4px #272132;
+}
+
+@media (forced-colors: active) {
+  :is(#panel #panel-body,#panel #pool-order,#station-menu,dialog.summon-journal,dialog.wish-reveal) button:disabled {
+    forced-color-adjust: auto;
+  }
+}

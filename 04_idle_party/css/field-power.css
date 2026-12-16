@@ -1,0 +1,37 @@
+/* 19e／15d-1: keep the monster's estimate on its existing enemy placard. */
+#enemy #enemy-power[hidden] {display:none}
+#enemy #enemy-power {
+  grid-column:4;
+  grid-row:2;
+  color:var(--target-gold,#ffe194);
+  white-space:nowrap;
+  justify-self:end;
+  font:750 10px/1.18 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#enemy #enemy-power b {color:inherit;font-size:1.08em}
+#enemy:has(#enemy-power:not([hidden])) {
+  grid-template-columns:34px minmax(23px,1fr) 32px max-content;
+  grid-template-rows:auto minmax(12px,auto);
+}
+#enemy:has(#enemy-power:not([hidden])) .enemy-heading {grid-column:2/-1}
+/* The old short-phone header could squeeze its title into a tall column,
+   pushing the enemy panel below the battlefield's clipping edge. */
+@media (max-width:360px) and (max-height:700px) {
+  html[data-party-v2] main .trail-header {
+    display:grid;grid-template-columns:minmax(100px,1fr) auto;align-items:center;
+    min-height:54px;gap:4px;padding-inline:8px;
+  }
+  html[data-party-v2] main .trail-header > div:first-child {min-width:0;padding-inline:7px 6px;}
+  html[data-party-v2] main #map-count {display:block;font-size:9px;white-space:nowrap;letter-spacing:0;}
+  html[data-party-v2] main .trail-header h1 {font-size:clamp(15px,4.8vw,17px);letter-spacing:0;white-space:nowrap;}
+  html[data-party-v2] main .trail-header > .trail-header-actions {padding:0 4px;gap:3px;}
+  html[data-party-v2] main .trail-header :is(#field-map,#retreat-station) {
+    min-height:44px;padding-inline:4px 6px;gap:3px;font-size:10px;
+  }
+  html[data-party-v2] main .trail-header :is(#field-map,#retreat-station)::after {width:8px;}
+  html[data-party-v2] #enemy:has(#enemy-power:not([hidden])) {
+    left:9px;transform:none;width:calc(100% - 18px);
+    grid-template-columns:25px minmax(23px,1fr) 28px max-content;
+  }
+}

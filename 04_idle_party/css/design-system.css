@@ -8,21 +8,21 @@
  --ds-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C13.1 8.1 15.9 10.9 22 12C15.9 13.1 13.1 15.9 12 22C10.9 15.9 8.1 13.1 2 12C8.1 10.9 10.9 8.1 12 2Z'/%3E%3C/svg%3E");
  --ds-filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v3l-7 7v4l-4 2v-6L3 7Z'/%3E%3C/svg%3E");
 }
-:is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
+:is(.ds-action,main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button) {
- --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-mark:var(--ds-chevron);
+ --ds-plate:var(--ds-action-plate,var(--ds-plate-standard));--ds-ink:var(--ds-action-ink,var(--ds-text-standard));--ds-rim:var(--ds-action-rim,var(--ds-rim-standard));--ds-mark:var(--ds-action-mark,var(--ds-chevron));
  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
  gap:6px;padding:5px 12px;border:1px solid #17121f;border-radius:999px;
  color:var(--ds-ink);background:var(--ds-plate);text-shadow:none;font-weight:900;font-style:italic;line-height:1.2;
  box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim),inset 0 0 0 4px #272132;
 }
-:is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
+:is(.ds-action,main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::before {
  content:none;clip-path:none;
 }
-:is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
+:is(.ds-action,main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::after {
  order:-1;content:"";position:static;flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;
@@ -46,11 +46,23 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 :is(#panel #panel-body .drawer-controls :is(.quiet,[data-cancel-pack]),#panel #panel-body .train-confirm [data-train-cancel]){
  --ds-plate:var(--ds-plate-quiet);--ds-ink:var(--ds-text-quiet);--ds-rim:var(--ds-rim-quiet);
 }
-:is(main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
+:is(.ds-action,main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button):disabled{
  --ds-plate:#3d3248;--ds-ink:#ddcfe5;--ds-rim:#87748c;opacity:1;
 }
+.ds-action--primary {
+ --ds-action-plate:var(--ds-plate-primary);--ds-action-ink:var(--ds-text-primary);--ds-action-rim:var(--ds-rim-primary);--ds-action-mark:var(--ds-star);
+}
+.ds-action--quiet {
+ --ds-action-plate:var(--ds-plate-quiet);--ds-action-ink:var(--ds-text-quiet);--ds-action-rim:var(--ds-rim-quiet);
+ --ds-action-mark:var(--ds-chevron-light,var(--ds-chevron));
+}
+.ds-action--enrollment {
+ --ds-action-plate:var(--sj-primary);--ds-action-ink:var(--sj-on-primary);
+ --ds-action-rim:var(--sj-title);--ds-action-mark:var(--ds-star);
+}
+.ds-action:focus-visible {outline:2px solid var(--sj-focus,#a6f2ea);outline-offset:2px}
 #station-menu #station-prep .station-prep-actions,#panel[data-screen="shop"] #panel-body .drawer-controls {display:flex;gap:7px;align-items:stretch}
 #station-menu #station-prep .station-prep-actions button,#panel[data-screen="shop"] #panel-body .drawer-controls button {flex:1 1 0}
 @media(max-width:350px) {

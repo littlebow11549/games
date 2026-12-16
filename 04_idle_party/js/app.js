@@ -1,21 +1,23 @@
+import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
+import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-frostbear1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-frostbear1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-ds-dialog1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-outcomes1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-quick3';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-colors1';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-frostbear1';
 import {openSession} from './session.js?v=20261216-frostbear1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-frostbear1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
@@ -24,7 +26,7 @@ import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-outcomes1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-artfill1';
 import {mountHeroGuide} from './archive-ui.js?v=20261216-artfill1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
@@ -36,6 +38,10 @@ import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
+const partyV2=!(preview||dev) || search.get('partyV2')!=='0';
+document.documentElement.toggleAttribute('data-party-v2',partyV2);
+if(partyV2) el('party-control-states').media='all';
+let rosterScroll=0;
 const rosterFilterKey=seasonKeys({dev,preview}).roster;
 let showUnowned=false;
 try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
@@ -153,6 +159,7 @@ function paint(view) {
   el('milestone-reward').textContent = routeNode && !routeNode.legacyCheckpoint ? '里程碑才給里程券' : '里程券 ×1';
   el('path-progress').value = Math.max(0,Math.min(100,100*(view.distance-start)/Math.max(1,goal-start)));
   el('enemy').hidden = !view.enemy || !started;
+  if(partyV2) renderFieldEnemyPower(el('enemy-power'),started ? view.enemy : null,view.stage);
   const warning = Boolean(started && playing && !view.stationShelter && !view.sideRun &&
     view.phase === 'battle' && view.enemy?.windup > 0);
   if (warning !== petWarning) {
@@ -254,9 +261,10 @@ function paint(view) {
     }
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
     const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId],view.coins,view.sideRun?.status,view.materialRun?.status,rosterQuickReceipt]):'';
+    const powerState=partyV2&&dialogMode==='roster'?JSON.stringify([view.recruitCopies,view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,detailOpen,detailState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -443,6 +451,17 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
+    if(partyV2 && !formationPreview?.ok){
+      const markup=renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,false,[],true);
+      const roster=b.querySelector(':scope>.sj-roster');
+      const scroll=b.scrollTop;
+      if(!roster) b.innerHTML=markup;
+      else if(lastRosterMarkup!==markup) roster.outerHTML=markup;
+      lastRosterMarkup=markup;
+      b.scrollTop=scroll;
+      renderPartyOverlay(b,v);
+      return;
+    }
     const expanded=b.querySelector('.hero-detail')?.dataset.inspected===inspectId?
       [...b.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
     b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);
@@ -462,7 +481,7 @@ function drawDialog(v) {
   }).join('');
   b.innerHTML = poolTabs('draw')+(result ? '' : '<div class="summon-banner recruit-framed" data-rarity="UR"><img src="'+cardArt('selevna')+'" alt="星宮・賽蕾芙娜"><div><small>常駐角色招募</small><h3>星圖相會</h3><p><b class="recruit-rank">UR</b>　星宮・賽蕾芙娜</p></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="selevna" aria-label="看星宮・賽蕾芙娜大圖"><span>看大圖</span></button></div>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
-    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map(h=>h.name).join('、')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
+    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map((h,i)=>'<span class="recruit-rate-name">'+h.name+(i===top.length-1?'':'、')+'</span>').join('')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
@@ -479,10 +498,59 @@ function resumeMarch() {
   if(dialogMode==='station')el('panel').close();
   started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
 }
+let lastRosterMarkup='';
+function closePartyOverlay(restore=false){
+  const modal=el('hero-detail-modal');
+  if(modal?.open)modal.close();
+  detailOpen=false;
+  if(restore && dialogMode==='roster'){
+    const body=el('panel-body');
+    body.scrollTop=rosterScroll;
+    body.querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
+  }
+}
+function renderPartyOverlay(body,v){
+  let modal=el('hero-detail-modal');
+  if(!modal){
+    modal=document.createElement('dialog');
+    modal.id='hero-detail-modal';
+    modal.setAttribute('aria-labelledby','hero-detail-title');
+    modal.addEventListener('cancel',event=>{
+      event.preventDefault();
+      closePartyOverlay(true);
+    });
+    body.append(modal);
+  }
+  if(!detailOpen){if(modal.open)modal.close();return;}
+  const expanded=modal.querySelector('.hero-detail')?.dataset.inspected===inspectId?
+    [...modal.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
+  const next=renderHeroOverlay(v,inspectId,expanded);
+  const dirty=modal._rendered!==next || modal._receipt!==rosterQuickReceipt;
+  if(dirty){
+    const focused=modal.contains(document.activeElement)?document.activeElement:null;
+    const focusKey=focused?.closest('[data-detail-fold]')?.dataset.detailFold;
+    const action=['data-close-hero-detail','data-quick-train','data-quick-gear'].find(key=>focused?.hasAttribute(key));
+    const scroll=modal.scrollTop;
+    modal.innerHTML=next;
+    modal._rendered=next;
+    modal._receipt=rosterQuickReceipt;
+    if(rosterQuickReceipt?.id===inspectId)modal.querySelector('[data-quick-receipt]').textContent=rosterQuickReceipt.message;
+    if(modal.open){
+      modal.scrollTop=scroll;
+      const control=action?modal.querySelector('['+action+']'):focusKey?modal.querySelector('[data-detail-fold="'+focusKey+'"] > summary'):null;
+      if(focused)(control&&!control.disabled?control:el('hero-detail-title'))?.focus({preventScroll:true});
+    }
+  }
+  if(!modal.open){
+    modal.showModal();
+    modal.scrollTop=0;
+    el('hero-detail-title')?.focus({preventScroll:true});
+  }
+}
 function openPanel(type,heroId=null){
   result=null;
   rosterQuickReceipt=null;
-  detailOpen=false;
+  closePartyOverlay();
   el('pool-order').hidden=true;
   el('pool-order').replaceChildren();
   if(type==='station')void syncDevice();
@@ -538,18 +606,27 @@ function act(type,payload={}){
     result={cards:r.results??[r],context:recruitContext(type,payload)};
     dialogSignature='';
   }
-  if (type==='topUp') { selectedPack=null; receipt=r.message; }
+  if (type==='topUp') { selectedPack=null; receipt={ok:r.ok,message:r.message}; }
   if(type==='bannerDraw'||type==='equipWeapon')dialogSignature='';
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
-  notice(r.message);paint(session.snapshot());
+  paint(session.snapshot());
+  const panelOpen=el('panel').open;
+  const localSide=panelOpen && dialogMode==='expeditions' && type.startsWith('side') && (!r.ok || type==='sideReset')
+    && showSideOutcome(el('panel-body'),r,type==='sideReset'&&r.ok?'副本次數已重置':undefined);
+  const localMaterial=panelOpen && dialogMode==='material' && type.startsWith('material')
+    && !!el('panel-body').querySelector('.mat-feedback[role="status"]')
+    && (!r.ok || ['materialSweep','materialSweepAll','materialReset','materialExchange'].includes(type));
+  const localShop=panelOpen && dialogMode==='shop' && type==='topUp'
+    && !!el('panel-body').querySelector('.shop-receipt[role="status"]');
+  if (!localSide && !localMaterial && !localShop) notice(r.message);
   if (drawn) {
     el('panel-body').scrollTop=0;
     showSummonReveal(r,el('panel'),result.context);
   }
   return r;
 }
-document.addEventListener('click',event=>{
+document.addEventListener('click',async event=>{
   const btn=event.target.closest('button');if(!btn||btn.disabled||!session)return;
   if(btn.hasAttribute('data-sell-report-ok')||btn.hasAttribute('data-sell-report-armory')){
     el('sell-report').close();
@@ -560,7 +637,19 @@ document.addEventListener('click',event=>{
   if(btn.dataset.viewArt) openCardViewer(ROSTER.find(hero => hero.id === btn.dataset.viewArt), btn);
   else if(btn.dataset.sideReset) {
     const quote={type:btn.dataset.sideReset,resets:Number(btn.dataset.resets),day:Number(el('panel-body').dataset.sideDay)};
-    if(event.detail<=1 && window.confirm('使用 '+DUNGEON_RESET_PRICE+' 星石，補回本關 5 次？'))act('sideReset',quote);
+    if (event.detail>1) return;
+    const subject=btn.closest('#side-region-detail')?.querySelector('.side-region-title')?.textContent || '目前副本';
+    const balance=session.snapshot().stones;
+    const accepted=await confirmSpend({title:'重置副本次數？',subject,outcome:'補回本關 5 次挑戰。',
+      cost:DUNGEON_RESET_PRICE,balance,currency:'星石',action:'確認重置',trigger:btn});
+    if(accepted && dialogMode==='expeditions' && el('panel').open) {
+      if(session.snapshot().stones!==balance){
+        if(!showSideOutcome(el('panel-body'),{tone:'warning',message:'星石餘額已變動，請重新確認。'},'請重新確認重置'))
+          notice('星石餘額已變動，請重新確認。');
+        return;
+      }
+      act('sideReset',quote);
+    }
   }
   else if(btn.dataset.sideSweep) act('sideSweep',{type:btn.dataset.sideSweep,count:Number(btn.dataset.count),difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
   else if(btn.dataset.sideStart) act('sideStart',{type:btn.dataset.sideStart,difficulty:el('panel-body').dataset.sideDifficulty,day:Number(el('panel-body').dataset.sideDay)});
@@ -578,8 +667,10 @@ document.addEventListener('click',event=>{
   } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
   else if(btn.dataset.inspect){
     rosterQuickReceipt=null;
+    if (partyV2) rosterScroll=el('panel-body').scrollTop;
     inspectId=btn.dataset.inspect;detailOpen=true;
     paint(session.snapshot());
+    if (partyV2) return;
     const detail=el('panel-body').querySelector('#hero-detail-title');
     detail?.focus({preventScroll:true});
     detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
@@ -593,8 +684,12 @@ document.addEventListener('click',event=>{
     if (btn.dataset.quickTrain) {
       const quote=getMaxTrainingQuote(view,id);
       if (!quote.ok || !quote.canTrain || !quote.levels) return;
-      if (!window.confirm('讓'+quote.name+'升至 Lv. '+money(quote.targetLevel)+'？將使用 '+money(quote.cost)+
-          ' 金幣，剩餘 '+money(quote.balance-quote.cost)+'。')) return;
+      const accepted=await confirmSpend({title:'確認一鍵養成？',subject:quote.name,
+        outcome:'升至 Lv. '+money(quote.targetLevel),cost:quote.cost,balance:quote.balance,
+        currency:'金幣',action:'確認養成',trigger:btn});
+      if(!accepted || dialogMode!=='roster' || !el('panel').open || !detailOpen || inspectId!==id)return;
+      const updated=session.snapshot();
+      if(updated.sideRun?.status==='battle' || updated.materialRun?.status==='battle')return;
       result=session.command('trainMax',quote);
     } else {
       result=session.command('autoEquip',{heroIds:[id]});
@@ -605,6 +700,7 @@ document.addEventListener('click',event=>{
     (fresh&&!fresh.disabled?fresh:el('hero-detail-title'))?.focus({preventScroll:true});
   }
   else if(btn.hasAttribute('data-close-hero-detail')){
+    if(partyV2){closePartyOverlay(true);return;}
     detailOpen=false;
     paint(session.snapshot());
     const card=el('panel-body').querySelector('[data-inspect="'+inspectId+'"]');
@@ -713,7 +809,7 @@ function setRosterFilter(show) {
 window.addEventListener('storage', event=>{
   if(event.key===rosterFilterKey || event.key===null) setRosterFilter(event.newValue==='yes');
 });
-el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;detailOpen=false;});
+el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;closePartyOverlay();});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function syncDevice() {
@@ -802,7 +898,7 @@ async function boot(){
     const field=!el('memory-reset-dialog').open && (current.sideRun ? dialogMode==='expeditions' && el('panel').open : playing && !current.stationShelter && !reviewingFormation && !trainer?.confirming && dialogMode!=='expeditions');
     if (!document.documentElement.hasAttribute('data-portrait-locked') &&
         (field || current.materialRun?.status === 'battle') &&
-        !el('memory-reset-dialog').open && !entry.open && !document.hidden) session.tick(dt,{field});
+        !el('memory-reset-dialog').open && !el('transaction-confirm').open && !entry.open && !document.hidden) session.tick(dt,{field});
     const v=session.snapshot();
     if (!document.hidden && !entry.open && !v.stationShelter) scene.render(v,now/1000);
     if(now-lastHud>90){paint(v);lastHud=now;}

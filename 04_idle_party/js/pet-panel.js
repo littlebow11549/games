@@ -21,7 +21,7 @@
   });
   if(focus)tabs[i].focus({preventScroll:true});
  }
- opener.addEventListener('click',()=>{if(!dlg.open){dlg.showModal();select(index)}});
+ opener.addEventListener('click',()=>{if(!dlg.open){dlg.showModal();select(index,false);dlg.querySelector('#pet-title').focus({preventScroll:true})}});
  dlg.querySelector('[data-pet-close]').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('close',()=>{if(opener.getClientRects().length)opener.focus({preventScroll:true})});
  for(const [i,tab] of tabs.entries()){
