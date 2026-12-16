@@ -1,6 +1,6 @@
-import {renderEquippedSummary} from './arsenal-ui.js?v=20261216-frostbear1';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261216-role-r07a';
 import {rosterCapacity} from './recruit-capacity.js?v=20261216-next1';
-import {renderSkillBook} from './battle-skills-ui.js?v=20261216-frostbear1';
+import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
 import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261216-frostbear1';
 
@@ -68,9 +68,41 @@ function renderHeroDetail(v,hero,q,expanded,overlay=false) {
     (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果</summary>'+renderBreakthrough(v,hero)+'</details>':'')+
     (overlay?'':'<button type="button" class="hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button>')+'</section>';
 }
-export function renderHeroOverlay(v,id,expanded=[]) {
+const role07Safe=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const role07Mark={primary:'一',secondary:'二',ultimate:'奧',passive:'被'};
+function renderRole07(v,hero,q,expanded) {
+  const e=role07Safe, owned=q.ok;
+  const blocked=v.readOnly||v.phase==='battle'||v.sideRun?.status==='battle'||v.materialRun?.status==='battle';
+  const reason=blocked?(v.readOnly?'目前為唯讀，無法變更。':'戰鬥中，請於整備時調整。'):q.message;
+  const rating=characterPower(v,hero.id,q);
+  const {stars,nextCopies,copies}=getBreakthrough(v,hero);
+  const open=key=>expanded.includes(key)?' open':'';
+  const talent=getHeroSkills(hero);
+  const stats=rating?'<dl class="role07-stats"><div><dt>角色戰力</dt><dd data-character-power="'+rating.score+'">'+num(rating.score)+'</dd></div>'+
+    [['普攻',rating.attack],['生命',rating.maxHp],['守備',rating.guard]].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+num(value)+'</dd></div>').join('')+'</dl>':'';
+  return '<section class="hero-detail role07" data-inspected="'+e(hero.id)+'" aria-labelledby="hero-detail-title">'+
+    '<div class="role07-stage"><button type="button" class="role07-art" data-view-art="'+e(hero.id)+'" aria-haspopup="dialog" aria-label="看'+e(hero.name)+'大圖"><img src="'+cardArt(hero.id)+'" alt=""></button>'+
+    '<span class="role07-caption">角色詳情</span><button type="button" class="role07-x" data-close-hero-detail aria-label="關閉角色詳情">×</button>'+
+    '<div class="role07-side"><header class="role07-id"><div><b class="recruit-rank">'+e(hero.rarity)+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+e(hero.role)+'</span></div>'+
+      '<h3 id="hero-detail-title" tabindex="-1">'+e(hero.name)+'</h3><div class="role07-level"><b>'+(owned?'Lv.'+num(q.level):'尚未招募')+'</b>'+
+      (owned?'<span aria-label="突破 '+stars+' 星">'+('✦'.repeat(stars)+'◇'.repeat(7-stars))+'</span>':'')+'</div></header>'+
+    '<div class="role07-board"><div class="role07-tabs" role="group" aria-label="角色資料分頁"><button type="button" data-role-tab="info" aria-pressed="true">資訊</button><button type="button" data-role-tab="pet" aria-pressed="false">靈寵</button></div>'+
+    '<div data-role-tab-panel="info">'+stats+
+      '<section class="role07-skills" aria-label="角色招式"><h4>角色技能</h4><div class="role07-skill-row">'+talent.map(skill=>'<button type="button" aria-label="'+e(skill.name)+'" aria-pressed="false" data-role-skill="'+e(skill.id)+'" data-role-skill-name="'+e(skill.name)+'">'+
+      (renderSkillIcon(hero.id,skill.id)||'<span aria-hidden="true">'+role07Mark[skill.id]+'</span>')+'</button>').join('')+
+      '</div><p data-role-skill-name-readout aria-live="polite"></p></section></div><p data-role-tab-panel="pet" hidden class="role07-pet">靈寵位置預留</p></div>'+
+    (owned?'<div class="role07-actions"><button type="button" data-quick-train="'+e(hero.id)+'"'+(blocked||!q.canTrain?' disabled':'')+'>一鍵養成</button><button type="button" data-quick-gear="'+e(hero.id)+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>':'')+
+    '</div></div>'+
+    (owned?renderRoleEquipmentRail(v,hero,blocked)+'<p class="role07-receipt" data-quick-receipt role="status">'+e(reason ?? '')+'</p>':'<p class="role07-receipt">尚未招募，沒有突破進度或穿戴裝備。</p>')+
+    renderHealingValue(hero,v)+
+    '<details class="hero-detail-extra" data-detail-fold="skills"'+open('skills')+'><summary>招式說明</summary><div class="atlas-skill">'+renderSkillBook(hero,starPassives(v,hero.id).cooldown)+'</div></details>'+
+    (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果 · '+stars+' 星</summary><p>'+(nextCopies?'距 '+(stars+1)+' 星還差 '+Math.max(0,nextCopies-copies)+' 張':'同角色累計招募 '+copies+' 張')+'</p>'+renderBreakthrough(v,hero)+'</details>':'')+'</section>';
+}
+export function renderHeroOverlay(v,id,expanded=[],role07=false) {
   const hero=ROSTER.find(h=>h.id===id);
-  return hero?renderHeroDetail(v,hero,getTrainingQuote(v,id),expanded,true):'';
+  if(!hero)return '';
+  const quote=getTrainingQuote(v,id);
+  return role07?renderRole07(v,hero,quote,expanded):renderHeroDetail(v,hero,quote,expanded,true);
 }
 export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned, detailOpen=false, expanded=[],overlay=false) {
   const seat=v.party[slot];

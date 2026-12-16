@@ -124,10 +124,10 @@ function effect(item) {
 }
 
 // Read-only exact loadout for the card inspector. Do not include spare gear.
-export function renderEquippedSummary(view,hero) {
+function equippedRows(view,hero) {
   const weapons=getArmory(view);
   const gear=getGearStock(view);
-  const rows=kitSlots.map(slot=>{
+  return kitSlots.map(slot=>{
     const weapon=slot.id==='weapon';
     const copy=weapon?view.equippedWeapons?.[hero.id]:view.equippedGear?.[slot.id]?.[hero.id];
     const items=weapon?weapons:gear.filter(item=>item.slot===slot.id);
@@ -137,8 +137,11 @@ export function renderEquippedSummary(view,hero) {
       const n=Number(copy.slice(prefix.length));
       return Number.isSafeInteger(n)&&n>0&&n<=item.count&&copy===prefix+n;
     });
-    return {slot,item};
+    return {slot,item,copy};
   });
+}
+export function renderEquippedSummary(view,hero) {
+  const rows=equippedRows(view,hero);
   const count=rows.filter(row=>row.item).length;
   return '<section class="hero-detail-gear" aria-label="目前裝備"><header><h4>目前裝備</h4><span>'+count+'／6 件</span></header><ul>'+
     rows.map(({slot,item})=>'<li data-detail-slot="'+slot.id+'" data-equipped="'+Boolean(item)+'">'+
@@ -151,6 +154,22 @@ function gearAction(item, copyId, target, label, locked) {
   return '<span data-armory-row><input type="hidden" data-equip-hero value="' + safe(target) + '"><button type="button" data-equip-' +
     (item.slot === 'weapon' ? 'weapon' : 'gear') + '="' + safe(copyId) + '"' + (locked ? ' disabled' : '') +
     ' aria-label="' + safe(label + ' ' + item.name) + '">' + safe(label) + '</button></span>';
+}
+
+export function renderRoleEquipmentRail(view,hero,blocked) {
+  const rows=equippedRows(view,hero);
+  const count=rows.filter(({item})=>item).length;
+  const selected=rows.find(({item})=>item)?.slot.id ?? rows[0].slot.id;
+  return '<section class="role07-loadout" aria-label="目前裝備"><header><h4>目前裝備　'+count+'／6</h4><span data-role-gear-hint>左滑看更多　›</span></header>'+
+    '<ul class="role07-gear" data-role-gear-row tabindex="0" aria-label="武器、頭飾、披肩、手套、鞋靴、護符">'+rows.map(({slot,item,copy})=>{
+      const active=slot.id===selected;
+      return '<li data-role-slot="'+safe(slot.id)+'" data-equipped="'+Boolean(item)+'" class="'+(active?'is-selected':'')+'">'+
+        '<button type="button" class="role07-gear-pick" data-role-gear-pick="'+safe(slot.id)+'" aria-pressed="'+active+'" aria-label="'+safe(slot.label+'・'+(item?item.name:'未裝備'))+'">'+
+        '<span class="role07-gear-art">'+(item?gearArt({...item,slot:slot.id}):'<i aria-hidden="true">◇</i>')+
+        '<em>'+(item?'裝備中':'空槽')+'</em></span><strong>'+safe(item?.name ?? slot.label)+'</strong>'+
+        '<small>'+safe(slot.label+(item?' · '+item.rarity:''))+'</small>'+(item&&effect(item)?'<small>'+safe(effect(item))+'</small>':'')+'</button>'+
+        (item?gearAction({...item,slot:slot.id},copy,'','卸下',blocked):'<small class="role07-empty">未裝備</small>')+'</li>';
+    }).join('')+'</ul></section>';
 }
 
 function bagPanel(view) {
