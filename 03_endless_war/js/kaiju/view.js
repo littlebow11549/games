@@ -52,40 +52,30 @@ function supportSeal(hero) {
 }
 
 // Floor, ambient bolts and aura stay behind the actors; sparks and speed lines screen over them.
-function clashMedia(world, player) {
+function clashMedia(world, player, field) {
   const layer = document.createElement('div');
   layer.className = 'kj-clash-media';
   layer.setAttribute('aria-hidden','true');
-  // Pin 5879123091: this copy is a round backdrop in the world layer, behind the separate orb field.
-  const backdropSheet = 'url("assets/runtime/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '') + '")';
-  const flashes = Array.from({length:4}, () => {
-    const star = document.createElement('div');
-    star.className = 'kj-jade-backdrop';
-    star.style.setProperty('--jade-backdrop',backdropSheet);
-    star.addEventListener('animationend',() => star.classList.remove('is-flashing'));
-    layer.append(star);
-    return star;
-  });
+  // Huaban 5879123091: all 23 original frames, all three impacts, at 40 ms per frame.
+  const starLayer = document.createElement('div');
+  starLayer.className = 'kj-jade-backdrop-field';
+  starLayer.setAttribute('aria-hidden','true');
+  field.prepend(starLayer);
+  const pin = document.createElement('div');
+  pin.className = 'kj-pin587-full';
+  const pinURL = 'assets/runtime/fx/huaban_5879123091_full.webp?v=' + (globalThis.EW?.VERSION ?? '');
+  pin.style.setProperty('--pin587-sheet', 'url("' + pinURL + '")');
+  const pinPreload = new Image();
+  pinPreload.src = pinURL;
+  pin.addEventListener('animationend', () => pin.classList.remove('is-flashing'));
+  starLayer.append(pin);
   // Cosmetic randomness stays separate from the battle RNG.
   let fxSeed = crypto.getRandomValues(new Uint32Array(1))[0];
   const randomFx = (min,max) => {
     fxSeed = (Math.imul(fxSeed,1664525) + 1013904223) >>> 0;
     return min+(max-min)*(fxSeed / 4294967296);
   };
-  const zones = [[23,41],[43,70],[72,38],[75,66],[47,45],[26,65]];
-  let nextFlash = 0, prevZone = -1;
-  const flashBehindJades = () => {
-    const star = flashes.find(node => !node.classList.contains('is-flashing'));
-    if (!star) return;
-    const zone = (prevZone + 1 + Math.floor(randomFx(0,zones.length-1))) % zones.length;
-    prevZone = zone;
-    const [x,y] = zones[zone];
-    const size = zone === 4 ? randomFx(68,90) : zone % 2 ? randomFx(43,67) : randomFx(24,42);
-    const angle = (zone % 2 ? -1 : 1)*randomFx(11,66);
-    for (const [name,value] of Object.entries({x:(x+randomFx(-7,7))+'%',y:(y+randomFx(-5,5))+'%',size:size+'vmin',angle:angle+'deg',flip:zone%2?-1:1,span:randomFx(340,470)+'ms',alpha:randomFx(.85,1)}))
-      star.style.setProperty('--'+name,String(value));
-    star.classList.add('is-flashing');
-  };
+  let nextFlash = 0;
   const make = (name, loop) => {
     const v = document.createElement('video');
     v.className = 'kj-fx-' + name; v.muted = v.defaultMuted = true; v.playsInline = true;
@@ -161,6 +151,7 @@ function clashMedia(world, player) {
   };
   const sync = () => {
     layer.classList.toggle('fx-held',hold);
+    starLayer.classList.toggle('fx-held',hold);
     set(floor,alive,floorHold); set(core,clash); set(bolt,clash && !striking); set(flare,clash && !flare.ended); set(surge,burst); set(thunder,clash && striking && !thunder.ended); set(charge,charging);
   };
   const safeSeek = (v,t) => { try { v.currentTime = t; } catch {} };
@@ -177,15 +168,14 @@ function clashMedia(world, player) {
   thunder.addEventListener('ended',()=>{striking=false;layer.classList.remove('striking');sync();});
   return {
     start() {
-      clash=true; layer.classList.add('dueling'); lastBolt=-1; lastStrike=720; nextFlash=0; prevZone=-1; nextArc=1150;
+      clash=true; layer.classList.add('dueling'); starLayer.classList.add('dueling'); lastBolt=-1; lastStrike=720; nextFlash=0; nextArc=1150;
       safeSeek(core,0); safeSeek(bolt,0); safeSeek(flare,0); sync();
     },
     lightning(ms) {
       if (!clash || hold) return;
-      if (ms>=nextFlash) {
-        flashBehindJades();
-        if (randomFx(0,1) < .26) flashBehindJades();
-        nextFlash=ms+randomFx(280,740);
+      if (ms>=nextFlash && !pin.classList.contains('is-flashing')) {
+        pin.classList.add('is-flashing');
+        nextFlash=ms+randomFx(1600,2400);
       }
       if (ms>=nextArc) {
         arcSign=-arcSign;
@@ -206,11 +196,11 @@ function clashMedia(world, player) {
       bolt.style.setProperty('--side',facing);
       if (bolt.readyState>0 && Number.isFinite(bolt.duration)) safeSeek(bolt,Math.random()*Math.max(0,bolt.duration-1.4));
     },
-    end() { clash=striking=false; layer.classList.remove('dueling','striking'); arc.classList.remove('is-arc'); for(const star of flashes) star.classList.remove('is-flashing'); sync(); },
+    end() { clash=striking=false; layer.classList.remove('dueling','striking'); starLayer.classList.remove('dueling'); arc.classList.remove('is-arc'); pin.classList.remove('is-flashing'); sync(); },
     surge() { relocate(); burst=true; layer.classList.add('surging'); safeSeek(surge,0); sync(); },
     charge(on) { charging=on; if(on){relocate();safeSeek(charge,0);} layer.classList.toggle('charging',on);sync(); },
     hold(value, floorValue = value) { if (hold === value && floorHold === floorValue) return; hold=value; floorHold=floorValue; sync(); },
-    close() { alive=clash=burst=charging=striking=false; sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
+    close() { alive=clash=burst=charging=striking=false; starLayer.remove(); sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
   };
 }
 
@@ -231,15 +221,37 @@ const CSS = `
  #kj .kj-clash-media.striking .kj-fx-bolt{visibility:hidden}
 #kj .kj-fx-thunder{top:11%;width:52%;height:87%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.90;mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
-#kj .kj-jade-backdrop{display:none;position:absolute;left:var(--x);top:var(--y);width:min(var(--size),660px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--angle)) scaleX(var(--flip));z-index:1;pointer-events:none;mix-blend-mode:screen;background:var(--jade-backdrop) 0 0/900% 100% no-repeat;-webkit-mask-image:radial-gradient(circle closest-side,#000 66%,#0009 83%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 66%,#0009 83%,transparent 100%)}
-#kj .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:block;animation:kj-jade-backdrop var(--span) linear both}
-#kj .kj-clash-media.dueling.fx-held .kj-jade-backdrop.is-flashing{animation-play-state:paused}
-#kj:is(.rm,.still) .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:none}
-@media(prefers-reduced-motion:reduce){#kj .kj-clash-media.dueling .kj-jade-backdrop.is-flashing{display:none}}
-@keyframes kj-jade-backdrop{
-  0%{opacity:var(--alpha);background-position-x:0;animation-timing-function:steps(8,end)}
-  88%{opacity:var(--alpha);background-position-x:100%}
-  100%{opacity:0;background-position-x:100%}
+#kj .kj-jade-backdrop-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent)}
+#kj .kj-pin587-full{display:none;position:absolute;left:50%;top:50%;width:min(96%,calc(91dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);pointer-events:none;background:var(--pin587-sheet) 0 0/500% 500% no-repeat}
+#kj .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:block;animation:kj-pin587-frames .92s steps(1,end) both}
+#kj .kj-jade-backdrop-field.dueling.fx-held .kj-pin587-full.is-flashing{animation-play-state:paused}
+#kj:is(.rm,.still) .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:none}
+@media(prefers-reduced-motion:reduce){#kj .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:none}}
+@keyframes kj-pin587-frames{
+  0.00000000%{background-position:0% 0%}
+  4.34782609%{background-position:25% 0%}
+  8.69565217%{background-position:50% 0%}
+  13.04347826%{background-position:75% 0%}
+  17.39130435%{background-position:100% 0%}
+  21.73913043%{background-position:0% 25%}
+  26.08695652%{background-position:25% 25%}
+  30.43478261%{background-position:50% 25%}
+  34.78260870%{background-position:75% 25%}
+  39.13043478%{background-position:100% 25%}
+  43.47826087%{background-position:0% 50%}
+  47.82608696%{background-position:25% 50%}
+  52.17391304%{background-position:50% 50%}
+  56.52173913%{background-position:75% 50%}
+  60.86956522%{background-position:100% 50%}
+  65.21739130%{background-position:0% 75%}
+  69.56521739%{background-position:25% 75%}
+  73.91304348%{background-position:50% 75%}
+  78.26086957%{background-position:75% 75%}
+  82.60869565%{background-position:100% 75%}
+  86.95652174%{background-position:0% 100%}
+  91.30434783%{background-position:25% 100%}
+  95.65217391%{background-position:50% 100%}
+  100%{background-position:50% 100%}
 }
 #kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-24%;z-index:2;border:0;border-radius:0;box-shadow:none;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .40s steps(8,end) both}
 #kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
@@ -399,7 +411,7 @@ const CSS = `
 #kj .banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:28px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 #kj .banner small{display:block;font-size:14px;font-weight:600;opacity:.85}
 #kj .field{position:absolute;left:calc(var(--kj-safe-left,env(safe-area-inset-left,0px)) + 8px);right:calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 8px);top:78px;bottom:calc(var(--kj-safe-bottom,env(safe-area-inset-bottom,0px)) + 30px);overflow:hidden;pointer-events:none}
-#kj .field .targets{position:absolute;inset:0;z-index:0;pointer-events:none}
+#kj .field .targets{position:absolute;inset:0;z-index:1;pointer-events:none}
 #kj .tg{position:absolute;border-radius:50%;border:3px solid #f0cf80;box-shadow:0 0 0 2px #3a2410,0 0 16px 2px rgba(70,230,255,.55),inset 0 0 10px #000a;display:none;pointer-events:auto;touch-action:none}
 #kj .tg:before{content:"";position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#eaffff 0,#5ff0ff 45%,#168a9c 100%);box-shadow:0 0 12px #4ff}
 #kj .tg.L{background:radial-gradient(circle,#0b2c36 0 30%,#d9a84e 32% 42%,#0b2c36 44% 60%,#c28a38 62% 100%)}
@@ -589,7 +601,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     v.world.append(mark);
     return () => mark.remove();
   };
-  v.clashMedia = clashMedia(v.world, v.fp);
+  v.clashMedia = clashMedia(v.world, v.fp, v.field);
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
   // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in
   // time can incur another fetch/decode even after a preload on mobile.
