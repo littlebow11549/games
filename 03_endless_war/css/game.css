@@ -205,7 +205,6 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
 #menu-gear { position: absolute; top: calc(var(--safe-t) + 6px); right: 6px; }
 #menu .brief { position: relative; padding: 120px 22px 22px; background: linear-gradient(#0d141c00, #0d141ccc 34%, #0d141cf5 62%); display: flex; flex-direction: column; gap: 10px; }
 .brief-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid #ffffff2a; font-size: 13px; color: #c9d2dc; letter-spacing: 2px; }
-.brief-head b { font: 600 16px/1 ui-monospace, Menlo, monospace; color: #F2C14E; letter-spacing: 3px; }
 #menu-area { margin: 2px 0 0; font-size: clamp(40px, 13vw, 60px); line-height: 1.05; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 3px 14px #000a; }
 #menu-desc { margin: 0; font-size: 15px; color: #dfe5ea; line-height: 1.5; }
 #stage-list { display: flex; gap: 8px; flex-wrap: wrap; }

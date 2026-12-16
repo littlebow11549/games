@@ -58,10 +58,10 @@ body #worldmap .wm-head h2,#menu #menu-area {
 #worldmap .wm-node.open .wm-label b {color:#fff;}
 #worldmap .wm-node .wm-label small {color:#d5dae6;}
 #worldmap .wm-foot {background:linear-gradient(transparent,#111526ec 50%);color:#d2d6e6;}
-#worldmap .wm-count,#menu #menu-code,#menu #stage-list b,.ld-panel #ld-pct {
+#worldmap .wm-count,#menu #stage-list b,.ld-panel #ld-pct {
   font-family:var(--f3-face); font-weight:900;font-variant-numeric:tabular-nums;
 }
-#worldmap .wm-count,#menu #menu-code,.ld-panel #ld-pct {color:var(--f3-fire);}
+#worldmap .wm-count,.ld-panel #ld-pct {color:var(--f3-fire);}
 #worldmap .wm-hint {background:var(--f3-pane);clip-path:var(--f3-cut);}
 #menu .brief {background:linear-gradient(transparent,#14182dc9 35%,#101425f7 76%);}
 #menu #stage-list button {border-radius:0;clip-path:var(--f3-cut);background:var(--f3-action);border-color:transparent;font-weight:750;}

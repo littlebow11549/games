@@ -253,8 +253,6 @@ async function boot() {
       game.menuTrack = stageSelectMusic(picked);
       audio.music(game.menuTrack);
     }
-    const [c, n] = picked.split('-');
-    $('#menu-code').textContent = `${c.padStart(2, '0')} — ${n.padStart(2, '0')}`;
     $('#menu-area').textContent = areaOf(picked);
     $('#menu-desc').textContent = t(`menu.desc.${picked}`);
     paintChips();
