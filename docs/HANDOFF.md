@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》17:50 批次｜招募／營運／巡途視聽（候選）](handoffs/2026-12-16-star-journey-polish-batch.md)
+
 [《星之旅途》UI-DS05 商城／招募共用控制](handoffs/2026-12-16-star-journey-commerce-controls.md)
 
 [《星之旅途》19e／15f 新版角色詳情 R0.7（發布）](handoffs/2026-12-16-star-journey-role-detail-r07.md)

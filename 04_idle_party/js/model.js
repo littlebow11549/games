@@ -35,6 +35,18 @@ const starters = ['pot', 'bear', 'flag', 'medic'];
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
 const SEGMENT = 100;
 const MAIN_SKIRMISH_APPROACH_SECONDS = 1.6;
+const EARLY_SKIRMISH_APPROACH_SECONDS = 1.45;
+function mainSkirmishApproachSeconds(node) {
+  // Select one leg from the middle of each eight-leg block. The dead space
+  // at either end keeps quicker arrivals separated, even across blocks.
+  if (node.sublevel <= 3) return MAIN_SKIRMISH_APPROACH_SECONDS;
+  const block = Math.floor((node.sublevel - 1) / 8);
+  let h = Math.imul((node.district + node.circuit * 11) ^ block, 0x9e3779b1);
+  h = Math.imul(h ^ (h >>> 13), 0x85ebca6b);
+  const quickerSlot = 2 + ((h >>> 16) & 3);
+  return (node.sublevel - 1) % 8 === quickerSlot
+    ? EARLY_SKIRMISH_APPROACH_SECONDS : MAIN_SKIRMISH_APPROACH_SECONDS;
+}
 const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
 
 // Existing v1 saves store the old linear threshold inside active party members.
@@ -478,7 +490,7 @@ export function simulate(state, dt) {
     // Short route nodes still represent the same distance and rewards. Give the
     // team a readable stretch of walking between consecutive ordinary fights.
     const normalLeg = node && !node.legacyCheckpoint && !node.boss;
-    const stride = normalLeg ? Math.min(20,Math.max(1,node.distance-mainNodeStart(state,node))/MAIN_SKIRMISH_APPROACH_SECONDS) : 20;
+    const stride = normalLeg ? Math.min(20,Math.max(1,node.distance-mainNodeStart(state,node))/mainSkirmishApproachSeconds(node)) : 20;
     state.distance = Math.min(goal, state.distance + dt * stride);
     if (state.distance >= goal) encounter(state);
     return;

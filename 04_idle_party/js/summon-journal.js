@@ -215,6 +215,9 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   dialog.append(header,stage,repeats,foot,announcer);
 
   const multi = cards.length > 1;
+  const limitedSequence = multi && ['featured','limited'].includes(context?.pool) && cards.some(rare);
+  let fastTrack = false;
+  const nextRare = () => cards.findIndex((card,at) => at > index && rare(card));
   const cues = Number.isInteger(inspectIndex) ? null : context?.cues;
   const cueOwner = {};
   const stopCue = (immediate=false) => cues?.stop(cueOwner,immediate);
@@ -233,7 +236,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     timer = setTimeout(() => { pending = null; fn(); },delay);
   }
   function announce(text) { announcer.textContent = text; }
-  function detail(at, inspecting = false) {
+  function detail(at, inspecting = false, mandatory = false) {
     const card = cards[at], item = subject(card);
     const hero = element('section','journal-detail recruit-framed');
     hero.dataset.rarity = item.rarity;
@@ -245,7 +248,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     const caption = element('div','journal-caption');
     const tier = element('span','journal-tier recruit-rank',(item.rarity === 'RAINBOW' ? 'RAINBOW · 虹彩' : item.rarity) + '　' + (card.hero ? card.hero.role : card.gear ? gearSlot(card.gear) : '遠征武器'));
     caption.append(tier,element('h3','journal-name',item.name),element('p','journal-reward',rewardText(card)));
-    if (card.hero) {
+    if (card.hero && !mandatory) {
       const guide=element('button','journal-guide','角色圖鑑');
       guide.type='button';
       guide.dataset.heroGuide=item.id;
@@ -256,9 +259,11 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     stage.replaceChildren(hero);
     mode = inspecting ? 'detail' : 'reveal';
     repeats.hidden = multi || !context;
-    next.hidden = !multi || at === cards.length-1;
+    next.hidden = mandatory || !multi || at === cards.length-1;
     counter.textContent = quantity(at + 1) + ' / ' + quantity(cards.length);
-    action.textContent = multi ? '返回招募總覽' : '完成';
+    action.textContent = mandatory
+      ? (nextRare() >= 0 ? '下一張稀有卡' : '看招募總覽')
+      : (multi ? '返回招募總覽' : '完成');
     announce(item.rarity + '，' + item.name + '，' + rewardText(card));
   }
 
@@ -283,20 +288,45 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     (tiles[focusAt] || action).focus({preventScroll:true});
   }
 
+  function advanceLimited() {
+    const at = nextRare();
+    fastTrack = true;
+    stopCue();
+    stopTimer();
+    if (at < 0) { summary(); return; }
+    index = at - 1;
+    grid(at);
+    action.focus({preventScroll:true});
+    nextTile();
+  }
+
+  function syncLimitedSkip() {
+    skip.hidden = nextRare() < 0;
+    skip.textContent = '略過一般卡';
+  }
+
   function nextTile() {
     if (!dialog.open) return;
     index++;
     if (index >= cards.length) { summary(); return; }
     revealTile(tiles[index],index,cards[index]);
     counter.textContent = quantity(index+1)+' / '+quantity(cards.length);
-    if (!seenRare && rare(cards[index])) {
+    if ((limitedSequence || !seenRare) && rare(cards[index])) {
       seenRare = true;
-      detail(index);
+      const holdRank = limitedSequence ? subject(cards[index]).rarity : cards[index].hero?.rarity;
+      detail(index,false,limitedSequence);
+      if (limitedSequence) {
+        syncLimitedSkip();
+        // A reduced-motion player advances each static card deliberately.
+        if (motion.matches) { skip.hidden=true; action.focus({preventScroll:true}); return; }
+        if (skip.hidden && document.activeElement===skip) action.focus({preventScroll:true});
+      }
       playCue(cards[index]);
-      after(cards[index].hero?.rarity==='RAINBOW' ? 1800 : cards[index].hero?.rarity==='UR' ? 1550 : 1100,()=>{
+      after(holdRank==='RAINBOW' ? 1800 : holdRank==='UR' ? 1550 : 1100,()=>{
+        if (limitedSequence && fastTrack) { advanceLimited(); return; }
         mode='sequence'; grid(index+1);
         next.hidden=true;
-        action.textContent='看全部';
+        action.textContent=limitedSequence ? '略過一般卡' : '看全部';
         nextTile();
       });
     } else after(160,nextTile);
@@ -309,7 +339,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     }
     mode='sequence'; index=-1;
     grid(0);
-    action.textContent='看全部';
+    action.textContent=limitedSequence ? '略過一般卡' : '看全部';
     nextTile();
   }
 
@@ -323,7 +353,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     if (heading) { heading.tabIndex=-1; heading.focus({preventScroll:true}); }
     else if (trigger?.isConnected) trigger.focus({preventScroll:true});
   },{once:true});
-  skip.addEventListener('click',()=>summary(),options);
+  skip.addEventListener('click',()=>limitedSequence ? advanceLimited() : summary(),options);
   next.addEventListener('click',()=>{
     if (index >= cards.length-1) return;
     stopCue(); stopTimer(); skip.hidden = true;
@@ -332,7 +362,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   },options);
   action.addEventListener('click',()=>{
     if (mode === 'cover') openBook();
-    else if (mode === 'sequence' || (mode==='reveal' && multi)) summary();
+    else if (mode === 'sequence' || (mode==='reveal' && multi)) limitedSequence ? advanceLimited() : summary();
     else if (mode === 'detail' && multi) summary(index);
     else close();
   },options);
@@ -354,7 +384,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
       return;
     }
     const tile = event.target.closest('[data-journal-index]');
-    if (!tile || tile.disabled) return;
+    if (!tile || tile.disabled || (limitedSequence && mode==='sequence')) return;
     stopCue(); stopTimer(); skip.hidden=true;
     index=Number(tile.dataset.journalIndex);
     detail(index,true); action.focus({preventScroll:true});
@@ -362,7 +392,17 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   parent.addEventListener('close',close,options);
   document.addEventListener('visibilitychange',()=>{if(document.hidden) close();},options);
   window.addEventListener('pagehide',close,options);
-  motion.addEventListener('change',event=>{if(event.matches && !viewing)summary();},options);
+  motion.addEventListener('change',event=>{
+    if (!event.matches || viewing) return;
+    if (!limitedSequence) { summary(); return; }
+    if (mode === 'cover' || mode === 'sequence') advanceLimited();
+    else if (mode === 'reveal') {
+      stopCue();
+      stopTimer();
+      skip.hidden=true;
+      action.focus({preventScroll:true});
+    }
+  },options);
 
   document.body.append(dialog);
   dialog.showModal();
@@ -373,7 +413,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     action.focus({preventScroll:true});
     return;
   }
-  if (motion.matches) { summary(); return; }
+  if (motion.matches) { limitedSequence ? advanceLimited() : summary(); return; }
   const firstSound = multi ? cards.find(rare) : cards[0];
   if(firstSound)cues?.prepare(cueFor(firstSound));
   counter.textContent = multi ? '十連招募' : '單次招募';
@@ -389,6 +429,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const token = {kuroha:'heart-gem',pot:'camp-pan'}[(omen || cards[0]).hero?.id];
   if (token) cover.append(svgIcon(token,'journal-token'));
   stage.append(cover);
+  if (limitedSequence) syncLimitedSkip();
   skip.focus({preventScroll:true});
   after(multi ? 760 : omen ? 1170 : 880,openBook);
 }

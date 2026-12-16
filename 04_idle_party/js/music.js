@@ -1,3 +1,4 @@
+import {createPartyWipeCue} from './party-wipe.js?v=star-wipe1';
 import {createRevealCues} from './reveal-cues.js?v=20261216-next1';
 // Start one loop at a time; allow blocked autoplay to retry on an actual gesture.
 const tracks = {
@@ -42,8 +43,10 @@ export function mountMusic() {
         blocked ? '♪ 播放音樂' : '♪ 音樂開';
     }
   }
+  const wipe = createPartyWipeCue({allowed:()=>allowed, blocked:()=>document.hidden ||
+    document.documentElement.hasAttribute('data-portrait-locked'), onChange:()=>sync()});
   function sync(force=false) {
-    const next = document.hidden || !allowed || document.documentElement.hasAttribute('data-portrait-locked') ? null :
+    const next = wipe.playing || document.hidden || !allowed || document.documentElement.hasAttribute('data-portrait-locked') ? null :
       codex?.open ? 'codex' : screen.open ? (screen.dataset.mode === 'title' ? 'title' : null) :
       panel?.open && ['draw','weapon','limited','featured'].includes(panel.dataset.screen) ? 'summon' :
       panel?.open && panel.dataset.screen==='station' ? 'station' : field;
@@ -80,7 +83,7 @@ export function mountMusic() {
   }
   for (const control of controls) control.addEventListener('click', () => {
     allowed = !allowed || blocked || failed;
-    if (!allowed) cues.stop(undefined,true);
+    if (!allowed) { cues.stop(undefined,true); wipe.stop(); }
     try { localStorage.setItem(key, allowed ? 'on' : 'off'); } catch {}
     sync(true);
   });
@@ -93,14 +96,14 @@ export function mountMusic() {
   const viewChanges=new MutationObserver(()=>sync());
   for(const el of [codex,panel]) if(el) viewChanges.observe(el,{attributes:true,attributeFilter:['open','data-screen']});
   document.addEventListener('portraitlockchange',()=>{
-    if(document.documentElement.hasAttribute('data-portrait-locked'))cues.stop(undefined,true);
+    if(document.documentElement.hasAttribute('data-portrait-locked')) { cues.stop(undefined,true); wipe.stop(); }
     sync();
   });
   document.addEventListener('visibilitychange', () => {
-    if(document.hidden)cues.stop(undefined,true);
+    if(document.hidden) { cues.stop(undefined,true); wipe.stop(); }
     sync();
   });
-  window.addEventListener('pagehide', () => { cues.stop(undefined,true); ++revision; desired = null; pending = false; audio.pause(); labels(); });
+  window.addEventListener('pagehide', () => { cues.stop(undefined,true); wipe.stop(); ++revision; desired = null; pending = false; audio.pause(); labels(); });
   window.addEventListener('pageshow', () => sync());
   audio.addEventListener('loadedmetadata', () => {
     if (resume !== null && loaded && audio.currentSrc.endsWith('/' + tracks[loaded])) {
@@ -113,6 +116,6 @@ export function mountMusic() {
   labels();
   return {
     sync, cues,
-    field(next) { field = next; sync(); },
+    field(next, view) { field = next; if (view) wipe.update(view); sync(); },
   };
 }

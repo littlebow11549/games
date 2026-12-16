@@ -9,25 +9,25 @@ import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registra
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-outcomes1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
-import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
+import {mountMusic, expeditionTrack} from './music.js?v=star-wipe1';
 import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-role-r07a';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-role-r07a';
-import {openSession} from './session.js?v=20261216-frostbear1';
+import {openSession} from './session.js?v=20261216-pace1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261216-frostbear1';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261216-pace1';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-commerce1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-artfill1';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-rare2';
 import {mountHeroGuide} from './archive-ui.js?v=20261216-artfill1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
 
@@ -113,7 +113,7 @@ function setCover(title, text, action, paused) {
 
 let petWarning = false;
 function paint(view) {
-  music.field(expeditionTrack(view, playing));
+  music.field(expeditionTrack(view, playing), view);
   const dungeon = getWorldDungeon(view);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 野外 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
