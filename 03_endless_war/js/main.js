@@ -93,16 +93,14 @@ async function boot() {
   const suffix = lang === 'zh-Hant' ? '' : '_' + lang;
   const logo = $('.boot-logo');
   logo.src = `assets/runtime/ui/ui_logo_title${suffix}.webp?v=${version}`;
-  // Reuse the already requested boot art on the title and behind the OP.
-  const poster = $('.boot-scene').cloneNode(false);
-  poster.className = 'title-entry-bg';
-  poster.draggable = false;
+  // Keep one fixed image mounted across the boot-to-title handoff.
+  const poster = $('.boot-scene');
   const entryArt = decodeAhead([
     'css/start-plate.svg','css/start-arrow-gold.svg','css/start-zh.svg',
     'css/expedition-frame.svg','css/expedition-focus.svg','assets/review/items/loot.webp',
     ...ZONES.map(z => 'assets/runtime/ui/worldmap/node_' + z.node + '.png?v=' + version),
   ]);
-  const art = Promise.allSettled([entryArt, logo.decode(), poster.decode(), $('.boot-scene').decode()]);
+  const art = Promise.allSettled([entryArt, logo.decode(), poster.decode()]);
   progress(20);
   const [{ combat, levels, audio: catalog }, fields] = await Promise.all([
     loadAll(fetchJson),
@@ -298,7 +296,6 @@ async function boot() {
   });
   const title = $('#title');
   $('#title .title-logo img').src = $('#menu .logo').src;
-  title.querySelector('.title-poster').prepend(poster);
   const syncTitleFire = mountTitleFire(title, () => game.reduceMotion);
   const map = mountWorldMap($('#worldmap'), {
     version: V,
@@ -419,8 +416,10 @@ async function boot() {
     }
     burst.append(word);
     document.body.append(burst);
-    burst.addEventListener('animationend', () => burst.remove(), { once: true });
-    setTimeout(() => burst.remove(), 560);
+    burst.addEventListener('animationend', event => {
+      if (event.animationName === 'ew-title-word-out') burst.remove();
+    });
+    setTimeout(() => burst.remove(), 650);
   };
   titleStart.addEventListener('click', () => {
     if (title.hidden) return;

@@ -3,73 +3,67 @@ const margin = 60;
 const cycle = 4000;
 const tau = 2 * Math.PI;
 const feathers = [
-  // root x/y, outward sweep, upward reach, thickness and phase
-  [56, 99, -27, 73, 6.5, .04], [65, 76, -15, 82, 5.8, .32],
-  [81, 56, 4, 68, 6.6, .62], [97, 36, 22, 56, 4.4, .17],
-  [259, 89, 26, 80, 6, .55], [246, 65, 13, 78, 6.8, .24],
-  [230, 46, -3, 60, 5.8, .72], [209, 29, -17, 48, 4.1, .40],
-  [102, 184, -28, 30, 4, .68], [215, 185, 31, 31, 4, .10],
-  [151, 219, -13, -44, 4, .20], [164, 220, 11, -34, 3.5, .78]
+  // Roots sit underneath the painted crest. Flames open outward instead of crossing the wording.
+  [58,129,-47,90,13,.04],[57,96,-38,85,11,.32],[67,72,-26,89,11,.62],
+  [82,55,-14,98,12,.17],[101,46,-10,89,10,.46],[119,34,-5,71,7,.08],
+  [264,125,44,84,13,.52],[262,92,40,89,11,.18],[249,70,30,93,11,.77],
+  [231,51,18,94,12,.29],[212,42,7,84,10,.61],[197,34,7,70,7,.43],
+  [92,177,-52,44,9,.74],[226,177,54,46,9,.26],
+  [134,213,-30,-42,7,.40],[178,214,32,-43,7,.68],
 ];
 
 function ribbon(ctx, x, y, dx, reach, base, phase) {
-  const steps = 20, left = [], right = [], center = [];
-  const stretch = .97 + .09 * Math.sin(phase);
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps, taper = 1 - t;
-    const bend = Math.sin(t * 6 - phase) * (4 + 7*t) * t;
-    const px = x + dx * t + bend, py = y - reach * t * stretch;
-    const w = base * taper * (1 + .38 * Math.sin(t*9 - phase));
-    center.push([px, py]); left.push([px-w, py]); right.push([px+w, py]);
+  const steps=18, left=[], right=[], mid=[];
+  const swell=.91+.16*Math.sin(phase);
+  for (let i=0;i<=steps;i++) {
+    const t=i/steps, py=y-reach*t*swell;
+    const px=x+dx*t+Math.sin(t*8-phase)*(4+12*t)*t;
+    const w=base*Math.pow(1-t,.86)*(1+.23*Math.sin(t*8-phase));
+    left.push([px-w,py]);right.push([px+w,py]);mid.push([px,py]);
   }
-  const color = ctx.createLinearGradient(x, y, x+dx, center[steps][1]);
-  color.addColorStop(0, '#ff541568'); color.addColorStop(.35, '#ff961de0');
-  color.addColorStop(.70, '#ffc367ba'); color.addColorStop(1, '#ffac4920');
-  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(...left[0]);
-  for (const point of left.slice(1)) ctx.lineTo(...point);
-  for (let i = steps; i >= 0; i--) ctx.lineTo(...right[i]);
-  ctx.closePath(); ctx.fill();
-
-  // A narrow travelling highlight makes each feather read as a moving filament.
-  const peak = (phase / tau % 1 + 1) % 1;
-  for (let i = 1; i < steps; i++) {
-    const t = i / steps, distance = Math.abs(t - peak);
-    const glow = Math.exp(-70 * distance * distance);
-    ctx.strokeStyle = `rgba(255,226,151,${(.16 + .80 * glow) * Math.sin(Math.PI*t)})`;
-    ctx.lineWidth = .75 + 1.5 * glow;
-    ctx.beginPath(); ctx.moveTo(...center[i-1]); ctx.lineTo(...center[i]); ctx.stroke();
-  }
+  const end=mid[steps];
+  const body=ctx.createLinearGradient(x,y,...end);
+  body.addColorStop(0,'#a8180300'); body.addColorStop(.18,'#e03b0ee9');
+  body.addColorStop(.52,'#ff711bf5'); body.addColorStop(.74,'#ffbe51cf');body.addColorStop(1,'#ff6a2600');
+  ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(...left[0]);
+  for (let i=1;i<=steps;i++) ctx.lineTo(...left[i]);
+  for (let i=steps;i>=0;i--) ctx.lineTo(...right[i]);
+  ctx.closePath();ctx.fill();
+  const core=ctx.createLinearGradient(x,y,...end);
+  core.addColorStop(0,'#ff941900');core.addColorStop(.25,'#ffb8457a');
+  core.addColorStop(.48,'#ffe5a7c6');core.addColorStop(.68,'#fff1c46c');core.addColorStop(1,'#ff9c2800');
+  ctx.strokeStyle=core;ctx.lineWidth=1.35+base*.145;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(...mid[0]);for(let i=1;i<=steps;i++)ctx.lineTo(...mid[i]);ctx.stroke();
 }
 
 export function paintFire(canvas, elapsed) {
-  const ctx = canvas.getContext('2d');
+  const ctx=canvas.getContext('2d');
   if (!ctx) return;
-  const phase = elapsed / cycle, bounds = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const width = Math.round(bounds.width*dpr), height = Math.round(bounds.height*dpr);
+  const phase=elapsed/cycle, bounds=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio || 1,1.7);
+  const width=Math.round(bounds.width*dpr),height=Math.round(bounds.height*dpr);
   if (!width || !height) return;
-  if (canvas.width !== width || canvas.height !== height) {
-    canvas.width = width; canvas.height = height;
+  if (canvas.width!==width || canvas.height!==height) {
+    canvas.width=width;canvas.height=height;
   }
-  ctx.setTransform(width / 440, 0, 0, height / 363.5, 0, 0);
-  ctx.clearRect(0, 0, 440, 363.5);
-  ctx.save(); ctx.translate(margin, margin);
-  ctx.globalCompositeOperation = 'screen';
-  for (const [x,y,dx,rise,w,offset] of feathers) {
-    const a = tau * (phase+offset);
-    const gx = x + dx*.5, gy = y - rise*.5;
-    const halo = ctx.createRadialGradient(gx,gy,1,gx,gy,27);
-    halo.addColorStop(0,'#ff9b4545'); halo.addColorStop(.4,'#ff761c2f'); halo.addColorStop(1,'#ff411000');
-    ctx.fillStyle=halo; ctx.fillRect(gx-27,gy-27,54,54);
-    ribbon(ctx,x,y,dx,rise,w,a);
+  ctx.setTransform(width/440,0,0,height/363.5,0,0);
+  ctx.clearRect(0,0,440,363.5);
+  ctx.save();ctx.translate(margin,margin);
+  // A steady red rim behind the bright tongues preserves heat without an all-screen flash.
+  for (const [gx,gy,r] of [[48,77,67],[274,76,67],[91,35,54],[230,37,54],[151,218,44],[185,218,44]]) {
+    const halo=ctx.createRadialGradient(gx,gy,3,gx,gy,r);
+    halo.addColorStop(0,'#ff561b65');halo.addColorStop(.34,'#e3391648');halo.addColorStop(1,'#ac180700');
+    ctx.fillStyle=halo;ctx.fillRect(gx-r,gy-r,r*2,r*2);
   }
-  for (let i=0;i<18;i++) {
+  ctx.globalCompositeOperation='screen';
+  for (const [x,y,dx,rise,w,offset] of feathers) ribbon(ctx,x,y,dx,rise,w,tau*(phase+offset));
+  for (let i=0;i<27;i++) {
     const age=(phase+i*.381966)%1, side=i%2 ? 1 : -1;
-    const x=160+side*(60+(i*17)%50+age*21)+4*Math.sin(tau*(age+i*.21));
-    const y=16+(i*19)%77-age*(39+(i*11)%30);
-    ctx.save(); ctx.translate(x,y); ctx.rotate(side*.45); ctx.globalAlpha=Math.sin(Math.PI*age)*.85;
-    ctx.fillStyle=i%3 ? '#ffc468' : '#ff752d';
-    ctx.beginPath(); ctx.ellipse(0,0,.7+(i%2)*.25,1.6+(i%3)*.55,0,0,tau); ctx.fill(); ctx.restore();
+    const x=160+side*(57+(i*17)%65+age*24)+6*Math.sin(tau*(age+i*.21));
+    const y=28+(i*19)%105-age*(43+(i*11)%44);
+    ctx.save();ctx.translate(x,y);ctx.rotate(side*.46);ctx.globalAlpha=Math.sin(Math.PI*age)**1.65*.86;
+    ctx.fillStyle=i%4===0?'#ff5427':i%3===0?'#ff9e32':'#ffd486';
+    ctx.beginPath();ctx.ellipse(0,0,.6+(i%3)*.31,1.8+(i%3)*.72,0,0,tau);ctx.fill();ctx.restore();
   }
   ctx.restore();
 }
@@ -77,7 +71,7 @@ export function paintFire(canvas, elapsed) {
 // Both source variants are pre-keyed. Render one family, never both.
 // The low layer is below controls and cannot capture input.
 const titleSparks = Object.freeze({
-  embers: { frames: 33, step: 44, opacity: .54 },
+  embers: { frames: 33, step: 44, opacity: .88 },
   drift: { frames: 28, step: 140, opacity: .36 }
 });
 
@@ -114,14 +108,15 @@ function mountLowerSparks(host, poster, variant, sync) {
     this.tick = tick;
     ctx.clearRect(0,0,w,h);
     const frame = (offset) => (tick + offset) % config.frames;
+    const pulse = (i) => Math.min(1,(i+1)/4,(config.frames-i)/4);
     const draw = (i, x, y, size) => ctx.drawImage(sheet, i%6*160, Math.floor(i/6)*160, 160,160, x,y,size,size);
-    const size = Math.min(w*.59, h*1.23);
+    const size = Math.min(w*.67, h*1.32);
     ctx.save();
-    ctx.globalAlpha = config.opacity;
-    draw(frame(0), -w*.13, h-size*.91, size);
+    ctx.globalAlpha = config.opacity*pulse(frame(0));
+    draw(frame(0), -w*.17, h-size*.96, size);
     ctx.translate(w,0); ctx.scale(-1,1);
-    ctx.globalAlpha = config.opacity*.85;
-    draw(frame(13), -w*.11, h-size*.78, size);
+    ctx.globalAlpha = config.opacity*.88*pulse(frame(13));
+    draw(frame(13), -w*.16, h-size*.86, size);
     ctx.restore();
   } };
 }
