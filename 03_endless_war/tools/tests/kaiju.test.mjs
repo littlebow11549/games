@@ -569,3 +569,14 @@ test('雙方都以扣成本前鬥氣加傷；小招逐格上升且大招滿氣�
     assert.ok(advanced(5,'big',true)>advanced(2,'big',true));
   }
 });
+
+test('戰鬥設定的服務工作程式指紋對應實際資料，不讀上一版 cache', async () => {
+  const fs = await import('node:fs');
+  const { createHash } = await import('node:crypto');
+  const contents = fs.readFileSync(new URL('../../data/combat/kaiju.json',import.meta.url));
+  const manifest = fs.readFileSync(new URL('../../data/asset-list.js',import.meta.url),'utf8');
+  const hash = createHash('sha256').update(contents).digest('hex').slice(0,24);
+  assert.ok(manifest.includes(`"data/combat/kaiju.json": "${hash}"`));
+  const source = fs.readFileSync(new URL('../../js/kaiju/index.js',import.meta.url),'utf8');
+  assert.ok(source.includes('&duelRules=1'));
+});

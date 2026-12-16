@@ -925,7 +925,7 @@ globalThis.EW_ASSETS = {
  "css/start-zh.svg": "fcb38fd11fed93a8955f6f34",
  "css/target-lock-arrow-gold.svg": "0d16e3a7def0be19a9c48740",
  "css/typography.css": "bbfebdf3a4e8c663185f0dbb",
- "data/combat/kaiju.json": "377357e2c726dfdb07f92fbc",
+ "data/combat/kaiju.json": "dd83ababb657af05001b4eaa",
  "data/story/review.zh-Hant.json": "d0a99b8affc86b8ced840dd3",
  "i18n/review.en.json": "a0b4792cd02ab0c20001841e",
  "i18n/review.ja.json": "df66e0ef7793f0f9215fe799",

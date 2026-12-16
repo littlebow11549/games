@@ -153,15 +153,20 @@ export class KaijuBattle {
     this.v.pauseUI.hidden = true;
     const end = this.v.end;
     end.classList.add('on');
-    end.dataset.result = 'lose';
-    const label = document.createElement('span');
-    label.textContent = t('err.kaijuLoad');
+    end.dataset.result = 'error';
+    const card = document.createElement('section');
+    card.className = 'kj-load-error';
+    card.setAttribute('role','alertdialog');
+    card.setAttribute('aria-labelledby','kj-load-error-title');
+    const label = document.createElement('h2'), body = document.createElement('p');
+    label.id = 'kj-load-error-title'; label.textContent = t('duel.loadTitle');
+    body.textContent = t('duel.loadBody');
     const actions = document.createElement('div');
-    for (const [key, action] of [['dev.kaiju.retry',() => { this.teardown(); this.onRetry?.(); }],['map.title',() => this.stop({menu:true})]]) {
+    for (const [key, action] of [['duel.loadRetry',() => { this.teardown(); this.onRetry?.(); }],['map.title',() => this.stop({menu:true})]]) {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.textContent = t(key); btn.onclick = action; actions.append(btn);
     }
-    end.replaceChildren(label, actions);
+    card.append(label,body,actions); end.replaceChildren(card);
     actions.firstElementChild.focus({preventScroll:true});
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }

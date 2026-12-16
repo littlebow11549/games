@@ -20,13 +20,20 @@ export async function startKaiju(game, n = 1, opts = {}) {
 }
 
 async function readinessData() {
-  const url = `data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`;
+  // Rule data is small and version-sensitive. Do not let a prewarmed
+  // artwork-cache entry substitute a previous balance schema.
+  const url = `data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}&duelRules=1`;
   let error;
-  for (const cache of ['default','reload']) {
+  for (const cache of ['no-cache','reload']) {
     try {
       const response = await fetch(url, {cache, signal:AbortSignal.timeout?.(6500)});
       if (!response.ok) throw new Error(`Kaiju data unavailable: ${response.status}`);
-      return await response.json();
+      const data = await response.json();
+      if (!Array.isArray(data.shared?.cpu?.pressure?.maxClaimRatio) ||
+          !Array.isArray(data.shared?.charge?.tiers) || !data.finalForms?.inverse?.rewind) {
+        throw new Error('Outdated kaiju combat data');
+      }
+      return data;
     } catch (err) { error = err; }
   }
   throw error;
