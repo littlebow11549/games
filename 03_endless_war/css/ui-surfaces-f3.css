@@ -193,7 +193,7 @@ body #story .st-who b,#story.mirror-loss .loss-caption b:not(:empty),
 
 /* Kaiju states. The duel stylesheet is injected dynamically. Keep this layer
    scoped to controls and text, outside the arena and dedicated move effects. */
-body #kj :is(.nm strong,.mid-hud .rd,.cdn,.banner b,.tell,.rot,.move-title,.move-note,.duel-rank,.end,.end button,.acts button,.ctl button,.sup button) {
+body #kj :is(.nm strong,.mid-hud .rd,.banner b,.tell,.rot,.move-title,.move-note,.duel-rank,.end,.end button,.acts button,.ctl button,.sup button) {
   font-family:var(--f3-face);font-weight:850;
 }
 body #kj>.hud .nm strong {color:#fff;}

@@ -42,7 +42,6 @@
 #kj.kj-review .mid-hud { padding-top:1px; }
 #kj.kj-review .mid-hud .rd { display:inline-block; font:900 clamp(13px,3.6vh,16px)/18px var(--display); color:var(--gold); opacity:1; }
 #kj.kj-review .rd::before,#kj.kj-review .rd::after { content:''; display:inline-block; margin:0 9px 3px; height:5px; width:5px; border:1px solid var(--metal); transform:rotate(45deg); }
-#kj.kj-review .cdn { font:900 26px/28px var(--display); min-height:0; }
 #kj.kj-review .tug { height:21px; border-color:#deba79; background:#75251f; }
 #kj.kj-review .tug i { background:linear-gradient(90deg,#ad470e,#ee8d27); border-right:3px solid #ffedac; }
 #kj.kj-review .tug b.sc { font-size:14px; line-height:19px; font-variant-numeric:tabular-nums; }

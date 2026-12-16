@@ -336,19 +336,19 @@
   #kj.is-user-paused .support-seal path { animation-play-state:paused; }
 }
 
-/* Clash HUD is symmetric about the actual arena, not the remaining room
-   left by the external controls. Keep the standard HUD outside these phases. */
-#kj:is(.round-opening,.clash-layout) .hud {
+/* Keep one centered duel layout through prep, combat, pause/resume and phase transitions. */
+#kj .hud:has(> .mid-hud) {
   --clash-side:max(10px, calc(var(--kj-safe-left,env(safe-area-inset-left,0px)) + 10px), calc(var(--kj-safe-right,env(safe-area-inset-right,0px)) + 10px));
   padding-inline:var(--clash-side);
 }
-#kj:is(.round-opening,.clash-layout) .mid-hud {
-  width:min(250px,30vw);
+#kj .hud > .mid-hud {
+  width:min(250px,30vw); padding-top:48px;
+  min-width:0;
 }
-#kj:is(.round-opening,.clash-layout) .mid-hud .tug { width:100%; }
+#kj .hud > .mid-hud .tug { width:100%; }
 #kj.round-opening .mid-hud .tug { visibility:hidden; }
 #kj.round-opening.round-opening .banner:not(:empty) {
-  inset:calc(var(--kj-safe-top,var(--safe-t)) + clamp(28px,8vh,59px)) 0 auto;
+  inset:calc(var(--kj-safe-top,var(--safe-t)) + clamp(74px,8vh + 48px,107px)) 0 auto;
   width:max-content; max-width:48%; height:auto; min-width:0; aspect-ratio:auto;
   margin-inline:auto; padding:4px 1.5vw;
   background:linear-gradient(90deg,transparent,#081323e8 18% 82%,transparent);
@@ -361,11 +361,8 @@
   font-size:clamp(12px,3.7vh,20px); line-height:1.22; font-weight:850;
   white-space:nowrap; letter-spacing:.02em;
 }
-body:has(> #kj:is(.round-opening,.clash-layout)) > .kj-pause-ui > .kj-music-toggle {display:none!important}
-body:has(> #kj:is(.round-opening,.clash-layout)) > .kj-pause-ui > .kj-pause-toggle {
-  top:calc(var(--kj-safe-top,var(--safe-t)) + clamp(67px,8vh + 39px,97px));
+body:has(> #kj) > .kj-pause-ui > .kj-music-toggle {display:none!important}
+body:has(> #kj) > .kj-pause-ui > .kj-pause-toggle {
+  top:calc(var(--kj-safe-top,var(--safe-t)) + 3px);
   left:50%;right:auto;translate:-50% 0;
-}
-body:has(> #kj.clash-layout) > .kj-pause-ui > .kj-pause-toggle {
-  top:calc(var(--kj-safe-top,var(--safe-t)) + 102px);
 }

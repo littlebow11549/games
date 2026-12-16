@@ -134,7 +134,7 @@
 #kj.kj-review .rd:empty { visibility:hidden; }
 #kj.kj-review .side.r .pips { padding-left:3px; }
 #kj.kj-review .banner.perfect small { text-shadow:0 2px 2px #041014,0 0 5px #062626; }
-#kj.kj-review.still .cdn,#kj.kj-review.still .tg,#kj.kj-review.still .rush u,#kj.kj-review.still .aura { animation:none; }
+#kj.kj-review.still .tg,#kj.kj-review.still .rush u,#kj.kj-review.still .aura { animation:none; }
 #kj.kj-review .duel-score dd { text-shadow:0 1px 3px #05111a; }
 #kj.kj-review .duel-rank::after {
   position:absolute; top:80%; background:#06141efa; padding:0 6px; color:#fff4d3;

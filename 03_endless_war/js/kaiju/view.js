@@ -265,10 +265,6 @@ const CSS = `
 #kj .pips span{font-size:14px;font-weight:800;line-height:14px;margin:0 4px;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
 #kj .mid-hud{width:min(250px,42vw);text-align:center;flex:none}
 #kj .mid-hud .rd{font-size:13px;line-height:15px;opacity:.9}
-#kj .cdn{font-size:30px;line-height:30px;font-weight:900;color:#ffe9b8;text-shadow:0 2px 6px #000,0 0 10px #E88826;min-height:30px;font-variant-numeric:tabular-nums}
-#kj.last .cdn{color:#7ff3ff;text-shadow:0 0 12px #3ae,0 2px 6px #000;animation:kjcdn .5s ease-in-out infinite}
-#kj.rm.last .cdn{animation:none}
-@keyframes kjcdn{50%{transform:scale(1.25)}}
 #kj .tug{position:relative;width:250px;height:22px;margin:2px auto 0;border:2px solid #f3d9a8;border-radius:11px;overflow:hidden;background:#7A2E1F}
 #kj .tug i{position:absolute;left:0;top:0;bottom:0;width:50%;background:linear-gradient(#F7B25A,#E88826);transition:width .15s}
 #kj .tug b.sc{position:absolute;inset:0;font-size:16px;font-weight:800;line-height:18px;text-align:center;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 4px #000}
@@ -411,7 +407,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   el.innerHTML = `<div class="world"><div class="bgimg"></div><div class="city-layers"></div><div class="sky"></div><div class="mid"></div><div class="ground"></div>
   <div class="fighter bifang idle" data-f="p"></div><div class="fighter kaiju idle" data-f="c"></div><div class="city-fore"></div></div><div class="marks"></div><div class="field"><div class="targets"></div></div>
   <div class="hud"><div class="side l"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div>
-  <div class="mid-hud"><div class="rd"></div><div class="cdn"></div><div class="tug"><i></i><b class="sc"></b></div></div>
+  <div class="mid-hud"><div class="rd"></div><div class="tug"><i></i><b class="sc"></b></div></div>
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
   <div class="rush"><u class="rl"></u><u class="rr"></u><span></span></div><div class="cd"></div><div class="banner"></div><div class="tell"></div>
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
@@ -457,7 +453,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, pauseUI, pauseBtn, musicBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
-    nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
+    nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc') };
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);

@@ -153,7 +153,7 @@ export class KaijuBattle {
     this.tickers.clear(); this.timers.length = 0;
     this.v.clashMedia?.end();
     this.v.clashMedia?.hold(true);
-    this.v.el.classList.remove('clashing','clash-layout','painting');
+    this.v.el.classList.remove('clashing','painting');
     this.v.targets.replaceChildren();
     this.v.pauseUI.hidden = true;
     const end = this.v.end;
@@ -539,8 +539,6 @@ export class KaijuBattle {
   // ---------- 對拼 ----------
   async clashPhase(clash) {
     const { v, m } = this; this.ui = 'clash'; v.targets.innerHTML = ''; v.say('');
-    // Apply the central layout before sampling the pause button exclusion zone.
-    v.el.classList.add('clash-layout');
     const ents = [], fr = v.field.getBoundingClientRect(), k = innerWidth / this.data.shared.clash.basePxWidth;
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -583,7 +581,7 @@ export class KaijuBattle {
     this.cue(clash.comeback ? 'counterClash' : 'clash','F / J');
     if (clash.comeback) v.rd.textContent = v.rushTxt.textContent = t('duel.bossComeback');
     v.clashMedia?.prepare(); v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing'); v.clashMedia?.start();
-    let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 }); v.cdn.textContent = Math.ceil(clash.durationMs / 1000);
+    let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 });
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
     let quakeIdx = 0, appearOrder = 0;
     const tick = (c) => {
@@ -605,13 +603,13 @@ export class KaijuBattle {
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
       const pS = orbScore(m, ents.filter(x => x.hit).length, this.cur.fakeHits), cS = ents.filter(x => x.cpu).length;
-      v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.cdn.textContent = Math.max(0, Math.ceil((clash.durationMs - e) / 1000)); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
+      v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
       if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
     this.tickers.add(tick); await this.wait(clash.durationMs + 100); this.tickers.delete(tick);
     v.clashMedia?.end();
-    v.el.classList.remove('clashing', 'clash-layout', 'last', 'cpu-surge'); v.cdn.textContent = ''; const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
+    v.el.classList.remove('clashing', 'last', 'cpu-surge'); const fakeHits = this.cur.fakeHits; v.targets.innerHTML = ''; this.cur = null;
     const pHits = ents.filter((x) => !x.tg.fake).map((x) => ({ i: x.tg.i, atMs: x.tg.spawnMs, judge: x.hit ? 'hit' : 'miss' }));
     const claimed = ents.filter(x => !x.tg.fake).map(x => ({ i:x.tg.i, atMs:x.cpu ? Math.round(x.cpuAt) : x.tg.spawnMs, judge:x.cpu ? 'hit' : 'miss' }));
     return resolveClash(m, pHits, { cHits:claimed, fakeHits });
