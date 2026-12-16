@@ -39,7 +39,7 @@ const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
 const partyV2=!(preview||dev) || search.get('partyV2')!=='0';
-const role07=partyV2 && (preview||dev) && search.get('heroLayout')==='r07';
+const role07=partyV2 && (!(preview||dev) || search.get('heroLayout')!=='legacy');
 document.documentElement.toggleAttribute('data-party-v2',partyV2);
 if(partyV2) el('party-control-states').media='all';
 let rosterScroll=0;
