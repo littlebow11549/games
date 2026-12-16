@@ -1911,6 +1911,22 @@
   }
  ],
  "duelSfx": [
+ {
+   "id": "sfx_duel_red_orb",
+   "category": "戰鬥",
+   "event": "鬥氣比拼：玩家點中紅寶玉",
+   "hook": "kaiju/stage confirmed red orb tap",
+   "priority": 3,
+   "maxVoices": 4,
+   "tier": "normal",
+   "durSec": 0.3,
+   "loop": false,
+   "variants": 1,
+   "batch": "duel",
+   "runtime": "assets/runtime/audio/sfx/duel-red-jade-a.mp3",
+   "status": "已交付",
+   "duelOnly": true
+ },
   {
     "id": "sfx_duel_green_orb",
     "category": "戰鬥",

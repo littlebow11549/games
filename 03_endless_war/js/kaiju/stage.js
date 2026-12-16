@@ -94,7 +94,7 @@ export class KaijuBattle {
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
-    this.audio?.preload?.(['sfx_duel_green_orb', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
+    this.audio?.preload?.(['sfx_duel_green_orb', 'sfx_duel_red_orb', 'sfx_wing_pass', 'sfx_mirror_shards', ...(this.k.rewind ? ['sfx_clock_reverse'] : []), ...Object.values(this.moveFilms ?? {}).flatMap(side => Object.values(side).map(film => film.dataset.sound))]);
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
@@ -660,7 +660,11 @@ export class KaijuBattle {
       this.v.rd.textContent = count >= 3 ? t('mirror.burst') : t('mirror.spark',{n:count});
       this.v.el.classList.toggle('divine-on', count >= 3);
     }
-    if (en.tg.fake) { en.el.remove(); return; }
+    if (en.tg.fake) {
+      this.audio?.play('sfx_duel_red_orb', { vol: .55 });
+      en.el.remove();
+      return;
+    }
     const still = this.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches;
     const now = performance.now();
     const kick = !still && now >= (this.nextKick ?? 0);
