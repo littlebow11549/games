@@ -1,3 +1,4 @@
+import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
@@ -8,7 +9,7 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-v2a';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-colors1';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -37,6 +38,8 @@ const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
 const partyV2=(preview||dev) && search.get('partyV2')==='1';
+document.documentElement.toggleAttribute('data-party-v2',partyV2);
+if(partyV2) el('party-control-states').media='all';
 let rosterScroll=0;
 const rosterFilterKey=seasonKeys({dev,preview}).roster;
 let showUnowned=false;
@@ -155,6 +158,7 @@ function paint(view) {
   el('milestone-reward').textContent = routeNode && !routeNode.legacyCheckpoint ? '里程碑才給里程券' : '里程券 ×1';
   el('path-progress').value = Math.max(0,Math.min(100,100*(view.distance-start)/Math.max(1,goal-start)));
   el('enemy').hidden = !view.enemy || !started;
+  if(partyV2) renderFieldEnemyPower(el('enemy-power'),started ? view.enemy : null,view.stage);
   const warning = Boolean(started && playing && !view.stationShelter && !view.sideRun &&
     view.phase === 'battle' && view.enemy?.windup > 0);
   if (warning !== petWarning) {
@@ -524,7 +528,7 @@ function renderPartyOverlay(body,v){
   if(dirty){
     const focused=modal.contains(document.activeElement)?document.activeElement:null;
     const focusKey=focused?.closest('[data-detail-fold]')?.dataset.detailFold;
-    const action=['data-close-hero-detail','data-quick-train','data-quick-gear','data-hero-guide'].find(key=>focused?.hasAttribute(key));
+    const action=['data-close-hero-detail','data-quick-train','data-quick-gear'].find(key=>focused?.hasAttribute(key));
     const scroll=modal.scrollTop;
     modal.innerHTML=next;
     modal._rendered=next;

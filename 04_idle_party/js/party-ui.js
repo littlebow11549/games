@@ -66,7 +66,7 @@ function renderHeroDetail(v,hero,q,expanded,overlay=false) {
     '<details class="hero-detail-extra" data-detail-fold="skills"'+open('skills')+'><summary>角色招式</summary><div class="atlas-skill">'+
     renderSkillBook(hero,starPassives(v,hero.id).cooldown)+'</div></details>'+
     (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果</summary>'+renderBreakthrough(v,hero)+'</details>':'')+
-    '<button type="button" class="hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button></section>';
+    (overlay?'':'<button type="button" class="hero-detail-guide" data-hero-guide="'+hero.id+'">角色圖鑑 ↗</button>')+'</section>';
 }
 export function renderHeroOverlay(v,id,expanded=[]) {
   const hero=ROSTER.find(h=>h.id===id);
