@@ -3,7 +3,7 @@
 <head>
 <meta name="application-version" content="20261215-R3.5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261216-audit-v1"></script>
+<script src="js/gm-entry.js?v=20261216-outcomes1"></script>
 <script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -23,15 +23,15 @@
 <link rel="stylesheet" href="css/world-route.css?v=20261215-main100a">
 <link rel="stylesheet" href="css/trail-return-r3.css?v=20261215-resume-intro1">
 <link rel="stylesheet" href="css/ui-guide-tokens.css?v=20261215-R3.3">
-<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-audit-v1">
+<link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-surfaces2">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261216-hero-ds2">
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
-<link rel="stylesheet" href="css/gate-codex.css?v=20261216-codex-names1">
-<script type="module" src="js/gate-codex.js?v=20261216-frostbear1"></script>
+<link rel="stylesheet" href="css/gate-codex.css?v=20261216-surfaces2">
+<script type="module" src="js/gate-codex.js?v=20261216-surfaces2"></script>
 <link rel="stylesheet" href="css/review-entry.css?v=20261216-ds-dialog1">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
-<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-dialog1"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script><link rel="stylesheet" href="css/design-system-audit-fixes.css?v=20261216-audit-v1"></head>
+<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-dialog1"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-surfaces2"><script defer src="js/pet-panel.js?v=20261216-surfaces2"></script><link rel="stylesheet" href="css/design-system-audit-fixes.css?v=20261216-audit-v1"><link rel="stylesheet" href="css/design-system-outcomes.css?v=20261216-outcomes1"></head>
 <body class="entry-active">
 <dialog id="portrait-lock" aria-labelledby="portrait-lock-title" aria-describedby="portrait-lock-copy">
   <div class="portrait-lock-card">
@@ -85,8 +85,8 @@
     </div>
   </form>
 </dialog>
-<dialog id="gate-codex" aria-labelledby="codex-title">
-  <div class="codex-head"><h2 id="codex-title">星門人物誌</h2><button data-codex-close type="button">關閉</button></div>
+<dialog id="gate-codex" class="ds-surface-modal" aria-labelledby="codex-title">
+  <div class="codex-head dialog-head"><h2 id="codex-title" tabindex="-1">星門人物誌</h2><button class="ds-action ds-action--quiet" data-codex-close type="button">關閉</button></div>
   <div class="codex-roster-bar">
     <label for="codex-roster-select">現役角色 <span id="codex-roster-count"></span></label>
     <select id="codex-roster-select" aria-label="選擇現役角色"></select>
@@ -180,19 +180,19 @@
 </dialog>
 <p id="toast" role="status" aria-live="polite"></p><noscript>請啟用 JavaScript 以進行遠征。</noscript>
 
-<dialog id="pet-dialog" aria-labelledby="pet-title">
-  <header class="pet-header"><h2 id="pet-title">寵物</h2><button type="button" data-pet-close>關閉</button></header>
+<dialog id="pet-dialog" class="ds-surface-modal" aria-labelledby="pet-title">
+  <header class="pet-header dialog-head"><h2 id="pet-title" tabindex="-1">寵物</h2><button class="ds-action ds-action--quiet" type="button" data-pet-close>關閉</button></header>
   <div class="pet-body">
-    <div class="pet-hero"><span class="pet-art" aria-hidden="true"></span><div><h3>遠征夥伴</h3><p>野外同行</p></div></div>
+    <div class="pet-hero ds-surface-region"><span class="pet-art" aria-hidden="true"></span><div><h3>遠征夥伴</h3><p>野外同行</p></div></div>
     <div class="pet-tabs" role="tablist" aria-label="寵物資訊">
       <button type="button" id="pet-skill-tab" role="tab" aria-selected="true" aria-controls="pet-skill">技能</button>
       <button type="button" id="pet-gear-tab" role="tab" aria-selected="false" aria-controls="pet-gear" tabindex="-1">裝備</button>
     </div>
-    <section id="pet-skill" role="tabpanel" aria-labelledby="pet-skill-tab" tabindex="0">
+    <section id="pet-skill" class="ds-surface-region" role="tabpanel" aria-labelledby="pet-skill-tab" tabindex="0">
       <h3>霧翼示警</h3><p>野外敵人開始蓄力時，自動提醒小隊。不改變傷害、蓄力時間或戰鬥數值。</p>
       <button type="button" id="pet-alert-toggle" aria-pressed="true">自動示警：開</button>
     </section>
-    <section id="pet-gear" role="tabpanel" aria-labelledby="pet-gear-tab" tabindex="0" hidden>
+    <section id="pet-gear" class="ds-surface-region" role="tabpanel" aria-labelledby="pet-gear-tab" tabindex="0" hidden>
       <h3>寵物裝備槽</h3><p class="pet-gear-empty">目前沒有可裝備的寵物裝備。</p><p>隊員裝備不會列在這裡。</p>
     </section>
   </div>

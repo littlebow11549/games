@@ -7,7 +7,7 @@ import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-frostbear1';
 import {seasonKeys} from './season.js?v=20261215-R3.4';
 import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-ds-dialog1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-outcomes1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
 import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-colors1';
@@ -17,7 +17,7 @@ import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
 import {renderBannerPanel, renderArmory} from './arsenal-ui.js?v=20261216-frostbear1';
 import {openSession} from './session.js?v=20261216-frostbear1';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-audit-v1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
 import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
@@ -26,7 +26,7 @@ import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-next1';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-outcomes1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-artfill1';
 import {mountHeroGuide} from './archive-ui.js?v=20261216-artfill1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
@@ -606,11 +606,20 @@ function act(type,payload={}){
     result={cards:r.results??[r],context:recruitContext(type,payload)};
     dialogSignature='';
   }
-  if (type==='topUp') { selectedPack=null; receipt=r.message; }
+  if (type==='topUp') { selectedPack=null; receipt={ok:r.ok,message:r.message}; }
   if(type==='bannerDraw'||type==='equipWeapon')dialogSignature='';
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
-  notice(r.message);paint(session.snapshot());
+  paint(session.snapshot());
+  const panelOpen=el('panel').open;
+  const localSide=panelOpen && dialogMode==='expeditions' && type.startsWith('side') && (!r.ok || type==='sideReset')
+    && showSideOutcome(el('panel-body'),r,type==='sideReset'&&r.ok?'副本次數已重置':undefined);
+  const localMaterial=panelOpen && dialogMode==='material' && type.startsWith('material')
+    && !!el('panel-body').querySelector('.mat-feedback[role="status"]')
+    && (!r.ok || ['materialSweep','materialSweepAll','materialReset','materialExchange'].includes(type));
+  const localShop=panelOpen && dialogMode==='shop' && type==='topUp'
+    && !!el('panel-body').querySelector('.shop-receipt[role="status"]');
+  if (!localSide && !localMaterial && !localShop) notice(r.message);
   if (drawn) {
     el('panel-body').scrollTop=0;
     showSummonReveal(r,el('panel'),result.context);
@@ -634,7 +643,11 @@ document.addEventListener('click',async event=>{
     const accepted=await confirmSpend({title:'重置副本次數？',subject,outcome:'補回本關 5 次挑戰。',
       cost:DUNGEON_RESET_PRICE,balance,currency:'星石',action:'確認重置',trigger:btn});
     if(accepted && dialogMode==='expeditions' && el('panel').open) {
-      if(session.snapshot().stones!==balance){notice('星石餘額已變動，請重新確認。');return;}
+      if(session.snapshot().stones!==balance){
+        if(!showSideOutcome(el('panel-body'),{tone:'warning',message:'星石餘額已變動，請重新確認。'},'請重新確認重置'))
+          notice('星石餘額已變動，請重新確認。');
+        return;
+      }
       act('sideReset',quote);
     }
   }

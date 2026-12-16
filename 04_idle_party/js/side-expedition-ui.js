@@ -1,3 +1,4 @@
+import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
 import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261216-frostbear1';
 import {GEAR} from './equipment.js?v=20261216-frostbear1';
@@ -78,8 +79,10 @@ function renderSelection(view,quota,selectedDifficulty) {
       '" aria-label="進入'+stage.name+'"'+lock+'>進入<span aria-hidden="true">›</span></button></li>';
   }).join('');
   const receipt=view.sideSweepReceipt;
-  const loot=receipt ? '<p class="side-sweep-receipt" role="status">最近掃蕩：'+expeditions[receipt.id].name+' · '+receipt.count+' 次 · '+receipt.coins+' 金幣'+
-    (Object.keys(receipt.items||{}).length?' · '+GEAR.filter(g=>Object.hasOwn(receipt.items,g.name)).map(g=>g.name+' ×'+receipt.items[g.name]).join('、'):'')+'</p>':'';
+  const stage=receipt && expeditions[receipt.id];
+  const loot=stage ? outcomeCard({tone:'success',title:'最近掃蕩 · '+stage.name,className:'side-sweep-receipt',live:true,
+    message:receipt.count+' 次 · '+receipt.coins+' 金幣'+
+      (Object.keys(receipt.items||{}).length?' · '+GEAR.filter(g=>Object.hasOwn(receipt.items,g.name)).map(g=>g.name+' ×'+receipt.items[g.name]).join('、'):'')}) : '';
   return '<section class="side-selection"><header id="side-region-detail" aria-live="polite"><div class="side-showcase">'+
     '<img class="side-key-art" alt=""><div class="side-overlay"><small class="side-region-type"></small><h3 class="side-region-title"></h3>'+
     '<p class="side-objective"></p></div></div><div class="side-facts"><p><span>通關報酬</span> <b class="side-coins"></b> <b class="side-drop"></b></p>'+
@@ -120,16 +123,18 @@ export function showExpeditions(body,view) {
           '<div class="side-result-caption"><small>'+zoneNames[zone]+' · 第 '+run.room+' 室</small><h3>'+(won?'委託完成':'小隊撤退')+'</h3></div></div>';
         if(won) {
           const r=run.receipt;
-          content+='<div class="side-payout"><img src="'+battleArt('return')+'" alt="驛站交件桌"><div><small>已入帳</small><strong>'+r.coins+' 金幣</strong>'+
-            (r.item?'<span>'+r.item+'</span>':'')+'<p>本副本已完成 '+r.clear+' 次。</p></div></div>';
+          content+='<div class="side-payout"><img src="'+battleArt('return')+'" alt="驛站交件桌">'+
+            outcomeCard({tone:'success',title:'通關獎勵已入帳',message:r.coins+' 金幣'+(r.item?' · '+r.item:'')+'。本副本已完成 '+r.clear+' 次。',live:true})+'</div>';
         } else {
-          content+='<p class="side-retreat">回到驛站調整隊伍，再挑戰'+d.name+'。</p>';
+          content+=outcomeCard({tone:'warning',title:'本次未通關',message:'回到驛站調整隊伍，再挑戰'+d.name+'。',live:true});
         }
         content+='</div>';
       }
       content+='<button class="side-back" data-side-leave'+lock+'>'+(run.status==='won'||run.status==='defeat'?'返回野外':'撤離副本，返回野外')+'</button>';
     }
-    body.innerHTML='<section class="side-expeditions">'+content+'</section>';
+    body.innerHTML='<section class="side-expeditions">'+
+      (view.readOnly?outcomeCard({tone:'warning',title:'此分頁僅供查看',message:'請回到主分頁操作副本。'}):'')+
+      '<div class="side-feedback" role="status" aria-atomic="true"></div>'+content+'</section>';
     if(!run) {
       const section=body.querySelector('.side-selection');
       const selected=body.dataset.sideSelection;
@@ -163,5 +168,13 @@ export function showExpeditions(body,view) {
       if (counter.textContent !== status) counter.textContent = status;
       button.disabled=view.readOnly||h.hp<=0||cd>0;
     });
+  });
+}
+
+export function showSideOutcome(body,response,title) {
+  return setOutcome(body.querySelector('.side-feedback'),{
+    tone:response?.tone || (response?.ok?'success':'error'),
+    title:title || (response?.ok?'副本操作完成':'副本操作未完成'),
+    message:response?.message
   });
 }

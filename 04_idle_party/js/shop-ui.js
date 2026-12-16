@@ -1,3 +1,4 @@
+import {outcomeCard} from './ui-outcome.js?v=20261216-outcomes1';
 import {duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {cardArt} from './card-art.js?v=20261215-R3.3';
@@ -10,10 +11,14 @@ const escape = value => String(value).replace(/[&<>"']/g, char =>
 export function renderShop(view, selectedId, receipt = '') {
   const balance = view.stones ?? 0;
   const wallet = '<div class="stone-wallet"><span>持有星石</span><strong>' + number(balance) + '</strong></div>';
-  const status = receipt ? '<p class="shop-receipt" role="status" tabindex="-1">' + escape(receipt) + '</p>' : '';
+  const message=typeof receipt==='string'?receipt:receipt?.message;
+  const ok=typeof receipt==='string'?null:receipt?.ok;
+  const status=message?outcomeCard({tone:ok===true?'success':ok===false?'error':'info',
+    title:ok===true?'評測星石已入帳':ok===false?'未能領取星石':'領取結果',
+    message,className:'shop-receipt',live:true,focus:true}):'';
   if (view.shopSandbox !== true) {
-    return wallet + '<div class="copy"><h3>星石取得</h3>' +
-      '<p>目前不開放自行領取或購買星石。已持有的星石仍可用於角色與武器招募；GM 派發的星石可到驛站查看。</p></div>' +
+    return wallet + status + outcomeCard({title:'星石取得',
+      message:'目前不開放自行領取或購買星石。已持有的星石仍可用於角色與武器招募；GM 派發的星石可到驛站查看。'}) +
       '<div class="drawer-controls"><button data-open="station">查看驛站入帳</button>' +
       '<button class="gold" data-open="return-pool">前往星圖招募</button></div>';
   }
@@ -28,7 +33,8 @@ export function renderShop(view, selectedId, receipt = '') {
       '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0（不需付款）</dd></div></dl></section>' +
       '<div class="drawer-controls"><button data-cancel-pack>返回方案</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
-      (view.readOnly ? ' disabled' : '') + '>確認領取</button></div>';
+      (view.readOnly ? ' disabled' : '') + '>確認領取</button></div>'+
+      (view.readOnly?outcomeCard({tone:'warning',title:'此分頁僅供查看',message:'請回到可操作的分頁再領取。'}):'');
   }
   return wallet + status + '<p class="rates">評測專用：免費領取只會增加評測存檔的星石，不會扣款，也不會轉入正式版。</p>' +
     '<div class="shop-packs">' + STONE_PACKS.map(pack => '<button class="stone-pack" data-pack="' +

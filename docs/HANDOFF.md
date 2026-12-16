@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》UI-DS04 第二批共用彈窗與狀態（候選）](handoffs/2026-12-16-star-journey-ds-surfaces.md)
+
 [《星之旅途》UI-DS03 介面盤點第一批套用與金幣／星石確認（候選）](handoffs/2026-12-16-star-journey-ui-audit-fixes.md) · [全遊戲視覺總規格](../04_idle_party/VISUAL_SYSTEM.md)
 
 [《星之旅途》遠征戰力（候選）](handoffs/2026-12-16-star-journey-field-power.md) · [角色按鈕與圖鑑入口（候選）](handoffs/2026-12-16-star-journey-control-states.md)

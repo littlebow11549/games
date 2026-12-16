@@ -1,3 +1,4 @@
+import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261216-frostbear1';
@@ -41,9 +42,13 @@ function selection(view,status,difficulty) {
 function fightPanel(view) {
   const run=view.materialRun, stage=MATERIAL_STAGES[run.stageId];
   const lock=view.readOnly;
-  if (run.status!=='battle') return '<div class="mat-terminal"><img src="'+stageArt(run.stageId)+'" alt=""><h3>'+stage.name+' · '+difficultyFor(run.difficulty).label+' · '+
-    (run.status==='won'?'手動通關':'戰敗')+'</h3><p>'+(run.status==='won'?stage.material+' ×1 已入素材庫。':'本次機會已使用，可返回選關重新出戰。')+
-    '</p><button type="button" data-mat="materialLeave"'+disabled(lock)+'>返回素材選關</button></div>';
+  if (run.status!=='battle') {
+    const won=run.status==='won';
+    return '<div class="mat-terminal"><img src="'+stageArt(run.stageId)+'" alt=""><h3>'+stage.name+' · '+difficultyFor(run.difficulty).label+'</h3>'+
+      outcomeCard({tone:won?'success':'warning',title:won?'手動通關':'戰敗',live:true,
+        message:won?stage.material+' ×1 已入素材庫。':'本次機會已使用，可返回選關重新出戰。'})+
+      '<button type="button" data-mat="materialLeave"'+disabled(lock)+'>返回素材選關</button></div>';
+  }
   const members=run.fight.party.map((hero,slot)=>'<button type="button" data-mat="materialTurn" data-mat-slot="'+slot+'"><img src="'+cardPortrait(hero.id)+
     '" alt=""><span><b>'+hero.skill+'</b><small>'+hero.name+'</small><small data-mat-hero-status></small></span></button>').join('');
   return '<section class="mat-fight"><div class="mat-field"><canvas aria-label="'+stage.name+'的四人戰鬥"></canvas><h3>'+stage.name+' · '+difficultyFor(run.difficulty).label+'</h3></div>'+
@@ -80,10 +85,15 @@ export function showMaterialExpeditions(body,view,perform) {
           outcome:'補回本關 5 次挑戰。',cost:DUNGEON_RESET_PRICE,balance,
           currency:'星石',action:'確認重置',trigger:button});
         if(!accepted || !host.isConnected || !host.closest('dialog')?.open)return;
-        if(mount.balance!==balance){host.querySelector('.mat-feedback').textContent='星石餘額已變動，請重新確認。';return;}
+        if(mount.balance!==balance){setOutcome(host.querySelector('.mat-feedback'),{tone:'warning',title:'星石餘額已變動',message:'請重新確認後再重置。'});return;}
       }
       const response=mount.perform(type,payload);
-      if (response?.message) host.querySelector('.mat-feedback').textContent=response.message;
+      if (response?.message && (!response.ok || ['materialSweep','materialSweepAll','materialReset','materialExchange'].includes(type))) {
+        if(response.ok && ['materialSweep','materialSweepAll'].includes(type)) host.querySelector('.mat-recent-reward')?.remove();
+        const labels={materialSweep:'掃蕩完成',materialSweepAll:'掃蕩完成',materialReset:'重置完成',materialExchange:'兌換完成'};
+        setOutcome(host.querySelector('.mat-feedback'),{tone:response.ok?'success':'error',
+          title:response.ok?labels[type]:'素材副本操作未完成',message:response.message});
+      }
     });
   }
   const mount=mounts.get(host),status=materialStatus(view),run=view.materialRun;
@@ -91,12 +101,15 @@ export function showMaterialExpeditions(body,view,perform) {
   host.dataset.revision=status.revision;host.dataset.day=status.today;host.dataset.runId=run?.id??'';
   const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,view.stones,run?.id,run?.status,Object.values(status.byStage).map(stage=>[stage.remaining,stage.resetsUsed])]);
   if (key!==mount.key) {
-    const receipt=view.materialLedger?.lastReward;
-    const receiptText=receipt?'最近入庫 · '+MATERIAL_STAGES[receipt.stageId].name+' · '+(receipt.kind==='sweep'?'掃蕩':'手動')+'取得 '+MATERIAL_STAGES[receipt.stageId].material+' ×'+(receipt.amount??1)+'。':'';
+    const receipt=view.materialLedger?.lastReward, received=receipt && MATERIAL_STAGES[receipt.stageId];
+    const receiptCard=received && run?.status!=='won' ? outcomeCard({tone:'success',title:'最近入庫 · '+received.name,className:'mat-recent-reward',
+      message:(receipt.kind==='sweep'?'掃蕩':'手動')+'取得 '+received.material+' ×'+(receipt.amount??1)+'。'}) : '';
     host.innerHTML='<header class="mat-head"><div><small>與野外分開作戰</small><h2>素材遠征</h2></div><div><b>每關免費 '+MATERIAL_LIMIT+' 次</b><small>台北時間 00:00 更新</small></div></header>'+
       (status.carried?'<p class="mat-intro">舊版今日的共用次數暫自各關扣抵，台北零時後恢復每關 '+MATERIAL_LIMIT+' 次。</p>':'')+
-      (view.readOnly?'<p class="mat-intro">此分頁為唯讀，請回到主分頁下令。</p>':'')+(status.clockBlocked?'<p class="mat-intro">裝置時間早於已使用紀錄，請校準日期。</p>':'')+
-      (run?fightPanel(view):selection(view,status,mount.difficulty))+'<p class="mat-feedback" role="status">'+receiptText+'</p>';
+      (view.readOnly?outcomeCard({tone:'warning',title:'此分頁僅供查看',message:'請回到主分頁下令。'}):'')+
+      (status.clockBlocked?outcomeCard({tone:'warning',title:'裝置日期需要校準',message:'裝置時間早於已使用紀錄，請校準日期。'}):'')+
+      '<div class="mat-feedback" role="status" aria-atomic="true"></div>'+ (receiptCard || '') +
+      (run?fightPanel(view):selection(view,status,mount.difficulty));
     mount.key=key;
     mount.scene=null;
   }

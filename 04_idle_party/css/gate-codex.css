@@ -16,19 +16,17 @@
 #entry-screen[data-mode=return] .entry-top {justify-content:flex-end}
 #entry-screen .entry-codex:focus-visible,#gate-codex :focus-visible {outline:3px solid #a6f2ea;outline-offset:2px}
 #gate-codex {
-  box-sizing:border-box;position:fixed;inset:0;width:min(calc(100vw - 12px),760px,var(--frame-width,760px));max-width:none;
-  height:min(calc(100dvh - 12px),800px,var(--frame-height,800px));max-height:none;margin:auto;padding:10px;
-  color:var(--sj-text,#fff4dc);background:var(--sj-bg,#251c2f);border:1px solid var(--sj-line,#9a7b53);
-  border-radius:14px 5px 14px 5px;box-shadow:0 15px 80px #110c1baa;overflow:hidden;
+  position:fixed;inset:0;width:min(calc(100vw - 12px),760px,var(--frame-width,760px));max-width:none;
+  height:min(calc(100dvh - 12px),800px,var(--frame-height,800px));max-height:none;
+  padding:0 10px 10px;overflow:hidden;
 }
 #gate-codex[open] {display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:7px}
-#gate-codex::backdrop {background:#130e1bda}
-#gate-codex .codex-head,#gate-codex .codex-foot {display:flex;justify-content:space-between;align-items:center;gap:6px}
-#gate-codex h2 {font:800 clamp(20px,4.5vw,32px)/1.2 "Noto Serif TC",serif;color:#ffe2a3;margin:0}
-#gate-codex :is([data-codex-close],[data-codex-zoom]){
+#gate-codex .codex-head {margin-inline:-10px}
+#gate-codex .codex-foot {display:flex;justify-content:space-between;align-items:center;gap:6px}
+#gate-codex [data-codex-zoom] {
  min-width:44px;min-height:44px;white-space:nowrap;padding:5px 11px;font:800 13px/1.15 system-ui,sans-serif;
- color:var(--ds-text-quiet,#f6eafa);background:var(--ds-plate-quiet,#37304e);border:1px solid #15111d;border-radius:999px;
- box-shadow:inset 0 0 0 2px var(--ds-rim-quiet,#9584a8),inset 0 0 0 4px #272132;
+ color:var(--ds-text-quiet);background:var(--ds-plate-quiet);border:1px solid #15111d;border-radius:999px;
+ box-shadow:inset 0 0 0 2px var(--ds-rim-quiet),inset 0 0 0 4px #272132;
 }
 #gate-codex [data-codex-zoom]:disabled {opacity:.55}
 #gate-codex [data-codex-zoom][aria-pressed=true] {color:#192743;background:#a9d6fe;border-color:#8bbcff}
