@@ -28,10 +28,10 @@
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
 <link rel="stylesheet" href="css/gate-codex.css?v=20261216-codex-names1">
 <script type="module" src="js/gate-codex.js?v=20261216-frostbear1"></script>
-<link rel="stylesheet" href="css/review-entry.css?v=20261216-review-colors1">
+<link rel="stylesheet" href="css/review-entry.css?v=20261216-ds-buttons2">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
-<link rel="stylesheet" href="css/design-system.css?v=20261216-roster-quick3"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-party-colors1"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script></head>
+<link rel="stylesheet" href="css/design-system.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/design-system-gameplay.css?v=20261216-roster15b"><link rel="stylesheet" href="css/design-system-secondary.css?v=20261216-artfill1"><link id="party-control-states" rel="stylesheet" media="not all" href="css/design-system-control-states.css?v=20261216-ds-buttons2"><link rel="stylesheet" href="css/pet-panel.css?v=20261216-next1"><script defer src="js/pet-panel.js?v=20261216-next1"></script></head>
 <body class="entry-active">
 <dialog id="portrait-lock" aria-labelledby="portrait-lock-title" aria-describedby="portrait-lock-copy">
   <div class="portrait-lock-card">
@@ -66,7 +66,7 @@
   <form method="dialog">
     <h2 id="review-confirm-title">進入評測模式？</h2>
     <p id="review-confirm-summary">評測版使用獨立存檔，不影響正式進度與星石。</p>
-    <div class="drawer-controls"><button value="cancel" autofocus>取消</button><button value="enter" class="gold">進入評測</button></div>
+    <div class="drawer-controls"><button value="cancel" class="ds-action ds-action--quiet" autofocus>取消</button><button value="enter" class="ds-action ds-action--primary">進入評測</button></div>
   </form>
 </dialog>
 <dialog id="gate-codex" aria-labelledby="codex-title">
@@ -142,7 +142,7 @@
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>
   <nav class="station" aria-label="驛站服務"><button data-open="expeditions">獨立副本</button><button data-open="material">素材副本</button><button data-open="daily">每日補給</button><button data-open="training">隊員養成</button><button data-open="armory">隊員裝備</button><button class="pet-open" type="button" data-pet-open aria-haspopup="dialog" aria-controls="pet-dialog">寵物</button><button data-open="archive">角色圖鑑</button><button type="button" data-codex-open aria-haspopup="dialog">星門人物誌</button><button data-open="help">操作說明</button></nav>
-  <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button data-action="skipElite">挑戰精英</button></div>
+  <div id="dev-tray" hidden>評測模式 · 獨立存檔 <button class="ds-action ds-action--primary" data-action="skipElite">挑戰精英</button></div>
 </section>
 </dialog>
 <dialog id="memory-reset-dialog" aria-labelledby="memory-reset-title" aria-describedby="memory-reset-description">

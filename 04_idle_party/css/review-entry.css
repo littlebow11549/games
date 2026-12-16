@@ -6,9 +6,6 @@
 #review-confirm::backdrop {background:#17101cc4}
 #review-confirm h2 {margin:0;color:#ffe0a0;font-size:22px}
 #review-confirm p {margin:8px 0 14px;line-height:1.5}
-#review-confirm .drawer-controls {display:flex;gap:8px}
-#review-confirm button {flex:1;min-height:44px;padding:6px;font-weight:750}
-#review-confirm button:focus-visible {outline:2px solid #ffd3ef;outline-offset:2px}
 
 /* Entry overlays only. Other in-game access to music/Codex/the game centre stays intact. */
 #entry-screen .entry-top :is(#entry-home,.entry-codex,#entry-music) {display:none!important}
@@ -24,33 +21,14 @@ html[data-review-hero] #entry-screen[open] .entry-stage {
 html[data-review-hero] #entry-screen .entry-stage::before,
 html[data-review-hero] #entry-screen .entry-stage::after {content:none!important}
 
-/* Same geometry for both review-confirm actions; color retains their roles. */
+/* Layout only. The buttons opt in to the actual DS-01 component. */
 #review-confirm .drawer-controls {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;
 }
-#review-confirm .drawer-controls > button {
-  appearance:none;box-sizing:border-box;display:grid;place-items:center;width:100%;
-  height:48px;min-width:44px;min-height:44px;margin:0;padding:6px 8px;
-  border-width:1px;border-style:solid;border-radius:7px;
-  font:750 14px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:none;
-}
-#review-confirm .drawer-controls > button:focus-visible {
-  outline:2px solid #ffd3ef;outline-offset:-4px;box-shadow:none;
+#review-confirm .drawer-controls > .ds-action {
+  width:100%;height:48px;min-height:48px;padding-inline:7px;white-space:nowrap;
 }
 
-/* Review mode has the same button roles as the rest of the game's DS-01.
-   The entry button keeps its approved pink lettering and the review posters stay intact. */
-#review-confirm .drawer-controls > button[value="cancel"] {
-  background: var(--ds-plate-quiet,#37304e);
-  color: var(--ds-text-quiet,#f6eafa);
-  border-color: var(--ds-rim-quiet,#9584a8);
-}
-#review-confirm .drawer-controls > button[value="enter"],
-#station-menu #dev-tray button[data-action="skipElite"] {
-  background: var(--ds-plate-primary,linear-gradient(130deg,#c8ffe3,#71efd2 56%,#53e6c0));
-  color: var(--ds-text-primary,#132a2a);
-  border-color: var(--ds-rim-primary,#adc9c3);
-}
 #station-menu #dev-tray:not([hidden]) {
   color: var(--ds-text-quiet,#f6eafa);
   display: flex;
@@ -63,18 +41,6 @@ html[data-review-hero] #entry-screen .entry-stage::after {content:none!important
   background: var(--ds-plate-quiet,#37304e);
   border: 1px solid var(--ds-rim-quiet,#9584a8);
   border-radius: 7px;
-}
-#station-menu #dev-tray button[data-action="skipElite"] {
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  border-radius: 7px;
-  padding: 5px 11px;
-  font: 750 14px/1.2 system-ui,sans-serif;
-}
-#station-menu #dev-tray button[data-action="skipElite"]::before { content:none; }
-#station-menu #dev-tray button[data-action="skipElite"]:focus-visible {
-  outline: 2px solid var(--sj-focus,#a6f2ea);
-  outline-offset: 2px;
 }
 @media (forced-colors: active) {
   #review-confirm .drawer-controls > button,

@@ -82,6 +82,12 @@
   text-shadow: none;
 }
 
+/* Training retains the same two solid rims when funds disable it. */
+#panel #panel-body #hero-detail-modal .hero-detail-quick [data-quick-train]:disabled {
+  border:1px solid #17121f;
+  box-shadow:0 2px #110d1b,inset 0 0 0 2px var(--ds-rim),inset 0 0 0 4px #272132;
+}
+
 @media (forced-colors: active) {
   :is(#panel #panel-body,#panel #pool-order,#station-menu,dialog.summon-journal,dialog.wish-reveal) button:disabled {
     forced-color-adjust: auto;
