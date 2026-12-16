@@ -103,12 +103,11 @@ async function collapse(game, frames, music, shots) {
   layer.id = 'story'; layer.className = 'mirror-loss';
   layer.classList.toggle('motion', !game.reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   layer.tabIndex = -1;
-  layer.innerHTML = '<small></small><div class="loss-caption" aria-live="polite"><b></b><p></p></div><progress></progress>';
+  layer.innerHTML = '<div class="loss-caption" aria-live="polite"><b></b><p></p></div><progress></progress>';
   const name = layer.querySelector('b');
   const progress = layer.querySelector('progress');
   progress.max = shots.reduce((sum,shot) => sum + shot[2],0);
-  const caption = layer.querySelector('p'), title = layer.querySelector('small');
-  title.textContent = t(shots[0][0] === 'fracture' ? 'mirror.appear' : 'mirror.cut');
+  const caption = layer.querySelector('p');
   game.root.append(layer); layer.focus({preventScroll:true});
   game.input.reset();
   let current, elapsed = 0, unduck;
@@ -148,7 +147,6 @@ async function collapse(game, frames, music, shots) {
       name.textContent = split < 0 ? '' : text.slice(0,split);
       caption.textContent = split < 0 ? text : text.slice(split+1);
       if (shot === 'snow') {
-        title.hidden = true;
         unduck = game.audio?.duckMusic?.(.38);
       }
       if (line === 'hesitation') game.audio?.play('story_breath_m',{vol:.34});
@@ -159,7 +157,6 @@ async function collapse(game, frames, music, shots) {
       if (shot === 'rupture') game.audio?.play('sfx_descent');
       if (line === 'silence') unduck = game.audio?.duckMusic?.(.08);
       if (shot === 'light') {
-        title.textContent = t('mirror.dawn');
         music(MIRROR_TRACKS.rescue);
         unduck?.(); unduck = null;
       }

@@ -51,7 +51,11 @@ export function planClash(m) {
   m.round += 1;
   const c = m.sh.clash, rng = m.rng, berserk = m.p.berserk;
   const wave = c.orbWaves.find(w => m.c.hp <= m.c.maxHp * w.hpRatio);
-  const traps = Math.max(1, m.k.fakeTargets ?? 0) * (wave?.trapMultiplier ?? 1) + (wave?.extraTraps ?? 0);
+  const baseTraps = Math.max(1, m.k.fakeTargets ?? 0) * (wave?.trapMultiplier ?? 1) + (wave?.extraTraps ?? 0);
+  // At least 1 / 2 / 3 red orbs in successive thirds of every countdown.
+  const extra = Math.max(0, baseTraps - 1);
+  const redWaves = [1, 2 + Math.floor(extra / 3), 3 + extra - Math.floor(extra / 3)];
+  const traps = redWaves.reduce((a, b) => a + b, 0);
   const n = (m.k.extraReal ?? 0) + (wave?.extraReal ?? 0) + rng.int(c.targetsMin, c.targetsMax) + (m.mods.extraMs ? Math.round(m.mods.extraMs / 400) : 0);
   const dur = c.durationMs + m.mods.extraMs, lifeMul = m.p.widen ? m.sh.combo.widenLifeMul : 1;
   const kinds = Object.keys(c.sizes);
@@ -63,10 +67,21 @@ export function planClash(m) {
     // Open with a spread of targets instead of making the player chase one
     // spot at a time. Then replenish across the full field until the timer.
     const opening = 5;
-    const spawnMs = Math.round(fake ? (i - n + .15 + .7 * rng()) * (dur - 1050) / traps :
+    let redSpawn, redLatest;
+    if (fake) {
+      const lane = i - n < redWaves[0] ? 0 : i - n < redWaves[0] + redWaves[1] ? 1 : 2;
+      const before = redWaves.slice(0, lane).reduce((a, b) => a + b, 0);
+      const from = dur * lane / 3 + 90;
+      const to = Math.min(dur * (lane + 1) / 3 - 120, dur - life);
+      const slot = i - n - before;
+      // Last red stays right up to the buzzer. Spread others within their own third.
+      redLatest = Math.floor(to);
+      redSpawn = i === n + traps - 1 ? dur - life : from + (to - from) * (slot + .25 + .38 * rng()) / redWaves[lane];
+    }
+    const spawnMs = Math.round(fake ? redSpawn :
       i < opening ? i * 65 : 320 + (dur - c.sizes.M.lifeMin - 320) * (i - opening + 1) / (n - opening) + rng.int(-55, 55));
     const sp = Math.max(0, Math.min(dur - life, spawnMs)), [x, y] = spot();
-    return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake };
+    return { i, size, px: sz.px, spawnMs: sp, endMs: sp + life, x, y, scale: berserk ? m.sh.berserk.targetScale : 1, fake, ...(fake ? { latestSpawnMs: redLatest } : {}) };
   };
   const targets = [];
   for (let i = 0; i < n; i++) targets.push(make(i, false));
@@ -84,7 +99,7 @@ export function planClash(m) {
   // Pick the counter before any input. The HUD announces enemy initiative;
   // the orb score stays truthful, and players still gain qi and can defend.
   const comeback = m.counterRng() < (m.sh.cpu.counterChance ?? 0);
-  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp, cpuOrbBudget: cpuOrbBudget(m, n, comeback) };
+  m.clash = { n, traps, baseTraps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp, cpuOrbBudget: cpuOrbBudget(m, n, comeback) };
   ev(m, 'clash', { n });
   return m.clash;
 }

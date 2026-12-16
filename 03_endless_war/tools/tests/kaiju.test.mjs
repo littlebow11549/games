@@ -130,7 +130,7 @@ test('整場自動跑：結束時有勝負、回合數合理、同種子結果�
 });
 
 test('狍鴞混入紅玉，朱厭震地兩次', () => {
-  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 4);
+  const m = createMatch({ data: DATA, kaijuIndex: 3, seed: 2 }); planClash(m); assert.equal(m.clash.targets.filter((x) => x.fake).length, 9);
   const z = mk(); planClash(z); assert.equal(z.clash.quakes.length, 2);
 });
 
@@ -374,7 +374,7 @@ test('紅玉隨章節與 Boss 殘血量增加，青玉同步加量，CPU 只搶�
       const c = planClash(m);
       initial ??= c.n;
       assert.equal(c.n, initial + extra);
-      assert.equal(c.targets.filter(t => t.fake).length, traps);
+      assert.equal(c.targets.filter(t => t.fake).length, traps + 5);
       assert.deepEqual(cpuClash(m).map(t=>t.i), c.targets.filter(t=>!t.fake).map(t=>t.i));
       assert.ok(c.targets.every(t=>t.spawnMs>=0 && t.endMs<=c.durationMs && t.endMs>t.spawnMs));
     }

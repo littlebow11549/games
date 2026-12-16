@@ -543,13 +543,13 @@ export class KaijuBattle {
       Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r);
     const GAP = 6, dur = clash.durationMs;
     // Bold on a wide screen, bounded in a short landscape field. Green goes first.
-    const cap = Math.min(fr.height * .57, Math.sqrt(fr.width * fr.height / (clash.traps >= 8 ? 13.5 : 10)));
+    const sizeCap = count => Math.min(fr.height * .57, Math.sqrt(fr.width * fr.height / (count >= 8 ? 13.5 : 10)));
     clash.targets.map((x) => ({ ...x })).sort((x, y) => Number(x.fake) - Number(y.fake) || x.spawnMs - y.spawnMs).forEach((tg) => {
-      const d = Math.min(tg.px * k * tg.scale, cap), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
+      const d = Math.min(tg.px * k * tg.scale, sizeCap(tg.fake ? clash.traps : clash.baseTraps)), r = d / 2, el = document.createElement('div'); el.className = `tg ${tg.size}${tg.fake ? ' fake' : ''}`;
       const W = Math.max(1, fr.width - d), H = Math.max(1, fr.height - d), life0 = tg.endMs - tg.spawnMs, s0 = tg.spawnMs; let best = null, bd = -1e9, ok = false;
       // Keep the entire real-orb window inside the round. Only decoys may be shortened.
-      const scales = tg.fake ? [1, 0.8, 0.65] : [1];
-      for (const lm of scales) for (let delay = 0; s0 + delay + life0 * lm <= dur && !ok; delay += 50) {
+      const scales = tg.fake && tg.endMs < dur ? [1, 0.8, 0.65] : [1];
+      for (const lm of scales) for (let delay = 0; s0 + delay + life0 * lm <= dur && s0 + delay <= Math.max(s0, tg.latestSpawnMs ?? dur) && !ok; delay += 50) {
         const s1 = s0 + delay, e1 = s1 + Math.round(life0 * lm);
         for (let i = 0; i < 70; i++) {
           const c = { x: rnd() * W + r, y: rnd() * H + r }; if (hitEx(c.x, c.y, r)) continue; let md = 1e9;
