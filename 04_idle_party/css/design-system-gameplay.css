@@ -190,3 +190,9 @@ body.entry-admitted main #pause[aria-pressed="true"],
 #panel .hero-detail-extra[open] > summary{color:var(--ds-select-ink);background:var(--ds-select-plate);border-color:var(--ds-select-rim)}
 #panel .hero-detail-extra[open] > summary::before{transform:rotate(90deg)}
 #panel .hero-detail :is(button,summary):focus-visible{outline:2px solid var(--sj-focus);outline-offset:2px}
+
+/* 19e/15b: the roster still exits through its own dock or Escape. */
+#panel[data-screen="roster"] .dialog-head #dismiss,
+#panel[data-screen="roster"] .sj-roster .atlas-lead > .art-trigger {
+  display:none;
+}
