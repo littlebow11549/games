@@ -19,11 +19,22 @@ export async function startKaiju(game, n = 1, opts = {}) {
   finally { launching.delete(game); }
 }
 
+async function readinessData() {
+  const url = `data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`;
+  let error;
+  for (const cache of ['default','reload']) {
+    try {
+      const response = await fetch(url, {cache, signal:AbortSignal.timeout?.(6500)});
+      if (!response.ok) throw new Error(`Kaiju data unavailable: ${response.status}`);
+      return await response.json();
+    } catch (err) { error = err; }
+  }
+  throw error;
+}
+
 async function launchKaiju(game, n, opts) {
   current?.stop();
-  const response = await fetch(`data/combat/kaiju.json?v=${globalThis.EW?.VERSION ?? ''}`);
-  if (!response.ok) throw new Error('Kaiju data unavailable');
-  const data = await response.json();
+  const data = await readinessData();
   data.shared.support = encounterSupports(data.shared.support, game.data.progression.stages, n);
   const form = n === 6 ? opts.form : null;
   if (form) {

@@ -149,7 +149,10 @@ async function boot() {
   audio.music(quickPass ? 'bgm_map' : 'bgm_title');
   mountHex(document);
   const input = new Input(document.body, $('#joy-zone'), $('#joy-base'), $('#joy-knob'));
-  const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio });
+  // The direct duel/story previews are 2D; do not block them on a
+  // missing WebGL context for the unrelated maze renderer.
+  const allow2d = quickPass && (q.get('show') === 'arena' || q.get('show') === 'mirror' || q.get('show') === 'crossing');
+  const game = new Game({ data: { combat }, levels, canvas: $('#view'), root: document.body, flags, input, save, audio, allow2d });
   audio.tryAutoplay();
   let evaluating = dev || quickPass;
   document.body.classList.toggle('ew-polish',evaluating);

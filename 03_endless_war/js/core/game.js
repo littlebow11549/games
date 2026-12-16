@@ -22,11 +22,17 @@ import { TeamMotion } from '../combat/team-motion.js';
 import { getDifficulty, wipeAction } from '../combat/difficulty.js';
 
 export class Game {
-  constructor({ data, levels, canvas, root, flags, input, save, audio = null }) {
+  constructor({ data, levels, canvas, root, flags, input, save, audio = null, allow2d = false }) {
     this.data = data.combat; this.levels = levels; this.root = root; this.flags = flags; this.input = input; this.save = save; this.audio = audio;
     this.bless = new BlessingState(this.data.blessings); this.awakening = false; this.briefingOn = false; this.blessingOpen = false; this.result = null;
     this.stageIds = STAGES;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: (globalThis.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
+    try {
+      this.renderer = new THREE.WebGLRenderer({ canvas, antialias: (globalThis.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
+    } catch (error) {
+      if (!allow2d) throw error;
+      this.previewOnly2d = true;
+      this.renderer = { setPixelRatio(){}, setSize(){}, render(){}, shadowMap:{}, info:{render:{calls:0}} };
+    }
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.scene = new THREE.Scene();
@@ -80,6 +86,13 @@ export class Game {
   }
 
   startStage(id, { briefing = true } = {}) {
+    if (this.previewOnly2d) {
+      this.hud.overlay(t('quick.mode'), t('quick.mazeGPU'), [[t('map.title'), () => {
+        this.hud.closeOverlay();
+        this.review?.toMap();
+      }]]);
+      return false;
+    }
     delete this.root.dataset.clearedDuel;
     this.prepareTeamMotion();
     this.fx.ultimates ??= new TeamMotion(this);

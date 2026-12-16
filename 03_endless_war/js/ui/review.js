@@ -58,6 +58,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     if (busy || game.storyOn || game.kaijuOn || !order.includes(start) || !canEnter(start)) return;
     if (campaign && fightOnly && !(start === '6-1' && mazeCleared && !one)) return;
     preloadStage(start);
+    let failure = false;
     busy = true; back = false;
     if (game.phase !== 'menu') game.toMenu();
     game.input.reset();
@@ -71,7 +72,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         game.menuTrack = openingTrack(start);
         game.audio?.music(game.menuTrack);
       }
-      if (start !== '6-1') {
+      if (start !== '6-1' && !(fightOnly && one === 'arena')) {
         extended ||= await loadCityScript(fetchJson);
         if (!extended) throw new Error('Chapter script unavailable');
       }
@@ -178,11 +179,15 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       }
     } catch (err) {
       console.error(err);
-      game.hud.overlay(t(campaign ? 'story.continue' : 'quick.mode'), t('quick.loadFailed'), [[t('map.title'), () => {}]]);
+      failure = true;
     } finally {
       busy = false; game.storyOn = false;
       root.classList.remove('ew-reviewing');
       if (game.phase !== 'combat') toMap();
+      if (failure) game.hud.overlay(t(campaign ? 'story.continue' : 'quick.mode'), t('quick.loadFailed'), [
+        [t('btn.retry'), () => { game.hud.closeOverlay(); void run(start, fightOnly, one, mazeCleared); }],
+        [t('map.title'), () => { game.hud.closeOverlay(); toMap(); }],
+      ]);
     }
   }
   async function showcase(spirits = false) {

@@ -31,6 +31,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 }
 /* Music, pause, and the film skip each keep an independent touch target. */
 .kj-music-toggle {right:calc(max(6px, env(safe-area-inset-right)) + 44px);}
+.kj-pause-panel > .kj-music-toggle {right:max(6px, env(safe-area-inset-right));}
 .kj-music-toggle::after {content:none;}
 .kj-pause-toggle, .kj-music-toggle { pointer-events:auto; cursor:pointer; }
 :is(.kj-pause-toggle,.kj-music-toggle) svg { width:16px; height:16px; fill:currentColor; pointer-events:none; }

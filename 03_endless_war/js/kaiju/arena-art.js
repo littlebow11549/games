@@ -41,7 +41,7 @@ export async function paintArena(v,slug,form) {
     scene.back===city ? Promise.all(city.map(read)) : join(scene.back),
     join(scene.ally),join(scene.foe)
   ]);
-  if (!el.isConnected || !el.classList.contains('painting')) return;
+  if (!el.isConnected || el.classList.contains('painted')) return;
   if (Array.isArray(back)) {
     world.querySelector('.city-layers').append(...back.slice(0,4));
     world.querySelector('.city-fore').append(...back.slice(4));
@@ -58,7 +58,8 @@ export async function paintArena(v,slug,form) {
   world.append(lights);
   el.style.setProperty('--enemy-light',scene.light);
   el.classList.remove('illustrated');
-  el.classList.replace('painting','painted');
+  el.classList.remove('painting');
+  el.classList.add('painted');
   if (form==='mirror') {
     for (const actor of [bird,enemy]) {
       const reflection=actor.cloneNode(false);

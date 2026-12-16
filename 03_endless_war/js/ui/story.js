@@ -191,6 +191,8 @@ export async function loadExtraChapter(fetchJson) {
     fetchJson('data/story/review.zh-Hant.json'),
     storyLang === 'zh-Hant' ? null : fetchJson('i18n/review.' + storyLang + '.json'),
   ]);
+  // A hidden-chapter preview can recover even if the initial base-script request failed.
+  scripts ??= { cgs:[], text:{} };
   scripts.cgs.push(...payload.cgs);
   addDict(payload.text);
   addDict(translation);

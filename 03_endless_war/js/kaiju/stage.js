@@ -4,7 +4,7 @@ import { t } from '../core/i18n.js';
 import { createMatch, planClash, pickOrbAt, orbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb } from './view.js';
-import { attachKaijuModel, SIGNATURE_MOVES } from './model.js';
+import { SIGNATURE_MOVES } from './model.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
 import { paintArena } from './arena-art.js';
 import { prepareBattleFilms, playMoveFilm, disposeMoveFilm } from './move-film.js';
@@ -98,13 +98,12 @@ export class KaijuBattle {
     this.bindInput(); this.audio?.music(this.k.bgm);
     this.last = performance.now(); this.raf = requestAnimationFrame((n) => this.loop(n));
     this.session = this.play();
-    this.session.catch((e) => { if (this.alive) console.error(e); });
+    this.session.catch(e => this.battleError(e));
     return this;
   }
   teardown() {
     this.interludeAbort?.abort();
     if (this.userPaused) {
-      this.audio?.setScenePaused?.(false);
       const cutin = document.getElementById('cutin');
       if (cutin) cutin.inert = !!this.cutInWasInert;
     }
@@ -127,10 +126,43 @@ export class KaijuBattle {
   }
   loop(now) {
     if (!this.alive) return;
+    // Keep scheduling even when cosmetic art fails. Rules/input errors show
+    // an actionable retry rather than leaving an idle battlefield onscreen.
+    this.raf = requestAnimationFrame(n => this.loop(n));
     const dt = Math.min(100, now - this.last); this.last = now;
     if (this.v.pauseUI) this.v.pauseUI.hidden = this.ui === 'interlude' || this.ui === 'end';
-    if (!this.userPaused && innerWidth >= innerHeight && !document.hidden && this.ui !== 'interlude' && this.ui !== 'move-film') { if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt; if (this.playingHero) this.present.update(Math.min(50, dt) / 1000); this.city?.tick(); this.model?.tick(dt); this.bifangModel?.tick(dt); for (const f of this.tickers) f(this.clock); this.timers = this.timers.filter((x) => (x.at <= this.clock ? (x.res(), false) : true)); }
-    this.raf = requestAnimationFrame((n) => this.loop(n));
+    if (this.userPaused || innerWidth < innerHeight || document.hidden || ['interlude','move-film','end'].includes(this.ui)) return;
+    if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt;
+    for (const name of ['city','model','bifangModel']) {
+      try { this[name]?.tick(dt); }
+      catch (error) { console.warn(error); this[name]?.dispose(); this[name]=null; }
+    }
+    try {
+      if (this.playingHero) this.present.update(Math.min(50, dt) / 1000);
+      for (const tick of this.tickers) tick(this.clock);
+      this.timers = this.timers.filter(x => x.at <= this.clock ? (x.res(), false) : true);
+    } catch (error) { this.battleError(error); }
+  }
+  battleError(error) {
+    if (!this.alive || this.ui === 'end') return;
+    console.error(error);
+    this.ui = 'end';
+    this.tickers.clear(); this.timers.length = 0;
+    this.v.el.classList.remove('clashing','painting');
+    this.v.targets.replaceChildren();
+    this.v.pauseUI.hidden = true;
+    const end = this.v.end;
+    end.classList.add('on');
+    end.dataset.result = 'lose';
+    const label = document.createElement('span');
+    label.textContent = t('err.kaijuLoad');
+    const actions = document.createElement('div');
+    for (const [key, action] of [['dev.kaiju.retry',() => { this.teardown(); this.onRetry?.(); }],['map.title',() => this.stop({menu:true})]]) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = t(key); btn.onclick = action; actions.append(btn);
+    }
+    end.replaceChildren(label, actions);
+    actions.firstElementChild.focus({preventScroll:true});
   }
   wait(ms) { return new Promise((res) => this.timers.push({ at: this.clock + ms, res })); }
   /** 等到 fn 呼叫 done(value) 或逾時 */
@@ -158,7 +190,6 @@ export class KaijuBattle {
     v.pauseBtn.hidden = paused;
     v.pausePanel.hidden = !paused;
     if (v.musicBtn) (paused ? v.pausePanel : v.pauseUI).prepend(v.musicBtn);
-    this.audio?.setScenePaused?.(paused);
     this.last = performance.now();
     (paused ? v.resumeBtn : v.pauseBtn).focus({ preventScroll:true });
     return true;
@@ -257,14 +288,12 @@ export class KaijuBattle {
     this.refresh();
     v.supBtn.disabled = true;
     v.say(t('dev.kaiju.ready'));
-    await Promise.race([this.artReady, this.wait(12000)]);
+    await Promise.race([this.artReady, this.wait(3500)]);
     if (!this.alive) return;
     // A missing image must never trap the player on the loading screen.
     if (v.el.classList.contains('painting')) {
       v.el.classList.remove('painting');
-      if (!['dijiang','zhuyan'].includes(this.k.slug)) {
-        this.bifangModel = attachKaijuModel(this.k.slug, v.fp, this.reduce, { side:'player' });
-      }
+      // Use the fallback plate while a slow image can still replace it.
     }
     this.clock = 0;
     if (this.userPaused) v.snapshot(m);
