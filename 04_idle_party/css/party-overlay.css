@@ -194,7 +194,7 @@
 }
 #panel #panel-body .role07 .role07-actions button:nth-child(2){background:linear-gradient(165deg,#faeaff,#c1aadd 72%,#9877b7 73%);color:#2d2042}
 #panel #panel-body .role07 .role07-actions button:disabled{background:#42364f;color:#efe4f4}
-.role07-loadout{background:#231932;border-block:2px solid #654569;padding:5px 6px 6px 11%;}
+.role07-loadout{background:#231932;border-block:2px solid #654569;padding:5px 6px 6px;}
 .role07-loadout header{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:0 3px;color:#ffe0ef}
 .role07-loadout header span{font-size:10px;white-space:nowrap}
 .role07-gear {

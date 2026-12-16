@@ -78,15 +78,10 @@ function renderSelection(view,quota,selectedDifficulty) {
       '</small><strong>'+stage.name+'</strong></span></button><button type="button" class="side-enter" data-side-start="'+id+
       '" aria-label="進入'+stage.name+'"'+lock+'>進入<span aria-hidden="true">›</span></button></li>';
   }).join('');
-  const receipt=view.sideSweepReceipt;
-  const stage=receipt && expeditions[receipt.id];
-  const loot=stage ? outcomeCard({tone:'success',title:'最近掃蕩 · '+stage.name,className:'side-sweep-receipt',live:true,
-    message:receipt.count+' 次 · '+receipt.coins+' 金幣'+
-      (Object.keys(receipt.items||{}).length?' · '+GEAR.filter(g=>Object.hasOwn(receipt.items,g.name)).map(g=>g.name+' ×'+receipt.items[g.name]).join('、'):'')}) : '';
   return '<section class="side-selection"><header id="side-region-detail" aria-live="polite"><div class="side-showcase">'+
     '<img class="side-key-art" alt=""><div class="side-overlay"><small class="side-region-type"></small><h3 class="side-region-title"></h3>'+
     '<p class="side-objective"></p></div></div><div class="side-facts"><p><span>通關報酬</span> <b class="side-coins"></b> <b class="side-drop"></b></p>'+
-    '<p><span>進入條件</span> <b class="side-enter-status"></b> <small class="side-progress"></small></p></div><div class="side-sweep-actions"><button type="button" class="side-sweep" data-side-sweep disabled></button><p class="side-sweep-help"></p><button type="button" class="side-sweep" data-side-reset hidden></button><p class="side-reset-status"></p></div>'+loot+'</header>'+
+    '<p><span>進入條件</span> <b class="side-enter-status"></b> <small class="side-progress"></small></p></div><div class="side-sweep-actions"><button type="button" class="side-sweep" data-side-sweep disabled></button><p class="side-sweep-help"></p><button type="button" class="side-sweep" data-side-reset hidden></button><p class="side-reset-status"></p></div></header>'+
     '<div class="side-route-board"><div class="side-route-label"><h3>選擇副本</h3>'+dungeonDifficultyPicker(selectedDifficulty)+'</div>'+
     '<ul class="side-routes">'+rows+'</ul></div><button type="button" data-open="material" class="material-entry">素材遠征 <span>每關免費 5 次　›</span></button></section>';
 }
@@ -97,7 +92,7 @@ export function showExpeditions(body,view) {
   const selectedDifficulty=body.dataset.sideDifficulty || 'normal';
   const quota=Object.fromEntries(Object.keys(expeditions).map(id=>[id,dungeonDayStatus(view,'side',id,now)]));
   body.dataset.sideDay=quota.boss.today;
-  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.stones,view.sideClears,view.sideManualClears,view.sideSweepReceipt,...Object.values(quota)]);
+  const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.stones,view.sideClears,view.sideManualClears,...Object.values(quota)]);
   if(body.dataset.sideScreen!==key || !body.querySelector('.side-expeditions')) {
     body.dataset.sideScreen=key;
     const lock=view.readOnly?' disabled':'';
