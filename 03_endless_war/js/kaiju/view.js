@@ -52,7 +52,7 @@ function supportSeal(hero) {
 }
 
 // Floor, ambient bolts and aura stay behind the actors; sparks and speed lines screen over them.
-function clashMedia(world, player, field) {
+function clashMedia(surface, world, player, field) {
   const layer = document.createElement('div');
   layer.className = 'kj-clash-media';
   layer.setAttribute('aria-hidden','true');
@@ -69,6 +69,17 @@ function clashMedia(world, player, field) {
   pinPreload.src = pinURL;
   pin.addEventListener('animationend', () => pin.classList.remove('is-flashing'));
   starLayer.append(pin);
+  // Start the black/white accent on the same tick as each orange burst.
+  const clashFlash = document.createElement('div');
+  clashFlash.className = 'kj-clash-bwb';
+  clashFlash.setAttribute('aria-hidden','true');
+  surface.append(clashFlash);
+  const clearClashFlash = () => clashFlash.classList.remove('is-burst');
+  clashFlash.addEventListener('animationend', clearClashFlash);
+  const clearClashShake = () => world.classList.remove('kj-clash-recoil');
+  world.addEventListener('animationend', (e) => {
+    if (e.target === world && e.animationName === 'kj-clash-recoil') clearClashShake();
+  });
   // Cosmetic randomness stays separate from the battle RNG.
   let fxSeed = crypto.getRandomValues(new Uint32Array(1))[0];
   const randomFx = (min,max) => {
@@ -152,6 +163,7 @@ function clashMedia(world, player, field) {
   const sync = () => {
     layer.classList.toggle('fx-held',hold);
     starLayer.classList.toggle('fx-held',hold);
+    if (hold) { clearClashFlash(); clearClashShake(); }
     set(floor,alive,floorHold); set(core,clash); set(bolt,clash && !striking); set(flare,clash && !flare.ended); set(surge,burst); set(thunder,clash && striking && !thunder.ended); set(charge,charging);
   };
   const safeSeek = (v,t) => { try { v.currentTime = t; } catch {} };
@@ -168,14 +180,16 @@ function clashMedia(world, player, field) {
   thunder.addEventListener('ended',()=>{striking=false;layer.classList.remove('striking');sync();});
   return {
     start() {
-      clash=true; layer.classList.add('dueling'); starLayer.classList.add('dueling'); lastBolt=-1; lastStrike=720; nextFlash=0; nextArc=1150;
+      clash=true; layer.classList.add('dueling'); starLayer.classList.add('dueling'); lastBolt=-1; lastStrike=720; nextFlash=0; nextArc=1150; clearClashFlash();
       safeSeek(core,0); safeSeek(bolt,0); safeSeek(flare,0); sync();
     },
     lightning(ms) {
       if (!clash || hold) return;
       if (ms>=nextFlash && !pin.classList.contains('is-flashing')) {
         pin.classList.add('is-flashing');
-        nextFlash=ms+randomFx(1600,2400);
+        clashFlash.classList.add('is-burst');
+        world.classList.add('kj-clash-recoil');
+        nextFlash=ms+randomFx(1450,2150);
       }
       if (ms>=nextArc) {
         arcSign=-arcSign;
@@ -196,11 +210,11 @@ function clashMedia(world, player, field) {
       bolt.style.setProperty('--side',facing);
       if (bolt.readyState>0 && Number.isFinite(bolt.duration)) safeSeek(bolt,Math.random()*Math.max(0,bolt.duration-1.4));
     },
-    end() { clash=striking=false; layer.classList.remove('dueling','striking'); starLayer.classList.remove('dueling'); arc.classList.remove('is-arc'); pin.classList.remove('is-flashing'); sync(); },
+    end() { clash=striking=false; layer.classList.remove('dueling','striking'); starLayer.classList.remove('dueling'); arc.classList.remove('is-arc'); pin.classList.remove('is-flashing'); clearClashFlash(); clearClashShake(); sync(); },
     surge() { relocate(); burst=true; layer.classList.add('surging'); safeSeek(surge,0); sync(); },
     charge(on) { charging=on; if(on){relocate();safeSeek(charge,0);} layer.classList.toggle('charging',on);sync(); },
     hold(value, floorValue = value) { if (hold === value && floorHold === floorValue) return; hold=value; floorHold=floorValue; sync(); },
-    close() { alive=clash=burst=charging=striking=false; starLayer.remove(); sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
+    close() { alive=clash=burst=charging=striking=false; starLayer.remove(); clashFlash.remove(); clearClashShake(); sync(); for(const v of [floor,bolt,core,flare,surge,thunder,charge]) {v.removeAttribute('src');v.load();} }
   };
 }
 
@@ -222,11 +236,36 @@ const CSS = `
 #kj .kj-fx-thunder{top:11%;width:52%;height:87%;object-fit:contain;transform:translateX(-50%) scaleX(var(--side,1));opacity:.90;mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
 #kj .kj-fx-charge{aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.72}
 #kj .kj-jade-backdrop-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 92%,transparent)}
-#kj .kj-pin587-full{display:none;position:absolute;left:50%;top:50%;width:min(96%,calc(91dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);pointer-events:none;background:var(--pin587-sheet) 0 0/500% 500% no-repeat}
-#kj .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:block;animation:kj-pin587-frames .92s steps(1,end) both}
+#kj .kj-pin587-full{display:none;position:absolute;left:50%;top:50%;width:min(96%,calc(91dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);pointer-events:none;background:var(--pin587-sheet) 0 0/500% 500% no-repeat;-webkit-mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+#kj .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:block;animation:kj-pin587-frames .92s steps(1,end) both;filter:brightness(1.28) saturate(1.08);scale:1.12}
+#kj:not(.rm,.still) .world.kj-clash-recoil{animation:kj-clash-recoil 255ms linear both}
+@media(prefers-reduced-motion:reduce){#kj:not(.rm,.still) .world.kj-clash-recoil{animation:none}}
+@keyframes kj-clash-recoil{
+  0%{translate:0 0;scale:1}
+  12%{translate:-1.05% .38%;scale:1.03}
+  28%{translate:.98% -.42%;scale:1.03}
+  45%{translate:-.72% .28%;scale:1.024}
+  61%{translate:.42% -.18%;scale:1.014}
+  80%{translate:-.18% .09%;scale:1.006}
+  100%{translate:0 0;scale:1}
+}
 #kj .kj-jade-backdrop-field.dueling.fx-held .kj-pin587-full.is-flashing{animation-play-state:paused}
 #kj:is(.rm,.still) .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:none}
 @media(prefers-reduced-motion:reduce){#kj .kj-jade-backdrop-field.dueling .kj-pin587-full.is-flashing{display:none}}
+#kj .kj-clash-bwb{display:none;position:absolute;inset:0;z-index:100;pointer-events:none;background:#000}
+#kj .kj-clash-bwb.is-burst{display:block;animation:kj-clash-bwb 90ms step-end both;will-change:opacity}
+#kj .kj-clash-bwb.is-burst::before{content:"";position:absolute;inset:0;background:#fff;animation:kj-clash-white 90ms step-end both;will-change:opacity}
+#kj:is(.rm,.still) .kj-clash-bwb.is-burst{display:none}
+@media(prefers-reduced-motion:reduce){#kj .kj-clash-bwb.is-burst{display:none}}
+@keyframes kj-clash-bwb{
+  from{opacity:1}
+  to{opacity:0}
+}
+@keyframes kj-clash-white{
+  0%{opacity:0}
+  33.333333%{opacity:1}
+  66.666667%,100%{opacity:0}
+}
 @keyframes kj-pin587-frames{
   0.00000000%{background-position:0% 0%}
   4.34782609%{background-position:25% 0%}
@@ -601,7 +640,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     v.world.append(mark);
     return () => mark.remove();
   };
-  v.clashMedia = clashMedia(v.world, v.fp, v.field);
+  v.clashMedia = clashMedia(el, v.world, v.fp, v.field);
   const supportColors={baizhi:'#76ffe8',shenting:'#c6a6ff',yueli:'#eed6ff',hailan:'#6be7ff',shipo:'#ffd080'};
   // Cache the actual decoded nodes for this battle. Recreating <img> at cut-in
   // time can incur another fetch/decode even after a preload on mobile.
