@@ -40,7 +40,7 @@ const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
 const partyV2=!(preview||dev) || search.get('partyV2')!=='0';
 const role07=partyV2 && (!(preview||dev) || search.get('heroLayout')!=='legacy');
-document.documentElement.toggleAttribute('data-commerce-unified',search.get('commerce')==='unified');
+document.documentElement.toggleAttribute('data-commerce-unified',!(preview || dev) || search.get('commerce') !== 'legacy');
 document.documentElement.toggleAttribute('data-party-v2',partyV2);
 if(partyV2) el('party-control-states').media='all';
 let rosterScroll=0;
