@@ -19,7 +19,7 @@ export function renderShop(view, selectedId, receipt = '') {
   if (view.shopSandbox !== true) {
     return wallet + status + outcomeCard({title:'星石取得',
       message:'目前不開放自行領取或購買星石。已持有的星石仍可用於角色與武器招募；GM 派發的星石可到驛站查看。'}) +
-      '<div class="drawer-controls"><button data-open="station">查看驛站入帳</button>' +
+      '<div class="drawer-controls" data-commerce-actions><button data-open="station">查看驛站入帳</button>' +
       '<button class="gold" data-open="return-pool">前往星圖招募</button></div>';
   }
   const selected = STONE_PACKS.find(pack => pack.id === selectedId);
@@ -31,7 +31,7 @@ export function renderShop(view, selectedId, receipt = '') {
       '<div><dt>持有星石</dt><dd>' + number(balance) + ' 星石</dd></div>' +
       '<div><dt>領取後餘額</dt><dd>' + number(balance + selected.stones) + ' 星石</dd></div>' +
       '<div class="pack-confirm-charge"><dt>實際扣款</dt><dd>NT$0（不需付款）</dd></div></dl></section>' +
-      '<div class="drawer-controls"><button data-cancel-pack>返回方案</button>' +
+      '<div class="drawer-controls" data-commerce-actions><button data-cancel-pack>返回方案</button>' +
       '<button class="selected" data-confirm-pack="' + selected.id + '"' +
       (view.readOnly ? ' disabled' : '') + '>確認領取</button></div>'+
       (view.readOnly?outcomeCard({tone:'warning',title:'此分頁僅供查看',message:'請回到可操作的分頁再領取。'}):'');
