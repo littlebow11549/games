@@ -70,7 +70,8 @@ body #worldmap .wm-head h2,#menu #menu-area {
 #menu #stage-list button:disabled b {color:#aeb6ce;}
 #menu #menu-start.soon {background:#2c3246;color:#b2b8cd;clip-path:var(--f3-cut);}
 /* Startup and every stage entry use the same Weiyan plate and progress rail. */
-#boot .boot-stage,#loading {background:linear-gradient(158deg,#213859,#101328 68%);}
+/* The initial loader keeps the same backdrop as the title; only level loading owns its own panel. */
+#loading {background:linear-gradient(158deg,#213859,#101328 68%);}
 /* Even the first paint, before the H5 host starts, stays in the same frame. */
 #boot .boot-stage {width:min(100vw,56.25dvh);height:min(100dvh,177.77778vw);}
 #boot .boot-stage::after {content:none;}
