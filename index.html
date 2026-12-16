@@ -7,9 +7,9 @@
 <meta name="description" content="遊戲中心，給日常一點遊戲時間。挑戰 Memory Crash，探索你的記憶極限。">
 <title>遊戲中心</title>
 <link rel="icon" href="01_memory_crash/assets/source/pic/branding/memory_crash_branding03_icon_01.svg">
-<link rel="stylesheet" href="assets/css/hub.css?v=star-heroine-restore-20261215">
-<script src="assets/js/hub.js?v=star-heroine-restore-20261215" defer></script>
-<script src="assets/js/carousel.js?v=20261214star1" defer></script>
+<link rel="stylesheet" href="assets/css/hub.css?v=20261216-hub-carousel5">
+<script src="assets/js/hub.js?v=20261216-hub-carousel5" defer></script>
+<script src="assets/js/carousel.js?v=20261216-hub-carousel5" defer></script>
 <link rel="stylesheet" href="assets/css/star-journey-entry-icon.css?v=20261215-35-01-kuroha">
 </head>
 <body>
@@ -22,7 +22,7 @@
 </header>
 <main id="main">
 <div class="featured-carousel" aria-label="Featured games" aria-roledescription="carousel">
-<section class="banner" aria-labelledby="hero-title">
+<section class="banner" data-game="memory-crash" aria-labelledby="hero-title">
 <div class="banner-art" aria-hidden="true"></div><div class="banner-orbit orbit-one" aria-hidden="true"></div><div class="banner-orbit orbit-two" aria-hidden="true"></div>
 <div class="memory-banner-pug" aria-hidden="true"></div>
 <div class="banner-content"><div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span>記憶水晶 MEMORY CRASH</div>
@@ -33,7 +33,7 @@
 </div>
 <div class="banner-footer"><span class="banner-number">01 <span>/</span> MEMORY CRASH</span><span class="banner-caption" data-i18n="bannerCaption">記憶 × 專注 × 挑戰</span><span class="banner-device" data-i18n="devices">手機・電腦皆適用</span></div>
 </section>
-<section class="brave-banner" hidden aria-label="勇氣超人 Brave Guy">
+<section class="brave-banner" data-game="brave-guy" hidden aria-label="勇氣超人 Brave Guy">
 <div class="brave-banner-art" aria-hidden="true"></div>
 <div class="brave-banner-content">
 <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span>BRAVE GUY</div>
@@ -59,13 +59,17 @@
 <a class="brave-banner-play" href="04_idle_party/" target="_blank" rel="noopener noreferrer" data-i18n="play">立即遊玩</a>
 </div>
 </section>
-<div class="carousel-controls">
-<button type="button" data-carousel="prev" aria-label="Previous game">‹</button>
-<button type="button" data-slide="0" aria-label="記憶水晶 Memory Crash" aria-pressed="true"><i></i></button>
-<button type="button" data-slide="1" aria-label="Brave Guy" aria-pressed="false"><i></i></button>
-<button type="button" data-slide="2" aria-label="無盡之戰 Endless War" aria-pressed="false"><i></i></button>
-<button type="button" data-slide="3" aria-label="星之旅途" aria-pressed="false"><i></i></button>
-<button type="button" data-carousel="next" aria-label="Next game">›</button>
+<div class="carousel-controls" data-rotation="running">
+<div class="carousel-pager" role="group" aria-label="選擇遊戲">
+<button class="carousel-arrow" type="button" data-carousel="prev" aria-label="上一款遊戲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7m-7-7H21"/></svg></button>
+<button type="button" class="carousel-step" data-slide="0" aria-label="記憶水晶" aria-pressed="true"><span aria-hidden="true"></span></button>
+<button type="button" class="carousel-step" data-slide="1" aria-label="勇氣超人" aria-pressed="false"><span aria-hidden="true"></span></button>
+<button type="button" class="carousel-step" data-slide="2" aria-label="無盡之戰" aria-pressed="false"><span aria-hidden="true"></span></button>
+<button type="button" class="carousel-step" data-slide="3" aria-label="星之旅途" aria-pressed="false"><span aria-hidden="true"></span></button>
+<button class="carousel-arrow" type="button" data-carousel="next" aria-label="下一款遊戲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7m7-7H3"/></svg></button>
+<button class="carousel-autoplay" type="button" data-carousel="toggle" aria-label="自動輪播" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="carousel-icon-pause" d="M8 5v14 M16 5v14"/><path class="carousel-icon-play" d="m8 5 11 7-11 7Z"/></svg></button>
+</div>
+<span class="carousel-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
 </div>
 </div>
 <section class="collection" id="games" aria-labelledby="collection-title">

@@ -68,18 +68,12 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 @media(max-width:760px){.brave-banner{min-height:0}.brave-banner-art{position:relative;height:240px;background-size:auto 100%;background-position:right center}.brave-banner-content{width:auto;padding:8px 24px 28px;background:linear-gradient(#061d12,#102d1b)}.brave-banner h2 img{width:220px;max-height:130px;margin:0 auto}.brave-banner p{max-width:none}.brave-banner-play{display:flex}.brave-banner-tag{display:block;text-align:center}}
 @media(max-width:760px){.brave-banner-art{background-image:url('../../02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp');background-size:cover;background-position:center 40%}}
 /* One fixed-height feature slot; hidden slides never occupy layout or focus. */
-.featured-carousel{position:relative;margin:18px 0 26px;padding-bottom:48px}
+.featured-carousel{position:relative;margin:18px 0 26px}
 .featured-carousel>section{height:340px;min-height:0;margin:0}
 .featured-carousel>section[hidden]{display:none!important}
 .featured-carousel .banner-content{padding:32px 38px}
 .featured-carousel .brave-banner-content{padding:22px 0 22px 32px}
 .featured-carousel .brave-banner h2 img{max-height:130px}
-.carousel-controls{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;height:40px}
-.carousel-controls button{display:grid;place-items:center;min-width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#e7edee;font:22px Arial,sans-serif;cursor:pointer}
-.carousel-controls button:hover{background:#ffffff15}
-.carousel-controls button:focus-visible{outline:2px solid #ffda67;outline-offset:2px}
-.carousel-controls i{width:7px;height:7px;border-radius:8px;background:#647786;transition:width .2s}
-.carousel-controls [aria-pressed=true] i{width:24px;background:#ffda67}
 @media(max-width:760px){
  .featured-carousel>section{height:300px}
  .featured-carousel .banner-content{padding:30px 22px}
@@ -90,8 +84,6 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  .featured-carousel .brave-banner p{display:none}
  .featured-carousel .brave-banner-play{display:inline-flex;font-size:12px;padding:10px 14px;gap:14px}
 }
-.carousel-controls [data-carousel=pause]::before{content:'';width:10px;height:13px;border-left:3px solid currentColor;border-right:3px solid currentColor}
-.carousel-controls [data-carousel=pause][aria-pressed=true]::before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;margin-left:8px}
 @media(max-width:760px){
  .featured-carousel .brave-banner-art{background-image:url('../../02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp');background-size:cover;background-position:center 40%}
  .featured-carousel .brave-banner-content{width:100%;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 35%,#061d1299 70%,#061d12f5);padding:18px}
@@ -107,12 +99,6 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 }
 .featured-carousel .button.primary:hover,.featured-carousel .brave-banner-play:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .featured-carousel .button.primary svg,.featured-carousel .brave-banner-play svg{width:20px;height:20px;flex-shrink:0}
-.carousel-controls{gap:6px}
-.carousel-controls button[data-slide]{width:34px;min-width:34px;transition:width .25s}
-.carousel-controls button[data-slide][aria-pressed=true]{width:90px}
-.carousel-controls i{position:relative;display:block;width:8px;height:8px;overflow:hidden;background:#667888;border:1px solid #8b9dac55;box-shadow:0 1px 4px #0005}
-.carousel-controls [aria-pressed=true] i{width:74px;height:6px;border:0;background:#293747;box-shadow:0 0 0 1px #8195ac33}
-.carousel-controls [aria-pressed=true] i::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#f5b736,#fff0a7);transform:scaleX(var(--progress,0));transform-origin:left}
 @media(max-width:760px){.featured-carousel .button.primary,.featured-carousel .brave-banner-play{font-size:12px;padding:11px 15px;gap:16px;min-height:44px}}
 /* Unified editorial typography across both games. Artwork supplies the identity. */
 .featured-carousel h1,.featured-carousel .feature-title{font-family:inherit;font-size:clamp(29px,2.8vw,40px);font-weight:800;line-height:1.14;letter-spacing:-1px;color:#edf2f7;margin:12px 0}
@@ -228,50 +214,24 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
  }
 }
 
-/* The trio is painted for the carousel. Keep the localised logo and CTA separate. */
+/* Endless War uses the shared hero layout; only the artwork and theme differ. */
 .featured-carousel .endless-feature {
- --ew-trio:url('../runtime/pic/endless-war-trio-banner-f3.webp');
  background:#0c1224; border-color:#74543a;
 }
 .endless-feature-art {
- position:absolute; inset:0 0 0 22%; z-index:-1;
- background:var(--ew-trio) center / 100% auto no-repeat;
- mask-image:linear-gradient(90deg,transparent,#000 18%);
+ position:absolute; inset:0; z-index:-1;
+ background:
+  url('../runtime/pic/endless-war-feature-weiyan.webp') 91% bottom / auto 106% no-repeat,
+  linear-gradient(90deg,#16223db0 6%,#101d3755 55%,transparent 88%),
+  url('../runtime/pic/endless-war-feature-stage.webp') center / cover no-repeat;
 }
 .featured-carousel .endless-feature .brave-banner-content {
- background:linear-gradient(90deg,#0c1224 56%,#0c1224bc 77%,transparent);
-}
-@media(max-width:1384px) {
- .featured-carousel .endless-feature {
-  background:radial-gradient(ellipse at 35% 50%,#3b245c77,transparent 47%),
-             radial-gradient(ellipse at 92% 50%,#27537177,transparent 55%),#0c1224;
- }
- .endless-feature-art {
-  aspect-ratio:3; height:auto; top:50%; bottom:auto; transform:translateY(-50%);
-  mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(transparent,#000 16% 84%,transparent);
-  mask-composite:intersect;
- }
+ background:linear-gradient(90deg,#0c1224f2,#0c1224cf 62%,transparent);
 }
 @media(max-width:760px) {
-
- .endless-feature-art {
-  inset:0 -6% auto -14%; transform:none;
-  mask-image:linear-gradient(#000 77%,transparent 100%);
- }
+ .endless-feature-art { background-position: right -10px bottom, center, 64% center; background-size:auto 96%,auto,cover; }
  .featured-carousel .endless-feature .brave-banner-content {
-  display:flex; flex-direction:row; align-items:flex-end; justify-content:space-between;
-  width:100%; max-width:none; padding:0 5% 18px;
-  background:linear-gradient(transparent 62%,#0c1224eb 81%);
- }
- .featured-carousel .endless-feature .eyebrow { left:auto; right:5%; top:auto; bottom:85px; width:40%; justify-content:center; }
- .featured-carousel .endless-feature .feature-logo { width:49%; height:clamp(99px,29vw,122px); margin:0; }
- .featured-carousel .endless-feature .brave-banner-play { width:44%; min-width:0; margin:0 0 7px; padding-inline:6px; }
-}
-
-@media(min-width:600px) and (max-width:760px) {
- .featured-carousel .endless-feature .eyebrow {
-  width:max-content; right:25%; transform:translateX(50%); padding:0 9px;
-  background:#0c1224e8; border-radius:8px;
+  background:linear-gradient(90deg,#0c1224f5,#0c1224d9 54%,#0c122455 84%,transparent);
  }
 }
 
@@ -359,3 +319,30 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
   background:linear-gradient(90deg,#221338e8,#382456bb 60%,transparent);
  }
 }
+
+
+
+
+/* Pager lives inside the bottom safe strip of every full-bleed feature. */
+.featured-carousel .carousel-controls {
+ position:absolute; inset:auto 4px 3px; display:flex; justify-content:center;
+ z-index:3; pointer-events:none;
+}
+.carousel-pager {
+ display:grid; grid-template-columns:44px repeat(4,28px) 44px 44px; align-items:center;
+ pointer-events:auto; padding-inline:3px; border-radius:9px;
+ background:#0b1221d9; box-shadow:0 1px 0 #c9d4e520 inset;
+}
+.featured-carousel .carousel-controls button {
+ display:grid; place-items:center; width:100%; height:44px; padding:0;
+ border:0; background:none; color:#d5dae1; cursor:pointer;
+}
+.featured-carousel .carousel-controls button:focus-visible {outline:2px solid #e0e4eb;outline-offset:-3px;border-radius:5px}
+.carousel-controls button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.carousel-step span {display:block;width:9px;height:9px;background:#7e8896;border-radius:1px}
+.carousel-step[aria-pressed=true] span {background:#dedfe3}
+.carousel-step:hover span{background:#aeb7c4}
+.carousel-step[aria-pressed=true]:hover span {background:#fff}
+.carousel-controls .carousel-icon-play,.carousel-autoplay[aria-pressed=false] .carousel-icon-pause{display:none}
+.carousel-autoplay[aria-pressed=false] .carousel-icon-play{display:block}
+.carousel-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
