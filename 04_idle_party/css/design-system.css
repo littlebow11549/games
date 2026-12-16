@@ -117,7 +117,16 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel .sj-roster .roster-meta::after {content:none}
 
 /* 15c: pinned to the name row, separate from single-hero actions. */
-#panel #panel-body .sj-roster .roster-identity {grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:0;padding-bottom:0}
+#panel #panel-body .sj-roster .atlas-lead>.roster-identity {
+  position:absolute;z-index:2;inset:auto 12px 31px;margin:0;padding:4px 0 2px;
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px;border:0;
+}
+#panel .sj-roster .atlas-lead>.roster-identity::before {
+  content:"";position:absolute;z-index:-1;inset:-6px -12px -4px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(27,18,39,.34) 34%,rgba(27,18,39,.80) 100%);
+}
+#panel .sj-roster .atlas-lead .roster-meta {color:#fff6eb;text-shadow:0 1px 2px #211529}
+#panel .sj-roster .atlas-lead .roster-meta .recruit-rank {text-shadow:none}
 #panel .sj-roster .roster-name {grid-column:1;grid-row:1}
 #panel .sj-roster .roster-meta {grid-column:1/-1;grid-row:2}
 #panel #panel-body .sj-roster .roster-identity>.roster-auto {
