@@ -70,6 +70,11 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel #panel-body .sj-roster .atlas-seats [data-drop-ready]{border:3px dashed #256aac}
 #panel #panel-body .sj-roster .atlas-seats [data-drop-over]{border:3px solid #956027;box-shadow:0 0 0 2px #ffe281}
 #panel #panel-body .sj-roster .ds-seat-order {position:absolute;display:grid;place-items:center;inset:5px 5px auto auto;z-index:2;width:17px;height:17px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(145deg,#7896fa,#4055ba);color:#fff;pointer-events:none}
+/* Reserve opposite bottom corners for slot order and role. Leave the full top edge to rarity. */
+#panel #panel-body .sj-roster .atlas-face > .ds-seat-order {inset:auto auto 5px 5px}
+#panel #panel-body .sj-roster .atlas-card[data-rarity=RAINBOW] .atlas-rarity {
+  font-size:clamp(9px,2.8vw,12px);padding-inline:3px;white-space:nowrap
+}
 #panel .sj-roster .ds-seat-order b{transform:rotate(-45deg);font:900 italic 11px/1 system-ui}
 #panel .sj-roster .ds-roster-tools{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:2px 0 8px;align-items:stretch}
 #panel .sj-roster .ds-roster-tools :is(.roster-filter,.atlas-sort select) {min-height:44px;border:1px solid #655c91;border-radius:13px 4px 13px 4px;background:#302853;color:#fff;font-size:12px;padding:4px 7px;font-weight:800}

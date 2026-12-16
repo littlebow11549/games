@@ -29,3 +29,15 @@
 ### 貼到新對話
 
 請接手 littlebow11549/games 的 feature/star-journey-frostbear，先讀 AGENTS.md、docs/HANDOFF.md 及本頁 FB 工單。奧洛已完成造型、四技能、前排和雙目標限定抽卡，勿重做或改機率。先修 390px 隊員小卡右上上陣序號蓋住 RAINBOW 尾字，檢查 320／390／430、舊存檔、200 抽指定、編隊及戰鬥，補典藏頁並回報舊測試。使用者最新要求先交接，尚未正式發布。續作前核對遠端 claude/fervent-ride-4h0vjm 最新提交，勿覆蓋他人變更，依使用者指示再發布與核對 Pages。
+
+## FB03–04 補件與發布準備
+
+- 範圍：只補卡冊上陣標記與奧洛典藏，原造型、技能、兩位各 0.5%（總 1%）、200 抽指定、跨期里程及武器池不改。中央接手，介面／設定集部門在 `feature/star-journey-frostbear` 交件，遊戲總監獨立看稿通過；QA 用隔離 Chromium 檔自檢。已讀 AGENTS、規劃、交接、game-workflow、game-ui／game-qa 參考；原 DOM/CSS 架構不用換引擎。
+- 卡冊把上陣序號移至左下、職能維持右下，留完整頂部給 RAINBOW；只改小卡，不動四個編隊席位、拖曳或選中態。
+- 角色圖鑑 → 霜垣・奧洛 →「查看角色設定頁」。既有「看大圖」仍開角色卡面。新頁採原設定母圖裁切及繁中排版，不重繪或在原素材內燒字；保留原稿，另交 `assets/runtime/pic/archive/frostbear-archive.webp`（3000 × 2000，無損；Git blob `474de75f445bb073d7205cb69e4dbb5b01d53965`）。以 `tools/build-frostbear-archive.py <原圖> <輸出 WebP>` 重製，可原尺寸放大平移。
+- 驗證：`frostbear-archive-gui-test.py` 在 320／390／430 以隔離舊形狀存檔確認 720 星石、6 券、198 限定里程、原隊伍未改、未默送奧洛；測得觸控拖進前排、重開保留、三標記不遮字、典藏可放大及關閉後焦點回原按鈕。雙限定目標 200 抽、常駐獨立及戰鬥四技、護盾與缺圖降級通過。兩支舊廣域 UI 腳本仍有歷史導覽和對調按鈕 selector 待更新；本輪用現役入口與拖曳覆蓋改動。未測實體 iPhone，未使用正式玩家資料。
+- 發布：依使用者 2026-12-16 10:47／10:52（台灣）指示協助上線。候選快取鍵 `20261216-frostbear2`。預設分支 `37686d6` 的《無盡之戰》結局更新須保留；發布完成以 Pages 實際 readback 為準。
+
+### 貼到新對話
+
+接手 littlebow11549/games 的 04_idle_party《星之旅途》FB03–04。先讀 AGENTS.md、docs/HANDOFF.md 與本文件。候選 feature/star-journey-frostbear 原為 c8cb8a4，補件鍵 20261216-frostbear2。小卡稀有度遮字已修、繁中典藏可放大、320／390／430 Chromium 舊檔與觸控已驗；真機仍未驗。不要改既有角色與抽卡規則。先查 Games 正式分支與 Pages 同一提交，再核對正式圖鑑和已發布檔，不要重推或覆蓋其他開發。

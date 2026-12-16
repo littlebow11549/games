@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[《星之旅途》FB01–04 霜垣・奧洛與雙目標限定招募，分支交接未發布](handoffs/2026-12-16-star-journey-rainbow-and-weapon-pools.md#fb-白熊限定角色交接)
+[《星之旅途》FB01–04 霜垣・奧洛、雙目標限定招募與典藏驗收](handoffs/2026-12-16-star-journey-rainbow-and-weapon-pools.md#fb-白熊限定角色交接)
 
 [《星之旅途》評測全版原畫與入口按鈕清理](handoffs/2026-12-15-star-journey-tasks.md#19f評測滿版原畫與入口按鈕)
 

@@ -1,6 +1,6 @@
 import {cardArt} from './card-art.js?v=20261215-R3.3';
 
-export function openCardViewer(hero, trigger, {onClose} = {}) {
+export function openCardViewer(hero, trigger, {onClose, artwork, label = "完整角色原畫"} = {}) {
   if (!hero?.id || document.getElementById('card-viewer')) return;
   const owner = trigger.closest('dialog');
   const dialog = document.createElement('dialog');
@@ -25,10 +25,11 @@ export function openCardViewer(hero, trigger, {onClose} = {}) {
     if (visibleWidth > 0) dialog.style.setProperty('--art-visible-width',visibleWidth+'px');
   }
   const stageSize = new ResizeObserver(alignFooter);
-  image.alt = hero.name + '完整角色原畫';
+  image.alt = hero.name + label;
+  stage.setAttribute('aria-label', label);
   image.style.visibility = 'hidden';
   zoom.disabled = true;
-  image.src = cardArt(hero.id);
+  image.src = artwork ?? cardArt(hero.id);
   image.decode().then(() => {
     image.style.removeProperty('visibility');
     zoom.disabled = false;

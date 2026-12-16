@@ -58,6 +58,13 @@
   border: 1px solid var(--line);
   border-radius: 5px;
 }
+.archive-details .frostbear-archive {
+  margin-block:16px;
+  border-block:1px solid currentColor;
+  padding-block:8px 12px;
+}
+.archive-details .frostbear-archive p {margin:0 0 8px}
+.archive-details .frostbear-archive button {padding-inline:12px}
 .archive-details p {
   margin-block: 12px;
   line-height: 1.6;

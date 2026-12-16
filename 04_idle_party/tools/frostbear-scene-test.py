@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from os import getenv
 from shutil import which
 from threading import Thread
 
@@ -19,7 +20,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietFiles, directory=str(gam
     thread.start()
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=which('chromium'), args=['--no-sandbox'])
+            browser = pw.chromium.launch(executable_path=getenv('CHROMIUM_PATH') or which('chromium'), args=['--no-sandbox'])
             for available in (False, True):
                 page = browser.new_page(viewport={'width':390,'height':700}, reduced_motion='reduce')
                 urls = []
