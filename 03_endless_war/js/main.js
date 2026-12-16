@@ -137,7 +137,7 @@ async function boot() {
   const audio = new GameAudio({ catalog, settings: save.data.settings });
   const musicToggle = $('#enable-music');
   // An opt-out click should not also retry the blocked track in the global capture handler.
-  audio.bindUnlock(globalThis, event => Boolean(event?.target?.closest?.('#enable-music')));
+  audio.bindUnlock(globalThis, event => Boolean(event?.target?.closest?.('[data-music-toggle]')));
   audio.bindVisibility();
   const paintTitleMusic = () => musicToggle.setAttribute('aria-pressed', String(audio.musicEnabled));
   audio.onMusicVolume = paintTitleMusic;

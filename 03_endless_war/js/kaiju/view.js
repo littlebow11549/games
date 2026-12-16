@@ -236,8 +236,8 @@ const CSS = `
 #kj .rot{position:absolute;inset:0;background:#000e;display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:5}
 /* Keep pause above the film and external ultimate layers, not in the combat HUD. */
 .kj-pause-ui{position:fixed;inset:0;z-index:9016;pointer-events:none;color:#fff4de;font:800 16px/1.3 system-ui,sans-serif}
-.kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden]{display:none}
-#kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 64px)}
+.kj-pause-ui[hidden],.kj-pause-ui .kj-pause-panel[hidden],.kj-pause-ui button[hidden]{display:none}
+#kj .hud{padding-right:calc(env(safe-area-inset-right,0px) + 108px)}
 .kj-pause-panel{
   position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;
   background:radial-gradient(ellipse,#040b15a8,#020712e8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
@@ -329,7 +329,9 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   }
   root.appendChild(el);
   const pauseUI = document.createElement('div'); pauseUI.className = 'kj-pause-ui';
-  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button><section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden>
+  pauseUI.innerHTML = `<button type="button" class="kj-pause-toggle" aria-controls="kj-pause-panel" aria-haspopup="dialog" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+    <button type="button" class="kj-music-toggle ew-secondary ew-tool" data-music-toggle aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#music-glyph"/><path class="title-music-slash" d="M3 3 21 21" stroke-linecap="round" fill="none"/></svg></button>
+    <section id="kj-pause-panel" class="kj-pause-panel" role="dialog" aria-modal="true" aria-labelledby="kj-pause-title" hidden>
     <div class="kj-pause-frame"><div class="kj-pause-body">
       <header><h2 id="kj-pause-title"></h2><span class="kj-pause-round"></span></header>
       <div class="kj-pause-duel">${`<div class="kj-pause-side">
@@ -344,6 +346,9 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     </div></div></section>`;
   root.appendChild(pauseUI);
   const pauseBtn = pauseUI.querySelector('.kj-pause-toggle'), pausePanel = pauseUI.querySelector('.kj-pause-panel');
+  const musicBtn = pauseUI.querySelector('.kj-music-toggle');
+  musicBtn.setAttribute('aria-label',t('set.music'));
+  musicBtn.title=t('set.music');
   const resumeBtn = pausePanel.querySelector('button');
   pauseBtn.setAttribute('aria-label', t('pause.title'));
   pauseBtn.title = t('pause.title');
@@ -353,7 +358,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   menuBtn.append(t('btn.menu'));
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
-  const v = { el, pauseUI, pauseBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
+  const v = { el, pauseUI, pauseBtn, musicBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), aura: el.querySelector('.aura'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc'), cdn: q('.cdn') };
   q('.rot-text').textContent = t('dev.kaiju.rotate');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');

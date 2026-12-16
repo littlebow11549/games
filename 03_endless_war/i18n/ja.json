@@ -107,6 +107,8 @@
  "guide.giantRule.counter.body": "約30%の対決で敵の先攻が予告される。宝珠で気力をため、防御や反射は可能。戦い全体の敗北が決まるわけではない。",
  "guide.giantRule.finale.title": "鏡淵の最終戦",
  "guide.giantRule.finale.body": "最初の2戦は敵を倒すと先へ進む。第2戦で帝江のHPが3分の1を上から下回るか到達すると、最大HPの10%を回復する。倒した場合は回復しない。",
+ "guide.giantRule.audio.title": "一時停止と音楽",
+ "guide.giantRule.audio.body": "一時停止中はBGMも止まり、再開すると続きから流れる。音符ボタンはホーム画面と共通で、効果音には影響しない。",
  "duel.enemyQi": "敵：{charge}",
  "duel.qiPower": "威力 +{n}%",
  "combat.bond.bond_weiyan_shenting.name": "雷火同心",

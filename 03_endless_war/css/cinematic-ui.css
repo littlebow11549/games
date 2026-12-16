@@ -24,16 +24,18 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 
 /* Small secondary controls share a 30px face inside a full 44px hit target. */
 :is(#title, #worldmap, #menu) .ew-tool svg { width:16px; height:16px; }
-.kj-pause-toggle, #story .st-actions, #story > .st-skip, #opening #op-skip, #cutin .cut-skip,
+.kj-pause-toggle, .kj-music-toggle, #story .st-actions, #story > .st-skip, #opening #op-skip, #cutin .cut-skip,
 [data-move-film] .ew-film-skip, #kj .card .skip {
   position:absolute; z-index:6; top:calc(6px + var(--safe-t));
   right:max(6px, env(safe-area-inset-right)); bottom:auto;
 }
-/* Leave two adjacent 44px touch targets, even while the movie buffers. */
-.kj-pause-toggle { pointer-events:auto; cursor:pointer; }
-.kj-pause-toggle svg { width:16px; height:16px; fill:currentColor; pointer-events:none; }
+/* Music, pause, and the film skip each keep an independent touch target. */
+.kj-music-toggle {right:calc(max(6px, env(safe-area-inset-right)) + 44px);}
+.kj-music-toggle::after {content:none;}
+.kj-pause-toggle, .kj-music-toggle { pointer-events:auto; cursor:pointer; }
+:is(.kj-pause-toggle,.kj-music-toggle) svg { width:16px; height:16px; fill:currentColor; pointer-events:none; }
 #kj [data-move-film] .ew-film-skip, #kj .card .skip {
-  right:calc(max(6px, env(safe-area-inset-right)) + 44px);
+  right:calc(max(6px, env(safe-area-inset-right)) + 88px);
 }
 #story .st-actions { display:flex; }
 #story .st-actions button { position:relative; }
@@ -46,7 +48,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
   background:linear-gradient(90deg,transparent 8%,currentColor 8% 38%,transparent 38% 62%,currentColor 62% 92%,transparent 92%);
 }
 
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, .kj-music-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) {
   box-sizing:border-box; width:var(--tool-width,44px); height:44px; min-width:44px; min-height:44px;
   display:inline-grid; place-items:center; flex:none; isolation:isolate;
@@ -54,7 +56,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
   font:650 11px/1 system-ui,sans-serif; letter-spacing:0; white-space:nowrap;
   color:#f7e6c3; text-shadow:0 1px 2px #0009; background:none; touch-action:manipulation;
 }
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, .kj-music-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip)::before {
   content:""; position:absolute; box-sizing:border-box; z-index:-1; inset:7px; pointer-events:none;
   border:1px solid #e5bf788c;
@@ -64,7 +66,7 @@ body > .ew-encounter-film[data-move-film] { position:fixed !important; z-index:5
 :is(#title, #worldmap, #menu) .ew-tool::after { content:none; }
 #story .st-map { top:calc(6px + var(--safe-t)); left:max(6px, env(safe-area-inset-left)); --tool-width:auto; --tool-padding:15px; }
 :lang(ja):is(#story .st-mode, #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip) { --tool-width:66px; }
-:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, #story .st-mode, #story .st-speed, #story .st-map,
+:is(#title .ew-tool, #worldmap .ew-tool, #menu .ew-tool, .kj-pause-toggle, .kj-music-toggle, #story .st-mode, #story .st-speed, #story .st-map,
     #story .st-skip, #opening #op-skip, #cutin .cut-skip, [data-move-film] .ew-film-skip, #kj .card .skip):focus-visible {
   outline:2px solid #fff4ce; outline-offset:-5px;
 }

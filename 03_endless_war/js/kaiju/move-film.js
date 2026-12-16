@@ -110,7 +110,7 @@ export function playMoveFilm(video, root, { signal, label, muted, volume, bindSo
       if (guardFrames && video.style.opacity === '0') frame = video.requestVideoFrameCallback(painted);
     };
     const playing = () => {
-      if (pauseGate?.classList.contains('is-user-paused')) return;
+      if (pauseGate?.classList.contains('is-user-paused')) { video.pause(); return; }
       if (!started) {
         onPlaying?.();
         if (video.requestVideoFrameCallback) frame = video.requestVideoFrameCallback(painted);

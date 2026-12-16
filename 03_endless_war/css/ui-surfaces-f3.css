@@ -27,12 +27,12 @@ body :is(#title-start,#menu-start:not(.soon),#opening #op-play,#story.lantern-en
 /* The silhouette sits inside the original 44px hit box. */
 body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
  #story .st-map,#story .st-actions button,#story .st-skip,#cutin .cut-skip,
- [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle) {
+ [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle,.kj-music-toggle) {
   color:#fff; text-shadow:none; font-family:var(--f3-face);font-weight:850;
 }
 body :is(#title .ew-tool,#title-replay,#worldmap .ew-tool,#menu .ew-tool,#opening #op-skip,
  #story .st-map,#story .st-actions button,#story .st-skip,#cutin .cut-skip,
- [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle)::before {
+ [data-move-film] .ew-film-skip,#kj .card .skip,.kj-pause-toggle,.kj-music-toggle)::before {
   background:var(--f3-pane);border:1px solid #8996b193;box-shadow:inset 0 -2px #ffb64a;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%);
 }
@@ -42,7 +42,7 @@ body :is(#title,#worldmap,#menu,#story,#opening,#loading,#hud,#kj,.kj-pause-ui,#
   outline:2px solid var(--f3-ice);outline-offset:-3px;
 }
 body #title #title-start.initial-focus:focus-visible {outline:none;}
-body :is(.ew-tool,.st-actions button,.st-map,.st-skip,.ew-film-skip,.cut-skip,#op-skip,.kj-pause-toggle):active::before {background:var(--f3-action);}
+body :is(.ew-tool,.st-actions button,.st-map,.st-skip,.ew-film-skip,.cut-skip,#op-skip,.kj-pause-toggle,.kj-music-toggle):active::before {background:var(--f3-action);}
 
 /* Area selection. */
 #worldmap .wm-head { background:linear-gradient(#101528f7 12%,#141a32d4 58%,transparent); }

@@ -78,6 +78,7 @@ async function launchKaiju(game, n, opts) {
       };
     }
     b.evaluating = game.evaluating;
+    b.saveMusicPreference = () => game.save?.flush?.();
     b.present = game.pres;
     b.playHero = (id, support) => highlight(game, id, () => b.alive, support ? 'support' : false);
     b.onRetry = () => { current = make().start(); started(current); };

@@ -90,7 +90,7 @@ export function guide(game, back) {
       const heading = node('h3','',t('guide.giantRules'));
       summary.append(heading);
       const list = node('dl');
-      for (const rule of ['orbs','charge','power','counter','finale']) {
+      for (const rule of ['orbs','charge','power','counter','finale','audio']) {
         list.append(node('dt','',t('guide.giantRule.' + rule + '.title')),node('dd','',t('guide.giantRule.' + rule + '.body')));
       }
       summary.append(list);

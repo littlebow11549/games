@@ -138,9 +138,15 @@ export class GameAudio {
     this.onBlocked?.(!!buttonNeeded);
   }
   playDeck(d) {
+    if (this.scenePaused || this.hidden || this.muted || !this.musicEnabled) return;
     const id = d.id;
     const update = blocked => {
       if (!d.busy || d.id !== id) return;
+      // A browser may fulfill a play request after the user paused.
+      if (this.scenePaused || this.hidden || this.muted || !this.musicEnabled) {
+        d.el.pause?.();
+        return;
+      }
       d.blocked = blocked;
       this.notifyPlayback();
     };
@@ -198,6 +204,7 @@ export class GameAudio {
     }
     this.applyMaster();
     if (!paused) { this.resumeFromInput(); this.applyMusic(); }
+    this.notifyPlayback();
   }
   applyMaster() {
     if (!this.ctx) return;

@@ -107,6 +107,8 @@
  "guide.giantRule.counter.body": "約 30% 的對拼回合開場會預告敵方先攻。你仍能搶玉集氣、格擋或反彈，不等於整場必輸。",
  "guide.giantRule.finale.title": "鏡淵最終戰",
  "guide.giantRule.finale.body": "前兩戰都要擊倒首領才推進。第二戰帝江的生命從高於 1/3 降到 1/3 或以下時，回溯補 10% 最大生命；致死不回溯。",
+ "guide.giantRule.audio.title": "暫停與音樂",
+ "guide.giantRule.audio.body": "右上暫停會停住配樂，繼續時接著播。音符和首頁共用配樂設定，關掉配樂不影響音效。",
  "duel.enemyQi": "敵方：{charge}",
  "duel.qiPower": "傷害 +{n}%",
  "combat.bond.bond_weiyan_shenting.name": "雷火同心",

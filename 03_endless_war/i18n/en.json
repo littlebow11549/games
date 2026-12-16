@@ -107,6 +107,8 @@
  "guide.giantRule.counter.body": "About 30% of clashes announce that the boss attacks first. You can still collect orbs, block, or reflect. This does not decide the whole fight.",
  "guide.giantRule.finale.title": "Mirror Abyss finale",
  "guide.giantRule.finale.body": "Defeat the first two forms to continue. In the second fight, crossing down to one-third HP makes Dijiang restore 10% of maximum HP. A knockout cannot be reversed.",
+ "guide.giantRule.audio.title": "Pause and music",
+ "guide.giantRule.audio.body": "Pause freezes the soundtrack; Resume continues from the same point. The music button shares the home screen setting and does not mute sound effects.",
  "duel.enemyQi": "Boss: {charge}",
  "duel.qiPower": "Damage +{n}%",
  "combat.bond.bond_weiyan_shenting.name": "Thunderflame",

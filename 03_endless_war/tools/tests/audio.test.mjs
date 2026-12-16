@@ -562,3 +562,24 @@ test('作戰區域依選關預聽各關原曲，世界地圖及實際迷宮各�
   assert.equal(musicFor({ phase:'combat', stageId:'1-2' }), 'bgm_z1-explore');
   assert.equal(musicFor({ phase:'combat', stageId:'6-1' }), 'bgm_z6-combat');
 });
+
+test('巨靈戰暫停保留播放秒數，過期的 play Promise 不會在暫停時偷播', async () => {
+  const { a } = mk(catalog);
+  a.unlock(); a.music('bgm_b1-zhuyan');
+  await settle();
+  const d = a.curMusic.deck;
+  d.el.currentTime = 16.25;
+  let complete;
+  d.el.play = () => new Promise(resolve=>{complete=resolve;});
+  const oldPauseCalls = d.el.pauses;
+  a.playDeck(d); a.setScenePaused(true);
+  assert.equal(d.el.pauses,oldPauseCalls+1);
+  complete(); await Promise.resolve();
+  assert.equal(d.el.pauses,oldPauseCalls+2);
+  assert.equal(d.el.currentTime,16.25);
+  assert.equal(a.curMusic.deck,d);
+  a.setScenePaused(false);
+  assert.equal(a.curMusic.deck,d);
+  assert.equal(d.el.currentTime,16.25);
+  assert.equal(a.musicEnabled,true);
+});

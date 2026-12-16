@@ -527,8 +527,8 @@ body.reduce #spark-layer, .reduce-motion #spark-layer { display: none; }
   box-shadow:inset 0 1px 0 #ffffff16;
 }
 .ew-tool { width:44px; flex:none; }
-#enable-music .title-music-slash { display:none; }
-#enable-music[aria-pressed="false"] .title-music-slash {
+[data-music-toggle] .title-music-slash { display:none; }
+[data-music-toggle][aria-pressed="false"] .title-music-slash {
   display:inline; stroke:currentColor; stroke-width:2.3;
   filter:drop-shadow(0 1px 1px #07111d) drop-shadow(0 -1px 1px #07111d);
 }

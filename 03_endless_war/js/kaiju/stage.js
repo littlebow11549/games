@@ -157,6 +157,7 @@ export class KaijuBattle {
     if (paused && this.m) v.snapshot(this.m);
     v.pauseBtn.hidden = paused;
     v.pausePanel.hidden = !paused;
+    if (v.musicBtn) (paused ? v.pausePanel : v.pauseUI).prepend(v.musicBtn);
     this.audio?.setScenePaused?.(paused);
     this.last = performance.now();
     (paused ? v.resumeBtn : v.pauseBtn).focus({ preventScroll:true });
@@ -169,13 +170,17 @@ export class KaijuBattle {
     const onKey = (e) => {
       if (!this.alive || systemKey(e) || this.ui === 'end' || this.ui === 'interlude') return;
       const k = keyCodeOf(e);
-      const focusedPause = e.target === v.pauseBtn || e.target === v.resumeBtn || e.target === v.menuBtn;
+      const focusedPause = [v.pauseBtn,v.resumeBtn,v.menuBtn,v.musicBtn].includes(e.target);
       if (focusedPause && ['Space','Enter'].includes(k)) return; // preserve native button activation
       const pauseKey = k === 'KeyP' || (k === 'Escape' && this.userPaused);
       if (pauseKey || this.userPaused) {
         e.preventDefault(); e.stopImmediatePropagation();
         if (pauseKey && !e.repeat) this.setPaused(!this.userPaused);
-        else if (k === 'Tab') (e.target === v.resumeBtn ? v.menuBtn : v.resumeBtn).focus({ preventScroll:true });
+        else if (k === 'Tab') {
+          const controls = [v.resumeBtn,v.menuBtn,v.musicBtn].filter(b=>b && !b.hidden);
+          const index = controls.indexOf(e.target);
+          controls[(index + (e.shiftKey ? controls.length-1 : 1)) % controls.length]?.focus({preventScroll:true});
+        }
         return;
       }
       if (e.repeat) { if (k === 'Space' || DIRS[k]) e.preventDefault(); return; }
@@ -192,6 +197,16 @@ export class KaijuBattle {
     };
     v.el.addEventListener('pointerdown', down); v.el.addEventListener('pointerup', up);
     v.supBtn.addEventListener('click', () => this.toggleSupport());
+    if (v.musicBtn) {
+      v.musicBtn.hidden = !this.audio?.setMusicEnabled;
+      const paintMusic = () => v.musicBtn.setAttribute('aria-pressed', String(this.audio?.musicEnabled !== false));
+      paintMusic();
+      v.musicBtn.addEventListener('click', () => {
+        this.audio?.setMusicEnabled?.(!this.audio.musicEnabled);
+        this.saveMusicPreference?.();
+        paintMusic();
+      });
+    }
     v.pauseBtn.addEventListener('click', () => { sid = null; this.setPaused(true); });
     v.menuBtn.addEventListener('click', () => { if (this.userPaused) this.stop({ menu: true }); });
     v.resumeBtn.addEventListener('click', () => this.setPaused(false));
@@ -488,7 +503,7 @@ export class KaijuBattle {
     // 版面：同一時間重疊存活的點擊區用最遠候選點取樣（blue noise），平均鋪滿畫面；只改畫面位置，不動規則
     this.placedSep = 9; const placed = [], rsn = (Math.random() * 1e9) | 0; let seedN = rsn; const rnd = () => ((seedN = (seedN * 1664525 + 1013904223) >>> 0) / 4294967296);
     // 避開「支援」鈕（含邊距）；頂部 HUD 帶與底部提示列在 .field 之外，天然避開。重疊以圓心距／半徑和衡量，盡量 ≥ MIN_SEP
-    const excluded = [v.supBtn, v.pauseBtn, v.el.querySelector('.kj-skip')].filter(Boolean).map(button => button.getBoundingClientRect())
+    const excluded = [v.supBtn, v.pauseBtn, v.musicBtn, v.el.querySelector('.kj-skip')].filter(Boolean).map(button => button.getBoundingClientRect())
       .filter(b => b.width && b.height).map(b => ({ x0:b.left - fr.left - 8, y0:b.top - fr.top - 8, x1:b.right - fr.left + 8, y1:b.bottom - fr.top + 8 }));
     const hitEx = (cx, cy, r) => excluded.some(ex =>
       Math.hypot(cx - Math.max(ex.x0, Math.min(cx, ex.x1)), cy - Math.max(ex.y0, Math.min(cy, ex.y1))) < r);
