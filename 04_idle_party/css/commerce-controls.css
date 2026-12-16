@@ -68,10 +68,9 @@ html[data-commerce-unified] #panel .drawer-controls[data-commerce-actions]:has(>
 #panel #panel-body .summon-banner h3 > .sj-pool-display-title {
   display:inline-block;
   font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  font-weight:900;
+  font-weight:800;
   font-style:normal;
   white-space:nowrap;
   letter-spacing:.045em;
-  -webkit-text-stroke:.038em currentColor;
   transform:skewX(-7deg);
 }
