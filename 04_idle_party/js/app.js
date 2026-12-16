@@ -93,10 +93,15 @@ let eliteTipSeen = false;
 try { eliteTipSeen = localStorage.getItem(hintKey) === 'yes'; } catch {}
 let noticeTimer, lastFrame = 0, lastHud = 0, dialogSignature = '';
 
-function notice(text) {
+function notice(text, scope = document.body) {
   clearTimeout(noticeTimer);
-  el('toast').textContent = text;
-  noticeTimer = setTimeout(() => { el('toast').textContent = ''; }, 2500);
+  const toast=el('toast');
+  if (toast.parentNode!==scope) scope.append(toast);
+  toast.textContent=text;
+  noticeTimer=setTimeout(() => {
+    toast.textContent='';
+    if (toast.parentNode!==document.body) document.body.append(toast);
+  },2500);
 }
 
 function squadHtml(index) {
@@ -663,7 +668,10 @@ function act(type,payload={}){
     && (!r.ok || ['materialSweep','materialSweepAll','materialReset','materialExchange'].includes(type));
   const localShop=panelOpen && dialogMode==='shop' && type==='topUp'
     && !!el('panel-body').querySelector('.shop-receipt[role="status"]');
-  if (!localSide && !localMaterial && !localShop) notice(r.message);
+  if (!localSide && !localMaterial && !localShop) {
+    const scope=type==='sideSweep' && r.ok && panelOpen && dialogMode==='expeditions' ? el('panel') : document.body;
+    notice(r.message,scope);
+  }
   if (drawn) {
     el('panel-body').scrollTop=0;
     showSummonReveal(r,el('panel'),result.context);
