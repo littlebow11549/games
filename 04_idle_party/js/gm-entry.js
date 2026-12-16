@@ -42,7 +42,7 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261216-roster-quick3', here));
+      await import(new URL('app.js?v=20261216-party-v2a', here));
       await import(new URL('mobile-shell.js?v=20261215-review19e', here));
       await import(new URL('review-entry.js?v=20261215-review19e', here));
     });

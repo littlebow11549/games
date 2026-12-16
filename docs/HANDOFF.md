@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[《星之旅途》19e／15d、15e 戰力與全畫面角色詳情（候選）](handoffs/2026-12-16-star-journey-party-power-overlay.md)
+
 [《星之旅途》19e／15c 角色快捷與自動編隊位置（下一版候選）](handoffs/2026-12-16-star-journey-roster-quick-actions.md)
 
 [《星之旅途》19e／15b、15b-1 編隊控制與角色名牌（下一版候選）](handoffs/2026-12-16-star-journey-roster-controls.md)

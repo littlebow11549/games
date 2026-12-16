@@ -8,7 +8,7 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions} from './side-expedition-ui.js?v=20261216-frostbear1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster} from './party-ui.js?v=20261216-roster-quick3';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-party-v2a';
 import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -36,6 +36,8 @@ import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
+const partyV2=(preview||dev) && search.get('partyV2')==='1';
+let rosterScroll=0;
 const rosterFilterKey=seasonKeys({dev,preview}).roster;
 let showUnowned=false;
 try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
@@ -254,9 +256,10 @@ function paint(view) {
     }
     const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
     const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId],view.coins,view.sideRun?.status,view.materialRun?.status,rosterQuickReceipt]):'';
+    const powerState=partyV2&&dialogMode==='roster'?JSON.stringify([view.recruitCopies,view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,detailOpen,detailState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -443,6 +446,17 @@ function drawDialog(v) {
         '</ol><p>'+(obsolete?'戰況已變，請重新檢視推薦。':plan.same?'目前已是推薦陣容。':'確認後會換入推薦隊員。')+'</p>'+
         '<button data-auto-apply '+(obsolete||plan.same?'disabled':'')+'>確認套用</button> <button class="quiet" data-auto-cancel>取消預覽</button></section>';
     }
+    if(partyV2 && !formationPreview?.ok){
+      const markup=renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,false,[],true);
+      const roster=b.querySelector(':scope>.sj-roster');
+      const scroll=b.scrollTop;
+      if(!roster) b.innerHTML=markup;
+      else if(lastRosterMarkup!==markup) roster.outerHTML=markup;
+      lastRosterMarkup=markup;
+      b.scrollTop=scroll;
+      renderPartyOverlay(b,v);
+      return;
+    }
     const expanded=b.querySelector('.hero-detail')?.dataset.inspected===inspectId?
       [...b.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
     b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);
@@ -479,10 +493,59 @@ function resumeMarch() {
   if(dialogMode==='station')el('panel').close();
   started=true;playing=true;lastFrame=performance.now();paint(session.snapshot());
 }
+let lastRosterMarkup='';
+function closePartyOverlay(restore=false){
+  const modal=el('hero-detail-modal');
+  if(modal?.open)modal.close();
+  detailOpen=false;
+  if(restore && dialogMode==='roster'){
+    const body=el('panel-body');
+    body.scrollTop=rosterScroll;
+    body.querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
+  }
+}
+function renderPartyOverlay(body,v){
+  let modal=el('hero-detail-modal');
+  if(!modal){
+    modal=document.createElement('dialog');
+    modal.id='hero-detail-modal';
+    modal.setAttribute('aria-labelledby','hero-detail-title');
+    modal.addEventListener('cancel',event=>{
+      event.preventDefault();
+      closePartyOverlay(true);
+    });
+    body.append(modal);
+  }
+  if(!detailOpen){if(modal.open)modal.close();return;}
+  const expanded=modal.querySelector('.hero-detail')?.dataset.inspected===inspectId?
+    [...modal.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
+  const next=renderHeroOverlay(v,inspectId,expanded);
+  const dirty=modal._rendered!==next || modal._receipt!==rosterQuickReceipt;
+  if(dirty){
+    const focused=modal.contains(document.activeElement)?document.activeElement:null;
+    const focusKey=focused?.closest('[data-detail-fold]')?.dataset.detailFold;
+    const action=['data-close-hero-detail','data-quick-train','data-quick-gear','data-hero-guide'].find(key=>focused?.hasAttribute(key));
+    const scroll=modal.scrollTop;
+    modal.innerHTML=next;
+    modal._rendered=next;
+    modal._receipt=rosterQuickReceipt;
+    if(rosterQuickReceipt?.id===inspectId)modal.querySelector('[data-quick-receipt]').textContent=rosterQuickReceipt.message;
+    if(modal.open){
+      modal.scrollTop=scroll;
+      const control=action?modal.querySelector('['+action+']'):focusKey?modal.querySelector('[data-detail-fold="'+focusKey+'"] > summary'):null;
+      if(focused)(control&&!control.disabled?control:el('hero-detail-title'))?.focus({preventScroll:true});
+    }
+  }
+  if(!modal.open){
+    modal.showModal();
+    modal.scrollTop=0;
+    el('hero-detail-title')?.focus({preventScroll:true});
+  }
+}
 function openPanel(type,heroId=null){
   result=null;
   rosterQuickReceipt=null;
-  detailOpen=false;
+  closePartyOverlay();
   el('pool-order').hidden=true;
   el('pool-order').replaceChildren();
   if(type==='station')void syncDevice();
@@ -578,8 +641,10 @@ document.addEventListener('click',event=>{
   } else if(btn.dataset.open){if(btn.dataset.trainee)trainee=btn.dataset.trainee;openPanel(btn.dataset.open);}
   else if(btn.dataset.inspect){
     rosterQuickReceipt=null;
+    if (partyV2) rosterScroll=el('panel-body').scrollTop;
     inspectId=btn.dataset.inspect;detailOpen=true;
     paint(session.snapshot());
+    if (partyV2) return;
     const detail=el('panel-body').querySelector('#hero-detail-title');
     detail?.focus({preventScroll:true});
     detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
@@ -605,6 +670,7 @@ document.addEventListener('click',event=>{
     (fresh&&!fresh.disabled?fresh:el('hero-detail-title'))?.focus({preventScroll:true});
   }
   else if(btn.hasAttribute('data-close-hero-detail')){
+    if(partyV2){closePartyOverlay(true);return;}
     detailOpen=false;
     paint(session.snapshot());
     const card=el('panel-body').querySelector('[data-inspect="'+inspectId+'"]');
@@ -713,7 +779,7 @@ function setRosterFilter(show) {
 window.addEventListener('storage', event=>{
   if(event.key===rosterFilterKey || event.key===null) setRosterFilter(event.newValue==='yes');
 });
-el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;detailOpen=false;});
+el('panel').addEventListener('close',()=>{dialogMode='';trainer=null;formationPreview=null;closePartyOverlay();});
 el('panel').addEventListener('click',event=>{if(event.target===el('panel'))el('panel').close();});
 
 async function syncDevice() {
