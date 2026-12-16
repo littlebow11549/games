@@ -84,7 +84,7 @@ export function planClash(m) {
   // Pick the counter before any input. The HUD announces enemy initiative;
   // the orb score stays truthful, and players still gain qi and can defend.
   const comeback = m.counterRng() < (m.sh.cpu.counterChance ?? 0);
-  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp };
+  m.clash = { n, traps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp, cpuOrbBudget: cpuOrbBudget(m, n, comeback) };
   ev(m, 'clash', { n });
   return m.clash;
 }
@@ -97,15 +97,23 @@ export function cpuRate(m) {
   return Math.max(m.cpuHit, Math.min(a.max, m.pRate * pace));
 }
 
+// Player and CPU use the same charge tiers. Each side's denominator
+// is the number of green orbs it could legally claim, not its successful attempts.
+function cpuOrbBudget(m, total, counter) {
+  const pace = m.sh.difficultyPaceBonus[m.difficulty] ?? 0;
+  const pressure = m.sh.cpu.pressure;
+  const reserve = pressure.minUnclaimed + (m.k.extraReal ?? 0);
+  return Math.min(Math.max(0, total - reserve), Math.floor(total *
+    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace) + (counter ? .08 : 0))));
+}
+
 export function cpuClash(m, targets = m.clash.targets) {
   const { rng, sh, clash } = m;
   const rate = cpuRate(m), pressure = sh.cpu.pressure;
   const pace = sh.difficultyPaceBonus[m.difficulty] ?? 0;
   const base = pressure.reaction[m.kaijuIndex] - pace;
   const real = targets.filter(t => !t.fake);
-  const leftForPlayer = pressure.minUnclaimed + (m.k.extraReal ?? 0);
-  const cap = Math.min(Math.max(0, real.length - leftForPlayer), Math.floor(real.length *
-    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace) + (clash.comeback ? .08 : 0))));
+  const cap = cpuOrbBudget(m, real.length, clash.comeback);
   const jobs = real.map(t => {
     const fast = clash.surge && t.spawnMs >= clash.surge.start && t.spawnMs < clash.surge.end;
     const fraction = (base + rng() * .20) * (fast ? .78 : 1);
@@ -161,12 +169,10 @@ export function tally(m, hits, who, fakeHits = 0) {
   let score = orbScore(m, ok, fakeHits);
   if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
   score = Math.max(0, score);
-  const ratio = n ? ok / n : 0;
-  const full = ratio + 1e-9 >= (who === 'p' ? sh.charge.perfectRatio : sh.charge.fullRatio);
-  const charge = who === 'p'
-    ? (sh.charge.playerTiers.find(([threshold]) => ratio + 1e-9 >= threshold)?.[1] ?? 0)
-    : full ? (m.c.berserk ? sh.berserk.fullBonus : sh.charge.fullBonus)
-      : ratio + 1e-9 >= sh.charge.partialRatio ? sh.charge.partialBonus : 0;
+  const available = who === 'p' ? n : m.clash.cpuOrbBudget;
+  const ratio = available > 0 ? Math.min(1, ok / available) : 0;
+  const full = ratio + 1e-9 >= sh.charge.perfectRatio;
+  const charge = sh.charge.tiers.find(([threshold]) => ratio + 1e-9 >= threshold)?.[1] ?? 0;
   return { score, ratio, full, charge, ok };
 
 }
@@ -189,9 +195,10 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   const ch = cHits ?? cpuClash(m);
   const p = tally(m, pHits, 'p', fakeHits), c = tally(m, ch, 'c');
   if (m.sh.cpu.adapt) m.pRate = m.pRate * (1 - m.sh.cpu.adapt.weight) + p.ratio * m.sh.cpu.adapt.weight;
-  const before = m.p.energy;
+  const pBefore = m.p.energy, cBefore = m.c.energy;
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
-  p.creditedCharge = m.p.energy - before;
+  p.creditedCharge = m.p.energy - pBefore;
+  c.creditedCharge = m.c.energy - cBefore;
   // A gift for this clash only. Decoys never count as real hits.
   m.awakened = !!m.divine && p.score >= 3;
   const { comeback } = m.clash;
@@ -200,7 +207,7 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
   // Keep the initiative's starter qi when no accuracy tier was met;
   // do not stack it on the player's 1/2/3 qi reward.
-  if (winner === 'c') addEnergy(m, m.c, m.sh.charge.winnerBonus);
+  if (winner === 'c' && !c.charge) addEnergy(m, m.c, m.sh.charge.winnerBonus);
   if (winner === 'p' && !p.charge) addEnergy(m, m.p, m.sh.charge.winnerBonus);
   // Three net points promise an immediately usable burst, even from an empty gauge.
   if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
@@ -218,6 +225,9 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
 
 const usedEnemyMove = (m, kind) => m.log.some(x => x.type === 'attack' && x.who === 'c' && x.kind === kind);
 
+// Read the charge before paying the move cost: 1 bar is base, 5 bars +32%.
+export const qiAttackPower = (m, energy) => 1 + Math.max(0, energy - 1) * (m.sh.attackQiStep ?? 0);
+
 /** CPU 出招 AI（規格 §5）。 */
 export function cpuChoose(m) {
   const sh = m.sh, rng = m.rng, e = m.c.energy;
@@ -226,7 +236,8 @@ export function cpuChoose(m) {
     if (e >= sh.big.cost && !usedEnemyMove(m, 'big')) return 'big';
     if (e >= sh.small.cost && !usedEnemyMove(m, 'small')) return 'small';
   }
-  const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1)));
+  const power = qiAttackPower(m, e);
+  const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1) * power), power);
   if (e >= sh.big.cost && m.p.hp <= big * energyDamageMul(m, m.p)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';
   if (!m.clash?.result?.comeback && rng() < sh.cpu.waitChance) return 'wait';
@@ -243,13 +254,14 @@ export function chooseAction(m, kind) {
     m.action = { who, kind: 'wait' }; ev(m, 'wait', { who });
     go(m, 'defend'); return m.action;
   }
-  const def = sh[kind]; s.energy -= def.cost;
-  let dmg = def.damage;
+  const def = sh[kind], power = qiAttackPower(m, s.energy);
+  s.energy -= def.cost;
+  let dmg = def.damage * power;
   if (m.awakened && who === 'p' && kind === 'big') dmg *= 3;
   const combo = s.comboReady; if (combo) { dmg *= sh.combo.damageMul; s.comboReady = false; }
   const target = who === 'p' ? m.c : m.p;
   const reflectRound = m.round % sh.defense.reflectEvery === 0;
-  m.action = { who, kind, damage: Math.round(dmg), combo, reflectRound, windowMs: kind === 'big' ? sh.defense.bigWindowMs : sh.defense.smallWindowMs, reflectMs: sh.defense.reflectWindowMs, cutscene: cut(m, `${who === 'p' ? 'bifang_' : ''}${kind}`), target: who === 'p' ? 'c' : 'p', shielded: target.shield };
+  m.action = { who, kind, damage: Math.round(dmg), power, combo, reflectRound, windowMs: kind === 'big' ? sh.defense.bigWindowMs : sh.defense.smallWindowMs, reflectMs: sh.defense.reflectWindowMs, cutscene: cut(m, `${who === 'p' ? 'bifang_' : ''}${kind}`), target: who === 'p' ? 'c' : 'p', shielded: target.shield };
   ev(m, 'attack', { who, kind, damage: m.action.damage, combo });
   go(m, 'defend');
   return m.action;
@@ -264,7 +276,7 @@ export function cpuDefend(m) {
 }
 
 // Pace the opening exchanges against the battle theme, including reflected hits.
-export function finaleDamage(m, target, damage) {
+export function finaleDamage(m, target, damage, power = 1) {
   if (!m.finale) return Math.round(damage);
   const mul = target === m.p ? m.finale.playerDamageMul : m.finale.bossDamageMul;
   const scaled = damage > 0 ? Math.max(1, Math.round(damage * mul)) : 0;
@@ -272,7 +284,7 @@ export function finaleDamage(m, target, damage) {
   // Budget each hit against a fast active round; allow a real KO, never hold at 1 HP.
   const buildUp = m.finale.buildUpSec ?? m.finale.halfSec;
   const budget = Math.max(1, Math.floor(target.maxHp * 7.25 / (buildUp + 5.5)) - 1);
-  return Math.min(scaled, budget);
+  return Math.min(scaled, Math.round(budget * power));
 }
 
 const energyDamageMul = (m, target) => target.energy === 0 ? (m.sh.damageEnergy?.emptyMultiplier ?? 1) : 1;
@@ -305,9 +317,9 @@ export function resolveAttack(m, outcome) {
     const atk = a.who === 'p' ? m.p : m.c, def = a.who === 'p' ? m.c : m.p;
     let dmg = a.damage;
     if (def.shield) { def.shield = false; res.blockedByShield = true; dmg = 0; }
-    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = receiveAttack(m, atk, finaleDamage(m, atk, dmg), res); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
+    else if (outcome === 'reflect' && a.reflectRound) { res.reflected = receiveAttack(m, atk, finaleDamage(m, atk, dmg, a.power), res); dmg = 0; ev(m, 'reflect', { by: a.target, cutscene: cut(m, 'reflect') }); }
     else {
-      dmg = finaleDamage(m, def, dmg);
+      dmg = finaleDamage(m, def, dmg, a.power);
       if (outcome === 'block') dmg *= m.sh.defense.blockMul;
       if (def.ironwall) { dmg *= m.data.shared.support.ironwall.mul; def.ironwall = false; }
       dmg = receiveAttack(m, def, Math.round(dmg), res);

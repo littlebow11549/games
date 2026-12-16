@@ -85,6 +85,17 @@ export function guide(game, back) {
       kbd.textContent = keys;
       text.append(kbd); row.append(img, text); panel.append(row);
     }
+    if (key === 'giant') {
+      const summary = node('section','guide-giant-rules');
+      const heading = node('h3','',t('guide.giantRules'));
+      summary.append(heading);
+      const list = node('dl');
+      for (const rule of ['orbs','charge','power','counter','finale']) {
+        list.append(node('dt','',t('guide.giantRule.' + rule + '.title')),node('dd','',t('guide.giantRule.' + rule + '.body')));
+      }
+      summary.append(list);
+      panel.append(summary);
+    }
     if (key === 'basics') {
       const full = node('details','guide-keys');
       full.append(node('summary','',t('guide.keys')),node('p','',t('pause.help')));

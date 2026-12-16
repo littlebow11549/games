@@ -1,6 +1,6 @@
 {
  "format": "endless-war-kaiju-v1",
- "version": "2026-12-16.2",
+ "version": "2026-12-16.3",
  "owner": "07 戰鬥數值部／03 程式",
  "status": "巨靈戰可勝平衡：增加綠玉與反應時間、限制 CPU 搶玉；約三成對拼為預告反攻。",
  "shared": {
@@ -9,6 +9,7 @@
    "start": 0
   },
   "playerMaxHp": 100,
+  "attackQiStep": 0.08,
   "damageEnergy": { "loss": 1, "emptyMultiplier": 2 },
   "small": {
    "cost": 1,
@@ -54,15 +55,12 @@
    "hitPoints": 1
   },
   "charge": {
-   "fullBonus": 2,
    "partialRatio": 0.70,
    "perfectRatio": 0.80,
-   "playerTiers": [[0.85, 3], [0.75, 2], [0.50, 1]],
-   "partialBonus": 1,
+   "tiers": [[0.85, 3], [0.75, 2], [0.50, 1]],
    "winnerBonus": 1,
    "waitBonus": 1,
-   "bossWaitHealRatio": 0.08,
-   "fullRatio": 1.0
+   "bossWaitHealRatio": 0.08
   },
   "choiceTimeoutMs": 3000,
   "defense": {
@@ -75,7 +73,6 @@
   "berserk": {
    "hpRatio": 0.3,
    "targetScale": 1.25,
-   "fullBonus": 3,
    "selfDamage": 3
   },
   "combo": {
@@ -230,7 +227,7 @@
  ],
  "finalForms": {
   "mirror": { "hp": 48, "fakeTargets": 2, "extraReal": 2, "finale": { "buildUpSec": 40, "playerDamageMul": 1, "bossDamageMul": 0.8 } },
-  "inverse": { "hp": 80, "fakeTargets": 4, "extraReal": 3, "waitHealRatio": 0, "rewind": { "threshold": 0.3333333333333333, "healRatio": 0.10 }, "finale": { "buildUpSec": 26, "playerDamageMul": 1, "bossDamageMul": 0.8 } },
+  "inverse": { "hp": 80, "fakeTargets": 4, "extraReal": 3, "waitHealRatio": 0, "rewind": { "threshold": 0.3333333333333333, "healRatio": 0.10 }, "finale": { "buildUpSec": 26, "playerDamageMul": 1, "bossDamageMul": 0.7 } },
   "true": { "fakeTargets": 7, "extraReal": 4, "finale": { "halfSec": 110.0015, "playerDamageMul": 0.60, "bossDamageMul": 0.8 } }
  },
  "interferenceParams": {

@@ -304,3 +304,9 @@ body:has(#ew-pigments) .guide-action .ico[data-asset-id^=icon_skill_shipo_] { fi
 .ew-guide .guide-hex[data-control=ult],.ew-guide .guide-hex[data-control=bond] {--glass:#14646b;--line:#b1fffa;--icon:#fff;}
 .ew-guide .guide-hex[data-control=ult] {--stroke:3.5;}
 .ew-guide .guide-hex .s-bond {fill:none;stroke:currentColor;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;}
+
+.ew-guide .guide-giant-rules {margin-top:12px;padding:12px;border:1px solid #8799c54f;background:#101a2da8;color:#eff4ff}
+.ew-guide .guide-giant-rules h3 {margin:0 0 6px;color:#f9d58b;font-size:1em}
+.ew-guide .guide-giant-rules dl {margin:0}
+.ew-guide .guide-giant-rules dt {margin-top:8px;font-weight:800;color:#bff1f4}
+.ew-guide .guide-giant-rules dd {margin:3px 0 0;overflow-wrap:anywhere}

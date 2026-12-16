@@ -3,10 +3,10 @@ import './register.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
-import { tally, pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
+import { qiAttackPower, tally, pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
-const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; return d; };
+const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; d.shared.attackQiStep = 0; return d; };
 const mk = (o = {}) => createMatch({ data: quiet(), seed: 7, counterRng: () => 1, ...o });
 const hits = (m, j) => m.clash.targets.filter((x) => !x.fake).map((x) => ({ i: x.i, atMs: x.spawnMs, judge: typeof j === 'function' ? j(x) : j }));
 const cH = (m, j) => hits(m, j);
@@ -531,4 +531,41 @@ test('玩家 50/75/85% 精準進級，80% 完美標籤，且不受反攻、紅�
   const m=mk();m.p.energy=4;
   const r=clash(m,'hit','miss');
   assert.equal(r.p.charge,3);assert.equal(r.p.creditedCharge,1);assert.equal(m.p.energy,5);
+});
+
+
+test('CPU 使用 50/75/85% 同級充能、80% 完美；分母排除玩家保留玉', () => {
+  const m=createMatch({data:DATA,kaijuIndex:5,seed:25,counterRng:()=>0});
+  const cl=planClash(m);
+  assert.ok(cl.cpuOrbBudget>0 && cl.cpuOrbBudget <= cl.n - 16);
+  for (const [n,bonus,full] of [[49,0,false],[50,1,false],[75,2,false],[80,2,true],[85,3,true]]) {
+    cl.cpuOrbBudget=100;
+    const hits=Array.from({length:n},(_,i)=>({i,judge:'hit'}));
+    const t=tally(m,hits,'c');
+    assert.equal(t.charge,bonus);assert.equal(t.full,full);
+  }
+  cl.cpuOrbBudget=10;
+  const hits=Array.from({length:9},(_,i)=>({i,judge:'hit'}));
+  const r=resolveClash(m,[],{cHits:hits});
+  assert.equal(r.c.charge,3);assert.equal(m.c.energy,3);
+});
+
+test('雙方都以扣成本前鬥氣加傷；小招逐格上升且大招滿氣生效', () => {
+  for(const who of ['p','c']) {
+    const advanced = (e,kind,finale=false) => {
+      const m=createMatch({data:DATA,seed:8,counterRng:()=>1});
+      if(finale)m.finale={...m.k.finale,halfHeard:false};
+      const r=clash(m,who==='p'?'hit':'miss',who==='c'?'hit':'miss');
+      assert.equal(r.winner,who);
+      m[who].energy=e;m[who==='p'?'c':'p'].energy=2;
+      const a=chooseAction(m,kind);
+      assert.equal(a.power,qiAttackPower(m,e));
+      assert.equal(m[who].energy,e-m.sh[kind].cost);
+      assert.equal(a.damage,Math.round(m.sh[kind].damage*a.power));
+      return resolveAttack(m,'none').damage;
+    };
+    assert.deepEqual([1,2,3,4,5].map(e=>advanced(e,'small')),[12,13,14,15,16]);
+    assert.deepEqual([2,3,4,5].map(e=>advanced(e,'big')),[30,32,35,37]);
+    assert.ok(advanced(5,'big',true)>advanced(2,'big',true));
+  }
 });

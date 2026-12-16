@@ -1,6 +1,7 @@
 // Presentation only. Judge real orbs over the whole fight, independent of victory,
 // CPU score, attacks, progression and saved rewards. Decoys never enter the denominator.
 import { t } from '../core/i18n.js';
+import { qiAttackPower } from './rules.js';
 
 export function playerReflections(log) {
   return log.filter(e => e.type === 'reflect' && e.by === 'p').length;
@@ -13,7 +14,10 @@ export function orbGrade(hits, total, partial = .7) {
 
 export function moveHint(m, cost) {
   if (cost > m.p.energy) return t('duel.missing', { n: cost - m.p.energy });
-  if (cost) return t('duel.cost', { n: cost });
+  if (cost) {
+    const bonus = Math.round((qiAttackPower(m,m.p.energy)-1)*100);
+    return [t('duel.cost', { n:cost }), bonus > 0 ? t('duel.qiPower', { n:bonus }) : ''].filter(Boolean).join(' · ');
+  }
   const gain = Math.min(m.sh.charge.waitBonus, m.sh.energy.max - m.p.energy);
   return gain ? t('duel.gain', { n: gain }) : t('duel.atMax');
 }

@@ -374,13 +374,16 @@ export class KaijuBattle {
       if (r.winner === 'p') this.stats.first++;
     }
     v.banner.classList.toggle('perfect', r.p.full && !m.awakened && !r.comeback);
-    const chargeNote = r.p.creditedCharge ? t(r.p.full ? 'dev.kaiju.charge_full' : 'dev.kaiju.charge_part', { n:r.p.creditedCharge }) : r.p.full ? t('duel.full') : '';
+    const chargeLabel = row => row.creditedCharge
+      ? t(row.full ? 'dev.kaiju.charge_full' : 'dev.kaiju.charge_part', { n:row.creditedCharge }) : row.full ? t('duel.full') : '';
+    const chargeNote = chargeLabel(r.p), foeCharge = chargeLabel(r.c);
+    const enemyNote = foeCharge ? t('duel.enemyQi', { charge:foeCharge }) : '';
     this.refresh(); v.say(r.comeback ? t('duel.bossComeback') : m.awakened ? t('mirror.burst') : r.winner === 'p' ? t('dev.kaiju.clash_win') : r.winner === 'c' ? t('dev.kaiju.clash_lose') : t('dev.kaiju.clash_tie'),
-      [chargeNote, m.awakened ? t('mirror.power') : `${r.p.score} : ${r.c.score}`].filter(Boolean).join('   '));
+      [chargeNote, enemyNote, m.awakened ? t('mirror.power') : `${r.p.score} : ${r.c.score}`].filter(Boolean).join('   '));
     if (this.evaluating && r.p.full && !m.awakened && !r.comeback) {
       const charge = v.banner.querySelector('small'), score = document.createElement('i');
       score.textContent = r.p.score + ' : ' + r.c.score;
-      charge.replaceChildren(chargeNote, '　', score);
+      charge.replaceChildren([chargeNote,enemyNote].filter(Boolean).join('　'), '　', score);
     }
     await this.wait(1100); v.say(''); v.banner.classList.remove('perfect');
     if (m.phase === 'choose') await this.attackPhase();
