@@ -1,6 +1,6 @@
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261216-rainbow-pool1';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-rainbow-pool1';
+import {WEAPON_LIST} from './arsenal.js?v=20261216-frostbear1';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-frostbear1';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
@@ -106,7 +106,7 @@ export function dismissSellReport(state) {
 
 // Role weights: guardians value damage reduction, strikers value attack, healers and support lean on survival.
 const roleClass = {
-  pot:'guardian', bear:'guardian',
+  pot:'guardian', bear:'guardian', frostbear:'guardian',
   runner:'striker', 'runner-sr':'striker', yaocen:'striker', neon:'striker', queen:'striker', nilo:'striker',
   kuroha:'healer', medic:'healer', selevna:'healer', flag:'support'
 };

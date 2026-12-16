@@ -1,6 +1,8 @@
-import {ROSTER} from './model.js?v=20261216-dungeon-reset10';
+import {ROSTER} from './model.js?v=20261216-frostbear1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
-import {renderSkillBook} from './battle-skills-ui.js?v=20261216-skill-mode1';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261216-frostbear1';
+
+import {openCardViewer} from './card-viewer.js?v=20261216-frostbear2';
 
 export function mountHeroGuide(container, selectedId) {
   const section = document.createElement('section');
@@ -47,6 +49,22 @@ export function mountHeroGuide(container, selectedId) {
     const skills = document.createElement('div');
     skills.innerHTML = renderSkillBook(hero);
     details.replaceChildren(back, heading, role, open, skills);
+    if (hero.id === 'frostbear') {
+      const entry = document.createElement('section');
+      entry.className = 'frostbear-archive';
+      const intro = document.createElement('p');
+      intro.textContent = '北境商隊的極光守護者。雪夜裡，最後一輛車看不到燈塔，卻總能跟著他的橘圍巾回家。';
+      const plate = document.createElement('button');
+      plate.type = 'button';
+      plate.textContent = '查看角色設定頁';
+      plate.setAttribute('aria-haspopup', 'dialog');
+      plate.onclick = () => openCardViewer(hero, plate, {
+        artwork:'assets/runtime/pic/archive/frostbear-archive.webp',
+        label:'繁中角色設定頁'
+      });
+      entry.append(intro,plate);
+      details.insertBefore(entry,skills);
+    }
     heading.focus();
   }
 

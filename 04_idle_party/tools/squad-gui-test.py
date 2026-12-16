@@ -89,7 +89,7 @@ def check_roster(page):
     expect(page.locator(".atlas-lead .atlas-hero-art img")).to_have_attribute(
         "src", "assets/runtime/pic/heroes-r2/pot-card.webp")
     page.get_by_role("checkbox", name="顯示未招募隊員").check()
-    expect(cards).to_have_count(12)
+    expect(cards).to_have_count(13)
     seats = page.locator(".atlas-seats button")
     expect(seats).to_have_count(4)
     top = page.locator(".atlas-lead").bounding_box()
@@ -114,7 +114,7 @@ def check_roster(page):
         return content.left >= bounds.left - 1 && content.right <= bounds.right + 1
             && content.bottom <= name.nextElementSibling.getBoundingClientRect().top + 1;
     })"""), "Card name is truncated"
-    assert len({src for src, width in images if width > 0}) == 12
+    assert len({src for src, width in images if width > 0}) == 13
     assert all(src.startswith("assets/runtime/pic/heroes-r2/") and src.endswith("-face.webp") for src, _ in images)
     before = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
     for hero_id in before:
@@ -130,7 +130,7 @@ def check_roster(page):
     page.locator("#panel-body [data-hero-guide]").click()
     page.get_by_role("button", name="返回角色列表").click()
     guide = page.locator(".archive-grid")
-    expect(guide.locator("button")).to_have_count(12)
+    expect(guide.locator("button")).to_have_count(13)
     for hero_id in before:
         guide.locator(f'[data-guide-id="{hero_id}"]').click()
         art = page.locator(".archive-details .archive-detail-image")

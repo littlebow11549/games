@@ -121,4 +121,74 @@ for (const bestDistance of [0, 100, 199, 200, 300]) {
   simulate(state,.05);
   assert.equal(hero.attackTimer,.72*.92);
 }
-console.log('PASS: 12 hero skill sets, 36 casts, cooldowns, star stacking, innate passives, legacy saves, both playable limited heroes, manual/auto/hold at 200 m');
+function heavyDamage(state, row) {
+  const hp = state.party.map(h => h.hp);
+  state.enemy.windup = 0.01;
+  state.enemy.targetRow = row;
+  simulate(state, 0.05);
+  return hp.map((before, i) => before - state.party[i].hp);
+}
+{
+  const {state,slot,hero} = battle('frostbear');
+  const enemyHp = state.enemy.hp;
+  assert.ok(act(state,'cast',{slot,skillId:'secondary'}).ok);
+  assert.equal(enemyHp-state.enemy.hp, 2*(hero.attack+hero.level));
+  const teamHp = state.party.map(h=>h.hp);
+  state.enemy.windup = 1;
+  assert.ok(act(state,'cast',{slot}).ok);
+  assert.equal(state.lastEvent.interrupted,true);
+  assert.equal(state.enemy.windup,0);
+  assert.equal(state.enemy.heavyTimer,8);
+  assert.deepEqual(state.party.map(h=>h.hp),teamHp);
+  const restored = JSON.parse(JSON.stringify(state));
+  restored.shield = 3;
+  assert.deepEqual(heavyDamage(restored,'front'),[20,23,0,0]);
+  assert.deepEqual(heavyDamage(restored,'back'),[0,0,23,23]);
+  assert.ok(act(restored,'cast',{slot,skillId:'ultimate'}).ok);
+  assert.deepEqual(heavyDamage(restored,'back'),[0,0,19,19]);
+  assert.deepEqual(heavyDamage(restored,'back'),[0,0,23,23]);
+  simulate(restored,4);
+  assert.equal(restored.auroraBarrier,0);
+  assert.deepEqual(heavyDamage(restored,'front'),[38,38,0,0]);
+}
+{
+  const {state,slot,hero} = battle('frostbear');
+  delete state.auroraBarrier; // Existing saved encounters have no aurora timer.
+  assert.deepEqual(heavyDamage(state,'front'),[38,38,0,0]);
+  state.party[3].hp=0;
+  assert.ok(act(state,'cast',{slot,skillId:'ultimate'}).ok);
+  assert.equal(state.party[2].ward,5);
+  assert.equal(state.party[3].ward,undefined);
+  assert.equal(state.party[3].hp,0);
+  assert.ok(act(state,'cast',{slot}).ok);
+  assert.equal(state.lastEvent.interrupted,false);
+  state.enemy.heavyTimer=0.02;
+  simulate(state,0.05);
+  assert.ok(state.enemy.windup>0); // An early shield never cancels a later tell.
+  encounter(state,true);
+  assert.equal(state.auroraBarrier,0);
+  assert.ok(hero.cd>0);
+}
+{
+  const {state,slot,hero} = battle('frostbear');
+  state.bestDistance=200;
+  for (const h of state.party) h.skillMode='hold';
+  act(state,'skillMode',{slot,mode:'auto'});
+  simulate(state,0.05);
+  assert.equal(hero.cd,0);
+  state.enemy.windup=1;
+  act(state,'skillMode',{slot,mode:'hold'});
+  simulate(state,0.05);
+  assert.equal(hero.cd,0);
+  assert.equal(act(state,'cast',{slot}).ok,false);
+  act(state,'skillMode',{slot,mode:'manual'});
+  assert.ok(act(state,'cast',{slot}).ok);
+  assert.equal(state.lastEvent.interrupted,true);
+  refreshCombatMember(hero);
+  act(state,'skillMode',{slot,mode:'auto'});
+  state.enemy.windup=1;
+  simulate(state,0.05);
+  assert.equal(hero.cd,16);
+  assert.equal(state.enemy.windup,0);
+}
+console.log('PASS: ' + ROSTER.length + ' four-skill kits, cast cooldowns, legacy saves, frostbear team and rear shields, interrupts, manual/auto/hold');

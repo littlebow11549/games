@@ -1,10 +1,10 @@
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getHeroSkills} from './hero-skills.js?v=20261216-skill-mode1';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-rainbow-pool1';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-rainbow-pool1';
-import {ROSTER} from './model.js?v=20261216-dungeon-reset10';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-rainbow-pool1';
+import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-frostbear1';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-frostbear1';
+import {ROSTER} from './model.js?v=20261216-frostbear1';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-frostbear1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
@@ -40,7 +40,7 @@ function rateRows(info) {
 function targetSelector(info) {
   return '<fieldset class="ars-targets"><legend>本次保底目標</legend>'+info.targets.map(candidate=>{
     const active=candidate.id===info.featured.id;
-    const role=byId.get(candidate.id).role;
+    const role=byId.get(candidate.id).row==='front' ? '前排' : '後排';
     return '<button type="button" class="recruit-framed" data-rarity="'+safe(candidate.rarity)+'" data-featured-target="'+safe(candidate.id)+'" aria-pressed="'+active+
       '"><img src="'+safe(cardPortrait(candidate.id))+'" alt=""><span><small><b class="recruit-rank">'+safe(candidate.rarity)+'</b> · '+safe(role)+
       '</small><strong>'+safe(candidate.name)+'</strong></span></button>';
@@ -84,7 +84,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
     '" aria-haspopup="dialog" aria-label="查看' + safe(target.name) + '大圖"><span>看大圖</span></button>' : '';
   const captionDetails = heroPool ? [target.rarity, byId.get(target.id).role, byId.get(target.id).skill]
     : [target.rarity, '普通攻擊 +' + target.attack];
-  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '高稀有結果由限定角色平分。抽中其他角色後，下次高稀有必得屆時所選目標。第 200 抽優先，直接取得所選角色。')
+  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，兩位各 0.5%。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。')
     : (perma ? '本池沒有保底，每抽都依上列機率。' : '當期 SSR 武器只在本期限定武器池出現。頭飾、披肩、手套、鞋靴與護符皆可抽到，各部位合計 8.5%（N 裝 5%＋R 裝 3.5%）。本池沒有保底。');
   const history = view.bannerHistory?.[kind];
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +

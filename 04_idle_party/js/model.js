@@ -1,7 +1,7 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
-import {recommendFormation} from './formation.js?v=20261215-R3.3';
-import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
+import {recommendFormation} from './formation.js?v=20261216-frostbear1';
+import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-frostbear1';
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
@@ -9,9 +9,9 @@ import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js
 import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-rainbow-pool1';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-rainbow-pool1';
-import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-rainbow-pool1';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-frostbear1';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-frostbear1';
+import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-frostbear1';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -25,6 +25,7 @@ const profiles = [
   ['yaocen', '曜岑・裂航', 'SSR', 'front', '破甲突擊', '裂道衝刺', 8, 106, 10, 9],
   ['kuroha', '梨栖・玄羽', 'UR', 'back', '心靈療癒師', '心櫻療癒', 13, 90, 5, 18],
   ['queen', '瑟菲菈・創星女王', 'RAINBOW', 'back', '創星攻擊手', '創星之矢', 8, 99, 18, 5, true],
+  ['frostbear', '霜垣・奧洛', 'RAINBOW', 'front', '極光守護者', '極光壁壘', 16, 152, 7, null, true],
   ['selevna', '星宮・賽蕾芙娜', 'UR', 'back', '星術治療師', '星泉祝禱', 9, 112, 6, 2]
 ];
 export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly = false]) =>
@@ -191,6 +192,7 @@ export function encounter(state, forceElite = false) {
   const baseHp = Math.round((elite ? 210 : skirmish ? 10 : 95) * (1 + (state.stage - 1) * 0.38));
   const maxHp = Math.max(6,Math.round(baseHp * difficulty.hp));
   state.phase = 'battle';
+  state.auroraBarrier = 0;
   state.enemy = {name:elite ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1],
     ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage,
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
@@ -200,6 +202,7 @@ export function encounter(state, forceElite = false) {
 }
 
 function win(state) {
+  state.auroraBarrier = 0;
   if (state.sideBattle) {
     state.phase='sideWon';
     emit(state,'sideVictory','守衛已倒下');
@@ -300,7 +303,13 @@ function castExtra(state, hero, skill) {
       break;
     case 'mark': state.mark = Math.max(state.mark, 5); break;
     case 'patch': ally = weakestAlly(state); heal(ally, 0.15, hero.id); break;
-    case 'ward': ally = weakestAlly(state); ally.ward = 4; break;
+    case 'ward': ally = weakestAlly(state); ally.ward = Math.max(ally.ward || 0, 4); break;
+    case 'rearWard': {
+      const targets = state.party.filter(h => h.hp > 0 && h.row === 'back');
+      if (!targets.length) return false;
+      for (const target of targets) target.ward = Math.max(target.ward || 0, 5);
+      break;
+    }
     case 'rescue': ally = weakestAlly(state); ally.rescue = 5; break;
     case 'rally':
       for (const h of state.party) if (h.hp > 0) h.attackTimer = 0;
@@ -321,9 +330,14 @@ function cast(state, hero, id = 'primary') {
   if (id !== 'primary') return castExtra(state, hero, getExtraSkill(hero, id));
   if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
   const enemy = state.enemy;
-  let targetSlot, niloInterrupted;
+  let targetSlot, interrupted;
   switch (hero.id) {
     case 'pot': state.shield = 3; break;
+    case 'frostbear':
+      state.auroraBarrier = 4;
+      interrupted = enemy.windup > 0;
+      if (interrupted) { enemy.windup = 0; enemy.heavyTimer = 8; }
+      break;
     case 'flag': state.mark = 4; break;
     case 'yaocen': {
       const power = hero.attack * 2 + hero.level * 3;
@@ -343,8 +357,8 @@ function cast(state, hero, id = 'primary') {
       break;
     }
     case 'nilo':
-      niloInterrupted = enemy.windup > 0;
-      if (niloInterrupted) { enemy.windup = 0; enemy.heavyTimer = 8; }
+      interrupted = enemy.windup > 0;
+      if (interrupted) { enemy.windup = 0; enemy.heavyTimer = 8; }
       enemy.hp -= 10 + hero.level * 2;
       break;
     default: enemy.hp -= hero.attack * 2 + hero.level * 3;
@@ -352,15 +366,19 @@ function cast(state, hero, id = 'primary') {
   hero.cd = Math.max(1, hero.cdMax + starPassives(state, hero.id).cooldown);
   emit(state, 'cast', hero.name + '・' + hero.skill, hero.slot, targetSlot);
   state.lastEvent.skillId = 'primary';
-  if (niloInterrupted !== undefined) state.lastEvent.niloInterrupted = niloInterrupted;
+  if (hero.id === 'nilo') state.lastEvent.niloInterrupted = interrupted;
+  if (hero.id === 'frostbear') state.lastEvent.interrupted = interrupted;
   return true;
 }
 
 function hit(state, hero, amount) {
   const shield = hero.row === 'front' && state.shield > 0;
   const ward = hero.ward > 0;
-  const guard = gearBonus(state, hero.id, 'guard') + (hero.id === 'pot' ? 2 : 0);
-  const damage = Math.max(1, Math.round(enemyHitPower(amount,state.enemy) * (ward ? 0.5 : shield ? 0.65 : 1) * starPassives(state, hero.id).incoming) - guard);
+  const aurora = state.auroraBarrier > 0;
+  const incoming = Math.min(ward ? 0.5 : 1, aurora ? 0.6 : 1, shield ? 0.65 : 1);
+  const innateGuard = hero.id === 'pot' ? 2 : hero.id === 'frostbear' && aurora ? 3 : 0;
+  const guard = gearBonus(state, hero.id, 'guard') + innateGuard;
+  const damage = Math.max(1, Math.round(enemyHitPower(amount,state.enemy) * incoming * starPassives(state, hero.id).incoming) - guard);
   hero.hp = Math.max(0, hero.hp - damage);
   if (ward) hero.ward = 0;
   if (hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
@@ -416,7 +434,8 @@ function releaseBossSkill(state, living) {
 function autoCast(state, hero) {
   if (skillModeFor(hero,state)!=='auto') return;
   const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : hero.id === 'selevna' ? 0.8 : 0;
-  if (hero.cd <= 0 && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
+  const waitingForTell = hero.id === 'frostbear' && state.enemy.elite && !state.enemy.windup;
+  if (hero.cd <= 0 && !waitingForTell && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
     if (cast(state, hero)) return;
   }
   const wounded = state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.85);
@@ -426,6 +445,7 @@ function autoCast(state, hero) {
     if (['patch', 'rescue', 'partyHeal'].includes(skill.effect) && !wounded) continue;
     if (['interrupt', 'break'].includes(skill.effect) && state.enemy.elite && !state.enemy.windup) continue;
     if (skill.effect === 'ward' && state.enemy.elite && !state.enemy.windup) continue;
+    if (skill.effect === 'rearWard' && (!state.enemy.windup || state.enemy.targetRow !== 'back')) continue;
     if (skill.effect === 'mark' && state.mark > 0) continue;
     if (castExtra(state, hero, skill)) return;
   }
@@ -464,6 +484,7 @@ export function simulate(state, dt) {
     return;
   }
   state.shield = Math.max(0, state.shield - dt);
+  if (state.auroraBarrier > 0) state.auroraBarrier = Math.max(0, state.auroraBarrier - dt);
   state.mark = Math.max(0, state.mark - dt);
   const enemy = state.enemy;
   // Saved battles from the first prototype acquire their stage's current identity.

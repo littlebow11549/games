@@ -1,10 +1,10 @@
 import {showCardPortrait} from './card-art.js?v=20261215-R3.3';
-import {getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-skill-mode1';
+import {getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-frostbear1';
 
 const labels = {primary:'小招一', secondary:'小招二', ultimate:'大招', passive:'天生被動'};
 // Only request heroes with all four approved emblems in the runtime asset pack.
 const illustratedHeroes = new Set([
-  'pot','bear','flag','medic','runner','nilo','runner-sr','neon','yaocen','kuroha','queen','selevna'
+  'pot','bear','flag','medic','runner','nilo','runner-sr','neon','yaocen','kuroha','queen','selevna','frostbear'
 ]);
 
 export function renderSkillIcon(heroId, skillId) {

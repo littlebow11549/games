@@ -9,6 +9,7 @@ const counters = {
   kuroha: {tide:26, alternate:23},
   selevna: {tide:31, alternate:24},
   queen: {armor:19, mend:13},
+  frostbear: {charge:22, tide:31, mend:24, alternate:25},
   medic: {tide:20, alternate:16},
   neon: {armor:18},
   bear: {armor:10}
@@ -19,6 +20,7 @@ const tactics = {
   yaocen:'裂道衝刺補足前排爆發', nilo:'斷流可中斷首領蓄力',
   flag:'指路旗標記目標，強化全隊普攻', medic:'急件每 10 秒可救援一名隊員',
   queen:'創星王冠能造成六倍普攻技能傷害', selevna:'星泉祝禱可快速治療重傷隊員',
+  frostbear:'極光壁壘可中斷蓄力，北辰護送保護兩名後排',
   kuroha:'心櫻療癒能救援瀕危隊員', neon:'霓光連擊補足後排傷害'
 };
 const healer = id => ['kuroha','medic','selevna'].includes(id);

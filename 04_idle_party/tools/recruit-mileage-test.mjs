@@ -6,18 +6,35 @@ import {getBreakthrough} from '../js/breakthrough.js';
 import {getHeroSkills} from '../js/hero-skills.js';
 
 const info = getBannerInfo('featured', 0);
-assert.deepEqual(info.targets.map(h => h.id), ['queen','selevna']);
+assert.deepEqual(info.targets.map(h => h.id), ['queen','frostbear']);
 assert.equal(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
-assert.equal(getBannerInfo('featured', 0, 'selevna').featured.alternate, 'queen');
+assert.equal(getBannerInfo('featured', 0, 'frostbear').featured.alternate, 'queen');
 assert.equal(getBannerInfo('featured', 0, 'unknown'), null);
-assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:10,SSR:4,RAINBOW:0.5,UR:0.5}); // 22d: limited 1% total
-assert.deepEqual(ROSTER.filter(h => h.limitedOnly).map(h => h.id), ['queen','selevna']);
+assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:10,SSR:4,RAINBOW:1}); // 22d: limited 1% total
+assert.deepEqual(new Set(ROSTER.filter(h => h.limitedOnly).map(h => h.id)), new Set(['queen','frostbear']));
 
 function funded() {
   return Object.assign(createState(), {stones:200000, tickets:12});
 }
 function featured(state, targetId, count, random = () => 0) {
   return act(state, 'bannerDraw', {kind:'featured', count, bannerId:info.id, targetId}, random);
+}
+// Check each tier interval and both sides of the featured coin toss with no
+// carry-over. A 200th/guaranteed draw belongs to a different probability table.
+for (const target of info.targets) {
+  const counts = {};
+  for (let tier = 0; tier < 100; tier++) {
+    for (const selection of [0.25,0.75]) {
+      const rolls = [(tier+0.5)/100,selection];
+      const state = funded();
+      const draw = drawBanner(state,{kind:'featured',count:1,targetId:target.id},
+        () => rolls.shift(), ROSTER, (_,hero) => ({hero}));
+      const {hero} = draw.results[0];
+      const key = hero.rarity === 'RAINBOW' ? hero.id : hero.rarity;
+      counts[key] = (counts[key] ?? 0)+1;
+    }
+  }
+  assert.deepEqual(counts,{N:120,R:50,SR:20,SSR:8,queen:1,frostbear:1});
 }
 const regular = funded();
 regular.recruitMileage = {permanent:95, featured:197};
@@ -37,17 +54,17 @@ const ticket = act(second,'draw',{},()=>0);
 assert.equal(ticket.milestone,100);
 assert.equal(ticket.hero.rarity,'UR');
 assert.equal(second.tickets,11);
-assert.ok(second.owned.every(id => !['queen','selevna'].includes(id)));
+assert.ok(second.owned.every(id => !['queen','frostbear'].includes(id)));
 assert.equal(getRecruitMileage(second,'permanent').total,200);
 assert.equal(getRecruitMileage(second,'featured').total,197);
 
 const limited = JSON.parse(JSON.stringify(second));
 const high = featured(limited,'queen',1,()=>0.9999);
-assert.equal(high.results[0].hero.id,'selevna');
+assert.equal(high.results[0].hero.id,'frostbear');
 assert.equal(limited.featuredGuaranteed,true);
 assert.equal(getRecruitMileage(limited,'featured').remaining,2);
-const afterSwitch = featured(limited,'selevna',1,()=>0.9999);
-assert.equal(afterSwitch.results[0].hero.id,'selevna');
+const afterSwitch = featured(limited,'frostbear',1,()=>0.9999);
+assert.equal(afterSwitch.results[0].hero.id,'frostbear');
 assert.equal(limited.featuredGuaranteed,false);
 const start = limited.stones;
 const crossing = featured(limited,'queen',10);
@@ -83,16 +100,17 @@ assert.deepEqual(normalizeTraining(JSON.parse(JSON.stringify(legacy))).recruitMi
 
 const nextEdition = {id:'qa-next',targets:[info.targets[1]]};
 carried.recruitMileage.featured=399;
-const afterRotation = drawBanner(carried,{kind:'featured',count:1,targetId:'selevna',bannerId:'featured:qa-next'},
+const afterRotation = drawBanner(carried,{kind:'featured',count:1,targetId:'frostbear',bannerId:'featured:qa-next'},
   ()=>0,ROSTER,(_s,hero)=>({hero}),Date.now(),nextEdition);
-assert.equal(afterRotation.results[0].hero.id,'selevna');
+assert.equal(afterRotation.results[0].hero.id,'frostbear');
 assert.equal(afterRotation.results[0].milestone,200);
 assert.ok(carried.owned.includes('queen'));
 assert.ok(act(carried,'swap',{id:'queen',slot:2}).ok);
-assert.ok(act(carried,'swap',{id:'selevna',slot:3}).ok);
-const skills = carried.party.slice(2).map(h => getHeroSkills(h));
+assert.ok(act(carried,'swap',{id:'frostbear',slot:0}).ok);
+const limitedParty = carried.party.filter(h=>h.id==='queen' || h.id==='frostbear');
+const skills = limitedParty.map(h => getHeroSkills(h));
 assert.ok(skills.every(kit => kit.length===4 && kit.slice(0,3).every(s => s.cooldown>0)));
-for(const hero of carried.party.slice(2)){
+for(const hero of limitedParty){
   carried.recruitCopies[hero.id]=10;
   const growth=getBreakthrough(carried,hero);
   assert.equal(growth.stars,7);

@@ -1,5 +1,5 @@
-import {ROSTER} from './model.js?v=20261216-dungeon-reset10';
-import {getHeroSkills} from './hero-skills.js?v=20261216-skill-mode1';
+import {ROSTER} from './model.js?v=20261216-frostbear1';
+import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
 import {cardArt,cardPortrait} from './card-art.js?v=20261215-R3.3';
 
 const root = document.querySelector('#gate-codex');
