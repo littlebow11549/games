@@ -11,6 +11,7 @@ import { resolveDef, Foe } from './foes.js';
 import { COLORS, WORLD } from '../core/config.js';
 import { t } from '../core/i18n.js';
 import { maxConcurrent } from './difficulty.js';
+import { mountPickupArt, unmountPickupArt } from '../world/pickup-art.js';
 import { playBeat, CITY_BEFORE, MIRROR_BEATS } from '../ui/story.js';
 
 const OBJECTIVES = {
@@ -121,7 +122,13 @@ export class Stage {
     this.time += dt;
     this.roomArtMixer?.update(dt);
     this.scenery?.update(dt);
-    for (const p of this.pickups) if (!p.got) { p.m.rotation.y += dt * 2; if (Math.hypot(h.x - p.x, h.z - p.z) < 1.3) this.collect(p); }
+    for (const p of this.pickups) if (!p.got) {
+      const dx = h.x - p.x, dz = h.z - p.z;
+      // Coalesce model requests by kind; keep the original marker until the GLB is ready.
+      if (!p.m.userData.pickupArt && dx * dx + dz * dz < 16 * 16) void mountPickupArt(p);
+      p.m.rotation.y += dt * 2;
+      if (Math.hypot(dx, dz) < 1.3) this.collect(p);
+    }
     let r = roomAt(this.map, h.x, h.z);
     if (this.partyRadius && r?.fight && !this.rooms[r.id].cleared && !this.rooms[r.id].active) {
       const sealInset = this.partyRadius + .02;
@@ -355,7 +362,7 @@ export class Stage {
   collect(p) {
     const g = this.g;
     if (p.got) return;
-    p.got = true; g.scene.remove(p.m);
+    p.got = true; g.scene.remove(p.m); unmountPickupArt(p.m);
     if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.fx?.fragmentPickup?.(p.x, p.z); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
     else if (p.kind === 'supply') { g.party.bf.supplyPicked(); g.audio?.play('sfx_pickup_shard'); }
     else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast(t('toast.supply')); g.audio?.play('sfx_pickup_key'); }
@@ -432,7 +439,7 @@ export class Stage {
     this.scenery?.dispose();
     removeRoom(this);
     this.g.scene.remove(this.box.group); this.box.dispose();
-    for (const p of this.pickups) { this.g.scene.remove(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }
+    for (const p of this.pickups) { this.g.scene.remove(p.m); unmountPickupArt(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }
     this.pending = [];
   }
 
