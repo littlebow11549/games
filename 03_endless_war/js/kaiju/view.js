@@ -511,18 +511,13 @@ const CSS = `
 #kj .tell.big{border-color:#e55}#kj .tell.on{display:block}
 #kj .k-clash-bolts{position:absolute;left:0;top:15.3846%;width:100%;height:61.5385%;display:none;mix-blend-mode:screen;pointer-events:none}
 #kj.clashing .k-clash-bolts{display:block}
-/* The contact ring is separate from the original Screen sprite. Neither can accept input. */
-#kj .kj-orb-contact.cpu-contact{z-index:4}
-#kj .kj-cpu-jade-tap{position:absolute;inset:0;pointer-events:none;z-index:4}
-#kj .kj-cpu-jade-asset{position:absolute;left:50%;top:50%;width:clamp(44px,155%,124px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:var(--cpu-contact-asset) 0 0/500% 200% no-repeat;mix-blend-mode:screen;animation:kj-cpu-tap-frames var(--cpu-contact-time) steps(1,end) 1 both}
-#kj .kj-cpu-jade-ring{position:absolute;left:50%;top:50%;width:clamp(27px,81%,65px);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #b8ff94;border-radius:50%;box-shadow:0 0 0 2px #092922,0 0 13px #49ef9d}
-#kj .kj-cpu-jade-cursor{position:absolute;left:50%;top:50%;width:34px;height:36px;overflow:visible;filter:drop-shadow(0 2px 2px #081b15);animation:kj-cpu-tap-cursor 170ms ease-out both}
-#kj .kj-cpu-jade-label{position:absolute;left:50%;top:calc(50% - 14px);transform:translate(-50%,-100%);font:900 13px/1 system-ui,sans-serif;letter-spacing:.06em;color:#f3fff3;background:#0b3022;border:1px solid #afff9d;border-radius:5px;padding:4px 7px;white-space:nowrap;box-shadow:0 1px 5px #07170f}
-@keyframes kj-cpu-tap-cursor{0%{transform:translate(6px,7px)}24%,100%{transform:translate(-2px,-2px)}}
-
-@keyframes kj-cpu-tap-frames{0%{background-position:0 0}10%{background-position:25% 0}20%{background-position:50% 0}30%{background-position:75% 0}40%{background-position:100% 0}50%{background-position:0 100%}60%{background-position:25% 100%}70%{background-position:50% 100%}80%{background-position:75% 100%}90%,100%{background-position:100% 100%}}
-#kj .kj-orb-contact.still :is(.kj-cpu-jade-label,.kj-cpu-jade-ring){animation:none;box-shadow:none}
-
+/* CPU uses the same hit footprint and one 600ms playback as the player.
+   Green is the only distinction; the layer never handles taps. */
+#kj .cpu-contact .kj-cpu-jade-asset{position:absolute;inset:-70.62%;pointer-events:none;
+  background:var(--cpu-contact-asset) 0 0/500% 300% no-repeat;mix-blend-mode:screen;
+  animation:kj-cpu-tap-frames var(--cpu-contact-time) steps(1,end) 1 both}
+#kj .cpu-contact.still .kj-cpu-jade-asset{inset:-24%;background-position:50% 50%;animation:none;opacity:.65}
+@keyframes kj-cpu-tap-frames{0.000000000%{background-position:0% 0%}6.666666667%{background-position:25% 0%}13.333333333%{background-position:50% 0%}20.000000000%{background-position:75% 0%}26.666666667%{background-position:100% 0%}33.333333333%{background-position:0% 50%}40.000000000%{background-position:25% 50%}46.666666667%{background-position:50% 50%}53.333333333%{background-position:75% 50%}60.000000000%{background-position:100% 50%}66.666666667%{background-position:0% 100%}73.333333333%{background-position:25% 100%}80.000000000%{background-position:50% 100%}86.666666667%{background-position:75% 100%}93.333333333%{background-position:100% 100%}100%{background-position:100% 100%;visibility:hidden}}
 
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
@@ -593,8 +588,7 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 
 // Request the short sprite during arena setup, not on the first tap.
 export const JADE_GLINT_MS = 600;
-const CPU_SPRITE_MS = 500;
-export const CPU_TAP_MS = 780;
+export const CPU_TAP_MS = JADE_GLINT_MS;
 const cpuTapURL = () => 'assets/runtime/ui/kaiju_cpu_tap.webp?v=' + (globalThis.EW?.VERSION ?? '');
 const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890-compact.webp?v=' + (globalThis.EW?.VERSION ?? '');
 
@@ -739,7 +733,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   cpuTapAsset.decode?.().catch(() => {});
   const cpuTapDecoded = cpuTapAsset.src;
   el.style.setProperty('--cpu-contact-asset', `url("${cpuTapDecoded}")`);
-  el.style.setProperty('--cpu-contact-time', `${CPU_SPRITE_MS}ms`);
+  el.style.setProperty('--cpu-contact-time', `${CPU_TAP_MS}ms`);
   v.giantHitStar = (target) => {
     const star = document.createElement('div');
     star.className = 'giant-hit-star';
@@ -898,11 +892,9 @@ export function playOrbContact(v, target, { still, kick, buzz, cpuTap = false })
   burst.className = 'kj-orb-contact';
   if (cpuTap) {
     burst.classList.add('cpu-contact');
-    const tap = document.createElement('span');
-    tap.className = 'kj-cpu-jade-tap';
-    const hand = '<svg class="kj-cpu-jade-cursor" viewBox="0 0 33 35" focusable="false"><path d="M3 2c-1.3 0-2 1-2 2.3v10.8l-1-1v5.5l6.4 9.9c1.1 1.5 2.4 2 4.5 2h8.4c4.5 0 7.3-3 7.3-7.8v-7.4c0-2.5-3.6-3.2-4.7-1.3-.3-3-4.6-3.8-5.8-1.4-.5-2.7-4.1-3-5.6-.8V5c0-2-1.3-3-3-3-1 0-1.8.5-2.1 1.2C5 2.5 4.2 2 3 2Z" transform="translate(2 0)" fill="#d7ffe4" stroke="#0a251b" stroke-width="2" stroke-linejoin="round"/></svg>';
-    tap.innerHTML = (still ? '' : '<span class="kj-cpu-jade-asset"></span>') + '<span class="kj-cpu-jade-ring"></span>' + (still ? '' : hand) + '<b class="kj-cpu-jade-label">CPU</b>';
-    burst.append(tap);
+    const light = document.createElement('span');
+    light.className = 'kj-cpu-jade-asset';
+    burst.append(light);
   }
   if (!cpuTap) {
     burst.classList.add('jade-glint');
