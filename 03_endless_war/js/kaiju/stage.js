@@ -782,7 +782,7 @@ export class KaijuBattle {
     // stops the attack result, not the flight from Bifang's beak. Retired fire
     // graphics never return on a failed load or when reduced motion disables this layer.
     const showBifangBreath = () => isBifangBreath && !!this.attackFx?.play(caster,a.kind,a.who,attackAnchor);
-    let usedBifangBreath = false;
+    let usedBifangBreath = false, usedDijiangChime = false;
     if (signature) {
       const still = this.reduce || v.el.classList.contains('still');
       // Keep the real arena action visible after a film or a skipped film.
@@ -806,7 +806,11 @@ export class KaijuBattle {
         if (remove) this.timers.push({at:this.clock+440,res:remove});
       }
       usedBifangBreath = showBifangBreath();
-      if (!isBifangBreath) this.liveImpact(a.who, a.kind);
+      if (caster === 'dijiang' && a.kind === 'small') {
+        attackAnchor = actor?.screenAnchor?.(a.kind);
+        usedDijiangChime = !!this.attackFx?.play(caster,a.kind,a.who,attackAnchor);
+      }
+      if (!isBifangBreath && !usedDijiangChime) this.liveImpact(a.who, a.kind);
     }
     if (!this.alive) return;
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
@@ -819,9 +823,10 @@ export class KaijuBattle {
     };
     // The selected damage graphic replaces, rather than stacks with, the generic hit star.
     // Original gameplay, films and authored signature choreography are untouched.
-    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield && !usedBifangBreath) {
+    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield && !usedBifangBreath && !usedDijiangChime) {
       const playSupplement = () => {
-        if (isBifangBreath || !this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
+        // The chime is a cast effect: do not replay it on hit, even if its atlas decoded late.
+        if (isBifangBreath || (caster === 'dijiang' && a.kind === 'small') || !this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
       };
       // The authored rock is launched at the signature cue; brighten its target only on arrival.
       if (signature && caster === 'zhuyan' && a.kind === 'small') this.timers.push({at:this.clock+340,res:playSupplement});

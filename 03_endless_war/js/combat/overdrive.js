@@ -30,6 +30,7 @@ export class Overdrive {
   startBerserk(h) {
     const r = this.cfg.tiers.find((x) => x.id === 'berserk');
     this.berserk = { t: r.durationSec, cfg: r, hero: h };
+    if (h.id === 'weiyan') this.g.reviewFx?.play('weiyan_wings', h, {hero:h});
     this.g.hud.banner(t('od.berserk'), t('od.berserkSub'));
     this.g.audio?.play('sfx_pres_impact_invert');
   }

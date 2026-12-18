@@ -33,6 +33,7 @@ export class TargetLock {
     this.syncButton(false);
   }
   reset() {
+    this.game.reviewFx?.cancel('target_lock');
     this.target = null;
     this.refreshIn = 0;
     this.syncButton(false);
@@ -60,7 +61,7 @@ export class TargetLock {
     const g = this.game;
     if (!hero?.alive || !g.stage) { if (this.target) this.reset(); return; }
     const lost = !!this.target && (!g.foes.includes(this.target) || !preferredTarget(this.target, hero, RETAIN_RANGE));
-    if (lost) this.target = null;
+    if (lost) { this.target = null; g.reviewFx?.cancel('target_lock'); }
     // The targeting list is small. Exclude offscreen foes; healthy existing aims can
     // remain selected until they leave combat range, even when the camera pans.
     const onScreen = (f) => {
@@ -70,7 +71,12 @@ export class TargetLock {
     this.refreshIn -= dt;
     if (cycle || lost || this.refreshIn <= 0) {
       const candidates = targetCandidates(g.foes, hero, onScreen);
-      if (cycle) this.target = chooseTarget(candidates, this.target);
+      if (cycle) {
+        const previous = this.target;
+        this.target = chooseTarget(candidates, previous);
+        if (this.target && this.target !== previous) g.reviewFx?.play('target_lock', this.target, {target:this.target});
+        else if (!this.target) g.reviewFx?.cancel('target_lock');
+      }
       this.syncButton(!!candidates.length);
       this.refreshIn = .12;
     }

@@ -149,7 +149,8 @@ export class Projectiles {
           if (f.dead || p.hit.has(f)) continue;
           if (Math.hypot(f.x - p.x, f.z - p.z) <= f.radius + p.r) {
             p.hit.add(f);
-            g.party.dealDamage(f, p.dmg, { knock: p.knock, dir: { x: p.vx, z: p.vz }, hero: p.hero, ...p.meta });
+            const dealt = g.party.dealDamage(f, p.dmg, { knock: p.knock, dir: { x: p.vx, z: p.vz }, hero: p.hero, ...p.meta });
+            if (dealt > 0 && p.meta?.attackId === 'hailan_atk') g.reviewFx?.play('hailan_arc', {x:p.x,z:p.z}, {dir:{x:p.vx,z:p.vz}});
             if (p.hit.size > p.pierce) { dead = true; break; }
           }
         }

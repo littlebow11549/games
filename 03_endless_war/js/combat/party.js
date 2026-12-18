@@ -4,6 +4,7 @@ import { Contact } from './contact.js';
 import { modelRoot } from '../core/assets.js';
 import { tickHero } from '../world/stage11-art.js';
 import { TargetLock } from './target-lock.js';
+import { ReviewFx } from './review-fx.js';
 import { HERO_ORDER } from '../core/config.js';
 import { hitShape, normalize } from './shapes.js';
 import { BlessFx } from './bless-fx.js';
@@ -29,6 +30,7 @@ export class Party {
     this.selectTeam();
     this.idx = 0;
     this.zones = []; this.bf = new BlessFx(g); this.lastSwitch = null;
+    g.reviewFx = new ReviewFx(g);
     this.targetLock = new TargetLock(g);
     this.reset();
   }
@@ -49,6 +51,7 @@ export class Party {
 
   reset(x = 0, z = 0) {
     this.barrier = this.dome = null;
+    this.g.reviewFx?.clear();
     this.targetLock?.reset();
     this.contact.reset();
     for (const h of this.heroes) { h.maxHp = h.def.stats.hp; h.hp = h.maxHp; h.alive = true; h.cds = {}; h.combo = 0; h.comboT = 0; h.x = x; h.z = z; h.dot = null; h.artCue = null; h.artSpeed = 0; h.artFacing = null; h.mesh.visible = false; }
@@ -64,6 +67,7 @@ export class Party {
   // ---------- 每幀 ----------
   update(dt, input) {
     const g = this.g, h = this.active, C = this.common;
+    g.reviewFx?.update(dt, h);
     const startX = h.x, startZ = h.z;
     for (const k in h.cds) h.cds[k] = Math.max(0, h.cds[k] - dt);
     if (this.barrier && (this.barrier.sec -= dt) <= 0) this.barrier = null;
@@ -287,6 +291,10 @@ export class Party {
         if (f.dead) continue;
         if (hitShape(hit.hitbox, h, h.face, f, f.radius)) {
           const dealt = this.dealDamage(f, hit.dmg, { ...o, dir: h.face });
+          if (dealt > 0) {
+            if (A.id === 'weiyan_atk') g.reviewFx?.play('weiyan_hit', f);
+            if (A.id === 'shenting_atk') g.reviewFx?.play('shenting_spear', f, {dir:h.face});
+          }
           if (g.cityReview && dealt > 0) {
             h.artCue.contact = true;
             h.artFacing = Math.atan2(h.face.x,h.face.z);
@@ -351,7 +359,10 @@ export class Party {
       case 'blind_burst':
         circle(p.r,p.dmg,{stun:p.stun}); g.overdrive.purify(p.overdrivePurify);
         g.stage?.tides?.purify(h,p.r); break;
-      case 'push_wave': circle(p.r,p.dmg,{knock:p.knock}); break;
+      case 'push_wave':
+        circle(p.r,p.dmg,{knock:p.knock});
+        if (s.id === 'hailan_tagin' && extra.tagIn) g.reviewFx?.play('hailan_landing', h);
+        break;
       case 'dash_wave': case 'glide_volley': {
         const target = this.nearest(h,8);
         if (target) h.face = normalize(target.x-h.x,target.z-h.z);
@@ -386,6 +397,7 @@ export class Party {
         const pos = { x: h.x, z: h.z };
         const zr = p.r + (g.bless.has('bless06_d') ? 0.6 : 0);
         const mesh = g.fx.healMagic(pos, zr, p.sec, 'zone');
+        if (s.id === 'baizhi_healzone') g.reviewFx?.play('baizhi_zone', pos, {size:Math.min(zr, 2.65)});
         this.zones.push({ x: h.x, z: h.z, r: zr, t: p.sec, p, mesh, acc: 0, mesh2: null });
         break;
       }

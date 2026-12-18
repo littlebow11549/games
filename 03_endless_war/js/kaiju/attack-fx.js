@@ -18,6 +18,7 @@ export const ATTACK_LAYOUT = Object.freeze({
   'weiyan-small':   ['fly',      0.33, 0.39, .89],
   'weiyan-big':     ['contact',  0.48, 0.60, .92],
   'sijing-small':   ['fly',      0.37, 0.39, .89],
+  'dijiang-small':  ['emitter',  0.45, 0.47, .84],
   'dijiang-big':    ['rift',     0.56, 0.67, .88],
   'divine-small':   ['fly',      0.39, 0.46, .90],
   'divine-big':     ['contact',  0.59, 0.66, .93],
@@ -217,6 +218,8 @@ export function createAttackFx(battle, actors) {
 
       if (mode==='inward') {x=sx+(tx-sx)*.27;y=sy;}
 
+      // The bell chime expands from the caster; it is not a projectile.
+      if (mode==='emitter') {x=sx;y=sy;}
       if (mode==='rise') {x=(sx+tx)/2;y=h*.59;}
       if (mode==='rift') {x=(sx+tx)/2;y=h*.51;}
       if (nextSize(bw,bh)) { el.style.width=bw+'px';el.style.height=bh+'px'; }

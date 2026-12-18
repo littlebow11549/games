@@ -1,3 +1,4 @@
+import { reviewScenery } from './review-scenery.js';
 import { shoreRelief } from './city-props.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
@@ -180,6 +181,9 @@ export function installTideArt(sys) {
   shoreRelief(root,map,keep);
   const updateRuins=ruins(sys,{keep,mesh,root,clock,plane,art:temple&&court,station,waves});
   const finish=finishScenery(stage,root,keep);
+  // Match the named sluice and drainage spaces; these planes have no relation to water collision or tide state.
+  const reviewRoom=temple?'drain':'sluice', rr=map.rooms.find(r=>r.id===reviewRoom);
+  const fall=reviewScenery(root,stage,rr?{key:'waterfall',room:reviewRoom,position:[rr.cx,1.28,rr.z0-.36],width:2.05,height:2.55,opacity:.56}:null);
   // Keep both finished variants. Returning to the raw jade/amber sources
   // every frame used to drop all surface detail on a completed seal.
   for(const c of controls) {
@@ -300,6 +304,7 @@ export function installTideArt(sys) {
     },
     update(dt){
       updateShutters();
+      fall.update(dt);
       if(!g.reduceMotion) {clock.value+=dt; footsteps();}
       if(court?.image && slabs.length) {
         for(const slab of slabs)slab.visible=true;
@@ -349,6 +354,7 @@ export function installTideArt(sys) {
     },
     dispose(){
       disposed=true;
+      fall.dispose();
       escortArt?.dispose();
       xiangDisposed=true;
       if(xiangLoad) void xiangLoad.then(display=>display?.dispose());

@@ -136,6 +136,15 @@ export const ATTACK_ATLASES = Object.freeze({
     "ms": 450,
     "direction": "right"
   },
+  "dijiang-small": {
+    "n": 12,
+    "cols": 4,
+    "rows": 3,
+    "w": 424,
+    "h": 240,
+    "ms": 1200,
+    "direction": "right"
+  },
   "dijiang-big": {
     "n": 20,
     "cols": 5,

@@ -1,3 +1,4 @@
+import { reviewScenery } from '../world/review-scenery.js';
 // 關卡流程：房間遭遇、波次、鎖門與鑰匙、祝福、碎片、首領與過關。地圖來自 dungeon.json。
 import { Tides } from '../world/tides.js';
 import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-depths.js';
@@ -45,6 +46,12 @@ export class Stage {
     if (d.tides) this.tides = new Tides(this, d.tides);
     if (id === '6-1') this.scenery = installDepths(this);
     this.removeRims = installRims(this);
+    if (id === '1-2') {
+      const west=this.map.byId.westplant;
+      if(west) {
+        this.reviewAsh=reviewScenery(g.scene,this,{key:'reactor_ash',room:'westplant',position:[west.cx,1.25,west.z0-.45],width:Math.min(10,west.w*.72),height:2.55,opacity:.36});
+      }
+    }
     g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'] }[id] ?? []);
   }
 
@@ -122,6 +129,7 @@ export class Stage {
     this.time += dt;
     this.roomArtMixer?.update(dt);
     this.scenery?.update(dt);
+    this.reviewAsh?.update(dt);
     for (const p of this.pickups) if (!p.got) {
       const dx = h.x - p.x, dz = h.z - p.z;
       // Coalesce model requests by kind; keep the original marker until the GLB is ready.
@@ -363,6 +371,7 @@ export class Stage {
     const g = this.g;
     if (p.got) return;
     p.got = true; g.scene.remove(p.m); unmountPickupArt(p.m);
+    if (p.kind === 'loot') g.reviewFx?.play('loot_pickup', p);
     if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.fx?.fragmentPickup?.(p.x, p.z); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
     else if (p.kind === 'supply') { g.party.bf.supplyPicked(); g.audio?.play('sfx_pickup_shard'); }
     else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast(t('toast.supply')); g.audio?.play('sfx_pickup_key'); }
@@ -433,10 +442,12 @@ export class Stage {
   }
 
   dispose() {
+    this.g.reviewFx?.clear();
     if (this.awakenFoe) this.g.hud.holdPrompt(false,0);
     this.removeRims?.();
     this.tides?.dispose();
     this.scenery?.dispose();
+    this.reviewAsh?.dispose();
     removeRoom(this);
     this.g.scene.remove(this.box.group); this.box.dispose();
     for (const p of this.pickups) { this.g.scene.remove(p.m); unmountPickupArt(p.m); p.m.geometry.dispose(); p.m.material.dispose(); }
