@@ -292,10 +292,10 @@ const CSS = `
   95.65217391%{background-position:50% 100%}
   100%{background-position:50% 100%}
 }
-#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-24%;z-index:2;border:0;border-radius:0;box-shadow:none;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/900% 100% no-repeat;animation:kj-jade-glint .40s steps(8,end) both}
+#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-98%;z-index:2;border:0;border-radius:0;box-shadow:none;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/400% 400% no-repeat;animation:kj-jade-glint 600ms steps(1,end) 1 both}
 #kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
 @keyframes kj-orb-afterimage{0%{opacity:.9}100%{opacity:0}}
-@keyframes kj-jade-glint{from{background-position-x:0}to{background-position-x:100%}}
+@keyframes kj-jade-glint{0.000000000%{background-position:0.000000000% 0.000000000%}6.666666667%{background-position:33.333333333% 0.000000000%}13.333333333%{background-position:66.666666667% 0.000000000%}20.000000000%{background-position:100.000000000% 0.000000000%}26.666666667%{background-position:0.000000000% 33.333333333%}33.333333333%{background-position:33.333333333% 33.333333333%}40.000000000%{background-position:66.666666667% 33.333333333%}46.666666667%{background-position:100.000000000% 33.333333333%}53.333333333%{background-position:0.000000000% 66.666666667%}60.000000000%{background-position:33.333333333% 66.666666667%}66.666666667%{background-position:66.666666667% 66.666666667%}73.333333333%{background-position:100.000000000% 66.666666667%}80.000000000%{background-position:0.000000000% 100.000000000%}86.666666667%{background-position:33.333333333% 100.000000000%}93.333333333%{background-position:66.666666667% 100.000000000%}100%{background-position:66.666666667% 100.000000000%;visibility:hidden}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
 #kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
   pointer-events:none;z-index:1;transform:scaleX(-1);background:var(--fx43) 0 0/700% 100% no-repeat;
@@ -574,7 +574,8 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 `;
 
 // Request the short sprite during arena setup, not on the first tap.
-const jadeGlintURL = () => 'assets/runtime/video/clash/jade-glint.webp?v=' + (globalThis.EW?.VERSION ?? '');
+export const JADE_GLINT_MS = 600;
+const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890.webp?v=' + (globalThis.EW?.VERSION ?? '');
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();

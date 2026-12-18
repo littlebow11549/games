@@ -3,7 +3,7 @@ import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
 import { createMatch, planClash, pickOrbAt, orbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
-import { buildView, shatterOrb } from './view.js';
+import { buildView, shatterOrb, JADE_GLINT_MS } from './view.js';
 import { SIGNATURE_MOVES } from './model.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
 import { paintArena } from './arena-art.js';
@@ -673,7 +673,7 @@ export class KaijuBattle {
     if (buzz) this.nextBuzz = now + 250;
     const pieces = shatterOrb(this.v, en.el, { still, kick, buzz, playerBreak:true });
     en.el.remove();
-    this.timers.push({ at: this.clock + (still ? 135 : 490), res: () => pieces.remove() });
+    this.timers.push({ at: this.clock + (still ? 135 : JADE_GLINT_MS + 90), res: () => pieces.remove() });
     if (now >= (this.nextTap ?? 0)) {
       this.nextTap = now + 80;
       this.audio?.play('sfx_duel_green_orb', { vol: .55 });
