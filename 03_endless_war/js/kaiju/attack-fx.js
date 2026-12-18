@@ -22,6 +22,38 @@ export const ATTACK_LAYOUT = Object.freeze({
   'divine-small':   ['fly',      0.39, 0.46, .90],
   'divine-big':     ['contact',  0.59, 0.66, .93],
 });
+// J47 selected FX-003 sheet (after the horizontal mirror): measured visible
+// emission edge of each frame, not the transparent atlas rectangle.
+const BREATH_ORIGIN = [
+  [.650,.717],[.230,.618],[.078,.428],[.138,.516],[.099,.473],
+  [.083,.513],[.120,.498],[.078,.428],[.138,.516],[.099,.473],
+  [.083,.513],[.120,.498],[.078,.428],[.138,.516],[.099,.473],
+  [.083,.513],[.120,.488],[.329,.607],[.329,.607],[.329,.607],
+];
+// The beak is at (1195,294) in the untrimmed 1254² painted Bifang art.
+function bifangBeak(actor,world,anchor) {
+  const art=actor.querySelector(':scope > canvas:not(.kaiju-model)');
+  if (art && art.width && art.height) {
+    const bounds=art.getBoundingClientRect();
+    const fit=Math.min(bounds.width/art.width,bounds.height/art.height);
+    const w=art.width*fit,h=art.height*fit;
+    if (w>0 && h>0) return [
+      bounds.left+(bounds.width-w)*.5+w*(1195/1254)-world.left,
+      bounds.bottom-h+h*(294/1254)-world.top,
+    ];
+  }
+  // If the authored 3D emitter is present, prefer its projected head coordinate.
+  if (Number.isFinite(anchor?.x)&&Number.isFinite(anchor?.y)) return [anchor.x-world.left,anchor.y-world.top];
+  const fallback=actor.getBoundingClientRect();
+  return [fallback.left+fallback.width*.84-world.left,fallback.top+fallback.height*.245-world.top];
+}
+// Measured center of the brightest orange/yellow core in the same atlas;
+// the beak jet is textured from these exact source pixels, not the retired SVG.
+const BREATH_HOT_CORE=[
+  [56,130],[88,119],[95,118],[90,119],[95,119],[91,119],[92,119],
+  [95,118],[90,119],[95,119],[91,119],[92,119],[95,118],[90,119],
+  [95,119],[91,119],[89,119],
+];
 const MOTION = '(prefers-reduced-motion: reduce)';
 const limit = (value, min, max) => Math.max(min, Math.min(max, value));
 export function createAttackFx(battle, actors) {
@@ -48,7 +80,7 @@ export function createAttackFx(battle, actors) {
   function clear() {
     if (!active) return;
     battle.tickers.delete(active.tick);
-    active.el.remove(); active = null;
+    active.el.remove();active.mouthJet?.remove();active = null;
   }
   const onMotion = () => { if (noMotion()) clear(); else preload(); };
   motion.addEventListener('change',onMotion);
@@ -68,12 +100,60 @@ export function createAttackFx(battle, actors) {
     el.setAttribute('aria-hidden','true'); box.className='kj-attack-frame';
     // Reparent the pre-decoded image; cloning src can start another network request and drop the first frames.
     const sheet = atlas;
+    const mouthJet=mode==='breath' ? document.createElement('canvas') : null;
+    const jet=mouthJet?.getContext('2d');
+    if (mouthJet) {
+      mouthJet.width=192;mouthJet.height=48;
+      mouthJet.className='kj-bifang-breath-origin';
+      mouthJet.setAttribute('aria-hidden','true');
+      mouthJet.style.cssText='position:absolute;left:0;top:0;z-index:2;pointer-events:none;mix-blend-mode:screen';
+    }
     sheet.alt='';sheet.draggable=false;sheet.className='kj-attack-atlas';
     sheet.style.width=(d.cols*100)+'%'; sheet.style.height=(d.rows*100)+'%';
     el.style.opacity=String(opacity); box.append(sheet);el.append(box);
     const born=battle.clock;
     let prev=-1, stageW=-1, stageH=-1, lastX, lastY, geom;
-    const position = (progress) => {
+    function drawMouthJet(frame,x,y,width,height) {
+      if (!jet) return;
+      const core=BREATH_HOT_CORE[frame];
+      mouthJet.hidden=!core;
+      if (!core) return;
+      const tailWidth=width*(frame===0?.136:frame===1?.255:.355), tailHeight=height*.20;
+      const left=orient>0?x:x-tailWidth,top=y-tailHeight*.5;
+      mouthJet.style.width=tailWidth+'px';mouthJet.style.height=tailHeight+'px';
+      mouthJet.style.transform='translate3d('+Math.round(left)+'px,'+Math.round(top)+'px,0)'+(orient<0?' scaleX(-1)':'');
+      if (frame===prev) return;
+      const w=mouthJet.width,h=mouthJet.height,cy=h*.5;
+      jet.clearRect(0,0,w,h);
+      const sx=(frame%d.cols)*d.w+core[0]-28,sy=Math.floor(frame/d.cols)*d.h+core[1]-10;
+      jet.save();
+      // Horizontal mirror of the very same luminous flame detail.
+      jet.translate(w,0);jet.scale(-1,1);
+      jet.drawImage(sheet,sx,sy,56,20,0,0,w,h);
+      jet.restore();
+      jet.globalCompositeOperation='source-atop';
+      jet.fillStyle='rgba(255,112,27,.22)';jet.fillRect(0,0,w,h);
+      jet.globalCompositeOperation='destination-in';
+      const fade=jet.createLinearGradient(0,0,w,0);
+      fade.addColorStop(0,'rgba(0,0,0,.94)');fade.addColorStop(.43,'rgba(0,0,0,.98)');
+      fade.addColorStop(.76,'rgba(0,0,0,.83)');fade.addColorStop(1,'rgba(0,0,0,0)');
+      jet.fillStyle=fade;
+      // A feathered alpha taper makes a connected nozzle, opening into the main fire.
+      const pulse=Math.sin(frame*1.37)*2.9;
+      jet.beginPath();jet.moveTo(0,cy-2.4);
+      jet.bezierCurveTo(w*.15,cy-6,w*.24,cy-4+ pulse,w*.34,cy-9+pulse);
+      jet.bezierCurveTo(w*.54,cy-16-pulse,w*.68,cy-9+ pulse,w,cy-19);
+      jet.lineTo(w,cy+18);
+      jet.bezierCurveTo(w*.74,cy+14+ pulse,w*.56,cy+18-pulse,w*.38,cy+9-pulse);
+      jet.bezierCurveTo(w*.20,cy+6-pulse,w*.12,cy+4,0,cy+2.4);
+      jet.closePath();jet.filter='blur(1.45px)';jet.fill();jet.filter='none';
+      jet.globalCompositeOperation='source-over';
+    }
+    const nextSize = (w,h) => {
+      if (el._attackWidth===w && el._attackHeight===h) return false;
+      el._attackWidth=w;el._attackHeight=h;return true;
+    };
+    const position = (progress, frame=0) => {
       const w=v.world.clientWidth,h=v.world.clientHeight;
       if (!(w > 0 && h > 0)) return false;
       if (w !== stageW || h !== stageH) {
@@ -108,6 +188,21 @@ export function createAttackFx(battle, actors) {
       }
       if (!geom) return false;
       const { sx,sy,tx,ty,ax,ay,floor,bw,bh }=geom;
+      if (mode==='breath') {
+        // Follow the painted beak through the actor's original hover/lunge.
+        const [mouthX,mouthY]=bifangBeak(attacker,v.world.getBoundingClientRect(),anchor);
+        const [u,z]=BREATH_ORIGIN[frame] ?? BREATH_ORIGIN.at(-1);
+        const shift=u*bw;
+        const sx=Math.round(orient>0 ? mouthX-shift : mouthX-bw+shift);
+        const sy=Math.round(mouthY-z*bh);
+        if (nextSize(bw,bh)) { el.style.width=bw+'px';el.style.height=bh+'px'; }
+        drawMouthJet(frame,mouthX,mouthY,bw,bh);
+        if (sx!==lastX||sy!==lastY) {
+          lastX=sx;lastY=sy;el.style.transform='translate3d('+sx+'px,'+sy+'px,0)';
+          el.dataset.emitterX=String(Math.round(mouthX));el.dataset.emitterY=String(Math.round(mouthY));
+        }
+        return true;
+      }
       let x=tx,y=ty;
       if (mode==='fly') {const s=.11+.84*progress; x=sx+(tx-sx)*s;y=sy+(ty-sy)*s;}
       if (mode==='feather') {
@@ -117,7 +212,6 @@ export function createAttackFx(battle, actors) {
       }
       if (mode==='bite') {x=sx+(tx-sx)*(.13+.36*progress);y=sy+(ty-sy)*.18;}
       if (mode==='eye') {x=sx;y=sy-h*.10;}
-      if (mode==='breath') {x=sx+orient*bw*.39;y=sy;}
       if (mode==='beam') {x=(sx+tx)/2;y=(sy+ty)/2;}
       if (mode==='quake'||mode==='stomp') {x=Number.isFinite(anchor?.x)?sx:ax;y=Number.isFinite(anchor?.y)?limit(sy-bh*.23,h*.64,h*.82):floor-bh*.23;}
 
@@ -125,9 +219,7 @@ export function createAttackFx(battle, actors) {
 
       if (mode==='rise') {x=(sx+tx)/2;y=h*.59;}
       if (mode==='rift') {x=(sx+tx)/2;y=h*.51;}
-      if (!el.style.width || el._attackWidth !== bw || el._attackHeight !== bh) {
-        el.style.width=bw+'px';el.style.height=bh+'px';el._attackWidth=bw;el._attackHeight=bh;
-      }
+      if (nextSize(bw,bh)) { el.style.width=bw+'px';el.style.height=bh+'px'; }
       const nextX=Math.round(limit(x-bw/2,w*.025,w*.975-bw)),nextY=Math.round(limit(y-bh/2,h*.18,h*.94-bh));
       if (nextX!==lastX || nextY!==lastY) {
         lastX=nextX; lastY=nextY; el.style.transform='translate3d('+nextX+'px,'+nextY+'px,0)';
@@ -137,16 +229,17 @@ export function createAttackFx(battle, actors) {
     const tick = (now) => {
       if (noMotion() || now-born>=d.ms) { clear(); return; }
       const progress=limit((now-born)/d.ms,0,1);
-      position(progress);
       const index=Math.min(d.n-1,Math.floor(progress*d.n));
+      position(progress,index);
       if (index===prev) return;
       prev=index;
       sheet.style.transform='translate3d('+(-100*(index%d.cols)/d.cols)+'%,'+(-100*Math.floor(index/d.cols)/d.rows)+'%,0)';
       el.dataset.fxFrame=String(index);
     };
     if (!position(0)) return false;
-    active={el,tick};
+    active={el,tick,mouthJet};
     v.world.append(el);
+    if (mouthJet) v.world.append(mouthJet);
     tick(born);
     battle.tickers.add(tick);
     return true;

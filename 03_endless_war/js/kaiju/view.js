@@ -189,7 +189,7 @@ function clashMedia(surface, world, player, field) {
         pin.classList.add('is-flashing');
         clashFlash.classList.add('is-burst');
         world.classList.add('kj-clash-recoil');
-        nextFlash=ms+randomFx(1450,2150);
+        nextFlash=ms+randomFx(1300,1930);
       }
       if (ms>=nextArc) {
         arcSign=-arcSign;
@@ -297,11 +297,10 @@ const CSS = `
   95.65217391%{background-position:50% 100%}
   100%{background-position:50% 100%}
 }
-#kj .kj-shards.jade-glint::after{display:none}
+#kj .field:has(.kj-orb-contact){overflow:visible}
+#kj .kj-orb-contact{position:absolute;pointer-events:none;z-index:3}
 #kj .kj-jade-glint-clip{display:block;position:absolute;inset:-70.62%;z-index:2;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
 #kj .kj-jade-glint-atlas{display:block;position:absolute;top:0;left:0;width:400%;height:400%;max-width:none;max-height:none;pointer-events:none;animation:kj-jade-glint 600ms steps(1,end) 1 both;will-change:transform}
-#kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
-@keyframes kj-orb-afterimage{0%{opacity:.9}100%{opacity:0}}
 @keyframes kj-jade-glint{0.000000000%{transform:translate3d(0%,0%,0)}6.666666667%{transform:translate3d(-25%,0%,0)}13.333333333%{transform:translate3d(-50%,0%,0)}20.000000000%{transform:translate3d(-75%,0%,0)}26.666666667%{transform:translate3d(0%,-25%,0)}33.333333333%{transform:translate3d(-25%,-25%,0)}40.000000000%{transform:translate3d(-50%,-25%,0)}46.666666667%{transform:translate3d(-75%,-25%,0)}53.333333333%{transform:translate3d(0%,-50%,0)}60.000000000%{transform:translate3d(-25%,-50%,0)}66.666666667%{transform:translate3d(-50%,-50%,0)}73.333333333%{transform:translate3d(-75%,-50%,0)}80.000000000%{transform:translate3d(0%,-75%,0)}86.666666667%{transform:translate3d(-25%,-75%,0)}93.333333333%{transform:translate3d(-50%,-75%,0)}100%{transform:translate3d(-50%,-75%,0);visibility:hidden}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
 #kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
@@ -512,7 +511,17 @@ const CSS = `
 #kj .tell.big{border-color:#e55}#kj .tell.on{display:block}
 #kj .k-clash-bolts{position:absolute;left:0;top:15.3846%;width:100%;height:61.5385%;display:none;mix-blend-mode:screen;pointer-events:none}
 #kj.clashing .k-clash-bolts{display:block}
-#kj .orb-fx.cpu-orb,#kj .cpu-orb{filter:hue-rotate(335deg) saturate(1.55)}
+/* A localized CPU contact, never another hit target or a fragment animation. */
+#kj .kj-cpu-jade-tap{position:absolute;inset:0;pointer-events:none;z-index:4}
+#kj .kj-cpu-jade-asset{position:absolute;left:50%;top:50%;width:clamp(24px,120%,94px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:var(--cpu-contact-asset) 0 0/500% 200% no-repeat;mix-blend-mode:screen;animation:kj-cpu-tap-frames var(--cpu-contact-time) steps(1,end) 1 both}
+#kj .kj-cpu-jade-cursor{position:absolute;left:50%;top:50%;width:20px;height:22px;animation:kj-cpu-tap-cursor var(--cpu-contact-time) ease-out both}
+#kj .kj-cpu-jade-label{position:absolute;left:50%;top:calc(50% - 11px);transform:translate(-50%,-100%);font:800 10px/1 system-ui,sans-serif;letter-spacing:.06em;color:#e9fff1;background:#112c25;border:1px solid #75dcae;border-radius:4px;padding:2px 4px;white-space:nowrap;animation:kj-cpu-tap-hold var(--cpu-contact-time) linear both}
+@keyframes kj-cpu-tap-cursor{0%{transform:translate(4px,5px) scale(1.18)}22%,58%{transform:translate(0,0) scale(.91)}100%{transform:translate(3px,4px)}}
+@keyframes kj-cpu-tap-hold{0%,74%{opacity:1}100%{opacity:0}}
+@keyframes kj-cpu-tap-frames{0%{background-position:0 0}10%{background-position:25% 0}20%{background-position:50% 0}30%{background-position:75% 0}40%{background-position:100% 0}50%{background-position:0 100%}60%{background-position:25% 100%}70%{background-position:50% 100%}80%{background-position:75% 100%}90%,100%{background-position:100% 100%}}
+#kj .kj-orb-contact.still .kj-cpu-jade-label{animation:none}
+
+
 #kj .card{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-size:40px;font-weight:800;letter-spacing:2px}
 #kj .card.on{display:flex}#kj .card small{font-size:14px;opacity:.7;font-weight:600}
 #kj .card .txt{font-size:30px;text-align:center;padding:0 16px}
@@ -582,6 +591,8 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 
 // Request the short sprite during arena setup, not on the first tap.
 export const JADE_GLINT_MS = 600;
+export const CPU_TAP_MS = 500;
+const cpuTapURL = () => 'assets/runtime/ui/kaiju_cpu_tap.webp?v=' + (globalThis.EW?.VERSION ?? '');
 const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890-compact.webp?v=' + (globalThis.EW?.VERSION ?? '');
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
@@ -721,6 +732,11 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   v.jadeGlintAsset = new Image();
   v.jadeGlintAsset.src = jadeGlintURL();
   v.jadeGlintAsset.decode?.().catch(() => {});
+  const cpuTapAsset = new Image(); cpuTapAsset.src = cpuTapURL();
+  cpuTapAsset.decode?.().catch(() => {});
+  const cpuTapDecoded = cpuTapAsset.src;
+  el.style.setProperty('--cpu-contact-asset', `url("${cpuTapDecoded}")`);
+  el.style.setProperty('--cpu-contact-time', `${CPU_TAP_MS}ms`);
   v.giantHitStar = (target) => {
     const star = document.createElement('div');
     star.className = 'giant-hit-star';
@@ -872,16 +888,19 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   return v;
 }
 
-// Separate, non-interactive pieces so a tap can never score twice.
-export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }) {
+// Contact marker only. The source orb and its hit box are removed by the caller.
+export function playOrbContact(v, target, { still, kick, buzz, cpuTap = false }) {
+  if (still && !cpuTap) return null;
   const burst = document.createElement('div');
-  burst.className = 'kj-shards';
-  if (playerBreak && !still) {
-    // The real orb leaves the hit list immediately. A short visual-only copy
-    // keeps the flash visibly on the same orb, under the Screen sprite.
-    const ghost = document.createElement('div');
-    ghost.className = 'tg kj-orb-afterimage ' + (['L','M','S'].find(size => target.classList.contains(size)) || 'M');
-    burst.append(ghost);
+  burst.className = 'kj-orb-contact';
+  if (cpuTap) {
+    const tap = document.createElement('span');
+    tap.className = 'kj-cpu-jade-tap';
+    const cursor = '<svg class="kj-cpu-jade-cursor" viewBox="0 0 20 22" focusable="false"><path d="M1 1 L16 11 L9.5 12 L12.5 18.2 L9 20 L6 13.6 L1.9 18 Z" fill="#e6fbff" stroke="#132333" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    tap.innerHTML = (still ? '' : '<span class="kj-cpu-jade-asset"></span>' + cursor) + '<b class="kj-cpu-jade-label">CPU</b>';
+    burst.append(tap);
+  }
+  if (!cpuTap) {
     burst.classList.add('jade-glint');
     const clip = document.createElement('span');
     clip.className = 'kj-jade-glint-clip';
@@ -899,21 +918,7 @@ export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }
   burst.style.width = burst.style.height = size + 'px';
   burst.style.left = (rect.left - field.left + (rect.width - size) / 2) + 'px';
   burst.style.top = (rect.top - field.top + (rect.height - size) / 2) + 'px';
-  const ray = (a,r) => (50+r*Math.cos(a))+'% '+(50+r*Math.sin(a))+'%';
-  const edges = [0, .49, 1.23, 1.84, 2.23, 3.03, 3.86, 4.26, 5.1, 5.72, Math.PI*2];
-  const seam = a => ray(a+.13,27)+','+ray(a,64);
-  for (let i=1; i<edges.length; i++) {
-    const shard = document.createElement('i');
-    const a = edges[i-1], b = edges[i], mid = (a+b)/2;
-    shard.style.clipPath = 'polygon(48% 52%,'+seam(a)+','+ray(b,64)+','+ray(b+.13,27)+')';
-    const force = 32 + (i*17)%36;
-    shard.style.setProperty('--x', (Math.cos(mid)*force)+'%');
-    shard.style.setProperty('--y', (Math.sin(mid)*force+13)+'%');
-    shard.style.setProperty('--spin', (i%2 ? -33 : 47)+'deg');
-    burst.append(shard);
-  }
   burst.classList.toggle('still', still);
-  burst.classList.toggle('light', !kick && !still);
   // Keep the last hit alive after the target list is cleared at round end.
   v.field.append(burst);
   if (buzz) {

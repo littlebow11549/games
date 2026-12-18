@@ -82,13 +82,13 @@
    "widenLifeMul": 1.2
   },
   "cpu": {
-   "counterChance": 0.30,
    "noise": 0,
    "pressure": {
     "reaction": [0.64, 0.61, 0.58, 0.55, 0.52, 0.49],
     "maxClaimRatio": [0.36, 0.38, 0.40, 0.42, 0.44, 0.46],
-    "surgeChance": [0.35, 0.43, 0.51, 0.59, 0.67, 0.75],
-    "surgeMs": [1900, 2000, 2100, 2200, 2300, 2400],
+    "strongMatchChance": 0.50,
+    "strongReactionScale": 0.90,
+    "strongAccuracyBonus": 0.08,
     "minReactionMs": 750,
     "minUnclaimed": 16
    },

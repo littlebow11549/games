@@ -164,7 +164,7 @@
  "mirror.burst": "Divine Flare",
  "mirror.power": "Strike first · 3× Heavy damage",
  "mirror.spark": "Flame {n}/3",
- "story.cg23.power": "Real orb +1, red −1. At 3, strike first unless the Great Spirit counters. Tap Divine Flare or press 2 for an unblockable 3× hit.",
+ "story.cg23.power": "Real orb +1, red −1. The higher score strikes first. Win the clash with at least 3 points, then tap Divine Flare or press 2 for an unblockable 3× hit.",
  "ed.restore": "▶ Kunlun Rings Again",
  "ed.start": "▶ Lights of the Last Train",
  "ed.staff": "Direction & Planning · Story & Characters\nArt & Animation · Code & Game Design\nMusic & Sound · Testing & Production",

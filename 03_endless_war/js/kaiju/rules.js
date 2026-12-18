@@ -21,12 +21,14 @@ export function makeRng(seed = 1) {
 export const PHASES = ['clash', 'choose', 'defend', 'resolve', 'over'];
 const FLOW = { clash: ['choose', 'resolve'], choose: ['defend'], defend: ['resolve'], resolve: ['clash', 'over'], over: [] };
 
-export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng, counterRng } = {}) {
+export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng, pressureRng } = {}) {
   const sh = data.shared, k = data.kaiju[kaijuIndex];
   if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
   const side = (hp) => ({ hp, maxHp: hp, energy: sh.energy.start, winStreak: 0, loseStreak: 0, comboReady: false, widen: false, berserk: false, berserkUsed: false, shield: false, ironwall: false });
+  // One opponent profile per encounter. A separate stream cannot change orb layouts.
+  const strongCpu = (pressureRng ?? makeRng(seed ^ 0x5f27426d))() < sh.cpu.pressure.strongMatchChance;
   const m = {
-    data, sh, k, kaijuIndex, difficulty, rng: rng ?? makeRng(seed), counterRng: counterRng ?? makeRng(seed ^ 0x5f27426d), lastCounter: false, round: 0, phase: 'clash', over: null, tick: 0,
+    data, sh, k, kaijuIndex, difficulty, rng: rng ?? makeRng(seed), strongCpu, round: 0, phase: 'clash', over: null, tick: 0,
     p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
   };
   m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
@@ -88,18 +90,7 @@ export function planClash(m) {
   for (let f = 0; f < traps; f++) targets.push(make(n + f, true));
   if (m.k.interference === 'mirror') for (const t of targets) if (!t.fake && t.i % 2) t.x = +(1 - t.x).toFixed(3);
   const quakes = m.k.interference === 'quake' ? Array.from({ length: m.data.interferenceParams.quake.perRound }, () => rng.int(1200, dur - 600)).sort((a, b) => a - b) : [];
-  const pressure = m.sh.cpu.pressure;
-  const bonus = m.sh.difficultyPaceBonus[m.difficulty] ?? 0;
-  let surge = null;
-  if (rng() < pressure.surgeChance[m.kaijuIndex] + bonus) {
-    const span = pressure.surgeMs[m.kaijuIndex];
-    const start = rng.int(500, dur - span - 1100);
-    surge = { start, end: start + span };
-  }
-  // Pick the counter before any input. The HUD announces enemy initiative;
-  // the orb score stays truthful, and players still gain qi and can defend.
-  const comeback = m.counterRng() < (m.sh.cpu.counterChance ?? 0);
-  m.clash = { n, traps, baseTraps, wave, durationMs: dur, targets, quakes, surge, comeback, bossHpBefore: m.c.hp, cpuOrbBudget: cpuOrbBudget(m, n, comeback) };
+  m.clash = { n, traps, baseTraps, wave, durationMs: dur, targets, quakes, bossHpBefore: m.c.hp, cpuOrbBudget: cpuOrbBudget(m, n) };
   ev(m, 'clash', { n });
   return m.clash;
 }
@@ -114,26 +105,27 @@ export function cpuRate(m) {
 
 // Player and CPU use the same charge tiers. Each side's denominator
 // is the number of green orbs it could legally claim, not its successful attempts.
-function cpuOrbBudget(m, total, counter) {
+function cpuOrbBudget(m, total) {
   const pace = m.sh.difficultyPaceBonus[m.difficulty] ?? 0;
   const pressure = m.sh.cpu.pressure;
   const reserve = pressure.minUnclaimed + (m.k.extraReal ?? 0);
   return Math.min(Math.max(0, total - reserve), Math.floor(total *
-    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace) + (counter ? .08 : 0))));
+    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace))));
 }
 
 export function cpuClash(m, targets = m.clash.targets) {
-  const { rng, sh, clash } = m;
-  const rate = cpuRate(m), pressure = sh.cpu.pressure;
+  const { rng, sh } = m;
+  const pressure = sh.cpu.pressure, profile = m.strongCpu;
+  const rate = profile ? Math.min(.99, cpuRate(m) + pressure.strongAccuracyBonus) : cpuRate(m);
+  const reactionScale = profile ? pressure.strongReactionScale : 1;
   const pace = sh.difficultyPaceBonus[m.difficulty] ?? 0;
   const base = pressure.reaction[m.kaijuIndex] - pace;
   const real = targets.filter(t => !t.fake);
-  const cap = cpuOrbBudget(m, real.length, clash.comeback);
+  const cap = cpuOrbBudget(m, real.length);
   const jobs = real.map(t => {
-    const fast = clash.surge && t.spawnMs >= clash.surge.start && t.spawnMs < clash.surge.end;
-    const fraction = (base + rng() * .20) * (fast ? .78 : 1);
+    const fraction = (base + rng() * .20) * reactionScale;
     const delay = Math.max(pressure.minReactionMs, Math.round((t.endMs - t.spawnMs) * fraction));
-    const hit = t.spawnMs + delay < t.endMs && rng() < (fast ? Math.min(.99, rate + .22) : rate);
+    const hit = t.spawnMs + delay < t.endMs && rng() < rate;
     return { i: t.i, atMs: t.spawnMs + delay, judge: hit ? 'hit' : 'miss' };
   });
   // Spread the CPU's budget across the round. Unpicked orbs stay available
@@ -178,11 +170,16 @@ export function orbScore(m, hits, mistakes) {
   return Math.max(0, hits - mistakes * (m.data.interferenceParams.devour?.penalty ?? 1));
 }
 
+// Use one scoring path for the CPU's live HUD and final result, including support.
+export function cpuOrbScore(m, hits) {
+  return Math.max(0, hits + (m.mods.cpuScorePenalty || 0));
+}
+
 /** 單方結果：分數、命中比例、充能。hits 為各點擊區判定（不含假點擊區）；fakeHits 為誤點假區次數。 */
 export function tally(m, hits, who, fakeHits = 0) {
   const sh = m.sh, n = m.clash.n, ok = hits.filter((h) => h.judge !== 'miss').length;
   let score = orbScore(m, ok, fakeHits);
-  if (who === 'c') { score = Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise)) + (m.mods.cpuScorePenalty || 0); }
+  if (who === 'c') { score = cpuOrbScore(m, Math.round(score * (1 + (m.rng() * 2 - 1) * sh.cpu.noise))); }
   score = Math.max(0, score);
   const available = who === 'p' ? n : m.clash.cpuOrbBudget;
   const ratio = available > 0 ? Math.min(1, ok / available) : 0;
@@ -214,17 +211,14 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   addEnergy(m, m.p, p.charge); addEnergy(m, m.c, c.charge);
   p.creditedCharge = m.p.energy - pBefore;
   c.creditedCharge = m.c.energy - cBefore;
-  // A gift for this clash only. Decoys never count as real hits.
-  m.awakened = !!m.divine && p.score >= 3;
-  const { comeback } = m.clash;
-  m.lastCounter = comeback;
-  if (comeback) m.awakened = false;
-  const winner = comeback ? 'c' : m.awakened || p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
+  const winner = p.score > c.score ? 'p' : c.score > p.score ? 'c' : null;
+  // Divine Flare is a bonus for winning, not a substitute for the orb score.
+  m.awakened = !!m.divine && winner === 'p' && p.score >= 3;
   // Keep the initiative's starter qi when no accuracy tier was met;
   // do not stack it on the player's 1/2/3 qi reward.
   if (winner === 'c' && !c.charge) addEnergy(m, m.c, m.sh.charge.winnerBonus);
   if (winner === 'p' && !p.charge) addEnergy(m, m.p, m.sh.charge.winnerBonus);
-  // Three net points promise an immediately usable burst, even from an empty gauge.
+  // Divine Flare is usable immediately even from an empty gauge.
   if (m.awakened && m.p.energy < m.sh.big.cost) addEnergy(m, m.p, m.sh.big.cost - m.p.energy);
   // A bite primes the tidal wave on Xiangliu's next initiative. No extra turn or free attack.
   if (winner === 'c' && m.k.slug === 'xiangliu' && m.c.energy < m.sh.big.cost && usedEnemyMove(m, 'small') && !usedEnemyMove(m, 'big')) {
@@ -232,8 +226,8 @@ export function resolveClash(m, pHits, { cHits = null, fakeHits = 0 } = {}) {
   }
   applyStreaks(m, winner);
   m.mods.cpuScorePenalty = 0; m.mods.extraMs = 0;
-  m.clash.result = { winner, p, c, cHits: ch, comeback };
-  ev(m, 'clashResult', { winner, comeback, pScore: p.score, cScore: c.score, pCharge: p.charge, cCharge: c.charge });
+  m.clash.result = { winner, p, c, cHits: ch };
+  ev(m, 'clashResult', { winner, pScore: p.score, cScore: c.score, pCharge: p.charge, cCharge: c.charge });
   if (winner) { m.attacker = winner; go(m, 'choose'); } else { m.attacker = null; go(m, 'resolve'); }
   return m.clash.result;
 }
@@ -255,7 +249,7 @@ export function cpuChoose(m) {
   const big = finaleDamage(m, m.p, Math.round(sh.big.damage * (m.c.comboReady ? sh.combo.damageMul : 1) * power), power);
   if (e >= sh.big.cost && m.p.hp <= big * energyDamageMul(m, m.p)) return 'big';
   if (e >= sh.cpu.highEnergy && rng() < sh.cpu.bigChanceHighEnergy) return 'big';
-  if (!m.clash?.result?.comeback && rng() < sh.cpu.waitChance) return 'wait';
+  if (rng() < sh.cpu.waitChance) return 'wait';
   return e >= sh.small.cost ? 'small' : 'wait';
 }
 
