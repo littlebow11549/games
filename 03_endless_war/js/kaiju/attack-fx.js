@@ -27,20 +27,22 @@ const limit = (value, min, max) => Math.max(min, Math.min(max, value));
 export function createAttackFx(battle, actors) {
   const { v } = battle;
   const motion = matchMedia(MOTION);
-  const images = new Map();
+  const images = new Map(), preparing = new Map();
   let active = null, alive = true, started = false;
   const noMotion = () => battle.reduce || v.el.classList.contains('still') || motion.matches;
   function preload() {
     if (!alive || started || noMotion()) return;
     started = true;
-    for (const actor of new Set(actors)) for (const kind of ['small','big']) {
+    for (const actor of new Set(actors)) for (const kind of (actor==='bifang' ? ['big','small'] : ['small','big'])) {
       const key = actor + '-' + kind, d = ATTACK_ATLASES[key];
       if (!d) continue;
       const url = new URL('../../assets/runtime/fx/attack-pairs/' + key + '.webp', import.meta.url);
       url.search = new URL(import.meta.url).search;
       const image = new Image();
+      if (key==='bifang-big') image.fetchPriority='high';
       image.src = url.href;
-      image.decode().then(() => { if (alive) images.set(key,image); }).catch(() => {});
+      const ready = image.decode().then(() => { if (alive) images.set(key,image); }).catch(() => {});
+      preparing.set(key,ready);
     }
   }
   function clear() {
@@ -149,5 +151,10 @@ export function createAttackFx(battle, actors) {
     battle.tickers.add(tick);
     return true;
   }
-  return { play, clear, close() { alive=false; clear();motion.removeEventListener('change',onMotion);images.clear(); } };
+  return {
+    play, clear,
+    // If the selected fire has already decoded, return nothing; the cast does not wait.
+    pendingBifangBreath() { return alive && !noMotion() && !images.has('bifang-big') ? preparing.get('bifang-big') : null; },
+    close() { alive=false; clear();motion.removeEventListener('change',onMotion);images.clear();preparing.clear(); }
+  };
 }

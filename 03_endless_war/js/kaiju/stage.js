@@ -776,6 +776,18 @@ export class KaijuBattle {
     if (!this.alive) return;
     const actor = a.who === 'p' ? this.bifangModel : this.model;
     let attackAnchor;
+    const isBifangBreath = caster === 'bifang' && a.who === 'p' && a.kind === 'big';
+    // Usually decoded during the round; grant a brief grace period on a slow load instead of
+    // falling back immediately to the legacy flame. Never delay other attacks or reduce motion.
+    const pendingBreath = isBifangBreath && this.attackFx?.pendingBifangBreath();
+    if (pendingBreath) {
+      await Promise.race([pendingBreath,this.wait(220)]);
+      if (!this.alive) return;
+    }
+    // The selected flame is the cast, not hit garnish. A shield, block or reflection
+    // stops the attack result, not the flight you already saw from Bifang's beak.
+    const showBifangBreath = () => isBifangBreath && !!this.attackFx?.play(caster,a.kind,a.who,attackAnchor);
+    let usedBifangBreath = false;
     if (signature) {
       const still = this.reduce || v.el.classList.contains('still');
       // Keep the real arena action visible after a film or a skipped film.
@@ -786,16 +798,20 @@ export class KaijuBattle {
         if (!this.alive) return;
       }
       attackAnchor = actor?.screenAnchor?.(a.kind);
-      const remove = v.signatureFx?.(a.who, a.kind, attackAnchor, still);
-      if (remove) this.timers.push({at:this.clock+1050,res:remove});
-      else this.liveImpact(a.who,a.kind);
+      usedBifangBreath = showBifangBreath();
+      if (!usedBifangBreath) {
+        const remove = v.signatureFx?.(a.who, a.kind, attackAnchor, still);
+        if (remove) this.timers.push({at:this.clock+1050,res:remove});
+        else this.liveImpact(a.who,a.kind);
+      }
     } else {
       this.fx(att, `lunge-${a.who}`, 500);
       if (caster === 'sijing' && a.who === 'c' && a.kind === 'big' && !this.reduce && !v.el.classList.contains('still')) {
         const remove = v.sijingSlash?.();
         if (remove) this.timers.push({at:this.clock+440,res:remove});
       }
-      this.liveImpact(a.who, a.kind);
+      usedBifangBreath = showBifangBreath();
+      if (!usedBifangBreath) this.liveImpact(a.who, a.kind);
     }
     if (!this.alive) return;
     if (!v.el.classList.contains('still')) this.fx(v.world,'duel-hit-'+a.kind,360);
@@ -808,9 +824,9 @@ export class KaijuBattle {
     };
     // The selected damage graphic replaces, rather than stacks with, the generic hit star.
     // Original gameplay, films and authored signature choreography are untouched.
-    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield) {
+    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield && !usedBifangBreath) {
       const playSupplement = () => {
-        if (!this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
+        if (isBifangBreath || !this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
       };
       // The authored rock is launched at the signature cue; brighten its target only on arrival.
       if (signature && caster === 'zhuyan' && a.kind === 'small') this.timers.push({at:this.clock+340,res:playSupplement});
