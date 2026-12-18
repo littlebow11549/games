@@ -292,10 +292,12 @@ const CSS = `
   95.65217391%{background-position:50% 100%}
   100%{background-position:50% 100%}
 }
-#kj .kj-shards.jade-glint::after{content:"";display:block;position:absolute;inset:-98%;z-index:2;border:0;border-radius:0;box-shadow:none;pointer-events:none;mix-blend-mode:screen;background:var(--jade-glint) 0 0/400% 400% no-repeat;animation:kj-jade-glint 600ms steps(1,end) 1 both}
+#kj .kj-shards.jade-glint::after{display:none}
+#kj .kj-jade-glint-clip{display:block;position:absolute;inset:-70.62%;z-index:2;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+#kj .kj-jade-glint-atlas{display:block;position:absolute;top:0;left:0;width:400%;height:400%;max-width:none;max-height:none;pointer-events:none;animation:kj-jade-glint 600ms steps(1,end) 1 both;will-change:transform}
 #kj .kj-shards .kj-orb-afterimage{display:block;pointer-events:none;position:absolute;inset:0;z-index:0;animation:kj-orb-afterimage .12s ease-out both}
 @keyframes kj-orb-afterimage{0%{opacity:.9}100%{opacity:0}}
-@keyframes kj-jade-glint{0.000000000%{background-position:0.000000000% 0.000000000%}6.666666667%{background-position:33.333333333% 0.000000000%}13.333333333%{background-position:66.666666667% 0.000000000%}20.000000000%{background-position:100.000000000% 0.000000000%}26.666666667%{background-position:0.000000000% 33.333333333%}33.333333333%{background-position:33.333333333% 33.333333333%}40.000000000%{background-position:66.666666667% 33.333333333%}46.666666667%{background-position:100.000000000% 33.333333333%}53.333333333%{background-position:0.000000000% 66.666666667%}60.000000000%{background-position:33.333333333% 66.666666667%}66.666666667%{background-position:66.666666667% 66.666666667%}73.333333333%{background-position:100.000000000% 66.666666667%}80.000000000%{background-position:0.000000000% 100.000000000%}86.666666667%{background-position:33.333333333% 100.000000000%}93.333333333%{background-position:66.666666667% 100.000000000%}100%{background-position:66.666666667% 100.000000000%;visibility:hidden}}
+@keyframes kj-jade-glint{0.000000000%{transform:translate3d(0%,0%,0)}6.666666667%{transform:translate3d(-25%,0%,0)}13.333333333%{transform:translate3d(-50%,0%,0)}20.000000000%{transform:translate3d(-75%,0%,0)}26.666666667%{transform:translate3d(0%,-25%,0)}33.333333333%{transform:translate3d(-25%,-25%,0)}40.000000000%{transform:translate3d(-50%,-25%,0)}46.666666667%{transform:translate3d(-75%,-25%,0)}53.333333333%{transform:translate3d(0%,-50%,0)}60.000000000%{transform:translate3d(-25%,-50%,0)}66.666666667%{transform:translate3d(-50%,-50%,0)}73.333333333%{transform:translate3d(-75%,-50%,0)}80.000000000%{transform:translate3d(0%,-75%,0)}86.666666667%{transform:translate3d(-25%,-75%,0)}93.333333333%{transform:translate3d(-50%,-75%,0)}100%{transform:translate3d(-50%,-75%,0);visibility:hidden}}
 #kj .kj-fx-surge{height:auto;aspect-ratio:7/4;transform:translate(-50%,-50%);object-fit:contain}
 #kj .sijing-slash{position:absolute;left:43%;top:20%;width:48%;height:auto;aspect-ratio:236/185;
   pointer-events:none;z-index:1;transform:scaleX(-1);background:var(--fx43) 0 0/700% 100% no-repeat;
@@ -575,7 +577,7 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 
 // Request the short sprite during arena setup, not on the first tap.
 export const JADE_GLINT_MS = 600;
-const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890.webp?v=' + (globalThis.EW?.VERSION ?? '');
+const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890-compact.webp?v=' + (globalThis.EW?.VERSION ?? '');
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();
@@ -711,7 +713,9 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   // Pin 5879123091: the same keyed star on the damaged side in every giant duel.
   const starSheet = 'assets/runtime/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '');
   const starPreload = new Image(); starPreload.src = starSheet;
-  v.jadeGlintAsset = new Image(); v.jadeGlintAsset.src = jadeGlintURL();
+  v.jadeGlintAsset = new Image();
+  v.jadeGlintAsset.src = jadeGlintURL();
+  v.jadeGlintAsset.decode?.().catch(() => {});
   v.giantHitStar = (target) => {
     const star = document.createElement('div');
     star.className = 'giant-hit-star';
@@ -874,7 +878,14 @@ export function shatterOrb(v, target, { still, kick, buzz, playerBreak = false }
     ghost.className = 'tg kj-orb-afterimage ' + (['L','M','S'].find(size => target.classList.contains(size)) || 'M');
     burst.append(ghost);
     burst.classList.add('jade-glint');
-    burst.style.setProperty('--jade-glint', 'url("' + jadeGlintURL() + '")');
+    const clip = document.createElement('span');
+    clip.className = 'kj-jade-glint-clip';
+    const atlas = v.jadeGlintAsset.cloneNode();
+    atlas.className = 'kj-jade-glint-atlas';
+    atlas.alt = '';
+    atlas.draggable = false;
+    clip.append(atlas);
+    burst.append(clip);
   }
   burst.setAttribute('aria-hidden','true');
   // Sample the animated location, including entrance travel and enemy interference.

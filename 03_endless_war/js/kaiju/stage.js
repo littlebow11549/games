@@ -587,7 +587,7 @@ export class KaijuBattle {
     v.rush.classList.add('on'); await this.wait(this.reduce ? 400 : 600); v.rush.classList.remove('on'); v.el.classList.add('clashing'); v.clashMedia?.start();
     let lastOn = false; v.tugFill.style.width = '50%'; v.sc.textContent = t('dev.kaiju.score2', { p: 0, c: 0 });
     const start = this.clock; this.cur = { ents, start, fakeHits: 0 };
-    let quakeIdx = 0, appearOrder = 0;
+    let quakeIdx = 0, appearOrder = 0, shownPlayer = 0, shownCpu = 0;
     const tick = (c) => {
       const e = c - start;
       v.clashMedia?.lightning(e);
@@ -606,8 +606,15 @@ export class KaijuBattle {
         if (en.shown && e >= en.cpuAt && e <= tg.endMs) { this.claimCpuOrb(en); continue; }
         if (e > tg.endMs) { en.done = true; en.el.classList.remove('on'); if (!tg.fake) en.el.classList.add('gone'); this.timers.push({ at: this.clock + 260, res: () => en.el.remove() }); }
       }
-      const pS = orbScore(m, ents.filter(x => x.hit).length, this.cur.fakeHits), cS = ents.filter(x => x.cpu).length;
-      v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS }); v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
+      let hits = 0, cS = 0;
+      for (const en of ents) { if (en.hit) hits++; if (en.cpu) cS++; }
+      const pS = orbScore(m, hits, this.cur.fakeHits);
+      // Don't recreate the same text node or rewrite the same width on every frame.
+      if (pS !== shownPlayer || cS !== shownCpu) {
+        shownPlayer = pS; shownCpu = cS;
+        v.sc.textContent = t('dev.kaiju.score2', { p: pS, c: cS });
+        v.tugFill.style.width = `${pS + cS ? Math.min(94, Math.max(6, (pS / (pS + cS)) * 100)) : 50}%`;
+      }
       if (!lastOn && e >= clash.durationMs - 1000) { lastOn = true; v.el.classList.add('last'); }
       while (quakeIdx < clash.quakes.length && e >= clash.quakes[quakeIdx]) { quakeIdx++; this.quake(ents); }
     };
