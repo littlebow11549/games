@@ -222,11 +222,16 @@ const CSS = `
 #kj{position:fixed;inset:0;z-index:9000;background:#12141a;color:#fff;font:600 14px/1.3 system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none}
 #kj *{box-sizing:border-box}
 #kj .world{position:absolute;inset:0;isolation:isolate;transition:transform .05s}
+#kj .kj-attack-overlay{position:absolute;left:0;top:0;z-index:2;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
+#kj .kj-attack-frame{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#kj .kj-attack-atlas{position:absolute;left:0;top:0;display:block;max-width:none;max-height:none;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#kj .kj-attack-overlay{display:none!important}}
+
 #kj .bgimg{position:absolute;inset:0;background:#12141a var(--kj-bg) center 60%/cover no-repeat}
 #kj .bgimg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#000a 60%,#000c)}
 #kj .kj-clash-media{display:contents;pointer-events:none}
 #kj .kj-clash-media video{position:absolute;display:none;mix-blend-mode:screen;pointer-events:none;max-width:none}
-#kj :is(.kj-fx-speed,.kj-fx-center-crack,.k-signature){mix-blend-mode:screen}
+#kj :is(.kj-fx-speed,.kj-fx-center-crack,.k-signature,.k-impact[data-impact=small],.k-impact[data-impact=big]){mix-blend-mode:screen}
 #kj .kj-clash-media .kj-fx-floor,#kj .kj-clash-media.dueling :is(.kj-fx-bolt,.kj-fx-collision,.kj-fx-flare),#kj .kj-clash-media.surging .kj-fx-surge,#kj .kj-clash-media.striking .kj-fx-thunder,#kj .kj-clash-media.charging .kj-fx-charge{display:block}
 #kj .kj-fx-floor{left:0;bottom:-2%;width:100%;height:63%;object-fit:fill;opacity:.84;mask-image:linear-gradient(transparent,#000 64%)}
 #kj .kj-fx-bolt{top:11%;left:79%;height:84%;width:47%;object-fit:contain;opacity:.74;transform:translateX(-50%) scaleX(var(--side,1));mask-image:linear-gradient(transparent,#000 13%,#000 93%,transparent)}
@@ -421,7 +426,7 @@ const CSS = `
 #kj .k-signature.still .flying-rock{transform:translate(-45px,-15px)}
 #kj .k-signature.still{opacity:.72}
 @keyframes kSigFan{0%{opacity:.85;transform:scale(.17,.42)}28%{opacity:1}100%{opacity:0;transform:scale(1.51,1.22)}}
-@keyframes kSigFeather{0%{opacity:0;transform:translate(0,var(--level)) scale(.72)}12%{opacity:1}77%{opacity:1}100%{opacity:0;transform:translate(455px,calc(var(--level) + var(--lift)))}}
+@keyframes kSigFeather{0%{opacity:0;transform:translate(0,var(--level)) scale(.72)}12%{opacity:1}77%{opacity:1}100%{opacity:0;transform:translate(455px,var(--level))}}
 @keyframes kSigGround{0%{opacity:.85;transform:scale(.08,.35)}28%{opacity:1}100%{opacity:0;transform:scale(1.45,1.05)}}
 @keyframes kSigDust{0%{opacity:0;transform:scale(.09,.2)}28%{opacity:.9}100%{opacity:0;transform:scale(1.45,1.55) translate(-20px,-12px)}}
 @keyframes kSigRock{0%{opacity:1;transform:translate(0,0)}50%{transform:translate(-178px,-61px)}88%{opacity:1}100%{opacity:0;transform:translate(-540px,50px)}}
@@ -784,7 +789,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
         <path d="M86 -12l47 -12m34 3l80 -32m64 19l42 -9m-35 47l51 5m-205 9l39 12m40 2l45 14" stroke="#ffb43f" stroke-width="2"/>
       </g>${fragments(true)}`;
     } else if (player) {
-      fx = [-14,0,14].map((level,i)=>`<g class="feather" style="--stagger:${i*24}ms;--level:${level}px;--lift:${(i-1)*23}px">
+      fx = [-14,0,14].map((level,i)=>`<g class="feather" style="--stagger:${i*24}ms;--level:${level}px">
         <path d="M-47 1L7-3l-14-4 52 7-34 8 4-5Z" fill="#fa7919" opacity=".5"/>
         <path d="M-15 2L11-5l-6 4 35 1-18 5 3-3Z" fill="#ffbd59" stroke="#ff8b22" stroke-width="1.3"/>
         <path d="M4 1L34 0l-10 2Z" fill="#fff4bd"/>

@@ -5,6 +5,7 @@ import { createMatch, planClash, pickOrbAt, orbScore, resolveClash, cpuClash, cp
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, shatterOrb, JADE_GLINT_MS } from './view.js';
 import { SIGNATURE_MOVES } from './model.js';
+import { createAttackFx } from './attack-fx.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
 import { paintArena } from './arena-art.js';
 import { prepareBattleFilms, playMoveFilm, disposeMoveFilm } from './move-film.js';
@@ -91,6 +92,7 @@ export class KaijuBattle {
     for (const who of ['p','c']) {
       this.moveArt[who] = prepareMoveArt(moveActor(this.k.slug,this.form,who));
     }
+    this.attackFx = createAttackFx(this, ['p','c'].map(who => moveActor(this.k.slug,this.form,who)));
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
@@ -115,6 +117,7 @@ export class KaijuBattle {
     this.alive = false; cancelAnimationFrame(this.raf); this.unbind?.();
     this.city?.dispose(); this.model?.dispose(); this.bifangModel?.dispose();
     this.city = this.model = this.bifangModel = null;
+    this.attackFx?.close();
     this.v?.clashMedia?.close();
     this.v?.el.remove(); this.v?.pauseUI?.remove(); this.timers.length = 0; this.tickers.clear();
   }
@@ -154,6 +157,7 @@ export class KaijuBattle {
     if (!this.alive || this.ui === 'end') return;
     console.error(error);
     this.ui = 'end';
+    this.attackFx?.clear();
     this.tickers.clear(); this.timers.length = 0;
     this.v.clashMedia?.end();
     this.v.clashMedia?.hold(true);
@@ -771,6 +775,7 @@ export class KaijuBattle {
     const played = await this.presentMove(a, caster);
     if (!this.alive) return;
     const actor = a.who === 'p' ? this.bifangModel : this.model;
+    let attackAnchor;
     if (signature) {
       const still = this.reduce || v.el.classList.contains('still');
       // Keep the real arena action visible after a film or a skipped film.
@@ -780,8 +785,8 @@ export class KaijuBattle {
         await this.wait(signature.cue);
         if (!this.alive) return;
       }
-      const anchor = actor?.screenAnchor?.(a.kind);
-      const remove = v.signatureFx?.(a.who, a.kind, anchor, still);
+      attackAnchor = actor?.screenAnchor?.(a.kind);
+      const remove = v.signatureFx?.(a.who, a.kind, attackAnchor, still);
       if (remove) this.timers.push({at:this.clock+1050,res:remove});
       else this.liveImpact(a.who,a.kind);
     } else {
@@ -801,7 +806,16 @@ export class KaijuBattle {
       const remove = v.giantHitStar?.(target);
       if (remove) this.timers.push({ at:this.clock + 360, res:remove });
     };
-    if (res.damage > 0 && !res.blockedByShield && outcome !== 'block') impactStar(a.target);
+    // The selected damage graphic replaces, rather than stacks with, the generic hit star.
+    // Original gameplay, films and authored signature choreography are untouched.
+    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield) {
+      const playSupplement = () => {
+        if (!this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
+      };
+      // The authored rock is launched at the signature cue; brighten its target only on arrival.
+      if (signature && caster === 'zhuyan' && a.kind === 'small') this.timers.push({at:this.clock+340,res:playSupplement});
+      else playSupplement();
+    }
     this.refresh();
     if (res.reflected) {
       v.say(t('dev.kaiju.reflect'));
