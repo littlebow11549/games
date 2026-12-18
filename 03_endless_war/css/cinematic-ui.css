@@ -83,7 +83,17 @@ body:has(> #kj > [data-move-film][data-move-actor]) > .kj-pause-ui > .kj-pause-t
 #story .st-speed:has(+ .st-mode[data-playing="true"]) { color:#ffe099; }
 #story .st-speed:has(+ .st-mode[data-playing="true"])::before { border-color:#f6ca75; background:#271a0ded; }
 
-/* Xiangliu's boat interlude hides combat pause. Give Skip the outside slot. */
+/* Xiangliu's guarded film reveals only after decoding. Its letterbox belongs to
+   the film, not to the battle underneath (including the quick-fight skip). */
+#kj[data-kaiju="xiangliu"] > .ew-encounter-film[data-move-film="port-boat"] {
+  z-index:32 !important;
+  background:#050913 !important;
+  overflow:hidden;
+}
+#kj[data-kaiju="xiangliu"]:has(> [data-move-film="port-boat"]:not([hidden])) > :not([data-move-film="port-boat"]) {
+  visibility:hidden !important;
+}
+
 #kj[data-kaiju="xiangliu"] > .ew-encounter-film[data-move-film="port-boat"] .ew-film-skip {
   right:max(6px, env(safe-area-inset-right, 0px));
 }

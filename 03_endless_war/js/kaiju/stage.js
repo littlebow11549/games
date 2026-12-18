@@ -636,7 +636,7 @@ export class KaijuBattle {
     const still = this.reduce || this.v.el.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     const contact = playOrbContact(this.v, en.el, { still, cpuTap: true });
     en.el.remove();
-    this.timers.push({ at:this.clock+(still?260:CPU_TAP_MS+20),res:() => contact.remove() });
+    this.timers.push({ at:this.clock+CPU_TAP_MS+20,res:() => contact.remove() });
   }
   quake(ents) {
     if (this.reduce) return;
