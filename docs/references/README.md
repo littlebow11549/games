@@ -4,6 +4,7 @@
 
 | 日期 | 主題 | 適用時機 | 筆記 |
 |---|---|---|---|
+| 2026-12-22 | [Astra 3D Studio](https://github.com/0xCodez/astra-3d-studio/tree/b1f6e03f1998638f107052914a944d4f29623158/docs) · [分享來源](https://x.com/jackmudr/status/2134887958281179548) | 全遊戲構圖、光照、動態、原生取景與對照 | [VIS-01 技能與本機工具](../../tools/scene-review/SKILL.md) |
 | 2026-12-14 | 遊戲參考圖庫・星之旅途 | 卡冊、商城、導覽、藝術字、首章 UI 與玩法對照 | [逐圖索引](../../04_idle_party/assets/source/pic/reference/README.md) · [多款遊戲圖庫](game-images/README.md) |
 | 2026-12-14 | Tripo 多視圖製作與接入 | 從三視圖、底模、貼圖到接入、發布的逐項查驗 | [分段驗收流程](tripo-workflow.md) |
 | 2026-12-09 | Hollowcore（Kevin Ngo）：一則短指令、GPT Image 透過 API 的 JSON 工作規格、概念畫自動附進每項貼圖、Blender 程式建模賽璐璐角色、程式產生地圖、Gemini 聽覺檢查 | 新遊戲確認期選風格與製作方式、評估美術改走 API | [2026-12-09-hollowcore-fal-anime-shooter.md](2026-12-09-hollowcore-fal-anime-shooter.md) |
