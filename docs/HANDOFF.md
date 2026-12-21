@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[星之旅途｜R6.1 後候選 5／10，每週主打、抽卡旅冊與每日補給](handoffs/2026-12-21-star-journey-weekly.md)
+[星之旅途｜R6.1 後候選 6／10，每週主打、抽卡旅冊、每日補給與放大立繪](handoffs/2026-12-21-star-journey-weekly.md)
 
 [星之旅途 R6.1｜人物誌、行軍圖、圖示與三池與驛站六項服務](handoffs/2026-12-21-star-journey-r61.md)
 

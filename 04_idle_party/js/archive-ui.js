@@ -4,7 +4,7 @@ import {ROSTER} from './model.js?v=20261221-weekly1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261221-R5.1';
 
-import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
+import {openCardViewer} from './card-viewer.js?v=20261221-17d2';
 
 export function mountHeroGuide(container, selectedId) {
   const section = document.createElement('section');

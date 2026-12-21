@@ -74,15 +74,9 @@ def check_card_viewer(page, trigger, hero_id, use_escape=False):
     image = dialog.locator("[data-art-image]")
     expect(image).to_have_attribute("src", roster_art(page)[hero_id]["card"])
     expect(image).to_be_visible()
-    expect(image).to_have_css("object-fit", "contain")
+    expect(image).to_have_css("object-fit", "cover")
     expect(dialog.locator("[data-art-close]")).to_be_focused()
-    zoom = dialog.locator("[data-art-zoom]")
-    zoom.click()
-    assert image.evaluate("img => img.clientWidth === img.naturalWidth && img.clientHeight === img.naturalHeight")
-    stage = dialog.locator("[data-art-stage]")
-    assert stage.evaluate("el => {el.scrollTop = el.scrollHeight; return el.scrollTop > 0}")
-    zoom.click()
-    expect(zoom).to_have_attribute("aria-pressed", "false")
+    assert image.evaluate("i => i.clientWidth === i.parentElement.clientWidth && i.clientHeight === i.parentElement.clientHeight")
     if use_escape:
         page.keyboard.press("Escape")
     else:

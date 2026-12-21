@@ -14,7 +14,7 @@ from registration_fixture import isolate_device_endpoints, register_for_test
 
 GAME = Path(__file__).resolve().parents[1]
 EVIDENCE = Path(getenv('CODEX_CROP_EVIDENCE')) if getenv('CODEX_CROP_EVIDENCE') else None
-EXAMPLES = {'kuroha':('梨栖',.50,.28), 'yaocen':('曜岑',.60,.23)}
+EXAMPLES = {'queen':('瑟菲菈',.51,.29), 'frostbear':('霜垣',.63,.21), 'kuroha':('梨栖',.50,.28), 'yaocen':('曜岑',.60,.23)}
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -51,16 +51,20 @@ def preview(page, hero, path, reference_path=None):
             name,x,y=EXAMPLES[hero]
             assert .09 < (x*art.width*scale+left)/w < .91
             assert .03 < (y*art.height*scale+top)/h < .71
-        box=(max(0,-left/scale),max(0,-top/scale),min(art.width,(w-left)/scale),min(art.height,(h-top)/scale))
-        reference=art.convert('RGB').resize(actual.size,Image.Resampling.BILINEAR,box=box)
-        # Compare physical pixels on all four sides, away from the rounded border.
-        # A smaller centered button with empty side bands fails this comparison.
-        expected_small=reference.resize((48,48),Image.Resampling.BILINEAR)
-        actual_small=actual.resize((48,48),Image.Resampling.BILINEAR)
-        diff=ImageChops.difference(actual_small,expected_small)
-        for band in [(3,3,10,45),(38,3,45,45),(3,3,45,10),(3,38,45,45)]:
-            assert max(ImageStat.Stat(diff.crop(band)).mean)<15,(hero,band,ImageStat.Stat(diff.crop(band)).mean)
+        check_pixels(hero,actual,art,w,h,scale,left,top)
     return actual
+
+
+def check_pixels(hero,actual,art,w,h,scale,left,top):
+    box=(max(0,-left/scale),max(0,-top/scale),min(art.width,(w-left)/scale),min(art.height,(h-top)/scale))
+    reference=art.convert('RGB').resize(actual.size,Image.Resampling.BILINEAR,box=box)
+    # Compare physical pixels on all four sides, away from the rounded border.
+    # A smaller centered button with empty side bands fails this comparison.
+    expected_small=reference.resize((48,48),Image.Resampling.BILINEAR)
+    actual_small=actual.resize((48,48),Image.Resampling.BILINEAR)
+    diff=ImageChops.difference(actual_small,expected_small)
+    for band in [(3,3,10,45),(38,3,45,45),(3,3,45,10),(3,38,45,45)]:
+        assert max(ImageStat.Stat(diff.crop(band)).mean)<15,(hero,band,ImageStat.Stat(diff.crop(band)).mean)
 
 
 def inspect_full(page, hero, path, width, reference_path=None):
@@ -72,15 +76,23 @@ def inspect_full(page, hero, path, width, reference_path=None):
         await i.decode();
         const r=i.getBoundingClientRect(),s=i.closest('[data-art-stage]').getBoundingClientRect();
         return [i.getAttribute('src'),i.naturalWidth,i.naturalHeight,getComputedStyle(i).objectFit,
-            r.left>=s.left-1 && r.right<=s.right+1 && r.top>=s.top-1 && r.bottom<=s.bottom+1];
+            ['left','right','top','bottom'].every(k=>Math.abs(r[k]-s[k])<1),
+            s.width,s.height,getComputedStyle(i).objectPosition];
     }""")
+    actual=Image.open(BytesIO(art.screenshot(animations='disabled'))).convert('RGB')
     with Image.open(reference_path or GAME/path) as original:
-        assert data==[path,*original.size,'contain',True],data
+        assert data[:5]==[path,*original.size,'cover',True],data
+        w,h,pos=data[5:]
+        scale=max(w/original.width,h/original.height)
+        x,y=[float(v.removesuffix('%'))/100 for v in pos.split()]
+        left,top=(w-original.width*scale)*x,(h-original.height*scale)*y
+        check_pixels(hero,actual,original,w,h,scale,left,top)
     if EVIDENCE and width==390 and hero in EXAMPLES:
-        page.screenshot(path=EVIDENCE / f'{width}-{EXAMPLES[hero][0]}-完整原畫.png')
+        page.screenshot(path=EVIDENCE / f'{width}-{EXAMPLES[hero][0]}-放大立繪.png')
     page.keyboard.press('Escape')
     expect(trigger).to_be_focused()
     expect(page.locator('#codex-roster-select')).to_have_value(hero)
+    return actual
 
 
 def exercise(browser, base, size, landscape_control=False):
@@ -120,31 +132,36 @@ def exercise(browser, base, size, landscape_control=False):
         inspect_full(page,'frostbear',path,width,reference_path=landscape)
         assert not errors,errors
         ctx.close()
-        print('PASS landscape source: actual 3000×2000 Frostbear sheet covers the quick preview and fits the full viewer.',flush=True)
+        print('PASS landscape source: actual 3000×2000 Frostbear sheet covers the quick preview and covers the portrait viewer.',flush=True)
         return
     apertures=set()
+    full_sizes=set()
     proofs=[]
     for hero,name,path in cards:
         sample=preview(page,hero,path)
         apertures.add(sample.size)
+        if EVIDENCE and hero in EXAMPLES:
+            page.screenshot(path=EVIDENCE/f'{width}-{EXAMPLES[hero][0]}-人物誌.png')
+        large=inspect_full(page,hero,path,width)
+        full_sizes.add(large.size)
         if EVIDENCE and width==390:
-            proofs.append((name,sample))
-        if hero in EXAMPLES:
-            if EVIDENCE:
-                page.screenshot(path=EVIDENCE/f'{width}-{EXAMPLES[hero][0]}-人物誌.png')
-            inspect_full(page,hero,path,width)
+            proofs.append((name,sample,large))
+    assert len(full_sizes)==1,(size,full_sizes)
     assert len(apertures)==1,(size,apertures)
-    if EVIDENCE and proofs:
-        w,h=196,153
+    for index,caption,h in [(1,'預覽',153),(2,'放大立繪',392)]:
+        if not proofs:
+            continue
+        w=196
         board=Image.new('RGB',(6*w,6*(h+27)),'#251d2d')
         draw=ImageDraw.Draw(board)
         font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',15,index=3)
-        for i,(name,sample) in enumerate(proofs):
+        for i,row in enumerate(proofs):
+            name,sample=row[0],row[index]
             x,y=(i%6)*w,(i//6)*(h+27)
             sample.thumbnail((w-4,h),Image.Resampling.LANCZOS)
             board.paste(sample,(x+(w-sample.width)//2,y))
             draw.text((x+7,y+h+2),name,font=font,fill='#ffe8c8')
-        board.save(EVIDENCE/'390-36位角色預覽對照.webp',lossless=True)
+        board.save(EVIDENCE/f'390-36位角色{caption}對照.webp',lossless=True)
     if width==1366:
         # A desktop resize changes the crop axis; the existing selection must reframe.
         hero='yaocen'
@@ -157,7 +174,7 @@ def exercise(browser, base, size, landscape_control=False):
         after=page.locator('#codex-sheet').evaluate('i=>getComputedStyle(i).objectPosition')
         assert before==after,(before,after)
     assert not errors,errors
-    print(f'PASS {width}×{height}: 36 physical edge-to-edge previews {apertures}, both originals and keyboard return.',flush=True)
+    print(f'PASS {width}×{height}: 36 physical edge-to-edge previews {apertures}, 36 full portraits {full_sizes} and keyboard return.',flush=True)
     ctx.close()
 
 

@@ -53,7 +53,7 @@ def inspect_art(page, button, hold=False):
     image = viewer.locator("[data-art-image]")
     image.evaluate("img => img.decode()")
     assert image.get_attribute("src") in {images["card"] for images in roster_art(page).values()}
-    assert image.evaluate("i=>getComputedStyle(i).objectFit")=="contain"
+    assert image.evaluate("i=>getComputedStyle(i).objectFit")=="cover"
     if hold:
         journal = page.locator(".summon-journal")
         count = journal.locator(".journal-count").text_content()

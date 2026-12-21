@@ -1,5 +1,5 @@
-import {showSummonJournal} from './summon-journal.js?v=20261221-weekly1';
-export {mountSummonResults} from './summon-journal.js?v=20261221-weekly1';
+import {showSummonJournal} from './summon-journal.js?v=20261221-17d2';
+export {mountSummonResults} from './summon-journal.js?v=20261221-17d2';
 // Only a successful command opens this view. The paid result belongs to the game session.
 const shown = new WeakSet();
 

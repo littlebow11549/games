@@ -1,6 +1,6 @@
-# 星之旅途 · 每週主打、抽卡旅冊與每日補給
+# 星之旅途 · 每週主打、抽卡旅冊、每日補給與放大立繪
 
-[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 5／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
+[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 6／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
 
 ## 分工及驗收
 
@@ -14,6 +14,8 @@
 
 - 19e-4 總監 director08_10 核對，介面部中央承辦，growth 獨立 QA。採 game-workflow、既有 UI 指南及本機隔離 Chromium。js/daily-rewards.js 移除紅框內隊員養成捷徑，清理 css/design-system-secondary.css 對應選擇器，更新載入版本。每日補給僅保留「領取 20 金幣」，已領時停用。金額、每日重置、圖片不變。隊伍角色詳情仍可升一級或一鍵升級，素材遠征保留養成入口。tools/daily-rewards-test.mjs、tools/station-services-test.py 通過。320、390、1366px 檢查領取前後、隊伍頁操作和素材遠征。tools/route-level-gui-test.py 改走素材遠征進入養成。獨立測試領取 0→20 金幣，重整無法重領。實拍在 `/workspace/shared/downloads/星之旅途-每日補給/領取前.png`。未公開。
 
+- 17d-2 介面部中央承辦，總監 director08_10 審查，growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 與 UI_GUIDELINE 將 17d-1 的放大規則改成等比例裁切填滿。css/card-viewer.css、js/card-viewer.js 及 js/gate-codex.js 共用眼部取景資料，瑟菲菈橫向焦點 91% 保留掌上星，霜垣直幅與其他角色同規。圖鑑的橫式設定板保留完整圖文。更新引用版本，沿用所有原圖。tools/codex-crop-test.py 檢驗三尺寸各 36 人四邊實際像素，320×568、390×844、1366×900 的圖片區依序為 302×482、372×758、442×814。tools/card-viewer-layout-test.py 三尺寸各 10 入口、旋轉、回焦，另通過 roster-expansion-ui-test.py 及 summon-journal-test.py。實拍在 /workspace/shared/downloads/星之旅途-放大立繪，限定兩角 320、390、460 複驗在 /workspace/scratch/sj-week-qa/fullart。尚未發布。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4 已驗收未發，下一版累計 5／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4、17d-2 已驗收未發，下一版累計 6／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。

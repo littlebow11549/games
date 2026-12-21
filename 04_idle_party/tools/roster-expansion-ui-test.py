@@ -71,7 +71,7 @@ try:
         original=viewer.locator('[data-art-image]')
         expect(original).to_be_visible()
         assert original.evaluate("""(im,path)=>im.currentSrc===new URL(path,document.baseURI).href &&
-            getComputedStyle(im).objectFit==='contain'""",art[ids[-1]]['card'])
+            getComputedStyle(im).objectFit==='cover'""",art[ids[-1]]['card'])
         viewer.locator('[data-art-close]').click()
         expect(page.locator('#codex-roster-select')).to_have_value(ids[-1])
         faces=page.locator('[data-codex-character] img').evaluate_all('''async imgs=>

@@ -1,6 +1,8 @@
 # 第四款遊戲｜星之旅途
 
-## R6.1 後候選 5／10（尚未發布）
+## R6.1 後候選 6／10（尚未發布）
+
+17d-2 介面部中央承辦。director08_10 審查、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 與 UI_GUIDELINE 統一放大立繪取景，核對 36 人三尺寸及不同入口。橫式設定板獨立保留完整構圖。
 
 19e-4 介面部／中央依 game-workflow 及 UI_GUIDELINE 移除每日補給的隊員養成捷徑。director08_10 審查、growth 獨立複驗，保留領取及隊伍升級。
 

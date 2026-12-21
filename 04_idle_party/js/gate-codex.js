@@ -1,5 +1,5 @@
 import {limitedStatus} from './recruit-week.js?v=weekly1';
-import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
+import {openCardViewer, portraitEyes} from './card-viewer.js?v=20261221-17d2';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
 import {ROSTER} from './model.js?v=20261221-weekly1';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
@@ -49,23 +49,10 @@ function mountChoices() {
   }
 }
 root.querySelector('#codex-roster-count').textContent = '共 '+ROSTER.length+' 筆';
-// Eye positions in each full illustration, measured from the top-left as percentages.
-const focalPoints = {
-  pot:[42,23], bear:[58,26], flag:[32,20], medic:[60,23], runner:[54,28],
-  'runner-sr':[53,27], nilo:[48,24], neon:[52,21], yaocen:[60,25],
-  kuroha:[50,30], queen:[51,29], frostbear:[63,21], selevna:[51,16],
-  'reed-shield':[46,14], 'bell-port':[37,15], 'kite-shot':[41,18], 'moss-herb':[43,23],
-  'rope-knot':[51,18], 'chalk-route':[38,16], 'tide-buckler':[49,11], 'kiln-gate':[55,16],
-  'swift-shuttle':[38,17], 'wax-mender':[51,13], 'tea-steam':[57,14], 'hook-pilot':[30,12],
-  'glass-chime':[39,16], 'forge-tortoise':[42,15], 'loom-guard':[54,16], 'flare-skater':[59,15],
-  'rain-cantor':[52,13], 'moth-signal':[53,13], 'dawn-suture':[50,10], 'prism-trap':[44,12],
-  'sky-bastion':[39,12], 'spring-crown':[44,17], 'eclipse-bell':[60,14]
-};
-
 function framePreview(sourceWidth = sheet.naturalWidth, sourceHeight = sheet.naturalHeight) {
   const width = artButton.clientWidth, height = artButton.clientHeight;
   if (sheet.hidden || !width || !height || !sourceWidth || !sourceHeight) return;
-  const [eyeX,eyeY] = focalPoints[selected] ?? [50,24];
+  const [eyeX,eyeY] = portraitEyes(selected);
   const scale = Math.max(width / sourceWidth, height / sourceHeight);
   const scaledWidth = sourceWidth * scale, scaledHeight = sourceHeight * scale;
   // Keep the usual upper-third eyeline, leaving enough room for crowns and ears

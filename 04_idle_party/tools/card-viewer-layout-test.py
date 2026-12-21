@@ -1,4 +1,4 @@
-"""Verify equal viewport frames and uncropped real game art on phones and desktop."""
+"""Verify equal frames, full-bleed portraits and an uncropped reference sheet on phones and desktop."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from os import getenv
@@ -34,17 +34,12 @@ def measure(page,source):
     }""")
     with Image.open(ROOT/source) as original: assert p['scale']==list(original.size),(source,p)
     assert p['source']==source,(p,source)
-    fx,fy,fw,fh=p['frame']; sx,sy,sw,sh=p['stage']; ix,iy,iw,ih=p['image']
+    fx,fy,fw,fh=p['frame']; sw,sh=p['stage'][2:]
     assert fw>160 and fh>220 and fx>=-1 and fy>=-1 and fx+fw<=p['size'][0]+1 and fy+fh<=p['size'][1]+1,p
     assert sw>100 and sh>150 and max(p['scroll'])<=1,p
-    assert ix>=sx-1 and iy>=sy-1 and ix+iw<=sx+sw+1 and iy+ih<=sy+sh+1,p
-    ratio=p['scale'][0]/p['scale'][1]
-    assert p['fit']=='contain' or abs(iw/ih-ratio)<.01,p
-    # Every image must use the same fitting area; either CSS contain or an
-    # intrinsically sized element can implement it. Neither permits clipping.
-    relative=min(sw/p['scale'][0],sh/p['scale'][1])
-    displayed=(min(iw,ih*ratio),min(ih,iw/ratio))
-    assert abs(displayed[0]-relative*p['scale'][0])<=2 and abs(displayed[1]-relative*p['scale'][1])<=2,p
+    assert all(abs(x-y)<1 for x,y in zip(p['image'],p['stage'])),p
+    is_sheet = source.endswith('/frostbear-archive.webp')
+    assert p['fit']==('contain' if is_sheet else 'cover'),p
     return p
 
 
@@ -53,6 +48,8 @@ def check(browser,base,size):
     ctx=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
     ctx.route('**/*',lambda r:r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
     page=ctx.new_page()
+    # Select the first weekly pair so the two permanent triggers stay deterministic.
+    page.clock.set_fixed_time('2026-12-21T05:00:00Z')
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base+'?dev=all&screen=draw');register_for_test(page)
     panel=page.locator('#panel')
