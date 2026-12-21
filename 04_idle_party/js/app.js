@@ -1,35 +1,35 @@
-import {planTraining} from './training-plan-ui.js?v=20261221-29d6';
+import {planTraining} from './training-plan-ui.js?v=20261221-R6.5';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
-import {confirmSpend} from './transaction-confirm.js?v=20261221-29d6';
-import {renderFieldEnemyPower} from './field-power.js?v=20261221-29d6';
+import {confirmSpend} from './transaction-confirm.js?v=20261221-R6.5';
+import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6.5';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261221-29d6';
-import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-29d6';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.2';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-R6.5';
+import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6.5';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.5';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-29d6';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.5';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-29d6';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.5';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
-import {mountMusic, expeditionTrack} from './music.js?v=20261221-29d6';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-29d6';
-import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
-import {getBannerInfo} from './arsenal.js?v=20261221-29d6';
-import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-29d6';
-import {openSession} from './session.js?v=20261221-29d6';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-29d6';
-import {createEntry, timeAway} from './entry.js?v=20261221-29d6';
+import {mountMusic, expeditionTrack} from './music.js?v=20261221-R6.5';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6.5';
+import {mountPartyDrag} from './party-drag.js?v=20261221-R6.5';
+import {getBannerInfo} from './arsenal.js?v=20261221-R6.5';
+import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6.5';
+import {openSession} from './session.js?v=20261221-R6.5';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.5';
+import {createEntry, timeAway} from './entry.js?v=20261221-R6.5';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-29d6';
-import {showWorldRoute} from './world-route-ui.js?v=20261221-29d6';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-R6.5';
+import {showWorldRoute} from './world-route-ui.js?v=20261221-R6.5';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261221-29d6';
-import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-29d6';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
-import {createScene} from './scene.js?v=20261221-29d6';
+import {STONES_PER_DRAW} from './shop.js?v=20261221-R6.5';
+import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-R6.5';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-R6.5';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.5';
+import {createScene} from './scene.js?v=20261221-R6.5';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -1001,7 +1001,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-R6.2').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-R6.5').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){

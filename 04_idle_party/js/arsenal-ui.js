@@ -2,11 +2,11 @@ import {recruitWeek, limitedShare, urShare} from './recruit-week.js?v=weekly1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261221-13b3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-29d6';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-R6.5';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-R6.5';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261221-29d6';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261221-R6.5';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-R6.5';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));

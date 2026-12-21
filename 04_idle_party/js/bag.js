@@ -1,8 +1,8 @@
 import {canEquipItem} from './equipment-catalog.js?v=20261221-13b';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261221-29d6';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-13b';
+import {WEAPON_LIST} from './arsenal.js?v=20261221-R6.5';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-R6.5';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};

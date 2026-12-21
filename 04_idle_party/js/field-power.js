@@ -1,6 +1,6 @@
 // Display-only estimate for field enemies. No current HP/timers or changes to combat.
 // Hit inputs mirror model.js field patrol, skirmish and elite strikes.
-import {enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261221-29d6';
+import {enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261221-R6.5';
 
 export function fieldEnemyPower(enemy, stage) {
   if (!enemy || !Number.isFinite(enemy.maxHp) || enemy.maxHp <= 0 || !Number.isFinite(stage)) return null;

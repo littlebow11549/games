@@ -1,5 +1,5 @@
 import {DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {GEAR_SLOTS} from './equipment.js?v=20261221-13b';
+import {GEAR_SLOTS} from './equipment.js?v=20261221-R6.5';
 import {duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {openCardViewer} from './card-viewer.js?v=20261221-17d2';

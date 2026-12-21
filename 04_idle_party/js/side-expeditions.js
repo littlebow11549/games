@@ -1,8 +1,8 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
-import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261221-29d6';
-import {DIFFICULTIES} from './combat-difficulty.js?v=20261221-29d6';
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261221-R6.5';
+import {DIFFICULTIES} from './combat-difficulty.js?v=20261221-R6.5';
 import {dungeonDayStatus,spendDungeonAttempt,payDungeonReset} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {grantDungeonGear} from './equipment.js?v=20261221-13b';
+import {grantDungeonGear} from './equipment.js?v=20261221-R6.5';
 
 export const expeditions = {
   boss:{name:'銅角試煉', type:'首領挑戰', note:'擋下銅角遺衛的前排重擊。', coins:25, stage:3},
