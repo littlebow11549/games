@@ -28,6 +28,8 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 
 ## 2. 本機啟動與瀏覽器測試
 
+任何遊戲首次可玩、改畫面或調動態時，依 [VIS-01](../../../tools/scene-review/SKILL.md) 建立代表場景。從根目錄執行 `python tools/scene-review/review.py --game 04 --out /tmp/review-04`，換成對應編號。新作先用 `--game custom` 指定遊戲就緒條件。修改前後用相同入口與視窗比對，僅使用狀態取樣時註明時間差。
+
 - 伺服器：在遊戲資料夾執行 `python3 -m http.server 8765`（以背景工作執行並給長 timeout）；用完停掉。
 - 瀏覽器：Playwright 已預裝，`require('playwright')`，`chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})`；以 `NODE_PATH=$(npm root -g) node script.js` 執行，腳本放 session 暫存區。
 - 軟體 WebGL 的幀時間**不是**效能證據；只用來看畫面、載入量、錯誤。效能以真機為準。
