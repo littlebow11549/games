@@ -12,6 +12,7 @@
 | 19e-1 | 中央與 QA growth，design-system 系列四份 CSS，單色遮罩採 currentColor，彩色地圖獨立。 | 32 狀態、548 次觀察、43 個單色圖示驗色，保留 47 次稀有度徽章圖樣。 |
 | ART-09a | 角色美術由中央以幻想角色提示詞工坊搭配 image_gen 按 17d 立繪製作，director08_10 覆核。 | 新增 23 人共 46 姿，連原 13 人於普通與減少動態下驗收 36 人行軍與出招。延遲載入期間顯示腳下影。 |
 | 19e-2 | 中央以文件與 PDF 工具整理本版圖例、角色與規範。 | 下載版隨正式驗收交付，無管理員私密資料。 |
+| 19e-3 | 中央移除驛站三個重複入口，local_check 測試。 | 320、390、1366 像素寬均兩欄三列，從每日補給進入養成、從副本進入素材實戰。 |
 
 六張原稿位於 assets/source/pic/combat-r61。tools/pack-field-art.mjs 按角色切分，底部定位後輸出 assets/runtime/pic/combat-r3，各 512×256、透明無損 WebP。assets/records/idle_party_combat-r3.json 記錄各角色來源、位置及雜湊。scene.js 預讀隊員，tools/field-roster-test.py 可重測。動作沿用現行行軍與施招二姿，八方向連續動作另案。舊 squad-gui-test.py 全流程依賴本工作樹沒有的遊戲中心動態卡片，未列作通過。改由獨立隊伍、招募、武器及場景情境驗證。
 

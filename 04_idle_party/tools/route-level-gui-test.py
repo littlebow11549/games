@@ -103,7 +103,8 @@ def open_character_menu(page, base, screen):
             page.get_by_role('button',name='帶隊出發').click()
         if screen=='training':
             page.locator('.station-trigger').click()
-            page.locator('#station-menu [data-open="training"]').click()
+            page.locator('#station-menu [data-open="daily"]').click()
+            page.locator('#panel-body [data-open="training"]').click()
         else:
             page.locator('[data-destination="roster"]:visible').first.click()
     expect(panel).to_have_attribute('data-screen',screen)

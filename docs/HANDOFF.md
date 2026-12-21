@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[星之旅途 R6.1｜人物誌、行軍圖、圖示與三池](handoffs/2026-12-21-star-journey-r61.md)
+[星之旅途 R6.1｜人物誌、行軍圖、圖示與三池與驛站六項服務](handoffs/2026-12-21-star-journey-r61.md)
 
 [星之旅途 R6｜世界地圖、全服重置及前十組各五百萬星石](handoffs/2026-12-21-star-journey-r6.md)
 
