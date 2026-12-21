@@ -138,3 +138,45 @@ assert.equal(tickets.snapshot().tickets,0);
 assert.equal(tickets.snapshot().stones,490);
 await tickets.close();
 console.log('PASS: ten and single tickets, explicit currency, unchanged stones, failure without a write');
+
+const coinsSession = await openSession({deviceUid:publicUid});
+try {
+  const wallet = () => {
+    const {stones,coins} = coinsSession.snapshot();
+    return {stones,coins};
+  };
+  const start = wallet();
+  const exchange = payload => coinsSession.command('exchangeCoins',payload);
+  const record = storage.get(normalKey);
+  for (const amount of [0,-4,1.2,'10',null,NaN,Infinity,491,Number.MAX_SAFE_INTEGER]) {
+    assert.equal(exchange({...start,amount}).ok,false);
+  }
+  assert.equal(exchange({...start,amount:1,coins:start.coins+1}).ok,false);
+  assert.equal(exchange({amount:1}).ok,false);
+  const write = localStorage.setItem;
+  localStorage.setItem = () => { throw new Error('full'); };
+  try {
+    assert.equal(exchange({...start,amount:25}).ok,false);
+  } finally {localStorage.setItem=write;}
+  assert.deepEqual(wallet(),start);
+  assert.equal(storage.get(normalKey),record);
+  const request = {...start,amount:481,gain:1e9};
+  assert.equal(exchange(request).ok,true);
+  assert.equal(exchange(request).ok,false);
+  assert.deepEqual(wallet(),{stones:9,coins:start.coins+2405});
+  assert.equal(exchange({...wallet(),amount:10}).ok,false);
+  assert.equal(exchange({...wallet(),amount:9}).ok,true);
+  assert.deepEqual(wallet(),{stones:0,coins:start.coins+2450});
+  assert.equal(coinsSession.snapshot().tickets,0);
+} finally {await coinsSession.close();}
+const settled=JSON.parse(storage.get(normalKey));
+const restored=await openSession({deviceUid:publicUid});
+assert.equal(restored.snapshot().stones,0);
+assert.equal(restored.snapshot().coins,settled.coins);
+await restored.close();
+storage.set(normalKey,JSON.stringify({...settled,coins:Number.MAX_SAFE_INTEGER-4,stones:1}));
+const fullWallet=await openSession({deviceUid:publicUid});
+assert.equal(fullWallet.command('exchangeCoins',{amount:1,stones:1,coins:Number.MAX_SAFE_INTEGER-4}).ok,false);
+assert.equal(fullWallet.snapshot().stones,1);
+await fullWallet.close();
+console.log('PASS: exchange validation, atomic local failure, replay, exact balance, storage, overflow');

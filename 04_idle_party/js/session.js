@@ -1,3 +1,4 @@
+import {prepareCoinExchange} from './shop.js?v=20261221-19g';
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {ACCOUNT_SEASON,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R6';
@@ -329,8 +330,9 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
     command(type, payload = {}) {
       if (!writable()) return {ok:false, message:'另一個分頁正在遠征'};
       if (type === 'topUp' && !shopSandbox) return {ok:false, message:'正式版目前不開放自行領取星石。'};
-      if (type === 'claimDaily' || type === 'trainMax') {
-        const action = type === 'claimDaily' ? prepareDailyClaim(state) : prepareMaxTraining(state, payload);
+      if (type === 'claimDaily' || type === 'trainMax' || type === 'exchangeCoins') {
+        const action = type === 'exchangeCoins' ? prepareCoinExchange(state, payload)
+          : type === 'claimDaily' ? prepareDailyClaim(state) : prepareMaxTraining(state, payload);
         if (!action.ok) return action;
         // Publish all balance, progression and receipt changes together after a successful write.
         try {

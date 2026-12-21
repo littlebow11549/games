@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createCloudStore} from '../js/cloud-save.js';
 import {validOpeningReward} from '../js/season.js';
+import {prepareCoinExchange} from '../js/shop.js';
 import {createState} from '../js/model.js';
 
 const uid='SJ-0000000000001234';
@@ -181,4 +182,22 @@ test('R6 gives its fixed award only to ranks 1–10, and never persists an R5 sn
   await cache.flush();
   assert.equal(service.version,1);
   assert.equal(service.snapshot.stones,5_000_000);
+});
+
+test('a second device restores both exchanged balances after a lost acknowledgement',async()=>{
+  const service=createAuthority(1);
+  const {cache}=service.store('A');
+  await cache.open();
+  const wallet=cache.read();
+  const result=prepareCoinExchange(wallet,{amount:1000,stones:wallet.stones,coins:wallet.coins});
+  assert.equal(result.ok,true);
+  service.dropReply();
+  cache.write(result.next);
+  await assert.rejects(cache.flush(),/lost acknowledgement/);
+  await cache.flush();
+  const {cache:second}=service.store('B','device-B');
+  await second.open();
+  assert.equal(second.read().stones,4999000);
+  assert.equal(second.read().coins,wallet.coins+5000);
+  assert.equal(service.version,2);
 });

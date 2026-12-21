@@ -15,7 +15,7 @@ import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
 import {getBannerInfo} from './arsenal.js?v=20261221-weekly1';
 import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-weekly1';
-import {openSession} from './session.js?v=20261221-weekly1';
+import {openSession} from './session.js?v=20261221-19g';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.1';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6';
 import {recommendFormation} from './formation.js?v=20261221-17b';
@@ -24,8 +24,8 @@ import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model
 import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-R5.1';
+import {STONES_PER_DRAW} from './shop.js?v=20261221-19g';
+import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-19g';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-17d2';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-17d2';
 import {createScene} from './scene.js?v=20261221-R6.1';
@@ -86,6 +86,7 @@ function poolTabs(active){
 let formationPreview = null;
 let deviceIdentity, syncingDevice=false;
 let drawCurrency = 'ticket';
+let refreshExchange = null, shopCoins;
 let guideHeroId = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
 let storyProgress, readingPart = '', readingChapter = '';
@@ -257,7 +258,10 @@ function paint(view) {
       if (signature!==dialogSignature) {
         drawDialog(view);
         dialogSignature=signature;
+      } else if (view.coins !== shopCoins) {
+        refreshExchange?.(view);
       }
+      shopCoins=view.coins;
       return;
     }
     if (Object.hasOwn(pools,dialogMode)) {
@@ -438,7 +442,15 @@ function drawDialog(v) {
     } else dockPoolControls(b,v);
     return;
   }
-  if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
+  if (dialogMode === 'shop') {
+    b.innerHTML = renderShop(v, selectedPack, receipt);
+    refreshExchange = mountCoinExchange(b,session,quote => {
+      act('exchangeCoins',quote);
+      b.scrollTop=0;
+      b.querySelector('.shop-receipt')?.focus({preventScroll:true});
+    });
+    return;
+  }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
     b.innerHTML = '<p class="copy">最近 50 次角色招募，由新到舊排列。</p>' +
@@ -622,6 +634,7 @@ function openPanel(type,heroId=null){
   formationPreview=null;
   guideHeroId=heroId;
   delete el('panel-body').dataset.content;
+  refreshExchange=null;
   dialogMode=type; dialogSignature=''; selectedPack=null; receipt='';
   el('panel-body').scrollTop=0;
   el('panel-body').hidden = type === 'station';
@@ -664,7 +677,8 @@ function act(type,payload={}){
     result={cards:r.results??[r],context:recruitContext(type,payload,now)};
     dialogSignature='';
   }
-  if (type==='topUp') { selectedPack=null; receipt={ok:r.ok,message:r.message}; }
+  const shopAction=type==='topUp' || type==='exchangeCoins';
+  if (shopAction) { selectedPack=null; receipt={type,ok:r.ok,message:r.message}; dialogSignature=''; }
   if(type==='bannerDraw'||type==='equipWeapon')dialogSignature='';
   if (type==='visitDungeon' && r.ok) { started=true; playing=true; el('panel').close(); }
   if(type==='skipElite'&&r.ok){started=true;playing=true;el('panel').close();}
@@ -675,7 +689,7 @@ function act(type,payload={}){
   const localMaterial=panelOpen && dialogMode==='material' && type.startsWith('material')
     && !!el('panel-body').querySelector('.mat-feedback[role="status"]')
     && (!r.ok || ['materialSweep','materialSweepAll','materialReset','materialExchange'].includes(type));
-  const localShop=panelOpen && dialogMode==='shop' && type==='topUp'
+  const localShop=panelOpen && dialogMode==='shop' && shopAction
     && !!el('panel-body').querySelector('.shop-receipt[role="status"]');
   if (!localSide && !localMaterial && !localShop) {
     const scope=type==='sideSweep' && r.ok && panelOpen && dialogMode==='expeditions' ? el('panel') : document.body;

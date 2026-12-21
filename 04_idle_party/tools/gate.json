@@ -21,6 +21,18 @@
           "cmd": "node 04_idle_party/tools/shop-test.mjs"
         },
         {
+          "id": "coin-exchange-test",
+          "cmd": "python3 04_idle_party/tools/coin-exchange-test.py"
+        },
+        {
+          "id": "r4-session-wallet-test",
+          "cmd": "node 04_idle_party/tools/r4-session-wallet-test.mjs"
+        },
+        {
+          "id": "r4-cloud-save-test",
+          "cmd": "node 04_idle_party/tools/r4-cloud-save-test.mjs"
+        },
+        {
           "id": "trail-training-test",
           "cmd": "node 04_idle_party/tools/trail-training-test.mjs"
         },

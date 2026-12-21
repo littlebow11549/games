@@ -81,3 +81,32 @@
 .summon-view-art span,.ars-view-hero span {position:absolute;padding:4px 7px;border-radius:5px;background:#291d35ec;color:#fff4e5;font:700 .72rem/1.25 system-ui}
 .summon-view-art span {top:2rem;left:.28rem}
 .summon-caption,.summon-rarity {pointer-events:none}
+
+#panel[data-screen="shop"] .coin-exchange {
+  display:grid; gap:10px; margin:12px 0; padding:14px;
+  color:var(--sj-text); background:var(--sj-surface);
+  border:1px solid var(--sj-line); border-radius:var(--sj-radius);
+  font-variant-numeric:tabular-nums;
+}
+#panel .coin-exchange header, #panel .coin-exchange label {
+  display:flex; gap:6px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+}
+#panel .coin-exchange h3 {color:var(--sj-title);font:800 1.15rem/1.3 var(--sj-display);margin:0}
+#panel .coin-exchange header span {color:var(--sj-focus);font-size:.9rem;font-weight:700}
+#panel .coin-exchange p {margin:0;color:var(--sj-muted);overflow-wrap:anywhere}
+#panel .coin-exchange strong {color:var(--sj-title)}
+#panel .coin-exchange input {
+  width:60%; min-width:0; box-sizing:border-box; min-height:var(--sj-hit); text-align:right;
+  font:700 1.1rem var(--sj-font); padding:4px 10px; border-radius:var(--sj-radius-small);
+  background:var(--sj-bg); color:var(--sj-text); border:1px solid var(--sj-line);
+}
+#panel .coin-exchange .coin-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#panel .coin-exchange button {min-height:var(--sj-hit);min-width:0;overflow-wrap:anywhere}
+#panel .coin-exchange #exchange-note {color:var(--sj-warning);font-size:.9rem}
+#panel .coin-exchange #exchange-note:empty {display:none}
+#panel #panel-body .coin-exchange .coin-presets .ds-action::after {content:none}
+#panel #panel-body .coin-exchange .coin-presets button {white-space:nowrap;padding-inline:4px}
+#panel #panel-body .coin-exchange button:disabled {border-style:dashed}
+#panel #panel-body .coin-exchange [type=submit]:disabled {
+  --ds-plate:var(--ds-locked-primary); --ds-ink:var(--ds-locked-primary-ink);
+}

@@ -66,6 +66,7 @@ try {
   try {
     assert.equal(reader.snapshot().readOnly,true);
     assert.equal(reader.command('claimDaily').ok,false);
+    assert.equal(reader.command('exchangeCoins',{amount:1,stones:5000000,coins:0}).ok,false);
     assert.equal((await syncDeviceCredits(reader,identity)).appliedStones,0);
   } finally {await reader.close();}
   assert.equal((await syncDeviceCredits(first,retired)).appliedStones,0);
@@ -75,9 +76,13 @@ try {
   mailSeason='r6';
   assert.equal((await syncDeviceCredits(first,identity)).appliedStones,222);
   assert.equal((await syncDeviceCredits(first,identity)).appliedStones,0);
+  const coins=first.snapshot().coins;
+  assert.equal(first.command('exchangeCoins',{amount:100,stones:5000222,coins}).ok,true);
   const archive=await first.prepareMemoryArchive();
-  assert.equal(archive.snapshot.stones,5000222);
-  assert.equal(snapshot.stones,5000222);
+  assert.equal(archive.snapshot.coins,coins+500);
+  assert.equal(snapshot.coins,coins+500);
+  assert.equal(archive.snapshot.stones,5000122);
+  assert.equal(snapshot.stones,5000122);
   assert.deepEqual(archive.snapshot.deviceCredits.githubIds,[grant]);
   const receipt=await archiveDeviceMemory(identity,archive);
   assert.deepEqual(Object.keys(archiveBody).sort(),['request_id','snapshot']);
