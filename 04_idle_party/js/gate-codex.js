@@ -6,6 +6,7 @@ import {cardArt,cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const root = document.querySelector('#gate-codex');
 const sheet = root.querySelector('#codex-sheet');
+const artButton = root.querySelector('.codex-open-art');
 const body = root.querySelector('.codex-body');
 const caption = root.querySelector('#codex-caption');
 const status = root.querySelector('.codex-status');
@@ -47,6 +48,34 @@ function mountChoices() {
   }
 }
 root.querySelector('#codex-roster-count').textContent = '共 '+ROSTER.length+' 筆';
+// Eye positions in each full illustration, measured from the top-left as percentages.
+const focalPoints = {
+  pot:[42,23], bear:[58,26], flag:[32,20], medic:[60,23], runner:[54,28],
+  'runner-sr':[53,27], nilo:[48,24], neon:[52,21], yaocen:[60,25],
+  kuroha:[50,30], queen:[51,29], frostbear:[63,21], selevna:[51,16],
+  'reed-shield':[46,14], 'bell-port':[37,15], 'kite-shot':[41,18], 'moss-herb':[43,23],
+  'rope-knot':[51,18], 'chalk-route':[38,16], 'tide-buckler':[49,11], 'kiln-gate':[55,16],
+  'swift-shuttle':[38,17], 'wax-mender':[51,13], 'tea-steam':[57,14], 'hook-pilot':[30,12],
+  'glass-chime':[39,16], 'forge-tortoise':[42,15], 'loom-guard':[54,16], 'flare-skater':[59,15],
+  'rain-cantor':[52,13], 'moth-signal':[53,13], 'dawn-suture':[50,10], 'prism-trap':[44,12],
+  'sky-bastion':[39,12], 'spring-crown':[44,17], 'eclipse-bell':[60,14]
+};
+
+function framePreview(sourceWidth = sheet.naturalWidth, sourceHeight = sheet.naturalHeight) {
+  const width = artButton.clientWidth, height = artButton.clientHeight;
+  if (sheet.hidden || !width || !height || !sourceWidth || !sourceHeight) return;
+  const [eyeX,eyeY] = focalPoints[selected] ?? [50,24];
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const scaledWidth = sourceWidth * scale, scaledHeight = sourceHeight * scale;
+  // Keep the usual upper-third eyeline, leaving enough room for crowns and ears
+  // in a short, wide frame. Neither offset may expose the background.
+  const eyeLine = Math.max(height/3, Math.min(height*.48, scaledHeight*.18));
+  const left = Math.min(0, Math.max(width-scaledWidth, width/2-scaledWidth*eyeX/100));
+  const top = Math.min(0, Math.max(height-scaledHeight, eyeLine-scaledHeight*eyeY/100));
+  sheet.style.objectPosition = left+'px '+top+'px';
+}
+new ResizeObserver(() => framePreview()).observe(artButton);
+
 function loadArt(hero, marker) {
   if (marker !== request) return;
   const img = new Image();
@@ -56,6 +85,7 @@ function loadArt(hero, marker) {
     sheet.src = img.src;
     sheet.alt = hero.name + '角色立繪';
     sheet.hidden = false;
+    framePreview(img.naturalWidth,img.naturalHeight);
     zoom.disabled = false;
     status.textContent = '';
   };
@@ -119,4 +149,4 @@ function showFullArt(trigger) {
   if (hero && !zoom.disabled) openCardViewer(hero,trigger);
 }
 zoom.addEventListener('click',() => showFullArt(zoom));
-sheet.closest('button').addEventListener('click',event => showFullArt(event.currentTarget));
+artButton.addEventListener('click',() => showFullArt(artButton));

@@ -1,5 +1,5 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R6';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R6.1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
 import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';

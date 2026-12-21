@@ -56,7 +56,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietFiles, directory=str(gam
                 if available:
                     page.wait_for_function("() => frame().poses.includes(0)")
                 else:
-                    assert '#ef853b' in page.evaluate('frame()')['fills']
+                    page.wait_for_function("() => frame().fills.includes('#ef853b')")
                 for skill, affected, interrupt in [('primary',3,False),('primary',3,True),('secondary',1,False),('ultimate',1,False)]:
                     page.evaluate('clock+=1')
                     log = page.evaluate("e=>frame(e)", {'type':'cast','slot':0,'skillId':skill,'interrupted':interrupt})

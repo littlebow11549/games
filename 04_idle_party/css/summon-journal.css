@@ -155,18 +155,6 @@ body #panel[open]:has(.pool-order:not([hidden])) {grid-template-rows:auto minmax
 .journal-art.journal-gear {display:grid;place-items:center}
 .journal-gear-sprite {display:block;width:min(80%,12rem);aspect-ratio:1;background:url('../assets/runtime/pic/atlas/travel-equipment.webp') no-repeat;background-size:500% 200%}
 
-#panel .pool-showcase {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-#panel .pool-showcase .pool-showcase-card {
-  position:relative;display:block;width:100%;min-width:0;height:clamp(160px,46vw,210px);overflow:hidden;
-  padding:0;text-align:start;border-radius:8px;background:#2c2039;color:#fff3fa;cursor:zoom-in;
-}
-.pool-showcase-card>img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 19%}
-.pool-showcase-caption {
-  position:absolute;z-index:2;inset:auto 0 0;display:grid;gap:1px;padding:19px 8px 7px;
-  background:linear-gradient(transparent,#1b122be8 32%,#20182e);line-height:1.2;color:#fff5fc;
-}
-.pool-showcase-caption>strong {font-size:clamp(.85rem,3.6vw,1.05rem)}
-.pool-showcase-caption>small,.pool-showcase-caption>span {font-size:.68rem;color:#ffe2b7}
 .journal-rare-receipt {position:relative;z-index:4;width:fit-content}
 .journal-rare-receipt summary {cursor:pointer;font:750 .75rem/1.4 system-ui;color:#ffe2a2}
 .journal-rare-receipt[hidden] {display:none}

@@ -1,7 +1,6 @@
 /* DS-01 extension: gameplay text controls only. Image cards, skill pictograms,
    entry, main dock, special encounter controls and all game logic stay intact. */
 :root{
- --ds-chevron-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 6 6 6-6 6' fill='none' stroke='%23f6eafa' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
  --ds-select-plate:linear-gradient(145deg,#474cac,#236b93);--ds-select-ink:#fff;--ds-select-rim:#9ebaff;
  --ds-danger-plate:#592c45;--ds-danger-ink:#ffe4ef;--ds-danger-rim:#a7788e;
 }
@@ -44,8 +43,9 @@
  #panel #panel-body [data-mat="materialExchange"],#panel #panel-body [data-mat="materialLeave"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview button)::after{
  content:"";position:static;order:-1;flex:0 0 18px;height:18px;width:18px;
- box-sizing:border-box;border:1px solid currentColor;border-radius:50%;pointer-events:none;
- filter:none;transform:none;background:var(--ds-stage-mark,var(--ds-chevron-light)) center/11px 11px no-repeat;
+ box-sizing:border-box;border:0;border-radius:50%;pointer-events:none;
+ filter:none;transform:none;background:currentColor;
+ mask:var(--ds-stage-mark,var(--ds-chevron)) center/var(--ds-icon-size,12px) var(--ds-icon-size,12px) no-repeat,var(--ds-ring);
 }
 #battle-skills .field-notes-toggle::after{content:none}
 body.entry-admitted main #pause{font-size:12px;padding-inline:8px}
@@ -55,8 +55,7 @@ body.entry-admitted main #pause[aria-pressed="true"],
  --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-stage-mark:var(--ds-chevron)
 }
 #panel[data-screen="expeditions"] #panel-body .material-entry::after {
- --ds-stage-mark:var(--ds-chevron-light);
- background-size:16px 16px;
+ --ds-icon-size:16px;
 }
 :is(body.entry-admitted main .cover #start,#panel #panel-body [data-mat="materialStart"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview [data-auto-apply],#panel #panel-body [data-star-break],
@@ -158,14 +157,6 @@ body.entry-admitted main #pause[aria-pressed="true"],
   white-space:nowrap;
 }
 #panel #panel-body .material-expeditions .mat-order button[data-mat="materialSweepAll"] {grid-column:1/-1}
-#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"])::after {
-  background:none;
-  border-color:currentColor;
-  background-color:currentColor;
-  border-width:0;
-  box-shadow:none;
-  mask:var(--ds-stage-mark,var(--ds-chevron)) center/11px 11px no-repeat, radial-gradient(transparent 7px,#000 7px 8px,transparent 8px);
-}
 #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]):disabled {
   --ds-plate:#e7e0ed;--ds-rim:#ada2b7;background:var(--ds-plate);
   --ds-stage-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 1 1 8 0v4'/%3E%3C/svg%3E");
@@ -190,7 +181,7 @@ body.entry-admitted main #pause[aria-pressed="true"],
  color:var(--ds-text-quiet);background:var(--ds-plate-quiet);font-weight:850;white-space:nowrap;cursor:pointer;list-style:none;}
 #panel .hero-detail-extra > summary::-webkit-details-marker{display:none}
 #panel .hero-detail-extra > summary::before{content:"";display:block;width:18px;height:18px;border-radius:50%;
- border:1px solid currentColor;background:var(--ds-chevron-light) center/10px no-repeat}
+ border:0;background:currentColor;mask:var(--ds-chevron) center/12px 12px no-repeat,var(--ds-ring)}
 #panel .hero-detail-extra[open] > summary{color:var(--ds-select-ink);background:var(--ds-select-plate);border-color:var(--ds-select-rim)}
 #panel .hero-detail-extra[open] > summary::before{transform:rotate(90deg)}
 #panel .hero-detail :is(button,summary):focus-visible{outline:2px solid var(--sj-focus);outline-offset:2px}

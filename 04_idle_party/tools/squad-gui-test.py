@@ -209,7 +209,8 @@ def shop_and_summon(page):
     dock.locator('[data-destination="draw"]').click()
     artworks = roster_art(page)
     for hero in ("kuroha","neon"):
-        expect(page.locator(f'.pool-showcase [data-view-art="{hero}"] img')).to_have_attribute("src", artworks[hero]["card"])
+        page.locator(f'[data-permanent-showcase="{hero}"]').click()
+        expect(page.locator('.summon-banner img')).to_have_attribute("src", artworks[hero]["card"])
     page.locator('.atlas-tabs [data-open="featured"]').click()
     check_current(page, "draw")
     page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()

@@ -3,21 +3,20 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
 import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.1';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6.1';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
-import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b';
-import {renderBannerPanel, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6';
+import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6.1';
 import {openSession} from './session.js?v=20261221-R6';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.1';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
@@ -29,12 +28,12 @@ import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-R5.1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-R5.1';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6';
-import {createScene} from './scene.js?v=20261221-R6';
+import {createScene} from './scene.js?v=20261221-R6.1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
 import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
-import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261221-R5.1';
+import {cardPortrait as art, showCardPortrait} from './card-art.js?v=20261221-R5.1';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
@@ -73,6 +72,7 @@ let session, scene, playing = false, started = false, result = null, dialogMode 
 let rosterQuickReceipt=null;
 let trainer, trainee, inspectId, detailOpen=false, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 let targetKey=seasonKeys({dev,preview}).target;
+let permanentShowcase='kuroha';
 let featuredTarget=getBannerInfo('featured').featured.id;
 try {
   const savedTarget=localStorage.getItem(targetKey);
@@ -121,7 +121,7 @@ function paint(view) {
   music.field(expeditionTrack(view, playing));
   const dungeon = getWorldDungeon(view);
   el('trail-title').textContent = dungeon.name;
-  el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 野外 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
+  el('map-count').textContent = '第' + dungeon.cycle + '輪・野外 ' + (dungeon.index + 1) + '/' + DUNGEONS.length;
   if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
   const storyDistance=mainStoryDistance(view);
   if (lastDistance !== storyDistance) {
@@ -261,7 +261,7 @@ function paint(view) {
     }
     if (Object.hasOwn(pools,dialogMode)) {
       const info=getBannerInfo(dialogMode,Date.now(),featuredTarget);
-      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,view.readOnly,view.stones,view.tickets,drawCurrency,
+      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,permanentShowcase,view.readOnly,view.stones,view.tickets,drawCurrency,
         view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
       if (signature!==dialogSignature) {
         drawDialog(view);
@@ -490,15 +490,7 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  const showcase = ['kuroha','neon'].map(id=>{
-    const hero=regular.find(candidate=>candidate.id===id);
-    return '<button type="button" class="pool-showcase-card recruit-framed" data-rarity="'+hero.rarity+'" data-view-art="'+id+'" aria-haspopup="dialog" aria-label="查看'+hero.name+'大圖">'+
-      '<img src="'+cardArt(id)+'" alt=""><span class="pool-showcase-caption"><small>'+hero.rarity+' · '+(id==='kuroha'?'驛站看板娘':'霓光突襲')+'</small><strong>'+hero.name+
-      '</strong><span>一般抽 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%</span></span></button>';
-  }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? '' : '<section class="pool-showcase" aria-label="常駐角色展示">'+showcase+'</section>') +
-    recruitMilestone(v,'permanent','常駐 UR 角色') +
-    '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map((h,i)=>'<span class="recruit-rate-name">'+h.name+(i===top.length-1?'':'、')+'</span>').join('')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
+  b.innerHTML = poolTabs('draw')+renderPermanentOverview(v,permanentShowcase,!result,top,baseRate,current) +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
@@ -778,6 +770,12 @@ document.addEventListener('click',async event=>{
     card?.focus({preventScroll:true});
     card?.scrollIntoView({block:'nearest'});
   }
+  else if(dialogMode==='draw' && btn.dataset.permanentShowcase){
+    result=null;
+    permanentShowcase=btn.dataset.permanentShowcase;
+    paint(session.snapshot());
+    el('panel-body').querySelector('[data-permanent-showcase="'+permanentShowcase+'"]')?.focus({preventScroll:true});
+  }
   else if(btn.dataset.featuredTarget){
     if (!getBannerInfo('featured',Date.now(),btn.dataset.featuredTarget)) return;
     result=null;
@@ -891,7 +889,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-R6').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-R6.1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -957,7 +955,7 @@ async function boot(){
     el('panel-body').querySelector('[data-slot-select="'+slot+'"]')?.focus({preventScroll:true});
   });
   battleSkills=mountBattleSkills(el('squad'),act);
-  scene=createScene(el('trail'));
+  scene=createScene(el('trail'),{party:session.snapshot().party});
   const field=document.querySelector('.battlefield'),header=document.querySelector('.trail-header'),statusRow=field.querySelector('.map-top');
   const placeFieldHud=()=>{
     const fieldTop=field.getBoundingClientRect().top;

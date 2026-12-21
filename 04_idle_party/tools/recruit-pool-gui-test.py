@@ -32,7 +32,7 @@ def check(browser, url, goal, width):
     panel=page.locator("#panel")
     expect(panel.locator("[data-mileage=permanent]")).to_be_visible()
     page.add_init_script("""(() => {
-      const k='idle_party.save.season-r3.v1',s=JSON.parse(localStorage.getItem(k));
+      const k='idle_party.save.preview.season-r3.v1',s=JSON.parse(localStorage.getItem(k));
       if (!sessionStorage.getItem('boundary-scenario')) {
         Object.assign(s,{stones:400,tickets:1,pity:9,recruitMileage:{permanent:99,featured:199},bannerPity:{featured:9}});
         localStorage.setItem(k,JSON.stringify(s));sessionStorage.setItem('boundary-scenario','1');
@@ -43,7 +43,7 @@ def check(browser, url, goal, width):
     permanent=panel.locator("[data-mileage=permanent]")
     expect(permanent).to_contain_text("99 / 100")
     capture(page,goal+"-permanent-99")
-    expect(panel.locator(".recruit-rates-lead")).to_contain_text("下一抽每位 33.333%")
+    expect(panel.locator('.ars-target-rates li').first).to_contain_text('下一抽 25%')
     details=panel.locator(".pool-odds")
     details.locator("summary").click()
     assert '瑟菲菈' not in details.text_content() and '霜垣' not in details.text_content() and '賽蕾芙娜' in details.text_content()
@@ -69,16 +69,16 @@ def check(browser, url, goal, width):
     page.reload()
     panel.locator('[data-open="featured"]').first.click()
     expect(target).to_have_attribute("aria-pressed","true")
-    assert panel.locator(".ars-view-hero").get_attribute("data-view-art")==goal
+    assert panel.locator(".summon-banner [data-view-art]").get_attribute("data-view-art")==goal
     capture(page,goal+"-limited-199")
-    panel.locator(".ars-view-hero").click()
+    panel.locator(".summon-banner [data-view-art]").click()
     img=page.locator("#card-viewer [data-art-image]")
     img.evaluate("im=>im.decode()")
     expect(img).to_have_attribute("src",roster_art(page)[goal]['card'])
     capture(page,goal+"-full-art")
     page.locator("#card-viewer [data-art-close]").click()
     # The 10-draw pity was removed on 2026-12-15; only the 200th roll is fixed.
-    expect(panel.locator(".ars-ledger")).not_to_contain_text("保底")
+    expect(panel.locator(".pool-odds")).not_to_contain_text("10 抽保底")
     panel.locator('[data-banner-kind="featured"][data-banner-count="1"]').click()
     expect(journal.locator(".journal-detail")).to_have_attribute("data-hero",goal)
     expect(journal.locator(".journal-reward")).to_contain_text("第 200 抽保底")
@@ -88,7 +88,7 @@ def check(browser, url, goal, width):
     journal.get_by_role("button",name="完成").click()
     expect(limited).to_contain_text("0 / 200")
     expect(panel.locator(".ars-history")).to_contain_text(target.locator("strong").text_content())
-    save=page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1'))")
+    save=page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.preview.season-r3.v1'))")
     assert save['recruitMileage']=={'permanent':100,'featured':200} and save['stones']==240 and goal in save['owned']
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('#panel-body').scrollWidth<=document.querySelector('#panel-body').clientWidth+1")
     thumb=page.locator(".panel-dock [data-destination=roster]")
@@ -107,7 +107,7 @@ if __name__=='__main__':
                 browser=playwright.chromium.launch(executable_path=getenv("CHROMIUM_PATH") or which("chromium"))
                 try:
                     for target,width in [('queen',320),('frostbear',390)]:
-                        check(browser,f'http://127.0.0.1:{server.server_port}/04_idle_party/?screen=draw',target,width)
+                        check(browser,f'http://127.0.0.1:{server.server_port}/04_idle_party/?preview=1&screen=draw',target,width)
                 finally:
                     browser.close()
         finally:

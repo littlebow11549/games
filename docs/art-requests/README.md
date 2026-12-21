@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[星之旅途 ART-09a 行軍與出招](star-journey-combat-r61.md)
+
 [星之旅途・34d-1 三界星路](star-journey-world-map.md)
 
 [星之旅途・13b 四職武器與防具](2026-12-21-star-journey-armory.md)

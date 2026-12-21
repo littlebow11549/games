@@ -43,11 +43,13 @@ function rateRows(info) {
   }).join('');
 }
 
-function targetSelector(info) {
-  return '<fieldset class="ars-targets"><legend>本次保底目標</legend>'+info.targets.map(candidate=>{
-    const active=candidate.id===info.featured.id;
+function targetSelector(choices,heroId,featured) {
+  const purpose=featured?'本次保底目標':'展示角色 · 切換只更換展示';
+  const attr=featured?'data-featured-target':'data-permanent-showcase';
+  return '<fieldset class="ars-targets"><legend>'+purpose+'</legend>'+choices.map(candidate=>{
+    const active=candidate.id===heroId;
     const role=byId.get(candidate.id).row==='front' ? '前排' : '後排';
-    return '<button type="button" class="recruit-framed" data-rarity="'+safe(candidate.rarity)+'" data-featured-target="'+safe(candidate.id)+'" aria-pressed="'+active+
+    return '<button type="button" class="recruit-framed" data-rarity="'+safe(candidate.rarity)+'" '+attr+'="'+safe(candidate.id)+'" aria-pressed="'+active+
       '"><img src="'+safe(cardPortrait(candidate.id))+'" alt=""><span><small><b class="recruit-rank">'+safe(candidate.rarity)+'</b> · '+safe(role)+
       '</small><strong>'+safe(candidate.name)+'</strong></span></button>';
   }).join('')+'</fieldset>';
@@ -85,11 +87,29 @@ export function renderBannerHistory(view,kind) {
     history.names.map((name,i)=>lastResult(name,heroPool,history.ids?.[i])).join('')+'</ul></section>').join('');
 }
 
-// The approved permanent character poster is the template for both character pools.
+// Both character pools share the same poster and original-art entry.
 export function renderCharacterPoolHero({id,name,title,eyebrow,rarity}) {
   return '<div class="summon-banner recruit-framed" data-rarity="'+safe(rarity)+'"><img src="'+safe(cardArt(id))+'" alt="'+safe(name)+'"><div><small>'+
     safe(eyebrow)+'</small><h3><span class="sj-pool-display-title">'+safe(title)+'</span></h3><p><b class="recruit-rank">'+safe(rarity)+'</b>　'+safe(name)+'</p></div>'+
     '<button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+safe(id)+'" aria-label="看'+safe(name)+'大圖"><span>看大圖</span></button></div>';
+}
+
+const permanentShowcase=['kuroha','neon'].map(id=>byId.get(id));
+
+function characterOverview(view,hero,choices,featured,showHero,prize) {
+  const kind=featured?'限定':'常駐';
+  return (showHero?renderCharacterPoolHero({...hero,title:kind+'角色池',eyebrow:kind+'角色招募'}):'')+
+    recruitMilestone(view,featured?'featured':'permanent',prize)+targetSelector(choices,hero.id,featured)+
+    '<p class="recruit-rates-lead"><b>'+kind+' '+safe(hero.rarity)+'</b>　'+safe(hero.name)+'<br><b>'+safe(hero.skill)+'</b>　'+safe(getHeroSkills(hero)[0].description)+'</p>';
+}
+
+export function renderPermanentOverview(view,heroId,showHero,top,baseRate,currentRate) {
+  const hero=permanentShowcase.find(item=>item.id===heroId) || permanentShowcase[0];
+  const format=value=>value.toLocaleString('zh-TW',{maximumFractionDigits:3});
+  return characterOverview(view,hero,permanentShowcase,false,showHero,'常駐 UR 角色')+
+    '<ul class="ars-target-rates" aria-label="展示角色個別機率">'+permanentShowcase.map(item=>
+      '<li><strong>'+safe(item.name)+'</strong><span>一般 '+format(baseRate)+'% · 下一抽 '+format(currentRate)+'%</span></li>').join('')+
+    '</ul><p class="ars-permanent-guarantee">第 100 抽由全部 '+top.length+' 位常駐 UR 均分，每位 '+format(100/top.length)+'%。</p>';
 }
 
 export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'queen', showHero = true) {
@@ -106,10 +126,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const actionMarkup='<div class="ars-actions">'+buttons+'</div>';
   if (heroPool) {
     const hero=byId.get(target.id);
-    return (showHero ? renderCharacterPoolHero({id:target.id,name:target.name,title:info.name,eyebrow:'限定角色招募',rarity:target.rarity}) : '') +
-      recruitMilestone(view,'featured','所選的'+safe(target.name)) +
-      targetSelector(info) +
-      '<p class="recruit-rates-lead"><b>限定 '+safe(target.rarity)+'</b>　'+safe(target.name)+'<br><b>'+safe(hero.skill)+'</b>　'+safe(getHeroSkills(hero)[0].description)+'</p>' +
+    return characterOverview(view,hero,info.targets,true,showHero,'所選的'+safe(target.name)) +
       limitedRates(view,info) + (info.targets.length>1 && view.featuredGuaranteed ?
         '<p class="ars-guarantee">下次高稀有必得所選目標：'+safe(target.name)+'</p>' : '') +
       '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+rateRows(info)+'</ul><p>'+rules+'</p></details>' +

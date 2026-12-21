@@ -57,7 +57,7 @@ try:
                 const image=frame.querySelector('#codex-sheet');
                 return [frame.clientWidth,frame.clientHeight,getComputedStyle(image).objectFit];
             }""")
-            assert frame[0]>0 and frame[1]>0 and frame[2]=='contain', (key,frame)
+            assert frame[0]>0 and frame[1]>0 and frame[2]=='cover', (key,frame)
             frame_sizes.add(tuple(frame[:2]))
             expect(page.locator('#codex-skills dt')).to_have_count(4)
             if key in ('spring-crown','eclipse-bell'):
@@ -94,8 +94,7 @@ try:
           const {createScene}=await import('/js/scene.js');
           const {createState,act,encounter}=await import('/js/model.js');
           const state=createState(true);
-          const {cardPortrait}=await import('/js/card-art.js');
-          const faces=new Set(keys.map(id=>new URL(cardPortrait(id),document.baseURI).href));
+          const sheets=new Set(keys.map(id=>new URL('assets/runtime/pic/combat-r3/'+id+'.webp',document.baseURI).href));
           for(const [slot,id] of keys.entries()){
             if(!act(state,'swap',{slot,id}).ok)throw Error('Unable to place '+id);
           }
@@ -105,7 +104,7 @@ try:
           document.body.append(canvas);
           const ctx=canvas.getContext('2d'), original=ctx.drawImage.bind(ctx), painted=new Set();
           ctx.drawImage=(im,...rest)=>{
-            if(faces.has(im.src))painted.add(new URL(im.src).pathname);
+            if(sheets.has(im.src))painted.add(new URL(im.src).pathname);
             return original(im,...rest);
           };
           const scene=createScene(canvas);
@@ -115,7 +114,7 @@ try:
           canvas.remove();
           return [...painted].sort();
         }""",fighters)
-        assert fields==sorted('/'+urlparse(art[key]['face']).path.lstrip('/') for key in fighters),fields
+        assert fields==sorted('/assets/runtime/pic/combat-r3/'+key+'.webp' for key in fighters),fields
         page.goto(base+'?dev=all&screen=draw')
         page.locator('.atlas-tabs [data-open="featured"]').click()
         goals=page.locator('[data-featured-target]').evaluate_all('(e)=>e.map(n=>n.dataset.featuredTarget)')

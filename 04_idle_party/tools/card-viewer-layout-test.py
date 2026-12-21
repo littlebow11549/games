@@ -85,8 +85,9 @@ def check(browser,base,size):
             raise AssertionError((size,label,'關閉後焦點',page.evaluate('document.activeElement?.outerHTML.slice(0,200)'))) from None
         return measured['scale']
 
-    inspect(panel.locator('.pool-showcase [data-view-art="kuroha"]'),assets['kuroha'],'梨栖常駐展示')
-    inspect(panel.locator('.pool-showcase [data-view-art="neon"]'),assets['neon'],'霓嵐常駐展示')
+    for hero,label in [('kuroha','梨栖常駐展示'),('neon','霓嵐常駐展示')]:
+        panel.locator(f'[data-permanent-showcase="{hero}"]').click()
+        inspect(panel.locator(f'.summon-banner [data-view-art="{hero}"]'),assets[hero],label)
     page.goto(base+'?dev=all&screen=archive')
     panel.locator('[data-guide-id="frostbear"]').click()
     inspect(panel.locator('.archive-details [data-view-art="frostbear"]'),assets['frostbear'],'霜垣直式立繪')

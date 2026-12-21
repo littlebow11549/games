@@ -30,14 +30,44 @@
   background:#2f3bbb;
   clip-path:polygon(0 0,84% 0,100% 100%,0 100%);
 }
-.ars-poster[data-poster="limited"] {background-color:#deabf9}
 .ars-hero-art,.ars-poster>.ars-weapon-image {
   position:absolute;
   right:0;
   height:100%;
   width:56%;
 }
-.ars-poster>.ars-weapon-image {object-fit:contain;background:#6735d5}
+/* One continuous vault scene beneath the transparent astrolabe and the rare frame. */
+#panel .ars-poster[data-poster="weapon"] {
+  min-height:clamp(158px,40vw,194px);
+  background:
+    linear-gradient(86deg,rgba(9,13,37,.89),rgba(16,20,46,.70) 34%,rgba(18,20,47,.25) 64%,rgba(13,16,36,.28)),
+    url("../assets/runtime/pic/expedition-battle/vault.webp") center 43% / cover #15182c;
+}
+#panel .ars-poster[data-poster="weapon"]::before {
+  inset:0;
+  clip-path:none;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 22% 3.8% at 73% 88%,transparent 75%,rgba(247,208,150,.68) 82%,transparent 92%),
+    radial-gradient(ellipse 24% 6% at 73% 88%,rgba(203,170,245,.38),transparent 95%),
+    radial-gradient(ellipse 29% 57% at 73% 49%,rgba(131,176,237,.28),transparent 86%);
+}
+.ars-poster[data-poster="weapon"]>.ars-weapon-image {
+  width:49%;
+  height:88%;
+  right:2.5%;
+  top:3%;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 5px rgba(12,10,36,.76)) drop-shadow(0 0 5px rgba(246,224,197,.38));
+}
+#panel .ars-poster[data-poster="weapon"] .ars-caption {
+  align-self:center;
+  max-width:54%;
+  padding:16px clamp(12px,4vw,21px);
+  text-shadow:0 2px 5px #0b0d22;
+}
+#panel .ars-poster[data-poster="weapon"] .ars-caption h3 {color:#fff0cd}
+#panel .ars-poster[data-poster="weapon"] .ars-caption :is(small,p) {color:#fff0df}
 .ars-item header>.ars-weapon-image {display:block;width:52px;height:52px;flex:none;border-radius:11px}
 .ars-hero-art {object-fit:cover;object-position:center 25%;mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .ars-caption {position:relative;max-width:55%;padding:18px 8px 17px 14px;color:white;text-shadow:0 1px 2px #27216c}

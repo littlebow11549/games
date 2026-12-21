@@ -130,14 +130,14 @@
  #panel[data-screen="daily"] #panel-body [data-claim-daily],
  #sell-report [data-sell-report-ok]
 )::after {
- content:"";order:-1;box-sizing:border-box;width:19px;height:19px;flex:0 0 19px;border:1px solid currentColor;
- border-radius:50%;background:var(--ds-chevron) center/11px 11px no-repeat;pointer-events:none;
+ content:"";order:-1;box-sizing:border-box;width:19px;height:19px;flex:0 0 19px;border:0;
+ border-radius:50%;background:currentColor;mask:var(--ds-secondary-mark,var(--ds-chevron)) center/12px 12px no-repeat,var(--ds-ring);pointer-events:none;
 }
 :is(
  #panel #panel-body .kit-armory [data-gear-kit],
  #panel[data-screen="daily"] #panel-body [data-claim-daily],
  #sell-report [data-sell-report-ok]
-)::after {background-image:var(--ds-star)}
+)::after {--ds-secondary-mark:var(--ds-star)}
 #panel #panel-body :is(.world-route-list summary,.kit-armory .ars-rates summary) {
  min-height:44px;cursor:pointer;border-radius:14px 5px 14px 5px;
 }

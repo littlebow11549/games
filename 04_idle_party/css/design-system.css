@@ -4,6 +4,8 @@
  --ds-plate-standard:linear-gradient(155deg,#f6edff,#d7c8ef);--ds-text-standard:#2d1942;--ds-rim-standard:#aa9eb8;
  --ds-plate-primary:linear-gradient(130deg,#c8ffe3,#71efd2 56%,#53e6c0);--ds-text-primary:#132a2a;--ds-rim-primary:#adc9c3;
  --ds-plate-quiet:#37304e;--ds-text-quiet:#f6eafa;--ds-rim-quiet:#9584a8;
+ /* Glyph and circular stroke share the computed foreground in every state. */
+ --ds-ring:radial-gradient(closest-side, transparent calc(100% - 1.3px), #000 calc(100% - .7px), #000 calc(100% - .45px), transparent);
  --ds-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 6 6 6-6 6' fill='none' stroke='black' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
  --ds-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C13.1 8.1 15.9 10.9 22 12C15.9 13.1 13.1 15.9 12 22C10.9 15.9 8.1 13.1 2 12C8.1 10.9 10.9 8.1 12 2Z'/%3E%3C/svg%3E");
  --ds-filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v3l-7 7v4l-4 2v-6L3 7Z'/%3E%3C/svg%3E");
@@ -22,19 +24,17 @@
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::before {
  content:none;clip-path:none;
 }
-:is(.ds-action,main .trail-header #field-map,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
+:is(.ds-action,main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,
  #panel #panel-body .drawer-controls button,#panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,
  #panel #panel-body .hero-detail .hero-detail-guide,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::after {
  order:-1;content:"";position:static;flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;
- border:1px solid currentColor;border-radius:50%;background:var(--ds-ink);pointer-events:none;filter:none;
- background:var(--ds-mark) center / 11px 11px no-repeat;
+ border:0;border-radius:50%;background:currentColor;pointer-events:none;filter:none;
+ mask:var(--ds-mark) center / 12px 12px no-repeat,var(--ds-ring);
 }
-:is(main .trail-header #retreat-station,#station-menu #station-prep .station-prep-actions button,#panel #panel-body .drawer-controls button,
- #panel #panel-body .side-enter,#panel #panel-body .atlas-commands button,#panel #panel-body .train-buy,#panel #panel-body .train-confirm button)::after {
- /* SVG has a symmetric view box; the circle stays centered regardless of font. */
- background-color:transparent;
+main .trail-header #field-map::after {
+ content:"";order:-1;position:static;flex:0 0 22px;width:22px;height:22px;pointer-events:none;
+ background:url('../assets/runtime/pic/expedition-hud/route-map.webp') center / contain no-repeat;
 }
-main .trail-header #field-map::after {background:url('../assets/runtime/pic/expedition-hud/route-map.webp') center / 13px 13px no-repeat}
 main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;font-size:11px}
 :is(#station-menu #station-prep .station-prep-actions #station-resume,
  #panel #panel-body .drawer-controls :is(.gold,.selected,[data-stone-draw="10"]),
@@ -56,7 +56,7 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 }
 .ds-action--quiet {
  --ds-action-plate:var(--ds-plate-quiet);--ds-action-ink:var(--ds-text-quiet);--ds-action-rim:var(--ds-rim-quiet);
- --ds-action-mark:var(--ds-chevron-light,var(--ds-chevron));
+ --ds-action-mark:var(--ds-chevron);
 }
 .ds-action--enrollment {
  --ds-action-plate:var(--sj-primary);--ds-action-ink:var(--sj-on-primary);
@@ -92,7 +92,7 @@ main .trail-header :is(#field-map,#retreat-station){padding-inline:7px;gap:4px;f
 #panel .sj-roster .ds-roster-tools .roster-filter:has(:checked){background:linear-gradient(148deg,#3f53b7,#197e97);box-shadow:0 0 7px #69a6ec}
 #panel .sj-roster .ds-roster-tools label{max-width:100%}
 #panel .sj-roster .ds-roster-tools .roster-filter{gap:4px}
-#panel .sj-roster .ds-filter-mark{display:block;width:14px;height:14px;background:white;mask:var(--ds-filter) center/contain no-repeat}
+#panel .sj-roster .ds-filter-mark{display:block;width:14px;height:14px;background:currentColor;mask:var(--ds-filter) center/contain no-repeat}
 #panel .sj-roster .ds-roster-tools input{width:15px;height:15px;margin:0;accent-color:#88cfff}
 #panel .sj-roster .atlas-title{background:transparent;color:var(--roster-ink);border:0;padding:0;margin-bottom:2px}
 #panel .sj-roster .atlas-title h3,#panel .sj-roster .party-drag-help{color:#302746}

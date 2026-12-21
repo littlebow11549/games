@@ -1,4 +1,3 @@
-import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
@@ -8,47 +7,33 @@ import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
 // stay upright like painted standees; their feet and shadows share the terrain.
 const TAU = Math.PI * 2;
-const paintedMembers = new Set([
+const originalMembers = new Set([
   'pot','bear','frostbear','flag','medic','runner','runner-sr','nilo','neon','yaocen','kuroha','queen','selevna'
 ]);
 const memberSheets = new Map();
 
-function drawMemberSheet(c, id, walking, acting, time) {
+function requestMemberSheet(id) {
   let sheet=memberSheets.get(id);
   if(!sheet) {
     sheet=new Image();
     memberSheets.set(id,sheet);
     sheet.src=new URL('../assets/runtime/pic/combat-r3/'+id+'.webp',import.meta.url).href;
   }
-  if(!sheet.complete || sheet.naturalWidth!==512 || sheet.naturalHeight!==256)return false;
+  return sheet;
+}
+
+function drawMemberSheet(c, id, walking, acting, time) {
+  const sheet=requestMemberSheet(id);
+  if(!sheet.complete){
+    ellipse(c,0,.4,9,2.7,"#26332e75");
+    return true;
+  }
+  if(sheet.naturalWidth!==512 || sheet.naturalHeight!==256)return false;
   const scale=.21, stride=walking?Math.sin(time*8):0;
   ellipse(c,0,.4,9,2.7,'#26332e75');
   c.translate(stride*.7,-Math.abs(stride)*1.3);
   c.drawImage(sheet,acting?256:0,0,256,256,-128*scale,-240*scale,256*scale,256*scale);
   return true;
-}
-// New recruits use their own painted portraits as field pieces until their motion art is released.
-const fieldPortraits = new Map();
-const dutyColors = {guard:'#a0c6ee',attack:'#ffa476',heal:'#8de0bb',control:'#c8a8ec'};
-
-function drawFieldPortrait(c, member, walking, time) {
-  let portrait = fieldPortraits.get(member.id);
-  if (!portrait) {
-    portrait = new Image();
-    fieldPortraits.set(member.id, portrait);
-    portrait.src = cardPortrait(member.id);
-  }
-  ellipse(c,0,.4,10,2.8,'#26332e75');
-  const y = -18 - (walking ? Math.abs(Math.sin(time*8))*1.5 : 0);
-  const rim = dutyColors[heroDuty(member.id)];
-  ellipse(c,0,y,17,17,'#25213a');
-  if (portrait.complete && portrait.naturalWidth) {
-    c.save();
-    c.beginPath(); c.arc(0,y,15,0,TAU); c.clip();
-    c.drawImage(portrait,-15,y-15,30,30);
-    c.restore();
-  }
-  ring(c,0,y,16,16,rim,1.25);
 }
 const lanes = [-22,-13,-8,-5.4,-4.15,-3.8,-2.2,0,2.2,3.8,4.15,5.4,8,13,22];
 const turf = ['#405c4e','#425f51','#415d50','#496353','#4f6757'];
@@ -360,7 +345,7 @@ function beast(c,elite,t,wind,badger){
 }
 function identity(member,slot){
   if(member.id==='frostbear'||member.id==='queen'||member.id==='selevna') return member.id;
-  if(!paintedMembers.has(member.id) && heroDuty(member.id))
+  if(!originalMembers.has(member.id) && heroDuty(member.id))
     return {guard:'pot',attack:'guard',heal:'medic',control:'banner'}[heroDuty(member.id)];
   const key=(member.name||'')+' '+(member.id||'')+' '+(member.skill||'');
   if(member.id==='yaocen'||member.id==='kuroha'||member.id==='nilo'||member.id==='neon'||member.id?.startsWith('runner'))return member.id;
@@ -446,7 +431,8 @@ function plantTuft(c,s){
 function sceneEvents(){
   return {seq:null,effects:[]};
 }
-export function createScene(canvas, {stageArt = null} = {}){
+export function createScene(canvas, {stageArt = null, party = []} = {}){
+  for(const member of party)if(member && heroDuty(member.id))requestMemberSheet(member.id);
   const c=canvas.getContext('2d',{alpha:false});
   const companion=stageArt ? null : new Image();
   if(companion)companion.src=new URL('../assets/runtime/pic/companion/idle_party_companion01_mist_glider.webp',import.meta.url).href;
@@ -631,9 +617,7 @@ export function createScene(canvas, {stageArt = null} = {}){
           ellipse(c,0,.4,9,2.7,'#26332e75');
           const scale=.21;
           c.drawImage(art.image,frame*256,art.direction*256,256,256,-128*scale,-240*scale,256*scale,256*scale);
-        } else if(!paintedMembers.has(member.id) && heroDuty(member.id)) {
-          drawFieldPortrait(c,member,walking&&!lowMotion,now+slot*.73);
-        } else if(!paintedMembers.has(member.id) ||
+        } else if(!heroDuty(member.id) ||
             !drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73)) {
           figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
         }

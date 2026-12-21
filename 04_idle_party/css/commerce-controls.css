@@ -13,9 +13,10 @@ html[data-commerce-unified] #panel {
 #panel:is([data-screen="draw"],[data-screen="featured"]) #panel-body > .summon-banner {
   box-sizing:border-box; block-size:var(--recruit-hero-height); min-block-size:0;
 }
-#panel[data-screen="featured"] #panel-body > .summon-banner > img { object-position:50% 12%; }
-#panel[data-screen="featured"] #panel-body > .summon-banner > div p { white-space:nowrap; }
-#panel[data-screen="featured"] .ars-target-rates { color:var(--sj-text); }
+#panel:is([data-screen="draw"],[data-screen="featured"]) #panel-body > .summon-banner > img { object-position:50% 12%; }
+#panel:is([data-screen="draw"],[data-screen="featured"]) #panel-body > .summon-banner > div p { white-space:nowrap; }
+#panel:is([data-screen="draw"],[data-screen="featured"]) .ars-target-rates { color:var(--sj-text); }
+#panel .ars-permanent-guarantee {margin:6px 0;color:var(--sj-muted);font-size:.8rem;line-height:1.5}
 #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) > .dialog-head > #dismiss {
   display:none;
 }

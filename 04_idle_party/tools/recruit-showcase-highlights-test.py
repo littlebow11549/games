@@ -59,9 +59,23 @@ def exercise(browser, base):
     }""")
     widths=[]
     for hero,name in [('kuroha','梨栖・玄羽'),('neon','霓嵐・赫絲')]:
-        poster=panel.locator(f'.pool-showcase [data-view-art="{hero}"]')
-        expect(poster).to_contain_text('一般抽 0.25%')
-        widths.append(poster.bounding_box()['width'])
+        tab=panel.locator(f'[data-permanent-showcase="{hero}"]')
+        widths.append(tab.bounding_box()['width'])
+        before=page.evaluate("key=>JSON.parse(localStorage.getItem(key)).recruitMileage",key)
+        tab.click()
+        assert before==page.evaluate("key=>JSON.parse(localStorage.getItem(key)).recruitMileage",key)
+        expect(tab).to_have_attribute('aria-pressed','true')
+        expect(panel.locator('.ars-targets legend')).to_contain_text('只更換展示')
+        expect(panel.locator('.ars-target-rates li',has_text=name)).to_contain_text('一般 0.25% · 下一抽 0.25%')
+        expect(panel.locator('.ars-permanent-guarantee')).to_contain_text('4 位常駐 UR 均分，每位 25%')
+        expect(panel.locator('.recruit-rates-lead')).to_contain_text('心櫻療癒' if hero=='kuroha' else '霓光連擊')
+        poster=panel.locator(f'.summon-banner [data-view-art="{hero}"]')
+        if captures:
+            tab.scroll_into_view_if_needed()
+            page.screenshot(path=captures/(name+'-切換展示.png'))
+        poster.scroll_into_view_if_needed()
+        banner_box=panel.locator('.summon-banner').bounding_box()
+        if captures: page.screenshot(path=captures/(name+'-常駐池.png'))
         poster.click()
         viewer=page.locator('#card-viewer')
         expect(viewer.locator('h2')).to_have_text(name)
@@ -74,7 +88,11 @@ def exercise(browser, base):
         viewer.locator('[data-art-close]').click()
         expect(poster).to_be_focused()
     assert abs(widths[0]-widths[1])<1
-    if captures: page.screenshot(path=captures/'常駐雙看板.png')
+    panel.locator('.atlas-tabs [data-open="featured"]').click()
+    if captures: page.screenshot(path=captures/'限定角色池.png')
+    banner=panel.locator('.summon-banner')
+    expect(banner).to_be_visible()
+    assert all(abs(banner.bounding_box()[key]-banner_box[key])<1 for key in ['width','height'])
     for pool, tier in [('draw','UR'),('featured','RAINBOW'),('weapon','RAINBOW')]:
         panel.locator(f'.atlas-tabs [data-open="{pool}"]').click()
         for count in [1,10]:

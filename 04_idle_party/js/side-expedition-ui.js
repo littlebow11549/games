@@ -1,5 +1,5 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
-import {createScene} from './scene.js?v=20261221-R6';
+import {createScene} from './scene.js?v=20261221-R6.1';
 import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R6';
 import {GEAR} from './equipment.js?v=20261221-13b';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261221-17b';
