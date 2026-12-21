@@ -50,7 +50,7 @@
 #battle-skills .field-notes-toggle::after{content:none}
 body.entry-admitted main #pause{font-size:12px;padding-inline:8px}
 body.entry-admitted main #pause[aria-pressed="true"],
-:is(#panel #panel-body .material-entry,#panel #panel-body [data-mat="materialSweep"],#panel #panel-body [data-mat="materialSweepAll"],#panel #panel-body [data-mat="materialExchange"],
+:is(#panel #panel-body .material-entry,#panel #panel-body [data-mat="materialExchange"],
  #panel #pool-order .pool-order-buttons button:first-child) {
  --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-stage-mark:var(--ds-chevron)
 }
@@ -150,17 +150,26 @@ body.entry-admitted main #pause[aria-pressed="true"],
   background:#f4eaff;
 }
 
-/* Material-route actions share foreground even while locked. The plate and
-   lock glyph mark disabled actions without sacrificing label contrast. */
+/* Pair the enabled sweep labels and currentColor arrows with the standard light plate.
+   The shared locked state owns the disabled palette. */
+#panel #panel-body .mat-order button:is([data-mat="materialSweep"],[data-mat="materialSweepAll"]):enabled {
+  --ds-plate:var(--ds-plate-standard);--ds-rim:var(--ds-rim-standard);
+}
+#panel #panel-body .mat-order button:is([data-mat="materialSweep"],[data-mat="materialSweepAll"]):focus-visible {
+  outline:2px solid var(--ds-text-standard);outline-offset:1px;
+}
 #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]) {
-  --ds-ink:var(--ds-text-standard);color:var(--ds-text-standard);
+  --ds-ink:var(--ds-text-standard);color:var(--ds-ink);
   white-space:nowrap;
 }
 #panel #panel-body .material-expeditions .mat-order button[data-mat="materialSweepAll"] {grid-column:1/-1}
-#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]):disabled {
+/* Only the legacy board lacks the shared disabled colors. */
+html:not([data-party-v2]) #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]):disabled {
   --ds-plate:#e7e0ed;--ds-rim:#ada2b7;background:var(--ds-plate);
-  --ds-stage-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 1 1 8 0v4'/%3E%3C/svg%3E");
   cursor:not-allowed;
+}
+#panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]):disabled::after {
+  --ds-stage-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 1 1 8 0v4'/%3E%3C/svg%3E");
 }
 @media(max-width:350px) {
   #panel #panel-body .material-expeditions .mat-order button:is([data-mat="materialStart"],[data-mat="materialSweep"],[data-mat="materialSweepAll"]) {padding-inline:6px;gap:4px}

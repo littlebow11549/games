@@ -1,6 +1,8 @@
 # 第四款遊戲｜星之旅途
 
-## R6.1 後候選 7／10（尚未發布）
+## R6.1 後候選 8／10（尚未發布）
+
+26c-1 總監 director08_10 指派介面部素材副本分支，中央承辦、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 及 UI_GUIDELINE 查核三關「掃蕩一次」「一鍵掃蕩」與手動出戰的底色、字色及圖示，涵蓋啟用、互動與停用。沿用素材、規則與每日額度。
 
 19g 總監 director08_10 指派系統部商城交易分支，中央承辦、growth 獨立 QA。依 game-workflow、threejs-gameplay-systems、threejs-game-ui-designer 及 UI_GUIDELINE，正式與評測商城均可用現有星石等比換金幣。每 1 星石換 5 金幣，手填正整數或快選 10、100、1,000，確認後一次存檔。驗收取消、連點、餘額、唯讀、存檔與跨裝置同步。
 

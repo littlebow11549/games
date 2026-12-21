@@ -1,6 +1,6 @@
-# 星之旅途 · 每週主打、抽卡旅冊、每日補給、放大立繪與星石換金幣
+# 星之旅途 · 每週主打、抽卡旅冊、每日補給、放大立繪、星石換金幣與素材副本
 
-[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 7／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
+[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 8／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
 
 ## 分工及驗收
 
@@ -19,6 +19,9 @@
 - 19g 系統部商城交易分支，中央承辦、director08_10 總監審查、growth 獨立 QA。依 game-workflow、threejs-gameplay-systems、threejs-game-ui-designer 和 UI_GUIDELINE。js/shop.js 設定 1 星石換 5 金幣（本次設計決定），js/shop-ui.js、css/shop.css 提供自填與三個快選，js/app.js 入口使用共用確認視窗，js/session.js 核對兩種餘額後將扣石及加金合併存檔。評測與正式存檔隔離，沒有新增售石或 GM 派發。沿用既有素材，index.html、js/gm-entry.js 更新引用。
   - 本機 Node 34 項通過。tools/gate.json 收錄 shop-test、coin-exchange-test、r4-session-wallet-test、r4-cloud-save-test。隔離 Chromium 在 320×568、390×844、1366×900 檢驗操作及重讀。正式入口測試帳號 1,500 星石，取消後未動，連點確認 37 石只換一次 185 金。再換 1,000 石後剩 463 石、5,185 金，重載一致。雲端模擬驗證寫入回應遺失重試、第二裝置回讀、唯讀與過期報價拒絕。截圖在 /workspace/shared/downloads/星之旅途-星石換金幣。候選版未公開，未接觸正式玩家資料。
 
+- 26c-1 介面部素材副本分支，中央承辦，director08_10 總監複核、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 和 UI_GUIDELINE 修改 css/design-system-gameplay.css 與 index.html 引用。三關掃蕩啟用時改用淺紫底深字，最暗端對比由 1.28 提升至 10.08。停用手動出戰與掃蕩採共用停用配色、同色鎖頭，分別達 8.65 和 9.20。無新素材，未更改次數、獎勵或玩家進度。
+  - tools/material-expedition-gui-test.py 改用隔離評測存檔與現行每關五次，320×568、390×844、1366×900 檢查九顆按鈕文字與圖示對比、44px 高度、鍵盤、實戰、掃蕩單次與批次、雙分頁與存檔失敗重試。material-expedition-test.mjs 與 side-expeditions-test.mjs 通過。截圖在 /workspace/shared/downloads/星之旅途-素材掃蕩，獨立量測在 /workspace/scratch/sj-week-qa/sweep/post-fix。候選版未公開。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4、17d-2、19g 已驗收未發，下一版累計 7／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4、17d-2、19g、26c-1 已驗收未發，下一版累計 8／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
