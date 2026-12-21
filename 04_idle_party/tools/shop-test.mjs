@@ -163,10 +163,10 @@ try {
   const request = {...start,amount:481,gain:1e9};
   assert.equal(exchange(request).ok,true);
   assert.equal(exchange(request).ok,false);
-  assert.deepEqual(wallet(),{stones:9,coins:start.coins+2405});
+  assert.deepEqual(wallet(),{stones:9,coins:start.coins+4810});
   assert.equal(exchange({...wallet(),amount:10}).ok,false);
   assert.equal(exchange({...wallet(),amount:9}).ok,true);
-  assert.deepEqual(wallet(),{stones:0,coins:start.coins+2450});
+  assert.deepEqual(wallet(),{stones:0,coins:start.coins+4900});
   assert.equal(coinsSession.snapshot().tickets,0);
 } finally {await coinsSession.close();}
 const settled=JSON.parse(storage.get(normalKey));

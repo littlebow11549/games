@@ -79,8 +79,8 @@ try {
   const coins=first.snapshot().coins;
   assert.equal(first.command('exchangeCoins',{amount:100,stones:5000222,coins}).ok,true);
   const archive=await first.prepareMemoryArchive();
-  assert.equal(archive.snapshot.coins,coins+500);
-  assert.equal(snapshot.coins,coins+500);
+  assert.equal(archive.snapshot.coins,coins+1000);
+  assert.equal(snapshot.coins,coins+1000);
   assert.equal(archive.snapshot.stones,5000122);
   assert.equal(snapshot.stones,5000122);
   assert.deepEqual(archive.snapshot.deviceCredits.githubIds,[grant]);

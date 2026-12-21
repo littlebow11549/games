@@ -11,7 +11,7 @@ import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=202
 import {difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261221-R6';
 import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-R6';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
-import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
+import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261221-train3';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-13b';
 import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-13b3';
 import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-13b';
@@ -163,6 +163,14 @@ function normalAttack(state, hero) {
   return hero.attack + hero.level + weaponBonus(state, hero.id) + starPassives(state, hero.id).attack + gearBonus(state, hero.id, 'attack');
 }
 
+export function trainingBlocked(state) {
+  if (state.readOnly) return '另一個分頁正在遠征';
+  if (state.phase === 'battle') return '交戰中，請於整備時訓練';
+  if (state.sideBattle || ['battle','choice'].includes(state.sideRun?.status) ||
+      ['battle','turn'].includes(state.materialRun?.status)) return '副本進行中，請先完成或撤退。';
+  return '';
+}
+
 export function getTrainingQuote(state, id) {
   const profile = byId[id];
   if (!profile || !state.owned.includes(id))
@@ -173,13 +181,103 @@ export function getTrainingQuote(state, id) {
   const cost = atCap ? 0 : hero.xpNext - hero.xp;
   let message = '';
   if (atCap) message = '已達等級上限 Lv.' + MAX_HERO_LEVEL;
-  else if (state.readOnly) message = '另一個分頁正在遠征';
-  else if (state.phase === 'battle') message = '交戰中，請於整備時訓練';
-  else if (state.coins < cost) message = '金幣不足，還差 ' + (cost - state.coins) + ' 枚';
+  else message = trainingBlocked(state) || (state.coins < cost ? '金幣不足，還差 ' + (cost - state.coins) + ' 枚' : '');
   const attack = normalAttack(state, hero);
   return {ok:true, id, name:hero.name, active:Boolean(member), level:hero.level, xp:hero.xp,
     xpNext:hero.xpNext, cost, attack, maxHp:hero.maxHp, nextAttack:atCap ? attack : attack+1,
     nextMaxHp:atCap ? hero.maxHp : hero.maxHp+7, atCap, canTrain:!message, message};
+}
+
+function trainingRow({id,name,level,xp}) {
+  return {id,name,level,xp,targetLevel:level,cost:0};
+}
+
+const validTrainingTarget = level => Number.isSafeInteger(level) && level >= 1 && level <= MAX_HERO_LEVEL;
+const nextTrainingCost = row => xpNeeded(row.targetLevel) - (row.targetLevel === row.level ? row.xp : 0);
+const validTrainingRow = row => validTrainingTarget(row.level) && Number.isSafeInteger(row.xp) &&
+  row.xp >= 0 && (row.level === MAX_HERO_LEVEL ? row.xp === 0 : row.xp < xpNeeded(row.level));
+
+function trainingPlan(state, targetLevel, rows, error = '') {
+  if (!Number.isSafeInteger(state.coins) || state.coins < 0) error = '無法讀取金幣餘額。';
+  const cost = rows.reduce((total,row) => total + row.cost, 0);
+  const levels = rows.reduce((total,row) => total + row.targetLevel - row.level, 0);
+  const remainingLevels = validTrainingTarget(targetLevel)
+    ? rows.reduce((total,row) => total + Math.max(0,targetLevel-row.targetLevel), 0) : 0;
+  let message = error || trainingBlocked(state);
+  if (!message && cost > state.coins) message = '金幣不足，還差 ' + (cost-state.coins) + ' 枚';
+  if (!message && !levels) message = remainingLevels ? '金幣不足以替最低等的隊員升級。' : '已達指定等級。';
+  return {ok:!error,canTrain:!message,message,targetLevel,balance:state.coins,cost,levels,remainingLevels,
+    partyIds:state.party.map(hero => hero.id),rows};
+}
+
+export function getTargetTrainingQuote(state, id, targetLevel) {
+  const member = state.party.find(hero => hero.id === id);
+  const hero = Object.hasOwn(byId,id) && state.owned.includes(id) && (member || makeMember(state,id,-1));
+  const row = hero && trainingRow(hero);
+  let error = '';
+  if (!row) error = '請選擇已招募的隊員';
+  else if (!validTrainingRow(row)) error = '無法讀取隊員目前的等級與經驗。';
+  else if (!validTrainingTarget(targetLevel)) error = '請輸入 1 至 ' + MAX_HERO_LEVEL + ' 的整數等級。';
+  else if (targetLevel < row.level) error = '目標等級不能低於目前等級。';
+  if (!error) {
+    while (row.targetLevel < targetLevel) {
+      row.cost += nextTrainingCost(row);
+      row.targetLevel++;
+    }
+  }
+  const plan = trainingPlan(state,targetLevel,row ? [row] : [],error);
+  const shortfall = plan.ok ? Math.max(0,plan.cost-plan.balance) : 0;
+  const requiredStones = Math.ceil(shortfall/COINS_PER_STONE);
+  const exchange = requiredStones ? coinExchangeQuote(state,requiredStones) : null;
+  return {...plan,id,stoneBalance:state.stones ?? 0,coinsPerStone:COINS_PER_STONE,shortfall,requiredStones,
+    exchangeGain:requiredStones*COINS_PER_STONE,canExchange:Boolean(exchange?.ok && !trainingBlocked(state))};
+}
+
+export function getTeamTrainingQuote(state, targetLevel = MAX_HERO_LEVEL) {
+  const rows = state.party.map(trainingRow);
+  if (!rows.every(validTrainingRow)) return trainingPlan(state,targetLevel,rows,'無法讀取隊員目前的等級與經驗。');
+  if (!validTrainingTarget(targetLevel))
+    return trainingPlan(state,targetLevel,rows,'請輸入 1 至 ' + MAX_HERO_LEVEL + ' 的整數等級。');
+  let budget = state.coins;
+  for (let level=Math.min(...rows.map(row => row.level)); level<targetLevel; level++) {
+    // Stable sort retains the original party slot when equally advanced members cost the same.
+    const lowest = rows.filter(row => row.targetLevel === level).sort((a,b) => nextTrainingCost(a)-nextTrainingCost(b));
+    for (const row of lowest) {
+      const cost = nextTrainingCost(row);
+      if (cost > budget) return trainingPlan(state,targetLevel,rows);
+      budget -= cost;
+      row.cost += cost;
+      row.targetLevel++;
+    }
+  }
+  return trainingPlan(state,targetLevel,rows);
+}
+
+function applyTrainingPlan(state, type, payload) {
+  const quote = type === 'trainTarget'
+    ? getTargetTrainingQuote(state,payload?.id,payload?.targetLevel) : getTeamTrainingQuote(state,payload?.targetLevel);
+  const useStones = payload != null && Object.hasOwn(payload,'exchangeStones');
+  if (useStones && (!quote.canExchange || payload.exchangeStones !== quote.requiredStones))
+    return {...quote,ok:false,canTrain:false,message:'星石補差數量或餘額已變動，請重新確認。'};
+  if (!quote.canTrain && !useStones) return {...quote,ok:false};
+  const changed = !payload || Object.keys(quote).filter(key => key !== 'rows' && key !== 'partyIds')
+    .some(key => quote[key] !== payload[key]) ||
+    !Array.isArray(payload.partyIds) || payload.partyIds.length !== quote.partyIds.length ||
+    quote.partyIds.some((id,i) => id !== payload.partyIds[i]) ||
+    !Array.isArray(payload.rows) || payload.rows.length !== quote.rows.length ||
+    quote.rows.some((row,i) => Object.keys(row).some(key => row[key] !== payload.rows[i]?.[key]));
+  if (changed) return {...quote,ok:false,canTrain:false,message:'隊伍、經驗或金幣已變動，請重新確認養成計畫。'};
+  for (const row of quote.rows) {
+    if (!row.cost) continue;
+    const trainee = state.party.find(hero => hero.id === row.id) || makeMember(state,row.id,-1);
+    giveExperience(state,trainee,row.cost);
+  }
+  if (useStones) state.stones -= quote.requiredStones;
+  state.coins = quote.balance + (useStones ? quote.exchangeGain : 0) - quote.cost;
+  const result = type === 'trainTarget' ? quote.rows[0].name + ' 已升至 Lv.' + quote.targetLevel
+    : '上陣隊伍共提升 ' + quote.levels + ' 級';
+  const exchangeText = useStones ? '已用 ' + quote.requiredStones + ' 星石兌換 ' + quote.exchangeGain + ' 金幣。' : '';
+  return {...quote,ok:true,message:exchangeText + result + '，花費 ' + quote.cost + ' 金幣。'};
 }
 
 export function getMaxTrainingQuote(state, id) {
@@ -753,7 +851,7 @@ function substitute(state, outgoing, id, slot) {
 }
 
 export function act(state, type, payload = {}, random = Math.random, now = Date.now()) {
-  const hero = state.party[payload.slot];
+  const hero = state.party[payload?.slot];
   switch (type) {
     case 'retreatStation': {
       if (state.readOnly || state.sideBattle || state.sideRun || ['battle','turn'].includes(state.materialRun?.status))
@@ -792,6 +890,8 @@ export function act(state, type, payload = {}, random = Math.random, now = Date.
       if (state.enemy.hp <= 0) win(state);
       return success('已施放' + name);
     }
+    case 'trainTarget':
+    case 'trainTeam': return applyTrainingPlan(state,type,payload);
     case 'train': {
       const quote = getTrainingQuote(state, payload.id);
       if (!quote.ok || !quote.canTrain) return fail(quote.message);

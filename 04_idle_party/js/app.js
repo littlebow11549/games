@@ -1,31 +1,32 @@
+import {planTraining} from './training-plan-ui.js?v=20261221-train3';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
-import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
+import {confirmSpend} from './transaction-confirm.js?v=20261221-train3';
 import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
 import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.2';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.2';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-train3';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-art10';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-13b3';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-train3';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b3';
 import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b3';
-import {openSession} from './session.js?v=20261221-13b3';
+import {openSession} from './session.js?v=20261221-train3';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-art10';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-13b3';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-train3';
 import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261221-19g';
-import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-19g';
+import {STONES_PER_DRAW} from './shop.js?v=20261221-train3';
+import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-train3';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
 import {createScene} from './scene.js?v=20261221-art10';
@@ -285,7 +286,7 @@ function paint(view) {
     const powerState=partyV2&&dialogMode==='roster'?JSON.stringify([view.recruitCopies,view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.pendingMainDifficulty,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,rosterQuickReceipt?.teamMessage,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.pendingMainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -490,12 +491,14 @@ function drawDialog(v) {
       else if(lastRosterMarkup!==markup) roster.outerHTML=markup;
       lastRosterMarkup=markup;
       b.scrollTop=scroll;
+      if(rosterQuickReceipt?.teamMessage && b.querySelector('[data-team-receipt]')) b.querySelector('[data-team-receipt]').textContent=rosterQuickReceipt.teamMessage;
       renderPartyOverlay(b,v);
       return;
     }
     const expanded=b.querySelector('.hero-detail')?.dataset.inspected===inspectId?
       [...b.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
     b.innerHTML=formationPreview?.ok?recommendation:renderRoster(v,slot,recommendation,sort,inspectId,showUnowned,detailOpen,expanded);
+    if(rosterQuickReceipt?.teamMessage && b.querySelector('[data-team-receipt]')) b.querySelector('[data-team-receipt]').textContent=rosterQuickReceipt.teamMessage;
     const quickNote=b.querySelector('[data-quick-receipt]');
     if(quickNote && rosterQuickReceipt?.id===inspectId) quickNote.textContent=rosterQuickReceipt.message;
     return;
@@ -637,7 +640,7 @@ function renderPartyOverlay(body,v){
   if(!detailOpen){if(modal.open)modal.close();return;}
   const expanded=modal.querySelector('.hero-detail')?.dataset.inspected===inspectId?
     [...modal.querySelectorAll('[data-detail-fold][open]')].map(d=>d.dataset.detailFold):[];
-  const next=renderHeroOverlay(v,inspectId,expanded,role07);
+  const next=renderHeroOverlay(v,inspectId,expanded,role07,slot);
   const dirty=modal._rendered!==next || modal._receipt!==rosterQuickReceipt;
   if(dirty){
     const focused=modal.contains(document.activeElement)?document.activeElement:null;
@@ -802,6 +805,14 @@ document.addEventListener('click',async event=>{
     detail?.focus({preventScroll:true});
     detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
   }
+  else if (btn.hasAttribute('data-train-team') && dialogMode==='roster') {
+    const quote=await planTraining(session.snapshot(),null,btn);
+    if(!quote || dialogMode!=='roster' || !el('panel').open)return;
+    const outcome=session.command('trainTeam',quote);
+    rosterQuickReceipt={teamMessage:outcome.message};
+    paint(session.snapshot());
+    el('panel-body').querySelector('[data-train-team]')?.focus({preventScroll:true});
+  }
   else if (btn.dataset.quickTrain || btn.dataset.quickSingle || btn.dataset.quickGear) {
     const single=Boolean(btn.dataset.quickSingle);
     const id=btn.dataset.quickSingle || btn.dataset.quickTrain || btn.dataset.quickGear;
@@ -810,15 +821,15 @@ document.addEventListener('click',async event=>{
         view.readOnly || view.phase==='battle' || view.sideRun?.status==='battle' || view.materialRun?.status==='battle') return;
     let result;
     if (single || btn.dataset.quickTrain) {
-      const quote=single ? getTrainingQuote(view,id) : getMaxTrainingQuote(view,id);
-      if (!quote.ok || !quote.canTrain) return;
-      const accepted=await confirmSpend({title:single?'確認升一級？':'確認一鍵升級？',subject:quote.name,
-        outcome:'升至 Lv. '+money(single?quote.level+1:quote.targetLevel),cost:quote.cost,balance:view.coins,
+      const quote=single ? await planTraining(view,id,btn) : getMaxTrainingQuote(view,id);
+      if (!quote?.ok || !(quote.canTrain || quote.exchangeStones)) return;
+      const accepted=single || await confirmSpend({title:'確認一鍵升級？',subject:quote.name,
+        outcome:'升至 Lv. '+money(quote.targetLevel),cost:quote.cost,balance:view.coins,
         currency:'金幣',action:'確認養成',trigger:btn});
       if(!accepted || dialogMode!=='roster' || !el('panel').open || !detailOpen || inspectId!==id)return;
       const updated=session.snapshot();
       if(updated.sideRun?.status==='battle' || updated.materialRun?.status==='battle')return;
-      result=session.command(single?'train':'trainMax',quote);
+      result=session.command(single?'trainTarget':'trainMax',quote);
     } else {
       result=session.command('autoEquip',{heroIds:[id]});
     }
@@ -883,6 +894,12 @@ document.addEventListener('click',async event=>{
   else if (btn.dataset.ticketDraw && dialogMode==='draw' && drawCurrency==='ticket') act('draw',{count:Number(btn.dataset.ticketDraw),weekId:btn.dataset.weekId});
   else if (btn.dataset.stoneDraw && (dialogMode!=='draw' || drawCurrency==='stone')) act('stoneDraw',{count:Number(btn.dataset.stoneDraw),weekId:btn.dataset.weekId});
   else if(btn.id==='dismiss')el('panel').close();
+  else if(btn.dataset.swap && dialogMode==='roster' && detailOpen && inspectId===btn.dataset.swap){
+    const partyIds=session.snapshot().party.map(h=>h.id);
+    closePartyOverlay();
+    act('swap',{slot,id:inspectId,partyIds});
+    el('panel-body').querySelector('[data-slot-select="'+slot+'"]')?.focus();
+  }
   else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);detailOpen=false;inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
   else if(btn.hasAttribute('data-auto-preview')){
     const view=session.snapshot();

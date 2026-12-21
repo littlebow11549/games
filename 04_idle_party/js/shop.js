@@ -20,7 +20,7 @@ export function topUp(state, id) {
   return {ok:true, message:'領取完成，' + pack.stones.toLocaleString('zh-TW') + ' 星石已入帳。實際扣款 NT$0。'};
 }
 
-export const COINS_PER_STONE = 5;
+export const COINS_PER_STONE = 10;
 
 export function coinExchangeQuote({stones, coins, readOnly}, amount) {
   if (readOnly) return {ok:false, message:'此分頁僅供查看，請回到可操作的分頁兌換。'};

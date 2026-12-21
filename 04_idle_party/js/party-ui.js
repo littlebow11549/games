@@ -1,10 +1,11 @@
+import {planTraining,teamTrainingButton} from './training-plan-ui.js?v=20261221-train3';
 import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
 import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-13b3';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
 import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, MAX_HERO_LEVEL, ROSTER} from './model.js?v=20261221-13b3';
+import {canPlaceMember, trainingBlocked, getTrainingQuote, getMaxTrainingQuote, MAX_HERO_LEVEL, ROSTER} from './model.js?v=20261221-train3';
 
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-R6';
@@ -38,9 +39,9 @@ function renderHealingValue(hero,v) {
     '<ul>'+skills.map(skill=>'<li><b>'+skill.name+'<span>冷卻 '+Math.max(1,skill.cooldown+adjust)+' 秒</span></b><small>'+skill.description+'</small></li>').join('')+'</ul>'+
     '<p><b>'+passive.name+'</b>　'+passive.description+'</p></section>';
 }
-function trainingButtons(id, disabled) {
-  const state = disabled ? ' disabled' : '';
-  return '<button type="button" data-quick-single="'+id+'"'+state+'>升一級</button>'+
+function trainingButtons(id, blocked, q) {
+  const state = blocked || !q.canTrain ? ' disabled' : '';
+  return '<button type="button" data-quick-single="'+id+'"'+(blocked||q.atCap?' disabled':'')+'>指定升級</button>'+
     '<button type="button" data-quick-train="'+id+'"'+state+'>一鍵升級</button>';
 }
 function renderHeroDetail(v,hero,q,expanded,overlay=false) {
@@ -62,7 +63,7 @@ function renderHeroDetail(v,hero,q,expanded,overlay=false) {
     '<h3 id="hero-detail-title" tabindex="-1">'+hero.name+'</h3><small>'+(owned?'Lv.'+q.level+' · '+collection:'尚未招募')+'</small></div>'+
     '<button type="button" data-close-hero-detail aria-label="關閉角色詳情">×</button></header>'+
     (owned?'<div class="hero-detail-quick atlas-commands" aria-label="角色快捷操作">'+
-      trainingButtons(hero.id,blocked||!q.canTrain)+
+      trainingButtons(hero.id,trainingBlocked(v),q)+
       '<button type="button" data-quick-gear="'+hero.id+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>'+
       '<p class="hero-detail-quick-note" data-quick-receipt role="status">'+quickReason+'</p>':'')+
     power+(overlay?renderHealingValue(hero,v):'')+(owned?'<section class="hero-detail-stars" aria-label="突破 '+stars+' 星"><header><h4>目前突破</h4><strong>'+stars+
@@ -76,7 +77,7 @@ function renderHeroDetail(v,hero,q,expanded,overlay=false) {
 }
 const role07Safe=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const role07Mark={primary:'一',secondary:'二',ultimate:'奧',passive:'被'};
-function renderRole07(v,hero,q,expanded) {
+function renderRole07(v,hero,q,expanded,slot) {
   const e=role07Safe, owned=q.ok;
   const blocked=v.readOnly||v.phase==='battle'||v.sideRun?.status==='battle'||v.materialRun?.status==='battle';
   const reason=blocked?(v.readOnly?'目前為唯讀，無法變更。':'戰鬥中，請於整備時調整。'):q.message;
@@ -97,18 +98,20 @@ function renderRole07(v,hero,q,expanded) {
       '<section class="role07-skills" aria-label="角色招式"><h4>角色技能</h4><div class="role07-skill-row">'+talent.map(skill=>'<button type="button" aria-label="'+e(skill.name)+'" aria-pressed="false" data-role-skill="'+e(skill.id)+'" data-role-skill-name="'+e(skill.name)+'">'+
       (renderSkillIcon(hero.id,skill.id)||'<span aria-hidden="true">'+role07Mark[skill.id]+'</span>')+'</button>').join('')+
       '</div><p data-role-skill-name-readout aria-live="polite"></p></section></div><p data-role-tab-panel="pet" hidden class="role07-pet">靈寵位置預留</p></div>'+
-    (owned?'<div class="role07-actions">'+trainingButtons(e(hero.id),blocked||!q.canTrain)+'<button type="button" data-quick-gear="'+e(hero.id)+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>':'')+
+    (owned?'<div class="role07-actions">'+trainingButtons(e(hero.id),trainingBlocked(v),q)+'<button type="button" data-quick-gear="'+e(hero.id)+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>':'')+
     '</div></div>'+
     (owned?renderRoleEquipmentRail(v,hero,blocked)+'<p class="role07-receipt" data-quick-receipt role="status">'+e(reason ?? '')+'</p>':'<p class="role07-receipt">尚未招募，沒有突破進度或穿戴裝備。</p>')+
+    (canPlaceMember(v,hero.id,slot)?'<button type="button" class="ds-action ds-action--quiet" data-swap="'+e(hero.id)+'">'+
+      (q.active?'對調':'換入')+(slot<2?'前排':'後排')+(slot%2+1)+' · '+e(v.party[slot].name)+'</button>':'')+
     renderHealingValue(hero,v)+
     '<details class="hero-detail-extra" data-detail-fold="skills"'+open('skills')+'><summary>招式說明</summary><div class="atlas-skill">'+renderSkillBook(hero,starPassives(v,hero.id).cooldown)+'</div></details>'+
     (owned?'<details class="hero-detail-extra" data-detail-fold="stars"'+open('stars')+'><summary>突破效果 · '+stars+' 星</summary><p>'+(nextCopies?'距 '+(stars+1)+' 星還差 '+Math.max(0,nextCopies-copies)+' 張':'同角色累計招募 '+copies+' 張')+'</p>'+renderBreakthrough(v,hero)+'</details>':'')+'</section>';
 }
-export function renderHeroOverlay(v,id,expanded=[],role07=false) {
+export function renderHeroOverlay(v,id,expanded=[],role07=false,slot) {
   const hero=ROSTER.find(h=>h.id===id);
   if(!hero)return '';
   const quote=getTrainingQuote(v,id);
-  return role07?renderRole07(v,hero,quote,expanded):renderHeroDetail(v,hero,quote,expanded,true);
+  return role07?renderRole07(v,hero,quote,expanded,slot):renderHeroDetail(v,hero,quote,expanded,true);
 }
 export function renderRoster(v, slot, recommendation, sort, selectedId, showUnowned, detailOpen=false, expanded=[],overlay=false) {
   const seat=v.party[slot];
@@ -126,6 +129,7 @@ export function renderRoster(v, slot, recommendation, sort, selectedId, showUnow
   return '<div class="atlas sj-roster">'+portraitHeader(hero,q,v,rosterIdentity(hero,q,recommendation))+'<div class="atlas-seats" aria-label="選擇編隊席位">'+seats+'</div>'+
     '<section class="atlas-sheet">'+
     (overlay?'<div class="squad-power"><span>隊伍戰力</span><strong data-squad-power="'+total+'">'+num(total)+'</strong><small>上陣合計・治療 '+healers+' 位</small></div>':'')+
+    teamTrainingButton(v)+'<p role="status" data-team-receipt></p>'+
     '<div class="ds-roster-tools"><label class="roster-filter"><input type="checkbox" data-party-unowned '+(showUnowned?'checked':'')+'><span class="ds-filter-mark" aria-hidden="true"></span><span>顯示未招募隊員</span></label><label class="atlas-sort"><select aria-label="隊員排序" data-party-sort><option value="rarity" '+(sort==='rarity'?'selected':'')+'>持有優先・稀有度</option><option value="level" '+(sort==='level'?'selected':'')+'>持有優先・等級</option></select></label></div><div class="atlas-title"><h3>✦　隊員卡冊</h3><small>持有 '+capacity.used+'／'+capacity.limit+' 人</small></div><p class="party-drag-help">'+(locked?'目前無法換人':'手機長按已招募的隊員卡，或用滑鼠拖曳，放到上方同排席位。')+'</p><div class="atlas-grid">'+cards+'</div>'+
     (overlay?'':detailOpen?renderHeroDetail(v,hero,q,expanded):'<div id="hero-detail" hidden></div>')+'</section></div>';
 }
@@ -151,43 +155,49 @@ export function mountTraining(root, view, preferredId, session) {
     if(!q.ok)return;
     const hero=ROSTER.find(h=>h.id===selected);
     if(q.atCap) pending=null;
-    const signature=[selected,q.level,q.xp,q.attack,q.maxHp,q.canTrain,q.message,v.coins,v.rates.xpPerHour,pending?.id,receipt].join('|');
+    const signature=[selected,q.level,q.xp,q.attack,q.maxHp,q.canTrain,q.message,v.coins,v.readOnly,v.phase,v.sideRun?.status,v.materialRun?.status,v.rates.xpPerHour,pending?.id,receipt].join('|');
     if(signature===last)return;
     last=signature;
     root.querySelector('.train-hero').innerHTML=portraitHeader(hero,q,v);
     const goal=[10,30,60,100,150,180,200,250,MAX_HERO_LEVEL].find(l=>l>q.level);
     const rate=v.rates.xpPerHour * (1 + starPassives(v,hero.id).idleXp);
     const target = pending?.targetLevel ?? Math.min(q.level + 1, MAX_HERO_LEVEL);
-    const confirmation = pending?.levels
+    const confirmation = pending
       ? '連升 ' + num(pending.levels) + ' 級至 Lv.' + num(target) + '，花費 ' + num(pending.cost) +
         ' 金幣（餘額 ' + num(pending.balance - pending.cost) + '）。'
-      : pending ? '花費 ' + num(pending.cost) + ' 金幣，讓' + hero.name + '升到 Lv.' + target + '？' : '';
+      : '';
+    const locked=trainingBlocked(v);
     const bulkButton = '<button class="train-buy" data-train-max ' +
       (q.canTrain ? '' : 'disabled') + '>一鍵升級</button>';
     const stat = (value,next) => q.atCap ? num(value) : num(value)+' → '+num(next);
-    detail.innerHTML='<div class="atlas-title"><h3>升級進度</h3><b>Lv. '+(q.atCap?num(q.level)+' · 滿級':stat(q.level,target))+'</b></div>'+
+    detail.innerHTML='<div class="atlas-title"><h3>'+(q.atCap?'升級進度':pending?'一鍵升級':'下一級預覽')+'</h3><b>Lv. '+(q.atCap?num(q.level)+' · 滿級':stat(q.level,target))+'</b></div>'+
       (q.atCap?'':'<progress aria-label="角色升級經驗" max="'+q.xpNext+'" value="'+q.xp+'"></progress><div class="train-progress"><span>'+num(q.xp)+' / '+num(q.xpNext)+' 經驗</span><span>里程目標 Lv.'+num(goal)+'</span></div>')+
       '<div class="train-stats"><div><small>普攻</small><b>'+stat(q.attack,pending?.targetAttack ?? q.nextAttack)+'</b></div><div><small>最大生命</small><b>'+stat(q.maxHp,pending?.targetMaxHp ?? q.nextMaxHp)+'</b></div></div>'+
       '<p class="train-info">'+(q.atCap?'已達本期等級上限，仍可透過突破或裝備提升戰力。':!q.active?'候補可用金幣訓練，上陣後開始累積熟路經驗。':rate?'上陣歷練每小時 +'+num(rate)+' 經驗。離線最多累積 12 小時。':'通過第一座 100 m 路碑，解鎖掛網與離線歷練。')+'</p>'+
       '<div class="train-wallet">持有金幣 <b>'+num(v.coins)+'</b></div>'+
       (pending?'<div class="train-confirm"><p>'+confirmation+'</p><button data-train-approve>確認升級</button><button data-train-cancel>取消</button></div>':
-      '<button class="train-buy" data-train-request '+(q.canTrain?'':'disabled')+'>升一級'+(q.atCap?'':'　◆ '+num(q.cost))+'</button>'+bulkButton+(q.message?'<small class="train-reason">'+q.message+'</small>':''));
+      '<button class="train-buy" data-train-request '+(locked||q.atCap?'disabled':'')+'>指定升級</button>'+bulkButton+teamTrainingButton(v)+(q.message?'<small class="train-reason">'+q.message+'</small>':''));
     summary.textContent=receipt;
   }
   select.onchange=()=>{selected=select.value;pending=null;receipt='';update(session.snapshot());};
-  detail.onclick=event=>{
+  detail.onclick=async event=>{
     const b=event.target.closest('button');
     if(!b||b.disabled)return;
-    if(b.hasAttribute('data-train-request') || b.hasAttribute('data-train-max')){
-      const q=b.hasAttribute('data-train-max') ? getMaxTrainingQuote(session.snapshot(),selected) : getTrainingQuote(session.snapshot(),selected);
+    const team=b.hasAttribute('data-train-team');
+    if(team||b.hasAttribute('data-train-request')){
+      const quote=await planTraining(session.snapshot(),team?null:selected,b);
+      if(!quote||!detail.isConnected)return;
+      receipt=session.command(team?'trainTeam':'trainTarget',quote).message;
+    }else if(b.hasAttribute('data-train-max')){
+      const q=getMaxTrainingQuote(session.snapshot(),selected);
       if(q.canTrain){pending=q;receipt='';}
     }else if(b.hasAttribute('data-train-approve')&&pending){
       const quote=pending;
       pending=null;
-      receipt=session.command(quote.levels ? 'trainMax' : 'train',quote).message;
+      receipt=session.command('trainMax',quote).message;
     }else if(b.hasAttribute('data-train-cancel')){pending=null;}
     update(session.snapshot());
-    detail.querySelector(pending?'[data-train-approve]':'[data-train-request]')?.focus({preventScroll:true});
+    detail.querySelector(pending?'[data-train-approve]':team?'[data-train-team]':'[data-train-request]')?.focus({preventScroll:true});
   };
   update(view);
   return {update,get confirming(){return Boolean(pending);}};

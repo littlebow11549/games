@@ -198,6 +198,6 @@ test('a second device restores both exchanged balances after a lost acknowledgem
   const {cache:second}=service.store('B','device-B');
   await second.open();
   assert.equal(second.read().stones,4999000);
-  assert.equal(second.read().coins,wallet.coins+5000);
+  assert.equal(second.read().coins,wallet.coins+10000);
   assert.equal(service.version,2);
 });

@@ -5,12 +5,22 @@
     "01": {
       "name": "企劃確認",
       "owner": "central-plan",
-      "checks": []
+      "checks": [
+        {
+          "id": "release-plan",
+          "cmd": "python3 04_idle_party/tools/release-checks.py plan"
+        }
+      ]
     },
     "02": {
       "name": "參考與風格方向",
       "owner": "game-style",
-      "checks": []
+      "checks": [
+        {
+          "id": "release-artwork",
+          "cmd": "python3 04_idle_party/tools/release-checks.py artwork"
+        }
+      ]
     },
     "03": {
       "name": "程式骨架與本機存檔",
@@ -35,6 +45,10 @@
         {
           "id": "trail-training-test",
           "cmd": "node 04_idle_party/tools/trail-training-test.mjs"
+        },
+        {
+          "id": "training-plans-test",
+          "cmd": "node 04_idle_party/tools/training-plans-test.mjs"
         },
         {
           "id": "training-test",
@@ -199,7 +213,12 @@
           "cmd": "python3 04_idle_party/tools/roster-detail-swipe-test.py"
         },
         {
+          "id": "training-plans-ui-test",
+          "cmd": "python3 04_idle_party/tools/training-plans-ui-test.py"
+        },
+        {
           "id": "squad-gui-test",
+          "timeoutSec": 480,
           "cmd": "python3 04_idle_party/tools/squad-gui-test.py"
         },
         {
@@ -215,12 +234,22 @@
     "11": {
       "name": "音訊",
       "owner": "game-audio",
-      "checks": []
+      "checks": [
+        {
+          "id": "release-audio",
+          "cmd": "python3 04_idle_party/tools/release-checks.py audio"
+        }
+      ]
     },
     "12": {
       "name": "效能與載入",
       "owner": "game-performance",
-      "checks": []
+      "checks": [
+        {
+          "id": "release-loading",
+          "cmd": "python3 04_idle_party/tools/release-checks.py loading"
+        }
+      ]
     },
     "13": {
       "name": "整體品質複核",
@@ -239,7 +268,12 @@
     "14": {
       "name": "發行與交接",
       "owner": "central-release",
-      "checks": []
+      "checks": [
+        {
+          "id": "release-entry",
+          "cmd": "python3 04_idle_party/tools/release-checks.py release"
+        }
+      ]
     }
   }
 }

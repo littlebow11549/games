@@ -143,14 +143,15 @@ def training(page, base, key, width):
     select.select_option('runner')
     for action,cost,level in [('[data-train-request]',2,299),('[data-train-max]',458473,300)]:
         panel.locator(action).click()
-        expect(panel.locator('.train-confirm p')).to_contain_text(f'{cost:,}')
-        expect(panel.locator('.train-confirm p')).to_contain_text(f'Lv.{level}')
-        panel.locator('[data-train-cancel]').click()
+        prompt=confirm if action=='[data-train-request]' else panel.locator('.train-confirm')
+        expect(prompt).to_contain_text(f'{cost:,}')
+        expect(prompt).to_contain_text(f'Lv.{level}')
+        prompt.locator('[data-train-cancel], [value=cancel]').click()
         verify_money(page,key,balance)
         panel.locator(action).click()
         if level==300:
             capture(page,width,'候補升到300確認')
-        panel.locator('[data-train-approve]').click()
+        prompt.locator('[data-train-approve], [data-confirm-action]').click()
         balance-=cost
         verify_money(page,key,balance)
         assert snapshot(page,key)['training']['runner']=={'level':level,'xp':0}

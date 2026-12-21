@@ -8,4 +8,4 @@
 
 ## 交付索引
 
-素材 25-5A 至 D 已接入本機候選，未公開，待玩家審閱。四張 1254×1254 PNG 原稿在 04_idle_party/assets/source/pic/expedition-25e。16 張分件置於 assets/runtime/pic/expedition-25e，由 js/scene.js 呼叫 js/expedition-landscape.js 依目前地區取圖。製作提示、原名、格位、雜湊及檔案大小見 [圖集索引](../../04_idle_party/assets/records/idle_party_expedition-25e.json)，重製與驗收見 [25-5 交接](../handoffs/2026-12-21-star-journey-fields.md)。
+素材 25-5A 至 D 已接入 R6.3，待玩家審閱。四張 1254×1254 PNG 原稿在 04_idle_party/assets/source/pic/expedition-25e。16 張分件置於 assets/runtime/pic/expedition-25e，由 js/scene.js 呼叫 js/expedition-landscape.js 依目前地區取圖。製作提示、原名、格位、雜湊及檔案大小見 [圖集索引](../../04_idle_party/assets/records/idle_party_expedition-25e.json)，重製與驗收見 [25-5 交接](../handoffs/2026-12-21-star-journey-fields.md)。

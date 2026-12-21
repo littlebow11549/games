@@ -24,7 +24,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
    p.goto(f'http://127.0.0.1:{server.server_port}/');register_for_test(p)
    p.locator('#entry-go').click()
    if p.get_by_role('button',name='帶隊出發').is_visible():p.get_by_role('button',name='帶隊出發').click()
-   if p.locator('#pause').is_enabled():p.locator('#pause').click()
+   expect(p.locator('#pause')).to_be_enabled();p.locator('#pause').click();expect(p.locator('#start')).to_be_visible()
    p.locator('.station-trigger').click()
    nav=p.locator('nav.station')
    buttons=nav.locator('button');assert buttons.all_text_contents()==names
@@ -52,8 +52,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as serve
    panel.locator('[data-open="material"]').click()
    panel.locator('.mat-links [data-open="training"]').click()
    expect(panel).to_have_attribute('data-screen','training')
-   panel.locator('[data-train-request]').click();expect(panel.locator('[data-train-approve]')).to_be_visible()
-   panel.locator('[data-train-cancel]').click()
+   panel.locator('[data-train-request]').click();expect(p.locator('#transaction-confirm [data-confirm-action]')).to_be_visible()
+   p.locator('#transaction-confirm [value=cancel]').click()
    panel.locator('[data-destination="expeditions"]').click();expect(panel).to_have_attribute('data-screen','expeditions')
    panel.locator('[data-open="material"]').click();expect(panel).to_have_attribute('data-screen','material')
    start=panel.locator('[data-mat="materialStart"]:enabled').first

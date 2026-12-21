@@ -1,0 +1,42 @@
+#panel [data-train-team] {
+  width:100%; min-height:46px; margin:6px 0; font-size:1rem; font-weight:900;
+}
+#panel [data-team-receipt] {margin:4px 0 10px; color:#552451; font-weight:700}
+#panel [data-team-receipt]:empty {display:none}
+#transaction-confirm.training-plan {width:min(410px,calc(var(--frame-width) - 16px));max-height:calc(var(--frame-height) - 16px);overscroll-behavior:contain}
+#transaction-confirm.training-plan .ds-confirm-body {padding:12px}
+#transaction-confirm.training-plan #transaction-outcome {margin-bottom:10px;font-size:.91rem}
+#transaction-confirm.training-plan .ds-confirm-quote {margin:10px 0}
+.level-plan {font-size:.9rem;font-variant-numeric:tabular-nums}
+.level-picker,.level-presets,.level-rows>div {display:grid;align-items:center;gap:6px}
+.level-picker {grid-template-columns:1fr 44px minmax(58px,.9fr) 44px}
+.level-picker label {font-weight:800}
+#transaction-confirm .level-plan :is(button,input) {
+  min-width:0; min-height:44px; padding:2px; border:1px solid #ab96bf; border-radius:10px;
+  background:#423557; color:#fff5ff; font-size:1rem; font-weight:800; text-align:center;
+}
+#transaction-confirm .level-plan button:disabled {opacity:.55}
+#transaction-confirm .level-plan button:active:not(:disabled) {background:#605080}
+#transaction-confirm .level-plan input {background:#1c1628;color:#ffdf91;font-size:1.25rem}
+#transaction-confirm .level-plan :focus-visible {outline:2px solid #64e9cb;outline-offset:1px}
+.level-presets {margin:6px 0 0;grid-template-columns:repeat(3,1fr)}
+.level-rows:not(:empty) {margin-top:10px;padding:0 8px;background:#21192d;color:#fff6fc;border-radius:10px}
+.level-rows>div {grid-template-columns:30px 1fr auto; padding:6px 0}
+.level-rows>div+div {border-top:1px solid #594965}
+.level-rows img {width:30px;height:30px;object-fit:cover;border-radius:6px;grid-row:1/3}
+.level-rows span {grid-row:1/3;line-height:1.3;font-weight:700}
+.level-rows b,.level-rows small {text-align:right;grid-column:3}
+.level-rows b {color:#9cf8df}
+.level-rows small {color:#ecdbf5;margin-top:-5px}
+#level-hint {margin:8px 0;line-height:1.45}
+#level-hint.is-short {color:#ffe0a3}
+#level-hint:empty {display:none}
+@media(max-height:670px){
+  #transaction-confirm.training-plan .dialog-head {padding:6px 12px}
+  #transaction-confirm.training-plan .ds-confirm-body {padding:8px}
+  #transaction-confirm.training-plan .ds-confirm-quote>div {padding:4px}
+  .level-rows>div {padding:3px 0;line-height:1.15}
+  .level-rows img {width:26px;height:26px}
+}
+
+#hero-detail-modal [data-swap] {display:block;width:calc(100% - 20px);min-height:44px;margin:8px 10px;white-space:normal}

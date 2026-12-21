@@ -5,7 +5,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
-from registration_fixture import register_for_test
+from urllib.parse import urlsplit
+from registration_fixture import isolate_device_endpoints, register_for_test
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -14,8 +15,20 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
-def party(page):
-    return page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1')).party.map(h=>h.id)")
+def snapshot(page, key):
+    return page.evaluate('key=>JSON.parse(localStorage[key]).snapshot', key)
+
+
+def party(page, key):
+    return [member['id'] for member in snapshot(page, key)['party']]
+
+
+def slot(index):
+    return f'[data-slot-select="{index}"]'
+
+
+def card(hero):
+    return f'[data-inspect="{hero}"]'
 
 
 def center(locator):
@@ -64,7 +77,10 @@ def drag(page, source, dest, touch=False, cancel=False):
 def test(browser, base, touch):
     context=browser.new_context(viewport={'width':390 if touch else 1100,'height':844},
                                 is_mobile=touch,has_touch=touch,device_scale_factor=1)
+    origin = urlsplit(base).netloc
+    context.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc==origin else route.abort())
     page=context.new_page()
+    isolate_device_endpoints(page)
     try:
         # Direct access to the ordinary roster with no dev or preview flags.
         page.goto(base+'?screen=roster')
@@ -74,60 +90,81 @@ def test(browser, base, touch):
         expect(box).not_to_be_checked()
         expect(cards).to_have_count(5)
         expect(page.locator('.atlas-card[data-rank=RAINBOW]')).to_have_count(0)
-        initial=party(page)
-        state=page.evaluate("localStorage.getItem('idle_party.save.season-r3.v1')")
+        uid=page.locator('#station-public-uid').input_value()
+        key='idle_party.save.season-r6.v1.'+uid
+        state=snapshot(page,key)
+        assert state['deviceUid']==uid and state['season']=='r6'
+        initial=party(page,key)
+        assert initial==state['starterIds'][:4] and len(set(state['owned']))==5
+        reserve=state['starterIds'][4]
+        roster=page.evaluate("async()=>Object.fromEntries((await import('./js/model.js')).ROSTER.map(h=>[h.id,h.row]))")
+        assert len(roster)==36
+        first=0 if roster[reserve]=='front' else 2
+        alternate=first+1
+        invalid=2 if first==0 else 0
+        replaced=initial.copy();replaced[first]=reserve
+        switched=replaced.copy();switched[first],switched[alternate]=switched[alternate],switched[first]
         box.check()
-        expect(cards).to_have_count(13)
+        expect(cards).to_have_count(len(roster))
         page.locator('[data-inspect=queen]').click()
-        expect(page.locator('.atlas-lead')).to_have_attribute('data-hero','queen')
+        expect(page.locator('#hero-detail-modal [data-inspected]')).to_have_attribute('data-inspected','queen')
+        page.locator('#hero-detail-modal [data-close-hero-detail]').click()
         box.uncheck()
         expect(cards).to_have_count(5)
         expect(page.locator('.atlas-lead')).to_have_attribute('data-hero',initial[0])
-        assert page.evaluate("localStorage.getItem('idle_party.save.season-r3.v1')")==state
+        current=snapshot(page,key)
+        assert {k:v for k,v in current.items() if k!='savedAt'}=={k:v for k,v in state.items() if k!='savedAt'}
         box.check()
         page.reload()
         expect(box).to_be_checked()
-        expect(cards).to_have_count(13)
+        expect(cards).to_have_count(len(roster))
         box.uncheck()
-        drag(page,'[data-inspect=runner]','[data-slot-select="2"]',touch)
-        assert party(page)==initial
-        drag(page,'[data-inspect=runner]','[data-slot-select="0"]',touch,cancel=True)
-        assert party(page)==initial
+        drag(page,card(reserve),slot(invalid),touch)
+        assert party(page,key)==initial
+        drag(page,card(reserve),slot(first),touch,cancel=True)
+        assert party(page,key)==initial
         if touch:
             # A normal vertical swipe on an owned card scrolls instead of picking it up.
             surface=page.locator('#panel-body')
             surface.evaluate('el=>el.scrollTop=100')
-            tile=page.locator('[data-inspect=runner]')
+            tile=page.locator(card(reserve))
             tile.scroll_into_view_if_needed()
-            start=surface.evaluate('el=>el.scrollTop')
+            start, limit = surface.evaluate('el=>[el.scrollTop,el.scrollHeight-el.clientHeight]')
+            # A random fifth starter may sort on the last row. Swipe toward the side
+            # with enough remaining scroll instead of pushing against the bottom.
+            direction = -1 if limit-start >= 80 else 1
+            assert max(start,limit-start)>=80
             x,y=center(tile)
             gesture=context.new_cdp_session(page)
-            for kind, dy in [('touchStart',0),('touchMove',-20),('touchMove',-50),('touchMove',-85),('touchEnd',0)]:
+            for kind, dy in [('touchStart',0),('touchMove',20*direction),('touchMove',50*direction),('touchMove',85*direction),('touchEnd',0)]:
                 points=[] if kind=='touchEnd' else [{'x':x,'y':y+dy,'id':1}]
                 gesture.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':points})
             gesture.detach()
-            page.wait_for_function('v=>document.querySelector("#panel-body").scrollTop>v+15',arg=start)
+            page.wait_for_function('([start,d])=>(start-document.querySelector("#panel-body").scrollTop)*d>15',arg=[start,direction])
             expect(page.locator('.party-drag-token')).to_have_count(0)
-            assert party(page)==initial
+            assert party(page,key)==initial
             # Stop inertia by deliberately tapping the visible sorting label.
             page.locator('.atlas-title h3').tap()
         # Count successful persistence writes made by the next actual drop.
-        page.evaluate("""() => {window.rosterWrites=0; const store=Storage.prototype.setItem;
-          Storage.prototype.setItem=function(k,v){if(k==='idle_party.save.season-r3.v1')window.rosterWrites++;return store.call(this,k,v)}}""")
-        drag(page,'[data-inspect=runner]','[data-slot-select="0"]',touch)
-        assert party(page)==['runner','bear','flag','medic']
+        # R6 acknowledgments can also rewrite the cache. A gameplay write advances its serial.
+        page.evaluate("""key=>{window.rosterWrites=0; const store=Storage.prototype.setItem;
+          Storage.prototype.setItem=function(k,v){if(k===key && JSON.parse(v).serial > JSON.parse(this.getItem(k)).serial)
+            window.rosterWrites++;return store.call(this,k,v)}}""",key)
+        drag(page,card(reserve),slot(first),touch)
+        assert party(page,key)==replaced
         assert page.evaluate('window.rosterWrites')==1
-        drag(page,'[data-slot-select="0"]','[data-slot-select="1"]',touch)
-        assert party(page)==['bear','runner','flag','medic']
-        drag(page,'[data-inspect=bear]','[data-slot-select="1"]',touch)
-        assert party(page)==['runner','bear','flag','medic']
-        # Accessible keyboard alternative uses the same swap command.
-        page.locator('[data-slot-select="0"]').press('Enter')
-        page.locator('[data-swap="pot"]').press('Enter')
-        assert party(page)==initial
+        drag(page,slot(first),slot(alternate),touch)
+        assert party(page,key)==switched
+        drag(page,card(initial[alternate]),slot(alternate),touch)
+        assert party(page,key)==replaced
+        # Restore the original party solely with keyboard actions.
+        page.locator(slot(first)).press('Enter')
+        page.locator(card(initial[first])).press('Enter')
+        page.locator(f'[data-swap="{initial[first]}"]').press('Enter')
+        assert party(page,key)==initial
         page.reload()
         expect(box).not_to_be_checked()
-        assert party(page)==initial
+        assert party(page,key)==initial
         # Independent tabs see the preference change without changing the party.
         other=context.new_page()
         other.goto(base+'?screen=roster')
@@ -135,8 +172,8 @@ def test(browser, base, touch):
         expect(other_box).not_to_be_checked()
         other_box.check()
         expect(box).to_be_checked()
-        expect(cards).to_have_count(13)
-        assert party(page)==initial
+        expect(cards).to_have_count(len(roster))
+        assert party(page,key)==initial
         other.close()
         page.goto(base+'?preview=1&screen=roster')
         register_for_test(page)
@@ -148,7 +185,7 @@ def test(browser, base, touch):
         page.reload()
         expect(box).not_to_be_checked()
         box.check()
-        expect(cards).to_have_count(13)
+        expect(cards).to_have_count(len(roster))
         print('PASS:', 'touch' if touch else 'mouse', 'owned filter, persistence, tabs, keyboard, cancel, same-row swaps and one save per drop')
     finally:
         context.close()

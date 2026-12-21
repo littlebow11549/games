@@ -2,7 +2,7 @@
   "ticket": "25-5",
   "source": "OpenAI image_gen",
   "date": "2026-12-21",
-  "status": "候選版本機驗證，未公開，待玩家審閱",
+  "status": "R6.3 已接入，待玩家審閱",
   "entry": [
     "js/scene.js",
     "js/expedition-landscape.js"

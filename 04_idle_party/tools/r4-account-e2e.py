@@ -455,12 +455,12 @@ def run(browser, port, base):
         training=a.page.locator('#panel')
         training.locator('.train-select select').select_option(trainee)
         training.locator('[data-train-request]').click()
-        expect(training.locator('.train-confirm')).to_contain_text('15 金幣')
-        training.locator('[data-train-approve]').click()
+        expect(a.page.locator('#transaction-confirm [data-confirm-cost]')).to_contain_text('15 金幣')
+        a.page.locator('#transaction-confirm [data-confirm-action]').click()
         eventual(a.page,lambda:saved(port,a.key),
                  lambda r:r['snapshot']['training'].get(trainee,{}).get('level')==2 and r['snapshot']['coins']==coins_before-15,
                  'level purchase did not persist')
-        capture_receipt(a.page,'升一級雲端存檔')
+        capture_receipt(a.page,'指定升級雲端存檔')
         a.go('?screen=roster')
         drag=run_path(str(HERE/'party-drag-test.py'))['drag']
         drag(a.page,'[data-slot-select="1"]','[data-slot-select="0"]',False)

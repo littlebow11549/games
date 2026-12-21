@@ -2,7 +2,7 @@
 const number = value => Number(value).toLocaleString('zh-TW');
 let pending = false;
 
-export function confirmSpend({title, subject, outcome, cost, balance, currency, action, trigger}) {
+export function confirmSpend({title, subject, outcome, cost, balance, currency, action, trigger, configure}) {
   const dialog = document.getElementById('transaction-confirm');
   if (pending || !dialog || dialog.open || !Number.isSafeInteger(cost) || cost < 0 ||
       !Number.isSafeInteger(balance) || balance < cost) return Promise.resolve(false);
@@ -28,6 +28,7 @@ export function confirmSpend({title, subject, outcome, cost, balance, currency, 
       resolve(approved);
     },options);
     try {
+      configure?.(dialog,cleanup.signal);
       dialog.showModal();
       dialog.querySelector('[data-confirm-title]').focus({preventScroll:true});
     } catch {

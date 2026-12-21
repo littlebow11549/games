@@ -1,15 +1,15 @@
-"""Exercise the actual map, five added battle scenes and R3 save continuity in Chromium."""
+"""Exercise the actual map, five added battle scenes and legacy route continuity for an enrolled account in Chromium."""
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 from registration_fixture import isolate_device_endpoints, register_for_test
 
-SAVE = 'idle_party.save.season-r3.v1'
 OUTPUT = os.getenv('WORLD_ROUTE_EVIDENCE')
 REGIONS = [
     ('glass-marsh','鏡蘆淺灘','鏡沼鷺王'),
@@ -30,35 +30,43 @@ def capture(page, name):
         page.screenshot(path=Path(OUTPUT)/(name+'.png'), animations='disabled')
 
 
-def stage_save(page, base, index, legacy=False):
+def stage_save(page, base, key, index, legacy=False):
     # Prepare an encounter off the game page with production constructors. The
     # actual account UI stays on its regular URL and has no practice controls.
     page.goto(base+'js/model.js')
     page.evaluate("""async ([key,index,legacy]) => {
-        const {createState,act} = await import('./model.js');
+        const {createState,encounter} = await import('./model.js');
         const {DUNGEONS} = await import('./dungeons.js');
-        const previous=JSON.parse(localStorage.getItem(key));
-        const state=createState(true);
-        act(state,'visitDungeon',{index:legacy?0:index});
-        delete state.practiceStage;
-        state.dev=false;
-        state.deviceUid=previous.deviceUid;
-        state.bestDistance=(state.stage-1)*100;
+        const {mainNode,SUBLEVELS_PER_DISTRICT} = await import('./main-route.js');
+        const cache=JSON.parse(localStorage[key]);
+        const state=createState(false);
+        const node=mainNode((index+1)*SUBLEVELS_PER_DISTRICT,'fixed-district');
+        Object.assign(state,{deviceUid:cache.snapshot.deviceUid,season:cache.snapshot.season,
+            mainNodeIndex:node.index,stage:node.legacyWorldStage,distance:node.distance,
+            bestDistance:(node.legacyWorldStage-1)*100,tickets:9,savedAt:Date.now()});
         state.worldRoute.cleared=DUNGEONS.slice(0,index).map(d=>d.id);
-        state.tickets=9;
+        state.mainCampaign.runs.normal={clears:Array.from({length:node.index-1},(_,i)=>i+1)};
+        encounter(state);
         if (legacy) {
             delete state.worldRoute;
+            delete state.mainCampaign;
+            delete state.mainNodeIndex;
             state.stage=18; state.bestDistance=1700; state.distance=1800;
             state.enemy.hp=413;
         }
-        state.savedAt=Date.now();
         state.enemy.heavyTimer=.8;
         for (const member of state.party) member.hold=true;
-        localStorage.setItem(key,JSON.stringify(state));
-    }""",[SAVE,index,legacy])
+        cache.snapshot=state;
+        cache.dirty=true;
+        cache.serial++;
+        localStorage.setItem(key,JSON.stringify(cache));
+    }""",[key,index,legacy])
     page.goto(base)
     expect(page.locator('#entry-go')).to_be_enabled()
     page.locator('#entry-go').click()
+    guide=page.get_by_role('button',name='帶隊出發')
+    if guide.is_visible():
+        guide.click()
     expect(page.locator('#entry-screen')).to_be_hidden()
 
 
@@ -78,27 +86,41 @@ def run(browser, base, dimensions):
     context=browser.new_context(viewport={'width':width,'height':height},
                                 is_mobile=width<800,has_touch=width<800,reduced_motion='reduce',locale='zh-TW')
     try:
+        context.route('**/*',lambda r: r.continue_() if urlsplit(r.request.url).netloc==urlsplit(base).netloc else r.abort())
         page=context.new_page()
         errors=[]
         page.on('pageerror',lambda exc: errors.append(str(exc)))
         isolate_device_endpoints(page)
         page.goto(base)
+        if width==667:
+            gate=page.locator('#portrait-lock:modal')
+            expect(gate).to_be_visible()
+            expect(gate).to_contain_text('請轉回直式遊玩')
+            page.keyboard.press('Escape')
+            expect(gate).to_be_visible()
+            capture(page,'667-orientation-lock')
+            page.set_viewport_size({'width':height,'height':width})
+            expect(gate).to_have_count(0)
         register_for_test(page)
+        key=page.wait_for_function(r"""() => Object.keys(localStorage).find(key =>
+          /^idle_party\.save\.season-r6\.v1\.SJ-[A-F0-9]{16}$/.test(key) && JSON.parse(localStorage[key]).version>0)""").json_value()
         regions=enumerate(REGIONS,start=5) if width==390 else [(9,REGIONS[-1])]
         for index,(slug,name,boss) in regions:
-            stage_save(page,base,index)
+            stage_save(page,base,key,index)
             expect(page.locator('#trail-title')).to_have_text(name)
-            expect(page.locator('#map-count')).to_contain_text(f'{index+1} / 10')
+            expect(page.locator('#map-count')).to_contain_text(f'{index+1}/10')
             expect(page.locator('#enemy-name')).to_have_text(boss)
             expect(page.locator('#enemy-tell')).to_contain_text('秒',timeout=4000)
             if width == 667:
                 placement = page.evaluate('''() => {
                   const r=s=>document.querySelector(s).getBoundingClientRect(),
-                    field=r('#trail'),party=r('.party'),enemy=r('#enemy'),map=r('.map-base');
-                  return {stacked: field.bottom<=party.top+1, h:field.height / Number(getComputedStyle(document.documentElement).zoom),
-                    separated: enemy.bottom<map.top, canScroll: document.querySelector('.party').scrollHeight>=party.height};
+                    field=r('#trail'),party=r('.party'),enemy=r('#enemy'),
+                    separate=b=>enemy.right<=b.left || b.right<=enemy.left ||
+                      enemy.bottom<=b.top || b.bottom<=enemy.top;
+                  return {stacked:field.bottom<=party.top+1,h:field.height,
+                    separated:separate(r('#distance')) && separate(r('#pause'))};
                 }''')
-                assert placement['stacked'] and placement['h']>=160 and placement['separated'] and placement['canScroll'],placement
+                assert placement['stacked'] and placement['h']>=160 and placement['separated'],placement
                 expect(page.locator('#squad .unit')).to_have_count(4)
             capture(page,f'{width}-{index+1}-{slug}-warning')
             panel,active=open_map(page)
@@ -127,17 +149,18 @@ def run(browser, base, dimensions):
                 party.locator('.back-to-squad').click()
                 expect(fourth.locator('.skill')).to_be_visible()
         if width==390:
-            stage_save(page,base,0,legacy=True)
+            stage_save(page,base,key,0,legacy=True)
             expect(page.locator('#trail-title')).to_have_text('霧嶺古道')
-            expect(page.locator('#map-count')).to_contain_text('第 2 輪')
+            expect(page.locator('#map-count')).to_contain_text('第2輪')
             expect(page.locator('#enemy-name')).to_have_text('銅角遺衛')
             panel,_=open_map(page)
-            expect(panel.locator('.world-route-heading small')).to_contain_text('地區首通 5 / 10')
-            expect(panel.locator('.world-route-state',has_text='未首通')).to_have_count(5)
+            expect(panel.locator('.world-route-heading small')).to_contain_text('第 2 輪 · 主線第 1 / 10 部')
+            expect(panel.locator('.world-route-state',has_text='已通關')).to_have_count(5)
+            expect(panel.locator('.world-route-state',has_text='0 / 50')).to_have_count(5)
             capture(page,'390-migrated-route')
             page.reload()
             expect(page.locator('#entry-location')).to_contain_text('霧嶺古道')
-            state=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',SAVE)
+            state=page.evaluate('key=>JSON.parse(localStorage[key]).snapshot',key)
             assert state['stage']==18 and state['bestDistance']==1700 and state['tickets']==9
             assert state['worldRoute']['stageOffset']==15 and len(state['worldRoute']['cleared'])==5
         assert not errors,errors

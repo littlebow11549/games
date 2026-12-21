@@ -1,5 +1,9 @@
 # 第四款遊戲｜星之旅途
 
+## R6.3 指定升級與隊伍平均升級
+
+10a-3、10a-4 及追加 10a-3a 補差額、19g-1 兌換調整。沿用 game-workflow、threejs-game-ui-designer、threejs-gameplay-systems 與專案介面規範。director08_10 統籌及覆核，中央整合介面、growth 負責交易、local_check 獨立驗證。單人指定取代升一級，缺金幣主動詢問，以 1 星石換 10 金幣補最小差額，餘額歸玩家，須明確同意才能一次寫入。平均升級只動上陣成員，優先最低等，再依費用與席位，只用金幣。保留一鍵升級、既有經驗及 300 級上限。使用者要求這批完成直接發布，無重置。
+
 ## R6.2 後候選 5／10
 
 25-6／ART-10 怪物設計。基準 1912c19。director08_10 指派 game-character 怪物原畫、game-art-intake 收檔、game-combat 戰鬥接圖、game-artbook 設定集由中央承辦，growth 獨立驗證。先盤點主線與副本，跟著各區材質和首領動作設計角色，製作 5 組透明圖集和 30 個穩定 ID，逐名接入行軍及戰鬥。依 game-workflow、game-art、create-game-assets、threejs-qa-release 的適用工序、幻想角色提示詞工坊與三乘二圖集筆記。驗證 54px 輪廓、腳點、陰影、讀取失敗、減少動態及九個副本房間，沿用戰鬥數值。
