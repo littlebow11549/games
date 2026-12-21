@@ -1,6 +1,8 @@
 # 第四款遊戲｜星之旅途
 
-## R6.1 後候選 9／10（尚未發布）
+## R6.2 發行清單 10／10
+
+17d-4 總監 director08_10 指派介面部圖鑑分支，中央承辦、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 與 UI_GUIDELINE，角色圖鑑與星門人物誌共用同階順序，驗證組別、同名角色、詳情返回焦點與直接連結。沿用 R6 帳號與存檔。
 
 17d-3 總監 director08_10 指派介面部人物誌分支，中央承辦、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 及 UI_GUIDELINE，星門人物誌下拉選單、橫向角色列、鍵盤依 RAINBOW、UR、SSR、SR、R、N 分組，同階保留原順序。只調人物誌，保留全域角色表、開局和招募順序。
 

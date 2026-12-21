@@ -4,9 +4,9 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
 import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.2';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.1';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.2';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
@@ -27,7 +27,7 @@ import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261221-19g';
 import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-19g';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-17d2';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-17d2';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
 import {createScene} from './scene.js?v=20261221-R6.1';
 
 const el = id => document.getElementById(id);
@@ -909,7 +909,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-R6.1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-R6.2').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){

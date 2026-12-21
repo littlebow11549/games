@@ -1,7 +1,7 @@
 import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {openCardViewer, portraitEyes} from './card-viewer.js?v=20261221-17d2';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
-import {ROSTER} from './model.js?v=20261221-weekly1';
+import {characters} from './guide-roster.js?v=20261221-R6.2';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {cardArt,cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -14,9 +14,6 @@ const status = root.querySelector('.codex-status');
 const zoom = root.querySelector('[data-codex-zoom]');
 const select = root.querySelector('#codex-roster-select');
 const index = root.querySelector('.codex-choices');
-// Sort only the codex. Same-rarity entries keep their original roster order.
-const rarityOrder = ['RAINBOW','UR','SSR','SR','R','N'];
-const characters = [...ROSTER].sort((a,b) => rarityOrder.indexOf(a.rarity) - rarityOrder.indexOf(b.rarity));
 const byId = new Map(characters.map(hero => [hero.id,hero]));
 const skillLabels = {primary:'主招式',secondary:'次招式',ultimate:'大招',passive:'被動'};
 const choices = new Map();

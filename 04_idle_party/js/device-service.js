@@ -78,7 +78,7 @@ export async function archiveDeviceMemory(identity,record) {
   }
   let origin;
   if (pagesHost(location.hostname)) {
-    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-R6.1');
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-R6.2');
     // An enrollment already started by this or another tab owns the retry window.
     // Await its stored acknowledgement without bypassing the registration backoff.
     const deadline = performance.now() + 7000;

@@ -114,6 +114,21 @@ try:
         expect(select).to_have_value(ids[-1])
         expect(rail).to_have_count(36)
         page.locator('[data-codex-close]').click()
+        page.locator('#station-menu [data-open="archive"]').click()
+        grid = page.locator('.archive-grid')
+        expect(grid).to_be_visible()
+        assert grid.locator('[data-guide-id]').evaluate_all('bs=>bs.map(b=>b.dataset.guideId)') == ids
+        assert grid.locator('.archive-tier').evaluate_all(
+            'hs=>hs.map(h=>[h.firstChild.data,h.lastChild.textContent])') == [[t,f'{n} 位'] for t,n in tiers.items()]
+        if captures:
+            page.screenshot(path=str(captures/'角色圖鑑.png'))
+        for hero_id, rarity in [('runner-sr','SR'),('runner','N')]:
+            card = grid.locator(f'[data-guide-id="{hero_id}"]')
+            card.click()
+            expect(page.locator('.archive-details h3')).to_have_text('林澈')
+            assert page.locator('.archive-details > small').inner_text().startswith(rarity)
+            page.locator('.archive-details > button').first.click()
+            expect(card).to_be_focused()
         page.goto(base+'?dev=all&screen=roster')
         expect(page.locator('.atlas-card')).to_have_count(36)
         assert 'undefined' not in page.locator('#panel-body').inner_text()

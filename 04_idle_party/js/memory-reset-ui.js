@@ -1,4 +1,4 @@
-import {archiveDeviceMemory} from './device-service.js?v=20261221-R6.1';
+import {archiveDeviceMemory} from './device-service.js?v=20261221-R6.2';
 
 export function mountMemoryReset(session,identity) {
   const byId = id => document.getElementById(id);

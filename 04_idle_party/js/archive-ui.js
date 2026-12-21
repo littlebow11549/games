@@ -1,6 +1,6 @@
 import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
-import {ROSTER} from './model.js?v=20261221-weekly1';
+import {characters, guideGroups} from './guide-roster.js?v=20261221-R6.2';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261221-R5.1';
 
@@ -70,23 +70,33 @@ export function mountHeroGuide(container, selectedId) {
     heading.focus();
   }
 
-  for (const hero of ROSTER) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.dataset.guideId = hero.id;
-    const image = document.createElement('img');
-    image.alt = '';
-    image.src = cardPortrait(hero.id);
-    const role = document.createElement('small');
-    role.textContent = hero.rarity + '　' + hero.role;
-    const name = document.createElement('strong');
-    name.textContent = hero.name;
-    button.append(image, role, name);
-    button.onclick = () => showHero(hero);
-    buttons.set(hero.id, button);
-    grid.append(button);
+  for (const [rarity, heroes] of guideGroups) {
+    if (!heroes.length) continue;
+    const heading = document.createElement('h3');
+    heading.className = 'archive-tier';
+    heading.textContent = rarity;
+    const count = document.createElement('span');
+    count.textContent = heroes.length + ' 位';
+    heading.append(count);
+    grid.append(heading);
+    for (const hero of heroes) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.guideId = hero.id;
+      const image = document.createElement('img');
+      image.alt = '';
+      image.src = cardPortrait(hero.id);
+      const role = document.createElement('small');
+      role.textContent = hero.rarity + '　' + hero.role;
+      const name = document.createElement('strong');
+      name.textContent = hero.name;
+      button.append(image, role, name);
+      button.onclick = () => showHero(hero);
+      buttons.set(hero.id, button);
+      grid.append(button);
+    }
   }
   details.hidden = true;
-  const initial = ROSTER.find(hero => hero.id === selectedId);
+  const initial = characters.find(hero => hero.id === selectedId);
   if (initial) showHero(initial);
 }

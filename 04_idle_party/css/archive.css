@@ -15,6 +15,24 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 116px), 1fr));
   gap: 9px;
 }
+.archive-grid .archive-tier {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0 0;
+  font-size: 1.1rem;
+  color: var(--sj-title);
+}
+.archive-tier span {
+  font-size: .82rem;
+  color: var(--sj-muted);
+}
+.archive-tier::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--sj-line);
+}
 .archive-grid button {
   display: grid;
   align-content: start;
