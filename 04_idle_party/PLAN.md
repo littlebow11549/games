@@ -1,5 +1,9 @@
 # 第四款遊戲｜星之旅途
 
+## R6.2 後候選 5／10
+
+25-6／ART-10 怪物設計。基準 1912c19。director08_10 指派 game-character 怪物原畫、game-art-intake 收檔、game-combat 戰鬥接圖、game-artbook 設定集由中央承辦，growth 獨立驗證。先盤點主線與副本，跟著各區材質和首領動作設計角色，製作 5 組透明圖集和 30 個穩定 ID，逐名接入行軍及戰鬥。依 game-workflow、game-art、create-game-assets、threejs-qa-release 的適用工序、幻想角色提示詞工坊與三乘二圖集筆記。驗證 54px 輪廓、腳點、陰影、讀取失敗、減少動態及九個副本房間，沿用戰鬥數值。
+
 ## R6.2 後候選 4／10
 
 25-5 遠征十區場景細化。基準 1eefb20，總監 director08_10 指派場景美術及投影工程由中央承辦，growth 獨立驗收。先核對曙星天門和道路消失點，再為十區配置各自的遠景、路面材質、邊飾與照明。只在主線使用，保留角色腳點、敵人、關卡、存檔與副本原畫。依 game-workflow、game-art、create-game-assets、camera-systems、level-design、performance-optimization、threejs-scene-setup、threejs-materials-lighting、threejs-aaa-graphics-builder、threejs-aaa-vfx-builder、threejs-image-generator、threejs-game-director、threejs-qa-release 的適用工序及無縫底圖筆記。Canvas 2D 沿用投影和戰鬥凍結快取。驗收含行走、轉彎、戰鬥、減少動態、失敗降級與手機寬度。

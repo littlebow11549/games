@@ -1,3 +1,4 @@
+import {createMonsterArt} from './monster-art.js?v=20261221-art10';
 import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
@@ -451,6 +452,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     stageImage.onload=()=>{stageReady=true;landscapeTravel=NaN;previousFrame=-Infinity;};
     stageImage.src=stageArt;
   }
+  const monsters=createMonsterArt();
   const props=new Map();
   const view={w:0,h:0,dpr:0};
   const events=sceneEvents(), art09Active=new Map(), aftercast=createAftercastFX();
@@ -475,7 +477,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
   }
   function render(state={},now=performance.now()/1000){
     if(destroyed||!c)return;
-    art09Warmup.update(!stageImage||stageReady ? state : null);
+    art09Warmup.update(state);
     const w=canvas.clientWidth||canvas.width||360, h=canvas.clientHeight||canvas.height||300;
     const dpr=Math.min(window.devicePixelRatio||1,2);
     const dungeon=getWorldDungeon(state);
@@ -492,13 +494,6 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         const bg=backdrop.getContext('2d');bg.scale(dpr,dpr);sky(bg,w,h);
       }
     }
-    if(stageImage && !stageReady){
-      // The finished battle painting is the only backdrop for this expedition.
-      c.setTransform(dpr,0,0,dpr,0,0);
-      c.fillStyle='#282139';
-      c.fillRect(0,0,w,h);
-      return;
-    }
     if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();}
     c.setTransform(dpr,0,0,dpr,0,0);
     const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
@@ -510,7 +505,12 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     if(!Number.isFinite(landscapeTravel)||Math.abs(travel-landscapeTravel)>.045){
       landscapeTravel=travel;
       terrain.setTransform(dpr,0,0,dpr,0,0);
-      if(stageImage){
+      if(stageImage && !stageReady){
+        // Background requests must never block a live party or opponent.
+        const haze=terrain.createLinearGradient(0,0,0,h);
+        haze.addColorStop(0,'#1d1a32');haze.addColorStop(.62,'#75576b');haze.addColorStop(1,'#382b46');
+        terrain.fillStyle=haze;terrain.fillRect(0,0,w,h);
+      }else if(stageImage){
         // Cover the actual battle canvas while preserving the painted aspect ratio.
         const fit=Math.max(w/stageImage.naturalWidth,h/stageImage.naturalHeight);
         const width=stageImage.naturalWidth*fit, height=stageImage.naturalHeight*fit;
@@ -657,17 +657,58 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const limit=ep[2]*1.75;
       ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
-    if(fighting&&foe||walking){
+    if((fighting&&foe)||walking){
+      const elite=fighting ? !!foe.elite : (node?.boss??dungeon.stageInDungeon===3);
+      const name=(fighting&&foe.name) || node?.name ||
+        (elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon-1]);
+      const sprite=monsters.request(name);
+      const wind=fighting&&Number(foe.windup)>0;
       objects.push({z:foeZ,draw:()=>{
-        const elite=foe?!!foe.elite:(node?.boss??state.stage%3===0), wind=Number(foe?.windup)>0;
         const s=ep[2]*(elite?.086:.066);
-        c.save();c.translate(ep[0],ep[1]);c.scale(s,s);
-        if(wind){ring(c,0,-1,20+Math.sin(now*8)*2,5.2,'#f4a364',1.5);polygon(c,[[-2,-49],[2,-49],[0,-45]],'#ffd391');}
-        if(dungeon.index)districtFoe(c,dungeon.id,elite,foe?.name??node?.name??dungeon.mobs[dungeon.stageInDungeon-1],lowMotion?0:now,wind);
-        else beast(c,elite,lowMotion?0:now,wind,!elite&&(foe?foe.name==='苔牙獾':state.stage%2===0));
+        const t=lowMotion?0:now;
+        let tellY=ep[1]-s*48;
+        c.save();c.translate(ep[0],ep[1]);
+        if(sprite){
+          const {image,art}=sprite;
+          const hover=art.airborne ? ep[2]*(.36+.065*Math.sin(t*3)) : 0;
+          const span=Math.min(ep[2]*(elite?4.85:3.38),h*(stageArt?.43:.235),w*.27);
+          const scale=span/Math.max(image.naturalWidth,image.naturalHeight,1);
+          const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
+          const feet=art.airborne?0:height*.035;
+          tellY=ep[1]-height-hover-22;
+          const radius=Math.max(width*.33,span*.2);
+          ellipse(c,0,0,radius,span*.063,'#21142b55');
+          if(!art.airborne)ellipse(c,0,0,radius*.77,span*.032,'#21142b59');
+          if(wind){
+            const flare=span*(.43+.022*Math.sin(8*t));
+            ring(c,0,0,flare,span*.104,'#5c2433',3.6);
+            ring(c,0,0,flare,span*.104,'#ffcb66',1.8);
+          }
+          if(image.naturalWidth){
+            c.drawImage(image,-width/2,feet-height-hover,width,height);
+          }
+          if(image.complete && !image.naturalWidth){
+            // Preserve the correct identity and target when its artwork is unavailable.
+            c.font='bold 11px sans-serif';c.textAlign='center';c.textBaseline='middle';
+            const tw=c.measureText(name).width+14;
+            c.fillStyle='#291e35eb';c.fillRect(-tw/2,-32,tw,19);
+            c.fillStyle='#fff1c4';c.fillText(name,0,-22);
+            tellY=ep[1]-56;
+          }
+          if(wind || !image.naturalWidth){
+            const y=image.naturalWidth ? -height-hover-4 : -4;
+            polygon(c,[[-5,y-7],[5,y-7],[0,y]],'#ffdb88','#772e29',1.4);
+          }
+        }else{
+          // Only legacy names unknown to the roster use the old silhouette.
+          c.scale(s,s);
+          if(wind)ring(c,0,-1,20,5.2,'#f4a364',1.5);
+          if(dungeon.index)districtFoe(c,dungeon.id,elite,name,t,wind);
+          else beast(c,elite,t,wind,!elite&&name==='苔牙獾');
+        }
         c.restore();
         if(wind&&foe.tell&&(stageArt||!document.getElementById('enemy-tell'))){
-          const label=foe.tell,ly=Math.max(stageArt?42:14,ep[1]-s*48);
+          const label=foe.tell,ly=Math.max(12,tellY);
           c.save();c.font='bold 10px sans-serif';c.textAlign='center';c.textBaseline='middle';
           const tw=c.measureText(label).width+12;
           c.fillStyle='#263235ed';c.fillRect(ep[0]-tw/2,ly-7,tw,14);
@@ -767,5 +808,5 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
 
   }
-  return {render,destroy(){destroyed=true;painted?.destroy();art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
+  return {render,destroy(){destroyed=true;monsters.destroy();painted?.destroy();art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
 }

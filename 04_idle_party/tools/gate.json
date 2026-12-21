@@ -141,6 +141,14 @@
       "owner": "game-combat",
       "checks": [
         {
+          "id": "monster-roster-test",
+          "cmd": "node 04_idle_party/tools/monster-roster-test.mjs"
+        },
+        {
+          "id": "monster-scene-test",
+          "cmd": "python3 04_idle_party/tools/monster-scene-test.py"
+        },
+        {
           "id": "model-test",
           "cmd": "node 04_idle_party/tools/model-test.mjs"
         },

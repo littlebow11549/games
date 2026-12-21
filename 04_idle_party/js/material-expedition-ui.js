@@ -2,7 +2,7 @@ import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261221-R6';
-import {createScene} from './scene.js?v=20261221-R6.1';
+import {createScene} from './scene.js?v=20261221-art10';
 import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
@@ -110,6 +110,8 @@ export function showMaterialExpeditions(body,view,perform) {
       (status.clockBlocked?outcomeCard({tone:'warning',title:'裝置日期需要校準',message:'裝置時間早於已使用紀錄，請校準日期。'}):'')+
       '<div class="mat-feedback" role="status" aria-atomic="true"></div>'+ (receiptCard || '') +
       (run?fightPanel(view):selection(view,status,mount.difficulty));
+    if(run?.status==='battle' && mount.room!==run.id)body.scrollTop=0;
+    mount.room=run?.id;
     mount.key=key;
     mount.scene=null;
   }

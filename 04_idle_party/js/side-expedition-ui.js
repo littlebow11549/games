@@ -1,5 +1,5 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
-import {createScene} from './scene.js?v=20261221-R6.1';
+import {createScene} from './scene.js?v=20261221-art10';
 import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R6';
 import {GEAR} from './equipment.js?v=20261221-13b';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261221-17b';
@@ -94,6 +94,9 @@ export function showExpeditions(body,view) {
   body.dataset.sideDay=quota.boss.today;
   const key=JSON.stringify([run?.type,run?.room,run?.status,run?.route,view.readOnly,view.stones,view.sideClears,view.sideManualClears,...Object.values(quota)]);
   if(body.dataset.sideScreen!==key || !body.querySelector('.side-expeditions')) {
+    // Anchor new encounters once. Preserve manual scrolling during combat.
+    const room=run?.status==='battle' ? [run.type,run.room,run.route].join('/') : '';
+    const entering=room && body.querySelector('.side-arena')?.dataset.room!==room;
     body.dataset.sideScreen=key;
     const lock=view.readOnly?' disabled':'';
     let content;
@@ -143,6 +146,8 @@ export function showExpeditions(body,view) {
       });
     } else {
       body.dataset.sideSelection=run.type;
+      if(room)body.querySelector('.side-arena').dataset.room=room;
+      if(entering)body.scrollTop=0;
     }
   }
   if(run?.status!=='battle')return;

@@ -1,0 +1,258 @@
+{
+  "order": "25-6 / ART-10",
+  "source": "OpenAI image_gen original artwork, 2026-12-21",
+  "studio": "幻想角色提示詞工坊",
+  "review": "本機候選，未公開，待玩家審圖",
+  "game": [
+    "js/monster-art.js",
+    "js/scene.js"
+  ],
+  "pack": "node tools/pack-monsters.mjs",
+  "sheets": [
+    {
+      "key": "a",
+      "source": "assets/source/pic/monsters-art10/idle_party_art10-a.png",
+      "original": "exec-f8ec3df1-caf9-4939-a1d8-16e0f51d871e.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "4613106658decf82687d2e8e2cde3aafc926e0e3aeb857599440080d131093a4",
+      "prompt": "Create an original professional 2D JRPG bestiary combat sprite atlas, landscape 3:2 sheet, genuine alpha transparent background. SIX separate, different full-body monster illustrations in a strict evenly spaced 3 columns x 2 rows grid. Each in its own invisible SQUARE cell. Centers precisely at 1/6, 1/2, 5/6 width by 1/4 and 3/4 height. Preserve clear transparent gutters between all shapes, intact wings and tails, comfortably inside each cell. Each silhouette fills 80% of its cell's longest dimension. Zero overlap. No writing, lettering, captions, decorative frame, bases, ground, shadows, motion strokes, outer glow or extraneous particles. \nArt direction: exceptionally polished hand-inked Japanese fantasy RPG monster designs. Tactile materials, powerful interesting silhouettes and believable animal anatomy. Carefully sculpted anime cel shading, dark aubergine fine ink outer contour, faceted shadow planes, high chroma accents, golden edges in upper left sunlight, cool rim on right. Full body in strong poised attack-ready stance facing viewer and slightly to viewer's LEFT, mild overhead view. Strongly readable even miniaturized. Not portraits or chibis, not 3D or pixel art. Each should feel individually art-directed. Third column is the majestic boss in each row. Strict reading order: \nUpper left, swift forest stag-hound, verdigris teal pelt, ivory cheek tufts, small branch horns budding with gold leaves, amber eyes, running low on all four paws.\nUpper middle, heavy silver and charcoal striped badger with shaggy moss mantle growing from its back, two ivory lower tusks and powerful black digging claws.\nUpper right, massive elk with lowered charging head, large sweeping cast bronze antlers in a crown shape, weathered temple bronze faceplate with green patina, vermilion glowing eyes, oxblood mane and brass armored hooves.\nLower left, wiry ivory sea heron with folded frayed sails for wings, navy wing tips and one vermilion pennant, a sharp ocher spear beak, standing.\nLower middle, looping dark petrol blue moray with barnacle armor and an old thick tan anchor rope coiled along its tail, open ivory fangs and a yellow eye.\nLower right, imposing deep ultramarine manta ray hovering head-on, great wings sweeping upward, gilded wave patterns, a single large ancient bronze temple bell suspended beneath its chin, cyan bioluminescent eyes, curving tail.\nClean natural shading with crisp edges, no typography or labels anywhere. Exactly six. Transparent throughout the gaps.",
+      "sprites": [
+        {
+          "name": "霧林巡獸",
+          "id": "mist-pass-a",
+          "airborne": false,
+          "box": "493x428+15+49"
+        },
+        {
+          "name": "苔牙獾",
+          "id": "mist-pass-b",
+          "airborne": false,
+          "box": "478x411+526+47"
+        },
+        {
+          "name": "銅角遺衛",
+          "id": "mist-pass-boss",
+          "airborne": false,
+          "box": "501x476+1026+12"
+        },
+        {
+          "name": "碎帆鷺",
+          "id": "broken-ferry-a",
+          "airborne": false,
+          "box": "489x489+16+524"
+        },
+        {
+          "name": "繫纜泥鰻",
+          "id": "broken-ferry-b",
+          "airborne": false,
+          "box": "468x460+528+534"
+        },
+        {
+          "name": "沉鐘潮鰩",
+          "id": "broken-ferry-boss",
+          "airborne": true,
+          "box": "522x481+1012+525"
+        }
+      ]
+    },
+    {
+      "key": "b",
+      "source": "assets/source/pic/monsters-art10/idle_party_art10-b.png",
+      "original": "exec-048320a4-2d6b-4bf4-a631-f009d51b8378.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "4ae075529bb73dfc778807093be902add223d0758dc32f41a2e24e6e9ab79a65",
+      "prompt": "Create an original professional 2D JRPG bestiary combat sprite atlas, landscape 3:2 sheet, genuine alpha transparent background. SIX separate, different full-body monster illustrations in a strict evenly spaced 3 columns x 2 rows grid. Each in its own invisible SQUARE cell. Centers precisely at 1/6, 1/2, 5/6 width by 1/4 and 3/4 height. Preserve clear transparent gutters between all shapes, intact wings and tails, comfortably inside each cell. Each silhouette fills 80% of its cell's longest dimension. Zero overlap. No writing, lettering, captions, decorative frame, bases, ground, shadows, motion strokes, outer glow or extraneous particles. \nArt direction: exceptionally polished hand-inked Japanese fantasy RPG monster designs. Tactile materials, powerful interesting silhouettes and believable animal anatomy. Carefully sculpted anime cel shading, dark aubergine fine ink outer contour, faceted shadow planes, high chroma accents, golden edges in upper left sunlight, cool rim on right. Full body in strong poised attack-ready stance facing viewer and slightly to viewer's LEFT, mild overhead view. Strongly readable even miniaturized. Not portraits or chibis, not 3D or pixel art. Each should feel individually art-directed. Third column is the majestic boss in each row. Strict reading order: \nUpper left, sturdy six legged iron-blue horned beetle, polished copper wing cases with long braided copper mustache feelers, amber eyes.\nUpper middle, a squat bipedal rust-red industrial ore golem with heavy piston fists, mismatched riveted plates, one amber mining lantern for its head, feet spread.\nUpper right, massive black steel and burnt copper armored scorpion, two giant rivet-studded pincers, upraised segmented tail tipped with a ruby chisel, angry tangerine eyes.\nLower left, delicate indigo silk moth with pale silver harp-string veins stretched inside swept crescent wings, lilac fringes, white feathery antennae, facing forward.\nLower middle, curled pearly turquoise caterpillar peeking from violet translucent angular crystal chrysalis wrapped in crossing silver threads; two small bright eyes, tucked feet.\nLower right, grand imperial violet moth queen, arching wings with bold cyan eye spots, regal ivory harp-like antler crest, arms cradling a luminous pearl against a large tapering silk-wrapped abdomen.\nClean natural shading with crisp edges, no typography or labels anywhere. Exactly six. Transparent throughout the gaps.",
+      "sprites": [
+        {
+          "name": "銅鬚甲蟲",
+          "id": "copper-mine-a",
+          "airborne": false,
+          "box": "492x428+6+65"
+        },
+        {
+          "name": "塵鉚礦偶",
+          "id": "copper-mine-b",
+          "airborne": false,
+          "box": "477x437+521+45"
+        },
+        {
+          "name": "鉚甲礦蠍",
+          "id": "copper-mine-boss",
+          "airborne": false,
+          "box": "522x494+1010+6"
+        },
+        {
+          "name": "井底弦蛾",
+          "id": "echo-well-a",
+          "airborne": true,
+          "box": "504x408+4+574"
+        },
+        {
+          "name": "星膜幼繭",
+          "id": "echo-well-b",
+          "airborne": false,
+          "box": "356x496+559+519"
+        },
+        {
+          "name": "空鳴繭母",
+          "id": "echo-well-boss",
+          "airborne": true,
+          "box": "557x501+979+516"
+        }
+      ]
+    },
+    {
+      "key": "c",
+      "source": "assets/source/pic/monsters-art10/idle_party_art10-c.png",
+      "original": "exec-19054db5-9099-46e8-8697-55162f0dda39.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "b362c2cceff3311c9169a40e26df614dc0817930f9342375eb05db70c2ccd4bb",
+      "prompt": "Create an original professional 2D JRPG bestiary combat sprite atlas, landscape 3:2 sheet, genuine alpha transparent background. SIX separate, different full-body monster illustrations in a strict evenly spaced 3 columns x 2 rows grid. Each in its own invisible SQUARE cell. Centers precisely at 1/6, 1/2, 5/6 width by 1/4 and 3/4 height. Preserve clear transparent gutters between all shapes, intact wings and tails, comfortably inside each cell. Each silhouette fills 80% of its cell's longest dimension. Zero overlap. No writing, lettering, captions, decorative frame, bases, ground, shadows, motion strokes, outer glow or extraneous particles. \nArt direction: exceptionally polished hand-inked Japanese fantasy RPG monster designs. Tactile materials, powerful interesting silhouettes and believable animal anatomy. Carefully sculpted anime cel shading, dark aubergine fine ink outer contour, faceted shadow planes, high chroma accents, golden edges in upper left sunlight, cool rim on right. Full body in strong poised attack-ready stance facing viewer and slightly to viewer's LEFT, mild overhead view. Strongly readable even miniaturized. Not portraits or chibis, not 3D or pixel art. Each should feel individually art-directed. Third column is the majestic boss in each row. Strict reading order: \nUpper left, floating segmented porcelain and navy mechanical doll with brass ball joints and tilted single brass planetary ring around one shoulder, diamond blue visor, reaching one hand forward.\nUpper middle, flame-tailed floating small teal spirit wearing a broad antique gold sundial as hat, dark indigo face with two amber eyes, one triangular dial needle.\nUpper right, colossal suspended celestial armillary construct, broken gilded elliptical orbital rings around black eclipsed sun with hot gold corona enclosed inside rings, glaring amber core eye, two large symmetrical navy winglike star-chart plates, blade pendulum.\nLower left, sleek coiling emerald viper, flared leaf-like fins resembling marsh reeds, ivory underside with pink water lily markings, forked tongue.\nLower middle, powerful jade green tree frog crouched ready to leap, broad reflective silver plated back, orange toes and round yellow eyes.\nLower right, majestic white crane with regal jade filigree crown and crimson brow crest, long turquoise glass-blade feathers, wings raised in broad V with mirror facets, spear beak poised low, black legs and golden talons.\nClean natural shading with crisp edges, no typography or labels anywhere. Exactly six. Transparent throughout the gaps.",
+      "sprites": [
+        {
+          "name": "逆行星傀",
+          "id": "star-observatory-a",
+          "airborne": true,
+          "box": "427x483+41+11"
+        },
+        {
+          "name": "晷面遊靈",
+          "id": "star-observatory-b",
+          "airborne": true,
+          "box": "374x477+551+10"
+        },
+        {
+          "name": "蝕星天儀",
+          "id": "star-observatory-boss",
+          "airborne": true,
+          "box": "513x494+1009+1"
+        },
+        {
+          "name": "蘆影水蛇",
+          "id": "glass-marsh-a",
+          "airborne": false,
+          "box": "461x471+7+522"
+        },
+        {
+          "name": "銀背沼蛙",
+          "id": "glass-marsh-b",
+          "airborne": false,
+          "box": "510x395+482+587"
+        },
+        {
+          "name": "鏡沼鷺王",
+          "id": "glass-marsh-boss",
+          "airborne": true,
+          "box": "533x495+993+514"
+        }
+      ]
+    },
+    {
+      "key": "d",
+      "source": "assets/source/pic/monsters-art10/idle_party_art10-d.png",
+      "original": "exec-2a2ea6d8-fcd2-4438-b6eb-49f0f4ccf679.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "a47dede240c18d735d16e7ebae66965085462660a89d04d769e3f0568c967e42",
+      "prompt": "Create an original professional 2D JRPG bestiary combat sprite atlas, landscape 3:2 sheet, genuine alpha transparent background. SIX separate, different full-body monster illustrations in a strict evenly spaced 3 columns x 2 rows grid. Each in its own invisible SQUARE cell. Centers precisely at 1/6, 1/2, 5/6 width by 1/4 and 3/4 height. Preserve clear transparent gutters between all shapes, intact wings and tails, comfortably inside each cell. Each silhouette fills 80% of its cell's longest dimension. Zero overlap. No writing, lettering, captions, decorative frame, bases, ground, shadows, motion strokes, outer glow or extraneous particles. \nArt direction: exceptionally polished hand-inked Japanese fantasy RPG monster designs. Tactile materials, powerful interesting silhouettes and believable animal anatomy. Carefully sculpted anime cel shading, dark aubergine fine ink outer contour, faceted shadow planes, high chroma accents, golden edges in upper left sunlight, cool rim on right. Full body in strong poised attack-ready stance facing viewer and slightly to viewer's LEFT, mild overhead view. Strongly readable even miniaturized. Not portraits or chibis, not 3D or pixel art. Each should feel individually art-directed. Third column is the majestic boss in each row. Strict reading order: \nUpper left, athletic snarling hound made of crackled blue-grey ceramic, curled pottery tail, sharp broken glazed edges on shoulders, gold repair lines, eyes like coals.\nUpper middle, fiery terracotta crab whose shell is a little domed brick kiln with glowing orange vent slots, dark legs, two chunky ceramic claws, yellow eyes.\nUpper right, huge bipedal hulking charcoal black and iron-red earthenware giant, enormous hammer fists, overlapping curved pottery plates, round exposed yellow-white furnace in chest, crown of ceramic chimneys.\nLower left, darting slim flying sky-blue lizard with triangular ochre and turquoise sail wings, rope ridge down spine, forked streamer tail curling within silhouette.\nLower middle, sturdy ivory long-haired alpine goat in a charging leap, deep ram horns ending in dark metal grappling hooks, saffron scarf and rope harness.\nLower right, magnificent dark navy hunting falcon diving toward viewer with huge blade-edged silver wings swept up, fierce orange eyes and gold hook talons, snapped vermilion rope trapped in one claw.\nClean natural shading with crisp edges, no typography or labels anywhere. Exactly six. Transparent throughout the gaps.",
+      "sprites": [
+        {
+          "name": "灰釉陶犬",
+          "id": "ember-kiln-a",
+          "airborne": false,
+          "box": "476x431+5+40"
+        },
+        {
+          "name": "火芯窯蟹",
+          "id": "ember-kiln-b",
+          "airborne": false,
+          "box": "494x388+495+60"
+        },
+        {
+          "name": "熔心窯偶",
+          "id": "ember-kiln-boss",
+          "airborne": false,
+          "box": "516x465+1006+4"
+        },
+        {
+          "name": "纜風翼蜥",
+          "id": "wind-viaduct-a",
+          "airborne": true,
+          "box": "484x499+11+505"
+        },
+        {
+          "name": "鉤索山羊",
+          "id": "wind-viaduct-b",
+          "airborne": false,
+          "box": "478x509+511+501"
+        },
+        {
+          "name": "斷索風隼",
+          "id": "wind-viaduct-boss",
+          "airborne": true,
+          "box": "533x536+1003+487"
+        }
+      ]
+    },
+    {
+      "key": "e",
+      "source": "assets/source/pic/monsters-art10/idle_party_art10-e.png",
+      "original": "exec-ea43419c-b1f0-4fce-a0ac-1ff614c8a7af.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "5804921580fec8729d32e26beeffcc0c3ae6cbe03c8fdfe02a519a7b09e82b0b",
+      "prompt": "Create an original professional 2D JRPG bestiary combat sprite atlas, landscape 3:2 sheet, genuine alpha transparent background. SIX separate, different full-body monster illustrations in a strict evenly spaced 3 columns x 2 rows grid. Each in its own invisible SQUARE cell. Centers precisely at 1/6, 1/2, 5/6 width by 1/4 and 3/4 height. Preserve clear transparent gutters between all shapes, intact wings and tails, comfortably inside each cell. Each silhouette fills 80% of its cell's longest dimension. Zero overlap. No writing, lettering, captions, decorative frame, bases, ground, shadows, motion strokes, outer glow or extraneous particles. \nArt direction: exceptionally polished hand-inked Japanese fantasy RPG monster designs. Tactile materials, powerful interesting silhouettes and believable animal anatomy. Carefully sculpted anime cel shading, dark aubergine fine ink outer contour, faceted shadow planes, high chroma accents, golden edges in upper left sunlight, cool rim on right. Full body in strong poised attack-ready stance facing viewer and slightly to viewer's LEFT, mild overhead view. Strongly readable even miniaturized. Not portraits or chibis, not 3D or pixel art. Each should feel individually art-directed. Third column is the majestic boss in each row. Strict reading order: \nUpper left, slate blue and lavender carved stone owl with folded layered shingle feathers, crescent forehead, large gold eyes, gripping talons, no perch.\nUpper middle, wide indigo bat hanging in mid-air, outstretched purple membrane wings patterned with brass ribs, thin curling bell rope tail, copper chime on neck.\nUpper right, gigantic floating haunted patinated cathedral bell in navy silver and gold with a pale spectral masked face inside the arch, flowing violet wraith arms either side, crescent moon crown and pearl clapper.\nLower left, crouching majestic ivory lion with sculptural gold curly sun mane, vermilion forehead jewel and gold swirling markings across forelegs, tufted tail held high.\nLower middle, hovering unmanned gold and ivory solar disc with luminous sapphire central eye, thick radial pointed blades, tiny floating stabilizer fins close to body. Completely circular nonhuman silhouette.\nLower right, imposing standing full armored divine guardian with closed gilded crested helmet, faceless dark visor, white enamel and radiant antique gold plate armor, warm crimson cape, a large distinct dawn sun halo and a ceremonial long halberd held diagonally beside him. Two armored boots clearly visible.\nClean natural shading with crisp edges, no typography or labels anywhere. Exactly six. Transparent throughout the gaps.",
+      "sprites": [
+        {
+          "name": "月階石梟",
+          "id": "moon-belfry-a",
+          "airborne": false,
+          "box": "386x470+75+7"
+        },
+        {
+          "name": "垂索鐘蝠",
+          "id": "moon-belfry-b",
+          "airborne": true,
+          "box": "496x437+510+42"
+        },
+        {
+          "name": "沉月鐘靈",
+          "id": "moon-belfry-boss",
+          "airborne": true,
+          "box": "504x472+1025+7"
+        },
+        {
+          "name": "金紋門獅",
+          "id": "dawn-gate-a",
+          "airborne": false,
+          "box": "489x462+7+517"
+        },
+        {
+          "name": "日輪哨衛",
+          "id": "dawn-gate-b",
+          "airborne": true,
+          "box": "470x469+524+512"
+        },
+        {
+          "name": "朝暉門衛",
+          "id": "dawn-gate-boss",
+          "airborne": false,
+          "box": "498x518+1027+481"
+        }
+      ]
+    }
+  ]
+}
