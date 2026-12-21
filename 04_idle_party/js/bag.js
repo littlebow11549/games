@@ -1,10 +1,10 @@
 import {canEquipItem} from './equipment-catalog.js?v=20261221-13b';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
-// R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
+// Shared bag: rarity-based auto-sell and role-aware auto-equip.
 import {WEAPON_LIST} from './arsenal.js?v=20261221-R6.5';
 import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-R6.5';
 
-export const BAG_MAX = 300;
+export const BAG_MAX = 1000;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
 export const SELL_TIERS = ['N','R','SR'];
 // Each item keeps this many spare copies so auto-equip can still dress a full party.
@@ -76,16 +76,19 @@ export function sellSurplus(state, maxTier, reason = 'manual') {
   return {ok:true, sold, coins, lines, message:'已販賣 ' + sold + ' 件裝備，獲得 ' + coins.toLocaleString('zh-TW') + ' 金幣。'};
 }
 
+// Recompute the saved pause flag on restore without selling anything during a read.
+export function refreshBagFull(state) {
+  if (bagCount(state) >= BAG_MAX) state.bagFull = true;
+  else delete state.bagFull;
+  return state;
+}
+
 // Called after anything that can add items. Full bag: auto-sell if enabled, otherwise halt the march.
 export function enforceBag(state) {
   if (state.readOnly) return;
-  if (bagCount(state) >= BAG_MAX) {
-    const settings = getBagSettings(state);
-    if (settings.autoSell) sellSurplus(state, settings.maxTier, 'auto');
-  }
-  const full = bagCount(state) >= BAG_MAX;
-  if (full) state.bagFull = true;
-  else delete state.bagFull;
+  if (!refreshBagFull(state).bagFull) return;
+  const settings = getBagSettings(state);
+  if (settings.autoSell && sellSurplus(state, settings.maxTier, 'auto').ok) refreshBagFull(state);
 }
 
 export function setBagSettings(state, payload) {

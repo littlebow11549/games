@@ -3,7 +3,7 @@ import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {ACCOUNT_SEASON,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R6.5';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-R6.5';
-import {enforceBag} from './bag.js?v=20261221-R6.5';
+import {enforceBag, refreshBagFull} from './bag.js?v=20261221-R6.5';
 import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-R6.5';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
@@ -88,7 +88,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
         saved.stones ??= 0;
         if (dev) saved.owned = reviewOwned(saved.owned);
         delete saved.preview;
-        return normalizeTraining(restoreWorldRoute(saved));
+        return refreshBagFull(normalizeTraining(restoreWorldRoute(saved)));
       }
       throw new Error('遠征存檔版本無法讀取');
     }
@@ -108,7 +108,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
     const module=await import('./cloud-save.js?v=20261221-R6.5');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
-      state=normalizeTraining(restoreWorldRoute(snapshot));
+      state=refreshBagFull(normalizeTraining(restoreWorldRoute(snapshot)));
       acquiredAt=performance.now();
     }});
   }
@@ -325,7 +325,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
       const previousNode = state.mainNodeIndex;
       const previousStatus = state.sideRun?.status;
       const previousMaterial = state.materialRun?.status;
-      // A full bag (300 free copies, auto-sell off or nothing sellable) halts the march.
+      // A full bag (auto-sell off or nothing sellable) halts the march.
       if (field && !state.bagFull) {
         if (state.sideRun) tickSide(state,seconds);
         else advance(state,seconds);

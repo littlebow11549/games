@@ -52,6 +52,9 @@ def check(browser, base, width, height):
           gearCounts:Object.fromEntries(GEAR.map(w=>[w.id,1])),equippedWeapons:{pot:'copper-lance:1'},
           equippedGear:{},recruitMileage:{permanent:99,featured:199,weapon:198},featuredGuaranteed:true,
           bannerHistory:{weapon:{names:['驛路短刀'],ids:['trail-knife']},limited:{names:['回聲星杖'],ids:['well-scepter']}}});
+        // An older save with 999 unworn copies must reopen below the new limit.
+        state.weaponCounts['trail-knife']+=959;
+        state.bagFull=true;
         state.owned.push('forge-tortoise');
         cache.dirty=true;cache.serial++;
         localStorage.setItem(key,JSON.stringify(cache));
@@ -69,6 +72,14 @@ def check(browser, base, width, height):
     head=panel.locator(".kit-header p")
     hero=panel.locator("[data-armory-hero]")
     expect(head).to_contain_text("1 / 6")
+    expect(panel.locator(".kit-bag-head strong")).to_have_text("999 / 1000")
+    expect(panel.locator(".kit-bag progress")).to_have_attribute("max","1000")
+    expect(panel.locator(".kit-bag-toggle")).to_contain_text("背包滿 1000 件時自動販賣")
+    expect(panel.locator(".kit-bag-warn")).to_have_count(0)
+    expect(page.locator("#phase")).not_to_contain_text("背包已滿")
+    panel.locator(".kit-bag").scroll_into_view_if_needed()
+    capture(page,f"{width}-背包容量")
+    panel.locator("#panel-body").evaluate("p=>p.scrollTop=0")
     expect(panel.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
     expect(stock.locator('[data-kit-item="copper-lance"]')).to_contain_text("舊版穿戴")
     expect(stock.locator('[data-kit-item="tuning-fork"] button')).to_have_count(0)
@@ -173,7 +184,7 @@ def check(browser, base, width, height):
     expect(panel.locator('[data-banner-count="10"]')).to_be_disabled()
     state=page.evaluate("k=>JSON.parse(localStorage[k]).snapshot",key)
     assert state["stones"]==0
-    assert sum(state["weaponCounts"].values())==23
+    assert sum(state["weaponCounts"].values())==23+959
     assert sum(state["gearCounts"].values())==29
     assert state["gearCounts"]["signal-mantle"]==10
     expect(meter).to_contain_text("9 / 200")
@@ -202,4 +213,4 @@ if __name__=="__main__":
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: normal R6 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")
+    print("PASS: normal R6 mobile UI, 999/1000 bag, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")

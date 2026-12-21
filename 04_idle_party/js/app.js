@@ -1,3 +1,4 @@
+import {BAG_MAX} from './bag.js?v=20261221-R6.5';
 import {planTraining} from './training-plan-ui.js?v=20261221-R6.5';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
 import {confirmSpend} from './transaction-confirm.js?v=20261221-R6.5';
@@ -66,7 +67,7 @@ function maybeShowSellReport(view) {
   const report = view.sellReport;
   if (!report || view.readOnly || dialog.open || entry.open || document.querySelector('dialog[open]')) return;
   const lines = Object.values(report.items || {}).sort((a,b) => b.coins - a.coins);
-  el('sell-report-summary').textContent = '背包達 300 件時自動販賣了 ' + money(report.count) + ' 件裝備，共獲得 ' + money(report.coins) + ' 金幣。';
+  el('sell-report-summary').textContent = '背包已自動販賣 ' + money(report.count) + ' 件裝備，共獲得 ' + money(report.coins) + ' 金幣。';
   el('sell-report-list').innerHTML = lines.map(line => '<li><b>' + line.rarity + '</b> ' + line.name + ' ×' + money(line.count) + '<span>+' + money(line.coins) + '</span></li>').join('');
   dialog.showModal();
 }
@@ -171,7 +172,7 @@ function paint(view) {
   el('tickets').textContent = view.tickets;
   el('phase').title = view.cloudMessage || '';
   el('phase').textContent = view.cloudMessage && view.cloudWriter ? '本機暫存・待同步' : view.readOnly ? '另一分頁行軍中' : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
-  if (view.bagFull && !bagFullNoticed) notice('背包已滿 300 件，行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
+  if (view.bagFull && !bagFullNoticed) notice('背包已滿（上限 ' + money(BAG_MAX) + ' 件），行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
   bagFullNoticed = Boolean(view.bagFull);
   maybeShowSellReport(view);
   if (!battleSkills) {

@@ -256,6 +256,10 @@
       "owner": "game-qa",
       "checks": [
         {
+          "id": "bag-test",
+          "cmd": "node 04_idle_party/tools/bag-test.mjs"
+        },
+        {
           "id": "equipment-test",
           "cmd": "node 04_idle_party/tools/equipment-test.mjs"
         },
