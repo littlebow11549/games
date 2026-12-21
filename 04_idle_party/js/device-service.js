@@ -64,7 +64,7 @@ export async function archiveDeviceMemory(identity,record) {
     return value;
   });
   if (identity.season===ACCOUNT_SEASON) {
-    const {r4Request}=await import('./r4-account-api.js?v=20261221-R6');
+    const {r4Request}=await import('./r4-account-api.js?v=20261221-29d2');
     let receipt;
     try {
       receipt=await r4Request('/me/memory-archives',{deviceKey:identity.deviceKey,method:'POST',body:JSON.parse(body)});

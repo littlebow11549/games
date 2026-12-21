@@ -1,6 +1,6 @@
 import {createState} from './model.js?v=20261221-R6';
-import {r4Request} from './r4-account-api.js?v=20261221-R6';
-import {mountR4Station} from './r4-station.js?v=20261221-R6';
+import {r4Request} from './r4-account-api.js?v=20261221-29d2';
+import {mountR4Station} from './r4-station.js?v=20261221-29d2';
 import {ACCOUNT_SEASON, PIONEER_REWARD, seasonKeys, validOpeningReward} from './season.js?v=20261221-R6';
 
 async function proofFor(deviceKey) {
@@ -196,7 +196,7 @@ function requireR4Device() {
   const copy = {
     check:['旅人登記','正在核對這個裝置的登入紀錄。'],
     create:['開啟新旅程','R6.4 沿用 R6 進度。\n換裝置時，請用原編號與配對碼登入。'],
-    pair:['登入已有編號','請到原裝置的驛站，取得遊玩編號與一次性配對碼。'],
+    pair:['登入已有編號','請到原裝置的驛站取得配對碼。最多登入兩台，第三台登入會登出最早登入的裝置。'],
     receipt:['旅人帳號已確認','這個瀏覽器已記住你的登入。請保留網站資料，下次可直接返回旅途。'],
     retry:['正在等待星門開放','正式旅程需要帳號服務確認。可保留此頁，稍後重新連線。']
   };
@@ -261,7 +261,19 @@ function requireR4Device() {
           const account = await r4Request('/me/account',{deviceKey:credential.deviceKey});
           await bindAccount(account,{returning:credential.admitted === true});
         } catch (error) {
-          if (error.status !== 401 || error.code !== 'registered_device_required') throw error;
+          if (error.status === 401 && error.code === 'device_signed_out') {
+            // A retired credential must never be reused. Do not clear game saves or
+            // overwrite a newer credential another tab may have just established.
+            const oldKey = credential.deviceKey;
+            credential = await deviceRecord(recordKey,record => record?.deviceKey === oldKey
+              ? {deviceKey:createDeviceKey(),registered:false,previousUid:record.publicUid} : record);
+            if (credential?.registered) { location.reload(); return; }
+          } else if (error.status !== 401 || error.code !== 'registered_device_required') throw error;
+          if (credential.previousUid) {
+            el('account-uid').value = credential.previousUid;
+            setPage('pair','已有兩台較晚登入的裝置，這台已登出。請使用新配對碼重新登入。');
+            return;
+          }
           if (credential.registered) throw Error('原先的裝置登入尚未獲伺服器確認。');
           setPage('create');
         }

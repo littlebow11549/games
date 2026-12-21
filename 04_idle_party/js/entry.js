@@ -63,7 +63,7 @@ export function createEntry({dev, preview, music, start}) {
   });
 
   function enter() {
-    if (!view || (view.readOnly && view.cloudWriter!==false)) return;
+    if (!view || (view.readOnly && view.controlBlock!=='device')) return;
     if (!guideSeen) {
       guideSeen = true;
       try { localStorage.setItem(guideKey, 'yes'); } catch {}
@@ -75,7 +75,7 @@ export function createEntry({dev, preview, music, start}) {
     music.sync();
     document.body.classList.remove('entry-active');
     document.body.classList.add('entry-admitted');
-    start();
+    start(view.controlBlock === 'device');
     const focus = byId('pause');
     if (focus && !focus.disabled) focus.focus({preventScroll:true});
   }
@@ -177,8 +177,8 @@ export function createEntry({dev, preview, music, start}) {
       state.seq > 1 || state.tickets > 0 || state.stones > 0 || state.coins > 0 || state.party.some(hero => hero.hold);
   }
   proceed.addEventListener('click', () => {
-    if (!view || (view.readOnly && view.cloudWriter!==false)) return;
-    if (view.cloudWriter===false || isReturning(view)) enter();
+    if (!view || (view.readOnly && view.controlBlock!=='device')) return;
+    if (view.controlBlock==='device' || isReturning(view)) enter();
     else showGuide();
   });
   const skip = button('跳過引導，直接出發',enter,'entry-dismiss');
@@ -223,28 +223,33 @@ export function createEntry({dev, preview, music, start}) {
         showReturn(pendingReturn);
         pendingReturn = null;
       }
-      if (previous && previous.readOnly === state.readOnly && previous.cloudWriter===state.cloudWriter && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
+      if (previous && previous.readOnly === state.readOnly && previous.controlBlock===state.controlBlock && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;
       if (mode === 'title') {
-        proceed.disabled = (state.readOnly && state.cloudWriter!==false) || state.storageFailure;
+        const remote = state.controlBlock === 'device';
+        proceed.disabled = (state.readOnly && !remote) || state.storageFailure;
         const returning = isReturning(state);
         // Presentation only: keep title admission, music and the existing save gate.
         dialog.toggleAttribute('data-resume', returning);
-        setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : state.cloudWriter===false ? '查看旅途' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
+        setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : remote ? '繼續遠征' : state.controlBlock==='checking' ? '同步存檔中' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
-        byId('entry-location').textContent = getWorldDungeon(state).name+' · '+number(state.distance)+' m';
+        byId('entry-location').textContent = remote ? '在這台繼續，另一台會暫停並保持登入' : getWorldDungeon(state).name+' · '+number(state.distance)+' m';
       } else if (!entered || mode === 'return') {
         const primary = content.querySelector('.entry-primary');
         if (primary) {
-          primary.disabled = state.readOnly;
-          if (state.readOnly) {
+          primary.disabled = state.readOnly && state.controlBlock !== 'device';
+          if (state.controlBlock === 'device') {
+            primary.textContent = '在這台繼續遠征';
+            primary.setAttribute('aria-label',primary.textContent);
+          } else if (state.readOnly) {
             primary.textContent = '另一分頁正在遠征';
             if (mode === 'return') primary.setAttribute('aria-label','另一分頁正在遠征');
           } else if (mode === 'return') {
             primary.setAttribute('aria-label','繼續遠征');
             setExpeditionLabel(primary,'繼續遠征');
           } else if (mode === 'guide') {
+            primary.removeAttribute('aria-label');
             primary.textContent = '帶隊出發';
           }
         }

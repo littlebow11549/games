@@ -1,10 +1,10 @@
-import {prepareCoinExchange} from './shop.js?v=20261221-R6.4';
+import {prepareCoinExchange} from './shop.js?v=20261221-29d2';
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {ACCOUNT_SEASON,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R6';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-R6';
 import {enforceBag} from './bag.js?v=20261221-13b';
-import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-R6.4';
+import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-29d2';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -101,10 +101,11 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   const ownsSession = () => hasLock() && currentGeneration();
   let pending = localStorage.getItem(keys.pending) !== null;
   const writable = () => ready && ownsSession() && !pending && (!cloud || cloud.writer);
+  let takingOver = false, takeoverFailed = false;
   let setPairingFlush;
   if (isCloud) {
     if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
-    const module=await import('./cloud-save.js?v=20261221-R6');
+    const module=await import('./cloud-save.js?v=20261221-29d2');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
       state=normalizeTraining(restoreWorldRoute(snapshot));
@@ -125,7 +126,9 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
     return true;
   }
   function demote() {
-    try { if (writer && !storageFailure) save(); } catch { storageFailure=true; }
+    try {
+      if (writer && !storageFailure && save() && cloud && !syncing && !takingOver) void cloud.sendOnHide();
+    } catch { storageFailure=true; }
     writer = false;
     ready = false;
     aborter?.abort();
@@ -210,13 +213,26 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   window.addEventListener('pagehide', demote);
   window.addEventListener('pageshow', resume);
   const heartbeat=cloud ? setInterval(syncCloud,8000) : null;
+  function controlBlock() {
+    if (!cloud || pending || storageFailure || closed) return null;
+    if (!ownsSession()) return 'tab';
+    if (!ready) return 'checking';
+    return cloud.writer ? null : 'device';
+  }
   async function takeover() {
-    if (!cloud || !ready || !ownsSession()) return;
+    if (takingOver || document.hidden || controlBlock() !== 'device') return;
+    takingOver = true;
+    takeoverFailed = false;
     try {
       await cloud.takeover();
+      if (!writable()) return false;
       window.dispatchEvent(new CustomEvent('journey-cloud-writer',{detail:{isWriter:cloud.writer,message:cloud.message}}));
+      return true;
     } catch(error) {
+      takeoverFailed = !cloud.writer;
       window.dispatchEvent(new CustomEvent('journey-cloud-writer',{detail:{isWriter:cloud.writer,message:error.message}}));
+    } finally {
+      takingOver = false;
     }
   }
   if (cloud) {
@@ -231,8 +247,9 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
 
   return {
     snapshot() {
-      return {...state, shopSandbox, cloudMessage:cloud?.message,cloudWriter:cloud?.writer, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, shopSandbox, controlBlock:controlBlock(), takingOver, takeoverFailed, cloudMessage:cloud?.message,cloudWriter:cloud?.writer, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
+    takeover,
     memoryStatus() { return {pending, owner:ready && ownsSession() && (!cloud || cloud.writer)}; },
     prepareMemoryArchive() {
       if (!ready || !ownsSession() || (cloud && !cloud.writer) || storageFailure || dev || preview || !deviceUid)

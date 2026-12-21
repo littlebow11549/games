@@ -1,32 +1,32 @@
-import {planTraining} from './training-plan-ui.js?v=20261221-R6.4';
+import {planTraining} from './training-plan-ui.js?v=20261221-29d2';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
-import {confirmSpend} from './transaction-confirm.js?v=20261221-R6.4';
+import {confirmSpend} from './transaction-confirm.js?v=20261221-29d2';
 import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
 import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.2';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.4';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-29d2';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-art10';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6.4';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-29d2';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b3';
 import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b3';
-import {openSession} from './session.js?v=20261221-R6.4';
+import {openSession} from './session.js?v=20261221-29d2';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-art10';
-import {createEntry, timeAway} from './entry.js?v=20261221-R6';
+import {createEntry, timeAway} from './entry.js?v=20261221-29d2';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-R6.4';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-29d2';
 import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261221-R6.4';
-import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-R6.4';
+import {STONES_PER_DRAW} from './shop.js?v=20261221-29d2';
+import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-29d2';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
 import {createScene} from './scene.js?v=20261221-art10';
@@ -50,12 +50,13 @@ try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
 let battleSkills,armoryHero='';
 const music = mountMusic();
 let pendingPlayArrival=null;
-const entry = createEntry({dev, preview, music, start: () => {
+const entry = createEntry({dev, preview, music, start: (switchDevice) => {
   if(!dev&&!preview&&!pendingPlayArrival){
     pendingPlayArrival=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
     void syncDevice();
   }
-  el('start').click();
+  if (switchDevice) void continueHere();
+  else el('start').click();
 }});
 const labels = {march:'自動行軍',battle:'遭遇戰',defeat:'敗退整備'};
 let bagFullNoticed = false;
@@ -119,6 +120,33 @@ function setCover(title, text, action, paused) {
   el('start').textContent = action;
 }
 
+// Only the player's explicit Continue action may transfer the cloud save.
+async function continueHere() {
+  const acquired = await session.takeover();
+  if (acquired && !document.hidden && !entry.open && !document.querySelector('dialog[open]')) resumeMarch();
+  else paint(session.snapshot());
+}
+el('field-takeover').addEventListener('click', continueHere);
+
+function paintControlBlock(view) {
+  const mode = view.controlBlock;
+  const prompt = el('writer-prompt'), button = el('field-takeover');
+  prompt.hidden = !mode;
+  el('account-takeover').disabled = mode !== 'device' || view.takingOver;
+  if (!mode) return;
+  const remote = mode === 'device';
+  const title = remote ? '在這台裝置繼續玩嗎？' : mode === 'tab' ? '另一個分頁正在遠征' : '正在確認存檔';
+  let detail = remote ? '從最新雲端進度繼續。\n另一台會暫停，保留登入。'
+    : mode === 'tab' ? '請回到原分頁繼續，或關閉原分頁，這裡會自動恢復操作。' : '請稍候，正在同步雲端進度。';
+  if (remote && view.takingOver) detail = '正在核對最新進度，請稍候。';
+  else if (remote && view.takeoverFailed) detail = '同步未完成，請確認網路後重試。';
+  el('phase').textContent = remote ? '已暫停' : title;
+  if (el('writer-title').textContent !== title) el('writer-title').textContent = title;
+  if (el('writer-detail').textContent !== detail) el('writer-detail').textContent = detail;
+  button.hidden = !remote;
+  button.disabled = !remote || view.takingOver;
+}
+
 let petWarning = false;
 function paint(view) {
   music.field(expeditionTrack(view, playing));
@@ -143,7 +171,7 @@ function paint(view) {
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
   el('phase').title = view.cloudMessage || '';
-  el('phase').textContent = view.cloudMessage && view.cloudWriter ? '本機暫存・待同步' : view.readOnly ? (view.cloudWriter===false?'其他裝置遊玩中':'另一分頁行軍中') : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  el('phase').textContent = view.cloudMessage && view.cloudWriter ? '本機暫存・待同步' : view.readOnly ? '另一分頁行軍中' : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
   if (view.bagFull && !bagFullNoticed) notice('背包已滿 300 件，行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
   bagFullNoticed = Boolean(view.bagFull);
   maybeShowSellReport(view);
@@ -246,6 +274,7 @@ function paint(view) {
   if (view.sideRun) setCover('副本進行中','野外小隊在這裡等候。可回到副本，或在副本內選擇撤離。','回到副本　→',true);
   if (view.storageFailure) setCover('儲存空間暫時無法使用','請確認瀏覽器可儲存資料，再重新整理。','重新整理',true);
   el('start').disabled = view.readOnly;
+  paintControlBlock(view);
   if (dialogMode && el('panel').open && !el('card-viewer')?.open) {
     if(dialogMode==='expeditions'){showExpeditions(el('panel-body'),view);return;}
     if(dialogMode==='material'){showMaterialExpeditions(el('panel-body'),view,act);return;}
@@ -522,6 +551,7 @@ function drawDialog(v) {
 function resumeMarch() {
   const view=session.snapshot();
   if(view.storageFailure){location.reload();return;}
+  if(view.readOnly)return;
   if(view.sideRun){openPanel('expeditions');return;}
   if(view.stationShelter && !act('resumeStation')?.ok)return;
   if(session.snapshot().phase==='defeat' && !act('retry')?.ok)return;

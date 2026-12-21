@@ -1,5 +1,5 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
-import {r4Request} from './r4-account-api.js?v=20261221-R6';
+import {r4Request} from './r4-account-api.js?v=20261221-29d2';
 
 import {ACCOUNT_SEASON, validOpeningReward} from './season.js?v=20261221-R6';
 
@@ -83,14 +83,14 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
     const retained=latest?.epoch===remote.writer_epoch && latest?.version===remote.version &&
       validSnapshot(latest.snapshot,uid) && (hasSave || latest.snapshot.stones === remote.reward.stones) && (remote.is_writer || !latest.dirty);
     epoch=remote.writer_epoch;
-    report(remote.is_writer,remote.is_writer?'':'另一台裝置正在遊玩；此裝置為唯讀。');
+    report(remote.is_writer,remote.is_writer?'':'此裝置已暫停，可隨時繼續遠征。');
     if (retained) return;
     const snapshot=hasSave ? cleanSnapshot(remote.snapshot) : seed(remote.reward.stones);
     write({epoch,version:remote.version,serial:0,dirty:!hasSave && remote.is_writer,snapshot});
     localStorage.removeItem(journalKey);
     if (replace && (cached || hasSave)) onRestore(snapshot);
   }
-  async function push() {
+  async function push(keepalive=false) {
     requireLock();
     if (!owner) throw Error('此裝置目前為唯讀。');
     const cache=read();
@@ -101,7 +101,7 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
       out={id,epoch:cache.epoch,version:cache.version,serial:cache.serial,snapshot:{...cache.snapshot,cloudWriteId:id}};
       localStorage.setItem(journalKey,JSON.stringify(out));
     }
-    const response=await request('/me/save',{...options,method:'PUT',body:{
+    const response=await request('/me/save',{...options,method:'PUT',keepalive,body:{
       version:out.version,writer_epoch:out.epoch,request_id:out.id,snapshot:out.snapshot
     }});
     requireLock();validateAccount(response,uid);
@@ -150,6 +150,9 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
       return validSnapshot(snapshot,uid) ? snapshot : undefined;
     },
     write:localWrite,
+    // Start the request before releasing the tab lock. An unconfirmed reply is
+    // reconciled through the same journal and writer epoch on the next open.
+    sendOnHide:()=>push(true).catch(()=>{}),
     get writer(){return owner;}, get message(){return message;},
     checkpoint:()=>({version:read().version,epoch:read().epoch}),
     open:()=>sequential(()=>refresh({initial:true})),

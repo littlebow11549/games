@@ -400,6 +400,81 @@ def run_boundary(browser, port, base):
     print('PASS ordinary R6 signup UI: rank 10 sees and saves 5,000,000; rank 11 sees and saves zero; reload keeps the same UID and does not register again.',flush=True)
 
 
+def run_takeover(browser,port,base):
+    a,b,c=[Device(browser,base) for _ in range(3)]
+    def invite(device):
+        page=device.page
+        page.locator('.station-trigger').click()
+        page.locator('#issue-pair-code').click()
+        code=page.locator('#pair-code-value')
+        expect(code).to_be_visible()
+        return code.input_value()
+    try:
+        a.go()
+        page=a.page
+        page.locator('#device-register').click()
+        page.locator('#account-continue').click()
+        page.locator('#entry-go').click()
+        uid=account(port,a.key)['public_uid']
+        pair_browser(b,uid,invite(a))
+        expect(b.page.locator('#panel')).to_be_visible()
+        initial=saved(port,b.key)['snapshot']
+        a.go()
+        expect(page.locator('#entry-go')).to_have_text('繼續遠征')
+        expect(page.locator('#entry-location')).to_contain_text('另一台會暫停')
+        assert account(port,b.key)['is_writer']
+        page.route('**/player/v1/me/writer',lambda route:route.abort(),times=1)
+        page.locator('#entry-go').click()
+        button=page.locator('#field-takeover')
+        expect(page.locator('#writer-detail')).to_contain_text('同步未完成')
+        expect(button).to_be_enabled()
+        assert account(port,b.key)['is_writer']
+        button.click()
+        expect(page.locator('#writer-prompt')).to_be_hidden()
+        expect(page.locator('#pause')).to_be_enabled()
+        assert account(port,a.key)['is_writer'] and not account(port,b.key)['is_writer']
+        current=saved(port,a.key)['snapshot']
+        for key in ['deviceUid','coins','stones','starterIds','distance']:
+            assert current[key]==initial[key],key
+        b.go()
+        expect(b.page.locator('#entry-location')).to_contain_text('另一台會暫停')
+        b.page.locator('#entry-go').click()
+        expect(b.page.locator('#pause')).to_be_enabled()
+        assert account(port,b.key)['is_writer'] and not account(port,a.key)['is_writer']
+        expect(button).to_be_visible(timeout=16000)
+        for width,height in [(320,568),(390,844)]:
+            page.set_viewport_size({'width':width,'height':height})
+            page.wait_for_timeout(250)
+            expect(button).to_be_in_viewport(ratio=1)
+            if folder:=os.environ.get('TAKEOVER_EVIDENCE'):
+                page.screenshot(path=Path(folder)/f'{width}-readonly.png')
+        button.click()
+        expect(page.locator('#pause')).to_be_enabled()
+        assert account(port,a.key)['is_writer']
+        print('PASS one-tap title and field A/B/A, retry and single writer',flush=True)
+        old=a.key
+        pair_browser(c,uid,invite(a))
+        expect(c.page.locator('#panel')).to_be_visible()
+        assert account(port,c.key)['is_writer'] and not account(port,b.key)['is_writer']
+        assert api(port,'GET','/player/v1/me/account',old)[0]==401
+        expect(page.locator('#account-login-pane')).to_be_visible(timeout=18000)
+        expect(page.locator('#account-status')).to_contain_text('已登出')
+        expect(page.locator('#account-uid')).to_have_value(uid)
+        c.go()
+        c.page.locator('#entry-go').click()
+        page.locator('#account-code').fill(invite(c))
+        page.locator('#account-pair').click()
+        page.locator('#account-continue').click()
+        assert a.key!=old and account(port,a.key)['is_writer']
+        assert api(port,'GET','/player/v1/me/account',b.key)[0]==401
+        assert account(port,c.key)['public_uid']==uid
+        assert api(port,'GET','/player/v1/season')[1]['rewards_claimed']==1
+        assert not a.errors and not b.errors and not c.errors,(a.errors,b.errors,c.errors)
+        print('PASS third login retires the first even after takeover, re-pair retires second, same reward seat')
+    finally:
+        for device in [a,b,c]: device.close()
+
+
 def run(browser, port, base):
     a, b = Device(browser,base), Device(browser,base)
     old_key=base64.urlsafe_b64encode(bytes([0x3a])*32).decode().rstrip('=')
@@ -516,15 +591,14 @@ def run(browser, port, base):
         expect(a.page.locator('[data-banner-kind="featured"][data-banner-count="1"]')).to_be_disabled()
         b.page.reload(); expect(b.page.locator('[data-claim-daily]')).to_be_disabled()
         assert saved(port,b.key)['snapshot']['stones']==REWARD-160
-        # Return through the normal title and station as the previous writer, then hand back control.
+        # The previous device may resume directly from the title.
         a.go()
         a.page.locator('#entry-go').click()
-        a.page.locator('[data-open="station"]').first.click()
-        a.page.locator('#account-takeover').click()
+        expect(a.page.locator('#pause')).to_be_enabled()
         eventual(a.page,lambda:account(port,a.key),lambda r:r['is_writer'],'original device was unable to take over')
         assert not account(port,b.key)['is_writer']
         assert saved(port,a.key)['snapshot']['stones']==REWARD-160
-        print('PASS explicit takeover through the normal title and station',flush=True)
+        print('PASS explicit takeover through the normal title',flush=True)
         ranks=fill_ranks(port,checkpoint)
         assert not a.errors and not b.errors,(a.errors,b.errors)
         print('PASS R3 isolation; browser A enrolls rank 1, earns daily, spends 160, changes party; B pairs and resumes; outage-free reload does not duplicate balances; first ten incl. concurrent registrations receive the founder award; rank 11 receives zero.',flush=True)
@@ -538,11 +612,14 @@ if __name__=='__main__':
     parser.add_argument('worker',type=Path)
     parser.add_argument('--starters',action='store_true',help='verify the random opening, cross-device resume and pre-change roster')
     parser.add_argument('--boundary',action='store_true',help='verify rank 10 and 11 by fresh browser enrollment')
+    parser.add_argument('--takeover',action='store_true',help='verify read-only field and explicit device takeover')
     args=parser.parse_args()
     with server(args.worker.resolve()) as (port,base), sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or which('chromium'))
         try:
-            if args.boundary:
+            if args.takeover:
+                run_takeover(browser,port,base)
+            elif args.boundary:
                 run_boundary(browser,port,base)
             elif args.starters:
                 run_starters(browser,port,base)
