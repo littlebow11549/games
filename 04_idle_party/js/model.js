@@ -7,8 +7,8 @@ import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillMod
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261221-R5.2-rc1';
-import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-R5.2-rc1';
+import {difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261221-R6';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-R6';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-13b';

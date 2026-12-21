@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createCloudStore} from '../js/cloud-save.js';
+import {validOpeningReward} from '../js/season.js';
 import {createState} from '../js/model.js';
 
 const uid='SJ-0000000000001234';
@@ -16,7 +17,7 @@ function createAuthority(rank=1) {
   let writer='device-A',epoch=1,version=0,snapshot=null;
   let loseReply=false,offline=false;
   const written=new Map(), puts=[];
-  const account=device=>({public_uid:uid,season:'r5',reward:{rank,stones:rank===null?0:1000000},
+  const account=device=>({public_uid:uid,season:'r6',reward:{rank,stones:rank===null?0:5000000},
     version,writer_epoch:epoch,is_writer:device===writer});
   async function request(path,{deviceKey,method='GET',body}) {
     if (offline) throw TypeError('temporary network loss');
@@ -51,7 +52,7 @@ function createAuthority(rank=1) {
   function store(label,device='device-A') {
     const restores=[];
     const identity={...account(device),publicUid:uid,deviceKey:device};
-    const seed=stones=>({...createState(false),season:'r5',deviceUid:uid,stones});
+    const seed=stones=>({...createState(false),season:'r6',deviceUid:uid,stones});
     const cache=createCloudStore({identity,key:run+label,seed,localOwner:()=>true,
       onRestore:value=>restores.push(value),request});
     return {cache,restores};
@@ -66,7 +67,7 @@ test('only version zero uses the server award; all later devices restore the exa
     const {cache}=service.store('A');
     await cache.open();
     assert.equal(service.version,1);
-    const start=rank===null?0:1000000;
+    const start=rank===null?0:5000000;
     assert.equal(cache.read().stones,start);
     const changed={...cache.read(),stones:start+80,stage:17,victories:21};
     changed.party.reverse();
@@ -93,15 +94,15 @@ test('lost first acknowledgement survives reload; later offline commands survive
   const {cache}=service.store('A');
   await cache.open();
   assert.deepEqual(service.puts.length,1);
-  assert.equal(cache.read().stones,1000000);
-  cache.write({...cache.read(),stones:999840});
+  assert.equal(cache.read().stones,5000000);
+  cache.write({...cache.read(),stones:4999840});
   service.dropReply();
   await cache.sync();
   assert.match(cache.message,/同步/);
-  cache.write({...cache.read(),stones:999680});
+  cache.write({...cache.read(),stones:4999680});
   await cache.flush();
   assert.equal(service.puts[1],service.puts[2]);
-  assert.equal(service.snapshot.stones,999680);
+  assert.equal(service.snapshot.stones,4999680);
   assert.equal(service.version,3);
   service.setOffline(true);
   cache.write({...cache.read(),stage:28});
@@ -118,7 +119,7 @@ test('old writer cannot roll back paired device or replay an offline reward afte
   const service=createAuthority();
   const {cache:a,restores}=service.store('A');
   await a.open();
-  a.write({...a.read(),stones:1000456});
+  a.write({...a.read(),stones:5000456});
   await a.flush();
   const {cache:b}=service.store('B','device-B');
   await b.open();
@@ -166,4 +167,18 @@ test('only an unchanged archived baseline can be reset; retry after a lost reset
   await paired.open();
   assert.equal(paired.read().stones,0);
   assert.equal(paired.read().memoryResetId,id);
+});
+
+test('R6 gives its fixed award only to ranks 1–10, and never persists an R5 snapshot',async()=>{
+  for (let rank=1; rank<=10; rank++) assert.ok(validOpeningReward({rank,stones:5_000_000}));
+  assert.ok(validOpeningReward({rank:null,stones:0}));
+  for (const reward of [{rank:11,stones:5_000_000},{rank:1,stones:1_000_000},
+    {rank:10,stones:0},{rank:null,stones:5_000_000}]) assert.equal(validOpeningReward(reward),false);
+  const service=createAuthority(1);
+  const {cache}=service.store('R6');
+  await cache.open();
+  assert.throws(()=>cache.write({...cache.read(),season:'r5'}),/目前帳號不符/);
+  await cache.flush();
+  assert.equal(service.version,1);
+  assert.equal(service.snapshot.stones,5_000_000);
 });

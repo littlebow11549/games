@@ -1,5 +1,7 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
-import {r4Request} from './r4-account-api.js?v=20261221-R5-review';
+import {r4Request} from './r4-account-api.js?v=20261221-R6';
+
+import {ACCOUNT_SEASON, validOpeningReward} from './season.js?v=20261221-R6';
 
 let flushForPairing;
 export function setPairingFlush(flush) { flushForPairing=flush; }
@@ -10,12 +12,12 @@ export async function flushAccountBeforePairing() {
 
 function validVersion(value) { return Number.isSafeInteger(value) && value >= 0; }
 function validateAccount(row, uid) {
-  if (row?.public_uid!==uid || row.season!=='r5' || !validVersion(row.version) ||
+  if (row?.public_uid!==uid || row.season!==ACCOUNT_SEASON || !validVersion(row.version) ||
       !validVersion(row.writer_epoch) || typeof row.is_writer!=='boolean')
     throw Error('雲存檔回執與帳號不符。');
 }
 function validSnapshot(snapshot, uid) {
-  return snapshot?.deviceUid===uid && snapshot.season==='r5' && snapshot.version===1 && snapshot.dev===false &&
+  return snapshot?.deviceUid===uid && snapshot.season===ACCOUNT_SEASON && snapshot.version===1 && snapshot.dev===false &&
     Array.isArray(snapshot.party) && snapshot.party.length===4 && validVersion(snapshot.stones);
 }
 function cleanSnapshot(snapshot) {
@@ -57,6 +59,7 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
   }
   function localWrite(snapshot) {
     requireLock();
+    if (!validSnapshot(snapshot,uid)) throw Error('進度與目前帳號不符。');
     const previous=read();
     if (!owner || !previous) throw Error('另一個裝置持有雲端存檔權。');
     write({...previous,serial:previous.serial+1,dirty:true,snapshot});
@@ -73,22 +76,16 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
     const hasSave=remote.version>0;
     if ((hasSave && !validSnapshot(remote.snapshot,uid)) || (!hasSave && remote.snapshot!==null))
       throw Error('伺服器傳回了無法讀取的旅途進度。');
+    if (!hasSave && !validOpeningReward(remote.reward)) throw Error('無法確認開局補給。');
     if (out && hasSave && remote.snapshot.cloudWriteId===out.id && remote.version===out.version+1 &&
         remote.writer_epoch===out.epoch && remote.is_writer) acknowledge(out,remote.version);
     const latest=read();
     const retained=latest?.epoch===remote.writer_epoch && latest?.version===remote.version &&
-      validSnapshot(latest.snapshot,uid) && (remote.is_writer || !latest.dirty);
+      validSnapshot(latest.snapshot,uid) && (hasSave || latest.snapshot.stones === remote.reward.stones) && (remote.is_writer || !latest.dirty);
     epoch=remote.writer_epoch;
     report(remote.is_writer,remote.is_writer?'':'另一台裝置正在遊玩；此裝置為唯讀。');
     if (retained) return;
-    let snapshot;
-    if (hasSave) snapshot=cleanSnapshot(remote.snapshot);
-    else {
-      const rank=remote.reward?.rank;
-      const amount=rank===null ? 0 : Number.isInteger(rank) && rank>=1 && rank<=10 ? 1000000 : undefined;
-      if (amount===undefined || remote.reward?.stones!==amount) throw Error('無法確認本季開局補給。');
-      snapshot=seed(remote.reward.stones);
-    }
+    const snapshot=hasSave ? cleanSnapshot(remote.snapshot) : seed(remote.reward.stones);
     write({epoch,version:remote.version,serial:0,dirty:!hasSave && remote.is_writer,snapshot});
     localStorage.removeItem(journalKey);
     if (replace && (cached || hasSave)) onRestore(snapshot);
@@ -99,7 +96,7 @@ export function createCloudStore({identity,key,seed,localOwner,onRestore=()=>{},
     const cache=read();
     let out=journal();
     if (!cache?.dirty && !out) return;
-    if (!out || out.epoch!==cache.epoch || out.version!==cache.version) {
+    if (!out || !validSnapshot(out.snapshot,uid) || out.epoch!==cache.epoch || out.version!==cache.version) {
       const id=crypto.randomUUID();
       out={id,epoch:cache.epoch,version:cache.version,serial:cache.serial,snapshot:{...cache.snapshot,cloudWriteId:id}};
       localStorage.setItem(journalKey,JSON.stringify(out));

@@ -62,6 +62,14 @@ class GrantTests(unittest.TestCase):
                 self.publish(box, changed)
         self.assertEqual(box.version, 1)
 
+    def test_mailbox_separates_sixth_season_from_retired_grants(self):
+        self.assertEqual(grants.FILE, '04_idle_party/ops/grants-r6.json')
+        self.assertEqual(grants.empty_index()['season'], 'r6')
+        retired = {'schema': 1, 'season': 'r5', 'recipients': {}}
+        with self.assertRaisesRegex(grants.GrantError, '^invalid_index$'):
+            grants.merge(retired, *order())
+        self.assertEqual(retired['recipients'], {})
+
     def test_conflict_and_lost_response(self):
         box = Mailbox()
         box.other_write = order('other', (SECOND,), 10)

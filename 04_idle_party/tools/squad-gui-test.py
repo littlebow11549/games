@@ -22,7 +22,7 @@ def saved(page):
     return page.evaluate("""() => {
         const uid = document.getElementById('entry-public-uid').textContent.match(/SJ-[0-9A-F]{16}/)?.[0];
         const key = new URLSearchParams(location.search).get('preview') === '1'
-            ? 'idle_party.save.preview.season-r3.v1' : 'idle_party.save.season-r5.v1.' + uid;
+            ? 'idle_party.save.preview.season-r3.v1' : 'idle_party.save.season-r6.v1.' + uid;
         const saved = JSON.parse(localStorage.getItem(key));
         return saved?.snapshot ?? saved;
     }""")

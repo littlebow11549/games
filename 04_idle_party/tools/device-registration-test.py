@@ -1,4 +1,4 @@
-"""R5 admission screen tests. All requests stay on a private loopback fixture."""
+"""R6 admission screen tests. All requests stay on a private loopback fixture."""
 import argparse
 import os
 import re
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 UID = "SJ-AABBCCDDEEFF0001"
 CODE = "AABBCCDDEE01"
 R3 = "idle_party.save.season-r3.v1"
-R4 = "idle_party.save.season-r4.v1.SJ-FFFFFFFFFFFFFFFF"
+R5 = "idle_party.save.season-r5.v1.SJ-FFFFFFFFFFFFFFFF"
 OLD_CREDENTIAL = "K" * 43
 
 
@@ -34,7 +34,7 @@ class Quiet(SimpleHTTPRequestHandler):
 class FakeAccount:
     def __init__(self, context):
         self.active = True
-        self.season = "r5"
+        self.season = "r6"
         self.rank = 1
         self.accounts = {}
         self.calls = []
@@ -59,7 +59,7 @@ class FakeAccount:
             if self.fail_season:
                 return route.abort()
             return route.fulfill(json={"active": self.active, "season": self.season})
-        if path != "status" and req.headers.get("x-journey-season") != "r5":
+        if path != "status" and req.headers.get("x-journey-season") != "r6":
             return route.fulfill(status=409, json={"error_code":"season_mismatch"})
         if path in ("status", "me/credits"):
             return route.fulfill(status=404, json={})
@@ -69,15 +69,15 @@ class FakeAccount:
             if path == "accounts/pair" and req.post_data_json != {"public_uid": UID, "code": self.code}:
                 return route.fulfill(status=403, json={"error_code": "invalid_pair_code"})
             if path == "accounts/register":
-                assert req.post_data_json == {"season": "r5"}
+                assert req.post_data_json == {"season": "r6"}
             if key not in self.accounts:
-                self.accounts[key] = dict(public_uid=UID, season="r5", version=0, writer_epoch=1, is_writer=True,
-                                          snapshot=None, reward={"rank": self.rank, "stones": 1_000_000 if self.rank else 0})
+                self.accounts[key] = dict(public_uid=UID, season="r6", version=0, writer_epoch=1, is_writer=True,
+                                          snapshot=None, reward={"rank": self.rank, "stones": 5_000_000 if self.rank else 0})
             if self.lost_response:
                 self.lost_response = False
                 return route.abort()
             if self.bad_receipt:
-                return route.fulfill(json={**self.accounts[key], "reward": {"rank": 11, "stones": 1_000_000}})
+                return route.fulfill(json={**self.accounts[key], "reward": {"rank": 11, "stones": 5_000_000}})
         if key not in self.accounts:
             return route.fulfill(status=401, json={"error_code": "registered_device_required"})
         data = self.accounts[key]
@@ -122,10 +122,10 @@ def test_gate(browser, base, folder):
           req.onsuccess=()=>{const db=req.result, tx=db.transaction('devices','readwrite');
             const store = tx.objectStore('devices');
             store.put({registered:true,season:'r3',publicUid:'SJ-0000000000000011'},'normal');
-            store.put({registered:true,admitted:true,season:'r4',deviceKey:oldKey,publicUid:'SJ-FFFFFFFFFFFFFFFF'},'normal.r4');
+            store.put({registered:true,admitted:true,season:'r5',deviceKey:oldKey,publicUid:'SJ-FFFFFFFFFFFFFFFF'},'normal.r5');
             tx.oncomplete=()=>{db.close();resolve()};};
         });
-    }""", [R3,R4,OLD_CREDENTIAL])
+    }""", [R3,R5,OLD_CREDENTIAL])
     api.active = False
     page.goto(base + "?screen=daily")
     expect(page.locator("#account-retry")).to_be_visible()
@@ -134,11 +134,11 @@ def test_gate(browser, base, folder):
     assert [path for _, path, _ in api.calls] == ["season"]
     capture(page, folder, "390-before-season")
     api.active = True
-    api.season = "r4"
-    page.locator("#account-retry").click()
-    expect(page.locator("#account-status")).to_contain_text("第五季尚未開放")
-    assert all(path == "season" for _,path,_ in api.calls)
     api.season = "r5"
+    page.locator("#account-retry").click()
+    expect(page.locator("#account-status")).to_contain_text("R6 更新中")
+    assert all(path == "season" for _,path,_ in api.calls)
+    api.season = "r6"
     api.fail_season = True
     page.locator("#account-retry").click()
     expect(page.locator("#account-status")).to_contain_text("暫時無法讀取")
@@ -155,11 +155,11 @@ def test_gate(browser, base, folder):
     expect(page.locator("#account-retry")).to_be_visible()
     expect(page.locator("#entry-content")).to_be_hidden()
     page.locator("#account-retry").click()
-    expect(page.locator("#account-reward")).to_contain_text("1,000,000")
+    expect(page.locator("#account-reward")).to_contain_text("5,000,000")
     assert len([p for _, p, _ in api.calls if p == "accounts/register"]) == 1
     capture(page, folder, "390-registration-receipt")
     page.reload()
-    expect(page.locator("#account-reward")).to_contain_text("1,000,000")
+    expect(page.locator("#account-reward")).to_contain_text("5,000,000")
     page.locator("#account-continue").click()
     expect(page.locator("#station-public-uid")).to_have_value(UID)
     page.goto(base)
@@ -182,7 +182,7 @@ def test_gate(browser, base, folder):
     expect(page.locator("#entry-content")).to_be_hidden()
     assert page.evaluate("key=>localStorage.getItem(key)", R3) == '{"stones":576}'
     assert all(key != 'Bearer ' + OLD_CREDENTIAL for _, _, key in api.calls)
-    assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)).snapshot.stones", R4) == 9999
+    assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)).snapshot.stones", R5) == 9999
     context.close()
 
 
@@ -264,4 +264,4 @@ if __name__ == "__main__":
                 browser.close()
         finally:
             server.shutdown()
-    print("PASS explicit R5 registration, no R3 or R4 migration, outage/inactive retry, lost reply recovery, both reward tiers, pairing checks, confirmed-device reconnect, preview/dev isolation and portrait fit")
+    print("PASS explicit R6 registration, no R3 or R5 migration, outage/inactive retry, lost reply recovery, both reward tiers, pairing checks, confirmed-device reconnect, preview/dev isolation and portrait fit")

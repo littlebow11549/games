@@ -1,12 +1,12 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261221-R5.2-rc1';
-import {createScene} from './scene.js?v=20261221-R5.2-rc1';
+import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261221-R6';
+import {createScene} from './scene.js?v=20261221-R6';
 import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 
-import {difficultyFor} from './combat-difficulty.js?v=20261221-R5.2-rc1';
-import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R5.2-rc1';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
+import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R6';
 const mounts=new WeakMap();
 const stageArt=id=>'assets/runtime/pic/expedition-battle/'+MATERIAL_STAGES[id].art+'.webp';
 const disabled=lock=>lock?' disabled':'';

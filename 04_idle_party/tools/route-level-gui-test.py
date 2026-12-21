@@ -1,4 +1,4 @@
-"""R5 ordinary-account UI regression for the 300 level cap and independent campaign tracks."""
+"""R6 ordinary-account UI regression for the 300 level cap and independent campaign tracks."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from os import getenv
@@ -25,7 +25,7 @@ def capture(page, size, name):
 
 
 def seed(page, base, key, scenario):
-    # Patch a private, enrolled R5 save only while no game session can overwrite it.
+    # Patch a private, enrolled R6 save only while no game session can overwrite it.
     page.goto(base + 'js/model.js')
     page.evaluate("""async ([key, scenario]) => {
       const {createState,encounter} = await import('./model.js');
@@ -257,7 +257,7 @@ def exercise(browser, base, size):
     width,height=size
     ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=width<800,
                             is_mobile=width<800,locale='zh-TW',reduced_motion='reduce')
-    # Production player services are inaccessible. R5 responses are private to this context.
+    # Production player services are inaccessible. R6 responses are private to this context.
     ctx.route('**/*',lambda r: r.continue_() if urlsplit(r.request.url).hostname=='127.0.0.1' else r.abort())
     page=ctx.new_page()
     page.set_default_timeout(7000)
@@ -268,7 +268,7 @@ def exercise(browser, base, size):
         page.goto(base)
         register_for_test(page)
         key=page.wait_for_function(r"""() => Object.keys(localStorage).find(key =>
-          /^idle_party\.save\.season-r5\.v1\.SJ-[A-F0-9]{16}$/.test(key) && JSON.parse(localStorage[key]).version>0)""").json_value()
+          /^idle_party\.save\.season-r6\.v1\.SJ-[A-F0-9]{16}$/.test(key) && JSON.parse(localStorage[key]).version>0)""").json_value()
         training(page,base,key,width)
         print(f'PASS {width}×{height}: both training/roster actions, cancel, receipts, 299→300, reload',flush=True)
         campaign(page,base,key,width)

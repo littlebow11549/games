@@ -1,4 +1,5 @@
-import {currentMainNode,mainCampaignStatus,mainNode} from './main-route.js?v=20261221-R5.2-rc1';
+import {currentMainNode,mainCampaignStatus,mainNode} from './main-route.js?v=20261221-R6';
+import {mountRealmAtlas} from './realm-atlas.js?v=20261221-R6';
 import {DUNGEONS,getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const number = n=>String(n).padStart(2,'0');
@@ -113,12 +114,34 @@ function mountMap(container,status,practice) {
   standings.setAttribute('aria-label','各難度通關數');
   const completion=field('p','','route-world-complete');
   completion.hidden=true;
-  heading.append(place,title,completion,progress,label,standings,help);
+  const switcher=field('button','世界地圖','route-universe-link');
+  switcher.type='button';
+  switcher.dataset.openRealms='';
+  heading.append(switcher,place,title,completion,progress,label,standings,help);
   const list=field('ol','','world-route-list');
   list.setAttribute('aria-label','十部主線地圖');
   const entries=DUNGEONS.map(region=>regionEntry(region,status.perPart,practice));
   list.append(...entries.map(entry=>entry.row));
-  route.append(heading,list);
+  const panel=container.closest('dialog');
+  function restoreRoad() {
+    atlas.root.hidden=true;
+    heading.hidden=false;
+    list.hidden=false;
+    panel?.removeEventListener('close',restoreRoad);
+  }
+  const atlas=mountRealmAtlas(()=>{
+    restoreRoad();
+    container.scrollTop=0;
+    switcher.focus({preventScroll:true});
+  });
+  switcher.onclick=()=>{
+    heading.hidden=true;
+    list.hidden=true;
+    container.scrollTop=0;
+    panel?.addEventListener('close',restoreRoad,{once:true});
+    atlas.open();
+  };
+  route.append(heading,list,atlas.root);
   container.replaceChildren(route);
 
   let signature='';
@@ -132,6 +155,7 @@ function mountMap(container,status,practice) {
     if (signature===key) return;
     const entering=!signature;
     signature=key;
+    atlas.update(campaign,region,node);
     place.textContent='第 '+region.cycle+' 輪 · 主線第 '+(region.index+1)+' / '+entries.length+' 部';
     title.textContent=region.name;
     completion.hidden=!campaign.worldCompleted;

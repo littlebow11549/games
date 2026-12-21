@@ -1,12 +1,12 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
-import {createScene} from './scene.js?v=20261221-R5.2-rc1';
-import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R5.2-rc1';
+import {createScene} from './scene.js?v=20261221-R6';
+import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R6';
 import {GEAR} from './equipment.js?v=20261221-13b';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261221-17b';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {DUNGEON_DAILY_LIMIT,DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE,dungeonDayStatus} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261221-R5.2-rc1';
-import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R5.2-rc1';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
+import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R6';
 const scenes=new WeakMap();
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
 const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish one operator-authorized R5 grant to the dedicated GitHub mailbox branch."""
+"""Publish one operator-authorized R6 grant to the dedicated GitHub mailbox branch."""
 import argparse
 import base64
 import binascii
@@ -21,7 +21,7 @@ BATCH_LIMIT = 50000
 MAX_INDEX_ENTRY_AMOUNT = 50000
 REPOSITORY = 'littlebow11549/games'
 BRANCH = 'star-journey-gm'
-FILE = '04_idle_party/ops/grants-r5.json'
+FILE = '04_idle_party/ops/grants-r6.json'
 BASE = 'https://api.github.com/repos/' + REPOSITORY
 UID = re.compile(r'SJ-[0-9A-F]{16}')
 HASH = re.compile(r'[a-f0-9]{64}')
@@ -73,12 +73,12 @@ def prepare(request):
 
 
 def empty_index():
-    return {'schema':1, 'season':'r5', 'recipients':{}}
+    return {'schema':1, 'season':'r6', 'recipients':{}}
 
 
 def merge(index, grant_id, recipients, amount):
     if (not isinstance(index,dict) or set(index) != {'schema','season','recipients'} or
-            type(index.get('schema')) is not int or index['schema'] != 1 or index.get('season') != 'r5'):
+            type(index.get('schema')) is not int or index['schema'] != 1 or index.get('season') != 'r6'):
         raise GrantError('invalid_index')
     rows = index.get('recipients')
     if not isinstance(rows, dict):
@@ -181,7 +181,7 @@ class Contents:
 
     def write(self, index, sha):
         content = (json.dumps(index,sort_keys=True,separators=(',',':'))+'\n').encode()
-        payload = {'branch':BRANCH, 'message':'Update R5 grant mailbox',
+        payload = {'branch':BRANCH, 'message':'Update R6 grant mailbox',
                    'content':base64.b64encode(content).decode('ascii')}
         if sha:
             payload['sha'] = sha

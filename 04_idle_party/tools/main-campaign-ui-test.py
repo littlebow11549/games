@@ -24,6 +24,42 @@ def open_map(page):
     return panel
 
 
+def inspect_realms(page,panel,complete,capture):
+    trigger=panel.locator('[data-open-realms]')
+    trigger.click()
+    atlas=panel.locator('.realm-atlas')
+    expect(atlas).to_be_visible()
+    chart=atlas.locator('.realm-chart')
+    assert chart.locator('img').evaluate('async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}')==[1024,1536]
+    expect(panel.locator('[data-main-difficulty]')).to_be_hidden()
+    if complete:
+        expect(atlas.locator('footer h4')).to_have_text('已經環繞世界一週')
+        expect(atlas.locator('footer p')).to_contain_text('2,000')
+    else:
+        expect(atlas.locator('footer p')).to_contain_text('普通')
+        assert '已經環繞世界一週' not in atlas.inner_text()
+    if capture: page.screenshot(path=capture)
+    assert atlas.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+    for realm,title in [('stelove','時代熱・光之次元'),('Aphason','Aphason・最終之地')]:
+        marker=atlas.locator(f'[data-realm="{realm}"]')
+        marker.click()
+        expect(marker).to_have_attribute('aria-pressed','true')
+        expect(atlas.locator('footer p')).to_contain_text('尚未開放')
+        action=atlas.locator('[data-realm-inspect]')
+        expect(action).to_have_text('查看傳聞')
+        action.click()
+        expect(atlas.locator('.realm-lore h4')).to_have_text(title)
+        assert atlas.locator('.realm-lore button').count()==1
+        page.keyboard.press('Escape')
+        expect(chart).to_be_visible()
+        expect(panel).to_be_visible()
+    atlas.locator('[data-realm-back]').click()
+    expect(trigger).to_be_focused()
+    trigger.click()
+    atlas.locator('[data-realm-inspect]').click()
+    expect(panel.locator('[data-main-difficulty]')).to_be_visible()
+
+
 def run(browser,base):
     page=browser.new_page(viewport={'width':320,'height':568},reduced_motion='reduce')
     errors=[]
@@ -42,6 +78,7 @@ def run(browser,base):
     if evidence:
         evidence.mkdir(parents=True,exist_ok=True)
         page.screenshot(path=evidence/'一般進度與關卡.png')
+    inspect_realms(page,panel,False,evidence/'三界世界地圖.png' if evidence else None)
     for i in range(10):
         row=rows.nth(i)
         entry=row.locator('details')
@@ -136,6 +173,7 @@ def run(browser,base):
     expect(panel.locator('.route-world-complete')).to_be_visible()
     if evidence:
         page.screenshot(path=evidence/'四難全通-重開地圖.png')
+    inspect_realms(page,panel,True,evidence/'三界全通.png' if evidence else None)
     assert not errors,errors
     page.close()
 

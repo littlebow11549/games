@@ -1,9 +1,9 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
-import {seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R5-review';
-import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R5.2-rc1';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-R5.2-rc1';
+import {ACCOUNT_SEASON,seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R6';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R6';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-R6';
 import {enforceBag} from './bag.js?v=20261221-13b';
-import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-R5.2-rc1';
+import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-R6';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -65,7 +65,8 @@ async function leaseCoordinator() {
 }
 
 export async function openSession({dev = false, preview = false, deviceUid,account} = {}) {
-  const isCloud=!dev && !preview && account?.season==='r5';
+  if (!dev && !preview && account && account.season !== ACCOUNT_SEASON) throw Error('此帳號屬於舊版本，請重新註冊。');
+  const isCloud=!dev && !preview && account?.season===ACCOUNT_SEASON;
   const options = {dev,preview,accountUid:isCloud?account.publicUid:undefined};
   const shopSandbox = dev || preview;
   const keys = seasonKeys(options);
@@ -76,7 +77,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   let state, closed = false, writer = false, ready = false, lockRelease, aborter, lockTask;
   let persistTimer = 0, storageFailure = false, acquiredAt = null, syncing, cloud;
   function seed(stones) {
-    return {...createAccountStart(deviceUid),deviceUid,season:'r5',stones,savedAt:Date.now()};
+    return {...createAccountStart(deviceUid),deviceUid,season:ACCOUNT_SEASON,stones,savedAt:Date.now()};
   }
   const read = () => {
     const saved = cloud ? cloud.read() : JSON.parse(localStorage.getItem(key) || 'null');
@@ -91,7 +92,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
       throw new Error('遠征存檔版本無法讀取');
     }
     if (isCloud) return seed(0); // A second local tab can wait while its writer creates the first save.
-    if (deviceUid) throw new Error('找不到此裝置的本季存檔');
+    if (deviceUid) throw new Error('找不到此裝置的遊戲存檔');
     return createState(dev);
   };
   const currentGeneration = () => (localStorage.getItem(keys.pointer) || '') === keys.generation;
@@ -102,7 +103,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   let setPairingFlush;
   if (isCloud) {
     if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
-    const module=await import('./cloud-save.js?v=20261221-R5-review');
+    const module=await import('./cloud-save.js?v=20261221-R6');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
       state=normalizeTraining(restoreWorldRoute(snapshot));
@@ -275,7 +276,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
         };
       }
       if (cloud) {
-        fresh.season='r5';
+        fresh.season=ACCOUNT_SEASON;
         localStorage.setItem(keys.pending,JSON.stringify({...record,applying:true}));
         return cloud.reset(fresh,requestId,record.checkpoint).then(snapshot=>{
           state=snapshot;

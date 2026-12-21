@@ -1,3 +1,5 @@
+import {ACCOUNT_SEASON} from './season.js?v=20261221-R6';
+
 const registryOrigin = 'https://star-journey-device-registry.inwarddrive32.chatgpt.site';
 const gameOrigin = 'https://littlebow11549.github.io';
 
@@ -15,7 +17,7 @@ export async function r4Request(path, {deviceKey,method='GET',body,signal}={}) {
     throw Error('帳號服務路徑不正確。');
   }
   const headers = {Accept:'application/json'};
-  if (path !== '/season') headers['X-Journey-Season'] = 'r5';
+  if (path !== '/season') headers['X-Journey-Season'] = ACCOUNT_SEASON;
   if (deviceKey) headers.Authorization = 'Bearer ' + deviceKey;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const response = await fetch(url, {

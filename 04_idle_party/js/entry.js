@@ -1,4 +1,4 @@
-import {seasonKeys} from './season.js?v=20261221-R5-review';
+import {seasonKeys} from './season.js?v=20261221-R6';
 import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const byId = id => document.getElementById(id);

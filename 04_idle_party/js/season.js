@@ -1,10 +1,20 @@
+export const ACCOUNT_SEASON = 'r6';
+export const PIONEER_REWARD = 5_000_000;
+const PIONEER_SLOTS = 10;
+
+export function validOpeningReward(reward) {
+  if (!reward) return false;
+  if (reward.rank === null) return reward.stones === 0;
+  return Number.isInteger(reward.rank) && reward.rank >= 1 && reward.rank <= PIONEER_SLOTS && reward.stones === PIONEER_REWARD;
+}
+
 // Each confirmed memory archive starts a new storage slot. Older game builds
 // know only their original key, so even a suspended old tab cannot restore it.
 export function seasonKeys({dev = false, preview = false, accountUid} = {}, generation) {
   const mode = dev ? 'dev' : preview ? 'preview' : 'normal';
   const suffix = mode === 'normal' ? '' : '.' + mode;
   const cloudAccount=mode==='normal' && /^SJ-[0-9A-F]{16}$/.test(accountUid || '');
-  const root = cloudAccount ? 'idle_party.save.season-r5.v1.'+accountUid : 'idle_party.save'+suffix+'.season-r3.v1';
+  const root = cloudAccount ? 'idle_party.save.season-'+ACCOUNT_SEASON+'.v1.'+accountUid : 'idle_party.save'+suffix+'.season-r3.v1';
   const pointer = root + '.generation';
   if (generation === undefined) {
     try { generation = localStorage.getItem(pointer) || ''; } catch { generation = ''; }

@@ -1,4 +1,6 @@
 // Credentials may only travel to the verified player service. The public mailbox request carries no identity.
+import {ACCOUNT_SEASON} from './season.js?v=20261221-R6';
+
 const mailboxUrl='https://raw.githubusercontent.com/littlebow11549/games/refs/heads/star-journey-gm/04_idle_party/ops/grants-v1.json';
 const active=new WeakMap();
 const registered=new Set();
@@ -50,6 +52,9 @@ export async function registerDevice({publicUid,deviceKey},{serviceBase}={}) {
 }
 
 export async function archiveDeviceMemory(identity,record) {
+  if ((identity.season && ![ACCOUNT_SEASON,'r3'].includes(identity.season)) ||
+      (identity.season === ACCOUNT_SEASON && record.snapshot?.season !== ACCOUNT_SEASON))
+    throw Error('封存進度與目前版本不符。');
   if (record.snapshot?.deviceUid!==identity.publicUid) throw Error('封存進度與遊玩編號不符。');
   // Only the game save belongs in the archive. Fail closed on a malformed legacy save.
   const secrets=new Set(['devicekey','authorization','credential','accesstoken','refreshtoken','password','proof']);
@@ -58,8 +63,8 @@ export async function archiveDeviceMemory(identity,record) {
       throw Error('這份存檔含裝置憑證，無法封存。');
     return value;
   });
-  if (identity.season==='r5') {
-    const {r4Request}=await import('./r4-account-api.js?v=20261221-R5-review');
+  if (identity.season===ACCOUNT_SEASON) {
+    const {r4Request}=await import('./r4-account-api.js?v=20261221-R6');
     let receipt;
     try {
       receipt=await r4Request('/me/memory-archives',{deviceKey:identity.deviceKey,method:'POST',body:JSON.parse(body)});
@@ -73,7 +78,7 @@ export async function archiveDeviceMemory(identity,record) {
   }
   let origin;
   if (pagesHost(location.hostname)) {
-    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-R5.2-rc1');
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-R6');
     // An enrollment already started by this or another tab owns the retry window.
     // Await its stored acknowledgement without bypassing the registration backoff.
     const deadline = performance.now() + 7000;
@@ -109,7 +114,7 @@ export async function archiveDeviceMemory(identity,record) {
 async function publicMail(publicUid,season) {
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:recipient:v1:'+publicUid));
   const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-  const url=new URL(season==='r5' ? mailboxUrl.replace('/grants-v1.json','/grants-r5.json') : mailboxUrl);
+  const url=new URL(season===ACCOUNT_SEASON ? mailboxUrl.replace('/grants-v1.json','/grants-'+ACCOUNT_SEASON+'.json') : mailboxUrl);
   url.searchParams.set('rev',String(Math.floor(Date.now()/60000)));
   const response=await request(url.href);
   if (response.status===404) return {available:false};
@@ -151,11 +156,13 @@ async function syncService(session,identity,options) {
 
 async function syncAll(session,identity,options) {
   const state=session.snapshot(), publicUid=identity?.publicUid;
-  if (state.readOnly || state.dev || !uidPattern.test(publicUid) || state.deviceUid!==publicUid)
+  if ((identity?.season && ![ACCOUNT_SEASON,'r3'].includes(identity.season)) ||
+      ((state.season || identity?.season === ACCOUNT_SEASON) && state.season !== identity?.season) ||
+      state.readOnly || state.dev || !uidPattern.test(publicUid) || state.deviceUid!==publicUid)
     return {available:false,appliedCount:0,appliedStones:0};
   const results=await Promise.allSettled([
-    identity.season==='r5' ? {available:false} : syncService(session,identity,options),
-    publicMail(publicUid,identity.season==='r5'?'r5':'r3').then(mail=>{
+    identity.season===ACCOUNT_SEASON ? {available:false} : syncService(session,identity,options),
+    publicMail(publicUid,identity.season===ACCOUNT_SEASON?ACCOUNT_SEASON:'r3').then(mail=>{
       if (!mail.available || !mail.rows.length) return {available:mail.available,appliedCount:0,appliedStones:0};
       const receipt=session.command('applyDeviceCredits',{publicUid,github:mail.rows});
       if (!receipt.ok) throw new Error(receipt.message);

@@ -1,4 +1,4 @@
-"""Run the normal R5 entry with an isolated account holding pre-duty equipment."""
+"""Run the normal R6 entry with an isolated account holding pre-duty equipment."""
 from decimal import Decimal
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -35,7 +35,7 @@ def check(browser, base, width, height):
     page.goto(base)
     register_for_test(page)
     key=page.wait_for_function(r"""() => Object.keys(localStorage).find(k=>
-        /^idle_party\.save\.season-r5\.v1\.SJ-[0-9A-F]{16}$/.test(k) &&
+        /^idle_party\.save\.season-r6\.v1\.SJ-[0-9A-F]{16}$/.test(k) &&
         JSON.parse(localStorage[k])?.version>0)""").json_value()
     # Leave the game so only this synthetic fixture sets up the pre-upgrade save.
     page.goto(base+"js/model.js")
@@ -183,4 +183,4 @@ if __name__=="__main__":
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: normal R5 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")
+    print("PASS: normal R6 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")
