@@ -123,6 +123,10 @@
           "cmd": "node 04_idle_party/tools/recruit-week-test.mjs"
         },
         {
+          "id": "roster-expansion-ui-test",
+          "cmd": "python3 04_idle_party/tools/roster-expansion-ui-test.py"
+        },
+        {
           "id": "recruit-mileage-test",
           "cmd": "node 04_idle_party/tools/recruit-mileage-test.mjs"
         }

@@ -1,6 +1,6 @@
-# 星之旅途 · 每週主打、抽卡旅冊、每日補給、放大立繪、星石換金幣與素材副本
+# 星之旅途 · 每週主打、抽卡旅冊、每日補給、放大立繪、星石換金幣、素材副本與人物誌分組
 
-[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 8／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
+[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 9／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
 
 ## 分工及驗收
 
@@ -22,6 +22,9 @@
 - 26c-1 介面部素材副本分支，中央承辦，director08_10 總監複核、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 和 UI_GUIDELINE 修改 css/design-system-gameplay.css 與 index.html 引用。三關掃蕩啟用時改用淺紫底深字，最暗端對比由 1.28 提升至 10.08。停用手動出戰與掃蕩採共用停用配色、同色鎖頭，分別達 8.65 和 9.20。無新素材，未更改次數、獎勵或玩家進度。
   - tools/material-expedition-gui-test.py 改用隔離評測存檔與現行每關五次，320×568、390×844、1366×900 檢查九顆按鈕文字與圖示對比、44px 高度、鍵盤、實戰、掃蕩單次與批次、雙分頁與存檔失敗重試。material-expedition-test.mjs 與 side-expeditions-test.mjs 通過。截圖在 /workspace/shared/downloads/星之旅途-素材掃蕩，獨立量測在 /workspace/scratch/sj-week-qa/sweep/post-fix。候選版未公開。
 
+- 17d-3 介面部人物誌分支，中央承辦、director08_10 總監審查、growth 獨立 QA。依 game-workflow、threejs-game-ui-designer 及 UI_GUIDELINE 修改 js/gate-codex.js、css/gate-codex.css、index.html。人物誌使用角色表副本，按 RAINBOW 4、UR 4、SSR 4、SR 6、R 8、N 10 由高至低分組，同階維持原順序。下拉選單、頭像列、鍵盤同序，調整窄螢幕標籤寬度。保留驛站入口，開場依 review-entry.css 原規格隱藏，無新素材、未更動招募與開局。
+  - tools/roster-expansion-ui-test.py 新增分組、鍵盤、重開回到原選擇的驗收，登錄 tools/gate.json 角色與招募第 06 組。tools/codex-crop-test.py 及 320、390、1366 寬度隔離 Chromium 皆通過，包含五個分界的雙向導覽與同名林澈。截圖位於 /workspace/shared/downloads/星之旅途-人物誌稀有度，獨立查驗紀錄 /workspace/scratch/sj-week-qa/rarity/audit.json。未發布。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4、17d-2、19g、26c-1 已驗收未發，下一版累計 8／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4、17d-2、19g、26c-1、17d-3 已驗收未發，下一版累計 9／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。

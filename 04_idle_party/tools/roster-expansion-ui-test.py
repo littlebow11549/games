@@ -39,6 +39,32 @@ try:
         page.locator('#station-menu [data-codex-open]').click()
         expect(page.locator('#codex-roster-select option')).to_have_count(36)
         ids = page.locator('#codex-roster-select option').evaluate_all('(o)=>o.map(x=>x.value)')
+        tiers = {'RAINBOW':4, 'UR':4, 'SSR':4, 'SR':6, 'R':8, 'N':10}
+        groups = page.locator('#codex-roster-select optgroup').evaluate_all(
+            'gs=>gs.map(g=>[g.label,g.children.length])')
+        assert groups == [[tier,n] for tier,n in tiers.items()],groups
+        roster = page.evaluate("""async()=> (await import('./js/model.js')).ROSTER.map(h=>[h.id,h.rarity])""")
+        expected = [[key,rank] for tier in tiers for key,rank in roster if rank==tier]
+        rail = page.locator('[data-codex-character]')
+        assert rail.evaluate_all("""bs=>bs.map(b=>[b.dataset.codexCharacter,
+            b.closest('.codex-rarity-group').getAttribute('aria-label')])""") == expected
+        assert ids == [key for key,_ in expected]
+        select = page.locator('#codex-roster-select')
+        expect(select).to_have_value(ids[0])
+        expect(page.locator('#codex-rank')).to_have_text('RAINBOW')
+        if captures:
+            expect(page.locator('#codex-sheet')).to_be_visible()
+            page.screenshot(path=str(captures/'01-彩虹組.png'))
+        rail.nth(3).focus()
+        for key,position in [('ArrowRight',4),('ArrowLeft',3),('End',35),('Home',0)]:
+            page.keyboard.press(key)
+            expect(rail.nth(position)).to_be_focused()
+            expect(rail.nth(position)).to_have_attribute('aria-pressed','true')
+            expect(select).to_have_value(ids[position])
+            expect(page.locator('#codex-rank')).to_have_text(expected[position][1])
+            if captures and position==4:
+                expect(page.locator('#codex-sheet')).to_be_visible()
+                page.screenshot(path=str(captures/'02-跨組切換.png'))
         art = roster_art(page)
         expected_faces={}
         frame_sizes=set()
@@ -81,6 +107,12 @@ try:
                         [i.getAttribute('src'),i.naturalWidth,i.naturalHeight]];
             })))''')
         assert faces==expected_faces,faces
+        page.locator('[data-codex-close]').click()
+        opener = page.locator('#station-menu [data-codex-open]')
+        expect(opener).to_be_focused()
+        opener.click()
+        expect(select).to_have_value(ids[-1])
+        expect(rail).to_have_count(36)
         page.locator('[data-codex-close]').click()
         page.goto(base+'?dev=all&screen=roster')
         expect(page.locator('.atlas-card')).to_have_count(36)

@@ -34,10 +34,12 @@
 #gate-codex .codex-roster-bar label {font:800 12px/1.3 system-ui;white-space:nowrap}
 #gate-codex #codex-roster-count {display:block;color:var(--sj-muted,#d9cada);font-weight:500}
 #gate-codex select {
-  min-height:44px;width:min(68%,330px);min-width:0;padding:4px 8px;font-size:14px;color:var(--sj-text,#f8efff);
+  min-height:44px;flex:1;max-width:330px;min-width:0;padding:4px 8px;font-size:clamp(13px,4vw,14px);color:var(--sj-text,#f8efff);
   background:#312944;border:1px solid #8e79a5;border-radius:12px 4px 12px 4px;color-scheme:dark;
 }
 #gate-codex .codex-choices {display:flex;gap:6px;overflow:auto;overscroll-behavior-inline:contain;padding:4px 4px 6px}
+#gate-codex .codex-rarity-group {display:flex;gap:6px;flex:none}
+#gate-codex .codex-rarity-group + .codex-rarity-group {border-inline-start:1px solid var(--sj-line);padding-inline-start:10px;margin-inline-start:4px}
 #gate-codex .codex-choices button[data-codex-character] {
   display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:4px;min-width:92px;max-width:136px;
   min-height:44px;flex:0 0 auto;box-sizing:border-box;
@@ -93,9 +95,9 @@ body.entry-admitted #gate-codex .codex-choices button[data-codex-character] {
   display:block;white-space:nowrap;word-break:keep-all;
   font-size:12px;font-weight:850;line-height:1.24;letter-spacing:.025em;
 }
-#gate-codex .codex-option-rank {
+#gate-codex .codex-choices .codex-option-rank {
   width:max-content;margin:0;padding:1px 4px;border-radius:3px 1px;
-  color:#f9f0ff;background:#3e3451;opacity:1;
+  color:#211830;opacity:1;
   font:800 9px/1.15 system-ui,sans-serif;letter-spacing:.08em;
 }
 #gate-codex #codex-name {
@@ -103,7 +105,6 @@ body.entry-admitted #gate-codex .codex-choices button[data-codex-character] {
   letter-spacing:.025em;text-wrap:balance;word-break:keep-all;
 }
 #gate-codex .codex-choices .codex-option-name {font-style:normal}
-#gate-codex .codex-choices .codex-option-rank {color:#faefff;background:#514264;opacity:1;font-style:normal}
 
 #gate-codex .codex-open-art {position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
 #gate-codex .codex-open-art:focus-visible {outline-offset:-4px}

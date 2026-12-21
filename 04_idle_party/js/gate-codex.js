@@ -14,10 +14,13 @@ const status = root.querySelector('.codex-status');
 const zoom = root.querySelector('[data-codex-zoom]');
 const select = root.querySelector('#codex-roster-select');
 const index = root.querySelector('.codex-choices');
-const byId = new Map(ROSTER.map(hero => [hero.id,hero]));
+// Sort only the codex. Same-rarity entries keep their original roster order.
+const rarityOrder = ['RAINBOW','UR','SSR','SR','R','N'];
+const characters = [...ROSTER].sort((a,b) => rarityOrder.indexOf(a.rarity) - rarityOrder.indexOf(b.rarity));
+const byId = new Map(characters.map(hero => [hero.id,hero]));
 const skillLabels = {primary:'主招式',secondary:'次招式',ultimate:'大招',passive:'被動'};
 const choices = new Map();
-let selected = ROSTER[0]?.id;
+let selected = characters[0]?.id;
 let opener, request = 0;
 
 function node(tag, text = '', className = '') {
@@ -28,8 +31,18 @@ function node(tag, text = '', className = '') {
 }
 function heroLabel(hero) {return hero.name+' · '+hero.rarity;}
 function mountChoices() {
-  for (const hero of ROSTER) {
-    select.add(new Option(heroLabel(hero),hero.id));
+  let options, group;
+  for (const hero of characters) {
+    if (options?.label !== hero.rarity) {
+      options = node('optgroup');
+      options.label = hero.rarity;
+      select.append(options);
+      group = node('div','','codex-rarity-group');
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label',hero.rarity);
+      index.append(group);
+    }
+    options.append(new Option(heroLabel(hero),hero.id));
     const button = node('button');
     button.type = 'button';
     button.dataset.codexCharacter = hero.id;
@@ -41,14 +54,16 @@ function mountChoices() {
     icon.onerror = () => {icon.hidden = true;};
     icon.src = cardPortrait(hero.id);
     const label = node('span','','codex-option-copy');
-    label.append(node('span',hero.name,'codex-option-name'),node('small',hero.rarity,'codex-option-rank'));
+    const badge = node('small',hero.rarity,'codex-option-rank codex-rank');
+    badge.dataset.rarity = hero.rarity;
+    label.append(node('span',hero.name,'codex-option-name'),badge);
     button.append(icon,label);
     button.addEventListener('click',() => showCharacter(hero.id,true));
     choices.set(hero.id,button);
-    index.append(button);
+    group.append(button);
   }
 }
-root.querySelector('#codex-roster-count').textContent = '共 '+ROSTER.length+' 筆';
+root.querySelector('#codex-roster-count').textContent = '共 '+characters.length+' 筆';
 function framePreview(sourceWidth = sheet.naturalWidth, sourceHeight = sheet.naturalHeight) {
   const width = artButton.clientWidth, height = artButton.clientHeight;
   if (sheet.hidden || !width || !height || !sourceWidth || !sourceHeight) return;
@@ -116,12 +131,12 @@ select.addEventListener('change',() => showCharacter(select.value,true));
 index.addEventListener('keydown',event=>{
   const current = event.target.closest('[data-codex-character]');
   if (!current || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
-  const at=ROSTER.findIndex(hero=>hero.id===current.dataset.codexCharacter);
-  const last=ROSTER.length-1;
+  const at=characters.findIndex(hero=>hero.id===current.dataset.codexCharacter);
+  const last=characters.length-1;
   const next=event.key==='Home'?0:event.key==='End'?last:Math.max(0,Math.min(last,at+(event.key==='ArrowLeft'?-1:1)));
   event.preventDefault();
-  showCharacter(ROSTER[next].id,true);
-  choices.get(ROSTER[next].id)?.focus({preventScroll:true});
+  showCharacter(characters[next].id,true);
+  choices.get(characters[next].id)?.focus({preventScroll:true});
 });
 for (const button of document.querySelectorAll('[data-codex-open]')) button.addEventListener('click',() => {
   opener = button;
