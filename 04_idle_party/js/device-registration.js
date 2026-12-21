@@ -1,7 +1,7 @@
-import {createState} from './model.js?v=20261221-13b';
-import {r4Request} from './r4-account-api.js?v=20261216-r4';
-import {mountR4Station} from './r4-station.js?v=20261216-r4';
-import {seasonKeys} from './season.js?v=20261215-R3.4';
+import {createState} from './model.js?v=20261221-R5-review';
+import {r4Request} from './r4-account-api.js?v=20261221-R5-review';
+import {mountR4Station} from './r4-station.js?v=20261221-R5-review';
+import {seasonKeys} from './season.js?v=20261221-R5-review';
 
 async function proofFor(deviceKey) {
   const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:device:v1:' + deviceKey));
@@ -127,7 +127,7 @@ async function requireLocalDevice(options) {
 const publicRegistryEndpoint = 'https://star-journey-device-registry.inwarddrive32.chatgpt.site/v1/devices';
 
 export async function syncPublicRegistry(identity) {
-  if (identity?.season === 'r4') return {synced:true};
+  if (identity?.season === 'r5') return {synced:true};
   if (!navigator.onLine) {
     const current=await deviceRecord('normal');
     return {synced:Boolean(current?.registrySyncedAt)};
@@ -160,7 +160,7 @@ export async function syncPublicRegistry(identity) {
 
 // Records admission only; the device key stays in this HTTPS Authorization header.
 export async function logPlayArrival(identity,event) {
-  if (identity?.season === 'r4' && /^[a-f0-9]{32}$/.test(event)) {
+  if (identity?.season === 'r5' && /^[a-f0-9]{32}$/.test(event)) {
     const result = await r4Request('/me/visits',{method:'POST',deviceKey:identity.deviceKey,body:{event}});
     return result.recorded === true;
   }
@@ -174,18 +174,18 @@ export async function logPlayArrival(identity,event) {
 }
 
 const publicIdPattern = /^SJ-[0-9A-F]{16}$/;
-const recordKey = 'normal.r4';
+const recordKey = 'normal.r5';
 
 function identityFrom(account, key) {
   const reward = account?.reward;
   const standard = reward?.rank === null && reward.stones === 0;
   const pioneer = Number.isInteger(reward?.rank) && reward.rank >= 1 && reward.rank <= 10 && reward.stones === 1_000_000;
-  if (!publicIdPattern.test(account?.public_uid) || account.season !== 'r4' || (!standard && !pioneer) ||
+  if (!publicIdPattern.test(account?.public_uid) || account.season !== 'r5' || (!standard && !pioneer) ||
       !Number.isSafeInteger(account.version) || account.version < 0 ||
       !Number.isSafeInteger(account.writer_epoch) || account.writer_epoch < 0 || typeof account.is_writer !== 'boolean') {
     throw Error('無法確認完整帳號與本季補給回執，請重新連線。');
   }
-  return {deviceKey:key,publicUid:account.public_uid,season:'r4',reward,version:account.version,
+  return {deviceKey:key,publicUid:account.public_uid,season:'r5',reward,version:account.version,
     writer_epoch:account.writer_epoch,is_writer:account.is_writer,registered:true};
 }
 
@@ -195,8 +195,8 @@ function requireR4Device() {
   const panes = {create:el('account-create-pane'),pair:el('account-login-pane'),receipt:el('account-receipt'),retry:el('account-retry')};
   const explainer = box.querySelector('.device-explainer');
   const copy = {
-    check:['第四季旅人登記','正在核對本季開放狀態與這個裝置的登入紀錄。'],
-    create:['開啟本季旅程','上季旅人也需選擇本季編號。新編號從霧嶺古道出發，已有第四季編號的旅人可跨裝置繼續。'],
+    check:['第五季旅人登記','正在核對本季開放狀態與這個裝置的登入紀錄。'],
+    create:['開啟本季旅程','上季旅人也需選擇本季編號。新編號從霧嶺古道出發，已有第五季編號的旅人可跨裝置繼續。'],
     pair:['登入已有編號','請到原裝置的驛站，取得遊玩編號與一次性配對碼。'],
     receipt:['旅人帳號已確認','這個瀏覽器已記住你的登入。請保留網站資料，下次可直接返回旅途。'],
     retry:['正在等待星門開放','正式旅程需要帳號服務確認。可保留此頁，稍後重新連線。']
@@ -233,7 +233,7 @@ function requireR4Device() {
         if (!previous || previous.deviceKey !== next.deviceKey || (previous.publicUid && previous.publicUid !== next.publicUid)) {
           throw Error('這個裝置的登入狀態已變更，請重新整理。');
         }
-        return {...previous,publicUid:next.publicUid,registered:true,season:'r4'};
+        return {...previous,publicUid:next.publicUid,registered:true,season:'r5'};
       });
       identity = next;
       el('account-code').value = '';
@@ -251,8 +251,8 @@ function requireR4Device() {
       setPage('check');
       try {
         const season = await r4Request('/season');
-        if (season.season !== 'r4' || season.active !== true) {
-          setPage('retry','第四季尚未開放。開季後即可註冊或登入。');
+        if (season.season !== 'r5' || season.active !== true) {
+          setPage('retry','第五季尚未開放。開季後即可註冊或登入。');
           return;
         }
         const key = createDeviceKey();
@@ -267,12 +267,12 @@ function requireR4Device() {
           setPage('create');
         }
       } catch (error) {
-        setPage('retry',error.code === 'season_inactive' ? '第四季尚未開放。' : '帳號服務或裝置資料暫時無法讀取。請確認網路與網站儲存後重試。');
+        setPage('retry',error.code === 'season_inactive' ? '第五季尚未開放。' : '帳號服務或裝置資料暫時無法讀取。請確認網路與網站儲存後重試。');
       } finally { setBusy(false); }
     }
     async function submit(pair) {
       if (busy || current !== (pair ? 'pair' : 'create')) return;
-      let payload = {season:'r4'};
+      let payload = {season:'r5'};
       if (pair) {
         const uid = el('account-uid').value.trim().toUpperCase();
         const code = el('account-code').value.replace(/[\s-]/g,'').toUpperCase();
@@ -293,7 +293,7 @@ function requireR4Device() {
         await bindAccount(data,{paired:pair});
       } catch (error) {
         if (pair && error.code === 'invalid_pair_code') status.textContent = '編號或配對碼有誤，或已過期、使用。請至原裝置重新取碼。';
-        else if (error.code === 'season_inactive') setPage('retry','第四季尚未開放。');
+        else if (error.code === 'season_inactive') setPage('retry','第五季尚未開放。');
         else if (error.code === 'device_already_linked') setPage('retry','這台裝置已綁定帳號，請重新連線核對。');
         else setPage('retry','尚未收到完整回執。重新連線會先查詢原請求的帳號結果。');
       } finally { setBusy(false); }

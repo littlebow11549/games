@@ -58,8 +58,8 @@ export async function archiveDeviceMemory(identity,record) {
       throw Error('這份存檔含裝置憑證，無法封存。');
     return value;
   });
-  if (identity.season==='r4') {
-    const {r4Request}=await import('./r4-account-api.js?v=20261216-r4');
+  if (identity.season==='r5') {
+    const {r4Request}=await import('./r4-account-api.js?v=20261221-R5-review');
     let receipt;
     try {
       receipt=await r4Request('/me/memory-archives',{deviceKey:identity.deviceKey,method:'POST',body:JSON.parse(body)});
@@ -73,7 +73,7 @@ export async function archiveDeviceMemory(identity,record) {
   }
   let origin;
   if (pagesHost(location.hostname)) {
-    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-13b');
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261221-R5-review');
     // An enrollment already started by this or another tab owns the retry window.
     // Await its stored acknowledgement without bypassing the registration backoff.
     const deadline = performance.now() + 7000;
@@ -109,7 +109,7 @@ export async function archiveDeviceMemory(identity,record) {
 async function publicMail(publicUid,season) {
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:recipient:v1:'+publicUid));
   const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-  const url=new URL(season==='r4' ? mailboxUrl.replace('/grants-v1.json','/grants-r4.json') : mailboxUrl);
+  const url=new URL(season==='r5' ? mailboxUrl.replace('/grants-v1.json','/grants-r5.json') : mailboxUrl);
   url.searchParams.set('rev',String(Math.floor(Date.now()/60000)));
   const response=await request(url.href);
   if (response.status===404) return {available:false};
@@ -154,8 +154,8 @@ async function syncAll(session,identity,options) {
   if (state.readOnly || state.dev || !uidPattern.test(publicUid) || state.deviceUid!==publicUid)
     return {available:false,appliedCount:0,appliedStones:0};
   const results=await Promise.allSettled([
-    identity.season==='r4' ? {available:false} : syncService(session,identity,options),
-    publicMail(publicUid,identity.season==='r4'?'r4':'r3').then(mail=>{
+    identity.season==='r5' ? {available:false} : syncService(session,identity,options),
+    publicMail(publicUid,identity.season==='r5'?'r5':'r3').then(mail=>{
       if (!mail.available || !mail.rows.length) return {available:mail.available,appliedCount:0,appliedStones:0};
       const receipt=session.command('applyDeviceCredits',{publicUid,github:mail.rows});
       if (!receipt.ok) throw new Error(receipt.message);

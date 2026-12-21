@@ -16,7 +16,7 @@ function createAuthority(rank=1) {
   let writer='device-A',epoch=1,version=0,snapshot=null;
   let loseReply=false,offline=false;
   const written=new Map(), puts=[];
-  const account=device=>({public_uid:uid,season:'r4',reward:{rank,stones:rank===null?0:1000000},
+  const account=device=>({public_uid:uid,season:'r5',reward:{rank,stones:rank===null?0:1000000},
     version,writer_epoch:epoch,is_writer:device===writer});
   async function request(path,{deviceKey,method='GET',body}) {
     if (offline) throw TypeError('temporary network loss');
@@ -51,7 +51,7 @@ function createAuthority(rank=1) {
   function store(label,device='device-A') {
     const restores=[];
     const identity={...account(device),publicUid:uid,deviceKey:device};
-    const seed=stones=>({...createState(false),season:'r4',deviceUid:uid,stones});
+    const seed=stones=>({...createState(false),season:'r5',deviceUid:uid,stones});
     const cache=createCloudStore({identity,key:run+label,seed,localOwner:()=>true,
       onRestore:value=>restores.push(value),request});
     return {cache,restores};

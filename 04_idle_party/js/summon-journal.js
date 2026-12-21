@@ -23,6 +23,24 @@ function element(tag, className, text) {
   return node;
 }
 
+// Repeated pulls remain separate entries and keep their original ten-draw positions.
+function rareReceipt(cards) {
+  const picks = cards.flatMap((card,index) => rare(card) ? [{item:subject(card),index}] : []);
+  if (!picks.length) return null;
+  const receipt = element('details','journal-rare-receipt');
+  const summary = element('summary','', '高稀有 '+picks.length+' 張');
+  const list = element('ol','journal-rare-list');
+  for (const {item,index} of picks) {
+    const row = element('li','');
+    row.value = index+1;
+    row.setAttribute('aria-label','第 '+(index+1)+' 張，'+item.rarity+'，'+item.name);
+    row.append(element('small','',quantity(index+1)),element('b','',item.rarity),element('span','',item.name));
+    list.append(row);
+  }
+  receipt.append(summary,list);
+  return receipt;
+}
+
 function svgIcon(id, className) {
   const namespace = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(namespace,'svg');
@@ -70,6 +88,7 @@ function revealTile(tile, at, card, landing = false, single = false) {
   const item = subject(card);
   tile.dataset.rarity = item.rarity;
   tile.classList.add('is-revealed','recruit-framed');
+  if (rare(card)) tile.classList.add('journal-prize');
   tile.disabled = false;
   tile.setAttribute('aria-label','第 '+(at+1)+' 張，'+item.rarity+' '+item.name+'，'+rewardText(card));
   const picture = artwork(card, single);
@@ -162,6 +181,8 @@ export function mountSummonResults(container, cards, context) {
   back.dataset.open=context.pool;
   const identity=element('div','result-identity');
   identity.append(heading,element('p','result-pool',context.title));
+  const receipt=rareReceipt(cards);
+  if (receipt) identity.append(receipt);
   head.append(identity,back);
   const grid=resultGrid(cards,cards.length,true);
   grid.addEventListener('click',event=>{
@@ -188,6 +209,8 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   skip.type = 'button';
   const brand = element('div','journal-heading');
   brand.append(title,element('p','journal-pool',context?.title??((cards[0].weapon || cards[0].gear)?'武器池':'角色招募')));
+  const receipt=rareReceipt(cards);
+  if (receipt) {receipt.hidden=true; brand.append(receipt);}
   header.append(brand,skip);
   const stage = element('div','journal-stage');
   const foot = element('footer','journal-foot');
@@ -212,7 +235,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   function playCue(card) { if(!motion.matches)cues?.play(cueFor(card),cueOwner); }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const options = {signal:cleanup.signal};
-  let mode = 'cover', index = -1, timer, seenRare = false;
+  let mode = 'cover', index = -1, timer;
   let tiles = [];
   let pending, due, viewing = false;
 
@@ -225,11 +248,15 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   }
   function announce(text) { announcer.textContent = text; }
   function detail(at, inspecting = false) {
+    if (receipt) { receipt.hidden = cards.length>1; receipt.open=false; }
     const card = cards[at], item = subject(card);
     const hero = element('section','journal-detail recruit-framed');
     hero.dataset.rarity = item.rarity;
     if (card.hero) hero.dataset.hero = item.id;
-    if (rare(card)) hero.classList.add('journal-special');
+    if (rare(card)) {
+      hero.classList.add('journal-special');
+      hero.setAttribute('aria-label','高稀有 '+item.rarity+' '+item.name);
+    }
     const imageFrame = element('div','journal-frame');
     imageFrame.append(artwork(card, true),seal(card));
     if (card.hero) imageFrame.append(artButton(card,at,'journal-art-open','看大圖'));
@@ -268,9 +295,11 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     mode = 'summary';
     repeats.hidden = !context;
     grid(cards.length);
+    if (receipt) receipt.hidden=false;
     counter.textContent = cards.length + ' 張招募結果';
     action.textContent = '完成';
-    announce('招募結果共 ' + cards.length + ' 張，可選擇隊員或武器查看詳情。');
+    const awards = receipt ? [...receipt.querySelectorAll('li')].map(row=>row.getAttribute('aria-label')).join('。') : '';
+    announce('招募結果共 '+cards.length+' 張。'+awards+'。可選擇隊員或武器查看詳情。');
     (tiles[focusAt] || action).focus({preventScroll:true});
   }
 
@@ -280,11 +309,10 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     if (index >= cards.length) { summary(); return; }
     revealTile(tiles[index],index,cards[index]);
     counter.textContent = quantity(index+1)+' / '+quantity(cards.length);
-    if (!seenRare && rare(cards[index])) {
-      seenRare = true;
+    if (rare(cards[index])) {
       detail(index);
       playCue(cards[index]);
-      after(cards[index].hero?.rarity==='RAINBOW' ? 1800 : cards[index].hero?.rarity==='UR' ? 1550 : 1100,()=>{
+      after(subject(cards[index]).rarity==='RAINBOW' ? 1800 : subject(cards[index]).rarity==='UR' ? 1550 : 1100,()=>{
         mode='sequence'; grid(index+1);
         next.hidden=true;
         action.textContent='看全部';

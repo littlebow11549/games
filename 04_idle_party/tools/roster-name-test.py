@@ -25,8 +25,14 @@ def verify(browser, url, width, height):
         register_for_test(page)
         panel=page.locator('#panel')
         name=panel.locator('.roster-name')
-        panel.locator('[data-slot-select="1"]').tap()
-        expect(name).to_have_text('鋼爐・貝恩霍夫')
+        seat=panel.locator('[data-slot-select="1"]')
+        member=seat.evaluate('''async button=>{
+          const {ROSTER}=await import('./js/model.js');
+          const hero=ROSTER.find(h=>h.id===button.dataset.member);
+          return {id:hero.id,name:hero.name,role:hero.role};
+        }''')
+        seat.tap()
+        expect(name).to_have_text(member['name'])
         expect(panel.locator('.atlas-lead .atlas-caption')).to_have_count(0)
         expect(panel.locator('.atlas-lead button:not([data-auto-preview])')).to_have_count(0)
         expect(panel.locator('.atlas-funds')).to_be_visible()
@@ -37,7 +43,7 @@ def verify(browser, url, width, height):
           return Math.abs(a.left-b.left)<=1 && Math.abs(a.right-b.right)<=1 &&
             getComputedStyle(img).maskImage==='none' && getComputedStyle(img).objectFit==='cover';
         }""")
-        expect(panel.locator('.roster-meta')).to_contain_text('重錘前衛')
+        expect(panel.locator('.roster-meta')).to_contain_text(member['role'])
         page.wait_for_function("document.querySelector('.atlas-lead img').naturalWidth > 0")
         out=os.environ.get('ROSTER_SCREENSHOTS')
         if out:
@@ -63,10 +69,10 @@ def verify(browser, url, width, height):
 
             }"""), f'{width}px: clipped, wrapped or overlapping name {label}'
             expect(panel.locator('.atlas-lead img')).to_have_attribute('alt',label)
-        assert len(ids)>10
+        assert len(ids)>10 and 'bear' in ids  # The long SSR name is still checked on its roster card.
         page.goto(url+'?screen=training')
-        panel.get_by_role('combobox',name='選擇培養隊員').select_option('bear')
-        expect(panel.locator('.atlas-lead .atlas-caption h3')).to_have_text('鋼爐・貝恩霍夫')
+        panel.get_by_role('combobox',name='選擇培養隊員').select_option(member['id'])
+        expect(panel.locator('.atlas-lead .atlas-caption h3')).to_have_text(member['name'])
         expect(panel.locator('.atlas-lead [data-view-art]')).to_be_visible()
         assert not errors, errors
         print(f'PASS {width}×{height}: {len(ids)} character names, roster portrait and training boundary')

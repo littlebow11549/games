@@ -1,4 +1,4 @@
-import {seasonKeys} from './season.js?v=20261216-r4';
+import {seasonKeys} from './season.js?v=20261221-R5-review';
 import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const byId = id => document.getElementById(id);
@@ -123,7 +123,7 @@ export function createEntry({dev, preview, music, start}) {
       figure.append(img,caption);
       troop.append(figure);
     }
-    body.append(element('p','最後一盞星燈熄滅了。岑向野發現車轍在斷橋前消失了。'),troop,element('p','小隊會自動普攻。點「招式」選小招或大招，首通 200 m 後開放自動施放，也可以點頭像留招。'));
+    body.append(element('p','霧裡最後一盞星燈熄滅了。車轍在斷橋前消失，小隊必須步行追蹤。'),troop,element('p','小隊會自動普攻。點「招式」選小招或大招，首通 200 m 後開放自動施放，也可以點頭像留招。'));
     section.append(details,button('帶隊出發',enter,'entry-primary entry-ink-action'));
   }
 

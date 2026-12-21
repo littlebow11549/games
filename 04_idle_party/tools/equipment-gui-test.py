@@ -1,4 +1,4 @@
-"""Run the normal R4 entry with an isolated account holding pre-duty equipment."""
+"""Run the normal R5 entry with an isolated account holding pre-duty equipment."""
 from decimal import Decimal
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -35,12 +35,17 @@ def check(browser, base, width, height):
     page.goto(base)
     register_for_test(page)
     key=page.wait_for_function(r"""() => Object.keys(localStorage).find(k=>
-        /^idle_party\.save\.season-r4\.v1\.SJ-[0-9A-F]{16}$/.test(k) &&
+        /^idle_party\.save\.season-r5\.v1\.SJ-[0-9A-F]{16}$/.test(k) &&
         JSON.parse(localStorage[k])?.version>0)""").json_value()
     # Leave the game so only this synthetic fixture sets up the pre-upgrade save.
     page.goto(base+"js/model.js")
     page.evaluate("""async key => {
-        const cache=JSON.parse(localStorage[key]),state=cache.snapshot;
+        const cache=JSON.parse(localStorage[key]);
+        const {createState}=await import(new URL('model.js',location.href));
+        // This scenario reproduces a saved party from before role restrictions and random enrollment.
+        const state=createState(false);
+        Object.assign(state,{season:cache.snapshot.season,deviceUid:cache.snapshot.deviceUid});
+        cache.snapshot=state;
         const {GEAR,WEAPON_LIST}=await import(new URL('equipment-catalog.js',location.href));
         Object.assign(state,{stones:1760,weaponCounts:Object.fromEntries(WEAPON_LIST.map(w=>[w.id,1])),
           gearCounts:Object.fromEntries(GEAR.map(w=>[w.id,1])),equippedWeapons:{pot:'copper-lance:1'},
@@ -178,4 +183,4 @@ if __name__=="__main__":
         finally:
             server.shutdown()
             thread.join()
-    print("PASS: normal R4 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")
+    print("PASS: normal R5 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")

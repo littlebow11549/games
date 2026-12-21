@@ -3,32 +3,32 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-13b';
-import {seasonKeys} from './season.js?v=20261216-r4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-13b';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R5-review';
+import {seasonKeys} from './season.js?v=20261221-R5-review';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R5-review';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-13b';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R5-review';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-17b';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-13b';
-import {mountPartyDrag} from './party-drag.js?v=20261221-13b';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R5-review';
+import {mountPartyDrag} from './party-drag.js?v=20261221-R5-review';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b';
-import {renderBannerPanel, renderArmory, renderCharacterPoolHero, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b';
-import {openSession} from './session.js?v=20261221-13b';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-13b';
-import {createEntry, timeAway} from './entry.js?v=20261221-17b';
+import {renderBannerPanel, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R5-review';
+import {openSession} from './session.js?v=20261221-R5-review';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R5-review';
+import {createEntry, timeAway} from './entry.js?v=20261221-R5-review';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-13b';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-R5-review';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-17b';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-13b';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-R5-review';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-R5-review';
 import {createScene} from './scene.js?v=20261221-17b';
 
 const el = id => document.getElementById(id);
@@ -145,7 +145,7 @@ function paint(view) {
   maybeShowSellReport(view);
   if (!battleSkills) {
   if (!eliteTipSeen && dungeon.index === 0 && playing && view.enemy?.elite && view.enemy.windup > 0) {
-    const tip = '精英抬臂了。點放預留的「撐住」，可保護兩名前排。';
+    const tip = '精英正在蓄力。點隊員的「招式」，可施放已就緒的技能。';
     el('party-hint').textContent = tip;
     eliteTipSeen = true;
     try { localStorage.setItem(hintKey, 'yes'); } catch {}
@@ -153,7 +153,7 @@ function paint(view) {
     el('party-hint').textContent = dungeon.hint;
   } else if (!view.enemy?.elite) {
     const hint = view.stage === 2 && !eliteTipSeen
-      ? '下一座精英路碑前，可將陶阿圓切到「手動」，等蓄力時出招。'
+      ? '下一座精英路碑前，可保留一名隊員的招式，等敵人蓄力時施放。'
       : '「留招」先鎖住技能；切到「手動」後再點招式施放。';
     if (el('party-hint').textContent !== hint) el('party-hint').textContent = hint;
   }
@@ -280,7 +280,7 @@ function paint(view) {
   }
 }
 
-const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也能在各隊員的招式頁切換自動、留招、手動。銅角遺衛蓄力時，試著點陶阿圓的「撐住」。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也能在各隊員的招式頁切換自動、留招、手動。銅角遺衛蓄力時，可從隊員的「招式」選擇已就緒的技能。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
@@ -487,7 +487,13 @@ function drawDialog(v) {
     return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
       candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+(result ? '' : renderCharacterPoolHero({id:'selevna',name:'星宮・賽蕾芙娜',title:'星圖相會',eyebrow:'常駐角色招募',rarity:'UR'})) +
+  const showcase = ['kuroha','neon'].map(id=>{
+    const hero=regular.find(candidate=>candidate.id===id);
+    return '<button type="button" class="pool-showcase-card recruit-framed" data-rarity="'+hero.rarity+'" data-view-art="'+id+'" aria-haspopup="dialog" aria-label="查看'+hero.name+'大圖">'+
+      '<img src="'+cardArt(id)+'" alt=""><span class="pool-showcase-caption"><small>'+hero.rarity+' · '+(id==='kuroha'?'驛站看板娘':'霓光突襲')+'</small><strong>'+hero.name+
+      '</strong><span>一般抽 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%</span></span></button>';
+  }).join('');
+  b.innerHTML = poolTabs('draw')+(result ? '' : '<section class="pool-showcase" aria-label="常駐角色展示">'+showcase+'</section>') +
     recruitMilestone(v,'permanent','常駐 UR 角色') +
     '<p class="recruit-rates-lead"><b>常駐 UR</b>　'+top.map((h,i)=>'<span class="recruit-rate-name">'+h.name+(i===top.length-1?'':'、')+'</span>').join('')+'<br>一般抽每位 '+baseRate.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%；目前下一抽每位 '+current.toLocaleString('zh-TW',{maximumFractionDigits:3})+'%。</p>' +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
@@ -880,7 +886,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-13b').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-R5-review').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -916,7 +922,7 @@ async function boot(){
   el('squad').innerHTML=[0,1,2,3].map(squadHtml).join('');
   el('dev-tray').hidden=!dev;
   deviceIdentity=await requireDevice({dev,preview});
-  if (deviceIdentity.season==='r4' && !dev && !preview) {
+  if (deviceIdentity.season==='r5' && !dev && !preview) {
     const userKeys=seasonKeys({accountUid:deviceIdentity.publicUid});
     rosterFilterKey=userKeys.roster;targetKey=userKeys.target;hintKey=userKeys.hint;
     showUnowned=localStorage.getItem(rosterFilterKey)==='yes';eliteTipSeen=localStorage.getItem(hintKey)==='yes';

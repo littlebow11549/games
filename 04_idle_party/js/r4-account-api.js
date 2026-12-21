@@ -15,6 +15,7 @@ export async function r4Request(path, {deviceKey,method='GET',body,signal}={}) {
     throw Error('帳號服務路徑不正確。');
   }
   const headers = {Accept:'application/json'};
+  if (path !== '/season') headers['X-Journey-Season'] = 'r5';
   if (deviceKey) headers.Authorization = 'Bearer ' + deviceKey;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const response = await fetch(url, {

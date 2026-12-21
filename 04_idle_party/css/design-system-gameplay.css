@@ -54,6 +54,10 @@ body.entry-admitted main #pause[aria-pressed="true"],
  #panel #pool-order .pool-order-buttons button:first-child) {
  --ds-plate:var(--ds-plate-standard);--ds-ink:var(--ds-text-standard);--ds-rim:var(--ds-rim-standard);--ds-stage-mark:var(--ds-chevron)
 }
+#panel[data-screen="expeditions"] #panel-body .material-entry::after {
+ --ds-stage-mark:var(--ds-chevron-light);
+ background-size:16px 16px;
+}
 :is(body.entry-admitted main .cover #start,#panel #panel-body [data-mat="materialStart"],
  #panel #panel-body [data-mat-basic],#panel #panel-body .formation-preview [data-auto-apply],#panel #panel-body [data-star-break],
  #panel #panel-body .gold.wide[data-open="return-pool"],#panel #pool-order .pool-order-buttons button:nth-child(2)) {

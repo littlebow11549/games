@@ -1,4 +1,5 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
+import {drawStarterLineup} from './starter-lineup.js?v=20261221-R5-review';
 import {expansionProfiles, expansionKit, heroDuty} from './roster-expansion.js?v=20261221-17b';
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261221-17b';
@@ -32,7 +33,7 @@ const profiles = [
 export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly = false]) =>
   ({id,name,rarity,row,duty:heroDuty(id),role,skill,cd,baseHp,attack,sourceId,limitedOnly})).concat(expansionProfiles);
 const byId = Object.fromEntries(ROSTER.map(hero => [hero.id, hero]));
-const starters = ['pot', 'bear', 'flag', 'medic'];
+const legacyStarters = ['pot', 'bear', 'flag', 'medic', 'runner'];
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
 const SEGMENT = 100;
 const MAIN_SKIRMISH_APPROACH_SECONDS = 1.6;
@@ -66,13 +67,39 @@ export function reviewOwned(existing = []) {
   return [...new Set([...existing, ...recruitable])];
 }
 
+// Fixed opening retained for development previews and historical memory resets.
 export function createState(dev = false) {
+  return initialState(dev, legacyStarters);
+}
+
+function accountState(ids) {
+  const state = initialState(false, ids);
+  state.starterIds = [...ids];
+  return state;
+}
+
+export function createAccountStart(uid) {
+  return accountState(drawStarterLineup(ROSTER, uid));
+}
+
+export function resetAccountStart(snapshot) {
+  if (!Object.hasOwn(snapshot, 'starterIds')) return createState(false);
+  const ids = snapshot.starterIds;
+  if (!Array.isArray(ids) || ids.length !== 5 || new Set(ids).size !== 5 ||
+      ids.some(id => !Object.hasOwn(byId, id) || !['N', 'R', 'SR'].includes(byId[id].rarity)) ||
+      new Set(ids.map(id => byId[id].name)).size !== 5 ||
+      ids.slice(0, 4).some((id, i) => byId[id].row !== (i < 2 ? 'front' : 'back')))
+    return createAccountStart(snapshot.deviceUid);
+  return accountState(ids);
+}
+
+function initialState(dev, initialIds) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
     training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0,
-    owned:dev ? reviewOwned() : [...starters, 'runner'],
+    owned:dev ? reviewOwned() : [...initialIds],
     worldRoute:{stageOffset:0, cleared:[]}, stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
-  state.party = starters.map((id, slot) => makeMember(state, id, slot));
+  state.party = initialIds.slice(0, 4).map((id, slot) => makeMember(state, id, slot));
   emit(state, 'march', '遠征小隊出發');
   return state;
 }

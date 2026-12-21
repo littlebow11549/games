@@ -21,7 +21,7 @@ def saved(page):
     return page.evaluate("""() => {
         const uid = document.getElementById('entry-public-uid').textContent.match(/SJ-[0-9A-F]{16}/)?.[0];
         const key = new URLSearchParams(location.search).get('preview') === '1'
-            ? 'idle_party.save.preview.season-r3.v1' : 'idle_party.save.season-r4.v1.' + uid;
+            ? 'idle_party.save.preview.season-r3.v1' : 'idle_party.save.season-r5.v1.' + uid;
         const saved = JSON.parse(localStorage.getItem(key));
         return saved?.snapshot ?? saved;
     }""")
@@ -206,7 +206,8 @@ def shop_and_summon(page):
     assert saved(page)["stones"] == 23200
     check_layout(page)
     dock.locator('[data-destination="draw"]').click()
-    expect(page.locator(".summon-banner img")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
+    for hero in ("kuroha","neon"):
+        expect(page.locator(f'.pool-showcase [data-view-art="{hero}"] img')).to_have_attribute("src", f"assets/runtime/pic/heroes-17a/{hero}-card.webp")
     page.locator('.atlas-tabs [data-open="featured"]').click()
     check_current(page, "draw")
     page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()

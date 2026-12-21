@@ -4,7 +4,7 @@ export function seasonKeys({dev = false, preview = false, accountUid} = {}, gene
   const mode = dev ? 'dev' : preview ? 'preview' : 'normal';
   const suffix = mode === 'normal' ? '' : '.' + mode;
   const cloudAccount=mode==='normal' && /^SJ-[0-9A-F]{16}$/.test(accountUid || '');
-  const root = cloudAccount ? 'idle_party.save.season-r4.v1.'+accountUid : 'idle_party.save'+suffix+'.season-r3.v1';
+  const root = cloudAccount ? 'idle_party.save.season-r5.v1.'+accountUid : 'idle_party.save'+suffix+'.season-r3.v1';
   const pointer = root + '.generation';
   if (generation === undefined) {
     try { generation = localStorage.getItem(pointer) || ''; } catch { generation = ''; }

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途・第五季與隨機開局](handoffs/2026-12-21-star-journey-r5.md)
+
 [星之旅途・13b 四職裝備與單一武器池](handoffs/2026-12-21-star-journey-armory-13b.md)
 
 [星之旅途・17b 隊員庫與驛站圖示同批審稿](art-requests/2026-12-21-star-journey-expansion.md)

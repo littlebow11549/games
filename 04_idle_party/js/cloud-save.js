@@ -1,5 +1,5 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
-import {r4Request} from './r4-account-api.js?v=20261216-r4';
+import {r4Request} from './r4-account-api.js?v=20261221-R5-review';
 
 let flushForPairing;
 export function setPairingFlush(flush) { flushForPairing=flush; }
@@ -10,12 +10,12 @@ export async function flushAccountBeforePairing() {
 
 function validVersion(value) { return Number.isSafeInteger(value) && value >= 0; }
 function validateAccount(row, uid) {
-  if (row?.public_uid!==uid || row.season!=='r4' || !validVersion(row.version) ||
+  if (row?.public_uid!==uid || row.season!=='r5' || !validVersion(row.version) ||
       !validVersion(row.writer_epoch) || typeof row.is_writer!=='boolean')
     throw Error('雲存檔回執與帳號不符。');
 }
 function validSnapshot(snapshot, uid) {
-  return snapshot?.deviceUid===uid && snapshot.season==='r4' && snapshot.version===1 && snapshot.dev===false &&
+  return snapshot?.deviceUid===uid && snapshot.season==='r5' && snapshot.version===1 && snapshot.dev===false &&
     Array.isArray(snapshot.party) && snapshot.party.length===4 && validVersion(snapshot.stones);
 }
 function cleanSnapshot(snapshot) {
