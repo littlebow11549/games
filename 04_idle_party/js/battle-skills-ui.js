@@ -1,5 +1,5 @@
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
-import {showCardPortrait} from './card-art.js?v=20261221-17b';
+import {showCardPortrait} from './card-art.js?v=20261221-R5.1';
 import {getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261221-17b';
 
 const labels = {primary:'小招一', secondary:'小招二', ultimate:'大招', passive:'天生被動'};

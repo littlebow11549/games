@@ -1,13 +1,13 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R5-review';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R5.1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
-import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-17b';
+import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
 import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261221-R5-review';
 
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-R5-review';
-import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261221-17b';
+import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261221-R5.1';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
 const orderBadge=i=>'<span class="ds-seat-order" aria-hidden="true"><b>'+(i+1)+'</b></span>';

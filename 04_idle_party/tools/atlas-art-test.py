@@ -1,4 +1,4 @@
-"""Verify the published card crops against their approved-size image masters."""
+"""Verify the frozen R2 hero archive and surviving equipment, shop and navigation art against their masters."""
 import json
 from pathlib import Path
 from xml.etree import ElementTree
@@ -64,4 +64,4 @@ with Image.open(RUNTIME / "expedition-lettering.webp") as labels:
     for top in (0, 486):
         bounds = alpha.crop((0, top, labels.width, top + 486)).getbbox()
         assert bounds and 0 < bounds[1] < bounds[3] < 486
-print("PASS 12 full cards and 12 portraits, three weapons, eight shop packs, five emblems and expedition labels.")
+print("PASS historical R2 archive of 12 full cards and 12 portraits, three weapons, eight shop packs, five emblems and expedition labels.")

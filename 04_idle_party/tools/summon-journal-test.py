@@ -8,6 +8,7 @@ from shutil import which
 from threading import Thread
 
 from registration_fixture import register_for_test
+from roster_art_fixture import roster_art
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -51,9 +52,8 @@ def inspect_art(page, button, hold=False):
     expect(viewer).to_be_visible()
     image = viewer.locator("[data-art-image]")
     image.evaluate("img => img.decode()")
-    assert "heroes-17a/" in image.get_attribute("src")
-    viewer.locator("[data-art-zoom]").click()
-    expect(viewer).to_have_attribute("data-zoomed","true")
+    assert image.get_attribute("src") in {images["card"] for images in roster_art(page).values()}
+    assert image.evaluate("i=>getComputedStyle(i).objectFit")=="contain"
     if hold:
         journal = page.locator(".summon-journal")
         count = journal.locator(".journal-count").text_content()
@@ -77,20 +77,21 @@ def verify(browser, url):
     page.goto(url)
     register_for_test(page)
     panel = page.locator("#panel")
+    cards=roster_art(page)
     journal = page.locator("dialog.summon-journal")
-    page.evaluate("Math.random = () => 0.999")
-    panel.locator('[data-action="draw"]').click()
+    panel.locator('[data-pool-currency="ticket"]').click()
+    panel.locator('[data-ticket-draw="1"]').evaluate("b=>{const previous=Math.random; const picks=[0.995,0.375]; Math.random=()=>picks.shift()??0; try{b.click()}finally{Math.random=previous}}")
     expect(journal.locator('.journal-detail[data-rarity="UR"] .journal-name')).to_have_text("梨栖・玄羽")
     expect(journal.locator(".journal-detail img.journal-art")).to_have_attribute(
-        "src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
+        "src", cards["kuroha"]["card"])
     expect(journal.locator(".journal-reward")).to_contain_text("1 星")
     inspect_art(page,journal.locator(".journal-art-open"))
     journal.get_by_role("button", name="完成").click()
     expect(panel.locator(".summon-results h3")).to_be_focused()
-    expect(panel.locator(".summon-art")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
+    expect(panel.locator(".summon-art")).to_have_attribute("src", cards["kuroha"]["card"])
     inspect_art(page,panel.locator(".summon-view-art"))
     panel.locator('[data-hero-guide="kuroha"]').first.click()
-    expect(panel.locator(".archive-details .archive-detail-image")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
+    expect(panel.locator(".archive-details .archive-detail-image")).to_have_attribute("src", cards["kuroha"]["card"])
     panel.locator('.panel-dock [data-destination="draw"]').click()
 
     fund_ten(page)
@@ -121,7 +122,8 @@ def verify(browser, url):
     expect(tiles.last).to_be_focused()
     journal.get_by_role("button", name="完成").click()
     page.reload()
-    expect(panel.locator('[data-action="draw"]')).to_be_enabled()
+    panel.locator('[data-pool-currency="ticket"]').click()
+    expect(panel.locator('[data-ticket-draw="1"]')).to_be_enabled()
     save = page.evaluate("JSON.parse(localStorage.getItem('idle_party.save.dev.season-r3.v1'))")
     assert (save["tickets"], save["stones"], len(save["drawHistory"])) == (9, 0, 11)
 
@@ -164,11 +166,11 @@ def verify(browser, url):
     expect(panel.locator(".ars-history h4")).to_be_focused()
     # A failed fresh R2 request must leave the viewer recoverable without
     # issuing a request for the retired atlas/folio character illustrations.
-    page.route("**/heroes-17a/*",lambda route: route.abort())
+    page.route("**/"+cards["queen"]["card"],lambda route: route.abort())
     page.reload()
     panel.locator('[data-open="featured"]').first.click()
     panel.locator(".ars-view-hero").click()
-    expect(page.locator("#card-viewer [data-art-zoom]")).to_be_disabled()
+    expect(page.locator("#card-viewer [data-art-image]")).not_to_be_visible()
     expect(page.locator('#card-viewer [role="status"]')).to_contain_text("無法載入")
     page.locator("#card-viewer [data-art-close]").click()
     expect(panel.locator(".ars-view-hero")).to_be_focused()

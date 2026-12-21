@@ -6,7 +6,7 @@ import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
 import {ROSTER} from './model.js?v=20261221-R5-review';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
-import {cardArt, cardPortrait} from './card-art.js?v=20261221-17b';
+import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
 

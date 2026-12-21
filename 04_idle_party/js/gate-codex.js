@@ -1,11 +1,11 @@
+import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
 import {ROSTER} from './model.js?v=20261221-R5-review';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {cardArt,cardPortrait} from './card-art.js?v=20261221-17b';
+import {cardArt,cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const root = document.querySelector('#gate-codex');
 const sheet = root.querySelector('#codex-sheet');
-const frame = root.querySelector('.codex-image');
 const body = root.querySelector('.codex-body');
 const caption = root.querySelector('#codex-caption');
 const status = root.querySelector('.codex-status');
@@ -47,12 +47,6 @@ function mountChoices() {
   }
 }
 root.querySelector('#codex-roster-count').textContent = '共 '+ROSTER.length+' 筆';
-function setZoom(on) {
-  root.dataset.zoom = String(on);
-  zoom.setAttribute('aria-pressed',String(on));
-  zoom.textContent = on ? '顯示全圖' : '放大立繪';
-  frame.scrollTo(0,0);
-}
 function loadArt(hero, marker) {
   if (marker !== request) return;
   const img = new Image();
@@ -78,7 +72,6 @@ function showCharacter(id, revealChoice = false) {
   select.value = id;
   for (const [key,button] of choices) button.setAttribute('aria-pressed',String(key===id));
   if (revealChoice) choices.get(id)?.scrollIntoView({block:'nearest',inline:'nearest'});
-  setZoom(false);
   sheet.hidden = true;
   sheet.removeAttribute('src');
   zoom.disabled = true;
@@ -120,9 +113,10 @@ for (const button of document.querySelectorAll('[data-codex-open]')) button.addE
   root.querySelector('#codex-title').focus({preventScroll:true});
 });
 root.querySelector('[data-codex-close]').addEventListener('click',() => root.close());
-root.addEventListener('close',() => {++request;setZoom(false);if(opener?.isConnected) opener.focus({preventScroll:true});});
-zoom.addEventListener('click',() => {
-  const enlarged = root.dataset.zoom !== 'true';
-  setZoom(enlarged);
-  if (enlarged) frame.focus({preventScroll:true});
-});
+root.addEventListener('close',() => {++request;if(opener?.isConnected) opener.focus({preventScroll:true});});
+function showFullArt(trigger) {
+  const hero = byId.get(selected);
+  if (hero && !zoom.disabled) openCardViewer(hero,trigger);
+}
+zoom.addEventListener('click',() => showFullArt(zoom));
+sheet.closest('button').addEventListener('click',event => showFullArt(event.currentTarget));

@@ -1,0 +1,399 @@
+{
+  "task": "17d",
+  "existing": "Original R2 portraits and cards, except the approved Selevna 17a art.",
+  "styleReference": "selevna",
+  "posterCharacter": "kuroha",
+  "newCharacters": [
+    {
+      "id": "reed-shield",
+      "name": "蘆禾",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/reed-shield-card.webp",
+        "sha256": "a04088b8e7d0c34081dc1c0fd3c9b174d146935a235ba121077846ed40e3524e"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/reed-shield-face.webp",
+        "sha256": "dfb8bf40fa8afd37c107697715d5be0ccaab3e7410a152120e232b5a6549434b"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/reed-shield-card.png",
+        "sha256": "8614a8087fe7caa11fc5940c10482e2221ac1217730ebe7dc767c69ef2403baa"
+      }
+    },
+    {
+      "id": "bell-port",
+      "name": "卓鈴",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/bell-port-card.webp",
+        "sha256": "490766f2cc5241a553e1982ba99b28caea1cb755217d34c104ea9a7fe5793a3e"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/bell-port-face.webp",
+        "sha256": "eb124ae9c6bdbc9421cefd59aaaaac8b98f40b4aaa743f0c2177f385e3f379b7"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/bell-port-card.png",
+        "sha256": "7b5322158d4b7729bca8794c2d25c318a08c81b7acce4317dc03b0dea13e4fe2"
+      }
+    },
+    {
+      "id": "kite-shot",
+      "name": "雲笛",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/kite-shot-card.webp",
+        "sha256": "40d437d0ed7e84aec68a721f6177aa3e52448945c373eb28f59c390a604160cc"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/kite-shot-face.webp",
+        "sha256": "045b00f491f6b9f97c6f28dfcdfb782b1f39ee2cd75cdd305779e92e191cfb52"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/kite-shot-card.png",
+        "sha256": "ce935f9576723e6fb261bf1a4901a4b21e2d0345636837478c10b87bbb63d8c1"
+      }
+    },
+    {
+      "id": "moss-herb",
+      "name": "苔音",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/moss-herb-card.webp",
+        "sha256": "8173ff4a7423f69cc761764110896f177e5d8ebb2ad49b7c2467ea477ff93d15"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/moss-herb-face.webp",
+        "sha256": "71bc7d66c7a38c4cfedabda19b4b2d2cb91d95765627e8b795447e133f3cf3d3"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/moss-herb-card.png",
+        "sha256": "eb3f0ddeeb29ef274738206935cbcc1ea7eb653e2029d9ff76579b1c0d904fe8"
+      }
+    },
+    {
+      "id": "rope-knot",
+      "name": "纜青",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/rope-knot-card.webp",
+        "sha256": "635158f3e2c05f0c2b086a9b1529745b0822e81229535a21bb236b58548db9f1"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/rope-knot-face.webp",
+        "sha256": "59767205ab5348cb184bfc2d8e3ae2144b7db587c4bdee796ed4fede9294641f"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/rope-knot-card.png",
+        "sha256": "4aa84e4cfb7ada3bc99de4628072c6e0fab9cd420ba2d20c7d4dc9385f7d447e"
+      }
+    },
+    {
+      "id": "chalk-route",
+      "name": "白嶼",
+      "rarity": "N",
+      "card": {
+        "file": "runtime/pic/heroes-17d/chalk-route-card.webp",
+        "sha256": "e367e3ca9ffd03651d2e7420ea68d03660fcbd34cae2236c5d8b1aaf530376f1"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/chalk-route-face.webp",
+        "sha256": "79862213aba4f881fc0dac67dadfc777331783f7a5f001ae962c03ddd1cd910c"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/chalk-route-card.png",
+        "sha256": "554fd740f3bb60a9b575248e8208f78c8ea7e3bffadc12dd48ea59acb58769c5"
+      }
+    },
+    {
+      "id": "tide-buckler",
+      "name": "汐珞",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/tide-buckler-card.webp",
+        "sha256": "8bafefd18809edc41ef6f488563845661807dd278fd4a611b9768242ce2d9e0f"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/tide-buckler-face.webp",
+        "sha256": "2ac20e522406d631eb9324c5d829dbab72364aa9c3255e4a9e0d490555559fd8"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/tide-buckler-card.png",
+        "sha256": "a4bd3a03a1c6b20f40b38614a588f67439e47fd81dfed0583af7f422f7e22125"
+      }
+    },
+    {
+      "id": "kiln-gate",
+      "name": "焙石",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/kiln-gate-card.webp",
+        "sha256": "a8b8192a61a3b44546e5d141cd9ee18fc86c7cd2aaeeff3da39f48c981fc6f54"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/kiln-gate-face.webp",
+        "sha256": "a06027eb50058c38705aca8c86cf3f4d48471f768d2c51d2deef963286150b89"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/kiln-gate-card.png",
+        "sha256": "69981e84958a1379fe0ae1ff11ffd6063a9dd0f29ef9d222ab760468ec160080"
+      }
+    },
+    {
+      "id": "swift-shuttle",
+      "name": "梭雨",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/swift-shuttle-card.webp",
+        "sha256": "7e25f5e3427bacc290f029dec384cae553415faa7be8c8da143a6a8fc43f0e51"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/swift-shuttle-face.webp",
+        "sha256": "05d52f11d1f722454534824c5c720c5ae8bd5c50166453f8bfbb919d9e1f721d"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/swift-shuttle-card.png",
+        "sha256": "e6a8b43b31491fae12eeef8facc275cd790cc4d93fbf274075ec1b35ee334c3f"
+      }
+    },
+    {
+      "id": "wax-mender",
+      "name": "蜜冬",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/wax-mender-card.webp",
+        "sha256": "3cfa40db81ddd4a4bcc59158665c8f7772e637f57cdf3c75ae90aa21038b96ef"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/wax-mender-face.webp",
+        "sha256": "84dbc860533da03b41cc92c8f40391e9f6c6695becf0e2861eb58a44700bca7d"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/wax-mender-card.png",
+        "sha256": "2d98bdf163c8ab86a23e512bdcbdf2d557f84d4824de59e90ca6e74404eb50e5"
+      }
+    },
+    {
+      "id": "tea-steam",
+      "name": "茶霽",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/tea-steam-card.webp",
+        "sha256": "6fd6084496a3ff1754764b1514b6840aa507296a1c172806258631c462ebd13b"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/tea-steam-face.webp",
+        "sha256": "a7a46969812f6b43063e534a868901d5c0ae9a0caed7c3ab36620277569247d4"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/tea-steam-card.png",
+        "sha256": "75f550f640977ad24462cec81da8cbd7861012540d07d4f0485b209f812f51e0"
+      }
+    },
+    {
+      "id": "hook-pilot",
+      "name": "鉤嶺",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/hook-pilot-card.webp",
+        "sha256": "1d7d6863faa335d825f2e2ca8ede3d3ecfe4da43a6e7e16154bc1b805a04d453"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/hook-pilot-face.webp",
+        "sha256": "f898cb0994739788ff6410f8465da4897f66b0278387cf7ac7f5df7b9cd3c1a2"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/hook-pilot-card.png",
+        "sha256": "969a2fe4c997bc4726cd9386d790bd997a7e49e092bbaa8565f6d4a8e8069f2f"
+      }
+    },
+    {
+      "id": "glass-chime",
+      "name": "璃聲",
+      "rarity": "R",
+      "card": {
+        "file": "runtime/pic/heroes-17d/glass-chime-card.webp",
+        "sha256": "afffb39adee4352f8f9153dd1e8abd3553e4f66c0cefb841bca81e7a4e45c35c"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/glass-chime-face.webp",
+        "sha256": "2ed28113f8b5ed94d16d1d1696a809267cf61b6a0653b778f9f28d6172401b37"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/glass-chime-card.png",
+        "sha256": "c878c355426e4d59501b29013d93ea1e4d5d0b686383df8c8d89d49543f6277d"
+      }
+    },
+    {
+      "id": "forge-tortoise",
+      "name": "礁磐",
+      "rarity": "SR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/forge-tortoise-card.webp",
+        "sha256": "0627c60718f6e3b1f11840bdb30c7515a5dd4dbdb1f285490a45e1454e6dd74e"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/forge-tortoise-face.webp",
+        "sha256": "24a1f5e73a864b7534883f8603afd9a2b9062b86e15e511875d5f5b60483d92e"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/forge-tortoise-card.png",
+        "sha256": "5a6f9135171ce5f064a0e81537d073723a634b1bfe86fde26c4851c8b7fd23ff"
+      }
+    },
+    {
+      "id": "loom-guard",
+      "name": "經緯",
+      "rarity": "SR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/loom-guard-card.webp",
+        "sha256": "e00db0899896b2bba1427eba8803d48e577f7f0b3cf994cca0364af6d6fde252"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/loom-guard-face.webp",
+        "sha256": "22ad731965d410728b414182c852ba640d147b758de1e8fc4472671c482ff815"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/loom-guard-card.png",
+        "sha256": "78614782152b8d86c75c7c98b1a849b43a6bf324daca502f29ed6365ba710f29"
+      }
+    },
+    {
+      "id": "flare-skater",
+      "name": "焰橇",
+      "rarity": "SR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/flare-skater-card.webp",
+        "sha256": "71fb18e904f80ced7616b9592a3085aef1dde670680ce6b42fb7bf4cd34457e2"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/flare-skater-face.webp",
+        "sha256": "82bd7173453a32241eebc59db648905a46212e35db987af396b6fc556546a08a"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/flare-skater-card.png",
+        "sha256": "0c711c83b8b61f8f1c10e364e52f8b474b8b3de08d23bb33bf57324c9eb07d9a"
+      }
+    },
+    {
+      "id": "rain-cantor",
+      "name": "雨詠",
+      "rarity": "SR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/rain-cantor-card.webp",
+        "sha256": "3083efdaa85d4d029f94d2d003667591847d1aefa65929ee910ebba877e31a7d"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/rain-cantor-face.webp",
+        "sha256": "beb6a03b6947177f76addfda41cb6d79293cc74c7ac9d7b57578c8ed2796718a"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/rain-cantor-card.png",
+        "sha256": "73beb2a34241c35fa1d3304b6b99844c9dec567b6283f08c2d12845623e0a012"
+      }
+    },
+    {
+      "id": "moth-signal",
+      "name": "燐箋",
+      "rarity": "SR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/moth-signal-card.webp",
+        "sha256": "5dd32053e9b0d8dc3e9fea8c501fa5e1de20e6b5e4304556c9793d24ea7a48e6"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/moth-signal-face.webp",
+        "sha256": "46e38de68c357d583876bd92f5f0bef8e958eea180b3e1c22ccc945294c2453c"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/moth-signal-card.png",
+        "sha256": "027c1bc35549976bed309d910348979b156a049ef7ce29947d0642f7eb9f25ad"
+      }
+    },
+    {
+      "id": "dawn-suture",
+      "name": "曦縫・南絮",
+      "rarity": "SSR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/dawn-suture-card.webp",
+        "sha256": "179e40f6c71afff30feee50ac31e6d79a5ae12b0d2a9af84882fe58aa4a3912a"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/dawn-suture-face.webp",
+        "sha256": "1a9874d423e02e95ff64731a030a85c25492f0d1eaabd18734a65746e9f75060"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/dawn-suture-card.png",
+        "sha256": "f51f6419df44ee559c9525419a9e8b7e2e291a05af3c6f7c7e0ec017c2968d5a"
+      }
+    },
+    {
+      "id": "prism-trap",
+      "name": "霽鏡・斐爾",
+      "rarity": "SSR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/prism-trap-card.webp",
+        "sha256": "b75bc1afed56227b177dc5917116368d532948bc638cecb15ee9730158e2148a"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/prism-trap-face.webp",
+        "sha256": "1ab4767befa2ee1d7f74556b4a713c38e9833dca3a550241ab41bef813d7b29f"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/prism-trap-card.png",
+        "sha256": "adf53f97cbb461fef14640b1b14316e99ac3f4597522ed43b1ba67f130149d8c"
+      }
+    },
+    {
+      "id": "sky-bastion",
+      "name": "衡空・磬羽",
+      "rarity": "UR",
+      "card": {
+        "file": "runtime/pic/heroes-17d/sky-bastion-card.webp",
+        "sha256": "90e876987da66a9aa91f7d66b824f9d6e7ebbcd4b7107362a89d447f8d436223"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/sky-bastion-face.webp",
+        "sha256": "a351ce6f89f12186a8b5917aed8b773af53045351f6830cea9e6f3c0dc0936f1"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/sky-bastion-card.png",
+        "sha256": "8607ad667431cae1fa40ab828cba8d49e9af7a467398e1ae8af689c8a75197a5"
+      }
+    },
+    {
+      "id": "spring-crown",
+      "name": "泉冕・洄歌",
+      "rarity": "RAINBOW",
+      "card": {
+        "file": "runtime/pic/heroes-17d/spring-crown-card.webp",
+        "sha256": "3a8cf15a592008ecd2cbff2f6ec473d9bf9a76f1e293cc8a1d73f391ba5def08"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/spring-crown-face.webp",
+        "sha256": "573ddbe6dc6528f5c9ca02e48385ccffbfe91a02725f67b5fa3d82f42902d85d"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/spring-crown-card.png",
+        "sha256": "5cd8c517411e8f41e0ee64fe05dc3cb67c3d48928943db5ed713201f52252083"
+      }
+    },
+    {
+      "id": "eclipse-bell",
+      "name": "蝕律・晦弦",
+      "rarity": "RAINBOW",
+      "card": {
+        "file": "runtime/pic/heroes-17d/eclipse-bell-card.webp",
+        "sha256": "b07ed3b5e3990a726df24c2b5d484276734724e0ab71a29ba8e3ee57e181434b"
+      },
+      "portrait": {
+        "file": "runtime/pic/heroes-17d/eclipse-bell-face.webp",
+        "sha256": "f7d375f577cc7184bde85637234e9be11a1ba99e78288d7d24b6c7e20eee9ca1"
+      },
+      "master": {
+        "file": "source/pic/character-style-17d/eclipse-bell-card.png",
+        "sha256": "16d83df1ec4c4f1b851cebbb4bd7f282edaff99893dc7b56c5ce0d7fc1f20847"
+      }
+    }
+  ]
+}

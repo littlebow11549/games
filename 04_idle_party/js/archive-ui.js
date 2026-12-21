@@ -1,9 +1,9 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
 import {ROSTER} from './model.js?v=20261221-R5-review';
-import {cardArt, cardPortrait} from './card-art.js?v=20261221-17b';
-import {renderSkillBook} from './battle-skills-ui.js?v=20261221-17b';
+import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261221-R5.1';
 
-import {openCardViewer} from './card-viewer.js?v=20261221-17b';
+import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
 
 export function mountHeroGuide(container, selectedId) {
   const section = document.createElement('section');

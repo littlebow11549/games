@@ -1,4 +1,4 @@
-import {cardPortrait} from './card-art.js?v=20261221-17b';
+import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';

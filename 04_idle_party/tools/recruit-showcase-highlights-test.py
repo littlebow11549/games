@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from os import getenv
 from shutil import which
+from PIL import Image
 from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 from registration_fixture import register_for_test
@@ -34,6 +35,8 @@ def exercise(browser, base):
     page=browser.new_page(viewport={'width':320,'height':height}, reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda err: errors.append(str(err)))
+    hero_requests=[]
+    page.on('request',lambda req: hero_requests.append(req.url) if '/pic/heroes-' in req.url else None)
     page.goto(base+'?preview=1')
     register_for_test(page)
     key='idle_party.save.preview.season-r3.v1'
@@ -49,6 +52,11 @@ def exercise(browser, base):
     journal=page.locator('.summon-journal')
     captures=Path(getenv("RECRUIT_SHOWCASE_EVIDENCE")) if getenv("RECRUIT_SHOWCASE_EVIDENCE") else None
     if captures: captures.mkdir(exist_ok=True,parents=True)
+    arts=page.evaluate("""async ()=>{
+      const {ROSTER}=await import('./js/model.js');
+      const {cardArt,cardPortrait}=await import('./js/card-art.js');
+      return Object.fromEntries(ROSTER.map(h=>[h.id,{card:cardArt(h.id),face:cardPortrait(h.id)}]));
+    }""")
     widths=[]
     for hero,name in [('kuroha','梨栖・玄羽'),('neon','霓嵐・赫絲')]:
         poster=panel.locator(f'.pool-showcase [data-view-art="{hero}"]')
@@ -58,8 +66,11 @@ def exercise(browser, base):
         viewer=page.locator('#card-viewer')
         expect(viewer.locator('h2')).to_have_text(name)
         img=viewer.locator('[data-art-image]')
-        assert img.evaluate('async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}')==[1024,1536]
-        assert img.get_attribute('src').endswith(hero+'-card.webp')
+        original=viewer.locator('[data-art-image]').evaluate('async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}')
+        with Image.open(Path(__file__).resolve().parents[1]/arts[hero]['card']) as asset:
+            assert list(asset.size)==original
+        assert img.get_attribute('src')==arts[hero]['card']
+        if captures: page.screenshot(path=captures/(name+'-常駐看板原畫.png'))
         viewer.locator('[data-art-close]').click()
         expect(poster).to_be_focused()
     assert abs(widths[0]-widths[1])<1
@@ -73,18 +84,26 @@ def exercise(browser, base):
             page.emulate_media(reduced_motion='no-preference' if pool=='draw' and count==10 else 'reduce')
             panel.locator('#pool-order '+selector).evaluate("""button=>{
               const savedRandom=Math.random;
-              let picks=[0.96,0,0.995,0,0.97,0]; // SSR, UR, SSR, then N
+              let picks=[0.995,0.375,0.995,0.125,0.97,0]; // UR 梨栖, UR 霓嵐, SSR, then N
               Math.random=button.dataset.stoneDraw==='10' ? ()=>picks.shift()??0 : ()=>0.99999;
               try {button.click();} finally {Math.random=savedRandom;}
             }""")
             if pool=='draw' and count==10:
                 # In normal-motion playback each rare pull receives its own reveal.
-                for position,rank in [(1,'SSR'),(2,'UR'),(3,'SSR')]:
+                for position,rank in [(1,'UR'),(2,'UR'),(3,'SSR')]:
                     page.wait_for_function("""([pos,tier])=>{
                       const j=document.querySelector('.summon-journal');
                       return j?.querySelector('.journal-detail')?.dataset.rarity===tier &&
                         j.querySelector('.journal-count').textContent.startsWith(pos);
                     }""",arg=[f'{position:02d}',rank],timeout=7000)
+                    if position in (1,2):
+                        id,name=('kuroha','梨栖') if position==1 else ('neon','霓嵐')
+                        detail=journal.locator('.journal-detail')
+                        expect(detail).to_have_attribute('data-hero',id)
+                        pic=detail.locator('.journal-art')
+                        expect(pic).to_have_attribute('src',arts[id]['card'])
+                        pic.evaluate('img=>img.decode()')
+                        if captures: page.screenshot(path=captures/(f'十連-{position:02d}-UR-{name}.png'))
                 journal.locator('.journal-skip').click()
             if count==1:
                 expect(journal.locator('.journal-detail')).to_have_attribute('data-rarity',tier)
@@ -95,6 +114,10 @@ def exercise(browser, base):
                 expect(tiles).to_have_count(3 if pool=='draw' else 10)
                 prizes=[(int(tile.locator('.journal-number').inner_text()),tile.get_attribute('data-rarity'),
                          tile.locator('.journal-mini-name').inner_text()) for tile in tiles.all()]
+            if pool=='draw' and count==10:
+                for id,num in [('kuroha',0),('neon',1)]:
+                    expect(journal.locator('.journal-tile').nth(num).locator('.journal-art')).to_have_attribute('src',arts[id]['face'])
+                assert [r[2] for r in prizes[:2]]==['梨栖・玄羽','霓嵐・赫絲']
             check_receipt(journal,prizes,height)
             journal.locator('.journal-action').click()
             result=panel.locator('.result-landing')
@@ -104,6 +127,8 @@ def exercise(browser, base):
                 result.locator('.journal-rare-receipt summary').click()
                 page.screenshot(path=captures/'十連高稀有收錄.png')
             result.locator('.result-pool-link').click()
+    allowed={p for h in arts.values() for p in h.values()}
+    assert all(any(url.endswith('/'+p) for p in allowed) for url in hero_requests),hero_requests
     assert not errors,errors
     browser.close()
 

@@ -7,6 +7,7 @@ from shutil import which
 from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 from registration_fixture import register_for_test
+from roster_art_fixture import roster_art
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -73,7 +74,7 @@ def check(browser, url, goal, width):
     panel.locator(".ars-view-hero").click()
     img=page.locator("#card-viewer [data-art-image]")
     img.evaluate("im=>im.decode()")
-    expect(img).to_have_attribute("src","assets/runtime/pic/heroes-17a/"+goal+"-card.webp")
+    expect(img).to_have_attribute("src",roster_art(page)[goal]['card'])
     capture(page,goal+"-full-art")
     page.locator("#card-viewer [data-art-close]").click()
     # The 10-draw pity was removed on 2026-12-15; only the 200th roll is fixed.

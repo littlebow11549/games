@@ -2,8 +2,8 @@ import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261221-R5-review';
-import {createScene} from './scene.js?v=20261221-17b';
-import {cardPortrait} from './card-art.js?v=20261221-17b';
+import {createScene} from './scene.js?v=20261221-R5.1';
+import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261215-main100-dungeon5a';

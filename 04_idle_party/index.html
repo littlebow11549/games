@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta name="application-version" content="20261221-R5">
+<meta name="application-version" content="20261221-R5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261221-R5-review"></script>
+<script src="js/gm-entry.js?v=20261221-R5.1"></script>
 <script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/arsenal.css?v=20261221-13b"><link rel="stylesheet" href="css/atlas.css?v=20261215-R3.4">
 <link rel="stylesheet" href="css/control-system.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/side-expeditions.css?v=20261216-dungeon-reset10"><link rel="stylesheet" href="css/equipment.css?v=20261221-13b"><link rel="stylesheet" href="css/battle-skills.css?v=20261215-R3.3"><link rel="stylesheet" href="css/summon-journal.css?v=20261221-R5-review">
-<link rel="stylesheet" href="css/card-viewer.css?v=20261216-recruit-restore1">
+<link rel="stylesheet" href="css/card-viewer.css?v=20261221-R5.1">
 <link rel="stylesheet" href="css/party-overlay.css?v=20261216-gear-sweep1">
   <link rel="stylesheet" href="css/device-registration.css?v=20261216-r4">
 <link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="css/ui-guide-shell.css?v=20261216-surfaces2">
 <link rel="stylesheet" href="css/ui-guide-party.css?v=20261216-hero-ds2">
 <link rel="stylesheet" href="css/ui-guide-commerce.css?v=20261215-shop-links-1">
-<link rel="stylesheet" href="css/gate-codex.css?v=20261216-surfaces2">
-<script type="module" src="js/gate-codex.js?v=20261221-R5-review"></script>
+<link rel="stylesheet" href="css/gate-codex.css?v=20261221-R5.1">
+<script type="module" src="js/gate-codex.js?v=20261221-R5.1"></script>
 <link rel="stylesheet" href="css/review-entry.css?v=20261216-ds-dialog1">
 <link rel="stylesheet" href="css/expedition-input.css?v=20261215-input20">
 <link rel="stylesheet" href="css/portrait-lock.css?v=20261215-portrait1">
@@ -103,9 +103,9 @@
   </div>
   <div class="codex-choices" role="group" aria-label="角色索引，左右滑動可查看全部"></div>
   <div class="codex-body">
-    <div class="codex-image" tabindex="0" aria-label="角色立繪，放大後可捲動檢視">
+    <div class="codex-image" aria-label="角色立繪">
       <p class="codex-status" role="status"></p>
-      <img id="codex-sheet" alt="" hidden>
+      <button type="button" class="codex-open-art" aria-haspopup="dialog" aria-label="查看角色完整立繪"><img id="codex-sheet" alt="" hidden></button>
     </div>
     <article class="codex-dossier" aria-labelledby="codex-name">
       <div class="codex-profile"><span id="codex-rank" class="codex-rank"></span><span id="codex-role"></span></div>
@@ -115,7 +115,7 @@
       <dl id="codex-skills"></dl>
     </article>
   </div>
-  <div class="codex-foot"><p>人物誌收錄遊戲角色，不代表已取得。</p><button type="button" data-codex-zoom aria-pressed="false" disabled>放大立繪</button></div>
+  <div class="codex-foot"><p>人物誌收錄遊戲角色，不代表已取得。</p><button type="button" data-codex-zoom aria-haspopup="dialog" disabled>放大立繪</button></div>
 </dialog>
 <header class="top">
 <button type="button" class="station-trigger" data-open="station"><img src="assets/runtime/pic/atlas/nav-station.webp" alt="">驛站</button>

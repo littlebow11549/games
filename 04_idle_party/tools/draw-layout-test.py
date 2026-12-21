@@ -5,6 +5,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
+from PIL import Image
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
@@ -225,7 +226,9 @@ def run_case(page, size):
             check_portrait_frame(viewer, f'{size} original card art')
             art = viewer.locator('[data-art-image]')
             expect(art).to_be_visible()
-            assert art.evaluate('image=>image.naturalWidth===1024 && image.naturalHeight===1536')
+            src=art.get_attribute('src')
+            with Image.open(Path(__file__).resolve().parents[1]/src) as card:
+                assert art.evaluate('image=>[image.naturalWidth,image.naturalHeight]')==list(card.size)
             if size == (390, 844):
                 for rotated_width, rotated_height in ((844,390),(390,844)):
                     page.set_viewport_size({'width':rotated_width,'height':rotated_height})

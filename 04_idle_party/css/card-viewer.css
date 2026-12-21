@@ -1,12 +1,12 @@
 #card-viewer {
   box-sizing:border-box;
   width:calc(var(--frame-width) - 16px);
-  height:auto;max-height:calc(var(--frame-height) - 16px);
+  height:calc(var(--frame-height) - 16px);max-height:calc(100dvh - 16px);
   max-width:none; margin:auto; padding:0;
   border:1px solid #c19fb4; border-radius:13px;
   background:#181421; color:#fff7eb; color-scheme:dark;
 }
-#card-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#card-viewer[open] {display:grid;grid-template-rows:4.25rem minmax(0,1fr)}
 #card-viewer::backdrop {background:#100c1bee}
 #card-viewer header {
   display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#31263a;
@@ -15,8 +15,8 @@
 #card-viewer header small {font-weight:700;letter-spacing:.07em;color:#f4c5e2}
 #card-viewer h2 {margin:0;font:700 clamp(1rem,4vw,1.5rem)/1.25 serif;color:inherit}
 #card-viewer button {flex:none;min-height:44px;padding:6px 15px;border:1px solid #b896ad;border-radius:5px;background:#48364e;color:#fff7eb;font:inherit}
-#card-viewer [data-art-stage] {min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
-#card-viewer [data-art-image] {display:block;width:100%;height:auto;max-width:none;user-select:none}
+#card-viewer [data-art-stage] {min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden;background:#181421}
+#card-viewer [data-art-image] {display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain;object-position:center;user-select:none}
 #card-viewer [hidden] {display:none}
 #card-viewer [data-art-error] {margin:0;padding:24px 12px;text-align:center}
 #card-viewer :focus-visible,#panel .art-trigger:focus-visible {outline:3px solid #ffca75;outline-offset:-3px}

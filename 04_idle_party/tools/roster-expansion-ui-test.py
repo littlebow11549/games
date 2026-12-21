@@ -6,7 +6,9 @@ from pathlib import Path
 from shutil import which
 from threading import Thread
 from urllib.parse import urlparse
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
+from roster_art_fixture import roster_art
 
 
 class Files(SimpleHTTPRequestHandler):
@@ -36,21 +38,48 @@ try:
         page.locator('#station-menu [data-codex-open]').click()
         expect(page.locator('#codex-roster-select option')).to_have_count(36)
         ids = page.locator('#codex-roster-select option').evaluate_all('(o)=>o.map(x=>x.value)')
+        art = roster_art(page)
+        expected_faces={}
+        frame_sizes=set()
+        assert set(art)==set(ids)
         for key in ids:
+            with Image.open(root/urlparse(art[key]['face']).path.lstrip('/')) as face:
+                expected_faces[key]=[art[key]['face'],*face.size]
+            with Image.open(root/urlparse(art[key]['card']).path.lstrip('/')) as card:
+                card_width,card_height=card.size
             page.locator('#codex-roster-select').select_option(key)
-            page.wait_for_function("""id=>{
+            page.wait_for_function("""([path,width,height])=>{
                 const i=document.querySelector('#codex-sheet');
-                return !i.hidden && i.src.endsWith('/heroes-17a/'+id+'-card.webp') &&
-                  i.naturalWidth===1024 && i.naturalHeight===1536;
-            }""",arg=key,timeout=5000)
+                return !i.hidden && i.currentSrc===new URL(path,document.baseURI).href &&
+                  i.naturalWidth===width && i.naturalHeight===height;
+            }""",arg=[art[key]['card'],card_width,card_height],timeout=5000)
+            frame=page.locator('#gate-codex .codex-image').evaluate("""frame=>{
+                const image=frame.querySelector('#codex-sheet');
+                return [frame.clientWidth,frame.clientHeight,getComputedStyle(image).objectFit];
+            }""")
+            assert frame[0]>0 and frame[1]>0 and frame[2]=='contain', (key,frame)
+            frame_sizes.add(tuple(frame[:2]))
             expect(page.locator('#codex-skills dt')).to_have_count(4)
             if key in ('spring-crown','eclipse-bell'):
                 expect(page.locator('#codex-role')).to_contain_text('尚未開放招募')
             if captures and key=='spring-crown':
                 page.screenshot(path=str(captures/'泉冕-人物誌.png'))
-        faces=page.locator('[data-codex-character] img').evaluate_all(
-            'async imgs=>Promise.all(imgs.map(async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}))')
-        assert all(size==[512,512] for size in faces),faces
+        assert len(frame_sizes)==1,frame_sizes
+        page.locator('.codex-open-art').click()
+        viewer=page.locator('#card-viewer:modal')
+        original=viewer.locator('[data-art-image]')
+        expect(original).to_be_visible()
+        assert original.evaluate("""(im,path)=>im.currentSrc===new URL(path,document.baseURI).href &&
+            getComputedStyle(im).objectFit==='contain'""",art[ids[-1]]['card'])
+        viewer.locator('[data-art-close]').click()
+        expect(page.locator('#codex-roster-select')).to_have_value(ids[-1])
+        faces=page.locator('[data-codex-character] img').evaluate_all('''async imgs=>
+            Object.fromEntries(await Promise.all(imgs.map(async i=>{
+                await i.decode();
+                return [i.closest('[data-codex-character]').dataset.codexCharacter,
+                        [i.getAttribute('src'),i.naturalWidth,i.naturalHeight]];
+            })))''')
+        assert faces==expected_faces,faces
         page.locator('[data-codex-close]').click()
         page.goto(base+'?dev=all&screen=roster')
         expect(page.locator('.atlas-card')).to_have_count(36)
@@ -60,11 +89,13 @@ try:
         if captures:
             page.screenshot(path=str(captures/'蝕律-隊員詳情.png'))
         # Call the production renderer with four actual, newly recruited squad members.
-        fields=page.evaluate("""async ()=>{
+        fighters=['reed-shield','eclipse-bell','kite-shot','spring-crown']
+        fields=page.evaluate("""async keys=>{
           const {createScene}=await import('/js/scene.js');
           const {createState,act,encounter}=await import('/js/model.js');
           const state=createState(true);
-          const keys=['reed-shield','eclipse-bell','kite-shot','spring-crown'];
+          const {cardPortrait}=await import('/js/card-art.js');
+          const faces=new Set(keys.map(id=>new URL(cardPortrait(id),document.baseURI).href));
           for(const [slot,id] of keys.entries()){
             if(!act(state,'swap',{slot,id}).ok)throw Error('Unable to place '+id);
           }
@@ -74,7 +105,7 @@ try:
           document.body.append(canvas);
           const ctx=canvas.getContext('2d'), original=ctx.drawImage.bind(ctx), painted=new Set();
           ctx.drawImage=(im,...rest)=>{
-            if(im.src?.includes('/heroes-17a/'))painted.add(im.src.split('/').pop());
+            if(faces.has(im.src))painted.add(new URL(im.src).pathname);
             return original(im,...rest);
           };
           const scene=createScene(canvas);
@@ -83,14 +114,14 @@ try:
           }
           canvas.remove();
           return [...painted].sort();
-        }""")
-        assert fields==sorted(key+'-face.webp' for key in ['reed-shield','eclipse-bell','kite-shot','spring-crown']),fields
+        }""",fighters)
+        assert fields==sorted('/'+urlparse(art[key]['face']).path.lstrip('/') for key in fighters),fields
         page.goto(base+'?dev=all&screen=draw')
         page.locator('.atlas-tabs [data-open="featured"]').click()
         goals=page.locator('[data-featured-target]').evaluate_all('(e)=>e.map(n=>n.dataset.featuredTarget)')
         assert goals==['queen','frostbear'],goals
         assert not errors,errors
-        print('PASS 36 codex cards (1024×1536), 36 independent 512² portraits, 144 skill entries, four new field pieces and original featured targets.')
+        print('PASS 36 codex cards and 36 portraits at their actual source sizes, 144 skill entries, four new field pieces and original featured targets.')
         browser.close()
 finally:
     server.shutdown()

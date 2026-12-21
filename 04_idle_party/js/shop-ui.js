@@ -1,7 +1,7 @@
 import {outcomeCard} from './ui-outcome.js?v=20261216-outcomes1';
 import {duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
-import {cardArt} from './card-art.js?v=20261221-17b';
+import {cardArt} from './card-art.js?v=20261221-R5.1';
 import {STONE_PACKS, STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 
 const number = value => value.toLocaleString('zh-TW');
