@@ -1,3 +1,4 @@
+import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
@@ -440,6 +441,10 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
   const landscape=document.createElement('canvas');
   const terrain=landscape.getContext('2d',{alpha:false});
   let landscapeTravel=NaN;
+  const painted=stageArt ? null : createLandscape(()=>{
+    landscapeTravel=NaN;
+    previousFrame=-Infinity;
+  });
   const stageImage=stageArt ? new Image() : null;
   let stageReady=false;
   if(stageImage) {
@@ -510,32 +515,37 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         const fit=Math.max(w/stageImage.naturalWidth,h/stageImage.naturalHeight);
         const width=stageImage.naturalWidth*fit, height=stageImage.naturalHeight*fit;
         terrain.drawImage(stageImage,(w-width)*.5,(h-height)*.55,width,height);
-      }else if(dungeon.index){
-        drawDistrict(terrain,w,h,dungeon.id,travel,(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z));
       }else{
-      terrain.drawImage(backdrop,0,0,w,h);
-      paintTrack(terrain,w,h,project,travel);
-    let furthest=Math.floor((travel+68)/3.6),nearest=Math.floor((travel-6)/3.6);
-    for(let n=furthest;n>=nearest;n--){
-      for(const side of [-1,1]){
-        const seed=n+30000+(side+1)*271,r=rnd(seed,1),z=(n+r*.72)*3.6;
-        function scenery(type,x,zz,size){
-          const [px,py,scale]=project(rangeAt(zz,x),terrainHeight(x,zz),zz);
-          if(px+scale*size*2<0||px-scale*size*2>w || py-scale*size*6>h) return;
-          objects.push({z:zz,draw:()=>{
-            const spr=prop(type,Math.abs(seed)%6); const s=scale*size;
-            terrain.drawImage(spr.img,px-spr.span*s*.5,py-spr.top*s,spr.span*s,spr.height*s);
-          }});
+        const point=(x,z)=>project(rangeAt(z,x),terrainHeight(x,z),z);
+        const ready=painted.draw(terrain,w,h,dungeon.id,travel,point,dpr);
+        canvas.toggleAttribute('data-painted-field',ready===true);
+        if(ready===false && dungeon.index){
+          drawDistrict(terrain,w,h,dungeon.id,travel,point);
+        }else if(ready===false){
+          terrain.drawImage(backdrop,0,0,w,h);
+          paintTrack(terrain,w,h,project,travel);
+          let furthest=Math.floor((travel+68)/3.6),nearest=Math.floor((travel-6)/3.6);
+          for(let n=furthest;n>=nearest;n--){
+            for(const side of [-1,1]){
+              const seed=n+30000+(side+1)*271,r=rnd(seed,1),z=(n+r*.72)*3.6;
+              function scenery(type,x,zz,size){
+                const [px,py,scale]=project(rangeAt(zz,x),terrainHeight(x,zz),zz);
+                if(px+scale*size*2<0||px-scale*size*2>w || py-scale*size*6>h) return;
+                objects.push({z:zz,draw:()=>{
+                  const spr=prop(type,Math.abs(seed)%6); const s=scale*size;
+                  terrain.drawImage(spr.img,px-spr.span*s*.5,py-spr.top*s,spr.span*s,spr.height*s);
+                }});
+              }
+              scenery('tree',side*(8.2+r*4),z,1.05+r*.6);
+              scenery('tree',side*(13+rnd(seed,2)*4),z+1.7,1.4+r*.5);
+              if(n%5===0&&side===(n%2===0?-1:1))scenery('lamp',side*4.8,z,1.12);
+              else if(r<.36)scenery('rock',side*(4.65+r*2.4),z,.62+r*.9);
+              else scenery('grass',side*(4.45+r*2.1),z,.7+r*.6);
+            }
+          }
+          objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
+          objects.length=0;
         }
-        scenery('tree',side*(8.2+r*4),z,1.05+r*.6);
-        scenery('tree',side*(13+rnd(seed,2)*4),z+1.7,1.4+r*.5);
-        if(n%5===0&&side===(n%2===0?-1:1))scenery('lamp',side*4.8,z,1.12);
-        else if(r<.36)scenery('rock',side*(4.65+r*2.4),z,.62+r*.9);
-        else scenery('grass',side*(4.45+r*2.1),z,.7+r*.6);
-      }
-    }
-      objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
-      objects.length=0;
       }
     }
     c.drawImage(landscape,0,0,w,h);
@@ -642,7 +652,10 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     // the patrol remains on the same track when the encounter begins.
     if (!stageArt && dungeon.index >= 5) {
       const approach = walking ? Math.max(0, 1 - untilEncounter / 75) : 1;
-      ep[0] += (w * .72 - ep[0]) * approach;
+      // Limit the screen-space bias in world units so even the widest
+      // guardian and its warning ring stay inside the rails on a bend.
+      const limit=ep[2]*1.75;
+      ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
     if(fighting&&foe||walking){
       objects.push({z:foeZ,draw:()=>{
@@ -754,5 +767,5 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     }
 
   }
-  return {render,destroy(){destroyed=true;art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
+  return {render,destroy(){destroyed=true;painted?.destroy();art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
 }

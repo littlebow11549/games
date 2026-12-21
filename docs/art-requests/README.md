@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[星之旅途 25-5 遠征十區場景](star-journey-expedition-25e.md)
+
 [星之旅途 ART-09a 行軍與出招](star-journey-combat-r61.md)
 
 [星之旅途・34d-1 三界星路](star-journey-world-map.md)

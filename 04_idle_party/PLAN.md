@@ -1,6 +1,10 @@
 # 第四款遊戲｜星之旅途
 
-## R6.2 後候選 3／10（未公開）
+## R6.2 後候選 4／10
+
+25-5 遠征十區場景細化。基準 1eefb20，總監 director08_10 指派場景美術及投影工程由中央承辦，growth 獨立驗收。先核對曙星天門和道路消失點，再為十區配置各自的遠景、路面材質、邊飾與照明。只在主線使用，保留角色腳點、敵人、關卡、存檔與副本原畫。依 game-workflow、game-art、create-game-assets、camera-systems、level-design、performance-optimization、threejs-scene-setup、threejs-materials-lighting、threejs-aaa-graphics-builder、threejs-aaa-vfx-builder、threejs-image-generator、threejs-game-director、threejs-qa-release 的適用工序及無縫底圖筆記。Canvas 2D 沿用投影和戰鬥凍結快取。驗收含行走、轉彎、戰鬥、減少動態、失敗降級與手機寬度。
+
+## R6.2 後候選原三項（未公開）
 
 經 director08_10 分派，依 game-workflow、threejs-gameplay-systems、threejs-game-ui-designer、UI_GUIDELINE 製作與隔離測試，growth 獨立複驗。沿用全套素材及存檔。以下三項不併入 R6.2。
 

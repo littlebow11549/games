@@ -1,0 +1,262 @@
+{
+  "ticket": "25-5",
+  "source": "OpenAI image_gen",
+  "date": "2026-12-21",
+  "status": "候選版本機驗證，未公開，待玩家審閱",
+  "entry": [
+    "js/scene.js",
+    "js/expedition-landscape.js"
+  ],
+  "pack": "tools/pack-expedition-25e.sh",
+  "format": "lossless WebP",
+  "sheets": [
+    {
+      "path": "assets/source/pic/expedition-25e/idle_party_expedition25e-a.png",
+      "bytes": 3388139,
+      "sha256": "07dabc19daeb54994876cd43bf78ea20e05137f28dceebdbedc6d08804a26555",
+      "originalName": "exec-1cf06782-3048-4290-b13b-918eae87530d.png",
+      "id": "25-5A",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one very high resolution SQUARE 2 by 2 texture atlas of EXACTLY FOUR separate square game art assets. Four equal edge-to-edge individual paintings with hard cuts at exactly 50 percent horizontally and vertically. Zero gutters, no grid lines, absolutely no borders or titles, no letters. Original premium Japanese fantasy mobile JRPG scenery in luminous, color-rich anime background art, beautifully painterly yet sharply detailed, artisanal material textures, rich warm/cool interplay, soft atmospheric light, layered depth, elegant scale. No people, creatures, user interface or text in any asset. For the landscape panels: these are illustrated background plates viewed from a slightly elevated position looking across a deep valley. The distant horizon with the luminous focal landmark is in the UPPER third of each square, centered left to right; the lower two thirds looking downward into the depths is atmospheric space with detailed framing features on the outermost left and right, quieter tones. The lower center will be covered later by a perspective road and the party. Paint NO central road, NO bridge, NO path leading to the viewer, no figures. Fill the full square all the way down. Each painting its own clearly distinct environment.\nTOP LEFT: The heavenly Gate of the Dawn Star. Gorgeous sunrise ABOVE a boundless sea of glowing peach, lavender and gold clouds. A breathtaking symmetrical monumental slender open ivory marble and gold gateway like a celestial cathedral arch, intricate gold eight-pointed sunburst, radiant pale yellow sun floating in its open center with luminous concentric gilded celestial rings, exquisite soaring luminous spires on detached crags and floating islands with waterfalls and draping wisteria to left and right under periwinkle sky. The gateway itself in upper middle, its base 40% down the panel, entire lower half roiling purple and amber cloud sea with sunlit edges, deep violet depth. TOP RIGHT: Antique star observatory, ornate enormous brass armillary with glowing blue central star gem above outcropping on left, multitude of small teal domes and terraces in grand coastal mountain city across crystalline turquoise strait, teal sparkling starry night sky with golden shooting stars and aurora, blue cliffs and warm brass lights along sides and teal misty water below. BOTTOM LEFT: MATERIAL TILE ONLY. Flat straight-down orthographic view, a seamless square of beautiful warm light gray creamy weathered fantasy limestone paving blocks. Broad mostly rectangular fitted stone flags in staggered 5 columns and 8 horizontal courses, fine bevels, chipped edges and subtle texture, tiny chips and hairline cracks, fine mineral veins, softly painted shading, medium-low contrast, straight horizontal joints all the way to both edges. No vegetation, no ornament or border. BOTTOM RIGHT: MATERIAL TILE ONLY. Flat straight down orthographic seamless game texture, golden brown oak timber deck, ten clean full width HORIZONTAL weathered timber planks, flowing grain, slight scratches and cracks, peg nails at ends, no borders. Tiles no perspective, full bleed flat and evenly lit.",
+      "cells": [
+        {
+          "path": "assets/runtime/pic/expedition-25e/dawn-gate.webp",
+          "bytes": 572256,
+          "sha256": "c123b93302d04a2543ddd5f2ae9619581263ac174042b41f9212121fd4ba4cbe",
+          "role": "sky",
+          "cropXYWH": [
+            4,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/star-observatory.webp",
+          "bytes": 669608,
+          "sha256": "c8067d5309074ede190d5f1a0484cdad0dd68b4d2ab887afce8d8b60338853f4",
+          "role": "sky",
+          "cropXYWH": [
+            631,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/stone.webp",
+          "bytes": 564514,
+          "sha256": "17d50bc21e66125e839fbc7b345e25a889a1ad55e7c5829921e3ecd2080fb4d1",
+          "role": "paving",
+          "cropXYWH": [
+            4,
+            631,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/wood.webp",
+          "bytes": 563908,
+          "sha256": "6b1e629124564b09cedc2c6dcb6d8fe729044499208824fc75152ebe56df2cdf",
+          "role": "paving",
+          "cropXYWH": [
+            631,
+            631,
+            619,
+            619
+          ]
+        }
+      ]
+    },
+    {
+      "path": "assets/source/pic/expedition-25e/idle_party_expedition25e-b.png",
+      "bytes": 3678361,
+      "sha256": "b1caa4cb4edc981df765c5c81e6d76f2937256b50a7acde88dce3618b06806c8",
+      "originalName": "exec-7a54f753-09c8-4f7d-8c3c-53cb90fef623.png",
+      "id": "25-5B",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one very high resolution SQUARE 2 by 2 texture atlas of EXACTLY FOUR separate square game art assets. Four equal edge-to-edge individual paintings with hard cuts at exactly 50 percent horizontally and vertically. Zero gutters, no grid lines, absolutely no borders or titles, no letters. Original premium Japanese fantasy mobile JRPG scenery in luminous, color-rich anime background art, beautifully painterly yet sharply detailed, artisanal material textures, rich warm/cool interplay, soft atmospheric light, layered depth, elegant scale. No people, creatures, user interface or text in any asset. For the landscape panels: these are illustrated background plates viewed from a slightly elevated position looking across a deep valley. The distant horizon with the luminous focal landmark is in the UPPER third of each square, centered left to right; the lower two thirds looking downward into the depths is atmospheric space with detailed framing features on the outermost left and right, quieter tones. The lower center will be covered later by a perspective road and the party. Paint NO central road, NO bridge, NO path leading to the viewer, no figures. Fill the full square all the way down. Each painting its own clearly distinct environment.\nTOP LEFT: Mist Pass, lush vivid green romantic alpine cedar forest flanking a turquoise stream, fern fronds, moss-coated craggy rocks and sprays of tiny white daisies on both outer edges, huge ancient trees, sunlight shafts through foliage, mist and distant white castle in a sunlit clearing upper center. TOP RIGHT: Broken Sail Ferry. A gorgeous turquoise sunlit harbor, weathered tall sailing ships with ragged cream sails listing to the side, tiled ochre seaside houses up the cliff, red lighthouse and big clouds above, rich turquoise water, whitecaps and timber piles along bottom sides. BOTTOM LEFT: In a cavernous busy copper mine canyon with rusty orange stone grotto walls, sturdy wooden braces, machines, dark chains, lit lanterns, glowing chunks of red orange ore at sides, mine shaft headframe and dramatic golden light shaft pouring in from opening above, shadowed chasm below. BOTTOM RIGHT: Echo Star Well, cathedral-sized cavern of sparkling amethyst crystals and tall blue fluorite spikes, very long thin old chains with star shaped lanterns dangling from distant ceiling, layered rock arches, glowing circular galaxy of blue stars reflected at the bottom of the deep indigo well. Violet cyan color scheme. Dramatic luminous sense of distance.",
+      "cells": [
+        {
+          "path": "assets/runtime/pic/expedition-25e/mist-pass.webp",
+          "bytes": 711966,
+          "sha256": "ec6e4e36337223b6bb934997fefb16e7b1724385a66e56ae000d3943819e821c",
+          "role": "sky",
+          "cropXYWH": [
+            4,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/broken-ferry.webp",
+          "bytes": 700936,
+          "sha256": "6371d057688507d4de5051fbed989207355e3c1d1306ecb15410e4c038d3f36f",
+          "role": "sky",
+          "cropXYWH": [
+            631,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/copper-mine.webp",
+          "bytes": 634276,
+          "sha256": "ee5d49e167af6de3c990577800f5e8c3336062ad7b89451686c95da5a49df334",
+          "role": "sky",
+          "cropXYWH": [
+            4,
+            631,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/echo-well.webp",
+          "bytes": 622370,
+          "sha256": "949117d9fbe913810a9eeb7fc6e413a2d50c84fdd75e43f8f53f158baf51714c",
+          "role": "sky",
+          "cropXYWH": [
+            631,
+            631,
+            619,
+            619
+          ]
+        }
+      ]
+    },
+    {
+      "path": "assets/source/pic/expedition-25e/idle_party_expedition25e-c.png",
+      "bytes": 3567964,
+      "sha256": "fb2aea13545c4df70d83f26978a8c9b31e6d5e028ef0fba3e6ae5d8db4e12a3b",
+      "originalName": "exec-e4c6ee0d-61bd-47fc-b3fc-75058c46ebc5.png",
+      "id": "25-5C",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one very high resolution SQUARE 2 by 2 texture atlas of EXACTLY FOUR separate square game art assets. Four equal edge-to-edge individual paintings with hard cuts at exactly 50 percent horizontally and vertically. Zero gutters, no grid lines, absolutely no borders or titles, no letters. Original premium Japanese fantasy mobile JRPG scenery in luminous, color-rich anime background art, beautifully painterly yet sharply detailed, artisanal material textures, rich warm/cool interplay, soft atmospheric light, layered depth, elegant scale. No people, creatures, user interface or text in any asset. For the landscape panels: these are illustrated background plates viewed from a slightly elevated position looking across a deep valley. The distant horizon with the luminous focal landmark is in the UPPER third of each square, centered left to right; the lower two thirds looking downward into the depths is atmospheric space with detailed framing features on the outermost left and right, quieter tones. The lower center will be covered later by a perspective road and the party. Paint NO central road, NO bridge, NO path leading to the viewer, no figures. Fill the full square all the way down. Each painting its own clearly distinct environment.\nTOP LEFT: Mirror Reed Marsh. Soft green reeds and ivory pampas plumes frame a mirrorlike lake, magenta lotus blossoms and lily pads at edges, luminous mint and jade shallows with fish and blue ripples, layers of distant emerald karst towers and slender waterfalls, soft pink morning mist with sunlit pagoda on an islet. TOP RIGHT: Ember Kiln. Epic orange sunset over ancient potters' red clay mountainside town, beehive brick ceramic kilns with fiery furnaces, smoking chimneys, ceramic pots on terraced ledges, blackened stone, bright embers and dark smoky ravine below, rivulets of lava at edges. BOTTOM LEFT: Wind Viaduct. A lofty view out between wind-whipped grassy cliff tops over a very deep blue abyss of white sunlit clouds. Whimsical sail windmills and pennants on distant rocky floating sky islands, soaring mountain peaks, wooden tower and copper rigging on outer edge. Breezy azure and lemon-yellow daylight. BOTTOM RIGHT: Moon Belfry. Huge bright pearl full moon among wispy lavender clouds at top center of midnight-blue starry sky, tall ornate gothic belfry towers with luminous golden open bronze bells framing the two sides above a magical city, steep slate spires, gold windows, crescent ornaments and hanging chains. Rich velvety shadows with moonlit violet highlights and glittering particles.",
+      "cells": [
+        {
+          "path": "assets/runtime/pic/expedition-25e/glass-marsh.webp",
+          "bytes": 695860,
+          "sha256": "74554ed738eac83d9a95dd3ab4a741e32a14755fcd154b1b30328425f794cdd9",
+          "role": "sky",
+          "cropXYWH": [
+            4,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/ember-kiln.webp",
+          "bytes": 622496,
+          "sha256": "17efda4d90232f2518c7bbe56060901ee10ba6f364fae1b593ceb94473c200c9",
+          "role": "sky",
+          "cropXYWH": [
+            631,
+            4,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/wind-viaduct.webp",
+          "bytes": 668322,
+          "sha256": "8526529c97dc4bd79ddf2c169338ed7be934370658a3f926401ec44ed2fbe048",
+          "role": "sky",
+          "cropXYWH": [
+            4,
+            631,
+            619,
+            619
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/moon-belfry.webp",
+          "bytes": 683002,
+          "sha256": "74633b02e729d42f4cfba41ecf577a347f5af442f2603d54c794ce8e20eebf6d",
+          "role": "sky",
+          "cropXYWH": [
+            631,
+            631,
+            619,
+            619
+          ]
+        }
+      ]
+    },
+    {
+      "path": "assets/source/pic/expedition-25e/idle_party_expedition25e-d.png",
+      "bytes": 1569483,
+      "sha256": "a595cc64be1ac5b8b1e9d10c8274cdb4c03b3f53c216057ca0f8d59a65068e55",
+      "originalName": "exec-f036b592-991a-49b9-912a-096fe3d93314.png",
+      "id": "25-5D",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "prompt": "Create a SQUARE game sprite sheet, transparent alpha background. 2 by 2 grid of EXACTLY FOUR fully separated ORIGINAL detailed fantasy environment props. No literal grid lines. Each object centered in its own quadrant. No text, no labels, transparent clear pixels between, no opaque background, no scene or cast shadows on ground. Symmetrical framing, consistent mostly FRONT view very slightly from above, with slight top surfaces visible. Each has to entirely fit in its own square including its base and its tip. Generous clear gap. Painted and polished Japanese high fantasy JRPG environment illustration, high contrast, clean jewel hues, rich imperfections in weathered stone and bronze, bright metallic bevels, thin sharp ink contours, readable silhouette, scale of waist-height bollards. \nTop left: Exquisite slender carved cream and violet marble square road marker pillar, highly ornamented stepped gold filigree capped plinth and broad tiered foot, topped with a gilded ring holding a large glowing EIGHT-POINT GOLDEN STAR with a white luminous diamond core suspended between two vertical slender gold wings. Vertical. No broad light aura. \nTop right: a tall violet luminous faceted amethyst and cyan-blue crystal obelisk on a slim dark blue basalt stepped plinth with sculpted silver art nouveau filigree and star motif.\nBottom left: isolated nautical fantasy dock lantern post, a stout short weathered timber mooring post tied in thick rope, with a glowing amber metal lantern on top, dark patinated copper roof, bronze base and little accents. \nBottom right: Lush low dense patch of hand-painted ferns, mossy green rocks, slender grasses, small white wildflowers and one tall ivory pampas plume. Asymmetrical arrangement. No pot. Standalone horizontal garden ground sprite. All four are fully visible, clean cutouts, transparent background.",
+      "cells": [
+        {
+          "path": "assets/runtime/pic/expedition-25e/sun-pillar.webp",
+          "bytes": 206990,
+          "sha256": "1f1cfda35907fe0462ff47994635bbfa87ae1caeeb7d02ef106410cf8508edd6",
+          "role": "marker",
+          "cropXYWH": [
+            0,
+            0,
+            627,
+            627
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/prism-pillar.webp",
+          "bytes": 194488,
+          "sha256": "eef94429e0d9d5cccad57f8b491b51cdaac677df0ee7a9a1fb2b350a9f023aa7",
+          "role": "marker",
+          "cropXYWH": [
+            627,
+            0,
+            627,
+            627
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/port-lantern.webp",
+          "bytes": 243274,
+          "sha256": "56911821fb056eb4cc604aabe2e07c5ef0e0abcb4f2a82fc35c1a9c8a133bbfc",
+          "role": "marker",
+          "cropXYWH": [
+            0,
+            627,
+            627,
+            627
+          ]
+        },
+        {
+          "path": "assets/runtime/pic/expedition-25e/reeds.webp",
+          "bytes": 434420,
+          "sha256": "79efaaeb5ed83400e9db56b275a75ff2f22561b7a2f4c8d69f5953759f54a164",
+          "role": "marker",
+          "cropXYWH": [
+            627,
+            627,
+            627,
+            627
+          ]
+        }
+      ]
+    }
+  ]
+}

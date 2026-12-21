@@ -28,14 +28,16 @@
 - 17d-4 介面部圖鑑分支，中央承辦、director08_10 複核、growth 獨立驗收。js/guide-roster.js 提供兩個入口共用的稀有度群組，js/archive-ui.js 與 css/archive.css 增加各組標題及人數。tools/roster-expansion-ui-test.py 逐一比對兩個入口的 36 個 ID，檢查林澈 SR 與 N 的詳情與返回焦點。以 R6.1 靜態檔填入瀏覽器快取，從遊戲中心原連結重開，核對 R6.2 與六組人數。獨立驗收資料在 /workspace/scratch/sj-week-qa/archive。
 - R6.2 發布完成。兩分支同步 eb4b125。[Pages 部署](https://github.com/littlebow11549/games/actions/runs/50737639575) 成功。一般入口與帶版本網址、13 個正式程式與樣式回應均與 eb4b125 相同。Node 34 套、06 組 6 項通過。08 組的旅冊測試初次等候畫面逾時，重跑該組 2 項通過。補驗舊快取、三尺寸驛站、掃蕩、兌換及放大立繪。R6.2 設定集共 39 頁，含十項核對頁。
 
-## 下一批 3／10，僅本機候選
+## 下一批 4／10，僅本機候選
 
-總監 director08_10 分派，中央整合。沿用 game-workflow、threejs-gameplay-systems、threejs-game-ui-designer 與 UI_GUIDELINE，growth 獨立複驗。未更換素材。下列規則尚未公開。
+總監 director08_10 分派，中央整合。沿用 game-workflow、threejs-gameplay-systems、threejs-game-ui-designer 與 UI_GUIDELINE，growth 獨立複驗。前三項未更換素材。下列規則尚未公開。
 
 - 17d-5 介面部 roster_uiqa，js/app.js 與 css/party-overlay.css。從隊伍卡開啟角色詳情，主圖或標題橫滑 48px 換人。依目前列表循序，首末停止，關閉回到所選卡。tools/roster-detail-swipe-test.py 模擬 320、390 的真實觸控。保留縱捲、點圖、裝備橫滑、編隊拖曳。驗收時展開招式以建立可捲空間，待慣性停止再滑裝備。
 - 13b-2、13b-3 系統部 roster_engine 負責 js/arsenal.js、js/recruit-mileage.js，中央處理機率、保底、旅冊和版號引用。200 門檻參照限定角色池，由本批設計。維持一般抽各階總率，同階等權。每 200 抽當抽只發四象星儀一件。舊檔僅從可辨識的武器池收據與原計數回推下限，不以背包數量推估。無券、戰鬥掉落、角色池或派發機制異動。
 - tools/arsenal-test.mjs、recruit-mileage-test.mjs、equipment-gui-test.py 驗證 41 件入庫、角色池獨立、第 200／400 抽、餘額不足、跨保底十連、重讀及機率總和。另驗 Node 34 套、三池旅冊及五尺寸介面。獨立驗收在 /workspace/scratch/sj-week-qa/gear-swipe，實拍在 /workspace/shared/downloads/星之旅途-武器池。
 
+- [25-5 遠征十區場景、投影材質及戰鬥可讀性](2026-12-21-star-journey-fields.md) 已接入候選。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 和任務總表。R6.2 已正式上線，基準 eb4b125。開發分支 codex/star-journey-17c-starter-roster 本機另有 17d-5 角色詳情左右滑、13b-2 武器保底、13b-3 裝備混池，合計 3／10 已驗未發。新需求累計到十項再發，除非使用者指定插隊。沿用 R6 帳號與進度，不清除或重發。每次交接務必附可直接貼給下一個對話的提示詞。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 和任務總表。R6.2 已正式上線，基準 eb4b125。開發分支 codex/star-journey-17c-starter-roster 本機另有 17d-5 角色詳情左右滑、13b-2 武器保底、13b-3 裝備混池與 25-5 遠征十區場景，合計 4／10 已驗未發。新需求累計到十項再發，除非使用者指定插隊。沿用 R6 帳號與進度，不清除或重發。每次交接務必附可直接貼給下一個對話的提示詞。

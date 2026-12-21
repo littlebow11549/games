@@ -17,7 +17,7 @@
 #enemy:has(#enemy-power:not([hidden])) .enemy-heading {grid-column:2/-1}
 /* The old short-phone header could squeeze its title into a tall column,
    pushing the enemy panel below the battlefield's clipping edge. */
-@media (max-width:360px) and (max-height:700px) {
+@media (max-width:389px) {
   html[data-party-v2] main .trail-header {
     display:grid;grid-template-columns:minmax(100px,1fr) auto;align-items:center;
     min-height:54px;gap:4px;padding-inline:8px;

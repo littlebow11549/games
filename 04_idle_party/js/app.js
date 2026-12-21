@@ -28,7 +28,7 @@ import {STONES_PER_DRAW} from './shop.js?v=20261221-19g';
 import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-19g';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
-import {createScene} from './scene.js?v=20261221-R6.1';
+import {createScene} from './scene.js?v=20261221-25e';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -1024,7 +1024,8 @@ async function boot(){
   scene=createScene(el('trail'),{party:session.snapshot().party});
   const field=document.querySelector('.battlefield'),header=document.querySelector('.trail-header'),statusRow=field.querySelector('.map-top');
   const placeFieldHud=()=>{
-    const fieldTop=field.getBoundingClientRect().top;
+    const {top:fieldTop,height}=field.getBoundingClientRect();
+    field.dataset.fieldSize=height>=450?'tall':height>=235?'compact':'short';
     const statusTop=Math.max(7,Math.ceil(header.getBoundingClientRect().bottom-fieldTop)+7);
     const enemyTop=statusTop+Math.ceil(statusRow.getBoundingClientRect().height)+11;
     field.style.setProperty('--sj-status-row-top',statusTop+'px');

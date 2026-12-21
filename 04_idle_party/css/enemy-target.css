@@ -72,3 +72,28 @@
   #enemy:not([hidden]) {top:84px;grid-template-columns:26px minmax(0,1fr) 32px;padding-block:3px}
   #enemy .enemy-insignia {width:26px;height:26px}
 }
+
+/* Leave the vanishing point and approaching boss visible above the party. */
+body.entry-admitted main .battlefield[data-field-size="tall"] #trail[data-world-field] ~ #enemy:not([hidden]) {
+  top:auto;bottom:68px;left:50%;transform:translateX(-50%);width:min(88%,356px);
+}
+body.entry-admitted main .battlefield[data-field-size="compact"]:has(#trail[data-world-field] ~ #enemy:not([hidden])) {
+  & #enemy:not([hidden]) {
+    top:auto;bottom:5px;left:7px;transform:none;width:calc(100% - 110px);
+    grid-template-columns:minmax(24px,1fr) 30px max-content;
+    grid-template-rows:auto 10px;gap:2px 4px;padding:4px 6px;
+  }
+  & #enemy .enemy-insignia {display:none}
+  & #enemy .enemy-heading, & #pet-combat-alert {grid-column:1/-1}
+  & #enemy #enemy-hp {grid-column:1}
+  & #enemy #enemy-health-percent {grid-column:2}
+  & #enemy #enemy-power {grid-column:3}
+  & #enemy #enemy-name {font-size:12px}
+  & #enemy #enemy-tell {font-size:10px}
+  & .map-top {flex-direction:column;align-items:flex-start;gap:3px}
+  & .map-top #range {font-size:10px;min-height:19px;padding:2px 6px}
+  & .map-top #range::before {display:none}
+  & .map-base {left:auto;right:8px;bottom:5px;flex-direction:column;align-items:center;gap:3px}
+  & .map-base small {display:none}
+  & .map-base strong, & .map-base em {font-size:16px}
+}

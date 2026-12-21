@@ -81,6 +81,10 @@
       "owner": "game-scene",
       "checks": [
         {
+          "id": "expedition-landscape-test",
+          "cmd": "python3 04_idle_party/tools/expedition-landscape-test.py"
+        },
+        {
           "id": "dungeons-test",
           "cmd": "node 04_idle_party/tools/dungeons-test.mjs"
         },
