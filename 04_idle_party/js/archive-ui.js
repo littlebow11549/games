@@ -1,5 +1,6 @@
-import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {ROSTER} from './model.js?v=20261221-R6';
+import {limitedStatus} from './recruit-week.js?v=weekly1';
+import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
+import {ROSTER} from './model.js?v=20261221-weekly1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261221-R5.1';
 
@@ -33,7 +34,7 @@ export function mountHeroGuide(container, selectedId) {
     heading.tabIndex = -1;
     const role = document.createElement('small');
     role.textContent = hero.rarity + '　' + dutyLabel[hero.duty] + '　' + hero.role + '　' +
-      (hero.row === 'front' ? '前排' : '後排') + (hero.upcoming ? ' · 尚未開放招募' : hero.limitedOnly ? ' · 限定角色' : '');
+      (hero.row === 'front' ? '前排' : '後排') + (hero.limitedOnly ? ' · '+limitedStatus(hero.id) : '');
     const image = document.createElement('img');
     image.className = 'archive-detail-image';
     image.alt = hero.name + '角色卡面';

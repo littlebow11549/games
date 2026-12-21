@@ -3,7 +3,7 @@ import {act, advance, createState, getTrainingQuote, ROSTER} from '../js/model.j
 import {getArmory, getBannerInfo, grantWeaponDrop, drawBanner, WEAPON_LIST} from '../js/arsenal.js';
 import {renderBannerPanel, renderArmory} from '../js/arsenal-ui.js';
 
-const first = Date.parse('2026-12-14T00:00:00+08:00');
+const first = Date.parse('2026-12-21T00:00:00+08:00');
 const next = Date.parse('2026-12-28T00:00:00+08:00');
 const mockRecruit = (_state, hero) => ({hero, duplicate:false});
 function scheduled(state, kind, count, random, now=first, bannerId=getBannerInfo(kind, now).id) {
@@ -16,7 +16,7 @@ assert.equal(infoWeapon.rates.reduce((sum,tier)=>sum+tier.rate,0), 100);
 assert.equal(getBannerInfo('limited', first), null);
 for (const date of [first, next-1, next, next+next-first]) {
   assert.equal(getBannerInfo('weapon',date).id, 'weapon');
-  assert.equal(getBannerInfo('featured',date).featured.id, 'queen');
+  assert.equal(getBannerInfo('featured',date).targets.length,2);
 }
 const allRolls = new Set();
 let cumulative = 0;
@@ -77,7 +77,7 @@ for (const payload of [{kind:'limited',count:1,bannerId:'limited:0'}, {kind:'wea
   assert.equal(act(funded,'bannerDraw',payload,()=>0).ok,false);
   assert.deepEqual(funded,stale);
 }
-// 0.995 lands in the limited band (99–100) and loses the 50/50 coin toss.
+// 0.995 lands in the limited band (99–100) and lands on the 30% secondary target.
 const featuredLow = scheduled(funded,'featured',1,()=>0.995);
 assert.equal(featuredLow.results[0].hero.id,'frostbear');
 assert.equal(funded.featuredGuaranteed,true);
@@ -87,11 +87,11 @@ const carried = JSON.parse(JSON.stringify(funded));
 const guaranteed = scheduled(carried,'featured',10,i=>0.7,next);
 assert.ok(guaranteed.results.every(item=>item.hero.rarity==='R'));
 const won = scheduled(carried,'featured',1,()=>0.99,next);
-assert.equal(won.results[0].hero.id,'queen');
+assert.equal(won.results[0].hero.id,'frostbear');
 assert.equal(carried.featuredGuaranteed,false);
 assert.ok(guaranteed.results.every(item=>item.rewardType==='hero' && !item.weapon));
 assert.equal(carried.bannerHistory.featured.names.length,1);
-assert.deepEqual(carried.bannerHistory.featured.ids,['queen']);
+assert.deepEqual(carried.bannerHistory.featured.ids,['frostbear']);
 const twins=['runner','runner-sr'];
 for(const id of twins) {
   const snippet=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）'],ids:[id]}}},'featured',first);

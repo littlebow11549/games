@@ -70,6 +70,7 @@ def inspect_art(page, button, hold=False):
 
 def verify(browser, url):
     page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.clock.set_fixed_time("2026-12-21T04:00:00Z")
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     portrait_requests = []
@@ -98,7 +99,7 @@ def verify(browser, url):
     panel.locator('[data-pool-currency="stone"]').click()
     page.evaluate("Math.random = () => 0")
     panel.locator('#pool-order [data-stone-draw="10"]').click()
-    journal.get_by_role("button", name="看全部").first.click()
+    journal.locator(".journal-foot").get_by_role("button", name="看全部", exact=True).click()
     tiles = journal.locator(".journal-tile")
     expect(tiles).to_have_count(10)
     assert tiles.locator(".journal-number").all_text_contents() == [f"{i:02d}" for i in range(1, 11)]
@@ -187,6 +188,111 @@ def verify(browser, url):
     page.close()
 
 
+def fixed_frame(browser, base, width, height):
+    """Measure the real paid flows, including both exits on a paused rare reveal."""
+    page = browser.new_page(viewport={"width":width,"height":height},reduced_motion="no-preference")
+    page.clock.set_fixed_time("2026-12-21T04:00:00Z")
+    page.goto(base+"?preview=1")
+    register_for_test(page)
+    key="idle_party.save.preview.season-r3.v1"
+    page.wait_for_function("key=>!!localStorage.getItem(key)",arg=key)
+    page.goto(base+"js/card-art.js")
+    page.evaluate("""key=>{
+        const saved=JSON.parse(localStorage.getItem(key));
+        Object.assign(saved,{stones:30000,tickets:0});
+        localStorage.setItem(key,JSON.stringify(saved));
+    }""",key)
+    page.goto(base+"?preview=1&screen=draw")
+    panel=page.locator("#panel:modal")
+    journal=page.locator(".summon-journal:modal")
+    results=panel.locator(".result-landing")
+    folder=getenv("SUMMON_JOURNAL_EVIDENCE")
+    if folder: Path(folder).mkdir(parents=True,exist_ok=True)
+    def snap(name):
+        if folder: page.screenshot(path=str(Path(folder)/f"{width}-{name}.png"))
+    def saved():
+        return page.evaluate("""k=>{
+            const s=JSON.parse(localStorage.getItem(k));
+            return [s.stones,s.recruitMileage,s.drawHistory,s.bannerHistory];
+        }""",key)
+    def geometry(surface,selectors):
+        return surface.evaluate("""(s,selectors)=>selectors.map(sel=>{
+            const e=sel?s.querySelector(sel):s, r=e.getBoundingClientRect();
+            return [r.left,r.top,r.width,r.height].map(v=>Math.round(v));
+        })""",selectors)
+    def same(left,right):
+        assert all(abs(x-y)<=1 for a,b in zip(left,right) for x,y in zip(a,b)),(left,right)
+    def visible_controls(surface):
+        for b in surface.locator("button:is(.journal-skip,.journal-action,.journal-next,.journal-buy):visible").all():
+            expect(b).to_be_in_viewport(ratio=1)
+    journal_layout=[None,".journal-stage",".journal-repeat",".journal-foot",".journal-action"]
+    landing_layout=[None,".journal-grid",".journal-repeat"]
+    reference=settled=None
+    for pool,count,leave in [
+        ("draw",10,"skip"),("draw",1,"skip"),("featured",10,"all"),
+        ("weapon",1,"all"),("weapon",10,"skip"),("featured",1,"skip")]:
+        panel.locator(f'.atlas-tabs [data-open="{pool}"]').click()
+        if pool=="draw": panel.locator('[data-pool-currency="stone"]').click()
+        attr=f'data-stone-draw="{count}"' if pool=="draw" else f'data-banner-count="{count}"'
+        before=saved()
+        button=panel.locator(f"#pool-order [{attr}]")
+        button.evaluate("""button=>{
+            const original=Math.random;
+            let picks=[0.975,0,0.99999,0,0.995,0,0.999,0];
+            Math.random=()=>picks.shift()??0;
+            try {button.click()} finally {Math.random=original}
+        }""")
+        expect(journal.locator(".journal-cover")).to_be_visible()
+        current=geometry(journal,journal_layout)
+        if reference is None: reference=current
+        else: same(reference,current)
+        expect(journal.locator(".journal-mast").get_by_role("button",name="略過",exact=True)).to_be_visible()
+        if count==10:
+            expect(journal.locator(".journal-foot").get_by_role("button",name="看全部",exact=True)).to_be_visible()
+        paid=saved()
+        assert paid[0]==before[0]-160*count,(pool,count,paid[0],before[0])
+        if pool=="draw" and count==10: snap("01-封面")
+        if pool=="draw" and count==10:
+            special=journal.locator(".journal-special")
+            expect(special).to_be_visible()
+            same(reference,geometry(journal,journal_layout))
+            visible_controls(journal)
+            snap("02-稀有特寫")
+            reward=special.locator(".journal-reward")
+            # Long localized rewards scroll inside the caption while navigation stays fixed.
+            reward.evaluate("e=>e.textContent=e.textContent.repeat(20)")
+            assert special.locator(".journal-caption").evaluate("e=>e.scrollHeight>e.clientHeight")
+            same(reference,geometry(journal,journal_layout))
+        if leave=="skip":
+            journal.locator(".journal-skip").evaluate("button=>{button.click();button.click()}")
+        else:
+            if count==10:
+                journal.locator(".journal-action").click()
+                expect(journal.locator(".journal-grid .is-revealed")).to_have_count(count)
+                same(reference,geometry(journal,journal_layout))
+                visible_controls(journal)
+                snap("03-旅冊總覽")
+                journal.locator(".journal-tile").first.click()
+                expect(journal.locator(".journal-detail")).to_be_visible()
+                same(reference,geometry(journal,journal_layout))
+                journal.locator(".journal-action").click()
+            journal.get_by_role("button",name="完成",exact=True).click()
+        expect(journal).to_have_count(0)
+        expect(results.locator(".journal-tile")).to_have_count(count)
+        expect(results.locator(".result-title")).to_be_focused()
+        assert saved()==paid
+        results.scroll_into_view_if_needed()
+        current=geometry(results,landing_layout)
+        if settled is None: settled=current
+        else: same(settled,current)
+        assert all(top>=-1 and top+h<=height+1 for _,top,_,h in current),current
+        for n in (1,10): expect(results.locator(f'[data-repeat-count="{n}"]')).to_be_in_viewport(ratio=1)
+        if pool=="draw" and count==10: snap("04-略過後十張結果")
+        if pool=="draw" and count==1: snap("05-單抽結果")
+    page.close()
+    print(f"PASS {width}×{height}: stable frame, stage, actions and receipt; all three pools settled once")
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root))) as server:
@@ -195,7 +301,10 @@ if __name__ == "__main__":
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(executable_path=getenv("CHROMIUM_PATH") or which("chromium"))
                 try:
-                    verify(browser, f"http://127.0.0.1:{server.server_port}/04_idle_party/?dev=all&screen=draw")
+                    base=f"http://127.0.0.1:{server.server_port}/04_idle_party/"
+                    for w,h in [(320,568),(390,844),(1366,900)]:
+                        fixed_frame(browser,base,w,h)
+                    verify(browser,base+"?dev=all&screen=draw")
                 finally:
                     browser.close()
         finally:

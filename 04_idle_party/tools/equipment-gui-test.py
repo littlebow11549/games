@@ -27,6 +27,7 @@ def capture(page, name):
 def check(browser, base, width, height):
     ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
     page=ctx.new_page()
+    page.clock.set_fixed_time('2026-12-21T04:00:00Z')
     page.set_default_timeout(6500)
     errors=[]
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -145,8 +146,9 @@ def check(browser, base, width, height):
     expect(panel).to_have_attribute("data-screen","weapon")
     page.evaluate("Math.random=()=>0.01")
     panel.locator('[data-banner-count="10"][data-banner-kind="weapon"]').click()
-    if journal.locator(".journal-skip").is_visible():
-        journal.locator(".journal-skip").click()
+    see_all=journal.locator(".journal-foot").get_by_role("button",name="看全部",exact=True)
+    if see_all.is_visible():
+        see_all.click()
     expect(journal.locator(".journal-tile")).to_have_count(10)
     expect(journal.locator('[data-repeat-count="1"]')).to_be_disabled()
     expect(journal.locator('[data-repeat-count="10"]')).to_be_disabled()

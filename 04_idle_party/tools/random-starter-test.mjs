@@ -74,7 +74,7 @@ const initial=JSON.stringify(serialize(fresh));
 const later=normalizeTraining(JSON.parse(JSON.stringify(fresh)));
 later.stones=320;
 assert.equal(act(later,'stoneDraw',{count:1},()=>.99999).results[0].hero.rarity,'UR');
-assert.equal(act(later,'bannerDraw',{kind:'featured',targetId:'queen',count:1},()=>.99999).results[0].hero.rarity,'RAINBOW');
+assert.equal(act(later,'bannerDraw',{kind:'featured',count:1},()=>.99999).results[0].hero.rarity,'RAINBOW');
 assert.equal(later.owned.length,7);
 assert.equal(later.stones,0);
 assert.deepEqual(later.starterIds,fresh.starterIds);

@@ -23,8 +23,8 @@ function pick(roll, id) {
 player.tickets = 1;
 player.stones = STONES_PER_DRAW * 11;
 assert.equal(act(player,'draw',{},pick(0.965,'yaocen')).hero.id, 'yaocen');
-assert.equal(act(player,'stoneDraw',{count:1},pick(0.995,'kuroha')).hero.id, 'kuroha');
-const ten = act(player,'stoneDraw',{count:10},pick(0.995,'kuroha'));
+assert.equal(act(player,'stoneDraw',{count:1},pick(0.995,'kuroha'),Date.parse('2026-12-21T00:00:00+08:00')).hero.id, 'kuroha');
+const ten = act(player,'stoneDraw',{count:10},pick(0.995,'kuroha'),Date.parse('2026-12-21T00:00:00+08:00'));
 assert.ok(ten.results.every(result => result.hero.id === 'kuroha' && result.duplicate));
 assert.equal(player.drawHistory.length,12);
 

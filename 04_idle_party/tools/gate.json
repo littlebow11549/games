@@ -107,6 +107,10 @@
           "cmd": "node 04_idle_party/tools/breakthrough-test.mjs"
         },
         {
+          "id": "recruit-week-test",
+          "cmd": "node 04_idle_party/tools/recruit-week-test.mjs"
+        },
+        {
           "id": "recruit-mileage-test",
           "cmd": "node 04_idle_party/tools/recruit-mileage-test.mjs"
         }

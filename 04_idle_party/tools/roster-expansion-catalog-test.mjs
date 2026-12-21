@@ -29,11 +29,12 @@ for (const hero of ROSTER) {
   for (const [,path] of icons) assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
 }
 
-const active=getBannerInfo('featured');
+const startWeek=Date.parse('2026-12-21T00:00:00+08:00');
+const active=getBannerInfo('featured',startWeek);
 assert.equal(active.highRate,1);
 assert.deepEqual(active.targets.map(h=>h.id),['queen','frostbear']);
-assert.deepEqual(ROSTER.filter(h=>h.upcoming).map(h=>h.id),['spring-crown','eclipse-bell']);
-assert.ok(ROSTER.filter(h=>h.upcoming).every(h=>h.limitedOnly));
+assert.deepEqual(getBannerInfo('featured',startWeek+14*86400000).targets.map(h=>h.id),['spring-crown','eclipse-bell']);
+assert.equal(ROSTER.filter(h=>h.limitedOnly&&!h.upcoming).length,4);
 assert.deepEqual(DRAW_RATES,{N:60,R:25,SR:10,SSR:4,UR:1});
 // Request every distinct normal reward through the ordinary paid-recruit entry point.
 let start=0;
@@ -43,8 +44,8 @@ for (const [tier,rate] of Object.entries(DRAW_RATES)) {
   for (const [i,hero] of band.entries()) {
     const state=createState();
     state.stones=160;
-    const rolls=[(start+rate/2)/100,(i+.5)/band.length];
-    const receipt=act(state,'stoneDraw',{count:1},()=>rolls.shift());
+    const rolls=[(start+rate/2)/100,tier==='UR'?[.175,.525,.775,.925][i]:(i+.5)/band.length];
+    const receipt=act(state,'stoneDraw',{count:1},()=>rolls.shift(),startWeek);
     assert.ok(receipt.ok);
     assert.equal(receipt.hero.id,hero.id);
     assert.equal(state.stones,0);

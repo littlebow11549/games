@@ -116,7 +116,7 @@ for (const [rarity, recruits] of Object.entries(additions)) {
     const frontBonus = row === 'front' && duty !== 'guard' ? 16 : 0;
     expansionProfiles.push({id,name,rarity,row,duty,role,skill:main.name,cd:main.cooldown,
       baseHp:base.baseHp + tier * 6 + frontBonus,attack:base.attack + tier,
-      sourceId:null,limitedOnly:rarity==='RAINBOW',upcoming:rarity==='RAINBOW'});
+      sourceId:null,limitedOnly:rarity==='RAINBOW'});
     duties[id] = duty;
     kits.set(id,{primary:{...main,id:'primary'},secondary:{...secondary,id:'secondary'},
       ultimate:{...ultimate,id:'ultimate'},passive});

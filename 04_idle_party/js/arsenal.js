@@ -1,3 +1,4 @@
+import {recruitWeek, limitedShare, pickByShare} from './recruit-week.js?v=weekly1';
 import {WEAPON_LIST, canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
 export {WEAPON_LIST} from './equipment-catalog.js?v=20261221-13b';
 import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
@@ -20,16 +21,7 @@ function sampleWeapon(rarity,random) {
   const index = pool.length === 1 ? 0 : Math.min(pool.length-1, Math.floor(random()*pool.length));
   return weaponById.get(pool[index].id);
 }
-// Content releases explicitly select the next edition. Owned heroes stay in the roster.
-const heroEdition = {
-  id:'star-court-03-frostbear',
-  targets:[
-    {id:'queen', name:'瑟菲菈・創星女王', rarity:'RAINBOW'},
-    {id:'frostbear', name:'霜垣・奧洛', rarity:'RAINBOW'}
-  ]
-};
-
-export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEdition) {
+export function getBannerInfo(kind, now = Date.now(), targetId, edition = recruitWeek(now)) {
   if (kind !== 'weapon' && kind !== 'featured') return null;
   const price = STONES_PER_DRAW;
   if (kind === 'featured') {
@@ -45,7 +37,7 @@ export function getBannerInfo(kind, now = Date.now(), targetId, edition = heroEd
       if (row) row.rate += LIMITED_RATE / targets.length;
       else rates.push({rarity:hero.rarity,rate:LIMITED_RATE / targets.length});
     }
-    return {id:'featured:'+edition.id, kind, name:'限定角色池', start:null, end:null, price,
+    return {id:'featured:'+edition.id, kind, name:'限定角色池', start:edition.start, end:edition.end, price,
       highRate:LIMITED_RATE, targets, featured:{...featured,alternate:other?.id || featured.id}, rates};
   }
   return {id:'weapon',kind,name:'武器池',start:null,end:null,price,
@@ -130,11 +122,11 @@ function sampleTier(info, random) {
   return info.featured.rarity;
 }
 
-export function drawBanner(state, payload, random, roster, grantHero, now = Date.now(), edition = heroEdition) {
+export function drawBanner(state, payload, random, roster, grantHero, now = Date.now(), edition = recruitWeek(now)) {
   const {kind, count, bannerId} = payload;
   const info = getBannerInfo(kind, now, payload.targetId, edition);
+  if (bannerId !== undefined && bannerId !== info?.id) return {ok:false,message:'卡池已輪替，請確認新卡池後再抽。'};
   if (!info || (count !== 1 && count !== 10)) return {ok:false,message:'請選擇有效卡池與抽數。'};
-  if (bannerId !== undefined && bannerId !== info.id) return {ok:false,message:'卡池已輪替，請確認新卡池後再抽。'};
   if (state.readOnly || (state.stones ?? 0) < info.price * count) return {ok:false,message:'無法扣款，請確認星石與分頁狀態。'};
   if (kind === 'featured') {
     const highs = new Set(info.targets.map(hero=>hero.rarity));
@@ -153,8 +145,8 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
       const high = info.targets.some(target => target.rarity === rarity);
       let hero;
       if (high) {
-        const selected = milestone || state.featuredGuaranteed === true || random() < 0.5;
-        const id = selected ? info.featured.id : info.featured.alternate;
+        const id = milestone || state.featuredGuaranteed === true ? info.featured.id
+          : pickByShare(info.targets,random(),id=>limitedShare(info,id)).id;
         hero = roster.find(item => item.id === id);
         state.featuredGuaranteed = hero.id !== info.featured.id;
       } else {

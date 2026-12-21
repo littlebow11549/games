@@ -14,8 +14,8 @@ assert.deepEqual(count('rarity'),{N:10,R:8,SR:6,SSR:4,UR:4,RAINBOW:4});
 assert.deepEqual(count('duty'),{guard:9,attack:9,heal:9,control:9});
 assert.deepEqual(count('row'),{front:18,back:18});
 assert.ok(ROSTER.every(h=>heroDuty(h.id)===h.duty));
-assert.deepEqual(getBannerInfo('featured').targets.map(h=>h.id),['queen','frostbear']);
-assert.deepEqual(expansionProfiles.filter(h=>h.limitedOnly && h.upcoming).map(h=>h.id),['spring-crown','eclipse-bell']);
+assert.deepEqual(getBannerInfo('featured',Date.parse('2026-12-21T00:00:00+08:00')).targets.map(h=>h.id),['queen','frostbear']);
+assert.deepEqual(expansionProfiles.filter(h=>h.limitedOnly && !h.upcoming).map(h=>h.id),['spring-crown','eclipse-bell']);
 
 const oldSave = createState();
 for(const hero of oldSave.party) delete hero.duty;

@@ -25,6 +25,7 @@ def capture(page, name):
 
 def check(browser, url, goal, width):
     page=browser.new_page(viewport={"width":width,"height":844},reduced_motion="reduce")
+    page.clock.set_fixed_time('2026-12-21T04:00:00Z')
     problems=[]
     page.on("pageerror",lambda e:problems.append(str(e)))
     page.goto(url)

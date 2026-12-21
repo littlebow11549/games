@@ -33,6 +33,7 @@ def check_receipt(surface, expected, height):
 def exercise(browser, base):
     height=568
     page=browser.new_page(viewport={'width':320,'height':height}, reduced_motion='reduce')
+    page.clock.set_fixed_time('2026-12-21T04:00:00Z')
     errors=[]
     page.on('pageerror',lambda err: errors.append(str(err)))
     hero_requests=[]
@@ -66,7 +67,7 @@ def exercise(browser, base):
         assert before==page.evaluate("key=>JSON.parse(localStorage.getItem(key)).recruitMileage",key)
         expect(tab).to_have_attribute('aria-pressed','true')
         expect(panel.locator('.ars-targets legend')).to_contain_text('只更換展示')
-        expect(panel.locator('.ars-target-rates li',has_text=name)).to_contain_text('一般 0.25% · 下一抽 0.25%')
+        expect(panel.locator('.ars-target-rates li',has_text=name)).to_contain_text('一般 0.35% · 下一抽 0.35%')
         expect(panel.locator('.ars-permanent-guarantee')).to_contain_text('4 位常駐 UR 均分，每位 25%')
         expect(panel.locator('.recruit-rates-lead')).to_contain_text('心櫻療癒' if hero=='kuroha' else '霓光連擊')
         poster=panel.locator(f'.summon-banner [data-view-art="{hero}"]')
@@ -122,7 +123,7 @@ def exercise(browser, base):
                         expect(pic).to_have_attribute('src',arts[id]['card'])
                         pic.evaluate('img=>img.decode()')
                         if captures: page.screenshot(path=captures/(f'十連-{position:02d}-UR-{name}.png'))
-                journal.locator('.journal-skip').click()
+                journal.locator('.journal-foot').get_by_role('button',name='看全部',exact=True).click()
             if count==1:
                 expect(journal.locator('.journal-detail')).to_have_attribute('data-rarity',tier)
                 name=journal.locator('.journal-name').inner_text()

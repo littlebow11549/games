@@ -1,6 +1,7 @@
+import {recruitWeek, urShare, pickByShare} from './recruit-week.js?v=weekly1';
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
 import {drawStarterLineup} from './starter-lineup.js?v=20261221-R5-review';
-import {expansionProfiles, expansionKit, heroDuty} from './roster-expansion.js?v=20261221-17b';
+import {expansionProfiles, expansionKit, heroDuty} from './roster-expansion.js?v=20261221-weekly1';
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261221-17b';
@@ -12,7 +13,7 @@ import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, 
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-13b';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-13b';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-weekly1';
 import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-13b';
 
 const profiles = [
@@ -678,7 +679,7 @@ export function advance(state, seconds) {
 const fail = message => ({ok:false,message});
 const success = message => ({ok:true,message});
 
-function recruitOnce(state, random, currency) {
+function recruitOnce(state, random, currency, week) {
   const guaranteed = countRecruitRoll(state, 'permanent');
   const roll = random() * 100;
   // No short pity: every roll uses the published rates; only the 100th roll is fixed.
@@ -692,7 +693,8 @@ function recruitOnce(state, random, currency) {
     }
   }
   const pool = ROSTER.filter(h => h.rarity === rarity && !h.limitedOnly);
-  const recruit = pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
+  const recruit = rarity==='UR' ? pickByShare(pool,random(),id=>urShare(week,id,guaranteed))
+    : pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
   const result = grantRecruit(state, recruit, currency);
   if (guaranteed) result.milestone = 100;
   return result;
@@ -750,7 +752,7 @@ function substitute(state, outgoing, id, slot) {
   return member;
 }
 
-export function act(state, type, payload = {}, random = Math.random) {
+export function act(state, type, payload = {}, random = Math.random, now = Date.now()) {
   const hero = state.party[payload.slot];
   switch (type) {
     case 'retreatStation': {
@@ -845,7 +847,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       emit(state, 'march', '重整後再度出發');
       return success('重新出發');
     case 'bannerDraw':
-      return drawBanner(state, payload, random, ROSTER, grantRecruit);
+      return drawBanner(state, payload, random, ROSTER, grantRecruit, now);
     case 'equipGear':
       return equipGear(state, payload.gearId, payload.heroId);
     case 'claimGearKit':
@@ -865,24 +867,22 @@ export function act(state, type, payload = {}, random = Math.random) {
       return equipWeapon(state, payload.weaponId, payload.heroId);
     case 'topUp':
       return topUp(state, payload.id);
-    case 'draw': {
-      if (state.readOnly || !state.tickets) return fail('需要一張里程券');
-      const blocked = capacityBlock(state.owned,ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity)),1);
-      if (blocked) return fail(blocked);
-      state.tickets--;
-      return {ok:true, ...recruitOnce(state, random, 'ticket')};
-    }
+    case 'draw':
     case 'stoneDraw': {
-      const {count} = payload;
-      if (count !== 1 && count !== 10) return fail('請選擇單抽或十連招募。');
-      const cost = count * STONES_PER_DRAW;
-      if (state.readOnly || (state.stones ?? 0) < cost) return fail('星石不足。');
-      const blocked = capacityBlock(state.owned,ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity)),count);
+      const week=recruitWeek(now);
+      if (payload.weekId !== undefined && payload.weekId!==week.id) return fail('本週主打已更新，請確認新機率後再抽。');
+      const ticket=type==='draw';
+      const count=ticket && payload.count===undefined ? 1 : payload.count;
+      if (count!==1 && count!==10) return fail('請選擇單抽或十連招募。');
+      const key=ticket?'tickets':'stones';
+      const cost=ticket?count:count*STONES_PER_DRAW;
+      if (state.readOnly || (state[key]??0)<cost) return fail(ticket?(count===1?'需要一張里程券':'里程券不足。'):'星石不足。');
+      const blocked=capacityBlock(state.owned,ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity)),count);
       if (blocked) return fail(blocked);
-      state.stones -= cost;
-      const results = Array.from({length:count}, () => recruitOnce(state, random, 'stone'));
-      if (count === 1) return {ok:true, ...results[0], results};
-      return {ok:true, results, message:'十連招募完成，結果已記入名冊。'};
+      state[key]-=cost;
+      const results=Array.from({length:count},()=>recruitOnce(state,random,ticket?'ticket':'stone',week));
+      if (count===1) return {ok:true,...results[0],results,weekId:week.id};
+      return {ok:true,results,weekId:week.id,message:(ticket?'里程券':'')+'十連招募完成，結果已記入名冊。'};
     }
     case 'visitDungeon': {
       if (!state.dev) return fail('評測模式專用');

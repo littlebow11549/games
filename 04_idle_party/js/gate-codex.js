@@ -1,6 +1,7 @@
+import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {openCardViewer} from './card-viewer.js?v=20261221-R5.1';
-import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {ROSTER} from './model.js?v=20261221-R6';
+import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
+import {ROSTER} from './model.js?v=20261221-weekly1';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {cardArt,cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -110,7 +111,7 @@ function showCharacter(id, revealChoice = false) {
   const rank = root.querySelector('#codex-rank');
   rank.textContent = hero.rarity;
   rank.dataset.rarity = hero.rarity;
-  root.querySelector('#codex-role').textContent = (hero.row==='front'?'前排':'後排')+' · '+dutyLabel[hero.duty]+' · '+hero.role+(hero.upcoming?' · 尚未開放招募':hero.limitedOnly?' · 限定角色':'');
+  root.querySelector('#codex-role').textContent = (hero.row==='front'?'前排':'後排')+' · '+dutyLabel[hero.duty]+' · '+hero.role+(hero.limitedOnly?' · '+limitedStatus(hero.id):'');
   root.querySelector('#codex-name').textContent = hero.name;
   const skills = getHeroSkills(hero);
   caption.textContent = '主招式「'+hero.skill+'」'+(skills[0]?.description ? '：'+skills[0].description : '');

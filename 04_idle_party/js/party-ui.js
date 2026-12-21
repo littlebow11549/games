@@ -1,9 +1,10 @@
-import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R6.1';
+import {limitedStatus} from './recruit-week.js?v=weekly1';
+import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-weekly1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
 import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, MAX_HERO_LEVEL, ROSTER} from './model.js?v=20261221-R6';
+import {getTrainingQuote, getMaxTrainingQuote, MAX_HERO_LEVEL, ROSTER} from './model.js?v=20261221-weekly1';
 
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-R6';
@@ -18,10 +19,10 @@ function portraitHeader(hero, q, view, rosterOverlay = '') {
   const unlocked=q.ok;
   return '<article class="atlas-lead recruit-framed" data-rarity="'+hero.rarity+'" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+cardArt(hero.id)+'" alt="'+hero.name+'"></div>'+
     '<div class="atlas-funds"><span aria-label="星石">✦　'+num(view.stones)+'</span><span aria-label="金幣">◆　'+num(view.coins)+'</span></div>'+
-    (rosterOverlay || '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.upcoming?'尚未開放招募':hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button>')+'</article>';
+    (rosterOverlay || '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?limitedStatus(hero.id)+' · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button>')+'</article>';
 }
 function rosterIdentity(hero, q, recommendation) {
-  const status=q.ok?'Lv. '+num(q.level):hero.upcoming?'尚未開放招募':hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募';
+  const status=q.ok?'Lv. '+num(q.level):hero.limitedOnly?limitedStatus(hero.id)+' · 尚未招募':'尚未招募';
   return '<header class="roster-identity"><h3 class="roster-name">'+hero.name+'</h3>'+
     '<p class="roster-meta recruit-framed" data-rarity="'+hero.rarity+'"><b class="recruit-rank">'+hero.rarity+'</b><span>'+(hero.row==='front'?'前排':'後排')+
     '</span><span>'+hero.role+'</span><span>'+status+'</span></p>'+

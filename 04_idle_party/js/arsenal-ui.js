@@ -1,10 +1,11 @@
+import {recruitWeek, limitedShare, urShare} from './recruit-week.js?v=weekly1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-13b';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-weekly1';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {ROSTER} from './model.js?v=20261221-R6';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261221-weekly1';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -32,7 +33,7 @@ function rateRows(info) {
     if (info.kind === 'featured') {
       const limited = info.targets.filter(hero=>hero.rarity===tier.rarity);
       const heroes = limited.length ? limited : ROSTER.filter(hero => !hero.limitedOnly && hero.rarity === tier.rarity);
-      label = heroes.map(hero=>hero.name).join('、') + (heroes.length > 1 ? '（每位 ' + (tier.rate / heroes.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%）' : '');
+      label = limited.length ? heroes.map(h=>h.name+' '+limitedShare(info,h.id)*info.highRate/100+'%').join('、') : heroes.map(hero=>hero.name).join('、') + (heroes.length > 1 ? '（每位 ' + (tier.rate / heroes.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%）' : '');
     }
     if (info.kind === 'weapon') {
       return '<li class="ars-tier"><header><b>'+safe(tier.rarity)+'</b><strong>合計 '+tier.rate+'%</strong></header><ul>'+
@@ -44,7 +45,7 @@ function rateRows(info) {
 }
 
 function targetSelector(choices,heroId,featured) {
-  const purpose=featured?'本次保底目標':'展示角色 · 切換只更換展示';
+  const purpose=featured?'本次保底目標':'本週雙主打 · 切換只更換展示';
   const attr=featured?'data-featured-target':'data-permanent-showcase';
   return '<fieldset class="ars-targets"><legend>'+purpose+'</legend>'+choices.map(candidate=>{
     const active=candidate.id===heroId;
@@ -60,9 +61,9 @@ function limitedRates(view,info) {
   const longDue=getRecruitMileage(view,'featured').remaining===1;
   const highRate=longDue ? 100 : info.highRate;
   const rows=info.targets.map(hero=>{
-    const base=info.highRate/info.targets.length;
-    const share=view.featuredGuaranteed || longDue ? (hero.id===target.id ? 1 : 0) : base/info.highRate;
-    return '<li><strong>'+safe(hero.name)+'</strong><span>一般 '+base+'% · 下一抽 '+(highRate*share)+'%</span></li>';
+    const base=info.highRate*limitedShare(info,hero.id)/100;
+    const next=view.featuredGuaranteed || longDue ? (hero.id===target.id ? highRate : 0) : base;
+    return '<li><strong>'+safe(hero.name)+'</strong><span>一般 '+base+'% · 下一抽 '+next+'%</span></li>';
   }).join('');
   return '<ul class="ars-target-rates" aria-label="限定角色個別機率">'+rows+'</ul>';
 }
@@ -94,31 +95,35 @@ export function renderCharacterPoolHero({id,name,title,eyebrow,rarity}) {
     '<button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+safe(id)+'" aria-label="看'+safe(name)+'大圖"><span>看大圖</span></button></div>';
 }
 
-const permanentShowcase=['kuroha','neon'].map(id=>byId.get(id));
-
-function characterOverview(view,hero,choices,featured,showHero,prize) {
+function characterOverview(view,hero,choices,featured,showHero,prize,rate) {
   const kind=featured?'限定':'常駐';
-  return (showHero?renderCharacterPoolHero({...hero,title:kind+'角色池',eyebrow:kind+'角色招募'}):'')+
+  const pick=choices[0];
+  const boosted=!featured || hero.id===pick.id;
+  return (showHero?renderCharacterPoolHero({...hero,title:kind+'角色池',eyebrow:boosted?'本週主打':'已選保底目標'}):'')+
+    '<div class="weekly-picks"><strong>'+(featured?safe(pick.name):'雙主打 UR 各')+' ↑ '+rate+'%</strong><span>週一 00:00 更新（台灣）</span></div>'+
     recruitMilestone(view,featured?'featured':'permanent',prize)+targetSelector(choices,hero.id,featured)+
     '<p class="recruit-rates-lead"><b>'+kind+' '+safe(hero.rarity)+'</b>　'+safe(hero.name)+'<br><b>'+safe(hero.skill)+'</b>　'+safe(getHeroSkills(hero)[0].description)+'</p>';
 }
 
-export function renderPermanentOverview(view,heroId,showHero,top,baseRate,currentRate) {
+export function renderPermanentOverview(view,heroId,showHero,top,week=recruitWeek()) {
+  const permanentShowcase=week.permanent.map(id=>byId.get(id));
+  const baseRate=DRAW_RATES.UR*urShare(week,week.permanent[0])/100;
+  const currentRate=getRecruitMileage(view,'permanent').remaining===1 ? 100/top.length : baseRate;
   const hero=permanentShowcase.find(item=>item.id===heroId) || permanentShowcase[0];
   const format=value=>value.toLocaleString('zh-TW',{maximumFractionDigits:3});
-  return characterOverview(view,hero,permanentShowcase,false,showHero,'常駐 UR 角色')+
+  return characterOverview(view,hero,permanentShowcase,false,showHero,'常駐 UR 角色',baseRate)+
     '<ul class="ars-target-rates" aria-label="展示角色個別機率">'+permanentShowcase.map(item=>
       '<li><strong>'+safe(item.name)+'</strong><span>一般 '+format(baseRate)+'% · 下一抽 '+format(currentRate)+'%</span></li>').join('')+
     '</ul><p class="ars-permanent-guarantee">第 100 抽由全部 '+top.length+' 位常駐 UR 均分，每位 '+format(100/top.length)+'%。</p>';
 }
 
-export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'queen', showHero = true) {
+export function renderBannerPanel(view, kind, now = Date.now(), targetId, showHero = true) {
   const info = getBannerInfo(kind, now, targetId) || getBannerInfo(kind, now);
   if (!info) return '';
   const target = info.featured;
   const heroPool = kind === 'featured';
   const wallet = view.stones || 0;
-  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，兩位各 0.5%。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。') : '每抽獲得一把武器。單抽和十連的每一抽機率相同，本池沒有保底。';
+  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，本週主打 '+limitedShare(info,info.targets[0].id)/100+'%、另一位 '+limitedShare(info,info.targets[1].id)/100+'%。選擇保底目標不影響一般機率。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。') : '每抽獲得一把武器。單抽和十連的每一抽機率相同，本池沒有保底。';
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
@@ -126,7 +131,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId = 'quee
   const actionMarkup='<div class="ars-actions">'+buttons+'</div>';
   if (heroPool) {
     const hero=byId.get(target.id);
-    return characterOverview(view,hero,info.targets,true,showHero,'所選的'+safe(target.name)) +
+    return characterOverview(view,hero,info.targets,true,showHero,'所選的'+safe(target.name),info.highRate*limitedShare(info,info.targets[0].id)/100) +
       limitedRates(view,info) + (info.targets.length>1 && view.featuredGuaranteed ?
         '<p class="ars-guarantee">下次高稀有必得所選目標：'+safe(target.name)+'</p>' : '') +
       '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+rateRows(info)+'</ul><p>'+rules+'</p></details>' +

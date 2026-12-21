@@ -28,6 +28,7 @@ try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=which('chromium'))
         page = browser.new_page(viewport={'width':390, 'height':844}, reduced_motion='reduce')
+        page.clock.set_fixed_time('2026-12-21T04:00:00Z')
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('**/*', lambda r: r.continue_() if urlparse(r.request.url).hostname=='127.0.0.1' else r.abort())
@@ -61,7 +62,7 @@ try:
             frame_sizes.add(tuple(frame[:2]))
             expect(page.locator('#codex-skills dt')).to_have_count(4)
             if key in ('spring-crown','eclipse-bell'):
-                expect(page.locator('#codex-role')).to_contain_text('尚未開放招募')
+                expect(page.locator('#codex-role')).to_contain_text('限定輪替中')
             if captures and key=='spring-crown':
                 page.screenshot(path=str(captures/'泉冕-人物誌.png'))
         assert len(frame_sizes)==1,frame_sizes

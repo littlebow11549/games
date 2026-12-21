@@ -194,7 +194,9 @@ export function mountSummonResults(container, cards, context) {
     const guide=element('button','result-guide','查看角色圖鑑');
     guide.type='button';
     guide.dataset.heroGuide=cards[0].hero.id;
-    landing.append(guide);
+    const slot=element('div','result-guide-row');
+    slot.append(guide);
+    grid.append(slot);
   }
   container.prepend(landing);
 }
@@ -205,7 +207,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const header = element('header','journal-mast');
   const title = element('h2','journal-title','星圖旅冊');
   title.id = 'summon-journal-title';
-  const skip = element('button','journal-skip','看全部');
+  const skip = element('button','journal-skip','略過');
   skip.type = 'button';
   const brand = element('div','journal-heading');
   brand.append(title,element('p','journal-pool',context?.title??((cards[0].weapon || cards[0].gear)?'武器池':'角色招募')));
@@ -225,7 +227,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   announcer.setAttribute('role','status');
   const cleanup = new AbortController();
   const repeats = context ? repeatBar(context,cleanup.signal) : element('div','journal-repeat');
-  repeats.hidden = true;
+  repeats.inert = true;
   dialog.append(header,stage,repeats,foot,announcer);
 
   const multi = cards.length > 1;
@@ -273,10 +275,10 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     hero.append(imageFrame,caption);
     stage.replaceChildren(hero);
     mode = inspecting ? 'detail' : 'reveal';
-    repeats.hidden = multi || !context;
+    repeats.inert = multi || !context;
     next.hidden = !multi || at === cards.length-1;
     counter.textContent = quantity(at + 1) + ' / ' + quantity(cards.length);
-    action.textContent = multi ? '返回招募總覽' : '完成';
+    action.textContent = multi ? (inspecting ? '返回招募總覽' : '看全部') : '完成';
     announce(item.rarity + '，' + item.name + '，' + rewardText(card));
   }
 
@@ -293,7 +295,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     next.hidden = true;
     if (!multi) { detail(0); action.focus({preventScroll:true}); return; }
     mode = 'summary';
-    repeats.hidden = !context;
+    repeats.inert = !context;
     grid(cards.length);
     if (receipt) receipt.hidden=false;
     counter.textContent = cards.length + ' 張招募結果';
@@ -337,20 +339,22 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   dialog.addEventListener('close',()=>{
     stopCue(); stopTimer(); cleanup.abort(); dialog.remove();
     if (!parent.open || document.querySelector('.summon-journal[open]')) return;
-    const heading = cards[0].weapon || cards[0].gear || cards[0].rewardType === 'hero'
-      ? parent.querySelector('.ars-history h4') : parent.querySelector('.summon-results h3');
-    if (heading) { heading.tabIndex=-1; heading.focus({preventScroll:true}); }
+    const heading = parent.querySelector('.result-landing .result-title');
+    if (heading) { heading.tabIndex=-1; heading.focus({preventScroll:true}); heading.scrollIntoView({block:'nearest'}); }
     else if (trigger?.isConnected) trigger.focus({preventScroll:true});
   },{once:true});
-  skip.addEventListener('click',()=>summary(),options);
+  skip.addEventListener('click',()=>{
+    stopCue(true); stopTimer(); close();
+  },options);
   next.addEventListener('click',()=>{
     if (index >= cards.length-1) return;
-    stopCue(); stopTimer(); skip.hidden = true;
+    stopCue(); stopTimer();
     detail(++index,true);
     (next.hidden ? action : next).focus({preventScroll:true});
   },options);
   action.addEventListener('click',()=>{
-    if (mode === 'cover') openBook();
+    if (mode === 'cover' && !multi) openBook();
+    else if (mode === 'cover') summary();
     else if (mode === 'sequence' || (mode==='reveal' && multi)) summary();
     else if (mode === 'detail' && multi) summary(index);
     else close();
@@ -374,7 +378,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     }
     const tile = event.target.closest('[data-journal-index]');
     if (!tile || tile.disabled) return;
-    stopCue(); stopTimer(); skip.hidden=true;
+    stopCue(); stopTimer();
     index=Number(tile.dataset.journalIndex);
     detail(index,true); action.focus({preventScroll:true});
   },options);
@@ -396,6 +400,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const firstSound = multi ? cards.find(rare) : cards[0];
   if(firstSound)cues?.prepare(cueFor(firstSound));
   counter.textContent = multi ? '十連招募' : '單次招募';
+  if (multi) action.textContent='看全部';
   const cover = element('div','journal-cover');
   const book = element('img','journal-book');
   book.alt = ''; book.src = sheets+'recruit-journal.svg';

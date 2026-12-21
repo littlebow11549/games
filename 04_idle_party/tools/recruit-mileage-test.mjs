@@ -5,36 +5,37 @@ import {getRecruitMileage} from '../js/recruit-mileage.js';
 import {getBreakthrough} from '../js/breakthrough.js';
 import {getHeroSkills} from '../js/hero-skills.js';
 
-const info = getBannerInfo('featured', 0);
+const startWeek=Date.parse('2026-12-21T00:00:00+08:00');
+const info = getBannerInfo('featured', startWeek);
 assert.deepEqual(info.targets.map(h => h.id), ['queen','frostbear']);
-assert.equal(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
-assert.equal(getBannerInfo('featured', 0, 'frostbear').featured.alternate, 'queen');
-assert.equal(getBannerInfo('featured', 0, 'unknown'), null);
+assert.notEqual(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
+assert.equal(getBannerInfo('featured', startWeek, 'frostbear').featured.alternate, 'queen');
+assert.equal(getBannerInfo('featured', startWeek, 'unknown'), null);
 assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:10,SSR:4,RAINBOW:1}); // 22d: limited 1% total
-assert.deepEqual(new Set(ROSTER.filter(h => h.limitedOnly && !h.upcoming).map(h => h.id)), new Set(['queen','frostbear']));
+assert.deepEqual(new Set(ROSTER.filter(h => h.limitedOnly && !h.upcoming).map(h => h.id)), new Set(['queen','frostbear','spring-crown','eclipse-bell']));
 
 function funded() {
   return Object.assign(createState(), {stones:200000, tickets:12});
 }
 function featured(state, targetId, count, random = () => 0) {
-  return act(state, 'bannerDraw', {kind:'featured', count, bannerId:info.id, targetId}, random);
+  return act(state, 'bannerDraw', {kind:'featured', count, bannerId:info.id, targetId}, random, startWeek);
 }
-// Check each tier interval and both sides of the featured coin toss with no
+// Check each tier interval and the 70/30 weekly shares with no
 // carry-over. A 200th/guaranteed draw belongs to a different probability table.
 for (const target of info.targets) {
   const counts = {};
   for (let tier = 0; tier < 100; tier++) {
-    for (const selection of [0.25,0.75]) {
-      const rolls = [(tier+0.5)/100,selection];
+    for (let i=0;i<10;i++) {
+      const rolls = [(tier+0.5)/100,(i+.5)/10];
       const state = funded();
       const draw = drawBanner(state,{kind:'featured',count:1,targetId:target.id},
-        () => rolls.shift(), ROSTER, (_,hero) => ({hero}));
+        () => rolls.shift(), ROSTER, (_,hero) => ({hero}),startWeek);
       const {hero} = draw.results[0];
       const key = hero.rarity === 'RAINBOW' ? hero.id : hero.rarity;
       counts[key] = (counts[key] ?? 0)+1;
     }
   }
-  assert.deepEqual(counts,{N:120,R:50,SR:20,SSR:8,queen:1,frostbear:1});
+  assert.deepEqual(counts,{N:600,R:250,SR:100,SSR:40,queen:7,frostbear:3});
 }
 const regular = funded();
 regular.recruitMileage = {permanent:95, featured:197};

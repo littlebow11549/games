@@ -119,7 +119,7 @@ def check_ten(surface, label):
                 if (!el) return {selector};
                 const r = el.getBoundingClientRect();
                 const hit = document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-                return {selector, text:el.textContent.trim(), readable:parseFloat(getComputedStyle(el).fontSize),
+                return {selector, card:card.toJSON(), rect:r.toJSON(), name:tile.innerText, text:el.textContent.trim(), readable:parseFloat(getComputedStyle(el).fontSize),
                     inside:r.left>=card.left-1 && r.right<=card.right+1 && r.top>=card.top-1 && r.bottom<=card.bottom+1,
                     hit:tile.contains(hit)};
             });
@@ -170,7 +170,7 @@ def opened_journal(page, count):
     journal = page.locator('.summon-journal:modal')
     expect(journal).to_be_visible()
     if count == 10:
-        skip = journal.locator('.journal-skip')
+        skip = journal.locator('.journal-foot').get_by_role('button',name='看全部',exact=True)
         if skip.is_visible():
             skip.click()
         expect(journal.locator('.journal-grid .journal-tile')).to_have_count(10)
@@ -295,6 +295,7 @@ def main():
                     has_touch=width<800, device_scale_factor=1, reduced_motion='reduce', locale='zh-TW')
                 try:
                     page=context.new_page()
+                    page.clock.set_fixed_time('2026-12-21T04:00:00Z')
                     page.set_default_timeout(8000)
                     errors=[]
                     page.on('pageerror', lambda error: errors.append(str(error)))

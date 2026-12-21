@@ -1,3 +1,4 @@
+import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
@@ -10,24 +11,23 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6.1';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-weekly1';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
-import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261221-13b';
-import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6.1';
-import {openSession} from './session.js?v=20261221-R6';
+import {getBannerInfo} from './arsenal.js?v=20261221-weekly1';
+import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-weekly1';
+import {openSession} from './session.js?v=20261221-weekly1';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.1';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-R6';
+import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-weekly1';
 import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-R5.1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-R5.1';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-R6';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-weekly1';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-weekly1';
 import {createScene} from './scene.js?v=20261221-R6.1';
 
 const el = id => document.getElementById(id);
@@ -72,7 +72,8 @@ let session, scene, playing = false, started = false, result = null, dialogMode 
 let rosterQuickReceipt=null;
 let trainer, trainee, inspectId, detailOpen=false, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
 let targetKey=seasonKeys({dev,preview}).target;
-let permanentShowcase='kuroha';
+let activeWeek=recruitWeek();
+let permanentShowcase=activeWeek.permanent[0];
 let featuredTarget=getBannerInfo('featured').featured.id;
 try {
   const savedTarget=localStorage.getItem(targetKey);
@@ -260,8 +261,13 @@ function paint(view) {
       return;
     }
     if (Object.hasOwn(pools,dialogMode)) {
-      const info=getBannerInfo(dialogMode,Date.now(),featuredTarget);
-      const signature=JSON.stringify([dialogMode,info?.id,featuredTarget,permanentShowcase,view.readOnly,view.stones,view.tickets,drawCurrency,
+      const now=Date.now();
+      if (now<activeWeek.start || now>=activeWeek.end) {
+        activeWeek=recruitWeek(now);
+        permanentShowcase=activeWeek.permanent[0];
+        if (!activeWeek.targets.some(h=>h.id===featuredTarget)) featuredTarget=activeWeek.targets[0].id;
+      }
+      const signature=JSON.stringify([dialogMode,dialogMode==='weapon' ? null : activeWeek.id,featuredTarget,permanentShowcase,view.readOnly,view.stones,view.tickets,drawCurrency,
         view.featuredGuaranteed,view.recruitMileage,view.bannerHistory?.[dialogMode]]);
       if (signature!==dialogSignature) {
         drawDialog(view);
@@ -361,7 +367,7 @@ function drawStory(container) {
 function dockPoolControls(body,view) {
   const order=el('pool-order');
   const pool=dialogMode;
-  const info=getBannerInfo(pool,Date.now(),featuredTarget);
+  const info=getBannerInfo(pool,activeWeek.start,featuredTarget);
   const controls=body.querySelector(pool==='draw'?'.drawer-controls':'.ars-actions');
   const context=document.createElement('p');
   context.className='pool-order-context';
@@ -388,6 +394,7 @@ function dockPoolControls(body,view) {
         const button=document.createElement('button');
         button.type='button';
         button.dataset.ticketDraw=String(count);
+        button.dataset.weekId=activeWeek.id;
         button.disabled=view.readOnly || (view.tickets??0)<count;
         button.innerHTML='<strong>'+(count===1?'單抽':'十連')+'</strong><small>'+count+' 張里程券</small>';
         actions.append(button);
@@ -397,6 +404,7 @@ function dockPoolControls(body,view) {
       order.hidden=false;
       return;
     }
+    for (const button of starButtons) button.dataset.weekId=activeWeek.id;
     order.replaceChildren(context,tabs,actions);
   }
   for (const [index,button] of starButtons.entries()) {
@@ -423,7 +431,7 @@ function drawDialog(v) {
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v,armoryHero); return; }
   if (['weapon','featured'].includes(dialogMode)) {
-    b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget,result?.context.pool!==dialogMode);
+    b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,activeWeek.start,featuredTarget,result?.context.pool!==dialogMode);
     if (result?.context.pool===dialogMode) {
       b.querySelector('.ars-history')?.remove();
       mountSummonResults(b,result.cards,result.context);
@@ -482,15 +490,13 @@ function drawDialog(v) {
   }
   const regular = ROSTER.filter(h=>!h.limitedOnly && Object.hasOwn(DRAW_RATES,h.rarity));
   const top = regular.filter(h=>h.rarity==='UR');
-  const baseRate = DRAW_RATES.UR / top.length;
-  const guaranteed = getRecruitMileage(v,'permanent').remaining===1;
-  const current = guaranteed ? 100 / top.length : baseRate;
   const odds = Object.entries(DRAW_RATES).map(([rarity, rate]) => {
     const candidates = regular.filter(h=>h.rarity===rarity);
-    return '<li><b>' + rarity + '　' + rate + '%</b><small>每位 ' + (rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%</small><div>' +
-      candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+' ↗</button>').join('、') + '</div></li>';
+    const split=rarity==='UR' ? '本週雙主打機率提升' : '每位 '+(rate/candidates.length).toLocaleString('zh-TW',{maximumFractionDigits:3})+'%';
+    return '<li><b>' + rarity + '　' + rate + '%</b><small>'+split+'</small><div>' +
+      candidates.map(h => '<button class="source-link" data-hero-guide="'+h.id+'">'+h.name+(rarity==='UR'?' '+rate*urShare(activeWeek,h.id)/100+'%':'')+' ↗</button>').join('、') + '</div></li>';
   }).join('');
-  b.innerHTML = poolTabs('draw')+renderPermanentOverview(v,permanentShowcase,!result,top,baseRate,current) +
+  b.innerHTML = poolTabs('draw')+renderPermanentOverview(v,permanentShowcase,!result,top,activeWeek) +
     '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+odds+'</ul><p>單抽與十連每抽都依上列機率，沒有 10 抽保底。第 100 抽必得上述常駐 UR 之一。未滿突的重複角色累計突破並另得 20 金幣；已滿突只折算金幣：'+Object.entries(MAX_DUPLICATE_GOLD).map(([rank,gold])=>rank+' '+gold).join('、')+'。</p></details>' +
     renderStoneDraw(v) +
     '<button class="source-link" data-open="history">招募紀錄 ↗</button>';
@@ -626,9 +632,8 @@ function openPanel(type,heroId=null){
   paint(session.snapshot());
 }
 let nextRepeatAt=0;
-function recruitContext(type,payload) {
+function recruitContext(type,payload,now) {
   const pool=type==='bannerDraw'?payload.kind:'draw';
-  const now=Date.now();
   const info=getBannerInfo(pool,now,payload.targetId);
   const ticketDraw=type==='draw';
   const context={
@@ -637,13 +642,13 @@ function recruitContext(type,payload) {
     quote(){
       const view=session.snapshot();
       return {balance:view.stones??0,tickets:view.tickets??0,ticketDraw,price:info?.price??STONES_PER_DRAW,
-        readOnly:view.readOnly,expired:!!info && getBannerInfo(pool,Date.now(),payload.targetId)?.id!==info.id};
+        readOnly:view.readOnly,expired:pool==='draw' ? recruitWeek().id!==payload.weekId : getBannerInfo(pool,Date.now(),payload.targetId)?.id!==info?.id};
     },
     repeat(count){
       if ((count!==1 && count!==10) || result?.context!==context || dialogMode!==pool || !el('panel').open) return;
       if (performance.now()<nextRepeatAt) return;
       nextRepeatAt=performance.now()+500;
-      if (pool==='draw') return ticketDraw ? act('draw',{count}) : act('stoneDraw',{count});
+      if (pool==='draw') return act(type,{...payload,count});
       return act('bannerDraw',{...payload,count});
     }
   };
@@ -652,10 +657,11 @@ function recruitContext(type,payload) {
 function act(type,payload={}){
   if(!session)return;
   if(session.snapshot().sideRun && ['hold','skillMode','cast','skipElite','visitDungeon','retry'].includes(type)) {notice('請先返回副本或撤離');return;}
+  const now=Date.now();
   const r=session.command(type,payload);
   const drawn=r.ok && ['draw','stoneDraw','bannerDraw'].includes(type);
   if (drawn) {
-    result={cards:r.results??[r],context:recruitContext(type,payload)};
+    result={cards:r.results??[r],context:recruitContext(type,payload,now)};
     dialogSignature='';
   }
   if (type==='topUp') { selectedPack=null; receipt={ok:r.ok,message:r.message}; }
@@ -814,8 +820,8 @@ document.addEventListener('click',async event=>{
     paint(session.snapshot());
     el('pool-order').querySelector('[data-pool-currency="'+currency+'"]')?.focus({preventScroll:true});
   }
-  else if (btn.dataset.ticketDraw && dialogMode==='draw' && drawCurrency==='ticket') act('draw',{count:Number(btn.dataset.ticketDraw)});
-  else if (btn.dataset.stoneDraw && (dialogMode!=='draw' || drawCurrency==='stone')) act('stoneDraw',{count:Number(btn.dataset.stoneDraw)});
+  else if (btn.dataset.ticketDraw && dialogMode==='draw' && drawCurrency==='ticket') act('draw',{count:Number(btn.dataset.ticketDraw),weekId:btn.dataset.weekId});
+  else if (btn.dataset.stoneDraw && (dialogMode!=='draw' || drawCurrency==='stone')) act('stoneDraw',{count:Number(btn.dataset.stoneDraw),weekId:btn.dataset.weekId});
   else if(btn.id==='dismiss')el('panel').close();
   else if(btn.dataset.slotSelect!==undefined){slot=Number(btn.dataset.slotSelect);detailOpen=false;inspectId=session.snapshot().party[slot].id;paint(session.snapshot());}
   else if(btn.hasAttribute('data-auto-preview')){
