@@ -1,4 +1,4 @@
-"""R4 admission screen tests. All requests stay on a private loopback fixture."""
+"""R5 admission screen tests. All requests stay on a private loopback fixture."""
 import argparse
 import os
 import re
@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 UID = "SJ-AABBCCDDEEFF0001"
 CODE = "AABBCCDDEE01"
 R3 = "idle_party.save.season-r3.v1"
+R4 = "idle_party.save.season-r4.v1.SJ-FFFFFFFFFFFFFFFF"
+OLD_CREDENTIAL = "K" * 43
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -32,6 +34,7 @@ class Quiet(SimpleHTTPRequestHandler):
 class FakeAccount:
     def __init__(self, context):
         self.active = True
+        self.season = "r5"
         self.rank = 1
         self.accounts = {}
         self.calls = []
@@ -55,7 +58,9 @@ class FakeAccount:
             assert not key
             if self.fail_season:
                 return route.abort()
-            return route.fulfill(json={"active": self.active, "season": "r4"})
+            return route.fulfill(json={"active": self.active, "season": self.season})
+        if path != "status" and req.headers.get("x-journey-season") != "r5":
+            return route.fulfill(status=409, json={"error_code":"season_mismatch"})
         if path in ("status", "me/credits"):
             return route.fulfill(status=404, json={})
         assert re.fullmatch(r"Bearer [A-Za-z0-9_-]{43}", key)
@@ -64,9 +69,9 @@ class FakeAccount:
             if path == "accounts/pair" and req.post_data_json != {"public_uid": UID, "code": self.code}:
                 return route.fulfill(status=403, json={"error_code": "invalid_pair_code"})
             if path == "accounts/register":
-                assert req.post_data_json == {"season": "r4"}
+                assert req.post_data_json == {"season": "r5"}
             if key not in self.accounts:
-                self.accounts[key] = dict(public_uid=UID, season="r4", version=0, writer_epoch=1, is_writer=True,
+                self.accounts[key] = dict(public_uid=UID, season="r5", version=0, writer_epoch=1, is_writer=True,
                                           snapshot=None, reward={"rank": self.rank, "stones": 1_000_000 if self.rank else 0})
             if self.lost_response:
                 self.lost_response = False
@@ -107,17 +112,20 @@ def test_gate(browser, base, folder):
     api = FakeAccount(context)
     page = context.new_page()
     page.goto(base + "js/model.js")
-    page.evaluate("""async key => {
+    page.evaluate("""async ([key,retired,oldKey]) => {
+        localStorage.setItem(retired, JSON.stringify({version:12,snapshot:{stones:9999}}));
         localStorage.setItem(key, '{"stones":576}');
         await new Promise((resolve,reject) => {
           const req=indexedDB.open('idle_party.device-identities',1);
           req.onupgradeneeded=()=>req.result.createObjectStore('devices');
           req.onerror=()=>reject(req.error);
           req.onsuccess=()=>{const db=req.result, tx=db.transaction('devices','readwrite');
-            tx.objectStore('devices').put({registered:true,season:'r3',publicUid:'SJ-0000000000000011'},'normal');
+            const store = tx.objectStore('devices');
+            store.put({registered:true,season:'r3',publicUid:'SJ-0000000000000011'},'normal');
+            store.put({registered:true,admitted:true,season:'r4',deviceKey:oldKey,publicUid:'SJ-FFFFFFFFFFFFFFFF'},'normal.r4');
             tx.oncomplete=()=>{db.close();resolve()};};
         });
-    }""", R3)
+    }""", [R3,R4,OLD_CREDENTIAL])
     api.active = False
     page.goto(base + "?screen=daily")
     expect(page.locator("#account-retry")).to_be_visible()
@@ -126,6 +134,11 @@ def test_gate(browser, base, folder):
     assert [path for _, path, _ in api.calls] == ["season"]
     capture(page, folder, "390-before-season")
     api.active = True
+    api.season = "r4"
+    page.locator("#account-retry").click()
+    expect(page.locator("#account-status")).to_contain_text("第五季尚未開放")
+    assert all(path == "season" for _,path,_ in api.calls)
+    api.season = "r5"
     api.fail_season = True
     page.locator("#account-retry").click()
     expect(page.locator("#account-status")).to_contain_text("暫時無法讀取")
@@ -168,6 +181,8 @@ def test_gate(browser, base, folder):
     expect(page.locator("#account-retry")).to_be_visible()
     expect(page.locator("#entry-content")).to_be_hidden()
     assert page.evaluate("key=>localStorage.getItem(key)", R3) == '{"stones":576}'
+    assert all(key != 'Bearer ' + OLD_CREDENTIAL for _, _, key in api.calls)
+    assert page.evaluate("key=>JSON.parse(localStorage.getItem(key)).snapshot.stones", R4) == 9999
     context.close()
 
 
@@ -249,4 +264,4 @@ if __name__ == "__main__":
                 browser.close()
         finally:
             server.shutdown()
-    print("PASS explicit R4 registration, no R3 migration, outage/inactive retry, lost reply recovery, both reward tiers, pairing checks, confirmed-device reconnect, preview/dev isolation and portrait fit")
+    print("PASS explicit R5 registration, no R3 or R4 migration, outage/inactive retry, lost reply recovery, both reward tiers, pairing checks, confirmed-device reconnect, preview/dev isolation and portrait fit")

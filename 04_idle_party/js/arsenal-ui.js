@@ -3,7 +3,7 @@ import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
 import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-frostbear1';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-frostbear1';
-import {ROSTER} from './model.js?v=20261216-frostbear1';
+import {ROSTER} from './model.js?v=20261221-R5';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-frostbear1';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 

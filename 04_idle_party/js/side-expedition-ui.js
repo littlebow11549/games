@@ -1,6 +1,6 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {createScene} from './scene.js?v=20261216-frostbear1';
-import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261216-frostbear1';
+import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R5';
 import {GEAR} from './equipment.js?v=20261216-frostbear1';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261216-frostbear1';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261216-frostbear1';

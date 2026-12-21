@@ -30,10 +30,12 @@ R3_KEY = 'idle_party.save.season-r3.v1'
 REWARD = 1_000_000
 
 
-def api(port, method, path, secret=None, payload=None):
+def api(port, method, path, secret=None, payload=None, *, season='r5'):
     connection = http.client.HTTPConnection('127.0.0.1', port, timeout=12)
     try:
         headers = {'Content-Type': 'application/json'} if payload is not None else {}
+        if season and path!='/player/v1/season':
+            headers['X-Journey-Season']=season
         if secret:
             headers['Authorization'] = 'Bearer ' + secret
         connection.request(method, path, json.dumps(payload) if payload is not None else None, headers)
@@ -112,6 +114,7 @@ class Device:
         self.ctx.route('**/*', lambda route: route.continue_() if urlsplit(route.request.url).netloc == origin else route.abort())
         self.page = self.ctx.new_page()
         self.errors = []
+        self.season_headers = []
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
         self.page.set_default_timeout(12000)
         self.page.on('request', self.observe)
@@ -120,6 +123,8 @@ class Device:
         if request.url.startswith(self.base.split('/04_idle_party')[0]+'/player/v1/'):
             if urlsplit(request.url).path.endswith('/accounts/register'):
                 self.register_requests += 1
+            if not urlsplit(request.url).path.endswith('/season') and request.method!='OPTIONS':
+                self.season_headers.append((urlsplit(request.url).path,request.headers.get('x-journey-season')))
             value = request.headers.get('authorization','')
             if value.startswith('Bearer '): self.key = value[7:]
 
@@ -144,7 +149,7 @@ def fill_ranks(port, initial):
     # First place already belongs to real browser A. Ten independent installers race.
     keys = [secrets.token_urlsafe(32) for _ in range(10)]
     def register(key):
-        return api(port,'POST','/player/v1/accounts/register',key,{'season':'r4'})
+        return api(port,'POST','/player/v1/accounts/register',key,{'season':'r5'})
     with ThreadPoolExecutor(max_workers=10) as pool:
         responses=list(pool.map(register,keys))
     assert all(s in (200,201) for s,_ in responses),[(s,r.get('error')) for s,r in responses]
@@ -165,6 +170,182 @@ def fill_ranks(port, initial):
                 assert status==200 and response['version']==1,(status,response.get('error_code'))
             assert saved(port,key)['snapshot']['stones']==reward
     return [(r['reward']['rank'] or 11, r['reward']['stones']) for r in results]
+
+
+RETIRED_UID='SJ-1234ABCDEF001234'
+RETIRED_KEY=base64.urlsafe_b64encode(bytes([0x4a])*32).decode().rstrip('=')
+
+
+def verify_retirement(device,port):
+    status,season=api(port,'GET','/player/v1/season',season=None)
+    assert status==200 and season['season']=='r5' and season['active'] and season['rewards_claimed']==0
+    for stale_header in (None,'r4'):
+        status,reply=api(port,'POST','/player/v1/accounts/register',RETIRED_KEY,{'season':'r4'},season=stale_header)
+        assert status==410 and reply['error_code']=='season_retired'
+    status,_=api(port,'GET','/player/v1/me/save',RETIRED_KEY)
+    assert status==401
+    status,reply=api(port,'POST','/player/v1/accounts/register',RETIRED_KEY,{'season':'r5'})
+    assert status==410 and reply['error_code']=='device_retired'
+    assert api(port,'GET','/player/v1/season')[1]['rewards_claimed']==0
+    # A suspended old client can leave both an R4 account cache and identity in the browser.
+    # The new title must require enrollment and the first save must come from an R5 identifier.
+    device.go('js/card-art.js')
+    device.page.evaluate("""async ([uid,deviceKey])=>{
+      const record={registered:true,season:'r4',publicUid:uid,deviceKey};
+      const old=(await import('./model.js')).createState(false);
+      Object.assign(old,{season:'r4',deviceUid:uid,stones:71011,stage:12,distance:1100});
+      localStorage.setItem('idle_party.save.season-r4.v1.'+uid,JSON.stringify({epoch:1,version:1,serial:0,dirty:false,snapshot:old}));
+      await new Promise((resolve,reject)=>{
+        const r=indexedDB.open('idle_party.device-identities',1);
+        r.onupgradeneeded=()=>r.result.createObjectStore('devices');
+        r.onerror=()=>reject(r.error);r.onsuccess=()=>{
+          const db=r.result, tx=db.transaction('devices','readwrite');
+          tx.objectStore('devices').put(record,'normal.r4');tx.oncomplete=()=>{db.close();resolve()};
+          tx.onerror=()=>reject(tx.error);
+        };
+      });
+    }""",[RETIRED_UID,RETIRED_KEY])
+
+
+def verify_opening(device, cloud, *, legacy=False):
+    """Compare the visible four seats and the actual five owned cards with the saved account."""
+    page=device.page
+    cards=page.locator('.atlas-card[data-owned="true"]')
+    expect(cards).to_have_count(5)
+    visible=cards.evaluate_all("(cards)=>cards.map(card=>({id:card.dataset.member,rank:card.dataset.rarity,name:card.querySelector('strong').textContent}))")
+    positions=page.locator('[data-slot-select]').evaluate_all("(seats)=>seats.map(seat=>seat.dataset.member)")
+    assert sorted(row['id'] for row in visible)==sorted(cloud['owned'])
+    assert positions==[h['id'] for h in cloud['party']]
+    assert [h['row'] for h in cloud['party']]==['front','front','back','back']
+    assert len(set(cloud['owned'])-set(positions))==1
+    if legacy:
+        assert any(row['id']=='bear' and row['rank']=='SSR' for row in visible)
+    else:
+        assert len({row['name'] for row in visible})==5
+        assert all(row['rank'] in ('N','R','SR') for row in visible)
+        old_roles={'pot':'guard','runner':'attack','runner-sr':'attack','medic':'heal','flag':'control','nilo':'control'}
+        assert {h.get('duty',old_roles.get(h['id'])) for h in cloud['party']}=={'guard','attack','heal','control'}
+        assert sorted(cloud['starterIds'])==sorted(cloud['owned'])
+    return sorted(cloud['owned']),positions
+
+
+def pair_browser(device, uid, code):
+    device.go('?screen=roster')
+    device.page.locator('#account-use-existing').click()
+    device.page.locator('#account-uid').fill(uid)
+    device.page.locator('#account-code').fill(code)
+    device.page.locator('#account-pair').click()
+    device.page.locator('#account-continue').click()
+
+
+def run_starters(browser, port, base):
+    a,b,returning=Device(browser,base),Device(browser,base),Device(browser,base)
+    try:
+        verify_retirement(a,port)
+        a.go('?screen=roster')
+        a.page.locator('#device-register').click()
+        a.page.locator('#account-continue').click()
+        expect(a.page.locator('.atlas-card')).to_have_count(5)
+        first=saved(port,a.key)
+        uid=first['public_uid']
+        state=first['snapshot']
+        assert first['season']==state['season']=='r5'
+        assert uid!=RETIRED_UID and first['version']>=1 and state['stones']==REWARD
+        assert a.key!=RETIRED_KEY
+        assert a.page.evaluate("uid=>Boolean(localStorage.getItem('idle_party.save.season-r5.v1.'+uid))",uid)
+        initial=verify_opening(a,state)
+        expected_ids=a.page.evaluate("""async uid=>{
+          const model=await import('./js/model.js');
+          return model.createAccountStart(uid).starterIds;
+        }""",uid)
+        assert state['starterIds']==expected_ids
+        if where:=os.environ.get('STARTER_EVIDENCE'):
+            out=Path(where);out.mkdir(parents=True,exist_ok=True)
+            a.page.screenshot(path=out/'01-新帳號-五人編隊.png')
+        a.page.reload()
+        assert verify_opening(a,saved(port,a.key)['snapshot'])==initial
+
+        a.go()
+        a.page.locator('#entry-go').click()
+        begin=a.page.get_by_role('button',name='帶隊出發')
+        if begin.is_visible(): begin.click()
+        a.page.locator('#pause').click()
+        a.page.locator('.station-trigger').click()
+        a.page.locator('#issue-pair-code').click()
+        code_field=a.page.locator('#pair-code-value')
+        expect(code_field).to_be_visible()
+        pair_browser(b,uid,code_field.input_value())
+        expect(b.page.locator('.atlas-card')).to_have_count(5)
+        restored=saved(port,b.key)
+        assert b.key!=a.key and restored['public_uid']==uid
+        assert restored['is_writer'] and not account(port,a.key)['is_writer']
+        assert restored['snapshot']['starterIds']==expected_ids
+        assert verify_opening(b,restored['snapshot'])==initial
+        b.page.reload()
+        assert verify_opening(b,saved(port,b.key)['snapshot'])==initial
+        if where:
+            b.page.screenshot(path=out/'02-另一裝置-同一編隊.png')
+
+        # Ordinary and featured UI rolls may give rarities excluded from the first five.
+        b.page.locator('.panel-dock [data-destination="draw"]').click()
+        b.page.locator('[data-pool-currency="stone"]').click()
+        b.page.evaluate("Math.random=()=>0.99999")
+        b.page.locator('[data-stone-draw="1"]').click()
+        expect(b.page.locator('.journal-detail')).to_have_attribute('data-rarity','UR')
+        b.page.locator('.summon-journal').get_by_role('button',name='完成').click()
+        b.page.locator('.atlas-tabs [data-open="featured"]').click()
+        b.page.locator('[data-banner-count="1"][data-banner-kind="featured"]').click()
+        expect(b.page.locator('.journal-detail')).to_have_attribute('data-rarity','RAINBOW')
+        b.page.locator('.summon-journal').get_by_role('button',name='完成').click()
+        progressed=eventual(b.page,lambda:saved(port,b.key),lambda row:len(row['snapshot']['owned'])==7,'draws not persisted')
+        assert progressed['snapshot']['starterIds']==expected_ids
+        assert progressed['snapshot']['stones']==REWARD-320
+
+        # Store an authentic pre-change v1 lineup on a separate existing R5 account.
+        # Pairing a fresh browser restores its old SSR and its trained level, including data
+        # from before starterIds existed. The two device contexts have independent storage.
+        key=secrets.token_urlsafe(32)
+        status,legacy_account=api(port,'POST','/player/v1/accounts/register',key,{'season':'r5'})
+        assert status==201
+        older=b.page.evaluate("""async uid=>{
+          const legacy=(await import('./js/model.js')).createState(false);
+          delete legacy.starterIds;
+          legacy.training.bear={level:6,xp:4};
+          const bear=legacy.party.find(h=>h.id==='bear');
+          Object.assign(bear,{level:6,xp:4,maxHp:bear.baseHp+35,hp:bear.baseHp+35});
+          return {...legacy,season:'r5',deviceUid:uid,savedAt:Date.now()};
+        }""",legacy_account['public_uid'])
+        for version,stones in enumerate([legacy_account['reward']['stones'],1237]):
+            older['stones']=stones
+            status,ack=api(port,'PUT','/player/v1/me/save',key,{'request_id':str(uuid.uuid4()),
+                'version':version,'writer_epoch':legacy_account['writer_epoch'],'snapshot':older})
+            assert status==200,ack
+        status,invitation=api(port,'POST','/player/v1/me/pair-code',key,{})
+        assert status==200
+        pair_browser(returning,legacy_account['public_uid'],invitation['code'])
+        expect(returning.page.locator('.atlas-card')).to_have_count(5)
+        previous=saved(port,returning.key)['snapshot']
+        verify_opening(returning,previous,legacy=True)
+        assert previous['owned']==older['owned'] and previous['training']==older['training']
+        assert previous['stones']==1237
+        returning.page.reload()
+        verify_opening(returning,saved(port,returning.key)['snapshot'],legacy=True)
+
+        dev=Device(browser,base)
+        try:
+            dev.go('?dev=all&screen=roster')
+            dev.page.locator('#device-register').click()
+            catalog=dev.page.evaluate("async ()=>(await import('./js/model.js')).ROSTER.length")
+            assert catalog in (13,36)
+            expect(dev.page.locator('.atlas-card[data-owned="true"]')).to_have_count(catalog)
+            assert dev.register_requests==0
+        finally:dev.close()
+        for device in (a,b,returning):
+            assert device.season_headers and all(header=='r5' for _,header in device.season_headers),device.season_headers
+        assert not a.errors and not b.errors and not returning.errors,(a.errors,b.errors,returning.errors)
+        print(f'PASS normal R5 + Worker/SQLite: five on signup, same opening on reload and device pairing, same-season SSR save retained, fresh UR and RAINBOW recruits, {catalog} review cards.')
+    finally:
+        for device in (a,b,returning):device.close()
 
 
 def run(browser, port, base):
@@ -200,7 +381,7 @@ def run(browser, port, base):
         a.page.locator('#device-register').click()
         a.page.locator('#account-continue').click()
         expect(a.page.locator('[data-claim-daily]')).to_be_enabled()
-        print('PASS browser creation, returning R3 device honored the R4 enrollment gate',flush=True)
+        print('PASS browser creation, returning R3 device honored the R5 enrollment gate',flush=True)
         first=account(port,a.key)
         assert first['reward']=={'rank':1,'stones':REWARD},first['reward']
         uid=first['public_uid']
@@ -217,7 +398,7 @@ def run(browser, port, base):
         a.go('?screen=roster')
         drag=run_path(str(HERE/'party-drag-test.py'))['drag']
         drag(a.page,'[data-slot-select="1"]','[data-slot-select="0"]',False)
-        eventual(a.page,lambda:saved(port,a.key),lambda r:r['snapshot']['party'][0]['id']=='bear','formation not synchronized')
+        eventual(a.page,lambda:saved(port,a.key),lambda r:r['snapshot']['party'][0]['id']==checkpoint['party'][1]['id'],'formation not synchronized')
         assert json.loads(a.page.evaluate('key=>localStorage.getItem(key)',R3_KEY))==legacy
         assert a.page.evaluate("localStorage.getItem('other-game.progress')")=='keep'
         print('PASS browser swapped the two front seats',flush=True)
@@ -272,11 +453,15 @@ def run(browser, port, base):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('worker',type=Path)
+    parser.add_argument('--starters',action='store_true',help='verify the random opening, cross-device resume and pre-change roster')
     args=parser.parse_args()
     with server(args.worker.resolve()) as (port,base), sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or which('chromium'))
         try:
-            ranks=run(browser,port,base)
-            print('Verified rank / gifted stones:',json.dumps(ranks))
+            if args.starters:
+                run_starters(browser,port,base)
+            else:
+                ranks=run(browser,port,base)
+                print('Verified rank / gifted stones:',json.dumps(ranks))
         finally:
             browser.close()

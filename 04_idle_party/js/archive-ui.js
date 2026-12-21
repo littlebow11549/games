@@ -1,4 +1,4 @@
-import {ROSTER} from './model.js?v=20261216-frostbear1';
+import {ROSTER} from './model.js?v=20261221-R5';
 import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
 import {renderSkillBook} from './battle-skills-ui.js?v=20261216-frostbear1';
 

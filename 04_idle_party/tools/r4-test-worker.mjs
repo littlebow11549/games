@@ -13,6 +13,10 @@ const {default:worker} = await import(pathToFileURL(join(checkout, 'worker.mjs')
 const sql = new DatabaseSync(':memory:');
 sql.exec('PRAGMA foreign_keys = ON');
 const legacyKey = Buffer.alloc(32, 0x3a).toString('base64url');
+const oldR4Uid = 'SJ-1234ABCDEF001234';
+const oldR4Key = Buffer.alloc(32, 0x4a).toString('base64url');
+const hash = value=>createHash('sha256').update(value).digest('hex');
+const oldR4Proof = hash(hash('star-journey:device:v1:' + oldR4Key));
 const proof = createHash('sha256').update('star-journey:device:v1:' + legacyKey).digest('hex');
 const legacyUid = 'SJ-' + proof.slice(0, 16).toUpperCase();
 for (const file of (await readdir(join(checkout, 'drizzle'))).filter(f => f.endsWith('.sql')).sort()) {
@@ -22,12 +26,15 @@ for (const file of (await readdir(join(checkout, 'drizzle'))).filter(f => f.ends
     const stored = createHash('sha256').update(proof).digest('hex');
     sql.prepare('INSERT INTO devices(uid,proof_hash) VALUES(?,?)').run(legacyUid, stored);
   }
-}
-if (!sql.prepare('SELECT active FROM r4_season').get().active) {
-  sql.exec(await readFile(join(checkout, 'activation/r4.sql'), 'utf8'));
+  if (file === '0006_activate_r4.sql') {
+    // Populate the outgoing season before its freeze so the check cannot pass on an empty DB.
+    sql.prepare('INSERT INTO r4_accounts (uid,reward_rank,writer_hash,version) VALUES(?,1,?,1)').run(oldR4Uid,oldR4Proof);
+    sql.prepare('INSERT INTO r4_members VALUES(?,?)').run(oldR4Proof,oldR4Uid);
+    sql.prepare('INSERT INTO r4_pair_codes(uid,digest,expires) VALUES(?,?,?)').run(oldR4Uid,hash('retired test code'),Date.now()+60000);
+    sql.prepare('INSERT INTO r4_save_chunks VALUES(?,0,?)').run(oldR4Uid,Buffer.from(JSON.stringify({season:'r4',stones:71011})).toString('base64'));
+  }
 }
 assert.equal(sql.prepare('SELECT uid FROM r4_retired_devices').get().uid, legacyUid);
-
 function prepared(query, values = []) {
   const statement = sql.prepare(query);
   return {
@@ -56,6 +63,26 @@ const db = {
     }
   }
 };
+
+if (!sql.prepare('SELECT active FROM r5_season').get().active) {
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM r4_members').get().n,1);
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM r5_accounts').get().n,0);
+  const status=await worker.fetch(new Request('http://127.0.0.1/player/v1/season'),{DB:db});
+  assert.deepEqual(await status.json(),{season:'r5',active:false,rewards_claimed:0,rewards_total:10});
+  const attempt=await worker.fetch(new Request('http://127.0.0.1/player/v1/accounts/register',{
+    method:'POST',headers:{'Content-Type':'application/json','X-Journey-Season':'r5','Authorization':'Bearer '+oldR4Key},
+    body:JSON.stringify({season:'r5'})
+  }),{DB:db});
+  assert.equal(attempt.status,409);
+  assert.equal((await attempt.json()).error_code,'season_inactive');
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM r5_accounts').get().n,0);
+  sql.exec(await readFile(join(checkout, 'activation/r5.sql'), 'utf8'));
+}
+for(const table of ['r4_accounts','r4_members','r4_pair_codes','r4_save_chunks','r5_accounts']) {
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM '+table).get().n,0,table);
+}
+assert.ok(sql.prepare('SELECT 1 FROM r5_retired_keys WHERE proof_hash=?').get(oldR4Proof));
+assert.ok(sql.prepare('SELECT 1 FROM r5_retired_uids WHERE uid=?').get(oldR4Uid));
 
 const server = createServer(async (req, res) => {
   try {

@@ -1,5 +1,5 @@
 // Side battles live in the same atomic save as their payout, separately from the road.
-import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261216-frostbear1';
+import {act, encounter, simulate, refreshCombatMember} from './model.js?v=20261221-R5';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {dungeonDayStatus,spendDungeonAttempt,payDungeonReset} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {grantDungeonGear} from './equipment.js?v=20261216-frostbear1';

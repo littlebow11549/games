@@ -14,21 +14,22 @@ globalThis.localStorage={
   getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)
 };
 const uid='SJ-A12B34C56D78E90F',key=randomBytes(32).toString('base64url');
-const identity={publicUid:uid,deviceKey:key,season:'r4',writer_epoch:1,version:0,is_writer:true};
+const identity={publicUid:uid,deviceKey:key,season:'r5',writer_epoch:1,version:0,is_writer:true};
 const recipient=createHash('sha256').update('star-journey:recipient:v1:'+uid).digest('hex');
 const grant='gh_'+'a'.repeat(64);
-let version=0,snapshot=null,mailSeason='r4',archiveBody,reads=0;
-const account=()=>({public_uid:uid,season:'r4',reward:{rank:10,stones:1000000},writer_epoch:1,version,is_writer:true});
+let version=0,snapshot=null,mailSeason='r5',archiveBody,reads=0;
+const account=()=>({public_uid:uid,season:'r5',reward:{rank:10,stones:1000000},writer_epoch:1,version,is_writer:true});
 globalThis.fetch=async(input,options={})=>{
   const url=new URL(input);
   if (url.hostname==='raw.githubusercontent.com') {
-    assert.match(url.pathname,/\/ops\/grants-r4\.json$/);
+    assert.match(url.pathname,/\/ops\/grants-r5\.json$/);
     assert.equal(options.headers?.Authorization,undefined);
     return Response.json({schema:1,season:mailSeason,recipients:{[recipient]:[{id:grant,amount:222}]}});
   }
   reads++;
   assert.equal(url.origin,location.origin);
   assert.equal(options.headers.Authorization,'Bearer '+key);
+  assert.equal(new Headers(options.headers).get('X-Journey-Season'),'r5');
   if (url.pathname.endsWith('/memory-archives')) {
     archiveBody=JSON.parse(options.body);
     return Response.json({public_uid:uid,request_id:archiveBody.request_id,archived_at:'2026-12-01',expires_at:'2027-01-01'});
@@ -39,7 +40,7 @@ globalThis.fetch=async(input,options={})=>{
   assert.equal(options.method,'PUT');
   assert.equal(body.writer_epoch,1);
   assert.equal(body.version,version);
-  assert.equal(body.snapshot.season,'r4');
+  assert.equal(body.snapshot.season,'r5');
   if (!version) assert.equal(body.snapshot.stones,1000000);
   snapshot=body.snapshot;version++;
   return Response.json({...account(),duplicate:false});
@@ -58,10 +59,10 @@ try {
     assert.equal(reader.command('claimDaily').ok,false);
     assert.equal((await syncDeviceCredits(reader,identity)).appliedStones,0);
   } finally {await reader.close();}
-  mailSeason='r3';
+  mailSeason='r4';
   await assert.rejects(syncDeviceCredits(first,identity),/版本不符/);
   assert.equal(first.snapshot().stones,1000000);
-  mailSeason='r4';
+  mailSeason='r5';
   assert.equal((await syncDeviceCredits(first,identity)).appliedStones,222);
   assert.equal((await syncDeviceCredits(first,identity)).appliedStones,0);
   const archive=await first.prepareMemoryArchive();
@@ -89,4 +90,4 @@ for (const options of [{dev:true},{preview:true}]) {
   try {assert.equal(game.snapshot().stones,0);} finally {await game.close();}
 }
 assert.equal(count,reads);
-console.log('R4 session: R3/preview/dev isolation, confirmed opening grant, local read-only tab, R4-only GM mail, server archive, cloud reset and replay floor passed.');
+console.log('R5 session: R3/preview/dev isolation, confirmed opening grant, local read-only tab, R5-only GM mail, server archive, cloud reset and replay floor passed.');

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途・第五季與隨機開局](handoffs/2026-12-21-star-journey-r5.md)
+
 [《星之旅途》R4 跨裝置登入、賽季重置與前十名登入獎勵](handoffs/2026-12-21-star-journey-r4.md)
 
 [《星之旅途》UI-DS05a 招募還原與常駐／限定對齊](handoffs/2026-12-16-star-journey-recruit-restore.md)

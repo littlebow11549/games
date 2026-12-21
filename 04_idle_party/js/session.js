@@ -1,9 +1,9 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
-import {seasonKeys,removeRetiredMemories} from './season.js?v=20261216-r4';
-import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261216-frostbear1';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261216-frostbear1';
+import {seasonKeys,removeRetiredMemories} from './season.js?v=20261221-R5';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-R5';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-R5';
 import {enforceBag} from './bag.js?v=20261216-frostbear1';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261216-frostbear1';
+import {createState, createAccountStart, resetAccountStart, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-R5';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.
@@ -65,7 +65,7 @@ async function leaseCoordinator() {
 }
 
 export async function openSession({dev = false, preview = false, deviceUid,account} = {}) {
-  const isCloud=!dev && !preview && account?.season==='r4';
+  const isCloud=!dev && !preview && account?.season==='r5';
   const options = {dev,preview,accountUid:isCloud?account.publicUid:undefined};
   const shopSandbox = dev || preview;
   const keys = seasonKeys(options);
@@ -76,7 +76,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   let state, closed = false, writer = false, ready = false, lockRelease, aborter, lockTask;
   let persistTimer = 0, storageFailure = false, acquiredAt = null, syncing, cloud;
   function seed(stones) {
-    return {...createState(false),deviceUid,season:'r4',stones,savedAt:Date.now()};
+    return {...createAccountStart(deviceUid),deviceUid,season:'r5',stones,savedAt:Date.now()};
   }
   const read = () => {
     const saved = cloud ? cloud.read() : JSON.parse(localStorage.getItem(key) || 'null');
@@ -102,7 +102,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
   let setPairingFlush;
   if (isCloud) {
     if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
-    const module=await import('./cloud-save.js?v=20261216-r4');
+    const module=await import('./cloud-save.js?v=20261221-R5');
     setPairingFlush=module.setPairingFlush;
     cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
       state=normalizeTraining(restoreWorldRoute(snapshot));
@@ -263,7 +263,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
       const record = JSON.parse(localStorage.getItem(keys.pending));
       if (!ownsSession() || !record || requestId !== record.request_id || record.snapshot.deviceUid !== deviceUid)
         throw Error('請回到目前可寫入的分頁，再次核對封存回執。');
-      const fresh = createState(false);
+      const fresh = cloud ? resetAccountStart(record.snapshot) : createState(false);
       fresh.deviceUid = deviceUid;
       fresh.savedAt = Date.now();
       // The old paid grants must not be credited again to the new playthrough.
@@ -275,7 +275,7 @@ export async function openSession({dev = false, preview = false, deviceUid,accou
         };
       }
       if (cloud) {
-        fresh.season='r4';
+        fresh.season='r5';
         localStorage.setItem(keys.pending,JSON.stringify({...record,applying:true}));
         return cloud.reset(fresh,requestId,record.checkpoint).then(snapshot=>{
           state=snapshot;
