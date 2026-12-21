@@ -107,6 +107,23 @@ def inside(page, selector):
     assert rect["y"] + rect["height"] <= viewport["height"] + 1, (selector, rect, viewport)
 
 
+def check_registration_layout(page):
+    stage = page.locator("#entry-screen .entry-stage")
+    art = stage.evaluate("""e => {
+      const poster = getComputedStyle(e, '::before');
+      return [poster.backgroundImage, parseFloat(poster.height)];
+    }""")
+    assert "kuroha-key.webp" in art[0] and "throne.webp" not in art[0]
+    assert art[1] >= page.viewport_size["height"] * .4, art
+    actions = ["#device-register", "#account-use-existing"]
+    for action in actions:
+        inside(page, action)
+    create, login = [page.locator(a).bounding_box() for a in actions]
+    assert min(create["height"], login["height"]) >= 44
+    assert abs(create["width"] - login["width"]) <= 1
+    assert create["y"] + create["height"] <= login["y"]
+
+
 def test_gate(browser, base, folder):
     context = browser.new_context(viewport={"width": 390, "height": 844})
     api = FakeAccount(context)
@@ -149,7 +166,7 @@ def test_gate(browser, base, folder):
     assert all(method == "GET" for method, _, _ in api.calls)
     assert page.evaluate("key=>localStorage.getItem(key)", R3) == '{"stones":576}'
     capture(page, folder, "390-registration")
-    inside(page, "#device-register")
+    check_registration_layout(page)
     api.lost_response = True
     page.locator("#device-register").click()
     expect(page.locator("#account-retry")).to_be_visible()
@@ -194,6 +211,10 @@ def test_modes(browser, base, folder):
         api.rank = None
         page = context.new_page()
         page.goto(base)
+        expect(page.locator("#account-use-existing")).to_be_visible()
+        if height > width:
+            check_registration_layout(page)
+            capture(page, folder, f"{width}-registration")
         page.locator("#account-use-existing").click()
         inside(page, "#account-pair")
         capture(page, folder, f"{width}-pairing")

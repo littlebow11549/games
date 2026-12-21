@@ -33,7 +33,7 @@ body .station-trigger{color:white}
 .wallet button{margin-block:2px;min-height:40px}
 #entry-screen .entry-stage{
   background-color:#52318f;
-  background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/gate-codex/throne.webp');
+  background-image:linear-gradient(0deg,#291d55 1%,#45308455 22%,transparent 44%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
   background-position:center,63% 45%;background-size:cover;isolation:isolate;
 }
 #entry-screen[data-mode=title] .entry-stage{background-position:center,65% 40%}
@@ -167,7 +167,7 @@ body .station-trigger{color:white}
 .entry-troop strong,.entry-troop span,.entry-rewards dt{color:#404265}
 #panel-body .atlas-card[data-owned=false][aria-pressed=true] img{opacity:1;filter:none}
 #entry-screen[data-mode=title] .entry-stage{
- background-image:linear-gradient(0deg,#271844 1%,#362466b8 22%,transparent 48%),url('../assets/runtime/pic/gate-codex/throne.webp');
+ background-image:linear-gradient(0deg,#271844 1%,#362466b8 22%,transparent 48%),url('../assets/runtime/pic/atlas/kuroha-key.webp');
  background-position:center,50% 31%;background-size:cover;
 }
 #panel[data-screen=roster][open],#panel[data-screen=training][open]{grid-template-rows:minmax(0,1fr) auto}
