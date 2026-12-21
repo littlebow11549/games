@@ -1,13 +1,12 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
-import {createScene} from './scene.js?v=20261221-29d5';
+import {showDungeonStage,showDungeonFinish} from './dungeon-stage.js?v=20261221-29d6';
 import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261221-R6';
 import {GEAR} from './equipment.js?v=20261221-13b';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261221-17b';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {DUNGEON_DAILY_LIMIT,DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE,dungeonDayStatus} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261221-29d5';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-29d6';
 import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R6';
-const scenes=new WeakMap();
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
 const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;
 const zoneNames={boss:'銅角洞窟',supply:'護送礦車',explore:'雙徑井口',spring:'回聲星泉',vault:'守護寶庫'};
@@ -88,6 +87,7 @@ function renderSelection(view,quota,selectedDifficulty) {
 
 export function showExpeditions(body,view) {
   const run=view.sideRun;
+  if(showDungeonFinish(body.querySelector('.side-field'),run))return;
   const now=Date.now();
   const selectedDifficulty=body.dataset.sideDifficulty || 'normal';
   const quota=Object.fromEntries(Object.keys(expeditions).map(id=>[id,dungeonDayStatus(view,'side',id,now)]));
@@ -130,9 +130,12 @@ export function showExpeditions(body,view) {
       }
       content+='<button class="side-back" data-side-leave'+lock+'>'+(run.status==='won'||run.status==='defeat'?'返回野外':'撤離副本，返回野外')+'</button>';
     }
+    // The escort continues in the same mine. Keep the decoded landscape and sprites.
+    const mine=room==='supply/2/' && body.querySelector('.side-arena[data-room="supply/1/"] canvas');
     body.innerHTML='<section class="side-expeditions">'+
       (view.readOnly?outcomeCard({tone:'warning',title:'此分頁僅供查看',message:'請回到主分頁操作副本。'}):'')+
       '<div class="side-feedback" role="status" aria-atomic="true"></div>'+content+'</section>';
+    if(mine)body.querySelector('.side-field').replaceWith(mine);
     if(!run) {
       const section=body.querySelector('.side-selection');
       const selected=body.dataset.sideSelection;
@@ -153,8 +156,7 @@ export function showExpeditions(body,view) {
   if(run?.status!=='battle')return;
   const f=run.fight;
   const canvas=body.querySelector('.side-field');
-  if(!scenes.has(canvas))scenes.set(canvas,createScene(canvas,{stageArt:battleArt(canvas.dataset.artZone)}));
-  scenes.get(canvas).render(f,performance.now()/1000);
+  showDungeonStage(canvas,f,battleArt(canvas.dataset.artZone));
   body.querySelector('.side-enemy progress').value=Math.max(0,f.enemy.hp);
   body.querySelector('.side-enemy').classList.toggle('side-telling',f.enemy.windup>0);
   body.querySelector('.side-warning').textContent=f.enemy.windup>0?f.enemy.tell+' · '+f.enemy.windup.toFixed(1)+' 秒':(f.lastEvent?.text||'交戰中');

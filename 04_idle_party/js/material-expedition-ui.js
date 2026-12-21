@@ -2,10 +2,10 @@ import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
 import {DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {MATERIAL_LIMIT,MATERIAL_STAGES,materialStatus} from './material-expeditions.js?v=20261221-R6';
-import {createScene} from './scene.js?v=20261221-29d5';
+import {showDungeonStage,showDungeonFinish} from './dungeon-stage.js?v=20261221-29d6';
 import {cardPortrait} from './card-art.js?v=20261221-R5.1';
 
-import {difficultyFor} from './combat-difficulty.js?v=20261221-29d5';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-29d6';
 import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261221-R6';
 const mounts=new WeakMap();
 const stageArt=id=>'assets/runtime/pic/expedition-battle/'+MATERIAL_STAGES[id].art+'.webp';
@@ -97,6 +97,7 @@ export function showMaterialExpeditions(body,view,perform) {
     });
   }
   const mount=mounts.get(host),status=materialStatus(view),run=view.materialRun;
+  if(showDungeonFinish(host.querySelector('.mat-field canvas'),run))return;
   mount.perform=perform;mount.balance=view.stones;
   host.dataset.revision=status.revision;host.dataset.day=status.today;host.dataset.runId=run?.id??'';
   const key=JSON.stringify([status.today,run?.status==='battle'?null:status.revision,status.roadReady,status.clockBlocked,view.readOnly,view.stones,run?.id,run?.status,Object.values(status.byStage).map(stage=>[stage.remaining,stage.resetsUsed])]);
@@ -113,13 +114,11 @@ export function showMaterialExpeditions(body,view,perform) {
     if(run?.status==='battle' && mount.room!==run.id)body.scrollTop=0;
     mount.room=run?.id;
     mount.key=key;
-    mount.scene=null;
   }
   if (run?.status!=='battle') return;
   const fight=run.fight, waiting=run.remaining<=0,locked=view.readOnly || !waiting;
   const canvas=host.querySelector('canvas');
-  if (!mount.scene) mount.scene=createScene(canvas,{stageArt:stageArt(run.stageId)});
-  mount.scene.render(fight,performance.now()/1000);
+  showDungeonStage(canvas,fight,stageArt(run.stageId));
   host.querySelector('[data-mat-hp]').textContent=Math.max(0,Math.ceil(fight.enemy.hp))+' / '+fight.enemy.maxHp;
   host.querySelector('progress').value=Math.max(0,fight.enemy.hp);
   host.querySelector('[data-mat-round]').textContent=waiting?'第 '+(run.turn+1)+' 回合 · 選擇一名隊員施技，或指揮全隊普攻。':'第 '+run.turn+' 回合交戰中 · '+run.remaining.toFixed(1)+' 秒';

@@ -1,4 +1,4 @@
-import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261221-29d5';
+import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261221-29d6';
 import {DUNGEONS, restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 
 export const SUBLEVELS_PER_DISTRICT = 50;

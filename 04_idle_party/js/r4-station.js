@@ -1,5 +1,5 @@
-import {r4Request} from './r4-account-api.js?v=20261221-29d5';
-import {flushAccountBeforePairing} from './cloud-save.js?v=20261221-29d5';
+import {r4Request} from './r4-account-api.js?v=20261221-29d6';
+import {flushAccountBeforePairing} from './cloud-save.js?v=20261221-29d6';
 
 export function mountR4Station(identity) {
   const el = id => document.getElementById(id);

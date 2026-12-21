@@ -60,10 +60,11 @@ export function addWeapon(state, id) {
   return weapon;
 }
 
-export function grantWeaponDrop(state, elite, random = Math.random) {
-  if (!elite && random() >= 0.2) return null;
+export function grantWeaponDrop(state, boss, random = Math.random) {
+  const patrol = state.enemy?.mechanic === 'patrolCharge';
+  if (!boss && random() >= (patrol ? 0.30 : 0.20)) return null;
   const pick = random();
-  const rarity = elite ? (pick < 0.7 ? 'R' : 'SR') : (pick < 0.8 ? 'N' : 'R');
+  const rarity = boss ? (pick < 0.70 ? 'R' : 'SR') : (pick < (patrol ? 0.70 : 0.80) ? 'N' : 'R');
   return addWeapon(state, selectItem(weaponsByTier.get(rarity),random).id);
 }
 

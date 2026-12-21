@@ -65,8 +65,7 @@ for(const {id} of DIFFICULTIES){
 }
 console.log('PASS 30 monsters, 2000 main encounters and all 9 side/material rooms across 3 difficulties');
 
-// Patrol checkpoints telegraph an interruptible attack. Winning still uses
-// normal checkpoint rewards, even after restoring a mid-cast save.
+// Elite patrols keep checkpoint currency but use a better weapon drop table.
 const {act,simulate,normalizeTraining}=await get('model.js');
 for (const index of [17,34]) {
   const node=mainNode(index,'fixed-district');
@@ -89,13 +88,14 @@ for (const index of [17,34]) {
   loaded.party[0].attackTimer=0;
   const original=Math.random;
   try {
-    Math.random=()=>.99;
+    const rolls=[.25,.75,.1];
+    Math.random=()=>rolls.shift() ?? .99;
     simulate(loaded,.05);
   } finally { Math.random=original; }
   assert.equal(loaded.mainNodeIndex,index+1);
   assert.equal(loaded.coins,coins+7+node.legacyWorldStage);
   assert.equal(loaded.tickets,tickets+1);
-  assert.equal(loaded.lastEvent.weaponDrop,undefined);
+  assert.equal(loaded.lastEvent.weaponDrop.rarity,'R');
   assert.equal(loaded.lastEvent.gearDrop,undefined);
 }
-console.log('PASS patrol charge, restore, interrupt, checkpoint rewards and no guaranteed boss loot');
+console.log('PASS patrol charge, restore, interrupt, checkpoint rewards and improved elite weapon drops');

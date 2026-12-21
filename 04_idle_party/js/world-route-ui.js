@@ -1,4 +1,4 @@
-import {currentMainNode,mainCampaignStatus,mainNode,ELITE_PATROL_LEVELS} from './main-route.js?v=20261221-29d5';
+import {currentMainNode,mainCampaignStatus,mainNode,ELITE_PATROL_LEVELS} from './main-route.js?v=20261221-29d6';
 import {mountRealmAtlas} from './realm-atlas.js?v=20261221-R6';
 import {DUNGEONS,getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
@@ -34,7 +34,7 @@ function regionEntry(region, total, practice) {
   const description=field('p','','route-level-detail');
   description.setAttribute('aria-live','polite');
   const boss=field('h4','第 '+total+' 關首領　'+region.bossName);
-  const patrols=field('p','第 '+ELITE_PATROL_LEVELS.join('、')+' 關精英巡獸 · 蓄力時可打斷');
+  const patrols=field('p','第 '+ELITE_PATROL_LEVELS.join('、')+' 關精英巡獸 · 蓄力時可打斷，30% 機率掉落武器');
   body.append(label,levels,description,patrols,boss,field('p',region.hint));
   let jump;
   if (practice) {

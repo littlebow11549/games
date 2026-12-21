@@ -186,3 +186,9 @@ assert.equal(elite.phase,'march');
 assert.ok(elite.lastEvent.weaponDrop);
 assert.equal(getArmory(elite)[0].count,1);
 console.log('PASS: unified six-rarity weapon banner, every rate band and legacy limited weapon, costs, fail-atomic old requests, featured guarantees, field drops, legacy ownership and combat bonuses.');
+
+const patrol={enemy:{mechanic:'patrolCharge'}};
+for (const [chance,tier,expected] of [[.30,0,null],[.29999,.69999,'N'],[.29999,.70,'R']]) {
+  const sample=[chance,tier,0];
+  assert.equal(grantWeaponDrop(patrol,false,()=>sample.shift())?.rarity ?? null,expected);
+}

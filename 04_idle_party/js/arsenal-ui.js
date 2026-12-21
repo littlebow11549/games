@@ -2,10 +2,10 @@ import {recruitWeek, limitedShare, urShare} from './recruit-week.js?v=weekly1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261221-13b3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-13b3';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-29d6';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261221-29d5';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261221-29d6';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -263,5 +263,5 @@ export function renderArmory(view, selectedHero) {
     bagPanel(view) + '<h3>共用背包</h3>' + (inventory ? '<ul class="kit-inventory">' + inventory + '</ul>' : '<p>背包尚無裝備。</p>') +
     '<details class="ars-rates"><summary>能力與取得方式</summary><p>普攻加成影響普通攻擊。減傷在護盾結算後扣除，每次受擊至少扣 1 點生命。' +
     '同部位替換後，原裝備回到背包。</p><p>旅團行裝可領一次。主線地圖首領與驛站副本會掉落頭飾、披肩、手套、鞋靴或護符。不同通關輪次可取得不同職業的裝備。' +
-    '武器與五個部位的裝備可在武器池抽取。行軍也會掉落武器，普通敵掉落率 20%，首領必掉。</p></details></section>';
+    '武器與五個部位的裝備可在武器池抽取。主線第 17、34 關的精英巡獸有 30% 機率掉落武器，掉落時 N 占 70%、R 占 30%。第 50 關首領必掉 R 或 SR 武器。</p></details></section>';
 }

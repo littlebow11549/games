@@ -8,12 +8,12 @@ import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillMod
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
-import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261221-29d5';
-import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-29d5';
+import {difficultyFor, enemyHitPower, heavyAttackBase} from './combat-difficulty.js?v=20261221-29d6';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-29d6';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
-import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261221-29d5';
+import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261221-29d6';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-13b';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-13b3';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-29d6';
 import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-13b';
 
 const profiles = [
@@ -409,7 +409,7 @@ function win(state) {
     if (hero.level > from) levelUps.push({id:hero.id, name:hero.name, from, to:hero.level});
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
-  // Patrol elites inherit the existing checkpoint reward table.
+  // Only a district boss gets guaranteed weapon and armor drops.
   const bossLoot = state.enemy.elite && state.enemy.mechanic !== 'patrolCharge';
   const drop = grantWeaponDrop(state, bossLoot);
   const dungeon = getWorldDungeon(state);

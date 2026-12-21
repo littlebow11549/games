@@ -1,9 +1,10 @@
+import {dungeonImpact} from './dungeon-impact.js?v=20261221-29d6';
 import {createMonsterArt} from './monster-art.js?v=20261221-art10';
 import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
-import { currentMainNode } from './main-route.js?v=20261221-29d5';
+import { currentMainNode } from './main-route.js?v=20261221-29d6';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -446,6 +447,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     landscapeTravel=NaN;
     previousFrame=-Infinity;
   });
+  let impact, impactRoom;
   const stageImage=stageArt ? new Image() : null;
   let stageReady=false;
   if(stageImage) {
@@ -499,6 +501,12 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
     const walking=state.phase==='march', fighting=state.phase==='battle';
     const lowMotion=reducedMotion?.matches;
+    if(stageArt && (!impact || impactRoom!==state.sideSceneStage)){
+      impact=dungeonImpact();
+      impactRoom=state.sideSceneStage;
+      if(canvas.dataset.artZone==='supply' && dungeon.stageInDungeon===1)monsters.request(dungeon.mobs[1]);
+    }
+    const motion=impact && fighting && state.enemy ? impact.update(state,now,lowMotion) : null;
     const objects=[];
     // The camera stands still for every encounter. Keep terrain and scenery on
     // their own surface so combat frames cost only the handful of live figures.
@@ -600,6 +608,13 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const p=stageArt
         ? [w * ((front ? .34 : .23) + (slot % 2) * .23), h * (front ? .73 : .93), Math.min(h*.095,w*.075)]
         : project(pathX(z)+x,terrainHeight(x,z),z);
+      if(motion){
+        const strike=events.effects.findLast(e=>e.slot===slot && e.type==='attack');
+        const step=!lowMotion && strike ? Math.sin(Math.min(1,(now-strike.t)/.40)*Math.PI) : 0;
+        const reach=front ? .42 : .055;
+        p[0]+=(w*.76-p[0])*step*reach-w*(motion.approach*.19+motion.recoil(slot)*.031);
+        p[1]+=(h*.60-p[1])*step*reach+motion.approach*h*.048;
+      }
       pos[slot]=p;
       objects.push({z,draw:()=>{
         if(state.enemy?.windup>0&&member.row===state.enemy.targetRow){
@@ -628,7 +643,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           const scale=.21;
           c.drawImage(art.image,frame*256,art.direction*256,256,256,-128*scale,-240*scale,256*scale,256*scale);
         } else if(!heroDuty(member.id) ||
-            !drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73)) {
+            !drawMemberSheet(c,member.id,(walking||motion?.approach>0)&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73)) {
           figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
         }
         c.restore();
@@ -648,6 +663,12 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     const ep=stageArt
       ? [w*.72,h*.66,Math.min(h*.080,w*.067)]
       : project(pathX(foeZ)+.1,terrainHeight(.1,foeZ),foeZ);
+    if(motion){
+      const attack=events.effects.findLast(e=>e.type==='enemyAttack'||e.type==='heavy');
+      const rush=attack && !lowMotion ? Math.sin(Math.min(1,(now-attack.t)/.38)*Math.PI) : 0;
+      ep[0]+=w*(.045+.13*motion.approach+.042*motion.recoil(4)-.085*rush);
+      ep[1]+=h*(.025*rush-.04*motion.approach);
+    }
     // New-region bosses occupy the clear outer lane. Approach it gradually so
     // the patrol remains on the same track when the encounter begins.
     if (!stageArt && dungeon.index >= 5) {
@@ -669,6 +690,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         const t=lowMotion?0:now;
         let tellY=ep[1]-s*48;
         c.save();c.translate(ep[0],ep[1]);
+        if(motion?.fall){
+          c.globalAlpha=1-motion.fall*motion.fall;
+          c.translate(w*.06*motion.fall,h*.05*motion.fall);
+          c.rotate(.92*motion.fall);
+        }
         if(sprite){
           const {image,art}=sprite;
           const hover=art.airborne ? ep[2]*(.36+.065*Math.sin(t*3)) : 0;
@@ -802,6 +828,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       }
       c.restore();
     }
+    if(motion)impact.draw(c,pos,ep,w,h,now,lowMotion);
     // Windborne fireflies stay distinct from the larger combat signals.
     for(let j=0;j<9;j++){
       let x=rnd(j,59)*w+(lowMotion?0:Math.sin(now*.42+j)*6),y=(.32+.58*rnd(j,60))*h+(lowMotion?0:Math.sin(now*.26+j)*5);

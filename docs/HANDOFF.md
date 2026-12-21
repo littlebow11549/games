@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[星之旅途｜R6.4 後候選 4／10，29d-4 分頁標題與 29d-5 主線精英巡獸（未發）](handoffs/2026-12-21-star-journey-elite.md)
+[星之旅途｜R6.4 後候選 6／10，29d-4 至 29d-6 分頁標題、精英遭遇與掉落、副本交戰（未發）](handoffs/2026-12-21-star-journey-elite.md)
 
 [星之旅途｜29d-2 一鍵跨裝置接續與 29d-3 兩台登入上限（未發）](handoffs/2026-12-21-star-journey-takeover.md)
 
