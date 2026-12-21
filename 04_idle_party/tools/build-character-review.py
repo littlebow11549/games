@@ -78,13 +78,15 @@ def sheets(rows,out):
         if len(group)==8: cols=4
         layout_rows=math.ceil(len(group)/cols)
         tw,th,margin,gap=312,540,32,14
-        canvas=Image.new('RGB',(2*margin+cols*tw+(cols-1)*gap,132+layout_rows*th+(layout_rows-1)*gap+30),PAPER)
+        content_width=cols*tw+(cols-1)*gap
+        width=max(530,2*margin+content_width)
+        canvas=Image.new('RGB',(width,132+layout_rows*th+(layout_rows-1)*gap+30),PAPER)
         draw=ImageDraw.Draw(canvas)
         draw.text((margin,17),'星之旅途　角色立繪審稿',fill=INK,font=font(34,True))
         draw.text((margin,76),f'{rarity}　／　{len(group)} 位',fill=COLORS[rarity],font=font(22,True))
         draw.line((margin,113,canvas.width-margin,113),fill=BORDER,width=2)
         for i,h in enumerate(group):
-            x=margin+(i%cols)*(tw+gap); y=132+(i//cols)*(th+gap)
+            x=(width-content_width)//2+(i%cols)*(tw+gap); y=132+(i//cols)*(th+gap)
             with Image.open(GAME/h['card']) as art:
                 art.thumbnail((tw,440),Image.Resampling.LANCZOS)
                 canvas.paste(art,(x+(tw-art.width)//2,y))

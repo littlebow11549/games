@@ -7,8 +7,8 @@ import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillMod
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
-import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
+import {difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261221-R5.2-rc1';
+import {currentMainNode, mainNodeStart, legacyCheckpointIndex, newMainCampaign, restoreMainCampaign, mainActiveDifficulty, recordMainClear, requestMainDifficulty, applyPendingMainDifficulty} from './main-route.js?v=20261221-R5.2-rc1';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-13b';
@@ -37,15 +37,41 @@ const legacyStarters = ['pot', 'bear', 'flag', 'medic', 'runner'];
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
 const SEGMENT = 100;
 const MAIN_SKIRMISH_APPROACH_SECONDS = 1.6;
-const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
+export const MAX_HERO_LEVEL = 300;
+const xpNeeded = level => level >= MAX_HERO_LEVEL ? 0 : 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
+
+function normalizeMemberLevel(hero) {
+  if (hero.level > MAX_HERO_LEVEL) {
+    const maxHp = byId[hero.id].baseHp + (MAX_HERO_LEVEL - 1) * 7;
+    hero.hp = hero.hp > 0 ? Math.max(1, Math.round(maxHp * Math.min(1, hero.hp / hero.maxHp))) : 0;
+    hero.maxHp = maxHp;
+    hero.level = MAX_HERO_LEVEL;
+  }
+  if (hero.level === MAX_HERO_LEVEL) hero.xp = 0;
+  hero.xpNext = xpNeeded(hero.level);
+}
 
 // Existing v1 saves store the old linear threshold inside active party members.
 export function normalizeTraining(state) {
+  restoreMainCampaign(state);
   migrateRecruitCopies(state, ROSTER);
   ensureRecruitMileage(state);
   for (const hero of state.party) {
-    hero.xpNext = xpNeeded(hero.level);
+    normalizeMemberLevel(hero);
     if (byId[hero.id]) hero.duty = byId[hero.id].duty;
+    if (hero.level === MAX_HERO_LEVEL) {
+      state.training ??= {};
+      state.training[hero.id] = {level:MAX_HERO_LEVEL, xp:0};
+    }
+  }
+  for (const [id, record] of Object.entries(state.training || {})) {
+    if (record.level < MAX_HERO_LEVEL) continue;
+    record.level = MAX_HERO_LEVEL;
+    record.xp = 0;
+    if (state.trailXpRemainders) delete state.trailXpRemainders[id];
+  }
+  for (const run of [state.sideRun, state.materialRun]) {
+    for (const hero of run?.fight?.party || []) normalizeMemberLevel(hero);
   }
   if (state.xpRemainder > 0) {
     for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
@@ -57,8 +83,9 @@ export function normalizeTraining(state) {
 function makeMember(state, id, slot) {
   const hero = byId[id];
   const record = state.training?.[id] || {level: 1, xp: 0};
-  const maxHp = hero.baseHp + (record.level - 1) * 7;
-  return {...hero, ...record, slot, maxHp, hp: maxHp, xpNext: xpNeeded(record.level),
+  const level = Math.min(record.level, MAX_HERO_LEVEL);
+  const maxHp = hero.baseHp + (level - 1) * 7;
+  return {...hero, level, xp: level === MAX_HERO_LEVEL ? 0 : record.xp, slot, maxHp, hp: maxHp, xpNext: xpNeeded(level),
     cd: 0, cdMax: hero.cd, hold: false, attackTimer: 0.4 + slot * 0.2};
 }
 
@@ -97,7 +124,7 @@ function initialState(dev, initialIds) {
   const state = {version: 1, dev, phase:'march', distance:0, bestDistance:0, party:[],
     training:{}, enemy:null, coins:0, stones:0, drawHistory:[], tickets:dev ? 10 : 0,
     owned:dev ? reviewOwned() : [...initialIds],
-    worldRoute:{stageOffset:0, cleared:[]}, stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
+    worldRoute:{stageOffset:0, cleared:[]}, mainCampaign:newMainCampaign(), stage:1, victories:0, shield:0, mark:0, events:[], seq:0, lastEvent:null, offline:null,
     savedAt:0, xpRemainder:0, coinRemainder:0};
   state.party = initialIds.slice(0, 4).map((id, slot) => makeMember(state, id, slot));
   emit(state, 'march', '遠征小隊出發');
@@ -112,16 +139,23 @@ function emit(state, type, text, slot, targetSlot) {
 }
 
 function giveExperience(state, hero, amount) {
+  if (hero.level >= MAX_HERO_LEVEL) return 0;
   hero.xp += amount;
-  while (hero.xp >= hero.xpNext) {
+  while (hero.level < MAX_HERO_LEVEL && hero.xp >= hero.xpNext) {
     hero.xp -= hero.xpNext;
     hero.level++;
     hero.xpNext = xpNeeded(hero.level);
     hero.maxHp += 7;
     if (hero.hp > 0) hero.hp += 7;
   }
+  if (hero.level === MAX_HERO_LEVEL) {
+    amount -= hero.xp;
+    hero.xp = 0;
+    if (state.trailXpRemainders) delete state.trailXpRemainders[hero.id];
+  }
   state.training ??= {};
   state.training[hero.id] = {level:hero.level, xp:hero.xp};
+  return amount;
 }
 
 function normalAttack(state, hero) {
@@ -134,15 +168,17 @@ export function getTrainingQuote(state, id) {
     return {ok:false, message:'請選擇已招募的隊員'};
   const member = state.party.find(h => h.id === id);
   const hero = member || makeMember(state, id, -1);
-  const cost = hero.xpNext - hero.xp;
+  const atCap = hero.level >= MAX_HERO_LEVEL;
+  const cost = atCap ? 0 : hero.xpNext - hero.xp;
   let message = '';
-  if (state.readOnly) message = '另一個分頁正在遠征';
+  if (atCap) message = '已達等級上限 Lv.' + MAX_HERO_LEVEL;
+  else if (state.readOnly) message = '另一個分頁正在遠征';
   else if (state.phase === 'battle') message = '交戰中，請於整備時訓練';
   else if (state.coins < cost) message = '金幣不足，還差 ' + (cost - state.coins) + ' 枚';
   const attack = normalAttack(state, hero);
   return {ok:true, id, name:hero.name, active:Boolean(member), level:hero.level, xp:hero.xp,
-    xpNext:hero.xpNext, cost, attack, maxHp:hero.maxHp, nextAttack:attack+1,
-    nextMaxHp:hero.maxHp+7, canTrain:!message, message};
+    xpNext:hero.xpNext, cost, attack, maxHp:hero.maxHp, nextAttack:atCap ? attack : attack+1,
+    nextMaxHp:atCap ? hero.maxHp : hero.maxHp+7, atCap, canTrain:!message, message};
 }
 
 export function getMaxTrainingQuote(state, id) {
@@ -171,6 +207,7 @@ export function prepareMaxTraining(state, payload) {
   }
   const next = {...state, party:state.party.map(h => h.id === quote.id ? {...h} : h),
     training:{...state.training}, coins:state.coins - quote.cost};
+  if (state.trailXpRemainders) next.trailXpRemainders = {...state.trailXpRemainders};
   const trainee = next.party.find(h => h.id === quote.id) || makeMember(next, quote.id, -1);
   giveExperience(next, trainee, quote.cost);
   return {ok:true, next, message:trainee.name + ' 升至 Lv.' + trainee.level + '，花費 ' + quote.cost + ' 金幣。'};
@@ -219,13 +256,15 @@ export function encounter(state, forceElite = false) {
   if (node) state.mainNodeIndex = node.index;
   const elite = forceElite || (node ? node.boss : state.stage % 3 === 0);
   const skirmish = node && !elite && !node.legacyCheckpoint;
-  const difficulty = difficultyFor(node ? state.mainDifficulty : state.difficulty);
-  const baseHp = Math.round((elite ? 210 : skirmish ? 10 : 95) * (1 + (state.stage - 1) * 0.38));
+  const difficulty = difficultyFor(node ? mainActiveDifficulty(state) : state.difficulty);
+  // Later laps are optional farming. Keep opponents within the final authored division's ceiling.
+  const combatStage = node ? Math.min(STAGES_PER_CIRCUIT, state.stage) : state.stage;
+  const baseHp = Math.round((elite ? 210 : skirmish ? 10 : 95) * (1 + (combatStage - 1) * 0.38));
   const maxHp = Math.max(6,Math.round(baseHp * difficulty.hp));
   state.phase = 'battle';
   state.auroraBarrier = 0;
   state.enemy = {name:elite ? dungeon.bossName : node?.name ?? dungeon.mobs[dungeon.stageInDungeon - 1],
-    ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage,
+    ...(skirmish ? {skirmish:true} : {}), difficulty:difficulty.id, damageMultiplier:difficulty.damage, combatStage,
     mechanic:elite ? dungeon.mechanic : 'basic', elite, maxHp, hp:maxHp, windup:0,
     heavyTimer:elite ? 2.8 : 0, attackTimer:skirmish ? 2.2 : 1.4, completedCasts:0};
   telegraph(state.enemy);
@@ -241,6 +280,7 @@ function win(state) {
   }
   const route = restoreWorldRoute(state).worldRoute;
   const node = currentMainNode(state);
+  const worldCompleted=recordMainClear(state,node,state.enemy.difficulty);
   // New light encounters advance only the main map. Legacy checkpoints still own all rewards.
   if (state.enemy.skirmish && node && !node.legacyCheckpoint) {
     state.distance = node.distance;
@@ -249,7 +289,9 @@ function win(state) {
     state.shield = 0;
     state.mark = 0;
     state.phase = 'march';
+    applyPendingMainDifficulty(state);
     emit(state,'sublevelClear','小關 ' + node.code + ' 已通過');
+    if (worldCompleted) emit(state,'worldComplete','已經環繞世界一週');
     return;
   }
   const distance = state.stage * SEGMENT;
@@ -260,9 +302,10 @@ function win(state) {
   const xp = 14 + state.stage * 2;
   state.coins += 7 + state.stage;
   const levelUps = [];
+  let allReceived = true;
   for (const hero of state.party) {
     const from = hero.level;
-    giveExperience(state, hero, xp);
+    if (giveExperience(state, hero, xp) !== xp) allReceived = false;
     if (hero.level > from) levelUps.push({id:hero.id, name:hero.name, from, to:hero.level});
     hero.hp = Math.min(hero.maxHp, Math.max(1, hero.hp) + Math.ceil(hero.maxHp * 0.28));
   }
@@ -279,8 +322,9 @@ function win(state) {
   if (node) state.mainNodeIndex = node.index + 1;
   state.victories++;
   delete state.practiceStage;
+  applyPendingMainDifficulty(state);
   const promoted = levelUps.map(hero => hero.name + ' Lv.' + hero.to).join('、');
-  emit(state, 'victory', '路段肅清，每位隊員獲得 ' + xp + ' 經驗' + (promoted ? '。升級：' + promoted : ''));
+  emit(state, 'victory', '路段肅清，' + (allReceived ? '每位隊員獲得 ' + xp + ' 經驗' : '經驗結算至等級上限 Lv.' + MAX_HERO_LEVEL) + (promoted ? '。升級：' + promoted : ''));
   state.lastEvent.levelUps = levelUps;
   if (firstRegionClear) {
     state.lastEvent.regionClear = dungeon.id;
@@ -294,6 +338,7 @@ function win(state) {
     state.lastEvent.weaponDrop = {id:drop.id, name:drop.name, rarity:drop.rarity};
     state.lastEvent.text += '。取得武器：' + drop.name;
   }
+  if (worldCompleted) emit(state,'worldComplete','已經環繞世界一週');
 }
 
 function heal(ally, fraction, casterId) {
@@ -472,7 +517,7 @@ function releaseBossSkill(state, living) {
     const row = living.filter(hero => hero.row === enemy.targetRow);
     const targets = row.length ? row : living;
     for (const hero of targets) {
-      hit(state, hero, 30 + 8 * state.stage);
+      hit(state, hero, 30 + 8 * (enemy.combatStage ?? state.stage));
       if (enemy.mechanic === 'undertow') hero.attackTimer += 1.2;
     }
     emit(state, 'heavy', enemy.name + '・' + enemy.tell, targets[0].slot);
@@ -591,7 +636,8 @@ export function simulate(state, dt) {
     enemy.attackTimer -= dt;
     if (enemy.attackTimer <= 0) {
       const target = targets[(state.seq + state.stage) % targets.length];
-      hit(state, target, enemy.skirmish ? Math.max(1,Math.floor((6 + state.stage * 3) * 0.12)) : 6 + state.stage * 3);
+      const power = 6 + (enemy.combatStage ?? state.stage) * 3;
+      hit(state, target, enemy.skirmish ? Math.max(1,Math.floor(power * 0.12)) : power);
       enemy.attackTimer = 1.65;
       emit(state, 'enemyAttack', enemy.name + ' 擊中' + target.name, target.slot);
     }
@@ -610,12 +656,12 @@ function trainOnTrail(state, seconds) {
 }
 
 function creditTrailExperience(state,hero,gain) {
+  if (hero.level >= MAX_HERO_LEVEL) return 0;
   state.trailXpRemainders ??= {};
   const accumulated = (state.trailXpRemainders[hero.id] || 0) + gain;
   const whole = Math.floor(accumulated + 1e-10);
   state.trailXpRemainders[hero.id] = Math.max(0, accumulated - whole);
-  if (whole) giveExperience(state, hero, whole);
-  return whole;
+  return whole ? giveExperience(state, hero, whole) : 0;
 }
 
 export function advance(state, seconds) {
@@ -724,12 +770,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       delete state.stationShelter;
       return success('繼續原本的遠征。');
     }
-    case 'mainDifficulty': {
-      if (state.readOnly || state.sideBattle) return fail('目前無法調整主線難度');
-      if (!DIFFICULTIES.some(item=>item.id===payload.difficulty)) return fail('請選擇普通、困難或地獄');
-      state.mainDifficulty = payload.difficulty;
-      return success('主線難度：' + difficultyFor(state.mainDifficulty).label + ' · 下一場新戰鬥生效');
-    }
+    case 'mainDifficulty': return requestMainDifficulty(state,payload.difficulty);
     case 'applyDeviceCredits': return applyDeviceCredits(state,payload);
     case 'hold':
     case 'skillMode': {
@@ -800,6 +841,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       state.enemy = null;
       state.shield = state.mark = 0;
       state.party.forEach(refreshCombatMember);
+      applyPendingMainDifficulty(state);
       emit(state, 'march', '重整後再度出發');
       return success('重新出發');
     case 'bannerDraw':
@@ -853,7 +895,7 @@ export function act(state, type, payload = {}, random = Math.random) {
       // Scale a review party to the chosen boss in the isolated review save.
       const reviewLevel = [1, 8, 17, 18, 21, 29, 48, 44, 46, 53][payload.index] + (cycle - 1) * 45;
       for (const h of state.party) {
-        while (h.level < reviewLevel) giveExperience(state, h, h.xpNext - h.xp);
+        while (h.level < Math.min(reviewLevel, MAX_HERO_LEVEL)) giveExperience(state, h, h.xpNext - h.xp);
         refreshCombatMember(h);
         h.attackTimer = 0.4 + h.slot * 0.2;
       }
@@ -863,9 +905,9 @@ export function act(state, type, payload = {}, random = Math.random) {
     }
     case 'skipElite':
       if (!state.dev) return fail('評測模式專用');
-      delete state.practiceStage;
       state.party.forEach(refreshCombatMember);
       state.stage = Math.max(3, Math.ceil(state.stage / 3) * 3);
+      state.practiceStage = state.stage;
       state.distance = SEGMENT * state.stage;
       state.mainNodeIndex = legacyCheckpointIndex(state.stage + (state.worldRoute?.stageOffset || 0));
       encounter(state, true);

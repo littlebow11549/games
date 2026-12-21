@@ -95,8 +95,9 @@ def verify(browser, url):
     panel.locator('.panel-dock [data-destination="draw"]').click()
 
     fund_ten(page)
+    panel.locator('[data-pool-currency="stone"]').click()
     page.evaluate("Math.random = () => 0")
-    panel.locator('[data-stone-draw="10"]').click()
+    panel.locator('#pool-order [data-stone-draw="10"]').click()
     journal.get_by_role("button", name="看全部").first.click()
     tiles = journal.locator(".journal-tile")
     expect(tiles).to_have_count(10)
@@ -135,7 +136,7 @@ def verify(browser, url):
     expect(journal.locator(".journal-cover")).to_have_count(0)
     expect(tiles).to_have_count(10)
     tiles.first.click()
-    expect(journal.locator(".journal-reward")).to_contain_text("取得武器")
+    expect(journal.locator(".journal-reward")).to_have_text(re.compile(r"(守護|輸出|治療|控場|全職) · 普攻 \+\d+"))
     control_contrast(journal.locator(".journal-next"))
     control_contrast(journal.locator(".journal-action"))
     expect(journal.locator("[data-journal-art]")).to_have_count(0)
@@ -146,9 +147,9 @@ def verify(browser, url):
 
     fund_ten(page)
     panel.locator('[data-open="featured"]').first.click()
-    inspect_art(page,panel.locator(".ars-view-hero"))
+    inspect_art(page,panel.locator('.art-trigger[data-view-art="queen"]'))
     page.emulate_media(reduced_motion="no-preference")
-    page.evaluate("Math.random = () => 0.999")
+    page.evaluate("() => { const rolls = [.999, .999]; Math.random = () => rolls.shift() ?? 0; }")
     panel.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()
     expect(journal.locator(".journal-special")).to_be_visible()
     inspect_art(page,journal.locator(".journal-art-open"),hold=True)
@@ -169,12 +170,16 @@ def verify(browser, url):
     page.route("**/"+cards["queen"]["card"],lambda route: route.abort())
     page.reload()
     panel.locator('[data-open="featured"]').first.click()
-    panel.locator(".ars-view-hero").click()
+    trigger = panel.locator('.art-trigger[data-view-art="queen"]')
+    expect(trigger).to_be_visible()
+    # The entry screen legitimately preloads its poster before opening this viewer.
+    portrait_requests.clear()
+    trigger.click()
     expect(page.locator("#card-viewer [data-art-image]")).not_to_be_visible()
     expect(page.locator('#card-viewer [role="status"]')).to_contain_text("無法載入")
     page.locator("#card-viewer [data-art-close]").click()
-    expect(panel.locator(".ars-view-hero")).to_be_focused()
-    hero_ids = ["runner","runner-sr","pot","flag","medic","bear","neon","yaocen","nilo","kuroha","queen","selevna"]
+    expect(panel.locator('.art-trigger[data-view-art="queen"]')).to_be_focused()
+    hero_ids = cards.keys()
     old_requests = [src for src in portrait_requests if "/pic/archive/" in src or "/kuroha-key.webp" in src
                     or any(src.endswith(prefix+hero+".webp") for prefix in ("/pic/","/pic/atlas/") for hero in hero_ids)]
     assert not old_requests, old_requests

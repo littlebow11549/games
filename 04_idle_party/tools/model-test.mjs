@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {currentMainNode,mainNodeStart} from '../js/main-route.js';
 import {createState, advance, act, settleOffline, ROSTER} from '../js/model.js';
 
 const state = createState();
@@ -78,10 +79,12 @@ assert.ok(elite.party[0].hp > unshielded.party[0].hp);
 for (const hero of elite.party) hero.hp = 1;
 elite.enemy.hp = 10000;
 until(elite, () => elite.phase === 'defeat');
-const bank = elite.coins;
+const bank = elite.coins, savedBest = elite.bestDistance;
+const retryDistance = mainNodeStart(elite,currentMainNode(elite));
 assert.ok(act(elite,'retry').ok);
 assert.equal(elite.coins, bank);
-assert.equal(elite.distance, elite.bestDistance);
+assert.equal(elite.distance,retryDistance);
+assert.equal(elite.bestDistance,savedBest);
 assert.ok(elite.party.every(h => h.hp === h.maxHp));
 for (const [hours, xp, coins] of [[8,480,800],[15,720,1200]]) {
   const data = createState();

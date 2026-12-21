@@ -22,7 +22,8 @@ const primary=await openSession(), reader=await openSession();
 assert.equal(reader.snapshot().readOnly,true);
 const current=primary.snapshot();
 const expected=structuredClone(current);
-const {today,revision}=materialStatus(current);
+const {today,revision,byStage}=materialStatus(current);
+const beforeAttempts=byStage.treasury.remaining;
 assert.equal(primary.command('materialStart',{stageId:'treasury',day:today,revision}).ok,true);
 const order=()=>{
   const state=primary.snapshot();
@@ -41,7 +42,7 @@ assert.deepEqual(primary.snapshot().party,expected.party);
 assert.deepEqual(primary.snapshot().trailXpRemainders,expected.trailXpRemainders);
 assert.equal(primary.snapshot().coins,expected.coins);
 assert.equal(primary.snapshot().materialRun.remaining,0);
-assert.equal(primary.snapshot().materialLedger.spent,1);
+assert.equal(materialStatus(primary.snapshot()).byStage.treasury.remaining,beforeAttempts-1);
 assert.equal(order().ok,true);
 const beforePause=structuredClone(primary.snapshot());
 wall+=750;mono+=750;
@@ -73,6 +74,7 @@ assert.ok(report.heroes.every(h=>h.xpGained===offlineRates(preOffline).xpPerHour
 assert.equal(resumed.snapshot().coins,baseline.coins+report.coins);
 assert.deepEqual(resumed.snapshot().materialRun,baseline.materialRun);
 assert.deepEqual(resumed.snapshot().materialLedger,baseline.materialLedger);
+assert.deepEqual(resumed.snapshot().dungeonDaily,baseline.dungeonDaily);
 assert.equal(resumed.snapshot().stage,preOffline.stage);
 const after=structuredClone(resumed.snapshot());
 resumed.tick(1); // An animation timestamp from before the offline settlement.

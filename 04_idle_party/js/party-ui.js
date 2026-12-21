@@ -1,12 +1,12 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R5.1';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-R5.2-rc1';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
 import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261221-R5-review';
+import {getTrainingQuote, getMaxTrainingQuote, MAX_HERO_LEVEL, ROSTER} from './model.js?v=20261221-R5.2-rc1';
 
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-R5-review';
+import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-R5.2-rc1';
 import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261221-R5.1';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
@@ -37,6 +37,11 @@ function renderHealingValue(hero,v) {
     '<ul>'+skills.map(skill=>'<li><b>'+skill.name+'<span>冷卻 '+Math.max(1,skill.cooldown+adjust)+' 秒</span></b><small>'+skill.description+'</small></li>').join('')+'</ul>'+
     '<p><b>'+passive.name+'</b>　'+passive.description+'</p></section>';
 }
+function trainingButtons(id, disabled) {
+  const state = disabled ? ' disabled' : '';
+  return '<button type="button" data-quick-single="'+id+'"'+state+'>升一級</button>'+
+    '<button type="button" data-quick-train="'+id+'"'+state+'>一鍵升級</button>';
+}
 function renderHeroDetail(v,hero,q,expanded,overlay=false) {
   const owned=q.ok;
   const blocked=v.readOnly || v.phase==='battle' || v.sideRun?.status==='battle' || v.materialRun?.status==='battle';
@@ -56,7 +61,7 @@ function renderHeroDetail(v,hero,q,expanded,overlay=false) {
     '<h3 id="hero-detail-title" tabindex="-1">'+hero.name+'</h3><small>'+(owned?'Lv.'+q.level+' · '+collection:'尚未招募')+'</small></div>'+
     '<button type="button" data-close-hero-detail aria-label="關閉角色詳情">×</button></header>'+
     (owned?'<div class="hero-detail-quick atlas-commands" aria-label="角色快捷操作">'+
-      '<button type="button" data-quick-train="'+hero.id+'"'+(blocked||!q.canTrain?' disabled':'')+'>一鍵養成</button>'+
+      trainingButtons(hero.id,blocked||!q.canTrain)+
       '<button type="button" data-quick-gear="'+hero.id+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>'+
       '<p class="hero-detail-quick-note" data-quick-receipt role="status">'+quickReason+'</p>':'')+
     power+(overlay?renderHealingValue(hero,v):'')+(owned?'<section class="hero-detail-stars" aria-label="突破 '+stars+' 星"><header><h4>目前突破</h4><strong>'+stars+
@@ -91,7 +96,7 @@ function renderRole07(v,hero,q,expanded) {
       '<section class="role07-skills" aria-label="角色招式"><h4>角色技能</h4><div class="role07-skill-row">'+talent.map(skill=>'<button type="button" aria-label="'+e(skill.name)+'" aria-pressed="false" data-role-skill="'+e(skill.id)+'" data-role-skill-name="'+e(skill.name)+'">'+
       (renderSkillIcon(hero.id,skill.id)||'<span aria-hidden="true">'+role07Mark[skill.id]+'</span>')+'</button>').join('')+
       '</div><p data-role-skill-name-readout aria-live="polite"></p></section></div><p data-role-tab-panel="pet" hidden class="role07-pet">靈寵位置預留</p></div>'+
-    (owned?'<div class="role07-actions"><button type="button" data-quick-train="'+e(hero.id)+'"'+(blocked||!q.canTrain?' disabled':'')+'>一鍵養成</button><button type="button" data-quick-gear="'+e(hero.id)+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>':'')+
+    (owned?'<div class="role07-actions">'+trainingButtons(e(hero.id),blocked||!q.canTrain)+'<button type="button" data-quick-gear="'+e(hero.id)+'"'+(blocked?' disabled':'')+'>一鍵裝備</button></div>':'')+
     '</div></div>'+
     (owned?renderRoleEquipmentRail(v,hero,blocked)+'<p class="role07-receipt" data-quick-receipt role="status">'+e(reason ?? '')+'</p>':'<p class="role07-receipt">尚未招募，沒有突破進度或穿戴裝備。</p>')+
     renderHealingValue(hero,v)+
@@ -144,26 +149,28 @@ export function mountTraining(root, view, preferredId, session) {
     const q=getTrainingQuote(v,selected);
     if(!q.ok)return;
     const hero=ROSTER.find(h=>h.id===selected);
+    if(q.atCap) pending=null;
     const signature=[selected,q.level,q.xp,q.attack,q.maxHp,q.canTrain,q.message,v.coins,v.rates.xpPerHour,pending?.id,receipt].join('|');
     if(signature===last)return;
     last=signature;
     root.querySelector('.train-hero').innerHTML=portraitHeader(hero,q,v);
-    const goal=[10,30,60,100,150,180,200].find(l=>l>q.level) || (Math.floor(q.level/50)+1)*50;
+    const goal=[10,30,60,100,150,180,200,250,MAX_HERO_LEVEL].find(l=>l>q.level);
     const rate=v.rates.xpPerHour * (1 + starPassives(v,hero.id).idleXp);
-    const target = pending?.targetLevel ?? q.level + 1;
+    const target = pending?.targetLevel ?? Math.min(q.level + 1, MAX_HERO_LEVEL);
     const confirmation = pending?.levels
       ? '連升 ' + num(pending.levels) + ' 級至 Lv.' + num(target) + '，花費 ' + num(pending.cost) +
         ' 金幣（餘額 ' + num(pending.balance - pending.cost) + '）。'
       : pending ? '花費 ' + num(pending.cost) + ' 金幣，讓' + hero.name + '升到 Lv.' + target + '？' : '';
     const bulkButton = '<button class="train-buy" data-train-max ' +
       (q.canTrain ? '' : 'disabled') + '>一鍵升級</button>';
-    detail.innerHTML='<div class="atlas-title"><h3>升級進度</h3><b>Lv. '+num(q.level)+' → '+num(target)+'</b></div>'+
-      '<progress aria-label="角色升級經驗" max="'+q.xpNext+'" value="'+q.xp+'"></progress><div class="train-progress"><span>'+num(q.xp)+' / '+num(q.xpNext)+' 經驗</span><span>里程目標 Lv.'+num(goal)+'</span></div>'+
-      '<div class="train-stats"><div><small>普攻</small><b>'+num(q.attack)+' → '+num(pending?.targetAttack ?? q.nextAttack)+'</b></div><div><small>最大生命</small><b>'+num(q.maxHp)+' → '+num(pending?.targetMaxHp ?? q.nextMaxHp)+'</b></div></div>'+
-      '<p class="train-info">'+(!q.active?'候補可用金幣訓練，上陣後開始累積熟路經驗。':rate?'上陣歷練每小時 +'+num(rate)+' 經驗。離線最多累積 12 小時。':'通過第一座 100 m 路碑，解鎖掛網與離線歷練。')+'</p>'+
+    const stat = (value,next) => q.atCap ? num(value) : num(value)+' → '+num(next);
+    detail.innerHTML='<div class="atlas-title"><h3>升級進度</h3><b>Lv. '+(q.atCap?num(q.level)+' · 滿級':stat(q.level,target))+'</b></div>'+
+      (q.atCap?'':'<progress aria-label="角色升級經驗" max="'+q.xpNext+'" value="'+q.xp+'"></progress><div class="train-progress"><span>'+num(q.xp)+' / '+num(q.xpNext)+' 經驗</span><span>里程目標 Lv.'+num(goal)+'</span></div>')+
+      '<div class="train-stats"><div><small>普攻</small><b>'+stat(q.attack,pending?.targetAttack ?? q.nextAttack)+'</b></div><div><small>最大生命</small><b>'+stat(q.maxHp,pending?.targetMaxHp ?? q.nextMaxHp)+'</b></div></div>'+
+      '<p class="train-info">'+(q.atCap?'已達本期等級上限，仍可透過突破或裝備提升戰力。':!q.active?'候補可用金幣訓練，上陣後開始累積熟路經驗。':rate?'上陣歷練每小時 +'+num(rate)+' 經驗。離線最多累積 12 小時。':'通過第一座 100 m 路碑，解鎖掛網與離線歷練。')+'</p>'+
       '<div class="train-wallet">持有金幣 <b>'+num(v.coins)+'</b></div>'+
       (pending?'<div class="train-confirm"><p>'+confirmation+'</p><button data-train-approve>確認升級</button><button data-train-cancel>取消</button></div>':
-      '<button class="train-buy" data-train-request '+(q.canTrain?'':'disabled')+'>訓練升一級　◆ '+num(q.cost)+'</button>'+bulkButton+(q.message?'<small class="train-reason">'+q.message+'</small>':''));
+      '<button class="train-buy" data-train-request '+(q.canTrain?'':'disabled')+'>升一級'+(q.atCap?'':'　◆ '+num(q.cost))+'</button>'+bulkButton+(q.message?'<small class="train-reason">'+q.message+'</small>':''));
     summary.textContent=receipt;
   }
   select.onchange=()=>{selected=select.value;pending=null;receipt='';update(session.snapshot());};

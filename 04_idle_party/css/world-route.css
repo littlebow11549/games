@@ -22,3 +22,20 @@
 #panel .main-route-difficulty {display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--sj-title,#f9df9f);font-weight:700}
 #panel .main-route-difficulty select {min-height:44px;min-width:104px;padding:4px 10px;border:1px solid var(--sj-focus,#e8b2d2);border-radius:7px;background:var(--sj-surface,#302238);color:var(--sj-text,#fff3f9);font:inherit}
 #panel .main-route-difficulty-help {margin:5px 0 0;font-size:12px}
+.world-route-heading,.world-route-detail {min-width:0}
+#panel .route-page-label {display:flex;align-items:center;gap:10px;color:var(--sj-muted);font-size:.8rem}
+.route-page-label select {min-height:44px;padding:4px 8px;border:1px solid var(--sj-line);border-radius:6px;background:var(--sj-raised);color:var(--sj-text);font:inherit}
+.route-levels {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:5px 0 8px}
+#panel .route-levels button {margin:0;min-width:0;padding:2px;min-height:44px;border-radius:5px;font-variant-numeric:tabular-nums}
+#panel .route-levels button[data-status=cleared] {color:var(--sj-title)}
+#panel .route-levels button[data-status=current] {background:var(--sj-primary);color:var(--sj-on-primary)}
+#panel .route-levels button[aria-pressed=true] {border:2px solid var(--sj-focus)}
+#panel .world-route-detail .route-level-detail {margin:4px 0 10px;color:var(--sj-title)}
+.route-standings {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px;margin:8px 0 4px}
+.route-standings div {padding:5px 4px;border:1px solid var(--sj-line);border-radius:4px;text-align:center}
+.route-standings dt {color:var(--sj-muted);font-size:.72rem}
+.route-standings dd {margin:0;color:var(--sj-text);font-size:clamp(.68rem,2.9vw,.79rem);white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel .world-route-heading .route-world-complete:not([hidden]) {
+  display:block;margin:8px 0;padding:8px 10px;border:1px solid var(--sj-title);border-radius:6px;
+  background:var(--sj-raised);color:var(--sj-title);font:700 1rem/1.5 var(--sj-display)
+}

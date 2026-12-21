@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途 下一批候選｜六項調整、主線全通提示與 300 級驗收](handoffs/2026-12-21-star-journey-campaign.md)
+
 [星之旅途 R5.1｜36 人名冊、23 人重繪、21 把武器](handoffs/2026-12-21-star-journey-r51.md)
 
 [星之旅途・第五季與隨機開局](handoffs/2026-12-21-star-journey-r5.md)

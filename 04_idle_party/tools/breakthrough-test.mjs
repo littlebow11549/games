@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {act, advance, createState, getTrainingQuote, normalizeTraining, ROSTER, settleOffline} from '../js/model.js';
-import {drawStarLabel, getBreakthrough, renderBreakthrough} from '../js/breakthrough.js';
+import {getBreakthrough, renderBreakthrough} from '../js/breakthrough.js';
 import {renderDrawResults} from '../js/shop-ui.js';
 
 const hero = ROSTER.find(h => h.id === 'pot');
@@ -18,10 +18,13 @@ for (let index = 1; index <= 11; index++) {
     draws.push(act(state,'draw',{},alwaysFirst));
   }
 }
-assert.deepEqual(draws.map(d=>d.breakthrough.stars),[1,2,3,4,4,5,5,6,6,7,7]);
-assert.deepEqual(draws.map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9,10,11]);
+assert.deepEqual(draws.slice(0,10).map(d=>d.breakthrough.stars),[1,2,3,4,4,5,5,6,6,7]);
+assert.deepEqual(draws.slice(0,10).map(d=>d.breakthrough.copies),[1,2,3,4,5,6,7,8,9,10]);
 assert.equal(draws[9].breakthrough.unlocked,'引路星');
-assert.equal(draws[10].breakthrough.unlocked,null);
+assert.equal(draws[10].breakthrough,undefined);
+assert.equal(draws[10].converted,true);
+assert.equal(draws[10].gold,20);
+assert.equal(state.recruitCopies.pot,10);
 assert.equal(state.coins,11*20);
 for (const id of ['queen','selevna']) {
   const limited = ROSTER.find(profile => profile.id === id);
@@ -33,7 +36,7 @@ for (const id of ['queen','selevna']) {
 assert.equal(getBreakthrough(state,hero).passives.length,6);
 assert.match(renderBreakthrough(state,hero),/7 星 · 滿突/);
 assert.match(renderDrawResults({ok:true,results:[draws[9]]}),/突破 7 星 · 引路星/);
-assert.equal(drawStarLabel(draws[10].breakthrough),'7 星滿突');
+assert.match(renderDrawResults({ok:true,results:[draws[10]]}),/滿突折算 · \+20 金幣/);
 const ten=createState();
 ten.stones=1600;
 const batch=act(ten,'stoneDraw',{count:10},alwaysFirst);

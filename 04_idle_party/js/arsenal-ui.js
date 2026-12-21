@@ -4,7 +4,7 @@ import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-13b';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {ROSTER} from './model.js?v=20261221-R5-review';
+import {ROSTER} from './model.js?v=20261221-R5.2-rc1';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -79,7 +79,7 @@ function lastResult(name, heroPool, id) {
 export function renderBannerHistory(view,kind) {
   const heroPool=kind==='featured';
   const records = [[view.bannerHistory?.[kind],heroPool?'本池上次結果':'武器池上次結果']];
-  if (!heroPool) records.push([view.bannerHistory?.limited,'舊限定武器池紀錄']);
+  if (!heroPool) records.push([view.bannerHistory?.limited,'合併前的武器抽取紀錄']);
   return records.filter(([history])=>Array.isArray(history?.names)).map(([history,label])=>
     '<section class="ars-history"><h4>'+label+'</h4><ul>'+
     history.names.map((name,i)=>lastResult(name,heroPool,history.ids?.[i])).join('')+'</ul></section>').join('');

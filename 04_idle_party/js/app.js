@@ -1,35 +1,35 @@
 import {confirmSpend} from './transaction-confirm.js?v=20261216-audit-v1';
-import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
+import {renderFieldEnemyPower} from './field-power.js?v=20261221-R5.2-rc1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
-import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R5-review';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-R5.2-rc1';
+import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R5.2-rc1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R5.2-rc1';
 import {seasonKeys} from './season.js?v=20261221-R5-review';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R5-review';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R5.2-rc1';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R5.1';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R5.2-rc1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R5.1';
-import {mountPartyDrag} from './party-drag.js?v=20261221-R5-review';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R5.2-rc1';
+import {mountPartyDrag} from './party-drag.js?v=20261221-R5.2-rc1';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b';
-import {renderBannerPanel, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R5.1';
-import {openSession} from './session.js?v=20261221-R5-review';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R5.1';
+import {renderBannerPanel, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R5.2-rc1';
+import {openSession} from './session.js?v=20261221-R5.2-rc1';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R5.2-rc1';
 import {createEntry, timeAway} from './entry.js?v=20261221-R5.1';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-R5-review';
-import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
+import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-R5.2-rc1';
+import {showWorldRoute} from './world-route-ui.js?v=20261221-R5.2-rc1';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-R5.1';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-R5.1';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-R5.1';
-import {createScene} from './scene.js?v=20261221-R5.1';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-R5.2-rc1';
+import {createScene} from './scene.js?v=20261221-R5.2-rc1';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -123,8 +123,9 @@ function paint(view) {
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第 ' + dungeon.cycle + ' 輪 ・ 野外 ' + (dungeon.index + 1) + ' / ' + DUNGEONS.length;
   if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
-  if (lastDistance !== view.bestDistance) {
-    storyProgress = getStoryProgress(view.bestDistance);
+  const storyDistance=mainStoryDistance(view);
+  if (lastDistance !== storyDistance) {
+    storyProgress = getStoryProgress(storyDistance);
     const part = storyProgress.parts.find(item => item.id === storyProgress.currentPartId);
     const chapter = part.chapters.at(-1);
     el('story-current').previousElementSibling.textContent = '主線手記 · ' + storyVolumes[part.id];
@@ -132,7 +133,7 @@ function paint(view) {
     el('story-excerpt').textContent = chapter.body;
     if (lastChapter && lastChapter !== chapter.id) notice('主線手記已更新 · ' + chapter.title);
     lastChapter = chapter.id;
-    lastDistance = view.bestDistance;
+    lastDistance = storyDistance;
   }
   if (!started && view.bestDistance > 0) setCover(dungeon.name, '上次已通過 ' + money(view.bestDistance) + ' m。小隊正等你繼續行軍。', '繼續遠征　→', false);
   el('stones').textContent = money(view.stones);
@@ -207,7 +208,9 @@ function paint(view) {
   battleSkills?.update(view,playing && !view.sideRun);
   if(lastEventSeq!==null && started && !view.readOnly){
     for (const e of view.events || []) {
-      if(e.seq<=lastEventSeq || e.type!=='victory')continue;
+      if(e.seq<=lastEventSeq)continue;
+      if(e.type==='worldComplete') notice(e.text,el('panel').open ? el('panel') : document.body);
+      if(e.type!=='victory')continue;
       const ups=e.levelUps || [];
       const drop=e.weaponDrop;
       if(!ups.length&&!drop)continue;
@@ -272,7 +275,7 @@ function paint(view) {
     const powerState=partyV2&&dialogMode==='roster'?JSON.stringify([view.recruitCopies,view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts]):'';
     const signature = dialogMode === 'story'
       ? [dialogMode, lastChapter, readingPart, readingChapter].join('|')
-      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.bestDistance].join('|');
+      : [dialogMode,slot,inspectId,detailOpen,detailState,powerState,sort,showUnowned,inventory,dialogMode==='daily'?[dailyRewardDay(),view.dailyRewards?.count,view.coins]:'',dialogMode==='roster'?view.party.map(h=>h.level):'',view.party.map(h=>h.id),view.owned,view.phase,view.tickets,view.readOnly,view.rates.xpPerHour,view.offline?.seconds,view.stones,selectedPack,receipt,view.stage,view.mainNodeIndex,view.mainDifficulty,view.pendingMainDifficulty,view.bestDistance].join('|');
     if (signature !== dialogSignature) {
       drawDialog(view);
       dialogSignature = dialogMode === 'story' ? [dialogMode, lastChapter, readingPart, readingChapter].join('|') : signature;
@@ -280,7 +283,7 @@ function paint(view) {
   }
 }
 
-const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；每個主線地區有 100 小關。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也能在各隊員的招式頁切換自動、留招、手動。銅角遺衛蓄力時，可從隊員的「招式」選擇已就緒的技能。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
+const help = '<div class="copy"><p>按「開始遠征」後，小隊會自動走向路碑並與巡獸交戰。首次清除每 100 m 里程碑，可得 1 張里程券；主線共十部，每部有 50 個戰鬥關卡。主線手記按里程解鎖，節數另計。</p><p>四人會自動普攻。點「招式」可施放兩個小招與大招，首次通過 200 m 解鎖自動施放，也能在各隊員的招式頁切換自動、留招、手動。銅角遺衛蓄力時，可從隊員的「招式」選擇已就緒的技能。</p><p>行軍中或敗退時可換入同排隊員。擊敗敵人自動升級，離開後的收益依最後通過的路段計算。</p></div>';
 function drawStory(container) {
   const progress = storyProgress;
   const part = progress.parts.find(item => item.id === (readingPart || progress.currentPartId));
@@ -445,7 +448,7 @@ function drawDialog(v) {
   if(dialogMode==='camp'){
     const o=v.offline ?? v.lastOffline;
     b.innerHTML='<div class="copy"><p>已通過 <strong>'+money(v.bestDistance)+' m</strong>。每人每小時基礎 <strong>'+v.rates.xpPerHour+' 經驗</strong>，隊伍累積 <strong>'+v.rates.coinsPerHour+' 金幣</strong>。最多存滿 12 小時。</p>'+
-    (o?'<p>上次離線 '+timeAway(o.awaySeconds ?? o.seconds)+'，計入 '+timeAway(o.seconds)+(o.capped ? '（已達 12 小時上限）' : '')+'。全隊 +'+money(o.coins)+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+'（'+h.xp+'/'+h.xpNext+'）'+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
+    (o?'<p>上次離線 '+timeAway(o.awaySeconds ?? o.seconds)+'，計入 '+timeAway(o.seconds)+(o.capped ? '（已達 12 小時上限）' : '')+'。全隊 +'+money(o.coins)+' 金幣，已入帳。</p>'+o.heroes.map(h=>'<p>'+h.name+'　Lv.'+h.from+' → '+h.to+'　經驗 +'+(h.xpGained??o.xpPerHero)+(h.xpNext===0?'（滿級）':'（'+h.xp+'/'+h.xpNext+'）')+'</p>').join(''):'<p>'+(v.bestDistance?'下次回到遊戲時，會在這裡列出離隊期間的成長。':'通過第一座路碑後解鎖離線養成。')+'</p>')+'</div>';return;
   }
   if(dialogMode==='roster'){
 
@@ -583,7 +586,7 @@ function renderPartyOverlay(body,v){
   if(dirty){
     const focused=modal.contains(document.activeElement)?document.activeElement:null;
     const focusKey=focused?.closest('[data-detail-fold]')?.dataset.detailFold;
-    const action=['data-close-hero-detail','data-quick-train','data-quick-gear'].find(key=>focused?.hasAttribute(key));
+    const action=['data-close-hero-detail','data-quick-train','data-quick-single','data-quick-gear'].find(key=>focused?.hasAttribute(key));
     const scroll=modal.scrollTop;
     const r07State=modal.open&&modal.querySelector('.role07')?.dataset.inspected===inspectId?captureRole07(modal):{};
     modal.innerHTML=next;
@@ -741,28 +744,30 @@ document.addEventListener('click',async event=>{
     detail?.focus({preventScroll:true});
     detail?.closest('.hero-detail')?.scrollIntoView({block:'start'});
   }
-  else if (btn.dataset.quickTrain || btn.dataset.quickGear) {
-    const id=btn.dataset.quickTrain || btn.dataset.quickGear;
+  else if (btn.dataset.quickTrain || btn.dataset.quickSingle || btn.dataset.quickGear) {
+    const single=Boolean(btn.dataset.quickSingle);
+    const id=btn.dataset.quickSingle || btn.dataset.quickTrain || btn.dataset.quickGear;
     const view=session.snapshot();
     if (dialogMode!=='roster' || !detailOpen || id!==inspectId || !view.owned.includes(id) ||
         view.readOnly || view.phase==='battle' || view.sideRun?.status==='battle' || view.materialRun?.status==='battle') return;
     let result;
-    if (btn.dataset.quickTrain) {
-      const quote=getMaxTrainingQuote(view,id);
-      if (!quote.ok || !quote.canTrain || !quote.levels) return;
-      const accepted=await confirmSpend({title:'確認一鍵養成？',subject:quote.name,
-        outcome:'升至 Lv. '+money(quote.targetLevel),cost:quote.cost,balance:quote.balance,
+    if (single || btn.dataset.quickTrain) {
+      const quote=single ? getTrainingQuote(view,id) : getMaxTrainingQuote(view,id);
+      if (!quote.ok || !quote.canTrain) return;
+      const accepted=await confirmSpend({title:single?'確認升一級？':'確認一鍵升級？',subject:quote.name,
+        outcome:'升至 Lv. '+money(single?quote.level+1:quote.targetLevel),cost:quote.cost,balance:view.coins,
         currency:'金幣',action:'確認養成',trigger:btn});
       if(!accepted || dialogMode!=='roster' || !el('panel').open || !detailOpen || inspectId!==id)return;
       const updated=session.snapshot();
       if(updated.sideRun?.status==='battle' || updated.materialRun?.status==='battle')return;
-      result=session.command('trainMax',quote);
+      result=session.command(single?'train':'trainMax',quote);
     } else {
       result=session.command('autoEquip',{heroIds:[id]});
     }
     rosterQuickReceipt={id,message:result.message};
     paint(session.snapshot());
-    const fresh=el('panel-body').querySelector(btn.dataset.quickTrain?'[data-quick-train]':'[data-quick-gear]');
+    const selector=single?'[data-quick-single]':btn.dataset.quickTrain?'[data-quick-train]':'[data-quick-gear]';
+    const fresh=el('panel-body').querySelector(selector);
     (fresh&&!fresh.disabled?fresh:el('hero-detail-title'))?.focus({preventScroll:true});
   }
   else if(btn.hasAttribute('data-close-hero-detail')){
@@ -886,7 +891,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-R5-review').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-R5.2-rc1').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){

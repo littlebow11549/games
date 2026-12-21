@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {act, advance, createState, getTrainingQuote} from '../js/model.js';
 
+import {legacyCheckpointIndex} from '../js/main-route.js';
+
 const state = createState();
 state.coins = 50;
 const front = state.party[0];
@@ -41,6 +43,9 @@ for(const [id,extra] of [['pot',{phase:'battle'}],['pot',{readOnly:true}],['pot'
   assert.deepEqual(trial,original);
 }
 const fight=createState();
+// Begin at the first XP-paying milestone. Intermediate skirmishes award route progress.
+fight.mainNodeIndex=legacyCheckpointIndex(1);
+fight.distance=100;
 for(let i=0;i<600&&fight.victories===0;i++)advance(fight,.05);
 assert.equal(fight.victories,1);
 assert.equal(fight.lastEvent.type,'victory');
