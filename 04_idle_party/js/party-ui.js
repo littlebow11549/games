@@ -1,12 +1,12 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-17b';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-13b';
 import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
 import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-17b';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261221-17b';
+import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261221-13b';
 
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-17b';
+import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-13b';
 import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261221-17b';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};

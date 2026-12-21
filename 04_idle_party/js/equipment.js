@@ -1,18 +1,7 @@
-import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261221-17b';
+import {addWeapon, assignOwnedCopy, getStockRows} from './arsenal.js?v=20261221-13b';
 
-export const GEAR_SLOTS = [
-  {id:'head', label:'頭飾'}, {id:'cloak', label:'披肩'}, {id:'hands', label:'手套'},
-  {id:'boots', label:'鞋靴'}, {id:'charm', label:'護符'}
-];
-const designs = [
-  ['courier-cap','飛郵風帽',1,0], ['wayfarer-cape','驛路斗篷',0,2], ['brass-glove','銅扣護手',1,1],
-  ['trail-boots','踏霧短靴',0,1], ['trail-compass','引航羅盤',2,0],
-  ['plume-beret','赤羽獵帽',0,2], ['red-scarf','霞翼領巾',2,0], ['duelist-glove','紫鋼鬥手',3,0],
-  ['silver-greaves','銀翼長靴',1,1], ['crystal-ward','晶露護符',0,3]
-];
-export const GEAR = designs.map(([id,name,attack,guard], index) => ({
-  id, name, attack, guard, slot:GEAR_SLOTS[index % 5].id, rarity:index < 5 ? 'N' : 'R', art:index
-}));
+import {GEAR, GEAR_SLOTS} from './equipment-catalog.js?v=20261221-13b';
+export {GEAR, GEAR_SLOTS} from './equipment-catalog.js?v=20261221-13b';
 const byId = new Map(GEAR.map(item => [item.id,item]));
 
 function addGear(state,item) {
@@ -27,17 +16,17 @@ export function grantGear(state,id) {
 }
 
 export function grantDungeonGear(state, dungeonIndex, clearNumber = 1) {
-  if (state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= GEAR.length
+  if (state.readOnly || !Number.isInteger(dungeonIndex) || dungeonIndex < 0 || dungeonIndex >= 10
       || !Number.isSafeInteger(clearNumber) || clearNumber < 1) return null;
-  return addGear(state,GEAR[(dungeonIndex + (clearNumber % 2 === 0 ? 5 : 0)) % GEAR.length]);
+  return addGear(state,GEAR[(dungeonIndex + ((clearNumber-1) % 4) * GEAR_SLOTS.length) % GEAR.length]);
 }
 
 export function claimGearKit(state) {
   if (state.readOnly || state.gearKitClaimed) return {ok:false,message:'目前無法領取行裝。'};
   addWeapon(state,'trail-knife');
-  for (const item of GEAR.slice(0,5)) addGear(state,item);
+  for (const item of GEAR.filter(item => item.duty === 'guard')) addGear(state,item);
   state.gearKitClaimed = true;
-  return {ok:true,message:'已收到驛路短刀與五件旅團行裝。'};
+  return {ok:true,message:'已收到驛路短刀與五件守護行裝，守護隊員可穿戴全套。'};
 }
 
 export function getGearStock(state) {

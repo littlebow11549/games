@@ -1,4 +1,5 @@
 """Exercise the normal roster, shop and summon flows at two mobile sizes."""
+import argparse
 import functools
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +18,13 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def saved(page):
-    return page.evaluate('JSON.parse(localStorage.getItem("idle_party.save.season-r3.v1"))')
+    return page.evaluate("""() => {
+        const uid = document.getElementById('entry-public-uid').textContent.match(/SJ-[0-9A-F]{16}/)?.[0];
+        const key = new URLSearchParams(location.search).get('preview') === '1'
+            ? 'idle_party.save.preview.season-r3.v1' : 'idle_party.save.season-r4.v1.' + uid;
+        const saved = JSON.parse(localStorage.getItem(key));
+        return saved?.snapshot ?? saved;
+    }""")
 
 
 def check_layout(page):
@@ -218,23 +225,39 @@ def shop_and_summon(page):
     art_ids = page.locator("#panel .result-landing [data-view-art]").evaluate_all(
         "buttons => buttons.map(button => button.dataset.viewArt)")
     assert art_ids == history["ids"]
-    for kind in ["weapon", "limited"]:
-        page.locator(f'.atlas-tabs [data-open="{kind}"]').click()
+    return equip_weapon_draws(page, draws["stones"])
+
+
+def equip_weapon_draws(page, balance):
+    panel = page.locator('#panel:modal')
+    expect(panel.locator('.atlas-tabs [data-open="limited"]')).to_have_count(0)
+    # A fixed roll gives the striker's sling, so its compatibility stays deterministic.
+    page.evaluate('Math.random=()=>0.30')
+    for number in (1, 2):
+        panel.locator('.atlas-tabs [data-open="weapon"]').click()
         check_current(page, "draw")
-        page.locator(f'[data-banner-kind="{kind}"][data-banner-count="1"]').click()
+        panel.locator('[data-banner-kind="weapon"][data-banner-count="1"]').click()
+        reveal = page.locator('.summon-journal:modal')
         reveal.get_by_role("button", name="完成").click()
-        expect(result_cards).to_have_count(1)
-        expect(result_cards.locator(".journal-mini-name")).to_have_text(saved(page)["bannerHistory"][kind]["names"][0])
+        results = panel.locator('.result-landing [data-journal-index]')
+        expect(results).to_have_count(1)
+        state = saved(page)
+        history = state["bannerHistory"]["weapon"]
+        assert history["ids"] == ["flint-sling"]
+        expect(results.locator(".journal-mini-name")).to_have_text(history["names"][0])
+        assert state["stones"] == balance - 160 * number
         check_layout(page)
-    assert saved(page)["stones"] == 21280
-    assert sum(saved(page)["weaponCounts"].values()) == 2
-    dock.locator('[data-destination="roster"]').click()
-    page.locator('#panel-body [data-open="armory"]').click()
+    assert saved(page)["weaponCounts"]["flint-sling"] == 2
+    panel.locator('.panel-dock [data-destination="march"]').click()
+    page.locator('.station-trigger').click()
+    page.locator('#station-menu [data-open="armory"]').click()
     check_current(page, "roster")
     page.locator("[data-armory-hero]").select_option("runner")
-    row = page.locator(".kit-inventory [data-armory-row]").first
-    copy = row.locator("[data-equip-weapon]").get_attribute("data-equip-weapon")
-    row.locator("[data-equip-weapon]").click()
+    row = page.locator('.kit-inventory [data-kit-item="flint-sling"]')
+    expect(row).to_have_attribute("data-compatible", "true")
+    button = row.locator("[data-equip-weapon]")
+    copy = button.get_attribute("data-equip-weapon")
+    button.click()
     assert saved(page)["equippedWeapons"]["runner"] == copy
     check_layout(page)
     return copy
@@ -301,7 +324,28 @@ def check(browser, base, width, height):
         context.close()
 
 
+def check_weapon_flow(browser, base, width, height):
+    # This scenario uses only the private preview wallet and needs no populated games hub.
+    with browser.new_context(viewport={"width":width,"height":height}, has_touch=True, reduced_motion="reduce") as context:
+        page = context.new_page()
+        page.goto(base + '/04_idle_party/?preview=1&screen=shop')
+        register_for_test(page)
+        page.locator('[data-pack="vial"]').click()
+        page.locator('[data-confirm-pack="vial"]').click()
+        expect(page.locator('.stone-wallet')).to_contain_text('480')
+        page.locator('.panel-dock [data-destination="draw"]').click()
+        copy = equip_weapon_draws(page, 480)
+        page.reload()
+        expect(page.locator('#entry-go')).to_be_enabled()
+        state = saved(page)
+        assert state['stones'] == 160 and state['equippedWeapons']['runner'] == copy
+        print(f'PASS {width}×{height}: two weapon pulls, correct balance, compatible sling, armory and reload')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--weapons', action='store_true', help='Run only the dedicated 13b weapon scenario.')
+    scenario = check_weapon_flow if parser.parse_args().weapons else check
     root = Path(__file__).resolve().parents[2]
     handler = functools.partial(QuietHandler, directory=str(root))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
@@ -311,7 +355,7 @@ def main():
                 browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or which("chromium"))
                 try:
                     for width, height in [(320, 568), (390, 844)]:
-                        check(browser, f"http://127.0.0.1:{server.server_port}", width, height)
+                        scenario(browser, f"http://127.0.0.1:{server.server_port}", width, height)
                 finally:
                     browser.close()
         finally:

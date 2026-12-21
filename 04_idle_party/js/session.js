@@ -1,9 +1,9 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 import {seasonKeys,removeRetiredMemories} from './season.js?v=20261216-r4';
-import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-17b';
-import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-17b';
-import {enforceBag} from './bag.js?v=20261221-17b';
-import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-17b';
+import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261221-13b';
+import {tickSide, sideCommand} from './side-expeditions.js?v=20261221-13b';
+import {enforceBag} from './bag.js?v=20261221-13b';
+import {createState, reviewOwned, advance, act, settleOffline, offlineRates, normalizeTraining, prepareMaxTraining} from './model.js?v=20261221-13b';
 import {prepareDailyClaim} from './daily-rewards.js?v=20261215-R3.3';
 
 // On secure origins the browser immediately releases this lock when a tab closes.

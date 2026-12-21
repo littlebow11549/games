@@ -1,4 +1,4 @@
-"""Check four draw pools on five viewport sizes using an isolated R3 save and real controls."""
+"""Check three draw pools on five viewport sizes using an isolated preview save and real controls."""
 import json
 import os
 from functools import partial
@@ -12,8 +12,8 @@ from registration_fixture import isolate_device_endpoints, register_for_test
 
 
 SIZES = [(320, 568), (390, 844), (768, 1024), (1366, 768), (667, 375)]
-POOLS = ('draw', 'featured', 'weapon', 'limited')
-SAVE = 'idle_party.save.season-r3.v1'
+POOLS = ('draw', 'featured', 'weapon')
+SAVE = 'idle_party.save.preview.season-r3.v1'
 EVIDENCE = os.getenv('DRAW_LAYOUT_EVIDENCE')
 
 
@@ -32,7 +32,7 @@ def wallet(page):
 
 
 def install_funds(page, base):
-    page.goto(base)
+    page.goto(base + '?preview=1')
     register_for_test(page)
     page.goto(base + 'js/model.js')
     page.evaluate("""key => {
@@ -41,7 +41,7 @@ def install_funds(page, base):
         state.tickets = 1;
         localStorage.setItem(key, JSON.stringify(state));
     }""", SAVE)
-    page.goto(base)
+    page.goto(base + '?preview=1')
     page.locator('#entry-go').click()
     page.locator('#game-dock [data-destination=draw]').click()
     page.evaluate('Math.random = () => 0.30')
@@ -193,9 +193,14 @@ def run_case(page, size):
     panel = page.locator('#panel:modal')
     geometry = []
     seen_rarities = set()
+    assert panel.locator('.atlas-tabs [data-open]').evaluate_all(
+        'tabs=>tabs.map(t=>t.dataset.open)'
+    ) == list(POOLS)
     for pool in POOLS:
         tab = panel.locator(f'.atlas-tabs [data-open="{pool}"]').first
         tab.click()
+        if pool == 'draw':
+            panel.locator('[data-pool-currency="stone"]').click()
         first, ten = pool_button(panel, pool, 1), pool_button(panel, pool, 10)
         check_portrait_frame(panel, f'{size} {pool} purchase')
         initial = [measurable(first, f'{size} {pool} initial one'),
@@ -218,14 +223,15 @@ def run_case(page, size):
             viewer = page.locator('#card-viewer:modal')
             expect(viewer).to_be_visible()
             check_portrait_frame(viewer, f'{size} original card art')
-            viewer.locator('[data-art-zoom]').click()
-            check_portrait_frame(viewer, f'{size} enlarged original card art')
+            art = viewer.locator('[data-art-image]')
+            expect(art).to_be_visible()
+            assert art.evaluate('image=>image.naturalWidth===1024 && image.naturalHeight===1536')
             if size == (390, 844):
                 for rotated_width, rotated_height in ((844,390),(390,844)):
                     page.set_viewport_size({'width':rotated_width,'height':rotated_height})
                     page.evaluate('new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
                     check_portrait_frame(viewer, f'{rotated_width}x{rotated_height} rotated card art')
-                    expect(viewer).to_have_attribute('data-zoomed','true')
+                    expect(art).to_be_visible()
             page.keyboard.press('Escape')
             expect(original).to_be_focused()
         check_rarity_art(journal, width, seen_rarities)
@@ -263,7 +269,7 @@ def run_case(page, size):
         })
     assert seen_rarities == {'N','R','SR','SSR','UR','RAINBOW'}, (size, seen_rarities)
     panel.locator('.panel-dock [data-destination=expeditions]').click()
-    expect(panel.locator('.story-entry')).to_be_visible()
+    expect(panel.locator('[data-side-start]').first).to_be_visible()
     panel.locator('.panel-dock [data-destination=draw]').click()
     expect(panel.locator('.atlas-tabs')).to_be_visible()
     return geometry
@@ -290,10 +296,19 @@ def main():
                     errors=[]
                     page.on('pageerror', lambda error: errors.append(str(error)))
                     isolate_device_endpoints(page)
-                    install_funds(page,base)
-                    report.append({'width':width,'height':height,'pools':run_case(page,(width,height))})
+                    if width < 800 and width > height:
+                        page.goto(base + '?preview=1')
+                        expect(page.locator('#portrait-lock:modal')).to_be_visible()
+                        capture(page, f'{width}x{height}-orientation-lock')
+                        page.set_viewport_size({'width':height,'height':width})
+                        expect(page.locator('#portrait-lock:modal')).to_have_count(0)
+                        report.append({'width':width,'height':height,'guard':'rotate-to-portrait'})
+                        print(f'PASS {width}x{height}: landscape guard clears on rotation',flush=True)
+                    else:
+                        install_funds(page,base)
+                        report.append({'width':width,'height':height,'pools':run_case(page,(width,height))})
+                        print(f'PASS {width}x{height}: three pools, both actions and ten visible results',flush=True)
                     assert not errors,errors
-                    print(f'PASS {width}x{height}: four pools, both actions and ten visible results',flush=True)
                 finally:
                     context.close()
         finally:

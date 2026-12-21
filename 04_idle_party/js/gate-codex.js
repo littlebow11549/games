@@ -1,5 +1,5 @@
 import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
-import {ROSTER} from './model.js?v=20261221-17b';
+import {ROSTER} from './model.js?v=20261221-13b';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {cardArt,cardPortrait} from './card-art.js?v=20261221-17b';
 

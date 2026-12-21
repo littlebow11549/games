@@ -1,88 +1,181 @@
-"""Exercise six equipment slots from the title and reload an upgraded v1 save."""
-import functools
-import os
+"""Run the normal R4 entry with an isolated account holding pre-duty equipment."""
+from decimal import Decimal
+from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from os import environ
 from pathlib import Path
 from shutil import which
 from threading import Thread
-from registration_fixture import register_for_test
-from playwright.sync_api import sync_playwright, expect
+from urllib.parse import urlparse
+
+from playwright.sync_api import expect, sync_playwright
+from registration_fixture import isolate_device_endpoints, register_for_test
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
+class Files(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
 
-def verify(browser, base, width):
-    context = browser.new_context(viewport={"width": width, "height": 844}, has_touch=True)
-    page = context.new_page()
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
+def capture(page, name):
+    if directory := environ.get("EQUIPMENT_EVIDENCE"):
+        target = Path(directory)
+        target.mkdir(exist_ok=True, parents=True)
+        page.screenshot(path=target/(name+".png"), animations="disabled")
+
+
+def check(browser, base, width, height):
+    ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+    page=ctx.new_page()
+    page.set_default_timeout(6500)
+    errors=[]
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    ctx.route("**/*", lambda r:r.continue_() if urlparse(r.request.url).hostname=="127.0.0.1" else r.abort())
+    isolate_device_endpoints(page)
     page.goto(base)
     register_for_test(page)
-    page.wait_for_function("localStorage.getItem('idle_party.save.season-r3.v1')")
-    # Edit the legacy save between sessions so the outgoing writer cannot overwrite the fixture.
-    page.goto(base + "js/card-art.js")
-    page.evaluate("""() => {
-        const saved = JSON.parse(localStorage.getItem('idle_party.save.season-r3.v1'));
-        saved.weaponCounts={'copper-lance':1};
-        saved.equippedWeapons={pot:'copper-lance:1'};
-        delete saved.recruitCopies;
-        localStorage.setItem('idle_party.save.season-r3.v1',JSON.stringify(saved));
-    }""")
+    key=page.wait_for_function(r"""() => Object.keys(localStorage).find(k=>
+        /^idle_party\.save\.season-r4\.v1\.SJ-[0-9A-F]{16}$/.test(k) &&
+        JSON.parse(localStorage[k])?.version>0)""").json_value()
+    # Leave the game so only this synthetic fixture sets up the pre-upgrade save.
+    page.goto(base+"js/model.js")
+    page.evaluate("""async key => {
+        const cache=JSON.parse(localStorage[key]),state=cache.snapshot;
+        const {GEAR,WEAPON_LIST}=await import(new URL('equipment-catalog.js',location.href));
+        Object.assign(state,{stones:1760,weaponCounts:Object.fromEntries(WEAPON_LIST.map(w=>[w.id,1])),
+          gearCounts:Object.fromEntries(GEAR.map(w=>[w.id,1])),equippedWeapons:{pot:'copper-lance:1'},
+          equippedGear:{},recruitMileage:{permanent:99,featured:199},featuredGuaranteed:true,
+          bannerHistory:{weapon:{names:['驛路短刀'],ids:['trail-knife']},limited:{names:['回聲星杖'],ids:['well-scepter']}}});
+        state.owned.push('forge-tortoise');
+        cache.dirty=true;cache.serial++;
+        localStorage.setItem(key,JSON.stringify(cache));
+    }""",key)
+
     page.goto(base)
     page.locator("#entry-go").click()
-    page.get_by_role("button",name="帶隊出發").click()
+    if page.get_by_role("button", name="帶隊出發").is_visible():
+        page.get_by_role("button", name="帶隊出發").click()
     page.locator("#pause").click()
-    page.locator('[data-open="station"]').click()
+    page.locator(".station-trigger").click()
     page.locator('#station-menu [data-open="armory"]').click()
-    expect(page.locator(".kit-header p")).to_contain_text("裝備 1 / 6 件")
-    expect(page.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
-    page.locator('[data-gear-kit]').click()
-    for item in ["courier-cap","wayfarer-cape","brass-glove","trail-boots","trail-compass"]:
-        page.locator('.kit-inventory [data-equip-gear="'+item+':1"]').click()
-    expect(page.locator(".kit-header p")).to_contain_text("裝備 6 / 6 件")
-    page.locator("[data-armory-hero]").select_option("bear")
-    page.locator('.kit-inventory [data-equip-gear="courier-cap:1"]').click()
-    expect(page.locator('[data-kit-slot="head"]')).to_contain_text("飛郵風帽")
-    page.locator("[data-armory-hero]").select_option("pot")
-    page.locator('.kit-inventory [data-equip-gear="courier-cap:1"]').click()
-    page.reload()
-    page.locator("#entry-go").click()
-    page.locator("#pause").click()
-    page.locator('[data-open="station"]').click()
-    page.locator('#station-menu [data-open="armory"]').click()
-    expect(page.locator(".kit-header p")).to_contain_text("裝備 6 / 6 件")
-    expect(page.locator('[data-gear-kit]')).to_have_count(0)
-    expect(page.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
-    assert page.locator("#panel-body").evaluate("(p)=>p.scrollWidth<=p.clientWidth+1")
-    assert page.evaluate("localStorage.getItem('idle_party.save.preview.season-r3.v1')") is None
-    assert page.evaluate("typeof window.__dev") == "undefined"
-    page.locator('[data-kit-slot="head"] button').click()
-    expect(page.locator(".kit-header p")).to_contain_text("裝備 5 / 6 件")
-    page.locator('.kit-inventory [data-equip-gear="courier-cap:1"]').click()
-    expect(page.locator(".kit-header p")).to_contain_text("裝備 6 / 6 件")
-    if os.getenv("EQUIPMENT_SCREENSHOT") and width==390:
-        page.locator("#panel-body").evaluate("p=>p.scrollTop=0")
-        page.screenshot(path=os.environ["EQUIPMENT_SCREENSHOT"])
-    assert not errors, errors
-    context.close()
+    panel=page.locator("#panel")
+    stock=panel.locator(".kit-inventory")
+    head=panel.locator(".kit-header p")
+    hero=panel.locator("[data-armory-hero]")
+    expect(head).to_contain_text("1 / 6")
+    expect(panel.locator('[data-kit-slot="weapon"]')).to_contain_text("銅脈長槍")
+    expect(stock.locator('[data-kit-item="copper-lance"]')).to_contain_text("舊版穿戴")
+    expect(stock.locator('[data-kit-item="tuning-fork"] button')).to_have_count(0)
+    art=stock.locator("[data-kit-item] img")
+    async_decode="""async images=>Promise.all(images.map(async node=>{
+        const art=new Image();art.src=node.src;await art.decode();
+        return [node.closest('[data-kit-item]').dataset.kitItem,art.naturalWidth,art.naturalHeight];
+    }))"""
+    dimensions=art.evaluate_all(async_decode)
+    assert len(dimensions)==41 and all(w>0 and h>0 for _,w,h in dimensions),dimensions
+    assert len({id for id,w,h in dimensions})==41
+    for member,weapon,duty in [("pot","halo-aegis","守護"),("runner","comet-saber","輸出"),
+                                ("medic","spring-harp","治療"),("flag","eclipse-gong","控場")]:
+        hero.select_option(member)
+        expect(head).to_contain_text(duty)
+        # Manual equipment, then auto-equipping all six, followed by a universal weapon.
+        specific=stock.locator('[data-kit-item="'+weapon+'"]')
+        specific.get_by_role("button").click()
+        expect(panel.locator('[data-kit-slot="weapon"] button')).to_have_count(1)
+        panel.locator('[data-auto-equip="'+member+'"]').click()
+        expect(head).to_contain_text("6 / 6")
+        rainbow=stock.locator('[data-kit-item="prism-astrolabe"]')
+        if rainbow.get_by_role("button").count():
+            rainbow.get_by_role("button").click()
+        expect(panel.locator('[data-kit-slot="weapon"]')).to_contain_text("四象星儀")
+        panel.locator("#panel-body").evaluate("p=>p.scrollTop=0")
+        if member=="flag":
+            capture(page,f"{width}-控場裝備全職武器")
+        specific.get_by_role("button").click()
+        expect(panel.locator('[data-kit-slot="weapon"] [data-equip-weapon]')).to_have_attribute("data-equip-weapon",weapon+":1")
+        panel.locator("#panel-body").evaluate("p=>p.scrollTop=0")
+        if width==390 or member=="pot":
+            capture(page,f"{width}-{duty}六槽")
+        if member=="flag":
+            rainbow.get_by_role("button").click()
+            expect(panel.locator('[data-kit-slot="weapon"]')).to_contain_text("四象星儀")
+    # Rejected offers never generate a button; a transfer moves the actual copy.
+    hero.select_option("pot")
+    expect(stock.locator('[data-kit-item="copper-lance"] button')).to_have_count(0)
+    expect(stock.locator('[data-kit-item="copper-lance"]')).to_contain_text("職業不符")
+    hero.select_option("forge-tortoise")
+    stock.locator('[data-kit-item="courier-cap"] button').click()
+    hero.select_option("pot")
+    expect(panel.locator('[data-kit-slot="head"]')).to_contain_text("空位")
+    stock.locator('[data-kit-item="courier-cap"] button').click()
+    expect(panel.locator('[data-kit-slot="head"]')).to_contain_text("飛郵風帽")
+
+    # Both public bookmarks now open the same pool; the old records remain visible.
+    page.goto(base+"?screen=limited")
+    expect(panel).to_have_attribute("data-screen","weapon")
+    expect(panel.locator('.atlas-tabs [data-open="weapon"]')).to_have_count(1)
+    expect(panel.locator('.atlas-tabs [data-open="limited"]')).to_have_count(0)
+    expect(panel.locator('.ars-history')).to_have_count(2)
+    panel.locator(".ars-rates summary").click()
+    odds=panel.locator("[data-weapon-odds]")
+    expect(odds).to_have_count(21)
+    values=odds.locator("strong").all_text_contents()
+    assert sum(Decimal(v.strip("%")) for v in values)==100,values
+    for weapon in ["tide-glaive","well-scepter","prism-astrolabe"]:
+        expect(panel.locator('[data-weapon-odds="'+weapon+'"]')).to_have_count(1)
+    odds.first.scroll_into_view_if_needed()
+    capture(page,f"{width}-武器池機率")
+    panel.locator(".ars-rates summary").click()
+    panel.locator('#panel-body').evaluate("p=>p.scrollTop=0")
+    capture(page,f"{width}-武器池")
+
+    page.evaluate("Math.random=()=>0.9999")
+    panel.locator('[data-banner-count="1"][data-banner-kind="weapon"]').click()
+    journal=page.locator('.summon-journal')
+    expect(journal.locator(".journal-name")).to_have_text("四象星儀")
+    expect(journal.locator(".journal-reward")).to_contain_text("全職")
+    capture(page,f"{width}-彩虹單抽")
+    journal.get_by_role("button",name="完成").click()
+    page.goto(base+"?screen=weapon")
+    expect(panel).to_have_attribute("data-screen","weapon")
+    page.evaluate("Math.random=()=>0.01")
+    panel.locator('[data-banner-count="10"][data-banner-kind="weapon"]').click()
+    if journal.locator(".journal-skip").is_visible():
+        journal.locator(".journal-skip").click()
+    expect(journal.locator(".journal-tile")).to_have_count(10)
+    expect(journal.locator('[data-repeat-count="1"]')).to_be_disabled()
+    expect(journal.locator('[data-repeat-count="10"]')).to_be_disabled()
+    capture(page,f"{width}-十連")
+    journal.get_by_role("button",name="完成").click()
+    page.goto(base+"?screen=weapon")
+    expect(panel.locator('[data-banner-count="1"]')).to_be_disabled()
+    expect(panel.locator('[data-banner-count="10"]')).to_be_disabled()
+    state=page.evaluate("k=>JSON.parse(localStorage[k]).snapshot",key)
+    assert state["stones"]==0
+    assert sum(state["weaponCounts"].values())==32
+    assert state["weaponCounts"]["prism-astrolabe"]==2
+    assert state["equippedWeapons"]["flag"]=="prism-astrolabe:1",state["equippedWeapons"]
+    assert state["recruitMileage"]=={"permanent":99,"featured":199} and state["featuredGuaranteed"] is True
+    assert state["bannerHistory"]["limited"]["ids"]==["well-scepter"]
+    assert len(state["bannerHistory"]["weapon"]["ids"])==10
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('#panel-body').scrollWidth<=document.querySelector('#panel-body').clientWidth+1")
+    assert page.evaluate("typeof window.__dev")== "undefined"
+    assert not errors,errors
+    ctx.close()
 
 
-if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[2]
-    server = ThreadingHTTPServer(("127.0.0.1",0), functools.partial(QuietHandler,directory=str(root)))
-    thread = Thread(target=server.serve_forever,daemon=True)
-    thread.start()
-    try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=which("chromium") or which("google-chrome"),
-                                         args=["--no-sandbox"])
-            for width in [320,390]:
-                verify(browser,f"http://127.0.0.1:{server.server_port}/04_idle_party/",width)
-            browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
-    print("PASS: 320/390px title-to-armory flow, preserved weapon-only save, six slots, transfer, unequip, reload and preview save isolation.")
+if __name__=="__main__":
+    root=Path(__file__).resolve().parents[1]
+    with ThreadingHTTPServer(("127.0.0.1",0),partial(Files,directory=str(root))) as server:
+        thread=Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(executable_path=which("chromium") or which("google-chrome"))
+                for size in [(320,568),(390,844)]:
+                    check(browser,f"http://127.0.0.1:{server.server_port}/",*size)
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join()
+    print("PASS: normal R4 mobile UI, old save, four duties, manual/auto/transfer, legacy route, six rarities, full odds, single and ten draws.")

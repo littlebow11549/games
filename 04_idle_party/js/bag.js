@@ -1,7 +1,8 @@
+import {canEquipItem} from './equipment-catalog.js?v=20261221-13b';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261221-17b';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-17b';
+import {WEAPON_LIST} from './arsenal.js?v=20261221-13b';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-13b';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
@@ -112,6 +113,7 @@ const classWeights = {guardian:{attack:1, guard:3}, striker:{attack:3, guard:1},
 export const heroClass = id => dutyClass[heroDuty(id)] || 'support';
 
 export function itemScore(heroId, item) {
+  if (!canEquipItem(heroId,item)) return 0;
   const w = classWeights[heroClass(heroId)];
   return (item.attack || 0) * w.attack + (item.guard || 0) * w.guard;
 }
@@ -127,7 +129,19 @@ export function autoEquip(state, heroIds) {
   for (const family of families(state)) {
     const owners = family.slot === 'weapon' ? state.equippedWeapons : (state.equippedGear[family.slot] ??= {});
     const before = Object.fromEntries(targets.map(id => [id, owners[id]]));
-    for (const id of targets) delete owners[id];
+    // Pre-season equipment can remain in place until an explicit swap or unequip.
+    // Keep those copies out of the allocation pool, even when both owners are targets.
+    const open = new Set(targets.filter(id => {
+      const key = before[id];
+      if (typeof key !== 'string') return true;
+      const [itemId, number] = key.split(':');
+      const oldItem = family.items.find(item => item.id === itemId);
+      const copy = Number(number);
+      const valid = oldItem && Number.isSafeInteger(copy) && copy > 0 &&
+        key === itemId + ':' + copy && copy <= (family.counts[itemId] || 0);
+      return !valid || canEquipItem(id,oldItem);
+    }));
+    for (const id of open) delete owners[id];
     // Pool of copies the targets may use: everything not worn by someone else.
     const pool = [];
     for (const item of family.items) {
@@ -135,7 +149,6 @@ export function autoEquip(state, heroIds) {
       const taken = new Set(equippedCopies(owners, item.id).map(([,key]) => key));
       for (let copy = 1; copy <= count; copy++) if (!taken.has(item.id + ':' + copy)) pool.push({item, key:item.id + ':' + copy});
     }
-    const open = new Set(targets);
     while (open.size && pool.length) {
       let best = null;
       for (const heroId of open) for (const entry of pool) {

@@ -3,32 +3,32 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-17b';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-13b';
 import {seasonKeys} from './season.js?v=20261216-r4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-17b';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-13b';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-17b';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-13b';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-17b';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-17b';
-import {mountPartyDrag} from './party-drag.js?v=20261221-17b';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-13b';
+import {mountPartyDrag} from './party-drag.js?v=20261221-13b';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261221-17b';
-import {renderBannerPanel, renderArmory, renderCharacterPoolHero} from './arsenal-ui.js?v=20261221-17b';
-import {openSession} from './session.js?v=20261221-17b';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-17b';
+import {getBannerInfo} from './arsenal.js?v=20261221-13b';
+import {renderBannerPanel, renderArmory, renderCharacterPoolHero, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b';
+import {openSession} from './session.js?v=20261221-13b';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-13b';
 import {createEntry, timeAway} from './entry.js?v=20261221-17b';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-17b';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-13b';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
 import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-17b';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-17b';
-import {mountHeroGuide} from './archive-ui.js?v=20261221-17b';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-13b';
 import {createScene} from './scene.js?v=20261221-17b';
 
 const el = id => document.getElementById(id);
@@ -78,7 +78,7 @@ try {
   const savedTarget=localStorage.getItem(targetKey);
   if (savedTarget && getBannerInfo('featured',Date.now(),savedTarget)) featuredTarget=savedTarget;
 } catch {}
-const pools={draw:'常駐角色',featured:'限定角色',weapon:'常駐武器',limited:'限定武器'};
+const pools={draw:'常駐角色',featured:'限定角色',weapon:'武器池'};
 function poolTabs(active){
   return '<nav class="atlas-tabs" aria-label="選擇招募池">'+Object.entries(pools).map(([k,label])=>'<button data-open="'+k+'" aria-pressed="'+(active===k)+'">'+label+'</button>').join('')+'</nav>';
 }
@@ -419,7 +419,7 @@ function drawDialog(v) {
   if (dialogMode === 'archive') { if (!b.firstElementChild || b.dataset.content !== 'archive') { b.replaceChildren(); mountHeroGuide(b,guideHeroId); b.dataset.content='archive'; } return; }
   delete b.dataset.content;
   if (dialogMode === 'armory') { b.innerHTML = renderArmory(v,armoryHero); return; }
-  if (['weapon','limited','featured'].includes(dialogMode)) {
+  if (['weapon','featured'].includes(dialogMode)) {
     b.innerHTML=poolTabs(dialogMode)+renderBannerPanel(v,dialogMode,Date.now(),featuredTarget,result?.context.pool!==dialogMode);
     if (result?.context.pool===dialogMode) {
       b.querySelector('.ars-history')?.remove();
@@ -430,14 +430,14 @@ function drawDialog(v) {
   if (dialogMode === 'shop') { b.innerHTML = renderShop(v, selectedPack, receipt); return; }
   if (dialogMode === 'history') {
     const history = v.drawHistory || [];
-    b.innerHTML = '<p class="copy">保存在此裝置的最近 50 抽，由新到舊排列。</p>' +
+    b.innerHTML = '<p class="copy">最近 50 次角色招募，由新到舊排列。</p>' +
       (history.length ? '<ol class="wish-history">' + history.map(entry => {
         const hero = ROSTER.find(h=>h.id===entry.id);
         if (!hero) return '';
         return '<li><b>' + hero.rarity + '　' + hero.name + '</b><small>' + (entry.currency==='ticket'?'里程券':entry.currency==='featured'?'限定角色 · 星石':'星石') +
           ' · ' + (entry.duplicate?duplicateGoldLabel(entry):'首次招募') + '</small><button type="button" aria-haspopup="dialog" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖">看大圖</button></li>';
-      }).join('') + '</ol>' : '<p class="copy">尚無已記錄的招募。</p>') +
-      '<button class="quiet" data-open="draw">返回星圖招募</button>'; return;
+      }).join('') + '</ol>' : '<p class="copy">尚無角色招募紀錄。</p>') +
+      renderBannerHistory(v,'weapon') + '<button class="quiet" data-open="return-pool">返回卡池</button>'; return;
   }
   if (dialogMode === 'story') { drawStory(b); return; }
   if (dialogMode === 'maps') { showWorldRoute(b,v,dev); return; }
@@ -605,9 +605,10 @@ function openPanel(type,heroId=null){
   el('pool-order').replaceChildren();
   if(type==='station')void syncDevice();
   if(type==='return-pool')type=chosenPool;
+  if(type==='limited')type='weapon';
   if(Object.hasOwn(pools,type))chosenPool=type;
   trainer=null;
-  const titles={daily:'每日補給',expeditions:'獨立副本',material:'素材副本',training:'隊員養成',armory:'隊員裝備',weapon:'武器招募',limited:'限定武器',featured:'限定角色',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'角色圖鑑'};
+  const titles={daily:'每日補給',expeditions:'獨立副本',material:'素材副本',training:'隊員養成',armory:'隊員裝備',weapon:'武器池',featured:'限定角色',station:'驛站',roster:'調整編隊',draw:'星圖招募',camp:'離線養成',help:'操作說明', story:'主線手記', maps:'遠征地圖', shop:'星石商城', history:'招募紀錄', archive:'角色圖鑑'};
   if(!session)return;
   if (type === 'draw') drawCurrency = (session.snapshot().tickets ?? 0) > 0 ? 'ticket' : 'stone';
   if (type === 'story') { readingPart = ''; readingChapter = ''; }
@@ -879,7 +880,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261221-17b').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-13b').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -975,7 +976,7 @@ async function boot(){
   paint(session.snapshot());
   entry.update(session.snapshot());
   const firstScreen=search.get('screen');
-  if (!el('memory-reset-dialog').open && ['roster','shop','draw','daily','expeditions','material','armory','training','archive','camp'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
+  if (!el('memory-reset-dialog').open && ['roster','shop','draw','featured','weapon','limited','daily','expeditions','material','armory','training','archive','camp'].includes(firstScreen) && entry.previewPanel()) openPanel(firstScreen);
   requestAnimationFrame(frame);
 }
 boot().catch(error=>{

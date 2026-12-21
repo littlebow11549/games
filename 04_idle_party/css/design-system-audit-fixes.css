@@ -37,7 +37,7 @@ dialog.summon-journal .journal-guide {
 }
 #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body .atlas-tabs {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 5px;
 }
 #panel:is([data-screen="draw"],[data-screen="featured"],[data-screen="weapon"],[data-screen="limited"]) #panel-body .atlas-tabs button {

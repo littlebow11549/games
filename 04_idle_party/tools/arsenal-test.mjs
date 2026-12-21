@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {act, advance, createState, getTrainingQuote, ROSTER} from '../js/model.js';
-import {getArmory, getBannerInfo, grantWeaponDrop, drawBanner} from '../js/arsenal.js';
+import {getArmory, getBannerInfo, grantWeaponDrop, drawBanner, WEAPON_LIST} from '../js/arsenal.js';
 import {renderBannerPanel, renderArmory} from '../js/arsenal-ui.js';
 
 const first = Date.parse('2026-12-14T00:00:00+08:00');
@@ -9,15 +9,44 @@ const mockRecruit = (_state, hero) => ({hero, duplicate:false});
 function scheduled(state, kind, count, random, now=first, bannerId=getBannerInfo(kind, now).id) {
   return drawBanner(state, {kind,count,bannerId}, random, ROSTER, mockRecruit, now);
 }
-const expected = {weapon:['astral-bow','astral-bow'],limited:['tide-glaive','well-scepter'],featured:['queen','queen']};
-for (const [kind,ids] of Object.entries(expected)) {
-  const current = getBannerInfo(kind, first);
-  assert.equal(current.featured.id, ids[0]);
-  assert.equal(getBannerInfo(kind, next-1).featured.id, ids[0]);
-  assert.equal(getBannerInfo(kind, next).featured.id, ids[1]);
-  assert.equal(getBannerInfo(kind, next+next-first).featured.id, ids[0]);
-  assert.equal(current.rates.reduce((sum,tier) => sum+tier.rate, 0), 100);
+const infoWeapon = getBannerInfo('weapon', first);
+const rates = {N:50, R:35, SR:10, SSR:4, UR:0.9, RAINBOW:0.1};
+assert.deepEqual(Object.fromEntries(infoWeapon.rates.map(({rarity,rate})=>[rarity,rate])), rates);
+assert.equal(infoWeapon.rates.reduce((sum,tier)=>sum+tier.rate,0), 100);
+assert.equal(getBannerInfo('limited', first), null);
+for (const date of [first, next-1, next, next+next-first]) {
+  assert.equal(getBannerInfo('weapon',date).id, 'weapon');
+  assert.equal(getBannerInfo('featured',date).featured.id, 'queen');
 }
+const allRolls = new Set();
+let cumulative = 0;
+const individual = createState();
+individual.stones = 20000;
+for (const [rarity, rate] of Object.entries(rates)) {
+  const band = WEAPON_LIST.filter(item=>item.rarity===rarity);
+  assert.deepEqual(new Set(band.map(item=>item.duty)), new Set(rarity==='RAINBOW' ? ['all'] : ['guard','attack','heal','control']));
+  assert.equal(band.length, rarity==='RAINBOW' ? 1 : 4);
+  const shown=infoWeapon.rates.find(tier=>tier.rarity===rarity).items;
+  assert.deepEqual(new Set(shown.map(item=>item.id)),new Set(band.map(item=>item.id)));
+  for(const item of shown) assert.equal(item.percent,rate/band.length);
+  const tierRoll = (cumulative+rate/2)/100;
+  cumulative += rate;
+  const drawn = [];
+  for (let i=0;i<band.length;i++) {
+    const rolls=[tierRoll,(i+0.5)/band.length];
+    const result=scheduled(individual,'weapon',1,()=>rolls.shift());
+    assert.equal(result.results.length,1);
+    const reward=result.results[0];
+    assert.equal(reward.rewardType,'weapon');
+    assert.equal(reward.weapon.rarity,rarity);
+    drawn.push(reward.weapon.id);
+    allRolls.add(reward.weapon.id);
+  }
+  assert.deepEqual(drawn.sort(),band.map(w=>w.id).sort());
+}
+assert.equal(individual.stones,20000-160*21);
+assert.ok(['tide-glaive','well-scepter','astral-bow'].every(id=>allRolls.has(id)));
+assert.equal(allRolls.size,WEAPON_LIST.length);
 assert.equal(getBannerInfo('missing'), null);
 const old = createState();
 assert.deepEqual(getArmory(old), []);
@@ -26,7 +55,7 @@ assert.ok(!renderBannerPanel(old, 'featured', first).includes('kuroha.webp'));
 const drops = createState();
 assert.equal(grantWeaponDrop(drops, false, () => 0.2), null);
 assert.equal(grantWeaponDrop(drops, false, () => 0.19).rarity, 'N');
-const rolls = [0.19,0.8];
+const rolls = [0.19,0.8,0];
 assert.equal(grantWeaponDrop(drops, false, () => rolls.shift()).rarity, 'R');
 assert.equal(grantWeaponDrop(drops, true, () => 0.699).rarity, 'R');
 assert.equal(grantWeaponDrop(drops, true, () => 0.7).rarity, 'SR');
@@ -34,19 +63,20 @@ assert.equal(grantWeaponDrop(drops, true, () => 0.7).rarity, 'SR');
 const funded = createState();
 funded.stones = 20000;
 const originalPity = funded.pity;
-assert.equal(scheduled(funded,'weapon',1,()=>0).results[0].weapon.id, 'trail-knife');
-assert.equal(scheduled(funded,'limited',1,()=>0).results[0].weapon.id, 'trail-knife');
+const single=scheduled(funded,'weapon',1,()=>0);
+assert.equal(single.results[0].weapon.rarity,'N');
+assert.equal(funded.stones,20000-160);
 const weaponDraw = scheduled(funded,'weapon',10,()=>0);
-// No 10-draw pity: ten low rolls give no SSR.
-assert.ok(weaponDraw.results.every(item=>item.weapon.id==='trail-knife'));
-assert.ok(weaponDraw.results.every(item=>item.rewardType==='weapon' && !item.hero));
+assert.equal(weaponDraw.results.length,10);
+assert.ok(weaponDraw.results.every(item=>item.rewardType==='weapon' && item.weapon.rarity==='N'));
+assert.equal(funded.stones,20000-1760);
 assert.equal(funded.bannerPity, undefined);
 assert.equal(funded.pity, originalPity);
 const stale = structuredClone(funded);
-assert.equal(scheduled(funded,'limited',1,()=>0,next,getBannerInfo('limited',first).id).ok,false);
-assert.deepEqual(funded, stale);
-assert.equal(scheduled(funded,'limited',1,()=>0.9999,next).results[0].weapon.id,'well-scepter');
-assert.equal(scheduled(funded,'limited',1,()=>0.9999,first).results[0].weapon.id,'tide-glaive');
+for (const payload of [{kind:'limited',count:1,bannerId:'limited:0'}, {kind:'weapon',count:10,bannerId:'limited:0'}]) {
+  assert.equal(act(funded,'bannerDraw',payload,()=>0).ok,false);
+  assert.deepEqual(funded,stale);
+}
 // 0.995 lands in the limited band (99–100) and loses the 50/50 coin toss.
 const featuredLow = scheduled(funded,'featured',1,()=>0.995);
 assert.equal(featuredLow.results[0].hero.id,'frostbear');
@@ -71,9 +101,9 @@ for(const id of twins) {
 const legacy=renderBannerPanel({bannerHistory:{featured:{names:['林澈（重複 +20 金幣）','梨栖・玄羽']}}},'featured',first);
 assert.ok(legacy.includes('<li>林澈（重複 +20 金幣）</li>'));
 assert.ok(legacy.includes('data-view-art="kuroha"'));
-assert.equal(carried.stones,20000 - 36*160);
+assert.equal(carried.stones,20000 - 33*160);
 assert.equal(carried.pity,originalPity);
-const pools = ['featured','weapon','limited'];
+const pools = ['featured','weapon'];
 for (const kind of pools) {
   for (const [balance, count, readOnly] of [[0,1,false],[1600,2,false],[1600,1,true],[1599,10,false]]) {
     const state=Object.assign(createState(),{stones:balance, readOnly});
@@ -85,7 +115,8 @@ for (const kind of pools) {
   const panel=renderBannerPanel(carried,kind,first);
   assert.ok(panel.includes('data-banner-id="'+info.id+'"'));
   assert.ok(panel.includes('data-banner-count="10"'));
-  assert.ok(panel.includes(info.featured.name));
+  if (kind==='featured') assert.ok(panel.includes(info.featured.name));
+  else for(const item of WEAPON_LIST) assert.ok(panel.includes(item.name),item.name);
 }
 const real = createState();
 real.stones=320;
@@ -108,25 +139,23 @@ assert.equal(real.stones,0);
 assert.equal(real.drawHistory[0].currency,'featured');
 
 const equip = (state,weaponId,heroId) => act(state,'equipWeapon',{weaponId,heroId});
-assert.ok(equip(drops,'bell-hammer:1','pot').ok);
-assert.ok(equip(drops,'bell-hammer:2','runner').ok);
-assert.ok(equip(drops,'bell-hammer:1','bear').ok);
-assert.equal(drops.equippedWeapons.pot,undefined);
-assert.ok(equip(drops,'copper-lance:1','bear').ok);
-assert.equal(getArmory(drops).find(item=>item.id==='bell-hammer').freeWeaponId, 'bell-hammer:1');
-assert.ok(equip(drops,'bell-hammer:2','').ok);
-assert.equal(getArmory(drops).find(item=>item.id==='bell-hammer').freeCount,2);
-for(const [id,hero] of [['trail-knife:2','pot'],['bell-hammer:2','queen'],['bell-hammer:2:1','pot'],['bell-hammer:01','pot']]) {
-  assert.equal(equip(drops,id,hero).ok,false);
+// A pre-13b save can contain a weapon whose current duty differs from its owner.
+const oldWeaponState = Object.assign(createState(), {
+  weaponCounts:{'bell-hammer':2,'copper-lance':1},
+  equippedWeapons:{bear:'copper-lance:1',pot:'bell-hammer:2'}
+});
+for(const [id,hero] of [['trail-knife:2','pot'],['bell-hammer:1','queen'],['bell-hammer:2:1','pot'],['bell-hammer:01','pot']]) {
+  const unchanged=structuredClone(oldWeaponState);
+  assert.equal(equip(oldWeaponState,id,hero).ok,false);
+  assert.deepEqual(oldWeaponState,unchanged);
 }
-assert.ok(renderArmory(drops).includes('data-equip-weapon="copper-lance:1"'));
-const afterReload=JSON.parse(JSON.stringify(drops));
-assert.deepEqual(getArmory(afterReload),getArmory(drops));
+const afterReload=JSON.parse(JSON.stringify(oldWeaponState));
+assert.deepEqual(getArmory(afterReload), getArmory(oldWeaponState));
 const baseline=getTrainingQuote(createState(),'bear').attack;
 assert.equal(getTrainingQuote(afterReload,'bear').attack,baseline+6);
 assert.equal(getTrainingQuote(afterReload,'bear').nextAttack,baseline+7);
 const comparison=structuredClone(afterReload);
-equip(comparison,'copper-lance:1','');
+assert.ok(equip(comparison,'copper-lance:1','').ok);
 function enterBattle(state) {
   state.distance=100;
   advance(state,.05);
@@ -152,4 +181,4 @@ assert.ok(act(elite,'cast',{slot:1}).ok);
 assert.equal(elite.phase,'march');
 assert.ok(elite.lastEvent.weaponDrop);
 assert.equal(getArmory(elite)[0].count,1);
-console.log('PASS: Taipei weapon rotation, manually scheduled dual featured heroes, separate hard guarantees and cross-period featured guarantee, rate disclosures, duplicate heroes, eligible drops, stack ownership, equip/transfer/reload, displayed and simulated attack, unchanged skill damage.');
+console.log('PASS: unified six-rarity weapon banner, every rate band and legacy limited weapon, costs, fail-atomic old requests, featured guarantees, field drops, legacy ownership and combat bonuses.');

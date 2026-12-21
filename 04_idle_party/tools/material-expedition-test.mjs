@@ -4,6 +4,7 @@ import {materialStatus,materialCommand,tickMaterial} from '../js/material-expedi
 
 const before=Date.parse('2026-12-15T23:59:59.000+08:00');
 const midnight=before+1000;
+const remaining=(state,id,now)=>materialStatus(state,now).byStage[id].remaining;
 const payload=(s,now,extra={})=>({revision:materialStatus(s,now).revision,day:materialStatus(s,now).today,runId:s.materialRun?.id,...extra});
 const issue=(s,type,extra={},now=before)=>materialCommand(s,type,payload(s,now,extra),now);
 function finish(s,now=before) {
@@ -17,7 +18,7 @@ function finish(s,now=before) {
 }
 let state=createState();
 state.bestDistance=899;
-assert.equal(materialStatus(state,before).remaining,3);
+assert.equal(remaining(state,'treasury',before),5);
 assert.equal(issue(state,'materialSweep',{stageId:'treasury'}).ok,false);
 assert.equal(state.materialLedger,undefined);
 const start=payload(state,before,{stageId:'treasury'});
@@ -37,7 +38,7 @@ assert.equal(state.distance,original.distance);
 assert.deepEqual(state.party,original.party);
 assert.ok(Math.abs(state.materialRun.remaining-(original.materialRun.remaining-.7))<1e-8,'one field and one material interval');
 state=JSON.parse(JSON.stringify(state));
-assert.equal(materialStatus(state,before).remaining,2);
+assert.equal(remaining(state,'treasury',before),4);
 const runCopy=structuredClone(state.materialRun);
 state.savedAt=before-3600000;
 settleOffline(state,before);
@@ -61,10 +62,10 @@ assert.equal(materialCommand(state,'materialExchange',exchange,before).ok,false)
 assert.equal(state.coins,balance+60);
 assert.ok(issue(state,'materialStart',{stageId:'foundry'}).ok);
 const staleLeave=payload(state,before);
-assert.equal(materialStatus(state,before).remaining,0);
-assert.equal(materialStatus(state,midnight).remaining,3);
+assert.equal(remaining(state,'foundry',before),4);
+assert.equal(remaining(state,'foundry',midnight),5);
 finish(state,midnight);
-assert.equal(materialStatus(state,midnight).remaining,3, 'old reservation settles using its original date');
+assert.equal(remaining(state,'foundry',midnight),5, 'old reservation settles using its original date');
 assert.ok(issue(state,'materialLeave',{},midnight).ok);
 assert.equal(materialCommand(state,'materialLeave',staleLeave,midnight).ok,false);
 assert.ok(issue(state,'materialExchange',{stageId:'foundry'},midnight).ok);
@@ -78,7 +79,7 @@ assert.ok(issue(state,'materialLeave',{},midnight).ok);
 assert.ok(issue(state,'materialExchange',{stageId:'workshop'},midnight).ok);
 assert.equal(state.gearCounts['brass-glove'],1);
 assert.ok(act(state,'equipGear',{gearId:'brass-glove:1',heroId:'pot'}).ok);
-assert.equal(materialStatus(state,before).remaining,0);
+assert.equal(remaining(state,'treasury',before),0);
 assert.equal(issue(state,'materialStart',{stageId:'treasury'},before).ok,false);
 assert.ok(issue(state,'materialStart',{stageId:'treasury'},midnight).ok);
 assert.ok(issue(state,'materialLeave',{},midnight).ok);
@@ -91,8 +92,14 @@ while (state.materialRun.status==='battle') {
 }
 assert.equal(state.materialRun.status,'defeat');
 assert.ok(issue(state,'materialLeave',{},midnight).ok);
+// Independent daily budgets: both workshop attempts were spent although one ended in defeat.
+assert.equal(remaining(state,'workshop',midnight),3);
+for(let i=0;i<3;i++) {
+  assert.ok(issue(state,'materialStart',{stageId:'workshop'},midnight).ok);
+  assert.ok(issue(state,'materialLeave',{},midnight).ok);
+}
 assert.equal(issue(state,'materialStart',{stageId:'workshop'},midnight).ok,false);
 assert.equal(state.materialLedger.stock.workshop,0);
 const readonly=structuredClone(state);readonly.readOnly=true;
 assert.equal(issue(readonly,'materialExchange',{stageId:'treasury'},midnight).ok,false);
-console.log('PASS #26 shared budget, stale revisions, four-unit combat, parallel road, offline/restore, Taipei midnight, two sweep prerequisites, loss/withdraw, exchange and equipment');
+console.log('PASS #26 per-stage budgets, stale revisions, four-unit combat, parallel road, offline/restore, Taipei midnight, two sweep prerequisites, loss/withdraw, exchange and equipment');

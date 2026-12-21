@@ -57,7 +57,8 @@ assert.equal(kit.equippedGear.hands.pot, 'brass-glove:1');        // 1 atk / 1 g
 assert.equal(kit.equippedWeapons.yaocen, 'astral-bow:1');
 assert.equal(kit.equippedWeapons.pot, 'trail-knife:1');
 assert.equal(kit.equippedGear.charm.medic, 'crystal-ward:1', 'never takes gear from other heroes');
-assert.equal(kit.equippedGear.charm.yaocen, 'trail-compass:1');
+assert.equal(kit.equippedGear.charm.pot, 'trail-compass:1');
+assert.equal(kit.equippedGear.charm.yaocen, undefined, 'striker cannot wear the spare guardian charm');
 assert.equal(act(kit,'autoEquip',{heroIds:['pot','yaocen']}).ok, false, 'second run reports no change');
 kit.phase = 'battle';
 assert.equal(act(kit,'autoEquip',{heroIds:['pot']}).ok, false);

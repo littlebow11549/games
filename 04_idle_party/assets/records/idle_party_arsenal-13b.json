@@ -1,0 +1,594 @@
+{
+  "order": "13b",
+  "status": "candidate",
+  "artist_tool": "ImageGen",
+  "dimensions": [
+    512,
+    512
+  ],
+  "source": "Five independent RGBA four-object atlases and one single-item Rainbow painting. Each atlas uses a two-by-two layout. The order is guard, attack, heal, control.",
+  "export": "Choose clear horizontal/vertical gutters; trim to alpha ≥8 with 4 source-pixel bleed, preserving original alpha; fit within 456×456; add close plum drop shadow; encode lossless WebP.",
+  "sheets": {
+    "n": {
+      "file": "source/pic/arsenal-13b/weapons-n-sheet.png",
+      "generated_file": "exec-f697c902-8242-426b-82b7-3e442414eb1a.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "3baa886a333c9969ca26711758f72c7a27d3b7c37b6b6137701dc2389756eec6"
+    },
+    "r": {
+      "file": "source/pic/arsenal-13b/weapons-r-sheet.png",
+      "generated_file": "exec-1f8a6fd4-c4dd-451e-ab1a-9bbac44593ed.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "b52cb61703fe7d6b7a8f55800571abec87a72a7a15698ed6a307f5f65394da3e"
+    },
+    "sr": {
+      "file": "source/pic/arsenal-13b/weapons-sr-sheet.png",
+      "generated_file": "exec-acedc527-7ad7-4616-8acd-e46f9eb90f81.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "e5717f9e4a8f13853eac13ad9763cf058cc05cdc31773520030402331a696592"
+    },
+    "ssr": {
+      "file": "source/pic/arsenal-13b/weapons-ssr-sheet.png",
+      "generated_file": "exec-1db02b9b-dfe0-4755-ad33-372e31534df6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "d9251d022b53a5693952cea44ca4b3dc10c0bccd514f46657b2b180492118913"
+    },
+    "ur": {
+      "file": "source/pic/arsenal-13b/weapons-ur-sheet.png",
+      "generated_file": "exec-c6abb617-d585-43e8-9247-d573edd70a49.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "66f674ce50868091e92e69ed81abe14249cb7e5abcee4d3e9e69adecfbd00476"
+    },
+    "rainbow": {
+      "file": "source/pic/arsenal-13b/prism-astrolabe.png",
+      "generated_file": "exec-a9b01b73-9f5d-4fb0-95d2-ce5afa05593b.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "9bc9eccf787d3a9acf3a4d2d0b3d76275d2bb49fa1646b44eae059beada50729"
+    }
+  },
+  "items": {
+    "trail-knife": {
+      "name": "驛路短刀",
+      "rarity": "N",
+      "profession": "守護",
+      "source_sheet": "n",
+      "cell_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        78,
+        47,
+        573,
+        577
+      ],
+      "file": "runtime/pic/arsenal-13b/trail-knife.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "70e3139bcd6ee044ffbdcb1f56f80017628cca1359079112c944654e66753c7a",
+      "bytes": 147738
+    },
+    "flint-sling": {
+      "name": "燧石飛索",
+      "rarity": "N",
+      "profession": "輸出",
+      "source_sheet": "n",
+      "cell_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        51,
+        76,
+        570,
+        553
+      ],
+      "file": "runtime/pic/arsenal-13b/flint-sling.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "13b93a3c34ae6a52f0b4d9c6c86ec8c5833e878ce398a4c8e4db2ae0022ec679",
+      "bytes": 179424
+    },
+    "dew-reed": {
+      "name": "露梢短杖",
+      "rarity": "N",
+      "profession": "治療",
+      "source_sheet": "n",
+      "cell_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        78,
+        42,
+        555,
+        585
+      ],
+      "file": "runtime/pic/arsenal-13b/dew-reed.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "047616b56955cca9d27914c546d8142c36d6ff620efac072579455dff6f6c5ea",
+      "bytes": 80910
+    },
+    "knot-fork": {
+      "name": "繩結叉",
+      "rarity": "N",
+      "profession": "控場",
+      "source_sheet": "n",
+      "cell_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        101,
+        37,
+        529,
+        585
+      ],
+      "file": "runtime/pic/arsenal-13b/knot-fork.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "4a76638e299321116e3456f9138a715095a3a3a1fba8eb8eb9bf926e7ec2b1aa",
+      "bytes": 139842
+    },
+    "bell-hammer": {
+      "name": "渡鐘短鎚",
+      "rarity": "R",
+      "profession": "守護",
+      "source_sheet": "r",
+      "cell_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        76,
+        62,
+        574,
+        581
+      ],
+      "file": "runtime/pic/arsenal-13b/bell-hammer.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "afe36fbfb9cbea23c89269361e9ed0b0f32ed8f7219bb59e61571caa9c6f2e31",
+      "bytes": 185966
+    },
+    "quill-knife": {
+      "name": "羽脊刺刀",
+      "rarity": "R",
+      "profession": "輸出",
+      "source_sheet": "r",
+      "cell_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        74,
+        40,
+        564,
+        586
+      ],
+      "file": "runtime/pic/arsenal-13b/quill-knife.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d2f4daae34daed509d5c5c1365fd56275ab4c6212464c366906a3e72bab27ef5",
+      "bytes": 113998
+    },
+    "amber-spoon": {
+      "name": "蜜珀藥匙",
+      "rarity": "R",
+      "profession": "治療",
+      "source_sheet": "r",
+      "cell_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        54,
+        76,
+        582,
+        564
+      ],
+      "file": "runtime/pic/arsenal-13b/amber-spoon.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6015cba7739857620facdd34b35db9d29e163c8d0631a8ad7eaba5b4fec6335b",
+      "bytes": 130092
+    },
+    "tuning-fork": {
+      "name": "潮音叉",
+      "rarity": "R",
+      "profession": "控場",
+      "source_sheet": "r",
+      "cell_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        94,
+        40,
+        571,
+        574
+      ],
+      "file": "runtime/pic/arsenal-13b/tuning-fork.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "824ad457ecc36426856f5acddd5f875a4d1f6e2701aff095190c32cb7db6a312",
+      "bytes": 125374
+    },
+    "basalt-maul": {
+      "name": "玄礁壁槌",
+      "rarity": "SR",
+      "profession": "守護",
+      "source_sheet": "sr",
+      "cell_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        114,
+        27,
+        548,
+        604
+      ],
+      "file": "runtime/pic/arsenal-13b/basalt-maul.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "e683bc6977df91e0c9e6ccfa2e116a741ce6342993bbc9117e69e2577bc646de",
+      "bytes": 149304
+    },
+    "copper-lance": {
+      "name": "銅脈長槍",
+      "rarity": "SR",
+      "profession": "輸出",
+      "source_sheet": "sr",
+      "cell_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        28,
+        24,
+        606,
+        610
+      ],
+      "file": "runtime/pic/arsenal-13b/copper-lance.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6b4fbab77798055a7650b9cd858fbd45fa21529451655a0d6f57a7ca59adf2a5",
+      "bytes": 79260
+    },
+    "rain-censer": {
+      "name": "聽雨提爐",
+      "rarity": "SR",
+      "profession": "治療",
+      "source_sheet": "sr",
+      "cell_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        100,
+        16,
+        531,
+        605
+      ],
+      "file": "runtime/pic/arsenal-13b/rain-censer.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d62dce741ce4f8ff1a9abd1044e6dab61178cd000e936ad72889a7cbbcddf997",
+      "bytes": 178282
+    },
+    "loom-hook": {
+      "name": "迴紋織鉤",
+      "rarity": "SR",
+      "profession": "控場",
+      "source_sheet": "sr",
+      "cell_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        74,
+        21,
+        570,
+        596
+      ],
+      "file": "runtime/pic/arsenal-13b/loom-hook.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "7d67adebc6029e419cdc4fdcd872271d999d216b50f74e3c261f7e2755bb86d4",
+      "bytes": 128574
+    },
+    "tide-glaive": {
+      "name": "潮汐星刃",
+      "rarity": "SSR",
+      "profession": "守護",
+      "source_sheet": "ssr",
+      "cell_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        36,
+        13,
+        580,
+        585
+      ],
+      "file": "runtime/pic/arsenal-13b/tide-glaive.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "5f3cdf480ee42293f429e36d47670236ba180ed3a762f47f2a62affd22babe43",
+      "bytes": 147834
+    },
+    "astral-bow": {
+      "name": "星盤長弓",
+      "rarity": "SSR",
+      "profession": "輸出",
+      "source_sheet": "ssr",
+      "cell_xyxy": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        31,
+        12,
+        598,
+        596
+      ],
+      "file": "runtime/pic/arsenal-13b/astral-bow.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "f3265207f59468c5d5c4b1b22917962e2b9d54922734c836a93d74a3d2db72b4",
+      "bytes": 146816
+    },
+    "well-scepter": {
+      "name": "回聲星杖",
+      "rarity": "SSR",
+      "profession": "治療",
+      "source_sheet": "ssr",
+      "cell_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        44,
+        10,
+        583,
+        611
+      ],
+      "file": "runtime/pic/arsenal-13b/well-scepter.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "13190b8017cf9e338245a9436f9efff2282bf002c938b43f4f711d1644924ccf",
+      "bytes": 183786
+    },
+    "prism-fan": {
+      "name": "三稜折扇",
+      "rarity": "SSR",
+      "profession": "控場",
+      "source_sheet": "ssr",
+      "cell_xyxy": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        25,
+        75,
+        602,
+        595
+      ],
+      "file": "runtime/pic/arsenal-13b/prism-fan.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c1132dff28ac87976afc990ce810d0e277ef2888d294b8cc9c088432403327a7",
+      "bytes": 162282
+    },
+    "halo-aegis": {
+      "name": "天衡盾輪",
+      "rarity": "UR",
+      "profession": "守護",
+      "source_sheet": "ur",
+      "cell_xyxy": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "trim_xyxy_relative_to_cell": [
+        46,
+        36,
+        591,
+        584
+      ],
+      "file": "runtime/pic/arsenal-13b/halo-aegis.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "6c049bfac7119162b42a1f529741698585874724eeae60a013ab92c9f4a204dd",
+      "bytes": 251034
+    },
+    "comet-saber": {
+      "name": "曳星彎刀",
+      "rarity": "UR",
+      "profession": "輸出",
+      "source_sheet": "ur",
+      "cell_xyxy": [
+        627,
+        0,
+        1254,
+        619
+      ],
+      "trim_xyxy_relative_to_cell": [
+        19,
+        25,
+        602,
+        584
+      ],
+      "file": "runtime/pic/arsenal-13b/comet-saber.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "9e0983b85109b570b224d0dd6162c37fed83483a7666faa6612d07f37db511e3",
+      "bytes": 116680
+    },
+    "spring-harp": {
+      "name": "七泉箜篌",
+      "rarity": "UR",
+      "profession": "治療",
+      "source_sheet": "ur",
+      "cell_xyxy": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        73,
+        0,
+        532,
+        581
+      ],
+      "file": "runtime/pic/arsenal-13b/spring-harp.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "8a6044c9f7a13a0593a48d054d1aa8793f0ec6f765f4c58321e01cc145a8f988",
+      "bytes": 250036
+    },
+    "eclipse-gong": {
+      "name": "蝕律沉鑼",
+      "rarity": "UR",
+      "profession": "控場",
+      "source_sheet": "ur",
+      "cell_xyxy": [
+        627,
+        619,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        15,
+        0,
+        587,
+        558
+      ],
+      "file": "runtime/pic/arsenal-13b/eclipse-gong.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "84442890eb4c320973ca330115d0f10271d15a8ee5fc937450a216210db66993",
+      "bytes": 230866
+    },
+    "prism-astrolabe": {
+      "name": "四象星儀",
+      "rarity": "RAINBOW",
+      "profession": "全職",
+      "source_sheet": "rainbow",
+      "cell_xyxy": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "trim_xyxy_relative_to_cell": [
+        14,
+        0,
+        1241,
+        1245
+      ],
+      "file": "runtime/pic/arsenal-13b/prism-astrolabe.webp",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "d07d7e786966c4ca6bcc707456436416d671efc80de9aaebce7ebe2aa8a2881e",
+      "bytes": 252296
+    }
+  }
+}

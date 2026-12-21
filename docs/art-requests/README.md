@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[星之旅途・13b 四職武器與防具](2026-12-21-star-journey-armory.md)
+
 [星之旅途・17b 隊員庫與驛站圖示同批審稿](2026-12-21-star-journey-expansion.md)
 
 [星之旅途・17a 全角色等尺寸重繪](2026-12-21-star-journey-redraw.md)

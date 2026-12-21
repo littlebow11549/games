@@ -1,6 +1,6 @@
-import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261221-17b';
-import {grantDungeonGear} from './equipment.js?v=20261221-17b';
-import {addWeapon} from './arsenal.js?v=20261221-17b';
+import {act, encounter, refreshCombatMember, simulate} from './model.js?v=20261221-13b';
+import {grantDungeonGear} from './equipment.js?v=20261221-13b';
+import {addWeapon} from './arsenal.js?v=20261221-13b';
 import {DIFFICULTIES} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {DUNGEON_DAILY_LIMIT,dungeonDayStatus,spendDungeonAttempt,payDungeonReset} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 

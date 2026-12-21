@@ -1,11 +1,11 @@
-import {GEAR_SLOTS} from './equipment.js?v=20261221-17b';
+import {DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
+import {GEAR_SLOTS} from './equipment.js?v=20261221-13b';
 import {duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-17b';
 import {openCardViewer} from './card-viewer.js?v=20261221-17b';
 import {drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
 
 const sheets = 'assets/runtime/pic/journal/';
-const weaponIcons = new Set(['trail-knife','bell-hammer','copper-lance']);
 const quantity = value => String(value).padStart(2,'0');
 const subject = card => card.hero || card.weapon || card.gear;
 const rare = card => ['SSR','UR','RAINBOW'].includes(subject(card).rarity);
@@ -42,26 +42,17 @@ function seal(card) {
 
 function artwork(card, fullCard = false) {
   const item = subject(card);
-  if (card.gear) {
-    const frame = element('span','journal-art journal-gear');
-    const sprite = element('span','journal-gear-sprite');
-    sprite.style.backgroundPosition = (item.art % 5 * 25) + '% ' + (item.art >= 5 ? 100 : 0) + '%';
-    frame.append(sprite);
-    return frame;
-  }
-  if (card.weapon && weaponIcons.has(item.id)) return svgIcon(item.id,'journal-art journal-weapon');
   const image = element('img','journal-art');
   image.alt = '';
-  image.src = card.weapon ? 'assets/runtime/pic/atlas/' + item.id + '.webp'
-    : fullCard ? cardArt(item.id) : cardPortrait(item.id);
+  image.src = card.hero ? (fullCard ? cardArt(item.id) : cardPortrait(item.id)) : item.artPath;
   return image;
 }
 
 const gearSlot = gear => GEAR_SLOTS.find(slot => slot.id === gear.slot)?.label || '裝備';
 
 function rewardText(card) {
-  if (card.gear) return ['取得' + gearSlot(card.gear), card.gear.attack && '普攻 +' + card.gear.attack, card.gear.guard && '減傷 +' + card.gear.guard].filter(Boolean).join(' · ');
-  if (card.weapon) return '取得武器 · 普攻 +' + card.weapon.attack;
+  if (card.gear) return ['取得' + gearSlot(card.gear), DUTY_LABEL[card.gear.duty], card.gear.attack && '普攻 +' + card.gear.attack, card.gear.guard && '減傷 +' + card.gear.guard].filter(Boolean).join(' · ');
+  if (card.weapon) return DUTY_LABEL[card.weapon.duty]+' · 普攻 +' + card.weapon.attack;
   return [card.milestone && '第 '+card.milestone+' 抽保底', card.duplicate ? duplicateGoldLabel(card) : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
 }
 
@@ -86,7 +77,7 @@ function revealTile(tile, at, card, landing = false, single = false) {
   tile.replaceChildren(picture,element('span','journal-number',quantity(at+1)));
   const label = element('span','journal-mini');
   label.append(element('b','journal-mini-tier recruit-rank',item.rarity),element('strong','journal-mini-name',item.name),
-    element('small','journal-mini-status',(card.milestone ? card.milestone+'抽保底 · ' : '')+(card.weapon ? '普攻 +'+item.attack : card.gear ? gearSlot(card.gear) : card.duplicate ? duplicateGoldLabel(card, '重複') : '新加入')));
+    element('small','journal-mini-status',(card.milestone ? card.milestone+'抽保底 · ' : '')+(card.weapon ? DUTY_LABEL[item.duty]+' · 普攻 +'+item.attack : card.gear ? DUTY_LABEL[item.duty]+' · '+gearSlot(card.gear) : card.duplicate ? duplicateGoldLabel(card, '重複') : '新加入')));
   tile.append(label);
   if (card.hero) {
     const art = artButton(card,at,'journal-tile-art','⤢');
@@ -196,7 +187,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
   const skip = element('button','journal-skip','看全部');
   skip.type = 'button';
   const brand = element('div','journal-heading');
-  brand.append(title,element('p','journal-pool',context?.title??((cards[0].weapon || cards[0].gear)?'武器招募':'角色招募')));
+  brand.append(title,element('p','journal-pool',context?.title??((cards[0].weapon || cards[0].gear)?'武器池':'角色招募')));
   header.append(brand,skip);
   const stage = element('div','journal-stage');
   const foot = element('footer','journal-foot');

@@ -1,4 +1,4 @@
-import {canPlaceMember, ROSTER} from './model.js?v=20261221-17b';
+import {canPlaceMember, ROSTER} from './model.js?v=20261221-13b';
 
 // Keep touch scrolling native until a deliberate long press picks a member up.
 export function mountPartyDrag(panel, snapshot, place) {
