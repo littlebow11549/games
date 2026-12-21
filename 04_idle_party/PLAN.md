@@ -1,6 +1,8 @@
 # 第四款遊戲｜星之旅途
 
-## R6.1 後候選 4／10（尚未發布）
+## R6.1 後候選 5／10（尚未發布）
+
+19e-4 介面部／中央依 game-workflow 及 UI_GUIDELINE 移除每日補給的隊員養成捷徑。director08_10 審查、growth 獨立複驗，保留領取及隊伍升級。
 
 12b-3 介面部／中央承辦「本池上次結果」統一寬度。總監 director08_10、獨立 QA growth。依 game-workflow、threejs-game-ui-designer 與 UI_GUIDELINE 限定在歷史結果清單，量測長短名稱、頭像與看大圖對齊及點按。
 

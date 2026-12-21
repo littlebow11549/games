@@ -7,7 +7,7 @@ import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.1';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
 import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-R6.1';
-import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
+import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';

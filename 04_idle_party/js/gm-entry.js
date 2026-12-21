@@ -42,7 +42,7 @@
       }
     });
     ready().then(async () => {
-      await import(new URL('app.js?v=20261221-weekly1', here));
+      await import(new URL('app.js?v=20261221-19e4', here));
       await import(new URL('mobile-shell.js?v=20261215-review19e', here));
       await import(new URL('review-entry.js?v=20261215-review19e', here));
     });

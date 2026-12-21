@@ -1,6 +1,6 @@
-# 星之旅途 · 每週主打與抽卡旅冊
+# 星之旅途 · 每週主打、抽卡旅冊與每日補給
 
-[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 4／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
+[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 5／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
 
 ## 分工及驗收
 
@@ -12,6 +12,8 @@
 
 - 12b-3 介面部由中央承辦，director08_10 核對範圍，growth 獨立 QA。沿用 game-workflow、threejs-game-ui-designer。css/arsenal.css 讓限定池「本池上次結果」單欄滿寬，頭像固定 34px，長文字可換行，「看大圖」用金色靠右。index.html 更新樣式版本。tools/summon-journal-test.py 加入列表對齊及看大圖回焦測試。320、390、1366px 本機 Chromium 十列各為 296、366、436px，測試樣本列高 44px。20 次點擊均正確開圖，關閉後焦點回原列。截圖同上資料夾，量測見 /workspace/scratch/sj-week-qa/history/audit.json。未改抽取與稀有度規則。
 
+- 19e-4 總監 director08_10 核對，介面部中央承辦，growth 獨立 QA。採 game-workflow、既有 UI 指南及本機隔離 Chromium。js/daily-rewards.js 移除紅框內隊員養成捷徑，清理 css/design-system-secondary.css 對應選擇器，更新載入版本。每日補給僅保留「領取 20 金幣」，已領時停用。金額、每日重置、圖片不變。隊伍角色詳情仍可升一級或一鍵升級，素材遠征保留養成入口。tools/daily-rewards-test.mjs、tools/station-services-test.py 通過。320、390、1366px 檢查領取前後、隊伍頁操作和素材遠征。tools/route-level-gui-test.py 改走素材遠征進入養成。獨立測試領取 0→20 金幣，重整無法重領。實拍在 `/workspace/shared/downloads/星之旅途-每日補給/領取前.png`。未公開。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3 已驗收未發，下一版累計 4／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3、19e-4 已驗收未發，下一版累計 5／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。

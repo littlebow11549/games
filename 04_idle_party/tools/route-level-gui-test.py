@@ -102,8 +102,8 @@ def open_character_menu(page, base, screen):
         if page.get_by_role('button',name='帶隊出發').is_visible():
             page.get_by_role('button',name='帶隊出發').click()
         if screen=='training':
-            page.locator('.station-trigger').click()
-            page.locator('#station-menu [data-open="daily"]').click()
+            page.locator('[data-destination="expeditions"]:visible').first.click()
+            page.locator('#panel-body [data-open="material"]').click()
             page.locator('#panel-body [data-open="training"]').click()
         else:
             page.locator('[data-destination="roster"]:visible').first.click()

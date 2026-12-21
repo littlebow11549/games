@@ -40,6 +40,5 @@ export function renderDailyRewards(view, now = Date.now()) {
     ' 金幣</strong>，用於隊員養成。台灣時間每日零時更新，缺席保留累計次數。</p>' +
     '<p>累計領取 ' + status.count + ' 次　·　持有 ' + view.coins.toLocaleString('zh-TW') + ' 金幣</p>' +
     '<p role="status">' + hint + '</p><button type="button" data-claim-daily ' +
-    (available ? '' : 'disabled') + '>領取 ' + DAILY_COINS + ' 金幣</button> ' +
-    '<button type="button" data-open="training">隊員養成</button></section>';
+    (available ? '' : 'disabled') + '>領取 ' + DAILY_COINS + ' 金幣</button></section>';
 }
