@@ -1,6 +1,6 @@
 # 星之旅途 · 每週主打與抽卡旅冊
 
-[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 3／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
+[正式入口 R6.1](https://littlebow11549.github.io/games/04_idle_party/?v=20261221-R6.1) 仍為 b625ae5。候選分支 codex/star-journey-17c-starter-roster，下一版累計 4／10，沒有部署、重置、補發或更動武器池。沿用既有美術。版本標記待實際發行時更新。git fetch 遇淺層歷史物件缺失，改以 ls-remote 比對上游開發與發行分支均為 b625ae5。
 
 ## 分工及驗收
 
@@ -10,6 +10,8 @@
 - 12c-2 由中央承辦角色招募系統。js/recruit-week.js 以 2026-12-21 台灣零時起算，使用裝置時間及固定 UTC+8。常駐兩人交替為梨栖／霓嵐與星宮／衡空，四週後橫幅順序重複。限定依女王、霜垣、泉冕、蝕律循環，每期主打和下一位同池。js/model.js、session.js、arsenal.js、app.js、arsenal-ui.js 共用週別與權重，角色取得說明同步更新。舊保底目標仍在池內則保留，否則換本週主打。里程與歪後保證保留。單次交易鎖週，舊週次不能再扣款。常駐和限定各自最高階合計 1%，加成數字及保底見遊戲指南。
 - Node 全套 33 項通過。tools/gate/gate.mjs --game 04_idle_party --module 06,08 招募 5／5、演出 2／2。另驗 recruit-pool-gui、roster-expansion-ui、recruit-showcase-highlights、equipment-gui。跨週舊的券、石與限定按鈕均拒絕、沒有新增抽數。手機實拍位於 /workspace/shared/downloads/星之旅途-每週招募，獨立紀錄 /workspace/scratch/sj-week-qa。此為本機測試，非實機或線上抽卡。
 
+- 12b-3 介面部由中央承辦，director08_10 核對範圍，growth 獨立 QA。沿用 game-workflow、threejs-game-ui-designer。css/arsenal.css 讓限定池「本池上次結果」單欄滿寬，頭像固定 34px，長文字可換行，「看大圖」用金色靠右。index.html 更新樣式版本。tools/summon-journal-test.py 加入列表對齊及看大圖回焦測試。320、390、1366px 本機 Chromium 十列各為 296、366、436px，測試樣本列高 44px。20 次點擊均正確開圖，關閉後焦點回原列。截圖同上資料夾，量測見 /workspace/scratch/sj-week-qa/history/audit.json。未改抽取與稀有度規則。
+
 **貼到新對話**
 
-> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2 已驗收未發，下一版累計 3／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。
+> 接手 littlebow11549/games 的 04_idle_party《星之旅途》。讀 docs/HANDOFF.md、2026-12-21-star-journey-weekly.md 及任務總表。正式 R6.1，開發分支 codex/star-journey-17c-starter-roster 的 12b-1、12c-2、12b-2、12b-3 已驗收未發，下一版累計 4／10。沿用跨週保底與固定抽卡框，未指定插隊前繼續累積，不重置帳號。

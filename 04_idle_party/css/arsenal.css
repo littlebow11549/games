@@ -135,10 +135,30 @@
 
 #panel .ars-view-hero {position:absolute;inset:0 0 0 auto;width:56%;padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
 .ars-view-hero span {right:7px;bottom:7px}
+/* Last featured pull only. Keep the reveal grid and weapon chips independent. */
+#panel[data-screen="featured"] .ars-history:not(.result-landing) > ul {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  overflow-wrap:anywhere;
+}
 .ars-history li.ars-result-hero {padding:0}
-#panel .ars-result-hero button {display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 6px 3px 3px;text-align:start;font:inherit;color:#352446;border:1px solid #cebcd8;border-radius:4px;background:#f3ecf7;cursor:zoom-in}
+#panel li.ars-result-hero > button {
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) auto;
+  box-sizing:border-box;
+  width:100%;
+  white-space:normal;
+  align-items:center;
+  gap:5px;
+  min-height:var(--sj-hit);
+  padding:3px 6px 3px 3px;
+  text-align:start;
+  font:inherit;
+  border-radius:4px;
+  cursor:zoom-in;
+}
 .ars-result-hero img {width:34px;height:34px;border-radius:3px}
-.ars-result-hero small {color:#5d416e;white-space:nowrap}
+li.ars-result-hero small {color:var(--sj-title);white-space:nowrap;font-size:.72rem}
 
 #panel .recruit-mileage {margin:10px 0;padding:11px 13px;border:1px solid #c5b4d5;border-radius:9px;background:#f4edf8;color:#372747}
 .recruit-mileage>div {display:flex;justify-content:space-between;align-items:baseline;gap:9px}

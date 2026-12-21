@@ -1,6 +1,8 @@
 # 第四款遊戲｜星之旅途
 
-## R6.1 後候選 3／10（尚未發布）
+## R6.1 後候選 4／10（尚未發布）
+
+12b-3 介面部／中央承辦「本池上次結果」統一寬度。總監 director08_10、獨立 QA growth。依 game-workflow、threejs-game-ui-designer 與 UI_GUIDELINE 限定在歷史結果清單，量測長短名稱、頭像與看大圖對齊及點按。
 
 以 b625ae5 為基準。總監指派 12b-1 介面部抽卡固定框、12b-2 互動流程上方略過下方看全部由 roster_uiqa 承辦。12c-2 系統部每週主打與機率由中央整合。總監 director08_10 審查、獨立 QA growth 複核，保留保底及武器池，不重置。先查 game-workflow（主工作區 .claude/skills）及本遊戲 UI_GUIDELINE，使用 Node、隔離 Chromium 測試三尺寸、切週與保底。沿用全部美術，無新增圖片。
 

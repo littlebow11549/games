@@ -158,6 +158,18 @@ def verify(browser, url):
     journal.get_by_role("button",name="完成").click()
     expect(panel.locator(".ars-result-hero button")).to_have_count(10)
     inspect_art(page,panel.locator(".ars-result-hero button").first)
+    # Return from the ten-card reveal to the full-width previous-pull rows.
+    panel.locator(".result-pool-link").click()
+    rows=panel.locator(".ars-history > ul > li.ars-result-hero > button")
+    expect(rows).to_have_count(10)
+    boxes=rows.evaluate_all("""items=>items.map(b=>{
+        const list=b.closest('ul').getBoundingClientRect(), r=b.getBoundingClientRect();
+        return [r.left-list.left,list.right-r.right,b.querySelector('img').getBoundingClientRect().left,
+                b.querySelector('small').getBoundingClientRect().right,b.scrollWidth-b.clientWidth];
+    })""")
+    assert all(abs(l)<1 and abs(r)<1 and x==boxes[0][2] and end==boxes[0][3] and overflow<=1
+               for l,r,x,end,overflow in boxes),boxes
+    inspect_art(page,rows.first)
     fund_ten(page)
     page.emulate_media(reduced_motion="reduce")
     page.evaluate("Math.random = () => 0")
