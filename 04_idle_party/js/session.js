@@ -1,5 +1,5 @@
 import {restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
-import {seasonKeys,removeRetiredMemories} from './season.js?v=20261215-R3.4';
+import {seasonKeys,removeRetiredMemories} from './season.js?v=20261216-r4';
 import {tickMaterial, materialCommand} from './material-expeditions.js?v=20261216-frostbear1';
 import {tickSide, sideCommand} from './side-expeditions.js?v=20261216-frostbear1';
 import {enforceBag} from './bag.js?v=20261216-frostbear1';
@@ -64,20 +64,23 @@ async function leaseCoordinator() {
   };
 }
 
-export async function openSession({dev = false, preview = false, deviceUid} = {}) {
-  const options = {dev,preview};
+export async function openSession({dev = false, preview = false, deviceUid,account} = {}) {
+  const isCloud=!dev && !preview && account?.season==='r4';
+  const options = {dev,preview,accountUid:isCloud?account.publicUid:undefined};
   const shopSandbox = dev || preview;
   const keys = seasonKeys(options);
   const key = keys.save;
   const lockKey = key + '.writer';
   const lease = navigator.locks ? null : await leaseCoordinator();
   const request = lease ? lease.run : requestWebLock;
-  let state, closed = false, writer = false, lockRelease, aborter, lockTask;
-  let persistTimer = 0, storageFailure = false, acquiredAt = null;
+  let state, closed = false, writer = false, ready = false, lockRelease, aborter, lockTask;
+  let persistTimer = 0, storageFailure = false, acquiredAt = null, syncing, cloud;
+  function seed(stones) {
+    return {...createState(false),deviceUid,season:'r4',stones,savedAt:Date.now()};
+  }
   const read = () => {
-    const raw = localStorage.getItem(key);
-    if (raw) {
-      const saved = JSON.parse(raw);
+    const saved = cloud ? cloud.read() : JSON.parse(localStorage.getItem(key) || 'null');
+    if (saved) {
       if (saved.version === 1 && saved.dev === dev && (!deviceUid || deviceUid === saved.deviceUid)) {
         // The original version-one saves predate the simulated star-stone wallet.
         saved.stones ??= 0;
@@ -87,6 +90,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       }
       throw new Error('遠征存檔版本無法讀取');
     }
+    if (isCloud) return seed(0); // A second local tab can wait while its writer creates the first save.
     if (deviceUid) throw new Error('找不到此裝置的本季存檔');
     return createState(dev);
   };
@@ -94,17 +98,34 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
   const hasLock = () => writer && !closed && (!lease || lease.valid());
   const ownsSession = () => hasLock() && currentGeneration();
   let pending = localStorage.getItem(keys.pending) !== null;
-  const writable = () => hasLock() && !pending;
+  const writable = () => ready && ownsSession() && !pending && (!cloud || cloud.writer);
+  let setPairingFlush;
+  if (isCloud) {
+    if (deviceUid!==account.publicUid) throw Error('登入的帳號編號不符。');
+    const module=await import('./cloud-save.js?v=20261216-r4');
+    setPairingFlush=module.setPairingFlush;
+    cloud=module.createCloudStore({identity:account,key,seed,localOwner:ownsSession,onRestore:snapshot=>{
+      state=normalizeTraining(restoreWorldRoute(snapshot));
+      acquiredAt=performance.now();
+    }});
+  }
+  function syncCloud() {
+    if (!cloud || !ready || !ownsSession() || pending || syncing || document.hidden) return syncing;
+    syncing=cloud.sync().catch(()=>{}).finally(()=>{syncing=null;});
+    return syncing;
+  }
   function save(candidate = state) {
     if (!writable() || !currentGeneration()) return false;
     candidate.savedAt = Math.max(candidate.savedAt, Date.now());
-    localStorage.setItem(key, JSON.stringify(candidate));
+    if (cloud) cloud.write(candidate);
+    else localStorage.setItem(key, JSON.stringify(candidate));
     persistTimer = 0;
     return true;
   }
   function demote() {
     try { if (writer && !storageFailure) save(); } catch { storageFailure=true; }
     writer = false;
+    ready = false;
     aborter?.abort();
     lockRelease?.();
     lockRelease = null;
@@ -118,22 +139,31 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
     async function useLock() {
       if (controller.signal.aborted || closed || document.hidden || !currentGeneration()) return false;
       pending = localStorage.getItem(keys.pending) !== null;
-      const previous = read();
-      if (keys.generation) removeRetiredMemories(options,keys);
-      const candidate = structuredClone(previous);
-      if (!pending) settleOffline(candidate, Date.now());
       writer = true;
+      ready = false;
+      let previous;
       try {
-        if (!pending && !save(candidate)) throw new Error('離線收益尚未存入');
+        if (cloud) await cloud.open();
+        if (controller.signal.aborted || !ownsSession()) { resolveFirst(); return false; }
+        previous = read();
+        ready = true;
+        if (keys.generation) removeRetiredMemories(options,keys);
+        const candidate = structuredClone(previous);
+        if (!pending && (!cloud || cloud.writer)) {
+          settleOffline(candidate,Date.now());
+          if (!save(candidate)) throw Error('離線收益尚未存入');
+        }
         state = candidate;
         storageFailure = false;
         acquiredAt = performance.now();
         if (pending) window.dispatchEvent(new Event('journey-memory-recovery'));
-      } catch {
-        state = previous;
-        writer = false;
-        storageFailure = true;
-        resolveFirst();
+      } catch (error) {
+        if (previous) state=previous;
+        writer=false;
+        ready=false;
+        storageFailure=true;
+        if (cloud) rejectFirst(error);
+        else resolveFirst();
         return true;
       }
       resolveFirst();
@@ -177,26 +207,53 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
   window.addEventListener('storage', handleStorage);
   window.addEventListener('pagehide', demote);
   window.addEventListener('pageshow', resume);
+  const heartbeat=cloud ? setInterval(syncCloud,8000) : null;
+  async function takeover() {
+    if (!cloud || !ready || !ownsSession()) return;
+    try {
+      await cloud.takeover();
+      window.dispatchEvent(new CustomEvent('journey-cloud-writer',{detail:{isWriter:cloud.writer,message:cloud.message}}));
+    } catch(error) {
+      window.dispatchEvent(new CustomEvent('journey-cloud-writer',{detail:{isWriter:cloud.writer,message:error.message}}));
+    }
+  }
+  if (cloud) {
+    setPairingFlush(async()=>{
+      if (!writable() || !save()) throw Error('請在持有寫入權的遊戲分頁產生配對碼。');
+      await cloud.flush();
+      if (!writable()) throw Error('本機已交出寫入權。');
+    });
+    window.addEventListener('online',syncCloud);
+    window.addEventListener('journey-cloud-takeover',takeover);
+  }
 
   return {
     snapshot() {
-      return {...state, shopSandbox, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
+      return {...state, shopSandbox, cloudMessage:cloud?.message,cloudWriter:cloud?.writer, storageFailure, readOnly:!writable(), rates:offlineRates(state), nextMilestone:state.stage * 100};
     },
-    memoryStatus() { return {pending, owner:ownsSession()}; },
+    memoryStatus() { return {pending, owner:ready && ownsSession() && (!cloud || cloud.writer)}; },
     prepareMemoryArchive() {
-      if (!ownsSession() || storageFailure || dev || preview || !deviceUid)
+      if (!ready || !ownsSession() || (cloud && !cloud.writer) || storageFailure || dev || preview || !deviceUid)
         throw Error('請在可寫入的正式遊戲分頁操作。');
       if (pending) return JSON.parse(localStorage.getItem(keys.pending));
       if (!save()) throw Error('無法儲存目前進度。');
-      const record = {request_id:crypto.randomUUID(),snapshot:JSON.parse(localStorage.getItem(key))};
-      localStorage.setItem(keys.pending,JSON.stringify(record));
-      pending = true;
-      return record;
+      function stage() {
+        const record={request_id:crypto.randomUUID(),snapshot:cloud ? cloud.read() : JSON.parse(localStorage.getItem(key))};
+        if (cloud) record.checkpoint=cloud.checkpoint();
+        localStorage.setItem(keys.pending,JSON.stringify(record));
+        pending=true;
+        return record;
+      }
+      if (!cloud) return stage();
+      pending=true;
+      return cloud.flush().then(stage).catch(error=>{pending=false;throw error;});
     },
     cancelMemoryArchive() {
       if (!ownsSession()) throw Error('請回到目前可寫入的分頁。');
+      const record=JSON.parse(localStorage.getItem(keys.pending) || 'null');
+      if (cloud && record?.applying) throw Error('清除雲端存檔的請求已送出，請重試並確認完成。');
       let staged;
-      try { staged = JSON.parse(localStorage.getItem(keys.pending))?.request_id; } catch {}
+      try { staged = record?.request_id; } catch {}
       if (typeof staged==='string' && /^[0-9a-f-]{36}$/.test(staged) && staged!==keys.generation)
         localStorage.removeItem(seasonKeys(options,staged).save);
       localStorage.removeItem(keys.pending);
@@ -216,6 +273,18 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
           serviceVersion:Math.max(creditFloor?.serviceVersion || 0,deviceCredits?.serviceVersion || 0),
           githubIds:[...new Set([...(creditFloor?.githubIds || []),...(deviceCredits?.githubIds || [])])]
         };
+      }
+      if (cloud) {
+        fresh.season='r4';
+        localStorage.setItem(keys.pending,JSON.stringify({...record,applying:true}));
+        return cloud.reset(fresh,requestId,record.checkpoint).then(snapshot=>{
+          state=snapshot;
+          for (const oldKey of [keys.guide,keys.hint,keys.roster,keys.target,keys.pending]) localStorage.removeItem(oldKey);
+          pending=false;
+        }).catch(error=>{
+          if (error.code==='reset_conflict') localStorage.setItem(keys.pending,JSON.stringify({...record,applying:false}));
+          throw error;
+        });
       }
       const next = seasonKeys(options,requestId);
       localStorage.setItem(next.save,JSON.stringify(fresh));
@@ -270,6 +339,7 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
         }
         storageFailure=false;
         state = action.next;
+        void syncCloud();
         return {ok:true, message:action.message};
       }
       const next=structuredClone(state);
@@ -294,10 +364,17 @@ export async function openSession({dev = false, preview = false, deviceUid} = {}
       catch { return {ok:false,message:'存檔失敗，請再試一次'}; }
       storageFailure=false;
       state=next;
+      void syncCloud();
       return action;
     },
     async close() {
       if (closed) return;
+      if (cloud) {
+        clearInterval(heartbeat);
+        window.removeEventListener('online',syncCloud);
+        window.removeEventListener('journey-cloud-takeover',takeover);
+        setPairingFlush(null);
+      }
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('storage', handleStorage);
       window.removeEventListener('pagehide', demote);

@@ -1,183 +1,252 @@
-"""Verify one clean R3 season per device and isolate game receipts from test traffic."""
+"""R4 admission screen tests. All requests stay on a private loopback fixture."""
+import argparse
+import os
+import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
-import json, os, re
-from playwright.sync_api import sync_playwright, expect
-from registration_fixture import isolate_device_endpoints
+from urllib.parse import urlsplit
 
-SAVE='idle_party.save.season-r3.v1'
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+UID = "SJ-AABBCCDDEEFF0001"
+CODE = "AABBCCDDEE01"
+R3 = "idle_party.save.season-r3.v1"
+
+
 class Quiet(SimpleHTTPRequestHandler):
-    def log_message(self, *args): pass
+    def log_message(self, *args):
+        pass
 
-def storage(page, key):
-    return page.evaluate("key => localStorage.getItem(key)",key)
+    def copyfile(self, source, output):
+        try:
+            super().copyfile(source, output)
+        except (BrokenPipeError, ConnectionResetError):
+            # Navigating away cancels still-loading scene artwork.
+            pass
 
-def ready(page):
-    page.locator('#device-register').click()
-    expect(page.locator('#device-enrollment')).to_be_hidden()
-    expect(page.locator('#station-public-uid')).to_have_value(re.compile(r'^SJ-[A-F0-9]{16}$'))
-    return page.locator('#station-public-uid').input_value()
 
-def check(browser, base):
-    context=browser.new_context(viewport={'width':390,'height':844},locale='zh-TW')
-    main=context.new_page();isolate_device_endpoints(main)
-    main.goto(base+'js/card-art.js')
-    main.evaluate("""() => {
-        localStorage.setItem('idle_party.save.v1',JSON.stringify({stones:999,coins:888,savedAt:100}));
-        for (const k of ['clock','guide','hint']) localStorage.setItem('idle_party.'+k+'.v1','yes');
-        localStorage.setItem('idle_party.music.v1','off');localStorage.setItem('other-game.progress','keep');
-    }""")
-    main.goto(base+'?screen=daily')
-    expect(main.locator('#device-register')).to_be_visible()
-    expect(main.locator('#panel')).not_to_be_visible()
-    assert storage(main,SAVE) is None
-    other=context.new_page();isolate_device_endpoints(other);other.goto(base)
-    expect(other.locator('#device-register')).to_be_visible()
-    # Both outstanding calls start before either page has observed the other's enrollment.
-    main.locator('#device-register').evaluate('b=>b.click()')
-    other.locator('#device-register').evaluate('b=>b.click()')
-    for page in (main,other):expect(page.locator('#station-public-uid')).to_have_value(re.compile('^SJ-'))
-    uid=main.locator('#station-public-uid').input_value()
-    assert other.locator('#station-public-uid').input_value()==uid
-    assert json.loads(storage(main,SAVE))['deviceUid']==uid
-    assert (json.loads(storage(main,SAVE))['stones'],json.loads(storage(main,SAVE))['coins'])==(0,0)
-    assert all(storage(main,'idle_party.'+key+'.v1') is None for key in ['save','guide','hint','clock'])
-    assert storage(main,'idle_party.music.v1')=='off' and storage(main,'other-game.progress')=='keep'
-    other.close()
-    expect(main.locator('#panel [data-claim-daily]')).to_be_enabled()
-    main.locator('#panel [data-claim-daily]').click()
-    assert json.loads(storage(main,SAVE))['coins']==20
-    main.reload()
-    expect(main.locator('#panel [data-claim-daily]')).to_be_disabled()
-    assert main.locator('#station-public-uid').input_value()==uid
-    assert json.loads(storage(main,SAVE))['coins']==20
-    for query,key in [('?preview=1&screen=roster','idle_party.save.preview.season-r3.v1'),('?dev=all&screen=draw','idle_party.save.dev.season-r3.v1')]:
-        main.goto(base+query)
-        expect(main.locator('#device-register')).to_be_visible()
-        assert storage(main,key) is None
-        scoped_uid=ready(main)
-        assert scoped_uid!=uid and json.loads(storage(main,key))['deviceUid']==scoped_uid
-        assert json.loads(storage(main,SAVE))['coins']==20
-    fresh=browser.new_context();denied=fresh.new_page();isolate_device_endpoints(denied)
-    denied.goto(base+'js/card-art.js')
-    denied.evaluate("localStorage.setItem('idle_party.save.v1','retain-until-ready')")
-    denied.add_init_script("""(() => {const set=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){
-        if(k==='idle_party.save.season-r3.v1' && !sessionStorage.getItem('permit'))throw new Error('quota');
-        return set.call(this,k,v);
-    };})()""")
-    denied.goto(base+'?screen=shop')
-    denied.locator('#device-register').click()
-    expect(denied.locator('#device-enrollment [role=status]')).to_contain_text('登記尚未完成')
-    assert storage(denied,'idle_party.save.v1')=='retain-until-ready' and storage(denied,SAVE) is None
-    expect(denied.locator('#panel[open]')).to_have_count(0)
-    denied.evaluate("sessionStorage.setItem('permit','yes')")
-    new_uid=ready(denied)
-    assert new_uid!=uid and storage(denied,'idle_party.save.v1') is None
-    denied.reload();expect(denied.locator('#panel')).to_be_visible()
-    assert denied.locator('#station-public-uid').input_value()==new_uid
-    fresh.close();context.close()
-    print('PASS normal/deep link, explicit registration, concurrent tabs one ID, old season reset once, preferences/other game retained, official/preview/dev isolated, quota failure and retry, second device different ID')
+class FakeAccount:
+    def __init__(self, context):
+        self.active = True
+        self.rank = 1
+        self.accounts = {}
+        self.calls = []
+        self.fail_season = False
+        self.lost_response = False
+        self.bad_receipt = False
+        self.code = CODE
+        context.route("**/*", self.route)
 
-def unavailable_storage_check(browser, base):
-    context=browser.new_context()
-    page=context.new_page()
-    isolate_device_endpoints(page)
-    page.add_init_script('''const open=indexedDB.open.bind(indexedDB);
-        indexedDB.open=(...args)=>{if(!sessionStorage.getItem('enable-idb'))throw new DOMException('Blocked','SecurityError');return open(...args)};''')
-    page.goto(base+'?screen=draw')
-    page.locator('#device-register').click()
-    expect(page.locator('#device-enrollment [role=status]')).to_contain_text('登記尚未完成')
-    assert storage(page,SAVE) is None
-    expect(page.locator('#panel')).not_to_be_visible()
-    page.evaluate("sessionStorage.setItem('enable-idb','yes')")
-    context.set_offline(True)
-    ready(page)
-    expect(page.locator('#panel')).to_be_visible()
-    expect(page.locator('#device-sync-status')).to_contain_text('等待同步')
-    context.set_offline(False)
-    expect(page.locator('#device-sync-status')).to_contain_text('已同步至登記冊')
-    page.goto(base+'js/card-art.js')
-    page.evaluate("localStorage.removeItem('idle_party.save.season-r3.v1')")
-    page.goto(base+'?screen=draw')
-    expect(page.locator('#device-register')).to_be_visible()
-    page.locator('#device-register').click()
-    expect(page.locator('#device-enrollment [role=status]')).to_contain_text('本季存檔無法讀取')
-    assert storage(page,SAVE) is None
-    context.close()
-    print('PASS IndexedDB refusal cannot bypass registration, offline confirmed device can play, reconnect syncs; missing bound save never silently resets')
+    def route(self, route):
+        req = route.request
+        url = urlsplit(req.url)
+        if url.hostname != "127.0.0.1":
+            return route.abort()
+        if not url.path.startswith("/player/v1/"):
+            return route.continue_()
+        path = url.path.removeprefix("/player/v1/")
+        key = req.headers.get("authorization", "")
+        self.calls.append((req.method, path, key))
+        if path == "season":
+            assert not key
+            if self.fail_season:
+                return route.abort()
+            return route.fulfill(json={"active": self.active, "season": "r4"})
+        if path in ("status", "me/credits"):
+            return route.fulfill(status=404, json={})
+        assert re.fullmatch(r"Bearer [A-Za-z0-9_-]{43}", key)
+        if path in ("accounts/register", "accounts/pair"):
+            assert req.method == "POST"
+            if path == "accounts/pair" and req.post_data_json != {"public_uid": UID, "code": self.code}:
+                return route.fulfill(status=403, json={"error_code": "invalid_pair_code"})
+            if path == "accounts/register":
+                assert req.post_data_json == {"season": "r4"}
+            if key not in self.accounts:
+                self.accounts[key] = dict(public_uid=UID, season="r4", version=0, writer_epoch=1, is_writer=True,
+                                          snapshot=None, reward={"rank": self.rank, "stones": 1_000_000 if self.rank else 0})
+            if self.lost_response:
+                self.lost_response = False
+                return route.abort()
+            if self.bad_receipt:
+                return route.fulfill(json={**self.accounts[key], "reward": {"rank": 11, "stones": 1_000_000}})
+        if key not in self.accounts:
+            return route.fulfill(status=401, json={"error_code": "registered_device_required"})
+        data = self.accounts[key]
+        if path == "me/save" and req.method == "PUT":
+            data["version"] += 1
+            data["snapshot"] = req.post_data_json["snapshot"]
+        if path == "me/visits":
+            return route.fulfill(json={"recorded": True})
+        if path == "me/pair-code":
+            from datetime import datetime, timedelta, timezone
+            expires = (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat()
+            return route.fulfill(json={"public_uid": UID, "expires_at": expires, "code": CODE})
+        return route.fulfill(json=data)
 
-def registry_check(browser, base):
-    context=browser.new_context(viewport={'width':390,'height':844})
-    page=context.new_page()
-    isolate_device_endpoints(page)
-    page.add_init_script('''const now=Date.now.bind(Date);
-        Date.now=()=>now() + Number(sessionStorage.getItem('test-clock-offset') || 0);''')
-    posts=[]
-    def stub(route):
-        headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS',
-                 'Access-Control-Allow-Headers':'Content-Type'}
-        if route.request.method=='OPTIONS':
-            return route.fulfill(status=204,headers=headers)
-        assert route.request.method=='POST' and 'authorization' not in route.request.headers
-        payload=route.request.post_data_json
-        assert set(payload)=={'uid','proof'} and re.fullmatch(r'[a-f0-9]{64}',payload['proof'])
-        assert payload['uid']=='SJ-'+payload['proof'][:16].upper()
-        posts.append(payload)
-        if len(posts)==1:
-            return route.fulfill(status=503,headers=headers,json={'error':'temporarily offline'})
-        acknowledged=len(posts)>2
-        return route.fulfill(status=200,headers=headers,json={'uid':payload['uid'],'registered':acknowledged,'created':False})
-    target='https://star-journey-device-registry.inwarddrive32.chatgpt.site/v1/devices'
-    page.route(target,stub)
-    page.goto(base)
-    uid=ready(page)
-    page.get_by_role('button',name='跳過引導，直接出發').click()
-    page.locator('#pause').click()
-    page.locator('[data-open=station]').click()
-    refresh=page.locator('#refresh-device-credits')
-    status=page.locator('#device-sync-status')
-    def pending():
-        expect(refresh).to_be_enabled()
-        expect(status).to_contain_text('等待同步')
-    pending()
-    assert len(posts)==1 and posts[0]['uid']==uid
-    refresh.click()
-    pending()
-    assert len(posts)==1
-    page.evaluate("sessionStorage.setItem('test-clock-offset','20000')")
-    refresh.click()
-    pending()
-    assert len(posts)==2
-    page.evaluate("sessionStorage.setItem('test-clock-offset','52000')")
-    refresh.click()
-    expect(status).to_contain_text('已同步至登記冊')
-    assert len(posts)==3 and posts[0]==posts[1]==posts[2]
+
+def capture(page, folder, name):
+    if folder:
+        folder.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(folder / (name + ".png")), animations="disabled")
+
+
+def inside(page, selector):
+    rect = page.locator(selector).bounding_box()
+    assert rect is not None and rect["width"] > 0 and rect["height"] > 0
+    viewport = page.viewport_size
+    assert rect["x"] >= -1 and rect["y"] >= -1 and rect["x"] + rect["width"] <= viewport["width"] + 1
+    assert rect["y"] + rect["height"] <= viewport["height"] + 1, (selector, rect, viewport)
+
+
+def test_gate(browser, base, folder):
+    context = browser.new_context(viewport={"width": 390, "height": 844})
+    api = FakeAccount(context)
+    page = context.new_page()
+    page.goto(base + "js/model.js")
+    page.evaluate("""async key => {
+        localStorage.setItem(key, '{"stones":576}');
+        await new Promise((resolve,reject) => {
+          const req=indexedDB.open('idle_party.device-identities',1);
+          req.onupgradeneeded=()=>req.result.createObjectStore('devices');
+          req.onerror=()=>reject(req.error);
+          req.onsuccess=()=>{const db=req.result, tx=db.transaction('devices','readwrite');
+            tx.objectStore('devices').put({registered:true,season:'r3',publicUid:'SJ-0000000000000011'},'normal');
+            tx.oncomplete=()=>{db.close();resolve()};};
+        });
+    }""", R3)
+    api.active = False
+    page.goto(base + "?screen=daily")
+    expect(page.locator("#account-retry")).to_be_visible()
+    expect(page.locator("#device-register")).to_be_hidden()
+    expect(page.locator("#entry-content")).to_be_hidden()
+    assert [path for _, path, _ in api.calls] == ["season"]
+    capture(page, folder, "390-before-season")
+    api.active = True
+    api.fail_season = True
+    page.locator("#account-retry").click()
+    expect(page.locator("#account-status")).to_contain_text("暫時無法讀取")
+    api.fail_season = False
+    page.locator("#account-retry").click()
+    expect(page.locator("#device-register")).to_be_visible()
+    expect(page.locator("#panel")).to_be_hidden()
+    assert all(method == "GET" for method, _, _ in api.calls)
+    assert page.evaluate("key=>localStorage.getItem(key)", R3) == '{"stones":576}'
+    capture(page, folder, "390-registration")
+    inside(page, "#device-register")
+    api.lost_response = True
+    page.locator("#device-register").click()
+    expect(page.locator("#account-retry")).to_be_visible()
+    expect(page.locator("#entry-content")).to_be_hidden()
+    page.locator("#account-retry").click()
+    expect(page.locator("#account-reward")).to_contain_text("1,000,000")
+    assert len([p for _, p, _ in api.calls if p == "accounts/register"]) == 1
+    capture(page, folder, "390-registration-receipt")
     page.reload()
-    expect(status).to_contain_text('已同步至登記冊')
-    assert len(posts)==3 and storage(page,SAVE) is not None
-    page.locator('#entry-go').click()
-    page.locator('[data-open=station]').click()
-    context.set_offline(True)
-    refresh.click()
-    expect(refresh).to_be_enabled()
-    expect(status).to_contain_text('已同步至登記冊')
+    expect(page.locator("#account-reward")).to_contain_text("1,000,000")
+    page.locator("#account-continue").click()
+    expect(page.locator("#station-public-uid")).to_have_value(UID)
+    page.goto(base)
+    expect(page.locator("#station-public-uid")).to_have_value(UID)
+    assert len([p for _, p, _ in api.calls if p == "accounts/register"]) == 1
+    page.goto(base + "?screen=roster")
+    expect(page.locator("#panel")).to_be_visible()
+    page.locator('.panel-dock [data-destination="march"]').click()
+    page.locator('[data-open="station"]').first.click()
+    page.locator("#issue-pair-code").click()
+    expect(page.locator("#pair-code-value")).to_have_value(CODE)
+    expect(page.locator("#pair-code-status")).to_contain_text("有效至本機時間")
+    capture(page, folder, "390-station-pair-code")
+    assert page.evaluate("code => !JSON.stringify(localStorage).includes(code)", CODE)
+    page.locator('.panel-dock [data-destination="march"]').click()
+    expect(page.locator("#pair-code-value")).to_have_value("")
+    api.fail_season = True
+    page.goto(base)
+    expect(page.locator("#account-retry")).to_be_visible()
+    expect(page.locator("#entry-content")).to_be_hidden()
+    assert page.evaluate("key=>localStorage.getItem(key)", R3) == '{"stones":576}'
     context.close()
-    print('PASS registry POST uses only public proof and UID, outages/invalid receipt stay pending, backoff, duplicate acknowledgement and reload/offline preserve successful registration')
 
-if __name__=='__main__':
-    root=Path(__file__).resolve().parents[2]
-    with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as srv:
-        Thread(target=srv.serve_forever,daemon=True).start()
+
+def test_modes(browser, base, folder):
+    for dimensions in ((320, 568), (667, 375)):
+        width, height = dimensions
+        context = browser.new_context(viewport={"width": width, "height": height})
+        api = FakeAccount(context)
+        api.rank = None
+        page = context.new_page()
+        page.goto(base)
+        page.locator("#account-use-existing").click()
+        inside(page, "#account-pair")
+        capture(page, folder, f"{width}-pairing")
+        page.locator("#account-uid").fill(UID.lower())
+        page.locator("#account-code").fill("xyz")
+        page.locator("#account-pair").click()
+        expect(page.locator("#account-status")).to_contain_text("12 位")
+        assert not any(p == "accounts/pair" for _, p, _ in api.calls)
+        page.locator("#account-code").fill("000000000000")
+        page.locator("#account-pair").click()
+        expect(page.locator("#account-status")).to_contain_text("過期")
+        expect(page.locator("#entry-content")).to_be_hidden()
+        page.locator("#account-code").fill("aabb ccdd-ee01")
+        page.locator("#account-code").press("Enter")
+        expect(page.locator("#account-reward")).to_contain_text("一般開局")
+        expect(page.locator("#account-result-uid")).to_have_text(UID)
+        page.locator("#account-continue").click()
+        expect(page.locator("#station-public-uid")).to_have_value(UID)
+        assert not any(p == "accounts/register" for _, p, _ in api.calls)
+        page.goto(base + "?screen=roster")
+        page.locator('.panel-dock [data-destination="march"]').click()
+        page.locator('[data-open="station"]').first.click()
+        page.locator("#issue-pair-code").click()
+        expect(page.locator("#pair-code-value")).to_have_value(CODE)
+        page.locator("#copy-pair-code").scroll_into_view_if_needed()
+        inside(page, "#copy-pair-code")
+        inside(page, "#pair-code-value")
+        capture(page, folder, f"{width}-station")
+        for query in ("?dev=all", "?preview=1"):
+            before = len([1 for _, p, _ in api.calls if p in ("accounts/register", "accounts/pair", "season", "me/account")])
+            page.goto(base + query)
+            page.locator("#device-register").click()
+            expect(page.locator("#entry-content")).to_be_visible()
+            expect(page.locator("#account-station")).to_be_hidden()
+            after = len([1 for _, p, _ in api.calls if p in ("accounts/register", "accounts/pair", "season", "me/account")])
+            assert after == before
+        context.close()
+
+    context = browser.new_context()
+    api = FakeAccount(context)
+    api.bad_receipt = True
+    page = context.new_page()
+    page.add_init_script("""const open=indexedDB.open.bind(indexedDB);
+      indexedDB.open=(...args)=>{if(!sessionStorage.getItem('allow'))throw Error('quota');return open(...args)}""")
+    page.goto(base)
+    expect(page.locator("#account-retry")).to_be_visible()
+    assert not api.accounts
+    page.evaluate("sessionStorage.setItem('allow','yes')")
+    page.locator("#account-retry").click()
+    page.locator("#device-register").click()
+    expect(page.locator("#account-retry")).to_be_visible()
+    expect(page.locator("#entry-content")).to_be_hidden()
+    context.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--screenshots", type=Path)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT))) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as pw:
-                browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or which('chromium'))
-                try:
-                    url=f'http://127.0.0.1:{srv.server_port}/04_idle_party/'
-                    check(browser,url)
-                    registry_check(browser,url)
-                    unavailable_storage_check(browser,url)
-                finally:browser.close()
-        finally:srv.shutdown()
+                browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or which("chromium"))
+                base = f"http://127.0.0.1:{server.server_port}/04_idle_party/"
+                test_gate(browser, base, args.screenshots)
+                test_modes(browser, base, args.screenshots)
+                browser.close()
+        finally:
+            server.shutdown()
+    print("PASS explicit R4 registration, no R3 migration, outage/inactive retry, lost reply recovery, both reward tiers, pairing checks, confirmed-device reconnect, preview/dev isolation and portrait fit")

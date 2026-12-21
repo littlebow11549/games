@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta name="application-version" content="20261215-R3.5.1">
+<meta name="application-version" content="20261221-R4">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101c1c">
-<script src="js/gm-entry.js?v=20261216-pool-type1"></script>
+<script src="js/gm-entry.js?v=20261216-r4"></script>
 <script src="js/viewport-lock.js?v=20261215-retreat-portrait1"></script>
 <link rel="icon" type="image/png" sizes="48x48" href="assets/runtime/pic/branding/star-journey-crest-icon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/runtime/pic/branding/star-journey-crest-icon-180.png">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/side-expeditions.css?v=20261216-dungeon-reset10"><link rel="stylesheet" href="css/equipment.css?v=20261215-R3.5"><link rel="stylesheet" href="css/battle-skills.css?v=20261215-R3.3"><link rel="stylesheet" href="css/summon-journal.css?v=20261216-next1">
 <link rel="stylesheet" href="css/card-viewer.css?v=20261216-recruit-restore1">
 <link rel="stylesheet" href="css/party-overlay.css?v=20261216-gear-sweep1">
-  <link rel="stylesheet" href="css/device-registration.css?v=20261216-ds-dialog1">
+  <link rel="stylesheet" href="css/device-registration.css?v=20261216-r4">
 <link rel="stylesheet" href="css/recruit-card-frames.css?v=20261215-R3.3">
 <link rel="stylesheet" href="css/expedition-hud-r3.css?v=20261215-hud-button-pair1">
 <link rel="stylesheet" href="css/enemy-target.css?v=20261215-R3.3">
@@ -44,10 +44,20 @@
 <div class="entry-stage">
   <header class="entry-top"><a id="entry-home" href="../?game=star-journey">‹ 返回遊戲中心</a><span id="entry-mode" hidden>評測存檔</span><button class="entry-codex" type="button" data-codex-open aria-haspopup="dialog">星門人物誌</button><button id="entry-music" type="button" data-music-toggle aria-label="播放或關閉背景音樂" aria-pressed="true">♪ 播放音樂</button></header>
   <section id="device-enrollment" class="device-enrollment" aria-labelledby="device-title" hidden>
-    <small>星之旅途 · 新賽季</small><h1 id="device-title" tabindex="-1">登記遊玩編號</h1>
-    <p class="device-explainer">本季從霧嶺古道重新出發。登記後，這個瀏覽器會保存專屬遊玩編號，供 GM 派發星石。成功進入遠征的時間會留在裝置紀錄 90 天，不公開。</p>
-    <p>請保留此網站的瀏覽器資料。換瀏覽器或清除資料，遊玩編號也會改變。</p>
-    <button type="button" id="device-register" class="ds-action ds-action--enrollment">登記此裝置</button><p role="status" aria-live="polite"></p>
+    <small id="account-season-label">星之旅途 · 第四季</small><h1 id="device-title" tabindex="-1">開啟本季旅程</h1>
+    <p class="device-explainer">首次遊玩可註冊新編號。已有第四季編號的旅人可從原裝置的驛站取得配對碼，繼續同一段旅程。</p>
+    <div id="account-create-pane" hidden>
+      <p id="account-award-note">本季前 10 位完成註冊的旅人可獲 1,000,000 星石。其餘旅人從一般開局出發。</p>
+      <div class="account-actions"><button type="button" id="device-register" class="ds-action ds-action--enrollment">註冊新遊玩編號</button><button type="button" id="account-use-existing" class="ds-action ds-action--quiet">登入已有編號</button></div>
+    </div>
+    <form id="account-login-pane" hidden>
+      <label for="account-uid">遊玩編號</label><input id="account-uid" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="SJ-0123456789ABCDEF" maxlength="24" required>
+      <label for="account-code">原裝置的一次性配對碼</label><input id="account-code" autocapitalize="characters" spellcheck="false" autocomplete="one-time-code" placeholder="12 位數字與英文字母" maxlength="32" required>
+      <div class="account-actions"><button type="submit" id="account-pair" class="ds-action ds-action--enrollment">配對並登入</button><button type="button" id="account-back" class="ds-action ds-action--quiet">返回</button></div>
+    </form>
+    <div id="account-receipt" hidden><p id="account-reward"></p><p>遊玩編號 <strong id="account-result-uid"></strong></p><button type="button" id="account-continue" class="ds-action ds-action--enrollment">繼續進場</button></div>
+    <p id="account-status" role="status" aria-live="polite"></p>
+    <button type="button" id="account-retry" class="ds-action ds-action--quiet" hidden>重新連線</button>
   </section>
   <div id="entry-content" hidden>
     <h1 class="entry-mark"><img src="assets/runtime/pic/branding/star-journey-crest-768.webp" alt="星之旅途" width="768" height="349"></h1>
@@ -154,6 +164,13 @@
     <div class="station-prep-actions"><button type="button" data-open="roster">調整隊伍</button><button type="button" id="station-resume">繼續遠征</button></div>
   </section>
   <section class="station-device" aria-label="裝置遊玩編號"><label for="station-public-uid">遊玩編號</label><div><input id="station-public-uid" type="text" readonly><button type="button" id="copy-public-uid">複製編號</button></div><small id="device-sync-status" role="status"></small><div id="device-receipts"><small id="device-credit-total"></small><button type="button" id="refresh-device-credits">更新入帳</button></div></section>
+  <section id="account-station" class="station-device" aria-labelledby="account-station-title" hidden>
+    <h3 id="account-station-title">跨裝置登入</h3><p>在另一台裝置選「登入已有編號」，輸入上方遊玩編號與配對碼。配對成功後，新裝置會接手存檔。</p>
+    <button type="button" id="issue-pair-code" class="ds-action ds-action--primary">產生一次性配對碼</button>
+    <button type="button" id="account-takeover" class="ds-action ds-action--quiet" hidden>在此裝置接手存檔</button>
+    <div id="pair-code-receipt" hidden><label for="pair-code-value">一次性配對碼</label><input id="pair-code-value" readonly autocomplete="off"><button type="button" id="copy-pair-code" class="ds-action ds-action--quiet">複製配對碼</button></div>
+    <small id="pair-code-status" role="status" aria-live="polite"></small>
+  </section>
   <button type="button" id="open-memory-reset" class="quiet" hidden>洗掉記憶</button>
   <section class="story-strip"><div><small>主線手記</small><h2 id="story-current">空了一格的星圖</h2><p id="story-excerpt"></p></div><button class="quiet" data-open="story">閱讀主線</button></section>
   <section class="log"><div class="section-title"><h2>行軍手記</h2><button class="quiet" data-open="camp">離線養成</button></div><p id="dispatch">在驛站等待出發。</p></section>

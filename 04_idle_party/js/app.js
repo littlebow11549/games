@@ -3,9 +3,9 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-frostbear1';
-import {seasonKeys} from './season.js?v=20261215-R3.4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-ds-dialog1';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-r4';
+import {seasonKeys} from './season.js?v=20261216-r4';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-r4';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-gear-sweep1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
@@ -16,9 +16,9 @@ import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
 import {renderBannerPanel, renderArmory, renderCharacterPoolHero} from './arsenal-ui.js?v=20261216-pool-type1';
-import {openSession} from './session.js?v=20261216-frostbear1';
+import {openSession} from './session.js?v=20261216-r4';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
-import {createEntry, timeAway} from './entry.js?v=20261215-resume-intro1';
+import {createEntry, timeAway} from './entry.js?v=20261216-r4';
 import {recommendFormation} from './formation.js?v=20261216-frostbear1';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
 import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261216-frostbear1';
@@ -44,7 +44,7 @@ document.documentElement.toggleAttribute('data-commerce-unified',!(preview || de
 document.documentElement.toggleAttribute('data-party-v2',partyV2);
 if(partyV2) el('party-control-states').media='all';
 let rosterScroll=0;
-const rosterFilterKey=seasonKeys({dev,preview}).roster;
+let rosterFilterKey=seasonKeys({dev,preview}).roster;
 let showUnowned=false;
 try { showUnowned=localStorage.getItem(rosterFilterKey)==='yes'; } catch {}
 let battleSkills,armoryHero='';
@@ -72,7 +72,7 @@ function maybeShowSellReport(view) {
 let session, scene, playing = false, started = false, result = null, dialogMode = '', slot = 0;
 let rosterQuickReceipt=null;
 let trainer, trainee, inspectId, detailOpen=false, sort='rarity', chosenPool='draw', lastEventSeq=null, rewardTimer;
-const targetKey=seasonKeys({dev,preview}).target;
+let targetKey=seasonKeys({dev,preview}).target;
 let featuredTarget=getBannerInfo('featured').featured.id;
 try {
   const savedTarget=localStorage.getItem(targetKey);
@@ -88,7 +88,7 @@ let drawCurrency = 'ticket';
 let guideHeroId = null, selectedPack = null, receipt = '', lastChapter = '', lastDistance = -1;
 const storyVolumes = {'part-1':'第一部', 'part-2':'第二部', 'part-3':'第三部'};
 let storyProgress, readingPart = '', readingChapter = '';
-const hintKey = seasonKeys({dev,preview}).hint;
+let hintKey = seasonKeys({dev,preview}).hint;
 let eliteTipSeen = false;
 try { eliteTipSeen = localStorage.getItem(hintKey) === 'yes'; } catch {}
 let noticeTimer, lastFrame = 0, lastHud = 0, dialogSignature = '';
@@ -138,7 +138,8 @@ function paint(view) {
   el('stones').textContent = money(view.stones);
   el('coins').textContent = money(view.coins);
   el('tickets').textContent = view.tickets;
-  el('phase').textContent = view.readOnly ? '另一分頁行軍中' : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
+  el('phase').title = view.cloudMessage || '';
+  el('phase').textContent = view.cloudMessage && view.cloudWriter ? '本機暫存・待同步' : view.readOnly ? (view.cloudWriter===false?'其他裝置遊玩中':'另一分頁行軍中') : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
   if (view.bagFull && !bagFullNoticed) notice('背包已滿 300 件，行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
   bagFullNoticed = Boolean(view.bagFull);
   maybeShowSellReport(view);
@@ -878,7 +879,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261216-frostbear1').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261216-r4').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){
@@ -914,10 +915,18 @@ async function boot(){
   el('squad').innerHTML=[0,1,2,3].map(squadHtml).join('');
   el('dev-tray').hidden=!dev;
   deviceIdentity=await requireDevice({dev,preview});
+  if (deviceIdentity.season==='r4' && !dev && !preview) {
+    const userKeys=seasonKeys({accountUid:deviceIdentity.publicUid});
+    rosterFilterKey=userKeys.roster;targetKey=userKeys.target;hintKey=userKeys.hint;
+    showUnowned=localStorage.getItem(rosterFilterKey)==='yes';eliteTipSeen=localStorage.getItem(hintKey)==='yes';
+    const target=localStorage.getItem(targetKey);
+    featuredTarget=getBannerInfo('featured',Date.now(),target || undefined)?.featured.id || getBannerInfo('featured').featured.id;
+    entry.bindAccount(userKeys);
+  }
   el('station-public-uid').value=deviceIdentity.publicUid;
   el('entry-public-uid').textContent='遊玩編號　'+deviceIdentity.publicUid;
   el('device-sync-status').textContent=dev || preview ? '評測專用編號。' : '遊玩編號已存於本機，登記冊等待同步。';
-  session=await openSession({dev,preview,deviceUid:deviceIdentity.publicUid});
+  session=await openSession({dev,preview,deviceUid:deviceIdentity.publicUid,account:deviceIdentity});
   el('device-receipts').hidden=dev || preview;
   el('device-credit-total').textContent='正在核對 GM 入帳…';
   if (!dev && !preview) {

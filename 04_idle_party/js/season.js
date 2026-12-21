@@ -1,9 +1,10 @@
 // Each confirmed memory archive starts a new storage slot. Older game builds
 // know only their original key, so even a suspended old tab cannot restore it.
-export function seasonKeys({dev = false, preview = false} = {}, generation) {
+export function seasonKeys({dev = false, preview = false, accountUid} = {}, generation) {
   const mode = dev ? 'dev' : preview ? 'preview' : 'normal';
   const suffix = mode === 'normal' ? '' : '.' + mode;
-  const root = 'idle_party.save' + suffix + '.season-r3.v1';
+  const cloudAccount=mode==='normal' && /^SJ-[0-9A-F]{16}$/.test(accountUid || '');
+  const root = cloudAccount ? 'idle_party.save.season-r4.v1.'+accountUid : 'idle_party.save'+suffix+'.season-r3.v1';
   const pointer = root + '.generation';
   if (generation === undefined) {
     try { generation = localStorage.getItem(pointer) || ''; } catch { generation = ''; }
@@ -12,11 +13,12 @@ export function seasonKeys({dev = false, preview = false} = {}, generation) {
   const save = root + tail;
   return {
     mode, root, pointer, generation, save, pending:save + '.archive-pending',
+    ...(cloudAccount ? {guide:root+'.guide',hint:root+'.hint',roster:root+'.roster',target:root+'.target',legacy:[]} : {
     guide:'idle_party.guide' + suffix + '.season-r3.v1' + tail,
     hint:'idle_party.hint' + suffix + '.season-r3.v1' + tail,
     roster:'idle_party.ui.showUnowned.' + mode + tail,
     target:'idle_party.ui.featuredTarget.' + mode + tail,
-    legacy:['save','clock','guide','hint'].map(name => 'idle_party.' + name + suffix + '.v1')
+    legacy:['save','clock','guide','hint'].map(name => 'idle_party.' + name + suffix + '.v1')})
   };
 }
 

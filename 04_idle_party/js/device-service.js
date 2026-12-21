@@ -53,11 +53,24 @@ export async function archiveDeviceMemory(identity,record) {
   if (record.snapshot?.deviceUid!==identity.publicUid) throw Error('封存進度與遊玩編號不符。');
   // Only the game save belongs in the archive. Fail closed on a malformed legacy save.
   const secrets=new Set(['devicekey','authorization','credential','accesstoken','refreshtoken','password','proof']);
-  const body=JSON.stringify(record,(key,value)=>{
+  const body=JSON.stringify({request_id:record.request_id,snapshot:record.snapshot},(key,value)=>{
     if (secrets.has(key.toLowerCase().replace(/[_-]/g,'')) || (typeof value==='string' && value.includes(identity.deviceKey)))
       throw Error('這份存檔含裝置憑證，無法封存。');
     return value;
   });
+  if (identity.season==='r4') {
+    const {r4Request}=await import('./r4-account-api.js?v=20261216-r4');
+    let receipt;
+    try {
+      receipt=await r4Request('/me/memory-archives',{deviceKey:identity.deviceKey,method:'POST',body:JSON.parse(body)});
+    } catch(error) {
+      if (error.status===409 || error.status===410) error.archiveFinal=true;
+      throw error;
+    }
+    if (receipt?.public_uid!==identity.publicUid || receipt.request_id!==record.request_id ||
+        !(Date.parse(receipt.expires_at)>Date.parse(receipt.archived_at))) throw Error('封存回執與帳號不符。');
+    return receipt;
+  }
   let origin;
   if (pagesHost(location.hostname)) {
     const {syncPublicRegistry} = await import('./device-registration.js?v=20261216-frostbear1');
@@ -93,16 +106,16 @@ export async function archiveDeviceMemory(identity,record) {
   return receipt;
 }
 
-async function publicMail(publicUid) {
+async function publicMail(publicUid,season) {
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('star-journey:recipient:v1:'+publicUid));
   const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-  const url=new URL(mailboxUrl);
+  const url=new URL(season==='r4' ? mailboxUrl.replace('/grants-v1.json','/grants-r4.json') : mailboxUrl);
   url.searchParams.set('rev',String(Math.floor(Date.now()/60000)));
   const response=await request(url.href);
   if (response.status===404) return {available:false};
   if (!response.ok) throw new Error('暫時無法讀取 GM 派發。');
   const data=await response.json();
-  if (data.schema!==1 || data.season!=='r3' || !data.recipients || typeof data.recipients!=='object' || Array.isArray(data.recipients))
+  if (data.schema!==1 || data.season!==season || !data.recipients || typeof data.recipients!=='object' || Array.isArray(data.recipients))
     throw new Error('公開派發索引版本不符。');
   const rows=data.recipients[key]??[];
   if (!Array.isArray(rows)) throw new Error('派發名單格式有誤。');
@@ -141,8 +154,8 @@ async function syncAll(session,identity,options) {
   if (state.readOnly || state.dev || !uidPattern.test(publicUid) || state.deviceUid!==publicUid)
     return {available:false,appliedCount:0,appliedStones:0};
   const results=await Promise.allSettled([
-    syncService(session,identity,options),
-    publicMail(publicUid).then(mail=>{
+    identity.season==='r4' ? {available:false} : syncService(session,identity,options),
+    publicMail(publicUid,identity.season==='r4'?'r4':'r3').then(mail=>{
       if (!mail.available || !mail.rows.length) return {available:mail.available,appliedCount:0,appliedStones:0};
       const receipt=session.command('applyDeviceCredits',{publicUid,github:mail.rows});
       if (!receipt.ok) throw new Error(receipt.message);

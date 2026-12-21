@@ -1,4 +1,4 @@
-import {seasonKeys} from './season.js?v=20261215-R3.4';
+import {seasonKeys} from './season.js?v=20261216-r4';
 import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const byId = id => document.getElementById(id);
@@ -44,7 +44,7 @@ export function createEntry({dev, preview, music, start}) {
   const content = byId('entry-content');
   const proceed = byId('entry-go');
   const returnProfile = byId('entry-return-profile');
-  const guideKey = seasonKeys({dev,preview}).guide;
+  let guideKey = seasonKeys({dev,preview}).guide;
   let view, receipt, pendingReturn, entered = false, guideSeen = false, mode = 'title';
   try { guideSeen = localStorage.getItem(guideKey) === 'yes'; } catch {}
   byId('entry-mode').hidden = !dev;
@@ -63,7 +63,7 @@ export function createEntry({dev, preview, music, start}) {
   });
 
   function enter() {
-    if (!view || view.readOnly) return;
+    if (!view || (view.readOnly && view.cloudWriter!==false)) return;
     if (!guideSeen) {
       guideSeen = true;
       try { localStorage.setItem(guideKey, 'yes'); } catch {}
@@ -177,8 +177,8 @@ export function createEntry({dev, preview, music, start}) {
       state.seq > 1 || state.tickets > 0 || state.stones > 0 || state.coins > 0 || state.party.some(hero => hero.hold);
   }
   proceed.addEventListener('click', () => {
-    if (!view || view.readOnly) return;
-    if (isReturning(view)) enter();
+    if (!view || (view.readOnly && view.cloudWriter!==false)) return;
+    if (view.cloudWriter===false || isReturning(view)) enter();
     else showGuide();
   });
   const skip = button('跳過引導，直接出發',enter,'entry-dismiss');
@@ -187,6 +187,10 @@ export function createEntry({dev, preview, music, start}) {
 
   return {
     get open() { return dialog.open; },
+    bindAccount(keys) {
+      guideKey=keys.guide;
+      guideSeen=localStorage.getItem(guideKey)==='yes';
+    },
     previewPanel() {
       if (mode !== 'title') return false;
       entered=true;
@@ -219,14 +223,14 @@ export function createEntry({dev, preview, music, start}) {
         showReturn(pendingReturn);
         pendingReturn = null;
       }
-      if (previous && previous.readOnly === state.readOnly && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
+      if (previous && previous.readOnly === state.readOnly && previous.cloudWriter===state.cloudWriter && previous.storageFailure === state.storageFailure && previous.stage === state.stage &&
           previous.distance === state.distance && previous.phase === state.phase) return;
       if (mode === 'title') {
-        proceed.disabled = state.readOnly || state.storageFailure;
+        proceed.disabled = (state.readOnly && state.cloudWriter!==false) || state.storageFailure;
         const returning = isReturning(state);
         // Presentation only: keep title admission, music and the existing save gate.
         dialog.toggleAttribute('data-resume', returning);
-        setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
+        setExpeditionLabel(proceed, state.storageFailure ? '無法寫入存檔，請重開' : state.cloudWriter===false ? '查看旅途' : state.readOnly ? '另一分頁正在遠征' : returning ? '繼續遠征' : '開始旅途');
         skip.hidden = returning || state.readOnly;
         if (!previous && !state.readOnly) proceed.focus({preventScroll:true});
         byId('entry-location').textContent = getWorldDungeon(state).name+' · '+number(state.distance)+' m';

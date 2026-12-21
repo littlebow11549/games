@@ -1,4 +1,4 @@
-import {archiveDeviceMemory} from './device-service.js?v=20261216-frostbear1';
+import {archiveDeviceMemory} from './device-service.js?v=20261216-r4';
 
 export function mountMemoryReset(session,identity) {
   const byId = id => document.getElementById(id);
@@ -54,9 +54,9 @@ export function mountMemoryReset(session,identity) {
     cancel.disabled = confirm.disabled = true;
     status.textContent = '正在封存目前進度…';
     try {
-      const record = session.prepareMemoryArchive();
+      const record = await session.prepareMemoryArchive();
       const receipt = await archiveDeviceMemory(identity,record);
-      session.finishMemoryArchive(receipt.request_id);
+      await session.finishMemoryArchive(receipt.request_id);
       try { sessionStorage.setItem(successKey,identity.publicUid); } catch {}
       const url = new URL(location.href);
       url.searchParams.delete('screen');
