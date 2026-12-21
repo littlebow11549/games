@@ -1,35 +1,35 @@
-import {planTraining} from './training-plan-ui.js?v=20261221-29d2';
+import {planTraining} from './training-plan-ui.js?v=20261221-29d5';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
-import {confirmSpend} from './transaction-confirm.js?v=20261221-29d2';
-import {renderFieldEnemyPower} from './field-power.js?v=20261221-R6';
+import {confirmSpend} from './transaction-confirm.js?v=20261221-29d5';
+import {renderFieldEnemyPower} from './field-power.js?v=20261221-29d5';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261221-R6';
-import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-R6';
+import {difficultyFor} from './combat-difficulty.js?v=20261221-29d5';
+import {currentMainNode, mainNodeStart, mainStoryDistance} from './main-route.js?v=20261221-29d5';
 import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-R6.2';
 import {ACCOUNT_SEASON,seasonKeys} from './season.js?v=20261221-R6';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-29d2';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-29d5';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-19e4';
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-art10';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
-import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-29d2';
+import {mountMusic, expeditionTrack} from './music.js?v=20261221-29d5';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-29d5';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
 import {getBannerInfo} from './arsenal.js?v=20261221-13b3';
 import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b3';
-import {openSession} from './session.js?v=20261221-29d2';
+import {openSession} from './session.js?v=20261221-29d5';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-art10';
-import {createEntry, timeAway} from './entry.js?v=20261221-29d2';
+import {createEntry, timeAway} from './entry.js?v=20261221-29d5';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-29d2';
-import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-29d5';
+import {showWorldRoute} from './world-route-ui.js?v=20261221-29d5';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
-import {STONES_PER_DRAW} from './shop.js?v=20261221-29d2';
-import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-29d2';
+import {STONES_PER_DRAW} from './shop.js?v=20261221-29d5';
+import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-29d5';
 import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
-import {createScene} from './scene.js?v=20261221-art10';
+import {createScene} from './scene.js?v=20261221-29d5';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
@@ -153,7 +153,6 @@ function paint(view) {
   const dungeon = getWorldDungeon(view);
   el('trail-title').textContent = dungeon.name;
   el('map-count').textContent = '第' + dungeon.cycle + '輪・野外 ' + (dungeon.index + 1) + '/' + DUNGEONS.length;
-  if (document.title !== '星之旅途｜' + dungeon.name) document.title = '星之旅途｜' + dungeon.name;
   const storyDistance=mainStoryDistance(view);
   if (lastDistance !== storyDistance) {
     storyProgress = getStoryProgress(storyDistance);
@@ -182,7 +181,7 @@ function paint(view) {
     eliteTipSeen = true;
     try { localStorage.setItem(hintKey, 'yes'); } catch {}
   } else if (view.enemy?.elite && dungeon.index > 0) {
-    el('party-hint').textContent = dungeon.hint;
+    el('party-hint').textContent = view.enemy.mechanic==='patrolCharge' ? '精英突襲前排，可在蓄力時打斷。' : dungeon.hint;
   } else if (!view.enemy?.elite) {
     const hint = view.stage === 2 && !eliteTipSeen
       ? '下一座精英路碑前，可保留一名隊員的招式，等敵人蓄力時施放。'
@@ -193,7 +192,7 @@ function paint(view) {
   const routeNode = currentMainNode(view);
   const goal = routeNode?.distance ?? view.nextMilestone;
   const start = routeNode ? mainNodeStart(view,routeNode) : goal - 100;
-  el('range').textContent = routeNode ? '小關 ' + routeNode.code + ' · ' + difficultyFor(view.enemy?.difficulty || (view.enemy ? 'normal' : view.mainDifficulty)).label : '第 ' + view.stage + ' 路段';
+  el('range').textContent = routeNode ? (routeNode.elitePatrol ? '精英 ' : '小關 ') + routeNode.code + ' · ' + difficultyFor(view.enemy?.difficulty || (view.enemy ? 'normal' : view.mainDifficulty)).label : '第 ' + view.stage + ' 路段';
   el('distance').textContent = money(view.distance);
   el('next').textContent = money(goal) + ' m';
   el('milestone-reward').textContent = routeNode && !routeNode.legacyCheckpoint ? '里程碑才給里程券' : '里程券 ×1';

@@ -1,6 +1,8 @@
 # 專案交接入口
 
-[星之旅途｜R6.4 後候選 2／10，29d-2 一鍵跨裝置接續與 29d-3 兩台登入上限（未發）](handoffs/2026-12-21-star-journey-takeover.md)
+[星之旅途｜R6.4 後候選 4／10，29d-4 分頁標題與 29d-5 主線精英巡獸（未發）](handoffs/2026-12-21-star-journey-elite.md)
+
+[星之旅途｜29d-2 一鍵跨裝置接續與 29d-3 兩台登入上限（未發）](handoffs/2026-12-21-star-journey-takeover.md)
 
 [星之旅途 R6.4｜29d-1 手機登記主視覺與評測取景](handoffs/2026-12-21-star-journey-enrollment.md)
 

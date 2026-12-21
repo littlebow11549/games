@@ -19,7 +19,7 @@ export function expeditionTrack(view, playing) {
   if (view.sideRun || view.sideBattle || view.sideSceneStage) {
     return view.stage % 3 === 0 && view.enemy?.elite ? 'boss' : 'battle';
   }
-  return view.enemy?.elite ? 'boss' : 'march';
+  return view.enemy?.elite && view.enemy.mechanic!=='patrolCharge' ? 'boss' : 'march';
 }
 
 export function mountMusic() {

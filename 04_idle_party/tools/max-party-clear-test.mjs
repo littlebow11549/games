@@ -92,7 +92,7 @@ function fightMainLevel(difficulty, index) {
       enemy=state.enemy;
       assert.ok(enemy.hp===enemy.maxHp && enemy.hp>0,label+' spawn with full HP');
       assert.equal(enemy.difficulty,difficulty,label);
-      assert.equal(enemy.elite,node.boss,label+' boss identity');
+      assert.equal(enemy.elite,node.boss || node.elitePatrol,label+' elite identity');
       assert.equal(enemy.name,node.name,label+' enemy identity');
     }
     if (enemy && state.phase==='march') {

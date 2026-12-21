@@ -1,5 +1,5 @@
 // The browser holds an account-scoped cache. D1's version and writer epoch arbitrate devices.
-import {r4Request} from './r4-account-api.js?v=20261221-29d2';
+import {r4Request} from './r4-account-api.js?v=20261221-29d5';
 
 import {ACCOUNT_SEASON, validOpeningReward} from './season.js?v=20261221-R6';
 

@@ -15,7 +15,9 @@ for (const {id:mode} of MAIN_DIFFICULTIES){
   for (let i=1;i<=500;i++){
     const node=mainNode(i,'fixed-district');
     state.mainNodeIndex=i;state.stage=node.legacyWorldStage;state.distance=node.distance;state.phase='march';encounter(state);
-    assert.equal(state.enemy.name,node.name);assert.equal(state.enemy.elite,node.boss);assert.equal(state.enemy.difficulty,mode);assert.equal(state.enemy.mechanic,node.mechanic);
+    assert.equal(state.enemy.name,node.name);assert.equal(state.enemy.elite,[17,34,50].includes(node.sublevel));
+    assert.equal(state.enemy.mechanic==='patrolCharge',[17,34].includes(node.sublevel));
+    assert.equal(state.enemy.difficulty,mode);assert.equal(state.enemy.mechanic,node.mechanic);
     mainSeen[mode][node.name]=(mainSeen[mode][node.name]??0)+1;
   }
   assert.equal(Object.keys(mainSeen[mode]).length,30);
@@ -62,3 +64,38 @@ for(const {id} of DIFFICULTIES){
   assert.deepEqual(material.filter(x=>x.difficulty===id).map(x=>x.name),['霧林巡獸','繫纜泥鰻','鉚甲礦蠍']);
 }
 console.log('PASS 30 monsters, 2000 main encounters and all 9 side/material rooms across 3 difficulties');
+
+// Patrol checkpoints telegraph an interruptible attack. Winning still uses
+// normal checkpoint rewards, even after restoring a mid-cast save.
+const {act,simulate,normalizeTraining}=await get('model.js');
+for (const index of [17,34]) {
+  const node=mainNode(index,'fixed-district');
+  const state=createState(true);
+  assert.ok(act(state,'swap',{slot:0,id:'frostbear'}).ok);
+  Object.assign(state,{mainNodeIndex:index,stage:node.legacyWorldStage,distance:node.distance});
+  for (const hero of state.party) { hero.hold=true; hero.attackTimer=10; }
+  encounter(state);
+  simulate(state,.8);
+  assert.ok(state.enemy.windup>0);
+  assert.equal(state.enemy.targetRow,'front');
+  const loaded=normalizeTraining(JSON.parse(JSON.stringify(state)));
+  assert.deepEqual(loaded.enemy,state.enemy);
+  assert.ok(act(loaded,'cast',{slot:0}).ok);
+  assert.equal(loaded.enemy.windup,0);
+  simulate(state,2.5);
+  assert.equal(state.enemy.completedCasts,1);
+  const {coins,tickets}=loaded;
+  loaded.enemy.hp=1;
+  loaded.party[0].attackTimer=0;
+  const original=Math.random;
+  try {
+    Math.random=()=>.99;
+    simulate(loaded,.05);
+  } finally { Math.random=original; }
+  assert.equal(loaded.mainNodeIndex,index+1);
+  assert.equal(loaded.coins,coins+7+node.legacyWorldStage);
+  assert.equal(loaded.tickets,tickets+1);
+  assert.equal(loaded.lastEvent.weaponDrop,undefined);
+  assert.equal(loaded.lastEvent.gearDrop,undefined);
+}
+console.log('PASS patrol charge, restore, interrupt, checkpoint rewards and no guaranteed boss loot');

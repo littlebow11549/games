@@ -1,4 +1,4 @@
-import {ROSTER} from './model.js?v=20261221-weekly1';
+import {ROSTER} from './model.js?v=20261221-29d5';
 
 // Keep the original order within each tier, leaving gameplay and draw order intact.
 const tiers = ['RAINBOW','UR','SSR','SR','R','N'];

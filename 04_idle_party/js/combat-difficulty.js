@@ -11,6 +11,10 @@ export const MAIN_DIFFICULTIES = Object.freeze([...DIFFICULTIES,
 export function difficultyFor(id) {
   return MAIN_DIFFICULTIES.find(value=>value.id===id) ?? DIFFICULTIES[0];
 }
+export function heavyAttackBase(enemy,stage) {
+  const segment=enemy.combatStage ?? stage;
+  return enemy.mechanic==='patrolCharge' ? 12+4*segment : 30+8*segment;
+}
 export function enemyHitPower(value,enemy) {
   return Math.max(1,Math.round(value*(enemy?.damageMultiplier ?? 1)));
 }

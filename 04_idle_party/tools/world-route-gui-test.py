@@ -92,6 +92,7 @@ def run(browser, base, dimensions):
         page.on('pageerror',lambda exc: errors.append(str(exc)))
         isolate_device_endpoints(page)
         page.goto(base)
+        expect(page).to_have_title('星之旅途')
         if width==667:
             gate=page.locator('#portrait-lock:modal')
             expect(gate).to_be_visible()
@@ -108,6 +109,7 @@ def run(browser, base, dimensions):
         for index,(slug,name,boss) in regions:
             stage_save(page,base,key,index)
             expect(page.locator('#trail-title')).to_have_text(name)
+            expect(page).to_have_title('星之旅途')
             expect(page.locator('#map-count')).to_contain_text(f'{index+1}/10')
             expect(page.locator('#enemy-name')).to_have_text(boss)
             expect(page.locator('#enemy-tell')).to_contain_text('秒',timeout=4000)
@@ -126,6 +128,10 @@ def run(browser, base, dimensions):
             panel,active=open_map(page)
             expect(active.locator('summary strong')).to_have_text(name)
             expect(active.locator('.world-route-detail h4')).to_contain_text(boss)
+            for level in (17,34):
+                active.locator('.route-page-label select').select_option(str(level//10*10+1))
+                active.locator(f'[data-route-level="{level}"]').click()
+                expect(active.locator('.route-level-detail')).to_contain_text(f'第 {level} 關 · 精英 ')
             last=panel.locator('.world-route-list li').last
             last.locator('summary').focus()
             last.locator('summary').press('Enter')
@@ -151,6 +157,7 @@ def run(browser, base, dimensions):
         if width==390:
             stage_save(page,base,key,0,legacy=True)
             expect(page.locator('#trail-title')).to_have_text('霧嶺古道')
+            expect(page).to_have_title('星之旅途')
             expect(page.locator('#map-count')).to_contain_text('第2輪')
             expect(page.locator('#enemy-name')).to_have_text('銅角遺衛')
             panel,_=open_map(page)

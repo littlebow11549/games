@@ -1,4 +1,4 @@
-import {currentMainNode,mainCampaignStatus,mainNode} from './main-route.js?v=20261221-R6';
+import {currentMainNode,mainCampaignStatus,mainNode,ELITE_PATROL_LEVELS} from './main-route.js?v=20261221-29d5';
 import {mountRealmAtlas} from './realm-atlas.js?v=20261221-R6';
 import {DUNGEONS,getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
@@ -34,7 +34,8 @@ function regionEntry(region, total, practice) {
   const description=field('p','','route-level-detail');
   description.setAttribute('aria-live','polite');
   const boss=field('h4','第 '+total+' 關首領　'+region.bossName);
-  body.append(label,levels,description,boss,field('p',region.hint));
+  const patrols=field('p','第 '+ELITE_PATROL_LEVELS.join('、')+' 關精英巡獸 · 蓄力時可打斷');
+  body.append(label,levels,description,patrols,boss,field('p',region.hint));
   let jump;
   if (practice) {
     jump=field('button','試打首領');
@@ -50,7 +51,7 @@ function regionEntry(region, total, practice) {
   function describe() {
     const node=mainNode(region.index*total+selected,'fixed-district');
     const status=selected===here?'行軍中':cleared.has(selected)?'已通關':'未通關';
-    description.textContent='第 '+number(selected)+' 關 · '+node.name+' · '+status;
+    description.textContent='第 '+number(selected)+' 關 · '+(node.elitePatrol?'精英 ':'')+node.name+' · '+status;
   }
   function refresh() {
     if (!entry.open) return;
@@ -70,7 +71,7 @@ function regionEntry(region, total, practice) {
       const status=n===here?'行軍中':cleared.has(n)?'已通關':'未通關';
       button.dataset.status=n===here?'current':cleared.has(n)?'cleared':'pending';
       button.setAttribute('aria-pressed',String(n===selected));
-      button.setAttribute('aria-label','第 '+n+' 關，'+status+(n===total?'，首領':''));
+      button.setAttribute('aria-label','第 '+n+' 關，'+status+(n===total?'，首領':ELITE_PATROL_LEVELS.includes(n)?'，精英巡獸':''));
     }
     describe();
   }

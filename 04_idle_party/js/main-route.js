@@ -1,9 +1,10 @@
-import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261221-R6';
+import {MAIN_DIFFICULTIES, DIFFICULTIES} from './combat-difficulty.js?v=20261221-29d5';
 import {DUNGEONS, restoreWorldRoute} from './dungeons.js?v=20261215-R3.3';
 
 export const SUBLEVELS_PER_DISTRICT = 50;
 export const SUBLEVELS_PER_CIRCUIT = DUNGEONS.length * SUBLEVELS_PER_DISTRICT;
-const checkpointEnds = [17,34,50];
+export const ELITE_PATROL_LEVELS = Object.freeze([17,34]);
+const checkpointEnds = [...ELITE_PATROL_LEVELS,SUBLEVELS_PER_DISTRICT];
 const formerEnds = [34,67,100];
 const legacyPerCircuit = DUNGEONS.length * checkpointEnds.length;
 
@@ -22,12 +23,13 @@ export function mainNode(index, pacing) {
   const end = checkpointEnds[sector], start = checkpointEnds[sector - 1] ?? 0;
   const legacyWorldStage = lap * legacyPerCircuit + region.index * 3 + sector + 1;
   const boss = sublevel === SUBLEVELS_PER_DISTRICT;
+  const elitePatrol = ELITE_PATROL_LEVELS.includes(sublevel);
   const name = boss ? region.bossName : region.mobs[sector < 2 ? sector : (sublevel - checkpointEnds[1] - 1) % region.mobs.length];
   const legacyDistance = (legacyWorldStage - 1) * 100 + Math.floor((sublevel - start) * 100 / (end - start));
   const distance = pacing === 'fixed-district' ? legacyDistance : pacing === 'fixed-sublevel' ? index * 100 : undefined;
   if (distance === undefined) throw new RangeError('A distance policy must be selected');
   return Object.freeze({index,circuit:lap + 1,district:region.index + 1,districtId:region.id,
-    districtName:region.name,sublevel,name,mechanic:boss ? region.mechanic : 'basic',
+    districtName:region.name,sublevel,name,elitePatrol,mechanic:boss ? region.mechanic : elitePatrol ? 'patrolCharge' : 'basic',
     code:(region.index + 1) + '–' + String(sublevel).padStart(2,'0'),
     legacyWorldStage,legacyCheckpoint:sublevel === end,boss,distance,legacyDistance});
 }

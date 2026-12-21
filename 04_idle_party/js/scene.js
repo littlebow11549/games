@@ -3,7 +3,7 @@ import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
-import { currentMainNode } from './main-route.js?v=20261221-R6';
+import { currentMainNode } from './main-route.js?v=20261221-29d5';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -658,7 +658,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
     if((fighting&&foe)||walking){
-      const elite=fighting ? !!foe.elite : (node?.boss??dungeon.stageInDungeon===3);
+      const boss=fighting ? foe.elite && foe.mechanic!=='patrolCharge' : (node?.boss??dungeon.stageInDungeon===3);
+      const elite=fighting ? !!foe.elite : boss || node?.elitePatrol;
       const name=(fighting&&foe.name) || node?.name ||
         (elite ? dungeon.bossName : dungeon.mobs[dungeon.stageInDungeon-1]);
       const sprite=monsters.request(name);
@@ -703,8 +704,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
           // Only legacy names unknown to the roster use the old silhouette.
           c.scale(s,s);
           if(wind)ring(c,0,-1,20,5.2,'#f4a364',1.5);
-          if(dungeon.index)districtFoe(c,dungeon.id,elite,name,t,wind);
-          else beast(c,elite,t,wind,!elite&&name==='苔牙獾');
+          if(dungeon.index)districtFoe(c,dungeon.id,boss,name,t,wind);
+          else beast(c,boss,t,wind,!boss&&name==='苔牙獾');
         }
         c.restore();
         if(wind&&foe.tell&&(stageArt||!document.getElementById('enemy-tell'))){
