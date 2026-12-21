@@ -2,11 +2,15 @@
 #entry-screen .entry-top :is(#entry-home,.entry-codex,#entry-music) {display:none!important}
 #entry-screen .entry-top:not(:has(#entry-mode:not([hidden]))) {display:none}
 html[data-review-hero="creator"] {--review-poster:url('../assets/runtime/pic/gate-codex/review-creator-v1.webp')}
-html[data-review-hero="saleke"] {--review-poster:url('../assets/runtime/pic/gate-codex/review-saleke-v1.webp')}
+html[data-review-hero="saleke"] {
+  --review-poster:url('../assets/runtime/pic/gate-codex/review-saleke-v1.webp');
+  /* Preserve the horns on short screens and keep the face centred on tall ones. */
+  --review-focus:62% top;
+}
 html[data-review-hero] #entry-screen[open] .entry-stage {
   background-color:#211829!important;
   background-image:linear-gradient(0deg,#211829d9 0%,#21182988 18%,transparent 44%),var(--review-poster)!important;
-  background-position:center,center!important;
+  background-position:center,var(--review-focus,center)!important;
   background-size:cover!important;
 }
 html[data-review-hero] #entry-screen .entry-stage::before,

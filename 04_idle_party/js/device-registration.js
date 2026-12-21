@@ -78,7 +78,6 @@ async function requireLocalDevice(options) {
   box.querySelector('.device-explainer').textContent = '登記這個瀏覽器即可進入獨立評測存檔。';
   button.textContent = '登記評測裝置';
   document.getElementById('account-create-pane').hidden = false;
-  document.getElementById('account-award-note').hidden = true;
   document.getElementById('account-use-existing').hidden = true;
   async function finish() {
     return deviceRecord(keys.mode, record => prepareSeason(record,seasonKeys(options),Boolean(options.dev)));

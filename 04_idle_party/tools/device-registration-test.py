@@ -108,6 +108,8 @@ def inside(page, selector):
 
 
 def check_registration_layout(page):
+    expect(page.locator("#account-create-pane")).not_to_contain_text("5,000,000")
+    assert page.locator("html").get_attribute("data-review-hero") is None
     stage = page.locator("#entry-screen .entry-stage")
     art = stage.evaluate("""e => {
       const poster = getComputedStyle(e, '::before');

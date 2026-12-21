@@ -79,7 +79,6 @@ html:not([data-review-hero]) #entry-screen[open][data-mode=title]:has(#device-en
 #entry-screen #device-enrollment small {color:#ecd4ed;font-size:12px;letter-spacing:.15em}
 #entry-screen #device-enrollment p {margin:6px auto;line-height:1.55;font-size:14px;text-wrap:balance}
 #device-enrollment .device-explainer {white-space:pre-line}
-#entry-screen #device-enrollment #account-award-note {color:#ffdfa1;font-weight:700}
 #device-enrollment form {text-align:left}
 #device-enrollment form input {width:100%}
 #device-enrollment #account-create-pane .account-actions {flex-direction:column;gap:10px}
