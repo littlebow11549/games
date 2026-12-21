@@ -50,7 +50,7 @@ def check(browser, base, width, height):
         const {GEAR,WEAPON_LIST}=await import(new URL('equipment-catalog.js',location.href));
         Object.assign(state,{stones:1760,weaponCounts:Object.fromEntries(WEAPON_LIST.map(w=>[w.id,1])),
           gearCounts:Object.fromEntries(GEAR.map(w=>[w.id,1])),equippedWeapons:{pot:'copper-lance:1'},
-          equippedGear:{},recruitMileage:{permanent:99,featured:199},featuredGuaranteed:true,
+          equippedGear:{},recruitMileage:{permanent:99,featured:199,weapon:198},featuredGuaranteed:true,
           bannerHistory:{weapon:{names:['驛路短刀'],ids:['trail-knife']},limited:{names:['回聲星杖'],ids:['well-scepter']}}});
         state.owned.push('forge-tortoise');
         cache.dirty=true;cache.serial++;
@@ -124,9 +124,17 @@ def check(browser, base, width, height):
     expect(panel.locator('.ars-history')).to_have_count(2)
     panel.locator(".ars-rates summary").click()
     odds=panel.locator("[data-weapon-odds]")
-    expect(odds).to_have_count(21)
+    meter=panel.locator('[data-mileage="weapon"]')
+    expect(meter).to_contain_text('198 / 200')
+    expect(meter).not_to_contain_text('里程券')
+    expect(odds).to_have_count(41)
+    for slot, count in [('主武器',21),('頭飾',4),('披肩',4),('手套',4),('鞋靴',4),('護符',4)]:
+        expect(odds.locator('small').filter(has_text=slot)).to_have_count(count)
+    assert odds.evaluate_all('rows=>rows.every(r=>r.scrollWidth <= r.clientWidth+1)')
     values=odds.locator("strong").all_text_contents()
-    assert sum(Decimal(v.strip("%")) for v in values)==100,values
+    assert values == ['5.556%']*9+['1.842%']*19+['2.5%']*4+['1%']*4+['0.225%']*4+['0.1%'],values
+    totals=panel.locator('.ars-tier header strong').all_text_contents()
+    assert sum(Decimal(v.removeprefix('合計 ').strip('%')) for v in totals)==100,totals
     for weapon in ["tide-glaive","well-scepter","prism-astrolabe"]:
         expect(panel.locator('[data-weapon-odds="'+weapon+'"]')).to_have_count(1)
     odds.first.scroll_into_view_if_needed()
@@ -144,12 +152,18 @@ def check(browser, base, width, height):
     journal.get_by_role("button",name="完成").click()
     page.goto(base+"?screen=weapon")
     expect(panel).to_have_attribute("data-screen","weapon")
-    page.evaluate("Math.random=()=>0.01")
+    expect(meter).to_contain_text('199 / 200')
+    expect(panel.locator('.recruit-rates-lead')).to_contain_text('下一抽 100%')
+    capture(page,f"{width}-下一抽保底")
+    page.evaluate("Math.random=()=>0.8")
     panel.locator('[data-banner-count="10"][data-banner-kind="weapon"]').click()
     see_all=journal.locator(".journal-foot").get_by_role("button",name="看全部",exact=True)
     if see_all.is_visible():
         see_all.click()
     expect(journal.locator(".journal-tile")).to_have_count(10)
+    expect(journal.locator('.journal-tile').first).to_contain_text('四象星儀')
+    expect(journal.locator('.journal-tile').first).to_contain_text('200抽保底')
+    expect(journal.locator('.journal-tile').nth(1)).to_contain_text('披肩')
     expect(journal.locator('[data-repeat-count="1"]')).to_be_disabled()
     expect(journal.locator('[data-repeat-count="10"]')).to_be_disabled()
     capture(page,f"{width}-十連")
@@ -159,10 +173,13 @@ def check(browser, base, width, height):
     expect(panel.locator('[data-banner-count="10"]')).to_be_disabled()
     state=page.evaluate("k=>JSON.parse(localStorage[k]).snapshot",key)
     assert state["stones"]==0
-    assert sum(state["weaponCounts"].values())==32
-    assert state["weaponCounts"]["prism-astrolabe"]==2
+    assert sum(state["weaponCounts"].values())==23
+    assert sum(state["gearCounts"].values())==29
+    assert state["gearCounts"]["signal-mantle"]==10
+    expect(meter).to_contain_text("9 / 200")
+    assert state["weaponCounts"]["prism-astrolabe"]==3
     assert state["equippedWeapons"]["flag"]=="prism-astrolabe:1",state["equippedWeapons"]
-    assert state["recruitMileage"]=={"permanent":99,"featured":199} and state["featuredGuaranteed"] is True
+    assert state["recruitMileage"]=={"permanent":99,"featured":199,"weapon":209} and state["featuredGuaranteed"] is True
     assert state["bannerHistory"]["limited"]["ids"]==["well-scepter"]
     assert len(state["bannerHistory"]["weapon"]["ids"])==10
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('#panel-body').scrollWidth<=document.querySelector('#panel-body').clientWidth+1")

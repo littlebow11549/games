@@ -11,22 +11,22 @@ import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261221-1
 import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-R6.1';
 import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-R5.1';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-weekly1';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-13b3';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6';
-import {getBannerInfo} from './arsenal.js?v=20261221-weekly1';
-import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-weekly1';
-import {openSession} from './session.js?v=20261221-19g';
+import {getBannerInfo} from './arsenal.js?v=20261221-13b3';
+import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-13b3';
+import {openSession} from './session.js?v=20261221-13b3';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.1';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6';
 import {recommendFormation} from './formation.js?v=20261221-17b';
 import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
-import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-weekly1';
+import {ROSTER, DRAW_RATES, getTrainingQuote, getMaxTrainingQuote} from './model.js?v=20261221-13b3';
 import {showWorldRoute} from './world-route-ui.js?v=20261221-R6';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261221-19g';
 import {renderShop, renderStoneDraw, mountCoinExchange} from './shop-ui.js?v=20261221-19g';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-17d2';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-13b3';
 import {mountHeroGuide} from './archive-ui.js?v=20261221-R6.2';
 import {createScene} from './scene.js?v=20261221-R6.1';
 
@@ -533,7 +533,9 @@ function closePartyOverlay(restore=false){
   if(restore && dialogMode==='roster'){
     const body=el('panel-body');
     body.scrollTop=rosterScroll;
-    body.querySelector('[data-inspect="'+inspectId+'"]')?.focus({preventScroll:true});
+    const card=body.querySelector('[data-inspect="'+inspectId+'"]');
+    card?.focus({preventScroll:true});
+    card?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 }
 function renderRole07State(modal,state={},restoreScroll=false){
@@ -564,12 +566,56 @@ function captureRole07(modal) {
     scroll:modal.querySelector('[data-role-gear-row]')?.scrollLeft
   };
 }
+function bindHeroSwipe(modal,body){
+  let start;
+  modal.addEventListener('touchstart',event=>{
+    const target=event.target;
+    start=null;
+    if (event.touches.length!==1 || !target.closest('.role07-stage') ||
+        target.closest('button:not(.role07-art),a,input,select,textarea,summary')) return;
+    const touch=event.touches[0];
+    start={id:touch.identifier,x:touch.clientX,y:touch.clientY,hero:inspectId};
+  },{passive:true});
+  modal.addEventListener('touchmove',event=>{
+    if (!start) return;
+    const touch=event.touches[0];
+    const dx=Math.abs(touch.clientX-start.x),dy=Math.abs(touch.clientY-start.y);
+    if (event.touches.length!==1 || touch.identifier!==start.id || dy>Math.max(12,dx)) {
+      start=null;
+    } else if (dx>12 && dx>1.5*dy && event.cancelable) {
+      event.preventDefault();
+    }
+  },{passive:false});
+  modal.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+  modal.addEventListener('touchend',event=>{
+    const origin=start;
+    start=null;
+    if (!origin || event.touches.length || !modal.open || origin.hero!==inspectId) return;
+    const touch=event.changedTouches[0];
+    if (touch.identifier!==origin.id) return;
+    const dx=touch.clientX-origin.x,dy=touch.clientY-origin.y;
+    if (Math.abs(dx)<12 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+    // Suppress the picture button's compatibility click even on the first or last card.
+    if (event.cancelable) event.preventDefault();
+    if (Math.abs(dx)<48) return;
+    const cards=[...body.querySelectorAll('.sj-roster .atlas-grid [data-inspect]')];
+    const index=cards.findIndex(card=>card.dataset.inspect===origin.hero);
+    const next=cards[index+(dx<0?1:-1)];
+    if (index<0 || !next) return;
+    inspectId=next.dataset.inspect;
+    rosterQuickReceipt=null;
+    paint(session.snapshot());
+    modal.scrollTop=0;
+    modal.querySelector('#hero-detail-title')?.focus({preventScroll:true});
+  },{passive:false});
+}
 function renderPartyOverlay(body,v){
   let modal=el('hero-detail-modal');
   if(!modal){
     modal=document.createElement('dialog');
     modal.id='hero-detail-modal';
     modal.setAttribute('aria-labelledby','hero-detail-title');
+    if(role07)bindHeroSwipe(modal,body);
     modal.addEventListener('cancel',event=>{
       event.preventDefault();
       closePartyOverlay(true);

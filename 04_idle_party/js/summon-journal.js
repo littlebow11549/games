@@ -70,7 +70,7 @@ const gearSlot = gear => GEAR_SLOTS.find(slot => slot.id === gear.slot)?.label |
 
 function rewardText(card) {
   if (card.gear) return ['取得' + gearSlot(card.gear), DUTY_LABEL[card.gear.duty], card.gear.attack && '普攻 +' + card.gear.attack, card.gear.guard && '減傷 +' + card.gear.guard].filter(Boolean).join(' · ');
-  if (card.weapon) return DUTY_LABEL[card.weapon.duty]+' · 普攻 +' + card.weapon.attack;
+  if (card.weapon) return (card.milestone ? card.milestone+' 抽保底 ｜ ' : '')+DUTY_LABEL[card.weapon.duty]+' · 普攻 +' + card.weapon.attack;
   return [card.milestone && '第 '+card.milestone+' 抽保底', card.duplicate ? duplicateGoldLabel(card) : '新夥伴加入', drawStarLabel(card.breakthrough)].filter(Boolean).join(' ｜ ');
 }
 
@@ -301,7 +301,7 @@ export function showSummonJournal(cards, parent, context, inspectIndex) {
     counter.textContent = cards.length + ' 張招募結果';
     action.textContent = '完成';
     const awards = receipt ? [...receipt.querySelectorAll('li')].map(row=>row.getAttribute('aria-label')).join('。') : '';
-    announce('招募結果共 '+cards.length+' 張。'+awards+'。可選擇隊員或武器查看詳情。');
+    announce('招募結果共 '+cards.length+' 張。'+awards+'。可選擇隊員或裝備查看詳情。');
     (tiles[focusAt] || action).focus({preventScroll:true});
   }
 

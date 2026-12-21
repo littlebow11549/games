@@ -133,7 +133,8 @@ def verify(browser, url):
     page.emulate_media(reduced_motion="reduce")
     fund_ten(page)
     panel.locator('[data-open="weapon"]').first.click()
-    panel.locator('[data-banner-kind="weapon"][data-banner-count="10"]').click()
+    panel.locator('[data-banner-kind="weapon"][data-banner-count="10"]').evaluate(
+        "b=>{const old=Math.random;Math.random=()=>0;try{b.click()}finally{Math.random=old}}")
     expect(journal.locator(".journal-cover")).to_have_count(0)
     expect(tiles).to_have_count(10)
     tiles.first.click()

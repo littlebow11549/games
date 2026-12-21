@@ -1,25 +1,26 @@
 import {recruitWeek, limitedShare, pickByShare} from './recruit-week.js?v=weekly1';
-import {WEAPON_LIST, canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
+import {grantGear} from './equipment.js?v=20261221-13b';
+import {WEAPON_LIST, GEAR, canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
 export {WEAPON_LIST} from './equipment-catalog.js?v=20261221-13b';
 import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
-import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3.3';
+import {countRecruitRoll} from './recruit-mileage.js?v=20261221-13b3';
 
 const weaponById = new Map(WEAPON_LIST.map(item => [item.id,item]));
 const weaponRates = [
   {rarity:'N', rate:50}, {rarity:'R', rate:35}, {rarity:'SR', rate:10},
   {rarity:'SSR', rate:4}, {rarity:'UR', rate:0.9}, {rarity:'RAINBOW', rate:0.1}
 ].map(({rarity,rate}) => {
-  const pool = WEAPON_LIST.filter(item => item.rarity === rarity);
+  const pool = [...WEAPON_LIST, ...GEAR].filter(item => item.rarity === rarity);
   return {rarity,rate,items:pool.map(item => ({...item,percent:rate/pool.length}))};
 });
-const weaponsByTier = new Map(weaponRates.map(tier => [tier.rarity,tier.items]));
+// Field drops remain weapon-only even when a banner rarity also contains armor.
+const weaponsByTier = new Map(weaponRates.map(tier => [tier.rarity,WEAPON_LIST.filter(item=>item.rarity===tier.rarity)]));
 
-function sampleWeapon(rarity,random) {
-  const pool = weaponsByTier.get(rarity);
-  const index = pool.length === 1 ? 0 : Math.min(pool.length-1, Math.floor(random()*pool.length));
-  return weaponById.get(pool[index].id);
+function selectItem(pool,random) {
+  const index = pool.length === 1 ? 0 : Math.min(pool.length-1,Math.floor(random()*pool.length));
+  return pool[index];
 }
 export function getBannerInfo(kind, now = Date.now(), targetId, edition = recruitWeek(now)) {
   if (kind !== 'weapon' && kind !== 'featured') return null;
@@ -63,7 +64,7 @@ export function grantWeaponDrop(state, elite, random = Math.random) {
   if (!elite && random() >= 0.2) return null;
   const pick = random();
   const rarity = elite ? (pick < 0.7 ? 'R' : 'SR') : (pick < 0.8 ? 'N' : 'R');
-  return addWeapon(state, sampleWeapon(rarity,random).id);
+  return addWeapon(state, selectItem(weaponsByTier.get(rarity),random).id);
 }
 
 // Stacks keep an integer count in the save. Only equipped copies need a slot key.
@@ -139,7 +140,7 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
   state.stones -= info.price * count;
   const results = [];
   for (let index=0; index<count; index++) {
-    const milestone = kind === 'featured' && countRecruitRoll(state, 'featured');
+    const milestone = countRecruitRoll(state,kind);
     const rarity = milestone ? info.featured.rarity : sampleTier(info, random);
     if (kind === 'featured') {
       const high = info.targets.some(target => target.rarity === rarity);
@@ -157,9 +158,14 @@ export function drawBanner(state, payload, random, roster, grantHero, now = Date
       if (milestone) result.milestone = 200;
       results.push(result);
     } else {
-      const weapon = sampleWeapon(rarity,random);
-      addWeapon(state,weapon.id);
-      results.push({rewardType:'weapon',weapon});
+      const item = milestone ? info.featured : selectItem(info.rates.find(tier=>tier.rarity===rarity).items,random);
+      if (item.slot) {
+        results.push({rewardType:'gear',gear:grantGear(state,item.id)});
+      } else {
+        const reward = {rewardType:'weapon',weapon:addWeapon(state,item.id)};
+        if (milestone) reward.milestone = 200;
+        results.push(reward);
+      }
     }
   }
   state.bannerHistory ??= {};

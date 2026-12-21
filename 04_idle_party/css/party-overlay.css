@@ -118,6 +118,7 @@
 .role07 [hidden]{display:none!important}
 .role07 :is(button,[tabindex]):focus-visible,.role07-viewer-x:focus-visible{outline:2px solid #ffe1ef;outline-offset:2px}
 .role07-stage {
+  touch-action:pan-y;
   display:grid;
   grid-template-columns:57% minmax(0,1fr);
   column-gap:0; position:relative;

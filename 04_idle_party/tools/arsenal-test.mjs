@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {act, advance, createState, getTrainingQuote, ROSTER} from '../js/model.js';
 import {getArmory, getBannerInfo, grantWeaponDrop, drawBanner, WEAPON_LIST} from '../js/arsenal.js';
+import {GEAR} from '../js/equipment-catalog.js';
 import {renderBannerPanel, renderArmory} from '../js/arsenal-ui.js';
 
 const first = Date.parse('2026-12-21T00:00:00+08:00');
@@ -23,9 +24,10 @@ let cumulative = 0;
 const individual = createState();
 individual.stones = 20000;
 for (const [rarity, rate] of Object.entries(rates)) {
-  const band = WEAPON_LIST.filter(item=>item.rarity===rarity);
+  const weapons = WEAPON_LIST.filter(item=>item.rarity===rarity);
+  const band = [...weapons,...GEAR.filter(item=>item.rarity===rarity)];
   assert.deepEqual(new Set(band.map(item=>item.duty)), new Set(rarity==='RAINBOW' ? ['all'] : ['guard','attack','heal','control']));
-  assert.equal(band.length, rarity==='RAINBOW' ? 1 : 4);
+  assert.equal(weapons.length, rarity==='RAINBOW' ? 1 : 4);
   const shown=infoWeapon.rates.find(tier=>tier.rarity===rarity).items;
   assert.deepEqual(new Set(shown.map(item=>item.id)),new Set(band.map(item=>item.id)));
   for(const item of shown) assert.equal(item.percent,rate/band.length);
@@ -37,16 +39,18 @@ for (const [rarity, rate] of Object.entries(rates)) {
     const result=scheduled(individual,'weapon',1,()=>rolls.shift());
     assert.equal(result.results.length,1);
     const reward=result.results[0];
-    assert.equal(reward.rewardType,'weapon');
-    assert.equal(reward.weapon.rarity,rarity);
-    drawn.push(reward.weapon.id);
-    allRolls.add(reward.weapon.id);
+    assert.equal(reward.rewardType,band[i].slot ? 'gear' : 'weapon');
+    const item=reward[reward.rewardType];
+    assert.equal(item.rarity,rarity);
+    assert.equal(individual[item.slot ? 'gearCounts' : 'weaponCounts'][item.id],1);
+    drawn.push(item.id);
+    allRolls.add(item.id);
   }
   assert.deepEqual(drawn.sort(),band.map(w=>w.id).sort());
 }
-assert.equal(individual.stones,20000-160*21);
+assert.equal(individual.stones,20000-160*(WEAPON_LIST.length+GEAR.length));
 assert.ok(['tide-glaive','well-scepter','astral-bow'].every(id=>allRolls.has(id)));
-assert.equal(allRolls.size,WEAPON_LIST.length);
+assert.equal(allRolls.size,WEAPON_LIST.length+GEAR.length);
 assert.equal(getBannerInfo('missing'), null);
 const old = createState();
 assert.deepEqual(getArmory(old), []);

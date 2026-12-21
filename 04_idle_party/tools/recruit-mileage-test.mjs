@@ -83,7 +83,7 @@ for(const invalid of [{kind:'featured',count:1,targetId:'runner'}, {kind:'featur
   assert.deepEqual(carried,stable);
 }
 for(const kind of ['weapon','limited']) act(carried,'bannerDraw',{kind,count:10},()=>0.99);
-assert.deepEqual(carried.recruitMileage,stable.recruitMileage);
+assert.deepEqual(carried.recruitMileage,{...stable.recruitMileage,weapon:stable.recruitMileage.weapon+10});
 for(const type of ['draw','stoneDraw','bannerDraw']){
   const poor = Object.assign(createState(),{tickets:0,stones:0});
   const before = structuredClone(poor);
@@ -96,8 +96,57 @@ legacy.drawHistory=[{id:'bear',currency:'stone'},{id:'pot',currency:'ticket'},{i
 legacy.bannerHistory={featured:{ids:['bear','nilo','nilo'], names:['熊','妮','妮']}};
 legacy.recruitCopies={bear:150,queen:99};
 normalizeTraining(legacy);
-assert.deepEqual(legacy.recruitMileage,{permanent:2,featured:3});
+assert.deepEqual(legacy.recruitMileage,{permanent:2,featured:3,weapon:0});
 assert.deepEqual(normalizeTraining(JSON.parse(JSON.stringify(legacy))).recruitMileage, legacy.recruitMileage);
+
+// The old permanent/limited weapon receipts were separate transactions. Within each
+// receipt, names and IDs are parallel arrays; inventory and field drops prove no purchase.
+const olderWeapon = funded();
+olderWeapon.recruitMileage={permanent:113,featured:211};
+olderWeapon.weaponCounts={'prism-astrolabe':100};
+olderWeapon.gearCounts={'courier-cap':50};
+olderWeapon.bannerPity={weapon:1,limited:4};
+olderWeapon.bannerHistory={
+  weapon:{bannerId:'weapon',ids:['trail-knife','bad-id','trail-knife'],names:['驛路短刀','飛郵風帽','驛路短刀']},
+  limited:{bannerId:'limited:0',names:['回聲星杖','銅脈長槍']}
+};
+assert.deepEqual(getRecruitMileage(olderWeapon,'weapon'),{total:7,progress:7,remaining:193,threshold:200});
+assert.deepEqual(normalizeTraining(olderWeapon).recruitMileage,{permanent:113,featured:211,weapon:7});
+assert.deepEqual(normalizeTraining(structuredClone(olderWeapon)).recruitMileage,olderWeapon.recruitMileage);
+assert.equal(getRecruitMileage({weaponCounts:olderWeapon.weaponCounts,gearCounts:olderWeapon.gearCounts},'weapon').total,0);
+const aliased={bannerHistory:{weapon:olderWeapon.bannerHistory.weapon,limited:olderWeapon.bannerHistory.weapon}};
+assert.equal(getRecruitMileage(aliased,'weapon').total,3);
+
+const equipmentDraw=(state,count,random)=>act(state,'bannerDraw',{kind:'weapon',count,bannerId:'weapon'},random);
+olderWeapon.recruitMileage.weapon=195;
+const early=equipmentDraw(olderWeapon,1,()=>.9999).results[0];
+assert.equal(early.weapon.id,'prism-astrolabe');
+assert.equal(early.milestone,undefined);
+assert.equal(getRecruitMileage(olderWeapon,'weapon').remaining,4);
+const beforeWeapon=olderWeapon.weaponCounts['prism-astrolabe'];
+const beforeCost=olderWeapon.stones;
+let rollIndex=0;
+const mixed=equipmentDraw(olderWeapon,10,()=>[.51,.999][rollIndex++%2]);
+assert.equal(mixed.results.length,10);
+assert.deepEqual(mixed.results.flatMap((reward,index)=>reward.milestone ? [index] : []),[3]);
+assert.equal(mixed.results[3].weapon.id,'prism-astrolabe');
+assert.equal(olderWeapon.weaponCounts['prism-astrolabe'],beforeWeapon+1);
+assert.equal(olderWeapon.gearCounts['prism-knot'],9);
+assert.equal(olderWeapon.stones,beforeCost-1600);
+assert.deepEqual(olderWeapon.recruitMileage,{permanent:113,featured:211,weapon:206});
+const oldReceipt=structuredClone(olderWeapon.bannerHistory.weapon);
+const reloaded=normalizeTraining(JSON.parse(JSON.stringify(olderWeapon)));
+assert.equal(getRecruitMileage(reloaded,'weapon').remaining,194);
+assert.deepEqual(reloaded.bannerHistory.weapon,oldReceipt);
+reloaded.recruitMileage.weapon=399;
+const secondWeaponPity=equipmentDraw(reloaded,1,()=>{throw Error('a guaranteed single should not sample');});
+assert.equal(secondWeaponPity.results[0].milestone,200);
+assert.equal(secondWeaponPity.results[0].weapon.id,'prism-astrolabe');
+assert.equal(reloaded.recruitMileage.weapon,400);
+const blockedWeapon=Object.assign(funded(),{stones:1599});
+const originalBlocked=structuredClone(blockedWeapon);
+assert.equal(equipmentDraw(blockedWeapon,10,()=>0).ok,false);
+assert.deepEqual(blockedWeapon,originalBlocked);
 
 const nextEdition = {id:'qa-next',targets:[info.targets[1]]};
 carried.recruitMileage.featured=399;

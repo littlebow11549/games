@@ -1,11 +1,11 @@
 import {recruitWeek, limitedShare, urShare} from './recruit-week.js?v=weekly1';
-import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
-import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
+import {recruitMilestone} from './recruit-pool-ui.js?v=20261221-13b3';
+import {getRecruitMileage} from './recruit-mileage.js?v=20261221-13b3';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-weekly1';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-13b3';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-13b';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
-import {ROSTER, DRAW_RATES} from './model.js?v=20261221-weekly1';
+import {ROSTER, DRAW_RATES} from './model.js?v=20261221-13b3';
 import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-13b';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
@@ -27,6 +27,10 @@ function fitLabel(hero,item) {
   return canEquipItem(hero.id,item) ? dutyName(item) : dutyName(item)+' · 舊版穿戴';
 }
 
+function itemSlot(item) {
+  return GEAR_SLOTS.find(slot => slot.id === item.slot)?.label || '主武器';
+}
+
 function rateRows(info) {
   return info.rates.map(tier => {
     let label = '';
@@ -37,7 +41,7 @@ function rateRows(info) {
     }
     if (info.kind === 'weapon') {
       return '<li class="ars-tier"><header><b>'+safe(tier.rarity)+'</b><strong>合計 '+tier.rate+'%</strong></header><ul>'+
-        tier.items.map(item=>'<li data-weapon-odds="'+safe(item.id)+'"><img loading="lazy" width="32" height="32" src="'+safe(item.artPath)+'" alt=""><span>'+safe(item.name)+'</span><small>'+safe(dutyName(item))+'</small><strong>'+item.percent+'%</strong></li>').join('')+
+        tier.items.map(item=>'<li data-weapon-odds="'+safe(item.id)+'"><img loading="lazy" width="32" height="32" src="'+safe(item.artPath)+'" alt=""><span>'+safe(item.name)+'</span><small>'+safe(dutyName(item))+' · '+itemSlot(item)+'</small><strong>'+Number(item.percent.toFixed(3))+'%</strong></li>').join('')+
         '</ul></li>';
     }
     return '<li><b>' + tier.rarity + '</b><span>' + safe(label) + '</span><strong>' + tier.rate + '%</strong></li>';
@@ -123,7 +127,7 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId, showHe
   const target = info.featured;
   const heroPool = kind === 'featured';
   const wallet = view.stones || 0;
-  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，本週主打 '+limitedShare(info,info.targets[0].id)/100+'%、另一位 '+limitedShare(info,info.targets[1].id)/100+'%。選擇保底目標不影響一般機率。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。') : '每抽獲得一把武器。單抽和十連的每一抽機率相同，本池沒有保底。';
+  const rules = heroPool ? (info.targets.length === 1 ? '限定高稀有度只有 RAINBOW，本期為'+target.name+'。第 200 抽必得本期限定角色，原累積抽數沿用。' : '一般抽的 RAINBOW 合計 1%，本週主打 '+limitedShare(info,info.targets[0].id)/100+'%、另一位 '+limitedShare(info,info.targets[1].id)/100+'%。選擇保底目標不影響一般機率。抽到另一位後，下一個 RAINBOW 必定為屆時所選角色。每滿 200 抽直接獲得所選角色，換目標或跨期仍會累計。') : '每抽取得一件主武器或裝備。單抽與十連逐抽累計，每滿 200 抽必得四象星儀。一般抽先決定稀有度，同階每件機率相同。下表單件機率四捨五入至小數點後三位。';
   const buttons = [1,10].map(count => '<button type="button" data-banner-kind="' + kind + '" data-banner-count="' + count +
     '" data-banner-id="' + safe(info.id) + '"' + (heroPool ? ' data-target-id="'+safe(target.id)+'"' : '') + (view.readOnly || wallet < info.price*count ? ' disabled' : '') + '><b>' +
     (count === 1 ? '單抽' : '十連') + '</b><span>' + (info.price*count).toLocaleString('zh-TW') + ' 星石</span></button>').join('');
@@ -137,11 +141,14 @@ export function renderBannerPanel(view, kind, now = Date.now(), targetId, showHe
       '<details class="pool-odds"><summary>全部角色、機率與保底規則</summary><ul>'+rateRows(info)+'</ul><p>'+rules+'</p></details>' +
       actionMarkup + historyMarkup;
   }
+  const baseRate = info.rates.find(tier => tier.rarity === target.rarity).rate;
+  const nextRate = getRecruitMileage(view,'weapon').remaining === 1 ? 100 : baseRate;
   return '<section class="ars-panel"><header class="ars-poster recruit-framed" data-rarity="'+safe(target.rarity)+'" data-poster="'+kind+'">' +
     equipmentImage(target)+'<div class="ars-caption"><small>武器池</small><h3>'+safe(target.name)+'</h3><p><span class="recruit-rank">'+safe(target.rarity)+
     '</span><span>'+safe(dutyName(target))+'</span></p></div></header><div class="ars-sheet"><div class="ars-ledger"><span>持有星石 <b>'+wallet.toLocaleString('zh-TW')+
-    '</b></span></div><p class="recruit-rates-lead">'+safe(target.name)+' · 全職業可裝備 · 每抽 '+info.rates.find(t=>t.rarity===target.rarity).items.find(item=>item.id===target.id).percent+
-    '%</p><details class="ars-rates ars-weapon-rates"><summary>查看全部武器、職業與機率</summary><p>'+rules+'</p><ul>'+
+    '</b></span></div>'+recruitMilestone(view,'weapon',safe(target.name))+
+    '<p class="recruit-rates-lead"><b>'+safe(target.name)+'</b>　一般 '+baseRate+'% · 下一抽 '+nextRate+'%<br>主武器、'+GEAR_SLOTS.map(slot=>slot.label).join('、')+'</p>'+
+    '<details class="ars-rates ars-weapon-rates"><summary>全部武器、裝備、機率與保底規則</summary><p>'+rules+'</p><ul>'+
     rateRows(info)+'</ul></details>'+actionMarkup+historyMarkup+'<button type="button" class="source-link" data-open="history">招募紀錄 ↗</button></div></section>';
 }
 
@@ -256,5 +263,5 @@ export function renderArmory(view, selectedHero) {
     bagPanel(view) + '<h3>共用背包</h3>' + (inventory ? '<ul class="kit-inventory">' + inventory + '</ul>' : '<p>背包尚無裝備。</p>') +
     '<details class="ars-rates"><summary>能力與取得方式</summary><p>普攻加成影響普通攻擊。減傷在護盾結算後扣除，每次受擊至少扣 1 點生命。' +
     '同部位替換後，原裝備回到背包。</p><p>旅團行裝可領一次。主線地圖首領與驛站副本會掉落頭飾、披肩、手套、鞋靴或護符。不同通關輪次可取得不同職業的裝備。' +
-    '武器可從武器池或行軍敵人取得，普通敵掉落率 20%，首領必掉。</p></details></section>';
+    '武器與五個部位的裝備可在武器池抽取。行軍也會掉落武器，普通敵掉落率 20%，首領必掉。</p></details></section>';
 }
