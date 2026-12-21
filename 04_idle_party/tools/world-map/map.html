@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星之旅途｜世界地圖設計稿</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:dark;--gold:#ffe4a6;--mint:#93f6e3;--ink:#150f2b;--line:#a891b372}
+body {margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse,#271940,#090816 78%);color:#fffbf2;font:500 15px/1.45 system-ui,"Noto Sans CJK TC",sans-serif}
+button {cursor:pointer;color:inherit;background:none;font:inherit;border:0;padding:0;touch-action:manipulation}
+button:focus-visible {outline:3px solid var(--mint);outline-offset:2px}
+h1,h2,p {margin:0}
+h1,h2,.name {font-family:"Noto Serif CJK TC","Songti TC",serif;font-weight:900}
+main {width:min(100vw,50dvh,500px);min-width:min(100vw,298px);height:min(100dvh,1000px);min-height:510px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--ink);isolation:isolate;box-shadow:0 0 52px #0009;container-type:inline-size}
+header,footer {z-index:1;background:linear-gradient(110deg,#291e46,#151331 76%);border-block:1px solid var(--line)}
+header {display:flex;align-items:center;justify-content:space-between;padding:max(env(safe-area-inset-top),2.6cqw) 4cqw 2.6cqw}
+h1 {color:var(--gold);font-size:6cqw;letter-spacing:.09em}
+h1::before {content:"✧";padding-right:.28em}
+#simulate {font-size:max(13px,3.5cqw);background:#44315f;border:1px solid #b7a1d2;border-radius:5px;min-height:40px;padding:0 12px}
+.map {position:relative;overflow:hidden;background:#0e102d}
+.map img {display:block;width:100%;height:100%;object-fit:cover;position:absolute}
+.map::after {position:absolute;inset:0;content:"";box-shadow:inset 0 18px 23px -12px #110b2c,inset 0 -25px 30px -15px #110b2c;pointer-events:none}
+.world {position:absolute;left:0;width:100%;height:30%;display:flex;align-items:center;justify-content:flex-end;padding-inline:3.5%;text-align:center;transform:translateY(-50%)}
+#Aphason {top:18%}
+#stelove {top:49%;justify-content:flex-start}
+#populove {top:81%}
+.plaque {position:relative;width:48%;background:linear-gradient(120deg,#17152af7,#211844ec);padding:2.3cqw 0 2.7cqw;border-block:1px solid #bfa6cc;box-shadow:0 4px 15px #1006258c;transform:skewX(-6deg)}
+.plaque>* {display:block;transform:skewX(6deg)}
+.plaque::before {content:"";position:absolute;top:50%;left:0;transform:translate(-50%,-50%) rotate(45deg);width:2cqw;height:2cqw;background:#ead6ff;outline:1px solid #d6c4ff;outline-offset:3px}
+#stelove .plaque::before {left:100%}
+.plaque small {color:#d9c6ff;letter-spacing:.1em;font-size:max(12px,3.25cqw)}
+.name {font-size:5.65cqw;letter-spacing:.035em;line-height:1.55}
+.plaque em {font-size:max(12px,3.2cqw);font-style:normal;color:#eee6ff;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:7px}
+.lock {display:inline-block;width:10px;height:8px;background:currentColor;position:relative;border-radius:1px;margin-top:4px}
+.lock::before {content:"";position:absolute;width:5px;height:6px;top:-5px;left:1px;border:1.5px solid currentColor;border-radius:6px 6px 0 0}
+.world[aria-pressed=true] .plaque {border-color:var(--gold);background:linear-gradient(100deg,#432d53f5,#292043fa);box-shadow:0 0 16px #ffe1a64f}
+.world[aria-pressed=true] .name {color:var(--gold)}
+.world[aria-pressed=true] .plaque::before {background:var(--gold);box-shadow:0 0 16px #ffba32;outline-color:var(--gold)}
+#populove em {color:var(--mint)}
+footer {padding:3.6cqw 4.5cqw max(env(safe-area-inset-bottom),4cqw);border-top-color:#bb9a74}
+.summary {display:flex;align-items:center;gap:3cqw;justify-content:space-between}
+h2 {color:var(--gold);font-size:5.2cqw}
+#detail {color:#ece0ff;font-size:max(13px,3.5cqw);margin-top:.3em}
+.action {background:var(--mint);color:#14283b;border-bottom:3px solid #399e99;clip-path:polygon(8% 0,100% 0,100% 78%,92% 100%,0 100%,0 22%);min-height:46px;padding:.45em .9em;font-weight:900;flex:none;font-size:max(14px,3.6cqw)}
+.track {background:#594c70;height:5px;margin-top:3cqw;border-radius:3px;overflow:hidden}
+#fill {display:block;height:100%;background:var(--mint)}
+dialog {width:min(92vw,440px);max-height:90dvh;max-height:min(90dvh,860px);color:#fdf6ff;background:linear-gradient(155deg,#392956,#191331);border:1px solid #d1b58a;padding:20px;border-radius:12px;box-shadow:0 12px 60px #050212bd}
+dialog::backdrop {background:#080418c9}
+dialog h2 {font-size:23px;line-height:1.3}
+#back {padding:7px 11px;border-radius:4px;border:1px solid #af9bbd;min-height:42px}
+#story {line-height:1.9;margin:1em 0;color:#faf1ff}
+#gate {border-top:1px solid var(--line);padding-top:14px;color:var(--gold)}
+#tabs {display:flex;gap:6px;margin:13px 0}
+#tabs button {flex:1;min-height:44px;border:1px solid var(--line);background:#4b3b62;border-radius:4px}
+#tabs button[aria-pressed=true] {background:var(--mint);color:var(--ink);font-weight:bold}
+ol {padding:0;list-style:none;counter-reset:part;margin:0}
+li {border-bottom:1px solid var(--line);counter-increment:part}
+summary {display:flex;align-items:center;gap:.65em;padding:.55em .1em;min-height:44px;cursor:pointer}
+summary::-webkit-details-marker {display:none}
+summary::after {content:"＋";color:var(--gold)}
+details[open] summary::after {content:"−"}
+details p {color:#e6dafa;padding:0 0 12px;font-size:14px;line-height:1.7}
+details strong {display:block;color:var(--gold)}
+summary::before {content:counter(part,decimal-leading-zero);font-weight:bold;color:#b6a9d5}
+li span {margin-left:auto;font-variant-numeric:tabular-nums}
+li.done span {color:var(--mint)}
+@media (max-height:620px) {header {padding-block:5px}footer {padding-block:9px}.track {margin-top:7px}}
+</style>
+<main>
+<header><h1>世界地圖</h1><button id="simulate">預覽全通</button></header>
+<section class="map" aria-label="選擇世界">
+  <img src="data:image/png;base64,__ART__" alt="金色星路從海陸星球通往光之浮島，最後抵達雲上的神殿。">
+  <button class="world" id="populove" aria-pressed="true"><span class="plaque">
+    <small>populove</small><span class="name">啪普樂宇宙</span><em>目前所在</em>
+  </span></button>
+  <button class="world" id="stelove" aria-pressed="false"><span class="plaque">
+    <small>stelove</small><span class="name">時代熱</span><em><i class="lock"></i>光之次元</em>
+  </span></button>
+  <button class="world" id="Aphason" aria-pressed="false"><span class="plaque">
+    <small>最終之地</small><span class="name">Aphason</span><em><i class="lock"></i>神所在的領域</em>
+  </span></button>
+</section>
+<footer>
+  <div class="summary"><div aria-live="polite"><h2 id="heading"></h2><p id="detail"></p></div>
+  <button class="action" id="inspect" aria-haspopup="dialog">遠征地圖</button></div>
+  <div class="track"><span id="fill"></span></div>
+</footer>
+</main>
+<dialog aria-labelledby="title">
+<div class="summary"><h2 id="title"></h2><button id="back">返回</button></div>
+<section id="road"><div id="tabs" role="group" aria-label="檢視各難度進度"></div><ol></ol></section>
+<section id="lore"><p id="story"></p><p id="gate"></p></section>
+</dialog>
+<script>
+const samples = __CAMPAIGNS__;
+const districts = __DISTRICTS__;
+const destinations = {
+  stelove:{
+    title:'時代熱・光之次元',
+    note:'星路尚未開放',
+    story:'曙星天門的第一道晨光，落在了一座倒懸的島上。島上的人用稜鏡接住它，把光折成一座橋。只要轉動其中一面鏡子，橋的另一端就會通往不同的季節。',
+    gate:'薩樂克說「別急著過橋。光走得比你快，先讓它去探路。」'
+  },
+  Aphason:{
+    title:'Aphason・最終之地',
+    note:'神所在的領域，尚未開放',
+    story:'神殿前有一池靜水。低頭看去，水裡映著的竟是霧嶺古道。當年出發時落在泥裡的第一枚腳印，至今還留在這裡。',
+    gate:'薩樂克說「你走過的路，祂都看見了。尤其是那幾次迷路。」'
+  }
+};
+const get = selector => document.querySelector(selector);
+const worlds = document.querySelectorAll('.world');
+const dialog = get('dialog');
+let selected = 'populove';
+let campaign = samples[0];
+
+function showWorld(id) {
+  selected = id;
+  worlds.forEach(button=>button.setAttribute('aria-pressed',button.id===id));
+  const away = destinations[id];
+  get('.track').hidden = Boolean(away);
+  get('#inspect').textContent = away ? '查看傳聞' : '遠征地圖';
+  if (away) {
+    get('#heading').textContent = away.title;
+    get('#detail').textContent = away.note;
+    return;
+  }
+  const mode = campaign.modes.find(item=>item.id===campaign.active);
+  const part = mode.parts.find(item=>item.cleared<item.total);
+  get('#heading').textContent = campaign.complete ? '已經環繞世界一週' : part.name;
+  get('#detail').textContent = campaign.complete ? '四種難度全通・2,000 關' : mode.label+'・第 '+(part.cleared+1)+' 關　'+mode.cleared+' / '+mode.total;
+  get('#fill').style.width = (mode.cleared/mode.total*100)+'%';
+}
+function showMode(mode) {
+  for (const tab of get('#tabs').children) tab.setAttribute('aria-pressed',tab.value===mode.id);
+  const rows = mode.parts.map((part,index)=>{
+    const row = document.createElement('li');
+    const details=document.createElement('details');
+    details.name='district';
+    const summary=document.createElement('summary');
+    summary.textContent=part.name;
+    const score=document.createElement('span');
+    score.textContent=part.cleared+' / '+part.total;
+    if (part.cleared===part.total) row.className='done';
+    summary.append(score);
+    const note=document.createElement('p');
+    const boss=document.createElement('strong');
+    boss.textContent='第 '+part.total+' 關首領・'+districts[index].bossName;
+    note.append(boss,districts[index].hint);
+    details.append(summary,note);
+    details.ontoggle=()=>{
+      if (details.open) details.scrollIntoView({block:'nearest'});
+    };
+    row.append(details);
+    return row;
+  });
+  get('ol').replaceChildren(...rows);
+}
+get('#inspect').onclick = ()=>{
+  const away=destinations[selected];
+  get('#road').hidden=Boolean(away);
+  get('#lore').hidden=!away;
+  get('#title').textContent=away ? away.title : '啪普樂宇宙';
+  if (away) {
+    get('#story').textContent=away.story;
+    get('#gate').textContent=away.gate;
+  } else {
+    get('#tabs').replaceChildren(...campaign.modes.map(mode=>{
+      const tab=document.createElement('button');
+      tab.value=mode.id;
+      tab.textContent=mode.label;
+      tab.onclick=()=>showMode(mode);
+      return tab;
+    }));
+    showMode(campaign.modes.find(item=>item.id===campaign.active));
+  }
+  dialog.showModal();
+  dialog.scrollTop=0;
+};
+get('#back').onclick=()=>dialog.close();
+get('#simulate').onclick=()=>{
+  campaign=campaign.complete?samples[0]:samples[1];
+  get('#simulate').textContent=campaign.complete?'預覽探索中':'預覽全通';
+  showWorld('populove');
+};
+for (const world of worlds) world.onclick=()=>showWorld(world.id);
+showWorld(selected);
+</script>
+</html>

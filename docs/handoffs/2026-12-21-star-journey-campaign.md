@@ -2,7 +2,7 @@
 
 公開版本為 R5.1，提交 `87527a7`。正式網址已回讀角色 72 張、武器與防具 41 張及招募程式。公開入口有常駐角色、限定角色、武器共三個分頁，包含四職及全職武器的一個武器池。玩家可在入口的星門人物誌看齊 36 人。本期限定仍為瑟菲菈與霜垣，泉冕與蝕律待後續期別。正式發行的 Node 回歸套件有四項舊斷言失敗，候選同步更新舊測試對戰鬥／首通／副本日帳本的假設。
 
-後續批次 R5.2-rc1 在 `codex/star-journey-17c-starter-roster`。總監統合六項修改；技術工作沿用現有 JavaScript、節點測試及隔離瀏覽器。未達玩家設定的十項發布門檻。完整清單見[編號工單](2026-12-15-star-journey-tasks.md)。
+後續批次 R5.2-rc1 在 `codex/star-journey-17c-starter-roster`。總監統合六項候選功能與一項世界地圖設計；技術工作沿用現有 JavaScript、節點測試及隔離瀏覽器。未達玩家設定的十項發布門檻。完整清單見[編號工單](2026-12-15-star-journey-tasks.md)。
 
 | 工單 | 候選交付 | 驗收焦點 |
 |---|---|---|
@@ -14,6 +14,12 @@
 
 來源與重跑入口為 `04_idle_party/js/main-route.js`、`model.js`、`world-route-ui.js`、`party-ui.js`；對應 `tools/main-campaign-test.mjs`、`max-party-clear-test.mjs`、`level-cap-test.mjs`、`main-campaign-ui-test.py` 與 `route-level-gui-test.py`。候選更新快取識別，沿用 R5 玩家帳號與裝置資料。全部 31 份 Node 測試通過。320 × 568 瀏覽器實測第 1,499／1,500 與 1,999／2,000 關的顯示邊界、HUD 及重開地圖。
 
+## 34d-1　世界地圖預先設計
+
+三個世界依序為 populove 啪普樂宇宙、stelove 時代熱（光之次元）、Aphason（最終之地，神所在的領域）。[世界設定](../../04_idle_party/COSMOLOGY.md)及[美術需求單](../art-requests/star-journey-world-map.md)已登錄。美術部地圖線 roster_engine 製作 34d-1-A，中央負責設計與整合，local_check 獨立複核。沿用影像生成工具及現有主線進度函式。從倉庫根目錄執行 `node 04_idle_party/tools/world-map/build.mjs 世界地圖.html` 可輸出單一離線審稿檔。
+
+探索中與全通採用兩份虛擬進度。試看難度與傳聞只換畫面。34d-1 地圖尚待後續接入，正式遊戲與跨裝置帳號均不讀取此稿。驗收涵蓋 320×568、390×844、1366×900，檢查地圖選擇、十部進度與各部首領攻略、夢魘顯示和兩個未開放地點。
+
 **貼到新對話**
 
-> 接手《星之旅途》遊戲總監，倉庫 littlebow11549/games 的 04_idle_party。先核對正式入口 https://littlebow11549.github.io/games/04_idle_party/ 是 R5.1，接續 codex/star-journey-17c-starter-roster 的 R5.2-rc1，讀 docs/handoffs/2026-12-21-star-journey-campaign.md 與 2026-12-15-star-journey-tasks.md。下一批六項，沿用 25-1 到 25-4、10a-1、10a-2，十項排定發布。核對單一武器池、Lv.300 七星彩虹隊兩千戰全勝、第兩千關的「已經環繞世界一週」。保留直式版面、舊季帳本分隔及 R5 本季存檔。
+> 接手《星之旅途》遊戲總監，倉庫 littlebow11549/games 的 04_idle_party。先核對正式入口 https://littlebow11549.github.io/games/04_idle_party/ 是 R5.1，接續 codex/star-journey-17c-starter-roster 的 R5.2-rc1，讀 docs/handoffs/2026-12-21-star-journey-campaign.md 與 2026-12-15-star-journey-tasks.md。下一批 7／10，世界地圖 34d-1 僅供審閱，另有 25-1 到 25-4、10a-1、10a-2，十項排定發布。核對單一武器池、Lv.300 七星彩虹隊兩千戰全勝、第兩千關的「已經環繞世界一週」。保留直式版面、舊季帳本分隔及 R5 本季存檔。
