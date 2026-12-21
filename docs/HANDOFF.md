@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[星之旅途 R6.3 後候選 1／10｜29d-1 手機登記主視覺，未發布](handoffs/2026-12-21-star-journey-enrollment.md)
+[星之旅途 R6.4｜29d-1 手機登記主視覺與評測取景](handoffs/2026-12-21-star-journey-enrollment.md)
 
 [星之旅途 R6.3｜指定升級、隊伍平均升級、星石補差額與匯率，合併九項更新](handoffs/2026-12-21-star-journey-training.md)
 
