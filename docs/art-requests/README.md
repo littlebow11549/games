@@ -1,5 +1,9 @@
 # 美術需求單（給 GPT）
 
+[星之旅途・17b 隊員庫與驛站圖示同批審稿](2026-12-21-star-journey-expansion.md)
+
+[星之旅途・17a 全角色等尺寸重繪](2026-12-21-star-journey-redraw.md)
+
 [星之旅途・十一種卡面與遊戲專用美術](2026-12-15-star-journey-r2-illustrations.md)
 
 [星之旅途・驛站補給與副本選圖](2026-12-15-star-journey-expeditions.md)

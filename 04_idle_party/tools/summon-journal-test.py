@@ -51,7 +51,7 @@ def inspect_art(page, button, hold=False):
     expect(viewer).to_be_visible()
     image = viewer.locator("[data-art-image]")
     image.evaluate("img => img.decode()")
-    assert "heroes-r2/" in image.get_attribute("src")
+    assert "heroes-17a/" in image.get_attribute("src")
     viewer.locator("[data-art-zoom]").click()
     expect(viewer).to_have_attribute("data-zoomed","true")
     if hold:
@@ -82,15 +82,15 @@ def verify(browser, url):
     panel.locator('[data-action="draw"]').click()
     expect(journal.locator('.journal-detail[data-rarity="UR"] .journal-name')).to_have_text("梨栖・玄羽")
     expect(journal.locator(".journal-detail img.journal-art")).to_have_attribute(
-        "src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+        "src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
     expect(journal.locator(".journal-reward")).to_contain_text("1 星")
     inspect_art(page,journal.locator(".journal-art-open"))
     journal.get_by_role("button", name="完成").click()
     expect(panel.locator(".summon-results h3")).to_be_focused()
-    expect(panel.locator(".summon-art")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+    expect(panel.locator(".summon-art")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
     inspect_art(page,panel.locator(".summon-view-art"))
     panel.locator('[data-hero-guide="kuroha"]').first.click()
-    expect(panel.locator(".archive-details .archive-detail-image")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+    expect(panel.locator(".archive-details .archive-detail-image")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
     panel.locator('.panel-dock [data-destination="draw"]').click()
 
     fund_ten(page)
@@ -164,7 +164,7 @@ def verify(browser, url):
     expect(panel.locator(".ars-history h4")).to_be_focused()
     # A failed fresh R2 request must leave the viewer recoverable without
     # issuing a request for the retired atlas/folio character illustrations.
-    page.route("**/heroes-r2/*",lambda route: route.abort())
+    page.route("**/heroes-17a/*",lambda route: route.abort())
     page.reload()
     panel.locator('[data-open="featured"]').first.click()
     panel.locator(".ars-view-hero").click()

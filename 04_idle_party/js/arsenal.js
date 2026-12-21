@@ -1,5 +1,5 @@
-import {GEAR, grantGear} from './equipment.js?v=20261216-frostbear1';
-import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261216-next1';
+import {GEAR, grantGear} from './equipment.js?v=20261221-17b';
+import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.3';
 
 import {countRecruitRoll} from './recruit-mileage.js?v=20261215-R3.3';

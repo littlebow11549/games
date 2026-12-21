@@ -16,8 +16,8 @@
   font-size:12px; letter-spacing:.03em; line-height:1;
 }
 .top .station-trigger img {
-  width:30px; height:30px; object-fit:cover; border:1px solid #ddba79;
-  border-radius:50%; box-shadow:0 0 0 2px #233d3c,0 0 0 3px #958356;
+  width:30px; height:30px; object-fit:contain; border:0;
+  border-radius:0;
 }
 .top .wallet {
   display:flex; align-items:center; justify-content:flex-end; min-width:0;

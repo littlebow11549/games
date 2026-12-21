@@ -1,5 +1,6 @@
-import {showCardPortrait} from './card-art.js?v=20261215-R3.3';
-import {getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-frostbear1';
+import {heroDuty} from './roster-expansion.js?v=20261221-17b';
+import {showCardPortrait} from './card-art.js?v=20261221-17b';
+import {getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261221-17b';
 
 const labels = {primary:'小招一', secondary:'小招二', ultimate:'大招', passive:'天生被動'};
 // Only request heroes with all four approved emblems in the runtime asset pack.
@@ -7,10 +8,13 @@ const illustratedHeroes = new Set([
   'pot','bear','flag','medic','runner','nilo','runner-sr','neon','yaocen','kuroha','queen','selevna','frostbear'
 ]);
 
+const sharedEmblems = {guard:'pot',attack:'runner',heal:'medic',control:'flag'};
+
 export function renderSkillIcon(heroId, skillId) {
-  if (!illustratedHeroes.has(heroId)) return '';
+  const set = illustratedHeroes.has(heroId) ? heroId : sharedEmblems[heroDuty(heroId)];
+  if (!set) return '';
   return '<img class="hero-skill-icon" src="assets/runtime/pic/skill-icons/' +
-    heroId + '-' + skillId + '.webp" alt="" width="32" height="32">';
+    set + '-' + skillId + '.webp" alt="" width="32" height="32">';
 }
 
 export function renderSkillBook(hero, cooldownAdjustment = 0) {

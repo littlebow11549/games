@@ -1,11 +1,11 @@
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
-import {getBannerInfo, getArmory} from './arsenal.js?v=20261216-frostbear1';
-import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261216-frostbear1';
-import {ROSTER} from './model.js?v=20261216-frostbear1';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261216-frostbear1';
-import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
+import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
+import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-17b';
+import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-17b';
+import {ROSTER} from './model.js?v=20261221-17b';
+import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-17b';
+import {cardArt, cardPortrait} from './card-art.js?v=20261221-17b';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
 const day = new Intl.DateTimeFormat('zh-TW', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'});
@@ -31,7 +31,7 @@ function rateRows(info) {
     if (info.kind === 'featured') {
       const limited = info.targets.filter(hero=>hero.rarity===tier.rarity);
       const heroes = limited.length ? limited : ROSTER.filter(hero => !hero.limitedOnly && hero.rarity === tier.rarity);
-      label = heroes.map(hero=>hero.name).join('、') + (heroes.length > 1 ? '（每位 ' + tier.rate / heroes.length + '%）' : '');
+      label = heroes.map(hero=>hero.name).join('、') + (heroes.length > 1 ? '（每位 ' + (tier.rate / heroes.length).toLocaleString('zh-TW',{maximumFractionDigits:3}) + '%）' : '');
     }
     return '<li><b>' + tier.rarity + '</b><span>' + safe(label) + '</span><strong>' + tier.rate + '%</strong></li>';
   }).join('');

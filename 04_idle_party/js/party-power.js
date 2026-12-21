@@ -1,12 +1,12 @@
 // A read-only comparison score, not a combat result or a stored stat.
-import {getTrainingQuote,ROSTER} from './model.js?v=20261216-frostbear1';
-import {gearBonus} from './equipment.js?v=20261216-frostbear1';
-import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
+import {getTrainingQuote,ROSTER} from './model.js?v=20261221-17b';
+import {gearBonus} from './equipment.js?v=20261221-17b';
+import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {getBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
 
 const rarityTier=Object.freeze({N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5});
 const heroById=new Map(ROSTER.map(hero=>[hero.id,hero]));
-const healingEffects=new Set(['patch','rescue','partyHeal']);
+const healingEffects=new Set(['patch','mend','rescue','partyHeal']);
 
 export function characterPower(view, id, quote = getTrainingQuote(view,id)) {
   if (!quote.ok) return null;
@@ -28,7 +28,6 @@ export function squadPower(view) {
 
 export function healingSkills(hero) {
   const skills=getHeroSkills(hero);
-  // The three healing kits each have a healing extra and a healing primary.
-  return skills.some(skill=>healingEffects.has(skill.effect)) ?
-    skills.filter(skill=>skill.id==='primary' || healingEffects.has(skill.effect)) : [];
+  return skills.filter(skill=>healingEffects.has(skill.effect) ||
+    (skill.id==='primary' && !skill.effect && hero.duty==='heal'));
 }

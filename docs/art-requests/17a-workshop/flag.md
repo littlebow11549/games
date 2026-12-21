@@ -1,0 +1,21 @@
+# 岑向野｜N · 後排報路手
+
+24 歲，高瘦窄肩。風亂栗髮、紫瞳，穿藍灰金邊短外套及橙領巾，斜背旗筒與紙地圖。左手持磨損的橘色旗，另一手明確指路；背景採山口鐵橋和低雲。頭像露出警醒的側臉與橘旗。
+
+原有核心畫風　日系奇幻角色插畫、清楚的墨色外輪廓 ／ Core visual style: clean fantasy manga character painting.
+本次工坊畫風　明亮的冒險 MMO、兩階賽璐璐陰影、淡彩職業小景 ／ Added style: pastel adventure MMO manga with two-step cel shadows.
+
+## 原稿追溯
+
+- 工具：幻想角色提示詞工坊 → ImageGen。參考專案本人的卡面 `04_idle_party/assets/runtime/pic/heroes-r2/flag-card.webp` 與模型角色條目。
+- 立繪：`exec-ca639963-1a61-400c-b29c-5f039980303c.png`，1024 × 1536 原生完整單人 PNG；交付時逐位元組複製。SHA-256 `0ded027cf048b9adccd64e559f6e6bb935f18c6020ddc14e0b1e2a45a08d616e`。
+- 頭像：`exec-ccb4e3c3-9914-43ff-8c5a-1ae3fdefc350.png`，獨立頭像四格稿位置 (627, 0, 1254, 627)；不取用立繪裁臉。頭像獨立生成，輸出時縮小為 512 × 512。SHA-256 `5870ea4e636a0bfcb867949b364681d4d62c6c763fc8fb93d262f37871f465ff`。
+- 狀態：重繪提案，供角色美術審核。
+
+## 立繪視覺描述
+
+Redraw the single original game character shown in the reference as a fresh, cohesive, full-body illustrated RPG roster painting on a vertical 2:3 canvas, exactly 1024 by 1536. The whole original person, boots, fingertips and props fit inside the canvas; center the body with the crown of the head around ten percent from the top and the supporting sole at ninety-two percent from the top, leaving an air margin around the action and a short grounded shadow. Bold, readable clear-line Japanese adventure manga for a cheerful old-school fantasy MMO. Compact appealing near five-heads-tall proportions, natural adult or youthful proportions matching the original, expressive large eyes and clean hands, dark aubergine keyline with thin interior strokes, flat localized colors with just two crisp cel-shadow levels, delicate paper warmth and restrained pastel skies, evocative small profession vignette with plenty of quiet negative space, modest vivid color accents. Match the identifying features and outfit of the reference, but draw a whole new full-height pose with visible boots and a different camera angle. One person in one continuous unlettered illustration. No border or typography. An alert, slim young route signaler with tousled windblown chestnut-brown hair and purple eyes. Navy officer-cut travel jacket with high lapels, ochre-gold piping and white shirt, burnt-orange neckerchief, two leather belts, grey travel pants, brown buckled boots, diagonal map case and paper scrolls at the hip. Swing a tattered flat orange signal flag outward across the breeze on a short dark metal-tipped staff, the orange cloth an airy double point, both hands believable. Weight over a forward boot, torso turning three-quarters as the other hand points a safe route, curious determined expression. Pastel powder-blue and apricot alpine sky, a small railway viaduct arch silhouetted behind the heels, a distant mountain peak and wisps of cloud.
+
+## 頭像視覺描述
+
+One precisely square four-panel contact sheet illustrated as four equal square character avatar paintings in a two-by-two grid, each occupying exactly its own quadrant with sharp seamless boundaries and no interpanel gaps. Four distinct original anime adventurers from the four references in order: upper left the red-apron cookware tinker with black/silver forelock and purple eyes, self-assured grin, chin slightly up and a bit of bronze pan rim on a pale peach background; upper right the navy and ochre route flagger with windswept chestnut hair, purple eyes and burnt-orange neckerchief, turning to look over one shoulder, glimpse of a tiny orange flag on pale blue; lower left the olive-vested brown-haired medic courier with violet eyes and a low side bun, ivory collar, kind open smile, raising a gauze roll on pale mint; lower right the bronze-brown-skinned female skirmisher with navy pixie hair, pale violet eyes, ivory segmented pauldron and a cyan glint, fierce knowing side smile on pale aqua. Each cell a newly drawn head-and-shoulders game portrait, eyes near the middle upper third, head occupying most of its square with generous margin around hair, short neck and shoulders visible. Same cheerful classic Japanese MMO manga collection, bold crisp aubergine exterior contours, clean two-step cel shadows, pastel profession-colored fields, charming natural and unmistakable different expressions. Each is a single continuous square portrait visibly painted for a square avatar, no framing, lettering or labels. High resolution square 1024 by 1024 artwork.

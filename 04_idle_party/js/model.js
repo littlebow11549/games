@@ -1,17 +1,18 @@
 /* The model owns progression and combat. Rendering reads this state without mutating it. */
+import {expansionProfiles, expansionKit, heroDuty} from './roster-expansion.js?v=20261221-17b';
 import {applyDeviceCredits} from './device-credits.js?v=20261215-R3.4';
-import {recommendFormation} from './formation.js?v=20261216-frostbear1';
-import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261216-frostbear1';
+import {recommendFormation} from './formation.js?v=20261221-17b';
+import {getExtraSkill, getHeroSkills, isSkillAutoUnlocked, SKILL_MODES, skillModeFor, skillCooldown} from './hero-skills.js?v=20261221-17b';
 import {migrateRecruitCopies, recordRecruit, getBreakthrough, starPassives, drawStarLabel} from './breakthrough.js?v=20261215-R3.3';
-import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
+import {capacityBlock, MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
 import {countRecruitRoll, ensureRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
 import {DIFFICULTIES, difficultyFor, enemyHitPower} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart, legacyCheckpointIndex} from './main-route.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {STONES_PER_DRAW, topUp} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261216-frostbear1';
-import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261216-frostbear1';
-import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261216-frostbear1';
+import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-17b';
+import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-17b';
+import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-17b';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -29,7 +30,7 @@ const profiles = [
   ['selevna', '星宮・賽蕾芙娜', 'UR', 'back', '星術治療師', '星泉祝禱', 9, 112, 6, 2]
 ];
 export const ROSTER = profiles.map(([id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly = false]) =>
-  ({id,name,rarity,row,role,skill,cd,baseHp,attack,sourceId,limitedOnly}));
+  ({id,name,rarity,row,duty:heroDuty(id),role,skill,cd,baseHp,attack,sourceId,limitedOnly})).concat(expansionProfiles);
 const byId = Object.fromEntries(ROSTER.map(hero => [hero.id, hero]));
 const starters = ['pot', 'bear', 'flag', 'medic'];
 export const DRAW_RATES = {N: 60, R: 25, SR: 10, SSR: 4, UR: 1};
@@ -41,7 +42,10 @@ const xpNeeded = level => 10 + level * 5 + 8 * Math.max(0, level - 60) ** 2;
 export function normalizeTraining(state) {
   migrateRecruitCopies(state, ROSTER);
   ensureRecruitMileage(state);
-  for (const hero of state.party) hero.xpNext = xpNeeded(hero.level);
+  for (const hero of state.party) {
+    hero.xpNext = xpNeeded(hero.level);
+    if (byId[hero.id]) hero.duty = byId[hero.id].duty;
+  }
   if (state.xpRemainder > 0) {
     for (const hero of state.party) creditTrailExperience(state, hero, state.xpRemainder);
     state.xpRemainder = 0;
@@ -267,6 +271,10 @@ function win(state) {
 
 function heal(ally, fraction, casterId) {
   let amount = Math.round(ally.maxHp * fraction);
+  const trait = expansionKit(casterId)?.passive;
+  if (trait?.effect === 'heal') amount += trait.value;
+  if (trait?.effect === 'criticalHeal' && ally.hp < ally.maxHp * 0.5)
+    amount = Math.round(amount * (1 + trait.value / 100));
   if (casterId === 'medic') amount += 2;
   if (casterId === 'selevna') amount += 4;
   if (casterId === 'kuroha' && ally.hp < ally.maxHp * 0.5) amount = Math.round(amount * 1.15);
@@ -284,14 +292,15 @@ export function refreshCombatMember(hero) {
   delete hero.skillTimers;
   delete hero.ward;
   delete hero.rescue;
+  delete hero.rescueCaster;
 }
 
-function castExtra(state, hero, skill) {
-  if (!skill || !state.enemy || hero.hp <= 0 || skillCooldown(hero, skill.id) > 0) return false;
+function applyMove(state, hero, skill) {
   const enemy = state.enemy;
   const power = normalAttack(state, hero);
   let ally;
   switch (skill.effect) {
+    case 'brace': state.shield = Math.max(state.shield || 0,3); break;
     case 'hit': enemy.hp -= power * 2; break;
     case 'burst': enemy.hp -= power * 4; break;
     case 'starfall': enemy.hp -= power * 6; break;
@@ -302,7 +311,8 @@ function castExtra(state, hero, skill) {
       enemy.hp -= power * (skill.effect === 'break' ? 3 : 1);
       break;
     case 'mark': state.mark = Math.max(state.mark, 5); break;
-    case 'patch': ally = weakestAlly(state); heal(ally, 0.15, hero.id); break;
+    case 'patch':
+    case 'mend': ally = weakestAlly(state); heal(ally, skill.effect === 'mend' ? 0.25 : 0.15, hero.id); break;
     case 'ward': ally = weakestAlly(state); ally.ward = Math.max(ally.ward || 0, 4); break;
     case 'rearWard': {
       const targets = state.party.filter(h => h.hp > 0 && h.row === 'back');
@@ -310,7 +320,7 @@ function castExtra(state, hero, skill) {
       for (const target of targets) target.ward = Math.max(target.ward || 0, 5);
       break;
     }
-    case 'rescue': ally = weakestAlly(state); ally.rescue = 5; break;
+    case 'rescue': ally = weakestAlly(state); ally.rescue = 5; ally.rescueCaster = hero.id; break;
     case 'rally':
       for (const h of state.party) if (h.hp > 0) h.attackTimer = 0;
       break;
@@ -319,16 +329,25 @@ function castExtra(state, hero, skill) {
       break;
     default: return false;
   }
-  hero.skillTimers ??= {};
-  hero.skillTimers[skill.id] = Math.max(1, skill.cooldown + starPassives(state, hero.id).cooldown);
+  const cooldown = Math.max(1, skill.cooldown + starPassives(state, hero.id).cooldown);
+  if (skill.id === 'primary') hero.cd = cooldown;
+  else {
+    hero.skillTimers ??= {};
+    hero.skillTimers[skill.id] = cooldown;
+  }
   emit(state, 'cast', hero.name + '・' + skill.name, hero.slot, ally?.slot);
   state.lastEvent.skillId = skill.id;
   return true;
 }
 
 function cast(state, hero, id = 'primary') {
-  if (id !== 'primary') return castExtra(state, hero, getExtraSkill(hero, id));
-  if (!state.enemy || hero.hp <= 0 || hero.cd > 0) return false;
+  if (!state.enemy || hero.hp <= 0 || skillCooldown(hero,id) > 0) return false;
+  if (id !== 'primary') {
+    const skill = getExtraSkill(hero,id);
+    return Boolean(skill && applyMove(state,hero,skill));
+  }
+  const extra = expansionKit(hero.id);
+  if (extra) return applyMove(state,hero,extra.primary);
   const enemy = state.enemy;
   let targetSlot, interrupted;
   switch (hero.id) {
@@ -376,13 +395,18 @@ function hit(state, hero, amount) {
   const ward = hero.ward > 0;
   const aurora = state.auroraBarrier > 0;
   const incoming = Math.min(ward ? 0.5 : 1, aurora ? 0.6 : 1, shield ? 0.65 : 1);
-  const innateGuard = hero.id === 'pot' ? 2 : hero.id === 'frostbear' && aurora ? 3 : 0;
+  const trait = expansionKit(hero.id)?.passive;
+  const active = trait?.effect === 'guard' ||
+    (trait?.effect === 'wardGuard' && (shield || ward || aurora)) ||
+    (trait?.effect === 'tenacity' && hero.hp < hero.maxHp / 2);
+  const innateGuard = active ? trait.value : hero.id === 'pot' ? 2 : hero.id === 'frostbear' && aurora ? 3 : 0;
   const guard = gearBonus(state, hero.id, 'guard') + innateGuard;
   const damage = Math.max(1, Math.round(enemyHitPower(amount,state.enemy) * incoming * starPassives(state, hero.id).incoming) - guard);
   hero.hp = Math.max(0, hero.hp - damage);
   if (ward) hero.ward = 0;
   if (hero.rescue > 0 && hero.hp > 0 && hero.hp < hero.maxHp * 0.4) {
-    heal(hero, 0.25, 'medic');
+    heal(hero, 0.25, hero.rescueCaster || 'medic');
+    delete hero.rescueCaster;
     hero.rescue = 0;
   }
 }
@@ -433,9 +457,12 @@ function releaseBossSkill(state, living) {
 
 function autoCast(state, hero) {
   if (skillModeFor(hero,state)!=='auto') return;
-  const threshold = hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : hero.id === 'selevna' ? 0.8 : 0;
-  const waitingForTell = hero.id === 'frostbear' && state.enemy.elite && !state.enemy.windup;
-  if (hero.cd <= 0 && !waitingForTell && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
+  const primary = expansionKit(hero.id)?.primary;
+  const primaryHeals = primary && ['patch','mend'].includes(primary.effect);
+  const threshold = primaryHeals ? 0.88 : hero.id === 'medic' ? 0.9 : hero.id === 'kuroha' ? 0.65 : hero.id === 'selevna' ? 0.8 : 0;
+  const waitingForTell = (hero.id === 'frostbear' || primary?.effect === 'interrupt') && state.enemy.elite && !state.enemy.windup;
+  const ongoing = (primary?.effect === 'brace' && state.shield > 0) || (primary?.effect === 'mark' && state.mark > 0);
+  if (hero.cd <= 0 && !ongoing && !waitingForTell && (!threshold || state.party.some(h => h.hp > 0 && h.hp < h.maxHp * threshold))) {
     if (cast(state, hero)) return;
   }
   const wounded = state.party.some(h => h.hp > 0 && h.hp < h.maxHp * 0.85);
@@ -447,12 +474,17 @@ function autoCast(state, hero) {
     if (skill.effect === 'ward' && state.enemy.elite && !state.enemy.windup) continue;
     if (skill.effect === 'rearWard' && (!state.enemy.windup || state.enemy.targetRow !== 'back')) continue;
     if (skill.effect === 'mark' && state.mark > 0) continue;
-    if (castExtra(state, hero, skill)) return;
+    if (skill.effect === 'brace' && state.shield > 0) continue;
+    if (applyMove(state, hero, skill)) return;
   }
 }
 
 function innateAttackBonus(state, hero) {
   const enemy = state.enemy;
+  const trait = expansionKit(hero.id)?.passive;
+  if (trait?.effect === 'marked' && state.mark > 0) return trait.value;
+  if (trait?.effect === 'charging' && enemy.windup > 0) return trait.value;
+  if (trait?.effect === 'execute' && enemy.hp < enemy.maxHp / 2) return trait.value;
   if (hero.id === 'bear' && hero.hp < hero.maxHp / 2) return 3;
   if (hero.id === 'queen' && state.mark > 0) return 6;
   if (hero.id === 'flag' && state.mark > 0) return 2;
@@ -504,7 +536,8 @@ export function simulate(state, dt) {
       const armor = armored && !pierces ? 0.5 : 1;
       const attack = normalAttack(state, hero) + innateAttackBonus(state, hero);
       enemy.hp -= Math.round(attack * (state.mark > 0 ? 1.25 : 1) * armor);
-      let interval = hero.id.startsWith('runner') ? 0.85 : 1.55;
+      const trait = expansionKit(hero.id)?.passive;
+      let interval = trait?.effect === 'interval' ? trait.value : 1.55;
       if (hero.id === 'runner') interval = 0.78;
       if (hero.id === 'runner-sr') interval = 0.72;
       hero.attackTimer = interval * starPassives(state, hero.id).attackInterval;

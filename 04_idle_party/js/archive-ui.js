@@ -1,8 +1,9 @@
-import {ROSTER} from './model.js?v=20261216-frostbear1';
-import {cardArt, cardPortrait} from './card-art.js?v=20261215-R3.3';
-import {renderSkillBook} from './battle-skills-ui.js?v=20261216-frostbear1';
+import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
+import {ROSTER} from './model.js?v=20261221-17b';
+import {cardArt, cardPortrait} from './card-art.js?v=20261221-17b';
+import {renderSkillBook} from './battle-skills-ui.js?v=20261221-17b';
 
-import {openCardViewer} from './card-viewer.js?v=20261216-artfill1';
+import {openCardViewer} from './card-viewer.js?v=20261221-17b';
 
 export function mountHeroGuide(container, selectedId) {
   const section = document.createElement('section');
@@ -31,8 +32,8 @@ export function mountHeroGuide(container, selectedId) {
     heading.textContent = hero.name;
     heading.tabIndex = -1;
     const role = document.createElement('small');
-    role.textContent = hero.rarity + '　' + hero.role + '　' +
-      (hero.row === 'front' ? '前排' : '後排') + (hero.limitedOnly ? ' · 限定角色' : '');
+    role.textContent = hero.rarity + '　' + dutyLabel[hero.duty] + '　' + hero.role + '　' +
+      (hero.row === 'front' ? '前排' : '後排') + (hero.upcoming ? ' · 尚未開放招募' : hero.limitedOnly ? ' · 限定角色' : '');
     const image = document.createElement('img');
     image.className = 'archive-detail-image';
     image.alt = hero.name + '角色卡面';

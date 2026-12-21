@@ -1,4 +1,4 @@
-const artDirectory = 'assets/runtime/pic/heroes-r2/';
+const artDirectory = 'assets/runtime/pic/heroes-17a/';
 
 export function cardPortrait(id) {
   return artDirectory + id + '-face.webp';

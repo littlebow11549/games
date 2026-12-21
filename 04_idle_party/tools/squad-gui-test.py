@@ -64,7 +64,7 @@ def check_card_viewer(page, trigger, hero_id, use_escape=False):
     dialog = page.locator("#card-viewer:modal")
     expect(dialog).to_be_visible()
     image = dialog.locator("[data-art-image]")
-    expect(image).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+    expect(image).to_have_attribute("src", f"assets/runtime/pic/heroes-17a/{hero_id}-card.webp")
     expect(image).to_be_visible()
     expect(image).to_have_css("object-fit", "contain")
     expect(dialog.locator("[data-art-close]")).to_be_focused()
@@ -87,9 +87,9 @@ def check_roster(page):
     cards = page.locator(".atlas-card")
     expect(cards).to_have_count(5)
     expect(page.locator(".atlas-lead .atlas-hero-art img")).to_have_attribute(
-        "src", "assets/runtime/pic/heroes-r2/pot-card.webp")
+        "src", "assets/runtime/pic/heroes-17a/pot-card.webp")
     page.get_by_role("checkbox", name="顯示未招募隊員").check()
-    expect(cards).to_have_count(13)
+    expect(cards).to_have_count(36)
     seats = page.locator(".atlas-seats button")
     expect(seats).to_have_count(4)
     top = page.locator(".atlas-lead").bounding_box()
@@ -114,8 +114,8 @@ def check_roster(page):
         return content.left >= bounds.left - 1 && content.right <= bounds.right + 1
             && content.bottom <= name.nextElementSibling.getBoundingClientRect().top + 1;
     })"""), "Card name is truncated"
-    assert len({src for src, width in images if width > 0}) == 13
-    assert all(src.startswith("assets/runtime/pic/heroes-r2/") and src.endswith("-face.webp") for src, _ in images)
+    assert len({src for src, width in images if width > 0}) == 36
+    assert all(src.startswith("assets/runtime/pic/heroes-17a/") and src.endswith("-face.webp") for src, _ in images)
     before = cards.evaluate_all("cards => cards.map(card => card.dataset.inspect)")
     for hero_id in before:
         card = page.locator(f'[data-inspect="{hero_id}"]')
@@ -124,17 +124,17 @@ def check_roster(page):
         expect(page.locator(".atlas-caption h3")).to_have_text(full_name)
         expect(page.locator(".atlas-lead")).to_have_attribute("data-hero", hero_id)
         art = page.locator(".atlas-hero-art img")
-        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-17a/{hero_id}-card.webp")
         assert art.evaluate("async image => { await image.decode(); return image.naturalHeight > image.naturalWidth; }")
     check_card_viewer(page, page.locator(".atlas-lead [data-view-art]"), before[-1])
     page.locator("#panel-body [data-hero-guide]").click()
     page.get_by_role("button", name="返回角色列表").click()
     guide = page.locator(".archive-grid")
-    expect(guide.locator("button")).to_have_count(13)
+    expect(guide.locator("button")).to_have_count(36)
     for hero_id in before:
         guide.locator(f'[data-guide-id="{hero_id}"]').click()
         art = page.locator(".archive-details .archive-detail-image")
-        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-r2/{hero_id}-card.webp")
+        expect(art).to_have_attribute("src", f"assets/runtime/pic/heroes-17a/{hero_id}-card.webp")
         expect(page.locator(".archive-details .hero-skill-book dt")).to_have_count(4)
         check_card_viewer(page, page.locator(".archive-details [data-view-art]"), hero_id, use_escape=True)
         page.get_by_role("button", name="返回角色列表").click()
@@ -155,7 +155,7 @@ def check_roster(page):
     page.locator('#panel-body [data-open="training"]').click()
     check_current(page, "roster")
     expect(page.get_by_role("combobox", name="選擇培養隊員")).to_have_value("pot")
-    expect(page.locator(".train-hero img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/pot-card.webp")
+    expect(page.locator(".train-hero img")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/pot-card.webp")
     check_card_viewer(page, page.locator(".train-hero [data-view-art]"), "pot")
     expect(page.locator("[data-train-request]")).to_be_disabled()
     check_layout(page)
@@ -199,7 +199,7 @@ def shop_and_summon(page):
     assert saved(page)["stones"] == 23200
     check_layout(page)
     dock.locator('[data-destination="draw"]').click()
-    expect(page.locator(".summon-banner img")).to_have_attribute("src", "assets/runtime/pic/heroes-r2/kuroha-card.webp")
+    expect(page.locator(".summon-banner img")).to_have_attribute("src", "assets/runtime/pic/heroes-17a/kuroha-card.webp")
     page.locator('.atlas-tabs [data-open="featured"]').click()
     check_current(page, "draw")
     page.locator('[data-banner-kind="featured"][data-banner-count="10"]').click()

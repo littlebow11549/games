@@ -3,38 +3,38 @@ import {renderFieldEnemyPower} from './field-power.js?v=20261216-fieldpower1';
 import {DUNGEON_RESET_PRICE} from './dungeon-daily.js?v=20261216-dungeon-reset10';
 import {difficultyFor} from './combat-difficulty.js?v=20261215-main100-dungeon5a';
 import {currentMainNode, mainNodeStart} from './main-route.js?v=20261215-main100-dungeon5a';
-import {mountMemoryReset} from './memory-reset-ui.js?v=20261216-r4';
+import {mountMemoryReset} from './memory-reset-ui.js?v=20261221-17b';
 import {seasonKeys} from './season.js?v=20261216-r4';
-import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261216-r4';
+import {requireDevice,syncPublicRegistry,logPlayArrival} from './device-registration.js?v=20261221-17b';
 import {renderDailyRewards,dailyRewardDay} from './daily-rewards.js?v=20261215-R3.3';
-import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261216-gear-sweep1';
-import {mountBattleSkills} from './battle-skills-ui.js?v=20261216-frostbear1';
+import {showExpeditions,showSideOutcome} from './side-expedition-ui.js?v=20261221-17b';
+import {mountBattleSkills} from './battle-skills-ui.js?v=20261221-17b';
 import {mountMusic, expeditionTrack} from './music.js?v=20261216-next1';
-import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261216-role-r07a';
-import {mountPartyDrag} from './party-drag.js?v=20261216-frostbear1';
+import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-17b';
+import {mountPartyDrag} from './party-drag.js?v=20261221-17b';
 import {recruitMilestone} from './recruit-pool-ui.js?v=20261215-R3.3';
 import {getRecruitMileage} from './recruit-mileage.js?v=20261215-R3.3';
-import {getBannerInfo} from './arsenal.js?v=20261216-frostbear1';
-import {renderBannerPanel, renderArmory, renderCharacterPoolHero} from './arsenal-ui.js?v=20261216-pool-type1';
-import {openSession} from './session.js?v=20261216-r4';
-import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261216-outcomes1';
-import {createEntry, timeAway} from './entry.js?v=20261216-r4';
-import {recommendFormation} from './formation.js?v=20261216-frostbear1';
-import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261216-next1';
-import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261216-frostbear1';
+import {getBannerInfo} from './arsenal.js?v=20261221-17b';
+import {renderBannerPanel, renderArmory, renderCharacterPoolHero} from './arsenal-ui.js?v=20261221-17b';
+import {openSession} from './session.js?v=20261221-17b';
+import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-17b';
+import {createEntry, timeAway} from './entry.js?v=20261221-17b';
+import {recommendFormation} from './formation.js?v=20261221-17b';
+import {duplicateGoldLabel,MAX_DUPLICATE_GOLD} from './recruit-capacity.js?v=20261221-17b';
+import {ROSTER, DRAW_RATES, getMaxTrainingQuote} from './model.js?v=20261221-17b';
 import {showWorldRoute} from './world-route-ui.js?v=20261215-main100-dungeon5a';
 import {DUNGEONS, getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 import {getStoryProgress} from './story.js?v=20261215-R3.3';
 import {STONES_PER_DRAW} from './shop.js?v=20261215-R3.4.2-shop-copy1';
-import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261216-commerce1';
-import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261216-artfill1';
-import {mountHeroGuide} from './archive-ui.js?v=20261216-artfill1';
-import {createScene} from './scene.js?v=20261216-frostbear1';
+import {renderShop, renderStoneDraw} from './shop-ui.js?v=20261221-17b';
+import {showSummonReveal, mountSummonResults} from './summon-reveal.js?v=20261221-17b';
+import {mountHeroGuide} from './archive-ui.js?v=20261221-17b';
+import {createScene} from './scene.js?v=20261221-17b';
 
 const el = id => document.getElementById(id);
 const money = n => Math.floor(n).toLocaleString('zh-TW');
-import {openCardViewer} from './card-viewer.js?v=20261216-artfill1';
-import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261215-R3.3';
+import {openCardViewer} from './card-viewer.js?v=20261221-17b';
+import {cardArt, cardPortrait as art, showCardPortrait} from './card-art.js?v=20261221-17b';
 const search = new URLSearchParams(location.search);
 const dev = search.get('dev') === 'all';
 const preview=search.get('preview')==='1';
@@ -879,7 +879,7 @@ async function syncDevice() {
   try {
     const result = await Promise.allSettled([
       syncPublicRegistry(deviceIdentity),
-      import('./device-service.js?v=20261216-r4').then(module => module.syncDeviceCredits(session,deviceIdentity))
+      import('./device-service.js?v=20261221-17b').then(module => module.syncDeviceCredits(session,deviceIdentity))
     ]);
     const registry = result[0].status === 'fulfilled' ? result[0].value : null;
     if(registry?.synced && pendingPlayArrival && !session.snapshot().readOnly){

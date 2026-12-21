@@ -1,3 +1,5 @@
+import {cardPortrait} from './card-art.js?v=20261221-17b';
+import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
 import { currentMainNode } from './main-route.js?v=20261215-main100-dungeon5a';
@@ -24,6 +26,29 @@ function drawMemberSheet(c, id, walking, acting, time) {
   c.translate(stride*.7,-Math.abs(stride)*1.3);
   c.drawImage(sheet,acting?256:0,0,256,256,-128*scale,-240*scale,256*scale,256*scale);
   return true;
+}
+// New recruits use their own painted portraits as field pieces until their motion art is released.
+const fieldPortraits = new Map();
+const dutyColors = {guard:'#a0c6ee',attack:'#ffa476',heal:'#8de0bb',control:'#c8a8ec'};
+
+function drawFieldPortrait(c, member, walking, time) {
+  let portrait = fieldPortraits.get(member.id);
+  if (!portrait) {
+    portrait = new Image();
+    fieldPortraits.set(member.id, portrait);
+    portrait.src = cardPortrait(member.id);
+  }
+  ellipse(c,0,.4,10,2.8,'#26332e75');
+  const y = -18 - (walking ? Math.abs(Math.sin(time*8))*1.5 : 0);
+  const rim = dutyColors[heroDuty(member.id)];
+  ellipse(c,0,y,17,17,'#25213a');
+  if (portrait.complete && portrait.naturalWidth) {
+    c.save();
+    c.beginPath(); c.arc(0,y,15,0,TAU); c.clip();
+    c.drawImage(portrait,-15,y-15,30,30);
+    c.restore();
+  }
+  ring(c,0,y,16,16,rim,1.25);
 }
 const lanes = [-22,-13,-8,-5.4,-4.15,-3.8,-2.2,0,2.2,3.8,4.15,5.4,8,13,22];
 const turf = ['#405c4e','#425f51','#415d50','#496353','#4f6757'];
@@ -335,6 +360,8 @@ function beast(c,elite,t,wind,badger){
 }
 function identity(member,slot){
   if(member.id==='frostbear'||member.id==='queen'||member.id==='selevna') return member.id;
+  if(!paintedMembers.has(member.id) && heroDuty(member.id))
+    return {guard:'pot',attack:'guard',heal:'medic',control:'banner'}[heroDuty(member.id)];
   const key=(member.name||'')+' '+(member.id||'')+' '+(member.skill||'');
   if(member.id==='yaocen'||member.id==='kuroha'||member.id==='nilo'||member.id==='neon'||member.id?.startsWith('runner'))return member.id;
   if(/陶|鍋|pot|tao/i.test(key))return 'pot';
@@ -604,6 +631,8 @@ export function createScene(canvas, {stageArt = null} = {}){
           ellipse(c,0,.4,9,2.7,'#26332e75');
           const scale=.21;
           c.drawImage(art.image,frame*256,art.direction*256,256,256,-128*scale,-240*scale,256*scale,256*scale);
+        } else if(!paintedMembers.has(member.id) && heroDuty(member.id)) {
+          drawFieldPortrait(c,member,walking&&!lowMotion,now+slot*.73);
         } else if(!paintedMembers.has(member.id) ||
             !drawMemberSheet(c,member.id,walking&&!lowMotion,Boolean(fx)&&member.hp>0,now+slot*.73)) {
           figure(c,identity(member,slot),lowMotion?0:now+slot*.73,walking&&!lowMotion,Math.max(0,beat));
@@ -723,7 +752,7 @@ export function createScene(canvas, {stageArt = null} = {}){
           stroke(c,[[up[0]-5,up[1]+5],[up[0]+5,up[1]-5]],'#ffec9d',2.6);
           c.restore();continue;
         }
-        const pp=self?p:ep, col=kind==='medic'?'#c4efd2':'#ffe3a0';
+        const pp=kind==='medic' && pos[e.targetSlot] ? pos[e.targetSlot] : self?p:ep, col=kind==='medic'?'#c4efd2':'#ffe3a0';
         ring(c,pp[0],pp[1]-2,pp[2]*(.42+t*.8),pp[2]*(.14+t*.19),col,2);
         for(let j=0;j<6;j++){let a=j*TAU/6;ellipse(c,pp[0]+Math.cos(a)*pp[2]*.7,pp[1]-pp[2]*(.8+t)+Math.sin(a)*5,1.6,2.6,col);}
       }else{

@@ -4,6 +4,8 @@ import {recommendFormation} from '../js/formation.js';
 
 const preview = state => recommendFormation(state, ROSTER);
 const state = createState(true);
+// The retained incumbent checks exercise the original 13-member collection.
+state.owned = ['pot','bear','flag','medic','runner','nilo','runner-sr','neon','yaocen','kuroha','queen','selevna','frostbear'];
 state.stage = 8;
 state.party[1].hold = true;
 state.party[1].hp = 7;

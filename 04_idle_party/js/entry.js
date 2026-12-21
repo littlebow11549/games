@@ -3,7 +3,7 @@ import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 const byId = id => document.getElementById(id);
 const number = value => Math.floor(value).toLocaleString('zh-TW');
-import {cardPortrait} from './card-art.js?v=20261215-R3.3';
+import {cardPortrait} from './card-art.js?v=20261221-17b';
 const portrait = hero => cardPortrait(hero.id);
 const RETURN_REPORT_MIN_SECONDS = 60;
 

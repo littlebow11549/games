@@ -1,5 +1,5 @@
 // One slot per owned identity. This is not the four-person combat formation.
-export const ROSTER_LIMIT = 30;
+export const ROSTER_LIMIT = 36;
 export const MAX_DUPLICATE_GOLD = Object.freeze({N:20,R:30,SR:40,SSR:60,UR:80,RAINBOW:100});
 export function rosterCapacity(owned = []) {
   const used = new Set(owned).size;

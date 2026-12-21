@@ -1,4 +1,4 @@
-import {cardArt} from './card-art.js?v=20261215-R3.3';
+import {cardArt} from './card-art.js?v=20261221-17b';
 
 export function openCardViewer(hero, trigger, {onClose, artwork, label = "完整角色原畫"} = {}) {
   if (!hero?.id || document.getElementById('card-viewer')) return;

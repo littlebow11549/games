@@ -1,3 +1,5 @@
+import {expansionKit} from './roster-expansion.js?v=20261221-17b';
+
 // Stable slot identifiers also identify each hero's saved cooldowns.
 const secondary = (name, cooldown, effect, description) => ({id:'secondary', name, cooldown, effect, description});
 const ultimate = (name, cooldown, effect, description) => ({id:'ultimate', name, cooldown, effect, description});
@@ -64,6 +66,8 @@ const kits = {
 };
 
 export function getHeroSkills(hero) {
+  const extra = expansionKit(hero?.id);
+  if (extra) return [extra.primary,extra.secondary,extra.ultimate,extra.passive];
   const kit = kits[hero?.id];
   if (!kit) return [];
   const [description, second, finisher, innate] = kit;
@@ -71,6 +75,9 @@ export function getHeroSkills(hero) {
 }
 
 export function getExtraSkill(hero, id) {
+  if (id !== 'secondary' && id !== 'ultimate') return;
+  const extra = expansionKit(hero.id);
+  if (extra) return extra[id];
   if (id === 'secondary') return kits[hero.id]?.[1];
   if (id === 'ultimate') return kits[hero.id]?.[2];
 }

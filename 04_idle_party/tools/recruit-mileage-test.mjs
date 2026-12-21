@@ -11,7 +11,7 @@ assert.equal(getBannerInfo('featured', Date.UTC(2100,0)).id, info.id);
 assert.equal(getBannerInfo('featured', 0, 'frostbear').featured.alternate, 'queen');
 assert.equal(getBannerInfo('featured', 0, 'unknown'), null);
 assert.deepEqual(Object.fromEntries(info.rates.map(r => [r.rarity, r.rate])), {N:60,R:25,SR:10,SSR:4,RAINBOW:1}); // 22d: limited 1% total
-assert.deepEqual(new Set(ROSTER.filter(h => h.limitedOnly).map(h => h.id)), new Set(['queen','frostbear']));
+assert.deepEqual(new Set(ROSTER.filter(h => h.limitedOnly && !h.upcoming).map(h => h.id)), new Set(['queen','frostbear']));
 
 function funded() {
   return Object.assign(createState(), {stones:200000, tickets:12});

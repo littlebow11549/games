@@ -1,27 +1,27 @@
-import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261216-role-r07a';
-import {rosterCapacity} from './recruit-capacity.js?v=20261216-next1';
-import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261216-frostbear1';
+import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
+import {renderEquippedSummary, renderRoleEquipmentRail} from './arsenal-ui.js?v=20261221-17b';
+import {rosterCapacity} from './recruit-capacity.js?v=20261221-17b';
+import {renderSkillBook, renderSkillIcon} from './battle-skills-ui.js?v=20261221-17b';
 import {getBreakthrough, renderBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
-import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261216-frostbear1';
+import {getTrainingQuote, getMaxTrainingQuote, ROSTER} from './model.js?v=20261221-17b';
 
-import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
-import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261216-party-v2a';
-import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261215-R3.3';
+import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
+import {healingSkills, characterPower, squadPower} from './party-power.js?v=20261221-17b';
+import {cardArt, cardPortrait as portrait} from './card-art.js?v=20261221-17b';
 const num = value => value.toLocaleString('zh-TW');
 const rank = {N:0,R:1,SR:2,SSR:3,UR:4,RAINBOW:5};
 const orderBadge=i=>'<span class="ds-seat-order" aria-hidden="true"><b>'+(i+1)+'</b></span>';
-const roleGlyph = {pot:'盾',bear:'衛',frostbear:'壁',flag:'援',medic:'救',runner:'攻',nilo:'斷','runner-sr':'攻',neon:'連',yaocen:'破',kuroha:'療',queen:'星',selevna:'癒'};
 function idPlate(hero, extra='') {
-  return '<span class="atlas-rarity recruit-rank">'+hero.rarity+'</span><span class="atlas-role">'+roleGlyph[hero.id]+'</span>'+extra;
+  return '<span class="atlas-rarity recruit-rank">'+hero.rarity+'</span><span class="atlas-role">'+dutyLabel[hero.duty].slice(0,1)+'</span>'+extra;
 }
 function portraitHeader(hero, q, view, rosterOverlay = '') {
   const unlocked=q.ok;
   return '<article class="atlas-lead recruit-framed" data-rarity="'+hero.rarity+'" data-hero="'+hero.id+'"><div class="atlas-hero-art"><img src="'+cardArt(hero.id)+'" alt="'+hero.name+'"></div>'+
     '<div class="atlas-funds"><span aria-label="星石">✦　'+num(view.stones)+'</span><span aria-label="金幣">◆　'+num(view.coins)+'</span></div>'+
-    (rosterOverlay || '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button>')+'</article>';
+    (rosterOverlay || '<div class="atlas-caption"><small><b class="recruit-rank">'+hero.rarity+'</b>　／　'+(hero.row==='front'?'前排':'後排')+'</small><h3>'+hero.name+'</h3><b>'+hero.role+'</b><span>'+(unlocked?'Lv. '+num(q.level):hero.upcoming?'尚未開放招募':hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募')+'</span></div><button type="button" aria-haspopup="dialog" class="art-trigger" data-view-art="'+hero.id+'" aria-label="看'+hero.name+'大圖"><span>看大圖</span></button>')+'</article>';
 }
 function rosterIdentity(hero, q, recommendation) {
-  const status=q.ok?'Lv. '+num(q.level):hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募';
+  const status=q.ok?'Lv. '+num(q.level):hero.upcoming?'尚未開放招募':hero.limitedOnly?'限定角色 · 尚未招募':'尚未招募';
   return '<header class="roster-identity"><h3 class="roster-name">'+hero.name+'</h3>'+
     '<p class="roster-meta recruit-framed" data-rarity="'+hero.rarity+'"><b class="recruit-rank">'+hero.rarity+'</b><span>'+(hero.row==='front'?'前排':'後排')+
     '</span><span>'+hero.role+'</span><span>'+status+'</span></p>'+
@@ -83,7 +83,7 @@ function renderRole07(v,hero,q,expanded) {
   return '<section class="hero-detail role07" data-inspected="'+e(hero.id)+'" aria-labelledby="hero-detail-title">'+
     '<div class="role07-stage"><button type="button" class="role07-art" data-view-art="'+e(hero.id)+'" aria-haspopup="dialog" aria-label="看'+e(hero.name)+'大圖"><img src="'+cardArt(hero.id)+'" alt=""></button>'+
     '<span class="role07-caption">角色詳情</span><button type="button" class="role07-x" data-close-hero-detail aria-label="關閉角色詳情">×</button>'+
-    '<div class="role07-side"><header class="role07-id"><div><b class="recruit-rank">'+e(hero.rarity)+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+e(hero.role)+'</span></div>'+
+    '<div class="role07-side"><header class="role07-id"><div><b class="recruit-rank">'+e(hero.rarity)+'</b><span>'+(hero.row==='front'?'前排':'後排')+' · '+dutyLabel[hero.duty]+' · '+e(hero.role)+'</span></div>'+
       '<h3 id="hero-detail-title" tabindex="-1">'+e(hero.name)+'</h3><div class="role07-level"><b>'+(owned?'Lv.'+num(q.level):'尚未招募')+'</b>'+
       (owned?'<span aria-label="突破 '+stars+' 星">'+('✦'.repeat(stars)+'◇'.repeat(7-stars))+'</span>':'')+'</div></header>'+
     '<div class="role07-board"><div class="role07-tabs" role="group" aria-label="角色資料分頁"><button type="button" data-role-tab="info" aria-pressed="true">資訊</button><button type="button" data-role-tab="pet" aria-pressed="false">靈寵</button></div>'+

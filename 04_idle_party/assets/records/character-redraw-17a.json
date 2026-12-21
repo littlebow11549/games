@@ -1,0 +1,205 @@
+{
+  "task": "17a",
+  "status": "review",
+  "card": [
+    1024,
+    1536
+  ],
+  "face": [
+    512,
+    512
+  ],
+  "reference_revision": "737a5de",
+  "art": [
+    {
+      "id": "pot",
+      "number": 1,
+      "name": "陶阿圓",
+      "variant": "N",
+      "large_sha256": "d86c9bd5f2534f6be6eaecab06739ddae96be590b213e021bac9eb501cd7d00e",
+      "portrait_sha256": "542586bc4981259108c65b2146a5f5fb69038d417eea61b15ec9395696d7d02c",
+      "card": "source/pic/character-redraw-17a/pot-card.png",
+      "face": "source/pic/character-redraw-17a/pot-face.png"
+    },
+    {
+      "id": "bear",
+      "number": 2,
+      "name": "鋼爐・貝恩霍夫",
+      "variant": "SSR",
+      "large_sha256": "5d2d1c018b1fdb8d7ff213d5e3fc63d5d74e11ce7ae5ce635e5e6be4aee99256",
+      "portrait_sha256": "fedebe20980f020518ea96375c3a94e291cdae1d0adb2cff2d479ba41b40398b",
+      "card": "source/pic/character-redraw-17a/bear-card.png",
+      "face": "source/pic/character-redraw-17a/bear-face.png"
+    },
+    {
+      "id": "flag",
+      "number": 3,
+      "name": "岑向野",
+      "variant": "N",
+      "large_sha256": "0ded027cf048b9adccd64e559f6e6bb935f18c6020ddc14e0b1e2a45a08d616e",
+      "portrait_sha256": "5870ea4e636a0bfcb867949b364681d4d62c6c763fc8fb93d262f37871f465ff",
+      "card": "source/pic/character-redraw-17a/flag-card.png",
+      "face": "source/pic/character-redraw-17a/flag-face.png"
+    },
+    {
+      "id": "medic",
+      "number": 4,
+      "name": "溫小扣",
+      "variant": "N",
+      "large_sha256": "eccee0fe1a883fcaf4b872c6c948896f625b60fe00e9a43f24f259b4c69572b1",
+      "portrait_sha256": "0852e325794a1168e1675579cf4efea95099d23d3d145beb2b0ade63c39c98a0",
+      "card": "source/pic/character-redraw-17a/medic-card.png",
+      "face": "source/pic/character-redraw-17a/medic-face.png"
+    },
+    {
+      "id": "runner",
+      "number": 5,
+      "name": "林澈",
+      "variant": "N",
+      "large_sha256": "9ce116cdec1225743600aa8186027498d262672ba7d780884a74190c6b69211a",
+      "portrait_sha256": "de0038c5e082e95a19ee9420ba4f669ba3aa164fa7a5e1bfbdce6c25f55acb5f",
+      "card": "source/pic/character-redraw-17a/runner-card.png",
+      "face": "source/pic/character-redraw-17a/runner-face.png"
+    },
+    {
+      "id": "nilo",
+      "number": 6,
+      "name": "妮洛・賽恩",
+      "variant": "R",
+      "large_sha256": "198a5ae3727810af5e13d1280681cc8e8555ac3735231dd865e101cceaa96519",
+      "portrait_sha256": "f000e6b51970d44cc73951b0b5cc02b3ab559fd435e7f5bb93422b92683061be",
+      "card": "source/pic/character-redraw-17a/nilo-card.png",
+      "face": "source/pic/character-redraw-17a/nilo-face.png"
+    },
+    {
+      "id": "runner-sr",
+      "number": 7,
+      "name": "林澈",
+      "variant": "SR",
+      "large_sha256": "96e76947569f5bc5c9ee49648aed59ad47a6752cff2e4a1f2e5b05cd315375c2",
+      "portrait_sha256": "1102603a66f55d895f3674ca32cbd164ba8d2c4c70994f3740003f8673e10a85",
+      "card": "source/pic/character-redraw-17a/runner-sr-card.png",
+      "face": "source/pic/character-redraw-17a/runner-sr-face.png"
+    },
+    {
+      "id": "neon",
+      "number": 8,
+      "name": "霓嵐・赫絲",
+      "variant": "UR",
+      "large_sha256": "54017312a0aa59d122ed809ae2a060c36d626a77baa60fb7953ca391c6d216d7",
+      "portrait_sha256": "59a39e6eb1b2ae1d3f369b2fa51c7821a58da3e262d7182e24aab0b25b99bff8",
+      "card": "source/pic/character-redraw-17a/neon-card.png",
+      "face": "source/pic/character-redraw-17a/neon-face.png"
+    },
+    {
+      "id": "yaocen",
+      "number": 9,
+      "name": "曜岑・裂航",
+      "variant": "SSR",
+      "large_sha256": "24d05157b3c82957fc04b5cee279ecf8e317fbeb76d16ee750b76498b3b3b601",
+      "portrait_sha256": "4209cf159528513d294103686f69f96cb66d090eba832edd9b607cba50fe6847",
+      "card": "source/pic/character-redraw-17a/yaocen-card.png",
+      "face": "source/pic/character-redraw-17a/yaocen-face.png"
+    },
+    {
+      "id": "kuroha",
+      "number": 10,
+      "name": "梨栖・玄羽",
+      "variant": "UR",
+      "large_sha256": "8d0102a81b1863d64adb48f8bb1270ebf030fab3b9a448600ca09f70280772b4",
+      "portrait_sha256": "d093f3fb6bd1240afe5e9df489ce3f32f6b87d7e7edaa3e4132300a9a33e5d19",
+      "card": "source/pic/character-redraw-17a/kuroha-card.png",
+      "face": "source/pic/character-redraw-17a/kuroha-face.png"
+    },
+    {
+      "id": "queen",
+      "number": 11,
+      "name": "瑟菲菈・創星女王",
+      "variant": "RAINBOW",
+      "large_sha256": "ea6438cb50b415ba60f7cee0af3664350194922e2b69fc78c50f056664a90a4d",
+      "portrait_sha256": "29c8aab1242f24f8a65e3b561387a1f46f526fa462219751d6afa29cfa4479ca",
+      "card": "source/pic/character-redraw-17a/queen-card.png",
+      "face": "source/pic/character-redraw-17a/queen-face.png"
+    },
+    {
+      "id": "frostbear",
+      "number": 12,
+      "name": "霜垣・奧洛",
+      "variant": "RAINBOW",
+      "large_sha256": "6ea32f5423395370da2fc1be873c24b4bc2cd4ab1a01feb0c789770cd08491bd",
+      "portrait_sha256": "2e9da62e738ed14f2a9f191d95465eb398851265bd37a3046ee34b4187475e96",
+      "card": "source/pic/character-redraw-17a/frostbear-card.png",
+      "face": "source/pic/character-redraw-17a/frostbear-face.png"
+    },
+    {
+      "id": "selevna",
+      "number": 13,
+      "name": "星宮・賽蕾芙娜",
+      "variant": "UR",
+      "large_sha256": "e6c3e2753152acd62ed03352a9bb9d326e63033a21eebd67aa98f8356d894204",
+      "portrait_sha256": "c5add66f6afb785679cc7b5fdc49623b48a7aefb1a5cdc33d7ce5220d23f775f",
+      "card": "source/pic/character-redraw-17a/selevna-card.png",
+      "face": "source/pic/character-redraw-17a/selevna-face.png"
+    },
+    {
+      "id": "creator",
+      "number": 14,
+      "name": "厄羅多釋尼",
+      "variant": "創世神",
+      "large_sha256": "6cb0264c03c080fec16a57c599672af8f3c4cb82c72c7faf815d67d0addad82b",
+      "portrait_sha256": "e5602c0a24d511eeebac3033903fb016c772bc304a7a370704396cfc69a0117b",
+      "card": "source/pic/character-redraw-17a/creator-card.png",
+      "face": "source/pic/character-redraw-17a/creator-face.png"
+    },
+    {
+      "id": "saleke",
+      "number": 15,
+      "name": "薩樂克",
+      "variant": "神聖形態",
+      "large_sha256": "ff841565ba98c2b0ded4e38f80f45d36898ae116306d630c9719d1c26416561e",
+      "portrait_sha256": "0e28b6c2b0045847583e91e9de89a523339da551a7a114640f755e97b1bfd062",
+      "card": "source/pic/character-redraw-17a/saleke-card.png",
+      "face": "source/pic/character-redraw-17a/saleke-face.png"
+    },
+    {
+      "id": "saleke-chibi",
+      "number": 16,
+      "name": "薩樂克",
+      "variant": "可愛形態",
+      "large_sha256": "449342c12e09cf19710804747fd6df70153c9ea258df06a395afe9453d71f7a6",
+      "portrait_sha256": "47f1bcfd4a07368d39b48837188acb955bc022d1c14ada9de5160c59fcf71316",
+      "card": "source/pic/character-redraw-17a/saleke-chibi-card.png",
+      "face": "source/pic/character-redraw-17a/saleke-chibi-face.png"
+    },
+    {
+      "id": "lilins",
+      "number": 17,
+      "name": "LilinS",
+      "variant": "神聖形態",
+      "large_sha256": "ebb87e4966de5dfb3b22978db05c0985d109eccf6695d9d2222617383f50f456",
+      "portrait_sha256": "9f82726d2a5e25addf5c193f7d7c5905e93255626d5e9219d4c56989acc8aadf",
+      "card": "source/pic/character-redraw-17a/lilins-card.png",
+      "face": "source/pic/character-redraw-17a/lilins-face.png"
+    },
+    {
+      "id": "lilins-chibi",
+      "number": 18,
+      "name": "LilinS",
+      "variant": "可愛形態",
+      "large_sha256": "af205cfbd368d40e37cb9891041cb7add1bd7ee7070aaf2a81ed4b7a6b5429c6",
+      "portrait_sha256": "73d0e9c04def37ee8de65f6fc21a599fe1351e60f399ee762e9f27759a0eccf8",
+      "card": "source/pic/character-redraw-17a/lilins-chibi-card.png",
+      "face": "source/pic/character-redraw-17a/lilins-chibi-face.png"
+    },
+    {
+      "id": "mist-glider",
+      "number": 19,
+      "name": "霧燈鼯",
+      "variant": "遠征夥伴",
+      "large_sha256": "084cb65a9dee11253ee961630f35e5071e6d935fc98cba258378453db746f45c",
+      "portrait_sha256": "5cab76110b06a869caaf7bb6761eed9ae38c73108ff4731a1791e9e7f95ad83f",
+      "card": "source/pic/character-redraw-17a/mist-glider-card.png",
+      "face": "source/pic/character-redraw-17a/mist-glider-face.png"
+    }
+  ]
+}

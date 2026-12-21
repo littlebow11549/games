@@ -1,0 +1,21 @@
+# 溫小扣｜N · 後排跑腿藥工
+
+29 歲。栗色低髻、紫瞳、鼠尾草綠背心與米白工作衫。兩只綠色方形補給箱分掛雙腰，一手抽出繃帶，在醫務站門前跨步送藥。頭像靠近鏡頭舉起繃帶卷。
+
+原有核心畫風　日系奇幻角色插畫、清楚的墨色外輪廓 ／ Core visual style: clean fantasy manga character painting.
+本次工坊畫風　明亮的冒險 MMO、兩階賽璐璐陰影、淡彩職業小景 ／ Added style: pastel adventure MMO manga with two-step cel shadows.
+
+## 原稿追溯
+
+- 工具：幻想角色提示詞工坊 → ImageGen。參考專案本人的卡面 `04_idle_party/assets/runtime/pic/heroes-r2/medic-card.webp` 與模型角色條目。
+- 立繪：`exec-ce6c949b-67da-4556-a415-4abd80e54b41.png`，1024 × 1536 原生完整單人 PNG；交付時逐位元組複製。SHA-256 `eccee0fe1a883fcaf4b872c6c948896f625b60fe00e9a43f24f259b4c69572b1`。
+- 頭像：`exec-ccb4e3c3-9914-43ff-8c5a-1ae3fdefc350.png`，獨立頭像四格稿位置 (0, 627, 627, 1254)；不取用立繪裁臉。頭像獨立生成，輸出時縮小為 512 × 512。SHA-256 `0852e325794a1168e1675579cf4efea95099d23d3d145beb2b0ade63c39c98a0`。
+- 狀態：重繪提案，供角色美術審核。
+
+## 立繪視覺描述
+
+Redraw the single original game character shown in the reference as a fresh, cohesive, full-body illustrated RPG roster painting on a vertical 2:3 canvas, exactly 1024 by 1536. The whole original person, boots, fingertips and props fit inside the canvas; center the body with the crown of the head around ten percent from the top and the supporting sole at ninety-two percent from the top, leaving an air margin around the action and a short grounded shadow. Bold, readable clear-line Japanese adventure manga for a cheerful old-school fantasy MMO. Compact appealing near five-heads-tall proportions, natural adult or youthful proportions matching the original, expressive large eyes and clean hands, dark aubergine keyline with thin interior strokes, flat localized colors with just two crisp cel-shadow levels, delicate paper warmth and restrained pastel skies, evocative small profession vignette with plenty of quiet negative space, modest vivid color accents. Match the identifying features and outfit of the reference, but draw a whole new full-height pose with visible boots and a different camera angle. One person in one continuous unlettered illustration. No border or typography. A quick-footed friendly young female dispensary courier with violet eyes, chestnut brown hair drawn into a soft low side bun, loose curling face-framing wisps. Ivory rolled-sleeve button shirt, green olive short vest with small brass toggles and shoulders crossed by leather bag straps, brown cropped cargo trousers and laced brown short boots. Two small square olive-green brass-cornered medicine satchels at the hips, simple ivory plus motifs on olive, one open with a glimpse of a bottle and rolled gauze. She springs forward in a light skipping delivery step, one hand lifting a white gauze roll whose ribbon arcs behind her, eyes bright and kind. Tiny mint apothecary window in a sunlit garden lane, quiet paper cream, pistachio green, soft coral dots of flowers.
+
+## 頭像視覺描述
+
+One precisely square four-panel contact sheet illustrated as four equal square character avatar paintings in a two-by-two grid, each occupying exactly its own quadrant with sharp seamless boundaries and no interpanel gaps. Four distinct original anime adventurers from the four references in order: upper left the red-apron cookware tinker with black/silver forelock and purple eyes, self-assured grin, chin slightly up and a bit of bronze pan rim on a pale peach background; upper right the navy and ochre route flagger with windswept chestnut hair, purple eyes and burnt-orange neckerchief, turning to look over one shoulder, glimpse of a tiny orange flag on pale blue; lower left the olive-vested brown-haired medic courier with violet eyes and a low side bun, ivory collar, kind open smile, raising a gauze roll on pale mint; lower right the bronze-brown-skinned female skirmisher with navy pixie hair, pale violet eyes, ivory segmented pauldron and a cyan glint, fierce knowing side smile on pale aqua. Each cell a newly drawn head-and-shoulders game portrait, eyes near the middle upper third, head occupying most of its square with generous margin around hair, short neck and shoulders visible. Same cheerful classic Japanese MMO manga collection, bold crisp aubergine exterior contours, clean two-step cel shadows, pastel profession-colored fields, charming natural and unmistakable different expressions. Each is a single continuous square portrait visibly painted for a square avatar, no framing, lettering or labels. High resolution square 1024 by 1024 artwork.

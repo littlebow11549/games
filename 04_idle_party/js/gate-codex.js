@@ -1,6 +1,7 @@
-import {ROSTER} from './model.js?v=20261216-frostbear1';
-import {getHeroSkills} from './hero-skills.js?v=20261216-frostbear1';
-import {cardArt,cardPortrait} from './card-art.js?v=20261215-R3.3';
+import {dutyLabel} from './roster-expansion.js?v=20261221-17b';
+import {ROSTER} from './model.js?v=20261221-17b';
+import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
+import {cardArt,cardPortrait} from './card-art.js?v=20261221-17b';
 
 const root = document.querySelector('#gate-codex');
 const sheet = root.querySelector('#codex-sheet');
@@ -52,12 +53,8 @@ function setZoom(on) {
   zoom.textContent = on ? '顯示全圖' : '放大立繪';
   frame.scrollTo(0,0);
 }
-function loadArt(hero, marker, sources) {
+function loadArt(hero, marker) {
   if (marker !== request) return;
-  if (!sources.length) {
-    status.textContent = '立繪暫時無法載入，仍可閱讀完整介紹與招式。';
-    return;
-  }
   const img = new Image();
   img.decoding = 'async';
   img.onload = () => {
@@ -68,8 +65,10 @@ function loadArt(hero, marker, sources) {
     zoom.disabled = false;
     status.textContent = '';
   };
-  img.onerror = () => loadArt(hero,marker,sources.slice(1));
-  img.src = sources[0];
+  img.onerror = () => {
+    if (marker === request) status.textContent = '立繪暫時無法載入，仍可閱讀完整介紹與招式。';
+  };
+  img.src = cardArt(hero.id);
 }
 function showCharacter(id, revealChoice = false) {
   const hero = byId.get(id);
@@ -88,7 +87,7 @@ function showCharacter(id, revealChoice = false) {
   const rank = root.querySelector('#codex-rank');
   rank.textContent = hero.rarity;
   rank.dataset.rarity = hero.rarity;
-  root.querySelector('#codex-role').textContent = (hero.row==='front'?'前排':'後排')+' · '+hero.role+(hero.limitedOnly?' · 限定角色':'');
+  root.querySelector('#codex-role').textContent = (hero.row==='front'?'前排':'後排')+' · '+dutyLabel[hero.duty]+' · '+hero.role+(hero.upcoming?' · 尚未開放招募':hero.limitedOnly?' · 限定角色':'');
   root.querySelector('#codex-name').textContent = hero.name;
   const skills = getHeroSkills(hero);
   caption.textContent = '主招式「'+hero.skill+'」'+(skills[0]?.description ? '：'+skills[0].description : '');
@@ -100,7 +99,7 @@ function showCharacter(id, revealChoice = false) {
     pair.append(title,node('dd',skill.description));
     return pair;
   }));
-  loadArt(hero,++request,[cardArt(hero.id),cardPortrait(hero.id)]);
+  loadArt(hero,++request);
 }
 select.addEventListener('change',() => showCharacter(select.value,true));
 index.addEventListener('keydown',event=>{

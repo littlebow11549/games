@@ -1,3 +1,4 @@
+import {expansionKit, heroDuty} from './roster-expansion.js?v=20261221-17b';
 import {getWorldDungeon} from './dungeons.js?v=20261215-R3.3';
 
 // Bonuses express what each skill actually does against the upcoming boss.
@@ -23,7 +24,19 @@ const tactics = {
   frostbear:'極光壁壘可中斷蓄力，北辰護送保護兩名後排',
   kuroha:'心櫻療癒能救援瀕危隊員', neon:'霓光連擊補足後排傷害'
 };
-const healer = id => ['kuroha','medic','selevna'].includes(id);
+const matchupFit = {
+  charge:{brace:26,interrupt:21,ward:16}, armor:{pierce:34,brace:15},
+  tide:{rearWard:32,partyHeal:25,mend:19}, mend:{interrupt:36,break:32},
+  alternate:{partyHeal:23,ward:19,brace:16}
+};
+function expansionFit(hero,matchup) {
+  const kit = expansionKit(hero.id);
+  if (!kit) return {fit:0,reason:hero.skill};
+  const weights = matchupFit[matchup] || {};
+  const moves = [kit.primary,kit.secondary,kit.ultimate];
+  const best = moves.reduce((a,b) => (weights[b.effect] || 0) > (weights[a.effect] || 0) ? b : a);
+  return {fit:weights[best.effect] || 0,reason:best.name+'：'+best.description};
+}
 
 function bestPair(candidates, scorePair) {
   let best = null;
@@ -45,9 +58,10 @@ export function recommendFormation(state, roster) {
     const current = state.party.find(member => member.id === h.id);
     const level = current?.level || state.training?.[h.id]?.level || 1;
     const matchup = {undertow:'tide', kiln:'armor', gust:'alternate', chime:'mend', dawn:'alternate'}[dungeon.mechanic] || dungeon.mechanic;
-    const fit = counters[h.id]?.[matchup] || 0;
+    const added = expansionFit(h,matchup);
+    const fit = counters[h.id]?.[matchup] || added.fit;
     const score = level * 2 + h.attack + h.baseHp / 30 + fit + (current ? 0.1 : 0);
-    let reason = tactics[h.id] || h.skill;
+    let reason = tactics[h.id] || added.reason;
     if (dungeon.mechanic === 'armor' && h.id === 'yaocen') reason = '裂道衝刺對鉚甲額外增傷';
     if (dungeon.mechanic === 'armor' && h.id === 'neon') reason = '霓光連擊穿過普攻減傷';
     if (dungeon.mechanic === 'mend' && h.id === 'nilo') reason = '斷流可打斷繭母回血';
@@ -56,7 +70,7 @@ export function recommendFormation(state, roster) {
   const fronts = bestPair(candidates.filter(h => h.row === 'front'), () => 0);
   const fastAttacks = fronts?.some(h => h.id.startsWith('runner'));
   const backs = bestPair(candidates.filter(h => h.row === 'back'), (a,b) => {
-    const heals = Number(healer(a.id)) + Number(healer(b.id));
+    const heals = [...(fronts || []),a,b].filter(hero => heroDuty(hero.id) === 'heal').length;
     const support = heals === 1 ? 22 : 0;
     return support + (fastAttacks && (a.id === 'flag' || b.id === 'flag') ? 12 : 0);
   });

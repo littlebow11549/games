@@ -1,6 +1,7 @@
+import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 // R3.5 shared bag: 300-copy cap, rarity-based auto-sell and role-aware auto-equip.
-import {WEAPON_LIST} from './arsenal.js?v=20261216-frostbear1';
-import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261216-frostbear1';
+import {WEAPON_LIST} from './arsenal.js?v=20261221-17b';
+import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-17b';
 
 export const BAG_MAX = 300;
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
@@ -105,14 +106,10 @@ export function dismissSellReport(state) {
 }
 
 // Role weights: guardians value damage reduction, strikers value attack, healers and support lean on survival.
-const roleClass = {
-  pot:'guardian', bear:'guardian', frostbear:'guardian',
-  runner:'striker', 'runner-sr':'striker', yaocen:'striker', neon:'striker', queen:'striker', nilo:'striker',
-  kuroha:'healer', medic:'healer', selevna:'healer', flag:'support'
-};
-export const CLASS_LABEL = {guardian:'守護', striker:'輸出', healer:'治療', support:'輔助'};
+const dutyClass = {guard:'guardian',attack:'striker',heal:'healer',control:'support'};
+export const CLASS_LABEL = {guardian:'守護', striker:'輸出', healer:'治療', support:'控場'};
 const classWeights = {guardian:{attack:1, guard:3}, striker:{attack:3, guard:1}, healer:{attack:1, guard:2}, support:{attack:2, guard:2}};
-export const heroClass = id => roleClass[id] || 'support';
+export const heroClass = id => dutyClass[heroDuty(id)] || 'support';
 
 export function itemScore(heroId, item) {
   const w = classWeights[heroClass(heroId)];

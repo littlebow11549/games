@@ -18,7 +18,7 @@ for (const level of [1,20,60,200]) {
 const anchor=createState(true);
 anchor.recruitCopies={bear:8,frostbear:2}; // 5th and 1st duplicates after the initial copy.
 assert(Math.abs(characterPower(anchor,'bear').score-characterPower(anchor,'frostbear').score)<=2);
-assert.deepEqual(ROSTER.filter(hero=>healingSkills(hero).length>0).map(hero=>hero.id),['medic','kuroha','selevna']);
+assert.deepEqual(ROSTER.filter(hero=>healingSkills(hero).length>0).map(hero=>hero.id),['medic','kuroha','selevna','moss-herb','wax-mender','tea-steam','rain-cantor','dawn-suture','spring-crown']);
 
 let view=createState();
 const original=JSON.stringify(view);
@@ -43,4 +43,4 @@ const reserveScore=characterPower(view,'runner').score;
 view.training.runner={level:20,xp:0};
 assert.equal(squadPower(view),equipped);
 assert(characterPower(view,'runner').score>reserveScore);
-console.log('PASS: 13 progression curves; same-level guard benchmark; healer source; immutable power; temporary-state neutral; training, gear, and reserve.');
+console.log('PASS: '+ROSTER.length+' progression curves; same-level guard benchmark; healer source; immutable power; temporary-state neutral; training, gear, and reserve.');

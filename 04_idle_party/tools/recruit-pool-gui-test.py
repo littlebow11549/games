@@ -73,7 +73,7 @@ def check(browser, url, goal, width):
     panel.locator(".ars-view-hero").click()
     img=page.locator("#card-viewer [data-art-image]")
     img.evaluate("im=>im.decode()")
-    expect(img).to_have_attribute("src","assets/runtime/pic/heroes-r2/"+goal+"-card.webp")
+    expect(img).to_have_attribute("src","assets/runtime/pic/heroes-17a/"+goal+"-card.webp")
     capture(page,goal+"-full-art")
     page.locator("#card-viewer [data-art-close]").click()
     # The 10-draw pity was removed on 2026-12-15; only the 200th roll is fixed.

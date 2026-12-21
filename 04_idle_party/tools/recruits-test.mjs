@@ -12,16 +12,19 @@ for (const id of ids) {
 assert.deepEqual(reviewOwned(reviewOwned(['pot'])), reviewOwned(['pot']));
 assert.deepEqual(ids.map(id => ROSTER.find(hero => hero.id === id).sourceId), [9, 18]);
 
-// Alternate between a high position in the chosen rarity and the rarity roll.
-function pick(roll) {
+// Target the named hero within the current normal rarity band.
+function pick(roll, id) {
+  const target=ROSTER.find(h=>h.id===id);
+  const band=ROSTER.filter(h=>h.rarity===target.rarity && !h.limitedOnly);
+  const position=(band.indexOf(target)+0.5)/band.length;
   let calls = 0;
-  return () => calls++ % 2 === 0 ? roll : 0.9;
+  return () => calls++ % 2 === 0 ? roll : position;
 }
 player.tickets = 1;
 player.stones = STONES_PER_DRAW * 11;
-assert.equal(act(player,'draw',{},pick(0.965)).hero.id, 'yaocen');
-assert.equal(act(player,'stoneDraw',{count:1},pick(0.995)).hero.id, 'kuroha');
-const ten = act(player,'stoneDraw',{count:10},pick(0.995));
+assert.equal(act(player,'draw',{},pick(0.965,'yaocen')).hero.id, 'yaocen');
+assert.equal(act(player,'stoneDraw',{count:1},pick(0.995,'kuroha')).hero.id, 'kuroha');
+const ten = act(player,'stoneDraw',{count:10},pick(0.995,'kuroha'));
 assert.ok(ten.results.every(result => result.hero.id === 'kuroha' && result.duplicate));
 assert.equal(player.drawHistory.length,12);
 
