@@ -858,6 +858,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/ground-marker-batch/record.json",
+      "git": "31954789981b34139e326dd09aa2d7e97a508b1c",
+      "id": "ground-marker-batch",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "逐顆抽取、場景遮擋與分片啟動",
+      "tags": "機率 保底 批次 重複獎品 遮擋 深度測試 分片 預載 Three.js",
+      "use": "演出及紀錄共用有序批次，保底逐顆結算。地面標記接受角色遮擋，獨立模型並行解碼並檢查分片重試。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/hollowcore/record.json",
       "git": "1cf0c44584fbb65679c89f4c508932f1c87ab90a",
       "id": "hollowcore",
