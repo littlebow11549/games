@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[星之旅途｜13b-4～6 免費 1,000 格、手動販賣與星石擴充，候選 3／10 未發](handoffs/2026-12-22-star-journey-bag-trades.md)
+[星之旅途｜R6.6 提前發行 13b-4～6 免費 1,000 格、手動販賣與星石擴充](handoffs/2026-12-22-star-journey-bag-trades.md)
 
 [E17｜本機音效候選與配畫試聽](handoffs/2026-12-22-local-sfx.md)
 
@@ -24,7 +24,7 @@
 
 [VIS-01｜四款遊戲共用場景製作與實拍複測，僅製作工具](handoffs/2026-12-22-scene-review.md)
 
-[星之旅途｜R6.5 後候選 1／10，13b-4 共用背包增至 1,000 件（未發）](handoffs/2026-12-21-star-journey-bag.md)
+[星之旅途｜13b-4 共用背包增至 1,000 件（隨 R6.6 發行）](handoffs/2026-12-21-star-journey-bag.md)
 
 [星之旅途｜R6.5 依指示提前發行六項，29d-4 至 29d-6 分頁標題、精英遭遇與掉落、副本交戰](handoffs/2026-12-21-star-journey-elite.md)
 

@@ -1,6 +1,6 @@
-import {createState} from './model.js?v=20261221-R6.5';
-import {r4Request} from './r4-account-api.js?v=20261221-R6.5';
-import {mountR4Station} from './r4-station.js?v=20261221-R6.5';
+import {createState} from './model.js?v=20261222-R6.6';
+import {r4Request} from './r4-account-api.js?v=20261222-R6.6';
+import {mountR4Station} from './r4-station.js?v=20261222-R6.6';
 import {ACCOUNT_SEASON, PIONEER_REWARD, seasonKeys, validOpeningReward} from './season.js?v=20261221-R6';
 
 async function proofFor(deviceKey) {
@@ -195,7 +195,7 @@ function requireR4Device() {
   const explainer = box.querySelector('.device-explainer');
   const copy = {
     check:['旅人登記','正在核對這個裝置的登入紀錄。'],
-    create:['開啟新旅程','R6.5 沿用 R6 進度。\n換裝置時，請用原編號與配對碼登入。'],
+    create:['開啟新旅程','R6.6 沿用 R6 進度。\n換裝置時，請用原編號與配對碼登入。'],
     pair:['登入已有編號','請到原裝置的驛站取得配對碼。最多登入兩台，第三台登入會登出最早登入的裝置。'],
     receipt:['旅人帳號已確認','這個瀏覽器已記住你的登入。請保留網站資料，下次可直接返回旅途。'],
     retry:['正在等待星門開放','正式旅程需要帳號服務確認。可保留此頁，稍後重新連線。']

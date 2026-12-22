@@ -89,6 +89,11 @@ def release():
     for file in ['session','shop-ui','model']:
         assert 'shop.js?v='+entry in read('js/'+file+'.js')
     assert 'css/training-plan.css?v='+entry in page
+    assert 'css/equipment.css?v='+entry in page
+    assert 'js/gate-codex.js?v='+entry in page
+    for name in ['app','session','model','arsenal-ui']:
+        assert 'bag.js?v='+entry in read('js/'+name+'.js'),name
+    assert 'arsenal-ui.js?v='+entry in read('js/app.js')
     handoff=re.search(r'\]\((handoffs/[^)]+)\)',read(docs/'HANDOFF.md'))[1]
     assert version in read(docs/handoff) and '貼到新對話' in read(docs/handoff)
 
