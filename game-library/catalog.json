@@ -910,6 +910,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/music-ducking/record.json",
+      "git": "74ddc733c3779c7362aece697ac961653186b73a",
+      "id": "music-ducking",
+      "date": "2026-12-22",
+      "source": "使用者指定音樂及原音的去識別化試玩驗證。未附音樂、角色、圖片或原錄音。",
+      "title": "長短音分離、配樂避讓及雙聲角色回應",
+      "tags": "音樂 背景音樂 Suno 配音 音效 Web Audio CMS 語系 動作",
+      "use": "首次操作啟動單一循環音軌，背景與靜音時暫停，配音或開獎暫降音量。單段多聲只觸發一次，另對齊骨架動作。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/music-rock/record.json",
       "git": "c524e8dae7adfb1dab302b3a4319708e9966c7af",
       "id": "music-rock",
