@@ -81,7 +81,7 @@
     },
     {
       "path": ".claude/skills/game-library/SKILL.md",
-      "git": "aa4013c6a6a0e35baee33a7a661f386c203c13ae",
+      "git": "590c09870c7b0db300187816464a9d84a0d44b28",
       "name": "game-library",
       "roles": [
         "central-plan",
@@ -93,7 +93,7 @@
     },
     {
       "path": ".claude/skills/game-workflow/SKILL.md",
-      "git": "ac5ba5dca680b18f0dfd4e1334d492d4d0818ce6",
+      "git": "6d55bc0b37b3489e205d5e783f216ec33a9e45a6",
       "name": "game-workflow",
       "roles": [
         "central-plan",

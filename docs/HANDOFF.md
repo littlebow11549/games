@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[LIB-02～10｜全遊戲按需採用、逐作追蹤與驗收](handoffs/2026-12-22-game-adoption.md)
+
 [LIB-01｜永久共用遊戲技能庫、收件及開工檢查](handoffs/2026-12-22-game-library.md)
 
 [VIS-01｜四款遊戲共用場景製作與實拍複測，僅製作工具](handoffs/2026-12-22-scene-review.md)

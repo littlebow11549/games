@@ -23,6 +23,11 @@ test('production table covers the repository and each entry point resolves', () 
   assert.notEqual(run('unknown').status, 0);
 });
 
+test('departments recall prior use even without search terms', () => {
+  assert.match(run('game-vfx').stdout, /T03 視覺特效/);
+  assert.match(run('central-release').stdout, /LIB-09/);
+});
+
 test('conditional skills reach the relevant departments', () => {
   for (const [role, skill] of [
     ['game-scene','godot-voxel'], ['game-scene','recast-navigation'],

@@ -1,6 +1,6 @@
 # 共用遊戲技能庫目錄
 
-[查閱與收件](GUIDE.md) · [索引資料](catalog.json)
+[技能採用鐵則](ADOPTION.md) · [逐作追蹤](USAGE.md) · [查閱與收件](GUIDE.md) · [索引資料](catalog.json)
 
 ## 玩家範例與研究來源
 

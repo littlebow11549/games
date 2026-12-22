@@ -1,5 +1,7 @@
 # LIB-01 查閱與歸檔鐵則
 
+所有工單沿用 [LIB-02～10 採用鐵則](ADOPTION.md) 和 [逐作追蹤](USAGE.md)。部門工具未指定關鍵字時，自動按部門帶出過往採用經驗。指定任務時，查詢會先列最多五筆過往經驗，可用固定編號精查。
+
 ## 每次開工
 
 1. 新作、修正、交接、跨部門工作都要先讀共用庫和該遊戲最新交接。以 GitHub 預設分支為準。舊分支缺此目錄時，先唯讀開啟 [共用入口](https://github.com/littlebow11549/games/tree/HEAD/game-library)，查閱版本差異，不得覆蓋未提交工作。
@@ -17,7 +19,8 @@ python3 game-library/library.py add --id sample-motion-v1 --date 2026-12-22 \
   --source '玩家提供的可公開動作表' --title '八方向步法' \
   --tags '角色 動作 接地' --use '比對重心、腳底錨點與回待機時點' \
   --status 原件 --file /path/to/approved.png
-git add -- game-library/records/sample-motion-v1
+# 依下方格式更新 USAGE.md，再與收件一起暫存
+git add -- game-library/records/sample-motion-v1 game-library/USAGE.md
 python3 game-library/library.py build
 git add -- game-library/catalog.json game-library/BROWSE.md
 node tools/gate/department-skills.mjs --check
@@ -25,6 +28,16 @@ python3 game-library/library.py find '八方向步法'
 ```
 
 僅記筆記時省略 --file。工具不會自行下載網址，也不會執行附件。收件後保留原始雜湊。第三方技能優先固定到提交，保留 LICENSE 和來源。審查後可用的技能放入 .claude/skills/名稱/SKILL.md，連同依賴說明、來源 SOURCE.txt（若適用）及 docs/GAME_DEV_PROCESS.md §3.2 的部門對應一起暫存，再建索引。只有研究價值的原文置於 records，查閱本可依 Character Factory 格式核對。
+
+### 更新逐作追蹤
+
+在 USAGE.md 追加一列，沿用表頭順序。固定編號採大寫英文字母加數字，方法填可搜尋名稱，技能鍵對應 catalog 的 name 或 Character Factory 原名，收件 ID 對應 record.json，新收件可掛到既有技能列。無對應鍵或收件填 `-`。多筆收件可各建一列，用說明跨引原技能編號。新增遊戲時維護 library.py 的 GAMES 和表頭，補評舊列。
+
+範例列僅示意。最後一欄須說明各作評估、未用原因和下一步。標「實作」「製作」「評測」須附可查的實作或測試紀錄，使用相對連結指向已納入 Git 的檔案，例如 `[驗收](../docs/handoffs/2026-12-22-scene-review.md#L8)`。部門檢查會找漏登、無效狀態和失效路徑，無法替代逐項實測。
+
+```text
+| R01 | 八方向步法 | - | sample-motion-v1 | 不適用 | 暫緩 | 暫緩 | 適用 | 棋盤無行走。兩款骨架遊戲待評估腳點。星之旅途下次補人物時比對 M19 回待機。 |
+```
 
 ## 版本與同步
 
