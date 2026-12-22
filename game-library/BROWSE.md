@@ -29,6 +29,7 @@
 - [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [拖動環視、地面點選和返回](../game-library/records/orbit-tap-return/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
+- [角色點擊、移動分流與共用步伐音效](../game-library/records/pet-input-audio/record.json) · 筆記
 - [分片讀取與首幀就緒](../game-library/records/progressive-local-assets/record.json) · 筆記
 - [環繞物的觸控投影與揭獎順序核對](../game-library/records/projected-prize-controls/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
