@@ -81,7 +81,7 @@
     },
     {
       "path": ".claude/skills/game-library/SKILL.md",
-      "git": "aa4013c6a6a0e35baee33a7a661f386c203c13ae",
+      "git": "590c09870c7b0db300187816464a9d84a0d44b28",
       "name": "game-library",
       "roles": [
         "central-plan",
@@ -93,7 +93,7 @@
     },
     {
       "path": ".claude/skills/game-workflow/SKILL.md",
-      "git": "ac5ba5dca680b18f0dfd4e1334d492d4d0818ce6",
+      "git": "6d55bc0b37b3489e205d5e783f216ec33a9e45a6",
       "name": "game-workflow",
       "roles": [
         "central-plan",
@@ -648,6 +648,19 @@
   ],
   "records": [
     {
+      "path": "game-library/records/aligned-reveal-fx/record.json",
+      "git": "986e74f42f6e9d5ccb7f1a6b7f44260966b28eac",
+      "id": "aligned-reveal-fx",
+      "date": "2026-12-22",
+      "title": "多目標同步揭曉與離軸光圈對位",
+      "source": "去識別化 Three.js r170 多目標特效試驗",
+      "use": "沿視線對準透明前後層，使用同一絕對時間切換物件，跳格後反向複驗。詳見 E11。",
+      "tags": "揭獎 泡泡 特效 運鏡 Three.js 同步 投影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/art-pipeline/record.json",
       "git": "6e11ad6789c8cb9b35ecbdf19015387a8569d99e",
       "id": "art-pipeline",
@@ -741,6 +754,32 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/character-t-pose-views/record.json",
+      "git": "e18ff4f428420d98c43a696d115c6d221d49fc63",
+      "id": "character-t-pose-views",
+      "date": "2026-12-22",
+      "title": "建模角色三視圖固定 T 字站姿",
+      "source": "使用者跨遊戲角色製作規格",
+      "use": "E14 角色建模三視圖一律 T 字站姿，正面、90 度側面、背面同姿等高。",
+      "tags": "T-pose T字站位 三視圖 角色 Tripo 綁骨架",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/glb-tint-roundtrip/record.json",
+      "git": "acaeae5a71ac696a082f501a6e7c674b1edf44c7",
+      "id": "glb-tint-roundtrip",
+      "date": "2026-12-22",
+      "title": "GLB 匯出後的材質底色、相機與定位檢查",
+      "source": "內部去識別化雙機位場景複測，Blender 4.3.2、Three.js r170",
+      "use": "共用灰階紋理乘線性色彩時，逐材質比對 baseColorTexture 與 baseColorFactor，確認法線、相機、錨點和同機位畫面。詳見 E09。",
+      "tags": "Blender GLB glTF Three.js 貼圖 材質 相機 底色",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/hollowcore/record.json",
       "git": "1cf0c44584fbb65679c89f4c508932f1c87ab90a",
       "id": "hollowcore",
@@ -749,6 +788,32 @@
       "source": "https://x.com/kevin_t_ngo/status/2130000845865697423",
       "use": "參見 2026-12-09-hollowcore-fal-anime-shooter。已保存畫面研究，沒有原始工程。",
       "tags": "地圖 俯視 射擊 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/inlay-visibility-depth/record.json",
+      "git": "1e285d77d37b4bfcf72c72b4d81e42635c3bca43",
+      "id": "inlay-visibility-depth",
+      "date": "2026-12-22",
+      "title": "鑲邊遮光修正與定鏡深度複用",
+      "source": "內部即時庭院材質與光影測試，已去識別化",
+      "use": "E15 核對薄片內側的取樣偏差，使用色彩及深度快取後複測水流及相機變化。",
+      "tags": "Three.js 3D 光影 PBR 水面 頂點遮光 深度 貼圖",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/local-sfx-shortlist/record.json",
+      "git": "3092ad0569aaeeb278648abf9fe30a382c0d503d",
+      "id": "local-sfx-shortlist",
+      "date": "2026-12-22",
+      "title": "本機音效候選與配畫試聽",
+      "source": "專案音效預選工具之去識別製作紀錄",
+      "use": "E17 以檔名及時長初篩，配合畫面試聽，再由持有人選擇匯出。見 docs/handoffs/2026-12-22-local-sfx.md。",
+      "tags": "遊戲 音效 選音 Web Audio 時序 素材庫",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -767,6 +832,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/orbit-layout-qa/record.json",
+      "git": "63cf69ae599ca22473698e82748249ed79c3f1ac",
+      "id": "orbit-layout-qa",
+      "date": "2026-12-22",
+      "title": "多球體從列陣到環繞的動態構圖複測",
+      "source": "去識別化內部動態構圖實測，Blender 4.3.2 與 Three.js r170",
+      "use": "保持外圍順序，沿透視視線配置深度，依投影橢圓檢查輪廓交疊、裁邊及角色預留區。詳見 E10。",
+      "tags": "動態 鏡頭 運鏡 泡泡 編隊 Three.js 投影 驗收",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/perspective/record.json",
       "git": "e9a426ec0bed14acdbdf2a084d0b5da2e2bd3ce7",
       "id": "perspective",
@@ -780,6 +858,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/projected-prize-controls/record.json",
+      "git": "e937feeb79e280a4b16c8664cc6a1f5d5991f347",
+      "id": "projected-prize-controls",
+      "date": "2026-12-22",
+      "title": "環繞物的觸控投影與揭獎順序核對",
+      "source": "經去識別化的專案製作與測試經驗",
+      "use": "E16 以同一相機投影可點中心，對照視覺順序與物件索引，逐項驗證單開、同步揭獎和紀錄。見 docs/handoffs/2026-12-22-live-picking.md。",
+      "tags": "Three.js 介面 3D 特效 運鏡 觸控 投影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/recruit/record.json",
       "git": "f5dbf502db22156d024f52db2c9873279ace01fc",
       "id": "recruit",
@@ -788,6 +879,19 @@
       "source": "星之旅途工單 00、12 與 2026-12-15-star-journey-expeditions",
       "use": "見工單與研究交接。兩個模擬器 GitHub 來源在原報告，僅作節奏及揭曉流程參考。",
       "tags": "星之旅途 抽卡 招募 動畫 演出",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/theme-control-layout/record.json",
+      "git": "31d8f251e0658a54acb33aed306929996db145c4",
+      "id": "theme-control-layout",
+      "date": "2026-12-22",
+      "title": "多語按鈕換膚與互動區複測",
+      "source": "跨專案直式操作介面去識別化實測",
+      "use": "沿用 T07、S05，分離圖示與譯文，對照兩種聲音狀態、觸控區、短畫面及連按。見 E13。",
+      "tags": "遊戲 UI 多語系 音效 按鈕 主題 直式",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -840,6 +944,19 @@
       "source": "玩家對話截圖的去識別化設計摘要",
       "use": "直式介面，角色大圖等比填滿且保留臉部，常駐與限定池共用版型，揭曉與結果列等寬，重點強調 SSR 以上。圖示隨文字色，深底按鈕和停用字要可辨讀。人物詳情左右滑動，裝備列獨立滑動。",
       "tags": "星之旅途 抽卡 介面 圖示 排版 大圖 手機 直式",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/water-hold-clock/record.json",
+      "git": "f4d616be7f169ef0682135991c48fc405b1607b2",
+      "id": "water-hold-clock",
+      "date": "2026-12-22",
+      "title": "定鏡後持續流動的分層噴泉",
+      "source": "內部去識別化 Three.js r170 連續動態驗證",
+      "use": "獨立環境時間驅動下落、反光、飛沫和漣漪，固定視角檢查水區與靜止對照區。見 E12。",
+      "tags": "水面 水柱 漣漪 噴泉 定鏡 環境動畫",
       "status": "筆記",
       "file": "",
       "sha256": ""

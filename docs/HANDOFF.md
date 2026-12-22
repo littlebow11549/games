@@ -1,5 +1,23 @@
 # 專案交接入口
 
+[E17｜本機音效候選與配畫試聽](handoffs/2026-12-22-local-sfx.md)
+
+[E16｜環繞物的觸控投影與揭獎順序核對](handoffs/2026-12-22-live-picking.md)
+
+[E14｜建模三視圖一律 T 字站姿](handoffs/2026-12-22-t-pose.md) · [E15｜鑲邊遮光與定鏡深度複用](handoffs/2026-12-22-inlay.md)
+
+[E13｜多語操作區與音效換膚複測](handoffs/2026-12-22-theme-controls.md)
+
+[E12｜停鏡後持續動水的時間與複測](handoffs/2026-12-22-water-hold.md)
+
+[E11｜多目標同步揭曉、離軸光圈及跳格驗證](handoffs/2026-12-22-aligned-reveal.md)
+
+[E10｜由列陣轉入環繞的透視投影與間距複測](handoffs/2026-12-22-orbit-layout.md)
+
+[E09｜Blender 匯出 GLB 的底色、定位和雙機位檢查，僅製作筆記](handoffs/2026-12-22-glb-tint.md)
+
+[LIB-02～10｜全遊戲按需採用、逐作追蹤與驗收](handoffs/2026-12-22-game-adoption.md)
+
 [LIB-01｜永久共用遊戲技能庫、收件及開工檢查](handoffs/2026-12-22-game-library.md)
 
 [VIS-01｜四款遊戲共用場景製作與實拍複測，僅製作工具](handoffs/2026-12-22-scene-review.md)

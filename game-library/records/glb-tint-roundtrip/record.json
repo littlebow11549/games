@@ -1,0 +1,11 @@
+{
+  "id": "glb-tint-roundtrip",
+  "date": "2026-12-22",
+  "title": "GLB 匯出後的材質底色、相機與定位檢查",
+  "source": "內部去識別化雙機位場景複測，Blender 4.3.2、Three.js r170",
+  "use": "共用灰階紋理乘線性色彩時，逐材質比對 baseColorTexture 與 baseColorFactor，確認法線、相機、錨點和同機位畫面。詳見 E09。",
+  "tags": "Blender GLB glTF Three.js 貼圖 材質 相機 底色",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

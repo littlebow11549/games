@@ -1,0 +1,11 @@
+{
+  "id": "projected-prize-controls",
+  "date": "2026-12-22",
+  "title": "環繞物的觸控投影與揭獎順序核對",
+  "source": "經去識別化的專案製作與測試經驗",
+  "use": "E16 以同一相機投影可點中心，對照視覺順序與物件索引，逐項驗證單開、同步揭獎和紀錄。見 docs/handoffs/2026-12-22-live-picking.md。",
+  "tags": "Three.js 介面 3D 特效 運鏡 觸控 投影",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

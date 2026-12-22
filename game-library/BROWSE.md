@@ -1,9 +1,10 @@
 # 共用遊戲技能庫目錄
 
-[查閱與收件](GUIDE.md) · [索引資料](catalog.json)
+[技能採用鐵則](ADOPTION.md) · [逐作追蹤](USAGE.md) · [查閱與收件](GUIDE.md) · [索引資料](catalog.json)
 
 ## 玩家範例與研究來源
 
+- [多目標同步揭曉與離軸光圈對位](../game-library/records/aligned-reveal-fx/record.json) · 筆記
 - [AI 遊戲美術四步與圖集驗收](../game-library/records/art-pipeline/record.json) · 筆記
 - [Astra 3D Studio 與 VIS-01](../game-library/records/astra/record.json) · 筆記
 - [放置 RPG 戰鬥演出與切換英雄](../game-library/records/battle-video-20261221/record.json) · 原件 · [下載](../game-library/records/battle-video-20261221/asset.mp4)
@@ -11,14 +12,22 @@
 - [Blender 場景工具與整合研究](../game-library/records/blender-mcp/record.json) · 筆記
 - [Character Factory 七份角色製作技能與測試案例](../game-library/records/character-factory-skills/record.json) · 原件 · [下載](../game-library/records/character-factory-skills/asset.zip)
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
+- [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記
+- [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
+- [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
+- [本機音效候選與配畫試聽](../game-library/records/local-sfx-shortlist/record.json) · 筆記
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
+- [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
+- [環繞物的觸控投影與揭獎順序核對](../game-library/records/projected-prize-controls/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
+- [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記
 - [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件
 - [驛站、主視覺、限定武器與遠征地圖](../game-library/records/travel-land/record.json) · 筆記
 - [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
 - [抽卡、圖鑑與養成介面範例](../game-library/records/travel-ui/record.json) · 筆記
+- [定鏡後持續流動的分層噴泉](../game-library/records/water-hold-clock/record.json) · 筆記
 
 ## 部門技能
 

@@ -1,0 +1,11 @@
+{
+  "id": "local-sfx-shortlist",
+  "date": "2026-12-22",
+  "title": "本機音效候選與配畫試聽",
+  "source": "專案音效預選工具之去識別製作紀錄",
+  "use": "E17 以檔名及時長初篩，配合畫面試聽，再由持有人選擇匯出。見 docs/handoffs/2026-12-22-local-sfx.md。",
+  "tags": "遊戲 音效 選音 Web Audio 時序 素材庫",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

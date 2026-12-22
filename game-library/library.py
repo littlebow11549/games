@@ -180,6 +180,96 @@ def generate():
     return {'schema':1,'skills':skills,'records':examples,'references':materials}
 
 
+USAGE = HERE / 'USAGE.md'
+ACTIVE = {'實作', '評測', '製作'}
+STATES = ACTIVE | {'同類', '研究', '未接', '待查', '適用', '暫緩', '不適用'}
+
+
+def usage_rows():
+    headers = ['編號', '方法', '技能鍵', '收件 ID', *GAMES.values(), '範圍、證據及缺口']
+    table = [line.strip()[1:-1].strip().split(' | ') for line in USAGE.read_text(encoding='utf-8').splitlines()
+             if line.startswith('| ') and line.endswith(' |')]
+    if not table or table[0] != headers:
+        raise ValueError('USAGE.md 遊戲欄位不符，請逐作評估')
+    # Methods like M11 may have no standalone catalog key. Their audit IDs persist.
+    ranges = {'S':(1,5), 'G':(1,12), 'T':(1,13), 'P':(1,28), 'F':(24,30), 'M':(6,23), 'E':(1,8)}
+    required = {f'{group}{n:02}' for group,(first,last) in ranges.items() for n in range(first,last+1)}
+    seen = set()
+    for row in table[1:]:
+        if len(row) != len(headers) or not all(field.strip() for field in row):
+            raise ValueError('USAGE.md 有空欄或格式錯誤 '+row[0])
+        code, title, key, record, *states, note = row
+        if not re.fullmatch('[A-Z]+[0-9]+', code) or code in seen or not set(states) <= STATES:
+            raise ValueError('USAGE.md 重複編號或狀態錯誤 '+code)
+        seen.add(code)
+        yield code, title, key, record, states, note
+    if required - seen:
+        raise ValueError('USAGE.md 缺固定編號 '+', '.join(sorted(required-seen)))
+
+
+def check_usage(catalog):
+    files = staged()
+    if files.get('game-library/USAGE.md') != git('hash-object', 'game-library/USAGE.md').decode().strip():
+        raise ValueError('請暫存 USAGE.md')
+    games = {p.split('/')[0] for p in files if re.match(r'^\d\d_[^/]+/',p)}
+    if games - GAMES.keys():
+        raise ValueError('請登記新遊戲並逐項評估 '+str(sorted(games - GAMES.keys())))
+    skills = {s['name'] for s in catalog['skills']} | set(FACTORY)
+    records = {r['id'] for r in catalog['records']}
+    used, reviewed = set(), set()
+    for code, _, key, record, states, note in usage_rows():
+        if key != '-':
+            if key in used:
+                raise ValueError('重複技能 '+key)
+            used.add(key)
+        if record != '-':
+            reviewed.add(record)
+        paths = re.findall(r'\]\(\.\./([^)#]+)(?:#L[1-9]\d*)?\)',note)
+        if not re.sub(r'\[[^]]*\]\([^)]+\)', '', note).strip():
+            raise ValueError(code+' 缺採用說明或未用原因')
+        if ACTIVE.intersection(states) and not any(
+                not p.startswith(('.claude/', 'game-library/records/', 'game-library/sources/'))
+                and not p.endswith('/SKILL.md') for p in paths):
+            raise ValueError(code+' 缺實作或驗收證據')
+        for path in paths:
+            if path not in files:
+                raise ValueError(code+' 證據未納入 Git '+path)
+    if used != skills or records != reviewed:
+        raise ValueError('USAGE.md 請逐作評估技能及收件 '+str(sorted((skills ^ used) | (records ^ reviewed))))
+    print('LIB-06／09 已核對逐作狀態與證據路徑。發布前逐單重驗實際內容。')
+
+
+def show_usage(catalog, query, words):
+    # Match the requested task, not all rows that happen to mention the game's name.
+    focus = [name for folder,name in GAMES.items() if name in query or folder in query]
+    terms = words - set(GAMES.values()) - {w for folder in GAMES if folder in query for w in folder.split('_')}
+    tags = {s.get('name') or s.get('id') or s.get('title'):s.get('tags','').casefold()
+            for group in ('skills','records','references') for s in catalog[group]}
+    mapped = {s['name'] for s in catalog['skills'] if query in s['roles']}
+    hits = []
+    for code, title, key, record, states, note in usage_rows():
+        label = ' '.join([code, title, key, record]).casefold()
+        text = re.sub(r'\[[^]]*\]\([^)]+\)', '', note).strip()
+        fields = ' '.join([label, tags.get(key,''), tags.get(record,''),text.casefold()])
+        score = sum(5 if w in label else 1 for w in terms if w in fields)
+        if mapped:
+            if key not in mapped:
+                continue
+            score = 1 + sum(v in ACTIVE for v in states)
+        if score and any(name in focus and value in ACTIVE | {'適用'} for name,value in zip(GAMES.values(),states)):
+            score += 3
+        if code.lower() in terms or query in (key,record,title.casefold()):
+            score += 100
+        if score:
+            summary = '、'.join(name+'／'+value for name,value in zip(GAMES.values(),states)
+                               if not focus or name in focus)
+            hits.append((score,code,f'{code} {title}  {summary}  {text}'))
+    if hits:
+        print('採用紀錄與缺口 → game-library/USAGE.md（依編號查證據，先讀核准範例）')
+        for _,_,line in sorted(hits,key=lambda h:(-h[0],h[1]))[:5]:
+            print(line)
+
+
 def search(catalog, query):
     q=query.casefold()
     tokens=re.findall(r'[a-z0-9]+|[一-鿿]+',q)
@@ -188,6 +278,7 @@ def search(catalog, query):
         words.update(tag for tag in item['tags'].casefold().split() if len(tag)>1 and tag in q)
     for group in [*TERMS,*GAMES.values()]:
         words.update(w for w in group.split() if w in q)
+    show_usage(catalog, q, words)
     for section in ('skills','records','references'):
         hits=[]
         for item in catalog[section]:
@@ -206,7 +297,7 @@ def browse(catalog):
     def link(label,path):
         title=escape(label).replace('[','&#91;').replace(']','&#93;').replace('|','&#124;')
         return f'[{title}](../{quote(path)})'
-    lines=['# 共用遊戲技能庫目錄','', '[查閱與收件](GUIDE.md) · [索引資料](catalog.json)','',
+    lines=['# 共用遊戲技能庫目錄','', '[技能採用鐵則](ADOPTION.md) · [逐作追蹤](USAGE.md) · [查閱與收件](GUIDE.md) · [索引資料](catalog.json)','',
            '## 玩家範例與研究來源','']
     for item in catalog['records']:
         entry=link(item['title'],item['path'])
@@ -229,6 +320,7 @@ def main():
     for action in ('build','check'):
         actions.add_parser(action)
     actions.add_parser('find').add_argument('query')
+    actions.add_parser('department').add_argument('role')
     intake=actions.add_parser('add')
     for field in ('id','date','source','title','use','tags','status'):
         intake.add_argument('--'+field,required=True)
@@ -236,6 +328,8 @@ def main():
     args=cli.parse_args()
     if args.action=='add':
         return add(args)
+    if args.action=='department':
+        return show_usage(json.loads(INDEX.read_text(encoding='utf-8')), args.role, set())
     if args.action=='find':
         return search(json.loads(INDEX.read_text(encoding='utf-8')),args.query)
     catalog=generate()
@@ -246,6 +340,7 @@ def main():
     elif INDEX.read_bytes()!=data or git('show',':game-library/catalog.json')!=data:
         raise ValueError('索引過期，請先暫存來源，重新 build 並暫存 catalog.json')
     if args.action=='check':
+        check_usage(catalog)
         if BROWSE.read_bytes()!=browse(catalog) or git('show',':game-library/BROWSE.md')!=browse(catalog):
             raise ValueError('目錄與暫存資料不一致')
         for item in [*catalog['skills'],*catalog['records'],*catalog['references']]:

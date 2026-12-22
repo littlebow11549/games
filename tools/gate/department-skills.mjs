@@ -69,8 +69,12 @@ try {
     console.log('共用技能庫 game-library/BROWSE.md · 收件', library.records.length, '· 參考', library.references.length);
     for (const ref of library.references.filter(r => r.role === row.role))
       console.log('研究原文', ref.path, ref.tags);
+    console.log('LIB-02～10 game-library/ADOPTION.md · game-library/USAGE.md　按工單主動採用，未用記原因，交接附證據。');
+    if (row.role === 'central-release' || row.role === 'game-qa')
+      console.log('LIB-09 發版前執行 --check，按工單核對實作、評測、正式入口與驗收，缺證據標待驗。');
     const query = process.argv.slice(3).join(' ');
-    if (query) execFileSync('python3', ['game-library/library.py', 'find', '--', query], {cwd: root, stdio: 'inherit'});
+    const lookup = query ? ['find', '--', query] : ['department', row.role];
+    execFileSync('python3', ['game-library/library.py', ...lookup], {cwd: root, stdio: 'inherit'});
     console.log('候選文件（外部技能另查）\n' + row.skills.map(skillPath).join('\n'));
     console.log('開工前逐份閱讀適用文件。記錄引擎、工具可用性、擬用步驟和略過原因。交件附實際證據。');
   }
