@@ -674,6 +674,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/astra-efficiency/record.json",
+      "git": "d3c3ebf7ae1095e36f5309b8cb835e9744a1a4bc",
+      "id": "astra-efficiency",
+      "date": "2026-12-22",
+      "source": "https://github.com/51bodila/101-percent-of-astra-6.3/tree/9a169a78d07850f09da5a276dd472f3ea27cb02a",
+      "title": "Astra 16 項開發效率與 Token 節省方法",
+      "tags": "Astra Token 用量 節省 推理 開發效率 工單 代理 驗收 交接 UI 動效",
+      "use": "依難度選成本，精準取用技能，先鎖範圍及證明，重用已核准成果並保留獨立 QA；無安裝或自動付費設定",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/astra/record.json",
       "git": "b2a7ad119447140887d18601ad2d2f702e956afc",
       "id": "astra",
