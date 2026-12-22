@@ -845,6 +845,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/illustrated-reward-ledger/record.json",
+      "git": "05da6e0e67dfe684db4d36b45be6ea1c9f0cb9cf",
+      "id": "illustrated-reward-ledger",
+      "date": "2026-12-22",
+      "source": "外部庭院試玩去識別化介面驗證，行動版 Chromium",
+      "title": "多語插畫視窗、圖集與批次獎品簿",
+      "tags": "遊戲 UI 對話框 圖集 Atlas 多語 觸控 歷史紀錄 直橫向",
+      "use": "插畫和動態文字分層，以標題、正文、註記及按鈕的安全區定位。每批保留物品 ID 及時間，切換語系即時展開本地化名稱。短橫向收起插畫，內容獨立捲動。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/inlay-visibility-depth/record.json",
       "git": "1e285d77d37b4bfcf72c72b4d81e42635c3bca43",
       "id": "inlay-visibility-depth",
@@ -957,6 +970,19 @@
       "source": "星之旅途工單 00、12 與 2026-12-15-star-journey-expeditions",
       "use": "見工單與研究交接。兩個模擬器 GitHub 來源在原報告，僅作節奏及揭曉流程參考。",
       "tags": "星之旅途 抽卡 招募 動畫 演出",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/responsive-pet-gestures/record.json",
+      "git": "1fa88a461ceef52b7e694d6919c114ee8e0fa45a",
+      "id": "responsive-pet-gestures",
+      "date": "2026-12-22",
+      "source": "外部庭院試玩去識別化技術驗證，Three.js r170，Kokoro ONNX 1.0 與原創合成音效",
+      "title": "骨架角色互動、平滑移動與聲畫同步",
+      "tags": "Three.js GLB 動畫 指向 拖曳 轉向 Web Audio 配音 果凍",
+      "use": "以移動速度調節原走路剪輯的權重及播放速率。點擊射線只判定蒙皮，動作跨過時點只叫一次。聲音等首次手勢，再依語系及靜音狀態播放，離頁取消。視覺回彈與命中範圍分離。",
       "status": "筆記",
       "file": "",
       "sha256": ""

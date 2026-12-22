@@ -19,6 +19,7 @@
 - [定鏡快取下的植栽微風](../game-library/records/garden-wind-phase/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
+- [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
 - [本機音效候選與配畫試聽](../game-library/records/local-sfx-shortlist/record.json) · 筆記
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
@@ -28,6 +29,7 @@
 - [分片讀取與首幀就緒](../game-library/records/progressive-local-assets/record.json) · 筆記
 - [環繞物的觸控投影與揭獎順序核對](../game-library/records/projected-prize-controls/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
+- [骨架角色互動、平滑移動與聲畫同步](../game-library/records/responsive-pet-gestures/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記
