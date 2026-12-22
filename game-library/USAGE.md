@@ -98,3 +98,4 @@
 | E07 | 抽卡模擬器演出研究 | - | recruit | 待查 | 待查 | 待查 | 製作 | 星之旅途研究兩個社群案例的分級揭曉、略過、單張展示。遊戲另有自己的揭曉流程，沒有移植證據。 [1](../docs/handoffs/2026-12-15-star-journey-expeditions.md#L19) [2](../04_idle_party/js/summon-reveal.js#L1) |
 | E08 | 無縫場景底圖與道路投影 | - | travel-land | 待查 | 實作 | 待查 | 實作 | 勇氣超人 1-1 採連續底圖、動線和碰撞共座標。星之旅途遠征十區採無縫地圖筆記及投影。 [1](../docs/references/2026-12-04-brave-guy-seamless-stage-maps.md#L3) [2](../04_idle_party/PLAN.md#L39) [3](../docs/handoffs/2026-12-21-star-journey-fields.md#L12) [4](../docs/handoffs/2026-12-15-star-journey-tasks.md#L31) |
 | E09 | GLB 底色與雙機位重讀 | - | glb-tint-roundtrip | 不適用 | 適用 | 適用 | 暫緩 | 記憶水晶沒有此模型管線。勇氣超人下次匯入場景時查底色，無盡之戰優先複驗新角色材質與腳點。星之旅途等加入 GLB 再驗。僅外部場景製作筆記，四作未接入。[做法](../docs/handoffs/2026-12-22-glb-tint.md) |
+| E10 | 多球體環繞投影與裁邊檢查 | - | orbit-layout-qa | 不適用 | 適用 | 適用 | 暫緩 | 記憶水晶為平面棋盤。勇氣超人遇多發氣彈時複測近景遮擋，無盡之戰優先查環繞技能與角色輪廓。星之旅途使用 2D，待有透視球體再驗。限外部製作經驗。[筆記](../docs/handoffs/2026-12-22-orbit-layout.md) |

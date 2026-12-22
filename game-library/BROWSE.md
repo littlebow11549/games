@@ -14,6 +14,7 @@
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
+- [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
 - [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件

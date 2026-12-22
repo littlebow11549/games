@@ -780,6 +780,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/orbit-layout-qa/record.json",
+      "git": "63cf69ae599ca22473698e82748249ed79c3f1ac",
+      "id": "orbit-layout-qa",
+      "date": "2026-12-22",
+      "title": "多球體從列陣到環繞的動態構圖複測",
+      "source": "去識別化內部動態構圖實測，Blender 4.3.2 與 Three.js r170",
+      "use": "保持外圍順序，沿透視視線配置深度，依投影橢圓檢查輪廓交疊、裁邊及角色預留區。詳見 E10。",
+      "tags": "動態 鏡頭 運鏡 泡泡 編隊 Three.js 投影 驗收",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/perspective/record.json",
       "git": "e9a426ec0bed14acdbdf2a084d0b5da2e2bd3ce7",
       "id": "perspective",
