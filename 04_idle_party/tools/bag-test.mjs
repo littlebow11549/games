@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createState, act} from '../js/model.js';
-import {BAG_MAX, refreshBagFull, bagCount, enforceBag, autoEquip, heroClass, SELL_PRICE, KEEP_SPARE} from '../js/bag.js';
+import {BAG_MAX, BAG_LIMIT, BAG_STEP, BAG_COST, bagCapacity, saleStock, quoteSale, refreshBagFull, bagCount, enforceBag, autoEquip, heroClass, SELL_PRICE, KEEP_SPARE} from '../js/bag.js';
 import {gearBonus} from '../js/equipment.js';
 import {renderArmory} from '../js/arsenal-ui.js';
 import {drawBanner, grantWeaponDrop, weaponBonus} from '../js/arsenal.js';
@@ -96,3 +96,50 @@ assert.equal(act(kit,'autoEquip',{heroIds:['pot','yaocen']}).ok, false, 'second 
 kit.phase = 'battle';
 assert.equal(act(kit,'autoEquip',{heroIds:['pot']}).ok, false);
 console.log('PASS: 1000 cap, auto-sell renumbering and report, halt when off or unsellable, role-aware auto-equip');
+
+// Manual sales may consume the last free copy, never worn or protected items.
+const stock = {...createState(), coins:42, weaponCounts:{'trail-knife':5,'copper-lance':2,
+  'astral-bow':1,'prism-astrolabe':1,'halo-aegis':1}, equippedWeapons:{pot:'trail-knife:5'},
+  gearCounts:{'courier-cap':2,'crystal-ward':1}, equippedGear:{head:{bear:'courier-cap:2'}}};
+const order = {revision:0, items:[{id:'trail-knife',count:4},{id:'courier-cap',count:1},
+  {id:'crystal-ward',count:1},{id:'copper-lance',count:1}]};
+assert.equal(saleStock(stock).length,4);
+const original = structuredClone(stock);
+assert.equal(quoteSale(stock,order).coins,160);
+for (const invalid of [[], [null], [...order.items,order.items[0]], [{id:'trail-knife',count:5}],
+    ...[0, -1, 1.5, '1', NaN, Infinity].map(count=>[{id:'trail-knife',count}]),
+    ...['unknown','astral-bow','halo-aegis','prism-astrolabe'].map(id=>[...order.items,{id,count:1}])]) {
+  assert.equal(act(stock,'sellSelected',{revision:0,items:invalid}).ok,false);
+  assert.deepEqual(stock,original);
+}
+assert.equal(act(stock,'sellSelected',order).sold,7);
+assert.equal(stock.coins,202);
+assert.equal(stock.equippedGear.head.bear,'courier-cap:1');
+assert.equal(stock.equippedWeapons.pot,'trail-knife:1');
+assert.equal(stock.gearCounts['crystal-ward'],0);
+assert.equal(bagCount(stock),4);
+assert.equal(act(stock,'sellSelected',{revision:0,items:[{id:'copper-lance',count:1}]}).ok,false);
+assert.equal(stock.coins,202);
+
+assert.equal(BAG_LIMIT,3000);
+assert.equal(BAG_STEP,100);
+assert.equal(BAG_COST,100);
+const upgraded={...createState(), weaponCounts:{'trail-knife':1000}, stones:2100, bagSettings:{autoSell:false}};
+refreshBagFull(upgraded);
+assert.equal(upgraded.bagFull,true);
+for (let capacity=1000;capacity<3000;capacity+=100) {
+  assert.equal(act(upgraded,'expandBag',{capacity}).ok,true);
+  assert.equal(act(upgraded,'expandBag',{capacity}).ok,false);
+  assert.equal(bagCapacity(JSON.parse(JSON.stringify(upgraded))),capacity+100);
+  assert.equal(upgraded.bagFull,undefined);
+}
+assert.equal(act(upgraded,'expandBag',{capacity:3000}).ok,false);
+assert.equal(upgraded.stones,100);
+assert.match(renderArmory(upgraded),/已達上限/);
+upgraded.weaponCounts['trail-knife']=3000;
+enforceBag(upgraded);
+assert.equal(upgraded.bagFull,true);
+assert.equal(act(upgraded,'sellSelected',{revision:0,items:[{id:'trail-knife',count:1}]}).ok,true);
+assert.equal(upgraded.bagFull,undefined);
+assert.equal(bagCount(upgraded),2999);
+console.log('PASS: manual quantities and protected copies, price validation, capacity steps, stale requests and pause recovery');

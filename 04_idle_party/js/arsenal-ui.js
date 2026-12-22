@@ -6,7 +6,7 @@ import {getBannerInfo, getArmory} from './arsenal.js?v=20261221-R6.5';
 import {GEAR_SLOTS, getGearStock} from './equipment.js?v=20261221-R6.5';
 import {canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
 import {ROSTER, DRAW_RATES} from './model.js?v=20261221-R6.5';
-import {BAG_MAX, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-R6.5';
+import {BAG_LIMIT, BAG_COST, BAG_STEP, bagCapacity, saleStock, quoteSale, SELL_TIERS, SELL_PRICE, CLASS_LABEL, bagCount, getBagSettings, heroClass} from './bag.js?v=20261221-R6.5';
 import {cardArt, cardPortrait} from './card-art.js?v=20261221-R5.1';
 
 const byId = new Map(ROSTER.map(hero => [hero.id, hero]));
@@ -207,17 +207,120 @@ export function renderRoleEquipmentRail(view,hero,blocked) {
     }).join('')+'</ul></section>';
 }
 
+// The picker lives outside the armory redraw loop. Never commit the preview itself.
+export function openBagSale(view, onConfirm) {
+  if (view.readOnly || document.getElementById('bag-sale')) return;
+  const stock = saleStock(view);
+  if (!stock.length) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'bag-sale';
+  dialog.className = 'ds-surface-modal';
+  dialog.setAttribute('aria-labelledby','sale-title');
+  dialog.innerHTML = `
+    <header class="dialog-head"><h2 id="sale-title" tabindex="-1" autofocus>手動販賣</h2>
+      <button type="button" class="ds-action ds-action--quiet" data-sale-cancel>取消</button></header>
+    <div class="sale-scroll">
+      <p>只列出未穿戴的 N～SR 裝備。可賣完備用裝備，請留意數量。</p>
+      ${stock.map(item => `<div class="sale-row">
+        <label><input type="checkbox" data-sale-id="${safe(item.id)}">
+          ${equipmentImage(item)}
+          <span><strong>${safe(item.name)}</strong><small>${item.rarity} · ${itemSlot(item)} · 可賣 ${item.free} 件</small></span>
+        </label>
+        <div><span>單價<br>${item.price} 金幣</span>
+          <input type="number" inputmode="numeric" aria-label="${safe(item.name)}販賣數量" min="1" max="${item.free}" value="1" data-sale-count="${safe(item.id)}" disabled>
+          <button type="button" class="ds-action" data-sale-max="${safe(item.id)}" aria-label="賣出全部${safe(item.name)}">全部</button>
+        </div></div>`).join('')}
+    </div>
+    <div class="sale-scroll" data-sale-summary hidden></div>
+    <footer><strong data-sale-total role="status"></strong>
+      <button type="button" class="ds-action ds-action--primary" data-sale-review disabled>核對明細</button>
+      <div class="ds-confirm-actions" hidden>
+        <button type="button" class="ds-action ds-action--quiet" data-sale-back>返回修改</button>
+        <button type="button" class="ds-action ds-action--primary" data-sale-confirm>確認販賣</button>
+      </div>
+    </footer>`;
+  const $ = selector => dialog.querySelector(selector);
+  const selection = $('.sale-scroll'), summary = $('[data-sale-summary]');
+  const review = $('[data-sale-review]'), actions = $('.ds-confirm-actions');
+  const fields = [...dialog.querySelectorAll('.sale-row')].map(row => ({
+    check:row.querySelector('[data-sale-id]'), count:row.querySelector('[data-sale-count]'),
+    max:row.querySelector('[data-sale-max]')
+  }));
+  function update() {
+    const items = [];
+    for (const {check,count} of fields) {
+      count.disabled = !check.checked;
+      if (check.checked) items.push({id:check.dataset.saleId,count:count.valueAsNumber});
+    }
+    const quote = quoteSale(view,{items});
+    review.disabled = !quote.ok;
+    $('[data-sale-total]').textContent = quote.ok
+      ? '共 ' + quote.sold + ' 件　＋' + quote.coins.toLocaleString('zh-TW') + ' 金幣'
+      : items.length ? '請輸入可賣範圍內的整數。' : '勾選裝備並指定數量';
+    return {items,quote};
+  }
+  selection.addEventListener('input',update);
+  for (const {max,count,check} of fields) max.onclick = () => {
+    check.checked = true;
+    count.value = count.max;
+    update();
+  };
+  function showReview(active) {
+    selection.hidden = review.hidden = active;
+    summary.hidden = actions.hidden = !active;
+    $('#sale-title').textContent = active ? '確認販賣？' : '手動販賣';
+    $('#sale-title').focus();
+  }
+  let pending;
+  review.onclick = () => {
+    const {items,quote} = update();
+    if (!quote.ok) return;
+    pending = {items,revision:view.bagRevision ?? 0};
+    summary.innerHTML = '<p>售出後無法取回，請確認裝備及數量。</p>' +
+      quote.lines.map(line => `<div class="sale-line"><span>${safe(line.name)} × ${line.count}</span><b>＋${line.coins.toLocaleString('zh-TW')} 金幣</b></div>`).join('');
+    showReview(true);
+    summary.scrollTop = 0;
+  };
+  $('[data-sale-back]').onclick = () => { pending = null; showReview(false); };
+  $('[data-sale-confirm]').onclick = () => {
+    if (!pending) return;
+    const order = pending;
+    pending = null;
+    dialog.close();
+    onConfirm(order);
+  };
+  $('[data-sale-cancel]').onclick = () => dialog.close();
+  const parent = document.getElementById('panel');
+  const dismiss = () => dialog.close();
+  parent.addEventListener('close',dismiss);
+  dialog.onclose = () => {
+    parent.removeEventListener('close',dismiss);
+    dialog.remove();
+    parent.querySelector('[data-sell-select]')?.focus({preventScroll:true});
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 function bagPanel(view) {
-  const used = bagCount(view), settings = getBagSettings(view), full = used >= BAG_MAX;
+  const used = bagCount(view), settings = getBagSettings(view), capacity = bagCapacity(view), full = used >= capacity;
+  const capped = capacity >= BAG_LIMIT, short = (view.stones ?? 0) < BAG_COST;
+  const sellable = saleStock(view).length > 0;
+  const price = capped ? '已達上限' : BAG_COST + ' 星石 ＋' + BAG_STEP + ' 格';
+  const tip = capped ? '背包已擴充至上限。' : short ? '星石不足，擴充需要 ' + BAG_COST + ' 星石。' : '最多可擴充至 ' + BAG_LIMIT + ' 格。';
   const tiers = SELL_TIERS.map(tier => '<option value="' + tier + '"' + (tier === settings.maxTier ? ' selected' : '') + '>' +
     (tier === 'N' ? '只賣 N' : 'N～' + tier) + '（' + SELL_TIERS.slice(0, SELL_TIERS.indexOf(tier) + 1).map(t => t + ' ' + SELL_PRICE[t]).join('、') + ' 金幣）</option>').join('');
-  return '<section class="kit-bag' + (full ? ' kit-bag-full' : '') + '" aria-label="背包與自動販賣"><div class="kit-bag-head"><b>背包</b><strong>' + used + ' / ' + BAG_MAX + '</strong></div>' +
-    '<progress max="' + BAG_MAX + '" value="' + Math.min(used, BAG_MAX) + '" aria-label="背包容量"></progress>' +
-    (full ? '<p class="kit-bag-warn">背包已滿，行軍已暫停。請販賣裝備或開啟自動販賣。</p>' : '') +
-    '<label class="kit-bag-toggle"><input type="checkbox" data-auto-sell' + (settings.autoSell ? ' checked' : '') + (view.readOnly ? ' disabled' : '') + '>背包滿 ' + BAG_MAX + ' 件時自動販賣</label>' +
+  return '<section class="kit-bag' + (full ? ' kit-bag-full' : '') + '" aria-label="背包與自動販賣"><div class="kit-bag-head"><b>背包</b><strong>' + used + ' / ' + capacity + '</strong></div>' +
+    '<progress max="' + capacity + '" value="' + Math.min(used, capacity) + '" aria-label="背包容量"></progress>' +
+    (full ? '<p class="kit-bag-warn">背包已滿，行軍已暫停。請整理裝備或擴充背包。</p>' : '') +
+    '<div class="bag-trade"><button type="button" data-sell-select aria-haspopup="dialog"' + (!sellable || view.readOnly ? ' disabled' : '') +
+    '>手動販賣</button><button type="button" data-expand-bag aria-haspopup="dialog"' + (capped || short || view.readOnly ? ' disabled' : '') +
+    '>擴充背包<span>' + price + '</span></button></div>' +
+    '<small>' + (!sellable ? '沒有可手動販賣的裝備。' : '') + tip + '</small>' +
+    '<label class="kit-bag-toggle"><input type="checkbox" data-auto-sell' + (settings.autoSell ? ' checked' : '') + (view.readOnly ? ' disabled' : '') + '>背包滿 ' + capacity + ' 件時自動販賣</label>' +
     '<label class="kit-bag-tier">販賣範圍<select data-sell-tier' + (view.readOnly ? ' disabled' : '') + '>' + tiers + '</select></label>' +
     '<button type="button" data-sell-now' + (view.readOnly ? ' disabled' : '') + '>立即販賣閒置裝備</button>' +
-    '<small>只賣背包裡未裝備的；每種保留 4 件備用，SSR 永不販賣。</small></section>';
+    '<small>自動與立即販賣每種保留 4 件，手動販賣可自行指定數量。穿戴中與 SSR 以上裝備均受保護。</small></section>';
 }
 
 export function renderArmory(view, selectedHero) {

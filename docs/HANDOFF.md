@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途｜13b-4～6 免費 1,000 格、手動販賣與星石擴充，候選 3／10 未發](handoffs/2026-12-22-star-journey-bag-trades.md)
+
 [E17｜本機音效候選與配畫試聽](handoffs/2026-12-22-local-sfx.md)
 
 [E16｜環繞物的觸控投影與揭獎順序核對](handoffs/2026-12-22-live-picking.md)

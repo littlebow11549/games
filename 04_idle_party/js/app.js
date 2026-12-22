@@ -1,4 +1,4 @@
-import {BAG_MAX} from './bag.js?v=20261221-R6.5';
+import {bagCapacity, BAG_COST, BAG_STEP, BAG_LIMIT} from './bag.js?v=20261221-R6.5';
 import {planTraining} from './training-plan-ui.js?v=20261221-R6.5';
 import {recruitWeek, urShare} from './recruit-week.js?v=weekly1';
 import {confirmSpend} from './transaction-confirm.js?v=20261221-R6.5';
@@ -16,7 +16,7 @@ import {mountMusic, expeditionTrack} from './music.js?v=20261221-R6.5';
 import {mountTraining, renderRoster, renderHeroOverlay} from './party-ui.js?v=20261221-R6.5';
 import {mountPartyDrag} from './party-drag.js?v=20261221-R6.5';
 import {getBannerInfo} from './arsenal.js?v=20261221-R6.5';
-import {renderBannerPanel, renderPermanentOverview, renderArmory, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6.5';
+import {renderBannerPanel, renderPermanentOverview, renderArmory, openBagSale, renderBannerHistory} from './arsenal-ui.js?v=20261221-R6.5';
 import {openSession} from './session.js?v=20261221-R6.5';
 import {showMaterialExpeditions} from './material-expedition-ui.js?v=20261221-R6.5';
 import {createEntry, timeAway} from './entry.js?v=20261221-R6.5';
@@ -172,7 +172,7 @@ function paint(view) {
   el('tickets').textContent = view.tickets;
   el('phase').title = view.cloudMessage || '';
   el('phase').textContent = view.cloudMessage && view.cloudWriter ? '本機暫存・待同步' : view.readOnly ? '另一分頁行軍中' : view.bagFull ? '背包已滿・暫停' : playing ? labels[view.phase] : started ? '已暫停' : '驛站整備';
-  if (view.bagFull && !bagFullNoticed) notice('背包已滿（上限 ' + money(BAG_MAX) + ' 件），行軍暫停。到「隊員裝備」販賣或開啟自動販賣。');
+  if (view.bagFull && !bagFullNoticed) notice('背包已滿（上限 ' + money(bagCapacity(view)) + ' 件），行軍暫停。到「隊員裝備」整理或擴充背包。');
   bagFullNoticed = Boolean(view.bagFull);
   maybeShowSellReport(view);
   if (!battleSkills) {
@@ -310,7 +310,7 @@ function paint(view) {
       }
       return;
     }
-    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,view.bagFull,view.phase]):'';
+    const inventory = dialogMode==='armory'?JSON.stringify([view.weaponCounts,view.equippedWeapons,view.gearCounts,view.equippedGear,view.gearKitClaimed,armoryHero,view.bagSettings,bagCapacity(view),view.bagFull,view.phase]):'';
     const detailState=dialogMode==='roster'&&detailOpen?JSON.stringify([view.recruitCopies?.[inspectId],view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts,view.training?.[inspectId],view.coins,view.sideRun?.status,view.materialRun?.status,rosterQuickReceipt]):'';
     const powerState=partyV2&&dialogMode==='roster'?JSON.stringify([view.recruitCopies,view.equippedWeapons,view.equippedGear,view.weaponCounts,view.gearCounts]):'';
     const signature = dialogMode === 'story'
@@ -771,7 +771,7 @@ function act(type,payload={}){
   const localShop=panelOpen && dialogMode==='shop' && shopAction
     && !!el('panel-body').querySelector('.shop-receipt[role="status"]');
   if (!localSide && !localMaterial && !localShop) {
-    const scope=type==='sideSweep' && r.ok && panelOpen && dialogMode==='expeditions' ? el('panel') : document.body;
+    const scope=panelOpen && (dialogMode==='armory' || (type==='sideSweep' && r.ok && dialogMode==='expeditions')) ? el('panel') : document.body;
     notice(r.message,scope);
   }
   if (drawn) {
@@ -896,6 +896,20 @@ document.addEventListener('click',async event=>{
   else if(btn.dataset.autoEquip){
     const ids = btn.dataset.autoEquip === 'party' ? session.snapshot().party.map(h => h.id) : [btn.dataset.autoEquip];
     act('autoEquip',{heroIds:ids});
+  }
+  else if (btn.hasAttribute('data-sell-select')) {
+    openBagSale(session.snapshot(), order => {
+      if (dialogMode==='armory' && el('panel').open) act('sellSelected',order);
+    });
+  }
+  else if (btn.hasAttribute('data-expand-bag')) {
+    const view=session.snapshot(), capacity=bagCapacity(view), balance=view.stones ?? 0;
+    if (view.readOnly || capacity >= BAG_LIMIT || balance < BAG_COST || event.detail > 1) return;
+    const accepted=await confirmSpend({title:'確認擴充背包？',subject:'背包容量 '+money(capacity)+' → '+money(capacity+BAG_STEP)+' 格',
+      outcome:'目前持有 '+money(balance)+' 星石。擴充後無法退還。',cost:BAG_COST,balance,currency:'星石',action:'確認擴充',trigger:btn});
+    if (!accepted || dialogMode!=='armory' || !el('panel').open) return;
+    if (session.snapshot().stones!==balance) return notice('星石餘額已變動，請重新確認。',el('panel'));
+    act('expandBag',{capacity});
   }
   else if(btn.hasAttribute('data-sell-now')) act('sellSurplus',{maxTier:el('panel-body').querySelector('[data-sell-tier]')?.value});
   else if(btn.dataset.equipWeapon)act('equipWeapon',{weaponId:btn.dataset.equipWeapon,heroId:btn.closest('[data-armory-row]').querySelector('[data-equip-hero]').value});

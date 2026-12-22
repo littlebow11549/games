@@ -48,12 +48,13 @@ def check(browser, base, width, height):
         Object.assign(state,{season:cache.snapshot.season,deviceUid:cache.snapshot.deviceUid});
         cache.snapshot=state;
         const {GEAR,WEAPON_LIST}=await import(new URL('equipment-catalog.js',location.href));
-        Object.assign(state,{stones:1760,weaponCounts:Object.fromEntries(WEAPON_LIST.map(w=>[w.id,1])),
+        Object.assign(state,{stones:1860,weaponCounts:Object.fromEntries(WEAPON_LIST.map(w=>[w.id,1])),
           gearCounts:Object.fromEntries(GEAR.map(w=>[w.id,1])),equippedWeapons:{pot:'copper-lance:1'},
           equippedGear:{},recruitMileage:{permanent:99,featured:199,weapon:198},featuredGuaranteed:true,
           bannerHistory:{weapon:{names:['驛路短刀'],ids:['trail-knife']},limited:{names:['回聲星杖'],ids:['well-scepter']}}});
         // An older save with 999 unworn copies must reopen below the new limit.
-        state.weaponCounts['trail-knife']+=959;
+        state.weaponCounts['trail-knife']+=958;
+        state.gearCounts['plume-beret']++;
         state.bagFull=true;
         state.owned.push('forge-tortoise');
         cache.dirty=true;cache.serial++;
@@ -91,6 +92,53 @@ def check(browser, base, width, height):
     dimensions=art.evaluate_all(async_decode)
     assert len(dimensions)==41 and all(w>0 and h>0 for _,w,h in dimensions),dimensions
     assert len({id for id,w,h in dimensions})==41
+    def saved():
+        return page.evaluate("k=>JSON.parse(localStorage[k]).snapshot",key)
+    coins=saved()["coins"]
+    picker=page.locator("#bag-sale")
+    panel.locator("[data-sell-select]").click()
+    expect(picker.locator('[data-sale-id="copper-lance"],[data-sale-id="astral-bow"],[data-sale-id="prism-astrolabe"]')).to_have_count(0)
+    expect(picker.locator("[data-sale-review]")).to_be_disabled()
+    picker.locator('[data-sale-max="trail-knife"]').click()
+    qty=picker.locator('[data-sale-count="trail-knife"]')
+    expect(qty).to_have_value("959")
+    qty.fill("960")
+    expect(picker.locator("[data-sale-review]")).to_be_disabled()
+    qty.fill("2")
+    capture(page,f"{width}-手動販賣")
+    picker.locator('[data-sale-id="plume-beret"]').check()
+    expect(picker.locator("[data-sale-total]")).to_contain_text("50 金幣")
+    assert picker.evaluate("d=>[d,...d.querySelectorAll('.sale-scroll,.sale-row')].every(n=>n.scrollWidth<=n.clientWidth+1)")
+    picker.locator("[data-sale-review]").click()
+    expect(picker.locator(".sale-line")).to_have_count(2)
+    picker.locator("[data-sale-back]").click()
+    expect(qty).to_have_value("2")
+    picker.locator("[data-sale-cancel]").click()
+    expect(picker).to_have_count(0)
+    assert saved()["coins"]==coins and saved()["weaponCounts"]["trail-knife"]==959
+    panel.locator("[data-sell-select]").click()
+    picker.locator('[data-sale-id="trail-knife"]').check()
+    qty.fill("2")
+    picker.locator('[data-sale-id="plume-beret"]').check()
+    picker.locator("[data-sale-review]").click()
+    capture(page,f"{width}-販賣核對")
+    picker.locator("[data-sale-confirm]").click()
+    expect(panel.locator(".kit-bag-head strong")).to_have_text("996 / 1000")
+    assert saved()["coins"]==coins+50 and saved()["gearCounts"]["plume-beret"]==1
+    expand=panel.locator("[data-expand-bag]")
+    confirm=page.locator("#transaction-confirm")
+    expand.click()
+    expect(confirm.locator("[data-confirm-cost]")).to_have_text("100 星石")
+    expect(confirm.locator("[data-confirm-balance]")).to_have_text("1,760 星石")
+    capture(page,f"{width}-擴充背包")
+    confirm.locator('[value="cancel"]').click()
+    assert saved()["stones"]==1860
+    expand.click()
+    confirm.locator("[data-confirm-action]").click()
+    expect(panel.locator(".kit-bag-head strong")).to_have_text("996 / 1100")
+    expect(panel.locator(".kit-bag progress")).to_have_attribute("max","1100")
+    assert saved()["stones"]==1760 and saved()["bagCapacity"]==1100
+    panel.locator("#panel-body").evaluate("p=>p.scrollTop=0")
     for member,weapon,duty in [("pot","halo-aegis","守護"),("runner","comet-saber","輸出"),
                                 ("medic","spring-harp","治療"),("flag","eclipse-gong","控場")]:
         hero.select_option(member)
@@ -183,8 +231,8 @@ def check(browser, base, width, height):
     expect(panel.locator('[data-banner-count="1"]')).to_be_disabled()
     expect(panel.locator('[data-banner-count="10"]')).to_be_disabled()
     state=page.evaluate("k=>JSON.parse(localStorage[k]).snapshot",key)
-    assert state["stones"]==0
-    assert sum(state["weaponCounts"].values())==23+959
+    assert state["stones"]==0 and state["bagCapacity"]==1100 and state["bagRevision"]==1
+    assert sum(state["weaponCounts"].values())==23+956
     assert sum(state["gearCounts"].values())==29
     assert state["gearCounts"]["signal-mantle"]==10
     expect(meter).to_contain_text("9 / 200")

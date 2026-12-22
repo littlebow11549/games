@@ -43,3 +43,33 @@
 
 .kit-empty-symbol {display:grid;place-items:center;width:100%;height:100%;font-size:1.6rem}
 .kit-inventory-item[data-compatible=false] .kit-item-actions {color:var(--sj-muted)}
+
+/* Shared inventory transactions. Keep the totals visible while the item list scrolls. */
+#panel .bag-trade {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel .bag-trade button {padding:6px 3px;min-height:52px;font-size:.92rem;line-height:1.35}
+#panel .bag-trade button:enabled {background:var(--sj-primary);color:var(--sj-on-primary);border-color:var(--sj-title)}
+#panel .bag-trade button[data-expand-bag]:enabled {background:linear-gradient(160deg,#f7edff,#dac6ef);color:#302047}
+#panel .bag-trade button span {display:block;font-size:.74rem;font-weight:700}
+#bag-sale[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(420px,calc(var(--frame-width) - 16px));max-height:calc(var(--frame-height) - 32px);overflow:hidden}
+#bag-sale [hidden] {display:none}
+#bag-sale .sale-scroll {overflow-y:auto;overscroll-behavior:contain;padding:10px;background:var(--sj-bg);font-size:.88rem}
+#bag-sale p {margin:0 0 10px;line-height:1.5;color:var(--sj-muted)}
+#bag-sale .sale-row {padding:8px 10px;background:var(--sj-surface);border:1px solid var(--sj-line);border-radius:var(--sj-radius-small)}
+#bag-sale .sale-row + .sale-row {margin-top:8px}
+#bag-sale .sale-row:has(:checked) {border-color:#6ce8ce;box-shadow:inset 3px 0 #6ce8ce}
+#bag-sale label {display:grid;grid-template-columns:24px 44px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;cursor:pointer}
+#bag-sale label img {position:static;width:44px;height:44px;object-fit:contain;background:var(--sj-bg);border-radius:8px}
+#bag-sale label strong {font-size:1rem;overflow-wrap:anywhere}
+#bag-sale label small {display:block;font-size:.8rem;color:var(--sj-muted)}
+#bag-sale input[type=checkbox] {width:22px;height:22px;margin:0;accent-color:#65dec6}
+#bag-sale .sale-row > div {display:grid;grid-template-columns:minmax(0,1fr) 72px 84px;align-items:center;gap:6px;margin-top:6px}
+#bag-sale .sale-row > div span {color:var(--sj-title);font-weight:700;font-size:.82rem}
+#bag-sale input[type=number] {box-sizing:border-box;width:100%;height:44px;border:1px solid var(--sj-line);border-radius:8px;font:inherit;font-size:16px;text-align:center;background:var(--sj-bg);color:var(--sj-text)}
+#bag-sale input:disabled {opacity:.6}
+#bag-sale input:enabled:invalid {border-color:#ff9a97}
+#bag-sale [data-sale-max] {min-height:44px;font-size:.85rem;white-space:nowrap}
+#bag-sale footer {padding:10px 12px;display:grid;gap:8px;border-top:1px solid var(--sj-line)}
+#bag-sale footer strong {text-align:center;font-size:.94rem;color:var(--sj-title);font-variant-numeric:tabular-nums}
+#bag-sale .sale-line {display:flex;justify-content:space-between;gap:6px;padding:10px 0;border-top:1px solid var(--sj-line)}
+#bag-sale .sale-line b {color:var(--sj-title);white-space:nowrap}
+#bag-sale :focus-visible {outline:2px solid #6ce8ce;outline-offset:2px}

@@ -14,7 +14,7 @@ import {DUNGEONS, STAGES_PER_CIRCUIT, restoreWorldRoute, getWorldDungeon} from '
 import {STONES_PER_DRAW, COINS_PER_STONE, coinExchangeQuote, topUp} from './shop.js?v=20261221-R6.5';
 import {gearBonus, claimGearKit, equipGear, grantDungeonGear} from './equipment.js?v=20261221-R6.5';
 import {weaponBonus, grantWeaponDrop, drawBanner, equipWeapon} from './arsenal.js?v=20261221-R6.5';
-import {autoEquip, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-R6.5';
+import {autoEquip, expandBag, sellSelected, sellSurplus, setBagSettings, dismissSellReport, getBagSettings} from './bag.js?v=20261221-R6.5';
 
 const profiles = [
   ['pot', '陶阿圓', 'N', 'front', '補鍋匠', '撐住', 12, 112, 5, null],
@@ -958,11 +958,12 @@ export function act(state, type, payload = {}, random = Math.random, now = Date.
       return claimGearKit(state);
     case 'autoEquip':
       return autoEquip(state, Array.isArray(payload.heroIds) ? payload.heroIds : []);
-    case 'sellSurplus': {
-      const result = sellSurplus(state, payload.maxTier || getBagSettings(state).maxTier);
-      if (result.ok) delete state.bagFull;
-      return result;
-    }
+    case 'sellSelected':
+      return sellSelected(state, payload);
+    case 'expandBag':
+      return expandBag(state, payload);
+    case 'sellSurplus':
+      return sellSurplus(state, payload.maxTier || getBagSettings(state).maxTier);
     case 'bagSettings':
       return setBagSettings(state, payload);
     case 'dismissSellReport':

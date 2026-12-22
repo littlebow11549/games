@@ -4,7 +4,31 @@ import {heroDuty} from './roster-expansion.js?v=20261221-17b';
 import {WEAPON_LIST} from './arsenal.js?v=20261221-R6.5';
 import {GEAR, GEAR_SLOTS} from './equipment.js?v=20261221-R6.5';
 
-export const BAG_MAX = 1000;
+export const BAG_MAX = 1000; // Free capacity, including pre-expansion saves.
+export const BAG_STEP = 100;
+export const BAG_COST = 100;
+export const BAG_LIMIT = 3000;
+
+export function bagCapacity(state) {
+  const capacity = state.bagCapacity;
+  return Number.isSafeInteger(capacity) && capacity >= BAG_MAX && capacity <= BAG_LIMIT &&
+    (capacity - BAG_MAX) % BAG_STEP === 0 ? capacity : BAG_MAX;
+}
+
+export function expandBag(state, payload) {
+  if (state.readOnly) return {ok:false, message:'唯讀分頁無法擴充背包。'};
+  const current = bagCapacity(state);
+  if (current >= BAG_LIMIT) return {ok:false, message:'背包已達擴充上限。'};
+  // The confirmed starting capacity also guards against repeated submissions.
+  if (payload?.capacity !== current) return {ok:false, message:'背包容量已變更，請重新確認。'};
+  if (!Number.isSafeInteger(state.stones) || state.stones < BAG_COST)
+    return {ok:false, message:'星石不足，無法擴充背包。'};
+  state.stones -= BAG_COST;
+  state.bagCapacity = current + BAG_STEP;
+  refreshBagFull(state);
+  return {ok:true, message:'已使用 ' + BAG_COST + ' 星石，背包擴充至 ' + state.bagCapacity.toLocaleString('zh-TW') + ' 格。'};
+}
+
 export const SELL_PRICE = {N:10, R:30, SR:80, SSR:200};
 export const SELL_TIERS = ['N','R','SR'];
 // Each item keeps this many spare copies so auto-equip can still dress a full party.
@@ -39,6 +63,67 @@ export function getBagSettings(state) {
   return {autoSell:settings.autoSell !== false, maxTier:SELL_TIERS.includes(settings.maxTier) ? settings.maxTier : 'R'};
 }
 
+// Copies of one item are interchangeable. Keep existing owner keys valid
+// after a sale, even when the last numbered copy used to be equipped.
+function removeCopies(family, id, worn, amount) {
+  family.counts[id] -= amount;
+  worn.sort((a,b) => Number(a[1].split(':')[1]) - Number(b[1].split(':')[1]))
+    .forEach(([heroId], index) => { family.owners[heroId] = id + ':' + (index + 1); });
+}
+
+export function saleStock(state) {
+  const stock = [];
+  for (const family of families(state)) for (const item of family.items) {
+    if (!SELL_TIERS.includes(item.rarity)) continue;
+    const free = (family.counts[item.id] || 0) - equippedCopies(family.owners,item.id).length;
+    if (Number.isSafeInteger(free) && free > 0)
+      stock.push({...item, slot:family.slot, free, price:SELL_PRICE[item.rarity]});
+  }
+  return stock;
+}
+
+// Validate the entire selection before changing a single count. Manual sales
+// can include the last spare, but never worn copies or protected rarities.
+export function quoteSale(state, payload) {
+  const items = payload?.items;
+  if (!Array.isArray(items) || !items.length) return {ok:false, message:'請先選擇要販賣的裝備。'};
+  const available = new Map(saleStock(state).map(item => [item.id,item]));
+  const lines = [];
+  let sold = 0, coins = 0;
+  for (const row of items) {
+    const item = available.get(row?.id);
+    const count = row?.count;
+    if (!item || !Number.isSafeInteger(count) || count < 1 || count > item.free)
+      return {ok:false, message:'請確認裝備與可販賣數量。'};
+    available.delete(item.id);
+    const value = item.price * count;
+    sold += count;
+    coins += value;
+    lines.push({id:item.id, slot:item.slot, name:item.name, rarity:item.rarity, count, coins:value});
+  }
+  if (!Number.isSafeInteger(coins) || !Number.isSafeInteger((state.coins ?? 0) + coins))
+    return {ok:false, message:'金幣超出可儲存範圍。'};
+  return {ok:true, sold, coins, lines, message:'已販賣 ' + sold + ' 件裝備，獲得 ' + coins.toLocaleString('zh-TW') + ' 金幣。'};
+}
+
+export function sellSelected(state, payload) {
+  if (state.readOnly) return {ok:false, message:'唯讀分頁無法販賣。'};
+  const revision = state.bagRevision ?? 0;
+  if (payload?.revision !== revision || !Number.isSafeInteger(revision + 1))
+    return {ok:false, message:'背包已更新，請重新選擇。'};
+  const quote = quoteSale(state,payload);
+  if (!quote.ok) return quote;
+  const slots = new Map(families(state).map(family => [family.slot,family]));
+  for (const line of quote.lines) {
+    const family = slots.get(line.slot);
+    removeCopies(family, line.id, equippedCopies(family.owners,line.id), line.count);
+  }
+  state.coins = (state.coins ?? 0) + quote.coins;
+  state.bagRevision = revision + 1;
+  refreshBagFull(state);
+  return quote;
+}
+
 // Sell free copies at or below maxTier beyond KEEP_SPARE. Equipped copies are renumbered 1..n so keys stay valid.
 export function sellSurplus(state, maxTier, reason = 'manual') {
   if (state.readOnly) return {ok:false, message:'唯讀分頁無法販賣。'};
@@ -53,15 +138,15 @@ export function sellSurplus(state, maxTier, reason = 'manual') {
     const spare = Math.min(KEEP_SPARE, count - worn.length);
     const free = count - worn.length - spare;
     if (free <= 0) continue;
-    worn.sort((a,b) => Number(a[1].split(':')[1]) - Number(b[1].split(':')[1]))
-      .forEach(([heroId], index) => { family.owners[heroId] = item.id + ':' + (index + 1); });
-    family.counts[item.id] = worn.length + spare;
+    removeCopies(family, item.id, worn, free);
     const value = free * SELL_PRICE[item.rarity];
     sold += free; coins += value;
     lines.push({id:item.id, name:item.name, rarity:item.rarity, count:free, coins:value});
   }
   if (!sold) return {ok:false, message:'沒有可販賣的' + maxTier + (maxTier === 'N' ? '' : '以下') + '閒置裝備。'};
   state.coins = (state.coins || 0) + coins;
+  state.bagRevision = (state.bagRevision ?? 0) + 1;
+  refreshBagFull(state);
   if (reason === 'auto') {
     const report = state.sellReport || {count:0, coins:0, times:0, items:{}};
     report.count += sold; report.coins += coins; report.times++;
@@ -78,7 +163,7 @@ export function sellSurplus(state, maxTier, reason = 'manual') {
 
 // Recompute the saved pause flag on restore without selling anything during a read.
 export function refreshBagFull(state) {
-  if (bagCount(state) >= BAG_MAX) state.bagFull = true;
+  if (bagCount(state) >= bagCapacity(state)) state.bagFull = true;
   else delete state.bagFull;
   return state;
 }
@@ -88,7 +173,7 @@ export function enforceBag(state) {
   if (state.readOnly) return;
   if (!refreshBagFull(state).bagFull) return;
   const settings = getBagSettings(state);
-  if (settings.autoSell && sellSurplus(state, settings.maxTier, 'auto').ok) refreshBagFull(state);
+  if (settings.autoSell) sellSurplus(state, settings.maxTier, 'auto');
 }
 
 export function setBagSettings(state, payload) {
