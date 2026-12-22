@@ -1,0 +1,268 @@
+# 共用遊戲技能庫目錄
+
+[查閱與收件](GUIDE.md) · [索引資料](catalog.json)
+
+## 玩家範例與研究來源
+
+- [AI 遊戲美術四步與圖集驗收](../game-library/records/art-pipeline/record.json) · 筆記
+- [Astra 3D Studio 與 VIS-01](../game-library/records/astra/record.json) · 筆記
+- [放置 RPG 戰鬥演出與切換英雄](../game-library/records/battle-video-20261221/record.json) · 原件 · [下載](../game-library/records/battle-video-20261221/asset.mp4)
+- [Lummox 日本城堡與 HD-2D 場景教學](../game-library/records/blender-castle/record.json) · 待補原件
+- [Blender 場景工具與整合研究](../game-library/records/blender-mcp/record.json) · 筆記
+- [Character Factory 七份角色製作技能與測試案例](../game-library/records/character-factory-skills/record.json) · 原件 · [下載](../game-library/records/character-factory-skills/asset.zip)
+- [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
+- [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
+- [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
+- [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
+- [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
+- [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件
+- [驛站、主視覺、限定武器與遠征地圖](../game-library/records/travel-land/record.json) · 筆記
+- [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
+- [抽卡、圖鑑與養成介面範例](../game-library/records/travel-ui/record.json) · 筆記
+
+## 部門技能
+
+| 技能 | 適用部門 |
+|---|---|
+| [camera-systems](../.claude/skills/camera-systems/SKILL.md) | game-style, game-scene, game-combat, game-cinematic, game-director |
+| [create-game-assets](../.claude/skills/create-game-assets/SKILL.md) | game-style, game-art-intake, game-character, game-cinematic, game-artbook, game-director |
+| [effekseer](../.claude/skills/effekseer/SKILL.md) | game-vfx |
+| [game-art](../.claude/skills/game-art/SKILL.md) | game-style, game-art-intake, game-cinematic, game-ui, game-artbook, game-director |
+| [game-engine](../.claude/skills/game-engine/SKILL.md) | game-engineering, game-combat |
+| [game-feel](../.claude/skills/game-feel/SKILL.md) | game-character, game-vfx, game-cinematic, game-qa |
+| [game-library](../.claude/skills/game-library/SKILL.md) | central-plan, game-art-intake, central-release |
+| [game-workflow](../.claude/skills/game-workflow/SKILL.md) | central-plan, game-engineering, game-art-intake, game-qa, central-release, game-artbook |
+| [godot-voxel](../.claude/skills/godot-voxel/SKILL.md) | game-scene |
+| [level-design](../.claude/skills/level-design/SKILL.md) | central-plan, game-scene, game-combat, game-qa |
+| [ozz-animation](../.claude/skills/ozz-animation/SKILL.md) | game-character |
+| [performance-optimization](../.claude/skills/performance-optimization/SKILL.md) | game-scene, game-vfx, game-performance, game-qa |
+| [phaser-actions-and-utilities](../.claude/skills/phaser-actions-and-utilities/SKILL.md) | game-engineering |
+| [phaser-animations](../.claude/skills/phaser-animations/SKILL.md) | game-character |
+| [phaser-audio-and-sound](../.claude/skills/phaser-audio-and-sound/SKILL.md) | game-audio |
+| [phaser-cameras](../.claude/skills/phaser-cameras/SKILL.md) | game-scene, game-vfx, game-cinematic |
+| [phaser-curves-and-paths](../.claude/skills/phaser-curves-and-paths/SKILL.md) | game-scene |
+| [phaser-data-manager](../.claude/skills/phaser-data-manager/SKILL.md) | game-combat |
+| [phaser-events-system](../.claude/skills/phaser-events-system/SKILL.md) | game-combat |
+| [phaser-filters-and-postfx](../.claude/skills/phaser-filters-and-postfx/SKILL.md) | game-vfx |
+| [phaser-game-object-components](../.claude/skills/phaser-game-object-components/SKILL.md) | game-engineering |
+| [phaser-game-setup-and-config](../.claude/skills/phaser-game-setup-and-config/SKILL.md) | game-style, game-engineering |
+| [phaser-geometry-and-math](../.claude/skills/phaser-geometry-and-math/SKILL.md) | game-combat |
+| [phaser-graphics-and-shapes](../.claude/skills/phaser-graphics-and-shapes/SKILL.md) | game-ui |
+| [phaser-groups-and-containers](../.claude/skills/phaser-groups-and-containers/SKILL.md) | game-engineering |
+| [phaser-input-keyboard-mouse-touch](../.claude/skills/phaser-input-keyboard-mouse-touch/SKILL.md) | game-combat, game-ui |
+| [phaser-loading-assets](../.claude/skills/phaser-loading-assets/SKILL.md) | game-engineering, game-performance |
+| [phaser-particles](../.claude/skills/phaser-particles/SKILL.md) | game-vfx |
+| [phaser-physics-arcade](../.claude/skills/phaser-physics-arcade/SKILL.md) | game-combat |
+| [phaser-physics-matter](../.claude/skills/phaser-physics-matter/SKILL.md) | game-combat |
+| [phaser-render-textures](../.claude/skills/phaser-render-textures/SKILL.md) | game-performance |
+| [phaser-scale-and-responsive](../.claude/skills/phaser-scale-and-responsive/SKILL.md) | game-engineering, game-ui, game-director |
+| [phaser-scenes](../.claude/skills/phaser-scenes/SKILL.md) | game-style, game-engineering |
+| [phaser-sprites-and-images](../.claude/skills/phaser-sprites-and-images/SKILL.md) | game-character |
+| [phaser-text-and-bitmaptext](../.claude/skills/phaser-text-and-bitmaptext/SKILL.md) | game-cinematic, game-ui, game-director |
+| [phaser-tilemaps](../.claude/skills/phaser-tilemaps/SKILL.md) | game-scene |
+| [phaser-time-and-timers](../.claude/skills/phaser-time-and-timers/SKILL.md) | game-combat |
+| [phaser-tweens](../.claude/skills/phaser-tweens/SKILL.md) | game-vfx, game-cinematic |
+| [phaser-v3-to-v4-migration](../.claude/skills/phaser-v3-to-v4-migration/SKILL.md) | game-engineering |
+| [phaser-v4-new-features](../.claude/skills/phaser-v4-new-features/SKILL.md) | game-engineering |
+| [pixel-art-sprites](../.claude/skills/pixel-art-sprites/SKILL.md) | game-art-intake |
+| [recast-navigation](../.claude/skills/recast-navigation/SKILL.md) | game-scene, game-combat |
+| [sprite-forge](../.claude/skills/sprite-forge/SKILL.md) | game-art-intake |
+| [threejs-3d-generator](../.claude/skills/threejs-3d-generator/SKILL.md) | game-scene, game-character |
+| [threejs-aaa-graphics-builder](../.claude/skills/threejs-aaa-graphics-builder/SKILL.md) | game-scene, game-qa, game-director |
+| [threejs-aaa-vfx-builder](../.claude/skills/threejs-aaa-vfx-builder/SKILL.md) | game-vfx |
+| [threejs-audio-generator](../.claude/skills/threejs-audio-generator/SKILL.md) | game-cinematic, game-audio |
+| [threejs-debug-profiler](../.claude/skills/threejs-debug-profiler/SKILL.md) | game-performance, game-qa |
+| [threejs-game-director](../.claude/skills/threejs-game-director/SKILL.md) | central-plan, game-director |
+| [threejs-game-ui-designer](../.claude/skills/threejs-game-ui-designer/SKILL.md) | game-cinematic, game-ui, game-director |
+| [threejs-gameplay-systems](../.claude/skills/threejs-gameplay-systems/SKILL.md) | game-style, game-engineering, game-combat |
+| [threejs-gltf-loading](../.claude/skills/threejs-gltf-loading/SKILL.md) | game-scene, game-character, game-performance |
+| [threejs-image-generator](../.claude/skills/threejs-image-generator/SKILL.md) | game-style, game-art-intake |
+| [threejs-materials-lighting](../.claude/skills/threejs-materials-lighting/SKILL.md) | game-scene, game-vfx |
+| [threejs-qa-release](../.claude/skills/threejs-qa-release/SKILL.md) | game-engineering, game-qa, central-release |
+| [threejs-scene-setup](../.claude/skills/threejs-scene-setup/SKILL.md) | game-engineering |
+| [web-games](../.claude/skills/web-games/SKILL.md) | central-plan, game-engineering, game-audio, game-performance |
+| [scene-review](../tools/scene-review/SKILL.md) | game-scene, game-qa, game-director |
+
+## 共用參考資料
+
+- [AR-021_model_preview_close.jpg](../docs/art-requests/ref/AR-021_model_preview_close.jpg)
+- [AR-021_model_preview_wide.jpg](../docs/art-requests/ref/AR-021_model_preview_wide.jpg)
+- [AR-022_1-1-greenhouse-viewport.png](../docs/art-requests/ref/AR-022_1-1-greenhouse-viewport.png)
+- [AR-023_1-1-layout.png](../docs/art-requests/ref/AR-023_1-1-layout.png)
+- [2026-11-15 勇氣超人：音樂需求 v3.0 — 改走吉他搖滾／金屬（Claude）](../docs/handoffs/2026-11-15-game02-music-v3-rock.md)
+- [2026-12-02 遊戲開發 skill 納入 repo](../docs/handoffs/2026-12-02-game-dev-skills.md)
+- [勇氣超人戰鬥特效](../docs/handoffs/2026-12-08-brave-guy-battle-fx.md)
+- [勇氣超人｜步態、清怪指引與地圖透視](../docs/handoffs/2026-12-09-brave-guy-walk-route-perspective.md)
+- [遊戲製作統籌與部門技能檢查](../docs/handoffs/2026-12-14-department-skills.md)
+- [星之旅途｜驛站遠征 R1 至 R2](../docs/handoffs/2026-12-15-star-journey-expeditions.md)
+- [VIS-01　共用場景製作與複測](../docs/handoffs/2026-12-22-scene-review.md)
+- [參考：一人用 AI 做出大廠質感 3D 遊戲的 4 步視覺工序（2026-12-02）](../docs/references/2026-12-02-ai-game-art-4-steps.md)
+- [勇氣超人｜從全圖到無縫遊戲底圖](../docs/references/2026-12-04-brave-guy-seamless-stage-maps.md)
+- [AI 製作 3D 遊戲場景的流程研究（Blender／Tripo／MCP）](../docs/references/2026-12-08-ai-3d-scene-pipelines.md)
+- [Claude → Fal → Tripo 3D 網頁遊戲流程（Ossuary 案例）](../docs/references/2026-12-09-claude-fal-tripo-pipeline.md)
+- [Hollowcore：Claude ＋ fal 的 90 年代動畫風射擊遊戲](../docs/references/2026-12-09-hollowcore-fal-anime-shooter.md)
+- [參考資料與學習筆記](../docs/references/README.md)
+- [遊戲參考資料](../docs/references/game-images/README.md)
+- [star-journey-reference-guide.pdf](../docs/references/game-images/star-journey-reference-guide.pdf)
+- [star-journey-reference-screenshots-2026-12-14.zip](../docs/references/game-images/star-journey-reference-screenshots-2026-12-14.zip)
+- [Tripo 多視圖製作與接入](../docs/references/tripo-workflow.md)
+- [character-factory](../game-library/sources/character-factory/character-factory.md)
+- [character-design](../game-library/sources/character-factory/character-design.md)
+- [character-rig](../game-library/sources/character-factory/character-rig.md)
+- [character-clips](../game-library/sources/character-factory/character-clips.md)
+- [character-engine](../game-library/sources/character-factory/character-engine.md)
+- [character-review](../game-library/sources/character-factory/character-review.md)
+- [character-show](../game-library/sources/character-factory/character-show.md)
+
+## 勇氣超人參考資料
+
+- [brave_guy_sfx22_combat_hit_user.wav](../02_brave_guy/assets/_alternate/audio-unused/sfx/brave_guy_sfx22_combat_hit_user.wav)
+- [brave_guy_record21_p0_3d_reference_delivery.json](../02_brave_guy/assets/records/brave_guy_record21_p0_3d_reference_delivery.json)
+- [P0 single-view reference prompts](../02_brave_guy/assets/records/brave_guy_record22_p0_3d_reference_prompts.md)
+- [brave_guy_record27_p1_3d_reference_delivery.json](../02_brave_guy/assets/records/brave_guy_record27_p1_3d_reference_delivery.json)
+- [P1 單視角建模參考暫稿：實際提示詞](../02_brave_guy/assets/records/brave_guy_record28_p1_3d_reference_prompts.md)
+- [brave_guy_reference01_braveguy_cover_back.jpg](../02_brave_guy/assets/source/pic/reference/brave_guy_reference01_braveguy_cover_back.jpg)
+- [brave_guy_reference02_braveguy_cover_front.jpg](../02_brave_guy/assets/source/pic/reference/brave_guy_reference02_braveguy_cover_front.jpg)
+- [brave_guy_reference03_braveguy_folaidi.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference03_braveguy_folaidi.png)
+- [brave_guy_reference04_braveguy_ganqiaolong_full.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference04_braveguy_ganqiaolong_full.png)
+- [brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png)
+- [brave_guy_reference06_braveguy_jiasen.png](../02_brave_guy/assets/source/pic/reference/brave_guy_reference06_braveguy_jiasen.png)
+- [brave_guy_reference07_sheet_layout_example.webp](../02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp)
+- [brave_guy_sfx10_boss_defeat_ko_user.wav](../02_brave_guy/assets/source/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav)
+- [brave_guy_sfx175_victory_human_cheer_user.wav](../02_brave_guy/assets/source/sfx/brave_guy_sfx175_victory_human_cheer_user.wav)
+
+## 星之旅途參考資料
+
+- [idle_party_game-references.json](../04_idle_party/assets/records/idle_party_game-references.json)
+- [01-locket.png](../04_idle_party/assets/source/pic/reference/01-locket.png)
+- [02-desktop-h5.png](../04_idle_party/assets/source/pic/reference/02-desktop-h5.png)
+- [03-articuno.png](../04_idle_party/assets/source/pic/reference/03-articuno.png)
+- [04-eden-republic.png](../04_idle_party/assets/source/pic/reference/04-eden-republic.png)
+- [05-eden-deck.png](../04_idle_party/assets/source/pic/reference/05-eden-deck.png)
+- [06-eden-shop.png](../04_idle_party/assets/source/pic/reference/06-eden-shop.png)
+- [07-onmyodo-deck.png](../04_idle_party/assets/source/pic/reference/07-onmyodo-deck.png)
+- [08-eden-alien.png](../04_idle_party/assets/source/pic/reference/08-eden-alien.png)
+- [10-eden-alien-detail.png](../04_idle_party/assets/source/pic/reference/10-eden-alien-detail.png)
+- [11-thin-nav.png](../04_idle_party/assets/source/pic/reference/11-thin-nav.png)
+- [12-yellow-circle.png](../04_idle_party/assets/source/pic/reference/12-yellow-circle.png)
+- [13-comic-wedge.png](../04_idle_party/assets/source/pic/reference/13-comic-wedge.png)
+- [14-fantasia.png](../04_idle_party/assets/source/pic/reference/14-fantasia.png)
+- [15-z-stone.png](../04_idle_party/assets/source/pic/reference/15-z-stone.png)
+- [16-blue-continue.png](../04_idle_party/assets/source/pic/reference/16-blue-continue.png)
+- [17-pink-type.png](../04_idle_party/assets/source/pic/reference/17-pink-type.png)
+- [18-goal.png](../04_idle_party/assets/source/pic/reference/18-goal.png)
+- [19-soundtrack.png](../04_idle_party/assets/source/pic/reference/19-soundtrack.png)
+- [20-atropos.png](../04_idle_party/assets/source/pic/reference/20-atropos.png)
+- [21-mechanic.png](../04_idle_party/assets/source/pic/reference/21-mechanic.png)
+- [22-hathor.png](../04_idle_party/assets/source/pic/reference/22-hathor.png)
+- [23-duck-rock.png](../04_idle_party/assets/source/pic/reference/23-duck-rock.png)
+- [24-fashion-leap.png](../04_idle_party/assets/source/pic/reference/24-fashion-leap.png)
+- [25-mechanic-detail.png](../04_idle_party/assets/source/pic/reference/25-mechanic-detail.png)
+- [26-hathor-detail.png](../04_idle_party/assets/source/pic/reference/26-hathor-detail.png)
+- [27-intro-overlay.png](../04_idle_party/assets/source/pic/reference/27-intro-overlay.png)
+- [星之旅途｜遊戲參考資料](../04_idle_party/assets/source/pic/reference/README.md)
+- [idle_party_direction01_triptych.png](../04_idle_party/assets/source/pic/reference/idle_party_direction01_triptych.png)
+
+## 無盡之戰參考資料
+
+- [06_combat_hud.jpg](../03_endless_war/assets/records/ar051_screen_refs_2026-12-11/06_combat_hud.jpg)
+- [08_blessing.jpg](../03_endless_war/assets/records/ar051_screen_refs_2026-12-11/08_blessing.jpg)
+- [09_boss.jpg](../03_endless_war/assets/records/ar051_screen_refs_2026-12-11/09_boss.jpg)
+- [12_combat_landscape.jpg](../03_endless_war/assets/records/ar051_screen_refs_2026-12-11/12_combat_landscape.jpg)
+- [13_kaiju_clash.jpg](../03_endless_war/assets/records/ar051_screen_refs_2026-12-11/13_kaiju_clash.jpg)
+- [sfx_start_action_user.mp3](../03_endless_war/assets/runtime/audio/sfx/cinema/sfx_start_action_user.mp3)
+- [《無盡之戰》專輯封面：美術風格的主要參考](../03_endless_war/assets/source/pic/reference/album-covers.md)
+- [weiyan-bifang-fentian-user.png](../03_endless_war/assets/source/pic/reference/cutin-approved/weiyan-bifang-fentian-user.png)
+- [endless_war_ar034_covers_native.zip](../03_endless_war/assets/source/pic/reference/endless_war_ar034_covers_native.zip)
+- [endless_war_ar034_v2_native.zip](../03_endless_war/assets/source/pic/reference/endless_war_ar034_v2_native.zip)
+- [endless_war_cover00_contact-sheet.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover00_contact-sheet.jpg)
+- [endless_war_cover02.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover02.jpg)
+- [endless_war_cover03.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover03.jpg)
+- [endless_war_cover04.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover04.jpg)
+- [endless_war_cover05.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover05.jpg)
+- [endless_war_cover06.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover06.jpg)
+- [endless_war_cover07.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover07.jpg)
+- [endless_war_cover08.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover08.jpg)
+- [endless_war_cover09.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover09.jpg)
+- [endless_war_cover10.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover10.jpg)
+- [endless_war_cover11.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover11.jpg)
+- [endless_war_cover12.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover12.jpg)
+- [endless_war_cover13.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover13.jpg)
+- [endless_war_cover14.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover14.jpg)
+- [endless_war_cover15.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover15.jpg)
+- [endless_war_cover16.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover16.jpg)
+- [endless_war_cover17.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover17.jpg)
+- [endless_war_cover18.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover18.jpg)
+- [endless_war_cover19.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover19.jpg)
+- [endless_war_cover20.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover20.jpg)
+- [endless_war_cover21.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover21.jpg)
+- [endless_war_cover22.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover22.jpg)
+- [endless_war_cover23.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover23.jpg)
+- [endless_war_cover24.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover24.jpg)
+- [endless_war_cover25.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover25.jpg)
+- [endless_war_cover26.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover26.jpg)
+- [endless_war_cover27.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover27.jpg)
+- [endless_war_cover28.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover28.jpg)
+- [endless_war_cover29.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover29.jpg)
+- [endless_war_cover30.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover30.jpg)
+- [endless_war_cover32.jpg](../03_endless_war/assets/source/pic/reference/endless_war_cover32.jpg)
+- [endless_war_cover33_bronze-bell.png](../03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell.png)
+- [endless_war_cover33_bronze-bell_v2.png](../03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png)
+- [endless_war_cover33b_sky.png](../03_endless_war/assets/source/pic/reference/endless_war_cover33b_sky.png)
+- [endless_war_cover34_dijiang.png](../03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang.png)
+- [endless_war_cover34_dijiang_v2.png](../03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang_v2.png)
+- [endless_war_cover34b_bifang.png](../03_endless_war/assets/source/pic/reference/endless_war_cover34b_bifang.png)
+- [endless_war_cover34b_bifang_concept.png](../03_endless_war/assets/source/pic/reference/endless_war_cover34b_bifang_concept.png)
+- [endless_war_cover34c_bifang_hymn.png](../03_endless_war/assets/source/pic/reference/endless_war_cover34c_bifang_hymn.png)
+- [endless_war_cover35_nishen.png](../03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen.png)
+- [endless_war_cover35_nishen_v2.png](../03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png)
+- [endless_war_reference01_hades_combat-camera.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference01_hades_combat-camera.jpg)
+- [endless_war_reference02_hades_boss-arena.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference02_hades_boss-arena.jpg)
+- [endless_war_reference03_zzz_squad-switch-combat.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference03_zzz_squad-switch-combat.jpg)
+- [endless_war_reference04_children-of-morta_room-objective.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference04_children-of-morta_room-objective.jpg)
+- [endless_war_reference05_ravenswatch_boss-telegraph.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference05_ravenswatch_boss-telegraph.jpg)
+- [endless_war_reference06_zzz_anime-city-character.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference06_zzz_anime-city-character.jpg)
+- [endless_war_reference07_nier-automata_ruined-city.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference07_nier-automata_ruined-city.jpg)
+- [endless_war_reference08_black-myth-wukong_giant-beast.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference08_black-myth-wukong_giant-beast.jpg)
+- [endless_war_reference09_greybox_combat-room.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference09_greybox_combat-room.jpg)
+- [endless_war_reference10_greybox_team-ult.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference10_greybox_team-ult.jpg)
+- [endless_war_reference11_greybox_boss-room.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference11_greybox_boss-room.jpg)
+- [endless_war_reference12_greybox_portrait_combat-room.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference12_greybox_portrait_combat-room.jpg)
+- [endless_war_reference13_greybox_portrait_team-ult.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference13_greybox_portrait_team-ult.jpg)
+- [endless_war_reference14_greybox_portrait_boss-room.jpg](../03_endless_war/assets/source/pic/reference/endless_war_reference14_greybox_portrait_boss-room.jpg)
+- [01-deployment-briefing-reference.png](../03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png)
+- [02-loading-screen-approved-reference.png](../03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png)
+- [endless_war_cover40_op.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover40_op.png)
+- [endless_war_cover41_title.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover41_title.png)
+- [endless_war_cover42_base.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover42_base.png)
+- [endless_war_cover43_map.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover43_map.png)
+- [endless_war_cover44_briefing.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover44_briefing.png)
+- [endless_war_cover45_z1-explore.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover45_z1-explore.png)
+- [endless_war_cover46_z1-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover46_z1-combat.png)
+- [endless_war_cover47_rest.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover47_rest.png)
+- [endless_war_cover48_boss-intro.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover48_boss-intro.png)
+- [endless_war_cover49_b0-miniboss.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover49_b0-miniboss.png)
+- [endless_war_cover50_win.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover50_win.png)
+- [endless_war_cover51_lose.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover51_lose.png)
+- [endless_war_cover52_result.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover52_result.png)
+- [endless_war_cover53_elite.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover53_elite.png)
+- [endless_war_cover54_b1-zhuyan.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover54_b1-zhuyan.png)
+- [endless_war_cover55_s-humanity.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover55_s-humanity.png)
+- [endless_war_cover56_z2-explore.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover56_z2-explore.png)
+- [endless_war_cover57_z2-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover57_z2-combat.png)
+- [endless_war_cover58_s-bond.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover58_s-bond.png)
+- [endless_war_cover59_b2-xiangliu.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover59_b2-xiangliu.png)
+- [endless_war_cover60_z3-explore.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover60_z3-explore.png)
+- [endless_war_cover61_z3-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover61_z3-combat.png)
+- [endless_war_cover62_b3-kui.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover62_b3-kui.png)
+- [endless_war_cover63_z4-explore.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover63_z4-explore.png)
+- [endless_war_cover64_z4-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover64_z4-combat.png)
+- [endless_war_cover65_b4-paoxiao.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover65_b4-paoxiao.png)
+- [endless_war_cover66_z5-explore.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover66_z5-explore.png)
+- [endless_war_cover67_z5-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover67_z5-combat.png)
+- [endless_war_cover68_s-sacrifice.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover68_s-sacrifice.png)
+- [endless_war_cover69_b5-zhulong.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover69_b5-zhulong.png)
+- [endless_war_cover72_z6-combat.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover72_z6-combat.png)
+- [endless_war_cover74_ed.png](../03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover74_ed.png)
+- [《無盡之戰》參考畫面板（確認期）](../03_endless_war/assets/source/pic/reference/reference-board.md)
+- [endless_war_sheet19_giant-bifang_model-reference_v01.png](../03_endless_war/assets/source/pic/sheet/endless_war_sheet19_giant-bifang_model-reference_v01.png)

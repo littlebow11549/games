@@ -1,7 +1,8 @@
 // Read-only. The production table is the single source of department assignments.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
@@ -51,12 +52,25 @@ try {
       if (!rows.some(r => r.role + '.md' === file)) throw Error('未分配部門 ' + file);
     for (const dir of list('.claude/skills').filter(d => !d.startsWith('.')))
       if (!used.has(dir)) throw Error('未分配技能 ' + dir);
+    // Production checkout uses the full archive check. Isolated table tests have no Git index.
+    if (existsSync(resolve(root, '.git'))) {
+      execFileSync('python3', ['game-library/library.py', 'check'], {cwd: root, stdio: 'inherit'});
+    }
     console.log('14 個模塊、設定集同步部與遊戲總監，' + used.size + ' 個技能。已檢查對應、入口及文件結構。');
   } else {
     const row = rows.find(r => r.role === arg || r.id === arg);
     if (!row) throw Error('請指定 01–14、部門名（如 game-combat）、game-director 或 --check');
     console.log(row.role, row.title, '\n主流程', row.main, '\nPhaser', row.phaser);
     check(row);
+    const library = JSON.parse(read('game-library/catalog.json'));
+    const mapped = library.skills.filter(s => s.roles.includes(row.role));
+    if (mapped.length !== row.skills.length || mapped.some(s => !row.skills.includes(s.name)))
+      throw Error('技能庫與部門表不同步，請重建 catalog.json');
+    console.log('共用技能庫 game-library/BROWSE.md · 收件', library.records.length, '· 參考', library.references.length);
+    for (const ref of library.references.filter(r => r.role === row.role))
+      console.log('研究原文', ref.path, ref.tags);
+    const query = process.argv.slice(3).join(' ');
+    if (query) execFileSync('python3', ['game-library/library.py', 'find', '--', query], {cwd: root, stdio: 'inherit'});
     console.log('候選文件（外部技能另查）\n' + row.skills.map(skillPath).join('\n'));
     console.log('開工前逐份閱讀適用文件。記錄引擎、工具可用性、擬用步驟和略過原因。交件附實際證據。');
   }

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[LIB-01｜永久共用遊戲技能庫、收件及開工檢查](handoffs/2026-12-22-game-library.md)
+
 [VIS-01｜四款遊戲共用場景製作與實拍複測，僅製作工具](handoffs/2026-12-22-scene-review.md)
 
 [星之旅途｜R6.5 後候選 1／10，13b-4 共用背包增至 1,000 件（未發）](handoffs/2026-12-21-star-journey-bag.md)
