@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[星之旅途｜R6.6.1-ssr 旅冊星芒熱修](handoffs/2026-12-22-star-journey-ssr-seal.md)
+
 [星之旅途｜R6.6 提前發行 13b-4～6 免費 1,000 格、手動販賣與星石擴充](handoffs/2026-12-22-star-journey-bag-trades.md)
 
 [E17｜本機音效候選與配畫試聽](handoffs/2026-12-22-local-sfx.md)

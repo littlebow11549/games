@@ -230,3 +230,14 @@ dialog.summon-journal .journal-foot .journal-action {grid-column:3;justify-self:
   :is(.summon-journal,#panel .result-landing) .journal-mini {padding-inline:2px}
   :is(.summon-journal,#panel .result-landing) .journal-mini-status {line-height:1.15}
 }
+
+/* SSR hotfix: standalone artwork avoids external SVG nested-use/gradient rendering
+   differences in mobile WebKit. Preserve the existing seal size, anchor and motion. */
+.journal-cover[data-omen="SSR"] > .journal-seal,
+.journal-detail[data-rarity="SSR"] .journal-frame > .journal-seal {
+  background: url("../assets/runtime/pic/journal/ssr-seal.svg?v=20261222-ssr1") center / contain no-repeat;
+}
+.journal-cover[data-omen="SSR"] > .journal-seal > use,
+.journal-detail[data-rarity="SSR"] .journal-frame > .journal-seal > use {
+  visibility: hidden;
+}
