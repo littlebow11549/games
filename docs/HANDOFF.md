@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[E13｜多語操作區與音效換膚複測](handoffs/2026-12-22-theme-controls.md)
+
 [E12｜停鏡後持續動水的時間與複測](handoffs/2026-12-22-water-hold.md)
 
 [E11｜多目標同步揭曉、離軸光圈及跳格驗證](handoffs/2026-12-22-aligned-reveal.md)

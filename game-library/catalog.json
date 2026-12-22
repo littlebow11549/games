@@ -832,6 +832,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/theme-control-layout/record.json",
+      "git": "31d8f251e0658a54acb33aed306929996db145c4",
+      "id": "theme-control-layout",
+      "date": "2026-12-22",
+      "title": "多語按鈕換膚與互動區複測",
+      "source": "跨專案直式操作介面去識別化實測",
+      "use": "沿用 T07、S05，分離圖示與譯文，對照兩種聲音狀態、觸控區、短畫面及連按。見 E13。",
+      "tags": "遊戲 UI 多語系 音效 按鈕 主題 直式",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/travel-art09/record.json",
       "git": "3d9ee9c5501b8b7055066e47af8e74a89971a75e",
       "id": "travel-art09",

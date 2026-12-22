@@ -18,6 +18,7 @@
 - [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
+- [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記
 - [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件
 - [驛站、主視覺、限定武器與遠征地圖](../game-library/records/travel-land/record.json) · 筆記
 - [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
