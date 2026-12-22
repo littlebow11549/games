@@ -22,6 +22,7 @@
 - [驛站、主視覺、限定武器與遠征地圖](../game-library/records/travel-land/record.json) · 筆記
 - [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
 - [抽卡、圖鑑與養成介面範例](../game-library/records/travel-ui/record.json) · 筆記
+- [定鏡後持續流動的分層噴泉](../game-library/records/water-hold-clock/record.json) · 筆記
 
 ## 部門技能
 

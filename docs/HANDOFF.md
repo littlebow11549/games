@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[E12｜停鏡後持續動水的時間與複測](handoffs/2026-12-22-water-hold.md)
+
 [E11｜多目標同步揭曉、離軸光圈及跳格驗證](handoffs/2026-12-22-aligned-reveal.md)
 
 [E10｜由列陣轉入環繞的透視投影與間距複測](handoffs/2026-12-22-orbit-layout.md)

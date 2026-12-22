@@ -882,6 +882,19 @@
       "status": "筆記",
       "file": "",
       "sha256": ""
+    },
+    {
+      "path": "game-library/records/water-hold-clock/record.json",
+      "git": "f4d616be7f169ef0682135991c48fc405b1607b2",
+      "id": "water-hold-clock",
+      "date": "2026-12-22",
+      "title": "定鏡後持續流動的分層噴泉",
+      "source": "內部去識別化 Three.js r170 連續動態驗證",
+      "use": "獨立環境時間驅動下落、反光、飛沫和漣漪，固定視角檢查水區與靜止對照區。見 E12。",
+      "tags": "水面 水柱 漣漪 噴泉 定鏡 環境動畫",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
     }
   ],
   "references": [
