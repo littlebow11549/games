@@ -44,3 +44,12 @@ python3 game-library/library.py find '八方向步法'
 從乾淨的 GitHub 預設分支工作區進行，僅暫存本次庫的變更。build 依 Git 暫存區產生目錄，check 比對原件、Git 物件、目錄與收件。若有新類型、其他語言別名、獨立目錄或要讓新引擎套用新規則，同步維護 library.py 與測試。查閱整份差異和原件後，依玩家授權提交並正常推送，核對遠端預設分支提交和檔案。分支保護時用專用分支與 PR，未合併前註明待合併。不得強推、夾帶玩家改版或以本機提交宣稱已同步。
 
 Git 可回查舊版，GitHub 保存期限仍受倉庫、帳號和權限影響。規則在能讀取此專案的工作階段運作，不會背景監看其他聊天。
+
+## 工單執行入口
+
+每次主動執行下列流程。使用單獨的工作區跟上 GitHub 預設分支。一般查庫不需發布。沒有本機工具時讀取預設分支的索引、採用表、技能及原始文件，記錄未執行的檢查。
+
+1. 執行 `python3 -B game-library/task.py start "遊戲名 工作關鍵字" game-ui game-qa`。最後的部門按需求更換。工具比對預設分支，查庫並補查角色、場景、特效、中央發布與部門檢查。再開啟對應原文與已核准範例。
+2. 每份新技術筆記以 UTF-8 JSON 提供 id、code、date、title、tags、source、use、review 與 evidence。review 用 library.py 的 GAMES 全部鍵名，值依序為「狀態、原因、下次處理時機」三字串組成的陣列。evidence 為已暫存的 docs/handoffs/YYYY-MM-DD-library-主題.md 驗證摘要。以 `python3 -B game-library/task.py note /path/to/note.json` 同步建立收件和逐作列。可公開原件仍走 library.py add。原件無公開權限時只收去識別方法。
+3. 僅暫存本次核准的技能庫變更。執行 `python3 -B game-library/task.py prepare` 建索引並檢查技能、追蹤表與測試，檢閱 git diff --cached。確認原件、授權與個資後，在既有授權內同輪執行 `python3 -B game-library/task.py sync "本輪方法與驗收"`。它會重跑檢查、核對分支與樹、一般推送並回讀提交。遇到他人更新保留雙方工作、合併後重驗，禁止強推。這套流程僅限共用庫，不部署遊戲。
+4. 無法同步時，保留本輪檔案、未驗項和交接提示，說明哪個步驟尚未成功。命令由接單代理執行，不會背景掃描電腦或其他帳號。

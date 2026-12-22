@@ -12,6 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LibraryTest(unittest.TestCase):
+    def test_task_guards(self):
+        import task
+        from unittest.mock import patch
+        task.scope(['game-library/records/safe/record.json'])
+        for path in ('01_memory_crash/index.html','game-library/private.zip','game-library/../private.md'):
+            with self.assertRaises(ValueError):
+                task.scope([path])
+        base=('refs/heads/main','a')
+        with patch.object(task,'default_head',side_effect=[base,('refs/heads/main','b')]), \
+             patch.object(task,'prepare',return_value='reviewed'), \
+             patch.object(task,'git',return_value='a'), patch.object(task,'run') as run:
+            with self.assertRaises(ValueError):
+                task.sync('stale')
+            run.assert_not_called()
+
     def test_directory_links(self):
         tracked = set(subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0'))
         for doc in ('README.md','BROWSE.md','GUIDE.md','ADOPTION.md','USAGE.md'):
@@ -78,7 +93,7 @@ class LibraryTest(unittest.TestCase):
             cli('build')
             git('add','game-library')
             cli('check',ok=False)  # Missing review of the new record
-            prefix = '| R999 | 星橋走法 | - | test-only | 不適用 | 暫緩 | 暫緩 | '
+            prefix = '| R999 | 星橋走法 | - | test-only | 不適用 | 暫緩 | 暫緩 | 暫緩 | '
             for bad in ['實作 | 缺證據', '未知 | 狀態錯誤', '評測 | 壞連結 [圖](../missing.md)',
                         '製作 | 只有技能 [技能](../.claude/skills/game-library/SKILL.md)']:
                 matrix.write_text(current+prefix+bad+' |\n')
@@ -87,7 +102,7 @@ class LibraryTest(unittest.TestCase):
             matrix.write_text(current+prefix+'適用 | 地圖補件時核對橋面。 |\n')
             git('add','game-library/USAGE.md')
             cli('check')
-            self.assertIn('星之旅途／適用',cli('find','星之旅途 星橋走法'))
+            self.assertIn('庭院試玩／適用',cli('find','庭院試玩 星橋走法'))
             complete = matrix.read_text()
             matrix.write_text(re.sub(r'^\| M11 .*\n', '', complete, flags=re.M))
             git('add','game-library/USAGE.md')

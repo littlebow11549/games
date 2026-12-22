@@ -81,7 +81,7 @@
     },
     {
       "path": ".claude/skills/game-library/SKILL.md",
-      "git": "590c09870c7b0db300187816464a9d84a0d44b28",
+      "git": "06e33eb917782924b5f1e20b9752698092035c52",
       "name": "game-library",
       "roles": [
         "central-plan",
@@ -701,6 +701,19 @@
       "sha256": "241825b2e825d78ab891f8fe764f8b7903e1c30362ab6b2d44043476457645e0"
     },
     {
+      "path": "game-library/records/bind-idle-local/record.json",
+      "git": "851ef2ba58bb5a7baa5de6418e8a153aea2915b9",
+      "id": "bind-idle-local",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "綁定姿勢局部待機及尾部遮罩",
+      "tags": "角色 待機 毛髮 眨眼 尾巴",
+      "use": "先記錄綁定時世界旋轉 Q 與局部 q。每幀由 q × Q⁻¹ × 目標旋轉 × Q 重算，避免累積。合併 UV 縫同位置頂點後以連通區隔開尾尖和後足，退場清除局部變形。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/blender-castle/record.json",
       "git": "d04956cf91091995338c56d764baf2b93565027a",
       "id": "blender-castle",
@@ -762,6 +775,32 @@
       "source": "使用者跨遊戲角色製作規格",
       "use": "E14 角色建模三視圖一律 T 字站姿，正面、90 度側面、背面同姿等高。",
       "tags": "T-pose T字站位 三視圖 角色 Tripo 綁骨架",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/gait-phase-floor/record.json",
+      "git": "1b4f7098d57bf9067da1748d7eb78722364c3481",
+      "id": "gait-phase-floor",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "步態相位與雙足支撐",
+      "tags": "GLB walk run 腳底 接地 混合",
+      "use": "切換前以舊動作時間除以片長，取小數後乘新片長，再交叉淡化。扣除髖部的前向根位移。依變形後兩腳掌的局部包圍盒只補負高度，保留騰空。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/garden-wind-phase/record.json",
+      "git": "b13efe586e31aa8dd68145ebf019108cbfa672df",
+      "id": "garden-wind-phase",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "定鏡快取下的植栽微風",
+      "tags": "植栽 微風 動態分層 葉片",
+      "use": "靜態底圖含深度，動態植栽按根部位置共用相位。以距根高度衰減並以整數倍頻形成無縫風場，花心與花瓣共享位移，鏡頭改變時重繪底圖。",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -845,6 +884,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/orbit-tap-return/record.json",
+      "git": "9a8e4c63c4d9e60f8fc22a140a6c73feac42f232",
+      "id": "orbit-tap-return",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "拖動環視、地面點選和返回",
+      "tags": "觸控 手勢 鏡頭 選取 狀態機",
+      "use": "區分滑動門檻、按鈕點選與行走。以實際畫布矩形轉標準化座標後相交地平面。搖桿依相機方位旋轉，離開外圈後入內圈才返回，復原原選取，取消觸控時清除方向。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/perspective/record.json",
       "git": "e9a426ec0bed14acdbdf2a084d0b5da2e2bd3ce7",
       "id": "perspective",
@@ -853,6 +905,19 @@
       "source": "https://x.com/henrik_gombos/status/2130388006540628048",
       "use": "取景與路線研究，見 2026-12-09-brave-guy-walk-route-perspective。",
       "tags": "勇氣超人 鏡頭 場景 路線",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/progressive-local-assets/record.json",
+      "git": "32318c8e31d84e50a425fd87acabf1ad44625fb8",
+      "id": "progressive-local-assets",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "分片讀取與首幀就緒",
+      "tags": "WebGL 行動載入 進度 重試 資產",
+      "use": "依原始位元組順序分片並以內容摘要命名。限制平行數、核長、失敗有限重試，依成功位元組累計進度。模型解碼、材質編譯和第一幀另設準備狀態，直到可操作才關閉讀取頁。",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -879,6 +944,45 @@
       "source": "星之旅途工單 00、12 與 2026-12-15-star-journey-expeditions",
       "use": "見工單與研究交接。兩個模擬器 GitHub 來源在原報告，僅作節奏及揭曉流程參考。",
       "tags": "星之旅途 抽卡 招募 動畫 演出",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/signed-focus-mask/record.json",
+      "git": "fae28a6c027aa3c8710aa78dc416e3275c60ee43",
+      "id": "signed-focus-mask",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "有號遮罩分離邊光與場景景深",
+      "tags": "HDR 逆光 景深 毛髮 alpha",
+      "use": "浮點渲染目標以負值標角色、正值存失焦量，透明表面獨立設定 alpha 混色保留底圖。取多層相鄰像素強調邊光。非浮點裝置停用有號效果，俯視探索另降失焦量。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/skinned-taper-locks/record.json",
+      "git": "cf0e5aacdae81ec5d711b5e91a34bf92f311c41b",
+      "id": "skinned-taper-locks",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "骨架表面漸細毛束",
+      "tags": "毛髮 蒙皮 毛束 WebGL LOD",
+      "use": "按表面取樣並沿毛流建立根寬尖窄的三角束，沿用對應皮膚骨權重和顏色。臉部敏感區避讓，側逆光檢查輪廓抖動。先算三角面增量再決定遠景是否降級。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/spatial-roll-once/record.json",
+      "git": "7236cb140c62d1ea1359595979170c062ec7c15c",
+      "id": "spatial-roll-once",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "位置觸發的一次性試算",
+      "tags": "探索 隱藏寶物 區域 機率 狀態",
+      "use": "分開記錄地點是否已試與該趟是否已命中。進入範圍先標已試再取一次樣本，命中後鎖住其他位置。以固定輸入分測命中、落空、駐留、返回和下一趟。前端試算只供演出，真實發放須由授權服務驗證。",
       "status": "筆記",
       "file": "",
       "sha256": ""
@@ -957,6 +1061,32 @@
       "source": "內部去識別化 Three.js r170 連續動態驗證",
       "use": "獨立環境時間驅動下落、反光、飛沫和漣漪，固定視角檢查水區與靜止對照區。見 E12。",
       "tags": "水面 水柱 漣漪 噴泉 定鏡 環境動畫",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/wind-control-sampling/record.json",
+      "git": "5408a47986a12a3f1d4e0a70073a8c48784ed0e1",
+      "id": "wind-control-sampling",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "微動區與固定對照區複測",
+      "tags": "驗收 風場 動畫 逐幀 差分",
+      "use": "固定機位、曝光與時鐘，分別量花叢、藤蔓、固定建物和地面特徵點位移。比對首尾同相位、最大偏移與靜止區，避免把整體鏡頭漂移誤判成局部動畫。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/wrap-mosaic/record.json",
+      "git": "d3a007fa013402a56a4f11d7d88cf42d16658402",
+      "id": "wrap-mosaic",
+      "date": "2026-12-22",
+      "source": "經授權的外部庭院試玩技術摘要，Three.js r170，僅公開方法",
+      "title": "可重複碎瓷地坪",
+      "tags": "Voronoi 材質 地形 貼圖 斜角",
+      "use": "在週期邊界複製採樣點，以最近與次近距離差做填縫，加石面色差及細微高低變化。重複 UV 後開各向異性過濾，俯視和貼地兩機位都檢查接縫。",
       "status": "筆記",
       "file": "",
       "sha256": ""

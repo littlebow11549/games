@@ -5,6 +5,8 @@ description: 所有遊戲的新對話、企劃、開發、維護、交接、範�
 
 # 共用遊戲技能庫
 
+每次接手依 game-library/GUIDE.md 的「工單執行入口」執行 task.py start。新增方法同輪主動逐作評估、收件、驗證、在授權內同步並回讀，不等另行提醒。缺執行環境時按該節的唯讀流程交接。
+
 每次先讀 game-library/ADOPTION.md，遵守 LIB-02～10。查詢會列出 USAGE.md 的相關實作及缺口。直接套用適用經驗，工單留下採用步驟、驗收與未採用原因。新收件逐作評估並暫存 USAGE.md，交接及發版前複核。
 
 1. 在 games 根目錄讀 game-library/README.md、相關遊戲的最新交接，執行 `python3 game-library/library.py find "遊戲名＋任務關鍵字"` 與對應的 `node tools/gate/department-skills.mjs 角色`。依結果打開相關 SKILL.md 和範例，確認引擎、授權、依賴及限制，按需載入，記錄採用依據。分支過舊時先比對 GitHub 預設分支的同一路徑。沒有本機 checkout 時可讀遠端 catalog.json 和對應檔案。
