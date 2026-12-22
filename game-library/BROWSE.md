@@ -15,6 +15,7 @@
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
 - [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記
 - [步態相位與雙足支撐](../game-library/records/gait-phase-floor/record.json) · 筆記
+- [探索位置重排與批次保底次數分離](../game-library/records/garden-pity-reservations/record.json) · 筆記
 - [定鏡快取下的植栽微風](../game-library/records/garden-wind-phase/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記

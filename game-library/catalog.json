@@ -793,6 +793,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/garden-pity-reservations/record.json",
+      "git": "f359b27fdbb568044537ff1fcf0fd4723d9397c8",
+      "id": "garden-pity-reservations",
+      "date": "2026-12-22",
+      "source": "外部庭院試玩去識別化技術驗證，Three.js r170",
+      "title": "探索位置重排與批次保底次數分離",
+      "tags": "庭院 隱藏泡泡 探索 保底 進度 批次 測試面板",
+      "use": "載入時重排空間點位，結算時逐份累計。保存門檻及餘數，待領與已領共同受限，測試演出與玩家計數隔離。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/garden-wind-phase/record.json",
       "git": "b13efe586e31aa8dd68145ebf019108cbfa672df",
       "id": "garden-wind-phase",
