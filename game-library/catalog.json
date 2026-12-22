@@ -648,6 +648,19 @@
   ],
   "records": [
     {
+      "path": "game-library/records/aligned-reveal-fx/record.json",
+      "git": "986e74f42f6e9d5ccb7f1a6b7f44260966b28eac",
+      "id": "aligned-reveal-fx",
+      "date": "2026-12-22",
+      "title": "多目標同步揭曉與離軸光圈對位",
+      "source": "去識別化 Three.js r170 多目標特效試驗",
+      "use": "沿視線對準透明前後層，使用同一絕對時間切換物件，跳格後反向複驗。詳見 E11。",
+      "tags": "揭獎 泡泡 特效 運鏡 Three.js 同步 投影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/art-pipeline/record.json",
       "git": "6e11ad6789c8cb9b35ecbdf19015387a8569d99e",
       "id": "art-pipeline",

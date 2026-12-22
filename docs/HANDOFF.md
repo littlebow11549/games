@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[E11｜多目標同步揭曉、離軸光圈及跳格驗證](handoffs/2026-12-22-aligned-reveal.md)
+
 [E10｜由列陣轉入環繞的透視投影與間距複測](handoffs/2026-12-22-orbit-layout.md)
 
 [E09｜Blender 匯出 GLB 的底色、定位和雙機位檢查，僅製作筆記](handoffs/2026-12-22-glb-tint.md)
