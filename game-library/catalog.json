@@ -806,6 +806,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/local-sfx-shortlist/record.json",
+      "git": "3092ad0569aaeeb278648abf9fe30a382c0d503d",
+      "id": "local-sfx-shortlist",
+      "date": "2026-12-22",
+      "title": "本機音效候選與配畫試聽",
+      "source": "專案音效預選工具之去識別製作紀錄",
+      "use": "E17 以檔名及時長初篩，配合畫面試聽，再由持有人選擇匯出。見 docs/handoffs/2026-12-22-local-sfx.md。",
+      "tags": "遊戲 音效 選音 Web Audio 時序 素材庫",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/music-rock/record.json",
       "git": "c524e8dae7adfb1dab302b3a4319708e9966c7af",
       "id": "music-rock",
