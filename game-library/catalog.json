@@ -845,6 +845,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/projected-prize-controls/record.json",
+      "git": "e937feeb79e280a4b16c8664cc6a1f5d5991f347",
+      "id": "projected-prize-controls",
+      "date": "2026-12-22",
+      "title": "環繞物的觸控投影與揭獎順序核對",
+      "source": "經去識別化的專案製作與測試經驗",
+      "use": "E16 以同一相機投影可點中心，對照視覺順序與物件索引，逐項驗證單開、同步揭獎和紀錄。見 docs/handoffs/2026-12-22-live-picking.md。",
+      "tags": "Three.js 介面 3D 特效 運鏡 觸控 投影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/recruit/record.json",
       "git": "f5dbf502db22156d024f52db2c9873279ace01fc",
       "id": "recruit",

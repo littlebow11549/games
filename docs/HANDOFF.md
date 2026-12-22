@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[E16｜環繞物的觸控投影與揭獎順序核對](handoffs/2026-12-22-live-picking.md)
+
 [E14｜建模三視圖一律 T 字站姿](handoffs/2026-12-22-t-pose.md) · [E15｜鑲邊遮光與定鏡深度複用](handoffs/2026-12-22-inlay.md)
 
 [E13｜多語操作區與音效換膚複測](handoffs/2026-12-22-theme-controls.md)
