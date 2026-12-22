@@ -5,6 +5,8 @@ description: 在本 games repo 製作、修改、評測或驗收任何遊戲（�
 
 # Game workflow（games repo）
 
+**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　每次接手先讀 [共用技能庫](../../../game-library/README.md) 與 [查閱及歸檔流程](../../../.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔、索引、驗證並同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
+
 **順序固定：① 讀 `docs/GAME_DEV_PROCESS.md` §0 遊戲製作鐵則 → ② 寫階段性規劃 `NN_game/PLAN.md` → ③ 才開始設計。** 再讀根目錄 `CLAUDE.md` 指定的 AGENTS／HANDOFF。本檔只寫「怎麼做」。
 
 ## 0. 一次下令模式（新遊戲或大改版）

@@ -1,0 +1,31 @@
+# 永久共用遊戲技能庫
+
+本庫供《記憶水晶》《勇氣超人》《無盡之戰》《星之旅途》及後續新作共用。GitHub 預設分支是共用版本。每次收件保留原始來源、版本、可用內容和缺口。
+
+**[瀏覽全部技能與範例](BROWSE.md)**　·　[查閱與歸檔鐵則](GUIDE.md)　·　[資料索引](catalog.json)　·　[遊戲參考圖庫](../docs/references/game-images/README.md)
+
+## 從任務找到範例
+
+| 想做的事 | 先看這裡 |
+|---|---|
+| 角色設計、綁骨及動作 | [Character Factory 七份原文](sources/character-factory/) · [八方向規格](records/travel-art09/record.json) · [骨架動畫](../.claude/skills/ozz-animation/SKILL.md) |
+| 鏡頭、地形、材質及取景 | [場景複測](../tools/scene-review/SKILL.md) · [無縫關卡](../docs/references/2026-12-04-brave-guy-seamless-stage-maps.md) · [光影材質](../.claude/skills/threejs-materials-lighting/SKILL.md) |
+| 攻擊節奏、特效與辨識度 | [玩家提供的戰鬥短片](records/battle-video-20261221/asset.mp4) · [命中特效實例](../docs/handoffs/2026-12-08-brave-guy-battle-fx.md) |
+| 卡面、角色立繪、介面 | [星之旅途 26 張參考圖](../04_idle_party/assets/source/pic/reference/README.md) · [立繪修訂](records/travel-portraits/record.json) · [介面摘要](records/travel-ui/record.json) |
+| 新作立項或換人接手 | [遊戲製作流程](../docs/GAME_DEV_PROCESS.md) · [部門對應](../docs/GAME_DEV_PROCESS.md#department-skills) · [最新交接](../docs/HANDOFF.md) |
+
+在倉庫根目錄執行下列命令。只讀查詢不會啟動外部服務。
+
+```sh
+python3 game-library/library.py find "星之旅途 場景 光影"
+node tools/gate/department-skills.mjs game-character "角色 綁骨"
+node tools/gate/department-skills.mjs --check
+```
+
+本專案的 AGENTS.md、CLAUDE.md、game-workflow 及 game-library 要求開工先查。部門工具執行時會自動讀取索引。其他獨立對話須能存取本庫並收到查閱指示。原件或筆記不等於已安裝引擎、可執行外部服務或已驗收玩家端。
+
+## 首次盤點與已知缺口
+
+LIB-01 建立時有 58 份部門技能（含查庫及場景複測），另有 7 份 Character Factory 查閱本。172 筆參考索引含這 7 份、三款作品原參考目錄的 124 個圖片檔、圖庫索引、音效、製作筆記及相關資料。不同分類有重疊，不能加總成獨立素材數。沒有獨立參考圖的遊戲可共用其他作品的技巧，人物與美術仍依各作核准設定。
+
+15 筆收件中有 2 筆可下載原件、10 筆筆記、3 筆待補原件。缺口包括橘衣拳手動作表、角色廣告與核准立繪的原始對話附件，以及 Blender 城堡和 HD-2D 教學的完整材料。社群連結、截圖摘要及外部教學採各筆狀態，不宣稱已保存全部歷史對話。原檔日後取回時新增紀錄連回舊 ID。

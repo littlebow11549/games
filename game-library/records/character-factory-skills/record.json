@@ -1,0 +1,11 @@
+{
+  "id": "character-factory-skills",
+  "date": "2026-12-22",
+  "title": "Character Factory 七份角色製作技能與測試案例",
+  "source": "https://github.com/luccacerfz/character-factory-skills/tree/948b2c0f5717a0bb1afdc9cabbeeb6a888a13a37",
+  "use": "MIT 授權與原文、範例及腳本已保存，排除編譯快取。用於比較綁骨、接地與分鏡檢查。未執行腳本，依專案限制審查外部服務和上傳操作。",
+  "tags": "角色 建模 綁骨 骨架 動作 clips rig 設計 鏡頭 驗收 多角色 匯出",
+  "status": "原件",
+  "file": "asset.zip",
+  "sha256": "75c2b1dad1a23c673bd2f394f79dae43a30934bf392d85b868a1d56602e5eeba"
+}

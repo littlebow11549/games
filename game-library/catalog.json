@@ -1,0 +1,1896 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "path": ".claude/skills/camera-systems/SKILL.md",
+      "git": "444bea00be334631eba34b8c086376c66295a701",
+      "name": "camera-systems",
+      "roles": [
+        "game-style",
+        "game-scene",
+        "game-combat",
+        "game-cinematic",
+        "game-director"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/disciplines/camera-systems. Apache-2.0, unmodified copy.",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖"
+    },
+    {
+      "path": ".claude/skills/create-game-assets/SKILL.md",
+      "git": "c6217f52c1fa979a41d406630ad200728c78b97c",
+      "name": "create-game-assets",
+      "roles": [
+        "game-style",
+        "game-art-intake",
+        "game-character",
+        "game-cinematic",
+        "game-artbook",
+        "game-director"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/disciplines/create-game-assets. Apache-2.0, unmodified copy.",
+      "tags": "角色 動畫 動作 骨架 走路 圖集 立繪"
+    },
+    {
+      "path": ".claude/skills/effekseer/SKILL.md",
+      "git": "22541d44f94feef622302a94908edbe88ad93446",
+      "name": "effekseer",
+      "roles": [
+        "game-vfx"
+      ],
+      "source": "https://github.com/effekseer/EffekseerForWebGL",
+      "tags": "特效 戰鬥 打擊 命中 粒子 副本"
+    },
+    {
+      "path": ".claude/skills/game-art/SKILL.md",
+      "git": "5246d6a9bb6ac00d5a837e614f413f728dcbb758",
+      "name": "game-art",
+      "roles": [
+        "game-style",
+        "game-art-intake",
+        "game-cinematic",
+        "game-ui",
+        "game-artbook",
+        "game-director"
+      ],
+      "source": "https://github.com/sickn33/agentic-awesome-skills",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/game-engine/SKILL.md",
+      "git": "5f705898ab72607a9ee0b378b496d551123a7dab",
+      "name": "game-engine",
+      "roles": [
+        "game-engineering",
+        "game-combat"
+      ],
+      "source": "https://github.com/github/awesome-copilot",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/game-feel/SKILL.md",
+      "git": "2dd1df236afdf076b75efea8ee27bd286915f655",
+      "name": "game-feel",
+      "roles": [
+        "game-character",
+        "game-vfx",
+        "game-cinematic",
+        "game-qa"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/disciplines/game-feel. Apache-2.0, unmodified copy.",
+      "tags": "特效 戰鬥 打擊 命中 粒子 副本"
+    },
+    {
+      "path": ".claude/skills/game-library/SKILL.md",
+      "git": "aa4013c6a6a0e35baee33a7a661f386c203c13ae",
+      "name": "game-library",
+      "roles": [
+        "central-plan",
+        "game-art-intake",
+        "central-release"
+      ],
+      "source": "專案內建或自編",
+      "tags": "企劃 交接 新作 新遊戲 歸檔 技能庫"
+    },
+    {
+      "path": ".claude/skills/game-workflow/SKILL.md",
+      "git": "ac5ba5dca680b18f0dfd4e1334d492d4d0818ce6",
+      "name": "game-workflow",
+      "roles": [
+        "central-plan",
+        "game-engineering",
+        "game-art-intake",
+        "game-qa",
+        "central-release",
+        "game-artbook"
+      ],
+      "source": "專案內建或自編",
+      "tags": "企劃 交接 新作 新遊戲 歸檔 技能庫"
+    },
+    {
+      "path": ".claude/skills/godot-voxel/SKILL.md",
+      "git": "3cde59043cb8b90188250b98f31e15e9f06015f4",
+      "name": "godot-voxel",
+      "roles": [
+        "game-scene"
+      ],
+      "source": "https://github.com/Zylann/godot_voxel",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖"
+    },
+    {
+      "path": ".claude/skills/level-design/SKILL.md",
+      "git": "1dcab88bfed9a7aeb0bc7afa672b1e0c394261bb",
+      "name": "level-design",
+      "roles": [
+        "central-plan",
+        "game-scene",
+        "game-combat",
+        "game-qa"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/disciplines/level-design. Apache-2.0, unmodified copy.",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖"
+    },
+    {
+      "path": ".claude/skills/ozz-animation/SKILL.md",
+      "git": "471a046c44848c030f712d45e1b56e22f9364171",
+      "name": "ozz-animation",
+      "roles": [
+        "game-character"
+      ],
+      "source": "https://github.com/guillaumeblanc/ozz-animation",
+      "tags": "角色 動畫 動作 骨架 走路 圖集 立繪"
+    },
+    {
+      "path": ".claude/skills/performance-optimization/SKILL.md",
+      "git": "b2520760eed18339765aeccf52fb13eb2922541a",
+      "name": "performance-optimization",
+      "roles": [
+        "game-scene",
+        "game-vfx",
+        "game-performance",
+        "game-qa"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/disciplines/performance-optimization. Apache-2.0, unmodified copy.",
+      "tags": "驗收 效能 優化 幀率"
+    },
+    {
+      "path": ".claude/skills/phaser-actions-and-utilities/SKILL.md",
+      "git": "d92b239100644eef9d4970c635988a5ef6f89d66",
+      "name": "phaser-actions-and-utilities",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-animations/SKILL.md",
+      "git": "0d7a3f3b4ca26f50dc9429450946cffa05f96c72",
+      "name": "phaser-animations",
+      "roles": [
+        "game-character"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": "角色 動畫 動作 骨架 走路 圖集 立繪"
+    },
+    {
+      "path": ".claude/skills/phaser-audio-and-sound/SKILL.md",
+      "git": "9e5b6ba34e08b7b9552c839ff53093d63785fa6d",
+      "name": "phaser-audio-and-sound",
+      "roles": [
+        "game-audio"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": "音效 音樂 配樂"
+    },
+    {
+      "path": ".claude/skills/phaser-cameras/SKILL.md",
+      "git": "15c7a4cfc7d5a184af78cb9451d1c3e04e8b7c93",
+      "name": "phaser-cameras",
+      "roles": [
+        "game-scene",
+        "game-vfx",
+        "game-cinematic"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-curves-and-paths/SKILL.md",
+      "git": "fc30828baa690e2f48cce7b94743f3e0c4def832",
+      "name": "phaser-curves-and-paths",
+      "roles": [
+        "game-scene"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-data-manager/SKILL.md",
+      "git": "1727de64c3d83ed0f07fc9a84c0d9a2e230f7aa4",
+      "name": "phaser-data-manager",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-events-system/SKILL.md",
+      "git": "59faa0b40807622cfa808d5b1410cb9206e1c9b9",
+      "name": "phaser-events-system",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-filters-and-postfx/SKILL.md",
+      "git": "970fd8c800082849ea00ef3dc0ce9e2e5fff62e6",
+      "name": "phaser-filters-and-postfx",
+      "roles": [
+        "game-vfx"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-game-object-components/SKILL.md",
+      "git": "daa5a649cdf6e3841e653c8d7963f2ad507332bd",
+      "name": "phaser-game-object-components",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-game-setup-and-config/SKILL.md",
+      "git": "ae2ae1cba119811c87f91498f6bc0a0a0e8c7f82",
+      "name": "phaser-game-setup-and-config",
+      "roles": [
+        "game-style",
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-geometry-and-math/SKILL.md",
+      "git": "f3ee24248464ed87c5fc5cecaa5bcc6a9d972e1e",
+      "name": "phaser-geometry-and-math",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-graphics-and-shapes/SKILL.md",
+      "git": "aeea9534610ebd720ec94be354df61f219d56e88",
+      "name": "phaser-graphics-and-shapes",
+      "roles": [
+        "game-ui"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-groups-and-containers/SKILL.md",
+      "git": "c01b262caf2633cde59d26eb86a1fd5582a8f805",
+      "name": "phaser-groups-and-containers",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-input-keyboard-mouse-touch/SKILL.md",
+      "git": "95753c489ca48ed53b7e1d7d5f04b9b0e2f44e1a",
+      "name": "phaser-input-keyboard-mouse-touch",
+      "roles": [
+        "game-combat",
+        "game-ui"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-loading-assets/SKILL.md",
+      "git": "ed152b3009d29a7082679e94b57a5b128e75534c",
+      "name": "phaser-loading-assets",
+      "roles": [
+        "game-engineering",
+        "game-performance"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-particles/SKILL.md",
+      "git": "0df5c3fb30944855170ed0b3badebe0b6052f82a",
+      "name": "phaser-particles",
+      "roles": [
+        "game-vfx"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": "特效 戰鬥 打擊 命中 粒子 副本"
+    },
+    {
+      "path": ".claude/skills/phaser-physics-arcade/SKILL.md",
+      "git": "dee84cf6ad78a68ed66a7b58702dcb933bded8e8",
+      "name": "phaser-physics-arcade",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-physics-matter/SKILL.md",
+      "git": "66c821f56f396497e244842ccf43bd566fc74599",
+      "name": "phaser-physics-matter",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-render-textures/SKILL.md",
+      "git": "df1450d569390dc3c775440e6c8abdae0ad1e4d4",
+      "name": "phaser-render-textures",
+      "roles": [
+        "game-performance"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-scale-and-responsive/SKILL.md",
+      "git": "41ef306078641cab7a33ab1babdb5a7b9b31de5f",
+      "name": "phaser-scale-and-responsive",
+      "roles": [
+        "game-engineering",
+        "game-ui",
+        "game-director"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": "介面 按鈕 排版 抽卡 字體 直式 手機"
+    },
+    {
+      "path": ".claude/skills/phaser-scenes/SKILL.md",
+      "git": "c90c5e8b26993e6cd726ab8c4f36e4129cbf277d",
+      "name": "phaser-scenes",
+      "roles": [
+        "game-style",
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-sprites-and-images/SKILL.md",
+      "git": "9c06c463def21c4eca9be57b0b493dda05ae3671",
+      "name": "phaser-sprites-and-images",
+      "roles": [
+        "game-character"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-text-and-bitmaptext/SKILL.md",
+      "git": "cbd640562e569349c632c6fc46d4e3457cc90412",
+      "name": "phaser-text-and-bitmaptext",
+      "roles": [
+        "game-cinematic",
+        "game-ui",
+        "game-director"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": "介面 按鈕 排版 抽卡 字體 直式 手機"
+    },
+    {
+      "path": ".claude/skills/phaser-tilemaps/SKILL.md",
+      "git": "c86b9c89ce15211c4f4035fa7cecac48be3d036b",
+      "name": "phaser-tilemaps",
+      "roles": [
+        "game-scene"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-time-and-timers/SKILL.md",
+      "git": "4bf9df6a0c6a7b74e7ef6ddbf96ca4e2355c478a",
+      "name": "phaser-time-and-timers",
+      "roles": [
+        "game-combat"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-tweens/SKILL.md",
+      "git": "ea3d092edb3f266f1bc0fa80a6b2c57973aeb670",
+      "name": "phaser-tweens",
+      "roles": [
+        "game-vfx",
+        "game-cinematic"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-v3-to-v4-migration/SKILL.md",
+      "git": "aecfd05c3c5f6c4860ddc84fada6787251e289c6",
+      "name": "phaser-v3-to-v4-migration",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/phaser-v4-new-features/SKILL.md",
+      "git": "e06a1828337d32cfa78cd9c00b4c89c77a023b07",
+      "name": "phaser-v4-new-features",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "https://github.com/phaserjs/phaser",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/pixel-art-sprites/SKILL.md",
+      "git": "14270824836cf235f3ad385baa51ac66dc6cb106",
+      "name": "pixel-art-sprites",
+      "roles": [
+        "game-art-intake"
+      ],
+      "source": "https://github.com/omer-metin/skills-for-antigravity",
+      "tags": "角色 動畫 動作 骨架 走路 圖集 立繪"
+    },
+    {
+      "path": ".claude/skills/recast-navigation/SKILL.md",
+      "git": "a15812354f69f01cf75e4ee33648e538d9dd2dfd",
+      "name": "recast-navigation",
+      "roles": [
+        "game-scene",
+        "game-combat"
+      ],
+      "source": "https://github.com/recastnavigation/recastnavigation",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖"
+    },
+    {
+      "path": ".claude/skills/sprite-forge/SKILL.md",
+      "git": "803348192bee4c0783991c4212248c9969f52cc0",
+      "name": "sprite-forge",
+      "roles": [
+        "game-art-intake"
+      ],
+      "source": "https://github.com/tdimino/claude-code-minoan",
+      "tags": "角色 動畫 動作 骨架 走路 圖集 立繪"
+    },
+    {
+      "path": ".claude/skills/threejs-3d-generator/SKILL.md",
+      "git": "6d2c230e1b4544496e88c8125b2ed86b407eb1ef",
+      "name": "threejs-3d-generator",
+      "roles": [
+        "game-scene",
+        "game-character"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/threejs-aaa-graphics-builder/SKILL.md",
+      "git": "bfd235b3d2a36becff7f81e8148f4d40b9a313d6",
+      "name": "threejs-aaa-graphics-builder",
+      "roles": [
+        "game-scene",
+        "game-qa",
+        "game-director"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "光影 材質 光照 渲染 貼圖"
+    },
+    {
+      "path": ".claude/skills/threejs-aaa-vfx-builder/SKILL.md",
+      "git": "75be9723d3853399ad6ce98917b0b26bf988cb0e",
+      "name": "threejs-aaa-vfx-builder",
+      "roles": [
+        "game-vfx"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "特效 戰鬥 打擊 命中 粒子 副本"
+    },
+    {
+      "path": ".claude/skills/threejs-audio-generator/SKILL.md",
+      "git": "dfe1b90b1349df44e660b889d3c898d6eeddb81c",
+      "name": "threejs-audio-generator",
+      "roles": [
+        "game-cinematic",
+        "game-audio"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "音效 音樂 配樂"
+    },
+    {
+      "path": ".claude/skills/threejs-debug-profiler/SKILL.md",
+      "git": "15c61a632d496d6ce2d7431490a2d1c97ecc5a6f",
+      "name": "threejs-debug-profiler",
+      "roles": [
+        "game-performance",
+        "game-qa"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "驗收 效能 優化 幀率"
+    },
+    {
+      "path": ".claude/skills/threejs-game-director/SKILL.md",
+      "git": "ac254173caac798f5e558be5154e7220768e0390",
+      "name": "threejs-game-director",
+      "roles": [
+        "central-plan",
+        "game-director"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "企劃 交接 新作 新遊戲 歸檔 技能庫"
+    },
+    {
+      "path": ".claude/skills/threejs-game-ui-designer/SKILL.md",
+      "git": "2a18ac520562b3678f955db7acd2640ec0ef7ce1",
+      "name": "threejs-game-ui-designer",
+      "roles": [
+        "game-cinematic",
+        "game-ui",
+        "game-director"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "介面 按鈕 排版 抽卡 字體 直式 手機"
+    },
+    {
+      "path": ".claude/skills/threejs-gameplay-systems/SKILL.md",
+      "git": "cf8a3c050efa8e7dae0db2b26d9860d397e62674",
+      "name": "threejs-gameplay-systems",
+      "roles": [
+        "game-style",
+        "game-engineering",
+        "game-combat"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "特效 戰鬥 打擊 命中 粒子 副本"
+    },
+    {
+      "path": ".claude/skills/threejs-gltf-loading/SKILL.md",
+      "git": "7883324c032ecc321de967abed44b4c6f997a2c1",
+      "name": "threejs-gltf-loading",
+      "roles": [
+        "game-scene",
+        "game-character",
+        "game-performance"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/web-engines/threejs-gltf-loading. Apache-2.0, unmodified copy.",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/threejs-image-generator/SKILL.md",
+      "git": "4970ef960dac2b1a16af4e0acf1135892348be21",
+      "name": "threejs-image-generator",
+      "roles": [
+        "game-style",
+        "game-art-intake"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": ""
+    },
+    {
+      "path": ".claude/skills/threejs-materials-lighting/SKILL.md",
+      "git": "eed4ebb4d406587d0f18cbbeb9f196bfe5f7f9a2",
+      "name": "threejs-materials-lighting",
+      "roles": [
+        "game-scene",
+        "game-vfx"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/web-engines/threejs-materials-lighting. Apache-2.0, unmodified copy.",
+      "tags": "光影 材質 光照 渲染 貼圖"
+    },
+    {
+      "path": ".claude/skills/threejs-qa-release/SKILL.md",
+      "git": "608797aaf1863a56c7609da0ea2200597e5c1fb3",
+      "name": "threejs-qa-release",
+      "roles": [
+        "game-engineering",
+        "game-qa",
+        "central-release"
+      ],
+      "source": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "tags": "驗收 效能 優化 幀率"
+    },
+    {
+      "path": ".claude/skills/threejs-scene-setup/SKILL.md",
+      "git": "2cfed4b40b23606eb0d7e8a7316d8cd7227f1956",
+      "name": "threejs-scene-setup",
+      "roles": [
+        "game-engineering"
+      ],
+      "source": "Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (commit 38c4a02), skills/web-engines/threejs-scene-setup. Apache-2.0, unmodified copy.",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖"
+    },
+    {
+      "path": ".claude/skills/web-games/SKILL.md",
+      "git": "f35d8c7c18584a612a58975965fa5c6f9e773b6a",
+      "name": "web-games",
+      "roles": [
+        "central-plan",
+        "game-engineering",
+        "game-audio",
+        "game-performance"
+      ],
+      "source": "https://github.com/sickn33/agentic-awesome-skills",
+      "tags": ""
+    },
+    {
+      "path": "tools/scene-review/SKILL.md",
+      "git": "4ed5c7a0c6f77741c9c48d131d886a7dba66b831",
+      "name": "scene-review",
+      "roles": [
+        "game-scene",
+        "game-qa",
+        "game-director"
+      ],
+      "source": "https://github.com/0xCodez/astra-3d-studio",
+      "tags": "場景 地圖 地形 遠征 鏡頭 構圖 光影 材質 光照 渲染 貼圖 驗收 效能 優化 幀率"
+    }
+  ],
+  "records": [
+    {
+      "path": "game-library/records/art-pipeline/record.json",
+      "git": "6e11ad6789c8cb9b35ecbdf19015387a8569d99e",
+      "id": "art-pipeline",
+      "date": "2026-12-02",
+      "title": "AI 遊戲美術四步與圖集驗收",
+      "source": "https://x.com/leviwoyun/status/2128096648194887969",
+      "use": "參照 docs/references/2026-12-02-ai-game-art-4-steps.md。記錄配色、材質、圖集及小尺寸驗收。",
+      "tags": "美術 配色 圖集 圖示",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/astra/record.json",
+      "git": "b2a7ad119447140887d18601ad2d2f702e956afc",
+      "id": "astra",
+      "date": "2026-12-22",
+      "title": "Astra 3D Studio 與 VIS-01",
+      "source": "https://x.com/jackmudr/status/2134887958281179548",
+      "use": "將固定時間取景、同幀材質對照和實拍複測接入 tools/scene-review。上游固定於 0xCodez/astra-3d-studio 的 b1f6e03f1998638f107052914a944d4f29623158。",
+      "tags": "光影 場景 灰模 鏡頭 Astra 驗收 物理",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/battle-video-20261221/record.json",
+      "git": "531c9f97c2146fb7981dca82517aadbabf5bb412",
+      "asset": "game-library/records/battle-video-20261221/asset.mp4",
+      "id": "battle-video-20261221",
+      "date": "2026-12-21",
+      "title": "放置 RPG 戰鬥演出與切換英雄",
+      "source": "玩家提供影片 getmyfb.com_1797526516399.mp4",
+      "use": "23 秒。比對開場技能特寫、面積攻擊落點、隊伍站位、傷害字密度與底部技能列。只研究機制與節奏。",
+      "tags": "星之旅途 戰鬥 副本 動畫 演出 特效 命中 技能 影片",
+      "status": "原件",
+      "file": "asset.mp4",
+      "sha256": "241825b2e825d78ab891f8fe764f8b7903e1c30362ab6b2d44043476457645e0"
+    },
+    {
+      "path": "game-library/records/blender-castle/record.json",
+      "git": "d04956cf91091995338c56d764baf2b93565027a",
+      "id": "blender-castle",
+      "date": "2026-12-08",
+      "title": "Lummox 日本城堡與 HD-2D 場景教學",
+      "source": "玩家提供的 X 截圖與 YouTube 教學畫面",
+      "use": "見 2026-12-08-ai-3d-scene-pipelines。截圖研究可讀，原貼影片和完整字幕未歸檔。",
+      "tags": "場景 建模 Blender 城堡",
+      "status": "待補原件",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/blender-mcp/record.json",
+      "git": "62e88400ee50cc10b4077901accaf75ef4a01a94",
+      "id": "blender-mcp",
+      "date": "2026-12-08",
+      "title": "Blender 場景工具與整合研究",
+      "source": "https://github.com/ahujasid/mcp-for-blender",
+      "use": "保留當時讀到的 README 重點，未安裝服務，見 2026-12-08-ai-3d-scene-pipelines。",
+      "tags": "場景 地圖 Blender 建模",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/character-factory-skills/record.json",
+      "git": "dac2b5343fe6eab5ce9e5df0ee168106b24e1d3a",
+      "asset": "game-library/records/character-factory-skills/asset.zip",
+      "id": "character-factory-skills",
+      "date": "2026-12-22",
+      "title": "Character Factory 七份角色製作技能與測試案例",
+      "source": "https://github.com/luccacerfz/character-factory-skills/tree/948b2c0f5717a0bb1afdc9cabbeeb6a888a13a37",
+      "use": "MIT 授權與原文、範例及腳本已保存，排除編譯快取。用於比較綁骨、接地與分鏡檢查。未執行腳本，依專案限制審查外部服務和上傳操作。",
+      "tags": "角色 建模 綁骨 骨架 動作 clips rig 設計 鏡頭 驗收 多角色 匯出",
+      "status": "原件",
+      "file": "asset.zip",
+      "sha256": "75c2b1dad1a23c673bd2f394f79dae43a30934bf392d85b868a1d56602e5eeba"
+    },
+    {
+      "path": "game-library/records/character-factory/record.json",
+      "git": "98b24b04e462652824930ba175b077b03b968b81",
+      "id": "character-factory",
+      "date": "2026-12-09",
+      "title": "Ossuary 角色與 3D 製作流程",
+      "source": "https://x.com/luccacerf/status/2130316523051069738",
+      "use": "參見 2026-12-09-claude-fal-tripo-pipeline。原影片未存，技能專案來源為 luccacerfz/character-factory-skills。",
+      "tags": "角色 生成 模型 Tripo 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/hollowcore/record.json",
+      "git": "1cf0c44584fbb65679c89f4c508932f1c87ab90a",
+      "id": "hollowcore",
+      "date": "2026-12-09",
+      "title": "Hollowcore 俯視射擊與程序地圖",
+      "source": "https://x.com/kevin_t_ngo/status/2130000845865697423",
+      "use": "參見 2026-12-09-hollowcore-fal-anime-shooter。已保存畫面研究，沒有原始工程。",
+      "tags": "地圖 俯視 射擊 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/music-rock/record.json",
+      "git": "c524e8dae7adfb1dab302b3a4319708e9966c7af",
+      "id": "music-rock",
+      "date": "2026-11-15",
+      "title": "搖滾配樂參考",
+      "source": "https://youtu.be/UVZZEjnWn38",
+      "use": "曲風及清單記錄見 2026-11-15-game02-music-v3-rock。未收錄第三方錄音。",
+      "tags": "勇氣超人 配樂 音樂",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/perspective/record.json",
+      "git": "e9a426ec0bed14acdbdf2a084d0b5da2e2bd3ce7",
+      "id": "perspective",
+      "date": "2026-12-09",
+      "title": "行走路線與透視",
+      "source": "https://x.com/henrik_gombos/status/2130388006540628048",
+      "use": "取景與路線研究，見 2026-12-09-brave-guy-walk-route-perspective。",
+      "tags": "勇氣超人 鏡頭 場景 路線",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/recruit/record.json",
+      "git": "f5dbf502db22156d024f52db2c9873279ace01fc",
+      "id": "recruit",
+      "date": "2026-12-15",
+      "title": "放置七騎士及抽卡演出研究入口",
+      "source": "星之旅途工單 00、12 與 2026-12-15-star-journey-expeditions",
+      "use": "見工單與研究交接。兩個模擬器 GitHub 來源在原報告，僅作節奏及揭曉流程參考。",
+      "tags": "星之旅途 抽卡 招募 動畫 演出",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/travel-art09/record.json",
+      "git": "3d9ee9c5501b8b7055066e47af8e74a89971a75e",
+      "id": "travel-art09",
+      "date": "2026-12-22",
+      "title": "ART-09 八方向拳擊動作範本",
+      "source": "星之旅途對話的橘衣拳手圖集",
+      "use": "每列一個方向，每排八格。待機、蓄力、出拳、命中停留、收勢、回待機。按武器與慣用手重新分鏡，沿用角色腳底錨點。保留動作規格，缺獨立原圖。",
+      "tags": "星之旅途 動作 八方向 動畫 圖集 骨架",
+      "status": "待補原件",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/travel-land/record.json",
+      "git": "935035ee6e4acbcff43abb53ad42b678b7991620",
+      "id": "travel-land",
+      "date": "2026-12-22",
+      "title": "驛站、主視覺、限定武器與遠征地圖",
+      "source": "玩家對話截圖的去識別化設計摘要",
+      "use": "繼續遠征置中。驛站圖示跟隨底部導航語言。薩樂克構圖對齊手機，三神僅限評測。武器背景使用多層光影突出稀有度。遠征分遠中近景，處理道路紋理、腳影與角色遮擋。",
+      "tags": "星之旅途 遠征 場景 地圖 武器 材質 驛站 光影",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/travel-portraits/record.json",
+      "git": "06f7062f58145af39748ca3fdb4ca1d2f6d70fcc",
+      "id": "travel-portraits",
+      "date": "2026-12-22",
+      "title": "Flyff 廣告與星宮立繪修訂",
+      "source": "星之旅途玩家提供角色廣告、通過的星杖立繪及看板娘圖",
+      "use": "廣告只作構圖參考。最新決議優先，保留梨栖原版，以星宮自然身形、細線條與藍金裝飾作風格方向，避免突然變成 Q 版。對齊 1024 × 1536 的直式大圖與主體焦點。廣告原圖待補。",
+      "tags": "星之旅途 角色 立繪 看板娘 美術 Flyff",
+      "status": "待補原件",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/travel-ui/record.json",
+      "git": "d07f1f5c378ab2e599fc4de6e3c41e99b1b840cf",
+      "id": "travel-ui",
+      "date": "2026-12-22",
+      "title": "抽卡、圖鑑與養成介面範例",
+      "source": "玩家對話截圖的去識別化設計摘要",
+      "use": "直式介面，角色大圖等比填滿且保留臉部，常駐與限定池共用版型，揭曉與結果列等寬，重點強調 SSR 以上。圖示隨文字色，深底按鈕和停用字要可辨讀。人物詳情左右滑動，裝備列獨立滑動。",
+      "tags": "星之旅途 抽卡 介面 圖示 排版 大圖 手機 直式",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    }
+  ],
+  "references": [
+    {
+      "path": "02_brave_guy/assets/_alternate/audio-unused/sfx/brave_guy_sfx22_combat_hit_user.wav",
+      "git": "4620498789bddcced8fd07b4d9676cad8e19843b",
+      "title": "brave_guy_sfx22_combat_hit_user.wav",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/records/brave_guy_record21_p0_3d_reference_delivery.json",
+      "git": "ba2f299a69025f22217e4e1bf2e4bc3a163742ac",
+      "title": "brave_guy_record21_p0_3d_reference_delivery.json",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/records/brave_guy_record22_p0_3d_reference_prompts.md",
+      "git": "484e7a998469c66a44f6cf4fa905140fde897e20",
+      "title": "P0 single-view reference prompts",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/records/brave_guy_record27_p1_3d_reference_delivery.json",
+      "git": "6f71ae04b65e3f4b188a30c318b06d42dcc30e8d",
+      "title": "brave_guy_record27_p1_3d_reference_delivery.json",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/records/brave_guy_record28_p1_3d_reference_prompts.md",
+      "git": "ce327231398bd8c5d1389d3b93d6d8f422abada3",
+      "title": "P1 單視角建模參考暫稿：實際提示詞",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference01_braveguy_cover_back.jpg",
+      "git": "8bc9de40708f94fcfb295ed931b77c5730f3e026",
+      "title": "brave_guy_reference01_braveguy_cover_back.jpg",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference02_braveguy_cover_front.jpg",
+      "git": "c68ccf28d86dead4e3c8c038b6ed25cdf8dd2398",
+      "title": "brave_guy_reference02_braveguy_cover_front.jpg",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference03_braveguy_folaidi.png",
+      "git": "da8d2cb1347d62311523c493207a55d20dae6a31",
+      "title": "brave_guy_reference03_braveguy_folaidi.png",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference04_braveguy_ganqiaolong_full.png",
+      "git": "d83582d13fa72bf14be6c65555b16156bbddb7d2",
+      "title": "brave_guy_reference04_braveguy_ganqiaolong_full.png",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png",
+      "git": "77788b2ad131e0a2ce729d66d3bb808470507166",
+      "title": "brave_guy_reference05_braveguy_ganqiaolong_initial_mid.png",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference06_braveguy_jiasen.png",
+      "git": "3d9c547ceda1a4f34843ff552ab9a9eb8f05aef8",
+      "title": "brave_guy_reference06_braveguy_jiasen.png",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/pic/reference/brave_guy_reference07_sheet_layout_example.webp",
+      "git": "cbdbd6dfb7701baae9b42e21a5f91558fdd51a64",
+      "title": "brave_guy_reference07_sheet_layout_example.webp",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/sfx/brave_guy_sfx10_boss_defeat_ko_user.wav",
+      "git": "455c22d220b834da3a0fc46a415f96e044eced2e",
+      "title": "brave_guy_sfx10_boss_defeat_ko_user.wav",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "02_brave_guy/assets/source/sfx/brave_guy_sfx175_victory_human_cheer_user.wav",
+      "git": "e75ac392dd3b2fb3376d0b1cc959c9811115438c",
+      "title": "brave_guy_sfx175_victory_human_cheer_user.wav",
+      "game": "勇氣超人"
+    },
+    {
+      "path": "03_endless_war/assets/records/ar051_screen_refs_2026-12-11/06_combat_hud.jpg",
+      "git": "acf511690df1be111e460a9201afc917281daf7a",
+      "title": "06_combat_hud.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/records/ar051_screen_refs_2026-12-11/08_blessing.jpg",
+      "git": "713178c67c2d58b0e38aaaaef22ea23df5e84696",
+      "title": "08_blessing.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/records/ar051_screen_refs_2026-12-11/09_boss.jpg",
+      "git": "a0b7a7c63432ab694e58b7e9da3098186e0b7634",
+      "title": "09_boss.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/records/ar051_screen_refs_2026-12-11/12_combat_landscape.jpg",
+      "git": "9786333849d65bcdccd08a0ff63d9cd9665bb0a5",
+      "title": "12_combat_landscape.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/records/ar051_screen_refs_2026-12-11/13_kaiju_clash.jpg",
+      "git": "517f80455e73c0519490263160e9f749e18d05e9",
+      "title": "13_kaiju_clash.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/runtime/audio/sfx/cinema/sfx_start_action_user.mp3",
+      "git": "8ec1440e2370c0630ca9bcf78d9cdc451c68a36c",
+      "title": "sfx_start_action_user.mp3",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/album-covers.md",
+      "git": "19597d171260dba276e6b115a0d295c982d5224d",
+      "title": "《無盡之戰》專輯封面：美術風格的主要參考",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/cutin-approved/weiyan-bifang-fentian-user.png",
+      "git": "8a353cdf761d8f382c9df51e7ca7298fd5d462c2",
+      "title": "weiyan-bifang-fentian-user.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_ar034_covers_native.zip",
+      "git": "1612bf2153a0113c0a727140f4f12b10cf720a24",
+      "title": "endless_war_ar034_covers_native.zip",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_ar034_v2_native.zip",
+      "git": "e14320fdd42e32c5a489ec1cde5f4a222d43bde0",
+      "title": "endless_war_ar034_v2_native.zip",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover00_contact-sheet.jpg",
+      "git": "72bf6cfcf81ccace48ba92a0a0dbfdcfc7c592d8",
+      "title": "endless_war_cover00_contact-sheet.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover02.jpg",
+      "git": "120fa7b8b9d427738634845048d3b826c8ad22d3",
+      "title": "endless_war_cover02.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover03.jpg",
+      "git": "53e32354004c9841ff2bb2108b6ac25e6ea4bb90",
+      "title": "endless_war_cover03.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover04.jpg",
+      "git": "2b89de47664d61b524770f52f669421159cce045",
+      "title": "endless_war_cover04.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover05.jpg",
+      "git": "ee49b0487907192a6f78cc1041ee23851b151542",
+      "title": "endless_war_cover05.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover06.jpg",
+      "git": "7526f6bc89e77d35cdc1220eafe3feb585eae839",
+      "title": "endless_war_cover06.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover07.jpg",
+      "git": "c2e3316dfe18c0861216694d0070d2361df8069e",
+      "title": "endless_war_cover07.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover08.jpg",
+      "git": "3a283bf9d104e8e20c08d158eb375d12a96128a4",
+      "title": "endless_war_cover08.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover09.jpg",
+      "git": "ef17adc7ba0861d7727220a1ec7565fcd5b88dd0",
+      "title": "endless_war_cover09.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover10.jpg",
+      "git": "967845a5f321b8e11cd225da8bf96da21b3cfc82",
+      "title": "endless_war_cover10.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover11.jpg",
+      "git": "46df8e3aab7ddaa8e36681f73254a1450c1874d8",
+      "title": "endless_war_cover11.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover12.jpg",
+      "git": "9bf67a7687df73b359835990020103a50553107f",
+      "title": "endless_war_cover12.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover13.jpg",
+      "git": "e8e18a89e6e6064ca53d2666b24c02cec807123a",
+      "title": "endless_war_cover13.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover14.jpg",
+      "git": "3216fd364ab0d3759bb35e7fcf9df2a1bd89a9f9",
+      "title": "endless_war_cover14.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover15.jpg",
+      "git": "d048b2a91916810d1791043efd1e31580fd0942a",
+      "title": "endless_war_cover15.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover16.jpg",
+      "git": "50261d18f008e62055a63ce1da0b09265a61887f",
+      "title": "endless_war_cover16.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover17.jpg",
+      "git": "21e7eff1b9952f813c89f5647c1c449455645804",
+      "title": "endless_war_cover17.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover18.jpg",
+      "git": "7c5e680846503dee88c5b88c4a34dc92fab90c0b",
+      "title": "endless_war_cover18.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover19.jpg",
+      "git": "e2f8376d9122ff6fd6f9e75e17c5d3a21dba6657",
+      "title": "endless_war_cover19.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover20.jpg",
+      "git": "654e7441086628142f46204427f71d31221b9c7c",
+      "title": "endless_war_cover20.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover21.jpg",
+      "git": "f236d2d341e49402d7130a28e131638bcf9da6ee",
+      "title": "endless_war_cover21.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover22.jpg",
+      "git": "336a035c71f4dcc2a8a11f298c766c76955df639",
+      "title": "endless_war_cover22.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover23.jpg",
+      "git": "9ba10039c2d63ee17b95ad0283f4e8ce18e36582",
+      "title": "endless_war_cover23.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover24.jpg",
+      "git": "4cada9392b940040adb415dd7ce1e283576ceca8",
+      "title": "endless_war_cover24.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover25.jpg",
+      "git": "a18fc9c21fac1682e255331095e37bbbab3001cb",
+      "title": "endless_war_cover25.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover26.jpg",
+      "git": "154aa4c9033cf2bb2e5e98c98f878f4214f8df0d",
+      "title": "endless_war_cover26.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover27.jpg",
+      "git": "da8d269b886a8cfa6eb50c9dfc005e98b4022dd0",
+      "title": "endless_war_cover27.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover28.jpg",
+      "git": "4da51ab2180478a38ff5e649cf7b909cd186c909",
+      "title": "endless_war_cover28.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover29.jpg",
+      "git": "24cc77497a729b2ed72ea4775fe60968125b1415",
+      "title": "endless_war_cover29.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover30.jpg",
+      "git": "521ed6e85d24c203ade9062e5a81d4a78f4c5934",
+      "title": "endless_war_cover30.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover32.jpg",
+      "git": "41853621a6aa6693c58b3ddbb4c8b57c916e1ca5",
+      "title": "endless_war_cover32.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell.png",
+      "git": "e0eaae51796d0438b83462dd9b1879842498ae9c",
+      "title": "endless_war_cover33_bronze-bell.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover33_bronze-bell_v2.png",
+      "git": "3ef2561b4bc89a9f4e668854b699b08732109b8f",
+      "title": "endless_war_cover33_bronze-bell_v2.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover33b_sky.png",
+      "git": "1b722b28cb921e7d612a56c797ef85fdfceedee8",
+      "title": "endless_war_cover33b_sky.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang.png",
+      "git": "8bb2b3a39170b89c201cf7a29e841540c18cc72a",
+      "title": "endless_war_cover34_dijiang.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover34_dijiang_v2.png",
+      "git": "7b1c5068e3d989f8155ec0957091f771d9982aae",
+      "title": "endless_war_cover34_dijiang_v2.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover34b_bifang.png",
+      "git": "0286cfe063cdf89edac8b6bd304619c7ee97f63a",
+      "title": "endless_war_cover34b_bifang.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover34b_bifang_concept.png",
+      "git": "564ed4df3c12c752cce4891cab9eb43beda2674d",
+      "title": "endless_war_cover34b_bifang_concept.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover34c_bifang_hymn.png",
+      "git": "40e5c50c93d829b8517ccb95c69a64f1b16410e2",
+      "title": "endless_war_cover34c_bifang_hymn.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen.png",
+      "git": "dcdd3a4d1de63f4306a9aa99f972eac8116f2568",
+      "title": "endless_war_cover35_nishen.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_cover35_nishen_v2.png",
+      "git": "e82f828f3448d56834bd564f7b121c83984d1356",
+      "title": "endless_war_cover35_nishen_v2.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference01_hades_combat-camera.jpg",
+      "git": "f426bf64e389e1d7020ec7e8a8603d9a2634c0ba",
+      "title": "endless_war_reference01_hades_combat-camera.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference02_hades_boss-arena.jpg",
+      "git": "ebccab24a1f9a78fa82132aaebaf9824cd800c28",
+      "title": "endless_war_reference02_hades_boss-arena.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference03_zzz_squad-switch-combat.jpg",
+      "git": "d40170575fcd026f5de379ad550bf8c46ab23d77",
+      "title": "endless_war_reference03_zzz_squad-switch-combat.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference04_children-of-morta_room-objective.jpg",
+      "git": "af06bea208c9ed6e7bab405e2634113cd93895e2",
+      "title": "endless_war_reference04_children-of-morta_room-objective.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference05_ravenswatch_boss-telegraph.jpg",
+      "git": "631c70fed66a042372d7141cf5b02128238a6351",
+      "title": "endless_war_reference05_ravenswatch_boss-telegraph.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference06_zzz_anime-city-character.jpg",
+      "git": "6fea22db82e79f6d87aeac8a27fe3eb5c6322424",
+      "title": "endless_war_reference06_zzz_anime-city-character.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference07_nier-automata_ruined-city.jpg",
+      "git": "4f91e26ec62625adcb07bae3be3c65ac2447c8bb",
+      "title": "endless_war_reference07_nier-automata_ruined-city.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference08_black-myth-wukong_giant-beast.jpg",
+      "git": "c9826d838d5e30a5323801e8094b85ddb7f7488c",
+      "title": "endless_war_reference08_black-myth-wukong_giant-beast.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference09_greybox_combat-room.jpg",
+      "git": "5a1d3cd3329e17da0d3a373be8dca62774fa8e6f",
+      "title": "endless_war_reference09_greybox_combat-room.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference10_greybox_team-ult.jpg",
+      "git": "2b821f83afbea195cdeb9ff273517373a43d4bb8",
+      "title": "endless_war_reference10_greybox_team-ult.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference11_greybox_boss-room.jpg",
+      "git": "32046f0d1f289b569e6c7087cea6cdc33fc55bf2",
+      "title": "endless_war_reference11_greybox_boss-room.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference12_greybox_portrait_combat-room.jpg",
+      "git": "53f8b60c9d82d3637e32da9737e307843bc5261f",
+      "title": "endless_war_reference12_greybox_portrait_combat-room.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference13_greybox_portrait_team-ult.jpg",
+      "git": "56ba5b5147c2ba7f34c70dcc4916ece639511876",
+      "title": "endless_war_reference13_greybox_portrait_team-ult.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/endless_war_reference14_greybox_portrait_boss-room.jpg",
+      "git": "069077a68b1f85a491599cde31aed6deea00c7e3",
+      "title": "endless_war_reference14_greybox_portrait_boss-room.jpg",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/loading-approved/01-deployment-briefing-reference.png",
+      "git": "3d149e9da45e81cd145cf8d2737cd02b9c5ca144",
+      "title": "01-deployment-briefing-reference.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/loading-approved/02-loading-screen-approved-reference.png",
+      "git": "daaeb6332e23ff26ccc666896b43a495f5352026",
+      "title": "02-loading-screen-approved-reference.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover40_op.png",
+      "git": "1b680e635e6bd273345e3b7e4adecc3990812f3b",
+      "title": "endless_war_cover40_op.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover41_title.png",
+      "git": "38be3adfa43ae6d3524d4add3ca51fab69889abe",
+      "title": "endless_war_cover41_title.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover42_base.png",
+      "git": "72160bd80264fa7446d94f8bb71dad9ab982681e",
+      "title": "endless_war_cover42_base.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover43_map.png",
+      "git": "ba850f6725d5fc1049fdfe6ac80593bcafbb9453",
+      "title": "endless_war_cover43_map.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover44_briefing.png",
+      "git": "5531970450a0e3a9e7891fcd0be0d40f3267a991",
+      "title": "endless_war_cover44_briefing.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover45_z1-explore.png",
+      "git": "0a414012d57f0b8389af5ac5728ff24aa42433d0",
+      "title": "endless_war_cover45_z1-explore.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover46_z1-combat.png",
+      "git": "0ac8cf83f7be5a9f54defbeb88ee217a04a91388",
+      "title": "endless_war_cover46_z1-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover47_rest.png",
+      "git": "d2e749d14e6a15248cc9b86bf2192f78093c4cbe",
+      "title": "endless_war_cover47_rest.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover48_boss-intro.png",
+      "git": "83e14e011670003c93d61059585dd1b5a288dd0d",
+      "title": "endless_war_cover48_boss-intro.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover49_b0-miniboss.png",
+      "git": "df4765f6a6b016af19c8f00d0f39913e7935d1aa",
+      "title": "endless_war_cover49_b0-miniboss.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover50_win.png",
+      "git": "f067f929c44f0d91922359a1e05a4b2d98ad69c0",
+      "title": "endless_war_cover50_win.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover51_lose.png",
+      "git": "5eaef3085972853f04fc64bcd3f483ee67100ce0",
+      "title": "endless_war_cover51_lose.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover52_result.png",
+      "git": "c4738f09355dffd22fb997346730fe71fec5ea31",
+      "title": "endless_war_cover52_result.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover53_elite.png",
+      "git": "952e23f5a8bbfc4d4ed6d14706e1d9cb4e55dc40",
+      "title": "endless_war_cover53_elite.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover54_b1-zhuyan.png",
+      "git": "0cb9a6e396532bd2c7c06cac24d183f11181ff58",
+      "title": "endless_war_cover54_b1-zhuyan.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover55_s-humanity.png",
+      "git": "b7ac9f0f559aad83bfd46c39438bf62e2a7dea3b",
+      "title": "endless_war_cover55_s-humanity.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover56_z2-explore.png",
+      "git": "be04964441011b43b9472f33e397f5b15f8e8da7",
+      "title": "endless_war_cover56_z2-explore.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover57_z2-combat.png",
+      "git": "4b5e2fadb5afc989d6bad7a2afc1b8c23829cde1",
+      "title": "endless_war_cover57_z2-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover58_s-bond.png",
+      "git": "832b14ed79fdf530d64553b16a4844d5c7a76168",
+      "title": "endless_war_cover58_s-bond.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover59_b2-xiangliu.png",
+      "git": "ae85011ee5834166ff2be0dbac82ef03528ce51b",
+      "title": "endless_war_cover59_b2-xiangliu.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover60_z3-explore.png",
+      "git": "09818d3749d67aebd8f069adf2f35798668c25d7",
+      "title": "endless_war_cover60_z3-explore.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover61_z3-combat.png",
+      "git": "aaa8c3afe40da26136cb93fbf60d9e82bcbfca96",
+      "title": "endless_war_cover61_z3-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover62_b3-kui.png",
+      "git": "f930331791a6a67ffe6881d1471027bc1c92bbaf",
+      "title": "endless_war_cover62_b3-kui.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover63_z4-explore.png",
+      "git": "cb04a563dee5a45104c887a6d5f51c33d56d7fdf",
+      "title": "endless_war_cover63_z4-explore.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover64_z4-combat.png",
+      "git": "6c397b25940c9f32c7490a50e4112f50b344836e",
+      "title": "endless_war_cover64_z4-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover65_b4-paoxiao.png",
+      "git": "7bef5fb38161cca3d1176bb2fc945c75295c5bdf",
+      "title": "endless_war_cover65_b4-paoxiao.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover66_z5-explore.png",
+      "git": "854f77a3f3016f6f5f2833600bece0322551c1f8",
+      "title": "endless_war_cover66_z5-explore.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover67_z5-combat.png",
+      "git": "2b3ef465ebfdf1098fdcd6d53be1b700e6413330",
+      "title": "endless_war_cover67_z5-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover68_s-sacrifice.png",
+      "git": "58d37468288812f71c4460f48093eb78d12918a1",
+      "title": "endless_war_cover68_s-sacrifice.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover69_b5-zhulong.png",
+      "git": "421ab8ce3804518bbb4e2e49ebe986b895e11e6f",
+      "title": "endless_war_cover69_b5-zhulong.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover72_z6-combat.png",
+      "git": "459fadd170467d4be85d12d8f609fda0dc497dbe",
+      "title": "endless_war_cover72_z6-combat.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/music-covers/endless_war_cover74_ed.png",
+      "git": "4a7b1741d7300d5f19f22d3bcd84610a1d4a3acc",
+      "title": "endless_war_cover74_ed.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/reference/reference-board.md",
+      "git": "584459a56a2986dd8eb17c8b08d0a850734dccba",
+      "title": "《無盡之戰》參考畫面板（確認期）",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/sheet/endless_war_sheet19_giant-bifang_model-reference_v01.png",
+      "git": "6a9e2671f8a1e48a7edf033bd10bdd2edb3637ee",
+      "title": "endless_war_sheet19_giant-bifang_model-reference_v01.png",
+      "game": "無盡之戰"
+    },
+    {
+      "path": "04_idle_party/assets/records/idle_party_game-references.json",
+      "git": "deb3b17235e5db9197a7fbb995db3cfbb2cda7d9",
+      "title": "idle_party_game-references.json",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/01-locket.png",
+      "git": "eaa418a4720c172d1db01774a988e3c835b5cde5",
+      "title": "01-locket.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/02-desktop-h5.png",
+      "git": "a3ae909702cc5bc4bb6d6af33b19b35052c36b67",
+      "title": "02-desktop-h5.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/03-articuno.png",
+      "git": "2b7d753ee2356768a7c74b79cb77f54803d5f6ea",
+      "title": "03-articuno.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/04-eden-republic.png",
+      "git": "0e82b0b1cae96b8a18fdab9592fab25939f24062",
+      "title": "04-eden-republic.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/05-eden-deck.png",
+      "git": "dfa8a511e4fe08ea65cb08e2ae04414163883b48",
+      "title": "05-eden-deck.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/06-eden-shop.png",
+      "git": "be3d61b5af83ca0fd3a756abee048ae12564f9f5",
+      "title": "06-eden-shop.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/07-onmyodo-deck.png",
+      "git": "d84481aa317a30d3b0625f51ffff373ee5ccce92",
+      "title": "07-onmyodo-deck.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/08-eden-alien.png",
+      "git": "2b744d09775347ecc4c988798c6baafe204ec8d6",
+      "title": "08-eden-alien.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/10-eden-alien-detail.png",
+      "git": "64b99c1c0ac12f2681e4c2fa7ac0220332c28bfc",
+      "title": "10-eden-alien-detail.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/11-thin-nav.png",
+      "git": "9de89e74c2e5deb5ff1047a500c2901d942f0080",
+      "title": "11-thin-nav.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/12-yellow-circle.png",
+      "git": "8451f7fcd9a1ac576caf81f5357118d023017e8b",
+      "title": "12-yellow-circle.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/13-comic-wedge.png",
+      "git": "07f275c86f32abd4f0d551b1cf386a70fa514620",
+      "title": "13-comic-wedge.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/14-fantasia.png",
+      "git": "85ea96c0c074fc7718548711b42c3c6b265eacc6",
+      "title": "14-fantasia.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/15-z-stone.png",
+      "git": "2e2c61a9c31209ca04af63df6b247d932bead710",
+      "title": "15-z-stone.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/16-blue-continue.png",
+      "git": "95e72c230ce30c0d5c126b8f556c56887dd5ec90",
+      "title": "16-blue-continue.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/17-pink-type.png",
+      "git": "629dc494547784072f464d0172463958aa443932",
+      "title": "17-pink-type.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/18-goal.png",
+      "git": "5bf67c204be20ee67c055a26c48483eec93ee8ce",
+      "title": "18-goal.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/19-soundtrack.png",
+      "git": "4db18b799d35ba09e859eab8d69318eceba95137",
+      "title": "19-soundtrack.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/20-atropos.png",
+      "git": "7ff3fc8101dbd5ab9714ada4218b09320b1a8e41",
+      "title": "20-atropos.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/21-mechanic.png",
+      "git": "7dce2c4220dacdd8c8ffddbc251d4dd8acd8f658",
+      "title": "21-mechanic.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/22-hathor.png",
+      "git": "05d3ba241d2377f12d52a2df0695a1f2eb89d953",
+      "title": "22-hathor.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/23-duck-rock.png",
+      "git": "52a893e7c87aa1bf37f34fa1e07c07ca36674d20",
+      "title": "23-duck-rock.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/24-fashion-leap.png",
+      "git": "3624c50db7e5a13dddc7a44cc2e81e0841182e91",
+      "title": "24-fashion-leap.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/25-mechanic-detail.png",
+      "git": "0823a0360576b08e5edde5d984b648487fce9ac6",
+      "title": "25-mechanic-detail.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/26-hathor-detail.png",
+      "git": "e0e012fd0f3961f387ec6a2dc2f619c1235fd969",
+      "title": "26-hathor-detail.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/27-intro-overlay.png",
+      "git": "7839c00eaaad9b6ddbf00dbfc98f0aae9d17435f",
+      "title": "27-intro-overlay.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/README.md",
+      "git": "ec2303fdcd553d6ab3f261ca4f74c8b79dea9bbf",
+      "title": "星之旅途｜遊戲參考資料",
+      "game": "星之旅途"
+    },
+    {
+      "path": "04_idle_party/assets/source/pic/reference/idle_party_direction01_triptych.png",
+      "git": "2e20813e77e3298b6a9cbf5b2bb7b378a04424a9",
+      "title": "idle_party_direction01_triptych.png",
+      "game": "星之旅途"
+    },
+    {
+      "path": "docs/art-requests/ref/AR-021_model_preview_close.jpg",
+      "git": "398926f2a8ce9b0aa40388f21a2812c47017a89e",
+      "title": "AR-021_model_preview_close.jpg",
+      "game": "共用"
+    },
+    {
+      "path": "docs/art-requests/ref/AR-021_model_preview_wide.jpg",
+      "git": "e98c2617c572ac2e30ef67e56f7a9bdee3c9011f",
+      "title": "AR-021_model_preview_wide.jpg",
+      "game": "共用"
+    },
+    {
+      "path": "docs/art-requests/ref/AR-022_1-1-greenhouse-viewport.png",
+      "git": "ba9f43d2f2c03fd22cd9cace23fca3278bfacb6f",
+      "title": "AR-022_1-1-greenhouse-viewport.png",
+      "game": "共用"
+    },
+    {
+      "path": "docs/art-requests/ref/AR-023_1-1-layout.png",
+      "git": "2df90a9a297a159a9eceb266beea47e3e89e2395",
+      "title": "AR-023_1-1-layout.png",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-11-15-game02-music-v3-rock.md",
+      "git": "b77cc5a5021d878b3428b111dd1b2c2a1fad8151",
+      "title": "2026-11-15 勇氣超人：音樂需求 v3.0 — 改走吉他搖滾／金屬（Claude）",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-02-game-dev-skills.md",
+      "git": "6415123773cb2ce61fbab77967b54b32ad72c422",
+      "title": "2026-12-02 遊戲開發 skill 納入 repo",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-08-brave-guy-battle-fx.md",
+      "git": "b81794a080bdeea3814525c714e891cd94643dfc",
+      "title": "勇氣超人戰鬥特效",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-09-brave-guy-walk-route-perspective.md",
+      "git": "78fcc61349605ebce6620ba9fb2943d351462d87",
+      "title": "勇氣超人｜步態、清怪指引與地圖透視",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-14-department-skills.md",
+      "git": "6e23caa0d427c04b815264b191e11b69c59df59f",
+      "title": "遊戲製作統籌與部門技能檢查",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-15-star-journey-expeditions.md",
+      "git": "e5fcd7ad21e7d0bbcc7730119775a41f9cc85dac",
+      "title": "星之旅途｜驛站遠征 R1 至 R2",
+      "game": "共用"
+    },
+    {
+      "path": "docs/handoffs/2026-12-22-scene-review.md",
+      "git": "563e90af27ddc0ea7a49b3dc0f5d48a9637012ce",
+      "title": "VIS-01　共用場景製作與複測",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/2026-12-02-ai-game-art-4-steps.md",
+      "git": "3d3fe95354689a7029a399ee20f6b523893ea0d7",
+      "title": "參考：一人用 AI 做出大廠質感 3D 遊戲的 4 步視覺工序（2026-12-02）",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/2026-12-04-brave-guy-seamless-stage-maps.md",
+      "git": "156f9f5b064e8dd361b4c87d549bcbe6504832b3",
+      "title": "勇氣超人｜從全圖到無縫遊戲底圖",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/2026-12-08-ai-3d-scene-pipelines.md",
+      "git": "8e55fb2225ae8a399db0326fe2f3e7883f44c5f5",
+      "title": "AI 製作 3D 遊戲場景的流程研究（Blender／Tripo／MCP）",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/2026-12-09-claude-fal-tripo-pipeline.md",
+      "git": "92ef8ed0658406ecf64c02c1409b63530d32322c",
+      "title": "Claude → Fal → Tripo 3D 網頁遊戲流程（Ossuary 案例）",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/2026-12-09-hollowcore-fal-anime-shooter.md",
+      "git": "f882ffcdf3b0b96409c24ca51406f833d2b55167",
+      "title": "Hollowcore：Claude ＋ fal 的 90 年代動畫風射擊遊戲",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/README.md",
+      "git": "61e8dd39b8a8c1efeaf2e75816d984ccb94410ea",
+      "title": "參考資料與學習筆記",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/game-images/README.md",
+      "git": "2d7b26e6effde94586293af2094aab637a019da7",
+      "title": "遊戲參考資料",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/game-images/star-journey-reference-guide.pdf",
+      "git": "225dc0b43652ff94d76450eba3b25427da802f81",
+      "title": "star-journey-reference-guide.pdf",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/game-images/star-journey-reference-screenshots-2026-12-14.zip",
+      "git": "174145f0163bcb68fc0f6bb61b4612f10300ef86",
+      "title": "star-journey-reference-screenshots-2026-12-14.zip",
+      "game": "共用"
+    },
+    {
+      "path": "docs/references/tripo-workflow.md",
+      "git": "5defa52fecd8e49d488f3fe788d669bba19ba034",
+      "title": "Tripo 多視圖製作與接入",
+      "game": "共用"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-factory.md",
+      "git": "8c78fff306a2bfac86004ae4aa55317b0a82483c",
+      "game": "共用",
+      "title": "character-factory",
+      "tags": "角色 全流程 管線",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-design.md",
+      "git": "59a21d80ad118dfa2a73bf87e2db83927bf2119b",
+      "game": "共用",
+      "title": "character-design",
+      "tags": "角色設計 造型 Tripo 建模",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-rig.md",
+      "git": "9b2bafe0fc8184a1d9a5dfb26b8ff639a0f27ad1",
+      "game": "共用",
+      "title": "character-rig",
+      "tags": "骨架 綁骨 變形 GLB Blender",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-clips.md",
+      "git": "90833b0b0fba53605538c24d3a54d3e25c221392",
+      "game": "共用",
+      "title": "character-clips",
+      "tags": "角色動作 動畫 攻擊 行走 接地",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-engine.md",
+      "git": "b8f658e13d6771ef66b2dcf45335f91f4a063bc5",
+      "game": "共用",
+      "title": "character-engine",
+      "tags": "引擎 匯出 LOD FBX 遊戲",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-review.md",
+      "git": "006cfdf68122d948f70d54072505524cf2434c4e",
+      "game": "共用",
+      "title": "character-review",
+      "tags": "動作驗收 檢查 鏡頭",
+      "role": "game-character"
+    },
+    {
+      "path": "game-library/sources/character-factory/character-show.md",
+      "git": "7accef1a437195940a1cbc5a1492a8754fe45c37",
+      "game": "共用",
+      "title": "character-show",
+      "tags": "群戲 多角色 展示 戰鬥",
+      "role": "game-character"
+    }
+  ]
+}

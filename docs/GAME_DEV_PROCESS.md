@@ -4,6 +4,8 @@
 
 ## 0. 遊戲製作鐵則（每次進入製作必讀）
 
+**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　每次接手先讀 [共用技能庫](../game-library/README.md) 與 [查閱及歸檔流程](../.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔、索引、驗證並同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
+
 2026-12-14 起由 GPT／Codex 擔任中央核心，統籌整合與驗收。每次進入部門先做 [§3.2 技能檢查](#department-skills)，包括小修與返工。
 
 <a id="task-ledger"></a>
@@ -145,11 +147,11 @@
 
 | # | 部門 | 模塊 | 使用順序（Three.js 預設） | Phaser 分支 | 交接物 → 下一模塊 |
 |---|---|---|---|---|---|
-| ① | central-plan | 企劃確認 | `game-workflow`（提問與確認單範本）→ `threejs-game-director`（範圍與 skill 路由）→ `web-games`（選引擎與執行環境）→ `level-design`（關卡數與節奏草案） | 同左 | 確認單、`PLAN.md` → ② |
+| ① | central-plan | 企劃確認 | `game-library` → `game-workflow`（提問與確認單範本）→ `threejs-game-director`（範圍與 skill 路由）→ `web-games`（選引擎與執行環境）→ `level-design`（關卡數與節奏草案） | 同左 | 確認單、`PLAN.md` → ② |
 | ② | game-style | 參考與風格方向 | `game-art`（風格選擇）→ `create-game-assets`（風格指南、色票、授權紀錄）→ `threejs-gameplay-systems`（灰模可玩原型）→ `camera-systems`（鏡頭與尺度）、`threejs-image-generator`（風格圖規格） | `phaser-game-setup-and-config`、`phaser-scenes` 做灰模 | 參考畫面板、風格示意、灰模 → ③④ |
 | ③ | game-engineering | 程式骨架 | `web-games` → `threejs-scene-setup`（renderer、迴圈、resize）→ `threejs-gameplay-systems`（架構）→ `game-engine`（迴圈、輸入、碰撞基礎）→ `threejs-qa-release`（QA 腳本與除錯開關）→ `game-workflow`（`?dev=all`、單一版本字串、載入預算測試） | `phaser-game-setup-and-config` → `phaser-scenes` → `phaser-scale-and-responsive` → `phaser-loading-assets`、`phaser-actions-and-utilities`、`phaser-game-object-components`、`phaser-groups-and-containers`（物件架構），升級才查 `phaser-v3-to-v4-migration`、`phaser-v4-new-features` | 可執行骨架、QA 腳本 → ⑤～⑫ |
-| ④ | game-art-intake | 美術需求單與收檔 | `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具、`threejs-image-generator`（圖像規格） | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
-| ⑤ | game-scene | 場景（鐵則第 18、19 條） | `level-design`（設計說明、節奏、副本房間圖、鑰匙與門、回環、防卡死）→ `tools/gate/dungeon-check.mjs`（深度檢查與平面圖，通過才開母圖需求單）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數）→ 跨區導航用 `recast-navigation` （Godot 體素地形另查 `godot-voxel`） | `phaser-tilemaps` → `phaser-cameras`、`phaser-curves-and-paths`（路徑） | 每關 `dungeon.json` 與平面圖、母圖、模型、`scene.json`、可走地圖 → ④⑦ |
+| ④ | game-art-intake | 美術需求單與收檔 | `game-library` → `create-game-assets`（規格、收檔驗收、假透明檢查）→ `game-art`（素材流程）→ `game-workflow`（需求單範本）；像素風加 `pixel-art-sprites`；`sprite-forge` 只用對齊、圖集清單等確定性工具、`threejs-image-generator`（圖像規格） | 同左 | 需求單、驗收過的素材 → ⑤⑥⑧⑨⑩ |
+| ⑤ | game-scene | 場景（鐵則第 18、19 條） | `scene-review` → `level-design`（設計說明、節奏、副本房間圖、鑰匙與門、回環、防卡死）→ `tools/gate/dungeon-check.mjs`（深度檢查與平面圖，通過才開母圖需求單）→ `camera-systems`（取景、灰模）→ `threejs-3d-generator`（參考 Tripo 規格寫需求單，生成與減面由 GPT 執行）→ `threejs-gltf-loading`（載入與壓縮解碼）→ `threejs-materials-lighting`（材質、光影）→ `threejs-aaa-graphics-builder`（場景密度與視覺評分）→ `performance-optimization`（instancing、繪製次數）→ 跨區導航用 `recast-navigation` （Godot 體素地形另查 `godot-voxel`） | `phaser-tilemaps` → `phaser-cameras`、`phaser-curves-and-paths`（路徑） | 每關 `dungeon.json` 與平面圖、母圖、模型、`scene.json`、可走地圖 → ④⑦ |
 | ⑥ | game-character | 角色與動作 | `create-game-assets`（設定圖規格）→ `threejs-3d-generator`（參考 Tripo 規格寫建模、綁骨、動作需求單，由 GPT 執行）→ `threejs-gltf-loading`（AnimationMixer、骨架複製）→ 有取樣或混合瓶頸時用 `ozz-animation` 評估→ `game-feel`（擠壓伸展、受擊反應）；2D 連續動畫改用 `character-motion-rabbit` | `phaser-animations` → `phaser-sprites-and-images` | 綁骨模型、動作清單 → ⑦⑧ |
 | ⑦ | game-combat | 戰鬥、數值與進度 | `threejs-gameplay-systems`（核心迴圈、實體、碰撞、計分、目標）→ `game-engine`（碰撞判定）→ 需跨障礙追擊時用 `recast-navigation` → `level-design`（遭遇戰配置與難度節奏）→ `camera-systems`（戰鬥跟拍） | `phaser-physics-arcade`／`phaser-physics-matter` → `phaser-input-keyboard-mouse-touch` → `phaser-data-manager` → `phaser-events-system` → `phaser-time-and-timers`、`phaser-geometry-and-math`（碰撞計算） | 可玩戰鬥與進度 → ⑧⑨ |
 | ⑧ | game-vfx | 遊戲特效 | `threejs-aaa-vfx-builder`（招式、命中、預警、爆炸、拖尾）→ 需 WebGL 粒子編輯器時用 `effekseer`→ `game-feel`（震動、命中停頓、擊退）→ `threejs-materials-lighting`（發光與 HDR）→ `performance-optimization`（粒子池化與預算） | `phaser-particles` → `phaser-filters-and-postfx` → `phaser-tweens` → `phaser-cameras` | 特效清單與接入的特效 → ⑨⑫ |
@@ -157,10 +159,10 @@
 | ⑩ | game-ui | 介面、HUD 與多語 | `threejs-game-ui-designer`（HUD、選單、觸控、文字適配、安全區）→ `game-art`（介面美術）→ `design:ux-copy`（按鈕與提示文案）→ `design:accessibility-review`（觸控區、對比、鍵盤） | `phaser-text-and-bitmaptext` → `phaser-scale-and-responsive` → `phaser-input-keyboard-mouse-touch`、`phaser-graphics-and-shapes`（介面圖形） | 完整介面 → ⑪⑫ |
 | ⑪ | game-audio | 音訊 | `threejs-audio-generator`（音效、音樂、配音清單、轉檔與 Web Audio 接入；生成改由使用者的 ComfyUI 執行）→ `web-games`（自動播放解鎖） | `phaser-audio-and-sound` | 音訊與對應表 → ⑫ |
 | ⑫ | game-performance | 效能與載入 | `performance-optimization`（量測、找瓶頸）→ `threejs-debug-profiler`（繪製次數、貼圖、記憶體、檔案大小）→ `threejs-gltf-loading`（壓縮格式）→ `web-games`（WebGPU、最佳化） | `phaser-loading-assets` → `phaser-render-textures` | 量測數字、優化紀錄 → ⑬ |
-| ⑬ | game-qa | 自我 QA 與優化 | `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） 關卡驗收查 `level-design`，效能查 `performance-optimization`。 | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
-| ⑭ | central-release | 交付、發布與交接 | `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
+| ⑬ | game-qa | 自我 QA 與優化 | `scene-review` → `threejs-qa-release`（自動試玩、畫布量測、視覺回歸）→ `threejs-aaa-graphics-builder`（視覺評分表）→ `threejs-debug-profiler` → `game-feel`（打擊感檢查）→ `design:design-critique` → `design:accessibility-review` → `game-workflow`（`self-qa.md`） 關卡驗收查 `level-design`，效能查 `performance-optimization`。 | 同左（視覺評分改用 2D 對應類別） | 自我 QA 報告 → ⑭ |
+| ⑭ | central-release | 交付、發布與交接 | `game-library` → `threejs-qa-release`（發布檢查、路徑、除錯開關關閉）→ `game-workflow`（總預覽、推上正式版、Pages 部署、交接） | 同左 | 正式版與交接文件 |
 | 冊 | game-artbook | 設定集同步（跨模塊） | `game-workflow`（差異與分支）→ `create-game-assets`（來源、編排及封存）→ `game-art`（實畫與色彩一致性） | 同左 | 頁碼對照、設定集、待補清單及舊版索引 |
-| 審 | game-director | 總監逐張審查 | `game-art`、`create-game-assets`、`camera-systems`，3D 加 `threejs-game-director`、`threejs-aaa-graphics-builder`、`threejs-game-ui-designer` | `phaser-scale-and-responsive`、`phaser-text-and-bitmaptext` | 判定、具體理由與修正方向 |
+| 審 | game-director | 總監逐張審查 | `scene-review` → `game-art`、`create-game-assets`、`camera-systems`，3D 加 `threejs-game-director`、`threejs-aaa-graphics-builder`、`threejs-game-ui-designer` | `phaser-scale-and-responsive`、`phaser-text-and-bitmaptext` | 判定、具體理由與修正方向 |
 
 使用限制：
 - `threejs-3d-generator`、`threejs-image-generator`、`threejs-audio-generator`、`sprite-forge` 的生成功能需要金鑰。Tripo 一律交給美術部門 GPT 執行，非美術部門不直接呼叫 Tripo API；其他生成服務目前沒有 Gemini、ElevenLabs、fal 金鑰。非美術部門只借用這些 skill 的規格、prompt 結構、驗收與接入方法。Tripo 點數不足時由 GPT 回報，依 §3.7 經中央請使用者同意儲值。
