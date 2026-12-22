@@ -97,3 +97,4 @@
 | E06 | 放置七騎士研究 | - | recruit | 研究 | 研究 | 研究 | 同類 | 有研究報告。星之旅途同為放置隊伍戰鬥，未能追溯到確切採用項。 [1](../game-library/records/recruit/record.json#L5) [2](../docs/handoffs/2026-12-15-star-journey-tasks.md#L66) |
 | E07 | 抽卡模擬器演出研究 | - | recruit | 待查 | 待查 | 待查 | 製作 | 星之旅途研究兩個社群案例的分級揭曉、略過、單張展示。遊戲另有自己的揭曉流程，沒有移植證據。 [1](../docs/handoffs/2026-12-15-star-journey-expeditions.md#L19) [2](../04_idle_party/js/summon-reveal.js#L1) |
 | E08 | 無縫場景底圖與道路投影 | - | travel-land | 待查 | 實作 | 待查 | 實作 | 勇氣超人 1-1 採連續底圖、動線和碰撞共座標。星之旅途遠征十區採無縫地圖筆記及投影。 [1](../docs/references/2026-12-04-brave-guy-seamless-stage-maps.md#L3) [2](../04_idle_party/PLAN.md#L39) [3](../docs/handoffs/2026-12-21-star-journey-fields.md#L12) [4](../docs/handoffs/2026-12-15-star-journey-tasks.md#L31) |
+| E09 | GLB 底色與雙機位重讀 | - | glb-tint-roundtrip | 不適用 | 適用 | 適用 | 暫緩 | 記憶水晶沒有此模型管線。勇氣超人下次匯入場景時查底色，無盡之戰優先複驗新角色材質與腳點。星之旅途等加入 GLB 再驗。僅外部場景製作筆記，四作未接入。[做法](../docs/handoffs/2026-12-22-glb-tint.md) |
