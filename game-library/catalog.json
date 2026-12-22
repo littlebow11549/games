@@ -1131,6 +1131,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/speech-layer/record.json",
+      "git": "01603f2a5e84f0a51c91d39727f3367abf8240aa",
+      "id": "speech-layer",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "角色對話框與表情分層",
+      "tags": "對話框 角色 介面 多語 動效 減少動態 圖層 待機",
+      "use": "讓文字穩定、表情獨立動作，同一外層處理狀態與事件穿透，檢查多語和角色頭部空間。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/theme-control-layout/record.json",
       "git": "31d8f251e0658a54acb33aed306929996db145c4",
       "id": "theme-control-layout",

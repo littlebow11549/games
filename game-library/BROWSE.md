@@ -41,6 +41,7 @@
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記
+- [角色對話框與表情分層](../game-library/records/speech-layer/record.json) · 筆記
 - [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記
 - [觸控鏡頭追蹤與移動畫面快取策略](../game-library/records/touch-render-budget/record.json) · 筆記
 - [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件
