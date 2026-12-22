@@ -12,8 +12,10 @@
 - [Blender 場景工具與整合研究](../game-library/records/blender-mcp/record.json) · 筆記
 - [Character Factory 七份角色製作技能與測試案例](../game-library/records/character-factory-skills/record.json) · 原件 · [下載](../game-library/records/character-factory-skills/asset.zip)
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
+- [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
+- [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
 - [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記

@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[E14｜建模三視圖一律 T 字站姿](handoffs/2026-12-22-t-pose.md) · [E15｜鑲邊遮光與定鏡深度複用](handoffs/2026-12-22-inlay.md)
+
 [E13｜多語操作區與音效換膚複測](handoffs/2026-12-22-theme-controls.md)
 
 [E12｜停鏡後持續動水的時間與複測](handoffs/2026-12-22-water-hold.md)

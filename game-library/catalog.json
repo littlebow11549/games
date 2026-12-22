@@ -754,6 +754,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/character-t-pose-views/record.json",
+      "git": "e18ff4f428420d98c43a696d115c6d221d49fc63",
+      "id": "character-t-pose-views",
+      "date": "2026-12-22",
+      "title": "建模角色三視圖固定 T 字站姿",
+      "source": "使用者跨遊戲角色製作規格",
+      "use": "E14 角色建模三視圖一律 T 字站姿，正面、90 度側面、背面同姿等高。",
+      "tags": "T-pose T字站位 三視圖 角色 Tripo 綁骨架",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/glb-tint-roundtrip/record.json",
       "git": "acaeae5a71ac696a082f501a6e7c674b1edf44c7",
       "id": "glb-tint-roundtrip",
@@ -775,6 +788,19 @@
       "source": "https://x.com/kevin_t_ngo/status/2130000845865697423",
       "use": "參見 2026-12-09-hollowcore-fal-anime-shooter。已保存畫面研究，沒有原始工程。",
       "tags": "地圖 俯視 射擊 影片",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/inlay-visibility-depth/record.json",
+      "git": "1e285d77d37b4bfcf72c72b4d81e42635c3bca43",
+      "id": "inlay-visibility-depth",
+      "date": "2026-12-22",
+      "title": "鑲邊遮光修正與定鏡深度複用",
+      "source": "內部即時庭院材質與光影測試，已去識別化",
+      "use": "E15 核對薄片內側的取樣偏差，使用色彩及深度快取後複測水流及相機變化。",
+      "tags": "Three.js 3D 光影 PBR 水面 頂點遮光 深度 貼圖",
       "status": "筆記",
       "file": "",
       "sha256": ""
