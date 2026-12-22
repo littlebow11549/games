@@ -81,7 +81,7 @@
     },
     {
       "path": ".claude/skills/game-library/SKILL.md",
-      "git": "06e33eb917782924b5f1e20b9752698092035c52",
+      "git": "bd4b60bcf486dff2dccfe772a243755394778992",
       "name": "game-library",
       "roles": [
         "central-plan",
@@ -695,6 +695,19 @@
       "source": "https://x.com/jackmudr/status/2134887958281179548",
       "use": "將固定時間取景、同幀材質對照和實拍複測接入 tools/scene-review。上游固定於 0xCodez/astra-3d-studio 的 b1f6e03f1998638f107052914a944d4f29623158。",
       "tags": "光影 場景 灰模 鏡頭 Astra 驗收 物理",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/audio-source-inventory/record.json",
+      "git": "c34b53e6e1138db4f5935e4a8b9b14d00ce61b52",
+      "id": "audio-source-inventory",
+      "date": "2026-12-22",
+      "source": "使用者指定搜尋順序、遊戲與活動歷史資料夾及本輪解碼驗證，無原素材",
+      "title": "指定音效來源自動搜尋與對時試聽",
+      "tags": "音效 選音 配音 音樂 聲音 SFX Web Audio PCM WAV",
+      "use": "啟動音效任務時先列雲碟、遊戲原稿與 CMS 活動目錄。依用途比對中文名、歷史與音訊特徵，原版與候選依相同事件時間排入試聽。",
       "status": "筆記",
       "file": "",
       "sha256": ""

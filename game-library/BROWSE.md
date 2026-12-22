@@ -8,6 +8,7 @@
 - [AI 遊戲美術四步與圖集驗收](../game-library/records/art-pipeline/record.json) · 筆記
 - [Astra 16 項開發效率與 Token 節省方法](../game-library/records/astra-efficiency/record.json) · 筆記
 - [Astra 3D Studio 與 VIS-01](../game-library/records/astra/record.json) · 筆記
+- [指定音效來源自動搜尋與對時試聽](../game-library/records/audio-source-inventory/record.json) · 筆記
 - [放置 RPG 戰鬥演出與切換英雄](../game-library/records/battle-video-20261221/record.json) · 原件 · [下載](../game-library/records/battle-video-20261221/asset.mp4)
 - [綁定姿勢局部待機及尾部遮罩](../game-library/records/bind-idle-local/record.json) · 筆記
 - [Lummox 日本城堡與 HD-2D 場景教學](../game-library/records/blender-castle/record.json) · 待補原件

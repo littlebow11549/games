@@ -36,6 +36,9 @@ def start(query, roles):
     if git('status','--porcelain'):
         raise ValueError('請先保留修改並另開乾淨工作區')
     run(sys.executable, 'game-library/library.py', 'find', query)
+    import audio_sources
+    if re.search(audio_sources.AUDIO, ' '.join([query, *roles]), re.I):
+        audio_sources.report(query)
     for role in dict.fromkeys([*roles, 'game-character','game-scene','game-vfx','central-release']):
         run('node','tools/gate/department-skills.mjs',role,query)
     run('node','tools/gate/department-skills.mjs','--check')
