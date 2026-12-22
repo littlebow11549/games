@@ -806,6 +806,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/discovery-cue/record.json",
+      "git": "7ccea35d4c031aaa31e92c7f64f4e2414e1ac5f5",
+      "id": "discovery-cue",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "直接試聽與走到測試點的音效",
+      "tags": "測試點 觸發 挖寶 預覽 音訊 Web Audio 試聽",
+      "use": "用實際觸發動作決定聲音，用測試狀態決定是否扣次。重播並核對音訊緩衝區身分、速率與次數。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/gait-phase-floor/record.json",
       "git": "1b4f7098d57bf9067da1748d7eb78722364c3481",
       "id": "gait-phase-floor",
