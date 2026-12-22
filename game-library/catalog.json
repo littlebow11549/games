@@ -988,6 +988,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/preview-draw-state/record.json",
+      "git": "124f5a9090da8e4e083c6a5f9f72075f49eed5fa",
+      "id": "preview-draw-state",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "活動試玩次數與測試狀態",
+      "tags": "商城 面板 作弊 測試 獎勵 音效 保底 角色 待機",
+      "use": "依事件來源區分遊戲與測試，開啟時檢查餘額並結算一次。零次不重置，正常探索消耗成功後才播放對應音效。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/progressive-local-assets/record.json",
       "git": "32318c8e31d84e50a425fd87acabf1ad44625fb8",
       "id": "progressive-local-assets",
@@ -1040,6 +1053,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/shared-load-frames/record.json",
+      "git": "5ee4479fe9709e38d8565838a76c5b2a3451118a",
+      "id": "shared-load-frames",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "沿用場景材質的載入動畫與目的地指示",
+      "tags": "Three.js 讀取 載入 圖集 點擊 落點 箭頭 HUD WebP",
+      "use": "從遊戲實際網格、攝影機與著色器渲染透明圖集，預載並以分格動畫顯示。移動提示共用已約束的世界座標，按目前鏡頭回投到介面。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/signed-focus-mask/record.json",
       "git": "fae28a6c027aa3c8710aa78dc416e3275c60ee43",
       "id": "signed-focus-mask",
@@ -1087,6 +1113,19 @@
       "source": "跨專案直式操作介面去識別化實測",
       "use": "沿用 T07、S05，分離圖示與譯文，對照兩種聲音狀態、觸控區、短畫面及連按。見 E13。",
       "tags": "遊戲 UI 多語系 音效 按鈕 主題 直式",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
+      "path": "game-library/records/touch-render-budget/record.json",
+      "git": "adaa4ba60b86563e29df5b6f93cb77f95c98b18d",
+      "id": "touch-render-budget",
+      "date": "2026-12-22",
+      "source": "去識別化瀏覽器試玩紀錄。僅同步方法與測試，素材留在原專案。",
+      "title": "觸控鏡頭追蹤與移動畫面快取策略",
+      "tags": "Three.js 觸控 滑動 效能 分片 音樂 自動播放",
+      "use": "鏡頭移動時直接繪製到主緩衝，停止時再快取。並行分片保留位置，進場音樂尊重靜音與手勢限制。",
       "status": "筆記",
       "file": "",
       "sha256": ""

@@ -30,14 +30,17 @@
 - [拖動環視、地面點選和返回](../game-library/records/orbit-tap-return/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
 - [角色點擊、移動分流與共用步伐音效](../game-library/records/pet-input-audio/record.json) · 筆記
+- [活動試玩次數與測試狀態](../game-library/records/preview-draw-state/record.json) · 筆記
 - [分片讀取與首幀就緒](../game-library/records/progressive-local-assets/record.json) · 筆記
 - [環繞物的觸控投影與揭獎順序核對](../game-library/records/projected-prize-controls/record.json) · 筆記
 - [放置七騎士及抽卡演出研究入口](../game-library/records/recruit/record.json) · 筆記
 - [骨架角色互動、平滑移動與聲畫同步](../game-library/records/responsive-pet-gestures/record.json) · 筆記
+- [沿用場景材質的載入動畫與目的地指示](../game-library/records/shared-load-frames/record.json) · 筆記
 - [有號遮罩分離邊光與場景景深](../game-library/records/signed-focus-mask/record.json) · 筆記
 - [骨架表面漸細毛束](../game-library/records/skinned-taper-locks/record.json) · 筆記
 - [位置觸發的一次性試算](../game-library/records/spatial-roll-once/record.json) · 筆記
 - [多語按鈕換膚與互動區複測](../game-library/records/theme-control-layout/record.json) · 筆記
+- [觸控鏡頭追蹤與移動畫面快取策略](../game-library/records/touch-render-budget/record.json) · 筆記
 - [ART-09 八方向拳擊動作範本](../game-library/records/travel-art09/record.json) · 待補原件
 - [驛站、主視覺、限定武器與遠征地圖](../game-library/records/travel-land/record.json) · 筆記
 - [Flyff 廣告與星宮立繪修訂](../game-library/records/travel-portraits/record.json) · 待補原件
