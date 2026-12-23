@@ -90,7 +90,7 @@
 | [game_center_event05_porter_logo_ja_360.webp](../runtime/pic/events/game_center_event05_porter_logo_ja_360.webp) | 29,584 B |
 | [game_center_event05_porter_logo_zh_360.webp](../runtime/pic/events/game_center_event05_porter_logo_zh_360.webp) | 26,474 B |
 
-## AR-063 遊戲中心美術 · 第一批
+## AR-063 遊戲中心美術
 
 原稿在 `source/pic/hub-refresh/`，網頁載入 `runtime/pic/hub/` 的壓縮檔。
 
@@ -122,3 +122,43 @@
 | [game_center_event05_porter_icon.png](../source/pic/hub-refresh/game_center_event05_porter_icon.png) | 1,578,554 B |
 | [game_center_event05_porter_icon_base.png](../source/pic/hub-refresh/game_center_event05_porter_icon_base.png) | 1,371,642 B |
 | [game_center_event05_porter_logo_ja.png](../source/pic/hub-refresh/game_center_event05_porter_logo_ja.png) | 1,001,788 B |
+| [game_center_hub01_bg_mobile.webp](../runtime/pic/hub/game_center_hub01_bg_mobile.webp) | 32,610 B |
+| [game_center_hub02_emblem_128.webp](../runtime/pic/hub/game_center_hub02_emblem_128.webp) | 9,580 B |
+| [game_center_hub02_emblem_64.png](../runtime/pic/hub/game_center_hub02_emblem_64.png) | 9,171 B |
+| [game_center_hub03_logo_en_400.webp](../runtime/pic/hub/game_center_hub03_logo_en_400.webp) | 17,138 B |
+| [game_center_hub03_logo_ja_400.webp](../runtime/pic/hub/game_center_hub03_logo_ja_400.webp) | 20,256 B |
+| [game_center_hub03_logo_zh_400.webp](../runtime/pic/hub/game_center_hub03_logo_zh_400.webp) | 23,332 B |
+| [game_center_hub04_cat_action_96.webp](../runtime/pic/hub/game_center_hub04_cat_action_96.webp) | 5,850 B |
+| [game_center_hub04_cat_all_96.webp](../runtime/pic/hub/game_center_hub04_cat_all_96.webp) | 5,420 B |
+| [game_center_hub04_cat_casual_96.webp](../runtime/pic/hub/game_center_hub04_cat_casual_96.webp) | 6,786 B |
+| [game_center_hub04_cat_favorites_96.webp](../runtime/pic/hub/game_center_hub04_cat_favorites_96.webp) | 5,696 B |
+| [game_center_hub04_cat_idle_96.webp](../runtime/pic/hub/game_center_hub04_cat_idle_96.webp) | 7,046 B |
+| [game_center_hub04_cat_memory_96.webp](../runtime/pic/hub/game_center_hub04_cat_memory_96.webp) | 6,020 B |
+| [game_center_hub04_cat_puzzle_96.webp](../runtime/pic/hub/game_center_hub04_cat_puzzle_96.webp) | 5,698 B |
+| [game_center_hub05_tag_normal_132.webp](../runtime/pic/hub/game_center_hub05_tag_normal_132.webp) | 11,034 B |
+| [game_center_hub06_card_frame_560.webp](../runtime/pic/hub/game_center_hub06_card_frame_560.webp) | 40,744 B |
+| [game_center_hub07_heart_off_84.webp](../runtime/pic/hub/game_center_hub07_heart_off_84.webp) | 4,960 B |
+| [game_center_hub07_heart_on_84.webp](../runtime/pic/hub/game_center_hub07_heart_on_84.webp) | 4,902 B |
+| [game_center_hub08_play_button_150.webp](../runtime/pic/hub/game_center_hub08_play_button_150.webp) | 15,266 B |
+| [game_center_hub09_badge_new_210.webp](../runtime/pic/hub/game_center_hub09_badge_new_210.webp) | 14,026 B |
+| [game_center_hub10_empty_slot_420.webp](../runtime/pic/hub/game_center_hub10_empty_slot_420.webp) | 21,062 B |
+| [game_center_hub01_bg_mobile.png](../source/pic/hub-refresh/game_center_hub01_bg_mobile.png) | 877,705 B |
+| [game_center_hub02_emblem.png](../source/pic/hub-refresh/game_center_hub02_emblem.png) | 823,727 B |
+| [game_center_hub03_logo_en.png](../source/pic/hub-refresh/game_center_hub03_logo_en.png) | 460,531 B |
+| [game_center_hub03_logo_ja.png](../source/pic/hub-refresh/game_center_hub03_logo_ja.png) | 491,921 B |
+| [game_center_hub03_logo_zh.png](../source/pic/hub-refresh/game_center_hub03_logo_zh.png) | 648,299 B |
+| [game_center_hub04_cat_action.png](../source/pic/hub-refresh/game_center_hub04_cat_action.png) | 842,332 B |
+| [game_center_hub04_cat_all.png](../source/pic/hub-refresh/game_center_hub04_cat_all.png) | 925,087 B |
+| [game_center_hub04_cat_casual.png](../source/pic/hub-refresh/game_center_hub04_cat_casual.png) | 894,954 B |
+| [game_center_hub04_cat_favorites.png](../source/pic/hub-refresh/game_center_hub04_cat_favorites.png) | 830,728 B |
+| [game_center_hub04_cat_idle.png](../source/pic/hub-refresh/game_center_hub04_cat_idle.png) | 939,279 B |
+| [game_center_hub04_cat_memory.png](../source/pic/hub-refresh/game_center_hub04_cat_memory.png) | 885,952 B |
+| [game_center_hub04_cat_puzzle.png](../source/pic/hub-refresh/game_center_hub04_cat_puzzle.png) | 762,235 B |
+| [game_center_hub05_tag_normal.png](../source/pic/hub-refresh/game_center_hub05_tag_normal.png) | 435,685 B |
+| [game_center_hub06_card_frame.png](../source/pic/hub-refresh/game_center_hub06_card_frame.png) | 313,737 B |
+| [game_center_hub07_heart_off.png](../source/pic/hub-refresh/game_center_hub07_heart_off.png) | 430,832 B |
+| [game_center_hub07_heart_on.png](../source/pic/hub-refresh/game_center_hub07_heart_on.png) | 798,198 B |
+| [game_center_hub08_play_button.png](../source/pic/hub-refresh/game_center_hub08_play_button.png) | 647,004 B |
+| [game_center_hub09_badge_hot.png](../source/pic/hub-refresh/game_center_hub09_badge_hot.png) | 457,687 B |
+| [game_center_hub09_badge_new.png](../source/pic/hub-refresh/game_center_hub09_badge_new.png) | 686,053 B |
+| [game_center_hub10_empty_slot.png](../source/pic/hub-refresh/game_center_hub10_empty_slot.png) | 503,683 B |

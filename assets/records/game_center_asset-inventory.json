@@ -464,5 +464,326 @@
     "references": [],
     "sha256": "9231dd8e53916cfb7f083cd8bf1fc2420b9f76e314f2ffac98cc8b98e76c3377",
     "bytes": 1001788
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub01_bg_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "013047c4b2bd915f5a2a19335be633b15ac86cb0139274f5b4e9b8dd5b33fb90",
+    "bytes": 32610
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub02_emblem_128.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "8c51f968567426d220144ef2aeeeaa072fba4468597f83edd62dddeed52a4f0c",
+    "bytes": 9580
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub02_emblem_64.png",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "8229ed4bdb801c3bdfe47ddc327d58453a510f37e0c1905ff997fcdc5838d663",
+    "bytes": 9171
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub03_logo_en_400.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "65ce7201200e069e85034e9767f7b33f431aa0c98b01585acebc370159fb8f00",
+    "bytes": 17138
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub03_logo_ja_400.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "9892a4112c9c40d29b87cf6f1f0d9321e97ff51b1972260f6a6f83ecd1cbc28c",
+    "bytes": 20256
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub03_logo_zh_400.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html",
+      "assets/js/hub.js"
+    ],
+    "sha256": "989fdb46da3edf7da979c13c140a4c28c862662f4de29004b5bdee4a1cf34240",
+    "bytes": 23332
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_action_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "75bae6576f26d6ed674b0c3ca19953be7c16ef4d06ec11bf3bce2c869e43405f",
+    "bytes": 5850
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_all_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "05b4d130793de52b31f352bf3925bc904f14c2c069d1172d03ecc6d0f66dc1bb",
+    "bytes": 5420
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_casual_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "6dd5507b02630bdaf377dcf5378930a7148c17a7068b869cab727b3ab736bd5c",
+    "bytes": 6786
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_favorites_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "f326dce6851e204b30a148d7439a6de1e0c4e31b1133f00f72eb85637db58001",
+    "bytes": 5696
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_idle_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "e85f703a5072ecda7ecb7e3072f73dbc34b3a5e5188a8cd459620b51a3661230",
+    "bytes": 7046
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_memory_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "3d6614a9ca08ff4fcd8b952d8685770418b1f00c2c385811e4485a898012c308",
+    "bytes": 6020
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_puzzle_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "843bbd8ef9176b2ec9adc0c110ec2bc5573022cf5db00ecc87af32d4e706ce78",
+    "bytes": 5698
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub05_tag_normal_132.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "117009b4fe0d694abc665e41d781872f40f665ac5d9d35a14184b5857ae18e34",
+    "bytes": 11034
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub06_card_frame_560.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "b31b8574b980f6afac9a2791fb67757a8865a3da90b453e29d511b98c86459f5",
+    "bytes": 40744
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub07_heart_off_84.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "6d3e6924e12008527cacfc26711d3575879ae9dea5e5991ef6f1cf889580cd2d",
+    "bytes": 4960
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub07_heart_on_84.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "b7f6cd59f6ac5f2bd42ccc1e02ce4a75ea7bb2416e3a1b14db79ba2bd3f407c4",
+    "bytes": 4902
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub08_play_button_150.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "8a851209fcd861d58b7c8f7235205909bf8cb0e8a09ac608c3f4b939d8c674a2",
+    "bytes": 15266
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub09_badge_new_210.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "9de9e243fdd0b101b536c20ae40ef770062444b7ed9ac8f27f0230b5151021c6",
+    "bytes": 14026
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub10_empty_slot_420.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "266997c5a2a092b82c52efad7d06d603598ff1d00d5b994ca4c92b830a90a964",
+    "bytes": 21062
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub01_bg_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "33219f7a36eca044017ba10e1a406d523d279c6fef8582ec409814f5d4cfa169",
+    "bytes": 877705
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub02_emblem.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "606c1647b973c33456378c50104f0661461c8200dd24980271349d80b467ebc9",
+    "bytes": 823727
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub03_logo_en.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "024b0d2109b03e1b1be490decb939f08da5443e208a9267b0fdde37432c04a14",
+    "bytes": 460531
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub03_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b61277e5e31c0b2cd9edbe6b3a1eed831ec117dd390f689ca972a91e97022fca",
+    "bytes": 491921
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub03_logo_zh.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "81a51bdeb8b029883e9dd8d02336caaceef7c5a95ddae96a4d517890c734e896",
+    "bytes": 648299
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_action.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "bc3a3e870ee9dc6d4694b59c681d7a8e9c6c15a57bde106b127bc5e74fce23c3",
+    "bytes": 842332
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_all.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "877c756d6c5af71462ade36e0b928b855c6c983eda2688b9b2821990a1a2e8f5",
+    "bytes": 925087
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_casual.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "03b39a98c6152ec3083037f9fc96b87f0866a4768b43e2255393ee7569e0eb53",
+    "bytes": 894954
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_favorites.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "d853b4015d85a6976a0057d35400e39af00054cb788b1e4199bb0cfd9b9d9621",
+    "bytes": 830728
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_idle.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "911525b98c0c6f36779c94c1ff5823e8c8dc8313826a0960bba6919e01561ca5",
+    "bytes": 939279
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_memory.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "725c01f0fed372a9e69b5f77b92c4f955586066541fdf5986ad021530091c471",
+    "bytes": 885952
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_puzzle.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "3ee1344337400eaa42a0d99631fc2d5ad43d78476af5589a4da8f398e3115d4a",
+    "bytes": 762235
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub05_tag_normal.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "6232c65d0057c6ef1e1a518437307a2e988525feb0a7516328ea583772408f34",
+    "bytes": 435685
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub06_card_frame.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "aa6de4e46b6403db573cf7d783b88d167c6f3821d49c53af95a9e0b62e0a7209",
+    "bytes": 313737
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub07_heart_off.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "035a1328d0fc95fa82fd73dc3e3c3b5e75f382f31231345d947678d0fe574868",
+    "bytes": 430832
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub07_heart_on.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "386c218f00961214a2e1d9ad325074ada6d39ea261ab076645fabe68c0ef12f9",
+    "bytes": 798198
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub08_play_button.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "a3e8d7537113ba5a90f395e73d579b72ed4caaa47a498633174a543c805bd152",
+    "bytes": 647004
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub09_badge_hot.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "41627807ca357b4a12f1f94d9f5bf092f56e8d14ed4fab5797c8c3e5c172aaae",
+    "bytes": 457687
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub09_badge_new.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "3ce946a48c8865e2ae7a7a049b71e5a9da7bfdf4d47e013218b2c42234dce6df",
+    "bytes": 686053
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub10_empty_slot.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "2f937c2e9e34afc92e351b9aed1c768b430e307dbd30ad018d12a114010b207e",
+    "bytes": 503683
   }
 ]

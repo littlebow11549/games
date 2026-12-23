@@ -27,11 +27,11 @@ const EVENT_ROOT='https://mootech-asia.github.io/cms_system/event/';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
  {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'ready'},
- {id:'lucky-wheel',url:EVENT_ROOT+'20261111_lucky_wheel/',descriptionKey:'lucky-wheel-description',icon:'assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
- {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
- {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
- {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
- {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'}];
+ {id:'lucky-wheel',url:EVENT_ROOT+'20261111_lucky_wheel/',descriptionKey:'lucky-wheel-description',icon:'assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true}];
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 const grid=document.getElementById('grid');
 const status=document.getElementById('result-status');
@@ -130,7 +130,7 @@ function renderGames(message=''){
   cover.append(collectionIcon(game));
   const favorite=document.createElement('button');favorite.className='favorite-button';favorite.type='button';favorite.dataset.favoriteId=game.id;
   const isFavorite=favorites.has(game.id);favorite.setAttribute('aria-pressed',String(isFavorite));favorite.setAttribute('aria-label',`${text(isFavorite?'removeFavorite':'addFavorite')} — ${name}`);
-  favorite.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+  favorite.innerHTML='<span class="heart"></span>';
   favorite.addEventListener('click',()=>{
    try {
     const current = storageFailed ? null : JSON.parse(readStorage(FAVORITES_KEY));
@@ -149,7 +149,8 @@ function renderGames(message=''){
   const heading=document.createElement('div');heading.className='game-title';
   const title=document.createElement('h3');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=name;link.setAttribute('aria-label',`${text('play')} — ${name}`);title.append(link);
   heading.append(title);
-  const description=document.createElement('p');description.textContent=text(game.descriptionKey);body.append(tags,heading,description);card.append(cover,favorite,body);grid.append(card);
+  const description=document.createElement('p');description.textContent=text(game.descriptionKey);body.append(tags,heading,description);card.append(cover,favorite,body);
+  if(game.isNew){const badge=document.createElement('span');badge.className='new-badge';badge.textContent='NEW';card.append(badge);}grid.append(card);
  });
  // Keep one complete desktop row. Empty slots represent unbuilt games, never playable links.
  const slots=Math.max(4,Math.ceil(visible.length/4)*4);
@@ -167,6 +168,7 @@ function applyLanguage(){
   if (!slide.hasAttribute('aria-labelledby')) slide.setAttribute('aria-label',text(game.id));
   document.querySelector(`[data-slide="${i}"]`).setAttribute('aria-label',text(game.id));
  });
+ document.getElementById('brand-logo').src='assets/runtime/pic/hub/game_center_hub03_logo_'+LOGO_SUFFIX[language]+'_400.webp';
  document.documentElement.lang=language;select.value=language;document.title=text('title');
  document.querySelector('meta[name="description"]').content=text('meta');
  document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=text(node.dataset.i18n);});

@@ -362,12 +362,35 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 /* Exhibition hall backdrop: scaled past the viewport so the pillars sit in the page gutters, and
    dimmed under the content column so the headings stay readable. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070e1b33,#070e1bc7 7%,#070e1bc7 93%,#070e1b33),url('../runtime/pic/hub/game_center_hub01_bg_desktop.webp') center top/max(118vw,177vh) auto no-repeat}
-@media(max-width:760px){body{position:relative}body::before{position:absolute;bottom:auto;height:340px;background:linear-gradient(#070e1b99,#070e1b99),url('../runtime/pic/hub/game_center_hub01_bg_desktop.webp') center top/128% auto no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}}
+@media(max-width:760px){body{position:relative}body::before{position:absolute;bottom:auto;height:420px;background:linear-gradient(#070e1b66,#070e1b66),url('../runtime/pic/hub/game_center_hub01_bg_mobile.webp') center top/112% auto no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}}
 /* Nine-slice plate: the end caps keep their shape while the middle stretches with the label. */
 .filter-icon{display:block;width:26px;height:26px;margin:-4px 0}
+.filter{color:#c9d6e6;border-image:url('../runtime/pic/hub/game_center_hub05_tag_normal_132.webp') 0 72 fill/0 24px stretch}
+.filter:hover{background:none;filter:brightness(1.25)}
 .filter.selected{color:#2b1600;font-weight:800;background:none;border-color:transparent;border-image:url('../runtime/pic/hub/game_center_hub05_tag_selected_132.webp') 0 72 fill/0 24px stretch}
 
 /* Logo box shared by every layered icon: 9%-91% across, 57%-95% down, resting on the bottom edge. */
 .layered-icon{overflow:hidden}
 .icon-scene{display:block;width:100%;height:100%;object-fit:cover}
 .icon-logo{position:absolute;left:9%;top:57%;width:82%;height:38%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #0009)}
+.filter.selected .favorite-count{color:inherit}
+.brand-emblem{width:42px;height:42px}.brand-logo{width:132px;height:auto}
+@media(max-width:500px){.brand-emblem{width:36px;height:36px}.brand-logo{width:112px}}
+/* The frame sits above the cover art but below the favorite button and never takes the pointer. */
+.game-card{border-color:transparent}
+.game-card::before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-image:url('../runtime/pic/hub/game_center_hub06_card_frame_560.webp') 52/24px stretch}
+.game-card:hover{border-color:transparent}.game-card:hover::before{filter:brightness(1.3)}
+.favorite-button{z-index:2}
+.heart{width:24px;height:24px;background:url('../runtime/pic/hub/game_center_hub07_heart_off_84.webp') center/contain no-repeat}
+.favorite-button[aria-pressed="true"] .heart{background-image:url('../runtime/pic/hub/game_center_hub07_heart_on_84.webp')}
+.featured-carousel .button.primary,.featured-carousel .brave-banner-play{border:0;border-radius:23px;background:none;box-shadow:none;color:#2b1600;min-height:48px;padding:10px 30px;border-image:url('../runtime/pic/hub/game_center_hub08_play_button_150.webp') 0 86 fill/0 28px stretch;filter:drop-shadow(0 3px 4px #0007)}
+.featured-carousel .button.primary:hover,.featured-carousel .brave-banner-play:hover{filter:brightness(1.08) drop-shadow(0 3px 4px #0007)}
+.new-badge{position:absolute;left:10px;top:9px;z-index:2;width:66px;height:55px;display:grid;place-items:center;padding-bottom:3px;pointer-events:none;background:url('../runtime/pic/hub/game_center_hub09_badge_new_210.webp') center/contain no-repeat;color:#fff;font-size:12px;font-weight:850;letter-spacing:.5px;text-shadow:0 1px 1px #003a44}
+.empty-slot{background:#070e1b80 url('../runtime/pic/hub/game_center_hub10_empty_slot_420.webp') center/62% auto no-repeat}
+@media(max-width:760px){.new-badge{left:5px;top:5px;width:50px;height:42px;font-size:9px}.heart{width:21px;height:21px}}
+/* Keep the copy clear of the frame's corner ornaments. */
+.game-body{padding:19px 24px 32px}
+@media(max-width:760px){.game-card::before{border-image-width:16px}.game-body{padding:14px 15px 25px}}
+/* A definite width stops min-height plus aspect-ratio from widening the cover past the card. */
+.game-cover{width:100%}
+@media(max-width:1000px){.new-badge{left:2px;top:2px;width:44px;height:37px;font-size:8px}}
