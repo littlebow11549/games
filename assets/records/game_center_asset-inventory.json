@@ -422,10 +422,8 @@
   },
   {
     "path": "assets/runtime/pic/stage/christmas-star.webp",
-    "status": "現役載入",
-    "references": [
-      "assets/js/stage.js"
-    ],
+    "status": "保留・目前未載入",
+    "references": [],
     "sha256": "c8c99a1e6410a08526461236a4a514855d36efb978a129356e323beab804ae2b",
     "bytes": 167100
   },
@@ -458,10 +456,8 @@
   },
   {
     "path": "assets/runtime/pic/stage/lucky-wheel.webp",
-    "status": "現役載入",
-    "references": [
-      "assets/js/stage.js"
-    ],
+    "status": "保留・目前未載入",
+    "references": [],
     "sha256": "7864b8e5e5849296850b09e997d8d6d37bf11ef2ab4b2e916edbd1937c6031b9",
     "bytes": 104194
   },
@@ -503,10 +499,8 @@
   },
   {
     "path": "assets/runtime/pic/stage/porter.webp",
-    "status": "現役載入",
-    "references": [
-      "assets/js/stage.js"
-    ],
+    "status": "保留・目前未載入",
+    "references": [],
     "sha256": "6caa35bec3b7115ff7a634d8c1cc4cdbfc4a141ec0a0601ee72d3ea78c8f6189",
     "bytes": 116962
   },
@@ -539,10 +533,8 @@
   },
   {
     "path": "assets/runtime/pic/stage/survival-spin.webp",
-    "status": "現役載入",
-    "references": [
-      "assets/js/stage.js"
-    ],
+    "status": "保留・目前未載入",
+    "references": [],
     "sha256": "ca541c675c9db57d25f84365955a31857f8edb97835e2af22206584624bab8a4",
     "bytes": 87028
   },
@@ -631,5 +623,197 @@
     "references": [],
     "sha256": "954f5e57b0b1f65eae10d92d5075287311719749e2729f9335a7f4bf0ce447c7",
     "bytes": 2138916
+  },
+  {
+    "path": "assets/runtime/pic/stage/porter_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "a886698a344890bdf9cd5bad414813551d82fa4861ff07016799353ad3e37e4b",
+    "bytes": 213612
+  },
+  {
+    "path": "assets/runtime/pic/stage/porter_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "f1ee323bc4538258d7ebee0d5a6aaa79d571b9518e9979bef2c77133a5031cfb",
+    "bytes": 231512
+  },
+  {
+    "path": "assets/runtime/pic/stage/brave-guy_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "71d2e646c208435246bff8af1f2ca8baa14c8e621a39e68f9bdb2a7bc90e3779",
+    "bytes": 213464
+  },
+  {
+    "path": "assets/runtime/pic/stage/brave-guy_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "45aa38b556c7f195cd6e413d4040b27bdb226a9fbf33791999d9bd2c9b6ea749",
+    "bytes": 187062
+  },
+  {
+    "path": "assets/runtime/pic/stage/christmas-star_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "a983ff0c3604d68050e20a3500def897aec7f7f1d2f686e030c09685d434da11",
+    "bytes": 245542
+  },
+  {
+    "path": "assets/runtime/pic/stage/christmas-star_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "36c551678735ff78579dffe033144fbeb45dd499c66707452a7a87f55df95b9c",
+    "bytes": 271324
+  },
+  {
+    "path": "assets/runtime/pic/stage/lucky-wheel_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "3bddd561e38ec5824680e8bd9812868fd1d7eba5d3424ba6b88954d8ade747a6",
+    "bytes": 212152
+  },
+  {
+    "path": "assets/runtime/pic/stage/lucky-wheel_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "b2f62019b25b9914f5c74e9bdff1768a6e1cb3eb4321b527f9872cb4edf2cffc",
+    "bytes": 234362
+  },
+  {
+    "path": "assets/runtime/pic/stage/survival-spin_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "1facd4e48c2aad8cc0dde61e136401e6fe665d37053b2ddefcb6e3704c993886",
+    "bytes": 130780
+  },
+  {
+    "path": "assets/runtime/pic/stage/survival-spin_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "c441526ed148f7c121e90663538fa4e31f203491ad5948759f695fe5bf3fba84",
+    "bytes": 172900
+  },
+  {
+    "path": "assets/runtime/pic/stage/star-journey_logo_en.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "dcff82e7cc7286e792c8ac3aa2bc5e523d29cf7df978625dae83e2a2343fbff5",
+    "bytes": 139882
+  },
+  {
+    "path": "assets/runtime/pic/stage/star-journey_logo_ja.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "fdbce286f5ce9b5aa5079621dc0a6e38a800c28dbf3f3fbca74a133930d71699",
+    "bytes": 147080
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_brave_guy_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "dce7f79abb7bb816a07d7dc1516c8b54cb1c04598dd91094a239e944ad854aa3",
+    "bytes": 1934875
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_brave_guy_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b0753f7a2fa6c24ac16663f62bb578026fdd9dfd1673010454d44e9011026d9e",
+    "bytes": 1883188
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_christmas_star_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "14ab069c3eb8a81b8b65001392c49a9bb538035556797ff6474e8caa71532e17",
+    "bytes": 2233204
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_christmas_star_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "8948347a84baca801a041520ff837a3c302b49c54ffba65ce740957dfa15735f",
+    "bytes": 2395696
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_lucky_wheel_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "1f5d6614daaace6eb4c4f399ade4adc9605c234aace6f458fa80bac6ba6f70e9",
+    "bytes": 1996168
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_lucky_wheel_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "596f8bc10b2996612e55ad02ffa212d40fd05a93d41624a4350fc92bf071b997",
+    "bytes": 2118963
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_porter_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "ba64a94c298df2d984e916e0e2eaec6d5ef9fd747ef5fb4abd9d29fb589ea4dc",
+    "bytes": 2253372
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_porter_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "c479e49677742a55416528b6fe488cf5d313adfc6f107ea09ed189b404bf6fd7",
+    "bytes": 2317946
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_survival_spin_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b5f5c2fb0aa5a8a3d3dfd5fd10b04bf4960138cd757f76c9a33d1cc2ee918e2d",
+    "bytes": 1799430
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_survival_spin_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "9ec0db7e9acd073b61043cbcd438ea44cadd045866855a4087b30bddec624636",
+    "bytes": 1962506
+  },
+  {
+    "path": "assets/source/pic/hub-stage/star_journey_logo_en.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "90db9cf5e0d5e3ecf7e0c23c0dd706e1f8b5cd89a686947de21f3ee3ff1f506e",
+    "bytes": 2258864
+  },
+  {
+    "path": "assets/source/pic/hub-stage/star_journey_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "f52b3bb08c5ac69ca95fe25407d9cbcce1569a8ed37efd96765bd0adb7c43aba",
+    "bytes": 2321479
   }
 ]

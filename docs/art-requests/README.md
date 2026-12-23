@@ -107,7 +107,7 @@
 | AR-057 | 無盡之戰 | 鏡淵雙變身 | 已接入待使用者驗收 | [破鏡與護翼](2026-12-13_endless-war_mirror-crossing.md) | `03_endless_war/assets/review/chapters/` |
 | AR-058 | 無盡之戰 | 六人技能與合力圖示 | a3 預覽已接入，待玩家驗收 | [圖示規格](2026-12-14_endless-war_skills.md) | `03_endless_war/assets/source/pic/icons/` |
 | AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **第三批停做，由 AR-064 取代** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
-| AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **全 14 張原稿已交付待檢查** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
+| AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

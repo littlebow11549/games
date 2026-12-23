@@ -11,7 +11,7 @@
 - 新增遊戲：在 `GAMES`、`WORLD`、`ORDER` 各加一筆，並放入底圖與三語字標；同時檢查 `stage.css` 的 `.mosaic` 排列沒有留下空格。
 - 本機 Chromium 已驗 1440 繁中、820 英文、390 繁中、360 日文：分類、最愛、鍵盤切換、遊玩連結正常，無缺圖、無橫捲。未測實體手機。
 - 手機版字標與說明置中。網站圖示為簡化手把 `runtime/pic/hub/game_center_icon.svg`。
-- 等 [AR-064](../art-requests/2026-12-23_game-center_stage-art.md)：首屏專用主視覺、星之旅途英文與日文字標（目前顯示中文字標）。魔幻卡包代表樣已套用（舊方形底圖 `card-pack.webp` 保留、未載入）。其餘收圖後在 `WORLD` 加 `bg`（電腦）與 `portrait`（手機與卡片），並改 `logoSrc` 的星之旅途分支。各遊戲的滑過預覽短片尚未開單。
+- [AR-064](../art-requests/2026-12-23_game-center_stage-art.md) 14 張已收圖並套用：`<id>_desktop.webp` 用於電腦首屏，`<id>_mobile.webp` 用於手機首屏與卡片；星之旅途英日介面改用對應字標。五款舊方形底圖與 `card-pack.webp` 保留、未載入。
 
 ## 已實作
 
