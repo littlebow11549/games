@@ -13,6 +13,7 @@
 - [綁定姿勢局部待機及尾部遮罩](../game-library/records/bind-idle-local/record.json) · 筆記
 - [Lummox 日本城堡與 HD-2D 場景教學](../game-library/records/blender-castle/record.json) · 待補原件
 - [Blender 場景工具與整合研究](../game-library/records/blender-mcp/record.json) · 筆記
+- [法線參考圖輔助卡通渲染 3D 角色](../game-library/records/cel-normal-reference/record.json) · 筆記
 - [Character Factory 七份角色製作技能與測試案例](../game-library/records/character-factory-skills/record.json) · 原件 · [下載](../game-library/records/character-factory-skills/asset.zip)
 - [Ossuary 角色與 3D 製作流程](../game-library/records/character-factory/record.json) · 筆記
 - [建模角色三視圖固定 T 字站姿](../game-library/records/character-t-pose-views/record.json) · 筆記

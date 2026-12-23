@@ -766,6 +766,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/cel-normal-reference/record.json",
+      "git": "26bc10fdc783e94db9cc651d39b17c88e84c8dc7",
+      "id": "cel-normal-reference",
+      "date": "2026-12-23",
+      "source": "https://x.com/gamemangaanime/status/2135703201211146331",
+      "title": "法線參考圖輔助卡通渲染 3D 角色",
+      "tags": "角色 建模 三視圖 法線 法線圖 normal map 卡通 渲染 賽璐璐 cel toon 臉部 陰影 材質",
+      "use": "把臉部圖與三視圖轉成法線圖作建模參考，減少卡通渲染的臉部髒影。僅有作者文字，未試做。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/character-factory-skills/record.json",
       "git": "dac2b5343fe6eab5ce9e5df0ee168106b24e1d3a",
       "asset": "game-library/records/character-factory-skills/asset.zip",
