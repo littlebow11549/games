@@ -1,6 +1,6 @@
 # AR-065 喵來神掌：遊戲中心上架美術
 
-- 狀態：**主視覺 2 張已收圖套用；icon 底圖與日文字標待製作**
+- 狀態：**主視覺 2 張已套用；icon 底圖與日文字標 2 張已交付待檢查**
 - 主責：④ 美術收檔。協作：⑩ 介面。工作分支：遊戲中心／AR-065。承辦：GPT 製圖，Claude 收圖、壓縮、套用
 - repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`
 - 合計 4 張新圖；繁中、英文字標沿用既有正式檔，不重做
@@ -10,10 +10,10 @@
 
 | 必備槽位 | 狀態 | 檔案 |
 |---|---|---|
-| 手機主視覺 | **代表樣已交付待檢查** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png` |
-| 電腦主視覺 | **代表樣已交付待檢查** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png` |
-| 無字 icon 底圖 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png` |
-| 日文字標 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png` |
+| 手機主視覺 | **已收圖套用** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png` |
+| 電腦主視覺 | **已收圖套用** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png` |
+| 無字 icon 底圖 | **已交付待檢查** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png` |
+| 日文字標 | **已交付待檢查** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png` |
 | 繁中字標 | 沿用 | [Logo.png](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/Logo.png) |
 | 英文字標 | 沿用 | [title.en.webp](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/title.en.webp) |
 
@@ -108,3 +108,14 @@ PNG、sRGB。主視覺與 icon 不透明、完全無字、無 logo、無按鈕�
 ## 11. 收圖紀錄（2026-12-24）
 
 主視覺 2 張檢查合格並套入遊戲中心，繁中、英文字標沿用既有正式檔。日文字標交付前，日文版顯示英文字標；交付後輸出 `assets/runtime/pic/stage/meow-palm_logo_ja.webp`，並移除 `stage.js` 內該遊戲的 `logos` 設定。下一步：icon 底圖與日文字標各 1 張，規格見第 4、5 節。
+
+## 12. 第 2 批交付紀錄（2026-12-24）
+
+依使用者認可主視覺且已上線的指示，補完第 4、5 節剩餘原稿，共兩張。以 CMS main `272830ebe674ac17b74141f4d520f2ce08580d73` 的喵喵設定、現有封面和繁中／英文字標為基準。獨立無字底圖不含 Logo、底座、緞帶、邊框或圓角；四枚小粉紅肉球及中央掌心、橘毛粗黑眉與白口鼻均對圖。臉部五官與粉紅肉球重點位於原稿 y570 以上；x92–932 / y583–973 區域 90 分位亮度約 35/255（中位 15/255），低細節深藍，只有少量肩部漸暗尾緣；140 px 預覽確認貓臉／前掌仍清楚。日文逐字目視確認「にゃんこ神掌」（に・ゃ・ん・こ・神・掌），獨立真 alpha，保留金橘筆刷字、金色貓掌、深紅潑墨、藍色弧線，與原繁中／英文字標於 270 px 寬深藍底並排，完整可讀，無副標。
+
+| 檔案 | 尺寸／格式 | SHA-256 | 自檢 |
+|---|---|---|---|
+| `game_center_event06_meow_palm_icon_base.png` | 1024×1024 RGB sRGB | `487f2b7eac521e48217a4738e96d1849b3884e749b9c4878c6a096ca3a0a571e` | 不透明滿版、無字，生成 1254×1254 等比縮小，PNG 無損編碼 |
+| `game_center_event06_meow_palm_logo_ja.png` | 1536×1024 RGBA sRGB | `da6dcf8e9cf80dd0fa3f9cec04c1181ccbfc49c931744367e3a2166504bca0d8` | 生成 1942×809，等比縮小後置中透明畫布；alpha 0–255，完全透明像素約 62.46%，四角透明 |
+
+均重新開啟核對尺寸、色彩與透明。兩張主視覺與既有繁中、英文字標保持不變。至此 AR-065 新製 4/4 原稿交付，本次僅新增兩張素材、更新本單與 README；未更改程式、未套用新 icon／日文字標。待 Claude 收圖、壓縮、接入與上線驗證。
