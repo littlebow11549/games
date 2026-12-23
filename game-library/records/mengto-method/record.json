@@ -1,0 +1,11 @@
+{
+  "id": "mengto-method",
+  "date": "2026-12-24",
+  "source": "玩家貼上的社群介紹與 MengTo/Skills 提交 e822e1e（MIT，Copyright (c) 2026 Meng To）",
+  "title": "證據式製作與演出節奏（50ms 連續圖）",
+  "tags": "特效 命中 接觸 時機 節奏 演出 開包 抽卡 驗收 連續圖 步進時鐘 事件表 閃電 水 冰 火 複核 MengTo Playwright",
+  "use": "修命中、招式或抽卡演出時，先寫看得到的目標，拍 50ms 連續圖，一次只改一個原因後重拍比較。",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

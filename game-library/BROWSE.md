@@ -28,6 +28,7 @@
 - [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記
 - [本機音效候選與配畫試聽](../game-library/records/local-sfx-shortlist/record.json) · 筆記
+- [證據式製作與演出節奏（50ms 連續圖）](../game-library/records/mengto-method/record.json) · 筆記
 - [長短音分離、配樂避讓及雙聲角色回應](../game-library/records/music-ducking/record.json) · 筆記
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
 - [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
