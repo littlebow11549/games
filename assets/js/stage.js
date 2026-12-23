@@ -76,7 +76,7 @@ const WORLD={
  'brave-guy':{bg:'02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp',pos:'50% 34%',tint:'#041208',square:true},
  'endless-war':{bg:PIC+'endless-war-feature-stage.webp',pos:'70% 50%',fg:PIC+'endless-war-feature-weiyan.webp',tint:'#0d0b14'},
  'star-journey':{bg:PIC+'star-journey-banner.webp',pos:'78% 40%',tint:'#150d24'},
- 'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'}
+ 'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{bg:PIC+'stage/card-pack_desktop.webp',portrait:PIC+'stage/card-pack_mobile.webp',tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'}
 };
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 const ORDER=['star-journey','endless-war','porter','brave-guy','card-pack','memory-crash','christmas-star','lucky-wheel','survival-spin'];
@@ -92,11 +92,14 @@ function logoSrc(g){
  if(g.url)return PIC+'stage/'+g.id+'_logo_'+SUFFIX[language]+'.webp';
  return g.id==='star-journey'?'04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp':GAME_LOGOS[g.id][language];
 }
+// Games with a portrait version use it for tiles and for the stage on narrow screens.
 function art(g,eager){
  const w=WORLD[g.id],box=el('span','art'+(w.square?' square':'')+(w.fg?' layered':''));
  box.dataset.art=g.id;
  if(w.square)box.append(el('img','art-blur',{alt:'',src:w.bg,loading:eager?'eager':'lazy'}));
- const bg=el('img','art-bg',{alt:'',src:w.bg,loading:eager?'eager':'lazy',decoding:'async'});bg.style.objectPosition=w.pos;box.append(bg);
+ const bg=el('img','art-bg',{alt:'',src:w.portrait&&!eager?w.portrait:w.bg,loading:eager?'eager':'lazy',decoding:'async'});
+ bg.style.objectPosition=w.pos||'50% 22%';
+ if(w.portrait&&eager){const pic=el('picture');pic.append(el('source','',{media:'(max-width:760px)',srcset:w.portrait}),bg);box.append(pic);}else box.append(bg);
  if(w.fg)box.append(el('img','art-fg',{alt:'',src:w.fg,loading:eager?'eager':'lazy',decoding:'async'}));
  return box;
 }

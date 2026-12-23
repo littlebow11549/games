@@ -70,6 +70,8 @@
 | 檔案 | 大小 |
 |---|---|
 | [card-pack.webp](../runtime/pic/stage/card-pack.webp) | 102,960 B |
+| [card-pack_desktop.webp](../runtime/pic/stage/card-pack_desktop.webp) | 177,914 B |
+| [card-pack_mobile.webp](../runtime/pic/stage/card-pack_mobile.webp) | 248,102 B |
 | [card-pack_logo_en.webp](../runtime/pic/stage/card-pack_logo_en.webp) | 72,118 B |
 | [card-pack_logo_ja.webp](../runtime/pic/stage/card-pack_logo_ja.webp) | 111,348 B |
 | [card-pack_logo_zh.webp](../runtime/pic/stage/card-pack_logo_zh.webp) | 82,830 B |

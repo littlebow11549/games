@@ -388,10 +388,8 @@
   },
   {
     "path": "assets/runtime/pic/stage/card-pack.webp",
-    "status": "現役載入",
-    "references": [
-      "assets/js/stage.js"
-    ],
+    "status": "保留・目前未載入",
+    "references": [],
     "sha256": "e5e1046f09a8cf152d31a9c096ddd3610c9f96ea5bac7a03100ba9b158010107",
     "bytes": 102960
   },
@@ -601,5 +599,37 @@
     ],
     "sha256": "6eb2d43c748594ad3636038bd066af732ec2e7a25c04feda44cf5f105bb6c25e",
     "bytes": 3607
+  },
+  {
+    "path": "assets/runtime/pic/stage/card-pack_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "a3854dbb1ee6cf94da14d8772afd4d01954999b0e95febfa12c19c4668dd0247",
+    "bytes": 248102
+  },
+  {
+    "path": "assets/runtime/pic/stage/card-pack_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "8c3cea57f503032b7c02ef713d5f96763b7649fdb79484a1fa9b516bedb5e506",
+    "bytes": 177914
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_card_pack_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "fe47871f3e12aeae669a1333a51da1c3eeb45632d6b90eed4eed9d5e2f0946e1",
+    "bytes": 2390775
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_card_pack_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "954f5e57b0b1f65eae10d92d5075287311719749e2729f9335a7f4bf0ce447c7",
+    "bytes": 2138916
   }
 ]
