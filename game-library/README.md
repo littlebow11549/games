@@ -2,6 +2,8 @@
 
 每次接手依 game-library/GUIDE.md 的「工單執行入口」執行 task.py start。新增方法同輪主動逐作評估、收件、驗證、在授權內同步並回讀，不等另行提醒。缺執行環境時按該節的唯讀流程交接。
 
+**[E41 開源工具鏈](../docs/handoffs/2026-12-23-library-oss-game-stack.md)／[E42 法線參考及 Cel Shading](../docs/handoffs/2026-12-23-library-cel-normal-reference.md)**　製作前優先查技能、參考筆記與既有方法；3D 角色材質先驗核准母圖、法線 UV、同鏡頭與實際動作，不為新工具重做已核准成果。
+
 **[E32 音效自動搜尋](../docs/handoffs/2026-12-22-library-sound-sources.md)**　所有遊戲調整音效、聲音、配音或配樂時，開工查詢寫明音效用途，先自動查 iCloud Drive 的 sound、前三作原稿與 CMS 歷史活動。含中文及子資料夾，查舊紀錄與授權後按 E17 試聽，不用等使用者再指定。
 
 **[E14 角色建模三視圖](../docs/handoffs/2026-12-22-t-pose.md)**　各遊戲製作模型用的角色三視圖一律採 T 字站姿。正面、90 度側面、背面須維持同姿同尺度，雙臂或前肢於肩高向兩側平舉，便於綁骨架。
