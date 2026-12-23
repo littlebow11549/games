@@ -81,3 +81,6 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
  .few-2 .game-card{grid-column:span 6}.few-3 .game-card:last-child:nth-child(odd){grid-column:span 12}
 }
 @media(prefers-reduced-motion:reduce){:root,#world .art,.tile .art,.tile-logo,.tile-info,.pick{transition:none}.in>*{animation:none}#world .art{transform:none}}
+.art-bg{object-position:50% 22%}
+/* Landscape art keeps its subject right of centre, so narrow stages crop from the left. */
+@media(min-width:761px){#world .art-bg{object-position:80% 22%}}

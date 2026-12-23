@@ -98,7 +98,7 @@ function art(g,eager){
  const w=WORLD[g.id],box=el('span','art'+(w.fg?' layered':''));
  box.dataset.art=g.id;
  const bg=el('img','art-bg',{alt:'',src:w.portrait&&!eager?w.portrait:w.bg,loading:eager?'eager':'lazy',decoding:'async'});
- bg.style.objectPosition=w.pos||'50% 22%';
+ if(w.pos)bg.style.objectPosition=w.pos;
  if(w.portrait&&eager){const pic=el('picture');pic.append(el('source','',{media:'(max-width:760px)',srcset:w.portrait}),bg);box.append(pic);}else box.append(bg);
  if(w.fg)box.append(el('img','art-fg',{alt:'',src:w.fg,loading:eager?'eager':'lazy',decoding:'async'}));
  return box;
