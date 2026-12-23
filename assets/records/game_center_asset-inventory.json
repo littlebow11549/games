@@ -247,15 +247,6 @@
     "bytes": 1001788
   },
   {
-    "path": "assets/runtime/pic/hub/game_center_hub02_emblem_64.png",
-    "status": "現役載入",
-    "references": [
-      "index.html"
-    ],
-    "sha256": "8229ed4bdb801c3bdfe47ddc327d58453a510f37e0c1905ff997fcdc5838d663",
-    "bytes": 9171
-  },
-  {
     "path": "assets/source/pic/hub-refresh/game_center_hub01_bg_mobile.png",
     "status": "正式母檔／設計參考",
     "references": [],
@@ -583,5 +574,32 @@
     ],
     "sha256": "599976348d9f09fd1e51890f8778a14992f461ef20e0e29b1a9ed75b08d4962c",
     "bytes": 61146
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_icon.svg",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "afef54b2162bd60dcbc492ad048e2c9c9c9bb553b84bc9f9cba885008e5ad2cf",
+    "bytes": 339
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_icon_48.png",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "90a9c04a6879d94475fda1a5324e7b11f7662e16910a4c5626929afd0e3b2a94",
+    "bytes": 1435
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_icon_180.png",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "6eb2d43c748594ad3636038bd066af732ec2e7a25c04feda44cf5f105bb6c25e",
+    "bytes": 3607
   }
 ]

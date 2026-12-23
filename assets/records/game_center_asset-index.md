@@ -93,7 +93,7 @@
 
 ## AR-063 遊戲中心美術
 
-原稿保留在 `source/pic/hub-refresh/`。首頁改為滿版遊戲畫面後，只有網站小圖示仍在使用，其餘壓縮檔已移除。
+原稿保留在 `source/pic/hub-refresh/`。首頁改為滿版遊戲畫面後，原壓縮檔已移除。
 
 | 檔案 | 大小 |
 |---|---|
@@ -120,7 +120,6 @@
 | [game_center_event05_porter_icon.png](../source/pic/hub-refresh/game_center_event05_porter_icon.png) | 1,578,554 B |
 | [game_center_event05_porter_icon_base.png](../source/pic/hub-refresh/game_center_event05_porter_icon_base.png) | 1,371,642 B |
 | [game_center_event05_porter_logo_ja.png](../source/pic/hub-refresh/game_center_event05_porter_logo_ja.png) | 1,001,788 B |
-| [game_center_hub02_emblem_64.png](../runtime/pic/hub/game_center_hub02_emblem_64.png) | 9,171 B |
 | [game_center_hub01_bg_mobile.png](../source/pic/hub-refresh/game_center_hub01_bg_mobile.png) | 877,705 B |
 | [game_center_hub02_emblem.png](../source/pic/hub-refresh/game_center_hub02_emblem.png) | 823,727 B |
 | [game_center_hub03_logo_en.png](../source/pic/hub-refresh/game_center_hub03_logo_en.png) | 460,531 B |
@@ -141,3 +140,13 @@
 | [game_center_hub09_badge_hot.png](../source/pic/hub-refresh/game_center_hub09_badge_hot.png) | 457,687 B |
 | [game_center_hub09_badge_new.png](../source/pic/hub-refresh/game_center_hub09_badge_new.png) | 686,053 B |
 | [game_center_hub10_empty_slot.png](../source/pic/hub-refresh/game_center_hub10_empty_slot.png) | 503,683 B |
+
+## 網站圖示 · 現役
+
+簡化手把，向量原稿為 `game_center_icon.svg`；`_48` 供不支援 SVG 圖示的瀏覽器，`_180` 供 iPhone 主畫面。
+
+| 檔案 | 大小 |
+|---|---|
+| [game_center_icon.svg](../runtime/pic/hub/game_center_icon.svg) | 339 B |
+| [game_center_icon_48.png](../runtime/pic/hub/game_center_icon_48.png) | 1,435 B |
+| [game_center_icon_180.png](../runtime/pic/hub/game_center_icon_180.png) | 3,607 B |
