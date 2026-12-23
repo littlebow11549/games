@@ -1,57 +1,97 @@
 # AR-064 遊戲中心首屏主視覺重做與星之旅途外語字標
 
-- 狀態：**第一批可開工；第二批等使用者認可第一批後再做**
+- 狀態：**可開工。先交代表樣 2 張，認可後再做其餘 12 張**
 - 主責：④ 美術收檔。協作：⑩ 介面。工作分支：遊戲中心／AR-064。承辦：GPT 製圖，Claude 收圖、壓縮、套用
 - 唯一交付資料夾：`assets/source/pic/hub-stage/`（repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`）
-- 合計 16 張：第一批 6 張、第二批 10 張
+- 合計 14 張：六款主視覺各直式＋橫式共 12 張，星之旅途字標 2 張
 - 取代 AR-063 第三批的橫幅，那 10 張不用做
 
-## 1. 為什麼重做
+## 1. 盤點
 
-首頁現在讓所選遊戲的畫面撐滿整個首屏：<https://littlebow11549.github.io/games/>
-
-目前用的是方形 icon 底圖，放大後有兩個問題：
-
-1. 魔幻卡包：兔子腰部以下被切斷，浮在空中，下面是一大塊空的深色。
-2. 記憶水晶：巴哥和水晶是兩張圖疊起來的，光線不一致，像貼紙；腳也被字標蓋住。
-
-需要專為首屏畫的完整場景：角色站在場景裡，光線一致，畫面延伸到底。
-
-## 2. 共同規格
-
-- PNG，sRGB，不透明，**完全無字、無 logo、無按鈕、無邊框、無圓角**。
-- 角色長相、服裝、比例照參考圖，不可重新設計。手指、耳朵、道具完整，不變形。
-- 直式與橫式要各自構圖，不可互相裁切或延伸拼貼。
-
-| 版型 | 尺寸 | 主體位置 | 必須單純的區域 |
+| 遊戲 | 主視覺 | 手機直式 | 電腦橫式 |
 |---|---|---|---|
-| 手機直式 `_mobile` | 1024×1536 | 臉與主要道具在高度 12%–62%，左右各留 8% | 最上 10% 偏暗（放標題與語言）；最下 30% 是場景的自然延伸，偏暗、細節少（會疊字標） |
-| 電腦橫式 `_desktop` | 1536×1024 | 臉與主要道具在畫面右側 55%、高度 10%–72% | 左側 42% 偏暗、細節少（疊字標、說明、按鈕）；最下 25% 偏暗（疊縮圖列）；上下各 8% 可能被裁掉 |
+| 星之旅途 | 合格，保留 | — | — |
+| 無盡之戰 | 合格，保留 | — | — |
+| 記憶水晶 | 合格，保留 | — | — |
+| 魔幻卡包 | **重做**：腰部被切斷，下半張是空黑 | 1 | 1 |
+| 狗狗波特的驚喜 | **重做**：身體淡掉消失，下方沒有場景 | 1 | 1 |
+| 勇氣超人 | **重做**：女孩被切掉一半，主角偏小 | 1 | 1 |
+| 聖誕星願 | **重做**：裙襬浮在黑底上，沒有地面 | 1 | 1 |
+| 幸運轉盤 | **重做**：轉盤小又平，四周空 | 1 | 1 |
+| 生存轉盤 | **重做**：轉盤小又平，四周空 | 1 | 1 |
 
-- 直式下方 30% 必須看得出場景（地面、台階、星雲、光），**不可以是一片空黑**，角色身體也不可在畫面中間斷掉。
+另缺：星之旅途英文、日文字標各 1 張。
 
-## 3. 第一批（6 張）
+合格標準（上排手機、下排電腦）：
 
-| 檔名 | 內容 | 參考 |
+![合格三款](refs/ar064_approved.jpg)
+
+退回的六款：
+
+![退回六款](refs/ar064_rejected.jpg)
+
+正式頁面：<https://littlebow11549.github.io/games/>
+
+## 2. 共同構圖（九款要整齊的關鍵，逐條照做）
+
+使用者切換遊戲時，主角的大小、高度、明暗要一致，不能忽大忽小、忽高忽低。
+
+| 項目 | 手機直式 `_mobile`，1024×1536 | 電腦橫式 `_desktop`，1536×1024 |
 |---|---|---|
-| `game_center_stage_card_pack_mobile.png` | 兔比正在撕開宇宙卡包，光從撕口噴出。站在星空平台上，看得到完整身體或自然延伸到畫面下方，星雲和光帶由上貫穿到底 | [icon 底圖](../../assets/source/pic/hub-refresh/game_center_event03_card_pack_icon_base.png) |
-| `game_center_stage_card_pack_desktop.png` | 同一幕橫式構圖，兔比在右，光帶往左帶 | 同上 |
-| `game_center_stage_memory_crash_mobile.png` | 太空巴哥站在發光圓台上，手勢介紹身後的巨大藍水晶，四周浮著紫、綠、橘寶石。水晶的藍光要照到巴哥身上，腳要踩在台上且落在高度 68% 以內 | [巴哥](../../assets/source/pic/banner/game_center_branding07_memory_pug_presenter_01.png)、[水晶場景](../../assets/source/pic/banner/game_center_branding01_banner_01.png) |
-| `game_center_stage_memory_crash_desktop.png` | 同一幕橫式構圖，巴哥與水晶都在右側，巴哥不可擋住水晶中心 | 同上 |
-| `star_journey_logo_en.png` | 字標，文字逐字為 **Star Journey** | [現有繁中字標](../../04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp) |
-| `star_journey_logo_ja.png` | 字標，文字逐字為 **星の旅路** | 同上 |
+| 主角臉（或轉盤圓心）中心 | 寬 50%±6%，高 34%±4% | 寬 68%±5%，高 38%±5% |
+| 頭頂（或轉盤頂） | 高 10%–16% | 高 10%–16% |
+| 主角加道具的寬度 | 佔畫面寬 78%–92% | 佔畫面寬 46%–56%，左緣不超過寬 40% |
+| 身體或底座 | 延伸到高 75% 以下，不可中途斷掉或淡掉 | 延伸到高 85% 以下 |
+| 疊文字的區域 | 最上 9%、最下 30%：偏暗、細節少 | 左側 38%、最下 20%：偏暗、細節少 |
+| 裁切容許 | 左右各 5% 可能被裁 | 上下各 8% 可能被裁 |
 
-字標兩張：1536×1024，真透明 PNG。保留原字標的星環、少女剪影、寶石、花瓣、緞帶和玫瑰金書法質感，只換文字，三語看起來是同一套。文字在深紫底縮到 270 px 寬時仍要好讀，不可加副標或其他文字。
+六款都要做到：
 
-## 4. 第二批（10 張，先不要做）
+1. **場景鋪滿四邊**，有前景、主角、背景三層。暗的地方仍看得到場景，不可以是一片空黑。
+2. **一道斜向的光、能量或道具貫穿畫面**，像無盡之戰的火鳳、星之旅途的光帶。
+3. **鏡頭近、主角大**，視線或動作朝向鏡頭。
+4. 主角最亮，背景暗一到兩階；主角邊緣有和場景同色的輪廓光。
+5. 飽和度與精緻度對齊合格的三款。
 
-`game_center_stage_{porter,christmas_star,lucky_wheel,survival_spin,brave_guy}_{mobile,desktop}.png`，規格同第 2 節，參考各自的 icon 底圖與主視覺。生存轉盤不可出現蒙面守衛或影集識別符號。
+## 3. 共同規格
 
-星之旅途、無盡之戰的首屏沿用現有主視覺，不用重畫。
+- PNG，sRGB，不透明。**完全無字、無 logo、無按鈕、無邊框、無圓角。**
+- 長相、服裝、比例、配色照參考圖，不可重新設計。手指、耳朵、道具完整不變形。
+- 直式和橫式各自構圖，不可互相裁切或延伸拼貼。
 
-## 5. 交付前自檢
+## 4. 主視覺 12 張
 
-1. 尺寸、檔名、sRGB 正確，PNG 能重新開啟；字標為真透明，沒有假透明格紋。
-2. 直式縮到 390 px 寬、橫式縮到 1440 px 寬看一次：臉清楚，保留區夠暗夠單純。
-3. 圖中沒有任何文字（字標除外）；字標逐字核對。
-4. 完成後把本單與 `docs/art-requests/README.md` 的狀態改為「第一批已交付待檢查」，只推素材與這兩份文件，不改程式與正式壓縮檔。
+檔名：`game_center_stage_<代號>_mobile.png`、`game_center_stage_<代號>_desktop.png`
+
+| 代號 | 遊戲 | 畫面 | 參考 |
+|---|---|---|---|
+| `card_pack` | 魔幻卡包 | 兔比雙手撕開宇宙卡包，紫白光從撕口斜向噴出，貫穿畫面。身體完整延伸到底，站在星空玻璃平台上，星雲鋪滿四邊 | [兔比與卡包](../../assets/source/pic/hub-refresh/game_center_event03_card_pack_icon_base.png)、[場景](https://github.com/mootech-asia/cms_system/blob/main/event/20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg) |
+| `porter` | 狗狗波特的驚喜 | 邊境牧羊犬波特伸掌碰裝著金色禮盒的大泡泡，星星泡泡繞成弧線。後方是夜晚花園、噴泉、暖燈和繡球花，前景有花與石板地 | [波特](../../assets/source/pic/hub-refresh/game_center_event05_porter_icon_base.png)、[花園](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp) |
+| `brave_guy` | 勇氣超人 | 勇氣超人單獨當主角，紅拳套朝鏡頭揮出，綠色能量斜向貫穿，心魔的紫色巨影在正後方。粉髮女孩手機版不出現，電腦版可在他身後較小 | [主視覺](../../02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp)、[橫幅](../../02_brave_guy/assets/runtime/pic/branding/brave_guy_branding01_banner_01.webp) |
+| `christmas_star` | 聖誕星願 | 棕髮女孩抱著金緞帶紅禮盒對鏡頭眨眼，聖誕樹在後方，樹頂星光斜照到她身上。裙襬與場景延伸到底，前景有雪和禮物 | [女孩](../../assets/source/pic/hub-refresh/game_center_event04_christmas_star_icon_base.png)、[場景](https://github.com/mootech-asia/cms_system/blob/main/event/20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg) |
+| `lucky_wheel` | 幸運轉盤 | 金框燈泡大轉盤是主角，略微仰視、有厚度，舞台光束斜照。紅絨布幕圍住兩側，木地板反光延伸到底，前景有金幣與星星 | [轉盤](../../assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_icon_base.png)、[場景](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_lucky_wheel/assets/images/share/lucky_wheel_IMG025_share-preview.jpg) |
+| `survival_spin` | 生存轉盤 | 粉綠轉盤是主角，略微仰視、有厚度，粉紅階梯迷宮在後方層層往深處延伸，彩帶斜向飛過，棋盤地板延伸到底 | [轉盤](../../assets/source/pic/hub-refresh/game_center_event02_survival_spin_icon_base.png) |
+
+生存轉盤只畫轉盤與場景：不可出現蒙面人、制服守衛，也不可出現圓形、三角形、方形的影集識別符號。轉盤格內只用禮物與星星。
+
+## 5. 星之旅途字標 2 張
+
+| 檔名 | 文字（逐字） |
+|---|---|
+| `star_journey_logo_en.png` | Star Journey |
+| `star_journey_logo_ja.png` | 星の旅路 |
+
+1536×1024，真透明 PNG。照[現有繁中字標](../../04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp)保留星環、少女剪影、寶石、花瓣、緞帶與玫瑰金書法質感，只換文字，三語看起來是同一套。縮到 270 px 寬、放在深紫底上仍要好讀。不可加副標或其他文字。
+
+## 6. 順序
+
+1. 代表樣：`game_center_stage_card_pack_mobile.png`、`game_center_stage_card_pack_desktop.png`。推上後停下，等使用者認可。
+2. 認可後做其餘 10 張主視覺與 2 張字標。
+
+## 7. 交付前自檢
+
+1. 把新圖和合格三款並排，直式縮到 390 px 寬、橫式縮到 1440 px 寬：主角大小、臉的高度、明暗看起來是同一套。
+2. 量出主角臉（或圓心）中心、頭頂、寬度的百分比，附在交付說明，對照第 2 節。
+3. 尺寸、檔名、sRGB 正確，PNG 能重新開啟；字標是真透明。
+4. 主視覺沒有任何文字；字標逐字核對。
+5. 把本單與 `docs/art-requests/README.md` 的狀態改為已交付待檢查。只推素材與這兩份文件，不改程式，不壓縮正式檔。
