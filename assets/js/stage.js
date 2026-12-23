@@ -79,7 +79,8 @@ const WORLD={
  'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'}
 };
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
-const ORDER=['star-journey','endless-war','porter','brave-guy','card-pack','memory-crash','christmas-star','lucky-wheel','survival-spin'];
+// Newest first, by the date each game was started. New games go at the front.
+const ORDER=['porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy','memory-crash'];
 const FILTERS=['all','favorites','lucky','action','puzzle','memory','casual','idle'];
 const games=ORDER.map(id=>listedGames.find(g=>g.id===id));
 games.forEach(g=>{const w=WORLD[g.id];if(!w.bg){w.bg=PIC+'stage/'+g.id+'_desktop.webp';w.portrait=PIC+'stage/'+g.id+'_mobile.webp';}});
