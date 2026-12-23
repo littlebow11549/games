@@ -1,0 +1,80 @@
+# AR-065 喵來神掌：遊戲中心上架美術
+
+- 狀態：**待製作（先交代表樣 2 張）**
+- 主責：④ 美術收檔。協作：⑩ 介面。工作分支：遊戲中心／AR-065。承辦：GPT 製圖，Claude 收圖、壓縮、套用
+- repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`
+- 合計 4 張新圖；繁中、英文字標沿用既有正式檔，不重做
+- 遊戲：喵來神掌（Meow Fu Master），<https://mootech-asia.github.io/cms_system/event/20261223_meow_palm/>
+
+## 1. 盤點
+
+| 必備槽位 | 狀態 | 檔案 |
+|---|---|---|
+| 手機主視覺 | **新製** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png` |
+| 電腦主視覺 | **新製** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png` |
+| 無字 icon 底圖 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png` |
+| 日文字標 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png` |
+| 繁中字標 | 沿用 | [Logo.png](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/Logo.png) |
+| 英文字標 | 沿用 | [title.en.webp](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/title.en.webp) |
+
+- 玩法內美術（角色、場景、道具、介面、音效）由 cms_system 的製作線負責，不在本單。
+- 分享圖沿用[現有封面](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp)。
+- 現有[直式主畫面](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/assets/images/ui/meow_palm_IMG001_keyart.webp)下半部是給機台面板用的，身體在腰部淡掉，不能直接當遊戲中心手機主視覺。
+
+## 2. 參考
+
+- 角色定案：[喵喵設定圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC007_miao/00-approved.png)。橘虎斑、白肚白掌、粉紅肉球、粗黑眉、尖牙，沒有穿衣服。毛色 `#F79038`、深紋 `#AB471B`、白 `#FFF3E6`、肉球 `#F38E91`。
+- 動作與氣勢：[封面](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/assets/images/share/meow_palm_IMG068_cover.webp)
+- 場景：[練武場](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/assets/images/ui/meow_palm_IMG030_card-gym.webp)
+- 合格標準：[AR-064 合格三款](refs/ar064_approved.jpg)，以及已上線的 `game_center_stage_card_pack_*.png`、`game_center_stage_porter_*.png`
+
+## 3. 主視覺 2 張
+
+喵喵朝鏡頭正面打出一掌，肉球最靠近鏡頭、有強烈透視。掌下木箱炸開，木片與金色貓掌代幣飛散。金橘色掌風斜向貫穿畫面。場景是練武場：深藍地板、紅色擂台與貓掌旗幟、頂燈光束，地板反光連續到底。
+
+| 項目 | 手機 `_mobile`，1024×1536 | 電腦 `_desktop`，1536×1024 |
+|---|---|---|
+| 臉中心 | 寬 50%±6%，高 34%±4% | 寬 68%±5%，高 38%±5% |
+| 耳朵頂端 | 高 10%–16% | 高 10%–16% |
+| 角色加手掌、木箱寬度 | 78%–92% | 46%–56%，左緣不超過寬 40% |
+| 身體 | 雙腳完整，延伸到高 75% 以下 | 雙腳完整，延伸到高 85% 以下 |
+| 疊文字區（偏暗、細節少） | 最上 9%、最下 30% | 左側 38%、最下 20% |
+| 可能被裁 | 左右各 5% | 上下各 8% |
+
+- 手掌與木箱不可遮住臉。
+- 喵喵最亮，背景暗一到兩階，邊緣有藍色與暖金輪廓光。橘毛要和背景清楚分開。
+- 場景鋪滿四邊，有前、中、後三層，不可淡成空黑。
+- 直式和橫式各自構圖，不可互相裁切或延伸拼貼。
+- 旗幟與代幣只能有貓掌圖案，沒有文字、商標、真實品牌。
+
+## 4. icon 底圖 1 張
+
+1024×1024，不透明滿版。喵喵臉部與正面肉球特寫，深藍放射光背景。臉與肉球重點都在 y570 以上；x92–932、y583–973 保持偏暗、簡潔，留給程式疊字標。不畫字、字標底座、緞帶、外框或圓角。縮到 140 px 仍認得出貓臉與肉球。
+
+## 5. 日文字標 1 張
+
+- 文字逐字：**にゃんこ神掌**
+- 1536×1024，真透明。照[繁中字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/Logo.png)保留金橘漸層筆刷字、上方金色貓掌、深紅潑墨底、下方藍色掌風弧線，只換文字，三語看起來是同一套。
+- 縮到 270 px 寬、放在深藍底上仍要好讀。不可加英文副標或其他文字。
+
+## 6. 共同規格
+
+PNG、sRGB。主視覺與 icon 不透明、完全無字、無 logo、無按鈕、無邊框。角色長相與比例照設定圖，不可重新設計；四趾、耳朵、尾巴完整不變形。原稿不壓縮。
+
+## 7. 順序
+
+1. 代表樣：手機、電腦主視覺各 1 張。推上後停下，等使用者認可。
+2. 認可後做 icon 底圖與日文字標。
+
+## 8. 交付前自檢
+
+1. 與合格三款、魔幻卡包、狗狗波特並排，直式 390 px 寬、橫式 1440 px 寬，主角大小、臉的高度、明暗是同一套。
+2. 量出臉中心、耳頂、寬度、左緣、腳底百分比，寫進本單，對照第 3 節。
+3. 尺寸、檔名、sRGB 正確，能重新開啟；字標真透明、逐字核對。
+4. 推送後從遠端讀回檔案清單，回報提交編號，並把本單與 `README.md` 的狀態改成已交付待檢查。
+5. 只推素材與這兩份文件，不改程式，不 force push。
+
+## 9. 上架條件（Claude 負責，不是美術工作）
+
+- 目前從遊戲中心進入時代幣為 0，且沒有購買入口，玩家無法開始。送幣規則定案並改好前不上架。
+- 卡片、分類、三語說明、排序（12/23，最新）與首頁預載，收圖後一次套用。
