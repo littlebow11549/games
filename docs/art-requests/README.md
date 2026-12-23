@@ -106,7 +106,7 @@
 | AR-056 | 無盡之戰 | 迷宮場外景物 | h0 已接入，待使用者驗收 | [四區景物](2026-12-13_endless-war_districts.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-057 | 無盡之戰 | 鏡淵雙變身 | 已接入待使用者驗收 | [破鏡與護翼](2026-12-13_endless-war_mirror-crossing.md) | `03_endless_war/assets/review/chapters/` |
 | AR-058 | 無盡之戰 | 六人技能與合力圖示 | a3 預覽已接入，待玩家驗收 | [圖示規格](2026-12-14_endless-war_skills.md) | `03_endless_war/assets/source/pic/icons/` |
-| AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 53 張 | **第 1B 批已交付待檢查** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
+| AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **待製作第 1C 批（五張無字底圖、九張字標）** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
