@@ -25,7 +25,7 @@
 | 生存轉盤 | [分享圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_survival_spin/assets/images/share/survival_spin_IMG024_share-preview.jpg) | 桃紅與墨綠、階梯迷宮、黑底座轉盤 |
 | 魔幻卡包 | [分享圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261118_card_pack/assets/images/share/card_pack_IMG010_share-preview.jpg) | 兔比、紫藍宇宙、鐳射箔卡包 |
 | 聖誕星願 | [分享圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261204_christmas_star/assets/images/share/christmas_star_IMG025_share-preview.jpg) | 棕髮聖誕女孩、金星聖誕樹、墨綠廳堂 |
-| 狗狗波特 | [分享圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_mystery_box/assets/images/share/mystery_box_IMG032_porter-garden.webp) | 黑白邊境牧羊犬、星星泡泡、夜晚花園 |
+| 狗狗波特 | [分享圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/assets/images/share/porters_surprise_IMG032_porter-garden.webp) | 黑白邊境牧羊犬、星星泡泡、夜晚花園 |
 
 首頁原有四款的 icon 與橫幅也要一起看：<https://github.com/littlebow11549/games/tree/claude/fervent-ride-4h0vjm/assets/runtime/pic>。新圖放在旁邊，精緻度與飽和度要一致。
 
@@ -126,7 +126,7 @@ logo 全部沿用各遊戲的正式字標，不另外設計：
 | event02 | 生存轉盤 | SURVIVAL SPIN | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_survival_spin/assets/images/title/survival_spin_IMG028_title-en.webp) |
 | event03 | 魔幻卡包 | COSMIC MAGIC CARD PACK | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261118_card_pack/assets/images/title/card_pack_IMG011_title-en.webp) |
 | event04 | 聖誕星願 | CHRISTMAS STAR | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261204_christmas_star/assets/images/title/christmas_star_IMG029_title-en.webp) |
-| event05 | 狗狗波特的驚喜 | PORTER'S SURPRISE | [繁中字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_mystery_box/assets/images/ui/mystery_box_IMG036_title-zh.webp)、[英文字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_mystery_box/assets/3d/porter/mystery_box_IMG031_title.png) |
+| event05 | 狗狗波特的驚喜 | PORTER'S SURPRISE | [繁中字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/assets/images/ui/porters_surprise_IMG036_title-zh.webp)、[英文字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/assets/3d/porter/porters_surprise_IMG031_title.png) |
 
 **B2. 精選橫幅，1536×1024，不透明，無字。** 每款兩張，檔名把 `icon` 換成 `banner_desktop`、`banner_mobile`。
 

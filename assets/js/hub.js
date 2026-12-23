@@ -31,7 +31,7 @@ const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'descrip
  {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp',categories:['lucky','casual'],status:'ready'},
  {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp',categories:['lucky','casual'],status:'ready'},
  {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp',categories:['lucky','casual'],status:'ready'},
- {id:'porter',url:EVENT_ROOT+'20261222_mystery_box/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp',categories:['lucky','casual'],status:'ready'}];
+ {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp',categories:['lucky','casual'],status:'ready'}];
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 const grid=document.getElementById('grid');
 const status=document.getElementById('result-status');
