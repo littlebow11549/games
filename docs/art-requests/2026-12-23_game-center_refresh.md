@@ -1,6 +1,6 @@
 # AR-063 遊戲中心美術升級、分類標籤與五款抽獎遊戲
 
-- 狀態：**第三批（B2 橫幅）暫停，請勿開工。首頁已改為滿版遊戲畫面，橫幅尺寸與構圖需重訂；第 2 批的卡框、標籤底板、背景等介面圖已停用**
+- 狀態：**第三批（B2 橫幅）暫停，請勿開工。首頁已改為滿版遊戲畫面，橫幅改由 [AR-064](2026-12-23_game-center_stage-art.md) 取代；第 2 批的卡框、標籤底板、背景等介面圖已停用**
 - 主責：④ 美術收檔（`game-art-intake`）。協作：⑩ 介面（`game-ui`）。工作分支：遊戲中心／AR-063。承辦：GPT 製圖，Claude 收圖、壓縮、套用
 - 原稿唯一交付資料夾：`assets/source/pic/hub-refresh/`（repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`）
 - 正式壓縮檔由 Claude 產出到 `assets/runtime/pic/`，GPT 不用處理

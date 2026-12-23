@@ -71,10 +71,10 @@ footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 @media(max-width:760px){
  .top{padding:12px 20px}.brand{font-size:18px}
  .stage{min-height:600px;max-height:860px}
- #world::after{background:linear-gradient(0deg,var(--tint) 24%,color-mix(in srgb,var(--tint) 82%,transparent) 42%,transparent 66%),linear-gradient(180deg,#0007,transparent 18%)}
- #world .art-bg{height:72%}#world .square .art-bg{left:50%;right:auto;height:auto;width:max(100%,62svh);translate:-50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
- #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}#world [data-art=memory-crash] .art-fg{width:62%;right:19%;bottom:38%}
- .copy img{width:min(270px,70vw);height:clamp(96px,17svh,150px)}.hero-kind{margin-top:12px;font-size:13px}.hero-text{margin:6px 0 16px;font-size:15px;line-height:1.6}.play{width:100%;justify-content:center;min-height:54px}
+ #world::after{background:linear-gradient(0deg,var(--tint) 29%,color-mix(in srgb,var(--tint) 78%,transparent) 42%,transparent 66%),linear-gradient(180deg,#0007,transparent 18%)}
+ #world .art-bg{height:72%}#world .square .art-bg{left:50%;right:auto;height:auto;width:max(100%,72svh);translate:-50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}#world [data-art=memory-crash] .art-fg{height:auto;width:66%;right:17%;bottom:37%}
+ .copy{text-align:center}.copy img{margin-inline:auto;object-position:center bottom;width:min(270px,70vw);height:clamp(96px,17svh,150px)}.hero-kind{margin-top:12px;font-size:13px}.hero-text{margin:6px auto 16px;font-size:15px;line-height:1.6}.play{width:100%;justify-content:center;min-height:54px}
  .rail{gap:8px;margin-top:16px;padding-bottom:18px;scroll-snap-type:x proximity}.pick{flex:0 0 92px;height:72px;border-radius:10px}.pick[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
  .all{padding-top:44px}.kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
  .grid{gap:10px;grid-auto-rows:58vw}.game-card{border-radius:14px}.tile-logo{left:12px;bottom:12px;width:76%;height:36%}.fav{top:2px;right:2px}
