@@ -1,0 +1,11 @@
+{
+  "id": "oss-game-stack",
+  "date": "2026-12-23",
+  "source": "玩家提供的社群文章與各專案公開文件",
+  "title": "20 個開源遊戲工具與選型順序",
+  "tags": "引擎 物理 碰撞 尋路 行為 特效 粒子 地形 聯機 多人 配樂 發布 授權 開源 選型 Yuka Rapier Jolt FastNoiseLite EZ-Tree three.quarks three-vrm Mesh2Motion Colyseus Godot Godogen ACE-Step Tone.js butler",
+  "use": "先查技能與筆記，再依版本、授權、載入量和主機限制挑一項，在評測入口試做後才接入。",
+  "status": "筆記",
+  "file": "",
+  "sha256": ""
+}

@@ -30,6 +30,7 @@
 - [搖滾配樂參考](../game-library/records/music-rock/record.json) · 筆記
 - [多球體從列陣到環繞的動態構圖複測](../game-library/records/orbit-layout-qa/record.json) · 筆記
 - [拖動環視、地面點選和返回](../game-library/records/orbit-tap-return/record.json) · 筆記
+- [20 個開源遊戲工具與選型順序](../game-library/records/oss-game-stack/record.json) · 筆記
 - [行走路線與透視](../game-library/records/perspective/record.json) · 筆記
 - [角色點擊、移動分流與共用步伐音效](../game-library/records/pet-input-audio/record.json) · 筆記
 - [活動試玩次數與測試狀態](../game-library/records/preview-draw-state/record.json) · 筆記
