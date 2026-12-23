@@ -1,6 +1,6 @@
 # AR-065 喵來神掌：遊戲中心上架美術
 
-- 狀態：**待製作（先交代表樣 2 張）**
+- 狀態：**代表樣 2 張已交付待檢查**
 - 主責：④ 美術收檔。協作：⑩ 介面。工作分支：遊戲中心／AR-065。承辦：GPT 製圖，Claude 收圖、壓縮、套用
 - repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`
 - 合計 4 張新圖；繁中、英文字標沿用既有正式檔，不重做
@@ -10,8 +10,8 @@
 
 | 必備槽位 | 狀態 | 檔案 |
 |---|---|---|
-| 手機主視覺 | **新製** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png` |
-| 電腦主視覺 | **新製** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png` |
+| 手機主視覺 | **代表樣已交付待檢查** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png` |
+| 電腦主視覺 | **代表樣已交付待檢查** | `assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png` |
 | 無字 icon 底圖 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png` |
 | 日文字標 | **新製** | `assets/source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png` |
 | 繁中字標 | 沿用 | [Logo.png](https://github.com/mootech-asia/cms_system/blob/main/event/20261223_meow_palm/source/images/meow_palm_SRC012_logo/Logo.png) |
@@ -78,3 +78,29 @@ PNG、sRGB。主視覺與 icon 不透明、完全無字、無 logo、無按鈕�
 
 - 開局遊戲幣已改為 50 枚並上線（cms_system `9434964`），從遊戲中心進入可以直接開玩。50 枚用完後可在投幣口免費重領 50 枚。
 - 卡片、分類、三語說明、排序（12/23，最新）與首頁預載，收圖後一次套用。
+
+## 10. 代表樣交付紀錄（2026-12-24）
+
+本輪僅交手機及電腦主視覺兩張源 PNG。依 CMS main `272830ebe674ac17b74141f4d520f2ce08580d73` 已核准喵喵設定圖、實際封面及練武場原件製作；分別獨立生成直式與橫式，並對照 AR-064 合格三款展示圖、勇氣超人、魔幻卡包及狗狗波特的原稿，於 390 px 寬（390×585）和 1440 px 寬（1440×960）並排檢視。喵喵頭部在同系列範圍內，前掌近景大、雙腳均完整，較暗背景保留深藍練武場、紅擂台、旗幟、反光及前中後景。臉、耳、尾、白肚白掌及四枚小肉球、粗黑眉、尖牙均目視核對；無服裝、無文字、無 logo 或 UI；木箱未遮住臉、腳底。圖像色彩保持 sRGB，PNG 原始 IDAT 不重新編碼，僅標示 sRGB metadata；像素逐一相同，兩張重新開啟驗證。
+
+### 第 3 節構圖量測（原稿像素，目視取輪廓，約值）
+
+以臉部五官區中心為準（不含雙耳、鬚），寬度是角色、近景掌、箱體的實體輪廓（不含獨立金幣、飛散木屑及光跡）；以輪廓最外沿取左緣與最低腳底。
+
+| 項目 | 手機 1024×1536 | 電腦 1536×1024 |
+|---|---|---|
+| 臉中心 X / Y | 約 (560, 480) → 54.7% / 31.3% | 約 (1120, 355) → 72.9% / 34.7% |
+| 耳朵最高點 Y | 約 243 → 15.8% | 約 150 → 14.6% |
+| 主體+掌+箱體 X 左至右 | 約 66–975 → 6.4%–95.2% | 約 612–1454 → 39.8%–94.7% |
+| 主體+掌+箱體寬度 | 約 909 px → 88.8% | 約 842 px → 54.8% |
+| 最低腳底 Y | 約 1176 → 76.6% | 約 903 → 88.2% |
+| 文字安全區 | 上緣暗色屋架；下方以低細節地板反光為主；約 5% 側緣只可能觸細毛 | 左側 38% 暗色練武場、下方以地板反光為主；上下 8% 保留雙腳與耳朵 |
+
+量測符合目標範圍（為目視邊界約值，桌面臉中心接近右界；手機尾巴細毛近右側安全裁線），待使用者視覺認可。純原稿比較並不等同遊戲 CSS 實際裁切或手機實機驗證；此輪不更動程式、不宣稱已套用上線。
+
+| 交付檔 | 原始像素 | SHA-256 |
+|---|---|---|
+| `game_center_stage_meow_palm_mobile.png` | 1024×1536 RGB sRGB | `aed042f5c79cc301306f10678b0490784655dfe6ebe0daea74ec3b57244d75e0` |
+| `game_center_stage_meow_palm_desktop.png` | 1536×1024 RGB sRGB | `c1fbc30d1275e2b43145f2b26d3e703bf8bd7d309b7eccec9c57280b3a6773a8` |
+
+兩張原稿交付後停止，等待使用者認可；icon 無字底圖及日文字標未製作。繁中、英文字標沿用既有正式檔，未重新製作。Claude 收圖後再負責套用及實際顯示驗收，另應檢查短高桌面（1440×810）舞台 CSS 裁切；不得先行更動本輪代表樣或程式。
