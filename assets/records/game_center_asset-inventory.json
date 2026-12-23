@@ -103,44 +103,44 @@
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "0a8b43394f9ed5a66d3224c715ec0ed627e0b340c9c29697c949fe6b2b780be0",
-    "bytes": 39756
+    "sha256": "60e43949545210303e85770fe264bce9138c162fa18781dcf7cb367f25ed8881",
+    "bytes": 30310
   },
   {
     "path": "assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp",
-    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "status": "現役載入",
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "8fc8fb531e22dc1ea1a5a4905d160346af1532075500cbc499de5b9205ccc867",
-    "bytes": 40304
+    "sha256": "c31d91d17353cdcc0d932abd055ab4965f31fcc0dee1c4ee855221d89bfcf10d",
+    "bytes": 30228
   },
   {
     "path": "assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp",
-    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "status": "現役載入",
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "7f136f2ac900e1f979f3c4db8818408bc004bd979a09223e851abe396687c7d1",
-    "bytes": 55044
+    "sha256": "df6fc8951aa88324c618c9ae32a5415dcc7a0de4949dbaac07fa57bac29314fd",
+    "bytes": 27504
   },
   {
     "path": "assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp",
-    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "status": "現役載入",
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "48b2b3c386f0eb33c070de16ea71e8df58d2e61f26e8acbfcbc55201766f5583",
-    "bytes": 57548
+    "sha256": "e982aeada67fa6ffa2d4e30b5d02e235c96bc0af5bb83744307f7cacc6a0a560",
+    "bytes": 47174
   },
   {
     "path": "assets/runtime/pic/events/game_center_event05_porter_icon_420.webp",
-    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "status": "現役載入",
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "0318e2e479677cf62773c07ae3f191961a2e6e06c7ec8735b1ca516a54571ced",
-    "bytes": 46638
+    "sha256": "b018dfe5680495dbca7af14f4bad1f555340b01b5ded43f1dd8a010f739ea442",
+    "bytes": 34172
   },
   {
     "path": "assets/runtime/pic/hub/game_center_hub01_bg_desktop.webp",
@@ -196,5 +196,273 @@
     "references": [],
     "sha256": "831d8acab7e3118e33a3cf003cf7fe60c78b1f60181fdc720a861e9267c5f346",
     "bytes": 500405
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event01_lucky_wheel_logo_en_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "18234ad7f100e668d807814112855d163d23091b7dba3b1bb6d4c9b4ee9d4ddb",
+    "bytes": 21772
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event01_lucky_wheel_logo_ja_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "1bb1f58462dcf14cdbf65d57d4d87059ec0e1f3944a411c396db1de55596d21f",
+    "bytes": 24464
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event01_lucky_wheel_logo_zh_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "75edc70aec06929faf4b23d5c24898051d1b960d227a8be19a25374b56352b5b",
+    "bytes": 28204
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event02_survival_spin_logo_en_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "b936c9ad607eeceba686dcf62bcc82c4e84d917c396e5b16fb6db97d4c600a6c",
+    "bytes": 19984
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event02_survival_spin_logo_ja_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "870b49252ddae297da6d41e64b3da57d7a1cdade1686db30913ad80c89abef07",
+    "bytes": 23930
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event02_survival_spin_logo_zh_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "34105a479acb3a6b8820ca6df42690a7aef19dd12ab92bef5ca4992e2af0e832",
+    "bytes": 20692
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event03_card_pack_logo_en_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "aee31aa699dfc020e19aca72f0c3ad5619a38994a6a3dddded6d22d4af53305c",
+    "bytes": 32424
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event03_card_pack_logo_ja_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "0ef6e7c0d5eba8c5c2ed12dd6bdafb7cf2acd78441fafce8963d1e036ae89b8e",
+    "bytes": 36384
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event03_card_pack_logo_zh_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "7530ea2b305d14ae9329ae57483235d40d87f384b1e3d4a53f6db8a2fc189a00",
+    "bytes": 27990
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event04_christmas_star_logo_en_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "d6a0f4f8431d3afd9ab97f6feb246cb91c462f241bcaeb3339731c535cafe8e4",
+    "bytes": 26466
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event04_christmas_star_logo_ja_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "9783f76b68b6232cbd22d299c688d1ded5c1e05909ee8dfa1e4fd1adad610ee3",
+    "bytes": 26252
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event04_christmas_star_logo_zh_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "11f8ee24dda546d507fecf38ef750e63636e5083a5d1dcd6f608fc45c6cf56cc",
+    "bytes": 24970
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event05_porter_logo_en_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "80bee57c78c2e167e52d9f1a32a5cfcb7be6b96ed732c02105546a144ec05a39",
+    "bytes": 32858
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event05_porter_logo_ja_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "b292034252efe596075622d3ebdaf712bc4e81c27e613dc249ce9e43ce87d2ba",
+    "bytes": 29584
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event05_porter_logo_zh_360.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "206d838966992d4e220fd091ca517a2d9f67bd0b8336f594b2d25a813fd6ca10",
+    "bytes": 26474
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "bc94e9e8bf5a466de173564b31db57618759358a47ac76829a13749800ab09ed",
+    "bytes": 1264922
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_icon_v2.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "360533156734db1932aa27d03200662d9478bb4f0bf5e7ff18ca0e8a2fe3539f",
+    "bytes": 1334306
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "a9f3c1db971599d2b4ecd11b94ff116b18e0c176da503586067b2e876c8a1c8b",
+    "bytes": 1051875
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_logo_zh.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "956da4f07a9f93b7e1bc9739ab0c21d14556a8a7bb1c47a69440aa191899378c",
+    "bytes": 890277
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event02_survival_spin_icon.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "be7b8dcbb4b6949043748641e5a2239d39b85426ea58f47c08eb9a6bd26de67c",
+    "bytes": 1326594
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event02_survival_spin_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "f5c0881a3d7f49e1d92e80434cf2cdbd2a0b3a177ccc4d54533ffda33b43f214",
+    "bytes": 1172536
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event02_survival_spin_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "2cc127919c76eb6968ad416494c664fd8f3bfc70d23c363aa825c0090cf79aae",
+    "bytes": 898359
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event02_survival_spin_logo_zh.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b2e7fbffbb19eec900d77db863485c35c36306727e87dd0933f4e194d4e8a962",
+    "bytes": 949274
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event03_card_pack_icon.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "dcc487d5a09859c9e890a5c4a313dc1434d625464d0a91fb0aa33391365afe2b",
+    "bytes": 1677669
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event03_card_pack_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "e87cc935169a8037451589c3762d3ff5b6f033b409b95838a7eb4c79a6ce2e01",
+    "bytes": 1330168
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event03_card_pack_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "fcae98f0902340d7f28252ce726e2c45903467f0077d96ec674a71d93425fb87",
+    "bytes": 1162864
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event03_card_pack_logo_zh.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b24668ebd60126e4d385b270e0ea7c00c4f61c7069d58340c6b50178d44fbb39",
+    "bytes": 955379
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event04_christmas_star_icon.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "f5d0c840b07076d46527206768049cec544933de4000f210ea7ba12be72bb22f",
+    "bytes": 1646360
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event04_christmas_star_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "1f89e8e379e4ea82118247e80632bd6fb1c0bf148f8f848462a7d34af0d5a9e9",
+    "bytes": 1551624
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event04_christmas_star_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "c555dca27c2598932453fff780d0de18629d0fe85139a2114da01ae9aa9120a2",
+    "bytes": 1297971
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event04_christmas_star_logo_zh.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "6ee4bba38a3f23b8bb8ced20972a796ecfd89eb72c28a666bbec9f7042b584b2",
+    "bytes": 931047
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event05_porter_icon.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "bb7561e773cc3251166867b719c2f0cb7dc68f0b6ee8edff42952a4c47b30692",
+    "bytes": 1578554
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event05_porter_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "d507833cdc14dd7d9f37405a85dc3f38970fa6603100f4fc1a50d50634e53414",
+    "bytes": 1371642
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event05_porter_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "9231dd8e53916cfb7f083cd8bf1fc2420b9f76e314f2ffac98cc8b98e76c3377",
+    "bytes": 1001788
   }
 ]

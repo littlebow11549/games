@@ -27,11 +27,11 @@ const EVENT_ROOT='https://mootech-asia.github.io/cms_system/event/';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
  {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'ready'},
- {id:'lucky-wheel',url:EVENT_ROOT+'20261111_lucky_wheel/',descriptionKey:'lucky-wheel-description',icon:'assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp?v=ar063',categories:['lucky','casual'],status:'ready'},
- {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp',categories:['lucky','casual'],status:'ready'},
- {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp',categories:['lucky','casual'],status:'ready'},
- {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp',categories:['lucky','casual'],status:'ready'},
- {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp',categories:['lucky','casual'],status:'ready'}];
+ {id:'lucky-wheel',url:EVENT_ROOT+'20261111_lucky_wheel/',descriptionKey:'lucky-wheel-description',icon:'assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
+ {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
+ {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
+ {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'},
+ {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready'}];
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 const grid=document.getElementById('grid');
 const status=document.getElementById('result-status');
@@ -87,7 +87,22 @@ function setLogo(image, game, decorative = false) {
   image.src = game.icon;
  };
 }
+// Event icons share one textless scene; the title is a separate layer that follows the page language.
+const LAYERED_ICON = /_icon_420\.webp.*$/;
+const LOGO_SUFFIX = {'zh-Hant':'zh', en:'en', ja:'ja'};
+function layeredIcon(game) {
+ const icon = document.createElement('span');
+ icon.className = 'game-icon layered-icon';
+ [game.icon, game.icon.replace(LAYERED_ICON, '_logo_' + LOGO_SUFFIX[language] + '_360.webp')].forEach((src, layer) => {
+  const image = document.createElement('img');
+  image.className = layer ? 'icon-logo' : 'icon-scene';
+  image.alt = ''; image.loading = 'lazy'; image.decoding = 'async'; image.src = src;
+  icon.append(image);
+ });
+ return icon;
+}
 function collectionIcon(game) {
+ if (LAYERED_ICON.test(game.icon) && game.url) return layeredIcon(game);
  const image = document.createElement('img');
  image.className = 'game-icon'; image.alt = '';
  if (game.id === 'endless-war') {

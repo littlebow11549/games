@@ -366,3 +366,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* Nine-slice plate: the end caps keep their shape while the middle stretches with the label. */
 .filter-icon{display:block;width:26px;height:26px;margin:-4px 0}
 .filter.selected{color:#2b1600;font-weight:800;background:none;border-color:transparent;border-image:url('../runtime/pic/hub/game_center_hub05_tag_selected_132.webp') 0 72 fill/0 24px stretch}
+
+/* Logo box shared by every layered icon: 9%-91% across, 57%-95% down, resting on the bottom edge. */
+.layered-icon{overflow:hidden}
+.icon-scene{display:block;width:100%;height:100%;object-fit:cover}
+.icon-logo{position:absolute;left:9%;top:57%;width:82%;height:38%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #0009)}
