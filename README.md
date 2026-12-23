@@ -14,4 +14,4 @@
 ## 交接與首頁維護
 
 Claude 與其他協作者請先讀 [交接入口](docs/HANDOFF.md)。每次製作都需更新交接報告。
-首頁使用 `index.html`、`assets/css/hub.css` 與 `assets/js/hub.js`，支援六種語言、遊戲類型與最愛。首頁來源素材存放 `assets/source/`。
+首頁使用 `index.html`、`assets/css/stage.css` 與 `assets/js/stage.js`，支援繁中、英、日三種語言、遊戲類型與最愛。首頁來源素材存放 `assets/source/`。

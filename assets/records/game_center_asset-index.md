@@ -63,42 +63,40 @@
 | [game_center_branding12_endless_war_weiyan.png](../source/pic/icons/game_center_branding12_endless_war_weiyan.png) | 2,130,501 B |
 | [game_center_branding12_endless_war_weiyan_420.webp](../runtime/pic/game_center_branding12_endless_war_weiyan_420.webp) | 241,614 B |
 
-## 五款抽獎遊戲收藏圖示 · 現役
+## 首頁滿版遊戲畫面 · 現役
 
-[AR-063](../../docs/art-requests/2026-12-23_game-center_refresh.md) 第 1C 批。`_icon_420` 是無字底圖，`_logo_zh／en／ja_360` 由程式依語系疊加。英文五張與波特繁中取自 `mootech-asia/cms_system` 各活動的正式字標，其餘原稿在 `source/pic/hub-refresh/`。
+五款無字底圖與三語字標，由 `source/pic/hub-refresh/` 及 `mootech-asia/cms_system` 各活動正式字標壓製；`memory-crash_pug` 由巴哥主持人原稿壓製。
 
 | 檔案 | 大小 |
 |---|---|
-| [game_center_event01_lucky_wheel_icon_420.webp](../runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp) | 30,310 B |
-| [game_center_event01_lucky_wheel_logo_en_360.webp](../runtime/pic/events/game_center_event01_lucky_wheel_logo_en_360.webp) | 21,772 B |
-| [game_center_event01_lucky_wheel_logo_ja_360.webp](../runtime/pic/events/game_center_event01_lucky_wheel_logo_ja_360.webp) | 24,464 B |
-| [game_center_event01_lucky_wheel_logo_zh_360.webp](../runtime/pic/events/game_center_event01_lucky_wheel_logo_zh_360.webp) | 28,204 B |
-| [game_center_event02_survival_spin_icon_420.webp](../runtime/pic/events/game_center_event02_survival_spin_icon_420.webp) | 30,228 B |
-| [game_center_event02_survival_spin_logo_en_360.webp](../runtime/pic/events/game_center_event02_survival_spin_logo_en_360.webp) | 19,984 B |
-| [game_center_event02_survival_spin_logo_ja_360.webp](../runtime/pic/events/game_center_event02_survival_spin_logo_ja_360.webp) | 23,930 B |
-| [game_center_event02_survival_spin_logo_zh_360.webp](../runtime/pic/events/game_center_event02_survival_spin_logo_zh_360.webp) | 20,692 B |
-| [game_center_event03_card_pack_icon_420.webp](../runtime/pic/events/game_center_event03_card_pack_icon_420.webp) | 27,504 B |
-| [game_center_event03_card_pack_logo_en_360.webp](../runtime/pic/events/game_center_event03_card_pack_logo_en_360.webp) | 32,424 B |
-| [game_center_event03_card_pack_logo_ja_360.webp](../runtime/pic/events/game_center_event03_card_pack_logo_ja_360.webp) | 36,384 B |
-| [game_center_event03_card_pack_logo_zh_360.webp](../runtime/pic/events/game_center_event03_card_pack_logo_zh_360.webp) | 27,990 B |
-| [game_center_event04_christmas_star_icon_420.webp](../runtime/pic/events/game_center_event04_christmas_star_icon_420.webp) | 47,174 B |
-| [game_center_event04_christmas_star_logo_en_360.webp](../runtime/pic/events/game_center_event04_christmas_star_logo_en_360.webp) | 26,466 B |
-| [game_center_event04_christmas_star_logo_ja_360.webp](../runtime/pic/events/game_center_event04_christmas_star_logo_ja_360.webp) | 26,252 B |
-| [game_center_event04_christmas_star_logo_zh_360.webp](../runtime/pic/events/game_center_event04_christmas_star_logo_zh_360.webp) | 24,970 B |
-| [game_center_event05_porter_icon_420.webp](../runtime/pic/events/game_center_event05_porter_icon_420.webp) | 34,172 B |
-| [game_center_event05_porter_logo_en_360.webp](../runtime/pic/events/game_center_event05_porter_logo_en_360.webp) | 32,858 B |
-| [game_center_event05_porter_logo_ja_360.webp](../runtime/pic/events/game_center_event05_porter_logo_ja_360.webp) | 29,584 B |
-| [game_center_event05_porter_logo_zh_360.webp](../runtime/pic/events/game_center_event05_porter_logo_zh_360.webp) | 26,474 B |
+| [card-pack.webp](../runtime/pic/stage/card-pack.webp) | 102,960 B |
+| [card-pack_logo_en.webp](../runtime/pic/stage/card-pack_logo_en.webp) | 72,118 B |
+| [card-pack_logo_ja.webp](../runtime/pic/stage/card-pack_logo_ja.webp) | 111,348 B |
+| [card-pack_logo_zh.webp](../runtime/pic/stage/card-pack_logo_zh.webp) | 82,830 B |
+| [christmas-star.webp](../runtime/pic/stage/christmas-star.webp) | 167,100 B |
+| [christmas-star_logo_en.webp](../runtime/pic/stage/christmas-star_logo_en.webp) | 42,730 B |
+| [christmas-star_logo_ja.webp](../runtime/pic/stage/christmas-star_logo_ja.webp) | 106,318 B |
+| [christmas-star_logo_zh.webp](../runtime/pic/stage/christmas-star_logo_zh.webp) | 75,986 B |
+| [lucky-wheel.webp](../runtime/pic/stage/lucky-wheel.webp) | 104,194 B |
+| [lucky-wheel_logo_en.webp](../runtime/pic/stage/lucky-wheel_logo_en.webp) | 41,654 B |
+| [lucky-wheel_logo_ja.webp](../runtime/pic/stage/lucky-wheel_logo_ja.webp) | 79,724 B |
+| [lucky-wheel_logo_zh.webp](../runtime/pic/stage/lucky-wheel_logo_zh.webp) | 76,720 B |
+| [memory-crash_pug.webp](../runtime/pic/stage/memory-crash_pug.webp) | 174,996 B |
+| [porter.webp](../runtime/pic/stage/porter.webp) | 116,962 B |
+| [porter_logo_en.webp](../runtime/pic/stage/porter_logo_en.webp) | 98,246 B |
+| [porter_logo_ja.webp](../runtime/pic/stage/porter_logo_ja.webp) | 86,512 B |
+| [porter_logo_zh.webp](../runtime/pic/stage/porter_logo_zh.webp) | 83,760 B |
+| [survival-spin.webp](../runtime/pic/stage/survival-spin.webp) | 87,028 B |
+| [survival-spin_logo_en.webp](../runtime/pic/stage/survival-spin_logo_en.webp) | 38,440 B |
+| [survival-spin_logo_ja.webp](../runtime/pic/stage/survival-spin_logo_ja.webp) | 61,842 B |
+| [survival-spin_logo_zh.webp](../runtime/pic/stage/survival-spin_logo_zh.webp) | 61,146 B |
 
 ## AR-063 遊戲中心美術
 
-原稿在 `source/pic/hub-refresh/`，網頁載入 `runtime/pic/hub/` 的壓縮檔。
+原稿保留在 `source/pic/hub-refresh/`。首頁改為滿版遊戲畫面後，只有網站小圖示仍在使用，其餘壓縮檔已移除。
 
 | 檔案 | 大小 |
 |---|---|
-| [game_center_hub01_bg_desktop.webp](../runtime/pic/hub/game_center_hub01_bg_desktop.webp) | 45,544 B |
-| [game_center_hub04_cat_lucky_96.webp](../runtime/pic/hub/game_center_hub04_cat_lucky_96.webp) | 6,258 B |
-| [game_center_hub05_tag_selected_132.webp](../runtime/pic/hub/game_center_hub05_tag_selected_132.webp) | 12,374 B |
 | [game_center_event01_lucky_wheel_icon.png](../source/pic/hub-refresh/game_center_event01_lucky_wheel_icon.png) | 1,398,731 B |
 | [game_center_hub01_bg_desktop.png](../source/pic/hub-refresh/game_center_hub01_bg_desktop.png) | 1,143,806 B |
 | [game_center_hub04_cat_lucky.png](../source/pic/hub-refresh/game_center_hub04_cat_lucky.png) | 963,812 B |
@@ -122,26 +120,7 @@
 | [game_center_event05_porter_icon.png](../source/pic/hub-refresh/game_center_event05_porter_icon.png) | 1,578,554 B |
 | [game_center_event05_porter_icon_base.png](../source/pic/hub-refresh/game_center_event05_porter_icon_base.png) | 1,371,642 B |
 | [game_center_event05_porter_logo_ja.png](../source/pic/hub-refresh/game_center_event05_porter_logo_ja.png) | 1,001,788 B |
-| [game_center_hub01_bg_mobile.webp](../runtime/pic/hub/game_center_hub01_bg_mobile.webp) | 32,610 B |
-| [game_center_hub02_emblem_128.webp](../runtime/pic/hub/game_center_hub02_emblem_128.webp) | 9,580 B |
 | [game_center_hub02_emblem_64.png](../runtime/pic/hub/game_center_hub02_emblem_64.png) | 9,171 B |
-| [game_center_hub03_logo_en_400.webp](../runtime/pic/hub/game_center_hub03_logo_en_400.webp) | 17,138 B |
-| [game_center_hub03_logo_ja_400.webp](../runtime/pic/hub/game_center_hub03_logo_ja_400.webp) | 20,256 B |
-| [game_center_hub03_logo_zh_400.webp](../runtime/pic/hub/game_center_hub03_logo_zh_400.webp) | 23,332 B |
-| [game_center_hub04_cat_action_96.webp](../runtime/pic/hub/game_center_hub04_cat_action_96.webp) | 5,850 B |
-| [game_center_hub04_cat_all_96.webp](../runtime/pic/hub/game_center_hub04_cat_all_96.webp) | 5,420 B |
-| [game_center_hub04_cat_casual_96.webp](../runtime/pic/hub/game_center_hub04_cat_casual_96.webp) | 6,786 B |
-| [game_center_hub04_cat_favorites_96.webp](../runtime/pic/hub/game_center_hub04_cat_favorites_96.webp) | 5,696 B |
-| [game_center_hub04_cat_idle_96.webp](../runtime/pic/hub/game_center_hub04_cat_idle_96.webp) | 7,046 B |
-| [game_center_hub04_cat_memory_96.webp](../runtime/pic/hub/game_center_hub04_cat_memory_96.webp) | 6,020 B |
-| [game_center_hub04_cat_puzzle_96.webp](../runtime/pic/hub/game_center_hub04_cat_puzzle_96.webp) | 5,698 B |
-| [game_center_hub05_tag_normal_132.webp](../runtime/pic/hub/game_center_hub05_tag_normal_132.webp) | 11,034 B |
-| [game_center_hub06_card_frame_560.webp](../runtime/pic/hub/game_center_hub06_card_frame_560.webp) | 40,744 B |
-| [game_center_hub07_heart_off_84.webp](../runtime/pic/hub/game_center_hub07_heart_off_84.webp) | 4,960 B |
-| [game_center_hub07_heart_on_84.webp](../runtime/pic/hub/game_center_hub07_heart_on_84.webp) | 4,902 B |
-| [game_center_hub08_play_button_150.webp](../runtime/pic/hub/game_center_hub08_play_button_150.webp) | 15,266 B |
-| [game_center_hub09_badge_new_210.webp](../runtime/pic/hub/game_center_hub09_badge_new_210.webp) | 14,026 B |
-| [game_center_hub10_empty_slot_420.webp](../runtime/pic/hub/game_center_hub10_empty_slot_420.webp) | 21,062 B |
 | [game_center_hub01_bg_mobile.png](../source/pic/hub-refresh/game_center_hub01_bg_mobile.png) | 877,705 B |
 | [game_center_hub02_emblem.png](../source/pic/hub-refresh/game_center_hub02_emblem.png) | 823,727 B |
 | [game_center_hub03_logo_en.png](../source/pic/hub-refresh/game_center_hub03_logo_en.png) | 460,531 B |

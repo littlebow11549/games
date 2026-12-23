@@ -1,92 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070e1b">
-<meta name="description" content="遊戲中心，給日常一點遊戲時間。挑戰 Memory Crash，探索你的記憶極限。">
-<title>遊戲中心</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#150d24"><meta name="description" content="免下載的小遊戲收藏。挑戰 Memory Crash，探索你的記憶極限。"><title>遊戲中心</title>
+
 <link rel="icon" type="image/png" href="assets/runtime/pic/hub/game_center_hub02_emblem_64.png">
-<link rel="stylesheet" href="assets/css/hub.css?v=20261223-hub4">
-<script src="assets/js/hub.js?v=20261223-hub4" defer></script>
-<script src="assets/js/carousel.js?v=20261223-hub4" defer></script>
-</head>
-<body>
-<a class="skip" href="#main" data-i18n="skip">跳至主要內容</a>
-<div class="container">
-<header>
-<a class="brand" href="./" data-i18n-aria="home"><img class="brand-emblem" src="assets/runtime/pic/hub/game_center_hub02_emblem_128.webp" width="42" height="42" alt=""><img class="brand-logo" id="brand-logo" src="assets/runtime/pic/hub/game_center_hub03_logo_zh_400.webp" alt=""></a>
-<div class="header-controls">
-<label class="language-control"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="language" aria-label="語言 / Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></label></div>
-</header>
-<main id="main">
-<div class="featured-carousel" aria-label="Featured games" aria-roledescription="carousel">
-<section class="banner" data-game="memory-crash" aria-labelledby="hero-title">
-<div class="banner-art" aria-hidden="true"></div><div class="banner-orbit orbit-one" aria-hidden="true"></div><div class="banner-orbit orbit-two" aria-hidden="true"></div>
-<div class="memory-banner-pug" aria-hidden="true"></div>
-<div class="banner-content"><div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span>記憶水晶 MEMORY CRASH</div>
-<h1 id="hero-title" class="feature-logo"><img data-game-logo="memory-crash" src="assets/runtime/pic/game_center_memory_crash_logo_tc_v2.webp" width="640" height="330" alt="記憶水晶 Memory Crash"></h1>
-<p class="intro" data-i18n="intro">跟隨寶石的閃耀，重現光的順序。用一場小挑戰，喚醒你的專注力。</p>
-<div class="actions"><a class="button primary" href="01_memory_crash/" target="_blank" rel="noopener noreferrer"><span data-i18n="play">立即遊玩</span></a></div>
-<div class="hero-note"><span aria-hidden="true">✓</span><span data-i18n="noDownload">免下載，打開就能玩</span></div>
-</div>
-<div class="banner-footer"><span class="banner-number">01 <span>/</span> MEMORY CRASH</span><span class="banner-caption" data-i18n="bannerCaption">記憶 × 專注 × 挑戰</span><span class="banner-device" data-i18n="devices">手機・電腦皆適用</span></div>
-</section>
-<section class="brave-banner" data-game="brave-guy" hidden aria-label="勇氣超人 Brave Guy">
-<div class="brave-banner-art" aria-hidden="true"></div>
-<div class="brave-banner-content">
-<div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span>BRAVE GUY</div>
-<h2 class="feature-logo"><img data-game-logo="brave-guy" src="02_brave_guy/assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp" width="768" height="512" alt="勇氣超人 Brave Guy"></h2>
-<p data-i18n="description2">在夢裡闖進內心的黑暗迷宮，化身勇氣超人，打倒心魔。</p>
-<a class="brave-banner-play" href="02_brave_guy/" target="_blank" rel="noopener noreferrer"><span data-i18n="play">立即遊玩</span></a>
-</div>
-</section>
-<section class="brave-banner endless-feature" data-game="endless-war" hidden aria-label="無盡之戰 Endless War">
-<div class="endless-feature-art" aria-hidden="true"></div>
-<div class="brave-banner-content">
-<div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span>ENDLESS WAR</div>
-<h2 class="feature-logo"><img id="endless-logo" data-game-logo="endless-war" src="03_endless_war/assets/runtime/ui/ui_logo_title.webp" width="640" height="487" alt="無盡之戰 Endless War"></h2>
-<p data-i18n="endlessDescription">跟著破曉小隊衝進中央車站，喚醒山海獸魂，迎戰失控的巨獸。</p>
-<a class="brave-banner-play" href="03_endless_war/" target="_blank" rel="noopener noreferrer"><span data-i18n="play">立即遊玩</span></a>
-</div>
-</section>
-<section class="brave-banner star-feature" data-game="star-journey" aria-labelledby="star-title" hidden>
-<div class="brave-banner-content">
-<div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="featured">本期精選</span><span class="eyebrow-divider"></span><span data-i18n="idle">放置冒險</span></div>
-<h2 class="feature-logo" id="star-title"><img class="star-wordmark" alt="星之旅途" src="04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp"><span data-i18n="star-journey">星之旅途</span></h2>
-<p data-i18n="starDescription">循著熄滅的星燈，帶領四人小隊穿過五座副本，尋回失聯的車隊。</p>
-<a class="brave-banner-play" href="04_idle_party/" target="_blank" rel="noopener noreferrer" data-i18n="play">立即遊玩</a>
-</div>
-</section>
-<div class="carousel-controls">
-<div class="carousel-pager" role="group" aria-label="選擇遊戲">
-<button type="button" class="carousel-step" data-slide="0" aria-label="記憶水晶" aria-pressed="true"><span aria-hidden="true"></span></button>
-<button type="button" class="carousel-step" data-slide="1" aria-label="勇氣超人" aria-pressed="false"><span aria-hidden="true"></span></button>
-<button type="button" class="carousel-step" data-slide="2" aria-label="無盡之戰" aria-pressed="false"><span aria-hidden="true"></span></button>
-<button type="button" class="carousel-step" data-slide="3" aria-label="星之旅途" aria-pressed="false"><span aria-hidden="true"></span></button>
-</div>
-<span class="carousel-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
-</div>
-</div>
-<section class="collection" id="games" aria-labelledby="collection-title">
-<div class="section-top"><div class="section-heading"><h2 id="collection-title" data-i18n="collection">遊戲收藏</h2><span class="count" id="game-count">01</span></div></div>
-<div class="filters" role="group" data-i18n-aria="filterLabel">
-<button class="filter favorites-filter" type="button" data-filter="favorites" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_favorites_96.webp" width="26" height="26" alt=""><span data-i18n="favorites">最愛</span><span class="favorite-count" id="favorite-count">0</span></button>
-<span class="filter-divider" aria-hidden="true"></span>
-<button class="filter selected" type="button" data-filter="all" aria-pressed="true"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_all_96.webp" width="26" height="26" alt=""><span data-i18n="all">全部</span></button>
-<button class="filter" type="button" data-filter="lucky" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_lucky_96.webp" width="26" height="26" alt=""><span data-i18n="lucky">抽獎</span></button>
-<button class="filter" type="button" data-filter="puzzle" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_puzzle_96.webp" width="26" height="26" alt=""><span data-i18n="puzzle">益智</span></button>
-<button class="filter" type="button" data-filter="memory" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_memory_96.webp" width="26" height="26" alt=""><span data-i18n="memory">記憶</span></button>
-<button class="filter" type="button" data-filter="action" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_action_96.webp" width="26" height="26" alt=""><span data-i18n="action">動作</span></button>
-<button class="filter" type="button" data-filter="casual" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_casual_96.webp" width="26" height="26" alt=""><span data-i18n="casual">休閒</span></button>
-<button class="filter" type="button" data-filter="idle" aria-pressed="false"><img class="filter-icon" src="assets/runtime/pic/hub/game_center_hub04_cat_idle_96.webp" width="26" height="26" alt=""><span data-i18n="idle">放置冒險</span></button>
-</div>
-<p class="result-status" id="result-status" role="status" aria-live="polite"></p>
-<div class="grid" id="grid"></div>
-<noscript><p>JavaScript is required for filters. <a href="01_memory_crash/" target="_blank" rel="noopener noreferrer">Play Memory Crash ↗</a></p></noscript>
-</section>
-</main>
-<footer><small>© 2026 <span data-i18n="brand">遊戲中心</span></small></footer>
-</div>
-</body>
-</html>
+<link rel="preload" as="image" href="assets/runtime/pic/star-journey-banner.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/stage.css?v=20261223-stage1">
+<script src="assets/js/stage.js?v=20261223-stage1" defer></script>
+</head><body>
+<a class="skip" href="#games" data-i18n="skip">跳至主要內容</a>
+<header class="top"><a class="brand" href="./" data-i18n-aria="home"><span data-i18n="brand">遊戲中心</span></a><select id="language" aria-label="語言 / Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></header>
+<main><section class="stage" id="stage" data-i18n-aria="featured"><div id="world" aria-hidden="true"></div>
+<div class="copy" id="copy"><h1 style="margin:0"><img id="hero-logo" alt=""></h1><p class="hero-kind" id="hero-kind"></p><p class="hero-text" id="hero-text"></p><a class="play" id="hero-play" target="_blank" rel="noopener noreferrer" data-i18n="play">立即遊玩</a></div>
+<div class="rail" id="rail" role="group" data-i18n-aria="collection"></div></section>
+<section class="all" id="games"><h2 class="sr" data-i18n="collection">遊戲收藏</h2><div class="kinds" id="filters" role="group" data-i18n-aria="filterLabel"></div><p class="empty" id="empty"></p><div class="grid" id="grid"></div>
+<noscript><p>JavaScript is required. <a href="01_memory_crash/">Memory Crash</a> · <a href="02_brave_guy/">Brave Guy</a> · <a href="03_endless_war/">Endless War</a> · <a href="04_idle_party/">Star Journey</a></p></noscript></section></main>
+<footer>© 2026 <span data-i18n="brand">遊戲中心</span></footer><p class="sr" id="live" role="status"></p></body></html>

@@ -1,0 +1,83 @@
+/* The selected game is the page: its art fills the screen, its colour tints everything below. */
+@property --tint{syntax:"<color>";inherits:true;initial-value:#0b0b10}
+:root{color-scheme:dark;--tint:#0b0b10;--ink:#fff;--soft:#ffffffb8;--faint:#ffffff80;--edge:clamp(20px,4vw,64px);--out:cubic-bezier(.23,1,.32,1);transition:--tint .7s var(--out)}
+*{box-sizing:border-box}html{background:var(--tint)}
+body{margin:0;color:var(--ink);background:var(--tint);font-family:Inter,"SF Pro Display",-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:fixed;left:16px;top:12px;z-index:9;background:#fff;color:#000;padding:12px 16px;transform:translateY(-200%)}.skip:focus{transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px var(--edge)}
+.brand{font-size:20px;font-weight:800;letter-spacing:.02em}
+.top select{appearance:none;background:none;border:0;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;padding:0 22px 0 8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right center/12px}.top option{color:#000}
+
+.stage{position:relative;height:100svh;min-height:640px;max-height:1100px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+#world{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#world::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tint) 0,color-mix(in srgb,var(--tint) 72%,transparent) 26%,transparent 56%),linear-gradient(0deg,var(--tint) 4%,color-mix(in srgb,var(--tint) 70%,transparent) 20%,transparent 46%),linear-gradient(180deg,#0006,transparent 16%)}
+.art{display:block;position:absolute;inset:0;overflow:hidden}.art img{position:absolute;display:block}
+.art-bg{inset:0;width:100%;height:100%;object-fit:cover}
+.art-blur{inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(70px) saturate(.7);opacity:.22}
+#world .art{opacity:0;transform:scale(1.05);transition:opacity .55s var(--out),transform 1.1s var(--out)}
+#world .art.on{opacity:1;transform:none}
+#world .square .art-bg{left:auto;right:0;width:auto;height:100%;aspect-ratio:1;max-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+#world .art-fg{right:9%;bottom:0;height:86%;width:auto;translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-10px);transition:translate .3s linear}
+#world [data-art=memory-crash] .art-fg{right:40%;height:62%;bottom:19%}
+#world [data-art=endless-war] .art-fg{right:0;height:84%;bottom:0}
+
+.copy{padding:0 var(--edge);width:min(620px,100%)}
+.copy img{display:block;width:min(440px,74vw);height:clamp(150px,27svh,250px);object-fit:contain;object-position:left bottom;filter:drop-shadow(0 6px 18px #0008)}
+.hero-kind{margin:20px 0 0;font-size:14px;font-weight:600;color:var(--soft)}
+.hero-text{margin:8px 0 24px;font-size:clamp(16px,1.35vw,20px);line-height:1.65;max-width:26em;text-wrap:pretty}
+.play{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;background:#fff;color:#0a0a0e;border-radius:10px;font-size:17px;font-weight:800;transition:transform .16s var(--out)}
+.play:active{transform:scale(.97)}
+.in>*{animation:rise .5s var(--out) both}.in>:nth-child(2){animation-delay:.04s}.in>:nth-child(3){animation-delay:.08s}.in>:nth-child(4){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+.rail{position:relative;display:flex;gap:10px;margin-top:34px;padding:8px var(--edge) 28px;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.pick{position:relative;flex:1 0 116px;height:104px;border-radius:12px;overflow:hidden;opacity:.62;transition:opacity .2s,flex-grow .45s var(--out)}
+.pick:hover{opacity:1}.pick[aria-pressed=true]{opacity:1;flex-grow:1.7;box-shadow:0 0 0 3px #fff}
+.pick .art-blur{display:none}.pick .art-fg{height:112%;left:50%;top:2%;translate:-50%}
+.pick .art-bg{object-position:50% 22%}
+
+.all{padding:clamp(56px,8vw,112px) var(--edge) 80px}
+.kinds{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.4vw,36px);margin:0 0 clamp(28px,3.5vw,48px)}
+.kind{min-height:52px;font-size:clamp(22px,2.7vw,40px);font-weight:800;letter-spacing:-.01em;color:#ffffff6b;white-space:nowrap;transition:color .15s}
+.kind:hover,.kind[aria-pressed=true]{color:#fff}.kind sup{font-size:.4em;font-weight:600;margin-left:.35em;vertical-align:1.05em;font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);font-size:16px;margin:0}.empty:empty{display:none}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(300px,29vw,460px)}
+.game-card{position:relative;grid-column:span 4;border-radius:18px;overflow:hidden;background:#0004}
+.few-1 .game-card{grid-column:span 12}.few-2 .game-card{grid-column:span 6}
+.mosaic [data-game-id=star-journey]{grid-column:span 8}.mosaic [data-game-id=endless-war]{grid-column:span 8}
+.mosaic [data-game-id=porter]{order:0}.mosaic [data-game-id=brave-guy]{order:-1}.mosaic [data-game-id=star-journey]{order:-2}
+.mosaic [data-game-id=porter]{order:1}.mosaic [data-game-id=endless-war]{order:2}
+.mosaic [data-game-id=card-pack],.mosaic [data-game-id=lucky-wheel],.mosaic [data-game-id=survival-spin]{order:3}
+.mosaic [data-game-id=memory-crash],.mosaic [data-game-id=christmas-star]{order:4;grid-column:span 6}
+.tile{position:absolute;inset:0;display:block}
+.tile .art{transition:transform .6s var(--out)}.tile:hover .art{transform:scale(1.03)}
+.tile .art-blur{display:none}.tile .art-fg{height:96%;right:4%;bottom:0}
+[data-game-id=memory-crash] .tile .art-fg{height:80%;right:52%;bottom:4%}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0004 34%,transparent 58%)}
+.tile-logo{position:absolute;z-index:1;left:22px;bottom:22px;width:min(56%,270px);height:34%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 8px #0008);transition:transform .35s var(--out)}
+.tile-info{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-size:14px;line-height:1.6;color:#ffffffe0;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .35s var(--out)}.tile-info strong{position:absolute;clip-path:inset(50%)}
+@media(hover:hover){.tile:hover .tile-info,.tile:focus-visible .tile-info{opacity:1;transform:none}.tile:hover .tile-logo,.tile:focus-visible .tile-logo{transform:translateY(-52px)}}
+.fav{position:absolute;z-index:2;top:10px;right:10px;width:48px;height:48px;display:grid;place-items:center}
+.fav svg{width:24px;height:24px;fill:#0005;stroke:#fff;stroke-width:1.9;filter:drop-shadow(0 1px 3px #000a);transition:transform .16s var(--out)}.fav:active svg{transform:scale(.85)}.fav[aria-pressed=true] svg{fill:#ff3b5c;stroke:#ff3b5c}
+footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
+
+@media(max-width:1000px){.grid{grid-auto-rows:clamp(240px,40vw,380px)}.mosaic .game-card,.game-card{grid-column:span 6}.mosaic [data-game-id=star-journey],.mosaic [data-game-id=endless-war],.mosaic [data-game-id=porter]{grid-column:span 12}
+ .mosaic [data-game-id=card-pack]{order:0}.mosaic [data-game-id=endless-war]{order:4}.mosaic [data-game-id=memory-crash],.mosaic [data-game-id=christmas-star]{order:5}}
+@media(max-width:760px){
+ .top{padding:12px 20px}.brand{font-size:18px}
+ .stage{min-height:600px;max-height:860px}
+ #world::after{background:linear-gradient(0deg,var(--tint) 24%,color-mix(in srgb,var(--tint) 82%,transparent) 42%,transparent 66%),linear-gradient(180deg,#0007,transparent 18%)}
+ #world .art-bg{height:72%}#world .square .art-bg{left:50%;right:auto;height:auto;width:max(100%,62svh);translate:-50%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ #world .art-fg,#world [data-art=endless-war] .art-fg{height:auto;width:108%;right:-14%;bottom:36%}#world [data-art=memory-crash] .art-fg{width:62%;right:19%;bottom:38%}
+ .copy img{width:min(270px,70vw);height:clamp(96px,17svh,150px)}.hero-kind{margin-top:12px;font-size:13px}.hero-text{margin:6px 0 16px;font-size:15px;line-height:1.6}.play{width:100%;justify-content:center;min-height:54px}
+ .rail{gap:8px;margin-top:16px;padding-bottom:18px;scroll-snap-type:x proximity}.pick{flex:0 0 92px;height:72px;border-radius:10px}.pick[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+ .all{padding-top:44px}.kinds{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+ .grid{gap:10px;grid-auto-rows:58vw}.game-card{border-radius:14px}.tile-logo{left:12px;bottom:12px;width:76%;height:36%}.fav{top:2px;right:2px}
+ .few-2 .game-card{grid-column:span 6}.few-3 .game-card:last-child:nth-child(odd){grid-column:span 12}
+}
+@media(prefers-reduced-motion:reduce){:root,#world .art,.tile .art,.tile-logo,.tile-info,.pick{transition:none}.in>*{animation:none}#world .art{transform:none}}
