@@ -37,3 +37,7 @@ Chromium 本機：繁中與日文 1440、英文 390，三語皆 9 張卡、抽�
 ```text
 請接手 littlebow11549/games（分支 claude/fervent-ride-4h0vjm）的 AR-063 收圖。先讀 docs/handoffs/2026-12-23-hub-events.md 與 docs/art-requests/2026-12-23_game-center_refresh.md，核對 assets/source/pic/hub-refresh/ 的交付檔，再依需求單第 7 節壓縮、換圖、套用分類標籤與輪播。遊戲玩法在 mootech-asia/cms_system 的 event/，不要複製到本 repo。
 ```
+
+## 2026-12-24 活動遊戲改由 mootech 發布
+
+六款活動遊戲的連結改為 `https://littlebow11549.github.io/mootech/cms_system/event/`（`stage.js` 的 `EVENT_ROOT`）。遊戲仍在 `mootech-asia/cms_system` 修改，同步到 `littlebow11549/mootech` 的 main 後自動發布；沒同步，遊戲中心就看不到新版。舊網址保留。瀏覽器紀錄依網域分開，玩家在新網址重新開始。

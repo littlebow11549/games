@@ -22,8 +22,8 @@ const COPY = {
 };
 const LANGUAGE_KEY='gamehub_language';
 const FAVORITES_KEY='gamehub_favorites';
-// Event games are served by the CMS repository, so there is one copy to maintain. They have no Japanese copy yet and open in English.
-const EVENT_ROOT='https://mootech-asia.github.io/cms_system/event/';
+// Event games are published from the mootech repository, which mirrors cms_system. They have no Japanese copy yet and open in English.
+const EVENT_ROOT='https://littlebow11549.github.io/mootech/cms_system/event/';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
  {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
  {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'ready'},
