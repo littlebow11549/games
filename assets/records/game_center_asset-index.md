@@ -90,7 +90,7 @@
 | [christmas-star.webp](../runtime/pic/stage/christmas-star.webp) | 167,100 B |
 | [christmas-star_logo_en.webp](../runtime/pic/stage/christmas-star_logo_en.webp) | 42,730 B |
 | [christmas-star_logo_ja.webp](../runtime/pic/stage/christmas-star_logo_ja.webp) | 106,318 B |
-| [christmas-star_logo_zh.webp](../runtime/pic/stage/christmas-star_logo_zh.webp) | 75,986 B |
+| [christmas-star_logo_zh.webp](../runtime/pic/stage/christmas-star_logo_zh.webp) | 68,970 B |
 | [lucky-wheel.webp](../runtime/pic/stage/lucky-wheel.webp) | 104,194 B |
 | [lucky-wheel_logo_en.webp](../runtime/pic/stage/lucky-wheel_logo_en.webp) | 41,654 B |
 | [lucky-wheel_logo_ja.webp](../runtime/pic/stage/lucky-wheel_logo_ja.webp) | 79,724 B |
@@ -104,6 +104,7 @@
 | [meow-palm_mobile.webp](../runtime/pic/stage/meow-palm_mobile.webp) | 280,038 B |
 | [meow-palm_logo_zh.webp](../runtime/pic/stage/meow-palm_logo_zh.webp) | 88,774 B |
 | [meow-palm_logo_en.webp](../runtime/pic/stage/meow-palm_logo_en.webp) | 79,522 B |
+| [meow-palm_logo_ja.webp](../runtime/pic/stage/meow-palm_logo_ja.webp) | 91,240 B |
 | [survival-spin.webp](../runtime/pic/stage/survival-spin.webp) | 87,028 B |
 | [survival-spin_logo_en.webp](../runtime/pic/stage/survival-spin_logo_en.webp) | 38,440 B |
 | [survival-spin_logo_ja.webp](../runtime/pic/stage/survival-spin_logo_ja.webp) | 61,842 B |
@@ -138,6 +139,9 @@
 | [game_center_event05_porter_icon.png](../source/pic/hub-refresh/game_center_event05_porter_icon.png) | 1,578,554 B |
 | [game_center_event05_porter_icon_base.png](../source/pic/hub-refresh/game_center_event05_porter_icon_base.png) | 1,371,642 B |
 | [game_center_event05_porter_logo_ja.png](../source/pic/hub-refresh/game_center_event05_porter_logo_ja.png) | 1,001,788 B |
+| [game_center_event06_meow_palm_icon_base.png](../source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png) | 1,434,265 B |
+| [game_center_event06_meow_palm_logo_ja.png](../source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png) | 1,082,724 B |
+| [game_center_event04_christmas_star_logo_zh_v2.png](../source/pic/hub-refresh/game_center_event04_christmas_star_logo_zh_v2.png) | 1,635,297 B |
 | [game_center_stage_meow_palm_desktop.png](../source/pic/hub-stage/game_center_stage_meow_palm_desktop.png) | 2,142,873 B |
 | [game_center_stage_meow_palm_mobile.png](../source/pic/hub-stage/game_center_stage_meow_palm_mobile.png) | 2,343,637 B |
 | [game_center_hub01_bg_mobile.png](../source/pic/hub-refresh/game_center_hub01_bg_mobile.png) | 877,705 B |

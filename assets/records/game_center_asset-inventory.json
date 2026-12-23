@@ -451,8 +451,8 @@
     "references": [
       "assets/js/stage.js"
     ],
-    "sha256": "3ef77ec6fc82ed4ebaa971325b03fbe70be85908672f3238f7df17b0323c48c1",
-    "bytes": 75986
+    "sha256": "0bf57d4a1e05ad0b0bf2336fd3ed3b2b3060fe65335c4b6c914a539079ab726f",
+    "bytes": 68970
   },
   {
     "path": "assets/runtime/pic/stage/lucky-wheel.webp",
@@ -865,5 +865,35 @@
     "references": [],
     "sha256": "aed042f5c79cc301306f10678b0490784655dfe6ebe0daea74ec3b57244d75e0",
     "bytes": 2343637
+  },
+  {
+    "path": "assets/runtime/pic/stage/meow-palm_logo_ja.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "2f0deb5698ff4f4d1cceca78376dd174f8bc75a015e64b052070a59b0e8d3c09",
+    "bytes": 91240
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event06_meow_palm_icon_base.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "487f2b7eac521e48217a4738e96d1849b3884e749b9c4878c6a096ca3a0a571e",
+    "bytes": 1434265
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event06_meow_palm_logo_ja.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "da6dcf8e9cf80dd0fa3f9cec04c1181ccbfc49c931744367e3a2166504bca0d8",
+    "bytes": 1082724
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event04_christmas_star_logo_zh_v2.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "f18cd89171e9872cca3e4e12d1f8e9ba632b1e44de83f9abc101e9dc6afc9939",
+    "bytes": 1635297
   }
 ]

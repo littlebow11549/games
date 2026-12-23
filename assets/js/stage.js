@@ -32,7 +32,7 @@ const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'descrip
  {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
- {id:'meow-palm',url:EVENT_ROOT+'20261223_meow_palm/',descriptionKey:'meow-palm-description',categories:['action','casual'],status:'ready',isNew:true,logos:['zh','en']}];
+ {id:'meow-palm',url:EVENT_ROOT+'20261223_meow_palm/',descriptionKey:'meow-palm-description',categories:['action','casual'],status:'ready',isNew:true}];
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 let storageFailed=false;
 function readStorage(key){try{return localStorage.getItem(key);}catch{return null;}}
@@ -91,8 +91,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,filter='all';
 function href(g){return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en'):g.folder+'/';}
 function logoSrc(g){
- // A game that lists its logos has no wordmark in the other languages yet and shows the English one.
- if(g.url)return PIC+'stage/'+g.id+'_logo_'+(g.logos&&!g.logos.includes(SUFFIX[language])?'en':SUFFIX[language])+'.webp';
+ if(g.url)return PIC+'stage/'+g.id+'_logo_'+SUFFIX[language]+'.webp';
  if(g.id==='star-journey'&&language!=='zh-Hant')return PIC+'stage/star-journey_logo_'+SUFFIX[language]+'.webp';
  return g.id==='star-journey'?'04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp':GAME_LOGOS[g.id][language];
 }

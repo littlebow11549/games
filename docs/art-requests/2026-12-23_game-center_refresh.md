@@ -272,3 +272,5 @@ logo 全部沿用各遊戲的正式字標，不另外設計：
 ### 2026-12-24 聖誕星願繁中字標 V2（使用者指定橫向重排）
 
 原本 2×2 的文字配置改為「聖誕星願」一行橫排，四字同基線；沿用原版金色立體字、紅色底、金星、冬青、紅莓及積雪。新原稿 `assets/source/pic/hub-refresh/game_center_event04_christmas_star_logo_zh_v2.png`（1536×1024 RGBA sRGB，真透明；深藍底檢視文字完整）。SHA-256 `f18cd89171e9872cca3e4e12d1f8e9ba632b1e44de83f9abc101e9dc6afc9939`。僅補原稿，原版與英、日文字標不覆蓋，不更改遊戲程式或執行期素材；待收圖替換驗證。
+
+已收圖並套用為 `assets/runtime/pic/stage/christmas-star_logo_zh.webp`（檔名不變）。
