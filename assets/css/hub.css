@@ -347,3 +347,14 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 }
 .carousel-step:hover span {background:#091321}
 .carousel-announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.game-card[data-game-id="lucky-wheel"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#6b3f12,#1d1610 73%); }
+.game-card[data-game-id="lucky-wheel"] .game-icon { border-color:#f0c06865; }
+.game-card[data-game-id="survival-spin"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#6a1f45,#10211d 73%); }
+.game-card[data-game-id="survival-spin"] .game-icon { border-color:#ff7db565; }
+.game-card[data-game-id="card-pack"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#4a2c8f,#120f2e 73%); }
+.game-card[data-game-id="card-pack"] .game-icon { border-color:#a894ff65; }
+.game-card[data-game-id="christmas-star"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#6b1c22,#0f1f18 73%); }
+.game-card[data-game-id="christmas-star"] .game-icon { border-color:#f0c97a65; }
+.game-card[data-game-id="porter"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#27407a,#0d1530 73%); }
+.game-card[data-game-id="porter"] .game-icon { border-color:#ffcf7065; }
+@media(max-width:760px){.empty-slot~.empty-slot{display:none}}

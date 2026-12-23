@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[遊戲中心｜五款抽獎遊戲上架與 AR-063 美術需求](handoffs/2026-12-23-hub-events.md)
+
 [星之旅途｜R6.6.1-ssr 旅冊星芒熱修](handoffs/2026-12-22-star-journey-ssr-seal.md)
 
 [星之旅途｜R6.6 提前發行 13b-4～6 免費 1,000 格、手動販賣與星石擴充](handoffs/2026-12-22-star-journey-bag-trades.md)

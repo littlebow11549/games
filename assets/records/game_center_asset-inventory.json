@@ -96,5 +96,50 @@
     ],
     "sha256": "6b0dffcbf8682d6f54e32df1ee9a9160563921eea24912a25a1327aa7a87a06a",
     "bytes": 241614
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp",
+    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "a1719dcb9efdb80d8f8790f1a80067fd3db7ed897eb3e26d62d5020b494acd78",
+    "bytes": 35804
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp",
+    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "8fc8fb531e22dc1ea1a5a4905d160346af1532075500cbc499de5b9205ccc867",
+    "bytes": 40304
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp",
+    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "7f136f2ac900e1f979f3c4db8818408bc004bd979a09223e851abe396687c7d1",
+    "bytes": 55044
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp",
+    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "48b2b3c386f0eb33c070de16ea71e8df58d2e61f26e8acbfcbc55201766f5583",
+    "bytes": 57548
+  },
+  {
+    "path": "assets/runtime/pic/events/game_center_event05_porter_icon_420.webp",
+    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "references": [
+      "assets/js/hub.js"
+    ],
+    "sha256": "0318e2e479677cf62773c07ae3f191961a2e6e06c7ec8735b1ca516a54571ced",
+    "bytes": 46638
   }
 ]

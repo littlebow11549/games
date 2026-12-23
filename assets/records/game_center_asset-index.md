@@ -62,3 +62,15 @@
 |---|---|
 | [game_center_branding12_endless_war_weiyan.png](../source/pic/icons/game_center_branding12_endless_war_weiyan.png) | 2,130,501 B |
 | [game_center_branding12_endless_war_weiyan_420.webp](../runtime/pic/game_center_branding12_endless_war_weiyan_420.webp) | 241,614 B |
+
+## 五款抽獎遊戲收藏圖示 · 暫用
+
+由 `mootech-asia/cms_system` 各活動的分享圖裁切，等 [AR-063](../../docs/art-requests/2026-12-23_game-center_refresh.md) 交付後以同檔名替換。
+
+| 檔案 | 大小 |
+|---|---|
+| [game_center_event01_lucky_wheel_icon_420.webp](../runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp) | 35,804 B |
+| [game_center_event02_survival_spin_icon_420.webp](../runtime/pic/events/game_center_event02_survival_spin_icon_420.webp) | 40,304 B |
+| [game_center_event03_card_pack_icon_420.webp](../runtime/pic/events/game_center_event03_card_pack_icon_420.webp) | 55,044 B |
+| [game_center_event04_christmas_star_icon_420.webp](../runtime/pic/events/game_center_event04_christmas_star_icon_420.webp) | 57,548 B |
+| [game_center_event05_porter_icon_420.webp](../runtime/pic/events/game_center_event05_porter_icon_420.webp) | 46,638 B |
