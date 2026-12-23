@@ -23,6 +23,7 @@
 - [定鏡快取下的植栽微風](../game-library/records/garden-wind-phase/record.json) · 筆記
 - [GLB 匯出後的材質底色、相機與定位檢查](../game-library/records/glb-tint-roundtrip/record.json) · 筆記
 - [逐顆抽取、場景遮擋與分片啟動](../game-library/records/ground-marker-batch/record.json) · 筆記
+- [H5 小遊戲發行平台條件對照](../game-library/records/h5-distribution/record.json) · 筆記
 - [Hollowcore 俯視射擊與程序地圖](../game-library/records/hollowcore/record.json) · 筆記
 - [多語插畫視窗、圖集與批次獎品簿](../game-library/records/illustrated-reward-ledger/record.json) · 筆記
 - [鑲邊遮光修正與定鏡深度複用](../game-library/records/inlay-visibility-depth/record.json) · 筆記

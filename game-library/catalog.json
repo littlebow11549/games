@@ -897,6 +897,19 @@
       "sha256": ""
     },
     {
+      "path": "game-library/records/h5-distribution/record.json",
+      "git": "d9ae8efd65f99216afc9e9ae534dbd25c3decb44",
+      "id": "h5-distribution",
+      "date": "2026-12-23",
+      "source": "玩家提供的社群文章與各平台公開頁面",
+      "title": "H5 小遊戲發行平台條件對照",
+      "tags": "發布 發行 上架 平台 廣告 分成 獨家 抖音小站 Poki CrazyGames Playgama itch.io H5 載入量 語系 商業",
+      "use": "選發行平台前核對獨家、容量、年齡分級與分成條件，並決定哪一款先送測。",
+      "status": "筆記",
+      "file": "",
+      "sha256": ""
+    },
+    {
       "path": "game-library/records/hollowcore/record.json",
       "git": "1cf0c44584fbb65679c89f4c508932f1c87ab90a",
       "id": "hollowcore",
