@@ -100,6 +100,10 @@
 | [porter_logo_en.webp](../runtime/pic/stage/porter_logo_en.webp) | 98,246 B |
 | [porter_logo_ja.webp](../runtime/pic/stage/porter_logo_ja.webp) | 86,512 B |
 | [porter_logo_zh.webp](../runtime/pic/stage/porter_logo_zh.webp) | 83,760 B |
+| [meow-palm_desktop.webp](../runtime/pic/stage/meow-palm_desktop.webp) | 206,678 B |
+| [meow-palm_mobile.webp](../runtime/pic/stage/meow-palm_mobile.webp) | 280,038 B |
+| [meow-palm_logo_zh.webp](../runtime/pic/stage/meow-palm_logo_zh.webp) | 88,774 B |
+| [meow-palm_logo_en.webp](../runtime/pic/stage/meow-palm_logo_en.webp) | 79,522 B |
 | [survival-spin.webp](../runtime/pic/stage/survival-spin.webp) | 87,028 B |
 | [survival-spin_logo_en.webp](../runtime/pic/stage/survival-spin_logo_en.webp) | 38,440 B |
 | [survival-spin_logo_ja.webp](../runtime/pic/stage/survival-spin_logo_ja.webp) | 61,842 B |
@@ -134,6 +138,8 @@
 | [game_center_event05_porter_icon.png](../source/pic/hub-refresh/game_center_event05_porter_icon.png) | 1,578,554 B |
 | [game_center_event05_porter_icon_base.png](../source/pic/hub-refresh/game_center_event05_porter_icon_base.png) | 1,371,642 B |
 | [game_center_event05_porter_logo_ja.png](../source/pic/hub-refresh/game_center_event05_porter_logo_ja.png) | 1,001,788 B |
+| [game_center_stage_meow_palm_desktop.png](../source/pic/hub-stage/game_center_stage_meow_palm_desktop.png) | 2,142,873 B |
+| [game_center_stage_meow_palm_mobile.png](../source/pic/hub-stage/game_center_stage_meow_palm_mobile.png) | 2,343,637 B |
 | [game_center_hub01_bg_mobile.png](../source/pic/hub-refresh/game_center_hub01_bg_mobile.png) | 877,705 B |
 | [game_center_hub02_emblem.png](../source/pic/hub-refresh/game_center_hub02_emblem.png) | 823,727 B |
 | [game_center_hub03_logo_en.png](../source/pic/hub-refresh/game_center_hub03_logo_en.png) | 460,531 B |

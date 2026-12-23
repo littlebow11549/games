@@ -52,14 +52,14 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 .game-card{position:relative;grid-column:span 4;border-radius:18px;overflow:hidden;background:#0004}
 .few-1 .game-card{grid-column:span 12}.few-2 .game-card{grid-column:span 6}
 .mosaic [data-game-id=star-journey]{grid-column:span 8}.mosaic [data-game-id=endless-war]{grid-column:span 8}
-.mosaic [data-game-id=porter]{order:0}.mosaic [data-game-id=brave-guy]{order:-1}.mosaic [data-game-id=star-journey]{order:-2}
-.mosaic [data-game-id=porter]{order:1}.mosaic [data-game-id=endless-war]{order:2}
-.mosaic [data-game-id=card-pack],.mosaic [data-game-id=lucky-wheel],.mosaic [data-game-id=survival-spin]{order:3}
-.mosaic [data-game-id=memory-crash],.mosaic [data-game-id=christmas-star]{order:4;grid-column:span 6}
+.mosaic [data-game-id=meow-palm]{order:-3}.mosaic [data-game-id=star-journey]{order:-2}.mosaic [data-game-id=endless-war]{order:-1}
+.mosaic [data-game-id=porter],.mosaic [data-game-id=card-pack],.mosaic [data-game-id=lucky-wheel]{order:1}
+.mosaic [data-game-id=survival-spin],.mosaic [data-game-id=christmas-star],.mosaic [data-game-id=memory-crash]{order:2}
 .tile{position:absolute;inset:0;display:block}
 .tile .art{transition:transform .6s var(--out)}.tile:hover .art{transform:scale(1.03)}
 .tile .art-blur{display:none}.tile .art-fg{height:96%;right:4%;bottom:0}
 [data-game-id=memory-crash] .tile .art-fg{height:80%;right:52%;bottom:4%}
+.mosaic [data-game-id=memory-crash] .art-fg{height:66%;right:auto;left:1%;bottom:20%}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0004 34%,transparent 58%)}
 .tile-logo{position:absolute;z-index:1;left:22px;bottom:22px;width:min(56%,270px);height:34%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 8px #0008);transition:transform .35s var(--out)}
 .tile-info{position:absolute;z-index:1;left:22px;right:22px;bottom:20px;font-size:14px;line-height:1.6;color:#ffffffe0;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .35s var(--out)}.tile-info strong{position:absolute;clip-path:inset(50%)}
@@ -68,8 +68,8 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;b
 .fav svg{width:24px;height:24px;fill:#0005;stroke:#fff;stroke-width:1.9;filter:drop-shadow(0 1px 3px #000a);transition:transform .16s var(--out)}.fav:active svg{transform:scale(.85)}.fav[aria-pressed=true] svg{fill:#ff3b5c;stroke:#ff3b5c}
 footer{padding:0 var(--edge) 40px;font-size:13px;color:var(--faint)}
 
-@media(max-width:1000px){.grid{grid-auto-rows:clamp(240px,40vw,380px)}.mosaic .game-card,.game-card{grid-column:span 6}.mosaic [data-game-id=star-journey],.mosaic [data-game-id=endless-war],.mosaic [data-game-id=porter]{grid-column:span 12}
- .mosaic [data-game-id=card-pack]{order:0}.mosaic [data-game-id=endless-war]{order:4}.mosaic [data-game-id=memory-crash],.mosaic [data-game-id=christmas-star]{order:5}}
+@media(max-width:1000px){.grid{grid-auto-rows:clamp(240px,40vw,380px)}.mosaic .game-card,.game-card{grid-column:span 6}.mosaic [data-game-id=star-journey],.mosaic [data-game-id=endless-war]{grid-column:span 12}
+ .mosaic [data-game-id=star-journey]{order:-4}.mosaic [data-game-id=brave-guy]{order:-2}}
 @media(max-width:760px){
  .top{padding:12px 20px}.brand{font-size:18px}
  .stage{min-height:600px;max-height:860px}

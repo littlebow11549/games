@@ -2,20 +2,20 @@
 'use strict';
 const COPY = {
  'zh-Hant': {
-  lucky:'抽獎','lucky-wheel':'幸運轉盤','survival-spin':'生存轉盤','card-pack':'魔幻卡包','christmas-star':'聖誕星願','porter':'狗狗波特的驚喜',
-  'lucky-wheel-description':'轉動金色大轉盤，看看今天的好運停在哪一格。','survival-spin-description':'走進粉綠迷宮，讓轉盤決定你的下一步。','card-pack-description':'撕開宇宙卡包，等待隱藏卡現身。','christmas-star-description':'從聖誕樹上挑一份禮物，揭曉你的節日驚喜。','porter-description':'陪波特在花園戳泡泡，找出藏起來的寶物。',
+  lucky:'抽獎','lucky-wheel':'幸運轉盤','survival-spin':'生存轉盤','card-pack':'魔幻卡包','christmas-star':'聖誕星願','porter':'狗狗波特的驚喜','meow-palm':'喵來神掌',
+  'meow-palm-description':'60 秒內用肉球拍碎木箱，搶下金箱，別誤打老鼠。','lucky-wheel-description':'轉動金色大轉盤，看看今天的好運停在哪一格。','survival-spin-description':'走進粉綠迷宮，讓轉盤決定你的下一步。','card-pack-description':'撕開宇宙卡包，等待隱藏卡現身。','christmas-star-description':'從聖誕樹上挑一份禮物，揭曉你的節日驚喜。','porter-description':'陪波特在花園戳泡泡，找出藏起來的寶物。',
   'star-journey':'星之旅途',idle:'放置冒險',tryDemo:'立即試玩',demo:'試玩版',starDescription:'循著熄滅的星燈，帶領四人小隊穿過五座副本，尋回失聯的車隊。',
   brand:'遊戲中心',skip:'跳至主要內容',home:'遊戲中心首頁',nav:'主要導覽',collection:'遊戲收藏',play:'立即遊玩',pauseSlides:'暫停自動輪播',playSlides:'開始自動輪播',featured:'本期精選',headline1:'記住光芒。',headline2:'突破極限。',intro:'跟隨寶石的閃耀，重現光的順序。用一場小挑戰，喚醒你的專注力。',start:'開始挑戰',explore:'探索遊戲',noDownload:'免下載，打開就能玩',bannerCaption:'記憶 × 專注 × 挑戰',devices:'手機・電腦皆適用',collectionIntro:'找到你的下一場小挑戰。',filterLabel:'依遊戲類型篩選',favorites:'最愛',all:'全部',puzzle:'益智',memory:'記憶',action:'動作',casual:'休閒',footer:'為每一個想玩一下的時刻。',description:'記住寶石的發光順序，重現你的完美記憶。',description2:'在夢裡闖進內心的黑暗迷宮，化身勇氣超人，打倒心魔。','memory-crash':'記憶水晶','brave-guy':'勇氣超人','endless-war':'無盡之戰',endlessDescription:'跟著破曉小隊衝進中央車站，喚醒山海獸魂，迎戰失控的巨獸。',addFavorite:'加入最愛',removeFavorite:'移除最愛',emptyFavorites:'還沒有收藏。點選遊戲卡片上的愛心，將喜歡的遊戲加入最愛。',emptyCategory:'這個類型的新遊戲準備中，敬請期待。',favoriteAdded:'已加入最愛：',favoriteRemoved:'已移除最愛：',title:'遊戲中心',meta:'免下載的小遊戲收藏。挑戰 Memory Crash，探索你的記憶極限。',storageUnavailable:'瀏覽器無法儲存設定，本次選擇仍然有效。'
  },
  en: {
-  lucky:'Lucky draw','lucky-wheel':'Lucky Wheel','survival-spin':'Survival Spin','card-pack':'Cosmic Card Pack','christmas-star':'Christmas Star','porter':'Porter’s Surprise',
-  'lucky-wheel-description':'Spin the golden wheel and see where your luck lands.','survival-spin-description':'Step into the pink and green maze and let the wheel decide.','card-pack-description':'Tear open cosmic packs and look out for the hidden card.','christmas-star-description':'Pick a gift from the tree and reveal a festive surprise.','porter-description':'Pop bubbles in the garden with Porter and dig up hidden treasure.',
+  lucky:'Lucky draw','lucky-wheel':'Lucky Wheel','survival-spin':'Survival Spin','card-pack':'Cosmic Card Pack','christmas-star':'Christmas Star','porter':'Porter’s Surprise','meow-palm':'Meow Fu Master',
+  'meow-palm-description':'Smash crates with your paw for 60 seconds. Go for gold, and spare the mice.','lucky-wheel-description':'Spin the golden wheel and see where your luck lands.','survival-spin-description':'Step into the pink and green maze and let the wheel decide.','card-pack-description':'Tear open cosmic packs and look out for the hidden card.','christmas-star-description':'Pick a gift from the tree and reveal a festive surprise.','porter-description':'Pop bubbles in the garden with Porter and dig up hidden treasure.',
   'star-journey':'Star Journey',idle:'Idle adventure',tryDemo:'Play demo',demo:'Demo',starDescription:'Follow the fading starlamps through five dungeons with your party of four to find the missing caravan.',
   brand:'Game Center',skip:'Skip to content',home:'Game Center home',nav:'Main navigation',collection:'Game collection',play:'Play now',pauseSlides:'Pause slideshow',playSlides:'Start slideshow',featured:'FEATURED GAME',headline1:'Follow the light.',headline2:'Beat your limits.',intro:'Watch the gems glow. Repeat the sequence. Give your focus a little challenge and make your next move count.',start:'Start playing',explore:'Explore games',noDownload:'No downloads. Just play.',bannerCaption:'MEMORY × FOCUS × CHALLENGE',devices:'MOBILE & DESKTOP',collectionIntro:'Find your next little challenge.',filterLabel:'Filter games by category',favorites:'Favorites',all:'All games',puzzle:'Puzzle',memory:'Memory',action:'Action',casual:'Casual',footer:'For every “just one more game” moment.',description:'Remember the glowing gems. Repeat the sequence and test your memory.',description2:'Enter the dark maze inside your own heart, become Brave Guy and beat your inner demons.','memory-crash':'Memory Crash','brave-guy':'Brave Guy','endless-war':'Endless War',endlessDescription:'Rush into Central Station with the Dawn Squad. Awaken mythical beast spirits and face the rampaging giants.',addFavorite:'Add to favorites',removeFavorite:'Remove from favorites',emptyFavorites:'No favorites yet. Tap the heart on a game card to save it here.',emptyCategory:'New games in this category are on the way. Stay tuned.',favoriteAdded:'Added to favorites: ',favoriteRemoved:'Removed from favorites: ',title:'Game Center',meta:'A little collection of no-download games. Play Memory Crash and challenge your memory.',storageUnavailable:'Your browser cannot save settings. Your choices still work for this visit.'
  },
  ja: {
-  lucky:'運試し','lucky-wheel':'ラッキーホイール','survival-spin':'サバイバルスピン','card-pack':'マジックカードパック','christmas-star':'クリスマススター','porter':'ポーターのサプライズ',
-  'lucky-wheel-description':'黄金のホイールを回して、今日の運を試そう。','survival-spin-description':'ピンクと緑の迷宮で、運命のホイールを回そう。','card-pack-description':'宇宙のカードパックを開けて、隠しカードを見つけよう。','christmas-star-description':'ツリーのギフトを選んで、聖夜のサプライズを開けよう。','porter-description':'ポーターと庭でバブルを割って、隠れた宝物を探そう。',
+  lucky:'運試し','lucky-wheel':'ラッキーホイール','survival-spin':'サバイバルスピン','card-pack':'マジックカードパック','christmas-star':'クリスマススター','porter':'ポーターのサプライズ','meow-palm':'にゃんこ神掌',
+  'meow-palm-description':'60秒間、肉球で木箱を叩き割ろう。金の箱を狙い、ネズミは叩かないで。','lucky-wheel-description':'黄金のホイールを回して、今日の運を試そう。','survival-spin-description':'ピンクと緑の迷宮で、運命のホイールを回そう。','card-pack-description':'宇宙のカードパックを開けて、隠しカードを見つけよう。','christmas-star-description':'ツリーのギフトを選んで、聖夜のサプライズを開けよう。','porter-description':'ポーターと庭でバブルを割って、隠れた宝物を探そう。',
   'star-journey':'星の旅路',idle:'放置冒険',tryDemo:'体験版を遊ぶ',demo:'体験版',starDescription:'消えた星灯りを追い、四人の仲間と五つのダンジョンを巡って行方不明の隊商を捜そう。',
   brand:'ゲームセンター',skip:'本文へスキップ',home:'ゲームセンター ホーム',nav:'メインナビゲーション',collection:'ゲーム一覧',play:'今すぐプレイ',pauseSlides:'自動再生を一時停止',playSlides:'自動再生を開始',featured:'注目のゲーム',headline1:'光を覚えて。',headline2:'限界を超えよう。',intro:'宝石が光る順番を覚えて、同じ順番でタップ。小さな挑戦で、あなたの集中力を目覚めさせよう。',start:'挑戦する',explore:'ゲームを探す',noDownload:'ダウンロード不要ですぐ遊べる',bannerCaption:'記憶 × 集中 × 挑戦',devices:'スマートフォン・PC 対応',collectionIntro:'次の小さな挑戦を見つけよう。',filterLabel:'ゲームのジャンルで絞り込む',favorites:'お気に入り',all:'すべて',puzzle:'パズル',memory:'記憶',action:'アクション',casual:'カジュアル',footer:'「ちょっと遊びたい」すべての瞬間に。',description:'光る宝石の順番を覚えて再現。あなたの記憶力に挑戦しよう。',description2:'夢の中で心の闇の迷宮へ。勇気超人に変身して、心の魔物を倒そう。','memory-crash':'メモリークラッシュ','brave-guy':'ブレイブガイ','endless-war':'終わりなき戦い',endlessDescription:'破暁小隊と中央駅へ。山海の獣魂を呼び覚まし、暴走する巨獣に挑もう。',addFavorite:'お気に入りに追加',removeFavorite:'お気に入りから削除',emptyFavorites:'お気に入りはまだありません。ゲームのハートを押して追加しましょう。',emptyCategory:'このジャンルの新しいゲームを準備中です。お楽しみに。',favoriteAdded:'お気に入りに追加しました：',favoriteRemoved:'お気に入りから削除しました：',title:'ゲームセンター',meta:'ダウンロード不要のミニゲーム。Memory Crash で記憶力に挑戦しよう。',storageUnavailable:'ブラウザに設定を保存できません。この画面では引き続き利用できます。'
  },
@@ -31,7 +31,8 @@ const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'descrip
  {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'card-pack',url:EVENT_ROOT+'20261118_card_pack/',descriptionKey:'card-pack-description',icon:'assets/runtime/pic/events/game_center_event03_card_pack_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'christmas-star',url:EVENT_ROOT+'20261204_christmas_star/',descriptionKey:'christmas-star-description',icon:'assets/runtime/pic/events/game_center_event04_christmas_star_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
- {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true}];
+ {id:'porter',url:EVENT_ROOT+'20261222_porters_surprise/',descriptionKey:'porter-description',icon:'assets/runtime/pic/events/game_center_event05_porter_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
+ {id:'meow-palm',url:EVENT_ROOT+'20261223_meow_palm/',descriptionKey:'meow-palm-description',categories:['action','casual'],status:'ready',isNew:true,logos:['zh','en']}];
 const listedGames = GAMES.filter(game => game.status === 'ready' || game.status === 'preview');
 let storageFailed=false;
 function readStorage(key){try{return localStorage.getItem(key);}catch{return null;}}
@@ -76,11 +77,11 @@ const WORLD={
  'brave-guy':{tint:'#041208'},
  'endless-war':{bg:PIC+'endless-war-feature-stage.webp',pos:'70% 50%',fg:PIC+'endless-war-feature-weiyan.webp',tint:'#0d0b14'},
  'star-journey':{bg:PIC+'star-journey-banner.webp',pos:'78% 40%',tint:'#150d24'},
- 'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'}
+ 'lucky-wheel':{tint:'#170503'},'survival-spin':{tint:'#03130f'},'card-pack':{tint:'#070418'},'christmas-star':{tint:'#04110d'},'porter':{tint:'#030a1c'},'meow-palm':{tint:'#050a1c'}
 };
 const SUFFIX={'zh-Hant':'zh',en:'en',ja:'ja'};
 // Newest first, by the date each game was started. New games go at the front.
-const ORDER=['porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy','memory-crash'];
+const ORDER=['meow-palm','porter','star-journey','endless-war','christmas-star','card-pack','survival-spin','lucky-wheel','brave-guy','memory-crash'];
 const FILTERS=['all','favorites','lucky','action','puzzle','memory','casual','idle'];
 const games=ORDER.map(id=>listedGames.find(g=>g.id===id));
 games.forEach(g=>{const w=WORLD[g.id];if(!w.bg){w.bg=PIC+'stage/'+g.id+'_desktop.webp';w.portrait=PIC+'stage/'+g.id+'_mobile.webp';}});
@@ -90,7 +91,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,filter='all';
 function href(g){return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en'):g.folder+'/';}
 function logoSrc(g){
- if(g.url)return PIC+'stage/'+g.id+'_logo_'+SUFFIX[language]+'.webp';
+ // A game that lists its logos has no wordmark in the other languages yet and shows the English one.
+ if(g.url)return PIC+'stage/'+g.id+'_logo_'+(g.logos&&!g.logos.includes(SUFFIX[language])?'en':SUFFIX[language])+'.webp';
  if(g.id==='star-journey'&&language!=='zh-Hant')return PIC+'stage/star-journey_logo_'+SUFFIX[language]+'.webp';
  return g.id==='star-journey'?'04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp':GAME_LOGOS[g.id][language];
 }

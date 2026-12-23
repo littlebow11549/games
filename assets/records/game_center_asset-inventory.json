@@ -815,5 +815,55 @@
     "references": [],
     "sha256": "f52b3bb08c5ac69ca95fe25407d9cbcce1569a8ed37efd96765bd0adb7c43aba",
     "bytes": 2321479
+  },
+  {
+    "path": "assets/runtime/pic/stage/meow-palm_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "26fdf32d7bc8012a5c775c6df22e96f1edf218b1e112b7488a693473bad15481",
+    "bytes": 206678
+  },
+  {
+    "path": "assets/runtime/pic/stage/meow-palm_mobile.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "ae77708e1c6a96c22568e0f294452d26b4b9fff234834f5d68c8a412990304cc",
+    "bytes": 280038
+  },
+  {
+    "path": "assets/runtime/pic/stage/meow-palm_logo_zh.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "0f61b743567d7e80e8ef1cc415f1786859965e3ee550adaab01599a3d8623f78",
+    "bytes": 88774
+  },
+  {
+    "path": "assets/runtime/pic/stage/meow-palm_logo_en.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/js/stage.js"
+    ],
+    "sha256": "3b25af27ff7cb9b8ffb757067379552c594efe072b841f8267a53230b39e901e",
+    "bytes": 79522
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_meow_palm_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "c1fbc30d1275e2b43145f2b26d3e703bf8bd7d309b7eccec9c57280b3a6773a8",
+    "bytes": 2142873
+  },
+  {
+    "path": "assets/source/pic/hub-stage/game_center_stage_meow_palm_mobile.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "aed042f5c79cc301306f10678b0490784655dfe6ebe0daea74ec3b57244d75e0",
+    "bytes": 2343637
   }
 ]
