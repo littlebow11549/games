@@ -1,10 +1,10 @@
 # AR-063 遊戲中心美術升級、分類標籤與五款抽獎遊戲
 
-- 狀態：**第 1 批已交付待檢查**（僅四張代表樣，等使用者認可方向後再做其餘）
+- 狀態：**第 1 批已收圖並套用；icon 規格改為必須含遊戲 logo，下一步做第 1B 批（五張含 logo 的 icon）**
 - 主責：④ 美術收檔（`game-art-intake`）。協作：⑩ 介面（`game-ui`）。工作分支：遊戲中心／AR-063。承辦：GPT 製圖，Claude 收圖、壓縮、套用
 - 原稿唯一交付資料夾：`assets/source/pic/hub-refresh/`（repo `littlebow11549/games`，分支 `claude/fervent-ride-4h0vjm`）
 - 正式壓縮檔由 Claude 產出到 `assets/runtime/pic/`，GPT 不用處理
-- 合計 52 張
+- 合計 53 張（含幸運轉盤 icon 重做一張）
 
 ## 1. 目的
 
@@ -37,7 +37,7 @@
 - **光源**：主光一律在左上前方，輔光在右後方。
 - **格式**：PNG，sRGB。標「透明」的要有真正的 alpha，不可畫棋盤格，也不可留白邊。
 - **尺寸**：以 GPT 原生尺寸出圖（1024×1024、1536×1024、1024×1536），不要自行放大。
-- **文字**：只有字標類（A3、B3）可以有字，其餘圖不得出現任何文字、數字、浮水印。文字由程式疊上。
+- **文字**：只有 icon（B1）與字標類（`hub03`、B3）可以有字，而且只能是指定的 logo 文字，其餘圖不得出現任何文字、數字、浮水印。文字由程式疊上。
 - **縮小檢查**：icon 縮到 96 px、分類圖示縮到 24 px，仍要一眼看出是什麼。
 - **主體範圍**：透明圖的主體佔畫布 80～88%，置中，四邊至少留 40 px。
 
@@ -53,11 +53,12 @@
 | 批次 | 內容 | 張數 |
 |---|---|---:|
 | **第一批：代表樣** | `hub01_bg_desktop`、`hub04_cat_lucky`、`hub05_tag_selected`、`event01_lucky_wheel_icon` | 4 |
+| **第 1B 批：icon** | 五張含 logo 的遊戲 icon（B1） | 5 |
 | 第二批 | 其餘 A 組（遊戲中心與分類標籤） | 20 |
-| 第三批 | 其餘 B 組 icon 與橫幅 | 14 |
+| 第三批 | B2 橫幅 | 10 |
 | 第四批 | B3 字標、C 組再玩一輪徽章 | 14 |
 
-第一批交付後先停，在對話逐張展示預覽，等使用者認可方向再繼續。
+第一批與第 1B 批交付後都先停，在對話逐張展示預覽，等使用者認可再繼續。
 
 ## 5. 逐張清單
 
@@ -95,11 +96,30 @@
 
 ### B. 五款遊戲（24 張）
 
-**B1. icon，1024×1024，不透明滿版，無字。** 程式會加圓角，重要內容放在中央 84%。
+**B1. icon，1024×1024，不透明滿版，每張都要有該遊戲的 logo。** 程式會加圓角，主體與 logo 的全部文字都放在中央 84%。
+
+做法比照首頁現有遊戲，先看這三張：[勇氣超人](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp)（主要基準）、[星之旅途](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp)、[記憶水晶](https://github.com/littlebow11549/games/blob/claude/fervent-ride-4h0vjm/01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp)。
+
+- 每款只做一張，三語共用。logo 為繁中大字，下方加較小的英文，與勇氣超人相同。
+- logo 放在畫面下方三分之一，寬度佔畫布 70～80%，疊在主角或道具前方，與場景同光源、有厚度與投影，不可像貼紙。
+- 不可遮住角色的臉、轉盤指針或主要道具。主體往上移，留出 logo 的位置。
+- 造型與材質沿用下表的既有字標，不可只用系統字加外框。
+- 縮到 140 px，繁中字要清楚可讀；縮到 96 px 仍認得出是哪一款。
+- 文字逐字核對，除 logo 外不得出現其他文字。錯字即退回。
+
+| icon | logo 繁中 | logo 英文 | 造型參考 |
+|---|---|---|---|
+| event01 | 幸運轉盤 | LUCKY WHEEL | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_lucky_wheel/assets/images/title/lucky_wheel_IMG029_title-en.webp) |
+| event02 | 生存轉盤 | SURVIVAL SPIN | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_survival_spin/assets/images/title/survival_spin_IMG028_title-en.webp) |
+| event03 | 魔幻卡包 | COSMIC MAGIC CARD PACK | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261118_card_pack/assets/images/title/card_pack_IMG011_title-en.webp) |
+| event04 | 聖誕星願 | CHRISTMAS STAR | [既有字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261204_christmas_star/assets/images/title/christmas_star_IMG029_title-en.webp) |
+| event05 | 狗狗波特的驚喜 | PORTER'S SURPRISE | [繁中字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_mystery_box/assets/images/ui/mystery_box_IMG036_title-zh.webp)、[英文字標](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_mystery_box/assets/3d/porter/mystery_box_IMG031_title.png) |
+
+畫面內容：
 
 | 檔名 | 內容 |
 |---|---|
-| `event01_lucky_wheel_icon` | 金框燈泡轉盤的斜側特寫，指針指向金星格，紅絨布幕背景 |
+| `event01_lucky_wheel_icon_v2` | 沿用第一版的金框燈泡轉盤與紅絨布幕（方向正確），轉盤上移，底座位置改放 logo |
 | `event02_survival_spin_icon` | 桃紅黑轉盤的低角度特寫，後方是墨綠與桃紅的階梯迷宮，無守衛 |
 | `event03_card_pack_icon` | 兔比半身，手中的鐳射卡包正被撕開，紫藍光迸出 |
 | `event04_christmas_star_icon` | 聖誕女孩半身捧著紅金禮物，身後是發光的金星聖誕樹 |
@@ -142,7 +162,7 @@
 3. 在對話逐張展示預覽，標明用途與「待驗收」。
 4. 不改程式、不改正式檔、不登錄素材清單。這些由 Claude 收圖後處理。
 
-自我檢查：檔名與尺寸相符；透明圖放在深色與淺色底都沒有白邊；字標逐字正確；icon 縮到 96 px、分類圖示縮到 24 px 可辨識；兩張標籤底板疊起來輪廓重合；沒有多餘文字。
+自我檢查：檔名與尺寸相符；透明圖放在深色與淺色底都沒有白邊；字標逐字正確；icon 縮到 140 px 時 logo 可讀、96 px 可辨識，分類圖示縮到 24 px 可辨識；兩張標籤底板疊起來輪廓重合；沒有多餘文字。
 
 ## 7. Claude 收圖後
 
@@ -160,3 +180,13 @@
 | 第 1 批 | 2026-12-23 | `game_center_event01_lucky_wheel_icon.png` | 1024×1024 | RGB／sRGB；金框燈泡、星格指針、紅絨布幕、暖金主光；96 px 可辨識，重要圖形留在安全區，無文字／數字。 | 生成原生 1254×1254，僅向下取樣到 1024×1024，沒有放大；未接入正式。 |
 
 本批依 AR-063 及 E31 控制範圍；已閱五款分享圖和四款遊戲的 icon、橫幅，採暖金／深藍／青色材質系統。PNG 完整重新開啟、尺寸、ICC sRGB、alpha、安全區及深淺底、24／96 px 目視自檢通過。待中央規格檢查、總監／QA 複核和使用者認可；未做第二至四批、未改程式或素材清單、未驗整合／真機。
+
+### 第 1 批收圖紀錄（Claude，2026-12-23）
+
+四張尺寸、透明度與檔名相符，已壓成 WebP 並套用到遊戲中心（`951fa67`）。給後續批次的提醒：
+
+- `event01_lucky_wheel_icon`：第一版無 logo，依新規格重做 `_v2`，原檔保留。
+- `event02_survival_spin_icon`：現用暫用圖仍有蒙面守衛，新圖不可出現。
+- `hub01_bg_mobile`：手機頂部是頁名與語言選單，立柱亮部請避開中央與上緣 80 px，否則文字難讀。桌機版因此由程式壓暗。
+- `hub04` 其餘 7 張：以轉盤的外框粗細、左上高光與主體大小作為同組基準。
+- `hub05_tag_normal`：主體範圍需與 `tag_selected` 相同（以 alpha 40 計為 1239×365 px），否則切換時會跳動。
