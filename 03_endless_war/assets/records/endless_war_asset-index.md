@@ -1,5 +1,9 @@
 # endless_war 素材索引
 
+## 2026-12-23 石破成年 V4 原稿
+
+依故事過場成人版更新設定集 I10；本體 T 字三視圖、獨立岩盾及兩份完整原模已歸檔。原 V3 保留，新素材尚未實裝。詳見 [原檔雜湊與分片](shipo-v4/manifest.json)、[交接](../../../docs/handoffs/2026-12-23-endless-war-shipo-v4.md)。
+
 - 更新：2026-12-10，④ 美術需求與收檔部。機器可讀版：[asset-inventory.json](endless_war_asset-inventory.json)（每檔一筆，含 SHA-256 基準）；改名紀錄：[asset-renames.json](endless_war_asset-renames.json)。
 - 收件檢查：`node 03_endless_war/tools/art/check-delivery.mjs --ar all`（自測 `node --test 03_endless_war/tools/art/check-delivery.test.mjs`）。對照 GPT 的 [V1 清單](endless_war_art_delivery_2026-12-10.csv)、[V2 清單](endless_war_art_delivery_v2_2026-12-10.csv)、[精靈增補紀錄](endless_war_spirit_expansion.json)。
 - 本次結果：118 檔通過、75 項待中央決定、0 失敗。所有 V1 都保留，新版用 `_v2`／`_v3`；git 歷史與 SHA-256 都沒有覆蓋或刪除。66 個原生原檔在 ZIP 內以 SHA-256 找到並核對尺寸。
