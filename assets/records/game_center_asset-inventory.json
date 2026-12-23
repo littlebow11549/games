@@ -99,12 +99,12 @@
   },
   {
     "path": "assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp",
-    "status": "現役載入（暫用，待 AR-063 換圖）",
+    "status": "現役載入",
     "references": [
       "assets/js/hub.js"
     ],
-    "sha256": "a1719dcb9efdb80d8f8790f1a80067fd3db7ed897eb3e26d62d5020b494acd78",
-    "bytes": 35804
+    "sha256": "0a8b43394f9ed5a66d3224c715ec0ed627e0b340c9c29697c949fe6b2b780be0",
+    "bytes": 39756
   },
   {
     "path": "assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp",
@@ -141,5 +141,60 @@
     ],
     "sha256": "0318e2e479677cf62773c07ae3f191961a2e6e06c7ec8735b1ca516a54571ced",
     "bytes": 46638
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub01_bg_desktop.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "d95748ef1fbde06b432fa9735cf39604860dba2e61188903b4f5ebc31c2b21bd",
+    "bytes": 45544
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub04_cat_lucky_96.webp",
+    "status": "現役載入",
+    "references": [
+      "index.html"
+    ],
+    "sha256": "1963c40c226d509453527c0b5e299069f32cc817faeacc57b902ded97a49427e",
+    "bytes": 6258
+  },
+  {
+    "path": "assets/runtime/pic/hub/game_center_hub05_tag_selected_132.webp",
+    "status": "現役載入",
+    "references": [
+      "assets/css/hub.css"
+    ],
+    "sha256": "635d48be7b30211e3c7ec6b51a5f4397de0763193751b2550cc6f185f64311b2",
+    "bytes": 12374
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event01_lucky_wheel_icon.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "b6d74925989405350a079c394780e467f8457bdeb7d4f06b12b812a39eb9c775",
+    "bytes": 1398731
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub01_bg_desktop.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "a8b040abf198d3832bb298e672207dcc85df0d9eee92518aa0a231aaa640ed8d",
+    "bytes": 1143806
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub04_cat_lucky.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "f44f80f7670dcae5057850353b721dd58d5cc86ad9c0e80dede448be9ef852ca",
+    "bytes": 963812
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_hub05_tag_selected.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "831d8acab7e3118e33a3cf003cf7fe60c78b1f60181fdc720a861e9267c5f346",
+    "bytes": 500405
   }
 ]

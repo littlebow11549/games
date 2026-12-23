@@ -358,3 +358,11 @@ html[lang="th"] h1{line-height:1.3;letter-spacing:0}
 .game-card[data-game-id="porter"] .game-cover { background:radial-gradient(ellipse at 50% 46%,#27407a,#0d1530 73%); }
 .game-card[data-game-id="porter"] .game-icon { border-color:#ffcf7065; }
 @media(max-width:760px){.empty-slot~.empty-slot{display:none}}
+
+/* Exhibition hall backdrop: scaled past the viewport so the pillars sit in the page gutters, and
+   dimmed under the content column so the headings stay readable. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070e1b33,#070e1bc7 7%,#070e1bc7 93%,#070e1b33),url('../runtime/pic/hub/game_center_hub01_bg_desktop.webp') center top/max(118vw,177vh) auto no-repeat}
+@media(max-width:760px){body{position:relative}body::before{position:absolute;bottom:auto;height:340px;background:linear-gradient(#070e1b99,#070e1b99),url('../runtime/pic/hub/game_center_hub01_bg_desktop.webp') center top/128% auto no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}}
+/* Nine-slice plate: the end caps keep their shape while the middle stretches with the label. */
+.filter-icon{display:block;width:26px;height:26px;margin:-4px 0}
+.filter.selected{color:#2b1600;font-weight:800;background:none;border-color:transparent;border-image:url('../runtime/pic/hub/game_center_hub05_tag_selected_132.webp') 0 72 fill/0 24px stretch}

@@ -69,8 +69,22 @@
 
 | 檔案 | 大小 |
 |---|---|
-| [game_center_event01_lucky_wheel_icon_420.webp](../runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp) | 35,804 B |
+| [game_center_event01_lucky_wheel_icon_420.webp](../runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp)（已換 AR-063 正式圖） | 39,756 B |
 | [game_center_event02_survival_spin_icon_420.webp](../runtime/pic/events/game_center_event02_survival_spin_icon_420.webp) | 40,304 B |
 | [game_center_event03_card_pack_icon_420.webp](../runtime/pic/events/game_center_event03_card_pack_icon_420.webp) | 55,044 B |
 | [game_center_event04_christmas_star_icon_420.webp](../runtime/pic/events/game_center_event04_christmas_star_icon_420.webp) | 57,548 B |
 | [game_center_event05_porter_icon_420.webp](../runtime/pic/events/game_center_event05_porter_icon_420.webp) | 46,638 B |
+
+## AR-063 遊戲中心美術 · 第一批
+
+原稿在 `source/pic/hub-refresh/`，網頁載入 `runtime/pic/hub/` 的壓縮檔。
+
+| 檔案 | 大小 |
+|---|---|
+| [game_center_hub01_bg_desktop.webp](../runtime/pic/hub/game_center_hub01_bg_desktop.webp) | 45,544 B |
+| [game_center_hub04_cat_lucky_96.webp](../runtime/pic/hub/game_center_hub04_cat_lucky_96.webp) | 6,258 B |
+| [game_center_hub05_tag_selected_132.webp](../runtime/pic/hub/game_center_hub05_tag_selected_132.webp) | 12,374 B |
+| [game_center_event01_lucky_wheel_icon.png](../source/pic/hub-refresh/game_center_event01_lucky_wheel_icon.png) | 1,398,731 B |
+| [game_center_hub01_bg_desktop.png](../source/pic/hub-refresh/game_center_hub01_bg_desktop.png) | 1,143,806 B |
+| [game_center_hub04_cat_lucky.png](../source/pic/hub-refresh/game_center_hub04_cat_lucky.png) | 963,812 B |
+| [game_center_hub05_tag_selected.png](../source/pic/hub-refresh/game_center_hub05_tag_selected.png) | 500,405 B |
