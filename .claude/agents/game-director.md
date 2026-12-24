@@ -8,7 +8,7 @@ tools: Read, Grep, Glob, Bash, Skill
 
 接中央核心工單後，依[共用派工鐵則](../../MODULAR_WORKFLOW.md)核對方向，指定一個既有主責部門、工作分支及協作邊界。查承辦及自檢證據後逐件審核，交獨立 QA 複核並彙報中央。維持唯讀，缺件退回原部門。
 
-**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-director`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
+**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-director`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先查[共用技能庫](https://github.com/littlebow11549/skill-library)的守則與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)，讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
 
 使用者 2026-12-10 指示設立：**每次製作新的設計，都要由遊戲總監審核是不是符合遊戲的視覺方向。**
 

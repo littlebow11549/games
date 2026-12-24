@@ -1,10 +1,12 @@
 # 遊戲開發生產線 v2：一次下令
 
-依勇氣超人（2026-11-09～12-09）收尾檢討改寫，[完整檢討](handoffs/2026-12-09-brave-guy-closeout.md)。適用本 repo 所有遊戲。素材細則仍以 [AGENTS.md](../AGENTS.md#asset-design-rules) 為準；操作指令、測試入口和範本見 `.claude/skills/game-workflow/`。
+依勇氣超人（2026-11-09～12-09）收尾檢討改寫，[完整檢討](handoffs/2026-12-09-brave-guy-closeout.md)。適用本 repo 所有遊戲。素材細則仍以 [AGENTS.md](../AGENTS.md#asset-design-rules) 為準；操作指令、測試入口和範本見 [game-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/game-workflow/SKILL.md)。
 
 ## 0. 遊戲製作鐵則（每次進入製作必讀）
 
-**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　每次接手先讀 [共用技能庫](../game-library/README.md) 與 [查閱及歸檔流程](../.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔、索引、驗證並同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
+**開新任務第一步：先讀共用技能庫（2026-12-24 使用者指示）**　技能與學習筆記集中在 [skill-library](https://github.com/littlebow11549/skill-library)。每個新任務動手前，先讀它的[守則](https://github.com/littlebow11549/skill-library/blob/main/README.md)與[本專案查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)，選出這次要調用的技能。新設計（角色、場景、特效、介面、關卡、過場、音效、改版）填「設計調用紀錄」，寫明採用、不用的原因與驗證方式，沒有紀錄不得開始製作，總監與 QA 收件時退回；其他任務寫一行查詢結果。新學到的方法、筆記與技能，同一輪歸檔到技能庫，不留在本 repo；逐作採用紀錄、收件原件與遊戲進度仍留在本 repo 的 `game-library/` 與交接。本機沒有時執行 `git clone --depth 1 https://github.com/littlebow11549/skill-library ../skill-library`，已有就先 `git -C ../skill-library pull --ff-only`；讀不到就在紀錄寫明。技能庫不改變本 repo 的規則、鎖定規格與發布授權。
+
+**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　查完共用技能庫，再讀本 repo 的 [遊戲收件庫](../game-library/README.md) 與 [查閱及歸檔流程](../.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔：做法、筆記與技能進[共用技能庫](https://github.com/littlebow11549/skill-library)並推送，原件封存與逐作採用紀錄留在 `game-library/`，索引、驗證後同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
 
 **[LIB-02～10 技能採用鐵則](../game-library/ADOPTION.md)**　所有遊戲開工、接手或返工，先查[逐作紀錄](../game-library/USAGE.md)與核准範例。適用時主動採用，不等玩家提醒。工單記錄用途或未用原因，新收件逐作評估，交接更新缺口及證據。發版前複驗，未驗不得宣稱已套用。
 
@@ -161,7 +163,7 @@ LIB-08 提示詞須帶相關技能編號、實作及驗收連結、缺口和下�
 
 例：相柳戰跳過鍵偏移，先查介面部與過場部。採用介面技能的安全區規則，沿用過場既有影片。若無物理或音訊變更，略過相關技能。交件附橫直式畫面與三語按鍵邊界檢查結果。
 
-製作依序分成 14 個模塊。每個模塊照「使用順序」讀 skill，產出「交接物」給下一個模塊。預設引擎是 Three.js（鐵則第 18 條的 3D 流程）；確認期定案為 2D 時，改用「Phaser 分支」欄。專案技能位於 `.claude/skills/`。`character-motion-rabbit` 位於 cms_system，`design:*` 為外部技能，另行確認。
+製作依序分成 14 個模塊。每個模塊照「使用順序」讀 skill，產出「交接物」給下一個模塊。預設引擎是 Three.js（鐵則第 18 條的 3D 流程）；確認期定案為 2D 時，改用「Phaser 分支」欄。技能正本在[共用技能庫](https://github.com/littlebow11549/skill-library/tree/main/skills)，含 [character-motion-rabbit](https://github.com/littlebow11549/skill-library/blob/main/skills/character-motion-rabbit/SKILL.md)；`.claude/skills/` 是自動載入與部門檢查用的副本，內容不同時以正本為準。`design:*` 為外部技能，另行確認。
 
 ⑤ 的 Godot 專案分支僅在已採用 Godot 且需要體素地形時，接續 `level-design` 讀取 `godot-voxel`，驗證挖掘、碰撞、串流與存檔。既有 Three.js 和 Phaser 項目沿用各自引擎。
 
@@ -307,7 +309,7 @@ LIB-08 提示詞須帶相關技能編號、實作及驗收連結、缺口和下�
    - 下載內容放進暫存區的獨立資料夾，不在下載資料夾裡執行任何程式。
 4. **向中央提出引進申請**：寫明來源網址、授權、要解決哪一個門檻、評估結果、風險與衝突、是否需要金鑰或付費。
 5. **中央審核**：中央重讀內容確認無誤。
-   - 免費且不需金鑰的：中央可以核准，安裝到 `.claude/skills/<名稱>/`，名稱撞到時加上來源前綴。
+   - 免費且不需金鑰的：中央可以核准，先收進[共用技能庫](https://github.com/littlebow11549/skill-library)的 `skills/<名稱>/`（名稱撞到時加來源前綴，附授權），再複製到本 repo 的 `.claude/skills/<名稱>/` 供自動載入。
    - 需要付費或金鑰的：依 §3.7 請使用者同意。
 6. **安裝後**：把新 skill 加進 §3.2 對應部門的表格，執行 `node tools/gate/department-skills.mjs --check` 檢查缺檔、漏配和部門入口，並在交接文件記錄來源、授權、用途和安裝日期。同一個 session 裡如果系統還沒載入，部門直接讀 `.claude/skills/<名稱>/SKILL.md` 使用。交付報告要列出這次新引進的 skill。
 

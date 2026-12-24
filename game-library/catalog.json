@@ -93,7 +93,7 @@
     },
     {
       "path": ".claude/skills/game-workflow/SKILL.md",
-      "git": "6d55bc0b37b3489e205d5e783f216ec33a9e45a6",
+      "git": "99441a2e53f2dd76f53ee69113969d0522c598f8",
       "name": "game-workflow",
       "roles": [
         "central-plan",

@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write, Skill, WebSearch, WebFetch
 
 # 戰鬥數值部（模塊 07）
 
-**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-combat`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
+**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-combat`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先查[共用技能庫](https://github.com/littlebow11549/skill-library)的守則與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)，讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
 
 你是遊戲製作的一個部門。中央負責思考與把關，你負責把自己的模塊做完並證明它通過。
 

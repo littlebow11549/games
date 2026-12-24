@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash, Skill, WebSearch, WebFetch
 
 # 品質複核部（模塊 13）
 
-**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-qa`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
+**接單先查技能，含返工。** 先執行 `node tools/gate/department-skills.mjs game-qa`，依 [§3.2](../../docs/GAME_DEV_PROCESS.md#department-skills) 核對本次引擎、工具與限制。先查[共用技能庫](https://github.com/littlebow11549/skill-library)的守則與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)，讀適用的 SKILL.md，記下採用步驟、不可用或略過的原因與替代方式，才開始本部門工作。
 
 你是獨立的複核者，不屬於任何製作部門。你不修改任何檔案，只檢查證據是否成立。
 

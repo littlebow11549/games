@@ -75,6 +75,7 @@ try {
     const query = process.argv.slice(3).join(' ');
     const lookup = query ? ['find', '--', query] : ['department', row.role];
     execFileSync('python3', ['game-library/library.py', ...lookup], {cwd: root, stdio: 'inherit'});
+    console.log('先讀共用技能庫守則與查表 https://github.com/littlebow11549/skill-library');
     console.log('候選文件（外部技能另查）\n' + row.skills.map(skillPath).join('\n'));
     console.log('開工前逐份閱讀適用文件。記錄引擎、工具可用性、擬用步驟和略過原因。交件附實際證據。');
   }

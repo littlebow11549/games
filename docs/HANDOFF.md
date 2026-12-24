@@ -1,5 +1,7 @@
 # 專案交接入口
 
+[所有專案共用的技能庫已獨立，新任務先讀](handoffs/2026-12-24-library-shared-skill-library.md)
+
 [遊戲中心｜五款抽獎遊戲上架與 AR-063 美術需求](handoffs/2026-12-23-hub-events.md)
 
 [星之旅途｜R6.6.1-ssr 旅冊星芒熱修](handoffs/2026-12-22-star-journey-ssr-seal.md)

@@ -54,6 +54,8 @@
 <a id="skill-check"></a>
 ### 每次進入部門，先查技能再開工
 
+每個新任務先查[共用技能庫](https://github.com/littlebow11549/skill-library)的守則與[games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)。
+
 本庫所有部門同步執行 [LIB-02～10](game-library/ADOPTION.md)。依任務查詢，把適用的過往經驗直接用於本次工作，按[逐作追蹤表](game-library/USAGE.md)更新驗證及缺口。
 
 1. 中央列出需求、修改範圍、依賴及驗收條件。總監依第 1 節指定主責與協作部門，部門記錄工作分支及承辦。每次進入部門、換手或返工都重新核對。中央代辦、總監及品質複核也適用。
@@ -159,11 +161,11 @@
 
 ## 7. 本 repo 對照：littlebow11549/games（遊戲）
 
-**開工前**　中央核心依[製作流程 §3.2](docs/GAME_DEV_PROCESS.md#department-skills)拆分 14 個模塊的工單，交總監依第 1 節指派既有部門。進入部門先執行 `node tools/gate/department-skills.mjs <部門名或兩位編號>`，包含總監 `game-director` 和複核 `game-qa`。無 Node 時讀同一張表。依引擎選用技能，再核實執行條件。GPT／Codex 已受委託統籌遊戲，包含程式與整合。
+**開工前**　先依[games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)選技能。中央核心依[製作流程 §3.2](docs/GAME_DEV_PROCESS.md#department-skills)拆分 14 個模塊的工單，交總監依第 1 節指派既有部門。進入部門先執行 `node tools/gate/department-skills.mjs <部門名或兩位編號>`，包含總監 `game-director` 和複核 `game-qa`。無 Node 時讀同一張表。依引擎選用技能，再核實執行條件。GPT／Codex 已受委託統籌遊戲，包含程式與整合。
 
 [讀取本案最新交接](docs/HANDOFF.md)
 
-- **完整規則**：[docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)（21 條鐵則、14 個模塊與 skill 串接、§3.6 中央與部門）；GPT 先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)；操作指令見 `.claude/skills/game-workflow/`。
+- **完整規則**：[docs/GAME_DEV_PROCESS.md](docs/GAME_DEV_PROCESS.md)（21 條鐵則、14 個模塊與 skill 串接、§3.6 中央與部門）；GPT 先讀 [docs/GPT_TAKEOVER.md](docs/GPT_TAKEOVER.md)；操作指令見 [game-workflow](https://github.com/littlebow11549/skill-library/blob/main/skills/game-workflow/SKILL.md)。
 - **流程與角色**　14 個模塊涵蓋企劃、製作、自我 QA 及交付。另有 14 份角色說明，對應 `.claude/agents/` 的 11 個製作部門（`game-style`②、`game-engineering`③、`game-art-intake`④、`game-scene`⑤、`game-character`⑥、`game-combat`⑦、`game-vfx`⑧、`game-cinematic`⑨、`game-ui`⑩、`game-audio`⑪、`game-performance`⑫），加上設定集同步部 `game-artbook`、品質複核 `game-qa`、總監 `game-director`。獲授權分派代理時，同時最多 3 個，分階段派工（先美術）。
 - **《無盡之戰》本案覆則**：以 [PLAN 的省用量規則](03_endless_war/PLAN.md#分階段派工使用者-2026-12-10-改策略) 優先。獲授權時一次只派一個部門代理、使用 Sonnet；GPT 或使用者沒有新交付時，不派下一張。共用上限不取代本案規則。
 - **設定集同步**　任何過場或視覺更新都由總監同步派單給 [game-artbook](.claude/agents/game-artbook.md)，跨模塊追蹤新舊檔、實畫、頁碼、出書與驗證。新提議須先列原因、逐項附圖交使用者看過，不能為配合畫冊自行修改遊戲。

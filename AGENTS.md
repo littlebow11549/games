@@ -1,6 +1,8 @@
 # 專案協作要求
 
-**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　每次接手先讀 [共用技能庫](game-library/README.md) 與 [查閱及歸檔流程](.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔、索引、驗證並同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
+**開新任務第一步：先讀共用技能庫（2026-12-24 使用者指示）**　技能與學習筆記集中在 [skill-library](https://github.com/littlebow11549/skill-library)。每個新任務動手前，先讀它的[守則](https://github.com/littlebow11549/skill-library/blob/main/README.md)與[本專案查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)，選出這次要調用的技能。新設計（角色、場景、特效、介面、關卡、過場、音效、改版）填「設計調用紀錄」，寫明採用、不用的原因與驗證方式，沒有紀錄不得開始製作，總監與 QA 收件時退回；其他任務寫一行查詢結果。新學到的方法、筆記與技能，同一輪歸檔到技能庫，不留在本 repo；逐作採用紀錄、收件原件與遊戲進度仍留在本 repo 的 `game-library/` 與交接。本機沒有時執行 `git clone --depth 1 https://github.com/littlebow11549/skill-library ../skill-library`，已有就先 `git -C ../skill-library pull --ff-only`；讀不到就在紀錄寫明。技能庫不改變本 repo 的規則、鎖定規格與發布授權。
+
+**LIB-01 永久共用遊戲技能庫鐵則（全遊戲、新作、新對話及所有部門）**　查完共用技能庫，再讀本 repo 的 [遊戲收件庫](game-library/README.md) 與 [查閱及歸檔流程](.claude/skills/game-library/SKILL.md)，以遊戲及任務關鍵字執行 `python3 game-library/library.py find "關鍵字"`，再按部門查閱適用原件。每次收到範例、圖片、影片、連結、GitHub 技能或可重用做法，當次就歸檔：做法、筆記與技能進[共用技能庫](https://github.com/littlebow11549/skill-library)並推送，原件封存與逐作採用紀錄留在 `game-library/`，索引、驗證後同步至 littlebow11549/games 預設分支，交接寫明已採用項目、遠端提交與缺件。保留舊版本與來源，禁止在公開倉庫放入私人資料、密鑰或無權公開的檔案。取不到原件須記錄缺口與已知設計重點，不可把摘要當成原檔。
 
 **[E14 角色建模三視圖](docs/handoffs/2026-12-22-t-pose.md)**　各遊戲製作模型用的角色三視圖一律採 T 字站姿。正面、90 度側面、背面須維持同姿同尺度，雙臂或前肢於肩高向兩側平舉，便於綁骨架。
 

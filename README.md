@@ -1,6 +1,6 @@
 # 🎮 Games
 
-[永久共用遊戲技能庫](game-library/README.md) · [全部技能與範例](game-library/BROWSE.md)
+[共用技能庫（所有專案，新任務先讀）](https://github.com/littlebow11549/skill-library) · [遊戲收件庫](game-library/README.md) · [全部技能與範例](game-library/BROWSE.md)
 
 遊戲庫。純前端小遊戲合集，每款一個獨立資料夾，根目錄 `index.html` 為遊戲選單首頁。
 
