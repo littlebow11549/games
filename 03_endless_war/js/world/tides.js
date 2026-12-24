@@ -58,9 +58,11 @@ export class Tides {
     const drained = !this.data.escort && i===1 ? (this.steps.tidehall ?? 0) / 3 : 0;
     return (v-z) * Math.max(0,1-drained);
   }
-  speed(h) {
-    return this.data.water.some((r,i)=>this.wet(i) && inside(h,r) && Math.abs(2*h.z-r[1]-r[3]) < this.waterSpan(i)) ? this.data.slow : 1;
+  inWater(h) {
+    return this.data.water.some((r,i)=>this.wet(i) && inside(h,r) && Math.abs(2*h.z-r[1]-r[3]) < this.waterSpan(i));
   }
+  // 大水：在水中加速，不再吃水域減速。
+  speed(h) { return this.inWater(h) && !this.s.g.bless?.has('bless02_c') ? this.data.slow : 1; }
   waveReady(r,st) {
     if (r.id==='tidehall') return (this.steps.tidehall??0) > st.wave+1;
     if (r.id==='drain') return !!this.steps.drain && this.drainLeft<=this.data.defense.sec/2;
@@ -80,10 +82,15 @@ export class Tides {
       return t(atExit?'sea.bell.back':'sea.'+c.action+'.obj',{n:this.steps[id]??0,text});
     }
     if (id==='lighthouse') return t('sea.protect',{n:this.escortHp});
-    if (id==='boss') return t(s.awakenFoe ? 'sea.awaken' : this.purified>=3 ? 'sea.finish':'sea.purify',{n:this.purified});
+    if (id==='boss') return t(s.awakenFoe ? 'sea.awaken' : this.purified>=3 ? 'sea.finish':this.purifyHint(),{n:this.purified});
     if (s.sealed) return t('sea.fight');
     if (this.data.escort) return t(s.keys.has('bridge')?'sea.tower':'sea.route');
     return t(!s.keys.has('tide1')?'sea.first':!s.keys.has('tide2')?'sea.second':'sea.last');
+  }
+  /** 隊伍裡沒有能淨化的人時，只顯示擊敗首領。 */
+  purifyHint() {
+    const ids=this.s.g.party.heroes.map(h=>h.id), moon=ids.includes('yueli'), fox=ids.includes('baizhi');
+    return moon&&fox ? 'sea.purify.both' : moon ? 'sea.purify' : fox ? 'sea.purify.baizhi' : 'sea.finish';
   }
   operate(dt,r,c) {
     const {g}=this.s, h=g.party.active;

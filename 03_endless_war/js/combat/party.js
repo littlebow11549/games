@@ -205,7 +205,7 @@ export class Party {
       if (this.dodge && o.from && !this.pdUsed) { this.pdUsed = true; g.addMeter(g.data.resonance.meter.gain.perfectDodge); g.slowmo(0.4, 0.5); g.fx.number(h.x, 2.2, h.z, t('hud.perfectDodge'), 'dmg-block'); }
       return false;
     }
-    this.applyHurt(dmg * h.def.stats.dmgTakenMul * g.bless.dmgTakenMul() * g.diff.enemyDmg * g.overdrive.mods(h).takenMul, o);
+    this.applyHurt(dmg * (o.from?.dmgMul ?? 1) * h.def.stats.dmgTakenMul * g.bless.dmgTakenMul() * g.diff.enemyDmg * g.overdrive.mods(h).takenMul, o);
     if (o.knock && o.dir) { const d = normalize(o.dir.x, o.dir.z); this.move(h, d.x * o.knock * 0.12, d.z * o.knock * 0.12); }
     if (o.dot) h.dot = { dps: o.dot.dps * g.bless.dotMul(), t: o.dot.sec, acc: 0 };
     return true;
@@ -285,8 +285,9 @@ export class Party {
       else g.fx.bolt(h,{x:h.x+h.face.x*shape.len,z:h.z+h.face.z*shape.len},0xffe6a0);
       this.bf.attackWave(h,hit,last);
     } else if (hit.projectile) {
-      const p = hit.projectile;
-      g.projectiles.spawn({ team: 'hero', x: h.x + h.face.x * 0.6, z: h.z + h.face.z * 0.6, dir: h.face, speed: p.speed, range: p.range, r: p.r, dmg: hit.dmg, knock: hit.knock, homing: p.homing, pierce: (p.pierce ?? 0) + (g.bless.has('bless07_c') && h.id === 'baizhi' ? 1 : 0), color: h.color, hero: h, meta: g.cityReview ? o : { attackId: A.id } });
+      const p = hit.projectile, shots = hit.count ?? 1, step = shots > 1 ? (p.fanArc ?? 0) * Math.PI / 180 / (shots - 1) : 0;
+      const yaw = Math.atan2(h.face.x, h.face.z) - step * (shots - 1) / 2;
+      for (let i = 0; i < shots; i++) g.projectiles.spawn({ team: 'hero', x: h.x + h.face.x * 0.6, z: h.z + h.face.z * 0.6, dir: shots > 1 ? { x: Math.sin(yaw + step * i), z: Math.cos(yaw + step * i) } : h.face, speed: p.speed, range: p.range, r: p.r, dmg: hit.dmg, knock: hit.knock, homing: p.homing, pierce: (p.pierce ?? 0) + (g.bless.has('bless07_c') && h.id === 'baizhi' ? 1 : 0), color: h.color, hero: h, meta: g.cityReview ? o : { attackId: A.id } });
     } else {
       for (const f of g.foes) {
         if (f.dead) continue;
@@ -352,7 +353,7 @@ export class Party {
     };
     switch (s.kind) {
       case 'party_barrier':
-        this.barrier = {hp:h.maxHp*p.absorbPctMaxHp,sec:p.sec};
+        this.barrier = {hp:h.maxHp*p.absorbPctMaxHp*g.bless.healMul(),sec:p.sec};
         g.fx.ring(h.x,h.z,2,h.color,.55); break;
       case 'debuff_dome':
         this.dome = {...p,x:h.x,z:h.z,left:p.sec,next:0};
@@ -370,7 +371,7 @@ export class Party {
         const glide = s.kind === 'glide_volley', time = p.iframe ?? .24;
         const trail = {dashDmg:p.dashDmg ?? p.bladeDmg, width:1.65, burstR:2.6,
           burstDmg:p.waveDmg ?? p.bladeDmg,knock:p.waveKnock ?? 2};
-        this.dash = {t:time,dir:h.face,speed:(p.dist ?? p.glideDist)/time,p:trail,hit:new Set(),h};
+        this.dash = {t:time,dir:h.face,speed:(p.dist ?? p.glideDist + (g.bless.has('bless04_a') ? 2 : 0))/time,p:trail,hit:new Set(),h};
         this.iframe = Math.max(this.iframe,time);
         if (glide) for (let i=0;i<p.blades;i++) {
           const a = Math.atan2(h.face.x,h.face.z)+(i-(p.blades-1)/2)*.19;
@@ -399,6 +400,7 @@ export class Party {
         const zr = p.r + (g.bless.has('bless06_d') ? 0.6 : 0);
         const mesh = g.fx.healMagic(pos, zr, p.sec, 'zone');
         if (s.id === 'baizhi_healzone') g.reviewFx?.play('baizhi_zone', pos, {size:Math.min(zr, 2.65)});
+        g.stage?.tides?.purify(h, zr);
         this.zones.push({ x: h.x, z: h.z, r: zr, t: p.sec, p, mesh, acc: 0, mesh2: null });
         break;
       }
@@ -504,11 +506,11 @@ export class Party {
       for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
       for (const o of this.heroes) this.healBaizhi(o, o.maxHp * p.healPct);
-      h.dot = null; g.overdrive.purify(p.overdriveMinus); g.fx.healMagic(h, 6, 1.28, 'storm');
+      h.dot = null; g.overdrive.purify(p.overdriveMinus); g.stage?.tides?.purify(h, 6); g.fx.healMagic(h, 6, 1.28, 'storm');
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= 10);
       for (let i = 0; i < p.orbs && pool.length; i++) { const t = pool[i % pool.length]; if (!t.dead) this.dealDamage(t, p.orbDmg, { skill: true, ult: true }); }
     }
-    if (!bond && g.bless.has('bless08_b')) g.addMeter(15, true);
+    if (g.bless?.has('bless08_b')) g.addMeter(!bond && h.id === 'yueli' ? 25 : 15, true);
   }
 
   /** 合力技：圓形（r）或長條（len、w）傷害，外加淨化、全隊治療、失控度淨化。 */

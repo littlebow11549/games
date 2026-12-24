@@ -164,7 +164,7 @@ export class BlessFx {
     const tel = this.g.fx.telegraph({ shape: 'rect', len: L, w: TUNE.ridgeW }, () => a, () => perp, 0.1, COLORS.ally);
     this.ridges.push({ a, b: e, t: TUNE.ridgeSec, tel });
   }
-  inWater(h) { return this.ridges.some((r) => segDist(h, r.a, r.b) <= 1.2); }
+  inWater(h) { return this.ridges.some((r) => segDist(h, r.a, r.b) <= 1.2) || !!this.g.stage?.tides?.inWater(h); }
   /** 敵方投射物：被水脊擋下，或被閃避穿過時抵銷並回血。回傳 true＝移除。 */
   absorbs(p) {
     if (this.ridges.some((r) => segDist(p, r.a, r.b) <= TUNE.ridgeW)) return true;
