@@ -1,0 +1,48 @@
+name: Deploy site
+on:
+  push:
+    branches: [claude/fervent-ride-4h0vjm]
+    # Notes and tooling do not change the site.
+    paths-ignore: ['**.md', 'docs/**', 'game-library/**', '_archive/**', '.claude/**', '.agents/**', 'tools/scene-review/**', '.github/workflows/star-journey-grants.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-site
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /_config.yml
+      - name: Fetch only the published files
+        run: |
+          python3 .github/scripts/pages_patterns.py > "$RUNNER_TEMP/patterns"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/patterns"
+          for f in index.html 01_memory_crash/index.html 02_brave_guy/play.html 03_endless_war/index.html 04_idle_party/index.html; do test -s "$f"; done
+          echo "$(git ls-files -t | grep -c '^H') files, $(du -sm --exclude=.git . | cut -f1) MB" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Check the Pages source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" | tee -a "$GITHUB_OUTPUT"
+      # Skipped while Settings > Pages still builds from the branch.
+      - id: deployment
+        if: steps.source.outputs.type == 'workflow'
+        uses: actions/deploy-pages@v4
