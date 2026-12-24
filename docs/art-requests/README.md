@@ -106,7 +106,7 @@
 | AR-056 | 無盡之戰 | 迷宮場外景物 | h0 已接入，待使用者驗收 | [四區景物](2026-12-13_endless-war_districts.md) | `03_endless_war/assets/runtime/bg/` |
 | AR-057 | 無盡之戰 | 鏡淵雙變身 | 已接入待使用者驗收 | [破鏡與護翼](2026-12-13_endless-war_mirror-crossing.md) | `03_endless_war/assets/review/chapters/` |
 | AR-058 | 無盡之戰 | 六人技能與合力圖示 | a3 預覽已接入，待玩家驗收 | [圖示規格](2026-12-14_endless-war_skills.md) | `03_endless_war/assets/source/pic/icons/` |
-| AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **第三批停做，由 AR-064 取代** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
+| AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **第三批停做，由 AR-064 取代；生存轉盤繁中 V2 已交付待檢查** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
 | AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 
