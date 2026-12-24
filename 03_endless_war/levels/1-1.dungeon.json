@@ -90,7 +90,7 @@
    }
   ]
  },
- "blessingCap": 2,
+ "blessingCap": 3,
  "start": "start",
  "goal": "nest",
  "landmarks": [
@@ -283,6 +283,13 @@
      "side": "北"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless04",
+     "bless03",
+     "bless06"
+    ]
+   },
    "minutes": 1.5
   },
   {
@@ -428,6 +435,13 @@
      "via": "管制塔滑梯（單向落到廣場東北）"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless05",
+     "bless02",
+     "bless07"
+    ]
+   },
    "minutes": 2
   },
   {
@@ -528,7 +542,9 @@
   "rooms": 9,
   "shard": "shard01 @ secret",
   "blessings": [
-   "plaza: bless01/bless06/bless08"
+   "plaza: bless01/bless06/bless08",
+   "underpass: bless04/bless03/bless06",
+   "tower: bless05/bless02/bless07"
   ],
   "elite": [],
   "boss": [

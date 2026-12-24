@@ -74,7 +74,7 @@ test('第一道控制須操作及清敵，持續按住只敲三次，第二道�
   for(let i=0;i<39;i++){clear();tick(1);}
   assert.ok(!s.keys.has('tide2'));assert.equal(s.rooms.drain.wave,1);
   clear();tick(1);assert.ok(s.keys.has('tide2'));assert.equal(s.openLocks.size,4);
-  assert.equal(g.offers,1);
+  assert.equal(g.offers,2);
 });
 test('吊橋與燈塔。未守住海瀾會敗北，重生重置保護值，站入光圈可擋擊',()=>{
   const {s,h,g,enter,clear,tick}=fixture('2-1');

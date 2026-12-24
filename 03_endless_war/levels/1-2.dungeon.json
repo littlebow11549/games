@@ -90,7 +90,7 @@
    }
   ]
  },
- "blessingCap": 2,
+ "blessingCap": 3,
  "start": "start",
  "goal": "boss",
  "landmarks": [
@@ -337,6 +337,13 @@
      "side": "西"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless02",
+     "bless05",
+     "bless07"
+    ]
+   },
    "minutes": 1.8
   },
   {
@@ -691,6 +698,7 @@
   "shard": "shard02 @ secret",
   "blessings": [
    "rooftop: bless01/bless05/bless03",
+   "westplant: bless02/bless05/bless07",
    "valve2: bless06/bless04/bless08"
   ],
   "elite": [
