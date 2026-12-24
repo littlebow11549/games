@@ -1033,3 +1033,5 @@
 - [2026-11-27: Guest roster attack art](handoffs/2026-11-27-guest-attack-art.md)
 
 - [2026-11-27: Sustained burst flames and body pulse](handoffs/2026-11-27-sustained-burst-aura.md)
+
+- [2026-12-24: 自選編隊、兩關首領扣血](handoffs/2026-12-24-endless-war-squad-and-boss.md)

@@ -78,8 +78,8 @@ async function rotationClips(model, key, suffix, names, signal) {
   });
 }
 export function heroArt(key, id) {
-  if (key === 'model04') return id === '2-1' || id === '2-2' ? moonMazeArt() : Promise.resolve(null);
-  if (key === 'model05') return id === '2-2' ? hailanPlayerArt() : Promise.resolve(null);
+  if (key === 'model04') return moonMazeArt();
+  if (key === 'model05') return hailanPlayerArt();
   return /^model0[1-6]$/.test(key) && ASSETS[key]?.status==='ready' ? load(key) : Promise.resolve(null);
 }
 let moonLoading;

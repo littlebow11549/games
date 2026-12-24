@@ -286,6 +286,11 @@ export function cpuDefend(m) {
 
 // Pace the opening exchanges against the battle theme, including reflected hits.
 export function finaleDamage(m, target, damage, power = 1) {
+  const paced = pacedDamage(m, target, damage, power);
+  // playerHitScale: how much harder the player's hits land on this boss, on top of the pacing.
+  return target === m.c ? Math.round(paced * (m.k.playerHitScale ?? 1)) : paced;
+}
+function pacedDamage(m, target, damage, power) {
   if (!m.finale) return Math.round(damage);
   const mul = target === m.p ? m.finale.playerDamageMul : m.finale.bossDamageMul;
   const scaled = damage > 0 ? Math.max(1, Math.round(damage * mul)) : 0;

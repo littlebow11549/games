@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readJson } from './helpers.mjs';
 const THREE = await import('three');
 const {Stage} = await import('../../js/combat/stage.js');
+const {Save} = await import('../../js/core/save.js');
 const {Party} = await import('../../js/combat/party.js');
 const {STAGES} = await import('../../js/core/data.js');
 const {setDict} = await import('../../js/core/i18n.js');
@@ -38,7 +39,7 @@ function fixture(id, evaluating = true) {
 test('第 2 章加入正式流程，兩隊按關卡換人，回第一章恢復原編成',()=>{
   assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2']);
   const p=Object.create(Party.prototype);
-  p.g={levels:{'2-1':readJson('levels/2-1.dungeon.json'),'2-2':readJson('levels/2-2.dungeon.json')}};
+  p.g={save:new Save(false,null),data:{heroes:readJson('data/combat/heroes.json')},levels:{'2-1':readJson('levels/2-1.dungeon.json'),'2-2':readJson('levels/2-2.dungeon.json')}};
   p.pool=new Map();p.createHero=id=>({id,mesh:{}});
   for(const [stage,team] of [['2-1','weiyan baizhi yueli'],['2-2','weiyan yueli hailan'],['1-1','weiyan shenting baizhi']]){
     p.selectTeam(stage);assert.equal(p.heroes.map(h=>h.id).join(' '),team);

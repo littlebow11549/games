@@ -6,7 +6,7 @@ import { readJson } from './helpers.mjs';
 import { qiAttackPower, tally, pickOrbAt, finalForm, createMatch, makeRng, planClash, resolveClash, chooseAction, resolveAttack, endRound, useSupport, cpuClash, cpuChoose, cpuDefend, playRound } from '../../js/kaiju/rules.js';
 
 const DATA = readJson('data/combat/kaiju.json');
-const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; d.shared.attackQiStep = 0; return d; };
+const quiet = () => { const d = structuredClone(DATA); d.shared.cpu.noise = 0; d.shared.attackQiStep = 0; for (const k of d.kaiju) delete k.playerHitScale; return d; };
 const mk = (o = {}) => createMatch({ data: quiet(), seed: 7, counterRng: () => 1, ...o });
 const hits = (m, j) => m.clash.targets.filter((x) => !x.fake).map((x) => ({ i: x.i, atMs: x.spawnMs, judge: typeof j === 'function' ? j(x) : j }));
 const cH = (m, j) => hits(m, j);
@@ -17,6 +17,19 @@ test('資料：6 場、起始值照規格', () => {
   assert.deepEqual(DATA.kaiju.map((k) => k.cpuHit), [0.45, 0.5, 0.55, 0.6, 0.65, 0.7]);
   assert.equal(DATA.kaiju.length, 6); assert.equal(DATA.shared.energy.max, 5); assert.equal(DATA.shared.energy.start, 0);
   assert.deepEqual([DATA.shared.small.cost, DATA.shared.small.damage, DATA.shared.big.cost, DATA.shared.big.damage], [1, 12, 2, 28]);
+});
+
+test('朱厭與相柳：我方打中扣血 1.6 倍，巨獸打我方與其餘四場不變', () => {
+  const strike = (kaijuIndex, scaled, who) => {
+    const data = quiet(); if (scaled) data.kaiju.forEach((k, i) => { if (DATA.kaiju[i].playerHitScale) k.playerHitScale = DATA.kaiju[i].playerHitScale; });
+    const m = mk({ data, kaijuIndex }); m.finale = { ...m.k.finale, halfHeard: false };
+    clash(m, who === 'p' ? 'hit' : 'miss', who === 'p' ? 'miss' : 'hit'); m[who === 'p' ? 'c' : 'p'].energy = 1;
+    m.attacker = who; chooseAction(m, 'small'); return resolveAttack(m, 'none').damage;
+  };
+  DATA.kaiju.forEach((k, i) => {
+    assert.equal(strike(i, true, 'p'), Math.round(strike(i, false, 'p') * (i < 2 ? 1.6 : 1)), k.id);
+    assert.equal(strike(i, true, 'c'), strike(i, false, 'c'), k.id);
+  });
 });
 
 test('點擊區：大中小三種、命中即 1 分、無毫秒判定、散布全畫面、避開左下支援鈕', () => {
@@ -553,7 +566,8 @@ test('CPU 使用 50/75/85% 同級充能、80% 完美；分母排除玩家保留�
 test('雙方都以扣成本前鬥氣加傷；小招逐格上升且大招滿氣生效', () => {
   for(const who of ['p','c']) {
     const advanced = (e,kind,finale=false) => {
-      const m=createMatch({data:DATA,seed:8,counterRng:()=>1});
+      const data=structuredClone(DATA); delete data.kaiju[0].playerHitScale;
+      const m=createMatch({data,seed:8,counterRng:()=>1});
       if(finale)m.finale={...m.k.finale,halfHeard:false};
       const r=clash(m,who==='p'?'hit':'miss',who==='c'?'hit':'miss');
       assert.equal(r.winner,who);

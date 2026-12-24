@@ -6,6 +6,7 @@ import { tickHero } from '../world/stage11-art.js';
 import { TargetLock } from './target-lock.js';
 import { ReviewFx } from './review-fx.js';
 import { HERO_ORDER } from '../core/config.js';
+import { teamFor } from '../core/team.js';
 import { hitShape, normalize } from './shapes.js';
 import { BlessFx } from './bless-fx.js';
 import { hasKey, t } from '../core/i18n.js';
@@ -36,7 +37,7 @@ export class Party {
   }
 
   selectTeam(stage) {
-    const ids = this.g.levels?.[stage]?.tides?.team ?? HERO_ORDER;
+    const ids = stage ? teamFor(this.g.save, this.g.data.heroes.heroes, this.g.levels, stage) : HERO_ORDER;
     if (this.heroes?.every((h,i) => h.id === ids[i])) return false;
     for (const h of this.heroes ?? []) h.mesh.visible = false;
     this.heroes = ids.map(id => {

@@ -85,7 +85,7 @@ export function makeModel(D) {
         const roster = s.bossRoster ?? s.roster;
         const bp = rosterDps(roster) * power(L.boss) * m.runPower.boss * up;
         const tier = b.base ? 'miniboss' : 'boss';
-        rows.push({ diff, stage: s.id, id: b.id, tier, ttk: (b.stats.hp * dl.enemyHp * (b.ttkFraction ?? 1)) / bp });
+        rows.push({ diff, stage: s.id, id: b.id, tier, ttk: (b.stats.hp * dl.enemyHp * (b.ttkFraction ?? 1)) / (bp * (b.stats.takenMul ?? 1)) });
       }
       // 存活：參考強度 3 的混編，只算操作中的一人
       let incoming = 0;

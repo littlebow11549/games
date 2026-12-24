@@ -29,7 +29,7 @@ export function resolveDef(data, id) {
   const st = src.stats;
   return {
     id, model: src.model ?? id, nameZh: src.nameZh, nameKey: src.nameKey, titleZh: src.titleZh ?? src.nameZh, behavior: src.behavior ?? (isBoss ? 'boss' : 'prop'),
-    tier: isBoss ? 'boss' : (src.tier ?? 'prop'), hp: st.hp, speed: st.speed ?? 0, radius: src.scale?.radius ?? st.radius ?? 0.5,
+    tier: isBoss ? 'boss' : (src.tier ?? 'prop'), hp: st.hp, takenMul: st.takenMul ?? 1, speed: st.speed ?? 0, radius: src.scale?.radius ?? st.radius ?? 0.5,
     height: src.scale?.dungeonHeight ?? st.height ?? 1.5, attacks: attacks.filter((a) => !a.trigger), deathAttack: attacks.find((a) => a.trigger === 'killed_during_windup'),
     phases: src.phases ?? null, awaken: src.awaken ?? null, summon: src.summon ?? null, isBoss, spawner: src.spawner ?? null, knockScale: st.knockScale ?? 1, isProp: !!st.static,
   };
@@ -272,7 +272,7 @@ export class Foe {
     if (this.dead || this.down) return;
     const g = this.g;
     if (this.invuln) { g.fx.number(this.x, this.def.height + 0.5, this.z, t('hud.invalid'), 'dmg-block'); return; }
-    dmg *= this.vuln.t > 0 ? this.vuln.mul : 1;
+    dmg *= (this.vuln.t > 0 ? this.vuln.mul : 1) * (this.def.takenMul ?? 1);
     this.hp -= dmg; this.flash = 0.08;
     if (!o.quiet) g.fx.number(this.x + (Math.random() - 0.5) * 0.6, this.def.height + 0.4, this.z, String(Math.round(dmg)), o.crit ? 'dmg-crit' : '');
     const ks = (o.knock ?? 0) * (this.def.knockScale ?? 1);

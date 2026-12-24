@@ -1,3 +1,5 @@
+import { canPick, teamFor } from './core/team.js';
+import { openTeamPicker } from './ui/team-picker.js';
 import { decodeAhead, initPreload, preloadStage } from './core/preload.js';
 import { mountHex } from './ui/hex.js';
 import { installSkillPalette } from './ui/skill-palette.js';
@@ -264,13 +266,22 @@ async function boot() {
   const paintParty = () => {
     const P = $('#menu-party'); P.innerHTML = '';
     const all = [...combat.heroes.heroes].sort((x, y) => x.order - y.order);
-    const heroes = TEAM[picked] ? TEAM[picked].map((id) => all.find((h) => h.id === id)).filter(Boolean) : all.slice(0, combat.heroes.common?.partySize ?? 3);
+    const mazeEntry = Boolean(levels[picked] || picked === '6-1');
+    $('#team-edit').hidden = !(mazeEntry && canPick(save));
+    const ids = mazeEntry ? teamFor(save, all, levels, picked) : TEAM[picked];
+    const heroes = ids ? ids.map((id) => all.find((h) => h.id === id)).filter(Boolean) : all.slice(0, combat.heroes.common?.partySize ?? 3);
     for (const h of heroes) {
       const d = document.createElement('div'); d.className = 'mp';
       d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/pic/portraits/avatar_${h.id}.webp?v=${V}"><b>${t(h.nameKey)}</b><small>${t(h.lineage.beastKey)}</small>`;
       P.appendChild(d);
     }
   };
+  $('#team-edit').addEventListener('click', () => {
+    const heroes = combat.heroes.heroes;
+    audio.play('sfx_ui_tap');
+    openTeamPicker({ root, heroes, save, levels, stage: picked, team: teamFor(save, heroes, levels, picked), audio,
+      onDone: () => { paintParty(); $('#team-edit').focus({ preventScroll: true }); } });
+  });
   const buildMenu = () => {
     if (!unlocked(picked)) picked = STAGES[0];
     chipZone = ''; paintBrief();

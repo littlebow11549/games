@@ -48,6 +48,7 @@
    },
    "stats": {
     "hp": 8000,
+    "takenMul": 1.6,
     "speed": 2.4,
     "poise": 400,
     "staggerSec": 2.0,
@@ -269,6 +270,7 @@
    },
    "stats": {
     "hp": 10000,
+    "takenMul": 1.6,
     "speed": 2.0,
     "poise": 480,
     "staggerSec": 2.0,
