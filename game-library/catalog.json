@@ -81,7 +81,7 @@
     },
     {
       "path": ".claude/skills/game-library/SKILL.md",
-      "git": "bd4b60bcf486dff2dccfe772a243755394778992",
+      "git": "b8566d6e5d74ecf7747764dbf403a99228fa11e1",
       "name": "game-library",
       "roles": [
         "central-plan",

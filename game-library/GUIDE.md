@@ -1,5 +1,7 @@
 # LIB-01 查閱與歸檔鐵則
 
+**所有專案的技能與學習筆記集中在[共用技能庫](https://github.com/littlebow11549/skill-library)。** 每個新任務先讀它的[守則](https://github.com/littlebow11549/skill-library/blob/main/README.md)與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)。2026-12-24 起，新的做法、筆記與技能歸檔到那裡，E45 起由它發號。本目錄保留收件原件、逐作採用紀錄與部門檢查。
+
 所有工單沿用 [LIB-02～10 採用鐵則](ADOPTION.md) 和 [逐作追蹤](USAGE.md)。部門工具未指定關鍵字時，自動按部門帶出過往採用經驗。指定任務時，查詢會先列最多五筆過往經驗，可用固定編號精查。
 
 ## 每次開工

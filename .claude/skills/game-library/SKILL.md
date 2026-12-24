@@ -3,7 +3,9 @@ name: game-library
 description: 所有遊戲的新對話、企劃、開發、維護、交接、範例收件、GitHub 技能與影片研究均先查共用遊戲技能庫。Find and archive game skills and design references.
 ---
 
-# 共用遊戲技能庫
+# 遊戲收件庫
+
+**所有專案的技能與學習筆記集中在[共用技能庫](https://github.com/littlebow11549/skill-library)。** 每個新任務先讀它的[守則](https://github.com/littlebow11549/skill-library/blob/main/README.md)與 [games 查表](https://github.com/littlebow11549/skill-library/blob/main/projects/games.md)。2026-12-24 起，新的做法、筆記與技能歸檔到那裡，E45 起由它發號。本目錄保留收件原件、逐作採用紀錄與部門檢查。
 
 每次接手依 game-library/GUIDE.md 的「工單執行入口」執行 task.py start。新增方法同輪主動逐作評估、收件、驗證、在授權內同步並回讀，不等另行提醒。缺執行環境時按該節的唯讀流程交接。
 
