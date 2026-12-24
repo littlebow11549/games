@@ -146,10 +146,23 @@ export class Game {
     this.start();
   }
 
+  /** 上次停在決戰的關卡：架好場地並還原統計，跳過迷宮。resumeDuel() 在載入畫面關閉後才開打。 */
+  prepareDuel(id) {
+    this.startStage(id, { briefing: false });
+    const st = this.stage, saved = this.save.duel(id).stats ?? {};
+    Object.assign(st, { resumed: true, bossDead: true, time: saved.time ?? 0, kills: saved.kills ?? 0,
+      shards: Array(saved.shards ?? 0).fill('saved'), blessings: Array(saved.bless ?? 0).fill('saved'),
+      awakenedBossId: st.map.byId[st.map.goal].boss.id });
+    this.storySeen = null; this.paused = true;
+    this.root.dataset.clearedDuel = id;
+  }
+  resumeDuel() { this.stage?.complete(); }
+
   // 1-2 的喚醒劇情直接進決戰。失敗可在決戰內再戰，離開不當作獲勝。
   async cityShowdown(stage, result) {
     this.pres?.resetCutIns?.();
     const current = () => this.stage === stage;
+    this.save.reachDuel(stage.id, stage.endStats());
     const skippable = this.flags.dev || this.flags.quickPass;
     this.paused = true;
     this.storyOn = true;
@@ -166,7 +179,7 @@ export class Game {
       const { startKaiju } = await import('../kaiju/index.js');
       const duel = stage.id === '2-2' ? 2 : 1;
       if (current()) await startKaiju(this, duel, {
-        intro: duel === 1, skippable, difficulty: this.save.settings.difficulty,
+        intro: duel === 1 && !stage.resumed, kept: !!this.save.duel(stage.id).ready, skippable, difficulty: this.save.settings.difficulty,
         canStart: current, onExit: exit,
       });
     } catch (error) {
@@ -215,7 +228,7 @@ export class Game {
   // ---------- 服務 ----------
   /** 全滅後依難度的 wipeRule 重來。 */
   retryAfterWipe() {
-    const a = wipeAction(this.diff), st = this.stage;
+    const st = this.stage, a = wipeAction(this.diff, st);
     if (a === 'stage') { this.startStage(st.id, { briefing: false }); return; }
     this.hud.closeOverlay();
     st.respawnAt(a === 'room' && st.lastFight ? st.lastFight : st.checkpoint);

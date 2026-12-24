@@ -979,9 +979,9 @@ globalThis.EW_ASSETS = {
  "css/start-zh.svg": "fcb38fd11fed93a8955f6f34",
  "css/target-lock-arrow-gold.svg": "0d16e3a7def0be19a9c48740",
  "css/typography.css": "148cd1793cc1d6662b5c63cb",
- "data/combat/kaiju.json": "0c14de211d544ab6c3a3b09d",
+ "data/combat/kaiju.json": "8f665f1da34891ab75172ee0",
  "data/story/review.zh-Hant.json": "284595f989ab65d29ea2cbc3",
  "i18n/review.en.json": "b65bf277606840e11d7f3fda",
  "i18n/review.ja.json": "75641590d658716b26a932f7",
- "levels/6-1.dungeon.json": "15a555358b06d1cbab77fcf3"
+ "levels/6-1.dungeon.json": "0ec6daffa473724888a45cfe"
 };

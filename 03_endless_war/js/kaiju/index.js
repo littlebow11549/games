@@ -71,8 +71,9 @@ async function launchKaiju(game, n, opts) {
     }
     opts.onStart?.(battle);
   };
+  const lossKey = 'duel-' + (form ?? n), record = game.save;
   const make = () => {
-    const b = new KaijuBattle({ data, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: outcome => {
+    const b = new KaijuBattle({ data, losses: record?.duel?.(lossKey).losses ?? 0, kept: !!opts.kept, kaijuIndex: n - 1, audio: game.audio, rotateArt: game.flags?.rotateArt, reduce: !!game.reduceMotion, seed: opts.seed, difficulty: opts.difficulty ?? 'normal', onExit: outcome => {
       game.kaijuOn = false;
       if (!form && game.audio?.wantMusic) game.audio.wantMusic = null;
       current = null;
@@ -80,6 +81,7 @@ async function launchKaiju(game, n, opts) {
       opts.onExit?.(outcome);
     } });
     b.form = form;
+    b.onOver = result => record?.countDuel?.(lossKey, result === 'win');
     if (((opts.extended || game.flags?.director) && n <= 5) || form === 'true') {
       let boat;
       if (n === 2) {

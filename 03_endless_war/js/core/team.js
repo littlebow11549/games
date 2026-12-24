@@ -8,9 +8,16 @@ export const TEAM_SIZE = 3;
 export const defaultTeam = (levels, id) => levels?.[id]?.tides?.team ?? levels?.[id]?.team ?? HERO_ORDER;
 export const canPick = save => save.dev || save.data.cleared.includes(PICK_AFTER);
 
+/** 關卡劇情裡要保護的人不能同時在隊伍中（2-1 燈塔的海瀾）。 */
+export const lockedHero = (levels, id) => levels?.[id]?.tides?.escort?.hero ?? null;
+export const hasHealer = (heroes, team) => team.some(id => heroes.find(h => h.id === id)?.skills.some(s => s.kind === 'heal_zone'));
+
+export const heroReady = (heroes, id) => ASSETS[heroes.find(h => h.id === id)?.model]?.status === 'ready';
+
 /** 已加入且有戰鬥模型的角色，依角色順序。 */
-export function pickable(save, heroes) {
+export function pickable(save, heroes, locked = null) {
   return [...heroes].sort((a, b) => a.order - b.order).filter(h => {
+    if (h.id === locked) return false;
     const { stage, event } = h.unlock.join;
     return ASSETS[h.model]?.status === 'ready' && (save.dev || event === 'start' || save.data.cleared.includes(stage));
   }).map(h => h.id);
@@ -21,6 +28,8 @@ export function validTeam(team, allowed) {
 }
 
 export function teamFor(save, heroes, levels, id) {
-  if (canPick(save) && validTeam(save.data.team, pickable(save, heroes))) return save.data.team;
-  return defaultTeam(levels, id);
+  const usual = defaultTeam(levels, id), locked = lockedHero(levels, id);
+  if (!canPick(save) || !validTeam(save.data.team, pickable(save, heroes))) return usual;
+  const { team } = save.data;
+  return team.includes(locked) ? team.map(h => h === locked ? usual.find(x => !team.includes(x)) : h) : team;
 }

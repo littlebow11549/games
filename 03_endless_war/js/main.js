@@ -1,4 +1,4 @@
-import { canPick, teamFor } from './core/team.js';
+import { canPick, heroReady, teamFor } from './core/team.js';
 import { openTeamPicker } from './ui/team-picker.js';
 import { decodeAhead, initPreload, preloadStage } from './core/preload.js';
 import { mountHex } from './ui/hex.js';
@@ -77,9 +77,10 @@ async function boot() {
   let save = createSave();
   if (quickPass) Object.assign(save.settings, new Save(false).settings);
   // 語系：網址 ?lang= 優先，其次存檔設定。
-  const LANGS = ['zh-Hant', 'en', 'ja'], qLang = new URLSearchParams(location.search).get('lang');
+  const LANGS = ['zh-Hant', 'en', 'ja'], asked = q.get('lang'), qLang = asked === 'zh' ? 'zh-Hant' : asked;
   const lang = LANGS.includes(qLang) ? qLang : LANGS.includes(save.data.settings.lang) ? save.data.settings.lang : 'zh-Hant';
   document.documentElement.lang = lang;
+  if (save.data.settings.lang !== lang) { save.data.settings.lang = lang; save.flush(); }
   const splash = $('#boot');
   const percent = document.createElement('b');
   percent.className = 'boot-pct';
@@ -119,6 +120,9 @@ async function boot() {
     }),
   ]);
   localizeRecords(combat, fields);
+  const canFight = bond => combat.resonance.bonds.list.find(b => b.id === bond)?.heroes.every(id => heroReady(combat.heroes.heroes, id));
+  save.onClear = () => save.syncBonds(combat.progression, canFight);
+  save.onClear();
   for (const level of Object.values(levels)) localizeLevel(level, fields);
   progress(68);
   flags.director = await loadCityScript(fetchJson);
@@ -200,8 +204,13 @@ async function boot() {
     if (entering || !$('#loading').hidden || !unlocked(id) || game.storyOn || game.kaijuOn) return;
     if (startCue) void audio.playStart();
     picked = id;
-    if (id === '6-1' || !levels[id]) return game.review?.run(id);
-    return loadStage(id);
+    const story = id === '6-1' || !levels[id];
+    const fresh = () => story ? game.review?.run(id) : loadStage(id);
+    if (evaluating || !save.duel(id).ready) return fresh();
+    game.hud.overlay(t('resume.title'), t('resume.body', { id }), [
+      [t('resume.duel'), () => story ? game.review.resume(id) : loadStage(id, true)],
+      [t('resume.all'), fresh],
+    ], '', { close: true });
   };
   const stageIntro = async id => {
     flags.director ||= await loadCityScript(fetchJson);
@@ -215,7 +224,7 @@ async function boot() {
       ...options, shownFilms:shown ? ['dock'] : [],
     });
   };
-  const loadStage = async id => {
+  const loadStage = async (id, resume = false) => {
     entering = true;
     preloadStage(id);
     game.pres.warmBifang();
@@ -227,13 +236,15 @@ async function boot() {
     const prepared = Promise.allSettled([loadMaze(id), prepareStageArt(id)]);
     input.reset();
     try {
-      await stageIntro(id);
+      if (!resume) await stageIntro(id);
       await showLoading(root, async () => {
         for (const result of await prepared) if (result.status === 'rejected') throw result.reason;
+        if (resume) return game.prepareDuel(id);
         game.startStage(id);
         const portraits = root.querySelectorAll('#overlay .br-party img');
         await Promise.all(Array.from(portraits, (portrait) => portrait.decode()));
       }, { minMs: game.reduceMotion ? 300 : 700, area: areaOf(id) });
+      if (resume) game.resumeDuel();
     } finally { entering = false; }
   };
   game.enterStage = enterStage;
@@ -289,12 +300,12 @@ async function boot() {
   // 關卡鈕只列目前這一區的兩關，換區時重建
   const paintChips = () => {
     const z = zoneOf(picked); if (z === chipZone) return; chipZone = z;
-    const box = $('#stage-list'); box.innerHTML = '';
+    const box = $('#stage-list'), { missing } = save.shardProgress(combat.progression); box.innerHTML = '';
     for (const id of zoneStages(z)) {
       const b = document.createElement('button');
       const ok = unlocked(id);
       b.type = 'button'; b.dataset.stage = id; b.disabled = !ok;
-      b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${ok ? '' : `<small>${t('menu.locked')}</small>`}`;
+      b.innerHTML = `<b>${id}</b><span>${hasKey(`menu.stage.${id}`) ? t(`menu.stage.${id}`) : levels[id].title.split('・').pop()}</span>${!ok ? `<small>${t('menu.locked')}</small>` : missing.includes(id) ? `<small class="no-shard">${t('menu.noShard')}</small>` : ''}`;
       b.addEventListener('click', () => { const d = Math.sign(order.indexOf(id) - order.indexOf(picked)); picked = id; paintBrief(d); });
       box.appendChild(b);
     }
@@ -314,6 +325,7 @@ async function boot() {
   const map = mountWorldMap($('#worldmap'), {
     version: V,
     isOpen: zone => zoneStages(zone).some(unlocked),
+    shards: () => save.data.cleared.length || save.data.shards.length ? save.shardProgress(combat.progression) : null,
     onZone: zone => {
       const available = zoneStages(zone).filter(unlocked);
       if (!available.length) return;
@@ -381,7 +393,7 @@ async function boot() {
   let replayOpening = false;
   const finishOpening = event => {
     if (opening.hidden) return;
-    if (event.type === 'ended' && !replayOpening && !save.data.seen.cutscenes.includes(openingId)) {
+    if (event.type !== 'error' && !save.data.seen.cutscenes.includes(openingId)) {
       save.data.seen.cutscenes.push(openingId);
       save.flush();
     }
@@ -440,7 +452,8 @@ async function boot() {
     void audio.playStart();
     launchStartWord();
     // Start media inside the same gesture. The visual exits above the first frame.
-    startOpening(false);
+    if (save.data.seen.cutscenes.includes(openingId)) showMap();
+    else startOpening(false);
   });
   replayButton.addEventListener('click', () => startOpening(true));
   video.addEventListener('ended', finishOpening);
@@ -488,6 +501,10 @@ async function boot() {
       acts.replaceChildren(help, menu);
     };
     home();
+  });
+  // 切到背景時停在暫停畫面，回來後由玩家按繼續。
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && input.canPlay() && !game.pres.cutActive && $('#overlay').hidden) $('#btn-help').click();
   });
   buildMenu();
   startEmbers($('#menu'), { reduce: () => game.reduceMotion });
