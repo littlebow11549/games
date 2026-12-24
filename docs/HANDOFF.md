@@ -1039,3 +1039,5 @@
 - [2026-12-24: 3D 角色需求 AR-066（太空巴哥、兔比、聖誕女孩），待製作](art-requests/2026-12-24_3d-characters.md)。石破成年版原始模型在 `art/endless-war-shipo-v4`，尚無縮模、骨架與動作。勇氣超人的問題修正在 `work/brave-qa` 進行中，未合併。
 
 - [2026-12-25: 無盡之戰 QA 修正（難度、技能說明、決戰接續、語言跟隨），已合併上線](handoffs/2026-12-25-endless-war-qa-fixes.md)
+
+- [2026-12-24: 巴哥星晶隊（記憶水晶重製）可玩樣本](../01_memory_crash/crew/PLAN.md)：三種玩法各三關加單獨挑戰，預覽頁 `01_memory_crash/crew/`，沒有放進遊戲中心，舊版不變。單元測試 `node --test 01_memory_crash/crew/tests/rules.test.mjs`，過關率 `node 01_memory_crash/crew/tests/sim.mjs`。等使用者看過玩法再套新美術與 60 關；字標需求 AR-067 待製作。

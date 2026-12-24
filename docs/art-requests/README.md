@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-067 巴哥星晶隊三語字標與藝術字](2026-12-24_pug-crystal-crew-lettering.md)
+
 [AR-063 遊戲中心美術升級、分類標籤與五款抽獎遊戲](2026-12-23_game-center_refresh.md)
 
 [星之旅途 25-6／ART-10 怪物角色設計](star-journey-monsters-art10.md)
