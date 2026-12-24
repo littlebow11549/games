@@ -562,8 +562,8 @@
     "references": [
       "assets/js/stage.js"
     ],
-    "sha256": "599976348d9f09fd1e51890f8778a14992f461ef20e0e29b1a9ed75b08d4962c",
-    "bytes": 61146
+    "sha256": "a26db4888bb437b7b19e00ac4c513b5d40b4b60760f5418559254d3f4e0f5d35",
+    "bytes": 180232
   },
   {
     "path": "assets/runtime/pic/hub/game_center_icon.svg",
@@ -895,5 +895,12 @@
     "references": [],
     "sha256": "f18cd89171e9872cca3e4e12d1f8e9ba632b1e44de83f9abc101e9dc6afc9939",
     "bytes": 1635297
+  },
+  {
+    "path": "assets/source/pic/hub-refresh/game_center_event02_survival_spin_logo_zh_v2.png",
+    "status": "正式母檔／設計參考",
+    "references": [],
+    "sha256": "6d409892996d2748486a6c3c3e1eb331189b191204167bb7a2f375b2b2171121",
+    "bytes": 624256
   }
 ]
