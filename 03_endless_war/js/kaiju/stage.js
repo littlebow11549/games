@@ -1,7 +1,8 @@
 // 巨獸決戰：用 rules.js 驅動回合，負責計時、輸入、畫面。時鐘只在橫式且分頁可見時前進（直式顯示「請轉橫式」並暫停）。
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t } from '../core/i18n.js';
-import { createMatch, planClash, pickOrbAt, orbScore, cpuOrbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
+import { armLeave, loseNotes } from './leave.js';
+import { createMatch, easeStep, planClash, pickOrbAt, orbScore, cpuOrbScore, resolveClash, cpuClash, cpuChoose, chooseAction, cpuDefend, resolveAttack, endRound, useSupport } from './rules.js';
 import { drawMove, renderScore } from './duel-art.js';
 import { buildView, playOrbContact, JADE_GLINT_MS, CPU_TAP_MS } from './view.js';
 import { SIGNATURE_MOVES } from './model.js';
@@ -58,10 +59,10 @@ export function exchangeLines({key, voices}) {
 }
 
 export class KaijuBattle {
-  constructor({ data, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
+  constructor({ data, losses = 0, kept = false, kaijuIndex = 0, audio = null, rotateArt = false, reduce = false, seed = Date.now() & 0xffffff, difficulty = 'normal', onExit = () => {}, root = document.body } = {}) {
     this.supports = Object.keys(data.shared.support);
     this.data = data; this.rotateArt = rotateArt; this.audio = audio; this.reduce = reduce; this.onExit = onExit; this.root = root; this.kaijuIndex = kaijuIndex; this.seed = seed; this.difficulty = difficulty;
-    this.clock = 0; this.timers = []; this.ui = 'idle'; this.tickers = new Set(); this.alive = false; this.log = [];
+    this.losses = losses; this.kept = kept; this.clock = 0; this.timers = []; this.ui = 'idle'; this.tickers = new Set(); this.alive = false; this.log = [];
   }
 
   // ---------- 生命週期 ----------
@@ -140,6 +141,7 @@ export class KaijuBattle {
     // Ambient floor follows the scene rather than the phase clock. Move films,
     // interludes and round results do not reset or interrupt it.
     this.v.clashMedia?.hold(suspended || reduced, backgroundPause || reduced);
+    if (this.userPaused) this.v.el.inert = innerWidth >= innerHeight; // 直拿時要按得到轉向提示的按鈕
     if (suspended) return;
     if (!(this.ui === 'ready' && this.v.sup.classList.contains('on'))) this.clock += dt;
     for (const name of ['city','model','bifangModel']) {
@@ -206,7 +208,7 @@ export class KaijuBattle {
       cutin.inert = paused || this.cutInWasInert;
     }
     if (paused && this.m) v.snapshot(this.m);
-    v.pauseBtn.hidden = paused;
+    this.resetLeave?.(); v.pauseBtn.hidden = paused;
     v.pausePanel.hidden = !paused;
     if (v.musicBtn) (paused ? v.pausePanel : v.pauseUI).prepend(v.musicBtn);
     this.last = performance.now();
@@ -258,9 +260,15 @@ export class KaijuBattle {
       });
     }
     v.pauseBtn.addEventListener('click', () => { sid = null; this.setPaused(true); });
-    v.menuBtn.addEventListener('click', () => { if (this.userPaused) this.stop({ menu: true }); });
+    // 已分出勝負時照結果離開，贏了不能變成中途離開。
+    const leave = () => this.stop({ menu: !this.m?.over });
+    this.resetLeave = armLeave(v.menuBtn, v.pauseNote, { kept: this.kept, leave });
+    const resetRot = armLeave(v.rotBtn, v.rotNote, { kept: this.kept, leave });
+    const onHide = () => { if (document.hidden) this.setPaused(true); };
+    document.addEventListener('visibilitychange', onHide);
+    addEventListener('resize', resetRot);
     v.resumeBtn.addEventListener('click', () => this.setPaused(false));
-    this.unbind = () => removeEventListener('keydown', onKey, true);
+    this.unbind = () => { removeEventListener('keydown', onKey, true); removeEventListener('resize', resetRot); document.removeEventListener('visibilitychange', onHide); };
   }
   keyAction(k) {
     if (this.userPaused) return true;
@@ -299,7 +307,7 @@ export class KaijuBattle {
 
   // ---------- 主流程 ----------
   async play() {
-    const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed });
+    const { v } = this; this.m = createMatch({ data: this.data, kaijuIndex: this.kaijuIndex, difficulty: this.difficulty, seed: this.seed, losses: this.losses });
     const m = this.m;
     m.divine = this.form === 'true';
     if (this.k.finale) m.finale = { ...this.k.finale, halfHeard: false };
@@ -318,6 +326,7 @@ export class KaijuBattle {
     if (this.userPaused) v.snapshot(m);
     while (this.alive && m.phase !== 'over') await this.round();
     if (!this.alive) return;
+    this.onOver?.(m.over);
     await this.endScreen();
   }
   refresh() { const name = this.form === 'mirror' ? t('combat.hero.weiyan.name') : this.form === 'true' ? t('quick.divineName') : t('dev.kaiju.me'); this.v.setSide(0, name, this.m.p); this.v.setSide(1, this.form ? this.k.nameZh : this.foe, this.m.c); }
@@ -865,6 +874,10 @@ export class KaijuBattle {
     if (m.over === 'win') this.model?.setDefeated();
     else this.bifangModel?.setDefeated();
     v.end.innerHTML = `<section class="ew-modal-card kj-result-card" role="dialog" aria-modal="true" aria-labelledby="kj-result-title"><h2 id="kj-result-title" class="ew-modal-head">${t(m.over === 'win' ? 'dev.kaiju.win' : 'dev.kaiju.lose')}</h2><div class="ew-modal-actions"><button data-a="retry">${t('dev.kaiju.retry')}</button><button data-a="exit">${t(!this.evaluating && m.over === 'win' && (this.form || this.interlude) ? 'story.continue' : 'dev.kaiju.exit')}</button></div></section>`;
+    if (m.over === 'lose') for (const text of loseNotes({ eased: easeStep(m.sh, this.losses + 1) > 0, kept: this.kept })) {
+      const p = document.createElement('p'); p.className = 'ew-modal-copy'; p.textContent = text;
+      v.end.querySelector('.ew-modal-actions').before(p);
+    }
     if (this.evaluating) renderScore(v.end.firstElementChild,this,this.foe);
     v.end.querySelector(m.over === 'lose' ? '[data-a=retry]' : '[data-a=exit]').focus({ preventScroll: true });
     v.end.querySelector('[data-a=retry]').addEventListener('click', () => { this.teardown(); this.onRetry?.(); });

@@ -21,7 +21,13 @@ export function makeRng(seed = 1) {
 export const PHASES = ['clash', 'choose', 'defend', 'resolve', 'over'];
 const FLOW = { clash: ['choose', 'resolve'], choose: ['defend'], defend: ['resolve'], resolve: ['clash', 'over'], over: [] };
 
-export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng, pressureRng } = {}) {
+/** Consecutive losses to the same opponent → 0..maxStep slowdown steps for its orb hunting. */
+export function easeStep(shared, losses = 0) {
+  const ease = shared.cpu.ease;
+  return ease ? Math.max(0, Math.min(ease.maxStep, losses - ease.afterLosses + 1)) : 0;
+}
+
+export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed = 1, rng, pressureRng, losses = 0 } = {}) {
   const sh = data.shared, k = data.kaiju[kaijuIndex];
   if (!k) throw new Error(`no kaiju ${kaijuIndex}`);
   const side = (hp) => ({ hp, maxHp: hp, energy: sh.energy.start, winStreak: 0, loseStreak: 0, comboReady: false, widen: false, berserk: false, berserkUsed: false, shield: false, ironwall: false });
@@ -31,6 +37,7 @@ export function createMatch({ data, kaijuIndex = 0, difficulty = 'normal', seed 
     data, sh, k, kaijuIndex, difficulty, rng: rng ?? makeRng(seed), strongCpu, round: 0, phase: 'clash', over: null, tick: 0,
     p: side(sh.playerMaxHp), c: side(k.hp), mods: { cpuScorePenalty: 0, extraMs: 0 }, supportUsed: false, log: [], action: null, clash: null,
   };
+  m.ease = easeStep(sh, losses);
   m.cpuHit = Math.max(0, Math.min(0.99, k.cpuHit + (sh.difficultyHitBonus[difficulty] ?? 0)));
   m.pRate = sh.cpu.adapt?.start ?? 0.8;
   return m;
@@ -110,7 +117,7 @@ function cpuOrbBudget(m, total) {
   const pressure = m.sh.cpu.pressure;
   const reserve = pressure.minUnclaimed + (m.k.extraReal ?? 0);
   return Math.min(Math.max(0, total - reserve), Math.floor(total *
-    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace))));
+    Math.min(.54, pressure.maxClaimRatio[m.kaijuIndex] + Math.max(0, pace)) * (1 - m.ease * (m.sh.cpu.ease?.claimCut ?? 0))));
 }
 
 export function cpuClash(m, targets = m.clash.targets) {
@@ -119,7 +126,7 @@ export function cpuClash(m, targets = m.clash.targets) {
   const rate = profile ? Math.min(.99, cpuRate(m) + pressure.strongAccuracyBonus) : cpuRate(m);
   const reactionScale = profile ? pressure.strongReactionScale : 1;
   const pace = sh.difficultyPaceBonus[m.difficulty] ?? 0;
-  const base = pressure.reaction[m.kaijuIndex] - pace;
+  const base = pressure.reaction[m.kaijuIndex] - pace + m.ease * (sh.cpu.ease?.reactionAdd ?? 0);
   const real = targets.filter(t => !t.fake);
   const cap = cpuOrbBudget(m, real.length);
   const jobs = real.map(t => {

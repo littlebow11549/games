@@ -542,6 +542,11 @@ const CSS = `
   background:radial-gradient(ellipse,#040b15a8,#020712e8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
   --gold:#ffdb8f;--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
 }
+.kj-leave-note{margin:0;padding:8px 16px 0;color:#ffe2a3;font:700 clamp(13px,3.8dvh,16px)/1.4 system-ui,sans-serif;text-align:center;text-wrap:balance}
+#kj .rot .kj-leave-note{padding:4px 0 0;max-width:19em;font-size:15px}
+#kj .rot-lock{margin:4px 0 0;max-width:19em;font:500 15px/1.5 system-ui,sans-serif;color:#d6dcec;text-wrap:balance}
+#kj .rot-menu{min-width:150px;min-height:48px;margin-top:12px;padding:0 20px;border:1px solid #ffdb8f99;color:#ffe9bd;background:#1c2540;font:800 16px system-ui,sans-serif;touch-action:manipulation}
+#kj .rot-menu:focus-visible{outline:3px solid #85f5e3;outline-offset:2px}
 .kj-pause-round{color:#ffdb8f;font-size:clamp(12px,3.4dvh,16px);letter-spacing:.06em}
 .kj-pause-duel{display:flex;position:relative;isolation:isolate;border-block:1px solid #c39b5859;overflow:hidden;background:#081528}
 .kj-pause-side{
@@ -603,7 +608,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   <div class="side r"><div class="nm"></div><div class="bar"><i></i></div><div class="pips"></div></div></div>
   <div class="rush"><u class="rl"></u><u class="rr"></u><span></span></div><div class="cd"></div><div class="banner"></div><div class="tell"></div>
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
-  <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"><div class="ew-rotate-prompt" data-orientation="landscape"><span class="ew-rotate-icon" aria-hidden="true"></span><span class="rot-text"></span></div></div>`;
+  <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"><div class="ew-rotate-prompt" data-orientation="landscape"><span class="ew-rotate-icon" aria-hidden="true"></span><span class="rot-text"></span><p class="rot-lock"></p><p class="kj-leave-note" hidden></p><button type="button" class="rot-menu"><span></span></button></div></div>`;
   el.style.setProperty('--kj-bg', `url(assets/runtime/pic/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   el.dataset.kaiju = slug;
   const zone = { xiangliu:2, kui:3, paoxiao:4, zhulong:5 }[slug];
@@ -625,9 +630,10 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
         <strong class="kj-pause-name"></strong><div class="kj-pause-health"><i></i></div>
         <div class="kj-pause-stats"><span></span><span></span></div>
       </div>`.repeat(2)}</div>
+      <p class="kj-leave-note" role="status" hidden></p>
       <div class="kj-pause-actions ew-modal-actions">
         <button type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg></button>
-        <button type="button" class="kj-return"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1h10v18H8v-2h8V3H8zM1 10l6-6v5h6v2H7v5z"/></svg></button>
+        <button type="button" class="kj-return"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 1h10v18H8v-2h8V3H8zM1 10l6-6v5h6v2H7v5z"/></svg><span></span></button>
       </div>
     </div></section>`;
   root.appendChild(pauseUI);
@@ -641,12 +647,12 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   pausePanel.querySelector('h2').textContent = t('duel.paused');
   resumeBtn.append(t('btn.resume'));
   const menuBtn = pausePanel.querySelector('.kj-return');
-  menuBtn.append(t('btn.menu'));
   const q = (s) => el.querySelector(s);
   const pips = (box, n) => { box.innerHTML = '<b></b>'.repeat(n) + '<span class="pn"></span>'; };
   const v = { el, pauseUI, pauseBtn, musicBtn, pausePanel, resumeBtn, menuBtn, world: q('.world'), targets: q('.targets'), field: q('.field'), fp: q('[data-f=p]'), fc: q('[data-f=c]'), tugFill: q('.tug i'), rush: q('.rush'), rushTxt: q('.rush span'), cd: q('.cd'), marks: q('.marks'), hint:q('.hint'), banner: q('.banner'), tell: q('.tell'), acts: q('.acts'), sup: q('.sup'), supBtn: q('[data-a=support]'), card: q('.card'), end: q('.end'),
     nm: [q('.side.l .nm'), q('.side.r .nm')], bar: [q('.side.l .bar i'), q('.side.r .bar i')], pips: [q('.side.l .pips'), q('.side.r .pips')], rd: q('.rd'), sc: q('.sc') };
-  q('.rot-text').textContent = t('dev.kaiju.rotate');
+  q('.rot-text').textContent = t('dev.kaiju.rotate'); q('.rot-lock').textContent = t('duel.rotateLock');
+  v.rotBtn = q('.rot-menu'); v.rotNote = q('.rot .kj-leave-note'); v.pauseNote = pausePanel.querySelector('.kj-leave-note');
   v.touch = !!(matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0); el.classList.toggle('touch', v.touch); v.supBtn.disabled = true; v.supBtn.textContent = t('dev.kaiju.support');
   pips(v.pips[0], 5); pips(v.pips[1], 5);
   v.sijingSlash = () => {

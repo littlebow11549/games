@@ -168,6 +168,11 @@
     ]
    }
   },
+  "duels": {
+   "type": "map<stageId|duelKey, {ready?, stats?, losses?}>",
+   "default": {},
+   "noteZh": "ready／stats：到過決戰、下次可直接從決戰開始；過關時清掉。losses：同一場（duel-1～6、duel-mirror 等）的連敗次數"
+  },
   "records": {
    "normal": {
     "type": "map",

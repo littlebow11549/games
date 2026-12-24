@@ -1,4 +1,5 @@
 // HUD：隊員、共鳴值、失控度、目標、首領血條、橫幅、祝福三選一、結算、喚醒提示。文字全部走 i18n key。
+import { wipeNote } from '../combat/difficulty.js';
 import { t } from '../core/i18n.js';
 import { Minimap } from './minimap.js';
 // Presentation thresholds only. Never infer healing from a reserve slot.
@@ -476,7 +477,7 @@ export class Hud {
     const grid = document.createElement('dl'); grid.className = 'end-stats';
     for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = t(k); dd.textContent = String(v); grid.append(dt, dd); }
     box.appendChild(grid);
-    if (!win) { const p = document.createElement('p'); p.className = 'rule'; p.textContent = g.diff.wipeRuleZh; box.appendChild(p); }
+    if (!win) { const p = document.createElement('p'); p.className = 'rule'; const note = wipeNote(g.diff, g.stage); p.textContent = note ? t(note) : g.diff.wipeRuleZh; box.appendChild(p); }
     this.overlay(win ? t('end.win', { id: g.stage.id }) : t('end.lose'), !win && stats.cause ? t('end.cause', { cause: stats.cause }) : '', acts, box, { kind: win ? 'win' : 'lose' });
   }
 }

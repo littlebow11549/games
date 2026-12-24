@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 《無盡之戰》副本規劃的專案檢查（dungeon-check 之外）：11 關齊全、設計說明七件事、
-// 每關 1 片碎片且不在主線、祝福 1～2 間且池為 3 隻不重複精靈、菁英 elite01～08 全作各一次且在 1～5 區、
+// 每關 1 片碎片且不在主線、祝福房至少 1 間、上限 3 次且池為 3 隻不重複精靈、菁英 elite01～08 全作各一次且在 1～5 區、
 // 首領房與首領對應、敵人 ID 合法、房間尺寸符合鏡頭規格（camera.roomRules）。
 // 用法：node 03_endless_war/levels/check-levels.mjs
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ for (const id of IDS) {
  if (shards.length !== 1) p(id, `碎片 ${shards.length} 片，應為 1`);
  for (const s of shards) if (crit.has(s.id)) p(id, `碎片房 ${s.id} 在主線上`);
  const bl = d.rooms.filter(x => x.bless);
- if (bl.length < 1 || d.blessingCap > 2) p(id, `祝福房 ${bl.length} 間、上限 ${d.blessingCap}`);
+ if (bl.length < 1 || d.blessingCap > 3) p(id, `祝福房 ${bl.length} 間、上限 ${d.blessingCap}`);
  for (const b of bl) { const pool = b.bless.pool; if (pool.length !== 3 || new Set(pool).size !== 3 || !pool.every(x => BLESS.test(x))) p(id, `${b.id} 祝福池不合法`); }
  for (const x of d.rooms.filter(x => x.elite)) { if (eliteSeen.has(x.elite)) p(id, `${x.elite} 已出現在 ${eliteSeen.get(x.elite)}`); eliteSeen.set(x.elite, id); if (d.zone > 5) p(id, '菁英應在 1～5 區'); }
  const bossRooms = d.rooms.filter(x => x.type === 'boss');

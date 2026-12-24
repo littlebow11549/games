@@ -95,7 +95,7 @@
    }
   ]
  },
- "blessingCap": 2,
+ "blessingCap": 3,
  "start": "start",
  "goal": "boss",
  "landmarks": [
@@ -234,6 +234,13 @@
      "via": "鏡門"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless01",
+     "bless04",
+     "bless07"
+    ]
+   },
    "minutes": 1.8
   },
   {
@@ -433,6 +440,13 @@
      "via": "大鏡（鏡門，單向）"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless02",
+     "bless06",
+     "bless08"
+    ]
+   },
    "minutes": 2.5
   },
   {
@@ -693,7 +707,9 @@
   "rooms": 12,
   "shard": "shard11 @ secret",
   "blessings": [
-   "frag5: bless03/bless05/bless08"
+   "frag2: bless01/bless04/bless07",
+   "frag5: bless03/bless05/bless08",
+   "study: bless02/bless06/bless08"
   ],
   "elite": [],
   "boss": [

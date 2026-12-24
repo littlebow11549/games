@@ -19,15 +19,16 @@ test('資料：6 場、起始值照規格', () => {
   assert.deepEqual([DATA.shared.small.cost, DATA.shared.small.damage, DATA.shared.big.cost, DATA.shared.big.damage], [1, 12, 2, 28]);
 });
 
-test('朱厭與相柳：我方打中扣血 1.6 倍，巨獸打我方與其餘四場不變', () => {
+test('我方打中巨獸依各場倍率加重，巨獸打我方不變', () => {
   const strike = (kaijuIndex, scaled, who) => {
     const data = quiet(); if (scaled) data.kaiju.forEach((k, i) => { if (DATA.kaiju[i].playerHitScale) k.playerHitScale = DATA.kaiju[i].playerHitScale; });
     const m = mk({ data, kaijuIndex }); m.finale = { ...m.k.finale, halfHeard: false };
     clash(m, who === 'p' ? 'hit' : 'miss', who === 'p' ? 'miss' : 'hit'); m[who === 'p' ? 'c' : 'p'].energy = 1;
     m.attacker = who; chooseAction(m, 'small'); return resolveAttack(m, 'none').damage;
   };
+  assert.deepEqual(DATA.kaiju.map(k => k.playerHitScale), [1.6, 1.6, 1.6, 1.65, 1.8, 1.95]);
   DATA.kaiju.forEach((k, i) => {
-    assert.equal(strike(i, true, 'p'), Math.round(strike(i, false, 'p') * (i < 2 ? 1.6 : 1)), k.id);
+    assert.equal(strike(i, true, 'p'), Math.round(strike(i, false, 'p') * k.playerHitScale), k.id);
     assert.equal(strike(i, true, 'c'), strike(i, false, 'c'), k.id);
   });
 });

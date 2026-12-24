@@ -209,7 +209,7 @@ export class Stage {
     g.hud.setRoom(r.name || r.label);
     g.camRig.setBoss(r.type === 'boss');
     g.party.bf.roomEnter();
-    if (r.type === 'rest') { this.checkpoint = r.id; if (!st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast(t('toast.rest')); } }
+    if (r.type === 'rest') { this.checkpoint = r.id; this.rested = r; if (!st.cleared) { st.cleared = true; for (const h of g.party.heroes) { h.hp = h.maxHp; h.alive = true; } g.hud.toast(t('toast.rest')); } }
     // The existing train rest-room is the scripted chapter beat, not stage entry.
     if (this.id === '3-1' && r.id === 'train') this.beat('stage_mid');
     if (r.fight && !st.cleared && !st.active) this.startFight(r, st);
@@ -278,6 +278,9 @@ export class Stage {
     const def = resolveDef(this.g.data, id);
     if (id === 'beast06' && this.id === '6-1') mirrorSentinel(def);
     const f = new Foe(this.g, def, x, z);
+    // 迷宮沒有角色等級，小怪的血量與傷害依關卡另外加權；首領、首領召來的小怪和場景物件不套用。
+    const scale = !def.isBoss && !def.isProp && this.map.byId[this.sealed]?.type !== 'boss' && this.g.data.encounters.roomScale?.[this.id];
+    if (scale) { f.hp = f.maxHp = f.maxHp * scale.hp; f.dmgMul = scale.dmg; }
     this.scenery?.attachGuard?.(f);
     this.tides?.art?.actor(f);
     if (id === 'prop_nestcore') mountCore(f, this.art?.prop_nestcore);
@@ -372,7 +375,7 @@ export class Stage {
     if (p.got) return;
     p.got = true; g.scene.remove(p.m); unmountPickupArt(p.m);
     if (p.kind === 'loot') g.reviewFx?.play('loot_pickup', p);
-    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.fx?.fragmentPickup?.(p.x, p.z); g.hud.banner(t('banner.shard'), t('banner.shardGot', { id: p.tag })); g.audio?.play('sfx_pickup_shard'); }
+    if (p.kind === 'shard') { this.shards.push(p.tag); g.save.addShard(p.tag); g.fx?.fragmentPickup?.(p.x, p.z); const { have, total, ids } = g.save.shardProgress(g.data.progression); g.hud.banner(t('banner.shard'), ids.includes(p.tag) ? t('banner.shardGot', { n: have, total }) : ''); g.audio?.play('sfx_pickup_shard'); }
     else if (p.kind === 'supply') { g.party.bf.supplyPicked(); g.audio?.play('sfx_pickup_shard'); }
     else { g.addMeter(20); for (const h of g.party.heroes) g.party.heal(h, h.maxHp * 0.3); g.hud.toast(t('toast.supply')); g.audio?.play('sfx_pickup_key'); }
   }

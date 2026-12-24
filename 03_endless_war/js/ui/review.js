@@ -50,11 +50,11 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
     return new Promise((resolve, reject) => {
       startKaiju(game, n, {
         intro, difficulty: game.save.settings.difficulty, onExit: resolve,
-        skippable: !campaign, form, extended,
+        skippable: !campaign, form, extended, kept: campaign && !!game.save.duel(n === 6 ? '6-1' : n + '-2').ready,
       }).catch(reject);
     });
   };
-  async function run(start, fightOnly = false, one = false, mazeCleared = false) {
+  async function run(start, fightOnly = false, one = false, mazeCleared = false, resume = false) {
     if (busy || game.storyOn || game.kaijuOn || !order.includes(start) || !canEnter(start)) return;
     if (campaign && fightOnly && !(start === '6-1' && mazeCleared && !one)) return;
     preloadStage(start);
@@ -83,6 +83,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       };
       const mirror = async () => {
         await loadExtraChapter(fetchJson);
+        if (campaign && mazeCleared) game.save.reachDuel('6-1');
         const { runMirror } = await import('./mirror.js');
         return runMirror(game, story, () => back, form => launch(6, form), mazeCleared, one === 'crossing');
       };
@@ -136,6 +137,8 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
           break;
         }
         const { scenes, fight, ending } = chapter(id, extended);
+        const atDuel = resume && id === start && fight;
+        if (!atDuel) {
         const film = { '2-1':'dock', '2-2':'net' }[id];
         const score = operationScore(game, id, true);
         // 進港、下潛的理由先於影片。影片結束後保留未演出的對話。
@@ -155,7 +158,9 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
         }
         if (id === '2-2' && !await harbourFilm(game,'rise') && extended) await story(['tideRise']);
         if (back) break;
+        }
         if (fight) {
+          if (campaign) game.save.reachDuel(id);
           const outcome = await launch(fight);
           if (outcome !== 'win' && (campaign || outcome !== 'skip')) break;
         }
@@ -211,7 +216,7 @@ export function mountReview({ game, order, fetchJson, showMap, loadStage, select
       busy = false;
     }
   }
-  const route = { run, toMap, finishMaze: () => run('6-1', true, false, true) };
+  const route = { run, toMap, resume: id => id === '6-1' ? run('6-1', true, false, true) : run(id, false, false, false, true), finishMaze: () => run('6-1', true, false, true) };
   if (campaign) return route;
   return { ...route, showcase };
 }

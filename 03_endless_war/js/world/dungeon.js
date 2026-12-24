@@ -44,7 +44,7 @@ export function buildMap(d) {
     id: r.id, label: r.label, name: r.name, type: r.type, x0: r.x, z0: r.y, w: r.w, h: r.h,
     x1: r.x + r.w, z1: r.y + r.h, cx: r.x + r.w / 2, cz: r.y + r.h / 2,
     fight: r.fight ?? null, bless: r.bless ?? null, grants: r.grants ?? null, boss: r.boss ?? null,
-    shard: r.shard ?? null, elite: r.elite ?? null, minutes: r.minutes ?? 0,
+    shard: r.shard ?? null, elite: r.elite ?? null, minutes: r.minutes ?? 0, hardCheckpoint: !!r.hardCheckpoint,
   }));
   const byId = Object.fromEntries(rooms.map((r) => [r.id, r]));
   const links = d.links.map((l, i) => {

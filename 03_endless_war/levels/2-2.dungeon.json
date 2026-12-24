@@ -137,7 +137,7 @@
    }
   ]
  },
- "blessingCap": 2,
+ "blessingCap": 3,
  "start": "start",
  "goal": "boss",
  "landmarks": [
@@ -353,6 +353,13 @@
      "via": "中央豎井（單向下潛）"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless05",
+     "bless04",
+     "bless06"
+    ]
+   },
    "minutes": 2.5
   },
   {
@@ -583,6 +590,7 @@
    "label": "氣泡祭壇",
    "name": "氣泡祭壇",
    "type": "rest",
+   "hardCheckpoint": true,
    "floor": -3,
    "x": 62,
    "y": 124,
@@ -716,6 +724,7 @@
   "shard": "shard04 @ secret",
   "blessings": [
    "coral: bless03/bless02/bless08",
+   "tidehall: bless05/bless04/bless06",
    "drain: bless07/bless02/bless01"
   ],
   "elite": [

@@ -12,7 +12,7 @@
    "sluice":{"x":24,"z":71,"action":"gate","sec":1.2,"steps":1},
    "market":{"x":56,"z":61,"action":"bridge","sec":1.5,"steps":1}
   },
-  "escort":{"x":56,"z":7,"hp":100,"interval":6,"warning":2.4,"damage":20}
+  "escort":{"hero":"hailan","x":56,"z":7,"hp":100,"interval":6,"warning":2.4,"damage":20}
  },
  "order": 3,
  "difficulty": 2.5,
@@ -96,7 +96,7 @@
    }
   ]
  },
- "blessingCap": 2,
+ "blessingCap": 3,
  "start": "start",
  "goal": "lighthouse",
  "landmarks": [
@@ -486,6 +486,13 @@
      "via": "吊橋"
     }
    ],
+   "bless": {
+    "pool": [
+     "bless08",
+     "bless03",
+     "bless04"
+    ]
+   },
    "minutes": 2
   },
   {
@@ -639,7 +646,8 @@
   "blessings": [
    "harbor: bless02/bless03/bless05",
    "sluice: bless02/bless07/bless06",
-   "billboard: bless04/bless05/bless01"
+   "billboard: bless04/bless05/bless01",
+   "market: bless08/bless03/bless04"
   ],
   "elite": [
    "elite02 @ lighthouse"

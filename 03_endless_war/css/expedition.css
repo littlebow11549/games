@@ -58,7 +58,7 @@ html body #title #title-start[data-caption]:enabled::before {
 html body #title #title-start[data-caption]:enabled > span {
   display:inline-block;pointer-events:none;white-space:nowrap;
   font:700 clamp(24px,7.9vw,32px)/1 "PingFang TC","Noto Sans CJK TC",sans-serif;
-  letter-spacing:.05em;text-shadow:none;color:#15131b;
+  letter-spacing:.05em;text-shadow:0 1px 3px #0009;color:#ffdb73;
 }
 html body #title #title-start[data-caption]:enabled > span:lang(en) {
   font-size:clamp(15px,5vw,22px);letter-spacing:.045em;text-transform:uppercase;

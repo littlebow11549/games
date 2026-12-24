@@ -26,7 +26,7 @@
    "resonanceGainMul": 1.0,
    "healMul": 1.0,
    "wipeRule": "checkpoint",
-   "wipeRuleZh": "全滅後回到最近的休息房，祝福保留"
+   "wipeRuleZh": "全滅後回到最近的休息房（沒有就回起點），祝福保留"
   },
   "hard": {
    "nameKey": "combat.diff.hard.name",
@@ -39,7 +39,7 @@
    "resonanceGainMul": 0.9,
    "healMul": 0.85,
    "wipeRule": "restart_stage",
-   "wipeRuleZh": "全滅後整關重來，祝福清空"
+   "wipeRuleZh": "全滅後整關重來，祝福清空。到過 2-2 首領前的休息房，就從那裡重來"
   }
  },
  "model": {
