@@ -95,6 +95,16 @@ function logoSrc(g){
  if(g.id==='star-journey'&&language!=='zh-Hant')return PIC+'stage/star-journey_logo_'+SUFFIX[language]+'.webp';
  return g.id==='star-journey'?'04_idle_party/assets/runtime/pic/branding/star-journey-crest-768.webp':GAME_LOGOS[g.id][language];
 }
+// Transparent margins baked into some logo files, in pixels: width, left, right, top, bottom.
+const LOGO_TRIM={
+ 'brave-guy':{'zh-Hant':[768,8,8,18,15],en:[768,9,9,16,14],ja:[1536,16,17,34,28]},
+ 'memory-crash':{'zh-Hant':[768,7,7,17,15],en:[1422,32,37,133,111],ja:[768,22,24,64,46]},
+ 'star-journey':{'zh-Hant':[768,47,48,0,0]}
+};
+function fitLogo(img,g){
+ const [w,l,r,t,b]=LOGO_TRIM[g.id]?.[language]||[1,0,0,0,0],pct=v=>v/(w-l-r)*100+'%';
+ img.style.width=pct(w);img.style.margin=`${pct(-t)} 0 ${pct(-b)} ${pct(-l)}`;
+}
 // Games with a portrait version use it for tiles and for the stage on narrow screens.
 function art(g,eager){
  const w=WORLD[g.id],box=el('span','art'+(w.fg?' layered':''));
@@ -116,7 +126,7 @@ function show(i,announce){
  requestAnimationFrame(()=>layers.forEach(box=>box.classList.toggle('on',box===on)));
  document.documentElement.style.setProperty('--tint',WORLD[g.id].tint);
  const copy=$('copy');copy.classList.remove('in');void copy.offsetWidth;copy.classList.add('in');
- $('hero-logo').src=logoSrc(g);$('hero-logo').alt=text(g.id);$('hero-logo').dataset.game=g.id;
+ $('hero-logo').src=logoSrc(g);$('hero-logo').alt=text(g.id);$('hero-logo').dataset.game=g.id;fitLogo($('hero-logo'),g);
  $('hero-kind').textContent=labels(g);
  $('hero-text').textContent=text(g.descriptionKey);$('hero-play').href=href(g);
  $('hero-play').setAttribute('aria-label',text('play')+' — '+text(g.id));

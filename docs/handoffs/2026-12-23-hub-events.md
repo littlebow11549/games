@@ -41,3 +41,7 @@ Chromium 本機：繁中與日文 1440、英文 390，三語皆 9 張卡、抽�
 ## 2026-12-24 活動遊戲改由 mootech 發布
 
 六款活動遊戲的連結改為 `https://littlebow11549.github.io/mootech/cms_system/event/`（`stage.js` 的 `EVENT_ROOT`）。遊戲仍在 `mootech-asia/cms_system` 修改，同步到 `littlebow11549/mootech` 的 main 後自動發布；沒同步，遊戲中心就看不到新版。舊網址保留。瀏覽器紀錄依網域分開，玩家在新網址重新開始。
+
+## 2026-12-24 首屏 logo 與按鈕同寬
+
+使用者選定 B 方案。電腦版 10 款 logo（三語）與「立即遊玩」共用 `--logo-w`，最寬 440px，矮螢幕依剩餘高度縮小。手機 logo 統一 270px，按鈕維持滿版。7 張帶透明留白的 logo 以 `stage.js` 的 `LOGO_TRIM` 校正，**換掉這些 logo 檔時要同步更新數值**。版本 stage13。
