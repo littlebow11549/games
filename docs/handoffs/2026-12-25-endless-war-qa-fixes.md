@@ -25,7 +25,7 @@
 - `docs/HANDOFF.md` 的連結由中央整合時補。
 
 ## 發布狀態
-只在 `work/war-qa` 分支，未推送、未上線。
+已合併到 `claude/fervent-ride-4h0vjm`。中央在完整素材工作區重跑：431 項、23 項失敗，全數是原本就有的失敗。
 
 ## 貼到新對話
 > 接手《無盡之戰》QA 修正：分支 `work/war-qa`，先讀 `docs/handoffs/2026-12-25-endless-war-qa-fixes.md`。請獨立複核各項，實機試玩 1-1～2-2、6-1 與夔、帝江決戰，再依手感調整 `encounters.json` 的 `roomScale` 與 `kaiju.json` 的 `playerHitScale`、`cpu.ease`。朱厭、相柳的 1.6 倍不要動。
