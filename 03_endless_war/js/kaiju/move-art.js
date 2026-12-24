@@ -29,7 +29,7 @@ export function movePath(actor) {
 export function moveTitle(actor,kind,lang='zh-Hant') {
   if (kind === 'wait') return 'ui/ult-gallery/title_duel_' + actor + '_wait_' + lang + '.webp';
   if (actor === 'bifang' && kind === 'big') return ultimateTitle('weiyan',lang);
-  if (lang === 'en' || lang === 'ja') return '../../i18n/lettering/duel_' + actor + '.svg#' + kind + '-' + lang;
+  if (lang === 'en' || lang === 'ja') return '../../../i18n/lettering/duel_' + actor + '.svg#' + kind + '-' + lang;
   return 'ui/ult-gallery/title_duel_' + actor + '_' + kind + '_zh-Hant.webp';
 }
 
@@ -48,7 +48,7 @@ function titleImage(actor,kind) {
 }
 
 export function moveSource(actor, kind) {
-  const path = kind === 'wait' ? 'runtime/' + movePath(actor) : 'review/strikes/' + actor + '-' + kind;
+  const path = kind === 'wait' ? 'runtime/pic/' + movePath(actor) : 'runtime/pic/strikes/' + actor + '-' + kind;
   return 'assets/' + path + '.webp';
 }
 

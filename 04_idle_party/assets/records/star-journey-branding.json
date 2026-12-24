@@ -2,7 +2,7 @@
   {
     "use": "icon",
     "source": "04_idle_party/assets/source/pic/branding/star-journey-icon.png",
-    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-icon.webp",
+    "runtime": "04_idle_party/assets/_alternate/runtime/pic/branding/star-journey-icon.webp",
     "pixels": [
       1254,
       1254
@@ -29,7 +29,7 @@
   {
     "use": "logo",
     "source": "04_idle_party/assets/source/pic/branding/star-journey-logo.png",
-    "runtime": "04_idle_party/assets/runtime/pic/branding/star-journey-logo.webp",
+    "runtime": "04_idle_party/assets/_alternate/runtime/pic/branding/star-journey-logo.webp",
     "pixels": [
       2206,
       713
@@ -64,8 +64,8 @@
       1254
     ],
     "display_variants": [
-      "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-48.png",
-      "04_idle_party/assets/runtime/pic/branding/star-journey-locket-icon-180.png"
+      "04_idle_party/assets/_alternate/runtime/pic/branding/star-journey-locket-icon-48.png",
+      "04_idle_party/assets/_alternate/runtime/pic/branding/star-journey-locket-icon-180.png"
     ]
   },
   {

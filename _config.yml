@@ -5,60 +5,30 @@ exclude:
   - assets/source
   - assets/records
   - game-library
-  - tools/scene-review
-  - 02_brave_guy/assets/source/pic/scene
-  - 02_brave_guy/assets/source/pic/cinematics
-  - 03_endless_war/assets/source
-  - 04_idle_party/assets/source
   - 03_endless_war/artbook
   - _archive
   - 02_brave_guy/assets/_alternate/stage-map-review
   - 02_brave_guy/assets/_alternate/audio-unused
   - 02_brave_guy/assets/_alternate/recovered-art
-  - 03_endless_war/assets/records/opening_verse1
   - 03_endless_war/data/story/cg-scripts.json
   - 03_endless_war/i18n/story.zh-Hant.json
-  - 03_endless_war/assets/records/ar051_foe_ui_v3/foe-ui-sources.zip
-  - 03_endless_war/assets/records/ar051_ground_fx/native-masters.zip
-  - 03_endless_war/assets/records/ar040_pause_combat_ui/editable.zip
-  # Static production contact sheets remain accessible from the immutable Git archive.
-  - 03_endless_war/assets/records/ar050_stage_keyart/stage-overview.png
-  - 03_endless_war/assets/records/ar051_enemy_fx/keyframes.png
-  - 03_endless_war/assets/records/ar040_worldmap_review/worldmap-overview.png
-  - 03_endless_war/assets/records/ar040_blessing_review/blessing-overview.png
-  # Memory Crash ships the lightweight copies under assets/runtime/video; keep masters in Git only.
-  - 01_memory_crash/assets/source/video
-  # Keep production runtime assets; these are editable concept/character references and unused skill masters.
-  - 02_brave_guy/assets/source/pic/concept
-  - 02_brave_guy/assets/source/pic/sheet
   - 02_brave_guy/assets/_alternate/character-skills/source
-  # 2026-12-12: exclude editable originals and reference-only assets after runtime path audit.
-  - "02_brave_guy/assets/source/pic/titles"
-  - "02_brave_guy/assets/source/pic/transform"
-  - "02_brave_guy/assets/source/pic/ui"
-  - "02_brave_guy/assets/source/pic/reference"
-  - "02_brave_guy/assets/source/pic/expressions"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding01_banner_01.png"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding02_braveguy_closeup.jpg"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding04_icon_01.png"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding06_keyart_landscape_recovered.jpg"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding07_keyart_portrait_recovered.jpg"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding09_logo_01_review_v1.png"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding10_logo_ja.png"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding11_menu_keyart_01.png"
-  - "02_brave_guy/assets/source/pic/branding/brave_guy_branding12_menu_keyart_portrait_01.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_skill04_勇氣推掌_掌心.svg"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui18_功能按鈕圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui19_勇氣寶石.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui20_勇氣超人技能圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui24_小天使五點結界.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui29_普攻按鈕圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui32_語系地球.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui35_鎖定治療圖集.png"
-  - "02_brave_guy/assets/source/pic/icons/brave_guy_ui36_閃避變身按鈕圖集.png"
   - "03_endless_war/assets/_alternate/ar051_foe_status_illustrations_v2/status-illustrations-v2.zip"
   - "02_brave_guy/assets/_alternate/campus-route"
   - "02_brave_guy/assets/runtime/stage-art/BraveGuy_Toon_Actions.glb"
+  # Every game follows one layout: only assets/runtime ships; masters, records, tools and server code stay in Git.
+  - 01_memory_crash/assets/source
+  - 01_memory_crash/assets/records
+  - 01_memory_crash/tools
+  - 02_brave_guy/assets/source
+  - 02_brave_guy/assets/records
+  - 02_brave_guy/tools
+  - 03_endless_war/assets/source
+  - 03_endless_war/assets/records
+  - 03_endless_war/tools
+  - 04_idle_party/assets/source
+  - 04_idle_party/assets/records
+  - 04_idle_party/tools
+  - 04_idle_party/server
+  - 04_idle_party/ops
+  - tools

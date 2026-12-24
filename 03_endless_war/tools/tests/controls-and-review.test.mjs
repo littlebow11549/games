@@ -52,14 +52,14 @@ test('評測按劇本排序接齊 24 幕、六戰，大招只供獨立試播或�
   assert.ok(chapters.every(c => !c.ult));
   const keys = [...heroes.map(h => heroUltArtKey(h.id)), 'divine'];
   assert.deepEqual([...keys, 'summon_zhuyan'].sort(), Object.keys(ULT_STYLE).sort());
-  assert.equal(readFileSync(new URL('../../assets/runtime/cg/cg03.webp', import.meta.url)).toString('ascii',8,12),'WEBP');
+  assert.equal(readFileSync(new URL('../../assets/runtime/pic/cg/cg03.webp', import.meta.url)).toString('ascii',8,12),'WEBP');
   for (const h of heroes.filter(h => h.idColor)) assert.equal(ULT_STYLE[heroUltArtKey(h.id)][3], h.idColor);
   const extra = readJson('data/story/review.zh-Hant.json');
   assert.deepEqual(extra.cgs.map(c=>c.cg), [20,21,22,23,24]);
   for (const cg of extra.cgs) {
     assert(cg.hidden);
     for (const line of cg.lines) assert(extra.text[line.key]);
-    const path = new URL('../../assets/review/chapters/cg'+cg.cg+'.webp', import.meta.url);
+    const path = new URL('../../assets/runtime/pic/chapters/cg'+cg.cg+'.webp', import.meta.url);
     const file = readFileSync(path);
     assert.equal(file.toString('ascii',8,12), 'WEBP');
     assert(file.length <= 2600000);
@@ -78,7 +78,7 @@ test('六張招式藝術字對應繁中原文，與衛焰核准圖及英日文�
     assert.equal(zh[key], name);
     assert.notEqual(en[key], name);
     assert.notEqual(ja[key], name);
-    const png = readFileSync(new URL('../../assets/runtime/ui/ult-gallery/title_' + id + '_zh-Hant.png', import.meta.url));
+    const png = readFileSync(new URL('../../assets/runtime/pic/ui/ult-gallery/title_' + id + '_zh-Hant.png', import.meta.url));
     assert.equal(png.toString('ascii', 1, 4), 'PNG');
     assert.ok([761,775].includes(png.readUInt32BE(16)));
     assert.equal(png.readUInt32BE(20), 316);

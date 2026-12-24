@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { readJson } from './helpers.mjs';
-const asset = file => readFileSync(new URL('../../assets/runtime/ui/ult-gallery/'+file, import.meta.url));
+const asset = file => readFileSync(new URL('../../assets/runtime/pic/ui/ult-gallery/'+file, import.meta.url));
 test('六名守護靈與五組合力技有圖、有繁中原字稿、英日有譯名', () => {
   const heroes = readJson('data/combat/heroes.json').heroes;
   const bonds = readJson('data/combat/resonance.json').bonds.list;
@@ -44,9 +44,9 @@ test('評測先提示暗號，救我台詞保留到決戰後，所有立繪與 C
   for (const motive of ['白崇','手套','神界','逆熵']) assert.ok(reveal.includes(motive));
   for (const line of storyLines([...city.scenes,...city.ending,...final.scenes,...final.ending])) {
     assert.notEqual(t(line.key),line.key);
-    const path = line.img.startsWith('mirror_') || Number(line.img.slice(2)) >= 20 ? 'review/chapters/' : 'runtime/cg/';
+    const path = line.img.startsWith('mirror_') || Number(line.img.slice(2)) >= 20 ? 'runtime/pic/chapters/' : 'runtime/pic/cg/';
     assert.ok(existsSync(new URL('../../assets/'+path+line.img+'.webp',import.meta.url)));
-    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)));
+    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/pic/portraits/'+line.portrait+'.webp',import.meta.url)));
   }
 });
 
@@ -81,8 +81,9 @@ test('片尾六張圖、獨立感謝句與 28.8 秒曲長', () => {
   assert.equal(cueSeconds.length,8);
   assert.equal(cueSeconds.at(-1),28.8);
   assert.equal(endingPlates.length,6);
-  for (const file of ['last-train.mp3',...endingPlates]) {
-    assert.ok(existsSync(new URL('../../assets/review/mirror/'+file,import.meta.url)));
+  assert.ok(existsSync(new URL('../../assets/runtime/audio/music/last-train.mp3',import.meta.url)));
+  for (const file of endingPlates) {
+    assert.ok(existsSync(new URL('../../assets/runtime/pic/mirror/'+file,import.meta.url)));
   }
 });
 
@@ -98,8 +99,8 @@ test('五場巨獸戰有獨立戰中段落，喚醒和墜落留到戰後',async 
     for (const line of [...storyLines(scenes),...mid,...storyLines(ending)]) {
       assert.notEqual(t(line.key),line.key);
       const folder=line.img.startsWith('keyart_')?'bg':'cg';
-      assert.ok(existsSync(new URL('../../assets/runtime/'+folder+'/'+line.img+'.webp',import.meta.url)));
-      if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)));
+      assert.ok(existsSync(new URL('../../assets/runtime/pic/'+folder+'/'+line.img+'.webp',import.meta.url)));
+      if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/pic/portraits/'+line.portrait+'.webp',import.meta.url)));
     }
     const aftermath=['','cg06','cg08','cg11','cg14','cg18'][n];
     assert.ok(!scenes.includes(aftermath) && ending.includes(aftermath));
@@ -156,7 +157,7 @@ test('帝江先展翼壓境，再奪走隊友，最後天光才能降下', async
   const {text} = readJson('data/story/review.zh-Hant.json');
   for (const [name,line,ms] of mirrorShots) {
     const path = name.startsWith('loss') ? 'mirror/'+name+'.png' : 'chapters/mirror_'+name+'.webp';
-    assert.ok(existsSync(new URL('../../assets/review/'+path,import.meta.url)),path);
+    assert.ok(existsSync(new URL('../../assets/runtime/pic/'+path,import.meta.url)),path);
     assert.ok(text['mirror.'+line] && ms >= 3000);
   }
   const beforeDuel = mirrorShots.slice(0,mirrorShots.findIndex(([id]) => id==='loss0'))
@@ -185,8 +186,8 @@ test('相柳戰後六節劇情依序播放 CG09–19，戰中插段各一次，�
   for (const line of storyLines(scenes)) {
     assert.notEqual(t(line.key),line.key);
     const folder = line.img.startsWith('keyart_') ? 'bg' : 'cg';
-    assert.ok(existsSync(new URL('../../assets/runtime/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
-    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/portraits/'+line.portrait+'.webp',import.meta.url)),line.portrait);
+    assert.ok(existsSync(new URL('../../assets/runtime/pic/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
+    if (line.portrait) assert.ok(existsSync(new URL('../../assets/runtime/pic/portraits/'+line.portrait+'.webp',import.meta.url)),line.portrait);
   }
 });
 
@@ -243,7 +244,7 @@ test('全篇含港口同伴、失憶代價、三幅新插圖、雙結局，港�
   }
   for (const line of [...lines,...storyLines(['restoration'])]) {
     assert.notEqual(t(line.key),line.key);
-    const folder = /^(mirror_|cg2[0-4])/.test(line.img) ? 'review/chapters' : line.img.startsWith('keyart_') ? 'runtime/bg' : 'runtime/cg';
+    const folder = /^(mirror_|cg2[0-4])/.test(line.img) ? 'runtime/pic/chapters' : line.img.startsWith('keyart_') ? 'runtime/pic/bg' : 'runtime/pic/cg';
     assert.ok(existsSync(new URL('../../assets/'+folder+'/'+line.img+'.webp',import.meta.url)),line.img);
   }
 });
@@ -296,7 +297,7 @@ test('十關出發理由、迷宮遭遇、六人歸一與鏡淵呼應都有演�
     for (const l of storyLines(ids)) {
       seen.add(l.img);
       assert.notEqual(t(l.key),l.key);
-      const folder = /^(mirror_|cg2[0-4]$)/.test(l.img) ? 'review/chapters' : l.img.startsWith('keyart_') ? 'runtime/bg' : 'runtime/cg';
+      const folder = /^(mirror_|cg2[0-4]$)/.test(l.img) ? 'runtime/pic/chapters' : l.img.startsWith('keyart_') ? 'runtime/pic/bg' : 'runtime/pic/cg';
       assert.ok(existsSync(new URL('../../assets/'+folder+'/'+l.img+'.webp',import.meta.url)));
     }
   }
@@ -392,7 +393,7 @@ test('鏡淵覺醒由睜眼接畢方顯形，只在顯形一刻使用最強震�
   assert.deepEqual(lines.slice(index,index+3).map(l=>l.img), ['mirror_ignition','mirror_sunburst','mirror_sunburst']);
   assert.equal(storyCues[lines[index].key].sound,'story_breath_m');
   assert.deepEqual(Object.keys(storyCues).filter(k=>storyCues[k].impact==='awakening'),[lines[index+1].key]);
-  for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/review/chapters/'+img+'.webp',import.meta.url)));
+  for (const {img} of lines.slice(index,index+2)) assert.ok(existsSync(new URL('../../assets/runtime/pic/chapters/'+img+'.webp',import.meta.url)));
 });
 
 test('諸神降臨到破鏡延續天光，單獨預覽時才起播，決戰切至戰神頌', async () => {

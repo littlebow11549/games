@@ -28,7 +28,7 @@ export class FoeOverlays {
       const missing = Object.entries(FILES).filter(([key]) => !this.images.has(key));
       this.loading = Promise.allSettled(missing.map(async ([key, name]) => {
         const image = new Image();
-        image.src = `assets/runtime/ui/foe/${name}.png?v=${globalThis.EW.VERSION}`;
+        image.src = `assets/runtime/pic/ui/foe/${name}.png?v=${globalThis.EW.VERSION}`;
         await image.decode();
         this.images.set(key, image);
       })).finally(() => { this.loading = null; });

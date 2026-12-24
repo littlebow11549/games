@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 const base = fileURLToPath(new URL('../../assets/',import.meta.url));
 const sheet = base + 'source/pic/cinematics/endless_war_cg';
 function split(source, name, crop) {
-  const output = base+'review/mirror/'+name+'.png';
+  const output = base+'runtime/pic/mirror/'+name+'.png';
   const opts = [source, '-crop',crop,'+repage'];
   execFileSync('convert', [...opts,'-strip','PNG32:'+output]);
   const rgba = input => execFileSync('convert',[...input,'-depth','8','rgba:-'],{maxBuffer:5000000});

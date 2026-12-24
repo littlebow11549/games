@@ -2,7 +2,7 @@
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
-const plain = path => /^(css\/.*\.svg|assets\/review\/items\/|assets\/runtime\/(audio|fonts)\/)/.test(path);
+const plain = path => /^(css\/.*\.svg|assets\/runtime\/pic\/items\/|assets\/runtime\/(audio|fonts)\/)/.test(path);
 
 export function decodeAhead(sources) {
   if (typeof Image === 'undefined') return Promise.resolve();

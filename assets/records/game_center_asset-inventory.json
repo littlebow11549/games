@@ -30,7 +30,7 @@
     "bytes": 2112559
   },
   {
-    "path": "assets/runtime/pic/game_center_branding08_endless_war_dawn_420.webp",
+    "path": "assets/_alternate/runtime/pic/game_center_branding08_endless_war_dawn_420.webp",
     "status": "保留・目前未載入",
     "references": [],
     "sha256": "fcf4b329bed2a6244adb3e86cb5dcc2f4f9bc261e2ce85fa261b1cee2771cbb0",
@@ -44,14 +44,14 @@
     "bytes": 2100174
   },
   {
-    "path": "assets/runtime/pic/game_center_branding10_endless_war_mountain_420.webp",
+    "path": "assets/_alternate/runtime/pic/game_center_branding10_endless_war_mountain_420.webp",
     "status": "保留・目前未載入",
     "references": [],
     "sha256": "c2ddbe4662faad125a7d620a303e2896cec5058847b30a108cd30fac7db549a7",
     "bytes": 192552
   },
   {
-    "path": "assets/runtime/pic/game_center_branding10_endless_war_wave_420.webp",
+    "path": "assets/_alternate/runtime/pic/game_center_branding10_endless_war_wave_420.webp",
     "status": "保留・目前未載入",
     "references": [],
     "sha256": "35d14770a9479d47038a46b1ba5008cd0a13a581f0cbdb5de6302fab119de578",
@@ -65,7 +65,7 @@
     "bytes": 1937693
   },
   {
-    "path": "assets/runtime/pic/game_center_branding11_endless_war_energy_420.webp",
+    "path": "assets/_alternate/runtime/pic/game_center_branding11_endless_war_energy_420.webp",
     "status": "保留・目前未載入",
     "references": [],
     "sha256": "906c7bd1763d170b925e0ff2a604fe9712601c905b4f9f42cb9c003d8b62a9f2",
@@ -79,7 +79,7 @@
     "bytes": 2130501
   },
   {
-    "path": "assets/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp",
+    "path": "assets/_alternate/runtime/pic/game_center_branding12_endless_war_weiyan_420.webp",
     "status": "保留・目前未載入",
     "references": [],
     "sha256": "6b0dffcbf8682d6f54e32df1ee9a9160563921eea24912a25a1327aa7a87a06a",

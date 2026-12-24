@@ -115,7 +115,7 @@ async function render(id,title,lang='zh-Hant') {
  <use href="#name" x="-6" y="-9" fill="#ffffff" stroke="#ffffff" stroke-width="5"/>
  <use href="#name" y="3" fill="url(#face)" stroke="url(#face)" stroke-width="0"/>
  </g></svg>`;
- const file=root+'/assets/runtime/ui/ult-gallery/title_duel_'+id+'_'+lang+'.webp';
+ const file=root+'/assets/runtime/pic/ui/ult-gallery/title_duel_'+id+'_'+lang+'.webp';
  await require('sharp')(Buffer.from(svg)).resize(width/4).webp({lossless:true}).toFile(file);
 }
 if (localized) {

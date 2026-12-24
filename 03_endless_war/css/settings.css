@@ -18,7 +18,7 @@
   margin:0; padding:0 0 4px var(--pad); max-width:none; width:100%;
   min-height:clamp(82px,13dvh,122px); border:0;
   background:
-    url(../assets/review/items/loot.webp) 90% 46% / min(45%,clamp(110px,20dvh,180px)) auto no-repeat,
+    url(../assets/runtime/pic/items/loot.webp) 90% 46% / min(45%,clamp(110px,20dvh,180px)) auto no-repeat,
     linear-gradient(105deg,#080e20 4%,#091327e0 26%,transparent 59%),
     radial-gradient(ellipse at 74% 55%,#fff2a4 2%,#ffb03ec7 15%,transparent 42%),
     linear-gradient(151deg,transparent 41%,#ffac3844 45%,#ffe797 45.5%,transparent 46% 68%,#f5c264 69%,transparent 70%),

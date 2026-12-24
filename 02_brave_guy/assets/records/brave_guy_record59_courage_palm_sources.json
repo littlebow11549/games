@@ -14,8 +14,8 @@
       "sha256": "07d61fa1141597a9030b7d54af604dcd14b05d4e079bcedafd29c8d9320d37df"
     },
     {
-      "path": "02_brave_guy/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
-      "origin": "dist/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
+      "path": "02_brave_guy/assets/runtime/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
+      "origin": "dist/assets/runtime/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp",
       "role": "正式交付",
       "description": "凡人型態 Q 招式的單格透明圖，沿用圖集外圈，全圖可見邊界 x=22..409、y=14..407。",
       "bytes": 86312,
@@ -56,8 +56,8 @@
       "sha256": "5b1b94293de6f85437a9f2c47c30a83626d3f76bf805f5b867f69c84545220b5"
     },
     {
-      "path": "02_brave_guy/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
-      "origin": "dist/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
+      "path": "02_brave_guy/assets/runtime/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
+      "origin": "dist/assets/runtime/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp",
       "role": "正式交付",
       "description": "1536 × 220 無損 WebP；三欄共用一張圖，不依賴裝置字型。",
       "bytes": 220280,
@@ -87,8 +87,8 @@
   ],
   "sharedReferences": [
     {
-      "path": "02_brave_guy/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
-      "origin": "dist/assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
+      "path": "02_brave_guy/assets/runtime/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
+      "origin": "dist/assets/runtime/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
       "role": "共用參考",
       "description": "母圖為三列三欄，每格 418 × 418；左上首格取框；既有變身 Q 使用第一列第三格。",
       "bytes": 1139362,
@@ -100,8 +100,8 @@
       "mode": "RGBA"
     },
     {
-      "path": "02_brave_guy/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
-      "origin": "dist/assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
+      "path": "02_brave_guy/assets/runtime/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
+      "origin": "dist/assets/runtime/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
       "role": "共用參考",
       "description": "取原始第一列區域 [0, 0, 1536, 220] 的透明度與字面，變身後的勇氣衝拳維持使用本列。",
       "bytes": 1948288,

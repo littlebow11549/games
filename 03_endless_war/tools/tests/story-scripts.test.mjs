@@ -27,7 +27,7 @@ test('每筆 2~4 句，key 有文字，字數合規，說話者與立繪合法',
         // 沈霆以夔的形態說話，這一格有獨立立繪。
         assert.equal(l.speaker, 'shenting');
         assert.equal(l.portrait, 'portrait_kui');
-        assert.ok(fs.existsSync(new URL('assets/runtime/portraits/portrait_kui.webp', root)));
+        assert.ok(fs.existsSync(new URL('assets/runtime/pic/portraits/portrait_kui.webp', root)));
       } else if (l.portrait) {
         const m = l.portrait.match(/^portrait_(\w+)_(\w+)$/);
         assert.ok(m && m[1] === l.speaker && PLAYABLE.includes(m[1]) && EXPR.includes(m[2]), `${l.key} portrait`);
@@ -58,7 +58,7 @@ test('劇情時點（STORY_FLOW／STORY_BEATS）都對得到腳本、timing 與�
     const c = byNo(id); assert.ok(c, `${id} 沒有腳本`);
     assert.equal(c.stage, stage, `${id} stage`); assert.equal(c.timing, timing, `${id} timing`); ids.push(id);
   }
-  for (const id of ids) assert.ok(fs.existsSync(new URL(`assets/runtime/cg/${id}.webp`, root)), `${id}.webp 不存在`);
+  for (const id of ids) assert.ok(fs.existsSync(new URL(`assets/runtime/pic/cg/${id}.webp`, root)), `${id}.webp 不存在`);
   assert.deepEqual(STORY_BEATS['1-2'], { boss_intro: ['cg03'], boss_mid: ['cg04', 'cg05'], boss_awaken: ['cg06'] });
 });
 
@@ -82,7 +82,7 @@ test('評測插敘逐句配圖，敲管不用學院圖，異獸依登場時機�
     [id, lines.map(([, , , override]) => override || scene)]));
   for (const image of new Set(Object.values(art).flat())) {
     const folder = image.startsWith('keyart_') ? 'bg' : 'cg';
-    assert.ok(fs.existsSync(new URL('assets/runtime/' + folder + '/' + image + '.webp', root)), image);
+    assert.ok(fs.existsSync(new URL('assets/runtime/pic/' + folder + '/' + image + '.webp', root)), image);
   }
   assert.equal(art.pipe[1], 'cg03_listen');
   assert.equal(art.reply[2], 'cg03_reply');
@@ -117,7 +117,7 @@ test('院長在揭曉前維持人形，面具破裂後才改用後段立繪', as
   const final = storyLines(['cg22','cg23']).filter(l => l.speaker === 'sijing');
   assert.deepEqual(final.map(l => l.portrait), ['portrait_sijing_true','portrait_sijing_true']);
   for (const form of ['dean','mirror','true']) {
-    assert.ok(fs.existsSync(new URL('assets/runtime/portraits/portrait_sijing_' + form + '.webp', root)));
+    assert.ok(fs.existsSync(new URL('assets/runtime/pic/portraits/portrait_sijing_' + form + '.webp', root)));
   }
 });
 
@@ -147,7 +147,7 @@ test('全章、回合插敘與真結局逐句對應發言者，旁白留原畫',
     const file = portraitSource(line);
     if (line.speaker==='narration') assert.equal(file,null);
     else {
-      assert.ok(file && fs.existsSync(new URL('assets/runtime/portraits/'+file+'.webp',root)),line.key);
+      assert.ok(file && fs.existsSync(new URL('assets/runtime/pic/portraits/'+file+'.webp',root)),line.key);
       if (line.speaker === 'sijing' && line.img === 'cg21') assert.equal(file,'portrait_sijing_mask');
     }
   }
@@ -198,7 +198,7 @@ test('鏡淵五區與鐘樓各有對應畫面，倒流全景只在開場連用�
   }
   for (const stage of ['5-2','6-1']) {
     assert.equal(KEYART[stage], 'bg/keyart_'+stage+'_brief.webp');
-    assert.ok(fs.existsSync(new URL('assets/runtime/'+KEYART[stage],root)));
+    assert.ok(fs.existsSync(new URL('assets/runtime/pic/'+KEYART[stage],root)));
   }
-  for (let i=1;i<=19;i++) assert.ok(fs.existsSync(new URL('assets/runtime/cg/hd/cg'+String(i).padStart(2,'0')+'.webp',root)));
+  for (let i=1;i<=19;i++) assert.ok(fs.existsSync(new URL('assets/runtime/pic/cg/hd/cg'+String(i).padStart(2,'0')+'.webp',root)));
 });

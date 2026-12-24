@@ -13,17 +13,17 @@ export const ULT_STYLE = {
   divine:   [158, -34, 0, '#ff5230', '#bf0023', '#ffb322', '#fffed3'],
 };
 
-// Paths are relative to assets/runtime, including the localized SVG sheets.
+// Paths are relative to assets/runtime/pic, including the localized SVG sheets.
 // Keep the cache key before the fragment so the browser selects the right card.
 export function titleURL(file) {
   const [path, fragment] = file.split('#');
-  return 'assets/runtime/' + path + '?v=' + (globalThis.EW?.VERSION ?? '0') + (fragment ? '#' + fragment : '');
+  return 'assets/runtime/pic/' + path + '?v=' + (globalThis.EW?.VERSION ?? '0') + (fragment ? '#' + fragment : '');
 }
 
 export function ultimateTitle(key, lang) {
   if (lang === 'en' || lang === 'ja') {
     const actor = key.startsWith('bond_') ? key.split('_')[1] : key;
-    return '../../i18n/lettering/title_' + actor + '.svg#' + key + '-' + lang;
+    return '../../../i18n/lettering/title_' + actor + '.svg#' + key + '-' + lang;
   }
   return 'ui/ult-gallery/title_' + key + '_zh-Hant.png';
 }

@@ -6,7 +6,7 @@ const THREE=await import('three');
 const {bellCasting}=await import('../../js/world/mirror-bell.js');
 
 test('6-1 bell is centred on a complete mask, with continuous UVs and a separate crown register',()=>{
-  const png=readFileSync(new URL('../../assets/review/mirror/bell-taotie.png',import.meta.url));
+  const png=readFileSync(new URL('../../assets/runtime/pic/mirror/bell-taotie.png',import.meta.url));
   const width=png.readUInt32BE(16), height=png.readUInt32BE(20);
   assert.equal(width,height);
   assert.ok(width>=1024);

@@ -13,7 +13,7 @@ export function attachKaijuCity(slug, slot) {
   const mats = [], geos = [], textures = [];
   let canvas, renderer, scene, camera, w = 0, h = 0, closed = false;
   const url = file => {
-    const u = new URL(`../../assets/runtime/bg/kaiju01/${file}`, import.meta.url);
+    const u = new URL(`../../assets/runtime/pic/bg/kaiju01/${file}`, import.meta.url);
     u.search = new URL(import.meta.url).search;
     return u.href;
   };

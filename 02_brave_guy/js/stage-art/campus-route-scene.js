@@ -1,10 +1,10 @@
 import * as T from '../../vendor/three/three.module.min.js';
-import {campusLayout,mapPoint,mapScale,pitch} from './campus-route-layout.js';
+import {campusLayout,mapPoint,mapScale,pitch} from './campus-route-layout.js?v=20261224assets';
 import {campusAmbient} from './campus-route-ambient.js';
-import {stageProgress} from './mesh-batch.js?v=20261204campusmap';
+import {stageProgress} from './mesh-batch.js?v=20261224assets';
 
 // Positions remain in the coordinate system of the approved 1122 × 1402 route painting.
-import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261208terrain';
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261224assets';
 
 const tileWidth=561, tileHeight=701, gutter=16;
 const tiles=[['nw',0,0],['ne',1,0],['sw',0,1],['se',1,1]];

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic, noise-free replacement cues selected by the saved spectral audit.
-Keep original media, write PCM masters under source/sfx/clean, update all aliases.
+Keep original media, write PCM masters under runtime/audio/sfx/clean, update all aliases.
 Spectral screening is not a substitute for the user's listening review.
 """
 import json, math, wave, hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 ROOT=Path(__file__).resolve().parents[1]; GAME=ROOT/'02_brave_guy'; SR=44100
-OUT=GAME/'assets/source/sfx/clean';OUT.mkdir(exist_ok=True)
+OUT=GAME/'assets/runtime/audio/sfx/clean';OUT.mkdir(exist_ok=True)
 rows=json.loads((ROOT/'docs/reports/2026-11-16-sfx-before.json').read_text())
 manifest=GAME/'assets/manifest.json'; m=json.loads(manifest.read_text()); changes=[]
 def voice(d, f, end=None):

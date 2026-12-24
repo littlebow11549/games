@@ -365,7 +365,7 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 - 每關勝利與結局群眾演出疊播；6.5／12 秒間隔限制重疊，重試及回標題停止殘音。兩檔全音量疊加峰值 -3.9 dBFS，遊戲另經音效主音量及 limiter。
 
 ## 2026-11-15 勝利圖片與無損配送
-沿用既有 tf_pose、tf_glove 與Boss分鏡作6秒勝利漫畫演出。75張來源圖的原生尺寸無損WebP副本放在 `runtime/lossless/pic/`，不是新美術；`records/brave_guy_record06_report.json` 記錄來源SHA、尺寸、大小與RGBA逐像素驗證，`../tools/compress_runtime.py` 可重建。CSS／Canvas／貼圖與預載清單共同使用配送版，原圖不刪除、不改動。完整交接見 `docs/handoffs/2026-11-15-game02-victory-comic-fast.md`。
+沿用既有 tf_pose、tf_glove 與Boss分鏡作6秒勝利漫畫演出。75張來源圖的原生尺寸無損WebP副本放在 `runtime/pic/`，不是新美術；`records/brave_guy_record06_report.json` 記錄來源SHA、尺寸、大小與RGBA逐像素驗證，`../tools/compress_runtime.py` 可重建。CSS／Canvas／貼圖與預載清單共同使用配送版，原圖不刪除、不改動。完整交接見 `docs/handoffs/2026-11-15-game02-victory-comic-fast.md`。
 
 ## 2026-11-16 圖片過場修訂
 - `source/pic/cinematics/victory_*.png`：13張各三鏡，勇氣超人實際命中及擊倒對應Boss。初次登場原圖保留。
@@ -377,16 +377,16 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 
 ## 2026-11-16 錢經理專屬過場增補
 
-3-6職場版沿CHARACTERS §8，不復用校園服裝圖。新增source/pic/cinematics/boss_qianBiz_storyboard.png及victory_qianBiz.png，皆原生1024×1536三鏡；runtime/lossless/pic/cinematics/同名WebP為逐像素一致無損配送，原PNG保留。來源、壓縮、自審見source/brave_guy_record46_qian_biz_films_review.json，接線交接見docs/handoffs/2026-11-16-game02-qian-biz-films.md。
+3-6職場版沿CHARACTERS §8，不復用校園服裝圖。新增source/pic/cinematics/boss_qianBiz_storyboard.png及victory_qianBiz.png，皆原生1024×1536三鏡；runtime/pic/cinematics/同名WebP為逐像素一致無損配送，原PNG保留。來源、壓縮、自審見source/brave_guy_record46_qian_biz_films_review.json，接線交接見docs/handoffs/2026-11-16-game02-qian-biz-films.md。
 
 ## 2026-11-16 假忙森主管專屬過場
-新增source/pic/cinematics/boss_jiamangKing_storyboard.png及victory_jiamangKing.png，原生1024×1536三鏡，runtime/lossless/pic/cinematics同名WebP為逐像素一致無損配送。來源／自審／壓縮記錄見source/brave_guy_record16_jiamang_films_review.json；不再借用加班鬼王圖。
+新增source/pic/cinematics/boss_jiamangKing_storyboard.png及victory_jiamangKing.png，原生1024×1536三鏡，runtime/pic/cinematics同名WebP為逐像素一致無損配送。來源／自審／壓縮記錄見source/brave_guy_record16_jiamang_films_review.json；不再借用加班鬼王圖。
 
 ## 2026-11-16 清脆 UI 音效 v3
 原創合成 source/sfx/sfx_ui_{tap,confirm,back}_crisp_v3.wav：44.1kHz/16-bit/mono，115/205/145ms，峰值 -4dBFS，合計 41,144 bytes。規格見 records/brave_guy_record52_ui_crisp_v3.json；重建 tools/make_ui_crisp.py。manifest 四個 UI 鍵接線，其餘音樂與音效保留。
 
 ## 2026-11-16 開場清晰原圖配送
-沿用 source/pic/concept/brave_guy_charactor02_小天使_正面.png 與 brave_guy_charactor03_小幹譙_正面.png，1254×1254 原生尺寸，以無損 WebP 配送至 runtime/lossless/pic/concept/。RGBA 逐像素一致，無新生圖或插值放大；來源與規格見 records/brave_guy_record19_opening_sharp_review.json。
+沿用 source/pic/concept/brave_guy_charactor02_小天使_正面.png 與 brave_guy_charactor03_小幹譙_正面.png，1254×1254 原生尺寸，以無損 WebP 配送至 runtime/pic/concept/。RGBA 逐像素一致，無新生圖或插值放大；來源與規格見 records/brave_guy_record19_opening_sharp_review.json。
 
 ## 2026-11-16 音效清理
 
@@ -394,7 +394,7 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 
 ## 2026-11-16 勇氣寶石變身按鈕
 
-使用者指定重繪：`source/pic/icons/brave_guy_ui19_勇氣寶石.png`，1254×1254 RGBA；`runtime/lossless/pic/icons/brave_guy_ui19_勇氣寶石.webp` 同尺寸逐像素一致。分類：操作UI／變身按鈕。替代紅圍巾圖示，舊圖保留。詳見 `../../docs/handoffs/2026-11-16-game02-courage-gem.md`。
+使用者指定重繪：`source/pic/icons/brave_guy_ui19_勇氣寶石.png`，1254×1254 RGBA；`runtime/pic/icons/brave_guy_ui19_勇氣寶石.webp` 同尺寸逐像素一致。分類：操作UI／變身按鈕。替代紅圍巾圖示，舊圖保留。詳見 `../../docs/handoffs/2026-11-16-game02-courage-gem.md`。
 
 ## 2026-11-16 對話點按音 v4
 `source/sfx/sfx_dialog_soft_v4.wav`：原創DSP，PCM16 mono 44.1kHz、85ms、峰值-19.94dBFS，無噪音層；manifest dialog_next接入。重建腳本 `../../tools/make_game02_dialog_soft.py`。其他v3音效及原對話檔保留。
@@ -430,7 +430,7 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 復用已歸檔勇氣寶石1254×1254母檔與無損WebP；小天使粉色心形、惡夢紫色菱形由playable-roster.css及角色HUD裝飾呈現，無新增圖片。PUA對話彈在pua-projectile.js以1536×384 Canvas重新繪製字形／向量框，非插值放大。詳見 ../../docs/handoffs/2026-11-20-game02-guest-burst-balance.md。
 
 ## 2026-11-20 小天使第三招新圖示
-使用者要求五點轟炸＋排斥結界，已參照現役guest_skill_atlas.png以image_gen生成獨立angel_guard_bombardment.png（1254×1254 RGBA），母檔位於02_brave_guy/assets/source/pic/icons/，runtime/lossless/pic/icons/下同名WebP逐像素無損。交付JSON：assets/records/brave_guy_record07_angel_guard_icon_delivery.json。CSS只替換小天使R；原圖集其他八區仍在使用。詳見docs/handoffs/2026-11-20-game02-angel-guard-bombardment.md。
+使用者要求五點轟炸＋排斥結界，已參照現役guest_skill_atlas.png以image_gen生成獨立angel_guard_bombardment.png（1254×1254 RGBA），母檔位於02_brave_guy/assets/source/pic/icons/，runtime/pic/icons/下同名WebP逐像素無損。交付JSON：assets/records/brave_guy_record07_angel_guard_icon_delivery.json。CSS只替換小天使R；原圖集其他八區仍在使用。詳見docs/handoffs/2026-11-20-game02-angel-guard-bombardment.md。
 
 
 ## 2026-11-20 廢棄視覺清理與職場補圖

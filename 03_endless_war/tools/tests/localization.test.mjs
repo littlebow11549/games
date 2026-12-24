@@ -20,7 +20,7 @@ for (const [id, [, dialog]] of Object.entries(city)) {
 const ids = [...Object.keys(city), ...Object.keys(extra).filter(k => Array.isArray(extra[k]) && k !== 'cgs'),
   ...[...base.cgs, ...extra.cgs].map(c => c.id.split('_')[0])];
 const tokens = s => (s.match(/\{\w+\}/g) ?? []).sort();
-const cues = lang => fs.readFileSync(path.join(ROOT, 'assets/review/mirror/restoration.' + lang + '.vtt'), 'utf8')
+const cues = lang => fs.readFileSync(path.join(ROOT, 'assets/runtime/video/mirror/restoration.' + lang + '.vtt'), 'utf8')
   .split(/\r?\n/).filter(s => s.includes('-->'));
 
 for (const lang of ['en','ja']) {

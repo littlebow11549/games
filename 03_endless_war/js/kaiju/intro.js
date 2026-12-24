@@ -58,7 +58,7 @@ export function cityIntro(game, bgm) {
   const shots = times.map((_, i) => {
     const img = new Image();
     img.alt = ''; img.draggable = false;
-    img.src = 'assets/runtime/bg/kaiju01/intro-' + (i+1) + '.webp?v=' + globalThis.EW.VERSION;
+    img.src = 'assets/runtime/pic/bg/kaiju01/intro-' + (i+1) + '.webp?v=' + globalThis.EW.VERSION;
     progress.append(document.createElement('i'));
     return img.decode().then(() => img, () => null);
   });

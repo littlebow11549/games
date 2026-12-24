@@ -25,7 +25,7 @@ export class GroundArt {
     this.loading = Promise.allSettled(Object.entries(DECALS).map(async ([kind, {file}]) => {
       if (this.textures.has(kind)) return;
       const pair = await Promise.allSettled(['', '_mask'].map(suffix =>
-        loader.loadAsync(`assets/runtime/fx/ground_${file}${suffix}.webp?v=${globalThis.EW?.VERSION ?? '0'}`)));
+        loader.loadAsync(`assets/runtime/pic/fx/ground_${file}${suffix}.webp?v=${globalThis.EW?.VERSION ?? '0'}`)));
       if (pair.some(result => result.status === 'rejected')) {
         for (const result of pair) if (result.status === 'fulfilled') result.value.dispose();
         return;

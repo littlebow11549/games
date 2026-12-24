@@ -76,13 +76,15 @@ NN_game/
 └── assets/
     ├── manifest.json            素材插槽表（models/audio/sfx 路徑；null=用程式佔位版）
     ├── *.md                     ASSETS.md、MODELS_3D.md 等需求與清單
-    ├── fonts/                   內嵌字型
     ├── source/                  原始高品質母檔（masters）
     │   ├── pic/ music/ sfx/ (video/)
     ├── records/                 交付紀錄、提示詞、檢查與新舊檔名對照
-    ├── runtime/                 遊戲實際載入的壓縮交付版（webp/ogg…）
+    ├── runtime/                 遊戲實際載入的交付版，只有這裡會發布
+    │   ├── pic/ audio/{music,sfx}/ video/ fonts/ models/ (stage-art/)
     └── _alternate/              備選：未使用素材＋歷史舊圖，統一收這裡
 ```
+
+遊戲程式只能載入 `assets/runtime/`。`source`、`records`、`_alternate`、`tools` 與後端程式都不發布。新增、搬移或改名素材後執行 `python3 tools/check_assets.py`，必須顯示 `Asset layout OK`；《無盡之戰》另執行 `node 03_endless_war/tools/art/asset-list.mjs` 重產預載清單。
 
 ### 歷史整理執行狀態（2026-11-19，已由2026-11-20交接取代）
 

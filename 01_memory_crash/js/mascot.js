@@ -1,7 +1,7 @@
 /* Eight-frame character playback; no game rules live in this controller. */
 (() => {
   'use strict';
-  const root='assets/source/pic/character/';
+  const root='assets/runtime/pic/character/';
   const clips={
     idle:{file:'memory_crash_charactor01_太空巴哥_idle.webp',fps:3,label:'Idle breathing'},
     happy:{file:'memory_crash_charactor01_太空巴哥_happy.webp',fps:8,label:'Happy'},

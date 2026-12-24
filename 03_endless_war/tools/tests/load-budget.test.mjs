@@ -33,7 +33,7 @@ test('一般圖片限 2 MiB，戰鬥專用的五張無損大招圖不得超過�
   const dir = path.join(ROOT, 'assets', 'runtime');
   if (!fs.existsSync(dir)) return;
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-  const gallery = path.join(dir, 'ui', 'ult-gallery');
+  const gallery = path.join(dir, 'pic', 'ui', 'ult-gallery');
   for (const name of combatOnly.keys()) assert.ok(fs.existsSync(path.join(gallery, name)), name);
   for (const f of walk(dir).filter((x) => /\.(png|webp|jpg)$/.test(x))) {
     const limit = combatOnly.get(path.relative(gallery, f)) ?? 2 * 1024 * 1024;

@@ -3,7 +3,7 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261218j52fx';
+  const VERSION = '20261224a1';
   const MODULES = [
     'main.js', 'ui/hex.js',
     'combat/review-fx.js', 'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/mirror-film.js', 'ui/ending.js', 'ui/ultimate.js',
@@ -29,7 +29,7 @@
   const imports = { three: new URL(`vendor/three/three.module.min.js?v=${VERSION}`, root).href };
   for (const m of MODULES) { const u = new URL(m, jsBase).href; imports[u] = `${u}?v=${VERSION}`; }
   document.write(`<script type="importmap">${JSON.stringify({ imports })}<\/script>`);
-  document.write(`<style id="art-vars">:root{${Object.entries(ART_CSS).map(([k, v]) => `--${k}:url("${new URL(`assets/runtime/${v}.png`, root).href}?v=${VERSION}")`).join(';')}}</style>`);
+  document.write(`<style id="art-vars">:root{${Object.entries(ART_CSS).map(([k, v]) => `--${k}:url("${new URL(`assets/runtime/pic/${v}.png`, root).href}?v=${VERSION}")`).join(';')}}</style>`);
   document.write(`<link rel="stylesheet" href="${new URL('css/game.css', root).href}?v=${VERSION}">`);
   document.write(`<link rel="stylesheet" href="${new URL('css/target-lock.css', root).href}?v=${VERSION}">`);
   document.write(`<link rel="stylesheet" href="${new URL('css/minimap.css', root).href}?v=${VERSION}">`);

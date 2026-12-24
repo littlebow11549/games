@@ -77,14 +77,14 @@ export class KaijuBattle {
     this.v.el.classList.toggle('still', this.reduce || matchMedia('(prefers-reduced-motion: reduce)').matches);
     const orb = new Image();
     orb.onload = () => this.v?.el.classList.add('orb-ready');
-    orb.src = 'assets/runtime/ui/kaiju_orb.webp?v=' + globalThis.EW.VERSION;
+    orb.src = 'assets/runtime/pic/ui/kaiju_orb.webp?v=' + globalThis.EW.VERSION;
     if (this.k.fakeTargets || this.data.shared.clash.orbWaves.length) {
       const trap = new Image();
       trap.onload = () => {
         this.v.el.style.setProperty('--trap-image', 'url("' + trap.src + '")');
         this.v.el.classList.add('trap-ready');
       };
-      trap.src = 'assets/runtime/ui/kaiju_trap.webp?v=' + globalThis.EW.VERSION;
+      trap.src = 'assets/runtime/pic/ui/kaiju_trap.webp?v=' + globalThis.EW.VERSION;
     }
     this.v.el.classList.add('painting');
     this.moveArt = {};
@@ -364,7 +364,7 @@ export class KaijuBattle {
       } else {
         const hero = new Image();
         hero.alt = ''; hero.draggable = false;
-        hero.src = 'assets/runtime/portraits/avatar_' + heroId + '.webp?v=' + globalThis.EW.VERSION;
+        hero.src = 'assets/runtime/pic/portraits/avatar_' + heroId + '.webp?v=' + globalThis.EW.VERSION;
         p.append(hero);
       }
       name.textContent = speaker; p.append(name, document.createTextNode(line)); box.append(p);
@@ -398,7 +398,7 @@ export class KaijuBattle {
       const b = document.createElement('button');
       {
         const icon = new Image(); icon.alt = '';
-        icon.src = 'assets/runtime/portraits/avatar_' + m.sh.support[kind].id + '.webp?v=' + globalThis.EW.VERSION;
+        icon.src = 'assets/runtime/pic/portraits/avatar_' + m.sh.support[kind].id + '.webp?v=' + globalThis.EW.VERSION;
         const key = document.createElement('kbd'); key.textContent = i + 1;
         b.append(icon, key);
       }

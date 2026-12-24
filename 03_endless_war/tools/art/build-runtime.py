@@ -132,7 +132,7 @@ for (iid, kind, src, dst, size, *rest) in items:
     elif kind == 'icon': im.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(dp, optimize=True)  # 128px 圖示：256 色調色盤（含 alpha），肉眼無差
     else: im.save(dp, optimize=True)
     b0, b1 = os.path.getsize(sp), os.path.getsize(dp); tb += b0; ta += b1
-    cat.append({'id': iid, 'kind': kind, 'runtime': 'assets/runtime/' + dst, 'source': 'assets/source/pic/' + src, 'px': list(im.size), 'bytesSource': b0, 'bytesRuntime': b1,
+    cat.append({'id': iid, 'kind': kind, 'runtime': 'assets/runtime/pic/' + dst, 'source': 'assets/source/pic/' + src, 'px': list(im.size), 'bytesSource': b0, 'bytesRuntime': b1,
                 'status': '待重畫（現版暫用）' if iid in PENDING else ('審稿預覽' if iid == 'cg_cg19' else '現役')})
 out = {'version': 1, 'note': '素材用途 ID 對照：runtime 路徑固定，GPT 重畫後以同名放進 assets/source/pic 並重跑 tools/art/build-runtime.py。',
        'pending': sorted(PENDING), 'totals': {'bytesSource': tb, 'bytesRuntime': ta}, 'items': cat}

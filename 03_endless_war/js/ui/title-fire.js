@@ -92,7 +92,7 @@ function mountLowerSparks(host, poster, variant, sync) {
       const sheet = this.sheet = new Image();
       sheet.decoding = 'async';
       sheet.onload = sync;
-      sheet.src = 'assets/runtime/ui/title-fx/' + asset + '.webp?v=' + (globalThis.EW?.VERSION || '');
+      sheet.src = 'assets/runtime/pic/ui/title-fx/' + asset + '.webp?v=' + (globalThis.EW?.VERSION || '');
     }
     const sheet = this.sheet;
     if (!sheet.complete || !sheet.naturalWidth) return;

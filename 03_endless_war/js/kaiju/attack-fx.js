@@ -69,7 +69,7 @@ export function createAttackFx(battle, actors) {
     for (const actor of new Set(actors)) for (const kind of (actor==='bifang' ? ['big','small'] : ['small','big'])) {
       const key = actor + '-' + kind, d = ATTACK_ATLASES[key];
       if (!d) continue;
-      const url = new URL('../../assets/runtime/fx/attack-pairs/' + key + '.webp', import.meta.url);
+      const url = new URL('../../assets/runtime/pic/fx/attack-pairs/' + key + '.webp', import.meta.url);
       url.search = new URL(import.meta.url).search;
       const image = new Image();
       if (key==='bifang-big') image.fetchPriority='high';

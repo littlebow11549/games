@@ -19,7 +19,7 @@ export function composition(slug, form) {
 async function read(name) {
   const img = new Image();
   img.alt=''; img.decoding='async';
-  img.src='assets/runtime/'+name+'.webp?v='+globalThis.EW.VERSION;
+  img.src='assets/runtime/pic/'+name+'.webp?v='+globalThis.EW.VERSION;
   await img.decode();
   return img;
 }

@@ -5,7 +5,7 @@ const sharp = require('sharp');
 const { buildCjk } = require('./courage-palm-cjk.cjs');
 
 async function build() {
-  const titles = path.resolve(__dirname, '../assets/runtime/lossless/pic/titles');
+  const titles = path.resolve(__dirname, '../assets/runtime/pic/titles');
   const official = path.join(titles, 'brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp');
   const source = path.join(__dirname, '../assets/source/pic/titles/brave_guy_dialogue04_勇氣推掌_爆框與英文字稿.svg');
   const output = process.argv[2] || path.join(titles, 'brave_guy_dialogue04_勇氣推掌_三語.webp');

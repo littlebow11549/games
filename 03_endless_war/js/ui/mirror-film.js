@@ -15,7 +15,7 @@ export async function playMirrorFilm(root, id, { reduce, signal, onCue }) {
   video.playsInline = true;
   video.disablePictureInPicture = true;
   video.muted = true;
-  video.src = 'assets/review/mirror/' + id + '-v2.mp4?v=' + globalThis.EW.VERSION;
+  video.src = 'assets/runtime/video/mirror/' + id + '-v2.mp4?v=' + globalThis.EW.VERSION;
   const caption = document.createElement('div');
   caption.className = 'mirror-subtitle';
   caption.setAttribute('aria-live','polite');

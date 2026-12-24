@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
-ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'02_brave_guy/assets/source/sfx'; MASTER=ROOT/'_archive/game02/sfx/2026-11-15'
+ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'02_brave_guy/assets/runtime/audio/sfx'; MASTER=ROOT/'_archive/game02/sfx/2026-11-15'
 OUT.mkdir(parents=True,exist_ok=True); MASTER.mkdir(parents=True,exist_ok=True)
 SR=44100; rng=np.random.default_rng(20261115)
 def tone(d,f0,f1=None,decay=5,metal=False):
@@ -145,9 +145,9 @@ for name,(x,level,loop) in sounds.items():
  rows.append({'name':name,'file':filename,'duration':len(x)/SR,'sampleRate':SR,'channels':1,'peakDbFS':round(20*np.log10(max(abs(x))),2),'rmsDbFS':round(20*np.log10(np.sqrt(np.mean(x*x))),2),'loop':loop,'loopSeconds':len(x)/SR if loop else None,'master':str(wav.relative_to(ROOT))})
 def encode(r):
  src=ROOT/r['master'];target=OUT/(r['file']+'.mp3');subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-c:a','libmp3lame','-b:a','96k',str(target)],check=True)
- r['url']='assets/source/sfx/'+target.name;r['bytes']=target.stat().st_size;r['sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
+ r['url']='assets/runtime/audio/sfx/'+target.name;r['bytes']=target.stat().st_size;r['sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
  if r['loop']:
-  target=OUT/(r['file']+'.ogg');subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-c:a','libvorbis','-q:a','4',str(target)],check=True);r['url']='assets/source/sfx/'+target.name
+  target=OUT/(r['file']+'.ogg');subprocess.run(['ffmpeg','-v','error','-y','-i',str(src),'-c:a','libvorbis','-q:a','4',str(target)],check=True);r['url']='assets/runtime/audio/sfx/'+target.name
  r['bytes']=target.stat().st_size;r['sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
  return r
 with concurrent.futures.ThreadPoolExecutor(4) as ex:rows=list(ex.map(encode,rows))

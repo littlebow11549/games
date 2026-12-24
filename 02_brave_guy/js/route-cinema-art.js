@@ -40,6 +40,6 @@ const atlas={
 };
 
 const shots=Object.fromEntries(Object.entries(atlas).map(([key,name])=>[
-  key,(key==='transform_reactions'?[1,2,3,4]:[1,2,3]).map(n=>'assets/runtime/lossless/pic/cinematics/'+name+'-'+n+'.webp')
+  key,(key==='transform_reactions'?[1,2,3,4]:[1,2,3]).map(n=>'assets/runtime/pic/cinematics/'+name+'-'+n+'.webp')
 ]));
 export function routeShots(key){return shots[key]||null;}

@@ -27,7 +27,7 @@
 
 ### 2026-12-04 勇氣推掌與主角普攻
 
-學生與上班族共用[推掌按鈕](../runtime/lossless/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp)和[繁中、英文、日文招式字卡](../runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp)。掌心向量在 `source/pic/icons/`，原始生成字稿與組版 SVG 在 `source/pic/titles/`。字卡格位、製作工具、共用底圖與還原方式見[推掌來源對照](brave_guy_record59_courage_palm_sources.json)。
+學生與上班族共用[推掌按鈕](../runtime/pic/icons/brave_guy_skill04_勇氣推掌_classic2d.webp)和[繁中、英文、日文招式字卡](../runtime/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp)。掌心向量在 `source/pic/icons/`，原始生成字稿與組版 SVG 在 `source/pic/titles/`。字卡格位、製作工具、共用底圖與還原方式見[推掌來源對照](brave_guy_record59_courage_palm_sources.json)。
 
 學生、上班族、變身主角的左右拳沿用現役 GLB，六段動作的校準參數與骨架取樣在[主角普攻模組](../../js/protagonist-punch.js)。[功能與驗證紀錄](../../../docs/handoffs/2026-12-04-brave-guy-courage-palm.md)
 
@@ -42,108 +42,108 @@
 | [brave_guy_font01_huninn-subset.woff2](../fonts/brave_guy_font01_huninn-subset.woff2) | 376,668 B |
 | [brave_guy_font02_notosansjp-subset.woff2](../fonts/brave_guy_font02_notosansjp-subset.woff2) | 658,636 B |
 | [brave_guy_font03_notosanstc-black-subset.woff2](../fonts/brave_guy_font03_notosanstc-black-subset.woff2) | 330,196 B |
-| [brave_guy_branding05_icon_01_logo.webp](../runtime/lossless/pic/branding/brave_guy_branding05_icon_01_logo.webp) | 1,407,970 B |
-| [brave_guy_branding10_logo_ja.webp](../runtime/lossless/pic/branding/brave_guy_branding10_logo_ja.webp) | 1,118,748 B |
-| [brave_guy_branding11_menu_keyart_01.webp](../runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp) | 1,656,730 B |
-| [brave_guy_branding12_menu_keyart_portrait_01.webp](../runtime/lossless/pic/branding/brave_guy_branding12_menu_keyart_portrait_01.webp) | 1,582,824 B |
-| [brave_guy_cinematic01_awakening_armor_a.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic01_awakening_armor_a.webp) | 435,814 B |
-| [brave_guy_cinematic02_awakening_armor_b.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic02_awakening_armor_b.webp) | 463,170 B |
-| [brave_guy_cinematic03_boss_baguashe_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic03_boss_baguashe_storyboard.webp) | 329,834 B |
-| [brave_guy_cinematic04_boss_ganqiaoFull_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic04_boss_ganqiaoFull_storyboard.webp) | 490,186 B |
-| [brave_guy_cinematic05_boss_guan_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic05_boss_guan_storyboard.webp) | 441,472 B |
-| [brave_guy_cinematic06_boss_hell_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic06_boss_hell_storyboard.webp) | 524,528 B |
-| [brave_guy_cinematic07_boss_incubus_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic07_boss_incubus_storyboard.webp) | 306,266 B |
-| [brave_guy_cinematic08_boss_jiamangKing_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic08_boss_jiamangKing_storyboard.webp) | 310,110 B |
-| [brave_guy_cinematic09_boss_kabanKing_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic09_boss_kabanKing_storyboard.webp) | 374,658 B |
-| [brave_guy_cinematic10_boss_lanMgr_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic10_boss_lanMgr_storyboard.webp) | 387,068 B |
-| [brave_guy_cinematic11_boss_lan_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic11_boss_lan_storyboard.webp) | 416,766 B |
-| [brave_guy_cinematic12_boss_midKing_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic12_boss_midKing_storyboard.webp) | 469,562 B |
-| [brave_guy_cinematic13_boss_nightmare_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic13_boss_nightmare_storyboard.webp) | 454,348 B |
-| [brave_guy_cinematic14_boss_qianBiz_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic14_boss_qianBiz_storyboard.webp) | 434,146 B |
-| [brave_guy_cinematic15_boss_qian_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic15_boss_qian_storyboard.webp) | 526,274 B |
-| [brave_guy_cinematic16_boss_xinji_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic16_boss_xinji_storyboard.webp) | 294,036 B |
-| [brave_guy_cinematic17_defeat_retry.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic17_defeat_retry.webp) | 327,228 B |
-| [brave_guy_cinematic18_defeat_storyboard.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic18_defeat_storyboard.webp) | 323,538 B |
-| [brave_guy_cinematic19_ending_applause.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic19_ending_applause.webp) | 487,430 B |
-| [brave_guy_cinematic20_ending_applause_final.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic20_ending_applause_final.webp) | 524,778 B |
-| [brave_guy_cinematic21_folaidi_corridor.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic21_folaidi_corridor.webp) | 235,688 B |
-| [brave_guy_cinematic22_folaidi_eyes.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic22_folaidi_eyes.webp) | 181,186 B |
-| [brave_guy_cinematic23_folaidi_reveal.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic23_folaidi_reveal.webp) | 291,718 B |
-| [brave_guy_cinematic24_incubus_firststrike.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic24_incubus_firststrike.webp) | 511,464 B |
-| [brave_guy_cinematic38_victory_baguashe.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic38_victory_baguashe.webp) | 483,086 B |
-| [brave_guy_cinematic39_victory_folaidiKing.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic39_victory_folaidiKing.webp) | 554,866 B |
-| [brave_guy_cinematic40_victory_ganqiaoFull.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic40_victory_ganqiaoFull.webp) | 588,972 B |
-| [brave_guy_cinematic41_victory_guan.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic41_victory_guan.webp) | 580,224 B |
-| [brave_guy_cinematic42_victory_hell.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic42_victory_hell.webp) | 590,108 B |
-| [brave_guy_cinematic43_victory_incubus.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic43_victory_incubus.webp) | 586,418 B |
-| [brave_guy_cinematic44_victory_jiamangKing.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic44_victory_jiamangKing.webp) | 350,868 B |
-| [brave_guy_cinematic45_victory_kabanKing.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic45_victory_kabanKing.webp) | 551,360 B |
-| [brave_guy_cinematic46_victory_lan.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic46_victory_lan.webp) | 557,208 B |
-| [brave_guy_cinematic47_victory_lanMgr.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic47_victory_lanMgr.webp) | 482,886 B |
-| [brave_guy_cinematic48_victory_midKing.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic48_victory_midKing.webp) | 590,976 B |
-| [brave_guy_cinematic49_victory_nightmare.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic49_victory_nightmare.webp) | 580,582 B |
-| [brave_guy_cinematic50_victory_qian.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic50_victory_qian.webp) | 649,840 B |
-| [brave_guy_cinematic51_victory_qianBiz.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic51_victory_qianBiz.webp) | 416,062 B |
-| [brave_guy_cinematic52_victory_xinji.webp](../runtime/lossless/pic/cinematics/brave_guy_cinematic52_victory_xinji.webp) | 469,644 B |
-| [brave_guy_charactor02_小天使_正面.webp](../runtime/lossless/pic/concept/brave_guy_charactor02_小天使_正面.webp) | 794,268 B |
-| [brave_guy_charactor03_小幹譙_正面.webp](../runtime/lossless/pic/concept/brave_guy_charactor03_小幹譙_正面.webp) | 829,628 B |
-| [brave_guy_ui24_小天使五點結界.webp](../runtime/lossless/pic/icons/brave_guy_ui24_小天使五點結界.webp) | 1,869,910 B |
-| [brave_guy_ui29_普攻按鈕圖集.webp](../runtime/lossless/pic/icons/brave_guy_ui29_普攻按鈕圖集.webp) | 697,840 B |
-| [brave_guy_ui36_閃避變身按鈕圖集.webp](../runtime/lossless/pic/icons/brave_guy_ui36_閃避變身按鈕圖集.webp) | 1,036,274 B |
-| [brave_guy_ui19_勇氣寶石.webp](../runtime/lossless/pic/icons/brave_guy_ui19_勇氣寶石.webp) | 986,416 B |
-| [brave_guy_ui18_功能按鈕圖集.webp](../runtime/lossless/pic/icons/brave_guy_ui18_功能按鈕圖集.webp) | 1,084,464 B |
-| [brave_guy_ui32_語系地球.webp](../runtime/lossless/pic/icons/brave_guy_ui32_語系地球.webp) | 682,216 B |
-| [brave_guy_ui35_鎖定治療圖集.webp](../runtime/lossless/pic/icons/brave_guy_ui35_鎖定治療圖集.webp) | 975,476 B |
-| [brave_guy_ui20_勇氣超人技能圖集.webp](../runtime/lossless/pic/icons/brave_guy_ui20_勇氣超人技能圖集.webp) | 1,305,234 B |
-| [brave_guy_charactor02_小天使_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor02_小天使_現役裁切圖集.webp) | 1,443,474 B |
-| [brave_guy_charactor20_八卦蛇_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor20_八卦蛇_現役裁切圖集.webp) | 1,467,126 B |
-| [brave_guy_charactor04_勇氣超人_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor04_勇氣超人_現役裁切圖集.webp) | 1,423,256 B |
-| [brave_guy_charactor03_小幹譙_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor03_小幹譙_現役裁切圖集.webp) | 1,456,772 B |
-| [brave_guy_charactor25_冠老闆_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor25_冠老闆_現役裁切圖集.webp) | 1,358,926 B |
-| [brave_guy_charactor14_地獄超人_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor14_地獄超人_現役裁切圖集.webp) | 1,591,724 B |
-| [brave_guy_charactor26_夢魘超人_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor26_夢魘超人_現役裁切圖集.webp) | 1,365,544 B |
-| [brave_guy_charactor05_佛賴弟_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor05_佛賴弟_現役裁切圖集.webp) | 1,269,524 B |
-| [brave_guy_charactor10_藍教頭_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor10_藍教頭_現役裁切圖集.webp) | 1,434,852 B |
-| [brave_guy_charactor11_惡夢超人_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor11_惡夢超人_現役裁切圖集.webp) | 1,376,516 B |
-| [brave_guy_charactor09_錢大姐_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor09_錢大姐_現役裁切圖集.webp) | 1,447,854 B |
-| [brave_guy_charactor01_主角學生_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor01_主角學生_現役裁切圖集.webp) | 1,280,508 B |
-| [brave_guy_charactor15_主角上班族_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor15_主角上班族_現役裁切圖集.webp) | 1,375,542 B |
-| [brave_guy_charactor19_新雞_現役裁切圖集.webp](../runtime/lossless/pic/sheet/unified/brave_guy_charactor19_新雞_現役裁切圖集.webp) | 1,416,948 B |
-| [brave_guy_ui01_system_combat_en.webp](../runtime/lossless/pic/titles/brave_guy_ui01_system_combat_en.webp) | 466,452 B |
-| [brave_guy_ui02_system_combat_ja.webp](../runtime/lossless/pic/titles/brave_guy_ui02_system_combat_ja.webp) | 460,612 B |
-| [brave_guy_ui03_system_combat_zh.webp](../runtime/lossless/pic/titles/brave_guy_ui03_system_combat_zh.webp) | 457,236 B |
-| [brave_guy_ui04_system_labels_en.webp](../runtime/lossless/pic/titles/brave_guy_ui04_system_labels_en.webp) | 432,342 B |
-| [brave_guy_ui05_system_labels_ja.webp](../runtime/lossless/pic/titles/brave_guy_ui05_system_labels_ja.webp) | 382,372 B |
-| [brave_guy_ui06_system_labels_zh.webp](../runtime/lossless/pic/titles/brave_guy_ui06_system_labels_zh.webp) | 392,712 B |
-| [brave_guy_ui07_system_outcomes_en.webp](../runtime/lossless/pic/titles/brave_guy_ui07_system_outcomes_en.webp) | 418,812 B |
-| [brave_guy_ui08_system_outcomes_ja.webp](../runtime/lossless/pic/titles/brave_guy_ui08_system_outcomes_ja.webp) | 386,574 B |
-| [brave_guy_ui09_system_outcomes_zh.webp](../runtime/lossless/pic/titles/brave_guy_ui09_system_outcomes_zh.webp) | 325,284 B |
-| [brave_guy_cinematic25_tf_bg_stars.webp](../runtime/lossless/pic/transform/brave_guy_cinematic25_tf_bg_stars.webp) | 205,572 B |
-| [brave_guy_cinematic26_tf_glove.webp](../runtime/lossless/pic/transform/brave_guy_cinematic26_tf_glove.webp) | 213,714 B |
-| [brave_guy_cinematic27_tf_hair.webp](../runtime/lossless/pic/transform/brave_guy_cinematic27_tf_hair.webp) | 242,340 B |
-| [brave_guy_cinematic28_tf_jacket.webp](../runtime/lossless/pic/transform/brave_guy_cinematic28_tf_jacket.webp) | 223,138 B |
-| [brave_guy_cinematic29_tf_knee.webp](../runtime/lossless/pic/transform/brave_guy_cinematic29_tf_knee.webp) | 193,174 B |
-| [brave_guy_cinematic30_tf_pose.webp](../runtime/lossless/pic/transform/brave_guy_cinematic30_tf_pose.webp) | 307,334 B |
-| [brave_guy_cinematic31_tf_scarf.webp](../runtime/lossless/pic/transform/brave_guy_cinematic31_tf_scarf.webp) | 272,786 B |
-| [brave_guy_cinematic32_tf_sign.webp](../runtime/lossless/pic/transform/brave_guy_cinematic32_tf_sign.webp) | 1,101,554 B |
-| [brave_guy_cinematic33_tf_silhouette.webp](../runtime/lossless/pic/transform/brave_guy_cinematic33_tf_silhouette.webp) | 411,290 B |
-| [brave_guy_cinematic34_tf_waiting_1.webp](../runtime/lossless/pic/transform/brave_guy_cinematic34_tf_waiting_1.webp) | 258,148 B |
-| [brave_guy_cinematic35_tf_waiting_2.webp](../runtime/lossless/pic/transform/brave_guy_cinematic35_tf_waiting_2.webp) | 286,156 B |
-| [brave_guy_cinematic36_tf_waiting_3.webp](../runtime/lossless/pic/transform/brave_guy_cinematic36_tf_waiting_3.webp) | 271,164 B |
-| [brave_guy_cinematic37_tf_waiting_4.webp](../runtime/lossless/pic/transform/brave_guy_cinematic37_tf_waiting_4.webp) | 261,046 B |
-| [brave_guy_ui34_輔助狀態圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui34_輔助狀態圖集.webp) | 752,056 B |
-| [brave_guy_ui33_賓果卡.webp](../runtime/lossless/pic/ui/brave_guy_ui33_賓果卡.webp) | 608,530 B |
-| [brave_guy_ui27_文字按鈕圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui27_文字按鈕圖集.webp) | 555,754 B |
-| [brave_guy_ui22_對話框圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui22_對話框圖集.webp) | 777,204 B |
-| [brave_guy_ui28_方向控制圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui28_方向控制圖集.webp) | 845,578 B |
-| [brave_guy_ui37_難度選擇圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui37_難度選擇圖集.webp) | 1,397,988 B |
-| [brave_guy_ui30_罪惡感爆裂圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui30_罪惡感爆裂圖集.webp) | 826,480 B |
-| [brave_guy_ui31_血量與能量圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui31_血量與能量圖集.webp) | 864,460 B |
-| [brave_guy_ui23_小地圖圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui23_小地圖圖集.webp) | 909,190 B |
-| [brave_guy_ui26_彈出面板.webp](../runtime/lossless/pic/ui/brave_guy_ui26_彈出面板.webp) | 876,734 B |
-| [brave_guy_ui17_介面面板圖集.webp](../runtime/lossless/pic/ui/brave_guy_ui17_介面面板圖集.webp) | 736,692 B |
-| [brave_guy_ui38_面板標題底板.webp](../runtime/lossless/pic/ui/brave_guy_ui38_面板標題底板.webp) | 454,936 B |
-| [brave_guy_ui16_主角頭像.webp](../runtime/lossless/pic/ui/brave_guy_ui16_主角頭像.webp) | 623,038 B |
+| [brave_guy_branding05_icon_01_logo.webp](../runtime/pic/branding/brave_guy_branding05_icon_01_logo.webp) | 1,407,970 B |
+| [brave_guy_branding10_logo_ja.webp](../runtime/pic/branding/brave_guy_branding10_logo_ja.webp) | 1,118,748 B |
+| [brave_guy_branding11_menu_keyart_01.webp](../runtime/pic/branding/brave_guy_branding11_menu_keyart_01.webp) | 1,656,730 B |
+| [brave_guy_branding12_menu_keyart_portrait_01.webp](../runtime/pic/branding/brave_guy_branding12_menu_keyart_portrait_01.webp) | 1,582,824 B |
+| [brave_guy_cinematic01_awakening_armor_a.webp](../runtime/pic/cinematics/brave_guy_cinematic01_awakening_armor_a.webp) | 435,814 B |
+| [brave_guy_cinematic02_awakening_armor_b.webp](../runtime/pic/cinematics/brave_guy_cinematic02_awakening_armor_b.webp) | 463,170 B |
+| [brave_guy_cinematic03_boss_baguashe_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic03_boss_baguashe_storyboard.webp) | 329,834 B |
+| [brave_guy_cinematic04_boss_ganqiaoFull_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic04_boss_ganqiaoFull_storyboard.webp) | 490,186 B |
+| [brave_guy_cinematic05_boss_guan_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic05_boss_guan_storyboard.webp) | 441,472 B |
+| [brave_guy_cinematic06_boss_hell_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic06_boss_hell_storyboard.webp) | 524,528 B |
+| [brave_guy_cinematic07_boss_incubus_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic07_boss_incubus_storyboard.webp) | 306,266 B |
+| [brave_guy_cinematic08_boss_jiamangKing_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic08_boss_jiamangKing_storyboard.webp) | 310,110 B |
+| [brave_guy_cinematic09_boss_kabanKing_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic09_boss_kabanKing_storyboard.webp) | 374,658 B |
+| [brave_guy_cinematic10_boss_lanMgr_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic10_boss_lanMgr_storyboard.webp) | 387,068 B |
+| [brave_guy_cinematic11_boss_lan_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic11_boss_lan_storyboard.webp) | 416,766 B |
+| [brave_guy_cinematic12_boss_midKing_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic12_boss_midKing_storyboard.webp) | 469,562 B |
+| [brave_guy_cinematic13_boss_nightmare_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic13_boss_nightmare_storyboard.webp) | 454,348 B |
+| [brave_guy_cinematic14_boss_qianBiz_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic14_boss_qianBiz_storyboard.webp) | 434,146 B |
+| [brave_guy_cinematic15_boss_qian_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic15_boss_qian_storyboard.webp) | 526,274 B |
+| [brave_guy_cinematic16_boss_xinji_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic16_boss_xinji_storyboard.webp) | 294,036 B |
+| [brave_guy_cinematic17_defeat_retry.webp](../runtime/pic/cinematics/brave_guy_cinematic17_defeat_retry.webp) | 327,228 B |
+| [brave_guy_cinematic18_defeat_storyboard.webp](../runtime/pic/cinematics/brave_guy_cinematic18_defeat_storyboard.webp) | 323,538 B |
+| [brave_guy_cinematic19_ending_applause.webp](../runtime/pic/cinematics/brave_guy_cinematic19_ending_applause.webp) | 487,430 B |
+| [brave_guy_cinematic20_ending_applause_final.webp](../runtime/pic/cinematics/brave_guy_cinematic20_ending_applause_final.webp) | 524,778 B |
+| [brave_guy_cinematic21_folaidi_corridor.webp](../runtime/pic/cinematics/brave_guy_cinematic21_folaidi_corridor.webp) | 235,688 B |
+| [brave_guy_cinematic22_folaidi_eyes.webp](../runtime/pic/cinematics/brave_guy_cinematic22_folaidi_eyes.webp) | 181,186 B |
+| [brave_guy_cinematic23_folaidi_reveal.webp](../runtime/pic/cinematics/brave_guy_cinematic23_folaidi_reveal.webp) | 291,718 B |
+| [brave_guy_cinematic24_incubus_firststrike.webp](../runtime/pic/cinematics/brave_guy_cinematic24_incubus_firststrike.webp) | 511,464 B |
+| [brave_guy_cinematic38_victory_baguashe.webp](../runtime/pic/cinematics/brave_guy_cinematic38_victory_baguashe.webp) | 483,086 B |
+| [brave_guy_cinematic39_victory_folaidiKing.webp](../runtime/pic/cinematics/brave_guy_cinematic39_victory_folaidiKing.webp) | 554,866 B |
+| [brave_guy_cinematic40_victory_ganqiaoFull.webp](../runtime/pic/cinematics/brave_guy_cinematic40_victory_ganqiaoFull.webp) | 588,972 B |
+| [brave_guy_cinematic41_victory_guan.webp](../runtime/pic/cinematics/brave_guy_cinematic41_victory_guan.webp) | 580,224 B |
+| [brave_guy_cinematic42_victory_hell.webp](../runtime/pic/cinematics/brave_guy_cinematic42_victory_hell.webp) | 590,108 B |
+| [brave_guy_cinematic43_victory_incubus.webp](../runtime/pic/cinematics/brave_guy_cinematic43_victory_incubus.webp) | 586,418 B |
+| [brave_guy_cinematic44_victory_jiamangKing.webp](../runtime/pic/cinematics/brave_guy_cinematic44_victory_jiamangKing.webp) | 350,868 B |
+| [brave_guy_cinematic45_victory_kabanKing.webp](../runtime/pic/cinematics/brave_guy_cinematic45_victory_kabanKing.webp) | 551,360 B |
+| [brave_guy_cinematic46_victory_lan.webp](../runtime/pic/cinematics/brave_guy_cinematic46_victory_lan.webp) | 557,208 B |
+| [brave_guy_cinematic47_victory_lanMgr.webp](../runtime/pic/cinematics/brave_guy_cinematic47_victory_lanMgr.webp) | 482,886 B |
+| [brave_guy_cinematic48_victory_midKing.webp](../runtime/pic/cinematics/brave_guy_cinematic48_victory_midKing.webp) | 590,976 B |
+| [brave_guy_cinematic49_victory_nightmare.webp](../runtime/pic/cinematics/brave_guy_cinematic49_victory_nightmare.webp) | 580,582 B |
+| [brave_guy_cinematic50_victory_qian.webp](../runtime/pic/cinematics/brave_guy_cinematic50_victory_qian.webp) | 649,840 B |
+| [brave_guy_cinematic51_victory_qianBiz.webp](../runtime/pic/cinematics/brave_guy_cinematic51_victory_qianBiz.webp) | 416,062 B |
+| [brave_guy_cinematic52_victory_xinji.webp](../runtime/pic/cinematics/brave_guy_cinematic52_victory_xinji.webp) | 469,644 B |
+| [brave_guy_charactor02_小天使_正面.webp](../runtime/pic/concept/brave_guy_charactor02_小天使_正面.webp) | 794,268 B |
+| [brave_guy_charactor03_小幹譙_正面.webp](../runtime/pic/concept/brave_guy_charactor03_小幹譙_正面.webp) | 829,628 B |
+| [brave_guy_ui24_小天使五點結界.webp](../runtime/pic/icons/brave_guy_ui24_小天使五點結界.webp) | 1,869,910 B |
+| [brave_guy_ui29_普攻按鈕圖集.webp](../runtime/pic/icons/brave_guy_ui29_普攻按鈕圖集.webp) | 697,840 B |
+| [brave_guy_ui36_閃避變身按鈕圖集.webp](../runtime/pic/icons/brave_guy_ui36_閃避變身按鈕圖集.webp) | 1,036,274 B |
+| [brave_guy_ui19_勇氣寶石.webp](../runtime/pic/icons/brave_guy_ui19_勇氣寶石.webp) | 986,416 B |
+| [brave_guy_ui18_功能按鈕圖集.webp](../runtime/pic/icons/brave_guy_ui18_功能按鈕圖集.webp) | 1,084,464 B |
+| [brave_guy_ui32_語系地球.webp](../runtime/pic/icons/brave_guy_ui32_語系地球.webp) | 682,216 B |
+| [brave_guy_ui35_鎖定治療圖集.webp](../runtime/pic/icons/brave_guy_ui35_鎖定治療圖集.webp) | 975,476 B |
+| [brave_guy_ui20_勇氣超人技能圖集.webp](../runtime/pic/icons/brave_guy_ui20_勇氣超人技能圖集.webp) | 1,305,234 B |
+| [brave_guy_charactor02_小天使_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor02_小天使_現役裁切圖集.webp) | 1,443,474 B |
+| [brave_guy_charactor20_八卦蛇_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor20_八卦蛇_現役裁切圖集.webp) | 1,467,126 B |
+| [brave_guy_charactor04_勇氣超人_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor04_勇氣超人_現役裁切圖集.webp) | 1,423,256 B |
+| [brave_guy_charactor03_小幹譙_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor03_小幹譙_現役裁切圖集.webp) | 1,456,772 B |
+| [brave_guy_charactor25_冠老闆_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor25_冠老闆_現役裁切圖集.webp) | 1,358,926 B |
+| [brave_guy_charactor14_地獄超人_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor14_地獄超人_現役裁切圖集.webp) | 1,591,724 B |
+| [brave_guy_charactor26_夢魘超人_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor26_夢魘超人_現役裁切圖集.webp) | 1,365,544 B |
+| [brave_guy_charactor05_佛賴弟_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor05_佛賴弟_現役裁切圖集.webp) | 1,269,524 B |
+| [brave_guy_charactor10_藍教頭_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor10_藍教頭_現役裁切圖集.webp) | 1,434,852 B |
+| [brave_guy_charactor11_惡夢超人_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor11_惡夢超人_現役裁切圖集.webp) | 1,376,516 B |
+| [brave_guy_charactor09_錢大姐_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor09_錢大姐_現役裁切圖集.webp) | 1,447,854 B |
+| [brave_guy_charactor01_主角學生_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor01_主角學生_現役裁切圖集.webp) | 1,280,508 B |
+| [brave_guy_charactor15_主角上班族_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor15_主角上班族_現役裁切圖集.webp) | 1,375,542 B |
+| [brave_guy_charactor19_新雞_現役裁切圖集.webp](../runtime/pic/sheet/unified/brave_guy_charactor19_新雞_現役裁切圖集.webp) | 1,416,948 B |
+| [brave_guy_ui01_system_combat_en.webp](../runtime/pic/titles/brave_guy_ui01_system_combat_en.webp) | 466,452 B |
+| [brave_guy_ui02_system_combat_ja.webp](../runtime/pic/titles/brave_guy_ui02_system_combat_ja.webp) | 460,612 B |
+| [brave_guy_ui03_system_combat_zh.webp](../runtime/pic/titles/brave_guy_ui03_system_combat_zh.webp) | 457,236 B |
+| [brave_guy_ui04_system_labels_en.webp](../runtime/pic/titles/brave_guy_ui04_system_labels_en.webp) | 432,342 B |
+| [brave_guy_ui05_system_labels_ja.webp](../runtime/pic/titles/brave_guy_ui05_system_labels_ja.webp) | 382,372 B |
+| [brave_guy_ui06_system_labels_zh.webp](../runtime/pic/titles/brave_guy_ui06_system_labels_zh.webp) | 392,712 B |
+| [brave_guy_ui07_system_outcomes_en.webp](../runtime/pic/titles/brave_guy_ui07_system_outcomes_en.webp) | 418,812 B |
+| [brave_guy_ui08_system_outcomes_ja.webp](../runtime/pic/titles/brave_guy_ui08_system_outcomes_ja.webp) | 386,574 B |
+| [brave_guy_ui09_system_outcomes_zh.webp](../runtime/pic/titles/brave_guy_ui09_system_outcomes_zh.webp) | 325,284 B |
+| [brave_guy_cinematic25_tf_bg_stars.webp](../runtime/pic/transform/brave_guy_cinematic25_tf_bg_stars.webp) | 205,572 B |
+| [brave_guy_cinematic26_tf_glove.webp](../runtime/pic/transform/brave_guy_cinematic26_tf_glove.webp) | 213,714 B |
+| [brave_guy_cinematic27_tf_hair.webp](../runtime/pic/transform/brave_guy_cinematic27_tf_hair.webp) | 242,340 B |
+| [brave_guy_cinematic28_tf_jacket.webp](../runtime/pic/transform/brave_guy_cinematic28_tf_jacket.webp) | 223,138 B |
+| [brave_guy_cinematic29_tf_knee.webp](../runtime/pic/transform/brave_guy_cinematic29_tf_knee.webp) | 193,174 B |
+| [brave_guy_cinematic30_tf_pose.webp](../runtime/pic/transform/brave_guy_cinematic30_tf_pose.webp) | 307,334 B |
+| [brave_guy_cinematic31_tf_scarf.webp](../runtime/pic/transform/brave_guy_cinematic31_tf_scarf.webp) | 272,786 B |
+| [brave_guy_cinematic32_tf_sign.webp](../runtime/pic/transform/brave_guy_cinematic32_tf_sign.webp) | 1,101,554 B |
+| [brave_guy_cinematic33_tf_silhouette.webp](../runtime/pic/transform/brave_guy_cinematic33_tf_silhouette.webp) | 411,290 B |
+| [brave_guy_cinematic34_tf_waiting_1.webp](../runtime/pic/transform/brave_guy_cinematic34_tf_waiting_1.webp) | 258,148 B |
+| [brave_guy_cinematic35_tf_waiting_2.webp](../runtime/pic/transform/brave_guy_cinematic35_tf_waiting_2.webp) | 286,156 B |
+| [brave_guy_cinematic36_tf_waiting_3.webp](../runtime/pic/transform/brave_guy_cinematic36_tf_waiting_3.webp) | 271,164 B |
+| [brave_guy_cinematic37_tf_waiting_4.webp](../runtime/pic/transform/brave_guy_cinematic37_tf_waiting_4.webp) | 261,046 B |
+| [brave_guy_ui34_輔助狀態圖集.webp](../runtime/pic/ui/brave_guy_ui34_輔助狀態圖集.webp) | 752,056 B |
+| [brave_guy_ui33_賓果卡.webp](../runtime/pic/ui/brave_guy_ui33_賓果卡.webp) | 608,530 B |
+| [brave_guy_ui27_文字按鈕圖集.webp](../runtime/pic/ui/brave_guy_ui27_文字按鈕圖集.webp) | 555,754 B |
+| [brave_guy_ui22_對話框圖集.webp](../runtime/pic/ui/brave_guy_ui22_對話框圖集.webp) | 777,204 B |
+| [brave_guy_ui28_方向控制圖集.webp](../runtime/pic/ui/brave_guy_ui28_方向控制圖集.webp) | 845,578 B |
+| [brave_guy_ui37_難度選擇圖集.webp](../runtime/pic/ui/brave_guy_ui37_難度選擇圖集.webp) | 1,397,988 B |
+| [brave_guy_ui30_罪惡感爆裂圖集.webp](../runtime/pic/ui/brave_guy_ui30_罪惡感爆裂圖集.webp) | 826,480 B |
+| [brave_guy_ui31_血量與能量圖集.webp](../runtime/pic/ui/brave_guy_ui31_血量與能量圖集.webp) | 864,460 B |
+| [brave_guy_ui23_小地圖圖集.webp](../runtime/pic/ui/brave_guy_ui23_小地圖圖集.webp) | 909,190 B |
+| [brave_guy_ui26_彈出面板.webp](../runtime/pic/ui/brave_guy_ui26_彈出面板.webp) | 876,734 B |
+| [brave_guy_ui17_介面面板圖集.webp](../runtime/pic/ui/brave_guy_ui17_介面面板圖集.webp) | 736,692 B |
+| [brave_guy_ui38_面板標題底板.webp](../runtime/pic/ui/brave_guy_ui38_面板標題底板.webp) | 454,936 B |
+| [brave_guy_ui16_主角頭像.webp](../runtime/pic/ui/brave_guy_ui16_主角頭像.webp) | 623,038 B |
 | [brave_guy_branding01_banner_01.webp](../runtime/pic/branding/brave_guy_branding01_banner_01.webp) | 672,078 B |
 | [brave_guy_branding03_favicon.webp](../runtime/pic/branding/brave_guy_branding03_favicon.webp) | 98,544 B |
 | [brave_guy_branding04_icon_01.webp](../runtime/pic/branding/brave_guy_branding04_icon_01.webp) | 316,466 B |
@@ -611,14 +611,14 @@
 ## 使用者認可：隱藏角色原版2D系列
 
 - [brave_guy_skill02_小天使_原版2D技能圖集.png](../source/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.png)（source）
-- [brave_guy_skill02_小天使_原版2D技能圖集.webp](../runtime/lossless/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.webp)（runtime）
+- [brave_guy_skill02_小天使_原版2D技能圖集.webp](../runtime/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.webp)（runtime）
 - [brave_guy_skill11_惡夢超人_原版2D技能圖集.png](../source/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.png)（source）
-- [brave_guy_skill11_惡夢超人_原版2D技能圖集.webp](../runtime/lossless/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.webp)（runtime）
+- [brave_guy_skill11_惡夢超人_原版2D技能圖集.webp](../runtime/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.webp)（runtime）
 
 ## 勇氣超人九格整合與四招備案
 
 - [brave_guy_skill04_勇氣超人_原版2D技能圖集.png](../source/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.png)
-- [brave_guy_skill04_勇氣超人_原版2D技能圖集.webp](../runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp)
+- [brave_guy_skill04_勇氣超人_原版2D技能圖集.webp](../runtime/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp)
 - [brave_guy_skill02_小天使_四招三態備案.png](../_alternate/character-skills/source/brave_guy_skill02_小天使_四招三態備案.png)
 - [brave_guy_skill11_惡夢超人_四招三態備案.png](../_alternate/character-skills/source/brave_guy_skill11_惡夢超人_四招三態備案.png)
 

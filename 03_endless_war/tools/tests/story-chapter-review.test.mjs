@@ -13,7 +13,7 @@ test('chapter review covers exactly ordinary CG01–19 and leaves stage progress
   assert.equal(Object.hasOwn(STORY_CHAPTER_REVIEW, 'hidden'), false);
   assert.deepEqual(STORY_CHAPTER_REVIEW.ending, ['cg18','cg19']);
   assert.deepEqual(STAGES, ['1-1', '1-2', '2-1', '2-2']);
-  for (const id of ids) assert.ok(existsSync(new URL('../../assets/runtime/cg/' + id + '.webp', import.meta.url)));
+  for (const id of ids) assert.ok(existsSync(new URL('../../assets/runtime/pic/cg/' + id + '.webp', import.meta.url)));
 });
 
 test('CG09 uses the train room, not an arbitrary stage start', () => {

@@ -8,7 +8,7 @@
   --f3-pane:linear-gradient(115deg,transparent 60%,#889cd413 60% 81%,transparent 81%),linear-gradient(135deg,#242a40fa,#111426f7 70%);
   --f3-action:linear-gradient(119deg,#414963,#282f49);
   --f3-cut:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
-  --f3-header:url(../assets/review/items/loot.webp) 73% 46% / auto 185% no-repeat,
+  --f3-header:url(../assets/runtime/pic/items/loot.webp) 73% 46% / auto 185% no-repeat,
               linear-gradient(130deg,transparent 41%,#ffb04299 41.5%,transparent 42%),
               linear-gradient(136deg,#0a1630 30%,#274875 52%,#100d22 82%);
 }

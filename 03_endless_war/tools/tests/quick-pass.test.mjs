@@ -204,7 +204,7 @@ test('評測抬頭從遊戲目錄取圖，切換關卡後同步更新提示', ()
   panel.style = { setProperty: (key, value) => style.set(key, value) };
   details.open = true;
   details.dispatchEvent(new Event('toggle'));
-  assert.ok(style.get('--stage-art').startsWith('url("https://example.test/03_endless_war/assets/runtime/bg/keyart_1-1.webp'));
+  assert.ok(style.get('--stage-art').startsWith('url("https://example.test/03_endless_war/assets/runtime/pic/bg/keyart_1-1.webp'));
   assert.match(hint.textContent, /迷宮/);
   select.value = '2-2';
   select.dispatchEvent(new Event('change'));

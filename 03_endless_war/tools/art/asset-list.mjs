@@ -12,7 +12,7 @@ function files(folder) {
   });
 }
 const paths = [
-  ...files('assets/runtime'), ...files('assets/review'),
+  ...files('assets/runtime'),
   ...files('css').filter(p => p.endsWith('.svg')),
   'css/typography.css', 'css/duel.css', 'levels/6-1.dungeon.json', 'data/combat/kaiju.json',
   'data/story/review.zh-Hant.json', 'i18n/review.en.json', 'i18n/review.ja.json',

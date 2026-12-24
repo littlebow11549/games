@@ -9,7 +9,7 @@
       "sha256": "1a132e88acc791df0ffe33dc725b23a8413f05243b9ec9db45dd4295af7e68c3"
     },
     {
-      "path": "assets/runtime/ui/combat_numbers.webp",
+      "path": "assets/runtime/pic/ui/combat_numbers.webp",
       "width": 704,
       "height": 400,
       "bytes": 102064,
@@ -23,7 +23,7 @@
       "sha256": "4d67fa28691024c61386418afb43b35aa4a68557ccdbaa84b0e39cc227e605ad"
     },
     {
-      "path": "assets/runtime/ui/rotate_landscape.webp",
+      "path": "assets/runtime/pic/ui/rotate_landscape.webp",
       "width": 240,
       "height": 240,
       "bytes": 35166,

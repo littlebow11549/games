@@ -9,7 +9,7 @@ import { harbourFilm } from './harbour.js';
 import { keyCodeOf, systemKey } from '../core/input.js';
 import { t, addDict, hasKey } from '../core/i18n.js';
 
-/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
+/** 進關前的劇情卡：關卡 → CG 用途 ID（對應 assets/runtime/pic/cg/<id>.webp，腳本以 cgNN_ 開頭配對）。 */
 export const STORY_FLOW = {
   '1-1': ['cg01', 'cg02'], '2-1': ['cg07'], '4-1': ['cg13'],
 };
@@ -183,8 +183,8 @@ const reviewImages = new Set();
 const masterShot = id => /^cg(?:0[1-9]|1[0-9])$/.test(id);
 // Keep the story ID stable. An image ID ending in _brief also changes the score.
 const url = (id) => id.startsWith('keyart_')
-  ? `assets/runtime/bg/${id === 'keyart_5-2' ? 'keyart_5-2_brief' : id}.webp?v=${V()}`
-  : `assets/${reviewImages.has(id) ? 'review/chapters' : 'runtime/cg'}/${id}.webp?v=${V()}`;
+  ? `assets/runtime/pic/bg/${id === 'keyart_5-2' ? 'keyart_5-2_brief' : id}.webp?v=${V()}`
+  : `assets/${reviewImages.has(id) ? 'runtime/pic/chapters' : 'runtime/pic/cg'}/${id}.webp?v=${V()}`;
 export async function loadExtraChapter(fetchJson) {
   if (reviewImages.size) return;
   const [payload, translation] = await Promise.all([
@@ -245,9 +245,9 @@ export function primeStory(ids, lines = ids && storyLines(ids)) {
   if (!lines?.length || typeof Image === 'undefined') return;
   const sources = new Set();
   for (const line of lines) {
-    if (line.img) sources.add(masterShot(line.img) ? 'assets/runtime/cg/hd/' + line.img + '.webp?v=' + V() : url(line.img));
+    if (line.img) sources.add(masterShot(line.img) ? 'assets/runtime/pic/cg/hd/' + line.img + '.webp?v=' + V() : url(line.img));
     const bust = portraitSource(line);
-    if (bust) sources.add('assets/runtime/portraits/' + bust + '.webp?v=' + V());
+    if (bust) sources.add('assets/runtime/pic/portraits/' + bust + '.webp?v=' + V());
   }
   prioritize([...sources]);
   void decodeAhead([...sources].slice(0, 2));
@@ -287,7 +287,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
         node.className = 'st-bust';
         node.alt = '';
         node.draggable = false;
-        node.src = `assets/runtime/portraits/${source}.webp?v=${V()}`;
+        node.src = `assets/runtime/pic/portraits/${source}.webp?v=${V()}`;
         portraitCache.set(source, node.decode().then(() => node, () => null));
       }
       return portraitCache.get(source);
@@ -301,7 +301,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
         if (FULL_SHOTS.has(id) || id === 'mirror_unity' || id === 'mirror_desk') node.classList.add('st-ensemble');
         const decode = async () => {
           if (masterShot(id)) {
-            node.src = `assets/runtime/cg/hd/${id}.webp?v=${V()}`;
+            node.src = `assets/runtime/pic/cg/hd/${id}.webp?v=${V()}`;
             try { await node.decode(); return node; }
             catch { /* Older installations can still load the original compact plate. */ }
           }
@@ -533,7 +533,7 @@ export function playStory(root, ids, { audio = null, reduce = false, onMap = nul
 export async function showLoading(root, work, { minMs = 700, area = '' } = {}) {
   const el = root.querySelector('#loading'), [img, logo] = el.querySelectorAll('img'), V = globalThis.EW?.VERSION ?? '0';
   const bar = el.querySelector('.ld-bar i'), pct = el.querySelector('#ld-pct');
-  img.src = `assets/runtime/bg/bg_loading.webp?v=${V}`; logo.src = root.querySelector('#menu .logo').src;
+  img.src = `assets/runtime/pic/bg/bg_loading.webp?v=${V}`; logo.src = root.querySelector('#menu .logo').src;
   el.querySelector('#ld-title').textContent = area ? t('load.enter', { area }) : t('boot.loading');
   const status = el.querySelector('#ld-status'), reload = el.querySelector('#ld-reload');
   const paint = (percent) => {

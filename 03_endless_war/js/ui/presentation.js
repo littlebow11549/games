@@ -10,8 +10,8 @@ const HERO_ART = new Set(["shenting","baizhi","yueli","hailan","shipo","divine"]
 export const heroUltArtKey = id => id === 'weiyan' ? 'weiyan-bifang' : HERO_ART.has(id) ? id : null;
 const PORTRAITS = new Set(['weiyan', 'shenting', 'baizhi', 'hailan', 'yueli']); // 沒有立繪的角色（石魄等）只顯示字卡
 // The authored 朱厭 beast CG is already shipped; do not fetch a nonexistent cutin_beast01 portrait.
-const EXTRA_COMPOSITIONS = { summon_zhuyan: 'assets/runtime/cg/cg03.webp' };
-export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
+const EXTRA_COMPOSITIONS = { summon_zhuyan: 'assets/runtime/pic/cg/cg03.webp' };
+export const portraitUrl = (hero, emo = 'neutral') => (PORTRAITS.has(hero) ? `assets/runtime/pic/portraits/portrait_${hero}_${emo}.webp?v=${globalThis.EW?.VERSION ?? '0'}` : null);
 
 export class Presentation {
   constructor(cfg, root, getReduce, audio = null) {
@@ -62,7 +62,7 @@ export class Presentation {
     const orient = innerWidth > innerHeight ? 'landscape' : 'portrait';
     const id = `manga_${kind === 'focus' ? 'focus' : 'speed'}_${orient}_${this.panelTone === 'ink' ? 'ink' : 'light'}`;
     const el = this.panelEl;
-    if (el.dataset.assetId !== id) { el.dataset.assetId = id; el.style.backgroundImage = `url("assets/runtime/fx/${id}.webp?v=${globalThis.EW?.VERSION ?? '0'}")`; }
+    if (el.dataset.assetId !== id) { el.dataset.assetId = id; el.style.backgroundImage = `url("assets/runtime/pic/fx/${id}.webp?v=${globalThis.EW?.VERSION ?? '0'}")`; }
     el.dataset.kind = kind;
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     this.panelTimer = Math.min(0.3, Math.max(0.1, sec));
@@ -163,7 +163,7 @@ export class Presentation {
         layer.fetchPriority = 'high';
         layer.onerror = () => { layer.style.visibility = 'hidden'; };
         layer.onload = () => { layer.style.visibility = ''; };
-        layer.src = 'assets/runtime/ui/ult-gallery/' + file + '?v=' + globalThis.EW.VERSION;
+        layer.src = 'assets/runtime/pic/ui/ult-gallery/' + file + '?v=' + globalThis.EW.VERSION;
         this.ultWindow.append(layer);
         return layer;
       });
@@ -187,7 +187,7 @@ export class Presentation {
     const img = new Image(); img.alt = ''; img.decoding = 'sync'; img.draggable = false;
     img.className = 'cut-composition'; (this.ultWindow ?? this.cutEl).append(img);
     this.compositionArt.set(id, img);
-    img.src = `${EXTRA_COMPOSITIONS[id] ?? 'assets/runtime/ui/ult-gallery/cutin_' + id + '_composition.webp'}?v=${globalThis.EW?.VERSION ?? '0'}`;
+    img.src = `${EXTRA_COMPOSITIONS[id] ?? 'assets/runtime/pic/ui/ult-gallery/cutin_' + id + '_composition.webp'}?v=${globalThis.EW?.VERSION ?? '0'}`;
     void img.decode().catch(() => {});
   }
 
@@ -206,7 +206,7 @@ export class Presentation {
       if (!img) {
         img = new Image(); img.className = 'spirit-art'; img.alt = ''; img.draggable = false;
         img.dataset.spirit = id;
-        img.src = 'assets/runtime/ui/ult-gallery/spirit_' + id + '.webp?v=' + (globalThis.EW?.VERSION ?? '0');
+        img.src = 'assets/runtime/pic/ui/ult-gallery/spirit_' + id + '.webp?v=' + (globalThis.EW?.VERSION ?? '0');
         this.spiritArt.set(id, img);
         this.ultWindow.append(img);
       }

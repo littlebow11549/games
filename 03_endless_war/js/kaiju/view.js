@@ -63,7 +63,7 @@ function clashMedia(surface, world, player, field) {
   field.prepend(starLayer);
   const pin = document.createElement('div');
   pin.className = 'kj-pin587-full';
-  const pinURL = 'assets/runtime/fx/huaban_5879123091_full.webp?v=' + (globalThis.EW?.VERSION ?? '');
+  const pinURL = 'assets/runtime/pic/fx/huaban_5879123091_full.webp?v=' + (globalThis.EW?.VERSION ?? '');
   pin.style.setProperty('--pin587-sheet', 'url("' + pinURL + '")');
   const pinPreload = new Image();
   pinPreload.src = pinURL;
@@ -147,7 +147,7 @@ function clashMedia(surface, world, player, field) {
   // Pinterest 655484920813138396: isolated blue-white arc, no original checkerboard.
   const arc = document.createElement('div');
   arc.className = 'kj-fx-center-arc';
-  const arcSheet = 'assets/runtime/fx/kaiju_center_arc.webp?v=' + (globalThis.EW?.VERSION ?? '');
+  const arcSheet = 'assets/runtime/pic/fx/kaiju_center_arc.webp?v=' + (globalThis.EW?.VERSION ?? '');
   arc.style.setProperty('--center-arc', 'url("' + arcSheet + '")');
   const arcPreload = new Image(); arcPreload.src = arcSheet;
   arc.addEventListener('animationend', () => arc.classList.remove('is-arc'));
@@ -589,8 +589,8 @@ body:has(#kj.is-user-paused) #cutin,body:has(#kj.is-user-paused) #cutin *,body:h
 // Request the short sprite during arena setup, not on the first tap.
 export const JADE_GLINT_MS = 600;
 export const CPU_TAP_MS = JADE_GLINT_MS;
-const cpuTapURL = () => 'assets/runtime/ui/kaiju_cpu_tap.webp?v=' + (globalThis.EW?.VERSION ?? '');
-const jadeGlintURL = () => 'assets/runtime/fx/jade-hit-6685380890-compact.webp?v=' + (globalThis.EW?.VERSION ?? '');
+const cpuTapURL = () => 'assets/runtime/pic/ui/kaiju_cpu_tap.webp?v=' + (globalThis.EW?.VERSION ?? '');
+const jadeGlintURL = () => 'assets/runtime/pic/fx/jade-hit-6685380890-compact.webp?v=' + (globalThis.EW?.VERSION ?? '');
 
 export function buildView(root = document.body, _rotateArt = false, slug = '') {
   document.getElementById('kj')?.remove();
@@ -604,13 +604,13 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
   <div class="rush"><u class="rl"></u><u class="rr"></u><span></span></div><div class="cd"></div><div class="banner"></div><div class="tell"></div>
   <div class="acts"></div><div class="sup"></div><div class="ctl"><button data-a="support"></button></div>
   <div class="hint"></div><div class="card"></div><div class="end"></div><div class="rot"><div class="ew-rotate-prompt" data-orientation="landscape"><span class="ew-rotate-icon" aria-hidden="true"></span><span class="rot-text"></span></div></div>`;
-  el.style.setProperty('--kj-bg', `url(assets/runtime/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
+  el.style.setProperty('--kj-bg', `url(assets/runtime/pic/bg/bg_kaiju.webp?v=${globalThis.EW?.VERSION ?? ''})`);
   el.dataset.kaiju = slug;
   const zone = { xiangliu:2, kui:3, paoxiao:4, zhulong:5 }[slug];
   if (zone) {
     const ver = globalThis.EW?.VERSION ?? '';
     el.classList.add('illustrated');
-    el.style.setProperty('--kj-scene', `url("assets/runtime/bg/keyart_${zone}-2.webp?v=${ver}")`);
+    el.style.setProperty('--kj-scene', `url("assets/runtime/pic/bg/keyart_${zone}-2.webp?v=${ver}")`);
     el.style.setProperty('--kj-bird', 'var(--kj-bg)');
   }
   root.appendChild(el);
@@ -666,7 +666,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
       const img = new Image();
       img.className = className;
       img.alt = '';
-      img.src = `assets/runtime/${path}.webp?v=${globalThis.EW?.VERSION ?? ''}`;
+      img.src = `assets/runtime/pic/${path}.webp?v=${globalThis.EW?.VERSION ?? ''}`;
       try { await img.decode(); return img; } catch { /* try the next size */ }
     }
     return null;
@@ -724,7 +724,7 @@ export function buildView(root = document.body, _rotateArt = false, slug = '') {
     return surge;
   };
   // Pin 5879123091: the same keyed star on the damaged side in every giant duel.
-  const starSheet = 'assets/runtime/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '');
+  const starSheet = 'assets/runtime/pic/fx/kaiju_hit_star.webp?v=' + (globalThis.EW?.VERSION ?? '');
   const starPreload = new Image(); starPreload.src = starSheet;
   v.jadeGlintAsset = new Image();
   v.jadeGlintAsset.src = jadeGlintURL();

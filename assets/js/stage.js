@@ -25,7 +25,7 @@ const FAVORITES_KEY='gamehub_favorites';
 // Event games are published from the mootech repository, which mirrors cms_system. They have no Japanese copy yet and open in English.
 const EVENT_ROOT='https://littlebow11549.github.io/mootech/cms_system/event/';
 const GAMES=[{id:'memory-crash',folder:'01_memory_crash',descriptionKey:'description',icon:'01_memory_crash/assets/runtime/pic/branding/memory_crash_branding04_icon_02.webp',categories:['puzzle','memory'],status:'ready'},{id:'brave-guy',folder:'02_brave_guy',descriptionKey:'description2',icon:'02_brave_guy/assets/runtime/pic/branding/brave_guy_branding04_icon_01.webp',categories:['action'],status:'ready'},
- {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/ui/bifang-180.png',categories:['action'],status:'ready'},
+ {id:'endless-war',folder:'03_endless_war',descriptionKey:'endlessDescription',icon:'03_endless_war/assets/runtime/pic/ui/bifang-180.png',categories:['action'],status:'ready'},
  {id:'star-journey',folder:'04_idle_party',descriptionKey:'starDescription',icon:'04_idle_party/assets/runtime/pic/branding/star-journey-crest-icon-420.webp',categories:['idle'],status:'ready'},
  {id:'lucky-wheel',url:EVENT_ROOT+'20261111_lucky_wheel/',descriptionKey:'lucky-wheel-description',icon:'assets/runtime/pic/events/game_center_event01_lucky_wheel_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
  {id:'survival-spin',url:EVENT_ROOT+'20261111_survival_spin/',descriptionKey:'survival-spin-description',icon:'assets/runtime/pic/events/game_center_event02_survival_spin_icon_420.webp?v=ar063c',categories:['lucky','casual'],status:'ready',isNew:true},
@@ -55,18 +55,18 @@ function text(key){return COPY[language][key]||COPY['zh-Hant'][key]||key;}
 const GAME_LOGOS = {
  "memory-crash": {
   "zh-Hant": "assets/runtime/pic/game_center_memory_crash_logo_tc_v2.webp",
-  "en": "01_memory_crash/assets/source/pic/branding/memory_crash_branding05_logo_01.webp",
+  "en": "01_memory_crash/assets/runtime/pic/branding/memory_crash_branding05_logo_01.webp",
   "ja": "assets/runtime/pic/game_center_memory_crash_logo_ja_v2.webp"
  },
  "brave-guy": {
   "zh-Hant": "02_brave_guy/assets/runtime/pic/branding/brave_guy_branding08_logo_01.webp",
   "en": "assets/runtime/pic/game_center_brave_guy_logo_en_v2.webp",
-  "ja": "02_brave_guy/assets/runtime/lossless/pic/branding/brave_guy_branding10_logo_ja.webp"
+  "ja": "02_brave_guy/assets/runtime/pic/branding/brave_guy_branding10_logo_ja.webp"
  },
  "endless-war": {
-  "zh-Hant": "03_endless_war/assets/runtime/ui/ui_logo_title.webp",
-  "en": "03_endless_war/assets/runtime/ui/ui_logo_title_en.webp",
-  "ja": "03_endless_war/assets/runtime/ui/ui_logo_title_ja.webp"
+  "zh-Hant": "03_endless_war/assets/runtime/pic/ui/ui_logo_title.webp",
+  "en": "03_endless_war/assets/runtime/pic/ui/ui_logo_title_en.webp",
+  "ja": "03_endless_war/assets/runtime/pic/ui/ui_logo_title_ja.webp"
  }
 };
 

@@ -1,6 +1,7 @@
 # 專案交接入口
 
 [所有專案共用的技能庫已獨立，新任務先讀](handoffs/2026-12-24-library-shared-skill-library.md)
+[全遊戲｜資料夾結構統一、未使用圖歸檔與無損瘦身](handoffs/2026-12-24-asset-layout.md)
 
 [遊戲中心｜五款抽獎遊戲上架與 AR-063 美術需求](handoffs/2026-12-23-hub-events.md)
 

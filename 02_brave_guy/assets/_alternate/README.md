@@ -14,3 +14,8 @@
 - AR-026 [全關視覺審稿](stage-map-review/) 保存 1-1 之外各關的新全圖原稿，供核稿與後續高密度拼接參考。
 
 - [2-1 黑森林手繪方向稿](stage-map-review/brave_guy_scene06_2-1_bridge-art-target.png)：2026-12-09 以現行拼圖的完整構圖作參考所繪，原生 1122 × 1402 PNG。待驗收，未接遊戲，不取代已使用的母圖。[製作與後續驗證](../../../docs/handoffs/2026-12-09-brave-guy-walk-route-perspective.md)。
+
+## 2026-12-24 歸檔
+
+- `audio-unused/imports/`、`audio-unused/clean/brave_guy_sfx58_guilt_crack_clean.wav`：原始匯入音效包與未採用的裂紋音，遊戲不載入。
+- `character-dialogue/` 內 6 張 `brave_guy_ui10`～`ui15` 大招字圖仍在使用，已移到 `assets/runtime/pic/titles/`。

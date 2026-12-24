@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { SCREEN } from '../combat/screen-light.js';
 
 // Passive review visuals: one textured plane in the relevant room, no colliders or gameplay calls.
-const here=new URL('../../assets/runtime/fx/review/',import.meta.url);
+const here=new URL('../../assets/runtime/pic/fx/review/',import.meta.url);
 let manifest;
 const metadata=()=>manifest??=(fetch(new URL('manifest.json',here)).then(r=>r.ok?r.json():null).catch(()=>null));
 export function reviewScenery(root,stage,layout){

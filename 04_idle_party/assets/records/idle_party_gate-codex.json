@@ -6,7 +6,7 @@
       "id": "throne",
       "approved_original": "宇宙皇座-金龍與創世神-原生圖.png",
       "source": "assets/source/pic/gate-codex/throne.png",
-      "runtime": "assets/runtime/pic/gate-codex/throne.webp",
+      "runtime": "assets/_alternate/runtime/pic/gate-codex/throne.webp",
       "size": [
         1672,
         941
@@ -18,7 +18,7 @@
       "id": "creator",
       "approved_original": "厄羅多釋尼-創世神設定圖.png",
       "source": "assets/source/pic/gate-codex/creator.png",
-      "runtime": "assets/runtime/pic/gate-codex/creator.webp",
+      "runtime": "assets/_alternate/runtime/pic/gate-codex/creator.webp",
       "size": [
         3000,
         2000
@@ -30,7 +30,7 @@
       "id": "saleke",
       "approved_original": "薩樂克-星門守龍設定圖.png",
       "source": "assets/source/pic/gate-codex/saleke.png",
-      "runtime": "assets/runtime/pic/gate-codex/saleke.webp",
+      "runtime": "assets/_alternate/runtime/pic/gate-codex/saleke.webp",
       "size": [
         3000,
         2000
@@ -42,7 +42,7 @@
       "id": "lilins",
       "approved_original": "LilinS-鏡側創造者設定圖-神聖三視與雙景.png",
       "source": "assets/source/pic/gate-codex/lilins.png",
-      "runtime": "assets/runtime/pic/gate-codex/lilins.webp",
+      "runtime": "assets/_alternate/runtime/pic/gate-codex/lilins.webp",
       "size": [
         3000,
         2000
@@ -59,7 +59,7 @@
         "throne"
       ],
       "source": "assets/source/pic/gate-codex/moon-throne-35c.png",
-      "runtime": "assets/runtime/pic/gate-codex/moon-throne-35c.webp",
+      "runtime": "assets/_alternate/runtime/pic/gate-codex/moon-throne-35c.webp",
       "size": [
         941,
         1672

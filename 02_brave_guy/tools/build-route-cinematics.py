@@ -10,7 +10,7 @@ from PIL import Image
 
 game = Path(__file__).resolve().parents[1]
 source = game / 'assets/source/pic/cinematics'
-runtime = game / 'assets/runtime/lossless/pic/cinematics'
+runtime = game / 'assets/runtime/pic/cinematics'
 
 
 def bands(rgb):

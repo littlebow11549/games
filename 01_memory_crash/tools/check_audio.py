@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,json,numpy as np
 ROOT=Path(__file__).resolve().parents[1];rows=[]
-files=sorted((ROOT/'assets/source/music').glob('*'))+sorted((ROOT/'assets/source/sfx').glob('*.mp3'))
+files=sorted((ROOT/'assets/runtime/audio/music').glob('*'))+sorted((ROOT/'assets/runtime/audio/sfx').glob('*.mp3'))
 for path in files:
  if path.suffix not in ['.mp3','.ogg']:continue
  raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-f','f32le','-ac','2','-ar','44100','pipe:1'])

@@ -6,7 +6,7 @@ import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / '02_brave_guy/assets/source/sfx'
+OUT = ROOT / '02_brave_guy/assets/runtime/audio/sfx'
 SR = 44100
 CUES = {
     'result_clean': [(0, 523.251, .22, .17), (.10, 659.255, .22, .15), (.20, 783.991, .24, .14), (.32, 1046.502, .32, .12)],

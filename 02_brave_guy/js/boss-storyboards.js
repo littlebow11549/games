@@ -24,7 +24,7 @@ export function createBossStoryboard(root,audioProvider){
  const ctx=canvas.getContext('2d'),cache=new Map(),backdrop=document.createElement('canvas');let backKey=null;let key=null,definition=null;
  const filesFor=k=>(k==='folaidiKing'
   ? ['folaidi_corridor','folaidi_eyes','folaidi_reveal']
-  : ['boss_'+k+'_storyboard']).map(file=>assetPath('assets/runtime/lossless/pic/cinematics/'+file+'.webp'));
+  : ['boss_'+k+'_storyboard']).map(file=>assetPath('assets/runtime/pic/cinematics/'+file+'.webp'));
  function images(k){return filesFor(k).map(url=>{
   if(!cache.has(url)){const image=new Image();image.src=url;cache.set(url,image);}
   return cache.get(url);

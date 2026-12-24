@@ -27,7 +27,7 @@ test('招式說明使用實際格數、蓄勢上限與各語系名稱', () => {
 test('決戰美術分層為原生二倍透明 PNG，格數與尺寸固定', () => {
   const dims = {hud:[144,48],ranks:[768,192],target_hit:[1020,340],cpu_claw:[1020,340],rims:[1020,340],perfect:[520,240],round:[720,180]};
   for(const [key,size] of Object.entries(dims)){
-    const b=readFileSync(new URL('../../assets/runtime/ui/v2/duel_'+key+'.png',import.meta.url));
+    const b=readFileSync(new URL('../../assets/runtime/pic/ui/v2/duel_'+key+'.png',import.meta.url));
     assert.equal(b[25],6);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],size);
   }
 });

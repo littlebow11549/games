@@ -1,4 +1,4 @@
-import {expandStage} from './expansion.js?v=20261204landmark1';
+import {expandStage} from './expansion.js?v=20261224assets';
 
 const base = new URL('../../assets/runtime/stage-art/mesh-batch/', import.meta.url);
 const sceneNumbers = {

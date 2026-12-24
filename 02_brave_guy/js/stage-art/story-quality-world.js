@@ -1,15 +1,15 @@
 import {buildSceneHorizon,buildSceneThreshold} from './story-scene-horizon.js';
-import {dressSceneCraft} from './scene-craft.js?v=20261127stagefx';
+import {dressSceneCraft} from './scene-craft.js?v=20261224assets';
 import {SCENE_GRADES,modelLightRig} from './story-scene-grade.js';
 import {STORY_DESIGN} from './story-stage-design.js';
-import {SCHOOL_QUALITY} from './story-quality-school.js?v=20261127scenes';
-import {OFFICE_QUALITY} from './story-quality-office.js?v=20261127scenes';
-import {FINALE_QUALITY} from './story-quality-finale.js?v=20261127scenes';
+import {SCHOOL_QUALITY} from './story-quality-school.js?v=20261224assets';
+import {OFFICE_QUALITY} from './story-quality-office.js?v=20261224assets';
+import {FINALE_QUALITY} from './story-quality-finale.js?v=20261224assets';
 import {addOfficeProps} from './story-office-props.js';
 import {addFinaleProps} from './story-finale-props.js';
-import {makeQualityKit} from './story-quality-kit.js?v=20261127scenes';
-import {paintArtStage} from './story-quality-paint.js?v=20261127stagefx';
-import {addStoryAmbient} from './story-ambient.js?v=20261127ready';
+import {makeQualityKit} from './story-quality-kit.js?v=20261224assets';
+import {paintArtStage} from './story-quality-paint.js?v=20261224assets';
+import {addStoryAmbient} from './story-ambient.js?v=20261224assets';
 export const STORY_QUALITY=Object.freeze({...SCHOOL_QUALITY,...OFFICE_QUALITY,...FINALE_QUALITY});
 
 function detachShell(world,sun){

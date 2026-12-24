@@ -1,9 +1,9 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {navigation,encounters} from './illustrated-route.js?v=20261209forest';
-import {fitForestBridgeNavigation} from './forest-bridge-polish.js?v=20261209bridge';
+import {navigation,encounters} from './illustrated-route.js?v=20261224assets';
+import {fitForestBridgeNavigation} from './forest-bridge-polish.js?v=20261224assets';
 
-import {loadForestTripo,placeForestTripo} from './forest-tripo.js?v=moon3';
+import {loadForestTripo,placeForestTripo} from './forest-tripo.js?v=20261224assets';
 
 const dir=new URL('../../assets/runtime/stage-art/',import.meta.url);
 const mats=new URL('forest-volume/',dir), original=new URL('routes/2-1/',dir);

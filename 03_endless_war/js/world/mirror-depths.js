@@ -140,7 +140,7 @@ const prepared=new Map();
 const imageUrl=path=>'assets/'+path+'?v='+globalThis.EW.VERSION;
 export async function prepareMirrorArt() {
   if(typeof Image==='undefined') return;
-  await Promise.all(['review/mirror/bell-taotie.png','review/mirror/abyss.png'].map(async path=>{
+  await Promise.all(['runtime/pic/mirror/bell-taotie.png','runtime/pic/mirror/abyss.png'].map(async path=>{
     const image=new Image();
     image.src=imageUrl(path);
     await image.decode();
@@ -183,7 +183,7 @@ export function installDepths(stage) {
     tex.colorSpace=THREE.SRGBColorSpace;
     return tex;
   };
-  const abyss = picture('review/mirror/abyss.png');
+  const abyss = picture('runtime/pic/mirror/abyss.png');
   const reflection = keep(new THREE.PlaneGeometry());
   const dial = keep(enamel(true)), tile = keep(enamel(false));
   const floor = keep(new THREE.MeshStandardMaterial({map:dial,roughness:.46,metalness:.17}));
@@ -248,7 +248,7 @@ export function installDepths(stage) {
   function reflect(r) {
     const index = r.id.startsWith('frag') ? Number(r.id.slice(4)) : 0;
     if(!memory.has(index)){
-      const map=index ? picture('runtime/bg/keyart_'+index+'-1.webp') : abyss;
+      const map=index ? picture('runtime/pic/bg/keyart_'+index+'-1.webp') : abyss;
       memory.set(index,keep(new THREE.MeshBasicMaterial({
         map, color:zones[index-1] || 0x98cbff, transparent:true, opacity:index ? .28 : .15,
         blending:THREE.AdditiveBlending, depthWrite:false,
@@ -342,7 +342,7 @@ export function installDepths(stage) {
     const batch=keep(new THREE.InstancedMesh(geo,mat,list.length));
     list.forEach((m,i)=>batch.setMatrixAt(i,m)); batch.receiveShadow=true; group.add(batch);
   }
-  const casting=bellCasting(keep,picture('review/mirror/bell-taotie.png'));
+  const casting=bellCasting(keep,picture('runtime/pic/mirror/bell-taotie.png'));
   function makeBell(parent) {
     const bell=new THREE.Group(); parent.add(bell);
     bell.name='MirrorBell';

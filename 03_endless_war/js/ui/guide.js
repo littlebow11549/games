@@ -77,7 +77,7 @@ export function guide(game, back) {
         img = guideHex(source.slice(1), game.party.active.id);
       } else {
         img = new Image(); img.alt = '';
-        img.src = 'assets/runtime/' + source + '?v=' + globalThis.EW.VERSION;
+        img.src = 'assets/runtime/pic/' + source + '?v=' + globalThis.EW.VERSION;
       }
       const text = document.createElement('div'), kbd = document.createElement('kbd');
       const { meterCost: meter, windowAfterTagInSec: sec } = game.data.resonance.bonds.trigger;

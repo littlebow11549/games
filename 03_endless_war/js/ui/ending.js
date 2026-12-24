@@ -12,7 +12,7 @@ export async function showEnding(game, preview = false) {
   const figure = box.querySelector('figure'), caption = box.querySelector('p'), skip = box.querySelector('button');
   const images = endingPlates.map(file => {
     const image = new Image();
-    image.src = 'assets/review/mirror/'+file+'?v='+globalThis.EW.VERSION;
+    image.src = 'assets/runtime/pic/mirror/'+file+'?v='+globalThis.EW.VERSION;
     image.alt = '';
     return image;
   });
@@ -22,7 +22,7 @@ export async function showEnding(game, preview = false) {
     thanksArt.className = 'ed-thanks-art';
     thanksArt.alt = t('ed.thanks');
     thanksArt.width = 940; thanksArt.height = 310;
-    thanksArt.src = 'assets/review/mirror/ed-thanks-zh-Hant.svg?v=' + globalThis.EW.VERSION;
+    thanksArt.src = 'assets/runtime/pic/mirror/ed-thanks-zh-Hant.svg?v=' + globalThis.EW.VERSION;
   }
   box.querySelector('span').textContent = t('ed.staff');
   box.querySelector('em').textContent = t('ed.music');
@@ -32,7 +32,7 @@ export async function showEnding(game, preview = false) {
   game.input.reset();
   const track = 'bgm_credits_short';
   const audio = game.audio;
-  audio?.musicDefs.set(track, {id:track,runtime:'assets/review/mirror/last-train.mp3?v='+globalThis.EW.VERSION,hard:true,loop:{mode:'none'}});
+  audio?.musicDefs.set(track, {id:track,runtime:'assets/runtime/audio/music/last-train.mp3?v='+globalThis.EW.VERSION,hard:true,loop:{mode:'none'}});
   function play() {
     game.menuTrack = track;
     audio?.music(track);
@@ -94,7 +94,7 @@ export function showLanternEnding(game, preview = false) {
 
 // Loaded exclusively by the true victory path or its explicit review link.
 export function showRestoration(game, preview = false) {
-  return playFilm(game, preview || game.reduceMotion, 'assets/review/mirror/restoration', 'ed.restore');
+  return playFilm(game, preview || game.reduceMotion, 'assets/runtime/video/mirror/restoration', 'ed.restore');
 }
 
 async function playFilm(game, preview, path, title) {

@@ -1,10 +1,10 @@
-import {screenSpriteMaterial} from './energy-art.js?v=20261208filament';
-import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261209quakelive';
-import {reserveHitSpark} from './hit-spark-budget.js?v=20261127impactpriority';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261208knuckle';
+import {screenSpriteMaterial} from './energy-art.js?v=20261224assets';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261224assets';
+import {reserveHitSpark} from './hit-spark-budget.js?v=20261224assets';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261224assets';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
-import { disposeOwned } from './dispose-owned.js?v=20261120assets';
+import { disposeOwned } from './dispose-owned.js?v=20261224assets';
 import * as THREE from '../vendor/three/three.module.min.js';
 
 const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({
@@ -13,7 +13,7 @@ const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({
 
 const hitFrames = [];
 let hitReference=null;
-const hitSheetReady = new THREE.TextureLoader().loadAsync(new URL('../assets/source/pic/fx/brave_guy_fx01_fx_hit_arcade_8f.png', import.meta.url).href).then(sheet => {
+const hitSheetReady = new THREE.TextureLoader().loadAsync(new URL('../assets/runtime/pic/fx/brave_guy_fx01_fx_hit_arcade_8f.webp', import.meta.url).href).then(sheet => {
   sheet.colorSpace = THREE.SRGBColorSpace;
   hitReference=sheet.image;
   for (let i = 0; i < 8; i++) {

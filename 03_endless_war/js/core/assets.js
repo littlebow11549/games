@@ -8,9 +8,9 @@ const add = (id, path, kind, extra = {}) => { reg[id] = { id, path, kind, status
 for (const h of ['model01', 'model02', 'model03', 'model08', 'stage11', 'stage12']) add(h, `assets/runtime/models/${h}.glb`, 'model');
 for (let i = 1; i <= 10; i++) add(`enemy${String(i).padStart(2, '0')}`, `assets/runtime/models/enemy${String(i).padStart(2, '0')}.glb`, 'model');
 for (const b of ['beast01', 'miniboss01', 'prop_nestcore']) add(b, `assets/runtime/models/${b}.glb`, 'model');
-for (const h of ['weiyan', 'shenting', 'baizhi']) add(`cutin_${h}`, `assets/runtime/ui/cutin_${h}.png`, 'ui');
-for (const o of ['hong', 'qiang', 'peng', 'xiu', 'hua', 'pa', 'ka', 'pi', 'weng']) add(`ono_${o}`, `assets/runtime/ui/ono_${o}.png`, 'ui');
-for (const f of ['impact_lines', 'telegraph_circle', 'telegraph_cone', 'telegraph_rect', 'telegraph_ring']) add(`fx_${f}`, `assets/runtime/fx/${f}.png`, 'fx');
+for (const h of ['weiyan', 'shenting', 'baizhi']) add(`cutin_${h}`, `assets/runtime/pic/ui/cutin_${h}.png`, 'ui');
+for (const o of ['hong', 'qiang', 'peng', 'xiu', 'hua', 'pa', 'ka', 'pi', 'weng']) add(`ono_${o}`, `assets/runtime/pic/ui/ono_${o}.png`, 'ui');
+for (const f of ['impact_lines', 'telegraph_circle', 'telegraph_cone', 'telegraph_rect', 'telegraph_ring']) add(`fx_${f}`, `assets/runtime/pic/fx/${f}.png`, 'fx');
 add('shard', 'assets/runtime/models/shard.glb', 'model');
 add('key_item', 'assets/runtime/models/key_item.glb', 'model');
 

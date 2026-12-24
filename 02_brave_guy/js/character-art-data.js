@@ -62,7 +62,7 @@ export const CHARACTER_ART={
    "reference": "assets/source/pic/sheet/brave_guy_charactor04_勇氣超人.jpg",
    "titles": {
     "source": "assets/source/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.png",
-    "runtime": "assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
+    "runtime": "assets/runtime/pic/titles/brave_guy_dialogue04_勇氣超人_對話招式圖集01.webp",
     "labels": [
      [
       "勇氣衝拳",
@@ -149,7 +149,7 @@ export const CHARACTER_ART={
     },
     "classic2d": {
      "source": "assets/source/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.png",
-     "runtime": "assets/runtime/lossless/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
+     "runtime": "assets/runtime/pic/icons/brave_guy_skill04_勇氣超人_原版2D技能圖集.webp",
      "size": [
       1254,
       1254
@@ -167,7 +167,7 @@ export const CHARACTER_ART={
    "reference": "assets/source/pic/sheet/brave_guy_charactor02_小天使.jpg",
    "titles": {
     "source": "assets/source/pic/titles/brave_guy_dialogue02_小天使_對話招式圖集01.png",
-    "runtime": "assets/runtime/lossless/pic/titles/brave_guy_dialogue02_小天使_對話招式圖集01.webp",
+    "runtime": "assets/runtime/pic/titles/brave_guy_dialogue02_小天使_對話招式圖集01.webp",
     "labels": [
      [
       "變態！不要過來",
@@ -254,7 +254,7 @@ export const CHARACTER_ART={
     },
     "classic2d": {
      "source": "assets/source/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.png",
-     "runtime": "assets/runtime/lossless/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.webp",
+     "runtime": "assets/runtime/pic/icons/brave_guy_skill02_小天使_原版2D技能圖集.webp",
      "size": [
       1254,
       1254
@@ -273,7 +273,7 @@ export const CHARACTER_ART={
    "reference": "assets/source/pic/sheet/brave_guy_charactor11_惡夢超人.jpg",
    "titles": {
     "source": "assets/source/pic/titles/brave_guy_dialogue11_惡夢超人_對話招式圖集01.png",
-    "runtime": "assets/runtime/lossless/pic/titles/brave_guy_dialogue11_惡夢超人_對話招式圖集01.webp",
+    "runtime": "assets/runtime/pic/titles/brave_guy_dialogue11_惡夢超人_對話招式圖集01.webp",
     "labels": [
      [
       "夢的翅膀已經受了傷～",
@@ -401,7 +401,7 @@ export const CHARACTER_ART={
     },
     "classic2d": {
      "source": "assets/source/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.png",
-     "runtime": "assets/runtime/lossless/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.webp",
+     "runtime": "assets/runtime/pic/icons/brave_guy_skill11_惡夢超人_原版2D技能圖集.webp",
      "size": [
       1254,
       1254

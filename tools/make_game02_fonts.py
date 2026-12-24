@@ -17,7 +17,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '02_brave_guy')
-OUT = os.path.join(ROOT, 'assets', 'fonts')
+OUT = os.path.join(ROOT, 'assets', 'runtime', 'fonts')
 src = sys.argv[1]
 
 files = glob.glob(os.path.join(ROOT, 'js', '*.js')) + [os.path.join(ROOT, 'index.html'), os.path.join(ROOT, 'play.html'), os.path.join(ROOT, 'SCRIPT.md')]

@@ -4,77 +4,77 @@
   "files": [
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/ambient_plate.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_fx01_ambient_plate.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_fx01_ambient_plate.webp",
       "sha256": "cf835ec7b28588b3787a5c779bbcf83a99968c7b64475c509837e3833ff9ae76",
       "bytes": 907430,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/gauge_fill.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui49_計量條填色.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui49_計量條填色.webp",
       "sha256": "d653fe27e20cca9554d236456808abcd3ff0212ed50d1399c6bd366194a68b2f",
       "bytes": 228902,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/gauge_fill_low.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui47_計量條低量.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui47_計量條低量.webp",
       "sha256": "036191686e24b7d842f6f4921f2abd0d7c1d44ed6bfbc05dd7ebfa67dba7991c",
       "bytes": 220902,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/gauge_frame.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui50_計量條框.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui50_計量條框.webp",
       "sha256": "4910b24d4e2c45b1cc3f137172c45a891d9dd401317abeac5cd364d545fb1dbe",
       "bytes": 198344,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/logo_shine.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui08_logo_shine.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui08_logo_shine.webp",
       "sha256": "a3d8dfa60e65e5b82d4440a098c0bf12c9cf8c194d95fb814554eeda70ccee9d",
       "bytes": 659426,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_again.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui28_titles_fx_again.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui28_titles_fx_again.webp",
       "sha256": "f6417e536e7d58c5821a442e83677c88af171751fe35f4b62bf6a51cf0855016",
       "bytes": 1579900,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_combo.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui30_titles_fx_combo.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui30_titles_fx_combo.webp",
       "sha256": "8e0fa28343f913e434d25605b16bfae0280a816a16e335fcab3cd6b8859c4aca",
       "bytes": 1626602,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_miss.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui31_titles_fx_miss.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui31_titles_fx_miss.webp",
       "sha256": "5ab263b2e4590bed1270a088f4e3ada17f10e6bad2e757457943d5367fd7048f",
       "bytes": 1536804,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_perfect.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui33_titles_fx_perfect.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui33_titles_fx_perfect.webp",
       "sha256": "7c37519468921bf1cea48a746ffd37a268da3d4c43b77c6abb199efcc70f2778",
       "bytes": 1728838,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_ready.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui35_titles_fx_ready.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui35_titles_fx_ready.webp",
       "sha256": "64c86128a220b1563ff7897458e30d860136b1c20391f0ecb232abd96d614b9a",
       "bytes": 1520128,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/runtime/pic/batch2/titles_fx_your_turn.webp",
-      "new": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui37_titles_fx_your_turn.webp",
+      "new": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui37_titles_fx_your_turn.webp",
       "sha256": "6a453cdf4bab0163bb8f98eccac43fa83cb6d2643def3ac412632ceae3573756",
       "bytes": 1561368,
       "media": true
@@ -186,42 +186,42 @@
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_01.mp3",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm01_一般關卡.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm01_一般關卡.mp3",
       "sha256": "31e4b738bc0bc7d7dbd5e3fdf62f9a8b018d816cc6b13cd1ef8cbd822a8a8abe",
       "bytes": 411315,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_01.ogg",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm01_一般關卡.ogg",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm01_一般關卡.ogg",
       "sha256": "95077a806906f81e0e2e38dd4f28b1befe686c2c2c473e3fb8e674b59eb979b8",
       "bytes": 347962,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_02.mp3",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm03_高階關卡.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm03_高階關卡.mp3",
       "sha256": "2b29a296e9e68d6a64f2c4507bef1ff3512c5a6e4bba9cc972417cbdd0596e54",
       "bytes": 1182450,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_02.ogg",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm03_高階關卡.ogg",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm03_高階關卡.ogg",
       "sha256": "17bb6502b858d7c833fd98afa49adc1f3ad9651cb7106ed3f0ab00e01c54dc81",
       "bytes": 968470,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_entry.mp3",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm02_主選單.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm02_主選單.mp3",
       "sha256": "1a10b52d992a7d8986c8e6eec1adc89b65a331f4ce1a6dde2650f3bd04e06f7d",
       "bytes": 411315,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/music/bgm_entry.ogg",
-      "new": "01_memory_crash/assets/source/music/memory_crash_bgm02_主選單.ogg",
+      "new": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm02_主選單.ogg",
       "sha256": "03a81a52815dd28c2acb5183af8b4bad0201f2876d252b2c82fae203f0c7484f",
       "bytes": 342263,
       "media": true
@@ -235,7 +235,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/background/bg_01.webp",
-      "new": "01_memory_crash/assets/source/pic/background/memory_crash_background01_水晶大廳.webp",
+      "new": "01_memory_crash/assets/runtime/pic/background/memory_crash_background01_水晶大廳.webp",
       "sha256": "4f2b8875a6cbbab79aa62e5b7c4202b6fb8445a9ec922159705f73e2e9e94a40",
       "bytes": 87540,
       "media": true
@@ -249,7 +249,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/branding/favicon.webp",
-      "new": "01_memory_crash/assets/source/pic/branding/memory_crash_branding02_favicon.webp",
+      "new": "01_memory_crash/assets/runtime/pic/branding/memory_crash_branding02_favicon.webp",
       "sha256": "3d43eade78aae995c5f254cee13ce1ac093c2820302ef92d87d9d6fd9a1277c5",
       "bytes": 11612,
       "media": true
@@ -284,7 +284,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/branding/logo_01.webp",
-      "new": "01_memory_crash/assets/source/pic/branding/memory_crash_branding05_logo_01.webp",
+      "new": "01_memory_crash/assets/runtime/pic/branding/memory_crash_branding05_logo_01.webp",
       "sha256": "bc8ca219d58b0350e930926a4df2f68c9318df4041be3e022d4fa8524d7ad6d2",
       "bytes": 222152,
       "media": true
@@ -312,7 +312,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/character/char_anim_celebrate.webp",
-      "new": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_celebrate.webp",
+      "new": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_celebrate.webp",
       "sha256": "817353e1a09538be4fdc8ec25d8d1e1723aae274fb84133aa41b96359429a093",
       "bytes": 312840,
       "media": true
@@ -326,7 +326,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/character/char_anim_happy.webp",
-      "new": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_happy.webp",
+      "new": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_happy.webp",
       "sha256": "3182534e23ba1d2911adc88d218eb538d323204f50c4cb6fa5de382b908d15e9",
       "bytes": 303684,
       "media": true
@@ -340,7 +340,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/character/char_anim_idle.webp",
-      "new": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_idle.webp",
+      "new": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_idle.webp",
       "sha256": "9370a6baf9d67000360241d2b69bc74e95a1d2d1f0bb564ba741643fd2e17e98",
       "bytes": 334090,
       "media": true
@@ -354,7 +354,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/character/char_anim_sad.webp",
-      "new": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_sad.webp",
+      "new": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_sad.webp",
       "sha256": "b8bb015a6e2fd6510d7127193ffbf86956ce1263382dde73d9c313c9168a3d60",
       "bytes": 279278,
       "media": true
@@ -375,7 +375,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/font/font_01.webp",
-      "new": "01_memory_crash/assets/source/pic/font/memory_crash_ui02_font_01.webp",
+      "new": "01_memory_crash/assets/runtime/pic/font/memory_crash_ui02_font_01.webp",
       "sha256": "72fd0bb36b80ad0e2248ab8b8181d3d06d651324e1891ee27ac5bf72be0ac44a",
       "bytes": 1017772,
       "media": true
@@ -403,7 +403,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/gems/gems_01.webp",
-      "new": "01_memory_crash/assets/source/pic/gems/memory_crash_ui04_gems_01.webp",
+      "new": "01_memory_crash/assets/runtime/pic/gems/memory_crash_ui04_gems_01.webp",
       "sha256": "46fe7e31b0417213598cd71b868181c3efdfbf47eaf813f5e20a24e76c05881c",
       "bytes": 315698,
       "media": true
@@ -431,7 +431,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/howto/step1.webp",
-      "new": "01_memory_crash/assets/source/pic/howto/memory_crash_ui23_step1.webp",
+      "new": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui23_step1.webp",
       "sha256": "979d43e38527ad10c1ccfacdb66208e7d64ed2a89391d9f41a198ec6b4b2d8b2",
       "bytes": 34714,
       "media": true
@@ -445,7 +445,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/howto/step2.webp",
-      "new": "01_memory_crash/assets/source/pic/howto/memory_crash_ui24_step2.webp",
+      "new": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui24_step2.webp",
       "sha256": "9b7d6b8602a5cb2c1492295423d961d486f6d6de353788c60261d952bd544b8e",
       "bytes": 39354,
       "media": true
@@ -459,7 +459,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/howto/step3.webp",
-      "new": "01_memory_crash/assets/source/pic/howto/memory_crash_ui25_step3.webp",
+      "new": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui25_step3.webp",
       "sha256": "e85fd0034b9b5f0c34636af9753ed7bbfa6a4e32f16588b1f6d316c4f8a99a4f",
       "bytes": 53192,
       "media": true
@@ -473,7 +473,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/howto/step4.webp",
-      "new": "01_memory_crash/assets/source/pic/howto/memory_crash_ui26_step4.webp",
+      "new": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui26_step4.webp",
       "sha256": "141863e565d59e76484be5b5e531271dcfbc38816e605a227462453d50ef348e",
       "bytes": 26944,
       "media": true
@@ -487,7 +487,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/colon.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui01_colon.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui01_colon.webp",
       "sha256": "6cd6cabf9833d10461442ecb4e182cb201bae600050bd95569b3512444cad6fd",
       "bytes": 11924,
       "media": true
@@ -501,7 +501,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/lv.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui09_lv.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui09_lv.webp",
       "sha256": "3f4f936adee284f34755cc4a6d51c8f6edbae45fb34660e336c0e3e9f49e9c8e",
       "bytes": 21678,
       "media": true
@@ -515,7 +515,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n0.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui10_n0.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui10_n0.webp",
       "sha256": "3fd9b073feb964df24528712c87e8fb8b5e4c7130ec73acc4aabf19501677a1d",
       "bytes": 20712,
       "media": true
@@ -529,7 +529,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n1.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui11_n1.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui11_n1.webp",
       "sha256": "44abd320108a214fb5123092af27a571afcf70a2b05fc50e260912bad94cd529",
       "bytes": 16618,
       "media": true
@@ -543,7 +543,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n2.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui12_n2.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui12_n2.webp",
       "sha256": "32e7c78ab9f321b325b2e7f8562a869e04a3e6050cfc88a374b0e102c84933b3",
       "bytes": 21598,
       "media": true
@@ -557,7 +557,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n3.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui13_n3.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui13_n3.webp",
       "sha256": "915068059d020baff3cc56d37288541eb5fcc8f736492909d12db56ba719800a",
       "bytes": 21316,
       "media": true
@@ -571,7 +571,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n4.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui14_n4.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui14_n4.webp",
       "sha256": "481a8f0616196ce22d2aadf577e7dd95d4237d6d8a90e6192a1f0fbe637f6432",
       "bytes": 18990,
       "media": true
@@ -585,7 +585,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n5.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui15_n5.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui15_n5.webp",
       "sha256": "c060c67a1b608a347d428ceee692fd759a9c0bc36cf120fb7f20288eb230002a",
       "bytes": 20956,
       "media": true
@@ -599,7 +599,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n6.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui16_n6.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui16_n6.webp",
       "sha256": "dd02cdf8535179b66e55c052cab04fac929bc18719c489cde0b0a145172c2519",
       "bytes": 21216,
       "media": true
@@ -613,7 +613,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n7.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui17_n7.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui17_n7.webp",
       "sha256": "5ca13a0bb94acf659aa60794c2c6851ab08fef552cd1915af18c40f239ef3c3a",
       "bytes": 17774,
       "media": true
@@ -627,7 +627,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n8.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui18_n8.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui18_n8.webp",
       "sha256": "0c1306ef99258dc636bbca2d7c03c230783de95fcba929d1e0ae0739c71c5385",
       "bytes": 21750,
       "media": true
@@ -641,7 +641,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/numbers/n9.webp",
-      "new": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui19_n9.webp",
+      "new": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui19_n9.webp",
       "sha256": "3a8b10890b0449af1b45a701e7998bcb288ce962eec62f016d690fbfbf967fad",
       "bytes": 20734,
       "media": true
@@ -690,7 +690,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/titles/titles_02.webp",
-      "new": "01_memory_crash/assets/source/pic/titles/memory_crash_ui27_titles_02.webp",
+      "new": "01_memory_crash/assets/runtime/pic/titles/memory_crash_ui27_titles_02.webp",
       "sha256": "feceb0019b824fd8419e8d539dc19604d0209d744aba4fe235259188c2d0c084",
       "bytes": 224496,
       "media": true
@@ -739,7 +739,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/btn_disabled.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui40_按鈕停用.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui40_按鈕停用.webp",
       "sha256": "0e72631fb82daa1dd239cc67418586551b9a8d337949f36eb6e6df3414dbe951",
       "bytes": 12886,
       "media": true
@@ -753,7 +753,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/btn_normal.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui42_按鈕正常.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui42_按鈕正常.webp",
       "sha256": "96eb618dba4313e36e1a4eebf7c36df8c3e312d0fadf6cc78be528e46c744d5a",
       "bytes": 13578,
       "media": true
@@ -767,7 +767,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/btn_pressed.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui41_按鈕按下.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui41_按鈕按下.webp",
       "sha256": "d4d224a787049e8957f1dc05dd99fdae5a2b5c74fe476a3b6aca7ccecc2362ad",
       "bytes": 13600,
       "media": true
@@ -788,7 +788,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/gauge_fill.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui49_計量條填色.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui49_計量條填色.webp",
       "sha256": "5e4492d435a1150da9c91c6c8dbe9248e4b315fa7b7f643a6d96d4d4a01a53db",
       "bytes": 53906,
       "media": true
@@ -802,7 +802,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/gauge_fill_low.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui47_計量條低量.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui47_計量條低量.webp",
       "sha256": "8d5215a6f3f6d35aebb8f9da61cec3e7647ef1c34ad3cbbd5a876c4ffec28907",
       "bytes": 51710,
       "media": true
@@ -816,7 +816,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/gauge_frame.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui50_計量條框.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui50_計量條框.webp",
       "sha256": "2901b79e551518796ce485b07e0fdf2f0d21c56034244c734f5e349e3d197aad",
       "bytes": 73588,
       "media": true
@@ -830,7 +830,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/gear.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui51_設定.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui51_設定.webp",
       "sha256": "44bcd4236dac61a2456c480963de9f6ef85ba4ed484bf9dcebd7ecdf8dd26345",
       "bytes": 29772,
       "media": true
@@ -844,7 +844,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/heart_empty.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui46_空心血量.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui46_空心血量.webp",
       "sha256": "9cecb64492eda7164149f19e22f7cc6af6f49b88460eb9e6ca6b4fc84e59d7a0",
       "bytes": 20744,
       "media": true
@@ -858,7 +858,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/heart_full.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui44_滿心血量.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui44_滿心血量.webp",
       "sha256": "363bf67a2676af602bc083a80cd6657c706905aa7c9a8691ed33faefa1e7f945",
       "bytes": 25180,
       "media": true
@@ -872,7 +872,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/panel.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui52_面板.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui52_面板.webp",
       "sha256": "2d8a7e1a7e112ea6db57a3a4564df07873e39a0c3a0b46acdf8d058019d6deda",
       "bytes": 18754,
       "media": true
@@ -886,7 +886,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/slot.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui43_插槽.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui43_插槽.webp",
       "sha256": "d8e9dac51cec0b3b50a74890e7f8a546838b75551ef6fb89b727fe7cbfccdd16",
       "bytes": 15762,
       "media": true
@@ -900,7 +900,7 @@
     },
     {
       "old": "01_memory_crash/assets/source/pic/ui/slot_lit.webp",
-      "new": "01_memory_crash/assets/source/pic/ui/memory_crash_ui45_發光插槽.webp",
+      "new": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui45_發光插槽.webp",
       "sha256": "b493847bd0c0c20082f5841977a43eecb7c597418d6f5c57e6a54f79ba148d1a",
       "bytes": 17392,
       "media": true
@@ -914,35 +914,35 @@
     },
     {
       "old": "01_memory_crash/assets/source/sfx/sfx_01.mp3",
-      "new": "01_memory_crash/assets/source/sfx/memory_crash_sfx05_點擊.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx05_點擊.mp3",
       "sha256": "7df0b5b6677b7e1dafa42ce305aa07db098b24362bccbfedfc2c86abf15b0bec",
       "bytes": 9447,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/sfx/sfx_02.mp3",
-      "new": "01_memory_crash/assets/source/sfx/memory_crash_sfx02_答對.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx02_答對.mp3",
       "sha256": "cfed5d07b6bf66830b4815b2d1b5e6f232c73c4d9865743aaf5387731c956f96",
       "bytes": 13835,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/sfx/sfx_03.mp3",
-      "new": "01_memory_crash/assets/source/sfx/memory_crash_sfx03_答錯.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx03_答錯.mp3",
       "sha256": "1caea375683b75c10258b4a7e0c23ff827d141a94eb6e5268fbfa7ca0f0e0b36",
       "bytes": 12581,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/sfx/sfx_04.mp3",
-      "new": "01_memory_crash/assets/source/sfx/memory_crash_sfx04_過關.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx04_過關.mp3",
       "sha256": "b47df82683df65a7b03b5e0d45d6ea0eda4b6a3fd4425cfebc809f1424691793",
       "bytes": 37659,
       "media": true
     },
     {
       "old": "01_memory_crash/assets/source/sfx/sfx_05.mp3",
-      "new": "01_memory_crash/assets/source/sfx/memory_crash_sfx01_失敗.mp3",
+      "new": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx01_失敗.mp3",
       "sha256": "8bacc097f1c2aeb07a65f6a100ea8cb50dbc17e9abdfe0f8203fc6775c306dc3",
       "bytes": 40167,
       "media": true

@@ -8,7 +8,7 @@ const rows = [['shenting','baizhi'], ['yueli','hailan'], ['shipo','divine']];
 const x = [0,761,1536], y = [44,360,676];
 for (const [row, keys] of rows.entries()) {
   for (const [col, key] of keys.entries()) {
-    const dest = base + 'runtime/ui/ult-gallery/title_' + key + '_zh-Hant.png';
+    const dest = base + 'runtime/pic/ui/ult-gallery/title_' + key + '_zh-Hant.png';
     const crop = [sheet, '-crop', (x[col+1]-x[col])+'x316+'+x[col]+'+'+y[row], '+repage'];
     execFileSync('convert', [...crop, '-define', 'png:exclude-chunk=date,time', 'PNG32:'+dest]);
     const rgba = files => execFileSync('convert', [...files, '-depth', '8', 'rgba:-']);

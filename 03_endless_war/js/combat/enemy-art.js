@@ -28,7 +28,7 @@ export class EnemyArt {
       const loader = new THREE.TextureLoader();
       const missing = Object.entries(SHEETS).filter(([name]) => !this.frames[name]);
       this.ready = Promise.allSettled(missing.map(async ([name, count]) => {
-        const texture = await loader.loadAsync(`assets/runtime/fx/enemy_${name}.webp?v=${globalThis.EW?.VERSION ?? '0'}`);
+        const texture = await loader.loadAsync(`assets/runtime/pic/fx/enemy_${name}.webp?v=${globalThis.EW?.VERSION ?? '0'}`);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.generateMipmaps = false;
         texture.minFilter = THREE.LinearFilter;

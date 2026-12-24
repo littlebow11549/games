@@ -10,7 +10,7 @@ export class NumberArt {
     if (this.image) return Promise.resolve();
     if (!this.loading) {
       const image = new Image();
-      image.src = `assets/runtime/ui/combat_numbers.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
+      image.src = `assets/runtime/pic/ui/combat_numbers.webp?v=${globalThis.EW?.VERSION ?? '0'}`;
       this.loading = image.decode().then(() => { this.image = image; })
         .catch(() => {}).finally(() => { this.loading = null; });
     }

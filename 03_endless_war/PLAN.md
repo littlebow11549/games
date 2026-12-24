@@ -221,7 +221,7 @@ GPT 交付的視覺設定冊（V2）依下表納入遊戲。每項素材先經�
 | ⑩ 介面多語 | 介面規格、文案（繁中語系檔）、介面美術需求；之後實作選單、HUD、觸控 | `data/i18n/`、`js/ui/`、`css/ui/` | 規格無依賴；實作依骨架 |
 | ⑪ 音訊 | 專輯音樂對應表與循環點、音效清單與 ComfyUI 需求單；之後接入 Web Audio | `data/audio-catalog.json`、`assets/source/music/`、`assets/runtime/audio/` | 無 |
 | ⑥ 角色動作 | Tripo 角色、巨獸、敵人建模、綁骨、動作需求單；之後接入模型與動作 | `js/actors/`、`assets/runtime/models/` | 需求單依 AR-031／032 設定集 |
-| ⑧ 遊戲特效 | 特效清單、特效貼圖需求；之後實作招式、預警、命中、環境特效 | `js/fx/`、`assets/runtime/fx/` | 需求單無依賴 |
+| ⑧ 遊戲特效 | 特效清單、特效貼圖需求；之後實作招式、預警、命中、環境特效 | `js/fx/`、`assets/runtime/pic/fx/` | 需求單無依賴 |
 | ④ 美術收發 | 品牌、Logo、載入畫面需求；素材索引、清單、改名紀錄；收件驗收 | `assets/records/`、`assets/source/pic/branding/` | 無 |
 | ⑫ 效能載入 | 量測與優化 | 量測紀錄 | S3 之後 |
 

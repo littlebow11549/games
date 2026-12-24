@@ -22,7 +22,7 @@
         "sha256": "d0075a30efa9aa4de5e7e3b9bfc61fc793f30854595502d5febf6c7f1b5e3c25"
       },
       "runtime": {
-        "path": "assets/runtime/cg/cg15_dark.webp",
+        "path": "assets/runtime/pic/cg/cg15_dark.webp",
         "bytes": 2072042,
         "sha256": "a7a290e65a6df8ef8d76bf1e065662e376dde92931ecaa888cfce0b4629ba4f4"
       }
@@ -35,7 +35,7 @@
         "sha256": "1a8667950f2352c0ad9e9797ba7d7f2c5300c000ab5ee98a09ec35e3f2cb89f5"
       },
       "runtime": {
-        "path": "assets/runtime/cg/cg15_fusion.webp",
+        "path": "assets/runtime/pic/cg/cg15_fusion.webp",
         "bytes": 2026444,
         "sha256": "98b0397f25bf09b24107f95de963a541038bd68db882ef25ae9f8c0cb8fcdf7e"
       }

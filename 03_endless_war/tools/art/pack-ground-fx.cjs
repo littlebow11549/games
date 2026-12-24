@@ -43,7 +43,7 @@ async function pack(id, directory) {
   for (const [suffix,input] of [['',paint],['_mask',mask]]) {
     await fs.writeFile(path.join(root,'source/pic/fx','endless_war_fx_'+id+suffix+'_v1.png'),input);
     await sharp(input).resize(512,512).webp({lossless:true,effort:6})
-      .toFile(path.join(root,'runtime/fx','ground_'+id+suffix+'.webp'));
+      .toFile(path.join(root,'runtime/pic/fx','ground_'+id+suffix+'.webp'));
   }
   console.log(id, info.width, info.height, box);
 }

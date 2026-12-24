@@ -30,7 +30,7 @@
 #kj.kj-review:not(.clashing) .tug { display:none; }
 #kj.kj-review .cm {
   border:none; border-radius:0; width:clamp(54px,10vw,94px); height:auto; aspect-ratio:1;
-  margin:0; right:7%; top:-3%; background:url(../assets/runtime/ui/v2/duel_cpu_claw.png) 0 0/300% 100%;
+  margin:0; right:7%; top:-3%; background:url(../assets/runtime/pic/ui/v2/duel_cpu_claw.png) 0 0/300% 100%;
   filter:drop-shadow(1px 2px #41130c); animation:duel-flip .19s steps(2,end) forwards,duel-claw .39s ease-out both;
 }
 #kj.kj-review .cm::before { content:none; }
@@ -38,18 +38,18 @@
 @keyframes duel-claw { 0%{opacity:.1;transform:translate(12%,-15%)} 24%,64%{opacity:1;transform:none} 100%{opacity:0;transform:translate(-6%,10%)} }
 #kj.kj-review.orb-ready .tg.on:not(.fake)::after {
   content:''; position:absolute; inset:-4%; pointer-events:none;
-  background:url(../assets/runtime/ui/v2/duel_rims.png) var(--rim,0%) center/300% 100% no-repeat;
+  background:url(../assets/runtime/pic/ui/v2/duel_rims.png) var(--rim,0%) center/300% 100% no-repeat;
 }
 #kj.kj-review .tg.M { --rim:50%; }
 #kj.kj-review .tg.S { --rim:100%; }
 #kj.kj-review .kj-shards::before {
-  inset:-22%; background:url(../assets/runtime/ui/v2/duel_target_hit.png) 0 0/300% 100% no-repeat,radial-gradient(#fffce8 4%,#5dffefaf 25%,transparent 63%);
+  inset:-22%; background:url(../assets/runtime/pic/ui/v2/duel_target_hit.png) 0 0/300% 100% no-repeat,radial-gradient(#fffce8 4%,#5dffefaf 25%,transparent 63%);
   animation:duel-flip .2s steps(2,end) forwards,jade-core .37s both;
 }
 #kj.kj-review .kj-shards.still::before { animation:none; background-position:50% 0; }
 #kj.kj-review[data-cue=ready] .banner:not(:empty) {
   width:clamp(270px,44vw,405px); aspect-ratio:4; padding:0 7%; display:grid; align-content:center;
-  background:transparent url(../assets/runtime/ui/v2/duel_round.png) center/100% 100% no-repeat;
+  background:transparent url(../assets/runtime/pic/ui/v2/duel_round.png) center/100% 100% no-repeat;
 }
 #kj.kj-review[data-cue=ready] .banner::before,#kj.kj-review[data-cue=ready] .banner::after { display:none; }
 #kj.kj-review[data-cue=ready] .banner b { font-size:clamp(19px,6.6vh,28px); line-height:1.13; }
@@ -58,7 +58,7 @@
 #kj.kj-review .banner.perfect small {
   position:absolute; width:clamp(217px,32vw,260px); aspect-ratio:260/120;
   left:50%; transform:translateX(-50%); top:76%; margin:0; padding-top:0;
-  background:url(../assets/runtime/ui/v2/duel_perfect.png) center/contain no-repeat; color:#ffefba;
+  background:url(../assets/runtime/pic/ui/v2/duel_perfect.png) center/contain no-repeat; color:#ffefba;
   font:900 clamp(12px,3.4vh,16px)/1.18 var(--display); text-shadow:0 1px #211405;
   display:grid; align-content:center;
 }
@@ -103,7 +103,7 @@
 }
 #kj.kj-review .duel-rank {
   display:grid; place-items:center; flex:none; position:relative; width:min(24vh,14vw,118px); aspect-ratio:1;
-  background:url(../assets/runtime/ui/v2/duel_ranks.png) var(--medal,0%) 0/400% 100%;
+  background:url(../assets/runtime/pic/ui/v2/duel_ranks.png) var(--medal,0%) 0/400% 100%;
   font:900 min(10vh,5vw,54px)/1 Georgia,serif; color:#ffe595; text-shadow:0 2px #8f4717;
 }
 #kj.kj-review [data-rank=A] { --medal:33.3333%; color:#81ffef; }
@@ -152,7 +152,7 @@
 }
 .ew-polish #room-name:not(:empty)::before,.ew-polish #toast.on::before,.ew-polish #objective .tag::before {
   content:""; display:inline-block; width:16px; height:16px; margin-right:5px; vertical-align:-3px;
-  background:url(../assets/runtime/ui/v2/duel_hud.png) 0 0/300% 100% no-repeat;
+  background:url(../assets/runtime/pic/ui/v2/duel_hud.png) 0 0/300% 100% no-repeat;
 }
 .ew-polish #toast.on::before { background-position:50% 0; }
 .ew-polish #objective .tag::before { background-position:100% 0; }

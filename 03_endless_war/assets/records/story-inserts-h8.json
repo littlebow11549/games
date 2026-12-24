@@ -15,7 +15,7 @@
     "dimensions": "941x1672",
     "source": "assets/source/pic/cinematics/endless_war_mirror_anchor.png",
     "sourceSHA256": "7c344eec85ab6d17a5e5c0f2bd907296fdd913804521e5fb6f5b30b5615516c2",
-    "runtime": "assets/review/chapters/mirror_anchor.webp",
+    "runtime": "assets/runtime/pic/chapters/mirror_anchor.webp",
     "runtimeSHA256": "ae984131562fa486d5df354e30a3f39e522485f3b2118cbcc7444b63d817af19",
     "usage": "data/story/review.zh-Hant.json",
     "locale": "all",

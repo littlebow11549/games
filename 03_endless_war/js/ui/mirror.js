@@ -86,13 +86,13 @@ function prepareShots() {
     if (plates.has(shot)) continue;
     const img = new Image(); img.alt = '';
     const path = shot.startsWith('loss') ? 'mirror/' + shot + '.png' : 'chapters/mirror_' + shot + '.webp';
-    img.src = 'assets/review/' + path + '?v=' + globalThis.EW.VERSION;
+    img.src = 'assets/runtime/pic/' + path + '?v=' + globalThis.EW.VERSION;
     plates.set(shot,img.decode().then(() => img, () => null));
   }
   for (const actor of new Set(Object.values(lossCast))) {
     const img = new Image();
     img.className = 'loss-bust'; img.alt = '';
-    img.src = 'assets/runtime/portraits/portrait_' + actor + '.webp?v=' + globalThis.EW.VERSION;
+    img.src = 'assets/runtime/pic/portraits/portrait_' + actor + '.webp?v=' + globalThis.EW.VERSION;
     plates.set(actor,img.decode().then(() => img, () => null));
   }
   return plates;

@@ -8,9 +8,9 @@ const read=path=>readFile(new URL(path,root),'utf8');
 const moduleUrl=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
 const imports={
  './asset-paths.js':moduleUrl(await read('js/asset-paths.js')),
- './run-records.js?v=20261120assets':moduleUrl('export const words=(code,...options)=>options[0]'),
- './i18n.js?v=20261120assets':moduleUrl('export const lang="zh-Hant"'),
- './character-art-data.js?v=20261120nightdialogue':moduleUrl(await read('js/character-art-data.js')),
+ './run-records.js?v=20261224assets':moduleUrl('export const words=(code,...options)=>options[0]'),
+ './i18n.js?v=20261224assets':moduleUrl('export const lang="zh-Hant"'),
+ './character-art-data.js?v=20261224assets':moduleUrl(await read('js/character-art-data.js')),
 };
 let source=await read('js/loading.js');
 for(const [name,url] of Object.entries(imports))source=source.replace(`'${name}'`,`'${url}'`);
@@ -52,7 +52,7 @@ test('boot plan includes only matching orientation and does not block on Japanes
 });
 
 test('duplicate requests share the same decode and failed artwork can be retried',async()=>{
- const path='assets/runtime/lossless/pic/branding/brave_guy_branding11_menu_keyart_01.webp';
+ const path='assets/runtime/pic/branding/brave_guy_branding11_menu_keyart_01.webp';
  globalThis.fetch=async()=>({ok:true,json:async()=>[path]});
  globalThis.matchMedia=()=>({matches:false});
  globalThis.document={getElementById:()=>({style:{}})};

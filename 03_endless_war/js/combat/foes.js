@@ -10,7 +10,7 @@ const barGeo = new THREE.PlaneGeometry(1, 0.125);
 // 頭頂血條（AR-051 D段）：框疊在填色上；填色依血量從右側裁掉（各敵人 clone 一份貼圖以各自調 repeat）
 const BAR_TEX = {};
 const barTex = (n) => {
-  if (!BAR_TEX[n]) { const tx = new THREE.TextureLoader().load(`assets/runtime/ui/foe/${n}.png?v=${globalThis.EW?.VERSION ?? '0'}`); tx.colorSpace = THREE.SRGBColorSpace; tx.magFilter = THREE.LinearFilter; BAR_TEX[n] = tx; }
+  if (!BAR_TEX[n]) { const tx = new THREE.TextureLoader().load(`assets/runtime/pic/ui/foe/${n}.png?v=${globalThis.EW?.VERSION ?? '0'}`); tx.colorSpace = THREE.SRGBColorSpace; tx.magFilter = THREE.LinearFilter; BAR_TEX[n] = tx; }
   return BAR_TEX[n];
 };
 

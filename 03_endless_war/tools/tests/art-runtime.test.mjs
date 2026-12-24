@@ -60,14 +60,14 @@ test('戰鬥按鍵依定案 UV 顯示透明圖集，切換待修與 V4 單圖時
       counts[hasRevision ? 'revised' : 'pending']++;
       assert.ok(!classes.has('atlas'), name);
       assert.equal(el.style.backgroundPosition, '', name);
-      assert.equal(el.style.backgroundImage, `url("assets/runtime/icons/${hasRevision ? revised : id}.png?v=${globalThis.EW.VERSION}")`, name);
+      assert.equal(el.style.backgroundImage, `url("assets/runtime/pic/icons/${hasRevision ? revised : id}.png?v=${globalThis.EW.VERSION}")`, name);
     }
   }
   assert.deepEqual(counts, { atlas: 28, revised: 7, pending: 2 });
 });
 
 test('version.js 的 CSS 自訂屬性都指向存在的檔案', () => {
-  for (const v of Object.values(globalThis.EW.ART_CSS)) assert.ok(fs.existsSync(path.join(ROOT, 'assets/runtime', `${v}.png`)), v);
+  for (const v of Object.values(globalThis.EW.ART_CSS)) assert.ok(fs.existsSync(path.join(ROOT, 'assets/runtime/pic', `${v}.png`)), v);
 });
 
 const bounds = (g) => { g.computeBoundingBox(); return g.boundingBox; };

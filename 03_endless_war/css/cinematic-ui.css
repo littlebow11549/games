@@ -1,6 +1,6 @@
 /* Orientation artwork is shared; only the target phone silhouette changes direction. */
 .ew-rotate-prompt { display:grid; justify-items:center; gap:6px; text-align:center; padding:16px; color:#fff4de; font-size:clamp(16px,4.2vmin,23px); font-weight:750; line-height:1.32; }
-.ew-rotate-icon { display:block; inline-size:clamp(62px,25vmin,118px); aspect-ratio:1; background:url(../assets/runtime/ui/rotate-phone.svg) center / contain no-repeat; }
+.ew-rotate-icon { display:block; inline-size:clamp(62px,25vmin,118px); aspect-ratio:1; background:url(../assets/runtime/pic/ui/rotate-phone.svg) center / contain no-repeat; }
 .ew-rotate-prompt[data-orientation="landscape"] .ew-rotate-icon { transform:rotate(90deg); }
 #kj .rot:has(.ew-rotate-prompt) { z-index:14; background:#101720f2; }
 

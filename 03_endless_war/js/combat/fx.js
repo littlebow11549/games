@@ -1,5 +1,5 @@
 import { SCREEN } from './screen-light.js';
-// 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
+// 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/pic/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
 // AR-051 E 的地面貼花可從戰鬥審稿入口檢查。
 import * as THREE from 'three';
 import { GroundArt } from './ground-art.js';
@@ -64,7 +64,7 @@ export class Fx {
     this.enemyArt?.warm();
     if (this.art !== null || typeof Image === 'undefined') return;
     this.art = false;
-    const L = new THREE.TextureLoader(), v = globalThis.EW?.VERSION ?? '0', load = (n) => L.loadAsync(`assets/runtime/fx/fx_telegraph_${n}.png?v=${v}`).then((tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; });
+    const L = new THREE.TextureLoader(), v = globalThis.EW?.VERSION ?? '0', load = (n) => L.loadAsync(`assets/runtime/pic/fx/fx_telegraph_${n}.png?v=${v}`).then((tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; });
     const names = ['circle', 'ring', 'fan', 'line'];
     Promise.all(names.flatMap((n) => [load(n), load(`${n}_mask`)])).then((a) => { this.art = Object.fromEntries(names.map((n, i) => [n, { art: a[i * 2], mask: a[i * 2 + 1] }])); }).catch(() => { this.art = false; });
   }
@@ -220,7 +220,7 @@ export class Fx {
   warmShentingResonance() {
     if (this.reduce() || this.shentingAtlas || typeof Image === 'undefined') return;
     this.shentingAtlas = new THREE.TextureLoader().loadAsync(
-      'assets/runtime/fx/maze_shenting_resonance.webp?v=' + (globalThis.EW?.VERSION ?? '0'),
+      'assets/runtime/pic/fx/maze_shenting_resonance.webp?v=' + (globalThis.EW?.VERSION ?? '0'),
     ).then(map=>{
       map.colorSpace = THREE.SRGBColorSpace;
       map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;

@@ -192,7 +192,7 @@ test('鏡淵兩次變身依影片時間換字幕與觸發效果，跳過繼續�
     assert.equal(root.children.length,0);
     const done = playMirrorFilm(root,id,opts);
     const [v,skip,caption] = root.children[0].children;
-    assert.equal(v.src,'assets/review/mirror/'+id+'-v2.mp4?v=test');
+    assert.equal(v.src,'assets/runtime/video/mirror/'+id+'-v2.mp4?v=test');
     assert.equal(v.muted,true);
     v.readyState=3;
     for (const [start,key,impact] of mirrorCues[id]) {

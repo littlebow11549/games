@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const cache = new Map();
 const loader = new THREE.ImageLoader();
 function image(key) {
-  return loader.loadAsync('assets/runtime/bg/endless_war_terrain'+key+'.webp?v='+globalThis.EW.VERSION);
+  return loader.loadAsync('assets/runtime/pic/bg/endless_war_terrain'+key+'.webp?v='+globalThis.EW.VERSION);
 }
 async function load(key) {
   if (key === '22_station' || key.startsWith('_district_') || key.startsWith('_walk_')) return image(key);

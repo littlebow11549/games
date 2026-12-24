@@ -71,7 +71,7 @@ glyphRows.forEach((row, y) => row.forEach((name, x) => {
   if (name) glyphPositions.set(`icon_${name}`, `${100 * x / 7}% ${100 * y / 4}%`);
 }));
 const GLYPHS = new Set(['weiyan_featherkick', 'shenting_chain', 'baizhi_atk', 'shipo_quake', 'divine_bifang', 'bond_weiyan_baizhi', 'bond_yueli_weiyan']);
-const blessArt = (sid, kind) => `assets/runtime/bless/${kind}_${sid.slice(-2)}.${kind === 'card' ? 'webp' : 'png'}?v=${globalThis.EW?.VERSION ?? '0'}`; // bless01～08 → card_01.webp／icon_01.png
+const blessArt = (sid, kind) => `assets/runtime/pic/bless/${kind}_${sid.slice(-2)}.${kind === 'card' ? 'webp' : 'png'}?v=${globalThis.EW?.VERSION ?? '0'}`; // bless01～08 → card_01.webp／icon_01.png
 // AR-058. Each row follows attack, tap, dodge follow-up and ultimate.
 // Both atlases have square cells; the gold button clips the corners.
 const painted = new Map();
@@ -88,7 +88,7 @@ const rows = [
 rows.forEach((row,y)=>row.forEach((key,x)=>painted.set('icon_skill_'+key,{
   sheet: y<4 ? 'heroes' : 'bonds', half: Math.floor(y%4/2), position:`${x*100/3}% ${y%2*100}%`,
 })));
-const tilePath = tile => `assets/runtime/icons/endless_war_${tile.sheet}_v6-${tile.half}.webp?v=${globalThis.EW.VERSION}`;
+const tilePath = tile => `assets/runtime/pic/icons/endless_war_${tile.sheet}_v6-${tile.half}.webp?v=${globalThis.EW.VERSION}`;
 export function setHudIcon(el, id, review=false) {
   const tile=review && painted.get(id);
   if (!el || (el.dataset.assetId === id && !!el.dataset.painted===!!tile)) return;
@@ -112,14 +112,14 @@ export function setHudIcon(el, id, review=false) {
   }
   const skill = id.replace(/^icon_skill_/, '');
   const asset = GLYPHS.has(skill) ? `glyph_${skill}` : id;
-  el.style.backgroundImage = `url("assets/runtime/icons/${asset}.png?v=${globalThis.EW?.VERSION ?? '0'}")`;
+  el.style.backgroundImage = `url("assets/runtime/pic/icons/${asset}.png?v=${globalThis.EW?.VERSION ?? '0'}")`;
 }
 
 // A fixed portrait slot for each party member avoids loading a new image on a swap.
 export function heroImage(id, portrait = false) {
   const img = new Image();
   img.alt = ''; img.draggable = false;
-  img.src = `assets/runtime/portraits/${portrait ? 'portrait_' + id + '_neutral' : 'avatar_' + id}.webp?v=${globalThis.EW.VERSION}`;
+  img.src = `assets/runtime/pic/portraits/${portrait ? 'portrait_' + id + '_neutral' : 'avatar_' + id}.webp?v=${globalThis.EW.VERSION}`;
   return img;
 }
 
@@ -150,7 +150,7 @@ export class Hud {
       banner: $(root, '#banner'), toast: $(root, '#toast'), overlay: $(root, '#overlay'), cd: $(root, '.btn.skill .cd'), ult: $(root, '.btn.ult'), bond: $(root, '.btn.bond'), dev: $(root, '#devbar'),
       interact: $(root, '.btn.interact'), hold: $(root, '#hold'), holdFill: $(root, '#hold i') };
     this.ico = Object.fromEntries(['atk', 'dodge', 'skill', 'swap', 'ult', 'bond'].map((k) => [k, $(root, `.btn.${k} .ico`)]));
-    const rim = new URL('assets/runtime/icons/skill_rim_v6.svg',document.baseURI);
+    const rim = new URL('assets/runtime/pic/icons/skill_rim_v6.svg',document.baseURI);
     root.style.setProperty('--skill-rim',`url("${rim.href}?v=${globalThis.EW.VERSION}")`);
     this.icon = (slot,id) => setHudIcon(slot,id,true);
     this.icon(this.ico.dodge, 'icon_skill_dodge'); this.icon(this.ico.swap, 'icon_skill_switch');
@@ -180,7 +180,7 @@ export class Hud {
     this.tag.append(...this.tagArt, this.tagName, this.tagTeam);
     this.pad.dataset.hero = this.g.party.active.id;
     this.tagStage = this.g.stage;
-    this.g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
+    this.g.party.heroes.forEach((h, i) => { const el = this.el.party[i]; if (!el) return; el.style.setProperty('--c', h.css); const bd = $(el, '.pm-badge'); if (AVATARS.has(h.id)) { bd.style.backgroundImage = `url(assets/runtime/pic/portraits/avatar_${h.id}.webp?v=${globalThis.EW?.VERSION ?? '0'})`; bd.classList.add('av'); } else bd.textContent = h.name.slice(-1); $(el, '.pm-name').textContent = h.name; });
   }
 
   updateHero() {
@@ -237,7 +237,7 @@ export class Hud {
     this.el.boss.hidden = !foe;
     if (foe) {
       const soul = { beast01:'zhuyan', beast02:'xiangliu', beast03:'kui', beast04:'paoxiao', beast05:'zhulong' }[foe.id];
-      const crest = soul && new URL(`assets/runtime/icons/icon_soul_${soul}.png?v=${globalThis.EW.VERSION}`, document.baseURI);
+      const crest = soul && new URL(`assets/runtime/pic/icons/icon_soul_${soul}.png?v=${globalThis.EW.VERSION}`, document.baseURI);
       this.el.boss.style.setProperty('--crest', crest ? `url("${crest.href}")` : 'radial-gradient(closest-side,#fff3c7 10%,#da962e 24%,#152530 40%,#d7ab66 48%,transparent 58%)');
       this.el.bossName.textContent = name ?? (soul ? foe.def.nameZh : foe.def.titleZh);
     }
@@ -450,7 +450,7 @@ export class Hud {
         r.dataset.bossArt = art;
         const foe = new Image(); foe.alt = ''; foe.draggable = false;
         foe.addEventListener('error', () => foe.remove(), {once:true});
-        foe.src = `assets/review/strikes/${art}-big.webp?v=${V}`;
+        foe.src = `assets/runtime/pic/strikes/${art}-big.webp?v=${V}`;
         r.append(foe);
       }
       const vs = document.createElement('i'); vs.className = 'br-vs'; vs.setAttribute('aria-hidden', 'true'); vs.textContent = 'VS';

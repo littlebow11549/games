@@ -10,7 +10,7 @@ from PIL import Image
 
 
 assets = Path(__file__).resolve().parents[1] / "assets"
-icons = assets / "runtime/lossless/pic/icons"
+icons = assets / "runtime/pic/icons"
 base = Image.open(icons / "brave_guy_skill04_勇氣超人_原版2D技能圖集.webp")
 base = base.convert("RGBA").crop((0, 0, 418, 418))
 center = assets / "source/pic/icons/brave_guy_skill04_勇氣推掌_掌心.svg"

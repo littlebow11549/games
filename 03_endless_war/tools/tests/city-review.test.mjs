@@ -53,7 +53,7 @@ test('迷宮命中沿用勇氣超人原始 WAV',()=>{
   for(const s of list) for(const name of s.runtimeVariants) {
     const wav=fs.readFileSync(path.join(ROOT,name));
     assert.equal(wav.toString('ascii',0,4),'RIFF');
-    const original=path.join(ROOT,'../02_brave_guy/assets/source/sfx/brave',path.basename(name));
+    const original=path.join(ROOT,'../02_brave_guy/assets/runtime/audio/sfx/brave',path.basename(name));
     if(fs.existsSync(original)) assert.deepEqual(wav,fs.readFileSync(original));
   }
 });

@@ -28,8 +28,8 @@
   let readyMetrics=null,fontReady=null;
   function ensureFont(){
     if(fontReady)return fontReady;
-    fontImage=new Image();fontImage.src='assets/source/pic/font/memory_crash_ui02_font_01.webp';
-    fontReady=Promise.all([fontImage.decode(),fetch('assets/source/pic/font/font_01.metrics.json').then(r=>{if(!r.ok)throw new Error('font metrics');return r.json();})]).then(([,metrics])=>{readyMetrics=metrics;document.querySelectorAll('[data-bitmap]').forEach(node=>paintLabel(node,metrics));}).catch(()=>{});
+    fontImage=new Image();fontImage.src='assets/runtime/pic/font/memory_crash_ui02_font_01.webp';
+    fontReady=Promise.all([fontImage.decode(),fetch('assets/runtime/pic/font/font_01.metrics.json').then(r=>{if(!r.ok)throw new Error('font metrics');return r.json();})]).then(([,metrics])=>{readyMetrics=metrics;document.querySelectorAll('[data-bitmap]').forEach(node=>paintLabel(node,metrics));}).catch(()=>{});
     return fontReady;
   }
   if(document.querySelector('[data-bitmap]'))ensureFont();

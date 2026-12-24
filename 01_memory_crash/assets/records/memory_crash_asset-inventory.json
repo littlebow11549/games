@@ -1,13 +1,13 @@
 [
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_fx01_ambient_plate.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_fx01_ambient_plate.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "cf835ec7b28588b3787a5c779bbcf83a99968c7b64475c509837e3833ff9ae76",
     "bytes": 907430
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui49_計量條填色.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui49_計量條填色.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -16,7 +16,7 @@
     "bytes": 228902
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui47_計量條低量.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui47_計量條低量.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -25,7 +25,7 @@
     "bytes": 220902
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui50_計量條框.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui50_計量條框.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -34,49 +34,49 @@
     "bytes": 198344
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui08_logo_shine.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui08_logo_shine.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "a3d8dfa60e65e5b82d4440a098c0bf12c9cf8c194d95fb814554eeda70ccee9d",
     "bytes": 659426
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui28_titles_fx_again.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui28_titles_fx_again.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "f6417e536e7d58c5821a442e83677c88af171751fe35f4b62bf6a51cf0855016",
     "bytes": 1579900
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui30_titles_fx_combo.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui30_titles_fx_combo.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "8e0fa28343f913e434d25605b16bfae0280a816a16e335fcab3cd6b8859c4aca",
     "bytes": 1626602
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui31_titles_fx_miss.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui31_titles_fx_miss.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "5ab263b2e4590bed1270a088f4e3ada17f10e6bad2e757457943d5367fd7048f",
     "bytes": 1536804
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui33_titles_fx_perfect.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui33_titles_fx_perfect.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "7c37519468921bf1cea48a746ffd37a268da3d4c43b77c6abb199efcc70f2778",
     "bytes": 1728838
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui35_titles_fx_ready.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui35_titles_fx_ready.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "64c86128a220b1563ff7897458e30d860136b1c20391f0ecb232abd96d614b9a",
     "bytes": 1520128
   },
   {
-    "path": "01_memory_crash/assets/runtime/pic/batch2/memory_crash_ui37_titles_fx_your_turn.webp",
+    "path": "01_memory_crash/assets/_alternate/runtime/pic/batch2/memory_crash_ui37_titles_fx_your_turn.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "6a453cdf4bab0163bb8f98eccac43fa83cb6d2643def3ac412632ceae3573756",
@@ -210,42 +210,42 @@
     "bytes": 149315
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm01_一般關卡.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm01_一般關卡.mp3",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "31e4b738bc0bc7d7dbd5e3fdf62f9a8b018d816cc6b13cd1ef8cbd822a8a8abe",
     "bytes": 411315
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm01_一般關卡.ogg",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm01_一般關卡.ogg",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "95077a806906f81e0e2e38dd4f28b1befe686c2c2c473e3fb8e674b59eb979b8",
     "bytes": 347962
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm03_高階關卡.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm03_高階關卡.mp3",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "2b29a296e9e68d6a64f2c4507bef1ff3512c5a6e4bba9cc972417cbdd0596e54",
     "bytes": 1182450
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm03_高階關卡.ogg",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm03_高階關卡.ogg",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "17bb6502b858d7c833fd98afa49adc1f3ad9651cb7106ed3f0ab00e01c54dc81",
     "bytes": 968470
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm02_主選單.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm02_主選單.mp3",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "1a10b52d992a7d8986c8e6eec1adc89b65a331f4ce1a6dde2650f3bd04e06f7d",
     "bytes": 411315
   },
   {
-    "path": "01_memory_crash/assets/source/music/memory_crash_bgm02_主選單.ogg",
+    "path": "01_memory_crash/assets/runtime/audio/music/memory_crash_bgm02_主選單.ogg",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "03a81a52815dd28c2acb5183af8b4bad0201f2876d252b2c82fae203f0c7484f",
@@ -259,7 +259,7 @@
     "bytes": 1315646
   },
   {
-    "path": "01_memory_crash/assets/source/pic/background/memory_crash_background01_水晶大廳.webp",
+    "path": "01_memory_crash/assets/runtime/pic/background/memory_crash_background01_水晶大廳.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -275,7 +275,7 @@
     "bytes": 703931
   },
   {
-    "path": "01_memory_crash/assets/source/pic/branding/memory_crash_branding02_favicon.webp",
+    "path": "01_memory_crash/assets/runtime/pic/branding/memory_crash_branding02_favicon.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/index.html"
@@ -314,7 +314,7 @@
     "bytes": 1284111
   },
   {
-    "path": "01_memory_crash/assets/source/pic/branding/memory_crash_branding05_logo_01.webp",
+    "path": "01_memory_crash/assets/runtime/pic/branding/memory_crash_branding05_logo_01.webp",
     "status": "現役載入",
     "references": [
       "index.html",
@@ -346,7 +346,7 @@
     "bytes": 1276872
   },
   {
-    "path": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_celebrate.webp",
+    "path": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_celebrate.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/mascot.js"
@@ -362,7 +362,7 @@
     "bytes": 1444753
   },
   {
-    "path": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_happy.webp",
+    "path": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_happy.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/mascot.js"
@@ -378,7 +378,7 @@
     "bytes": 1431490
   },
   {
-    "path": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_idle.webp",
+    "path": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_idle.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/mascot.js"
@@ -394,7 +394,7 @@
     "bytes": 1369431
   },
   {
-    "path": "01_memory_crash/assets/source/pic/character/memory_crash_charactor01_太空巴哥_sad.webp",
+    "path": "01_memory_crash/assets/runtime/pic/character/memory_crash_charactor01_太空巴哥_sad.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/mascot.js"
@@ -417,7 +417,7 @@
     "bytes": 1228488
   },
   {
-    "path": "01_memory_crash/assets/source/pic/font/memory_crash_ui02_font_01.webp",
+    "path": "01_memory_crash/assets/runtime/pic/font/memory_crash_ui02_font_01.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/presentation.js"
@@ -449,7 +449,7 @@
     "bytes": 1272561
   },
   {
-    "path": "01_memory_crash/assets/source/pic/gems/memory_crash_ui04_gems_01.webp",
+    "path": "01_memory_crash/assets/runtime/pic/gems/memory_crash_ui04_gems_01.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -479,7 +479,7 @@
     "bytes": 247975
   },
   {
-    "path": "01_memory_crash/assets/source/pic/howto/memory_crash_ui23_step1.webp",
+    "path": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui23_step1.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/index.html"
@@ -495,7 +495,7 @@
     "bytes": 278699
   },
   {
-    "path": "01_memory_crash/assets/source/pic/howto/memory_crash_ui24_step2.webp",
+    "path": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui24_step2.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/index.html"
@@ -511,7 +511,7 @@
     "bytes": 280048
   },
   {
-    "path": "01_memory_crash/assets/source/pic/howto/memory_crash_ui25_step3.webp",
+    "path": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui25_step3.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/index.html"
@@ -527,7 +527,7 @@
     "bytes": 134721
   },
   {
-    "path": "01_memory_crash/assets/source/pic/howto/memory_crash_ui26_step4.webp",
+    "path": "01_memory_crash/assets/runtime/pic/howto/memory_crash_ui26_step4.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/index.html"
@@ -543,7 +543,7 @@
     "bytes": 64366
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui01_colon.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui01_colon.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -559,7 +559,7 @@
     "bytes": 123427
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui09_lv.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui09_lv.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -575,7 +575,7 @@
     "bytes": 132405
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui10_n0.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui10_n0.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "3fd9b073feb964df24528712c87e8fb8b5e4c7130ec73acc4aabf19501677a1d",
@@ -589,7 +589,7 @@
     "bytes": 97587
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui11_n1.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui11_n1.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "44abd320108a214fb5123092af27a571afcf70a2b05fc50e260912bad94cd529",
@@ -603,7 +603,7 @@
     "bytes": 132818
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui12_n2.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui12_n2.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "32e7c78ab9f321b325b2e7f8562a869e04a3e6050cfc88a374b0e102c84933b3",
@@ -617,7 +617,7 @@
     "bytes": 135117
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui13_n3.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui13_n3.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "915068059d020baff3cc56d37288541eb5fcc8f736492909d12db56ba719800a",
@@ -631,7 +631,7 @@
     "bytes": 120440
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui14_n4.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui14_n4.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "481a8f0616196ce22d2aadf577e7dd95d4237d6d8a90e6192a1f0fbe637f6432",
@@ -645,7 +645,7 @@
     "bytes": 130248
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui15_n5.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui15_n5.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "c060c67a1b608a347d428ceee692fd759a9c0bc36cf120fb7f20288eb230002a",
@@ -659,7 +659,7 @@
     "bytes": 132137
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui16_n6.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui16_n6.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "dd02cdf8535179b66e55c052cab04fac929bc18719c489cde0b0a145172c2519",
@@ -673,7 +673,7 @@
     "bytes": 108853
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui17_n7.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui17_n7.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "5ca13a0bb94acf659aa60794c2c6851ab08fef552cd1915af18c40f239ef3c3a",
@@ -687,7 +687,7 @@
     "bytes": 138781
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui18_n8.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui18_n8.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "0c1306ef99258dc636bbca2d7c03c230783de95fcba929d1e0ae0739c71c5385",
@@ -701,7 +701,7 @@
     "bytes": 131671
   },
   {
-    "path": "01_memory_crash/assets/source/pic/numbers/memory_crash_ui19_n9.webp",
+    "path": "01_memory_crash/assets/runtime/pic/numbers/memory_crash_ui19_n9.webp",
     "status": "正式母檔／設計參考",
     "references": [],
     "sha256": "3a8b10890b0449af1b45a701e7998bcb288ce962eec62f016d690fbfbf967fad",
@@ -750,7 +750,7 @@
     "bytes": 905479
   },
   {
-    "path": "01_memory_crash/assets/source/pic/titles/memory_crash_ui27_titles_02.webp",
+    "path": "01_memory_crash/assets/runtime/pic/titles/memory_crash_ui27_titles_02.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -801,7 +801,7 @@
     "bytes": 88467
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui40_按鈕停用.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui40_按鈕停用.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -817,7 +817,7 @@
     "bytes": 87997
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui42_按鈕正常.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui42_按鈕正常.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -833,7 +833,7 @@
     "bytes": 87455
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui41_按鈕按下.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui41_按鈕按下.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -856,7 +856,7 @@
     "bytes": 301010
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui49_計量條填色.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui49_計量條填色.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -872,7 +872,7 @@
     "bytes": 293873
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui47_計量條低量.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui47_計量條低量.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -888,7 +888,7 @@
     "bytes": 257987
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui50_計量條框.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui50_計量條框.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -904,7 +904,7 @@
     "bytes": 165991
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui51_設定.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui51_設定.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -920,7 +920,7 @@
     "bytes": 142905
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui46_空心血量.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui46_空心血量.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -936,7 +936,7 @@
     "bytes": 149896
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui44_滿心血量.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui44_滿心血量.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -952,7 +952,7 @@
     "bytes": 84202
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui52_面板.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui52_面板.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -968,7 +968,7 @@
     "bytes": 66279
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui43_插槽.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui43_插槽.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -984,7 +984,7 @@
     "bytes": 129006
   },
   {
-    "path": "01_memory_crash/assets/source/pic/ui/memory_crash_ui45_發光插槽.webp",
+    "path": "01_memory_crash/assets/runtime/pic/ui/memory_crash_ui45_發光插槽.webp",
     "status": "現役載入",
     "references": [
       "01_memory_crash/css/style.css"
@@ -1000,7 +1000,7 @@
     "bytes": 1073866
   },
   {
-    "path": "01_memory_crash/assets/source/sfx/memory_crash_sfx05_點擊.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx05_點擊.mp3",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -1009,7 +1009,7 @@
     "bytes": 9447
   },
   {
-    "path": "01_memory_crash/assets/source/sfx/memory_crash_sfx02_答對.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx02_答對.mp3",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -1018,7 +1018,7 @@
     "bytes": 13835
   },
   {
-    "path": "01_memory_crash/assets/source/sfx/memory_crash_sfx03_答錯.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx03_答錯.mp3",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -1027,7 +1027,7 @@
     "bytes": 12581
   },
   {
-    "path": "01_memory_crash/assets/source/sfx/memory_crash_sfx04_過關.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx04_過關.mp3",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"
@@ -1036,7 +1036,7 @@
     "bytes": 37659
   },
   {
-    "path": "01_memory_crash/assets/source/sfx/memory_crash_sfx01_失敗.mp3",
+    "path": "01_memory_crash/assets/runtime/audio/sfx/memory_crash_sfx01_失敗.mp3",
     "status": "現役載入",
     "references": [
       "01_memory_crash/js/game.js"

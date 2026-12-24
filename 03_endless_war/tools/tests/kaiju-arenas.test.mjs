@@ -12,7 +12,7 @@ test('每場都有獨立戰場、敵方與我方，所有分片可載入',()=>{
   assert.equal(new Set(stages.map(s=>s.foe[0])).size,6);
   for (const scene of [...stages,composition('dijiang','mirror')]) {
     for (const key of [...scene.back,...scene.ally,...scene.foe]) {
-      assert.ok(existsSync(new URL('../../assets/runtime/'+key+'.webp',import.meta.url)), key);
+      assert.ok(existsSync(new URL('../../assets/runtime/pic/'+key+'.webp',import.meta.url)), key);
     }
   }
 });
@@ -54,7 +54,7 @@ test('十種出招型態各有大小招字稿與橫幅',async()=>{
   const charge = new Set();
   for (const actor of forms) for (const lang of ['zh-Hant','en','ja']) {
     const path = moveTitle(actor,'wait',lang);
-    assert.ok(existsSync(new URL('../../assets/runtime/'+path,import.meta.url)),path);
+    assert.ok(existsSync(new URL('../../assets/runtime/pic/'+path,import.meta.url)),path);
     charge.add(path);
   }
   assert.equal(charge.size,30);
@@ -69,7 +69,7 @@ test('十種出招型態各有大小招字稿與橫幅',async()=>{
   }
   assert.equal(names.size,20);
   assert.equal(files.size,30);
-  for (const file of files) assert.ok(existsSync(new URL('../../assets/runtime/'+file,import.meta.url)),file);
+  for (const file of files) assert.ok(existsSync(new URL('../../assets/runtime/pic/'+file,import.meta.url)),file);
 });
 
 test('第二場仍用一般畢方，第三場才有覺醒立繪及招式',async()=>{
@@ -90,7 +90,7 @@ test('十種出招者各有獨立的小招與大招動作圖，蓄勢維持原�
     for (const who of ['p','c']) actors.add(moveActor(slug,form,who));
   }
   for (const actor of actors) {
-    assert.equal(moveSource(actor,'wait'),'assets/runtime/'+movePath(actor)+'.webp');
+    assert.equal(moveSource(actor,'wait'),'assets/runtime/pic/'+movePath(actor)+'.webp');
     for (const kind of ['small','big']) {
       const src = moveSource(actor,kind);
       assert.ok(src.endsWith('/'+actor+'-'+kind+'.webp'));

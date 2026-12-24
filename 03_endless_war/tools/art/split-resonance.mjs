@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const src = root + 'assets/source/pic/ui/ar044/endless_war_';
-const out = root + 'assets/runtime/ui/ult-gallery/';
+const out = root + 'assets/runtime/pic/ui/ult-gallery/';
 const combat = key => JSON.parse(readFileSync(root + 'data/combat/' + key + '.json'));
 function convert(...args) {
   const dest = args.pop();

@@ -2,7 +2,7 @@
 const labels={'zh-Hant':'勇氣推掌',en:'Courage Palm!',ja:'勇気の掌打！'};
 const columns=['zh-Hant','en','ja'];
 export const palmLabelFor=lang=>labels[lang]??labels['zh-Hant'];
-export const palmTitleURL='assets/runtime/lossless/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp?v=classic-palm-comic4';
+export const palmTitleURL='assets/runtime/pic/titles/brave_guy_dialogue04_勇氣推掌_三語.webp?v=classic-palm-comic4';
 export function palmTitleFor(lang){
  const i=Math.max(0,columns.indexOf(lang));
  const el=document.createElement('span');el.className='word-art character-title-art';

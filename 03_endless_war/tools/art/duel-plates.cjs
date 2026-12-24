@@ -4,7 +4,7 @@ const sharp = require('sharp'), fs = require('node:fs'), path = require('node:pa
 process.chdir(path.join(__dirname,'../..'));
 const digest=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const record={source:'tools/art/duel-plates.cjs', status:'review', consumer:'css/duel.css', format:'RGBA PNG', scale:2, layout:'one row, left to right, no gutter, centered, no baked labels', sheets:[]};
-const dest='assets/source/pic/ui/ar040_v2/endless_war_ui_', rt='assets/runtime/ui/v2/';
+const dest='assets/source/pic/ui/ar040_v2/endless_war_ui_', rt='assets/runtime/pic/ui/v2/';
 const grad=(name,colors)=>'<linearGradient id="'+name+'" x2="0%" y2="100%">'+colors.split(' ').map((c,i,a)=>'<stop offset="'+i/(a.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>';
 const metal=grad('brass','fff5c5 f1b558 8a3f18 ffe696 b55a21')+grad('gem','ffffed 97fff1 1db3b6 094461');
 const star=(x,y,s)=>`<path transform="translate(${x} ${y})scale(${s})" fill="#fffbe0" d="M0 -14 2 -2 10 0 2 2 0 14 -2 2 -10 0 -2 -2Z"/>`;

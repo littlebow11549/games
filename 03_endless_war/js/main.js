@@ -92,13 +92,13 @@ async function boot() {
   splash.classList.toggle('still', still);
   const suffix = lang === 'zh-Hant' ? '' : '_' + lang;
   const logo = $('.boot-logo');
-  logo.src = `assets/runtime/ui/ui_logo_title${suffix}.webp?v=${version}`;
+  logo.src = `assets/runtime/pic/ui/ui_logo_title${suffix}.webp?v=${version}`;
   // Keep one fixed image mounted across the boot-to-title handoff.
   const poster = $('.boot-scene');
   const entryArt = decodeAhead([
     'css/start-plate.svg','css/start-arrow-gold.svg','css/start-zh.svg',
-    'css/expedition-frame.svg','css/expedition-focus.svg','assets/review/items/loot.webp',
-    ...ZONES.map(z => 'assets/runtime/ui/worldmap/node_' + z.node + '.png?v=' + version),
+    'css/expedition-frame.svg','css/expedition-focus.svg','assets/runtime/pic/items/loot.webp',
+    ...ZONES.map(z => 'assets/runtime/pic/ui/worldmap/node_' + z.node + '.png?v=' + version),
   ]);
   const art = Promise.allSettled([entryArt, logo.decode(), poster.decode()]);
   progress(20);
@@ -267,7 +267,7 @@ async function boot() {
     const heroes = TEAM[picked] ? TEAM[picked].map((id) => all.find((h) => h.id === id)).filter(Boolean) : all.slice(0, combat.heroes.common?.partySize ?? 3);
     for (const h of heroes) {
       const d = document.createElement('div'); d.className = 'mp';
-      d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/portraits/avatar_${h.id}.webp?v=${V}"><b>${t(h.nameKey)}</b><small>${t(h.lineage.beastKey)}</small>`;
+      d.innerHTML = `<img alt="" draggable="false" src="assets/runtime/pic/portraits/avatar_${h.id}.webp?v=${V}"><b>${t(h.nameKey)}</b><small>${t(h.lineage.beastKey)}</small>`;
       P.appendChild(d);
     }
   };
@@ -319,8 +319,8 @@ async function boot() {
     const mirror = zoneStages(6).some(unlocked);
     const first = order.find(id => unlocked(id) && !save.data.cleared.includes(id)) || picked;
     const next = KEYART[first] || KEYART['1-1'];
-    return decodeAhead(['assets/runtime/ui/worldmap/worldmap_' + (mirror ? 'unlocked' : 'locked') + '.webp?v=' + V,
-      'assets/runtime/' + next + '?v=' + V]);
+    return decodeAhead(['assets/runtime/pic/ui/worldmap/worldmap_' + (mirror ? 'unlocked' : 'locked') + '.webp?v=' + V,
+      'assets/runtime/pic/' + next + '?v=' + V]);
   };
   const showMap = () => {
     title.hidden = true;

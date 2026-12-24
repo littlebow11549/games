@@ -8,7 +8,7 @@ export function createPictureFilm(root,className='picture-film'){
  const ctx=canvas.getContext('2d'),cache=new Map();let stamp='';
  const header=root.querySelector('.cinema-top'),caption=root.querySelector('.cinema-caption');
  const routeFilmFiles=new Set(['years']);
- const filesFor=file=>(routeFilmFiles.has(file)?routeShots(file):null)||[assetPath(`assets/runtime/lossless/pic/cinematics/${file}.webp`)];
+ const filesFor=file=>(routeFilmFiles.has(file)?routeShots(file):null)||[assetPath(`assets/runtime/pic/cinematics/${file}.webp`)];
  const imageFor=f=>{const urls=filesFor(f.file);return cache.get(urls.length===1?urls[0]:urls[f.row||0]);};
  function region(f,im){
   if(routeFilmFiles.has(f.file))return [0,im.height];

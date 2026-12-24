@@ -1,4 +1,4 @@
-import {mountLandmarks} from './solid-landmarks.js?v=20261202dedupe';
+import {mountLandmarks} from './solid-landmarks.js?v=20261224assets';
 
 // Chapter 2 landmark silhouettes are composed out of solid, instanced toon meshes.
 // Shape numbers are in world units so the full footprint can be verified against the maze.

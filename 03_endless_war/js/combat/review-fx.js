@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { SCREEN } from './screen-light.js';
 
-const url = new URL('../../assets/runtime/fx/review/manifest.json', import.meta.url);
+const url = new URL('../../assets/runtime/pic/fx/review/manifest.json', import.meta.url);
 const STYLE = {
   weiyan_wings: { size: 4.25, alpha: .9, behind: .52, y: 1.12 },
   weiyan_hit: { size: 1.7, alpha: .82, y: .92 },

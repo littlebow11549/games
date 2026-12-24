@@ -127,7 +127,7 @@ export function mountQuickPass({ root, title, enabled, game, levels, order, stag
     const id = select.value;
     if (!panel.open || !stages.includes(id)) return;
     preloadStage(id);
-    if (KEYART[id]) body.style?.setProperty('--stage-art', `url("${new URL("assets/runtime/" + KEYART[id], href).href}?v=${globalThis.EW?.VERSION || ''}")`);
+    if (KEYART[id]) body.style?.setProperty('--stage-art', `url("${new URL("assets/runtime/pic/" + KEYART[id], href).href}?v=${globalThis.EW?.VERSION || ''}")`);
     explain.textContent = t(id === '6-1' || levels[id] ? 'quick.explain' : 'quick.storyOnly');
   }
   select.addEventListener('change', renderStage);

@@ -1,6 +1,6 @@
 import {SCENE_GRADES,paintSceneWear,paintSceneRim} from './story-scene-grade.js';
-import {paintSceneCraft} from './scene-craft.js?v=20261127stagefx';
-import {loadStageAtlas} from './stage-textures.js?v=20261125perf1';
+import {paintSceneCraft} from './scene-craft.js?v=20261224assets';
+import {loadStageAtlas} from './stage-textures.js?v=20261224assets';
 // Story H5 revision: image-backed scenery, painted cast shadows, readable route masks.
 const U=Math.PI*2, EXTENT=31, SIZE=1536;
 const canvas=(W,H)=>Object.assign(document.createElement('canvas'),{width:W,height:H});

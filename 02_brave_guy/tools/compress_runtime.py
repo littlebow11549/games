@@ -23,9 +23,9 @@ def wants_lossy(url, original):
     return False
 
 def convert(url):
-    if '/runtime/lossless/pic/' not in url:
+    if '/runtime/pic/' not in url:
         return None
-    source = url.replace('/runtime/lossless/pic/', '/source/pic/').replace('.webp', '.png')
+    source = url.replace('/runtime/pic/', '/source/pic/').replace('.webp', '.png')
     src, dst = ROOT / source, ROOT / url
     with Image.open(src) as image:
         original = image.convert('RGBA')

@@ -10,9 +10,9 @@ test('preload list matches shipped media and fingerprints', () => {
   execFileSync(process.execPath, ['tools/art/asset-list.mjs', '--check'], {cwd:new URL('../../', import.meta.url)});
 });
 test('promote the selected district and its first scene', () => {
-  const first = stagePriority('2-2','assets/runtime/bg/keyart_2-2.webp');
-  assert.ok(first < stagePriority('2-2','assets/runtime/bg/keyart_4-1.webp'));
-  for (const [id, name] of [['1-1','models/stage11.glb'], ['2-1','video/harbour-dock.mp4'], ['6-1','mirror/abyss.png']]) {
+  const first = stagePriority('2-2','assets/runtime/pic/bg/keyart_2-2.webp');
+  assert.ok(first < stagePriority('2-2','assets/runtime/pic/bg/keyart_4-1.webp'));
+  for (const [id, name] of [['1-1','models/stage11.glb'], ['2-1','video/harbour-dock.mp4'], ['6-1','pic/mirror/abyss.png']]) {
     const path = 'assets/runtime/' + name;
     assert.ok(stagePriority(id, path) < stagePriority('3-1', path));
   }

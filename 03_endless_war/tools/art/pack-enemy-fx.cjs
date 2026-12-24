@@ -59,7 +59,7 @@ async function pack(name, frames) {
   const encoded = await sharp({create:{width:4*cell,height:frames.length/4*cell,channels:4,background:transparent}})
     .composite(frames.map((input,i)=>({input,left:i%4*cell,top:Math.floor(i/4)*cell}))).png().toBuffer();
   await fs.writeFile(file, encoded);
-  await sharp(encoded).webp({lossless:true,effort:6}).toFile(path.join(game,'assets/runtime/fx','enemy_'+name+'.webp'));
+  await sharp(encoded).webp({lossless:true,effort:6}).toFile(path.join(game,'assets/runtime/pic/fx','enemy_'+name+'.webp'));
 }
 
 (async()=>{

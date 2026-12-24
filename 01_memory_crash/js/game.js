@@ -51,7 +51,7 @@
   const hud         = $("#hud");
   const heartsWrap  = $("#hearts");
   const levelTag    = $("#levelTag");
-  const NUMDIR = "assets/source/pic/numbers/";
+  const NUMDIR = "assets/runtime/pic/numbers/";
   function lvHTML(n) {
     let h = `<img class="nimg" src="${NUMDIR}memory_crash_ui09_lv.webp" alt="LV"><img class="nimg ncolon" src="${NUMDIR}memory_crash_ui01_colon.webp" alt=":">`;
     for (const d of String(n)) h += `<img class="nimg" src="${window.memoryAssetPath(`${NUMDIR}n${d}.webp`)}" alt="${d}">`;
@@ -93,11 +93,11 @@
   }
   // ---------- 音效（mp3 音檔） ----------
   const SFX = {
-    tap:   new Audio("assets/source/sfx/memory_crash_sfx05_點擊.mp3"),
-    good:  new Audio("assets/source/sfx/memory_crash_sfx02_答對.mp3"),
-    wrong: new Audio("assets/source/sfx/memory_crash_sfx03_答錯.mp3"),
-    win:   new Audio("assets/source/sfx/memory_crash_sfx04_過關.mp3"),
-    over:  new Audio("assets/source/sfx/memory_crash_sfx01_失敗.mp3"),
+    tap:   new Audio("assets/runtime/audio/sfx/memory_crash_sfx05_點擊.mp3"),
+    good:  new Audio("assets/runtime/audio/sfx/memory_crash_sfx02_答對.mp3"),
+    wrong: new Audio("assets/runtime/audio/sfx/memory_crash_sfx03_答錯.mp3"),
+    win:   new Audio("assets/runtime/audio/sfx/memory_crash_sfx04_過關.mp3"),
+    over:  new Audio("assets/runtime/audio/sfx/memory_crash_sfx01_失敗.mp3"),
   };
   Object.values(SFX).forEach(a => { a.preload = "auto"; a.volume = 0.55; });
   function playSfx(name) {
@@ -115,9 +115,9 @@
   const audioProbe = new Audio();
   const musicFormat = audioProbe.canPlayType('audio/ogg; codecs="vorbis"') ? "ogg" : "mp3";
   const bgmTracks = {
-    entry: new Audio(window.memoryAssetPath(`assets/source/music/bgm_entry.${musicFormat}`)),   // 進場/選單
-    normal: new Audio(window.memoryAssetPath(`assets/source/music/bgm_01.${musicFormat}`)),     // 遊戲中
-    intense: new Audio(window.memoryAssetPath(`assets/source/music/bgm_02.${musicFormat}`)),    // 高關/大師
+    entry: new Audio(window.memoryAssetPath(`assets/runtime/audio/music/bgm_entry.${musicFormat}`)),   // 進場/選單
+    normal: new Audio(window.memoryAssetPath(`assets/runtime/audio/music/bgm_01.${musicFormat}`)),     // 遊戲中
+    intense: new Audio(window.memoryAssetPath(`assets/runtime/audio/music/bgm_02.${musicFormat}`)),    // 高關/大師
   };
   Object.values(bgmTracks).forEach(audio => { audio.loop = true; audio.volume = 0.38; audio.preload = "none"; });
   let bgm = bgmTracks.entry;

@@ -43,7 +43,7 @@ export function renderScore(end, battle, foe) {
   const won = m.over === 'win';
   const art = won ? 'ui/ult-gallery/' + (m.divine ? 'cutin_divine_composition' : 'spirit_weiyan') :
     kaijuIndex < 5 ? 'bg/keyart_' + (kaijuIndex+1) + '-2' : null;
-  const path = art ? 'assets/runtime/' + art + '.webp' : 'assets/review/mirror/true.png';
+  const path = art ? 'assets/runtime/pic/' + art + '.webp' : 'assets/runtime/pic/mirror/true.png';
   end.style.setProperty('--battle-illustration', 'url("'+new URL(path,document.baseURI).href+'?v='+globalThis.EW.VERSION+'")');
   end.dataset.result = m.over;
   const score = document.createElement('section');
