@@ -1,20 +1,16 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
-import {navigation,encounters} from './illustrated-route.js?v=20261225nv';
-import {fitForestBridgeNavigation} from './forest-bridge-polish.js?v=20261225nv';
+import {navigation,encounters} from './illustrated-route.js?v=20261225ev';
+import {fitForestBridgeNavigation} from './forest-bridge-polish.js?v=20261225ev';
 
-import {loadForestTripo,placeForestTripo} from './forest-tripo.js?v=20261225nv';
+import {loadForestTripo,placeForestTripo} from './forest-tripo.js?v=20261225ev';
 
 const dir=new URL('../../assets/runtime/stage-art/',import.meta.url);
 const mats=new URL('forest-volume/',dir), original=new URL('routes/2-1/',dir);
-export async function prepareForestVolume(night=false){
- const get=async(name)=>{const a=await fetch(new URL(name,original));if(!a.ok)throw Error('Forest '+a.status+' '+name);return a};
- const l=new T.ImageLoader();
- const files=['ground','bark','rock','leaves','canopy','herbs','riverstone','soil','walk-paint'];
- if(night)files.push('moon-slate');
- const [m,b,...images]=await Promise.all([get('scene.json').then(r=>r.json()),get('walk.bin').then(r=>r.arrayBuffer()),...files.map(n=>l.loadAsync(new URL(n+'.webp?v=green1',mats).href))]);
- const models=night?await loadForestTripo(dir):null;
- const source=new Uint8Array(b), meta=fitForestBridgeNavigation(navigation(m,source),m);
+// Collision and the hidden supply cache are shared with the eye-level view.
+export const SUPPLIES={x:26.2,z:-23.7,reach:1.1};
+export function forestNavigation(m,source,night=true){
+ const meta=fitForestBridgeNavigation(navigation(m,source),m);
  if(night){
    const native=meta.boundary;
    const posts=[[-6.96,-43.54],[-3.54,-43.75],[4.30,-44.19],[7.57,-44.52]];
@@ -29,6 +25,16 @@ export async function prepareForestVolume(night=false){
      }
    };
  }
+ return meta;
+}
+export async function prepareForestVolume(night=false){
+ const get=async(name)=>{const a=await fetch(new URL(name,original));if(!a.ok)throw Error('Forest '+a.status+' '+name);return a};
+ const l=new T.ImageLoader();
+ const files=['ground','bark','rock','leaves','canopy','herbs','riverstone','soil','walk-paint'];
+ if(night)files.push('moon-slate');
+ const [m,b,...images]=await Promise.all([get('scene.json').then(r=>r.json()),get('walk.bin').then(r=>r.arrayBuffer()),...files.map(n=>l.loadAsync(new URL(n+'.webp?v=green1',mats).href))]);
+ const models=night?await loadForestTripo(dir):null;
+ const source=new Uint8Array(b), meta=forestNavigation(m,source,night);
 
  return {meta,dress:(scene,sun,camera,hero)=>dress(scene,sun,m,source,meta,Object.fromEntries(files.map((n,i)=>[n,images[i]])),camera,hero,models)};
 }
@@ -366,7 +372,7 @@ function dress(scene,sun,m,field,meta,images,camera,hero,models){
  const motemat=keep(new T.PointsMaterial({color:night?0xa899d1:0xffd98b,size:.095,transparent:true,opacity:night?.36:.75,depthWrite:false,
  blending:T.AdditiveBlending,alphaTest:.07,map:(()=>{const cv=document.createElement('canvas');cv.width=cv.height=24;const c=cv.getContext('2d'),g=c.createRadialGradient(12,12,1,12,12,12);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,24,24);return keep(new T.CanvasTexture(cv));})()}));
  const sparks=new T.Points(motes,motemat);sparks.frustumCulled=false;group.add(sparks);
- const shrinePos={x:26.2,z:-23.7};
+ const shrinePos=SUPPLIES;
  const shrineGeo=night?keep(new T.OctahedronGeometry(.22,0)):null;
  const shrine=night?new T.Mesh(shrineGeo,keep(new T.MeshStandardMaterial({color:0xd9b7cc,emissive:0x975778,emissiveIntensity:.62,roughness:.55}))):null;
  let shrineTaken=false;
@@ -375,7 +381,7 @@ function dress(scene,sun,m,field,meta,images,camera,hero,models){
    group.add(shrine);
  }
  function collectForestSupplies(position){
-   if(!shrine||shrineTaken||Math.hypot(position.x-shrinePos.x,position.z-shrinePos.z)>1.1)return false;
+   if(!shrine||shrineTaken||Math.hypot(position.x-shrinePos.x,position.z-shrinePos.z)>SUPPLIES.reach)return false;
    shrineTaken=true;shrine.visible=false;return true;
  }
 

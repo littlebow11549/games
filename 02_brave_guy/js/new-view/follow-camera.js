@@ -31,7 +31,7 @@ export function clearArm(blocks,from,to,r=.45){
   return 1;
 }
 
-export function createFollowCamera({blocks=[],cloister=null,bounds=[-37,-62,37,48.4]},heading=PI){
+export function createFollowCamera({blocks=[],cloister=null,bounds=[-37,-62,37,48.4],lid=null},heading=PI){
   let yaw=heading,arm=1,drag=0,roof=0,wide=0,lift=0;
   const at={x:0,y:0,z:0},focus={x:0,z:0};let ready=false;
   const under=(x,z)=>{
@@ -66,8 +66,9 @@ export function createFollowCamera({blocks=[],cloister=null,bounds=[-37,-62,37,4
       at.x=pivot.x+(want.x-pivot.x)*arm;at.z=pivot.z+(want.z-pivot.z)*arm;
       // Against a wall the camera rises over the hero instead of sitting inside the model.
       at.y=pivot.y+(want.y-pivot.y)*arm+(1-arm)*2.6;
-      const lid=max(under(at.x,at.z),under(focus.x,focus.z)*.75);roof+=(lid-roof)*ease(7);
+      const cover=max(under(at.x,at.z),under(focus.x,focus.z)*.75);roof+=(cover-roof)*ease(7);
       at.y+=(min(at.y,cloister?.[4]??2.7)-at.y)*roof;
+      if(lid)at.y=min(at.y,lid);
       const ahead=f.ahead*arm;
       return {position:at,look:{x:focus.x+s*ahead,y:f.look+(1-arm)*.3+roof*.2+lift*.95,z:focus.z+c*ahead},fov:f.fov};
     },

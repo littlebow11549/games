@@ -119,6 +119,7 @@
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴隊長設定圖已認可，準備模型階段** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
+| AR-071 | 勇氣超人 | 新視角精細 3D 主體 18 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

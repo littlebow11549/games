@@ -3,15 +3,15 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225nv';
-import {makeCampusEncounters} from '../stage-art/campus-route-scene.js?v=20261225nv';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225nv';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225nv';
+import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225ev';
+import {makeCampusEncounters} from '../stage-art/campus-route-scene.js?v=20261225ev';
+import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261225ev';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225ev';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225ev';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
 const PI=Math.PI;
-function rng(s){return()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
 
 // ---- placement ------------------------------------------------------------
 // [x, z, yaw, scale]; props face +z at yaw 0.
@@ -31,82 +31,14 @@ const TOWER_Z=-61.6;
 const PLAZAS=[new T.Vector4(-.2,24.2,7.3,1.0),new T.Vector4(-.1,-11.6,9.9,1.32)];
 
 // ---- small geometry helpers -------------------------------------------------
-const area=ring=>ring.reduce((s,p,i)=>{const q=ring[(i+1)%ring.length];return s+p.x*q.y-q.x*p.y;},0)/2;
-const inRing=(x,z,ring)=>{let hit=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>z)!==(b.y>z)&&x<(b.x-a.x)*(z-a.y)/(b.y-a.y)+a.x)hit=!hit;}return hit;};
 const edgeDistance=(x,z)=>{let best=1e9;for(const ring of routeRings)for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length],dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.y)*dy)/l));best=Math.min(best,Math.hypot(x-a.x-t*dx,z-a.y-t*dy));}return best;};
 const onPath=(x,z)=>inRing(x,z,routeRings[0])&&!inRing(x,z,routeRings[1]);
 const streamLine=STREAM.map(([x,y])=>{const p=mapPoint(x,y);return new T.Vector2(p.x,p.z);});
 const streamDistance=(x,z)=>{let b=1e9;for(let i=1;i<streamLine.length;i++){const a=streamLine[i-1],q=streamLine[i],dx=q.x-a.x,dy=q.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.y)*dy)/(dx*dx+dy*dy)));b=Math.min(b,Math.hypot(x-a.x-t*dx,z-a.y-t*dy));}return b;};
-// Outward from the walkable side, for either ring.
-function normals(ring,away){
-  const sign=(area(ring)>0?1:-1)*away,n=ring.length;
-  return ring.map((p,i)=>{const a=ring[(i+n-1)%n],b=ring[(i+1)%n],e=new T.Vector2(p.y-a.y,a.x-p.x).normalize(),f=new T.Vector2(b.y-p.y,p.x-b.x).normalize(),m=e.add(f).normalize();const k=1/Math.max(.55,Math.abs(m.dot(f)));return m.multiplyScalar(sign*Math.min(1.5,k));});
-}
-function strip(ring,away,rows){
-  // rows: [offset, height, v]; consecutive rows make one band along the ring
-  const N=normals(ring,away),pos=[],nor=[],uv=[],idx=[];const flip=(area(ring)>0)===(away>0);
-  for(let r=1;r<rows.length;r++){
-    const [o0,h0,v0]=rows[r-1],[o1,h1,v1]=rows[r];let u=0;const start=pos.length/3;
-    const slope=new T.Vector2(o1-o0,h1-h0).normalize();
-    for(let i=0;i<=ring.length;i++){
-      const p=ring[i%ring.length],n=N[i%ring.length];
-      if(i)u+=p.distanceTo?p.distanceTo(ring[i-1]):Math.hypot(p.x-ring[i-1].x,p.y-ring[i-1].y);
-      pos.push(p.x+n.x*o0,h0,p.y+n.y*o0,p.x+n.x*o1,h1,p.y+n.y*o1);uv.push(u/3.4,v0,u/3.4,v1);
-      const nn=new T.Vector3(-n.x*slope.y,slope.x,-n.y*slope.y).normalize();for(let k=0;k<2;k++)nor.push(nn.x,nn.y,nn.z);
-      if(i<ring.length){const a=start+i*2;flip?idx.push(a,a+2,a+1,a+1,a+2,a+3):idx.push(a,a+1,a+2,a+1,a+3,a+2);}
-    }
-  }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);return g;
-}
-const dark=g=>{g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count*4),4));return g;};
-const shapeOf=(ring,holes=[])=>{const s=new T.Shape(ring.map(p=>new T.Vector2(p.x,-p.y)));s.holes=holes.map(h=>new T.Path(h.map(p=>new T.Vector2(p.x,-p.y))));const g=new T.ShapeGeometry(s);g.rotateX(-PI/2);return dark(g);};
 function ribbon(line,width,y){
   const c=new T.CatmullRomCurve3(line.map(p=>new T.Vector3(p.x,y,p.y))),pts=c.getPoints(80),pos=[],uv=[],idx=[];let u=0;
   pts.forEach((p,i)=>{const t=c.getTangent(i/80),n=new T.Vector3(-t.z,0,t.x);if(i)u+=p.distanceTo(pts[i-1]);for(const s of[-1,1]){pos.push(p.x+n.x*width*s,y,p.z+n.z*width*s);uv.push(s*.5+.5,u/1.6);}if(i<80){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}});
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return dark(g);
-}
-
-// ---- foliage ----------------------------------------------------------------
-const CELL={blossom:[0,0],leaf:[1,0],white:[2,0],pink:[0,1],grass:[1,1],wist:[2,1]};
-function cards(list){
-  // list: {at:Vector3, n:Vector3, size, cell, roll, sway, occ}
-  const pos=[],nor=[],uv=[],corner=[],card=[],idx=[];
-  for(const c of list){
-    const [cx,cy]=CELL[c.cell],k=pos.length/3,co=Math.cos(c.roll||0),si=Math.sin(c.roll||0);
-    for(const [x,y] of[[-1,-1],[1,-1],[1,1],[-1,1]]){
-      pos.push(c.at.x,c.at.y,c.at.z);nor.push(c.n.x,c.n.y,c.n.z);corner.push(x*co-y*si,x*si+y*co);card.push(c.size,c.sway??.12,c.occ??1);
-      uv.push((cx+(x*.5+.5)*.988+.006)/3,1-(cy+(.5-y*.5)*.988+.006)/2);
-    }
-    idx.push(k,k+1,k+2,k,k+2,k+3);
-  }
-  const g=new T.BufferGeometry();
-  for(const [n,a,s] of[['position',pos,3],['normal',nor,3],['uv',uv,2],['corner',corner,2],['card',card,3]])g.setAttribute(n,new T.Float32BufferAttribute(a,s));
-  g.setIndex(idx);return g;
-}
-function canopy(seed,cell,blobs,perBlob,size){
-  const r=rng(seed),list=[];
-  for(const [x,y,z,R] of blobs)for(let i=0;i<perBlob;i++){
-    const t=(i+.5)/perBlob,ph=Math.acos(1-1.75*t),a=i*2.39996+r()*.5,n=new T.Vector3(Math.sin(ph)*Math.cos(a),Math.cos(ph),Math.sin(ph)*Math.sin(a));
-    const at=new T.Vector3(x,y,z).addScaledVector(n,R*(.72+r()*.3)),out=at.clone().sub(new T.Vector3(0,blobs[0][1]-1.4,0)).normalize().lerp(n,.55).normalize();
-    list.push({at,n:out,size:size*(.8+r()*.45),cell,roll:r()*6.28,sway:.10+r()*.10,occ:Math.max(.12,Math.min(1,.42+.62*n.y+r()*.12))});
-  }
-  return cards(list);
-}
-function trunk(limbs){
-  // limbs: arrays of [x,y,z,r]
-  const parts=limbs.map(l=>{
-    const pos=[],uv=[],idx=[],S=7;let v=0;
-    l.forEach(([x,y,z,r],i)=>{if(i)v+=Math.hypot(x-l[i-1][0],y-l[i-1][1],z-l[i-1][2]);for(let k=0;k<=S;k++){const a=k/S*2*PI,w=r*(1+.16*Math.sin(a*3+i*1.7));pos.push(x+Math.cos(a)*w,y,z+Math.sin(a)*w);uv.push(k/S,v*.35);}
-      if(i<l.length-1)for(let k=0;k<S;k++){const q=i*(S+1)+k;idx.push(q,q+S+1,q+1,q+1,q+S+1,q+S+2);}});
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return dark(g);
-  });
-  return mergeGeometries(parts);
-}
-function barkTexture(){
-  const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d'),r=rng(77);
-  g.fillStyle='#8a5a4a';g.fillRect(0,0,128,256);
-  for(let i=0;i<260;i++){const x=r()*128,y=r()*256,h=14+r()*50;g.strokeStyle=['#6b4039','#a5705a','#543230','#bd8a6c'][i%4];g.globalAlpha=.55;g.lineWidth=1+r()*3;for(const dx of[-128,0,128]){g.beginPath();g.moveTo(x+dx,y);g.quadraticCurveTo(x+dx+r()*10-5,y+h/2,x+dx+r()*4-2,y+h);g.stroke();}}
-  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;
 }
 
 // Contact shade and wear: R darkens, B is broad colour drift.
@@ -209,15 +141,11 @@ function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,
 
   // ---- trees, shrubs, grass
   const leafMat=keep(propMaterial(foliage,{card:true})),blade=keep(propMaterial(foliage,{card:true,upright:true})),bark=keep(barkTexture()),barkMat=keep(propMaterial(bark));
-  const cherryLimbs=[[[0,-.2,0,.52],[.05,.9,.02,.34],[-.05,2.0,.1,.27],[.1,3.1,.05,.22]],[[.05,1.8,.05,.2],[1.2,3.2,.3,.14],[2.3,4.3,.5,.07]],[[-.02,2.1,.1,.2],[-1.2,3.3,-.3,.13],[-2.3,4.2,-.6,.06]],[[.1,3.0,.05,.19],[.2,4.4,-.8,.1],[.3,5.4,-1.4,.05]],[[.05,2.6,.05,.16],[-.3,3.7,1.2,.1],[-.5,4.6,1.9,.05]]];
-  const greenLimbs=[[[0,-.2,0,.50],[0,1.0,0,.32],[.1,2.4,0,.26],[0,4.6,.1,.12]],[[.05,2.2,0,.18],[1.2,3.6,.4,.08]],[[.05,2.4,0,.18],[-1.2,3.8,-.4,.08]]];
-  const cherryTop=canopy(3,'blossom',[[0,5.6,0,2.0],[2.4,4.7,.5,1.55],[-2.4,4.6,-.6,1.6],[.3,5.3,-2.0,1.5],[-.5,4.9,2.1,1.55],[1.5,6.4,1.0,1.3],[-1.3,6.3,.8,1.35]],15,1.12);
-  const greenTop=canopy(9,'leaf',[[0,6.3,0,2.2],[1.8,4.9,.6,1.7],[-1.8,4.9,-.6,1.7],[.2,5.0,-1.8,1.6],[-.3,4.7,1.8,1.6],[0,8.0,.2,1.4]],15,1.15);
   const r=rng(41),turn=l=>l.map(([x,z,s])=>[x,z,r()*6.28,s,.05]);
   const ct=turn(CHERRIES),gt=turn(GREENS);
-  put('Cherry trunks',keep(trunk(cherryLimbs)),barkMat,ct);put('Cherry blossom',keep(cherryTop),leafMat,ct);
-  put('Tree trunks',keep(trunk(greenLimbs)),barkMat,gt);put('Tree leaves',keep(greenTop),leafMat,gt);
-  const bush=(cell,seed)=>{const q=rng(seed),l=[];for(let i=0;i<7;i++){const a=i*2.4,R=i?.42:0;l.push({at:new T.Vector3(Math.cos(a)*R,.40+(i?0:.16)+q()*.1,Math.sin(a)*R),n:new T.Vector3(Math.cos(a)*(i?.6:0),1,Math.sin(a)*(i?.6:0)).normalize(),size:.50+q()*.14,cell,roll:(q()-.5)*.9,sway:.05,occ:.45+q()*.55});}return cards(l);};
+  const cherry=cherryTree(),green_=greenTree();
+  put('Cherry trunks',keep(cherry.trunk),barkMat,ct);put('Cherry blossom',keep(cherry.top),leafMat,ct);
+  put('Tree trunks',keep(green_.trunk),barkMat,gt);put('Tree leaves',keep(green_.top),leafMat,gt);
   const beds={white:[],pink:[],leaf:[]},tufts=[];
   const free=(x,z)=>!onPath(x,z)&&!BLOCKS.some(([a,b,c,e])=>x>a-.5&&x<c+.5&&z>b-.5&&z<e+.5)&&streamDistance(x,z)>3.0;
   const clear=(x,z)=>free(x,z)&&!(Math.abs(x+.17)<4.1&&z<-18.6&&z>-39)&&!LOCKERS.some(([a,b])=>Math.hypot(a-x,b-z)<1.9)&&!(Math.abs(x-19.6)<3&&Math.abs(z+11.7)<1.2)&&!LAMPS.some(([a,b])=>Math.hypot(a-x,b-z)<.7)&&!PLANTERS.some(([a,b])=>Math.hypot(a-x,b-z)<1.4);

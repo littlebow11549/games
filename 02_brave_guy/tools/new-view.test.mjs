@@ -70,3 +70,37 @@ test('new effects draw through the same calls, stay capped and hand the original
   undo();for(const n of names)assert.equal(fx[n],Fx.prototype[n],n);
   assert.ok(fxSamples().children.length>=12);
 });
+
+const { EYE_THEMES, EYE_STAGES } = await import('../js/new-view/eye-themes.js');
+const { traceOutline } = await import('../js/new-view/outline.js');
+const eyeFs = await import('node:fs');
+const eyeArt = new URL('../assets/runtime/stage-art/', import.meta.url);
+
+test('every campaign stage after 1-1 has an eye-level theme and all its models exist', () => {
+  const ids = eyeFs.readdirSync(new URL('routes/', eyeArt)).filter(id => /^\d-\d$/.test(id) && id !== '1-1').sort();
+  assert.deepEqual([...EYE_STAGES].sort(), ids);
+  for (const [id, t] of Object.entries(EYE_THEMES)) {
+    for (const p of [...(t.decor || []), ...(t.islands || []), ...(t.props || [])]) {
+      const base = p.glb.startsWith('night-tripo/') ? '' : 'cinematic/';
+      assert.ok(eyeFs.existsSync(new URL(base + p.glb, eyeArt)), `${id}: ${p.glb}`);
+    }
+    for (const f of t.campus || []) assert.ok(eyeFs.existsSync(new URL(`campus-view/${f}.glb`, eyeArt)), `${id}: ${f}`);
+    assert.ok(!!t.room !== !!t.trees, `${id} is either a room or an open yard`);
+  }
+});
+
+test('floor marks keep away from the red and orange of attack warnings', () => {
+  for (const [id, t] of Object.entries(EYE_THEMES)) {
+    if (!t.mark) continue;
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(t.mark.color.slice(i, i + 2), 16));
+    assert.ok(r <= Math.max(g, b) * 1.25, `${id} floor mark ${t.mark.color} reads as a warning`);
+  }
+});
+
+test('the outline tracer finds one outer edge and the hole inside it', () => {
+  const blocked = (x, z) => Math.max(Math.abs(x), Math.abs(z)) > 8 || Math.hypot(x, z) < 2;
+  const rings = traceOutline(blocked, [-10, -10, 10, 10], .4);
+  assert.equal(rings.length, 2);
+  assert.equal(rings[0].hole, false);
+  assert.equal(rings[1].hole, true);
+});

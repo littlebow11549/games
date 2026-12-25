@@ -1,6 +1,6 @@
-import {loadStageAtlas} from './stage-textures.js?v=20261225nv';
-import { makeSchool } from './campus-school-3d.js?v=20261225nv';
-import { makeWaterfall } from './campus-water-3d.js?v=20261225nv';
+import {loadStageAtlas} from './stage-textures.js?v=20261225ev';
+import { makeSchool } from './campus-school-3d.js?v=20261225ev';
+import { makeWaterfall } from './campus-water-3d.js?v=20261225ev';
 // Atlas paintings are not reference screenshots. Navigation remains owned by sunny-maze.
 const TAU = Math.PI*2;
 let PLANTS,LANDMARKS,GROUND;
@@ -33,7 +33,7 @@ function tiles(c,W,H,key,count){
   blit(c,GROUND,key,-1.25,-1.25,w+2.5,h+2.5);c.restore();
  }
 }
-import {paintSceneCraft} from './scene-craft.js?v=20261225nv';
+import {paintSceneCraft} from './scene-craft.js?v=20261225ev';
 function floor(w,h,cells,cell,footprints,extent,maze,schoolPos){
  return graphic(w,h,(c,W,H)=>{
   const px=v=>(v+extent)/(2*extent)*W, s=cell*W/(extent*2), u=W/(extent*2);

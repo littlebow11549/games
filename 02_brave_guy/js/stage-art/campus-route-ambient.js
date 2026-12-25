@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three/three.module.min.js';
-import {mapPoint,mapScale,pitch} from './campus-route-layout.js?v=20261225nv';
+import {mapPoint,mapScale,pitch} from './campus-route-layout.js?v=20261225ev';
 
 export function campusAmbient(scene,maskImage,petalImage) {
   const mask=new T.Texture(maskImage);

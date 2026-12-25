@@ -11,9 +11,16 @@ export const shared={
   time:{value:0},wind:{value:1},heroAt:{value:new T.Vector3()},seeThrough:{value:0},
   sunMap:{value:blank},sunMatrix:{value:new T.Matrix4()},sunReady:{value:0},
   sunDir:{value:SUN},key:c('#ffe2ae'),sky:c('#b9b4e6'),bounce:c('#d8a18c'),
-  hazeLow:c('#ffd3ae'),hazeHigh:c('#cfd8f2'),
+  hazeLow:c('#ffd3ae'),hazeHigh:c('#cfd8f2'),hazeReach:{value:175},
 };
-export const resetShared=()=>{shared.sunMap.value=blank;shared.sunReady.value=0;shared.seeThrough.value=0;};
+const daylight={sunDir:SUN.clone(),key:'#ffe2ae',sky:'#b9b4e6',bounce:'#d8a18c',hazeLow:'#ffd3ae',hazeHigh:'#cfd8f2',haze:175};
+// Each stage brings its own hour of the day; leaving a stage restores the 1-1 afternoon.
+export function setMood(mood={}){
+  const m={...daylight,...mood};
+  shared.sunDir.value=m.sunDir;shared.hazeReach.value=m.haze;
+  for(const k of['key','sky','bounce','hazeLow','hazeHigh'])shared[k].value.set(m[k]);
+}
+export const resetShared=()=>{setMood();shared.sunMap.value=blank;shared.sunReady.value=0;shared.seeThrough.value=0;};
 export const blankTexture=blank;
 
 const vertex=`
@@ -63,6 +70,7 @@ void main(){
 const light=`
 varying vec2 vUv;varying vec3 vW,vN;varying float vGlow,vOcc;varying vec3 vTint;
 uniform sampler2D map,sunMap;uniform mat4 sunMatrix;uniform float time,sunReady,seeThrough;
+uniform float hazeReach;
 uniform vec3 sunDir,key,sky,bounce,hazeLow,hazeHigh,heroAt;
 float bayer(vec2 p){
  vec2 a=floor(mod(p,4.));vec2 h=mod(a,2.),l=floor(a*.5);
@@ -81,7 +89,7 @@ float sunlight(vec3 w,float spread){
 }
 vec3 haze(vec3 col){
  vec3 d=vW-cameraPosition;float l=length(d);
- float f=1.-exp(-pow(l/175.,1.5));
+ float f=1.-exp(-pow(l/hazeReach,1.5));
  return mix(col,mix(hazeLow,hazeHigh,smoothstep(-.02,.30,d.y/l)),f*.82);
 }
 void clearSight(){
@@ -97,6 +105,10 @@ void main(){
  if(t.a<.42)discard;
  #endif
  clearSight();
+ #ifdef CARD
+ // Leaves right at the lens fade out whole instead of filling the screen with dots.
+ if(mix(1.,smoothstep(vW.y>2.2?3.6:1.6,vW.y>2.2?6.2:3.6,distance(vW,cameraPosition)),seeThrough)<bayer(gl_FragCoord.xy))discard;
+ #endif
  vec3 N=normalize(vN);
  #ifdef CARD
  float facing=dot(N,sunDir);
@@ -182,32 +194,53 @@ export function groundMaterial(map,{grass=false,checker=blank,soil=blank,area,pl
   return new T.ShaderMaterial({name:grass?'Campus grass':'Campus paving',defines:grass?{GRASS:''}:{},vertexShader:vertex,fragmentShader:ground,
     uniforms:{...base(),map:{value:map},checker:{value:checker},soil:{value:soil},area:{value:area},plaza:{value:plazas}},toneMapped:false});
 }
-export function waterMaterial(){
-  return new T.ShaderMaterial({name:'Campus stream',vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank}},fragmentShader:light+`
+// `pool` is standing water: ripples in world space, no banks, the deep tone given by the stage.
+export function waterMaterial(pool){
+  return new T.ShaderMaterial({name:pool?'Still water':'Campus stream',defines:pool?{POOL:''}:{},vertexShader:vertex,toneMapped:false,uniforms:{...base(),map:{value:blank},deep:{value:new T.Color(pool||'#000')}},fragmentShader:light+`
+  uniform vec3 deep;
   float cell(vec2 p){vec2 i=floor(p),f=fract(p);float m=1.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),h=fract(sin(vec2(dot(i+o,vec2(127.1,311.7)),dot(i+o,vec2(269.5,183.3))))*43758.5);m=min(m,length(o+.5+.42*sin(time*.9+6.28*h)-f));}return m;}
   void main(){
    vec2 p=vec2(vUv.x*3.2,vUv.y-time*.55);
    float a=cell(p),b=cell(p*2.1+vec2(3.,time*.3)),side=abs(vUv.x*2.-1.);
+   #ifdef POOL
+   p=vW.xz*.62+vec2(0.,time*.12);a=cell(p);b=cell(p*2.1+vec2(3.,time*.2));side=.1;
+   #endif
    vec3 V=normalize(cameraPosition-vW);float f=pow(1.-max(V.y,0.),3.);
    vec3 col=mix(vec3(.035,.23,.27),vec3(.10,.42,.42),smoothstep(.2,1.,side)+.25*a);
+   #ifdef POOL
+   col=deep*(.75+.7*a);
+   #endif
+   #ifdef POOL
+   col=mix(col,deep*2.2,f*.5)+deep*2.*smoothstep(.70,.92,a)*mix(.5,1.,sunlight(vW,3.));
+   #else
    col=mix(col,vec3(.62,.70,.86),f*.62);
    col+=vec3(1.,.93,.78)*(smoothstep(.62,.80,a)*.34+smoothstep(.70,.9,b)*.20)*mix(.35,1.,sunlight(vW,3.));
+   #endif
    col=mix(col,vec3(.93,.97,.94),smoothstep(.86,.97,side+.10*sin(vUv.y*5.+time*1.6)*a)*.75);
    gl_FragColor=vec4(haze(col),1.);
    #include <colorspace_fragment>
   }`});
 }
-export function skyMaterial(map){
+// `night` recolours the same painted sky: {low, high, amount, stars, glow, moon}.
+export function skyMaterial(map,night){
+  const n=night||{};
   // Equirectangular strip, -5 to 51.25 degrees; the zenith continues its top colour.
-  return new T.ShaderMaterial({name:'Campus horizon',depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time},
+  return new T.ShaderMaterial({name:'Campus horizon',depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
     vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
-    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time;
+    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars;uniform vec3 low,high,glow,moon;
+    float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     void main(){vec3 n=normalize(d);float lat=degrees(asin(n.y)),v=clamp((lat+5.)/56.25,.004,.996);
      float u=atan(n.x,-n.z)/6.2831853+.5;vec2 dx=vec2(dFdx(u),dFdx(v)),dy=vec2(dFdy(u),dFdy(v));
      dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
      vec3 c=textureGrad(map,vec2(u,v),dx,dy).rgb;
      c=mix(c,vec3(.075,.29,.68),smoothstep(38.,72.,lat));
-     vec3 s=normalize(vec3(-.62,.56,.60));c+=vec3(1.,.78,.45)*pow(max(dot(n,s),0.),24.)*.55;
+     vec3 s=normalize(vec3(-.62,.56,.60));c+=vec3(1.,.78,.45)*pow(max(dot(n,s),0.),24.)*.55*(1.-amount);
+     float l=dot(c,vec3(.25,.6,.15));
+     vec3 g=mix(low,high,smoothstep(.10,.95,l))+glow*exp(-max(lat,0.)*.075);
+     vec2 cell=vec2(u*260.,lat*1.9),at=fract(cell)-.5;float on=step(.965,h2(floor(cell)))*smoothstep(8.,24.,lat);
+     g+=stars*on*smoothstep(.30,.02,length(at))*(.6+.4*sin(time*1.7+h2(floor(cell)+3.)*40.));
+     float m=dot(n,moon);g+=vec3(1.,.95,.84)*(smoothstep(.9958,.9964,m)*.9+pow(max(m,0.),60.)*.30)*step(.01,moon.y);
+     c=mix(c,g,amount);
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>
     }`});

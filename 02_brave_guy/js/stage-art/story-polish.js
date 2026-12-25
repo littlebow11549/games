@@ -1,8 +1,8 @@
-import {dressStoryQuality as illustrated,STORY_QUALITY} from './story-quality-world.js?v=20261225nv';
-import {makeQualityKit} from './story-quality-kit.js?v=20261225nv';
-import {makeForestLandmarks} from './forest-landmarks.js?v=20261225nv';
-import {makeVillageLandmarks} from './village-landmarks.js?v=20261225nv';
-import {makeChapterLandmarks} from './chapter-landmarks.js?v=20261225nv';
+import {dressStoryQuality as illustrated,STORY_QUALITY} from './story-quality-world.js?v=20261225ev';
+import {makeQualityKit} from './story-quality-kit.js?v=20261225ev';
+import {makeForestLandmarks} from './forest-landmarks.js?v=20261225ev';
+import {makeVillageLandmarks} from './village-landmarks.js?v=20261225ev';
+import {makeChapterLandmarks} from './chapter-landmarks.js?v=20261225ev';
 export {STORY_QUALITY};
 
 // Room scenes use stage-owned silhouettes rather than swapping the same decorations.
