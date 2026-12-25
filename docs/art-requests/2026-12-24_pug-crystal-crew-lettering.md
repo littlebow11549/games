@@ -74,3 +74,13 @@
 
 ### 貼到新對話的交接提示詞
 請接手 littlebow11549/games 的 claude/fervent-ride-4h0vjm 分支 AR-067。先讀本單與上面第 1 批交付紀錄，三個 PNG 位於 `01_memory_crash/assets/source/pic/branding/pug-captain/`。這批尚待使用者認可，不改正式入口、不覆蓋原稿；收到方向核准後依第 4 節開始第 2 批，並照第 5 節逐字／縮圖／透明自檢。
+
+
+### 2026-12-25 14:18 使用者修正：巴字短折耳 V2
+使用者：「巴字不夠巴哥 耳朵要再短一點」。以 V1 主標為參考，只修巴字的耳朵，改成短小、深棕黑、三角圓尖的向前折耳；原字形、配色、厚度、星徽、字樣及動勢依 V1 保留，未重設篇名牌。ImageGen 局部修訂後 alpha 低值清理與等比排版，重新組合原篇名牌；V1 保留不覆蓋。
+
+- `pug_captain_series_zh-Hant_v2.png`：1536×1024 RGBA，四邊至少 80px，SHA256 `f2b8444889dddacc373acb93c7e5f35c6238ebbe71b429fd5653392bd8157616`。
+- `pug_captain_logo_crystal_zh-Hant_v2.png`：1536×1024 RGBA，SHA256 `a1f4755387261ad4f0fd628611fd2491ef8fac347d82f8ee9980c266220e6bce`。
+- `pug_captain_ep_crystal_zh-Hant.png` 保持原件與 SHA 不變。
+
+深／淺底、160px 主標及 280px 組合版重新自檢，13 字目視可辨；待使用者確認短耳方向，仍未接入正式遊戲、未開始後續語系及藝術字。若核准 V2，後續語系沿用此短耳母題，非 V1 長耳。
