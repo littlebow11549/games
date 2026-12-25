@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Browser smoke QA for Brave Guy using the ?dev=all evaluation mode.
 // Usage: node tools/qa/smoke.mjs [--stages 1-0,3-2,4-1] [--views 390x844,844x390]
-//        [--character brave] [--query "&scene=claude"] [--out <dir>]
+//        [--character brave] [--query "&lang=ja"] [--out <dir>]
 // Writes screenshots + report.json to --out (default: OS temp dir). Exit 1 on failures.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';

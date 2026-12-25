@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeStoryMaze} from '../js/stage-art/story-maze-engine.js';
-import {encounters,navigation} from '../js/stage-art/illustrated-route.js';
+import {encounters,navigation} from '../js/stage-art/route-data.js';
 
 test('a swept actor slides on its side of a wall even when the requested endpoint is clear',()=>{
   const rows=['#######','#S.#.B#','#..#..#','#..#..#','#.....#','#..E..#','#######'];

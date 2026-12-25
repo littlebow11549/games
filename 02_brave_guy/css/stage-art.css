@@ -1,10 +1,4 @@
 /* Production stage overlays, outside the HUD and input layers. */
-#stage-scene-glaze{position:fixed;inset:0;pointer-events:none}
-/* Match baked pools and world lights without filtering the canvas or HUD. */
-#stage-scene-glaze[data-look]{background:
- radial-gradient(ellipse 73% 65% at var(--scene-key-origin),color-mix(in srgb,var(--scene-warm) 18%,transparent),transparent 72%),
- radial-gradient(ellipse 77% 76% at 50% 44%,transparent 48%,color-mix(in srgb,var(--scene-shadow) calc(var(--scene-veil) * 100%),transparent) 100%),
- linear-gradient(180deg,transparent 73%,color-mix(in srgb,var(--scene-shadow) 10%,transparent));}
 #minimap.campus-radar{border-radius:50%;touch-action:none}
 #minimap.campus-radar.art-loaded{background:none}
 @media(max-width:640px){#minimap.campus-radar.big{width:146px;height:146px}}

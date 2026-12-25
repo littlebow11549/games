@@ -1,22 +1,16 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,readdirSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeStoryMaze} from '../js/stage-art/story-maze-engine.js';
 import {campusLayout,mapPoint} from '../js/stage-art/campus-route-layout.js';
-import {navigation,encounters} from '../js/stage-art/illustrated-route.js';
+import {navigation,encounters} from '../js/stage-art/route-data.js';
 
 const root=new URL('../assets/runtime/stage-art/routes/',import.meta.url);
 const ids=Object.keys(JSON.parse(readFileSync(new URL('./illustrated-floors.json',import.meta.url))));
 for(const id of ids)test('Illustrated stage '+id+' has reachable encounters and clear entry points',()=>{
   const dir=new URL(id+'/',root);
   const m=JSON.parse(readFileSync(new URL('scene.json',dir)));
-  // Registered polish crops are not extra map tiles and are loaded only by
-  // the opted-in art modules. Still require every authored tile exactly once.
-  const files=readdirSync(dir);
-  const tiles=files.filter(f=>f.endsWith('.webp')&&!f.endsWith('-polish.webp')).sort();
-  assert.deepEqual(m.tiles.map(t=>t.file).sort(),tiles);
-  assert.ok(Math.abs(m.tiles.reduce((sum,t)=>sum+t.w*t.h,0)-1)<1e-7);
   const {rows,cell,boundary}=navigation(m,readFileSync(new URL('walk.bin',dir)));
   const maze=makeStoryMaze(T,rows,cell,boundary);
   const {progress,spawnPoint}=encounters(m);

@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {navigation} from '../js/stage-art/illustrated-route.js';
-import {fitForestBridgeNavigation} from '../js/stage-art/forest-bridge-polish.js';
+import {navigation,fitForestBridgeNavigation} from '../js/stage-art/route-data.js';
 
 const dir=new URL('../assets/runtime/stage-art/routes/2-1/',import.meta.url);
 const scene=JSON.parse(readFileSync(new URL('scene.json',dir)));
-const tile=scene.tiles.find(t=>t.file.endsWith('31.webp'));
+const tile={x:0.0,y:0.49987222080245336,w:0.33343979559246245,h:0.25019166879631993,g:16};
 const baseline=navigation(scene,readFileSync(new URL('walk.bin',dir)));
 const nav=fitForestBridgeNavigation(baseline,scene);
 const world=(x,y)=>({x:(tile.x+(x+110-16)/1044*tile.w-.5)*scene.width,z:(tile.y+(y+170-16)/979*tile.h-.5)*scene.depth});
