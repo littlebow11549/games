@@ -26,6 +26,13 @@ export function firstStep(map, open, from, to, step = (l, forward) => forward ? 
 
 export class Weather {
   free(x, z, r) { return !this.blocks.some(b => Math.hypot(x - b.x, z - b.z) < b.r + r); }
+  /** A crowd attacks in turns, so the safe ground between the warnings can still be read. */
+  takeTurns(room, limit = this.data.turns) {
+    const crowd = this.s.g.foes.filter(f => !f.dead && !f.def.isProp && f.room === room);
+    const busy = crowd.filter(f => ['windup', 'multi', 'dash'].includes(f.state)).length;
+    let free = limit - busy;
+    for (const f of crowd) if (f.state === 'chase' && f.gap <= .1 && --free < 0) f.gap = .12;
+  }
   // ---------- wind ----------
   push(h, dx, dz, foe = false) {
     const { s } = this, x = h.x, z = h.z;

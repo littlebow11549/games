@@ -1,0 +1,34 @@
+// OUT=dir [W=390 H=844] [LANG2=zh-Hant] node shot42.cjs — stills of every 4-2 room and set piece.
+const fs=require('fs');const {L,open,enter,go}=require('./g.cjs');
+const OUT=process.env.OUT||'.',W=+(process.env.W||390),H=+(process.env.H||844),tag=W===390?'':'-'+W+'x'+H;
+(async()=>{const b=await L.launch();const p=await open(b,{w:W,h:H,save:L.SAVE(7),lang:process.env.LANG2||'zh-Hant'});const F=p.F;await enter(p,4,'4-2');await go(p);await p.waitForTimeout(900);
+await F.evaluate(()=>{window.__R=__G.renderer.render.bind(__G.renderer)});
+await F.evaluate(fs.readFileSync(__dirname+'/bot31.js','utf8'));
+await F.evaluate(()=>{__bot.install();__bot.idle=true;__G.paused=false});
+const skip=async()=>{for(let i=0;i<60;i++){const r=await F.evaluate(()=>{const g=__G;const bl=document.querySelector('#overlay[data-kind=bless]:not([hidden]) #ov-extra button');if(bl){(document.querySelector('[data-confirm=yes]')??bl).click();return 'x'}const k=[...document.querySelectorAll('.st-skip,.ew-film-skip,#hf-skip,[class*=skip]')].find(x=>x.offsetHeight&&!x.closest('#cutin'));if(k)k.click();return g.storyOn?'story':g.paused?'paused':'ok'});if(r==='ok')return;await p.waitForTimeout(250)}};
+const run=async sec=>{for(let left=sec;left>0;left-=.5){await skip();await F.evaluate(s=>{__G.party.iframe=99;__run(s)},Math.min(.5,left))}await skip()};
+const at=(x,z)=>F.evaluate(([x,z])=>{const s=__G.stage;__G.party.place(x,z);__G.camRig.snap(x,z);s.current=null},[x,z]);
+const shot=async name=>{await F.evaluate(()=>{__G.renderer.render=__R});await p.waitForTimeout(700);await p.screenshot({path:OUT+'/'+name+tag+'.png'});const i=await F.evaluate(()=>{const i=__G.renderer.info.render;__G.renderer.render=()=>{};return [i.calls,i.triangles]});console.log(name,i.join(' '))};
+const clear=async()=>{for(let i=0;i<60&&await F.evaluate(()=>!!__G.stage.sealed);i++){await F.evaluate(()=>{const s=__G.stage,T=s.tides;if(s.sealed==='satW')T.pump.closed.fill(true);if(s.sealed==='satE')T.cool.open.fill(true);for(const f of __G.foes)if(!f.dead){f.invuln=false;f.die()}});await run(1)}};
+const park=()=>F.evaluate(()=>{for(const f of __G.foes){f.stun=99}});
+const hold=(x,z,sec)=>F.evaluate(([x,z,sec])=>{__G.party.place(x,z);__bot.idle=false;__bot.holding=true;__run(sec);__bot.holding=false;__bot.idle=true},[x,z,sec]);
+await at(50,129);await run(1.2);await shot('01-start-smoke');await run(1.2);await at(50,129);await run(.3);await shot('02-start-jet');
+await at(50,110);await run(3);await shot('03-arena-first');await at(50,98);await run(1);await shot('04-arena-pools');await clear();await at(50,93);await run(.5);await shot('05-arena-clear');
+await at(8,95);await run(3);await shot('06-pumps-fight');await park();await at(4,90);await run(.1);await hold(4,90,.6);await shot('07-pumps-valve-hold');console.log('prompt',await F.evaluate(()=>{const h=__G.hud.el.hold;return [h.hidden,getComputedStyle(h).display,h.textContent,__G.stage.tides.hold,__G.stage.sealed,JSON.stringify(__G.stage.tides.pump)]}));
+await hold(4,90,1.4);await run(1);await shot('08-pumps-warning');await run(2.5);await at(10,95);await run(.3);await shot('09-pumps-risen');
+await hold(16,90,1.4);await run(3);await hold(4,100,1.4);await run(6);await at(10,95);await run(.3);await shot('10-pumps-flooded');await clear();
+await at(17,124);await run(4);await shot('11-ore-sorter');await clear();
+await at(46,98);await run(.7);await shot('12-arena-west-draining');await run(2.5);await shot('13-arena-west-low');await clear();
+await at(86,106);await run(3);await shot('14-forge-nozzles');await at(86,95);await run(1.4);await shot('15-forge-north');await clear();await at(103,108);await run(1);await shot('16-vault');
+await at(88,76);await run(4);await shot('17-cooling-fight');await park();await hold(83,70.8,1.4);await at(88,73);await run(3);await shot('18-cooling-steam');await clear();
+await at(106,72);await run(1);await shot('19-crevice');await run(12);await at(106,72);await run(.3);await shot('20-crevice-rising');
+await at(52,98);await run(2.5);await shot('21-arena-east-low');await clear();await run(2);
+await at(50,66);await run(3);await shot('22-courier-serpent');await run(3);await at(41.5,62);await run(.2);await shot('23-courier-cart');
+await run(8);await at(50,64);await run(1);await shot('24-courier-lap');await clear();
+await at(50,39);await run(2);await shot('25-rest');
+await at(50,24);await run(.35);await shot('26-boss-morph-core');await run(1.3);await shot('27-boss-morph-fire');await run(.9);await shot('27b-boss-morph-rise');await run(2);await at(50,20);await run(2.5);await shot('28-boss-fight');
+await F.evaluate(()=>{const b=__G.stage.boss;b.begin(b.def.attacks.find(a=>a.id==='paoxiao_devour'));__run(.7)});await shot('29-boss-devour');await run(3);
+await F.evaluate(()=>{const b=__G.stage.boss;b.hp=b.maxHp*.5});await run(1.2);await at(50,18);await run(.4);await shot('30-boss-cores');
+await F.evaluate(()=>{for(const f of __G.foes)if(f.id==='prop_beastcore'&&!f.dead)f.hurt(1e6);__run(.2)});await shot('31-boss-reached');
+await F.evaluate(()=>{const b=__G.stage.boss;b.vuln.t=0;b.hurt(1e7);__run(.3)});await run(1);await F.evaluate(()=>{const s=__G.stage,b=s.awakenFoe;if(b){__G.party.place(b.x,b.z+2.5);__G.camRig.snap(b.x,b.z+2.5);__run(.1)}});await shot('32-boss-down');
+console.log('err',p.er.filter(e=>!/fullscreen\.js/.test(e)).join(' | ').slice(0,1500));await b.close()})().catch(e=>{console.log('FAIL',e.stack.slice(0,800));process.exit(1)})

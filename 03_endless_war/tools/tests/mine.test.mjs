@@ -44,7 +44,7 @@ function fixture({ save } = {}) {
 
 test('4-1 接在 3-2 之後：正式關卡、劇情三人隊伍、沈霆不在隊上', () => {
   const d = level(), scale = readJson('data/combat/encounters.json').roomScale, heroes = readJson('data/combat/heroes.json').heroes;
-  assert.equal(STAGES.at(-1), '4-1');
+  assert.equal(STAGES[STAGES.indexOf('3-2') + 1], '4-1');
   assert.deepEqual(defaultTeam({ '4-1': d }, '4-1'), ['weiyan', 'baizhi', 'yueli']);
   assert.deepEqual(OPENING_SCENES['4-1'], ['signal', 'plan41']);
   const script = readJson('data/story/city-review.zh-Hant.json');

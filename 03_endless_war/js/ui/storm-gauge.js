@@ -42,3 +42,17 @@ export class MinerGauge extends StormGauge {
     this.label.textContent = t('mine.count', { n: up, total }); this.bar.style.setProperty('--front', String(up / total));
   }
 }
+
+// Same plate for the serpent chase: which lap it is on and how far round.
+export class ChaseGauge extends StormGauge {
+  // The plate kind also lets the stage's longer notices wrap, shown or not.
+  constructor(root) { super(root); this.el.dataset.kind = 'floor'; }
+  lap(n, total, done) {
+    const key = n == null ? null : n + '/' + total;
+    this.el.hidden = key == null;
+    if (key == null) { this.text = null; return; }
+    this.el.dataset.level = n >= total ? 'near' : 'far';
+    this.bar.style.setProperty('--front', String(Math.max(0, Math.min(1, done))));
+    if (key !== this.text) { this.text = key; this.label.textContent = t('forge.laps', { n: Math.min(n, total), total }); }
+  }
+}
