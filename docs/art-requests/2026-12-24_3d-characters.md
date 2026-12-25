@@ -11,7 +11,7 @@
 
 | 角色 | 依據 | 保留 |
 |---|---|---|
-| 太空巴哥 | [全身動作圖](../../01_memory_crash/assets/source/pic/character/)、遊戲選單大頭 | 黃褐短毛、黑臉、皺紋、透明頭罩、藍金太空裝、胸口金色骨頭、腳掌 |
+| 太空巴哥 | [全身動作圖](../../01_memory_crash/assets/source/pic/character/)、遊戲選單大頭 | 黃褐短毛、黑臉、皺紋、透明頭罩、藍金太空裝、胸口金色星徽、腳掌 |
 | 兔比 | [五視圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261111_lucky_wheel/source/images/lucky_wheel_SRC005_reference/rabbit-turnaround.png) | 1:3 身形、白色細毛、漸層墨鏡、藍橘耳機、海軍藍羽絨背心（胸前素面）、粉色掌墊 |
 | 聖誕女孩 | [設定圖](https://github.com/mootech-asia/cms_system/blob/main/event/20261204_christmas_star/source/images/christmas_star_SRC001_locked_art/character-setting.png) | 約三頭身成年偶像、栗色長捲髮、金星髮飾、酒紅絲絨斗篷裙、白毛邊、金色繡星、酒紅短靴 |
 
