@@ -1,0 +1,107 @@
+{
+  "transform_charge": {
+    "title": "勇氣超人｜變身蓄力",
+    "prompt": "A single isolated game sound effect lasting about 2.64 seconds, heroic magical energy charging: rising electric current and bright trance synthesizer shimmer, accelerating acoustic drum pulses, increasing tension ending just before release, precise clean pickup, no explosion, no voice, no music bed, no long reverberation, clean tail.",
+    "key": "Em",
+    "tempo": 160,
+    "ids": [
+      "cb044532-5e24-431a-9741-dc5a435d97aa",
+      "5abe518d-e426-43a3-aa85-0aa54798a6f0"
+    ],
+    "urls": [
+      "https://suno.com/song/cb044532-5e24-431a-9741-dc5a435d97aa",
+      "https://suno.com/song/5abe518d-e426-43a3-aa85-0aa54798a6f0"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T13:56:34Z",
+    "target_duration_s": 2.64,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 3.92,
+        "source_status": "complete",
+        "qa": "Bright chime, tail exceeds slot. Not confirmed as accelerating energy/drums.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 5.16,
+        "source_status": "complete",
+        "qa": "Bright digital chime, part can fit 2.64s but lacks verified acceleration/drums.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "transform_done": {
+    "title": "勇氣超人｜變身完成",
+    "prompt": "A single isolated heroic transformation completion game sound, about 1.44 seconds, forceful original electric guitar power chord struck together with a deep energetic explosion and bright uplifting trance synth burst, satisfying immediate impact and short clean decay, no person, no vocals, no melody or backing music, no extended tail.",
+    "key": "Em",
+    "tempo": 160,
+    "ids": [
+      "14944c7c-5678-4e60-8bdf-4fe42b8b5a4c",
+      "a241e844-a92d-4e5a-8ec8-f21c1075e72d"
+    ],
+    "urls": [
+      "https://suno.com/song/14944c7c-5678-4e60-8bdf-4fe42b8b5a4c",
+      "https://suno.com/song/a241e844-a92d-4e5a-8ec8-f21c1075e72d"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T13:56:35Z",
+    "target_duration_s": 1.44,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 5.2,
+        "source_status": "complete",
+        "qa": "Likely notification ding, not suitable as powerful transformation.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 7.2,
+        "source_status": "complete",
+        "qa": "Laser zap, not verified power chord and explosion.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "quake": {
+    "title": "勇氣超人｜氣功震地",
+    "prompt": "One isolated stylized superpower ground-shock game sound, roughly 1.04 seconds: immediate deep thudding ground rumble, sharp small rock fragments and dust crackles, subtle low distorted guitar palm mute accent, bass cleanly decays with no lingering drone, no human voice, no music, no repeated impacts.",
+    "key": "Em",
+    "tempo": null,
+    "ids": [
+      "5e9657d2-3cf1-4a06-8204-aff99312c7f9",
+      "1ce0461a-89e4-4ca7-a39f-b0b547103c06"
+    ],
+    "urls": [
+      "https://suno.com/song/5e9657d2-3cf1-4a06-8204-aff99312c7f9",
+      "https://suno.com/song/1ce0461a-89e4-4ca7-a39f-b0b547103c06"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T13:56:34Z",
+    "target_duration_s": 1.04,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 8.72,
+        "source_status": "complete",
+        "qa": "Metallic clank, not sufficient heavy quake.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 7.6,
+        "source_status": "complete",
+        "qa": "Deep rumbling rocky hit; strongest candidate. Suggested edit 0–1.04s.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  }
+}
