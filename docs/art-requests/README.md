@@ -145,7 +145,7 @@
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
 | AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批目標畫面3張檢查完成待使用者驗收（2-2、3-6、1-2）** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
-| AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 第1版已退回，改參考多層魔法陣；特效組接手，第2版草稿待看** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
+| AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 第2版結構方向可以、尚未通過；特效組依單末六點做第3版** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作檢查完成待使用者驗收，待機幅度建議加大，眼皮待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
 | AR-092 | 全部 | 音訊統合總表（第二版）：Suno 與使用者提供的保留，其餘重做 | **第二版；AR-093 全款候選已生成，其餘各款依序另報點數** | [總表](audio-2026/README.md) | 各單自訂 |
 | AR-093 | 勇氣超人 | 音樂 37 首重做，熱血搖滾加 trance；合成音效重做，使用者提供的保留 | **全款162候選已生成（37配樂、41音效及3組重試；共466點），統一封面，待使用者按讚選版** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
