@@ -104,11 +104,11 @@
 | AR-042 | 無盡之戰 | 劇情立繪與過場插畫 24 張 | 追加插敘 13 張已交付待檢查，追加片尾與崑崙空景 2 張、真結局動態分鏡已接入，待 DOT 成片 | [需求](2026-12-10_endless-war_story-art.md) | `03_endless_war/assets/source/pic/cinematics/` |
 | AR-043 | 無盡之戰 | 巨獸決戰概念與場地 6 場 | 恢復製作（2026-12-11 玩法定案：橫式側視對峙，先交第 1 場）| [需求](2026-12-10_endless-war_kaiju-battle.md) | `03_endless_war/assets/source/pic/concept/` |
 | AR-044 | 無盡之戰 | 設定冊 V2 修訂（7 件退回、17 件小修）與巨靈畢方、神焰・畢方、尺度表設定（遊戲總監審核結果） | 六張人物舊版面與四件小修已入冊待複審；衛焰喊招按使用者原圖定案，獨立字效待原線交件 | [需求](2026-12-10_endless-war_art-revisions.md) | 原資料夾，版本號加一 |
-| AR-045 | 無盡之戰 | 遊戲配樂（Suno，純演奏可循環；OP、ED 有人聲）| 待製作（使用者） | [需求](2026-12-11_endless-war_suno-music.md) | `03_endless_war/assets/source/music/` |
+| AR-045 | 無盡之戰 | 遊戲配樂（Suno，純演奏可循環；OP、ED 有人聲）| **已查原檔 39 個、現行音訊目錄38首均標已交付；不重生，待音訊部驗收／更新紀錄** | [需求](2026-12-11_endless-war_suno-music.md) | `03_endless_war/assets/source/music/` |
 | AR-046 | 無盡之戰 | 切片關卡 1-1、1-2 視覺母圖（總覽、遊戲鏡頭圖、拆件表）與 Tripo 場景 | 待製作 | [需求](2026-12-10_endless-war_level-masters-slice.md) | `03_endless_war/assets/source/pic/level/`、`assets/source/model/scenes/` |
-| AR-047 | 無盡之戰 | 遊戲配樂封面 32 張（3 首新作沿用原封面）（Suno 上傳用，對應 AR-045） | 待製作 | [需求](2026-12-11_endless-war_music-covers.md) | `03_endless_war/assets/source/pic/reference/music-covers/` |
-| AR-048 | 無盡之戰 | 切片 1-1、1-2 與開始遊戲音效 55 條 | 38 項已接，含角色受擊、命中與死亡，另 17 項待交付或驗收 | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
-| AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | 待製作（使用者） | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
+| AR-047 | 無盡之戰 | 遊戲配樂封面 32 張（3 首新作沿用原封面）（Suno 上傳用，對應 AR-045） | **32／32 PNG 已在原稿目錄，總監修改與最終驗收待核對，不重生** | [需求](2026-12-11_endless-war_music-covers.md) | `03_endless_war/assets/source/pic/reference/music-covers/` |
+| AR-048 | 無盡之戰 | 切片 1-1、1-2 與開始遊戲音效 55 條 | **55 項目錄：38 項已交付，17 項 WAV 原稿已齊但對應 runtime MP3 尚缺；待音訊部收件與接入，不重生** | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
+| AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | **首戰依12/12改定4支大小招，4支 runtime 皆存在；後續場次及影片原稿另核對，不重做14支舊規格** | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 | AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 | AR-051 | 無盡之戰 | 缺失美術補單（總監盤點）：副本互動物件 12 件、1-1 首領小型巨獸模型、敵方攻擊特效、敵人血條與狀態小標、我方範圍貼花、傷害數字 | **D 段血條 V2、狀態 V3 已接入戰鬥審稿，待驗收**；B 段三視圖已交待審，模型待審圖後製作；C 段四組敵方攻擊動畫、E 段四組地面貼花均已交付待檢查；F 段戰鬥數字與巨獸轉向圖已交待檢查，A 段依原單 | [需求](2026-12-11_endless-war_missing-art.md) | `03_endless_war/assets/source/`（各段另寫） |
 | AR-052 | 無盡之戰 | 第二區起角色建模與動作分批，含礦工群組提案 | **待製作，先核對認領**。沿用 AR-036／039 尚缺 17 項，不重複計件 | [分批單](2026-12-12_endless-war_model-waves.md) · [派工表](2026-12-12_endless-war_model-waves.csv) | `03_endless_war/assets/runtime/models/` |
