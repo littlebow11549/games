@@ -40,7 +40,7 @@ function fixture({ team = ['weiyan', 'shenting', 'baizhi'] } = {}) {
 
 test('3-2 接在 3-1 之後：正式關卡、劇情三人隊伍、倍率在 3-1 與 6-1 之間', () => {
   const d = level(), scale = readJson('data/combat/encounters.json').roomScale;
-  assert.equal(STAGES.at(-1), '3-2');
+  assert.equal(STAGES.at(-2), '3-2');
   assert.deepEqual(defaultTeam({ '3-2': d }, '3-2'), ['weiyan', 'shenting', 'baizhi']);
   assert.deepEqual(OPENING_SCENES['3-2'], ['plan32']);
   for (const k of ['hp', 'dmg']) { assert.ok(scale['3-2'][k] > scale['3-1'][k]); assert.ok(scale['3-2'][k] < scale['6-1'][k]); }

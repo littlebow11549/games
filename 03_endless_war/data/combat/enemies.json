@@ -1046,6 +1046,26 @@
  ],
  "objectives": [
   {
+   "id": "prop_restraint",
+   "nameKey": "combat.obj.prop_restraint.name",
+   "nameZh": "拘束裝置",
+   "stage": [
+    "4-1"
+   ],
+   "tier": "heavy",
+   "threat": 0,
+   "drawCalls": 2,
+   "stats": {
+    "hp": 90,
+    "radius": 0.8,
+    "height": 1.6,
+    "poise": 0,
+    "static": true
+   },
+   "attacks": [],
+   "noteZh": "4-1 臨時囚禁所：三座，打掉才能救出石破；本體由程式繪製（js/world/mine-art.js）"
+  },
+  {
    "id": "prop_nestcore",
    "nameKey": "combat.obj.prop_nestcore.name",
    "nameZh": "異化巢核",

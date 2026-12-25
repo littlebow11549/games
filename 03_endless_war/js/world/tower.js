@@ -1,7 +1,7 @@
 // Thunder tower rules (3-2): thunder drums, lifts between floors, the outer wind gallery, the workshop
 // ambush, the bell chamber and the walk onto the summit. Shares the stage hook set with Tides and Storm.
 import { t } from '../core/i18n.js';
-import { Weather, distance, flies, bearing } from './storm-hazards.js';
+import { Weather, distance, flies, bearing, firstStep } from './storm-hazards.js';
 import { installTowerArt } from './tower-art.js';
 import { FloorGauge } from '../ui/storm-gauge.js';
 
@@ -213,20 +213,10 @@ export class Tower extends Weather {
   }
   /** First door or platform on the open route from the current room. */
   waypoint(from, to) {
-    const seen = new Set([from]), queue = [[from, null]];
-    while (queue.length) {
-      const [id, first] = queue.shift();
-      for (const l of this.map.links) {
-        const other = l.a === id ? l.b : l.b === id ? l.a : null;
-        if (!other || seen.has(other) || (l.lock && !this.s.openLocks.has(l.i))) continue;
-        seen.add(other);
-        const lift = this.lifts.find(x => x.link === l);
-        const step = first ?? (lift ? lift.ends[l.a === id ? 0 : 1] : l.a === id ? l.pa : l.pb);
-        if (other === to) return step;
-        queue.push([other, step]);
-      }
-    }
-    const r = this.map.byId[to]; return { x: r.cx, z: r.cz };
+    return firstStep(this.map, l => !l.lock || this.s.openLocks.has(l.i), from, to, (l, forward) => {
+      const lift = this.lifts.find(x => x.link === l);
+      return lift ? lift.ends[forward ? 0 : 1] : forward ? l.pa : l.pb;
+    });
   }
   objective() {
     const s = this.s, r = s.activeRoom, id = r?.id, h = s.g.party.active;

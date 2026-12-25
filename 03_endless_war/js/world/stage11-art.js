@@ -179,6 +179,7 @@ export async function prepareStageArt(id) {
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '3-1' || id === '3-2') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
+  if (id === '4-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   // Never enter a fight with an invisible actor. Use the loading screen's retry.
   const bodies=[];
   if (id==='2-1' || id==='2-2') {
@@ -186,6 +187,7 @@ export async function prepareStageArt(id) {
     if (id==='2-2') actors.push('beast02');
   }
   if (id==='3-1') bodies.push(moonMazeArt(),hailanPlayerArt());
+  if (id==='4-1') bodies.push(moonMazeArt());
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = Promise.all([warmTerrain(id), id==='6-1' && prepareMirrorArt()]);
   await Promise.all([surfaces, ...actors.map(async key => {
@@ -696,7 +698,7 @@ export function enableEnemy(foe) {
   const stage = foe.g.stage;
   const key = foe.def.model;
   const spec = enemyClips[key];
-  if (!spec || !['1-1','1-2','2-1','2-2','3-1','3-2','6-1'].includes(stage?.id)) return;
+  if (!spec || !['1-1','1-2','2-1','2-2','3-1','3-2','4-1','6-1'].includes(stage?.id)) return;
   const attach = data => {
     const {mesh,bar} = foe;
     if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;

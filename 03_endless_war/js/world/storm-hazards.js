@@ -7,6 +7,23 @@ export const flies = f => f.id === 'enemy05';
 export const arrows = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
 export const bearing = (h, p) => arrows[(8 + Math.round(Math.atan2(p.z - h.z, p.x - h.x) * 4 / Math.PI)) % 8] + ' ' + Math.ceil(distance(h, p)) + ' m';
 
+/** Where to head for room `to`: the first doorway (or what `step` returns) on the open route. */
+export function firstStep(map, open, from, to, step = (l, forward) => forward ? l.pa : l.pb) {
+  const seen = new Set([from]), queue = [[from, null]];
+  while (queue.length) {
+    const [id, first] = queue.shift();
+    for (const l of map.links) {
+      const other = l.a === id ? l.b : l.b === id ? l.a : null;
+      if (!other || seen.has(other) || !open(l)) continue;
+      seen.add(other);
+      const next = first ?? step(l, l.a === id);
+      if (other === to) return next;
+      queue.push([other, next]);
+    }
+  }
+  const r = map.byId[to]; return { x: r.cx, z: r.cz };
+}
+
 export class Weather {
   free(x, z, r) { return !this.blocks.some(b => Math.hypot(x - b.x, z - b.z) < b.r + r); }
   // ---------- wind ----------
@@ -86,7 +103,7 @@ export class Weather {
     this.strikes = this.strikes.filter(k => {
       if ((k.t -= dt) > 0) return true;
       k.tel?.remove(); this.art?.strike(k.p.x, k.p.z); g.fx.ring(k.p.x, k.p.z, k.cfg.r, 0xc6a6ff, .4); g.audio?.play('sfx_st_ult', { vol: .55 });
-      if (h.alive && distance(h, k.p) <= k.cfg.r) g.party.hurt(k.cfg.dmg, { name: t('storm.bolt') });
+      if (h.alive && distance(h, k.p) <= k.cfg.r) g.party.hurt(k.cfg.dmg, { name: t(this.strikeName ?? 'storm.bolt') });
       for (const f of g.foes) if (!f.dead && !f.def?.isProp && f.room === r?.id && distance(f, k.p) <= k.cfg.r) f.hurt?.(k.cfg.foe, { quiet: true });
       return false;
     });

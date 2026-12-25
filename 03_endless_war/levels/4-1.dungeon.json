@@ -104,6 +104,9 @@
   "升降籠燈塔（西）",
   "裂岩牆的敲擊聲"
  ],
+ "team": ["weiyan","baizhi","yueli"],
+ "away": ["shenting"],
+ "mine": {"noteZh":"4-1 規則資料（js/world/mine.js）。房間、門、鎖、波次沿用上面的 rooms 與 links；這裡只放機關參數與場景物件位置","miners":{"count":12,"hp":100,"speed":6.6,"pull":3.2,"reach":1.8,"hold":1.2,"back":0.6,"hides":[[21.5,11],[25,8],[28.8,12]]},"quake":{"reach":3.2,"hold":0.9},"ambush":{"n":8,"delay":3.4},"returnWave":[{"id":"enemy07","n":4},{"id":"enemy09","n":1},{"id":"enemy04","n":3}],"restraints":[[50,15],[58,15],[54,23.5]],"demo":[54,10.6],"knock":[50.4,93],"shardAt":[3.5,35.7],"listen":{"first":4,"every":7,"warn":3},"storm":{"warn":2.5,"sec":7,"every":20,"rooms":{"start":{"first":1.5,"every":16},"pit":{"first":5,"every":22},"conveyor":{"first":7,"every":24},"lift":{"first":0,"every":17}}},"belt":[80,41.6,96,44.6,1.7],"rocks":{"every":3.6,"r":1.7,"warn":1.4,"dmg":14,"foe":40},"lift":{"sec":60,"waves":[0,18,38],"crowd":[9,69]},"solids":[[49,62.5,1.4,"tent"],[62.5,60.5,1.4,"tent"],[50,72.5,1.4,"tent"],[62,74,1.4,"tent"],[53,61,0.8,"crate"],[60.5,67,0.9,"tower"],[20.5,43,1.3,"ore"],[31.5,45,1.1,"ore"],[29.5,33.5,1.2,"drill"],[85,35.5,0.9,"cart"],[92,46.2,0.8,"cart"],[47.5,22.5,1.0,"cage"],[61,22.5,1.0,"cage"],[61,14.5,0.8,"generator"],[20.5,13.5,1.0,"rubble"],[28.5,9.5,0.9,"rubble"],[87,73,1.1,"trough"],[95,66,1.1,"trough"],[87,66.5,0.7,"rack"],[12.5,64,0.9,"cart"],[15,74,1.0,"crane"],[4.4,65,0.8,"cage-post"],[4.4,73,0.8,"cage-post"]]},
  "rooms": [
   {
    "id": "start",

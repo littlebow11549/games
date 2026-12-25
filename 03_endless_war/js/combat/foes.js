@@ -62,7 +62,7 @@ export class Foe {
   }
 
   get hpFrac() { return Math.max(0, this.hp / this.maxHp); }
-  get hero() { return this.g.party.active; }
+  get hero() { return this.target?.alive ? this.target : this.g.party.active; }
 
   reachOf(a) {
     const t = a.telegraph;
@@ -144,7 +144,8 @@ export class Foe {
         this.traveled += step;
         if (!this.dashHit && Math.hypot(h.x - this.x, h.z - this.z) <= this.radius + h.radius + 0.2) {
           this.dashHit = true;
-          g.damageHero(this.atk.dmg, { from: this, knock: this.atk.knock, dir: this.face, name: this.atk.nameZh });
+          if (h.civilian) h.hurt(this.atk.dmg);
+          else g.damageHero(this.atk.dmg, { from: this, knock: this.atk.knock, dir: this.face, name: this.atk.nameZh });
         }
         if (!ok || this.traveled >= this.atk.telegraph.len) { if (!ok && this.atk.opening?.trigger === 'hit_pillar') { this.setVuln(this.atk.opening); this.onPillar(); } this.enterRecover(); }
         break;
@@ -246,7 +247,10 @@ export class Foe {
     if (a.projectile) {
       for (let i = 0; i < (a.count ?? 1); i++) setTimeout(() => { if (!this.dead) g.projectiles.spawn({ team: 'foe', attackId: a.id, x: this.x, z: this.z, dir: this.face, speed: a.projectile.speed, range: t.len + 4, r: a.projectile.r ?? 0.2, dmg: a.dmg, knock: a.knock, dot: a.dot, from: this, color: 0xc2402a }); }, i * (a.gap ?? 0) * 1000);
     } else {
-      if (hitShape(t, origin, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - origin.x, h.z - origin.z), dot: a.dot, name: a.nameZh });
+      const party = g.party.active, mine = g.stage?.tides?.splash ? g.stage.tides : null;
+      if (hitShape(t, origin, this.face, party, party.radius) && !mine?.spared(a)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(party.x - origin.x, party.z - origin.z), dot: a.dot, name: a.nameZh });
+      if (h !== party && hitShape(t, origin, this.face, h, h.radius)) h.hurt(a.dmg);
+      if (a.selfDestruct) mine?.splash(m => hitShape(t, origin, this.face, m, m.radius), a.dmg, h);
       if (a.hitsEnemies) for (const f of g.foes) if (f !== this && !f.dead && hitShape(t, origin, this.face, f, f.radius)) f.hurt(a.dmg, { dir: normalize(f.x - origin.x, f.z - origin.z), knock: a.knock });
       const burst = a.selfDestruct && g.fx.enemyArt?.play('burst', origin.x, 0.4, origin.z, 2 * t.r, 0.52);
       const slash = !burst && g.fx.team?.enemyStrike(origin, this.face, t, this.def.isBoss);
@@ -302,8 +306,8 @@ export class Foe {
     } else if (this.id === 'prop_nestcore') g.audio?.play('sfx_nestcore_break');
     else if (!this.def.isProp) g.audio?.play('sfx_foe_die', { pitch:this.def.tier === 'elite' ? -3 : 0 });
     if (!selfBurst && this.state === 'windup' && this.def.deathAttack) {
-      const a = this.def.deathAttack;
-      if (hitShape(a.telegraph, this, this.face, this.hero, this.hero.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(this.hero.x - this.x, this.hero.z - this.z), name: a.nameZh });
+      const a = this.def.deathAttack, h = g.party.active;
+      if (hitShape(a.telegraph, this, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - this.x, h.z - this.z), name: a.nameZh });
       if (!g.fx.enemyArt?.play('burst', this.x, 0.4, this.z, 2 * a.telegraph.r, 0.52)) g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
     }
     this.tels.forEach((x) => x.remove());

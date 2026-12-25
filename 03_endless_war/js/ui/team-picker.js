@@ -1,9 +1,9 @@
 // 出擊編成的選人視窗：點人加入或移出，順序就是戰鬥中的 1／2／3 號位。
 import { t } from '../core/i18n.js';
-import { TEAM_SIZE, defaultTeam, hasHealer, lockedHero, pickable, validTeam } from '../core/team.js';
+import { TEAM_SIZE, defaultTeam, hasHealer, absent, pickable, validTeam } from '../core/team.js';
 
 export function openTeamPicker({ root, heroes, save, levels, stage, team, audio, onDone }) {
-  const V = globalThis.EW?.VERSION ?? '0', locked = lockedHero(levels, stage);
+  const V = globalThis.EW?.VERSION ?? '0', locked = absent(levels, stage);
   const allowed = pickable(save, heroes, locked), shown = pickable(save, heroes);
   const box = document.createElement('dialog');
   box.className = 'team-pick'; box.setAttribute('aria-labelledby', 'team-pick-title');
@@ -24,7 +24,7 @@ export function openTeamPicker({ root, heroes, save, levels, stage, team, audio,
     b.dataset.hero = id; b.style.setProperty('--c', h.idColor);
     const face = new Image(); face.alt = ''; face.draggable = false; face.src = `assets/runtime/pic/portraits/avatar_${id}.webp?v=${V}`;
     b.append(face, make('b', '', t(h.nameKey)), make('small', '', t(`team.role.${id}`)), make('i', 'tp-no'));
-    if (id === locked) { b.disabled = true; b.classList.add('locked'); }
+    if (locked.includes(id)) { b.disabled = true; b.classList.add('locked'); }
     grid.append(b);
     return b;
   });
@@ -40,7 +40,7 @@ export function openTeamPicker({ root, heroes, save, levels, stage, team, audio,
     });
     hint.textContent = full ? t('team.ready') : t('team.need', { n: TEAM_SIZE - chosen.length });
     const notes = [];
-    if (shown.includes(locked)) notes.push(t('team.locked', { name: t(heroes.find(h => h.id === locked).nameKey), stage }));
+    for (const id of locked.filter(x => shown.includes(x))) notes.push(t(levels?.[stage]?.away?.includes(id) ? 'team.away' : 'team.locked', { name: t(heroes.find(h => h.id === id).nameKey), stage }));
     if (full && !hasHealer(heroes, chosen)) notes.push(t('team.noHealer'));
     warn.replaceChildren(...notes.map(text => make('span', '', text))); warn.hidden = !notes.length;
     go.disabled = !validTeam(chosen, allowed);

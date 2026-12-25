@@ -3,6 +3,7 @@ import { reviewScenery } from '../world/review-scenery.js';
 import { Tides } from '../world/tides.js';
 import { Storm } from '../world/storm.js';
 import { Tower } from '../world/tower.js';
+import { Mine } from '../world/mine.js';
 import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-depths.js';
 import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
@@ -28,7 +29,7 @@ export class Stage {
     this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
     // 共用隊伍最大移動半徑，避免貼橋邊換人後站進牆內。
-    if (d.tides || d.storm || d.tower || id === '1-1' || id === '1-2' || id === '6-1') {
+    if (d.tides || d.storm || d.tower || d.mine || id === '1-1' || id === '1-2' || id === '6-1') {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
     this.map = buildMap(d); this.checkpoint = this.map.start;
@@ -49,6 +50,7 @@ export class Stage {
     // Same hook set as the tide rules, so fights, waves and retries stay shared.
     if (d.storm) this.tides = new Storm(this, d.storm);
     if (d.tower) this.tides = new Tower(this, d.tower);
+    if (d.mine) this.tides = new Mine(this, d.mine);
     if (id === '6-1') this.scenery = installDepths(this);
     this.removeRims = installRims(this);
     if (id === '1-2') {
@@ -57,7 +59,7 @@ export class Stage {
         this.reviewAsh=reviewScenery(g.scene,this,{key:'reactor_ash',room:'westplant',position:[west.cx,1.25,west.z0-.45],width:Math.min(10,west.w*.72),height:2.55,opacity:.36});
       }
     }
-    g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'], '3-1': ['sfx_amb_rain'], '3-2': ['sfx_amb_rain'] }[id] ?? []);
+    g.audio?.ambient({ '1-1': ['sfx_amb_neon_hum', 'sfx_amb_rain'], '1-2': ['sfx_amb_steam'], '3-1': ['sfx_amb_rain'], '3-2': ['sfx_amb_rain'], '4-1': ['sfx_amb_steam'] }[id] ?? []);
   }
 
   installArt(bundle) {
@@ -150,7 +152,7 @@ export class Stage {
     }
     if (r !== this.current) {
       this.current = r; if (r) this.enterRoom(r);
-      if ((this.id === '3-1' || this.id === '3-2') && g.storyOn) return;
+      if ((this.id === '3-1' || this.id === '3-2' || this.id === '4-1') && g.storyOn) return;
     }
     // 出生預警 -> 實體
     this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
@@ -335,6 +337,8 @@ export class Stage {
     if (this.id === '6-1' && MIRROR_BEATS[r.id]) this.beat(r.id, offer);
     else if (this.id === '2-1' && r.id === 'market') this.beat('market', offer);
     else if (this.id === '3-1' && r.id === 'weather') this.beat('switch', offer);
+    else if (this.id === '4-1' && r.id === 'prison') this.beat('cell', () => this.tides.demo());
+    else if (this.id === '4-1' && r.id === 'shaft') this.beat('shaft', offer);
     else if (this.id === '3-2' && r.grants) this.beat(r.id === 'drumhall' ? 'drums' : 'ambush', offer);
     else if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
     else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
@@ -365,9 +369,10 @@ export class Stage {
 
   grant(key) {
     this.keys.add(key);
-    for (const l of this.activeLocks) if (l.lock.key === key) { this.openLocks.add(l.i); const m = this.box.locks.get(l.i); if (m) m.visible = false; }
+    for (const l of this.activeLocks) if (l.lock.key === key && !this.tides?.holdsLock?.(l)) { this.openLocks.add(l.i); const m = this.box.locks.get(l.i); if (m) m.visible = false; }
     this.g.hud.banner(t('banner.unlock'), t(`grant.${key}`));
     this.g.audio?.play('sfx_door_open');
+    this.tides?.granted?.(key);
   }
 
   offerBlessing(r) {
@@ -404,6 +409,7 @@ export class Stage {
     else if (this.tides && this.id === '2-2') this.beat(['boss_intro','boss_awaken'], () => this.resolveClear(true));
     else if (this.id === '3-1') this.beat(['switch', 'stage_mid', 'platform'], () => this.resolveClear(true));
     else if (this.id === '3-2') this.beat(['drums', 'ambush', 'lookout', 'summit'], () => this.resolveClear(true));
+    else if (this.id === '4-1') this.beat(['camp', 'cell', 'shaft', 'lift'], () => this.resolveClear(true));
     else if (this.id === '6-1') this.beat(Object.keys(MIRROR_BEATS), () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
@@ -489,7 +495,7 @@ export class Stage {
       this.pending.length = 0;
       if (r.elite) this.reviewEliteRoom = r;
     }
-    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '3-1': ['switch'], '3-2': ['lift1','lift2'], '6-1': ['lens', 'bell'] }[this.id];
+    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '3-1': ['switch'], '3-2': ['lift1','lift2'], '4-1': ['quake','miners'], '6-1': ['lens', 'bell'] }[this.id];
     for (const k of keys) this.grant(k);
     this.tides?.retry();
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }
