@@ -70,6 +70,10 @@ export class View {
   art2(i, n, size, ms = 380) { this.fx.push({ type: 'art', x: this.cx(i), y: this.cy(i), n, size, t: 0, ms }); }
   say(i, text, color = '#fff', big = 1) { this.texts.push({ lift: Math.max(0, Math.min(.7, (this.cy(i) - this.cell * .32) / this.cell)), x: Math.min(this.size - this.cell, Math.max(this.cell, this.cx(i))), y: this.cy(i), text, color, big, t: 0 }); }
   mark(i, kind) { this.marks.set(i, { kind, t: 0 }); this.dirty = true; }
+  // 出招起手與狂熱開場，舊特效沒有這兩段
+  cast() { return Promise.resolve(); }
+  ignite() {}
+  at(i, fn) { fn(); }
   kick(v) { if (!reduced.matches) this.shake = Math.max(this.shake, v); }
 
   frame(now) {
@@ -110,7 +114,7 @@ export class View {
     if (P > .01) for (let i = 0; i < b.n; i++) if (b.under[i]) this.item(this.cx(i), this.cy(i), b.under[i], P, T);
     for (const [i, m] of this.marks) { m.t += dt; this.item(this.cx(i), this.cy(i), m.kind, Math.min(1, m.t * 6), T); }
     if (this.cursor >= 0) { g.lineWidth = 3; g.strokeStyle = '#fff'; g.beginPath(); g.roundRect(this.cx(this.cursor) - cell * .47, this.cy(this.cursor) - cell * .47, cell * .94, cell * .94, cell * .17); g.stroke(); }
-    this.drawFx(dt);
+    this.drawFx(dt); this.drawTexts(dt);
   }
   ice(x, y, r) {
     const g = this.g, f = g.createLinearGradient(x - r, y - r, x + r, y + r); f.addColorStop(0, '#ffffffd0'); f.addColorStop(.35, '#a9e6ff80'); f.addColorStop(1, '#5fbcf0b0');
@@ -160,6 +164,9 @@ export class View {
     this.fx = this.fx.filter(f => f.t < f.ms); g.restore();
     for (const p of this.parts) { p.life -= dt * p.d; p.vy += cell * 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * 5; if (p.life <= 0) continue; g.globalAlpha = Math.min(1, p.life * 1.6); g.fillStyle = p.color; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.beginPath(); g.moveTo(0, -p.r * 1.6); g.lineTo(p.r, 0); g.lineTo(0, p.r * 1.6); g.lineTo(-p.r, 0); g.fill(); g.restore(); }
     this.parts = this.parts.filter(p => p.life > 0); g.globalAlpha = 1;
+  }
+  drawTexts(dt) {
+    const { g, cell } = this;
     for (const t of this.texts) { t.t += dt; const a = Math.min(1, t.t * 9) * Math.min(1, (1 - t.t) * 3.2); if (a <= 0) continue; g.globalAlpha = a; g.font = `800 ${cell * .42 * t.big * (.7 + .3 * ease.back(Math.min(1, t.t * 6)))}px Fredoka, "Noto Sans TC", "PingFang TC", system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = cell * .13; g.strokeStyle = '#081634'; const y = t.y - cell * t.lift * ease.out(Math.min(1, t.t)); g.strokeText(t.text, t.x, y); g.fillStyle = t.color; g.fillText(t.text, t.x, y); }
     this.texts = this.texts.filter(t => t.t < 1); g.globalAlpha = 1;
   }

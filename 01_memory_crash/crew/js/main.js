@@ -1,6 +1,7 @@
 import { Board, Combo, POWER, TAP_MIN, clearScore, stars } from './rules.js';
 import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
+import { CrystalView } from './crystal-fx.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
 import { pug, preload, redraw } from './pug.js';
 import { t, lang } from './i18n.js';
@@ -10,7 +11,8 @@ const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const KEY = 'pug_crew_sample_v1', q = new URLSearchParams(location.search);
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
-const view = new View(canvas); view.flash = save.flash; configure(save);
+// 新特效樣本：網址加 ?fx=new；通過後才改成預設
+const view = q.get('fx') === 'new' ? new CrystalView(canvas, $('#game')) : new View(canvas); view.flash = save.flash; configure(save);
 const STOP = Symbol('stop');
 let G = null, chapter = -1;
 const CHAPTERS = LEVELS.length / CHAPTER;
@@ -149,9 +151,9 @@ function resolve(cells, how, make, chain = 1) {
   G.score += pts + r.treasures.length * 200 + r.defused.length * 150;
   view.say(at, `+${pts}`, hot ? '#ffd24a' : '#fff', Math.min(1.5, .75 + r.gone.length * .05)); sfx.pop(r.gone.length, chain + G.combo.n); buzz(r.gone.length > 6 ? 30 : 12);
   if (r.gone.length >= 7) view.kick(.35);
-  for (const i of r.treasures) { G.got++; view.art2(i, 0, 2.2); view.say(i, t('found'), '#ffe07a', .9); sfx.chest(); }
-  for (const i of r.disarmed) view.say(i, t('disarm'), '#8ff0c4', .8);
-  for (const i of r.unlocked) { view.say(i, t('unlocked'), '#8fe3ff', .8); view.ring(i, '#8fe3ff'); sfx.power(); }
+  for (const i of r.treasures) { G.got++; view.at(i, () => { view.art2(i, 0, 2.2); view.say(i, t('found'), '#ffe07a', .9); sfx.chest(); }); }
+  for (const i of r.disarmed) view.at(i, () => view.say(i, t('disarm'), '#8ff0c4', .8));
+  for (const i of r.unlocked) view.at(i, () => { view.say(i, t('unlocked'), '#8fe3ff', .8); view.ring(i, '#8fe3ff'); sfx.power(); });
   for (const i of r.thawed) { view.burst(i, '#dff6ff', 6); view.ring(i, '#dff6ff', .9); }
   for (const i of r.defused) { G.def++; view.say(i, t('defuse'), '#8ff0c4', .9); view.ring(i, '#8ff0c4'); sfx.power(); }
   for (const i of r.mines) { if (hot) { view.say(i, t('disarm'), '#8ff0c4', .8); continue; } boom(i); view.say(i, t('mine'), '#ff8ba0'); G.hearts--; hud('heart'); }
@@ -163,7 +165,7 @@ async function settle() {
   const { b, ok } = G; await ok(view.fall(b.fall()));
   if (G.L.mode === 'swap') for (let chain = 2; chain < 14; chain++) { const ms = b.matches(); if (!ms.length) break; await ok(Promise.all(ms.map(m => resolve(m.cells, 'chain', m.make, chain).anim))); if (chain === 4) { say(`${t('combo')} ×${chain}`, 'celebrate'); } await ok(view.fall(b.fall())); }
 }
-async function fire(starts, color) { const { b, ok } = G, f = b.fire(starts, color); sfx.power(); pug('happy', 900); f.beams.forEach(x => view.beam(x)); view.kick(Math.min(1, .3 + f.beams.length * .15)); f.cells.from = starts[0]; await ok(resolve(f.cells, 'power').anim); }
+async function fire(starts, color) { const { b, ok } = G, f = b.fire(starts, color); pug('happy', 900); await ok(view.cast(starts[0], b.cells[starts[0]]?.k)); sfx.power(); f.beams.forEach(x => view.beam(x)); view.kick(Math.min(1, .3 + f.beams.length * .15)); f.cells.from = starts[0]; await ok(resolve(f.cells, 'power').anim); }
 async function act(kind, a, z) {
   const { b, ok, L } = G; G.phase = 'busy'; view.hintCells = null; view.sel = -1; hud();
   const spend = () => { if (L.moves && !(G.combo.frenzy > 0)) { G.moves--; hud('moves'); } };
@@ -176,7 +178,7 @@ async function act(kind, a, z) {
       else await ok(Promise.all(b.matches([z, a]).map(m => { color = m.c; return resolve(m.cells, 'own', m.make).anim; })));
     } else if (kind === 'power') { spend(); await fire([a]); }
     else { const cells = b.group(a); if (cells.length < TAP_MIN) { view.nope(cells.length ? cells : [a]); say(t(b.cells[a].ice ? 'how_ice' : 'few')); sfx.wrong(); return idle(); } color = b.cells[a].c; const k = Board.tapPower(cells.length, b.rand); view.press(a); spend(); await ok(resolve([a, ...cells.filter(i => i !== a)], 'own', k && { k, i: a }).anim); }
-    if (G.combo.hit(color)) { sfx.frenzy(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); view.say(b.at(b.side >> 1, b.side >> 1), t('frenzy'), '#ffd24a', 1.5); }
+    if (G.combo.hit(color)) { sfx.frenzy(); view.ignite(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); view.say(b.at(b.side >> 1, b.side >> 1), t('frenzy'), '#ffd24a', 1.5); }
     comboBar(); G.turn++; await settle();
     if (L.turn && G.turn % L.turn === 0 && !cleared()) { say(t('turned')); await ok(view.wait(200)); await ok(view.rotate(() => b.rotate())); hud('turn'); }
     if (L.bombs && G.turn % L.bombs.every === 0 && b.cells.filter(c => c.k === 'bomb').length < L.bombs.max) { const old = view.board.cells.map(c => c.id), i = b.addBomb(L.bombs.seconds); if (i >= 0) { view.sprites.delete(old[i]); view.born(i); say(t('how_bomb')); sfx.tick(); } }
@@ -240,5 +242,5 @@ canvas.addEventListener('keydown', e => { if (!G) return; const b = G.b, d = { A
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && G && !card.open) pause(); });
 new ResizeObserver(() => { view.resize(); redraw(); }).observe(canvas);
 
-if (q.has('dev')) window.__crew = { get G() { return G; }, view, start, save };
+if (q.has('dev')) window.__crew = { get G() { return G; }, view, start, save, act };
 await view.load(); showMap(); document.documentElement.dataset.ready = '1'; setTimeout(preload, 600);
