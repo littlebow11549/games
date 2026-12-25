@@ -1,6 +1,7 @@
 // Storm city (3-1). Islands hang on chains over the cloud sea; dungeon coordinates throughout.
 import * as THREE from 'three';
 import { contactShadows } from './contact-shadows.js';
+import { stormModels } from './storm-models.js';
 import { installShutters } from './city-layer.js';
 import { finishScenery } from './maze-surfaces.js';
 import { hunterMech } from './hunter-mech.js';
@@ -9,14 +10,14 @@ import { Kit, INK, island, dressRoom, islet, chain, car, rotor, insulator, millT
 import { bolts, cloudSea, gustField, rain, rushing, scud, stormFront } from './storm-sky.js';
 
 const TRACK = [[105, 104], [105, 112], [105, 124], [105, 136], [105, 148], [98, 164], [78, 175], [44, 177], [8, 168], [-12, 146], [-14, 112], [-14, 72], [-7, 44], [14, 32], [30, 32], [44, 32], [58, 32], [72, 32], [86, 32], [104, 36], [115, 50], [116.5, 66], [116, 82], [110, 94]];
-const CARS = 4, CAR = 7.2;
+const CARS = 4, CAR = 7.2, CAR_MODEL = ['prop_stormtrain_head', 'prop_stormtrain_car'];
 
 export function installStormArt(sys) {
   const stage = sys.s, { g, map } = stage, cfg = sys.data, root = new THREE.Group(), owned = new Set();
   const keep = o => { owned.add(o); return o; };
   root.name = 'StormCity'; g.scene.add(root);
   const clock = { time: { value: 0 }, flash: { value: 0 }, drift: { value: 0 }, gust: { value: new THREE.Vector2() } };
-  const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rooms = {};
+  const noise = keep(noiseMap()), mats = hullMaterials(keep, clock), rooms = {}, models = keep(stormModels());
 
   // Night key: cool moonlight, violet bounce. The previous rig returns on dispose.
   const hemi = g.scene.children.find(o => o.isHemisphereLight), before = { fog: g.scene.fog?.color.getHex(), bg: g.scene.background?.getHex?.(), sun: [g.sun?.color.getHex(), g.sun?.intensity], hemi: hemi && [hemi.color.getHex(), hemi.groundColor.getHex(), hemi.intensity] };
@@ -88,16 +89,16 @@ export function installStormArt(sys) {
   pool(viaduct(line, total), ['glow', 'brass', 'steel']);
   let laneAt = 0; { let best = 9; for (let i = 0; i < 900; i++) { const p = line.getPointAt(i / 900), d = Math.abs(p.z - map.byId.track.z0) + Math.abs(p.x - 105) * 4; if (d < best) { best = d; laneAt = i / 900 * total; } } }
   const trainKits = [true, false].map(head => { const kit = new Kit(); car(kit, 0, 0, CAR - .4, head); return kit.build(mats, keep, head ? 'Engine' : 'Coach', false); });
-  const cars = Array.from({ length: CARS }, (_, i) => { const c = trainKits[i ? 1 : 0].clone(); root.add(c); return c; });
+  const cars = Array.from({ length: CARS }, (_, i) => { const c = models.host(CAR_MODEL[i ? 1 : 0], trainKits[i ? 1 : 0].clone()); root.add(c); return c; });
   const parked = new THREE.Group(); parked.name = 'LastTrain'; root.add(parked);
-  for (const [i, x, turn] of [[0, 35.2, -Math.PI / 2], [1, 81.4, -Math.PI / 2]]) { const c = trainKits[i].clone(); c.scale.setScalar(2.9); c.rotation.y = turn; c.position.set(x, -1.9, 32); parked.add(c); }
+  for (const [i, x, turn] of [[0, 35.2, -Math.PI / 2], [1, 81.4, -Math.PI / 2]]) { const c = models.host(CAR_MODEL[i], trainKits[i].clone()); c.scale.setScalar(2.9); c.rotation.y = turn; c.position.set(x, -1.9, 32); parked.add(c); }
 
   // ---------- far islets, tower landmark, mooring chains ----------
   { const kit = new Kit(); [[36, -5, 128, 1.1], [78, -6, 130, 1.3], [88, -5, 92, .9], [36, -6, 74, 1.2], [82, -5, 48, 1], [36, -7, 14, 1.4], [84, -6, 8, 1.2], [2, -6, 98, 1.1], [44, -7, 156, 1], [74, -4, 158, .9]].forEach(([x, y, z, s], i) => islet(kit, x, y, z, s, 71 + i * 13));
     for (const [a, b] of [[[31, -.6, 110], [47, -.8, 104]], [[73, -.8, 88], [91, -1, 78]], [[47, -1, 60], [27, -.8, 74]], [[67, -1, 138], [89, -1, 121]], [[53, -1, 141], [31, -1, 122]]]) chain(kit, a, b, 2.6, 1.5);
     pool(kit, ['glow', 'steel', 'rock']); }
   const sw = cfg.switch;
-  { const cover = new Kit(); for (const [x, z, r, kind] of sys.solids) block(cover, x, z, r, kind); leverBase(cover, sw); pool(cover, ['glow', 'ceramic', 'wood', 'rock', 'brass']); root.add(cover.build(mats, keep, 'Cover')); }
+  { const cover = new Kit(); for (const [x, z, r, kind] of sys.solids) { if (kind !== 'statue') { block(cover, x, z, r, kind); continue; } const kit = new Kit(); block(kit, 0, 0, 1.5, kind); const s = models.host('prop_stormguardian', kit.build(mats, keep, 'Guardian')); s.position.set(x, 0, z); s.scale.setScalar(r / 1.5); root.add(s); } leverBase(cover, sw); pool(cover, ['glow', 'ceramic', 'wood', 'rock', 'brass']); root.add(cover.build(mats, keep, 'Cover')); }
   { const set = common.build(mats, keep, 'CityShared', false); set.children.forEach(m => { m.frustumCulled = false; }); root.add(set); }
   const beacon = tower(mats, keep); root.add(beacon);
 
@@ -131,7 +132,7 @@ export function installStormArt(sys) {
   const flash = v => { afterglow = Math.max(afterglow, g.reduceMotion ? v * .25 : v); };
   const api = {
     lane: { total, cars: CARS, car: CAR },
-    actor(f) { if (f.id === 'enemy08') f.mesh.add(mech()); else if (f.id === 'prop_echostele') f.mesh.add(steleArt.clone()); },
+    actor(f) { if (f.id === 'enemy08') f.mesh.add(mech()); else if (f.id === 'prop_echostele') f.mesh.add(models.host('prop_echostele', steleArt.clone())); },
     strike(x, z, size = 1) { flashes.strike(x, z, size); flash(.62 * size); },
     update(dt) {
       const still = g.reduceMotion, h = g.party.active, focus = g.camRig.focus, t = still ? 0 : dt;

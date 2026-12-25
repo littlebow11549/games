@@ -1,11 +1,34 @@
+/* Same plate, slant and meter as the room name and party health bars above it. */
 #hud #storm-front {
-  position:absolute;top:calc(var(--safe-t) + 128px);left:8px;z-index:1;pointer-events:none;
-  display:grid;gap:3px;width:max-content;max-width:calc(100% - var(--hud-lane) - 10px);padding:3px 10px 5px 8px;
-  background:linear-gradient(100deg,#1a1038ec,#10152cc9);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%);
-  border-left:3px solid #a98bff;color:#e9e1ff;font-size:12px;line-height:16px;font-weight:800;font-variant-numeric:tabular-nums;
+  position:absolute;top:calc(var(--safe-t) + 126px);left:8px;z-index:1;pointer-events:none;
+  display:grid;gap:3px;width:max-content;max-width:calc(100% - var(--hud-lane) - 10px);padding:2px 16px 5px 7px;
+  background:linear-gradient(100deg,#070a17ef,#10152cce);clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%);
+  transform:skewX(-10deg);transform-origin:left bottom;
+  color:#fef5de;font:900 12px/16px var(--f3-face);font-variant-numeric:tabular-nums;
 }
 #hud #storm-front[hidden] {display:none;}
-#hud #storm-front i {display:block;height:3px;min-width:92px;background:linear-gradient(90deg,#b79bff,#ff8f66) left/calc(var(--front,0)*100%) 100% no-repeat,#ffffff2b;}
-#hud #storm-front[data-level="near"] {border-color:#ffb85c;color:#ffe3b4;}
-#hud #storm-front[data-level="in"] {border-color:#ff7b5e;color:#ffd6c8;}
+#hud #storm-front i {
+  display:block;height:4px;min-width:96px;margin-left:2px;box-shadow:0 0 0 1px #080d1a,0 0 0 1.5px #b9c7dd;
+  background:linear-gradient(100deg,#0ad9da,#18ff8b) left/calc(var(--front,0)*100%) 100% no-repeat,#23284a;
+}
+#hud #storm-front[data-level="near"] {color:#ffd267;}
+#hud #storm-front[data-level="near"] i {background-image:linear-gradient(100deg,#ff992d,#ffe970);}
+#hud #storm-front[data-level="in"] {color:#ffb9a6;}
+#hud #storm-front[data-level="in"] i {background-image:linear-gradient(100deg,#ff3044,#ffb15f);}
 @media (max-width:385px) {#hud #storm-front {top:calc(var(--hud-room) + 24px);font-size:11px;}}
+
+/* Hold prompt and its key share the mission pane and the hexagonal action keys. */
+#hud #hold {
+  padding:6px 14px 9px;border:0;border-radius:0;background:var(--f3-pane);clip-path:var(--f3-cut);
+  box-shadow:inset 0 -2px var(--f3-fire);color:#fef5de;font:850 13px/18px var(--f3-face);
+}
+#hud #hold .bar {height:6px;margin-top:5px;border-radius:0;background:#070a17;box-shadow:0 0 0 1px #080d1a,0 0 0 1.5px #b9c7dd;transform:skewX(-18deg);}
+#hud #hold i {background:linear-gradient(100deg,#ffb64a,#fff0a8);}
+#hud #pad .interact {
+  border:0;border-radius:3px;box-shadow:none;isolation:isolate;overflow:hidden;
+  background:var(--gold);clip-path:var(--face);
+}
+#hud #pad .interact::before {
+  content:"";position:absolute;inset:2px;z-index:-1;clip-path:var(--face);background:linear-gradient(140deg,#4a3a2c,#120d1c 65%,#3a2a20);
+}
+#hud #pad .interact.on {background:white;filter:brightness(1.3);}

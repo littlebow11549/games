@@ -26,6 +26,7 @@ export function prioritize(sources) {
 // Match the selected district before the rest of the catalogue, including review shortcuts.
 export function stagePriority(id, path) {
   const zone = id[0];
+  if (/\/prop_(storm|echostele)/.test(path)) return id === '3-1' ? 2 : 6;
   if (path.includes('/keyart_' + id)) return 0;
   if (path.includes('/bgm_z' + zone) || path.includes('terrain' + id.replace('-', '')) ||
       path.includes('/stage' + id.replace('-', '')) || path.includes('/bgm_b' + zone)) return 1;

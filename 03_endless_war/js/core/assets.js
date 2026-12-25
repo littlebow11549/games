@@ -24,6 +24,7 @@ add('model04', 'assets/runtime/models/model04.glb', 'model', { status:'ready', s
 add('model05', 'assets/runtime/models/model05.glb', 'model', { status:'ready', scope:'chapter2-maze' });
 add('beast02', 'assets/runtime/models/beast02.glb', 'model', { status:'ready', scope:'chapter2-maze' });
 for (const kind of ['loot', 'supply', 'shard']) add('pickup_' + kind, 'assets/runtime/models/pickup-' + kind + '.glb', 'model', { status:'ready', scope:'maze-pickup' });
+for (const p of ['prop_echostele', 'prop_stormguardian', 'prop_stormtrain_head', 'prop_stormtrain_car']) add(p, `assets/runtime/models/${p}.glb`, 'model', { status:'ready', scope:'storm-maze' });
 export const ASSETS = reg;
 export const assetPath = (id) => reg[id]?.path ?? null;
 
