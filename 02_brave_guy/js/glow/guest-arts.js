@@ -3,7 +3,7 @@ import { GLOW } from './glow-fx.js?v=20261225gc';
 import { TIERS } from './courage-arts.js?v=20261225gc';
 
 const TAU = Math.PI * 2, GOLD = 2.39996;
-/** 命中停格秒數，逐級加長。 */
+/** 命中停格秒數，逐級加長。持續型大招的過程只震動不停格，否則會把招式時間拉長。 */
 export const HOLD = Object.freeze({ skill1: .075, skill2: .1, skill3: .13, final: .2 });
 const TINT = { frost: '#7fd4ff', rose: '#ff8cc0', night: '#b06cff', venom: '#c8ff50' };
 
@@ -108,7 +108,7 @@ export class GuestArts {
       if (i % 3 === 0) g.add(GLOW.SLASH, i % 2 ? 'frost' : 'rose', { floor: true, on, x: p.x, y: g.span(.2, 4.4), z: p.z, dir: { x: Math.sin(a), z: Math.cos(a) }, size: g.span(2, 7) * (.8 + rise * .4), turn: -4, tilt: g.span(-.12, .12), misc: [4.2, -1, .3, 0], life: .5 });
       if (i % 5 === 0) { g.pillar(i % 2 ? 'frost' : 'snow', p.x, p.z, 7 + rise * 13, .8 + rise * 1.2, { life: .4 }); g.add(GLOW.RING, 'frost', { x: p.x, y: .07, z: p.z, size: r, grow: [1, .15], life: .5, misc: [.1, 0, 0, 0] }); }
       if (i % 7 === 0) { this.boom('frost', x, z, 1.4 + rise * 1.8); g.bolt('snow', [x, 10, z], [x, 0, z], { w: .7, thick: .12, life: .22 }); }
-      if (i % 12 === 0) this.punch(rise > .6 ? 'skill1' : 'heavy');
+      if (i % 12 === 0) this.punch('heavy');
     } });
   }
   stormEnd(p, r = 26) { if (this.g.reduce()) { this.g.still('frost', p, 13); return; } this.finale(p, r, 'frost', 'rose'); this.wings('snow', p, { x: 0, z: 1 }, 5, { life: .9, n: 7 }); for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, d = 4 + i % 3 * 3; this.spike(i % 4 ? 'frost' : 'snow', p.x + Math.sin(a) * d, p.z + Math.cos(a) * d, 5 - i % 3, .5, { at: d * .025, life: .9, dir: { x: Math.sin(a), z: Math.cos(a) } }); } }
@@ -160,7 +160,7 @@ export class GuestArts {
     const g = this.g; if (g.reduce()) { g.still('night', p, r); return; }
     if (g.clock - (this.hitAt ?? -9) < .07) return; this.hitAt = g.clock; this.beat = (this.beat ?? 0) + 1; const big = this.beat % 4 === 0;
     this.boom(this.beat % 2 ? 'night' : 'venom', p.x, p.z, big ? 3 : 2.1, 0, 'venom'); g.ring('night', p.x, p.z, r, { life: .4, thick: .12 }); g.pillar(this.beat % 2 ? 'night' : 'venom', p.x, p.z, big ? 10 : 6, big ? .9 : .5, { life: .4 });
-    if (big) { g.speed({ x: p.x, z: p.z }, .6, .1, { tint: TINT.night, inner: .5 }); this.punch('skill1'); }
+    if (big) { g.speed({ x: p.x, z: p.z }, .6, .1, { tint: TINT.night, inner: .5 }); this.punch('heavy'); }
   }
   courtEnd(p, r = 28) { if (this.reign) this.reign.gone = true; if (this.g.reduce()) { this.g.still('night', p, 13); return; } this.finale(p, r, 'night', 'venom'); this.wings('night', p, { x: 0, z: 1 }, 5.6, { alt: 'venom', life: 1, n: 7 }); for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, d = this.g.span(6, 14); this.g.bolt('night', [p.x, 9, p.z], [p.x + Math.sin(a) * d, 0, p.z + Math.cos(a) * d], { w: 1, thick: .13, life: .4, at: .05 * (i % 4), n: 9 }); } }
 }
