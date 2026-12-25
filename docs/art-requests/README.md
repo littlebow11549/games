@@ -121,11 +121,11 @@
 | AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **第三批停做，由 AR-064 取代；生存轉盤繁中 V2 已套用** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
 | AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
-| AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴隊長 13 段動作退回重做（第14節），嘴部 V2 待檢查；兔比、聖誕女孩 4K 原模及 360° 已交付待造型認可** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
+| AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴三段重製、兔比和聖誕女孩代表動作已交影片待認可；使用者指定 Tripo 綁骨與嘴部驗證，點數待核准** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
-| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **待製作，等 AR-075 目標畫面通過後開始** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
-| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **待製作，先做 B1 夔；由 Kevin 製作** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **使用者取消暫停，依收件順序製作，第1批3-6財務部14張** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
+| AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **待製作，由 Kevin 依序交總覽板** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
 | AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
@@ -142,8 +142,8 @@
 | AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
 | AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **待製作，先做 2-2、3-6、1-2 三張目標畫面** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
-| AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **待製作，先做 C1 衛焰・畢方 2 張** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
-| AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **待製作，先做小巴隊長** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
+| AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 畢方兩張已交付待套入遊戲與使用者驗收；其餘五組未做** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
+| AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作已交影片待檢查，眼皮未達標待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
 | AR-092 | 全部 | 音訊統合總表：不是 Suno 的都重做 | **待製作，由 Kevin 分批交樣本** | [總表](audio-2026/README.md) | 各單自訂 |
 | AR-093 | 勇氣超人 | 音樂 37 首、音效全部重做，熱血搖滾加 trance | **待製作** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
 | AR-094 | 無盡之戰 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
