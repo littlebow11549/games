@@ -269,7 +269,14 @@ export class InkArts extends InkFx {
   }
 
   // ---------- 大招與合力技 ----------
-  guardian(id, x, z, r = 4.6, at = 0) { this.sigil(inkPal(id), x, z, r, 1.7, { at, ...(id === 'weiyan' && circleOn() ? { dir: { x: 0, z: -1 }, misc: [1.7 / .9, motif('fire'), 1, 0] } : {}) }); }
+  guardian(id, x, z, r = 4.6, at = 0) {
+    if (id !== 'weiyan' || !circleOn()) return this.sigil(inkPal(id), x, z, r, 1.7, { at });
+    const life = 2.4, dir = { x: 0, z: -1 };
+    this.lay(x, z, r, life, at);
+    this.sigil('fire', x, z, r, life, { at, dir, misc: [life / .9, 0, 1, 0] });
+    for (const [d, k, vy] of [[.7, .84, .9], [.95, .56, 1.7]]) this.sigil('fire', x, z, r * k, 1.15, { at: at + d, y: .15, vy, dir, misc: [1.15 / .9, 0, 1, 1] });
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, q = r * this.span(.55, 1); this.add(INK.SHARD, 'fire', { x: x + Math.sin(a) * q, y: .1, z: z + Math.cos(a) * q, vy: this.span(1.6, 3.4), vx: this.span(-.3, .3), vz: this.span(-.3, .3), w: this.span(.035, .06), h: this.span(.28, .55), along: true, life: this.span(.7, 1.2), at: at + this.span(.35, 1.7) }); }
+  }
   ultimate(b, foes) {
     if (this.reduce()) return false;
     const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));

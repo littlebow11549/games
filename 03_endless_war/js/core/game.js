@@ -48,7 +48,7 @@ export class Game {
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, true); this.fx.reduce = () => this.reduceMotion;
-    if (inkOn()) { this.fx.ink = new InkArts(this.scene, () => this.reduceMotion); this.fx.ink.open = (x, z) => this.canWalk(x, z, .2); }
+    if (inkOn()) { this.fx.ink = new InkArts(this.scene, () => this.reduceMotion); this.fx.ink.threat = () => this.fx.tels.some((t) => !t.dead); this.fx.ink.open = (x, z) => this.canWalk(x, z, .2); }
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);

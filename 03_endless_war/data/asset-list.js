@@ -583,6 +583,7 @@ globalThis.EW_ASSETS = {
  "assets/runtime/pic/fx/attack-pairs/zhulong-small.webp": "94a9230cf6261e52ba425a51",
  "assets/runtime/pic/fx/attack-pairs/zhuyan-big.webp": "85c23bf60008058e4ba85dac",
  "assets/runtime/pic/fx/attack-pairs/zhuyan-small.webp": "2e21c7c47b3fd77f26b64b87",
+ "assets/runtime/pic/fx/circle_weiyan_v3.webp": "cd9b29ded9dd8cdf4caafe36",
  "assets/runtime/pic/fx/enemy_selfdestruct.webp": "b92c31a980437dd7eab5f34f",
  "assets/runtime/pic/fx/enemy_spit.webp": "7adea7f1ac0f1efcc4290c0f",
  "assets/runtime/pic/fx/enemy_spit_pool.webp": "da2ac66a514048441fba2362",
