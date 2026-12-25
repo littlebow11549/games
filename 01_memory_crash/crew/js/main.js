@@ -1,5 +1,5 @@
-import { Board, Combo, POWER, clearScore, stars } from './rules.js';
-import { LEVELS, CHALLENGES, endlessRound } from './levels.js';
+import { Board, Combo, POWER, TAP_MIN, clearScore, stars } from './rules.js';
+import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
 import { pug, preload, redraw } from './pug.js';
@@ -12,7 +12,8 @@ const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibr
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
 const view = new View(canvas); view.flash = save.flash; configure(save);
 const STOP = Symbol('stop');
-let G = null;
+let G = null, chapter = -1;
+const CHAPTERS = LEVELS.length / CHAPTER;
 
 document.documentElement.lang = lang; document.title = t('title');
 $('#title').innerHTML = { 'zh-Hant': '<span>衝啊</span><span>小巴隊長</span>', ja: '<span>突撃！</span><span>パグ隊長</span>', en: '<span>Captain</span><span>Pug!</span>' }[lang] + `<small>${t('part')}</small>`; $('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
@@ -23,10 +24,14 @@ const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); };
 function showMap() {
   G = null; view.paused = false; app.classList.remove('frenzy'); $('#game').hidden = true; $('#map').hidden = false; music('map'); pug('idle'); redraw();
   const now = LEVELS.findIndex((_, i) => !save.stars[i]);
-  $('#nodes').innerHTML = LEVELS.map((L, i) => `<li><button class="node${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${icon(L.mode)}</span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
+  if (chapter < 0) chapter = Math.floor((now < 0 ? 0 : now) / CHAPTER);
+  const first = chapter * CHAPTER, got = LEVELS.reduce((a, _, i) => a + (i >= first && i < first + CHAPTER ? save.stars[i] || 0 : 0), 0);
+  app.dataset.chapter = chapter; $('#chName').textContent = t('ch' + chapter); $('#chStars').innerHTML = `<svg><use href="#i-star"/></svg>${got}/${CHAPTER * 3}`;
+  $('#chPrev').disabled = !chapter; $('#chNext').disabled = chapter === CHAPTERS - 1; $('#chPrev').ariaLabel = t('prev'); $('#chNext').ariaLabel = t('nextCh');
+  $('#nodes').innerHTML = LEVELS.slice(first, first + CHAPTER).map((L, j) => [L, j + first, j % 3, Math.floor(j / 3)]).map(([L, i, x, y]) => `<li class="${x < 2 ? (y % 2 ? 'left' : 'right') : y < 3 ? 'down' : ''}" style="grid-area:${y + 1}/${y % 2 ? 3 - x : x + 1}"><button class="node${i === now ? ' now' : ''}" data-i="${i}" data-mode="${L.mode}" aria-label="${t('level', { n: i + 1 })} ${t(L.mode)}"><span>${icon(L.mode)}<em>${i + 1}</em></span><small>${[1, 2, 3].map(s => `<svg class="${(save.stars[i] || 0) >= s ? 'on' : ''}"><use href="#i-star"/></svg>`).join('')}</small></button></li>`).join('');
   $('#solo').innerHTML = Object.keys(CHALLENGES).map(m => `<button data-solo="${m}" data-mode="${m}">${icon(m)}<span>${t(m)}</span><small>${save.best[m] ? t('best', { n: save.best[m].toLocaleString() }) : t('none')}</small></button>`).join('');
 }
-$('#map').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; unlock(); sfx.tap(); if (b.dataset.i) intro(+b.dataset.i); else if (b.dataset.solo) intro(b.dataset.solo); else if (b.id === 'gear') settings(false); else if (b.id === 'exit') leave(); });
+$('#map').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; unlock(); sfx.tap(); if (b.dataset.i) intro(+b.dataset.i); else if (b.dataset.solo) intro(b.dataset.solo); else if (b.id === 'chPrev' || b.id === 'chNext') { chapter = Math.max(0, Math.min(CHAPTERS - 1, chapter + (b.id === 'chNext' ? 1 : -1))); showMap(); } else if (b.id === 'gear') settings(false); else if (b.id === 'exit') leave(); });
 function leave() { window.close(); setTimeout(() => { location.href = '../../'; }, 120); }
 
 /* ---------- 卡片 ---------- */
@@ -34,9 +39,11 @@ function open(html, acts, onEsc) { card.innerHTML = html; card.onclick = e => { 
 const shut = () => { if (card.open) card.close(); };
 const btn = (act, label, alt) => `<button class="go${alt ? ' alt' : ''}" data-act="${act}">${label}</button>`;
 function intro(id) {
-  const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id], tips = [t('how_' + L.mode)];
-  if (L.rounds?.some(r => r.two)) tips[0] = t('how_two'); else if (L.rounds?.some(r => r.reverse)) tips[0] = t('how_reverse');
-  if (L.bombs) tips.push(t('how_bomb')); if (L.treasure) tips.push(t('how_layer'));
+  const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id], early = solo || id < 9, has = k => L.rounds?.some(r => r[k]), tips = [];
+  if (!solo) chapter = Math.floor(id / CHAPTER);
+  if (early) tips.push(t('how_' + L.mode));
+  for (const [on, k] of [[has('reverse'), 'how_reverse'], [has('two'), 'how_two'], [has('rotate'), 'how_rotate'], [L.ice, 'how_ice'], [L.locked, 'how_lock'], [L.turn, 'how_turn'], [early && L.bombs, 'how_bomb'], [early && L.treasure, 'how_layer']]) if (on) tips.push(t(k));
+  if (!tips.length) tips.push(t('how_' + L.mode));
   const need = [L.treasure && !solo && `${icon('chest')}${t('treasure')} ${L.treasure}`, L.defuse && `${icon('bomb')}${t('bombs')} ${L.defuse}`, L.moves && `${t('moves')} ${L.moves}`, L.rounds && `${t('round')} ${L.rounds.length}`, L.seconds && `${t('seconds')} ${L.seconds}`].filter(Boolean);
   const back = () => { shut(); if (!G) return; showMap(); };
   open(`<div class="top" data-mode="${L.mode}"><i>${icon(L.mode)}</i><b>${solo ? t(L.mode) : t('level', { n: id + 1 })}</b></div>${tips.map(x => `<p>${x}</p>`).join('')}<div class="need">${need.map(x => `<span>${x}</span>`).join('')}</div>${btn('go', t('start'))}${btn('back', t('map'), 1)}`, { go: () => { shut(); start(id); }, back }, back);
@@ -62,6 +69,7 @@ function hud(up) {
   if (L.mode === 'recall') chips.push(['round', `<b>${L.endless ? G.round + 1 : `${Math.min(G.round + 1, L.rounds.length)}/${L.rounds.length}`}</b><small>${t('round')}</small>`]);
   if (L.treasure && !G.solo) chips.push(['got', `${icon('chest')}<b>${G.got}/${L.treasure}</b>`, G.got >= L.treasure ? 'done' : '']);
   if (L.defuse) chips.push(['def', `${icon('bomb')}<b>${Math.min(G.def, L.defuse)}/${L.defuse}</b>`, G.def >= L.defuse ? 'done' : '']);
+  if (L.turn) chips.push(['turn', `<b>${L.turn - G.turn % L.turn}</b><small>${t('turnIn')}</small>`, L.turn - G.turn % L.turn === 1 ? 'low' : '']);
   chips.push(['score', `<b>${G.score.toLocaleString()}</b><small>${t('score')}</small>`]);
   $('#goals').innerHTML = chips.map(([k, h, c]) => `<span class="goal ${c || ''}${k === up ? ' up' : ''}">${h}</span>`).join('');
   $('#hearts').innerHTML = [1, 2, 3].map(n => `<svg class="${G.hearts >= n ? '' : 'off'}${up === 'heart' && n === G.hearts + 1 ? ' hit' : ''}"><use href="#i-heart"/></svg>`).join(''); $('#hearts').ariaLabel = t('hearts', { n: G.hearts });
@@ -76,7 +84,7 @@ async function start(id) {
   const solo = typeof id === 'string', L = solo ? CHALLENGES[id] : LEVELS[id];
   const me = G = { id, solo, L, hearts: 3, moves: L.moves, left: L.seconds, score: 0, got: 0, def: 0, turn: 0, round: 0, peeks: 1, phase: 'busy', combo: new Combo(), idle: 0 };
   $('#map').hidden = true; $('#game').hidden = false; $('#where').textContent = solo ? t(L.mode) : t('level', { n: id + 1 });
-  G.b = new Board({ ...L, seed: +q.get('seed') || Math.floor(Math.random() * 1e9) }); G.b.hide('mine', L.mine); G.b.hide('treasure', L.treasure);
+  G.b = new Board({ ...L, seed: +q.get('seed') || Math.floor(Math.random() * 1e9) }); G.b.hide('mine', L.mine); G.b.hide('treasure', L.treasure); G.b.lock(L.locked || 0); G.b.freeze(L.ice || 0);
   view.tweens = []; view.cover = 1; view.dim = 0; view.bind(G.b); hud(); comboBar(); pug('idle'); music('play'); say(t(L.treasure ? 'look' : 'watch'));
   const ok = async p => { const r = await p; if (G !== me) throw STOP; return r; };
   me.ok = ok;
@@ -117,6 +125,7 @@ async function recall() {
     sfx.chest(); say(t('right'), 'happy', 1200); G.score += 60 * r.len; hud('score'); await ok(view.wait(750));
   }
   if (L.treasure) await dig();
+  if (!L.endless) G.score += G.hearts * 100;
   end(true);
 }
 async function dig() {
@@ -142,9 +151,11 @@ function resolve(cells, how, make, chain = 1) {
   if (r.gone.length >= 7) view.kick(.35);
   for (const i of r.treasures) { G.got++; view.art2(i, 0, 2.2); view.say(i, t('found'), '#ffe07a', .9); sfx.chest(); }
   for (const i of r.disarmed) view.say(i, t('disarm'), '#8ff0c4', .8);
+  for (const i of r.unlocked) { view.say(i, t('unlocked'), '#8fe3ff', .8); view.ring(i, '#8fe3ff'); sfx.power(); }
+  for (const i of r.thawed) { view.burst(i, '#dff6ff', 6); view.ring(i, '#dff6ff', .9); }
   for (const i of r.defused) { G.def++; view.say(i, t('defuse'), '#8ff0c4', .9); view.ring(i, '#8ff0c4'); sfx.power(); }
   for (const i of r.mines) { if (hot) { view.say(i, t('disarm'), '#8ff0c4', .8); continue; } boom(i); view.say(i, t('mine'), '#ff8ba0'); G.hearts--; hud('heart'); }
-  if (r.mines.length && !hot) say(t('mine'), 'sad', 1500); else if (r.treasures.length) say(t('found'), 'celebrate', 1500); else if (r.defused.length) say(t('defuse'), 'happy');
+  if (r.mines.length && !hot) say(t('mine'), 'sad', 1500); else if (r.treasures.length) say(t('found'), 'celebrate', 1500); else if (r.unlocked.length) say(t('unlock'), 'happy'); else if (r.defused.length) say(t('defuse'), 'happy');
   hud(r.treasures.length ? 'got' : r.defused.length ? 'def' : r.mines.length ? 'heart' : 'score');
   return { r, anim: view.pop(r.gone, how === 'power' ? cells.from ?? at : null).then(() => make && view.born(make.i)) };
 }
@@ -159,22 +170,24 @@ async function act(kind, a, z) {
   try {
     let color = null;
     if (kind === 'swap') {
-      if (!b.canSwap(a, z)) { sfx.wrong(); if (b.cells[a]?.k !== 'bomb' && b.cells[z]?.k !== 'bomb') await ok(view.swap(a, z, true)); else view.nope([a]); return idle(); }
+      if (!b.canSwap(a, z)) { sfx.wrong(); if (![a, z].some(i => b.cells[i]?.k === 'bomb' || b.cells[i]?.ice)) await ok(view.swap(a, z, true)); else view.nope([a]); return idle(); }
       sfx.tap(); spend(); await ok(view.swap(a, z)); b.swap(a, z); const P = [z, a].filter(i => POWER[b.cells[i]?.k]);
       if (P.length) { color = P.map(i => b.cells[i === a ? z : a].c).find(c => c >= 0) ?? null; await fire(P, color); }
       else await ok(Promise.all(b.matches([z, a]).map(m => { color = m.c; return resolve(m.cells, 'own', m.make).anim; })));
     } else if (kind === 'power') { spend(); await fire([a]); }
-    else { const cells = b.group(a); if (cells.length < 2) { view.nope([a]); sfx.wrong(); return idle(); } color = b.cells[a].c; const k = Board.tapPower(cells.length, b.rand); view.press(a); spend(); await ok(resolve([a, ...cells.filter(i => i !== a)], 'own', k && { k, i: a }).anim); }
+    else { const cells = b.group(a); if (cells.length < TAP_MIN) { view.nope(cells.length ? cells : [a]); say(t(b.cells[a].ice ? 'how_ice' : 'few')); sfx.wrong(); return idle(); } color = b.cells[a].c; const k = Board.tapPower(cells.length, b.rand); view.press(a); spend(); await ok(resolve([a, ...cells.filter(i => i !== a)], 'own', k && { k, i: a }).anim); }
     if (G.combo.hit(color)) { sfx.frenzy(); music('hot'); say(t('frenzy'), 'celebrate', 2500); buzz([30, 30, 30, 30, 60]); view.kick(.6); view.say(b.at(b.side >> 1, b.side >> 1), t('frenzy'), '#ffd24a', 1.5); }
     comboBar(); G.turn++; await settle();
+    if (L.turn && G.turn % L.turn === 0 && !cleared()) { say(t('turned')); await ok(view.wait(200)); await ok(view.rotate(() => b.rotate())); hud('turn'); }
     if (L.bombs && G.turn % L.bombs.every === 0 && b.cells.filter(c => c.k === 'bomb').length < L.bombs.max) { const old = view.board.cells.map(c => c.id), i = b.addBomb(L.bombs.seconds); if (i >= 0) { view.sprites.delete(old[i]); view.born(i); say(t('how_bomb')); sfx.tick(); } }
     await check();
   } catch (e) { if (e !== STOP) throw e; }
 }
+const cleared = () => !G.solo && G.got >= G.L.treasure && G.def >= (G.L.defuse || 0);
 async function check() {
   const { b, L, ok } = G;
   if (G.hearts <= 0) return end(false, 'lose_hearts');
-  if (!G.solo && G.got >= L.treasure && G.def >= (L.defuse || 0)) { G.score += G.moves * 150 + G.hearts * 100; return end(true); }
+  if (cleared()) { G.score += G.moves * 150 + G.hearts * 100; return end(true); }
   if (L.moves != null && G.moves <= 0) return end(false, 'lose_moves');
   if (L.seconds && G.left <= 0) return end(true);
   if (G.solo && !b.under.includes('treasure')) { b.under.fill(null); b.hide('mine', L.mine); b.hide('treasure', L.treasure); say(t('look')); await preview(3, true); }
@@ -214,6 +227,7 @@ function choosePoint(i) {
   if (G.phase !== 'idle') return;
   const c = G.b.cells[i]; view.hintCells = null; view.dirty = true;
   if (c.k === 'bomb') return view.nope([i]);
+  if (c.ice) { view.nope([i]); sfx.wrong(); say(t('how_ice')); return; }
   if (G.L.mode === 'tap') return act(POWER[c.k] ? 'power' : 'group', i);
   if (view.sel >= 0 && view.sel !== i && G.b.near(i).includes(view.sel)) return act('swap', view.sel, i);
   if (view.sel === i) { view.sel = -1; return POWER[c.k] ? act('power', i) : undefined; }

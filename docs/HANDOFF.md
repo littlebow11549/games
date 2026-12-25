@@ -1,6 +1,6 @@
 # 專案交接入口
 
-[四款正式遊戲設計系統與遊戲中心規格（另列巴哥星晶隊候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)
+[四款正式遊戲設計系統與遊戲中心規格（另列衝啊小巴隊長候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)
 
 [所有專案共用的技能庫已獨立，新任務先讀](handoffs/2026-12-24-library-shared-skill-library.md)
 [全遊戲｜資料夾結構統一、未使用圖歸檔與無損瘦身](handoffs/2026-12-24-asset-layout.md)
@@ -1049,3 +1049,4 @@
 - [2026-12-25: 無盡之戰 3-1 雷暴浮城迷宮，已合併上線](handoffs/2026-12-25-endless-war-3-1.md)。迴音碑、列車、市集守護獸已換成 Blender 程式建模的正式模型（`js/world/storm-models.js`，載入失敗會保留原造型）；「雷暴前線」、按住提示與互動鈕改用全遊戲同一套介面樣式。AR-068 只剩環境音。手機橫放時迷宮仍要求轉回直式，待使用者決定。
 
 - 2026-12-25：記憶水晶重製定名「衝啊小巴隊長」，副標「宇宙魔幻水晶篇」。前者是系列名，之後會做更多題材，只換副標。取代暫名「巴哥星晶隊」。樣本網址與存檔不變；字標需求見 [AR-067](art-requests/2026-12-24_pug-crystal-crew-lettering.md)，先做繁中代表樣。英文主標定為「Captain Pug!」（已告知使用者有同名童書系列，使用者決定維持；商標未查）。日文名為暫定。
+- 2026-12-25：[衝啊小巴隊長 60 關](../01_memory_crash/crew/PLAN.md)，點擊抵銷改為至少三顆相連。[勇氣超人 1-1 新視角未完成進度](handoffs/2026-12-25-brave-guy-new-view.md)。新需求單 [AR-069](art-requests/2026-12-25_event-games-fixes.md)。

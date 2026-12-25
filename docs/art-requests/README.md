@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-069 抽獎遊戲補件：字標、音樂、慶祝動作、挖寶提示](2026-12-25_event-games-fixes.md)
+
 [AR-068 無盡之戰 3-1 雷暴浮城環境音（模型已完成）](2026-12-25_endless-war_stormfloat.md)
 
 [AR-067 衝啊小巴隊長：宇宙魔幻水晶篇 Logo 與藝術字（可以開工）](2026-12-24_pug-crystal-crew-lettering.md)

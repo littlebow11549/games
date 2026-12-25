@@ -1,4 +1,6 @@
 // 盤面規則。cells[i] = { id, c: 顏色, k: 道具或炸彈種類 }；under[i] 是蓋在格子底下的物件，不隨水晶掉落。
+// 點擊抵銷至少要幾顆相連才消得掉
+export const TAP_MIN = 3;
 export const POWER = { row: 1, col: 1, blast: 1, color: 1 };
 
 export function rng(seed) {
@@ -43,11 +45,18 @@ export class Board {
     };
     for (let k = 0; k < count; k++) if (!put(true)) put(false);
   }
+  // 冰封：不能點也不能換，旁邊消除一次才解凍。上鎖的寶物要在同一格消兩次。
+  freeze(count) {
+    const free = [...this.cells.keys()];
+    while (count > 0 && free.length) { const i = free.splice(this.int(free.length), 1)[0], g = this.cells[i]; if (this.near(i).some(j => this.cells[j].ice)) continue; g.ice = true; if (this.hint()) count--; else g.ice = false; }
+  }
+  lock(count) { const at = [...this.under.keys()].filter(i => this.under[i] === 'treasure'); while (count-- > 0 && at.length) this.under[at.splice(this.int(at.length), 1)[0]] = 'locked'; }
+  free(i) { const g = this.cells[i]; return g && g.c >= 0 && !g.ice ? g.c : -1; }
 
   group(i) {
-    const c = this.cells[i]?.c; if (c == null || c < 0) return [];
+    const c = this.free(i); if (c < 0) return [];
     const seen = new Set([i]), todo = [i];
-    while (todo.length) for (const j of this.near(todo.pop())) if (!seen.has(j) && this.cells[j]?.c === c) { seen.add(j); todo.push(j); }
+    while (todo.length) for (const j of this.near(todo.pop())) if (!seen.has(j) && this.free(j) === c) { seen.add(j); todo.push(j); }
     return [...seen];
   }
   runs() {
@@ -55,8 +64,8 @@ export class Board {
     const scan = (start, step) => {
       let from = 0;
       for (let p = 1; p <= S; p++) {
-        const c = this.cells[start + from * step]?.c;
-        if (p < S && c >= 0 && this.cells[start + p * step]?.c === c) continue;
+        const c = this.free(start + from * step);
+        if (p < S && c >= 0 && this.free(start + p * step) === c) continue;
         if (c >= 0 && p - from >= 3) out.push({ c, dir: step === 1 ? 'row' : 'col', cells: Array.from({ length: p - from }, (_, q) => start + (from + q) * step) });
         from = p;
       }
@@ -108,9 +117,12 @@ export class Board {
   }
   // how：'own' 玩家親手消除、'power' 道具、'chain' 掉落連鎖。只有 'own' 會踩到地雷。
   clear(cells, how, make) {
-    const out = { gone: [], treasures: [], mines: [], disarmed: [], defused: [], made: null };
+    const out = { gone: [], treasures: [], mines: [], disarmed: [], defused: [], thawed: [], unlocked: [], made: null };
     const set = new Set(cells);
-    for (const i of cells) for (const j of this.near(i)) if (this.cells[j]?.k === 'bomb') set.add(j);
+    for (const i of cells) for (const j of this.near(i)) {
+      if (this.cells[j]?.k === 'bomb') set.add(j);
+      if (this.cells[j]?.ice && !set.has(j)) { this.cells[j].ice = false; out.thawed.push(j); }
+    }
     for (const i of set) {
       const g = this.cells[i]; if (!g) continue;
       out.gone.push({ i, g });
@@ -118,6 +130,7 @@ export class Board {
       this.cells[i] = null;
       if (g.k === 'bomb') continue;
       if (this.under[i] === 'treasure') { out.treasures.push(i); this.under[i] = null; }
+      else if (this.under[i] === 'locked') { out.unlocked.push(i); this.under[i] = 'treasure'; }
       else if (this.under[i] === 'mine' && how !== 'chain') { (how === 'own' ? out.mines : out.disarmed).push(i); this.under[i] = null; }
     }
     if (make) { this.cells[make.i] = { id: this.nextId++, c: -1, k: make.k }; out.made = make; }
@@ -137,7 +150,7 @@ export class Board {
     return drops;
   }
   addBomb(seconds) {
-    const inner = [...Array(this.n).keys()].filter(i => this.cells[i] && !this.cells[i].k && this.near(i).every(j => this.cells[j]?.k !== 'bomb'));
+    const inner = [...Array(this.n).keys()].filter(i => this.cells[i] && !this.cells[i].k && !this.cells[i].ice && this.near(i).every(j => this.cells[j]?.k !== 'bomb'));
     if (!inner.length) return -1;
     const i = inner[this.int(inner.length)];
     this.cells[i] = { id: this.nextId++, c: -1, k: 'bomb', t: seconds, max: seconds }; return i;
@@ -145,7 +158,7 @@ export class Board {
   swap(a, b) { const t = this.cells[a]; this.cells[a] = this.cells[b]; this.cells[b] = t; }
   canSwap(a, b) {
     const A = this.cells[a], B = this.cells[b];
-    if (!A || !B || A.k === 'bomb' || B.k === 'bomb' || !this.near(a).includes(b)) return false;
+    if (!A || !B || A.k === 'bomb' || B.k === 'bomb' || A.ice || B.ice || !this.near(a).includes(b)) return false;
     if (POWER[A.k] || POWER[B.k]) return true;
     this.swap(a, b); const ok = this.runs().length > 0; this.swap(a, b); return ok;
   }
@@ -154,7 +167,7 @@ export class Board {
     for (let i = 0; i < this.n; i++) if (POWER[this.cells[i]?.k]) out.push({ type: 'power', cells: [i] });
     if (this.mode === 'tap') {
       const seen = new Set();
-      for (let i = 0; i < this.n; i++) if (!seen.has(i)) { const g = this.group(i); g.forEach(j => seen.add(j)); if (g.length > 1) out.push({ type: 'group', cells: g }); }
+      for (let i = 0; i < this.n; i++) if (!seen.has(i)) { const g = this.group(i); g.forEach(j => seen.add(j)); if (g.length >= TAP_MIN) out.push({ type: 'group', cells: g }); }
     } else for (let i = 0; i < this.n; i++) for (const j of [this.at(this.x(i) + 1, this.y(i)), this.at(this.x(i), this.y(i) + 1)]) {
       if (j < 0 || POWER[this.cells[i]?.k] || POWER[this.cells[j]?.k] || !this.canSwap(i, j)) continue;
       this.swap(i, j); const own = this.matches([i, j]).flatMap(m => m.cells); this.swap(i, j);
@@ -164,14 +177,14 @@ export class Board {
   }
   hint() { const m = this.moves(); return m.length ? m[0] : null; }
   shuffle() {
-    const spots = [...Array(this.n).keys()].filter(i => this.cells[i]?.c >= 0);
+    const spots = [...Array(this.n).keys()].filter(i => this.free(i) >= 0);
     for (let t = 0; t < 60; t++) {
       const gems = spots.map(i => this.cells[i]);
       for (let k = gems.length - 1; k > 0; k--) { const j = this.int(k + 1); [gems[k], gems[j]] = [gems[j], gems[k]]; }
       spots.forEach((i, k) => { this.cells[i] = gems[k]; });
       if (this.hint() && (this.mode !== 'swap' || !this.runs().length)) return true;
     }
-    this.cells.forEach((g, i) => { if (g?.c >= 0) this.cells[i] = null; });
+    for (const i of spots) this.cells[i] = null;
     for (const i of spots) { let g; do g = this.gem(); while (this.mode === 'swap' && this.wouldRun(i, g.c)); this.cells[i] = g; }
     return !!this.hint();
   }
