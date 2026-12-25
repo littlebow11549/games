@@ -1,9 +1,9 @@
 import * as T from '../../vendor/three/three.module.min.js';
 
 
-import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261225ev';
+import {loadPaintedDepth,applyPaintedDepth} from './painted-depth.js?v=20261225ew';
 
-import {paintedLightMap,lightPaintedTile,lightPaintedActors} from './painted-light.js?v=20261225ev';
+import {paintedLightMap,lightPaintedTile,lightPaintedActors} from './painted-light.js?v=20261225ew';
 
 const base=new URL('../../assets/runtime/stage-art/routes/',import.meta.url);
 const world=(p,m)=>({x:(p[0]/100-.5)*m.width,z:(p[1]/100-.5)*m.depth});
@@ -87,23 +87,23 @@ export function encounters(m){
 
 async function preparePolishArt(id) {
   if(id==='1-0'){
-    const a=await import('./dorm-threshold-polish.js?v=20261225ev');
+    const a=await import('./dorm-threshold-polish.js?v=20261225ew');
     return {load:a.loadDormThresholdCrop,apply:a.applyDormThresholdCrop};
   }
   if(id==='1-2'){
-    const a=await import('./court-passage-polish.js?v=20261225ev');
+    const a=await import('./court-passage-polish.js?v=20261225ew');
     return {load:a.loadCourtPassageCrop,apply:a.applyCourtPassageCrop};
   }
   if(id==='2-1'){
-    const a=await import('./forest-bridge-polish.js?v=20261225ev');
+    const a=await import('./forest-bridge-polish.js?v=20261225ew');
     return {load:a.loadForestBridgeCrop,apply:a.applyForestBridgeCrop,navigate:a.fitForestBridgeNavigation};
   }
   if(id==='3-4'){
-    const a=await import('./message-wall-floor-polish.js?v=20261225ev');
+    const a=await import('./message-wall-floor-polish.js?v=20261225ew');
     return {load:a.loadMessageWallFloorPolish,apply:a.applyMessageWallFloorPolish};
   }
   if(id==='3-5'){
-    const a=await import('./rooftop-ramp-polish.js?v=20261225ev');
+    const a=await import('./rooftop-ramp-polish.js?v=20261225ew');
     return {load:a.loadRooftopRampPolish,apply:a.applyRooftopRampPolish};
   }
   return null;

@@ -1,4 +1,4 @@
-import {loadStageAtlas} from './stage-textures.js?v=20261225ev';
+import {loadStageAtlas} from './stage-textures.js?v=20261225ew';
 // Original chibi environment art. Four 2×2 atlases; divide maps once, share across visits.
 const cv=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 function crop(img,j){
