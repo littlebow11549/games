@@ -1,0 +1,155 @@
+{
+  "idle": {
+    "duration": 4.0,
+    "frames_including_endpoint": 121,
+    "max_world_angle_degrees": {
+      "hips": 3.0,
+      "spine": 3.16,
+      "chest": 6.8,
+      "head": 4.62,
+      "ear.L": 6.75,
+      "ear.R": 5.1,
+      "foot.L": 0.0,
+      "foot.R": 0.0,
+      "Sword_Socket.R": 8.98
+    },
+    "max_world_height_change_m": {
+      "hips": 0.0,
+      "spine": 0.0,
+      "chest": 0.0,
+      "head": 0.0,
+      "ear.L": 0.0074,
+      "ear.R": 0.0074,
+      "foot.L": 0.0,
+      "foot.R": 0.0,
+      "Sword_Socket.R": 0.027
+    },
+    "min_world_height_change_m": {
+      "hips": -0.01,
+      "spine": -0.01,
+      "chest": -0.01,
+      "head": -0.01,
+      "ear.L": -0.0199,
+      "ear.R": -0.0199,
+      "foot.L": -0.0,
+      "foot.R": -0.0,
+      "Sword_Socket.R": -0.0347
+    },
+    "loop_endpoint_matrix_error": 0.0,
+    "ear_local_max_degrees": {
+      "ear.L": 3.79,
+      "ear.R": 3.79
+    },
+    "foot_ground_xz_drift_m": {
+      "foot.L": 0.0,
+      "foot.R": 0.0
+    }
+  },
+  "joy_big": {
+    "duration": 3.0,
+    "frames_including_endpoint": 91,
+    "max_world_angle_degrees": {
+      "hips": 12.0,
+      "spine": 23.12,
+      "chest": 25.67,
+      "head": 23.18,
+      "ear.L": 52.92,
+      "ear.R": 37.72,
+      "foot.L": 0.0,
+      "foot.R": 0.0,
+      "Sword_Socket.R": 121.49
+    },
+    "max_world_height_change_m": {
+      "hips": 0.3199,
+      "spine": 0.3199,
+      "chest": 0.3156,
+      "head": 0.3107,
+      "ear.L": 0.2849,
+      "ear.R": 0.3103,
+      "foot.L": 0.3379,
+      "foot.R": 0.3379,
+      "Sword_Socket.R": 0.7413
+    },
+    "min_world_height_change_m": {
+      "hips": -0.077,
+      "spine": -0.077,
+      "chest": -0.0843,
+      "head": -0.0918,
+      "ear.L": -0.1118,
+      "ear.R": -0.0928,
+      "foot.L": -0.0,
+      "foot.R": -0.0,
+      "Sword_Socket.R": -0.1794
+    },
+    "loop_endpoint_matrix_error": 0.0,
+    "ear_local_max_degrees": {
+      "ear.L": 32.58,
+      "ear.R": 32.58
+    },
+    "foot_ground_xz_drift_m": {
+      "foot.L": 0.0,
+      "foot.R": 0.0
+    }
+  },
+  "slash": {
+    "duration": 1.0,
+    "frames_including_endpoint": 31,
+    "max_world_angle_degrees": {
+      "hips": 21.0,
+      "spine": 22.47,
+      "chest": 53.7,
+      "head": 27.52,
+      "ear.L": 33.58,
+      "ear.R": 50.4,
+      "foot.L": 0.0,
+      "foot.R": 0.0,
+      "Sword_Socket.R": 133.02
+    },
+    "max_world_height_change_m": {
+      "hips": 0.0,
+      "spine": 0.0,
+      "chest": 0.0,
+      "head": 0.0,
+      "ear.L": 0.0,
+      "ear.R": 0.0,
+      "foot.L": 0.0,
+      "foot.R": 0.0,
+      "Sword_Socket.R": 0.1814
+    },
+    "min_world_height_change_m": {
+      "hips": -0.0385,
+      "spine": -0.0385,
+      "chest": -0.0408,
+      "head": -0.0435,
+      "ear.L": -0.0436,
+      "ear.R": -0.0734,
+      "foot.L": -0.0,
+      "foot.R": -0.0,
+      "Sword_Socket.R": 0.0
+    },
+    "loop_endpoint_matrix_error": 0.0,
+    "ear_local_max_degrees": {
+      "ear.L": 24.62,
+      "ear.R": 24.62
+    },
+    "foot_ground_xz_drift_m": {
+      "foot.L": 0.0,
+      "foot.R": 0.0
+    },
+    "contact_frame": 6,
+    "contact_time_s": 0.2,
+    "chest_rotation_at_contact_deg": 53.7,
+    "sword_socket_at_contact": [
+      -0.27667314463533715,
+      0.4177471311344956,
+      -0.2565163591184131
+    ]
+  },
+  "assets": {
+    "glb_sha256": "8d7acf983465bf2e554255fe2ea16e1069e3f006c103358a334ebc7f73d9c1f8",
+    "size_bytes": 16682552,
+    "skin_bones": 25,
+    "triangulated_faces": 23126,
+    "transmission_extension_present": false
+  }
+}
