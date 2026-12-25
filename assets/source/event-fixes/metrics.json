@@ -1,0 +1,88 @@
+{
+  "lucky_wheel_title-zh.png": {
+    "title": "幸運轉盤",
+    "source": "hub_lucky_zh.png",
+    "source_git_blob_sha": "4bc8699ce9bf3fb7a80a6234612f02110331a9a5",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "crop_px": [
+      118,
+      222,
+      1419,
+      803
+    ],
+    "scale_ratio": 0.7710843373493976,
+    "size": [
+      1380,
+      480
+    ],
+    "mode": "RGBA",
+    "alpha0_pixels": 358682,
+    "alpha0_pct": 54.14885265700483,
+    "alpha_min_max": [
+      0,
+      255
+    ],
+    "alpha_bbox": [
+      192,
+      18,
+      1187,
+      461
+    ],
+    "visible_alpha16_bbox": [
+      194,
+      23,
+      1185,
+      458
+    ],
+    "canvas_border_alpha_max": 0,
+    "visible_width_at_230_px": 165.16666666666666,
+    "visible_height_at_230_px": 72.5,
+    "sha256": "6676d01a46dcffceaae5f49f5de922b00aa5565a09b98f38c7d49c83abc2588a"
+  },
+  "christmas_star_title-zh.png": {
+    "title": "聖誕星願",
+    "source": "hub_christmas_zh_v2.png",
+    "source_git_blob_sha": "deeb12ef4e1a8a13de92e67a360ec626241187c0",
+    "source_size": [
+      1536,
+      1024
+    ],
+    "crop_px": [
+      12,
+      226,
+      1524,
+      742
+    ],
+    "scale_ratio": 0.8682170542635659,
+    "size": [
+      1380,
+      480
+    ],
+    "mode": "RGBA",
+    "alpha0_pixels": 270579,
+    "alpha0_pct": 40.84827898550725,
+    "alpha_min_max": [
+      0,
+      255
+    ],
+    "alpha_bbox": [
+      37,
+      19,
+      1341,
+      461
+    ],
+    "visible_alpha16_bbox": [
+      40,
+      23,
+      1339,
+      458
+    ],
+    "canvas_border_alpha_max": 0,
+    "visible_width_at_230_px": 216.5,
+    "visible_height_at_230_px": 72.5,
+    "sha256": "4d3cfc2f755e6f2aa9be52b5db8da6c7fca6230ce770108cd2e5a2cb8cea95f5"
+  }
+}

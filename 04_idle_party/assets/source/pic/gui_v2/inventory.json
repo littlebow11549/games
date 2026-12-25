@@ -1,0 +1,990 @@
+{
+  "board": {
+    "filename": "star-journey_gui_board_v1.png",
+    "dimensions": [
+      2720,
+      2076
+    ],
+    "arrangement": "6 columns × 2 rows"
+  },
+  "pages": {
+    "01": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "登入",
+      "art_crops": [
+        {
+          "source": "01.webp",
+          "crop_css": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            0,
+            390,
+            844
+          ]
+        }
+      ]
+    },
+    "02": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "旅途戰鬥",
+      "art_crops": [
+        {
+          "source": "02.webp",
+          "crop_css": [
+            8,
+            3,
+            71,
+            43
+          ],
+          "placement_css": [
+            19,
+            48,
+            80,
+            90
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            183,
+            6,
+            213,
+            37
+          ],
+          "placement_css": [
+            103,
+            53,
+            130,
+            80
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            245,
+            6,
+            282,
+            37
+          ],
+          "placement_css": [
+            194,
+            53,
+            221,
+            80
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            309,
+            6,
+            341,
+            37
+          ],
+          "placement_css": [
+            286,
+            53,
+            313,
+            80
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            0,
+            145,
+            390,
+            485
+          ],
+          "placement_css": [
+            18,
+            145,
+            372,
+            453
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            8,
+            595,
+            96,
+            658
+          ],
+          "placement_css": [
+            21,
+            529,
+            99,
+            608
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            17,
+            726,
+            46,
+            755
+          ],
+          "placement_css": [
+            25,
+            690,
+            45,
+            710
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            103,
+            595,
+            191,
+            658
+          ],
+          "placement_css": [
+            110,
+            529,
+            188,
+            608
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            112,
+            726,
+            141,
+            755
+          ],
+          "placement_css": [
+            114,
+            690,
+            134,
+            710
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            198,
+            595,
+            286,
+            658
+          ],
+          "placement_css": [
+            199,
+            529,
+            277,
+            608
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            207,
+            726,
+            236,
+            755
+          ],
+          "placement_css": [
+            203,
+            690,
+            223,
+            710
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            293,
+            595,
+            381,
+            658
+          ],
+          "placement_css": [
+            288,
+            529,
+            366,
+            608
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            302,
+            726,
+            331,
+            755
+          ],
+          "placement_css": [
+            292,
+            690,
+            312,
+            710
+          ]
+        },
+        {
+          "source": "02.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "03": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "角色編隊",
+      "art_crops": [
+        {
+          "source": "03.webp",
+          "crop_css": [
+            245,
+            3,
+            383,
+            36
+          ],
+          "placement_css": [
+            255,
+            53,
+            364,
+            79
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            3,
+            36,
+            387,
+            191
+          ],
+          "placement_css": [
+            18,
+            101,
+            372,
+            257
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            17,
+            271,
+            93,
+            329
+          ],
+          "placement_css": [
+            22,
+            320,
+            98,
+            367
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            112,
+            271,
+            188,
+            329
+          ],
+          "placement_css": [
+            112,
+            320,
+            188,
+            367
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            205,
+            271,
+            281,
+            329
+          ],
+          "placement_css": [
+            202,
+            320,
+            278,
+            367
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            298,
+            271,
+            374,
+            329
+          ],
+          "placement_css": [
+            292,
+            320,
+            368,
+            367
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            14,
+            560,
+            96,
+            702
+          ],
+          "placement_css": [
+            23,
+            584,
+            105,
+            724
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            108,
+            560,
+            190,
+            702
+          ],
+          "placement_css": [
+            110,
+            584,
+            192,
+            724
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            202,
+            560,
+            284,
+            702
+          ],
+          "placement_css": [
+            197,
+            584,
+            279,
+            724
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            296,
+            560,
+            378,
+            702
+          ],
+          "placement_css": [
+            284,
+            584,
+            366,
+            724
+          ]
+        },
+        {
+          "source": "03.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "04": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "招募",
+      "art_crops": [
+        {
+          "source": "04.webp",
+          "crop_css": [
+            12,
+            110,
+            378,
+            278
+          ],
+          "placement_css": [
+            18,
+            151,
+            372,
+            300
+          ]
+        },
+        {
+          "source": "04.webp",
+          "crop_css": [
+            12,
+            449,
+            190,
+            493
+          ],
+          "placement_css": [
+            18,
+            444,
+            190,
+            486
+          ]
+        },
+        {
+          "source": "04.webp",
+          "crop_css": [
+            199,
+            449,
+            377,
+            493
+          ],
+          "placement_css": [
+            196,
+            444,
+            368,
+            486
+          ]
+        },
+        {
+          "source": "04.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "05": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "限定招募",
+      "art_crops": [
+        {
+          "source": "05.webp",
+          "crop_css": [
+            12,
+            110,
+            378,
+            278
+          ],
+          "placement_css": [
+            18,
+            151,
+            372,
+            300
+          ]
+        },
+        {
+          "source": "05.webp",
+          "crop_css": [
+            12,
+            449,
+            190,
+            493
+          ],
+          "placement_css": [
+            18,
+            444,
+            190,
+            486
+          ]
+        },
+        {
+          "source": "05.webp",
+          "crop_css": [
+            199,
+            449,
+            377,
+            493
+          ],
+          "placement_css": [
+            196,
+            444,
+            368,
+            486
+          ]
+        },
+        {
+          "source": "05.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "06": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "商店",
+      "art_crops": [
+        {
+          "source": "12.webp",
+          "crop_css": [
+            12,
+            69,
+            378,
+            245
+          ],
+          "placement_css": [
+            18,
+            101,
+            372,
+            271
+          ]
+        },
+        {
+          "source": "06.webp",
+          "crop_css": [
+            20,
+            592,
+            98,
+            670
+          ],
+          "placement_css": [
+            24,
+            562,
+            90,
+            631
+          ]
+        },
+        {
+          "source": "06.webp",
+          "crop_css": [
+            20,
+            698,
+            98,
+            770
+          ],
+          "placement_css": [
+            24,
+            648,
+            90,
+            717
+          ]
+        },
+        {
+          "source": "06.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "07": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "武裝",
+      "art_crops": [
+        {
+          "source": "07.webp",
+          "crop_css": [
+            24,
+            86,
+            88,
+            156
+          ],
+          "placement_css": [
+            25,
+            110,
+            88,
+            173
+          ]
+        },
+        {
+          "source": "07.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "08": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "養成",
+      "art_crops": [
+        {
+          "source": "08.webp",
+          "crop_css": [
+            3,
+            45,
+            386,
+            266
+          ],
+          "placement_css": [
+            18,
+            101,
+            372,
+            302
+          ]
+        },
+        {
+          "source": "08.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "09": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "圖鑑",
+      "art_crops": [
+        {
+          "source": "09.webp",
+          "crop_css": [
+            12,
+            104,
+            128,
+            219
+          ],
+          "placement_css": [
+            21,
+            140,
+            128,
+            247
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            137,
+            104,
+            253,
+            219
+          ],
+          "placement_css": [
+            140,
+            140,
+            247,
+            247
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            262,
+            104,
+            378,
+            219
+          ],
+          "placement_css": [
+            259,
+            140,
+            366,
+            247
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            12,
+            317,
+            128,
+            432
+          ],
+          "placement_css": [
+            21,
+            336,
+            128,
+            443
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            12,
+            542,
+            128,
+            657
+          ],
+          "placement_css": [
+            21,
+            551,
+            128,
+            658
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            137,
+            542,
+            253,
+            657
+          ],
+          "placement_css": [
+            140,
+            551,
+            247,
+            658
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            262,
+            542,
+            378,
+            657
+          ],
+          "placement_css": [
+            259,
+            551,
+            366,
+            658
+          ]
+        },
+        {
+          "source": "09.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "10": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "驛站",
+      "art_crops": [
+        {
+          "source": "10.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "11": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "遠征",
+      "art_crops": [
+        {
+          "source": "11.webp",
+          "crop_css": [
+            0,
+            57,
+            390,
+            310
+          ],
+          "placement_css": [
+            18,
+            101,
+            372,
+            311
+          ]
+        },
+        {
+          "source": "11.webp",
+          "crop_css": [
+            17,
+            552,
+            274,
+            629
+          ],
+          "placement_css": [
+            18,
+            520,
+            274,
+            581
+          ]
+        },
+        {
+          "source": "11.webp",
+          "crop_css": [
+            17,
+            638,
+            274,
+            715
+          ],
+          "placement_css": [
+            18,
+            588,
+            274,
+            649
+          ]
+        },
+        {
+          "source": "11.webp",
+          "crop_css": [
+            17,
+            727,
+            274,
+            770
+          ],
+          "placement_css": [
+            18,
+            656,
+            274,
+            717
+          ]
+        },
+        {
+          "source": "11.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    },
+    "12": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "label": "每日",
+      "art_crops": [
+        {
+          "source": "12.webp",
+          "crop_css": [
+            12,
+            69,
+            378,
+            245
+          ],
+          "placement_css": [
+            25,
+            109,
+            365,
+            273
+          ]
+        },
+        {
+          "source": "12.webp",
+          "crop_css": [
+            0,
+            771,
+            390,
+            844
+          ],
+          "placement_css": [
+            0,
+            737,
+            390,
+            810
+          ]
+        }
+      ]
+    }
+  }
+}
