@@ -3,7 +3,7 @@ import {Path} from '../../vendor/three/three.module.min.js';
 
 export const mapScale=.063, pitch=.72;
 export function mapPoint(x,y) { return {x:(x-561)*mapScale,z:(y-770)*mapScale/pitch}; }
-const bellBase = {...mapPoint(656,1005),r:.62};
+export const bellBase = {...mapPoint(656,1005),r:.62};
 const outline = new Path();
 outline.moveTo(523,1348);
 outline.lineTo(593,1348);outline.lineTo(593,1133);
@@ -34,7 +34,7 @@ garden.lineTo(779,801);
 garden.bezierCurveTo(803,831,778,866,743,902);
 garden.quadraticCurveTo(700,947,674,977);
 garden.bezierCurveTo(600,948,485,932,435,1016);
-const routeRings=[outline,garden].map(path=>path.getPoints(10).slice(0,-1).map(p=>{
+export const routeRings=[outline,garden].map(path=>path.getPoints(10).slice(0,-1).map(p=>{
   const q=mapPoint(p.x,p.y);return {x:q.x,y:q.z};
 }));
 const routeEdges = routeRings.flatMap(ring=>ring.map((a,i)=> {
