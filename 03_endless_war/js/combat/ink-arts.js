@@ -1,5 +1,5 @@
 // 各角色招式、合力技與敵人的疊加特效編排；元件與繪製在 ink-fx.js。
-import { InkFx, INK, inkPal } from './ink-fx.js';
+import { InkFx, INK, inkPal, circleOn } from './ink-fx.js';
 
 const TAU = Math.PI * 2;
 /** 聖印圖樣：各角色守護獸一款，對應 ink-fx.js 的 SIGIL。 */
@@ -269,7 +269,7 @@ export class InkArts extends InkFx {
   }
 
   // ---------- 大招與合力技 ----------
-  guardian(id, x, z, r = 4.6, at = 0) { this.sigil(inkPal(id), x, z, r, 1.7, { at }); }
+  guardian(id, x, z, r = 4.6, at = 0) { this.sigil(inkPal(id), x, z, r, 1.7, { at, ...(id === 'weiyan' && circleOn() ? { dir: { x: 0, z: -1 }, misc: [1.7 / .9, motif('fire'), 1, 0] } : {}) }); }
   ultimate(b, foes) {
     if (this.reduce()) return false;
     const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));
