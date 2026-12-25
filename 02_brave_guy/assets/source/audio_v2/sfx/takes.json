@@ -32,7 +32,10 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   },
   "transform_done": {
     "title": "勇氣超人｜變身完成",
@@ -67,7 +70,10 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   },
   "quake": {
     "title": "勇氣超人｜氣功震地",
@@ -102,6 +108,85 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
+  },
+  "beam_loop": {
+    "title": "勇氣超人｜光束持續",
+    "prompt": "SEAMLESS LOOP of one sustained magical plasma beam firing. Thick steady buzzing electric current, stable synthetic E-minor-compatible resonant tone, fine electrical crackle, rushing energy. No initial charge or click, no ending release, repeated attack, pulse, percussion, music, speech or vocals. Near-constant level from start to end; designed to extract a 2.60-second looping segment with inaudible join.",
+    "key": "Em",
+    "loop": true,
+    "ids": [
+      "fc65fdc8-4fde-4b74-8497-56f016f93404",
+      "71033bd2-cb29-437b-8f74-a15fd0f4e835"
+    ],
+    "urls": [
+      "https://suno.com/song/fc65fdc8-4fde-4b74-8497-56f016f93404",
+      "https://suno.com/song/71033bd2-cb29-437b-8f74-a15fd0f4e835"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:12:25Z",
+    "target_duration_s": 2.6,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 4.96,
+        "source_status": "complete",
+        "qa": "Continuous buzz but includes charge and release; stable middle only ~2s; no confirmed 2.6s loop.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 5.4,
+        "source_status": "complete",
+        "qa": "Stable continuous electrical beam, no start/end transient; 0–2.60s potential candidate, no verified waveform seam.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
+  },
+  "dodge_perfect": {
+    "title": "勇氣超人｜完美閃避",
+    "prompt": "ONE dry isolated action game sound effect, target 0.60 seconds. A brief tightly focused backwards suction whoosh that draws time inward, bright crystalline overtone flicker at its apex, short sharp airy release to silence. Fast and satisfying, sleek anime-style timing cue, not a musical jingle or beep, no drum, no voice, no music bed, no long tail. Keep the full swoop in roughly 0.6 seconds.",
+    "key": "Em",
+    "loop": false,
+    "ids": [
+      "2a63e05b-2a5b-4e0c-b7f9-dca8eb6fa843",
+      "fe11c0c4-cbc2-421c-a920-e2085606177a"
+    ],
+    "urls": [
+      "https://suno.com/song/2a63e05b-2a5b-4e0c-b7f9-dca8eb6fa843",
+      "https://suno.com/song/fe11c0c4-cbc2-421c-a920-e2085606177a"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:12:19Z",
+    "target_duration_s": 0.6,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 2,
+        "source_status": "complete",
+        "qa": "Reverse-suction whoosh, bright flicker and airy release. 0–0.60s suggested trim.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 2,
+        "source_status": "complete",
+        "qa": "Short metallic swoosh (~0.25s), reverse lead-in absent; inferior.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   }
 }
