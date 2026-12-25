@@ -1,0 +1,65 @@
+{
+  "image_height": 420,
+  "card_size": "340x528",
+  "note": "Concept design, not runtime tested. Compared with approved art and at visual review scale.",
+  "hero_protected": {
+    "final": "SHA256=b820cf2cdb9e81a6965133e471a9bd61a63cf4ad1ba5daf75c4746ff9ec908cd",
+    "source": "SHA256=b820cf2cdb9e81a6965133e471a9bd61a63cf4ad1ba5daf75c4746ff9ec908cd",
+    "equal": true,
+    "page": "01"
+  },
+  "source_filters": 8,
+  "outputs": [
+    {
+      "width": 3000,
+      "file": "assets/source/pic/gui_v2/AR082_before_after.png",
+      "sha256": "FD3E5BC30B1E30DD33FB0F3BA96A7BE6274DE1E11D08D03A876853E3D90B14AF",
+      "height": 1138
+    },
+    {
+      "width": 780,
+      "file": "assets/source/pic/gui_v2/game-center_gui_01.png",
+      "sha256": "AD6734922F6721C6E9CD66160999706656E013A89D732679D267208EA20FB984",
+      "height": 1688
+    },
+    {
+      "width": 780,
+      "file": "assets/source/pic/gui_v2/game-center_gui_02.png",
+      "sha256": "B5E6715EC794719985EF29210905CDB82619179221846BC5DE9CB9F7E3E20D20",
+      "height": 1688
+    },
+    {
+      "width": 780,
+      "file": "assets/source/pic/gui_v2/game-center_gui_03.png",
+      "sha256": "70D4E33133715D520DA63C37A34CF437903D0C9CC3C476E852C2DE1AF0239BFA",
+      "height": 1688
+    },
+    {
+      "width": 1500,
+      "file": "assets/source/pic/gui_v2/game-center_gui_board_v1.png",
+      "sha256": "78499BDA1C82453179F12B069832DCC7A82D5FD4B90341B42360F5F86F8E2B74",
+      "height": 1138
+    },
+    {
+      "width": 977,
+      "file": "assets/source/pic/gui_v2/ar082-native/game-center_gui_01_native.png",
+      "sha256": "95B27622D47A9CE818F732577B5FB0EF80932E89A696FC4570E21B69ECFC50FE",
+      "height": 1610
+    },
+    {
+      "width": 977,
+      "file": "assets/source/pic/gui_v2/ar082-native/game-center_gui_02_native.png",
+      "sha256": "9E6C6745C50FC1B9B8E79C8F90246079FED39596B9A82EA8741EDE2306AAFE7D",
+      "height": 1610
+    },
+    {
+      "width": 977,
+      "file": "assets/source/pic/gui_v2/ar082-native/game-center_gui_03_native.png",
+      "sha256": "A5996159A3109A5073111B9862515258A1F8FD04CDD95FD41E1BCA9ABF83058E",
+      "height": 1610
+    }
+  ],
+  "board": "3 columns",
+  "card_count": 10,
+  "footer_height": 108
+}
