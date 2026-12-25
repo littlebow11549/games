@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
-import {ImpactFeel,LEVELS} from '../js/glow/impact-feel.js?v=20261225it';
-import {dressGlow,palOf} from '../js/glow/glow-dress.js?v=20261225it';
-import {lighten} from '../js/glow/blend.js?v=20261225it';
-import {CourageArts,TIERS,glowOn} from '../js/glow/courage-arts.js?v=20261225it';
+import {ImpactFeel,LEVELS} from '../js/glow/impact-feel.js?v=20261225lt';
+import {dressGlow,palOf} from '../js/glow/glow-dress.js?v=20261225lt';
+import {lighten} from '../js/glow/blend.js?v=20261225lt';
+import {CourageArts,TIERS,glowOn} from '../js/glow/courage-arts.js?v=20261225lt';
 
 const f={x:0,z:-1};
 const run=(g,sec)=>{for(let t=0;t<sec;t+=1/60)g.update(1/60);};

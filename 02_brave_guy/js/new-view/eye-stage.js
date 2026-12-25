@@ -3,15 +3,15 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261225it';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225it';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225it';
-import {traceOutline} from './outline.js?v=20261225it';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225it';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225it';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225it';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225it';
-import {EYE_THEMES} from './eye-themes.js?v=20261225it';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261225lt';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225lt';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225lt';
+import {traceOutline} from './outline.js?v=20261225lt';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225lt';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225lt';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225lt';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225lt';
+import {EYE_THEMES} from './eye-themes.js?v=20261225lt';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
@@ -227,7 +227,8 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
   scene.background=new T.Color(L.background);scene.fog=theme.fog?new T.Fog(theme.fog[0],theme.fog[1],theme.fog[2]):null;
   sun.color.set(L.sun);sun.intensity=L.sunIntensity??2.2;if(hemi)hemi.intensity=theme.hemi??.55;
   root.add(new T.HemisphereLight(L.fill,L.ground||L.background,L.fillIntensity??1.7));
-  for(const l of (L.practicals||[]).slice(0,low?1:3)){const b=new T.PointLight(l.color,l.intensity*(theme.lampPower??1),l.reach*1.25,2);b.position.set(l.x,l.y+DAIS,l.z);root.add(b);}
+  for(const l of (L.practicals||[]).slice(0,low?1:3)){const b=new T.PointLight(theme.lampTone??l.color,l.intensity*(theme.lampPower??1),l.reach*1.25,2);b.position.set(l.x,l.y+DAIS,l.z);root.add(b);}
+  if(theme.pools)lightPools(theme.pools,theme,placed,L.practicals||[],{root,own,keep,pivot,rect});
   scene.add(root);
   const undressFx=fx?dressFx(fx,{calm}):()=>{};
   const samples=fxSamples();samples.position.set(0,-40,0);root.add(samples);renderer.compile(root,camera,scene);samples.visible=false;
@@ -250,6 +251,22 @@ function dress({id,theme,data,props,game,ground,outdoor,scene,sun,camera,hero,fx
       for(const g of[...gltf.values(),...Object.values(kits)])freeModel(g);resetShared();
       hidden.forEach(o=>o.visible=true);scene.background=before.background;scene.fog=before.fog;sun.color.copy(before.color);sun.intensity=before.intensity;if(hemi)hemi.intensity=before.hemi;
     }};
+}
+
+// Warm light lying on the ground under every lamp: additive discs, one draw call.
+function lightPools(o,theme,placed,practicals,{root,own,keep,pivot,rect}){
+  const at=[];
+  for(const [,part,list] of theme.buildings||[])if(part==='lamp')for(const [x,z] of list)at.push([x,z,1]);
+  for(const p of placed)if(/lantern|lamp/.test(p.glb||''))at.push([p.x,p.z,1]);
+  for(const l of practicals)at.push([l.x,l.z,1]);
+  if(o.vault)for(const p of placed)if(/vault/.test(p.glb||''))for(const k of[2,1.5,1.1])at.push([p.x,p.z+(p.z<(rect[1]+rect[3])/2?2.2:-2.2),k]);
+  if(!at.length)return;
+  const m=keep(new T.ShaderMaterial({name:'Lamp pools',transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,uniforms:{tone:{value:new T.Color(o.color)},power:{value:o.power}},
+    vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 u;uniform vec3 tone;uniform float power;void main(){float r=length(u),k=pow(max(0.,1.-r),2.1),rays=.88+.12*cos(atan(u.y,u.x)*4.);gl_FragColor=vec4(tone*k*power*rays,1.);}'}));
+  const batch=new T.InstancedMesh(keep(new T.PlaneGeometry(2,2).rotateX(-PI/2)),m,at.length);batch.name='Lamp pools';
+  at.forEach(([x,z,k],i)=>{pivot.position.set(x,.022,z);pivot.rotation.set(0,i,0);pivot.scale.set(o.reach*k,1,o.reach*k);pivot.updateMatrix();batch.setMatrixAt(i,pivot.matrix);});
+  batch.renderOrder=2;batch.computeBoundingSphere();root.add(batch);own.push(batch);
 }
 
 // A basketball court painted flat: the long side runs along x.
