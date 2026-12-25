@@ -1,6 +1,6 @@
 # AR-069 抽獎遊戲補件：字標、音樂、慶祝動作、挖寶提示
 
-- 狀態：**第1項兩張繁中字標與第2項波特挖寶提示光已交付待套入活動；第3項配樂製作中**。第4項依序做代表姿勢
+- 狀態：**第1、2項原稿已交待套入；第3項音樂依新版音訊統合排後，第4項守衛代表姿勢製作中**。
 - 用途：遊戲中心的幸運轉盤、生存轉盤、聖誕星願、狗狗波特的驚喜。程式在 [cms_system 的 event](https://github.com/mootech-asia/cms_system/tree/main/event)
 - 原稿交到本 repo `assets/source/event-fixes/`，推 `claude/fervent-ride-4h0vjm`；套進活動由程式端處理
 
@@ -23,3 +23,5 @@
 
 
 2026-12-25 第2項：提交 `205a0a998882ae39b2dd5bd85e9ba988ddfef0f9`，遠端8檔確認。`assets/source/event-fixes/porters_surprise_dig_glint.png`：1024×768 真RGBA，4×3，12格各256×256，原創暖金地面透光與三顆小星，1.2秒循環，逐格不同，周期端點一致、四邊透明、無純白與十字星芒。`porters_surprise_dig_glint_source/` 附母稿腳本、原速3循環影片、GIF、QA與390px 庭園合成示意。工具：原創程序圖形、分層透明合成；已展示。實際CMS glint 仍是舊版交叉幾何，待 Claude 依 anchor (128,174)、建議實際51–56px接入，未改正式程式。
+
+2026-12-25 21:29–21:31 使用者新增 AR-092（必須 Suno 新音樂、Suno Sounds 新音效），又指定「先不生成」「這個排後面 而且我還要調整」。原程序音樂草稿未上 Git、不得採用作正式音訊，保留歷史對照；不以其他模型或程序合成替代。守衛動作屬視覺仍依先交關鍵姿勢。
