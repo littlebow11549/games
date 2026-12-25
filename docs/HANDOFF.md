@@ -1062,3 +1062,4 @@
 - 2026-12-25：全遊戲 GUI 升級開單 [AR-091 總表](art-requests/gui-2026/README.md)，一款一份（AR-077 到 AR-090），由 Kevin 製作；總覽板經使用者通過才做元件，接入後再拍實機板確認。
 - 2026-12-25：全遊戲音訊統合開單（第二版）[AR-092 總表](art-requests/audio-2026/README.md)，AR-093 到 AR-099 由 Kevin 製作；Suno 與使用者提供的音檔保留，其餘重做，見[交接](handoffs/2026-12-25-kevin-audio.md)。
 - 2026-12-25：勇氣超人發光特效樣本（勇氣衝拳、超勇氣波），網址加 `?fx=new`，待使用者確認，見[交接](handoffs/2026-12-25-brave-guy-glow-fx.md)。
+- 2026-12-25：生存轉盤守衛改做 3D，開單 [AR-100](art-requests/2026-12-25_survival-guard-3d.md)，由 Kevin 製作；AR-069 第 4 項 2D 連續圖停做。
