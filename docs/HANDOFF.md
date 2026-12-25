@@ -1042,7 +1042,7 @@
 
 - [2026-12-24: 自選編隊、兩關首領扣血](handoffs/2026-12-24-endless-war-squad-and-boss.md)
 
-- [2026-12-24: 3D 角色需求 AR-066（太空巴哥、兔比、聖誕女孩），待製作](art-requests/2026-12-24_3d-characters.md)。石破成年版原始模型在 `art/endless-war-shipo-v4`，尚無縮模、骨架與動作。
+- [2026-12-24: 3D 角色需求 AR-066（太空巴哥、兔比、聖誕女孩），待製作](art-requests/2026-12-24_3d-characters.md)。石破成年版 V4 原模已由 `art/endless-war-shipo-v4` 同步本分支 `b9acb0d`；[交接與8分片還原](handoffs/2026-12-23-endless-war-shipo-v4.md)，尚無縮模、骨架與動作。
 
 - [2026-12-25: 無盡之戰 QA 修正（難度、技能說明、決戰接續、語言跟隨），已合併上線](handoffs/2026-12-25-endless-war-qa-fixes.md)
 
