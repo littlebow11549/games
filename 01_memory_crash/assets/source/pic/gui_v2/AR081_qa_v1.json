@@ -1,0 +1,90 @@
+{
+  "note": "Visual proposal, not runtime screenshots. Reviewed board.",
+  "board": "3 columns x 2 rows",
+  "outputs": [
+    {
+      "height": 1688,
+      "sha256": "BCE395CD86DC6C6D5AA0E1F3926FE736013274C010C58304520E38050F5A11A4",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_01.png"
+    },
+    {
+      "height": 1688,
+      "sha256": "C2C4C83521940EFED27B444FE1117F70F03BCA21A98882DC5CA4C7052F12A3D3",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_02.png"
+    },
+    {
+      "height": 1688,
+      "sha256": "CEF52DA603E2CFDADD37472E680F83CF6CF15053DFDDAEC91DCFBF8E99A2CB07",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_03.png"
+    },
+    {
+      "height": 1688,
+      "sha256": "85D7A8F7F19DA3F9926E0F2D275E076F5175DA8B144870F879743D1789384DCD",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_04.png"
+    },
+    {
+      "height": 1688,
+      "sha256": "5E6DE7B514C10116C3895F061DE98AC32517C1A343AB7B01B2542398D551508E",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_05.png"
+    },
+    {
+      "height": 1688,
+      "sha256": "77B8E1452F878779ADBEA08104A54D86C43E033403773C652D538C6B41418B4C",
+      "width": 780,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_06.png"
+    },
+    {
+      "height": 2076,
+      "sha256": "DF3270217BC0EBB9CE51BD1DF74B9DCE40FA5C263E4D723B8B57E0B1D7256289",
+      "width": 1500,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/memory-crash_gui_board_v1.png"
+    },
+    {
+      "height": 1748,
+      "sha256": "36B061F51D88C3C081DB83219C3F9B878D069FB5442E553AC9404160D462B80F",
+      "width": 900,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_01_native.png"
+    },
+    {
+      "height": 1844,
+      "sha256": "5D02C22D071CDFB276F3931DC93CBBD29A2185F96EA90CB9C63555E7059AEFEA",
+      "width": 853,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_02_native.png"
+    },
+    {
+      "height": 1847,
+      "sha256": "D5516B38FC83EB10DCA262B8BA3F8A7B95A4CF258C9A677B2262878449C8CB2E",
+      "width": 852,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_03_native.png"
+    },
+    {
+      "height": 1752,
+      "sha256": "76C6ABBCFA8F80C4D203F2F39A2EBB25F4B89D465E3F1119851939A5F6F43315",
+      "width": 898,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_04_native.png"
+    },
+    {
+      "height": 1844,
+      "sha256": "37DC957D3BCE70C0BAA452F4A191CD84FDDCE58411B0BB69D91792870927403D",
+      "width": 853,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_05_native.png"
+    },
+    {
+      "height": 1844,
+      "sha256": "33E8F4B220EF0EC1D2EE9FEE1C600BD43BCC90CA601C644FF951811866DDB49F",
+      "width": 853,
+      "file": "01_memory_crash/assets/source/pic/gui_v2/ar081-native/memory-crash_gui_06_native.png"
+    }
+  ],
+  "protected_grid": {
+    "source": "SHA256=e91d98ad4b0a3dd4560258bfa2beeb59ba6af1d61b8e8dc04ed00a495832ec95",
+    "page": "05",
+    "equal": true,
+    "final": "SHA256=e91d98ad4b0a3dd4560258bfa2beeb59ba6af1d61b8e8dc04ed00a495832ec95"
+  }
+}

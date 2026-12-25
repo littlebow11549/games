@@ -1,0 +1,17 @@
+# AR-081 記憶水晶 GUI 升級總覽 V1
+
+六頁 780×1688、總覽 1500×2076，另存 6 張 GPT Image 原生輸出。深藍水晶大廳、厚金色按鈕、原小巴造型、原關卡與功能；主選單上下分離角色和控制面板、ON 狀態用明確開關、教學四格提高辨識度、結算主角放大、遊戲中對話框加指向、角落控制統一。01/02 正式原 Logo、01 START 正式藝術字、06 GAME OVER 正式藝術字以透明原素材覆蓋；05 寶石/棋盤保護區直接保留來源像素。角色在視覺提案中照原角色參考重現；正式元件接入使用現有原始角色，不重新設計。未修改程式或正式檔。
+
+工具：GPT Image、System.Drawing 定尺排版、FFmpeg 像素雜湊。
+共通提示詞：Edit the provided official MEMORY CRASH mobile game UI screenshot as a high-fidelity 9:19.5 portrait design mockup. Crystal arcade, NOT toy space cockpit: deep royal-blue crystal throne hall, gold sculpted beveled heavy buttons, luminous jewel/metal panel trims, premium polished game art. Remain clearly this game. KEEP the exact mascot gold/blue astronaut pug design, exact title artwork and START lettering wherever present, gem colors/shapes/grid, English UI and every existing function. No extra text or features, no black outside margins; preserve all elements including corner speaker and close control but make them matching round crystal/glass icons (close can have adjacent label). Strong legibility, elegant gold highlights, subtle cyan instead of excessive neon. Full scene edge-to-edge, no outer phone device, preserve original view and camera. Native single page, never a collage. 
+逐頁提示詞：
+[
+  "01 title: preserve exact MEMORY CRASH wordmark in top third, original large pug with glass helmet near bottom, exact START artwork, original settings upper left, corner speaker and Close game. Upgrade premium crystal arcade surround and coherent icon materials; maintain clear separation.",
+  "02 main menu: keep exact MEMORY CRASH logo and mascot, but scale/reposition mascot higher so stack of four buttons does NOT overlap his face or torso. Four buttons exactly ARCADE, CONTINUE (gray disabled), OPTION, EXIT, gold primary buttons. Keep surrounding crystals and deep blue hall, same speaker and close controls.",
+  "03 OPTION: preserve exact OPTION heading. Four rows HOW TO PLAY, SOUND, MUSIC, HOME; show SOUND and MUSIC distinct visual toggle ON state with switch knob and label, color plus position. MASTER MODE separate gold button beneath. No new options. Keep the ornate crystal background and unified corner controls.",
+  "04 HOW TO PLAY: preserve exactly four 2×2 tutorial cards with image icons and text, maximize readability: 1 Memorize / Gems light up in order; 2 Tap in order / Tap the gems you saw; 3 Clear it / All correct = next level; 4 Mind your hearts / Wrong tap -1, 3 total. Bottom note Higher level = longer & faster | MASTER MODE: tougher. Button OK, Let's Play. Same original order, increase tutorial text and hierarchy; panel extends vertically, same background.",
+  "05 gameplay: preserve exactly 3 red heart gems, gear upper left, LV: 1 upper right, score star 0, cyan progress bar and exact original 2x2 board four gems: top left irregular orange, top right green diamond, bottom left blue rectangle, bottom right square orange. Same actual layout and game hall. Improve integrated bottom mascot + speech bubble pointed directly toward mascot, text Your turn — tap them back in order. Original corner controls. Do not introduce gameplay changes.",
+  "06 GAME OVER: retain header gear, hearts and LV: 1. Exact Game Over wordmark; enlarge the original astronaut pug and give him a refined victory stage platform without changing result meaning. Big star 0, Reached level 1, Best score 0 · Best LV 1. Two heavy gold buttons AGAIN and HOME. No invented new record, no added text. Refined consistent corner controls."
+]
+
+待核准：總覽確認後再做無字元件，Claude 接入時須驗證實機。圖中英文及數值僅依原頁面示意。
