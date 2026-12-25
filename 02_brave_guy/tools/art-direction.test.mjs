@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {STAGES} from '../js/story.js';
-import * as art from '../js/stage-art/stage-atmosphere.js';
+import {impactWaveShape} from '../js/attack-art.js';
 import * as impact from '../js/impact-art.js';
 import * as shadows from '../js/actor-shadows.js';
 import * as hud from '../js/battle-readability.js';
@@ -13,19 +12,6 @@ test('crowd health meter keeps targeted and damaged enemies, not every untouched
  assert(hud.revealMobHealth(16,false,6,10));
 });
 
-test('all campaign scenes have an individual, bounded color and depth treatment',()=>{
- assert.equal(Object.keys(art.CAMPAIGN_LOOK || {}).length,STAGES.length);
- const signatures=new Set();
- for(const stage of STAGES){
-  const p=art.CAMPAIGN_LOOK[stage.id];
-  assert.match(p.warm,/^#[0-9a-f]{6}$/i);
-  assert.match(p.shadow,/^#[0-9a-f]{6}$/i);
-  assert(p.depth[0]>=20 && p.depth[1]>p.depth[0]+20);
-  assert(p.veil>0&&p.veil<=.24);
-  signatures.add(JSON.stringify(p));
- }
- assert.equal(signatures.size,STAGES.length);
-});
 test('impact angle comes from projected aim, with a stable fallback for point-blank hits',()=>{
  assert.equal(typeof impact.impactAngle,'function');
  assert.equal(impact.impactAngle(0,0),0);
@@ -39,4 +25,9 @@ test('contact stamps retain a dark foot anchor and fall off smoothly into the pe
  assert(f(0)>.9&&f(.4)>.5&&f(.72)>.05);
  assert(f(.4)>f(.72)&&f(.72)>f(.88));
  assert.equal(f(1),0);
+});
+test('impact wave finishes inside the original gameplay radius',()=>{
+ const {worldScale,edge}=impactWaveShape;
+ assert(worldScale*edge/2<=1);
+ assert(worldScale*edge/2>.93);
 });

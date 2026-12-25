@@ -81,9 +81,8 @@ const {chromium} = require('playwright');
     assert(Math.abs(stop.z-after.z)<.03,'touch release does not coast');
     assert.match(after.clip,/idle/i);
     const court = [];
-    for (const variant of ['original','candidate']) {
+    { // 1-2: the east side court is open from inside and closed at its outer edge.
       const entry=new URL(url);
-      if (variant==='original') entry.searchParams.set('polish','0');
       await page.goto(entry.href);
       await page.waitForFunction(()=>window.__booted,null,{timeout:60000});
       await page.evaluate(()=>__dev.start('1-2'));
@@ -104,10 +103,10 @@ const {chromium} = require('playwright');
       await page.evaluate(()=>__game.step(110,1/60));
       await page.keyboard.up('s');
       result.finalZ=await page.evaluate(()=>__game.hero.pos.z);
-      assert.equal(result.clear,variant==='candidate');
+      assert.equal(result.clear,true);
       assert.equal(result.outside,true);
-      assert.equal(result.finalZ>=result.target-.15,variant==='candidate','actual player cannot cross the old edge only in the original variant');
-      court.push({variant,...result});
+      assert.ok(result.finalZ>=result.target-.15,'the player walks through the side court entrance');
+      court.push(result);
     }
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({signal,marks,touch:{south,north,stop,after},court,errors}));

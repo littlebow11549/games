@@ -1,7 +1,6 @@
-"""Build AR-027 game floors and lossless overlapped tiles. Requires OpenCV, Pillow and numpy."""
+"""Build the walkable field and room data of each stage. Requires OpenCV, Pillow and numpy."""
 import argparse
 from base64 import b64encode
-import importlib.util
 import json
 from pathlib import Path
 
@@ -11,9 +10,6 @@ from PIL import Image
 
 TOOLS = Path(__file__).resolve().parent
 GAME = TOOLS.parent
-spec = importlib.util.spec_from_file_location("campus", TOOLS / "build-campus-hd-tiles.py")
-campus = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(campus)
 floors = json.loads((TOOLS / "illustrated-floors.json").read_text())
 seats = json.loads((TOOLS / "seat-footprints.json").read_text())
 
@@ -86,52 +82,7 @@ def side_court_polish():
     (out / "walk-polish.json").write_text(json.dumps(patch, separators=(",", ":")) + "\n")
 
 
-def atlas_for(source, ident, cols, rows):
-    master = campus.read(source)
-    H, W = master.shape[:2]
-    if rows * cols == 1:
-        return master, []
-    inputs = []
-    scale = float("inf")
-    for r in range(rows):
-        for c in range(cols):
-            x0, x1 = [round(v * W / cols) for v in (c, c + 1)]
-            y0, y1 = [round(v * H / rows) for v in (r, r + 1)]
-            px, py = round((x1 - x0) * .12), round((y1 - y0) * .12)
-            box = (max(0, x0 - px), max(0, y0 - py), min(W, x1 + px), min(H, y1 + py))
-            name = source.name.replace("_route-master.png", f"_hd-{r+1}{c+1}.png")
-            path = GAME / "assets/source/pic/scene" / ("map_" + ident) / name
-            with Image.open(path) as img:
-                scale = min(scale, img.width / (box[2] - box[0]), img.height / (box[3] - box[1]))
-            inputs.append((box, path))
-    # Limit a single decoded texture while keeping the full stage at native paint density.
-    scale = min(scale, 1152 * cols / W, 1408 * rows / H)
-    atlas = strip = None
-    report = []
-    for i, (box, path) in enumerate(inputs):
-        x0, y0, x1, y1 = box
-        X, Y, R, B = [round(v * scale) for v in box]
-        raw, crop = campus.read(path), master[y0:y1, x0:x1]
-        try:
-            piece, landmarks = campus.register(raw, crop, R-X, B-Y)
-        except (ValueError, cv2.error):
-            # When an architectural feature was redrawn differently, preserve the approved
-            # silhouette and restrict new engraving/grain to matching areas of the material.
-            base = cv2.resize(crop, (R-X, B-Y), interpolation=cv2.INTER_LANCZOS4).astype("f")
-            detail = cv2.resize(raw, (R-X, B-Y), interpolation=cv2.INTER_AREA).astype("f")
-            mismatch = cv2.GaussianBlur(abs(base-detail).mean(axis=2), (0, 0), 3)
-            gain = np.clip((52-mismatch)/42, 0, .65)[:, :, None]
-            piece = np.uint8(np.clip(base + gain*(detail-cv2.GaussianBlur(detail,(0,0),1.5)), 0, 255))
-            landmarks = 0
-        report.append(landmarks)
-        strip = piece if i % cols == 0 else campus.join_horizontal(strip, piece, X)
-        if i % cols == cols-1:
-            atlas = strip if atlas is None else campus.join_horizontal(atlas.transpose(1,0,2),strip.transpose(1,0,2),Y).transpose(1,0,2)
-    return atlas, report
-
-
-def build(ident, navigation_only=False):
-    cv2.setNumThreads(1)
+def build(ident):
     design = json.loads((GAME / "assets/records/brave_guy_ar026_encounter_layouts.json").read_text())["stages"]
     stage, floor = design[ident], floors[ident]
     source = next((GAME / "assets/source/pic/scene" / ("map_" + ident)).glob("*_" + ident + "_route-master.png"))
@@ -139,44 +90,21 @@ def build(ident, navigation_only=False):
     out.mkdir(parents=True, exist_ok=True)
     with Image.open(source) as img:
         meta = navigation(ident, floor, stage, img.size, out)
-    if navigation_only:
-        scene_file = out / "scene.json"
-        current = json.loads(scene_file.read_text())
-        current.update(meta)
-        scene_file.write_text(json.dumps(current, separators=(",", ":")) + "\n")
-        return
-    cols, rows = map(int, stage["tiles"].split("×"))
-    atlas, report = atlas_for(source, ident, cols, rows)
-    H, W = atlas.shape[:2]
-    g = 16
-    padded = np.pad(atlas, ((g,g),(g,g),(0,0)), mode="edge")
-    tiles = []
-    for r in range(rows):
-        for c in range(cols):
-            x, X = [round(v*W/cols) for v in (c,c+1)]
-            y, Y = [round(v*H/rows) for v in (r,r+1)]
-            tile = padded[y:Y+2*g,x:X+2*g]
-            file = source.name.replace("_route-master.png", f"_hd-{r+1}{c+1}.webp")
-            Image.fromarray(tile).save(out / file, lossless=True, method=3)
-            if not np.array_equal(campus.read(out/file),tile):
-                raise ValueError(file)
-            tiles.append(dict(file=file,x=x/W,y=y/H,w=(X-x)/W,h=(Y-y)/H,g=g))
-    meta.update(id=ident,atlas=[W,H],tiles=tiles,landmarks=report,wind=ident in ("1-2","1-3","1-4","2-1","2-2","3-5"),
-                water=ident in ("2-1","2-2"),backdrop="#29332e" if ident.startswith(("1-","2-")) else "#29252a")
-    (out/"scene.json").write_text(json.dumps(meta,separators=(",",":"))+"\n")
-    print(ident,W,H,len(tiles),report,flush=True)
+    scene_file = out / "scene.json"
+    current = json.loads(scene_file.read_text()) if scene_file.exists() else {}
+    current.update(meta, id=ident)
+    scene_file.write_text(json.dumps(current, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("stages",nargs="*",choices=None)
-    parser.add_argument("--navigation-only", action="store_true")
     parser.add_argument("--side-court-polish", action="store_true")
     args = parser.parse_args()
     if args.side_court_polish:
-        if args.stages or args.navigation_only:
+        if args.stages:
             parser.error("--side-court-polish builds only opt-in 1-2 navigation")
         side_court_polish()
     else:
         for ident in args.stages or floors:
-            build(ident, args.navigation_only)
+            build(ident)

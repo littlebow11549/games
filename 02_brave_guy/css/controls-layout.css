@@ -35,14 +35,11 @@
 #coach{position:absolute;z-index:3;margin:0;box-sizing:border-box;width:max-content;max-width:min(calc(100vw - 150px - var(--safe-l) - var(--safe-r)),300px);padding:8px 12px;border-left:4px solid var(--yellow);border-radius:4px 12px 12px 4px;background:#10131ae6;color:#fff7dd;font:700 13px/1.45 var(--font-body);overflow-wrap:anywhere;pointer-events:none}
 #coach[hidden]{display:none}
 /* Pause menu graphics and view pickers */
-#pm-quality,#pm-view{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:6px;color:#eaffc5;font:700 14px var(--font-body)}
-#pm-view{grid-template-columns:auto repeat(2,minmax(0,1fr))}
-#pm-view[hidden],#pm-view-note[hidden]{display:none}
-.game-art #pause-menu .card #pm-view-note{margin:0;color:#ffe58a;font:700 13px/1.4 var(--font-body);text-align:center}
-#pm-quality span,#pm-view span{padding-right:4px;font-size:13px}
-.game-art #pause-menu :is(#pm-quality,#pm-view) button::before{display:none}
-.game-art #pause-menu .card :is(#pm-quality,#pm-view) button{display:block;width:100%;min-width:0;max-width:none;min-height:40px;margin:0;padding:4px 2px!important;line-height:1.2;text-align:center;border:2px solid #4f8550;border-radius:10px;background:#0b2519;color:#d5e8cc;font:700 14px var(--font-body);box-shadow:none;-webkit-text-stroke:0;text-shadow:none}
-.game-art #pause-menu .card :is(#pm-quality,#pm-view) button[aria-pressed="true"]{border-color:var(--yellow);background:#f6c21c;color:#172114}
-.game-art #pause-menu .card :is(#pm-quality,#pm-view) button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pm-quality{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;gap:6px;color:#eaffc5;font:700 14px var(--font-body)}
+#pm-quality span{padding-right:4px;font-size:13px}
+.game-art #pause-menu #pm-quality button::before{display:none}
+.game-art #pause-menu .card #pm-quality button{display:block;width:100%;min-width:0;max-width:none;min-height:40px;margin:0;padding:4px 2px!important;line-height:1.2;text-align:center;border:2px solid #4f8550;border-radius:10px;background:#0b2519;color:#d5e8cc;font:700 14px var(--font-body);box-shadow:none;-webkit-text-stroke:0;text-shadow:none}
+.game-art #pause-menu .card #pm-quality button[aria-pressed="true"]{border-color:var(--yellow);background:#f6c21c;color:#172114}
+.game-art #pause-menu .card #pm-quality button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Language switch while the game hub controls the language */
 .game-art .card .lang-btn:disabled{opacity:.5;cursor:default;filter:saturate(.5);pointer-events:none;transform:none!important}

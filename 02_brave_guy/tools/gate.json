@@ -61,20 +61,8 @@
      "cmd": "node --test 02_brave_guy/tools/campus-route.test.mjs"
     },
     {
-     "id": "concept-layouts",
-     "cmd": "node --test 02_brave_guy/tools/concept-layouts.test.mjs"
-    },
-    {
-     "id": "expanded-scenes",
-     "cmd": "node --test 02_brave_guy/tools/expanded-scenes.test.mjs"
-    },
-    {
      "id": "illustrated-routes",
      "cmd": "node --test 02_brave_guy/tools/illustrated-routes.test.mjs"
-    },
-    {
-     "id": "painted-map",
-     "cmd": "node --test 02_brave_guy/tools/painted-map.test.mjs"
     },
     {
      "id": "painted-movement",
@@ -85,14 +73,6 @@
      "cmd": "node --test 02_brave_guy/tools/painted-spatial-audit.test.mjs"
     },
     {
-     "id": "scene-craft",
-     "cmd": "node --test 02_brave_guy/tools/scene-craft.test.mjs"
-    },
-    {
-     "id": "scene-upgrade",
-     "cmd": "node --test 02_brave_guy/tools/scene-upgrade.test.mjs"
-    },
-    {
      "id": "route-ribbon",
      "cmd": "node --test 02_brave_guy/tools/route-ribbon.test.mjs"
     },
@@ -101,12 +81,12 @@
      "cmd": "node --test 02_brave_guy/tools/forest-bridge-polish.test.mjs"
     },
     {
-     "id": "maps16-assets",
-     "cmd": "node 02_brave_guy/tools/qa/maps16-assets.mjs"
+     "id": "new-view",
+     "cmd": "node --test 02_brave_guy/tools/new-view.test.mjs"
     }
    ],
    "manual": [
-    "walk-route.cjs、foreground.cjs、forest-bridge.cjs、painted-flat-passages.cjs、message-wall-floor.cjs（瀏覽器）",
+    "walk-route.cjs（瀏覽器）",
     "對照母圖的美術驗收"
    ]
   },
@@ -176,10 +156,6 @@
      "cmd": "node --test 02_brave_guy/tools/musou-balance.test.mjs"
     },
     {
-     "id": "maze-pursuit",
-     "cmd": "node --test 02_brave_guy/tools/maze-pursuit.test.mjs"
-    },
-    {
      "id": "progression",
      "cmd": "node --test 02_brave_guy/tools/progression.test.mjs"
     },
@@ -216,14 +192,10 @@
     {
      "id": "boss-telegraph",
      "cmd": "node --test 02_brave_guy/tools/boss-telegraph.test.mjs"
-    },
-    {
-     "id": "ambient-batch",
-     "cmd": "node --test 02_brave_guy/tools/ambient-batch.test.mjs"
     }
    ],
    "manual": [
-    "screen-blend.cjs、brave-quake.cjs、forest-water.cjs（瀏覽器）",
+    "screen-blend.cjs、brave-quake.cjs（瀏覽器）",
     "特效覆蓋清單、命中同幀、可讀性、色票一致尚無腳本"
    ]
   },
