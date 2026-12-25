@@ -127,7 +127,7 @@ export function hullMaterials(keep, clock) {
 }
 
 // ---------- decks ----------
-function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove = '#15172b', edge = '#c4cdf455', skew = 0 }) {
+export function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove = '#15172b', edge = '#c4cdf455', skew = 0 }) {
   c.fillStyle = groove; c.fillRect(0, 0, w, h);
   let row = 0;
   for (let z = 0; z < h; z += th, row++) for (let x = -(row % 2) * tw * shift; x < w; x += tw) {
@@ -139,29 +139,29 @@ function slabs(c, w, h, r, { tw, th, base, vary = 16, shift = .5, groove = '#151
     if (r() > .8) crack(c, x + r() * tw, z + r() * th, r, .5 + skew);
   }
 }
-function crack(c, x, z, r, len) {
+export function crack(c, x, z, r, len) {
   c.strokeStyle = '#0d0f20aa'; c.lineWidth = .025; c.beginPath(); c.moveTo(x, z);
   for (let k = 0; k < 5; k++) c.lineTo(x += (r() - .5) * len, z += (r() - .3) * len * .6);
   c.stroke();
 }
-function line(c, pts, w, col) {
+export function line(c, pts, w, col) {
   c.lineWidth = w; c.strokeStyle = col; c.lineJoin = 'miter'; c.beginPath();
   pts.forEach(([x, z]) => c.lineTo(x, z)); c.stroke();
 }
-function ring(c, x, z, rad, w, col, from = 0, to = Math.PI * 2) {
+export function ring(c, x, z, rad, w, col, from = 0, to = Math.PI * 2) {
   c.lineWidth = w; c.strokeStyle = col; c.beginPath(); c.arc(x, z, rad, from, to); c.stroke();
 }
-const inlay = (draw) => { for (const [k, col] of [[2.6, '#15172b'], [1.5, '#7d5634'], [.8, '#dba664'], [.22, '#ffedba']]) draw(k, col); };
+export const inlay = (draw) => { for (const [k, col] of [[2.6, '#15172b'], [1.5, '#7d5634'], [.8, '#dba664'], [.22, '#ffedba']]) draw(k, col); };
 // Cyan channels are picked out by the deck shader and carry a slow charge.
-const charge = (draw) => { draw(2.4, '#11142a'); draw(1, '#34b9ff'); };
-function hazard(c, x, z, w, h) {
+export const charge = (draw) => { draw(2.4, '#11142a'); draw(1, '#34b9ff'); };
+export function hazard(c, x, z, w, h) {
   c.save(); c.beginPath(); c.rect(x, z, w, h); c.clip();
   c.fillStyle = '#1a1b2c'; c.fillRect(x, z, w, h); c.fillStyle = '#e39a3b';
   for (let k = -h; k < w + h; k += .56) { c.beginPath(); c.moveTo(x + k, z + h); c.lineTo(x + k + h, z); c.lineTo(x + k + h + .28, z); c.lineTo(x + k + .28, z + h); c.fill(); }
   c.fillStyle = '#0c0e1c55'; for (let k = 0; k < (w + h) * 5; k++) c.fillRect(x + (k * .618 % 1) * w, z + (k * .377 % 1) * h, .1, .04);
   c.restore();
 }
-function scroll(c, x, z, s, flip = 1) {
+export function scroll(c, x, z, s, flip = 1) {
   const p = [[-1, 1], [-1, -1], [1, -1], [1, .7], [-.5, .7], [-.5, -.45], [.5, -.45], [.5, .2], [0, .2]].map(([a, b]) => [x + a * s * flip, z + b * s]);
   inlay((k, col) => line(c, p, .07 * k, col));
 }
@@ -301,7 +301,7 @@ function crack2(c, x, z, r) {
   for (let k = 0; k < 4; k++) { a += (r() - .5) * .8; l += r() * .28; c.lineTo(x + Math.cos(a) * l * 1.2, z + Math.sin(a) * l * 1.2); } c.stroke();
 }
 
-function wear(c, w, h, r, warm) {
+export function wear(c, w, h, r, warm) {
   for (let i = 0; i < w * h * .14; i++) {
     const x = r() * w, z = r() * h, s = .3 + r() * 1.5, g = c.createRadialGradient(x, z, 0, x, z, s);
     g.addColorStop(0, i % 4 ? '#0a0b1c4d' : '#8fa0e02b'); g.addColorStop(1, '#0a0b1c00'); c.fillStyle = g; c.fillRect(x - s, z - s, s * 2, s * 2);
@@ -317,15 +317,15 @@ function wear(c, w, h, r, warm) {
   c.globalCompositeOperation = 'source-over';
 }
 
-export function deckMaterial(keep, room, clock, noise) {
+export function deckMaterial(keep, room, clock, noise, paint = decks[room.id], look = {}) {
   const { c, map } = canvasMap(Math.round(room.w * PPM), Math.round(room.h * PPM));
   c.scale(PPM, PPM);
   const r = stream(room.id.length * 731 + room.x0 * 17 + 5);
-  c.save(); decks[room.id](c, room.w, room.h, r); c.restore();
-  wear(c, room.w, room.h, r, room.id === 'market' || room.id === 'train' ? '#8a4a1c' : '#5a3418');
+  c.save(); paint(c, room.w, room.h, r, room); c.restore();
+  wear(c, room.w, room.h, r, look.warm ?? (room.id === 'market' || room.id === 'train' ? '#8a4a1c' : '#5a3418'));
   keep(map);
   const mat = keep(new THREE.MeshStandardMaterial({ map, roughness: .5, metalness: .12 }));
-  const dry = room.id === 'train' ? '0.' : room.id === 'bridge' || room.id === 'mill' ? '.4' : '1.';
+  const dry = look.wet ?? (room.id === 'train' ? '0.' : room.id === 'bridge' || room.id === 'mill' ? '.4' : '1.');
   mat.customProgramCacheKey = () => 'storm-deck' + dry;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, { time: clock.time, flash: clock.flash, noise: { value: noise } });

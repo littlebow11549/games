@@ -7,6 +7,7 @@ const G=()=>window.__G;const S=window.__bot={avoid:.6,sw:true,ult:true,bond:true
 let r=12345;const rnd=()=>(r=(r*1103515245+12345)&0x7fffffff)/0x7fffffff;S.seed=x=>r=x;
 let decided=new WeakMap(),tgt=null;
 function think(g){const P=g.party,h=P.active,I={mv:{x:0,y:0},ed:new Set(),hd:new Set()};
+ if(S.holding){I.hd.add('interact');return I}
  const st=g.stage;let foes=g.foes.filter(f=>!f.dead&&!f.down&&!f.invuln);
  const near=foes.filter(f=>!f.def.isProp||foes.every(x=>x.def.isProp)).sort((a,b)=>Math.hypot(a.x-h.x,a.z-h.z)-Math.hypot(b.x-h.x,b.z-h.z))[0];
  // dodge about-to-land attacks with prob avoid
@@ -21,7 +22,7 @@ function think(g){const P=g.party,h=P.active,I={mv:{x:0,y:0},ed:new Set(),hd:new
   if(rm?.id==='platform'&&st.sealed&&h.z>T.frontZ-1){I.mv={x:0,y:1};I.hd.add('attack');return I}
   if(rm?.id==='secret'&&T.cabin!=null){const t=T.caseOpen&&T.shard.got?{x:16,z:83}:{x:5,z:T.caseOpen?78:79.6};const pts=T.caseOpen&&T.shard.got&&h.x<9.5&&Math.abs(h.z-78)>.4?{x:h.x,z:78}:T.caseOpen&&T.shard.got&&h.x<11.8?{x:12,z:78}:t;const d=Math.hypot(pts.x-h.x,pts.z-h.z);if(d>.5)I.mv={x:(pts.x-h.x)/d,y:-(pts.z-h.z)/d};else if(!T.caseOpen)I.hd.add('interact');return I}
  }
- if(S.nav?.length&&!st.sealed&&!(T&&T.ride>0)){const p=S.nav[0],d=Math.hypot(p.x-h.x,p.z-h.z);if(d<.55){S.nav.shift();return I}
+ if(S.nav?.length&&(!st.sealed||S.job)&&!(T&&T.ride>0)){const p=S.nav[0],d=Math.hypot(p.x-h.x,p.z-h.z);if(d<.55){S.nav.shift();return I}
   let mx=(p.x-h.x)/d,mz=(p.z-h.z)/d;const b=T?.blocks?.find(b=>{const bx=b.x-h.x,bz=b.z-h.z,al=bx*mx+bz*mz;return al>0&&al<2.5&&Math.abs(bx*mz-bz*mx)<b.r+.6});if(b){const s=((b.x-h.x)*mz-(b.z-h.z)*mx)>0?1:-1;const nx=mx-s*mz*1.2*1,nz=mz+s*mx*1.2;const n=Math.hypot(nx,nz);mx=nx/n;mz=nz/n}
   I.mv={x:mx,y:-mz};return I}
  if(c&&st.sealed&&T.blocked(rm)&&!T.drainLeft&&(!near||S.t%2<1.9)){const d=Math.hypot(c.x-h.x,c.z-h.z);if(d>1.8)I.mv={x:(c.x-h.x)/d,y:-(c.z-h.z)/d};else I.hd.add('interact');I.hd.add('attack');return I}

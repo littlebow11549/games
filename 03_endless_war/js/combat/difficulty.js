@@ -25,5 +25,6 @@ export function wipeNote(diff, stage) {
   if (action !== 'stage' && stage?.tides?.escortFailed) return 'end.wipe.room';
   if (action !== 'checkpoint') return null;
   if (stage?.checkpoint === 'weather') return 'end.wipe.tower';
+  if (stage?.checkpoint === 'drumhall') return 'end.wipe.drums';
   return stage?.rested ? 'end.wipe.rest' : 'end.wipe.start';
 }

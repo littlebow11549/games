@@ -20,3 +20,25 @@ export class StormGauge {
   }
   dispose() { this.el.remove(); }
 }
+
+// Same plate for the tower: which floor the party stands on.
+export class FloorGauge extends StormGauge {
+  floor(n, total) {
+    this.el.dataset.kind = 'floor';
+    if (n === this.text) return;
+    this.text = n; this.el.hidden = false; this.el.dataset.level = 'far';
+    this.label.textContent = t('tower.floor', { n, total }); this.bar.style.setProperty('--front', String(n / total));
+  }
+}
+
+// Same plate for the mine escort: how many miners are still on their feet.
+export class MinerGauge extends StormGauge {
+  miners(up, total) {
+    const key = up == null ? null : up + '/' + total;
+    if (key === this.text) return;
+    this.text = key; this.el.hidden = key == null;
+    if (key == null) return;
+    this.el.dataset.kind = 'floor'; this.el.dataset.level = up < total ? 'near' : 'far';
+    this.label.textContent = t('mine.count', { n: up, total }); this.bar.style.setProperty('--front', String(up / total));
+  }
+}

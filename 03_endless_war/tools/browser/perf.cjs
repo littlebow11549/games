@@ -1,6 +1,6 @@
 // node perf.cjs stage w h : draw calls / triangles per room, standing still and with first wave
 const {L,open,enter,go}=require('./g.cjs');const [stage,w='390',h='844']=process.argv.slice(2);
-(async()=>{const b=await L.launch();const s=L.SAVE(4);const p=await open(b,{w:+w,h:+h,save:s});const F=p.F;await enter(p,+stage[0],stage);await go(p);await p.waitForTimeout(1500);
+(async()=>{const b=await L.launch();const s=L.SAVE(+process.env.CLEARED||4);const p=await open(b,{w:+w,h:+h,save:s});const F=p.F;await enter(p,+stage[0],stage);await go(p);await p.waitForTimeout(1500);
 const rooms=await F.evaluate(()=>__G.stage.map.rooms.map(r=>r.id));const out=[];
 await F.evaluate(()=>{__G.dev.god=true;__G.beat0=__G.stage.beat;__G.stage.beat=(t,a)=>a?.()});
 for(const r of rooms){const x=await F.evaluate(async r=>{const g=__G,st=g.stage;if(st.sealed){for(const f of g.foes)f.dead||(f.dead=true,g.scene.remove(f.mesh));g.foes.length=0;st.rooms[st.sealed].active=false;st.rooms[st.sealed].cleared=true;st.sealed=null}g.paused=false;st.teleport(r);

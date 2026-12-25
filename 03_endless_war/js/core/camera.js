@@ -56,7 +56,11 @@ export class CameraRig {
     return { x: x * c - y * s, z: -x * s - y * c };
   }
 
+  /** Lean the view toward a set piece for a moment, then settle back on the party. */
+  peek(x, z, sec, reach = Infinity) { this.glance = { x, z, sec, reach, t: 0 }; }
+
   snap(x, z) {
+    this.glance = null;
     this.focus.set(x, 0, z);
     this.dist = this.targetDist();
     this._apply(0, 0);
@@ -72,8 +76,16 @@ export class CameraRig {
     const lx = target.x + track + vel.x * CAM.lookAhead * 0.16;
     // 首領房（直式）：鏡頭焦點往首領側偏，讓高大的首領整個落在頂部 HUD 下緣以下。
     const lz = target.z + midpoint + vel.z * CAM.lookAhead * 0.16 - (this.boss && this.portrait ? bossFocus : 0);
-    this.focus.x += (lx - this.focus.x) * k;
-    this.focus.z += (lz - this.focus.z) * k;
+    let aimX = lx, aimZ = lz;
+    const seen = this.glance;
+    if (seen) {
+      const w = .7 * Math.min(1, seen.t / .4, (seen.sec - seen.t) / .6);
+      const k = w * Math.min(1, seen.reach / (Math.hypot(seen.x - aimX, seen.z - aimZ) || 1));
+      aimX += (seen.x - aimX) * k; aimZ += (seen.z - aimZ) * k;
+      if ((seen.t += dt) >= seen.sec) this.glance = null;
+    }
+    this.focus.x += (aimX - this.focus.x) * k;
+    this.focus.z += (aimZ - this.focus.z) * k;
     this.dist += (this.targetDist() - this.dist) * (1 - Math.exp(-3 * dt));
     const s = trauma * trauma;
     const sx = s * 0.5 * noise(time * 31, 1), sz = s * 0.5 * noise(time * 31, 2);

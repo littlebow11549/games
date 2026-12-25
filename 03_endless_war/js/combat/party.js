@@ -384,6 +384,7 @@ export class Party {
       case 'spin_aoe': circle(p.r, p.dmg, { burn: p.burnDps ? { dps: p.burnDps, sec: p.burnSec } : null, knock: 4 }); break;
       case 'stomp': circle(p.r, p.dmg, { stun: p.stun, knock: 3 }, 'quake'); g.shake(0.4); break;
       case 'chain': {
+        g.stage?.tides?.chain?.(h);
         let from = h, dmg = p.dmg; const hit = new Set();
         for (let i = 0; i < p.jumps + (g.bless.has('bless02_b') ? 1 : 0); i++) {
           const t = g.foes.filter((f) => !f.dead && !hit.has(f) && Math.hypot(f.x - from.x, f.z - from.z) <= (i === 0 ? p.range : p.hop)).sort((a, b) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(b.x - from.x, b.z - from.z))[0];
@@ -502,6 +503,7 @@ export class Party {
     }
     else if (ult.kind === 'leap_slam') circle(p.r, p.dmg, { burn: { dps: p.burnDps, sec: p.burnSec }, knock: 8, heavy: true });
     else if (ult.kind === 'multi_bolt') {
+      g.stage?.tides?.chain?.(h);
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);
       for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
