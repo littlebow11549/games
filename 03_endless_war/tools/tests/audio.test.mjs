@@ -22,7 +22,7 @@ const fakeEl = () => { const el = { src: '', loop: false, currentTime: 0, durati
 const ready = (n = 3) => ({ ...catalog, sfx: catalog.sfx.map((s) => ({ ...s, status: '已交付' })), music: catalog.music.map((m) => ({ ...m, status: '已交付' })) });
 const mk = (cat, extra = {}) => {
   const ctx = fakeCtx(); let t = 0; const fetched = [];
-  const els = []; const a = new GameAudio({ catalog: cat, settings: {}, makeCtx: () => ctx, makeEl: () => { const e = fakeEl(); els.push(e); return e; }, loadBuffer: async (u) => { fetched.push(u); return extra.missing ? null : new ArrayBuffer(8); }, now: () => t });
+  const els = []; const a = new GameAudio({ catalog: cat, settings: {}, makeCtx: () => ctx, makeEl: () => { const e = fakeEl(); els.push(e); return e; }, loadBuffer: async (u) => { fetched.push(u); return extra.missing ? null : new ArrayBuffer(8); }, now: () => t, preview: !!extra.preview });
   return { a, ctx, fetched, els, tick: (x) => { t += x; } };
 };
 const settle = () => new Promise((r) => setTimeout(r, 5));
@@ -582,4 +582,54 @@ test('巨靈戰暫停保留播放秒數，過期的 play Promise 不會在暫停
   assert.equal(a.curMusic.deck,d);
   assert.equal(d.el.currentTime,16.25);
   assert.equal(a.musicEnabled,true);
+});
+
+test('preview routes every sealed region room, elite metadata, and preserves special cues', () => {
+  for (let z = 1; z <= 5; z++) {
+    const state = {phase:'combat',stageId:z+'-1',roomType:'combat',fighting:true};
+    assert.equal(musicFor(state), 'bgm_z'+z+'-explore');
+    for (const roomType of ['combat','hub','objective','gauntlet'])
+      assert.equal(musicFor({...state,preview:true,roomType}), 'bgm_z'+z+'-combat');
+    assert.equal(musicFor({...state,preview:true,roomType:'rest'}),'bgm_rest');
+    assert.equal(musicFor({...state,preview:true,awakening:true}),'bgm_s-humanity');
+    assert.equal(musicFor({...state,preview:true,result:'lose'}),'bgm_lose');
+  }
+  assert.equal(musicFor({phase:'combat',stageId:'6-1',preview:true,roomType:'combat',fighting:true}),'bgm_z6-combat');
+  const {a,tick} = mk(catalog,{preview:true}); a.unlock();
+  const stage={id:'2-2',activeRoom:{type:'combat',elite:{id:'elite05'}}};
+  a.stageMusic('bgm_z2-explore',stage);
+  a.stageMusic('bgm_z2-combat',stage); tick(1.1);
+  a.stageMusic('bgm_z2-combat',stage);
+  assert.equal(a.curMusic.id,'bgm_elite');
+});
+
+test('preview delays combat and clear, enforces 8 seconds, restores exact cursor, and cancels short encounters', () => {
+  const {a,tick}=mk(catalog,{preview:true}); a.unlock();
+  const stage={id:'1-1'}, walk='bgm_z1-explore', battle='bgm_z1-combat';
+  a.stageMusic(walk,stage); a.curMusic.deck.el.currentTime=23.75;
+  a.stageMusic(battle,stage); tick(.9); a.stageMusic(battle,stage); assert.equal(a.curMusic.id,walk);
+  a.stageMusic(walk,stage); tick(1.1); a.stageMusic(walk,stage); assert.equal(a.curMusic.id,walk);
+  a.stageMusic(battle,stage); tick(1.1); a.stageMusic(battle,stage); assert.equal(a.curMusic.id,battle);
+  assert.equal(a.decks.filter(d=>d.busy).length,2); tick(1.1); a.tick();
+  a.stageMusic(walk,stage); tick(4.1); a.stageMusic(walk,stage); assert.equal(a.curMusic.id,battle);
+  a.stageMusic(battle,stage); tick(3); a.stageMusic(battle,stage);
+  a.stageMusic(walk,stage); tick(4.1); a.stageMusic(walk,stage);
+  assert.equal(a.curMusic.id,walk); assert.equal(a.curMusic.deck.el.currentTime,23.75);
+  assert.ok(a.decks.filter(d=>d.busy).length<=2);
+  a.stageMusic(battle,stage); tick(1); a.stageMusic(battle,stage); assert.equal(a.curMusic.id,walk);
+  a.stageMusic('bgm_rest',stage); assert.equal(a.curMusic.id,'bgm_rest');
+  a.stageMusic('bgm_lose',null); assert.equal(a.curMusic.id,'bgm_lose');
+  a.stageMusic(walk,{id:'1-1'}); assert.equal(a.curMusic.deck.el.currentTime,0);
+});
+
+test('preview pending transitions cancel through hidden, pause, mute and zero music volume', () => {
+  const {a,tick}=mk(catalog,{preview:true}); a.unlock();
+  const stage={id:'5-2'}, walk='bgm_z5-explore', battle='bgm_z5-combat';
+  a.stageMusic(walk,stage);
+  for(const [off,on] of [[()=>a.setHidden(true),()=>a.setHidden(false)], [()=>a.setMuted(true),()=>a.setMuted(false)], [()=>a.setScenePaused(true),()=>a.setScenePaused(false)], [()=>a.setMusicVolume(0),()=>a.setMusicVolume(.8)]]) {
+    a.stageMusic(battle,stage); tick(.7); off(); tick(20); on();
+    a.stageMusic(battle,stage); assert.equal(a.wantMusic,walk);
+    a.stageMusic(walk,stage);
+  }
+  a.stageMusic(battle,stage); tick(1.1); a.stageMusic(battle,stage); assert.equal(a.curMusic.id,battle);
 });

@@ -12,6 +12,9 @@ export const MIRROR_TRACKS = Object.freeze({
   rescue: 'bgm_sky', transformed: 'bgm_bifang_dawn', finale: 'bgm_bifang_hymn',
 });
 const isMazeMusic = id => id === MIRROR_TRACKS.maze || (id !== MIRROR_TRACKS.bell && /^bgm_z[0-9]+-explore$/.test(id));
+const previewMusicEnabled = () => new URLSearchParams(globalThis.location?.search ?? '').get('music') === 'new';
+const previewBattle = id => /^bgm_z[1-5]-combat$/.test(id ?? '') || id === 'bgm_elite';
+const previewExplore = id => /^bgm_z[1-5]-explore$/.test(id ?? '');
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };
 
 /** 同時播放數限制：同 ID 最多 maxVoices；總數最多 maxTotal。優先度數字越小越重要。 */
@@ -46,7 +49,7 @@ export function stageSelectMusic(stageId) {
 }
 
 /** 依關卡與狀態決定 BGM ID（純函式）。 */
-export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, result = null, awakening = false } = {}) {
+export function musicFor({ phase = 'menu', menuTrack = null, returned = false, stageId = '1-1', bellPuzzle = false, roomType = null, fighting = false, bossId = null, result = null, awakening = false, preview = previewMusicEnabled() } = {}) {
   if (phase !== 'combat') return menuTrack ?? (returned ? 'bgm_base' : 'bgm_title');
   if (result) return result === 'win' ? 'bgm_win' : 'bgm_lose';
   if (stageId === '6-1') return bellPuzzle ? MIRROR_TRACKS.bell : MIRROR_TRACKS.maze;
@@ -57,6 +60,10 @@ export function musicFor({ phase = 'menu', menuTrack = null, returned = false, s
     return n ? `bgm_b${n[1]}-${BOSS_TRACK[n[1]]}` : 'bgm_b0-miniboss';
   }
   if (roomType === 'rest') return 'bgm_rest';
+  if (preview && fighting && /^[1-5]$/.test(z)) {
+    if (roomType === 'elite') return 'bgm_elite';
+    if (roomType) return 'bgm_z' + z + '-combat';
+  }
   return `bgm_z${z}-explore`;
 }
 
@@ -68,7 +75,8 @@ const defaultLoad = async (url) => { const r = await fetch(url); return r.ok ? r
 
 export class GameAudio {
   /** deps：catalog、settings（存檔的 settings 物件）、makeCtx、loadBuffer(url)、now()、base（檔案根路徑）。 */
-  constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '' } = {}) {
+  constructor({ catalog, settings, makeCtx = defaultCtx, makeEl = defaultEl, loadBuffer = defaultLoad, now = () => performance.now() / 1000, base = '', preview = previewMusicEnabled() } = {}) {
+    this.previewMusic = preview; this.previewPending = null; this.previewLastSwitch = -Infinity;
     this.catalog = catalog ?? { sfx: [], music: [] }; this.settings = settings ?? {};
     this.makeCtx = makeCtx; this.makeEl = makeEl; this.rng = Math.random; this.decks = null; this.timer = null; this.loadBuffer = loadBuffer; this.now = now; this.base = base;
     this.sfx = new Map([...this.catalog.sfx, ...(this.catalog.cinematicSfx ?? []), ...(this.catalog.duelSfx ?? []), ...(this.catalog.mazeSfx ?? []), ...(this.catalog.movement ?? []), ...(this.catalog.storySfx ?? [])].filter(s => !s.archived).map((s) => [s.id, s]));
@@ -155,8 +163,8 @@ export class GameAudio {
     });
   }
   bindVisibility(doc = globalThis.document) { this.hidden = !!doc?.hidden; doc?.addEventListener('visibilitychange', () => this.setHidden(!!doc.hidden)); }
-  setHidden(h) { this.hidden = h; this.applyMaster(); if (!h && !this.unlocked) this.tryAutoplay(); if (!h && this.canSound) this.applyMusic(); this.notifyPlayback(); }
-  setMuted(m) { this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); if (this.stageRequested) this.preloadStage(); this.applyMusic(); } this.notifyPlayback(); }
+  setHidden(h) { if (this.previewMusic) this.previewPending = null; this.hidden = h; this.applyMaster(); if (!h && !this.unlocked) this.tryAutoplay(); if (!h && this.canSound) this.applyMusic(); this.notifyPlayback(); }
+  setMuted(m) { if (this.previewMusic) this.previewPending = null; this.settings.muted = !!m; this.applyMaster(); if (this.canSound) { this.preloadBoot(); if (this.stageRequested) this.preloadStage(); this.applyMusic(); } this.notifyPlayback(); }
   /** 音樂／音效音量（0～1）：寫入設定並立即套到對應 bus；存檔由呼叫端 flush。 */
   setMusicEnabled(enabled) {
     if (enabled === this.musicEnabled) return;
@@ -165,6 +173,7 @@ export class GameAudio {
     if (enabled) this.resumeFromInput(); // synchronous in the title button's trusted gesture
   }
   setMusicVolume(v) {
+    if (this.previewMusic) this.previewPending = null;
     const was = this.settings.bgmVolume ?? 0.8;
     const next = Math.min(1, Math.max(0, +v || 0));
     if (next > 0 || was > 0) this.settings.bgmLastVolume = next > 0 ? next : was;
@@ -196,6 +205,7 @@ export class GameAudio {
   setScenePaused(paused) {
     if (paused === !!this.scenePaused) return;
     const now = this.now();
+    if (this.previewMusic) this.previewPending = null;
     this.scenePaused = paused;
     if (paused) this.scenePausedAt = now;
     else {
@@ -350,6 +360,34 @@ export class GameAudio {
   }
   /** A live stage owns one cursor; retries with a new Stage, menu and results discard it. */
   stageMusic(id, session) {
+    if (this.previewMusic) {
+      const sameStage = !!session && session === this.stageMusicSession;
+      // The existing stage exposes the authored elite flag, not an elite room type.
+      if (previewBattle(id) && session?.activeRoom?.elite) id = 'bgm_elite';
+      if (previewBattle(id) && (!sameStage || !(previewBattle(this.wantMusic) || previewExplore(this.wantMusic))) && /^[1-5]-/.test(session?.id ?? ''))
+        id = 'bgm_z' + session.id[0] + '-explore';
+      const current = this.wantMusic;
+      const candidate = (previewBattle(id) && (previewExplore(current) || previewBattle(current))) ||
+        (previewExplore(id) && previewBattle(current));
+      if (sameStage && candidate && id !== current) {
+        if (!this.previewPending || this.previewPending.id !== id)
+          this.previewPending = { id, since: this.now() };
+        if (this.hidden || this.muted || this.scenePaused || !this.musicEnabled) {
+          this.previewPending.since = this.now();
+          return;
+        }
+        const t = this.now();
+        const delay = previewBattle(id) ? 1 : 4;
+        if (t - this.previewPending.since < delay || t - this.previewLastSwitch < 8) return;
+        this.previewPending = null;
+        this.previewLastSwitch = t;
+        if (previewExplore(current)) this.rememberExplorePosition();
+        this.music(id, { resumeExplore: previewExplore(id) });
+        return;
+      }
+      this.previewPending = null;
+      if (!sameStage) this.previewLastSwitch = -Infinity;
+    }
     if (session !== this.stageMusicSession) {
       // A prestarted mirror maze can hand its live track to the first stage.
       const keepIntro = !this.stageMusicSession && id === MIRROR_TRACKS.maze;
@@ -416,6 +454,10 @@ export class GameAudio {
   }
   fadeOut(t, sec) { if (t?.deck) t.deck.fade = { from: t.deck.level ?? 1, to: 0, t0: this.now(), dur: sec }; }
   startTrack(def, want, { fade = 1.0, from = this.curMusic, startAt = 0 } = {}) {
+    if (this.previewMusic) {
+      // Retain only outgoing and incoming decks during rapid transitions.
+      for (const old of this.decks) if (old.busy && old !== from?.deck) this.releaseDeck(old);
+    }
     // 快速跳過簡報時地圖曲可能還未淡完。只保留本次交叉淡化的兩首。
     if (want === 'bgm_briefing' || from?.want === 'bgm_briefing') {
       for (const old of this.decks) {
