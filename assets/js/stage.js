@@ -89,7 +89,9 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,props)=>Object.assign(document.createElement(tag),cls?{className:cls}:{},props);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,filter='all';
-function href(g){return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en'):g.folder+'/';}
+// 只有讀得懂 lang 的站內遊戲才帶參數
+const READS_LANG=['02_brave_guy','03_endless_war'];
+function href(g){return g.url?g.url+'?from=game-center&lang='+(language==='zh-Hant'?'zh':'en'):g.folder+'/'+(READS_LANG.includes(g.folder)?'?from=game-center&lang='+language:'');}
 function logoSrc(g){
  if(g.url)return PIC+'stage/'+g.id+'_logo_'+SUFFIX[language]+'.webp';
  if(g.id==='star-journey'&&language!=='zh-Hant')return PIC+'stage/star-journey_logo_'+SUFFIX[language]+'.webp';
