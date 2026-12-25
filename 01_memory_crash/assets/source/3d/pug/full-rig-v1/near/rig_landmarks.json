@@ -1,0 +1,360 @@
+{
+  "source_sha256": "a167c77e58750ec302269f3197257ef78ddd49cad4e54e58caa02bb5ba5a46b9",
+  "bone_spec": {
+    "root": {
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "tail": [
+        0,
+        0,
+        0.1
+      ],
+      "parent": null,
+      "deform": false
+    },
+    "hips": {
+      "head": [
+        0,
+        0,
+        0.235
+      ],
+      "tail": [
+        0,
+        0,
+        0.32
+      ],
+      "parent": "root",
+      "deform": true
+    },
+    "spine": {
+      "head": [
+        0,
+        0,
+        0.32
+      ],
+      "tail": [
+        0,
+        0,
+        0.43
+      ],
+      "parent": "hips",
+      "deform": true
+    },
+    "chest": {
+      "head": [
+        0,
+        0,
+        0.43
+      ],
+      "tail": [
+        0,
+        0,
+        0.555
+      ],
+      "parent": "spine",
+      "deform": true
+    },
+    "head": {
+      "head": [
+        0,
+        0,
+        0.555
+      ],
+      "tail": [
+        0,
+        0,
+        0.88
+      ],
+      "parent": "chest",
+      "deform": true
+    },
+    "jaw": {
+      "head": [
+        0,
+        -0.105,
+        0.645
+      ],
+      "tail": [
+        0,
+        -0.21,
+        0.605
+      ],
+      "parent": "head",
+      "deform": true
+    },
+    "tail": {
+      "head": [
+        0.13,
+        0.105,
+        0.215
+      ],
+      "tail": [
+        0.19,
+        0.182,
+        0.23
+      ],
+      "parent": "hips",
+      "deform": true
+    },
+    "tail_tip": {
+      "head": [
+        0.19,
+        0.182,
+        0.23
+      ],
+      "tail": [
+        0.23,
+        0.209,
+        0.265
+      ],
+      "parent": "tail",
+      "deform": true
+    },
+    "helmet_socket": {
+      "head": [
+        0,
+        0,
+        0.555
+      ],
+      "tail": [
+        0,
+        0,
+        0.67
+      ],
+      "parent": "chest",
+      "deform": false
+    },
+    "backpack_socket": {
+      "head": [
+        0,
+        0.12,
+        0.42
+      ],
+      "tail": [
+        0,
+        0.22,
+        0.42
+      ],
+      "parent": "chest",
+      "deform": false
+    },
+    "upper_arm.L": {
+      "head": [
+        0.177,
+        0,
+        0.461
+      ],
+      "tail": [
+        0.282,
+        0,
+        0.461
+      ],
+      "parent": "chest",
+      "deform": true
+    },
+    "forearm.L": {
+      "head": [
+        0.282,
+        0,
+        0.461
+      ],
+      "tail": [
+        0.365,
+        -0.006,
+        0.461
+      ],
+      "parent": "upper_arm.L",
+      "deform": true
+    },
+    "paw.L": {
+      "head": [
+        0.365,
+        -0.006,
+        0.461
+      ],
+      "tail": [
+        0.445,
+        -0.018,
+        0.461
+      ],
+      "parent": "forearm.L",
+      "deform": true
+    },
+    "thigh.L": {
+      "head": [
+        0.105,
+        0,
+        0.235
+      ],
+      "tail": [
+        0.105,
+        -0.018,
+        0.142
+      ],
+      "parent": "hips",
+      "deform": true
+    },
+    "shin.L": {
+      "head": [
+        0.105,
+        -0.018,
+        0.142
+      ],
+      "tail": [
+        0.105,
+        0,
+        0.065
+      ],
+      "parent": "thigh.L",
+      "deform": true
+    },
+    "foot.L": {
+      "head": [
+        0.105,
+        0,
+        0.065
+      ],
+      "tail": [
+        0.105,
+        -0.093,
+        0.034
+      ],
+      "parent": "shin.L",
+      "deform": true
+    },
+    "ear.L": {
+      "head": [
+        0.182,
+        0.012,
+        0.92
+      ],
+      "tail": [
+        0.285,
+        -0.015,
+        0.81
+      ],
+      "parent": "head",
+      "deform": true
+    },
+    "upper_arm.R": {
+      "head": [
+        -0.177,
+        0,
+        0.461
+      ],
+      "tail": [
+        -0.282,
+        0,
+        0.461
+      ],
+      "parent": "chest",
+      "deform": true
+    },
+    "forearm.R": {
+      "head": [
+        -0.282,
+        0,
+        0.461
+      ],
+      "tail": [
+        -0.365,
+        -0.006,
+        0.461
+      ],
+      "parent": "upper_arm.R",
+      "deform": true
+    },
+    "paw.R": {
+      "head": [
+        -0.365,
+        -0.006,
+        0.461
+      ],
+      "tail": [
+        -0.445,
+        -0.018,
+        0.461
+      ],
+      "parent": "forearm.R",
+      "deform": true
+    },
+    "thigh.R": {
+      "head": [
+        -0.105,
+        0,
+        0.235
+      ],
+      "tail": [
+        -0.105,
+        -0.018,
+        0.142
+      ],
+      "parent": "hips",
+      "deform": true
+    },
+    "shin.R": {
+      "head": [
+        -0.105,
+        -0.018,
+        0.142
+      ],
+      "tail": [
+        -0.105,
+        0,
+        0.065
+      ],
+      "parent": "thigh.R",
+      "deform": true
+    },
+    "foot.R": {
+      "head": [
+        -0.105,
+        0,
+        0.065
+      ],
+      "tail": [
+        -0.105,
+        -0.093,
+        0.034
+      ],
+      "parent": "shin.R",
+      "deform": true
+    },
+    "ear.R": {
+      "head": [
+        -0.182,
+        0.012,
+        0.92
+      ],
+      "tail": [
+        -0.285,
+        -0.015,
+        0.81
+      ],
+      "parent": "head",
+      "deform": true
+    },
+    "Sword_Socket.R": {
+      "head": [
+        -0.42,
+        -0.015,
+        0.461
+      ],
+      "tail": [
+        -0.42,
+        -0.015,
+        0.551
+      ],
+      "parent": "paw.R",
+      "deform": false
+    }
+  },
+  "verts": 8993,
+  "tris": 17969,
+  "max_influences": 4,
+  "weight_error": 2.220446049250313e-16,
+  "note": "x horizontal, Blender Y back, Z up; glTF face +Z"
+}

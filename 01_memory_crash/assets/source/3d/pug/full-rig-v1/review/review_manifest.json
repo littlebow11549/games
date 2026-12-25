@@ -1,0 +1,401 @@
+{
+  "videos": 26,
+  "reel": "Pug_All13_Actions_Review.mp4",
+  "render": "actual far GLB Three.js software WebGL at game size, 24 fps independent frame samples, original playback",
+  "tap_contact_frame": 6,
+  "slash_contact_frame": 11,
+  "notes": "tap and hit review footage rounded to 14/19 frames; GLB exact 0.6/0.8 seconds. Source GLB near and far both played in local browser; no physical device test.",
+  "files": [
+    {
+      "file": "Pug_All13_Actions_Review.mp4",
+      "bytes": 1801943,
+      "sha256": "0f2a4c36fd535041f1e6e35e53a0ab0569d4472f6404c9d74f52fa240eb0d9fa",
+      "width": 392,
+      "height": 456,
+      "r_frame_rate": "24/1",
+      "duration": "25.375000",
+      "nb_frames": "609",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_All13_contact_sheet.png",
+      "bytes": 282013,
+      "sha256": "131695414c931814bc4651f98e7ae936f6d54ceb3324c363527d9b1bb34b05f2"
+    },
+    {
+      "file": "Pug_anticipate_front.mp4",
+      "bytes": 97524,
+      "sha256": "a2cb54f4560bca7b8ac996708d055600ed898c73a10246950a3a917c99c9d96a",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_anticipate_side.mp4",
+      "bytes": 70318,
+      "sha256": "3445c922f39318e2505385fd7451d43550e5d951cf6cfb228f3a82ebf725766a",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_far_equipment_off_390x844.png",
+      "bytes": 41736,
+      "sha256": "ff9d3a79b6685d9114b7459fde70d32273f16a8a6c25c8b59552eaf08e68625d"
+    },
+    {
+      "file": "Pug_hit_front.mp4",
+      "bytes": 48531,
+      "sha256": "73d03bcc6bf3653196606c70b915e5ffed0ff7185802c95d9a199f6473520c85",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "0.791667",
+      "nb_frames": "19",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_hit_side.mp4",
+      "bytes": 35064,
+      "sha256": "84cef2fa6917337f93e751b116d7c42a9b98aae84298f3a4248d46d8286d19c1",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "0.791667",
+      "nb_frames": "19",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_idle_front.mp4",
+      "bytes": 189004,
+      "sha256": "809e0f7b66aae6d5c45fe64806b1d1e505125766d872ad79816074d1710ec6b5",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "4.000000",
+      "nb_frames": "96",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_idle_look_front.mp4",
+      "bytes": 110243,
+      "sha256": "7fcdcd23acd65a29366ff0d02024ecee030536df59e8f2a93e1911c78fe1a49f",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_idle_look_side.mp4",
+      "bytes": 93910,
+      "sha256": "ba2ecabd417e1026f18360b0d8b74f31c2408d6fa498d2aa24e8c085a28cc982",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_idle_side.mp4",
+      "bytes": 115416,
+      "sha256": "cbb80578b4c2ad72bb0129061846ae06a35cdb14bf97b45d212d1560abab0e88",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "4.000000",
+      "nb_frames": "96",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_joy_big_front.mp4",
+      "bytes": 174224,
+      "sha256": "b7a75cd0d067751fe9fd1fe7e5963f29c0264eb15be7df29b452a5918351e87d",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_joy_big_side.mp4",
+      "bytes": 112957,
+      "sha256": "282acaec8831251220fd5e2e562443bf89ee7eaa284f03036cecf2484e42a786",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_joy_small_front.mp4",
+      "bytes": 88534,
+      "sha256": "c1c1923a9e23c2e2967799a764390165c65120681da2f864c2b4a4e56286d78f",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.500000",
+      "nb_frames": "36",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_joy_small_side.mp4",
+      "bytes": 55356,
+      "sha256": "2e84930daaa71c5bb744bd82248f7be681e2b85a68a32d33434024a08d6e0777",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.500000",
+      "nb_frames": "36",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_near_blink_390x844.png",
+      "bytes": 186877,
+      "sha256": "614d55976ea270076def5dcb9712e84e62fa2fae6e15b88c50aef8ec876b8e1b"
+    },
+    {
+      "file": "Pug_near_equipment_off_390x844.png",
+      "bytes": 42885,
+      "sha256": "ce62b7d64c0600c0d9605f809e9459e0268f91303dacaf1ddfee70979d8f257a"
+    },
+    {
+      "file": "Pug_near_far_390x844.png",
+      "bytes": 85105,
+      "sha256": "3a6cc435806238fd002bbc1872a2fe395b037325b93f8cd709271b597f2705a1"
+    },
+    {
+      "file": "Pug_near_idle_390x844.png",
+      "bytes": 190008,
+      "sha256": "fe9f7ed3092163fd82989fcdbc4773388bf748589de6a77fb5f31e07e03501d1"
+    },
+    {
+      "file": "Pug_near_joy_big_390x844.png",
+      "bytes": 190794,
+      "sha256": "b8b6f38c6036603084652f39e405928881885cb3bef618dca74c6345d6f39678"
+    },
+    {
+      "file": "Pug_near_sad_390x844.png",
+      "bytes": 188168,
+      "sha256": "df9e29dac51f11525e9c9118e6104cd9a85327464889f395203d5d056c815e68"
+    },
+    {
+      "file": "Pug_panic_front.mp4",
+      "bytes": 77438,
+      "sha256": "cd3092548769c85f61b3d1b76b8cbad72ea8e065589e51e7354282e4554ec704",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.500000",
+      "nb_frames": "36",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_panic_side.mp4",
+      "bytes": 54778,
+      "sha256": "bce9fee879abc17a185c6e814eab7a19e05cc3955f05c4cf1f6f8e85feb6f8c5",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.500000",
+      "nb_frames": "36",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_point_front.mp4",
+      "bytes": 44411,
+      "sha256": "3f20439cfb534c0b8b054a516dae0e3cffdf4a0c6f614319c93d59fb3c2d5d92",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.000000",
+      "nb_frames": "24",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_point_side.mp4",
+      "bytes": 33559,
+      "sha256": "3f69ae4b0d6b521d4ecd738d0450dfea86cd0bae8a6dd24f5fb1f5e873eeede9",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.000000",
+      "nb_frames": "24",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_sad_front.mp4",
+      "bytes": 93003,
+      "sha256": "3b9805d02c1cbb5c4fc64cc92ee2bfed93e4ccdd5ccc8e4f55e4d6a11004b382",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_sad_side.mp4",
+      "bytes": 59264,
+      "sha256": "4a761ef550af2bd7d08045308be40d100ff5d3e3b8a878fdbc821b0bddc4fc76",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_slash_front.mp4",
+      "bytes": 49185,
+      "sha256": "f63e2e57800ee4f596d38b61cc1908c195f5ba01af2a8b990dcb26702839e245",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.000000",
+      "nb_frames": "24",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_slash_side.mp4",
+      "bytes": 37375,
+      "sha256": "d5f598ed05a6695468bd6f7fde0576bd23fb4f7a7968c1dc0a05060eec4886d2",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "1.000000",
+      "nb_frames": "24",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_tap_front.mp4",
+      "bytes": 32835,
+      "sha256": "d6b999b3d5ff339324fc8a840a9697a3a1275761f4e1791961210ae9d79a09be",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "0.583333",
+      "nb_frames": "14",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_tap_side.mp4",
+      "bytes": 24532,
+      "sha256": "6b253bc83f28833dab810f9b3fc9dcc86f6c92323bbc6a643817e20d5d37070a",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "0.583333",
+      "nb_frames": "14",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_think_front.mp4",
+      "bytes": 71230,
+      "sha256": "2c80ffdc228c3914516ad6f29f2b362c776e9a6d61fdc0d3e23e62c220ef29fe",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_think_side.mp4",
+      "bytes": 47966,
+      "sha256": "ec2179284beeb05ce2123017c0f929ab62d2fcf202474f3ce9bd517fa1db1f37",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_wave_front.mp4",
+      "bytes": 53772,
+      "sha256": "ce455decf029458b48909c7cf1eeb071b1463dbd532cf2befd9f83d4a215b628",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "file": "Pug_wave_side.mp4",
+      "bytes": 23984,
+      "sha256": "9b5052e7863ea0d2e6f073cbfc0a639d75a5fd9cb25b617baae270f27e9f36df",
+      "width": 196,
+      "height": 422,
+      "r_frame_rate": "24/1",
+      "duration": "2.000000",
+      "nb_frames": "48",
+      "side_data_list": [
+        {}
+      ]
+    }
+  ]
+}
