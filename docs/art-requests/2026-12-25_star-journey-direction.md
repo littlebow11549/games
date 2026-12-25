@@ -1,6 +1,6 @@
 # AR-070 星之旅途改版方向圖：戰鬥、驛站、招募
 
-- 狀態：**使用者 2026-12-25 選定戰鬥 B（暮色低視角）**。待交戰鬥 B 修正版，再做驛站、招募
+- 狀態：**使用者 2026-12-25 選定戰鬥 B（暮色低視角）**。**戰鬥 B V2 已交待認可**；後續按使用者交接順序
 - 用途：玩法不變，介面與美術重做前先定方向。使用者選定後，程式端才做三個畫面樣本
 - 原稿存放：`04_idle_party/assets/source/pic/reference/direction-02/`，推 `claude/fervent-ride-4h0vjm`
 - 必讀：[DESIGN_SYSTEM](../../04_idle_party/DESIGN_SYSTEM.md)、[UI_GUIDELINE](../../04_idle_party/UI_GUIDELINE.md)、[VISUAL_SYSTEM](../../04_idle_party/VISUAL_SYSTEM.md)
@@ -100,3 +100,7 @@
 同時交無介面底圖 `battle_b_v2_clean.png`。第 1 版 A、B 保留不覆蓋。
 
 **接著：**驛站、招募照 B 的光線與色調做，每頁仍交兩種構圖。AR-077 的 GUI 第 02 頁以 B 修正版為戰鬥底圖。首發四人 3D 見 [AR-101](2026-12-25_star-journey-heroes-3d.md)。
+
+
+## B V2 交付紀錄（2026-12-25 23:33）
+提交 `1d6e46b2cc0b30e347218cf50abd4a76c0c74485`，遠端新增 5 檔確認。位置 `04_idle_party/assets/source/pic/reference/direction-02/`，兩張 PNG 1170×2532：`battle_b_v2.png`、`battle_b_v2_clean.png`，附 README、量測 JSON 及 SHA。採原生 imagegen 以 B 原圖及四人角色正背參考精修，保留暮色低視角、鍋擋拳、熊人掄錘、橘旗、綠藥箱、星儀與兩側路燈；天空真實延展、地面多區提亮、金色細邊光、透明紅環更亮完整。角色與首領未重新設計。390×844 靜態縮圖：巨像頭頂與血條框陰影底約31px，超過24px；百分比距血條約58px原稿，隊員卡血／招最小距邊24／21px原稿、超過18px。五鍵原圖逐像素檢查通過，非實機。未改動 V1、未改程式、未扣 Tripo 點數。待確認修正版後，依使用者交接順序做 AR077 代表樣（04、10、02）→ AR101 陶阿圓四視圖和鍋三視圖 → AR070 驛站與招募方向各兩種；每項等認可，不插隊。
