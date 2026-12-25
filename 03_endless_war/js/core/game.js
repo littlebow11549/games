@@ -4,6 +4,7 @@ import { lightHero } from '../combat/spirit-effects.js';
 // 遊戲主體：渲染器、主迴圈、時間縮放（命中停頓、字卡暫停、極限閃避慢動作）與各系統的串接。
 import * as THREE from 'three';
 import { levelArt, heroArt, enableHero } from '../world/stage11-art.js';
+import { seatFor } from './team.js';
 import { CameraRig } from './camera.js';
 import { COLORS } from './config.js';
 import { FoeOverlays } from '../ui/foe-overlays.js';
@@ -88,6 +89,33 @@ export class Game {
     this.root?.querySelector('#pad')?.classList.add('combat-arc');
   }
 
+  warmParty() {
+    const members = this.party.heroes.map(h => h.id);
+    this.pres.warm(members); this.fx.ink?.warmCircles(members);
+    this.pres.warmSpirits(members, this.data.resonance.bonds.list);
+  }
+  async dressHero(hero, stage) {
+    const model = await heroArt(hero.def.model, stage.id);
+    if (this.stage !== stage) return;
+    enableHero(hero, model, this.cityReview || this.flags.artReview, this.flags.artReview);
+    const art = hero.mesh.userData.artHero;
+    if (!art || !model) return;
+    lightHero(art, this.fx.ultimates.palette[hero.id]);
+    if (art.mazeStyle) return;
+    art.nativeScale ??= art.model.scale.clone();
+    art.model.scale.copy(art.nativeScale).multiplyScalar(stage.tides || stage.id.startsWith('1-') ? (this.flags.artReview ? 1.48 : 1.32) : 1.16);
+  }
+  /** A story ally joins the fight mid-stage. Returns the hero who stepped back, or null. */
+  recruit(id) {
+    const team = this.party.heroes.map(h => h.id);
+    const seat = seatFor(this.save, this.data.heroes.heroes, team, id, this.stage.id);
+    const out = seat && this.party.heroes[team.indexOf(seat)], hero = seat && this.party.join(id, seat);
+    if (!hero) return null;
+    this.hud.refreshParty(); this.warmParty();
+    void this.dressHero(hero, this.stage);
+    return out;
+  }
+
   startStage(id, { briefing = true } = {}) {
     if (this.previewOnly2d) {
       this.hud.overlay(t('quick.mode'), t('quick.mazeGPU'), [[t('map.title'), () => {
@@ -105,9 +133,7 @@ export class Game {
     this.footfalls?.preload();
     if (this.party.selectTeam(id)) this.hud.refreshParty();
     this.foeOverlays?.warm(); this.fx.warm();
-    const members = this.party.heroes.map(h => h.id);
-    this.pres.warm(members); this.fx.ink?.warmCircles(members);
-    this.pres.warmSpirits(members, this.data.resonance.bonds.list);
+    this.warmParty();
     this.stage = new Stage(this, id);
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
     this.meter = this.evaluating ? this.data.resonance.meter.max : 0;
@@ -118,20 +144,7 @@ export class Game {
     const liveStage = this.stage;
     for (const hero of this.party.heroes) enableHero(hero, null);
     if (liveStage.tides || id === '1-1' || id === '1-2' || id === '6-1') {
-      for (const hero of this.party.heroes) {
-        heroArt(hero.def.model,id).then(model => {
-          if (this.stage !== liveStage) return;
-          enableHero(hero, model, this.cityReview || this.flags.artReview, this.flags.artReview);
-          const art = hero.mesh.userData.artHero;
-          if (art && model) {
-            lightHero(art,this.fx.ultimates.palette[hero.id]);
-            if (!art.mazeStyle) {
-              art.nativeScale ??= art.model.scale.clone();
-              art.model.scale.copy(art.nativeScale).multiplyScalar(liveStage.tides || id.startsWith('1-') ? (this.flags.artReview ? 1.48 : 1.32) : 1.16);
-            }
-          }
-        });
-      }
+      for (const hero of this.party.heroes) this.dressHero(hero, liveStage);
       if (!liveStage.tides && id !== '6-1') levelArt(id).then(bundle => { if (this.stage === liveStage) liveStage.installArt(bundle); });
     }
     this.closeOpening?.();

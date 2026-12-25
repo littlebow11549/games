@@ -249,7 +249,7 @@
    "nameKey": "combat.hero.shipo.name", "nameZh": "石破", "age": 17,
    "lineage": {"beastKey": "combat.beast.xuangui.name", "beastZh": "旋龜", "element": "rock"},
    "role": "tank", "roleZh": "坦克",
-   "model": "model06", "idColor": null,
+   "model": "model06", "idColor": "#ec9f39",
    "stats": {"hp": 170, "speed": 5.6, "radius": 0.48, "height": 1.95, "dmgTakenMul": 0.85},
    "attack": {
     "id": "shipo_atk", "nameKey": "combat.atk.shipo_atk.name", "nameZh": "岩拳", "kind": "melee_arc", "comboReset": 0.7,

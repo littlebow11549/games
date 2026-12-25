@@ -29,6 +29,14 @@ export function validTeam(team, allowed) {
   return Array.isArray(team) && team.length === TEAM_SIZE && new Set(team).size === TEAM_SIZE && team.every(id => allowed.includes(id));
 }
 
+/** Who steps back when a story ally joins mid-stage. A team the player picked for a replay is left alone. */
+export function seatFor(save, heroes, team, id, stage) {
+  if (team.includes(id) || !heroReady(heroes, id)) return null;
+  if (save.data.cleared.includes(stage) && validTeam(save.data.team, pickable(save, heroes))) return null;
+  const free = x => x !== 'weiyan' && (!hasHealer(heroes, team) || hasHealer(heroes, team.filter(y => y !== x)));
+  return ['yueli', ...[...team].reverse()].find(x => team.includes(x) && free(x)) ?? null;
+}
+
 export function teamFor(save, heroes, levels, id) {
   const usual = defaultTeam(levels, id), out = absent(levels, id);
   if (!canPick(save) || !validTeam(save.data.team, pickable(save, heroes))) return usual;

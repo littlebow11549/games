@@ -1,8 +1,9 @@
 // EW=url node camp41.cjs [avoid] [seed] [wipe] — the bot walks every room of 4-1 to the result screen.
+// Q='shipo=new' adds preview parameters to the address.
 // wipe: the party is knocked out once during the lift defence, to check the retry from the rest shelter.
 const fs=require('fs');const {L,open,enter,go}=require('./g.cjs');const [avoid='0.6',seed='7',wipe='']=process.argv.slice(2);
 const ROUTE=['camp','pit','prison','conveyor','vault','plant','pit','secret','shaft','camp','rest','lift'];
-(async()=>{const b=await L.launch();const s=L.SAVE(6);s.shards=['shard01'];const p=await open(b,{w:390,h:844,save:s});const F=p.F;await enter(p,4,'4-1');await go(p);await p.waitForTimeout(600);
+(async()=>{const b=await L.launch();const s=L.SAVE(6);s.shards=['shard01'];const p=await open(b,{w:390,h:844,save:s,q:Object.fromEntries(new URLSearchParams(process.env.Q||''))});const F=p.F;await enter(p,4,'4-1');await go(p);await p.waitForTimeout(600);
 await F.evaluate(()=>{window.__R=__G.renderer.render.bind(__G.renderer)});
 await F.evaluate(fs.readFileSync(__dirname+'/bot31.js','utf8'));
 await F.evaluate(([a,s])=>{__bot.avoid=+a;__bot.seed(+s);__bot.install();__G.stage.tides.data.controls={};__G.paused=false},[avoid,seed]);

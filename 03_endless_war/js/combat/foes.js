@@ -99,6 +99,7 @@ export class Foe {
     if (this.bound>0) this.bound=Math.max(0,this.bound-dt);
     if (this.bindCooldown>0) this.bindCooldown=Math.max(0,this.bindCooldown-dt);
     for (const k in this.cds) this.cds[k] -= dt;
+    if (this.taunted > 0) this.taunted -= dt;
     this.gap -= dt; this.stun -= dt; this.vuln.t -= dt; this.flash -= dt; this.wet -= dt; this.marked -= dt;
     if (this.poison && (this.poison.t -= dt) > 0) { this.poison.acc += dt; if (this.poison.acc >= 0.5) { this.poison.acc = 0; this.hurt(this.poison.dps * this.poison.stacks * 0.5, { quiet: true }); } } else this.poison = null;
     if (this.burn && (this.burn.t -= dt) > 0) { this.burn.acc += dt; if (this.burn.acc >= 0.5) { this.burn.acc = 0; this.hurt(this.burn.dps * 0.5, { quiet: true }); } } else this.burn = null;

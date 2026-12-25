@@ -1,5 +1,6 @@
 // Registered paths include unshipped art. Ready models are rendered from their GLBs.
 import * as THREE from 'three';
+import { shipoOn } from './config.js';
 
 export const ASSET_STATUS = 'mixed';
 
@@ -22,6 +23,7 @@ for (const item of Object.values(reg)) {
 // maze loader enforces scope rather than enabling them on every stage.
 add('model04', 'assets/runtime/models/model04.glb', 'model', { status:'ready', scope:'chapter2-maze' });
 add('model05', 'assets/runtime/models/model05.glb', 'model', { status:'ready', scope:'chapter2-maze' });
+add('model06', 'assets/runtime/models/model06.glb', 'model', { status:shipoOn() ? 'ready' : 'placeholder', scope:'chapter4-maze' });
 add('beast02', 'assets/runtime/models/beast02.glb', 'model', { status:'ready', scope:'chapter2-maze' });
 for (const kind of ['loot', 'supply', 'shard']) add('pickup_' + kind, 'assets/runtime/models/pickup-' + kind + '.glb', 'model', { status:'ready', scope:'maze-pickup' });
 for (const p of ['prop_echostele', 'prop_stormguardian', 'prop_stormtrain_head', 'prop_stormtrain_car']) add(p, `assets/runtime/models/${p}.glb`, 'model', { status:'ready', scope:'storm-maze' });

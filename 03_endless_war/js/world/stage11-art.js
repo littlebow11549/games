@@ -8,6 +8,7 @@ import { ASSETS } from '../core/assets.js';
 import { prepareMirrorArt } from './mirror-depths.js';
 import { warmTerrain } from './terrain-maps.js';
 import { equipThunderSpear, updateThunderSpear } from './hero-spear.js';
+import { RUN_PACE, guardRun, mountShield, rockCue, updateShield } from './rock-rig.js';
 
 import { retargetZhuyan, fitZhuyan, groundZhuyan } from './zhuyan-maze-art.js';
 
@@ -22,7 +23,7 @@ const urlOf = (name) => {
 };
 function load(key) {
   if (!loading.has(key)) loading.set(key, loader.loadAsync(urlOf(key)).then(data=>{
-    if (/^model0[1-5]$/.test(key)) data.scene.traverse(o=>{
+    if (/^model0[1-6]/.test(key)) data.scene.traverse(o=>{
       if (!o.isMesh) return;
       for (const mat of [o.material].flat()) {
         if(mat.map) mat.map.anisotropy=4;
@@ -80,7 +81,14 @@ async function rotationClips(model, key, suffix, names, signal) {
 export function heroArt(key, id) {
   if (key === 'model04') return moonMazeArt();
   if (key === 'model05') return hailanPlayerArt();
+  if (key === 'model06') return shipoArt();
   return /^model0[1-6]$/.test(key) && ASSETS[key]?.status==='ready' ? load(key) : Promise.resolve(null);
+}
+/** Null while his model is not registered as ready. The shell is optional, the body is not. */
+async function shipoArt() {
+  if (ASSETS.model06?.status !== 'ready') return null;
+  const [body, shell] = await Promise.all([load('model06'), load('model06-shield')]);
+  return body && { ...body, mazeStyle:'rock', shell:shell?.scene };
 }
 let moonLoading;
 function moonMazeArt() {
@@ -188,6 +196,7 @@ export async function prepareStageArt(id) {
   }
   if (id==='3-1') bodies.push(moonMazeArt(),hailanPlayerArt());
   if (id==='4-1' || id==='4-2') bodies.push(moonMazeArt());
+  if (id==='4-1' && ASSETS.model06?.status==='ready') bodies.push(shipoArt());
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = Promise.all([warmTerrain(id), id==='6-1' && prepareMirrorArt()]);
   await Promise.all([surfaces, ...actors.map(async key => {
@@ -469,6 +478,7 @@ const heroCue = (hero, cue) => {
 // Map actual game art cues to available rotation sidecars; game logic stays authoritative.
 function mazeCue(style,cue) {
   if (!cue) return null;
+  if (style==='rock') return rockCue(cue);
   let clip;
   if(cue.name==='attack') clip=style==='moon' ? castCue(cue) : 'shoot';
   if(cue.name==='hurt') clip='hit_to_body_01';
@@ -517,18 +527,20 @@ export function enableHero(hero, data, review = false, motion = false) {
   if (!m.userData.artHero && data) {
     const model = clone(data.scene);
     if (data.mazeStyle && !fitMazeBody(model,hero.def.stats.height)) return;
+    const rock = data.mazeStyle==='rock', shell = rock ? mountShield(model, data.shell) : null;
     setMeshFlags(model, () => true);
     model.name = 'Stage11Hero_' + hero.id;
     m.add(model);
     const mixer = new THREE.AnimationMixer(model);
-    const clips = new Map(data.animations.map(a => [a.name, keepLocomotionInPlace(a, model)]));
+    const clips = new Map(data.animations.map(a => [a.name, rock ? a : keepLocomotionInPlace(a, model)]));
+    if (rock) guardRun(clips);
     // Each rig owns its idle in normal play too. Retain the released maze
     // tracks when present, filling gaps from the same actor's skeleton.
     const authored=castClips(data.scene,model,hero.id,limbSolver);
     for(const clip of authored) {
       if(clip.name==='idle' || motion || !clips.has(clip.name)) clips.set(clip.name,clip);
     }
-    const animatedMaze=!!data.mazeStyle && (motion || !data.mazeActions) && clips.has('invoke');
+    const animatedMaze=!!data.mazeStyle && !rock && (motion || !data.mazeActions) && clips.has('invoke');
     for (const clip of makeBasicAttackClips(hero, model, review)) clips.set(clip.name,clip);
     let left, right;
     model.traverse(node => {
@@ -536,7 +548,7 @@ export function enableHero(hero, data, review = false, motion = false) {
       if (node.isBone && /RightHand$/i.test(node.name)) right=node;
     });
     m.userData.artHero = { model, mixer, clips, review, personalIdle:authored.length>0, animatedMaze, left, right, current:null, mode:null, cue:null, mazeStyle:data.mazeStyle, mazeActions:data.mazeActions, restY:model.position.y, bodyHeight:hero.def.stats.height*1.32,
-      activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id) };
+      activeFor:0, speed:0, weapon: equipThunderSpear(model, hero.id), shell };
     if (!motion && data.mazeStyle==='sea' && data.mazeActions) {
       void loadTidalClip(data).then(result=>{
         for(const clip of result) clips.set(clip.name,clip);
@@ -552,6 +564,7 @@ export function enableHero(hero, data, review = false, motion = false) {
       a.current=a.mixer.clipAction(a.clips.get('idle')).reset().play();
       a.mode=m.userData.artMotion=m.userData.artClip='idle';
       a.mixer.update(0);
+      updateShield(a.shell, 'idle', 0, 0, true);
     }
     if (!a.on) { a.mixer.stopAllAction(); a.current = null; a.mode = null; a.cue = null; a.activeFor = 0; a.speed = 0; if (a.mazeStyle) a.model.position.y=a.restY; }
   }
@@ -579,6 +592,8 @@ export function tickHero(hero, party, dt) {
     else {a.tidalCue=a.tidalCast=null;a.activeFor=0;} // Interrupted before release.
   }
   let spec=null;
+  // His longer recoveries give way as soon as he walks.
+  if(!newCue && a.free && a.speed>1 && a.current?.time>a.free) a.activeFor=0;
   if(a.activeFor>0) {
     if(a.tidalCue && a.tidalCue===cue) spec=['tidal_cry',0,Infinity,.08];
     else if(a.mazeStyle && !a.animatedMaze) spec=mazeCue(a.mazeStyle,cue);
@@ -587,10 +602,12 @@ export function tickHero(hero, party, dt) {
       spec=action ? [action,0,1,.06] : heroCue(hero,cue);
     }
   }
+  if(newCue) { a.free=spec?.[5]; if(spec?.[4]) a.activeFor=spec[4]; }
   const hasCue = !!spec && (!a.mazeStyle || a.clips.has(spec[0]));
   const move = Number.isFinite(hero.artSpeed) ? hero.artSpeed : Math.hypot(hero.vx, hero.vz);
   a.speed += (move - a.speed) * (1 - Math.exp(-18 * dt));
-  const mode = hasCue ? cue.name : (a.speed > (a.mode === 'run' ? .30 : .55) ? 'run' : 'idle');
+  const running = a.speed > (/run$/.test(a.mode) ? .30 : .55), hold = party.rock?.holds(hero);
+  const mode = hasCue ? cue.name : hold ? (running ? 'guard_run' : 'guard_hold') : running ? 'run' : 'idle';
   if (a.edge) a.edge.value=party.g.reduceMotion ? .24 : mode==='ult' ? .91 : hasCue ? .54 : .24;
   if (mode !== a.mode || (hasCue && newCue)) {
     const requested = hasCue ? spec[0] : mode;
@@ -629,7 +646,7 @@ export function tickHero(hero, party, dt) {
     hero.mesh.userData.artMotion = mode;
   }
   if (mode==='idle' && a.personalIdle && a.current) a.current.setEffectiveTimeScale(party.g.reduceMotion ? .45 : 1);
-  if (mode === 'run' && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / 4.5,.66,1.65));
+  if (/run$/.test(mode) && a.current) a.current.setEffectiveTimeScale(THREE.MathUtils.clamp(a.speed / (a.mazeStyle==='rock' ? RUN_PACE : 4.5),.66,1.65));
   // Don't advance past the curated section if the frame crosses its end.
   if (hasCue && a.tidalCast && a.current?.getClip().name==='tidal_cry') {
     // The game finishes the cast before ticking hero art. Follow its
@@ -643,7 +660,7 @@ export function tickHero(hero, party, dt) {
   if (a.mazeActions && !(a.animatedMaze && a.mazeStyle==='moon')) settleMazeActor(a,dt);
   a.activeFor = Math.max(0,a.activeFor - dt);
   updateThunderSpear(a.weapon, hero.mesh, mode, dt);
-
+  if (a.shell && a.current) updateShield(a.shell, a.current.getClip().name, a.current.time, dt);
 }
 
 export function mountCore(foe, data) {

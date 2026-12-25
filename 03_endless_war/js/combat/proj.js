@@ -163,7 +163,7 @@ export class Projectiles {
         if (g.party.bf.absorbs(p)) dead = true;
         else if (miner?.alive && Math.hypot(miner.x - p.x, miner.z - p.z) <= miner.radius + p.r) { miner.hurt(p.dmg); dead = true; }
         else if (h && Math.hypot(h.x - p.x, h.z - p.z) <= h.radius + p.r) {
-          g.damageHero(p.dmg, { from: p.from, knock: p.knock, dir: { x: p.vx, z: p.vz }, dot: p.dot });
+          g.damageHero(p.dmg, { from: p.from, knock: p.knock, dir: { x: p.vx, z: p.vz }, dot: p.dot, shot: true });
           dead = true;
         }
       }

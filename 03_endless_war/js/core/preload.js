@@ -1,4 +1,5 @@
 // Keep compressed media on disk. Decode only the visible scene and its immediate neighbours.
+import { shipoOn } from './config.js';
 let paths = [], priority = [], active = false, suffix = '', controlled = false;
 const queued = new Set(), done = new Set(), retry = new Set();
 const retained = new Map();
@@ -113,7 +114,7 @@ export function initPreload(version) {
     void Promise.allSettled([import('../kaiju/index.js'), import('../ui/mirror.js'), import('../ui/ending.js')]);
     await ready;
     if (!globalThis.EW_ASSETS) return;
-    paths = Object.keys(globalThis.EW_ASSETS);
+    paths = Object.keys(globalThis.EW_ASSETS).filter(p => shipoOn() || !p.includes('/model06'));
     if (controlled) {
       try {
         const base = new URL('./', document.baseURI).href;

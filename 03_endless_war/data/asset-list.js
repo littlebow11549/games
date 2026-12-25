@@ -230,6 +230,8 @@ globalThis.EW_ASSETS = {
  "assets/runtime/models/model05-maze-actions.json": "dd1c5748a7ce73b958283143",
  "assets/runtime/models/model05-tidal-cry.json": "5dc39b158e52cf0871e6a14c",
  "assets/runtime/models/model05.glb": "03f47289da12932a7ee5644f",
+ "assets/runtime/models/model06-shield.glb": "ecb4d456de01011765170116",
+ "assets/runtime/models/model06.glb": "9a74e6057af2b210af74f655",
  "assets/runtime/models/model08.glb": "cfbb4d8a8d1c0743c191c6e8",
  "assets/runtime/models/pickup-loot.glb": "a172ea4415cbb54589ac8328",
  "assets/runtime/models/pickup-shard.glb": "a92717aed0bb598592e3da75",

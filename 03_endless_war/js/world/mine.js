@@ -3,6 +3,7 @@
 import { t } from '../core/i18n.js';
 import { Weather, distance, bearing, firstStep } from './storm-hazards.js';
 import { installMineArt } from './mine-art.js';
+import { normalize } from '../combat/shapes.js';
 import { MinerGauge } from '../ui/storm-gauge.js';
 
 const SPACING = .58; // Metres of trail between two miners in the line.
@@ -122,6 +123,10 @@ export class Mine extends Weather {
     const { g } = this.s, [x, z] = this.data.demo;
     this.quakeAt(x, z); this.peek(x, z, 2, 6);
     g.hud.banner(t('mine.shipo'), t('mine.shipoSub'));
+    const seat = g.recruit?.('shipo'), h = seat && g.party.active;
+    if (!seat) return;
+    h.face = normalize(x - h.x, z - h.z); h.artCue = { name: 'skill', sec: .7, skill: 'ground_line' };
+    g.hud.toast(t('mine.seat', { name: seat.name }));
   }
   peek(x, z, sec, reach) { if (!this.s.g.reduceMotion) this.s.g.camRig.peek?.(x, z, sec, reach); }
   quakeAt(x, z) {
@@ -242,7 +247,7 @@ export class Mine extends Weather {
     for (const f of this.s.g.foes) {
       if (f.dead || f.def.isProp) continue;
       let target = null;
-      if (escort && f.room === id && distance(f, h) > this.data.miners.pull && (id !== 'lift' || (f.seq ??= this.seq = (this.seq ?? 0) + 1) % 2)
+      if (escort && !(f.taunted > 0) && f.room === id && distance(f, h) > this.data.miners.pull && (id !== 'lift' || (f.seq ??= this.seq = (this.seq ?? 0) + 1) % 2)
         && (id !== 'shaft' || f.id === 'enemy07')) {
         let best = Infinity;
         for (const m of this.miners) if (m.alive && (id !== 'shaft' || this.marked.has(m.group))) { const d = distance(f, m); if (d < best) { best = d; target = m; } }
