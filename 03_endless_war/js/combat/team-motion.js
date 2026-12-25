@@ -142,10 +142,10 @@ class Threads {
 export class TeamMotion {
   constructor(g) {
     this.g=g;
-    this.lines=new Threads(g.scene,g.camera,true,!!g.fx.ink);
+    this.lines=new Threads(g.scene,g.camera,true,!!g.fx?.ink);
     this.palette={...color,...spiritInk};
     this.signature=new SpiritEffects(this.lines);
-    this.ink=this.signature.ink=g.fx.ink;
+    this.ink=this.signature.ink=g.fx?.ink;
     this.path=[];
     this.arcs=[];
     this.links=[];

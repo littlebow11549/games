@@ -3,13 +3,13 @@
 // 全部使用同一個版本鍵；各模組之間的 import 一律寫不帶 ?v= 的相對路徑，由 import map 補上。
 // 新增或刪除 js 檔時必須同步更新 MODULES；tools/tests/version.test.mjs 會比對磁碟上的檔案。
 (function (g) {
-  const VERSION = '20261225d1';
+  const VERSION = '20261225e1';
   const MODULES = [
     'main.js', 'ui/hex.js',
     'combat/review-fx.js', 'combat/target-lock.js', 'ui/minimap.js', 'ui/quick-pass.js', 'ui/review.js', 'ui/guide.js', 'ui/mirror.js', 'ui/mirror-film.js', 'ui/ending.js', 'ui/ultimate.js',
     'core/preload.js', 'core/config.js', 'core/assets.js', 'core/data.js', 'core/save.js', 'core/team.js', 'ui/team-picker.js', 'core/i18n.js', 'core/audio.js', 'core/footfalls.js', 'core/orientation.js', 'core/camera.js', 'core/input.js', 'core/dev.js', 'core/game.js',
     'world/review-scenery.js', 'world/maze-surfaces.js', 'world/mirror-depths.js', 'world/mirror-fragments.js', 'world/mirror-bell.js', 'world/tides.js', 'world/storm.js', 'world/storm-city.js', 'world/storm-props.js', 'world/storm-models.js', 'world/storm-surfaces.js', 'world/storm-sky.js', 'world/storm-hazards.js', 'world/tower.js', 'world/tower-art.js', 'world/tower-surfaces.js', 'world/mine.js', 'world/mine-art.js', 'world/mine-surfaces.js', 'world/hunter-mech.js', 'world/tide-art.js', 'world/tide-surface.js', 'world/terrain-maps.js', 'world/district.js', 'world/tide-ruins.js', 'world/dungeon.js', 'world/city-layer.js', 'world/city-props.js', 'world/contact-shadows.js', 'world/greybox.js', 'world/stage11-art.js', 'world/pickup-art.js', 'world/cast-motion.js', 'world/xiangliu-motion.js', 'world/zhuyan-maze-art.js', 'world/hero-spear.js',
-    'combat/miracle-circle.js', 'ui/skill-palette.js', 'combat/spirit-effects.js', 'combat/screen-light.js', 'combat/team-motion.js', 'combat/contact.js', 'combat/shapes.js', 'combat/tele-art.js', 'combat/enemy-art.js', 'combat/ground-art.js', 'combat/number-art.js', 'combat/fx.js', 'combat/proj.js', 'combat/difficulty.js', 'combat/blessings.js', 'combat/bless-fx.js', 'combat/overdrive.js', 'combat/foes.js', 'combat/party.js', 'combat/stage.js',
+    'combat/miracle-circle.js', 'ui/skill-palette.js', 'combat/spirit-effects.js', 'combat/screen-light.js', 'combat/ink-fx.js', 'combat/team-motion.js', 'combat/contact.js', 'combat/shapes.js', 'combat/tele-art.js', 'combat/enemy-art.js', 'combat/ground-art.js', 'combat/number-art.js', 'combat/fx.js', 'combat/proj.js', 'combat/difficulty.js', 'combat/blessings.js', 'combat/bless-fx.js', 'combat/overdrive.js', 'combat/foes.js', 'combat/party.js', 'combat/stage.js',
     'kaiju/intro.js', 'kaiju/leave.js', 'kaiju/move-film.js', 'kaiju/move-art.js', 'kaiju/attack-fx.js', 'kaiju/attack-fx-assets.js', 'kaiju/rules.js', 'kaiju/arena-art.js', 'kaiju/clash-art.js', 'kaiju/view.js', 'kaiju/duel-art.js', 'kaiju/model.js', 'kaiju/city.js', 'kaiju/stage.js', 'kaiju/index.js',
     'ui/limiter.js', 'ui/story.js', 'ui/story-speed.js', 'ui/harbour.js', 'ui/embers.js', 'ui/title-fire.js', 'ui/worldmap.js', 'ui/stage-keyart.js', 'ui/presentation.js', 'ui/strike.js', 'ui/impact-glyphs.js', 'ui/impact-letter.js', 'ui/settings.js', 'ui/hud.js', 'ui/storm-gauge.js', 'ui/foe-overlays.js',
   ];
