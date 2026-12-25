@@ -37,6 +37,7 @@ export const STORY_CHAPTER_REVIEW = {
 export const OPENING_SCENES = {
   '1-1':['lastCall','kunlun','cg01','fallout','lifelineRail','briefing','cg02','rollCall'],
   '1-2':['plan12','factory'], '2-1':['plan21','landfall','cg07'], '2-2':['plan22','temple'],
+  '3-1':['plan31','flight','lastTrain'],
 };
 // 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
 export function openingTrack(id) {
@@ -71,6 +72,7 @@ export function operationScore(game, id, replay = false) {
     }
   };
 }
+export const STORM_BEATS = { switch:['switchyard'], stage_mid:['carriage','cg09','promise'], platform:['platform'] };
 export const PORT_BEATS = { market:['beacon'], lighthouse:['lifeline'] };
 export const CITY_BEATS = {
   valve1:['pipe'], valve2:['reply'], card:['badge'], boss_intro:['cg03','knock'],
@@ -108,6 +110,7 @@ export function playBeat(g, timings, after = () => {}) {
   for (const tm of [].concat(timings)) {
     const key = `${id}:${tm}`, list = id === '6-1' ? MIRROR_BEATS[tm] : id === '2-2' && g.stage.tides
       ? (g.flags?.director ? SEA_BEATS[tm] : tm === 'after_duel' ? ['cg08'] : null)
+      : g.flags?.director && id === '3-1' ? STORM_BEATS[tm]
       : g.flags?.director && id === '2-1' ? PORT_BEATS[tm]
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     const shot = typeof document !== 'undefined' && g.stage.tides && (id === '2-1'

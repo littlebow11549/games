@@ -1,0 +1,11 @@
+#hud #storm-front {
+  position:absolute;top:calc(var(--safe-t) + 128px);left:8px;z-index:1;pointer-events:none;
+  display:grid;gap:3px;width:max-content;max-width:calc(100% - var(--hud-lane) - 10px);padding:3px 10px 5px 8px;
+  background:linear-gradient(100deg,#1a1038ec,#10152cc9);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%);
+  border-left:3px solid #a98bff;color:#e9e1ff;font-size:12px;line-height:16px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+#hud #storm-front[hidden] {display:none;}
+#hud #storm-front i {display:block;height:3px;min-width:92px;background:linear-gradient(90deg,#b79bff,#ff8f66) left/calc(var(--front,0)*100%) 100% no-repeat,#ffffff2b;}
+#hud #storm-front[data-level="near"] {border-color:#ffb85c;color:#ffe3b4;}
+#hud #storm-front[data-level="in"] {border-color:#ff7b5e;color:#ffd6c8;}
+@media (max-width:385px) {#hud #storm-front {top:calc(var(--hud-room) + 24px);font-size:11px;}}

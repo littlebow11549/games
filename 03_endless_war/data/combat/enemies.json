@@ -1091,6 +1091,26 @@
    },
    "attacks": [],
    "noteZh": "4-2 目標：切斷獸核輸送管。由核心守衛 enemy10 看守"
+  },
+  {
+   "id": "prop_echostele",
+   "nameKey": "combat.obj.prop_echostele.name",
+   "nameZh": "迴音碑",
+   "stage": [
+    "3-1"
+   ],
+   "tier": "heavy",
+   "threat": 0,
+   "drawCalls": 3,
+   "stats": {
+    "hp": 70,
+    "radius": 0.8,
+    "height": 2.4,
+    "poise": 0,
+    "static": true
+   },
+   "attacks": [],
+   "noteZh": "3-1 迴音廣場：讙在場時，每座碑會把腳步聲放到玩家身後；打碎一座就少一個假訊"
   }
  ],
  "hazards": [

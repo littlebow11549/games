@@ -1,0 +1,22 @@
+import { t } from '../core/i18n.js';
+
+// Distance to the storm front. Read-only, sits under the room name and never takes touches.
+export class StormGauge {
+  constructor(root) {
+    const host = root?.querySelector('#hud');
+    this.el = document.createElement('div');
+    this.el.id = 'storm-front'; this.el.hidden = true;
+    this.label = document.createElement('b'); this.bar = document.createElement('i');
+    this.el.append(this.label, this.bar); host?.append(this.el);
+  }
+  show(metres, near) {
+    const text = metres == null ? null : metres <= 0 ? t('storm.front.in') : t('storm.front', { n: Math.ceil(metres) });
+    if (text === this.text) return;
+    this.text = text; this.el.hidden = text == null;
+    if (text == null) return;
+    this.label.textContent = text;
+    this.el.dataset.level = metres <= 0 ? 'in' : metres < near ? 'near' : 'far';
+    this.bar.style.setProperty('--front', String(Math.max(0, Math.min(1, 1 - metres / 60))));
+  }
+  dispose() { this.el.remove(); }
+}

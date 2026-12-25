@@ -44,7 +44,7 @@ export function buildMap(d) {
     id: r.id, label: r.label, name: r.name, type: r.type, x0: r.x, z0: r.y, w: r.w, h: r.h,
     x1: r.x + r.w, z1: r.y + r.h, cx: r.x + r.w / 2, cz: r.y + r.h / 2,
     fight: r.fight ?? null, bless: r.bless ?? null, grants: r.grants ?? null, boss: r.boss ?? null,
-    shard: r.shard ?? null, elite: r.elite ?? null, minutes: r.minutes ?? 0, hardCheckpoint: !!r.hardCheckpoint,
+    shard: r.shard ?? null, elite: r.elite ?? null, minutes: r.minutes ?? 0, hardCheckpoint: !!r.hardCheckpoint, open: r.open ?? [],
   }));
   const byId = Object.fromEntries(rooms.map((r) => [r.id, r]));
   const links = d.links.map((l, i) => {
@@ -117,7 +117,8 @@ export function buildMap(d) {
   }
 
   // 牆：每個房間四邊，在門口留缺口
-  const walls = [];
+  // 開放邊（open）不建牆，另列 edges 供強風判定墜落。
+  const walls = [], edges = [];
   for (const r of rooms) {
     for (const side of ['N', 'S', 'W', 'E']) {
       const horizontal = side === 'N' || side === 'S';
@@ -128,6 +129,7 @@ export function buildMap(d) {
       let cur = origin;
       const emit = (from, to) => {
         if (to - from < 0.1) return;
+        if (r.open.includes(side)) { edges.push({ room: r.id, side, at: fixed, from, to }); return; }
         walls.push(horizontal ? { x0: from, z0: fixed - 0.25, x1: to, z1: fixed + 0.25 } : { x0: fixed - 0.25, z0: from, x1: fixed + 0.25, z1: to });
       };
       for (const g of gaps) { emit(cur, g - doorW / 2); cur = g + doorW / 2; }
@@ -138,7 +140,7 @@ export function buildMap(d) {
   shapeRooms(rooms,doors,d.stage);
   const walk = [...rooms.map((r) => ({ x0: r.x0, z0: r.z0, x1: r.x1, z1: r.z1, room: r.id })), ...links.flatMap((l) => l.segs.map((s) => ({ ...s, link: l.i })))];
   const bounds = walk.reduce((b, s) => ({ x0: Math.min(b.x0, s.x0), z0: Math.min(b.z0, s.z0), x1: Math.max(b.x1, s.x1), z1: Math.max(b.z1, s.z1) }), { x0: 1e9, z0: 1e9, x1: -1e9, z1: -1e9 });
-  return { stage: d.stage, title: d.title, start: d.start, goal: d.goal, blessingCap: d.blessingCap ?? 2, rooms, byId, links, doors, walls, walk, bounds };
+  return { stage: d.stage, title: d.title, start: d.start, goal: d.goal, blessingCap: d.blessingCap ?? 2, rooms, byId, links, doors, walls, edges, walk, bounds };
 }
 
 /** 圓形（半徑 r）是否完全站在可走區內：以四個方向的取樣點判斷 */

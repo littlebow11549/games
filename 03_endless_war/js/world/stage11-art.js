@@ -177,6 +177,7 @@ export async function prepareStageArt(id) {
   if (id === '1-1') actors.push('enemy06', 'prop_nestcore');
   if (id === '1-2') actors.push('enemy05', 'enemy07', 'enemy09', 'beast01');
   if (id === '2-1' || id === '2-2') actors.push('enemy05','enemy06','enemy07','enemy09');
+  if (id === '3-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   if (id === '6-1') actors.push('enemy05','enemy06','enemy07','enemy09');
   // Never enter a fight with an invisible actor. Use the loading screen's retry.
   const bodies=[];
@@ -184,6 +185,7 @@ export async function prepareStageArt(id) {
     bodies.push(moonMazeArt(),id==='2-2' ? hailanPlayerArt() : hailanMazeArt());
     if (id==='2-2') actors.push('beast02');
   }
+  if (id==='3-1') bodies.push(moonMazeArt(),hailanPlayerArt());
   if (stageAsset[id]) actors.push(stageAsset[id]);
   const surfaces = Promise.all([warmTerrain(id), id==='6-1' && prepareMirrorArt()]);
   await Promise.all([surfaces, ...actors.map(async key => {
@@ -191,7 +193,7 @@ export async function prepareStageArt(id) {
     if (!data) throw new Error('Could not load ' + key);
     if (key.startsWith('enemy')) warmedEnemies.set(key,data);
   })]);
-  if ((await Promise.all(bodies)).some(model=>!model)) throw new Error('Could not load chapter two party');
+  if ((await Promise.all(bodies)).some(model=>!model)) throw new Error('Could not load the stage party');
 }
 
 let zhuyanMaze;
@@ -694,7 +696,7 @@ export function enableEnemy(foe) {
   const stage = foe.g.stage;
   const key = foe.def.model;
   const spec = enemyClips[key];
-  if (!spec || !['1-1','1-2','2-1','2-2','6-1'].includes(stage?.id)) return;
+  if (!spec || !['1-1','1-2','2-1','2-2','3-1','6-1'].includes(stage?.id)) return;
   const attach = data => {
     const {mesh,bar} = foe;
     if (!data || foe.dead || !mesh.parent || stage !== foe.g.stage) return;

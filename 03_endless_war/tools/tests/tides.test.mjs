@@ -37,7 +37,7 @@ function fixture(id, evaluating = true) {
   return {g,h,s,enter,tick,clear};
 }
 test('第 2 章加入正式流程，兩隊按關卡換人，回第一章恢復原編成',()=>{
-  assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2']);
+  assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2','3-1']);
   const p=Object.create(Party.prototype);
   p.g={save:new Save(false,null),data:{heroes:readJson('data/combat/heroes.json')},levels:{'2-1':readJson('levels/2-1.dungeon.json'),'2-2':readJson('levels/2-2.dungeon.json')}};
   p.pool=new Map();p.createHero=id=>({id,mesh:{}});
@@ -132,6 +132,7 @@ test('正式存檔跨章解鎖，機關不依賴評測開關，相柳勝利後�
   assert.deepEqual(g.save.data.cleared, ['1-1','1-2','2-1']);
   assert.deepEqual(g.save.data.summons.unlocked, []);
   victory();
-  assert.deepEqual(new Save(false,store).data.cleared, STAGES);
+  assert.deepEqual(new Save(false,store).data.cleared, ['1-1','1-2','2-1','2-2']);
+  assert.ok(new Save(false,store).isUnlocked('3-1',STAGES));
   assert.deepEqual(new Save(false,store).data.summons.unlocked,[]);
 });

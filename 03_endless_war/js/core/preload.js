@@ -31,6 +31,7 @@ export function stagePriority(id, path) {
       path.includes('/stage' + id.replace('-', '')) || path.includes('/bgm_b' + zone)) return 1;
   if (zone === '6' && /mirror|\/cg2[0-4]|\/review\.|6-1\.dungeon/.test(path)) return 2;
   if (zone === '2' && /harbour-|terrain_sea|model0[45]|beast02|xiangliu/.test(path)) return 2;
+  if (id === '3-1' && /model0[45]|\/cg09/.test(path)) return 2;
   if (zone === '1' && /\/cg0[1-4]|zhuyan|beast01/.test(path)) return 2;
   if (/\/models\/(model0[123]|enemy|prop_)|\/portraits\/avatar_|\/ui\/(ui_|foe)|\/icons\/|\/fx\/|terrain_(district|walk)/.test(path)) return 3;
   if (id.endsWith('-2') && /\/duel|\/kaiju|\/strikes\/|bifang/.test(path)) return 4;
