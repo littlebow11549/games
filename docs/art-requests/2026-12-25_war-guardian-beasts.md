@@ -1,9 +1,11 @@
-# AR-074 無盡之戰：守護獸 3D 模型 5 隻（共鳴技變身用）
+# AR-076 無盡之戰：守護獸 3D 模型 5 隻（共鳴技變身用）
 
 - 狀態：**待製作，先做 B1 夔**
-- 主責：④ 美術收檔。模型製作：GPT／Tripo
-- 付費：**Tripo 會扣點數，開始前先請使用者確認**
-- 交付資料夾：`03_endless_war/assets/runtime/models/`（原稿放 `assets/source/models/guardian/`）
+- 編號：原為 AR-074，因與「全角色動作與技能特效」總單撞號，改為 AR-076
+- 製作：Kevin。收檔與套進遊戲：Claude
+- 付費：不使用使用者的 Tripo 點數。需要任何付費服務時先停，由使用者決定
+- 交付資料夾：`03_endless_war/assets/source/3d/guardian/<獸名>/`（遊戲用的壓縮檔由 Claude 產生，請不要直接放進 `runtime`）
+- 交付分支：`claude/fervent-ride-4h0vjm`，推之前先合併最新版，不要強制推送
 
 ## 1. 目的
 放共鳴技後，角色會變身成自己的山海守護獸 8 秒：每隻的普攻與技能依角色定位不同（見清單）。衛焰的畢方已經用現有模型 `model08.glb` 完成。其他五人目前以守護靈原畫附身，需要這五隻的正式模型。
@@ -18,6 +20,8 @@
 | B4 | 海瀾 | 文鰩 | `guardian_wenyao.glb` | `endless_war_spirit05_hailan.png` | 大片翼狀胸鰭、尖吻、藍鱗，騰空姿勢 | 振翅揮出水波 | 雙翼往前拍，推出海嘯 |
 | B5 | 石破 | 旋龜 | `guardian_xuangui.glb` | `endless_war_spirit06_shipo.png` | 鳥喙龜首、六角龜甲金色裂紋 | 前足交替踏地 | 縮入甲中再重重落地 |
 
+檔名與路徑範例：`03_endless_war/assets/source/3d/guardian/kui/guardian_kui.glb`。可對照的現有成品：畢方 `03_endless_war/assets/runtime/models/model08.glb`。
+
 ## 3. 規格
 - GLB，已綁骨架，單一 mesh，三角面 6,000 到 12,000，貼圖 1024 一張，檔案 2 MB 以內。
 - 正面朝 +Z，腳底在 Y = 0，靜止姿勢置中。
@@ -27,6 +31,7 @@
 - 不要把火焰、閃電、水花或光暈做進模型，特效由程式疊加。
 
 ## 4. 交付與檢查
+- 附可編輯原稿（例如 `.blend`）與 `README.md`：用什麼工具做、已知問題。
 - 每隻附正、側、背、俯視四張截圖，以及五段動作的預覽影片。
 - **先交 B1**，套進遊戲給使用者看過，再做其餘四隻。
 - Claude 收檔檢查：面數、朝向、腳底高度、動作名稱與長度、手機畫面辨識度、嘴部位置與光波是否對齊。
