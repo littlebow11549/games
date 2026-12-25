@@ -209,6 +209,7 @@
  "hud.keyMove": "/ Arrows: Move",
  "hud.castMeter": "Cast ultimate, Resonance {n} of 100",
  "hud.meter": "Resonance {n}",
+ "hud.beastForm": "Beast Form: attacks fire light waves, skill sweeps the field",
  "hud.meterNotFull": "Resonance Not Full",
  "hud.perfectDodge": "Perfect Dodge",
  "hud.opening": "Opening!",

@@ -1,0 +1,32 @@
+# AR-074 無盡之戰：守護獸 3D 模型 5 隻（共鳴技變身用）
+
+- 狀態：**待製作，先做 B1 夔**
+- 主責：④ 美術收檔。模型製作：GPT／Tripo
+- 付費：**Tripo 會扣點數，開始前先請使用者確認**
+- 交付資料夾：`03_endless_war/assets/runtime/models/`（原稿放 `assets/source/models/guardian/`）
+
+## 1. 目的
+放共鳴技後，角色會變身成自己的山海守護獸 8 秒：普攻是貫穿光波，技能是環場掃射。衛焰的畢方已經用現有模型 `model08.glb` 完成。其他五人目前以守護靈原畫附身，需要這五隻的正式模型。
+
+## 2. 清單
+
+| 編號 | 角色 | 守護獸 | 檔名 | 造型依據（`03_endless_war/assets/source/pic/sheet/`） | 必須認得出的特徵 |
+|---|---|---|---|---|---|
+| B1 | 沈霆 | 夔 | `guardian_kui.glb` | `endless_war_spirit02_shenting.png`、`endless_war_sheet13_kui_v2.png` | 雙彎角、一足、紫雷鬃毛 |
+| B2 | 白芷 | 九尾狐 | `guardian_jiuwei.glb` | `endless_war_spirit03_baizhi.png` | 九條尾巴分得開、額頭紋、白毛青光 |
+| B3 | 月璃 | 燭龍 | `guardian_zhulong.glb` | `endless_war_spirit04_yueli_v2.png`、`endless_war_sheet15_zhulong_v2.png` | 紅鱗長蛇身盤起、人面、日月 |
+| B4 | 海瀾 | 文鰩 | `guardian_wenyao.glb` | `endless_war_spirit05_hailan.png` | 大片翼狀胸鰭、尖吻、藍鱗，騰空姿勢 |
+| B5 | 石破 | 旋龜 | `guardian_xuangui.glb` | `endless_war_spirit06_shipo.png` | 鳥喙龜首、六角龜甲金色裂紋 |
+
+## 3. 規格
+- GLB，已綁骨架，單一 mesh，三角面 6,000 到 12,000，貼圖 1024 一張，檔案 2 MB 以內。
+- 正面朝 +Z，腳底在 Y = 0，靜止姿勢置中。
+- 動作五段，名稱固定：`idle`（循環 2 秒）、`run`（循環 0.7 秒）、`wave`（張口噴光波 0.4 秒）、`heavy`（蓄力重擊 0.6 秒）、`sweep`（張口維持噴射、身體穩定 0.8 秒；轉圈由程式做）。
+- 動作原地進行，不要根位移。張口時嘴要朝正前方。
+- 鏡頭是上方約 55 度俯視，場上高度約 4 公尺。**背面與頭頂要好看**，輪廓在手機 390 寬要認得出來。
+- 不要把火焰、閃電、水花或光暈做進模型，特效由程式疊加。
+
+## 4. 交付與檢查
+- 每隻附正、側、背、俯視四張截圖，以及五段動作的預覽影片。
+- **先交 B1**，套進遊戲給使用者看過，再做其餘四隻。
+- Claude 收檔檢查：面數、朝向、腳底高度、動作名稱與長度、手機畫面辨識度、嘴部位置與光波是否對齊。

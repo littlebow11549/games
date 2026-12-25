@@ -9,6 +9,7 @@ import { HERO_ORDER } from '../core/config.js';
 import { teamFor } from '../core/team.js';
 import { hitShape, normalize } from './shapes.js';
 import { BlessFx } from './bless-fx.js';
+import { BeastForm } from './beast-form.js';
 import { hasKey, t } from '../core/i18n.js';
 import { heroUltArtKey } from '../ui/presentation.js';
 
@@ -32,6 +33,7 @@ export class Party {
     this.idx = 0;
     this.zones = []; this.bf = new BlessFx(g); this.lastSwitch = null;
     g.reviewFx = new ReviewFx(g);
+    this.form = new BeastForm(g);
     this.targetLock = new TargetLock(g);
     this.reset();
   }
@@ -52,6 +54,7 @@ export class Party {
 
   reset(x = 0, z = 0) {
     this.barrier = this.dome = null;
+    this.form?.stop();
     this.g.reviewFx?.clear();
     this.targetLock?.reset();
     this.contact.reset();
@@ -139,6 +142,7 @@ export class Party {
     }
     this.syncMesh(dt);
     tickHero(this.active, this, dt);
+    this.form.update(dt);
   }
 
   walk(h, dx, dz) {
@@ -205,7 +209,7 @@ export class Party {
       if (this.dodge && o.from && !this.pdUsed) { this.pdUsed = true; g.addMeter(g.data.resonance.meter.gain.perfectDodge); g.slowmo(0.4, 0.5); g.fx.number(h.x, 2.2, h.z, t('hud.perfectDodge'), 'dmg-block'); }
       return false;
     }
-    this.applyHurt(dmg * (o.from?.dmgMul ?? 1) * h.def.stats.dmgTakenMul * g.bless.dmgTakenMul() * g.diff.enemyDmg * g.overdrive.mods(h).takenMul, o);
+    this.applyHurt(dmg * (o.from?.dmgMul ?? 1) * h.def.stats.dmgTakenMul * g.bless.dmgTakenMul() * g.diff.enemyDmg * g.overdrive.mods(h).takenMul * (this.form?.on ? this.form.cfg.dmgTakenMul : 1), o);
     if (o.knock && o.dir) { const d = normalize(o.dir.x, o.dir.z); this.move(h, d.x * o.knock * 0.12, d.z * o.knock * 0.12); }
     if (o.dot) h.dot = { dps: o.dot.dps * g.bless.dotMul(), t: o.dot.sec, acc: 0 };
     return true;
@@ -251,6 +255,7 @@ export class Party {
   nearest(h, range = 7) { return this.targetLock?.nearest(h, range) ?? this.g.nearestFoe(h.x, h.z, range); }
 
   attack() {
+    if (this.form?.on) return this.form.attack();
     const g = this.g, h = this.active, A = h.def.attack;
     const hit = A.hits[h.combo % A.hits.length];
     const beam = A.kind === 'seal_beam';
@@ -331,6 +336,7 @@ export class Party {
   skillOf(slot) { return this.active.def.skills.find((s) => s.slot === slot); }
 
   trySkill() {
+    if (this.form?.on) return this.form.sweep();
     const h = this.active;
     const inWin = this.dodge || this.dodgeWin > 0;
     const s = (inWin && this.skillOf('dodge')) || this.skillOf('tap');
@@ -460,6 +466,7 @@ export class Party {
   }
 
   tryUlt(useBond = false) {
+    if (this.form?.on) return;
     const g = this.g, h = this.active, bond = useBond && this.bondFor();
     if (useBond && !bond) return;
     const u = bond || h.def.ult, cost = bond ? g.data.resonance.bonds.trigger.meterCost : u.cost;
@@ -513,6 +520,7 @@ export class Party {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= 10);
       for (let i = 0; i < p.orbs && pool.length; i++) { const t = pool[i % pool.length]; if (!t.dead) this.dealDamage(t, p.orbDmg, { skill: true, ult: true }); }
     }
+    if (!bond && h.alive && g.data.resonance.beastForm) this.form?.start(h);
     if (g.bless?.has('bless08_b')) g.addMeter(!bond && h.id === 'yueli' ? 25 : 15, true);
   }
 
@@ -533,7 +541,8 @@ export class Party {
 
   switchTo(i, forced = false) {
     if (i === this.idx || !this.heroes[i].alive) return;
-    if (!forced && this.switchCd > 0) return;
+    if (!forced && (this.switchCd > 0 || this.form?.on)) return;
+    this.form?.stop();
     const g = this.g, from = this.active, to = this.heroes[i];
     const seals = g.fx.ultimates?.signature ?? g.fx.team?.signature;
     if (from.id==='yueli' && seals) seals.beam = null;

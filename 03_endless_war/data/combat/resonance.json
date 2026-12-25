@@ -79,6 +79,13 @@
     "impactFrame": {"intensity": 1.0, "invert": true, "hitstop": 0.14}, "onomatopoeia": "ono_hua"}
   ]
  },
+ "beastForm": {
+  "nameZh": "守護獸型態",
+  "noteZh": "大招放完後變身；普攻改為貫穿光波，技能改為環場掃射，期間不能換人、不累積共鳴值",
+  "sec": 8, "dmgTakenMul": 0.5,
+  "wave": {"len": 13, "width": 2.4, "dmg": 34, "sec": 0.34, "heavyWidth": 4.2, "heavyDmg": 70, "heavySec": 0.5},
+  "sweep": {"r": 15, "dmg": 110, "sec": 0.75, "cd": 3}
+ },
  "musou": {
   "id": "musou_divine_bifang",
   "nameKey": "combat.musou.divine_bifang.name", "nameZh": "神焰・畢方",

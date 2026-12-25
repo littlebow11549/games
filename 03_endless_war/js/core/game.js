@@ -248,6 +248,7 @@ export class Game {
   damageHero(dmg, o) { return this.party.hurt(dmg, o); }
   /** 共鳴值增加（吃難度倍率；raw＝固定量）。滿值後多出的部分換成失控度。 */
   addMeter(n, raw = false) {
+    if (this.party.form?.on) { if (raw) this.party.form.bank += n; return; } // 變身中共鳴值條用來倒數
     if (this.evaluating) { this.meter = this.data.resonance.meter.max; return; }
     const max = this.data.resonance.meter.max, v = this.meter + n * (raw ? 1 : this.diff.resonanceGainMul);
     this.meter = Math.min(max, v);

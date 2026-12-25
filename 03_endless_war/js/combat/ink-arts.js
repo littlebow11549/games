@@ -10,7 +10,7 @@ export class InkArts extends InkFx {
   // ---------- 共用造型 ----------
   sigil(pal, x, z, r, life, o = {}) { return this.add(INK.SIGIL, pal, { x, y: .08, z, size: r / .92, life, misc: [Math.max(1, life / .9), motif(pal), 0, 0], ...o }); }
   /** 由地面射向天空的光柱。 */
-  pillar(pal, x, z, h, w, o = {}) { this.add(INK.BEAM, pal, { x, y: 0, z, axis: [0, h, 0], w, life: o.life ?? .6, at: o.at, bias: o.bias ?? .6 }); }
+  pillar(pal, x, z, h, w, o = {}) { this.add(INK.BEAM, pal, { x, y: 0, z, axis: [0, h * 1.25, 0], w, misc: [.62, 0, 0, 0], life: o.life ?? .6, at: o.at, bias: o.bias ?? .6 }); }
   /** 狐尾扇：n 條尾巴由腳邊向後上方展開。 */
   tails(x, z, n, len, o = {}) {
     for (let i = 0; i < n; i++) {
@@ -138,6 +138,28 @@ export class InkArts extends InkFx {
     if (to === 'baizhi') { this.dim(.36, .12, .3); this.ring(inkPal(from), x, z, r * .8, { life: .3 }); this.star('jade', x, .9, z, 1.3); this.tails(x, z, 7, 2.5, { life: .75 }); this.sigil('jade', x, z, r, .7); this.motes('jade', x, z, r, 8); return; }
     if (to === 'yueli') { this.dim(.42, .14, .3); this.ring(inkPal(from), x, z, r * .8, { life: .3 }); this.star('light', x, 1, z, 1.7, { n: 13 }); this.pillar('light', x, z, 5.5, 1.3, { life: .5, bias: -.2 }); this.sigil('light', x, z, r, .75); this.sparks('light', x, .7, z, 9, 6.5); return; }
     super.arrive(from, to, x, z, r);
+  }
+
+  // ---------- 守護獸型態 ----------
+  /** 貫穿光波：一道主束、兩側氣流、沿途地面撕開。 */
+  lightWave(pal, a, dir, len, heavy) {
+    const w = heavy ? 1.7 : 1, R = { x: dir.z, z: -dir.x }, low = 1.1 - a.y;
+    this.dim(heavy ? .42 : .22, .08, .22); this.star(pal, a.x, a.y, a.z, heavy ? 2.3 : 1.5, { life: .24, n: 13 });
+    this.add(INK.BEAM, pal, { x: a.x, y: a.y, z: a.z, axis: [dir.x * len, low, dir.z * len], w: 1.5 * w, misc: [.3, 0, 0, 0], life: heavy ? .5 : .36, bias: 2 });
+    for (const s of heavy ? [-1, 1, -2, 2] : [-1, 1]) this.add(INK.LANCE, pal, { x: a.x + R.x * s * .3, y: a.y, z: a.z + R.z * s * .3, axis: [dir.x * len * .92 + R.x * s * .5 * w, low, dir.z * len * .92 + R.z * s * .5 * w], w: .55 * w, life: heavy ? .46 : .34, at: Math.abs(s) * .03, bias: 2 });
+    for (let i = 1; i <= (heavy ? 4 : 2); i++) { const d = len * i / (heavy ? 4.6 : 3); this.ring(pal, a.x + dir.x * d, a.z + dir.z * d, (heavy ? 1.9 : 1.1) * (1 - i * .08), { at: i * .035, life: .34 }); }
+    if (heavy) this.crack(pal, a.x + dir.x * len * .45, a.z + dir.z * len * .45, 2.6, { life: .9 });
+    this.sparks(pal, a.x + dir.x * 2, 1.2, a.z + dir.z * 2, heavy ? 16 : 7, 9);
+  }
+  sweepStart(pal, x, z, sec) { this.dim(.55, sec, .3); this.sigil(pal, x, z, 5.4, sec + .5); this.star(pal, x, 2.2, z, 3, { life: .3, n: 17 }); this.ring(pal, x, z, 5, { life: .5 }); }
+  /** 掃過的角度每 .14 弧度留一道殘光，掃射頭端最亮。 */
+  sweepRays(pal, x, y, z, from, to, r) {
+    const n = Math.max(1, Math.ceil((to - from) / .14));
+    for (let i = 1; i <= n; i++) {
+      const a = from + (to - from) * i / n, d = { x: Math.sin(a), z: Math.cos(a) }, head = i === n;
+      this.add(head ? INK.BEAM : INK.LANCE, pal, { x: x + d.x, y, z: z + d.z, axis: [d.x * r, .5 - y, d.z * r], w: head ? 1.5 : 1, misc: [.34, 0, 0, 0], life: head ? .2 : .3, bias: 2 });
+      const e = r * this.span(.35, .8); this.add(INK.FLAME, pal, { x: x + d.x * e, y: .5, z: z + d.z * e, vy: this.span(1.5, 3.4), drag: 1.5, size: this.span(.6, 1.1), grow: [.5, 1.2], life: .5, step: 20 });
+    }
   }
 
   // ---------- 大招與合力技 ----------

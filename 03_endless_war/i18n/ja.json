@@ -209,6 +209,7 @@
  "hud.keyMove": "／矢印キー 移動",
  "hud.castMeter": "奥義を発動、共鳴 {n}／100",
  "hud.meter": "共鳴 {n}",
+ "hud.beastForm": "守護獣形態：攻撃で光波、スキルで全域掃射",
  "hud.meterNotFull": "共鳴値が足りない",
  "hud.perfectDodge": "ジャスト回避",
  "hud.opening": "隙あり！",

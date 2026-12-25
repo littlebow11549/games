@@ -89,9 +89,11 @@ const VERTEX = /* glsl */`
       side /= max(1e-4, length(side));
       world = iPos.xyz + iDir.xyz*(q.y*.5+.5) + side*q.x*iForm.x;
     }
+    // 立起來的特效越高越往鏡頭提前，才不會被後方高牆切成一條。
+    float lift = iForm.z > 1.5 ? max(0., world.y - 1.8)*1.6 : 0.;
     vec4 v = viewMatrix * vec4(world, 1.);
     gl_Position = projectionMatrix * v;
-    vec4 near = projectionMatrix * vec4(v.xyz * (1. - iForm.w / max(1., length(v.xyz))), 1.);
+    vec4 near = projectionMatrix * vec4(v.xyz * (1. - min(iForm.w + lift, length(v.xyz)*.6) / max(1., length(v.xyz))), 1.);
     gl_Position.z = near.z / near.w * gl_Position.w;
   }`;
 
@@ -180,7 +182,7 @@ const FRAGMENT = /* glsl */`
         }
       }
       o = vec4((c1*.62*min(1.3, halo) + (c2*.55+c3*.4)*max(core, thin) + vec3(.8, .88, 1.)*.75*core)*fade, 0.);
-      o *= 1.-smoothstep(.8, .98, abs(q.x));
+      o *= (1.-smoothstep(.8, .98, abs(q.x)))*(misc.z > .5 ? smoothstep(0., .22, u) : 1.); // 從天而降時源頭淡入
     } else if (type == 6) { // 地面衝擊波：毛筆邊
       float R = mix(.2, .9, ease(p*1.15)), n = texture2D(tex, vec2(a/PI*1.5 + sd, r*.5 - p*.6)).r, m = texture2D(tex, vec2(a/PI*4. + sd, .3)).g;
       if (misc.y > .5) { // 電環：細折線繞圈
@@ -250,10 +252,14 @@ const FRAGMENT = /* glsl */`
       float body = smoothstep(0., .12, h), rim = hair(h-.03, .04, fwidth(h)), strand = strands(vec2(u*.4 - p*.35 + sd, v*1.3 + u*.5), 6.);
       o = vec4((c1*.24 + (c2*.5+c3*.2)*strand + (c3+.2)*.4*smoothstep(.62, .95, u)*strand)*body + (c2*.3+c3*.6)*rim*(1.-smoothstep(.6, 1., p)) + c1*.2*exp(min(0., h)*4.)*step(h, 0.)*u*(1.-u)*3.*(1.-p), 0.);
     } else if (type == 14) { // 光束：平直光柱，芯細邊柔，內有上行流線
-      float u = q.y*.5+.5, grow = ease(p*5.), thin = 1.-smoothstep(.3, 1., p)*.85, ends = smoothstep(0., .06, u)*(1.-smoothstep(.45, 1., u*(.6+.4*p)))*step(u, grow);
+      // misc.x 為頂端消散段佔全長的比例：中央最高、兩側漸低，再被上行氣流扯成細絲。
+      float u = q.y*.5+.5, grow = ease(p*5.), tip = misc.x > 0. ? misc.x : .16, e = 1.-u/max(.02, grow);
+      float wisp = texture2D(tex, vec2(q.x*1.5+sd*3., u*.16 - p*.55)).r, fine = texture2D(tex, vec2(q.x*3.1+sd, u*.3 - p*.8)).g;
+      float top = clamp((e/tip - abs(q.x)*.7 - (wisp*.7+fine*.35)*.55)/.75, 0., 1.), ends = top*top*(3.-2.*top);
+      float thin = (1.-smoothstep(.3, 1., p)*.85)*mix(.3, 1., pow(clamp(e/tip, 0., 1.), .7)), fray = smoothstep(.38, .7, wisp*.55+fine*.5)*(1.-top)*smoothstep(0., .3, e/tip)*pow(max(0., 1.-abs(q.x)*1.5), 2.)*smoothstep(.15, .5, u), foot = smoothstep(0., .1, u - q.x*q.x*.25);
       float x = abs(q.x)/thin, st = texture2D(tex, vec2(q.x*.8+sd, u*.22 - p*.9)).g, W = .3;
-      float l = (1.-smoothstep(W*.12, W*.34, x)), b = 1.-smoothstep(W*.5, W*1.5, x), g = exp(-x*4.2);
-      o = vec4((c1*.55*g + c2*.4*b*(.4+st) + (c3*.5+.4)*l + c3*.45*smoothstep(.62, .8, st)*g)*ends*(1.-p*p), 0.);
+      float l = (1.-smoothstep(W*.12, W*.34, x)), b = 1.-smoothstep(W*.5, W*1.5, x), g = exp(-x*5.)*(1.-smoothstep(.55, 1., abs(q.x)));
+      o = vec4(((c1*.55*g + c2*.4*b*(.4+st) + (c3*.5+.4)*l + c3*.45*smoothstep(.62, .8, st)*g)*ends*foot + (c1*.4+c2*.45)*fray)*(1.-p*p), 0.);
     } else if (type == 12) { // 聖印：misc.y 0 玫瑰窗、1 狐火渦紋、2 夜月、3 火羽、4 雷鼓、5 浪環、6 龜甲
       float t = max(1., misc.x), open = ease(p*3.*t), R = r/max(.05, open), A = a + p*1.1*t, px = fwidth(r)*1.1, l = 0.;
       #define LN(d, w) (1.-smoothstep((w)*.35, max(w, px), abs(d)))
@@ -454,7 +460,7 @@ export class InkFx {
   ring(pal, x, z, r, o = {}) { this.add(INK.RING, pal, { x, y: .07, z, size: r / .9, life: o.life ?? .45, misc: [o.thick ?? .24, pal === 'volt' ? 1 : 0, 0, 0], at: o.at }); }
   puff(pal, x, z, r) { this.star(pal, x, .7, z, Math.min(1.6, r * .7), { life: .22 }); this.ring(pal, x, z, r, { life: .32 }); this.sparks(pal, x, .5, z, 5, 5); }
   crack(pal, x, z, r, o = {}) { this.add(INK.CRACK, pal, { x, y: .06, z, size: r, life: o.life ?? 1.3, misc: [o.n ?? 9, Math.min(.085, .2 / r), 0, 0], at: o.at }); }
-  bolt(pal, a, b, o = {}) { this.add(INK.BOLT, pal, { x: a[0], y: a[1], z: a[2], axis: [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w: o.w ?? .8, life: o.life ?? .3, misc: [o.n ?? 7, o.thick ?? .2, 0, 0], at: o.at, bias: 1 }); }
+  bolt(pal, a, b, o = {}) { this.add(INK.BOLT, pal, { x: a[0], y: a[1], z: a[2], axis: [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w: o.w ?? .8, life: o.life ?? .3, misc: [o.n ?? 7, o.thick ?? .2, a[1] > 6 ? 1 : 0, 0], at: o.at, bias: 1 }); }
 
   // ---------- 普攻 ----------
   sweep(h, hit) {

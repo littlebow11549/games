@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-074 無盡之戰：守護獸 3D 模型 5 隻](2026-12-25_war-guardian-beasts.md)
+
 [AR-073 無盡之戰：六位角色的守護獸魔法陣](2026-12-25_war-magic-circles.md)
 
 [AR-070 星之旅途改版方向圖：戰鬥、驛站、招募](2026-12-25_star-journey-direction.md)
@@ -123,6 +125,7 @@
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **待製作，先做第 1 批 14 張** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
+| AR-074 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **待製作，先做 B1 夔；Tripo 扣點前先問使用者** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/runtime/models/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **待製作，先做 C1 衛焰・畢方 2 張** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 
 ## 給 Claude／Codex：怎麼開新需求

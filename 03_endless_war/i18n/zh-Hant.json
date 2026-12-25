@@ -209,6 +209,7 @@
  "hud.keyMove": "／方向鍵 移動",
  "hud.castMeter": "施放大招，共鳴 {n}／100",
  "hud.meter": "共鳴 {n}",
+ "hud.beastForm": "守護獸型態：普攻放光波，技能全場掃射",
  "hud.meterNotFull": "共鳴值未滿",
  "hud.perfectDodge": "極限閃避",
  "hud.opening": "破綻！",
