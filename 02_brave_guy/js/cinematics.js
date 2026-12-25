@@ -1,10 +1,10 @@
-import { createVictoryStoryboard } from './victory-storyboard.js?v=20261224assets';
-import { createPictureFilm } from './picture-film.js?v=20261224assets';
-import { waitForArtwork, cancelArtwork } from './loading.js?v=20261224assets';
-import { words } from './run-records.js?v=20261224assets';
-import { BOSS_BANTER } from './boss-banter.js?v=20261224assets';
-import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261224assets';
-import { t, lang } from './i18n.js?v=20261224assets';
+import { createVictoryStoryboard } from './victory-storyboard.js?v=20261225qa';
+import { createPictureFilm } from './picture-film.js?v=20261225qa';
+import { waitForArtwork, cancelArtwork } from './loading.js?v=20261225qa';
+import { words } from './run-records.js?v=20261225qa';
+import { BOSS_BANTER } from './boss-banter.js?v=20261225qa';
+import { BOSS_STORYBOARDS, createBossStoryboard } from './boss-storyboards.js?v=20261225qa';
+import { t, lang } from './i18n.js?v=20261225qa';
 export const BOSS_PROFILES = {
  jiamangKing:['假忙森主管','jiamang','#71dfdc','papers','你的鍋，接回去！','zhuangxiong'],
  qianBiz:['錢經理','qian','#ffd84d','coins','妳的帳，別算在我頭上。','qian'],
@@ -71,7 +71,7 @@ export function createCinematics(_renderer,audioProvider,blocked=()=>false,rende
  function victory(kinds,done){afterArtwork(()=>victoryArt.prepare(kinds),()=>{base('victory',6,done);victoryArt.start(kinds);root.style.setProperty('--cinema-color','#caff69');$('.cinema-kicker').textContent=words(lang,'勇氣・終結一擊','COURAGE · FINAL STRIKE','勇気・最後の一撃');});}
  function awakening(done){afterArtwork(()=>film.prepare(['awakening_armor_a','awakening_armor_b']),()=>{base('awakening',AWAKENING_DURATION,done);film.start();audioProvider()?.stopLoops?.();audioProvider()?.duckBgm?.(.25);root.style.setProperty('--cinema-color','#a6ff70');$('.cinema-kicker').textContent=words(lang,'夢魘・最終昇華','INCUBUS · FINAL ASCENSION','インキュバス・最終覚醒');});}
  function firstStrike(done){afterArtwork(()=>film.prepare(['incubus_firststrike']),()=>{base('firststrike',FIRSTSTRIKE_DURATION,done);film.start();audioProvider()?.duckBgm?.(.3);root.style.setProperty('--cinema-color','#caff69');$('.cinema-kicker').textContent=words(lang,'勇氣・第一擊','COURAGE · FIRST STRIKE','勇気・一撃');});}
- function defeat(done){afterArtwork(()=>film.prepare(['defeat_storyboard','defeat_retry']),()=>{base('defeat',10,done);film.start();audioProvider()?.playBgm('bgm_defeat');audioProvider()?.sfx('lose',{sampleOnly:true});root.style.setProperty('--cinema-color','#c5abec');$('.cinema-kicker').textContent=words(lang,'迷失的結局','A LOST ENDING','迷いの結末');});}
+ function defeat(done,{short=false}={}){afterArtwork(()=>film.prepare(['defeat_storyboard','defeat_retry']),()=>{base('defeat',short?3:10,done);active.short=short;film.start();audioProvider()?.playBgm('bgm_defeat');audioProvider()?.sfx('lose',{sampleOnly:true});root.style.setProperty('--cinema-color','#c5abec');$('.cinema-kicker').textContent=words(lang,'迷失的結局','A LOST ENDING','迷いの結末');});}
  const prepareEnding=()=>film.prepare(['ending_applause_final']);
  function ending(done,creditsOnly=false){const start=()=>{base('ending',36.5,done);active.creditsOnly=creditsOnly;if(creditsOnly)elapsed=31.5;else{film.start();audioProvider()?.playBgm('bgm_ending');}root.style.setProperty('--cinema-color','#ffdf79');$('.cinema-kicker').textContent=t('找回自己');credits.replaceChildren();const heading=document.createElement('h2');heading.textContent='STAFF';credits.append(heading);for(const role of roles){const row=document.createElement('p'),label=document.createElement('span'),name=document.createElement('strong');label.textContent=t(role);name.textContent='LilinS';row.append(label,name);credits.append(row);}const thanks=document.createElement('p');thanks.className='credits-thanks';thanks.textContent=t('謝謝你，走到了這裡。');credits.append(thanks);if(creditsOnly)update(0);};if(creditsOnly){cancel();startWhenClear(start);}else afterArtwork(prepareEnding,start);}
  skip.addEventListener('click',()=>{if(blocked())return;if(active?.mode==='ending'&&elapsed<31.5){elapsed=31.5;update(0);}else finish();});
@@ -104,8 +104,8 @@ export function createCinematics(_renderer,audioProvider,blocked=()=>false,rende
    line(index,t(shot.role==='hero'?'主角':'夢魘超人'),words(lang,...shot.line),shot.role,index===1,shot.sound);
    film.render([shot],elapsed,{reduced,impact,color:'#caff69',zoom:index===1&&!reduced?1+Math.max(0,.06-local*.1):1});
   }else if(active.mode==='defeat'){
-   const beat=elapsed<2?0:elapsed<4?1:elapsed<7?2:3;root.dataset.defeatShot=String(beat);film.render([beat===3?{file:'defeat_retry',rows:1,row:0}:{file:'defeat_storyboard',row:beat}],elapsed,{reduced,color:beat===3?'#baff66':'#b39acf'});
-   const lines=[['他的勇氣，碎在恐懼面前。','His courage shattered before fear.','彼の勇気は、恐怖の前に砕けた。'],['腳步停下來，那些聲音卻還追著他。','His feet stopped. The voices kept coming.','足が止まっても、声はまだ追ってくる。'],['娘炮與懦夫……這就是放棄後的我？','A sissy and a coward… Is this who I become if I quit?','なよなよした臆病者……諦めた先の俺なのか？'],['我不甘心，我還要再試一次！','I refuse to give up. Let me try again!','諦められない。もう一度挑戦する！']];line(beat,beat>=2?t('主角'):words(lang,'如果就此放棄','IF YOU GIVE UP','ここで諦めたら'),words(lang,...lines[beat]),beat>=2?'hero':'boss',false,beat===3?'courage_full':'guilt_tick');
+   const beat=active.short||elapsed>=7?3:elapsed<2?0:elapsed<4?1:2;root.dataset.defeatShot=String(beat);film.render([beat===3?{file:'defeat_retry',rows:1,row:0}:{file:'defeat_storyboard',row:beat}],elapsed,{reduced,color:beat===3?'#baff66':'#b39acf'});
+   const lines=[['他的勇氣，碎在恐懼面前。','His courage shattered before fear.','彼の勇気は、恐怖の前に砕けた。'],['腳步停下來，那些聲音卻還追著他。','His feet stopped. The voices kept coming.','足が止まっても、声はまだ追ってくる。'],['逃兵與懦夫……這就是放棄後的我？','A quitter and a coward… Is this who I become if I quit?','逃げ腰の臆病者……諦めた先の俺なのか？'],['我不甘心，我還要再試一次！','I refuse to give up. Let me try again!','諦められない。もう一度挑戦する！']];line(beat,beat>=2?t('主角'):words(lang,'如果就此放棄','IF YOU GIVE UP','ここで諦めたら'),words(lang,...lines[beat]),beat>=2?'hero':'boss',false,beat===3?'courage_full':'guilt_tick');
   }else{
    const index=Math.min(6,Math.floor(elapsed/4.5)),staff=elapsed>=31.5;root.dataset.act=staff?'credits':String(index);
    if(staff){delete root.dataset.location;root.style.removeProperty('--picture-opacity');film.stop();title.hidden=subtitle.hidden=true;if(!active.credits){active.credits=true;credits.hidden=false;audioProvider()?.stopCelebration?.();audioProvider()?.playBgm('bgm_credits');$('.cinema-kicker').textContent='STAFF';}credits.style.transform=reduced?'none':`translateY(${innerHeight-(elapsed-31.5)/5*(innerHeight+credits.offsetHeight+30)}px)`;}
