@@ -20,3 +20,13 @@ export class StormGauge {
   }
   dispose() { this.el.remove(); }
 }
+
+// Same plate for the tower: which floor the party stands on.
+export class FloorGauge extends StormGauge {
+  floor(n, total) {
+    this.el.dataset.kind = 'floor';
+    if (n === this.text) return;
+    this.text = n; this.el.hidden = false; this.el.dataset.level = 'far';
+    this.label.textContent = t('tower.floor', { n, total }); this.bar.style.setProperty('--front', String(n / total));
+  }
+}

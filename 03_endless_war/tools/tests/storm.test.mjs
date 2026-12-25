@@ -37,7 +37,7 @@ function fixture(save) {
 
 test('3-1 接在 2-2 之後：正式關卡、隊伍、開場、祝福上限與難度倍率', () => {
   const d = level(), scale = readJson('data/combat/encounters.json').roomScale;
-  assert.equal(STAGES.at(-1), '3-1');
+  assert.equal(STAGES.at(-2), '3-1');
   assert.equal(d.blessingCap, 3);
   assert.deepEqual(defaultTeam({ '3-1': d }, '3-1'), ['weiyan', 'shenting', 'hailan']);
   assert.deepEqual(OPENING_SCENES['3-1'], ['plan31', 'flight', 'lastTrain']);

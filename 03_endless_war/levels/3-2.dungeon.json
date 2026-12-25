@@ -418,7 +418,12 @@
      "via": "外牆縫"
     }
    ],
-   "minutes": 0.6
+   "minutes": 0.6,
+   "open": [
+    "N",
+    "S",
+    "E"
+   ]
   },
   {
    "id": "armory",
@@ -523,7 +528,8 @@
      "side": "北"
     }
    ],
-   "minutes": 0.8
+   "minutes": 0.8,
+   "hardCheckpoint": true
   },
   {
    "id": "summit",
@@ -647,6 +653,34 @@
    "armory",
    "lookout",
    "summit"
+  ]
+ },
+ "team": [
+  "weiyan",
+  "shenting",
+  "baizhi"
+ ],
+ "tower": {
+  "drums": {"start": [[40.6, 149], [47.4, 149]], "drumhall": [[37.5, 127.8], [46.5, 127.8], [46, 137]]},
+  "drum": {"r": 0.75, "reach": 2.4, "hold": 0.6, "chain": 9, "sec": 10},
+  "lift": {"ride": 2.4},
+  "gaps": [{"room": "balcony", "side": "E", "from": 88.6, "to": 92.2}, {"room": "balcony", "side": "E", "from": 100.6, "to": 104}, {"room": "balcony", "side": "E", "from": 105.6, "to": 107.6}],
+  "wind": {"balcony": {"every": 7, "warn": 1.6, "blow": 1.8, "push": 3.4, "dir": [1, 0], "outward": true}, "secret": {"every": 6, "warn": 1.5, "blow": 1.6, "push": 3.2, "dir": [1, 0], "outward": true}},
+  "fall": {"hp": 0.1, "back": 2.2, "iframe": 1.2},
+  "strike": {"every": 4.5, "warn": 1.2, "r": 1.8, "dmg": 11, "foe": 24},
+  "strikes": {"balcony": {"every": 4.2}, "secret": {"every": 4.8}, "armory": {"every": 7}, "summit": {"every": 3}},
+  "bell": {"guests": 3},
+  "solids": [
+   [36.2, 124.6, 0.7, "pillar"], [45.5, 125.5, 0.7, "pillar"], [38, 137.5, 0.7, "pillar"], [50, 133.5, 0.7, "pillar"],
+   [5.5, 128.2, 0.9, "bunk"], [10, 128.2, 0.9, "bunk"], [5.5, 136, 0.9, "bunk"], [10, 136, 0.9, "bunk"],
+   [14.5, 132, 0.8, "rack"], [72, 90.6, 0.6, "rod"], [71.5, 95.5, 0.6, "rod"], [72, 101.6, 0.6, "rod"],
+   [71.5, 107, 0.6, "rod"], [30, 94, 0.65, "shelf"], [31.3, 94, 0.65, "shelf"], [32.6, 94, 0.65, "shelf"],
+   [29, 98.5, 0.65, "shelf"], [30.3, 98.5, 0.65, "shelf"], [31.6, 98.5, 0.65, "shelf"], [30, 102.5, 0.65, "shelf"],
+   [31.3, 102.5, 0.65, "shelf"], [32.6, 102.5, 0.65, "shelf"], [41.4, 93.5, 0.65, "shelf"], [42.7, 93.5, 0.65, "shelf"],
+   [44, 93.5, 0.65, "shelf"], [41.4, 102, 0.65, "shelf"], [42.7, 102, 0.65, "shelf"], [44, 102, 0.65, "shelf"],
+   [37, 98, 0.9, "desk"], [41, 59, 0.9, "forge"], [53, 59, 0.9, "forge"], [41, 69, 0.9, "forge"],
+   [52.5, 69, 0.9, "forge"], [42, 8, 0.7, "rod"], [54, 8, 0.7, "rod"], [39.5, 15.5, 0.7, "rod"],
+   [56.5, 15.5, 0.7, "rod"], [42.5, 22, 0.7, "rod"], [53.5, 22, 0.7, "rod"], [93, 89.6, 0.8, "bell"]
   ]
  }
 }

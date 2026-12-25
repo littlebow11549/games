@@ -177,7 +177,7 @@ export class Game {
     };
     try {
       const { startKaiju } = await import('../kaiju/index.js');
-      const duel = stage.id === '2-2' ? 2 : 1;
+      const duel = { '2-2': 2, '3-2': 3 }[stage.id] ?? 1;
       if (current()) await startKaiju(this, duel, {
         intro: duel === 1 && !stage.resumed, kept: !!this.save.duel(stage.id).ready, skippable, difficulty: this.save.settings.difficulty,
         canStart: current, onExit: exit,
@@ -203,6 +203,7 @@ export class Game {
       this.phase = 'result';
     };
     if (this.flags.director || stage.id === '2-2') stage.beat('after_duel', finish);
+    else if (stage.id === '3-2') stage.beat(['boss_fight', 'boss_end', 'after_boss'], finish);
     else finish();
   }
 

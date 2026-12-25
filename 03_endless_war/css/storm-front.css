@@ -39,3 +39,6 @@
   /* Sit just above the action keys at every height, clear of the hero in the middle. */
   #hud #hold {white-space:nowrap;bottom:calc(max(11.8vh,var(--safe-b) + 49px) + 3.02*clamp(59px,16.4vw,76px) + 8px);}
 }
+
+/* Tower notices run longer than one line on a phone. */
+#hud:has(#storm-front[data-kind="floor"]) #toast {white-space:normal;width:max-content;max-width:calc(100% - 32px);}
