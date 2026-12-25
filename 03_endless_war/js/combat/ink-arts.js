@@ -142,14 +142,45 @@ export class InkArts extends InkFx {
 
   // ---------- 守護獸型態 ----------
   /** 貫穿光波：一道主束、兩側氣流、沿途地面撕開。 */
-  lightWave(pal, a, dir, len, heavy) {
-    const w = heavy ? 1.7 : 1, R = { x: dir.z, z: -dir.x }, low = 1.1 - a.y;
+  lightWave(pal, a, dir, len, heavy, k = 1) {
+    const w = (heavy ? 1.7 : 1) * k, R = { x: dir.z, z: -dir.x }, low = 1.1 - a.y;
     this.dim(heavy ? .42 : .22, .08, .22); this.star(pal, a.x, a.y, a.z, heavy ? 2.3 : 1.5, { life: .24, n: 13 });
     this.add(INK.BEAM, pal, { x: a.x, y: a.y, z: a.z, axis: [dir.x * len, low, dir.z * len], w: 1.5 * w, misc: [.3, 0, 0, 0], life: heavy ? .5 : .36, bias: 2 });
     for (const s of heavy ? [-1, 1, -2, 2] : [-1, 1]) this.add(INK.LANCE, pal, { x: a.x + R.x * s * .3, y: a.y, z: a.z + R.z * s * .3, axis: [dir.x * len * .92 + R.x * s * .5 * w, low, dir.z * len * .92 + R.z * s * .5 * w], w: .55 * w, life: heavy ? .46 : .34, at: Math.abs(s) * .03, bias: 2 });
     for (let i = 1; i <= (heavy ? 4 : 2); i++) { const d = len * i / (heavy ? 4.6 : 3); this.ring(pal, a.x + dir.x * d, a.z + dir.z * d, (heavy ? 1.9 : 1.1) * (1 - i * .08), { at: i * .035, life: .34 }); }
     if (heavy) this.crack(pal, a.x + dir.x * len * .45, a.z + dir.z * len * .45, 2.6, { life: .9 });
     this.sparks(pal, a.x + dir.x * 2, 1.2, a.z + dir.z * 2, heavy ? 16 : 7, 9);
+  }
+  /** 一枚狐火由口部弧線飛向目標，t 秒後到達。 */
+  wisp(pal, a, f, t, at) {
+    const vx = (f.x - a.x) / t, vz = (f.z - a.z) / t, vy = (1 - a.y) / t;
+    this.add(INK.LANCE, pal, { x: a.x, y: a.y, z: a.z, axis: [vx * .1, vy * .1, vz * .1], vx, vy, vz, w: .5, life: t, at, bias: 2 });
+    for (let i = 0; i < 4; i++) this.add(INK.FLAME, pal, { x: a.x, y: a.y, z: a.z, vx, vy: vy + i * .4, vz, size: .75 - i * .12, grow: [.8, 1.1], life: t, at: at + i * .025, step: 24, bias: 2 });
+    this.star(pal, f.x, 1, f.z, 1.2, { at: at + t, n: 9 }); this.ring(pal, f.x, f.z, 1.2, { at: at + t, life: .35 });
+  }
+  quake(x, z, r, heavy) {
+    this.dim(heavy ? .45 : .24, .1, .3); this.crack('earth', x, z, r, { n: heavy ? 13 : 9 }); this.ring('earth', x, z, r, { life: .5 }); if (heavy) this.ring('light', x, z, r * .7, { at: .08, life: .5 });
+    for (let i = 0; i < (heavy ? 9 : 5); i++) { const a = i / (heavy ? 9 : 5) * TAU + this.rnd() * .3, d = r * this.span(.55, .9); this.pillar('earth', x + Math.sin(a) * d, z + Math.cos(a) * d, heavy ? 2.6 : 1.5, .5, { at: .04 + this.rnd() * .06, life: .45 }); }
+    this.sparks('earth', x, .4, z, heavy ? 26 : 12, 9);
+  }
+  stomp(x, z, sec) { this.dim(.62, sec, .4); this.guardian('shenting', x, z, 5.4); this.crack('volt', x, z, 4.2, { n: 13 }); this.ring('volt', x, z, 5, { life: .5 }); this.star('volt', x, .6, z, 2.4, { life: .3, n: 17 }); }
+  /** 每輪落雷：敵人頭上必中，其餘落在空地讓雷雨鋪滿場面。 */
+  stormRound(x, z, foes, k) {
+    const at = foes.slice(0, 7).map((f) => ({ x: f.x, z: f.z, hit: true }));
+    for (let i = 0; i < 4; i++) { const a = (i + k * .37) / 4 * TAU + this.rnd(), d = this.span(3, 8); at.push({ x: x + Math.sin(a) * d, z: z + Math.cos(a) * d }); }
+    for (const s of at) { this.bolt('volt', [s.x + this.span(-1.4, 1.4), 9, s.z - 3], [s.x, .1, s.z], { w: s.hit ? 1.5 : 1.1, thick: s.hit ? .09 : .06, life: .36, n: 9 }); this.star('volt', s.x, .4, s.z, s.hit ? 1.4 : .8, { n: 9 }); if (s.hit) this.ring('volt', s.x, s.z, 1.3, { life: .35 }); }
+  }
+  sanctuary(x, z, r) {
+    this.dim(.5, .5, .5); this.sigil('jade', x, z, r, 1.5); this.tails(x, z, 9, 4.2, { life: 1.2 }); this.ring('jade', x, z, r, { life: .7 }); this.ring('light', x, z, r * .6, { at: .15, life: .6 });
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; this.pillar('jade', x + Math.sin(a) * r * .8, z + Math.cos(a) * r * .8, 2.6, .45, { at: i * .03, life: .8 }); }
+    this.motes('jade', x, z, r * .85, 30, { at: .1, spread: .6, rise: 2 });
+  }
+  /** 閉眼成夜：全畫面暗下、月環外擴；最後睜眼放出一圈日光。 */
+  nightfall(x, z, sec) {
+    this.dim(.86, sec * .75, .35); this.sigil('night', x, z, 5.4, sec + .5); this.star('night', x, 2.2, z, 2.4, { life: .4, n: 13 });
+    for (let i = 0; i < 3; i++) this.ring('night', x, z, 4 + i * 3.2, { at: i * .12, life: .8 });
+    for (let i = 0; i < 14; i++) { const a = this.rnd() * TAU, d = this.span(2, 9); this.add(INK.FEATHER, 'night', { x: x + Math.sin(a) * d, y: this.span(2.4, 4), z: z + Math.cos(a) * d, vy: -1.8, axis: [this.span(-.3, .3), .9, 0], w: .28, life: 1.1, at: this.rnd() * .3, misc: [.3, 5, 0, 0] }); }
+    this.pillar('light', x, z, 6, 1.5, { at: sec * .7, life: .7, bias: -.2 }); this.ring('light', x, z, 6, { at: sec * .7, life: .6 }); this.star('light', x, 2, z, 3, { at: sec * .7, life: .34, n: 17 });
   }
   sweepStart(pal, x, z, sec) { this.dim(.55, sec, .3); this.sigil(pal, x, z, 5.4, sec + .5); this.star(pal, x, 2.2, z, 3, { life: .3, n: 17 }); this.ring(pal, x, z, 5, { life: .5 }); }
   /** 掃過的角度每 .14 弧度留一道殘光，掃射頭端最亮。 */

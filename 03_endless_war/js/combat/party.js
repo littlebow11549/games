@@ -336,7 +336,7 @@ export class Party {
   skillOf(slot) { return this.active.def.skills.find((s) => s.slot === slot); }
 
   trySkill() {
-    if (this.form?.on) return this.form.sweep();
+    if (this.form?.on) return this.form.skill();
     const h = this.active;
     const inWin = this.dodge || this.dodgeWin > 0;
     const s = (inWin && this.skillOf('dodge')) || this.skillOf('tap');
@@ -520,7 +520,7 @@ export class Party {
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= 10);
       for (let i = 0; i < p.orbs && pool.length; i++) { const t = pool[i % pool.length]; if (!t.dead) this.dealDamage(t, p.orbDmg, { skill: true, ult: true }); }
     }
-    if (!bond && h.alive && g.data.resonance.beastForm) this.form?.start(h);
+    if (!bond && h.alive && g.data.resonance.beastForm?.kits[h.id]) this.form?.start(h);
     if (g.bless?.has('bless08_b')) g.addMeter(!bond && h.id === 'yueli' ? 25 : 15, true);
   }
 

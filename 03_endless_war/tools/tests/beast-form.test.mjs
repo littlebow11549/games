@@ -6,23 +6,24 @@ import { BeastForm } from '../../js/combat/beast-form.js';
 
 const data = { resonance: JSON.parse(readFileSync(new URL('../../data/combat/resonance.json', import.meta.url))) };
 function world(id = 'weiyan') {
-  const hero = { id, x: 0, z: 0, face: { x: 0, z: 1 }, alive: true, cds: {}, color: 0xff0000, mesh: { visible: true }, def: { skills: [{ slot: 'tap', id: 'tap' }] } };
+  const hero = { id, x: 0, z: 0, face: { x: 0, z: 1 }, alive: true, hp: 10, maxHp: 100, dot: { t: 1 }, cds: {}, color: 0xff0000, mesh: { visible: true }, def: { skills: [{ slot: 'tap', id: 'tap' }] } };
   const hits = [], foe = (x, z) => ({ x, z, radius: .4, dead: false });
   const g = { data, meter: 0, time: 0, reduceMotion: true, foes: [foe(0, 9), foe(6, 0), foe(0, -12), foe(0, 40)], scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), shake() {}, hud: { toast() {} }, fx: { disc() {}, ring() {} } };
-  g.party = { active: hero, pool: new Map([[id, hero]]), atkLock: 0, iframe: 0, nearest: () => g.foes[0], dealDamage(f, dmg) { hits.push([f, dmg]); return dmg; } };
+  g.overdrive = { purify(n) { g.purified = n; } };
+  g.party = { active: hero, heroes: [hero], heal(o, n) { o.hp += n; }, pool: new Map([[id, hero]]), atkLock: 0, iframe: 0, nearest: () => g.foes[0], dealDamage(f, dmg, o) { hits.push([f, dmg, o]); return dmg; } };
   return { g, hero, hits, form: new BeastForm(g) };
 }
 const run = (form, sec) => { for (let t = 0; t < sec; t += .02) form.update(.02); };
 
 test('光波貫穿同一線上的敵人，第三下加粗加重', () => {
-  const { g, form, hero, hits } = world(), w = data.resonance.beastForm.wave;
+  const { g, form, hero, hits } = world(), w = data.resonance.beastForm.kits.weiyan.attack;
   form.start(hero); g.foes.push({ x: .2, z: 4, radius: .4, dead: false });
   form.attack(); assert.deepEqual(hits.map((h) => h[1]), [w.dmg, w.dmg]);
   form.attack(); hits.length = 0; form.attack(); assert.equal(hits[0][1], w.heavyDmg);
 });
 test('掃射一圈：範圍內每個敵人剛好中一次，範圍外不中，冷卻中不能再放', () => {
-  const { g, form, hero, hits } = world(), s = data.resonance.beastForm.sweep;
-  form.start(hero); assert.equal(form.sweep(), true); assert.equal(form.sweep(), false);
+  const { g, form, hero, hits } = world(), s = data.resonance.beastForm.kits.weiyan.skill;
+  form.start(hero); assert.equal(form.skill(), true); assert.equal(form.skill(), false);
   run(form, s.sec + .1);
   assert.deepEqual(new Set(hits.map((h) => h[0])), new Set(g.foes.slice(0, 3))); assert.equal(hits.length, 3);
 });
@@ -34,4 +35,20 @@ test('時間到會變回原樣，並補回變身期間存下的共鳴值', () =>
 test('倒下或換人會立刻解除', () => {
   const { g, form, hero } = world(); form.start(hero); hero.alive = false; form.update(.02); assert.equal(form.on, false);
   hero.alive = true; form.start(hero); g.party.active = { mesh: {} }; form.update(.02); assert.equal(form.on, false);
+});
+
+test('六位角色都有自己的打法，技能沒有兩個相同', () => {
+  const kits = data.resonance.beastForm.kits, form = world().form;
+  assert.deepEqual(Object.keys(kits), ['weiyan', 'shenting', 'baizhi', 'yueli', 'hailan', 'shipo']);
+  for (const k of Object.values(kits)) { assert.equal(typeof form[k.attack.kind], 'function'); assert.equal(typeof form[k.skill.kind], 'function'); }
+  assert.equal(new Set(Object.values(kits).map((k) => k.skill.kind)).size, 6);
+});
+const cast = (id) => { const w = world(id); w.form.start(w.hero); w.hero.hp = 10; assert.equal(w.form.skill(), true); run(w.form, 1); return w; };
+test('控場：夔的落雷打遍範圍並暈眩', () => { const { g, hits } = cast('shenting'), s = data.resonance.beastForm.kits.shenting.skill; assert.equal(hits.length, 3 * s.rounds); assert.ok(hits.every((h) => h[2].stun === s.stun && h[0] !== g.foes[3])); });
+test('治療：九尾補血並解除負面狀態', () => { const { g, hero } = cast('baizhi'); assert.equal(hero.hp, 30); assert.equal(hero.dot, null); assert.equal(g.purified, 20); });
+test('支援：燭龍讓敵人變慢並張開護盾', () => { const { g } = cast('yueli'); assert.ok(g.foes[0].wet > 0 && g.party.barrier.hp === 30); assert.equal(g.foes[3].wet, undefined); });
+test('遠攻：文鰩只推開前方；坦克：旋龜張盾', () => { const w = cast('hailan'); assert.deepEqual(w.hits.map((h) => h[0]), [w.g.foes[0]]); assert.equal(w.hits[0][2].knock, 14); assert.equal(cast('shipo').g.party.barrier.hp, 50); });
+test('普攻：連鎖雷依序跳躍、狐火命中補血', () => {
+  let w = world('shenting'); w.g.foes = [0, 4, 8].map((x) => ({ x, z: 5, radius: .4, dead: false })); w.form.start(w.hero); w.form.attack(); assert.equal(w.hits.length, 3); assert.ok(w.hits[2][1] < w.hits[0][1]);
+  w = world('baizhi'); w.form.start(w.hero); w.form.attack(); run(w.form, .5); assert.equal(w.hits.length, 3); assert.ok(w.hero.hp > 10);
 });
