@@ -119,3 +119,5 @@
 
 ## 先上可用配樂（2026-12-26 01:03）
 依最新指示「能上的先上」，先完成 11 首母檔的響度／峰值／格式／起音／循環候選測試，不改原始 FLAC。8 首相似度較高的循環候選（9槽，包括1-1及 bgm_battle備援共用）已發布到預覽 manifest `02_brave_guy/assets/manifest_ar093_batch1_preview.json`，commit `19ac052efb5242116775a0616e0acdcbe0aea001`，16個OGG／MP3檔、預覽manifest、QA與mapping共19新增檔。候選：標題、1-1、勇氣爆發、黑森林、佛賴弟王、錢大姐、藍教頭、特大隻悶幹譙。三首宿舍、冠老闆、劇情對話循環音樂接點仍不確定，保留舊曲；所有未下載槽位及音效也保持既有狀態。所有11首測量符合 -13±1 LUFS、≤-1dBTP、48k stereo及首音≤20ms；8首OGG與MP3均通過自動數值QA，尚需實際三次循環聆聽確認音樂接點，不宣稱耳聽已驗證。原正式 `assets/manifest.json` SHA c0390d1 不變，不改程式、模型、玩法、原始音檔或扣點。[預覽試玩](https://littlebow11549.github.io/games/02_brave_guy/play.html?manifest=assets%2Fmanifest_ar093_batch1_preview.json&dev=all)；Claude 接手以 `assets/records/ar093_batch1_runtime_qa.json` 和 `ar093_batch1_runtime_mapping.json` 驗實機三循環後再照使用者認可接正式預設。第二批待2027-01-11方案自然更新，不儲值。
+
+2026-12-26 01:08 正式站 GitHub Pages 預覽驗證：Deploy site run 51819172055 success；預覽 manifest、play.html 皆 HTTP 200，9個槽位指向8首、全部16個OGG/MP3 HTTP200且Content-Length與候選一致。Chrome評測模式實際完成載入、選關1-1、選角勇氣超人、跳過對話進入戰鬥，音樂載入提示消失、暫停成功。此為瀏覽器流程測試，系統錄音能力不可用，未實聽三輪循環或手機真機。保留正式manifest SHA c0390d1，未覆蓋原曲。網址含 `?manifest=assets%2Fmanifest_ar093_batch1_preview.json&dev=all&v=19ac052`。
