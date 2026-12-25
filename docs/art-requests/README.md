@@ -125,7 +125,7 @@
 | AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **三批24交付位已歸檔待檢查** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
 | AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **五音效舊候選已歸檔，新音訊規則前原創非Suno；排後待調整，未正式接入** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
 | AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛改做 3D（AR-100），關鍵姿勢當動作參考，不補連續圖；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
-| AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 A/B 原稿已交，待認可方向；驛站、招募後續** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
+| AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **使用者選定戰鬥 B，待交修正版；之後照 B 做驛站、招募** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第1批三張代表貼圖已交待檢查（牆、地、黃銅），其餘11張待認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
@@ -156,6 +156,7 @@
 | AR-098 | 狗狗波特 | 開獎音效 11 個重做，其餘保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
 | AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 | AR-100 | 生存轉盤 | 守衛 3D 角色：模型、骨架、10 段動作 | **新單排在既有需求之後，不插隊；先交T字四視圖，未開始未扣點；四視圖認可後才確認模型提交** | [需求單](2026-12-25_survival-guard-3d.md) | 見單內第 6 節 |
+| AR-101 | 星之旅途 | 首發四人 Q 版 3D 角色：陶阿圓、貝恩霍夫、岑向野、溫小扣 | **待製作，先交陶阿圓 T 字四視圖；Tripo 扣點未核准** | [需求單](2026-12-25_star-journey-heroes-3d.md) | 見單內第 6 節 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

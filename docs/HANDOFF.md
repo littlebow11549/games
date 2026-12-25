@@ -1066,3 +1066,4 @@
 - 2026-12-25：全遊戲音訊統合開單（第二版）[AR-092 總表](art-requests/audio-2026/README.md)，AR-093 到 AR-099 由 Kevin 製作；Suno 與使用者提供的音檔保留，其餘重做，見[交接](handoffs/2026-12-25-kevin-audio.md)。
 - 2026-12-25：勇氣超人發光特效已為正式預設（普攻到大招五級，含速度線、震動、擊中閃光），`?fx=old` 可切回舊畫法，見[交接](handoffs/2026-12-25-brave-guy-glow-fx.md)。
 - 2026-12-25：生存轉盤守衛改做 3D，開單 [AR-100](art-requests/2026-12-25_survival-guard-3d.md)，由 Kevin 製作；AR-069 第 4 項 2D 連續圖停做。
+- 2026-12-25：星之旅途戰鬥方向由使用者選定 B（暮色低視角），首發四人 3D 開單 [AR-101](art-requests/2026-12-25_star-journey-heroes-3d.md)。
