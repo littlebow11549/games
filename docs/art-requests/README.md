@@ -124,7 +124,7 @@
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴三段重製、兔比和聖誕女孩代表動作已交影片待認可；使用者指定 Tripo 綁骨與嘴部驗證，點數待核准** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 | AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **三批24交付位已歸檔待檢查** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
 | AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **五音效舊候選已歸檔，新音訊規則前原創非Suno；排後待調整，未正式接入** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
-| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛代表姿勢製作中；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
+| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛兩組關鍵姿勢已交待認可；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第1批三張代表貼圖已交待檢查（牆、地、黃銅），其餘11張待認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
