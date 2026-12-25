@@ -183,7 +183,7 @@ const FRAGMENT = /* glsl */`
     } else if (type == 6) { // 地面衝擊波：毛筆邊
       float R = mix(.2, .9, ease(p*1.15)), n = texture2D(tex, vec2(a/PI*1.5 + sd, r*.5 - p*.6)).r, m = texture2D(tex, vec2(a/PI*4. + sd, .3)).g;
       if (misc.y > .5) { // 電環：細折線繞圈
-        float t = a/(2.*PI)+.5, f = floor(p*10.), px = fwidth(r), W = max(.012, px*.8), seam = min(1., min(t, 1.-t)*18.), l = 0., g = 0.;
+        float t = a/(2.*PI)+.5, f = floor(p*10.), px = fwidth(r), W = max(.0055, px*.8), seam = min(1., min(t, 1.-t)*18.), l = 0., g = 0.;
         for (int i = 0; i < 3; i++) { float k = float(i), e = abs(r - R - (zig(t, 26.+k*9., f*7.+k*13.+sd*40.)*.13 + zig(t, 71., f*3.+k*5.+sd*9.)*.05)*seam), on = k < .5 ? 1. : smoothstep(.4, .6, texture2D(tex, vec2(t*2.+k*.3, f*.13+sd)).r+.08); l = max(l, (1.-smoothstep(W*.3, W*(k < .5 ? 1. : .7), e))*on*(1.-k*.25)); g += on*exp(-e*(k < .5 ? 22. : 40.))*.6; }
         gl_FragColor = vec4((c1*.55*g + (c2*.55+c3*.4+vec3(.45))*l)*(1.-p*p)*edge*gain, 0.); return;
       }
@@ -346,7 +346,12 @@ export class InkFx {
 
   /** 加入一個元件。at 為延遲秒數；axis 為軸向向量；grow 為 [起始, 結束] 倍率。 */
   add(type, pal, o) {
-    if (this.items.length >= CAP) return null;
+    if (this.items.length >= CAP) {
+      // 額滿時讓碎光先退場；沒有碎光可退才放棄，投射物因此一定看得見。
+      const i = type === INK.SHARD && !o.on ? -1 : this.items.findIndex((e) => e.type === INK.SHARD && !e.on);
+      if (i < 0) return null;
+      this.items.splice(i, 1);
+    }
     const e = {
       type, pal: PAL[pal] ?? 0, mode: o.axis || o.along ? MODE.AXIS : o.face ? MODE.FACE : FLOOR_LOOK.has(type) || o.floor ? MODE.FLOOR : MODE.FACE,
       x: o.x, y: o.y ?? 1, z: o.z, vx: o.vx ?? 0, vy: o.vy ?? 0, vz: o.vz ?? 0, g: o.g ?? 0, drag: o.drag ?? 0,
@@ -577,8 +582,8 @@ export class InkFx {
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .4, d = range * this.span(.3, .55), s = { x: x + Math.sin(a) * d, z: z + Math.cos(a) * d }; if (this.open?.(s.x, s.z) ?? true) spots.push(s); }
     spots.slice(0, 11).forEach((s, i) => {
       const at = s.main ? i * .055 : .1 + (i - targets.length) * .05, big = s.main ? 1.25 : .8;
-      this.bolt('volt', [s.x + this.span(-1, 1), 9, s.z - 3.2], [s.x, .1, s.z], { w: 1.5 * big, thick: .2, life: .42, at, n: 9 });
-      if (s.main) this.bolt('volt', [s.x + this.span(-2, 2), 9, s.z - 3.2], [s.x, .1, s.z], { w: 2, thick: .07, life: .34, at: at + .05, n: 7 });
+      this.bolt('volt', [s.x + this.span(-1, 1), 9, s.z - 3.2], [s.x, .1, s.z], { w: 1.5 * big, thick: .1, life: .42, at, n: 9 });
+      if (s.main) this.bolt('volt', [s.x + this.span(-2, 2), 9, s.z - 3.2], [s.x, .1, s.z], { w: 2, thick: .04, life: .34, at: at + .05, n: 7 });
       this.star('volt', s.x, .7, s.z, 1.7 * big, { at, life: .26, n: 13 }); this.ring('volt', s.x, s.z, 1.7 * big, { at, life: .42 }); this.crack('volt', s.x, s.z, 1.7 * big, { at, n: 7 });
       this.sparks('volt', s.x, .5, s.z, s.main ? 8 : 4, 8, { at }); if (s.main) this.haze('volt', s.x, .3, s.z, 3, 1, { at: at + .08 });
     });
