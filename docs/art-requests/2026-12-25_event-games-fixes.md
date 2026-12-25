@@ -1,6 +1,6 @@
 # AR-069 抽獎遊戲補件：字標、音樂、慶祝動作、挖寶提示
 
-- 狀態：**待製作**。四項可分開交，先做第 1 項
+- 狀態：**第1項兩張繁中字標已交付待套入活動；第2項挖寶提示光製作中**。第3、4項依序製作
 - 用途：遊戲中心的幸運轉盤、生存轉盤、聖誕星願、狗狗波特的驚喜。程式在 [cms_system 的 event](https://github.com/mootech-asia/cms_system/tree/main/event)
 - 原稿交到本 repo `assets/source/event-fixes/`，推 `claude/fervent-ride-4h0vjm`；套進活動由程式端處理
 
@@ -16,3 +16,7 @@
 - 動作先交關鍵姿勢，使用者看過再補完整影格。
 - 音樂附來源與授權，頭尾循環沒有爆音或停頓。
 - 使用付費工具前先問使用者。
+
+
+## 交付紀錄（2026-12-25）
+第1項 `lucky_wheel_title-zh.png`、`christmas_star_title-zh.png` 已提交 `af658a2fa3cfd29a8afb30f0518b359c3b239497`，遠端該目錄6檔確認。`assets/source/event-fixes/`，真透明1380×480 RGBA，230px深／淺底檢查清晰，原已核准的 AR063 繁中字標母稿與 CMS 英文材質對照後直接等比取真 alpha 置中，沒有重生或扭曲文字。README 附兩份原始來源與製作方法、metrics、compose.py、QA。已在對話展示，未改 CMS 正式程式；由 Claude 接入 zh 後實機驗收。第2項以原波特挖寶光位置做12格貼圖；其餘未交。
