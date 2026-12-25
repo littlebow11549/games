@@ -1,6 +1,6 @@
 # AR-069 抽獎遊戲補件：字標、音樂、慶祝動作、挖寶提示
 
-- 狀態：**第1、2項原稿已交待套入；第3項音樂依新版音訊統合排後，第4項守衛關鍵姿勢已交待認可**。
+- 狀態：**第1、2項原稿已交待套入；第3項音樂依新版音訊統合排後，第4項守衛改做 3D，見 [AR-100](2026-12-25_survival-guard-3d.md)；已交的關鍵姿勢當動作參考，不補連續圖**。
 - 用途：遊戲中心的幸運轉盤、生存轉盤、聖誕星願、狗狗波特的驚喜。程式在 [cms_system 的 event](https://github.com/mootech-asia/cms_system/tree/main/event)
 - 原稿交到本 repo `assets/source/event-fixes/`，推 `claude/fervent-ride-4h0vjm`；套進活動由程式端處理
 
