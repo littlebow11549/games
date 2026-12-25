@@ -366,3 +366,8 @@ body:has(> #kj) > .kj-pause-ui > .kj-pause-toggle {
   top:calc(var(--kj-safe-top,var(--safe-t)) + 3px);
   left:50%;right:auto;translate:-50% 0;
 }
+
+#kj .kj-ink{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+@supports (mix-blend-mode:plus-lighter){#kj .kj-ink{mix-blend-mode:plus-lighter}}
+#kj .kj-ink-dark{position:absolute;inset:0;z-index:2;pointer-events:none;background:#03050d;opacity:0}
+#kj :is(.kj-ink,.kj-ink-dark)[hidden]{display:none}

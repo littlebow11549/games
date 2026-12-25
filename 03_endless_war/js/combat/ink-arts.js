@@ -2,7 +2,9 @@
 import { InkFx, INK, inkPal } from './ink-fx.js';
 
 const TAU = Math.PI * 2;
-const motif = (pal) => pal === 'jade' ? 1 : pal === 'night' ? 2 : 0;
+/** 聖印圖樣：各角色守護獸一款，對應 ink-fx.js 的 SIGIL。 */
+const MOTIF = { light: 0, jade: 1, night: 2, fire: 3, volt: 4, water: 5, earth: 6 };
+const motif = (pal) => MOTIF[pal] ?? 0;
 
 export class InkArts extends InkFx {
   // ---------- 共用造型 ----------
@@ -139,15 +141,19 @@ export class InkArts extends InkFx {
   }
 
   // ---------- 大招與合力技 ----------
+  guardian(id, x, z, r = 4.6, at = 0) { this.sigil(inkPal(id), x, z, r, 1.7, { at }); }
   ultimate(b, foes) {
     if (this.reduce()) return false;
     const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));
     const near = (r) => foes.filter((f) => !f.dead && Math.hypot(f.x - x, f.z - z) <= r);
     if (ids.length === 1) {
+      // 白芷與月璃的編排自帶聖印；其他人在腳下展開自己的守護獸法陣。
+      if (!has('baizhi') && !has('yueli')) this.guardian(ids[0], x, z);
       if (has('baizhi')) return this.foxfire(x, z, near(10), 6);
       if (has('yueli')) return this.miracle(x, z);
       return super.ultimate(b, foes);
     }
+    ids.forEach((id, i) => { if (id !== 'baizhi' && id !== 'yueli') this.guardian(id, x, z, i ? 2.9 : 4.6, i * .1); });
     if (has('weiyan', 'shenting')) { this.phoenix(x, z, p.r * .8); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
     if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
     if (has('yueli', 'weiyan')) { this.miracle(x, z, p.r * .72); return this.phoenix(x, z, p.r); }

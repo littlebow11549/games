@@ -7,6 +7,8 @@ import { drawMove, renderScore } from './duel-art.js';
 import { buildView, playOrbContact, JADE_GLINT_MS, CPU_TAP_MS } from './view.js';
 import { SIGNATURE_MOVES } from './model.js';
 import { createAttackFx } from './attack-fx.js';
+import { createInkStage } from './ink-stage.js';
+import { inkOn } from '../combat/ink-fx.js';
 import { moveActor, prepareMoveArt, playMoveArt } from './move-art.js';
 import { paintArena } from './arena-art.js';
 import { prepareBattleFilms, playMoveFilm, disposeMoveFilm } from './move-film.js';
@@ -92,7 +94,7 @@ export class KaijuBattle {
     for (const who of ['p','c']) {
       this.moveArt[who] = prepareMoveArt(moveActor(this.k.slug,this.form,who));
     }
-    this.attackFx = createAttackFx(this, ['p','c'].map(who => moveActor(this.k.slug,this.form,who)));
+    this.attackFx = inkOn() ? createInkStage(this) : createAttackFx(this, ['p','c'].map(who => moveActor(this.k.slug,this.form,who)));
     document.fonts?.load('900 76px EWUltimate').catch(() => {});
     this.artReady = paintArena(this.v,this.k.slug,this.form).catch(() => false);
     if (!this.v.el.classList.contains('still')) this.moveFilms = prepareBattleFilms(this.k.slug, this.form);
@@ -548,6 +550,7 @@ export class KaijuBattle {
     v.hideCard();
   }
   liveImpact(who, kind) {
+    if (this.attackFx?.ink && (kind !== 'block' || this.attackFx.impact(who, kind))) return;
     const remove = this.v.impact(who, kind, this.reduce);
     this.timers.push({ at: this.clock + 700, res: remove });
   }
@@ -791,7 +794,7 @@ export class KaijuBattle {
     // stops the attack result, not the flight from Bifang's beak. Retired fire
     // graphics never return on a failed load or when reduced motion disables this layer.
     const showBifangBreath = () => isBifangBreath && !!this.attackFx?.play(caster,a.kind,a.who,attackAnchor);
-    let usedBifangBreath = false, usedDijiangChime = false;
+    let usedBifangBreath = false, usedDijiangChime = false, inkCast = false;
     if (signature) {
       const still = this.reduce || v.el.classList.contains('still');
       // Keep the real arena action visible after a film or a skipped film.
@@ -804,13 +807,15 @@ export class KaijuBattle {
       attackAnchor = actor?.screenAnchor?.(a.kind);
       usedBifangBreath = showBifangBreath();
       if (!isBifangBreath) {
-        const remove = v.signatureFx?.(a.who, a.kind, attackAnchor, still);
+        // 岩塊是實體，維持原畫；其餘招牌動作由疊加層在出手時演出。
+        if (this.attackFx?.ink && !(caster === 'zhuyan' && a.kind === 'small')) inkCast = !!this.attackFx.play(caster,a.kind,a.who,attackAnchor);
+        const remove = inkCast ? null : v.signatureFx?.(a.who, a.kind, attackAnchor, still);
         if (remove) this.timers.push({at:this.clock+1050,res:remove});
         else this.liveImpact(a.who,a.kind);
       }
     } else {
       if (!isBifangBreath) this.fx(att, `lunge-${a.who}`, 500);
-      if (caster === 'sijing' && a.who === 'c' && a.kind === 'big' && !this.reduce && !v.el.classList.contains('still')) {
+      if (caster === 'sijing' && a.who === 'c' && a.kind === 'big' && !this.attackFx?.ink && !this.reduce && !v.el.classList.contains('still')) {
         const remove = v.sijingSlash?.();
         if (remove) this.timers.push({at:this.clock+440,res:remove});
       }
@@ -827,12 +832,13 @@ export class KaijuBattle {
     const res = resolveAttack(m, outcome);
     const impactStar = (target) => {
       if (this.reduce || v.el.classList.contains('still')) return;
+      if (this.attackFx?.impact?.(target, a.kind, caster)) return;
       const remove = v.giantHitStar?.(target);
       if (remove) this.timers.push({ at:this.clock + 360, res:remove });
     };
     // The selected damage graphic replaces, rather than stacks with, the generic hit star.
     // Original gameplay, films and authored signature choreography are untouched.
-    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield && !usedBifangBreath && !usedDijiangChime) {
+    if (res.damage > 0 && outcome === 'none' && !res.reflected && !res.blockedByShield && !usedBifangBreath && !usedDijiangChime && !inkCast) {
       const playSupplement = () => {
         // The chime is a cast effect: do not replay it on hit, even if its atlas decoded late.
         if (isBifangBreath || (caster === 'dijiang' && a.kind === 'small') || !this.attackFx?.play(caster,a.kind,a.who,attackAnchor)) impactStar(a.target);
