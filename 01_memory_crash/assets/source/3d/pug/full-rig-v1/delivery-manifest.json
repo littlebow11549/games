@@ -1,0 +1,171 @@
+{
+  "stage": "AR-066 full character delivery candidate; no game code or deployment",
+  "source_sha256": "a167c77e58750ec302269f3197257ef78ddd49cad4e54e58caa02bb5ba5a46b9",
+  "source_commit": "282b7896e39e58f217254c79a10d3fc659f5522c",
+  "skill_library_commit": "aa4c7d87d360a26862b64ca69dba1808d4b87e7f",
+  "new_tripo_points": 0,
+  "models": {
+    "near": {
+      "filename": "pug.glb",
+      "bytes": 1581812,
+      "sha256": "bf4fec874ed259c9f45b1eedc0ebb6c31bff8207c7998e9dece815ef1761c2a7",
+      "tris": 23238,
+      "mesh_count": 11,
+      "bones": 25,
+      "max_vertex_influences": 4,
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "duration_s": 4
+        },
+        {
+          "name": "idle_look",
+          "duration_s": 3
+        },
+        {
+          "name": "anticipate",
+          "duration_s": 2
+        },
+        {
+          "name": "joy_small",
+          "duration_s": 1.5
+        },
+        {
+          "name": "joy_big",
+          "duration_s": 3
+        },
+        {
+          "name": "sad",
+          "duration_s": 2
+        },
+        {
+          "name": "wave",
+          "duration_s": 2
+        },
+        {
+          "name": "point",
+          "duration_s": 1
+        },
+        {
+          "name": "think",
+          "duration_s": 3
+        },
+        {
+          "name": "tap",
+          "duration_s": 0.6000000238418579
+        },
+        {
+          "name": "slash",
+          "duration_s": 1
+        },
+        {
+          "name": "panic",
+          "duration_s": 1.5
+        },
+        {
+          "name": "hit",
+          "duration_s": 0.800000011920929
+        }
+      ],
+      "qa_sample_frames": 622,
+      "qa_arm_inside_helmet_max": 0,
+      "qa_head_outside_helmet_max": 1,
+      "qa_lowest_floor_min_m": 3.1047278753248975e-05,
+      "qa_max_edge_stretch_mm": 41.3020555488719,
+      "qa_all_endpoint_bounds_identical": true,
+      "qa_idle_start_matches_all": true
+    },
+    "far": {
+      "filename": "pug-far.glb",
+      "bytes": 472980,
+      "sha256": "1f1a992615b42ef5b03b3e74d05dca3d76901316948ab9f5bd5de036352484c0",
+      "tris": 5652,
+      "mesh_count": 11,
+      "bones": 25,
+      "max_vertex_influences": 4,
+      "required_extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "duration_s": 4
+        },
+        {
+          "name": "idle_look",
+          "duration_s": 3
+        },
+        {
+          "name": "anticipate",
+          "duration_s": 2
+        },
+        {
+          "name": "joy_small",
+          "duration_s": 1.5
+        },
+        {
+          "name": "joy_big",
+          "duration_s": 3
+        },
+        {
+          "name": "sad",
+          "duration_s": 2
+        },
+        {
+          "name": "wave",
+          "duration_s": 2
+        },
+        {
+          "name": "point",
+          "duration_s": 1
+        },
+        {
+          "name": "think",
+          "duration_s": 3
+        },
+        {
+          "name": "tap",
+          "duration_s": 0.6000000238418579
+        },
+        {
+          "name": "slash",
+          "duration_s": 1
+        },
+        {
+          "name": "panic",
+          "duration_s": 1.5
+        },
+        {
+          "name": "hit",
+          "duration_s": 0.800000011920929
+        }
+      ],
+      "qa_sample_frames": 622,
+      "qa_arm_inside_helmet_max": 0,
+      "qa_head_outside_helmet_max": 1,
+      "qa_lowest_floor_min_m": 0.0004669909249059856,
+      "qa_max_edge_stretch_mm": 48.990290448957985,
+      "qa_all_endpoint_bounds_identical": true,
+      "qa_idle_start_matches_all": true
+    }
+  },
+  "original_texture_sha256": {
+    "Pug_Captain_Body_H35_4K_basecolor.jpg": "d2fa712ee65b95f34c1b6c79a698baa19ceba9f4fc734f3ef1e3e51d0292c96c",
+    "Pug_Captain_Body_H35_4K_rm.jpg": "4fd2f61b483b3f796e144037a7d4ffe5999dcba4bb0ed8490eba6973787fe981",
+    "Pug_Captain_Body_H35_4K_normal.png": "fc846037e9838609e952d9c200a3fdac3028cac2e0c955cc3601db633c279134"
+  },
+  "sword": {
+    "filename": "pug-energy-blade.glb",
+    "sha256": "fa659344d2f07098756b4d5363f9fc8cdc62fcc876267de7a30522cf8dea1b97",
+    "socket_node": "Sword_Socket.R",
+    "contact_frame": 11,
+    "contact_s": 0.4583333333333333,
+    "tap_contact_frame": 6,
+    "tap_contact_s": 0.25
+  }
+}
