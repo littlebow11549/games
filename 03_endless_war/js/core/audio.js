@@ -12,7 +12,8 @@ export const MIRROR_TRACKS = Object.freeze({
   rescue: 'bgm_sky', transformed: 'bgm_bifang_dawn', finale: 'bgm_bifang_hymn',
 });
 const isMazeMusic = id => id === MIRROR_TRACKS.maze || (id !== MIRROR_TRACKS.bell && /^bgm_z[0-9]+-explore$/.test(id));
-const previewMusicEnabled = () => new URLSearchParams(globalThis.location?.search ?? '').get('music') === 'new';
+// Approved 2026-12-26: region/elite combat scoring is now standard; old remains an explicit fallback.
+export const previewMusicEnabled = (search = globalThis.location?.search ?? '') => new URLSearchParams(search).get('music') !== 'old';
 const previewBattle = id => /^bgm_z[1-5]-combat$/.test(id ?? '') || id === 'bgm_elite';
 const previewExplore = id => /^bgm_z[1-5]-explore$/.test(id ?? '');
 const BOSS_TRACK = { 1: 'zhuyan', 2: 'xiangliu', 3: 'kui', 4: 'paoxiao', 5: 'zhulong', 6: 'dijiang' };

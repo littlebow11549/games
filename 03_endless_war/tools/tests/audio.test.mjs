@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { readJson, ROOT, jsFiles } from './helpers.mjs';
 
-const { GameAudio, VoiceLimiter, musicFor, stageSelectMusic, PENDING } = await import('../../js/core/audio.js');
+const { GameAudio, VoiceLimiter, musicFor: runtimeMusicFor, previewMusicEnabled, stageSelectMusic, PENDING } = await import('../../js/core/audio.js');
+// Existing regression suite deliberately checks the explicit old-mode fallback.
+const musicFor = state => runtimeMusicFor({ preview: false, ...state });
 const catalog = readJson('data/audio-catalog.json');
 const { prepareMoveFilm } = await import('../../js/kaiju/move-film.js');
 
@@ -632,4 +634,15 @@ test('preview pending transitions cancel through hidden, pause, mute and zero mu
     a.stageMusic(walk,stage);
   }
   a.stageMusic(battle,stage); tick(1.1); a.stageMusic(battle,stage); assert.equal(a.curMusic.id,battle);
+});
+
+test('approved production default uses new music and explicit old mode remains available', () => {
+  assert.equal(previewMusicEnabled(''),true);
+  assert.equal(previewMusicEnabled('?lang=zh-Hant'),true);
+  assert.equal(previewMusicEnabled('?music=new'),true);
+  assert.equal(previewMusicEnabled('?music=old'),false);
+  const state={phase:'combat',stageId:'2-2',roomType:'combat',fighting:true};
+  assert.equal(runtimeMusicFor(state),'bgm_z2-combat');
+  assert.equal(runtimeMusicFor({...state,preview:previewMusicEnabled('?music=old')}),'bgm_z2-explore');
+  assert.equal(new GameAudio({catalog}).previewMusic,true);
 });

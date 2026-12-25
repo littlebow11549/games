@@ -867,3 +867,7 @@ AR-051 B 段的 1-1 首領三視輸入圖由本線承接，依 sheet18 V3 第二
 - 基準 0377645。06 角色與動作先查技能。使用 threejs-gltf-loading、game-feel，直接在 r170 原骨架編作動作，無新增建模或外部花費。按使用者並行授權，代理負責相柳，中央處理玩家動作、站姿、整合及複驗。
 - 月璃跑步、施法，海瀾攻擊，相柳戰鬥與個人化待機。預覽實測銜接、輪廓、腳底、回退和跨關清場。不更動數值、音樂、鏡頭、巨靈戰。
 - 整合至 7a1a711，五人待機、月璃與海瀾出招、相柳五招與三階段實測完成。見 docs/handoffs/2026-12-14-endless-war-art-review.md。
+
+
+## 2026-12-26 | Approved combat score release (20261226u2)
+The 2026-12-13 continuous exploration score remains available via `?music=old`. The approved default now uses the existing five region combat tracks and shared elite track in sealed encounters, with a 1s entry delay, 4s clear delay, at least 8s between ordinary score transitions, and no more than two transitioning decks. Exploration resumes from its saved cue. Boss, rest, story, awakening, result and 6-1 routing remain unchanged. No stage, battle logic, source audio, or user-provided sounds were modified.
