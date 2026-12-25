@@ -1,4 +1,4 @@
-import {makeQualityKit} from './story-quality-kit.js?v=20261225qa';
+import {makeQualityKit} from './story-quality-kit.js?v=20261225nv';
 
 function blockedFootprint(maze,box){
  // Test against open grid rectangles, not just a center ray; no canopy overhang into a path.

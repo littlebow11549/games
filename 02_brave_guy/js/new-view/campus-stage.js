@@ -3,9 +3,10 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225qa';
-import {makeCampusEncounters} from '../stage-art/campus-route-scene.js?v=20261225qa';
-import {shared,resetShared,SUN,blankTexture,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225qa';
+import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225nv';
+import {makeCampusEncounters} from '../stage-art/campus-route-scene.js?v=20261225nv';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225nv';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225nv';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;
@@ -130,10 +131,10 @@ export async function prepareCampusView({renderer,quality}){
     tex('horizon.webp'),tex('foliage.webp',false),tex('ground_paver.webp'),tex('ground_checker.webp'),tex('ground_grass.webp'),
     ...['campus_clock_tower.glb','campus_wing.glb','campus_greenhouse.glb','campus_kit.glb'].map(f=>gl.loadAsync(url(f)))]);
   let used=false;
-  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero){used=true;return dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit});}};
+  return {meta:campusLayout(),get available(){return !used;},dress(scene,sun,camera,hero,fx){used=true;return dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit});}};
 }
 
-function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit}){
+function dress({scene,sun,camera,hero,fx,renderer,quality,horizon,foliage,paver,checker,grass,tower,wing,green,kit}){
   resetShared();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   shared.wind.value=calm?.25:1;
@@ -155,6 +156,13 @@ function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,che
     const m=new T.InstancedMesh(geometry,material,list.length);m.name=name;
     list.forEach(([x,z,yaw=0,s=1,y=0,sx=1],i)=>{d.position.set(x,y,z);d.rotation.set(0,yaw,0);d.scale.set(s*sx,s,s);d.updateMatrix();m.setMatrixAt(i,d.matrix);});
     m.computeBoundingSphere();parent.add(m);own.push(m);return m;
+  }
+  // Head room for the guardian: a taller walkway, its lanterns hung over the side, not the middle.
+  const tall=1.28;
+  for(const name of['cloister','cloister_end']){
+    const g=pieces[name],a=g.attributes.position;
+    for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i);if(name==='cloister'&&Math.abs(x)<.33&&y>3.1&&y<4.36)a.setX(i,x+2.15);a.setY(i,y*tall);}
+    a.needsUpdate=true;
   }
   const kitPut=(name,list)=>put('Campus '+name,pieces[name],mats.kit,list);
   put('Clock tower',geo(meshes(tower)[0]),mats.tower,[[0,TOWER_Z]]);
@@ -188,7 +196,11 @@ function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,che
   add(dark(mergeGeometries([strip(routeRings[0],1,[[0,-.05,.18],[0,.20,.26],[.05,.24,.28],[.36,.24,.335],[.42,.12,.35]]),strip(routeRings[1],-1,[[0,-.05,.18],[0,.20,.26],[.05,.24,.28],[.36,.24,.335],[.42,.12,.35]])])),curb,'Kerb');
   add(dark(strip(routeRings[0],1,[[.3,.15,0],[3.2,.16,1]])),turf,'Verge');
   add(shapeOf(routeRings[1]).translate(0,.15,0),turf,'Garden');
-  const terrain=dark(new T.PlaneGeometry(170,200,110,130).rotateX(-PI/2).translate(0,0,-6)),tp=terrain.attributes.position;
+  const terrain=new T.PlaneGeometry(2,2,68,94).rotateX(-PI/2),tp=terrain.attributes.position;
+  // Dense where the hero walks, coarse on the hills beyond.
+  const spread=(v,inner,outer)=>{const a=Math.abs(v),k=.78;return Math.sign(v)*(a<k?a/k*inner:inner+(a-k)/(1-k)*(outer-inner));};
+  for(let i=0;i<tp.count;i++){const x=spread(tp.getX(i),40,85),z=spread(tp.getZ(i),60,100)-6;tp.setX(i,x);tp.setZ(i,z);}
+  dark(terrain);
   const lift=(x,z)=>{const path=onPath(x,z)||inRing(x,z,routeRings[1])?0:edgeDistance(x,z);const st=streamDistance(x,z),near=T.MathUtils.smoothstep(path,.6,2.9),far=T.MathUtils.smoothstep(Math.max(Math.abs(x)-37,Math.abs(z+7)-59),0,32);
     let h=-.35+near*.49+far*5.5+.18*near*Math.sin(x*.31)*Math.cos(z*.27);if(path>1)h-=1.05*(1-T.MathUtils.smoothstep(st,1.5,3.0));return h;};
   for(let i=0;i<tp.count;i++)tp.setY(i,lift(tp.getX(i),tp.getZ(i)));terrain.computeVertexNormals();
@@ -226,8 +238,8 @@ function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,che
   const tuft=keep(cards([{at:new T.Vector3(),n:new T.Vector3(0,1,0),size:1,cell:'grass',sway:.16,occ:.9}]));
   put('Grass tufts',tuft,blade,tufts);
   // wisteria along the cloister eaves
-  const hang=[];for(const s of[-1,1])for(let i=0;i<9;i++)hang.push({at:new T.Vector3(-.17+s*3.62,2.95-(i%3)*.12,z0-1-i*2.1),n:new T.Vector3(s*.8,.5,.3).normalize(),size:.72+.1*(i%2),cell:'wist',sway:.05,occ:.95});
-  hang.push({at:new T.Vector3(-2.6,3.2,z0+.55),n:new T.Vector3(0,.4,1),size:.7,cell:'wist',sway:.05},{at:new T.Vector3(2.3,3.25,z0+.55),n:new T.Vector3(0,.4,1),size:.62,cell:'wist',sway:.05});
+  const hang=[];for(const s of[-1,1])for(let i=0;i<9;i++)hang.push({at:new T.Vector3(-.17+s*3.62,2.95*tall-(i%3)*.12,z0-1-i*2.1),n:new T.Vector3(s*.8,.5,.3).normalize(),size:.72+.1*(i%2),cell:'wist',sway:.05,occ:.95});
+  hang.push({at:new T.Vector3(-2.6,3.2*tall,z0+.55),n:new T.Vector3(0,.4,1),size:.7,cell:'wist',sway:.05},{at:new T.Vector3(2.3,3.25*tall,z0+.55),n:new T.Vector3(0,.4,1),size:.62,cell:'wist',sway:.05});
   add(cards(hang),blade,'Wisteria');
 
   // ---- moving things
@@ -254,6 +266,9 @@ function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,che
   }
   own.push(target,target.depthTexture);
   sun.color.set('#ffe0b0');sun.intensity=2.2;
+  const undressFx=fx?dressFx(fx,{calm}):()=>{};
+  // Kept for the whole stage: their programs stay compiled while the short-lived effects come and go.
+  const samples=fxSamples();samples.position.set(0,-40,0);root.add(samples);renderer.compile(root,camera,scene);samples.visible=false;
 
   let clock=0,gone=false;
   function update(dt){
@@ -266,8 +281,8 @@ function dress({scene,sun,camera,hero,renderer,quality,horizon,foliage,paver,che
     petals.update(dt,camera,clock);
   }
   update(0);
-  return {...makeCampusEncounters(),group:root,thirdPerson:{blocks:BLOCKS,cloister:[-4.1,z1-1.2,3.8,z0+1.2,3.35]},sunFrom:SUN,update,dispose(){
-    if(gone)return;gone=true;root.removeFromParent();for(const o of own)o.dispose?.();resetShared();
+  return {...makeCampusEncounters(),group:root,thirdPerson:{blocks:BLOCKS,cloister:[-4.1,z1-1.2,3.8,z0+1.2,3.45]},sunFrom:SUN,update,dispose(){
+    if(gone)return;gone=true;undressFx();samples.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});root.removeFromParent();for(const o of own)o.dispose?.();resetShared();
     hidden.forEach(o=>o.visible=true);scene.background=before.background;scene.fog=before.fog;sun.color.copy(before.color);sun.intensity=before.intensity;
   }};
 }

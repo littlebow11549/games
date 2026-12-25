@@ -1,18 +1,21 @@
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225qa';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225qa';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225qa';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225qa';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225qa';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261225qa';
-import {bossHealthRows} from './boss-health.js?v=20261225qa';
-import {showSupportBubble} from './support-bubble.js?v=20261225qa';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225qa';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225nv';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225nv';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225nv';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225nv';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225nv';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261225nv';
+import {bossHealthRows} from './boss-health.js?v=20261225nv';
+import {showSupportBubble} from './support-bubble.js?v=20261225nv';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225nv';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261225nv';
+import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261225nv';
 let stageArt=null;
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
 const musouPreview = motionRoutePreview && new URLSearchParams(location.search).get('musou') !== 'off';
 const SCENE_VARIANT=new URLSearchParams(location.search).get('scene') || 'cinematic-v1';
+const NEW_VIEW=SCENE_VARIANT==='cinematic-v1' && new URLSearchParams(location.search).get('view')==='new';
 const useCampaignScenes=SCENE_VARIANT!=='painted'&&SCENE_VARIANT!=='claude';
 const campusTour=SCENE_VARIANT==='campus' && new URLSearchParams(location.search).get('dev')==='all' && new URLSearchParams(location.search).has('tour');
 const illustrated=useCampaignScenes&&SCENE_VARIANT!=='mesh';
@@ -20,83 +23,87 @@ let illustration=null;
 let campusSlice=null;
 let campaignScenes=null;
 async function prepareCampaignScene(id){
+  if(NEW_VIEW&&id==='1-1'){
+    const {prepareCampusView}=await import('./new-view/campus-stage.js?v=20261225nv');
+    return campusSlice=await prepareCampusView({renderer,quality:Q()});
+  }
   if(SCENE_VARIANT==='cinematic-v1'&&id!=='2-1'){
-    const {prepareCinematicScene}=await import('./stage-art/cinematic-scene-pack.js?v=20261225qa');
+    const {prepareCinematicScene}=await import('./stage-art/cinematic-scene-pack.js?v=20261225nv');
     const pack=await prepareCinematicScene(id);
     if(id==='1-1')campusSlice=pack;
     else illustration={id,pack};
     return pack;
   }
   if(id==='2-1' && SCENE_VARIANT==='cinematic-v1'){
-    const {prepareForestVolume}=await import('./stage-art/forest-volume.js?v=20261225qa');
+    const {prepareForestVolume}=await import('./stage-art/forest-volume.js?v=20261225nv');
     illustration={id,pack:await prepareForestVolume(true)};
     return illustration.pack;
   }
   if (id==='1-1' && illustrated) {
-    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261225qa');
+    const {prepareCampusSlice}=await import('./stage-art/campus-route-scene.js?v=20261225nv');
     campusSlice=await prepareCampusSlice();
     return campusSlice;
   }
   if(illustrated){
-    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261225qa');
+    const {prepareIllustration}=await import('./stage-art/illustrated-route.js?v=20261225nv');
     illustration={id,pack:await prepareIllustration(id,{polish:motionRoutePreview})};
     return illustration.pack;
   }
-  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261225qa');
+  campaignScenes ??= await import('./stage-art/mesh-batch.js?v=20261225nv');
   return campaignScenes.prepareBatch(id);
 }
 let dreamDorm=null,conceptStages=null,paintedMaps=null;
-if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261225qa').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
-if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261225qa').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261225qa').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
-const stageArtReady=import('./stage-art/catalog.js?v=20261225qa').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225qa';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225qa';
-import { angelText } from './angel-language.js?v=20261225qa';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225qa';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225qa';
-import { createGuestCombat } from './guest-combat.js?v=20261225qa';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225qa';
-import { makeBurstAura } from './burst-aura.js?v=20261225qa';
-import { findDeadEnds } from './dead-ends.js?v=20261225qa';
-import { placeSpeech } from './speech-layout.js?v=20261225qa';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225qa';
-import { createSecretToggle } from './secret-toggle.js?v=20261225qa';
-import { createJourneyRestart } from './journey-restart.js?v=20261225qa';
-import { createCoach } from './coach.js?v=20261225qa';
-import { createProgressReset } from './progress-reset.js?v=20261225qa';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225qa';
+if(SCENE_VARIANT==='painted')import('./stage-art/painted-map.js?v=20261225nv').then(m=>paintedMaps=m).catch(e=>console.warn('Painted map unavailable',e));
+if(SCENE_VARIANT==='claude'){import('./stage-art/dream-dorm.js?v=20261225nv').then(m=>dreamDorm=m).catch(e=>console.warn('Scene preview unavailable',e));import('./stage-art/concept-stages.js?v=20261225nv').then(m=>conceptStages=m).catch(e=>console.warn('Concept stages unavailable',e));}
+const stageArtReady=import('./stage-art/catalog.js?v=20261225nv').then(m=>stageArt=m).catch(e=>{if(useCampaignScenes)throw e;console.warn('Stage art unavailable; keeping the original scene',e);});
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225nv';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225nv';
+import { angelText } from './angel-language.js?v=20261225nv';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225nv';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225nv';
+import { createGuestCombat } from './guest-combat.js?v=20261225nv';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225nv';
+import { makeBurstAura } from './burst-aura.js?v=20261225nv';
+import { findDeadEnds } from './dead-ends.js?v=20261225nv';
+import { placeSpeech } from './speech-layout.js?v=20261225nv';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225nv';
+import { createSecretToggle } from './secret-toggle.js?v=20261225nv';
+import { createJourneyRestart } from './journey-restart.js?v=20261225nv';
+import { createCoach } from './coach.js?v=20261225nv';
+import { createProgressReset } from './progress-reset.js?v=20261225nv';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225nv';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261225qa';
-import { disposeOwned } from './dispose-owned.js?v=20261225qa';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261225nv';
+import { disposeOwned } from './dispose-owned.js?v=20261225nv';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225qa';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225qa';
-import { punchTiming } from './protagonist-punch.js?v=20261225qa';
-import { createVisual, loadModel } from './visuals.js?v=20261225qa';
-import { createActorShadows } from './actor-shadows.js?v=20261225qa';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225qa';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225qa';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225qa';
-import {beamInk,kiOrb} from './attack-art.js?v=20261225qa';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225qa';
-import { Fx } from './fx.js?v=20261225qa';
-import { revealMobHealth } from './battle-readability.js?v=20261225qa';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225qa';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225qa';
-import { createCinematics } from './cinematics.js?v=20261225qa';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225qa';
-import { createOpening } from './opening.js?v=20261225qa';
-import { createMenuMotion } from './menu-motion.js?v=20261225qa';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225qa';
-import { Input, lockViewport } from './input.js?v=20261225qa';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225qa';
-import { GameAudio } from './audio.js?v=20261225qa';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225qa';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225qa';
-import { makeMaze } from './maze.js?v=20261225qa';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225qa';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225qa';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225nv';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225nv';
+import { punchTiming } from './protagonist-punch.js?v=20261225nv';
+import { createVisual, loadModel } from './visuals.js?v=20261225nv';
+import { createActorShadows } from './actor-shadows.js?v=20261225nv';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225nv';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225nv';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225nv';
+import {beamInk,kiOrb} from './attack-art.js?v=20261225nv';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225nv';
+import { Fx } from './fx.js?v=20261225nv';
+import { revealMobHealth } from './battle-readability.js?v=20261225nv';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225nv';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225nv';
+import { createCinematics } from './cinematics.js?v=20261225nv';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225nv';
+import { createOpening } from './opening.js?v=20261225nv';
+import { createMenuMotion } from './menu-motion.js?v=20261225nv';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225nv';
+import { Input, lockViewport } from './input.js?v=20261225nv';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225nv';
+import { GameAudio } from './audio.js?v=20261225nv';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225nv';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225nv';
+import { makeMaze } from './maze.js?v=20261225nv';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225nv';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225nv';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -337,6 +344,8 @@ const crowdResolution=makeCrowdResolution();
 const waveLoad=makeWaveLoad();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 200);
 const CAM_OFFSET = new THREE.Vector3(0, 13, 12.5);
+let follow = null, edgeThreats = null; // third-person camera of a rebuilt stage
+const moveInput = () => { const mv = input.move(); return follow ? stickToWorld(mv, follow.heading) : mv; };
 let { sun } = buildWorld(scene, 'corridor', Q());
 const fx = new Fx(scene);
 lockViewport();
@@ -435,7 +444,9 @@ function updateRouteGuide(blocked = false) {
   routeRibbon?.update(visible?routeGuide:null,game.time,reducedBattleMotion.matches);
   if (!visible) return;
   const { direction, kind } = routeGuide;
-  const north = direction && direction.z < -.5 && Math.abs(direction.x) <= -direction.z*.7;
+  // "Up the screen" is away from the camera, whichever way it faces.
+  const h = follow ? follow.heading : Math.PI, away = direction && direction.x*Math.sin(h)+direction.z*Math.cos(h);
+  const north = direction && away > .5 && Math.abs(direction.z*Math.sin(h)-direction.x*Math.cos(h)) <= away*.7;
   const label = kind==='boss' ? tr('往前挑戰守關者','Onward to the boss','ボスのもとへ') :
     north ? tr('往畫面上方前進','Head up the screen','画面上へ進もう') :
     tr('前往下一區','Head to the next area','次のエリアへ');
@@ -677,6 +688,7 @@ function prepareStageModel(kind) {
   return task;
 }
 function disposeStageScene() {
+  follow = null; edgeThreats?.dispose(); edgeThreats = null;
   hallArt?.dispose(); hallArt = null;
   hallFx?.dispose(); hallFx = null;
   maze?.dispose(); maze = null;
@@ -745,7 +757,7 @@ function startStage(index, character=null) {
   if(mapLayout){
     maze=stageArt.makeStoryMaze(THREE,mapLayout.rows,mapLayout.cell,mapLayout.boundary);
     maze.arenaRadius=200;maze.startAtSpawn=true;scene.add(maze.group);
-    hallArt=campaignPack?.dress ? campaignPack.dress(scene,sun,camera,hero) : campaignPack
+    hallArt=campaignPack?.dress ? campaignPack.dress(scene,sun,camera,hero,fx) : campaignPack
       ?campaignScenes.dressBatch(THREE,scene,{maze,sun,camera,quality:Q(),data:campaignPack})
       :paintedMaps.dressPaintedMap(THREE,scene,{id:st.id,maze,sun,camera,quality:Q()});
   } else if(conceptPreview){
@@ -763,6 +775,7 @@ function startStage(index, character=null) {
     hallArt = pack.dressCampus3D(THREE,scene,{world:sun.parent,maze,sun,camera,hero,quality:Q(),radius:ARENA_RADIUS});
     hallFx = pack.createHallwayFx(THREE,scene);
   }
+  if(hallArt?.thirdPerson){follow=createFollowCamera(hallArt.thirdPerson);edgeThreats=createEdgeThreats($('hud'));}
   deadEnds=findDeadEnds(maze);
   const hasOwnGrade=mapLayout||conceptPreview||(SCENE_VARIANT==='claude'&&st.id==='1-0'&&dreamDorm);
   stageArt?.applyStageGrade(hasOwnGrade?'scene-preview':st.id,scene,sun);
@@ -873,13 +886,14 @@ function banner(text) {
 
 function screenPos(world, yOffset = 0) {
   tmp.set(world.x, yOffset, world.z).project(camera);
-  return { x: (tmp.x * 0.5 + 0.5) * innerWidth, y: (-tmp.y * 0.5 + 0.5) * innerHeight, visible: tmp.z < 1 };
+  return { x: (tmp.x * 0.5 + 0.5) * innerWidth, y: (-tmp.y * 0.5 + 0.5) * innerHeight, visible: tmp.z < 1, behind: !!follow && tmp.z >= 1 };
 }
 
 function popup(world, height, text, cls = '', voice = '') {
   const ui = $('world-ui');
   if (cls !== 'shout' && ui.childElementCount > 70) return; // 大量敵人時不要塞爆 DOM
   const p = screenPos(world, height);
+  if (p.behind && cls !== 'shout') return; // behind the third-person camera
   const el = document.createElement('div');
   el.className = `dmg ${cls}`;
   setSystemArt(el, text);
@@ -2442,7 +2456,7 @@ function mouseYaw() {
   if (!input.mouse.active) return null;
   tmp.set((input.mouse.x / innerWidth) * 2 - 1, -(input.mouse.y / innerHeight) * 2 + 1, 0);
   raycaster.setFromCamera(tmp, camera);
-  if (!raycaster.ray.intersectPlane(GROUND, aimPoint)) return null;
+  if (!raycaster.ray.intersectPlane(GROUND, aimPoint)) return follow ? Math.atan2(raycaster.ray.direction.x, raycaster.ray.direction.z) : null;
   const dx = aimPoint.x - hero.pos.x, dz = aimPoint.z - hero.pos.z;
   return Math.hypot(dx, dz) < 0.3 ? null : Math.atan2(dx, dz);
 }
@@ -2505,7 +2519,7 @@ function setLock(on) {
 
 function selectLock() {
   if (game.phase !== 'playing' || game.paused || dialog) return;
-  if (input.move().len > 0) cycleLockTarget();
+  if (moveInput().len > 0) cycleLockTarget();
   else { setLock(!lockOn); updateLockMarker(0); }
 }
 
@@ -2513,7 +2527,7 @@ function cycleLockTarget(direction = 1) {
   if (game.phase !== 'playing' || game.paused || dialog) return;
   const current = lockOn ? lockTargetEnemy : null;
   const candidates = lockCandidates(enemies, hero.pos, LOCK_RANGE);
-  const movement = input.move();
+  const movement = moveInput();
   const next = movement.len > 0 ? directionalLockTarget(candidates.filter(e => e !== current), hero.pos, LOCK_RANGE, movement) : nextLockTarget(candidates, current, hero.pos, LOCK_RANGE, direction);
   const button = $('btn-cycle-lock');
   button.getAnimations().forEach(animation => animation.cancel());
@@ -2718,7 +2732,7 @@ function updateHero(dt) {
     if (hero.farT > GAUGE.courageFarDelay) { addCourage(-GAUGE.courageFarDrain * dt); say('far'); }
   }
 
-  const mv = input.move();
+  const mv = moveInput();
   const actions = input.takeActions();
   if (input.held.has('attack') && !actions.includes('attack')) actions.push('attack'); // 按住連打
   const baseSpeed=stats().speed;
@@ -3290,7 +3304,7 @@ mini.cv.addEventListener('pointerdown', (e) => {
 function updateMinimap() {
   if (mini.skip++ % 3) return; // 每三幀畫一次就夠
   mini.cv.classList.toggle('campus-radar',!!maze?.walkCells);
-  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,(routeGuideVisible() ? routeGuide.target : hallArt?.objective?.(game.wave+1)));return;}
+  if(maze?.walkCells){stageArt.paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,lockOn ? lockTargetEnemy : null,(routeGuideVisible() ? routeGuide.target : hallArt?.objective?.(game.wave+1)),follow?.heading);return;}
   const useArt = document.body.classList.contains('game-art') && minimapArtReady();
   mini.cv.classList.toggle('art-loaded', useArt);
   const c = mini.ctx, S = mini.cv.width, R = S / 2, k = (R - (useArt ? 28 : 10)) / ARENA_RADIUS;
@@ -3400,6 +3414,7 @@ function snapStageCamera() {
   stageFocusHeight = Number.isFinite(centerY) ? centerY : 0.9;
   meleeFrameScale = 1; meleeFrameUntil = 0;
   camTarget.copy(hero.pos);
+  if (follow) { follow.reset(hero.pos); hero.yaw = hero.visual.root.rotation.y = follow.heading; }
   updateCamera(0);
   camera.updateMatrixWorld(); // First-frame projection/aiming, before rendering.
 }
@@ -3414,7 +3429,32 @@ function battleFov(portrait) {
   }
   return illustrated && stage()?.id==='1-1' ? 2*Math.atan(Math.tan(fov*Math.PI/360)/3)*180/Math.PI : fov;
 }
+function shakeCamera(dt) {
+  if (game.shake <= 0) return;
+  game.shake = Math.max(0, game.shake - dt * 2.2);
+  const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
+  camera.position.x += rand(-s, s);
+  camera.position.y += rand(-s, s);
+}
+function updateFollowCamera(dt) {
+  const live = game.phase === 'playing' && !game.paused;
+  const view = follow.update(dt, { hero: hero.pos, mv: live ? input.move() : { x: 0, y: 0, len: 0 }, busy: hero.state !== 'free' || !!nearestEnemy(5), crowd: enemies.reduce((n, e) => n + (alive(e) && dist2d(e.pos, hero.pos) < 11), 0),
+    tall: enemies.reduce((h, e) => e.def.boss && alive(e) && dist2d(e.pos, hero.pos) < 13 ? Math.max(h, e.def.height || 0) : h, 0),
+    target: live && lockOn && lockTargetEnemy ? lockTargetEnemy.pos : null, aspect: camera.aspect, zoom: camera.zoom });
+  if (camera.fov !== view.fov) { camera.fov = view.fov; camera.updateProjectionMatrix(); }
+  camTarget.copy(hero.pos);
+  camera.position.copy(view.position);
+  shakeCamera(dt * 1.4);
+  camera.lookAt(view.look.x, view.look.y, view.look.z);
+  sun.position.copy(hallArt.sunFrom).multiplyScalar(34).add(hero.pos);
+  sun.target.position.copy(hero.pos);
+}
+function updateEdgeThreats() {
+  const seen = e => { const p = screenPos(e.pos, (e.def.height || 1.6) * .5); return p.visible && p.x > 0 && p.x < innerWidth && p.y > 0 && p.y < innerHeight; };
+  edgeThreats.update(game.phase === 'playing' ? unseenThreats(enemies, hero.pos, follow.heading, seen) : []);
+}
 function updateCamera(dt) {
+  if (follow) { updateFollowCamera(dt); return; }
   if(illustrated){
     const wideFov=battleFov(camera.aspect<1);
     const melee = game.phase==='playing' && game.time<meleeFrameUntil && !game.bossSpawned &&
@@ -3440,12 +3480,7 @@ function updateCamera(dt) {
   if(!frame&&stage().id==='1-2')camera.position.addScaledVector(CAM_OFFSET,.17);
   if (!frame && camera.aspect < 1) camera.position.addScaledVector(CAM_OFFSET, 0.25);
   if(illustrated && stage().id==='1-1' && (SCENE_VARIANT!=='cinematic-v1'||!frame)) camera.position.addScaledVector(CAM_OFFSET,camera.aspect<1?2.5:2);
-  if (game.shake > 0) {
-    game.shake = Math.max(0, game.shake - dt * 2.2);
-    const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
-    camera.position.x += rand(-s, s);
-    camera.position.y += rand(-s, s);
-  }
+  shakeCamera(dt);
   camera.lookAt(camTarget.x, camTarget.y + (frame?0:stageFocusHeight), camTarget.z - (!frame&&stageArt?.STORY_DESIGN[stage().id] ? 2.95 : 0));
   sun.position.set(camTarget.x - 14, 26, camTarget.z + 10);
   sun.target.position.copy(camTarget);
@@ -3519,6 +3554,7 @@ function frame(now) {
   else if (hero.visual) { hero.visual.update(dt); updateAngel(dt); }
   updateCamera(dt);
   if(motionRoutePreview){ camera.updateMatrixWorld(); updateRouteGuide(); }
+  if(follow)updateEdgeThreats();
   crowdVisual.classify(enemies,camera,hero.pos,lockOn?lockTargetEnemy:null);
   updateLockMarker(dt);
   if (game.phase !== 'loading' && (frozen || now-lastHud>=1000/30)) {updateHud();lastHud=now;}
@@ -3880,12 +3916,13 @@ addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.phase === 'playing') setPaused(true); });
 
 // 供自動化測試與除錯讀取狀態
-window.__game = { camera, updateHud, nightmareBossSkills, COMBO, guestCombat, rosterPicker, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
+window.__game = { camera, renderer, scene, fx, get follow() { return follow; }, updateHud, nightmareBossSkills, COMBO, guestCombat, rosterPicker, get support(){return {name:supportName(),visual:angel.visual}}, game, hero, save, STAGES, setDiff, get maze() { return maze; }, hurt: (n) => hurtHero(n), get diff() { return diff; }, get quality() { return quality; }, get lockOn() { return lockOn; }, get lockTarget() { return lockTargetEnemy; }, setLock, cycleLockTarget, get audio() { return audio; }, get enemies() { return enemies; }, get dialog() { return dialog; }, get hazards() { return hazards; },
   onHit, addRescues, get lockMarker() { return lockMarker; }, runs, prepareGameplay, startAwakening, endGame, startSkill, startGame, startStage, spawnEnemy, spawnBoss, clearStage, guiltBurst, cinematics, hurtHero, advanceDialog, showMenu, damageEnemy, MOVES, HERO, GAUGE, SKILLS,
   // 測試用：不經過畫面更新直接推進模擬
   step(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) { if (game.phase === 'playing' || game.phase === 'ending') { update(dt); updateAngel(dt); } } } };
 
 enableCameraZoom({camera,game});
+if(NEW_VIEW)enableLook(canvas,{active:()=>!!follow&&game.phase==='playing'&&!game.paused,turn:(dx,w)=>follow.look(dx,w)});
 requestAnimationFrame(frame);
 boot().catch(err=>window.__fail?.(err.message));
 

@@ -1,4 +1,4 @@
-import {drawMinimapSprite, minimapArtReady} from '../minimap-art.js?v=20261225qa';
+import {drawMinimapSprite, minimapArtReady} from '../minimap-art.js?v=20261225nv';
 
 const charts=new WeakMap();
 function project(maze,S){
@@ -31,7 +31,7 @@ function circle(c,x,y,r){
 function mark(c,x,y,r,fill,edge='#142820'){
   circle(c,x,y,r);c.fillStyle=fill;c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke();
 }
-export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked,objective=maze.courtyard){
+export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked,objective=maze.courtyard,heading=null){
   const {cv,ctx:c}=mini,S=cv.width,R=S/2,inner=R-22;
   const {k,X,Y,base}=project(maze,S);
   const art=minimapArtReady();
@@ -69,6 +69,12 @@ export function paintCampusRadar(mini,maze,hero,enemies,hazards,ambush,locked,ob
   if(ambush&&!ambush.done){
     const x=X(ambush.pos.x),y=Y(ambush.pos.z);
     if(!drawMinimapSprite(c,'bear',x,y,19))mark(c,x,y,5,'#c5915c');
+  }
+  if(heading!==null){
+    // Where the third-person camera looks; the chart itself stays north-up.
+    const x=X(hero.pos.x),y=Y(hero.pos.z),a=Math.atan2(Math.cos(heading),Math.sin(heading)),g=c.createRadialGradient(x,y,4,x,y,54);
+    g.addColorStop(0,'#fff3b0cc');g.addColorStop(1,'#fff3b000');c.fillStyle=g;
+    c.beginPath();c.moveTo(x,y);c.arc(x,y,54,a-.5,a+.5);c.closePath();c.fill();
   }
   const hx=X(hero.pos.x),hy=Y(hero.pos.z),rotation=Math.PI-hero.yaw;
   if(!drawMinimapSprite(c,'hero',hx,hy,25,rotation)){

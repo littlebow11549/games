@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-070 星之旅途改版方向圖：戰鬥、驛站、招募](2026-12-25_star-journey-direction.md)
+
 [AR-069 抽獎遊戲補件：字標、音樂、慶祝動作、挖寶提示](2026-12-25_event-games-fixes.md)
 
 [AR-068 無盡之戰 3-1 雷暴浮城環境音（模型已完成）](2026-12-25_endless-war_stormfloat.md)
@@ -116,6 +118,7 @@
 | AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **待製作，先做巴哥代表樣** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
+| AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。

@@ -1,7 +1,7 @@
 import { assetPath, logicalAssetPath } from './asset-paths.js';
-import { words } from './run-records.js?v=20261225qa';
-import { lang } from './i18n.js?v=20261225qa';
-import { CHARACTER_ART } from './character-art-data.js?v=20261225qa';
+import { words } from './run-records.js?v=20261225nv';
+import { lang } from './i18n.js?v=20261225nv';
+import { CHARACTER_ART } from './character-art-data.js?v=20261225nv';
 
 let manifestPromise;
 const gameplayLoads = new Map();

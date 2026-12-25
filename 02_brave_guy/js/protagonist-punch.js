@@ -1,4 +1,4 @@
-import {posePunchLimbs} from './punch-arm-path.js?v=20261225qa';
+import {posePunchLimbs} from './punch-arm-path.js?v=20261225nv';
 // Duration, contact time and contact pose within the original GLB clip.
 export const punchTiming = {
   student: {attack1: [.33, .145, .42], attack2: [.39, .175, .47]},

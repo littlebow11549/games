@@ -1,11 +1,11 @@
 import * as T from '../../vendor/three/three.module.min.js';
-import {makeCinematicFloor,makeCinematicPerimeter,makeEntryInlay} from './cinematic-floor.js?v=20261225qa';
-import {loadCinematicProps} from './cinematic-stage-models.js?v=20261225qa';
-import {mountCinematicMotion,verifyMotion} from './cinematic-scene-motion.js?v=20261225qa';
-import {prepareRouteGameplay} from './illustrated-route.js?v=20261225qa';
-import {campusLayout, mapPoint} from './campus-route-layout.js?v=20261225qa';
-import {makeCampusEncounters} from './campus-route-scene.js?v=20261225qa';
-import {fixtureWalkBoundary} from './cinematic-fixture-boundary.js?v=20261225qa';
+import {makeCinematicFloor,makeCinematicPerimeter,makeEntryInlay} from './cinematic-floor.js?v=20261225nv';
+import {loadCinematicProps} from './cinematic-stage-models.js?v=20261225nv';
+import {mountCinematicMotion,verifyMotion} from './cinematic-scene-motion.js?v=20261225nv';
+import {prepareRouteGameplay} from './illustrated-route.js?v=20261225nv';
+import {campusLayout, mapPoint} from './campus-route-layout.js?v=20261225nv';
+import {makeCampusEncounters} from './campus-route-scene.js?v=20261225nv';
+import {fixtureWalkBoundary} from './cinematic-fixture-boundary.js?v=20261225nv';
 const base=new URL('../../assets/runtime/stage-art/cinematic/',import.meta.url);
 const txt=new T.TextureLoader();
 const read=async url=>{
