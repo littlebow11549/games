@@ -33,3 +33,11 @@ for model in m["models"]:
 
 ## 貼到新對話的交接提示詞
 請接手 GitHub littlebow11549/games 分支 art/endless-war-shipo-v4 的《無盡之戰》AR-052 C／model06 石破成年 V4。先讀 docs/handoffs/2026-12-23-endless-war-shipo-v4.md 和原稿 manifest，依指示完整還原本體與岩盾 GLB 並核對雜湊。成年過場造型是這次新基準，勿回到少年 V3，不需再生成。先確認成人模型外形、無損降面及四千貼圖，骨架與動作需先驗收再進遊戲。盾保持獨立掛點；不得直接以近五百萬面的原模上線，未經授權不扣點、不改戰鬥、不部署。
+
+
+## 2026-12-26 交接更新（Claude 現用分支可直接讀取）
+熊隊長指定交接給 Claude。原 `art/endless-war-shipo-v4` (`49b03eecdbec4cc3fcbef55fa1b0d32b7d4b8383`) 之 8 個模型分片、6 張原圖、manifest／README／本交接文件共 17 個檔案已原樣同步到 `claude/fervent-ride-4h0vjm`，提交 `b9acb0d653c1f895cabd9ef32f28db9f0e0ce7c3`。比對原 Git blob 逐項完全相同，重新讀取遠端17檔確認；不必另切分支或上傳，不合併過時設定/程式。原分支保留。
+
+### 最新接手提示詞（貼給 Claude）
+請接手 littlebow11549/games `claude/fervent-ride-4h0vjm` 的無盡之戰 AR-052 C／model06 石破成年 V4。先拉最新版，讀 [`docs/handoffs/2026-12-23-endless-war-shipo-v4.md`](2026-12-23-endless-war-shipo-v4.md)、[`03_endless_war/assets/records/shipo-v4/manifest.json`](../../03_endless_war/assets/records/shipo-v4/manifest.json)、AR-052 需求單與共用技能庫 E14／模型綁骨減面流程。提交 b9acb0d 已含原模 8 分片與成年設定圖，直接從當前分支讀取、用本文件 Python 還原兩個 GLB 並驗證各片和完整 SHA256。本體約499.9萬三角面，盾約485.1萬三角面，無骨架／動畫。成人故事過場版已定案，禁止回少年版或重新 Tripo 生成，不另扣點。
+先逐步保形減面、烘焙或保留原4K貼圖，再綁人形骨架並測站姿、跑步、基本擊打、受擊及墜倒。依 AR-052 玩家模型 ≤12,000 三角面、2048 貼圖、1.95m，高度及比例相符，+Z朝前、Y=0足底；獨立玄龜盾保留握把與掛點，測盾握持/盾擊/防禦、手臂分離、穿模、腳滑，絕不把盾與人物黏合。招式岩拳、玄甲盾、旋龜震地、龜甲落地、滾甲、旋龜鎮岳按當前觸發時序製作及驗證，特效由程式負責，不烘進原模。先交減面＋骨架＋基礎動畫的可旋轉/試玩代表樣，再依需求逐步確認 4-1 荒原礦場實裝；目前4-1只有立繪對話，不把原五百萬面模型直接上線。不改玩法、不強推、不覆蓋原稿、不自行付費或部署；最新使用者另行授權實裝時才發布。
