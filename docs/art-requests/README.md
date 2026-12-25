@@ -1,5 +1,7 @@
 # 美術需求單（給 GPT）
 
+[AR-068 無盡之戰 3-1 雷暴浮城場景模型、地板與環境音](2026-12-25_endless-war_stormfloat.md)
+
 [AR-067 巴哥星晶隊三語字標與藝術字](2026-12-24_pug-crystal-crew-lettering.md)
 
 [AR-063 遊戲中心美術升級、分類標籤與五款抽獎遊戲](2026-12-23_game-center_refresh.md)

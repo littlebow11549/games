@@ -147,7 +147,7 @@ body:has(#cutin.on) :is(#btn-help,#impact,#manga-panel,#ono-layer) { visibility:
 .pm-od.q { background: none; }
 .btn.interact { right: 146px; bottom: 132px; width: 56px; height: 56px; border-color: #6fd08a; }
 .btn[hidden] { display: none; }
-#hold { pointer-events:none; border:1px solid #c89856; color:#fff1c9; position: absolute; left: 50%; bottom: calc(269px + var(--safe-b)); transform: translateX(-50%); padding: 6px 12px; background: #1c2027e6; border-radius: 8px; font-size: 13px; text-align: center; }
+#hold { pointer-events:none; border:1px solid #c89856; color:#fff1c9; position: absolute; left: 50%; bottom: calc(303px + var(--safe-b)); transform: translateX(-50%); padding: 6px 12px; background: #1c2027e6; border-radius: 8px; font-size: 13px; text-align: center; }
 #hold .bar { margin-top: 4px; height: 6px; width: 140px; background: #0007; border-radius: 3px; overflow: hidden; }
 #hold i { display: block; height: 100%; width: 0; background: #6fd08a; }
 .settings { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; align-items: center; }

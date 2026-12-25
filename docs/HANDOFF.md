@@ -1043,3 +1043,5 @@
 - [2026-12-24: 巴哥星晶隊（記憶水晶重製）可玩樣本](../01_memory_crash/crew/PLAN.md)：三種玩法各三關加單獨挑戰，預覽頁 `01_memory_crash/crew/`，沒有放進遊戲中心，舊版不變。單元測試 `node --test 01_memory_crash/crew/tests/rules.test.mjs`，過關率 `node 01_memory_crash/crew/tests/sim.mjs`。等使用者看過玩法再套新美術與 60 關；字標需求 AR-067 待製作。
 
 - [2026-12-25: 勇氣超人 QA 修正 34 項，已合併上線](handoffs/2026-12-25-brave-guy-qa-fixes.md)。遊戲中心開啟勇氣超人與無盡之戰時帶 `from=game-center&lang=`。待決定：3-3 是否調難。
+
+- [2026-12-25: 無盡之戰 3-1 雷暴浮城迷宮，已合併上線](handoffs/2026-12-25-endless-war-3-1.md)。素材需求 AR-068 待製作。手機橫放時迷宮仍要求轉回直式，待使用者決定。
