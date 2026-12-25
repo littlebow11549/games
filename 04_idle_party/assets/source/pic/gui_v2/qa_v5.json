@@ -1,0 +1,140 @@
+{
+  "full_size": [
+    780,
+    1688
+  ],
+  "only_allowed_change_bbox": [
+    0,
+    1474,
+    780,
+    1620
+  ],
+  "outside_pixels_checked": 1202760,
+  "outside_changed_pixels": 0,
+  "inside_changed_pixels": 25855,
+  "icons": [
+    {
+      "icon": "expedition_compass",
+      "label": "遠征",
+      "alpha_bbox_in_cut": [
+        36,
+        95,
+        432,
+        553
+      ],
+      "icon_dest_raw": [
+        44,
+        15,
+        118,
+        101
+      ],
+      "display_css": [
+        37.0,
+        43.0
+      ],
+      "native_alpha_true": true
+    },
+    {
+      "icon": "party_roster",
+      "label": "隊伍",
+      "alpha_bbox_in_cut": [
+        19,
+        151,
+        389,
+        542
+      ],
+      "icon_dest_raw": [
+        200,
+        26,
+        274,
+        104
+      ],
+      "display_css": [
+        37.0,
+        39.0
+      ],
+      "native_alpha_true": true
+    },
+    {
+      "icon": "dungeon_tome",
+      "label": "副本",
+      "alpha_bbox_in_cut": [
+        12,
+        136,
+        425,
+        590
+      ],
+      "icon_dest_raw": [
+        355,
+        26,
+        426,
+        104
+      ],
+      "display_css": [
+        35.5,
+        39.0
+      ],
+      "native_alpha_true": true
+    },
+    {
+      "icon": "recruit_invitation",
+      "label": "招募",
+      "alpha_bbox_in_cut": [
+        19,
+        174,
+        426,
+        518
+      ],
+      "icon_dest_raw": [
+        494,
+        22,
+        591,
+        104
+      ],
+      "display_css": [
+        48.5,
+        41.0
+      ],
+      "native_alpha_true": true
+    },
+    {
+      "icon": "shop_storefront",
+      "label": "商城",
+      "alpha_bbox_in_cut": [
+        17,
+        127,
+        407,
+        547
+      ],
+      "icon_dest_raw": [
+        659,
+        22,
+        735,
+        104
+      ],
+      "display_css": [
+        38.0,
+        41.0
+      ],
+      "native_alpha_true": true
+    }
+  ],
+  "nav_order": [
+    "遠征",
+    "隊伍",
+    "副本",
+    "招募",
+    "商城"
+  ],
+  "selected": "遠征",
+  "label_size_css": 16,
+  "source_sheet_mode": "RGBA",
+  "source_alpha_min_max": [
+    0,
+    255
+  ],
+  "clean_sheet_transparent_pixel_count": 1001056,
+  "clean_sheet_total_pixel_count": 1572528,
+  "nav_geometry": "same V4 polygons, generated leather and parchment surfaces, exact label anchor and size",
+  "main_hud_cards_scene": "pixel-unmodified"
+}
