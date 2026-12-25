@@ -1,7 +1,7 @@
 // Rooms for the eye-level stages: painted wall bays with real depth, windows, a coffered ceiling.
 // One atlas per room, so the whole shell is two draws per side.
 import * as T from '../../vendor/three/three.module.min.js';
-import {rng} from './stage-kit.js?v=20261225ev';
+import {rng} from './stage-kit.js?v=20261225ew';
 
 const C=512,COLS=4,ROWS=2;
 // Atlas cells. The view outside the windows is two cells wide.

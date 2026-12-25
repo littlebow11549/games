@@ -3,22 +3,22 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay} from '../stage-art/illustrated-route.js?v=20261225ev';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225ev';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225ev';
-import {traceOutline} from './outline.js?v=20261225ev';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225ev';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225ev';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225ev';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225ev';
-import {EYE_THEMES} from './eye-themes.js?v=20261225ev';
+import {prepareRouteGameplay} from '../stage-art/illustrated-route.js?v=20261225ew';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225ew';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225ew';
+import {traceOutline} from './outline.js?v=20261225ew';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225ew';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225ew';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225ew';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225ew';
+import {EYE_THEMES} from './eye-themes.js?v=20261225ew';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;
 const isTree=p=>/campus-cherry/.test(p.glb),isPlanter=p=>/planter/.test(p.glb);
 
 async function forestGame(){
-  const [{forestNavigation,SUPPLIES},{encounters}]=await Promise.all([import('../stage-art/forest-volume.js?v=20261225ev'),import('../stage-art/illustrated-route.js?v=20261225ev')]);
+  const [{forestNavigation,SUPPLIES},{encounters}]=await Promise.all([import('../stage-art/forest-volume.js?v=20261225ew'),import('../stage-art/illustrated-route.js?v=20261225ew')]);
   const at=f=>new URL('routes/2-1/'+f,art);
   const [m,b]=await Promise.all([fetch(at('scene.json')).then(r=>r.json()),fetch(at('walk.bin')).then(r=>r.arrayBuffer())]);
   return {meta:forestNavigation(m,new Uint8Array(b),true),encounter:encounters(m),framing:m,supplies:SUPPLIES};
