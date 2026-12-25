@@ -1,8 +1,8 @@
-import { disposeProjectileMaterial } from './pua-projectile.js?v=20261225ex';
-import { createNightmareDrone, createNightmareWave, nightmareShotAim } from './nightmare-drone-art.js?v=20261225ex';
-import { createRoyalArsenal } from './royal-arsenal.js?v=20261225ex';
-import { angelText, angelFont } from './angel-language.js?v=20261225ex';
-import { createAngelIceFx } from './angel-ice-fx.js?v=20261225ex';
+import { disposeProjectileMaterial } from './pua-projectile.js?v=20261225ey';
+import { createNightmareDrone, createNightmareWave, nightmareShotAim } from './nightmare-drone-art.js?v=20261225ey';
+import { createRoyalArsenal } from './royal-arsenal.js?v=20261225ey';
+import { angelText, angelFont } from './angel-language.js?v=20261225ey';
+import { createAngelIceFx } from './angel-ice-fx.js?v=20261225ey';
 import * as THREE from '../vendor/three/three.module.min.js';
 // Owns all guest projectiles, drones and delayed casts. Simulation time only.
 export function createGuestCombat({scene,hero,enemies,fx,hit,line,move,audio,arena,constrain=(p,margin)=>p.clampLength(0,arena-margin)}) {

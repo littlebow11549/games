@@ -1,10 +1,10 @@
-import {screenSpriteMaterial} from './energy-art.js?v=20261225ex';
-import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261225ex';
-import {reserveHitSpark} from './hit-spark-budget.js?v=20261225ex';
-import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261225ex';
+import {screenSpriteMaterial} from './energy-art.js?v=20261225ey';
+import {dangerDisc,dangerLane,outwardWave,fractureMark,braveQuakeMark,fanWake,fanWind,sweepInk,laneInk,flightCross} from './attack-art.js?v=20261225ey';
+import {reserveHitSpark} from './hit-spark-budget.js?v=20261225ey';
+import {impactProfile,impactFrames,impactAngle} from './impact-art.js?v=20261225ey';
 // 場景內網格／粒子特效與面向鏡頭的8格命中火花。
 // 刀光 slash 在這版改當拳風使用。
-import { disposeOwned } from './dispose-owned.js?v=20261225ex';
+import { disposeOwned } from './dispose-owned.js?v=20261225ey';
 import * as THREE from '../vendor/three/three.module.min.js';
 
 const additive = (color, opacity = 1) => new THREE.MeshBasicMaterial({
@@ -45,6 +45,7 @@ export class Fx {
   }
 
   update(dt) {
+    this.glow?.update(dt);
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
       it.t += dt;
@@ -58,6 +59,7 @@ export class Fx {
   }
 
   clear() {
+    this.glow?.clear();
     for (const it of this.items) releaseFx(it.obj);
     this.items.length = 0;
   }

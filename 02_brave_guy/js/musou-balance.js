@@ -1,6 +1,6 @@
 // Opt-in crowd and outgoing damage tuning. The caller owns the preview flag;
 // these rules do not alter animation, hit timing, enemy stats, or progression.
-import {waveSupply} from './crowd-visual-budget.js?v=20261225ex';
+import {waveSupply} from './crowd-visual-budget.js?v=20261225ey';
 
 const attackKinds = new Map([
   ['combo','combo'], ['pushPalm','skill'], ['skill1','skill'], ['skill2','skill'],

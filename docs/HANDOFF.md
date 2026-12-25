@@ -1061,3 +1061,4 @@
 - 2026-12-25：勇氣超人場景氛圍升級開單 [AR-075](art-requests/2026-12-25_brave-guy-atmosphere.md)，先在實際鏡頭上畫目標畫面，通過後才拆 AR-072 貼圖。
 - 2026-12-25：全遊戲 GUI 升級開單 [AR-091 總表](art-requests/gui-2026/README.md)，一款一份（AR-077 到 AR-090），由 Kevin 製作；總覽板經使用者通過才做元件，接入後再拍實機板確認。
 - 2026-12-25：全遊戲音訊統合開單 [AR-092 總表](art-requests/audio-2026/README.md)，一款一份（AR-093 到 AR-099），由 Kevin 製作；Suno 音檔保留，其餘重做，見[交接](handoffs/2026-12-25-kevin-audio.md)。
+- 2026-12-25：勇氣超人發光特效樣本（勇氣衝拳、超勇氣波），網址加 `?fx=new`，待使用者確認，見[交接](handoffs/2026-12-25-brave-guy-glow-fx.md)。
