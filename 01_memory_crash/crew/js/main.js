@@ -15,7 +15,7 @@ const STOP = Symbol('stop');
 let G = null;
 
 document.documentElement.lang = lang; document.title = t('title');
-$('#title').innerHTML = { 'zh-Hant': '<span>衝啊</span><span>小巴隊長</span>', ja: '<span>突撃！</span><span>パグ隊長</span>', en: '<span>Go Go,</span><span>Pug Captain!</span>' }[lang] + `<small>${t('part')}</small>`; $('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
+$('#title').innerHTML = { 'zh-Hant': '<span>衝啊</span><span>小巴隊長</span>', ja: '<span>突撃！</span><span>パグ隊長</span>', en: '<span>Captain</span><span>Pug!</span>' }[lang] + `<small>${t('part')}</small>`; $('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
 $('#exit').ariaLabel = t('close'); $('#gear').ariaLabel = t('sound'); $('#pause').ariaLabel = t('pause'); canvas.ariaLabel = t('title');
 const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); };
 
