@@ -1,0 +1,184 @@
+{
+  "task": "AR-068",
+  "engine": "Python NumPy/SciPy original deterministic procedural synthesis",
+  "seed": 20261225068,
+  "usage_rights": "No external samples, recordings, music, voices, or paid services; generated from independent noise and resonant synthesis for the user project.",
+  "notes": "48kHz mono PCM16, original nonloop masters fade to zero, bell circular overlap and exact sample loop. No runtime integration/deployment or physical speaker audition.",
+  "assets": {
+    "sfx_env_thunder_near": {
+      "file": "sfx_env_thunder_near.wav",
+      "sha256": "1085cba05559a318095fa712db2dbf05115bac5342ce09038876a55435ecd6e3",
+      "bytes": 268844,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "pcm_bits": 16,
+      "samples": 134400,
+      "duration_sec": 2.8,
+      "peak_dbfs": -2.8,
+      "rms_dbfs": -17.634,
+      "dc_mean": -4.2779105050223214e-07,
+      "clip_samples": 0,
+      "power_weighted_centroid_hz": 182.6,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "max_50ms_rms_dbfs": -12.143,
+      "last_50ms_rms_dbfs": -67.75,
+      "layers": [
+        "lightning_crack",
+        "branching_rattle",
+        "deep_rolling_thunder",
+        "cloud_reverberation"
+      ],
+      "loop": false,
+      "seed": 20261225068,
+      "input_integrated_lufs": -19.47,
+      "input_true_peak_dbtp": -2.8
+    },
+    "sfx_env_thunder_far": {
+      "file": "sfx_env_thunder_far.wav",
+      "sha256": "f31da60a07164c2737a56819ff914134b5f962a3f32a8ef49f9e05f98dfd440a",
+      "bytes": 268844,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "pcm_bits": 16,
+      "samples": 134400,
+      "duration_sec": 2.8,
+      "peak_dbfs": -9.8,
+      "rms_dbfs": -24.875,
+      "dc_mean": 8.365086146763393e-07,
+      "clip_samples": 0,
+      "power_weighted_centroid_hz": 75.4,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "max_50ms_rms_dbfs": -18.753,
+      "last_50ms_rms_dbfs": -76.516,
+      "layers": [
+        "remote_low_roll",
+        "muffled_body",
+        "scattered_distant_tail"
+      ],
+      "loop": false,
+      "seed": 20261225068,
+      "input_integrated_lufs": -27.41,
+      "input_true_peak_dbtp": -9.8
+    },
+    "sfx_env_train_pass": {
+      "file": "sfx_env_train_pass.wav",
+      "sha256": "3a9b1400d869adde651719f40ea77a297972c77c46a133d4d3365df7f8da848a",
+      "bytes": 288044,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "pcm_bits": 16,
+      "samples": 144000,
+      "duration_sec": 3.0,
+      "peak_dbfs": -4.5,
+      "rms_dbfs": -22.245,
+      "dc_mean": 5.849202473958333e-08,
+      "clip_samples": 0,
+      "power_weighted_centroid_hz": 504.3,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "max_50ms_rms_dbfs": -15.079,
+      "last_50ms_rms_dbfs": -72.169,
+      "layers": [
+        "traction_and_rolling_body",
+        "doppler_motor_hum",
+        "axle_and_rail_clatter",
+        "air_displacement"
+      ],
+      "loop": false,
+      "seed": 20261225068,
+      "input_integrated_lufs": -22.52,
+      "input_true_peak_dbtp": -4.49
+    },
+    "sfx_env_train_bell": {
+      "file": "sfx_env_train_bell.wav",
+      "sha256": "6cd3b420057698deaf93a42ae89e6fc30714633504000551b556b39e287e7efc",
+      "bytes": 144044,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "pcm_bits": 16,
+      "samples": 72000,
+      "duration_sec": 1.5,
+      "peak_dbfs": -7.2,
+      "rms_dbfs": -21.599,
+      "dc_mean": -1.3987223307291666e-08,
+      "clip_samples": 0,
+      "power_weighted_centroid_hz": 989.9,
+      "first_sample": -0.0006103515625,
+      "last_sample": 0.001220703125,
+      "max_50ms_rms_dbfs": -15.064,
+      "last_50ms_rms_dbfs": -32.591,
+      "layers": [
+        "cast_bell_modes",
+        "electromechanical_strikes"
+      ],
+      "loop": true,
+      "seed": 20261225068,
+      "loop_start_sample": 0,
+      "loop_end_sample_exclusive": 72000,
+      "boundary_step": -0.0018310546875,
+      "diff_99pct": 0.042236328125,
+      "boundary_step_dbfs": -54.746,
+      "boundary_step_le_p99": true,
+      "input_integrated_lufs": -21.85,
+      "input_true_peak_dbtp": -7.18
+    },
+    "sfx_env_gust": {
+      "file": "sfx_env_gust.wav",
+      "sha256": "1ea9852c486ecef77d3e6df679427ad0040a3347f8196dcf69d1e7a56426b3fd",
+      "bytes": 144044,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "pcm_bits": 16,
+      "samples": 72000,
+      "duration_sec": 1.5,
+      "peak_dbfs": -6.0,
+      "rms_dbfs": -20.149,
+      "dc_mean": -1.1965433756510416e-06,
+      "clip_samples": 0,
+      "power_weighted_centroid_hz": 660.6,
+      "first_sample": 0.0,
+      "last_sample": 0.0,
+      "max_50ms_rms_dbfs": -15.284,
+      "last_50ms_rms_dbfs": -90.047,
+      "layers": [
+        "heavy_airflow",
+        "rushing_high_air",
+        "stone_edge_turbulence"
+      ],
+      "loop": false,
+      "seed": 20261225068,
+      "input_integrated_lufs": -19.22,
+      "input_true_peak_dbtp": -5.93
+    }
+  },
+  "audition_timeline": [
+    {
+      "name": "sfx_env_thunder_near",
+      "start_sec": 0,
+      "end_sec": 2.8
+    },
+    {
+      "name": "sfx_env_thunder_far",
+      "start_sec": 3.32,
+      "end_sec": 6.12
+    },
+    {
+      "name": "sfx_env_train_pass",
+      "start_sec": 6.64,
+      "end_sec": 9.64
+    },
+    {
+      "name": "sfx_env_train_bell",
+      "start_sec": 10.16,
+      "end_sec": 14.66
+    },
+    {
+      "name": "sfx_env_gust",
+      "start_sec": 15.18,
+      "end_sec": 16.68
+    }
+  ],
+  "stems_file": "source_layers_float32.npz"
+}

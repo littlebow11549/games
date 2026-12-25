@@ -1,0 +1,152 @@
+{
+  "wall": {
+    "file": "brave_guy_eyetex_wall_3-6.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGB",
+    "sha256": "88ea6dd9ab125fad9b66983f599d3b9f6a4fb69ff24696fa3e883daeced332ae",
+    "bytes": 1779937,
+    "native_file": "exec-01b04cb8-8804-43b8-a48d-78d675f3953c.png",
+    "native_size": [
+      1024,
+      1536
+    ],
+    "native_sha256": "a7a0280b017cce4aa5924b943e7ce041538462d837b31a80b5303b696971670c",
+    "unchanged_center": true,
+    "edge_band_px_each_side": 24,
+    "pixels_changed_percent": 3.736,
+    "edge_metrics": {
+      "left_right": {
+        "internal_mean": 1.653,
+        "internal_p95": 4.0,
+        "seam_mean_before": 5.434,
+        "seam_p95_before": 13.0,
+        "seam_mean_after": 0.0,
+        "seam_p95_after": 0.0,
+        "max_after": 0.0
+      }
+    },
+    "mean_rgb": [
+      102.86000061035156,
+      159.6999969482422,
+      129.3699951171875
+    ],
+    "luma_p90_minus_p10": 0.0781,
+    "tiled_preview": {
+      "file": "brave_guy_eyetex_wall_3-6_tiled.png",
+      "dimensions": [
+        683,
+        1024
+      ],
+      "sha256": "6162be2e0b234a41eab2139d50e47f4d2ee485d6e0d1a3495ee1fd46894f430e"
+    }
+  },
+  "floor": {
+    "file": "brave_guy_eyetex_floor_3-6.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "b04c9b4e9f815bba7a98c1ed84f26bfe7f87c8769e501cce13211d85b65b0ec9",
+    "bytes": 1345209,
+    "native_file": "exec-c31e4f26-137b-4766-ae31-cdaaf6eb5e57.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "eb68999656a1fda17e005f1c8919c5a186582acc2d97bb5585884e7c4c5af2cd",
+    "unchanged_center": true,
+    "edge_band_px_each_side": 16,
+    "pixels_changed_percent": 5.08,
+    "edge_metrics": {
+      "top_bottom": {
+        "internal_mean": 2.906,
+        "internal_p95": 8.333,
+        "seam_mean_before": 10.021,
+        "seam_p95_before": 19.667,
+        "seam_mean_after": 0.0,
+        "seam_p95_after": 0.0,
+        "max_after": 0.0
+      },
+      "left_right": {
+        "internal_mean": 2.661,
+        "internal_p95": 7.667,
+        "seam_mean_before": 11.153,
+        "seam_p95_before": 24.0,
+        "seam_mean_after": 0.0,
+        "seam_p95_after": 0.0,
+        "max_after": 0.0
+      }
+    },
+    "mean_rgb": [
+      170.22999572753906,
+      177.3300018310547,
+      148.77000427246094
+    ],
+    "luma_p90_minus_p10": 0.0792,
+    "tiled_preview": {
+      "file": "brave_guy_eyetex_floor_3-6_tiled.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "46821625916d947fad735580ab30629fb0e1e6f03272352637702a82772d414e"
+    }
+  },
+  "brass": {
+    "file": "brave_guy_eyetex_mat_brass.png",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "sha256": "9eeee08912c3654bc18abb1c8e935b5c63ad8fe6511394f02ae7493ab1f0a9d1",
+    "bytes": 1522571,
+    "native_file": "exec-640c489b-3c06-48b8-be6f-44d174541761.png",
+    "native_size": [
+      1254,
+      1254
+    ],
+    "native_sha256": "e097a4beb3a71f0fb6ca033ac45d5bf0fc66342012e3085c4e3533e3cfd3dc36",
+    "unchanged_center": true,
+    "edge_band_px_each_side": 20,
+    "pixels_changed_percent": 6.398,
+    "edge_metrics": {
+      "top_bottom": {
+        "internal_mean": 4.771,
+        "internal_p95": 12.667,
+        "seam_mean_before": 5.964,
+        "seam_p95_before": 13.667,
+        "seam_mean_after": 0.0,
+        "seam_p95_after": 0.0,
+        "max_after": 0.0
+      },
+      "left_right": {
+        "internal_mean": 2.684,
+        "internal_p95": 7.0,
+        "seam_mean_before": 5.201,
+        "seam_p95_before": 12.667,
+        "seam_mean_after": 0.0,
+        "seam_p95_after": 0.0,
+        "max_after": 0.0
+      }
+    },
+    "mean_rgb": [
+      153.17999267578125,
+      113.48999786376953,
+      41.18000030517578
+    ],
+    "luma_p90_minus_p10": 0.0916,
+    "tiled_preview": {
+      "file": "brave_guy_eyetex_mat_brass_tiled.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "sha256": "04d029b0c33998b213326ccd912b5caaa8a1a39ea838191742bf38df448d4c7b"
+    }
+  }
+}
