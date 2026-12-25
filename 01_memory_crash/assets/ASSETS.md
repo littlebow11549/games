@@ -475,3 +475,7 @@ CRASH" logo with a light sweep crossing the letters every few seconds.
 
 ### 接入方式（Claude）
 - 收到後，`assets/css/hub.css` 的 `.banner-art` 背景改為 `banner_03.webp`；因重點已在中央安全帶，`cover` + `center` 即可在任何高度不切到重點。移除目前為了防切所加的過渡 `background-size/position` 調整。
+
+### 衝啊小巴隊長：發光爆擊貼圖
+
+- `runtime/pic/fx/memory_crash_fx03_glow_hits_6x5.webp`：1152×960 黑底 RGB（加色疊加，黑即透明），6 欄×5 列、每格 192px。列 0–2 為橘紅爆擊、列 3 碎光圈、列 4 十字環。與勇氣超人 `brave_guy_fx02_glow_hits_6x5.webp` 同圖，由 `tools/build-glow-hits.py` 產生；程式依水晶顏色換色，使用者為 `crew/js/glow-view.js`。

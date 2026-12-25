@@ -1,7 +1,7 @@
 import { Board, Combo, POWER, TAP_MIN, clearScore, stars } from './rules.js';
 import { LEVELS, CHALLENGES, CHAPTER, endlessRound } from './levels.js';
 import { View } from './view.js';
-import { CrystalView } from './crystal-fx.js';
+import { GlowView } from './glow-view.js';
 import { sfx, music, configure, unlock, hush } from './audio.js';
 import { pug, preload, redraw } from './pug.js';
 import { t, lang } from './i18n.js';
@@ -12,7 +12,7 @@ const KEY = 'pug_crew_sample_v1', q = new URLSearchParams(location.search);
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
 // 新特效樣本：網址加 ?fx=new；通過後才改成預設
-const view = q.get('fx') === 'new' ? new CrystalView(canvas, $('#game')) : new View(canvas); view.flash = save.flash; configure(save);
+const view = q.get('fx') === 'new' ? new GlowView(canvas, $('#game')) : new View(canvas); view.flash = save.flash; configure(save);
 const STOP = Symbol('stop');
 let G = null, chapter = -1;
 const CHAPTERS = LEVELS.length / CHAPTER;
@@ -20,7 +20,7 @@ const CHAPTERS = LEVELS.length / CHAPTER;
 document.documentElement.lang = lang; document.title = t('title');
 $('#title').innerHTML = { 'zh-Hant': '<span>衝啊</span><span>小巴隊長</span>', ja: '<span>突撃！</span><span>パグ隊長</span>', en: '<span>Captain</span><span>Pug!</span>' }[lang] + `<small>${t('part')}</small>`; $('#sample').textContent = t('sub'); $('#soloT').textContent = t('solo'); $('#peek span').textContent = t('peek');
 $('#exit').ariaLabel = t('close'); $('#gear').ariaLabel = t('sound'); $('#pause').ariaLabel = t('pause'); canvas.ariaLabel = t('title');
-const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); };
+const buzz = p => { if (save.vibrate) navigator.vibrate?.(p); }; view.buzz = buzz;
 
 /* ---------- 地圖 ---------- */
 function showMap() {

@@ -78,7 +78,7 @@ export class View {
 
   frame(now) {
     requestAnimationFrame(this.frame);
-    const dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now;
+    let dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now; if (this.hold > 0) { this.hold -= dt * 1000; dt *= .12; }
     if (!this.board || !this.baked || this.paused) return;
     const live = this.tweens.length || this.parts.length || this.fx.length || this.texts.length || this.shake > .01 || this.lit.size || this.hintCells || this.frenzy || this.sel >= 0 || this.board.cells.some(c => c?.k);
     for (const w of [...this.tweens]) { w.t += dt * 1000; if (w.t < 0) continue; w.from ||= Object.fromEntries(Object.keys(w.to).map(k => [k, w.o[k]])); const t = Math.min(1, w.t / w.ms), e = w.e(t); for (const k in w.to) w.o[k] = w.from[k] + (w.to[k] - w.from[k]) * e; if (t === 1) { this.tweens.splice(this.tweens.indexOf(w), 1); w.ok(); } }
