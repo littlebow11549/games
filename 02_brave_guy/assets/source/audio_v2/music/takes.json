@@ -63,11 +63,15 @@
     "negative_style": "vocals, lyrics, singing, chants, spoken word, shouts, samples of existing songs, slow cinematic intro, ambient outro",
     "ids": [
       "49541ac8-ee68-476d-93b2-41ecae27901a",
-      "fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715"
+      "fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715",
+      "9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+      "818f4fd0-9140-4c85-bd79-9f92a302fa5c"
     ],
     "urls": [
       "https://suno.com/song/49541ac8-ee68-476d-93b2-41ecae27901a",
-      "https://suno.com/song/fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715"
+      "https://suno.com/song/fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715",
+      "https://suno.com/song/9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+      "https://suno.com/song/818f4fd0-9140-4c85-bd79-9f92a302fa5c"
     ],
     "pick": null,
     "model": "Suno v6.1",
@@ -113,12 +117,72 @@
         ],
         "qa": "148.1 BPM exceeds ±3 by 0.1; hold, needs new generation or explicit tolerance waiver.",
         "downloaded": false
+      },
+      {
+        "version": "重試A",
+        "attempt": 2,
+        "prompt": "STRICT EXACT 145 BPM, bright pop-punk guitar riff with springy offbeat trance bass, real snare-driven live drums and electronic arpeggios. School corridor chase, cheerful and fiery rock and trance fusion. Tight clean downbeats, avoid 150 BPM or speeding up. E minor or G major, 4/4, original instrumental, no human voice, singing, shouts, chants or vocal chops, 60–120 second loop-friendly arrangement.",
+        "source_id": "9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+        "suno_url": "https://suno.com/song/9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+        "created_at": "2026-12-25T14:32:41Z",
+        "duration_s": 94.64,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 147.6,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "rock",
+          "energetic",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "重試B",
+        "attempt": 2,
+        "prompt": "STRICT EXACT 145 BPM, bright pop-punk guitar riff with springy offbeat trance bass, real snare-driven live drums and electronic arpeggios. School corridor chase, cheerful and fiery rock and trance fusion. Tight clean downbeats, avoid 150 BPM or speeding up. E minor or G major, 4/4, original instrumental, no human voice, singing, shouts, chants or vocal chops, 60–120 second loop-friendly arrangement.",
+        "source_id": "818f4fd0-9140-4c85-bd79-9f92a302fa5c",
+        "suno_url": "https://suno.com/song/818f4fd0-9140-4c85-bd79-9f92a302fa5c",
+        "created_at": "2026-12-25T14:32:41Z",
+        "duration_s": 99.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 148.4,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "electronic",
+          "rock",
+          "energetic",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
       }
     ],
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user liked clip after notifying Kevin",
+    "retry_prompt": "STRICT EXACT 145 BPM, bright pop-punk guitar riff with springy offbeat trance bass, real snare-driven live drums and electronic arpeggios. School corridor chase, cheerful and fiery rock and trance fusion. Tight clean downbeats, avoid 150 BPM or speeding up. E minor or G major, 4/4, original instrumental, no human voice, singing, shouts, chants or vocal chops, 60–120 second loop-friendly arrangement.",
+    "retry_reason": "Original tempo exceeded tolerance.",
+    "shared_slots": [
+      "bgm_battle"
+    ]
   },
   "bgm_boss": {
     "title": "勇氣超人｜一般魔王・威壓",
@@ -241,5 +305,2755 @@
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "selection_method": "user liked clip after notifying Kevin"
+  },
+  "bgm_stage_1_0": {
+    "title": "勇氣超人｜1-0 宿舍房間",
+    "prompt": "122 BPM, lazy garage rock groove slowly waking into progressive trance, alarm clock ticks as percussion, playful sleepy guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "9c8439ab-34d7-47a6-89fe-d741a7f3f2de",
+      "6169907a-0f05-46fc-afae-5ff86bb2b396"
+    ],
+    "urls": [
+      "https://suno.com/song/9c8439ab-34d7-47a6-89fe-d741a7f3f2de",
+      "https://suno.com/song/6169907a-0f05-46fc-afae-5ff86bb2b396"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:32:42Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 122,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "122 BPM, lazy garage rock groove slowly waking into progressive trance, alarm clock ticks as percussion, playful sleepy guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "9c8439ab-34d7-47a6-89fe-d741a7f3f2de",
+        "suno_url": "https://suno.com/song/9c8439ab-34d7-47a6-89fe-d741a7f3f2de",
+        "created_at": "2026-12-25T14:32:42Z",
+        "duration_s": 95.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 122.4,
+        "key": "A minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "guitar",
+          "disco",
+          "rock",
+          "pop",
+          "energetic",
+          "123 bpm",
+          "A minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless voice, chant, speech, shout, or vocal ad-lib detected; the track sounds instrumental/synthetic.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "122 BPM, lazy garage rock groove slowly waking into progressive trance, alarm clock ticks as percussion, playful sleepy guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "6169907a-0f05-46fc-afae-5ff86bb2b396",
+        "suno_url": "https://suno.com/song/6169907a-0f05-46fc-afae-5ff86bb2b396",
+        "created_at": "2026-12-25T14:32:42Z",
+        "duration_s": 79.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 123,
+        "key": "E major",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "disco",
+          "electronic",
+          "pop",
+          "energetic",
+          "123 bpm",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_1_2": {
+    "title": "勇氣超人｜1-2 籃球場",
+    "prompt": "136 BPM, street punk rock with breakbeat trance, basketball bounce percussion, cocky syncopated guitar riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "ec88cea6-d659-4a87-a9ed-8efaec798367",
+      "f16bf606-8d6a-4282-88bc-288f670df4c3"
+    ],
+    "urls": [
+      "https://suno.com/song/ec88cea6-d659-4a87-a9ed-8efaec798367",
+      "https://suno.com/song/f16bf606-8d6a-4282-88bc-288f670df4c3"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:32:43Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 136,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "136 BPM, street punk rock with breakbeat trance, basketball bounce percussion, cocky syncopated guitar riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "ec88cea6-d659-4a87-a9ed-8efaec798367",
+        "suno_url": "https://suno.com/song/ec88cea6-d659-4a87-a9ed-8efaec798367",
+        "created_at": "2026-12-25T14:32:43Z",
+        "duration_s": 93.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 136.4,
+        "key": "D minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "drum kit",
+          "breakbeat",
+          "rock",
+          "kuthu",
+          "energetic",
+          "aggressive",
+          "137 bpm"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "136 BPM, street punk rock with breakbeat trance, basketball bounce percussion, cocky syncopated guitar riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "f16bf606-8d6a-4282-88bc-288f670df4c3",
+        "suno_url": "https://suno.com/song/f16bf606-8d6a-4282-88bc-288f670df4c3",
+        "created_at": "2026-12-25T14:32:43Z",
+        "duration_s": 87.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 137,
+        "key": "Ab minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "percussion",
+          "rock",
+          "energetic",
+          "aggressive",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_1_3": {
+    "title": "勇氣超人｜1-3 教官室與司令台",
+    "prompt": "132 BPM, military snare march into industrial metal and tech trance, strict rhythm, whistle-like synth lead, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "d79e9a82-3627-4425-9311-c279b5b5e015",
+      "6e11ffcc-e3e7-465a-90e3-01d6ec8255f9"
+    ],
+    "urls": [
+      "https://suno.com/song/d79e9a82-3627-4425-9311-c279b5b5e015",
+      "https://suno.com/song/6e11ffcc-e3e7-465a-90e3-01d6ec8255f9"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:32:44Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 132,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "132 BPM, military snare march into industrial metal and tech trance, strict rhythm, whistle-like synth lead, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "d79e9a82-3627-4425-9311-c279b5b5e015",
+        "suno_url": "https://suno.com/song/d79e9a82-3627-4425-9311-c279b5b5e015",
+        "created_at": "2026-12-25T14:32:44Z",
+        "duration_s": 88.12,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135.3,
+        "key": "G minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "energetic",
+          "G minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "132 BPM, military snare march into industrial metal and tech trance, strict rhythm, whistle-like synth lead, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "6e11ffcc-e3e7-465a-90e3-01d6ec8255f9",
+        "suno_url": "https://suno.com/song/6e11ffcc-e3e7-465a-90e3-01d6ec8255f9",
+        "created_at": "2026-12-25T14:32:44Z",
+        "duration_s": 93.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135.8,
+        "key": "G minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "trance",
+          "festival EDM",
+          "edm",
+          "energetic",
+          "G minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_1_4": {
+    "title": "勇氣超人｜1-4 校門口",
+    "prompt": "Recompose a new original game soundtrack cue based only on the referenced original four-bar guitar hero motif; retain that motif recognizably, not the entire original arrangement. 148 BPM, dark melodic metal with goth trance pads, minor key mirrored hero theme, crying guitar bends, nightmare gate, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "5c4e088a-beba-4cf3-aaf7-490ecd485f36",
+      "072ab29c-5e48-4df2-b562-b079308b5ae0"
+    ],
+    "urls": [
+      "https://suno.com/song/5c4e088a-beba-4cf3-aaf7-490ecd485f36",
+      "https://suno.com/song/072ab29c-5e48-4df2-b562-b079308b5ae0"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:02Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 148,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game soundtrack cue based only on the referenced original four-bar guitar hero motif; retain that motif recognizably, not the entire original arrangement. 148 BPM, dark melodic metal with goth trance pads, minor key mirrored hero theme, crying guitar bends, nightmare gate, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "5c4e088a-beba-4cf3-aaf7-490ecd485f36",
+        "suno_url": "https://suno.com/song/5c4e088a-beba-4cf3-aaf7-490ecd485f36",
+        "created_at": "2026-12-25T14:33:02Z",
+        "duration_s": 100.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 146.7,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "guitar",
+          "drum kit",
+          "rock",
+          "pop",
+          "energetic",
+          "147 bpm"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is instrumental electronic music with synthesizers, drums, and percussion; no human singing, speech, chant, shout, or wordless vocalization is audible.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game soundtrack cue based only on the referenced original four-bar guitar hero motif; retain that motif recognizably, not the entire original arrangement. 148 BPM, dark melodic metal with goth trance pads, minor key mirrored hero theme, crying guitar bends, nightmare gate, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "072ab29c-5e48-4df2-b562-b079308b5ae0",
+        "suno_url": "https://suno.com/song/072ab29c-5e48-4df2-b562-b079308b5ae0",
+        "created_at": "2026-12-25T14:33:02Z",
+        "duration_s": 100.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 146.1,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "drum kit",
+          "rock",
+          "pop",
+          "energetic",
+          "146 bpm",
+          "E minor"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds instrumental throughout; no singing, wordless vocal, chant, speech, shout, humming, or vocal sample is audible.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_2_1": {
+    "title": "勇氣超人｜2-1 黑森林",
+    "prompt": "126 BPM, acoustic guitar and tribal toms building into psychedelic trance rock, lost dark forest, unresolved chords, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "ea7bb5ad-c468-417d-ad2b-de689f149c40",
+      "3aed0e01-76ce-49ed-82bf-30fe7449cae0"
+    ],
+    "urls": [
+      "https://suno.com/song/ea7bb5ad-c468-417d-ad2b-de689f149c40",
+      "https://suno.com/song/3aed0e01-76ce-49ed-82bf-30fe7449cae0"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:21Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 126,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "126 BPM, acoustic guitar and tribal toms building into psychedelic trance rock, lost dark forest, unresolved chords, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "ea7bb5ad-c468-417d-ad2b-de689f149c40",
+        "suno_url": "https://suno.com/song/ea7bb5ad-c468-417d-ad2b-de689f149c40",
+        "created_at": "2026-12-25T14:33:21Z",
+        "duration_s": 98,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 127,
+        "key": "Eb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "bass instrument",
+          "melodic techno",
+          "trance",
+          "energetic",
+          "dark ominous",
+          "D# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the audio is instrumental.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "126 BPM, acoustic guitar and tribal toms building into psychedelic trance rock, lost dark forest, unresolved chords, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "3aed0e01-76ce-49ed-82bf-30fe7449cae0",
+        "suno_url": "https://suno.com/song/3aed0e01-76ce-49ed-82bf-30fe7449cae0",
+        "created_at": "2026-12-25T14:33:21Z",
+        "duration_s": 89.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 128,
+        "key": "D minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "belting",
+          "backing vocals",
+          "high register",
+          "bass instrument",
+          "melodic techno",
+          "trance",
+          "energetic",
+          "dramatic",
+          "dark ominous",
+          "uplifting",
+          "epic",
+          "dreamy ethereal",
+          "D minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": true,
+          "notes": "{\"human_voice\":true,\"timestamps\":[\"00:30\",\"00:45\",\"00:52\"],\"confidence\":\"medium\",\"evidence\":\"Wordless, airy vocal-like melody with sustained vowel timbre and reverb is audible at these points; it sounds more like a human voice than an instrumental lead, though the effects make the distinction somewhat uncertain.\"}"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_2_2": {
+    "title": "勇氣超人｜2-2 夜晚的村落",
+    "prompt": "168 BPM, furious thrash metal with hard trance lead, burning night village, raging tremolo picking, relentless, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "d9f33729-fe82-42e0-ac3c-efdae7d29230",
+      "1281f68b-4f0c-4b3d-803a-2fe6089a2c89"
+    ],
+    "urls": [
+      "https://suno.com/song/d9f33729-fe82-42e0-ac3c-efdae7d29230",
+      "https://suno.com/song/1281f68b-4f0c-4b3d-803a-2fe6089a2c89"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:18Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 168,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "168 BPM, furious thrash metal with hard trance lead, burning night village, raging tremolo picking, relentless, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "d9f33729-fe82-42e0-ac3c-efdae7d29230",
+        "suno_url": "https://suno.com/song/d9f33729-fe82-42e0-ac3c-efdae7d29230",
+        "created_at": "2026-12-25T14:33:18Z",
+        "duration_s": 91.08,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 171.4,
+        "key": "Bb minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "kick drum",
+          "happy hardcore",
+          "techno",
+          "eurobeat",
+          "energetic",
+          "aggressive",
+          "A# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "168 BPM, furious thrash metal with hard trance lead, burning night village, raging tremolo picking, relentless, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "1281f68b-4f0c-4b3d-803a-2fe6089a2c89",
+        "suno_url": "https://suno.com/song/1281f68b-4f0c-4b3d-803a-2fe6089a2c89",
+        "created_at": "2026-12-25T14:33:18Z",
+        "duration_s": 92,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 172,
+        "key": "Bb minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "kick drum",
+          "happy hardcore",
+          "eurobeat",
+          "rawstyle",
+          "energetic",
+          "aggressive",
+          "A# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_0": {
+    "title": "勇氣超人｜3-0 加班的辦公桌",
+    "prompt": "96 BPM, downtempo ambient trance with clean electric guitar, exhausted empty office at night, slow heartbeat kick, lonely, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+      "08a2cf88-2e48-4263-9c63-87f239d0b5eb"
+    ],
+    "urls": [
+      "https://suno.com/song/47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+      "https://suno.com/song/08a2cf88-2e48-4263-9c63-87f239d0b5eb"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:20Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 96,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "96 BPM, downtempo ambient trance with clean electric guitar, exhausted empty office at night, slow heartbeat kick, lonely, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+        "suno_url": "https://suno.com/song/47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+        "created_at": "2026-12-25T14:33:20Z",
+        "duration_s": 90,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 96.2,
+        "key": "G minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "belting",
+          "backing vocals",
+          "guitar",
+          "rock",
+          "electronic",
+          "pop rock",
+          "energetic",
+          "dramatic",
+          "epic",
+          "G minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the cue sounds entirely instrumental, with synthesizers and percussion.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "96 BPM, downtempo ambient trance with clean electric guitar, exhausted empty office at night, slow heartbeat kick, lonely, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "08a2cf88-2e48-4263-9c63-87f239d0b5eb",
+        "suno_url": "https://suno.com/song/08a2cf88-2e48-4263-9c63-87f239d0b5eb",
+        "created_at": "2026-12-25T14:33:20Z",
+        "duration_s": 93.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 96.1,
+        "key": "Bb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "rock",
+          "pop",
+          "future bass",
+          "energetic",
+          "96 bpm",
+          "A# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_1": {
+    "title": "勇氣超人｜3-1 一樓大廳與打卡機",
+    "prompt": "128 BPM, industrial rock with driving tech trance, time clock stamps and gears as percussion, mechanical riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+      "c7dbc766-f04c-47a4-92a7-fdaf3d2e8ea9"
+    ],
+    "urls": [
+      "https://suno.com/song/0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+      "https://suno.com/song/c7dbc766-f04c-47a4-92a7-fdaf3d2e8ea9"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:19Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 128,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "128 BPM, industrial rock with driving tech trance, time clock stamps and gears as percussion, mechanical riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+        "suno_url": "https://suno.com/song/0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+        "created_at": "2026-12-25T14:33:19Z",
+        "duration_s": 90,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 132,
+        "key": "D minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "energetic",
+          "aggressive",
+          "D minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "128 BPM, industrial rock with driving tech trance, time clock stamps and gears as percussion, mechanical riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "c7dbc766-f04c-47a4-92a7-fdaf3d2e8ea9",
+        "suno_url": "https://suno.com/song/c7dbc766-f04c-47a4-92a7-fdaf3d2e8ea9",
+        "created_at": "2026-12-25T14:33:19Z",
+        "duration_s": 92.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 130.1,
+        "key": "Gb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "electronic",
+          "rock",
+          "trance",
+          "energetic",
+          "aggressive",
+          "F# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_2": {
+    "title": "勇氣超人｜3-2 開放式辦公室與茶水間",
+    "prompt": "118 BPM, funk rock guitar with bouncy progressive trance bass, gossiping office comedy, cheeky synth plucks, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "005ddb5d-ad44-4807-9720-258b325d25f3",
+      "4e4b7ea0-0232-43e5-88c9-a8645a78b9a0"
+    ],
+    "urls": [
+      "https://suno.com/song/005ddb5d-ad44-4807-9720-258b325d25f3",
+      "https://suno.com/song/4e4b7ea0-0232-43e5-88c9-a8645a78b9a0"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:41Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 118,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "118 BPM, funk rock guitar with bouncy progressive trance bass, gossiping office comedy, cheeky synth plucks, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "005ddb5d-ad44-4807-9720-258b325d25f3",
+        "suno_url": "https://suno.com/song/005ddb5d-ad44-4807-9720-258b325d25f3",
+        "created_at": "2026-12-25T14:33:41Z",
+        "duration_s": 99.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 118,
+        "key": "G minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "plucked string",
+          "electronic",
+          "disco",
+          "energetic",
+          "117 bpm",
+          "G minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "118 BPM, funk rock guitar with bouncy progressive trance bass, gossiping office comedy, cheeky synth plucks, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "4e4b7ea0-0232-43e5-88c9-a8645a78b9a0",
+        "suno_url": "https://suno.com/song/4e4b7ea0-0232-43e5-88c9-a8645a78b9a0",
+        "created_at": "2026-12-25T14:33:41Z",
+        "duration_s": 99.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 118,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "plucked string",
+          "electronic",
+          "rock",
+          "energetic",
+          "118 bpm",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_3": {
+    "title": "勇氣超人｜3-3 會議室",
+    "prompt": "134 BPM, hypnotic looping trance sequence with tense post-rock guitar layers, endless meeting, rising pressure, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+      "9c6f64eb-16d6-4cd1-bbe4-3b97087b2647"
+    ],
+    "urls": [
+      "https://suno.com/song/c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+      "https://suno.com/song/9c6f64eb-16d6-4cd1-bbe4-3b97087b2647"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:42Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 134,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "134 BPM, hypnotic looping trance sequence with tense post-rock guitar layers, endless meeting, rising pressure, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+        "suno_url": "https://suno.com/song/c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+        "created_at": "2026-12-25T14:33:42Z",
+        "duration_s": 98.64,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135.9,
+        "key": "G minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "electronic",
+          "rock",
+          "trance",
+          "energetic",
+          "G minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "134 BPM, hypnotic looping trance sequence with tense post-rock guitar layers, endless meeting, rising pressure, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "9c6f64eb-16d6-4cd1-bbe4-3b97087b2647",
+        "suno_url": "https://suno.com/song/9c6f64eb-16d6-4cd1-bbe4-3b97087b2647",
+        "created_at": "2026-12-25T14:33:42Z",
+        "duration_s": 97.52,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135.9,
+        "key": "F minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "rock",
+          "pop",
+          "energetic",
+          "F minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_4": {
+    "title": "勇氣超人｜3-4 客服部與匿名留言板",
+    "prompt": "142 BPM, glitch trance and noise rock, chopped phone rings and keyboard clicks as percussion, hostile distorted guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+      "0377a6a7-49be-4005-b7c1-3d610fbfc64c"
+    ],
+    "urls": [
+      "https://suno.com/song/bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+      "https://suno.com/song/0377a6a7-49be-4005-b7c1-3d610fbfc64c"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:44Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 142,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "142 BPM, glitch trance and noise rock, chopped phone rings and keyboard clicks as percussion, hostile distorted guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+        "suno_url": "https://suno.com/song/bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+        "created_at": "2026-12-25T14:33:44Z",
+        "duration_s": 90,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 144,
+        "key": "Gb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass drum",
+          "electronic",
+          "energetic",
+          "F# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "142 BPM, glitch trance and noise rock, chopped phone rings and keyboard clicks as percussion, hostile distorted guitar, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "0377a6a7-49be-4005-b7c1-3d610fbfc64c",
+        "suno_url": "https://suno.com/song/0377a6a7-49be-4005-b7c1-3d610fbfc64c",
+        "created_at": "2026-12-25T14:33:44Z",
+        "duration_s": 81.04,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 144.1,
+        "key": "Bb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "plucked string",
+          "rock",
+          "electronic",
+          "energetic",
+          "144 bpm",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "No human voice is audible; the track sounds entirely electronic/instrumental.\n```json\n{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"Only synthesized beats, bass, and melodic elements are audible; no singing, humming, chant, speech, or shout.\"}\n```"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_5": {
+    "title": "勇氣超人｜3-5 頂樓老闆辦公室",
+    "prompt": "140 BPM, cinematic brass with heavy rock riff and epic trance, sunset rooftop office, arrogant tycoon entrance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "207ab50e-1ca4-44e8-a1f9-ff95f0c6cd3d",
+      "0fc7c534-ce79-4bdb-b041-c304fc37ec3f"
+    ],
+    "urls": [
+      "https://suno.com/song/207ab50e-1ca4-44e8-a1f9-ff95f0c6cd3d",
+      "https://suno.com/song/0fc7c534-ce79-4bdb-b041-c304fc37ec3f"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:33:43Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 140,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "140 BPM, cinematic brass with heavy rock riff and epic trance, sunset rooftop office, arrogant tycoon entrance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "207ab50e-1ca4-44e8-a1f9-ff95f0c6cd3d",
+        "suno_url": "https://suno.com/song/207ab50e-1ca4-44e8-a1f9-ff95f0c6cd3d",
+        "created_at": "2026-12-25T14:33:43Z",
+        "duration_s": 99.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 141.4,
+        "key": "D minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "electronic",
+          "energetic",
+          "142 bpm",
+          "D minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental; no audible human singing, wordless voice, chant, speech, or shout is present.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "140 BPM, cinematic brass with heavy rock riff and epic trance, sunset rooftop office, arrogant tycoon entrance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "0fc7c534-ce79-4bdb-b041-c304fc37ec3f",
+        "suno_url": "https://suno.com/song/0fc7c534-ce79-4bdb-b041-c304fc37ec3f",
+        "created_at": "2026-12-25T14:33:43Z",
+        "duration_s": 94.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 140.1,
+        "key": "F minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "belting",
+          "percussion",
+          "rock",
+          "electronic",
+          "energetic",
+          "F minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental, with electronic synthesizers, drums, and percussion; no audible singing, wordless vocalizing, chant, speech, or shout.\"}"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_6": {
+    "title": "勇氣超人｜3-6 財務部與年終帳",
+    "prompt": "130 BPM, sneaky slide guitar groove with dark progressive trance, coins and calculator percussion, greedy vault, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+      "bb3d4423-514d-4c51-979e-5e84a6ebfdbb"
+    ],
+    "urls": [
+      "https://suno.com/song/4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+      "https://suno.com/song/bb3d4423-514d-4c51-979e-5e84a6ebfdbb"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:04Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 130,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "130 BPM, sneaky slide guitar groove with dark progressive trance, coins and calculator percussion, greedy vault, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+        "suno_url": "https://suno.com/song/4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+        "created_at": "2026-12-25T14:34:04Z",
+        "duration_s": 94.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 130,
+        "key": "D minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "melodic techno",
+          "trance",
+          "psytrance",
+          "energetic",
+          "D minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "130 BPM, sneaky slide guitar groove with dark progressive trance, coins and calculator percussion, greedy vault, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "bb3d4423-514d-4c51-979e-5e84a6ebfdbb",
+        "suno_url": "https://suno.com/song/bb3d4423-514d-4c51-979e-5e84a6ebfdbb",
+        "created_at": "2026-12-25T14:34:04Z",
+        "duration_s": 96.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 130.4,
+        "key": "Bb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "trance",
+          "energetic",
+          "A# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_3_7": {
+    "title": "勇氣超人｜3-7 跨部門與甩鍋會議",
+    "prompt": "152 BPM, two rival guitars trading riffs left and right, fast ska-punk energy with trance build-ups, blame game chaos, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "65987dd3-1e3c-4ccc-a547-9f8aac290039",
+      "8094c534-5064-463d-a29d-ec727f2a051d"
+    ],
+    "urls": [
+      "https://suno.com/song/65987dd3-1e3c-4ccc-a547-9f8aac290039",
+      "https://suno.com/song/8094c534-5064-463d-a29d-ec727f2a051d"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:07Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 152,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "152 BPM, two rival guitars trading riffs left and right, fast ska-punk energy with trance build-ups, blame game chaos, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "65987dd3-1e3c-4ccc-a547-9f8aac290039",
+        "suno_url": "https://suno.com/song/65987dd3-1e3c-4ccc-a547-9f8aac290039",
+        "created_at": "2026-12-25T14:34:07Z",
+        "duration_s": 98,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 153.1,
+        "key": "D minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "electronic",
+          "pop",
+          "rock",
+          "energetic",
+          "D minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "152 BPM, two rival guitars trading riffs left and right, fast ska-punk energy with trance build-ups, blame game chaos, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "8094c534-5064-463d-a29d-ec727f2a051d",
+        "suno_url": "https://suno.com/song/8094c534-5064-463d-a29d-ec727f2a051d",
+        "created_at": "2026-12-25T14:34:07Z",
+        "duration_s": 97.16,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 152,
+        "key": "C minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "rock",
+          "trance",
+          "energetic",
+          "152 bpm",
+          "C minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_4_1": {
+    "title": "勇氣超人｜4-1 董事長室",
+    "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 144 BPM, gothic pipe organ and wordless synth choir, progressive metal and epic trance, final dreamlike throne room, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "ac42206f-392b-4d82-9d2a-7f3ae00aa93f",
+      "c0867be9-fef8-43c1-8194-20939606c66c"
+    ],
+    "urls": [
+      "https://suno.com/song/ac42206f-392b-4d82-9d2a-7f3ae00aa93f",
+      "https://suno.com/song/c0867be9-fef8-43c1-8194-20939606c66c"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:06Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 144,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 144 BPM, gothic pipe organ and wordless synth choir, progressive metal and epic trance, final dreamlike throne room, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "ac42206f-392b-4d82-9d2a-7f3ae00aa93f",
+        "suno_url": "https://suno.com/song/ac42206f-392b-4d82-9d2a-7f3ae00aa93f",
+        "created_at": "2026-12-25T14:34:06Z",
+        "duration_s": 100.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 142.3,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "drum kit",
+          "rock",
+          "pop",
+          "energetic",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, or shout; the track sounds entirely instrumental, with synthesized percussion, bass, and lead melodies.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 144 BPM, gothic pipe organ and wordless synth choir, progressive metal and epic trance, final dreamlike throne room, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "c0867be9-fef8-43c1-8194-20939606c66c",
+        "suno_url": "https://suno.com/song/c0867be9-fef8-43c1-8194-20939606c66c",
+        "created_at": "2026-12-25T14:34:06Z",
+        "duration_s": 100.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 144.4,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "electronic",
+          "rock",
+          "metal",
+          "energetic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental; no audible human singing, wordless vocals, chant, speech, or shout is present.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_folaidiKing": {
+    "title": "勇氣超人｜佛賴弟王",
+    "prompt": "146 BPM, ticking countdown rhythm, frantic punk metal riff, playful horror trance lead, deadline monster, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "848bd65d-53e8-4901-b9df-a13e0fced2de",
+      "dea7ca69-249e-4fa4-a788-fed7477b2d08"
+    ],
+    "urls": [
+      "https://suno.com/song/848bd65d-53e8-4901-b9df-a13e0fced2de",
+      "https://suno.com/song/dea7ca69-249e-4fa4-a788-fed7477b2d08"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:05Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 146,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "146 BPM, ticking countdown rhythm, frantic punk metal riff, playful horror trance lead, deadline monster, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "848bd65d-53e8-4901-b9df-a13e0fced2de",
+        "suno_url": "https://suno.com/song/848bd65d-53e8-4901-b9df-a13e0fced2de",
+        "created_at": "2026-12-25T14:34:05Z",
+        "duration_s": 94.68,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 148.7,
+        "key": "A minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "hard dance",
+          "trance",
+          "happy hardcore",
+          "energetic",
+          "A minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "146 BPM, ticking countdown rhythm, frantic punk metal riff, playful horror trance lead, deadline monster, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "dea7ca69-249e-4fa4-a788-fed7477b2d08",
+        "suno_url": "https://suno.com/song/dea7ca69-249e-4fa4-a788-fed7477b2d08",
+        "created_at": "2026-12-25T14:34:05Z",
+        "duration_s": 91.04,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 149.6,
+        "key": "G minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "plucked string",
+          "hard dance",
+          "metal",
+          "hands up",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "G minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_qian": {
+    "title": "勇氣超人｜錢大姐",
+    "prompt": "138 BPM, swaggering street hard rock, cash register hits, bouncing trance bass, bossy attitude, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "eb34584e-c9d7-4143-9f10-fd3b6dedbb99",
+      "94912110-00c5-405c-b8f9-45b1b5d95823"
+    ],
+    "urls": [
+      "https://suno.com/song/eb34584e-c9d7-4143-9f10-fd3b6dedbb99",
+      "https://suno.com/song/94912110-00c5-405c-b8f9-45b1b5d95823"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:44Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 138,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "138 BPM, swaggering street hard rock, cash register hits, bouncing trance bass, bossy attitude, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "eb34584e-c9d7-4143-9f10-fd3b6dedbb99",
+        "suno_url": "https://suno.com/song/eb34584e-c9d7-4143-9f10-fd3b6dedbb99",
+        "created_at": "2026-12-25T14:34:44Z",
+        "duration_s": 97.56,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 139,
+        "key": "C minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "plucked string",
+          "electronic",
+          "rock",
+          "energetic",
+          "aggressive",
+          "C minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "138 BPM, swaggering street hard rock, cash register hits, bouncing trance bass, bossy attitude, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "94912110-00c5-405c-b8f9-45b1b5d95823",
+        "suno_url": "https://suno.com/song/94912110-00c5-405c-b8f9-45b1b5d95823",
+        "created_at": "2026-12-25T14:34:44Z",
+        "duration_s": 85.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 139.7,
+        "key": "C minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "guitar",
+          "rock",
+          "electronic",
+          "pop rock",
+          "energetic",
+          "aggressive",
+          "C minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization is heard; the track sounds instrumental and electronic.\"}"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_qianBiz": {
+    "title": "勇氣超人｜錢經理",
+    "prompt": "134 BPM, corporate industrial metal with cold acid trance, coin percussion, ruthless and heavier swagger, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "7eea8a02-1773-453d-a732-2b2ab96a49e8",
+      "564abe0a-94bb-4f08-a445-92085e423528"
+    ],
+    "urls": [
+      "https://suno.com/song/7eea8a02-1773-453d-a732-2b2ab96a49e8",
+      "https://suno.com/song/564abe0a-94bb-4f08-a445-92085e423528"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:43Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 134,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "134 BPM, corporate industrial metal with cold acid trance, coin percussion, ruthless and heavier swagger, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "7eea8a02-1773-453d-a732-2b2ab96a49e8",
+        "suno_url": "https://suno.com/song/7eea8a02-1773-453d-a732-2b2ab96a49e8",
+        "created_at": "2026-12-25T14:34:43Z",
+        "duration_s": 94,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135,
+        "key": "Eb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "trance",
+          "energetic"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "134 BPM, corporate industrial metal with cold acid trance, coin percussion, ruthless and heavier swagger, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "564abe0a-94bb-4f08-a445-92085e423528",
+        "suno_url": "https://suno.com/song/564abe0a-94bb-4f08-a445-92085e423528",
+        "created_at": "2026-12-25T14:34:43Z",
+        "duration_s": 98.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 135,
+        "key": "G minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "trance",
+          "energetic",
+          "G minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_lan": {
+    "title": "勇氣超人｜藍教頭",
+    "prompt": "156 BPM, military drumline with speed metal unison riffs, hard trance kick, drill sergeant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "b5e11316-1d23-4d9d-b03c-4383940bcb84",
+      "e10a3af4-a3b3-494f-8d09-6613f90e6f4a"
+    ],
+    "urls": [
+      "https://suno.com/song/b5e11316-1d23-4d9d-b03c-4383940bcb84",
+      "https://suno.com/song/e10a3af4-a3b3-494f-8d09-6613f90e6f4a"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:45Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 156,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "156 BPM, military drumline with speed metal unison riffs, hard trance kick, drill sergeant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "b5e11316-1d23-4d9d-b03c-4383940bcb84",
+        "suno_url": "https://suno.com/song/b5e11316-1d23-4d9d-b03c-4383940bcb84",
+        "created_at": "2026-12-25T14:34:45Z",
+        "duration_s": 94.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 157,
+        "key": "Db minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "happy hardcore",
+          "techno",
+          "hardstyle",
+          "energetic",
+          "aggressive"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "156 BPM, military drumline with speed metal unison riffs, hard trance kick, drill sergeant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "e10a3af4-a3b3-494f-8d09-6613f90e6f4a",
+        "suno_url": "https://suno.com/song/e10a3af4-a3b3-494f-8d09-6613f90e6f4a",
+        "created_at": "2026-12-25T14:34:45Z",
+        "duration_s": 93.56,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 157,
+        "key": "Db minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "kick drum",
+          "bass instrument",
+          "hard dance",
+          "happy hardcore",
+          "festival EDM",
+          "energetic",
+          "aggressive",
+          "C# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_lanMgr": {
+    "title": "勇氣超人｜藍經理",
+    "prompt": "140 BPM, mechanical march, djent style riffs, tech trance pulse, controlling manager boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "bf57c9d4-6be8-48ec-8220-8bda4d6641b7",
+      "71e4d544-8f2b-4468-9939-9a7af1172cc5"
+    ],
+    "urls": [
+      "https://suno.com/song/bf57c9d4-6be8-48ec-8220-8bda4d6641b7",
+      "https://suno.com/song/71e4d544-8f2b-4468-9939-9a7af1172cc5"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:34:44Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 140,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "140 BPM, mechanical march, djent style riffs, tech trance pulse, controlling manager boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "bf57c9d4-6be8-48ec-8220-8bda4d6641b7",
+        "suno_url": "https://suno.com/song/bf57c9d4-6be8-48ec-8220-8bda4d6641b7",
+        "created_at": "2026-12-25T14:34:44Z",
+        "duration_s": 96.72,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 144,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "electronic",
+          "rock",
+          "festival EDM",
+          "energetic",
+          "aggressive",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "140 BPM, mechanical march, djent style riffs, tech trance pulse, controlling manager boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "71e4d544-8f2b-4468-9939-9a7af1172cc5",
+        "suno_url": "https://suno.com/song/71e4d544-8f2b-4468-9939-9a7af1172cc5",
+        "created_at": "2026-12-25T14:34:44Z",
+        "duration_s": 93.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 141,
+        "key": "Ab minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "percussion",
+          "electronic",
+          "rock",
+          "energetic",
+          "141 bpm",
+          "G# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_midKing": {
+    "title": "勇氣超人｜特大隻的悶幹譙",
+    "prompt": "112 BPM, half-time sludge metal, gigantic sub bass, slow trance gate synth, lumbering giant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "3ebc3512-f0aa-4488-b34e-ba7545f43282",
+      "0661711c-19c4-41fc-8b07-499c19858d8b"
+    ],
+    "urls": [
+      "https://suno.com/song/3ebc3512-f0aa-4488-b34e-ba7545f43282",
+      "https://suno.com/song/0661711c-19c4-41fc-8b07-499c19858d8b"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:08Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 112,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "112 BPM, half-time sludge metal, gigantic sub bass, slow trance gate synth, lumbering giant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "3ebc3512-f0aa-4488-b34e-ba7545f43282",
+        "suno_url": "https://suno.com/song/3ebc3512-f0aa-4488-b34e-ba7545f43282",
+        "created_at": "2026-12-25T14:35:08Z",
+        "duration_s": 94.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 113.6,
+        "key": "Bb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "male vocals",
+          "drum kit",
+          "guitar",
+          "metal",
+          "rock",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "A# minor"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": true,
+          "notes": "{\"human_voice\":true,\"timestamps\":[{\"start\":\"0:51\",\"end\":\"1:04\"},{\"start\":\"1:24\",\"end\":\"1:34\"}],\"confidence\":\"medium\",\"evidence\":\"A high-pitched wordless chant is audible in two passages, functioning melodically; no intelligible words are reported.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "112 BPM, half-time sludge metal, gigantic sub bass, slow trance gate synth, lumbering giant boss, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "0661711c-19c4-41fc-8b07-499c19858d8b",
+        "suno_url": "https://suno.com/song/0661711c-19c4-41fc-8b07-499c19858d8b",
+        "created_at": "2026-12-25T14:35:08Z",
+        "duration_s": 95,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 113,
+        "key": "Gb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "rock",
+          "metal",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "113 bpm",
+          "F# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_kabanKing": {
+    "title": "勇氣超人｜加班鬼王",
+    "prompt": "150 BPM, haunted night shift, eerie bell melody, galloping metal riff, dark uplifting trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+      "02c1dc42-715a-42a8-b07c-a2442e519650"
+    ],
+    "urls": [
+      "https://suno.com/song/1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+      "https://suno.com/song/02c1dc42-715a-42a8-b07c-a2442e519650"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:11Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 150,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "150 BPM, haunted night shift, eerie bell melody, galloping metal riff, dark uplifting trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+        "suno_url": "https://suno.com/song/1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+        "created_at": "2026-12-25T14:35:11Z",
+        "duration_s": 95,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 150,
+        "key": "A minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "trance",
+          "hard trance",
+          "energetic",
+          "150 bpm",
+          "A minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "150 BPM, haunted night shift, eerie bell melody, galloping metal riff, dark uplifting trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "02c1dc42-715a-42a8-b07c-a2442e519650",
+        "suno_url": "https://suno.com/song/02c1dc42-715a-42a8-b07c-a2442e519650",
+        "created_at": "2026-12-25T14:35:11Z",
+        "duration_s": 81.48,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 150.1,
+        "key": "A minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "hard trance",
+          "happy hardcore",
+          "hands up",
+          "energetic",
+          "A minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_duo": {
+    "title": "勇氣超人｜新雞與八卦蛇",
+    "prompt": "154 BPM, dual boss battle, two alternating themes, pecking staccato guitar versus slithering synth lead, chaotic rock trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+      "20fa6cf8-6b4a-4e5d-9b74-ff70c8bddde2"
+    ],
+    "urls": [
+      "https://suno.com/song/b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+      "https://suno.com/song/20fa6cf8-6b4a-4e5d-9b74-ff70c8bddde2"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:10Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 154,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "154 BPM, dual boss battle, two alternating themes, pecking staccato guitar versus slithering synth lead, chaotic rock trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+        "suno_url": "https://suno.com/song/b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+        "created_at": "2026-12-25T14:35:10Z",
+        "duration_s": 98,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 154.1,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "happy hardcore",
+          "hands up",
+          "psytrance",
+          "energetic",
+          "aggressive",
+          "154 bpm",
+          "E minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "154 BPM, dual boss battle, two alternating themes, pecking staccato guitar versus slithering synth lead, chaotic rock trance, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "20fa6cf8-6b4a-4e5d-9b74-ff70c8bddde2",
+        "suno_url": "https://suno.com/song/20fa6cf8-6b4a-4e5d-9b74-ff70c8bddde2",
+        "created_at": "2026-12-25T14:35:10Z",
+        "duration_s": 98.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 154,
+        "key": "Gb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "percussion",
+          "electronic",
+          "happy hardcore",
+          "pop",
+          "energetic",
+          "154 bpm",
+          "F# minor"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout is present; the audio is instrumental.\"}"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_ganqiaoFull": {
+    "title": "勇氣超人｜幹譙龍",
+    "prompt": "172 BPM, dragon boss, blazing speed metal, roaring guitar dives, rapid double kick, hard trance climax, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "d58f234f-bc1b-4759-8da8-5ed0155685ea",
+      "f460d4b7-2fa1-4c9c-8402-aab1c1c35e44"
+    ],
+    "urls": [
+      "https://suno.com/song/d58f234f-bc1b-4759-8da8-5ed0155685ea",
+      "https://suno.com/song/f460d4b7-2fa1-4c9c-8402-aab1c1c35e44"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:12Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 172,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "172 BPM, dragon boss, blazing speed metal, roaring guitar dives, rapid double kick, hard trance climax, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "d58f234f-bc1b-4759-8da8-5ed0155685ea",
+        "suno_url": "https://suno.com/song/d58f234f-bc1b-4759-8da8-5ed0155685ea",
+        "created_at": "2026-12-25T14:35:12Z",
+        "duration_s": 99.16,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 182.4,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "percussion",
+          "happy hardcore",
+          "power metal",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "E minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "172 BPM, dragon boss, blazing speed metal, roaring guitar dives, rapid double kick, hard trance climax, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "f460d4b7-2fa1-4c9c-8402-aab1c1c35e44",
+        "suno_url": "https://suno.com/song/f460d4b7-2fa1-4c9c-8402-aab1c1c35e44",
+        "created_at": "2026-12-25T14:35:12Z",
+        "duration_s": 99.72,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 176.3,
+        "key": "Eb minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "drum kit",
+          "happy hardcore",
+          "techno",
+          "eurobeat",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "D# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_guan": {
+    "title": "勇氣超人｜冠老闆",
+    "prompt": "148 BPM, grand villain boss, orchestral brass hits, heavy groove metal, epic trance strings, arrogant power, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "2846d600-238d-4d45-b6da-88ea006b985e",
+      "a2264fb9-d4c6-4cc5-9f2a-21ad90691141"
+    ],
+    "urls": [
+      "https://suno.com/song/2846d600-238d-4d45-b6da-88ea006b985e",
+      "https://suno.com/song/a2264fb9-d4c6-4cc5-9f2a-21ad90691141"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:33Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 148,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "148 BPM, grand villain boss, orchestral brass hits, heavy groove metal, epic trance strings, arrogant power, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "2846d600-238d-4d45-b6da-88ea006b985e",
+        "suno_url": "https://suno.com/song/2846d600-238d-4d45-b6da-88ea006b985e",
+        "created_at": "2026-12-25T14:35:33Z",
+        "duration_s": 94.92,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 149.8,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "plucked string",
+          "percussion",
+          "electronic",
+          "rock",
+          "metal",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "150 bpm",
+          "E minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "148 BPM, grand villain boss, orchestral brass hits, heavy groove metal, epic trance strings, arrogant power, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "a2264fb9-d4c6-4cc5-9f2a-21ad90691141",
+        "suno_url": "https://suno.com/song/a2264fb9-d4c6-4cc5-9f2a-21ad90691141",
+        "created_at": "2026-12-25T14:35:33Z",
+        "duration_s": 99.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 149.3,
+        "key": "Bb minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "percussion",
+          "electronic",
+          "rock",
+          "energetic",
+          "A# minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_jiamangKing": {
+    "title": "勇氣超人｜假忙森主管",
+    "prompt": "158 BPM, comic fake build-ups that drop out, hectic math rock riffs, hyper trance arpeggios, pretending to be busy, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "09e50f67-00e9-43e5-ac40-d23a1138800d",
+      "808babfd-dfdf-49e9-b9f7-5998fa471706"
+    ],
+    "urls": [
+      "https://suno.com/song/09e50f67-00e9-43e5-ac40-d23a1138800d",
+      "https://suno.com/song/808babfd-dfdf-49e9-b9f7-5998fa471706"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:36Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 158,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "158 BPM, comic fake build-ups that drop out, hectic math rock riffs, hyper trance arpeggios, pretending to be busy, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "09e50f67-00e9-43e5-ac40-d23a1138800d",
+        "suno_url": "https://suno.com/song/09e50f67-00e9-43e5-ac40-d23a1138800d",
+        "created_at": "2026-12-25T14:35:36Z",
+        "duration_s": 89.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 158,
+        "key": "B minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "happy hardcore",
+          "rock",
+          "energetic",
+          "B minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "158 BPM, comic fake build-ups that drop out, hectic math rock riffs, hyper trance arpeggios, pretending to be busy, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "808babfd-dfdf-49e9-b9f7-5998fa471706",
+        "suno_url": "https://suno.com/song/808babfd-dfdf-49e9-b9f7-5998fa471706",
+        "created_at": "2026-12-25T14:35:36Z",
+        "duration_s": 91.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 159,
+        "key": "B minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "happy hardcore",
+          "rock",
+          "metal",
+          "energetic",
+          "aggressive",
+          "B minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss_rage": {
+    "title": "勇氣超人｜魔王久戰加壓",
+    "prompt": "165 BPM, instant full intensity, rage metal, hard trance, no intro, relentless final push, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+      "cb1b62a7-2ff8-4b1e-8d47-97c8c106add7"
+    ],
+    "urls": [
+      "https://suno.com/song/a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+      "https://suno.com/song/cb1b62a7-2ff8-4b1e-8d47-97c8c106add7"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:34Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 165,
+    "target_duration": "60～120 秒循環",
+    "batch": "P2",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "165 BPM, instant full intensity, rage metal, hard trance, no intro, relentless final push, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+        "suno_url": "https://suno.com/song/a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+        "created_at": "2026-12-25T14:35:34Z",
+        "duration_s": 94.36,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 168.1,
+        "key": "B minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "happy hardcore",
+          "techno",
+          "hardstyle",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "B minor"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "165 BPM, instant full intensity, rage metal, hard trance, no intro, relentless final push, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "cb1b62a7-2ff8-4b1e-8d47-97c8c106add7",
+        "suno_url": "https://suno.com/song/cb1b62a7-2ff8-4b1e-8d47-97c8c106add7",
+        "created_at": "2026-12-25T14:35:34Z",
+        "duration_s": 95.52,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 166.7,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "male vocals",
+          "distorted vocals",
+          "bass instrument",
+          "kick drum",
+          "drum kit",
+          "happy hardcore",
+          "techno",
+          "eurobeat",
+          "energetic",
+          "aggressive",
+          "dramatic",
+          "E minor"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "```json\n{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless voice, chant, speech, shout, or other vocalization detected; the cue sounds instrumental.\"}\n```"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_transform": {
+    "title": "勇氣超人｜首次變身劇情",
+    "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, short transformation cue, rising trance build, one beat of silence, explosive power chord drop with hero riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. 15-second cue, precise energy build and release, not a full song.",
+    "ids": [
+      "a7c980c8-308a-47cb-9423-48379be41e51",
+      "2c42a4d8-8c75-4fea-b5fc-35564dffe1e0"
+    ],
+    "urls": [
+      "https://suno.com/song/a7c980c8-308a-47cb-9423-48379be41e51",
+      "https://suno.com/song/2c42a4d8-8c75-4fea-b5fc-35564dffe1e0"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:37Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 150,
+    "target_duration": "15 秒",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, short transformation cue, rising trance build, one beat of silence, explosive power chord drop with hero riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. 15-second cue, precise energy build and release, not a full song.",
+        "source_id": "a7c980c8-308a-47cb-9423-48379be41e51",
+        "suno_url": "https://suno.com/song/a7c980c8-308a-47cb-9423-48379be41e51",
+        "created_at": "2026-12-25T14:35:37Z",
+        "duration_s": 15.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 139.9,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "percussion",
+          "rock",
+          "pop",
+          "energetic",
+          "139 bpm",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds purely instrumental; no singing, wordless voice, chant, speech, or shout is audible.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, short transformation cue, rising trance build, one beat of silence, explosive power chord drop with hero riff, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. 15-second cue, precise energy build and release, not a full song.",
+        "source_id": "2c42a4d8-8c75-4fea-b5fc-35564dffe1e0",
+        "suno_url": "https://suno.com/song/2c42a4d8-8c75-4fea-b5fc-35564dffe1e0",
+        "created_at": "2026-12-25T14:35:37Z",
+        "duration_s": 15.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 140.2,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "song",
+          "percussion",
+          "rock",
+          "pop",
+          "energetic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless voice, chant, speech, or shout detected; the track sounds instrumental, with synth melodies and percussion.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_talk": {
+    "title": "勇氣超人｜劇情對話",
+    "prompt": "100 BPM, gentle clean guitar with soft trance arpeggio, warm conversation background, light and unobtrusive, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+      "229a6f5a-1f8c-4e73-a1b5-a89f27f625ef"
+    ],
+    "urls": [
+      "https://suno.com/song/2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+      "https://suno.com/song/229a6f5a-1f8c-4e73-a1b5-a89f27f625ef"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:57Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 100,
+    "target_duration": "60～120 秒循環",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "100 BPM, gentle clean guitar with soft trance arpeggio, warm conversation background, light and unobtrusive, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+        "suno_url": "https://suno.com/song/2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+        "created_at": "2026-12-25T14:35:57Z",
+        "duration_s": 99.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 101.6,
+        "key": "Eb major",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "belting",
+          "backing vocals",
+          "guitar",
+          "electronic",
+          "pop",
+          "rock",
+          "energetic",
+          "uplifting",
+          "epic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the track consists of electronic instrumentation and percussion.\"}"
+        }
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "100 BPM, gentle clean guitar with soft trance arpeggio, warm conversation background, light and unobtrusive, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "229a6f5a-1f8c-4e73-a1b5-a89f27f625ef",
+        "suno_url": "https://suno.com/song/229a6f5a-1f8c-4e73-a1b5-a89f27f625ef",
+        "created_at": "2026-12-25T14:35:57Z",
+        "duration_s": 94.44,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 100.5,
+        "key": "D major",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "guitar",
+          "pop rock",
+          "energetic",
+          "D major",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental, featuring electronic synth and percussion elements; no singing, wordless vocals, chant, speech, or shouts are audible.\"}"
+        }
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_victory": {
+    "title": "勇氣超人｜勝利短曲",
+    "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, six second victory fanfare, triumphant guitar lick, supersaw chord hit, clean ending, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the victory sting in first 6 seconds, resolve to silence at 6 seconds, no new section.",
+    "ids": [
+      "d1d2938f-109d-4c18-b1af-b9136a06b690",
+      "3ed583f1-355a-4ffe-9296-2ed494b94193"
+    ],
+    "urls": [
+      "https://suno.com/song/d1d2938f-109d-4c18-b1af-b9136a06b690",
+      "https://suno.com/song/3ed583f1-355a-4ffe-9296-2ed494b94193"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:59Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 150,
+    "target_duration": "6 秒",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, six second victory fanfare, triumphant guitar lick, supersaw chord hit, clean ending, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the victory sting in first 6 seconds, resolve to silence at 6 seconds, no new section.",
+        "source_id": "d1d2938f-109d-4c18-b1af-b9136a06b690",
+        "suno_url": "https://suno.com/song/d1d2938f-109d-4c18-b1af-b9136a06b690",
+        "created_at": "2026-12-25T14:35:59Z",
+        "duration_s": 14.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 140.3,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "drum kit",
+          "pop",
+          "rock",
+          "energetic",
+          "141 bpm",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the track is instrumental electronic music.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false,
+        "special_qa": "Yes—this sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves at about 0:06, so the probable cut is 0:00–0:06; resolution within the six-second target is clear."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 150 BPM, six second victory fanfare, triumphant guitar lick, supersaw chord hit, clean ending, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the victory sting in first 6 seconds, resolve to silence at 6 seconds, no new section.",
+        "source_id": "3ed583f1-355a-4ffe-9296-2ed494b94193",
+        "suno_url": "https://suno.com/song/3ed583f1-355a-4ffe-9296-2ed494b94193",
+        "created_at": "2026-12-25T14:35:59Z",
+        "duration_s": 12,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 148.8,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "belting",
+          "percussion",
+          "pop",
+          "energetic",
+          "150 bpm",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "automatic_tag_screen_only",
+          "human_voice": null
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false,
+        "special_qa": "Yes—it sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves clearly at about 0:04, within the 6-second target; a probable cut is around 0:04, allowing a brief tail if desired."
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_defeat": {
+    "title": "勇氣超人｜戰敗短曲",
+    "prompt": "90 BPM, four second defeat sting, guitar pitch dive, fading trance pad, slightly comic, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the defeat sting in first 4 seconds, resolve to silence at 4 seconds.",
+    "ids": [
+      "5bb08910-7403-4c89-bc8d-b5f7833ae2ad",
+      "ededc302-8d89-4814-ac60-b8e3a7a485d5"
+    ],
+    "urls": [
+      "https://suno.com/song/5bb08910-7403-4c89-bc8d-b5f7833ae2ad",
+      "https://suno.com/song/ededc302-8d89-4814-ac60-b8e3a7a485d5"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:35:59Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 90,
+    "target_duration": "4 秒",
+    "batch": "P1",
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "90 BPM, four second defeat sting, guitar pitch dive, fading trance pad, slightly comic, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the defeat sting in first 4 seconds, resolve to silence at 4 seconds.",
+        "source_id": "5bb08910-7403-4c89-bc8d-b5f7833ae2ad",
+        "suno_url": "https://suno.com/song/5bb08910-7403-4c89-bc8d-b5f7833ae2ad",
+        "created_at": "2026-12-25T14:35:59Z",
+        "duration_s": 14.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 89.6,
+        "key": "Db minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "guitar",
+          "rock",
+          "energetic",
+          "dramatic",
+          "C# minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization. The track sounds entirely instrumental, with synthesized percussion, bass, and lead melodies; no voice-like sound is clearly human.\"}"
+        },
+        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no human voice audible. The descending synth phrase resolves by about 0:03, so a probable cut region is around 0:03, within the 4-second target."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "90 BPM, four second defeat sting, guitar pitch dive, fading trance pad, slightly comic, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Fully articulate the defeat sting in first 4 seconds, resolve to silence at 4 seconds.",
+        "source_id": "ededc302-8d89-4814-ac60-b8e3a7a485d5",
+        "suno_url": "https://suno.com/song/ededc302-8d89-4814-ac60-b8e3a7a485d5",
+        "created_at": "2026-12-25T14:35:59Z",
+        "duration_s": 13.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 91.9,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "pop rock",
+          "energetic",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental, with electronic percussion, synthesizers, and guitar-like tones; no singing, speech, chant, shout, or wordless human vocalization is audible.\"}"
+        },
+        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no audible human voice. The phrase resolves within the 4-second target; the likely cut region is 0:02–0:03."
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_ending": {
+    "title": "勇氣超人｜結局過場",
+    "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 128 BPM, emotional ending, piano and clean guitar growing into uplifting melodic trance rock, sunrise, hopeful, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "e424edea-6b79-43c5-80c9-57685f57c626",
+      "64c0c996-c2ba-464b-ab8e-841a8e270138"
+    ],
+    "urls": [
+      "https://suno.com/song/e424edea-6b79-43c5-80c9-57685f57c626",
+      "https://suno.com/song/64c0c996-c2ba-464b-ab8e-841a8e270138"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:36:00Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 128,
+    "target_duration": "60～90 秒",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 128 BPM, emotional ending, piano and clean guitar growing into uplifting melodic trance rock, sunrise, hopeful, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "e424edea-6b79-43c5-80c9-57685f57c626",
+        "suno_url": "https://suno.com/song/e424edea-6b79-43c5-80c9-57685f57c626",
+        "created_at": "2026-12-25T14:36:00Z",
+        "duration_s": 80.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 136.6,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "percussion",
+          "electronic",
+          "energetic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocal, chant, speech, or shout; the track sounds instrumental, with synthesizers and percussion.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 128 BPM, emotional ending, piano and clean guitar growing into uplifting melodic trance rock, sunrise, hopeful, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "64c0c996-c2ba-464b-ab8e-841a8e270138",
+        "suno_url": "https://suno.com/song/64c0c996-c2ba-464b-ab8e-841a8e270138",
+        "created_at": "2026-12-25T14:36:00Z",
+        "duration_s": 80,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 138.1,
+        "key": "E minor",
+        "tempo_pass": false,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "drum kit",
+          "rock",
+          "pop",
+          "energetic",
+          "138 bpm",
+          "E minor",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental; no singing, wordless voice, chant, speech, or shout is audible.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_credits": {
+    "title": "勇氣超人｜製作名單",
+    "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 140 BPM, full celebratory rock trance anthem, extended guitar solo, uplifting chorus, end credits, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+    "ids": [
+      "566822be-2406-440c-acf6-d0af7b755f31",
+      "8d4b97cf-cbc0-49ce-ba90-ee7e79c05229"
+    ],
+    "urls": [
+      "https://suno.com/song/566822be-2406-440c-acf6-d0af7b755f31",
+      "https://suno.com/song/8d4b97cf-cbc0-49ce-ba90-ee7e79c05229"
+    ],
+    "pick": null,
+    "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
+    "created_at": "2026-12-25T14:36:31Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_bpm": 140,
+    "target_duration": "90～150 秒",
+    "batch": "P1",
+    "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+    "motif_verified": false,
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 140 BPM, full celebratory rock trance anthem, extended guitar solo, uplifting chorus, end credits, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "566822be-2406-440c-acf6-d0af7b755f31",
+        "suno_url": "https://suno.com/song/566822be-2406-440c-acf6-d0af7b755f31",
+        "created_at": "2026-12-25T14:36:31Z",
+        "duration_s": 129.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 140.1,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "drum kit",
+          "rock",
+          "electronic",
+          "energetic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"Full-track listening indicates only instrumental synthesizer, electronic percussion, and guitar-like timbres; no singing, wordless voice, chant, speech, shout, or other vocalization is audible.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Recompose a new original game score retaining the referenced original title's identifiable four-bar hero motif only; use a new instrumentation and arrangement. 140 BPM, full celebratory rock trance anthem, extended guitar solo, uplifting chorus, end credits, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths, instrumental, no vocals, original instrumental music, no spoken words, human singing, shouting, vocal chops or choir voices. Keep the requested BPM exact and steady. Distinct groove and lead instrument, clean loop-friendly section.",
+        "source_id": "8d4b97cf-cbc0-49ce-ba90-ee7e79c05229",
+        "suno_url": "https://suno.com/song/8d4b97cf-cbc0-49ce-ba90-ee7e79c05229",
+        "created_at": "2026-12-25T14:36:31Z",
+        "duration_s": 122.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "bpm": 140.4,
+        "key": "E minor",
+        "tempo_pass": true,
+        "automatic_tags": [
+          "song",
+          "vocals",
+          "belting",
+          "percussion",
+          "rock",
+          "pop",
+          "electronic",
+          "energetic",
+          "produced audio"
+        ],
+        "voice_check": {
+          "status": "Suno listening agent",
+          "human_voice": false,
+          "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the track sounds entirely instrumental, with synthesized electronic elements and percussion.\"}"
+        },
+        "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
+        "motif_verified": false
+      }
+    ],
+    "selected_edit": null
   }
 }
