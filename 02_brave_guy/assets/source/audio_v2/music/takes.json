@@ -1,0 +1,233 @@
+{
+  "bgm_title": {
+    "title": "勇氣超人｜勇氣主題・標題選單",
+    "prompt": "138 BPM, anime heroic title theme, bright trance arpeggio intro, soaring original lead guitar hook, confident mid-tempo rock drums, uplifting supersaw chorus, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths. Original memorable four-bar hero riff after eight bars, developed into a soaring chorus, E minor and G major, 4/4, energetic clean start, loop-friendly complete 60–120 sec arrangement, instrumental, no vocals",
+    "negative_style": "vocals, lyrics, singing, chants, spoken word, shouts, samples of existing songs, slow cinematic intro, ambient outro",
+    "ids": [
+      "8fc0b16e-fddb-4581-b847-8fe148a45e6c",
+      "be31e6e0-d972-481b-8bf1-41adf636a16d"
+    ],
+    "urls": [
+      "https://suno.com/song/8fc0b16e-fddb-4581-b847-8fe148a45e6c",
+      "https://suno.com/song/be31e6e0-d972-481b-8bf1-41adf636a16d"
+    ],
+    "pick": null,
+    "model": "Suno v6.1",
+    "created_at": "2026-12-25T13:56:08Z",
+    "target_bpm": 138,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 93.48,
+        "bpm": 139.1,
+        "key": "E minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "song",
+          "trance",
+          "energetic",
+          "produced audio"
+        ],
+        "qa": "Suno listening check: voice-like synth not human; 23–46s candidate passage; no verified seam.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 94.92,
+        "bpm": 138.6,
+        "key": "E minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "electronic",
+          "energetic",
+          "138 bpm",
+          "E minor",
+          "produced audio"
+        ],
+        "qa": "Suno listening check: no human voice, strong repeated riff; no verified seam.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_stage_1_1": {
+    "title": "勇氣超人｜第一關・教學大樓長廊",
+    "prompt": "145 BPM, bright pop-punk guitar riffs over offbeat trance bass, school corridor chase, cheerful and fiery, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths. Syncopated pop-punk snare and energetic offbeat bass, rhythm guitar leads and synth responds; playful independent original hook, avoid repetitive four-on-the-floor rhythm, E minor / G major. Seamless-loop-friendly 60–120 second arrangement, instrumental, no vocals",
+    "negative_style": "vocals, lyrics, singing, chants, spoken word, shouts, samples of existing songs, slow cinematic intro, ambient outro",
+    "ids": [
+      "49541ac8-ee68-476d-93b2-41ecae27901a",
+      "fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715"
+    ],
+    "urls": [
+      "https://suno.com/song/49541ac8-ee68-476d-93b2-41ecae27901a",
+      "https://suno.com/song/fbcaf41c-32b3-4aaa-a7da-1ac8a2ce4715"
+    ],
+    "pick": null,
+    "model": "Suno v6.1",
+    "created_at": "2026-12-25T13:56:22Z",
+    "target_bpm": 145,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 96,
+        "bpm": 149.8,
+        "key": "E minor",
+        "tempo_pass": false,
+        "source_status": "complete",
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "guitar",
+          "electronic",
+          "rock",
+          "happy hardcore",
+          "energetic",
+          "E minor",
+          "produced audio"
+        ],
+        "qa": "149.8 BPM exceeds ±3; reject tempo, needs re-generation approval.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 98,
+        "bpm": 148.1,
+        "key": "E minor",
+        "tempo_pass": false,
+        "source_status": "complete",
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "happy hardcore",
+          "rock",
+          "energetic",
+          "E minor"
+        ],
+        "qa": "148.1 BPM exceeds ±3 by 0.1; hold, needs new generation or explicit tolerance waiver.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_boss": {
+    "title": "勇氣超人｜一般魔王・威壓",
+    "prompt": "150 BPM, heavy palm-muted metal riffs, acid trance bassline, menacing boss battle, double kick bursts, dark stabs, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths. Threatening low guitar riff, galloping kick and tom accents, acidic resonant lead, dynamic builds and releases; E minor, tight loop-friendly 60–120 second form, instrumental, no vocals",
+    "negative_style": "vocals, lyrics, singing, chants, spoken word, shouts, samples of existing songs, slow cinematic intro, ambient outro",
+    "ids": [
+      "14c48863-86e4-4d41-8cf6-adae931ca60b",
+      "96dc1304-9788-43e6-bb26-9bec86d96f38"
+    ],
+    "urls": [
+      "https://suno.com/song/14c48863-86e4-4d41-8cf6-adae931ca60b",
+      "https://suno.com/song/96dc1304-9788-43e6-bb26-9bec86d96f38"
+    ],
+    "pick": null,
+    "model": "Suno v6.1",
+    "created_at": "2026-12-25T13:56:23Z",
+    "target_bpm": 150,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 99.6,
+        "bpm": 150,
+        "key": "G minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "bass instrument",
+          "trance",
+          "techno",
+          "power metal",
+          "energetic",
+          "aggressive",
+          "G minor"
+        ],
+        "qa": "Suno listening check: no human voice, 150 BPM, guitar and trance; no verified seam.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 95.56,
+        "bpm": 149,
+        "key": "G minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "instrumental",
+          "no voice",
+          "trance",
+          "techno",
+          "hard trance",
+          "energetic",
+          "150 bpm",
+          "G minor"
+        ],
+        "qa": "Tag analysis no voice; human listening and loop still pending.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  },
+  "bgm_brave": {
+    "title": "勇氣超人｜變身戰鬥・勇氣爆發",
+    "prompt": "160 BPM, epic power metal fused with uplifting trance, twin lead guitars, massive supersaw, double kick, victorious transformation anthem, hot-blooded rock and trance fusion, distorted electric guitars, live drums, supersaw synths. Highest energy in the game, original twin harmonized guitar hook with G major / E minor lift, rapid live double kick and rolling sub bass, soaring bright supersaw wall and triumphant crescendo. Tight intro and loop-friendly 60–120 second arrangement, instrumental, no vocals",
+    "negative_style": "vocals, lyrics, singing, chants, spoken word, shouts, samples of existing songs, slow cinematic intro, ambient outro",
+    "ids": [
+      "1795f56a-c447-44db-8ea8-948eb17b011a",
+      "6671090c-2046-4e48-85f2-9e5e1999fc7a"
+    ],
+    "urls": [
+      "https://suno.com/song/1795f56a-c447-44db-8ea8-948eb17b011a",
+      "https://suno.com/song/6671090c-2046-4e48-85f2-9e5e1999fc7a"
+    ],
+    "pick": null,
+    "model": "Suno v6.1",
+    "created_at": "2026-12-25T13:56:24Z",
+    "target_bpm": 160,
+    "takes": [
+      {
+        "version": "A",
+        "duration_s": 98.4,
+        "bpm": 160.1,
+        "key": "E minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "song",
+          "happy hardcore",
+          "eurobeat",
+          "rock",
+          "energetic",
+          "produced audio"
+        ],
+        "qa": "Suno listening check: voice-like instruments, no actual vocals, 160.1 BPM; candidate.",
+        "downloaded": false
+      },
+      {
+        "version": "B",
+        "duration_s": 97.2,
+        "bpm": 162,
+        "key": "G minor",
+        "tempo_pass": true,
+        "source_status": "complete",
+        "automatic_tags": [
+          "song",
+          "female vocals",
+          "electronic",
+          "eurobeat",
+          "energetic"
+        ],
+        "qa": "Suno listening check: voice-like instruments, no actual vocals; automatic tag flags voice, verify through actual playback before use.",
+        "downloaded": false
+      }
+    ],
+    "selected_edit": null
+  }
+}
