@@ -1,0 +1,145 @@
+{
+  "dimensions": [
+    780,
+    1688
+  ],
+  "only_change_bbox_raw": [
+    0,
+    88,
+    780,
+    166
+  ],
+  "outside_pixels_checked": 1255800,
+  "outside_changed_pixels": 0,
+  "inside_changed_pixels": 60569,
+  "original_labels": [
+    "驛站",
+    "金幣 0",
+    "星石 0",
+    "里程券 0"
+  ],
+  "labels_css_px": [
+    18,
+    12,
+    12,
+    12
+  ],
+  "currency_value_css_px": 16,
+  "icons": [
+    {
+      "icon": "waystation",
+      "label": "驛站",
+      "source_cut": [
+        0,
+        0,
+        623,
+        724
+      ],
+      "alpha_bbox": [
+        85,
+        117,
+        603,
+        592
+      ],
+      "dest_bbox_in_strip": [
+        12,
+        8,
+        80,
+        70
+      ],
+      "display_css": [
+        34.0,
+        31.0
+      ]
+    },
+    {
+      "icon": "coins",
+      "label": "金幣",
+      "source_cut": [
+        623,
+        0,
+        1115,
+        724
+      ],
+      "alpha_bbox": [
+        26,
+        157,
+        467,
+        579
+      ],
+      "dest_bbox_in_strip": [
+        225,
+        11,
+        282,
+        66
+      ],
+      "display_css": [
+        28.5,
+        27.5
+      ]
+    },
+    {
+      "icon": "star_crystal",
+      "label": "星石",
+      "source_cut": [
+        1115,
+        0,
+        1577,
+        724
+      ],
+      "alpha_bbox": [
+        33,
+        128,
+        419,
+        584
+      ],
+      "dest_bbox_in_strip": [
+        411,
+        11,
+        458,
+        66
+      ],
+      "display_css": [
+        23.5,
+        27.5
+      ]
+    },
+    {
+      "icon": "mileage_ticket",
+      "label": "里程券",
+      "source_cut": [
+        1577,
+        0,
+        2172,
+        724
+      ],
+      "alpha_bbox": [
+        29,
+        166,
+        549,
+        546
+      ],
+      "dest_bbox_in_strip": [
+        586,
+        12,
+        659,
+        65
+      ],
+      "display_css": [
+        36.5,
+        26.5
+      ]
+    }
+  ],
+  "source_alpha_range": [
+    0,
+    255
+  ],
+  "clean_sheet_size": [
+    2172,
+    724
+  ],
+  "clean_sheet_fully_transparent_pixels": 1025449,
+  "total_sheet_pixels": 1572528,
+  "all_other_hud_and_nav": "pixel-identical V5"
+}
