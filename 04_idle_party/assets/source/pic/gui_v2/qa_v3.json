@@ -1,0 +1,37 @@
+{
+  "dimensions": [
+    780,
+    1688
+  ],
+  "change_bounds_raw": [
+    0,
+    1082,
+    780,
+    1202
+  ],
+  "outside_changed_pixels": 0,
+  "inside_changed_pixels": 92438,
+  "outside_pixels_checked": 1223040,
+  "pause_bbox_raw": [
+    572,
+    1083,
+    766,
+    1171
+  ],
+  "pause_css": [
+    97,
+    44
+  ],
+  "smallest_label_nominal_css": 12,
+  "pause_label_css": 16,
+  "functional_inventory": [
+    "行進里程 23 m",
+    "下個小關 29 m",
+    "首通獎勵",
+    "里程碑才給里程券",
+    "首通 200 m 解鎖自動；現可選留招或手動。",
+    "暫停"
+  ],
+  "nav_exact_match": true,
+  "characters_and_cards_preserved": "Outside 120 px strip pixel exact."
+}
