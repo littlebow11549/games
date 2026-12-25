@@ -1,4 +1,4 @@
-// 共鳴技變身：大招放完後化為山海守護獸。普攻改為貫穿光波，技能改為環場掃射，共鳴值條倒數剩餘時間。
+// 共鳴技變身：大招放完後化為山海守護獸。普攻與技能依角色定位更換（resonance.json beastForm.kits），共鳴值條倒數剩餘時間。
 // 有模型的守護獸直接換身；其餘以守護靈原畫附身，模型到位後在 MODELS 補一行即可。
 import * as THREE from 'three';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
@@ -60,7 +60,8 @@ export class BeastForm {
     this.stop(); this.warm(h.id);
     this.hero = h; this.left = this.cfg.sec; this.age = 0; this.bank = this.g.evaluating ? 0 : this.g.meter; this.combo = 0; this.busy = 0; this.act = null;
     const tap = h.def.skills.find((s) => s.slot === 'tap'); if (tap) h.cds[tap.id] = 0;
-    this.g.hud?.toast(t('hud.beastForm'));
+    this.spin = null; this.jobs.length = 0;
+    this.g.hud?.toast(t(`hud.beastForm.${h.id}`));
   }
   stop() {
     const h = this.hero; if (!h) return;
@@ -76,43 +77,116 @@ export class BeastForm {
   }
 
   mouth() { const h = this.hero, m = MODELS[h.id]?.mouth ?? [2.5, .6]; return { x: h.x + h.face.x * m[1], y: m[0], z: h.z + h.face.z * m[1] }; }
-  strike(f, dmg, dir, heavy) {
-    const p = this.g.party, dealt = p.dealDamage(f, dmg, { skill: true, ult: true, beast: true, dir, knock: heavy ? 5 : 2, heavy });
+  strike(f, dmg, dir, heavy, o = {}) {
+    const p = this.g.party, dealt = p.dealDamage(f, dmg, { skill: true, ult: true, beast: true, dir, knock: heavy ? 5 : 2, heavy, ...o });
     if (dealt > 0) this.g.fx?.ink?.hit?.(this.hero.id, f, dir, heavy);
   }
 
-  /** 貫穿光波：沿面向一整條，路上的敵人都命中；第三下加粗。 */
+  // ---------- 普攻：依角色定位 ----------
   attack() {
-    const p = this.g.party, h = this.hero, w = this.cfg.wave, heavy = ++this.combo % 3 === 0;
-    const foe = p.nearest(h, w.len); if (foe) h.face = normalize(foe.x - h.x, foe.z - h.z);
+    const p = this.g.party, h = this.hero, a = this.kit.attack, heavy = ++this.combo % 3 === 0;
+    const foe = p.nearest(h, a.len ?? a.range ?? a.r + 2); if (foe) h.face = normalize(foe.x - h.x, foe.z - h.z);
     if (!Math.hypot(h.face.x, h.face.z)) h.face = { x: 0, z: 1 };
-    p.atkLock = heavy ? w.heavySec : w.sec; this.pose(heavy ? 'heavy' : 'wave', p.atkLock);
-    const shape = { shape: 'rect', len: w.len, w: heavy ? w.heavyWidth : w.width }, dir = { ...h.face };
-    for (const f of [...this.g.foes]) if (!f.dead && hitShape(shape, h, dir, f, f.radius)) this.strike(f, heavy ? w.heavyDmg : w.dmg, dir, heavy);
-    const ink = this.g.fx?.ink, a = this.mouth();
-    if (ink && !this.g.reduceMotion) ink.lightWave(inkPal(h.id), a, dir, w.len, heavy);
-    else this.g.fx?.disc(h.x + dir.x * w.len / 2, h.z + dir.z * w.len / 2, shape.w, h.color, .2);
+    p.atkLock = heavy ? a.heavySec : a.sec; this.pose(heavy ? 'heavy' : 'wave', p.atkLock);
+    this[a.kind](a, heavy, foe);
     this.g.shake(heavy ? .4 : .16); this.g.audio?.play('sfx_hero_atk_heavy', { vol: heavy ? .95 : .6, pitch: heavy ? -2 : 3 });
   }
+  /** 貫穿光波：一條或數條扇形，同一次攻擊每個敵人只中一下。bind 會定住敵人。 */
+  wave(a, heavy) {
+    const h = this.hero, ink = this.ink, m = this.mouth(), yaw = Math.atan2(h.face.x, h.face.z), n = a.count ?? 1, width = heavy ? a.heavyWidth : a.width, seen = new Set();
+    for (let i = 0; i < n; i++) {
+      const t = yaw + (n > 1 ? (i / (n - 1) - .5) * a.arc * Math.PI / 180 : 0), dir = { x: Math.sin(t), z: Math.cos(t) };
+      for (const f of [...this.g.foes]) if (!f.dead && !seen.has(f) && hitShape({ shape: 'rect', len: a.len, w: width }, h, dir, f, f.radius)) {
+        seen.add(f); this.strike(f, heavy ? a.heavyDmg : a.dmg, dir, heavy, a.knock ? { knock: a.knock } : {}); if (a.bind && !f.dead) f.bindLight?.(a.bind, a.bindGap);
+      }
+      if (ink) ink.lightWave(this.pal, m, dir, a.len, heavy, n > 1 ? .62 : 1); else this.g.fx?.disc(h.x + dir.x * a.len / 2, h.z + dir.z * a.len / 2, width, h.color, .2);
+    }
+  }
+  /** 連鎖雷：由最近的敵人一路跳到下一個，傷害遞減並短暫暈眩。 */
+  chain(a, heavy, first) {
+    const m = this.mouth(), ink = this.ink, seen = new Set(); let from = { x: m.x, y: m.y, z: m.z }, f = first, dmg = a.dmg;
+    if (!f) { ink?.bolt('volt', [m.x, m.y, m.z], [m.x + this.hero.face.x * 6, .3, m.z + this.hero.face.z * 6], { w: 1, thick: .06, life: .26 }); return; }
+    for (let i = 0; f && i < (heavy ? a.heavyJumps : a.jumps); i++) {
+      seen.add(f); const to = { x: f.x, y: 1, z: f.z };
+      ink?.bolt('volt', [from.x, from.y, from.z], [to.x, to.y, to.z], { w: 1.1, thick: .08, at: i * .03, life: .34, n: 9 }); ink?.star('volt', to.x, 1, to.z, .9, { at: i * .03 });
+      this.strike(f, dmg, normalize(to.x - from.x, to.z - from.z), heavy && !i, { stun: a.stun }); dmg *= a.decay; from = to; f = null; let best = a.hop;
+      for (const o of this.g.foes) { const d = Math.hypot(o.x - to.x, o.z - to.z); if (!o.dead && !seen.has(o) && d < best) { best = d; f = o; } }
+    }
+  }
+  /** 狐火追蹤：飛向最近的數名敵人，命中時替全隊補血。 */
+  foxfire(a, heavy) {
+    const h = this.hero, m = this.mouth(), ink = this.ink, n = heavy ? a.heavyOrbs : a.orbs;
+    const list = this.g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= a.range).sort((x, y) => Math.hypot(x.x - h.x, x.z - h.z) - Math.hypot(y.x - h.x, y.z - h.z));
+    if (heavy) ink?.tails(h.x, h.z, 9, 3.4, { life: .6 });
+    for (let i = 0; i < Math.min(n, list.length); i++) {
+      const f = list[i], at = i * .04;
+      ink?.wisp(this.pal, m, f, .2, at);
+      this.later(at + .2, () => { if (f.dead) return; this.strike(f, heavy ? a.heavyDmg : a.dmg, normalize(f.x - h.x, f.z - h.z), heavy); this.mend(a.healPct); });
+    }
+    if (!list.length) ink?.wisp(this.pal, m, { x: h.x + h.face.x * 7, z: h.z + h.face.z * 7 }, .3, 0);
+  }
+  /** 震地：以自己為中心的近身範圍。 */
+  quake(a, heavy) {
+    const h = this.hero, r = heavy ? a.heavyR : a.r;
+    this.area(r, heavy ? a.heavyDmg : a.dmg, heavy, { stun: a.stun }); if (this.ink) this.ink.quake(h.x, h.z, r, heavy); else this.g.fx?.ring(h.x, h.z, r, h.color);
+  }
 
-  /** 環場掃射：光束轉一整圈，掃到誰就打到誰。 */
-  sweep() {
-    const p = this.g.party, h = this.hero, s = this.cfg.sweep, tap = h.def.skills.find((x) => x.slot === 'tap');
+  // ---------- 技能：依角色定位 ----------
+  skill() {
+    const p = this.g.party, h = this.hero, s = this.kit.skill, tap = h.def.skills.find((x) => x.slot === 'tap');
     if ((h.cds[tap?.id] ?? 0) > 0 || this.busy > 0) return false;
     if (tap) h.cds[tap.id] = s.cd;
-    this.busy = s.sec; p.atkLock = s.sec; p.iframe = Math.max(p.iframe, s.sec); this.pose('sweep', s.sec);
-    const from = Math.atan2(h.face.x, h.face.z) - .5;
-    for (const f of this.g.foes) {
-      if (f.dead || Math.hypot(f.x - h.x, f.z - h.z) > s.r + f.radius) continue;
-      const turn = ((Math.atan2(f.x - h.x, f.z - h.z) - from) % TAU + TAU) % TAU;
-      this.jobs.push({ at: turn / TAU * s.sec, f });
-    }
-    this.spin = { from, t: 0 };
-    const ink = this.g.fx?.ink;
-    if (ink && !this.g.reduceMotion) ink.sweepStart(inkPal(h.id), h.x, h.z, s.sec); else this.g.fx?.ring(h.x, h.z, s.r * .6, h.color);
+    this.busy = p.atkLock = s.sec; p.iframe = Math.max(p.iframe, s.sec); this.pose('sweep', s.sec);
+    this[s.kind](s, h);
+    if (!this.ink) this.g.fx?.ring(h.x, h.z, Math.min(6, s.r ?? 6), h.color);
     this.g.shake(.5); this.g.audio?.play('sfx_hero_atk_heavy', { vol: 1, pitch: -5 });
     return true;
   }
+  /** 畢方：光束轉一整圈，掃到誰就打到誰。 */
+  sweep(s, h) {
+    const from = Math.atan2(h.face.x, h.face.z) - .5;
+    for (const f of this.inside(s.r)) this.later(((Math.atan2(f.x - h.x, f.z - h.z) - from) % TAU + TAU) % TAU / TAU * s.sec, () => { if (!f.dead) this.strike(f, s.dmg, normalize(f.x - h.x, f.z - h.z), true); });
+    this.spin = { from, t: 0, sec: s.sec, r: s.r }; this.ink?.sweepStart(this.pal, h.x, h.z, s.sec);
+  }
+  /** 夔：一足踏地，數輪落雷打遍全場並暈眩。 */
+  storm(s, h) {
+    this.ink?.stomp(h.x, h.z, s.sec);
+    for (let k = 0; k < s.rounds; k++) this.later(.12 + k * (s.sec - .15) / s.rounds, () => {
+      const list = this.inside(s.r); this.ink?.stormRound(h.x, h.z, list, k);
+      for (const f of list) this.strike(f, s.dmg, normalize(f.x - h.x, f.z - h.z), k === s.rounds - 1, { stun: s.stun });
+    });
+  }
+  /** 九尾：全隊回血、解除負面狀態並壓低失控度，狐火逼退身邊的敵人。 */
+  sanctuary(s, h) {
+    this.ink?.sanctuary(h.x, h.z, s.r);
+    this.mend(s.healPct, true); for (const o of this.g.party.heroes) o.dot = null; this.g.overdrive?.purify(s.purify);
+    this.later(.2, () => this.area(s.r, s.dmg, false, { knock: 8 }));
+  }
+  /** 燭龍：閉眼成夜，全場敵人停頓後變慢；睜眼時護盾罩住全隊。 */
+  night(s, h) {
+    this.ink?.nightfall(h.x, h.z, s.sec);
+    for (const f of this.inside(s.r)) { this.strike(f, s.dmg, normalize(f.x - h.x, f.z - h.z), false, { stun: s.stun }); f.wet = Math.max(f.wet ?? 0, s.slowSec); f.wetSlow = s.slow; }
+    this.later(s.sec * .7, () => this.guard(s));
+  }
+  /** 文鰩：寬幅海嘯往前推，把整排敵人沖走。 */
+  tsunami(s, h) {
+    const dir = { ...h.face }; this.ink?.tide(h.x, h.z, dir, s.len, s.width);
+    for (const f of [...this.g.foes]) if (!f.dead && hitShape({ shape: 'rect', len: s.len, w: s.width }, h, dir, f, f.radius)) {
+      const d = Math.max(0, (f.x - h.x) * dir.x + (f.z - h.z) * dir.z); this.later(d / s.len * s.sec, () => { if (!f.dead) this.strike(f, s.dmg, dir, true, { knock: s.knock }); });
+    }
+  }
+  /** 旋龜：厚護盾加大範圍震暈。 */
+  bulwark(s, h) { this.guard(s); this.ink?.quake(h.x, h.z, s.r, true); this.area(s.r, s.dmg, true, { stun: s.stun }); }
+
+  // ---------- 共用 ----------
+  get kit() { return this.cfg.kits[this.hero.id]; }
+  get pal() { return inkPal(this.hero.id); }
+  get ink() { return this.g.reduceMotion ? null : this.g.fx?.ink ?? null; }
+  later(at, run) { this.jobs.push({ at: this.age + at, run }); }
+  inside(r) { const h = this.hero; return this.g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= r + f.radius); }
+  area(r, dmg, heavy, o) { const h = this.hero; for (const f of this.inside(r)) this.strike(f, dmg, normalize(f.x - h.x, f.z - h.z), heavy, o); }
+  mend(pct, show = false) { const p = this.g.party; for (const o of p.heroes) if (o.alive) { p.heal(o, o.maxHp * pct); if (show && o === this.hero) this.ink?.mended(o); } }
+  guard(s) { const h = this.hero; this.g.party.barrier = { hp: h.maxHp * s.absorb * (this.g.bless?.healMul() ?? 1), sec: s.shieldSec }; this.g.fx?.ring(h.x, h.z, 2, h.color, .5); }
 
   pose(name, sec) { this.act = { name, sec, t: sec }; const b = this.bodies.get(this.hero.id); if (b) b.now = null; }
   animate(body, dt) {
@@ -135,13 +209,11 @@ export class BeastForm {
     this.age += dt; this.left -= dt; this.busy -= dt;
     if (!g.evaluating) g.meter = Math.max(0, this.left / this.cfg.sec * 100);
     if (this.spin) {
-      const s = this.cfg.sweep, before = this.spin.t; this.spin.t += dt;
-      const angle = (t) => this.spin.from + Math.min(1, t / s.sec) * TAU, now = angle(this.spin.t);
-      h.face = { x: Math.sin(now), z: Math.cos(now) };
-      if (g.fx?.ink && !g.reduceMotion) g.fx.ink.sweepRays(inkPal(h.id), h.x, this.mouth().y, h.z, angle(before), now, s.r);
-      for (const j of this.jobs) if (!j.done && this.spin.t >= j.at) { j.done = true; if (!j.f.dead) this.strike(j.f, s.dmg, normalize(j.f.x - h.x, j.f.z - h.z), true); if (!this.hero) return; }
-      if (this.spin.t >= s.sec) { this.spin = null; this.jobs.length = 0; }
+      const s = this.spin, angle = (t) => s.from + Math.min(1, t / s.sec) * TAU, before = angle(s.t), now = angle(s.t += dt);
+      h.face = { x: Math.sin(now), z: Math.cos(now) }; this.ink?.sweepRays(this.pal, h.x, this.mouth().y, h.z, before, now, s.r);
+      if (s.t >= s.sec) this.spin = null;
     }
+    for (const j of this.jobs.filter((x) => x.at <= this.age)) { this.jobs.splice(this.jobs.indexOf(j), 1); j.run(); if (this.hero !== h) return; }
     const body = this.bodies.get(h.id), swap = body?.ready && body.kind === 'model';
     h.mesh.visible = !swap;
     if (body?.ready) {
@@ -153,8 +225,8 @@ export class BeastForm {
         body.root.scale.setScalar(this.act ? 1.06 : 1); body.mat.uniforms.k.value = grow * fade; body.mat.uniforms.time.value = this.age;
       }
     }
-    const ink = g.fx?.ink;
-    if (ink && !g.reduceMotion && (this.puff = (this.puff ?? 0) - dt) <= 0) { this.puff = .22; ink.motes(inkPal(h.id), h.x, h.z, 1.6, 3, { rise: 2.2 }); }
+    const ink = this.ink;
+    if (ink && (this.puff = (this.puff ?? 0) - dt) <= 0) { this.puff = .22; ink.motes(inkPal(h.id), h.x, h.z, 1.6, 3, { rise: 2.2 }); }
     if (this.left <= 0) this.end();
   }
 }
