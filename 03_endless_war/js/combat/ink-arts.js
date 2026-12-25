@@ -158,6 +158,81 @@ export class InkArts extends InkFx {
     for (let i = 0; i < 4; i++) this.add(INK.FLAME, pal, { x: a.x, y: a.y, z: a.z, vx, vy: vy + i * .4, vz, size: .75 - i * .12, grow: [.8, 1.1], life: t, at: at + i * .025, step: 24, bias: 2 });
     this.star(pal, f.x, 1, f.z, 1.2, { at: at + t, n: 9 }); this.ring(pal, f.x, f.z, 1.2, { at: at + t, life: .35 });
   }
+  // ---------- 敵方：毒池與自爆蓄力 ----------
+  pool(x, z, r, life) {
+    if (this.reduce()) return false;
+    this.add(INK.POOL, 'venom', { x, y: .06, z, size: r / .8, life }); this.ring('venom', x, z, r * 1.1, { life: .34 }); this.sparks('venom', x, .3, z, 7, 4.5, { up: 1.3 });
+    const at = { x, z, vx: 0, vz: 0, gone: false };
+    this.field({ on: at, life: life * .7, every: .11, emit: () => this.motes('venom', x, z, r * .7, 1, { spread: 0, rise: .6 }) });
+    return true;
+  }
+  /** 自爆蓄力：光絲由四周吸向身體，核心越縮越亮。on 會移動；回傳可提前取消的把手。 */
+  fuse(foe, sec) {
+    if (this.reduce()) return null;
+    const on = { get x() { return foe.x; }, get z() { return foe.z; }, vx: 0, vz: 0, gone: false };
+    this.add(INK.STAR, 'foe', { on, x: foe.x, y: 1, z: foe.z, size: 1.5, grow: [.25, 1.1], life: sec, hold: .14, misc: [13, 0, 0, 0], spin: 5, bias: 1.4 });
+    this.field({ on, life: Math.max(.1, sec - .12), every: .028, emit: (f) => {
+      const a = this.rnd() * TAU, d = this.span(1.7, 2.6), t = this.span(.3, .42) * (1.2 - .5 * f.age / f.life), y = this.span(.2, 1.9);
+      this.add(INK.SHARD, 'foe', { x: foe.x + Math.sin(a) * d, y, z: foe.z + Math.cos(a) * d, vx: -Math.sin(a) * d / t, vz: -Math.cos(a) * d / t, vy: (1 - y) / t, w: .15, h: 1.15, along: true, life: t });
+    } });
+    for (let i = 0; i < 3; i++) this.add(INK.RING, 'foe', { on, x: foe.x, y: .07, z: foe.z, size: 2.1, grow: [1.3, .35], life: sec / 3, at: i * sec / 3, misc: [.12, 0, 0, 0] });
+    return { remove: () => { on.gone = true; } };
+  }
+
+  // ---------- 祝福 ----------
+  /** 蹄波。 */
+  hoof(pal, x, z, r) {
+    if (this.reduce()) return;
+    this.crack(pal, x, z, r * .8, { n: 7, life: .8 }); this.ring(pal, x, z, r, { life: .42 }); this.ring(pal, x, z, r * .6, { at: .06, life: .34 }); this.sparks(pal, x, .3, z, 8, 5.5);
+  }
+  /** 落石：delay 秒後落地。 */
+  meteor(x, z, r, delay) {
+    if (this.reduce()) return;
+    const t = .22, h = 7, at = Math.max(0, delay - t);
+    this.add(INK.LANCE, 'earth', { x: x - .8, y: h, z: z - 1.6, axis: [.35, -2.6, .6], vx: .8 / t, vy: (2.4 - h) / t, vz: 1.6 / t, w: .5, life: t + .06, at, bias: 2 });
+    this.star('earth', x, .5, z, r, { at: delay, n: 13 }); this.crack('earth', x, z, r, { at: delay, life: .9 }); this.ring('earth', x, z, r * 1.15, { at: delay, life: .4 });
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + this.rnd(); this.add(INK.SHARD, 'earth', { x, y: .4, z, vx: Math.sin(a) * 4, vz: Math.cos(a) * 4, vy: this.span(3, 5), g: 14, w: .1, h: .7, along: true, life: .45, at: delay }); }
+  }
+  /** 投石路線：石柱沿途依序竄起。 */
+  stones(a, b) {
+    if (this.reduce()) return;
+    const n = Math.max(3, Math.min(9, Math.round(Math.hypot(b.x - a.x, b.z - a.z) / .9)));
+    for (let i = 0; i <= n; i++) { const k = i / n, x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k, at = k * .16; this.pillar('earth', x, z, 1.5 + this.rnd() * .6, .36, { at, life: .42 }); this.crack('earth', x, z, .8, { at, n: 5, life: .7 }); }
+    this.star('earth', b.x, .8, b.z, 1.1, { at: .16 });
+  }
+  /** 水脊：沿線湧起的細浪，持續 sec 秒。 */
+  ridge(a, b, sec) {
+    if (this.reduce()) return null;
+    let step = this.rnd();
+    const on = { x: 0, z: 0, gone: false }, L = Math.hypot(b.x - a.x, b.z - a.z), line = (k, life, at = 0) => {
+      const x = a.x + (b.x - a.x) * k, z = a.z + (b.z - a.z) * k;
+      this.add(INK.SPLASH, 'water', { x, y: .42, z, w: this.span(.42, .62), h: this.span(.5, .78), life, at });
+    };
+    const n = Math.round(L * 1.7); for (let i = 0; i <= n; i++) line(i / n, .6, Math.abs(i / n - .5) * .22);
+    this.field({ on, life: sec - .4, every: .3 / Math.max(4, L), emit: () => line((step += .618) % 1, this.span(.45, .65)) });
+    this.field({ on, life: sec - .3, every: .16, emit: () => { const k = this.rnd(); this.motes('water', a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k, .4, 1, { spread: 0, rise: .7 }); } });
+    return { remove: () => { on.gone = true; } };
+  }
+  /** 五羽齊亮：五色羽繞身一圈後收束。 */
+  plumes(h) {
+    if (this.reduce()) return;
+    ['fire', 'light', 'jade', 'water', 'night'].forEach((pal, i) => this.add(INK.FEATHER, pal, { on: h, orbit: { a: i / 5 * TAU, r: 1.05, w: 3.2 }, x: h.x, y: .3, z: h.z, axis: [0, 1.7, 0], w: .34, life: 1.2, at: i * .05, misc: [.25, 5, 0, 0] }));
+    this.star('light', h.x, 1.1, h.z, 1.4, { n: 15, life: .3 }); this.ring('light', h.x, h.z, 1.8, { life: .5 });
+  }
+  /** 免死與復活：光柱、展羽與外擴光環。 */
+  rebirth(pal, h) {
+    if (this.reduce()) return;
+    this.dim(.5, .3, .4); this.pillar(pal, h.x, h.z, 4.5, 1.1, { life: .9 }); this.ring(pal, h.x, h.z, 3, { life: .7 }); this.ring('light', h.x, h.z, 1.8, { at: .1, life: .6 }); this.star('light', h.x, 1.1, h.z, 2, { life: .34, n: 17 });
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) this.add(INK.FEATHER, pal, { x: h.x + s * .15, y: .7 + i * .16, z: h.z, axis: [s * (1.9 - i * .22), .5 + i * .5, -.3], w: .42, life: .95, at: .05 + i * .03, misc: [s * .3, 5, 0, 0] });
+    this.motes(pal, h.x, h.z, 1.4, 16, { rise: 1.4 });
+  }
+  /** 選定目標：光環由外收攏到腳下。 */
+  aim(f) {
+    if (this.reduce()) return;
+    const r = (f.radius ?? .5) + .7;
+    this.add(INK.RING, 'light', { on: f, x: f.x, y: .07, z: f.z, size: r * 1.2, grow: [2, .9], life: .38, misc: [.12, 0, 0, 0] }); this.star('light', f.x, (f.def?.height ?? 1.4) * .59, f.z, .9, { n: 8, life: .24 });
+  }
+
   quake(x, z, r, heavy) {
     this.dim(heavy ? .45 : .24, .1, .3); this.crack('earth', x, z, r, { n: heavy ? 13 : 9 }); this.ring('earth', x, z, r, { life: .5 }); if (heavy) this.ring('light', x, z, r * .7, { at: .08, life: .5 });
     for (let i = 0; i < (heavy ? 9 : 5); i++) { const a = i / (heavy ? 9 : 5) * TAU + this.rnd() * .3, d = r * this.span(.55, .9); this.pillar('earth', x + Math.sin(a) * d, z + Math.cos(a) * d, heavy ? 2.6 : 1.5, .5, { at: .04 + this.rnd() * .06, life: .45 }); }

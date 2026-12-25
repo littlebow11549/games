@@ -66,3 +66,20 @@ test('巨獸戰每一招都有疊加編排，會結束且不超量', async () =>
     const peak = run(fx, 4); assert.ok(peak > 5 && peak <= 360, key + peak); assert.equal(fx.items.length + fx.fields.length, 0, key);
   }
 });
+
+test('毒池、自爆蓄力與祝福特效：會自行結束，減少動態時不產生', async () => {
+  const THREE = await import('three'), { InkArts } = await import('../../js/combat/ink-arts.js');
+  const h = { x: 0, z: 0, vx: 0, vz: 0, radius: .5 }, a = { x: -3, z: 0 }, b = { x: 3, z: 0 };
+  const cases = { pool: (I) => I.pool(0, 0, 1, 1), fuse: (I) => I.fuse(h, 1), hoof: (I) => I.hoof('weiyan', 0, 0, 2), meteor: (I) => I.meteor(0, 0, 1.5, .6), stones: (I) => I.stones(a, b), ridge: (I) => I.ridge(a, b, 4), plumes: (I) => I.plumes(h), rebirth: (I) => I.rebirth('jade', h), aim: (I) => I.aim(h) };
+  for (const [name, run] of Object.entries(cases)) {
+    const I = new InkArts(new THREE.Scene()); run(I);
+    for (let i = 0; i < 6; i++) I.update(1 / 30);
+    assert.ok(I.items.length || I.fields.length, name + ' 有畫面');
+    for (let i = 0; i < 180; i++) I.update(1 / 30);
+    assert.equal(I.items.length + I.fields.length, 0, name + ' 結束後清空');
+    const still = new InkArts(new THREE.Scene(), () => true); run(still);
+    assert.equal(still.items.length + still.fields.length, 0, name + ' 減少動態');
+  }
+  const I = new InkArts(new THREE.Scene()), handle = I.ridge(a, b, 4); I.update(.1); handle.remove(); I.update(.7); I.update(.1);
+  assert.equal(I.items.length + I.fields.length, 0, '水脊可提前收掉');
+});

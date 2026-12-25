@@ -4,9 +4,9 @@
 // 因此技能與大招爆發時先壓暗場景（dim），再疊上光。
 import * as THREE from 'three';
 
-export const INK = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14 };
+export const INK = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14, POOL: 15 };
 const MODE = { FACE: 0, FLOOR: 1, AXIS: 2 };
-const FLOOR_LOOK = new Set([INK.RING, INK.CRACK, INK.SIGIL]);
+const FLOOR_LOOK = new Set([INK.RING, INK.CRACK, INK.SIGIL, INK.POOL]);
 const CAP = 360, TAU = Math.PI * 2;
 
 // 墨線、暗部、中間色、亮部。白芯共用。
@@ -20,6 +20,7 @@ const PALETTES = {
   rose: ['#2c0318', '#d8125e', '#ff4c94', '#ffc2dc'],
   night: ['#160433', '#6a16d8', '#a04cff', '#e0a8ff'],
   foe: ['#22051a', '#8e0e3e', '#ff2f5c', '#ffb49c'],
+  venom: ['#141c02', '#4c7400', '#96cc08', '#ecff96'],
 };
 const PAL = Object.fromEntries(Object.keys(PALETTES).map((k, i) => [k, i]));
 export const heroInk = { weiyan: 'fire', shenting: 'volt', hailan: 'water', baizhi: 'jade', yueli: 'light', shipo: 'earth' };
@@ -295,6 +296,16 @@ const FRAGMENT = /* glsl */`
       #undef LN
       float keep = open*(1.-smoothstep(1.-.35/t, 1., p))*step(R, 1.), sweep = .55+.45*pow(.5+.5*cos(A*2.-p*t*7.), 3.);
       o = vec4(((c1*.5+c2*.5)*l*sweep + (c3*.5+.2)*l*l*sweep*(1.-min(.65, (t-1.)*.3)) + c1*.1*smoothstep(.2, .92, R)*step(R, .92))*keep, 0.);
+    } else if (type == 15) { // 毒池：不規則細邊、內側流紋、逐個脹破的泡
+      vec2 dir = q/max(r, .001); float px = fwidth(r), n = texture2D(tex, dir*.17 + sd).r, m = texture2D(tex, q*.42 + vec2(sd, p*.5)).g;
+      float open = ease(p*7.)*(1.-smoothstep(.7, 1., p)*.35), rim = (.72 + (n-.45)*.42)*open, h = rim - r, in_ = smoothstep(0., .03, h);
+      float l = hair(h-.012, .011, px)*(.5+.5*m) + hair(h-.075-(m-.5)*.05, .005, px)*smoothstep(.45, .7, m)*.7, g = 0.;
+      for (int i = 0; i < 6; i++) {
+        float k = float(i), t = p*(3.+hash(k+sd)*2.) + hash(k*3.+sd*7.), c = floor(t), f = fract(t), s = c*7.+k*3.+sd*11., b = hash(s)*2.*PI, d = length(q - vec2(cos(b), sin(b))*rim*(.15+.62*hash(s+1.)));
+        float R = (.03+.075*hash(s+2.))*sqrt(f), pop = 1.-smoothstep(.75, 1., f); l += hair(d-R, .006, px)*pop; g += exp(-d*d*260.)*pop*.5;
+      }
+      float flow = smoothstep(.62, .8, texture2D(tex, q*.75 + vec2(n*.3 - p*.4, sd)).g);
+      o = vec4(((c2*.6+c3*.45)*l + c1*.26*in_*m*m + c2*.2*flow*in_ + c3*.22*g + c1*.3*exp(-abs(h)*14.))*(1.-smoothstep(.65, 1., p)), 0.);
     } else { // 整道大浪：浪脊捲出浪爪，浪身帶流線，浪腳翻白沫
       float x = q.x, y = q.y*.5+.5, rise = ease(p*3.) * (1.-smoothstep(.5, 1., p)*.75), N = misc.x;
       float n = texture2D(tex, vec2(x*N*.12+sd, y*.45-p*.9)).r, m = texture2D(tex, vec2(x*N*.3-p*.4, y*.8+sd)).g;

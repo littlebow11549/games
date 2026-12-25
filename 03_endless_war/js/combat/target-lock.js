@@ -74,7 +74,8 @@ export class TargetLock {
       if (cycle) {
         const previous = this.target;
         this.target = chooseTarget(candidates, previous);
-        if (this.target && this.target !== previous) g.reviewFx?.play('target_lock', this.target, {target:this.target});
+        if (this.target && this.target !== previous && g.fx?.ink) g.fx.ink.aim?.(this.target);
+        else if (this.target && this.target !== previous) g.reviewFx?.play('target_lock', this.target, {target:this.target});
         else if (!this.target) g.reviewFx?.cancel('target_lock');
       }
       this.syncButton(!!candidates.length);

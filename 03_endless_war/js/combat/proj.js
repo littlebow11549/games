@@ -110,11 +110,11 @@ export class Projectiles {
     const fox = team === 'hero' && hero?.id === 'baizhi' && (meta.attackId === 'baizhi_atk' || meta.skill === true);
     const m = fox ? createFoxOrb(r, dir, this.g.reduceMotion) : painted || new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...SCREEN }));
     if (!painted && !fox) m.scale.setScalar(r);
-    if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     m.position.set(x, 1.0, z);
     this.g.scene.add(m);
-    const p = { team, age: 0, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta };
-    if (this.g.fx.ink?.shot?.(p)) { p.inked = true; m.visible = false; }
+    const p = { team, age: 0, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta: kind === 'spit' ? { ...meta, pool: true } : meta };
+    if (this.g.fx.ink?.shot?.(p)) { p.inked = true; m.visible = false; if (kind === 'tracer') this.g.fx.ink.star('foe', x, 1, z, .8, { life: .16, n: 9 }); }
+    else if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     this.list.push(p);
   }
 
@@ -144,7 +144,7 @@ export class Projectiles {
       }
       if (p.left <= 0 || !g.canWalk(p.x, p.z, 0.05)) {
         dead = true;
-        if (p.m.userData.enemyFx === 'spit') g.fx.enemyArt.play('pool', p.x - sx, 0.035, p.z - sz, 2.3, 1.15);
+        if (p.meta.pool && !g.fx.ink?.pool?.(p.x - sx, p.z - sz, 1.05, 1.15)) g.fx.enemyArt?.play('pool', p.x - sx, 0.035, p.z - sz, 2.3, 1.15);
       }
       if (!dead && p.team === 'hero') {
         for (const f of g.foes) {
