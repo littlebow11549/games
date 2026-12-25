@@ -147,6 +147,7 @@ export class SpiritEffects {
   }
   clear() { this.beam=null; this.events.length=0; this.time=0; }
   trigger(h, skill) {
+    if (this.ink?.skill(h, skill)) return;
     const {kind,params}=skill;
     if(kind==='debuff_dome') return; // The veil itself follows party.dome.
     if (this.events.length===3) this.events.shift();

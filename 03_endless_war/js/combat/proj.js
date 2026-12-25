@@ -150,7 +150,8 @@ export class Projectiles {
           if (Math.hypot(f.x - p.x, f.z - p.z) <= f.radius + p.r) {
             p.hit.add(f);
             const dealt = g.party.dealDamage(f, p.dmg, { knock: p.knock, dir: { x: p.vx, z: p.vz }, hero: p.hero, ...p.meta });
-            if (dealt > 0 && p.meta?.attackId === 'hailan_atk') g.reviewFx?.play('hailan_arc', {x:p.x,z:p.z}, {dir:{x:p.vx,z:p.vz}});
+            if (dealt > 0 && g.fx.ink) g.fx.ink.hit(p.hero?.id, f, { x: p.vx, z: p.vz });
+            else if (dealt > 0 && p.meta?.attackId === 'hailan_atk') g.reviewFx?.play('hailan_arc', {x:p.x,z:p.z}, {dir:{x:p.vx,z:p.vz}});
             if (p.hit.size > p.pierce) { dead = true; break; }
           }
         }

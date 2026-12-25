@@ -294,8 +294,9 @@ export class Party {
         if (hitShape(hit.hitbox, h, h.face, f, f.radius)) {
           const dealt = this.dealDamage(f, hit.dmg, { ...o, dir: h.face });
           if (dealt > 0) {
-            if (A.id === 'weiyan_atk') g.reviewFx?.play('weiyan_hit', f);
-            if (A.id === 'shenting_atk') g.reviewFx?.play('shenting_spear', f, {dir:h.face});
+            if (g.fx.ink) g.fx.ink.hit(h.id, f, h.face, !!hit.heavy);
+            else if (A.id === 'weiyan_atk') g.reviewFx?.play('weiyan_hit', f);
+            else if (A.id === 'shenting_atk') g.reviewFx?.play('shenting_spear', f, {dir:h.face});
           }
           if (g.cityReview && dealt > 0) {
             h.artCue.contact = true;
@@ -348,7 +349,7 @@ export class Party {
     const circle = (r, dmg, extraO = {}, groundKind) => {
       for (const f of g.foes) if (!f.dead && hitShape({ shape: 'circle', r }, h, h.face, f, f.radius)) this.dealDamage(f, dmg, { ...o, dir: normalize(f.x - h.x, f.z - h.z), ...extraO });
       const wave = (s.kind === 'stomp' || s.kind === 'spin_aoe') && g.fx.team?.shock(h, r, s.kind);
-      const decal = groundKind && g.fx.groundArt?.show(groundKind, h, r, 0.25);
+      const decal = groundKind && !g.fx.ink && g.fx.groundArt?.show(groundKind, h, r, 0.25);
       if (!wave && !decal && !handoff) g.fx.disc(h.x, h.z, r, h.color, 0.25);
     };
     switch (s.kind) {
@@ -363,7 +364,7 @@ export class Party {
         g.stage?.tides?.purify(h,p.r); break;
       case 'push_wave':
         circle(p.r,p.dmg,{knock:p.knock});
-        if (s.id === 'hailan_tagin' && extra.tagIn) g.reviewFx?.play('hailan_landing', h);
+        if (s.id === 'hailan_tagin' && extra.tagIn && !g.fx.ink) g.reviewFx?.play('hailan_landing', h);
         break;
       case 'dash_wave': case 'glide_volley': {
         const target = this.nearest(h,8);
@@ -505,7 +506,7 @@ export class Party {
     else if (ult.kind === 'multi_bolt') {
       g.stage?.tides?.chain?.(h);
       const pool = g.foes.filter((f) => !f.dead && Math.hypot(f.x - h.x, f.z - h.z) <= p.range);
-      for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
+      for (let i = 0; i < p.bolts && pool.length; i++) { const t = pool[i % pool.length]; if (t.dead) continue; if (!g.fx.ink) g.fx.bolt({ x: t.x, z: t.z - 5 }, t, 0xffffff, 0.3); this.dealDamage(t, p.dmg, { skill: true, ult: true, stun: p.stun }); }
     } else if (ult.kind === 'heal_storm') {
       for (const o of this.heroes) this.healBaizhi(o, o.maxHp * p.healPct);
       h.dot = null; g.overdrive.purify(p.overdriveMinus); g.stage?.tides?.purify(h, 6); g.fx.healMagic(h, 6, 1.28, 'storm');

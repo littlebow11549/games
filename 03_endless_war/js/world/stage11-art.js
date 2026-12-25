@@ -676,7 +676,7 @@ export function tickCore(foe) {
   const a = foe.mesh.userData.coreArt;
   if (!a) return;
   for (const {mat,glow,strength} of a) {
-    if (foe.flash > 0) { mat.emissive.setHex(0xffffff); mat.emissiveIntensity = Math.max(1.8,strength); }
+    if (foe.flash > 0) { mat.emissive.setHex(foe.flashInk ?? 0xffffff); mat.emissiveIntensity = Math.max(1.8,strength); }
     else { mat.emissive.copy(glow); mat.emissiveIntensity = strength; }
   }
 }
@@ -769,7 +769,7 @@ export function tickEnemy(foe, dt) {
   const flash = foe.flash > 0;
   if (flash !== art.flash) {
     for (const {n,glow,strength} of art.mats) if (glow) {
-      if (flash) { n.emissive.setHex(0xffffff); n.emissiveIntensity=Math.max(1.3,strength); }
+      if (flash) { n.emissive.setHex(foe.flashInk ?? 0xffffff); n.emissiveIntensity=Math.max(1.3,strength); }
       else { n.emissive.copy(glow); n.emissiveIntensity=strength; }
     }
     art.flash=flash;
