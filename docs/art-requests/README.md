@@ -129,9 +129,9 @@
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張 V2 已交付待實機檢查，其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
-| AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **第1款星之旅途總覽已交，其餘依序，元件待每款認可** | [總表](gui-2026/README.md) | 各款自訂 |
+| AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **星之旅途暫停；勇氣超人八頁總覽已交，剩12款依序，元件待每款認可** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **04、10 V2＋02 V6已歸檔，使用者指示暫停** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
-| AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
+| AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **第1步八頁總覽已交付待認可，元件未做** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
 | AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
 | AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
 | AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |

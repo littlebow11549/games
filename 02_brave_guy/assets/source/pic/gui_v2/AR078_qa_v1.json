@@ -1,0 +1,107 @@
+{
+  "finals": [
+    {
+      "page": "01",
+      "native_sha256": "7a137084f68025b4571ecfef87e0c101e2c2a46bfe11c8a1b6d56ef18d8e141f",
+      "native_dimensions": "977,1610",
+      "size": "780,1688",
+      "sha256": "50ca2bbc09d3b8758eb0d7415f7e502cf1f7f6f7fd0f572cfb473085454d4220"
+    },
+    {
+      "page": "02",
+      "native_sha256": "edb4f22d97effedea14eba9a852de70b6ed1ea89e8e263e7f162e6d02b538eb3",
+      "native_dimensions": "977,1610",
+      "size": "780,1688",
+      "sha256": "52608b80988e769e1b0db38fef75a6cf1a791e5b71319b3c7e32c55cf2b8814d"
+    },
+    {
+      "page": "03",
+      "native_sha256": "e86c3428fdcd871e5447e4c117e377529862da902a7690d7766cb77bffe1eea4",
+      "native_dimensions": "977,1610",
+      "size": "780,1688",
+      "sha256": "9495166061c7d40aecb43c2f4c1482d9a2805cac3fd6cfe778ce31d9dfa526d8"
+    },
+    {
+      "page": "04",
+      "native_sha256": "5261c857fff2245fe1e425327adf5ac2a25253c950efab696e71043cbb1b9a4a",
+      "native_dimensions": "853,1844",
+      "size": "780,1688",
+      "sha256": "05aac16a57bb5ef5319aab3e11abbebdb8fc2e8a19693f475c3b06724fb5fec6"
+    },
+    {
+      "page": "05",
+      "native_sha256": "4d380959999e08c18ff6fde7be380a43374dfd3acf07153f94e5c22bc0f9f30a",
+      "native_dimensions": "853,1844",
+      "size": "780,1688",
+      "sha256": "136c211ea3b3ac4ba89b3983bac9d97f13d9b2d09cc36be25308960f01a3bba7"
+    },
+    {
+      "page": "06",
+      "native_sha256": "61a1ffb4e21f8f12515932f24df0f6f5630aa6330a98e410f16937bfbfa809bd",
+      "native_dimensions": "853,1844",
+      "size": "780,1688",
+      "sha256": "94fa57c7a0df2863b5d3f71ee570180693aee93a6d6fbbebcb03c4c7ba55f147"
+    },
+    {
+      "page": "07",
+      "native_sha256": "b7487b61383b1b3398ff9b6be0de3638717272702dc2db1af131f0d83b8c6fcb",
+      "native_dimensions": "977,1610",
+      "size": "780,1688",
+      "sha256": "44ad5df2fedf2d14d9bc740c11735daba49eec833808535ed51f024f73080f5e"
+    },
+    {
+      "page": "08",
+      "native_sha256": "157a2f34e3c256e3cf502853b38a4d23cc2287e5cb53ee0e274a6b500fc6840e",
+      "native_dimensions": "977,1610",
+      "size": "780,1688",
+      "sha256": "7c4b2cddc0bb5ef53c05cb3e75d83871296ca851f9d0334205d7dba18aeec94f"
+    }
+  ],
+  "notes": "Preview board; no functional or device QA. Static screen counts and labels reviewed. All operational controls preserved from original screenshot in combat.",
+  "board": {
+    "sha256": "aaa35f7188a9535c70b706fbdc74cdb7ad7b0adcc77f86d1bd3c000073d61ed8",
+    "size": "1840,2080"
+  },
+  "protected_regions": [
+    {
+      "crop": "780:950:0:184",
+      "match": true,
+      "region": "approved art and official wordmark",
+      "after": "SHA256=26193c6877bbbb16b3a53cbf22e4c3796614a40ae4fc3b24ed99587e82edd160",
+      "page": "01",
+      "before": "SHA256=26193c6877bbbb16b3a53cbf22e4c3796614a40ae4fc3b24ed99587e82edd160"
+    },
+    {
+      "crop": "780:1200:0:218",
+      "match": true,
+      "region": "gameplay and protected buttons above dialogue strip",
+      "after": "SHA256=f430efccf0cc5ba0d42421b2560886eb4468133bc3c9e36a5663d3e8df5bb772",
+      "page": "04",
+      "before": "SHA256=f430efccf0cc5ba0d42421b2560886eb4468133bc3c9e36a5663d3e8df5bb772"
+    },
+    {
+      "crop": "780:1470:0:218",
+      "match": true,
+      "region": "scene and all lower inputs",
+      "after": "SHA256=5fb6a6e822c0b8d58d7937f57705929f9f07a910a01a6c71749b9ba05fec6081",
+      "page": "05",
+      "before": "SHA256=5fb6a6e822c0b8d58d7937f57705929f9f07a910a01a6c71749b9ba05fec6081"
+    },
+    {
+      "crop": "780:1198:0:490",
+      "match": true,
+      "region": "boss, scene and lower action buttons",
+      "after": "SHA256=dbd8dd8ebdb4fdbcede61ce842d220985933ba55b75953c4a23e3a0e6dc67f75",
+      "page": "06",
+      "before": "SHA256=dbd8dd8ebdb4fdbcede61ce842d220985933ba55b75953c4a23e3a0e6dc67f75"
+    },
+    {
+      "crop": "218:220:534:210",
+      "match": true,
+      "region": "minimap interior",
+      "after": "SHA256=1e790613e5dee81d670a9489e2db2f5eff93c1ffaafa4941e8abe49300a076e8",
+      "page": "06",
+      "before": "SHA256=1e790613e5dee81d670a9489e2db2f5eff93c1ffaafa4941e8abe49300a076e8"
+    }
+  ]
+}
