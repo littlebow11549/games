@@ -1,0 +1,168 @@
+{
+  "notes": "GUI visual concepts only. No code, gameplay, live tests, actual input hitbox or animation claims.",
+  "protected_regions": [
+    {
+      "before": "SHA256=af55af83c85d9b809cbcdbb2adef09ecf8913537b8881b83623cd3960cfc89d6",
+      "match": true,
+      "crop": "780:1419:0:93",
+      "after": "SHA256=af55af83c85d9b809cbcdbb2adef09ecf8913537b8881b83623cd3960cfc89d6",
+      "region": "original title art",
+      "page": "01"
+    },
+    {
+      "before": "SHA256=156b341bcdc98e2dcf866699d5ed31f4a1e4cebc800e942607ca653bf36f9c72",
+      "match": true,
+      "crop": "240:1437:300:110",
+      "after": "SHA256=156b341bcdc98e2dcf866699d5ed31f4a1e4cebc800e942607ca653bf36f9c72",
+      "region": "original world map central continuous art",
+      "page": "02"
+    },
+    {
+      "before": "SHA256=fd833e7e93d1a3af82ab1a3047073f1adcb7f989d8de7dc4f2ef30c8b3e681bb",
+      "match": true,
+      "crop": "589:900:0:0",
+      "after": "SHA256=fd833e7e93d1a3af82ab1a3047073f1adcb7f989d8de7dc4f2ef30c8b3e681bb",
+      "region": "original logo and stage art",
+      "page": "03"
+    },
+    {
+      "before": "SHA256=555ede822bcff82d093acbcb7441bf0b604c9e40cd5299debe3902c382775cc5",
+      "match": true,
+      "crop": "780:1324:0:96",
+      "after": "SHA256=555ede822bcff82d093acbcb7441bf0b604c9e40cd5299debe3902c382775cc5",
+      "region": "cinematic original art",
+      "page": "05"
+    },
+    {
+      "before": "SHA256=380a2b9302953bf1ed1cae0b119b379f023a588fd41c80a3f5466ac390b2e9d4",
+      "match": true,
+      "crop": "780:1425:0:263",
+      "after": "SHA256=380a2b9302953bf1ed1cae0b119b379f023a588fd41c80a3f5466ac390b2e9d4",
+      "region": "unmodified gameplay and seven controls",
+      "page": "07"
+    },
+    {
+      "before": "SHA256=c0b040962c7bbb39408e34fca639f3badc98426995a4622b04cc95679365284a",
+      "match": true,
+      "crop": "780:1340:0:348",
+      "after": "SHA256=c0b040962c7bbb39408e34fca639f3badc98426995a4622b04cc95679365284a",
+      "region": "unmodified boss arena and buttons",
+      "page": "10"
+    }
+  ],
+  "board": {
+    "size": "3154,2076",
+    "sha256": "44339743989749ec4999c9308eed06ec5dbfb3768d438dc3bba6352a19562d97"
+  },
+  "finals": [
+    {
+      "page": "01",
+      "sha256": "3944ce09b4f751643aa795fc7fcdd3f173737fac9dad584669ba9786f5868d8d",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "b97ef1eed558183a2ff4d995e7dca72ee4a64286973f46cb8ac5ee0b5a7e80f0"
+    },
+    {
+      "page": "02",
+      "sha256": "d59e56cc111b9d3cc2bfb9e8fa7b48886b5d9f0ec442a0ab7931d625674e0db1",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "40b5c2aa41e2ef31463942c3a8290442e4e53a468c7a80ee9a1aecb90bdaf240"
+    },
+    {
+      "page": "03",
+      "sha256": "fddbe9a8a095ded355c03b2fdaa3f893436f7a18375e4e2f26e9dd01f83cc67c",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "bc5a1ae41ef6bf56e3ce638f64d5acda401739a451e60ab4233eae7e57a7104a"
+    },
+    {
+      "page": "04",
+      "sha256": "2781d98dd4c871774c297d0f82a661e57054242933052a498c5f2a073e0c51cc",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "db67b5cf7f1ad469421c72d369959fab116c289d196b41804a9b49aaf4a35c31"
+    },
+    {
+      "page": "05",
+      "sha256": "9a2e9a067e4a64ba3a531ed5c0c8612fdb4ee8fc883933ff50c40e7a43a01e10",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "53a9faf339344bc5bf4d6029385b6718b585d360fb322d80f0c2ac66eba8f738"
+    },
+    {
+      "page": "06",
+      "sha256": "3438954ce00ffde9248f08c4e4c937f1484f6633c3dbe9d40e28c9ac3578687b",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "46bd702ea93104d2aaf9c4c2b57404f648801b1f07202dcdf3ac8965537f9712"
+    },
+    {
+      "page": "07",
+      "sha256": "bc9c7ec1bc39b022680b1faedbae3ae315bc3115fe355db4d0facc5cb42118b5",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "e75622a52ea4bc660dc2b32d356117cdd7bdc13ac6ba452cc8c738de71c8bcae"
+    },
+    {
+      "page": "08",
+      "sha256": "fc2332b4fd2062ee12d49eef4db440a13c99c61feef471d89b4fb0d4b9829d95",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "7c73560e2c57ada184f19484f01fbcfe0383d6718cb83d26c5753ed2bb48b6d1"
+    },
+    {
+      "page": "09",
+      "sha256": "4db57cfc5f9af5d083957a4d9e4d7cb06b990610a66348c21a01485fb6141286",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "527bc02dc4b2dc94446a6382014e10ddb17c76f16e3c47fcd91943cfe43482f0"
+    },
+    {
+      "page": "10",
+      "sha256": "ee5a89580c7800e1eeaa6213719ad3277608ed8d172de81cf34ed3af2809c831",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "7870e1c8f51feec6aeb5a3b2090da80b99a2c73d2f3edc268ed2972b42c57018"
+    },
+    {
+      "page": "11",
+      "sha256": "effcb6945ac1ab66b0082887cf6d7c71dbb5f2316cf563f56340fd8f65c93d73",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "e4a77af79177453791e316280ebaddbd6e652641e63c272a3620895bdc8324a2"
+    },
+    {
+      "page": "12",
+      "sha256": "3f4eaf152a94ca621fd8a395c74b29e32e69b5df7754a7bd1c8d809f7ad40dd9",
+      "size": "780,1688",
+      "native_dimensions": "853,1844",
+      "native_sha256": "0a137a23d7f2eee2347a093cf2c17467a5ee617588933c2aa58c335255b44910"
+    },
+    {
+      "page": "13",
+      "sha256": "6f653f95bfdad36f487933993f6fb8d9c1be084297a880c6fa97156ed3c91bff",
+      "size": "1688,780",
+      "native_dimensions": "1844,853",
+      "native_sha256": "e98bc7990e93915d5f2f0db895656926ded690fe6655ff6eb7854d2fcf0a564f"
+    }
+  ],
+  "duel": {
+    "diameter_px": 152,
+    "display_diameter_at_844": 76,
+    "original_assets": [
+      "bg/duel/bifang_0.webp",
+      "bg/duel/bifang_1.webp",
+      "bg/duel/beasts_0.webp",
+      "bg/kaiju01/far.webp",
+      "bg/kaiju01/city.webp",
+      "bg/kaiju01/deck.webp",
+      "bg/kaiju01/scale.webp",
+      "bg/kaiju01/gravel.webp",
+      "bg/kaiju01/fore.webp",
+      "ui/kaiju_orb.webp"
+    ],
+    "static_design_only": true,
+    "orbs": 8
+  }
+}
