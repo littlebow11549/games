@@ -127,7 +127,7 @@
 | AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛改做 3D（AR-100），關鍵姿勢當動作參考，不補連續圖；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 B V2 已獲認可，AR-077 04/10 V2＋02 V6先保留** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **第1批三件設定圖已交待認可；尚未建模** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
-| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張需依通過的目標畫面調色重交 v2，其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
+| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第 1 批三張 V2 已交付待實機檢查，其餘 11 張等認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **第1款星之旅途總覽已交，其餘依序，元件待每款認可** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **04、10 V2＋02 V6已歸檔，使用者指示暫停** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
