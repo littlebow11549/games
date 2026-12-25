@@ -144,6 +144,14 @@
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **待製作，先做 2-2、3-6、1-2 三張目標畫面** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **待製作，先做 C1 衛焰・畢方 2 張** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **待製作，先做小巴隊長** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
+| AR-092 | 全部 | 音訊統合總表：不是 Suno 的都重做 | **待製作，由 Kevin 分批交樣本** | [總表](audio-2026/README.md) | 各單自訂 |
+| AR-093 | 勇氣超人 | 音樂 37 首、音效全部重做，熱血搖滾加 trance | **待製作** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
+| AR-094 | 無盡之戰 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
+| AR-095 | 星之旅途 | 配樂 5 首與揭曉音重做 | **待製作** | [需求單](audio-2026/AR-095_star-journey.md) | 見需求單 |
+| AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，小巴隊長新增 3 首 | **待製作** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
+| AR-097 | 六款活動 | 配樂與共用音效重做 | **待製作** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
+| AR-098 | 狗狗波特 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
+| AR-099 | 喵來神掌 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
