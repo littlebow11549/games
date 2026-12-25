@@ -11,8 +11,8 @@ const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const KEY = 'pug_crew_sample_v1', q = new URLSearchParams(location.search);
 const save = Object.assign({ stars: {}, best: {}, sound: true, music: true, vibrate: true, flash: true }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 私密模式照玩，只是不留紀錄 */ } };
-// 新特效樣本：網址加 ?fx=new；通過後才改成預設
-const view = q.get('fx') === 'new' ? new GlowView(canvas, $('#game')) : new View(canvas); view.flash = save.flash; configure(save);
+// 發光特效為預設；?fx=old 可開回舊特效比對
+const view = q.get('fx') === 'old' ? new View(canvas) : new GlowView(canvas, $('#game')); view.flash = save.flash; configure(save);
 const STOP = Symbol('stop');
 let G = null, chapter = -1;
 const CHAPTERS = LEVELS.length / CHAPTER;

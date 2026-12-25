@@ -1056,7 +1056,7 @@
 - 2026-12-25：[衝啊小巴隊長 60 關](../01_memory_crash/crew/PLAN.md)，點擊抵銷改為至少三顆相連。[勇氣超人 1-1 新視角樣本](handoffs/2026-12-25-brave-guy-new-view.md)可從頭玩到過關，只在 `?view=new` 開啟，等使用者確認。新需求單 [AR-069](art-requests/2026-12-25_event-games-fixes.md)。
 - 2026-12-25：星之旅途改版方向圖需求單 [AR-070](art-requests/2026-12-25_star-journey-direction.md)，待 GPT 製作。
 - 2026-12-25：無盡之戰 [3-2 雷神塔](handoffs/2026-12-25-endless-war-3-2.md)、[4-1 荒原礦場](handoffs/2026-12-25-endless-war-4-1.md)改為可玩迷宮，版本 `20261225d1`。石破沒有戰鬥模型，4-1 只出立繪對話。未做實機測試。4-2 製作中。
-- 2026-12-25：[衝啊小巴隊長發光特效](handoffs/2026-12-25-pug-crew-glow-fx.md)第二版樣本，`01_memory_crash/crew/?fx=new`；六級由小到大，未改預設，等使用者看。
+- 2026-12-25：[衝啊小巴隊長發光特效](handoffs/2026-12-25-pug-crew-glow-fx.md)已轉為預設；六級由小到大，`?fx=old` 可開回舊特效。
 - 2026-12-25：全角色動作與技能特效重製，總單 [AR-074](art-requests/2026-12-25_motion-and-skill-fx.md)。先做四個代表樣，通過才批次。小巴隊長 13 段動作退回，見 AR-066 第 14 節；新特效樣本在 `01_memory_crash/crew/?fx=new`，待使用者確認。
 - 2026-12-25：勇氣超人移除舊俯視場景，16 關一律背後視角（版本 `20261225ex`，已上線）。詳見[交接](handoffs/2026-12-25-brave-guy-new-view.md)。
 - 2026-12-25：勇氣超人場景氛圍升級開單 [AR-075](art-requests/2026-12-25_brave-guy-atmosphere.md)，先在實際鏡頭上畫目標畫面，通過後才拆 AR-072 貼圖。

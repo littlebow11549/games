@@ -37,7 +37,7 @@
 ## 3. 代表樣（依序做，每個通過後才做下一批）
 | 順序 | 角色 | GPT 交付 | Claude 交付 |
 |---|---|---|---|
-| 1 | 小巴隊長 | 依 [AR-066 第 14 節](2026-12-24_3d-characters.md)修正表情，重做 `idle`、`joy_big`、`slash` | 發光特效第二版樣本已完成，待使用者看：[交接](../handoffs/2026-12-25-pug-crew-glow-fx.md)，網址加 `?fx=new` |
+| 1 | 小巴隊長 | 依 [AR-066 第 14 節](2026-12-24_3d-characters.md)修正表情，重做 `idle`、`joy_big`、`slash` | 發光特效已核准並轉為預設：[交接](../handoffs/2026-12-25-pug-crew-glow-fx.md) |
 | 2 | 勇氣超人 | `Idle`、`Run`、`Punch_L`、`Punch_R`、`Courage_Dash_Punch`、`Super_Courage_Beam` | 勇氣衝拳、超勇氣波 |
 | 3 | 衛焰（無盡之戰） | 待機、跑步、火拳連擊三段、爆炎衝刺、畢方焚天 | 同左兩招的火羽特效 |
 | 4 | 霓嵐・赫絲（星之旅途） | 走路、普攻、三招，照 AR-070 選定的方向 | 三招特效 |
