@@ -227,7 +227,7 @@ export class Foe {
     const selfOrigin = ['self', 'own_path'].includes(t.origin);
     this.tels = pts.map((p) => g.fx.telegraph(t, selfOrigin ? () => ({ x: this.x, z: this.z }) : () => p, selfOrigin ? () => this.face : () => this.face, this.w + p.at));
     if (a.selfDestruct) {
-      const charge = g.fx.enemyArt?.play('charge', this.x, 1, this.z, 2.4, this.w);
+      const charge = g.fx.ink?.fuse?.(this, this.w) || g.fx.enemyArt?.play('charge', this.x, 1, this.z, 2.4, this.w);
       if (charge) this.tels.push(charge);
     }
   }

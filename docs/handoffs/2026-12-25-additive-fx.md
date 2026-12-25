@@ -52,3 +52,10 @@
 ### 依角色定位分打法（版號 20261225i1，取代上面「普攻光波、技能掃射」的通用設定）
 
 數值都在 `resonance.json` 的 `beastForm.kits`，`kind` 對應 `beast-form.js` 的同名方法：衛焰光波＋環場掃射；沈霆連鎖雷＋全場落雷暈眩；白芷狐火補血＋全隊治療淨化；月璃日光定身＋閉眼成夜（減速、護盾）；海瀾三道扇形水波＋海嘯推離；石破震地＋厚護盾震暈。
+
+### 第五批：毒池、自爆、祝福、鎖定（版號 20261225j1）
+
+- `ink-fx.js` 新增造型 `POOL` 與色盤 `venom`（黃綠，與治療的青綠分開）。
+- `ink-arts.js` 新增 `pool`、`fuse`（自爆蓄力）、`hoof`、`meteor`、`stones`、`ridge`、`plumes`、`rebirth`、`aim`，由 `bless-fx.js`、`foes.js`、`proj.js`、`target-lock.js` 呼叫；沒有 ink（`?fx=old`、減少動態）時退回原本畫面。
+- 巨獸戰對拼沒有改：現行畫面是依參考動畫製作的疊加影片；`js/kaiju/clash-art.js` 的光束沒有被引用。
+- 鎖定的持續標記仍是頭上金色箭頭；`#ew-target-mark` 準星一直沒有顯示：程式設定 `svg.hidden`，但 SVG 沒有這個屬性，`hidden` 標記不會被移除。箭頭已足夠，未修。
