@@ -1,0 +1,32 @@
+{
+  "file": "Pug_Captain_Body_H35_4K.glb",
+  "bytes": 187205172,
+  "sha256": "a167c77e58750ec302269f3197257ef78ddd49cad4e54e58caa02bb5ba5a46b9",
+  "format": "GLB 2.0",
+  "triangles": 4999134,
+  "vertices": 2544694,
+  "rigged": false,
+  "animations": 0,
+  "parts": [
+    {
+      "file": "Pug_Captain_Body_H35_4K.glb.part00",
+      "bytes": 50331648,
+      "sha256": "848a6c276a3d8826adf99f9eb15366df6ccfd69482e22865129614deb7688c92"
+    },
+    {
+      "file": "Pug_Captain_Body_H35_4K.glb.part01",
+      "bytes": 50331648,
+      "sha256": "aea6077e8ae3c46c9119d0025e7603155c39b0201fd7708b9d5b9c1abf274a51"
+    },
+    {
+      "file": "Pug_Captain_Body_H35_4K.glb.part02",
+      "bytes": 50331648,
+      "sha256": "0174d8f8cc32cd8dba336d6e83d5210dfd2a82fb0973443ff391d0450b29f7a2"
+    },
+    {
+      "file": "Pug_Captain_Body_H35_4K.glb.part03",
+      "bytes": 36210228,
+      "sha256": "f385fb03da0ac868fa0a9101948c936e21eca9d882f846afd989bd96fab9b0f6"
+    }
+  ]
+}
