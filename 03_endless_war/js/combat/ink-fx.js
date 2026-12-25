@@ -366,11 +366,11 @@ export function inkOfColor(c) {
   return g > 165 ? 'water' : 'volt';
 }
 
-/** 守護獸法陣：每位角色的檔名與衛星圓數量。畢方為預設，其餘網址加 ?circle=new 預覽；?circle=old 全部切回程式畫的舊法陣。 */
+/** 守護獸法陣：每位角色的檔名與衛星圓數量。網址加 ?circle=old 切回程式畫的舊法陣。 */
 export const CIRCLES = { weiyan: ['weiyan_v3', 10], shenting: ['shenting', 8], baizhi: ['baizhi', 9], yueli: ['yueli', 12], hailan: ['hailan', 12], shipo: ['shipo', 12] };
 export const circleOn = (id) => {
   if (typeof location === 'undefined' || !CIRCLES[id]) return false;
-  const q = new URLSearchParams(location.search).get('circle'); return q !== 'old' && (id === 'weiyan' || q === 'new');
+  return new URLSearchParams(location.search).get('circle') !== 'old';
 };
 
 const cubic = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
