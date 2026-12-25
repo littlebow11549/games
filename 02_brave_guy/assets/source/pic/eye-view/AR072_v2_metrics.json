@@ -1,0 +1,23 @@
+[
+  {
+    "native_sha256": "38c9d4ac3052325b3e3f045cbe1175d38278b4e8449f2517430ad0b6958f43fe",
+    "preview_sha256": "d22ec83e75b89dbb1b677ded6343f9a7ada3fb72218523ef663de70fe4292e02",
+    "name": "wall_3-6",
+    "sha256": "e56ca6bda9bf25656f9f4970638197c8c88f309648df850d194109662808859a",
+    "metrics": "1024x1536 -> 1024x1536; seamX=0 seamY=19 meanRGB=43,72,57; preview=682x1024"
+  },
+  {
+    "native_sha256": "1a4de9b4e55046cb19a5ae275db12e4188598544f134bae1988e427244e4cb6f",
+    "preview_sha256": "9388dd8c7ff1f64296a30571bce30e5570ff6bddec6719709f6858c97dfd9cff",
+    "name": "floor_3-6",
+    "sha256": "0a8c50659d23337bcf8209a861626c06e93ecbae058e4124e8001aefdaceefb1",
+    "metrics": "1254x1254 -> 1024x1024; seamX=0 seamY=0 meanRGB=137,126,115; preview=1024x1024"
+  },
+  {
+    "native_sha256": "6c35aa73145987dcfc124ca5857764493efee67c6a96a1c16eab5d3fca731c88",
+    "preview_sha256": "3d677df2e120e26ae062f354cfd7456600aac128a96996e8e9d771078f4c0ac7",
+    "name": "mat_brass",
+    "sha256": "17c515ee59c86c335c59a0adfc2a424ce439195140089112a25de6bb7bbc73a4",
+    "metrics": "1254x1254 -> 1024x1024; seamX=0 seamY=0 meanRGB=174,120,49; preview=1024x1024"
+  }
+]
