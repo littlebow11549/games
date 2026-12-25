@@ -26,7 +26,7 @@ for (const stage of STAGES) {
   });
   test(`${stage} 起點、目標、碎片、祝福`, () => {
     assert.equal(map.byId[map.start].type, 'start');
-    assert.equal(map.byId[map.goal].type, stage === '2-1' ? 'objective' : 'boss');
+    assert.equal(map.byId[map.goal].type, ['2-1', '3-1'].includes(stage) ? 'objective' : 'boss');
     assert.equal(map.rooms.filter((r) => r.shard).length, 1, '每關一片碎片');
     assert.ok(map.rooms.some((r) => r.bless && r.bless.pool.length === 3), '至少一間三選一祝福房');
     assert.ok(isWalkable(map, map.byId[map.start].cx, map.byId[map.start].cz));
@@ -47,6 +47,9 @@ for (const stage of STAGES) {
       assert.equal(goal.id, 'lighthouse');
       assert.equal(goal.elite, 'elite02');
       assert.ok(goal.fight.waves.flat().some(e => e.id === goal.elite));
+    } else if (stage === '3-1') {
+      assert.equal(goal.id, 'platform');
+      assert.equal(goal.fight.waves.length, 3);
     } else {
       assert.ok(resolveDef(combat, goal.boss.id === 'minibeast' ? 'miniboss01' : goal.boss.id).isBoss);
     }

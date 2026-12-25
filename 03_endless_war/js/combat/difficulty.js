@@ -24,5 +24,6 @@ export function wipeNote(diff, stage) {
   const action = wipeAction(diff, stage);
   if (action !== 'stage' && stage?.tides?.escortFailed) return 'end.wipe.room';
   if (action !== 'checkpoint') return null;
+  if (stage?.checkpoint === 'weather') return 'end.wipe.tower';
   return stage?.rested ? 'end.wipe.rest' : 'end.wipe.start';
 }

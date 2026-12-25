@@ -2,13 +2,13 @@
 // with future stages, so all replacements belong to the current scenery owner.
 import * as THREE from 'three';
 
-const lights = { '6-1': '#9fdeff', '1-1': '#75efff', '1-2': '#ffae55', '2-1': '#ffe2a1', '2-2': '#85ffe1' };
+const lights = { '6-1': '#9fdeff', '1-1': '#75efff', '1-2': '#ffae55', '2-1': '#ffe2a1', '2-2': '#85ffe1', '3-1': '#b9a5ff' };
 const scale = { timber:2.3, mirror:2.4, crystal:1.2, iron:1.45, shell: 2.4, stone: 1.85, bronze: 1.06, lens: .49 };
 
 // Vertex projection also works on the four merged city meshes without TEXCOORD_0.
 // Use local axes so the pattern travels with rotated bridge runs. Read scale
 // from the active instance, including when the visible range gets compacted.
-function project(shader) {
+export function project(shader) {
   shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', `
     #include <uv_vertex>
     mat3 basis = mat3(modelMatrix);
@@ -279,7 +279,7 @@ export function installRims(stage) {
       quad(trim,l(.08),r(.08),r(.145),l(.145));
     }
   }
-  const roles={'1-1':'shell','1-2':'iron','2-1':'timber','2-2':'stone','6-1':'mirror'};
+  const roles={'1-1':'shell','1-2':'iron','2-1':'timber','2-2':'stone','3-1':'iron','6-1':'mirror'};
   for(const list of [body,trim]) {
     if(!list.length)continue;
     const geometry=keep(new THREE.BufferGeometry());

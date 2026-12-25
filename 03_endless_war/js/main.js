@@ -250,7 +250,7 @@ async function boot() {
   game.enterStage = enterStage;
   // 選單：作戰簡報版面（區域、關卡、出擊編成、開始行動）；難度與音效收進右上設定。
   let picked = STAGES[0], chipZone = '';
-  const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-1': ['weiyan', 'shenting', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
+  const TEAM = { '2-1': ['weiyan', 'baizhi', 'yueli'], '2-2': ['weiyan', 'yueli', 'hailan'], '3-2': ['weiyan', 'baizhi', 'hailan'],
     '4-1': ['weiyan', 'baizhi', 'shipo'], '4-2': ['weiyan', 'shipo', 'yueli'], '5-1': ['weiyan', 'baizhi', 'yueli'], '5-2': ['weiyan', 'baizhi', 'yueli'] };
   const zoneOf = id => Number(id.split('-')[0]);
   const zoneStages = zone => order.filter(id => zoneOf(id) === zone);
