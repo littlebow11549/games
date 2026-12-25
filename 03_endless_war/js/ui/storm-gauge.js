@@ -56,3 +56,16 @@ export class ChaseGauge extends StormGauge {
     if (key !== this.text) { this.text = key; this.label.textContent = t('forge.laps', { n: Math.min(n, total), total }); }
   }
 }
+
+// Same plate for Kunlun: which sky is up and how long it lasts. No number once the mirror holds it.
+export class SkyGauge extends StormGauge {
+  constructor(root) { super(root); this.el.dataset.kind = 'floor'; }
+  sky(day, left, period, soon) {
+    const n = left == null ? null : Math.max(1, Math.ceil(left)), key = day + ':' + n;
+    this.el.hidden = false; this.el.dataset.level = soon ? 'near' : 'far';
+    this.bar.style.setProperty('--front', String(left == null ? 1 : Math.max(0, Math.min(1, left / period))));
+    if (key === this.text) return;
+    this.text = key;
+    this.label.textContent = t(n == null ? (day ? 'eye.held.day' : 'eye.held.night') : day ? 'eye.day' : 'eye.night', { n });
+  }
+}

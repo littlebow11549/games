@@ -5,6 +5,7 @@ import { Storm } from '../world/storm.js';
 import { Tower } from '../world/tower.js';
 import { Mine } from '../world/mine.js';
 import { Forge } from '../world/forge.js';
+import { Eye } from '../world/eye.js';
 import { installDepths, mirrorObjective, mirrorSentinel } from '../world/mirror-depths.js';
 import { installCity } from '../world/city-layer.js';
 import * as THREE from 'three';
@@ -30,7 +31,7 @@ export class Stage {
     this.g = g; this.id = id; this.kills = 0;
     const d = g.levels[id];
     // 共用隊伍最大移動半徑，避免貼橋邊換人後站進牆內。
-    if (d.tides || d.storm || d.tower || d.mine || d.forge || id === '1-1' || id === '1-2' || id === '6-1') {
+    if (d.tides || d.storm || d.tower || d.mine || d.forge || d.eye || id === '1-1' || id === '1-2' || id === '6-1') {
       this.partyRadius = Math.max(...g.party.heroes.map(hero => hero.radius)) * 0.8;
     }
     this.map = buildMap(d); this.checkpoint = this.map.start;
@@ -53,6 +54,7 @@ export class Stage {
     if (d.tower) this.tides = new Tower(this, d.tower);
     if (d.mine) this.tides = new Mine(this, d.mine);
     if (d.forge) this.tides = new Forge(this, d.forge);
+    if (d.eye) this.tides = new Eye(this, d.eye);
     if (id === '6-1') this.scenery = installDepths(this);
     this.removeRims = installRims(this);
     if (id === '1-2') {
@@ -154,7 +156,7 @@ export class Stage {
     }
     if (r !== this.current) {
       this.current = r; if (r) this.enterRoom(r);
-      if ((this.id === '3-1' || this.id === '3-2' || this.id === '4-1' || this.id === '4-2') && g.storyOn) return;
+      if ((this.id === '3-1' || this.id === '3-2' || this.id === '4-1' || this.id === '4-2' || this.id === '5-1') && g.storyOn) return;
     }
     // 出生預警 -> 實體
     this.pending = this.pending.filter((p) => { p.t -= dt; if (p.t > 0) return true; p.fn(); return false; });
@@ -293,7 +295,7 @@ export class Stage {
     const scale = !def.isBoss && !def.isProp && this.map.byId[this.sealed]?.type !== 'boss' && this.g.data.encounters.roomScale?.[this.id];
     if (scale) { f.hp = f.maxHp = f.maxHp * scale.hp; f.dmgMul = scale.dmg; }
     this.scenery?.attachGuard?.(f);
-    this.tides?.art?.actor(f);
+    this.tides?.arrive?.(f); this.tides?.art?.actor(f);
     if (id === 'prop_nestcore') mountCore(f, this.art?.prop_nestcore);
     this.g.foes.push(f);
     return f;
@@ -341,7 +343,7 @@ export class Stage {
     else if (this.id === '3-1' && r.id === 'weather') this.beat('switch', offer);
     else if (this.id === '4-1' && r.id === 'prison') this.beat('cell', () => this.tides.demo());
     else if (this.id === '4-1' && r.id === 'shaft') this.beat('shaft', offer);
-    else if (this.id === '4-2') this.tides.story(r, offer);
+    else if (this.tides?.story) this.tides.story(r, offer);
     else if (this.id === '3-2' && r.grants) this.beat(r.id === 'drumhall' ? 'drums' : 'ambush', offer);
     else if (this.id === '5-1' && r.id === 'office') this.beat('stage_mid', offer);
     else if (g.flags?.director && this.id === '1-2' && r.grants) this.beat(r.grants, offer);
@@ -414,6 +416,7 @@ export class Stage {
     else if (this.id === '3-2') this.beat(['drums', 'ambush', 'lookout', 'summit'], () => this.resolveClear(true));
     else if (this.id === '4-1') this.beat(['camp', 'cell', 'shaft', 'lift'], () => this.resolveClear(true));
     else if (this.id === '4-2') this.beat(['pumps', 'courier', 'order', 'boss_intro', 'boss_awaken', 'after_duel'], () => this.resolveClear(true));
+    else if (this.id === '5-1') this.beat(['shadowway', 'archive', 'spikes', 'truce', 'doorway', 'father'], () => this.resolveClear(true));
     else if (this.id === '6-1') this.beat(Object.keys(MIRROR_BEATS), () => this.resolveClear(true));
     else this.resolveClear(true);
     return true;
@@ -499,7 +502,7 @@ export class Stage {
       this.pending.length = 0;
       if (r.elite) this.reviewEliteRoom = r;
     }
-    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '3-1': ['switch'], '3-2': ['lift1','lift2'], '4-1': ['quake','miners'], '4-2': ['pipeA','pipeB'], '6-1': ['lens', 'bell'] }[this.id];
+    const keys = { '1-1': ['floodlight'], '1-2': ['valve1', 'valve2', 'card'], '2-1': ['bridge'], '2-2': ['tide1','tide2'], '3-1': ['switch'], '3-2': ['lift1','lift2'], '4-1': ['quake','miners'], '4-2': ['pipeA','pipeB'], '5-1': ['trace','mirror'], '6-1': ['lens', 'bell'] }[this.id];
     for (const k of keys) this.grant(k);
     this.tides?.retry();
     for (const f of g.foes) if (!f.dead) { f.dead = true; g.scene.remove(f.mesh); }

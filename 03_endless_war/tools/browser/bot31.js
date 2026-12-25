@@ -28,6 +28,8 @@ function think(g){const P=g.party,h=P.active,I={mv:{x:0,y:0},ed:new Set(),hd:new
  if(c&&st.sealed&&T.blocked(rm)&&!T.drainLeft&&(!near||S.t%2<1.9)){const d=Math.hypot(c.x-h.x,c.z-h.z);if(d>1.8)I.mv={x:(c.x-h.x)/d,y:-(c.z-h.z)/d};else I.hd.add('interact');I.hd.add('attack');return I}
  if(T&&rm?.id==='lighthouse'&&st.sealed){const e=T.data.escort,d=Math.hypot(e.x-h.x,e.z-h.z);if(T.hazard&&d>1.5){I.mv={x:(e.x-h.x)/d,y:-(e.z-h.z)/d};I.hd.add('attack');return I}}
  if(near){const d=Math.hypot(near.x-h.x,near.z-h.z)-near.radius,A=h.def.attack.hits[0];const reach=A.projectile?A.projectile.range*.6:(A.hitbox.r??A.hitbox.len)*.8;
+  // A raised shield: circle to the flank instead of trading blows with it.
+  if(near.parry?.({dir:{x:near.x-h.x,z:near.z-h.z}})&&d<reach+2.2&&S.t%5<3.6){const side=(near.face.x*(h.z-near.z)-near.face.z*(h.x-near.x))>=0?1:-1,ux=(h.x-near.x)/(d+near.radius),uz=(h.z-near.z)/(d+near.radius);I.mv={x:-uz*side-ux*.25*(d>1?1:0),y:-(ux*side-uz*.25*(d>1?1:0))};return I}
   if(d>reach)I.mv={x:(near.x-h.x)/(d+near.radius),y:-(near.z-h.z)/(d+near.radius)};
   if(d<reach+.4){I.hd.add('attack');if(!P.cast&&S.ult&&g.meter>=100)I.ed.add('ult');
    if(P.bondFor()&&g.meter>=100&&S.bond){I.ed.delete('ult');I.ed.add('bond')}

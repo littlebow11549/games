@@ -114,7 +114,7 @@ export class Foe {
 
     switch (this.state) {
       case 'chase': {
-        this.face = toHero;
+        this.face = this.toward(toHero, dt);
         const a = this.pick(dist);
         if (a && this.gap <= 0) { this.begin(a); break; }
         const first = this.def.attacks[0];
@@ -128,7 +128,7 @@ export class Foe {
       case 'windup': {
         this.t -= dt;
         this.mesh.scale.y = 1 - 0.15 * Math.sin(Math.min(1, 1 - this.t / this.w) * Math.PI);
-        if (this.atk.telegraph.origin === 'self' && !this.atk.speed) this.face = toHero;
+        if (this.atk.telegraph.origin === 'self' && !this.atk.speed) this.face = this.toward(toHero, dt);
         if (this.t <= 0) this.fire();
         break;
       }
@@ -160,6 +160,13 @@ export class Foe {
     this.sync(dt);
   }
 
+  /** Shield bearers turn at their own pace, so they can be flanked. Everyone else faces the hero at once. */
+  toward(to, dt) {
+    if (!this.turnRate) return to;
+    const now = Math.atan2(this.face.z, this.face.x), turn = Math.atan2(this.face.x * to.z - this.face.z * to.x, this.face.x * to.x + this.face.z * to.z);
+    const a = now + Math.max(-this.turnRate * dt, Math.min(this.turnRate * dt, turn));
+    return { x: Math.cos(a), z: Math.sin(a) };
+  }
   rand([a, b]) { return a + Math.random() * (b - a); }
   setVuln(o) { this.vuln = { t: o.sec, mul: o.dmgMul ?? 1 }; this.g.hud?.toast?.(t('hud.opening')); }
 
@@ -277,6 +284,7 @@ export class Foe {
     if (this.dead || this.down) return;
     const g = this.g;
     if (this.invuln) { g.fx.number(this.x, this.def.height + 0.5, this.z, t('hud.invalid'), 'dmg-block'); return; }
+    if (this.parry?.(o)) { g.fx.number(this.x, this.def.height + 0.5, this.z, t('hud.invalid'), 'dmg-block'); g.audio?.play('sfx_foe_hit', { pitch: 7, vol: .6 }); this.clang = .18; return; }
     dmg *= (this.vuln.t > 0 ? this.vuln.mul : 1) * (this.def.takenMul ?? 1);
     this.hp -= dmg; this.flash = 0.08; this.flashInk = this.g.fx.ink ? this.g.party.active.color : null;
     if (!o.quiet) g.fx.number(this.x + (Math.random() - 0.5) * 0.6, this.def.height + 0.4, this.z, String(Math.round(dmg)), o.crit ? 'dmg-crit' : '');

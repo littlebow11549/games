@@ -37,7 +37,7 @@ export const STORY_CHAPTER_REVIEW = {
 export const OPENING_SCENES = {
   '1-1':['lastCall','kunlun','cg01','fallout','lifelineRail','briefing','cg02','rollCall'],
   '1-2':['plan12','factory'], '2-1':['plan21','landfall','cg07'], '2-2':['plan22','temple'],
-  '3-1':['plan31','flight','lastTrain'], '3-2':['plan32'], '4-1':['signal','plan41'], '4-2':['plan42'],
+  '3-1':['plan31','flight','lastTrain'], '3-2':['plan32'], '4-1':['signal','plan41'], '4-2':['plan42'], '5-1':['receipt','plan51','ascent'],
 };
 // 正式進關由 startStage 接手音樂。連播不建立 Stage，在第一張行動畫面交棒。
 export function openingTrack(id) {
@@ -76,6 +76,8 @@ export const STORM_BEATS = { switch:['switchyard'], stage_mid:['carriage','cg09'
 export const MINE_BEATS = { camp: ['stockade'], cell: ['prison', 'cg13'], shaft: ['witness'], lift: ['evacuation'] };
 // 4-2 lead sheet: the ledger scene splits where Paoxiao rises (before the fight) and answers it (before the duel).
 export const FORGE_BEATS = { pumps: ['pumps'], courier: ['courier'], order: ['order'], boss_intro: ['ledger:0:9'], boss_awaken: ['ledger:9:15'], after_duel: ['cg14', 'names'] };
+// 5-1: Menghuai plants his line before the fight and lays it down after; the father waits behind the last door.
+export const EYE_BEATS = { shadowway: ['shadowway'], archive: ['archive'], spikes: ['porcupine:0:2'], truce: ['porcupine:2:9'], doorway: ['doorway'], father: ['cg15', 'origin'] };
 export const TOWER_BEATS = {
   drums:['thunderHall'], ambush:['ambush'], lookout:['lookout32'], summit:['summit','sleeve'],
   after_duel:['shield','cg10','cg11','cg12','empty'],
@@ -121,6 +123,7 @@ export function playBeat(g, timings, after = () => {}) {
       : g.flags?.director && id === '3-2' && g.stage.tides ? TOWER_BEATS[tm]
       : g.flags?.director && id === '4-1' && g.stage.tides ? MINE_BEATS[tm]
       : g.flags?.director && id === '4-2' && g.stage.tides ? FORGE_BEATS[tm]
+      : g.flags?.director && id === '5-1' && g.stage.tides ? EYE_BEATS[tm]
       : g.flags?.director && id === '2-1' ? PORT_BEATS[tm]
       : g.flags?.director && id === '1-2' ? CITY_BEATS[tm] : STORY_BEATS[id]?.[tm];
     const shot = typeof document !== 'undefined' && g.stage.tides && (id === '2-1' || id === '2-2') && (id === '2-1'

@@ -1046,6 +1046,18 @@
  ],
  "objectives": [
   {
+   "id": "prop_spike",
+   "nameKey": "combat.obj.prop_spike.name",
+   "nameZh": "逆刺路標",
+   "stage": ["5-1"],
+   "tier": "light",
+   "threat": 0,
+   "drawCalls": 1,
+   "stats": { "hp": 1, "radius": 0.35, "height": 1, "poise": 0, "static": true },
+   "attacks": [],
+   "noteZh": "孟槐撤退時留下的刺標：一擊就碎，靠近 1.2 m 會豎起；規則在 js/world/eye.js，本體由程式繪製（js/world/eye-art.js）"
+  },
+  {
    "id": "prop_beastcore",
    "nameKey": "combat.obj.prop_beastcore.name",
    "nameZh": "外露的獸核",

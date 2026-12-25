@@ -90,6 +90,8 @@
    }
   ]
  },
+ "team": ["weiyan", "baizhi", "yueli"],
+ "away": ["shenting"],
  "blessingCap": 2,
  "start": "start",
  "goal": "core",
@@ -754,5 +756,24 @@
    "rest",
    "core"
   ]
+ },
+ "eye": {
+  "noteZh": "5-1 的程式規則（js/world/eye.js）。房間、門、鎖、波次照上面的鎖定規格；這裡只放座標、時間與會隨晝夜變化的地面。",
+  "turns": 4,
+  "sky": {"every": 40, "warn": 5, "first": 13, "altar": 8, "core": 10},
+  "gates": [["observatory", "lightbridge", "day"], ["observatory", "shadowpath", "night"], ["crystal", "shadowpath", "night"], ["eyealtar", "elite", "day"], ["eyealtar", "secret", "night"], ["crystal", "vault", "day"]],
+  "shift": {"observatory": [[51, 133, 57, 136.5], [61, 133, 67, 136.5], [51, 143.5, 57, 147], [61, 143.5, 67, 147]], "lightbridge": [[86, 98, 94, 107], [86, 109.5, 94, 118.5]], "eyealtar": [[57.6, 64.6, 64.4, 67.4], [57.6, 55, 64.4, 57.2]]},
+  "ring": {"center": [28, 12], "r0": 7, "r1": 9.6, "cross": 1.7},
+  "panes": [[51.4, 134.5, 56.6, 135], [61.4, 134.5, 66.6, 135], [51.4, 145, 56.6, 145.5], [61.4, 145, 66.6, 145.5]],
+  "floats": [[92.4, 96], [92.4, 120.4]],
+  "fall": {"dmg": 24, "foe": 0.25, "back": {"lightbridge": [84, 116]}},
+  "guard": {"arc": 150, "turn": 95},
+  "solids": [[59, 140, 1.3, "orrery"], [88, 96, 0.8, "pillar"], [92.6, 108.2, 0.8, "pillar"], [88.6, 120.4, 0.8, "pillar"], [26, 101, 1, "rock"], [31, 106, 1.1, "rock"], [37, 101.5, 1, "rock"], [37.5, 109, 1, "rock"], [26.5, 109.5, 1.1, "crystal"], [4, 134.5, 0.9, "crystal"], [14.5, 134, 0.9, "crystal"], [5.5, 140, 0.9, "crystal"], [15, 144.5, 0.9, "crystal"], [4.5, 145, 0.9, "crystal"], [11, 139.6, 0.9, "crystal"], [54, 81.2, 0.7, "terminal"], [68, 81.2, 0.7, "terminal"], [61, 98.6, 0.7, "terminal"], [57, 88, 0.9, "desk"], [65, 88, 0.9, "desk"], [56.5, 94, 0.9, "shelf"], [65.5, 94, 0.9, "shelf"], [61, 60.4, 1.2, "altar"], [56, 58, 0.8, "pillar"], [66, 58, 0.8, "pillar"], [56, 68, 0.8, "pillar"], [66, 68, 0.8, "pillar"], [25, 57.5, 1.2, "truck"], [34.5, 57, 1, "gate"], [25.5, 65.5, 1.2, "truck"], [34.8, 66, 1, "gate"], [28, 12, 3, "heart"], [24.2, 8.2, 0.7, "conduit"], [31.8, 8.2, 0.7, "conduit"], [24.2, 15.8, 0.7, "conduit"], [31.8, 15.8, 0.7, "conduit"]],
+  "beams": {"first": 3, "gap": 1.7, "every": 5.5, "warn": 1.3, "burn": 0.45, "w": 1.5, "dmg": 26, "rooms": {"crystal": [[4, 134.5, 14.5, 134], [5.5, 140, 15, 144.5], [4.5, 145, 11, 139.6]], "eyealtar": [[56, 58, 66, 68], [66, 58, 56, 68]]}},
+  "office": {"terminals": [[54, 82.9], [68, 82.9], [61, 96.9]], "sec": 4, "reach": 1.7},
+  "altar": {"at": [61, 62.4], "reach": 1.9, "hold": 0.9},
+  "reactor": {"dmg": 4, "tick": 1, "guards": [[85, 60.2], [85, 63.8]]},
+  "spikes": {"max": 3, "every": 2.7, "life": 10, "trigger": 1.2, "warn": 0.45, "r": 1.2, "dmg": 10, "slow": 0.3, "slowSec": 2},
+  "shardAt": [87.8, 62]
  }
 }
