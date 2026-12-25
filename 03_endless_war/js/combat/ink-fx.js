@@ -4,10 +4,10 @@
 // 因此技能與大招爆發時先壓暗場景（dim），再疊上光。
 import * as THREE from 'three';
 
-export const INK = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13 };
+export const INK = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14 };
 const MODE = { FACE: 0, FLOOR: 1, AXIS: 2 };
 const FLOOR_LOOK = new Set([INK.RING, INK.CRACK, INK.SIGIL]);
-const CAP = 220, TAU = Math.PI * 2;
+const CAP = 360, TAU = Math.PI * 2;
 
 // 墨線、暗部、中間色、亮部。白芯共用。
 const PALETTES = {
@@ -17,10 +17,14 @@ const PALETTES = {
   jade: ['#032c28', '#0a8a68', '#2ee6a2', '#d0ffdc'],
   light: ['#472208', '#cb8214', '#ffca48', '#fff2b4'],
   earth: ['#23140b', '#7c4a20', '#dc9c3a', '#ffe3a4'],
+  night: ['#160433', '#6a16d8', '#a04cff', '#e0a8ff'],
   foe: ['#22051a', '#8e0e3e', '#ff2f5c', '#ffb49c'],
 };
 const PAL = Object.fromEntries(Object.keys(PALETTES).map((k, i) => [k, i]));
 export const heroInk = { weiyan: 'fire', shenting: 'volt', hailan: 'water', baizhi: 'jade', yueli: 'light', shipo: 'earth' };
+
+/** 角色代號或色盤名稱都可以。 */
+export const inkPal = (id) => heroInk[id] ?? (id in PALETTES ? id : 'light');
 
 /** 加色混合：畫面 = 背景 + 光。 */
 export const ADD = Object.freeze({
@@ -110,6 +114,10 @@ const FRAGMENT = /* glsl */`
     return c + c1 * glow * exp(min(0., h) * 5.) * step(h, 0.) ;
   }
   vec4 toon(float h, float rim, float glow) { return vec4(glowRamp(h, rim, glow), 0.); }
+  // 細線：d 為距離、w 為半寬；不足一個像素時改以亮度淡出，避免斷線與閃爍。
+  float hair(float d, float w, float px) { float k = max(w, px*.7); return (1.-smoothstep(k*.3, k, abs(d))) * min(1., .45 + w/k*.55); }
+  // 流線：沿 along 拉長的細絲，across 每單位約 n 條。
+  float strands(vec2 st, float n) { float a_ = texture2D(tex, vec2(st.x, st.y*n*.055)).g, b_ = texture2D(tex, vec2(st.x*1.7+.37, st.y*n*.11)).r; return smoothstep(.52, .8, a_*.62+b_*.42); }
   float zig(float u, float n, float s) {
     float k = u*n, i = floor(k), f = k-i;
     return mix(hash(i+s)-.5, hash(i+1.+s)-.5, f);
@@ -124,7 +132,8 @@ const FRAGMENT = /* glsl */`
       float n = texture2D(tex, q*.34 + vec2(sd, sd*1.7 - p*.75)).r, m = texture2D(tex, q*.62 + vec2(sd*2.3, -p*1.3)).g;
       float h = .98 - length(d)*1.12 - (n*.62 + m*.2) * mix(.5, 1.5, p);
       h -= smoothstep(.45, 1., p) * (.55 + .7*(1.-length(d - vec2(0., -.25))));
-      o = toon(h*1.25, .085, .34*(1.-p)) * .74;
+      float px = fwidth(h), body = smoothstep(0., .3, h), lick = strands(vec2(q.y*.3 - p*.9 + sd, q.x*1.3 + (n-.5)*1.6 + sd*3.), 5.);
+      o = vec4((c1*.42*body + c2*.3*body*(.25+lick) + c3*.5*body*lick*smoothstep(.12, .4, h) + (c2+c3)*.36*hair(h-.03, .035, px) + (c3+.3)*.45*smoothstep(.42, .75, h)*lick + c1*.22*exp(min(0., h)*6.)*step(h, 0.))*(1.-p*.35), 0.);
     } else if (type == 1) { // 煙團：數個圓球聯集，亮面在上
       float h = -1.;
       for (int i = 0; i < 5; i++) {
@@ -137,47 +146,63 @@ const FRAGMENT = /* glsl */`
       o = vec4((c1*.34 + c2*.2*wisp) * smoothstep(0., .4, h) * (.35+wisp) * (1.-p), 0.);
     } else if (type == 2) { // 爆芒：長短不一的尖刺，淡出時中央鏤空
       float n = misc.x, k = (a/(2.*PI)+.5)*n + sd*7., i = floor(k), f = abs(fract(k)-.5)*2.;
-      float len = mix(.42, 1., hash(mod(i, n)+sd*31.));
-      float R = mix(.26, len, pow(1.-f, 1.7)) * .97;
-      float h = (R - r) / max(.22, R);
-      h -= smoothstep(.35, 1., p) * (1.35 - r*.9);
-      o = toon(h, .1, .5*(1.-p));
+      float id = mod(i, n), len = mix(.35, .98, hash(id+sd*31.))*ease(p*5.), px = fwidth(r), side = f*PI/n*r;
+      float w = (.006 + .022*pow(hash(id*3.+sd), 2.))*pow(max(0., 1.-r/max(.02, len)), .7), gap = smoothstep(.3, 1., p)*len;
+      float l = r < len ? hair(side, w, px)*smoothstep(gap*.6, gap+.02, r) : 0., core = exp(-r*r*70.)*(1.-smoothstep(.15, .7, p)), g = exp(-r*5.5)*(1.-p);
+      o = vec4((c2*.5+c3*.55+.12)*l*(1.-p*.6) + (c3*.6+.55)*core + c1*.55*g + c2*.18*g, 0.);
     } else if (type == 3) { // 碎片
-      float h = 1. - abs(q.x)*1.15/(1.-.55*q.y*step(0., q.y)) - pow(abs(q.y), 1.6);
-      o = toon(h - p*p*.35, .2, .4*(1.-p));
+      float u = q.y*.5+.5, w = .3*smoothstep(0., .8, u)*(1.-smoothstep(.86, 1., u)), px = fwidth(q.x);
+      o = vec4(((c2*.45+c3*.55+.2)*hair(q.x, w, px) + c1*.5*exp(-abs(q.x)*4.)*u)*(1.-p*p)*smoothstep(0., .25, u), 0.);
     } else if (type == 4) { // 火羽／火舌
-      float u = q.y*.5+.5, bend = misc.x * sin(u*PI*.9) , n = texture2D(tex, vec2(q.x*.22+sd, u*.8 - p*1.1 + sd)).r;
-      float barb = abs(fract(u*misc.y + abs(q.x-bend)*1.5)-.5);
-      float W = pow(max(0., sin(PI*pow(u, .62))), .8) * (.72 - .2*barb*step(.12, u)) + .001;
-      float h = (W - abs(q.x-bend)) / max(.2, W);
-      h -= n*.42 + smoothstep(.25, 1., p + (u-.5)*-.35)*1.5*(.45+n);
-      o = toon(h, .11, .32*(1.-p));
-    } else if (type == 5) { // 落雷：兩段頻率的折線，附分岔
-      float u = q.y*.5+.5, fr = floor(misc.w), pin = min(1., min(u, 1.-u)*7.);
-      float x = (zig(u, misc.x, fr*13.+sd*50.)*.95 + zig(u, misc.x*2.7, fr*7.+sd*20.)*.35)*pin;
-      float W = misc.y*(.7+.5*hash(floor(u*misc.x)+fr))*(1.-smoothstep(.35, 1., p)*.85);
-      float h = 1. - abs(q.x-x)/W;
-      for (int i = 0; i < 3; i++) {
-        float b = .22 + .24*float(i) + .1*hash(fr+float(i)*3.+sd), t = (u-b)/.24, sg = mod(float(i), 2.)*2.-1.;
-        if (t > 0. && t < 1.) { float bx = (zig(b, misc.x, fr*13.+sd*50.)*.95 + zig(b, misc.x*2.7, fr*7.+sd*20.)*.35)*pin + sg*t*.62 + zig(t, 4., fr+float(i))*.16; h = max(h, 1. - abs(q.x-bx)/(W*.55*(1.-t)+.001)); }
+      float u = q.y*.5+.5, v = q.x - misc.x*sin(u*PI*.9), px = fwidth(q.x), n = texture2D(tex, vec2(q.x*.22+sd, u*.8 - p*1.1 + sd)).r;
+      float W = pow(max(0., sin(PI*pow(u, .62))), .8)*.66 + .001, k = abs(v)/W;
+      float b = u*misc.y*1.1 - k*.55*(1.2-u), barb = strands(vec2(k*.12 + sd, b), 9.), split = 1.-smoothstep(.1, .3, k)*step(hash(floor(b*2.6)+sd*9.), .22);
+      float h = 1. - k - n*.35, gone = smoothstep(.3, 1., p + (u-.5)*-.35)*1.5, live = smoothstep(gone-.12, gone, 1.2-n-.25*k), in_ = smoothstep(0., .1, h);
+      float quill = hair(v, .035*(1.-u)+.008, px)*smoothstep(.0, .08, u)*(1.-smoothstep(.88, 1., u));
+      o = vec4((c1*.3*in_*split + (c2*.6+c3*.2)*barb*split*in_ + (c3*.6+.35)*quill + c3*.45*hair(h-.03, .05, fwidth(h)) + c1*.16*exp(min(0., h)*5.)*step(h, 0.))*live*(1.-p*p*.6), 0.);
+    } else if (type == 5) { // 電弧：髮絲粗細的主弧、兩條游絲、五根帶折角的分岔
+      float u = q.y*.5+.5, fr = floor(misc.w), S = fr*13.+sd*50., N = misc.x, pin = min(1., min(u, 1.-u)*6.);
+      float px = fwidth(q.x), W = max(misc.y*.2, px*.75), fade = 1.-smoothstep(.45, 1., p);
+      float path = zig(u, N, S)*.78 + zig(u, N*2.6, S+31.)*.3 + zig(u, N*7., S+67.)*.12, X = path*pin;
+      float d = abs(q.x-X), core = 1.-smoothstep(W*.35, W, d), thin = 0., halo = exp(-d/(misc.y*.62));
+      for (int i = 0; i < 2; i++) {
+        float k = float(i), sg = k*2.-1., y = X + sg*(.1+.16*abs(zig(u, 3., S+k*9.)))*pin + zig(u, N*3.2, S+k*17.+5.)*.3*pin;
+        float gate = smoothstep(.35, .6, texture2D(tex, vec2(u*1.3+k*.4+sd, fr*.17)).r + .12), e = abs(q.x-y), w = max(W*.42, px*.6);
+        thin = max(thin, (1.-smoothstep(w*.3, w, e))*gate*.75); halo += .3*gate*exp(-e/(misc.y*.3));
       }
-      h = max(h, -1.);
-      o = toon(h*.95, .24, .75*(1.-p)) * (1.-smoothstep(.8, 1., p));
+      for (int i = 0; i < 5; i++) {
+        float k = float(i), b = .08 + .17*k + .1*hash(fr+k*3.+sd), L = .16+.16*hash(fr*2.+k+sd), t = (u-b)/L, sg = mod(k, 2.)*2.-1.;
+        if (t > 0. && t < 1.) {
+          float bp = min(1., min(b, 1.-b)*6.), root = (zig(b, N, S)*.78 + zig(b, N*2.6, S+31.)*.3)*bp;
+          float x = root + sg*t*(.35+.4*hash(k+fr)) + zig(t, 5., S+k*7.)*.2 + zig(t, 13., S+k*11.)*.07, w = max(W*.6*(1.-t), px*.55), e = abs(q.x-x);
+          thin = max(thin, (1.-smoothstep(w*.3, w, e))*(1.-t*.55)); halo += .3*(1.-t)*exp(-e/(misc.y*.3));
+        }
+      }
+      o = vec4((c1*.62*min(1.3, halo) + (c2*.55+c3*.4)*max(core, thin) + vec3(.8, .88, 1.)*.75*core)*fade, 0.);
+      o *= 1.-smoothstep(.8, .98, abs(q.x));
     } else if (type == 6) { // 地面衝擊波：毛筆邊
       float R = mix(.2, .9, ease(p*1.15)), n = texture2D(tex, vec2(a/PI*1.5 + sd, r*.5 - p*.6)).r, m = texture2D(tex, vec2(a/PI*4. + sd, .3)).g;
-      float T = misc.x*(1.-ease(p)*.8);
-      float d = r - R + (n-.5)*.07 + (m-.5)*.03, h = d > 0. ? 1. - d/(T*.25+.004) : 1. + d/(T*(.35+n*1.1));
-      h -= smoothstep(.25, 1., p)*(n*.9+m*.5);
-      o = toon(h*.8, .12, .3*(1.-p));
+      if (misc.y > .5) { // 電環：細折線繞圈
+        float t = a/(2.*PI)+.5, f = floor(p*10.), px = fwidth(r), W = max(.012, px*.8), seam = min(1., min(t, 1.-t)*18.), l = 0., g = 0.;
+        for (int i = 0; i < 3; i++) { float k = float(i), e = abs(r - R - (zig(t, 26.+k*9., f*7.+k*13.+sd*40.)*.13 + zig(t, 71., f*3.+k*5.+sd*9.)*.05)*seam), on = k < .5 ? 1. : smoothstep(.4, .6, texture2D(tex, vec2(t*2.+k*.3, f*.13+sd)).r+.08); l = max(l, (1.-smoothstep(W*.3, W*(k < .5 ? 1. : .7), e))*on*(1.-k*.25)); g += on*exp(-e*(k < .5 ? 22. : 40.))*.6; }
+        gl_FragColor = vec4((c1*.55*g + (c2*.55+c3*.4+vec3(.45))*l)*(1.-p*p)*edge*gain, 0.); return;
+      }
+      // 前緣一條細線，後方拖三到五道被氣流扯開的游絲
+      float T = misc.x*(1.7-ease(p)*.9), px = fwidth(r), d = R - r + (n-.5)*.05, back = clamp(d/T, 0., 1.), in_ = step(0., d)*(1.-back);
+      float line = hair(d, .009, px)*(.55+.6*m), second = hair(d - T*.22 - (m-.5)*.05, .005, px)*smoothstep(.35, .6, n);
+      float st = strands(vec2(a/PI*.9 + sd - p*.15, d/T*1.6 + n*.7), 6.)*in_;
+      float keep = 1.-smoothstep(.3, 1., p*(.7+n*.6));
+      float gust = smoothstep(.42, .72, n*.6+m*.45);
+      o = vec4((c1*.09*in_*in_*gust + (c2*.7+c3*.2)*st*in_*(.12+gust) + (c2*.5+c3*.6+.08)*line*(.35+.65*gust) + c3*.6*second + c1*.28*exp(-abs(d)*20.)*(.4+.6*gust))*keep, 0.);
     } else if (type == 7) { // 裂地：裂縫先亮後冷卻
       float n = misc.x, k = (a/(2.*PI)+.5)*n + texture2D(tex, vec2(r*.7+sd, a*.16)).r*.55, i = floor(k), f = (fract(k)-.5)/n*2.*PI*r;
-      float L = mix(.5, .98, hash(mod(i, n)+sd*17.))*ease(p*7.), W = misc.y*(1.-r/max(.02, L))*(.35+.65*smoothstep(0., .25, r));
+      float L = mix(.5, .98, hash(mod(i, n)+sd*17.))*ease(p*7.), W = misc.y*.42*(1.-r/max(.02, L))*(.35+.65*smoothstep(0., .25, r));
       float jag = (texture2D(tex, vec2(r*2.3+i*.37, sd)).b-.5)*.13*r;
       float h = r < L ? 1. - abs(f+jag)/max(.004, W) : -1.;
-      float pit = (misc.y*1.5*ease(p*8.) - r + (texture2D(tex, vec2(a*.32, sd)).b-.5)*.1)*6.;
+      float pit = (misc.y*.6*ease(p*8.) - r + (texture2D(tex, vec2(a*.32, sd)).b-.5)*.1)*6.;
       h = max(h, pit);
       float heat = 1.-smoothstep(.02, .95, p + r*.18);
-      o = vec4((c1*.7*smoothstep(0., .3, h) + c2*.6*smoothstep(.2, .55, h)*heat + (c3+.25)*.7*smoothstep(.45, .85, h)*heat*heat) * heat * (1.-smoothstep(L*.55, L*.9, r)) + c1*heat*.3*exp(-r*2.6), 0.);
+      o = vec4((c1*.7*smoothstep(0., .3, h) + c2*.6*smoothstep(.2, .55, h)*heat + (c3+.25)*.7*smoothstep(.45, .85, h)*heat*heat) * heat * (1.-smoothstep(L*.55, L*.9, r)) + c1*heat*.22*exp(-r*2.6), 0.);
     } else if (type == 8) { // 斬擊：外緣最亮，內側沿刀路撕裂
       float arc = misc.x, sg = misc.y, t = (a*sg + arc*.5)/arc;
       float head = ease(p*2.6)*1.04, tail = smoothstep(.3, 1., p)*1.02;
@@ -185,21 +210,21 @@ const FRAGMENT = /* glsl */`
         float s = clamp((t-tail)/max(.02, head-tail), 0., 1.);
         float taper = pow(s, .85)*smoothstep(0., .09, 1.-s)*step(tail, t)*step(t, head);
         float out_ = .93 - .05*(1.-s), T = (.2+.42*misc.z)*taper + .001;
-        float v = (out_ - r)/T;
-        float st = texture2D(tex, vec2(t*.55*arc - p*.5 + sd, r*3.2)).r, fine = texture2D(tex, vec2(t*.9*arc + sd, r*7.)).b;
-        float h = v < 0. ? 1. + v*T*26. : 1. - v*(.72 + st*.95) - fine*.2*v;
-        h -= p*p*.75*(st + .25);
-        if (taper <= .001) h = -1.;
-        o = toon(h*.92, .1, .26*(1.-p));
+        float d = out_ - r, v = d/T, px = fwidth(r);
+        float st = strands(vec2(t*.32*arc - p*.4 + sd, v*1.5 + sd*4.), 6.5), tear = texture2D(tex, vec2(t*.5*arc + sd, .3+v*.2)).r;
+        float in_ = step(0., d)*max(0., 1.-v*(.75+tear*.6))*smoothstep(0., .02, taper);
+        float line = hair(d, .011*taper+.002, px), second = hair(d - T*.16 - (tear-.5)*.04, .005, px)*smoothstep(.3, .55, tear), live = 1.-p*p;
+        o = vec4((c1*.42*in_*in_ + (c2*.65+c3*.22)*st*in_ + (c3*.75+.15)*line*smoothstep(0., .15, taper) + c3*.7*second*in_ + c1*.4*exp(-abs(d)*24.)*smoothstep(0., .2, taper))*live, 0.);
       }
     } else if (type == 9) { // 突刺：槍形光錐
       float u = q.y*.5+.5, n = texture2D(tex, vec2(q.x*.5+sd, u*.7 - p*1.6)).r;
       float hd = ease(p*3.2), tl = smoothstep(.28, 1., p);
       float s = (u-tl)/max(.02, hd-tl);
-      float W = s > 0. && s < 1. ? .82*pow(s, .7)*pow(max(0., 1.-s), .5)*1.55 : 0.;
-      float h = W > .01 ? 1. - abs(q.x + zig(u, 9., floor(p*14.)+sd*40.)*.16)/W : -1.;
-      h -= n*.5*(1.-s*.7) + p*p*.3;
-      o = toon(h, .13, .5*(1.-p));
+      float W = s > 0. && s < 1. ? .8*pow(s, .8)*pow(max(0., 1.-s), .5)*1.55 : 0., px = fwidth(q.x);
+      if (W > .01) {
+        float v = q.x/W, st = strands(vec2(u*.45 - p*1.1 + sd, v*1.2 + (n-.5)*.7 + sd*5.), 6.), in_ = max(0., 1.-abs(v)-n*.2);
+        o = vec4((c1*.42*in_ + (c2*.6+c3*.25)*st*in_ + (c3*.7+.45)*hair(q.x + zig(u, 11., floor(p*14.)+sd*40.)*.07, .045*W+.006, px) + c3*.5*hair(abs(v)-.62-n*.25, .05, fwidth(v))*s)*(1.-p*p), 0.);
+      }
     } else if (type == 10) { // 水花：圓頭水柱外翻，頂端離水成珠
       float g = ease(p*2.4), body = 9., drops = -1., n = texture2D(tex, q*.45+vec2(sd, p*.35)).r;
       for (int i = 0; i < 5; i++) {
@@ -215,21 +240,38 @@ const FRAGMENT = /* glsl */`
       h -= smoothstep(.4, 1., p)*(n*.2+.03) + (n-.5)*.05;
       float w = clamp(fwidth(h), .003, .05), s = smoothstep(-w, w, h), lip = s*(1.-smoothstep(.03, .075, h));
       o = vec4(c2*.38*s + c1*.35*s + vec3(.75, .95, 1.)*.8*lip + c1*.2*exp(min(0., h)*16.)*(1.-s), 0.) * (1.-p*p);
-    } else if (type == 11) { // 狐尾：S 形、尖端白
-      float u = q.y*.5+.5, cx = (sin(u*3.6 + misc.x*1.2)-sin(misc.x*1.2))*.42*misc.y*u;
-      float n = texture2D(tex, vec2(q.x*.3+sd, u*.7 - p*1.2)).r;
-      float W = .5*pow(u, .55)*pow(max(0., 1.-u), .42)*1.5*smoothstep(0., .25, p*4.-u*.6) + .001;
-      float h = 1. - abs(q.x-cx)/W; h -= n*.45*(1.-u*.4) + smoothstep(.5, 1., p)*(1.2*n+.6);
-      h += smoothstep(.55, .95, u)*.3*step(.05, h);
-      o = toon(h, .12, .3*(1.-p));
-    } else if (type == 12) { // 聖印：幾何線條
-      float open = ease(p*3.), R = r/max(.05, open), th = .022, h = -1.;
-      float A = a + p*1.1;
-      h = max(h, 1.-abs(R-.9)/.04); h = max(h, 1.-abs(R-.62)/.022);
-      float k = PI/3.; for (int i = 0; i < 2; i++) { float b = mod(A + float(i)*k, k*2.) - k; h = max(h, 1.-abs(R*cos(b)-.445)/th * step(R, .93)-step(.9, R)); }
-      float pt = mod(A, PI/6.)-PI/12.; h = max(h, (1.-abs(R*sin(pt))/.05*1.-abs(R-.76)/.11));
-      h -= smoothstep(.65, 1., p)*(texture2D(tex, q*.6+sd).r*1.4+.4);
-      o = toon(h, .2, .22*(1.-p));
+    } else if (type == 11) { // 狐尾：細根、豐中段、尖梢內捲，毛流順著尾身
+      float u = q.y*.5+.5, wag = sin(p*5.+misc.x)*.06, cx = misc.y*(.95*u*u - 1.25*pow(u, 4.) + wag*u*2.) + sin(u*5.+misc.x)*.05*u;
+      float W = .56*pow(u, .75)*pow(max(0., 1.-u), .8)*1.7*smoothstep(0., .3, p*4.5-u*.8) + .001, v = (q.x-cx)/W;
+      float fur = texture2D(tex, vec2(v*.42 + u*.25 + sd, u*.38 - p*.35)).g, fine = texture2D(tex, vec2(v*1.1 + sd*3., u*.6 - p*.5)).b;
+      float h = 1. - abs(v) - (1.-fur)*.5*(.35+u) - fine*.12;
+      h -= smoothstep(.5, 1., p)*(1.1*(1.-fur)+.5);
+      float body = smoothstep(0., .12, h), rim = hair(h-.03, .04, fwidth(h)), strand = strands(vec2(u*.4 - p*.35 + sd, v*1.3 + u*.5), 6.);
+      o = vec4((c1*.24 + (c2*.5+c3*.2)*strand + (c3+.2)*.4*smoothstep(.62, .95, u)*strand)*body + (c2*.3+c3*.6)*rim*(1.-smoothstep(.6, 1., p)) + c1*.2*exp(min(0., h)*4.)*step(h, 0.)*u*(1.-u)*3.*(1.-p), 0.);
+    } else if (type == 14) { // 光束：平直光柱，芯細邊柔，內有上行流線
+      float u = q.y*.5+.5, grow = ease(p*5.), thin = 1.-smoothstep(.3, 1., p)*.85, ends = smoothstep(0., .06, u)*(1.-smoothstep(.45, 1., u*(.6+.4*p)))*step(u, grow);
+      float x = abs(q.x)/thin, st = texture2D(tex, vec2(q.x*.8+sd, u*.22 - p*.9)).g, W = .3;
+      float l = (1.-smoothstep(W*.12, W*.34, x)), b = 1.-smoothstep(W*.5, W*1.5, x), g = exp(-x*4.2);
+      o = vec4((c1*.55*g + c2*.4*b*(.4+st) + (c3*.5+.4)*l + c3*.45*smoothstep(.62, .8, st)*g)*ends*(1.-p*p), 0.);
+    } else if (type == 12) { // 聖印：misc.y 0 為玫瑰窗，1 為狐火渦紋，2 為夜月
+      float t = max(1., misc.x), open = ease(p*3.*t), R = r/max(.05, open), A = a + p*1.1*t, px = fwidth(r)*1.1, l = 0.;
+      #define LN(d, w) (1.-smoothstep((w)*.35, max(w, px), abs(d)))
+      l = max(LN(R-.92, .013), LN(R-.86, .006)*.6);
+      if (misc.y < .5) {
+        float k = mod(A, PI/4.)-PI/8., k2 = mod(A+PI/8., PI/4.)-PI/8.;
+        l = max(l, LN(length(vec2(R*cos(k)-.6, R*sin(k)))-.235, .009)); l = max(l, LN(length(vec2(R*cos(k2)-.38, R*sin(k2)))-.15, .007)*.8);
+        l = max(l, LN(R-.2, .01)); l = max(l, (1.-smoothstep(0., .03, abs(k2)*R+abs(R-.79)*.45-.018)));
+        l = max(l, LN(R*sin(mod(A, PI/24.)-PI/48.), .006)*step(.875, R)*step(R, .915)*.8);
+      } else if (misc.y < 1.5) {
+        for (int i = 0; i < 2; i++) { float sg = float(i)*2.-1., k = mod(A*sg + R*2.7 + float(i)*.3, PI*2./9.)-PI/9.; l = max(l, LN(k*R, .012*(1.-R)+.007)*smoothstep(.26, .34, R)*step(R, .86)*(i == 0 ? 1. : .5)); }
+        float f = mod(A+.2, PI*2./9.)-PI/9.; l = max(l, 1.-smoothstep(0., .035, abs(f)*R*(1.+max(0., R-.74)*9.)+abs(R-.75)*.4-.03)); l = max(l, LN(R-.28, .009));
+      } else {
+        float k = mod(A, PI/3.)-PI/6.; vec2 m = vec2(R*cos(k)-.62, R*sin(k));
+        float M = max(length(m)-.15, .125-length(m-vec2(.055, 0.))); l = max(l, max(LN(M, .008), step(M, 0.)*.16)); l = max(l, LN(R-.4-.035*cos(A*12.), .008)); l = max(l, LN(R-.7-.05*cos(A*6.), .006)*.7);
+      }
+      #undef LN
+      float keep = open*(1.-smoothstep(1.-.35/t, 1., p))*step(R, 1.), sweep = .55+.45*pow(.5+.5*cos(A*2.-p*t*7.), 3.);
+      o = vec4(((c1*.5+c2*.5)*l*sweep + (c3*.5+.2)*l*l*sweep*(1.-min(.65, (t-1.)*.3)) + c1*.1*smoothstep(.2, .92, R)*step(R, .92))*keep, 0.);
     } else { // 整道大浪：浪脊捲出浪爪，浪身帶流線，浪腳翻白沫
       float x = q.x, y = q.y*.5+.5, rise = ease(p*3.) * (1.-smoothstep(.5, 1., p)*.75), N = misc.x;
       float n = texture2D(tex, vec2(x*N*.12+sd, y*.45-p*.9)).r, m = texture2D(tex, vec2(x*N*.3-p*.4, y*.8+sd)).g;
@@ -257,13 +299,14 @@ const FRAGMENT = /* glsl */`
     gl_FragColor = vec4(o.rgb * gain, 0.);
   }`;
 
-/** 新特效目前由網址 ?fx=new 開啟，供新舊對照。 */
-export const inkOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('fx') === 'new';
+/** 疊加特效為預設；網址加 ?fx=old 可切回舊特效對照。 */
+export const inkOn = () => typeof location === 'undefined' || new URLSearchParams(location.search).get('fx') !== 'old';
 /** 舊呼叫端只給色碼時，挑最接近的色盤。 */
 export function inkOfColor(c) {
   const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, hi = Math.max(r, g, b), lo = Math.min(r, g, b);
   if (hi - lo < 46) return b > r ? 'volt' : 'light';
   if (hi === r) return g > 150 ? 'light' : b > g ? 'foe' : 'fire';
+  if (r > 150 && b === hi) return 'night';
   if (hi === g) return b > 190 ? 'water' : 'jade';
   return g > 165 ? 'water' : 'volt';
 }
@@ -272,7 +315,7 @@ const cubic = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 
 export class InkFx {
   constructor(scene, reduce = () => false) {
-    this.reduce = reduce; this.items = []; this.seed = 1; this.clock = 0;
+    this.reduce = reduce; this.items = []; this.fields = []; this.seed = 1; this.clock = 0;
     const geo = new THREE.InstancedBufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
     geo.setIndex([0, 1, 2, 0, 2, 3]);
@@ -305,11 +348,12 @@ export class InkFx {
   add(type, pal, o) {
     if (this.items.length >= CAP) return null;
     const e = {
-      type, pal: PAL[pal] ?? 0, mode: o.axis || o.along ? MODE.AXIS : FLOOR_LOOK.has(type) || o.floor ? MODE.FLOOR : MODE.FACE,
+      type, pal: PAL[pal] ?? 0, mode: o.axis || o.along ? MODE.AXIS : o.face ? MODE.FACE : FLOOR_LOOK.has(type) || o.floor ? MODE.FLOOR : MODE.FACE,
       x: o.x, y: o.y ?? 1, z: o.z, vx: o.vx ?? 0, vy: o.vy ?? 0, vz: o.vz ?? 0, g: o.g ?? 0, drag: o.drag ?? 0,
       dx: o.axis?.[0] ?? o.dir?.x ?? 0, dy: o.axis?.[1] ?? o.pitch ?? 0, dz: o.axis?.[2] ?? o.dir?.z ?? 1, tilt: o.tilt ?? 0,
       w: o.w ?? o.size ?? 1, h: o.h ?? o.size ?? 1, g0: o.grow?.[0] ?? 1, g1: o.grow?.[1] ?? 1, rot: o.rot ?? 0, spin: o.spin ?? 0,
       life: o.life ?? .4, age: -(o.at ?? 0), sd: o.seed ?? this.rnd(), m: o.misc ?? [0, 0, 0, 0], bias: o.bias ?? (FLOOR_LOOK.has(type) ? .05 : .7), step: o.step ?? 0, along: !!o.along,
+      on: o.on ?? null, off: o.off ?? 0, hold: o.hold ?? null, orbit: o.orbit ?? null, turn: o.turn ?? 0,
     };
     this.items.push(e); return e;
   }
@@ -324,17 +368,23 @@ export class InkFx {
     this.shade.material.uniforms.k.value = dark; this.shade.visible = dark > .01;
     let n = 0;
     const { iPos, iDir, iForm, iLook, iMisc } = this.attr;
-    this.items = this.items.filter((e) => (e.age += dt) < e.life);
+    this.fields = this.fields.filter((f) => {
+      if (f.on?.gone || (f.age += dt) >= f.life) return false;
+      for (f.next -= dt; f.next <= 0; f.next += f.every) f.emit(f);
+      return true;
+    });
+    this.items = this.items.filter((e) => (e.age += dt) < e.life && !e.on?.gone);
     // 地面層先畫，其餘依加入順序疊上。
     for (const floor of [true, false]) for (const e of this.items) {
       if ((e.mode === MODE.FLOOR && FLOOR_LOOK.has(e.type)) !== floor || e.age < 0) continue;
       const p = e.age / e.life, k = Math.exp(-e.drag * dt);
       e.vx *= k; e.vz *= k; e.vy = e.vy * k - e.g * dt;
+      if (e.on) this.follow(e, dt);
       e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; e.rot += e.spin * dt;
       const s = e.g0 + (e.g1 - e.g0) * cubic(p * 1.6), i = n * 4;
       let { dx, dy, dz } = e, x = e.x, y = e.y, z = e.z;
       if (e.along) { const v = Math.hypot(e.vx, e.vy, e.vz) || 1, l = e.h * s * (1 - p * .5); dx = e.vx / v * l; dy = e.vy / v * l; dz = e.vz / v * l; x -= dx / 2; y -= dy / 2; z -= dz / 2; }
-      const look = e.step ? Math.min(.999, Math.floor(e.age * e.step) / e.step / e.life + .5 / e.step / e.life) : p;
+      const look = e.hold !== null ? e.hold + .04 * Math.sin(this.clock * 21 + e.sd * 9) : e.step ? Math.min(.999, Math.floor(e.age * e.step) / e.step / e.life + .5 / e.step / e.life) : p;
       iPos.array.set([x, y, z, e.rot], i); iDir.array.set([dx, dy, dz, e.tilt], i);
       iForm.array.set([e.w * s * (e.along ? 1 - p * .6 : 1), e.h * s, e.mode, e.bias], i); iLook.array.set([e.type, look, e.sd, e.pal], i);
       iMisc.array.set([e.m[0], e.m[1], e.m[2], e.type === INK.BOLT ? Math.floor(e.age * 20) : e.m[3]], i);
@@ -343,13 +393,26 @@ export class InkFx {
     this.mesh.visible = n > 0; this.mesh.geometry.instanceCount = n;
     if (n) for (const a of Object.values(this.attr)) { a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; }
   }
-  clear() { this.items.length = 0; this.dims.length = 0; this.update(0); }
+  /** 跟著 on（{x,z,vx,vz,gone}）移動；orbit 為繞行，off 為沿行進方向的位移。 */
+  follow(e, dt) {
+    e.x = e.on.x; e.z = e.on.z;
+    if (e.orbit) { const a = e.orbit.a + this.clock * e.orbit.w; e.x += Math.sin(a) * e.orbit.r; e.z += Math.cos(a) * e.orbit.r; }
+    if (e.turn) { const c = Math.cos(e.turn * dt), s = Math.sin(e.turn * dt), x = e.dx; e.dx = x * c + e.dz * s; e.dz = e.dz * c - x * s; }
+    if (e.off || e.mode === MODE.AXIS && !e.orbit) {
+      const l = Math.hypot(e.on.vx, e.on.vz) || 1, fx = e.on.vx / l, fz = e.on.vz / l;
+      e.x += fx * e.off; e.z += fz * e.off;
+      if (e.mode !== MODE.FACE) { const k = e.mode === MODE.AXIS ? e.h : 1; e.dx = fx * k; e.dz = fz * k; }
+    }
+  }
+  /** 持續特效：每 every 秒呼叫一次 emit，直到 life 結束或 on.gone。 */
+  field(o) { const f = { age: 0, next: 0, every: .1, life: 1, on: null, ...o }; if (this.fields.length < 12) this.fields.push(f); return f; }
+  clear() { this.items.length = this.fields.length = 0; this.dims.length = 0; this.update(0); }
 
   // ---------- 共用組件 ----------
   sparks(pal, x, y, z, n, speed, o = {}) {
     for (let i = 0; i < n; i++) {
       const a = o.dir ? Math.atan2(o.dir.x, o.dir.z) + this.span(-1, 1) * (o.cone ?? .8) : i / n * TAU + this.span(-.3, .3), v = speed * this.span(.55, 1.15);
-      this.add(INK.SHARD, pal, { x, y, z, vx: Math.sin(a) * v, vz: Math.cos(a) * v, vy: this.span(.12, .7) * speed * (o.up ?? .8), g: o.g ?? 13, drag: 2.2, w: this.span(.07, .13) * (o.scale ?? 1), h: this.span(.6, 1.1) * (o.scale ?? 1), along: true, life: this.span(.26, .46) * (o.time ?? 1), at: o.at });
+      this.add(INK.SHARD, pal, { x, y, z, vx: Math.sin(a) * v, vz: Math.cos(a) * v, vy: this.span(.12, .7) * speed * (o.up ?? .8), g: o.g ?? 13, drag: 2.2, w: this.span(.05, .1) * (o.scale ?? 1), h: this.span(.6, 1.1) * (o.scale ?? 1), along: true, life: this.span(.26, .46) * (o.time ?? 1), at: o.at });
     }
   }
   flames(pal, x, y, z, n, r, o = {}) {
@@ -366,7 +429,7 @@ export class InkFx {
     }
   }
   star(pal, x, y, z, size, o = {}) { this.add(INK.STAR, pal, { x, y, z, size, grow: [.45, 1.1], life: o.life ?? .22, misc: [o.n ?? 11, 0, 0, 0], rot: this.span(0, TAU), at: o.at, bias: 1.4 }); }
-  ring(pal, x, z, r, o = {}) { this.add(INK.RING, pal, { x, y: .07, z, size: r / .9, life: o.life ?? .45, misc: [o.thick ?? .24, 0, 0, 0], at: o.at }); }
+  ring(pal, x, z, r, o = {}) { this.add(INK.RING, pal, { x, y: .07, z, size: r / .9, life: o.life ?? .45, misc: [o.thick ?? .24, pal === 'volt' ? 1 : 0, 0, 0], at: o.at }); }
   puff(pal, x, z, r) { this.star(pal, x, .7, z, Math.min(1.6, r * .7), { life: .22 }); this.ring(pal, x, z, r, { life: .32 }); this.sparks(pal, x, .5, z, 5, 5); }
   crack(pal, x, z, r, o = {}) { this.add(INK.CRACK, pal, { x, y: .06, z, size: r, life: o.life ?? 1.3, misc: [o.n ?? 9, Math.min(.085, .2 / r), 0, 0], at: o.at }); }
   bolt(pal, a, b, o = {}) { this.add(INK.BOLT, pal, { x: a[0], y: a[1], z: a[2], axis: [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w: o.w ?? .8, life: o.life ?? .3, misc: [o.n ?? 7, o.thick ?? .2, 0, 0], at: o.at, bias: 1 }); }
@@ -374,12 +437,12 @@ export class InkFx {
   // ---------- 普攻 ----------
   sweep(h, hit) {
     if (this.reduce()) return;
-    const hb = hit.hitbox, pal = heroInk[h.id] ?? 'light', reach = hb.r ?? hb.len, f = h.face, heavy = !!hit.heavy, side = h.combo % 2 ? -1 : 1;
+    const hb = hit.hitbox, pal = inkPal(h.id), reach = hb.r ?? hb.len, f = h.face, heavy = !!hit.heavy, side = h.combo % 2 ? -1 : 1;
     if (hb.shape === 'rect') {
       const len = reach * 1.16, y = 1.05;
       this.dim(heavy ? .42 : .26, .07, .22);
-      this.add(INK.LANCE, pal, { x: h.x + f.x * .3, y, z: h.z + f.z * .3, axis: [f.x * len, .05, f.z * len], w: heavy ? 1.05 : .72, life: heavy ? .34 : .26, bias: .9 });
-      for (const s of heavy ? [-1, 0, 1] : [-1, 1]) this.bolt(pal, [h.x + f.x * .6, y, h.z + f.z * .6], [h.x + f.x * len * .98 + f.z * s * .55, y + .25, h.z + f.z * len * .98 - f.x * s * .55], { w: .5, thick: .16, life: .24, n: 8, at: .03 });
+      this.add(INK.LANCE, pal, { x: h.x + f.x * .3, y, z: h.z + f.z * .3, axis: [f.x * len, .05, f.z * len], w: (heavy ? 1.05 : .72) * (pal === 'volt' ? .45 : 1), life: heavy ? .34 : .26, bias: .9 });
+      for (const s of heavy ? [-1, -.4, .4, 1] : [-.8, 0, .8]) this.bolt(pal, [h.x + f.x * .6, y, h.z + f.z * .6], [h.x + f.x * len * .98 + f.z * s * .55, y + .25, h.z + f.z * len * .98 - f.x * s * .55], { w: .75, thick: .16, life: .26, n: 10, at: .015 * Math.abs(s) });
       this.sparks(pal, h.x + f.x * len, y, h.z + f.z * len, heavy ? 6 : 3, 7, { dir: f, cone: 1, at: .05 });
       return;
     }
@@ -395,7 +458,7 @@ export class InkFx {
   }
   hit(id, f, dir, heavy = false) {
     if (this.reduce()) return;
-    const pal = heroInk[id] ?? 'light', y = Math.min(1.25, (f.def?.height ?? 1.6) * .6), s = heavy ? 1.45 : 1;
+    const pal = inkPal(id), y = Math.min(1.25, (f.def?.height ?? 1.6) * .6), s = heavy ? 1.45 : 1;
     this.star(pal, f.x, y, f.z, 1.15 * s, { life: heavy ? .26 : .2 });
     this.sparks(pal, f.x, y, f.z, heavy ? 9 : 5, 8.5 * s, { dir, cone: 1.05, scale: s });
     if (pal === 'fire') this.flames(pal, f.x, y - .2, f.z, heavy ? 5 : 2, .7 * s, { size: .7 * s });
@@ -408,8 +471,8 @@ export class InkFx {
   /** 落地爆發：沿用實際傷害半徑。 */
   blast(id, x, z, r, o = {}) {
     if (this.reduce()) return false;
-    const pal = heroInk[id] ?? 'light', big = o.big ?? 1;
-    this.dim(.4, .1, .32);
+    const pal = inkPal(id), big = o.big ?? 1;
+    this.dim(.46, .2, .34);
     this.star(pal, x, .9, z, r * .62 * big, { life: .24, n: 15 });
     this.ring(pal, x, z, r, { life: .5 }); this.ring(pal, x, z, r * .62, { life: .38, thick: .3, at: .05 });
     if (pal === 'water') {
@@ -426,7 +489,8 @@ export class InkFx {
   }
   spin(id, x, z, r, face) {
     if (this.reduce()) return false;
-    const pal = heroInk[id] ?? 'light';
+    this.dim(.4, .22, .3);
+    const pal = inkPal(id);
     for (let i = 0; i < 2; i++) this.add(INK.SLASH, pal, { floor: true, x, y: .75 + i * .45, z, dir: { x: i ? -face.x : face.x, z: i ? -face.z : face.z }, size: r * (1.06 - i * .16), tilt: i ? -.12 : .12, misc: [6.1, 1, .95, 0], life: .46, at: i * .07, bias: .9 });
     for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; this.add(INK.FEATHER, pal, { x: x + Math.sin(a) * r * .5, y: .25, z: z + Math.cos(a) * r * .5, axis: [Math.sin(a + .9) * r * .55, 1.5, Math.cos(a + .9) * r * .55], w: .5, life: .5, at: .04 + i * .022, misc: [.35, 6, 0, 0], step: 18 }); }
     this.ring(pal, x, z, r, { life: .46 }); this.sparks(pal, x, .6, z, 10, 7);
@@ -434,13 +498,13 @@ export class InkFx {
   }
   launch(id, x, z, dir) {
     if (this.reduce()) return;
-    const pal = heroInk[id] ?? 'light';
+    const pal = inkPal(id);
     this.ring(pal, x, z, 1.7, { life: .34, thick: .28 }); this.haze(pal, x, .25, z, 4, .9, { at: 0 });
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) this.add(INK.FEATHER, pal, { x, y: .7 + i * .12, z, axis: [-dir.x * (2.3 - i * .4) + dir.z * s * (.55 + i * .55), .55 + i * .5, -dir.z * (2.3 - i * .4) - dir.x * s * (.55 + i * .55)], w: .44, life: .38, at: i * .02, misc: [s * .3, 5, 0, 0], step: 18 });
   }
   trail(id, x, z, dir) {
     if (this.reduce()) return;
-    const pal = heroInk[id] ?? 'light';
+    const pal = inkPal(id);
     if (pal === 'water') { this.add(INK.SPLASH, pal, { x, y: .65, z, w: .8, h: .95, life: .42, misc: [5, 0, 0, 0] }); return; }
     this.add(INK.FLAME, pal, { x: x - dir.x * .4 + this.span(-.25, .25), y: this.span(.55, 1.05), z: z - dir.z * .4 + this.span(-.25, .25), vy: 1.2, vx: -dir.x * 1.2, vz: -dir.z * 1.2, size: this.span(.72, 1.02), grow: [1, .7], life: .36, step: 18 });
   }
@@ -458,7 +522,7 @@ export class InkFx {
   /** 其餘技能的起手與落點；回傳 true 表示已由墨線特效處理。 */
   skill(h, { kind, params: p }) {
     if (this.reduce()) return false;
-    const pal = heroInk[h.id] ?? 'light', f = h.face;
+    const pal = inkPal(h.id), f = h.face;
     switch (kind) {
       case 'dash_burst': case 'dash_wave': case 'glide_volley': this.launch(h.id, h.x, h.z, f); return true;
       case 'chain': this.star(pal, h.x + f.x * .8, 1.15, h.z + f.z * .8, .95); this.sparks(pal, h.x + f.x * .8, 1.1, h.z + f.z * .8, 5, 7, { dir: f }); return true;
@@ -470,7 +534,7 @@ export class InkFx {
 
   // ---------- 大招 ----------
   arrive(from, to, x, z, r) {
-    const a = heroInk[from] ?? 'light', pal = heroInk[to] ?? 'light';
+    const a = inkPal(from), pal = inkPal(to);
     this.ring(a, x, z, r * .8, { life: .3, thick: .24 });
     if (['weiyan', 'shenting', 'hailan', 'shipo'].includes(to)) { this.blast(to, x, z, r); return; }
     this.star(pal, x, .9, z, r * .5, { n: 9 }); this.ring(pal, x, z, r, { at: .03 }); this.sparks(pal, x, .6, z, 10, 6, { at: .03 });
@@ -488,7 +552,7 @@ export class InkFx {
   charge(id, x, z, t) {
     if (this.reduce() || this.clock - (this.lastCharge ?? -1) < .035) return;
     this.lastCharge = this.clock;
-    const pal = heroInk[id] ?? 'light', a = this.rnd() * TAU, r = this.span(2.2, 3.2);
+    const pal = inkPal(id), a = this.rnd() * TAU, r = this.span(2.2, 3.2);
     this.add(INK.SHARD, pal, { x: x + Math.sin(a) * r, y: this.span(.2, 2.2), z: z + Math.cos(a) * r, vx: -Math.sin(a) * r * 4.2, vz: -Math.cos(a) * r * 4.2, vy: .4, w: .09, h: .95, along: true, life: .22 });
     if (this.rnd() < .5) this.add(pal === 'water' ? INK.SPLASH : INK.FLAME, pal, { x: x + Math.sin(a) * .7, y: .4, z: z + Math.cos(a) * .7, vy: 2.4 + t * 2, size: .4 + t * .35, life: .32, misc: [5, 0, 0, 0], step: 18 });
   }

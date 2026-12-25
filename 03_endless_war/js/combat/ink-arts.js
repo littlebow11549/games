@@ -1,0 +1,218 @@
+// 各角色招式、合力技與敵人的疊加特效編排；元件與繪製在 ink-fx.js。
+import { InkFx, INK, inkPal } from './ink-fx.js';
+
+const TAU = Math.PI * 2;
+const motif = (pal) => pal === 'jade' ? 1 : pal === 'night' ? 2 : 0;
+
+export class InkArts extends InkFx {
+  // ---------- 共用造型 ----------
+  sigil(pal, x, z, r, life, o = {}) { return this.add(INK.SIGIL, pal, { x, y: .08, z, size: r / .92, life, misc: [Math.max(1, life / .9), motif(pal), 0, 0], ...o }); }
+  /** 由地面射向天空的光柱。 */
+  pillar(pal, x, z, h, w, o = {}) { this.add(INK.BEAM, pal, { x, y: 0, z, axis: [0, h, 0], w, life: o.life ?? .6, at: o.at, bias: o.bias ?? .6 }); }
+  /** 狐尾扇：n 條尾巴由腳邊向後上方展開。 */
+  tails(x, z, n, len, o = {}) {
+    for (let i = 0; i < n; i++) {
+      const k = n > 1 ? i / (n - 1) * 2 - 1 : 0, a = k * 1.32;
+      this.add(INK.TAIL, o.pal ?? 'jade', { x: x + k * .3, y: .35, z: z - .3, axis: [Math.sin(a) * len, Math.cos(a) * len * .82 + .35, -Math.cos(a) * len * .28], w: len * (o.fat ?? .36), life: (o.life ?? .95) - Math.abs(k) * .08, at: (o.at ?? 0) + Math.abs(k) * .09, misc: [i * 1.9, (k < 0 ? -1 : 1) * (.55 + Math.abs(k) * .45), 0, 0], bias: .4 });
+    }
+  }
+  motes(pal, x, z, r, n, o = {}) {
+    for (let i = 0; i < n; i++) {
+      const a = this.rnd() * TAU, d = r * Math.sqrt(this.rnd());
+      this.add(INK.SHARD, pal, { x: x + Math.sin(a) * d, y: this.span(.1, .5), z: z + Math.cos(a) * d, vy: this.span(1.4, 3) * (o.rise ?? 1), w: this.span(.07, .12), h: this.span(.4, .7), along: true, life: this.span(.6, 1), at: (o.at ?? 0) + this.rnd() * (o.spread ?? .3) });
+    }
+  }
+
+  // ---------- 治療 ----------
+  heal(pos, r, life, variant) {
+    const on = { get x() { return pos.x; }, get z() { return pos.z; }, vx: 0, vz: 0, gone: false };
+    this.ring('jade', pos.x, pos.z, r, { life: .5 });
+    if (variant === 'zone') {
+      this.dim(.34, .16, .35); this.star('jade', pos.x, .9, pos.z, 1.5, { life: .26 }); this.tails(pos.x, pos.z, 5, 2.1, { life: .7 });
+      this.sigil('jade', pos.x, pos.z, r, life, { on });
+      this.field({ on, life: life - .4, every: .16, emit: () => {
+        const a = this.rnd() * TAU, d = r * this.span(.25, .92);
+        this.add(INK.FLAME, 'jade', { x: pos.x + Math.sin(a) * d, y: .3, z: pos.z + Math.cos(a) * d, vy: 1.5, size: this.span(.26, .42), life: .7, step: 18 });
+        this.motes('jade', pos.x, pos.z, r * .9, 2, { spread: .1 });
+      } });
+    } else {
+      this.motes('jade', pos.x, pos.z, r * .8, variant === 'storm' ? 20 : 9, { rise: 1.3 }); this.motes('light', pos.x, pos.z, r * .6, 5, { rise: 1.4 });
+      if (variant !== 'storm') this.sigil('jade', pos.x, pos.z, r, life);
+    }
+    return { remove: () => { on.gone = true; } };
+  }
+  mended(h) { this.star('light', h.x + this.span(-.3, .3), this.span(.8, 1.6), h.z, .42, { n: 6, life: .4 }); this.motes('jade', h.x, h.z, .5, 3); }
+
+  // ---------- 投射物 ----------
+  /** 投射物外觀；p.gone 設為 true 後消失。 */
+  shot(p) {
+    if (this.reduce()) return false;
+    const pal = p.team === 'foe' ? 'foe' : inkPal(p.hero?.id), size = Math.max(.34, p.r * 1.7), dir = { x: p.vx, z: p.vz };
+    if (pal === 'water') {
+      this.add(INK.SLASH, pal, { on: p, floor: true, x: p.x, y: 1, z: p.z, dir, size: size * 2.1, off: -size * .8, misc: [2.5, 1, 1, 0], life: 9, hold: .3 });
+      this.field({ on: p, life: 9, every: .05, emit: () => this.add(INK.SHARD, pal, { x: p.x, y: 1 + this.span(-.2, .2), z: p.z, vx: -p.vx * .12, vz: -p.vz * .12, vy: this.span(-.4, 1), w: .08, h: .5, along: true, life: .26 }) });
+      return true;
+    }
+    this.add(INK.LANCE, pal, { on: p, x: p.x, y: 1, z: p.z, axis: [0, .001, 1], h: size * 4.2, off: -size * 3.4, w: size * 1.1, life: 9, hold: .26 });
+    this.add(INK.STAR, pal, { on: p, x: p.x, y: 1, z: p.z, size: size * 1.25, life: 9, hold: .16, misc: [9, 0, 0, 0], spin: 7, bias: 1.2 });
+    this.field({ on: p, life: 9, every: pal === 'foe' ? .07 : .045, emit: () => this.add(INK.FLAME, pal, { x: p.x - p.vx * .02, y: 1 + this.span(-.1, .1), z: p.z - p.vz * .02, vx: p.vx * .08, vz: p.vz * .08, vy: .7, size: size * this.span(.8, 1.2), grow: [1, .4], life: .3, step: 18 }) });
+    return true;
+  }
+
+  // ---------- 月璃 ----------
+  daylight(h, hit, len, y = 1.15) {
+    if (this.reduce()) return false;
+    const f = h.face, big = !!hit.heavy, x = h.x + f.x * .55, z = h.z + f.z * .55, L = Math.max(.4, len - .4);
+    this.dim(big ? .44 : .28, .08, .22);
+    this.add(INK.SIGIL, 'light', { x, y, z, face: true, size: big ? 1.05 : .74, life: big ? .42 : .32, misc: [2.2, 0, 0, 0], bias: 1 });
+    this.add(INK.BEAM, 'light', { x, y, z, axis: [f.x * L, -.1, f.z * L], w: big ? 1.15 : .8, life: big ? .4 : .3, bias: .9 });
+    if (big) this.add(INK.BEAM, 'night', { x, y, z, axis: [f.x * L, -.1, f.z * L], w: 2.2, life: .46, at: .03, bias: .6 });
+    this.star('light', x + f.x * L, y - .1, z + f.z * L, big ? 1.35 : .9, { at: .05, n: 9 });
+    this.sparks('light', x + f.x * L, y - .1, z + f.z * L, big ? 8 : 4, 6, { dir: f, cone: 1.2, at: .05 });
+    return true;
+  }
+  /** 晝之盾：地面聖印加上繞行的光羽，跟著目前角色。 */
+  shield(on) {
+    this.sigil('light', on.x, on.z, 1.7, 99, { on, hold: .4, turn: .9, dir: { x: 0, z: 1 }, misc: [1, 0, 0, 0] });
+    for (let i = 0; i < 6; i++) this.add(INK.FEATHER, i % 2 ? 'light' : 'night', { on, orbit: { a: i / 6 * TAU, r: 1.45, w: 1.5 }, x: on.x, y: .35, z: on.z, axis: [0, 1.35, 0], w: .3, life: 99, hold: .16, misc: [.2, 4, 0, 0] });
+    this.field({ on, life: 99, every: .22, emit: () => this.motes('light', on.x, on.z, 1.4, 1, { spread: .1 }) });
+  }
+  /** 瞑之幕：紫色聖印與沿邊界繞行的夜羽。 */
+  veil(on, r) {
+    this.ring('night', on.x, on.z, r, { life: .6 }); this.star('night', on.x, 1, on.z, 1.7, { life: .28 }); this.dim(.5, .2, .4);
+    this.sigil('night', on.x, on.z, r, 99, { on, hold: .4, turn: -.35, dir: { x: 0, z: 1 }, misc: [1, 2, 0, 0] });
+    for (let i = 0; i < 9; i++) this.add(INK.FEATHER, 'night', { on, orbit: { a: i / 9 * TAU, r: r * .93, w: -.6 }, x: on.x, y: .1, z: on.z, axis: [0, 1.7, 0], w: .42, life: 99, hold: .18, misc: [.35, 5, 0, 0] });
+    this.field({ on, life: 99, every: .12, emit: () => {
+      const a = this.rnd() * TAU, d = r * this.span(.2, .95);
+      this.add(INK.SMOKE, 'night', { x: on.x + Math.sin(a) * d, y: .4, z: on.z + Math.cos(a) * d, vy: .9, size: this.span(.5, .8), life: .8, step: 15 });
+      this.motes('night', on.x, on.z, r * .9, 1, { spread: .1 });
+    } });
+  }
+  /** 詠唱：日月兩層聖印由內往外展開，光羽往中心匯聚。 */
+  prayer(x, z, sec) {
+    this.dim(.5, sec, .3);
+    this.sigil('light', x, z, 4.6, sec + .1); this.sigil('night', x, z, 2.5, sec, { at: .12, misc: [1.6, 2, 0, 0] });
+    this.field({ life: sec, every: .07, emit: () => {
+      const a = this.rnd() * TAU, d = this.span(2.6, 4.4);
+      this.add(INK.SHARD, this.rnd() < .5 ? 'night' : 'light', { x: x + Math.sin(a) * d, y: this.span(.2, 2.2), z: z + Math.cos(a) * d, vx: -Math.sin(a) * d * 1.7, vz: -Math.cos(a) * d * 1.7, w: .08, h: .6, along: true, life: .5 });
+    } });
+  }
+  miracle(x, z, r = 4.6) {
+    this.dim(.62, .75, .6); this.star('light', x, 1.2, z, 3, { life: .34, n: 17 }); this.sigil('light', x, z, r, 1.6);
+    this.ring('light', x, z, r, { life: .6 }); this.ring('night', x, z, r * 1.3, { life: .8, at: .12, thick: .16 });
+    this.pillar('light', x, z, 7, 1.9, { life: .95, bias: -.2 });
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; this.pillar(i % 2 ? 'night' : 'light', x + Math.sin(a) * r * .84, z + Math.cos(a) * r * .84, 3.6, .62, { at: .08 + i * .03, life: .8 }); }
+    for (let i = 0; i < 12; i++) { const a = this.rnd() * TAU, d = r * this.span(.2, .9); this.add(INK.FEATHER, 'light', { x: x + Math.sin(a) * d, y: this.span(2.6, 4), z: z + Math.cos(a) * d, vy: -1.5, axis: [this.span(-.3, .3), .8, 0], w: .26, life: 1.15, at: .15 + this.rnd() * .35, misc: [.3, 5, 0, 0] }); }
+    this.motes('light', x, z, r * .9, 18, { at: .1, spread: .6, rise: 1.4 });
+    return true;
+  }
+
+  // ---------- 白芷 ----------
+  foxfire(x, z, foes, r) {
+    this.dim(.66, .55, .5); this.star('jade', x, 1.1, z, 2.4, { life: .3, n: 13 }); this.sigil('jade', x, z, Math.min(4.6, r), 1.3);
+    this.ring('jade', x, z, r * .7, { life: .6 }); this.tails(x, z, 9, 4.6, { life: 1.15, fat: .34 });
+    foes.slice(0, 8).forEach((f, i) => {
+      const at = .16 + i * .05;
+      this.add(INK.FEATHER, 'jade', { x, y: 2.2, z, axis: [f.x - x, -1.3, f.z - z], w: .6, life: .34, at, misc: [i % 2 ? .4 : -.4, 6, 0, 0], step: 18 });
+      this.star('jade', f.x, 1, f.z, 1.5, { at: at + .08 }); this.flames('jade', f.x, .6, f.z, 4, .8, { at: at + .08, size: .85 }); this.ring('jade', f.x, f.z, 1.4, { at: at + .08 });
+    });
+    this.motes('jade', x, z, 4, 16, { at: .15, spread: .5, rise: 1.4 });
+    return true;
+  }
+
+  skill(h, s) {
+    if (this.reduce()) return false;
+    const f = h.face, x = h.x + f.x * .7, z = h.z + f.z * .7;
+    switch (s.kind) {
+      case 'heal_zone': case 'self_heal': case 'strike_nearest': case 'debuff_dome': return true;
+      case 'homing_orbs': this.dim(.34, .1, .25); this.star('jade', x, 1.1, z, 1.3); this.tails(h.x, h.z, 5, 2.3, { life: .62 }); this.sparks('jade', x, 1.1, z, 7, 7, { dir: f, cone: 1.1 }); return true;
+      case 'party_barrier': this.dim(.46, .18, .35); this.star('light', h.x, 1.1, h.z, 1.9, { n: 13 }); this.ring('light', h.x, h.z, 2.6); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; this.pillar(i % 2 ? 'night' : 'light', h.x + Math.sin(a) * 1.5, h.z + Math.cos(a) * 1.5, 2.6, .42, { life: .5, at: i * .02 }); } this.sparks('light', h.x, .6, h.z, 10, 6); return true;
+      case 'blind_burst': this.blast(h.id, h.x, h.z, s.params.r); return true;
+      default: return super.skill(h, s);
+    }
+  }
+  arrive(from, to, x, z, r) {
+    if (this.reduce()) return;
+    if (to === 'baizhi') { this.dim(.36, .12, .3); this.ring(inkPal(from), x, z, r * .8, { life: .3 }); this.star('jade', x, .9, z, 1.3); this.tails(x, z, 7, 2.5, { life: .75 }); this.sigil('jade', x, z, r, .7); this.motes('jade', x, z, r, 8); return; }
+    if (to === 'yueli') { this.dim(.42, .14, .3); this.ring(inkPal(from), x, z, r * .8, { life: .3 }); this.star('light', x, 1, z, 1.7, { n: 13 }); this.pillar('light', x, z, 5.5, 1.3, { life: .5, bias: -.2 }); this.sigil('light', x, z, r, .75); this.sparks('light', x, .7, z, 9, 6.5); return; }
+    super.arrive(from, to, x, z, r);
+  }
+
+  // ---------- 大招與合力技 ----------
+  ultimate(b, foes) {
+    if (this.reduce()) return false;
+    const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));
+    const near = (r) => foes.filter((f) => !f.dead && Math.hypot(f.x - x, f.z - z) <= r);
+    if (ids.length === 1) {
+      if (has('baizhi')) return this.foxfire(x, z, near(10), 6);
+      if (has('yueli')) return this.miracle(x, z);
+      return super.ultimate(b, foes);
+    }
+    if (has('weiyan', 'shenting')) { this.phoenix(x, z, p.r * .8); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
+    if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
+    if (has('yueli', 'weiyan')) { this.miracle(x, z, p.r * .72); return this.phoenix(x, z, p.r); }
+    if (has('weiyan', 'baizhi')) return this.twinFire(x, z, dir, p.len, p.w);
+    if (has('hailan', 'shipo')) {
+      this.tide(x, z, dir, p.len, p.w);
+      for (let i = 1; i < 5; i++) { const d = p.len * i / 5; this.crack('earth', x + dir.x * d, z + dir.z * d, p.w * .5, { at: i * .08, n: 8 }); this.sparks('earth', x + dir.x * d, .4, z + dir.z * d, 6, 8, { at: i * .08, scale: 1.7, up: 1.5 }); }
+      return true;
+    }
+    return false;
+  }
+  /** 焰狐並肩：火與狐火兩股交纏，沿實際傷害長條推進。 */
+  twinFire(x, z, d, len, w) {
+    const R = { x: d.z, z: -d.x }, n = 11, spot = (t, side) => { const u = side * Math.sin(t * Math.PI * 2.4 + .5) * w * .3; return [x + d.x * len * t + R.x * u, z + d.z * len * t + R.z * u]; };
+    this.dim(.66, .5, .5); this.star('fire', x, 1.1, z, 2, { n: 13 });
+    for (const [pal, side] of [['fire', 1], ['jade', -1]]) {
+      this.add(INK.LANCE, pal, { x: x + R.x * side * w * .2, y: .9, z: z + R.z * side * w * .2, axis: [d.x * len, .3, d.z * len], w: w * .3, life: .75, bias: .5 });
+      for (let i = 0; i < n; i++) {
+        const t = (i + .6) / n, [px, pz] = spot(t, side), at = t * .32;
+        this.add(INK.FLAME, pal, { x: px, y: .9, z: pz, vx: d.x * 3, vz: d.z * 3, vy: 1.6, drag: 3, size: this.span(1, 1.4), grow: [.5, 1.2], life: .5, at, step: 18 });
+        if (i % 2) { const [qx, qz] = spot(t + .13, side); this.add(pal === 'jade' ? INK.TAIL : INK.FEATHER, pal, { x: px, y: .7, z: pz, axis: [qx - px + R.x * side, 1.6, qz - pz + R.z * side], w: .8, life: .6, at, misc: [side * .4, pal === 'jade' ? side : 6, 0, 0] }); }
+        if (i % 3 === 2) this.ring(pal, px, pz, w * .42, { at, life: .45, thick: .2 });
+      }
+      this.motes(pal, x + d.x * len * .5, z + d.z * len * .5, len * .4, 9, { at: .2, spread: .4 });
+    }
+    const ex = x + d.x * len, ez = z + d.z * len;
+    this.star('fire', ex, 1.1, ez, 2.2, { at: .32 }); this.ring('jade', ex, ez, w * .6, { at: .32 });
+    return true;
+  }
+  /** 衛焰失控：背後火翼持續燃燒。 */
+  wings(h, life = 1.5) {
+    if (this.reduce()) return;
+    this.dim(.5, .3, .4); this.star('fire', h.x, 1.1, h.z, 1.8); this.ring('fire', h.x, h.z, 2.4);
+    this.field({ life, every: .16, emit: () => {
+      for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const a = .15 + i * .32, l = 2.5 - i * .35; this.add(INK.FEATHER, 'fire', { x: h.x + s * .25, y: 1.1, z: h.z - .35, axis: [s * Math.cos(a) * l, Math.sin(a) * l * .85, -.5], w: .4, life: .42, misc: [-s * .4, 6, 0, 0], step: 18, bias: .3 }); }
+    } });
+  }
+
+  // ---------- 敵人 ----------
+  /** 敵方命中：形狀與實際判定範圍一致。 */
+  strike({ x, z }, dir, q, boss) {
+    if (this.reduce()) return false;
+    const big = boss ? 1 : .6;
+    if (q.shape === 'rect' || q.shape === 'trail') {
+      this.add(INK.LANCE, 'foe', { x, y: .8, z, axis: [dir.x * q.len, .1, dir.z * q.len], w: Math.max(.5, q.w * .55), life: boss ? .42 : .3, bias: .8 });
+      this.sparks('foe', x + dir.x * q.len, .8, z + dir.z * q.len, boss ? 9 : 4, 7, { dir, cone: 1.1, at: .04 });
+    } else if (q.shape === 'cone') {
+      this.add(INK.SLASH, 'foe', { floor: true, x, y: .85, z, dir, size: q.r * 1.06, tilt: .2, misc: [q.arc * Math.PI / 180, 1, big, 0], life: boss ? .42 : .3, bias: .9 });
+      this.sparks('foe', x + dir.x * q.r * .7, .7, z + dir.z * q.r * .7, boss ? 9 : 4, 7, { dir, cone: 1.1 });
+    } else {
+      const r = q.rOut ?? q.r;
+      this.ring('foe', x, z, r, { life: boss ? .52 : .38, thick: .3 });
+      if (q.rIn) this.ring('foe', x, z, (r + q.rIn) / 2, { life: .4, at: .04 });
+      else { this.star('foe', x, .7, z, Math.min(2.2, r * .6)); this.crack('foe', x, z, r * .8, { life: .8 }); }
+      this.sparks('foe', x, .5, z, boss ? 12 : 6, 4 + r, { up: 1.1 });
+    }
+    if (boss) this.dim(.36, .1, .26);
+    return true;
+  }
+  /** 敵人倒下：以擊倒者的顏色散開。 */
+  perish(id, x, z, r, height = 1.6) {
+    if (this.reduce()) return false;
+    const pal = inkPal(id), y = Math.min(1.6, height * .5);
+    this.star(pal, x, y, z, 1.1 + r * .5, { life: .28, n: 13 }); this.ring(pal, x, z, 1 + r, { life: .42 });
+    this.haze(pal, x, y * .6, z, 5, .7 + r * .4, { at: 0 }); this.sparks(pal, x, y, z, 10, 6 + r, { up: 1.2 }); this.motes(pal, x, z, .5 + r * .6, 7);
+    return true;
+  }
+}

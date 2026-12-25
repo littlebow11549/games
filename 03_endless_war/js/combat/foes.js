@@ -252,7 +252,7 @@ export class Foe {
       if (h !== party && hitShape(t, origin, this.face, h, h.radius)) h.hurt(a.dmg);
       if (a.selfDestruct) mine?.splash(m => hitShape(t, origin, this.face, m, m.radius), a.dmg, h);
       if (a.hitsEnemies) for (const f of g.foes) if (f !== this && !f.dead && hitShape(t, origin, this.face, f, f.radius)) f.hurt(a.dmg, { dir: normalize(f.x - origin.x, f.z - origin.z), knock: a.knock });
-      const burst = a.selfDestruct && g.fx.enemyArt?.play('burst', origin.x, 0.4, origin.z, 2 * t.r, 0.52);
+      const burst = a.selfDestruct && (g.fx.ink?.blast('foe', origin.x, origin.z, t.r) || g.fx.enemyArt?.play('burst', origin.x, 0.4, origin.z, 2 * t.r, 0.52));
       const slash = !burst && g.fx.team?.enemyStrike(origin, this.face, t, this.def.isBoss);
       if (!burst && !slash) g.fx.disc(origin.x, origin.z, t.r ?? t.rOut ?? 2, 0xffc9a0, 0.2);
       g.shake(a.isUlt || this.def.isBoss ? 0.5 : 0.18);
@@ -308,10 +308,10 @@ export class Foe {
     if (!selfBurst && this.state === 'windup' && this.def.deathAttack) {
       const a = this.def.deathAttack, h = g.party.active;
       if (hitShape(a.telegraph, this, this.face, h, h.radius)) g.damageHero(a.dmg, { from: this, knock: a.knock, dir: normalize(h.x - this.x, h.z - this.z), name: a.nameZh });
-      if (!g.fx.enemyArt?.play('burst', this.x, 0.4, this.z, 2 * a.telegraph.r, 0.52)) g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
+      if (!g.fx.ink?.blast('foe', this.x, this.z, a.telegraph.r) && !g.fx.enemyArt?.play('burst', this.x, 0.4, this.z, 2 * a.telegraph.r, 0.52)) g.fx.disc(this.x, this.z, a.telegraph.r, 0xffc9a0, 0.2);
     }
     this.tels.forEach((x) => x.remove());
-    g.fx.disc(this.x, this.z, Math.max(1, this.radius * 1.4), 0xffe3b0, 0.25);
+    if (!g.fx.ink?.perish(g.party.active?.id, this.x, this.z, this.radius, this.def.height)) g.fx.disc(this.x, this.z, Math.max(1, this.radius * 1.4), 0xffe3b0, 0.25);
     g.scene.remove(this.mesh);
     this.mesh.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
     g.onFoeDead(this);

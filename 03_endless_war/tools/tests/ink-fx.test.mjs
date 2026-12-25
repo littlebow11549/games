@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from '../../vendor/three/three.module.min.js';
+import { InkArts } from '../../js/combat/ink-arts.js';
 import { InkFx, ADD, INK, inkOn, inkOfColor, heroInk } from '../../js/combat/ink-fx.js';
 
 const run = (fx, sec) => { let peak = 0; for (let t = 0; t < sec; t += 1 / 60) { fx.update(1 / 60); peak = Math.max(peak, fx.mesh.geometry.instanceCount); } return peak; };
@@ -28,11 +29,31 @@ test('減少動態時不產生特效', () => {
   fx.hit('weiyan', foes[0], { x: 0, z: 1 }, true); fx.dim(.6);
   assert.equal(fx.items.length, 0); assert.equal(fx.dims.length, 0);
 });
-test('各角色普攻與命中都有對應色盤；正式版預設不啟用', () => {
+test('各角色普攻與命中都有對應色盤；正式版預設啟用', () => {
   const fx = new InkFx(new THREE.Scene());
   for (const id of Object.keys(heroInk)) for (const shape of ['cone', 'rect']) {
     fx.sweep({ id, x: 0, z: 0, face: { x: 0, z: 1 }, combo: 1 }, { heavy: true, hitbox: { shape, r: 2, len: 3, arc: 120, w: 1 } });
     fx.hit(id, foes[0], { x: 0, z: 1 }, true); assert.ok(run(fx, 2) > 0); assert.equal(fx.items.length, 0);
   }
-  assert.equal(inkOn(), false); assert.equal(inkOfColor(0xffe6a0), 'light'); assert.equal(INK.CREST, 13);
+  assert.equal(inkOn(), true); assert.equal(inkOfColor(0xffe6a0), 'light'); assert.equal(INK.CREST, 13);
+});
+test('招式、合力技、投射物與敵人特效都會結束且不超量', () => {
+  const fx = new InkArts(new THREE.Scene()), hero = (id) => ({ id, x: 0, z: 0, face: { x: 0, z: 1 } });
+  const pairs = [['weiyan', 'shenting', { r: 8 }], ['shenting', 'baizhi', { r: 9 }], ['weiyan', 'baizhi', { len: 14, w: 5 }], ['yueli', 'weiyan', { r: 7 }], ['hailan', 'shipo', { len: 16, w: 7 }]];
+  const cases = [
+    ...pairs.map(([a, b, params]) => () => fx.ultimate({ ids: [a, b], x: 0, z: 0, fx: 0, fz: 1, params }, foes)),
+    ...['baizhi', 'yueli'].map((id) => () => fx.ultimate({ ids: [id], x: 0, z: 0, fx: 0, fz: 1, params: {} }, foes)),
+    () => { fx.prayer(0, 0, 1.2); return true; }, () => fx.daylight(hero('yueli'), { heavy: true }, 5),
+    () => !!fx.heal({ x: 0, z: 0 }, 3.4, 5, 'zone'), () => fx.perish('weiyan', 0, 0, .5),
+    ...[{ shape: 'rect', len: 4, w: 1 }, { shape: 'cone', r: 3, arc: 90 }, { shape: 'ring', rIn: 2, rOut: 4 }, { shape: 'circle', r: 3 }].map((q) => () => fx.strike({ x: 0, z: 0 }, { x: 0, z: 1 }, q, true)),
+  ];
+  for (const play of cases) { assert.equal(play(), true); assert.ok(run(fx, 7) > 0); assert.equal(fx.items.length + fx.fields.length, 0); }
+});
+test('跟隨型特效在本體消失後立即移除', () => {
+  const fx = new InkArts(new THREE.Scene());
+  for (const start of [(p) => fx.shot(p), (p) => fx.shield(p), (p) => fx.veil(p, 4)]) {
+    const p = { team: 'foe', x: 0, z: 0, vx: 0, vz: 5, r: .3, gone: false };
+    start(p); run(fx, 1.5); assert.ok(fx.items.length > 0 && fx.fields.length === 1);
+    p.gone = true; run(fx, 1.5); assert.equal(fx.items.length + fx.fields.length, 0);
+  }
 });

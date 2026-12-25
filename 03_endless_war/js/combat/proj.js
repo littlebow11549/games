@@ -113,7 +113,9 @@ export class Projectiles {
     if (kind === 'tracer') art?.play('muzzle', x, 1, z, 1.1, 0.12, dir);
     m.position.set(x, 1.0, z);
     this.g.scene.add(m);
-    this.list.push({ team, age: 0, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta });
+    const p = { team, age: 0, x, z, vx: dir.x * speed, vz: dir.z * speed, speed, left: range, r, dmg, knock, homing, pierce, dot, from, m, hero, hit: new Set(), meta };
+    if (this.g.fx.ink?.shot?.(p)) { p.inked = true; m.visible = false; }
+    this.list.push(p);
   }
 
   update(dt) {
@@ -165,9 +167,9 @@ export class Projectiles {
           dead = true;
         }
       }
-      if (dead) { g.scene.remove(p.m); disposeFlight(p.m); }
+      if (dead) { p.gone = true; g.scene.remove(p.m); disposeFlight(p.m); }
       return !dead;
     });
   }
-  clear() { for (const p of this.list) { this.g.scene.remove(p.m); disposeFlight(p.m); } this.list = []; }
+  clear() { for (const p of this.list) { p.gone = true; this.g.scene.remove(p.m); disposeFlight(p.m); } this.list = []; }
 }

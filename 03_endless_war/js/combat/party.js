@@ -358,7 +358,7 @@ export class Party {
         g.fx.ring(h.x,h.z,2,h.color,.55); break;
       case 'debuff_dome':
         this.dome = {...p,x:h.x,z:h.z,left:p.sec,next:0};
-        g.fx.disc(h.x,h.z,p.r,h.color,p.sec); break;
+        if (!g.fx.ink) g.fx.disc(h.x,h.z,p.r,h.color,p.sec); break;
       case 'blind_burst':
         circle(p.r,p.dmg,{stun:p.stun}); g.overdrive.purify(p.overdrivePurify);
         g.stage?.tides?.purify(h,p.r); break;
@@ -401,7 +401,7 @@ export class Party {
         const pos = { x: h.x, z: h.z };
         const zr = p.r + (g.bless.has('bless06_d') ? 0.6 : 0);
         const mesh = g.fx.healMagic(pos, zr, p.sec, 'zone');
-        if (s.id === 'baizhi_healzone') g.reviewFx?.play('baizhi_zone', pos, {size:Math.min(zr, 2.65)});
+        if (s.id === 'baizhi_healzone' && !g.fx.ink) g.reviewFx?.play('baizhi_zone', pos, {size:Math.min(zr, 2.65)});
         g.stage?.tides?.purify(h, zr);
         this.zones.push({ x: h.x, z: h.z, r: zr, t: p.sec, p, mesh, acc: 0, mesh2: null });
         break;
