@@ -314,7 +314,8 @@ export class TeamMotion {
     this.relay=null;
     this.stopCast();
     this.miracle?.clear();
-    if(!cast.bond && cast.ult.kind==='miracle'){
+    if(!cast.bond && cast.ult.kind==='miracle' && this.ink && !this.g.reduceMotion)this.ink.prayer(cast.hero.x,cast.hero.z,cast.t);
+    else if(!cast.bond && cast.ult.kind==='miracle'){
       this.miracle ??= new MiracleCircle(this.g.scene);
       this.miracle.begin(cast);
     }
@@ -415,12 +416,14 @@ export class TeamMotion {
   }
   enemyStrike({x,z},dir,shape,boss) {
     if(this.g.reduceMotion || this.arcs.length>=12)return false;
+    if(this.ink)return this.ink.strike({x,z},dir,shape,boss);
     this.arcs.push({x,z,yaw:Math.atan2(dir.z,dir.x),shape,boss,age:0});
     return true;
   }
   trajectories(dt) {
     this.clock+=dt;
     for(const p of this.g.projectiles?.list??[]){
+      if(p.inked)continue;
       const ink=p.team==='foe' ? hostile : this.palette[p.hero?.id]??0x40ceff;
       this.trace(p,p,ink,Math.max(.18,p.r*1.28),1);
     }
@@ -562,7 +565,7 @@ export class TeamMotion {
   }
   charge(h) {
     const ids=this.cast.ult.heroes??[h.id], t=1-this.cast.t/this.duration;
-    if(this.ink){for(const id of ids)this.ink.charge(id,h.x,h.z,t);if(ids.length===1&&!['yueli','baizhi'].includes(ids[0]))return;}
+    if(this.ink){for(const id of ids)this.ink.charge(id,h.x,h.z,t);return;}
     const pull=out(t), alpha=sat(t*5);
     if(ids.length===1 && this.signature.focus(h,t))return;
     ids.forEach((id,i)=>{

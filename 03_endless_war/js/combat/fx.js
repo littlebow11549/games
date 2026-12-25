@@ -252,6 +252,7 @@ export class Fx {
 
   /** Ring at the saved fragment's exact pickup coordinate, not on approach. */
   fragmentPickup(x, z) {
+    if (this.ink && !this.reduce()) { this.ink.star('volt', x, .8, z, 1.1); this.ink.ring('volt', x, z, 1.16); this.ink.motes('volt', x, z, .8, 8); return; }
     if (this.items.length > 57) return;
     const reduce = this.reduce();
     const life = reduce ? .22 : .5;
@@ -271,6 +272,7 @@ export class Fx {
     const ms = performance.now();
     if (ms < (this.healSparkTimes.get(h) ?? 0)) return;
     this.healSparkTimes.set(h, ms+680);
+    if (this.ink) { this.ink.mended(h); return; }
     for (const [x,y,r] of [[-.39,.64,.15],[.42,1.08,.18],[.06,1.62,.22]]) {
       const shape=new THREE.Shape();
       for(let k=0;k<8;k++) {
@@ -288,6 +290,7 @@ export class Fx {
   }
   /** Gold tail stars only. No coin tint, sprite, currency or loot logic. */
   rewardClaim(x, z) {
+    if (this.ink && !this.reduce()) { this.ink.star('light', x, 1.2, z, 1); this.ink.sparks('light', x, 1, z, 8, 5, { up: 1.4 }); this.ink.motes('light', x, z, .6, 6); return; }
     if (this.items.length > 54) return;
     const reduced = this.reduce();
     for (const [dx,dz,scale] of [[-.38,.12,.21],[.07,.07,.28],[.41,-.13,.16]]) {
@@ -330,6 +333,7 @@ export class Fx {
 
   /** 白芷的玉光療癒：原畫地印是底層，舞動花瓣與向上生長的光絲不依賴貼圖載入。 */
   healMagic(pos, radius, life, variant = 'mend') {
+    if (this.ink && !this.reduce()) return this.ink.heal(pos, radius, life, variant);
     while (this.heals.size >= 6) this._removeHeal(this.heals.values().next().value);
     const group = new THREE.Group();
     group.userData.fx = 'healing-magic';

@@ -145,7 +145,7 @@ export class SpiritEffects {
     this.events=[];
     this.time=0;
   }
-  clear() { this.beam=null; this.events.length=0; this.time=0; }
+  clear() { this.beam=null; if(this.aura)this.aura.gone=true; if(this.dusk)this.dusk.gone=true; this.aura=this.dusk=null; this.events.length=0; this.time=0; }
   trigger(h, skill) {
     if (this.ink?.skill(h, skill)) return;
     const {kind,params}=skill;
@@ -154,6 +154,7 @@ export class SpiritEffects {
     this.events.push({kind,x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,r:params.r??2.2,age:0});
   }
   daylight(h,hit,length) {
+    if (this.ink?.daylight(h,hit,length)) return;
     const rig=h.mesh?.userData.artHero;
     const hand=h.combo%3===0 ? rig?.left : rig?.right;
     this.beam={x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,hand,other:hit.heavy?rig?.left:null,
@@ -199,8 +200,15 @@ export class SpiritEffects {
   }
   update(h,party,dt) {
     this.time+=dt;
-    if (party.barrier) this.shield(h,party.barrier.sec);
-    if (party.dome) this.veil(party.dome);
+    if (this.ink) {
+      if (!party.barrier && this.aura) { this.aura.gone=true; this.aura=null; }
+      if (party.barrier && !this.aura) this.ink.shield(this.aura={get x(){return party.active.x;},get z(){return party.active.z;},vx:0,vz:0,gone:false});
+      if (this.dusk && this.dusk.of!==party.dome) { this.dusk.gone=true; this.dusk=null; }
+      if (party.dome && !this.dusk) this.ink.veil(this.dusk={x:party.dome.x,z:party.dome.z,vx:0,vz:0,gone:false,of:party.dome},party.dome.r);
+    } else {
+      if (party.barrier) this.shield(h,party.barrier.sec);
+      if (party.dome) this.veil(party.dome);
+    }
     for(let i=this.events.length-1;i>=0;i--) {
       const e=this.events[i];
       const t=(e.age+=dt)/(e.lifetime??.53);

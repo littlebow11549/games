@@ -1,0 +1,53 @@
+{
+  "stage": "AR-066 2-clip review (not final runtime)",
+  "original_sha256": "a167c77e58750ec302269f3197257ef78ddd49cad4e54e58caa02bb5ba5a46b9",
+  "GLB_bytes": 17030276,
+  "GLB_sha256": "efb8c5dbc843772ea66e16e133b58da73b597826592341fa0137d17f43e94d73",
+  "BLEND_bytes": 23703113,
+  "BLEND_sha256": "806abbd5f716bb706d9e82dc6efa18c4133236def373f4b49ea1f8e169f5777a",
+  "body_tris": 22471,
+  "whole_tris": 36759,
+  "bones": 24,
+  "max_influences": 4,
+  "morphs": [
+    "blink",
+    "smile",
+    "mouthOpen",
+    "surprise",
+    "sad"
+  ],
+  "clips": [
+    {
+      "name": "idle",
+      "duration": 4,
+      "channels": 73
+    },
+    {
+      "name": "joy_big",
+      "duration": 3,
+      "channels": 73
+    }
+  ],
+  "QA": {
+    "idle": {
+      "frames": 97,
+      "arm_inside_helmet_max": 0,
+      "head_outside_helmet_max": 0,
+      "lowest_point_min_m": 3.107092925347388e-05,
+      "lowest_point_max_m": 3.1145700631896034e-05,
+      "max_edge_stretch_mm": 27.985664216509143,
+      "max_edges_stretch_over_10mm": 160,
+      "end_pose_box_difference_m": 0.0
+    },
+    "joy_big": {
+      "frames": 73,
+      "arm_inside_helmet_max": 0,
+      "head_outside_helmet_max": 0,
+      "lowest_point_min_m": 3.105201540165581e-05,
+      "lowest_point_max_m": 0.14002728462219238,
+      "max_edge_stretch_mm": 30.56929507607639,
+      "max_edges_stretch_over_10mm": 254,
+      "end_pose_box_difference_m": 0.0
+    }
+  }
+}
