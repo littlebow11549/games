@@ -101,7 +101,8 @@ const VERTEX = /* glsl */`
 const FRAGMENT = /* glsl */`
   precision highp float;
   uniform sampler2D tex;
-  uniform float gain;
+  uniform sampler2D art; // 守護獸法陣：R 外環、G 獸紋
+  uniform float gain, artOn;
   varying vec2 q;
   flat varying vec4 look, misc;
   flat varying vec3 c0, c1, c2, c3;
@@ -265,6 +266,17 @@ const FRAGMENT = /* glsl */`
       float t = max(1., misc.x), open = ease(p*3.*t), R = r/max(.05, open), A = a + p*1.1*t, px = fwidth(r)*1.1, l = 0.;
       #define LN(d, w) (1.-smoothstep((w)*.35, max(w, px), abs(d)))
       l = max(LN(R-.92, .013), LN(R-.86, .006)*.6);
+      if (misc.z > .5 && artOn > .5) { // 手繪法陣：外環緩轉、獸紋不轉，程式負責展開、流光與收束
+        float w = p*.55*t, cw = cos(w), sw = sin(w); vec2 u = q/max(.05, open)/.98, v = vec2(cw*u.x - sw*u.y, sw*u.x + cw*u.y);
+        float inn = ease(p*4.*t - .35), beast = smoothstep(inn*1.1-.12, inn*1.1, R); beast = 1.-beast;
+        vec2 uo = v*.5+.5, ui = u*.5+.5;
+        float line = texture2D(art, uo).r + texture2D(art, ui).g*beast*1.15, aura = texture2D(art, uo, 3.5).r + texture2D(art, ui, 3.5).g*beast;
+        float run = .6 + .4*pow(.5+.5*cos(A*2.-p*t*7.), 3.), ed = step(max(abs(uo.x-.5), abs(uo.y-.5)), .5)*step(R, 1.), keep_ = open*(1.-smoothstep(1.-.35/t, 1., p));
+        float hot = smoothstep(.45, .95, line);
+        o = vec4((c2*.95*line*run + (c3*.75+.12)*hot*run + c1*.85*aura + c1*.07*smoothstep(1., .3, R))*ed*keep_*edge, 0.);
+        if (max(o.r, max(o.g, o.b)) < .008) discard;
+        gl_FragColor = vec4(o.rgb*gain, 0.); return;
+      }
       if (misc.y < .5) {
         float k = mod(A, PI/4.)-PI/8., k2 = mod(A+PI/8., PI/4.)-PI/8.;
         l = max(l, LN(length(vec2(R*cos(k)-.6, R*sin(k)))-.235, .009)); l = max(l, LN(length(vec2(R*cos(k2)-.38, R*sin(k2)))-.15, .007)*.8);
@@ -345,6 +357,9 @@ export function inkOfColor(c) {
   return g > 165 ? 'water' : 'volt';
 }
 
+/** 守護獸法陣樣本：網址加 ?circle=new 才啟用，待使用者確認。 */
+export const circleOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('circle') === 'new';
+
 const cubic = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 
 export class InkFx {
@@ -360,9 +375,12 @@ export class InkFx {
     geo.instanceCount = 0;
     const pal = Object.values(PALETTES).flat().map((c) => { const n = parseInt(c.slice(1), 16); return new THREE.Vector3((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); });
     this.mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { gain: { value: 1 }, tex: { value: noise() }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
+      uniforms: { gain: { value: 1 }, tex: { value: noise() }, art: { value: null }, artOn: { value: 0 }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
       ...ADD, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false,
     }));
+    if (circleOn()) new THREE.TextureLoader().load(new URL('../../assets/runtime/pic/fx/circle_weiyan.webp', import.meta.url).href, (map) => {
+      map.anisotropy = 8; const u = this.mesh.material.uniforms; u.art.value = map; u.artOn.value = 1;
+    });
     this.mesh.name = 'InkFx'; this.mesh.frustumCulled = false; this.mesh.renderOrder = 6; this.mesh.visible = false;
     scene.add(this.mesh);
     // 場景壓暗：蓋在場景與預警之上、特效之下，只在爆發瞬間出現。
