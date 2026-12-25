@@ -219,8 +219,7 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
     flowVersion = version;
     fieldTarget = point(heroPos.x, heroPos.z);
   }
-  function fieldFor(r) {
-    const clearance = Math.ceil((r + .08) * 20) / 20;
+  function fieldFor(clearance) {
     let f = fields.get(clearance);
     if (!f) {
       const edges = nodes.map(node => DIRS.flatMap(([dx, dz], i) => {
@@ -228,7 +227,16 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         const index = byId.get(nodeId(node.col + dx, node.row + dz));
         return index !== undefined && lineClear(node, nodes[index], clearance) ? [index] : [];
       }));
-      f = { edges, version: null, costs: [] };
+      // Connected areas for this body size: a pocket wide enough for the hero can be cut off for a larger enemy.
+      const area = new Int32Array(nodes.length).fill(-1);
+      let areas = 0;
+      for (let i = 0; i < nodes.length; i++) {
+        if (area[i] >= 0) continue;
+        const stack = [i]; area[i] = areas;
+        while (stack.length) for (const j of edges[stack.pop()]) if (area[j] < 0) { area[j] = areas; stack.push(j); }
+        areas++;
+      }
+      f = { edges, area, areas, reached: null, version: null, costs: [] };
       fields.set(clearance, f);
     }
     if (f.version !== flowVersion) {
@@ -241,6 +249,16 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         return (!FINE || d < SIGHT) && lineClear(node, target, clearance) ? d : Infinity;
       });
       // Dijkstra with a binary heap (same result as the linear scan, O(E log N)).
+      const reached = f.reached = new Uint8Array(f.areas);
+      f.costs.forEach((c, i) => { if (Number.isFinite(c)) reached[f.area[i]] = 1; });
+      // Cut-off areas head for their own point closest to the target instead of having no direction at all.
+      const closest = new Map();
+      nodes.forEach((node, i) => {
+        if (reached[f.area[i]]) return;
+        const d = Math.hypot(node.x - target.x, node.z - target.z), old = closest.get(f.area[i]);
+        if (!old || d < old.d) closest.set(f.area[i], { i, d });
+      });
+      for (const { i, d } of closest.values()) f.costs[i] = d;
       const heap = [];
       const push = (c, i) => { heap.push([c, i]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
       const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r2 = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r2 < heap.length && heap[r2][0] < heap[m][0]) m = r2; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
@@ -252,9 +270,45 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
         for (const j of f.edges[best]) if (f.costs[best] + CELL < f.costs[j]) { f.costs[j] = f.costs[best] + CELL; push(f.costs[j], j); }
       }
     }
-    return {f, clearance};
+    return f;
   }
+  function visibleNode(pos, f, margin, connected) {
+    let selected = -1, best = Infinity;
+    for (let i = 0; i < nodes.length; i++) {
+      if (!Number.isFinite(f.costs[i]) || !f.reached[f.area[i]] === connected) continue;
+      const node = nodes[i], d = Math.hypot(node.x - pos.x, node.z - pos.z);
+      if (FINE && d > SIGHT) continue; // fine maps: pick among nearby nodes only
+      const score = d + 1.012 * f.costs[i];
+      if (d > .05 && score < best && lineClear(pos, node, margin)) { selected = i; best = score; }
+    }
+    return selected;
+  }
+  // The node grid is too coarse for gaps barely wider than a body. Search a finer grid around it once per
+  // spot for a way back to a connected node; null means this body really cannot get out.
+  const escapes = new Map(), FINE_STEP = .25;
+  function escapeFrom(pos, f, r) {
+    const spot = (x, z) => Math.round(x / FINE_STEP) + ',' + Math.round(z / FINE_STEP);
+    const key = spot(pos.x, pos.z) + '|' + r + '|' + f.reached.join('');
+    if (escapes.has(key)) return escapes.get(key);
+    const queue = [{ x: pos.x, z: pos.z, from: null }], seen = new Set([spot(pos.x, pos.z)]);
+    let found = null;
+    for (let k = 0; k < queue.length && k < 160 && !found; k++) {
+      const at = queue[k];
+      if (k && visibleNode(at, f, r, true) >= 0) { found = at; break; }
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        const next = { x: at.x + dx * FINE_STEP, z: at.z + dz * FINE_STEP, from: at }, id = spot(next.x, next.z);
+        if (seen.has(id) || !lineClear(at, next, r)) continue;
+        seen.add(id); queue.push(next);
+      }
+    }
+    while (found?.from && !lineClear(pos, found, r)) found = found.from;
+    if (escapes.size > 4000) escapes.clear();
+    escapes.set(key, found);
+    return found;
+  }
+  let steerReached = true; // false when the last steer() had no complete route for that body size
   function steer(pos, heroPos, out, r = .6) {
+    steerReached = true;
     if (!finitePoint(pos) || !finitePoint(heroPos)) return out.set(0, 0, 0);
     if (blocked(pos, r)) {
       const p = nearestWalkable(pos, r);
@@ -263,35 +317,47 @@ const walkable = (x, z) => inside(x, z) && ROWS[z][x] !== '#';
     updateFlow(heroPos);
     const aim = blocked(heroPos, r + .09) ? nearestWalkable(heroPos, r + .09) : heroPos;
     if (lineClear(pos, aim, r + .04)) return out.set(aim.x - pos.x, 0, aim.z - pos.z).normalize();
-    const {f, clearance} = fieldFor(r);
-    let selected = -1, best = Infinity;
-    for (const margin of [clearance, r]) {
-      for (let i = 0; i < nodes.length; i++) {
-        if (!Number.isFinite(f.costs[i])) continue;
-        const node = nodes[i], d = Math.hypot(node.x - pos.x, node.z - pos.z);
-        if (FINE && d > SIGHT) continue; // fine maps: pick among nearby nodes only
-        const score = d + 1.012 * f.costs[i];
-        if (d > .05 && score < best && lineClear(pos, node, margin)) {
-          selected = i; best = score;
-        }
-      }
-      if (selected >= 0) break;
+    const clearance = Math.ceil((r + .08) * 20) / 20;
+    let f = fieldFor(clearance);
+    let selected = visibleNode(pos, f, clearance, true);
+    if (selected < 0) selected = visibleNode(pos, f, r, true);
+    if (selected < 0) {
+      // Hero or body sits past a gap tighter than the normal margin: route at the exact body size.
+      const exact = fieldFor(r);
+      selected = visibleNode(pos, exact, r, true);
+      if (selected >= 0) f = exact;
     }
     if (selected < 0) {
+      const exit = escapeFrom(pos, f, r);
+      if (exit) return out.set(exit.x - pos.x, 0, exit.z - pos.z).normalize();
+    }
+    // A pocket this body can never leave: go to the pocket's nearest point.
+    if (selected < 0) selected = visibleNode(pos, f, clearance, false);
+    if (selected < 0) selected = visibleNode(pos, f, r, false);
+    if (selected < 0) {
+      steerReached = false;
       const recovery = nearestWalkable(pos, r + .15);
-      return out.set(recovery.x - pos.x, 0, recovery.z - pos.z).normalize();
+      out.set(recovery.x - pos.x, 0, recovery.z - pos.z);
+      return (out.lengthSq() > 1e-6 ? out : out.set(aim.x - pos.x, 0, aim.z - pos.z)).normalize();
     }
     const target = nodes[selected];
+    if (!f.reached[f.area[selected]]) {
+      steerReached = false;
+      // Already as near as this body can get: lean towards the hero and let the walls slide it.
+      if (f.costs[selected] >= Math.hypot(aim.x - pos.x, aim.z - pos.z)) return out.set(aim.x - pos.x, 0, aim.z - pos.z).normalize();
+    }
     return out.set(target.x - pos.x, 0, target.z - pos.z).normalize();
   }
 
   function dispose() {
     group.removeFromParent();
     fields.clear();
+    escapes.clear();
   }
 
   return {
     group, walls, collide, constrainMove, blocked, lineClear, steer, updateFlow, dispose,
+    get steerReached() { return steerReached; },
     cell: CELL, n: ROWS.length, walkCells, bounds, start, exit, boss, courtyard: point(0, 0),
     nearestWalkable, rows: ROWS.slice(),
   };
