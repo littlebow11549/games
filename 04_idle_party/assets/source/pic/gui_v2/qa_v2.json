@@ -1,0 +1,230 @@
+{
+  "04": {
+    "dimensions": [
+      780,
+      1688
+    ],
+    "nav_exact_match": true,
+    "nav_bbox_raw": [
+      0,
+      1474,
+      780,
+      1620
+    ],
+    "top_content_start_css": 47,
+    "bottom_gesture_safe_css": 34,
+    "sha256": "a02f063551688e5876341cfe7ea8b11ce240d2499f09df75c37667e1cbd78fbf",
+    "pity_font_css_px": 20,
+    "draw_button_css_px": [
+      166,
+      44
+    ],
+    "tab_button_css_px": [
+      111,
+      44
+    ],
+    "currency_button_css_px": [
+      166,
+      44
+    ]
+  },
+  "10": {
+    "dimensions": [
+      780,
+      1688
+    ],
+    "nav_exact_match": true,
+    "nav_bbox_raw": [
+      0,
+      1474,
+      780,
+      1620
+    ],
+    "top_content_start_css": 70,
+    "bottom_gesture_safe_css": 34,
+    "sha256": "6659f37dca5b30790ec4c6036b9c9a600e3cb9837f7e747f6a2f381b13c59b5a",
+    "close_css_px": [
+      50,
+      50
+    ]
+  },
+  "02": {
+    "dimensions": [
+      780,
+      1688
+    ],
+    "nav_exact_match": true,
+    "nav_bbox_raw": [
+      0,
+      1474,
+      780,
+      1620
+    ],
+    "top_content_start_css": 49,
+    "bottom_gesture_safe_css": 34,
+    "sha256": "ded762d238853950c09cd1821c48c5c8ca231b56399a97b1057dec029d135719",
+    "skill_button_css_px": [
+      83,
+      44
+    ],
+    "skill_label_font_css_px": 16,
+    "standby_label_css_px": 12,
+    "source_clean_full_aspect": "1170×2532 → 780×1688 same aspect, no cropping/scale change in CSS view",
+    "red_perimeter_and_rear_foot_approx_css_y": {
+      "circle_front": 456,
+      "flag_foot": 539,
+      "medic_foot": 523,
+      "separation_at_least": 67
+    },
+    "functional_inventory_css": {
+      "金幣 0": [
+        139,
+        50,
+        "visible, currency label 12px"
+      ],
+      "星石 0": [
+        229,
+        50,
+        "visible"
+      ],
+      "里程券 0": [
+        320,
+        50,
+        "visible"
+      ],
+      "關卡名霧領古道": [
+        16,
+        105,
+        "visible"
+      ],
+      "遠征地圖": [
+        156,
+        83,
+        267,
+        127
+      ],
+      "返回驛站": [
+        272,
+        83,
+        382,
+        127
+      ],
+      "自動行軍": [
+        9,
+        134,
+        101,
+        157
+      ],
+      "小關1-05普通": [
+        265,
+        134,
+        382,
+        157
+      ],
+      "行進里程23m": [
+        11,
+        544,
+        "visible"
+      ],
+      "暫停": [
+        286,
+        542,
+        382,
+        586
+      ],
+      "下個小關29m": [
+        11,
+        565,
+        "visible"
+      ],
+      "首通獎勵/里程碑才給里程券": [
+        275,
+        545,
+        "visible"
+      ],
+      "首通200m說明": [
+        10,
+        584,
+        "visible"
+      ],
+      "四張隊員卡": [
+        [
+          4,
+          601,
+          95,
+          736
+        ],
+        [
+          101,
+          601,
+          192,
+          736
+        ],
+        [
+          198,
+          601,
+          289,
+          736
+        ],
+        [
+          295,
+          601,
+          386,
+          736
+        ]
+      ],
+      "招式": [
+        [
+          8,
+          691,
+          91,
+          735
+        ],
+        [
+          105,
+          691,
+          188,
+          735
+        ],
+        [
+          202,
+          691,
+          285,
+          735
+        ],
+        [
+          299,
+          691,
+          382,
+          735
+        ]
+      ],
+      "待命": [
+        "four labels",
+        12
+      ]
+    },
+    "circle_tint_before_after": {
+      "raw_region": [
+        170,
+        878,
+        610,
+        911
+      ],
+      "pixel_count": 7946,
+      "mean_rgb_before": [
+        152.9,
+        100.68,
+        111.67
+      ],
+      "mean_rgb_after": [
+        160.68,
+        96.17,
+        111.67
+      ],
+      "mean_red_green_ratio_before": 1.5502,
+      "mean_red_green_ratio_after": 1.725,
+      "method": "adjust existing red-toned ground pixels only; raster flattened, no true alpha to measure; underlying pavement detail retained, no opaque fill"
+    }
+  }
+}
