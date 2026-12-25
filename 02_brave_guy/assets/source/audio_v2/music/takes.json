@@ -30,7 +30,16 @@
           "produced audio"
         ],
         "qa": "Suno listening check: voice-like synth not human; 23–46s candidate passage; no verified seam.",
-        "downloaded": false
+        "downloaded": true,
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_title_A.flac",
+        "master_sha256": "8e2144199d677628f0d6fe392db1fa577dd391ed6c7c12732607cfa10a2a083e",
+        "source_wav_sha256": "638c208b12ab59c2035232f4546f7849388c583af61fa2ea2267f8c096824ff1",
+        "pcm_sha256": "SHA256=2320ad095cd78371b7e5c86365aec2cc64aff6e35d165ae2e9503c421cdb5603",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 93.48,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "B",
@@ -61,11 +70,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "8fc0b16e-fddb-4581-b847-8fe148a45e6c"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_title_A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_stage_1_1": {
     "title": "勇氣超人｜第一關・教學大樓長廊",
@@ -137,7 +149,7 @@
         "created_at": "2026-12-25T14:32:41Z",
         "duration_s": 94.64,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 147.6,
         "key": "E minor",
         "tempo_pass": true,
@@ -153,7 +165,16 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_1_1_重試A.flac",
+        "master_sha256": "0842963b07cb100b2fa84bd37248335e81f658ed394a5ddba56828d83b505288",
+        "source_wav_sha256": "e7923c727898e2eed3122db6175d75c22431cb93ebe1be733ce39c086a7954ec",
+        "pcm_sha256": "SHA256=ee231c420d25d58c049003126e7e47e08182d8a3d510e7251a6beaa934905ce3",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 94.64,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "重試B",
@@ -198,12 +219,15 @@
     "selected_by": "user_like",
     "selection_reason": "使用者兩版皆按讚；選實測147.6 BPM的重試A（符合145±3），原A保留為備選。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "49541ac8-ee68-476d-93b2-41ecae27901a",
       "9f7eb800-9e62-4ae2-a44a-1aceb01dcad8"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_1_1_重試A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss": {
     "title": "勇氣超人｜一般魔王・威壓",
@@ -329,7 +353,22 @@
           "energetic"
         ],
         "qa": "Suno listening check: voice-like instruments, no actual vocals; automatic tag flags voice, verify through actual playback before use.",
-        "downloaded": false
+        "downloaded": true,
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_brave_B.flac",
+        "master_sha256": "5b53e1d403acbbb83e5f856be3b36a7634e75dd218eea90035037f50bceeaa4a",
+        "source_wav_sha256": "ff10d6c9a8468c324b35fa0bf2d5b4e6fa8b26ebfe00f76074e554d19d792bee",
+        "pcm_sha256": "SHA256=69451de43bb37fe5f3846113861d57c13d07c8d5f26c0f0601d22d36e88ae946",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 97.2,
+        "download_date": "2026-12-26 UTC+08",
+        "voice_check_before_download": {
+          "method": "Suno full-track audio listening (0:00–1:37), two prior/current results no human voice; automatic tag conflict noted",
+          "result": "no actual human voice detected",
+          "confidence": "medium",
+          "listen_id": "674e32c7-7ab9-4813-ad61-614d4d82ab17"
+        }
       }
     ],
     "selected_edit": null,
@@ -341,13 +380,16 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "6671090c-2046-4e48-85f2-9e5e1999fc7a"
     ],
     "selected_qa_flags": [
       "自動標記女聲，Suno聆聽判作合成器，仍需實聽"
-    ]
+    ],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_brave_B.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_stage_1_0": {
     "title": "勇氣超人｜1-0 宿舍房間",
@@ -410,7 +452,7 @@
         "created_at": "2026-12-25T14:32:42Z",
         "duration_s": 79.2,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 123,
         "key": "E major",
         "tempo_pass": true,
@@ -429,7 +471,16 @@
           "status": "automatic_tag_screen_only",
           "human_voice": null
         },
-        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A prominent, slightly distorted synth lead carries the melody; this differs from the brief’s playful sleepy guitar lead.\",\"groove\":\"Steady four-on-the-floor electronic beat, felt at a mid-tempo pace; measured at 123 BPM, just above the 122 BPM target, with very consistent timing.\",\"atmosphere\":\"Energetic, retro-futuristic arcade feel. It has less of the requested lazy garage-rock wake-up and hot-blooded rock/trance blend.\",\"strength\":\"Clear, stable pulse, distinct lead, clean balanced mix, and a plausible loop passage.\",\"weakness\":\"The dynamics stay fairly flat, and the sound is more electronic than guitar-led garage rock; no obvious gradual wake-up/build is heard.\",\"transition_or_loop_candidate\":\"The steady central groove is a plausible loop candidate; the track also has a clean start and abrupt end. Seamlessness was not tested.\",\"confidence\":\"medium\"}"
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A prominent, slightly distorted synth lead carries the melody; this differs from the brief’s playful sleepy guitar lead.\",\"groove\":\"Steady four-on-the-floor electronic beat, felt at a mid-tempo pace; measured at 123 BPM, just above the 122 BPM target, with very consistent timing.\",\"atmosphere\":\"Energetic, retro-futuristic arcade feel. It has less of the requested lazy garage-rock wake-up and hot-blooded rock/trance blend.\",\"strength\":\"Clear, stable pulse, distinct lead, clean balanced mix, and a plausible loop passage.\",\"weakness\":\"The dynamics stay fairly flat, and the sound is more electronic than guitar-led garage rock; no obvious gradual wake-up/build is heard.\",\"transition_or_loop_candidate\":\"The steady central groove is a plausible loop candidate; the track also has a clean start and abrupt end. Seamlessness was not tested.\",\"confidence\":\"medium\"}",
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_1_0_B.flac",
+        "master_sha256": "0c3c4dea028fe97237ad8b734ae649376ced35cd1b5a9462545a6a324c19fa56",
+        "source_wav_sha256": "824e147d0a4106c158906680ec341d9c2496ee9af1956419b6952f722b3f9785",
+        "pcm_sha256": "SHA256=f6fc521363d90a3094178c5d084d1768d40b14f5b1401fbdf760bb92770bc544",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 79.2,
+        "download_date": "2026-12-26 UTC+08"
       }
     ],
     "selected_edit": null,
@@ -438,13 +489,16 @@
     "selected_by": "kevin_scene_audio_review",
     "selection_reason": "B 的較清晰明亮電子主旋律，較適合宿舍起床的輕快遊戲感；兩版都缺少明顯逐步甦醒段落。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [],
     "selected_qa_flags": [],
     "selection_listening_evidence": {
       "method": "Suno audio-listen (no charge)",
       "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A prominent, slightly distorted synth lead carries the melody; this differs from the brief’s playful sleepy guitar lead.\",\"groove\":\"Steady four-on-the-floor electronic beat, felt at a mid-tempo pace; measured at 123 BPM, just above the 122 BPM target, with very consistent timing.\",\"atmosphere\":\"Energetic, retro-futuristic arcade feel. It has less of the requested lazy garage-rock wake-up and hot-blooded rock/trance blend.\",\"strength\":\"Clear, stable pulse, distinct lead, clean balanced mix, and a plausible loop passage.\",\"weakness\":\"The dynamics stay fairly flat, and the sound is more electronic than guitar-led garage rock; no obvious gradual wake-up/build is heard.\",\"transition_or_loop_candidate\":\"The steady central groove is a plausible loop candidate; the track also has a clean start and abrupt end. Seamlessness was not tested.\",\"confidence\":\"medium\"}"
-    }
+    },
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_1_0_B.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_stage_1_2": {
     "title": "勇氣超人｜1-2 籃球場",
@@ -767,7 +821,7 @@
         "created_at": "2026-12-25T14:33:21Z",
         "duration_s": 98,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 127,
         "key": "Eb minor",
         "tempo_pass": true,
@@ -786,7 +840,16 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the audio is instrumental.\"}"
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_2_1_A.flac",
+        "master_sha256": "4a77a66cd87b6bbb44af75fc15644399aa9a645277ae5bbce454b8087de2d15f",
+        "source_wav_sha256": "46ff2dc7028db85e5cb05ef3f5e015c01a38dd2d574988d6e135634ef3a10ea9",
+        "pcm_sha256": "SHA256=8f405e04360e20baf513be917da3b8b7cbab04b53d2a591341d93d577c1ae2b2",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 98,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "B",
@@ -832,11 +895,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "ea7bb5ad-c468-417d-ad2b-de689f149c40"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_stage_2_1_A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_stage_2_2": {
     "title": "勇氣超人｜2-2 夜晚的村落",
@@ -1819,7 +1885,7 @@
         "created_at": "2026-12-25T14:34:05Z",
         "duration_s": 94.68,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 148.7,
         "key": "A minor",
         "tempo_pass": true,
@@ -1837,7 +1903,16 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_folaidiKing_A.flac",
+        "master_sha256": "0325306be90cde943c0b901d38e9c3a6755e9f22bee3ecd1a028158ee7e3b2bd",
+        "source_wav_sha256": "3f8362b9d8ff94ce44630ce6b10c5938b15a8f75dad4ed01cb43753bf3b7bbe5",
+        "pcm_sha256": "SHA256=cba79390e63cc984a8ea934282d6a891e85282aca5bf80942df24660a74fa0e7",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 94.68,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "B",
@@ -1876,11 +1951,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "848bd65d-53e8-4901-b9df-a13e0fced2de"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_folaidiKing_A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss_qian": {
     "title": "勇氣超人｜錢大姐",
@@ -1942,7 +2020,7 @@
         "created_at": "2026-12-25T14:34:44Z",
         "duration_s": 85.2,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 139.7,
         "key": "C minor",
         "tempo_pass": true,
@@ -1963,7 +2041,16 @@
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization is heard; the track sounds instrumental and electronic.\"}"
         },
-        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar and bright supersaw synth share the lead; neither clearly dominates throughout.\",\"groove\":\"Driving, steady four-on-the-floor groove with bouncing bass; measured at 139.7 BPM, just above the 138 BPM target.\",\"atmosphere\":\"Aggressive, swaggering, hot-blooded boss-battle energy; a strong fit for the brief.\",\"strength\":\"High, consistent intensity; the rock/electronic layers are distinct enough to cut through.\",\"weakness\":\"The tempo is close but not exact to 138 BPM, and the sustained high intensity offers little dynamic contrast.\",\"transition_or_loop_candidate\":\"The clean abrupt start and hard-stop ending make the cue easy to place; a repeated steady middle passage is a plausible loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}"
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar and bright supersaw synth share the lead; neither clearly dominates throughout.\",\"groove\":\"Driving, steady four-on-the-floor groove with bouncing bass; measured at 139.7 BPM, just above the 138 BPM target.\",\"atmosphere\":\"Aggressive, swaggering, hot-blooded boss-battle energy; a strong fit for the brief.\",\"strength\":\"High, consistent intensity; the rock/electronic layers are distinct enough to cut through.\",\"weakness\":\"The tempo is close but not exact to 138 BPM, and the sustained high intensity offers little dynamic contrast.\",\"transition_or_loop_candidate\":\"The clean abrupt start and hard-stop ending make the cue easy to place; a repeated steady middle passage is a plausible loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}",
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_qian_B.flac",
+        "master_sha256": "4a7eda0de4bff69ed9962ad94c2e729a189aa4455e075ccfcb30d2a5bcabaedb",
+        "source_wav_sha256": "a5b4d35ecb526c769b008188cd900fe0e912d7d08094abfd574071fede8d94e7",
+        "pcm_sha256": "SHA256=b62bb3c4a4487c725d1859758d5751676748d70f0aae336470da133f8d4661ae",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 85.2,
+        "download_date": "2026-12-26 UTC+08"
       }
     ],
     "selected_edit": null,
@@ -1972,13 +2059,16 @@
     "selected_by": "kevin_scene_audio_review",
     "selection_reason": "B 破音電吉他與 supersaw 兼具，霸氣戰鬥感比 A 強。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [],
     "selected_qa_flags": [],
     "selection_listening_evidence": {
       "method": "Suno audio-listen (no charge)",
       "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar and bright supersaw synth share the lead; neither clearly dominates throughout.\",\"groove\":\"Driving, steady four-on-the-floor groove with bouncing bass; measured at 139.7 BPM, just above the 138 BPM target.\",\"atmosphere\":\"Aggressive, swaggering, hot-blooded boss-battle energy; a strong fit for the brief.\",\"strength\":\"High, consistent intensity; the rock/electronic layers are distinct enough to cut through.\",\"weakness\":\"The tempo is close but not exact to 138 BPM, and the sustained high intensity offers little dynamic contrast.\",\"transition_or_loop_candidate\":\"The clean abrupt start and hard-stop ending make the cue easy to place; a repeated steady middle passage is a plausible loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}"
-    }
+    },
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_qian_B.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss_qianBiz": {
     "title": "勇氣超人｜錢經理",
@@ -2099,7 +2189,7 @@
         "created_at": "2026-12-25T14:34:45Z",
         "duration_s": 94.4,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 157,
         "key": "Db minor",
         "tempo_pass": true,
@@ -2116,7 +2206,16 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_lan_A.flac",
+        "master_sha256": "985af066fd8436fa0602225d88fc47c3be5f94d464a35f400005783568ee1e40",
+        "source_wav_sha256": "35cf15c9cf6e7c71bf22a8b1e296d266ee698c70a36abf1f8d2d40a479f267aa",
+        "pcm_sha256": "SHA256=76e5ce2004598cb095823202232ce209a93654e1dd8661e08bae2e6924653efe",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 94.4,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "B",
@@ -2155,11 +2254,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "b5e11316-1d23-4d9d-b03c-4383940bcb84"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_lan_A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss_lanMgr": {
     "title": "勇氣超人｜藍經理",
@@ -2319,7 +2421,7 @@
         "created_at": "2026-12-25T14:35:08Z",
         "duration_s": 95,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 113,
         "key": "Gb minor",
         "tempo_pass": true,
@@ -2338,7 +2440,16 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_midKing_B.flac",
+        "master_sha256": "a53fd58cf24a58dc4adf0e63236b4689a462eec9329ff60ee46986711b99d904",
+        "source_wav_sha256": "e6fe74c8903ca6d440cd3f3639f132cb63925fe594264ec91c6a35cf35e3dc8f",
+        "pcm_sha256": "SHA256=b1b988e1773aa6ea70815b066321e6a0e0e6551df76a6e404874932ac9be02bd",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 95,
+        "download_date": "2026-12-26 UTC+08"
       }
     ],
     "selected_edit": null,
@@ -2347,11 +2458,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "0661711c-19c4-41fc-8b07-499c19858d8b"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_midKing_B.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss_kabanKing": {
     "title": "勇氣超人｜加班鬼王",
@@ -2693,7 +2807,7 @@
         "created_at": "2026-12-25T14:35:33Z",
         "duration_s": 99.6,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 149.3,
         "key": "Bb minor",
         "tempo_pass": true,
@@ -2709,7 +2823,16 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_guan_B.flac",
+        "master_sha256": "e6e121cd445e0a49dd843df3af59b31e48a829736d133c82f92d551e5fde8f60",
+        "source_wav_sha256": "a469308428f68f234c8e6b34be11239242399e0cf2f45df4891a1ee5c0c634fb",
+        "pcm_sha256": "SHA256=1275e17878047766b4e2981bb7ba1763e79293aa04faaed619643db35cc0b32d",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 99.6,
+        "download_date": "2026-12-26 UTC+08"
       }
     ],
     "selected_edit": null,
@@ -2718,11 +2841,14 @@
     "selected_by": "user_like",
     "selection_reason": "依使用者按讚指定。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [
       "a2264fb9-d4c6-4cc5-9f2a-21ad90691141"
     ],
-    "selected_qa_flags": []
+    "selected_qa_flags": [],
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_boss_guan_B.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_boss_jiamangKing": {
     "title": "勇氣超人｜假忙森主管",
@@ -3049,7 +3175,7 @@
         "created_at": "2026-12-25T14:35:57Z",
         "duration_s": 99.2,
         "source_status": "complete",
-        "downloaded": false,
+        "downloaded": true,
         "bpm": 101.6,
         "key": "Eb major",
         "tempo_pass": true,
@@ -3072,7 +3198,16 @@
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the track consists of electronic instrumentation and percussion.\"}"
         },
-        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Clean electric guitar carries the melody; the sound is gentle rather than distorted. No clear trance arpeggio or supersaw lead is audible.\",\"groove\":\"Steady, relaxed 4/4, measured at about 101.6 BPM—close to, but not exactly, the 100 BPM target.\",\"atmosphere\":\"Warm and light enough for dialogue, with a mellow, melodic feel; it does not strongly deliver the brief’s hot-blooded rock/trance fusion.\",\"strength\":\"Consistent low-to-moderate intensity, a distinct clean-guitar lead, and unobtrusive backing make it dialogue-friendly.\",\"weakness\":\"The measured tempo is slightly above target, and the arrangement lacks the requested distorted-guitar/live-rock and trance-supersaw character.\",\"transition_or_loop_candidate\":\"The texture stays fairly consistent; a middle passage around 0:08–1:24 seems a plausible loop candidate, but seamless looping has not been tested. The track has a short fade-in and a sustained fade-out.\",\"confidence\":\"medium\"}"
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Clean electric guitar carries the melody; the sound is gentle rather than distorted. No clear trance arpeggio or supersaw lead is audible.\",\"groove\":\"Steady, relaxed 4/4, measured at about 101.6 BPM—close to, but not exactly, the 100 BPM target.\",\"atmosphere\":\"Warm and light enough for dialogue, with a mellow, melodic feel; it does not strongly deliver the brief’s hot-blooded rock/trance fusion.\",\"strength\":\"Consistent low-to-moderate intensity, a distinct clean-guitar lead, and unobtrusive backing make it dialogue-friendly.\",\"weakness\":\"The measured tempo is slightly above target, and the arrangement lacks the requested distorted-guitar/live-rock and trance-supersaw character.\",\"transition_or_loop_candidate\":\"The texture stays fairly consistent; a middle passage around 0:08–1:24 seems a plausible loop candidate, but seamless looping has not been tested. The track has a short fade-in and a sustained fade-out.\",\"confidence\":\"medium\"}",
+        "master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_talk_A.flac",
+        "master_sha256": "705c4c145991429b4f4a6477bbc3998f1983717493f39898d74f46b140c02c3f",
+        "source_wav_sha256": "b3ae9a42b9011f61c060f3eef42de01c4ac439a6d8de3dde4455dc141d18638e",
+        "pcm_sha256": "SHA256=03cafd33f14e49269ae1f3f07c1131c0a378d7d6fb3d3f3d0bbeecea50c188db",
+        "master_sample_rate": 48000,
+        "master_channels": 2,
+        "master_bit_depth": 16,
+        "master_duration_s": 99.2,
+        "download_date": "2026-12-26 UTC+08"
       },
       {
         "version": "B",
@@ -3110,13 +3245,16 @@
     "selected_by": "kevin_scene_audio_review",
     "selection_reason": "A 溫暖乾淨電吉他、平緩和不搶台詞的人物對話氛圍。",
     "selection_date": "2026-12-26 UTC+08",
-    "selection_status": "selected_candidate_pending_download_qa",
+    "selection_status": "master_downloaded_lossless_pending_runtime_qa",
     "user_liked_clip_ids": [],
     "selected_qa_flags": [],
     "selection_listening_evidence": {
       "method": "Suno audio-listen (no charge)",
       "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Clean electric guitar carries the melody; the sound is gentle rather than distorted. No clear trance arpeggio or supersaw lead is audible.\",\"groove\":\"Steady, relaxed 4/4, measured at about 101.6 BPM—close to, but not exactly, the 100 BPM target.\",\"atmosphere\":\"Warm and light enough for dialogue, with a mellow, melodic feel; it does not strongly deliver the brief’s hot-blooded rock/trance fusion.\",\"strength\":\"Consistent low-to-moderate intensity, a distinct clean-guitar lead, and unobtrusive backing make it dialogue-friendly.\",\"weakness\":\"The measured tempo is slightly above target, and the arrangement lacks the requested distorted-guitar/live-rock and trance-supersaw character.\",\"transition_or_loop_candidate\":\"The texture stays fairly consistent; a middle passage around 0:08–1:24 seems a plausible loop candidate, but seamless looping has not been tested. The track has a short fade-in and a sustained fade-out.\",\"confidence\":\"medium\"}"
-    }
+    },
+    "selected_master_file": "02_brave_guy/assets/source/audio_v2/music/AR093_bgm_talk_A.flac",
+    "download_batch": 1,
+    "download_commit": "65f84095f7320d6b49e3ff727929f0948690ae13"
   },
   "bgm_victory": {
     "title": "勇氣超人｜勝利短曲",
