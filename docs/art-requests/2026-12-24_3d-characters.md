@@ -201,3 +201,8 @@ APHASEN 推送 `63dd2f2c7de552bbd62e3f9740518e0de394e9c9`，59 個新增素材�
 完整近／遠 BLEND、未壓 GLB、製作腳本、QA、嘴部三段比較和實際 GLB 24fps 歡呼正側近遠影片在 `01_memory_crash/assets/source/3d/pug/mouth-v2/`。兩版各 13 段均在 Three.js 軟體 WebGL 實際載入及中段／接回待機測試，非實體手機驗收；動畫起末口部數值一致。保留 V1 交付及高模，不改正式遊戲程式、不部署、沒有新 Tripo 扣點。
 
 兔比依既有 CMS 鎖定五視圖，已補四視圖原稿＋四拆圖＋張嘴正/斜側特寫，共 6 PNG，另 README；原稿候選歸檔在 `docs/art-requests/refs/ar066-rabbit-tpose/`，待設定認可後再依第 6 節正式 CMS 模型路徑工作，尚未生成或扣點。先讀 character-design / character-rig / character-clips / character-factory 與 CMS character-motion-rabbit；真 3D 骨架與既有 2D 光流方式分開，不混稱。APHASEN 推送素材提交 `b88b632aaaba38d95861e5e55fc01aedda13a975`，30 個新增檔案。兔比／聖誕女孩模型仍需逐角色費用批准，先看 360° 再綁骨，嘴部真實張合為共同驗收條件。
+
+
+## 13. 聖誕女孩設定代表樣（2026-12-25 20:07）
+
+完成原鎖定設定的 T 字四視圖（正、左側、背、右側）＋四張無文字裁切原生圖＋張嘴正/斜側特寫，共 6 PNG 和 README。位置 `docs/art-requests/refs/ar066-christmas-tpose/`。依 CMS character-setting.png 既有定案，保留栗色長捲髮、金星髮飾及耳飾、酒紅絲絨、金繡星、白毛邊、短靴；修正右側視圖誤出現髮夾，髮夾僅角色左側。頭手腳完整，手臂水平且與軀幹分開，嘴微開。生成參考非同一網格轉台，實際建模需驗頭身、髮、裙襬、斗篷分件、可動下巴及真實嘴部張合。APHASEN 新增 7 個檔，提交 `593fd5a0e3ffaebf7b45ed03836c10280b5af21d`；已讀回兩張主圖。未生成付費模型、不扣點、不改遊戲、未部署。兔比／聖誕女孩兩份設定候選均待認可與點數上限確認；後續各自 360°、待機／大開心代表段及完整近遠版照原流程交付。
