@@ -52,7 +52,10 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   },
   "bgm_stage_1_1": {
     "title": "勇氣超人｜第一關・教學大樓長廊",
@@ -112,7 +115,10 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   },
   "bgm_boss": {
     "title": "勇氣超人｜一般魔王・威壓",
@@ -173,7 +179,10 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   },
   "bgm_brave": {
     "title": "勇氣超人｜變身戰鬥・勇氣爆發",
@@ -228,6 +237,9 @@
         "downloaded": false
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "selection_method": "user liked clip after notifying Kevin"
   }
 }
