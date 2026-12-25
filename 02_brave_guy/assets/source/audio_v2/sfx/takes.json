@@ -6,11 +6,15 @@
     "tempo": 160,
     "ids": [
       "cb044532-5e24-431a-9741-dc5a435d97aa",
-      "5abe518d-e426-43a3-aa85-0aa54798a6f0"
+      "5abe518d-e426-43a3-aa85-0aa54798a6f0",
+      "4717f079-82c7-45d6-8861-92d2844d599a",
+      "79e0ee9d-4a52-499e-a0e0-e892ea2b5550"
     ],
     "urls": [
       "https://suno.com/song/cb044532-5e24-431a-9741-dc5a435d97aa",
-      "https://suno.com/song/5abe518d-e426-43a3-aa85-0aa54798a6f0"
+      "https://suno.com/song/5abe518d-e426-43a3-aa85-0aa54798a6f0",
+      "https://suno.com/song/4717f079-82c7-45d6-8861-92d2844d599a",
+      "https://suno.com/song/79e0ee9d-4a52-499e-a0e0-e892ea2b5550"
     ],
     "pick": null,
     "model": "Suno Sounds",
@@ -30,12 +34,40 @@
         "source_status": "complete",
         "qa": "Bright digital chime, part can fit 2.64s but lacks verified acceleration/drums.",
         "downloaded": false
+      },
+      {
+        "version": "重試A",
+        "attempt": 2,
+        "prompt": "Single 2.64-second energy charging effect. A gritty low electrical motor-like buzz builds in pressure and pitch, increasingly rapid thunder-like drum pulses underneath, huge rising powerful crackling plasma, then stops sharply before releasing. Intense physical force NOT a bell, notification chime, laser beep, sparkling jingle or song. Isolated no voice no background music.",
+        "source_id": "4717f079-82c7-45d6-8861-92d2844d599a",
+        "suno_url": "https://suno.com/song/4717f079-82c7-45d6-8861-92d2844d599a",
+        "created_at": "2026-12-25T14:39:23Z",
+        "duration_s": 5.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "It has a muscular, electrical build with accelerating pulses, but it is not free of bright chimes—the chime-like tones are audible alongside it. It sounds isolated, with no human voice or backing music. The clip supports a continuous 2.64-second edit; use 0:00–0:02.64."
+      },
+      {
+        "version": "重試B",
+        "attempt": 2,
+        "prompt": "Single 2.64-second energy charging effect. A gritty low electrical motor-like buzz builds in pressure and pitch, increasingly rapid thunder-like drum pulses underneath, huge rising powerful crackling plasma, then stops sharply before releasing. Intense physical force NOT a bell, notification chime, laser beep, sparkling jingle or song. Isolated no voice no background music.",
+        "source_id": "79e0ee9d-4a52-499e-a0e0-e892ea2b5550",
+        "suno_url": "https://suno.com/song/79e0ee9d-4a52-499e-a0e0-e892ea2b5550",
+        "created_at": "2026-12-25T14:39:23Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "It’s an isolated synthetic electrical alarm/siren with a sharp, urgent, rapidly repeating pulse that accelerates. It is not a bright chime, though it is high-pitched and piercing rather than especially deep or muscular. I hear no human voice or backing music. The full 0:00–0:02.64 is a usable continuous edit region; the only limitation is that the sound is brief and ends at 2.64 seconds."
       }
     ],
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user liked clip after notifying Kevin",
+    "retry_prompt": "Single 2.64-second energy charging effect. A gritty low electrical motor-like buzz builds in pressure and pitch, increasingly rapid thunder-like drum pulses underneath, huge rising powerful crackling plasma, then stops sharply before releasing. Intense physical force NOT a bell, notification chime, laser beep, sparkling jingle or song. Isolated no voice no background music.",
+    "retry_reason": "First sample lacked required weight."
   },
   "transform_done": {
     "title": "勇氣超人｜變身完成",
@@ -44,11 +76,15 @@
     "tempo": 160,
     "ids": [
       "14944c7c-5678-4e60-8bdf-4fe42b8b5a4c",
-      "a241e844-a92d-4e5a-8ec8-f21c1075e72d"
+      "a241e844-a92d-4e5a-8ec8-f21c1075e72d",
+      "de6014fa-f1e9-42f0-8446-5db3c4d10d55",
+      "4b0d227b-156f-4ef8-9150-c67e86709776"
     ],
     "urls": [
       "https://suno.com/song/14944c7c-5678-4e60-8bdf-4fe42b8b5a4c",
-      "https://suno.com/song/a241e844-a92d-4e5a-8ec8-f21c1075e72d"
+      "https://suno.com/song/a241e844-a92d-4e5a-8ec8-f21c1075e72d",
+      "https://suno.com/song/de6014fa-f1e9-42f0-8446-5db3c4d10d55",
+      "https://suno.com/song/4b0d227b-156f-4ef8-9150-c67e86709776"
     ],
     "pick": null,
     "model": "Suno Sounds",
@@ -68,12 +104,43 @@
         "source_status": "complete",
         "qa": "Laser zap, not verified power chord and explosion.",
         "downloaded": false
+      },
+      {
+        "version": "重試A",
+        "attempt": 2,
+        "prompt": "ONE explosive heroic transformation impact. Immediate enormous cinematic bass drum and layered thudding magical shockwave, growling distorted guitar power-chord strike, bright harsh synth burst on top. Thick punchy low-end, satisfying release, compact 1.44-second decay. NOT a bell, chime, notification beep or thin laser zap; no voice, backing music or melody.",
+        "source_id": "de6014fa-f1e9-42f0-8446-5db3c4d10d55",
+        "suno_url": "https://suno.com/song/de6014fa-f1e9-42f0-8446-5db3c4d10d55",
+        "created_at": "2026-12-25T14:39:33Z",
+        "duration_s": 9.92,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "It sounds like a rising, shimmering electronic power-up/transformation effect, not a clearly heavy rock-style power chord or a simple chime/beep. No human voice or backing music is audible. The best usable 1.44-second region is 0:00–0:01.44; the clip is 9.92 seconds long overall, so that short edit captures the effect’s opening, though it may not contain its full development."
+      },
+      {
+        "version": "重試B",
+        "attempt": 2,
+        "prompt": "ONE explosive heroic transformation impact. Immediate enormous cinematic bass drum and layered thudding magical shockwave, growling distorted guitar power-chord strike, bright harsh synth burst on top. Thick punchy low-end, satisfying release, compact 1.44-second decay. NOT a bell, chime, notification beep or thin laser zap; no voice, backing music or melody.",
+        "source_id": "4b0d227b-156f-4ef8-9150-c67e86709776",
+        "suno_url": "https://suno.com/song/4b0d227b-156f-4ef8-9150-c67e86709776",
+        "created_at": "2026-12-25T14:39:33Z",
+        "duration_s": 12.44,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Yes—the actual sound is a forceful, heavy transformation/explosion-style impact with a rock-like power-chord quality, not a simple chime or beep. It sounds isolated, with no audible human voice or backing music. A usable 1.44-second edit region is approximately 5.40–6.84 seconds."
       }
     ],
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user liked clip after notifying Kevin",
+    "retry_prompt": "ONE explosive heroic transformation impact. Immediate enormous cinematic bass drum and layered thudding magical shockwave, growling distorted guitar power-chord strike, bright harsh synth burst on top. Thick punchy low-end, satisfying release, compact 1.44-second decay. NOT a bell, chime, notification beep or thin laser zap; no voice, backing music or melody.",
+    "retry_reason": "First sample lacked required weight.",
+    "aliases": [
+      "skill"
+    ]
   },
   "quake": {
     "title": "勇氣超人｜氣功震地",
@@ -188,5 +255,1807 @@
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "selection_method": "user liked clip after notifying Kevin"
+  },
+  "dodge": {
+    "title": "勇氣超人｜閃避",
+    "prompt": "Short isolated sideways dash of fast air, rapid dry mid-high cloth-and-air swish that starts immediately and vanishes cleanly; no musical pitch or voice. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "8258bac8-0cc6-4ec2-97b0-6a93f883c5be",
+      "c939d0e7-3e7a-46a9-b8fc-e2b035c8352f"
+    ],
+    "urls": [
+      "https://suno.com/song/8258bac8-0cc6-4ec2-97b0-6a93f883c5be",
+      "https://suno.com/song/c939d0e7-3e7a-46a9-b8fc-e2b035c8352f"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:54Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.4,
+    "direction": "側身破風",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Short isolated sideways dash of fast air, rapid dry mid-high cloth-and-air swish that starts immediately and vanishes cleanly; no musical pitch or voice. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "8258bac8-0cc6-4ec2-97b0-6a93f883c5be",
+        "suno_url": "https://suno.com/song/8258bac8-0cc6-4ec2-97b0-6a93f883c5be",
+        "created_at": "2026-12-25T14:37:54Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Short isolated sideways dash of fast air, rapid dry mid-high cloth-and-air swish that starts immediately and vanishes cleanly; no musical pitch or voice. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "c939d0e7-3e7a-46a9-b8fc-e2b035c8352f",
+        "suno_url": "https://suno.com/song/c939d0e7-3e7a-46a9-b8fc-e2b035c8352f",
+        "created_at": "2026-12-25T14:37:54Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "hurt": {
+    "title": "勇氣超人｜主角受傷",
+    "prompt": "A single soft heavy blunt body-impact thud with a tight low-mid punch and short dry cloth texture, not a vocal groan or scream. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "d2daa8ba-46cc-4919-bf32-ce973f4d29a4",
+      "baf62232-596b-4aca-b59c-91594e1864f8"
+    ],
+    "urls": [
+      "https://suno.com/song/d2daa8ba-46cc-4919-bf32-ce973f4d29a4",
+      "https://suno.com/song/baf62232-596b-4aca-b59c-91594e1864f8"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:20Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.55,
+    "direction": "悶擊，不要人聲慘叫",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "A single soft heavy blunt body-impact thud with a tight low-mid punch and short dry cloth texture, not a vocal groan or scream. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "d2daa8ba-46cc-4919-bf32-ce973f4d29a4",
+        "suno_url": "https://suno.com/song/d2daa8ba-46cc-4919-bf32-ce973f4d29a4",
+        "created_at": "2026-12-25T14:37:20Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "A single soft heavy blunt body-impact thud with a tight low-mid punch and short dry cloth texture, not a vocal groan or scream. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "baf62232-596b-4aca-b59c-91594e1864f8",
+        "suno_url": "https://suno.com/song/baf62232-596b-4aca-b59c-91594e1864f8",
+        "created_at": "2026-12-25T14:37:20Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "beam_hit": {
+    "title": "勇氣超人｜光束命中",
+    "prompt": "An extremely short single electrical snap on impact, crisp high voltage crack and low tick, near instant, dry, no long tail, distinguish from continuous beam. Target usable sound 0.14 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "cc52bb8a-6911-4016-a130-102b843ddbdb",
+      "c8100ada-bcbc-4c8d-8ca5-969839434ac2"
+    ],
+    "urls": [
+      "https://suno.com/song/cc52bb8a-6911-4016-a130-102b843ddbdb",
+      "https://suno.com/song/c8100ada-bcbc-4c8d-8ca5-969839434ac2"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:22Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.14,
+    "direction": "短電擊，可快速連播",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "An extremely short single electrical snap on impact, crisp high voltage crack and low tick, near instant, dry, no long tail, distinguish from continuous beam. Target usable sound 0.14 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "cc52bb8a-6911-4016-a130-102b843ddbdb",
+        "suno_url": "https://suno.com/song/cc52bb8a-6911-4016-a130-102b843ddbdb",
+        "created_at": "2026-12-25T14:37:22Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "An extremely short single electrical snap on impact, crisp high voltage crack and low tick, near instant, dry, no long tail, distinguish from continuous beam. Target usable sound 0.14 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "c8100ada-bcbc-4c8d-8ca5-969839434ac2",
+        "suno_url": "https://suno.com/song/c8100ada-bcbc-4c8d-8ca5-969839434ac2",
+        "created_at": "2026-12-25T14:37:22Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "wave": {
+    "title": "勇氣超人｜新敵人波次",
+    "prompt": "A sharp warning cue with one forceful snare/tom strike and short electric guitar power-chord scrape, rising tension, no loop or background music. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "c21aa794-7115-424c-b588-d0b76d5f54e7",
+      "98b32485-e753-4832-b693-2f5b5db25b13"
+    ],
+    "urls": [
+      "https://suno.com/song/c21aa794-7115-424c-b588-d0b76d5f54e7",
+      "https://suno.com/song/98b32485-e753-4832-b693-2f5b5db25b13"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:23Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.04,
+    "direction": "警示鼓點加吉他一刷",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "A sharp warning cue with one forceful snare/tom strike and short electric guitar power-chord scrape, rising tension, no loop or background music. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "c21aa794-7115-424c-b588-d0b76d5f54e7",
+        "suno_url": "https://suno.com/song/c21aa794-7115-424c-b588-d0b76d5f54e7",
+        "created_at": "2026-12-25T14:37:23Z",
+        "duration_s": 4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "A sharp warning cue with one forceful snare/tom strike and short electric guitar power-chord scrape, rising tension, no loop or background music. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "98b32485-e753-4832-b693-2f5b5db25b13",
+        "suno_url": "https://suno.com/song/98b32485-e753-4832-b693-2f5b5db25b13",
+        "created_at": "2026-12-25T14:37:23Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "combo_10": {
+    "title": "勇氣超人｜10連擊提示",
+    "prompt": "One crisp uplifting G-major/E-minor-compatible synth power chord blip with a small bright guitar accent, no long melody, single positive confirmation. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "a2a4445a-ab02-4690-85be-05cb61b75d7d",
+      "1cdee26b-ab77-4941-886c-27095c6cda54"
+    ],
+    "urls": [
+      "https://suno.com/song/a2a4445a-ab02-4690-85be-05cb61b75d7d",
+      "https://suno.com/song/1cdee26b-ab77-4941-886c-27095c6cda54"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:23Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.63,
+    "direction": "一個和弦",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One crisp uplifting G-major/E-minor-compatible synth power chord blip with a small bright guitar accent, no long melody, single positive confirmation. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "a2a4445a-ab02-4690-85be-05cb61b75d7d",
+        "suno_url": "https://suno.com/song/a2a4445a-ab02-4690-85be-05cb61b75d7d",
+        "created_at": "2026-12-25T14:37:23Z",
+        "duration_s": 4.76,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One crisp uplifting G-major/E-minor-compatible synth power chord blip with a small bright guitar accent, no long melody, single positive confirmation. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "1cdee26b-ab77-4941-886c-27095c6cda54",
+        "suno_url": "https://suno.com/song/1cdee26b-ab77-4941-886c-27095c6cda54",
+        "created_at": "2026-12-25T14:37:23Z",
+        "duration_s": 5.16,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "combo_50": {
+    "title": "勇氣超人｜50連擊提示",
+    "prompt": "Two distinct upbeat power-chord stabs rising in pitch, a larger achievement than combo 10, crisp synth sparkle and rock edge. Target usable sound 0.84 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "09b93706-879e-44c7-8b70-e274c41cdf51",
+      "ffaa499a-9478-49e8-9ff0-c0d3cf862204"
+    ],
+    "urls": [
+      "https://suno.com/song/09b93706-879e-44c7-8b70-e274c41cdf51",
+      "https://suno.com/song/ffaa499a-9478-49e8-9ff0-c0d3cf862204"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:20Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.84,
+    "direction": "兩個和弦往上",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Two distinct upbeat power-chord stabs rising in pitch, a larger achievement than combo 10, crisp synth sparkle and rock edge. Target usable sound 0.84 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "09b93706-879e-44c7-8b70-e274c41cdf51",
+        "suno_url": "https://suno.com/song/09b93706-879e-44c7-8b70-e274c41cdf51",
+        "created_at": "2026-12-25T14:37:20Z",
+        "duration_s": 8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Two distinct upbeat power-chord stabs rising in pitch, a larger achievement than combo 10, crisp synth sparkle and rock edge. Target usable sound 0.84 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ffaa499a-9478-49e8-9ff0-c0d3cf862204",
+        "suno_url": "https://suno.com/song/ffaa499a-9478-49e8-9ff0-c0d3cf862204",
+        "created_at": "2026-12-25T14:37:20Z",
+        "duration_s": 3.84,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "revert": {
+    "title": "勇氣超人｜解除變身",
+    "prompt": "Magical energy powers down: descending smooth electrical whine and soft fading air in one compact event, not a dramatic hit. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "723824b5-7661-449e-afa4-23cb2867935d",
+      "63cdd707-e2f4-4cb3-bcec-6d83f7cb530d"
+    ],
+    "urls": [
+      "https://suno.com/song/723824b5-7661-449e-afa4-23cb2867935d",
+      "https://suno.com/song/63cdd707-e2f4-4cb3-bcec-6d83f7cb530d"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:29Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.04,
+    "direction": "能量洩掉",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Magical energy powers down: descending smooth electrical whine and soft fading air in one compact event, not a dramatic hit. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "723824b5-7661-449e-afa4-23cb2867935d",
+        "suno_url": "https://suno.com/song/723824b5-7661-449e-afa4-23cb2867935d",
+        "created_at": "2026-12-25T14:37:29Z",
+        "duration_s": 3.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Magical energy powers down: descending smooth electrical whine and soft fading air in one compact event, not a dramatic hit. Target usable sound 1.04 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "63cdd707-e2f4-4cb3-bcec-6d83f7cb530d",
+        "suno_url": "https://suno.com/song/63cdd707-e2f4-4cb3-bcec-6d83f7cb530d",
+        "created_at": "2026-12-25T14:37:29Z",
+        "duration_s": 3.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "guilt_tick": {
+    "title": "勇氣超人｜罪惡感累積",
+    "prompt": "One muted low heartbeat-like thump, dark constrained and dry, almost no treble. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "7793d7e5-04a0-4a18-aa3b-123bf7b0cfaa",
+      "4340dedf-1e57-42e9-b29d-ee9e178567f7"
+    ],
+    "urls": [
+      "https://suno.com/song/7793d7e5-04a0-4a18-aa3b-123bf7b0cfaa",
+      "https://suno.com/song/4340dedf-1e57-42e9-b29d-ee9e178567f7"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:33Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.4,
+    "direction": "沉悶心跳",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One muted low heartbeat-like thump, dark constrained and dry, almost no treble. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "7793d7e5-04a0-4a18-aa3b-123bf7b0cfaa",
+        "suno_url": "https://suno.com/song/7793d7e5-04a0-4a18-aa3b-123bf7b0cfaa",
+        "created_at": "2026-12-25T14:37:33Z",
+        "duration_s": 3.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One muted low heartbeat-like thump, dark constrained and dry, almost no treble. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "4340dedf-1e57-42e9-b29d-ee9e178567f7",
+        "suno_url": "https://suno.com/song/4340dedf-1e57-42e9-b29d-ee9e178567f7",
+        "created_at": "2026-12-25T14:37:33Z",
+        "duration_s": 3.2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "guilt_crack": {
+    "title": "勇氣超人｜罪惡感裂開",
+    "prompt": "One brittle glass crack splitting into a few quick sharp fragments, dark close foley; no crash or sustained ringing. Target usable sound 0.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "6556351e-ed44-49f5-8dd7-6e9b8ea5d362",
+      "a244ce1e-8cac-4784-92b6-dfd288f60b20"
+    ],
+    "urls": [
+      "https://suno.com/song/6556351e-ed44-49f5-8dd7-6e9b8ea5d362",
+      "https://suno.com/song/a244ce1e-8cac-4784-92b6-dfd288f60b20"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:55Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.6,
+    "direction": "玻璃裂",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One brittle glass crack splitting into a few quick sharp fragments, dark close foley; no crash or sustained ringing. Target usable sound 0.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "6556351e-ed44-49f5-8dd7-6e9b8ea5d362",
+        "suno_url": "https://suno.com/song/6556351e-ed44-49f5-8dd7-6e9b8ea5d362",
+        "created_at": "2026-12-25T14:37:55Z",
+        "duration_s": 8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One brittle glass crack splitting into a few quick sharp fragments, dark close foley; no crash or sustained ringing. Target usable sound 0.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "a244ce1e-8cac-4784-92b6-dfd288f60b20",
+        "suno_url": "https://suno.com/song/a244ce1e-8cac-4784-92b6-dfd288f60b20",
+        "created_at": "2026-12-25T14:37:55Z",
+        "duration_s": 4.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "guilt_burst": {
+    "title": "勇氣超人｜罪惡感爆發",
+    "prompt": "Heavy dark magical energy burst, compact low distorted surge with gritty crackle and a controlled decay, no human sounds. Target usable sound 1.20 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "55d9af88-ba0a-4bab-8284-a01d1371ffb1",
+      "b13886e0-14f8-4832-a217-75996c5704e8"
+    ],
+    "urls": [
+      "https://suno.com/song/55d9af88-ba0a-4bab-8284-a01d1371ffb1",
+      "https://suno.com/song/b13886e0-14f8-4832-a217-75996c5704e8"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:32Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.2,
+    "direction": "黑色能量炸開，低沉",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Heavy dark magical energy burst, compact low distorted surge with gritty crackle and a controlled decay, no human sounds. Target usable sound 1.20 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "55d9af88-ba0a-4bab-8284-a01d1371ffb1",
+        "suno_url": "https://suno.com/song/55d9af88-ba0a-4bab-8284-a01d1371ffb1",
+        "created_at": "2026-12-25T14:37:32Z",
+        "duration_s": 5.56,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Heavy dark magical energy burst, compact low distorted surge with gritty crackle and a controlled decay, no human sounds. Target usable sound 1.20 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "b13886e0-14f8-4832-a217-75996c5704e8",
+        "suno_url": "https://suno.com/song/b13886e0-14f8-4832-a217-75996c5704e8",
+        "created_at": "2026-12-25T14:37:32Z",
+        "duration_s": 4.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "spawn": {
+    "title": "勇氣超人｜敵人登場",
+    "prompt": "One quick sudden pop and airy shimmer marking an enemy appearing, short single event, distinct from reward chime. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "ccdc474e-222e-4cfe-92bf-1754944603a9",
+      "3a9a4cda-e88c-4887-a954-5fe5f8a2a7a9"
+    ],
+    "urls": [
+      "https://suno.com/song/ccdc474e-222e-4cfe-92bf-1754944603a9",
+      "https://suno.com/song/3a9a4cda-e88c-4887-a954-5fe5f8a2a7a9"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:34Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.55,
+    "direction": "短促冒出",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One quick sudden pop and airy shimmer marking an enemy appearing, short single event, distinct from reward chime. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ccdc474e-222e-4cfe-92bf-1754944603a9",
+        "suno_url": "https://suno.com/song/ccdc474e-222e-4cfe-92bf-1754944603a9",
+        "created_at": "2026-12-25T14:37:34Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One quick sudden pop and airy shimmer marking an enemy appearing, short single event, distinct from reward chime. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "3a9a4cda-e88c-4887-a954-5fe5f8a2a7a9",
+        "suno_url": "https://suno.com/song/3a9a4cda-e88c-4887-a954-5fe5f8a2a7a9",
+        "created_at": "2026-12-25T14:37:34Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "enemy_fly": {
+    "title": "勇氣超人｜敵人被打飛",
+    "prompt": "Comical upward fast slide whistle-like synth glissando and airy swoosh, single short flying effect, no human voice. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "2ebb770c-15f7-455e-bad7-e8972ebeb0c4",
+      "ca3bc0ac-4ed0-43d7-b563-ec40a1e4deab"
+    ],
+    "urls": [
+      "https://suno.com/song/2ebb770c-15f7-455e-bad7-e8972ebeb0c4",
+      "https://suno.com/song/ca3bc0ac-4ed0-43d7-b563-ec40a1e4deab"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:31Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.63,
+    "direction": "彈飛滑音，搞笑",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Comical upward fast slide whistle-like synth glissando and airy swoosh, single short flying effect, no human voice. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "2ebb770c-15f7-455e-bad7-e8972ebeb0c4",
+        "suno_url": "https://suno.com/song/2ebb770c-15f7-455e-bad7-e8972ebeb0c4",
+        "created_at": "2026-12-25T14:37:31Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Comical upward fast slide whistle-like synth glissando and airy swoosh, single short flying effect, no human voice. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ca3bc0ac-4ed0-43d7-b563-ec40a1e4deab",
+        "suno_url": "https://suno.com/song/ca3bc0ac-4ed0-43d7-b563-ec40a1e4deab",
+        "created_at": "2026-12-25T14:37:31Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "mask_off": {
+    "title": "勇氣超人｜面具脫落",
+    "prompt": "Close dry fabric loosening and soft strap release followed by a light cloth flutter, single subtle movement. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "7911218e-189d-4c43-8752-7ab23535e38c",
+      "54897ecd-291a-4536-a127-d73f6e4d1a08"
+    ],
+    "urls": [
+      "https://suno.com/song/7911218e-189d-4c43-8752-7ab23535e38c",
+      "https://suno.com/song/54897ecd-291a-4536-a127-d73f6e4d1a08"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:37:56Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.44,
+    "direction": "布料加鬆脫，輕",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Close dry fabric loosening and soft strap release followed by a light cloth flutter, single subtle movement. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "7911218e-189d-4c43-8752-7ab23535e38c",
+        "suno_url": "https://suno.com/song/7911218e-189d-4c43-8752-7ab23535e38c",
+        "created_at": "2026-12-25T14:37:56Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Close dry fabric loosening and soft strap release followed by a light cloth flutter, single subtle movement. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "54897ecd-291a-4536-a127-d73f6e4d1a08",
+        "suno_url": "https://suno.com/song/54897ecd-291a-4536-a127-d73f6e4d1a08",
+        "created_at": "2026-12-25T14:37:56Z",
+        "duration_s": 5.96,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "enemy_shot": {
+    "title": "勇氣超人｜敵人射擊",
+    "prompt": "Small fantasy energy pellet flying past, tightly focused mini whoosh with a sharp bright transient, no firearm report, no repeated firing. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "8f9c569b-90bf-477a-837c-48087a2af2fa",
+      "6f7a5936-55a3-438e-af29-211794892f20"
+    ],
+    "urls": [
+      "https://suno.com/song/8f9c569b-90bf-477a-837c-48087a2af2fa",
+      "https://suno.com/song/6f7a5936-55a3-438e-af29-211794892f20"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:04Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.44,
+    "direction": "小彈丸，聽得出方向",
+    "aliases": [
+      "shoot"
+    ],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Small fantasy energy pellet flying past, tightly focused mini whoosh with a sharp bright transient, no firearm report, no repeated firing. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "8f9c569b-90bf-477a-837c-48087a2af2fa",
+        "suno_url": "https://suno.com/song/8f9c569b-90bf-477a-837c-48087a2af2fa",
+        "created_at": "2026-12-25T14:38:04Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Small fantasy energy pellet flying past, tightly focused mini whoosh with a sharp bright transient, no firearm report, no repeated firing. Target usable sound 0.44 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "6f7a5936-55a3-438e-af29-211794892f20",
+        "suno_url": "https://suno.com/song/6f7a5936-55a3-438e-af29-211794892f20",
+        "created_at": "2026-12-25T14:38:04Z",
+        "duration_s": 2.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "junxiong_pop": {
+    "title": "勇氣超人｜俊雄冒出",
+    "prompt": "Funny sudden springy boing with a short playful elastic pitch bend and dry ending, one comic appearance. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "9bc66bb3-1f8b-4ca9-9fbd-4d86ff2159e5",
+      "7c2d56b3-09b2-4cb1-ae22-26577f823e22"
+    ],
+    "urls": [
+      "https://suno.com/song/9bc66bb3-1f8b-4ca9-9fbd-4d86ff2159e5",
+      "https://suno.com/song/7c2d56b3-09b2-4cb1-ae22-26577f823e22"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:05Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1,
+    "direction": "滑稽彈出",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Funny sudden springy boing with a short playful elastic pitch bend and dry ending, one comic appearance. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "9bc66bb3-1f8b-4ca9-9fbd-4d86ff2159e5",
+        "suno_url": "https://suno.com/song/9bc66bb3-1f8b-4ca9-9fbd-4d86ff2159e5",
+        "created_at": "2026-12-25T14:38:05Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Funny sudden springy boing with a short playful elastic pitch bend and dry ending, one comic appearance. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "7c2d56b3-09b2-4cb1-ae22-26577f823e22",
+        "suno_url": "https://suno.com/song/7c2d56b3-09b2-4cb1-ae22-26577f823e22",
+        "created_at": "2026-12-25T14:38:05Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "dialog_next": {
+    "title": "勇氣超人｜點選下一句對話",
+    "prompt": "Extremely brief dry paper flick and fine pencil stroke tick, one quiet UI click, no sustained tone or melody. Target usable sound 0.09 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "a03f1ae8-3e72-4a7f-8ede-7be873ffb543",
+      "93f17721-9115-43e0-ac5d-b7370585964c"
+    ],
+    "urls": [
+      "https://suno.com/song/a03f1ae8-3e72-4a7f-8ede-7be873ffb543",
+      "https://suno.com/song/93f17721-9115-43e0-ac5d-b7370585964c"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:06Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.09,
+    "direction": "極短紙筆聲",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Extremely brief dry paper flick and fine pencil stroke tick, one quiet UI click, no sustained tone or melody. Target usable sound 0.09 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "a03f1ae8-3e72-4a7f-8ede-7be873ffb543",
+        "suno_url": "https://suno.com/song/a03f1ae8-3e72-4a7f-8ede-7be873ffb543",
+        "created_at": "2026-12-25T14:38:06Z",
+        "duration_s": 3.08,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Extremely brief dry paper flick and fine pencil stroke tick, one quiet UI click, no sustained tone or melody. Target usable sound 0.09 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "93f17721-9115-43e0-ac5d-b7370585964c",
+        "suno_url": "https://suno.com/song/93f17721-9115-43e0-ac5d-b7370585964c",
+        "created_at": "2026-12-25T14:38:06Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "punch_clock": {
+    "title": "勇氣超人｜打卡機",
+    "prompt": "One retro mechanical time-clock stamp, a short satisfying click-clack and spring return, close dry metal, no ambient office. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "5b6e3030-6005-4452-a1cf-12ca1c073b18",
+      "c72ea110-3308-4c00-b2d8-4183a33d06db"
+    ],
+    "urls": [
+      "https://suno.com/song/5b6e3030-6005-4452-a1cf-12ca1c073b18",
+      "https://suno.com/song/c72ea110-3308-4c00-b2d8-4183a33d06db"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:15Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.4,
+    "direction": "機械打卡",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One retro mechanical time-clock stamp, a short satisfying click-clack and spring return, close dry metal, no ambient office. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "5b6e3030-6005-4452-a1cf-12ca1c073b18",
+        "suno_url": "https://suno.com/song/5b6e3030-6005-4452-a1cf-12ca1c073b18",
+        "created_at": "2026-12-25T14:38:15Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One retro mechanical time-clock stamp, a short satisfying click-clack and spring return, close dry metal, no ambient office. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "c72ea110-3308-4c00-b2d8-4183a33d06db",
+        "suno_url": "https://suno.com/song/c72ea110-3308-4c00-b2d8-4183a33d06db",
+        "created_at": "2026-12-25T14:38:15Z",
+        "duration_s": 2.72,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "bubble": {
+    "title": "勇氣超人｜對話氣泡",
+    "prompt": "Single soft rounded bubble popping, tiny wet pop with a light air flick, no music or beep. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "c0203615-5817-40d9-8d75-77c9766cd510",
+      "38970a6d-fafa-423a-a29e-dec643eed3a4"
+    ],
+    "urls": [
+      "https://suno.com/song/c0203615-5817-40d9-8d75-77c9766cd510",
+      "https://suno.com/song/38970a6d-fafa-423a-a29e-dec643eed3a4"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:16Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.4,
+    "direction": "泡泡一聲",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Single soft rounded bubble popping, tiny wet pop with a light air flick, no music or beep. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "c0203615-5817-40d9-8d75-77c9766cd510",
+        "suno_url": "https://suno.com/song/c0203615-5817-40d9-8d75-77c9766cd510",
+        "created_at": "2026-12-25T14:38:16Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Single soft rounded bubble popping, tiny wet pop with a light air flick, no music or beep. Target usable sound 0.40 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "38970a6d-fafa-423a-a29e-dec643eed3a4",
+        "suno_url": "https://suno.com/song/38970a6d-fafa-423a-a29e-dec643eed3a4",
+        "created_at": "2026-12-25T14:38:16Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "pan_fly": {
+    "title": "勇氣超人｜甩鍋飛行",
+    "prompt": "Single spinning metal cookware whoosh flying past, little metallic flutter and air rotation, clean short tail, no impact. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "b999e5e3-3f6e-4ed2-9238-d0282cfa911d",
+      "0e9684bd-e4ab-40f6-b9df-e97064378cea"
+    ],
+    "urls": [
+      "https://suno.com/song/b999e5e3-3f6e-4ed2-9238-d0282cfa911d",
+      "https://suno.com/song/0e9684bd-e4ab-40f6-b9df-e97064378cea"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:17Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.5,
+    "direction": "鐵鍋旋轉飛",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Single spinning metal cookware whoosh flying past, little metallic flutter and air rotation, clean short tail, no impact. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "b999e5e3-3f6e-4ed2-9238-d0282cfa911d",
+        "suno_url": "https://suno.com/song/b999e5e3-3f6e-4ed2-9238-d0282cfa911d",
+        "created_at": "2026-12-25T14:38:17Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Single spinning metal cookware whoosh flying past, little metallic flutter and air rotation, clean short tail, no impact. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "0e9684bd-e4ab-40f6-b9df-e97064378cea",
+        "suno_url": "https://suno.com/song/0e9684bd-e4ab-40f6-b9df-e97064378cea",
+        "created_at": "2026-12-25T14:38:17Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "pan_hit": {
+    "title": "勇氣超人｜甩鍋命中",
+    "prompt": "One comic frying-pan impact with a clean metal clang and short ring, cartoony non-graphic hit. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "1d601c8b-6762-4839-8f02-27ea23855fad",
+      "98f6bba7-357f-4640-bb6b-e7bd45b172e2"
+    ],
+    "urls": [
+      "https://suno.com/song/1d601c8b-6762-4839-8f02-27ea23855fad",
+      "https://suno.com/song/98f6bba7-357f-4640-bb6b-e7bd45b172e2"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:29Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.55,
+    "direction": "鐵鍋敲頭",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One comic frying-pan impact with a clean metal clang and short ring, cartoony non-graphic hit. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "1d601c8b-6762-4839-8f02-27ea23855fad",
+        "suno_url": "https://suno.com/song/1d601c8b-6762-4839-8f02-27ea23855fad",
+        "created_at": "2026-12-25T14:38:29Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One comic frying-pan impact with a clean metal clang and short ring, cartoony non-graphic hit. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "98f6bba7-357f-4640-bb6b-e7bd45b172e2",
+        "suno_url": "https://suno.com/song/98f6bba7-357f-4640-bb6b-e7bd45b172e2",
+        "created_at": "2026-12-25T14:38:29Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "chips": {
+    "title": "勇氣超人｜籌碼",
+    "prompt": "One short scatter of several small game tokens clattering on a hard table, crisp little ceramic/plastic collisions, no cash register tune. Target usable sound 0.80 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "9460cdf4-a547-4565-b7f8-6f2cdc9bd430",
+      "507ec2d3-d302-4366-aa2b-24811167c2c5"
+    ],
+    "urls": [
+      "https://suno.com/song/9460cdf4-a547-4565-b7f8-6f2cdc9bd430",
+      "https://suno.com/song/507ec2d3-d302-4366-aa2b-24811167c2c5"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:30Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.8,
+    "direction": "籌碼散落",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One short scatter of several small game tokens clattering on a hard table, crisp little ceramic/plastic collisions, no cash register tune. Target usable sound 0.80 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "9460cdf4-a547-4565-b7f8-6f2cdc9bd430",
+        "suno_url": "https://suno.com/song/9460cdf4-a547-4565-b7f8-6f2cdc9bd430",
+        "created_at": "2026-12-25T14:38:30Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One short scatter of several small game tokens clattering on a hard table, crisp little ceramic/plastic collisions, no cash register tune. Target usable sound 0.80 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "507ec2d3-d302-4366-aa2b-24811167c2c5",
+        "suno_url": "https://suno.com/song/507ec2d3-d302-4366-aa2b-24811167c2c5",
+        "created_at": "2026-12-25T14:38:30Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "whistle": {
+    "title": "勇氣超人｜哨聲",
+    "prompt": "One very short sports referee whistle blast, clear thin whistle tone, start and stop cleanly, no crowd. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "5ca7a619-a4e9-4748-81f3-24928ad02094",
+      "d96bf39d-3417-455d-925f-8613f6f537b2"
+    ],
+    "urls": [
+      "https://suno.com/song/5ca7a619-a4e9-4748-81f3-24928ad02094",
+      "https://suno.com/song/d96bf39d-3417-455d-925f-8613f6f537b2"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:30Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.63,
+    "direction": "體育哨",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One very short sports referee whistle blast, clear thin whistle tone, start and stop cleanly, no crowd. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "5ca7a619-a4e9-4748-81f3-24928ad02094",
+        "suno_url": "https://suno.com/song/5ca7a619-a4e9-4748-81f3-24928ad02094",
+        "created_at": "2026-12-25T14:38:30Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One very short sports referee whistle blast, clear thin whistle tone, start and stop cleanly, no crowd. Target usable sound 0.63 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "d96bf39d-3417-455d-925f-8613f6f537b2",
+        "suno_url": "https://suno.com/song/d96bf39d-3417-455d-925f-8613f6f537b2",
+        "created_at": "2026-12-25T14:38:30Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "fan": {
+    "title": "勇氣超人｜扇動",
+    "prompt": "One soft broad folding hand-fan air swish, fluttering paper and a dry air pulse, no room background. Target usable sound 0.73 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "1ae0fea2-0691-4dc6-af7a-7e9047bdfc66",
+      "eb81a7bb-0c2c-4b08-9da8-e63683978cb0"
+    ],
+    "urls": [
+      "https://suno.com/song/1ae0fea2-0691-4dc6-af7a-7e9047bdfc66",
+      "https://suno.com/song/eb81a7bb-0c2c-4b08-9da8-e63683978cb0"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:39Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.73,
+    "direction": "扇風",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One soft broad folding hand-fan air swish, fluttering paper and a dry air pulse, no room background. Target usable sound 0.73 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "1ae0fea2-0691-4dc6-af7a-7e9047bdfc66",
+        "suno_url": "https://suno.com/song/1ae0fea2-0691-4dc6-af7a-7e9047bdfc66",
+        "created_at": "2026-12-25T14:38:39Z",
+        "duration_s": 3.16,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One soft broad folding hand-fan air swish, fluttering paper and a dry air pulse, no room background. Target usable sound 0.73 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "eb81a7bb-0c2c-4b08-9da8-e63683978cb0",
+        "suno_url": "https://suno.com/song/eb81a7bb-0c2c-4b08-9da8-e63683978cb0",
+        "created_at": "2026-12-25T14:38:39Z",
+        "duration_s": 3.48,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "pie": {
+    "title": "勇氣超人｜畫大餅",
+    "prompt": "One exaggerated slap of a soft round pastry/dough onto a tabletop, comic heavy soft plop and barely audible small crumbs. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "b1ad98d4-8eee-4237-ae4d-cee8473c857e",
+      "45b088c4-f7c0-4cb2-8739-e5e30a50bae1"
+    ],
+    "urls": [
+      "https://suno.com/song/b1ad98d4-8eee-4237-ae4d-cee8473c857e",
+      "https://suno.com/song/45b088c4-f7c0-4cb2-8739-e5e30a50bae1"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:40Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.23,
+    "direction": "大餅落桌",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One exaggerated slap of a soft round pastry/dough onto a tabletop, comic heavy soft plop and barely audible small crumbs. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "b1ad98d4-8eee-4237-ae4d-cee8473c857e",
+        "suno_url": "https://suno.com/song/b1ad98d4-8eee-4237-ae4d-cee8473c857e",
+        "created_at": "2026-12-25T14:38:40Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One exaggerated slap of a soft round pastry/dough onto a tabletop, comic heavy soft plop and barely audible small crumbs. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "45b088c4-f7c0-4cb2-8739-e5e30a50bae1",
+        "suno_url": "https://suno.com/song/45b088c4-f7c0-4cb2-8739-e5e30a50bae1",
+        "created_at": "2026-12-25T14:38:40Z",
+        "duration_s": 4.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "folaidi_tick": {
+    "title": "勇氣超人｜佛賴弟出場滴答",
+    "prompt": "One mechanical clock tick-tock pair, dry tightly timed metallic escapement, no music, no loop. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "83f69200-e0d9-4ad8-934f-63c23f5b8a0d",
+      "1ae3e6a8-d7be-427f-981c-8e3c5c645b6a"
+    ],
+    "urls": [
+      "https://suno.com/song/83f69200-e0d9-4ad8-934f-63c23f5b8a0d",
+      "https://suno.com/song/1ae3e6a8-d7be-427f-981c-8e3c5c645b6a"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:41Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.5,
+    "direction": "時鐘滴答",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One mechanical clock tick-tock pair, dry tightly timed metallic escapement, no music, no loop. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "83f69200-e0d9-4ad8-934f-63c23f5b8a0d",
+        "suno_url": "https://suno.com/song/83f69200-e0d9-4ad8-934f-63c23f5b8a0d",
+        "created_at": "2026-12-25T14:38:41Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One mechanical clock tick-tock pair, dry tightly timed metallic escapement, no music, no loop. Target usable sound 0.50 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "1ae3e6a8-d7be-427f-981c-8e3c5c645b6a",
+        "suno_url": "https://suno.com/song/1ae3e6a8-d7be-427f-981c-8e3c5c645b6a",
+        "created_at": "2026-12-25T14:38:41Z",
+        "duration_s": 4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "folaidi_flicker": {
+    "title": "勇氣超人｜佛賴弟出場閃爍",
+    "prompt": "Short fluorescent tube sputter and electrical flicker, two erratic buzzing snaps, unsettling but playful. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "625d263a-1ac8-4fc3-ad1b-54569f6b238c",
+      "69a5d354-848f-4dc6-b7e8-782a6f4c8ea7"
+    ],
+    "urls": [
+      "https://suno.com/song/625d263a-1ac8-4fc3-ad1b-54569f6b238c",
+      "https://suno.com/song/69a5d354-848f-4dc6-b7e8-782a6f4c8ea7"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:50Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.55,
+    "direction": "燈管閃爍",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Short fluorescent tube sputter and electrical flicker, two erratic buzzing snaps, unsettling but playful. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "625d263a-1ac8-4fc3-ad1b-54569f6b238c",
+        "suno_url": "https://suno.com/song/625d263a-1ac8-4fc3-ad1b-54569f6b238c",
+        "created_at": "2026-12-25T14:38:50Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Short fluorescent tube sputter and electrical flicker, two erratic buzzing snaps, unsettling but playful. Target usable sound 0.55 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "69a5d354-848f-4dc6-b7e8-782a6f4c8ea7",
+        "suno_url": "https://suno.com/song/69a5d354-848f-4dc6-b7e8-782a6f4c8ea7",
+        "created_at": "2026-12-25T14:38:50Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "folaidi_rise": {
+    "title": "勇氣超人｜佛賴弟出場升起",
+    "prompt": "Eerie one-shot rising supernatural presence, dark thin synth glissando and soft creeping air, finish with clear suspense. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "b358aa75-8216-433a-a6db-c743dc6367df",
+      "26d6dfff-a628-4400-a623-3292daa9cc40"
+    ],
+    "urls": [
+      "https://suno.com/song/b358aa75-8216-433a-a6db-c743dc6367df",
+      "https://suno.com/song/26d6dfff-a628-4400-a623-3292daa9cc40"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:51Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.23,
+    "direction": "詭異上升音",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Eerie one-shot rising supernatural presence, dark thin synth glissando and soft creeping air, finish with clear suspense. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "b358aa75-8216-433a-a6db-c743dc6367df",
+        "suno_url": "https://suno.com/song/b358aa75-8216-433a-a6db-c743dc6367df",
+        "created_at": "2026-12-25T14:38:51Z",
+        "duration_s": 6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Eerie one-shot rising supernatural presence, dark thin synth glissando and soft creeping air, finish with clear suspense. Target usable sound 1.23 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "26d6dfff-a628-4400-a623-3292daa9cc40",
+        "suno_url": "https://suno.com/song/26d6dfff-a628-4400-a623-3292daa9cc40",
+        "created_at": "2026-12-25T14:38:51Z",
+        "duration_s": 4.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "folaidi_reveal": {
+    "title": "勇氣超人｜佛賴弟現身",
+    "prompt": "Comic ominous villain reveal sting, short shock of dissonant synth and dry orchestral-like accent, playful scary tone, no background music. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "2673a25d-598f-4f57-aff4-50e361110f7e",
+      "758c28cd-5413-4632-adda-25cc5a24e502"
+    ],
+    "urls": [
+      "https://suno.com/song/2673a25d-598f-4f57-aff4-50e361110f7e",
+      "https://suno.com/song/758c28cd-5413-4632-adda-25cc5a24e502"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:38:51Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1,
+    "direction": "嚇人又好笑的現身",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Comic ominous villain reveal sting, short shock of dissonant synth and dry orchestral-like accent, playful scary tone, no background music. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "2673a25d-598f-4f57-aff4-50e361110f7e",
+        "suno_url": "https://suno.com/song/2673a25d-598f-4f57-aff4-50e361110f7e",
+        "created_at": "2026-12-25T14:38:51Z",
+        "duration_s": 2.36,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Comic ominous villain reveal sting, short shock of dissonant synth and dry orchestral-like accent, playful scary tone, no background music. Target usable sound 1.00 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "758c28cd-5413-4632-adda-25cc5a24e502",
+        "suno_url": "https://suno.com/song/758c28cd-5413-4632-adda-25cc5a24e502",
+        "created_at": "2026-12-25T14:38:51Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_stars": {
+    "title": "勇氣超人｜變身分鏡星光",
+    "prompt": "One transformation shot: tiny sparkling star shower, bright glass bell flecks rising into a magical glint, isolated clean timing. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "afb4b079-bacb-43c9-a36c-ea890ee0b4e3",
+      "79b8dcd3-f07a-4386-9d07-a33b04aff179"
+    ],
+    "urls": [
+      "https://suno.com/song/afb4b079-bacb-43c9-a36c-ea890ee0b4e3",
+      "https://suno.com/song/79b8dcd3-f07a-4386-9d07-a33b04aff179"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:00Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.65,
+    "direction": "星光鈴音",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One transformation shot: tiny sparkling star shower, bright glass bell flecks rising into a magical glint, isolated clean timing. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "afb4b079-bacb-43c9-a36c-ea890ee0b4e3",
+        "suno_url": "https://suno.com/song/afb4b079-bacb-43c9-a36c-ea890ee0b4e3",
+        "created_at": "2026-12-25T14:39:00Z",
+        "duration_s": 2.32,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One transformation shot: tiny sparkling star shower, bright glass bell flecks rising into a magical glint, isolated clean timing. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "79b8dcd3-f07a-4386-9d07-a33b04aff179",
+        "suno_url": "https://suno.com/song/79b8dcd3-f07a-4386-9d07-a33b04aff179",
+        "created_at": "2026-12-25T14:39:00Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_silhouette": {
+    "title": "勇氣超人｜變身分鏡剪影",
+    "prompt": "One transformation shot: broad light sweep curving up with a crisp electronic shimmer, airy body-outline reveal. Target usable sound 1.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "32eb8342-2ed2-400e-b62d-c726a8836dab",
+      "a609d75a-485b-4225-944f-73e91f25f52c"
+    ],
+    "urls": [
+      "https://suno.com/song/32eb8342-2ed2-400e-b62d-c726a8836dab",
+      "https://suno.com/song/a609d75a-485b-4225-944f-73e91f25f52c"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:01Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.6,
+    "direction": "剪影掃光",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One transformation shot: broad light sweep curving up with a crisp electronic shimmer, airy body-outline reveal. Target usable sound 1.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "32eb8342-2ed2-400e-b62d-c726a8836dab",
+        "suno_url": "https://suno.com/song/32eb8342-2ed2-400e-b62d-c726a8836dab",
+        "created_at": "2026-12-25T14:39:01Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One transformation shot: broad light sweep curving up with a crisp electronic shimmer, airy body-outline reveal. Target usable sound 1.60 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "a609d75a-485b-4225-944f-73e91f25f52c",
+        "suno_url": "https://suno.com/song/a609d75a-485b-4225-944f-73e91f25f52c",
+        "created_at": "2026-12-25T14:39:01Z",
+        "duration_s": 2.24,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_glove": {
+    "title": "勇氣超人｜變身分鏡手套",
+    "prompt": "One close costume transformation shot: leather glove pulled snug with a short elastic fabric stretch and fast buckle snap. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "ea3166ba-0d5f-41e7-92cd-07bce9d5c3ea",
+      "743d8bfc-f454-49cc-8335-7bbc4bc52b90"
+    ],
+    "urls": [
+      "https://suno.com/song/ea3166ba-0d5f-41e7-92cd-07bce9d5c3ea",
+      "https://suno.com/song/743d8bfc-f454-49cc-8335-7bbc4bc52b90"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:02Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.94,
+    "direction": "手套拉緊",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One close costume transformation shot: leather glove pulled snug with a short elastic fabric stretch and fast buckle snap. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ea3166ba-0d5f-41e7-92cd-07bce9d5c3ea",
+        "suno_url": "https://suno.com/song/ea3166ba-0d5f-41e7-92cd-07bce9d5c3ea",
+        "created_at": "2026-12-25T14:39:02Z",
+        "duration_s": 2.4,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One close costume transformation shot: leather glove pulled snug with a short elastic fabric stretch and fast buckle snap. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "743d8bfc-f454-49cc-8335-7bbc4bc52b90",
+        "suno_url": "https://suno.com/song/743d8bfc-f454-49cc-8335-7bbc4bc52b90",
+        "created_at": "2026-12-25T14:39:02Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_knee": {
+    "title": "勇氣超人｜變身分鏡護膝",
+    "prompt": "One costume transformation shot: padded knee guard locking with distinct compact clasp click and short material rustle. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "6c0b9a0b-769d-40bc-af91-a71b86f73d87",
+      "a24088fc-bbe9-4731-b1de-ac5bdb08a144"
+    ],
+    "urls": [
+      "https://suno.com/song/6c0b9a0b-769d-40bc-af91-a71b86f73d87",
+      "https://suno.com/song/a24088fc-bbe9-4731-b1de-ac5bdb08a144"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:11Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.94,
+    "direction": "護膝扣上",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: padded knee guard locking with distinct compact clasp click and short material rustle. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "6c0b9a0b-769d-40bc-af91-a71b86f73d87",
+        "suno_url": "https://suno.com/song/6c0b9a0b-769d-40bc-af91-a71b86f73d87",
+        "created_at": "2026-12-25T14:39:11Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: padded knee guard locking with distinct compact clasp click and short material rustle. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "a24088fc-bbe9-4731-b1de-ac5bdb08a144",
+        "suno_url": "https://suno.com/song/a24088fc-bbe9-4731-b1de-ac5bdb08a144",
+        "created_at": "2026-12-25T14:39:11Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_jacket": {
+    "title": "勇氣超人｜變身分鏡外套",
+    "prompt": "One costume transformation shot: jacket unfurls quickly, smooth cloth flap and powerful short air swish, no impact. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "ce6ee783-9133-473d-a59c-6a65836683ec",
+      "b114228f-e8bd-4132-8805-93af95c01036"
+    ],
+    "urls": [
+      "https://suno.com/song/ce6ee783-9133-473d-a59c-6a65836683ec",
+      "https://suno.com/song/b114228f-e8bd-4132-8805-93af95c01036"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:12Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.94,
+    "direction": "外套甩開",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: jacket unfurls quickly, smooth cloth flap and powerful short air swish, no impact. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ce6ee783-9133-473d-a59c-6a65836683ec",
+        "suno_url": "https://suno.com/song/ce6ee783-9133-473d-a59c-6a65836683ec",
+        "created_at": "2026-12-25T14:39:12Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: jacket unfurls quickly, smooth cloth flap and powerful short air swish, no impact. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "b114228f-e8bd-4132-8805-93af95c01036",
+        "suno_url": "https://suno.com/song/b114228f-e8bd-4132-8805-93af95c01036",
+        "created_at": "2026-12-25T14:39:12Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_hair": {
+    "title": "勇氣超人｜變身分鏡頭髮",
+    "prompt": "One hair transformation shot: energy crackle climbs and snaps, tiny electrical sparkle from roots to tip, no vocals. Target usable sound 0.90 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "ac0091fa-b675-428a-8cea-daa14ed05ca9",
+      "1fcea0eb-0ff3-4710-96e2-2b888021747e"
+    ],
+    "urls": [
+      "https://suno.com/song/ac0091fa-b675-428a-8cea-daa14ed05ca9",
+      "https://suno.com/song/1fcea0eb-0ff3-4710-96e2-2b888021747e"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:13Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.9,
+    "direction": "頭髮豎起的能量",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One hair transformation shot: energy crackle climbs and snaps, tiny electrical sparkle from roots to tip, no vocals. Target usable sound 0.90 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "ac0091fa-b675-428a-8cea-daa14ed05ca9",
+        "suno_url": "https://suno.com/song/ac0091fa-b675-428a-8cea-daa14ed05ca9",
+        "created_at": "2026-12-25T14:39:13Z",
+        "duration_s": 6.72,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One hair transformation shot: energy crackle climbs and snaps, tiny electrical sparkle from roots to tip, no vocals. Target usable sound 0.90 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "1fcea0eb-0ff3-4710-96e2-2b888021747e",
+        "suno_url": "https://suno.com/song/1fcea0eb-0ff3-4710-96e2-2b888021747e",
+        "created_at": "2026-12-25T14:39:13Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_scarf": {
+    "title": "勇氣超人｜變身分鏡圍巾",
+    "prompt": "One costume transformation shot: scarf whipping in wind with fluid fabric flutter, clean sharp motion. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "aef5910a-4826-44ae-b76e-59a4b69a70ad",
+      "3836cb95-9253-46dd-a96f-8d7f09f507d6"
+    ],
+    "urls": [
+      "https://suno.com/song/aef5910a-4826-44ae-b76e-59a4b69a70ad",
+      "https://suno.com/song/3836cb95-9253-46dd-a96f-8d7f09f507d6"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:22Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 0.94,
+    "direction": "圍巾風聲",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: scarf whipping in wind with fluid fabric flutter, clean sharp motion. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "aef5910a-4826-44ae-b76e-59a4b69a70ad",
+        "suno_url": "https://suno.com/song/aef5910a-4826-44ae-b76e-59a4b69a70ad",
+        "created_at": "2026-12-25T14:39:22Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "One costume transformation shot: scarf whipping in wind with fluid fabric flutter, clean sharp motion. Target usable sound 0.94 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "3836cb95-9253-46dd-a96f-8d7f09f507d6",
+        "suno_url": "https://suno.com/song/3836cb95-9253-46dd-a96f-8d7f09f507d6",
+        "created_at": "2026-12-25T14:39:22Z",
+        "duration_s": 2,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
+  },
+  "tf_pose": {
+    "title": "勇氣超人｜變身分鏡定格",
+    "prompt": "Hero transformation freeze-frame cue: one forceful electric guitar power chord and bright synthetic accent, strong heroic stinger with tight resonant decay; no singing and no full musical phrase. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+    "ids": [
+      "8a1f881e-91af-474c-874d-4802c802242c",
+      "bd2fb17e-defe-44d8-867d-e12d694972a9"
+    ],
+    "urls": [
+      "https://suno.com/song/8a1f881e-91af-474c-874d-4802c802242c",
+      "https://suno.com/song/bd2fb17e-defe-44d8-867d-e12d694972a9"
+    ],
+    "pick": null,
+    "model": "Suno Sounds",
+    "created_at": "2026-12-25T14:39:23Z",
+    "selection_method": "user liked clip after notifying Kevin",
+    "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
+    "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
+    "target_duration_s": 1.65,
+    "direction": "定格強力和弦",
+    "aliases": [],
+    "takes": [
+      {
+        "version": "A",
+        "attempt": 1,
+        "prompt": "Hero transformation freeze-frame cue: one forceful electric guitar power chord and bright synthetic accent, strong heroic stinger with tight resonant decay; no singing and no full musical phrase. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "8a1f881e-91af-474c-874d-4802c802242c",
+        "suno_url": "https://suno.com/song/8a1f881e-91af-474c-874d-4802c802242c",
+        "created_at": "2026-12-25T14:39:23Z",
+        "duration_s": 2.8,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      },
+      {
+        "version": "B",
+        "attempt": 1,
+        "prompt": "Hero transformation freeze-frame cue: one forceful electric guitar power chord and bright synthetic accent, strong heroic stinger with tight resonant decay; no singing and no full musical phrase. Target usable sound 1.65 seconds, fully isolated one-shot, no background music, speech, singing, crowd, repeated sequence or unrelated sounds; immediate attack and clean decay.",
+        "source_id": "bd2fb17e-defe-44d8-867d-e12d694972a9",
+        "suno_url": "https://suno.com/song/bd2fb17e-defe-44d8-867d-e12d694972a9",
+        "created_at": "2026-12-25T14:39:23Z",
+        "duration_s": 3.6,
+        "source_status": "complete",
+        "downloaded": false,
+        "edit_required": true,
+        "qa": "Raw candidate; target length, waveform, loudness and timbre comparison pending after user selection."
+      }
+    ],
+    "selected_edit": null
   }
 }
