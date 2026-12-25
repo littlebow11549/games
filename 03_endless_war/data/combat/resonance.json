@@ -86,22 +86,22 @@
   "kits": {
    "weiyan": {"noteZh": "爆發：火焰光波、環場掃射",
     "attack": {"kind": "wave", "len": 13, "width": 2.4, "dmg": 34, "sec": 0.34, "heavyWidth": 4.2, "heavyDmg": 70, "heavySec": 0.5},
-    "skill": {"kind": "sweep", "r": 15, "dmg": 110, "sec": 0.75, "cd": 3}},
+    "skill": {"kind": "sweep", "r": 15, "dmg": 130, "sec": 0.75, "cd": 3}},
    "shenting": {"noteZh": "控場：連鎖雷、全場落雷暈眩",
-    "attack": {"kind": "chain", "range": 12, "hop": 6, "jumps": 5, "heavyJumps": 8, "dmg": 32, "decay": 0.9, "stun": 0.35, "sec": 0.38, "heavySec": 0.55},
-    "skill": {"kind": "storm", "r": 15, "rounds": 3, "dmg": 28, "stun": 1.6, "sec": 0.8, "cd": 3.5}},
+    "attack": {"kind": "chain", "range": 12, "hop": 6, "jumps": 5, "heavyJumps": 8, "dmg": 32, "decay": 0.9, "stun": 0.18, "sec": 0.38, "heavySec": 0.55},
+    "skill": {"kind": "storm", "r": 15, "rounds": 3, "dmg": 28, "stun": 1.1, "sec": 0.8, "cd": 3.5}},
    "baizhi": {"noteZh": "治療：狐火命中補血、全隊治療淨化",
-    "attack": {"kind": "foxfire", "range": 12, "orbs": 3, "heavyOrbs": 6, "dmg": 24, "heavyDmg": 30, "healPct": 0.008, "sec": 0.36, "heavySec": 0.55},
-    "skill": {"kind": "sanctuary", "r": 6, "healPct": 0.2, "purify": 20, "dmg": 35, "sec": 0.6, "cd": 3.5}},
+    "attack": {"kind": "foxfire", "range": 12, "orbs": 3, "heavyOrbs": 6, "dmg": 24, "heavyDmg": 30, "healPct": 0.005, "sec": 0.36, "heavySec": 0.55},
+    "skill": {"kind": "sanctuary", "r": 6, "healPct": 0.16, "purify": 20, "dmg": 35, "sec": 0.6, "cd": 3.5}},
    "yueli": {"noteZh": "支援：日光束定身、閉眼成夜減速與護盾",
-    "attack": {"kind": "wave", "len": 12, "width": 1.8, "dmg": 26, "sec": 0.36, "heavyWidth": 3, "heavyDmg": 50, "heavySec": 0.52, "bind": 0.5, "bindGap": 1.2},
+    "attack": {"kind": "wave", "len": 12, "width": 2.2, "dmg": 28, "sec": 0.36, "heavyWidth": 3, "heavyDmg": 50, "heavySec": 0.52, "bind": 0.5, "bindGap": 1.2},
     "skill": {"kind": "night", "r": 15, "dmg": 20, "stun": 1.2, "slow": 0.6, "slowSec": 3.5, "absorb": 0.3, "shieldSec": 5, "sec": 0.8, "cd": 4}},
    "hailan": {"noteZh": "遠攻：三道扇形水波、海嘯推離",
-    "attack": {"kind": "wave", "count": 3, "arc": 50, "len": 14, "width": 1.6, "dmg": 28, "sec": 0.34, "heavyWidth": 2.4, "heavyDmg": 52, "heavySec": 0.5, "knock": 4},
+    "attack": {"kind": "wave", "count": 3, "arc": 50, "len": 14, "width": 1.6, "dmg": 28, "sec": 0.34, "heavyWidth": 2.4, "heavyDmg": 46, "heavySec": 0.5, "knock": 4},
     "skill": {"kind": "tsunami", "len": 15, "width": 11, "dmg": 85, "knock": 14, "sec": 0.6, "cd": 3}},
    "shipo": {"noteZh": "坦克：震地、厚護盾與震暈",
-    "attack": {"kind": "quake", "r": 4, "heavyR": 6, "dmg": 30, "heavyDmg": 60, "stun": 0.4, "sec": 0.45, "heavySec": 0.62},
-    "skill": {"kind": "bulwark", "r": 7, "dmg": 70, "stun": 1.4, "absorb": 0.5, "shieldSec": 6, "sec": 0.7, "cd": 4}}
+    "attack": {"kind": "quake", "r": 4, "heavyR": 6, "dmg": 20, "heavyDmg": 39, "stun": 0.4, "sec": 0.45, "heavySec": 0.62},
+    "skill": {"kind": "bulwark", "r": 7, "dmg": 50, "stun": 1.4, "absorb": 0.5, "shieldSec": 6, "sec": 0.7, "cd": 4}}
   }
  },
  "musou": {

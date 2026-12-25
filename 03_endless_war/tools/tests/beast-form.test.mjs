@@ -45,10 +45,20 @@ test('六位角色都有自己的打法，技能沒有兩個相同', () => {
 });
 const cast = (id) => { const w = world(id); w.form.start(w.hero); w.hero.hp = 10; assert.equal(w.form.skill(), true); run(w.form, 1); return w; };
 test('控場：夔的落雷打遍範圍並暈眩', () => { const { g, hits } = cast('shenting'), s = data.resonance.beastForm.kits.shenting.skill; assert.equal(hits.length, 3 * s.rounds); assert.ok(hits.every((h) => h[2].stun === s.stun && h[0] !== g.foes[3])); });
-test('治療：九尾補血並解除負面狀態', () => { const { g, hero } = cast('baizhi'); assert.equal(hero.hp, 30); assert.equal(hero.dot, null); assert.equal(g.purified, 20); });
+test('治療：九尾補血並解除負面狀態', () => { const { g, hero } = cast('baizhi'); assert.equal(hero.hp, 10 + 100 * data.resonance.beastForm.kits.baizhi.skill.healPct); assert.equal(hero.dot, null); assert.equal(g.purified, 20); });
 test('支援：燭龍讓敵人變慢並張開護盾', () => { const { g } = cast('yueli'); assert.ok(g.foes[0].wet > 0 && g.party.barrier.hp === 30); assert.equal(g.foes[3].wet, undefined); });
 test('遠攻：文鰩只推開前方；坦克：旋龜張盾', () => { const w = cast('hailan'); assert.deepEqual(w.hits.map((h) => h[0]), [w.g.foes[0]]); assert.equal(w.hits[0][2].knock, 14); assert.equal(cast('shipo').g.party.barrier.hp, 50); });
 test('普攻：連鎖雷依序跳躍、狐火命中補血', () => {
   let w = world('shenting'); w.g.foes = [0, 4, 8].map((x) => ({ x, z: 5, radius: .4, dead: false })); w.form.start(w.hero); w.form.attack(); assert.equal(w.hits.length, 3); assert.ok(w.hits[2][1] < w.hits[0][1]);
   w = world('baizhi'); w.form.start(w.hero); w.form.attack(); run(w.form, .5); assert.equal(w.hits.length, 3); assert.ok(w.hero.hp > 10);
+});
+
+test('強度依定位：爆發傷害最高、坦克不超過爆發、只有治療會補血', async () => {
+  const { simulate } = await import('../balance/beast-form-sim.mjs');
+  const ids = Object.keys(data.resonance.beastForm.kits), one = [[0, 3]], ring = Array.from({ length: 8 }, (_, i) => [Math.sin(i * Math.PI / 4) * 4, Math.cos(i * Math.PI / 4) * 4]);
+  const solo = Object.fromEntries(ids.map((id) => [id, simulate(id, one)])), crowd = Object.fromEntries(ids.map((id) => [id, simulate(id, ring)]));
+  for (const id of ids.filter((x) => x !== 'weiyan')) { assert.ok(solo[id].dmg < solo.weiyan.dmg, id + ' 單體'); assert.ok(solo[id].dmg > solo.weiyan.dmg * .4, id + ' 不能太弱'); }
+  assert.ok(crowd.shipo.dmg < crowd.weiyan.dmg); assert.ok(crowd.shenting.control > crowd.shipo.control);
+  for (const id of ids) assert.equal(crowd[id].heal > 0, id === 'baizhi', id);
+  assert.ok(crowd.baizhi.heal < .85);
 });

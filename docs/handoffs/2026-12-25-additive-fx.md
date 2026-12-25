@@ -59,3 +59,7 @@
 - `ink-arts.js` 新增 `pool`、`fuse`（自爆蓄力）、`hoof`、`meteor`、`stones`、`ridge`、`plumes`、`rebirth`、`aim`，由 `bless-fx.js`、`foes.js`、`proj.js`、`target-lock.js` 呼叫；沒有 ink（`?fx=old`、減少動態）時退回原本畫面。
 - 巨獸戰對拼沒有改：現行畫面是依參考動畫製作的疊加影片；`js/kaiju/clash-art.js` 的光束沒有被引用。
 - 鎖定的持續標記仍是頭上金色箭頭；`#ew-target-mark` 準星一直沒有顯示：程式設定 `svg.hidden`，但 SVG 沒有這個屬性，`hidden` 標記不會被移除。箭頭已足夠，未修。
+
+### 變身強度（版號 20261225k1）
+
+用 `tools/balance/beast-form-sim.mjs` 跑完整段變身來比較。石破傷害調低（原本圍攻情境高於衛焰）、沈霆暈眩縮短、白芷補血量調低，衛焰掃射與月璃光束略為提高。不含爆擊、祝福與敵人移動，實際手感待試玩。
