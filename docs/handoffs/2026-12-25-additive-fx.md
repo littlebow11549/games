@@ -45,7 +45,7 @@
 ## 第四批：共鳴技變身、特效收尾（版號 20261225h1）
 
 - `03_endless_war/js/combat/beast-form.js`：單人大招放完後變身 8 秒（`data/combat/resonance.json` 的 `beastForm` 調數值）。普攻是貫穿光波、技能鍵是環場掃射，受傷減半、不能換人；共鳴值條倒數，期間獲得的固定返還會先存起來。合力技不變身。
-- 衛焰用 `model08.glb` 換身。其餘五人先以 `ult-gallery/spirit_*.webp` 附身，模型等 [AR-074](../art-requests/2026-12-25_war-guardian-beasts.md)，收檔後在 `MODELS` 補一行。
+- 衛焰用 `model08.glb` 換身。其餘五人先以 `ult-gallery/spirit_*.webp` 附身，模型等 [AR-076](../art-requests/2026-12-25_war-guardian-beasts.md)，收檔後在 `MODELS` 補一行。
 - 光柱頂端改為收尖、扯成細絲；從天而降的雷在源頭淡入；高處的特效往鏡頭提前，不再被後方牆面切成一條。
 - 石破尚未開放上場，他的法陣與變身沒有在實戰看過。
 
