@@ -1,0 +1,121 @@
+{
+  "project": "03_endless_war",
+  "work_order": "AR-052 C / model06; AR-044 adult correction",
+  "version": "v4 adult / artbook I10",
+  "status": "source masters; not runtime",
+  "generated_by": "Tripo H3.5, 4K embedded textures",
+  "points": {
+    "spent": 140,
+    "remaining_after_export": 90
+  },
+  "images": [
+    {
+      "path": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v4_adult.png",
+      "bytes": 2228331,
+      "sha256": "e3abf0a49c28494cb0281b12d69ea47312349cd3ca526823acb4457d28df1404",
+      "git_blob": "346809c5a01d5a7df9e96bdbfd3d8fc58dcb1716"
+    },
+    {
+      "path": "03_endless_war/assets/source/pic/sheet/endless_war_sheet06_shipo_v4_adult_print.png",
+      "bytes": 3244671,
+      "sha256": "614ed9b5f3187cbdd0ba5f49ec987527c10c32590fafd87304b6243a9fe6e2fa",
+      "git_blob": "c17835c7986b6296360d85064bd891afdf13ec8a"
+    },
+    {
+      "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_input_front_v4.png",
+      "bytes": 1428900,
+      "sha256": "68fa1b4f9a06530921db14f99261965d9bf64bfbe4cefd3a412d2d4189a914c8",
+      "git_blob": "a9e934bbed62e573f32e390a66894d371a957e16"
+    },
+    {
+      "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_input_side_v4.png",
+      "bytes": 1054354,
+      "sha256": "927ba07777925d44cafcb88acfa1f07af7cfa47b24d5819468791bfd0d5457a2",
+      "git_blob": "cbab05ebf192245396ce5b5b6c86c9d1692b4c31"
+    },
+    {
+      "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_input_rear_v4.png",
+      "bytes": 1399209,
+      "sha256": "a9ca60a30ff19277049e250482d2b1bcf3737de53d629b1dc620e8c75e97766f",
+      "git_blob": "64f68e65826f9a34fdd3c25ca1b85e6e641d8324"
+    },
+    {
+      "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_input_shield_v4.png",
+      "bytes": 2093475,
+      "sha256": "fa8dbf7b42e007d6ef0e90d45d9f0d8f5ed2c58b6f9cd79f7dd63e148a3371bd",
+      "git_blob": "eaa7a3bee74f3b1b9d7c887665cda03b036af95b"
+    }
+  ],
+  "models": [
+    {
+      "original_filename": "Shipo_Adult_Tpose_H35.glb",
+      "reconstructed_filename": "endless_war_model06_shipo_adult_tpose_h35_v4.glb",
+      "bytes": 190101340,
+      "sha256": "f4ff28a1f77ac5a802a71f774faf1b0364bfc6b9b95ef0c4c74999916bf4af8e",
+      "triangles": 4999356,
+      "textures": 3,
+      "skins": 0,
+      "parts": [
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_adult_tpose_h35_v4.glb.part01",
+          "bytes": 50331648,
+          "sha256": "62e95cc3f4f3f55c255aedfb26d11d4c625218a8d90856ab39c89602c0dc2eab",
+          "git_blob": "cf7200700cffb0b82264e0daf21b834978a91fa2"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_adult_tpose_h35_v4.glb.part02",
+          "bytes": 50331648,
+          "sha256": "713ead783b92a8c7537503dd43d25974157eaffac13a457572b49d4275035173",
+          "git_blob": "291b0a6fb49a546f6999f4fe8e8feda16b9ca415"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_adult_tpose_h35_v4.glb.part03",
+          "bytes": 50331648,
+          "sha256": "71eb41bc2b4d24dcf01d626d77b2b2f64a2f91907d7cad87247c999a79112e6b",
+          "git_blob": "fe7aa5c7163767e76be8612afd8bc40ebe3c71d8"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_adult_tpose_h35_v4.glb.part04",
+          "bytes": 39106396,
+          "sha256": "354e10c7316146fa7fd1fcf4482ac5a54d527d1b8c8ce443a4c61843889d5b17",
+          "git_blob": "ad052f2bbc3326765531e9360ad9feed4c24973c"
+        }
+      ]
+    },
+    {
+      "original_filename": "Shipo_Rock_Shield_H35.glb",
+      "reconstructed_filename": "endless_war_model06_shipo_rock_shield_h35_v4.glb",
+      "bytes": 184398060,
+      "sha256": "d6be66b3fef5675837001ff2ef1b4a9c5fe5c02589764d5a00a684a6b1875e3a",
+      "triangles": 4851170,
+      "textures": 3,
+      "skins": 0,
+      "parts": [
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_rock_shield_h35_v4.glb.part01",
+          "bytes": 50331648,
+          "sha256": "1e08f553ddb815e50a083c6feda5a2f52161beaef3d026fc35a603d2332262aa",
+          "git_blob": "fcdf349795e31064647f05248f87e98e3fe2de8b"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_rock_shield_h35_v4.glb.part02",
+          "bytes": 50331648,
+          "sha256": "a8799fe35902bfdb214b843f463ae7050474f026d8fc0002416003285585e6ff",
+          "git_blob": "4d99ac1756007e3974c11c68ae1cd27609e35f64"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_rock_shield_h35_v4.glb.part03",
+          "bytes": 50331648,
+          "sha256": "0c08e1cf6d3702aceb087e0901bf3563025fc9518c944bfe9d764ebb7772584a",
+          "git_blob": "c2dc44d9091fbb0fdaebaadb334f990fba687e1f"
+        },
+        {
+          "path": "03_endless_war/assets/source/model/characters/endless_war_model06_shipo_rock_shield_h35_v4.glb.part04",
+          "bytes": 33403116,
+          "sha256": "9b9f40b833e8963075bef3aee0d12126c7d211721e00c7fd05f1590a735d8fbf",
+          "git_blob": "5532f85bf76eb55b10fd1393f00d031ef38132d4"
+        }
+      ]
+    }
+  ]
+}
