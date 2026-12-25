@@ -3,15 +3,15 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261225it';
-import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225it';
-import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225it';
-import {traceOutline} from './outline.js?v=20261225it';
-import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225it';
-import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225it';
-import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225it';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225it';
-import {EYE_THEMES} from './eye-themes.js?v=20261225it';
+import {prepareRouteGameplay,forestNavigation,encounters,SUPPLIES} from '../stage-art/route-data.js?v=20261225lt';
+import {fixtureWalkBoundary} from '../stage-art/cinematic-fixture-boundary.js?v=20261225lt';
+import {makeCinematicFloor} from '../stage-art/cinematic-floor.js?v=20261225lt';
+import {traceOutline} from './outline.js?v=20261225lt';
+import {rng,inRing,strip,dark,shapeOf,cards,bush,barkTexture,cherryTree,greenTree} from './stage-kit.js?v=20261225lt';
+import {shared,resetShared,setMood,SUN,propMaterial,groundMaterial,skyMaterial,waterMaterial,blankTexture} from './campus-material.js?v=20261225lt';
+import {buildRoom,surfaceTexture} from './eye-room.js?v=20261225lt';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225lt';
+import {EYE_THEMES} from './eye-themes.js?v=20261225lt';
 
 const art=new URL('../../assets/runtime/stage-art/',import.meta.url),cinema=new URL('cinematic/',art),campus=new URL('campus-view/',art);
 const PI=Math.PI,DAIS=.24;

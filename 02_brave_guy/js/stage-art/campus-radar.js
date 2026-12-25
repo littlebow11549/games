@@ -1,4 +1,4 @@
-import {drawMinimapSprite, minimapArtReady} from '../minimap-art.js?v=20261225it';
+import {drawMinimapSprite, minimapArtReady} from '../minimap-art.js?v=20261225lt';
 
 const charts=new WeakMap();
 function project(maze,S){
