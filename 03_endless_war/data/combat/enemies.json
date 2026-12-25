@@ -1046,6 +1046,18 @@
  ],
  "objectives": [
   {
+   "id": "prop_beastcore",
+   "nameKey": "combat.obj.prop_beastcore.name",
+   "nameZh": "外露的獸核",
+   "stage": ["4-2"],
+   "tier": "heavy",
+   "threat": 0,
+   "drawCalls": 2,
+   "stats": { "hp": 700, "radius": 0.6, "height": 1.4, "poise": 0, "static": true },
+   "attacks": [],
+   "noteZh": "狍鴞背上外露的獸核（首領戰第二階段起三顆，血量依首領最大血量換算）；本體由程式繪製（js/world/forge-art.js）"
+  },
+  {
    "id": "prop_restraint",
    "nameKey": "combat.obj.prop_restraint.name",
    "nameZh": "拘束裝置",

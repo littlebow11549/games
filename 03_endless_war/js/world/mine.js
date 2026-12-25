@@ -234,13 +234,6 @@ export class Mine extends Weather {
       m.x += dx / d * step; m.z += dz / d * step; m.face = Math.atan2(dx, dz);
     }
   }
-  /** A crowd attacks in turns, so the safe ground between the warnings can still be read. */
-  takeTurns(room) {
-    const crowd = this.s.g.foes.filter(f => !f.dead && !f.def.isProp && f.room === room);
-    const busy = crowd.filter(f => ['windup', 'multi', 'dash'].includes(f.state)).length;
-    let free = this.data.turns - busy;
-    for (const f of crowd) if (f.state === 'chase' && f.gap <= .1 && --free < 0) f.gap = .12;
-  }
   /** Escort fights turn hunters on the miners until the party gets close. */
   aim() {
     const id = this.s.sealed, h = this.s.g.party.active;

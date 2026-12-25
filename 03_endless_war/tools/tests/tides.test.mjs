@@ -37,7 +37,7 @@ function fixture(id, evaluating = true) {
   return {g,h,s,enter,tick,clear};
 }
 test('第 2 章加入正式流程，兩隊按關卡換人，回第一章恢復原編成',()=>{
-  assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2','3-1','3-2','4-1']);
+  assert.deepEqual(STAGES,['1-1','1-2','2-1','2-2','3-1','3-2','4-1','4-2']);
   const p=Object.create(Party.prototype);
   p.g={save:new Save(false,null),data:{heroes:readJson('data/combat/heroes.json')},levels:{'2-1':readJson('levels/2-1.dungeon.json'),'2-2':readJson('levels/2-2.dungeon.json')}};
   p.pool=new Map();p.createHero=id=>({id,mesh:{}});
