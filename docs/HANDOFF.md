@@ -2,6 +2,8 @@
 
 [四款正式遊戲設計系統與遊戲中心規格（另列衝啊小巴隊長候選）](DESIGN_SYSTEM.md) · [文件盤點交接](handoffs/2026-12-25-game-design-systems.md)
 
+[無盡之戰｜加色疊加特效預覽（?fx=new）](handoffs/2026-12-25-additive-fx.md)
+
 [所有專案共用的技能庫已獨立，新任務先讀](handoffs/2026-12-24-library-shared-skill-library.md)
 [全遊戲｜資料夾結構統一、未使用圖歸檔與無損瘦身](handoffs/2026-12-24-asset-layout.md)
 
