@@ -126,6 +126,21 @@
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
 | AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **待製作，等 AR-075 目標畫面通過後開始** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **待製作，先做 B1 夔；由 Kevin 製作** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
+| AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **待製作，由 Kevin 依序交總覽板** | [總表](gui-2026/README.md) | 各款自訂 |
+| AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
+| AR-078 | 勇氣超人 | GUI 全局升級，8 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-078_brave-guy.md) | `games：02_brave_guy/assets/source/pic/gui_v2/` |
+| AR-079 | 無盡之戰 | GUI 全局升級，13 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-079_endless-war.md) | `games：03_endless_war/assets/source/pic/gui_v2/` |
+| AR-080 | 衝啊小巴隊長 | GUI 全局升級，6 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-080_pug-crew.md) | `games：01_memory_crash/crew/assets/source/pic/gui_v2/` |
+| AR-081 | 記憶水晶 | GUI 全局升級，6 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-081_memory-crash.md) | `games：01_memory_crash/assets/source/pic/gui_v2/` |
+| AR-082 | 遊戲中心 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-082_game-center.md) | `games：assets/source/pic/gui_v2/` |
+| AR-083 | 聖誕星願 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-083_christmas-star.md) | `cms_system：event/20261204_christmas_star/assets/source/gui_v2/` |
+| AR-084 | 魔幻卡包 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-084_card-pack.md) | `cms_system：event/20261118_card_pack/assets/source/gui_v2/` |
+| AR-085 | 幸運轉盤 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-085_lucky-wheel.md) | `cms_system：event/20261111_lucky_wheel/assets/source/gui_v2/` |
+| AR-086 | 生存轉盤 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-086_survival-spin.md) | `cms_system：event/20261111_survival_spin/assets/source/gui_v2/` |
+| AR-087 | 狗狗波特的驚喜 | GUI 全局升級，4 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-087_porters-surprise.md) | `cms_system：event/20261222_porters_surprise/assets/source/gui_v2/` |
+| AR-088 | 喵來神掌 | GUI 全局升級，5 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-088_meow-palm.md) | `cms_system：event/20261223_meow_palm/source/images/meow_palm_SRC_gui_v2/` |
+| AR-089 | 沙漠寶箱 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-089_desert-genie.md) | `cms_system：event/20261118_blind_box/assets/source/gui_v2/` |
+| AR-090 | 甜點王國 | GUI 全局升級，3 頁 | **待製作，先交升級總覽板** | [需求單](gui-2026/AR-090_sweet-kingdom.md) | `cms_system：event/20261202_sweet_kingdom/assets/source/gui_v2/` |
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **待製作，先做 2-2、3-6、1-2 三張目標畫面** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **待製作，先做 C1 衛焰・畢方 2 張** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **待製作，先做小巴隊長** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
