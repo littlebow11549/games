@@ -187,3 +187,17 @@
 APHASEN 推送 `63dd2f2c7de552bbd62e3f9740518e0de394e9c9`，59 個新增素材。由 GitHub 讀回三個 runtime 檔案的 byte 數與兩份 manifest，近/遠 SHA256 見 delivery-manifest。兩套源 GLB 每版622幀 re-import QA：起末及 idle start bounds 完全同位，最低腳底 0.031/0.467 mm，頭罩近似體積手越界 0，joy_big 最高 1 個頭部點越界（近似體積並非全部網格穿插證明）。局部最大邊伸長 41.3／49.0 mm，完整資料見 QA。逐格播放遠看手機 GLB 的13段正反側面已錄，26支各正／側原速片（24fps、短片長度四捨五入為整幀）、609幀／25.375s 總片、390×844 近拍與約180px 遠近同鏡位比較，含配件關閉檢視。用 Three.js 本地軟體 WebGL 重播，並非實機 FPS 驗收。沒有修改任何遊戲程式，沒有直接部署或宣告上線。
 
 技能查庫 `aa4c7d87d360a26862b64ca69dba1808d4b87e7f`：character-rig / character-clips / character-factory、E44、LIB-02～10，實際量測原始 T pose、只調局部權重／輪廓、分開權重骨與配件、先 motion 後 LOD、同鏡頭實 GLB 驗證。下載或接手先讀 full-rig-v1/README.md 及兩份 manifest；待使用者對完整動作及實機質感認可後再安排兔比及聖誕女孩，不自行扣新點數。
+
+
+## 12. 19:53 嘴部張合修正 V2 與兔比設定樣（2026-12-25）
+
+使用者要求「嘴巴也要能動 請參考波特」「然後繼續完成美術需求」。已實查 CMS 波特 [porter-details.js](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/assets/js/porter-details.js) 的 barkOpening 音訊包絡以及 [index.html](https://github.com/mootech-asia/cms_system/blob/main/event/20261222_porters_surprise/index.html) porterJaw 在真實下吻／舌頭 rest-space mesh 的局部形變；依小巴本身面部幾何重做，不抄相異角色座標、不換嘴部貼圖。移除 V1 sad 遮片、保留原 UV/25 骨/配件/13 clips，重新寫入 mouthOpen 0～1，所有動作首末 0.05、joy_big 最高 0.92，並可供未來音訊同步接入。近版 249、遠版 61 頂點局部位移。未另做獨立口腔拓撲；近拍閉嘴仍有少量原舌尖、遠版原口角貼圖小瑕疵，待美術驗收。
+
+| V2 候選（保留 V1 檔案） | bytes | 三角面 | SHA256 |
+|---|---:|---:|---|
+| `01_memory_crash/assets/runtime/models/pug-mouth-v2.glb` | 1,576,656 | 23,126 | dd19acd411bfe03f1158086f81756dbeab2c27063e8c8363ab996f750379989a |
+| `01_memory_crash/assets/runtime/models/pug-far-mouth-v2.glb` | 470,528 | 5,620 | 5ef4c4326fabc3e31035703f68acd0335697fee9f3b44df9c4e3f7cd70bc66af |
+
+完整近／遠 BLEND、未壓 GLB、製作腳本、QA、嘴部三段比較和實際 GLB 24fps 歡呼正側近遠影片在 `01_memory_crash/assets/source/3d/pug/mouth-v2/`。兩版各 13 段均在 Three.js 軟體 WebGL 實際載入及中段／接回待機測試，非實體手機驗收；動畫起末口部數值一致。保留 V1 交付及高模，不改正式遊戲程式、不部署、沒有新 Tripo 扣點。
+
+兔比依既有 CMS 鎖定五視圖，已補四視圖原稿＋四拆圖＋張嘴正/斜側特寫，共 6 PNG，另 README；原稿候選歸檔在 `docs/art-requests/refs/ar066-rabbit-tpose/`，待設定認可後再依第 6 節正式 CMS 模型路徑工作，尚未生成或扣點。先讀 character-design / character-rig / character-clips / character-factory 與 CMS character-motion-rabbit；真 3D 骨架與既有 2D 光流方式分開，不混稱。APHASEN 推送素材提交 `b88b632aaaba38d95861e5e55fc01aedda13a975`，30 個新增檔案。兔比／聖誕女孩模型仍需逐角色費用批准，先看 360° 再綁骨，嘴部真實張合為共同驗收條件。
