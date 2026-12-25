@@ -21,6 +21,8 @@ const PALETTES = {
   earth: ['#23140b', '#7c4a20', '#dc9c3a', '#ffe3a4'],
   rose: ['#2c0318', '#d8125e', '#ff4c94', '#ffc2dc'],
   night: ['#160433', '#6a16d8', '#a04cff', '#e0a8ff'],
+  snow: ['#0c1a52', '#3a74e8', '#9cd2ff', '#ffffff'],
+  frost: ['#04163c', '#1668e0', '#4cc4ff', '#dcf8ff'],
   foe: ['#22051a', '#8e0e3e', '#ff2f5c', '#ffb49c'],
   venom: ['#141c02', '#4c7400', '#96cc08', '#ecff96'],
 };
@@ -77,7 +79,7 @@ const VERTEX = /* glsl */`
   attribute vec4 iLook;  // 造型、進度、亂數、色盤
   attribute vec4 iMisc;
   uniform vec3 pal[${Object.keys(PALETTES).length * 4}];
-  varying vec2 q;
+  varying vec2 q; varying float high;
   flat varying vec4 look, misc;
   flat varying vec3 c0, c1, c2, c3;
   void main() {
@@ -104,6 +106,7 @@ const VERTEX = /* glsl */`
       side /= max(1e-4, length(side));
       world = iPos.xyz + iDir.xyz*(q.y*.5+.5) + side*q.x*iForm.x;
     }
+    high = world.y;
     // 立起來的特效越高越往鏡頭提前，才不會被後方高牆切成一條。
     float lift = iForm.z > 1.5 && iForm.z < 2.5 ? max(0., world.y - 1.8)*1.6 : 0.;
     vec4 v = viewMatrix * vec4(world, 1.);
@@ -116,7 +119,7 @@ const FRAGMENT = /* glsl */`
   precision highp float;
   uniform sampler2D tex, hits;
   uniform float gain;
-  varying vec2 q;
+  varying vec2 q; varying float high;
   flat varying vec4 look, misc;
   flat varying vec3 c0, c1, c2, c3;
   #define PI 3.14159265
@@ -346,7 +349,13 @@ const FRAGMENT = /* glsl */`
       float t = min(p*6., 5.999), i = floor(t); vec2 uv = clamp(q*.5+.5, .006, .994);
       vec2 at = vec2(uv.x, 4. - misc.x + uv.y), s = vec2(1./6., .2);
       vec3 a_ = texture2D(hits, (at + vec2(i, 0.))*s).rgb, b_ = texture2D(hits, (at + vec2(min(i+1., 5.), 0.))*s).rgb;
-      o = vec4(mix(a_, b_, smoothstep(.35, 1., t-i)) * misc.y * (1.-smoothstep(.82, 1., p)), 0.);
+      float misc_ = 1.;
+      vec3 e_ = mix(a_, b_, smoothstep(.35, 1., t-i));
+      // misc.z 為 1 時依亮度換成色盤顏色，保留白芯與原本的火花細節。
+      float l_ = clamp(max(e_.r, e_.g*.9 + e_.b*.3), 0., 1.);
+      if (misc.z > .5) e_ = c1*1.1*smoothstep(0., .5, l_)*l_ + c2*.75*l_*l_ + (c3*.5+.12)*smoothstep(.82, 1., l_);
+      misc_ = smoothstep(.02, .7, high); // 靠近地面淡掉，才不會被地板切成一條直線
+      o = vec4(e_ * misc_ * misc.y * (1.-smoothstep(.82, 1., p)), 0.);
     }
     o *= edge;
     if (max(o.r, max(o.g, o.b)) < .008) discard;

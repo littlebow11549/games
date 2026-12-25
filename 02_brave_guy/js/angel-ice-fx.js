@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
-import {createAngelSeal,createAngelSatellite} from './angel-seal.js?v=20261225fa';
-export {angelSealPose} from './angel-seal.js?v=20261225fa';
+import {createAngelSeal,createAngelSatellite} from './angel-seal.js?v=20261225gc';
+export {angelSealPose} from './angel-seal.js?v=20261225gc';
 
 const TAU = Math.PI * 2;
 const clamp = x => Math.max(0, Math.min(1,x));
@@ -57,11 +57,13 @@ function crystal(){
  return g;
 }
 
+// 介於 GlowFx 的壓暗層（5）與光效（6）之間。
+const SEAL_ORDER=5.3;
 /**
  * Simulation-time art only. The caller owns damage, control, target and cast ticks.
  * No frame allocations, texture downloads, lights or per-particle draw calls.
  */
-export function createAngelIceFx(scene,pos,phase,follow=null,markerLife=.3){
+export function createAngelIceFx(scene,pos,phase,follow=null,markerLife=.3,glow=false){
  const tempest=phase==='vortex',final=phase==='finish',pop=phase==='barrier-pop',barrier=phase==='barrier',cast=phase==='cast',mark=phase==='barrier-mark';
  const life=tempest?4:final?.72:pop?.38:barrier?3:cast?.53:mark?markerLife:2;
  const radius=tempest?13:final?17:(pop||mark)?3.2:barrier?4.5:cast?2.4:9;
@@ -72,7 +74,14 @@ export function createAngelIceFx(scene,pos,phase,follow=null,markerLife=.3){
   scene.remove(root);root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
  }
  const seal=pop||mark?createAngelSatellite(root,radius,pop):createAngelSeal(root,phase,radius);
- if(cast||barrier||mark){
+ // 加色版只留法陣，冰晶與氣流交給 glow/guest-arts.js；法陣下墊一層同形暗底，淺色地板上才不會泛白。
+ if(glow)for(const [i,o] of root.children.slice().entries()){
+  o.material.blending=THREE.AdditiveBlending;o.material.color.set(0xa9ccff);o.renderOrder=SEAL_ORDER+i*.1;
+  if(i)continue;
+  const under=new THREE.Mesh(o.geometry.clone(),new THREE.MeshBasicMaterial({map:o.material.map,color:0x0b1238,transparent:true,depthWrite:false,toneMapped:false}));
+  under.renderOrder=SEAL_ORDER-.1;under.onBeforeRender=()=>{under.material.opacity=o.material.opacity*.7;};o.add(under);
+ }
+ if(cast||barrier||mark||glow){
   return {life,update(dt){if(!closed){if(follow)root.position.copy(follow);age=Math.min(life,age+dt);seal(age/life);}},clear};
  }
  const dummy=new THREE.Object3D();

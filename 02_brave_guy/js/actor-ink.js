@@ -1,6 +1,6 @@
-import {hasEnergy,showEnergy,disposeEnergy} from './energy-art.js?v=20261225fa';
+import {hasEnergy,showEnergy,disposeEnergy} from './energy-art.js?v=20261225gc';
 import * as THREE from '../vendor/three/three.module.min.js';
-import {performances,inkBeat} from './actor-performance.js?v=20261225fa';
+import {performances,inkBeat} from './actor-performance.js?v=20261225gc';
 
 // Short strokes start at the emitting joint. Each set is drawn once and shared
 // by the actors of that role, including simultaneous copies of a common enemy.

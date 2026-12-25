@@ -1,5 +1,5 @@
-import { lang } from './i18n.js?v=20261225fa';
-import { words } from './run-records.js?v=20261225fa';
+import { lang } from './i18n.js?v=20261225gc';
+import { words } from './run-records.js?v=20261225gc';
 // Asks before a cleared journey starts over from the prologue. Unlocked stages survive the restart.
 export function createJourneyRestart({ getAudio, onConfirm }) {
  const dialog=document.createElement('dialog');dialog.id='restart-journey';dialog.setAttribute('aria-labelledby','restart-title');
