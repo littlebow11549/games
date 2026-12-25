@@ -235,3 +235,20 @@ APHASEN 推送 `63dd2f2c7de552bbd62e3f9740518e0de394e9c9`，59 個新增素材�
 ## 15. 20:11 兔比與聖誕女孩高模扣點核准（2026-12-25）
 
 使用者核准兩款各上限 80 點，總上限 160 點。APHASEN 已核對原同一 Tripo 帳戶初始 3810 點，四視圖、H3.5 Ultra 高精度、4K、PBR、去光照、私有、5M 面控制，8K 與分部件付費選項不啟用。一次各 70 點，兔比提交後 3740，兩款提交後 3670，共實扣 140 點；目前生成中，未提交第二輪，不重扣。任務：[兔比](https://studio.tripo3d.ai/zh/workspace/generate/4bea5b1f-f287-4795-ac87-4bed87dfe015) ・ [聖誕女孩](https://studio.tripo3d.ai/zh/workspace/generate/ae5a4396-d2f6-4f29-962c-f3e716da793a)。完成後下載原模、驗證四面及 360° 代表樣供使用者認可；骨架、動作先停至造型驗收。原稿依第 6 節於 CMS 工作分支歸檔，不改正式。已查 AR-074、AR-073；依 AR-074 第 2、3 節與本單第 14 節的新動作標準，勿把小巴舊 13 段當已通過；小巴先重交 idle / joy_big / slash，兩位新角色也依新標準。無額外付費授權。
+
+
+## 16. 兔比與聖誕女孩原生高模、360° 代表樣交付（2026-12-25 20:37）
+
+兩個第 15 節既有任務均成功，未重生成或再扣點（70＋70 實扣 140，餘 3670）。APHASEN 下載兩份原生 GLB，GLB v2 header 宣告長度與實檔一致；雲端讀出三張內嵌貼圖各 4096×4096（basecolor、RM、normal）。原稿 SHA256 及九個分片逐片校驗，串接後重新算 SHA256／bytes 與原下載相符。未轉換或覆蓋原模。
+
+| 原模名稱 | bytes | 三角面 | 位置頂點 | SHA256 |
+|---|---:|---:|---:|---|
+| `Rabbit_Body_H35_4K.glb` | 192,500,996 | 4,997,004 | 2,637,753 | a51beaedd6991ab12f05ba188f0a1272cde6f469eaa02c1ac0bc4cad5e68347a |
+| `Christmas_Jiyoon_Body_H35_4K.glb` | 188,176,700 | 4,924,594 | 2,558,463 | ddef545503c02459d51211778943fa5abd741c48477adac3ea035edfd3e06032 |
+
+原稿在 CMS 獨立工作分支 [art/ar066-rabbit-christmas](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source)，APHASEN 原模提交 `070718ca7a16fefa9e14c93536ba337717b7e9fc`，13 個新增檔（兔比 5 分片、女孩 4 分片、兩份 manifest 和還原 README）。另提交 `a8182cd99a88b49545d406d376a5918e792d629f` 8 個新增證據檔、兩組 360° 及四視面；遠端已回讀兩份 manifest 與 review.json（48/48 個不同渲染影格，影片 SHA256）。沒有 force push 或改正式頁面。
+
+- [兔比原稿＋360°](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source/rabbit)
+- [聖誕女孩原稿＋360°](https://github.com/mootech-asia/cms_system/tree/art/ar066-rabbit-christmas/event/shared/hosts/source/christmas)
+
+使用原模 4K 材質及約 6% 三角面的審查代理（兔比 299,788、女孩 295,464 三角面），Blender Cycles 16 samples 實際繞模 48 個角度、每 7.5°、12 個不同影格/秒、4 秒、編成 24 fps MP4；沒有重生圖，不代表正式 runtime LOD。兔比保留白毛、漸層鏡片、耳機麥克風、背心、掌墊、短尾及微張嘴；女孩左側髮飾及刺繡、裙和髮輪廓、腳完整，背髮有小暗點待分件時查修。兩份 raw 各一 mesh、一材質、無 skin/animation，約 1m 高（兔比含耳），後續需分材質／配件、口腔真正張合、身高正規化、減面與骨架動畫。先交造型給使用者認可。本次未認可骨架／動作、不部署、不改正式頁面。小巴仍以第14節／[動作 AR-074](2026-12-25_motion-and-skill-fx.md) 的 idle / joy_big / slash 三支代表樣門檻為準，slash 新接觸點 0.20s；[守護獸 AR-074](2026-12-25_war-guardian-beasts.md) 為另一單，點數不得挪用。
