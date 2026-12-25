@@ -1,0 +1,71 @@
+{
+  "viewport": [
+    1170,
+    2532
+  ],
+  "source_native": [
+    972,
+    1619
+  ],
+  "actual_card_label_margins": [
+    {
+      "card": "pot",
+      "label": "血",
+      "min_margin_px_3x": 24
+    },
+    {
+      "card": "pot",
+      "label": "招",
+      "min_margin_px_3x": 21
+    },
+    {
+      "card": "bear",
+      "label": "血",
+      "min_margin_px_3x": 24
+    },
+    {
+      "card": "bear",
+      "label": "招",
+      "min_margin_px_3x": 21
+    },
+    {
+      "card": "flag",
+      "label": "血",
+      "min_margin_px_3x": 24
+    },
+    {
+      "card": "flag",
+      "label": "招",
+      "min_margin_px_3x": 21
+    },
+    {
+      "card": "medic",
+      "label": "血",
+      "min_margin_px_3x": 24
+    },
+    {
+      "card": "medic",
+      "label": "招",
+      "min_margin_px_3x": 21
+    }
+  ],
+  "actual_percent_gap": [
+    {
+      "label": "72%",
+      "bar_to_text_gap_px_3x": 58
+    },
+    {
+      "label": "83%",
+      "bar_to_text_gap_px_3x": 58
+    }
+  ],
+  "top_safe_css_px": 60,
+  "bottom_safe_css_px": 34,
+  "manual_visual_head_y_css_px_approx": 173,
+  "hud_frame_bottom_css_px": 139,
+  "hud_shadow_bottom_css_px_approx": 142,
+  "conservative_head_clearance_css_px_approx": 31,
+  "conservative_head_clearance_3x_px_approx": 93,
+  "nav_pixel_comparison": "PASS: exact retained source at uniform 1.5x resize, no recolor or text redrawing",
+  "ground_luminance_sample_note": "Illustrative manually matched stone patches at 390x844, not identical world geometry, not calibrated exposure; v1/v2 relative linear sRGB Y: rear center (0.2640,0.2787,+5.5%); below feet(0.2555,0.2867,+12.2%); flag-side foreground(0.2179,0.2596,+19.1%); another midtone patch(0.2659,0.2489,-6.4%). Lighting improvement is local, not uniform."
+}
