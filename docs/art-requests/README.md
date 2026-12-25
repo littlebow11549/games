@@ -115,7 +115,7 @@
 | AR-063 | 遊戲中心 | 整體美術、分類標籤、五款抽獎遊戲 icon／橫幅／字標，共 58 張 | **第三批停做，由 AR-064 取代；生存轉盤繁中 V2 已套用** | [需求單](2026-12-23_game-center_refresh.md) | `assets/source/pic/hub-refresh/` |
 | AR-064 | 遊戲中心 | 六款首屏主視覺重做、星之旅途英日字標，共 14 張 | **14 張已收圖並套用** | [需求單](2026-12-23_game-center_stage-art.md) | `assets/source/pic/hub-stage/` |
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
-| AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **待製作，先做巴哥代表樣** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
+| AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴隊長設定圖代表樣已交付待檢查** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
