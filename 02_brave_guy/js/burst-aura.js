@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
+import {lighten} from './glow/blend.js?v=20261225ez';
 
 const PALETTES={
  brave:[0xff9b36,0xffda7b,0xffedb0,2.12],
@@ -180,6 +181,7 @@ export function makeBurstAura(scene){
   rim={rimColor:{value:neon},rimStrength:{value:2.4}};
   for(const {clone} of body)if(clone.isMeshStandardMaterial||clone.isMeshPhysicalMaterial||clone.isMeshToonMaterial||clone.isMeshLambertMaterial||clone.isMeshPhongMaterial)addRim(clone,rim);
   halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTexture(),color:neon,transparent:true,depthWrite:false,toneMapped:false,fog:false}));
+  lighten(group);lighten(halo);
   halo.renderOrder=-1;halo.scale.setScalar(height*1.45);group.parent.add(halo);
  }
  function update(hero,game){

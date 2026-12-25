@@ -1,6 +1,7 @@
 // Combat effects for an eye-level camera. Everything that used to lie flat on the ground now has
 // height, and warnings keep their exact ground outline while a low curtain marks the edge.
 import * as T from '../../vendor/three/three.module.min.js';
+import {dressGlow} from '../glow/glow-dress.js?v=20261225ez';
 
 const noise=`
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -215,6 +216,8 @@ export function dressFx(fx,{calm=false}={}){
     const m=column(color);m.position.set(pos.x,0,pos.z);
     return play(m,life,k=>m.scale.set(radius*(1.1-k*.6),height,radius*(1.1-k*.6)));
   };
+  // 發光版在場景畫法之後套上；離開場景時一併還原。
+  if(fx.glow){const lit=dressGlow(fx,fx.glow);for(const k of Object.keys(lit))if(!own.includes(k)){own.push(k);old[k]=Object.prototype.hasOwnProperty.call(fx,k)?fx[k]:undefined;}Object.assign(fx,lit);}
   return()=>{for(const k of own)if(old[k])fx[k]=old[k];else delete fx[k];};
 }
 // One of each, drawn off screen while loading, so the first punch does not stall on compilation.

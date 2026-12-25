@@ -1,16 +1,16 @@
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225ey';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225ey';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225ey';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225ey';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225ey';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261225ey';
-import {bossHealthRows} from './boss-health.js?v=20261225ey';
-import {showSupportBubble} from './support-bubble.js?v=20261225ey';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225ey';
-import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261225ey';
-import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261225ey';
-import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261225ey';
-import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261225ey';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225ez';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225ez';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225ez';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225ez';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225ez';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261225ez';
+import {bossHealthRows} from './boss-health.js?v=20261225ez';
+import {showSupportBubble} from './support-bubble.js?v=20261225ez';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225ez';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261225ez';
+import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261225ez';
+import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261225ez';
+import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261225ez';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
@@ -19,58 +19,60 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261225ey')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261225ey')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261225ez')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261225ez')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225ey';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225ey';
-import { angelText } from './angel-language.js?v=20261225ey';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225ey';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225ey';
-import { createGuestCombat } from './guest-combat.js?v=20261225ey';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225ey';
-import { makeBurstAura } from './burst-aura.js?v=20261225ey';
-import { findDeadEnds } from './dead-ends.js?v=20261225ey';
-import { placeSpeech } from './speech-layout.js?v=20261225ey';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225ey';
-import { createSecretToggle } from './secret-toggle.js?v=20261225ey';
-import { createJourneyRestart } from './journey-restart.js?v=20261225ey';
-import { createCoach } from './coach.js?v=20261225ey';
-import { createProgressReset } from './progress-reset.js?v=20261225ey';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225ey';
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225ez';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225ez';
+import { angelText } from './angel-language.js?v=20261225ez';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225ez';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225ez';
+import { createGuestCombat } from './guest-combat.js?v=20261225ez';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225ez';
+import { makeBurstAura } from './burst-aura.js?v=20261225ez';
+import { findDeadEnds } from './dead-ends.js?v=20261225ez';
+import { placeSpeech } from './speech-layout.js?v=20261225ez';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225ez';
+import { createSecretToggle } from './secret-toggle.js?v=20261225ez';
+import { createJourneyRestart } from './journey-restart.js?v=20261225ez';
+import { createCoach } from './coach.js?v=20261225ez';
+import { createProgressReset } from './progress-reset.js?v=20261225ez';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225ez';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261225ey';
-import { disposeOwned } from './dispose-owned.js?v=20261225ey';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261225ez';
+import { disposeOwned } from './dispose-owned.js?v=20261225ez';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225ey';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225ey';
-import { punchTiming } from './protagonist-punch.js?v=20261225ey';
-import { createVisual, loadModel } from './visuals.js?v=20261225ey';
-import { createActorShadows } from './actor-shadows.js?v=20261225ey';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225ey';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225ey';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225ey';
-import {beamInk,kiOrb} from './attack-art.js?v=20261225ey';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225ey';
-import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261225ey';
-import { Fx } from './fx.js?v=20261225ey';
-import { revealMobHealth } from './battle-readability.js?v=20261225ey';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225ey';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225ey';
-import { createCinematics } from './cinematics.js?v=20261225ey';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225ey';
-import { createOpening } from './opening.js?v=20261225ey';
-import { createMenuMotion } from './menu-motion.js?v=20261225ey';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225ey';
-import { Input, lockViewport } from './input.js?v=20261225ey';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225ey';
-import { GameAudio } from './audio.js?v=20261225ey';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225ey';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225ey';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225ey';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225ey';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225ez';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225ez';
+import { punchTiming } from './protagonist-punch.js?v=20261225ez';
+import { createVisual, loadModel } from './visuals.js?v=20261225ez';
+import { createActorShadows } from './actor-shadows.js?v=20261225ez';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225ez';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225ez';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225ez';
+import {beamInk,kiOrb} from './attack-art.js?v=20261225ez';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225ez';
+import { lighten } from './glow/blend.js?v=20261225ez';
+import { ImpactFeel } from './glow/impact-feel.js?v=20261225ez';
+import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261225ez';
+import { Fx } from './fx.js?v=20261225ez';
+import { revealMobHealth } from './battle-readability.js?v=20261225ez';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225ez';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225ez';
+import { createCinematics } from './cinematics.js?v=20261225ez';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225ez';
+import { createOpening } from './opening.js?v=20261225ez';
+import { createMenuMotion } from './menu-motion.js?v=20261225ez';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225ez';
+import { Input, lockViewport } from './input.js?v=20261225ez';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225ez';
+import { GameAudio } from './audio.js?v=20261225ez';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225ez';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225ez';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225ez';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225ez';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -316,6 +318,8 @@ const moveInput = () => { const mv = input.move(); return follow ? stickToWorld(
 let { sun } = buildWorld(scene, 'corridor', Q());
 const fx = new Fx(scene);
 const glow = glowOn() ? fx.glow = new CourageArts(scene, () => reducedBattleMotion.matches) : null;
+const feel = glow && new ImpactFeel(glow, () => reducedBattleMotion.matches);
+const jolt = (level) => { if (feel) game.shake = Math.max(game.shake, feel.hit(level, forward(hero.yaw))); };
 lockViewport();
 const landscapeViewport = matchMedia('(orientation: landscape)');
 const orientationGate = createOrientationGate({
@@ -1562,7 +1566,7 @@ function enemyImpact(e,kind,from,fist){
     const source=screenPos(from||hero.pos,y),target=screenPos(e.pos,y);
     aimX=target.x-source.x;aimY=target.y-source.y;
   }
-  if (glow && (hero.state === 'skill1' || hero.state === 'ult')) { glow.strike({x:surfaceX,z:surfaceZ}, y, forward(hero.yaw), kind === 'heavy'); e.nextHitSparkAt=game.time+.08; return; }
+  if (glow && ['skill1', 'skill2', 'skill3', 'ult'].includes(hero.state)) { glow.strike({x:surfaceX,z:surfaceZ}, y, forward(hero.yaw), hero.state === 'ult' ? 'light' : 'heavy', false, enemies.length >= 24, hero.state); e.nextHitSparkAt=game.time+.08; return; }
   fx.hitSpark({x:surfaceX+dx*shift,z:surfaceZ+dz*shift},y+dy*shift,kind,aimX,aimY,e.def.boss,enemies.length>=36||crowdResolution.scale<1,Boolean(fist),
     hero.character==='nightmare'?'shadowPunch':hero.form==='brave'?'power':'jab');
   e.nextHitSparkAt=game.time+.08;
@@ -1660,7 +1664,7 @@ function tally(results, heavy, quiet) {
     game.hitstop = Math.max(game.hitstop, heavy || crit ? 0.07 : 0.035);
     audio.sfx(heavy || crit ? 'crit' : 'hit');
   }
-  game.shake = Math.max(game.shake, heavy ? 0.4 : 0.15);
+  if (feel) jolt(quiet ? 'tick' : heavy || crit ? 'heavy' : 'light'); else game.shake = Math.max(game.shake, heavy ? 0.4 : 0.15);
   return hits.length;
 }
 
@@ -2782,7 +2786,8 @@ function updateHero(dt) {
         fx.burst(hero.pos, 0xffe08a, 24, 12, 0.4, 0.3);
       }
       areaStrike(hero.pos, s.endRadius, 1.8, { kb: 10, launch: 7, heavy: true, power: 'skill' });
-      game.shake = Math.max(game.shake, 0.4);
+      game.shake = Math.max(game.shake, 0.4); jolt('skill1');
+      if (feel) game.hitstop = Math.max(game.hitstop, 0.075);
     }
     if (hero.t >= s.dur) hero.state = 'free';
   } else if (hero.state === 'skill2') {
@@ -2792,12 +2797,12 @@ function updateHero(dt) {
     if (hero.data.step === 0 && hero.t >= 0.14) {
       hero.data.step = 1;
       const g = new THREE.Group();
-      g.add(kiOrb(s.radius));
+      g.add(lighten(kiOrb(s.radius)));
       g.position.set(hero.pos.x, 1.2, hero.pos.z).addScaledVector(forward(hero.yaw), 1.2);
       scene.add(g);
       shots.push({ mesh: g, vel: forward(hero.yaw).multiplyScalar(s.speed), life: s.life, radius: s.radius, mult: s.mult, hostile: false, hitSet: new Set(), blast: s.blast, blastMult: s.blastMult, src: 'skill2' });
       fx.projectileWake(g,shots.at(-1).vel,s.radius,0xa5ed63);
-      fx.releaseWave(hero.pos,3,0xbfee75,.25);
+      if (glow) { glow.kiShot(hero.pos, forward(hero.yaw), g, s.life); jolt('heavy'); } else fx.releaseWave(hero.pos,3,0xbfee75,.25);
       audio.sfx('ki_shot');
     }
     if (hero.t >= s.dur) hero.state = 'free';
@@ -2812,10 +2817,10 @@ function updateHero(dt) {
         fx.groundFracture(hero.pos,s.radius,0xffb84b,hero.yaw,reducedBattleMotion.matches);
       }
       if(!reducedBattleMotion.matches)fx.burst(hero.pos,0xffdf91,16,useBraveQuake?7:9,.3,useBraveQuake?.15:.22);
-      game.shake = Math.max(game.shake, 0.8);
+      game.shake = Math.max(game.shake, 0.8); jolt('skill3');
       audio.sfx('boom');
       areaStrike(hero.pos, s.radius, s.mult, { kb: s.kb, launch: s.launch, stun: s.stun, heavy: true, src: 'skill3' });
-      game.hitstop = Math.max(game.hitstop, 0.1);
+      game.hitstop = Math.max(game.hitstop, feel ? 0.13 : 0.1);
     }
     if (hero.data.step === 1 && hero.t >= 0.46) {
       hero.data.step = 2;
@@ -2855,7 +2860,7 @@ function updateHero(dt) {
       const b = hero.pos.clone().addScaledVector(f, s.length);
       const hits = lineStrike(a, b, s.width, s.mult, { kb: 9, launch: 4, from: hero.pos, quiet: true, power: 'ult' });
       if (hits > 0 && hero.data.zapT <= 0) { hero.data.zapT = 0.18; audio.sfx('beam_hit'); } // 節流的能量 zap，取代每 tick 的拳擊音
-      game.shake = Math.max(game.shake, 0.3);
+      game.shake = Math.max(game.shake, 0.3); jolt('tick');
     }
     if (hero.t >= s.dur) {
       endUlt();
@@ -2870,7 +2875,7 @@ function updateHero(dt) {
         for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, r = rand(4, ARENA_RADIUS - 2); fx.pillar(new THREE.Vector3(hero.pos.x + Math.sin(a) * r, 0, hero.pos.z + Math.cos(a) * r), 1.4, 16, 0xe8ffc0, 0.7); }
         fx.burst(hero.pos, 0xc8ff8a, 60, 22, 0.6, 0.4);
       }
-      game.shake = 1.4; game.hitstop = Math.max(game.hitstop, 0.16);
+      game.shake = 1.4; game.hitstop = Math.max(game.hitstop, feel ? 0.2 : 0.16); jolt('final');
       audio.sfx('boom');
       popup(hero.pos, 3.2, '全．場．清．空', 'shout',hero.character||'brave');
       hero.state = 'free';
@@ -2913,8 +2918,8 @@ function updateShots(dt) {
       s.mesh.rotation.y += dt * 6;
       if (s.life <= 0 || out) {
         audio.sfx('ki_blast');
-        fx.releaseWave(s.mesh.position,s.blast,0xb9ff62,.4);
-        fx.burst(s.mesh.position, 0x9be564, 24, 10, 1, 0.3);
+        if (glow) { glow.kiBlast(s.mesh.position, s.blast); jolt('skill2'); game.hitstop = Math.max(game.hitstop, 0.1); }
+        else { fx.releaseWave(s.mesh.position,s.blast,0xb9ff62,.4); fx.burst(s.mesh.position, 0x9be564, 24, 10, 1, 0.3); }
         areaStrike(s.mesh.position, s.blast, s.blastMult, { kb: 10, launch: 8, heavy: true, power: 'skill' });
         s.life = 0;
       }
@@ -3349,6 +3354,7 @@ function snapStageCamera() {
 }
 
 function shakeCamera(dt) {
+  if (feel) { game.shake = Math.max(0, game.shake - dt * 1.7); feel.move(camera, game.shake, dt); return; }
   if (game.shake <= 0) return;
   game.shake = Math.max(0, game.shake - dt * 2.2);
   const s = matchMedia('(prefers-reduced-motion: reduce)').matches?0:game.shake * game.shake * 1.2;
@@ -3365,6 +3371,7 @@ function updateFollowCamera(dt) {
   camera.position.copy(view.position);
   shakeCamera(dt * 1.4);
   camera.lookAt(view.look.x, view.look.y, view.look.z);
+  feel?.tilt(camera, game.shake, view.fov);
   sun.position.copy(hallArt.sunFrom).multiplyScalar(34).add(hero.pos);
   sun.target.position.copy(hero.pos);
 }
@@ -3380,6 +3387,7 @@ function updateCamera(dt) {
   camera.position.copy(camTarget).addScaledVector(CAM_OFFSET, camera.aspect < 1 ? 1.25 : 1);
   shakeCamera(dt);
   camera.lookAt(camTarget.x, camTarget.y + stageFocusHeight, camTarget.z);
+  feel?.tilt(camera, game.shake, fov);
   sun.position.set(camTarget.x - 14, 26, camTarget.z + 10);
   sun.target.position.copy(camTarget);
 }

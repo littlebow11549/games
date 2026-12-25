@@ -1,7 +1,7 @@
 // 超勇氣波的立體光束：芯、流絲外鞘、螺旋細絲三層圓管加地面氣流，全部加色混合。
 // 本地 +Z 為前方。front 為光束前端、tail 為離手後的尾端（0–1，沿長度）。
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { ADD, noise } from './glow-fx.js?v=20261225ey';
+import { ADD, noise } from './glow-fx.js?v=20261225ez';
 
 const VERT = /* glsl */`
   uniform float radius, len, clock, swell;
@@ -58,7 +58,7 @@ export class CourageBeam extends THREE.Group {
     // 圓管改成繞 Z 軸；沿長度的位置由 uv.y 決定。
     const p = tube.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i), p.getZ(i), 0);
     const mat = (vertexShader, body, extra) => new THREE.ShaderMaterial({ ...ADD, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false, uniforms: { ...this.shared, ...extra }, vertexShader, fragmentShader: `${HEAD}\nvoid main() {${body}}` });
-    for (const [k, r] of [['core', .45], ['sheath', 1.02], ['helix', 1.5]]) this.add(new THREE.Mesh(tube, mat(VERT, LAYERS[k], { radius: { value: r } })));
+    for (const [k, r] of [['core', .8], ['sheath', 2], ['helix', 3]]) this.add(new THREE.Mesh(tube, mat(VERT, LAYERS[k], { radius: { value: r } })));
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat(FLOOR_VERT, FLOOR)); floor.position.y = -1.02; this.add(floor);
     for (const m of this.children) { m.frustumCulled = false; m.renderOrder = 7; }
   }
@@ -67,6 +67,6 @@ export class CourageBeam extends THREE.Group {
     const u = this.shared, out = Math.max(0, (t - dur * .88) / (dur * .12));
     u.clock.value = calm ? .4 : t; u.front.value = Math.min(1.1, t / .2 * 1.1); u.tail.value = out * out * 1.05 - (out ? 0 : .11);
     const grow = Math.min(1, t / .3), punch = 1 + .35 * Math.exp(-(((t - .3) / .09) ** 2));
-    u.swell.value = (.22 + .78 * grow * grow) * (calm ? 1 : punch * (1 + .03 * Math.sin(t * 43)));
+    u.swell.value = (.22 + .78 * grow * grow) * (calm ? 1 : punch * (1 + .5 * (t / dur) ** 1.5) * (1 + .03 * Math.sin(t * 43)));
   }
 }

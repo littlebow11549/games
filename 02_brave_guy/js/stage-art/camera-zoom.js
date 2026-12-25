@@ -1,4 +1,4 @@
-  import { t } from '../i18n.js?v=20261225ey';
+  import { t } from '../i18n.js?v=20261225ez';
   const MIN_ZOOM = 0.85, MAX_ZOOM = 1.75, DEFAULT_ZOOM = 1;
   export function enableCameraZoom(g) {
     const canvas = document.getElementById('scene');

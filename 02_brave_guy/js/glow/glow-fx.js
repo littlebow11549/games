@@ -4,10 +4,10 @@
 // 因此技能與大招爆發時先壓暗場景（dim），再疊上光。
 import * as THREE from '../../vendor/three/three.module.min.js';
 
-export const GLOW = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14, POOL: 15 };
+export const GLOW = { FLAME: 0, SMOKE: 1, STAR: 2, SHARD: 3, FEATHER: 4, BOLT: 5, RING: 6, CRACK: 7, SLASH: 8, LANCE: 9, SPLASH: 10, TAIL: 11, SIGIL: 12, CREST: 13, BEAM: 14, POOL: 15, HIT: 16 };
 const MODE = { FACE: 0, FLOOR: 1, AXIS: 2, WALL: 3 };
 const FLOOR_LOOK = new Set([GLOW.RING, GLOW.CRACK, GLOW.SIGIL, GLOW.POOL]);
-const CAP = 360, TAU = Math.PI * 2;
+const CAP = 480, TAU = Math.PI * 2;
 
 // 墨線、暗部、中間色、亮部。白芯共用。
 const PALETTES = {
@@ -58,6 +58,18 @@ export function noise() {
   return noiseMap;
 }
 
+let sheet;
+function hitSheet() {
+  if (sheet) return sheet;
+  sheet = new THREE.Texture(); // 圖檔到齊前是空的，加色下等於看不見
+  if (typeof document !== 'undefined') {
+    const img = new Image(); img.onload = () => { sheet.image = img; sheet.needsUpdate = true; };
+    img.src = new URL('../../assets/runtime/pic/fx/brave_guy_fx02_glow_hits_6x5.webp', import.meta.url).href;
+  }
+  sheet.minFilter = sheet.magFilter = THREE.LinearFilter; sheet.generateMipmaps = false;
+  return sheet;
+}
+
 const VERTEX = /* glsl */`
   attribute vec4 iPos;   // xyz、旋轉
   attribute vec4 iDir;   // 方向或軸向、傾斜
@@ -72,6 +84,8 @@ const VERTEX = /* glsl */`
     q = position.xy; look = iLook; misc = iMisc;
     int k = int(iLook.w + .5) * 4;
     c0 = pal[k]; c1 = pal[k+1]; c2 = pal[k+2]; c3 = pal[k+3];
+    // 爆擊貼圖貼近鏡頭時淡掉，才不會整片蓋住主角。
+    if (iLook.x > 15.5) misc.y *= smoothstep(4., 10., distance(cameraPosition, iPos.xyz) - iForm.x*.5);
     vec3 world;
     if (iForm.z < .5) {
       float c = cos(iPos.w), s = sin(iPos.w);
@@ -100,7 +114,7 @@ const VERTEX = /* glsl */`
 
 const FRAGMENT = /* glsl */`
   precision highp float;
-  uniform sampler2D tex;
+  uniform sampler2D tex, hits;
   uniform float gain;
   varying vec2 q;
   flat varying vec4 look, misc;
@@ -328,6 +342,12 @@ const FRAGMENT = /* glsl */`
       vec3 c = c1*.55 + c2*.3*smoothstep(.45, .7, flow) + c3*.34*smoothstep(.66, .74, flow) + vec3(.8, .97, 1.)*.85*lip;
       o = vec4((c*s + c1*.32*exp(min(0., h)*15.)*(1.-smoothstep(-w, w, h))*foot) * (1.-smoothstep(.6, 1., p)), 0.);
     }
+    if (type == 16) { // 爆擊貼圖：misc.x 為列，影格之間交疊播放
+      float t = min(p*6., 5.999), i = floor(t); vec2 uv = clamp(q*.5+.5, .006, .994);
+      vec2 at = vec2(uv.x, 4. - misc.x + uv.y), s = vec2(1./6., .2);
+      vec3 a_ = texture2D(hits, (at + vec2(i, 0.))*s).rgb, b_ = texture2D(hits, (at + vec2(min(i+1., 5.), 0.))*s).rgb;
+      o = vec4(mix(a_, b_, smoothstep(.35, 1., t-i)) * misc.y * (1.-smoothstep(.82, 1., p)), 0.);
+    }
     o *= edge;
     if (max(o.r, max(o.g, o.b)) < .008) discard;
     gl_FragColor = vec4(o.rgb * gain, 0.);
@@ -348,7 +368,7 @@ export class GlowFx {
     geo.instanceCount = 0;
     const pal = Object.values(PALETTES).flat().map((c) => { const n = parseInt(c.slice(1), 16); return new THREE.Vector3((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); });
     this.mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { gain: { value: 1 }, tex: { value: noise() }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
+      uniforms: { gain: { value: 1 }, tex: { value: noise() }, hits: { value: hitSheet() }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
       ...ADD, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false,
     }));
     this.mesh.name = 'GlowFx'; this.mesh.frustumCulled = false; this.mesh.renderOrder = 6; this.mesh.visible = false;
@@ -360,9 +380,26 @@ export class GlowFx {
     }));
     this.shade.name = 'GlowShade'; this.shade.frustumCulled = false; this.shade.renderOrder = 5; this.shade.visible = false;
     this.dims = []; scene.add(this.shade);
+    // 速度線：全畫面的放射細線，匯聚到 at 的投影點，每秒換 14 次。
+    this.rays = new THREE.Mesh(this.shade.geometry, new THREE.ShaderMaterial({
+      uniforms: { at: { value: new THREE.Vector3() }, k: { value: 0 }, beat: { value: 0 }, warm: { value: new THREE.Color() }, inner: { value: .4 }, flash: { value: 0 } }, ...ADD, depthTest: false, toneMapped: false,
+      vertexShader: 'uniform vec3 at; varying vec2 d, e; void main(){ e = position.xy; vec4 c = projectionMatrix*viewMatrix*vec4(at,1.); vec2 m = clamp(c.xy/max(.01,c.w), -.7, .7); float asp = projectionMatrix[1][1]/projectionMatrix[0][0]; d = (position.xy - m)*vec2(asp,1.)/max(.62, min(asp,1.)); gl_Position = vec4(position.xy,0.,1.); }',
+      fragmentShader: `uniform float k, beat, inner, flash; uniform vec3 warm; varying vec2 d, e;
+        float h(float n){ return fract(sin(n*91.7 + beat*13.1)*43758.5453); }
+        float fan(float a, float n, float r, float w){ float u = a*n, i = floor(u), f = abs(fract(u)-.5), s = h(i+n), from = inner + s*.55, px = max(w*(.35+.65*h(i+7.)), fwidth(a)*n);
+          // 針形：靠近中心收成尖，往畫面外變粗。
+          float grow = smoothstep(from, from+.9, r); return step(.42, h(i+3.)) * (1.-smoothstep(px*grow*.5, px*grow+.004, f)) * smoothstep(from, from+.25, r); }
+        void main(){ float r = length(d), a = atan(d.y, d.x)/6.2831853 + .5;
+          float l = fan(a, 90., r, .16)*.8 + fan(a, 170., r, .12)*.5;
+          float rim = pow(clamp(max(abs(e.x), abs(e.y)), 0., 1.), 3.); // 邊緣亮、中央幾乎不蓋人物
+          gl_FragColor = vec4((warm*.75 + .2)*l*k + mix(vec3(1.,.36,.06), vec3(1.,.85,.55), flash*.4)*flash*(rim*.55 + .07), 0.); }`,
+    }));
+    this.rays.name = 'SpeedLines'; this.rays.frustumCulled = false; this.rays.renderOrder = 8; this.rays.visible = false; this.focus = null; this.flash = 0; scene.add(this.rays);
   }
   /** 壓暗場景：level 為最深程度，hold 秒後淡回。 */
   dim(level, hold = .12, fade = .3) { if (!this.reduce()) this.dims.push({ level, hold, fade, age: 0 }); }
+  /** 速度線：at 為匯聚點（可為會動的物件），level 為亮度，hold 秒後淡出。 */
+  speed(at, level, hold, o = {}) { if (!this.reduce()) this.focus = { at, level, hold, fade: o.fade ?? .22, age: 0, y: o.y ?? 1.2, tint: o.tint ?? '#ff9a1c', inner: o.inner ?? .42 }; }
   rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   span(a, b) { return a + (b - a) * this.rnd(); }
 
@@ -393,6 +430,15 @@ export class GlowFx {
       dark = Math.max(dark, d.level * Math.min(1, d.age / .05) * (1 - Math.min(1, Math.max(0, t)) ** 2)); return t < 1;
     });
     this.shade.material.uniforms.k.value = dark; this.shade.visible = dark > .01;
+    const f0 = this.focus, u = this.rays.material.uniforms;
+    if (f0) {
+      f0.age += dt; const out = 1 - Math.max(0, f0.age - f0.hold) / f0.fade;
+      u.at.value.set(f0.at.x, f0.y, f0.at.z); u.k.value = f0.level * Math.min(1, f0.age / .05) * Math.max(0, out); u.beat.value = Math.floor(this.clock * 14); u.warm.value.set(f0.tint); u.inner.value = f0.inner;
+      if (out <= 0) this.focus = null;
+    }
+    this.flash *= Math.exp(-dt * 12); if (this.flash < .02) this.flash = 0;
+    u.flash.value = this.flash; if (!this.focus) u.k.value = 0;
+    this.rays.visible = !!this.focus || this.flash > 0;
     let n = 0;
     const { iPos, iDir, iForm, iLook, iMisc } = this.attr;
     this.fields = this.fields.filter((f) => {
@@ -433,7 +479,7 @@ export class GlowFx {
   }
   /** 持續特效：每 every 秒呼叫一次 emit，直到 life 結束或 on.gone。 */
   field(o) { const f = { age: 0, next: 0, every: .1, life: 1, on: null, ...o }; if (this.fields.length < 12) this.fields.push(f); return f; }
-  clear() { this.items.length = this.fields.length = 0; this.dims.length = 0; this.update(0); }
+  clear() { this.items.length = this.fields.length = 0; this.dims.length = 0; this.focus = null; this.flash = 0; this.update(0); }
 
   // ---------- 共用組件 ----------
   sparks(pal, x, y, z, n, speed, o = {}) {

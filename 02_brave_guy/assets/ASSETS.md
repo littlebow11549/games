@@ -406,6 +406,7 @@ minimap_sheet外框、敵人三種與主角箭頭已經js/minimap-art.js接入�
 
 ### 2026-11-18 街機命中8格動效（已接入）
 - `source/pic/fx/brave_guy_fx01_fx_hit_arcade_8f.png`：1774×887 RGBA透明PNG，4欄×2列，原生解析度不重採樣。按等分UV取8格，40fps／0.2秒。
+- `runtime/pic/fx/brave_guy_fx02_glow_hits_6x5.webp`：1152×960 黑底 RGB（加色疊加，黑即透明），6 欄×5 列、每格 192px。列 0–2 為無盡之戰巨靈戰橘紅爆擊三種角度，列 3 碎光圈、列 4 十字環；由 `tools/build-glow-hits.py` 從 `03_endless_war/assets/runtime/pic/fx/` 既有檔案重組。只在 `?fx=new` 使用。
 - 一般命中與重擊／暴擊共用圖集但尺寸不同；未命中、無敵、護盾與已死亡目標不播放此命中火花。格擋不套用此火花。
 - 預覽：`../hit-effect-preview.html`；接入：`../js/fx.js`、`../js/main.js`。
 
