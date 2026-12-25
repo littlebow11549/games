@@ -115,3 +115,7 @@
 首批依序11首均成功。下載額度 11→0，生成點9329、Visuals599未變，不代購。母檔 48kHz、16-bit、立體聲 FLAC，共125,907,486 bytes，與原WAV解碼後 PCM SHA256逐樣本一致，未剪輯、調音量、重取樣或覆蓋正式檔。bgm_brave B 下載前以 Suno 全曲聆聽 0:00–1:37 再確認無可辨真人聲、吟唱、人聲切片（信心中等，先前聆聽亦未辨識真人聲），故照原順序下載、不挪用第二批名額。Git 提交 `65f84095f7320d6b49e3ff727929f0948690ae13` 11個FLAC及 `music/download_batch1_qa.json` 共12新檔，遠端逐項讀回核對原始檔名。`music/takes.json` 更新已下載母檔及sha對應 `db39a46`。第二批24首尚未下載、等隊長儲值；1-2籃球場及一般魔王維持先不下載。Claude 可讀第一批母檔與QA進行後續剪輯、循環及預覽版接入。
 
 2026-12-26 00:54 使用者最新決定「儲值太貴了 等下個月吧」「能上的先上」。不再儲值，第二批24首延至 Suno 自然續期（帳戶目前顯示 2027-01-11 13:16 台灣時間，屆時再核對下載額度）。先處理已下載11首可用版本的循環、響度、編碼和接入；維持原稿不動，缺額的其他曲與未下載音效保留現行正式檔，不重生、不新增付費。
+
+
+## 先上可用配樂（2026-12-26 01:03）
+依最新指示「能上的先上」，先完成 11 首母檔的響度／峰值／格式／起音／循環候選測試，不改原始 FLAC。8 首相似度較高的循環候選（9槽，包括1-1及 bgm_battle備援共用）已發布到預覽 manifest `02_brave_guy/assets/manifest_ar093_batch1_preview.json`，commit `19ac052efb5242116775a0616e0acdcbe0aea001`，16個OGG／MP3檔、預覽manifest、QA與mapping共19新增檔。候選：標題、1-1、勇氣爆發、黑森林、佛賴弟王、錢大姐、藍教頭、特大隻悶幹譙。三首宿舍、冠老闆、劇情對話循環音樂接點仍不確定，保留舊曲；所有未下載槽位及音效也保持既有狀態。所有11首測量符合 -13±1 LUFS、≤-1dBTP、48k stereo及首音≤20ms；8首OGG與MP3均通過自動數值QA，尚需實際三次循環聆聽確認音樂接點，不宣稱耳聽已驗證。原正式 `assets/manifest.json` SHA c0390d1 不變，不改程式、模型、玩法、原始音檔或扣點。[預覽試玩](https://littlebow11549.github.io/games/02_brave_guy/play.html?manifest=assets%2Fmanifest_ar093_batch1_preview.json&dev=all)；Claude 接手以 `assets/records/ar093_batch1_runtime_qa.json` 和 `ar093_batch1_runtime_mapping.json` 驗實機三循環後再照使用者認可接正式預設。第二批待2027-01-11方案自然更新，不儲值。
