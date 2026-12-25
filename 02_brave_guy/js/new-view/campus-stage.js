@@ -3,11 +3,11 @@
 import * as T from '../../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../../vendor/three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from '../../vendor/three/addons/utils/BufferGeometryUtils.js';
-import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225gc';
-import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261225gc';
-import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261225gc';
-import {dressFx,fxSamples} from './campus-fx.js?v=20261225gc';
-import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225gc';
+import {campusLayout,mapPoint,routeRings,bellBase} from '../stage-art/campus-route-layout.js?v=20261225it';
+import {makeCampusEncounters} from '../stage-art/route-data.js?v=20261225it';
+import {rng,inRing,normals,strip,dark,shapeOf,cards,barkTexture,bush,cherryTree,greenTree} from './stage-kit.js?v=20261225it';
+import {dressFx,fxSamples} from './campus-fx.js?v=20261225it';
+import {shared,resetShared,SUN,propMaterial,groundMaterial,waterMaterial,skyMaterial} from './campus-material.js?v=20261225it';
 
 const base=new URL('../../assets/runtime/stage-art/campus-view/',import.meta.url);
 const url=f=>new URL(f,base).href;

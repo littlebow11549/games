@@ -1,7 +1,7 @@
 // Combat effects for an eye-level camera. Everything that used to lie flat on the ground now has
 // height, and warnings keep their exact ground outline while a low curtain marks the edge.
 import * as T from '../../vendor/three/three.module.min.js';
-import {dressGlow} from '../glow/glow-dress.js?v=20261225gc';
+import {dressGlow} from '../glow/glow-dress.js?v=20261225it';
 
 const noise=`
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}

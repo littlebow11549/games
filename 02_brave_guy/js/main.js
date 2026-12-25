@@ -1,16 +1,16 @@
-import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225gc';
-import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225gc';
-import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225gc';
-import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225gc';
-import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225gc';
-import {makeEnemySeparation} from './crowd-separation.js?v=20261225gc';
-import {bossHealthRows} from './boss-health.js?v=20261225gc';
-import {showSupportBubble} from './support-bubble.js?v=20261225gc';
-import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225gc';
-import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261225gc';
-import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261225gc';
-import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261225gc';
-import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261225gc';
+import {makeRouteRibbon,routeRibbonPoints} from './route-ribbon.js?v=20261225it';
+import {musouDamageScale,musouWaveCount,musouWaveSupply,musouSquadPoint} from './musou-balance.js?v=20261225it';
+import {palmLabelFor,palmTitleFor} from './palm-art.js?v=20261225it';
+import {PUSH_PALM,palmTarget} from './push-palm.js?v=20261225it';
+import {makeCrowdVisualBudget,makeCrowdResolution,makeWaveLoad,waveSupply,needsChaseSight} from './crowd-visual-budget.js?v=20261225it';
+import {makeEnemySeparation} from './crowd-separation.js?v=20261225it';
+import {bossHealthRows} from './boss-health.js?v=20261225it';
+import {showSupportBubble} from './support-bubble.js?v=20261225it';
+import {enableCameraZoom} from './stage-art/camera-zoom.js?v=20261225it';
+import {createFollowCamera,stickToWorld,enableLook} from './new-view/follow-camera.js?v=20261225it';
+import {createEdgeThreats,unseenThreats} from './new-view/edge-threats.js?v=20261225it';
+import {makeStoryMaze} from './stage-art/story-maze-engine.js?v=20261225it';
+import {paintCampusRadar} from './stage-art/campus-radar.js?v=20261225it';
 const useBraveQuake=new URLSearchParams(location.search).get('vfx')!=='legacy';
 // The approved update is the default. Keep an explicit no-storage comparison switch.
 const motionRoutePreview = new URLSearchParams(location.search).get('polish') !== '0';
@@ -19,64 +19,64 @@ const musouPreview = motionRoutePreview && new URLSearchParams(location.search).
 let stagePack=null;
 async function prepareScene(id){
   const pack=id==='1-1'
-    ? await (await import('./new-view/campus-stage.js?v=20261225gc')).prepareCampusView({renderer,quality:Q()})
-    : await (await import('./new-view/eye-stage.js?v=20261225gc')).prepareEyeStage(id,{renderer,quality:Q()});
+    ? await (await import('./new-view/campus-stage.js?v=20261225it')).prepareCampusView({renderer,quality:Q()})
+    : await (await import('./new-view/eye-stage.js?v=20261225it')).prepareEyeStage(id,{renderer,quality:Q()});
   stagePack={id,pack};
 }
-import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225gc';
-import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225gc';
-import { angelText } from './angel-language.js?v=20261225gc';
-import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225gc';
-import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225gc';
-import { createFieldItems } from './field-items.js?v=20261225gc';
-import { prepareItems } from './item-models.js?v=20261225gc';
-import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261225gc';
-import { createGuestCombat } from './guest-combat.js?v=20261225gc';
-import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225gc';
-import { makeBurstAura } from './burst-aura.js?v=20261225gc';
-import { findDeadEnds } from './dead-ends.js?v=20261225gc';
-import { placeSpeech } from './speech-layout.js?v=20261225gc';
-import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225gc';
-import { createSecretToggle } from './secret-toggle.js?v=20261225gc';
-import { createJourneyRestart } from './journey-restart.js?v=20261225gc';
-import { createCoach } from './coach.js?v=20261225gc';
-import { createProgressReset } from './progress-reset.js?v=20261225gc';
-import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225gc';
+import { applyCharacterArt, applyCharacterSpeech, characterSkillTitle } from './character-art.js?v=20261225it';
+import { createPuaProjectile, disposeProjectileMaterial } from './pua-projectile.js?v=20261225it';
+import { angelText } from './angel-language.js?v=20261225it';
+import { createNightmareBossSkills } from './nightmare-boss-skills.js?v=20261225it';
+import { ROSTER, createRosterPicker, characterUnlocked, createUnlockNotice } from './playable-roster.js?v=20261225it';
+import { createFieldItems } from './field-items.js?v=20261225it';
+import { prepareItems } from './item-models.js?v=20261225it';
+import { BOND, createBond, chooseAssist, bestHeading } from './companion-assist.js?v=20261225it';
+import { createGuestCombat } from './guest-combat.js?v=20261225it';
+import { prepareNightmareSpirit, nightmareSpiritIsReady, setNightmareSpiritHeight } from './nightmare-drone-art.js?v=20261225it';
+import { makeBurstAura } from './burst-aura.js?v=20261225it';
+import { findDeadEnds } from './dead-ends.js?v=20261225it';
+import { placeSpeech } from './speech-layout.js?v=20261225it';
+import { speechSlotFree, heroRect, bubbleRect } from './speech-spacing.js?v=20261225it';
+import { createSecretToggle } from './secret-toggle.js?v=20261225it';
+import { createJourneyRestart } from './journey-restart.js?v=20261225it';
+import { createCoach } from './coach.js?v=20261225it';
+import { createProgressReset } from './progress-reset.js?v=20261225it';
+import { preloadImages, prepareGameplay, gameplayIsReady, waitForArtwork, preloadLanguage, warmCharacterTitles } from './loading.js?v=20261225it';
 // 勇氣超人 遊戲底層：關卡流程（14 關）、兩種型態、四條計量、拳頭與氣功、變身、守關者招式庫、三層死亡保險。
 // 規格見 DESIGN.md；關卡與對白在 story.js，正式介面/過場素材由美術層接入。
-import { RunRecords, formatTime, words } from './run-records.js?v=20261225gc';
-import { disposeOwned } from './dispose-owned.js?v=20261225gc';
+import { RunRecords, formatTime, words } from './run-records.js?v=20261225it';
+import { disposeOwned } from './dispose-owned.js?v=20261225it';
 import * as THREE from '../vendor/three/three.module.min.js';
-import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225gc';
-import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225gc';
-import { punchTiming } from './protagonist-punch.js?v=20261225gc';
-import { createVisual, loadModel } from './visuals.js?v=20261225gc';
-import { createActorShadows } from './actor-shadows.js?v=20261225gc';
-import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225gc';
-import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225gc';
-import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225gc';
-import {beamInk,kiOrb} from './attack-art.js?v=20261225gc';
-import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225gc';
-import { lighten } from './glow/blend.js?v=20261225gc';
-import { ImpactFeel } from './glow/impact-feel.js?v=20261225gc';
-import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261225gc';
-import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261225gc';
-import { Fx } from './fx.js?v=20261225gc';
-import { revealMobHealth } from './battle-readability.js?v=20261225gc';
-import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225gc';
-import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225gc';
-import { createCinematics } from './cinematics.js?v=20261225gc';
-import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225gc';
-import { createOpening } from './opening.js?v=20261225gc';
-import { createMenuMotion } from './menu-motion.js?v=20261225gc';
-import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225gc';
-import { Input, lockViewport } from './input.js?v=20261225gc';
-import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225gc';
-import { GameAudio } from './audio.js?v=20261225gc';
-import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225gc';
-import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225gc';
-import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225gc';
-import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225gc';
+import { buildWorld, ARENA_RADIUS } from './world.js?v=20261225it';
+import { advancePlayerStride, turnPlayer, followPlayerInput } from './player-locomotion.js?v=20261225it';
+import { punchTiming } from './protagonist-punch.js?v=20261225it';
+import { createVisual, loadModel } from './visuals.js?v=20261225it';
+import { createActorShadows } from './actor-shadows.js?v=20261225it';
+import { GANQIAO_MODELS, ganqiaoStageModels, ganqiaoMove, ganqiaoAttackDuration } from './ganqiao-motion.js?v=20261225it';
+import { folaidiNeeded, folaidiMove, folaidiSpawn } from './folaidi-motion.js?v=20261225it';
+import { jiasenModels, jiasenMove, jiasenAttackTime, buildJiamangPan } from './jiasen-motion.js?v=20261225it';
+import {beamInk,kiOrb} from './attack-art.js?v=20261225it';
+import {breathShot,advanceBreath,disposeBreath} from './energy-art.js?v=20261225it';
+import { lighten } from './glow/blend.js?v=20261225it';
+import { ImpactFeel } from './glow/impact-feel.js?v=20261225it';
+import { GuestArts, HOLD } from './glow/guest-arts.js?v=20261225it';
+import { CourageArts, glowOn } from './glow/courage-arts.js?v=20261225it';
+import { Fx } from './fx.js?v=20261225it';
+import { revealMobHealth } from './battle-readability.js?v=20261225it';
+import {queueEnding,creditEnding,restoreEnding} from './ending-save.js?v=20261225it';
+import { setSystemArt, updateCombo, decorateSystemUI, burstMeter } from './system-art.js?v=20261225it';
+import { createCinematics } from './cinematics.js?v=20261225it';
+import { createOrientationGate, handheldViewport } from './orientation-gate.js?v=20261225it';
+import { createOpening } from './opening.js?v=20261225it';
+import { createMenuMotion } from './menu-motion.js?v=20261225it';
+import { nextLockTarget, lockCandidates, isLockTarget, directionalLockTarget } from './targeting.js?v=20261225it';
+import { Input, lockViewport } from './input.js?v=20261225it';
+import { createTransformArt, TRANSFORM_SFX } from './transform-art.js?v=20261225it';
+import { GameAudio } from './audio.js?v=20261225it';
+import { STAGES, MAP_NAMES, FIRST_TRANSFORM, abilitiesFor } from './story.js?v=20261225it';
+import { t, tf, lang, nextLang, setLang, applyStatic } from './i18n.js?v=20261225it';
+import { moveEnemyStride, finishEnemyStride, turnEnemyFacing } from './enemy-stride.js?v=20261225it';
+import { drawMinimapSprite, minimapArtReady } from './minimap-art.js?v=20261225it';
 
 // ---------- 數值表（調手感改這裡；基準值出自 DESIGN.md 4.8） ----------
 
@@ -958,7 +958,7 @@ function say(key, force = false) {
 }
 
 const ACTION_PANEL = document.querySelector('.actions');
-const ACT_BUTTONS = [...document.querySelectorAll('.act[data-action]')]; // 每幀都要用，先查好
+const ACT_BUTTONS = [...document.querySelectorAll('.act[data-action]:not(.item)')]; // 道具鍵自己管理；每幀都要用，先查好
 
 function textIfChanged(id, value) { const el=$(id), text=String(value); if(el.textContent!==text)el.textContent=text; }
 function attrIfChanged(el,name,value){if(el.getAttribute(name)!==String(value))el.setAttribute(name,value);}

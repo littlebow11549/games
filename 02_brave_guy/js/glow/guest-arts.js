@@ -1,6 +1,6 @@
 // 小天使與惡夢超人招式的發光編排。傷害、範圍與時間都由 guest-combat.js 決定，這裡只畫。
-import { GLOW } from './glow-fx.js?v=20261225gc';
-import { TIERS } from './courage-arts.js?v=20261225gc';
+import { GLOW } from './glow-fx.js?v=20261225it';
+import { TIERS } from './courage-arts.js?v=20261225it';
 
 const TAU = Math.PI * 2, GOLD = 2.39996;
 /** 命中停格秒數，逐級加長。持續型大招的過程只震動不停格，否則會把招式時間拉長。 */

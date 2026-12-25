@@ -1,6 +1,6 @@
 // 王之嘴炮的門：細絲光環與暗紫旋渦，取代實心圓環。貼圖只畫一次、全部的門共用。
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { ADD, noise } from './glow-fx.js?v=20261225gc';
+import { ADD, noise } from './glow-fx.js?v=20261225it';
 
 const FRAG = /* glsl */`
   uniform sampler2D tex; uniform float clock; varying vec2 st;

@@ -1,11 +1,11 @@
-import {createEnemyFooting} from './enemy-footing.js?v=20261225gc';
-import {buildPlayerGait} from './player-gait.js?v=20261225gc';
-import {performances,performanceClip} from './actor-performance.js?v=20261225gc';
-import {ActorInk} from './actor-ink.js?v=20261225gc';
-import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261225gc';
-import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261225gc';
-import { buildJiamangPan } from './jiasen-motion.js?v=20261225gc';
-import { buildFolaidiBed } from './folaidi-motion.js?v=20261225gc';
+import {createEnemyFooting} from './enemy-footing.js?v=20261225it';
+import {buildPlayerGait} from './player-gait.js?v=20261225it';
+import {performances,performanceClip} from './actor-performance.js?v=20261225it';
+import {ActorInk} from './actor-ink.js?v=20261225it';
+import {combatClip,hasAttackVariant} from './combat-motion.js?v=20261225it';
+import {polishPunchClip, punchTiming} from './protagonist-punch.js?v=20261225it';
+import { buildJiamangPan } from './jiasen-motion.js?v=20261225it';
+import { buildFolaidiBed } from './folaidi-motion.js?v=20261225it';
 import {applyBraveToon} from './stage-art/brave-toon.js';
 // 角色外觀層。兩種實作共用同一介面：
 //   root（THREE.Group，原點在腳底、面向 +Z）、play(state)、update(dt)、flash()

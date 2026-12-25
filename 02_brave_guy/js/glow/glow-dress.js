@@ -1,6 +1,6 @@
 // 把 Fx 的共用畫法換成加色版本；半徑、時間與命中判定仍由呼叫端決定。
-import { GLOW } from './glow-fx.js?v=20261225gc';
-import { lighten } from './blend.js?v=20261225gc';
+import { GLOW } from './glow-fx.js?v=20261225it';
+import { lighten } from './blend.js?v=20261225it';
 
 const TAU = Math.PI * 2;
 export function palOf(color) {
