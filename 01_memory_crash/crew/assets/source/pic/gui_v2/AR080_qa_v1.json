@@ -1,0 +1,104 @@
+{
+  "note": "Visual proposal, not runtime screenshots. Reviewed board.",
+  "board": "3 columns x 2 rows",
+  "protected_grid_checks": [
+    {
+      "equal": true,
+      "reference": "SHA256=76f32b43697177f776f74cadd041396e84ec143b408bf95fdd3de8421ca43e0d",
+      "final": "SHA256=76f32b43697177f776f74cadd041396e84ec143b408bf95fdd3de8421ca43e0d",
+      "page": "03"
+    },
+    {
+      "equal": true,
+      "reference": "SHA256=c28695bbcc413106eb2460b3d425579420b2eee033a0b20da44c6891ffef2a4c",
+      "final": "SHA256=c28695bbcc413106eb2460b3d425579420b2eee033a0b20da44c6891ffef2a4c",
+      "page": "04"
+    },
+    {
+      "equal": true,
+      "reference": "SHA256=03d89827156271d20ca4a7dc38ac5ac5b070d0524aa1dc499fbabac2fe05cb32",
+      "final": "SHA256=03d89827156271d20ca4a7dc38ac5ac5b070d0524aa1dc499fbabac2fe05cb32",
+      "page": "05"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_01.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "F6B1DD955A74EF0E595B9ECCC5DC992F83CCD9EF781E38BF438D3A47F0A71A28"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_02.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "DAA4BBD94D652163DC4B75FAD4C75E413C4EA7812DA953E331214F14ABDCC0C4"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_03.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "C0FEC7EBED79DCB47A9A37CFE1C4B66B1535B5D2635EECDFEACBA3D306F45CE3"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_04.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "AD314D9EB647CAE839EE42783A28AA34F43DC2629B35334BB5FC7BADD76D22C9"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_05.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "9E266A23786A33DA16E040310470ED2C80D29F91277416C61DC2A0C33705B63A"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_06.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "92E53F4065BB13B3A477FA8E843E0E2B334188CAD9F94FA18E1CDF36BB04087E"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/pug-crew_gui_board_v1.png",
+      "width": 1500,
+      "height": 2076,
+      "sha256": "B5D7A597CD3CDFEDBFEEE7B206C06AA36938A4AD27EFCBC5288B5F8FC1407E11"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_01_native.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "150051B8D1AA4EE4793D8BC0C3CBCCD203F853EDDACEEA25B33518D6204F2209"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_02_native.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "3EB86C1D063AB524165F6EE91A1B0AB2F9D7271D490A89704DC76C979C280584"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_03_native.png",
+      "width": 977,
+      "height": 1610,
+      "sha256": "ABCCCD5836D78BE8AB9433AF5AAB99691C926321B32DA23F46215D4C17B67194"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_04_native.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "8936223FD0107A66D0FB96C1D3F54381B2F95024CBBCFF86278B03CE740ED2D5"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_05_native.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "57C9291EA01F9F1188246A3969FDD71831367B3F8AC3D33917761183ABF51D6B"
+    },
+    {
+      "file": "01_memory_crash/crew/assets/source/pic/gui_v2/ar080-native/pug-crew_gui_06_native.png",
+      "width": 853,
+      "height": 1844,
+      "sha256": "01A409CFBD8E3DB884ACB421DD2F004522BC879F9056AAB9E0960EBEBB514CF6"
+    }
+  ]
+}
