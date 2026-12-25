@@ -333,7 +333,7 @@ export const STAGES = [
   },
   {
     id: '3-3', map: 3, name: '會議室', sub: '無限會議', theme: 'meeting', form: 'worker',
-    waves: [{ jiamang: 8, kaban: 6 }], boss: 'lanMgr', grant: 'skill3', grantName: '氣功震地',
+    waves: [{ jiamang: 5, kaban: 4 }], boss: 'lanMgr', grant: 'skill3', grantName: '氣功震地',
     rules: {},
     intro: [
       [H, '尚可、尚可、尚可……'],

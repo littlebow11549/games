@@ -1,6 +1,6 @@
 // 語系切換。中文原文就是鍵：t('中文') 在英文語系下回傳翻譯，找不到就回傳原文。
-import EN from './lang_en.js?v=20261224assets';
-import JA from './lang_ja.js?v=20261224assets';
+import EN from './lang_en.js?v=20261225qa';
+import JA from './lang_ja.js?v=20261225qa';
 
 const KEY = 'braveguy.lang';
 const DICTS = { en: EN, ja: JA };
@@ -13,6 +13,8 @@ function initial() {
   return 'zh-Hant'; // 預設中文；玩家自己切換後會記住
 }
 export let lang = initial();
+// Opened from the game hub: the hub owns the language, so the in-game switch is shown but locked.
+export const hubLang = new URLSearchParams(location.search).get('from') === 'game-center';
 
 export function t(text) {
   const d = DICTS[lang];
@@ -27,6 +29,7 @@ export function applyStatic() {
   document.documentElement.lang = lang;
   document.title = t('勇氣超人') + ' · Brave Guy';
   for(const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label',t(el.dataset.i18nAria));
+  for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   for (const el of document.querySelectorAll('[data-i18n-key]')) el.dataset.key = t(el.dataset.i18nKey);
   // 語系鍵：兩種語言並排，目前的那個亮起來；點一下換成另一個
@@ -40,6 +43,7 @@ export function applyStatic() {
       chip.classList.toggle('on', code === lang);
       el.append(chip);
     }
+    el.disabled = hubLang;
     el.setAttribute('aria-label', 'Language / 語言');
   }
 }

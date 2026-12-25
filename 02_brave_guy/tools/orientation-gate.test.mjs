@@ -9,9 +9,11 @@ test('only mobile landscape outside active combat needs the rotate screen', () =
   }
   assert.equal(needsPortrait({ ...state, phase: 'playing' }), false);
   assert.equal(needsPortrait({ ...state, phase: 'ending' }), false);
-  for (const key of ['paused', 'opening', 'cinematic', 'menu']) {
+  for (const key of ['opening', 'cinematic', 'menu']) {
     assert.equal(needsPortrait({ ...state, phase: 'playing', [key]: true }), true, key);
   }
+  // The pause menu fits landscape, so pausing a landscape battle must not demand a rotation.
+  assert.equal(needsPortrait({ ...state, phase: 'playing', paused: true }), false);
   assert.equal(needsPortrait({ ...state, landscape: false, phase: 'cinematic' }), false);
   assert.equal(needsPortrait({ ...state, handheld: false, phase: 'ready' }), false);
 });

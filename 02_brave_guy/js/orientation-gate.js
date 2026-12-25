@@ -1,7 +1,7 @@
 // Block non-combat screens on handhelds without relying on the OS orientation-lock API.
-export function needsPortrait({ handheld, landscape, phase, paused, opening, cinematic, menu }) {
+export function needsPortrait({ handheld, landscape, phase, opening, cinematic, menu }) {
   return Boolean(handheld && landscape &&
-    (paused || opening || cinematic || menu || (phase !== 'playing' && phase !== 'ending')));
+    (opening || cinematic || menu || (phase !== 'playing' && phase !== 'ending')));
 }
 
 export function handheldViewport(win, nav) {

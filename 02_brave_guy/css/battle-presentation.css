@@ -114,6 +114,6 @@
 .game-art .ebar i{background:linear-gradient(#ffac82,#f17177 46%,#b94758)}
 @media(max-width:600px) and (orientation:portrait){
  .game-art .bars .bar{max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 248px)}
- .game-art .bars .bar b{font-size:9px}
+ .game-art .bars .bar b{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.game-art .skill-cast-name::after{animation:none}}

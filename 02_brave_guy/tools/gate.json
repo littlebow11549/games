@@ -257,6 +257,10 @@
      "cmd": "node --test 02_brave_guy/tools/speech-spacing.test.mjs"
     },
     {
+     "id": "coach",
+     "cmd": "node --test 02_brave_guy/tools/coach.test.mjs"
+    },
+    {
      "id": "crowd-shouts",
      "cmd": "node --test 02_brave_guy/tools/crowd-shouts.test.mjs"
     },

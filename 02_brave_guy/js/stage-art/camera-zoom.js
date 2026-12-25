@@ -1,3 +1,4 @@
+  import { t } from '../i18n.js?v=20261225qa';
   const MIN_ZOOM = 0.85, MAX_ZOOM = 1.75, DEFAULT_ZOOM = 1;
   export function enableCameraZoom(g) {
     const canvas = document.getElementById('scene');
@@ -6,8 +7,10 @@
     const reset = document.createElement('button');
     reset.id = 'brave3d-zoom-reset';
     reset.type = 'button';
-    reset.setAttribute('aria-label', '恢復預設視角');
-    reset.title = '點一下回到 100% 原視角';
+    reset.dataset.i18nAria = '恢復預設視角';
+    reset.dataset.i18nTitle = '點一下回到 100% 原視角';
+    reset.setAttribute('aria-label', t(reset.dataset.i18nAria));
+    reset.title = t(reset.dataset.i18nTitle);
     const readout=document.createElement('b');readout.className='camera-zoom-value';
     const glyph=document.createElementNS('http://www.w3.org/2000/svg','svg');
     glyph.setAttribute('viewBox','0 0 20 20');

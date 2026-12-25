@@ -1,5 +1,16 @@
 // Speech uses a bottom-center anchor. Reserve the boss name + HP strip,
 // rather than raising bubbles over it or hiding either piece of information.
+let controlRects = [], measuredAt = -Infinity;
+// Buttons only move when the form, skills or window change, so measuring twice a second is enough.
+function controls() {
+  const now = performance.now();
+  if (now - measuredAt > 500) {
+    measuredAt = now;
+    controlRects = [...document.querySelectorAll('#stick-base, .actions .act:not([hidden])')]
+      .map(e => e.getBoundingClientRect()).filter(r => r.width);
+  }
+  return controlRects;
+}
 export function placeSpeech(el, anchor, boss = document.getElementById('boss-bar')) {
   const margin = 12, gap = 14;
   const width = el.offsetWidth, height = el.offsetHeight;
@@ -16,6 +27,13 @@ export function placeSpeech(el, anchor, boss = document.getElementById('boss-bar
       else if (r.left - gap - width >= margin) x = r.left - gap - width / 2;
       else if (r.right + gap + width <= innerWidth - margin) x = r.right + gap + width / 2;
     }
+  }
+  // Lift the bubble above any control it would cover; one pass per control handles stacked buttons.
+  const rects = controls();
+  for (let pass = 0; pass < rects.length; pass++) {
+    const hit = rects.find(r => x + width / 2 > r.left && x - width / 2 < r.right && y > r.top - 6 && y - height < r.bottom);
+    if (!hit || hit.top - 6 - height < margin) break;
+    y = hit.top - 6;
   }
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
