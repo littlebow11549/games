@@ -11,7 +11,7 @@
       "https://suno.com/song/8fc0b16e-fddb-4581-b847-8fe148a45e6c",
       "https://suno.com/song/be31e6e0-d972-481b-8bf1-41adf636a16d"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1",
     "created_at": "2026-12-25T13:56:08Z",
     "target_bpm": 138,
@@ -55,7 +55,17 @@
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user_like",
+    "selected_clip_id": "8fc0b16e-fddb-4581-b847-8fe148a45e6c",
+    "selected_url": "https://suno.com/song/8fc0b16e-fddb-4581-b847-8fe148a45e6c",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "8fc0b16e-fddb-4581-b847-8fe148a45e6c"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_stage_1_1": {
     "title": "勇氣超人｜第一關・教學大樓長廊",
@@ -73,7 +83,7 @@
       "https://suno.com/song/9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
       "https://suno.com/song/818f4fd0-9140-4c85-bd79-9f92a302fa5c"
     ],
-    "pick": null,
+    "pick": "重試A",
     "model": "Suno v6.1",
     "created_at": "2026-12-25T13:56:22Z",
     "target_bpm": 145,
@@ -177,12 +187,23 @@
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "retry_prompt": "STRICT EXACT 145 BPM, bright pop-punk guitar riff with springy offbeat trance bass, real snare-driven live drums and electronic arpeggios. School corridor chase, cheerful and fiery rock and trance fusion. Tight clean downbeats, avoid 150 BPM or speeding up. E minor or G major, 4/4, original instrumental, no human voice, singing, shouts, chants or vocal chops, 60–120 second loop-friendly arrangement.",
     "retry_reason": "Original tempo exceeded tolerance.",
     "shared_slots": [
       "bgm_battle"
-    ]
+    ],
+    "selected_clip_id": "9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+    "selected_url": "https://suno.com/song/9f7eb800-9e62-4ae2-a44a-1aceb01dcad8",
+    "selected_by": "user_like",
+    "selection_reason": "使用者兩版皆按讚；選實測147.6 BPM的重試A（符合145±3），原A保留為備選。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "49541ac8-ee68-476d-93b2-41ecae27901a",
+      "9f7eb800-9e62-4ae2-a44a-1aceb01dcad8"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss": {
     "title": "勇氣超人｜一般魔王・威壓",
@@ -196,7 +217,7 @@
       "https://suno.com/song/14c48863-86e4-4d41-8cf6-adae931ca60b",
       "https://suno.com/song/96dc1304-9788-43e6-bb26-9bec86d96f38"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1",
     "created_at": "2026-12-25T13:56:23Z",
     "target_bpm": 150,
@@ -246,7 +267,17 @@
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user_like",
+    "selected_clip_id": "14c48863-86e4-4d41-8cf6-adae931ca60b",
+    "selected_url": "https://suno.com/song/14c48863-86e4-4d41-8cf6-adae931ca60b",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "14c48863-86e4-4d41-8cf6-adae931ca60b"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_brave": {
     "title": "勇氣超人｜變身戰鬥・勇氣爆發",
@@ -260,7 +291,7 @@
       "https://suno.com/song/1795f56a-c447-44db-8ea8-948eb17b011a",
       "https://suno.com/song/6671090c-2046-4e48-85f2-9e5e1999fc7a"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1",
     "created_at": "2026-12-25T13:56:24Z",
     "target_bpm": 160,
@@ -304,7 +335,19 @@
     "selected_edit": null,
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
-    "selection_method": "user liked clip after notifying Kevin"
+    "selection_method": "user_like",
+    "selected_clip_id": "6671090c-2046-4e48-85f2-9e5e1999fc7a",
+    "selected_url": "https://suno.com/song/6671090c-2046-4e48-85f2-9e5e1999fc7a",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "6671090c-2046-4e48-85f2-9e5e1999fc7a"
+    ],
+    "selected_qa_flags": [
+      "自動標記女聲，Suno聆聽判作合成器，仍需實聽"
+    ]
   },
   "bgm_stage_1_0": {
     "title": "勇氣超人｜1-0 宿舍房間",
@@ -317,10 +360,10 @@
       "https://suno.com/song/9c8439ab-34d7-47a6-89fe-d741a7f3f2de",
       "https://suno.com/song/6169907a-0f05-46fc-afae-5ff86bb2b396"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:32:42Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 122,
@@ -355,7 +398,8 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless voice, chant, speech, shout, or vocal ad-lib detected; the track sounds instrumental/synthetic.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No human voice audible; instrumental. The measured tempo is about 122.5 BPM with a very steady beat, matching the 122 BPM target closely.\",\"lead\":\"Bright retro-style synth melody; the cue does not clearly foreground the requested playful sleepy guitar or distorted rock guitars.\",\"groove\":\"Steady, punchy electronic drum groove with syncopated bass; more consistently energetic than a lazy garage-rock groove slowly waking into trance. Alarm-clock ticks are not clearly apparent.\",\"atmosphere\":\"Playful and arcade-like, but less sleepy-to-hot-blooded rock/trance fusion than requested; usable for a lively game scene, though the dorm-room wake-up arc is muted.\",\"strength\":\"Clear, steady pulse and distinct synth lead; instrumental presentation suits the no-vocals requirement.\",\"weakness\":\"Limited dynamic build and little audible guitar/live-rock character; the gradual wake-up progression is not prominent.\",\"transition_or_loop_candidate\":\"Short rhythmic intro and clean abrupt ending; a phrase-boundary passage seems plausibly loopable, but seamless looping was not tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -384,10 +428,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A prominent, slightly distorted synth lead carries the melody; this differs from the brief’s playful sleepy guitar lead.\",\"groove\":\"Steady four-on-the-floor electronic beat, felt at a mid-tempo pace; measured at 123 BPM, just above the 122 BPM target, with very consistent timing.\",\"atmosphere\":\"Energetic, retro-futuristic arcade feel. It has less of the requested lazy garage-rock wake-up and hot-blooded rock/trance blend.\",\"strength\":\"Clear, stable pulse, distinct lead, clean balanced mix, and a plausible loop passage.\",\"weakness\":\"The dynamics stay fairly flat, and the sound is more electronic than guitar-led garage rock; no obvious gradual wake-up/build is heard.\",\"transition_or_loop_candidate\":\"The steady central groove is a plausible loop candidate; the track also has a clean start and abrupt end. Seamlessness was not tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "6169907a-0f05-46fc-afae-5ff86bb2b396",
+    "selected_url": "https://suno.com/song/6169907a-0f05-46fc-afae-5ff86bb2b396",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 的較清晰明亮電子主旋律，較適合宿舍起床的輕快遊戲感；兩版都缺少明顯逐步甦醒段落。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A prominent, slightly distorted synth lead carries the melody; this differs from the brief’s playful sleepy guitar lead.\",\"groove\":\"Steady four-on-the-floor electronic beat, felt at a mid-tempo pace; measured at 123 BPM, just above the 122 BPM target, with very consistent timing.\",\"atmosphere\":\"Energetic, retro-futuristic arcade feel. It has less of the requested lazy garage-rock wake-up and hot-blooded rock/trance blend.\",\"strength\":\"Clear, stable pulse, distinct lead, clean balanced mix, and a plausible loop passage.\",\"weakness\":\"The dynamics stay fairly flat, and the sound is more electronic than guitar-led garage rock; no obvious gradual wake-up/build is heard.\",\"transition_or_loop_candidate\":\"The steady central groove is a plausible loop candidate; the track also has a clean start and abrupt end. Seamlessness was not tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_1_2": {
     "title": "勇氣超人｜1-2 籃球場",
@@ -400,10 +457,10 @@
       "https://suno.com/song/ec88cea6-d659-4a87-a9ed-8efaec798367",
       "https://suno.com/song/f16bf606-8d6a-4282-88bc-288f670df4c3"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:32:43Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 136,
@@ -438,7 +495,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"Vocal-like chops/samples are audible, so it does not fully meet the no-voice brief.\",\"lead\":\"Bright, percussive synth hook; the described sound does not foreground the requested cocky distorted-guitar riff.\",\"groove\":\"Driving electronic kick-and-hi-hat pulse, steady and close to target: measured at 136.4 BPM.\",\"atmosphere\":\"Upbeat, competitive, high-energy and suitable for basketball action, though more electronic than street-punk/trance-rock fusion suggests.\",\"strength\":\"Strong, consistent momentum with a clean, balanced-sounding mix and a punchy entrance.\",\"weakness\":\"Audible vocal-like chops conflict with the instrumental/no-vocal requirement; the guitar-led punk character is not prominent.\",\"transition_or_loop_candidate\":\"The ending is described as a definitive finish rather than a tested seamless loop; the steady repeating groove may offer a plausible loop passage, but seamlessness is unverified.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -465,10 +523,25 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "The cue is forceful and high-energy, with a breakbeat/trance drive and urban competition feel, but it is darker and more synth-led than the requested cocky basketball street-punk guitar fusion. A piercing acid-style synth leads; distorted guitar is not prominent. It sounds roughly 140 BPM, not the exact 136 target. No clear singing or speech is audible, though rhythmic vocal-like chops are present. The intensity stays high; the saturated mix is dense, though the parts remain distinct. It starts abruptly and cuts off sharply. 0:12–0:58 is a plausible loop passage, but seamlessness has not been tested.\n\n```json\n{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No clear human singing or speech; rhythmic vocal-like chops are audible.\",\"lead\":\"Piercing acid-style synth; guitar is not prominent.\",\"groove\":\"Driving, steady breakbeat/trance pulse, roughly 140 BPM rather than the requested exact 136.\",\"atmosphere\":\"Dark, intense, urban competition energy; less cocky street-punk basketball than requested.\",\"strength\":\"Relentless high energy and a clear, forceful pulse.\",\"weakness\":\"Synth-led rather than guitar-led; dense saturated wall-of-sound feel; tempo appears off target.\",\"transition_or_loop_candidate\":\"Abrupt full-force start and sharp cut ending; 0:12–0:58 is a plausible loop passage, not tested seamless.\",\"confidence\":\"medium\"}\n```"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "ec88cea6-d659-4a87-a9ed-8efaec798367",
+    "selected_url": "https://suno.com/song/ec88cea6-d659-4a87-a9ed-8efaec798367",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "A 更符合籃球競技的輕快爆發；兩版皆有疑似人聲切片，須實聽排除真人聲後才能接入。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "兩版疑似聲線切片，實聽排除真人聲前不得接入"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"Vocal-like chops/samples are audible, so it does not fully meet the no-voice brief.\",\"lead\":\"Bright, percussive synth hook; the described sound does not foreground the requested cocky distorted-guitar riff.\",\"groove\":\"Driving electronic kick-and-hi-hat pulse, steady and close to target: measured at 136.4 BPM.\",\"atmosphere\":\"Upbeat, competitive, high-energy and suitable for basketball action, though more electronic than street-punk/trance-rock fusion suggests.\",\"strength\":\"Strong, consistent momentum with a clean, balanced-sounding mix and a punchy entrance.\",\"weakness\":\"Audible vocal-like chops conflict with the instrumental/no-vocal requirement; the guitar-led punk character is not prominent.\",\"transition_or_loop_candidate\":\"The ending is described as a definitive finish rather than a tested seamless loop; the steady repeating groove may offer a plausible loop passage, but seamlessness is unverified.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_1_3": {
     "title": "勇氣超人｜1-3 教官室與司令台",
@@ -481,10 +554,10 @@
       "https://suno.com/song/d79e9a82-3627-4425-9311-c279b5b5e015",
       "https://suno.com/song/6e11ffcc-e3e7-465a-90e3-01d6ec8255f9"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:32:44Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 132,
@@ -545,7 +618,19 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "d79e9a82-3627-4425-9311-c279b5b5e015",
+    "selected_url": "https://suno.com/song/d79e9a82-3627-4425-9311-c279b5b5e015",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "d79e9a82-3627-4425-9311-c279b5b5e015"
+    ],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差"
+    ]
   },
   "bgm_stage_1_4": {
     "title": "勇氣超人｜1-4 校門口",
@@ -558,10 +643,10 @@
       "https://suno.com/song/5c4e088a-beba-4cf3-aaf7-490ecd485f36",
       "https://suno.com/song/072ab29c-5e48-4df2-b562-b079308b5ae0"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:02Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 148,
@@ -599,7 +684,8 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is instrumental electronic music with synthesizers, drums, and percussion; no human singing, speech, chant, shout, or wordless vocalization is audible.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":3,\"human_voice\":\"None audible.\",\"lead\":\"Prominent synth lead carries the melody; no clear guitar-led motif or crying bends.\",\"groove\":\"Steady, upbeat electronic drum pulse, but it does not strongly convey the requested 148 BPM metal/trance drive.\",\"atmosphere\":\"Bright and optimistic rather than dark, minor-key, gothic, or nightmare-like.\",\"strength\":\"Energetic, consistent, clear mix with a clean start and fade-out; the ending may offer a loop candidate, though seamless looping is untested.\",\"weakness\":\"Misses the brief’s dark melodic metal character and guitar-hero motif; little dynamic or instrumental variety, and the arrangement reads as synth-forward electronic rather than hot-blooded rock/trance fusion.\",\"transition_or_loop_candidate\":\"The clean opening and fading ending make the full cue a plausible loop/transition candidate, but a seamless loop has not been tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -631,10 +717,25 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds instrumental throughout; no singing, wordless vocal, chant, speech, shout, humming, or vocal sample is audible.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"Aggressive distorted synth lead; the referenced guitar motif is not confirmed by this listen.\",\"groove\":\"Driving, steady 4/4, felt near 146 BPM—close to but not exactly the requested 148 BPM.\",\"atmosphere\":\"Intense, dark-leaning action energy; the specific goth-trance/nightmare-gate character is not strongly established.\",\"strength\":\"High-energy, steady pulse and forceful lead suit action gameplay.\",\"weakness\":\"The lead sounds synth-forward rather than clearly crying distorted guitar, and the measured tempo falls short of the target. The full-force abrupt opening and sharp ending offer little transition space.\",\"transition_or_loop_candidate\":\"The sharp ending could be a practical edit point back to the opening, but seamlessness is untested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "072ab29c-5e48-4df2-b562-b079308b5ae0",
+    "selected_url": "https://suno.com/song/072ab29c-5e48-4df2-b562-b079308b5ae0",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 暗色、強烈失真合成器推進，較符合噩夢校門，A 過於明亮。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"Aggressive distorted synth lead; the referenced guitar motif is not confirmed by this listen.\",\"groove\":\"Driving, steady 4/4, felt near 146 BPM—close to but not exactly the requested 148 BPM.\",\"atmosphere\":\"Intense, dark-leaning action energy; the specific goth-trance/nightmare-gate character is not strongly established.\",\"strength\":\"High-energy, steady pulse and forceful lead suit action gameplay.\",\"weakness\":\"The lead sounds synth-forward rather than clearly crying distorted guitar, and the measured tempo falls short of the target. The full-force abrupt opening and sharp ending offer little transition space.\",\"transition_or_loop_candidate\":\"The sharp ending could be a practical edit point back to the opening, but seamlessness is untested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_2_1": {
     "title": "勇氣超人｜2-1 黑森林",
@@ -647,10 +748,10 @@
       "https://suno.com/song/ea7bb5ad-c468-417d-ad2b-de689f149c40",
       "https://suno.com/song/3aed0e01-76ce-49ed-82bf-30fe7449cae0"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:21Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 126,
@@ -725,7 +826,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "ea7bb5ad-c468-417d-ad2b-de689f149c40",
+    "selected_url": "https://suno.com/song/ea7bb5ad-c468-417d-ad2b-de689f149c40",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "ea7bb5ad-c468-417d-ad2b-de689f149c40"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_stage_2_2": {
     "title": "勇氣超人｜2-2 夜晚的村落",
@@ -738,10 +849,10 @@
       "https://suno.com/song/d9f33729-fe82-42e0-ac3c-efdae7d29230",
       "https://suno.com/song/1281f68b-4f0c-4b3d-803a-2fe6089a2c89"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:18Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 168,
@@ -807,7 +918,19 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "d9f33729-fe82-42e0-ac3c-efdae7d29230",
+    "selected_url": "https://suno.com/song/d9f33729-fe82-42e0-ac3c-efdae7d29230",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "d9f33729-fe82-42e0-ac3c-efdae7d29230"
+    ],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差"
+    ]
   },
   "bgm_stage_3_0": {
     "title": "勇氣超人｜3-0 加班的辦公桌",
@@ -820,10 +943,10 @@
       "https://suno.com/song/47dbbdd5-43e6-41f5-b5f3-b5862d215761",
       "https://suno.com/song/08a2cf88-2e48-4263-9c63-87f239d0b5eb"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:20Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 96,
@@ -862,7 +985,8 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the cue sounds entirely instrumental, with synthesizers and percussion.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"A reverb-softened clean electric-guitar motif leads, with bright layered synths supporting it.\",\"groove\":\"Steady, restrained heartbeat-like kick and live-sounding drum pulse; measured at 96.1 BPM, very steady.\",\"atmosphere\":\"Lonely, subdued, and nocturnal, with an introspective office-at-night feel and a more driving rock/trance undercurrent.\",\"strength\":\"The guitar-and-synth contrast gives the cue a distinct melodic identity while keeping its intensity controlled and consistent.\",\"weakness\":\"It stays fairly even in intensity, so the brief’s hot-blooded rock edge is present more as an undercurrent than a major build or release.\",\"transition_or_loop_candidate\":\"The repeated, steady groove sounds like a plausible loop passage; it has a defined beginning and ending, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -892,10 +1016,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice.\",\"lead\":\"A prominent, slightly distorted electric-guitar melody; electronic backing supports it.\",\"groove\":\"Steady, restrained mid-tempo pulse at 96.1 BPM in 4/4, close to the requested 96 BPM.\",\"atmosphere\":\"Melancholic and introspective, a good match for a lonely, late-night office; it leans more subdued than overtly hot-blooded.\",\"strength\":\"Clear guitar lead, consistent beat, and spacious, uncluttered mix.\",\"weakness\":\"Dynamics stay fairly even, so the cue has limited build or intensity contrast; the brief’s live-drum and stronger trance-rock fusion elements are not prominent in the audible description.\",\"transition_or_loop_candidate\":\"The steady, consistent middle passage is a plausible loop candidate; the loop seam has not been tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+    "selected_url": "https://suno.com/song/47dbbdd5-43e6-41f5-b5f3-b5862d215761",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "A 清電吉他與低調心跳感，符合深夜辦公桌孤獨氛圍。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"A reverb-softened clean electric-guitar motif leads, with bright layered synths supporting it.\",\"groove\":\"Steady, restrained heartbeat-like kick and live-sounding drum pulse; measured at 96.1 BPM, very steady.\",\"atmosphere\":\"Lonely, subdued, and nocturnal, with an introspective office-at-night feel and a more driving rock/trance undercurrent.\",\"strength\":\"The guitar-and-synth contrast gives the cue a distinct melodic identity while keeping its intensity controlled and consistent.\",\"weakness\":\"It stays fairly even in intensity, so the brief’s hot-blooded rock edge is present more as an undercurrent than a major build or release.\",\"transition_or_loop_candidate\":\"The repeated, steady groove sounds like a plausible loop passage; it has a defined beginning and ending, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_3_1": {
     "title": "勇氣超人｜3-1 一樓大廳與打卡機",
@@ -908,10 +1045,10 @@
       "https://suno.com/song/0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
       "https://suno.com/song/c7dbc766-f04c-47a4-92a7-fdaf3d2e8ea9"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:19Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 128,
@@ -974,7 +1111,19 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+    "selected_url": "https://suno.com/song/0a59d68a-ddf3-4fcc-8f63-7c7e04f77988",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "0a59d68a-ddf3-4fcc-8f63-7c7e04f77988"
+    ],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差"
+    ]
   },
   "bgm_stage_3_2": {
     "title": "勇氣超人｜3-2 開放式辦公室與茶水間",
@@ -987,10 +1136,10 @@
       "https://suno.com/song/005ddb5d-ad44-4807-9720-258b325d25f3",
       "https://suno.com/song/4e4b7ea0-0232-43e5-88c9-a8645a78b9a0"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:41Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 118,
@@ -1024,7 +1173,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible; instrumental.\",\"lead\":\"Bright, quirky synth melody leads; the requested distorted funk-rock guitar does not appear to dominate.\",\"groove\":\"Upbeat, playful, syncopated electronic groove; measured at a steady 118 BPM in 4/4, matching the target.\",\"atmosphere\":\"Lighthearted and mischievous, fitting office-comedy gossip well.\",\"strength\":\"Consistent energy, clear lead, and a clean, punchy opening with an abrupt finish; a passage after the intro seems like a plausible loop candidate, though seamless looping was not tested.\",\"weakness\":\"The sound is more synth-led than the requested guitar-forward rock/trance fusion, and the dynamic intensity stays fairly even.\",\"transition_or_loop_candidate\":\"Try the steady post-intro groove; the ending is clean but abrupt, so seamlessness is unverified.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1053,10 +1203,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "The cue fits the office-comedy setting well: it has a quirky, playful synth-pluck lead over a very steady 118 BPM electronic groove. It is moderate and consistent in intensity, with no audible human voice and a clean, uncluttered mix. The sound leans more electronic than the requested funk-rock guitar / live-drums fusion; its clear start and end make it a plausible loop candidate, though seamless looping has not been tested.\n\n```json\n{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, playful synth melody/plucks; no prominent guitar lead.\",\"groove\":\"Steady 118 BPM, 4/4 electronic beat; bouncy and consistent.\",\"atmosphere\":\"Quirky, lighthearted office-comedy feel suited to gossip or breakroom action.\",\"strength\":\"Exact, steady target tempo; clean mix and clear, playful lead.\",\"weakness\":\"Lacks the requested funk-rock guitar and live-drum character; overall sound is more electronic than rock/trance fusion.\",\"transition_or_loop_candidate\":\"Clear start and end; plausible loop passage, but seamless looping has not been tested.\",\"confidence\":\"medium\"}\n```"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "4e4b7ea0-0232-43e5-88c9-a8645a78b9a0",
+    "selected_url": "https://suno.com/song/4e4b7ea0-0232-43e5-88c9-a8645a78b9a0",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 俏皮的撥弦合成器和乾淨混音，118 BPM 精準，辦公室喜劇感明確。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "The cue fits the office-comedy setting well: it has a quirky, playful synth-pluck lead over a very steady 118 BPM electronic groove. It is moderate and consistent in intensity, with no audible human voice and a clean, uncluttered mix. The sound leans more electronic than the requested funk-rock guitar / live-drums fusion; its clear start and end make it a plausible loop candidate, though seamless looping has not been tested.\n\n```json\n{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, playful synth melody/plucks; no prominent guitar lead.\",\"groove\":\"Steady 118 BPM, 4/4 electronic beat; bouncy and consistent.\",\"atmosphere\":\"Quirky, lighthearted office-comedy feel suited to gossip or breakroom action.\",\"strength\":\"Exact, steady target tempo; clean mix and clear, playful lead.\",\"weakness\":\"Lacks the requested funk-rock guitar and live-drum character; overall sound is more electronic than rock/trance fusion.\",\"transition_or_loop_candidate\":\"Clear start and end; plausible loop passage, but seamless looping has not been tested.\",\"confidence\":\"medium\"}\n```"
+    }
   },
   "bgm_stage_3_3": {
     "title": "勇氣超人｜3-3 會議室",
@@ -1069,10 +1232,10 @@
       "https://suno.com/song/c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
       "https://suno.com/song/9c6f64eb-16d6-4cd1-bbe4-3b97087b2647"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:42Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 134,
@@ -1137,7 +1300,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+    "selected_url": "https://suno.com/song/c09b71f4-c3f4-4643-b2af-0ca9018b5eb9",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "c09b71f4-c3f4-4643-b2af-0ca9018b5eb9"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_stage_3_4": {
     "title": "勇氣超人｜3-4 客服部與匿名留言板",
@@ -1150,10 +1323,10 @@
       "https://suno.com/song/bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
       "https://suno.com/song/0377a6a7-49be-4005-b7c1-3d610fbfc64c"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:44Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 142,
@@ -1185,7 +1358,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "The cue is a strong fit for a tense, hostile scene: it has a dark industrial-trance drive, a piercing distorted synth lead, and a consistently forceful, uncluttered mix. The groove is steady but measures 144 BPM rather than the requested exact 142; no human voice or speech is audible. It opens and ends abruptly; the stable middle passage around 0:13–0:52 is a plausible loop candidate, though seamlessness is untested. The described sound is more synth-led than distorted-guitar-led, and the specified chopped phone rings and keyboard clicks are not clearly identifiable.\n\n```json\n{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"none audible\",\"lead\":\"Piercing distorted synth; guitar is not clearly prominent\",\"groove\":\"Driving, steady 4/4; measured 144 BPM, not exact 142\",\"atmosphere\":\"Dark, urgent, hostile; suitable for tense gameplay\",\"strength\":\"High-energy pulse and lead stay clear in a dense electronic-industrial texture\",\"weakness\":\"Tempo misses target by 2 BPM; specified guitar and chopped phone/keyboard percussion are not clearly apparent\",\"transition_or_loop_candidate\":\"Abrupt start and stop; stable middle around 13–52 seconds is a plausible loop passage, seamlessness untested\",\"confidence\":\"medium\"}\n```"
       },
       {
         "version": "B",
@@ -1213,10 +1387,23 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "No human voice is audible; the track sounds entirely electronic/instrumental.\n```json\n{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"Only synthesized beats, bass, and melodic elements are audible; no singing, humming, chant, speech, or shout.\"}\n```"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"A sharp, distorted saw/supersaw-style synth lead; the described sound does not establish a hostile distorted guitar or chopped phone/keyboard percussion.\",\"groove\":\"Fast, driving, steady four-square pulse; measured at 144 BPM, close but not the requested exact 142 BPM.\",\"atmosphere\":\"Urgent, aggressive, high-stakes and action-oriented, fitting an intense game scene.\",\"strength\":\"Consistently high energy and a clear synth-led hook; the pulse is very steady.\",\"weakness\":\"It misses the exact tempo target, and the dense, saturated high end may clutter gameplay. Guitar/noise-rock character and the specified chopped everyday sounds are not evident in the listening description.\",\"transition_or_loop_candidate\":\"Abrupt full-arrangement start and sudden ending; a plausible cycle passage is suggested by the repeating phrasing, but seamless looping was not verified.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+    "selected_url": "https://suno.com/song/bd616849-5f09-4a5f-a80f-83c1bb7d3d94",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "A 暗色工業 trance、尖銳失真主奏，混音較不擁擠；13–52 秒為待驗循環候選。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "The cue is a strong fit for a tense, hostile scene: it has a dark industrial-trance drive, a piercing distorted synth lead, and a consistently forceful, uncluttered mix. The groove is steady but measures 144 BPM rather than the requested exact 142; no human voice or speech is audible. It opens and ends abruptly; the stable middle passage around 0:13–0:52 is a plausible loop candidate, though seamlessness is untested. The described sound is more synth-led than distorted-guitar-led, and the specified chopped phone rings and keyboard clicks are not clearly identifiable.\n\n```json\n{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"none audible\",\"lead\":\"Piercing distorted synth; guitar is not clearly prominent\",\"groove\":\"Driving, steady 4/4; measured 144 BPM, not exact 142\",\"atmosphere\":\"Dark, urgent, hostile; suitable for tense gameplay\",\"strength\":\"High-energy pulse and lead stay clear in a dense electronic-industrial texture\",\"weakness\":\"Tempo misses target by 2 BPM; specified guitar and chopped phone/keyboard percussion are not clearly apparent\",\"transition_or_loop_candidate\":\"Abrupt start and stop; stable middle around 13–52 seconds is a plausible loop passage, seamlessness untested\",\"confidence\":\"medium\"}\n```"
+    }
   },
   "bgm_stage_3_5": {
     "title": "勇氣超人｜3-5 頂樓老闆辦公室",
@@ -1229,10 +1416,10 @@
       "https://suno.com/song/207ab50e-1ca4-44e8-a1f9-ff95f0c6cd3d",
       "https://suno.com/song/0fc7c534-ce79-4bdb-b041-c304fc37ec3f"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:33:43Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 140,
@@ -1264,7 +1451,8 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental; no audible human singing, wordless voice, chant, speech, or shout is present.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Bright, aggressive metallic arpeggiated synth lead; it reads more electronic than cinematic brass or distorted-guitar-led.\",\"groove\":\"Steady, driving four-beat electronic kick-and-snare pulse, measured at 141.4 BPM—close to, but not exactly, the requested 140 BPM.\",\"atmosphere\":\"High-tech, imposing, and power-focused; a good fit for a tycoon entrance, though less distinctly sunset-cinematic.\",\"strength\":\"High, sustained energy and a clear lead over a consistent groove.\",\"weakness\":\"The measured tempo is slightly above target, and the synth-forward sound does not strongly deliver the requested brass and heavy-rock riff fusion.\",\"transition_or_loop_candidate\":\"The repetitive groove offers a plausible loop passage; no seamless loop was tested. The cue has no pronounced intro or outro.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1294,10 +1482,23 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental, with electronic synthesizers, drums, and percussion; no audible singing, wordless vocalizing, chant, speech, or shout.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice or spoken words.\",\"lead\":\"Aggressive supersaw-style synth carries the melody, backed by distorted guitar riffing and dramatic brass stabs.\",\"groove\":\"Driving, steady four-beat pulse at 140 BPM; the measured tempo is exact and highly consistent.\",\"atmosphere\":\"Bold, triumphant and aggressive, broadly fitting an arrogant tycoon’s dramatic rooftop entrance; the sunset-office detail is more thematic than specifically audible.\",\"strength\":\"High, sustained energy with a clear, propulsive groove and recognizable rock/trance layers.\",\"weakness\":\"The dense, wall-of-sound mix can feel crowded, and the brass does not appear to dominate the lead.\",\"transition_or_loop_candidate\":\"The fade-out at the end may work as a transition or loop candidate, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "0fc7c534-ce79-4bdb-b041-c304fc37ec3f",
+    "selected_url": "https://suno.com/song/0fc7c534-ce79-4bdb-b041-c304fc37ec3f",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 的吉他疊加戲劇性銅管與 supersaw，比 A 更符合強勢老闆登場，140.1 BPM。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice or spoken words.\",\"lead\":\"Aggressive supersaw-style synth carries the melody, backed by distorted guitar riffing and dramatic brass stabs.\",\"groove\":\"Driving, steady four-beat pulse at 140 BPM; the measured tempo is exact and highly consistent.\",\"atmosphere\":\"Bold, triumphant and aggressive, broadly fitting an arrogant tycoon’s dramatic rooftop entrance; the sunset-office detail is more thematic than specifically audible.\",\"strength\":\"High, sustained energy with a clear, propulsive groove and recognizable rock/trance layers.\",\"weakness\":\"The dense, wall-of-sound mix can feel crowded, and the brass does not appear to dominate the lead.\",\"transition_or_loop_candidate\":\"The fade-out at the end may work as a transition or loop candidate, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_3_6": {
     "title": "勇氣超人｜3-6 財務部與年終帳",
@@ -1310,10 +1511,10 @@
       "https://suno.com/song/4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
       "https://suno.com/song/bb3d4423-514d-4c51-979e-5e84a6ebfdbb"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:04Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 130,
@@ -1347,7 +1548,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Gritty, distorted slide guitar is prominent over synth layers.\",\"groove\":\"Driving, steady 130 BPM in 4/4; the measured beat is exceptionally consistent.\",\"atmosphere\":\"Dark, tense, high-stakes and sly, fitting a greedy-vault scene.\",\"strength\":\"Strong rock/trance energy and clear instrumental lead; metallic, coin-like/calculator-style percussion adds character.\",\"weakness\":\"The intensity stays high and fairly constant, so it offers limited dynamic contrast.\",\"transition_or_loop_candidate\":\"The opening and ending sound clean; the steady, repeating groove is a plausible loop passage, though seamless looping is not verified.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1373,10 +1575,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No audible human voice.\",\"lead\":\"Synth lead dominates; no clearly audible slide-guitar lead.\",\"groove\":\"Driving, steady electronic dance groove. Measured at 130.6 BPM in 4/4—close to the 130 BPM target, but not exact.\",\"atmosphere\":\"Energetic, futuristic and intense, with some fit for a game cue; the sneaky, greedy-vault character and coin/calculator details are not clearly conveyed.\",\"strength\":\"High, consistent energy; the beat is very steady, the mix sounds clean, and the track seems to offer a plausible loop passage.\",\"weakness\":\"The synth-forward sound does not clearly deliver the requested slide-guitar groove, distorted-guitar/live-drum fusion, or distinctive money-themed percussion. Tempo is close rather than exactly 130 BPM.\",\"transition_or_loop_candidate\":\"The consistent groove makes a passage in the main body a plausible loop candidate; seamless looping was not tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+    "selected_url": "https://suno.com/song/4da6eb37-79fa-4ee0-9a23-f5e7fb5a1bf9",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "A 的粗獷滑音吉他、陰沉狡猾金庫氛圍，130 BPM 精準。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Gritty, distorted slide guitar is prominent over synth layers.\",\"groove\":\"Driving, steady 130 BPM in 4/4; the measured beat is exceptionally consistent.\",\"atmosphere\":\"Dark, tense, high-stakes and sly, fitting a greedy-vault scene.\",\"strength\":\"Strong rock/trance energy and clear instrumental lead; metallic, coin-like/calculator-style percussion adds character.\",\"weakness\":\"The intensity stays high and fairly constant, so it offers limited dynamic contrast.\",\"transition_or_loop_candidate\":\"The opening and ending sound clean; the steady, repeating groove is a plausible loop passage, though seamless looping is not verified.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_stage_3_7": {
     "title": "勇氣超人｜3-7 跨部門與甩鍋會議",
@@ -1389,10 +1604,10 @@
       "https://suno.com/song/65987dd3-1e3c-4ccc-a547-9f8aac290039",
       "https://suno.com/song/8094c534-5064-463d-a29d-ec727f2a051d"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:07Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 152,
@@ -1425,7 +1640,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, aggressive synth lead dominates; the requested rival left/right guitar riffs are not apparent.\",\"groove\":\"Steady, driving four-beat dance groove; measured at 153.1 BPM, very close to but not exactly 152 BPM.\",\"atmosphere\":\"High-energy and intense, with a club/electronic feel; less ska-punk and blame-game rock chaos than the brief calls for.\",\"strength\":\"Consistent pulse, clear lead, clean balanced mix, and strong sustained intensity.\",\"weakness\":\"Synth-forward rather than guitar-led; the groove and sound lean electronic dance instead of live-drum ska-punk/trance-rock fusion. It ends abruptly.\",\"transition_or_loop_candidate\":\"The steady main passage around 0:08–0:56 is a plausible loop candidate, though seamless looping was not tested; the abrupt ending is not a clean resolved outro.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1453,10 +1669,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "The cue fits the requested fast, chaotic energy well: it holds a very steady 152 BPM in 4/4 and has a bright synthesized lead over a driving electronic groove. It feels energetic and playful, but the heard lead is synth-forward rather than rival distorted guitars trading riffs, and the sound comes across more electronic than live ska-punk/trance-rock fusion. No human voice is audible; the mix sounds clean and consistently intense. The opening and ending sound like plausible loop candidates, though seamless looping has not been tested.\n\n```json\n{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"none audible\",\"lead\":\"bright synthesized melody; not clearly dueling distorted guitars\",\"groove\":\"steady, fast electronic drive; 152 BPM, 4/4\",\"atmosphere\":\"energetic, upbeat, playful; less blame-game chaotic/hot-blooded than requested\",\"strength\":\"very steady target tempo, consistent intensity, clean mix, plausible loop points\",\"weakness\":\"synth-forward rather than guitar-led; live ska-punk drums and trading left/right guitar riffs are not evident\",\"transition_or_loop_candidate\":\"opening and ending sound plausible; seamless loop not tested\",\"confidence\":\"medium\"}\n```"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "8094c534-5064-463d-a29d-ec727f2a051d",
+    "selected_url": "https://suno.com/song/8094c534-5064-463d-a29d-ec727f2a051d",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 152 BPM 準確，快節奏與俏皮混亂感、清晰混音適合跨部門甩鍋。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "The cue fits the requested fast, chaotic energy well: it holds a very steady 152 BPM in 4/4 and has a bright synthesized lead over a driving electronic groove. It feels energetic and playful, but the heard lead is synth-forward rather than rival distorted guitars trading riffs, and the sound comes across more electronic than live ska-punk/trance-rock fusion. No human voice is audible; the mix sounds clean and consistently intense. The opening and ending sound like plausible loop candidates, though seamless looping has not been tested.\n\n```json\n{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"none audible\",\"lead\":\"bright synthesized melody; not clearly dueling distorted guitars\",\"groove\":\"steady, fast electronic drive; 152 BPM, 4/4\",\"atmosphere\":\"energetic, upbeat, playful; less blame-game chaotic/hot-blooded than requested\",\"strength\":\"very steady target tempo, consistent intensity, clean mix, plausible loop points\",\"weakness\":\"synth-forward rather than guitar-led; live ska-punk drums and trading left/right guitar riffs are not evident\",\"transition_or_loop_candidate\":\"opening and ending sound plausible; seamless loop not tested\",\"confidence\":\"medium\"}\n```"
+    }
   },
   "bgm_stage_4_1": {
     "title": "勇氣超人｜4-1 董事長室",
@@ -1469,10 +1698,10 @@
       "https://suno.com/song/ac42206f-392b-4d82-9d2a-7f3ae00aa93f",
       "https://suno.com/song/c0867be9-fef8-43c1-8194-20939606c66c"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:06Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 144,
@@ -1510,7 +1739,8 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, or shout; the track sounds entirely instrumental, with synthesized percussion, bass, and lead melodies.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "The cue suits an action scene, but only moderately fits the specified gothic throne-room hero-score brief: it sounds like clean, driving electronic action music, led by a bright arpeggiated synth rather than the requested organ/guitar blend. The beat is steady and close to target at 142.1 BPM, with high, consistent intensity; no human voice is audible. It starts abruptly and cuts off sharply, though its repetitive pulse offers a possible loop passage that would need editing—the seamlessness is untested. The mix sounds clear, not cluttered.\n\n```json\n{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"none audible\",\"lead\":\"bright arpeggiated synth\",\"groove\":\"steady, pulsing four-beat electronic drive; measured 142.1 BPM, close to 144 target\",\"atmosphere\":\"energetic, futuristic, urgent; less gothic or dreamlike than the brief\",\"strength\":\"consistent high energy, clear mix, and a repetitive pulse that could support a loop edit\",\"weakness\":\"does not audibly foreground the requested gothic organ and distorted-guitar character; abrupt start and cutoff\",\"transition_or_loop_candidate\":\"repetitive middle passage; plausible edit candidate, not tested seamless\",\"confidence\":\"medium\"}\n```"
       },
       {
         "version": "B",
@@ -1539,10 +1769,25 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental; no audible human singing, wordless vocals, chant, speech, or shout is present.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice; instrumental throughout.\",\"lead\":\"Bright, arpeggiated synth lead over distorted synth bass; no clearly audible pipe-organ or guitar lead.\",\"groove\":\"Fast, driving electronic beat, roughly 140 BPM by ear; energetic and steady, but the requested exact 144 BPM is not confirmed.\",\"atmosphere\":\"Urgent, intense arcade/action feel; less clearly gothic or dreamlike throne-room in character.\",\"strength\":\"Consistently high energy with a clean, balanced mix and a middle passage that sounds plausibly loop-friendly.\",\"weakness\":\"The abrupt ending is not a clean loop point, and the sound leans electronic rather than the requested organ/choir and progressive-metal guitar fusion.\",\"transition_or_loop_candidate\":\"The middle section is the best candidate for a loop or transition; seamlessness was not tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "c0867be9-fef8-43c1-8194-20939606c66c",
+    "selected_url": "https://suno.com/song/c0867be9-fef8-43c1-8194-20939606c66c",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 強烈合成器低音與急迫首領戰氣場，144.4 BPM；哥德風管風琴仍不明顯。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice; instrumental throughout.\",\"lead\":\"Bright, arpeggiated synth lead over distorted synth bass; no clearly audible pipe-organ or guitar lead.\",\"groove\":\"Fast, driving electronic beat, roughly 140 BPM by ear; energetic and steady, but the requested exact 144 BPM is not confirmed.\",\"atmosphere\":\"Urgent, intense arcade/action feel; less clearly gothic or dreamlike throne-room in character.\",\"strength\":\"Consistently high energy with a clean, balanced mix and a middle passage that sounds plausibly loop-friendly.\",\"weakness\":\"The abrupt ending is not a clean loop point, and the sound leans electronic rather than the requested organ/choir and progressive-metal guitar fusion.\",\"transition_or_loop_candidate\":\"The middle section is the best candidate for a loop or transition; seamlessness was not tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_boss_folaidiKing": {
     "title": "勇氣超人｜佛賴弟王",
@@ -1555,10 +1800,10 @@
       "https://suno.com/song/848bd65d-53e8-4901-b9df-a13e0fced2de",
       "https://suno.com/song/dea7ca69-249e-4fa4-a788-fed7477b2d08"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:05Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 146,
@@ -1625,7 +1870,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "848bd65d-53e8-4901-b9df-a13e0fced2de",
+    "selected_url": "https://suno.com/song/848bd65d-53e8-4901-b9df-a13e0fced2de",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "848bd65d-53e8-4901-b9df-a13e0fced2de"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_qian": {
     "title": "勇氣超人｜錢大姐",
@@ -1638,10 +1893,10 @@
       "https://suno.com/song/eb34584e-c9d7-4143-9f10-fd3b6dedbb99",
       "https://suno.com/song/94912110-00c5-405c-b8f9-45b1b5d95823"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:44Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 138,
@@ -1675,7 +1930,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No human voice is audible; some synth textures may sound vocal-like.\",\"lead\":\"Bright, distinct lead synth carries the melody; the cue also has a prominent distorted guitar riff.\",\"groove\":\"Driving, steady 4/4 beat measured at 139 BPM—close to, but not exactly, the 138 BPM target—with a bouncing electronic bass feel.\",\"atmosphere\":\"High-energy and aggressive, with a hard-rock/trance feel that suits an arcade action or boss encounter. Cash-register hits are not apparent.\",\"strength\":\"Strong, clear lead and consistently forceful energy; the mix sounds clean rather than cluttered.\",\"weakness\":\"The beat is measured at 139 BPM rather than the requested exact 138, and the cash-register accent is missing.\",\"transition_or_loop_candidate\":\"The track has a clean start and end, but no obvious loop point; no seamless loop is claimed.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1706,10 +1962,23 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization is heard; the track sounds instrumental and electronic.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar and bright supersaw synth share the lead; neither clearly dominates throughout.\",\"groove\":\"Driving, steady four-on-the-floor groove with bouncing bass; measured at 139.7 BPM, just above the 138 BPM target.\",\"atmosphere\":\"Aggressive, swaggering, hot-blooded boss-battle energy; a strong fit for the brief.\",\"strength\":\"High, consistent intensity; the rock/electronic layers are distinct enough to cut through.\",\"weakness\":\"The tempo is close but not exact to 138 BPM, and the sustained high intensity offers little dynamic contrast.\",\"transition_or_loop_candidate\":\"The clean abrupt start and hard-stop ending make the cue easy to place; a repeated steady middle passage is a plausible loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "94912110-00c5-405c-b8f9-45b1b5d95823",
+    "selected_url": "https://suno.com/song/94912110-00c5-405c-b8f9-45b1b5d95823",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 破音電吉他與 supersaw 兼具，霸氣戰鬥感比 A 強。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar and bright supersaw synth share the lead; neither clearly dominates throughout.\",\"groove\":\"Driving, steady four-on-the-floor groove with bouncing bass; measured at 139.7 BPM, just above the 138 BPM target.\",\"atmosphere\":\"Aggressive, swaggering, hot-blooded boss-battle energy; a strong fit for the brief.\",\"strength\":\"High, consistent intensity; the rock/electronic layers are distinct enough to cut through.\",\"weakness\":\"The tempo is close but not exact to 138 BPM, and the sustained high intensity offers little dynamic contrast.\",\"transition_or_loop_candidate\":\"The clean abrupt start and hard-stop ending make the cue easy to place; a repeated steady middle passage is a plausible loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_boss_qianBiz": {
     "title": "勇氣超人｜錢經理",
@@ -1722,10 +1991,10 @@
       "https://suno.com/song/7eea8a02-1773-453d-a732-2b2ab96a49e8",
       "https://suno.com/song/564abe0a-94bb-4f08-a445-92085e423528"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:43Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 134,
@@ -1755,7 +2024,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible; instrumental.\",\"lead\":\"Bright, aggressive sawtooth/supersaw-style synth melody; it leads more clearly than the guitars.\",\"groove\":\"Driving, steady four-on-the-floor in 4/4; measured at 135 BPM, close but not exact to the 134 BPM target.\",\"atmosphere\":\"Urgent, competitive, high-octane arcade-action energy. It fits the trance/rock-fusion intent, though it reads more techno/Eurodance than cold industrial metal.\",\"strength\":\"Consistently forceful, full-throttle dynamics and a clear synth lead; rhythmic repetition offers a plausible loop passage.\",\"weakness\":\"The beat is one BPM above target, and the sound is more synth-dance-led than ruthless, guitar-forward industrial metal. The abrupt full-volume opening and sharp ending may need attention for a polished loop.\",\"transition_or_loop_candidate\":\"The repetitive main groove is a plausible loop candidate; the recording starts abruptly and ends sharply. Seamlessness was not tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -1781,10 +2051,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"Bright, aggressive, slightly distorted synth lead; no clearly identifiable guitar lead.\",\"groove\":\"Driving, steady 4/4 pulse with punchy kick and crisp hi-hats; measured at 135 BPM, very steady, just above the 134 BPM target.\",\"atmosphere\":\"Urgent, competitive, high-stakes action energy; fits an intense game cue, though the corporate-industrial metal and coin-percussion character is not clearly apparent.\",\"strength\":\"Consistently high energy, clear lead and a clean, uncluttered mix.\",\"weakness\":\"Little dynamic variation; the requested guitar/live-drum and coin-percussion identity is not prominent, and tempo is 1 BPM over target.\",\"transition_or_loop_candidate\":\"The repetitive driving groove could offer a loop passage, but the cue has a clean abrupt start and definitive ending; seamless looping was not tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "564abe0a-94bb-4f08-a445-92085e423528",
+    "selected_url": "https://suno.com/song/564abe0a-94bb-4f08-a445-92085e423528",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 機械節拍與失真合成器較具強硬競爭感；兩版均未明顯呈現硬幣打擊。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible.\",\"lead\":\"Bright, aggressive, slightly distorted synth lead; no clearly identifiable guitar lead.\",\"groove\":\"Driving, steady 4/4 pulse with punchy kick and crisp hi-hats; measured at 135 BPM, very steady, just above the 134 BPM target.\",\"atmosphere\":\"Urgent, competitive, high-stakes action energy; fits an intense game cue, though the corporate-industrial metal and coin-percussion character is not clearly apparent.\",\"strength\":\"Consistently high energy, clear lead and a clean, uncluttered mix.\",\"weakness\":\"Little dynamic variation; the requested guitar/live-drum and coin-percussion identity is not prominent, and tempo is 1 BPM over target.\",\"transition_or_loop_candidate\":\"The repetitive driving groove could offer a loop passage, but the cue has a clean abrupt start and definitive ending; seamless looping was not tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_boss_lan": {
     "title": "勇氣超人｜藍教頭",
@@ -1797,10 +2080,10 @@
       "https://suno.com/song/b5e11316-1d23-4d9d-b03c-4383940bcb84",
       "https://suno.com/song/e10a3af4-a3b3-494f-8d09-6613f90e6f4a"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:45Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 156,
@@ -1866,7 +2149,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "b5e11316-1d23-4d9d-b03c-4383940bcb84",
+    "selected_url": "https://suno.com/song/b5e11316-1d23-4d9d-b03c-4383940bcb84",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "b5e11316-1d23-4d9d-b03c-4383940bcb84"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_lanMgr": {
     "title": "勇氣超人｜藍經理",
@@ -1879,10 +2172,10 @@
       "https://suno.com/song/bf57c9d4-6be8-48ec-8220-8bda4d6641b7",
       "https://suno.com/song/71e4d544-8f2b-4468-9939-9a7af1172cc5"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:34:44Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 140,
@@ -1917,7 +2210,8 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Distorted electric guitar drives the syncopated riffing, with aggressive supersaw synth support.\",\"groove\":\"Steady, driving mechanical march with a strong electronic pulse; measured at 144 BPM, slightly above the requested 140 BPM.\",\"atmosphere\":\"Intense, aggressive, high-stakes rock/electronic energy that suits a boss battle and the controlling-manager brief.\",\"strength\":\"Clear, forceful guitar-and-synth interplay and consistently high energy; no vocals heard.\",\"weakness\":\"The tempo is 144 rather than the requested exact 140 BPM, and the intensity stays fairly constant with little dynamic contrast.\",\"transition_or_loop_candidate\":\"The repetitive internal passage around 0:26–0:52 sounds like a plausible loop candidate; seamless looping was not tested.\",\"confidence\":\"high\"}"
       },
       {
         "version": "B",
@@ -1946,10 +2240,23 @@
         "voice_check": {
           "status": "automatic_tag_screen_only",
           "human_voice": null
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Bright, aggressive synthesizer lead; guitar riffs are not prominent in the description.\",\"groove\":\"Steady, mechanical march-like 4/4 pulse, measured at 141 BPM—close to, but not exactly, the 140 BPM target.\",\"atmosphere\":\"High-energy, intense action-game feel; broadly fits a hot-blooded boss cue.\",\"strength\":\"Driving pulse, clear lead, and distinct elements in a balanced mix.\",\"weakness\":\"The measured tempo is 1 BPM above target, and the described synth-forward lead does not strongly deliver the requested distorted-guitar/djent identity.\",\"transition_or_loop_candidate\":\"The opening and ending are clear; the arrangement sounds loop-oriented, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "71e4d544-8f2b-4468-9939-9a7af1172cc5",
+    "selected_url": "https://suno.com/song/71e4d544-8f2b-4468-9939-9a7af1172cc5",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 機械行進脈衝與較符合要求的141 BPM；A 吉他更突出但節奏144超差。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Bright, aggressive synthesizer lead; guitar riffs are not prominent in the description.\",\"groove\":\"Steady, mechanical march-like 4/4 pulse, measured at 141 BPM—close to, but not exactly, the 140 BPM target.\",\"atmosphere\":\"High-energy, intense action-game feel; broadly fits a hot-blooded boss cue.\",\"strength\":\"Driving pulse, clear lead, and distinct elements in a balanced mix.\",\"weakness\":\"The measured tempo is 1 BPM above target, and the described synth-forward lead does not strongly deliver the requested distorted-guitar/djent identity.\",\"transition_or_loop_candidate\":\"The opening and ending are clear; the arrangement sounds loop-oriented, but seamless looping has not been tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_boss_midKing": {
     "title": "勇氣超人｜特大隻的悶幹譙",
@@ -1962,10 +2269,10 @@
       "https://suno.com/song/3ebc3512-f0aa-4488-b34e-ba7545f43282",
       "https://suno.com/song/0661711c-19c4-41fc-8b07-499c19858d8b"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:08Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 112,
@@ -2034,7 +2341,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "0661711c-19c4-41fc-8b07-499c19858d8b",
+    "selected_url": "https://suno.com/song/0661711c-19c4-41fc-8b07-499c19858d8b",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "0661711c-19c4-41fc-8b07-499c19858d8b"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_kabanKing": {
     "title": "勇氣超人｜加班鬼王",
@@ -2047,10 +2364,10 @@
       "https://suno.com/song/1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
       "https://suno.com/song/02c1dc42-715a-42a8-b07c-a2442e519650"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:11Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 150,
@@ -2114,7 +2431,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+    "selected_url": "https://suno.com/song/1528a0ee-6a13-4ed6-bda2-6215eb51cc8e",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "1528a0ee-6a13-4ed6-bda2-6215eb51cc8e"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_duo": {
     "title": "勇氣超人｜新雞與八卦蛇",
@@ -2127,10 +2454,10 @@
       "https://suno.com/song/b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
       "https://suno.com/song/20fa6cf8-6b4a-4e5d-9b74-ff70c8bddde2"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:10Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 154,
@@ -2196,7 +2523,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+    "selected_url": "https://suno.com/song/b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "b0c81ab0-13d8-4b4e-bdcd-2cbddf15cd02"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_ganqiaoFull": {
     "title": "勇氣超人｜幹譙龍",
@@ -2209,10 +2546,10 @@
       "https://suno.com/song/d58f234f-bc1b-4759-8da8-5ed0155685ea",
       "https://suno.com/song/f460d4b7-2fa1-4c9c-8402-aab1c1c35e44"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:12Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 172,
@@ -2280,7 +2617,19 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "f460d4b7-2fa1-4c9c-8402-aab1c1c35e44",
+    "selected_url": "https://suno.com/song/f460d4b7-2fa1-4c9c-8402-aab1c1c35e44",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "f460d4b7-2fa1-4c9c-8402-aab1c1c35e44"
+    ],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差"
+    ]
   },
   "bgm_boss_guan": {
     "title": "勇氣超人｜冠老闆",
@@ -2293,10 +2642,10 @@
       "https://suno.com/song/2846d600-238d-4d45-b6da-88ea006b985e",
       "https://suno.com/song/a2264fb9-d4c6-4cc5-9f2a-21ad90691141"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:33Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 148,
@@ -2363,7 +2712,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "a2264fb9-d4c6-4cc5-9f2a-21ad90691141",
+    "selected_url": "https://suno.com/song/a2264fb9-d4c6-4cc5-9f2a-21ad90691141",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "a2264fb9-d4c6-4cc5-9f2a-21ad90691141"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_jiamangKing": {
     "title": "勇氣超人｜假忙森主管",
@@ -2376,10 +2735,10 @@
       "https://suno.com/song/09e50f67-00e9-43e5-ac40-d23a1138800d",
       "https://suno.com/song/808babfd-dfdf-49e9-b9f7-5998fa471706"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:36Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 158,
@@ -2444,7 +2803,17 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "09e50f67-00e9-43e5-ac40-d23a1138800d",
+    "selected_url": "https://suno.com/song/09e50f67-00e9-43e5-ac40-d23a1138800d",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "09e50f67-00e9-43e5-ac40-d23a1138800d"
+    ],
+    "selected_qa_flags": []
   },
   "bgm_boss_rage": {
     "title": "勇氣超人｜魔王久戰加壓",
@@ -2457,10 +2826,10 @@
       "https://suno.com/song/a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
       "https://suno.com/song/cb1b62a7-2ff8-4b1e-8d47-97c8c106add7"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:34Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "user_like",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 165,
@@ -2532,7 +2901,19 @@
         }
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+    "selected_url": "https://suno.com/song/a2ef5a8a-fd37-43c6-97e4-cbbc729b60df",
+    "selected_by": "user_like",
+    "selection_reason": "依使用者按讚指定。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [
+      "a2ef5a8a-fd37-43c6-97e4-cbbc729b60df"
+    ],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差"
+    ]
   },
   "bgm_transform": {
     "title": "勇氣超人｜首次變身劇情",
@@ -2545,10 +2926,10 @@
       "https://suno.com/song/a7c980c8-308a-47cb-9423-48379be41e51",
       "https://suno.com/song/2c42a4d8-8c75-4fea-b5fc-35564dffe1e0"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:37Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 150,
@@ -2586,7 +2967,8 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds purely instrumental; no singing, wordless voice, chant, speech, or shout is audible.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No audible human voice.\",\"lead\":\"Arpeggiated electronic synth leads the cue; a clearly identifiable four-bar hero riff led by distorted guitar is not apparent.\",\"groove\":\"Driving four-on-the-floor trance pulse, steady but measured at 139 BPM rather than the requested 150 BPM.\",\"atmosphere\":\"Urgent, futuristic, and broadly heroic; the rising electronic build suits a transformation, though the rock/trance guitar identity is underrepresented.\",\"strength\":\"Energetic build and a dramatic one-beat break set up a forceful drop; the mix sounds clear and uncluttered, with a punchy ending.\",\"weakness\":\"Misses the exact target tempo, and the lead/drop are synth-centered rather than clearly delivering the requested distorted-guitar power-chord hero riff and retained motif.\",\"transition_or_loop_candidate\":\"The ending sounds clean and punchy, so it may work as a transition; no seamless loop was tested. The break before the drop is a strong transition point.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -2615,10 +2997,27 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless voice, chant, speech, or shout detected; the track sounds instrumental, with synth melodies and percussion.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice.\",\"lead\":\"A prominent distorted synth lead carries the melody; the brief’s distorted electric-guitar hero riff is not clearly audible as the lead.\",\"groove\":\"Fast, steady four-beat drive with punchy kick and busy hi-hats. The measured tempo is about 140 BPM, below the 150 BPM target.\",\"atmosphere\":\"Intense, futuristic, and suitable for a transformation scene; the electronic energy fits, though the described sound leans more synth-driven than hot-blooded rock/trance fusion.\",\"strength\":\"Clear rise into a distinct high-energy drop, with no obvious vocal content and a decisive ending. The short cue has a plausible phrase-end loop candidate, but seamless looping is untested.\",\"weakness\":\"Tempo misses the requested target, and the lead/arrangement does not clearly deliver the specified distorted-guitar hero riff or one-beat silence before the drop. The mix is clear, but measured dynamic range is low, suggesting compressed intensity.\",\"transition_or_loop_candidate\":\"The build-to-drop is a strong transformation transition; the final decisive phrase ending is a possible loop/edit point, not a verified seamless loop.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "2c42a4d8-8c75-4fea-b5fc-35564dffe1e0",
+    "selected_url": "https://suno.com/song/2c42a4d8-8c75-4fea-b5fc-35564dffe1e0",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 蓄勢至 drop 的轉折更適合變身；140.2 BPM 未達150，尚需對時調整。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差",
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對",
+      "原始長度須按需求表剪輯/對時"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice.\",\"lead\":\"A prominent distorted synth lead carries the melody; the brief’s distorted electric-guitar hero riff is not clearly audible as the lead.\",\"groove\":\"Fast, steady four-beat drive with punchy kick and busy hi-hats. The measured tempo is about 140 BPM, below the 150 BPM target.\",\"atmosphere\":\"Intense, futuristic, and suitable for a transformation scene; the electronic energy fits, though the described sound leans more synth-driven than hot-blooded rock/trance fusion.\",\"strength\":\"Clear rise into a distinct high-energy drop, with no obvious vocal content and a decisive ending. The short cue has a plausible phrase-end loop candidate, but seamless looping is untested.\",\"weakness\":\"Tempo misses the requested target, and the lead/arrangement does not clearly deliver the specified distorted-guitar hero riff or one-beat silence before the drop. The mix is clear, but measured dynamic range is low, suggesting compressed intensity.\",\"transition_or_loop_candidate\":\"The build-to-drop is a strong transformation transition; the final decisive phrase ending is a possible loop/edit point, not a verified seamless loop.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_talk": {
     "title": "勇氣超人｜劇情對話",
@@ -2631,10 +3030,10 @@
       "https://suno.com/song/2a7c9aba-ba66-4a48-a78a-59ec2068718b",
       "https://suno.com/song/229a6f5a-1f8c-4e73-a1b5-a89f27f625ef"
     ],
-    "pick": null,
+    "pick": "A",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:57Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 100,
@@ -2672,7 +3071,8 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless vocalizing, chant, speech, or shout; the track consists of electronic instrumentation and percussion.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Clean electric guitar carries the melody; the sound is gentle rather than distorted. No clear trance arpeggio or supersaw lead is audible.\",\"groove\":\"Steady, relaxed 4/4, measured at about 101.6 BPM—close to, but not exactly, the 100 BPM target.\",\"atmosphere\":\"Warm and light enough for dialogue, with a mellow, melodic feel; it does not strongly deliver the brief’s hot-blooded rock/trance fusion.\",\"strength\":\"Consistent low-to-moderate intensity, a distinct clean-guitar lead, and unobtrusive backing make it dialogue-friendly.\",\"weakness\":\"The measured tempo is slightly above target, and the arrangement lacks the requested distorted-guitar/live-rock and trance-supersaw character.\",\"transition_or_loop_candidate\":\"The texture stays fairly consistent; a middle passage around 0:08–1:24 seems a plausible loop candidate, but seamless looping has not been tested. The track has a short fade-in and a sustained fade-out.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -2700,10 +3100,23 @@
           "status": "Suno listening agent",
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track is entirely instrumental, featuring electronic synth and percussion elements; no singing, wordless vocals, chant, speech, or shouts are audible.\"}"
-        }
+        },
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"None audible; instrumental.\",\"lead\":\"Bright rhythmic synth pluck/arpeggio with warm sustained synth pad; the lead is electronic rather than clean guitar.\",\"groove\":\"Steady 4/4, measured at 100.3 BPM—very close to the 100 BPM target, with little timing variation. Mid-tempo and driving.\",\"atmosphere\":\"Focused and slightly mysterious, with enough warmth to sit under story dialogue, though the driving energy is less gentle and unobtrusive than requested.\",\"strength\":\"Consistent pulse and dynamics; clean, balanced mix with no obvious clutter. The electronic pluck gives the cue a distinct lead.\",\"weakness\":\"The audible lead is synth rather than gentle clean guitar, and the driving electronic character is less conversation-soft than the brief suggests.\",\"transition_or_loop_candidate\":\"The main phrase’s ending is a plausible loop candidate, but the track ends abruptly; a seamless loop has not been established.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+    "selected_url": "https://suno.com/song/2a7c9aba-ba66-4a48-a78a-59ec2068718b",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "A 溫暖乾淨電吉他、平緩和不搶台詞的人物對話氛圍。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice or speech.\",\"lead\":\"Clean electric guitar carries the melody; the sound is gentle rather than distorted. No clear trance arpeggio or supersaw lead is audible.\",\"groove\":\"Steady, relaxed 4/4, measured at about 101.6 BPM—close to, but not exactly, the 100 BPM target.\",\"atmosphere\":\"Warm and light enough for dialogue, with a mellow, melodic feel; it does not strongly deliver the brief’s hot-blooded rock/trance fusion.\",\"strength\":\"Consistent low-to-moderate intensity, a distinct clean-guitar lead, and unobtrusive backing make it dialogue-friendly.\",\"weakness\":\"The measured tempo is slightly above target, and the arrangement lacks the requested distorted-guitar/live-rock and trance-supersaw character.\",\"transition_or_loop_candidate\":\"The texture stays fairly consistent; a middle passage around 0:08–1:24 seems a plausible loop candidate, but seamless looping has not been tested. The track has a short fade-in and a sustained fade-out.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_victory": {
     "title": "勇氣超人｜勝利短曲",
@@ -2716,10 +3129,10 @@
       "https://suno.com/song/d1d2938f-109d-4c18-b1af-b9136a06b690",
       "https://suno.com/song/3ed583f1-355a-4ffe-9296-2ed494b94193"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:59Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 150,
@@ -2759,7 +3172,8 @@
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
         "motif_verified": false,
-        "special_qa": "Yes—this sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves at about 0:06, so the probable cut is 0:00–0:06; resolution within the six-second target is clear."
+        "special_qa": "Yes—this sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves at about 0:06, so the probable cut is 0:00–0:06; resolution within the six-second target is clear.",
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No human voice audible.\",\"lead\":\"Bright synthesized lead melody; the requested triumphant guitar lick is not clearly audible.\",\"groove\":\"Fast, steady 4/4 feel, but measured at about 140 BPM rather than the requested 150 BPM.\",\"atmosphere\":\"Celebratory, energetic victory cue with a hot-blooded electronic-rock feel.\",\"strength\":\"Clear, energetic motif and spacious mix; it starts and ends cleanly, resolving to silence.\",\"weakness\":\"Tempo misses the target, and the lead sounds synth-focused rather than clearly guitar-led.\",\"transition_or_loop_candidate\":\"Clean ending is suitable as a cue endpoint; the rhythmic passage could serve as a loop candidate, though seamless looping was not tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -2791,10 +3205,26 @@
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
         "motif_verified": false,
-        "special_qa": "Yes—it sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves clearly at about 0:04, within the 6-second target; a probable cut is around 0:04, allowing a brief tail if desired."
+        "special_qa": "Yes—it sounds like an isolated instrumental game-victory sting, with no audible human voice. The phrase resolves clearly at about 0:04, within the 6-second target; a probable cut is around 0:04, allowing a brief tail if desired.",
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, prominent synth lead; the requested triumphant guitar lick is not clearly audible.\",\"groove\":\"Driving, fast, steady 150 BPM dance-rock pulse in 4/4.\",\"atmosphere\":\"Energetic, euphoric, and victory-like.\",\"strength\":\"The cue has a forceful, upbeat electronic sound, steady target tempo, and clean, uncluttered mix.\",\"weakness\":\"It reads more synth-driven than hot-blooded guitar-led rock/trance, and its abrupt start and end do not provide a cleanly resolved six-second sting.\",\"transition_or_loop_candidate\":\"No clear loop candidate; the abrupt ending makes a seamless loop unlikely. A transition would need an edit or fade.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "3ed583f1-355a-4ffe-9296-2ed494b94193",
+    "selected_url": "https://suno.com/song/3ed583f1-355a-4ffe-9296-2ed494b94193",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 勝利感強、148.8 BPM更近150；12秒需剪成要求短曲。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對",
+      "原始長度須按需求表剪輯/對時"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, prominent synth lead; the requested triumphant guitar lick is not clearly audible.\",\"groove\":\"Driving, fast, steady 150 BPM dance-rock pulse in 4/4.\",\"atmosphere\":\"Energetic, euphoric, and victory-like.\",\"strength\":\"The cue has a forceful, upbeat electronic sound, steady target tempo, and clean, uncluttered mix.\",\"weakness\":\"It reads more synth-driven than hot-blooded guitar-led rock/trance, and its abrupt start and end do not provide a cleanly resolved six-second sting.\",\"transition_or_loop_candidate\":\"No clear loop candidate; the abrupt ending makes a seamless loop unlikely. A transition would need an edit or fade.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_defeat": {
     "title": "勇氣超人｜戰敗短曲",
@@ -2807,10 +3237,10 @@
       "https://suno.com/song/5bb08910-7403-4c89-bc8d-b5f7833ae2ad",
       "https://suno.com/song/ededc302-8d89-4814-ac60-b8e3a7a485d5"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:35:59Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 90,
@@ -2846,7 +3276,8 @@
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible singing, wordless voice, chant, speech, shout, or other human vocalization. The track sounds entirely instrumental, with synthesized percussion, bass, and lead melodies; no voice-like sound is clearly human.\"}"
         },
-        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no human voice audible. The descending synth phrase resolves by about 0:03, so a probable cut region is around 0:03, within the 4-second target."
+        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no human voice audible. The descending synth phrase resolves by about 0:03, so a probable cut region is around 0:03, within the 4-second target.",
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Distorted electric guitar leads; the cue sounds guitar-forward.\",\"groove\":\"Steady and close to the requested 90 BPM (measured 89.8 BPM); the audible subdivision can feel quicker. It is longer than the requested four-second sting.\",\"atmosphere\":\"Comic, energetic, and dramatic, fitting the defeat-game cue tone. The requested trance-pad fade is not clearly evident in the listen.\",\"strength\":\"High-energy impact and a steady pulse; the guitar-centered sound suits hot-blooded rock. Mix is uncluttered.\",\"weakness\":\"It runs 14.8 seconds rather than resolving to silence at 4 seconds; it starts abruptly and fades out rather than ending cleanly at the requested mark. Guitar pitch dive and supersaw/trance elements are not clearly confirmed.\",\"transition_or_loop_candidate\":\"The fade-out could serve as an exit, but the cue does not present a clear four-second transition or loop passage; seamless looping was not tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -2875,10 +3306,25 @@
           "human_voice": false,
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental, with electronic percussion, synthesizers, and guitar-like tones; no singing, speech, chant, shout, or wordless human vocalization is audible.\"}"
         },
-        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no audible human voice. The phrase resolves within the 4-second target; the likely cut region is 0:02–0:03."
+        "special_qa": "Yes—this is an isolated instrumental game-defeat sting, with no audible human voice. The phrase resolves within the 4-second target; the likely cut region is 0:02–0:03.",
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"A distorted electric guitar leads with a descending pitch-dive riff, backed by bright synths and punchy drums.\",\"groove\":\"Driving, steady four-beat rock/trance pulse; measured at about 91.7 BPM, close but not exactly 90 BPM.\",\"atmosphere\":\"Energetic, dramatic defeat sting with a slightly comic edge; broadly suits the hot-blooded rock/trance brief.\",\"strength\":\"The guitar dive and energetic impact make the defeat gesture clear and immediate.\",\"weakness\":\"The audio lasts 13.2 seconds rather than resolving to silence at 4 seconds, so it does not meet the requested duration or cutoff; tempo is also slightly above target.\",\"transition_or_loop_candidate\":\"The opening attack is a usable sting entrance, but the rapid ending fade is not a tested seamless loop; trim or reshape to resolve at 4 seconds.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "ededc302-8d89-4814-ac60-b8e3a7a485d5",
+    "selected_url": "https://suno.com/song/ededc302-8d89-4814-ac60-b8e3a7a485d5",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 的電吉他下滑音和喜劇感較合戰敗，13.2秒需剪至4秒。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "原始長度須按需求表剪輯/對時"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"No human voice is audible.\",\"lead\":\"A distorted electric guitar leads with a descending pitch-dive riff, backed by bright synths and punchy drums.\",\"groove\":\"Driving, steady four-beat rock/trance pulse; measured at about 91.7 BPM, close but not exactly 90 BPM.\",\"atmosphere\":\"Energetic, dramatic defeat sting with a slightly comic edge; broadly suits the hot-blooded rock/trance brief.\",\"strength\":\"The guitar dive and energetic impact make the defeat gesture clear and immediate.\",\"weakness\":\"The audio lasts 13.2 seconds rather than resolving to silence at 4 seconds, so it does not meet the requested duration or cutoff; tempo is also slightly above target.\",\"transition_or_loop_candidate\":\"The opening attack is a usable sting entrance, but the rapid ending fade is not a tested seamless loop; trim or reshape to resolve at 4 seconds.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_ending": {
     "title": "勇氣超人｜結局過場",
@@ -2891,10 +3337,10 @@
       "https://suno.com/song/e424edea-6b79-43c5-80c9-57685f57c626",
       "https://suno.com/song/64c0c996-c2ba-464b-ab8e-841a8e270138"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:36:00Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 128,
@@ -2930,7 +3376,8 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocal, chant, speech, or shout; the track sounds instrumental, with synthesizers and percussion.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No human voice is audible.\",\"lead\":\"Bright, aggressive synthesizer lead; piano and clean guitar are not prominent.\",\"groove\":\"Driving, steady 4/4 EDM pulse, but measured at 136.7 BPM rather than the requested 128 BPM.\",\"atmosphere\":\"Energetic and exciting, though darker and more urgent than a sunrise-like emotional ending.\",\"strength\":\"High, sustained intensity with a clear, balanced arrangement and distinct synth/bass/percussion layers.\",\"weakness\":\"Misses the exact tempo target and the requested piano/clean-guitar-to-trance-rock development; it stays consistently intense, with little sense of an emotional build.\",\"transition_or_loop_candidate\":\"The ending is clean as a standalone finish; no clear loop passage is evident, and seamless looping was not tested.\",\"confidence\":\"medium\"}"
       },
       {
         "version": "B",
@@ -2963,10 +3410,26 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"The track sounds entirely instrumental; no singing, wordless voice, chant, speech, or shout is audible.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No audible human voice; instrumental.\",\"lead\":\"Bright saw/supersaw-style synth carries the hook; the requested piano and clean-guitar growth and distorted-guitar rock lead are not prominent in the heard arrangement.\",\"groove\":\"Steady, driving four-on-the-floor dance pulse, but measured around 138 BPM rather than the requested 128 BPM.\",\"atmosphere\":\"Euphoric and uplifting, with forward-moving energy that suits a hopeful game ending, though it leans more polished EDM/pop than sunrise hero rock-trance fusion.\",\"strength\":\"Clear, energetic hook and strong build into a high-intensity drop; the beat and melodic layers read cleanly.\",\"weakness\":\"Tempo misses the brief, and the arrangement sounds synth-led rather than the requested piano/clean guitar developing into live drums and distorted guitars; the climax is consistently dance-oriented.\",\"transition_or_loop_candidate\":\"The regular groove around 0:15–0:45 sounds like a plausible repeat/edit passage; the track begins abruptly and fades out, and seamless looping has not been tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "64c0c996-c2ba-464b-ab8e-841a8e270138",
+    "selected_url": "https://suno.com/song/64c0c996-c2ba-464b-ab8e-841a8e270138",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 明亮希望、情緒上揚更合男孩成熟的結局；138.1 BPM 與128差距需另處理，無法直接稱合格。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "BPM超±3，接入前須對時或確認容差",
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":6,\"human_voice\":\"No audible human voice; instrumental.\",\"lead\":\"Bright saw/supersaw-style synth carries the hook; the requested piano and clean-guitar growth and distorted-guitar rock lead are not prominent in the heard arrangement.\",\"groove\":\"Steady, driving four-on-the-floor dance pulse, but measured around 138 BPM rather than the requested 128 BPM.\",\"atmosphere\":\"Euphoric and uplifting, with forward-moving energy that suits a hopeful game ending, though it leans more polished EDM/pop than sunrise hero rock-trance fusion.\",\"strength\":\"Clear, energetic hook and strong build into a high-intensity drop; the beat and melodic layers read cleanly.\",\"weakness\":\"Tempo misses the brief, and the arrangement sounds synth-led rather than the requested piano/clean guitar developing into live drums and distorted guitars; the climax is consistently dance-oriented.\",\"transition_or_loop_candidate\":\"The regular groove around 0:15–0:45 sounds like a plausible repeat/edit passage; the track begins abruptly and fades out, and seamless looping has not been tested.\",\"confidence\":\"medium\"}"
+    }
   },
   "bgm_credits": {
     "title": "勇氣超人｜製作名單",
@@ -2979,10 +3442,10 @@
       "https://suno.com/song/566822be-2406-440c-acf6-d0af7b755f31",
       "https://suno.com/song/8d4b97cf-cbc0-49ce-ba90-ee7e79c05229"
     ],
-    "pick": null,
+    "pick": "B",
     "model": "Suno v6.1 (actual model recorded in each source clip metadata)",
     "created_at": "2026-12-25T14:36:31Z",
-    "selection_method": "user liked clip after notifying Kevin",
+    "selection_method": "kevin_scene_audio_review",
     "cover_source": "02_brave_guy/assets/source/pic/branding/brave_guy_branding05_icon_01_logo.png",
     "cover_asset_id": "ast_01a2ad8d-d3f3-72c8-8971-4a3b1a61bfd8",
     "target_bpm": 140,
@@ -3019,7 +3482,8 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"Full-track listening indicates only instrumental synthesizer, electronic percussion, and guitar-like timbres; no singing, wordless voice, chant, speech, shout, or other vocalization is audible.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "The cue is a strong action-game fit: a steady, driving 4/4 electronic beat and bright, aggressive synth lead give it a futuristic, high-energy feel. It sustains intensity, has no audible human voice, and the mix sounds clear rather than cluttered. The opening builds briefly and the ending stops cleanly; the repeating groove suggests a possible loop passage, though seamless looping has not been verified. The measured tempo is essentially on target at 140 BPM. The main mismatch is that the audible lead is synth-forward rather than the requested distorted-guitar/live-rock-trance blend, and the cue does not clearly deliver an extended guitar solo or celebratory chorus lift. Confidence is medium: the instrumental and groove impressions are clear, but the specific motif and arrangement details are not verified here.\n```json\n{\"scene_fit_score_1_to_10\":7,\"human_voice\":\"No audible human voice.\",\"lead\":\"Bright, aggressive synth lead; not clearly a guitar lead.\",\"groove\":\"Driving, steady 4/4 electronic dance beat; measured at 140.1 BPM with very little variation.\",\"atmosphere\":\"Futuristic, intense, high-energy action-game feel.\",\"strength\":\"Consistent intensity, clear mix, on-target tempo, clean stop, and a repeating groove that could offer a loop candidate.\",\"weakness\":\"Synth-forward rather than the requested distorted-guitar/live-drum rock-trance sound; no clear extended guitar solo or celebratory chorus lift.\",\"transition_or_loop_candidate\":\"The steady repeating groove is a plausible loop passage; opening has a short build and ending is a clean stop. Seamless looping was not tested.\",\"confidence\":\"medium\"}\n```"
       },
       {
         "version": "B",
@@ -3051,9 +3515,24 @@
           "notes": "{\"human_voice\":false,\"timestamps\":[],\"confidence\":\"high\",\"evidence\":\"No audible human singing, wordless vocalizing, chant, speech, or shout; the track sounds entirely instrumental, with synthesized electronic elements and percussion.\"}"
         },
         "provisional_title_reference": "be31e6e0-d972-481b-8bf1-41adf636a16d",
-        "motif_verified": false
+        "motif_verified": false,
+        "scene_listening_review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Bright, saw-like supersaw synth melody; the cue is synth-led rather than led by distorted guitar.\",\"groove\":\"Driving, steady 4/4 rock-trance pulse, measured at about 140.5 BPM with very little timing variation.\",\"atmosphere\":\"Triumphant, energetic and celebratory; a good fit for heroic end credits.\",\"strength\":\"Strong forward momentum, high sustained intensity and a clean, balanced mix.\",\"weakness\":\"The sound is predominantly synth-driven, so the requested distorted-guitar character and extended guitar solo are not prominent. The intensity stays fairly constant.\",\"transition_or_loop_candidate\":\"The opening is immediate and punchy; the ending resolves with a sustained chord and cymbal wash. Around 1:30 sounds like a possible loop passage, though seamlessness has not been tested.\",\"confidence\":\"medium\"}"
       }
     ],
-    "selected_edit": null
+    "selected_edit": null,
+    "selected_clip_id": "8d4b97cf-cbc0-49ce-ba90-ee7e79c05229",
+    "selected_url": "https://suno.com/song/8d4b97cf-cbc0-49ce-ba90-ee7e79c05229",
+    "selected_by": "kevin_scene_audio_review",
+    "selection_reason": "B 昂揚歡慶、尾奏持續和弦與鈸尾，適合片尾名單。",
+    "selection_date": "2026-12-26 UTC+08",
+    "selection_status": "selected_candidate_pending_download_qa",
+    "user_liked_clip_ids": [],
+    "selected_qa_flags": [
+      "先前用標題B作暫定參考；定案標題A後主題動機尚待比對"
+    ],
+    "selection_listening_evidence": {
+      "method": "Suno audio-listen (no charge)",
+      "review": "{\"scene_fit_score_1_to_10\":8,\"human_voice\":\"None audible.\",\"lead\":\"Bright, saw-like supersaw synth melody; the cue is synth-led rather than led by distorted guitar.\",\"groove\":\"Driving, steady 4/4 rock-trance pulse, measured at about 140.5 BPM with very little timing variation.\",\"atmosphere\":\"Triumphant, energetic and celebratory; a good fit for heroic end credits.\",\"strength\":\"Strong forward momentum, high sustained intensity and a clean, balanced mix.\",\"weakness\":\"The sound is predominantly synth-driven, so the requested distorted-guitar character and extended guitar solo are not prominent. The intensity stays fairly constant.\",\"transition_or_loop_candidate\":\"The opening is immediate and punchy; the ending resolves with a sustained chord and cymbal wash. Around 1:30 sounds like a possible loop passage, though seamlessness has not been tested.\",\"confidence\":\"medium\"}"
+    }
   }
 }
