@@ -277,7 +277,7 @@ export class Foe {
     const g = this.g;
     if (this.invuln) { g.fx.number(this.x, this.def.height + 0.5, this.z, t('hud.invalid'), 'dmg-block'); return; }
     dmg *= (this.vuln.t > 0 ? this.vuln.mul : 1) * (this.def.takenMul ?? 1);
-    this.hp -= dmg; this.flash = 0.08;
+    this.hp -= dmg; this.flash = 0.08; this.flashInk = this.g.fx.ink ? this.g.party.active.color : null;
     if (!o.quiet) g.fx.number(this.x + (Math.random() - 0.5) * 0.6, this.def.height + 0.4, this.z, String(Math.round(dmg)), o.crit ? 'dmg-crit' : '');
     const ks = (o.knock ?? 0) * (this.def.knockScale ?? 1);
     if (ks && o.dir && !this.def.isProp && this.state !== 'dash') { const d = normalize(o.dir.x, o.dir.z); this.kv.x += d.x * ks * 2.2; this.kv.z += d.z * ks * 2.2; }

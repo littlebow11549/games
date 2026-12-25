@@ -1,6 +1,7 @@
 import { MiracleCircle } from './miracle-circle.js';
 import { SpiritEffects, spiritInk } from './spirit-effects.js';
 import { SCREEN } from './screen-light.js';
+import { ADD } from './ink-fx.js';
 // One pooled, depth-tested ribbon batch for the entire team. World-space
 // centrelines use camera-facing edges so a slash stays legible at both FOVs.
 import * as THREE from 'three';
@@ -15,7 +16,7 @@ const hostile = 0xff198e;
 const capacity = 4096;
 
 class Threads {
-  constructor(scene, camera, review) {
+  constructor(scene, camera, review, ink=false) {
     this.camera=camera;
     // A centre vertex pins the hot core to the spline even on tight turns.
     this.stride=review ? 3 : 2;
@@ -36,9 +37,9 @@ class Threads {
     this.center=new THREE.Vector3();
     this.ally=new THREE.Vector3();
     const mat=new THREE.ShaderMaterial({
-      defines:review ? { BRUSH:1 } : {},
+      defines:{...(review ? { BRUSH:1 } : {}),...(ink ? { INKED:1 } : {})},
       uniforms:{phase:this.phase,center:{value:this.center},ally:{value:this.ally}},
-      side:THREE.DoubleSide,...SCREEN,forceSinglePass:true,
+      side:THREE.DoubleSide,...SCREEN,...(ink ? ADD : {}),forceSinglePass:true,
       vertexShader:`
         uniform vec3 center, ally;
         attribute vec3 ink, edge; varying vec3 pigment, coord;
@@ -54,7 +55,13 @@ class Threads {
         varying vec3 pigment,coord;
         void main() {
           float s=coord.y, v=coord.x*1.72;
-          #ifdef BRUSH
+          #ifdef INKED
+          // 飽和暈邊、本色、白熱芯，加色輸出。
+          float w=clamp(fwidth(coord.x),.02,.4), d=abs(coord.x+.05*sin(23.*s-phase));
+          vec3 c=pigment*(.5*exp(-3.*d*d)*(1.-smoothstep(.75,1.,d))+.55*(1.-smoothstep(.5-w,.5+w,d)));
+          c+=vec3(1.,.96,.9)*.55*(1.-smoothstep(.2-w,.2+w,d));
+          gl_FragColor=vec4(c*coord.z*smoothstep(0.,.14,min(s,1.-s)),0.);
+          #elif defined(BRUSH)
           // A smooth core, softer penumbra and offset colour lip. Filter
           // the thin edges in screen pixels, even on a low-DPR canvas.
           float w = clamp(fwidth(v),.022,.41);
@@ -135,9 +142,10 @@ class Threads {
 export class TeamMotion {
   constructor(g) {
     this.g=g;
-    this.lines=new Threads(g.scene,g.camera,true);
+    this.lines=new Threads(g.scene,g.camera,true,!!g.fx.ink);
     this.palette={...color,...spiritInk};
     this.signature=new SpiritEffects(this.lines);
+    this.ink=this.signature.ink=g.fx.ink;
     this.path=[];
     this.arcs=[];
     this.links=[];
@@ -148,6 +156,7 @@ export class TeamMotion {
   // The active model changes immediately. The outgoing colours fold into
   // the footprint, then the incoming element opens behind the new actor.
   handoff(from, to, tag) {
+    if (this.ink && !this.g.reduceMotion) { this.ink.arrive(from.id, to.id, to.x, to.z, tag?.params.r ?? 1.9); return; }
     this.relay = { from:this.palette[from.id], id:to.id, x:to.x, z:to.z,
       radius:tag?.params.r ?? 1.9, age:0, quiet:this.g.reduceMotion };
   }
@@ -333,6 +342,7 @@ export class TeamMotion {
     this.burst={x:h.x,z:h.z,fx:h.face.x,fz:h.face.z,ids:u.heroes??[h.id],
       params:u.params,time:0,life:cast.bond ? .72 : this.signature ? .78 : .5};
     this.cast=null;
+    if(this.ink && this.ink.ultimate(this.burst,this.g.foes)) this.burst.inked=true;
     return true;
   }
   get pushIn() {
@@ -415,7 +425,9 @@ export class TeamMotion {
       this.trace(p,p,ink,Math.max(.18,p.r*1.28),1);
     }
     const dash=this.g.party.dash;
-    if(dash){
+    if(dash && this.ink){
+      if((this.puffAt??0)<=this.clock || this.puffAt>this.clock+1){this.puffAt=this.clock+.022;this.ink.trail(dash.h.id,dash.h.x,dash.h.z,dash.dir);}
+    }else if(dash){
       this.trace(dash,dash.h,this.palette[dash.h.id],.54,.73);
       const samples=this.history.get(dash);
       if(samples.length>=3)for(const side of [-1,1]){
@@ -457,11 +469,13 @@ export class TeamMotion {
   // never combat timing or which enemy the next hop can reach.
   lightning(from,to,hop) {
     if(this.g.reduceMotion || this.links.length>=12)return false;
+    if(this.ink)return this.ink.arcLink(from,to,hop);
     this.links.push({x:from.x,z:from.z,dx:to.x-from.x,dz:to.z-from.z,hop,age:-hop*.038});
     return true;
   }
   shock(h,r,kind) {
     if(this.g.reduceMotion)return false;
+    if(this.ink)return kind==='spin_aoe' ? this.ink.spin(h.id,h.x,h.z,r,h.face) : this.ink.blast(h.id,h.x,h.z,r);
     if(this.waves.length>=3)this.waves.shift();
     this.waves.push({id:h.id,x:h.x,z:h.z,yaw:Math.atan2(h.face.z,h.face.x),kind,r,age:0});
     return true;
@@ -524,6 +538,7 @@ export class TeamMotion {
     }
   }
   follow(h) {
+    if(this.ink)return;
     const a=h.mesh.userData.artHero, cue=h.artCue;
     if(cue!==this.cue) {this.cue=cue;this.path.length=0;}
     if(!a?.on || !['attack','skill','tag','dodge'].includes(a.mode))return;
@@ -547,6 +562,7 @@ export class TeamMotion {
   }
   charge(h) {
     const ids=this.cast.ult.heroes??[h.id], t=1-this.cast.t/this.duration;
+    if(this.ink){for(const id of ids)this.ink.charge(id,h.x,h.z,t);if(ids.length===1&&!['yueli','baizhi'].includes(ids[0]))return;}
     const pull=out(t), alpha=sat(t*5);
     if(ids.length===1 && this.signature.focus(h,t))return;
     ids.forEach((id,i)=>{
@@ -559,6 +575,7 @@ export class TeamMotion {
     });
   }
   discharge(b) {
+    if(b.inked)return;
     if(this.signature.burst(b))return;
     const {x,z,fx,fz,params:p,ids}=b, t=sat(b.time/b.life);
     const fade=1-t*t, wave=out(t*1.42);

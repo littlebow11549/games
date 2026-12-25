@@ -1,4 +1,5 @@
 import { SCREEN } from './screen-light.js';
+import { inkOfColor } from './ink-fx.js';
 // 地面預警、命中閃光、鏈電線、傷害數字。敵方預警（預警紅）用 assets/runtime/pic/fx/fx_telegraph_* 貼圖（warm() 載入前或載入失敗時退回程式畫的形狀）；
 // AR-051 E 的地面貼花可從戰鬥審稿入口檢查。
 import * as THREE from 'three';
@@ -133,6 +134,11 @@ export class Fx {
   // Ribbon in attack space. The white cutting edge, coloured shell,
   // secondary filaments and soft bloom share a single draw call.
   sweep(h, hit) {
+    if (this.ink) {
+      this.ink.sweep(h, hit);
+      if (!this.reduce()) { this.bounce.color.set(hit.hitbox.shape === 'rect' ? 0x6d8cff : h.color); this.bounce.position.set(h.x + 1.1 * h.face.x, 1.3, h.z + 1.1 * h.face.z); this.bounce.intensity = hit.heavy ? 6.5 : 4.2; }
+      return;
+    }
     if (this.reduce() || this.items.length > 58) return;
     const hb=hit.hitbox, thrust=hb.shape==='rect', reach=hb.r ?? hb.len;
     const sign=h.combo%2 ? -1 : 1, vertices=[], uv=[], index=[];
@@ -215,6 +221,7 @@ export class Fx {
   }
 
   ring(x, z, r, color = COLORS.ally, life = 0.35) {
+    if (this.ink && !this.reduce()) { this.ink.ring(inkOfColor(color), x, z, r, { life: Math.max(.3, Math.min(.8, life)) }); return; }
     this._flash(new THREE.RingGeometry(0.8, 1, 32).rotateX(-Math.PI / 2), x, 0.08, z, r, color, life);
   }
   warmShentingResonance() {
@@ -230,6 +237,7 @@ export class Fx {
 
   /** Personal 雷霆萬鈞; default procedural strike also runs if an atlas fails. */
   shentingResonance(x, z) {
+    if (this.ink) return;
     if (!this.shentingMap || this.reduce() || this.items.length>58) return;
     const map=this.shentingMap.clone();
     map.repeat.set(.25,.25); map.offset.set(0,.75);
@@ -301,6 +309,7 @@ export class Fx {
   }
 
   disc(x, z, r, color = COLORS.ally, life = 0.3) {
+    if (this.ink && !this.reduce()) { this.ink.puff(inkOfColor(color), x, z, r); return; }
     this._flash(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), x, 0.07, z, r, color, life, flareTexture());
   }
   _flash(geo, x, y, z, r, color, life, map = null) {
@@ -311,6 +320,7 @@ export class Fx {
     this.items.push({ m, age: 0, life, r, kind: 'flash' });
   }
   bolt(a, b, color = 0xc9c7ff, life = 0.18) {
+    if (this.ink && !this.reduce()) { this.ink.bolt(inkOfColor(color), [a.x, 1.1, a.z], [b.x, 1.05, b.z], { w: .9, life: Math.max(.24, life) }); this.ink.star(inkOfColor(color), b.x, 1.05, b.z, 1); return; }
     if (this.items.length > 60) return;
     const pts = [new THREE.Vector3(a.x, 1.0, a.z), new THREE.Vector3((a.x + b.x) / 2 + (Math.random() - 0.5), 1.4, (a.z + b.z) / 2 + (Math.random() - 0.5)), new THREE.Vector3(b.x, 1.0, b.z)];
     const m = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, ...SCREEN }));
@@ -446,6 +456,7 @@ export class Fx {
   update(dt, activeHero) {
     const gained = this.numberArt?.takeHealing(dt, activeHero);
     if (gained) this.number(activeHero.x, 2.4, activeHero.z, String(gained), 'dmg-heal');
+    this.ink?.update(dt);
     this.groundArt?.update(dt);
     this.enemyArt?.update(dt);
     for (const e of this.heals) { e.age += dt; if (e.age >= e.life) this._removeHeal(e); else this._placeHeal(e); }
@@ -503,6 +514,7 @@ export class Fx {
   clear() {
     this.bounce.intensity=0;
     this.ultimates?.clear();
+    this.ink?.clear();
     if (this.numberArt) {
       this.numberArt.healing = null;
       this.layer?.querySelectorAll('.dmg').forEach(el => el.remove());

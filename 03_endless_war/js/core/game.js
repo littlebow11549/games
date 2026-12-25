@@ -1,3 +1,4 @@
+import { InkFx, inkOn } from '../combat/ink-fx.js';
 import { lightHero } from '../combat/spirit-effects.js';
 // 遊戲主體：渲染器、主迴圈、時間縮放（命中停頓、字卡暫停、極限閃避慢動作）與各系統的串接。
 import * as THREE from 'three';
@@ -46,6 +47,7 @@ export class Game {
     const sc = this.sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 50;
     this.scene.add(this.sun, this.sun.target);
     this.fx = new Fx(this.scene, root.querySelector('#dmg-layer'), this.camera, flags.enemyArt, true); this.fx.reduce = () => this.reduceMotion;
+    if (inkOn()) { this.fx.ink = new InkFx(this.scene, () => this.reduceMotion); this.fx.ink.open = (x, z) => this.canWalk(x, z, .2); }
     if (flags.numberArt) this.fx.numberArt = new NumberArt();
     this.projectiles = new Projectiles(this);
     this.pres = new Presentation(this.data.presentation, root, () => this.reduceMotion, audio);
@@ -306,7 +308,7 @@ export class Game {
     if (this.phase === 'combat' && this.stage) {
       let dt = real;
       if (this.paused || this.pres.cutActive) dt = 0;
-      else if (this.pres.hitstop > 0) { this.pres.hitstop -= real; dt = 0; if (this.cityReview) this.fx.advanceTrails(real * .48, true); }
+      else if (this.pres.hitstop > 0) { this.pres.hitstop -= real; dt = 0; if (this.cityReview) this.fx.advanceTrails(real * .48, true); this.fx.ink?.update(real * .4); }
       else if (this.slow.t > 0) { this.slow.t -= real; dt = real * this.slow.scale; }
       if (dt > 0) { this.step(dt); stepped = true; }
       const h = this.party.active;
