@@ -225,9 +225,9 @@ export function waterMaterial(pool){
 export function skyMaterial(map,night){
   const n=night||{};
   // Equirectangular strip, -5 to 51.25 degrees; the zenith continues its top colour.
-  return new T.ShaderMaterial({name:'Campus horizon',depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
+  return new T.ShaderMaterial({name:'Campus horizon',depthWrite:false,depthTest:true,side:T.BackSide,toneMapped:false,uniforms:{map:{value:map},time:shared.time,low:c(n.low??'#000000'),high:c(n.high??'#ffffff'),glow:c(n.glow??'#000000'),amount:{value:n.amount??0},stars:{value:n.stars??0},top:c(n.top??'#000000'),topMix:{value:n.top?n.topMix??1:0},topAt:{value:n.topAt??34},disc:c(n.disc??'#fff2d6'),halo:{value:n.halo??.30},moon:{value:n.moon?new T.Vector3(...n.moon).normalize():new T.Vector3(0,-1,0)}},
     vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
-    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars;uniform vec3 low,high,glow,moon;
+    fragmentShader:`varying vec3 d;uniform sampler2D map;uniform float time,amount,stars,topMix,topAt,halo;uniform vec3 low,high,glow,moon,top,disc;
     float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     void main(){vec3 n=normalize(d);float lat=degrees(asin(n.y)),v=clamp((lat+5.)/56.25,.004,.996);
      float u=atan(n.x,-n.z)/6.2831853+.5;vec2 dx=vec2(dFdx(u),dFdx(v)),dy=vec2(dFdy(u),dFdy(v));
@@ -237,9 +237,10 @@ export function skyMaterial(map,night){
      vec3 s=normalize(vec3(-.62,.56,.60));c+=vec3(1.,.78,.45)*pow(max(dot(n,s),0.),24.)*.55*(1.-amount);
      float l=dot(c,vec3(.25,.6,.15));
      vec3 g=mix(low,high,smoothstep(.10,.95,l))+glow*exp(-max(lat,0.)*.075);
+     g=mix(g,top*(.72+.75*l),smoothstep(2.,topAt,lat)*topMix);
      vec2 cell=vec2(u*260.,lat*1.9),at=fract(cell)-.5;float on=step(.965,h2(floor(cell)))*smoothstep(8.,24.,lat);
      g+=stars*on*smoothstep(.30,.02,length(at))*(.6+.4*sin(time*1.7+h2(floor(cell)+3.)*40.));
-     float m=dot(n,moon);g+=vec3(1.,.95,.84)*(smoothstep(.9958,.9964,m)*.9+pow(max(m,0.),60.)*.30)*step(.01,moon.y);
+     float m=dot(n,moon);g+=disc*(smoothstep(.9958,.9964,m)*.9+pow(max(m,0.),60.)*halo)*step(.01,moon.y);
      c=mix(c,g,amount);
      gl_FragColor=vec4(c,1.);
      #include <colorspace_fragment>

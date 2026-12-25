@@ -105,3 +105,22 @@ export const EYE_THEMES={
     lights:{background:'#12322c',sun:'#eafff4',fill:'#9fd8cc',ground:'#2f6a58',sunIntensity:2.2,fillIntensity:1.7},floorStyle:{base:'#4f6a6c',baseMix:.45},decor:[{glb:'4-1/finale-crystal-rib.glb',w:2.4,d:1.6,h:3.6,every:2,gap:1.4}]},
 };
 export const EYE_STAGES=Object.keys(EYE_THEMES);
+
+// AR-075 light sample (?light=new): the approved entry targets for three stages. Colours only, no layout change.
+const LIGHT={
+  '1-2':{night:{low:'#7a4668',high:'#f0a06c',amount:1,stars:0,glow:'#6a2c10',top:'#6a60ac',topMix:1,topAt:19,moon:[.03,.085,-1],disc:'#ffbe58',halo:.62},
+    mood:{key:'#ffc27a',sky:'#7f78c4',bounce:'#b07c86',hazeLow:'#f0a070',hazeHigh:'#b088c0',haze:150},
+    lights:{sun:'#ffc486',fill:'#988fd8',ground:'#7c5a70',sunIntensity:3.0,fillIntensity:.95},pools:{color:'#ffc878',power:.30,reach:2.8}},
+  '2-2':{night:{low:'#050a20',high:'#22306a',amount:1,stars:1,glow:'#161c4c',top:'#060f30',topMix:.9,moon:[-.36,.32,-1],halo:.2},
+    mood:{key:'#a2b0e6',sky:'#3a458c',bounce:'#4a4270',hazeLow:'#1c2450',hazeHigh:'#141f50',haze:150},
+    lights:{background:'#0c1434',sun:'#d2d6ff',fill:'#7076c0',ground:'#4a406c',sunIntensity:1.45,fillIntensity:1.15},lampPower:.5,lampTone:'#ffd88a',windowGlow:4,
+    pools:{color:'#ffd068',power:.36,reach:3.8}},
+  '3-6':{lift:{vault:'#d8a044',teller:'#1c160a'},mark:{color:'#1c6a5a',trim:'#e0ac3c',paneTone:'#ffe2a0',pane:.36},
+    room:{wall:'#2c564c',trim:'#1c3a35',accent:'#e6b54e',ceiling:'#1c2a30',ceilingLight:.42,lamp:'#ffdc94',view:'dusk'},
+    mood:{key:'#fff0cc',sky:'#5f8a8c',bounce:'#7c6c50',hazeLow:'#41504a',hazeHigh:'#2c4448',haze:170},kerb:'#c79a42',surround:{kind:'stone',color:'#234a42',tile:4.4},
+    floorStyle:{base:'#7d6e62',baseMix:.62,saturation:.55},
+    lights:{background:'#16292a',sun:'#fff0d2',fill:'#94a8b8',ground:'#4c4c4a',sunIntensity:1.5,fillIntensity:.95},pools:{color:'#ffc45a',power:.75,reach:4.6,vault:true}},
+};
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('light')==='new')for(const [id,over] of Object.entries(LIGHT)){
+  const t=EYE_THEMES[id];for(const [k,v] of Object.entries(over))t[k]=v&&typeof v==='object'&&!Array.isArray(v)&&t[k]?{...t[k],...v}:v;
+}
