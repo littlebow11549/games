@@ -1,5 +1,5 @@
 import {recruitWeek, limitedShare, pickByShare} from './recruit-week.js?v=weekly1';
-import {grantGear} from './equipment.js?v=20261222-R6.6';
+import {grantGear} from './equipment.js?v=20261225-glow1';
 import {WEAPON_LIST, GEAR, canEquipItem, DUTY_LABEL} from './equipment-catalog.js?v=20261221-13b';
 export {WEAPON_LIST} from './equipment-catalog.js?v=20261221-13b';
 import {capacityBlock, duplicateGoldLabel} from './recruit-capacity.js?v=20261221-17b';

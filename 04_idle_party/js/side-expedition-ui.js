@@ -1,12 +1,12 @@
 import {outcomeCard,setOutcome} from './ui-outcome.js?v=20261216-outcomes1';
-import {showDungeonStage,showDungeonFinish} from './dungeon-stage.js?v=20261222-R6.6';
-import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261222-R6.6';
-import {GEAR} from './equipment.js?v=20261222-R6.6';
+import {showDungeonStage,showDungeonFinish} from './dungeon-stage.js?v=20261225-glow1';
+import {expeditions,sideSweepUnlocked} from './side-expeditions.js?v=20261225-glow1';
+import {GEAR} from './equipment.js?v=20261225-glow1';
 import {getHeroSkills,skillCooldown} from './hero-skills.js?v=20261221-17b';
 import {renderSkillIcon} from './battle-skills-ui.js?v=20261221-R5.1';
 import {DUNGEON_DAILY_LIMIT,DUNGEON_RESET_LIMIT,DUNGEON_RESET_PRICE,dungeonDayStatus} from './dungeon-daily.js?v=20261216-dungeon-reset10';
-import {difficultyFor} from './combat-difficulty.js?v=20261222-R6.6';
-import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261222-R6.6';
+import {difficultyFor} from './combat-difficulty.js?v=20261225-glow1';
+import {dungeonDifficultyPicker} from './dungeon-difficulty-ui.js?v=20261225-glow1';
 const art=id=>'assets/runtime/pic/services/'+id+'.webp';
 const battleArt=id=>new URL('../assets/runtime/pic/expedition-battle/'+id+'.webp',import.meta.url).href;
 const zoneNames={boss:'銅角洞窟',supply:'護送礦車',explore:'雙徑井口',spring:'回聲星泉',vault:'守護寶庫'};

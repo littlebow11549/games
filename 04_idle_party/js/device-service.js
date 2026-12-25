@@ -64,7 +64,7 @@ export async function archiveDeviceMemory(identity,record) {
     return value;
   });
   if (identity.season===ACCOUNT_SEASON) {
-    const {r4Request}=await import('./r4-account-api.js?v=20261222-R6.6');
+    const {r4Request}=await import('./r4-account-api.js?v=20261225-glow1');
     let receipt;
     try {
       receipt=await r4Request('/me/memory-archives',{deviceKey:identity.deviceKey,method:'POST',body:JSON.parse(body)});
@@ -78,7 +78,7 @@ export async function archiveDeviceMemory(identity,record) {
   }
   let origin;
   if (pagesHost(location.hostname)) {
-    const {syncPublicRegistry} = await import('./device-registration.js?v=20261222-R6.6');
+    const {syncPublicRegistry} = await import('./device-registration.js?v=20261225-glow1');
     // An enrollment already started by this or another tab owns the retry window.
     // Await its stored acknowledgement without bypassing the registration backoff.
     const deadline = performance.now() + 7000;

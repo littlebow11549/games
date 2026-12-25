@@ -1,7 +1,7 @@
 import {limitedStatus} from './recruit-week.js?v=weekly1';
 import {openCardViewer, portraitEyes} from './card-viewer.js?v=20261221-17d2';
 import {dutyLabel} from './roster-expansion.js?v=20261221-weekly1';
-import {characters} from './guide-roster.js?v=20261222-R6.6';
+import {characters} from './guide-roster.js?v=20261225-glow1';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {cardArt,cardPortrait} from './card-art.js?v=20261221-R5.1';
 

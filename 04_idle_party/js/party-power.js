@@ -1,6 +1,6 @@
 // A read-only comparison score, not a combat result or a stored stat.
-import {getTrainingQuote,ROSTER} from './model.js?v=20261222-R6.6';
-import {gearBonus} from './equipment.js?v=20261222-R6.6';
+import {getTrainingQuote,ROSTER} from './model.js?v=20261225-glow1';
+import {gearBonus} from './equipment.js?v=20261225-glow1';
 import {getHeroSkills} from './hero-skills.js?v=20261221-17b';
 import {getBreakthrough, starPassives} from './breakthrough.js?v=20261215-R3.3';
 

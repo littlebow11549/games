@@ -24,7 +24,7 @@ export function dungeonImpact() {
       }
     };
   }
-  function draw(c,pos,ep,w,h,now,lowMotion) {
+  function draw(c,pos,ep,w,h,now,lowMotion,glow=false) {
     c.save();
     c.textAlign='center'; c.lineJoin='round';
     for(const hit of hits){
@@ -34,7 +34,7 @@ export function dungeonImpact() {
       const x=p[0]+(enemy?(hit.lane%2?1:-1)*w*.081:0);
       const y=p[1]-h*(enemy?.18:.14)-(hit.lane>=2?w*.07:0);
       c.globalAlpha=lowMotion?1:Math.min(1,(1-t)*4);
-      if(!lowMotion && t<.38){
+      if(!lowMotion && !glow && t<.38){
         c.save(); c.translate(x,y);
         for(let i=0;i<8;i++){
           c.rotate(Math.PI/4);

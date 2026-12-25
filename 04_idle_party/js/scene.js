@@ -1,10 +1,11 @@
-import {dungeonImpact} from './dungeon-impact.js?v=20261222-R6.6';
+import {dungeonImpact} from './dungeon-impact.js?v=20261225-glow1';
 import {createMonsterArt} from './monster-art.js?v=20261221-art10';
 import {createLandscape} from './expedition-landscape.js?v=20261221-25e';
 import {heroDuty} from './roster-expansion.js?v=20261221-17b';
+import { createGlowFX, glowOn } from './glow-fx.js?v=20261225-glow1';
 import { createAftercastFX } from './aftercast-fx.js?v=20261215-art09-party1';
 import { art09Ability, readyArt09, art09Direction, art09Frame, createArt09Warmup } from './combat-art09.js?v=20261215-art09-party1';
-import { currentMainNode } from './main-route.js?v=20261222-R6.6';
+import { currentMainNode } from './main-route.js?v=20261225-glow1';
 import { getWorldDungeon } from './dungeons.js?v=20261215-R3.3';
 import { drawDistrict, districtFoe } from './dungeon-art.js?v=20261215-R3.3';
 // A moving strip of world-space terrain, projected onto a canvas. Characters
@@ -457,7 +458,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
   const monsters=createMonsterArt();
   const props=new Map();
   const view={w:0,h:0,dpr:0};
-  const events=sceneEvents(), art09Active=new Map(), aftercast=createAftercastFX();
+  const events=sceneEvents(), art09Active=new Map(), aftercast=createAftercastFX(), glow=glowOn()?createGlowFX():null;
+  const glowCasts=[];
   let destroyed=false;
   let reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const art09Warmup=createArt09Warmup(canvas,reducedMotion);
@@ -486,8 +488,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     if (!stageArt) canvas.toggleAttribute('data-world-field',!state.sideRun && !state.materialRun);
     const districtChanged=view.district!==dungeon.id;
     const resized=w!==view.w||h!==view.h||view.dpr!==dpr;
-    if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:1/30)-.001)return;
-    previousPhase=state.phase;previousSeq=state.lastEvent?.seq;previousFrame=now;
+    if(!resized&&!districtChanged&&state.phase===previousPhase&&state.lastEvent?.seq===previousSeq&&now>=previousFrame&&now-previousFrame<(reducedMotion?.matches?1/15:glow?.busy()?1/60:1/30)-.004)return;
+    const sinceFrame=now-previousFrame;previousPhase=state.phase;previousSeq=state.lastEvent?.seq;previousFrame=now;
     if(resized){
       Object.assign(view,{w,h,dpr});canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
       landscape.width=canvas.width;landscape.height=canvas.height;landscapeTravel=NaN;
@@ -496,7 +498,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         const bg=backdrop.getContext('2d');bg.scale(dpr,dpr);sky(bg,w,h);
       }
     }
-    if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();}
+    if(districtChanged){view.district=dungeon.id;landscapeTravel=NaN;events.effects.length=0;art09Active.clear();glow?.clear();}
     c.setTransform(dpr,0,0,dpr,0,0);
     const travel=(Number(state.distance)||0)*.28, project=projectedCamera(w,h,travel);
     const walking=state.phase==='march', fighting=state.phase==='battle';
@@ -556,7 +558,11 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         }
       }
     }
+    const shine=lowMotion?null:glow;
+    c.save();
+    if(shine){shine.step(now);shine.camera(c,w,h);}
     c.drawImage(landscape,0,0,w,h);
+    shine?.drawGround(c,w,h);
     const party=Array.isArray(state.party)?state.party:[], pos=[];
     const history=Array.isArray(state.events)&&state.events.length?state.events:state.lastEvent?[state.lastEvent]:[];
     const newest=history[history.length-1]?.seq;
@@ -574,7 +580,9 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
     if(!fighting||lowMotion||newest<events.seq||art09Boundary>events.seq) {
       art09Active.clear(); aftercast.clear();
     }
-    if(fighting&&!lowMotion) aftercast.load(party);
+    if(shine) shine.warm(party); else if(fighting&&!lowMotion) aftercast.load(party);
+    let opened=-Infinity;
+    for(const e of history)if(e.type==='encounter'||e.type==='march')opened=e.seq;
     // A restored session may already contain earlier battles. Once initialized,
     // consume every new event so simultaneous casts all reach the renderer.
     if(events.seq===null||newest<events.seq){
@@ -583,6 +591,8 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       for(const evt of history){
         if(evt.seq<=events.seq)continue;
         events.seq=evt.seq;
+        // 致命一擊會和勝利同批到達；用上一格站位照樣播完，隔太久才回來的舊事件不補播。
+        if(shine&&evt.seq>opened&&sinceFrame<.5&&['attack','enemyAttack','cast','heavy'].includes(evt.type))glowCasts.push(evt);
         if(fighting&&evt.type==='cast'&&evt.seq>art09Boundary&&Number.isInteger(evt.slot)){
           art09Active.delete(evt.slot);
           const actor=party.find(member=>member.slot===evt.slot);
@@ -595,7 +605,7 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
             if(image) art09Active.set(evt.slot,{actorId:actor.id,spec,image,t:now,allyId:ally?.id,targetSlot:ally?.slot});
           }
         }
-        const bespoke=fighting&&!lowMotion&&evt.seq>art09Boundary&&evt.type==='cast'
+        const bespoke=fighting&&!lowMotion&&!shine&&evt.seq>art09Boundary&&evt.type==='cast'
           &&aftercast.accept(party.find(m=>m.slot===evt.slot),evt,party,now,art09Active.has(evt.slot));
         if(fighting&&evt.seq>art09Boundary&&['attack','enemyAttack','cast','heavy'].includes(evt.type))
           events.effects.push({t:now,type:evt.type,slot:Number.isInteger(evt.slot)?evt.slot:0,targetSlot:evt.targetSlot,skillId:evt.skillId,interrupted:evt.interrupted,bespoke});
@@ -678,6 +688,19 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       const limit=ep[2]*1.75;
       ep[0]+=Math.max(-limit,Math.min(limit,w*.72-ep[0]))*approach;
     }
+    if(shine){
+      if(fighting&&foe){
+        const U=Math.min(ep[2]*(foe.elite?4.85:3.38),h*(stageArt?.43:.235),w*.27);
+        shine.place({U,foe:{x:ep[0],y:ep[1]-U*.42,foot:ep[1]},party:party.flatMap(m=>{const p=pos[m.slot];return p&&m.hp>0?[{slot:m.slot,front:m.row?m.row==='front':m.slot<2,x:p[0],y:p[1]-p[2]*.85,foot:p[1],r:p[2],ward:m.ward}]:[];})});
+      }
+      for(const evt of glowCasts.splice(0)){
+        const actor=party.find(m=>m.slot===evt.slot);
+        if(evt.type==='cast')shine.cast(actor,evt,art09Active.has(evt.slot));
+        else if(evt.type==='attack')shine.attack(actor);
+        else if(evt.type==='heavy'&&!Number.isInteger(evt.slot))shine.foeHeal();
+        else shine.foeHit(evt.type==='heavy'?party.filter(m=>m.row===actor?.row).map(m=>m.slot):[evt.slot],evt.type==='heavy');
+      }
+    }
     if((fighting&&foe)||walking){
       const boss=fighting ? foe.elite && foe.mechanic!=='patrolCharge' : (node?.boss??dungeon.stageInDungeon===3);
       const elite=fighting ? !!foe.elite : boss || node?.elitePatrol;
@@ -743,12 +766,13 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
         }
       }});
     }
-    if(fighting&&!lowMotion) {
+    if(fighting&&!lowMotion&&!shine) {
       aftercast.advance(state,now);
       aftercast.draw(c,state,now,pos,ep,w,h,'ground');
     }
     objects.sort((a,b)=>b.z-a.z).forEach(o=>o.draw());
-    if(fighting&&!lowMotion) aftercast.draw(c,state,now,pos,ep,w,h,'upper');
+    if(fighting&&!lowMotion&&!shine) aftercast.draw(c,state,now,pos,ep,w,h,'upper');
+    shine?.drawTop(c,w,h,fighting?state:null);
     // A trailing companion occupies the gap below the rear row during marches.
     // Very short playfields leave this area to the distance and pause controls.
     if(walking && h>=200 && companion?.complete && companion.naturalWidth && pos[2] && pos[3]){
@@ -762,12 +786,12 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       }
     }
     for(const e of events.effects){
-      if(e.bespoke)continue;
+      if(e.bespoke||shine)continue;
       let p=pos[e.slot];if(!p)continue;
       let t=(now-e.t)/.52, ease=Math.sin(t*Math.PI);
       const isEnemy=e.type==='heavy'||e.type==='enemyAttack', from=isEnemy?ep:p,to=isEnemy?p:ep;
       const source=[from[0],from[1]-from[2]*1.12], target=[to[0],to[1]-to[2]*1.05];
-      c.save();c.globalAlpha=ease;
+      c.save();c.globalAlpha=ease;if(glow)c.globalCompositeOperation='lighter';
       if(e.type==='cast'){
         const kind=identity(party.find(m=>m.slot===e.slot)||{},e.slot), self=kind==='medic'||kind==='pot';
         if(kind==='frostbear'){
@@ -828,12 +852,13 @@ export function createScene(canvas, {stageArt = null, party = []} = {}){
       }
       c.restore();
     }
-    if(motion)impact.draw(c,pos,ep,w,h,now,lowMotion);
+    if(motion)impact.draw(c,pos,ep,w,h,now,lowMotion,!!shine);
     // Windborne fireflies stay distinct from the larger combat signals.
     for(let j=0;j<9;j++){
       let x=rnd(j,59)*w+(lowMotion?0:Math.sin(now*.42+j)*6),y=(.32+.58*rnd(j,60))*h+(lowMotion?0:Math.sin(now*.26+j)*5);
       ellipse(c,x,y,1,1,'#efce8caa');
     }
+    c.restore();
 
   }
   return {render,destroy(){destroyed=true;monsters.destroy();painted?.destroy();art09Warmup.destroy();props.clear();events.effects.length=0;if(backdrop)backdrop.width=1;landscape.width=1;}};
