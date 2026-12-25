@@ -491,6 +491,7 @@
   },
   {
    "id": "train",
+   "hardCheckpoint": true,
    "label": "列車車廂",
    "name": "列車車廂",
    "type": "rest",

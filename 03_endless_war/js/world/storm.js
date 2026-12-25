@@ -43,9 +43,7 @@ export class Storm {
     this.steles = []; this.guests = []; this.guard = this.data.guard.sec; this.shelter = null; this.cabin = null;
     this.ride = 0;
     for (const id of Object.keys(this.steps)) if (!this.s.rooms[id].cleared) delete this.steps[id];
-    // A retry hands back ground, so a slow party never restarts inside the front.
-    const h = this.s.g.party.active;
-    this.frontZ = Math.max(this.frontZ, (h?.z ?? 0) + this.data.front.mercy);
+    this.regroup = true;
   }
   enter(r) {
     this.hide(); this.stopHazards(); this.gustT = 0; this.bladeT = 0; this.nextStrike = 2.5; this.hold = 0;
@@ -358,6 +356,9 @@ export class Storm {
   // ---------- each frame ----------
   update(dt) {
     const s = this.s, { g } = s, h = g.party.active, r = s.activeRoom;
+    // The party is placed after retry(), so the front gives ground on the next frame.
+    if (this.regroup) { this.regroup = false; this.frontZ = Math.max(this.frontZ, h.z + this.data.front.mercy); }
+    if (s.rooms.weather.cleared && s.checkpoint === this.map.start) s.checkpoint = 'weather';
     if (this.boarding && !g.storyOn) { this.boarding = false; this.rode = true; this.ride = this.data.ride; g.hud.toast(t('storm.depart')); g.audio?.play('sfx_boss_charge', { vol: .6 }); }
     if (this.ride > 0) { this.ride = Math.max(0, this.ride - dt); if (!this.ride) { g.hud.banner(t('storm.arrive'), t('storm.arriveSub')); g.audio?.play('sfx_door_open'); } }
     this.blowing(dt, r, h); this.sails(dt, r, h); this.rails(dt, r, h);

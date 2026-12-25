@@ -102,7 +102,7 @@ test('轉轍器三段各 5 秒，鬆手只慢慢退；完成後解鎖末班列�
   tick(1.4, true); assert.equal(T.steps.weather, 1);
   tick(10.4, true); assert.equal(T.steps.weather, 3);
   for (let i = 0; i < 20 && s.sealed; i++) { kill(); tick(1); }
-  assert.ok(s.keys.has('switch')); assert.equal(g.offers, 1);
+  assert.ok(s.keys.has('switch')); assert.equal(g.offers, 1); assert.equal(s.checkpoint, 'weather');
   assert.ok(s.openLocks.has(s.map.links.find(l => l.lock).i));
 });
 
@@ -129,9 +129,9 @@ test('觀景艙 20 秒限時：超時回橋上可再試，拿到碎片後離開�
 
 test('雷暴前線追上只落雷，不判失敗；列車會等，全滅後前線讓開', () => {
   const { g, h, s, T, enter, tick } = fixture();
-  enter('start'); T.frontZ = 140; tick(5); assert.ok(g.hits.length > 0); assert.ok(!s.done);
+  enter('start'); tick(.1); T.frontZ = 140; tick(5); assert.ok(g.hits.length > 0); assert.ok(!s.done);
   tick(200); assert.ok(T.frontZ >= s.map.byId.train.z1 + 12 - 1e-6);
-  T.retry(); assert.ok(T.frontZ > h.z + 20);
+  T.retry(); g.party.place(60, 146); tick(.05); assert.ok(T.frontZ > h.z + 20);
 });
 
 test('車廂行駛時不能下車，到站後守 60 秒，吊橋放下才過關並接 3-2', () => {
