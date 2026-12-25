@@ -123,11 +123,11 @@
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴三段重製、兔比和聖誕女孩代表動作已交影片待認可；使用者指定 Tripo 綁骨與嘴部驗證，點數待核准** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 | AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **三批24交付位已歸檔待檢查** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
-| AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **待製作；模型地板已完成，不重做** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
-| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1項兩張字標已交付待套入；第2項製作中** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
+| AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **五音效舊候選已歸檔，新音訊規則前原創非Suno；排後待調整，未正式接入** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
+| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛代表姿勢製作中；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
 | AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
-| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **使用者取消暫停，依收件順序製作，第1批3-6財務部14張** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
+| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第1批三張代表貼圖已交待檢查（牆、地、黃銅），其餘11張待認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **第1款星之旅途總覽已交，其餘依序，元件待每款認可** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **第1步十二頁升級總覽板已交付待認可；未拆製元件** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
@@ -147,8 +147,8 @@
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批目標畫面3張已交付待檢查（2-2、3-6、1-2）** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 畢方兩張已交付待套入遊戲與使用者驗收；其餘五組未做** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作已交影片待檢查，眼皮未達標待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
-| AR-092 | 全部 | 音訊統合總表：不是 Suno 的都重做 | **待製作，由 Kevin 分批交樣本** | [總表](audio-2026/README.md) | 各單自訂 |
-| AR-093 | 勇氣超人 | 音樂 37 首、音效全部重做，熱血搖滾加 trance | **待製作** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
+| AR-092 | 全部 | 音訊統合總表：不是 Suno 的都重做 | **使用者排後，待調整需求；不生成或扣點** | [總表](audio-2026/README.md) | 各單自訂 |
+| AR-093 | 勇氣超人 | 音樂 37 首、音效全部重做，熱血搖滾加 trance | **音訊統合排後，等待使用者調整；P0預估46點未核准** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
 | AR-094 | 無盡之戰 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
 | AR-095 | 星之旅途 | 配樂 5 首與揭曉音重做 | **待製作** | [需求單](audio-2026/AR-095_star-journey.md) | 見需求單 |
 | AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，小巴隊長新增 3 首 | **待製作** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
