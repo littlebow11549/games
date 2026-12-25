@@ -1,5 +1,5 @@
 // 各角色招式、合力技與敵人的疊加特效編排；元件與繪製在 ink-fx.js。
-import { InkFx, INK, inkPal, circleOn } from './ink-fx.js';
+import { InkFx, INK, inkPal, circleOn, CIRCLES } from './ink-fx.js';
 
 const TAU = Math.PI * 2;
 /** 聖印圖樣：各角色守護獸一款，對應 ink-fx.js 的 SIGIL。 */
@@ -99,8 +99,8 @@ export class InkArts extends InkFx {
       this.add(INK.SHARD, this.rnd() < .5 ? 'night' : 'light', { x: x + Math.sin(a) * d, y: this.span(.2, 2.2), z: z + Math.cos(a) * d, vx: -Math.sin(a) * d * 1.7, vz: -Math.cos(a) * d * 1.7, w: .08, h: .6, along: true, life: .5 });
     } });
   }
-  miracle(x, z, r = 4.6) {
-    this.dim(.62, .75, .6); this.star('light', x, 1.2, z, 3, { life: .34, n: 17 }); this.sigil('light', x, z, r, 1.6);
+  miracle(x, z, r = 4.6, seal = true) {
+    this.dim(.62, .75, .6); this.star('light', x, 1.2, z, 3, { life: .34, n: 17 }); if (seal) this.sigil('light', x, z, r, 1.6);
     this.ring('light', x, z, r, { life: .6 }); this.ring('night', x, z, r * 1.3, { life: .8, at: .12, thick: .16 });
     this.pillar('light', x, z, 7, 1.9, { life: .95, bias: -.2 });
     for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; this.pillar(i % 2 ? 'night' : 'light', x + Math.sin(a) * r * .84, z + Math.cos(a) * r * .84, 3.6, .62, { at: .08 + i * .03, life: .8 }); }
@@ -110,8 +110,8 @@ export class InkArts extends InkFx {
   }
 
   // ---------- 白芷 ----------
-  foxfire(x, z, foes, r) {
-    this.dim(.66, .55, .5); this.star('jade', x, 1.1, z, 2.4, { life: .3, n: 13 }); this.sigil('jade', x, z, Math.min(4.6, r), 1.3);
+  foxfire(x, z, foes, r, seal = true) {
+    this.dim(.66, .55, .5); this.star('jade', x, 1.1, z, 2.4, { life: .3, n: 13 }); if (seal) this.sigil('jade', x, z, Math.min(4.6, r), 1.3);
     this.ring('jade', x, z, r * .7, { life: .6 }); this.tails(x, z, 9, 4.6, { life: 1.15, fat: .34 });
     foes.slice(0, 8).forEach((f, i) => {
       const at = .16 + i * .05;
@@ -270,28 +270,30 @@ export class InkArts extends InkFx {
 
   // ---------- 大招與合力技 ----------
   guardian(id, x, z, r = 4.6, at = 0) {
-    if (id !== 'weiyan' || !circleOn()) return this.sigil(inkPal(id), x, z, r, 1.7, { at });
-    const life = 2.4, dir = { x: 0, z: -1 };
+    const slot = circleOn(id) ? this.circleSlot(id) : 0, pal = inkPal(id);
+    if (!slot) return this.sigil(pal, x, z, r, 1.7, { at });
+    const n = CIRCLES[id][1], life = 2.4, dir = { x: 0, z: -1 };
     this.lay(x, z, r, life, at);
-    this.sigil('fire', x, z, r, life, { at, dir, misc: [life / .9, 0, 1, 0] });
-    for (const [d, k, vy] of [[.7, .84, .9], [.95, .56, 1.7]]) this.sigil('fire', x, z, r * k, 1.15, { at: at + d, y: .15, vy, dir, misc: [1.15 / .9, 0, 1, 1] });
-    for (let i = 0; i < 26; i++) { const a = i * 2.4, q = r * this.span(.55, 1); this.add(INK.SHARD, 'fire', { x: x + Math.sin(a) * q, y: .1, z: z + Math.cos(a) * q, vy: this.span(1.6, 3.4), vx: this.span(-.3, .3), vz: this.span(-.3, .3), w: this.span(.035, .06), h: this.span(.28, .55), along: true, life: this.span(.7, 1.2), at: at + this.span(.35, 1.7) }); }
+    this.sigil(pal, x, z, r, life, { at, dir, misc: [life / .9, n, slot, 0] });
+    for (const [d, k, vy] of [[.7, .84, .9], [.95, .56, 1.7]]) this.sigil(pal, x, z, r * k, 1.15, { at: at + d, y: .15, vy, dir, misc: [1.15 / .9, n, slot, 1] });
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, q = r * this.span(.55, 1); this.add(INK.SHARD, pal, { x: x + Math.sin(a) * q, y: .1, z: z + Math.cos(a) * q, vy: this.span(1.6, 3.4), vx: this.span(-.3, .3), vz: this.span(-.3, .3), w: this.span(.035, .06), h: this.span(.28, .55), along: true, life: this.span(.7, 1.2), at: at + this.span(.35, 1.7) }); }
   }
   ultimate(b, foes) {
     if (this.reduce()) return false;
     const { ids, x, z, fx, fz, params: p } = b, dir = { x: fx, z: fz }, has = (...n) => n.every((i) => ids.includes(i));
     const near = (r) => foes.filter((f) => !f.dead && Math.hypot(f.x - x, f.z - z) <= r);
+    // 白芷與月璃的編排自帶聖印；有守護獸法陣時改用法陣，不再疊聖印。
+    const ready = (id) => circleOn(id) && !!this.circleSlot(id), own = (id) => (id !== 'baizhi' && id !== 'yueli') || ready(id);
     if (ids.length === 1) {
-      // 白芷與月璃的編排自帶聖印；其他人在腳下展開自己的守護獸法陣。
-      if (!has('baizhi') && !has('yueli')) this.guardian(ids[0], x, z);
-      if (has('baizhi')) return this.foxfire(x, z, near(10), 6);
-      if (has('yueli')) return this.miracle(x, z);
+      if (own(ids[0])) this.guardian(ids[0], x, z);
+      if (has('baizhi')) return this.foxfire(x, z, near(10), 6, !ready('baizhi'));
+      if (has('yueli')) return this.miracle(x, z, 4.6, !ready('yueli'));
       return super.ultimate(b, foes);
     }
-    ids.forEach((id, i) => { if (id !== 'baizhi' && id !== 'yueli') this.guardian(id, x, z, i ? 2.9 : 4.6, i * .1); });
+    ids.forEach((id, i) => { if (own(id)) this.guardian(id, x, z, i ? 2.9 : 4.6, i * .1); });
     if (has('weiyan', 'shenting')) { this.phoenix(x, z, p.r * .8); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
-    if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
-    if (has('yueli', 'weiyan')) { this.miracle(x, z, p.r * .72); return this.phoenix(x, z, p.r); }
+    if (has('shenting', 'baizhi')) { this.foxfire(x, z, near(p.r).slice(0, 4), p.r, !ready('baizhi')); return this.thunder(x, z, near(p.r).slice(0, 5), p.r); }
+    if (has('yueli', 'weiyan')) { this.miracle(x, z, p.r * .72, !ready('yueli')); return this.phoenix(x, z, p.r); }
     if (has('weiyan', 'baizhi')) return this.twinFire(x, z, dir, p.len, p.w);
     if (has('hailan', 'shipo')) {
       this.tide(x, z, dir, p.len, p.w);

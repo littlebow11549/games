@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all(process.argv.slice(2).flatMap(n=>['outer','middle','beast'].map(async k=>{const p=await b.newPage({viewport:{width:2048,height:2048}});await p.goto(`file://${__dirname}/${n}_${k}.svg`);await p.screenshot({path:`${__dirname}/${n}_${k}.png`})})));await b.close()})()

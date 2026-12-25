@@ -101,8 +101,8 @@ const VERTEX = /* glsl */`
 const FRAGMENT = /* glsl */`
   precision highp float;
   uniform sampler2D tex;
-  uniform sampler2D art; // 守護獸法陣：R 外圈、G 中圈、B 守護獸
-  uniform float gain, artOn, calm;
+  uniform sampler2D art0, art1, art2; // 守護獸法陣（隊伍三人各一張）：R 外圈、G 中圈、B 守護獸
+  uniform float gain, calm;
   varying vec2 q;
   flat varying vec4 look, misc;
   flat varying vec3 c0, c1, c2, c3;
@@ -127,6 +127,7 @@ const FRAGMENT = /* glsl */`
     float k = u*n, i = floor(k), f = k-i;
     return mix(hash(i+s)-.5, hash(i+1.+s)-.5, f);
   }
+  vec4 inkArt(vec2 u, float b) { return misc.z < 1.5 ? texture2D(art0, u, b) : misc.z < 2.5 ? texture2D(art1, u, b) : texture2D(art2, u, b); }
   void main() {
     int type = int(look.x+.5);
     float p = look.y, sd = look.z, r = length(q), a = atan(q.x, q.y);
@@ -266,21 +267,21 @@ const FRAGMENT = /* glsl */`
       float t = max(1., misc.x), open = ease(p*3.*t), R = r/max(.05, open), A = a + p*1.1*t, px = fwidth(r)*1.1, l = 0.;
       #define LN(d, w) (1.-smoothstep((w)*.35, max(w, px), abs(d)))
       l = max(LN(R-.92, .013), LN(R-.86, .006)*.6);
-      if (misc.z > .5 && artOn > .5) { // 三層手繪法陣：外圈順轉、中圈逆轉、守護獸不轉；依序展開後一起收束
+      if (misc.z > .5) { // 三層手繪法陣：外圈順轉、中圈逆轉、守護獸不轉；依序展開後一起收束
         float s = p*misc.x*.9, off = 1.-smoothstep(1.-.34/t, 1., p), solo = 1.-misc.w, o1 = ease(s*3.6), o2 = ease((s-.12)*3.2), o3 = clamp((s-.3)*2.4, 0., 1.);
         float w1 = s*.34 - (1.-o1)*2.2, w2 = -s*.5 + (1.-o2)*2.6; vec2 u = q*1.02;
         vec2 v1 = mat2(cos(w1), sin(w1), -sin(w1), cos(w1))*u/max(.05, o1), u1 = v1*.5+.5, u2 = mat2(cos(w2), sin(w2), -sin(w2), cos(w2))*u/max(.05, o2)*.5+.5, u3 = u*.5+.5;
         float in1 = step(max(abs(v1.x), abs(v1.y)), 1.), in2 = step(max(abs(u2.x-.5), abs(u2.y-.5)), .5)*step(.001, o2)*solo;
         float wipe = (1.-smoothstep(o3*1.2-.16, o3*1.2, r/.6))*solo, spark = exp(-pow((r/.6-o3*1.2+.08)*14., 2.))*step(o3, .99)*solo;
         // 衛星圓：十顆依序點亮，亮齊時整圈閃一次。
-        float k = floor(atan(v1.x, v1.y)/.6283185+.5), kd = length(v1-.875*vec2(sin(k*.6283185), cos(k*.6283185))), lit = s*1.9-.42-mod(k+10., 10.)*.07;
+        float sn = 6.2831853/misc.y, k = floor(atan(v1.x, v1.y)/sn+.5), kd = length(v1-.875*vec2(sin(k*sn), cos(k*sn))), lit = s*1.9-.42-mod(k+misc.y, misc.y)*.7/misc.y;
         float moon = (1.-smoothstep(.055, .13, kd))*solo, on = smoothstep(0., .06, lit), pop = exp(-pow((lit-.05)*7., 2.));
-        vec3 li = vec3(texture2D(art, u1, -.6).r*in1*mix(1., .3+.7*on, moon), texture2D(art, u2, -.6).g*in2, texture2D(art, u3, -.6).b*wipe);
-        vec3 gl = vec3(texture2D(art, u1, 2.6).r*in1, texture2D(art, u2, 2.6).g*in2, texture2D(art, u3, 2.6).b*wipe*.7), wide = vec3(texture2D(art, u1, 4.8).r*in1, texture2D(art, u2, 4.8).g*in2, texture2D(art, u3, 4.8).b*wipe*.7);
+        vec3 li = vec3(inkArt(u1, -.6).r*in1*mix(1., .3+.7*on, moon), inkArt(u2, -.6).g*in2, inkArt(u3, -.6).b*wipe);
+        vec3 gl = vec3(inkArt(u1, 2.6).r*in1, inkArt(u2, 2.6).g*in2, inkArt(u3, 2.6).b*wipe*.7), wide = vec3(inkArt(u1, 4.8).r*in1, inkArt(u2, 4.8).g*in2, inkArt(u3, 4.8).b*wipe*.7);
         float run = .86 + .4*pow(.5+.5*cos(a*2.-s*5.), 5.), flash = 1.+1.2*exp(-pow((s-.74)*9., 2.)), all_ = max(li.x, max(li.y, li.z)), hot = smoothstep(.5, .95, all_);
-        vec3 ink = c2*all_*.9 + vec3(1., .9, .66)*hot*.95 + c1*(gl.x+gl.y+gl.z)*.85 + c1*(wide.x+wide.y+wide.z)*.45 + c3*spark*(li.z+.25) + (c2*.5+vec3(.5, .42, .28))*moon*pop*1.3;
+        vec3 ink = c2*all_*.9 + mix(c3, vec3(1.), .55)*hot*.95 + c1*(gl.x+gl.y+gl.z)*.85 + c1*(wide.x+wide.y+wide.z)*.45 + c3*spark*(li.z+.25) + (c2*.5+c3*.5)*moon*pop*1.3;
         float ring3 = LN(r-.95, .012) + LN(r-.82, .005)*.8 + exp(-abs(r-.95)*26.)*.35; // 上浮光環只留圈線，不重畫整張圖
-        ink = mix(ink, (c2*ring3 + vec3(1., .85, .55)*LN(r-.95, .006))*sin(min(1., p*1.05)*3.14159)*.62, misc.w);
+        ink = mix(ink, (c2*ring3 + mix(c3, vec3(1.), .4)*LN(r-.95, .006))*sin(min(1., p*1.05)*3.14159)*.62, misc.w);
         o = vec4(ink*run*mix(flash, 1., misc.w)*off*edge*calm, 0.);
         if (max(o.r, max(o.g, o.b)) < .008) discard;
         gl_FragColor = vec4(o.rgb*gain, 0.); return;
@@ -365,8 +366,12 @@ export function inkOfColor(c) {
   return g > 165 ? 'water' : 'volt';
 }
 
-/** 守護獸法陣為預設；網址加 ?circle=old 可切回程式畫的舊法陣對照。 */
-export const circleOn = () => typeof location !== 'undefined' && new URLSearchParams(location.search).get('circle') !== 'old';
+/** 守護獸法陣：每位角色的檔名與衛星圓數量。畢方為預設，其餘網址加 ?circle=new 預覽；?circle=old 全部切回程式畫的舊法陣。 */
+export const CIRCLES = { weiyan: ['weiyan_v3', 10], shenting: ['shenting', 8], baizhi: ['baizhi', 9], yueli: ['yueli', 12], hailan: ['hailan', 12], shipo: ['shipo', 12] };
+export const circleOn = (id) => {
+  if (typeof location === 'undefined' || !CIRCLES[id]) return false;
+  const q = new URLSearchParams(location.search).get('circle'); return q !== 'old' && (id === 'weiyan' || q === 'new');
+};
 
 const cubic = (t) => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 
@@ -383,12 +388,10 @@ export class InkFx {
     geo.instanceCount = 0;
     const pal = Object.values(PALETTES).flat().map((c) => { const n = parseInt(c.slice(1), 16); return new THREE.Vector3((n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); });
     this.mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-      uniforms: { gain: { value: 1 }, tex: { value: noise() }, art: { value: null }, artOn: { value: 0 }, calm: { value: 1 }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
+      uniforms: { gain: { value: 1 }, tex: { value: noise() }, art0: { value: null }, art1: { value: null }, art2: { value: null }, calm: { value: 1 }, pal: { value: pal } }, vertexShader: VERTEX, fragmentShader: FRAGMENT,
       ...ADD, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false,
     }));
-    if (circleOn()) new THREE.TextureLoader().load(new URL('../../assets/runtime/pic/fx/circle_weiyan_v3.webp', import.meta.url).href, (map) => {
-      map.anisotropy = 8; const u = this.mesh.material.uniforms; u.art.value = map; u.artOn.value = 1;
-    });
+    this.slots = [];
     this.mesh.name = 'InkFx'; this.mesh.frustumCulled = false; this.mesh.renderOrder = 6; this.mesh.visible = false;
     scene.add(this.mesh);
     // 場景壓暗：蓋在場景與預警之上、特效之下，只在爆發瞬間出現。
@@ -405,6 +408,21 @@ export class InkFx {
       fragmentShader: 'varying vec2 q; uniform float k; void main(){float r=length(q);gl_FragColor=vec4(.05,.012,.02,k*(1.-smoothstep(.86,1.,r)));}',
     }));
     this.plate.name = 'InkPlate'; this.plate.renderOrder = -1; this.plate.visible = false; this.bed = null; scene.add(this.plate);
+  }
+  /** 預先載入隊伍的法陣圖；三個插槽，滿了就換掉最早的。 */
+  warmCircles(ids) { for (const id of ids) if (circleOn(id)) this.circleSlot(id); }
+  /** 回傳 1～3；圖還沒載好時回傳 0，由呼叫端改用程式畫的法陣。 */
+  circleSlot(id) {
+    let i = this.slots.findIndex((s) => s?.id === id);
+    if (i < 0) {
+      i = this.slots.length < 3 ? this.slots.length : this.slots.reduce((m, s, k, a) => s.used < a[m].used ? k : m, 0);
+      this.slots[i]?.map?.dispose(); const slot = this.slots[i] = { id, map: null, used: this.clock }, u = this.mesh.material.uniforms['art' + i]; u.value = null;
+      new THREE.TextureLoader().load(new URL(`../../assets/runtime/pic/fx/circle_${CIRCLES[id][0]}.webp`, import.meta.url).href, (map) => {
+        if (this.slots[i] !== slot) return map.dispose();
+        map.anisotropy = 8; u.value = slot.map = map;
+      });
+    }
+    this.slots[i].used = this.clock; return this.slots[i].map ? i + 1 : 0;
   }
   /** 在 (x, z) 墊一塊半徑 r 的法陣底，life 秒內淡入、維持、淡出。 */
   lay(x, z, r, life, at = 0) { if (!this.reduce()) { this.bed = { age: -at, life }; this.plate.position.set(x, .04, z); this.plate.scale.setScalar(r * 1.06); } }

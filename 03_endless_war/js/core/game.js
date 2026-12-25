@@ -106,7 +106,7 @@ export class Game {
     if (this.party.selectTeam(id)) this.hud.refreshParty();
     this.foeOverlays?.warm(); this.fx.warm();
     const members = this.party.heroes.map(h => h.id);
-    this.pres.warm(members);
+    this.pres.warm(members); this.fx.ink?.warmCircles(members);
     this.pres.warmSpirits(members, this.data.resonance.bonds.list);
     this.stage = new Stage(this, id);
     // QA starts ready to preview real ultimates; never grant resonance in the campaign.
