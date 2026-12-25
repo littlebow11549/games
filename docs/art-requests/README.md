@@ -107,7 +107,7 @@
 | AR-045 | 無盡之戰 | 遊戲配樂（Suno，純演奏可循環；OP、ED 有人聲）| **已查原檔 39 個、現行音訊目錄38首均標已交付；不重生，待音訊部驗收／更新紀錄** | [需求](2026-12-11_endless-war_suno-music.md) | `03_endless_war/assets/source/music/` |
 | AR-046 | 無盡之戰 | 切片關卡 1-1、1-2 視覺母圖（總覽、遊戲鏡頭圖、拆件表）與 Tripo 場景 | 待製作 | [需求](2026-12-10_endless-war_level-masters-slice.md) | `03_endless_war/assets/source/pic/level/`、`assets/source/model/scenes/` |
 | AR-047 | 無盡之戰 | 遊戲配樂封面 32 張（3 首新作沿用原封面）（Suno 上傳用，對應 AR-045） | **32／32 PNG 已在原稿目錄，總監修改與最終驗收待核對，不重生** | [需求](2026-12-11_endless-war_music-covers.md) | `03_endless_war/assets/source/pic/reference/music-covers/` |
-| AR-048 | 無盡之戰 | 切片 1-1、1-2 與開始遊戲音效 55 條 | **55 項目錄：38 項已交付，17 項 WAV 原稿已齊但對應 runtime MP3 尚缺；待音訊部收件與接入，不重生** | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
+| AR-048 | 無盡之戰 | 切片 1-1、1-2 與開始遊戲音效 55 條 | **55項目錄38已交、17個原WAV齊而runtime未接；依AR-092/094新Suno規則排後，待使用者調整。暫不生成** | [需求](2026-12-11_endless-war_sfx-slice.md) | `03_endless_war/assets/source/sfx/` |
 | AR-049 | 無盡之戰 | 巨獸決戰過場動畫（即夢；先做第 1 場 14 支） | **首戰依12/12改定4支大小招，4支 runtime 皆存在；後續場次及影片原稿另核對，不重做14支舊規格** | [需求](2026-12-11_endless-war_kaiju-cutscenes.md) | `03_endless_war/assets/source/video/kaiju/` |
 | AR-050 | 無盡之戰 | 各關主視覺（標題左右滑動選關的背景，1-2～5-2 共 9 張；1-1 沿用已定案圖） | **十關已交付待檢查**（1-1 沿用、1-2 既有，2-1 至 5-2 本批補齊） | [需求](2026-12-11_endless-war_stage-keyart.md) | `03_endless_war/assets/source/pic/keyart/` |
 | AR-051 | 無盡之戰 | 缺失美術補單（總監盤點）：副本互動物件 12 件、1-1 首領小型巨獸模型、敵方攻擊特效、敵人血條與狀態小標、我方範圍貼花、傷害數字 | **D 段血條 V2、狀態 V3 已接入戰鬥審稿，待驗收**；B 段三視圖已交待審，模型待審圖後製作；C 段四組敵方攻擊動畫、E 段四組地面貼花均已交付待檢查；F 段戰鬥數字與巨獸轉向圖已交待檢查，A 段依原單 | [需求](2026-12-11_endless-war_missing-art.md) | `03_endless_war/assets/source/`（各段另寫） |
@@ -123,11 +123,11 @@
 | AR-065 | 遊戲中心 | 喵來神掌上架：手機／電腦主視覺、icon 底圖、日文字標，共 4 張 | **4／4 已收圖，已套用** | [需求單](2026-12-23_game-center_meow-palm.md) | `assets/source/pic/hub-stage/`、`assets/source/pic/hub-refresh/` |
 | AR-066 | 記憶水晶、抽獎活動 | 3D 角色：太空巴哥、兔比、聖誕女孩（設定圖、模型、骨架、動作） | **小巴三段重製、兔比和聖誕女孩代表動作已交影片待認可；使用者指定 Tripo 綁骨與嘴部驗證，點數待核准** | [需求單](2026-12-24_3d-characters.md) | 見單內第 6 節 |
 | AR-067 | 衝啊小巴隊長 | 三語系列字標、篇名牌、遊戲藝術字 | **三批24交付位已歸檔待檢查** | [需求單](2026-12-24_pug-crystal-crew-lettering.md) | 見單內 |
-| AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **待製作；模型地板已完成，不重做** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
-| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1項兩張字標已交付待套入；第2項製作中** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
-| AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **待製作，先做戰鬥** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
+| AR-068 | 無盡之戰 | 雷暴浮城5個環境音 | **五音效舊候選已歸檔，新音訊規則前原創非Suno；排後待調整，未正式接入** | [需求單](2026-12-25_endless-war_stormfloat.md) | `03_endless_war/assets/source/sfx/` |
+| AR-069 | 抽獎活動 | 兩款中文字標、挖寶光、生存轉盤配樂、守衛兩種動作 | **第1、2項字標與挖寶光已交，守衛兩組關鍵姿勢已交待認可；配樂排後待音訊規則調整** | [需求單](2026-12-25_event-games-fixes.md) | `assets/source/event-fixes/` |
+| AR-070 | 星之旅途 | 改版方向圖：戰鬥、驛站、招募，各兩種方向 | **戰鬥 A/B 原稿已交，待認可方向；驛站、招募後續** | [需求單](2026-12-25_star-journey-direction.md) | `04_idle_party/assets/source/pic/reference/direction-02/` |
 | AR-071 | 勇氣超人 | 新視角精細 3D 主體 21 組（金庫門、村屋、看台等） | **待製作，先做第 1 批 3 件** | [需求單](2026-12-25_brave-guy-eye-view-props.md) | `02_brave_guy/assets/source/3d/eye-view/` |
-| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **使用者取消暫停，依收件順序製作，第1批3-6財務部14張** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
+| AR-072 | 勇氣超人 | 新視角細緻貼圖 82 張（牆、地、窗景、天花板、飾條、植物、天空、道具材質） | **第1批三張代表貼圖已交待檢查（牆、地、黃銅），其餘11張待認可** | [需求單](2026-12-25_brave-guy-eye-textures.md) | `02_brave_guy/assets/source/pic/eye-view/` |
 | AR-076 | 無盡之戰 | 守護獸 3D 模型 5 隻（夔、九尾狐、燭龍、文鰩、旋龜），共鳴技變身用 | **B1 夔無特效四視圖候選已交待認可，3D模型未開始，付費須確認** | [2026-12-25_war-guardian-beasts.md](2026-12-25_war-guardian-beasts.md) | `03_endless_war/assets/source/3d/guardian/` |
 | AR-091 | 全部 | GUI 升級總表與共通規則，一款一份需求單（AR-077 到 AR-090） | **第1款星之旅途總覽已交，其餘依序，元件待每款認可** | [總表](gui-2026/README.md) | 各款自訂 |
 | AR-077 | 星之旅途 | GUI 全局升級，12 頁 | **第1步十二頁升級總覽板已交付待認可；未拆製元件** | [需求單](gui-2026/AR-077_star-journey.md) | `games：04_idle_party/assets/source/pic/gui_v2/` |
@@ -147,14 +147,14 @@
 | AR-075 | 勇氣超人 | 16 關場景貼圖增強與氛圍升級：32 張目標畫面、36 張氛圍素材，參考波特與喵來神掌 | **第一批目標畫面3張已交付待檢查（2-2、3-6、1-2）** | [需求單](2026-12-25_brave-guy-atmosphere.md) | `02_brave_guy/assets/source/pic/atmosphere/` |
 | AR-073 | 無盡之戰 | 六位角色的守護獸魔法陣，每組外環與獸紋各 1 張，共 12 張，黑底灰階 | **C1 畢方兩張已交付待套入遊戲與使用者驗收；其餘五組未做** | [2026-12-25_war-magic-circles.md](2026-12-25_war-magic-circles.md) | `03_endless_war/assets/source/pic/magic-circles/` |
 | AR-074 | 全部遊戲 | 全角色動作與技能特效重製：先做小巴隊長、勇氣超人、衛焰、霓嵐四個代表樣 | **小巴三段代表動作已交影片待檢查，眼皮未達標待精修；不做其餘直到代表樣通過** | [總單](2026-12-25_motion-and-skill-fx.md) | 見單內第 7 節 |
-| AR-092 | 全部 | 音訊統合總表：不是 Suno 的都重做 | **待製作，由 Kevin 分批交樣本** | [總表](audio-2026/README.md) | 各單自訂 |
-| AR-093 | 勇氣超人 | 音樂 37 首、音效全部重做，熱血搖滾加 trance | **待製作** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
-| AR-094 | 無盡之戰 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
-| AR-095 | 星之旅途 | 配樂 5 首與揭曉音重做 | **待製作** | [需求單](audio-2026/AR-095_star-journey.md) | 見需求單 |
-| AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，小巴隊長新增 3 首 | **待製作** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
-| AR-097 | 六款活動 | 配樂與共用音效重做 | **待製作** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
-| AR-098 | 狗狗波特 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
-| AR-099 | 喵來神掌 | 音效重做，配樂保留 | **待製作** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
+| AR-092 | 全部 | 音訊統合總表（第二版）：Suno 與使用者提供的保留，其餘重做 | **第二版需求已更新；使用者排後，說開始前不生成、不扣點** | [總表](audio-2026/README.md) | 各單自訂 |
+| AR-093 | 勇氣超人 | 音樂 37 首重做，熱血搖滾加 trance；合成音效重做，使用者提供的保留 | **排後，等使用者說開始；P0 預估 46 點未核准** | [需求單](audio-2026/AR-093_brave-guy.md) | 見需求單 |
+| AR-094 | 無盡之戰 | 舊音重混的音效重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-094_endless-war.md) | 見需求單 |
+| AR-095 | 星之旅途 | 配樂 5 首與揭曉音重做 | **排後，等使用者說開始** | [需求單](audio-2026/AR-095_star-journey.md) | 見需求單 |
+| AR-096 | 記憶水晶、小巴隊長 | 音樂與音效重做，先確認配樂來源 | **排後，等使用者說開始** | [需求單](audio-2026/AR-096_memory-crash.md) | 見需求單 |
+| AR-097 | 轉盤、聖誕等六款活動 | 兩款轉盤與聖誕星願的音效重做，其餘三款整套保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-097_events.md) | 見需求單 |
+| AR-098 | 狗狗波特 | 開獎音效 11 個重做，其餘保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-098_porter.md) | 見需求單 |
+| AR-099 | 喵來神掌 | 音效 19 個重做，配樂與使用者提供的保留 | **排後，等使用者說開始** | [需求單](audio-2026/AR-099_meow-palm.md) | 見需求單 |
 
 ## 給 Claude／Codex：怎麼開新需求
 - 用 [需求單範本](../../.claude/skills/game-workflow/templates/art-request.md)。新遊戲進入製作期時一次開完全部需求單，每張附參考遊戲畫面與實機／灰模截圖（[生產線 §3](../GAME_DEV_PROCESS.md#3-b-製作期一口氣完成)）。
