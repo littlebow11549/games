@@ -184,6 +184,16 @@ test('回營途中全滅：重進營地仍是增援戰', () => {
   assert.equal(s.map.byId.camp.fight.role, 'escort'); assert.equal(s.sealed, 'camp'); assert.equal(T.done.escort, undefined);
 });
 
+test('護送戰輪流出手：同時預警的敵人不超過上限，其餘等待', () => {
+  const { g, T } = fixture(), room = 'lift';
+  g.foes.length = 0;
+  for (let i = 0; i < 14; i++) g.foes.push({ room, state: i < 2 ? 'windup' : 'chase', gap: 0, def: {} });
+  g.foes.push({ room: 'camp', state: 'chase', gap: 0, def: {} });
+  T.takeTurns(room);
+  assert.equal(g.foes.filter(f => f.room === room && (f.state === 'windup' || f.gap <= 0)).length, T.data.turns);
+  assert.equal(g.foes.at(-1).gap, 0, '其他房間不受影響');
+});
+
 test('4-1 文字三語齊備', () => {
   const zh = readJson('i18n/zh-Hant.json'), keys = Object.keys(zh).filter(k => /^(mine\.|grant\.(quake|miners)|team\.away|combat\.obj\.prop_restraint)/.test(k));
   assert.ok(keys.length > 40);
