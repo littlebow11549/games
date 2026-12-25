@@ -4,7 +4,7 @@
 
 [AR-068 無盡之戰 3-1 雷暴浮城環境音（模型已完成）](2026-12-25_endless-war_stormfloat.md)
 
-[AR-067 衝啊小巴隊長：宇宙魔幻水晶篇 Logo 與藝術字（第 1 批認可，第 2 批已交付待檢查）](2026-12-24_pug-crystal-crew-lettering.md)
+[AR-067 衝啊小巴隊長：宇宙魔幻水晶篇 Logo 與藝術字（三批原稿已交付待驗收）](2026-12-24_pug-crystal-crew-lettering.md)
 
 [AR-063 遊戲中心美術升級、分類標籤與五款抽獎遊戲](2026-12-23_game-center_refresh.md)
 

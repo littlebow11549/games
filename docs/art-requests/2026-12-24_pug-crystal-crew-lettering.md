@@ -1,6 +1,6 @@
 # AR-067 衝啊小巴隊長：宇宙魔幻水晶篇｜Logo 與遊戲內藝術字
 
-- 狀態：**第 1 批繁中短耳 V2 已認可，第 2 批英日 Logo 已交付待檢查**。第 3 批藝術字待交
+- 狀態：**三批原稿已交付（繁中 V2 已認可；英日及藝術字待驗收／接入）**
 - 主責：④ 美術收檔。協作：⑤ 內容多語。承辦：GPT
 - 用途：《記憶水晶》重製後的正式名稱（取代暫名「巴哥星晶隊」，舊名不要再出現）。[可玩樣本](https://littlebow11549.github.io/games/01_memory_crash/crew/)目前是暫用字
 - 範圍外：介面框、按鈕、地圖、道具與首領
@@ -99,3 +99,30 @@
 | `pug_captain_logo_crystal_ja.png` | 1536×1024 RGBA | 137,42,1398,982 | `57e1e1dbcb6c88c43c9128abd017a1c57385ed88ce63edf4ff60e49806dba2e2` |
 
 主標留白≥80px；深藍／白底檢查及主標160px、組合280px 縮圖逐字目視通過。英日尚待使用者審稿、日文名稱未宣稱定案；未改正式遊戲。第三批依第 4 節 15 張藝術字另交。
+
+
+## 8. 第 3 批交付紀錄（2026-12-25）
+原稿 15 張，每張 1200×480 RGBA 真透明，不含背景或其他文字。每個用途先生成繁中，再針對相同母圖局部語系轉換，保持粗圓 3D 字、深藍邊、左上亮光：開始橘黃、過關金黃、差一點冰藍淡紫、水晶狂熱藍紫晶面與金邊、答對黃綠。採 N01/N15/game-ui-art，原生 1980×792 預期以實際輸出為準，僅等比下取樣到指定畫布、清理 alpha<8；不是程式字加框。300px 每張深藍／白底並排檢視，逐字目視核對 5×3；無硬底、白邊或裁切。
+
+| 檔名 | 尺寸 | alpha 非零範圍 | SHA256 |
+|---|---|---|---|
+| `pug_captain_word_start_zh-Hant.png` | 1200×480 RGBA | 212,48,987,432 | `bd5162652e12d224ce229b595ee6a34c8c2bc229abea72978d659602dc469c51` |
+| `pug_captain_word_start_en.png` | 1200×480 RGBA | 50,76,1150,404 | `1630c22146fca24e33878cc3f16f14e9bf947aba7b85194744c254c8beba98f0` |
+| `pug_captain_word_start_ja.png` | 1200×480 RGBA | 50,55,1150,425 | `78643c71913dcfee508daf331e68f9f51b18549747e74047e915af19b2ac272f` |
+| `pug_captain_word_clear_zh-Hant.png` | 1200×480 RGBA | 199,48,1000,432 | `7f83748a0c756f1a86353b68e12650b2f31b543ee33dd44c7de57c3da3051a8c` |
+| `pug_captain_word_clear_en.png` | 1200×480 RGBA | 50,80,1150,399 | `ae7c84efba7e2a28c5fb06013bb97df33e8f72ff52f7cf87a653b633cf93ab51` |
+| `pug_captain_word_clear_ja.png` | 1200×480 RGBA | 120,48,1079,432 | `2c67cfa6155774411bd9ce158c226b887715e7771ee2a3cd0f30b01f2dcd60a0` |
+| `pug_captain_word_close_zh-Hant.png` | 1200×480 RGBA | 83,48,1116,432 | `ee3f207a1c644ac2238514cb34d6a6c1b92a1e14530f80550240211b5d382e5e` |
+| `pug_captain_word_close_en.png` | 1200×480 RGBA | 50,114,1150,366 | `22c0a72b3a50d700df8bbaf7e6637d5b65be29d2d51ef630d769bd24e712b241` |
+| `pug_captain_word_close_ja.png` | 1200×480 RGBA | 88,48,1111,432 | `b0da5f14af933a9de3bb8b7acefff51ece13ca8d2eb9eb9161abdcb9c93a7453` |
+| `pug_captain_word_frenzy_zh-Hant.png` | 1200×480 RGBA | 50,70,1150,409 | `4d70adad4d32b3617bff1296edb62197b79f45a8205b09c46fb8c3efd5248db5` |
+| `pug_captain_word_frenzy_en.png` | 1200×480 RGBA | 51,152,1150,327 | `bf65860b4066f37d849317da1b35f3e10af471218e5b276de9db4bc4a04c39cb` |
+| `pug_captain_word_frenzy_ja.png` | 1200×480 RGBA | 50,70,1150,409 | `4eb1db0aa250b24831e676dc37f32f42ebbccaa9382ca3d21fe9f55a7a87cbd3` |
+| `pug_captain_word_right_zh-Hant.png` | 1200×480 RGBA | 231,48,969,432 | `942b982bc99fef145ea312956d0353df68cd977126d3564ff00f1667a5832d90` |
+| `pug_captain_word_right_en.png` | 1200×480 RGBA | 50,110,1150,370 | `4cd71e025659f0ff4ffb06ed4ae8029651d8e565c02d5c4a4dc667560258edec` |
+| `pug_captain_word_right_ja.png` | 1200×480 RGBA | 235,48,965,432 | `9e98ab3cac922a9105affd806ca28fc2d2827030de231bf3088867f03bc3ac36` |
+
+本單共 24 個交付槽（3 繁中、6 英日、15 藝術字），另保留 2 個 V1 長耳舊檔，現行繁中主標及組合版以 `_v2` 為準，篇名牌不變。尚未接入程式、未真機測試、未發布；日文暫定名稱需內容多語校對。使用者 14:31 回覆 Ok，後續藝術字仍以審稿為準。
+
+### 最新交接提示詞
+接手 AR-067：先讀本需求單全部交付紀錄及 AGENTS.md，取得分支最新版本。原稿已在 `01_memory_crash/assets/source/pic/branding/pug-captain/`，使用繁中短耳 `_v2` 主標與組合版、原篇名牌及英日獨立三件；遊戲藝術字以 `pug_captain_word_{start,clear,close,frenzy,right}_{zh-Hant,en,ja}.png` 對應用途及語系。先確認日文名稱和文字、遊戲實際掛載尺吋，保持等比無損原稿，按既有 runtime 規格產生交付檔，保持獨立篇名牌可替換。只在使用者授權後接入，保持原遊戲規則與正式入口；縮圖、三語、遊戲授權流程與手機實際畫面驗收後再發布。
