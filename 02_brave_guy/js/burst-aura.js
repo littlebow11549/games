@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three/three.module.min.js';
-import {lighten} from './glow/blend.js?v=20261225ez';
+import {lighten} from './glow/blend.js?v=20261225fa';
 
 const PALETTES={
  brave:[0xff9b36,0xffda7b,0xffedb0,2.12],

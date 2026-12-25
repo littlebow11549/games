@@ -1,9 +1,9 @@
 // 勇氣超人招式的發光編排。座標、時間與傷害範圍都由呼叫端給，這裡只畫。
-import { GlowFx, GLOW } from './glow-fx.js?v=20261225ez';
-import { CourageBeam } from './courage-beam.js?v=20261225ez';
+import { GlowFx, GLOW } from './glow-fx.js?v=20261225fa';
+import { CourageBeam } from './courage-beam.js?v=20261225fa';
 
 const TAU = Math.PI * 2;
-export { glowOn } from './blend.js?v=20261225ez';
+export { glowOn } from './blend.js?v=20261225fa';
 
 /** 招式級距：由小招到大招逐級加大。dim 壓暗、lines 速度線、boom 主爆半徑、ring 周圍連爆數、hit 命中爆光大小、most 同屏爆光上限。 */
 export const TIERS = Object.freeze({

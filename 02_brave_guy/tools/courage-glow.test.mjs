@@ -2,16 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as THREE from '../vendor/three/three.module.min.js';
-import {ImpactFeel,LEVELS} from '../js/glow/impact-feel.js?v=20261225ez';
-import {dressGlow,palOf} from '../js/glow/glow-dress.js?v=20261225ez';
-import {lighten} from '../js/glow/blend.js?v=20261225ez';
-import {CourageArts,TIERS,glowOn} from '../js/glow/courage-arts.js?v=20261225ez';
+import {ImpactFeel,LEVELS} from '../js/glow/impact-feel.js?v=20261225fa';
+import {dressGlow,palOf} from '../js/glow/glow-dress.js?v=20261225fa';
+import {lighten} from '../js/glow/blend.js?v=20261225fa';
+import {CourageArts,TIERS,glowOn} from '../js/glow/courage-arts.js?v=20261225fa';
 
 const f={x:0,z:-1};
 const run=(g,sec)=>{for(let t=0;t<sec;t+=1/60)g.update(1/60);};
 
-test('the sample is opt-in',()=>{
-  assert.equal(glowOn(''),false);assert.equal(glowOn('?fx=new'),true);assert.equal(glowOn('?fx=old'),false);
+test('glow is the default and ?fx=old keeps the previous look',()=>{
+  assert.equal(glowOn(''),true);assert.equal(glowOn('?fx=new'),true);assert.equal(glowOn('?fx=old'),false);
 });
 test('punch and beam effects all retire, and the screen is not left dimmed',()=>{
   const g=new CourageArts(new THREE.Scene()),hero={pos:{x:0,z:0}};

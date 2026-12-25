@@ -1,7 +1,7 @@
 // 超勇氣波的立體光束：芯、流絲外鞘、螺旋細絲三層圓管加地面氣流，全部加色混合。
 // 本地 +Z 為前方。front 為光束前端、tail 為離手後的尾端（0–1，沿長度）。
 import * as THREE from '../../vendor/three/three.module.min.js';
-import { ADD, noise } from './glow-fx.js?v=20261225ez';
+import { ADD, noise } from './glow-fx.js?v=20261225fa';
 
 const VERT = /* glsl */`
   uniform float radius, len, clock, swell;
@@ -19,6 +19,8 @@ const HEAD = /* glsl */`
   uniform sampler2D tex; uniform float len, clock, front, tail;
   varying vec2 st; varying vec3 nrm, eye;
   // 前端是尖的、尾端與遠端漸淡，沒有平切面。
+  // 貼近鏡頭的部分淡掉：光束朝鏡頭射時才不會把畫面蓋成一片白。
+  float near(){ return .12 + .88*smoothstep(4., 13., 1./gl_FragCoord.w); }
   float span(float z) { return smoothstep(front, front - .07, z) * smoothstep(tail - .001, tail + .10, z) * (1. - smoothstep(.55, .98, z)); }
   float line(float d, float w, float p) { return (1. - smoothstep(w, w + p*1.6, abs(d))); }`;
 const LAYERS = {
@@ -26,13 +28,13 @@ const LAYERS = {
     float f = abs(dot(normalize(nrm), normalize(eye)));
     float n = texture2D(tex, vec2(st.y*1.1 - clock*2.2, st.x*3.)).r;
     vec3 c = mix(vec3(.75, .95, .16), vec3(1., 1., .9), smoothstep(.12, .5, f + n*.2)) * smoothstep(.0, .4, f);
-    gl_FragColor = vec4(c * span(st.y) * .95, 0.);`,
+    gl_FragColor = vec4(c * span(st.y) * near() * .95, 0.);`,
   sheath: /* glsl */`
     float f = abs(dot(normalize(nrm), normalize(eye)));
     float u = st.x*2. + st.y*.5, a = texture2D(tex, vec2(st.y*.45 - clock*1.5, u*2.)).g, b = texture2D(tex, vec2(st.y*.8 - clock*2.3, u*4. + .4)).g;
     float s = smoothstep(.70, .93, a*.6 + b*.45);
     vec3 c = vec3(.46, .95, .16)*s*.8 + vec3(1., .95, .55)*smoothstep(.88, 1.02, a*.6 + b*.45) + vec3(.10, .46, .09)*(.18 + .5*f);
-    gl_FragColor = vec4(c * span(st.y) * smoothstep(0., .3, f) * .62, 0.);`,
+    gl_FragColor = vec4(c * span(st.y) * near() * smoothstep(0., .3, f) * .62, 0.);`,
   helix: /* glsl */`
     float f = abs(dot(normalize(nrm), normalize(eye)));
     float wob = (texture2D(tex, vec2(st.y*1.3 - clock*.7, st.x)).r - .5)*.10;
@@ -41,14 +43,14 @@ const LAYERS = {
     float k = fract(t) - .5, k2 = fract(t2) - .5, p1 = min(.12, fwidth(t)), p2 = min(.12, fwidth(t2));
     float gap = smoothstep(.38, .62, texture2D(tex, vec2(st.y*2. - clock*1.5, floor(t)*.31)).r);
     vec3 c = vec3(1., .93, .5)*line(k, .012, p1)*gap + vec3(.3, .95, .25)*(line(k, .05, p1)*.28*gap + line(k2, .010, p2)*.7);
-    gl_FragColor = vec4(c * span(st.y) * smoothstep(.0, .3, f) * smoothstep(.03, .14, st.y), 0.);`,
+    gl_FragColor = vec4(c * span(st.y) * near() * smoothstep(.0, .3, f) * smoothstep(.03, .14, st.y), 0.);`,
 };
 const FLOOR_VERT = 'uniform float len, half_; varying vec2 st; void main(){ st = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4((uv.x*2.-1.)*half_, 0., uv.y*len, 1.); }';
 const FLOOR = /* glsl */`
   float open_ = smoothstep(-.03, .26, st.y), w0 = st.x*2. - 1., x = w0/max(.02, open_), ax = abs(x), n = texture2D(tex, vec2(st.y*.6 - clock*1.5, w0*3.1)).g, m = texture2D(tex, vec2(st.y*.4 - clock*2.1, w0*7.3 + .2)).g;
   float s = smoothstep(.76, .95, n*.62 + m*.42), rim = line(ax - .8 + .012*sin(st.y*60. - clock*20.), .006, fwidth(ax));
   vec3 c = vec3(.35, .8, .18)*s*(1. - ax*.55) + vec3(.9, 1., .5)*rim*.4*smoothstep(.1, .3, st.y) + vec3(.30, .34, .06)*exp(-ax*ax*9.);
-  gl_FragColor = vec4(c * span(st.y) * smoothstep(1., .55, ax) * smoothstep(.02, .16, st.y) * .8, 0.);`;
+  gl_FragColor = vec4(c * span(st.y) * near() * smoothstep(1., .55, ax) * smoothstep(.02, .16, st.y) * .8, 0.);`;
 
 export class CourageBeam extends THREE.Group {
   constructor(width, length) {

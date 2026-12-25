@@ -1,6 +1,6 @@
 import * as THREE from '../vendor/three/three.module.min.js';
-import {createAngelSeal,createAngelSatellite} from './angel-seal.js?v=20261225ez';
-export {angelSealPose} from './angel-seal.js?v=20261225ez';
+import {createAngelSeal,createAngelSatellite} from './angel-seal.js?v=20261225fa';
+export {angelSealPose} from './angel-seal.js?v=20261225fa';
 
 const TAU = Math.PI * 2;
 const clamp = x => Math.max(0, Math.min(1,x));
